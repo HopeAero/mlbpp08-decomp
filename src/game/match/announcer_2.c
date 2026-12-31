@@ -1,5 +1,9 @@
 /* Functions from 0x002351D8 to 0x002359B4 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void *memset(void *, int, u32);
 extern void StretchBar_SetPictures(void *, void *, void *, void *);
@@ -67,12 +71,9 @@ extern void *Picture_ResolveData(s32, u32);
 void Pane_Draw(void *);
 #pragma cplusplus on
 extern "C" void Pane_Draw(void *);
-extern "C" int Memory_NewInHeap(s32, s32);
-extern "C" void Screen_AttachNode(void *, void *);
 
 #pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -98,7 +99,6 @@ extern void Memory_Delete(void*);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-int Memory_NewInHeap(s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -137,7 +137,6 @@ int Memory_NewInHeap(s32, s32);
 
 #pragma use_lmw_stmw on
 
-extern "C" void Picture_SetData(void *, void *);
 #pragma fp_contract off
 
 #pragma fp_contract reset
@@ -179,7 +178,6 @@ extern "C" void Picture_SetData(void *, void *);
 
 #pragma dont_inline reset
 
-extern void Picture_Destroy(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -189,7 +187,6 @@ extern void Picture_Destroy(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Picture_Create(void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -215,7 +212,6 @@ void Picture_Create(void *);
 
 #pragma cplusplus reset
 
-extern void Picture_SetData(void *, void *);
 
 #pragma peephole off
 
@@ -302,7 +298,6 @@ extern void Picture_SetData(void *, void *);
 #pragma function_align reset
 #pragma use_lmw_stmw reset
 
-void Screen_AttachNode(void *, void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -319,21 +314,15 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void *StretchBar_Destroy(void *arg0, s32 arg1);
 extern "C" s32 StretchBar_Init(u8 *arg0);
 extern "C" void StretchBar_Draw(u8 *arg0);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
-extern "C" void Picture_Draw(void);
 
 #pragma opt_strength_reduction reset
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
 extern void *lbl_1_data_61320[];
-extern void Memory_DeleteArray();
 void *StretchBar_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         M2C_FIELD(arg0, void **, 0) = lbl_1_data_61320;
@@ -373,7 +362,6 @@ extern "C" void *StretchBar_New(void *arg0) {
     return p;
 }
 
-extern "C" void *Memory_NewArrayInHeap(s32, s32);
 extern "C" s32 StretchBar_Init(u8 *arg0) {
     void *old = *(void **)(arg0 + 0xF4);
     if (old != 0) {

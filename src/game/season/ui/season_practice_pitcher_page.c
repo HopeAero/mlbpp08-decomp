@@ -1,11 +1,13 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 extern void *lbl_1_data_161880[16];
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class Obj6BD6D0 {
 };
@@ -24,9 +26,7 @@ public:
 #pragma cplusplus reset
 extern void *Picture_AddEmpty(void *);
 
-extern void Picture_Load(void *, s32, s32);
 extern s32 lbl_1_data_161870[];
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class VObj6B53C8 {
 public:
@@ -91,12 +91,9 @@ extern "C" void SeasonFriendshipFace_Build(u8 *arg0) {
 void SeasonFriendshipFace_SetLevel(u8 *arg0, int arg1) { Picture_Load(*(void **)(arg0 + 0xDC), 0x13A, lbl_1_data_161870[arg1]); }
 
 #pragma dont_inline on
-extern void Node_SetVisible(void);
 extern void Pane_Draw(void);
 extern void Pane_Update(void);
-extern void Node_DrawEntry(void);
 extern void Screen_AttachNodeAt(void);
-extern void Node_DrawChildren(void);
 extern void Pane_UpdateMatrix(void);
 s32 lbl_1_data_161870[3] = { 0x400c6b6c, 0x400c6b24, 0x400c6adc };   // size 16 but this is 12
 void *lbl_1_data_161880[16] = {
@@ -110,8 +107,6 @@ void *lbl_1_data_161880[16] = {
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void Screen_AttachNode(void *, void *);
-extern void *Memory_New(u32);
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma dont_inline reset

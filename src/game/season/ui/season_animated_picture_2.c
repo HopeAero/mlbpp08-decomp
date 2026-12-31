@@ -1,5 +1,9 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct V571C28 { virtual void vf08(int); };
 #pragma cplusplus reset
@@ -19,9 +23,6 @@ extern void Pane_SetScaleX(void *, f32);
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern void Pane_SetPos(void *, void *);
 
-extern void Memory_Delete(void *);
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 #pragma cplusplus on
 class V571DE8 {
 public:
@@ -62,11 +63,8 @@ public:
     Ptr571 m_DC;
     Ptr571 m_E0;
 };
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void Pane_Create(void);
 extern "C" void Pane_Destroy(void *, s32);
-extern "C" void *Memory_New(u32);
-extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
@@ -107,7 +105,6 @@ extern struct Data148238 { s32 pad[4]; s32 a[12]; s32 b[0x28]; s32 c[8]; s32 d[8
 
 #pragma cplusplus reset
 
-void *Memory_New(u32);
 
 #pragma dont_inline on
 
@@ -401,11 +398,8 @@ extern "C" void *SeasonEnergyBar_Destroy(Unk571AEB *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void Pane_TryCast(void);
-extern "C" void Node_SetVisible(void);
 extern "C" void Pane_Update(void);
-extern "C" void Node_DrawEntry(void);
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_UpdateMatrix(void);
 extern "C" void Pane_ClearChanged(void);
 extern "C" void Pane_StartClip(void);

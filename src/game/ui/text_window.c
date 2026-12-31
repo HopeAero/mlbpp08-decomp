@@ -1,5 +1,10 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef struct {
@@ -72,8 +77,6 @@ extern s32 Text_GetEndLength(u16 *);
 extern s32 Text_GetEnglishWord(s32, s32);
 extern const u16 lbl_1_rodata_14CF2;
 extern u8 *gMiniMatch;
-extern void Memory_Free(void *);
-extern void *Heap_Alloc(void *, s32, s32);
 extern u8 gMem1Heap[];
 void *memset(void *, int, unsigned long);
 /* Work area of this module: freed, reallocated and cleared section by section. */
@@ -134,9 +137,6 @@ extern "C" {
 struct VObj2809DC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
 struct Hold2809DC { u8 pad[0xb4]; VObj2809DC *obj; };
 #pragma cplusplus reset
-extern void *Memory_NewInHeap(s32, s32);
-extern void *Task_Start(void *, void *, s32);
-extern void Memory_Delete(void *);
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -169,7 +169,6 @@ typedef struct Vec12 { s32 x, y, z; } Vec12;
 void TextWindow_RunStep(void *);
 float Engine_GetFrameTime(void);
 
-void* Engine_GetGraphics(void);
 extern f32 Graphics_GetFrameTime(void*);
 #pragma cplusplus on
 struct Ptmf27FB88 {
@@ -233,7 +232,6 @@ typedef struct {
     f32 f0, f1, f2, f3;
     u8 c0, c1, c2, c3, c4, c5, c6;
 } S27F408;
-void Screen_AttachNode(void *, void *);
 extern void TextWindow_Destroy(void);
 extern void TextWindow_Update(u8 *arg0);
 extern void TextWindow_End(u8 *arg0);
@@ -244,8 +242,6 @@ extern s32 TextWindow_DrawCode(void);
 extern s32 TextWindow_ReadCode(void);
 extern s32 TextWindow_WriteWordForNumber(void);
 extern void TextWindow_StartPage(void *arg0);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 const f32 lbl_1_rodata_230B0[4] = { 100.0f, 400.0f, 10.0f, 200.0f };
 /* the digits 0 to 9 and the minus sign of the game's font */
 typedef struct { u16 code[11]; } Digits281F68;
@@ -258,7 +254,6 @@ const u8 lbl_1_rodata_230DC[28] = {
 const u8 lbl_1_rodata_230F8[4] = { 255, 255, 0, 0 };
 
 void * TextWindow_Create(void * self_, void * parent, void * c_, void * d_, void * e_) {
-    void Screen_AttachNode(void *, void *);
     void TextWindow_StepStart(void *arg0);
     S27F408 * self = (S27F408 *)self_;
     s32 c = (s32)c_;

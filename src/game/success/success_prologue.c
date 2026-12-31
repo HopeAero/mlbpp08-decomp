@@ -1,5 +1,11 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 
 extern int Input_IsCancelPressed(int);
 #pragma cplusplus on
@@ -13,14 +19,11 @@ typedef void (*VF214AF8_0)(void *);
 typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
-extern void Picture_Load(void *, s32, u32);
 extern int Input_IsAcceptPressed(int);
 extern void *Picture_AddEmpty(void *);
 extern u8 lbl_1_data_5A210[8];
 extern void Pane_SetPosXY(void *, f32, f32);
 extern void* gSuccessAssessmentPage[];
-extern void Memory_Delete(void *);
-extern void UpdateTask_Destroy(void *, int);
 extern void Sound_Post(int);
 extern void Fade_SetFrames(int);
 extern void Pane_Create(void *);
@@ -66,11 +69,8 @@ extern f32 *Color_SetAlpha(f32 *, f32);
 extern f32 *Color_Copy(f32 *, f32 *);
 extern f32 *Math_SetFourFloats(f32 *, f32, f32, f32, f32);
 extern u8 Player_GetSkinColor(void *);
-extern void Node_SetAlphaTree(void *, f32);
 extern u8 lbl_1_bss_BA58[];
 extern void Fade_StartTo(f32);
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
 extern int FileList_IsLoaded(void *);
 extern void Quad_Destroy(void *, s32);
 extern f32 Fade_GetOpacity(void);
@@ -129,7 +129,6 @@ extern void Pane_SetClipping(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-extern void Screen_AttachNode(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -383,7 +382,6 @@ s32 SuccessPrologue_Finish(void *);
 void fn_1_212458(void *arg0, void *arg1) {
     s32 fn_1_B84E0(void *);
     void Task_GetCaller(void);
-    void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         Task_GetCaller();
     }
@@ -719,7 +717,7 @@ extern "C" void SuccessPrologue_Build(void *arg0) {
         o = ((void *(*)(void *))Pane_Create)(o);
     }
     p->x3C = o;
-    Screen_AttachNode(p->x3C, (s32)p->x38);
+    Screen_AttachNode(p->x3C, (void *)p->x38);
     Pane_SetRoot(p->x3C, 1);
     for (i = 0; i < 4; i++) {
         o = Memory_New(0xE0);
@@ -727,7 +725,7 @@ extern "C" void SuccessPrologue_Build(void *arg0) {
             o = ((void *(*)(void *))Pane_Create)(o);
         }
         p->x40[i] = o;
-        Screen_AttachNode(p->x40[i], (s32)p->x38);
+        Screen_AttachNode(p->x40[i], (void *)p->x38);
         Pane_SetRoot(p->x40[i], 1);
     }
     for (i = 0; i < 4; i++) {
@@ -778,7 +776,7 @@ extern "C" void SuccessPrologue_Build(void *arg0) {
     p->x7C = SuccessPrologue_CreateButton(p, p->x40[3], (void *)lbl_1_data_5A254[0], (void *)lbl_1_data_5A260[5]);
     p->x80 = SuccessPrologue_CreateButton(p, p->x40[3], (void *)lbl_1_data_5A254[1], (void *)lbl_1_data_5A260[6]);
     p->x84 = SuccessPrologue_CreateButton(p, p->x40[3], (void *)lbl_1_data_5A254[2], (void *)lbl_1_data_5A260[7]);
-    Screen_AttachNode(p->xA0, (s32)p->x3C);
+    Screen_AttachNode(p->xA0, (void *)p->x3C);
     Quad_SetRect(p->xA0, Math_SetRect(rect.v, 0.0f, 0.0f, 512.0f, 448.0f));
     Color_Copy(b0.v, Math_SetFourFloats(a0.v, 0.0f, 0.0f, 0.0f, 1.0f));
     Quad_SetCornerColor(p->xA0, 0, Color_SetAlpha(b0.v, 1.0f));
@@ -1024,7 +1022,6 @@ void* SuccessAssessmentPage_Destroy(void* arg0, int arg1) {
 void fn_1_213BB8(void *arg0, void *arg1) {
     s32 fn_1_B84E0(void *);
     void Task_GetCaller(void);
-    void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         Task_GetCaller();
     }
@@ -1207,7 +1204,6 @@ extern "C" void SuccessBlinkWindow_StopBlink(void);
 extern "C" void SuccessBlinkWindow_UpdateBlinks(void);
 extern "C" void SuccessBlinkWindow_UpdateSlides(void);
 extern "C" void fn_1_1EF9B0(void);
-extern "C" void UpdateTask_TryCast(void);
 void * lbl_1_data_5A30C[7] = {
     0, 0, (void *)SuccessPrologue_Destroy, (void *)UpdateTask_TryCast, (void *)fn_1_212458, (void *)SuccessPrologue_Update,
     (void *)SuccessPrologue_Release

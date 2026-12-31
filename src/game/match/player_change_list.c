@@ -1,5 +1,8 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -46,7 +49,6 @@ struct VDelObj {
     virtual void vf10(s32 arg);
 };
 #pragma cplusplus reset
-extern void *Task_Start(void *, void *, s32);
 extern void *CommentaryTask_Get(void);
 extern void *Stadium_Get(void);
 extern void FieldScene_RequestFiles(void *);
@@ -303,9 +305,7 @@ static inline void Fn2AD32CSet(f32 *d, f32 x, f32 y, f32 z, f32 w) {
 /* Opens the scene that shows who comes into the match. */
 void* PlayerChangeScene_Open(void* arg0, void* arg1) {
     extern void* lbl_1_bss_EB00[];
-    extern void* Memory_New(u32);
     extern void* PlayerChangeScene_Create(void*, void*);
-    extern void* Task_Start(void*, void*, s32);
     void* p;
     if (lbl_1_bss_EB00[0] != 0) {
         return lbl_1_bss_EB00[0];
@@ -324,7 +324,6 @@ void* PlayerChangeScene_Open(void* arg0, void* arg1) {
 /* Closes the scene that shows who comes into the match. */
 void PlayerChangeScene_Close(void) {
     extern void* lbl_1_bss_EB00[];
-    extern void Task_Kill(void*);
     if (lbl_1_bss_EB00[0] != 0) {
         if (lbl_1_bss_EB00[0] != 0) {
             Task_Kill(lbl_1_bss_EB00[0]);
@@ -636,8 +635,6 @@ void PlayerChangeScene_Build(u8 *self) {
 #pragma use_lmw_stmw reset
 
 extern void PlayerChangeScene_Destroy(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 extern void FieldScene_RunState(void);
 extern int FieldScene_CreateNodes();
 extern void FieldScene_CreateCamera(void);

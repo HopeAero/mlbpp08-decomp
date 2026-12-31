@@ -1,5 +1,8 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 extern "C" void Vec_AddSelf(void *, void *);
@@ -52,7 +55,6 @@ extern void AmbientLight_Destroy(void *, int);
 extern void Camera_Destroy(void *, int);
 extern void Scene_Destroy(void *, int);
 extern void ModelSet_Destroy(void *, int);
-extern void UpdateTask_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Screen_AttachNode(void *, s32);
 
@@ -150,7 +152,6 @@ static inline void S115E10_call(S115E10 *p) {
 
 extern __declspec(section ".data") u32 lbl_1_bss_8310;
 
-extern void Memory_Delete(void*);
 #pragma cplusplus on
 class SeqOwner { public: u8 pad0; };
 typedef void (SeqOwner::*SeqOwnerFn)();
@@ -431,7 +432,6 @@ static inline u8 *Unk107CD4_Skip4(u8 *x) { return x + 4; }
 #pragma scheduling reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -469,7 +469,6 @@ extern "C" void Memory_Delete(void *);
 #pragma optimize_for_size off
 
 #pragma optimize_for_size reset
-extern void UpdateTask_Destroy(void *, int);
 
 #pragma optimize_for_size reset
 
@@ -683,7 +682,6 @@ typedef struct BitPacker8300 {
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void *);
 
 #pragma scheduling on
 
@@ -815,7 +813,6 @@ static void lean14C794(f32 *v) {
 
 extern void *lbl_1_data_1EB88[];
 extern void *CharacterViewModel_Create(void *);
-extern void Node_Init(void *);
 extern void ModelNode_Init(void *);
 extern void Quat_Create(void *);
 
@@ -1614,8 +1611,6 @@ extern "C" {
 
 extern void Model_GetBonePosition(void *, void *, s32);
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_1EB88[8] = {
     0, 0, (void *)CharacterView_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)CharacterView_RunStep,
     (void *)fn_1_14CB5C, 0

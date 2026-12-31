@@ -1,10 +1,13 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void SuccessCharMake_ListFormGroups(u8 *arg0);
 extern void SuccessCharMake_DrawOptions(void *arg0, s32 arg1);
-extern void *SurfBuilder_Create(s32);
-extern void *SurfBuilder_Build(void *, s32);
 extern void *SuccessPage_CreateButton(void *, void *, void *, u32, s32);
 extern void SuccessCharMake_OpenPage(void *);
 extern void SuccessCharMake_ShowPosition(void *, s32);
@@ -16,11 +19,9 @@ struct VObj1C068C {
 };
 #pragma cplusplus reset
 extern void FileList_Load(void *);
-extern void Picture_Load(void *, s32, s32);
 extern u8 lbl_1_bss_BA58[];
 extern void SuccessWindow_Create(void *, void *);
 extern void Task_Kill(s32);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
@@ -38,8 +39,6 @@ extern s32 SuccessCharMake_GetFormGroup(s32, s32);
 extern u16 lbl_1_data_45728[];
 extern int Save_IsUnlocked(int);
 
-extern void Memory_Delete(void *);
-
 #pragma cplusplus on
 struct MenuStateObj {
     virtual void vf08();
@@ -54,7 +53,6 @@ struct MenuStateObj {
 #pragma cplusplus reset
 
 extern void SuccessPage_Create(void *, void *, void *);
-extern void *Memory_New(u32);
 extern void *Task_Start(void *, void *, s32);
 extern s32 gSuccessGameOver[2];
 extern s32 lbl_1_data_45658[];
@@ -87,13 +85,6 @@ extern s32 Input_IsLeftPressed(s32);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
-extern void Memory_Delete(void*);
-
-#pragma cplusplus on
-extern "C" void UpdateTask_OnMessage(void *, void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -241,7 +232,6 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -281,10 +271,6 @@ extern "C" void Memory_Delete(void *);
 #pragma opt_propagation off
 #pragma opt_propagation reset
 
-void Memory_Delete(void *);
-
-extern void Memory_Delete(void *);
-
 extern void *SuccessCharMake_Create(void *, void *);
 
 extern void SuccessGameOver_Build(void *arg0);
@@ -296,7 +282,6 @@ extern void SuccessPage_Release(void);
 extern void SuccessPage_Update(void);
 extern void fn_1_1F1530(void);
 extern void fn_1_1F1700(void);
-extern void UpdateTask_TryCast(void);
 
 /* Sets up the Game Over scene, with the uniform of the team he plays in. */
 void *SuccessGameOver_Create(void *arg0, void *arg1) {
@@ -385,7 +370,6 @@ s32 SuccessGameOver_Update(void *arg0) {
 }
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" s32 Node_SetAlphaTree(...);
 extern "C" u8 Player_GetSkinColor(void *arg0);
 extern "C" void Fade_StartTo(f32);
 extern "C" void Fade_SetFrames(s32);
@@ -758,7 +742,6 @@ void *SuccessCharMake_Destroy(void *arg0, int arg1) {
 void SuccessCharMake_ForgetChild(void *arg0, void *arg1) {
     extern s32 fn_1_B84E0(void *);
     extern void *Task_GetCaller(void);
-    extern void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         if (Task_GetCaller() == M2C_FIELD(arg0, void **, 0x60)) {
             M2C_FIELD(arg0, void **, 0x60) = 0;

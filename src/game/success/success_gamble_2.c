@@ -1,5 +1,7 @@
 /* Functions from 0x0020F2C4 to 0x00211CCC of ovl_main. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/picture.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -28,10 +30,7 @@ extern s8 lbl_1_bss_B983;
 extern s16 gSuccessBoostCosts[];
 extern void SuccessBoostMenu_ApplyAbility(void *);
 
-extern int SurfBuilder_Create(int);
 
-extern s32 SurfBuilder_Build(s32, s32);
-extern void Picture_SetData(s32, s32);
 
 extern u8 lbl_1_bss_E850[];
 extern u32 SuccessItem_IsOwned(void *, int);
@@ -342,8 +341,6 @@ extern s8 lbl_1_bss_B978[];
 
 #pragma cplusplus on
 extern "C" {
-int SurfBuilder_Create(int);
-s32 SurfBuilder_Build(s32, s32);
 }
 #pragma cplusplus reset
 

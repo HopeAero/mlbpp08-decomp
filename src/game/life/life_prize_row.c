@@ -1,5 +1,10 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 typedef struct Fn4A2A60Obj {
@@ -50,23 +55,14 @@ static inline void SetStat4ADD94(Stats4ADD94 *s, s32 i, u8 v) { s->v[i] = v; }
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern void Picture_Create(void *);
 extern void Pane_Draw(void *);
 static inline s32 get49C420(s32 *p) { return p[3]; }
-extern void Memory_Delete(void *);
 typedef struct V3_49B5D4 { s32 x, y, z; } V3_49B5D4;
 static inline void cpv3_49B5D4(V3_49B5D4 *d, const V3_49B5D4 *s) { *d = *s; }
-extern void Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Load(void *, s32, s32);
 extern void Layout_LoadPoint(f32 *, s32, s32);
 extern void Math_ClearVec4(void *);
 extern s32 Pane_SetPos();
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern void SurfBuilder_Clear(void *);
 
 // The sequence data precedes five nonvirtual member-function descriptors.
 #pragma force_active on
@@ -78,8 +74,6 @@ struct fn_1_49E8A0_child {
 #pragma cplusplus reset
 extern s32 LifeSeason_GetStartKind(void);
 
-extern void Screen_AttachNode(void *, void *);
-extern void *Memory_New(u32);
 
 #pragma use_lmw_stmw on
 
@@ -144,7 +138,6 @@ void *LifePrizeRow_New(void *arg0, void *arg1, void *arg2) {
 }
 
 extern void *lbl_1_data_13CD08[];
-extern void Screen_DetachNode(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 void *LifePrizeRow_Create(void *arg0) {
     Pane_Create(arg0);
@@ -255,9 +248,6 @@ extern "C" void LifePrizeRow_Build(u8 *self, u32 kind, s32 n)
 #pragma cplusplus reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_13CD08[16] = {

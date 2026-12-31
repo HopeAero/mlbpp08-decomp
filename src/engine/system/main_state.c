@@ -1,5 +1,6 @@
 /* Functions from 0x8005E4C4 to 0x8005F370. */
 #include "common.h"
+#include "engine/memory.h"
 
 
 typedef s32 (*StateFunc8005E934)(s32, s32);
@@ -16,7 +17,6 @@ extern s32 gMainDisplay;
 extern s32 lbl_8031AF60;
 extern s32 gDiscErrorKind;
 extern u8 gDiscErrorActive;
-void *Memory_New(s32);
 void Engine_GetPad(void);
 void Engine_GetFiles(void);
 void PadManager_Update(void);

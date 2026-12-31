@@ -1,5 +1,7 @@
 /* The ball in play: it flies, bounces, rolls, hits the walls, and is thrown. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma function_align 4
@@ -327,8 +329,6 @@ s8 Traits_HasPowerHitter(void *);
 s16 Bases_GetRunnerFlags(void);
 void CommentaryTask_UpdateBall(void *); void CommentaryTask_CallMissedBall(void *); void CommentaryTask_SetBigMoment(void *); void CommentaryTask_CallFairBall(void *); void CommentaryTask_CallBounce(void *);
 void CommentaryTask_UpdateFlyingBall(void *); void CommentaryTask_UpdateRollingBall(void *); void CommentaryTask_CallOverthrow(void *, s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void Umpire_ShowCallText(s32);
 void Ballpark_SetCrowdMood(void *, s32);
 void Play_RaiseDust(f32, f32);

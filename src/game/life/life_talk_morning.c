@@ -1,5 +1,6 @@
 /* Functions from 0x00477F8C to 0x0047E348 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 typedef struct UnkBits_1_3A0 {
     u32 unk0;
     u32 unk4_0 : 12;
@@ -20,7 +21,6 @@ void LifeTalk_QueueStory(s32, s32);
 extern void *LifeDay_GetFlags(void);
 int LifeDayFlags_IsFormHeld(void *);
 void LifeDayFlags_SetFormHeld(void *, int);
-extern void Memory_Delete(void *);
 s32 *LifeAwardLineList_FindEntry(void *, u32);
 
 #pragma cplusplus on

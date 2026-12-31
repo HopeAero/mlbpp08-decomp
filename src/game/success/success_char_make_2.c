@@ -1,5 +1,10 @@
 /* Functions from 0x001C0FEC to 0x001C1630 of ovl_main. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VObj1C0FEC {
@@ -10,8 +15,6 @@ struct VObj1C0FEC {
     virtual s32 vf34();
 };
 #pragma cplusplus reset
-extern void *SurfBuilder_Create(s32);
-extern void *SurfBuilder_Build(void *, s32);
 extern void fn_1_1F044C(void *, s32, void *);
 extern u32 lbl_1_data_46250[];
 extern void SuccessWindow_AddTitleBar(void *, void *);
@@ -25,10 +28,7 @@ struct V1B2C8C { virtual void vf08(); virtual void vf0C(); virtual void vf10(int
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
-extern void Node_SetAlpha(void *, f32);
-extern void Picture_SetData(void *, void *);
 
-extern void *Memory_NewInHeap(s32, s32);
 extern u32 SuccessDataMenu_Slide(void*, int);
 #pragma cplusplus on
 struct fn_1_1BE5A8_obj {
@@ -36,9 +36,7 @@ struct fn_1_1BE5A8_obj {
 };
 #pragma cplusplus reset
 
-extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 
-extern void *Task_Start(void *, void *, s32);
 extern u8 lbl_1_bss_BA58[];
 #pragma cplusplus on
 struct fn_1_1B9E18_cls {
@@ -82,7 +80,6 @@ extern "C" void *CursorFrame_New(s32, s32);
 
 #pragma cplusplus reset
 
-extern "C" void *Memory_NewInHeap(s32, s32);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -226,7 +223,6 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -273,7 +269,6 @@ extern void *Memory_NewInHeap(s32, s32);
 
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw off
@@ -282,7 +277,6 @@ extern void *Memory_NewInHeap(s32, s32);
 
 #pragma use_lmw_stmw reset
 
-extern s16 *Layout_GetPlace(s32, s32);
 
 #pragma opt_propagation off
 
@@ -317,17 +311,14 @@ extern s16 *Layout_GetPlace(s32, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s16 *Layout_GetPlace(s32, s32);
 
 #pragma cplusplus on
-extern "C" void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
 
 extern "C" void *Picture_AddEmpty(void *arg0);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
-extern void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -376,7 +367,6 @@ extern void *Picture_AddEmpty(void *);
 
 extern void SuccessDataMenu_PlaceMark(void *, s32);
 
-extern s16 *Layout_GetPlace(s32, s32);
 void *SuccessMain_Create(void *);
 
 #pragma cplusplus on
@@ -410,9 +400,7 @@ extern "C" void SuccessDataMenu_Build(u8 *arg0) {
     void SuccessDataMenu_DrawTitle(u8 *);
     void SuccessDataMenu_PlaceMark(void *, s32);
     void *Picture_AddEmpty(void *);
-    void *SurfBuilder_Create(s32);
     void fn_1_1F044C(void *, s32, void *);
-    void *SurfBuilder_Build(void *, s32);
     void *CursorFrame_New(s32, s32);
     void CursorFrame_SetSize(void *, f32, f32);
     void *obj;

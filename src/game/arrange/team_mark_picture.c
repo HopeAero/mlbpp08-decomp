@@ -1,5 +1,9 @@
 /* Functions from 0x00048DB4 to 0x00050F38 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef struct {
@@ -48,10 +52,7 @@ public:
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void *Picture_Create(void *);
 extern void *lbl_1_data_48A0[16];
-extern "C" void *Memory_NewInHeap(u32, s32);
 static s32 ids48[38] = {
 344,
 345,
@@ -188,8 +189,6 @@ struct Obj48DB4b {
 extern "C" {
 extern s32 Surf_Create(s32, void *, s32, void *, s32);
 extern void Surf_SetAllQuads(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void Picture_SetLinearFilter(void *, s32);
-extern void Picture_SetData(void *, void *);
 }
 #pragma opt_common_subs on
 #pragma optimization_level 4
@@ -231,14 +230,9 @@ extern "C" void *TeamMarkPicture_Create(void *arg0, s32 index) {
 #pragma optimization_level reset
 #pragma cplusplus reset
 
-void *Picture_Create(void *);
 
 extern void *lbl_1_data_48A0[16];
 extern void *lbl_1_data_48E0[16];
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void *);
-extern void *Memory_NewInHeap(u32, s32);
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 /* Frees the big picture of a team mark. */
 extern "C" void *TeamMarkPicture_Destroy(void *arg0, s32 arg1) {
@@ -378,9 +372,6 @@ extern "C" void *TeamMark_CreateOtherIn(void *arg0, s32 arg1) {
 
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void TeamMark_Build(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

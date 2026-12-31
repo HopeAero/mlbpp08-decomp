@@ -1,5 +1,8 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
@@ -52,8 +55,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     return *(u16 *)(node + 0xC + off * 2);
 }
 extern u8 *gMatch;
-void Screen_AttachNode(void *, void *);
-extern void *Memory_New(u32);
 extern u8 *gGameState;
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
@@ -217,7 +218,6 @@ typedef struct Entry4E2724 {
 #pragma opt_loop_invariants off
 typedef struct V4E2A48 { f32 x, y, z, w; V4E2A48() {} V4E2A48(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; } } __attribute__((aligned(16))) V4E2A48;
 extern "C" {
-extern void *Memory_New(u32);
 static inline u8 G4E2A48(u8 *p) { return p[0x57]; }
 }
 
@@ -236,7 +236,6 @@ s32 fn_1_4E3630(u32);
 }
 typedef s32 (*Fn4E36C8)(u32);
 extern Fn4E36C8 lbl_1_data_141758[4] ;
-extern "C" void *Engine_GetPad();
 extern "C" VOwn4E36C8 *PadManager_GetRemote(void *, s32);
 extern "C" VOwn4E36C8 *PadManager_GetGcPad(void *, s32);
 extern "C" void *Buttons_Get();

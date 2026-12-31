@@ -1,5 +1,8 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 const f32 cStep6A2024[2] = { 0.04f, -0.04f };
@@ -17,9 +20,6 @@ public:
 #pragma cplusplus reset
 extern void *lbl_1_data_160110[];
 extern void *lbl_1_data_16011C[];
-#pragma cplusplus on
-extern "C" void Node_SetAlphaTree(void *, f32);
-#pragma cplusplus reset
 typedef struct Chunk6A28F4 {
     void *vtbl;
     u32 count;
@@ -76,7 +76,6 @@ struct O6A3144 {
 };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class Obj6A041C {
 public:
@@ -122,9 +121,7 @@ public:
     virtual void v25();
     virtual void v26(s32, s32, s32);
 };
-extern "C" void *Memory_New(s32);
 extern "C" void *MatchBonusList_Create(void *);
-extern "C" void Task_Start(void *, void *, s32);
 typedef void (Obj6A0A98::*Obj6A0A98Fn)();
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -137,8 +134,6 @@ typedef void (Obj6A1254::*Obj6A1254Fn)();
 typedef struct Pt6A13D8 { s32 a, b; } Pt6A13D8;
 typedef struct Rect6A13D8 { Pt6A13D8 p, q; } __attribute__((aligned(16))) Rect6A13D8;
 #pragma cplusplus reset
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
 extern void *MatchBonusList_Create(void *);
 
 #pragma cplusplus on
@@ -361,8 +356,6 @@ s32 BonusMarkEffect_IsPulsing(void *arg0) {
 #pragma inline_max_size(2000)
 #pragma inline_max_total_size(10000)
 #pragma cplusplus on
-extern "C" f32 Node_GetAlpha(void *);
-extern "C" void *Memory_NewInHeap(u32, s32);
 struct E6A2444 {
     void *p;
     f32 v;

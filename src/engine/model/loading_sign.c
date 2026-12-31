@@ -1,5 +1,8 @@
 /* Functions from 0x8000F7C4 to 0x80010B40. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "draw_passes.h"
 
@@ -15,20 +18,14 @@ void Node_SetAlpha(void *, f32);
 extern void *LoadingSign_Destroy(u8 *arg0, s32 arg1);
 extern void LoadingSign_Update(void *arg0);
 extern void LoadingSign_End(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 
 #pragma cplusplus on
 class Unk8000F904Del { public: virtual ~Unk8000F904Del(); };
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void Memory_Delete(void **);
 #pragma cplusplus reset
 
 void *LoadingSign_Init(void *p, s32 arg1);
 void *LoadingSign_Create(void *arg0, s32 arg1) {
     void Node_Attach(void *);
-    void *Memory_NewInHeap(s32, s32);
     void Node_Attach_80010A64(void *, void *);
     void LoadingSign_Build(void *);
     extern void *gLoadingSign;
@@ -58,13 +55,10 @@ void *LoadingSign_Create(void *arg0, s32 arg1) {
 }
 
 void *LoadingSign_Init(void *p, s32 arg1) {
-    extern void UpdateTask_Create(void *);
     extern void Node_Init(void *, void *);
     extern void Scene_Init(void *);
     extern void Camera_Create(void *);
     extern void Node3D_Init(void *);
-    extern void Picture_Create(void *);
-    extern void Picture_Destroy(void *, s32);
     extern void __construct_array(void *, void *, void *, s32, s32);
     extern void *lbl_80146400[];
     extern void *gLoadingSign;
@@ -97,12 +91,10 @@ void *LoadingSign_Init(void *p, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" void Picture_Destroy(void *, s32);
 extern "C" void Node3D_Destroy(void *, s32);
 extern "C" void Camera_Destroy(void *, s32);
 extern "C" void Scene_Destroy(void *, s32);
 extern "C" void Node_Destroy(void *, s32);
-extern "C" void UpdateTask_Destroy(void *, s32);
 extern void *lbl_80146400[];
 #pragma push
 #pragma use_lmw_stmw on
@@ -331,7 +323,6 @@ extern "C" void LoadingSign_BuildLetters(void *arg0) {
 struct V10208 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 extern "C" s32 Engine_GetFiles(void);
 extern "C" s32 FileLoader_IsLoaded(s32, s32);
-extern "C" void Picture_Load(void *, s32, u32);
 extern "C" s32 Random_GetSecondRange(s32, s32);
 extern "C" void Node3D_SetX(void *, f32);
 extern "C" void LoadingSign_Reset(u8 *);

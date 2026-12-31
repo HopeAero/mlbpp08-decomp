@@ -1,5 +1,11 @@
 /* Functions from 0x001A3E6C to 0x001A674C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(void *, s32);
@@ -9,15 +15,12 @@ void LineupMenu_Build(void *);
 void PitchResult_ShowChosen(void *);
 void MenuScreen_Refresh(void *);
 void PitchResult_PlaceCursors(void *);
-void *Memory_New(u32);
-void Task_Start(void *, void *, s32);
 void *ProfileMatchSave_Create(void *);
 void MenuScreen_Create(void *);
 void ProfileMatch_Create(void *);
 s32 ProfileMatch_IsCounted(void *);
 void ProfileMatch_Destroy(void *, s32);
 void MenuScreen_Destroy(void *, s32);
-void Memory_Delete(void *);
 s32 Window_IsMoving(void *);
 void Screen_ShowHelpBar(void *, s32);
 extern void *lbl_1_data_3F9B8[];
@@ -114,7 +117,6 @@ void *TableCellList_Destroy(void *, s32);
 struct V1A47AC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 #pragma cplusplus reset
 void Picture_Destroy(void *, s32);
-void Memory_Delete(void *);
 void StretchBar_Layout(void *);
 
 extern void *TableCellList_DestroyLink(void*, int);
@@ -322,7 +324,6 @@ extern "C" void ProfileMatchSave_WaitAnswer(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-void *Memory_New(u32);
 void *TableRow_Create(void *);
 void Screen_AttachNode(void *, s32);
 void TableRow_AttachPicture(void *);
@@ -868,8 +869,6 @@ s32 Input_IsPreviousTabPressed(s32);
 s32 Input_IsNextTabPressed(s32);
 s32 Input_IsMinusPressed_7A500(s32);
 s32 PitchResult_UpdateScroll(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 }
 #pragma cplusplus reset
 void PitchResult_Update(void *arg0) {
@@ -927,8 +926,6 @@ void PitchResult_PlaceCursors(void *);
 void PitchResult_ShowChosen(void *);
 void PitchResult_ScrollDown(void *);
 s32 PitchResult_HasRowsAbove(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 extern void Math_CopyVec4_F118(void *, void *);
 s32 ListCursor_GetIndex(void *);
 #pragma cplusplus on
@@ -1599,13 +1596,9 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_F68F0(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_14120[4] = { 10.0f, 160.0f, 108.0f, 412.0f };
 void *lbl_1_data_3F9B8[56] = {
     0, 0, (void *)ProfileMatchSave_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

@@ -1,5 +1,13 @@
 /* Functions from 0x002C4774 to 0x002DA6E8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void *memset(void *, int, unsigned long);
 typedef struct { u8 pad[0xC]; s32 unkC; s32 unk10; u32 count; u16 v[16]; } S2C712C;
@@ -36,8 +44,6 @@ typedef struct { s32 v[6]; } T2D5E28;
 extern s32 Window_IsMoving(void *);
 extern s32 TransferWindow_IsAccepted(void *);
 extern u32 TransferWindow_GetChoice(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void *PlayerMoveMenu_GetBlankPlayer(s32);
 extern void Player_Copy(void *, void *);
 extern void *SavedPlayersStore_GetPlayer(void *, s32, s32);
@@ -136,7 +142,6 @@ public:
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
 #pragma cplusplus reset
-extern void Picture_Create(void *);
 extern void *__construct_array(void *, void *, void *, s32, s32);
 extern void Player_Create(void *);
 void *PlayerMovePage_Destroy(void *, int);
@@ -163,12 +168,9 @@ void PlayerMoveMenu_DeletePlayers(void *);
 extern s32 TransferWindow_IsYesChosen(void *);
 extern void Player_Destroy(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Picture_Destroy(void *, s32);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 extern void MenuScreen_Init(void *);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 
 extern void MenuScreen_Destroy(void *, s32);
 static inline void del2C4F78(VDelObj2C4F78 **pp) {
@@ -550,7 +552,6 @@ void *PlayerMovePage_Create(void *arg0) {
 
 #pragma dont_inline reset
 
-int Memory_Delete(void *);
 void *PlayerMovePage_Destroy(register void *arg0, register int arg1) {
     if (arg0 != 0) {
         Pane_Destroy(arg0, -1);
@@ -752,15 +753,7 @@ extern void Screen_AddHelpItem(void *, s32);
 extern void *Screen_CreatePanel(void *, s32);
 extern void Panel_SetPalette(void *, s32);
 extern void *MessageWindow_New(void *, s32, s32);
-extern void Screen_AttachNode(void *, void *);
 extern s32 Input_GetButtonPicture(s32, s32);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern s16 *Layout_GetPlace(s32, s32);
-extern void Picture_Load(void *, s32, s32);
-extern void Picture_SetData(void *, void *);
 extern void Math_CopyVec4_F118(f32 *, f32 *);
 extern void *PlayerPlate_New(void *, s32);
 extern s16 PlayerPlate_GetWidth(void);
@@ -1167,8 +1160,6 @@ s32 Input_IsDownPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsDataPressed(s32);
 void *fn_1_E4E08(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 }
 extern "C" s32 PlayerMoveMenu_UpdateGrid(void *self_) {
     Screen_2D31F0 *self;
@@ -2207,8 +2198,6 @@ extern "C" void PlayerMoveMenu_ShowBlankPage(void *unused, s32 mode, u8 *arr, s3
 
 #pragma cplusplus on
 extern "C" void *Picture_ResolveData(s32, s32);
-extern "C" void Picture_SetAutoPos(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void PlayerMoveMenu_SetListState(void *self, s32 idx, void *type) {
     if ((u32)type - 4 <= 1) {
         ((S2D5E28 *)self)->e[idx].obj.vf10(0);
@@ -4117,7 +4106,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_25478[4] = { 183.0f, 477.0f, 448.0f, 0.0f };
 void *lbl_1_data_739EC[55] = {
     0, 0, (void *)PlayerMoveMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

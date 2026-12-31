@@ -1,5 +1,7 @@
 /* Functions from 0x006912E8 to 0x006996F8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -8,7 +10,6 @@ extern void* lbl_1_bss_22AB8[];
 extern void *SeasonSceneQueue_Create(void *);
 extern int Finance_GetMoney(void);
 extern s32 Pane_SetPos(void *);
-extern void *Memory_New(u32);
 #pragma optimize_for_size on
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void NumberText_SetColor(void *, s32);
@@ -58,7 +59,6 @@ void FinanceDisplay_SetCategoryLabel(void *arg0, s32 arg1, s32 arg2);
 
 extern s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern void Picture_Load(void *, s32, u32);
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -103,7 +103,6 @@ void NumberText_SetAlign(void *, s32);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetColor(void *, s32);
 s32 Pane_SetPos(void *);
-void *Memory_New(u32);
 
 #pragma inline_depth(smart)
 #pragma dont_inline reset
@@ -174,7 +173,6 @@ extern "C" void FinanceDisplay_Build(void *self_) {
     extern void Window_AddTextArray(void *, s32, u32 *, u32, s32, s32);
     extern void NumberText_SetSymbol(void *, s32);
     extern void Pane_SetPosXY(void *, f32, f32);
-    extern void Picture_SetAutoPos(void *, s32);
     u8 *self = (u8 *)self_;
     s32 n[3] = { 0, 2, 4 };
     u32 q0[2] = { 0x400000ec, 0x400000f0 };

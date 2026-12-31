@@ -1,5 +1,12 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V716F34 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14(s32); };
@@ -57,9 +64,6 @@ static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
 extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
-extern void Node_SetAlpha(void *, f32);
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 extern u8 *gMatch;
 extern u8 *gGameState;
 
@@ -89,7 +93,6 @@ public:
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 void* Scene_GetManager(void);
-extern void Memory_Delete(void *);
 extern s32 Scene_AreFilesLoaded(void*);
 void Scene_SetFiles(void *, void *, s32);
 extern void StepState_Create(void *);
@@ -97,8 +100,6 @@ extern void StepState_Set(void *, s32);
 
 extern void Scene_Init(void *);
 extern void Camera_Create(void *);
-extern void *Engine_GetRootNode(void);
-extern void Screen_AttachNode(void *, void *);
 extern void Fade_SetColor(s32, s32, s32);
 extern void Fade_StartTo(f32);
 
@@ -189,8 +190,6 @@ void StepState_Set(void *, s32);
 void Quad_Create(void *);
 void Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void fn_80061910(s32);
 void Fade_SetColor(s32, s32, s32);
 void Fade_StartTo(f32);
@@ -251,7 +250,6 @@ extern "C" void *fn_1_7150A0(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
-void Screen_DetachNode(void *);
 void __destroy_arr(void *, void *, s32, s32);
 void Quad_Destroy(void *, s32);
 void StepState_Destroy(void *, s32);
@@ -259,7 +257,6 @@ void Node3D_Destroy(void *, s32);
 void Camera_Destroy(void *, s32);
 void Scene_Destroy(void *, s32);
 void ScreenBase_Destroy(void *, s32);
-void Memory_Delete(void *);
 }
 extern "C" void *fn_1_715254(Title_7150A0 *self, s32 arg1) {
     if (self != 0) {
@@ -345,8 +342,6 @@ void fn_1_7154E4(void *arg0) {
 void fn_1_71552C(void) { Scene_AreFilesLoaded(Scene_GetManager()); }
 
 void fn_1_715550(u8 *arg0) {
-    extern void *Engine_GetRootNode(void);
-    extern void Screen_AttachNode(void *, void *);
     extern void *Math_SetVec4(f32 *, f32, f32, f32);
     extern void Fade_UncoverFrom(s32, s32, s32, s32);
     extern void Camera_SetLookAt(void *, void *, void *, void *);
@@ -384,15 +379,11 @@ void fn_1_716F34(void *);
 void fn_1_717030(void *);
 s32 Input_IsFinishPressed(s32);
 s32 Input_IsAcceptPressed(s32);
-void *Engine_GetPad(void);
 void *PadManager_GetMergedPad(void *, s32);
 void *PadManager_GetRemote(void *, s32);
 void ***PadManager_GetGcPad(void *, s32);
 s32 MergedPad_IsGcPadConnected(void *);
 s32 Remote_GetDeviceKind(void *);
-void Node_SetAlphaTree(void *, f32);
-f32 Node_GetAlpha(void *);
-void Node_SetAlpha(void *, f32);
 void ModeLoader_Get(void);
 void fn_1_AC040(void);
 void fn_1_AC050(void);
@@ -435,7 +426,6 @@ extern "C" void ScreenBase_HideSheetLayer(void);
 extern "C" void ScreenBase_ShowMainLayers(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 u16 titleMessage_715DE0[130] = {
     228, 257, 0, 276, 266, 272, 0, 267, 269, 256, 257, 256, 269, 0, 272, 270, 260, 265, 258, 0, 271, 259, 256, 0,
     233, 260, 265, 271, 256, 265, 255, 266, 0, 226, 252, 264, 256, 222, 272, 253, 256, 0, 222, 266, 265, 271, 269,
@@ -599,7 +589,6 @@ void fn_1_715D44(u8 *arg0) {
 #pragma cplusplus on
 typedef struct Vec4_715DE0 { f32 x, y, z, w; } Vec4_715DE0 __attribute__((aligned(16)));
 extern "C" {
-void Screen_AttachNode(void *, void *);
 void Picture_Load(void *, s32, void *);
 Node_7150A0 *PictureModel_New(void *, s32, s32, f32, f32, s32);
 void Node3D_SetIgnoreParent(void *, s32);
@@ -925,7 +914,6 @@ extern "C" void fn_1_7167B8(Title_7150A0 *self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Node_SetAlphaTree(void *, f32);
 extern "C" void Node3D_SetUniformScale(void *, f32);
 extern "C" void Node3D_SetRotationZ(void *, f32);
 extern "C" void Node3D_SetRotationY(void *, f32);
@@ -991,7 +979,6 @@ f32 fn_1_716EEC(void *arg0, f32 x) {
     return x;
 }
 
-extern void *Engine_GetPad(void);
 extern void *PadManager_GetMergedPad(void *, s32);
 extern s32 MergedPad_IsGcPadConnected(void *);
 extern void ***PadManager_GetGcPad(void *, s32);
@@ -1024,7 +1011,6 @@ extern "C" void fn_1_716F34(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *Engine_GetPad(void);
 extern "C" void *PadManager_GetMergedPad(void *, s32);
 extern "C" s32 MergedPad_IsGcPadConnected(void *);
 extern "C" void *PadManager_GetRemote(void *, s32);

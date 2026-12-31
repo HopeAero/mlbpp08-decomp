@@ -1,5 +1,9 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
@@ -59,7 +63,6 @@ extern void PictureHolder_Destroy(void *, s32);
 extern void WindowHolder_Destroy(void *, s32);
 extern void Memory_DestroyHolder(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
 extern void *NumberTextHolder_Access(void *);
 extern void *fn_1_63BAEC(void *);
 extern s32 Growth_HasTrait(void *, s32);
@@ -130,7 +133,6 @@ public:
     u8 pad0[0x38];
     int state;
 };
-extern "C" void *Memory_New(s32);
 typedef void (Obj6A0A98::*Obj6A0A98Fn)();
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -144,7 +146,6 @@ typedef struct Pt6A13D8 { s32 a, b; } Pt6A13D8;
 typedef struct Rect6A13D8 { Pt6A13D8 p, q; } __attribute__((aligned(16))) Rect6A13D8;
 extern "C" void Pane_Draw(void *);
 #pragma cplusplus reset
-extern void *Memory_New(s32);
 #pragma cplusplus on
 class V6A6918 {
 public:
@@ -239,7 +240,6 @@ extern void Window_AddText(void *, s32, u32, s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern void NumberText_SetColor(void *, s32);
-extern void Picture_Load(void *, s32, s32);
 
 #pragma cplusplus on
 class VObj08 {
@@ -274,7 +274,6 @@ extern void *PlayerTable_GetById(void *);
 
 #pragma dont_inline reset
 
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -327,7 +326,6 @@ extern "C" {
 
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 
 #pragma cplusplus on
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
@@ -338,7 +336,6 @@ extern "C" void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus reset
 
-extern "C" void Screen_AttachNode(void *, void *);
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -1867,9 +1864,6 @@ extern void Screen_AttachNodeAt(void);
 extern s32 PracticeGrowth_Destroy(s32 arg0, int arg1);
 extern void *SeasonFieldViewStatus_Destroy(void *arg0, s32 arg1);
 extern void SeasonFieldViewStatus_Build(u8 *arg0);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 extern u8 lbl_1_rodata_425E8[];
@@ -2874,7 +2868,6 @@ s32 PracticeGrowth_CalcPoints(void *arg0) {
 
 extern void PictureHolder_Init(void *, s32);
 extern void NumberTextHolder_InitNull(void);
-extern void Screen_AttachNode(void *, void *);
 extern void *lbl_1_data_160998[];
 
 #pragma dont_inline on
@@ -2968,7 +2961,6 @@ extern "C" void SeasonFieldViewStatus_Build(u8 *arg0) {
 #pragma cplusplus on
 extern "C" void *PictureHolder_Access(void *);
 extern "C" void *NodeHolder_Access(void *);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void SeasonFieldViewStatus_SetPlace(u8 *, s32);
 extern "C" s32 lbl_1_data_160978[4];
 extern "C" void SeasonFieldViewStatus_ShowMessage(u8 *arg0, s32 arg1) {
@@ -3011,8 +3003,6 @@ void SeasonFieldViewStatus_SetPlace(u8 *arg0, s32 arg1) {
     Pane_SetPos(NodeHolder_Access(arg0 + 0xDC), buf);
 }
 
-extern void *Memory_New(s32);
-extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline on
 

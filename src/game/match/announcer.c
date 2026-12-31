@@ -1,8 +1,13 @@
 /* Functions from 0x00233AFC to 0x002351D8 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
-extern void* Engine_GetSound(void);
-extern void Sound_PlayEffect(void*, s32);
 typedef struct {
     void *number;
     void *name;
@@ -44,17 +49,11 @@ void Pane_Draw(void *);
 extern void Math_ClearVec4(void *);
 #pragma cplusplus on
 extern "C" void Pane_Draw(void *);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" int Memory_NewInHeap(s32, s32);
-extern "C" void Screen_AttachNode(void *, void *);
 
 extern "C" s32 Match_IsLifeMode(void);
 
 #pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -80,7 +79,6 @@ extern void Memory_Delete(void*);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-int Memory_NewInHeap(s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -125,7 +123,6 @@ extern "C" void *PlayerPlate_New(void *, s32);
 
 #pragma use_lmw_stmw on
 
-extern "C" void Picture_SetData(void *, void *);
 #pragma fp_contract off
 
 #pragma fp_contract reset
@@ -167,7 +164,6 @@ extern "C" void Picture_SetData(void *, void *);
 
 #pragma dont_inline reset
 
-extern void Picture_Destroy(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -177,7 +173,6 @@ extern void Picture_Destroy(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Picture_Create(void *);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 
@@ -206,13 +201,8 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 
 #pragma cplusplus reset
 
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
 
-extern void *SurfBuilder_Create(s32);
 
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 
 #pragma peephole off
 
@@ -868,7 +858,6 @@ void Announcer_CallSideChange(s32 arg0) {
     Announcer_Play(arg0, 0x827);
 }
 
-void Screen_AttachNode(void *, void *);
 void *LineupColumn_Create(void *);
 void LineupColumnRow_Create(s32 *);
 void Announcer_OpenSideChange(s32 arg0) {
@@ -908,8 +897,6 @@ void Announcer_CallInjuriesDone(s32 arg0) {
     Announcer_Play(arg0, 0x82B);
 }
 
-extern void* Engine_GetSound(void);
-extern void Sound_PlayEffect(void*, s32);
 /* Queues a line or an event of the match. Events: 0x800 teams introduced, 0x802 new batter, 0x806 hit, 0x807 ball over
    the fence, 0x808 run scored, 0x809 runner on base, 0x80C error or fielder's choice, 0x80D-0x80F outs 1-3, 0x811 great
    catch, 0x814 new pitcher, 0x823 safe, 0x824 fireworks, 0x825 and 0x826 Houston's train, 0x827 and 0x828 change of
@@ -1036,9 +1023,6 @@ extern "C" void *WarmUpGauge_New(void *);
 extern "C" s32 lbl_1_data_612D8[];
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void LineupColumn_Build(List234E14 *list, s32 type, s32 wide, s32 extra);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 

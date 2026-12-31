@@ -1,5 +1,8 @@
 /* Functions from 0x0057C428 to 0x00587F4C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 #pragma cplusplus on
@@ -67,8 +70,6 @@ public:
     virtual void vf14(void *);
 };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 /* list refreshed by TeamPlayerInfoList_DrawVisibleRows: eleven visible rows, picture ids in pack 0xC1E */
 extern void *GridScrollList_GetNode(void *);
 extern unsigned int Node_IsVisible(void *);
@@ -81,7 +82,6 @@ extern s32 *ScrollRangeListIter_Deref(void *);
 extern void ScrollRangeListIter_Next(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern void Memory_Delete(void *);
 extern void *Season_GetMode(void);
 
 typedef struct Unk14BB40 {
@@ -105,7 +105,6 @@ static inline void Unk14BB40_call(Unk14BB40 *e, s32 a, u8 b) {
 extern void *StatsRowList_Create(void *);
 extern void *memset(void *, int, unsigned long);
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -369,7 +368,6 @@ typedef struct Other585154 Other585154;
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -441,7 +439,6 @@ void *PlayerRankingList_Create(void *arg0, const View587110 *__restrict view) {
 #pragma cplusplus on
 #pragma cplusplus on
 extern "C" void StatsRowList_Destroy(void *, s32);
-extern "C" void Memory_Delete(void *);
 class Part5871A8 {
 public:
     virtual ~Part5871A8();
@@ -946,8 +943,6 @@ extern void GridScrollList_WaitEnterHeader(void);
 extern void GridScrollList_SetPosition(void);
 extern void GridScrollList_SetVisible(void);
 extern void StatsRowList_Release(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_14C608[96] = {
     0, 0, (void *)PlayerRankingList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)PlayerRankingList_Update, (void *)StatsRowList_Release,
     (void *)ScrollListBase_ClearCustomSteps, (void *)ScrollList_Relayout, (void *)ScrollListBase_InitClip,

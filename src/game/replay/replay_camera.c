@@ -1,11 +1,11 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
-void Memory_Delete(void *);
 /* One result to enter in the records: two values, each tried in two tables. */
 typedef struct Record52A088 {
     u16 id;

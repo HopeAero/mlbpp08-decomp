@@ -1,6 +1,8 @@
 /* Functions from 0x0022B4A8 to 0x00236BB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-extern f32 Node_GetAlpha(void *);
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 
 #pragma cplusplus on
 class VObj231524 {
@@ -23,11 +25,9 @@ void *SlidePieces_CreateEnd(void *);
 
 #pragma cplusplus on
 extern "C" void Node3D_SetChanged(void *, s32);
-extern "C" void Screen_AttachNode(void *, void *);
 
 #pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -53,7 +53,6 @@ extern "C" void ModelNode_SetRenderState(void *, void *);
 #pragma opt_propagation off
 
 #pragma cplusplus on
-extern "C" void Node_SetAlpha(void *, f32);
 
 #pragma cplusplus on
 
@@ -71,7 +70,6 @@ extern "C" void Node_SetAlpha(void *, f32);
 
 #pragma opt_propagation reset
 
-extern void Node_SetAlpha(void *, f32);
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -184,7 +182,6 @@ extern void Node_SetAlpha(void *, f32);
 
 #pragma cplusplus reset
 
-extern f32 Node_GetAlpha(void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -431,7 +428,6 @@ extern Unk23483C *gMatch;
 extern u8 *gGameState;
 extern u8 *gAtBat;
 extern void PieceMesh_Init(void *);
-extern void Node_SetAlpha(void *, f32);
 extern void StrikeZone_DrawFrame(void *, void *, s32);
 
 #pragma use_lmw_stmw on
@@ -446,7 +442,6 @@ extern void StrikeZone_DrawFrame(void *, void *, s32);
 #pragma function_align reset
 #pragma use_lmw_stmw reset
 
-void Screen_AttachNode(void *, void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on

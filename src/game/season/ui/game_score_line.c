@@ -1,5 +1,9 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -63,7 +67,6 @@ extern const s32 lbl_1_rodata_3DFF8[2];
 extern void TimedValueHolder_Destroy(void *, s32);
 extern u8 lbl_1_data_15498C[12], lbl_1_data_154998[12], lbl_1_data_1549A4[12], lbl_1_data_154980[12], lbl_1_data_1549B0[12];
 extern u8 lbl_1_data_15495C[12], lbl_1_data_154968[12];
-extern void Memory_Delete(void *);
 /* Object with 32 numbered child icons on a layout. */
 typedef struct Obj605F00 {
     u8 pad0[0x38];
@@ -110,18 +113,14 @@ public:
     inline ~Ptr5F0FCC() { if (p != 0) delete p; }
 };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void Layout_LoadPoint(void *, s32, s32);
-extern s32 Node_SetDrawPassTree(void *, int);
 
 extern void *Picture_AddEmpty(void *);
 extern void *TimedValue_New(void);
-extern void Screen_AttachNode(void *, void *);
 extern void Pane_SetPos(void *, void *);
-extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class Obj60A7B0 {
 public:
@@ -273,8 +272,6 @@ static inline S5ED744 *mk5ED744(void) {
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
 extern void *TimedValue_New(void);
 #pragma dont_inline on
 
@@ -348,15 +345,12 @@ extern void *TimedValue_New(void);
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 
-extern void *Memory_New(u32);
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void *Memory_New(u32);
 
 #pragma dont_inline on
 
@@ -392,7 +386,6 @@ extern void *Memory_New(u32);
 
 #pragma dont_inline on
 
-extern void Memory_Delete();
 
 #pragma dont_inline reset
 
@@ -465,7 +458,6 @@ typedef struct Unk5F3884 {
     u8 unk11980C[0x1C];
 } Unk5F3884;
 
-extern void Memory_Delete(void *);
 
 /* Tail of the Season block: three plain words and four packed ones; only the low bits of each are kept. */
 typedef struct Unk5F3B54 {
@@ -478,7 +470,6 @@ typedef struct Unk5F3B54 {
     u32 x6 : 25; u32 v6 : 7;
 } Unk5F3B54;
 
-void Memory_Delete(void *);
 
 /* Texture and position ids of StandingsHeading_SetDivision's two pictures: they start their original file's .data. */
 #pragma cplusplus on
@@ -497,10 +488,7 @@ extern "C" void *lbl_1_data_153EB8[];
 
 void fn_1_5F6048(void *, int);
 #pragma cplusplus on
-extern "C" void *Memory_New(u32);
 extern "C" void *ScoreLine_Create(void *);
-extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void *GameScoreLine_Create(void *arg0);
 
 #pragma function_align 4
@@ -600,10 +588,8 @@ extern "C" void *GameScoreLine_New(void *arg0) {
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-extern "C" void *Picture_Create(void *);
 extern "C" void *Window_New(void *);
 extern "C" void Window_AddPictureArray(void *, s32, void *, s32, s32, s32);
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void ScoreLine_ShowPlainScore(u8 *arg0, int arg1, int arg2);
 struct Place5F4E4C { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct V5F4E4C { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
@@ -777,9 +763,6 @@ extern "C" void GameScoreLine_Reset(u8 *arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

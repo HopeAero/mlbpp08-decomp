@@ -1,13 +1,11 @@
 /* Functions from 0x0017585C to 0x0017946C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 
 
 extern void *lbl_1_data_26B28[4];
-extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
-extern void *Memory_NewArrayInHeap(u32, s32);
-extern void UpdateTask_Create(void *);
-extern void Task_Start(void *, void *, s32);
 extern void ModelFiles_CreateMemory(void *, s32, s32);
 extern void *lbl_1_data_26B08[8];
 typedef struct Obj175DBC {
@@ -344,7 +342,6 @@ void *CharacterViews_GetView(void *arg0, s32 arg1)
     return M2C_FIELD(arg0, void ***, 0x3C)[arg1];
 }
 
-extern void *UpdateTask_Destroy(void*, int);
 /* Destroys the group of characters shown by a menu. */
 void* CharacterViews_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
@@ -423,8 +420,6 @@ s32 lbl_1_data_26AC8[16] = {
     0x4004ea40, 0x4004ec60, 0x4004ee80, 0x4004f0a0, 0x4004f2c0, 0x4004f4e0, 0x4004ea40, 0x4004ec60, 0x4004ee80,
     0x4004f0a0, 0x4004f2c0, 0x4004f4e0, 0x4004f700, 0x4004f920, 0x4004f700, 0x4004f920
 };
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_26B08[8] = {
     0, 0, (void *)CharacterViews_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)fn_1_176010,
     (void *)CharacterViews_Release, 0
@@ -443,7 +438,6 @@ void *lbl_1_data_26B28[4] = { 0, 0, (void *)PaletteSlot_Destroy, 0 };
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 #pragma dont_inline reset

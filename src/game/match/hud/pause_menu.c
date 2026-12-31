@@ -1,22 +1,21 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
-
-extern void UpdateTask_Create(void *);
-extern void Picture_Create(void *);
-
 
 extern s32 ListCursor_GetIndex(void *);
 
-extern void *Memory_NewInHeap(u32, s32);
 void *WindPanel_Create(u8 *arg0, s32 arg1);
-extern void Screen_AttachNode(void *, s32);
 extern void WindPanel_Build(void *);
-extern void* Memory_New(u32);
 extern void NumberText_SetValue(s32, s32, s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
-extern s16 *Layout_GetPlace(s32, s32);
-extern void* Task_Start(void*, void*, s32);
 extern void* PauseMenu_Create(void*, int);
 
 extern u8 *gMatch;
@@ -32,18 +31,11 @@ extern void *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetKind(void *, s32);
 extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 
-#pragma cplusplus on
-extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
-extern void Picture_SetData(void *, void *);
 extern void *Scene_GetManager(void);
 extern void Scene_RequestChange(void *, s32);
 extern void StepState_Set(void *, s32);
 extern s32 fn_1_20F14(void *);
 extern void CursorFrame_SetStill(void *, s32);
-extern void *SurfBuilder_Create(s32);
-extern void *SurfBuilder_Build(void *, s32);
 extern s32 Input_GetControllerType(s32);
 #pragma cplusplus on
 struct UnkC7CB0Cls {
@@ -107,14 +99,11 @@ void Panel_PlacePieces(void *);
 struct DtorC9A9C {
     virtual void vf08(s32);
 };
-extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 #pragma scheduling off
 
 #pragma scheduling reset
-extern void Picture_Destroy(void *, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus on
@@ -137,8 +126,6 @@ extern "C" struct MenuWidget *Screen_CreatePanel(void *, s32);
 #pragma dont_inline reset
 #pragma dont_inline on
 #pragma dont_inline reset
-
-extern void UpdateTask_Destroy(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -404,8 +391,6 @@ extern void PauseMenu_WaitGuideClose(u8 *);
 extern void PauseMenu_OpenScreen(u8 *);
 extern void PauseMenu_Update(u8 *arg0);
 extern void UpdateTask_End_4B1C(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 s32 lbl_1_data_13910[26] = {
     0x4004ab30, 0x4004a5d8, 0x4004a500, 0x4004a668, 0x4004aae8, 0x4004aa58, 0x4004aaa0, 0x4004a9c8, 0x4004aa10,
     0x4004a860, 0x4004a740, 0x4004a788, 0x4004a8a8, 0x4004a7d0, 0x4004ab78, 0x4004a980, 0x4004a818, 0x4004a4b8,
@@ -461,7 +446,6 @@ extern "C" u8 PauseMenu_IsFieldingSide(void *);
 extern "C" s32 gPauseMenuOptions[][2][12];
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsFinishPressed(...);
-extern "C" s32 Engine_GetPad(...);
 extern "C" s32 PadManager_GetRemote(...);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" s32 ListCursor_MoveLeft(void *);
@@ -470,8 +454,6 @@ extern "C" s32 ListCursor_MoveRight(void *);
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 ListCursor_MoveDown(...);
 extern "C" s32 Input_IsDownPressed(...);
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
 extern "C" s32 ListCursor_MoveUp(...);
 extern "C" s32 Input_IsUpPressed(...);
 extern "C" u8 Match_GetPausePad(void);
@@ -895,8 +877,6 @@ extern "C" void fn_1_C7D24(void *, s32);
 extern "C" void fn_1_C7D2C(void *, s32);
 extern "C" void fn_1_C7D34(void *, s32);
 extern "C" void fn_1_C7D3C(void *, s32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void ListCursor_SetOrientation(void *, s32);
 extern "C" void ListCursor_SetCount(void *, s32);
@@ -926,7 +906,7 @@ extern "C" void PauseMenu_BuildExhibition(void *arg0) {
     SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004ADB4);
     SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004ADFC);
     SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004AE44);
-    Screen_AttachNode(&self->questionNode, (s32)LayerGroup_GetLayer(self->layout, 1));
+    Screen_AttachNode(&self->questionNode, (void *)LayerGroup_GetLayer(self->layout, 1));
     Pane_SetRoot(&self->questionNode, 0);
     Picture_SetData(&self->questionNode, SurfBuilder_Build(self->questionSprites, 1));
     self->questionNode.SetVisible(0);
@@ -1017,7 +997,7 @@ extern "C" void PauseMenu_BuildStamina(void *arg0) {
     SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004ADB4);
     SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004ADFC);
     SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004AE44);
-    Screen_AttachNode(&self->questionNode, (s32)LayerGroup_GetLayer(self->layout, 1));
+    Screen_AttachNode(&self->questionNode, (void *)LayerGroup_GetLayer(self->layout, 1));
     Pane_SetRoot(&self->questionNode, 0);
     Picture_SetData(&self->questionNode, SurfBuilder_Build(self->questionSprites, 1));
     self->questionNode.SetVisible(0);
@@ -1075,7 +1055,7 @@ extern "C" void PauseMenu_BuildWatched(void *arg0) {
     SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004ADB4);
     SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004ADFC);
     SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004AE44);
-    Screen_AttachNode(&self->questionNode, (s32)LayerGroup_GetLayer(self->layout, 1));
+    Screen_AttachNode(&self->questionNode, (void *)LayerGroup_GetLayer(self->layout, 1));
     Pane_SetRoot(&self->questionNode, 0);
     Picture_SetData(&self->questionNode, SurfBuilder_Build(self->questionSprites, 1));
     self->questionNode.SetVisible(0);
@@ -1133,7 +1113,7 @@ extern "C" void PauseMenu_BuildRemote(void *arg0) {
     SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004ADB4);
     SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004ADFC);
     SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004AE44);
-    Screen_AttachNode(&self->questionNode, (s32)LayerGroup_GetLayer(self->layout, 1));
+    Screen_AttachNode(&self->questionNode, (void *)LayerGroup_GetLayer(self->layout, 1));
     Pane_SetRoot(&self->questionNode, 0);
     Picture_SetData(&self->questionNode, SurfBuilder_Build(self->questionSprites, 1));
     self->questionNode.SetVisible(0);
@@ -1221,7 +1201,7 @@ extern "C" void PauseMenu_BuildHomeRun(void *arg0) {
     SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004ADB4);
     SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004ADFC);
     SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004AE44);
-    Screen_AttachNode(&self->questionNode, (s32)LayerGroup_GetLayer(self->layout, 1));
+    Screen_AttachNode(&self->questionNode, (void *)LayerGroup_GetLayer(self->layout, 1));
     Pane_SetRoot(&self->questionNode, 0);
     Picture_SetData(&self->questionNode, SurfBuilder_Build(self->questionSprites, 1));
     self->questionNode.SetVisible(0);
@@ -1284,7 +1264,7 @@ extern "C" void PauseMenu_BuildPractice(void *arg0) {
     Pane_SetPosXY(self->pageText, pos[0], pos[1]);
     self->pageText->SetVisible(0);
 
-    Screen_AttachNode(&self->pageNode, (s32)LayerGroup_GetLayer(self->layout, 1));
+    Screen_AttachNode(&self->pageNode, (void *)LayerGroup_GetLayer(self->layout, 1));
     Pane_SetRoot(&self->pageNode, 0);
     self->pageNode.SetVisible(0);
     Pane_SetPosXY(&self->pageNode, 452.0f, 110.0f);
@@ -1343,7 +1323,6 @@ u8 PauseMenu_IsFieldingSide(void *) {
 #define CHOICE_END_C9124 0x18 // end mark
 extern "C" s32 gPauseMenuOptions[][2][12]; // choices of each list, one row for each value of PauseMenu_IsFieldingSide
 extern "C" s32 lbl_1_data_13910[];        // label picture of each choice
-extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 #pragma fp_contract off
 #pragma dont_inline on
 /* Creates the options of the pause in one column. */
@@ -1385,7 +1364,7 @@ extern "C" void PauseMenu_BuildColumn(ChoiceScreenC7968 *self, s32 list, void *p
         drawn++;
         if (choice != CHOICE_NONE_C9124) selectable++;
     }
-    Screen_AttachNode(&self->choiceNode, (s32)self->choiceWindow);
+    Screen_AttachNode(&self->choiceNode, (void *)self->choiceWindow);
     Pane_SetRoot(&self->choiceNode, 0);
     Picture_SetData(&self->choiceNode, SurfBuilder_Build(self->choiceSprites, 1));
     self->choiceWindow->SetSize(127.0f, 33.0f + 28.0f * drawn);
@@ -1458,7 +1437,7 @@ extern "C" void PauseMenu_BuildTwoColumns(ChoiceScreenC7968 *self, s32 list, voi
         drawn++;
         if (choice != CHOICE_NONE_C9124) selectable++;
     }
-    Screen_AttachNode(&self->choiceNode, (s32)self->choiceWindow);
+    Screen_AttachNode(&self->choiceNode, (void *)self->choiceWindow);
     Pane_SetRoot(&self->choiceNode, 0);
     Picture_SetData(&self->choiceNode, SurfBuilder_Build(self->choiceSprites, 1));
     self->choiceWindow->SetSize(184.0f, 25.0f + 28.0f * ((drawn % 2 != 0 ? drawn + 1 : drawn) / 2));
@@ -1487,7 +1466,7 @@ void *WindPanel_New(void *arg0, s32 arg1) {
         obj = WindPanel_Create(obj, arg1);
     }
     if (obj != 0) {
-        Screen_AttachNode(obj, (s32)arg0);
+        Screen_AttachNode(obj, (void *)arg0);
         WindPanel_Build(obj);
     }
     return obj;

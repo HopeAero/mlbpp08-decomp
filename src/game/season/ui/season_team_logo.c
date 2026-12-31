@@ -1,5 +1,8 @@
 /* Functions from 0x005B979C to 0x005B9C90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #pragma cplusplus on
@@ -35,9 +38,6 @@ void *SeasonTeamLogo_Create(void *, void *, s32);
 void TeamLogo_Destroy(void *, s32);
 s32 TeamLogo_Init(void *);
 void TeamLogo_SetKind(void *, s32);
-void Screen_AttachNode(void *, void *);
-void *Memory_New(u32);
-void Memory_Delete(void *);
 s32 Match_IsSeasonMode(void);
 s32 Match_IsLeagueMode(void);
 s32 Match_IsLifeMode(void);
@@ -187,9 +187,6 @@ void *Season_GetMatchTeamLogoFile(s32 arg0) {
 
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

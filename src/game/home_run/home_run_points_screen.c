@@ -1,8 +1,10 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
-extern void Memory_Delete(void *);
 
 typedef struct { u32 w[12]; } Blk30_33BAD8;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
@@ -60,8 +62,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 }
 #pragma cplusplus reset
 
-extern void *Memory_NewInHeap(s32, s32);
-extern void *Task_Start(void *, void *, s32);
 extern void Screen_SetState(void *, s32);
 /* split prep (CpuField_Reset): */
 void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
@@ -155,7 +155,6 @@ extern "C" void HomeRunPointsScreen_GoToNextScene(VObj3334CC *arg0) {
 }
 #pragma cplusplus reset
 extern void PointsScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
 s32 HomeRunPointsScreen_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         PointsScreen_Destroy((void *)arg0, 0);
@@ -213,7 +212,6 @@ extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_E1C94(void);
 extern void fn_1_E4D1C(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_125F00[58] = {
     0, 0, (void *)HomeRunPointsScreen_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)PointsScreen_LoadFiles,

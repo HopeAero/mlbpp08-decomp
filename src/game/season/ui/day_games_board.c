@@ -1,5 +1,8 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -63,7 +66,6 @@ extern const s32 lbl_1_rodata_3DFF8[2];
 extern void TimedValueHolder_Destroy(void *, s32);
 extern u8 lbl_1_data_15498C[12], lbl_1_data_154998[12], lbl_1_data_1549A4[12], lbl_1_data_154980[12], lbl_1_data_1549B0[12];
 extern u8 lbl_1_data_15495C[12], lbl_1_data_154968[12];
-extern void Memory_Delete(void *);
 /* Object with 32 numbered child icons on a layout. */
 typedef struct Obj605F00 {
     u8 pad0[0x38];
@@ -113,9 +115,7 @@ public:
     inline ~Ptr5F0FCC() { if (p != 0) delete p; }
 };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 
-extern void UpdateTask_Create(void *);
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
 extern void Layout_LoadPoint(void *, s32, s32);
 
@@ -207,7 +207,6 @@ static inline void Call5F59EC(VObj5F59EC *o) {
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus on
-extern "C" void Task_Start(void *, void *, s32);
 struct V5ED744 { virtual ~V5ED744(); };
 struct W5ED744 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual ~W5ED744(); };
 struct C5ED744 { void upd(); };
@@ -270,9 +269,6 @@ static inline S5ED744 *mk5ED744(void) {
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 extern void *TimedValue_New(void);
 #pragma dont_inline on
 
@@ -347,17 +343,12 @@ extern void *TimedValue_New(void);
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 
-extern void *Memory_New(u32);
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void UpdateTask_Destroy(void *, int);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 
 #pragma dont_inline on
 
@@ -393,7 +384,6 @@ extern void Task_Start(void *, void *, s32);
 
 #pragma dont_inline on
 
-extern void Memory_Delete();
 
 #pragma dont_inline reset
 
@@ -466,7 +456,6 @@ typedef struct Unk5F3884 {
     u8 unk11980C[0x1C];
 } Unk5F3884;
 
-extern void Memory_Delete(void *);
 
 /* Tail of the Season block: three plain words and four packed ones; only the low bits of each are kept. */
 typedef struct Unk5F3B54 {
@@ -479,7 +468,6 @@ typedef struct Unk5F3B54 {
     u32 x6 : 25; u32 v6 : 7;
 } Unk5F3B54;
 
-void Memory_Delete(void *);
 
 /* Texture and position ids of StandingsHeading_SetDivision's two pictures: they start their original file's .data. */
 #pragma cplusplus on
@@ -494,7 +482,6 @@ extern "C" {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *Memory_New(u32);
 
 #pragma function_align 4
 
@@ -766,8 +753,6 @@ extern "C" int DayGamesBoard_IsSimulationIdle(void *arg0) {
     return *(s32 *)(*(u8 **)((u8 *)arg0 + 0x40) + 0x40) == 0;
 }
 
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_153F4C[7] = {
     0, 0, (void *)DayGamesBoard_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)DayGamesBoard_Update, (void *)fn_1_5F594C
 };

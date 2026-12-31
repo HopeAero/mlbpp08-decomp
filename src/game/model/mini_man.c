@@ -1,5 +1,7 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
@@ -64,7 +66,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 }
 extern u8 *gMatch;
 extern int Match_IsSuccessMode(void);
-void Screen_AttachNode(void *, void *);
 extern void Picture_Load(void *, s32, s32);
 extern int Team_IsClub(int);
 extern int MiniMan_GetUniformFile(int);
@@ -87,7 +88,6 @@ struct Cls510518 {
     u8 m1C4[0x28];
 };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 extern void *Layout_ResolveRows(s32, u32);
 extern s32 fn_1_233064(void *, s32, void *, void *);
 extern void *PictureGroup_New(void *);
@@ -128,7 +128,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void Memory_Delete(void *);
 extern void *Picture_Create(void *);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -149,7 +148,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -282,7 +280,6 @@ typedef struct Entry4E2724 {
 #pragma function_align reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 

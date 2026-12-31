@@ -1,5 +1,11 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Pair497930 {
@@ -43,26 +49,20 @@ typedef struct Unk4A2CB4 {
     u16 unk6;
 } Unk4A2CB4;
 
-extern void Picture_Load(void *, s32, s32);
-extern void *Memory_NewInHeap(int, int);
 extern s32 Life_GetHistoryCount(void);
 extern u32 *Life_GetHistoryEntry(s32);
-extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void SeasonTeamCellHolder_Init(void *, s32);
 extern void *LifeGaugeHolder_Destroy(void *, int);
 extern void NumberTextHolder_InitNull();
 extern void NumberTextHolder_Destroy();
 extern void *lbl_1_data_13C648[];
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 #include "unk8003E330.h"
 #include "pair.h"
 
 extern void* lbl_1_bss_1DA18[];
 
-extern void Task_Start(void *, void *, s32);
 static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
 {
     u16 n = Life_GetHistoryCount();
@@ -78,10 +78,8 @@ static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
 #pragma cplusplus on
 struct VObj488 { virtual ~VObj488(); };
 #pragma cplusplus reset
-extern void Screen_AttachNode();
 extern void LifeGaugeHolder_Init(int *, int);
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -131,7 +129,6 @@ struct It483C3C {
 };
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
@@ -272,7 +269,6 @@ static inline s32 fn_1_489C70_HasKey(Unk4A2CB4 key) {
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -341,7 +337,6 @@ extern "C" {
 extern void *Life_GetHomeItem(s32);
 extern u16 *Life_GetEquippedItem(s32);
 extern s32 Life_CountHomeItems(void);
-extern void *Memory_NewInHeap(int, int);
 extern u32 lbl_1_data_13A84C[];
 }
 static inline int Grow490130(L490130 *list) {
@@ -673,10 +668,8 @@ typedef struct { u8 d[0x120]; } Vec491E1C;
 
 #pragma cplusplus on
 
-extern "C" void *SurfBuilder_Create(u32);
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 #pragma cplusplus on
 
 #pragma cplusplus reset
@@ -686,10 +679,6 @@ extern "C" s16 *Layout_GetPlace(s32, s32);
 #pragma cplusplus on
 extern "C" {
 extern s32 LifeItem_GetPicture(s32);
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_SetData(void *, void *);
 
 }
 #pragma cplusplus reset
@@ -791,7 +780,6 @@ extern "C" void FormIconHolder_Set(VObj488 **arg0, VObj488 *arg1);
 extern "C" void *PlayerPlateHolder_Access(void *arg0);
 extern "C" int PlayerPlate_New(...);
 extern "C" void PlayerPlateHolder_Set(VObj488 **arg0, VObj488 *arg1);
-extern "C" int SurfBuilder_AddGroup(...);
 #pragma cplusplus off
 extern s32 ComposedPictureHolder_Set();
 extern s32 fn_1_71920();
@@ -1076,7 +1064,6 @@ void *LifeMode_Open(void *arg0) {
     return lbl_1_bss_1DA18[0];
 }
 
-extern void Task_Kill(void *);
 /* Closes the MLB Life mode. */
 void LifeMode_Close(void) {
     if (lbl_1_bss_1DA18[0] != 0) {
@@ -1090,9 +1077,6 @@ void* LifeMode_Get(void);
 void* LifeMode_Get(void) { return lbl_1_bss_1DA18[0]; }
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

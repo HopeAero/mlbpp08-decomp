@@ -1,5 +1,12 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
@@ -94,17 +101,11 @@ static inline BOOL InRange1B1C(s32 v) {
     }
     return 0;
 }
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
-extern void Picture_SetAutoPos(void *, s32);
 extern void *Picture_ResolveData(void *, void *);
-extern void Picture_SetData(void *, void *);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *LifeTypePanel_Create(void *);
 extern void *LifeInputPanel_Create(void *);
@@ -165,7 +166,6 @@ static inline void fn_38BA_v10(void *p, s32 a) { ((Obj38BA *)p)->vf10(a); }
 class Obj3FD0C4 { public: virtual void vf08(s32); };
 static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
 #pragma cplusplus reset
-void Memory_DeleteArray(void *);
 #pragma cplusplus on
 struct Obj38DEEC {
     char pad[0x2ba4];
@@ -174,7 +174,6 @@ struct Obj38DEEC {
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 
-extern void Picture_Load(void *, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void *memset(void *, int, u32);
 void* ModeMatch_Get(void);
@@ -195,14 +194,9 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void *Memory_NewInHeap(s32, s32);
 extern void LifeMatch_AddGenerator(u8 *, void *);
-extern void UpdateTask_Destroy(void *, int);
-extern void Memory_Delete(void *);
-void *Engine_GetSound(void);
 s32 ListCursor_MoveUp(void *);
 s32 ListCursor_GetIndex(void *);
-void Sound_PlayEffect(void *, s32);
 void *CursorFrame_New(void *, s32);
 
 extern s32 lbl_1_bss_12060;
@@ -227,10 +221,6 @@ typedef struct Unk8003E330 {
  u8 unk18[92];
    void* unk74;
 } Unk8003E330;
-
-extern void Memory_Delete(void *);
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 
 #pragma dont_inline on
 
@@ -502,12 +492,6 @@ void* League_GetSaveData(void);
 
 #pragma use_lmw_stmw on
 
-#pragma cplusplus on
-
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
-
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
@@ -521,8 +505,6 @@ extern "C" void *Engine_GetSound(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void UpdateTask_Create(void*);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -568,7 +550,6 @@ extern void* memset(void*, int, unsigned long);
 #pragma optimize_for_size reset
 
 void ListCursor_SetIndex(void *, s32);
-void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -657,7 +638,6 @@ s32 ListCursor_MoveLeft(void *);
 
 s32 ListCursor_MoveRight(void *);
 
-
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 
@@ -715,7 +695,6 @@ extern void __construct_array(void *, void *, void *, u32, u32);
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 
@@ -960,13 +939,6 @@ inline u32 fn_1_3D652C_GetSlotId(u8 slot) {
 
 #pragma optimize_for_size reset
 
-#pragma cplusplus on
-extern "C" int UpdateTask_OnMessage(void *, void *);
-
-#pragma cplusplus reset
-
-extern int UpdateTask_OnMessage(void *, void *);
-
 #pragma optimization_level 3
 
 #pragma optimization_level reset
@@ -1132,7 +1104,6 @@ struct V3FD4FC {
     virtual void v58(); virtual void v5C(); virtual void v60(void *);
 };
 static inline void vcall3FD4FC(void *p, void *a) { ((V3FD4FC *)p)->v60(a); }
-extern "C" void Memory_DeleteArray(void *);
 /* Deletes the text written with the on-screen keyboard. */
 extern "C" void *KeyboardText_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -1162,7 +1133,6 @@ extern "C" void KeyboardText_AddLabel(u8 *arg0, s32 arg1) {
     }
     #pragma peephole reset
 }
-extern "C" void *Memory_NewArrayInHeap(s32, s32);
 #pragma function_align 4
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -1288,7 +1258,6 @@ s32 KeyboardText_CountChars(void *arg0) {
 #pragma inline_depth(8)
 /* Creates the text that is written with the on-screen keyboard, with room for 20 letters. */
 void *KeyboardText_New(void *arg0, void *arg1) {
-    extern void *Memory_NewArrayInHeap(s32, s32);
     extern void *memset(void *, int, unsigned long);
     u8 *p = (u8 *)Memory_NewInHeap(0x110, 1);
     if (p != 0) {
@@ -1731,7 +1700,6 @@ List3FECC4 *OptionList_Create(List3FECC4 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 extern "C" void *lbl_1_data_132320[];
 /* Deletes the list of options of one side with all its items. */
 extern "C" void *OptionList_Destroy(void *arg0, s32 arg1) {
@@ -2641,7 +2609,6 @@ virtual void vf3c(f32, f32);
 class VB4004A0 { public: virtual void vf08(); virtual void vf0c(); virtual void vf10(s32); };
 struct Obj4004A0 { u8 pad0[0x134]; VA4004A0 *p134; u8 pad138[8]; u8 sub[0x100]; u8 s[4][0x100]; VB4004A0 *pb40; u8 sub_b44[0x6C]; f32 x[2]; f32 y0[2]; u32 w; u32 h; };
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" u32 __cvt_fp2unsigned(f32);
 extern "C" void ListCursor_InitGrid(void *, s32, s32, s32, s32);
@@ -2668,13 +2635,9 @@ extern "C" void fn_1_EB8A8(void);
 extern "C" void fn_1_EB8AC(void);
 extern "C" void fn_1_EB8B0(void);
 extern "C" void fn_1_EB8B4(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_28FD0[12] = { 0, 8, 3, 2, 2, 2, 2, 2, 2, 2, 0, 0 };
 
 /* Builds the panel of the player's type: frame, title, four choices in two columns and cursor. */

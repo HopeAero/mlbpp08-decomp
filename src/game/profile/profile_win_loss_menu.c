@@ -1,5 +1,13 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 class Fn525AC0Del { public: virtual ~Fn525AC0Del(); };
@@ -11,7 +19,6 @@ void __destroy_arr(void *, void *, s32, s32);
 void MenuScreen_Destroy(void *, s32);
 void Screen_SetState(void *, s32);
 s32 Input_IsCancelPressed(s32);
-void Memory_Delete(void *);
 /* One result to enter in the records: two values, each tried in two tables. */
 typedef struct Record52A088 {
     u16 id;
@@ -21,7 +28,6 @@ typedef struct Record52A088 {
     s32 kindA[2];    /* +0x18 */
     s32 index[2];    /* +0x20 */
 } Record52A088;
-extern void *Memory_NewInHeap(s32, s32);
 extern void *ProfileNameMenu_Create(void *);
 extern void Layout_LoadPoint(void *, s32, s32);
 
@@ -61,7 +67,6 @@ public:
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(f32, f32);
 };
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void Panel_SetPalette(void *, s32);
 extern "C" void *Screen_CreatePanel(s32, s32);
 #pragma cplusplus reset
@@ -88,9 +93,7 @@ static inline s32 fn_1_53FBFC_in(s32 arg0) {
 #pragma pack(push, 2)
 #pragma pack(pop)
 extern void fn_1_17308(void *);
-extern void *Task_Start(void *, void *, s32);
 extern void Math_ClearVec4(void *);
-extern void Screen_AttachNode(void *, void *);
 extern void *ProfileTable_GetSelectedRecord(void);
 extern s32 ProfileRecord_IsUsed(void *);
 extern void *Profile_GetText(s32);
@@ -104,14 +107,10 @@ struct Vec4A16 {
 } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
-extern void Picture_Create(void *);
 void fn_1_14348(void *);
-extern void Screen_AttachNode(void *, void *);
 s32 Screen_GetLayer(void *, s32);
 #pragma cplusplus on
 struct ObjVtC0 {
@@ -132,7 +131,6 @@ struct ObjVtC0 {
 void __construct_array(void *, void *, void *, s32, s32);
 extern void MenuScreen_Create(void *);
 
-void *Picture_Destroy(void *, int);
 
 #pragma use_lmw_stmw on
 
@@ -148,7 +146,6 @@ extern "C" void Screen_AddHelpItem(void *, s32);
 #pragma cplusplus reset
 
 #pragma dont_inline on
-s16 *Layout_GetPlace(s32, s32);
 int NumberText_SetAlign();
 int NumberText_Create();
 int NumberText_SetColor();
@@ -322,13 +319,6 @@ extern "C" u16 *ProfileRecord_GetFilteredCpuRecord(void *);
 extern "C" u16 *ProfileRecord_GetVersusRecord(void *, u32);
 extern "C" u16 *ProfileRecord_GetFilteredVersusRecord(void *, u32);
 extern "C" void *ProfileRecord_GetSlot(void);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, u32);
-extern "C" void SurfBuilder_AddFromFileAtPlace(void *, s32, u32, s32, u32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
-extern "C" s16 *Layout_GetPlace(s32, s32);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void ProfileWinLossMenu_BuildProfileName(u8 *, s32);
 extern "C" void ProfileWinLossMenu_BuildPanel(void *, s32);
 #pragma function_align 4
@@ -560,7 +550,6 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_E4D1C(void);
-extern void UpdateTask_TryCast(void);
 s32 gProfileWinLossFiles[2] = { 3369, 0 };
 void *lbl_1_data_145250[56] = {
     0, 0, (void *)ProfileWinLossMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

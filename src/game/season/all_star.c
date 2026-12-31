@@ -1,5 +1,6 @@
 /* Functions from 0x005C6D04 to 0x005E5DE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -127,7 +128,6 @@ public:
 
 typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
 static inline void fn_1_5D454C_set(fn_1_1B812C_vec *dst, fn_1_1B812C_vec *src) { *dst = *src; }
-extern void Memory_Delete(void *);
 void PlayerSearch_SetPositionFilter(void *, int);
 
 extern void IdList_Create(void *);
@@ -409,7 +409,6 @@ void *PlayerFilter_Get(void);
 
 extern void PlayerSearch_SetPitcherType(void *, s32);
 
-s32 Memory_NewInHeap(s32, s32);
 
 #pragma dont_inline on
 

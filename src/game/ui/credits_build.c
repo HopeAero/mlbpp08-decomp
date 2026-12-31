@@ -1,5 +1,10 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* Packs this screen loads (0 ends the list). */
 extern const u32 packs_2A1114[12];
@@ -84,8 +89,6 @@ struct VDelObj {
     virtual void vf10(s32 arg);
 };
 #pragma cplusplus reset
-extern void *Memory_NewInHeap(s32, s32);
-extern void *Task_Start(void *, void *, s32);
 
 typedef struct Bits50x { u8 pad[0x50]; u32 pad0 : 5; u32 f8 : 8; u32 rest : 19; } Bits50x;
 
@@ -131,7 +134,6 @@ void *memset(void *, int, unsigned long);
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -163,10 +165,6 @@ void *memset(void *, int, unsigned long);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-#pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -275,7 +273,6 @@ static s32 panelIds298F54[] = {
 
 #pragma cplusplus on
 extern "C" void Math_ClearVec4(void *);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" u32 FileData_LoadPalette(int, u32);
 extern "C" void Quad_SetRect(void *, void *);
 extern "C" void *Math_SetFourFloats(void *, f32, f32, f32, f32);
@@ -558,8 +555,6 @@ extern void Player_Destroy(void *, int);
 class C2B95D0 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) V2B95D0;
 extern "C" void Math_ClearRect(void *);
-extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Node_SetDrawPass(void *, int);
 extern "C" void CreditsScreen_BuildSky(u8 *self, u8 *o) {
     V2B95D0 v;
     V2B95D0 c0;
@@ -588,8 +583,6 @@ extern "C" void CreditsScreen_BuildSky(u8 *self, u8 *o) {
 void fn_1_2B9774(void) {
 }
 
-extern void Screen_AttachNode(void *, void *);
-extern void Picture_SetData(void *, void *);
 #pragma cplusplus on
 extern "C" u32 FileData_LoadTexture(int, u32);
 extern "C" int Surf_Create(int, u32 *, int, u32 *, int);
@@ -611,7 +604,6 @@ extern "C" void CreditsScreen_BuildTitle(u8 *arg0) {
 #pragma cplusplus on
 class C2B9890 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) V2B9890;
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void CreditsScreen_BuildShade(u8 *self) {
     V2B9890 v;
     V2B9890 c0;
@@ -1085,7 +1077,6 @@ extern "C" void CreditsScreen_SetGlobeTexture(int arg0, u8 arg1, u8 *arg2) {
     TextureSwap_SetPictures(arg2 + 0x110, arg2 + 0x134, 1);
     TextureSwap_SetPalettes(arg2 + 0x110, arg2 + 0x130, 1);
 }
-extern "C" void Node_SetAlpha(void *, f32);
 extern "C" void *RenderState_Create(void);
 extern "C" void RenderState_SetLighting(void *, s32);
 extern "C" void RenderState_SetCulling(void *, s32);
@@ -1138,7 +1129,6 @@ extern "C" void CreditsScreen_BuildGlobe(void *self, u8 *arg1, void *arg2) {
 extern "C" void Node_SetColor(s32);
 extern "C" void Vec4_Set(void *, f32, f32, f32, f32);
 extern "C" void *Vec_NormalizeSelf(void *);
-extern "C" void Screen_DetachNode(void *);
 #pragma cplusplus on
 /* Sets the scene's lights from setting number `index` of the light file: a header word, then five colours for each setting. */
 extern "C" void CreditsScreen_BuildLights(u8 *self, s32 index) {

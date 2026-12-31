@@ -1,26 +1,25 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
 #endif
-extern void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 struct VObjD9998 {
     virtual ~VObjD9998();
 };
 #pragma cplusplus reset
-extern void *Engine_GetFiles(void);
 extern u8 lbl_1_data_15B08[32];
 extern u8 lbl_1_data_15B28[16];
-extern void UpdateTask_Create(void *);
 extern void Scene_Init(void *);
 extern void Camera_Create(void *);
 extern void *CursorMap_Create(void *);
 extern void Scene_CutHistory(void *, int);
 extern void *FileSet_New(void);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 extern void SceneList_RemoveLast(void *);
 extern void fn_1_D9A2C(void *, void *);
 extern void fn_1_D9A1C(void *, void *);
@@ -31,7 +30,6 @@ extern void *Scene_InitManager(void *);
 extern void *gSceneManager[];
 extern void fn_1_D9A2C(void *, void *);
 s32 fn_1_DA118(void *arg0);
-extern void Memory_Delete(void *);
 typedef struct D8008_Node {
     u8 pad0[0x8];
     s32 unk8;
@@ -201,7 +199,6 @@ extern void *SceneList_Destroy(void *, int);
 extern void *CursorMap_Destroy(void *, int);
 extern void Camera_Destroy(void *, int);
 extern void Scene_Destroy(void *, int);
-extern void UpdateTask_Destroy(void *, int);
 extern s32 GameRoot_GetScreenLayer(void);
 extern void Camera_SetClearsColor(void *, int);
 extern void Camera_SetClearColor(void *, void *);
@@ -502,7 +499,6 @@ void EditSession_Destroy(void);
 void MyDataSession_Destroy(void);
 void Scene_CutHistory(void *, int);
 int fn_1_B84E0(void *);
-void UpdateTask_OnMessage(void *, void *);
 /* Ends the scene manager: frees its files and stops the save jobs of all the modes. */
 void Scene_CloseManager(void *arg0) {
     FileSet_Delete(*(void **)((char *)arg0 + 0x440));

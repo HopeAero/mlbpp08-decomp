@@ -1,5 +1,12 @@
 /* Functions from 0x00433024 to 0x00437210 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 typedef struct S371C { int pad; int a[3]; int n; } S371C;
 /* A screen position packed as x in the high half and y in the low half. */
@@ -9,8 +16,6 @@ typedef struct PackedPos {
 } PackedPos;
 typedef struct Rod433284 { s32 unk0[16]; s32 unk40; void *unk44; s32 unk48; } Rod433284;
 extern const s32 lbl_1_rodata_2A770[];
-void *Memory_New(u32);
-void Task_Start(void *, void *, s32);
 void *LifeMenu_Create(void *);
 s32 LifeMenu_GetBackdrop(void);
 void *LifeBackdrop_GetFile(s32);
@@ -21,8 +26,6 @@ void Screen_SetState(void *, s32);
 void *LifeCommandBarHolder_Get(void *);
 s32 LifeCommandBar_GetLevel(void *);
 void *LifeCommandBar_Draw(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void LifeMenuSteps_GoNextOuter(void *);
 extern void *lbl_1_data_135CE8[];
 void SeasonScreen_Create(void *);
@@ -91,8 +94,6 @@ typedef struct SeqSm6D37BC {
     s32 mode[3];
 } SeqSm6D37BC;
 #pragma cplusplus reset
-
-extern void Memory_Delete(void *);
 
 typedef struct Unk435214 {
     s32 unk0;
@@ -248,7 +249,6 @@ s32 Season_GetMonth(void *);
 s32 Season_GetDayOfMonth(void *);
 s32 Season_GetWeekday(void *);
 void LifePlayerBox_SetValues(void *, void *);
-s16 *Layout_GetPlace(s32, u32);
 u8 PackedPlayer_GetMainPosition(s32);
 void *LifeStatsPanel_New(void *, s32);
 void LifeMenu_SetStatsPanel(void *, void *);
@@ -302,7 +302,6 @@ s32 Team_IsMagicNumberLit(s32);
 s32 Team_GetMagicNumber(s32);
 u32 *Player_GetConditionData(u16);
 void fn_1_434248(void *);
-void Screen_AttachNode(void *, void *);
 void *LifeChoiceList_New(void *, void *, s32);
 void LifeChoiceListHolder_Set(void *, void *);
 void SlideGroup_Add(void *, void *);
@@ -1219,8 +1218,6 @@ void LifeChoiceList_MoveUp();
 void LifeChoiceList_MoveDown();
 s32 LifeChoiceList_Accept();
 s32 LifeChoiceList_UpdateScroll();
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void LifeMenu_UpdateHobbyList(u8 *self);
 #pragma cplusplus on
 class Obj434FE4 {
@@ -1605,8 +1602,6 @@ extern "C" void LifeMenuSteps_Run(void *p, void *arg1, s32 arg2) {
 
 extern u8 lbl_1_data_135E30[240];
 void SeasonScreen_Create(void *);
-void *Memory_New(u32);
-void Task_Start(void *, void *, s32);
 void *LifeCareerSheetMenu_Create(void *);
 
 /* Keeps the list of choices in an empty place. */
@@ -1782,11 +1777,6 @@ extern "C" void *LifeStatsPanelHolder_Access(void *arg0) { return *(void **)arg0
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 /* Changes the panel of statistics of the MLB Life menu, deleting the old one. */
 extern "C" void LifeMenu_SetStatsPanel(void *a0, void *a1) {
     D890C_Holder *arg0 = (D890C_Holder *)a0;
@@ -1861,7 +1851,6 @@ void *LifeCareerSheetMenu_Create(void *arg0) {
 }
 
 extern void SeasonScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
 /* Deletes the common part of the screens about the career: four buttons and a title. */
 s32 LifeCareerSheetMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -1957,7 +1946,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_135CE8[68] = {
     0, 0, (void *)LifeMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)LifeMenu_RunFrame,
     (void *)LifeMenu_Release, (void *)LifeMenu_Init, (void *)SeasonScreen_AreFilesReady,

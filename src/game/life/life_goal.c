@@ -1,5 +1,10 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 
@@ -33,7 +38,6 @@ typedef struct {
     u32 b0 : 4; u32 b4 : 4; u32 b8 : 4; u32 b12 : 8; u32 b20 : 4; u32 b24 : 4; u32 b28 : 4;
     u32 c0 : 8; u32 c8 : 1; u32 c9 : 23;
 } Bits4D84DC;
-extern void *SurfBuilder_Create(s32);
 typedef struct { u32 pad : 16; u32 a : 4; u32 b : 4; u32 c : 4; u32 d : 4; } NibbleWord;
 s32 Life_IsPitcher(void);
 #pragma cplusplus on
@@ -51,7 +55,6 @@ static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
 #pragma cplusplus reset
 extern u8 lbl_1_data_13F1F4[12];
 extern u8 lbl_1_data_13F1E8[12];
-void *Memory_NewInHeap(s32, s32);
 typedef struct Unk4D1F98 { s32 a; s32 b; u8 c0, c1, c2, c3, c4; s32 d, e, f, g, h, i, j, k, l, m, n; } Unk4D1F98;
 #pragma cplusplus on
 class Unk4D8918 {
@@ -68,7 +71,6 @@ struct S4D89B0 {
 extern "C" {
 }
 struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a; b = o.b; c = o.c; d = o.d; return *this; } };
-extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 typedef struct UnkBits_1_FD0 {
     u32 unk0;
@@ -78,7 +80,6 @@ typedef struct UnkBits_1_FD0 {
     u32 unk8_9 : 23;
 } UnkBits_1_FD0;
 
-extern void *Memory_New(u32);
 extern u32 lbl_1_data_140894[3];
 typedef struct Unk4D8724 {
     u32 unk0;
@@ -101,8 +102,6 @@ void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -120,15 +119,8 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
-
 
 extern s32 Pane_SetPos(void*);
-
-#pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, s32);
-
-#pragma cplusplus reset
 
 extern s32 Life_IsPlayerInMajors(void);
 
@@ -148,8 +140,6 @@ public:
 static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
 
 extern "C" {
-extern void Picture_Destroy(void *, s32);
-extern void Picture_Create(void *);
 }
 
 #pragma cplusplus reset
@@ -170,11 +160,6 @@ extern "C" {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void Picture_Destroy(void *, s32);
-
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -244,9 +229,6 @@ extern u8 PackedPlayer_GetRoleAptitude(void *, u8);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" s32 Life_GetSpouse(void);
 extern "C" u8 *Life_GetFamilyMember(s32);
 extern "C" u32 lbl_1_data_140948[]; /* message ids: [kind][variant] */
@@ -292,19 +274,12 @@ extern "C" {
 extern "C" void *DaySimulator_FindNextGame(void);
 extern "C" void *Season_GetUserTeam(void);
 extern "C" void *Season_GetToday(void);
-extern "C" void *Memory_NewInHeap(s32, s32);
 static inline void *Get4CE1F8(void *arg0) {
     if (*((u8 *)arg0 + 0x78) != 0) {
         return DaySimulator_FindNextGame();
     }
     return Season_GetUserTeam();
 }
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-extern "C" void Picture_Create(void *);
 
 #pragma cplusplus reset
 
@@ -364,8 +339,6 @@ extern "C" void LifeStats_GetTotalUpTo(void *, void *);
 #pragma switch_tables off
 
 #pragma switch_tables reset
-
-void *Memory_NewInHeap(s32, s32);
 
 extern u8 lbl_1_data_13F2D8[12];
 
@@ -667,7 +640,6 @@ static inline void *at_4D78E4(Texts4D78E4 *list, u32 index) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -685,11 +657,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 extern "C" {
-
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void Picture_SetData(void *, void *);
 
 }
 #define ATTACH4D7(p, layer) ((void (*)(void *, s32))Pane_SetRoot)(p, layer)
@@ -987,7 +954,7 @@ extern "C" void *LifeTalkFace_New(void *arg0) {
         Picture_Create((u8 *)p + 0xE0);
     }
     if (p == 0) return 0;
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     ((Unk4D8918 *)p)->vf3C();
     return p;
 }
@@ -1009,7 +976,7 @@ extern "C" void LifeTalkFace_Build(u8 *arg0) {
     Unk4D8918 *obj;
     Unk4D8918 *old;
     ((void (*)(void *, s32))Pane_SetRoot)(arg0, 0);
-    Screen_AttachNode(arg0 + 0xE0, (s32)arg0);
+    Screen_AttachNode(arg0 + 0xE0, (void *)arg0);
     ((void (*)(void *, s32))Pane_SetRoot)(arg0 + 0xE0, 0);
     obj = (Unk4D8918 *)SurfBuilder_Create(0x40);
     old = *(Unk4D8918 **)(arg0 + 0xDC);
@@ -1219,7 +1186,7 @@ extern "C" void *LifeGoalLine_Create(void *parent, Entry4D8C90 *entry) {
     Line4D8C90 *line = newLine4D8C90();
     line->attach(parent, -1);
     line->entry = entry;
-    Screen_AttachNode(line->node, (s32)parent);
+    Screen_AttachNode(line->node, (void *)parent);
     ((void (*)(void *, s32))Pane_SetRoot)(line->node, 0);
     line->label = (Label4D8C90 *)Label_Add(line->node, 44, 44);
     ((void (*)(void *, s32))Pane_SetRoot)(line->label, 0);
@@ -1245,15 +1212,10 @@ extern "C" void *LifeGoalLine_Create(void *parent, Entry4D8C90 *entry) {
 #pragma function_align 4
 #pragma legacy_struct_alignment on
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
-extern "C" void Picture_Draw(void);
 u32 lbl_1_data_140948[166] = {
     0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0,

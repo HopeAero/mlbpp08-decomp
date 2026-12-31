@@ -1,11 +1,13 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 extern u32 lbl_1_data_150338[2];
 extern u32 lbl_1_data_150340[1];
 extern void *Picture_AddFromFile(void *, s32, u32, u32);
-extern void *Memory_New(u32);
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 #pragma cplusplus on
 struct Unk5C2F8C;
@@ -17,7 +19,6 @@ struct Unk5C2F8C {
     s16 unkC;
 };
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, void *);
 extern void __destroy_arr(void *, void *, int, int);
 extern void Window_Clear(void *);
 #pragma cplusplus on
@@ -60,8 +61,6 @@ extern __declspec(section ".data") u32 gTeamHistorySize[2];
 
 extern __declspec(section ".data") u32 gSeasonSettings;
 
-extern void *Memory_New(u32);
-extern void Memory_Delete(void *);
 
 extern void PictureHolder_Destroy(void *, s32);
 
@@ -451,11 +450,8 @@ extern "C" void *AllStarHeading_Destroy(VObjE0 *arg0, int arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void Node_SetVisible(void);
 extern "C" void Pane_Update(void);
-extern "C" void Node_DrawEntry(void);
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_UpdateMatrix(void);
 
 extern "C" void *AllStarHeading_New(void *arg0) {

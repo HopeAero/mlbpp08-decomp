@@ -1,5 +1,10 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
@@ -15,9 +20,6 @@
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -32,13 +34,8 @@ public:
 };
 #pragma cplusplus reset
 extern void *lbl_1_data_95E8[16];
-extern void Screen_AttachNode(void *, s32);
 extern void PracticeHelp_Build(void *);
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern s32 Input_GetControllerType(s32);
-extern void *Memory_New(u32);
-void Picture_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -72,17 +69,6 @@ void Picture_Create(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
-extern void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-
-#pragma cplusplus on
-extern "C" void Picture_SetData(void *, void *);
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -133,11 +119,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-
-#pragma cplusplus reset
-
 #pragma fp_contract off
 #pragma opt_common_subs off
 
@@ -161,7 +142,7 @@ void *PracticeHelp_New(void *arg0) {
         Picture_Create((u8 *)p + 0xE0);
     }
     if (p == 0) return 0;
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     PracticeHelp_Build(p);
     return p;
 }
@@ -188,8 +169,6 @@ extern "C" void *PracticeHelp_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus off
 #pragma function_align 4
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 s32 Practice_IsFielding(void);
 s32 Practice_IsBaserunning(void);
 s32 Input_GetButtonPicture(s32, s32);
@@ -198,7 +177,7 @@ void PracticeHelp_Build(void *arg0) {
     u8 *p = arg0;
 
     *(void **)(p + 0xDC) = SurfBuilder_Create(0x40);
-    Screen_AttachNode(p + 0xE0, (s32)p);
+    Screen_AttachNode(p + 0xE0, (void *)p);
     ((void (*)(void *, s32))Pane_SetRoot)(p + 0xE0, 0);
     if (((s32 (*)(void))Practice_IsFielding)()) {
         if (Input_GetControllerType(0) == 3) {
@@ -223,12 +202,9 @@ void PracticeHelp_Build(void *arg0) {
 #pragma cplusplus reset
 #pragma function_align reset
 
-extern void Node_SetVisible(void);
 extern void Pane_Draw(void);
 extern void Pane_Update(void);
-extern void Node_DrawEntry(void);
 extern void Screen_AttachNodeAt(void);
-extern void Node_DrawChildren(void);
 extern void Pane_UpdateMatrix(void);
 
 void *lbl_1_data_95E8[16] = {

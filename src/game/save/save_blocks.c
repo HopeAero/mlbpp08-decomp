@@ -1,18 +1,17 @@
 /* Functions from 0x00063E38 to 0x0006528C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 
 extern void *lbl_1_bss_7338[];
 extern void *lbl_1_data_6CA8[];
 extern void FileSaveBlock_Create(void *);
 extern void *lbl_1_data_6D18[];
 extern s32 lbl_1_bss_7340[];
-extern void *Memory_NewInHeap(s32, s32);
 extern void *SeasonSaveLayout_Create(void *);
 extern void *LifeSaveLayout_Create(void *);
 extern void *MainSaveLayout_Create(void *);
 s32 MainSaveLayout_Destroy(s32, int);
 extern void FileSaveBlock_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern s32 SaveBlock_GetSizeOfSection(void *, s32);
 extern void SaveBlock_CalcChecksum(void *, s32, s32, void *);
 
@@ -260,7 +259,6 @@ void *SlotSaveBlock_Create(u8 *arg0, s32 arg1) {
 extern void *lbl_1_data_6D18[];
 extern s32 lbl_1_bss_7340[];
 extern void FileSaveBlock_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern s32 SaveBlock_GetSizeOfSection(void *, s32);
 extern void SaveBlock_CalcChecksum(void *, s32, s32, void *);
 extern s32 SaveStates_FindMissingKinds(void *, u32);
@@ -476,7 +474,6 @@ void *RemoteSaveBlock_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-extern void *Memory_NewInHeap(s32, s32);
 void *RemoteSaveBlock_Get(void) {
     if (lbl_1_bss_7348[0] == 0) {
         char *p = Memory_NewInHeap(0x1E0, 1);

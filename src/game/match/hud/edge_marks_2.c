@@ -1,5 +1,11 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
@@ -16,12 +22,8 @@
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern void *FileData_LoadPalette(s32, u32);
-extern void Picture_SetData(void *, void *);
 extern u8 *gGameState;
-extern void* Task_Start(void*, void*, s32);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -46,24 +48,14 @@ public:
     virtual void vf08(int);
 };
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
-extern void Screen_AttachNode(void *, s32);
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void PositionBadge_SetPosition(void *, void *);
-extern void *Memory_NewInHeap(s32, s32);
 extern void *PitchHistory_Create(void *, s32);
 extern void PitchHistory_Build(void *);
 extern void MatchSub_SaveBackup(void);
 extern u8 *gMatch;
 extern u8 *gGameState;
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
-void Picture_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void UpdateTask_Destroy(void*, int);
 void PitchChart_AttachTo(void *, void *);
-extern void *UpdateTask_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -100,15 +92,8 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern s16 *Layout_GetPlace(s32, s32);
-
 #pragma cplusplus on
 extern "C" void *FileData_LoadPalette(s32, u32);
-extern "C" void Picture_SetData(void *, void *);
 
 #pragma cplusplus reset
 
@@ -161,10 +146,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma cplusplus reset
 
 extern u8 *gField;
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-
-#pragma cplusplus reset
 
 #pragma fp_contract off
 #pragma opt_common_subs off
@@ -213,10 +194,6 @@ extern "C" void *SurfBuilder_Create(s32);
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
-
-extern void *SurfBuilder_Create(s32);
-extern void Picture_Load(void *, s32, s32);
-extern void Picture_SetData(void *, void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -285,7 +262,6 @@ void PositionBadge_SetPosition(void *, void *);
 #pragma push
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
-void Picture_Load(void *, s32, s32);
 #pragma cplusplus off
 
 #pragma opt_optimizecontrolflow reset
@@ -443,7 +419,6 @@ extern "C" void EdgeMarks_DrawLeftFielder(EdgeMarks *, s32);
 extern "C" void EdgeMarks_DrawCenterFielder(EdgeMarks *, s32);
 extern "C" void EdgeMarks_DrawRightFielder(EdgeMarks *, s32);
 extern "C" void EdgeMarks_DrawFielder(EdgeMarks *, s32, u32);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Picture_SetPalettes(void *, void *);
 extern s32 edgeArrows[8] ;
 extern s32 edgeNames[2][3] ;
@@ -542,16 +517,16 @@ void EdgeMarks_Build(void *self_, void *arg1) {
     self->x50 = 1;
     self->x54 = &self->x44;
     for (j = 0; j < 4; j++) {
-        Screen_AttachNode(&self->a[j], (s32)arg1);
+        Screen_AttachNode(&self->a[j], (void *)arg1);
         vis9DE48(&self->a[j], 0);
     }
     for (k = 0; k < 3; k++) {
-        Screen_AttachNode(&self->b[k], (s32)arg1);
+        Screen_AttachNode(&self->b[k], (void *)arg1);
         vis9DE48(&self->b[k], 0);
     }
     self->x7A4 = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->x7A4, 0x78, 0x40042CE4);
-    Screen_AttachNode(self->x7B0, (s32)arg1);
+    Screen_AttachNode(self->x7B0, (void *)arg1);
     Picture_SetData(self->x7B0, SurfBuilder_Build(self->x7A4, 1));
     pos = Layout_GetPlace(0x78, 0x40041D6C);
     Pane_SetPosXY(self->x7B0, pos[0], pos[1]);
@@ -860,8 +835,6 @@ typedef struct { u8 pad[0x7060]; s32 a[99]; } S9EFD0;
 /* Prepares the empty chart of the pitches thrown: nine zones and 99 balls. */
 void *PitchHistory_Create(void *self, s32 arg1) {
     extern u8 lbl_1_data_A9D0[];
-    extern void Picture_Create(void *);
-    extern void Picture_Destroy(void *, s32);
     extern void __construct_array(void *, void *, void *, s32, s32);
     u8 *p = (u8 *)self;
     s32 i;
@@ -959,7 +932,6 @@ extern "C" void *PitchHistory_Destroy(void *arg0, int arg1) {
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 extern "C" int Input_IsGroupRightPressed_7A150();
 extern "C" int Input_IsGroupLeftPressed_7A1F0();
@@ -1026,8 +998,6 @@ extern u8 *gMatch;
 #pragma cplusplus on
 
 extern "C" void UpdateTask_End_4B1C(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 s32 edgeArrows[8] = {
     0x40043000, 0x400431b0, 0x400430d8, 0x40043288, 0x4004306c, 0x400432f4, 0x40043144, 0x4004321c
 };

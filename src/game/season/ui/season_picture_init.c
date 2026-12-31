@@ -1,6 +1,7 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "engine/scene/node.h"
 #include "engine/2d/pane.h"
 
 typedef struct {
@@ -34,9 +35,6 @@ void fn_1_5ED5CC(void) {
 extern void Screen_AttachNodeAt(void);
 extern void SeasonPictureLogo_Destroy(void);
 extern void SeasonPictureLogo_Build(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

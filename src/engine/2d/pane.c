@@ -1,6 +1,7 @@
 #pragma ipa file
 /* Functions from 0x8001A740 to 0x8001C1B4, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 
 #pragma cplusplus on
 class Node8001B81C {
@@ -786,7 +787,6 @@ extern "C" void *Pane_Create(void *arg0) {
 
 extern s32 gPaneCount;
 extern void Node_Destroy(void*, s32);
-extern void Memory_Delete(void*);
 void* Pane_Destroy(void* arg0, s32 arg1) {
     if (arg0 != 0) {
         gPaneCount--;

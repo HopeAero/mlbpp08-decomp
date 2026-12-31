@@ -1,5 +1,6 @@
 /* Functions from 0x8005B294 to 0x8005DD00, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 
 extern s32 gBoneTableCount;
 extern void *gBoneTreeSkeleton;
@@ -16,16 +17,12 @@ extern s32 gBoneTreeLinks;
 extern s32 gBoneTreeFirstBone;
 extern u8 gBoneTreeHasScale;
 
-void *Memory_New(u32);
-void *Memory_NewArray(u32);
 void Vec4_FillOnes(void *, s32);
 void Vec4_FillZero(void *, s32);
 void *MotionCache_Init(void *);
 void *MotionCache_Destroy(void *, s32);
 void *fn_8005B46C(void *, s32);
 
-void Memory_DeleteArray(void *);
-void Memory_Delete(void *);
 void Motion_SlerpQuat(u8 *, u8 *, u8 *, f32);
 void Motion_SlerpQuats(u8 *, u8 *, u8 *, s32, f32);
 

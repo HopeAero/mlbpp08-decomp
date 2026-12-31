@@ -1,9 +1,14 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void *SuccessTalk_Get(void);
 extern void SuccessFaces_Show(void *, s32, s32, s32, s32, s32);
-extern void Picture_Load(void *, s32, s32);
 extern u8 lbl_1_bss_BA58[];
 extern void Picture_SetAlpha(void *, s32);
 extern u8 lbl_1_data_4B3F0[];
@@ -23,26 +28,18 @@ extern const u16 lbl_1_rodata_14CEE;
 extern const u16 lbl_1_rodata_14CF4;
 struct Flags138 { u8 pad : 2; u8 b2 : 1; u8 rest : 5; };
 struct Flags2C2D { u8 pad : 1; u8 b : 2; u8 rest : 5; };
-extern void Node_SetAlpha(void *, f32);
-extern void Picture_SetData(void *, void *);
 extern const f32 lbl_1_rodata_14D08;
 extern const f32 lbl_1_rodata_14D0C;
 extern s32 Layout_CopyPoint(f32 *, s16 *);
 extern void Pane_SetPos(void *, f32 *);
 
 extern u8 *gMatch;
-extern void *Engine_GetFiles(void);
-extern void *Memory_NewInHeap(s32, s32);
 
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 extern u8 lbl_1_bss_BA58[];
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
 typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA64;
 
-void Screen_AttachNode(void *, s32);
 
-extern void Picture_Create(void *);
 
 #pragma dont_inline on
 
@@ -64,7 +61,6 @@ extern void Picture_Create(void *);
 
 #pragma cplusplus reset
 
-extern "C" void *Memory_NewInHeap(s32, s32);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -171,7 +167,7 @@ static inline void *createTextInline(void *arg0, void *arg1, s16 *color) {
     if (p != 0) {
         p = ((void *(*)(void *))Picture_Create)(p);
     }
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     Pane_SetRoot(p, 0);
     Picture_SetData(p, arg1);
     if (color != 0) {
@@ -270,7 +266,7 @@ static inline fn_1_1B8454_font *fn_1_1B8454_attach(fn_1_1B8454_self *self, void 
     }
     Pane_SetScaleXY(icon, layout->scale, layout->scale);
     fn_1_1B8454_font *font = self->lines[line]->font;
-    Screen_AttachNode(icon, (s32)font);
+    Screen_AttachNode(icon, (void *)font);
     return font;
 }
 static inline void fn_1_1B8454_place(fn_1_1B8454_self *self, fn_1_1B8454_layout *layout, void *icon, s32 pos, s32 row) {
@@ -305,7 +301,6 @@ static inline void fn_1_1B8454_place(fn_1_1B8454_self *self, fn_1_1B8454_layout 
 
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -355,7 +350,6 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw off
@@ -376,7 +370,6 @@ extern void *Memory_NewInHeap(s32, s32);
 
 #pragma cplusplus reset
 
-extern void *Engine_GetFiles(void);
 
 extern void Sound_Post(s32);
 
@@ -883,7 +876,6 @@ extern u32 Success_LoadHeroFaces(void *);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void *Engine_GetFiles(void);
 extern "C" s32 FileLoader_IsBusy(void *);
 extern "C" void SuccessStreaks_Update(u8 *);
 extern "C" void SuccessFaces_Update(u8 *);

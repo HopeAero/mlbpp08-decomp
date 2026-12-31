@@ -1,5 +1,8 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 extern "C" void Screen_Update();
@@ -98,8 +101,6 @@ s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 s32 Input_IsNextTabPressed(s32);
 s32 Input_IsPreviousTabPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma opt_optimizecontrolflow reset
 #pragma dont_inline reset
@@ -206,8 +207,6 @@ extern "C" s32 ListCursor_MoveDown(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
 extern "C" s32 ListCursor_DidWrap(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 #pragma cplusplus reset
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -216,8 +215,6 @@ extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
@@ -237,7 +234,7 @@ extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 extern "C" {
-s32 Input_IsDeletePressed(s32); void *Engine_GetSound(void); void Sound_PlayEffect(void *, s32);
+s32 Input_IsDeletePressed(s32);  
 s32 Input_IsHelpPressed(); void SeasonScreen_OpenHelpOverlay(void *);
 s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); void SeasonScreen_FinishWithSound(void *, s32, s32);
 }
@@ -1128,7 +1125,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 s32 lbl_1_data_147CD0[2] = { 0x40002C48, 0 };
 s32 lbl_1_data_147CD8[2] = { 0x40000200, 0x40000204 };
 s32 lbl_1_data_147CE0[4] = { 0x40002cb4, 0x40002cfc, 0x40002d44, 0 };

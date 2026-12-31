@@ -1,5 +1,8 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 
 typedef struct { u32 v[2]; } Ids2E7F7C;
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
@@ -88,8 +91,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[3] = d;
 }
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
@@ -116,7 +117,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F04[2];
 extern __declspec(section ".data") s32 lbl_1_bss_11F00;
 extern __declspec(section ".data") u32 lbl_1_bss_11EF8[9];
 extern __declspec(section ".data") u32 lbl_1_bss_11EC8[11];
-extern void *Memory_New(u32);
 /* One 0xE4-byte record; its last part has a constructor (Player_ClearAbilities) and a destructor (Traits_Destroy). */
 typedef struct { u8 pad0[0x7C]; u8 unk7C[0x68]; } Rec2ED044;
 /* The object gEditSession points to. */
@@ -134,7 +134,6 @@ typedef struct {
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -169,7 +168,6 @@ static inline s32 Ovl1E8Ok(void) {
     }
     return 0;
 }
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -182,10 +180,6 @@ static inline s32 PageDigits(s32 x) {
 
 #pragma fp_contract reset
 #pragma cplusplus reset
-
-extern void Memory_Delete(void *);
-
-void *Memory_New(u32);
 
 #pragma dont_inline on
 
@@ -209,12 +203,6 @@ void *Memory_New(u32);
 #pragma pool_data on
 
 #pragma pool_data reset
-
-#pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -354,8 +342,6 @@ extern Tri2E4E38 lbl_1_rodata_256D0; /* non-const: the copy stays after the stat
 
 #pragma cplusplus reset
 
-extern void Sound_PlayEffect(void *, s32);
-
 #pragma dont_inline off
 
 #pragma dont_inline on
@@ -403,7 +389,6 @@ struct PB2ED31C { s32 a, b; }; struct PA2ED31C { PB2ED31C s; };
 struct M2ED31C { M2ED31C() {} f32 m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15, m16, m17, m18, m19, m20, m21, m22, m23, m24, m25, m26, m27, m28, m29, m30, m31, m32, m33, m34, m35, m36, m37, m38, m39, m40, m41, m42, m43, m44, m45, m46, m47; } __attribute__((aligned(16)));
 struct P2ED31C { u32 x, y, z; u8 c; s32 d; f32 f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10; u8 e; PA2ED31C g, h; M2ED31C m; };
 struct O2ED31C { void *vt; u8 pad[0x19C]; P2ED31C p; f32 u, v, w; };
-extern "C" void *Memory_New(u32);
 extern "C" void ParticleEmitter_Create(void *, void *, u32, u32, u32);
 extern "C" u8 lbl_1_data_74218[];
 extern const f32 lbl_1_rodata_25EB0;

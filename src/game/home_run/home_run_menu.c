@@ -1,5 +1,12 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void *HomeRunMenu_GetText(s32 arg0);
 extern int fn_1_32EEF0(u8 c);
@@ -35,7 +42,6 @@ struct VObj2F4F00 {
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
-extern void Picture_Load(void *, s32, s32);
 extern u8 lbl_1_bss_12084[];
 #pragma cplusplus on
 class V3186A8 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
@@ -51,7 +57,6 @@ extern void *MainSavePort_New(void *, s32);
 extern s32 fn_1_DA32C(void *);
 extern void Scene_ShowBackground(void *);
 extern void HomeRunMenu_BuildParts(void *);
-extern void *Memory_NewInHeap(u32, s32);
 extern void *HomeRunMenu_Create(void *);
 #pragma cplusplus on
 struct ObjVt31F114 { virtual void vf08(int); };
@@ -90,7 +95,6 @@ static inline void V16D_set(V16D *d, const V12D *s) {
     d->b = s->b;
     d->c = s->c;
 }
-extern void Screen_AttachNode();
 #pragma cplusplus on
 struct Cls302040 {
     void f0(); void f1(); void f2(); void f3();
@@ -112,7 +116,6 @@ struct PmfWrap302040 {
 #pragma pop
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *Memory_New(u32);
 extern "C" void *ModelNode_Init(void *obj);
 static inline void *NewModel315FE8(void) {
     void *p = Memory_New(0x110);
@@ -130,10 +133,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[3] = d;
 }
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
@@ -165,7 +164,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -200,7 +198,6 @@ static inline s32 Ovl1E8Ok(void) {
     }
     return 0;
 }
-extern void Memory_Delete(void *);
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
@@ -210,13 +207,7 @@ extern int Screen_SetState();
 extern "C" void Screen_Update(void *);
 extern "C" s32 Input_IsCancelPressed(s32);
 
-
 #pragma cplusplus reset
-
-extern void Memory_Delete(void *);
-
-void *Memory_New(u32);
-void *Task_Start(void *, void *, s32);
 
 #pragma dont_inline on
 
@@ -245,8 +236,6 @@ static inline s32 Digits2E15DC(s32 x) {
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
 
 #pragma cplusplus reset
 
@@ -296,8 +285,6 @@ extern "C" void *Screen_GetLayer(void *, s32);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -452,9 +439,6 @@ static V12D s_2F63B4_src5;
 
 #pragma dont_inline reset
 
-void *Memory_New(u32);
-void *Task_Start(void *, void *, s32);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -542,12 +526,6 @@ extern u8 *gAtBat;
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
-#pragma cplusplus on
-extern "C" void *Memory_New(u32);
-extern "C" void *Task_Start(void *, void *, s32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -745,7 +723,6 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 
 #pragma cplusplus on
 extern "C" {
-void *Memory_New(u32);
 }
 
 extern "C" {
@@ -994,7 +971,6 @@ static inline f32 *Set3168CC(f32 *v, f32 x, f32 y, f32 z, f32 w) { v[0] = x; v[1
 #pragma cplusplus reset
 
 extern void *gField;
-extern void Node_SetAlpha(void *, f32);
 
 typedef struct {
     void *a;
@@ -1046,8 +1022,6 @@ static inline void SetResB31A354(ResObj31A354 *self, u32 i, void *res) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-extern void *Task_Start(void *, void *, s32);
 
 #pragma dont_inline on
 
@@ -1313,8 +1287,6 @@ inline void Call32D2FC(void *o) { ((V32D2FC *)o)->vf10(1); }
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
-extern void *Memory_New(u32);
 
 #pragma cplusplus on
 
@@ -2057,7 +2029,6 @@ static inline void vA32FC74(void *o, s32 a) { ((A32FC74 *)o)->m2(a); }
 static inline void vB32FC74(void *o, s32 a, s32 b) { ((B32FC74 *)o)->mC0(a, b); }
 #pragma cplusplus reset
 u8 *HomeRunMode_GetSettings(void);
-s16 *Layout_GetPlace(s32, s32);
 void Picture_SetPalettes(void *, void *);
 void YesNoWindow_Open(void *, s32, s32);
 u32 Engine_GetFrameCount(void);

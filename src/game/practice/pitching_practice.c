@@ -1,5 +1,7 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
 #include "FCE6CWidget.h"
 void AtBat_NotifyPitcher(void *arg0);
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
@@ -542,8 +544,6 @@ extern s32 Rand_Range();
 
 #define P725844 (*(u8 **)gAtBat + 0x30000)
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma ppc_iro_level 0
 #pragma opt_common_subs off
@@ -757,8 +757,6 @@ void PitchingPractice_UpdateFlight(void) {
     extern void Pitch_UpdateFlightControls(void);
     extern void Pitch_UpdateFlight(void);
     extern void Pitch_UpdateAfterPlate(void);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     playState->x37640--;
     Pitch_UpdateFlightControls();
     if (playState->x37644 >= 0) {

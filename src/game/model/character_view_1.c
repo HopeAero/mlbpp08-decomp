@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -39,7 +40,6 @@ static inline void advance115034(S115034 *p) {
     }
 }
 extern void Anim_SetMoverMirrored(s32 *, s32);
-extern void Screen_AttachNode(void *, s32);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { u8 pad0[0x30]; s32 owner; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
@@ -219,7 +219,6 @@ struct SeqVecRef {
 #pragma scheduling on
 
 #pragma cplusplus on
-extern "C" void Screen_DetachNode(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -1387,7 +1386,7 @@ extern "C" void CharacterView_SetPose(u8 *self, void *kind, u8 *data) {
     CharacterViewAnim_StartPose(self + 0x4790);
         if (*(void **)(*(u8 **)(self + 0x4808) + 0x38) != 0) {
             void *x;
-            Screen_AttachNode(self + 0x4240, (s32)(self + 0x4200));
+            Screen_AttachNode(self + 0x4240, (void *)(self + 0x4200));
             x = *(void **)(*(u8 **)(self + 0x4808) + 0x38);
             ModelNode_SetModel(self + 0x4240, FileData_LoadModel((void *)CharacterView_GetObjectsFile(), x));
             Node3D_SetChanged(self + 0x4240, 1);
@@ -1397,7 +1396,7 @@ extern "C" void CharacterView_SetPose(u8 *self, void *kind, u8 *data) {
     if (Anim_IsMoverMirrored(self + 0x4790) == 0) {
         if (*(void **)(*(u8 **)(self + 0x4808) + 0x3C) != 0) {
             void *x;
-            Screen_AttachNode(self + 0x4350, (s32)(self + 0x4200));
+            Screen_AttachNode(self + 0x4350, (void *)(self + 0x4200));
             x = *(void **)(*(u8 **)(self + 0x4808) + 0x3C);
             ModelNode_SetModel(self + 0x4350, FileData_LoadModel((void *)CharacterView_GetObjectsFile(), x));
             Node3D_SetChanged(self + 0x4350, 0);
@@ -1406,7 +1405,7 @@ extern "C" void CharacterView_SetPose(u8 *self, void *kind, u8 *data) {
         }
         if (*(void **)(*(u8 **)(self + 0x4808) + 0x40) != 0) {
             void *x;
-            Screen_AttachNode(self + 0x4460, (s32)(self + 0x4200));
+            Screen_AttachNode(self + 0x4460, (void *)(self + 0x4200));
             x = *(void **)(*(u8 **)(self + 0x4808) + 0x40);
             ModelNode_SetModel(self + 0x4460, FileData_LoadModel((void *)CharacterView_GetObjectsFile(), x));
             Node3D_SetChanged(self + 0x4460, 0);
@@ -1416,7 +1415,7 @@ extern "C" void CharacterView_SetPose(u8 *self, void *kind, u8 *data) {
     } else {
         if (*(void **)(*(u8 **)(self + 0x4808) + 0x48) != 0) {
             void *x;
-            Screen_AttachNode(self + 0x4350, (s32)(self + 0x4200));
+            Screen_AttachNode(self + 0x4350, (void *)(self + 0x4200));
             x = *(void **)(*(u8 **)(self + 0x4808) + 0x48);
             ModelNode_SetModel(self + 0x4350, FileData_LoadModel((void *)CharacterView_GetObjectsFile(), x));
             Node3D_SetChanged(self + 0x4350, 0);
@@ -1425,7 +1424,7 @@ extern "C" void CharacterView_SetPose(u8 *self, void *kind, u8 *data) {
         }
         if (*(void **)(*(u8 **)(self + 0x4808) + 0x4C) != 0) {
             void *x;
-            Screen_AttachNode(self + 0x4460, (s32)(self + 0x4200));
+            Screen_AttachNode(self + 0x4460, (void *)(self + 0x4200));
             x = *(void **)(*(u8 **)(self + 0x4808) + 0x4C);
             ModelNode_SetModel(self + 0x4460, FileData_LoadModel((void *)CharacterView_GetObjectsFile(), x));
             Node3D_SetChanged(self + 0x4460, 0);
@@ -1435,7 +1434,7 @@ extern "C" void CharacterView_SetPose(u8 *self, void *kind, u8 *data) {
     }
     if (*(void **)(D + 0x44) != 0) {
         void *x;
-        Screen_AttachNode(self + 0x4570, (s32)(self + 0x4200));
+        Screen_AttachNode(self + 0x4570, (void *)(self + 0x4200));
         if (Anim_IsMoverMirrored(self + 0x4790) == 0 || (x = *(void **)(D + 0x50)) == 0) {
             x = *(void **)(D + 0x44);
             ModelNode_SetModel(self + 0x4570, FileData_LoadModel((void *)CharacterView_GetObjectsFile(), x));
@@ -1448,7 +1447,7 @@ extern "C" void CharacterView_SetPose(u8 *self, void *kind, u8 *data) {
     }
         if (*(void **)(*(u8 **)(self + 0x4808) + 0x54) != 0) {
             void *x;
-            Screen_AttachNode(self + 0x4680, (s32)(self + 0x4200));
+            Screen_AttachNode(self + 0x4680, (void *)(self + 0x4200));
             x = *(void **)(*(u8 **)(self + 0x4808) + 0x54);
             ModelNode_SetModel(self + 0x4680, FileData_LoadModel((void *)CharacterView_GetObjectsFile(), x));
             Node3D_SetChanged(self + 0x4680, 0);

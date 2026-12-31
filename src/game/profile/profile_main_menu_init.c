@@ -1,6 +1,7 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "engine/2d/update_task.h"
 extern const f32 packs516DD4[];
 extern u8 lbl_1_bss_1E778[];
 void Math_SetRect(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4);
@@ -93,7 +94,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_144470[56] = {
     0, 0, (void *)ProfileMainMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)ProfileMainMenu_Release, (void *)ProfileMainMenu_Init, (void *)Screen_AreFilesReady, (void *)ProfileMainMenu_RequestFiles,

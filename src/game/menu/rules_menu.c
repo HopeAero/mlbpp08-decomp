@@ -1,5 +1,13 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "FCE6CWidget.h"
 extern int Screen_SetState(void *, s32);
@@ -67,11 +75,8 @@ struct V17B4B4 : V17B4B0 {
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
-extern void Node_SetAlpha(void *, f32);
 extern s32 Input_GetControllerType(s32);
 extern s32 Match_IsExhibitionMode(void);
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 extern u8 *gGameState;
 extern void *gAtBat[];
 
@@ -79,11 +84,9 @@ typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
 void* Scene_GetManager(void);
-extern void Memory_Delete(void *);
 void Scene_SetFiles(void *, void *, s32);
 
 extern void *Picture_Create(void);
-extern void Screen_AttachNode(void *, void *);
 extern void Picture_Load(void *, s32, void *);
 
 #pragma dont_inline on
@@ -121,8 +124,6 @@ extern s32 Match_IsSeasonMode(void);
 
 #pragma dont_inline reset
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
@@ -295,7 +296,7 @@ extern void *FileData_LoadModel(s32, s32);
 
 typedef struct D7541D4 { u32 magic; u32 size; void *data; void *x; } D7541D4;
 extern "C" {
-void *Memory_New(u32); void Screen_AttachNode(void *, void *); void *FileData_LoadModel(s32, s32); void ModelNode_SetModel(void *, void *);
+  void *FileData_LoadModel(s32, s32); void ModelNode_SetModel(void *, void *);
 void *FileData_LoadPalette(s32, s32); 
 }
 #pragma inline_depth(8)
@@ -822,7 +823,6 @@ extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
 extern "C" void fn_1_E4D1C(void);
-extern "C" void UpdateTask_TryCast(void);
 const s32 s_textures_755FAC[2] = { 214, 0 };
 
 extern "C" void fn_1_756810(void *arg0) {
@@ -1034,9 +1034,6 @@ extern void Screen_AddHelpButton(void *, s32, s32);
 extern void *Screen_GetLayer(void *, s32);
 extern s16 *Layout_GetArea(s32, s32);
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
-extern void *SurfBuilder_Create(u32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetAutoPos(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern s32 ListCursor_CountRows(void *, s32);

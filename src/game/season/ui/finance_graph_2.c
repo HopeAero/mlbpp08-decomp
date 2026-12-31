@@ -1,5 +1,8 @@
 /* Functions from 0x006912E8 to 0x006996F8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -14,7 +17,6 @@ static inline void *Slot_GetOrCreate(void **slot) {
     return *slot;
 }
 extern void *Season_GetCalendar();
-extern void *Memory_New(u32);
 #pragma optimize_for_size on
 
 #pragma dont_inline on
@@ -100,7 +102,6 @@ extern void *Node_AddChild(void *);
 
 #pragma cplusplus reset
 
-void Screen_AttachNode(void *, void *);
 
 #pragma use_lmw_stmw on
 
@@ -284,11 +285,9 @@ extern "C" void *fn_1_6993A8(void *arg0) {
 #pragma inline_depth(8)
 #pragma inline_max_size(2000)
 extern "C" {
-void *Memory_New(u32);
 void *NullTextures_Get(void);
 void *RenderState_GetOverlay(void);
 void *Node_AddChild(void *);
-void Screen_AttachNode(void *, void *);
 void *MeshPane_Create(void *);
 void MeshPane_SetMesh(void *, void *);
 void MeshPane_SetMaterial(void *, void *);
@@ -363,9 +362,6 @@ extern "C" void fn_1_699454(Self699454 *self) {
 
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void fn_1_6992A8(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

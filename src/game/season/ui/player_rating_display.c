@@ -1,5 +1,11 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void *fn_1_246094(void *);
 
@@ -56,14 +62,12 @@ extern s32 Growth_GetValueKey(void);
 extern f32 PlayerRatingDisplay_CalcRatingFraction(void *, void *, s32);
 extern void SeasonGauge_SetValue(f32);
 extern void *PlayerRatingDisplay_Create(void *);
-extern void Picture_Load(void *, int, int);
 #pragma cplusplus on
 class Obj682878 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(void *); };
 #pragma cplusplus reset
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
 extern void Screen_SetState(void *, int);
-extern void *Memory_New(u32);
 extern void __construct_array(void *, void *, void *, int, int);
 extern void NumberTextHolder_InitNull(void);
 #pragma cplusplus on
@@ -79,15 +83,11 @@ extern u32 PlayerTable_GetThrowingHand(u16);
 extern s32 Random_GetBelow(s32);
 extern void *NodeHolder_Get(void *);
 extern void PictureHolder_Set(void *, void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
-extern void Screen_AttachNode(void *, void *);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-extern void Memory_Delete(void *);
 extern void Pane_SetPos(void *, void *);
 void *PictureHolder_Access(void *);
 extern void *Text_GetSeasonText(s32, s32);
@@ -151,7 +151,6 @@ void* SeasonMessage_GetQueue(void);
 #pragma cplusplus on
 static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 
 #pragma cplusplus on
 
@@ -317,8 +316,6 @@ extern void *SeasonGrowthMenu_Destroy(void *, int);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Memory_New(u32);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void *NodeHolder_Get(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
@@ -339,8 +336,6 @@ extern "C" void Pane_SetPos(void *, void *);
 extern "C" s32 Input_IsDeletePressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void *NodeHolder_Get(void *);
 
 #pragma cplusplus reset
@@ -389,9 +384,6 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
-
 void Math_ClearVec4(void *);
 #pragma dont_inline on
 
@@ -427,8 +419,6 @@ extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern void Screen_SetState(void *, int);
-extern void Sound_PlayEffect(void *, s32);
-extern void *Engine_GetSound(void);
 extern void OfficeMenu_UpdateHelp(u8 *);
 extern void *OfficeActions_GetRootNode(u8 *);
 extern u8 OfficeActions_IsSubmenuMoving(u8 *);
@@ -513,8 +503,6 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec657C18;
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-void *Memory_New(u32);
 
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
@@ -745,9 +733,6 @@ static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
 
 #pragma dont_inline reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
-
 extern void Screen_SetState(void *, int);
 
 #pragma cplusplus on
@@ -813,7 +798,6 @@ static inline void vC0661980(void *p, s32 a) { ((W661980 *)p)->fC0(a, 0); }
 
 extern void *NumberTextHolder_Access(void *);
 #pragma cplusplus on
-extern "C" void Picture_Load(void *, int, int);
 struct Buf6621EC { u8 b[16]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
@@ -989,8 +973,6 @@ static inline s32 v3C667A08(void *p) { return ((V667A08 *)p)->v3C(); }
 #pragma cplusplus on
 extern "C" {
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void *Season_GetMode(void);
 void *Text_GetSeasonText(s32, s32);
 }
@@ -1352,7 +1334,6 @@ void tmp_b(void *arg0, int arg1) {
     }
 }
 
-extern void Screen_AttachNode(void *, void *);
 extern void PictureHolder_Init(void *, int);
 
 #pragma use_lmw_stmw on
@@ -1452,12 +1433,6 @@ static inline int c24_67FE68(void *o) { return ((C67FE68 *)o)->v24(); }
 #pragma cplusplus on
 #pragma cplusplus off
 #pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-extern "C" void Picture_SetAutoPos(void *, s32);
 
 #pragma cplusplus reset
 
@@ -2001,8 +1976,6 @@ extern "C" void SeasonExpansionRoster_GeneratePlayers(void) {
 
 extern void Screen_AttachNodeAt(void);
 extern void RatingDisplayBase_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_15DFB8[18] = {

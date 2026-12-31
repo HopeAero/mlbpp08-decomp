@@ -1,5 +1,12 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
@@ -10,7 +17,6 @@ void __destroy_arr(void *, void *, s32, s32);
 void MenuScreen_Destroy(void *, s32);
 void Screen_SetState(void *, s32);
 s32 Input_IsCancelPressed(s32);
-void Memory_Delete(void *);
 /* One result to enter in the records: two values, each tried in two tables. */
 typedef struct Record52A088 {
     u16 id;
@@ -20,7 +26,6 @@ typedef struct Record52A088 {
     s32 kindA[2];    /* +0x18 */
     s32 index[2];    /* +0x20 */
 } Record52A088;
-extern void *Memory_NewInHeap(s32, s32);
 
 #pragma cplusplus on
 class Tgt53BA2C {
@@ -55,7 +60,6 @@ static inline void setColor527B60(f32 *c, f32 r, f32 g, f32 b, f32 a) {
     c[2] = b;
     c[3] = a;
 }
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void Panel_SetPalette(void *, s32);
 extern "C" void *Screen_CreatePanel(s32, s32);
 #pragma cplusplus reset
@@ -75,7 +79,6 @@ static Tri53FAD0 s_pmf500_53FD44 = { 1, 0, 0 };
 #pragma force_active reset
 extern void *gSeasonCharacterFiles[68];
 #pragma cplusplus on
-extern "C" void Picture_Load(void *, s32, u32);
 static inline s32 fn_1_53FBFC_in(s32 arg0) {
     return (s32)gSeasonCharacterFiles[arg0];
 }
@@ -83,8 +86,6 @@ static inline s32 fn_1_53FBFC_in(s32 arg0) {
 #pragma pack(push, 2)
 #pragma pack(pop)
 extern void fn_1_17308(void *);
-extern void *Task_Start(void *, void *, s32);
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 struct VDel53D0F4 { virtual void vf08(int); };
 #pragma cplusplus reset
@@ -99,13 +100,10 @@ struct Vec4A16 {
 } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 extern const s32 gProfileTeamCountFiles[];
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
-extern void Picture_Create(void *);
 void fn_1_14348(void *);
 s32 Screen_GetLayer(void *, s32);
 #pragma cplusplus on
@@ -130,7 +128,6 @@ void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_145168[];
 extern void MenuScreen_Create(void *);
 void *ProfileTeamCountMenu_New(void *arg0) {
-    extern void *Memory_NewInHeap(s32, s32);
     extern void *ProfileTeamCountMenu_Create(void *);
     void *p = Memory_NewInHeap(0x7150, 1);
     if (p != 0) {
@@ -167,7 +164,6 @@ void *ProfileTeamCountRow_Create(void *arg0) {
 }
 
 void *ProfileTeamCountRow_Destroy(void *, int);
-void *Picture_Destroy(void *, int);
 void *ProfileTeamCountRow_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         Picture_Destroy((u8 *)arg0 + 0x110, -1);
@@ -179,7 +175,6 @@ void *ProfileTeamCountRow_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-void Screen_DetachNode(void *);
 #pragma use_lmw_stmw on
 void *ProfileTeamCountMenu_Destroy(void *arg0, s32 arg1) {
     u32 off;
@@ -299,7 +294,6 @@ extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
 extern "C" void fn_1_E4D1C(void);
-extern "C" void UpdateTask_TryCast(void);
 const s32 gProfileTeamCountFiles[4] = { 3971, 1671, 3037, 0 };
 
 extern "C" void ProfileTeamCountMenu_Build(u8 *self) {
@@ -349,8 +343,6 @@ void ProfileTeamCountMenu_CopyEntry(void *arg0, const u8 *arg1) {
     *(s32 *)((u8 *)arg0 + 4) = *(const s32 *)(arg1 + 4);
 }
 #pragma dont_inline on
-s16 *Layout_GetPlace(s32, s32);
-void Picture_Load(void *, s32, u32);
 int FileData_LoadPalette();
 int Picture_SetPalettes();
 int TeamCell_Create();
@@ -447,7 +439,6 @@ void ProfileTeamCountMenu_Update(void *arg0)
 }
 
 void *ProfileWinLossMenu_New(void *arg0) {
-    extern void *Memory_NewInHeap(s32, s32);
     extern void *ProfileWinLossMenu_Create(void *);
     void *p = Memory_NewInHeap(0x3120, 1);
     if (p != 0) {

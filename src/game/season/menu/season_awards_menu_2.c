@@ -1,5 +1,11 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 extern "C" s32 Input_IsPreviousTabPressed(s32);
@@ -17,7 +23,6 @@ extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern void Pane_SetPos(void *, void *);
-extern void Node_SetAlpha(void *, f32);
 
 extern void *Scene_GetManager(void);
 extern void *SeasonScreen_Create(void *);
@@ -44,9 +49,6 @@ extern void *Screen_GetLayer();
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void fn_1_E4D1C(void *);
-extern void Memory_Delete(void *);
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 extern void fn_1_14348(void *);
 void SeasonAwardsMenu_HandlePageInput(void *);
 void SeasonAwardsMenu_InstallStepMethod(void *, void *);
@@ -68,11 +70,7 @@ extern void Math_ClearVec4(void *);
 extern void *memset(void *, int, unsigned long);
 #pragma cplusplus on
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-extern "C" void *Memory_New(u32);
-extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 extern void SeasonScreen_Destroy(void *, int);
 
@@ -175,7 +173,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 static s32 titleTex55D = 0x400D3838;
 static s32 subtitleTex55D = 0x400D37CC;
 static s32 helpTex55D = 0x400D38A4;
@@ -429,8 +426,6 @@ extern "C" void SeasonAwardsMenu_UpdatePageFade(Screen55D *self) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" void Node_SetAlpha(void *, f32);
-extern "C" void Node_SetAlphaTree(void *, f32);
 extern "C" void ScrollPageCounter_SetCurrent(void *, s32);
 extern "C" void Awards_GetWinner(Player55D *, s32, s32);
 extern "C" void PlayerNameCard_ShowRecord(void *, void *);

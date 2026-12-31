@@ -1,5 +1,10 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V9183CObj {
@@ -21,7 +26,6 @@ struct V9183CObj {
     virtual void vf44(void *);
 };
 #pragma cplusplus reset
-extern void Node_SetAlpha(void *, f32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -47,9 +51,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
-extern void Picture_SetData(void *, void *);
 #pragma cplusplus on
 struct VObjB8094Cls {
     virtual void vf08();
@@ -94,13 +95,8 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 #pragma cplusplus reset
 typedef struct { s32 file, picture1, picture2, picture3; } T96260Entry;
 extern T96260Entry lbl_1_data_9C50[][6];
-extern void Picture_Load(void *, s32, s32);
 extern void Screen_AttachNode(void *, s32);
-extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
-extern void UpdateTask_Destroy(void*, int);
 void PitchChart_AttachTo(void *, void *);
-extern void *UpdateTask_Create(void *);
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 extern void SlideGroup_Update(void *);
 extern s32 SlideGroup_IsOver(void *);
@@ -137,17 +133,6 @@ extern s32 SlideGroup_IsOver(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern s16 *Layout_GetPlace(s32, s32);
-
-#pragma cplusplus on
-extern "C" void Picture_SetData(void *, void *);
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -197,11 +182,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-
 #pragma cplusplus reset
 
 #pragma fp_contract off
@@ -497,8 +477,6 @@ s32 CheerPanel_MoveOut(void *arg0) {
 
 /* Makes the message of the cheering character appear little by little. */
 s32 CheerPanel_FadeInText(u8 *arg0, f32 arg1) {
-    extern f32 Node_GetAlpha(void *);
-    extern void Node_SetAlpha(void *, f32);
     f32 t = arg1 + Node_GetAlpha(*(void **)(arg0 + 0x460));
     if (t > 1.0f) {
         t = 1.0f;
@@ -510,8 +488,6 @@ s32 CheerPanel_FadeInText(u8 *arg0, f32 arg1) {
 
 /* Makes the message of the cheering character go away little by little. */
 s32 CheerPanel_FadeOutText(u8 *arg0, f32 arg1) {
-    extern f32 Node_GetAlpha(void *);
-    extern void Node_SetAlpha(void *, f32);
     f32 t = Node_GetAlpha(*(void **)(arg0 + 0x460)) - arg1;
     if (t < 0.0f) {
         t = 0.0f;
@@ -524,8 +500,6 @@ extern void *Math_SetRect(f32 *, f32, f32, f32, f32);
 extern void *Label_Add(void *, s32, u16);
 extern void SlideGroup_AddWithBox(void *, void *, int *);
 extern void Math_SetIntRect(int *p, int a, int b, int c, int d);
-extern void *SurfBuilder_Create(s32);
-extern void Picture_SetData(void *, void *);
 #pragma cplusplus on
 
 /* Creates the pictures, the window and the text of the cheering character. */
@@ -634,8 +608,6 @@ void CheerPanel_Finish(int *p) { p[14] = 3; p[15] = 180; }
 
 #pragma cplusplus on
 
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 T96260Entry lbl_1_data_9C50[1][6] = {
     { { 2413, 0x400005c0, 0x40000608, 0 }, { 2413, 0x400005c0, 0x40000650, 0 }, { 2413, 0x400005c0, 0x40000728, 0x400007b8 }, { 2413, 0x400005c0, 0x400006e0, 0 }, { 2413, 0x400005c0, 0x40000698, 0 }, { 2413, 0x400005c0, 0x40000770, 0 } }
 };

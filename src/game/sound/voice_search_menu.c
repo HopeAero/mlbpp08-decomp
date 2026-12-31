@@ -1,13 +1,19 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void *VoiceMenu_GetHelpText(s32 arg0);
 extern u16 VoiceSearchMenu_GetKeyAt(void *, int, int);
 
-extern void Picture_Destroy(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
 extern void MenuScreen_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 void VoiceMenu_RestorePhrases(void);
 extern s32 VoiceSearchMenu_CanScrollUp(u8 *);
 extern void *VoiceSearchMenu_GetCursorIndex(u8 *);
@@ -17,8 +23,6 @@ extern void MessageWindow_SetText(void *, void *, s32);
 extern void *VoiceSearchMenu_New(void *arg0, s32 arg1, s32 arg2);
 typedef struct { s32 a[2]; } Pair2710D4;
 extern void *Screen_GetLayer(void *, s32);
-extern void Screen_AttachNode(void *, void *);
-extern void Picture_Load(void *, s32, s32);
 extern void *Picture_ResolveData(s32, s32);
 extern void YesNoWindow_SetPicture(void *, void *, s32, s32);
 extern void fn_1_17308(void *);
@@ -27,15 +31,12 @@ extern u8 *gAtBat;
 extern void Math_ClearVec4(void *);
 extern u8 *gMatch;
 
-extern void *Memory_New(u32);
 extern void VoiceSearchMenu_FindFirstMatch(void *);
 extern u32 Voice_CountPlayerNames(void);
-extern void Picture_Create(void *);
 extern void MenuScreen_Create(void *);
 extern void ListCursor_Create(void *);
 void VoiceMenu_LowerPhrases(void);
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
 
 struct P25E {
     char pad0[0x38];
@@ -45,7 +46,6 @@ struct P25E {
 };
 typedef void (P25E::*P25EFn)(int);
 
-extern "C" void *Task_Start(void *, void *, int);
 
 #pragma dont_inline on
 
@@ -53,8 +53,6 @@ extern "C" void *Task_Start(void *, void *, int);
 
 #pragma cplusplus reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 
@@ -241,7 +239,6 @@ static inline E265184 *get265184(H265184 *h, s32 k) {
 
 #pragma pop
 
-extern void *Task_Start(void *, void *, int);
 
 #pragma global_optimizer off
 
@@ -266,9 +263,7 @@ extern void VoiceSearchMenu_ConfirmTyped(void *);
 extern void VoiceSearchMenu_ConfirmChoice(void *);
 extern void VoiceSearchMenu_WaitNotFound(void *);
 
-void *Memory_New(u32);
 void *VoiceSearchMenu_Create(void *, s32, s32);
-void *Task_Start(void *, void *, int);
 
 /* the letters on the keyboard, row by row, and the end mark */
 const u16 s_row1_27064C[12] = { 0xDC, 0xDD, 0xDE, 0xDF, 0xE0, 0xE1, 0xE2, 0xE3, 0xE4, 0xE5, 0xFFFF, 0x0 };
@@ -337,7 +332,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 s32 s_keysOrigin_27064C = 0x40005b3c;
 const u16 *s_rows_27064C[3] = { s_row1_27064C, lbl_1_rodata_21ED0, lbl_1_rodata_21EE8 };
 extern u16 s_typed_27064C[];
@@ -424,7 +418,6 @@ void *VoicePreview_Create(void *arg0) {
     return arg0;
 }
 
-extern void Memory_Delete(void *);
 void *VoicePreview_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) {
@@ -1114,11 +1107,6 @@ extern const u32 lbl_1_rodata_14CE8;   /* the usual style of a text */
 void *Screen_CreatePanel(void *, s32);
 void Layout_LoadPoint(void *, s32, s32);
 void Panel_SetPalette(void *, s32);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void Picture_SetData(void *, void *);
 s32 Voice_GetNameList(s32);
 void Screen_AddTitle(void *, s32, s32);
 void *TextField_New(void *, s32, s32);
@@ -1382,7 +1370,6 @@ struct VObj2718 {
 };
 #pragma cplusplus on
 extern "C" {
-void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
 void Label_SetFont(void *, s32);
 void fn_1_E3D60(void *, s32);
 void Text_SetLetterSpacing(void *, s32);

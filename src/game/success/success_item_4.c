@@ -1,5 +1,7 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 /* a picture and the place where it is drawn */
@@ -27,7 +29,6 @@ extern void Picture_SetData(void *, s32);
 
 extern void *SuccessBlinkWindow_Destroy(void *, int);
 extern MenuCallback lbl_1_data_52A58[];
-extern void UpdateTask_Create(void *);
 extern void *Picture_AddEmpty(void *);
 extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern void SuccessItemMenu_PlaceMessage(void *);
@@ -49,7 +50,6 @@ public:
     virtual void vf40(); virtual void vf44(s32, s32 = 0);
 };
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 #pragma cplusplus on
@@ -120,11 +120,6 @@ extern "C" s32 Math_SinFloat(...);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
-#pragma cplusplus on
-extern "C" void UpdateTask_TryCast(void);
-
-#pragma cplusplus reset
 
 #pragma dont_inline reset
 
@@ -253,8 +248,6 @@ extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
 
 #pragma cplusplus reset
-
-extern void UpdateTask_Destroy(void*, int);
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -1163,8 +1156,6 @@ extern "C" void SuccessBlinkWindow_StopBlink(void);
 extern "C" void SuccessBlinkWindow_UpdateBlinks(void);
 extern "C" void fn_1_32EB0(void);
 extern "C" void UpdateTask_End_4B1C(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void *, void *);
 extern u8 lbl_1_data_506F4[52];
 extern u8 lbl_1_data_50728[64];
 extern u8 lbl_1_data_50768[40];

@@ -1,5 +1,10 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
@@ -76,7 +81,6 @@ typedef struct DLNode { void *vt; struct DLNode *next; struct DLNode *prev; } DL
 extern void CursorFrameHolder_Destroy(void *, s32);
 extern void WindowHolder_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
 extern void *NumberTextHolder_Access(void *);
 extern void NumberText_SetSymbol(void *, s32);
 #pragma cplusplus on
@@ -144,7 +148,6 @@ public:
     u8 pad0[0x38];
     int state;
 };
-extern "C" void *Memory_New(s32);
 typedef void (Obj6A0A98::*Obj6A0A98Fn)();
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -186,7 +189,6 @@ public:
 extern "C" void SeasonPracticeRoster_DisbandGroup(void *, void *);
 extern "C" void Pane_Draw(void *);
 #pragma cplusplus reset
-extern void *Memory_New(s32);
 extern void *CursorFrameHolder_Access(void *);
 #pragma cplusplus on
 class V6A6918 {
@@ -237,7 +239,6 @@ extern void MatchDisplayCounter_SetNumberText(void *, void *);
 extern void MatchDisplayCounter_SetColors(void *, s32, s32);
 extern u32 lbl_1_data_160360;
 extern u32 lbl_1_data_160364;
-extern void Picture_Load(void *, s32, s32);
 
 extern void WindowHolder_Init(void *, s32);
 extern void Math_ClearVec4(void *);
@@ -265,7 +266,6 @@ extern void *PlayerTable_GetById(void *);
 
 #pragma dont_inline reset
 
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -326,7 +326,6 @@ extern "C" void Pane_SetPos(void *, void *);
 
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 
 #pragma cplusplus on
 class VObj6A5050 {
@@ -355,7 +354,6 @@ extern "C" void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus reset
 
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void MatchBonusRow_Build(void *);
 extern "C" void *MatchBonusRow_Create(void *arg0, s32 arg1);
 extern void *lbl_1_data_1602D8[];
@@ -460,7 +458,6 @@ extern "C" {
 extern const s32 lbl_1_rodata_14CE8;
 void *Picture_AddEmpty(void *);
 void *Label_Add(void *, s32, s32);
-void Node_SetDrawPass(void *, s32);
 void *SeasonChangeGauge_New(void *, s32);
 void SeasonGauge_SetWidth(void *, f32);
 s32 SeasonLayout_GetMarkerWidthByPair(s32, void *);
@@ -671,7 +668,6 @@ f32 SeasonChangeGauge_GetBarFraction(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void Math_ClearVec4(void *);
 void Math_CopyVec4_F118(void *, void *);
-void Picture_Load(void *, s32, s32);
 void Pane_SetPos(void *, void *);
 }
 s32 MatchBonusRow_ShowLevelChange(s32 s_) {
@@ -1052,7 +1048,7 @@ Unk6B13DC *SeasonPracticeScene_New(void *arg0, s32 arg1);
 Unk6AE4A4 *SeasonPracticeRoomPanel_New(void *arg0); Unk6A9C4C *SeasonPracticingPanel_New(void *arg0); Unk6B078C *SeasonPracticeGearPanel_New(void *arg0);
 void SeasonPracticeScrollList_Build(void *); void Math_ClearRect(void *); void ScrollList_InitByIds(void *, s32, s32, void *, s32, s32, s32); void Math_SetRect(void *, f32, f32, f32, f32);
 s32 ScrollListBase_GetContentNode(void *); s32 SeasonPracticePlayerRow_New(void); s32 CursorFrameHolder_Get_38AA84(void *); void CursorFrameHolder_Set(void *, s32); void *ScrollListBase_GetRootNode(void *); s32 CursorFrame_New(void *, s32);
-void Node_SetChildrenDrawPass(void *, s32); void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32); void ScrollListBase_SetExtraRows(void *, s32); void ScrollList_UpdateVisibleNodes(void *, s32); void ScrollListBase_SetAllowTrigger(void *, s32);
+ void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32); void ScrollListBase_SetExtraRows(void *, s32); void ScrollList_UpdateVisibleNodes(void *, s32); void ScrollListBase_SetAllowTrigger(void *, s32);
 void ScrollListBase_SetClipMask(void *, void *); void SeasonPracticeBoard_ShowKind(void *, s32, s32, s32, s32);
 extern s32 lbl_1_data_160430[]; extern s32 lbl_1_data_160428[]; extern const f32 lbl_1_rodata_42598; extern const f32 lbl_1_rodata_4259C;
 }
@@ -2242,13 +2238,8 @@ extern void ScrollList_SetPageCurrent(void);
 extern void ScrollList_SetPageTotal(void);
 extern void fn_1_54566C(void);
 extern void fn_1_546FE4(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 const f32 lbl_1_rodata_42598 = 5.0f;
 const f32 lbl_1_rodata_4259C = -10.0f;
 void *lbl_1_data_1602D8[34] = {

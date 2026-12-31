@@ -1,5 +1,12 @@
 /* Functions from 0x00048DB4 to 0x00050F38 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VObjC0 {
@@ -69,8 +76,6 @@ struct VObj4B584 {
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void *Picture_Create(void *);
 
 extern "C" {
 }
@@ -100,15 +105,11 @@ void KeyboardScreen_Build(void *);
 void MenuScreen_Refresh(void *);
 void ListCursor_Create(void *);
 void PictureList_Create(void *);
-void *Picture_Create(void *);
 void Screen_AddHelpItem(void *, s32);
 void Screen_SetState(void *, s32);
 extern u8 *Arrange_GetEditedSlot(void);
 extern void *memcpy(void *, const void *, u32);
 
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void *);
-extern void Screen_AttachNode(void *, void *);
 
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -128,7 +129,6 @@ extern void Screen_AttachNode(void *, void *);
 #pragma dont_inline on
 
 extern "C" s32 Pane_SetPos(void *, f32 *);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" s32 TeamMark_GetBackground(void *);
 extern "C" void TeamMark_BuildMark(u8 *);
 extern "C" void TeamMark_BuildInitial(u8 *);
@@ -185,9 +185,7 @@ s32 TeamMark_GetBackground(void *arg0) {
 }
 
 extern s32 Pane_SetPos();
-void Picture_Load(void *, s32, s32);
 void Picture_SetPalettes(void *, void *);
-extern void Picture_SetAutoPos(void *, s32);
 /* Creates the place of the mark in the icon of a team. */
 void TeamMark_BuildMark(u8 *arg0) {
     f32 v[4] __attribute__((aligned(16)));
@@ -312,7 +310,6 @@ void TeamMark_ShowState(void *arg0, u8 *arg1) {
 #pragma dont_inline reset
 
 void NumberText_SetValue(void *, void *, s32, s32);
-void Picture_Load(void *, s32, s32);
 void TeamMark_SetMode(void *, s32);
 extern void ListCursor_InitLine(void *, s32, s32, s32);
 typedef struct Ids49964 { s32 v[38]; } Ids49964;
@@ -537,8 +534,6 @@ s32 TeamNameMenu_IsLetter(u16 arg0) {
     return arg0 != 0;
 }
 
-void *Memory_New(u32);
-void Task_Start(void *, void *, s32);
 void *TeamNameMenu_Create(u8 *arg0);
 /* Creates the Arrange screen where the name of the team is written. */
 void *TeamNameMenu_New(void *arg0) {
@@ -648,8 +643,6 @@ s32 KeyboardScreen_CompareText(u16 *, u16 *, s32);
 s32 TextField_GetCursor(void *);
 void TextField_EraseAt(void *, s32);
 void TextField_CursorLeft(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 struct VObjDC {
@@ -807,8 +800,6 @@ s32 Keyboard_GoToFirstColumn(void *);
 s32 Keyboard_GoToLastColumn(void *);
 void fn_1_E4000(void *, void *);
 void * TextField_GetChars(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void TeamPanel_SetName(void *, void *);
 /* Moves through the side buttons of the team name screen: letters, delete, cancel and OK. */
 void TeamNameMenu_UpdateButtons(void * self_) {
@@ -1126,7 +1117,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const u32 lbl_1_rodata_3328[16] = {
     31, 1671, 3037, 515, 2363, 537, 2375, 0, 0x43e90000, 0x42400000, 0x43ae0000, 0x42fa0000, 0x42be0000, 0x41d80000,
     0, 0x3f800000

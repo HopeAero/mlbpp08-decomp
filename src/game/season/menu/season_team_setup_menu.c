@@ -1,5 +1,10 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
@@ -58,7 +63,6 @@ struct Ptr68105CA { Del68105CA *p; inline ~Ptr68105CA() { if (p != 0) delete p; 
 struct Ptr68105CB { VObjDel44E4D4 *p; inline ~Ptr68105CB() { if (p != 0) delete p; } };
 #pragma cplusplus reset
 
-extern void Picture_Load(void *, int, int);
 extern void ListCursor_Create(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
@@ -72,8 +76,6 @@ class Obj66FF00 { public: virtual void vf08(); virtual void vf0C(); virtual void
 #pragma cplusplus reset
 extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern void *Picture_AddFromFile(void *, s32, s32, s32);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 void ListCursor_Destroy(void *, int);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
@@ -81,7 +83,6 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 ListCursor_DidWrap(void *list);
-extern void Memory_Delete(void *);
 struct T555A84 { s32 a, b, c; };
 extern void *Window_New(void);
 extern void Window_AddText(void *, int, u32, int, int);
@@ -398,8 +399,6 @@ extern "C" void Pane_SetPos(void *, void *);
 extern "C" s32 Input_IsDeletePressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
@@ -450,8 +449,6 @@ void *Screen_GetLayer(void *, int);
 
 #pragma dont_inline reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 void SeasonScreen_Build(void *);
 void Math_ClearVec4(void *);
@@ -499,8 +496,6 @@ extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern void Screen_SetState(void *, int);
-extern void Sound_PlayEffect(void *, s32);
-extern void *Engine_GetSound(void);
 extern void OfficeMenu_UpdateHelp(u8 *);
 extern void *OfficeActions_GetRootNode(u8 *);
 extern u8 OfficeActions_IsSubmenuMoving(u8 *);
@@ -845,8 +840,6 @@ static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
 
 #pragma dont_inline reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 extern void Screen_SetState(void *, int);
 
@@ -912,7 +905,6 @@ static inline void vC0661980(void *p, s32 a) { ((W661980 *)p)->fC0(a, 0); }
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void Picture_Load(void *, int, int);
 struct Buf6621EC { u8 b[16]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
@@ -1112,8 +1104,6 @@ static inline s32 v3C667A08(void *p) { return ((V667A08 *)p)->v3C(); }
 #pragma cplusplus on
 extern "C" {
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void *Text_GetSeasonText(s32, s32);
 }
 
@@ -1806,7 +1796,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_40A60[2] = { 0.0f, 1.0f };
 void *lbl_1_data_15BA20[78] = {
     0, 0, (void *)SeasonTeamSetupMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,

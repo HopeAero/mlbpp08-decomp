@@ -1,5 +1,8 @@
 /* Functions from 0x0061A9A0 to 0x0062227C of ovl_main. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -54,7 +57,6 @@ extern int Match_IsLifeMode(void);
 typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 pad : 25; s32 f : 3; s32 rest : 4; } Fn61Obj;
 void Player_RemoveCondition(void *arg0, void *arg1);
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 class L6215EC_Obj {
 public:
     u8 pad[0x25c];
@@ -74,7 +76,6 @@ extern void *lbl_1_data_155690[];
 extern void *lbl_1_data_15569C[];
 struct Rod12_6155 { u32 a, b, c; };
 extern int List_AddPlayerId(void *, u16 *);
-extern void Memory_Delete(void *);
 extern s32 fn_1_873A4(void *);
 extern s32 Roster_GetOwnPlayersRoom(void *);
 extern void Roster_FixIfInvalid(s32);
@@ -109,9 +110,6 @@ extern void IdList_Destroy(void *, s32);
 extern void *lbl_1_data_155700[];
 extern void Standings_UpdateLeague(s32);
 extern void Standings_UpdateDivision(s32, s32);
-extern void *UpdateTask_Create(void *);
-extern void UpdateTask_Destroy(void *, int);
-extern void Memory_Delete(void *);
 typedef struct T61CBFC { s16 (*f[16])(void *); } T61CBFC;
 extern void *lbl_1_rodata_3EFC0[];
 typedef struct T61CE90 { s16 (*f[19])(void *); } T61CE90;
@@ -210,7 +208,6 @@ extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
 extern s32 Season_GetYear();
 extern s32 Season_GetYearIndex(void);
-void Memory_Delete(void *);
 s32 Team_GetLeague(void *);
 s32 Team_GetDivision(void *);
 extern f32 StandingsRow_GetTeam(void);
@@ -219,7 +216,6 @@ extern u8 *Standings_GetDivisionRow(void *, s32, s32);
 extern u8 Season_CountDivisionTeams(void *, s32);
 extern s32 Roster_GetTeamSize(s32, s32);
 extern s32 Roster_GetPlayerIdAt(s32, s32, s32);
-void Memory_DeleteArray(void *);
 #pragma cplusplus on
 class VClsAlloc {
 public:
@@ -230,8 +226,6 @@ public:
 };
 #pragma cplusplus reset
 struct D8008_Tree;
-extern void *Memory_New(int);
-extern void *Task_Start(void *, void *, int);
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -253,7 +247,6 @@ extern D8008_Node *TeamMap_FirstNode(D8008_Tree *);
 extern void TeamMapIter_Set(int *, int);
 void RecordRankTree_FreeNodes(D8008_Tree *tree, D8008_Node *node);
 
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 extern "C" void *Player_GetTeam(void *);
@@ -311,14 +304,12 @@ extern void PlayerTable_SetUniformNumber(u16, u16);
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-extern s32 Memory_NewInHeap(s32, s32);
 
 extern void *memset(void *, int, unsigned long);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void *);
 extern void *PlayerRanking_Create();
 
 #pragma dont_inline on
@@ -409,7 +400,6 @@ extern void Roster_FindFreeIds(void *, u8 *, u32);
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -598,7 +588,6 @@ struct V613D8C { s32 v[4]; } __attribute__((aligned(16)));
 #pragma cplusplus  on
 struct Id614BFC { u32 a[4]; } __attribute__((aligned(16)));
 extern "C" {
-extern void *Memory_New(int);
 }
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -1829,7 +1818,7 @@ int RecordLinkMapIter_GetNode(int* arg0) {
 }
 #pragma opt_lifetimes off
 extern void RecordRankMap_Insert(void *, void *, void *, void *); extern void RecordEntryMap_Insert(void *, void *, void *, void *); extern s32 Player_IsSeasonBattingQualified(u16); extern s32 Player_IsSeasonPitchingQualified(u16); extern s32 Player_IsSeasonWinRateQualified(u16); extern s32 Player_IsCareerBattingQualified(u16); extern s32 Player_IsCareerPitchingQualified(u16); extern s32 Player_IsCareerWinRateQualified(u16);
-extern void Memory_Sort(void *, s32, s32, void *); extern void *__construct_new_array(void *, void *, void *, s32, s32); extern void *Memory_NewArray(s32); extern int RecordEntryMapIter_AreDifferent(); extern int RecordRankMap_IsEmpty(); extern void RecordRankMap_End(); extern void RecordEntryMap_End(); extern int RecordEntryMapIter_GetNode(int *); extern int RecordRankMapIter_Equal(void *, void *); extern int RecordRankMapIter_Get(int *);
+extern void Memory_Sort(void *, s32, s32, void *); extern void *__construct_new_array(void *, void *, void *, s32, s32);  extern int RecordEntryMapIter_AreDifferent(); extern int RecordRankMap_IsEmpty(); extern void RecordRankMap_End(); extern void RecordEntryMap_End(); extern int RecordEntryMapIter_GetNode(int *); extern int RecordRankMapIter_Equal(void *, void *); extern int RecordRankMapIter_Get(int *);
 extern s32 Record_CompareDescending(u8 *, u8 *); extern s32 Record_CompareAscending(u8 *, u8 *);
 typedef struct { u8 pad[0x26]; u16 key; s32 pad28 : 16; s32 kind : 4; s32 pad28b : 12; u32 top : 4; u32 rest : 28; } P61CFC8;
 extern void Record_AnnounceChange(u32, P61CFC8 *, P61CFC8 *, s32, s32, s32, s32, u32);
@@ -4795,8 +4784,6 @@ extern void fn_1_4C3618(void);
 extern void fn_1_4C3614(void);
 extern void fn_1_4C3610(void);
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_1556D8[10] = {
     0, 0, (void *)Retirement_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)Retirement_Update, (void
     *)fn_1_621628, (void *)fn_1_62162C, (void *)Retirement_StepStart, 0

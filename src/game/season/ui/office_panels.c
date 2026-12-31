@@ -1,5 +1,8 @@
 /* Functions from 0x006912E8 to 0x006925E0 of ovl_main. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -37,7 +40,6 @@ extern f32 Math_Mix(f32 *, f32 *, f32 *);
 void OfficeHeader_UpdateFundsCount(u8 *arg0);
 void OfficeHeader_SetFunds(u8 *arg0, s32 arg1, s32 arg2);
 void Roster_CountByLevel(void *arg0, s32 *arg1, s32 *arg2);
-extern void Memory_Delete(void *);
 extern s32 Pane_SetPos(void *);
 #pragma cplusplus on
 class VObj692554 {
@@ -50,9 +52,7 @@ public:
     virtual void vf1C(int);
 };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 extern void *OfficeActions_Create(void *);
-extern void *Task_Start(void *, void *, s32);
 extern int Roster_CountPlayers(void);
 extern void Roster_GetSlot(void *, int);
 extern u8 Roster_GetSlotLevel(void);
@@ -645,9 +645,6 @@ void *OfficeActions_Create(void *arg0);
 #pragma use_lmw_stmw reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

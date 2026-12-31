@@ -1,5 +1,10 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -61,8 +66,6 @@ struct VDelObj {
 #pragma cplusplus on
 struct VObj2809DC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void *Task_Start(void *, void *, s32);
 extern void *CommentaryTask_Get(void);
 extern s32 CommentaryTask_GetFramesLeft(void *);
 extern void Fade_CoverWith(s32, s32, s32, s32);
@@ -75,8 +78,6 @@ extern void FieldScene_RequestFiles(void *);
 extern void FileList_AddFile(void *, s32);
 extern void FileList_SetLoading(void *, s32);
 extern void ModelSet_Destroy(void *, s32);
-extern void UpdateTask_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -104,10 +105,7 @@ static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
 }
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
-void* Engine_GetGraphics(void);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -153,12 +151,6 @@ void* Engine_GetGraphics(void);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-
-#pragma cplusplus on
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -323,9 +315,7 @@ f32 SideChangeScene_GetDistance(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
 /* Opens the scene of the change of sides, with everybody on the field. */
 void* SideChangeScene_Open(void* arg0, void* arg1) {
     extern void* lbl_1_bss_EAF8[];
-    extern void* Memory_New(u32);
     extern void* SideChangeScene_Create(void*, void*);
-    extern void* Task_Start(void*, void*, s32);
     void* p;
     if (lbl_1_bss_EAF8[0] != 0) {
         return lbl_1_bss_EAF8[0];
@@ -344,7 +334,6 @@ void* SideChangeScene_Open(void* arg0, void* arg1) {
 /* Closes the scene of the change of sides. */
 void SideChangeScene_Close(void) {
     extern void* lbl_1_bss_EAF8[];
-    extern void Task_Kill(void*);
     if (lbl_1_bss_EAF8[0] != 0) {
         if (lbl_1_bss_EAF8[0] != 0) {
             Task_Kill(lbl_1_bss_EAF8[0]);
@@ -600,7 +589,6 @@ void SideChangeScene_CreateMen(u8 *self) {
     s32 ModelDetail_AddModel();
     s32 SceneMan_CreateModel();
     s32 SceneMan_Create();
-    void* Memory_New(u32);
     s32 ModelSet_Init();
     s32 r;
     s32 i;
@@ -703,7 +691,6 @@ void fn_1_2AACB4(void *, void *);
 void fn_1_2AACBC(u8 *, u8);
 void SceneMan_Dress(void *, s32, void *, s32);
 void SceneMan_StartClip(void *, s32, s32, s32);
-void *Memory_New(u32);
 void *BatModel_Create(void *);
 s32 BatModel_Attach(void *, s32, s32, s32);
 s32 Player_GetBatType(void *);
@@ -986,7 +973,6 @@ void SideChangeScene_UpdateFirstInning(S2AB578 *self) {
     s32 SideChangeCamera_StartFirstInning();
     void *Ballpark_GetStadium(void);
     s32 Stadium_SetCrowdLevel();
-    void Task_Kill(void*);
     s32 SideChangeWipe_IsCovering();
     s32 SideChangeWipe_Start();
     void* fn_1_2AB800(void);
@@ -1144,7 +1130,6 @@ extern s32 fn_1_234828(void *);
 extern void Announcer_CallHalfInning(void *);
 extern void Announcer_CallSituation(void);
 extern void Announcer_OpenSideChange(void *);
-extern void Sound_PlayEffect(void *, s32);
 
 /* Moves the camera of the change of sides and shows the stadium with it. */
 void SideChangeScene_UpdateCamera(u8 *arg0) {
@@ -1228,8 +1213,6 @@ extern "C" void FieldScene_RunState(void);
 extern "C" void FieldScene_CreateCamera(void);
 extern "C" void FieldScene_CreateLights(void);
 extern "C" void FieldScene_WaitFiles(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 const f32 lbl_1_rodata_23B70[2] = { 0.00004f, 0.0f };
 void *lbl_1_data_6F248[16] = {
     0, 0, (void *)SideChangeScene_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState,

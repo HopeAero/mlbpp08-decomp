@@ -1,5 +1,6 @@
 /* Functions from 0x00166758 to 0x001756E0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 static s32 s16AF54Table0[] = {
     0x4002C720, 0x4002C760, 0x4002C7A0, 0x4002C7E0, 0x4002C820, 0x4002C860, 0x4002C8A0
 };
@@ -41,12 +42,8 @@ extern void __destroy_arr(void *, void *, int, int);
 
 extern void Quat_Create(void *);
 
-extern void Memory_Delete(void*);
 extern void *Anim_CreateBone(u8 *);
 extern void __construct_array(void *, void *, void *, int, int);
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
 extern void Vec4_Set(void *);
 typedef struct Track172678 {
     u32 unk0, flags, frames;
@@ -231,7 +228,6 @@ extern "C" {
 #pragma dont_inline on
 
 extern void __destroy_new_array(void *, void *);
-extern void Memory_Delete(void *);
 extern void *Anim_DestroyPose(u8 *, int);
 extern void *Anim_DestroyBone(u8 *, int);
 extern void Quat_Destroy(void *, int);
@@ -340,7 +336,6 @@ typedef struct Skeleton {
     s32 count;
 } Skeleton;
 extern void *__construct_new_array(void *, void *, void *, int, int);
-extern void *Memory_NewArray(u32);
 extern void *Anim_CreatePose(void *);
 #define NO_TURN(at) ((void (*)(void *, f32, f32, f32, f32))Vec4_Set)(at, 0.0f, 0.0f, 0.0f, 1.0f)
 #define CLEAR_PLAYING(a) \

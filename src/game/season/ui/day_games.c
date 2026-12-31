@@ -1,5 +1,8 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
@@ -52,9 +55,6 @@ s32 Team_GetLeague(void *);
 struct RetirePlayerList { virtual s32 Count(); }; /* the season retire candidates */
 struct RetirePlayerDb { virtual void vf08(); virtual s32 Age(u16); virtual s32 vf10(void *); };   /* 0x81049DDC: +0xC age of a player id, +0x10 a number of a record (draft row; probably its age) */
 #pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
 struct Bits60F0 { u32 pad : 14; u32 val : 7; u32 rest : 11; };
 typedef struct {
     u16 a[7];
@@ -74,11 +74,9 @@ static inline void E62AF7C_init(E62AF7C *e) {
     e->c = 0;
     e->d = 0;
 }
-extern void Memory_Delete(void *);
 /* record list refreshed by RenewalPlayerList_DrawVisibleRows: ten visible rows */
 extern s32 lbl_1_data_156970[3]; /* picture for values[0] above, equal to or below values[1] */
 extern s32 lbl_1_data_15697C[1];
-extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class Obj63999C {
 public:
@@ -90,9 +88,6 @@ typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 extern s32 BracketLine_IsTeam(void *, s32);
 extern u32 lbl_1_data_156E48[2];
-extern void *UpdateTask_Create(void *);
-extern void UpdateTask_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern u8 lbl_1_data_155190[];
 extern void TeamList_CreateCopy(void *, void *);
 extern void TeamList_Destroy(void *, int);
@@ -179,7 +174,6 @@ static inline void *L612A14_Init(void *p) {
     *(s32 *)((u8 *)p + 0xE0) = 0;
     return p;
 }
-void Memory_Delete(void *);
 s32 Team_GetDivision(void *);
 extern u8 *Standings_GetLeagueRow(void *, s32);
 extern u8 *Standings_GetDivisionRow(void *, s32, s32);
@@ -192,8 +186,6 @@ extern s32 gParkPictureIds[76];
 s32 Schedule_GetGameTeam(void *, s32);
 #include "unk8003E330.h"
 #include "pair.h"
-
-extern void Memory_Delete(void *);
 
 #pragma push
 #pragma ppc_iro_level 0
@@ -266,8 +258,6 @@ typedef struct RankEntry {
     s32 rank;
     s32 value;
 } RankEntry;
-
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -361,7 +351,6 @@ extern s32 Schedule_IsDayGame(void *);
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -1718,8 +1707,6 @@ void DayGames_ShowStopMark(void *arg0) {
 }
 
 extern void fn_1_4CC5E8(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 s32 picturePlace62DB5C = 0x40000068;
 void *lbl_1_data_155FAC[11] = {
     0, 0, (void *)DayGames_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)DayGames_Update, (void *)DayGames_End,

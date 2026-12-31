@@ -1,11 +1,16 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 /* No function reads these numbers. */
 const s32 lbl_1_rodata_145A0[3] = { 359, 5, 59 };
 const f32 lbl_1_rodata_145AC[9] = { 107.0f, 0.0f, 141.0f, -3.0f, 199.0f, 25.0f, 190.0f, 2.0f, 0.0f };
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 struct V1CE0EC { virtual ~V1CE0EC(); };
 #pragma cplusplus reset
@@ -24,7 +29,6 @@ extern void TableSlide_SetPart(void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 extern void Screen_SetState(void *, int);
-extern void Picture_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void ListCursor_Destroy(void *, int);
 void *ResultSide_Destroy(void *, s32);
@@ -32,8 +36,6 @@ void *ResultSide_Create(void *);
 void *ResultNumber_Create(void *);
 extern void ResultScreen_Destroy(void *, int);
 
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 
 void fn_1_14348(void *);
 s32 Screen_GetLayer(void *, s32);
@@ -95,8 +97,6 @@ extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsPreviousTabPressed(s32);
 extern s32 Input_IsNextTabPressed(s32);
 extern s32 Input_IsMinusPressed_7A500(s32);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void LineupMenu_Build(void *);
 extern void *TableSlide_Destroy(void *, s32);
 extern void ResultScreen_Create(void *);
@@ -274,7 +274,6 @@ void BoxScore_BuildColumns(void *arg0) {
 }
 
 extern void *MatchResult_Create(void *);
-extern void Picture_Create(void *);
 /* Opens the screen with the final score after a match. */
 void *MatchResult_Open(void *arg0) {
     void *p = Memory_New(0x3300);
@@ -458,7 +457,6 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_F68F0(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_409B0[68] = {
     0, 0, (void *)BoxScore_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)BoxScore_Release, (void *)BoxScore_Init, (void *)Screen_AreFilesReady, (void *)fn_1_230268,

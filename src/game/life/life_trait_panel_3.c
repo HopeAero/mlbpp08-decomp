@@ -1,13 +1,17 @@
 /* Functions from 0x004DD938 to 0x004E2230 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
 #pragma cplusplus on
 class VDel4FB554 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
-extern void Picture_SetAutoPos(void *, s32);
-void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class VCls4E1308 { public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -17,7 +21,6 @@ class VCls4E1308 { public:
     virtual void vf48(); virtual void vf4C(s32, s32, s32);
 };
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class VCls4DDBF0 { public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -31,12 +34,8 @@ class VCls4DDBF0 { public:
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void ListCursor_Destroy(void *, s32);
 
-extern void Memory_Delete(void *);
 extern void *Screen_CreatePanel(s32, s32);
-extern s16 *Layout_GetPlace(s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -49,8 +48,6 @@ s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound();
-void Sound_PlayEffect(void *, s32);
 extern __declspec(section ".data") u32 lbl_1_bss_204F0;
 
 extern __declspec(section ".data") u32 gSeasonUserInfo;
@@ -390,8 +387,6 @@ struct Rect4DDFC8 : V4DDFC8 {
     Rect4DDFC8() {}
 };
 static inline u8 *Panel4DDFC8(u8 *self, u8 i) { return self + 0x520 + i * 0x100; }
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 
 /* Builds the panel of the extra trait: title, options in two columns, crosses, cursor and bar. */
 extern "C" void LifeTraitPanel_Build(u8 *self) {
@@ -484,7 +479,6 @@ void LifeTraitPanel_PlaceCursor(u8 *arg0) {
 #pragma cplusplus on
 extern "C" s32 ListCursor_GetRow(...);
 extern "C" s32 Math_SetPoint(...);
-extern "C" void Sound_PlayEffect(void *, s32);
 struct ScrollPos4DE6C8 { f32 v[4]; } __attribute__((aligned(16)));
 struct EmptyPos4DE6C8 { f32 v[4]; EmptyPos4DE6C8() {} } __attribute__((aligned(16)));
 struct ScrollMove4DE6C8 {
@@ -736,8 +730,6 @@ void *lbl_1_data_1412D8[28] = {
 #pragma cplusplus on
 extern "C" s32 Math_ClearVec4(...);
 extern "C" {
-void Screen_AttachNode(void *, void *);
-void Picture_Load(void *, s32, s32);
 }
 #pragma cplusplus reset
 

@@ -1,5 +1,8 @@
 /* Functions from 0x0022B4A8 to 0x00236BB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 
 #pragma cplusplus on
 struct Ptmf22B770 {
@@ -37,11 +40,9 @@ static Data60090 s_5FF44 = { 0, -1, 0 };
 static Data60090 s_5FF50 = { 0, -1, 0 };
 #pragma cplusplus on
 extern "C" void Node3D_SetChanged(void *, s32);
-extern "C" void Screen_AttachNode(void *, void *);
 
 #pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -203,7 +204,6 @@ void TeamSelectBat_Start(u8 *arg0) {
 
 #pragma cplusplus on
 extern "C" void BatModel_SetOpacity(void *, f32);
-extern "C" void Node_SetAlpha(void *, f32);
 extern "C" s32 lbl_1_data_60058[];
 extern "C" void TeamSelectBat_ShowTeam(u8 *arg0, s32 arg1, s32 arg2, u32 arg3) {
     u8 *base;
@@ -499,7 +499,6 @@ void fn_1_22CD74(void) {
 }
 
 extern void BatModel_SetOpacity(void *, f32);
-extern void Node_SetAlpha(void *, f32);
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" void TeamSelectBat_UpdateOpacity(u8 *arg0, s32 arg1) {

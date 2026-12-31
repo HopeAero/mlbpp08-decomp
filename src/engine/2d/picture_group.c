@@ -1,5 +1,7 @@
 /* Functions from 0x80020BF0 to 0x80021D74. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
 
 typedef struct Unk80021D5C {
     u8 unk0[0x54];
@@ -418,12 +420,8 @@ extern "C" s32 PictureGroup_Build(Group_800215F0 *self) {
     extern void *__construct_new_array(void *, void (*)(void *), void (*)(void *), u32, u32);
     extern void *memset(void *, int, u32);
     extern s32 Memory_New(s32);
-    extern void *Picture_Create(void *);
     extern void Node_Attach(void *, void *);
-    extern void Node_SetDrawPass(void *, s32);
-    extern void Picture_SetData(void *, void *);
     extern void Pane_SetRoot(void *, s32);
-    extern void Picture_SetLinearFilter(void *, s32);
     if (self->count != self->table->count) {
         Clear_800215F0(self);
         u32 n = self->table->count;
@@ -512,7 +510,6 @@ struct Element_8002183C {
 struct Group_8002183C { u8 pad0[0x40]; Element_8002183C *elements; u32 count; };
 extern "C" {
 void Node_SetColor(void *, Color_8002183C *);
-void Node_SetAlpha(void *, f32);
 void Pane_SetPos(void *, Vec_8002183C *);
 void Pane_SetScale(void *, Vec_8002183C *);
 Color_8002183C Math_LerpVec4(const f32 *, const f32 *, f32);

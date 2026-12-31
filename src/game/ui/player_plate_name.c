@@ -1,5 +1,8 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
@@ -62,9 +65,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
     return *(u16 *)(node + 0xC + off * 2);
 }
-void Screen_AttachNode(void *, void *);
-extern void *Memory_NewInHeap(s32, s32);
-extern void *Memory_New(u32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern void PictureGroup_Load(void *, s32, u32);
@@ -103,7 +103,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void Memory_Delete(void *);
 extern void *lbl_1_data_141540[];
 typedef struct O3A { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; void *f_e4; void *f_e8; } O3A;
 #pragma cplusplus on
@@ -286,9 +285,6 @@ extern "C" void PlayerPlateName_SetText(VSelf4E23E0 *arg0, u16 *arg1) {
 #pragma cplusplus reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

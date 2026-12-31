@@ -1,9 +1,14 @@
 /* Functions from 0x003A467C to 0x003A5004 of ovl_main. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void *SeasonTeamCell_New(void *, s32, u8);
 extern void *LeagueTeamNamePlate_New(void *, s32, s32, s32);
 #pragma cplusplus on
@@ -28,7 +33,6 @@ extern s32 LeagueHeadToHead_GetLosses();
 extern s32 LeagueHeadToHead_GetWins();
 
 extern void *Picture_AddEmpty(void);
-extern void Picture_Load(void *, s32, s32);
 extern u32 lbl_1_data_12BB18[];
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern s32 StandingsRow_GetTeam(void *);
@@ -52,10 +56,7 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void Memory_Delete(void *);
 extern void fn_1_17308(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void *Screen_GetLayer(s32, s32);
 
 extern __declspec(section ".data") u32 gSeasonFeats;
@@ -76,9 +77,6 @@ typedef struct Unk8003E330 {
  u8 unk18[92];
    void* unk74;
 } Unk8003E330;
-
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 
 #pragma dont_inline on
 
@@ -342,12 +340,6 @@ extern void Screen_GoToNextScene(void *);
 
 #pragma use_lmw_stmw on
 
-#pragma cplusplus on
-
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
-
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
@@ -425,7 +417,6 @@ class D397EEC { public: virtual ~D397EEC(); };
 #pragma optimize_for_size reset
 
 void fn_1_14348(void *);
-void Memory_Delete(void *);
 
 #define Q ((void *)((u8 *)self + 0x2bb4))
 #define SE() Sound_PlayEffect(Engine_GetSound(), 0x1000)
@@ -477,8 +468,6 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma cplusplus on
 extern "C" {
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 }
 
 #pragma cplusplus reset
@@ -552,9 +541,7 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void UpdateTask_TryCast(void);
 u32 lbl_1_data_12BAF0[1] = { 0x400208f4 };
 s32 lbl_1_data_12BAF4 = 0x400208f0;
 u32 lbl_1_data_12BAF8[2] = { 0x400208f8, 0 };
@@ -589,7 +576,6 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 struct VDel3A4 {
@@ -729,7 +715,6 @@ void LeagueTableRowHead_SetTeam(O3A *arg0, s32 arg1) {
 }
 
 void LeagueTableRowHead_SetPlace(void *arg0, s32 arg1) {
-    extern void Picture_Load(void *, s32, s32);
     extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
     extern s32 Pane_SetPos();
     extern s32 lbl_1_data_12BB00[6];
@@ -950,10 +935,8 @@ extern "C" void *LeagueTableRowHead_New(s32, s32, s32, s32);
 
 #pragma dont_inline on
 
-extern void Node_SetVisible(void);
 extern void Pane_Draw(void);
 extern void Pane_Update(void);
-extern void Node_DrawEntry(void);
 void *lbl_1_data_12BB28[16] = {
     0, 0, (void *)LeagueTableRowHead_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

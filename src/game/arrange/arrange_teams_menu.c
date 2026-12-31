@@ -1,5 +1,14 @@
 /* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #pragma cplusplus on
@@ -50,8 +59,6 @@ extern s32 Arrange_IsTeamUsed(s32);
 extern s32 ArrangeTeamsMenu_GetTab(void *);
 extern void ArrangeTeamsMenu_SetStep(void *, s32);
 extern void Screen_SetState(void *, s32);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 struct V5813C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -81,9 +88,6 @@ extern const u32 lbl_1_rodata_3870[];
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 extern void LineTypeWindow_Refresh(void *);
-extern void *Memory_New(u32);
-extern void *Memory_NewInHeap(s32, s32);
-extern void Screen_AttachNode(void *, void *);
 extern void *Picture_ResolveData(s32, void *);
 extern void MenuScreen_Refresh(void *);
 extern s32 Scene_GetCurrent(void *);
@@ -104,9 +108,6 @@ class Item5A580 { public: virtual void v08(); virtual void v0C(); virtual void v
 struct Rec5A580 { u8 data[0xE4]; };
 #pragma cplusplus reset
 extern void *ArrangeTeamsMenu_Create(void *);
-extern void Task_Start(void *, void *, int);
-extern void Picture_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern void MenuScreen_Init(void);
 extern void TeamListsMenu_Create(void *);
 extern void TeamListsMenu_Init(void *);
@@ -118,12 +119,6 @@ public:
     virtual ~Obj59BB0();
 };
 #pragma cplusplus reset
-extern void *Picture_Create(void *);
-extern void Picture_Load(void *, s32, s32);
-extern void SurfBuilder_Clear(void *);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern __declspec(section ".rodata") s32 lbl_1_rodata_3900[];
 extern __declspec(section ".rodata") s32 lbl_1_rodata_38E0[];
 #pragma cplusplus on
@@ -321,11 +316,9 @@ void *ArrangeTeamsTab_Destroy(void *arg0, int arg1) {
 
 /* Frees the screen of the Arrange teams. */
 void *ArrangeTeamsMenu_Destroy(void *arg0, int arg1) {
-    extern void Picture_Destroy(void *, int);
     extern void __destroy_arr(void *, void *, s32, s32);
     extern void ListCursor_Destroy(void *, s32);
     extern void MenuScreen_Destroy(void *, s32);
-    extern void Memory_Delete(void *);
     if (arg0 != 0) {
         Picture_Destroy((u8 *)arg0 + 0x38E0, -1);
         Pane_Destroy((u8 *)arg0 + 0x3800, -1);
@@ -969,15 +962,12 @@ void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, u32);
 void *Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(void *, s32);
-void Picture_Load(void *, s32, s32);
-void Screen_AttachNode(void *, void *);
 void TeamGrid_Show(u8 *arg0);
 void ArrangeTeamsMenu_BuildTabs(u8 *self);
 void *Screen_CreateButtonIcon(void *arg0, s32 arg1);
 void Input_GetButtonPicture(void* arg0, void* arg1);
 s32 Input_IsWiiRemote(s32);
 void fn_1_244AE8(void *, s32);
-void *SurfBuilder_Create(s32);
 void fn_1_E5030(void *, s32, s32);
 void Screen_AddPictureAt(void *, s32, void *, s32, f32, f32);
 void *TeamCell_Create(void *, s32, s32);
@@ -1180,13 +1170,9 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern s32 Pane_Draw(...);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
 const u32 lbl_1_rodata_3870[12] = {
     31, 1671, 3037, 2696, 537, 0, 0, 0x3f800000, 0x43ea0000, 0x433d0000, 0x42cc0000, 0
 };
@@ -1194,11 +1180,6 @@ const u32 lbl_1_rodata_3870[12] = {
 /* Creates the three tabs: edit, delete and copy. */
 void ArrangeTeamsMenu_BuildTabs(u8 *self) {
     extern void *Screen_GetLayer(void *, s32);
-    extern void Screen_AttachNode(void *, void *);
-    extern void *SurfBuilder_Create(s32);
-    extern void SurfBuilder_AddGroup(void *, s32, s32);
-    extern void *SurfBuilder_Build(void *, s32);
-    extern void Picture_SetData(void *, void *);
     typedef struct { u8 sub[3][0x100]; void *res[3]; u8 pad[4]; } S59584;
     s32 tbl[3][4] = {
         {0x40001768, 0x40001450, 0x400557EC, 0x400556A8},
@@ -1525,7 +1506,6 @@ void *UniformNumberMenu_Destroy(void *arg0, int arg1) {
     extern void __destroy_arr(void *, void *, s32, s32);
     extern void Player_Destroy(void *, s32);
     extern void SeasonUniformNumberMenu_Destroy(void *, s32);
-    extern void Memory_Delete(void *);
     register int deleteFlag = arg1;
     register void *object = arg0;
     if ((s32)object != 0) {

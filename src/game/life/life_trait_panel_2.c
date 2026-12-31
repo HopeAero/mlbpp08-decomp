@@ -1,5 +1,8 @@
 /* Functions from 0x004DD838 to 0x004DD938 of ovl_main. */
 #include "common.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
@@ -12,10 +15,7 @@ class VCls4DD8B4 { public:
     virtual void vf48(); virtual void vf4C(); virtual void vf50(void *);
 };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 
-extern s16 *Layout_GetPlace(s32, s32);
-extern void Task_Start(void *, void *, s32);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;

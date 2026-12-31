@@ -1,5 +1,8 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 extern void *lbl_1_data_3F140[];
@@ -58,7 +61,6 @@ public:
 };
 #pragma cplusplus reset
 
-extern void Memory_Delete(void);
 /* split prep: prototypes for functions defined before 0x1871F0 and used after it */
 f32 Commentary_GetBallHeight(void);
 
@@ -66,7 +68,6 @@ f32 Commentary_GetBallHeight(void);
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void);
 
 #pragma dont_inline on
 
@@ -279,7 +280,6 @@ static inline u32 kind198FB4(u8 *p) {
 
 #pragma use_lmw_stmw on
 
-void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -302,10 +302,8 @@ void *Memory_NewInHeap(s32, s32);
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-extern void Memory_DeleteArray(void *);
 extern void Picture_Destroy();
 extern void Picture_Create();
-extern void Memory_Delete();
 
 void *Panel_Create(void *arg0, s32 arg1) {
     Picture_Create(arg0);
@@ -320,7 +318,6 @@ void *Panel_Create(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern void Memory_Delete();
 void *Panel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         M2C_FIELD(arg0, void **, 0) = lbl_1_data_3F140;
@@ -359,7 +356,6 @@ public:
     virtual void vf54();
     virtual s32 vf58();
 };
-extern "C" void Screen_AttachNode(void *, void *);
 /* Creates an empty panel of a screen, whose size is given afterwards. */
 extern "C" void *Screen_CreatePanel(void *arg0, s32 arg1) {
     u8 *p = (u8 *)Memory_NewInHeap(0x160, 1);
@@ -391,7 +387,6 @@ extern "C" void *Screen_CreatePanel(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *Memory_NewArrayInHeap(u32, s32);
 /* a frame made of nine sprites: four corners, four sides that grow, and the middle */
 struct Point_19D0B4 {
     f32 x, y, z, w;
@@ -914,7 +909,6 @@ u8 *Panel_GetKindInfo(u32 arg0) {
 void *PictureModel_New(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
     extern u8 *Picture_ResolveData(s32, s32);
     extern void *PictureModel_Create(void *, u8 *, s32, f32, f32);
-    extern void Screen_AttachNode(void *, void *);
     extern void PictureModel_Build(void *);
     void *p;
     u8 *q = Picture_ResolveData(arg1, arg2);
@@ -936,7 +930,6 @@ void *PictureModel_New(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 a
 void *PictureModel_NewFromGroup(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
     extern u8 *PictureGroup_ResolveData(s32, s32);
     extern void *PictureModel_CreateFromGroup(void *, u8 *, s32, f32, f32);
-    extern void Screen_AttachNode(void *, void *);
     extern void PictureModel_Build(void *);
     void *p;
     s32 i;
@@ -997,9 +990,6 @@ extern "C" {
 
 extern "C" void Panel_SetSize(void);
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 extern "C" void Picture_TryCast(void);

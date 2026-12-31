@@ -1,5 +1,9 @@
 /* Functions from 0x005ECD84 to 0x005ED1A8 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
@@ -55,14 +59,10 @@ typedef void (Obj5E6988::*Obj5E6988Fn)();
 extern void *Picture_AddEmpty(void *);
 extern void *TimedValue_New(void);
 extern void *Node_AddChild(void *);
-extern void Picture_Load(void *, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 
-extern void *Memory_New(u32);
-extern void Memory_Delete(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Screen_AttachNode(void *, void *);
 extern void PictureHolder_Destroy();
 extern void PictureHolder_InitNull();
 
@@ -88,7 +88,6 @@ extern void PictureHolder_InitNull();
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -173,7 +172,6 @@ extern "C" void Pane_SetPos(void *, void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Memory_Delete();
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -286,9 +284,6 @@ extern "C" s32 SeasonLayout_MeasureFirstPictureHeight(void *);
 static inline f32 Scale5ECFE0(f32 v, f32 s) { return v * s; }
 #pragma fp_contract off
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

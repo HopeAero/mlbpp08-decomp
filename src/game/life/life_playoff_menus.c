@@ -1,13 +1,15 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 extern void TeamPlayerStatsMenu_Build(void *);
 extern void TeamPlayerStatsMenu_Update(void *);
 extern void PlayerRankingsMenu_Release(void *);
 extern void *PlayerRankingsMenu_Create(void *, s32, s32);
 extern void *lbl_1_data_1375E8[];
 
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 typedef struct Unk8003E330 {
  void* unk0;
  s32 unk4;
@@ -33,7 +35,6 @@ typedef struct {
 
 extern void *LifeDayAdvance_New(void *);
 extern void LifeBracket_New(void *);
-extern void Memory_Delete(void*);
 /* The two layout files of the screen at 0x438748, the files it loads, and the ids of its items in them. */
 extern void *lbl_1_data_136300[1] ;
 #pragma cplusplus on
@@ -85,8 +86,6 @@ extern "C" void fn_1_17308(void *);
 
 #pragma cplusplus off
 
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -120,7 +119,6 @@ extern void *LifeSceneQueue_Get(void);
 #pragma cplusplus reset
 
 /* The screen, its width in pixels, and moving an item sideways by an amount. */
-extern void *Engine_GetGraphics(void);
 #pragma cplusplus on
 #pragma optimization_level 3
 
@@ -559,7 +557,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_1374F0[62] = {
     0, 0, (void *)LifeTeamStatsMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)LifeTeamStatsMenu_Release, (void *)SeasonScreen_Init,

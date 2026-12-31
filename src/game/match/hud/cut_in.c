@@ -1,5 +1,11 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -53,7 +59,6 @@ extern "C" void *CutIn_Create(CutIn_A1BA4 *, s32);
 extern "C" void CutIn_Play(CutIn_A1BA4 *);
 #pragma cplusplus reset
 extern s32 Match_IsPracticeMode(void);
-extern void* Task_Start(void*, void*, s32);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -84,13 +89,8 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, s32);
-extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
-extern void UpdateTask_Destroy(void*, int);
 extern void *FileData_LoadModel(void *, void *);
 extern void *ModelNode_SetModel(void *, void *);
-extern void *UpdateTask_Create(void *);
 extern s32 __ptmf_cmpr(void *, void *);
 
 #pragma cplusplus on
@@ -132,7 +132,6 @@ extern s32 __ptmf_cmpr(void *, void *);
 
 #pragma cplusplus reset
 
-extern void *Engine_GetFiles(void);
 
 #pragma cplusplus on
 class V8AFF4 { public: virtual ~V8AFF4(); };
@@ -546,7 +545,6 @@ void Camera_SetClearsDepth(void *, s32);
 void *GameRoot_GetWorldLayer(void);
 void *Scene_Init(void *);
 s32 *FileData_GetAddress(s32, s32);
-void *Node_Init(void *);
 void *Camera_Create(void *);
 void Camera_SetLookAt(void *, Point_A1BA4 *, Point_A1BA4 *, Point_A1BA4 *);
 void ModelNode_SetRenderState(void *, void *);
@@ -579,7 +577,7 @@ extern "C" s32 CutIn_Build(CutIn_A1BA4 *self) {
     if (self->scene == 0) {
         return 0;
     }
-    Screen_AttachNode(self->scene, (s32)GameRoot_GetWorldLayer());
+    Screen_AttachNode(self->scene, (void *)GameRoot_GetWorldLayer());
     memory = Memory_New(0x2C0);
     if (memory != 0) {
         memory = Camera_Create(memory);
@@ -588,7 +586,7 @@ extern "C" s32 CutIn_Build(CutIn_A1BA4 *self) {
     if (self->camera == 0) {
         return 0;
     }
-    Screen_AttachNode(self->camera, (s32)self->scene);
+    Screen_AttachNode(self->camera, (void *)self->scene);
     Camera_SetLookAt(self->camera, SetPoint_A1BA4(&eye, 0.0f, 0.0f, 0.0f), SetPoint_A1BA4(&target, 0.0f, 0.0f, 1.0f), SetPoint_A1BA4(&up, 0.0f, 1.0f, 0.0f));
     Camera_SetClearsDepth(self->camera, 1);
     {
@@ -614,7 +612,7 @@ extern "C" s32 CutIn_Build(CutIn_A1BA4 *self) {
     if (self->light == 0) {
         return 0;
     }
-    Screen_AttachNode(self->light, (s32)self->scene);
+    Screen_AttachNode(self->light, (void *)self->scene);
 
     self->frame = 0;
     self->wait = 0;
@@ -760,7 +758,7 @@ extern "C" s32 CutIn_Build(CutIn_A1BA4 *self) {
         }
         self->models[i] = (Node_A1BA4 *)memory;
         if (self->models[i] != 0) {
-            Screen_AttachNode(self->models[i], (s32)self->light);
+            Screen_AttachNode(self->models[i], (void *)self->light);
             SetShape_A1BA4(self->models[i], self->modelFile, self->modelIds[i]);
             ModelNode_SetRenderState(self->models[i], look);
             ((Screen_A1BA4 *)self->models[i])->vf10(0);
@@ -1053,8 +1051,6 @@ extern "C" void CutIn_Play(CutIn_A1BA4 *self) {
 
 #pragma cplusplus on
 
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_AD80[8] = {
     0, 0, (void *)CutIn_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)CutIn_Update,
     (void *)CutIn_Release, 0

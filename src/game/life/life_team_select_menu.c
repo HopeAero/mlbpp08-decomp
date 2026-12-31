@@ -1,8 +1,14 @@
 /* Functions from 0x004542EC to 0x00459888 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void SeasonScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern __declspec(section ".data") u32 lbl_1_bss_1D748;
 
 typedef struct Unk8003E330 {
@@ -20,7 +26,6 @@ extern void *lbl_1_data_138BE8[];
 void Scene_SetFiles(void *, void *, s32);
 extern void Screen_SetState(void *, s32);
 extern void *Life_GetNewPlayer(void);
-extern void *Memory_New(u32);
 extern void fn_1_E4D1C(void);
 #pragma cplusplus on
 class VObj4556F8 {
@@ -81,7 +86,6 @@ public:
     virtual int vfDC();
 };
 #pragma cplusplus reset
-extern void Task_Start(void *, void *, s32);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void SeasonScreen_Build(void *);
@@ -89,13 +93,9 @@ extern void SeasonScreen_Build(void *);
 void Screen_Update();
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Picture_Load(void *, s32, s32);
 
 #pragma cplusplus reset
 
@@ -264,7 +264,6 @@ typedef struct { u8 pad[0x2BAC]; void *numbers[8]; } Self454E68;
 void LifeTeamSelectMenu_Build(void *self_) {
     u8 *self = self_;
     void *Screen_CreatePanel(void *, s32);
-    void *Layout_GetPlace(s32, void *);
     extern void Screen_AddTitle(void *, s32, s32);
     extern void Screen_AddPicture(void *, s32, s32, s32);
     extern void *TeamGrid_New(void *, void *, s32, s32, s32, s32, s32, s32, f32);
@@ -277,7 +276,6 @@ void LifeTeamSelectMenu_Build(void *self_) {
     extern void *NumberText_Create(void *, s32, s32);
     extern void NumberText_SetColor(void *, s32);
     extern void NumberText_SetAlign(void *, s32);
-    extern void Picture_SetAutoPos(void *, s32);
     s16 *p;
     s32 i;
     Screen_AddTitle(self, 0x103e, bank454E68);
@@ -335,7 +333,6 @@ class V4552C8 { public: virtual void v08(); virtual void v0C(); virtual void v10
 static inline void v444552C8(void *p, s32 a) { ((V4552C8 *)p)->v44(a); }
 #pragma cplusplus off
 void LifeTeamSelectMenu_ShowTeam(u8 *self) {
-    void *Layout_GetPlace(s32, void *);
     extern void TeamWordmark_SetTeam(void *, s32);
     extern void CardTeamMenu_ReadTeamData(s32, void *);
     extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -473,7 +470,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_138BE8[60] = {
     0, 0, (void *)LifeTeamSelectMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)LifeTeamSelectMenu_Release, (void *)LifeTeamSelectMenu_Init, (void *)SeasonScreen_AreFilesReady, (void *)LifeTeamSelectMenu_RequestFiles,

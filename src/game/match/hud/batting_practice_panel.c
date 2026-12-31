@@ -1,5 +1,10 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
@@ -26,10 +31,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -75,18 +76,13 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
-extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern s32 Pitch_GetInsideOutside(void);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Memory_Delete(void *);
-extern void UpdateTask_Destroy(void*, int);
 extern void *lbl_1_data_99E8[];
 void BattingPracticePanel_FreeParts(void *);
 void BattingPracticePanel_Build(void *);
 void *BattingPracticePanel_Create(void *, s32, s32);
-extern void *UpdateTask_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -122,18 +118,7 @@ extern void *UpdateTask_Create(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern s16 *Layout_GetPlace(s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
-
-#pragma cplusplus on
-extern "C" void Picture_SetAutoPos(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -183,11 +168,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-
-#pragma cplusplus reset
-
 #pragma fp_contract off
 #pragma opt_common_subs off
 
@@ -216,7 +196,6 @@ extern "C" void *SurfBuilder_Create(s32);
 
 #pragma cplusplus off
 #pragma function_align 4
-void SurfBuilder_AddFromFile(void *, s32, s32);
 
 #pragma cplusplus reset
 #pragma function_align reset
@@ -284,11 +263,9 @@ extern "C" {
 void NumberText_SetAlign(void *, s32);
 u8 fn_1_92910(u8 *);
 void fn_1_92918(u8 *, int);
-void SurfBuilder_AddGroupAtPlace(void *, s32, s32, s32, s32);
 int NumberText_CreateWithStyle(void *, void *, s32);
 void NumberText_SetColor(void *, s32);
 void NumberText_SetSpacing(void *, s32);
-void Picture_SetLinearFilter(void *, s32);
 }
 /* Creates the numbers, the timing bar and the words of the panel of batting practice. */
 extern "C" void BattingPracticePanel_Build(void *arg0) {
@@ -311,7 +288,7 @@ extern "C" void BattingPracticePanel_Build(void *arg0) {
         SurfBuilder_AddFromFile(self->images, 0x1c7, 0x40001b10);
         SurfBuilder_AddFromFile(self->images, 0x1c7, 0x40001b7c);
     }
-    Screen_AttachNode(&self->base, (s32)self->parent);
+    Screen_AttachNode(&self->base, (void *)self->parent);
     Picture_SetAutoPos(&self->base, 0);
     if (((s32 (*)(u8 *))fn_1_92910)((u8 *)self->images)) Picture_SetData(&self->base, SurfBuilder_Build(self->images, 1));
     else self->base.f10(0);
@@ -350,18 +327,18 @@ extern "C" void BattingPracticePanel_Build(void *arg0) {
     pos = Layout_GetPlace(0x1c7, 0x4000010c);
     Pane_SetPosXY(self->counter, (f32)pos[0], (f32)pos[1]);
     if (SuccessMatch_IsChallenge() || SuccessMatch_IsTraining()) self->counter->f10(0);
-    Screen_AttachNode(&self->gauge, (s32)self->parent);
+    Screen_AttachNode(&self->gauge, (void *)self->parent);
     Picture_SetAutoPos(&self->gauge, 0);
     Picture_Load(&self->gauge, 0x1c7, 0x40001a38);
     pos = Layout_GetPlace(0x1c7, 0x40000114);
     Pane_SetPosXY(&self->gauge, (f32)pos[0], (f32)pos[1]);
     if (SuccessMatch_IsChallenge() || SuccessMatch_IsTraining()) self->gauge.f10(0);
-    Screen_AttachNode(&self->mark, (s32)self->parent);
+    Screen_AttachNode(&self->mark, (void *)self->parent);
     Picture_SetAutoPos(&self->mark, 0);
     pos = Layout_GetPlace(0x1c7, 0x40000100);
     Pane_SetPosXY(&self->mark, (f32)pos[0], (f32)pos[1]);
     if (SuccessMatch_IsChallenge() || SuccessMatch_IsTraining()) self->mark.f10(0);
-    Screen_AttachNode(&self->frame, (s32)self->parent);
+    Screen_AttachNode(&self->frame, (void *)self->parent);
     Picture_SetAutoPos(&self->frame, 0);
     pos = Layout_GetPlace(0x1c7, 0x40000104);
     Pane_SetPosXY(&self->frame, (f32)pos[0], (f32)pos[1]);
@@ -575,8 +552,6 @@ void BattingPracticePanel_RefreshDistance(u8 *arg0) {
 }
 
 extern void UpdateTask_End_4B1C(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_99E8[8] = {
     0, 0, (void *)BattingPracticePanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)fn_1_922D8,
     (void *)UpdateTask_End_4B1C, 0

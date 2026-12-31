@@ -1,5 +1,6 @@
 /* Functions from 0x80055620 to 0x8005B210, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/engine.h"
 
 #pragma push
 #pragma cplusplus on
@@ -166,7 +167,6 @@ struct Sub8005A588 {
 typedef struct VT8005A588 { void *pad[5]; void (*f14)(void *); } VT8005A588;
 typedef struct Sub8005A588b { VT8005A588 *vt; } Sub8005A588;
 
-extern void *Engine_GetGraphics(void);
 extern void DrawList_Clear(void);
 extern void RenderState_Use(int);
 extern void DrawList_Draw(void);

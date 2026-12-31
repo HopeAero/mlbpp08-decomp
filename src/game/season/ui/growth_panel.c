@@ -1,5 +1,10 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
@@ -36,7 +41,6 @@ static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib)
 extern void WindowHolder_Destroy(void *, s32);
 extern void Memory_DestroyHolder(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
 extern void Player_Create(void *);
 extern void Player_Destroy(void *, s32);
 #pragma cplusplus on
@@ -55,8 +59,6 @@ public:
     u8 pad0[0x38];
     int state;
 };
-extern "C" void *Memory_New(s32);
-extern "C" void Task_Start(void *, void *, s32);
 typedef void (Obj6A0A98::*Obj6A0A98Fn)();
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -106,8 +108,6 @@ extern "C" Obj6A12A4Vt *fn_1_D8A78(void *);
 extern "C" void Pane_Draw(void *);
 extern "C" void GrowthPanel_StartSlide(void *);
 #pragma cplusplus reset
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
 
 extern void *WindowHolder_Access(void *);
 
@@ -230,7 +230,6 @@ void *GrowthPanel_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class Unk6A0E44 {
 public:
@@ -835,13 +834,8 @@ extern "C" void fn_1_614E90(void);
 extern "C" void BracketScreen_Update(void);
 extern "C" void fn_1_617C0C(void);
 extern "C" void fn_1_618044(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void *gGrowthPanelSteps[6] = {
     0, (void *)0xffffffff, (void *)GrowthPanel_StepIdle, 0, (void *)0xffffffff, (void *)GrowthPanel_StepSlide
 };

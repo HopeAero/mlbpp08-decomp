@@ -1,5 +1,9 @@
 /* Functions from 0x005B1840 to 0x005B8634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
 #include "engine/2d/pane.h"
 void *RoleMap_Create(void *arg0);
 extern int RosterPlan_AddPlayer(void *, u16);
@@ -181,7 +185,6 @@ public:
 };
 #pragma cplusplus reset
 extern void *Memory_New(u32);
-void Screen_AttachNode(void *, void *);
 void SeasonMessagePanel_SetMessageText(void *, s32);
 void HelpBox_SetText(void *, s32);
 typedef struct O5B1840 { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; s32 f_e4; } O5B1840;
@@ -739,7 +742,6 @@ extern "C" void *TabList_DestroyBlock(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void *Task_Start(void *, void *, s32);
 void *CandidateList_Create(void *arg0, s32 arg1);
 #pragma cplusplus on
 class VObj5B28AC {
@@ -3012,14 +3014,9 @@ extern void TabbedScrollList_Update(void);
 extern void fn_1_5449E4(void);
 extern void fn_1_547984(void);
 extern void SeasonHelpArrows_InitCount(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void * gRosterPlan;
 
 void * RoleTree_Rebalance(void * arg0, void * arg1) {

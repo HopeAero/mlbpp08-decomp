@@ -1,5 +1,7 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 /* a picture and the place where it is drawn */
@@ -67,8 +69,6 @@ public:
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
 extern void *SurfBuilder_Create(s32);
 #pragma cplusplus on
 class Obj1E951 {

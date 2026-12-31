@@ -1,8 +1,9 @@
 /* Functions from 0x80011CE8 to 0x800123B0. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 
 void *ScreenEffect_Destroy(void *, int);
-void Memory_Delete(void *);
 
 
 #pragma cplusplus on
@@ -304,9 +305,6 @@ extern void Node_EndDraw(void);
 extern void Node_Insert(void);
 extern void SkinModel_QueryType(void);
 extern void SkinModel_FillDefaults(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Node3D_Update(void);
 extern void Node3D_Draw(void);
 extern void Node3D_CalcMatrix(void);

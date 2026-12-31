@@ -1,5 +1,11 @@
 /* Functions from 0x006CFA78 to 0x006D1FF8 of ovl_main. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "unk8003E330.h"
 /* ids of pictures, areas and points of the page */
 s32 columnsA6CFA[5] = { 0x400006B0, 0x400006B0, 0x400006F8, 0x400007D0, 0x400006F8 };
@@ -58,10 +64,7 @@ extern void SeasonOwnPartPanel_InstallStepMethod(void *, struct T6CFD30 *);
 typedef struct Bits204FC_G { u32 unk0[5]; u32 pad : 14; u32 a : 10; u32 rest : 8; u32 unk18; } Bits204FC_G;
 typedef struct Bits204FC_H { u32 unk0[6]; u32 a : 10; u32 b : 7; u32 c : 7; u32 rest : 8; } Bits204FC_H;
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void UpdateTask_Create(void *);
 extern void CursorFrameHolder_Destroy(void *, s32);
-extern void UpdateTask_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void WindowHolder_Destroy(void *, s32);
 extern void WindowHolder_InitNull(void);
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -99,7 +102,6 @@ extern void Pane_SetPos(void *, void *);
 extern void ListCursor_Destroy(void *, s32);
 /* list screen refreshed by ReleaseList_DrawVisibleRows: ten visible rows over up to 44 records */
 extern void *ScrollListBase_GetLayerNode(void *, s32);
-extern void Picture_Load(void *, s32, s32);
 extern s32 PlayerTable_GetById(s32);
 
 s32 Season_GetUserTeam(void);
@@ -115,8 +117,6 @@ public:
     virtual void vf1C(void *);
 };
 #pragma cplusplus reset
-extern void *Memory_New(int);
-extern void *Task_Start(void *, void *, s32);
 extern s32 Roster_CountPlayers(void);
 extern s32 fn_1_107A00(s32, s32, s32);
 
@@ -132,8 +132,6 @@ extern s32 ListCursor_MoveUp(void *);
 extern s32 ListCursor_MoveDown(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void ListCursor_SetIndex(void *, s32);
 
 extern void *Pane_GetPos(void);
@@ -612,8 +610,6 @@ s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
 enum Frame6D0184 { FRAME_ONE_6D0184 = 1, FRAME_TWO_6D0184 = 2 };
 extern "C" void UpdateTask_End_4B1C(void);
 extern "C" void SeasonOwnPartPanel_Build(void *arg0, void *parent);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 
 extern "C" void SeasonOwnPartPanel_StartListSlide(u8 *self) {
     s32 n;
@@ -790,7 +786,6 @@ extern "C" void SeasonOwnPartPanel_RefreshCursor(u8 *self, s32 on) {
 struct V6D0950 { s32 a[4]; } __attribute__((aligned(16)));
 struct O6D0950 { virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(s32); };
 struct S6D0950 { u8 pad0[0xB4]; u16 mB4, mB6; u8 pad1[0x118 - 0xB8]; u8 b[9]; u8 pad2[0x1D8 - 0x121]; u8 m1D8[4], m1DC[4], m1E0[4]; void *a[9]; u8 m208[4], m20C[4]; };
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 void SeasonOwnPartPanel_RefreshOptions(u8 * self_) {
     S6D0950 * self = (S6D0950 *)self_;

@@ -1,5 +1,9 @@
 /* Functions from 0x001A679C to 0x001AC444 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V1AC60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
@@ -57,8 +61,6 @@ struct ObjVt14 {
 
 extern void Layout_LoadPoint(void *, s32, void *);
 extern void Math_ClearVec4(void *);
-extern void Picture_Load(void *, s32, s32);
-extern void Screen_AttachNode(void *, void *);
 extern void BoxScore_Accept(void);
 extern void BoxScore_Build(void);
 extern void BoxScore_Cancel(void);
@@ -139,7 +141,6 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_F68F0(void);
-extern void UpdateTask_TryCast(void);
 s8 lbl_1_bss_9340;
 
 static inline void SetPosFC(void *p, f32 x, f32 y) {
@@ -149,13 +150,9 @@ static inline void SetPosFC(void *p, f32 x, f32 y) {
 extern void Match_SwitchMenuSide(void);
 
 extern void __destroy_arr(void *, void *, int, int);
-extern void Picture_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Scene_GetManager(void);
 extern s32 Scene_GetPrevious(void);
-extern void *Memory_New(s32);
-extern void *Picture_Create(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -198,8 +195,6 @@ extern "C" void Screen_AddPicture(void *, s32, s32, s32);
 
 #pragma dont_inline reset
 
-extern void Picture_Load(void *, s32, s32);
-extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline on
 
@@ -302,8 +297,6 @@ static inline void v44_65(void *p, void *a) { ((VM1A965C *)p)->v44(a); }
 
 #pragma cplusplus on
 #pragma opt_propagation off
-extern "C" void Picture_Load(void *, s32, s32);
-extern "C" void Screen_AttachNode(void *, void *);
 
 #pragma opt_propagation reset
 #pragma cplusplus reset
@@ -493,7 +486,6 @@ class VObj1AB164 {
 public:
     virtual ~VObj1AB164();
 };
-extern "C" void Screen_DetachNode(void *);
 extern "C" void InningFractionList_ClearPlace(s32 *);
 extern "C" void InningFractionList_SetPlace(s32 *, s32 *);
 extern "C" void *InningFractionList_GetEntry(void *);
@@ -625,8 +617,6 @@ extern "C" void *TableRow_New(void *);
 extern "C" s16 PlayerPlate_GetWidth(void);
 extern "C" void TableRow_AddCell(void *, s32, f32, f32, f32);
 extern "C" void TableRow_BuildPicture(void *);
-extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" u8 PlayerRowList_GetCount(void *);
 extern "C" u8 PlayerRowList_GetAt(void *, s32);
 extern "C" void *Match_GetPitchingStats(s32, u8);

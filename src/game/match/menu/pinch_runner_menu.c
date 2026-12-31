@@ -1,5 +1,11 @@
 /* Functions from 0x00251F60 to 0x002579D0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 void LineupPick_Set(void *, s32, s32);
@@ -80,17 +86,12 @@ static inline void fn_1_254354_set(void *arg0, s32 arg1) {
 }
 
 extern void OffenseSubMenu_Destroy(void*, int);
-extern void Memory_Delete(void*);
 void OffenseSubMenu_Create(void *);
 void *OffenseSubMenu_Init(void);
 void *Match_GetBattingTeam(void *);
 void MatchSub_BuildBenchList(void *, s32);
 void OffenseSubMenu_Release(void *);
 s32 OffenseSubMenu_CanScrollDown(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
-void *Memory_New(u32);
-void Task_Start(void *, void *, s32);
 
 #pragma cplusplus on
 
@@ -109,7 +110,6 @@ extern void Screen_AddPicture(void *, s32, u32, s32);
 
 #pragma cplusplus on
 extern "C" void *PauseLineup_GetButtonPicture(s32);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" void fn_1_82174(void *, s32);
 extern "C" void ListCursor_DisableEntry(void *, s32);
@@ -1126,7 +1126,6 @@ extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
 extern "C" void fn_1_F68F0(void);
-extern "C" void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_205A8[2] = { 2.0f, 0.0f };
 u32 lbl_1_data_64BA0[22] = {
     0x40000fc4, 0x400009f8, 0x40000afc, 0x40000c00, 0x40000c3c, 0x40000ccc, 0x40000d40, 0x40000dd0, 0x40000e44,

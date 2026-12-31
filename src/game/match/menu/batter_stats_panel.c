@@ -1,15 +1,15 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void *);
-extern void Screen_AttachNode(void *, void *);
 extern void Math_ClearVec4(void *);
 
 extern void *lbl_1_data_65398[18];
-extern void *Memory_New(u32);
-extern void Picture_Create(void *);
 extern s32 Font_GetLetterWidth();
 #pragma cplusplus on
 struct Obj25E1B4 {
@@ -18,7 +18,6 @@ struct Obj25E1B4 {
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
 };
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void *BatterStatsPanel_Create(void *);
 /* Allocates, attaches, and builds the bottom batter game-stats panel for the lineup overview screen. */
 extern "C" void *BatterStatsPanel_New(void *arg0) {
@@ -113,11 +112,6 @@ typedef struct { s32 a[4]; } Ids25E49C;
 extern "C" s32 lbl_1_data_65370[10];
 /* Loads background graphics and creates the player plate, ability widget, four stat counters, and at-bat label. */
 extern "C" void BatterStatsPanel_Build(u8 *self) {
-    extern void *SurfBuilder_Create(s32);
-    extern void SurfBuilder_AddGroup(void *, s32, s32);
-    extern void SurfBuilder_AddFromFile(void *, s32, s32);
-    extern void *SurfBuilder_Build(void *, s32);
-    extern void Picture_SetData(void *, void *);
     extern void Layout_LoadPoint(void *, s32, s32);
     extern void *PlayerPlate_New(void *, s32);
     extern void *BatterGradeRow_New(void *, s32);
@@ -227,12 +221,9 @@ typedef void (P25E::*P25EFn)(int);
 s32 lbl_1_data_65370[10] = {
     0x40000b68, 0x400007e4, 0x400005cc, 0x400000d8, 0x400000e0, 0x40000118, 0x4000011c, 0x40000120, 0x40000124, 0
 };
-extern "C" void Node_SetVisible(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_Update(void);
-extern "C" void Node_DrawEntry(void);
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_UpdateMatrix(void);
 void *lbl_1_data_65398[18] = {
     0, 0, (void *)BatterStatsPanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,

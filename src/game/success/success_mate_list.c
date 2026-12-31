@@ -1,5 +1,10 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 extern s32 SurfBuilder_Clear();
@@ -13,11 +18,7 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern void *SuccessStage_Get(void);
-extern void Picture_Load(void *, s32, u32);
 extern void *Picture_AddEmpty(void *);
-extern void Memory_Delete(void *);
-extern void UpdateTask_Create(void *);
-extern void UpdateTask_Destroy(void *, int);
 extern void Slide_Destroy(void *, s32);
 extern void SlideGroup_Destroy(void *, s32);
 extern void SlideGroup_Create(void *, void *);
@@ -52,8 +53,6 @@ extern void SuccessWindow_DrawButton(s32, void *, s32, s32);
 extern u32 SuccessMate_IsUsed(void *);
 extern u8 lbl_1_bss_BA58[];
 extern u8 Player_GetMainPosition(void *);
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
 
 void* SuccessMateList_Get(void);
 extern void* gSuccessMateList[];
@@ -64,8 +63,6 @@ extern void Pane_SetRect(void *, void *);
 /* Opens the list of team mates. */
 void *SuccessMateList_Open(void *arg0, s32 arg1) {
     extern void *gSuccessMateList[];
-    extern void *Memory_New(s32);
-    extern void Task_Start(void *, void *, s32);
     extern void *SuccessMateList_Create(void *, s32);
     void *obj;
     if (gSuccessMateList[0] != 0) {
@@ -193,8 +190,6 @@ int fn_1_1F46C0(void) { return 1; }
 #pragma cplusplus on
 /* Builds the list of team mates: title, five rows and arrows. */
 extern "C" int SuccessMateList_Build(void *arg0) {
-    extern void *Memory_New(s32);
-    extern void Screen_AttachNode(void *, void *);
     extern void Pane_SetRoot(void *, s32);
     extern void *SuccessMateRow_New(void *, s32, void *, void *);
     extern void SuccessTabButtons_Place(void *, s32, void *, s32, s32, s32, s32);
@@ -284,8 +279,6 @@ extern "C" int SuccessMateList_Build(void *arg0) {
 #pragma use_lmw_stmw on
 /* Creates one of the arrows that show there is more list. */
 void *SuccessMateList_CreateArrow(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, f32 arg7, f32 arg8) {
-    extern void *Memory_New(s32);
-    extern void Task_Start(void *, void *, s32);
     extern void *BlinkPicture_CreateFromPictures(void *, f32, f32, s32, s32, s32, s32, s32, s32);
     void *p = Memory_New(0x260);
     if (p != 0) {
@@ -373,7 +366,6 @@ void SuccessMateList_UpdateScrollBar(void *arg0) {
 }
 #pragma fp_contract reset
 #pragma cplusplus on
-extern "C" s32 Task_Kill(...);
 extern "C" s32 SuccessTabButtons_Remove(...);
 /* Frees what the list of team mates made. */
 extern "C" void SuccessMateList_Release(void *arg0) {
@@ -697,7 +689,6 @@ extern "C" void SuccessMateList_Sort(void *arg0, s32 arg1) {
 void SuccessMateList_ForgetChild(void *arg0, void *arg1) {
     s32 fn_1_B84E0(void *);
     void Task_GetCaller(void);
-    void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         if (((void *(*)(void))Task_GetCaller)() == *(void **)((u8 *)arg0 + 0x138)) {
             *(void **)((u8 *)arg0 + 0x138) = 0;
@@ -753,7 +744,6 @@ extern "C" s32 SuccessMateList_SetX(u8 *arg0, s32 arg1) {
     return 1;
 }
 
-extern "C" void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_184F4[5] = { 78.0f, 26.0f, -78.0f, 416.0f, 0.0f };
 u32 lbl_1_data_52FF0[8] = { 0x40000CD0, 0x40003C78, 0x40001294, 0x40003DC8, 0x40001858, 0x40003F18, 0x40001E1C, 0x40004068 };
 void *lbl_1_data_53010[8] = {

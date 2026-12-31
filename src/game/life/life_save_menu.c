@@ -1,5 +1,11 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 struct T555A84 { s32 a, b, c; };
 struct TT555A84 { struct T555A84 t[4]; };
@@ -18,8 +24,6 @@ public:
 };
 #pragma cplusplus reset
 
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 typedef struct Unk8003E330 {
  void* unk0;
  s32 unk4;
@@ -101,7 +105,6 @@ extern void Math_ClearVec4(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *LifeTitlesMenu_Create(void *);
 extern void LifeTitlesMenu_Build(void *);
-extern void Memory_Delete(void*);
 extern void *Screen_GetLayer(void *, s32);
 extern void *HelpPane_New(void *, void *, s32);
 /* The two layout files of the screen at 0x438748, the files it loads, and the ids of its items in them. */
@@ -129,8 +132,6 @@ s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -278,8 +279,6 @@ extern "C" s32 PageArrows_GetIndex(s32);
 
 extern void SeasonScreen_Destroy(void*, int);
 
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -316,7 +315,6 @@ extern void Screen_Update(void *);
 #pragma cplusplus reset
 
 /* The screen, its width in pixels, and moving an item sideways by an amount. */
-extern void *Engine_GetGraphics(void);
 #pragma cplusplus on
 #pragma optimization_level 3
 
@@ -469,8 +467,6 @@ extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
@@ -680,7 +676,6 @@ void *LifeTitlesMenu_New(void *arg0) {
 #pragma dont_inline on
 void LifeTitlesMenu_UpdatePageFade(void *arg0);
 void LifeTitlesMenu_ShowText(u8 *arg0, s32 arg1);
-void Node_SetAlphaTree(void *, f32);
 void Pane_SetPos(void *, void *);
 void SeasonLayout_GetGridCellPosition(void *, s32, void *, s32, s32);
 #pragma cplusplus on
@@ -1664,7 +1659,6 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 const u16 lbl_1_rodata_2AE10[4] = { 0, 65535, 0, 0 };
 const s32 lbl_1_rodata_2AE18[2] = { 4153, 0 };
 const f32 lbl_1_rodata_2AE20[2] = { 0.0f, 1.0f };

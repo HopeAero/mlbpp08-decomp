@@ -1,5 +1,12 @@
 /* Functions from 0x0053B0EC to 0x0053C9DC of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VDel53BF98 { virtual ~VDel53BF98(); };
@@ -14,7 +21,6 @@ struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
-void Memory_Delete(void *);
 extern void *SeasonPlayerCard_Create();
 extern void BattedBallTab_SetCount(u8 *, s32);
 extern void *CursorFrame_New();
@@ -63,7 +69,6 @@ extern void *AbilityChoiceList_Create(void *, s32);
 #pragma cplusplus on
 struct V53BE88 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); virtual void vf40(s32); };
 #pragma cplusplus reset
-extern void *Task_Start(void *, void *, s32);
 extern void Math_ClearVec4(void *);
 extern void Math_CopyVec4_F118(void *, void *);
 extern s32 SeasonMovingCharacter_GetPlace(void *);
@@ -92,8 +97,6 @@ extern void *Roster_GetSlot(void *, s32);
 typedef struct MethodWords { s32 delta; s32 index; void *func; } MethodWords;
 extern const MethodWords lbl_1_rodata_36BF0[16];
 extern const struct Row53BA2C __ptmf_null;
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, void *);
 extern void CursorFrame_SetStill(void *, s32);
 #pragma cplusplus on
 struct Vec4A16 {
@@ -116,7 +119,6 @@ extern void *lbl_1_data_145A5C[];
 extern void *lbl_1_rodata_36DC0[];
 void *memset(void *, int, unsigned long);
 
-extern void Picture_Create(void *);
 #pragma cplusplus on
 struct ObjVtC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -134,7 +136,6 @@ struct ObjVtC0 {
 };
 #pragma cplusplus reset
 
-void *Picture_Destroy(void *, int);
 
 #pragma use_lmw_stmw on
 
@@ -222,9 +223,6 @@ void *Picture_Destroy(void *, int);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void *SurfBuilder_Create(s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 
 extern void NumberText_SetValue(void *, s32, s32, s32);
 
@@ -243,7 +241,6 @@ struct V53B21C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); 
 static inline void V53B21C_call3C(void *p) { ((V53B21C *)p)->vf3C(); }
 #pragma cplusplus reset
 
-void SurfBuilder_AddFromFile(void *, s32, u32);
 
 #pragma use_lmw_stmw on
 #pragma dont_inline on
@@ -405,13 +402,8 @@ extern void *SeasonPlayerCard_Destroy(void *arg0, s32 arg1);
 extern void SeasonPlayerCard_Build(u8 *arg0);
 extern s32 SeasonGradeIcon_Destroy(s32 arg0, int arg1);
 extern void SeasonGradeIcon_Build(void *arg0);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 
 #pragma dont_inline reset
 
@@ -903,8 +895,6 @@ extern "C" {
 extern void *SeasonCharacter_Create(void *);
 extern void SeasonCharacter_Build(void *);
 extern s32 SeasonCharacter_GetBody(void *);
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, void *);
 extern void *Slide_Create(void *);
 extern void *Fader_Create(void *);
 extern void Fader_SetForgetsAtEnd(void *, u8);

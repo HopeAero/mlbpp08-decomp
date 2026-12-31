@@ -1,5 +1,10 @@
 /* Functions from 0x00216144 to 0x002181C0 of ovl_main. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 struct Obj215A88;
 
@@ -23,7 +28,6 @@ extern void Player_Destroy(void *, int);
 extern void Picture_Load(void *, s32, u32);
 extern void Picture_SetPaletteOffset(void *, u8);
 extern void *Picture_AddEmpty(void *);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class V1FC75C {
 public:
@@ -97,15 +101,11 @@ const u16 lbl_1_rodata_1A368[28] = {
 extern s32 lbl_1_data_5A7CC[];
 extern s32 Rand_Range(s32);
 extern u8 lbl_1_bss_BA58[];
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
 typedef struct Unk5A510 { s32 unk0; s32 unk4; s32 unk8; const u16 *unkC; } Unk5A510;
 extern Unk5A510 lbl_1_data_5A510[];
-extern void Node_SetAlpha(void *, f32);
 extern u8 *gMatch;
 
 extern const s32 lbl_1_rodata_1A3D0[];
-extern void *Engine_GetFiles(void);
 extern s32 FileLoader_RequestList(void *, void *);
 extern void NameKeyboard_GetText(void *, s32, void *);
 extern void NameKeyboard_SetText(void *, s32, void *);
@@ -1084,7 +1084,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 s32 lbl_1_data_5A508[2] = { 0x40134c40, 0x401349c0 };
 Unk5A510 lbl_1_data_5A510[12] = {
     { 0x40133880, 0x40139cec, 0x40000f8c, (u16*)&lbl_1_rodata_1A188 },

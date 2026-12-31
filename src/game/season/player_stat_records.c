@@ -1,5 +1,8 @@
 /* Functions from 0x005A8C00 to 0x005B1810 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 
 typedef void (*ScreenCallback)(void);
 
@@ -2446,7 +2449,6 @@ void StatsListDisplay_ReleaseParts(void *, s32);
 void LifeStatsCells_DestroyTextList(void *, s32);
 void LifeStatsCells_DestroyRowList(void *, s32);
 void TabbedScrollList_Destroy(void *, s32);
-void Memory_Delete(void *);
 void *RowWidgetList_Create(void *arg0);
 u8 *TabbedRowList_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -2571,7 +2573,6 @@ struct V5AEF20Self {
 extern "C" void ScrollListBase_GetLayerNode(void *, s32);
 extern "C" s32 Node_IsVisible(void);
 extern "C" s32 Input_GetControllerType(s32);
-extern "C" void *Engine_GetPad(void);
 extern "C" VObj5B0018_Pad *PadManager_GetRemote(void *, s32);
 extern "C" void TabbedScrollList_Update(void *);
 extern "C" void *ScrollList_BuildVisibleRange(void *);
@@ -2757,7 +2758,6 @@ void StatsListAttachment_ClearAttachment(void *);
 void StatsListAttachment_Append(void *, void *);
 void ColumnWidthList_Clear(void *);
 void ColumnWidthList_Append(void *, void *);
-s32 Memory_NewInHeap(s32, s32);
 int RowWidgetList_AddBlock(void *arg0) {
     void *node = (void *)Memory_NewInHeap(0x10c, 1);
     if (node != 0) {
@@ -3013,8 +3013,6 @@ extern "C" void fn_1_5449E4(void);
 extern "C" void fn_1_56E9E0(void);
 extern "C" void fn_1_56F2CC(void);
 extern "C" void TabbedRowList_BuildRows(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 
 extern "C" void LastSeason_GetAverage(void);
 extern "C" void LastSeason_GetEraFloat(void);

@@ -1,5 +1,11 @@
 /* Functions from 0x0057C428 to 0x00587F4C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 /* Pictures and places of the page (pack 0xC1E). */
@@ -61,7 +67,6 @@ extern s32 TeamIdListIter_AreDifferent(void *, void *);
 extern u32 Roster_GetTeamSize(void *, s32);
 extern s16 fn_1_107A00(void *, u32, s32);
 extern void List_AddPlayerId(void *, void *);
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 extern "C" void *PlayerNameCard_New(void *arg0);
 class VObj586D98 {
@@ -99,8 +104,6 @@ public:
 };
 #pragma cplusplus reset
 extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 /* list refreshed by TeamPlayerInfoList_DrawVisibleRows: eleven visible rows, picture ids in pack 0xC1E */
 extern void *GridScrollList_GetNode(void *);
 extern unsigned int Node_IsVisible(void *);
@@ -114,7 +117,6 @@ extern void ScrollRangeListIter_Next(void *);
 extern void FormIcon_SetForm(void *, s32);
 extern void SeasonEnergyBar_SetEnergy(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Picture_Load(void *, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma cplusplus on
 struct Row58631C {
@@ -138,7 +140,6 @@ struct Obj58631C {
     void *unk11CC[11];
 };
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 extern void *Season_GetMode(void);
 extern u8 lbl_1_data_14BB30[16];
 
@@ -216,7 +217,6 @@ extern void *TeamPlayerInfoList_Create(void *);
 extern void *lbl_1_data_14C3B8[];
 extern void *memset(void *, int, unsigned long);
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -312,7 +312,6 @@ extern "C" void *Season_GetMode(void);
 #pragma use_lmw_stmw on
 struct Vec57FD00 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void Picture_Load(void *, s32, s32);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -529,7 +528,6 @@ void *TeamPlayerInfoList_Create(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" void StatsRowList_Destroy(void *, s32);
-extern "C" void Memory_Delete(void *);
 class Part585C70 {
 public:
     virtual ~Part585C70();
@@ -687,14 +685,9 @@ extern "C" void *PlayerNameCard_Destroy(void *arg0, s32 arg1);
 extern "C" void PlayerNameCard_Build(void *arg0);
 extern "C" void StatsRowList_Release(void);
 extern "C" void StatsRowList_Update(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 extern const u8 lbl_1_rodata_3ABB0[784];
 extern const u8 lbl_1_rodata_3AEC0[980];
 extern const u8 lbl_1_rodata_3B294[196];
@@ -849,7 +842,6 @@ u16 TeamPlayerInfoList_GetSelectedPlayer(u8 *arg0) {
 }
 
 extern void *IdList_Destroy(void *, int);
-extern void Memory_Delete(void *);
 
 void TeamPlayerInfoList_ClearPlayerRows(u8 *arg0) {
     *(s32 *)(arg0 + 0xF58) = 0;

@@ -1,5 +1,8 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -67,15 +70,12 @@ extern u32 PlayerTable_GetMainPosition(u16);
 extern u32 PlayerTable_GetBattingSide(u16);
 extern u32 PlayerTable_GetThrowingHand(u16);
 extern s32 Random_GetBelow(s32);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern s32 *ExpansionGradeList_GetAt(void *, u32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 struct VObj676B78 { virtual void vf08(int); };
 struct DCF0Obj {
@@ -110,7 +110,6 @@ typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 
-void *Memory_NewInHeap(s32, s32);
 void *TalkLog_Get(void);
 void *Season_GetUserTeam(void);
 extern void TalkLog_SetEnabled(void *, s32);
@@ -306,8 +305,6 @@ extern "C" void *Season_GetUserTeam(void);
 extern "C" s32 Input_IsDeletePressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
@@ -355,8 +352,6 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 void Math_ClearVec4(void *);
 #pragma dont_inline on
@@ -392,8 +387,6 @@ extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern void Screen_SetState(void *, int);
-extern void Sound_PlayEffect(void *, s32);
-extern void *Engine_GetSound(void);
 extern void OfficeMenu_UpdateHelp(u8 *);
 extern void *OfficeActions_GetRootNode(u8 *);
 extern u8 OfficeActions_IsSubmenuMoving(u8 *);
@@ -706,8 +699,6 @@ static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
 
 #pragma dont_inline reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 extern void Screen_SetState(void *, int);
 
@@ -945,8 +936,6 @@ static inline s32 v3C667A08(void *p) { return ((V667A08 *)p)->v3C(); }
 #pragma cplusplus on
 extern "C" {
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void *Text_GetSeasonText(s32, s32);
 }
 
@@ -1326,7 +1315,6 @@ void tmp_b(void *arg0, int arg1) {
 
 #pragma pop
 
-extern void *Memory_NewInHeap(s32, s32);
 
 #pragma dont_inline on
 

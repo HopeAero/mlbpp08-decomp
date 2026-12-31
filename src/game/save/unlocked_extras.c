@@ -1,5 +1,6 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/engine.h"
 #include "unk8003E330.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
@@ -711,7 +712,6 @@ void Save_PackUnlockedExtras(u8 *arg0) {
 
 #pragma cplusplus on
 extern "C" void ShopItem_LoadTable(void) {
-    extern void *Engine_GetFiles(void);
     extern void *FileLoader_GetBuffer(void *, s32);
     extern void ShopItemFile_SwapWord(u32 *);
     extern void *ShopItemFile_GetMagic(void *);

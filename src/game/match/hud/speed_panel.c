@@ -1,18 +1,18 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
-extern void Picture_Create(void *);
 
 
 extern void Screen_AttachNode(void *, s32);
-extern void* Memory_New(u32);
 
 
 extern s32 Match_IsSuccessMode(void);
 extern s32 Node_IsVisible(void *);
 extern void QuickPlay_GetSpeed(void);
-extern void Picture_Load(void *, s32, s32);
 extern void *Picture_GetData(void *);
 extern s32 lbl_1_data_10B38[7];
 #pragma cplusplus on
@@ -23,14 +23,8 @@ public:
 struct DtorC1370 {
     virtual void vf08(s32);
 };
-extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
-extern void Picture_SetData(void *, void *);
 extern void *lbl_1_data_10B54[];
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
 extern s32 Input_GetControllerType(s32);
 extern void SpeedPanel_Build(void *);
 void *SpeedPanel_Create(void *arg0, void *arg1);
@@ -89,8 +83,6 @@ static s32 *t10A10[8] = { b0, lbl_1_data_109B8, lbl_1_data_109C4, lbl_1_data_109
 
 #pragma cplusplus on
 extern "C" {
-void Picture_Destroy(void *, s32);
-void Memory_Delete(void *);
 }
 
 #pragma cplusplus reset

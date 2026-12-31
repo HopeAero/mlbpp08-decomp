@@ -1,5 +1,7 @@
 /* Functions from 0x000D1544 to 0x000D967C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 typedef struct { void *a; void *b; } Unk5E30Entry;
 
@@ -44,7 +46,6 @@ static inline void D890C_Delete(D890C_Object *obj) {
     }
 }
 
-extern void *Memory_NewInHeap(u32, int);
 typedef struct D6A64_Obj { void *vtbl; int list[4]; } D6A64_Obj;
 void *FileSet_Create(D6A64_Obj *);
 extern u8 lbl_1_data_15AE4[12];
@@ -153,7 +154,6 @@ struct DayMap_Sprite {
 };
 extern "C" {
 
-extern void Memory_Delete(void*);
 }
 #pragma cplusplus reset
 
@@ -309,7 +309,6 @@ void FileList_AddLifeFiles(void *);
 #define INS(t, p) FileMap_Insert(&t, &list, (int *)(p), (int *)(p))
 void fn_1_D6F14(int* arg0, int arg1);
 void FileMap_SetPlace(s32 *arg0, s32 *arg1);
-void *Engine_GetFiles(void);
 void FileLoader_Release(void *, int);
 void fn_1_D77CC(int *arg0, void *arg1);
 void FileMap_GetFirst(int *arg0, void *arg1);
@@ -643,7 +642,6 @@ void FileMap_Insert(int *arg0, void *arg1, int *arg2, int *arg3) {
 }
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(u32, int);
 void FileMap_Find(s32 *, void *, void *);
 void fn_1_D77CC(int *, void *);
 s32 *FileMap_CopyPlace(s32 *, s32 *);

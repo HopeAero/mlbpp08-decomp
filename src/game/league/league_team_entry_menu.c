@@ -1,5 +1,10 @@
 /* Functions from 0x003AE400 to 0x003B31E8 of ovl_main. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 typedef struct S3AEEF4 {
@@ -15,8 +20,6 @@ typedef struct S3AEAE4 {
 #pragma cplusplus on
 extern "C" s32 LeagueTeam_GetChampionPicture(void *);
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern u8 gLeagueBackdrops[];
 extern s32 LeagueTeam_GetBackdropStadium(void *);
 extern void *lbl_1_data_12CC80[];
@@ -43,7 +46,6 @@ typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 
 extern void *Picture_AddEmpty(void);
-extern void Picture_Load(void *, s32, s32);
 int League_GetKind(void);
 extern void *memset(void *, int, u32);
 u8 *League_GetState(void *);
@@ -69,10 +71,7 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void Memory_Delete(void *);
 void Rotation_GetCount(void);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 typedef struct Unk3AF35C {
     u16 unk0;
@@ -94,8 +93,6 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
 void *Roster_GetSlot(void *, s32);
 s32 Roster_CountPlayers(void);
-
-void *Memory_New(u32);
 
 #pragma dont_inline on
 
@@ -388,12 +385,6 @@ extern "C" u8 Roster_GetSlotLevel(void *);
 
 #pragma use_lmw_stmw on
 
-#pragma cplusplus on
-
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
-
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
@@ -548,8 +539,6 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma cplusplus on
 extern "C" {
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 }
 
 #pragma cplusplus reset
@@ -662,11 +651,6 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
-#pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -1383,9 +1367,6 @@ extern u8 *Arrange_GetTeam(u32 arg0);
 typedef struct { s32 a, b, c, d; } V3B0594 __attribute__((aligned(16)));
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

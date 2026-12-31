@@ -1,5 +1,14 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void FieldScene_CreateNodes();
 #include "pair.h"
@@ -12,7 +21,6 @@ public:
 };
 #pragma cplusplus reset
 extern s32 Random_GetBelow(s32);
-extern void *SurfBuilder_Create(s32);
 extern void FieldScene_Create(void *);
 extern void RecordedCamera_Create(void *);
 extern void *lbl_1_data_13EB10[];
@@ -71,11 +79,8 @@ struct DCF0Obj {
     DCF0Obj *prev;
 };
 struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a; b = o.b; c = o.c; d = o.d; return *this; } };
-extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 extern s32 *LifeItemList_GetSlot(void *, u32);
 extern void *LifeDebutScene_Create(void *, void *);
 extern void *gLifeDebutScene[];
@@ -87,8 +92,6 @@ extern void LifeItemList_GetEnd(void *, void *);
 void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
-
-extern void Memory_Delete(void *);
 
 extern void Scene_Init(void *);
 
@@ -114,10 +117,7 @@ extern void Scene_Init(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
-
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 #pragma cplusplus reset
@@ -138,9 +138,7 @@ public:
 static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
 
 extern "C" {
-extern void Picture_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 }
 
@@ -160,10 +158,8 @@ extern "C" int Roster_RegisterPlayer(void *, void *, void *, int);
 extern "C" void Roster_PutPlayerInTeam(void *, void *, int, void *, int);
 extern "C" Vt3474C *Season_GetMode(void);
 #pragma cplusplus reset
-void Screen_AttachNode(void *, s32);
 #pragma optimization_level 3
 #pragma cplusplus on
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Math_CopyVec4_F118(void *, void *);
 
 #pragma cplusplus reset
@@ -181,8 +177,6 @@ extern "C" void Math_CopyVec4_F118(void *, void *);
 
 #pragma cplusplus on
 extern "C" {
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 }
 #pragma dont_inline on
 
@@ -194,7 +188,7 @@ void *LifeStatsTitle_New(void *arg0, int arg1) {
     if (p != 0) {
         p = LifeStatsTitle_Create(p);
     }
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     LifeStatsTitle_SetKind(p, arg1);
     Unk4C092C_vf3C(p);
     return p;
@@ -215,7 +209,6 @@ void *LifeStatsTitle_Create(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" void Picture_Destroy(void *, s32);
 extern "C" void *LifeStatsTitle_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj4D7978 *obj = *(VObj4D7978 **)((char *)arg0 + 0x2E0);
@@ -237,12 +230,6 @@ extern "C" void *LifeStatsTitle_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" int FileData_LoadPalette(...);
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" int SurfBuilder_AddFromFile(...);
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" int SurfBuilder_Build(...);
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" int Picture_LoadPalettes(...);
@@ -306,11 +293,11 @@ extern "C" void Life_BuildYearLabel(void *arg0)
             ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(*(void **)(self + 0x2E0), 0xF67, C4C2E40[(u8)k]);
         }
     }
-    Screen_AttachNode((void *)(self + 0x1E0), (s32)self);
+    Screen_AttachNode((void *)(self + 0x1E0), (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x1E0, 0);
     Picture_Load(self + 0x1E0, 0xF67, ((s32 (*)(void *, s32))SurfBuilder_Build)(*(void **)(self + 0x2E0), 1));
     V4C2E40 v1;
-    Screen_AttachNode((void *)(self + 0xE0), (s32)self);
+    Screen_AttachNode((void *)(self + 0xE0), (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0xE0, 0);
     Picture_Load(self + 0xE0, 0xF67, lbl_1_data_13E9F0[*(s32 *)(self + 0x5FC)]);
     SeasonLayout_GetPicturePosition(&v1, 0xF67, H4C2E40[0]);
@@ -321,7 +308,7 @@ extern "C" void Life_BuildYearLabel(void *arg0)
     }
     if (*(s32 *)(self + 0x5FC) == 2) {
         V4C2E40 v2;
-        Screen_AttachNode((void *)(self + 0x2F0), (s32)self);
+        Screen_AttachNode((void *)(self + 0x2F0), (void *)self);
         ((void (*)(void *, s32))Pane_SetRoot)(self + 0x2F0, 0);
         Picture_Load(self + 0x2F0, 0xF67, G4C2E40[0]);
         SeasonLayout_GetPicturePosition(&v2, 0xF67, J4C2E40[0]);
@@ -337,7 +324,7 @@ extern "C" void Life_BuildYearLabel(void *arg0)
         } else {
             where = I4C2E40[0];
         }
-        Screen_AttachNode((void *)(self + 0x2F0), (s32)self);
+        Screen_AttachNode((void *)(self + 0x2F0), (void *)self);
         ((void (*)(void *, s32))Pane_SetRoot)(self + 0x2F0, 0);
         Picture_Load(self + 0x2F0, 0xF67, D4C2E40[0]);
         SeasonLayout_GetPicturePosition(&v3, 0xF67, where);
@@ -356,7 +343,7 @@ extern "C" void Life_BuildYearLabel(void *arg0)
             V4C2E40 c;
             V4C2E40 b;
             V4C2E40 a;
-            Screen_AttachNode((void *)(self + (u8)i * 0x100 + 0x3F0), (s32)self);
+            Screen_AttachNode((void *)(self + (u8)i * 0x100 + 0x3F0), (void *)self);
             ((void (*)(void *, s32))Pane_SetRoot)(self + (u8)i * 0x100 + 0x3F0, 0);
             u32 digit = (u8)i == 0 ? year % 10 : year / 10;
             Picture_Load((u8 *)self + 0x3F0 + (u8)i * 0x100, 0xF67, E4C2E40[digit]);
@@ -939,13 +926,8 @@ typedef struct { f32 v; u32 b; } R4C429C;
 extern R4C429C Ballpark_GetDugoutSpot(void *, s32);
 extern void *gStadium;
 extern void *SceneMan_Create(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void Screen_AttachNodeAt(void);
 extern void fn_1_61FB30(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
@@ -1085,8 +1067,6 @@ extern void FieldScene_RunState(void);
 extern void FieldScene_CreateCamera(void);
 extern void FieldScene_CreateLights(void);
 extern void FieldScene_UpdateLeave(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_13EB10[16] = {
     0, 0, (void *)LifeDebutScene_Delete, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState,
     (void *)LifeDebutScene_Destroy, (void *)FieldScene_CreateNodes, (void *)FieldScene_CreateCamera, (void *)FieldScene_CreateLights,

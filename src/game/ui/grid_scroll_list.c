@@ -1,5 +1,7 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 static u32 s_571C28_0 = 0x40035468;
 static u32 s_571C28_1[3] = { 0x40035364, 0x400353AC, 0x400353F4 };
 static u32 s_571C28_2 = 0x400351A0;
@@ -36,7 +38,6 @@ static inline void cp573174(void *dst, void *src) {
     *(Words3_5739 *)dst = *(Words3_5739 *)src;
 }
 
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class Unk56AF50 {
 public:
@@ -56,7 +57,6 @@ class Unk571Del {
 public:
     virtual ~Unk571Del();
 };
-extern "C" void Memory_Delete(void *);
 extern s32 lbl_1_data_148930[][2]; /* [1]: title, [2]: icon, [3]...: name[2][30] */
 extern const s32 rowCounts563880[];
 #pragma cplusplus reset
@@ -953,8 +953,6 @@ extern "C" void TabbedScrollList_IsBusy(void);
 extern "C" void TabbedScrollList_SetEnabled(void);
 extern "C" void fn_1_5449E4(void);
 extern "C" void fn_1_5451E8(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_149ED0[32] = {
     0, 0, (void *)GridScrollList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)GridScrollList_Update, (void *)GridScrollList_Release,
     (void *)ScrollListBase_ClearCustomSteps, (void *)ScrollList_Relayout, (void *)ScrollListBase_InitClip,

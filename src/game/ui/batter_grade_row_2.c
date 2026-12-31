@@ -1,5 +1,8 @@
 /* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 typedef struct Vec4f {
     f32 x;
@@ -8,11 +11,8 @@ typedef struct Vec4f {
     f32 w;
 } Vec4f;
 
-void *SurfBuilder_Create(s32);
 
-extern void Memory_Delete(void *);
 extern void* lbl_1_data_16E8[];
-void* Memory_NewInHeap(s32, s32);
 void Screen_AttachNode(void *, s32);
 void* BatterGradeRow_Create(void *);
 #pragma push
@@ -80,7 +80,6 @@ static const f32 kHigh5150[2][3] = { { 248.0f, 248.0f, 0.0f }, { 160.0f, 0.0f, 0
 
 #pragma dont_inline reset
 
-extern void Picture_Create(void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on

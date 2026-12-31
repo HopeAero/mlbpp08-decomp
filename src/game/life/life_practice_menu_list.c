@@ -1,5 +1,12 @@
 /* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "pair.h"
 #pragma cplusplus on
 struct D6A40_Del {
@@ -15,7 +22,6 @@ extern s32 Pane_SetPosXY();
 s32 *DrillList_GetAt(void *, u32);
 void ComposedPictureHolder_Init(int *arg0, int arg1);
 void *DrillList_Init(void *);
-void *Memory_New(u32);
 void *LifePracticeList_Create(void *);
 extern void *lbl_1_data_133078[];
 void *DrillList_Create(void *);
@@ -23,14 +29,8 @@ void ComposedPictureHolder_InitNull(int *);
 extern void PanelHolder_Init(int *, int);
 extern void CursorFrameHolder_Init(void *, int);
 extern void Blinker_Create(void *);
-void Screen_AttachNode(void *, void *);
 s32 *DrillList_GetSlot(void *, u32);
 extern void Pane_SetRoot(void *, s32);
-extern void Picture_Load(void *, s32, s32);
-extern void SurfBuilder_Clear(void *);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 #pragma cplusplus on
 struct fn_1_405DF8_cls {
     virtual void vf08();
@@ -59,11 +59,8 @@ struct fn_1_4072EC_cls {
 void ListCursor_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void Pane_Destroy(void *, s32);
-void Picture_Destroy(void *, s32);
 void Blinker_Destroy(void *, s32);
 void CursorFrameHolder_Destroy(void *, s32);
-int Memory_Delete(void *);
-void Picture_Create(void *);
 void *Pane_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void *ListCursor_Create(void *);
@@ -89,12 +86,8 @@ extern "C" void ScrollBar_SetPosition(void *, s32, s32);
 extern "C" int ListCursor_GetIndex(void *);
 extern "C" void *ListCursor_MoveUp(void *);
 extern "C" void *ListCursor_MoveDown(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 }
 
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
 extern "C" f32 Pane_GetY(void *);
 struct ScrollPos4027A0 { f32 v[4]; } __attribute__((aligned(16)));
 struct EmptyPos4027A0 { f32 v[4]; EmptyPos4027A0() {} } __attribute__((aligned(16)));
@@ -128,7 +121,6 @@ public:
 extern "C" {
     V4031EC_134 *Screen_CreatePanel(void *, s32);
     void Pane_SetRoot(void *, s32);
-    void Picture_Load(void *, s32, s32);
     V4031EC_840 *CursorFrame_New(void *, s32);
 }
 
@@ -136,8 +128,6 @@ extern "C" {
 
 extern void *ListCursor_MoveUp(void *);
 extern void *ListCursor_MoveDown(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma opt_common_subs off
 
@@ -159,7 +149,6 @@ extern void Pane_SetY(void *, f32);
 
 #pragma cplusplus on
 
-extern "C" void *SurfBuilder_Create(s32);
 
 extern "C" s32 ListCursor_GetVisibleRow(void *);
 
@@ -199,7 +188,6 @@ void *ComposedPictureHolder_Destroy(void *arg0, int arg1);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" s32 FileData_LoadPalette(s32, s32);
 #pragma use_lmw_stmw on
 
@@ -376,7 +364,6 @@ void ScrollBar_SetPos(void *, f32, f32);
 void CursorFrameHolder_Set(void *, void *);
 void CursorFrame_SetSize(void *, f32, f32);
 u8 *LifeSeason_GetTeamState(void);
-void SurfBuilder_AddFromFileAt(void *, s32, s32, s32, s32);
 void Blinker_Add(void *, void *, s32, s32);
 void Blinker_SetFade(void *, s32);
 void *ComposedPictureHolder_Destroy(void *, int);
@@ -391,8 +378,6 @@ void ComposedPictureHolder_Set(void *, void *);
 void *Life_GetPracticeRecord(s32);
 void CursorFrameHolder_Access(void *);
 void Blinker_Update(s32);
-s16 *Layout_GetPlace(s32, s32);
-s16 *Layout_GetArea(s32, s32);
 }
 #pragma dont_inline on
 /* builds the list */
@@ -548,9 +533,6 @@ int LifePracticeList_IsTeamTheme(void *arg0, s32 arg1, s32 arg2) {
 #pragma inline_depth(8)
 struct Rect4068 { s32 left, top, right, bottom; };
 struct Groups4068 { s32 of[36]; };
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s32, s32);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void Picture_FindPartRect(Rect4068 *, s32, s32, s32);
 extern "C" void Picture_SetPalettes(void *, void *);
 /* the colour group of each ability */
@@ -636,8 +618,6 @@ void LifePracticeList_PlaceCursor(char *arg0) {
 void *ListCursor_MoveUp(void *);
 int ListCursor_DidMove(void *);
 int ListCursor_DidWrap(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void LifePracticeList_StartScroll(char *arg0);
 /* Goes to the drill above. */
 void LifePracticeList_MoveUp(u8 *arg0) {
@@ -862,9 +842,6 @@ s32 *DrillList_GetAt(void *arg0, u32 arg1) {
 #pragma cplusplus on
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_TryCast(void);
 extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);

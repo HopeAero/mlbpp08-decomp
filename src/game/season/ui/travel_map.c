@@ -1,5 +1,11 @@
 /* Functions from 0x000D1544 to 0x000D967C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef struct {
@@ -21,12 +27,7 @@ static inline void D890C_Delete(D890C_Object *obj) {
     }
 }
 
-extern void *Memory_NewInHeap(u32, int);
 extern void fn_800224E4(void *, s32);
-extern void UpdateTask_OnMessage(void *, void *);
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
-extern void Task_Kill(void *);
 extern s32 MainSavePort_New(void *, s32);
 extern void PitchChart_Detach(void *);
 extern void *lbl_1_data_14B80[];
@@ -211,7 +212,6 @@ typedef struct {
     void *cursorFrame;
 } D3B24_State;
 extern void *TexQuad_New(void *, void *, void *, s32, D3B24_Color *, D3B24_Color *, D3B24_Color *, D3B24_Color *);
-extern void Screen_AttachNode(void *, void *);
 extern void Camera_SetLookAt(void *, f32 *, f32 *, f32 *);
 extern void *FileData_LoadTexture(s32, u32);
 extern void *FileData_LoadPalette(s32, u32);
@@ -244,8 +244,6 @@ extern void Surf_SetQuadUv(void *, s32, s16, s16, s16, s16);
 extern void Surf_SetQuadRect(void *, s32, s16, s16, s16, s16);
 extern void Surf_SetQuadCount(void *, s32);
 extern void *fn_1_B9BC8(void *);
-extern void Picture_SetData(void *, void *);
-extern void Picture_SetLinearFilter(void *, s32);
 extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern void ScrollBar_SetPos(void *, f32, f32);
 extern void *CursorFrame_New(void *, s32);
@@ -335,13 +333,11 @@ extern f32 Random_GetFloatRange(f32, f32);
 void Screen_SetQuadDepthScale(void *, f32);
 f32 Quad_GetX(void *);
 f32 Screen_GetQuadHeight(void *);
-extern void *UpdateTask_Create(void *);
 extern void *lbl_1_data_14B3C[];
 extern void Scene_Init(void *);
 extern void Camera_Create(void *);
 extern void Node3D_Init(void *);
 extern void ListCursor_Create(void *);
-extern void Picture_Create(void *);
 f32 TravelMap_GetPlaceX(void *, s32);
 f32 TravelMap_GetPlaceY(void *, s32);
 extern void ListCursor_SetIndex(void *, s32);
@@ -350,13 +346,10 @@ extern s32 ListCursor_GetLastVisibleRow(void *);
 extern void ScrollBar_SetPosition(void *, s32, s32);
 f32 Math_Sqrt(f32);
 
-extern void Picture_Destroy(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
 extern void Node3D_Destroy(void *, s32);
 extern void Camera_Destroy(void *, s32);
 extern void Scene_Destroy(void *, s32);
-extern void UpdateTask_Destroy(void*, int);
-extern void Memory_Delete(void*);
 void TravelMap_GoToPlace(DayMap *, s32, s32);
 void TravelMap_UpdateName(void *, void *, s32);
 void TravelMap_SetCamera(void *, f32, f32);
@@ -364,7 +357,6 @@ extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsDeletePressed(s32);
 extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void ListCursor_MoveUp(void *);
 extern void ListCursor_MoveDown(void *);
 extern s32 ListCursor_GetIndex(void *);
@@ -1732,7 +1724,6 @@ static inline int Busy5BC0(V5BC0 *p) {
     int busy = 0; if ((*(X38D5BC0 **)((u8 *)p + 0x38))->x38 != 4 || lbl_1_bss_7328[0] != 0) busy = 1; return busy;
 }
 extern "C" void UpdateTask_End_4B1C(void);
-extern "C" void UpdateTask_TryCast(void);
 extern u8 lbl_1_rodata_C6F0[];
 extern u8 lbl_1_rodata_C760[];
 extern u8 lbl_1_rodata_C7C8[];

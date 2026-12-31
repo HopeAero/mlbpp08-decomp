@@ -1,5 +1,14 @@
 /* Functions from 0x001A679C to 0x001AC444 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 class Item1AC33C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
@@ -17,7 +26,6 @@ extern u32 Match_GetAwayTeam(void);
 extern void LineupMenu_BuildParts(void *);
 extern void ResultScreen_BuildTeamCell(void *);
 extern u8 gPitchBreakSteps[];
-extern void Node_SetAlpha(void *, f32);
 extern u32 gPitchMarkBlinkCount;
 extern s32 gPitchMarkDirections[];
 extern f32 lbl_1_rodata_141FC;
@@ -101,14 +109,11 @@ struct ObjVtD0 {
 
 extern void Layout_LoadPoint(void *, s32, void *);
 extern void Math_ClearVec4(void *);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_Load(void *, s32, s32);
 extern s32 PitchResult_GetTypePicture(s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *lbl_1_data_40050[];
 extern void *lbl_1_data_400C8[];
 extern const float lbl_1_rodata_141F8;
-extern void Screen_AttachNode(void *, void *);
 extern void *PitchTypeRow_New(void *);
 extern void *PitchTypeTable_Create(void *);
 extern void PitchTypeTable_Build(void *);
@@ -127,17 +132,12 @@ extern void PitchPlotResult_HideMarks(void *);
 
 extern void __destroy_arr(void *, void *, int, int);
 extern void PitchResult_Destroy(void *, int);
-extern void Picture_Destroy(void *, int);
-extern void Memory_Delete(void *);
 void PitchResult_Update(void *);
 extern void PitchResult_Create(void *);
 extern void *lbl_1_data_40108[];
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Scene_GetManager(void);
 extern s32 Scene_GetPrevious(void);
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
-extern void *Picture_Create(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -152,11 +152,6 @@ struct Vec1A6BBC { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" void PitchResult_BuildParts(void *);
 extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void Screen_AddPicture(void *, s32, s32, s32);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
@@ -218,8 +213,6 @@ void *PitchMark_New(void *arg0, s32 arg1, s32 arg2) {
 }
 
 extern s32 gPitchMarkPictures[][6];
-extern void Picture_Load(void *, s32, s32);
-extern void Screen_AttachNode(void *, void *);
 extern void PitchTypeRow_Build(void *);
 extern void *PitchTypeRow_Create(void *);
 void PitchMark_TickBlink(void) {
@@ -253,7 +246,6 @@ void PitchMark_SetDirection(void *arg0, s32 arg1) {
 }
 #pragma dont_inline reset
 
-extern void Node_SetAlpha(void *, f32);
 extern void PitchMark_LoadPicture(void *);
 extern void PitchMark_SetDirection(void *, s32);
 extern void *lbl_1_data_4008C[];
@@ -764,8 +756,6 @@ void PitchPlotResult_UpdateReplay(void *arg0) {
     extern s32 Input_IsCancelPressed(s32);
     extern s32 Input_IsPreviousTabPressed(s32);
     extern s32 Input_IsNextTabPressed(s32);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     if (*(s32 *)((u8 *)arg0 + 0x3A14) != 0) {
         PitchPlotResult_MovePitch(arg0);
     } else if (*(u8 *)((u8 *)arg0 + 0x3A18) != 0) {
@@ -803,7 +793,6 @@ static inline void HideItems_1A94E0(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void PitchPlotResult_ShowPitchInfo(void *arg0);
-extern "C" void Sound_PlayEffect(void *, s32);
 struct V1A9218 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 struct S1A9218 {
     u8 p0[0x354C];
@@ -816,8 +805,6 @@ struct S1A9218 {
     u8 cur;
     u8 wait;
 };
-extern "C" void *Engine_GetSound(void);
-extern "C" void Node_SetAlpha(void *, f32);
 extern "C" void PitchPlotResult_MovePitch(S1A9218 *self) {
     f32 x, y;
     if (self->wait != 0) {
@@ -986,8 +973,6 @@ s32 PitchReplayPanel_GetBatterPlate(void *arg0) {
 #pragma cplusplus on
 extern "C" void PitchMark_ReturnToPlace(void *arg0);
 extern "C" void PitchPlotResult_StartPitch(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
-extern "C" void *Engine_GetSound();
-extern "C" void Sound_PlayEffect(void *arg0, s32 arg1);
 extern "C" s32 PitchPlotResult_ShowNextPitch(void *arg0) {
     Item1AC33C *item;
     s32 count;
@@ -1031,8 +1016,6 @@ extern "C" void PitchMark_ReturnToPlace(void *);
 extern "C" s32 PitchPlotResult_IsPitcherChosen(void *, u8 *);
 extern "C" s32 PitchPlotResult_IsResultChosen(void *, u8 *);
 extern "C" void PitchPlotResult_StartPitch(void *, u8 *, s32, s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" s32 PitchPlotResult_ShowPreviousPitch(void *arg0) {
     s32 i;
     s32 found;
@@ -1149,8 +1132,6 @@ struct S1A9D58 { u8 pad0[0x3240]; O1A9D58 obj[2]; u8 gfx[0x100]; void *h; };
 struct D1A9D58 { u32 v[2]; };
 extern "C" void Screen_AddHelpButtonPicture(void *, s32, s32);
 extern "C" void Screen_AddHelpLabel(void *, s32, s32, s32);
-extern "C" void Picture_Load(void *, s32, s32);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void *PitchResult_GetPartsPane(void *);
 extern "C" void PitchPlotResult_BuildTypeTable(void *);
 extern "C" void PitchPlotResult_BuildReplayPanel(void *);
@@ -1676,16 +1657,10 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_F68F0(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Picture_TryCast(void);
 extern void Picture_GetLocalRect(void);
-extern void Picture_Draw(void);
-extern void UpdateTask_TryCast(void);
 const u8 lbl_1_rodata_143A4[36] = {
     0, 0, 0, 30, 0, 27, 0, 30, 0, 64, 0, 108, 0, 36, 0, 45, 0, 109, 0, 110, 0, 33, 0, 34, 0, 110, 0, 138, 128, 0, 0,
     0, 0, 0, 0, 3

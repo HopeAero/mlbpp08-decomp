@@ -1,9 +1,13 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void *SeasonTeamCell_New(void *, s32, u8);
 extern void *LeagueTeamNamePlate_New(void *, s32, s32, s32);
 #pragma cplusplus on
@@ -43,7 +47,6 @@ extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
 
 extern void *Picture_AddEmpty(void);
-extern void Picture_Load(void *, s32, s32);
 extern u32 lbl_1_data_12B858[];
 extern void *lbl_1_data_12B9C0[];
 void *LeagueTableCell_Create(void *);
@@ -92,12 +95,10 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void Memory_Delete(void *);
 extern void fn_1_17308(void *);
 void Screen_Update(void *);
 void fn_1_CD8D4(void *);
 void Screen_SetState(void *, s32);
-void *Engine_GetSound(void);
 #pragma cplusplus on
 struct Unk38A10C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -114,7 +115,6 @@ struct Unk38A10C {
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32); virtual void *vfC4();
 };
 #pragma cplusplus reset
-void Sound_PlayEffect(void *, s32);
 
 extern __declspec(section ".data") u32 gSeasonFeats;
 
@@ -131,7 +131,6 @@ extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 extern void LeagueTeamNamePlate_SetTeam(void *, s32);
 
 extern void fn_1_CD87C(void *, int);
-void *Memory_New(u32);
 #pragma cplusplus on
 struct Mem3A308C { virtual ~Mem3A308C(); };
 struct Obj3A308C {
@@ -438,12 +437,6 @@ extern void Screen_GoToNextScene(void *);
 
 #pragma use_lmw_stmw on
 
-#pragma cplusplus on
-
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
-
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
@@ -575,8 +568,6 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma cplusplus on
 extern "C" {
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void Screen_SetState(void *, s32);
 }
 
@@ -715,13 +706,9 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void UpdateTask_TryCast(void);
 
 #pragma cplusplus reset
 

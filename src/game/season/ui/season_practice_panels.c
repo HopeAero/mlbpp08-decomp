@@ -1,5 +1,11 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
@@ -36,7 +42,6 @@ static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib)
 extern void *lbl_1_data_1611A8[];
 extern void WindowHolder_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
 extern void Window_ClearDrawLists(void);
 extern void Window_FlushBatch(void);
 #pragma cplusplus on
@@ -101,8 +106,6 @@ public:
     u8 pad0[0x38];
     int state;
 };
-extern "C" void *Memory_New(s32);
-extern "C" void Task_Start(void *, void *, s32);
 typedef void (Obj6A0A98::*Obj6A0A98Fn)();
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -116,9 +119,6 @@ typedef struct Pt6A13D8 { s32 a, b; } Pt6A13D8;
 typedef struct Rect6A13D8 { Pt6A13D8 p, q; } __attribute__((aligned(16))) Rect6A13D8;
 extern "C" void Pane_Draw(void *);
 #pragma cplusplus reset
-extern void *Memory_New(s32);
-extern void UpdateTask_Create(void *);
-extern void Task_Start(void *, void *, s32);
 #pragma cplusplus on
 class V6A6918 {
 public:
@@ -153,7 +153,6 @@ extern s32 SeasonPractice_GetKind(s32);
 extern void *Window_New(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern void Pane_SetPos(void *, void *);
-extern void Picture_Load(void *, s32, s32);
 extern s32 gSeasonPracticeKindPictures[12];
 
 #pragma cplusplus on
@@ -209,13 +208,11 @@ extern void *PlayerTable_GetById(void *);
 
 #pragma cplusplus reset
 
-extern void UpdateTask_Destroy(void*, int);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -277,7 +274,6 @@ extern "C" void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus reset
 
-extern "C" void Screen_AttachNode(void *, void *);
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -514,7 +510,6 @@ extern s32 SeasonPractice_GetGearLevel(s32);
 extern s32 SeasonShopItem_GetBonus(void);
 extern int SeasonShopItem_IsOwned(void *);
 
-extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline on
 
@@ -523,14 +518,11 @@ extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Picture_Load(void *, s32, s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
-extern void *Memory_New(s32);
-extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline on
 
@@ -1160,8 +1152,6 @@ s32 SeasonShopItem_Buy(u8 *arg0) {
 
 extern void *Picture_AddEmpty(void);
 extern void *Picture_AddFromFile(void *, s32, s32, s32);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Node_SetAlpha(void *, f32);
 extern s32 lbl_1_data_160F58[2];
 #pragma cplusplus on
 extern "C" void *SeasonPracticeIcon_New(void *arg0) {
@@ -1252,7 +1242,6 @@ extern "C" Unk6B078C *SeasonPracticeLevelIcon_New(void *arg0) {
 }
 
 extern "C" void *Picture_AddEmpty(void);
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void SeasonPracticeLevelIcon_Build(u8 *arg0) {
     VObj08 *new_obj = (VObj08 *)Picture_AddEmpty();
     VObj08 *old = *(VObj08 **)(arg0 + 0xdc);
@@ -1326,7 +1315,6 @@ extern void ModelSet_Create(void *);
 extern void ModelSet_Destroy(void *, s32);
 extern void SeasonPracticeCamera_Destroy(void *, s32);
 extern void *SeasonPracticeModelHolder_Destroy(void *, int);
-extern void Task_Start(void *, void *, s32);
 extern void *lbl_1_data_1611E8[];
 void SeasonPracticeModelHolder_InitNull(int *arg0);
 void *SeasonPracticeScene_Destroy(void *arg0, int arg1);
@@ -1403,7 +1391,6 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) V6B15C8;
 extern void *SeasonPracticeCamera_ShowPractice(void *, void *, void *);
 extern void SeasonPracticeScene_UseCamera(void *arg0);
 extern void *Scene_GetCamera(void *, s32);
-extern int Node_Init();
 extern int SeasonPracticeMen_SetModels();
 extern int SeasonPracticeMen_New();
 extern int SeasonPracticeModelHolder_Get();
@@ -1413,7 +1400,6 @@ extern int ModelSet_Init();
 extern int SeasonPracticeCamera_SetCamera();
 extern void SeasonPracticeNodeHolder_Set(struct VObjDel44E4D4 **, struct VObjDel44E4D4 *);
 extern void SeasonPracticeModelHolder_Set(struct VObjDel44E4D4 **, struct VObjDel44E4D4 *);
-extern void Screen_AttachNode(void *, void *);
 #pragma use_lmw_stmw on
 void SeasonPracticeScene_Init(u8 *self) {
     V6B15C8 a;
@@ -1608,13 +1594,8 @@ int fn_1_6B1C4C(int arg0, int arg1) {
 
 extern void Screen_AttachNodeAt(void);
 extern void SeasonPracticingPanel_Destroy(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_160BF0[16] = {
     0, 0, (void *)SeasonPracticingPanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

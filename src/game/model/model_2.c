@@ -1,5 +1,7 @@
 /* Functions from 0x00166D88 to 0x0016FAE0 of ovl_main. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 s32 lbl_1_data_25FC8[] = {
     0x4002C720, 0x4002C760, 0x4002C7A0, 0x4002C7E0, 0x4002C820, 0x4002C860, 0x4002C8A0
 };
@@ -87,13 +89,10 @@ extern void *lbl_1_data_267A0[];
 extern void *BatModel_Create(void*);
 extern void *lbl_1_data_266E8[24];
 extern void *lbl_1_data_26830[];
-extern void Node_Init(void*);
 extern void TextureSwap_Create(void*);
 extern void BatModel_Init(u8 *, s32, s32);
 
 extern void *DressedModel_Destroy(void*, int);
-extern void Memory_Delete(void*);
-extern void Node_Destroy(void *, int);
 extern u8 lbl_1_data_26178[];
 int Model_AreFacesOn(void);
 extern void Shadow_SetGroundHeight(void *, f32);
@@ -175,7 +174,6 @@ struct Obj16D83C {
     u8 unk1C;
 };
 extern "C" void Node3D_SetChanged(void *, int);
-extern "C" void Memory_Delete(void *);
 extern "C" void ModelNode_SetModel(void *, s32);
 extern "C" VObj16683C *TextureSet_Create(void);
 extern "C" void ModelNode_SetTextureSet(void *, void *);
@@ -392,11 +390,7 @@ extern void fn_1_DD6A4(void);
 extern void SkinModel_QueryType(void);
 extern void SkinModel_FillDefaults(void);
 extern void SkinModel_LoadMatrix(void);
-extern void Node_QueryType(void);
-extern void Node_SetVisible(void);
 extern void Node_Update(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Node3D_QueryType(void);
 extern void Node3D_Update(void);
 extern void Node3D_Draw(void);
@@ -3957,7 +3951,6 @@ void *Look_Create(void *arg0) {
 void *Look_Destroy(void *arg0, s32 arg1) {
     void PaletteSlot_Destroy(void *, s32);
     void PictureSlot_Destroy(void *, s32);
-    void Memory_Delete(void *);
     if (arg0 != 0) {
         PaletteSlot_Destroy((u8 *)arg0 + 0x1EC, -1);
         PaletteSlot_Destroy((u8 *)arg0 + 0x1DC, -1);
@@ -5192,7 +5185,6 @@ extern "C" void BatModel_Init(u8 *self, s32 light, s32 shines);
 extern void Model_SetMittShape(void *, int);
 
 extern void Model_SetSide();
-extern void Memory_Delete(void *);
 extern void __destroy_arr(void *, void *, int, int);
 
 #pragma dont_inline reset

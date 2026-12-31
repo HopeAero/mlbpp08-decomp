@@ -1,5 +1,8 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
@@ -41,8 +44,6 @@ extern s32 Input_IsDataPressed(s32);
 extern s32 PlayerCard_ShowById(void *, u16);
 extern s32 TeamPlayerScrollList_GetSelectedPlayer(u8 *);
 extern void SeasonScreen_Create(void *);
-extern void *Task_Start(void *, void *, int);
-extern void *Memory_New(u32);
 #pragma cplusplus on
 /* Screen object that owns the widgets freed by DraftRosterSummaryMenu_Release. */
 class Obj657618 { public: virtual ~Obj657618(); virtual void vf08(s32); };
@@ -50,7 +51,6 @@ class Obj657618 { public: virtual ~Obj657618(); virtual void vf08(s32); };
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
-extern void Memory_Delete(void *);
 struct Rod12 { u32 a, b, c; };
 extern void SeasonScreen_Init(void *);
 void* fn_1_E4D1C();
@@ -549,7 +549,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_157CB0[64] = {
     0, 0, (void *)SeasonGrowthMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)SeasonGrowthMenu_Release, (void *)SeasonScreen_Init, (void *)SeasonScreen_AreFilesReady, (void *)SeasonGrowthMenu_RequestFiles,

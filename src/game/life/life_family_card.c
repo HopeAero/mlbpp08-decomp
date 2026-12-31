@@ -1,16 +1,16 @@
 /* Functions from 0x00477F8C to 0x0047E348 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 
-extern void Memory_Delete(void *);
 extern void *Screen_CreatePanel(void *, s32);
 extern void Pane_SetRoot(void *, s32);
 extern void Panel_SetPalette(void *, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, int);
 
 extern void *Pane_Create(void *);
 extern void Math_ClearVec4(void *);
-extern void Screen_AttachNode(void *, void *);
 extern void *LifeFamilyCard_Create(void *);
 extern void LifeFamilyCard_BuildPanel(void *, void *);
 extern void LifeFamilyCard_BuildFrame(void *);
@@ -25,8 +25,6 @@ typedef struct UnkDate_47E300 {
     u32 rest : 15;
 } UnkDate_47E300;
 extern void *lbl_1_data_13B1A8[];
-extern void Picture_Load(void *, s32, s32);
-extern void Screen_DetachNode(void *);
 extern void Pane_Destroy(void *, s32);
 
 #pragma use_lmw_stmw on
@@ -80,7 +78,6 @@ static inline u16 fn_1_479AA0_GetId(s32 obj) {
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void *SurfBuilder_Build(void *, int);
 extern "C" void SurfBuilder_AddGroup(void *, void *, int);
 extern "C" void *SurfBuilder_Create(int);
@@ -203,9 +200,6 @@ static s32 s48_47D[5] = { 0x40000AB0, 0x40000AF8, 0x40000B40, 0x40000B88, 0x4000
 extern s32 lbl_1_data_13B184[1] ;
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_TryCast(void);
 extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
@@ -247,7 +241,6 @@ extern void *SurfBuilder_Create(int);
 extern void SurfBuilder_AddGroup(void *, void *, int);
 extern void SurfBuilder_AddFromFile(void *, void *, void *);
 extern void *SurfBuilder_Build(void *, int);
-extern void Picture_SetData(void *, void *);
 
 class Unk47D820 {
 public:

@@ -1,5 +1,10 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void Player_KeepLastTitles(void *);
 extern void Player_SetTitlePlace(void *, s32, s32);
@@ -61,9 +66,6 @@ struct RetirePlayerDb { virtual void vf08(); virtual s32 Age(u16); virtual s32 v
 #pragma cplusplus reset
 extern void *memset(void *, int, unsigned long);
 extern void *TeamNews_GetTrade(s32, s32);
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
 extern u32 fn_1_107A00(s32, s32, s32);
 extern void *Season_GetChangeFlags(void);
 extern void DayEvents_AddUserFlag(u32 *, u32);
@@ -89,12 +91,10 @@ static inline void E62AF7C_init(E62AF7C *e) {
     e->d = 0;
 }
 extern s32 Season_IsPostseason(void *);
-extern void Memory_Delete(void *);
 void *BracketLines_Destroy(void *, s32);
 /* record list refreshed by RenewalPlayerList_DrawVisibleRows: ten visible rows */
 extern s32 lbl_1_data_156970[3]; /* picture for values[0] above, equal to or below values[1] */
 extern s32 lbl_1_data_15697C[1];
-extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class Obj63999C {
 public:
@@ -116,11 +116,7 @@ extern void BracketSegment_Place(void *, s32, s32);
 extern u32 lbl_1_data_156E48[2];
 extern void *lbl_1_data_155120[];
 extern int TodayParkStore_Clear(void *);
-extern void *UpdateTask_Create(void *);
-extern void UpdateTask_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern void *lbl_1_data_155190[];
-extern void Screen_AttachNode(void *, void *);
 extern s32 BracketSegment_Update(void *);
 extern void BracketSegment_StartDraw(void *, s32);
 #pragma cplusplus on
@@ -199,7 +195,6 @@ extern const s32 lbl_1_rodata_3EEF0[];
 extern const s32 lbl_1_rodata_3EF10[];
 extern s32 Season_CalcEventDate(void *, s32, s32);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
-extern void Picture_SetAutoPos(void *, s32);
 extern u32 lbl_1_data_155188[2];
 extern void *Scene_GetManager();
 extern s32 Postseason_GetSeriesTeam(void *, s32);
@@ -295,7 +290,6 @@ struct L62E_VObj {
     virtual void vf10(int);
 };
 #pragma cplusplus reset
-void Memory_Delete(void *);
 extern void *lbl_1_data_154F14[];
 extern u8 *Standings_GetLeagueRow(void *, s32);
 extern u8 *Standings_GetDivisionRow(void *, s32, s32);
@@ -328,7 +322,6 @@ public:
     virtual void *vf14(int, int);
 };
 #pragma cplusplus reset
-extern void *Memory_New(int);
 extern void *lbl_1_data_154E70[];
 extern void* InjuryRules_Create(void*);
 #include "unk8003E330.h"
@@ -343,7 +336,6 @@ Unk8003E330* SeasonInjury_Create(Unk8003E330* arg0) {
 }
 
 extern void InjuryRules_Destroy(void *, int);
-extern void Memory_Delete(void *);
 /* Puts away the part that gives injuries in Season. */
 s32 SeasonInjury_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -1067,7 +1059,6 @@ extern "C" int FreeNumberList_FreeAll(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern s32 Memory_NewInHeap(s32, s32);
 extern void *FreeNumberChunk_Create(void *);
 int FreeNumberList_AddBlock(void *arg0) {
     void *node = (void *)Memory_NewInHeap(0x7dc, 1);
@@ -2352,7 +2343,6 @@ public:
     virtual void vf0C();
 };
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 extern void *lbl_1_data_154F08[];
 extern void *gLeadersRanker[];
 extern void LeadersRanker_CreateList(void *);
@@ -3350,7 +3340,6 @@ int TodayParkList_IsEmpty(void) {
 }
 
 extern void *lbl_1_data_155148[];
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void *BracketLine_Destroy(void *arg0, int arg1) {
@@ -4131,14 +4120,9 @@ int Postseason_IsMvp(u32 arg0) {
 extern void Roster_MovePlayerLevel(void);
 extern void Screen_AttachNodeAt(void);
 extern void GameMode_GetAgeGroup(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 const f32 lbl_1_rodata_3EE10[1] = { 0.01f };
 const f32 lbl_1_rodata_3EE14[1] = { 0.0f };
 const s32 gTitleStatIds[10] = { 15, 6, 7, 11, 33, 34, 35, 40, 49, 0 };

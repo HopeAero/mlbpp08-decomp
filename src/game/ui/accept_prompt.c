@@ -1,5 +1,9 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 extern double sin(double);
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
@@ -41,9 +45,6 @@ static inline void advance115034(S115034 *p) {
 extern void Pane_SetPosXY();
 extern void AcceptPrompt_SetVisible(void *, s32);
 extern void WindowBox_SetScale(void *, f32, f32);
-extern void *Picture_Create(void *);
-extern void UpdateTask_Create(void *);
-extern void Screen_AttachNode(void *, s32);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { u8 pad0[0x30]; s32 unk30; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
@@ -169,7 +170,6 @@ static inline void S115E10_call(S115E10 *p) {
 }
 #pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 extern void *Pane_Create(void *);
 #pragma cplusplus on
 class SeqOwner { public: u8 pad0; };
@@ -206,11 +206,8 @@ struct SeqVecRef {
 #pragma cplusplus reset
 class VObj108C00 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
-extern void *Memory_NewInHeap(s32, s32);
 extern s32 Pane_SetRoot(void *);
-extern void Picture_Destroy(void*, int);
 extern void Pane_Destroy(void*, int);
-extern void Picture_Load(void*, s32, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -385,7 +382,6 @@ extern void Pane_Destroy(void *, int);
 #pragma opt_common_subs reset
 
 #pragma cplusplus on
-extern "C" void Picture_Destroy(void *, int);
 extern "C" void Pane_Destroy(void *, int);
 #pragma scheduling on
 #pragma use_lmw_stmw on
@@ -510,7 +506,6 @@ static inline u8 *Unk107CD4_Skip4(u8 *x) { return x + 4; }
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -518,7 +513,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-extern "C" void *Memory_NewInHeap(s32, s32);
 extern "C" void *Pane_Create(void *);
 
 #pragma opt_common_subs reset
@@ -557,7 +551,6 @@ extern "C" void Pane_AddPosXY(void *, f32, f32);
 
 #pragma scheduling reset
 
-extern void Picture_Destroy(void*, int);
 extern void Pane_SetPosXY(void*);
 extern void Pane_AddPosXY(void*, f32, f32);
 extern void Pane_SetScaleX(void*, f32);
@@ -572,7 +565,6 @@ extern f64 sin(f64);
 
 extern void *lbl_1_data_1A078[];
 extern void PitchChart_AttachTo(void *, void *);
-extern void Picture_SetLinearFilter(void *, s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -590,9 +582,9 @@ extern "C" void *AcceptPrompt_New(void *arg0, void *arg1) {
     }
     if (p != 0) {
         PitchChart_AttachTo(p, arg1);
-        Screen_AttachNode(p + 0x40, (s32)arg0);
+        Screen_AttachNode(p + 0x40, (void *)arg0);
         ((s32 (*)(void *, int))Pane_SetRoot)(p + 0x40, 0);
-        Screen_AttachNode(p + 0x120, (s32)(p + 0x40));
+        Screen_AttachNode(p + 0x120, (void *)(p + 0x40));
         ((s32 (*)(void *, int))Pane_SetRoot)(p + 0x120, 0);
         Picture_SetLinearFilter(p + 0x120, 1);
         Picture_Load(p + 0x120, 0x647, 0x40076D44);
@@ -601,7 +593,6 @@ extern "C" void *AcceptPrompt_New(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 #pragma cplusplus reset
-extern void UpdateTask_Destroy(void *, int);
 void *AcceptPrompt_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Picture_Destroy((u8 *)arg0 + 0x120, -1);
@@ -660,8 +651,6 @@ s32 AcceptPrompt_SetDrawPass(void* arg0) {
 }
 
 extern void UpdateTask_End_4B1C(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_1A078[8] = {
     0, 0, (void *)AcceptPrompt_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)AcceptPrompt_Update, (void *)UpdateTask_End_4B1C, 0
 };

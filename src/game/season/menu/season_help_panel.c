@@ -1,8 +1,12 @@
 /* Functions from 0x00689648 to 0x006912CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "unk8003E330.h"
 #include "pair.h"
-extern void Memory_Delete(void *);
 typedef struct Tbl13BF88 { s32 unk0; s32 *unk4; s32 *unk8; s32 unkC; } Tbl13BF88;
 typedef struct S69051C { char pad[0x108]; void *u108; f32 u10C; f32 u110; } S69051C;
 void *SeasonHelpTopicList_Free(void *, int);
@@ -10,9 +14,6 @@ void *SeasonHelpTopicList_Create(void *);
 void *SeasonHelpTopicList_Destroy(void *, int);
 void *SeasonHelpRowList_Create(void *);
 void *SeasonHelpRowList_Destroy(void *, int);
-void *Memory_NewInHeap(s32, s32);
-void *Memory_New(s32);
-void Task_Start(void *, void *, int);
 #pragma cplusplus on
 class V68E870 {
 public:
@@ -191,7 +192,6 @@ static inline s32 *at_2_68D994(O68E870 *list, u32 idx) {
 
 #pragma cplusplus on
 extern "C" {
-void Memory_Delete(void *);
 }
 
 #pragma cplusplus reset
@@ -230,8 +230,6 @@ void *HelpText_GetTitle(s32 arg0, s32 arg1) {
     return FileData_GetAddress(0xF2D, lbl_1_data_15ED20[arg0]->unk4[arg1]);
 }
 
-extern void *UpdateTask_Create(void *);
-extern void UpdateTask_Destroy(void *, int);
 extern void *lbl_1_data_15EE18[];
 /* Gives the text of a page of the Season help. */
 void *HelpText_GetBody(s32 arg0, s32 arg1) {
@@ -753,8 +751,6 @@ extern s32 gSeasonHelpLastRow;
 void SeasonHelpPanel_ShowTab(void *, s32);
 void ScrollList_SetIndex(void *, int, int, int);
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void SeasonHelpPanel_RefreshTab(void *arg0) {
     Sound_PlayEffect(Engine_GetSound(), 0x1004);
     SeasonHelpPanel_ShowTab(arg0, PageArrows_GetIndex(M2C_FIELD(arg0, void **, 0x50)));
@@ -963,8 +959,6 @@ void *SeasonHelpTopicList_FindEntry(void *arg0, u32 arg1) {
 
 #pragma cplusplus on
 
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 extern u8 lbl_1_rodata_41598[];
 extern u8 lbl_1_rodata_415A8[];
 extern u8 lbl_1_rodata_415B8[];

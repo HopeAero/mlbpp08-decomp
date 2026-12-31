@@ -1,5 +1,7 @@
 /* Functions from 0x005B8698 to 0x005B9710 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef struct { s32 a, b, c; } Words3;
@@ -30,12 +32,9 @@ extern void *lbl_1_data_14F618[];
 extern u8 lbl_1_data_14F658[];
 extern Words3 lbl_1_data_14F628;
 void *DriftingTeamMark_Create(void *);
-void *Memory_New(u32);
-void Screen_AttachNode(void *, void *);
 void *ConditionPool_CreateBase(void *);
 void ConditionPool_InitBlock(void *);
 void *ConditionPool_DestroyBase(void *, int);
-int Memory_Delete(void *);
 extern void *lbl_1_data_14F60C[];
 void *ConditionPool_Create(void *arg0) {
     *(u32 *)((u8 *)arg0 + 0x161C) = (u32)((u8 *)lbl_1_data_14F60C);

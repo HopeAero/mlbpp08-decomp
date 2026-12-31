@@ -1,5 +1,7 @@
 /* Functions from 0x005A6190 to 0x005A8B7C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 extern __declspec(section ".data") u32 gTeamNews;
@@ -26,14 +28,10 @@ struct Obj5A7008 {
 typedef void (Obj5A7008::*Obj5A7008Fn)();
 extern Obj5A7008Fn lbl_1_data_14DEC8[];
 #pragma cplusplus reset
-extern int Memory_Delete(void *);
 void CleanupList_ClearLinks(void *);
 extern void *CleanupList_GetEntry(void *);
 extern void *CleanupList_MoveNext(void *);
 extern void *CleanupList_DestroyLink(void *, int);
-extern void *Memory_NewInHeap(s32, s32);
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, void *);
 extern unsigned char lbl_1_data_14DEE0[72];
 extern f32 lbl_1_data_14DEB8[4];
 void *SpeechBalloon_Create(void *);

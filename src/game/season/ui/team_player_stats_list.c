@@ -1,12 +1,14 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
 #pragma cplusplus reset
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
-extern void Picture_Load(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 typedef struct { s32 a, b, c; } Words3_5739;
 static inline void cp573174(void *dst, void *src) {
@@ -20,7 +22,6 @@ void ColumnWidthList_Create(void *);
 void ColumnWidthList_Destroy(void *, int);
 void *StatsListAttachment_Create(void *);
 void *StatsListDisplay_Create(void *);
-extern void Memory_Delete(void *);
 extern void Math_ClearVec4(void *);
 #pragma cplusplus on
 class Unk4071D8 {
@@ -39,7 +40,6 @@ class Unk571Del {
 public:
     virtual ~Unk571Del();
 };
-extern "C" void Memory_Delete(void *);
 extern s32 lbl_1_data_148930[][2]; /* [1]: title, [2]: icon, [3]...: name[2][30] */
 extern const s32 rowCounts563880[];
 #pragma cplusplus reset
@@ -67,7 +67,6 @@ extern struct Data148238 { s32 pad[4]; s32 a[12]; s32 b[0x28]; s32 c[8]; s32 d[8
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void Picture_Load(void *, s32, s32);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -874,8 +873,6 @@ extern void GridScrollList_SetVisible(void);
 extern void TeamPlayerStatsList_Destroy(void);
 extern void StatsRowList_Release(void);
 extern void StatsRowList_Update(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 const u8 lbl_1_rodata_3A4B8[16] = { 0, 0, 0, 0, 63, 128, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0 };
 void *lbl_1_data_14A6A0[32] = {
     0, 0, (void *)TeamPlayerStatsList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)StatsRowList_Update, (void *)StatsRowList_Release,

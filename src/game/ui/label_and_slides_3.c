@@ -1,8 +1,11 @@
 /* Functions from 0x001B6D20 to 0x001B952C of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
-extern void Memory_Delete(void *);
-extern void UpdateTask_Destroy(void *, int);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -19,8 +22,6 @@ extern void Math_ClearVec4(void *);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
-extern void Picture_SetLinearFilter(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern s32 Layout_CopyPoint(f32 *, s16 *);
 extern void Pane_SetPos(void *, f32 *);
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -31,8 +32,6 @@ extern void TextWindow_WritePlayerName(void *, void *, int);
 extern u16 Life_GetPlayerId(void);
 extern void *Season_GetUserTeam(void);
 
-extern void Memory_Delete(void *);
-extern void *Memory_NewInHeap(s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void TextWindow_TypeLetters();
 extern void* SeasonMessage_GetQueue(void);
@@ -41,13 +40,6 @@ extern void* Text_GetEnglishWord(s32, s32);
 extern s32 TextWindow_WriteText(void*, void*, void*);
 extern void** IconHolder_Access(void*);
 extern void TextWindow_StartPage(void*);
-
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
-
-void Screen_AttachNode(void *, s32);
-
-extern void Picture_Create(void *);
 
 #pragma dont_inline on
 
@@ -61,8 +53,6 @@ extern void Picture_Create(void *);
 
 #pragma cplusplus reset
 
-extern "C" void *Memory_NewInHeap(s32, s32);
-
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -74,14 +64,6 @@ extern "C" void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
-extern void UpdateTask_Destroy(void*, int);
-extern void Memory_Delete(void*);
-
-#pragma cplusplus on
-extern "C" void UpdateTask_OnMessage(void *, void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -139,7 +121,6 @@ extern void fn_1_1B9128(void* arg0, void* arg1);
 extern void fn_1_1B9174(void* arg0, void* arg1);
 extern void fn_1_1B920C(void *arg0, int arg1);
 extern void fn_1_1B9268(void *arg0, void *arg1);
-extern void UpdateTask_TryCast(void);
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -216,7 +197,7 @@ static inline void *createTextInline(void *arg0, void *arg1, s16 *color) {
     if (p != 0) {
         p = ((void *(*)(void *))Picture_Create)(p);
     }
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     Pane_SetRoot(p, 0);
     Picture_SetData(p, arg1);
     if (color != 0) {
@@ -249,7 +230,7 @@ void *Picture_AddFromFileAt(void *arg0, void *arg1, void *arg2, f32 arg3, f32 ar
     if (p != 0) {
         p = ((void *(*)(void *))Picture_Create)(p);
     }
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     Pane_SetRoot(p, 0);
     Picture_SetData(p, q);
     Pane_SetPosXY(p, arg3, arg4);
@@ -263,7 +244,7 @@ void *Picture_AddFromImage(void *arg0, void *arg1, s16 *arg2) {
     if (p != 0) {
         p = ((void *(*)(void *))Picture_Create)(p);
     }
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     Pane_SetRoot(p, 0);
     Picture_SetData(p, arg1);
     if (arg2 != 0) {
@@ -281,7 +262,7 @@ void *Picture_AddFromImageAt(void *arg0, void *arg1, f32 arg2, f32 arg3) {
     if (p != 0) {
         p = ((void *(*)(void *))Picture_Create)(p);
     }
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     Pane_SetRoot(p, 0);
     Picture_SetData(p, arg1);
     Pane_SetPosXY(p, arg2, arg3);
@@ -295,7 +276,7 @@ void *Picture_AddEmpty(void *arg0) {
     if (p != 0) {
         p = ((void *(*)(void *))Picture_Create)(p);
     }
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     Pane_SetRoot(p, 0);
     return p;
 }
@@ -595,7 +576,7 @@ static inline fn_1_1B8454_font *fn_1_1B8454_attach(fn_1_1B8454_self *self, void 
     }
     Pane_SetScaleXY(icon, layout->scale, layout->scale);
     fn_1_1B8454_font *font = self->lines[line]->font;
-    Screen_AttachNode(icon, (s32)font);
+    Screen_AttachNode(icon, (void *)font);
     return font;
 }
 static inline void fn_1_1B8454_place(fn_1_1B8454_self *self, fn_1_1B8454_layout *layout, void *icon, s32 pos, s32 row) {
@@ -930,7 +911,6 @@ void **SlideList_CreateNodeBase(void **arg0);
 void *SlideList_InitEntry(u8 *arg0);
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 #pragma dont_inline on
 /* Destroys one entry of the list. */
 void* SlideList_DestroyNode(void* arg0, int arg1);
@@ -949,7 +929,6 @@ void *SlideList_Destroy(void *arg0, int arg1);
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" void *SlideList_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
@@ -984,7 +963,6 @@ s32 SlideList_GetNextNode(void *arg0);
 /* Gives what an entry of the list keeps. */
 s32 SlideList_GetNodeEntry(s32 arg0);
 
-extern void *Memory_NewInHeap(s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw off

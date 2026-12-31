@@ -1,5 +1,7 @@
 /* Functions from 0x001C1630 to 0x001C33B8 of ovl_main. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 void *SuccessTalk_Get(void);
 extern void SuccessMain_PickOutings(void *);
 extern s16 lbl_1_bss_93EE;
@@ -15,7 +17,6 @@ extern void SuccessEvent_MarkPlaces(void);
 extern void SuccessMain_RefreshCommandGauge(void *, s32);
 void *SuccessStage_Get(void);
 extern void SuccessWindow_Create(void *, void *);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 struct V1D3C0C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(int); };
 #pragma cplusplus reset
@@ -30,7 +31,6 @@ struct V1C2EBC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); 
 #pragma cplusplus reset
 
 extern u8 *gMatch;
-extern void Memory_Delete(void *);
 
 extern s32 SuccessMain_GetMarkedCommand(u8 *);
 
@@ -60,13 +60,6 @@ extern s32 Input_IsLeftPressed(s32);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
-extern void Memory_Delete(void*);
-
-#pragma cplusplus on
-extern "C" void UpdateTask_OnMessage(void *, void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -212,7 +205,6 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -254,10 +246,6 @@ extern "C" void Memory_Delete(void *);
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
-
-void Memory_Delete(void *);
-
-extern void Memory_Delete(void *);
 
 extern void Sound_Post(s32);
 
@@ -308,7 +296,6 @@ extern void SuccessWindow_DestroyCursor(void);
 extern void SuccessWindow_SetState(void);
 extern void SuccessWindow_StartSlide(void);
 extern void SuccessWindow_UpdateSlides(void);
-extern void UpdateTask_TryCast(void);
 
 #pragma dont_inline on
 
@@ -429,7 +416,6 @@ void* SuccessMain_Destroy(void* arg0, int arg1) {
 void SuccessMain_ForgetChild(void *arg0, void *arg1) {
     extern s32 fn_1_B84E0(void *);
     extern void *Task_GetCaller(void);
-    extern void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         if (Task_GetCaller() == M2C_FIELD(arg0, void **, 0x60)) {
             M2C_FIELD(arg0, void **, 0x60) = 0;

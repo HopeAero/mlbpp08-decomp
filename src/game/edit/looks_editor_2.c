@@ -1,11 +1,13 @@
 /* Functions from 0x0000F7B8 to 0x000159D0 of ovl_main. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
 struct V143C8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); };
 #pragma cplusplus reset
-extern f32 Node_GetAlpha(void *);
 typedef struct { s32 a; f32 b; } Pair14E3C;
 #pragma cplusplus on
 class D7A2CObj {
@@ -33,8 +35,6 @@ public:
 #pragma cplusplus reset
 
 extern s32 lbl_1_data_2020[];
-void *Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 void Screen_AttachNode(void *, s32);
 
 extern void *lbl_1_data_1FC8[];
@@ -57,7 +57,6 @@ void FaderNotes_InitLink();
 void FaderNotes_ClearEntry(void *);
 
 #pragma cplusplus on
-extern "C" int Memory_Delete(void *ptr);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -102,7 +101,6 @@ extern "C" int Memory_Delete(void *ptr);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" int Memory_Delete(void *);
 /* Prepares what makes a group of pieces of the screen appear or fade away little by little. */
 extern "C" void *Fader_Create(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_1F90);
@@ -299,7 +297,6 @@ int FaderNotes_HasMore(s32 *arg0, s32 *arg1) { return *arg0 != *arg1; }
 
 void *FaderNotes_Destroy(void *, int);
 void *FaderList_Destroy(void *, int);
-int Memory_Delete(void *);
 #pragma cplusplus on
 class Cls14978 { public: virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c(); };
 /* Puts away what makes a group of pieces appear or fade. */
@@ -442,7 +439,6 @@ void FaderNotes_CopyEntry(void *__restrict arg0, void *__restrict arg1) {
     ((Pair14E3C *)arg0)->b = ((Pair14E3C *)arg1)->b;
 }
 
-void Node_SetAlphaTree(void *, float);
 #pragma cplusplus on
 /* Gives all the pieces of the group an opacity at once. */
 extern "C" void Fader_SetOpacity(float arg0, u8 *arg1) {
@@ -669,7 +665,6 @@ extern "C" void FaderNotes_GoNext(s32 *arg0, s32 *arg1, int arg2) {
 void FaderNotes_KeepPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 
 #pragma dont_inline on
-void Node_SetAlpha(void *, f32);
 void *Node_GetChild(void *, int);
 int Node_CountChildren(void *);
 /* Gives an opacity to a piece and to all that hangs from it, in proportion to what each one had. */
@@ -780,7 +775,6 @@ void *FaderList_DestroyLink(void *arg0, int arg1) {
 }
 
 extern void *lbl_1_data_2038[];
-int Memory_NewInHeap();
 #pragma cplusplus on
 struct V15834 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -842,9 +836,6 @@ void *fn_1_159C8(void *arg0) {
     return (char *)arg0 + 0xE0;
 }
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

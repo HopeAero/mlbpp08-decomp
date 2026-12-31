@@ -1,5 +1,12 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
@@ -85,10 +92,6 @@ static inline LNode3FF2A8 *PopFront3FF2A8(u8 *list) {
     return node;
 }
 #pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(u32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-#pragma cplusplus reset
 static inline BOOL InRange1B1C(s32 v) {
     if (v >= 0x1B && v <= 0x1C) {
         return 1;
@@ -96,8 +99,6 @@ static inline BOOL InRange1B1C(s32 v) {
     return 0;
 }
 extern u8 *gField;
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
@@ -110,8 +111,6 @@ extern "C" {
  * their original file's .data, so they go first once this file is split at League_SetMatchIndex. */
 }
 #pragma cplusplus reset
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_SetData(void *, void *);
 #pragma cplusplus on
 class V38FE10 { public:
 virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
@@ -310,13 +309,10 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void *Memory_NewInHeap(s32, s32);
-extern void Memory_Delete(void *);
 extern void fn_1_17308(void *);
 void Screen_Update(void *);
 void fn_1_CD8D4(void *);
 void Screen_SetState(void *, s32);
-void *Engine_GetSound(void);
 s32 LeagueOptionsMenu_GetStep(void *);
 s32 ListCursor_MoveUp(void *);
 void *Screen_GetLayer(s32, s32);
@@ -378,8 +374,6 @@ typedef struct Unk8003E330 {
 Unk8003E330* LeaguePitcherMenu_Create(Unk8003E330*);
 
 extern void fn_1_CD87C(void *, int);
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 extern void *League_GetManagedTeam(void);
 #pragma push
 #pragma optimize_for_size on
@@ -767,9 +761,6 @@ extern "C" void fn_1_17308(void *);
 
 #pragma cplusplus on
 
-extern "C" void *SurfBuilder_Create(u32 size);
-extern "C" void *SurfBuilder_Build(void *, s32);
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -795,12 +786,6 @@ extern void Screen_GoToNextScene(void *);
 /* NONMATCHING: the two-word rodata copy differs by one addi. */
 
 #pragma use_lmw_stmw on
-
-#pragma cplusplus on
-
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
 
 #pragma use_lmw_stmw reset
 
@@ -2017,8 +2002,6 @@ extern "C" {
 extern void CursorFrame_SetKind(void *, s32);
 extern void *CursorFrame_New(void *, s32);
 extern void *Picture_AddEmpty(void);
-extern void Picture_SetAutoPos(void *, s32);
-extern void *SurfBuilder_Create(u32);
 extern void LeagueOptionsMenu_DrawTable(void *);
 extern s32 League_IsSetupScene(void);
 extern void *LeagueSetup_Get(void);
@@ -2108,11 +2091,6 @@ extern "C" void LeagueOptionsMenu_BuildParts(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
-extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-extern void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
-extern void *SurfBuilder_Build(void *, s32);
-extern void SurfBuilder_Clear(void *);
-extern void Picture_SetData(void *, void *);
 extern s32 LeagueOptionsMenu_GetSettings(void *);
 extern s32 LeagueSettings_GetRunningLevel(u8 *);
 extern s32 LeagueSettings_GetFieldingLevel(u8 *);
@@ -3669,7 +3647,6 @@ extern void fn_1_E1C94(void);
 extern void fn_1_E7F68(void);
 extern void fn_1_ED098(void);
 extern void fn_1_F68F0(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_12A480[60] = {
     0, 0, (void *)LeagueOptionsMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)LeagueOptionsMenu_Release, (void *)LeagueOptionsMenu_Init, (void *)SeasonScreen_AreFilesReady, (void *)LeagueOptionsMenu_RequestFiles,

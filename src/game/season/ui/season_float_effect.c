@@ -1,5 +1,8 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
@@ -83,8 +86,6 @@ extern void SeasonAnimatedPicture_BuildDefault(void *);
 extern void SeasonAnimatedPicture_UpdateIdle(void *);
 extern void SeasonAnimatedPicture_Update(void *);
 extern void *SeasonAnimatedPicture_GetTimer();
-extern void Memory_Delete(void *);
-void *Memory_New(u32);
 #pragma cplusplus on
 class Unk53CD88 {
 public:
@@ -98,9 +99,6 @@ typedef struct Words3_573264 { s32 a, b, c; } Words3_573264;
 extern Words3_573264 lbl_1_data_14A93C;
 #pragma cplusplus on
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void *Memory_New(u32);
-extern "C" void Memory_Delete(void *);
 extern s32 lbl_1_data_148930[][2]; /* [1]: title, [2]: icon, [3]...: name[2][30] */
 extern const s32 rowCounts563880[];
 #pragma cplusplus reset
@@ -153,7 +151,6 @@ extern struct Data148238 { s32 pad[4]; s32 a[12]; s32 b[0x28]; s32 c[8]; s32 d[8
 
 #pragma cplusplus reset
 
-void *Memory_New(u32);
 
 #pragma cplusplus on
 
@@ -417,8 +414,6 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec573404;
 
 #pragma opt_propagation reset
 
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, void *);
 
 extern void *SeasonFloatEffect_Create(void *);
 
@@ -596,9 +591,6 @@ extern void Screen_AttachNodeAt(void);
 extern void SeasonAnimatedPicture_Build(void);
 extern void SeasonAnimatedPicture_Draw(void);
 extern void SeasonAnimatedPicture_IsPlaying(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_TryCast(void);
 extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);

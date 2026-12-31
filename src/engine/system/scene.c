@@ -1,10 +1,9 @@
 /* Functions from 0x8006161C to 0x80061D8C. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 
 
-extern void Memory_Delete(void *);
-extern void Node_Init(void *);
-extern void Node_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void LightSlots_Init(void *);
@@ -788,11 +787,7 @@ extern void Node_EndDraw(void);
 extern void Node_ClearChanged(void);
 extern void Node_UpdateMatrix(void);
 extern void Node_Insert(void);
-extern void Node_QueryType(void);
-extern void Node_SetVisible(void);
 extern void Node_Update(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 void *lbl_8020FBF8[14] = {
     0, 0, (void *)Scene_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)Scene_AddToDrawList, (void *)Node_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged,

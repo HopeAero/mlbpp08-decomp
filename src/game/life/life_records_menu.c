@@ -1,9 +1,12 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-extern void *SurfBuilder_Build(void *, s32);
 extern s32 ListCursor_GetIndex(void *);
 void SeasonScreen_Create(void *);
 void ListCursor_Create(void *);
@@ -30,7 +33,6 @@ extern void ListCursor_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Math_ClearVec4(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void*);
 extern void *Screen_GetLayer(void *, s32);
 /* The two layout files of the screen at 0x438748, the files it loads, and the ids of its items in them. */
 extern u8 *gMatch;
@@ -50,8 +52,6 @@ s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -98,7 +98,6 @@ extern void ListCursor_SetIndex(void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 
@@ -158,17 +157,12 @@ extern void Screen_Update(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s16 *Layout_GetPlace(s32, s32);
-#pragma cplusplus reset
-
-#pragma cplusplus on
 #pragma fp_contract off
 
 #pragma fp_contract on
 #pragma cplusplus reset
 
 /* The screen, its width in pixels, and moving an item sideways by an amount. */
-extern void *Engine_GetGraphics(void);
 #pragma cplusplus on
 #pragma optimization_level 3
 
@@ -439,8 +433,6 @@ extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void LifeRecordsMenu_OpenChosen(void *);
 extern "C" void LifeRecordsMenu_Update(u8 *arg0) {
     Screen_Update(arg0);
@@ -704,7 +696,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_137B80[60] = {
     0, 0, (void *)LifeRecordsMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)LifeRecordsMenu_Release, (void *)SeasonScreen_Init, (void *)SeasonScreen_AreFilesReady, (void *)LifeRecordsMenu_RequestFiles,

@@ -1,5 +1,10 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "pair.h"
 int LifePortraitSteps_Destroy(int arg0, int arg1);
 typedef struct Fn4A2A60Obj {
@@ -69,7 +74,6 @@ extern void *LifePortrait_Create(void *);
 extern void LifePortraitSteps_Run(void *, void *, s32);
 extern u8 lbl_1_data_13CDA0[];
 extern void Pane_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class Obj49B1F0 {
 public:
@@ -85,10 +89,6 @@ extern s32 Pane_SetPosXY(void*);
 extern void Layout_LoadPoint(f32 *, s32, s32);
 extern void Math_ClearVec4(void *);
 extern s32 Pane_SetPos();
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern void *Picture_AddEmpty(void *);
 extern void *CharacterViews_GetView(void *, s32);
 extern void CharacterView_SetVisible(void *, u8);
@@ -133,8 +133,6 @@ void *Life_GetPlayerRecord(void);
 
 extern void *LifeProfileSheet_Create(void *);
 extern void LifeProfileSheet_Build(void *, s32);
-extern void Screen_AttachNode(void *, void *);
-extern void *Memory_New(u32);
 extern s32 lbl_1_bss_1DA38;
 extern s32 lbl_1_bss_1DA3C;
 
@@ -143,7 +141,6 @@ extern s32 lbl_1_bss_1DA3C;
 #pragma use_lmw_stmw reset
 
 extern void Pane_Create(void *);
-extern void UpdateTask_Create(void *);
 void LifePortraitSteps_Init(s32 *arg0);
 extern void *lbl_1_data_13CE50[];
 
@@ -215,7 +212,6 @@ extern "C" void *LifePortrait_Create(void *a0) {
     return arg0;
 }
 
-extern "C" void UpdateTask_Destroy(void *, s32);
 /* Deletes the portrait with the name of the player and what it holds. */
 extern "C" void *LifePortrait_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -378,8 +374,6 @@ void LifePortrait_StepCreateFace(void *arg0) {
 #pragma cplusplus on
 #pragma c99 on
 #pragma use_lmw_stmw on
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 
 #pragma explicit_zero_data on
 char lbl_1_data_13CE20[4] = "";

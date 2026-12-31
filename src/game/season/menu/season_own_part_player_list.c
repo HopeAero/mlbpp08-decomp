@@ -1,5 +1,8 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
@@ -60,7 +63,6 @@ extern void WindowHolder_Set(void *, void *);
 extern void Window_SetImmediateDraw(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void CursorFrameHolder_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void WindowHolder_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
@@ -129,8 +131,6 @@ public:
     virtual void vf40(void *);
 };
 #pragma cplusplus reset
-extern void *Memory_New(int);
-extern void *Task_Start(void *, void *, s32);
 
 extern int memset();
 
@@ -648,8 +648,6 @@ extern "C" void ScrollList_SetPageCurrent(void);
 extern "C" void ScrollList_SetPageTotal(void);
 extern "C" void fn_1_54566C(void);
 extern "C" void fn_1_546FE4(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_162CA0[62] = {
     0, 0, (void *)SeasonOwnPartPlayerList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)SeasonOwnPartPlayerList_Update, (void *)fn_1_547984,
     (void *)ScrollListBase_ClearCustomSteps, (void *)ScrollList_Relayout, (void *)ScrollListBase_InitClip,

@@ -1,5 +1,8 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #pragma dont_reuse_strings on
 void MatchState_RequestBallpark(void);
 s32 MatchState_GetPhase(void *arg0);
@@ -151,7 +154,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -186,15 +188,9 @@ static inline s32 Ovl1E8Ok(void) {
     }
     return 0;
 }
-extern void Memory_Delete(void *);
 
 void *Scene_GetManager(void);
 
-extern void Memory_Delete(void *);
-
-void *Memory_New(u32);
-void *Task_Start(void *, void *, s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -202,11 +198,6 @@ void *Task_Start(void *, void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" void Task_Kill(void *);
-
-#pragma cplusplus reset
 
 static inline s32 Digits2E15DC(s32 x) {
     return (x / 10 >= 1) + 1;
@@ -269,8 +260,6 @@ static inline s32 Digits2E15DC(s32 x) {
 #pragma opt_propagation reset
 
 void* MatchState_GetCutIns(void);
-
-void Task_Kill(void *);
 
 #pragma use_lmw_stmw on
 
@@ -361,9 +350,6 @@ inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 
 #pragma dont_inline reset
 
-void *Memory_New(u32);
-void *Task_Start(void *, void *, s32);
-
 void MatchState_Update(void *);
 
 void MatchState_Release(void *);
@@ -428,9 +414,6 @@ s32 MatchLooks_IsAllDone(void);
 
 #pragma cplusplus on
 extern "C" void *DemoMatchState_Create(s32);
-extern "C" void *Memory_New(u32);
-extern "C" void Task_Kill(void *);
-extern "C" void *Task_Start(void *, void *, s32);
 
 /* Creates the demo match and hangs it from its owner. */
 extern "C" void *DemoMatchState_Open(void *arg0, s32 arg1) {
@@ -756,8 +739,6 @@ s32 DemoMatchState_IsInnerOver(void *arg0, s32 arg1);
 void DemoMatchState_NextStep(void *arg0);
 
 extern void fn_1_2F0CA4(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 s32 lbl_1_data_121434[1] = { 0 };
 s32 lbl_1_data_121438[1] = { 0 };
 s32 lbl_1_data_12143C[1] = { 0 };

@@ -1,5 +1,10 @@
 /* Functions from 0x00408BE8 to 0x0040D870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 extern s32 Season_GetEventDate(void *, s32);
 extern void RosterWork_End(void);
 extern void Season_SetDate(void);
@@ -9,15 +14,11 @@ extern void Season_GetTeamStadium(void);
 extern void Travel_SetPlace(void);
 extern void SurfBuilder_AddFromFile(void *, void *, s32);
 extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern void UpdateTask_End_4B1C(void *);
 extern void *lbl_1_data_1333E0[];
-extern void UpdateTask_Create(void *);
 extern void *lbl_1_data_13355C[];
 void LifeStatsKind_Clear(void *arg0);
-extern void *Memory_New(u32);
 extern void *Pane_Create(void *);
-extern void *Picture_Create(void *);
 extern void Screen_AttachNode(void *, s32);
 extern void LifeCareerCard_InitValues(void *, void *);
 extern void LifeCareerCard_BuildParts(void *);
@@ -25,8 +26,6 @@ void *LifeCareerCard_Create(void *arg0);
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern void Vec_Subtract(f32 *, void *, void *);
 extern void Pane_Destroy(void *, int);
-extern void Memory_Delete(void *);
-extern void UpdateTask_Destroy(void *, int);
 #pragma cplusplus on
 class VObj409CF8 {
 public:
@@ -38,7 +37,6 @@ public:
     virtual void vf18(); virtual void vf1C(); virtual void vf20();
 };
 #pragma cplusplus reset
-extern void Picture_Destroy(void *, int);
 #include "pair.h"
 
 extern void ModeData_Create(void*);
@@ -62,7 +60,6 @@ typedef struct UnkFlags40A9 {
 
 extern void Pane_SetRoot(void *, s32);
 void *SurfBuilder_Create(s32);
-extern void Task_Start(void *, void *, s32);
 void LifeConditionGauge_Build(void *, void *);
 void *LifeConditionGauge_Create(void *arg0);
 extern void Math_ClearVec4(void *);
@@ -213,12 +210,10 @@ extern "C" void LifeConditionGauge_Update(S409E38 *self) {
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec40A054;
 extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void *SurfBuilder_Create(s32);
 extern "C" void SurfBuilder_AddGroup(void *, void *, s32);
 extern "C" void SurfBuilder_AddFromFile(void *, void *, s32);
 extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void Pane_SetClipping(void *, s32);
 extern "C" void Pane_SetRectTransformed(void *, s32);
 extern "C" void SeasonLayout_GetPictureBoundsByPair(void *, s32, void *);
@@ -232,7 +227,6 @@ extern "C" s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
 extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 extern "C" void *FormIcon_New(void *, void *);
 extern "C" void FormIcon_SetPlaying(void *, s32);
-extern "C" void Node_SetAlphaTree(void *, f32);
 #define P40A054(o) (*(void **)(self + (o)))
 #define B40A054(o) (*(u8 *)(self + (o)))
 #define F40A054(o) (*(f32 *)(self + (o)))
@@ -1161,8 +1155,6 @@ extern void DayWork_EndSpringDay(void);
 extern void ModeData_IsPlayerCopied(void);
 extern void ModeData_CopyPlayerContract(void);
 extern void fn_1_5D9854(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 s32 lbl_1_data_1333D8 = 60;
 s32 lbl_1_data_1333DC = 15;
 void *lbl_1_data_1333E0[8] = {

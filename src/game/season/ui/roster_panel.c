@@ -1,5 +1,9 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
@@ -65,7 +69,6 @@ extern void *Window_New(void *);
 extern void WindowHolder_Set(void *, void *);
 extern void Window_SetImmediateDraw(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
 extern void *PositionBadgeHolder_Destroy(void *, s32);
 extern void SeasonTeamCellHolder_Destroy(void *, s32);
 extern void NumberTextHolder_Destroy(void *, s32);
@@ -118,7 +121,6 @@ public:
 };
 extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
-extern void *Memory_New(int);
 extern s32 fn_1_107A00(s32, s32, s32);
 
 #pragma dont_inline on
@@ -127,8 +129,6 @@ extern s32 fn_1_107A00(s32, s32, s32);
 
 void NumberText_SetColor(void *, s32);
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 
@@ -789,9 +789,6 @@ void *fn_1_6CC6F0(void *arg0) {
 #pragma cplusplus on
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

@@ -1,5 +1,7 @@
 /* Functions from 0x00089F2C to 0x0008A290 of ovl_main. */
 #include "common.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -14,13 +16,9 @@
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern void *FileData_LoadTexture(s32, u32);
 extern void *FileData_LoadPalette(s32, u32);
 extern void *Surf_Create(s32, void *, s32, void *, s32);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_SetData(void *, void *);
 #pragma cplusplus on
 struct VObjB8094Cls {
     virtual void vf08();
@@ -51,10 +49,6 @@ public:
 extern void *lbl_1_data_9464[];
 extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
-void Picture_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -110,14 +104,11 @@ extern void *PitchSpeed_Destroy(void *arg0, int arg1);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Picture_SetData(void *, void *);
 
 #pragma cplusplus on
 extern "C" void *FileData_LoadTexture(s32, u32);
 extern "C" void *FileData_LoadPalette(s32, u32);
 extern "C" void *Surf_Create(s32, void *, s32, void *, s32);
-extern "C" void Picture_SetAutoPos(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 /* Creates the panel with the speed of the pitch. */
 extern "C" void *PitchSpeed_New(s32 arg0) {
     u8 *obj = (u8 *)Memory_New(0x130);

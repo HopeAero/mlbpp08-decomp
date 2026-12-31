@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
 #include "engine/2d/pane.h"
 
 typedef void (*VF214AF8)(void *, int);
@@ -49,7 +50,6 @@ extern u8 lbl_1_bss_E850[];
 extern void *FormIcon_New(void *, void *);
 extern void *PlayerPlate_New(void *, s32);
 extern s16 *Layout_GetArea(s32, u32);
-extern void Screen_DetachNode(void *);
 extern void *SuccessStage_GetScreenLayer(void *);
 extern void SuccessStatusPanel_UpdateAutoHide(void *);
 extern void SuccessStatusPanel_DrawPositions(u8 *);
@@ -111,7 +111,6 @@ static u8 s_217968_2[0x14];
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-extern void Screen_AttachNode(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -218,7 +217,7 @@ extern "C" void SuccessStatusPanel_Build(void *arg0) {
     ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(p->x6C[1]), (s32)(1));
     p->x98 = -0x80;
     Screen_DetachNode(p->x6C[2]);
-    Screen_AttachNode(p->x6C[2], (s32)p->x6C[1]);
+    Screen_AttachNode(p->x6C[2], (void *)p->x6C[1]);
     p->x78 = Picture_AddEmpty(p->x6C[1]);
     Picture_Load(p->x78, 0x109B, lbl_1_data_53AF0[21]);
     Pane_SetPosXY(p->x78, 64.0f, 357.0f);

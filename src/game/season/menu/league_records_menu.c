@@ -1,7 +1,11 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
-extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 extern "C" void Screen_Update();
 class Del55AC9C { public: virtual ~Del55AC9C(); };
@@ -24,7 +28,6 @@ typedef struct Unk435214Tbl {
 } Unk435214Tbl;
 
 extern void *lbl_1_data_147B68[];
-extern void *Memory_New(s32);
 extern void Task_Start(void *, s32, s32);
 #pragma cplusplus on
 struct VObj55AE30 {
@@ -38,7 +41,6 @@ void *SearchSession_Get(void);
 void SeasonScreen_Build(void *);
 
 extern void SeasonScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern u8 lbl_1_data_147CF0[];
 extern void PlayerSearch_ClearCriterion(void *);
 extern void SearchSession_Open(void);
@@ -69,8 +71,6 @@ s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 s32 Input_IsNextTabPressed(s32);
 s32 Input_IsPreviousTabPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma opt_optimizecontrolflow reset
 #pragma dont_inline reset
@@ -109,7 +109,6 @@ extern "C" void *Window_New(void *);
 extern "C" void *SeasonHelpArrows_New(void *);
 extern "C" void PageArrows_MoveIconsToLayout(void *, s32, s32 *);
 extern "C" void SeasonHelpArrows_SetButtonPositions(void *, s32, s32 *);
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
 #pragma cplusplus reset
@@ -177,10 +176,6 @@ extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
-#pragma cplusplus reset
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -188,8 +183,6 @@ extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
@@ -211,7 +204,6 @@ extern void fn_1_E4D1C(void *);
 
 #pragma cplusplus on
 extern "C" {
-void *Engine_GetSound(void); void Sound_PlayEffect(void *, s32);
 s32 Input_IsAcceptPressed(s32); 
 s32 Input_IsCancelPressed(s32); void SeasonScreen_FinishWithSound(void *, s32, s32);
 }
@@ -1448,7 +1440,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_147B68[90] = {
     0, 0, (void *)LeagueRecordsMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)LeagueRecordsMenu_Release, (void *)LeagueRecordsMenu_Init,

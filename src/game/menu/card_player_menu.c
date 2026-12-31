@@ -1,5 +1,13 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
@@ -36,8 +44,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
     return *(u16 *)(node + 0xC + off * 2);
 }
-void Screen_AttachNode(void *, void *);
-extern void *Memory_NewInHeap(s32, s32);
 extern void ScreenBase_UpdateDone(void *);
 extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateEnter(void *);
@@ -76,7 +82,6 @@ extern void *lbl_1_bss_13428;
 extern void *lbl_1_bss_13434;
 extern void *lbl_1_bss_1343C;
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void *Memory_New(u32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern void PictureGroup_Load(void *, s32, u32);
@@ -115,10 +120,8 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void Memory_Delete(void *);
 extern void *Screen_CreatePanel(s32, s32);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Task_Start(void *, void *, s32);
 extern void MenuScreen_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *Picture_Create(void *);
@@ -137,8 +140,6 @@ s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound();
-void Sound_PlayEffect(void *, s32);
 extern __declspec(section ".data") u32 lbl_1_bss_204F0;
 
 extern __declspec(section ".data") u32 gSeasonUserInfo;
@@ -176,7 +177,6 @@ extern void *Scene_GetManager(void);
 extern s32 Scene_GetCurrent(void *);
 extern void Scene_SaveCursor(void *, s32, s32);
 extern s32 Scene_LoadCursor(void *, s32, s32);
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -306,7 +306,6 @@ extern void *FileData_GetAddress(int, void *);
 #pragma function_align reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -908,7 +907,6 @@ extern "C" void *fn_1_E4E08(void *);
 extern "C" u8 CardCollection_GetState(s32, u32);
 extern "C" s32 CardPlayerMenu_SetPage(u8 *, u32);
 extern "C" void CardPlayerMenu_PlaceCursor(void *);
-extern "C" void Sound_PlayEffect(void *, s32);
 #define SOUND_4EC5DC(id) Sound_PlayEffect(Engine_GetSound(), id)
 /* reads the pad: choose, go back, open a player's page, or move the cursor */
 extern "C" void CardPlayerMenu_Update(RosterScreen_4EB6F4 *self) {
@@ -1080,12 +1078,6 @@ extern "C" void *Scene_GetManager(void);
 extern "C" s32 Scene_GetCurrent(void *);
 extern "C" s32 Scene_LoadCursor(void *, s32, s32);
 extern "C" s32 Scene_HasCursor(void *, s32);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Node_SetAlpha(void *, f32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void Picture_SetData(void *, s32);
 extern s32 boardPiece_4ECCC8;
@@ -1563,7 +1555,6 @@ extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_338B0[2] = { 0.0f, 1.0f };
 s32 boardPiece_4ECCC8 = 0x40000e18;
 void *lbl_1_data_141EA4[55] = {

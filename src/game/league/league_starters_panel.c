@@ -1,5 +1,11 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 extern u32 lbl_1_data_12A150[];
@@ -86,11 +92,6 @@ static inline LNode3FF2A8 *PopFront3FF2A8(u8 *list) {
     return node;
 }
 #pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(u32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-#pragma cplusplus reset
 static inline BOOL InRange1B1C(s32 v) {
     if (v >= 0x1B && v <= 0x1C) {
         return 1;
@@ -98,8 +99,6 @@ static inline BOOL InRange1B1C(s32 v) {
     return 0;
 }
 extern u8 *gField;
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 extern "C" {
 /* Message and texture ids of the two result windows (LeagueMatchCard_SetState to LeagueScheduleMatchCard_BuildParts): they start
@@ -107,7 +106,6 @@ extern "C" {
 extern u32 lbl_1_data_12A150[3];
 }
 #pragma cplusplus reset
-extern void Picture_SetData(void *, void *);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -188,10 +186,6 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void Memory_Delete(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
-
 typedef struct Unk3DD330 {
     s32 unk0;
     s32 unk4;
@@ -207,7 +201,6 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
 void *PlayerTable_GetById(s32);
 
-void *Memory_New(u32);
 #pragma push
 #pragma optimize_for_size on
 
@@ -508,9 +501,6 @@ extern "C" {
 
 extern "C" s32 Player_GetCondition(u16);
 
-extern "C" void *SurfBuilder_Create(u32 size);
-extern "C" void *SurfBuilder_Build(void *, s32);
-
 extern "C" void *Math_SetPoint(void *, f32, f32);
 
 #pragma cplusplus reset
@@ -536,12 +526,6 @@ extern "C" { }
 /* NONMATCHING: the two-word rodata copy differs by one addi. */
 
 #pragma use_lmw_stmw on
-
-#pragma cplusplus on
-
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
 
 #pragma use_lmw_stmw reset
 
@@ -728,8 +712,6 @@ static inline s32 fn_1_39E4DC_Row(s32 i, s32 base) {
 
 #pragma cplusplus on
 extern "C" {
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 }
 
 #pragma cplusplus reset
@@ -742,10 +724,7 @@ typedef struct B39FB78 { u8 s[16]; } __attribute__((aligned(16))) B39FB78;
 extern "C" {
 extern void Math_ClearVec4(void *);
 extern void Math_CopyVec4_F118(void *, void *);
-extern void *SurfBuilder_Create(u32);
 extern void *Picture_AddEmpty(void);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 }
 struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
@@ -811,7 +790,6 @@ extern void Panel_SetPalette(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *SurfBuilder_Create(u32);
 extern void *Picture_AddEmpty(void);
 
 #pragma cplusplus on
@@ -892,7 +870,6 @@ struct Screen3A62B0 {
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 
@@ -1172,11 +1149,7 @@ extern "C" void *NumberText_CreateWithStyle(void *, void *, s32);
 extern "C" void NumberText_SetValue(s32, s32, s32, s32);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Math_CopyVec4_F118(void *, void *);
-extern "C" void *SurfBuilder_Create(u32);
-extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-extern "C" void *SurfBuilder_Build(void *, s32);
 
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void Vec_Add(void *, void *, void *);
 struct V3A7994 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma dont_inline on
@@ -1247,9 +1220,6 @@ extern "C" void LeagueStartersPanel_BuildRows(void *arg) {
 #pragma cplusplus on
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

@@ -1,5 +1,8 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef void (*VF214AF8)(void *, int);
@@ -42,10 +45,8 @@ static u32 s5A484[1] = {
 static u32 s5A488[3] = {
     0x19325064, 0x19324B64, 0x19324664,
 };
-extern s16 *Layout_GetArea(s32, s32);
 extern void Pane_SetPos(void *, void *);
 extern u8 lbl_1_bss_BA58[];
-extern void *Memory_New(s32);
 
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
 extern void Pane_SetRect(void *, void *);
@@ -85,7 +86,6 @@ extern void Pane_SetRect(void *, void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-extern void Screen_AttachNode(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -101,7 +101,6 @@ extern void Screen_AttachNode(void *, s32);
 
 #pragma dont_inline on
 
-void *Memory_New(s32);
 
 #pragma dont_inline reset
 
@@ -262,7 +261,7 @@ extern "C" void SuccessLovePage_Build(void *arg0) {
         o = ((void *(*)(void *))Pane_Create)(o);
     }
     p->xF0 = (V *)o;
-    Screen_AttachNode(p->xF0, (s32)p->xEC);
+    Screen_AttachNode(p->xF0, (void *)p->xEC);
     Pane_SetRoot(p->xF0, 1);
     p->xF4 = ((void *(*)(void *, void *))Button_Create)(p, p->xF0);
     ((void (*)(void *, s32, s32))Button_SetPicture)(p->xF4, 0x104B, s5A464[0]);

@@ -1,9 +1,8 @@
 /* Functions from 0x80053CB0 to 0x80054344, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 
 extern void *PolygonList_Create(void *);
-extern void *Memory_New(u32);
-extern void *Memory_NewArray(u32);
 extern void *__construct_new_array(void *, void (*)(void *), void *(*)(void *, s32), u32, u32);
 
 static inline void fn_80053CB0_SetMtx(f32 *dst, f32 d3, f32 d2, f32 d1, f32 d0, f32 c3, f32 c2, f32 c1, f32 c0,
@@ -57,7 +56,6 @@ extern u8 gPolygonListTypeTag[8];
 extern u8 lbl_801567A8[64];
 int fn_80053ABC(int, void *, int *);
 void fn_80053B2C(void *, s32);
-void Memory_Delete(void *);
 void __destroy_new_array(s32, void *);
 void *Polygon_Destroy(void *, s32);
 extern void *lbl_801567E8[];

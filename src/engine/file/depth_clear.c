@@ -1,7 +1,8 @@
 /* Functions from 0x8000B4E0 to 0x8000BBFC. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -41,7 +42,6 @@ typedef struct Sprite_800083DC {
 #pragma cplusplus reset
 #pragma pop
 
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 class VObj8000B0FC {
@@ -55,8 +55,6 @@ public:
 #pragma cplusplus reset
 
 void *DepthClear_Init(void *arg0) {
-    void Node_Init(void *);
-    void Node_SetDrawPass(void *, s32);
     extern void *lbl_80145F28[];
     Node_Init(arg0);
     M2C_FIELD(arg0, void **, 0) = lbl_80145F28;
@@ -71,7 +69,6 @@ void *DepthClear_Init(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void *DepthClear_Destroy(void *arg0, s32 arg1) {
-    void Node_Destroy(void *, s32);
     extern void *lbl_80145F28[];
     if (arg0 != 0) {
         VObj8000B0FC *child = *(VObj8000B0FC **)((u8 *)arg0 + 0x40);
@@ -310,12 +307,8 @@ void *Node_Insert(void *arg0, void *arg1, s32 arg2) {
 }
 
 /* {key, value} lookup tables for KeyTable_Find, ended by a key of -1 */
-extern void Node_QueryType(void);
-extern void Node_SetVisible(void);
 extern void Node_Update(void);
-extern void Node_DrawEntry(void);
 extern void Node_Draw(void);
-extern void Node_DrawChildren(void);
 void *lbl_80145F28[14] = { 0, 0, (void *)DepthClear_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)Node_Draw, (void *)Node_Update, (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged, (void *)DepthClear_Draw, (void *)Node_EndDraw };
 /* fixes the file offsets and coded constants of a material block just after loading it */
 

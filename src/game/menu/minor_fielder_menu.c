@@ -1,5 +1,12 @@
 /* Functions from 0x000EF6B0 to 0x000F2FC4 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 
 #pragma cplusplus on
 struct VEFC38 {
@@ -72,7 +79,6 @@ void fn_1_10C98(void *, s32);
 void LineupMenu_SaveBackup(void *);
 void Picture_Destroy(void *, s32);
 void Pane_Destroy(void *, s32);
-void Memory_Delete(void *);
 void PlayerNumberList_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void RowNodeList_Destroy(void *, s32);
@@ -80,8 +86,6 @@ void Slide_Destroy(void *, s32);
 void ListCursor_Destroy(void *, s32);
 void CursorList_Destroy(void *, s32);
 void LineupMenu_Destroy(void *, s32);
-void *Memory_New(u32);
-void Task_Start(void *, void *, s32);
 void *MinorFielderMenu_Create(void *);
 void Pane_Create(void *);
 void Picture_Create(void *);
@@ -383,8 +387,6 @@ extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" void LineupMenu_RestoreBackup(void *);
 extern "C" void MinorFielderMenu_ClampBenchRow(void *);
 extern "C" void MinorFielderMenu_ClampMinorsRow(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 /* Handles controller input while the cursor is on the top buttons of the minor-league fielder screen. */
 extern "C" void MinorFielderMenu_UpdateTopButtons(VObj *arg0) {
     s32 done = 0;
@@ -650,16 +652,11 @@ extern "C" {
 int Math_ClearVec4(void *);
 int Pane_SetPosXY(void *, f32, f32);
 s32 Match_GetSide(s32);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
 void *Screen_GetLayer(void *, s32);
 void *fn_1_10D1C(void *);
 void *Screen_CreatePanel(void *, s32);
 void *ScrollBar_Add(void *, f32, void *, s32, s32, s32, s32, s32, s32);
 void ScrollBar_SetPos(void *, f32, f32);
-void Screen_AttachNode(void *, void *);
 void *Screen_CreateButtonIcon(void *, s32);
 void *Input_GetButtonPicture(s32, s32);
 void *CursorFrame_New(void *, s32);
@@ -1112,8 +1109,6 @@ extern "C" void MinorFielderMenu_SetPick(void *arg0, s32 arg1, s32 arg2);
 extern "C" void MinorFielderMenu_ClampStarterRow(void *arg0);
 extern "C" void MinorFielderMenu_ClampBenchRow(void *arg0);
 extern "C" void MinorFielderMenu_ClampMinorsRow(void *arg0);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 struct VObj;
 extern "C" int MinorFielderMenu_ApplyMove(VObj *);
 /* Picks up a fielder or completes a swap, call-up, or send-down with the other list. */
@@ -1199,8 +1194,6 @@ extern "C" void MinorFielderMenu_ClampStarterRow(void *arg0);
 struct VF1754 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); };
 extern "C" void MinorFielderMenu_ScrollBenchUp(ObjF25A8 *);
 extern "C" void MinorFielderMenu_ScrollMinorsUp(ObjF25A8 *);
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
 /* Moves the cursor up in the starters, bench, or minors list, scrolling when needed. */
 extern "C" void MinorFielderMenu_MoveUp(u8 *obj) {
     s32 st = *(s32 *)(obj + 0x2DCC);
@@ -1257,8 +1250,6 @@ extern "C" void MinorFielderMenu_ClampStarterRow(void *arg0);
 struct VF192C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); };
 extern "C" void MinorFielderMenu_ScrollBenchDown(ObjF25A8 *);
 extern "C" void MinorFielderMenu_ScrollMinorsDown(ObjF25A8 *);
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
 /* Moves the cursor down in the starters, bench, or minors list, scrolling when needed. */
 extern "C" void MinorFielderMenu_MoveDown(u8 *obj) {
     s32 st = *(s32 *)(obj + 0x2DCC);
@@ -1314,8 +1305,6 @@ extern "C" void MinorFielderMenu_MoveDown(u8 *obj) {
 void MinorFielderMenu_ClampMinorsRow(void *);
 void MinorFielderMenu_ClampStarterRow(void *);
 void MinorFielderMenu_ClampBenchRow(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void ListCursor_SetIndex(void *, s32);
 u8 Lineup_GetActiveCount(u8);
 #pragma dont_inline on
@@ -1544,7 +1533,6 @@ extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
 extern "C" void fn_1_F68F0(void);
-extern "C" void UpdateTask_TryCast(void);
 s32 lbl_1_data_187E0[4] = { 0x400480c4, 0x4004a7f8, 0x40047d98, 0x40047e04 };
 s32 lbl_1_data_187F0 = 0x40047e70;
 s32 lbl_1_data_187F4 = 0x40047eb8;
@@ -1592,8 +1580,6 @@ void *MinorFielderTab_Destroy(void *, s32);
 extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" void MinorFielderMenu_ClampBenchRow(void *);
 extern "C" void MinorFielderMenu_ClampMinorsRow(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 #pragma dont_inline off
@@ -1674,8 +1660,6 @@ extern "C" void MinorFielderMenu_SetPick(void *arg0, s32 arg1, s32 arg2);
 extern "C" void MinorFielderMenu_ClampStarterRow(void *arg0);
 extern "C" void MinorFielderMenu_ClampBenchRow(void *arg0);
 extern "C" void MinorFielderMenu_ClampMinorsRow(void *arg0);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 struct VObj;
 extern "C" int MinorFielderMenu_ApplyMove(VObj *);
 
@@ -1686,8 +1670,6 @@ extern "C" void MinorFielderMenu_ClampStarterRow(void *arg0);
 
 extern "C" void MinorFielderMenu_ScrollBenchUp(ObjF25A8 *);
 extern "C" void MinorFielderMenu_ScrollMinorsUp(ObjF25A8 *);
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
 
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -1695,16 +1677,12 @@ extern "C" void MinorFielderMenu_ClampStarterRow(void *arg0);
 
 extern "C" void MinorFielderMenu_ScrollBenchDown(ObjF25A8 *);
 extern "C" void MinorFielderMenu_ScrollMinorsDown(ObjF25A8 *);
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
 
 #pragma cplusplus reset
 
 void MinorFielderMenu_ClampMinorsRow(void *);
 void MinorFielderMenu_ClampStarterRow(void *);
 void MinorFielderMenu_ClampBenchRow(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void ListCursor_SetIndex(void *, s32);
 #pragma dont_inline on
 #pragma cplusplus on
@@ -1950,7 +1928,6 @@ extern "C" s32 MinorFielderMenu_GetPickedPlayer(void *p) {
 /* Gets which list the picked-up fielder belongs to. */
 int MinorFielderMenu_ReadPickColumn(int* arg0) { return *arg0; }
 
-void *Memory_NewInHeap(s32, s32);
 void *PlayerNumberList_InitBlock(void *);
 u8 Match_GetBenchCount(int);
 int PlayerNumberList_AddBlock(void *);

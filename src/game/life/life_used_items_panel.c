@@ -1,5 +1,9 @@
 /* Functions from 0x00477F8C to 0x0047E348 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 extern void *lbl_1_data_13AEF8[];
@@ -8,7 +12,6 @@ extern void __construct_array(void *, void *, void *, int, int);
 extern void PictureHolder_InitNull(void);
 extern void PictureHolder_Destroy(void);
 void *LifeUsedItemsPanel_Create(void *, int, int);
-extern void Memory_Delete(void *);
 extern void TalkPanel_Create(void*);
 extern void *Screen_CreatePanel(void *, s32);
 extern void TalkPanel_Build(void *);
@@ -20,12 +23,8 @@ extern void Panel_SetPalette(void *, s32);
 extern void *lbl_1_data_13AFB8[];
 extern void LifeDayPlanHolder_Init(void *, int);
 extern void LifeCommandBarHolder_Init(void *, int);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, int);
 extern void LifeCommandBarHolder_Destroy(void *, int);
 extern void LifeDayPlanHolder_Destroy(void *, int);
-extern void *Memory_New(int);
-extern void Task_Start(void *, void *, int);
 void *LifeTourPanel_Create(void *, int, int);
 extern void TalkPanel_Destroy(void *, int);
 extern void LifeItemList_Clear(void *);
@@ -34,7 +33,6 @@ extern void Math_GetAbsoluteFloat(f32);
 extern void InsertPanel_LoadFiles(void *, void *);
 s32 *LifeItemList_FindEntry(void *, u32);
 extern int LifeItemList_Append();
-extern void Picture_Load(void *, s32, s32);
 
 #pragma use_lmw_stmw on
 
@@ -375,8 +373,6 @@ extern void TalkPanel_TurnPage(void);
 extern void TalkPanel_HasMorePages(void);
 extern void TalkPanel_NeedsAccept(void);
 extern void TimedTalkPanel_UpdateOpen(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_13AEF8[24] = {
     0, 0, (void *)LifeUsedItemsPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update, (void *)UpdateTask_End_4B1C,
     (void *)LifeUsedItemsPanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter, (void *)TalkPanel_StartLeave,

@@ -1,5 +1,7 @@
 /* Functions from 0x8001D980 to 0x8001F670, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 
 #pragma cplusplus on
 class Unk8001CA24Ref {
@@ -148,7 +150,6 @@ extern void *lbl_80146A88[];
 extern s32 gPictureCount;
 void Pane_Create(void *);
 void Pane_Destroy(void *, int);
-void Memory_Delete(void *);
 int Pane_TryCast(int, void *, int *);
 #pragma use_lmw_stmw on
 void *Picture_ResolveData(s32 arg0, s32 arg1) {
@@ -970,9 +971,6 @@ void Picture_Draw(void *self)
 }
 
 extern void Node_Insert(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

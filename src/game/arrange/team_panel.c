@@ -1,13 +1,14 @@
 /* Functions from 0x0001F874 to 0x0002CE88 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
 #include "engine/2d/pane.h"
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Picture_Destroy(void *, int);
 extern void Memory_Delete(void *);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class VObjD0 {
 public:
@@ -28,8 +29,6 @@ public:
 };
 #pragma cplusplus reset
 extern void *lbl_1_data_2D38[];
-extern void Picture_Create(void*);
-extern void Picture_Destroy(void*, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_2CF8[];
 extern s32 Memory_New(s32);
@@ -44,7 +43,6 @@ public:
     virtual void vf18();
 };
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, u32);
 extern void Memory_Delete(void*);
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
@@ -92,7 +90,6 @@ extern void *Screen_CreatePanel(void *, s32);
 
 #pragma dont_inline reset
 
-extern void Picture_Load(void *, s32, u32);
 
 #pragma push
 #pragma cplusplus on
@@ -194,8 +191,6 @@ static inline void w2_241A4(void *o, s32 a) { ((W241A4 *)o)->m2(a); }
    keeps its constants here, though the linker merged the code. */
 extern const f32 lbl_1_rodata_6A0[2];
 
-extern void Picture_SetAutoPos(void *, s32);
-extern void Screen_AttachNode(void *, void *);
 extern void *lbl_1_data_2DB0[];
 
 extern void *lbl_1_data_2D74[];
@@ -322,8 +317,6 @@ public:
 extern "C" void Math_ClearVec4(void *);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Layout_LoadPoint(void *, s32, u32);
-extern "C" void Picture_Load(void *, s32, u32);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" s32 Memory_New(s32);
 extern u32 lbl_1_rodata_14CE8;
 extern "C" void *TeamNameText_CreateIn(void *, s32, u16);
@@ -589,15 +582,10 @@ s32 TeamPanel_GetStadiumPicture(s32 arg0) {
 extern void ColorNumberLabel_Destroy(void);
 extern void MarkNameLabel_Destroy(void);
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Picture_TryCast(void);
 extern void Picture_GetLocalRect(void);
-extern void Picture_Draw(void);
 u32 lbl_1_data_2B68[100] = {
     0x4003cfc4, 0x4003d030, 0x4003d09c, 0x4003d108, 0x4003d174, 0x4003d1e0, 0x4003d24c, 0x4003d2b8, 0x4003d324,
     0x4003d390, 0x4003d3fc, 0x4003d468, 0x4003d4d4, 0x4003d540, 0x4003d5ac, 0x4003d618, 0x4003d684, 0x4003d6f0,

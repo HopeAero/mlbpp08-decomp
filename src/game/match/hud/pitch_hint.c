@@ -1,18 +1,15 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
-
-extern void UpdateTask_Create(void *);
-extern void Picture_Create(void *);
-
-
-extern void Screen_AttachNode(void *, s32);
-extern void* Memory_New(u32);
 
 extern u8 *gMatch;
 
 extern void PitchChart_AttachTo(void *, void *);
-extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class VObjC14E0 {
 public:
@@ -28,8 +25,6 @@ struct ObjC6084 {
     u8 unk514[0x620 - 0x514];
     VObjC14E0 letterNode;
 };
-extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 extern void PitchHint_Build(void *, void *);
 extern void Surf_SetQuad(void *, s32, u8, u8, s32, s32, s32, s32, s32, s32, s32);
@@ -37,9 +32,6 @@ extern void Surf_SetQuadCount(void *, s32);
 extern void *FileData_LoadTexture(s32, s32);
 extern void *FileData_LoadPalette(s32, s32);
 extern void *Surf_Create(s32, void **, s32, void **, s32);
-extern void Picture_SetData(void *, void *);
-extern void Picture_SetLinearFilter(void *, s32);
-extern void Node_SetAlphaTree(void *, f32);
 void *PitchHint_Create(u8 *arg0, void *arg1);
 
 #pragma cplusplus on
@@ -71,16 +63,12 @@ extern u8 gAtBat[];
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma cplusplus on
 extern "C" {
-void Picture_Destroy(void *, s32);
-void UpdateTask_Destroy(void *, s32);
-void Memory_Delete(void *);
 }
 
 #pragma cplusplus reset
@@ -94,10 +82,7 @@ void Memory_Delete(void *);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-#pragma cplusplus  on
-extern "C" void Screen_AttachNode(void *, s32);
 
-#pragma cplusplus reset
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -107,16 +92,9 @@ extern "C" void Screen_AttachNode(void *, s32);
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
-
-extern void Memory_Delete(void*);
 #pragma scheduling off
 
-extern void Screen_AttachNode(void *, s32);
 #pragma scheduling reset
-extern void Picture_Destroy(void *, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 
@@ -136,8 +114,6 @@ extern void Picture_Destroy(void *, s32);
 #pragma dont_inline reset
 #pragma dont_inline on
 #pragma dont_inline reset
-
-extern void UpdateTask_Destroy(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -309,7 +285,6 @@ extern "C" {
 s32 SuccessItem_HasPsychicGoggles(void);
 s32 Match_GetControlMode(void);
 s32 SuccessMatch_IsPitchingPractice(void);
-f32 Node_GetAlpha(void *);
 u32 Player_GetPitchType(Pitcher_C52F4 *, u32);
 u8 Player_GetPitchLevel(Pitcher_C52F4 *, u32);
 void *Text_GetLanguage(void);
@@ -574,7 +549,7 @@ extern "C" void PitchHint_Build(void *arg0, void *arg1) {
     s32 j;
     s32 i;
 
-    Screen_AttachNode(self + 0x50, (s32)arg1);
+    Screen_AttachNode(self + 0x50, (void *)arg1);
     Pane_SetPosXY(self + 0x50, 230.0f, 100.0f);
     *(void **)(self + 0x13C) = FileData_LoadTexture(0xD01, 0x400045A0);
     *(void **)(self + 0x140) = FileData_LoadPalette(0xD01, 0x40004E00);
@@ -585,21 +560,21 @@ extern "C" void PitchHint_Build(void *arg0, void *arg1) {
     for (j = 0; j < 3; j++) {
         Surf_SetQuadCount(*(void **)(self + 0x144), 3);
     }
-    Screen_AttachNode(self + 0x150, (s32)(self + 0x50));
+    Screen_AttachNode(self + 0x150, (void *)(self + 0x50));
     Pane_SetRoot(self + 0x150, 0);
     Picture_SetData(self + 0x150, *(u8 **)(self + 0x144) + 0x1C);
     Picture_SetLinearFilter(self + 0x150, 1);
     ((ObjC6084 *)self)->backNode.vf10(0);
-    Screen_AttachNode(self + 0x250, (s32)(self + 0x50));
+    Screen_AttachNode(self + 0x250, (void *)(self + 0x50));
     Pane_SetRoot(self + 0x250, 0);
-    Screen_AttachNode(self + 0x330, (s32)(self + 0x250));
+    Screen_AttachNode(self + 0x330, (void *)(self + 0x250));
     Pane_SetRoot(self + 0x330, 0);
     Picture_Load(self + 0x330, 0xD01, 0x4000048C);
     Pane_SetPosXY(self + 0x330, -12.0f, -12.0f);
     ((ObjC6084 *)self)->leftIcon.vf10(0);
-    Screen_AttachNode(self + 0x430, (s32)(self + 0x50));
+    Screen_AttachNode(self + 0x430, (void *)(self + 0x50));
     Pane_SetRoot(self + 0x430, 0);
-    Screen_AttachNode(self + 0x510, (s32)(self + 0x430));
+    Screen_AttachNode(self + 0x510, (void *)(self + 0x430));
     Pane_SetRoot(self + 0x510, 0);
     Picture_Load(self + 0x510, 0xD01, 0x400004D4);
     Pane_SetPosXY(self + 0x510, -12.0f, -12.0f);
@@ -608,7 +583,7 @@ extern "C" void PitchHint_Build(void *arg0, void *arg1) {
     *(void **)(self + 0x134) = FileData_LoadTexture(0xD01, 0x40000540);
     *(void **)(self + 0x138) = FileData_LoadPalette(0xD01, 0x40004E40);
     *(void **)(self + 0x610) = Surf_Create(2, (void **)(self + 0x130), 1, (void **)(self + 0x138), 0x20);
-    Screen_AttachNode(self + 0x620, (s32)(self + 0x50));
+    Screen_AttachNode(self + 0x620, (void *)(self + 0x50));
     Pane_SetRoot(self + 0x620, 0);
     Picture_SetData(self + 0x620, *(u8 **)(self + 0x610) + 0x1C);
     Picture_SetLinearFilter(self + 0x620, 1);
@@ -652,8 +627,6 @@ void *PitchHint_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void * lbl_1_data_138F0[8] = {
     0, 0, (void *)PitchHint_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)PitchHint_Update,
     (void *)PitchHint_FreeParts, 0

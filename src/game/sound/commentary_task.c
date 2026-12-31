@@ -1,7 +1,7 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 
-extern void Memory_Delete(void *);
 extern u8 *gAtBat;
 extern u8 *gGameState;
 extern void *ModeMatch_Get(void);
@@ -73,7 +73,6 @@ extern u32 Player_GetPitchType(void *, u8);
 
 #pragma use_lmw_stmw reset
 
-extern void Memory_Delete(void*);
 
 #pragma use_lmw_stmw on
 

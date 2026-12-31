@@ -1,5 +1,6 @@
 /* Functions from 0x0058801C to 0x00594014 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #include "pair.h"
 extern void PlayerSearch_FillFromTeam(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5);
 extern void PlayerSearch_FillFromLeagueModeTeam(void *arg0, void *arg1, void *arg2, void *arg3);
@@ -45,7 +46,6 @@ void *NumberPairList_Create(void *);
 void NumberPairList_AddTreeNodes(void *, void *);
 void NumberPairListPtr_Set(int *, int);
 extern void *lbl_1_data_14C98C[];
-extern void Memory_Delete(void *);
 void NumberPairList_Clear(void *);
 void *NumberPairNode_Destroy(void *, int);
 extern void *PlayerScoreList_GetEntry();
@@ -109,7 +109,6 @@ extern s32 PlayerScoreEntry_ComparePitchersLast(void *, void *);
 extern s32 PlayerScoreEntry_SortArray();
 extern u16 PlayerScoreEntry_GetPlayerId(void *);
 extern void *lbl_1_data_14C9EC[];
-extern void *Memory_NewInHeap(s32, s32);
 void NumberPairListIter_Set(int *, int);
 void ClubIdList_InitBlock(void *);
 void *PlayerList_CreateEntry(void *, void *);
@@ -2222,9 +2221,7 @@ s32 PlayerScoreEntry_ComparePitchersLast(void *arg0, void *arg1) {
     return a - b;
 }
 
-extern void *Memory_NewArrayInHeap(s32, s32);
 extern void *__construct_new_array(void *, void *, void *, u32, u32);
-extern void Memory_DeleteArray(void *);
 extern void PlayerScoreEntry_MergeSortRange(s32 *, s32 *, s32, s32, s32 (*)(s32 *, s32 *));
 extern void PlayerScoreEntry_InitEmpty(void *);
 s32 PlayerScoreEntry_SortArray(void *arg0, void *a1, void *arg2) {

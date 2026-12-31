@@ -1,5 +1,9 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V63F218 { virtual void vf08(s32, s32); };
@@ -61,9 +65,6 @@ struct RetirePlayerDb { virtual void vf08(); virtual s32 Age(u16); virtual s32 v
 extern void *lbl_1_data_156980[];
 extern void Season_SetToday(u32);
 extern s32 Season_AdvanceDay(void *);
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
 extern u32 fn_1_107A00(s32, s32, s32);
 extern void *Season_GetChangeFlags(void);
 struct Bits60F0 { u32 pad : 14; u32 val : 7; u32 rest : 11; };
@@ -89,7 +90,6 @@ static inline void E62AF7C_init(E62AF7C *e) {
 }
 extern s32 Season_IsRegularSeason(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Memory_Delete(void *);
 extern void fn_1_68003C(void);
 extern void SeasonMatchBonusManager_Get(void);
 extern void SeasonMatchBonusManager_ResetDailyResults(void);
@@ -109,7 +109,6 @@ extern s32 ScrollRangeListIter_NotEqual(void *, void *);
 extern s32 *ScrollRangeListIter_Deref(void *);
 extern void ScrollRangeListIter_Next(void *);
 extern void SeasonRosterNameRow_ShowEmptyRow(void *);
-extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 struct Row63EA78 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
@@ -146,7 +145,6 @@ typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 extern s32 BracketLine_IsTeam(void *, s32);
 extern u32 lbl_1_data_156E48[2];
-extern void Memory_Delete(void *);
 extern u8 lbl_1_data_155190[];
 extern void TeamList_CreateCopy(void *, void *);
 extern void TeamList_Destroy(void *, int);
@@ -258,7 +256,6 @@ static inline void *L612A14_Init(void *p) {
     return p;
 }
 extern u8 *fn_1_5D98F4(void *);
-void Memory_Delete(void *);
 typedef struct Pk9 { u32 a; u32 b; u8 c; } Pk9;
 s32 Team_GetDivision(void *);
 extern u8 *Standings_GetLeagueRow(void *, s32);
@@ -306,8 +303,6 @@ public:
 };
 #pragma cplusplus reset
 struct D8008_Tree;
-extern void *Memory_New(int);
-extern void *Task_Start(void *, void *, int);
 #pragma cplusplus on
 class VCls63F09C {
 public:
@@ -337,8 +332,6 @@ typedef struct D8008_Tree {
     s32 unk4;
     s32 cmp;
 } D8008_Tree;
-
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 extern "C" void *SeasonMessage_GetQueue(void);
@@ -419,8 +412,6 @@ typedef struct RankEntry {
     s32 rank;
     s32 value;
 } RankEntry;
-
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -527,7 +518,6 @@ static inline void SetAnim_6118D8(void *widget, s32 kind, s32 variant) {
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -2901,8 +2891,6 @@ extern void fn_1_5D91DC(void);
 extern void ModeData_CopyPlayerContract(void);
 extern void fn_1_5D9854(void);
 extern void RenewalPlayerList_Destroy(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 const u8 lbl_1_rodata_3F610[16] = { 0, 0, 0, 0, 63, 128, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0 };
 const s32 gSeasonRuleDates[36] = {
     6, 2, 2, 7, 3, 2, 4, 2, 0, 7, 3, 0, 5, 2, 0, 6, 3, 0, 5, 1, 0, 6, 2, 0, 6, 1, 3, 6, 1, 4, 9, 1, 3, 9, 1, 4

@@ -1,5 +1,12 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "pair.h"
 extern void DayGames_Create(void *);
 extern void *lbl_1_data_13ED28[];
@@ -124,9 +131,7 @@ extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void Camera_SetMode(void *, int);
 #pragma cplusplus reset
 
-extern void *Memory_New(u32);
 extern void Pane_Create(void *);
-extern void *Task_Start(void *, void *, s32);
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
@@ -134,7 +139,6 @@ void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void *);
 
 extern void Scene_Init(void *);
 extern void Camera_Create(void *);
@@ -201,10 +205,8 @@ public:
 };
 
 extern "C" {
-extern void Picture_Destroy(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void ListCursor_Create(void *);
 }
@@ -245,8 +247,6 @@ s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 }
 #pragma dont_inline on
 
@@ -257,7 +257,6 @@ extern s32 ListCursor_GetColumn(void *);
 
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" void Picture_Destroy(void *, s32);
 extern "C" void Pane_Destroy(void *, s32);
 
 #pragma cplusplus reset
@@ -317,7 +316,6 @@ extern s32 Life_GetPlayerTeam(void);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Picture_Load(void *, s32, s32);
 
 #pragma cplusplus reset
 
@@ -441,8 +439,6 @@ extern "C" void *LifeSkinPanel_New(void *arg0, void *arg1) {
 #pragma cplusplus reset
 /* Gives the panel that asks for the skin colour of the new player its starting values. */
 void *LifeSkinPanel_Create(void *arg0) {
-    void Picture_Create(void *);
-    void Picture_Destroy(void *, s32);
     void Pane_Create(void *);
     void Pane_Destroy(void *, s32);
     void Slide_Create(void *);
@@ -454,8 +450,6 @@ void *LifeSkinPanel_Create(void *arg0) {
     void AmbientLight_Destroy(void *, s32);
     void DirectionalLight_Init(void *);
     void DirectionalLight_Destroy(void *, s32);
-    void Node_Init(void *);
-    void Node_Destroy(void *, s32);
     void ModelSet_Create(void *);
     int ModelSet_Destroy();
     void MenuBatterModel_Create(void *);
@@ -501,7 +495,6 @@ void *LifeSkinPanel_Create(void *arg0) {
 void *LifeSkinPanel_Destroy(void *arg0, s32 arg1) {
     void MenuBatterModel_Destroy(void *, s32);
     int ModelSet_Destroy();
-    void Node_Destroy(void *, s32);
     void DirectionalLight_Destroy(void *, s32);
     void AmbientLight_Destroy(void *, s32);
     void Slide_Destroy(void *, s32);
@@ -879,7 +872,6 @@ extern void *Pane_GetRect(void *);
 extern void Math_CopyRect(void *, void *);
 extern s32 Layout_GetWidth(void);
 extern s32 Layout_GetHeight(void);
-extern void *Engine_GetGraphics(void);
 extern s32 Screen_GetPixelWidth(void *);
 extern s32 Screen_GetPixelHeight(void *);
 extern void Node_SetColor(void *, void *);
@@ -1203,8 +1195,6 @@ extern "C" void LifeInputPanel_SetVisible(void);
 extern "C" void LifeDayGames_Destroy(void);
 extern "C" void DayGames_Update(void);
 extern "C" void DayGames_End(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_13ED28[12] = {
     0, 0, (void *)LifeDayGames_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)DayGames_Update, (void *)DayGames_End,
     (void *)LifeDayGames_Build, (void *)fn_1_4CC5DC, (void *)fn_1_4CC5E8, (void *)LifeDayGames_CreateSimulator, 0

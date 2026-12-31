@@ -1,5 +1,10 @@
 /* Functions from 0x0044E770 to 0x004542C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 typedef struct UnkBits_1_538 {
     u32 unk0_0 : 12;
     u32 unk0_12 : 1;
@@ -23,8 +28,6 @@ struct V44E874 {
 };
 #pragma cplusplus reset
 
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 u32 *LifeSkipDaysScreen_Create(u32 *arg0);
 extern void *LifeSceneQueue_Get(void);
 extern void LifeSceneQueue_AddDayChange(void *);
@@ -52,7 +55,6 @@ u32* LifeSkipDaysScreen_Create(u32* arg0) {
 }
 
 extern void SkipDaysMenu_Destroy(void *, int);
-extern void Memory_Delete(void *);
 /* Deletes the screen where the days go by without the player. */
 s32 LifeSkipDaysScreen_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -180,7 +182,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_138628[68] = {
     0, 0, (void *)LifeSkipDaysScreen_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)LifeSkipDaysScreen_Release, (void *)SeasonScreen_Init,
@@ -262,8 +263,6 @@ extern "C" void LifeTextFrame_SetLine(void *, void *, s32);
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
 
-extern "C" s32 Sound_PlayEffect(...);
-extern "C" s32 Engine_GetSound(...);
 #pragma dont_inline on
 #pragma dont_inline reset
 #define SND_452B5C(id) ((void (*)(s32, s32))Sound_PlayEffect)(((s32 (*)(void))Engine_GetSound)(), id)

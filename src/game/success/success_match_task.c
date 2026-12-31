@@ -1,5 +1,10 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #pragma dont_reuse_strings on
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
 typedef struct { s32 d, v; void (*fn)(); } Pmf12;
@@ -65,7 +70,6 @@ struct V17B4B4 : V17B4B0 {
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 void Task_Kill(s32);
 extern void *Task_Start(void *, void *, s32);
 extern u8 *gGameState;
@@ -97,11 +101,7 @@ public:
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 void* Scene_GetManager(void);
-extern void UpdateTask_Create(void *);
-extern void UpdateTask_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 
-extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline on
 
@@ -136,7 +136,6 @@ extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline reset
 
-extern void *Engine_GetSound(void);
 
 static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
@@ -204,7 +203,6 @@ s32 ProfileRecord_GetSlot(void *);
 
 #pragma dont_inline reset
 
-extern void UpdateTask_OnMessage(void *);
 
 #pragma cplusplus on
 struct PtmfHolder714A14;
@@ -810,7 +808,6 @@ extern "C" void SuccessMatchTask_StepPreMatchMenu(u8 *arg0) {
 
 void SuccessMatchTask_OpenPreMatchMenu(u8 *arg0) {
     extern void SuccessMatchTask_NextStep(void *);
-    extern void Sound_PlayMusic(void *, s32, s32);
     Scene_RequestChange(Scene_GetManager(), 0x138);
     Sound_PlayMusic(Engine_GetSound(), 0x3c54, 0);
     SuccessMatchTask_NextStep(arg0 + 0x40);
@@ -871,7 +868,6 @@ void SuccessMatchTask_OpenPractice(u8 *arg0);
 void SuccessMatchTask_WaitPractice(u8 *arg0);
 void fn_1_774280(void);
 
-extern void UpdateTask_TryCast(void);
 s32 lbl_1_data_16AC2C[1] = { 0 };
 s32 lbl_1_data_16AC30[1] = { 0 };
 Step16 lbl_1_data_16AC38[3] = { { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" } };

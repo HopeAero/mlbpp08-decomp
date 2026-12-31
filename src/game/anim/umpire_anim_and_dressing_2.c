@@ -1,5 +1,8 @@
 /* Functions from 0x001495FC to 0x0014BF54 of ovl_main. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct Obj115034 { int unk0; };
 typedef void (Obj115034::*Fn115034)();
@@ -8,7 +11,6 @@ extern void *lbl_1_data_1DAC8[];
 typedef struct { s32 pad0; s32 f4; s32 pad8; s32 padC; } Row14A844;
 typedef struct { u8 pad[0x80]; s32 f80; u8 pad84[8]; Row14A844 *f8C; s32 f90; } Obj14A844;
 extern void Model_SetFace(void *, s32);
-extern void UpdateTask_Create(void *);
 
 u8 *Look_GetCameramanUniform(void);
 typedef struct { s32 a, b, c; } V3_11AA64;
@@ -31,7 +33,6 @@ extern void Model_SetNumber(void *, s32, s32, s32);
 typedef struct Rgba8 { u8 r, g, b, a; } Rgba8;
 typedef struct UnkPal { u8 pad0[4]; Rgba8 *colors; } UnkPal;
 
-extern void Memory_Delete(void*);
 typedef struct Link1565BC { void* vt; int pad; struct Link1565BC* prev; struct Link1565BC* next; } Link1565BC;
 typedef struct Obj14A1A8 { u8 pad[0x38]; Link1565BC a; Link1565BC b; } Obj14A1A8;
 #pragma cplusplus on
@@ -42,8 +43,6 @@ extern "C" void *Look_GetTeamUniform(u32, u8 *);
 #pragma cplusplus reset
 extern "C" s32 Look_GetFaceModel(void *);
 #pragma cplusplus reset
-extern void* Memory_New(u32);
-extern void* Task_Start(void*, void*, s32);
 
 typedef struct Unk1_bss_23118 {
     u8 pad0[0x13A];
@@ -273,11 +272,6 @@ extern s32 Season_IsAllStarDay(void *);
 #pragma scheduling reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 
 #pragma use_lmw_stmw on
 
@@ -302,7 +296,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma optimize_for_size off
 #pragma optimize_for_size reset
-extern void UpdateTask_Destroy(void *, int);
 
 #pragma optimize_for_size reset
 
@@ -483,8 +476,6 @@ extern void UpdateTask_Destroy(void *, int);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void Memory_Delete(void *);
 
 #pragma scheduling on
 
@@ -1778,8 +1769,6 @@ void UniformPainter_SetPieces(s32 arg0, void *arg1, u8 arg2) {
     UniformPainter_SetLineColor(UniformPainter_Get(), arg0, p[3]);
     UniformPainter_SetLineType(UniformPainter_Get(), arg0, p[4]);
 }
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 extern s32 lbl_1_data_1D918[1];
 extern s32 lbl_1_data_1D91C[1];
 void *lbl_1_data_1D900[3] = { 0, (void *)0xffffffff, (void *)PieceLoader_StepNone };

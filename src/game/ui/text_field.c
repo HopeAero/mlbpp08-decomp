@@ -1,5 +1,7 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef struct DD6A8Slot {
@@ -22,7 +24,6 @@ static inline u8 DD6A8_LimitByte(u8 value, u8 max)
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
 #endif
-extern void Memory_DeleteArray(void *);
 static inline void E592C_Free(void **slot) {
     if (*slot != 0) {
         Memory_DeleteArray(*slot);
@@ -40,7 +41,6 @@ extern void PictureList_Destroy(void *, s32);
 extern void Quad_Destroy(void *, s32);
 static const f32 lbl_1_rodata_E3E8 = 12000.0f;
 static const f32 lbl_1_rodata_E3EC = 0.9f;
-extern void Memory_Delete(void *);
 static inline int fn_1_E740C_valid(u32 idx) {
     if (idx > 14) {
         return 0;
@@ -48,7 +48,6 @@ static inline int fn_1_E740C_valid(u32 idx) {
     return 1;
 }
 
-extern void Memory_Delete(void *);
 
 #pragma scheduling off
 
@@ -137,7 +136,6 @@ extern void Memory_Delete(void *);
 
 #pragma function_align reset
 
-extern void Memory_Delete(void*);
 #pragma scheduling 750
 
 #pragma scheduling reset
@@ -385,7 +383,6 @@ static inline void DD6A8_SetVoice(u8 *out, s32 index, u16 c)
 #pragma opt_propagation reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -478,9 +475,6 @@ extern void Screen_AttachNodeAt(void);
 extern void TextField_Build(void);
 extern void TextField_Draw(void);
 extern void TextField_HasText(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 const f32 lbl_1_rodata_E460[4] = { 0.02f, 1.3f, 176.0f, 0.0f };

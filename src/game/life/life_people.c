@@ -1,5 +1,12 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Pair497930 {
@@ -111,16 +118,12 @@ extern void *Life_PopNextScene();
 extern void LifeSceneQueue_Add(void *, s32);
 extern void Screen_Build(void);
 extern void Life_PlanToday(void *);
-extern void Picture_Load(void *, s32, s32);
 extern void LifeText_Get(s32, s32);
 extern s32 Life_GetHistoryCount(void);
 extern u32 *Life_GetHistoryEntry(s32);
-extern void Picture_Create(void *);
 extern void Math_ClearVec4(void *);
 extern void *lbl_1_data_13BB40[];
 extern void PlainScreen_Create(void*);
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -135,7 +138,6 @@ struct Obj48E {
     virtual void vf10();
 };
 #pragma cplusplus reset
-extern void Task_Start(void *, void *, s32);
 extern s32 Season_GetCalendar(void);
 extern s32 Season_HasGamesNow(s32);
 extern s32 Season_GetYear(s32);
@@ -188,16 +190,13 @@ s32 Life_GetRank(void);
 u32 Life_IsDating(s32);
 s32 Life_CountCars(void);
 extern void LifeContactBook_Add(void *, Ev487 *);
-void* Memory_New(s32);
 extern void *LifeMatchSetup_Create(void *);
 extern s8 lbl_1_bss_1D870;
 extern Date489 lbl_1_bss_1D874;
 extern const u8 gLifeRomances[6][48];
 extern u16 *LifeText_GetName(int, int);
-extern void Screen_AttachNode();
 
 extern void PlainScreen_Destroy(void*, int);
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -292,7 +291,6 @@ struct It483C3C {
 };
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
@@ -408,8 +406,6 @@ void *LifeContactRow_Create(void *arg0) {
 #pragma cplusplus on
 extern "C" void *LifeContactRow_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_13BA28[];
-    extern void Picture_Destroy(void *, s32);
-    extern void Memory_Delete(void *);
     u8 *self = (u8 *)arg0;
     u32 off;
     u32 i;
@@ -479,9 +475,7 @@ extern "C" void *LifeContactRow_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma pop
 #pragma cplusplus off
-extern int SurfBuilder_AddGroup();
 extern s32 fn_1_46E358();
-extern int SurfBuilder_Build();
 #pragma cplusplus on
 s32 lbl_1_data_13B8D8[7] = {0x40068224, 0x40068120, 0x40068328, 0x40068530, 0x4006801C, 0x40067F18, 0x4006842C};
 s32 lbl_1_data_13B8F4[9] = {0x400687F4, 0x4006883C, 0x40068884, 0x400688CC, 0x40068914, 0x4006895C, 0x400689A4, 0x400689EC, 0x40068A34};
@@ -514,12 +508,10 @@ static inline s32 levelRow486A70(u8 level) {
     else if (3 < level && level <= 8) return 1;
     else return 2;
 }
-extern "C" void SurfBuilder_Clear(void *);
 extern "C" u16 Life_GetAgent(void);
 extern "C" s32 LifeContact_GetAge(s32 *arg0);
 extern "C" s32 LifeContact_GetFace(void *self);
 extern "C" void Vec_Subtract(void *, void *, void *);
-extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 extern "C" u8 LifeContact_GetTrust(void *p);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
@@ -678,15 +670,9 @@ s32 LifeContactRow_CannotCall(void *);
 s32 LifeContactRow_CannotCall(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0xC04);
 }
-extern int Picture_SetData();
-extern int SurfBuilder_AddGroup();
-extern int Picture_SetAutoPos();
 extern int NumberText_SetAlign();
 extern int NumberText_Create();
 extern int LifeContactPlate_New();
-extern int SurfBuilder_Build();
-extern int SurfBuilder_AddFromFile();
-extern int SurfBuilder_Create();
 // x
 #pragma cplusplus on
 
@@ -945,13 +931,9 @@ extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void UpdateTask_TryCast(void);
 u16 lbl_1_bss_1D820[32];
 
 /* Gives the birth date of a contact. */

@@ -1,5 +1,7 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
 
 #pragma cplusplus on
 struct VObj08 {
@@ -22,7 +24,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 #pragma cplusplus reset
 
 extern u32 Random_GetBelow_8005F600(s32);
-extern void Screen_DetachNode(void *);
 extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
@@ -314,8 +315,6 @@ struct Vec706480 {
 };
 typedef Vec706480 AVec706480 __attribute__((aligned(16)));
 struct VT706480 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
-extern "C" VT706480 *Node_Init(void *);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void Node3D_SetPosition(void *, const AVec706480 &);
 extern "C" void RenderState_SetDepthWrite(void *, s32);
 extern "C" void RenderState_SetDepthCompare(void *, s32);
@@ -324,8 +323,6 @@ extern "C" void RenderState_SetCulling(void *, s32);
 extern "C" void RenderState_SetBlend(void *, s32);
 extern "C" void RenderState_SetBlendMode(void *, s32);
 extern "C" void ModelNode_SetRenderState(void *, void *);
-extern "C" void Node_SetAlpha(void *, f32);
-extern "C" void Node_SetDrawPass(void *, s32);
 extern "C" void Vec_NormalizeSelf(void *);
 extern "C" void Vec_ScaleSelf(void *, f32);
 extern "C" void Vec_Add(void *, const void *, const void *);

@@ -1,5 +1,11 @@
 /* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void *lbl_1_data_14B238[];
 #define L57B958_DEFINED
@@ -28,7 +34,6 @@ __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
     v[3] = 1.0f;
 }
 extern void *lbl_1_data_14B130[];
-extern void UpdateTask_Create(void *);
 typedef struct W578 { s32 a, b, c; } W578;
 extern void *lbl_1_data_14B100[];
 extern void *lbl_1_data_14B10C[];
@@ -62,19 +67,15 @@ extern void Window_Clear(void *);
 extern void Window_SetImmediateDraw(void *, s32);
 extern void Window_FlushBatch(void *);
 
-extern void Memory_Delete(void *);
 extern void *SeasonMessagePanel_DestroyDetailHolder(void *, s32);
 extern void *SeasonMessagePanel_DestroyPromptHolder(void *, s32);
 extern void WindowHolder_Destroy(void *, s32);
 extern void fn_1_D89B4(void *, s32);
 extern void Memory_DestroyHolder(void *, s32);
-extern void *Memory_New(u32);
 extern void *Task_Start(void *, s32, s32);
-extern void *Engine_GetSound(void);
 #pragma cplusplus on
 struct V3C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void vf3c(); };
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 struct V2C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void vf2c(); };
 struct V3C2 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void vf3c(void *); };
@@ -89,7 +90,6 @@ extern u32 lbl_1_data_14B2A8[];
 extern void *lbl_1_data_14B2B0[];
 extern void Window_AddPicture(void *, s32, u32, s32, s32);
 extern void PaletteWindow_SetPalette(void *, s32, u32);
-extern void Sound_PlayEffect(void *, s32);
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma dont_inline on
@@ -651,7 +651,6 @@ extern "C" void SeasonValueDisplay_Update(void *arg0) {
     ((V5794F0 *)NumberRollHolder_Access((u8 *)arg0 + 0xDC))->vf10();
 }
 #pragma cplusplus reset
-extern void UpdateTask_Destroy(void *, int);
 s32 MonthlyAwardsTabs_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         UpdateTask_Destroy((void *)arg0, 0);
@@ -907,13 +906,8 @@ void MonthIcon_SetMonth(O3A *arg0, s32 arg1) {
 }
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 const f32 lbl_1_rodata_3A880[2] = { -1.0f, 0.0f };
 void *lbl_1_data_14B0F4[3] = { 0, (void *)0xffffffff, (void *)SeasonMessagePanel_UpdateIdle };
 void *lbl_1_data_14B100[3] = { 0, (void *)0xffffffff, (void *)SeasonMessagePanel_UpdateIdle };

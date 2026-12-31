@@ -1,5 +1,7 @@
 /* Functions from 0x8001CFC4 to 0x8001D974, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #pragma cplusplus on
@@ -48,7 +50,6 @@ extern u8 gSpriteTypeId[4];
 extern s32 gSpriteCount;
 extern void *lbl_80146A48[];
 
-extern void Memory_Delete(void *);
 
 void *memset(void *, int, u32);
 
@@ -351,9 +352,6 @@ void Sprite_Draw(void *arg0) {
 #pragma pop
 
 extern void Node_Insert(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

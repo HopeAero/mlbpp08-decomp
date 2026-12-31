@@ -1,5 +1,8 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -89,7 +92,6 @@ struct PmfWrap302040 {
 #pragma cplusplus reset
 s32 Match_GetBattingDeficit(void);
 #pragma cplusplus on
-extern "C" void *Memory_New(u32);
 extern "C" void *ModelNode_Init(void *obj);
 static inline void *NewModel315FE8(void) {
     void *p = Memory_New(0x110);
@@ -107,8 +109,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[3] = d;
 }
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void* fn_1_32764C(void);
 extern u32 fn_1_327640(u32*);
 extern void *CommentaryTask_Get(void);
@@ -148,7 +148,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -184,11 +183,6 @@ static inline s32 Ovl1E8Ok(void) {
     }
     return 0;
 }
-extern void Memory_Delete(void *);
-
-extern void Memory_Delete(void *);
-
-void *Memory_New(u32);
 
 #pragma dont_inline on
 
@@ -205,12 +199,6 @@ void *Memory_New(u32);
 static inline s32 Digits2E15DC(s32 x) {
     return (x / 10 >= 1) + 1;
 }
-
-#pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma optimize_for_size on
@@ -251,8 +239,6 @@ extern "C" void *Engine_GetSound(void);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -385,8 +371,6 @@ extern s32 Match_CheckInningEnd();
 
 #pragma dont_inline reset
 
-void *Memory_New(u32);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -447,11 +431,6 @@ extern "C" s32 fn_1_18A72C(void);
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
-#pragma cplusplus on
-extern "C" void *Memory_New(u32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -651,7 +630,6 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 
 #pragma cplusplus on
 extern "C" {
-void *Memory_New(u32);
 }
 
 extern "C" {
@@ -1323,8 +1301,6 @@ void Match_PlayEndCheer(void) {
     extern void *Season_GetCalendar(void);
     extern s32 Season_IsWorldSeriesTime(void *);
     extern s32 Season_IsAllStarDay(void *);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     extern s8 *gGameState;
     extern u8 *gMatch;
     u8 mode;

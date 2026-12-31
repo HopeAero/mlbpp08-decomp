@@ -1,5 +1,7 @@
 /* Functions from 0x00433024 to 0x00437210 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* A screen position packed as x in the high half and y in the low half. */
 typedef struct PackedPos {
@@ -16,8 +18,6 @@ void LifeCareerSheetMenu_Release(u8 *);
 struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
-
-extern void Memory_Delete(void *);
 
 /* The switch table and five sequence labels share the data pool with the
  * callbacks. The switch in LifeMenu_Choose will supply the table once recovered. */
@@ -79,13 +79,6 @@ void *LifeRumorsMenu_Create(void *);
 u16 Life_GetRumorCount(void);
 typedef struct S436C08 S436C08;
 void LifeRumorsMenu_Build(S436C08 *);
-
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-
-#pragma cplusplus reset
-
-extern void Memory_Delete(void *);
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
@@ -330,7 +323,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const s32 gLifeRumorsFiles[4] = { 4183, 4178, 3994, 0 };
 const s32 gLifeRumorsTabTexts[5][4] = {
     { 0x400024cc, 0x40001768, 0x400010e8, 0x40001284 },

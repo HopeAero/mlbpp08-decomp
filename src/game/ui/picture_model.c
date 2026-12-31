@@ -1,20 +1,20 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-extern void Screen_DetachNode();
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 extern void ModelNode_Destroy();
 extern void PieceMesh_Destroy();
 extern void Node3D_Destroy();
 extern void *lbl_1_data_3F4D0[];
 
-extern void Memory_Delete(void);
 /* split prep: prototypes for functions defined before 0x1871F0 and used after it */
 f32 Commentary_GetBallHeight(void);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void Memory_Delete(void);
 
 #pragma dont_inline on
 
@@ -248,17 +248,7 @@ static inline u32 kind198FB4(u8 *p) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-extern void Memory_DeleteArray(void *);
-extern void Memory_Delete();
-
-extern void Memory_Delete();
-
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
-
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void *Memory_NewArrayInHeap(u32, s32);
 /* a frame made of nine sprites: four corners, four sides that grow, and the middle */
 struct Point_19D0B4 {
     f32 x, y, z, w;
@@ -533,9 +523,9 @@ extern "C" Self19E5F4 *PictureModel_Destroy(Self19E5F4 *self, s32 arg1) {
 #pragma cplusplus on
 #pragma dont_inline off
 extern "C" {
-void *Memory_NewArrayInHeap(u32, s32); void *memset(void *, int, u32);
+ void *memset(void *, int, u32);
 void *TextureTable_Create(u16); void TextureTable_SetTextures(void *, void *); void TextureTable_SetPalettes(void *, void *); void PieceMesh_SetPieceCount(void *, u16);
-void Screen_AttachNode(void *, void *); void Node3D_SetIgnoreParent(void *, s32); void Node3D_SetPosition(void *, void *); void ModelNode_SetShader(void *, void *); void ModelNode_SetTextureSet(void *, void *);
+ void Node3D_SetIgnoreParent(void *, s32); void Node3D_SetPosition(void *, void *); void ModelNode_SetShader(void *, void *); void ModelNode_SetTextureSet(void *, void *);
 void *PieceMesh_GetPiece(void *, s32); void PictureModel_BuildPiece(void *, void *, void *, void *, void *, s32, f32, f32, f32, f32);
 void MeshPiece_AddVertex(void *, void *); void MeshPiece_Build(void *); void Node3D_SetChanged(void *, s32);
 void *RenderState_Create(void); void RenderState_SetDepthWrite(void *, s32); void RenderState_SetDepthCompare(void *, s32); void RenderState_SetDepthTest(void *, s32); void RenderState_SetLighting(void *, s32); void RenderState_SetBlend(void *, s32);
@@ -758,8 +748,6 @@ void PictureModel_BuildPiece(void *self, void *tex, void *vtx, void *spr, void *
 extern void Node_SetColorTree(void);
 extern void *ModelNode_GetRenderState(void *);
 extern void RenderState_SetBlendMode(void *, s32);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 extern void *WiiRemoteMenu_Create(void *);
 void PictureModel_SetColor(void) {
     Node_SetColorTree();
@@ -789,9 +777,6 @@ void *WiiRemoteMenu_New(void *arg0) {
 
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void fn_1_DD6A4(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Node3D_QueryType(void);
 extern "C" void Node3D_Update(void);
 extern "C" void Node3D_Draw(void);

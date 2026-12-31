@@ -1,5 +1,6 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct S6F7C8 {
     s32 state;
@@ -118,7 +119,6 @@ typedef struct Unk65AD8 {
 
 extern void FileStates_Destroy(Unk8003E330*, int);
 extern void SaveLayout_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern void SaveStep_SetStatus(void *, int);
 extern void SaveStep_OnMessage(void *, s32);
 extern void* lbl_1_bss_7350[];

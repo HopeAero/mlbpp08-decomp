@@ -1,5 +1,11 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
@@ -55,7 +61,6 @@ typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
 extern void *Window_New(void *);
-extern void Memory_Delete(void *);
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
 typedef struct T163130Dst { s32 a, b, c, d; } T163130Dst;
 static inline void T163130_copy(T163130Dst *d, T163130Src *s) { d->a = s->a; d->b = s->b; d->c = s->c; }
@@ -83,8 +88,6 @@ public:
 extern "C" void fn_1_14348(void *);
 extern "C" void MenuScreen_Refresh(void *);
 #pragma cplusplus reset
-extern void *Memory_New(int);
-extern void *Task_Start(void *, void *, s32);
 
 extern int memset();
 extern void *SeasonRegisterHeader_Create(void *);
@@ -149,7 +152,6 @@ extern "C" void *Screen_GetLayer(void *, int);
 extern "C" void *SeasonButton_New(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void *Picture_AddFromFile(void *, s32, void *, s32);
 extern "C" void *CursorFrame_New(void *, s32);
 extern "C" Wgt6C4E80 *NumberText_Create(void *, s32, s32);
@@ -307,14 +309,11 @@ void *SeasonRegisterHeader_SetCursorStill(u8 *arg0) {
 
 extern void Screen_Update(void *);
 extern s32 CursorFrame_IsBlinking(s32);
-extern void *Engine_GetPad(void);
 extern void PadManager_GetMergedPad(void *, s32);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 ListCursor_MoveUp(void *);
 extern s32 ListCursor_MoveDown(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void SeasonRegisterHeader_PlaceCursor(void *);
 extern void ListCursor_SetIndex(void *, s32);
 void SeasonRegisterHeader_SelectButton(u8 *arg0, s32 arg1) {
@@ -483,7 +482,6 @@ extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 void *lbl_1_data_1620E8[74] = {
     0, 0, (void *)SeasonRegisterHeader_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)SeasonRegisterHeader_Release, (void *)SeasonRegisterHeader_Init, (void *)Screen_AreFilesReady, (void *)fn_1_230268,

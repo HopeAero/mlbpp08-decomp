@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/engine.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -76,7 +77,6 @@ extern s32 Match_IsHomeRunMode(void);
 
 #pragma cplusplus reset
 
-extern void *Engine_GetFiles(void);
 extern void FileLoader_Release(void *, s32);
 
 #pragma cplusplus on
@@ -611,7 +611,6 @@ s32 QuickPlay_GetButtonPicture(u8 arg0) {
 void Match_LoadTeamEmblems(void) {
     extern u32 lbl_1_bss_78B8[2];
     extern u32 Match_GetTeamEmblemFile(s32);
-    extern void* Engine_GetFiles(void);
     extern int FileLoader_Request(void*, int);
     lbl_1_bss_78B8[0] = Match_GetTeamEmblemFile(0);
     lbl_1_bss_78B8[1] = Match_GetTeamEmblemFile(1);

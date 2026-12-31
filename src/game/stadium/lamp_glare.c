@@ -1,5 +1,9 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
 
 #pragma cplusplus on
 struct VObj10 {
@@ -22,7 +26,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 #pragma cplusplus reset
 extern void Stadium_GetViewPlane(f32 *, void *, s32);
 
-extern void Screen_DetachNode(void *);
 extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
@@ -167,7 +170,6 @@ static inline void Set6FC8C8(C6FC8C8 *s, f64 x, f64 y, f64 z, f64 w) {
 
 #pragma cplusplus reset
 
-extern void UpdateTask_Destroy(void *, int);
 
 #pragma optimize_for_size on
 
@@ -359,7 +361,6 @@ void Task_Init(void *);
 void *fn_1_7556B4(void *);
 void *FileData_GetAddress(s32, s32);
 extern void *lbl_1_data_165CF8[];
-void *Engine_GetGraphics(void);
 void PieceMesh_Init(void *);
 void ModelNode_Init(void *);
 }
@@ -456,7 +457,6 @@ extern "C" s32 LampGlare_RunStep(V700D2C *arg0, s32 *arg1) {
 #pragma function_align 4
 extern "C" {
 s32 Match_IsLifeMode(void);
-void Screen_AttachNode(void *, void *);
 s32 FileData_LoadTexture(s32, s32);
 s32 FileData_LoadPalette(s32, s32);
 Shared_700A5C *TextureTable_Create(s32);
@@ -474,12 +474,10 @@ void RenderState_SetBlend(void *, s32);
 void RenderState_SetBlendMode(void *, s32);
 void RenderState_SetCulling(void *, s32);
 void ModelNode_SetRenderState(void *, void *);
-void Node_SetDrawPass(void *, s32);
 void *PieceMesh_GetPiece(void *, s32);
 void MeshPiece_SetTexture(void *, s32);
 void MeshPiece_AllocVertices(void *, s32, s32);
 void MeshVertex_Init(void *);
-void Node_SetAlpha(void *, f32);
 void *memset(void *, int, u32);
 }
 /* loads the lamps and the picture of the glare and prepares the squares */

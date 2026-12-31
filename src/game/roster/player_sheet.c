@@ -1,9 +1,14 @@
 /* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void Picture_Destroy(void *, s32);
-extern void UpdateTask_Destroy(void *, s32);
 s32 Player_IsUsed(u8 *arg0);
 
 void PlayerSheet_SetVisible(void *arg0, s32 arg1);
@@ -42,10 +47,7 @@ struct UnkA2FCCls {
 };
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
-void* Memory_NewInHeap(s32, s32);
 void *Pane_SetPosXY(void *);
-void Screen_AttachNode(void *, s32);
 void* ModeMatch_Get(void);
 s8 Injury_GetLoweredPitcherAbilities(void *);
 s8 Injury_GetLoweredBatterAbilities(void *);
@@ -136,7 +138,6 @@ struct Unk4AE0Cls {
 
 #pragma dont_inline reset
 
-extern void UpdateTask_Create(void *);
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -181,7 +182,6 @@ static inline f32 sinf5150(f32 x) {
 #pragma function_align reset
 
 #pragma cplusplus reset
-void Task_Start(void *, void *, s32);
 void *PlayerSheet_Create(void *, void *);
 void PlayerSheet_Build(void *);
 
@@ -601,7 +601,6 @@ static s32 ids1598_6B98[21][2] = {
 static s32 ids1640_6B98[13] = { 0x74, 0x75, 0x76, 0x77, 0x78, 0x79, 0x7A, 0x7B, 0, 0, 0, 0, 0 };
 static s32 ids1678_6B98[10] = { 0x6A, 0x6B, 0x6C, 0x6D, 0x6E, 0x6F, 0x70, 0x71, 0x72, 0x73 };
 extern "C" {
-void UpdateTask_Create(void *);
 void Picture_Create(void *);
 void Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
@@ -965,8 +964,6 @@ struct Deleted_7770 {
 extern "C" {
 void ListCursor_Destroy(void *, s32);
 void Player_Destroy(void *, s32);
-void UpdateTask_Destroy(void *, s32);
-void Memory_Delete(void *);
 }
 /* Frees the player sheet with all its pages. */
 extern "C" void *PlayerSheet_Destroy(Screen_6B98 *self, s32 mode) {
@@ -1208,8 +1205,6 @@ s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 s32 Match_IsSuccessMode(void);
 s32 SuccessMatch_IsStarted(void);
 s32 MatchLoad_Get(void);
@@ -1762,7 +1757,7 @@ void PlayerSheet_BuildPitchingFrames2(void *arg0, void *arg1) {
         SurfBuilder_AddGroupAt(*(void **)(self + 0x3730), 0x29F, 0x40007B30, x + dx * (i % 5), y + dy * (i / 5));
     }
 
-    Screen_AttachNode(self + 0x3740, (s32)arg1);
+    Screen_AttachNode(self + 0x3740, (void *)arg1);
     Pane_SetRoot(self + 0x3740, 0);
     Picture_SetData(self + 0x3740, SurfBuilder_Build(*(s32 *)(self + 0x3730), 1));
 }
@@ -3446,8 +3441,6 @@ extern "C" void PlayerSheet_ClearAbilities(u8 *arg0) {
 #pragma cplusplus reset
 
 extern void UpdateTask_End_4B1C(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_16A0[8] = {
     0, 0, (void *)PlayerSheet_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)PlayerSheet_Update,
     (void *)UpdateTask_End_4B1C, 0

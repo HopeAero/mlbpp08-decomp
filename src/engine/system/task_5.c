@@ -1,5 +1,6 @@
 /* Functions from 0x80061D8C to 0x8006280C. */
 #include "common.h"
+#include "engine/memory.h"
 extern s32 gTaskCount;
 extern u8 lbl_8020FC74[12];
 void Node_Detach_80010AEC(void *);
@@ -28,7 +29,6 @@ public:
 };
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 
 /* object tagged 'Task' (0x5461736B) at 0x24 */
 typedef struct Task {

@@ -1,5 +1,9 @@
 /* Functions from 0x00613AC0 to 0x0061A9A0 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
@@ -39,7 +43,6 @@ void SeasonTeamCell_SetTeam(void *, void *, s32, s32);
 void Bracket_ClearSwaps(u8 *arg0);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 extern u32 fn_1_107A00(s32, s32, s32);
 extern void *Season_GetUserTeam(void);
@@ -53,7 +56,6 @@ s32 Postseason_PickQualifiers(s32 arg0);
 void Standings_SetMagicNumber(void *arg0, s32 arg1, s32 arg2);
 extern void *lbl_1_data_155470[];
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Memory_Delete(void *);
 void *BracketMoveStore_Create(void *);
 void *TeamSeriesMap_Destroy(void *, int);
 void *BracketScreen_DestroyMoves(void *, int);
@@ -110,7 +112,6 @@ extern void PassingPicture_Create(void *);
 extern void *lbl_1_data_1555D8[];
 extern void PassingPicture_Destroy(void *, s32);
 extern void PassingPicture_Start(void *);
-extern void Node_SetChildrenDrawPass(void *, s32);
 extern void Standings_UpdateLeague(s32);
 extern void Standings_UpdateDivision(s32, s32);
 extern const f32 lbl_1_rodata_3EF78[];
@@ -119,8 +120,6 @@ extern u32 lbl_1_data_1555D0[];
 extern s32 DaySimulator_GetGameCount(void *);
 extern s32 fn_1_615AB8(u8 *arg0);
 extern int BracketMoveStore_Push(void *arg0);
-extern void Memory_Delete(void *);
-extern void Screen_AttachNode(void *, void *);
 extern void *lbl_1_data_155518[];
 extern void *TieNode_CreateSentinel(void *);
 extern void TeamList_CreateCopy(void *, void *);
@@ -202,7 +201,6 @@ extern s32 Season_GetYearIndex(void);
 extern s32 Schedule_HasGame();
 extern void *Schedule_GetSlot(void *, s32);
 extern const u32 lbl_1_rodata_3EF20[];
-void Memory_Delete(void *);
 s32 Team_GetLeague(void *);
 s32 Team_GetDivision(void *);
 extern f32 StandingsRow_GetTeam(void);
@@ -246,7 +244,6 @@ struct D8008_Tree;
 extern void *TeamSeriesTree_Insert(struct D8008_Tree *, void *, void *);
 extern void *lbl_1_data_15547C[];
 void TeamSeriesTree_Init(void *arg0);
-extern void *Memory_New(int);
 extern void Window_AddPictureArray(void *, int, void *, int, int, int);
 extern void *Window_New();
 extern void *lbl_1_data_155558[18];
@@ -269,7 +266,6 @@ typedef struct D8008_Tree {
 extern D8008_Node *TeamSeriesTree_Find(D8008_Tree *, void *);
 extern void TeamSeriesMap_Clear(void *);
 
-extern void Memory_Delete(void *);
 
 extern s32 Player_WasUpBeforeSeptember(s32);
 
@@ -322,14 +318,12 @@ struct VObj08 {
 
 #pragma cplusplus reset
 
-extern s32 Memory_NewInHeap(s32, s32);
 
 extern void *memset(void *, int, unsigned long);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -395,8 +389,6 @@ extern s32 Schedule_IsDayGame(void *);
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-extern void Screen_AttachNode(void *, void *);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -528,7 +520,6 @@ extern s32 fn_1_61336C(s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
 
 #pragma use_lmw_stmw on
 
@@ -631,7 +622,6 @@ extern "C" void *Bracket_Create(void *arg0) {
 struct V613D8C { s32 v[4]; } __attribute__((aligned(16)));
 struct O613D8C { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 struct S613D8C { u8 pad0[0xDC]; void *dc; void *e0; O613D8C *e4[16]; O613D8C *m124[14]; };
-extern "C" void Node_SetDrawPassTree(void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void *SeasonTeamCell_New(void *arg0, s32 arg1, u8 arg2);
@@ -772,7 +762,6 @@ void *Bracket_GetTeamNode(u8 *arg0, s32 arg1, s32 arg2) {
     return *(void **)(arg0 + ((arg2 == 0) + arg1 * 2) * 4 + 0xE4);
 }
 
-extern f32 Node_GetAlpha(void *);
 /* Tells how visible the picture of a team of a series is. */
 f32 Bracket_GetTeamAlpha(u8 *arg0, s32 arg1, s32 arg2) {
     return Node_GetAlpha(*(void **)(arg0 + ((arg2 == 0) + arg1 * 2) * 4 + 0xE4));
@@ -1076,11 +1065,9 @@ extern void *Bracket_Create(void *);
 extern void BracketLines_Build(void *, void *);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern void *BracketPath_New(void *);
-extern void *Memory_New(int);
 extern void *Fader_Create(void *);
 extern void Fader_SetForgetsAtEnd(void *, s32);
 extern void *BracketDatePanel_New(void *);
-extern void Node_SetChildrenDrawPass(void *, s32);
 extern void BracketDatePanel_ShowValue(void *, s32);
 extern void *GameScoreLine_New(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -1241,7 +1228,6 @@ extern void *Bracket_GetMovingPicture(void *);
 extern void BracketPath_SetPicture(u8 *, void *, s32, s32);
 extern void BracketPath_Start(u8 *);
 extern void BracketLines_SetPath(u8 *, s32, s32, s32);
-extern f32 Node_GetAlpha(void *);
 extern f32 Bracket_GetTeamAlpha(u8 *, s32, s32);
 extern void *Bracket_GetTeamNode(u8 *, s32, s32);
 extern void Bracket_ShowSeriesTeams(u8 *, s32, s32);
@@ -2430,14 +2416,9 @@ extern void fn_1_61A824(void *arg0);
 extern void fn_1_61B1B0(void);
 extern void fn_1_61B1B8(void);
 extern void fn_1_61B1C0(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_155360[34] = {
     0, 0, (void *)Bracket_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

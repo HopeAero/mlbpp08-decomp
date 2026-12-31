@@ -1,5 +1,9 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void Node3D_SetUniformScale(void *, f32);
 extern void Node3D_SetChanged(void *, s32);
@@ -29,11 +33,7 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern void *FileData_LoadPalette(s32, u32);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern u8 *gGameState;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -57,21 +57,16 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
 extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
-extern void Memory_Delete(void *);
 extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
-extern void *Memory_New(u32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void UpdateTask_Destroy(void*, int);
 extern void *FileData_LoadModel(void *, void *);
 extern void *ModelNode_SetModel(void *, void *);
 extern void ModelNode_Destroy(void *, s32);
 extern void *lbl_1_data_9B0C[];
 void PitchChart_AttachTo(void *, void *);
-extern void *UpdateTask_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -107,18 +102,8 @@ extern void *UpdateTask_Create(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
-extern void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern s16 *Layout_GetPlace(s32, s32);
-
 #pragma cplusplus on
 extern "C" void *FileData_LoadPalette(s32, u32);
-extern "C" void Picture_SetAutoPos(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 
 #pragma cplusplus reset
 
@@ -170,11 +155,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-
-#pragma cplusplus reset
-
 #pragma fp_contract off
 #pragma opt_common_subs off
 
@@ -203,8 +183,6 @@ extern "C" void *SurfBuilder_Create(s32);
 
 #pragma cplusplus off
 #pragma function_align 4
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 
 #pragma cplusplus reset
 #pragma function_align reset
@@ -614,8 +592,6 @@ extern "C" void FieldingPracticePanel_UpdateRunners(void *arg0) {
 #pragma cplusplus reset
 
 extern void UpdateTask_End_4B1C(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_9B0C[7] = {
     0, 0, (void *)FieldingPracticePanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)fn_1_934E8,
     (void *)UpdateTask_End_4B1C

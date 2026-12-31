@@ -1,5 +1,10 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void * SuccessModel_Open(void *, s32, s32, void *);
 extern void * SuccessLooksEditor_Open(void *);
@@ -36,21 +41,14 @@ static MethodConst sStateB0 = { 0, -1, (void (*)(void *))SuccessModel_LoadFiles 
 static MethodConst sStateB1 = { 0, -1, (void (*)(void *))SuccessModel_WaitFiles };
 static MethodConst sStateB2 = { 0, -1, (void (*)(void *))SuccessModel_EndLoading };
 #pragma dont_reuse_strings reset
-extern void *SurfBuilder_Create(s32);
-extern void *SurfBuilder_Build(void *, s32);
 extern s32 Player_GetFace();
-extern void UpdateTask_Create(void *);
 typedef struct { char pad[0x6500]; int arr[3]; int idx; } Fn1D2270S;
-extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void FileList_Load(void *);
-extern void Picture_Load(void *, s32, s32);
 extern u8 lbl_1_bss_BA58[];
 extern void *lbl_1_data_48D20[];
 extern void SuccessWindow_Create(void *, void *);
 extern void SuccessEndMenu_Init(void *);
 extern void Task_Kill(s32);
-extern void Memory_Delete(void *);
-extern void UpdateTask_Destroy(void *, int);
 #pragma cplusplus on
 struct V1CE0EC { virtual ~V1CE0EC(); };
 #pragma cplusplus reset
@@ -69,8 +67,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern u32 SuccessEndMenu_Slide(void *, int);
 
 extern u8 *gMatch;
-extern void Memory_Delete(void *);
-extern void Picture_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, s32, s32);
 void* SuccessEndMenu_Get(void);
 
@@ -98,7 +94,6 @@ struct fn_1_1D379C_cls2 {
 extern "C" void Screen_DetachNode(void *);
 #pragma cplusplus reset
 
-extern void *Memory_New(u32);
 extern void *Task_Start(void *, void *, s32);
 extern u8 lbl_1_bss_BA58[232];
 
@@ -109,8 +104,6 @@ extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
-
-extern void Picture_Create(void *);
 
 #pragma dont_inline on
 
@@ -163,13 +156,6 @@ struct fn_1_1B4D8C_cls {
     char pad[0x138];
     s32 f13C;
 };
-#pragma cplusplus reset
-
-extern void Memory_Delete(void*);
-
-#pragma cplusplus on
-extern "C" void UpdateTask_OnMessage(void *, void *);
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -277,7 +263,6 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -309,8 +294,6 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 
 #pragma use_lmw_stmw on
 
-void Memory_Delete(void *);
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -318,8 +301,6 @@ void Memory_Delete(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-extern void Memory_Delete(void *);
 
 u8 SuccessLooksEditor_LoadPlayer(void *arg0);
 
@@ -376,8 +357,6 @@ extern "C" void SuccessModel_SetSlide(u8 *arg0, s32 arg1);
 
 #pragma dont_inline reset
 
-extern void *SurfBuilder_Create(s32);
-extern void *SurfBuilder_Build(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -571,12 +550,6 @@ extern "C" int FileList_IsLoaded(void *);
 
 #pragma fp_contract off
 
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-
-#pragma cplusplus reset
-
 #pragma fp_contract reset
 
 /* A two-frame blinking sprite; five-word entries from +0x20C. */
@@ -645,7 +618,6 @@ extern void Camera_Create(void *);
 extern void AmbientLight_Init(void *);
 extern s32 DirectionalLight_Init(s32, int);
 extern s32 DirectionalLight_Destroy(s32, int);
-extern void Node_Init(void *);
 extern void ModelSet_Create(void *);
 extern void MenuBatterModel_Create(void *);
 extern void MenuBatterAnim_Create(void *);
@@ -702,7 +674,6 @@ extern void *MenuPitcherAnim_Destroy(void *, int);
 extern void *MenuBatterAnim_Destroy(void *, int);
 extern void *MenuBatterModel_Destroy(u8 *, int);
 extern void ModelSet_Destroy(void *, s32);
-extern void *Node_Destroy(void *, s32);
 extern s32 DirectionalLight_Destroy(s32, int);
 extern s32 AmbientLight_Destroy(s32, int);
 extern s32 Camera_Destroy(s32, int);
@@ -1441,7 +1412,6 @@ void *BlinkPicture_Destroy(void *arg0, s32 arg1) {
 
 void fn_1_1D3754(void *arg0, void *arg1) {
     extern s32 fn_1_B84E0(void *);
-    extern void UpdateTask_OnMessage(void *, void *);
     fn_1_B84E0(arg1);
     UpdateTask_OnMessage(arg0, arg1);
 }
@@ -1586,7 +1556,6 @@ void *SuccessEndMenu_Destroy(void *arg0, int arg1) {
 void SuccessEndMenu_ForgetChild(void *arg0, void *arg1) {
     extern s32 fn_1_B84E0(void *);
     extern void *Task_GetCaller(void);
-    extern void UpdateTask_OnMessage(void *, void *);
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
         p = Task_GetCaller();
@@ -2073,7 +2042,6 @@ extern void SuccessWindow_DestroyCursor(void);
 extern void SuccessWindow_SetState(void);
 extern void SuccessWindow_StartSlide(void);
 extern void SuccessWindow_UpdateSlides(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_48CAC[7] = {
     0, 0, (void *)SuccessModel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)SuccessModel_Update,
     (void *)SuccessModel_Release

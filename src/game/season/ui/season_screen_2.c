@@ -1,5 +1,9 @@
 /* Functions from 0x005762D4 to 0x00576F60 of ovl_main. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #define L57B958_DEFINED
 extern void Math_ClearVec4(void *);
@@ -47,12 +51,8 @@ struct Obj576AA4 {
 };
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
 extern void *Task_Start(void *, s32, s32);
 extern void *RosterEventList_Create(void *, void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void *memset(void *, int, unsigned long);
@@ -456,8 +456,6 @@ extern "C" void TabbedScrollList_ShowHeaderCursor(void);
 extern "C" void fn_1_5449E4(void);
 extern "C" void TabbedRowList_Release(void);
 extern "C" void TabbedRowList_Update(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 
 #pragma cplusplus reset
 

@@ -1,5 +1,8 @@
 /* Functions from 0x005E5E4C to 0x005ED5CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
@@ -60,7 +63,6 @@ struct V5E7870 {
     u8 pad4[0x40];
     V5E7870Res *f44;
 };
-extern "C" void Task_Kill(void *);
 extern "C" void *lbl_1_data_152A08[];
 #pragma cplusplus on
 #pragma cplusplus reset
@@ -77,9 +79,6 @@ typedef void (Obj5E6988::*Obj5E6988Fn)();
 extern void *Window_New(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
-extern void *Memory_New(u32);
-extern void Memory_Delete(void *);
-extern void Task_Start(void *, void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void EventPanel_Create();
@@ -121,12 +120,10 @@ extern void PlayerNameCard_ShowPlayer(void *, int);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-extern void UpdateTask_Create(void *);
 struct Rod12_5E77 { u32 a, b, c; };
 extern void *lbl_1_data_152A40[];
 extern void *lbl_1_data_152A30[];
 
-extern void UpdateTask_Destroy(void *, int);
 
 #pragma cplusplus on
 
@@ -366,8 +363,6 @@ extern void TalkPanel_StartLeave(void);
 extern void TalkPanel_TurnPage(void);
 extern void TalkPanel_HasMorePages(void);
 extern void TalkPanel_NeedsAccept(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_1529A8[24] = {
     0, 0, (void *)DraftPicksPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update, (void *)UpdateTask_End_4B1C,
     (void *)DraftPicksPanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter, (void *)TalkPanel_StartLeave,

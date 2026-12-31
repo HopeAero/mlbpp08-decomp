@@ -1,5 +1,8 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void fn_1_A4334(void *arg0, s16 arg1);
 void fn_1_A433C(u8 *arg0, u16 arg1);
@@ -29,10 +32,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern s32 MatchLoad_IsInQuickPlay(void);
 extern u32 MatchLoad_Get(void);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -66,11 +65,8 @@ public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
 };
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
-extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Memory_Delete(void *);
 extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -107,12 +103,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void Picture_SetAutoPos(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -371,10 +361,8 @@ extern void SurfBuilder_AddGroup(void *, s32, s32);
 
 #pragma dont_inline reset
 
-s16 *Layout_GetPlace(s32, s32);
 extern void SurfBuilder_AddFromFile(void *, s32, s32);
 extern void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
-extern void Picture_SetData(void *, void *);
 extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern void NumberText_SetColor(void *, s32);
@@ -1056,8 +1044,6 @@ void TeamLogo_ShowArrangeTeam(void *, s32);
 void SeasonTeamLogo_SetMatchTeam(void *, void *);
 void *WindPanel_New(void *, void *);
 s32 MatchLoad_IsOnField(void);
-void Picture_SetAutoPos(void *, s32);
-void Picture_SetLinearFilter(void *, s32);
 }
 #define ADD_IMAGES_AF1EC(table, target) \
     for (i = 0; table[i].image != 0; i++) { \
@@ -1081,11 +1067,11 @@ extern "C" void Scoreboard_Build(void *arg0) {
     Board_AE61C *self = (Board_AE61C *)arg0;
     s16 *at;
     s32 i;
-    Screen_AttachNode(&self->root, (s32)self->parent);
-    Screen_AttachNode(&self->board, (s32)&self->root);
+    Screen_AttachNode(&self->root, (void *)self->parent);
+    Screen_AttachNode(&self->board, (void *)&self->root);
     Pane_SetRoot(&self->board, 0);
     PLACE_AE61C(&self->board, 0x78, 0x40006510);
-    Screen_AttachNode(&self->back, (s32)&self->board);
+    Screen_AttachNode(&self->back, (void *)&self->board);
     Pane_SetRoot(&self->back, 0);
     if (Practice_IsFullBatting() || Practice_IsFullPitching()) {
         self->image = SurfBuilder_Create(0x40);
@@ -1126,7 +1112,7 @@ extern "C" void Scoreboard_Build(void *arg0) {
         }
     }
     Picture_SetData(&self->back, SurfBuilder_Build(self->image, 1));
-    Screen_AttachNode(&self->ordinal, (s32)&self->back);
+    Screen_AttachNode(&self->ordinal, (void *)&self->back);
     Pane_SetRoot(&self->ordinal, 0);
     u8 *team[2] = { *(u8 **)(gMatch + 0x19EF8), *(u8 **)(gMatch + 0x19EFC) };
     if (Match_IsSeasonMode() || Match_IsLeagueMode() || Match_IsLifeMode()) {
@@ -1163,7 +1149,7 @@ extern "C" void Scoreboard_Build(void *arg0) {
     NumberText_SetAlign(self->inningNumber, 1);
     NumberText_SetColor(self->inningNumber, 3);
     PLACE_AE61C(self->inningNumber, 0x78, 0x40006528);
-    Screen_AttachNode(&self->half, (s32)&self->board);
+    Screen_AttachNode(&self->half, (void *)&self->board);
     Picture_SetAutoPos(&self->half, 0);
     Pane_SetRoot(&self->half, 0);
     Picture_Load(&self->half, 0x78, s_half_AE61C[0]);
@@ -1174,26 +1160,26 @@ extern "C" void Scoreboard_Build(void *arg0) {
         Picture_SetLinearFilter(self->score[i], 1);
         NumberText_SetAlign(self->score[i], 1);
     }
-    Screen_AttachNode(&self->arrow, (s32)&self->board);
+    Screen_AttachNode(&self->arrow, (void *)&self->board);
     Pane_SetRoot(&self->arrow, 0);
     Picture_Load(&self->arrow, 0x78, 0x40008758);
     PLACE_AE61C(&self->arrow, 0x78, s_arrowPlace_AE61C[0]);
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(&self->lampsA[i], (s32)&self->board);
+        Screen_AttachNode(&self->lampsA[i], (void *)&self->board);
         Pane_SetRoot(&self->lampsA[i], 0);
         Picture_Load(&self->lampsA[i], 0x78, 0x400083C0);
         at = Layout_GetPlace(0x78, s_lamps_AE61C[*(s8 *)Text_GetLanguage()][0]);
         Pane_SetPosXY(&self->lampsA[i], at[0] + i * 13, at[1]);
     }
     for (i = 0; i < 3; i++) {
-        Screen_AttachNode(&self->lampsB[i], (s32)&self->board);
+        Screen_AttachNode(&self->lampsB[i], (void *)&self->board);
         Pane_SetRoot(&self->lampsB[i], 0);
         Picture_Load(&self->lampsB[i], 0x78, 0x40008408);
         at = Layout_GetPlace(0x78, s_lamps_AE61C[*(s8 *)Text_GetLanguage()][1]);
         Pane_SetPosXY(&self->lampsB[i], at[0] + i * 13, at[1]);
     }
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(&self->lampsC[i], (s32)&self->board);
+        Screen_AttachNode(&self->lampsC[i], (void *)&self->board);
         Pane_SetRoot(&self->lampsC[i], 0);
         Picture_Load(&self->lampsC[i], 0x78, 0x40008450);
         at = Layout_GetPlace(0x78, s_lamps_AE61C[*(s8 *)Text_GetLanguage()][2]);
@@ -1201,11 +1187,11 @@ extern "C" void Scoreboard_Build(void *arg0) {
     }
     self->baseImage = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->baseImage, 0x78, 0x40049AFC);
-    Screen_AttachNode(&self->bases, (s32)&self->board);
+    Screen_AttachNode(&self->bases, (void *)&self->board);
     Picture_SetData(&self->bases, SurfBuilder_Build(self->baseImage, 1));
     PLACE_AE61C(&self->bases, 0x78, 0x400489D8);
     for (i = 0; i < 3; i++) {
-        Screen_AttachNode(&self->runner[i], (s32)&self->bases);
+        Screen_AttachNode(&self->runner[i], (void *)&self->bases);
         Picture_Load(&self->runner[i], 0x78, 0x40049B38);
     }
     PLACE_AE61C(&self->runner[0], 0x78, 0x400489CC);

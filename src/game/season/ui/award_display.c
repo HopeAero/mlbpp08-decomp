@@ -1,5 +1,9 @@
 /* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #define L57B958_DEFINED
 #pragma cplusplus on
 class VObj57979C {
@@ -101,7 +105,6 @@ extern void MonthlyAwardDisplay_HideUnavailableMonth(u8 *, s32);
 extern void MonthlyAwardDisplay_DrawCategoryWinner(u8 *, s32, u8 *);
 extern void *Season_GetCalendar(void);
 extern s32 Season_GetMonth(void *);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 struct V57A1A4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
@@ -109,11 +112,9 @@ extern void Pane_Destroy(void *, s32);
 extern s32 WeeklyAward_Get(s32, s32, s32);
 extern s32 MonthlyAwardDisplay_DrawWinnerByRole(void *, s32);
 extern s32 WeeklyAward_GetWeekNumber(void);
-extern void *Memory_New(u32);
 #pragma cplusplus on
 struct V3C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void vf3c(); };
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, void *);
 extern void *lbl_1_data_14B348[];
 extern void Window_AddPicture(void *, s32, u32, s32, s32);
 extern void PaletteWindow_SetPalette(void *, s32, u32);
@@ -717,7 +718,6 @@ extern "C" void SeasonRosterNameRow_ShowEmptyRow(void *arg0) {
 
 #pragma cplusplus on
 extern "C" s32 fn_1_61B3A8(void *);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" s32 lbl_1_data_14B3D0[];
 /* Fills the record holder's portrait or shows the fallback club artwork. */
 extern "C" void RecordPlayerFace_ShowRecordHolder(void *arg0, u8 *arg1) {
@@ -1063,9 +1063,6 @@ extern void SeasonFloatEffect_Update(void);
 extern void SeasonFloatEffect_StartAnimation(void);
 extern void MatchDisplayCounter_Advance(void);
 extern void MatchDisplayCounter_IsRunning(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_TryCast(void);
 extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);

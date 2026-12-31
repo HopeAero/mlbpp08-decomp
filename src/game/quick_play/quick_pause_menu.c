@@ -1,5 +1,9 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
@@ -50,7 +54,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 extern u8 *gMatch;
 extern void *memset(void *, int, u32);
 extern void UpdateTask_Destroy(void *, int);
-void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 extern "C" void *QuickPauseMenu_Create(void *);
 class VObj502128 {
@@ -62,7 +65,6 @@ public:
 class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
 extern void ListCursor_Destroy(void *, s32);
-extern void *Memory_New(u32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern void PictureGroup_Load(void *, s32, u32);
@@ -101,7 +103,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void Memory_Delete(void *);
 extern void *Screen_CreatePanel(s32, s32);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -115,8 +116,6 @@ u8 Player_GetMainPosition();
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound();
-void Sound_PlayEffect(void *, s32);
 extern __declspec(section ".data") u32 lbl_1_bss_204F0;
 
 extern __declspec(section ".data") u32 gSeasonUserInfo;
@@ -127,7 +126,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -260,7 +258,6 @@ typedef struct Entry4E2724 {
 #pragma function_align reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -506,7 +503,6 @@ extern s32 Input_IsCancelPressed(s32);
 
 extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsRightPressed(s32);
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 
@@ -595,7 +591,6 @@ extern "C" void CursorFrame_SetStill(void *, s32);
 
 #pragma cplusplus on
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
@@ -767,7 +762,6 @@ struct LineupBoard_511864 {
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 #define DEL512720(x) if (x) { delete x; x = 0; }
 
 #undef DEL512720

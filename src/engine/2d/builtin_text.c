@@ -1,5 +1,7 @@
 /* Functions from 0x8001F67C to 0x8001FFC8, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VObj8001F7DC {
@@ -34,8 +36,6 @@ extern "C" {
 extern s32 gBuiltinTextTypeId;
 extern void *lbl_8014EAE0[];
 extern s32 gBuiltinTextCount;
-void Memory_DeleteArray(void *);
-void Memory_Delete(void *);
 int BuiltinText_TryCast(int arg0, void *arg1, int *arg2) {
     if (arg1 == &gBuiltinTextTypeId) {
         *arg2 = arg0;
@@ -343,9 +343,6 @@ extern "C" void BuiltinText_DrawGlyph(void *arg0, f32 x, f32 y, f32 s, f32 t) {
 #pragma pop
 
 extern void Node_Insert(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

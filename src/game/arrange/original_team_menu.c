@@ -1,5 +1,13 @@
 /* Functions from 0x00041298 to 0x00048D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 class V46924 {
 public:
@@ -22,10 +30,8 @@ void *OriginalTeamBackground_Destroy(void *, s32);
 
 s32 Screen_GetLayer(void *, s32);
 void Pane_SetRoot(void *, s32);
-void Screen_AttachNode(void *, void *);
 void *Picture_AddFromFile(s32, s32, s32, s32);
 void ListCursor_InitLine(void *, s32, s32, s32);
-void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class VObj41298 {
 public:
@@ -73,22 +79,15 @@ void ListCursor_SetIndex(void *, s32);
 void TeamPanel_SetName(void *, void *);
 void TeamPanel_SetCity(void *, s32);
 extern u8 *Arrange_GetEditedSlot(void);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
-void *Memory_New(u32);
-void Task_Start(void *, void *, s32);
 void ListCursor_Create(void *);
 void PictureList_Create(void *);
-void Picture_Create(void *);
 void Text_Copy(void *, u16 *);
-void Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 void PictureList_Destroy(void *, s32);
 void ListCursor_Destroy(void *, s32);
-void Memory_Delete(void *);
 
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -208,8 +207,6 @@ extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void ListCursor_MoveUp(void *);
 extern "C" void ListCursor_MoveDown(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 }
 #pragma opt_optimizecontrolflow reset
@@ -220,8 +217,6 @@ extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 class C431E4 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
@@ -230,13 +225,7 @@ extern "C" {
 void Math_ClearVec4(void *);
 void *Screen_CreatePanel(s32, s32);
 void Pane_SetPosXY(void *, f32, f32);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void Screen_AttachNode(void *, void *);
-void Picture_SetData(void *, void *);
 u8 *Arrange_GetEditedSlot(void);
-void Picture_Load(void *, s32, s32);
 #define OB(o) (*(C431E4 **)(p + (o)))
 
 }
@@ -407,7 +396,6 @@ void *OriginalTeamMenu_GetModeData(void *arg0) {
 extern "C" s32 ModelFiles_ReleaseList(...);
 extern "C" s32 ModelFiles_ReleaseMemory(...);
 extern "C" s32 ModelFiles_HasMemory(...);
-extern "C" s32 Task_Kill(...);
 class D454B8 {
 public:
     virtual ~D454B8();
@@ -776,10 +764,6 @@ extern "C" void OriginalTeamMenu_BuildParts(void *arg0) {
 #pragma cplusplus reset
 
 void *GameRoot_GetScreenLayer(void);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void Picture_SetData(void *, void *);
 #pragma cplusplus on
 /* Creates the picture that slides behind the uniforms. */
 extern "C" void OriginalTeamMenu_BuildBackground(u8 *arg0) {
@@ -823,13 +807,8 @@ __declspec(section ".rodata") static Tbl46330 lbl_1_rodata_2E40 = { { { 0x400425
 extern void *OriginalTeamMenu_GetModeData(void *);
 extern int OriginalTeamMenu_GetMode(int *);
 extern s32 OriginalTeamMenu_HasClub(void *);
-extern void Picture_Load(void *, s32, s32);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
 extern void Pane_SetPos(void *, void *);
 extern void *Pane_GetPos(void *);
-extern void Picture_SetData(void *, void *);
 extern void ListCursor_InitLine(void *, s32, s32, s32);
 #pragma use_lmw_stmw on
 class Spr46330 {
@@ -1029,7 +1008,6 @@ extern "C" void OriginalTeamMenu_BuildExpansionTitle(void *arg0) {
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec46A68;
 typedef struct { u8 pad[0x3A98]; void *a[2]; } S46A68;
 extern "C" {
-void *Engine_GetGraphics(void);
 s32 Screen_GetPixelWidth(void *);
 s32 Screen_GetPixelHeight(void *);
 s32 Layout_GetWidth(void);
@@ -1473,7 +1451,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const u8 lbl_1_rodata_2EB0[16] = { 66, 236, 0, 0, 62, 14, 250, 53, 0, 0, 0, 20, 0, 0, 0, 0 };
 void *lbl_1_data_4338[58] = {
     0, 0, (void *)OriginalTeamMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,

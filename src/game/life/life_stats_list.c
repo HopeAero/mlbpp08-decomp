@@ -1,5 +1,8 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "pair.h"
 s32 Life_IsPitcher(void);
 #pragma cplusplus on
@@ -24,7 +27,6 @@ struct EmptyPos { f32 v[4]; EmptyPos() {} } __attribute__((aligned(16)));
 #define newScrollPos(x, y) (((const ScrollPos &(*)(const EmptyPos &, f32, f32))Math_SetPoint)(EmptyPos(), x, y))
 extern "C" Pos4CD480 *Math_SetPoint(void *, f32, f32);
 #pragma cplusplus reset
-void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 extern "C" {
 }
@@ -46,22 +48,17 @@ extern "C" s32 *LifeStatsSectionList_FindEntry(void *, u32);
 extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 
-extern void *Memory_New(u32);
 extern void Pane_Create(void *);
-extern void *Task_Start(void *, void *, s32);
 extern void *lbl_1_data_13F064[];
 void *LifeStatsSectionList_Init(void *);
 void UpdateTask_End_4B1C(void *);
 
-extern void UpdateTask_Create(void*);
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
 void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
-extern void UpdateTask_Destroy(void *, int);
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -323,7 +320,6 @@ static inline void call10_4CD708(void *o, int a) { ((C4CD708V *)o)->v10(a); }
 
 extern "C" void *DaySimulator_FindNextGame(void);
 extern "C" void *Season_GetUserTeam(void);
-extern "C" void *Memory_NewInHeap(s32, s32);
 static inline void *Get4CE1F8(void *arg0) {
     if (*((u8 *)arg0 + 0x78) != 0) {
         return DaySimulator_FindNextGame();
@@ -367,7 +363,6 @@ extern "C" void *LifeStatsList_New(void *arg0, s32 arg1, s32 arg2) {
 /* Gives the long list with all the tables of statistics its starting values. */
 void *LifeStatsList_Create(void *arg0) {
     extern void *lbl_1_data_13F030[];
-    extern void UpdateTask_Create(void *);
     extern void Pane_Create(void *);
     extern void *LifeStatsSectionList_Create(void *);
     extern void Vec2_InitZero(void *);
@@ -880,8 +875,6 @@ extern "C" void *LifeStatsSectionList_DestroyBlock(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 s32 listPlace_4CF040[2] = { 0x40021b70, 0x40021b74 };
 void *lbl_1_data_13F030[13] = {
     0, 0, (void *)LifeStatsList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)LifeStatsList_Update,

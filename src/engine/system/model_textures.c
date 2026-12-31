@@ -1,16 +1,15 @@
 /* Functions from 0x8005E4C4 to 0x8005F370. */
 #include "common.h"
+#include "engine/memory.h"
 
 extern u8 gModelTexturesTypeTag[4];
 int TextureSource_QueryType(int, void*, int*);
 
-void *Memory_New(s32);
 
 void TextureSource_Init(void *);
 extern void *lbl_80168998[];
 extern s32 gModelTexturesCount;
 
-extern void Memory_Delete(void *);
 
 
 #pragma optimization_level 3
@@ -37,7 +36,6 @@ extern void Memory_Delete(void *);
 #pragma opt_propagation off
 #pragma opt_propagation reset
 void *NullTextures_Get(void) {
-    void *Memory_New(s32);
     void TextureSource_Init(void *);
     extern u32 gNullTextures;
     extern s32 gModelTexturesCount;
@@ -64,7 +62,6 @@ void *NullTextures_Get(void) {
 }
 
 void *DefaultTextures_Get(void) {
-    void *Memory_New(s32);
     void TextureSource_Init(void *);
     extern u32 gDefaultTextures;
     extern s32 gModelTexturesCount;
@@ -126,7 +123,6 @@ void* ModelTextures_Init(void** arg0) {
 }
 
 void *ModelTextures_Destroy(register void *arg0, s32 arg1) {
-    void Memory_Delete(void *);
     M2C_UNK TextureSource_Destroy(void *, s32);
     extern u32 gNullTextures;
     extern u32 gDefaultTextures;
@@ -143,7 +139,6 @@ void *ModelTextures_Destroy(register void *arg0, s32 arg1) {
 }
 
 void *NullTextures_Destroy(register void *arg0, s32 arg1) {
-    void Memory_Delete(void *);
     M2C_UNK TextureSource_Destroy(void *, s32);
     extern u32 gNullTextures;
     extern u32 gDefaultTextures;
@@ -170,7 +165,6 @@ void NullTextures_Apply(void) {
 }
 
 void *DefaultTextures_Destroy(register void *arg0, s32 arg1) {
-    void Memory_Delete(void *);
     M2C_UNK TextureSource_Destroy(void *, s32);
     extern u32 gNullTextures;
     extern u32 gDefaultTextures;

@@ -1,5 +1,10 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "unk8003E330.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
@@ -72,9 +77,6 @@ extern int SeasonCheer_GetMotion(void *, void *);
 extern int SeasonCheer_GetPose(void *, void *);
 extern int SeasonCheer_GetCharacter(void *, void *);
 extern void CheerPanel_SetMessage(void *, f32, int, int, int, int, int);
-extern void UpdateTask_Create(void *);
-extern void UpdateTask_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern s32 SlideGroup_IsOver(void *);
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
 typedef struct T163130Dst { s32 a, b, c, d; } T163130Dst;
@@ -108,10 +110,7 @@ public:
     virtual void vf40(void *);
 };
 #pragma cplusplus reset
-extern void *Memory_New(int);
-extern void *Task_Start(void *, void *, s32);
 extern void *CheerTask_Create(void *);
-extern void Task_Kill(void *);
 
 extern int memset();
 
@@ -121,8 +120,6 @@ extern int memset();
 
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 
@@ -473,7 +470,6 @@ extern "C" void CheerTask_TryShow(u8 *arg0) {
     }
 }
 #pragma opt_propagation reset
-extern "C" void UpdateTask_Create(void *);
 extern "C" void *lbl_1_data_163230[];
 extern "C" void CheerTaskSteps_Init(s32 *);
 extern "C" void CheerTaskSteps_SetOwner(int *, int);
@@ -718,8 +714,6 @@ extern "C" void CheerTaskSteps_Run(void *p, void *arg1, s32 arg2) {
 extern void *gGameState[];
 extern s32 lbl_1_bss_2311C;
 extern u8 gMem1Heap[32];
-extern void Memory_Free(void *);
-extern void *Heap_Alloc(void *, s32, s32);
 s32 GameState_Allocate(void) {
     if (gGameState[0] != 0) {
         Memory_Free(gGameState[0]);
@@ -739,7 +733,6 @@ s32 GameState_Allocate(void) {
 }
 
 void GameState_Free(void) {
-    extern void Memory_Free(void*);
     if (gGameState[0] != 0) {
         Memory_Free(gGameState[0]);
         gGameState[0] = 0;
@@ -752,8 +745,6 @@ u8 Match_GetGameMode_6D3988(void) {
 
 #pragma cplusplus on
 
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_163230[8] = {
     0, 0, (void *)CheerTask_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)CheerTask_Update, (void *)fn_1_6D319C,
     (void *)CheerTask_Init

@@ -1,5 +1,9 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V9183CObj {
@@ -47,9 +51,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -87,7 +88,6 @@ extern "C" void FormIcon_SetPicture(void *, u8);
 #pragma cplusplus reset
 extern void Screen_AttachNode(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Memory_Delete(void *);
 extern u8 *gMatch;
 extern void *InningBreakBoard_Create(void *, void *);
 extern void InningBreakBoard_Build(void *);
@@ -100,8 +100,6 @@ extern void fn_1_A4BE8(void);
 extern void InningBreakBoard_UpdateSlideOut(void *);
 extern s32 lbl_1_bss_1E138;
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void UpdateTask_Destroy(void*, int);
-extern void *UpdateTask_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -137,18 +135,7 @@ extern void *UpdateTask_Create(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern s16 *Layout_GetPlace(s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
-
-#pragma cplusplus on
-extern "C" void Picture_SetData(void *, void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -198,11 +185,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-
-#pragma cplusplus reset
-
 #pragma fp_contract off
 #pragma opt_common_subs off
 
@@ -231,7 +213,6 @@ extern "C" void *SurfBuilder_Create(s32);
 
 #pragma cplusplus off
 #pragma function_align 4
-void SurfBuilder_AddFromFile(void *, s32, s32);
 
 #pragma cplusplus reset
 #pragma function_align reset
@@ -253,9 +234,6 @@ extern "C" {
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
-
-extern void *SurfBuilder_Create(s32);
-extern void Picture_SetData(void *, void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -427,9 +405,6 @@ extern u8 *gMatch;
 
 #pragma use_lmw_stmw reset
 
-void *SurfBuilder_Create(s32);
-void Picture_SetData(void *, void *);
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -438,8 +413,6 @@ void Picture_SetData(void *, void *);
 #pragma push
 #pragma opt_propagation off
 void NumberText_SetValue(void *, s32, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void Picture_SetData(void *, void *);
 extern u8 *gMatch;
 #pragma cplusplus on
 class VA0DC4 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); };
@@ -955,8 +928,6 @@ s32 InningBreakBoard_IsMoving(s32 *arg0) {
 }
 
 extern void UpdateTask_End_4B1C(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 f32 lbl_1_data_B660 = 50.0f;
 f32 lbl_1_data_B664 = 50.0f;
 void *lbl_1_data_B668[8] = {

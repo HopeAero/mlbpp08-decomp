@@ -1,5 +1,8 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
@@ -7,7 +10,6 @@
 extern "C" {
 }
 #pragma cplusplus reset
-extern void Memory_DeleteArray(void *);
 typedef struct {
     u8 *cont;
     u32 idx;
@@ -35,8 +37,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     return *(u16 *)(node + 0xC + off * 2);
 }
 extern void *memset(void *, int, u32);
-void Screen_AttachNode(void *, void *);
-extern void *Memory_NewInHeap(s32, s32);
 extern void *lbl_1_data_141F80[];
 extern void TextBase_Create(void *);
 extern void Picture_SetLinearFilter(void *, s32);
@@ -48,7 +48,6 @@ struct V4EE3F0 {
     virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual s32 vf44(s32, u16);
 };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern void PictureGroup_Load(void *, s32, u32);
@@ -87,7 +86,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void Memory_Delete(void *);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -106,7 +104,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -231,7 +228,6 @@ typedef struct Entry4E2724 {
 #pragma function_align reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -465,7 +461,6 @@ struct TextSprite_4EE554 {
     u16 textWidth, textHeight;  /* 0x180 */
 };
 typedef struct TextSprite_4EE554 TextSprite_4EE554;
-extern void *Memory_NewArrayInHeap(s32, s32);
 extern void Text_LoadCommonColors(void *);
 /* gets the memory for a text of up to that many letters and loads the letters' picture and its colours */
 s32 CardText_Allocate(TextSprite_4EE554 *self, s32 maxLetters, u16 colour) {
@@ -641,8 +636,6 @@ void CardText_PlaceLetters(TextSprite_4EE554 *self, u16 *text, s32 count) {
 extern void Screen_AttachNodeAt(void);
 extern void Text_Draw(void);
 extern void CardText_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

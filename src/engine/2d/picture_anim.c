@@ -1,5 +1,6 @@
 /* Functions from 0x8001FFD4 to 0x80020654. */
 #include "common.h"
+#include "engine/memory.h"
 
 extern void *lbl_8014EB20[];
 
@@ -19,7 +20,6 @@ void Sound_Create(void *arg0) {
 }
 
 void *Sound_Destroy(void *arg0, s32 arg1) {
-    void Memory_Delete(void *);
     if (arg0 != 0) {
         M2C_FIELD(arg0, void ***, 0) = lbl_8014EB20;
         if (arg1 > 0) {
@@ -218,7 +218,6 @@ void *PictureAnim_ResolveData(s32 arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -253,7 +252,6 @@ struct Color_8002183C {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-extern void Memory_Delete(void *);
 
 #pragma function_align 4
 #pragma function_align reset

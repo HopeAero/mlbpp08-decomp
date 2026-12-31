@@ -1,5 +1,12 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Pair497930 {
@@ -41,8 +48,6 @@ typedef struct Unk4A2CB4 {
 } Unk4A2CB4;
 int ListCursor_DidMove(void *);
 int ListCursor_DidWrap(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 int ListCursor_GetIndex(void *);
 
 #pragma cplusplus on
@@ -52,15 +57,10 @@ struct Obj48AEAC {
     virtual void vf28(s32); virtual void vf2C(s32); virtual void vf30(s32);
 };
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
-extern void *Memory_NewInHeap(int, int);
 extern s32 Life_GetHistoryCount(void);
 extern u32 *Life_GetHistoryEntry(s32);
-extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void ListCursor_Create(void *);
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 #include "unk8003E330.h"
@@ -79,8 +79,6 @@ static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
     }
     return 0;
 }
-void* Memory_New(s32);
-extern void Screen_AttachNode();
 #pragma cplusplus on
 struct VObj3C {
     virtual void vf08();
@@ -100,7 +98,6 @@ struct VObj3C {
 };
 #pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -150,7 +147,6 @@ struct It483C3C {
 };
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
@@ -291,7 +287,6 @@ static inline s32 fn_1_489C70_HasKey(Unk4A2CB4 key) {
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -360,7 +355,6 @@ extern "C" {
 extern void *Life_GetHomeItem(s32);
 extern u16 *Life_GetEquippedItem(s32);
 extern s32 Life_CountHomeItems(void);
-extern void *Memory_NewInHeap(int, int);
 extern u32 lbl_1_data_13A84C[];
 }
 static inline int Grow490130(L490130 *list) {
@@ -693,8 +687,6 @@ typedef struct { u8 d[0x120]; } Vec491E1C;
 
 #pragma cplusplus on
 
-extern "C" void *SurfBuilder_Create(u32);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 #pragma cplusplus on
 
 #pragma cplusplus reset
@@ -704,10 +696,7 @@ extern "C" s16 *Layout_GetPlace(s32, s32);
 #pragma cplusplus on
 extern "C" s32 FileData_LoadPalette();
 extern "C" {
-extern void SurfBuilder_Clear(void *);
 extern s32 LifeItem_GetPicture(s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 
 }
 #pragma cplusplus reset
@@ -904,7 +893,6 @@ void LifeCommandBar_ClearRow(u8 *arg0, int arg1) {
     *(s32 *)(p + 0x1E4) = -1; *(u8 *)(p + 0x1E8) = 0;
     *(s32 *)(p + 0x1EC) = -1; *(u8 *)(p + 0x1F0) = 0;
 }
-void SurfBuilder_AddFromFileAt(void *, s32, u32, s16, s16);
 void *ComposedPictureHolder_Get(void *);
 u32 lbl_1_data_13C4D0[20] = {
     0x40000DC8, 0x40000DC8, 0x40000FC0, 0x40000E10, 0x40000F78, 0x40000F78, 0x40001008, 0x40000F78, 0x40000B88, 0x40000BD0,
@@ -1061,9 +1049,6 @@ extern "C" void *LifePlayerBox_New(void *arg0, void *arg1) {
 }
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

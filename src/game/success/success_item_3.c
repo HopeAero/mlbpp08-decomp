@@ -1,5 +1,7 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 /* a picture and the place where it is drawn */
@@ -98,7 +100,6 @@ extern void *Picture_AddEmpty(void *);
 extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern s32 SuccessStage_Get(void);
 extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
-extern void Memory_Delete(void *);
 extern s32 Rand_Range(s32);
 typedef struct { u8 hi : 2; u8 f26 : 1; u8 lo : 5; } Flags2C2D;
 typedef struct { u8 hi : 1; u8 f25 : 1; u8 lo : 6; } Flags13A_1ED358;
@@ -161,7 +162,6 @@ extern "C" void SuccessWindow_DestroyCursor(void);
 extern "C" void SuccessWindow_SetState(void);
 extern "C" void SuccessWindow_StartSlide(void);
 extern "C" void SuccessWindow_UpdateSlides(void);
-extern "C" void UpdateTask_TryCast(void);
 
 #pragma cplusplus reset
 
@@ -514,7 +514,6 @@ void* SuccessItemMenu_Destroy(void* arg0, int arg1) {
 void SuccessItemMenu_ForgetChild(void *arg0, void *arg1) {
     extern s32 fn_1_B84E0(void *);
     extern void Task_GetCaller(void);
-    extern void UpdateTask_OnMessage(void *, void *);
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
         p = ((void *(*)(void))Task_GetCaller)();
@@ -1756,7 +1755,6 @@ void SuccessItemMenu_UpdateMessage(void * p_);
 
 #pragma cplusplus on
 
-extern "C" void UpdateTask_OnMessage(void *, void *);
 MenuCallback lbl_1_data_50598[14] = {
     0, 0, (MenuCallback)SuccessItemMenu_Destroy, (MenuCallback)UpdateTask_TryCast,
     (MenuCallback)SuccessItemMenu_ForgetChild, (MenuCallback)SuccessItemMenu_Update,

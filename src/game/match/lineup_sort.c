@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -83,7 +84,6 @@ struct PmfWrap302040 {
 #pragma pop
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *Memory_New(u32);
 extern "C" void *ModelNode_Init(void *obj);
 static inline void *NewModel315FE8(void) {
     void *p = Memory_New(0x110);
@@ -131,7 +131,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -168,11 +167,6 @@ static inline s32 Ovl1E8Ok(void) {
 }
 void **LineupChange_Create(void **);
 int LineupChange_Destroy(int, int);
-extern void Memory_Delete(void *);
-
-extern void Memory_Delete(void *);
-
-void *Memory_New(u32);
 
 #pragma dont_inline on
 
@@ -349,8 +343,6 @@ inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 
 #pragma dont_inline reset
 
-void *Memory_New(u32);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -406,11 +398,6 @@ extern u8 *gAtBat;
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
-#pragma cplusplus on
-extern "C" void *Memory_New(u32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -610,7 +597,6 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 
 #pragma cplusplus on
 extern "C" {
-void *Memory_New(u32);
 }
 
 extern "C" {

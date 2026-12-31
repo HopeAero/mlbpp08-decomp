@@ -1,5 +1,6 @@
 /* Functions from 0x0057C428 to 0x00587F4C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #include "pair.h"
 #pragma cplusplus on
 extern "C" {
@@ -36,7 +37,6 @@ extern "C" void MatchPlayerRecordCache_ClearForMatch(void);
 /* list refreshed by TeamPlayerInfoList_DrawVisibleRows: eleven visible rows, picture ids in pack 0xC1E */
 extern void *GridScrollList_GetNode(void *);
 extern u8 PlayerTable_GetStamina(u16);
-extern void Memory_Delete(void *);
 extern void *Season_GetMode(void);
 extern u8 lbl_1_data_14BB30[16];
 typedef struct Unk4D8540 {

@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
 
 extern void Task_Kill(void *);
 extern void GreatAmericanPark_StartSmoke(void *);
@@ -246,7 +247,6 @@ extern "C" void fn_1_6E5CEC(void);
 extern "C" void fn_1_6F6984(void *arg0, s32 arg1);
 extern "C" void fn_1_6F698C(void *arg0, s32 arg1);
 extern "C" s32 fn_1_6F6994(s32 arg0, s32 arg1);
-extern "C" void UpdateTask_TryCast(void);
 u32 lbl_1_data_165430[3] = { 0, 36, 0 };
 u32 lbl_1_data_16543C[3] = { 0, 44, 0 };
 

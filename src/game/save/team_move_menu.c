@@ -1,5 +1,13 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef struct { u32 v[2]; } Ids2E7F7C;
@@ -36,11 +44,9 @@ extern s32 TeamMoveMenu_GetBlankTeam(s32);
 struct VObj2E5244 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
 typedef struct { s32 a, b, c; } Tri2E4E38;
-extern void Picture_Load(void *, s32, s32);
 void TeamMoveList_InitCell(s32 *arg0);
 typedef struct { s32 v[5]; } Ids2E2BAC;
 extern void *Screen_GetLayer(void *, s32);
-extern void Screen_AttachNode(void *, void *);
 extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, s32, u32);
 extern void *Screen_GetTransitions(void *);
@@ -83,7 +89,6 @@ static inline void V16D_set(V16D *d, const V12D *s) {
     d->b = s->b;
     d->c = s->c;
 }
-extern void Screen_AttachNode();
 #pragma cplusplus on
 struct Cls302040 {
     void f0(); void f1(); void f2(); void f3();
@@ -112,10 +117,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[3] = d;
 }
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern s32 Popup_Get();
 extern s32 fn_1_B8908();
@@ -145,7 +146,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F04[2];
 extern __declspec(section ".data") s32 lbl_1_bss_11F00;
 extern __declspec(section ".data") u32 lbl_1_bss_11EF8[9];
 extern __declspec(section ".data") u32 lbl_1_bss_11EC8[11];
-extern void *Memory_New(u32);
 /* One 0xE4-byte record; its last part has a constructor (Player_ClearAbilities) and a destructor (Traits_Destroy). */
 typedef struct { u8 pad0[0x7C]; u8 unk7C[0x68]; } Rec2ED044;
 /* The object gEditSession points to. */
@@ -163,7 +163,6 @@ typedef struct {
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -183,7 +182,6 @@ struct Outer2ED15C {
 };
 #pragma always_inline reset
 #pragma cplusplus reset
-extern void Picture_SetData(void *, void *);
 extern void *TeamMoveMenu_Create(void *);
 extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
@@ -200,7 +198,6 @@ static inline s32 Ovl1E8Ok(void) {
     }
     return 0;
 }
-extern void Memory_Delete(void *);
 
 typedef struct Unk8003E330 {
     void* unk0;
@@ -222,10 +219,6 @@ extern "C" void Screen_Update(void *);
 
 
 extern "C" void Screen_AddHelpItem(void *, s32);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void *Screen_CreateButtonIcon(void *, s32);
 static inline s32 PageDigits(s32 x) {
     s32 digits = 1;
@@ -243,8 +236,6 @@ extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
 
 #pragma cplusplus reset
 
@@ -264,7 +255,6 @@ Unk8003E330* PasswordNameScreen_Create(Unk8003E330* arg0) {
 }
 
 extern void NameScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern void fn_1_217904(void *);
 extern void NameKeyboard_Release(void *);
 s32 PasswordNameScreen_Destroy(s32 arg0, int arg1) {
@@ -284,7 +274,6 @@ void PasswordNameScreen_Release(void *arg0) {
 }
 
 extern void Screen_RunState(void *);
-void *Task_Start(void *, void *, s32);
 
 void PasswordNameScreen_LoadFiles(void *arg0) {
     Screen_SetState(arg0, 3);
@@ -1159,7 +1148,6 @@ extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 void *lbl_1_data_73D60[62] = {
     0, 0, (void *)PasswordNameScreen_Destroy, (void *)UpdateTask_TryCast, (void *)KeyboardScreen_ReceiveKey, (void *)PasswordNameScreen_RunState,
     (void *)PasswordNameScreen_Release, (void *)PasswordNameScreen_Init, (void *)NameScreen_AreFilesLoaded, (void *)PasswordNameScreen_LoadFiles,
@@ -1251,8 +1239,6 @@ extern "C" s32 Input_IsTeamLeftPressed(s32);
 extern "C" s32 Input_IsGroupRightPressed(s32);
 extern "C" s32 Input_IsGroupLeftPressed(s32);
 extern "C" s32 Input_IsPressed(s32, s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void TeamMoveMenu_ShowCursors(void *);
 #pragma dont_inline off
 static inline void toggleList_2E2F90(Screen_2E22FC *self, s32 list) {
@@ -1464,8 +1450,6 @@ void TeamMoveMenu_MoveUp(u8 *arg0) {
     extern void ListCursor_SetIndex(void *, s32);
     extern s32 TeamMoveMenu_GetCursorList(void *);
     extern void TeamMoveMenu_ShowCursors(void *);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     s32 prev = ListCursor_GetIndex(arg0 + 0x293C);
     ListCursor_MoveUp(arg0 + 0x293C);
     if ((ListCursor_GetIndex(arg0 + 0x293C) >= 0xC && ListCursor_GetIndex(arg0 + 0x293C) <= 0x13)
@@ -1490,8 +1474,6 @@ void TeamMoveMenu_MoveDown(u8 *arg0) {
     extern void ListCursor_SetIndex(void *, s32);
     extern s32 TeamMoveMenu_GetCursorList(void *);
     extern void TeamMoveMenu_ShowCursors(void *);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     s32 prev = ListCursor_GetIndex(arg0 + 0x293C);
     ListCursor_MoveDown(arg0 + 0x293C);
     if ((ListCursor_GetIndex(arg0 + 0x293C) >= 0xC && ListCursor_GetIndex(arg0 + 0x293C) <= 0x13)
@@ -1522,8 +1504,6 @@ void TeamMoveMenu_MoveRight(u8 *arg0) {
     extern void ListCursor_SetIndex(void *, s32);
     extern s32 TeamMoveMenu_GetCursorList(void *);
     extern void TeamMoveMenu_ShowCursors(void *);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     ListCursor_MoveRight(arg0 + 0x293C);
     if ((ListCursor_GetIndex(arg0 + 0x293C) >= 0xC && ListCursor_GetIndex(arg0 + 0x293C) <= 0x13)
         || (ListCursor_GetIndex(arg0 + 0x293C) >= 0x20 && ListCursor_GetIndex(arg0 + 0x293C) <= 0x27)) {
@@ -2277,7 +2257,6 @@ extern "C" void TeamMoveMenu_BuildCells(S2E2480 *self);
 extern "C" void TeamMoveMenu_BuildTabs(u8 *arg0);
 extern "C" void TeamMoveMenu_BuildCursors(u8 *arg0);
 extern "C" void TeamMoveMenu_BuildDialog(void *arg0);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void *SavedPlayerBrowser_New(void *);
 /* builds the screen: panels, headers, the arrows of each list and their pictures */
 #pragma cplusplus on
@@ -2287,7 +2266,6 @@ extern "C" void TeamMoveMenu_BuildCells(S2E2480 *self);
 extern "C" void TeamMoveMenu_BuildTabs(u8 *arg0);
 extern "C" void TeamMoveMenu_BuildCursors(u8 *arg0);
 extern "C" void TeamMoveMenu_BuildDialog(void *arg0);
-extern "C" void Picture_SetData(void *, void *);
 struct Pair_2E536C { u32 v[2]; };
 /* the pictures of the arrows: two for each list */
 struct Images_2E536C {

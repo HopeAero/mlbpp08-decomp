@@ -1,4 +1,5 @@
 #include "common.h"
+#include "engine/memory.h"
 typedef struct { f32 r, g, b, a; } Color80060C60;
 static Color80060C60 lbl_802B5910 = {0}; static Color80060C60 lbl_802B5920[2] = {0}; static Color80060C60 lbl_802B5940 = {0};
 extern s32 gGraphics;
@@ -57,7 +58,6 @@ void ModelRender_BeginPass(s32 arg0, s32 arg1) {
 extern s32 gModelRenderCount;
 extern void *lbl_80168A48[];
 extern u8 lbl_8031A080[8];
-void Memory_Delete(void *);
 void ModelRender_EndPass(void *arg0) {
     extern s32 gCurrentModelRender;
     extern s32 gModelRenderPass;

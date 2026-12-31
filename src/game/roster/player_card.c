@@ -1,8 +1,11 @@
 /* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 
 extern void Picture_Destroy(void *, s32);
-extern void UpdateTask_Destroy(void *, s32);
 
 typedef struct UnkBits_1_A38 {
     u32 unk0;
@@ -456,8 +459,6 @@ typedef struct SBits_1_A10 {
     u32 b : 21;
 } SBits_1_A10;
 
-extern void Memory_Delete(void *);
-void* Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 struct VObjAE8 {
     virtual void vf00();
@@ -1847,7 +1848,6 @@ extern "C" void* PlayerCard_CreateIn(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32
 #pragma dont_inline on
 struct UnkBits_1_1804;
 extern "C" {
-void UpdateTask_Create(void *);
 void Picture_Create(void *);
 u8 *Text_GetLanguage(void);
 void Player_SetSavedName(void *, void *);
@@ -2418,8 +2418,6 @@ void *Player_Destroy(void *arg0, int arg1) {
 class V1AEC { public: virtual ~V1AEC(); };
 extern "C" {
 void Picture_Destroy(void *, s32);
-void UpdateTask_Destroy(void *, s32);
-void Memory_Delete(void *);
 void *Player_Destroy(void *arg0, int arg1);
 }
 #define P(o) (*(V1AEC **)(self + (o)))
@@ -2486,8 +2484,6 @@ extern "C" void *PlayerCard_Destroy(u8 *self, s32 flag) {
 /* Turns the page of the player card when the user presses minus. */
 extern "C" void PlayerCard_Update(Obj3F64 *arg0) {
     extern s32 Input_IsMinusPressed(void *);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     extern void PitchChart_SetStopped(void *, u8);
     if (Input_IsMinusPressed(arg0->controller) != 0 &&
         arg0->inputLocked != 1) {
@@ -3557,8 +3553,6 @@ void Screen_DetachNode(void *arg0) {
 
 #pragma dont_inline on
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 const s32 lbl_1_rodata_8[8] = { 12, 12, 11, 10, 9, 8, 7, 6 };
 s32 lbl_1_data_300[2] = { 0x4001d050, 0x4001d098 };
 void *lbl_1_data_308[8] = {

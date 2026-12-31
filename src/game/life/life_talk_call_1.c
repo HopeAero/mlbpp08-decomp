@@ -1,5 +1,8 @@
 /* Functions from 0x00459894 to 0x0045FD04 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "pair.h"
 
 #pragma cplusplus on
@@ -45,8 +48,6 @@ extern void LifeItemEntry_Create(void *);
 extern void LifeItemEntry_Copy(void *, void *);
 extern s32 LifeItem_GetPrice(s32);
 extern __declspec(section ".data") u32 gLifeTalkCallContact;
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 extern s32 LifeTalkCall_GetNumber(s32 *, s32);
 void LifeTalkFriendCall_SetNumber(void *, s32);
 void Life_AddEnergy(s32);
@@ -124,7 +125,6 @@ Unk8003E330* LifeTalkFriendCall_Create(Unk8003E330* arg0) {
 #pragma dont_inline reset
 
 extern void TalkCall_Destroy(void *, int);
-extern void Memory_Delete(void *);
 s32 LifeTalkFriendCall_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         TalkCall_Destroy((void *)arg0, 0);
@@ -611,8 +611,6 @@ extern void LifeTalkOtherCall_New(void);
 extern void fn_1_5E776C(void);
 extern void fn_1_5E7770(void);
 extern void TalkCall_IsDone(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *gLifeTalkActions[256] = {
     (void *)LifeTalkComputerCall_New, 0, 0, (void *)LifeTalkFriendCall_New, (void *)0x1, (void *)0x1, (void *)LifeTalkFriendCall_New,
     (void *)0x2, (void *)0x2, (void *)LifeTalkContractCall_New, (void *)0x3, (void *)0x3,

@@ -1,5 +1,10 @@
 /* Functions from 0x00251F60 to 0x002579D0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
 #include "engine/2d/pane.h"
 
 #pragma cplusplus on
@@ -108,8 +113,6 @@ static inline void fn_1_254354_set(void *arg0, s32 arg1) {
     Picture_SetData(arg0, arg1);
 }
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 
@@ -123,7 +126,6 @@ extern void *Screen_CreatePanel(void *, s32);
 
 #pragma cplusplus on
 extern "C" void *PauseLineup_GetButtonPicture(s32);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" void fn_1_82174(void *, s32);
 extern "C" void ListCursor_DisableEntry(void *, s32);
@@ -270,9 +272,6 @@ s16 PlayerPlate_GetWidth(void);
 void *FormIcon_New(void *, void *);
 void *WarmUpGauge_New(void *);
 void *PlayerRow_New(void *, void *, s32, s32);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
 void *CursorFrame_New(void *, s32);
 void CursorFrame_SetStill(void *, s32);
 void *LineupMenu_GetTeamLogo(void *);
@@ -1426,7 +1425,6 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_F68F0(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_64D48[110] = {
     0, 0, (void *)PitchingSubMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)PitchingSubMenu_Release, (void *)PitchingSubMenu_Init, (void *)Screen_AreFilesReady,

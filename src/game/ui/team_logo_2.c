@@ -1,14 +1,14 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
-extern void Memory_Delete(void *);
 extern void *lbl_1_data_63850[];
-extern void Picture_SetData(void *, void *);
 extern void *TextBase_Create(void *);
 
 extern s32 Text_GetLength();
-extern void *Memory_NewArray(u32);
 extern void *memset(void *, int, u32);
 extern const u16 lbl_1_rodata_14CF4;
 /* One letter of a text sprite: corners, texture coordinates and color. */
@@ -47,8 +47,6 @@ typedef struct TextSprite {
     u8 fixedLength;
 } TextSprite;
 extern void TextBase_Destroy(void *, s32);
-extern void *Memory_NewInHeap(int, int);
-extern void Memory_DeleteArray(void *);
 
 #pragma auto_inline off
 
@@ -292,9 +290,6 @@ typedef struct S23E4EC {
     void *verts; void **tex0; void **tex1; s32 n; u8 p140[8]; u16 m; u8 p14A[0x178 - 0x14A];
     s32 kind; s32 n0; s32 n1;
 } S23E4EC;
-void Picture_SetData(void *, void *);
-void *Memory_NewArray(u32);
-void Memory_DeleteArray(void *);
 /* Makes room for the letters of a team name and loads its picture and palettes. */
 s32 NameText_Init(S23E4EC *s, s32 n, u16 m) {
     s->n = n;
@@ -533,12 +528,9 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Text_Draw(void);
 extern "C" void fn_1_1B7688(void);
 extern "C" void fn_1_4D364(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
 void *lbl_1_data_63850[18] = {
     0, 0, (void *)NameText_Destroy, (void *)Picture_TryCast, (void *)fn_1_4D364, (void *)Pane_Draw,

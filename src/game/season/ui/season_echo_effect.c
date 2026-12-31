@@ -1,5 +1,9 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
@@ -27,7 +31,6 @@ extern s32 PitchingRecord_GetWildPitches(void *);
 extern void SeasonAnimatedPicture_PlacePicture(void *, s32, s32, s32);
 extern void *SeasonAnimatedPicture_GetLayoutId(void *);
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
-extern void Picture_Load(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 extern s32 SeasonAnimatedPicture_GetPlaceIndex(void *);
 extern void MatchStat_Get(void *, s32);
@@ -38,7 +41,6 @@ extern void (*gDerivedMatchStats[4])(void *, s32);
 typedef struct { s32 a, b, c; } Words3_5739;
 extern f32 TimedValue_GetCurrentValue(void *);
 extern void *SeasonAnimatedPicture_GetPicture(void *);
-extern void Node_SetAlpha(void *, f32);
 static inline void cp573174(void *dst, void *src) {
     *(Words3_5739 *)dst = *(Words3_5739 *)src;
 }
@@ -90,8 +92,6 @@ extern void Picture_SetRenderState(void *, void *);
 extern void SeasonAnimatedPicture_UpdateIdle(void *);
 extern void SeasonAnimatedPicture_Update(void *);
 extern void *SeasonAnimatedPicture_GetTimer();
-extern void Memory_Delete(void *);
-void *Memory_New(u32);
 #pragma cplusplus on
 class Unk53CD88 {
 public:
@@ -127,9 +127,6 @@ class Vt56E490Dtor {
 public:
     virtual void vf08(s32);
 };
-extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void *Memory_New(u32);
-extern "C" void Memory_Delete(void *);
 class Unk572FA4 {
 public:
     char pad[0xFC];
@@ -160,7 +157,6 @@ extern struct Data148238 { s32 pad[4]; s32 a[12]; s32 b[0x28]; s32 c[8]; s32 d[8
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void Picture_Load(void *, s32, s32);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -188,7 +184,6 @@ extern "C" void Picture_Load(void *, s32, s32);
 
 #pragma cplusplus reset
 
-void *Memory_New(u32);
 
 #pragma cplusplus on
 
@@ -673,8 +668,6 @@ s32 PitchingRecord_GetInningsPoints(const Player57363C *arg0) {
     r = PitchingRecord_GetOuts((void *)arg0) / 3;
     return (r < 3) ? r : 3;
 }
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, void *);
 s32 PitchingRecord_GetControlPoints(void *arg0) {
     s32 a = PitchingRecord_GetOuts(arg0) / 3;
     s32 b = PitchingRecord_GetHitBatters(arg0);
@@ -702,9 +695,6 @@ extern void Screen_AttachNodeAt(void);
 extern void SeasonAnimatedPicture_Build(void);
 extern void SeasonAnimatedPicture_Draw(void);
 extern void SeasonAnimatedPicture_IsPlaying(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_14A850[3] = { 0, (void *)0xffffffff, (void *)SeasonEchoEffect_StepIdle };

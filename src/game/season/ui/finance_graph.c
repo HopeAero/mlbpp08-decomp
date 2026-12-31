@@ -1,10 +1,12 @@
 /* Functions from 0x00699740 to 0x00699E58 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
-void *Memory_New(u32);
 void *fn_1_699740(void *, s32);
-void Screen_AttachNode(void *, void *);
 void Math_ClearVec4(void *);
 extern void *lbl_1_data_15F6A8[];
 extern void *lbl_1_data_15F690[];
@@ -70,7 +72,6 @@ void *fn_1_699740(void *arg0, s32 arg1) {
 struct A699834 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual ~A699834(); };
 struct B699834 { virtual ~B699834(); };
 struct S699834 { void *vt; u8 pad[0xE4]; A699834 *xe8; B699834 *xec; B699834 *xf0; B699834 *xf4; B699834 *a[3]; B699834 *b[12]; B699834 *c[4]; };
-extern "C" void Memory_Delete(void *);
 extern "C" void *fn_1_699834(S699834 *s, s32 flag) {
     s32 o;
     s32 i;
@@ -192,7 +193,6 @@ extern void NumberText_SetAlign(void *, s32);
 extern void NumberText_SetColor(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *Picture_AddFromFile(void *, s32, s32, s32);
-extern void Picture_SetAutoPos(void *, s32);
 extern void *Node_AddChild(void *);
 extern void *fn_1_6993A8(void *);
 extern s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
@@ -272,9 +272,6 @@ void fn_1_699AF8(void *arg0) {
 #pragma opt_strength_reduction reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_15F690[6] = {

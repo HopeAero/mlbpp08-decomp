@@ -1,5 +1,10 @@
 /* Functions from 0x0045FD20 to 0x00477F28 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern u8 lbl_1_bss_1D770;
 #pragma cplusplus on
@@ -57,8 +62,6 @@ extern void TalkPanel_Create(void*);
 extern void TalkPanel_Build(void*);
 extern void *lbl_1_data_13AA38[];
 extern void TalkPanel_Destroy(void *, int);
-extern void Task_Start(void *, void *, s32);
-extern void *Memory_New(u32);
 typedef struct Obj460878 { u8 pad[0x19C]; u8 sub; } Obj460878;
 extern void LifeChoiceListHolder_Init(void *, int);
 extern void LifeChoiceListHolder_Destroy(void *, int);
@@ -67,7 +70,6 @@ extern void *TalkPanel_GetContent(void *);
 extern void *LifeChoiceList_New(void *, void *, void *);
 extern void LifeChoiceListHolder_Set(void *, void *);
 extern void *LifeChoiceListHolder_Get(void *);
-extern s16 *Layout_GetPlace(s32, s32);
 extern void *LifeChoicePanel_Create(void *, int, int);
 extern void InsertPanel_LoadFiles(void*, void*);
 
@@ -84,7 +86,6 @@ public:
 extern void *lbl_1_data_13A9A8[];
 extern void MessageQueue_Create(void*);
 extern void *lbl_1_data_13A948[];
-extern void Memory_Delete(void *);
 s32 LifeAbilityExp_Create(s32 arg0);
 void LifeAbilityExp_Clear();
 /* Gives the panel that shows what the player gained in the day its starting values. */
@@ -135,7 +136,6 @@ void *LifeGrowthPanel_New(void *arg0, int arg1, int arg2) {
     return p;
 }
 
-extern void Screen_AttachNode(void *, void *);
 extern void *Life_GetAbilityExp(void);
 extern void *LifeGrowthChart_New(void *);
 extern void *Life_GetPlayerRecord(void);
@@ -239,7 +239,6 @@ void* LifeMessageQueue_Create(void* arg0) {
 }
 
 extern void MessageQueue_Destroy(void *, int);
-extern void Memory_Delete(void *);
 /* Deletes the queue of talks of MLB Life and what it holds. */
 s32 LifeMessageQueue_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -555,8 +554,6 @@ extern void TalkPanel_StartLeave(void);
 extern void TalkPanel_TurnPage(void);
 extern void TalkPanel_HasMorePages(void);
 extern void TalkPanel_NeedsAccept(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_13A948[24] = {
     0, 0, (void *)LifeGrowthPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update,
     (void *)UpdateTask_End_4B1C, (void *)LifeGrowthPanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter,

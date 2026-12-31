@@ -1,5 +1,6 @@
 /* Functions from 0x005BE6D0 to 0x005BF4F0 of ovl_main. */
 #include "common.h"
+#include "engine/memory.h"
 #include "unk8003E330.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
@@ -66,7 +67,6 @@ extern __declspec(section ".data") u32 gTeamHistorySize[2];
 
 extern __declspec(section ".data") u32 gSeasonSettings;
 
-extern void *Memory_NewInHeap(int, int);
 s32 MatchTeam_GetSeasonTeam(s32);
 #pragma cplusplus on
 #pragma cplusplus on

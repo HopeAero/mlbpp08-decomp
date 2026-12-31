@@ -1,5 +1,8 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
@@ -14,9 +17,6 @@ static inline void cp573174(void *dst, void *src) {
 
 extern void *PlayerTable_GetById(u32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 extern void fn_1_14348(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 extern void Math_ClearVec4(void *);
@@ -40,8 +40,6 @@ class Unk571Del {
 public:
     virtual ~Unk571Del();
 };
-extern "C" void *Memory_New(u32);
-extern "C" void Memory_Delete(void *);
 extern s32 lbl_1_data_148930[][2]; /* [1]: title, [2]: icon, [3]...: name[2][30] */
 extern const s32 rowCounts563880[];
 #pragma cplusplus reset
@@ -107,7 +105,6 @@ extern "C" void Screen_UpdateReturn(void *);
 
 #pragma cplusplus reset
 
-void *Memory_New(u32);
 
 #pragma cplusplus on
 
@@ -675,7 +672,6 @@ void VoiceTeamMenu_Destroy(void *, s32);
 void Player_Create(void *);
 void Player_Destroy(void *);
 extern void *SeasonTeamVoiceMenu_Destroy(void *arg0, s32 arg1);
-extern void UpdateTask_TryCast(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_RunState(void);
 extern void VoiceTeamMenu_Release(void);

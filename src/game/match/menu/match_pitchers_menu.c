@@ -1,5 +1,12 @@
 /* Functions from 0x00257A64 to 0x0025AF30 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "FCE6CWidget.h"
 
@@ -30,16 +37,11 @@ s32 Match_IsSuccessMode(void);
 s32 Match_IsLifeMode(void);
 s32 fn_1_1CBA60(void);
 s32 fn_1_1CBA58(void);
-void *Memory_New(s32);
 void *MatchPitchersMenu_Create(void *);
-void Task_Start(void *, void *, s32);
-void Picture_Create(void *);
-void Picture_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void Slide_Destroy(void *, s32);
 void ListCursor_Destroy(void *, s32);
 void LineupMenu_Destroy(void *, s32);
-void Memory_Delete(void *);
 /* Checks whether the player is allowed to jump from the pitchers overview into substitution screens. */
 s32 MatchPitchersMenu_CanEditSubs(void) {
     if (Match_IsExhibitionMode() != 0 || Match_IsLeagueMode() != 0) {
@@ -152,8 +154,6 @@ void* MatchPitchersEntry_Init(u8* arg0) {
 
 /* Destroys the in-game pitching statistics box on the pitchers overview screen. */
 void* PitcherStatsPanel_Destroy(u8* arg0, s32 arg1) {
-    extern void Picture_Destroy(void*, s32);
-    extern void Memory_Delete(void*);
     if (arg0 != 0) {
         Picture_Destroy(arg0 + 0x1D0, -1);
         Pane_Destroy(arg0 + 0xE0, -1);
@@ -168,7 +168,6 @@ void* PitcherStatsPanel_Destroy(u8* arg0, s32 arg1) {
 /* Destroys one team's pitcher column on the in-match pitchers overview screen. */
 void* MatchPitchersSide_Destroy(u8* arg0, s32 arg1) {
     extern void RowNodeList_Destroy(void*, s32);
-    extern void Memory_Delete(void*);
     if (arg0 != 0) {
         RowNodeList_Destroy(arg0 + 0x2C4, -1);
         Pane_Destroy(arg0 + 0x1C0, -1);
@@ -245,7 +244,6 @@ extern "C" void MatchPitchersMenu_Release(u8 *self) {
 }
 #pragma cplusplus reset
 
-void *Engine_GetSound(void);
 s32 fn_80020318(void *);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
@@ -349,8 +347,6 @@ void MatchPitchersMenu_Update(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
@@ -542,7 +538,6 @@ extern "C" void LineupMenu_Build(void *);
 extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void MenuScreen_Refresh(void *);
 extern "C" s32 SuccessMatch_GetOccasion(void);
-extern "C" void Sound_PlayMusic(void *, s32, s32);
 extern "C" s32 Input_IsDataPressed(void *);
 extern "C" void MatchPitchersMenu_MoveUp(Unk2593B8 *);
 extern "C" void MatchPitchersMenu_MoveDown(Unk2593B8 *);
@@ -1028,7 +1023,6 @@ extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
 extern "C" void fn_1_F68F0(void);
-extern "C" void UpdateTask_TryCast(void);
 u32 L259414_leftHand = 0x40001cf4;
 u32 L259414_rightHand = 0x40001D3C;
 u32 L259414_icon0[2] = { 0x40000154, 0x400001C8 };
@@ -1076,9 +1070,7 @@ extern "C" void MatchPitchersMenu_BuildParts(Unk2593B8 *arg0) {
 struct ScreenFlags_259548 { u32 pad : 25; u32 wide : 1; u32 pad2 : 6; };
 extern "C" {
 s32 MatchSub_IsFielding(void);
-void Screen_AttachNode(void *, void *);
 void *PauseLineup_GetButtonPicture(s32);
-void Picture_SetData(void *, void *);
 void ListCursor_InitLine(void *, s32, s32, s32);
 void fn_1_82174(void *, s32);
 void ListCursor_DisableEntry(void *, s32);
@@ -1715,7 +1707,6 @@ s32 MatchPitchersMenu_CanLeave(void) {
 #pragma dont_inline on
 extern "C" {
 void PitcherStatsPanel_SetValue(u8 *, s32, s32);
-void Picture_SetAutoPos(void *, s32);
 void *Picture_ResolveData(s32, u32);
 }
 /* the panel with the numbers of one pitcher */

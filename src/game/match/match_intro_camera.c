@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 
 #pragma cplusplus on
 struct Base302304 {};
@@ -74,12 +75,9 @@ extern __declspec(section ".data") u32 lbl_1_bss_11EC8[11];
 extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
-extern "C" void Memory_Delete(void *);
 #pragma always_inline reset
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 

@@ -1,5 +1,12 @@
 /* Functions from 0x00041298 to 0x00048D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 class V46924 {
@@ -15,7 +22,6 @@ void MenuScreen_Init(void *);
 void fn_1_16070(void *, s32);
 
 s32 Screen_GetLayer(void *, s32);
-void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class VObj41298 {
 public:
@@ -56,17 +62,12 @@ void MenuScreen_Refresh(void *);
 void Screen_AddHelpItem(void *, s32);
 void ListCursor_SetIndex(void *, s32);
 extern u8 *Arrange_GetEditedSlot(void);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 void ListCursor_Create(void *);
-void Picture_Create(void *);
-void Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 void ListCursor_Destroy(void *, s32);
-void Memory_Delete(void *);
 
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -148,8 +149,6 @@ extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void ListCursor_MoveUp(void *);
 extern "C" void ListCursor_MoveDown(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 }
 #pragma opt_optimizecontrolflow reset
 
@@ -160,8 +159,6 @@ extern "C" void LogoTextMenu_DeleteLetter(void *arg0);
 
 #pragma cplusplus reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void LogoLetters_ShowRecord(void *, void *);
 void LogoLetters_SetLetters(u8 *, u8 *);
 void LogoLetters_SetColor(void *, s32);
@@ -175,11 +172,6 @@ void Math_ClearVec4(void *);
 void *Screen_CreatePanel(s32, s32);
 void *LogoLetters_Create(void *arg0);
 void LogoLetters_SetMode(void *arg0, s32 arg1);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void Screen_AttachNode(void *, void *);
-void Picture_SetData(void *, void *);
 u8 *Arrange_GetEditedSlot(void);
 #define OB(o) (*(C431E4 **)(p + (o)))
 }
@@ -484,7 +476,6 @@ extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_2D60[8] = { 31, 1671, 3037, 2363, 537, 538, 2379, 0 };
 
 /* Creates the logo, the mark and the twelve colours, six per line, with the cursor on the present one. */

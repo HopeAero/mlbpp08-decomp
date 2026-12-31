@@ -1,5 +1,9 @@
 /* Functions from 0x0017585C to 0x0017946C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 typedef struct Unk1326CC {
     void *vt; s32 pad4; s32 pad8; s32 unkC; s32 unk10; s32 unk14; f32 frontShare; f32 backShare;
     s32 unk20; s32 unk24; s32 unk28; u8 unk2C; u8 pad2D[3];
@@ -8,8 +12,6 @@ typedef struct Unk1326CC {
 } Unk1326CC;
 
 
-extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
 extern void PoseChange_Create(void *);
 extern const f32 lbl_1_rodata_12F60;
 extern f32 lbl_1_rodata_12F64;
@@ -91,7 +93,6 @@ extern void *lbl_1_data_26D80[];
 #pragma dont_inline reset
 
 
-void Node_Init(void *);
 void PieceSet_Create(void *);
 void ModelStates_Create(void *);
 typedef struct Resource176488 {
@@ -148,11 +149,9 @@ static s32 resourcesC19_176488[16] = {
     0x40028814, 0x4002C834, 0x400313D4, 0x40036714,
     0x4003C114, 0x40041554, 0x40046F94, 0x4004C314,
 };
-extern void *Engine_GetFiles(void);
 extern s32 FileLoader_IsLoaded(void *, u32);
 extern void PieceSet_SetPiece(void *, s32, s32, s32);
 extern void *lbl_1_data_26D38[];
-extern void Node_Destroy(void *, s32);
 extern void ModelStates_Destroy(void *, s32);
 extern void PieceSet_Destroy(void *, s32);
 #pragma cplusplus on
@@ -215,10 +214,8 @@ extern "C" void *ModelSet_Destroy(u8 *arg0, s32 arg1)
     return arg0;
 }
 
-extern "C" void Node_SetDrawPass(void *, s32);
 extern "C" void *UniformCanvas_Create(void *);
 extern "C" s32 UniformCanvas_Init(void *);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void ModelStates_Init(void *);
 extern void ModelSet_LoadPieces(void *);
 extern void ModelSet_SetPieceVariants(void *);
@@ -787,7 +784,6 @@ void *SwingReach_Create(void *arg0) {
 #pragma dont_inline reset
 
 void *PoseChange_Destroy(void *, s32);
-extern void Memory_Delete(void*);
 /* Puts away what moves the batter's body in the swing. */
 void* SwingReach_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { PoseChange_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
@@ -1086,11 +1082,7 @@ void SwingReach_PlaceNextBone(void *arg0, void *arg1, void *arg2, void *arg3) {
 extern void Screen_AttachNodeAt(void);
 extern void fn_1_114578(void);
 extern void fn_1_11457C(void);
-extern void Node_QueryType(void);
-extern void Node_SetVisible(void);
 extern void Node_Update(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 void *lbl_1_data_26D38[14] = {
     0, 0, (void *)ModelSet_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)ModelSet_Draw,
     (void *)Node_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)fn_1_11457C,

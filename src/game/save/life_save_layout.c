@@ -1,8 +1,8 @@
 /* Functions from 0x000652B4 to 0x0006539C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 
 extern void SlotSaveLayout_Destroy(void*, int);
-extern void Memory_Delete(void*);
 extern void SlotSaveLayout_Create(void *);
 extern u8 lbl_1_data_6F78[56];
 void *LifeSaveLayout_Create(void *arg0) {

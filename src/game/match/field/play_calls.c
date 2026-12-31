@@ -1,5 +1,7 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
@@ -9,7 +11,6 @@ extern s32 Match_IsPracticeMode(void);
 extern s32 Match_IsHomeRunMode(void);
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 
-extern void *Memory_New(u32);
 
 static inline s32 fn_1_368894_chk(s32 i) {
     return M2C_FIELD((u8 *)gField + i * 0xAC, s16 *, 0x2262) & 0x8000;
@@ -53,7 +54,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 
 void* Hud_HidePlayerName(void);
 extern void Hud_HideHitSign(void*);
-extern void *Task_Start(void *, void *, s32);
 /* split prep (CpuField_Reset): */
 void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 

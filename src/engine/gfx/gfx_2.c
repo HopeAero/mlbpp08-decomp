@@ -1,5 +1,6 @@
 /* Functions from 0x8004403C to 0x8004C4EC. */
 #include "common.h"
+#include "engine/system/engine.h"
 #include "engine/2d/pane.h"
 
 const f32 lbl_8031BDE8 = -10.0f;
@@ -195,7 +196,6 @@ static inline void CopyRenderModeObj(GXRenderModeObj *dst, const GXRenderModeObj
     dst->vfilter[5] = src->vfilter[5];
     dst->vfilter[6] = src->vfilter[6];
 }
-extern s32 Engine_GetGraphics(void);
 extern void C_MTXOrtho(void*, f32, f32, f32, f32, f32, f32);
 extern void GXSetProjection(void*, s32);
 M2C_UNK GXSetNumChans(M2C_UNK);
@@ -2073,7 +2073,6 @@ static inline void GfxSetClipMode(GfxState *p, s32 mode) {
 void fn_800477A8(void) {
     void *temp_r31;
     u16 GXReadDrawSync();
-    s32 Engine_GetGraphics(void);
     u32 VIGetRetraceCount();
     M2C_UNK VIWaitForRetrace();
 
@@ -3812,7 +3811,7 @@ M2C_UNK VIWaitForRetrace();
 #pragma opt_propagation off
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" { s32 Engine_GetGraphics(void); extern u8 gMem1Heap[]; }
+extern "C" {  extern u8 gMem1Heap[]; }
 #pragma cplusplus reset
 #pragma pop
 

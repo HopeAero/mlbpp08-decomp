@@ -1,5 +1,9 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* Packs this screen loads (0 ends the list). */
 extern const u32 packs_2A1114[12] ;
@@ -75,10 +79,7 @@ struct VDelObj {
 };
 #pragma cplusplus reset
 extern void fn_1_E4D1C(void *);
-extern void *Memory_NewInHeap(s32, s32);
-extern void *Task_Start(void *, void *, s32);
 extern void *PracticeCourseMenu_Create(void *);
-extern void Memory_Delete(void *);
 extern void MenuScreen_Destroy(void *, int);
 extern void PlayerCard_SetPlayer(void *, s32);
 extern void Screen_AddHelpItem(void *, s32);
@@ -280,7 +281,6 @@ static s32 panelIds298F54[] = {
 extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Screen_CreatePanel(void *, s32);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void *PlayerCard_GetNode(void *);
 extern "C" void PlayerCard_SetPos(void *, f32, f32);
@@ -461,7 +461,6 @@ extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_239F0[8] = { 3977, 4228, 308, 1673, 1671, 3037, 537, 0 };
 
 extern "C" void PracticeCourseMenu_Build(u8 *self) {

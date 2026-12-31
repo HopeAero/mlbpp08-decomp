@@ -1,5 +1,10 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
@@ -41,9 +46,6 @@ extern void TeamFigureList_Destroy(void *, s32);
 extern void *SeasonStandingsMenu_Create(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void fn_1_E4D1C(void *);
-extern void Memory_Delete(void *);
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 extern void fn_1_14348(void *);
 typedef struct Unk55CDA8 {
     s32 unk0;
@@ -88,13 +90,9 @@ public:
     virtual void vf10(s32);
 };
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-extern "C" void *Memory_New(u32);
-extern "C" void Memory_Delete(void *);
 extern s32 lbl_1_data_148930[][2]; /* [1]: title, [2]: icon, [3]...: name[2][30] */
 extern const s32 rowCounts563880[];
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void Screen_SetState(void *, s32);
 
 extern void SeasonScreen_Destroy(void *, int);
@@ -171,7 +169,6 @@ extern "C" void Screen_UpdateReturn(void *);
 
 #pragma cplusplus reset
 
-void *Memory_New(u32);
 
 #pragma cplusplus on
 
@@ -185,7 +182,6 @@ void *Memory_New(u32);
 
 #pragma dont_inline reset
 
-void *Engine_GetSound(void);
 
 extern void *Season_GetCalendar(void);
 
@@ -220,8 +216,6 @@ extern "C" void fn_1_E4D1C(void *);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
 
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void Screen_SetState(void *, s32);
 
 #pragma dont_inline reset
@@ -962,7 +956,6 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 
 /* builds the page */
 extern "C" void SeasonStandingsMenu_BuildStandingsViews(Screen_568384 *self) {

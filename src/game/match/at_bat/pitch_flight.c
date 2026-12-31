@@ -1,12 +1,13 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 extern void AtBatScene_ScaleModel(void *, void *, f32);
 extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern void Node_SetColor(void *, void *);
 
-extern void Memory_Delete(void *);
 extern u8 Player_GetOwnPitchType(void *);
-extern void Screen_AttachNode(void *, void *);
 typedef struct { u32 w[12]; } Blk30_264C;
 extern u8 *gAtBat;
 extern void *fn_1_235EE4(void *);
@@ -15,12 +16,10 @@ extern u8 *gGameState;
 extern u8 *gMatch;
 extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
 
-extern void *Memory_New(u32);
 #pragma cplusplus on
 struct VObj27E198 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
 };
-extern "C" void Screen_AttachNode(void *, void *);
 
 struct P25E {
     char pad0[0x38];
@@ -427,7 +426,6 @@ three:
 #pragma cplusplus on
 extern "C" s8 Player_HasSameDeliveryTrait(void *);
 extern "C" f32 Math_GetAbsoluteFloat(f32);
-extern "C" void Node_SetAlpha(void *, f32);
 struct Ball_263084;
 extern "C" void Pitch_MoveArrivalMark(Ball_263084 *);
 /* Makes the mark of where the pitch will arrive appear a few frames after the release, and moves it. */

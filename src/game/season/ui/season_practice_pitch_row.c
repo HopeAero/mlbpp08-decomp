@@ -1,12 +1,13 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 int PitchSlot_Mirror();
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
   #pragma cplusplus reset
-extern void Memory_Delete(void *);
 extern void *NumberTextHolder_Access(void *);
 extern void Window_ClearDrawLists(void);
 extern void Window_FlushBatch(void);
@@ -322,9 +323,6 @@ extern "C" void SeasonPracticeArrowHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void SeasonPracticePitchRow_Destroy(void);
 extern "C" void SeasonPracticePitchRow_Build(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 u32 lbl_1_data_1605AC = 0x400ec1d4;

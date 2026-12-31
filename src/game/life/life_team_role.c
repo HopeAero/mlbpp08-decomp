@@ -1,5 +1,9 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 extern s32 Season_IsWinter(void *arg0);
@@ -56,7 +60,6 @@ void *LifeContactBook_Get(void);
 u8 *LifeContactBook_FindPerson(void *, int);
 void *Life_RollStart(void);
 s32 Life_IsPlayingWell(void);
-void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 class Unk4C0398 {
 public:
@@ -86,19 +89,13 @@ public:
 extern "C" {
 }
 struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a; b = o.b; c = o.c; d = o.d; return *this; } };
-extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
-
-extern void *Memory_New(u32);
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
 void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
-
-extern void UpdateTask_Destroy(void *, int);
-extern void Memory_Delete(void *);
 
 extern void Scene_Destroy(void *, s32);
 
@@ -124,11 +121,6 @@ extern void Scene_Destroy(void *, s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, s32);
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -145,13 +137,10 @@ public:
 static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
 
 extern "C" {
-extern void Picture_Destroy(void *, s32);
-extern void Picture_Create(void *);
 }
 
 #pragma cplusplus reset
 
-void Screen_AttachNode(void *, s32);
 #pragma optimization_level 3
 
 #pragma optimization_level reset
@@ -174,11 +163,6 @@ extern "C" {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void Picture_Destroy(void *, s32);
-
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -906,14 +890,13 @@ void *LifeSaveCard_New(void *arg0, void *arg1) {
     p = Memory_New(0xC60);
     if (p != NULL) p = LifeSaveCard_Create(p);
     if (p == NULL) return NULL;
-    Screen_AttachNode(p, (s32)arg1);
+    Screen_AttachNode(p, (void *)arg1);
     LifeSaveCard_InitValues(p, arg0);
     LifeSaveCard_BuildParts(p);
     return p;
 }
 
 void *LifeSaveCard_Create(void *arg0) {
-    extern void Picture_Create(void *);
     extern void TeamCellHolder_Init(void *, s32);
     extern u8 lbl_1_data_13ECE8[];
     u8 *p = arg0;

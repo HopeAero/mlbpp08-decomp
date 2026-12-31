@@ -1,12 +1,16 @@
 /* Functions from 0x0043CF8C to 0x0043D86C of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern s32 ListCursor_GetIndex(void *);
 void SeasonScreen_Create(void *);
 void ListCursor_Create(void *);
 
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 
 void* Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
@@ -21,7 +25,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Math_ClearVec4(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *LifePitchingStatsMenu_Create(void *);
-extern void Memory_Delete(void*);
 extern void *Screen_GetLayer(void *, s32);
 #pragma cplusplus on
 #ifndef VOBJ445428_DEFINED
@@ -36,8 +39,6 @@ s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -104,8 +105,6 @@ extern "C" void *CursorFrame_New(void *, s32);
 
 extern void SeasonScreen_Destroy(void*, int);
 
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -157,7 +156,6 @@ extern void Screen_Update(void *);
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma opt_common_subs off
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void Screen_AddTitle(void *, s32, s32);
 
 #pragma opt_common_subs reset
@@ -174,8 +172,6 @@ extern void fn_1_E4D1C(void *);
 
 #pragma dont_inline reset
 
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 void *LifePitcherStatsMenu_Create(void *arg0);
 
 extern void Picture_Destroy(void *, int);
@@ -201,7 +197,6 @@ void *LifePitcherStatsMenu_Create(void *arg0) {
 extern void ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void SeasonScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
 /* Deletes the second page of a pitcher's statistics. */
 void *LifePitcherStatsMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -442,7 +437,6 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 const s32 screenFiles43D1A4[4] = { 3943, 4004, 0, 0 };
 
 /* Builds the second page of a pitcher's statistics: three buttons and the table. */

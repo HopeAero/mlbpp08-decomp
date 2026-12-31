@@ -1,7 +1,10 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
-extern void Picture_Create(void *);
 #pragma cplusplus on
 struct S6F7C8 {
     s32 state;
@@ -23,9 +26,7 @@ extern void (S6F7C8::*const __ptmf_null)();
 #pragma cplusplus reset
 #define RET_6B374 void *
 #define RETV_6B374 return arg0;
-extern void *Memory_NewInHeap(s32, s32);
 
-extern void Memory_Delete(void *);
 #pragma scheduling off
 #pragma scheduling on
 
@@ -538,7 +539,6 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-extern void *Memory_NewInHeap(s32, s32);
 
 #pragma scheduling on
 #pragma dont_inline on
@@ -655,8 +655,6 @@ extern void *Memory_NewInHeap(s32, s32);
 
 #pragma function_align reset
 
-extern void Picture_Create(void *);
-extern void Screen_AttachNode(void *, void *);
 extern void Pane_Draw(void *);
 
 #pragma cplusplus on
@@ -665,10 +663,6 @@ extern "C" void Pane_SetPos(void *, f32 *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Picture_SetData(void *, void *);
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" s32 Picture_ResolveData(s32, s32);
 struct C71EAC;
 extern "C" C71EAC *StretchFrame_New(void *arg0, s32 arg1);
@@ -738,10 +732,8 @@ struct VObj73E20 {
 };
 
 extern "C" void *StretchFrame_Create(void *, s32, s32);
-extern "C" void Screen_AttachNode(void *, void *);
 
 #pragma cplusplus on
-extern "C" void *Memory_NewInHeap(s32, s32);
 extern "C" void StretchFrame_AddUser(void);
 #pragma push
 #pragma dont_inline off
@@ -863,7 +855,6 @@ extern "C" s32 Picture_ResolveData(s32, s32);
 extern "C" void *Surf_Create(s32, s32, s32, s32, s32);
 extern "C" void *StretchFrame_GetColorStep(void *, s32);
 typedef struct { u8 pad[0x18]; s16 *rect; s32 *c; s32 *d; } Window722D8;
-extern "C" void *Memory_NewInHeap(s32, s32);
 extern "C" void Surf_SetTextures(void *, s32, s32);
 extern "C" void Surf_SetPalettes(void *, s32, s32);
 extern "C" void Surf_SetQuadArea(void *, s32, s16, s16, s16, s16, s16, s16, s32);
@@ -1426,9 +1417,6 @@ void StretchFrame_RemoveUser(void);
 #pragma inline_depth(8)
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void * lbl_1_data_8958[16] = {

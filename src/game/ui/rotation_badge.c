@@ -1,5 +1,9 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
@@ -62,8 +66,6 @@ extern "C" s32 SkipMessageWindow_Build(S105B10 *, void *);
 #pragma cplusplus reset
 extern void Picture_SetPaletteOffset(void *, u8);
 extern void Pane_Draw(void *);
-extern void *Picture_Create(void *);
-extern void Screen_AttachNode(void *, s32);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { u8 pad0[0x30]; s32 unk30; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
@@ -154,7 +156,6 @@ static inline void S115E10_call(S115E10 *p) {
 }
 #pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 #pragma cplusplus on
 class VObjFDA2C { public: virtual void vf08(s32); };
 class SeqOwner { public: u8 pad0; };
@@ -190,9 +191,6 @@ struct SeqVecRef {
 };
 #pragma cplusplus reset
 #pragma cplusplus reset
-extern void *Memory_NewInHeap(s32, s32);
-extern void Picture_Destroy(void*, int);
-extern void Picture_Load(void*, s32, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -413,7 +411,6 @@ extern u8 lbl_1_data_19880[8];
 #pragma function_align reset
 
 #pragma cplusplus on
-extern "C" void Picture_Destroy(void *, int);
 #pragma scheduling on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -587,14 +584,9 @@ extern "C" void SkipMessageWindow_StartClosing(void);
 extern "C" void WindowBox_SetInnerHeight(void);
 extern "C" void WindowBox_SetInnerWidth(void);
 extern "C" void WindowBox_SetInnerSize(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
-extern "C" void Picture_Draw(void);
 extern u32 lbl_1_data_19A98[2];
 extern u32 lbl_1_data_19AA0[2];
 const s32 lbl_1_rodata_EEAC[3] = { 5, 9, 0 };
@@ -628,7 +620,7 @@ extern "C" void *SkipMessageWindow_New(void *arg0, void *arg1, s32 arg2, void *a
             return 0;
         }
         if (arg1 != 0) {
-            Screen_AttachNode(p, (s32)arg1);
+            Screen_AttachNode(p, (void *)arg1);
         }
     }
     return p;

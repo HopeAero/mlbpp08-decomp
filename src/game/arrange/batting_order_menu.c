@@ -1,5 +1,12 @@
 /* Functions from 0x0000F7B8 to 0x0001F828 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct Sprite1E5B0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
@@ -77,13 +84,10 @@ struct MarkFlags198B0 {
 #pragma cplusplus reset
 void ScrollBar_SetPosition(s32, s32, s32);
 void SlideGroup_Update(void *);
-void Picture_Load(void *, s32, s32);
 s32 Input_IsCancelPressed(s32);
 s32 Input_IsDataPressed(s32);
 u8 Player_GetMainPosition(void *);
 s32 SlideGroup_IsOver(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void Screen_SetState(void *, s32);
 
 void CursorFrame_SetStill(void *, s32);
@@ -158,16 +162,12 @@ public:
 #pragma cplusplus reset
 void BattingOrderMenu_SetUsesDh(void *, s32);
 void BattingOrderMenu_DrawAll(void *);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 u8 KeptOrder_IsUsed(u8 *);
 extern u8 gKeptBattingOrder[];
 typedef struct ListNodeVtbl { void *unk0; void *unk4; void (*dtor)(void *, int); } ListNodeVtbl;
 typedef struct ListNode { ListNodeVtbl *vtbl; struct ListNode *next; struct ListNode *prev; } ListNode;
 void ScreenBase_UpdateDone(void *);
-void *Picture_Create(void *);
 extern void Slide_Destroy(void *, s32);
-extern void Picture_Destroy(void *, s32);
 void *NodeGroup_Destroy(void *, int);
 void ListCursor_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
@@ -214,7 +214,6 @@ void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" int Memory_Delete(void *ptr);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -271,11 +270,6 @@ void ScrollBar_SetPos(void *, f32, f32);
 void Screen_UpdateEnter(void *);
 void Screen_UpdateLeave(void *);
 
-#pragma cplusplus on
-extern "C" int Memory_Delete(void *);
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -297,8 +291,6 @@ static inline void ListNode_Delete(ListNode *node) {
 
 #pragma dont_inline reset
 
-int Memory_Delete(void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -317,7 +309,6 @@ int Memory_Delete(void *);
 #pragma pop
 
 extern void Pane_Create(void *);
-int Memory_NewInHeap();
 
 #pragma dont_inline off
 
@@ -381,7 +372,7 @@ extern "C" void *PlayerPlate_New(void *, s32);
 #pragma fp_contract off
 #pragma opt_strength_reduction off
 typedef struct { f32 x, y; } __attribute__((aligned(16))) V167E8;
-extern "C" { void *SurfBuilder_Create(s32); void SurfBuilder_AddGroup(void *, s32, s32); void *SurfBuilder_Build(void *, s32); void Picture_SetData(void *, void *); }
+extern "C" {     }
 
 #pragma cplusplus reset
 #pragma opt_strength_reduction reset
@@ -443,8 +434,6 @@ void Screen_SetState(void *, s32);
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" {
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 s32 ListCursor_MoveRight(void *);
 s32 ListCursor_MoveLeft(void *);
 void ListCursor_SetIndex(void *, s32);
@@ -2140,10 +2129,6 @@ extern "C" void Screen_AddPicture(void *, s32, s32, s32);
 extern "C" void Screen_AddLoadedPictureAt(void *, s32, s32, f32, f32);
 extern "C" void Screen_AddPictureAt(void *, s32, s32, s32, f32, f32);
 extern "C" void Vec_AddSelf(void *, void *);
-extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 
 typedef struct { f32 x, y, z, w; } Place1D45C __attribute__((aligned(16)));
 
@@ -2465,8 +2450,6 @@ extern "C" void BattingOrderMenu_BuildRows(void *self, s32 arg1, void *items_, V
 
 #pragma cplusplus on
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
-extern "C" void *Picture_Create(void *);
-extern "C" void Picture_Load(void *, s32, s32);
 struct Sp1E304 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 struct Ls1E304 { virtual void vf08(); virtual void vf0C(); virtual void vf10(void *); };
 typedef struct Table1E304_1 { s32 v[4]; } Table1E304_1;
@@ -2597,7 +2580,6 @@ extern "C" void BattingOrderMenu_DrawAll(void *arg0) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-extern void Picture_Load(void *, s32, s32);
 /* Changes the picture that tells what the R button shows. */
 void BattingOrderMenu_DrawViewButton(u8 *arg0) {
     if (arg0[0x30F4] != 0) {
@@ -2851,8 +2833,6 @@ extern "C" void OrderRow_Release(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_Load(void *, s32, s32);
 typedef struct F054Obj { u8 pad[0x10]; u8 str[4]; } F054Obj;
 /* Turns on or off the mark at the end of a row of the batting order. */
 void OrderRow_SetMark(F054Obj *arg0, s32 arg1) {
@@ -3135,7 +3115,6 @@ extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
 extern "C" void fn_1_F68F0(void);
-extern "C" void UpdateTask_TryCast(void);
 void *lbl_1_data_2478[73] = {
     0, 0, (void *)SecondOrderMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)BattingOrderMenu_Release, (void *)BattingOrderMenu_Init, (void *)Screen_AreFilesReady,

@@ -1,5 +1,7 @@
 /* Functions from 0x005A8C00 to 0x005B1810 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 struct Pair8 { s32 a, b; };
 void RowWidgetList_Begin(void *, s32);
@@ -255,7 +257,6 @@ static inline int TB5AE964(u32 h, u32 d, u32 t, u32 hr) {
 
 void LifeStatsCells_DestroyTextList(void *, s32);
 void LifeStatsCells_DestroyRowList(void *, s32);
-void Memory_Delete(void *);
 void *RowWidgetList_Create(void *arg0);
 
 s32 *RowWidgetList_At(void *, u32);
@@ -448,7 +449,6 @@ void StatsListAttachment_ClearAttachment(void *);
 void StatsListAttachment_Append(void *, void *);
 void ColumnWidthList_Clear(void *);
 void ColumnWidthList_Append(void *, void *);
-s32 Memory_NewInHeap(s32, s32);
 int RowWidgetList_AddBlock(void *arg0) {
     void *node = (void *)Memory_NewInHeap(0x10c, 1);
     if (node != 0) {
@@ -703,8 +703,6 @@ extern "C" void GridScrollList_SetVisible(void);
 extern "C" void StatsRowList_Update(void);
 extern "C" void StatsRowList_DrawVisibleRows(void);
 extern "C" void StatsRowList_BuildColumns(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_14F2C0[31] = {
     0, 0, (void *)StatsRowList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)StatsRowList_Update, (void *)StatsRowList_Release,
     (void *)ScrollListBase_ClearCustomSteps, (void *)ScrollList_Relayout, (void *)ScrollListBase_InitClip,

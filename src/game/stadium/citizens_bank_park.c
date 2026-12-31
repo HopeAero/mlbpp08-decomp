@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
 
 typedef struct { u32 w0, w1, w2; } W6F6068;
 
@@ -724,7 +725,6 @@ extern void fn_1_6E5AC4(void);
 extern void fn_1_6E5ACC(void);
 extern void fn_1_6E5CE8(void);
 extern void fn_1_6E5CEC(void);
-extern void UpdateTask_TryCast(void);
 const u8 lbl_1_rodata_45C34[4] = { 0, 3, 0, 0 };
 u32 lbl_1_data_166B40[3] = { 0, 36, 0 };
 u32 lbl_1_data_166B4C[3] = { 0, 44, 0 };

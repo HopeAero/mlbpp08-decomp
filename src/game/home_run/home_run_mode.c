@@ -1,12 +1,19 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern u32 Node_IsVisible(void *);
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
-extern void Memory_Delete(void *);
 extern void MenuScreen_Destroy(void *, s32);
 
 typedef struct { u32 w[12]; } Blk30_33BAD8;
@@ -14,7 +21,6 @@ typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 extern u32 *HomeRunMode_GetCurrentResult(void);
 extern void *fn_1_337A08(void *);
 
-extern void Screen_AttachNode(void *, s32);
 
 extern void *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
@@ -38,8 +44,6 @@ static inline s32 fn_1_368984_check(void) {
     }
     return 1;
 }
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 struct VObj3858A4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 static inline void releaseState3797F0(void *state) {
@@ -54,8 +58,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
-extern void *Memory_NewInHeap(s32, s32);
-extern void *Task_Start(void *, void *, s32);
 extern s32 fn_1_DA32C(void *);
 extern void Scene_ShowBackground(void *);
 extern void MenuScreen_Build(void *);
@@ -75,11 +77,9 @@ extern void MenuScreen_Init(void *);
 
 #pragma use_lmw_stmw reset
 
-extern s16 *Layout_GetPlace(s32 layout, s32 item);
 extern void StretchFrame_SetPos(void *obj, f32 x, f32 y);
 #pragma cplusplus on
 #pragma fp_contract off
-extern "C" s16 *Layout_GetPlace(s32 layout, s32 item);
 extern "C" void StretchFrame_SetPos(void *obj, f32 x, f32 y);
 
 #pragma fp_contract reset
@@ -97,12 +97,10 @@ extern "C" void StretchFrame_SetPos(void *obj, f32 x, f32 y);
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern void StretchFrame_SetPos(void *, f32, f32);
-extern s16 *Layout_GetPlace(s32, s32);
 
 extern u8 *HomeRunMode_GetPointsRow(s32);
 extern u8 *HomeRunMode_GetClubRow(s32);
@@ -123,8 +121,6 @@ void *fn_1_337994(void *arg0) {
 void *fn_1_337A08(void *arg0) {
     extern void MenuScreen_Create(void *);
     extern void *lbl_1_data_126198[];
-    extern void Picture_Create(void *);
-    extern void Picture_Destroy(void *);
     extern void __construct_array(void *, void *, void *, s32, s32);
     MenuScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_126198);
@@ -162,7 +158,6 @@ void *fn_1_337A08(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" s32 __destroy_arr(...);
-extern "C" void Picture_Destroy(void *);
 extern "C" void *lbl_1_data_126198[];
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -227,7 +222,6 @@ void fn_1_337E7C(void *arg0) {
 
 extern void fn_1_338EFC(void *);
 extern void fn_1_3383F0(void *);
-extern void Sound_PlayMusic(void *, s32, s32);
 void fn_1_337EC4(void *arg0)
 {
     if (fn_1_DA32C(Scene_GetManager()) == 0) {
@@ -241,7 +235,6 @@ void fn_1_337EC4(void *arg0)
 }
 u8 *HomeRunMode_GetRanking(void);
 void *HomeRunMode_GetRankingEntry(s32);
-s16 *Layout_GetPlace(s32, s32);
 void Screen_Update();
 u32 Engine_GetFrameCount();
 void Scene_ForgetAfter();
@@ -356,7 +349,6 @@ void Screen_CreatePanel(void);
 void TeamCell_Create(void);
 void NumberText_SetAlign(void);
 void HomeRunMode_GetTeamPicture(void);
-void Screen_AttachNode(void *, s32);
 void PlayerPlate_New(void);
 void PlayerPlate_SetBack(void);
 void PlayerPlate_SetName(void);
@@ -371,12 +363,6 @@ void Screen_AddHelpButton(void);
 void Screen_AddHelpItem(void);
 void NumberText_CreateWithStyle(void);
 void NumberText_SetValue(void);
-void SurfBuilder_Create(void);
-void SurfBuilder_AddGroup(void);
-void SurfBuilder_Build(void);
-s16 *Layout_GetPlace(s32 layout, s32 item);
-void Picture_Load(void);
-void Picture_SetData(void);
 }
 #pragma dont_inline on
 struct S3383F0 { u8 pad0[0x2a48]; void *a[5]; u8 pad1[0x2f60 - 0x2a5c]; void *b[3]; };
@@ -777,7 +763,6 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_E4D1C(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_126198[56] = {
     0, 0, (void *)fn_1_337B2C, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)fn_1_337E7C,

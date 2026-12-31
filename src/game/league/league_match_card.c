@@ -1,5 +1,11 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 extern u32 lbl_1_data_12A150[];
@@ -100,8 +106,6 @@ static inline BOOL InRange1B1C(s32 v) {
     return 0;
 }
 extern u8 *gField;
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern void *SeasonTeamCell_New(void *, s32, u8);
@@ -248,10 +252,6 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void UpdateTask_Destroy(void *, int);
-extern void Memory_Delete(void *);
-void *Engine_GetSound(void);
-
 typedef struct Unk399408 {
     s32 unk0;
     s32 unk4;
@@ -287,8 +287,6 @@ extern __declspec(section ".data") u32 gModeFormations;
 
 extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 #pragma push
 #pragma optimize_for_size on
 
@@ -694,12 +692,6 @@ int  League_IsMatchPlayed(s32 arg0);
 
 extern void NumberText_SetSpacing(void *, s32);
 
-#pragma cplusplus on
-
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
-
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
@@ -713,8 +705,6 @@ extern "C" void *Engine_GetSound(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void UpdateTask_Create(void*);
 
 extern void *lbl_1_data_12A270[];
 extern void *Node_AddChild(void *);
@@ -1283,8 +1273,6 @@ void LeagueNumberInput_StepChange(void* arg0) {
     extern s32 Input_IsCancelPressed(s32);
     extern void LeagueNumberInput_ChangeValue(void*, s32);
     extern void LeagueNumberInput_Close(void*, s32);
-    extern void* Engine_GetSound(void);
-    extern void Sound_PlayEffect(void*, s32);
     if (Input_IsUpPressed(0) != 0) {
         LeagueNumberInput_ChangeValue(arg0, 1);
     } else if (Input_IsDownPressed(0) != 0) {
@@ -1300,8 +1288,6 @@ void LeagueNumberInput_StepChange(void* arg0) {
 
 void LeagueNumberInput_ChangeValue(void* arg0, s32 arg1) {
     extern void LeagueNumberInput_SetValue(void*, s32);
-    extern void* Engine_GetSound(void);
-    extern void Sound_PlayEffect(void*, s32);
     s32 v = *(s32*)((u8*)arg0 + 0x50);
     if (arg1 != 0) {
         v += *(s32*)((u8*)arg0 + 0x54);
@@ -1401,14 +1387,9 @@ extern void LeagueMainMatchCard_Destroy(void);
 extern void LeagueMainMatchCard_Build(void);
 extern void LeagueMainMatchCard_SetMatch(void);
 extern void UpdateTask_End_4B1C(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 const u32 lbl_1_rodata_28070[2] = { 4, 5 };
 __declspec(section ".rodata") void *lbl_1_rodata_28078[6] = {
     0, (void *)-1, (void *)LeagueNumberInput_StepWait, 0, (void *)-1, (void *)LeagueNumberInput_StepChange

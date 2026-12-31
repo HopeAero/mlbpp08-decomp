@@ -1,5 +1,12 @@
 /* Functions from 0x00413ED8 to 0x00415F60 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 typedef struct { u8 a; u8 b; } Pair29E20;
 extern void *lbl_1_data_134328[];
@@ -12,7 +19,6 @@ struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 struct VObj415024 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
 };
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void fn_1_14348(void *);
 extern "C" void SeasonScreen_Refresh(void *);
 extern "C" void fn_1_E4D1C(void *);
@@ -73,8 +79,6 @@ void Scene_ShowBackground(void *);
 void SeasonScreen_Build(void *);
 void SeasonScreen_Create(void *);
 void SeasonScreen_Init(void);
-extern void* Memory_New(u32);
-extern void Task_Start(void*, void*, s32);
 void *LifeSceneQueue_Get(void);
 s32 Life_PopNextScene(void *);
 s32 *Life_GetFamilyMember(s32 id);
@@ -90,15 +94,11 @@ extern void LifeFamilyNameMenu_Create(void*);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
 extern void SeasonScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern void *Player_Destroy(void *, s32);
-void *Engine_GetSound(void);
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
 void Math_ClearVec4(void *);
-void Sound_PlayEffect(void *, s32);
 void fn_1_17308(void *);
 void Screen_SetState(void *, s32);
-void Screen_AttachNode(void *, void *);
 
 void SeasonScreen_Refresh(void *);
 void fn_1_17308(void *);
@@ -358,7 +358,6 @@ extern "C" {
 void PlayerCard_SetInputLocked(void *, s32);
 s32 Input_IsDataPressed(s32);
 s32 Input_IsFinishPressed(s32);
-s16 *Layout_GetPlace(s32, s32);
 }
 /* Handles the screen of real players: change team, move, choose and see the player's sheet. */
 extern "C" void LifeRealPlayerMenu_Update(void *selfv) {
@@ -438,7 +437,6 @@ struct Scene414710 {
     Pane414710 pane;
     void *status;
 };
-extern "C" void *Engine_GetGraphics(void);
 extern "C" s32 Screen_GetPixelWidth(void *);
 extern "C" void PlayerCard_SetInputLocked(void *, s32);
 extern "C" void PlayerCard_SetVisible(void *, s32);
@@ -698,7 +696,6 @@ extern "C" {
 u32 Node_IsVisible(void *);
 s32 Roster_CountPlayers(s32);
 s32 Season_GetClubId(s32);
-s16 *Layout_GetPlace(s32, s32);
 }
 /* Fills the plates with the players of the chosen team. */
 extern "C" void LifeRealPlayerMenu_ShowTeam(void *selfv) {
@@ -778,7 +775,6 @@ extern "C" void StretchFrame_SetPos(void *, f32, f32);
 extern "C" void StretchFrame_SetInnerSize(void *, f32, f32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void Screen_AddTitle(void *, s32, u32);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void PlayerSheet_ShowPlayer(void *, void *);
 extern "C" void *fn_1_E4E08(void *);
 extern "C" void *Screen_GetLayer(void *, s32);
@@ -1129,7 +1125,6 @@ void LifePracticeMenu_RequestFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 #pragma cplusplus on
-extern "C" s16 *Layout_GetPlace(s32, s32);
 /* Builds the screen of the practice: status bar, list of drills and the player's card. */
 extern "C" void LifePracticeMenu_BuildStep(u8 *self);
 #pragma cplusplus reset
@@ -1259,7 +1254,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_29EF8[16] = {
     31, 1607, 4280, 1671, 3037, 4243, 4245, 4170, 4246, 4150, 4334, 4005, 1700, 3964, 0, 0
 };

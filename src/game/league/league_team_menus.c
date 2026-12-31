@@ -1,5 +1,12 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef void (*ScreenCallback)(void);
@@ -91,10 +98,6 @@ static inline LNode3FF2A8 *PopFront3FF2A8(u8 *list) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" s32 lbl_1_data_1287B8[];
-extern "C" void *SurfBuilder_Create(u32);
-extern "C" void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" s32 TeamLogo_HasBigMark(void *);
 extern "C" s32 LeagueTeam_GetChampionPicture(void *);
 #pragma cplusplus reset
@@ -105,8 +108,6 @@ static inline BOOL InRange1B1C(s32 v) {
     return 0;
 }
 extern u8 *gField;
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern void *SeasonTeamCell_New(void *, s32, u8);
@@ -117,7 +118,6 @@ extern "C" {
 extern u32 lbl_1_data_12A150[3] ;
 }
 #pragma cplusplus reset
-extern void Picture_SetData(void *, void *);
 #pragma cplusplus on
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -347,7 +347,6 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void Memory_Delete(void *);
 void LeagueInput_Press(s32, s32);
 extern void fn_1_17308(void *);
 void Screen_Update(void *);
@@ -359,7 +358,6 @@ void LeagueChampionScreen_UpdateInput(void *);
 void LoadingSign_Show(s32);
 void fn_1_CD8D4(void *);
 void Screen_SetState(void *, s32);
-void Sound_PlayMusic(void *, s32, s32);
 void LeagueChampionScreen_BuildPicture(void *);
 s32 League_IsSkipping(void);
 void LeagueAutoPress_Start(void *);
@@ -449,8 +447,6 @@ extern void RosterList_GetPlayers(void *);
 extern void LeagueRoster_Destroy(void *, int);
 extern void PitcherRoleMenu_Destroy(void *, int);
 extern void *LeaguePitcherRoleMenu_Create(void *);
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 extern void *FielderRoleMenu_Create(void *);
 extern void *FielderRoleMenu_Destroy(void *, s32);
 extern void *LeagueRoster_Create(void *);
@@ -1832,7 +1828,6 @@ extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
 extern "C" void fn_1_F68F0(void);
-extern "C" void UpdateTask_TryCast(void);
 __declspec(section ".rodata") Unk389F7C lbl_1_rodata_27C20 = { 1141, 0, 0, 0 };
 
 void LeagueChampionScreen_BuildPicture(void *p) {
@@ -2636,8 +2631,6 @@ extern "C" void LeagueTeamMenu_UpdateSlide(void *arg0) {
 void LeagueTeamMenu_UpdateStartersPanel(void *arg0) {
     extern s32 Input_IsAcceptPressed(s32);
     extern s32 Input_IsCancelPressed(s32);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     extern void LeagueTeamMenu_StartPanelOut(void *);
     extern void LeagueTeamMenu_SetStep(void *, s32);
     s32 hit = 0;
@@ -2941,8 +2934,6 @@ extern "C" void LeagueTeamSelectMenu_Cancel(void *arg0) {
 }
 #pragma cplusplus reset
 void LeagueTeamSelectMenu_PlayMoveSound(void) {
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     Sound_PlayEffect(Engine_GetSound(), 0x1000);
 }
 

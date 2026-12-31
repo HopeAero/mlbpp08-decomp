@@ -1,5 +1,10 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 void MatchState_ReleaseClubData(void);
 void MatchState_RequestBallpark(void);
 s32 MatchState_GetPhase(void *arg0);
@@ -36,7 +41,6 @@ extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsSuccessMode(void);
 extern s32 Match_IsLifeMode(void);
 extern u8 *MatchLoad_GetHudFiles(void);
-extern void *Engine_GetFiles(void);
 extern s32 FileLoader_IsLoaded(void *, s32);
 extern s32 FileLoader_AreLoaded(void *, s32);
 extern void FileLoader_RequestList(void *, s32);
@@ -63,7 +67,6 @@ void MatchState_EnterInjury();
 void MatchState_EnterReplay();
 s32 Scene_IsMatchBack(u8 *arg0);
 extern f32 Fade_GetOpacity(void);
-extern void Sound_FadeOutMusic(void *, s32);
 #pragma cplusplus on
 struct Pm31F530 { };
 typedef int (Pm31F530::*Pmf31F530)();
@@ -129,10 +132,7 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 }
 #pragma cplusplus reset
 void MatchState_SetBallparkTime(void);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void Fade_SetOpacity(f32);
-extern void *Engine_GetRootNode(void);
 void MatchState_SetPhase(void *, s32);
 extern int Injury_HasPending(void);
 extern void Injury_MarkAllPending(void);
@@ -212,7 +212,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F04[2];
 extern __declspec(section ".data") s32 lbl_1_bss_11F00;
 extern __declspec(section ".data") u32 lbl_1_bss_11EF8[9];
 extern __declspec(section ".data") u32 lbl_1_bss_11EC8[11];
-extern void *Memory_New(u32);
 /* One 0xE4-byte record; its last part has a constructor (Player_ClearAbilities) and a destructor (Traits_Destroy). */
 typedef struct { u8 pad0[0x7C]; u8 unk7C[0x68]; } Rec2ED044;
 /* The object gEditSession points to. */
@@ -230,7 +229,6 @@ typedef struct {
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -251,7 +249,6 @@ struct Outer2ED15C {
 #pragma always_inline reset
 #pragma cplusplus reset
 extern void *fn_1_2F0A34(void *);
-extern void *UpdateTask_Create(void *);
 extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
@@ -275,8 +272,6 @@ void **LineupChange_Create(void **);
 int LineupChange_Destroy(int, int);
 extern void UniformPainter_Create(void *);
 extern void UniformPainter_Destroy(void *, s32);
-extern void UpdateTask_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 
 void *Scene_GetManager(void);
 
@@ -292,10 +287,6 @@ static inline s32 PageDigits(s32 x) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
-
-void *Task_Start(void *, void *, s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -309,7 +300,6 @@ void *Task_Start(void *, void *, s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Task_Kill(void *);
 
 #pragma fp_contract off
 
@@ -319,12 +309,6 @@ extern "C" void Task_Kill(void *);
 #pragma pool_data on
 
 #pragma pool_data reset
-
-#pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -425,8 +409,6 @@ extern s8 *gGameState;
 #pragma opt_common_subs reset
 
 #pragma cplusplus reset
-
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma dont_inline off
 
@@ -659,7 +641,6 @@ void MatchState_ReleaseStadium(void *arg0)
     void MatchState_ReleaseModelMemory(void *);
     void MatchState_ReleaseBallpark(void *);
     void *MatchState_GetCutIns(void);
-    void Task_Kill(void *);
     MatchState_ReleaseModelMemory(arg0);
     MatchState_ReleaseBallpark(arg0);
     if (MatchState_GetCutIns() != 0) {
@@ -708,7 +689,6 @@ void MatchState_CreateBallpark(void *arg0)
     }
 }
 
-void Task_Kill(void *);
 void Ballpark_Request(void *, s32, s32);
 s32 fn_1_9D474(void *);
 void Ballpark_IsReady(void *, s32);
@@ -1002,7 +982,6 @@ public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
     virtual s32 v18(s32);
 };
-extern "C" void *Engine_GetPad(void);
 extern "C" Vt2F172C *PadManager_GetMergedPad(void *, s32);
 /* Tells whether the demo match must stop: time is up, the fifth inning begins or a button is pressed. */
 extern "C" s32 MatchState_IsDemoOver(void *arg0) {
@@ -1438,8 +1417,6 @@ extern "C" void MatchState_StartPreparation(u8 *self) {
 /* Creates the replay recorder of the match if there is none. */
 void *MatchState_CreateReplay(void *arg0) {
     extern void *gReplay;
-    extern void *Memory_New(u32);
-    extern void *Task_Start(void *, void *, s32);
     extern void *Replay_Create(void *);
     if (gReplay == 0) {
         void *p = Memory_New(0x26C);
@@ -2843,7 +2820,6 @@ void MatchState_RequestPauseFiles(u8 *arg0) {
     extern s32 Match_IsLifeMode(void);
     extern s32 MatchLoad_Get();
     extern u8 *MatchLoad_GetHudFiles(void);
-    extern void *Engine_GetFiles(void);
     extern void FileLoader_RequestList(void *, s32);
     extern void MatchState_NextStep(void *);
     u8 *v;
@@ -2865,7 +2841,6 @@ extern "C" void MatchState_WaitPauseFiles(u8 *arg0) {
     extern s32 Match_IsSuccessMode(void);
     extern s32 Match_IsLifeMode(void);
     extern u8 *MatchLoad_GetHudFiles(void);
-    extern void *Engine_GetFiles(void);
     extern s32 FileLoader_IsLoaded(void *, s32);
     extern s32 FileLoader_AreLoaded(void *, s32);
     extern void FileLoader_RequestList(void *, s32);
@@ -3053,8 +3028,6 @@ void MatchState_ApplyMachineChange(u8 *arg0)
 void MatchState_OpenPlayerChangeScene(u8 *arg0) {
     extern s32 Match_IsSuccessMode(void);
     extern s32 SuccessMatch_GetOccasion(void);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayMusic(void *, s32, s32);
     extern s32 MatchLoad_Get();
     extern void *MatchLoad_GetCrew(void *);
     extern void MatchCrew_RefillBench(void *);
@@ -3177,8 +3150,6 @@ void MatchState_CloseViewsForReplay(u8 *arg0)
 
 /* Starts the replay with its music. */
 void MatchState_StartReplay(char *arg0) {
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayMusic(void *, s32, s32);
     extern void Replay_Play(void *, s32);
     s32 v = *(s32 *)(arg0 + 0x44);
     if (v <= 0) {
@@ -3198,8 +3169,6 @@ void MatchState_StartReplay(char *arg0) {
 
 /* Waits until the replay ends. */
 void MatchState_WaitReplay(char *arg0) {
-    extern void *Engine_GetSound(void);
-    extern void Sound_FadeOutMusic(void *, s32);
     extern s32 Replay_IsIdle(s32);
     if (Replay_IsIdle((s32)Replay_Get()) != 0) {
         Sound_FadeOutMusic(Engine_GetSound(), 0x407);
@@ -4208,8 +4177,6 @@ s32 MatchState_HasStepChanged(void *arg0) {
 }
 #pragma pop
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 const f32 lbl_1_rodata_25EE8[2] = { 1.0f, 0.0f };
 void *lbl_1_data_120748[10] = {
     0, 0, (void *)MatchState_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)MatchState_Update,

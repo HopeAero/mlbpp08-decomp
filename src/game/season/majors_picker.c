@@ -1,5 +1,7 @@
 /* Functions from 0x00595D28 to 0x0059F960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 const s32 sNeed3BFB8[6] = { 1, 1, 1, 2, 5, 10 };
 static const s32 sBonus3BFD0[6] = { 3, 1, 0, -1, -3, 0 };
@@ -72,8 +74,6 @@ extern s32 Season_IsMonth(s32, s32);
 extern s32 Season_GetDayOfMonth(s32);
 extern s32 Postseason_IsQualified(void *);
 
-void *Memory_New(int);
-void *Task_Start(void *, void *, s32);
 
 #pragma cplusplus on
 

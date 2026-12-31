@@ -1,5 +1,7 @@
 /* Functions from 0x80020654 to 0x80020BF0. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
 
 typedef struct Unk80020820 {
     u8 unk0[0x3C];
@@ -12,19 +14,13 @@ typedef struct Unk80020820 {
     u8 unk40_5 : 3;
 } Unk80020820;
 
-
-struct Unk80022380 *UpdateTask_Create(struct Unk80022380 *);
 s32 Memory_New(s32);
 s32 Task_Start(s32, s32, s32);
-
 
 #pragma fp_contract off
 extern void* PictureAnim_Destroy(void* arg0, int arg1);
 extern void PictureAnim_End(Unk80020820 *arg0);
 extern void PictureAnim_Update(Unk80020820 *arg0);
-extern int UpdateTask_TryCast(int arg0, void *arg1, int *arg2);
-extern void *UpdateTask_Destroy(void*, int);
-extern s32 UpdateTask_OnMessage(void *, void *);
 
 #pragma fp_contract reset
 
@@ -176,7 +172,6 @@ static inline void *Picture_800208D4(const Track_800208D4 *track, const Anim_800
 const s32 lbl_8031BC0C[1] = { 0 };
 /* Advances the time (wrapping or stopping at the end) and shows the picture of the current key. */
 s32 PictureAnim_Step(void *arg0) {
-    void Picture_SetData(void *, void *);
     u32 Picture_GetData(s32);
     Anim_800208D4 *self = (Anim_800208D4 *)arg0;
     s32 restart;
@@ -207,8 +202,6 @@ s32 PictureAnim_Step(void *arg0) {
 }
 #pragma pop
 
-
-extern void *UpdateTask_Destroy(void*, int);
 extern void Memory_Delete(void*);
 void* PictureAnim_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { UpdateTask_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
@@ -234,7 +227,6 @@ void PictureAnim_Update(Unk80020820 *arg0) {
     }
 }
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
@@ -247,7 +239,6 @@ void PictureAnim_Update(Unk80020820 *arg0) {
 #pragma use_lmw_stmw on
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-
 
 #pragma push
 #pragma cplusplus on
@@ -266,17 +257,13 @@ struct Color_8002183C {
 #pragma cplusplus reset
 #pragma pop
 
-
 s32 Memory_New(s32);
 s32 Task_Start(s32, s32, s32);
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
-extern void *UpdateTask_Destroy(void *, int);
 extern void Memory_Delete(void *);
-
 
 #pragma function_align 4
 #pragma function_align reset
@@ -289,22 +276,8 @@ typedef struct Unk80022380 {
     u8 unk34_0 : 6;
 } Unk80022380;
 
-
-s32 UpdateTask_OnMessage(void *, void *);
-
-
-int UpdateTask_TryCast(int arg0, void *arg1, int *arg2);
-
-Unk80022380 *UpdateTask_Create(Unk80022380 *arg0);
-
-void *UpdateTask_Destroy(void *arg0, int arg1);
-
 #pragma scheduling on
-#pragma cplusplus on
-extern "C" s32 UpdateTask_OnMessage(void *arg0, void *arg1);
-#pragma cplusplus reset
 #pragma scheduling reset
-
 
 void * lbl_8014EB30[8] = {
     0, 0, (void *)PictureAnim_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)PictureAnim_Update, (void *)PictureAnim_End, 0

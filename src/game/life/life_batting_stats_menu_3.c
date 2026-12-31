@@ -1,5 +1,10 @@
 /* Functions from 0x00427708 to 0x00427F04 of ovl_main. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Math_CopyVec4_F118(void *, void *);
@@ -14,10 +19,7 @@ extern void CursorFrame_FitPictureFromFile(void *, s32, void *, s32);
 extern void *CursorFrame_New(s32, s32);
 extern void Math_ClearVec4(void *);
 extern s32 Screen_GetLayer(void *, s32);
-extern void Picture_Destroy(void *, int);
-extern void Picture_Create(void *);
 void Math_ClearVec4(void *);
-extern void Memory_Delete(void *);
 extern void *SeasonScreen_Create(void *);
 extern void ListCursor_Create(void *);
 extern void ListCursor_Destroy(void *, s32);
@@ -57,7 +59,6 @@ public:
 };
 #pragma cplusplus reset
 
-void Picture_Load(void *, s32, s32);
 
 extern void SeasonScreen_Init(void *);
 void *Scene_GetManager(void);
@@ -78,8 +79,6 @@ extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
 extern "C" void Screen_SetState(void *, s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus off
@@ -135,7 +134,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 
 #pragma pop
 

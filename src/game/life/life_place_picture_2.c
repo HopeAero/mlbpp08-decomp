@@ -1,12 +1,15 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "pair.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
-extern void Task_Start(void*, void*, s32);
 extern int LifePastFile_IsOpen(void);
 extern int LifeAlbumLoader_IsDone(void *);
 extern int LifeAlbumLoader_HasSucceeded(void *);
@@ -30,7 +33,6 @@ extern s32 Life_HasTitle(s32, s32);
 extern void Life_AddTitleToday(s32, s32);
 extern void *Season_GetCalendar(void);
 
-extern void *Memory_New(u32);
 extern void Screen_Build(void *);
 void SeasonSaveReader_Create(void *, int, int);
 void *SeasonSaveReader_Get(void);
@@ -122,8 +124,6 @@ void* LifeCareerCheck_New(void *arg0) {
 
 extern void PlainScreen_Create(void *);
 extern void *lbl_1_data_13C814[53];
-extern void *Engine_GetSound(void);
-extern void Sound_FadeOutMusic(void *, s32);
 /* Gives the short screen that looks for a saved MLB Life career its starting values. */
 void *LifeCareerCheck_Create(void *arg0) {
     PlainScreen_Create(arg0);
@@ -481,7 +481,6 @@ void LifeSceneQueue_AddDayChange(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void UpdateTask_TryCast(void);
 extern "C" void Screen_ForgetChild(void);
 extern "C" void Screen_RunState(void);
 extern "C" void fn_1_7877C(void);

@@ -1,5 +1,7 @@
 /* Functions from 0x0007462C to 0x0007D8B0 of ovl_main. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 extern u8 *gAtBat;
 extern void Player_Copy(void *, void *);
 
@@ -2607,7 +2609,6 @@ Unk8003E330* PlainScreen_Create(register Unk8003E330* arg0) {
 }
 
 extern void Screen_Destroy(void*, int);
-extern void Memory_Delete(void*);
 /* Puts away a screen without slides. */
 void* PlainScreen_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
@@ -3976,7 +3977,6 @@ extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 extern u8 lbl_1_rodata_4560[];
 extern u8 lbl_1_rodata_464C[];
 extern u8 lbl_1_rodata_4728[];

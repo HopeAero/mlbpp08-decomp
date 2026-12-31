@@ -1,5 +1,8 @@
 /* Functions from 0x00694114 to 0x00694E90 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -21,12 +24,10 @@ void *OfficeCalendarActionMap_Init(void *arg0);
 void *OfficeCalendarActionMap_RemoveAll(void *arg0);
 void Math_ClearVec4(f32 *);
 void Layout_LoadPoint(void *, s32, s32);
-extern void Memory_Delete(void *);
 extern u32 lbl_1_data_15F304;
 extern s32 Pane_SetPos(void *);
 void OfficeCalendarActionIcons_RefreshArtwork(u8 *arg0);
 void OfficeCalendarActionMap_InsertCursor(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 class VObj08 {
 public:
@@ -43,7 +44,6 @@ public:
     virtual void vf20(void *, int);
 };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 void OfficeCalendarActionMap_DestroySubtree(D8008_Tree *tree, D8008_Node *node);
 void *OfficeDivisionStandings_Init(void *arg0, void *arg1, void *arg2);
 s32 OfficeDivisionStandings_Build(u8 *, void *);
@@ -100,9 +100,6 @@ int OfficeCalendarActionIcons_Build(u8 *arg0, void *arg1);
 extern void *OfficeCalendarActionIcons_Destroy(u8 *arg0, s32 arg1);
 extern void *OfficeCalendarActionMap_Destroy(void *arg0, int arg1);
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
@@ -173,7 +170,6 @@ extern "C" void *OfficeCalendarActionIcons_Destroy(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void *Picture_Create(void *);
-void Screen_AttachNode(void *, void *);
 /* Creates the display child used for the calendar action artwork. */
 int OfficeCalendarActionIcons_Build(u8 *arg0, void *arg1) {
     void *p = Memory_New(0xE0);

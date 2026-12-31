@@ -1,5 +1,12 @@
 /* Functions from 0x0024FF9C to 0x00251EDC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 static inline s32 Lt251BD0(s32 a, s32 b) { return a < b + 8; }
@@ -7,8 +14,6 @@ static inline s32 Lt251BD0(s32 a, s32 b) { return a < b + 8; }
 extern void *lbl_1_data_64738[];
 extern void PlainScreen_Create(void*);
 
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 void** MatchSubReturn_Create(void** arg0);
 void *MatchSubReturn_New(void *arg0) {
     void *p = Memory_New(0x2930);
@@ -26,7 +31,6 @@ void** MatchSubReturn_Create(void** arg0) {
 }
 
 extern void PlainScreen_Destroy(void*, int);
-extern void Memory_Delete(void*);
 void* MatchSubReturn_Destroy(register void* arg0, register int arg1) {
     if (arg0 != 0) {
         PlainScreen_Destroy(arg0, 0);
@@ -58,9 +62,7 @@ extern "C" void MatchSub_PlayConfirmChime(void);
 extern "C" void *Scene_GetManager(void);
 extern "C" s32 Match_GetGameMode(void);
 extern "C" s32 SuccessMatch_GetOccasion(void);
-extern "C" void *Engine_GetSound(void);
 extern "C" void Scene_ForgetAfter(void *, int);
-extern "C" void Sound_FadeOutMusic(void *, int);
 extern "C" s32 MatchSubReturn_FinishChanges(Obj250090 *arg0) {
     s32 id;
     MatchSub_MarkPinchHitter();
@@ -102,7 +104,6 @@ struct Obj250168 {
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(int, int);
 };
 extern "C" void *OffenseRow_Create(void *);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void Picture_Create(void *);
 extern "C" void Picture_Destroy(void *, int);
 
@@ -290,13 +291,9 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_64738[54] = {
     0, 0, (void *)MatchSubReturn_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_78780, (void *)fn_1_7877C, (void *)Screen_AreFilesReady, (void *)fn_1_230268,

@@ -1,5 +1,8 @@
 /* Functions from 0x00699E74 to 0x0069FDB8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 typedef struct { s32 a, b, c; } V69A5F8Tab;
@@ -26,7 +29,6 @@ public:
 extern void* gSeasonMatchBonusManager[];
 extern void* gPostMatchIncomeBreakdown[];
 extern void *lbl_1_data_15F730[];
-void *Memory_New(u32);
 extern void SeasonMatchBonusManager_FormatLevelBonusText(void *, s32, s32, s32);
 extern void GlyphText_Create(void *);
 extern s32 Finance_GetNoBonusTextId(void);
@@ -52,9 +54,7 @@ extern void *lbl_1_data_15F828[];
 void *PostMatchIncome_CreateCalculationContext(void);
 void **SeasonMatchBonusManager_Init(void **arg0);
 extern void FinanceDisplay_FillMonthlyLedger(s32, s32, s32);
-extern void Screen_AttachNode(void *, void *);
 extern void *lbl_1_data_15F740[];
-void Memory_Delete(void *);
 void *memset(void *, int, unsigned long);
 #pragma cplusplus on
 struct V69AB90 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3c(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4c(); };
@@ -692,9 +692,6 @@ extern void PageArrows_MoveLeft(void);
 extern void PageArrows_MoveRight(void);
 extern void PageArrows_SetIndex(void);
 extern void SeasonHelpArrows_InitCount(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

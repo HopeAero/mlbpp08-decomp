@@ -1,5 +1,8 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 struct Obj215A88;
 
 extern int Input_IsRightPressed(int);
@@ -16,9 +19,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 extern u8 lbl_1_bss_E7B0[];
 extern void *SuccessStage_Get(void);
 extern int Input_IsAcceptPressed(int);
-extern void Memory_Delete(void *);
-extern void UpdateTask_Create(void *);
-extern void UpdateTask_Destroy(void *, int);
 extern void Sound_Post(int);
 #pragma cplusplus on
 struct VObj_1FE2B0 {
@@ -59,7 +59,6 @@ struct V21558C {
 extern u8 lbl_1_bss_BA58[];
 extern u16 lbl_1_bss_93F0;
 extern s16 lbl_1_bss_93F2;
-extern void Task_Start(void *, void *, s32);
 extern u8 *gMatch;
 
 #pragma dont_inline on
@@ -92,7 +91,6 @@ extern u8 *gMatch;
 
 #pragma fp_contract reset
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -108,13 +106,11 @@ extern void Memory_Delete(void*);
 
 #pragma dont_inline reset
 
-extern void UpdateTask_Create(void *);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void UpdateTask_Destroy(void*, int);
 
 #pragma dont_inline on
 
@@ -124,7 +120,6 @@ extern void UpdateTask_Destroy(void*, int);
 
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 
 #pragma dont_inline on
 
@@ -434,7 +429,6 @@ extern "C" void *SuccessPlaceMenu_Create(void *arg0) {
 void SuccessPlaceMenu_ForgetChild(void *arg0, void *arg1) {
     extern s32 fn_1_B84E0(void *);
     extern void Task_GetCaller(void);
-    extern void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         if (((void *(*)(void))Task_GetCaller)() == M2C_FIELD(arg0, void **, 0x60)) {
             M2C_FIELD(arg0, void **, 0x60) = 0;
@@ -876,8 +870,6 @@ extern void SuccessWindow_SetState(void);
 extern void SuccessWindow_StartSlide(void);
 extern void SuccessWindow_UpdateSlides(void);
 extern void UpdateTask_End_4B1C(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void *, void *);
 void *lbl_1_data_5A498[7] = {
     0, 0, (void *)SuccessQuitTask_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)SuccessQuitTask_Update,
     (void *)UpdateTask_End_4B1C

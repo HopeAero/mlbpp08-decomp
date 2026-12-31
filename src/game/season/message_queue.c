@@ -1,5 +1,8 @@
 /* Functions from 0x005E5E4C to 0x005ED5CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
@@ -73,7 +76,6 @@ public:
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void Task_Kill(void *);
 extern "C" void *SpeechFileList_Create(void *);
 extern "C" void *lbl_1_data_152AC0[];
 struct V5E936C {
@@ -121,9 +123,6 @@ void *SpeechFileList_Destroy(void *, int);
 void SpeechFileList_Clear(void *);
 s32 SpeechFileListNode_Destroy(s32 arg0, int arg1);
 
-extern void *Memory_New(u32);
-extern void Memory_Delete(void *);
-extern void Task_Start(void *, void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void EventPanel_Create();
@@ -204,9 +203,7 @@ extern "C" int SeasonMessageExtraList_GetCount(int *arg0);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-extern void UpdateTask_Create(void *);
 
-extern void UpdateTask_Destroy(void *, int);
 extern void *lbl_1_data_152B50[];
 void *SeasonMessageList_Destroy(void *, int);
 extern void *SeasonMessageList_GetFront(void *);
@@ -1047,8 +1044,6 @@ void *MessageQueue_GetDetails(u8 *arg0) {
     return r;
 }
 
-extern void *Memory_NewArray(u32);
-extern void Memory_DeleteArray(void *);
 extern void *SortTable_New(void);
 extern void SortTable_Init(void *, u32, s32);
 extern void SortTable_SetEntry(void *, u32, s32, void *);
@@ -1188,7 +1183,6 @@ void* TalkLog_Get(void);
 void* TalkLog_Get(void) { return gTalkLog[0]; }
 
 void TalkLog_Free(void) {
-    extern void Task_Kill(void*);
     if (gTalkLog[0] != 0) {
         Task_Kill(gTalkLog[0]);
         gTalkLog[0] = 0;
@@ -1213,8 +1207,6 @@ extern void TalkPanel_StartLeave(void);
 extern void TalkPanel_TurnPage(void);
 extern void TalkPanel_HasMorePages(void);
 extern void TalkPanel_NeedsAccept(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_152A60[24] = {
     0, 0, (void *)FreeAgentSigningsPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update, (void *)UpdateTask_End_4B1C,
     (void *)FreeAgentSigningsPanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter, (void *)TalkPanel_StartLeave,

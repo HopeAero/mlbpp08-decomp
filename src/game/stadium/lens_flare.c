@@ -1,5 +1,8 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
 
 #pragma cplusplus on
 struct VObj08 {
@@ -354,8 +357,6 @@ static inline void Show6FFEC0(Self6FFEC0 *self, s32 on) {
     }
 }
 extern "C" {
-extern void *Node_Init(void *);
-extern void Screen_AttachNode(void *, void *);
 extern void *FileData_LoadTexture(s32, s32);
 extern void *FileData_LoadPalette(s32, s32);
 extern void *TextureTable_Create(s32);
@@ -374,13 +375,11 @@ extern void RenderState_SetLighting(void *, s32);
 extern void RenderState_SetBlend(void *, s32);
 extern void RenderState_SetBlendMode(void *, s32);
 extern void ModelNode_SetRenderState(void *, void *);
-extern void Node_SetDrawPass(void *, s32);
 extern void MeshVertex_Init(void *);
 extern O6FFEC0 *NullTextures_Get(void);
 extern S6FFEC0 *Engine_GetGraphics(void);
 extern void MeshPiece_AddVertex(void *, void *);
 extern void MeshPiece_Build(void *);
-extern void Node_SetAlpha(void *, f32);
 extern void *memset(void *, int, unsigned long);
 }
 /* Makes the squares of the rings and the veil of light, still hidden. */
@@ -540,7 +539,6 @@ extern f32 Vec_GetLength(V7004E8 *);
 extern V7004E8 Vec_Scale(const V7004E8 &, f32);
 extern V7004E8 Vec_Add(const V7004E8 &, const V7004E8 &);
 extern V7004E8 Vec_Divide(const V7004E8 &, f32);
-extern f32 Node_GetAlpha(void *);
 extern void Node_SetColor(void *, const V7004E8 &);
 extern void Mtx_MakeRotationZ(M7004E8 *, f32);
 extern V7004E8 Mtx_MultVec4(M7004E8 *, V7004E8 *);
@@ -642,7 +640,6 @@ extern "C" void fn_1_6E5ACC(void);
 extern "C" void fn_1_6E5CE8(void);
 extern "C" void fn_1_6E5CEC(void);
 extern "C" void fn_1_6E82F4(void);
-extern "C" void UpdateTask_TryCast(void);
 void *lbl_1_data_165C48[44] = {
     0, 0, (void *)DodgerStadium_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,
     (void *)Stadium_Release, 0, 0, (void *)fn_1_6FFD28, (void *)PlayCamera_StartInjuryView,

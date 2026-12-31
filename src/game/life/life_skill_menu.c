@@ -1,5 +1,13 @@
 /* Functions from 0x0040D888 to 0x00417960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -42,32 +50,23 @@ struct VObj412AB8 {
     virtual void vf48(void *);
 };
 extern "C" VObj412AB8 *PlayerPlate_New(void *, s32);
-extern "C" void Picture_Load(void *, s32, u32);
 #pragma cplusplus reset
 void SeasonScreen_Build(void *);
 void SeasonScreen_Create(void *);
 void SeasonScreen_Init(void);
-void Picture_Create(void *);
-void Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
 extern void *lbl_1_data_134238[];
-extern void* Memory_New(u32);
-extern void Task_Start(void*, void*, s32);
 void *Screen_GetLayer(void *, s32);
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
 extern void SeasonScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
-void *Engine_GetSound(void);
 struct Rod29D90Ent { s32 unk0; s32 unk4; s32 unk8; };
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
 void LifeSkillGrid_NextPlace(f32 *arg0, u8 arg1, f32 *arg2, u8 *arg3, u8 *arg4, f32 arg5, f32 arg6);
 void Math_ClearVec4(void *);
-void Sound_PlayEffect(void *, s32);
 void Layout_LoadPoint(void *, s32, s32);
-void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 void *CursorFrame_New(void *, s32);
 void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 void Pane_SetPos(void *, void *);
@@ -81,8 +80,6 @@ extern s32 Input_IsCancelPressed(s32);
 void LifeSkillMenu_MoveCursor(u8 *);
 void LifeSkillMenu_Accept(void *);
 void *LifeSkillMenu_Create(void *);
-void Screen_AttachNode(void *, void *);
-void SurfBuilder_AddGroup(void *, s32, s32);
 u8 Life_GetRankPoints(void);
 u8 *LifeSkillMenu_GetRankRow(u32 arg0);
 void LifeSkillMenu_DrawRankLetter(u8 *arg0, s32 *arg1);
@@ -114,7 +111,7 @@ s32 Scene_GetCurrent(void *);
 #pragma cplusplus on
 struct Vec41142C { f32 v[4]; } __attribute__((aligned(16)));
 extern "C" {
-s32 Input_IsCancelPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); void *Engine_GetSound(void); void Sound_PlayEffect(void *, s32);
+s32 Input_IsCancelPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32);  
 void Screen_SetState(void *, s32); void Pane_SetPos(void *, void *);
 }
 
@@ -421,7 +418,6 @@ void LifeSkillMenu_BuildHobbies(u8 *arg0, void *arg1) {
     void *FileData_LoadPalette(s32, s32);
     s32 LifeHobby_HasWhatItNeeds(s32);
     void Picture_SetPalettes(void *, void *);
-    void Picture_Load(void *, s32, u32);
     u32 i;
     S412EF8 *self = (S412EF8 *)arg0;
     P412EF8 pos;
@@ -498,13 +494,10 @@ void LifeSkillMenu_DrawRank(void *arg0, void *arg1) {
 
 /* Draws all the fixed parts of the screen of hobbies in one picture. */
 void *LifeSkillMenu_DrawSheet(u8 *arg0, void *arg1) {
-    extern void *SurfBuilder_Create(s32);
     extern void LifeSkillMenu_DrawNickname(void *, void *);
     extern void LifeSkillMenu_DrawHobbyTitle(void *, void *);
     extern void LifeSkillMenu_DrawSkills(void *, void *);
     extern void LifeSkillMenu_DrawRank(void *, void *);
-    extern void *SurfBuilder_Build(void *, s32);
-    extern void Picture_SetData(void *, void *);
     void *p = SurfBuilder_Create(0x40);
     LifeSkillMenu_DrawNickname(arg0, p);
     if (*(s32 *)(arg0 + 0x3BB4) == 0) {
@@ -556,7 +549,6 @@ void LifeSkillMenu_AddButtonPictures(void *arg0) {
 
 /* Marks which of the three buttons is the sheet being seen. */
 void LifeSkillMenu_AddPresentMark(u8 *arg0) {
-    extern void Picture_Load(void *, s32, u32);
     struct Vec16 v;
     Math_ClearVec4(&v);
     Layout_LoadPoint(&v, 0xF7D, 0x40000054);
@@ -708,7 +700,6 @@ void LifeSkillMenu_DrawRankLetter(u8 *arg0, s32 *arg1) {
 /* Draws the mark on the thermometer of the rank. */
 void LifeSkillMenu_DrawRankMark(void *arg0, s32 arg1) {
     extern void LifeSkillMenu_CalcRankMark(void *, s32);
-    extern void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
     struct Vec16 v;
     Math_ClearVec4(&v);
     LifeSkillMenu_CalcRankMark(&v, arg1);
@@ -725,9 +716,6 @@ void LifeSkillMenu_CalcRankMark(void *out, s32 level) {
     u8 *LifeSkillMenu_GetRankRow(u32);
     void Math_CopyVec4_F118(void *, void *);
     f32 Pane_GetY(void *);
-    void Picture_Create(void *);
-    void Picture_Destroy(void *, s32);
-    void Picture_Load(void *, s32, u32);
     struct Vec16 top;
     struct Vec16 bottom;
     struct Vec16 pos;
@@ -848,7 +836,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_134238[60] = {
     0, 0, (void *)LifeSkillMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)LifeSkillMenu_Release, (void *)LifeSkillMenu_Init, (void *)SeasonScreen_AreFilesReady,

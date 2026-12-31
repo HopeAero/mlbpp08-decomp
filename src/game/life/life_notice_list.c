@@ -1,5 +1,8 @@
 /* Functions from 0x004BD37C to 0x004BF770 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 
 extern void *LifeRosterWork_New(void);
 extern void *LifeDraftNews_New(void *);
@@ -24,9 +27,6 @@ extern void MessageQueue_Clear(void);
 extern void fn_1_4A3A50(int);
 extern void DayAdvance_MoveDate(void);
 extern void LifeSeason_SetDayPart(int);
-extern void *Memory_New(int);
-extern void UpdateTask_Create(void *);
-extern void *Task_Start(void *, void *, int);
 extern void *LifeDayAdvance_New(void *);
 extern void *lbl_1_data_13DD74[7];
 extern void *lbl_1_data_13DD38[3];
@@ -40,7 +40,6 @@ struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
 #pragma cplusplus reset
 typedef struct L4BD99C_Vec { int x, y, z; } L4BD99C_Vec;
 extern void DayAdvance_CreateLong(void*);
-extern void Memory_Delete(void*);
 
 /* Gives the task that lets the days of MLB Life go by its starting values. */
 void* LifeDayAdvance_Create(void* arg0) {
@@ -132,8 +131,6 @@ extern void MessageQueue_Clear(void);
 extern void fn_1_4A3A50(int);
 extern void DayAdvance_MoveDate(void);
 extern void LifeSeason_SetDayPart(int);
-extern void *Memory_New(int);
-extern void UpdateTask_Create(void *);
 extern void *lbl_1_data_13DD74[7];
 /* Ends the change of day. */
 void LifeDayAdvance_Finish(void *arg0) {
@@ -141,7 +138,6 @@ void LifeDayAdvance_Finish(void *arg0) {
     DayAdvance_StepFinish(arg0);
 }
 
-extern void UpdateTask_Destroy(void*, int);
 /* Deletes the task that passes from the morning to the time of the match and what it holds. */
 void* LifeNightfall_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { UpdateTask_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
@@ -225,8 +221,6 @@ extern "C" u8 LifeNightfall_IsBusy(u8 *arg0) {
 
 #pragma cplusplus on
 #pragma opt_propagation off
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 extern "C" void DayAdvance_StepIdle(void);
 extern "C" void DayAdvance_ResetRecordSteps(void);
 extern "C" void DayAdvance_StepBegin(void);

@@ -1,5 +1,6 @@
 /* Functions from 0x80007360 to 0x8000A594. */
 #include "common.h"
+#include "engine/2d/picture.h"
 
 typedef struct Entry80233B80 {
     volatile s32 state;
@@ -1204,7 +1205,6 @@ static inline void PushPosXY8A8C(s32 *arg0, s32 e, s16 *p) {
     PushAt8A8C(arg0, e, x, y);
 }
 #pragma cplusplus on
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void SurfBuilder_AddFromFileAtPlace(s32 *arg0, s32 a, s32 b, s32 c, s32 dd) {
     PushPosXY8A8C(arg0, Picture_ResolveData(a, b), Layout_GetPlace(c, dd));
 }

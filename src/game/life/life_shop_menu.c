@@ -1,5 +1,13 @@
 /* Functions from 0x004457B0 to 0x0044E74C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 /* 16-bit codes of the money texts, ending in 0xFFFF */
@@ -30,8 +38,6 @@ u32 pointTextures_446370[2] = { 0x4000318C, 0x40003120 };
 u32 typeTextures_446370[5] = { 0x40002B1C, 0x400029CC, 0x40002A14, 0x40002A5C, 0x40002AA4 };
 u32 itemTextures_446370[8] = { 0x40002BD0, 0x40002D38, 0x40002B88, 0x40002C18, 0x40002D80, 0x40002CA8, 0x40002C60, 0x40002CF0 };
 u32 pointPlaces_446370[3] = { 0x40000168, 0x40000160, 0x40000164 };
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, int);
 extern void *memset(void *, int, unsigned long);
 void SeasonScreen_Build(void);
 void LifeShop_FillStock(void *);
@@ -55,7 +61,6 @@ void LifeShop_ShowCarPage(u8 *arg0, void *arg1);
 void LifeShop_ShowHousePage(void *, s32);
 void LifeShop_ShowDonationPage(void *, s32);
 extern void PackedDate_Clear(void *);
-extern void *SurfBuilder_Create(int);
 extern void *Screen_GetLayer(void *, int);
 extern void *Label_Add(void *, int, int);
 void LifeCarEntry_Clear(u8 *arg0);
@@ -95,8 +100,6 @@ extern s32 Input_IsNextTabPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern void ListCursor_MoveLeft(void *);
 extern void ListCursor_MoveRight(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 class VObj447404 {
 public:
@@ -134,7 +137,6 @@ void Layout_LoadPoint(void *, s32, s32);
 void *LifeTextFrame_New(void *, s32, s32, s32);
 void LifeTextFrame_SetLineCount(void *, s32);
 
-extern void Memory_Delete(void *);
 
 extern s32 ListCursor_GetRow(void *);
 extern s32 ListCursor_GetColumn(void *);
@@ -171,7 +173,6 @@ void * LifeShop_Create(void * self_) {
     void LifeShopItemList_Clear(void *arg0);
     void LifeShopCarIter_Clear(void *arg0);
     void *LifeShopCarList_Create(void *arg0);
-    void *Picture_Create(void *);
     void LifeShopIconIter_Clear(void *arg0);
     void *LifeShopIconList_Create(void *arg0);
     void NumberTextIter_Clear(void *arg0);
@@ -256,7 +257,6 @@ void * LifeShop_Create(void * self_) {
     return self;
 }
 
-extern void Picture_Destroy(void *, int);
 /* the vector's constructor from the shared header; the linker keeps the copy at Math_ClearVec4 */
 static void initVec4_4463D0(f32 *v) {
     v[0] = v[1] = v[2] = 0.0f;
@@ -813,7 +813,6 @@ void LifeShop_Build(void *self) {
     void *MessageWindow_New(void *, s32, s32);
     void MessageWindow_SetText(void *, void *, s32);
     void LifeShop_BuildTabs(u8 *);
-    s32 Screen_AttachNode();
     int LifeShop_BuildItems(u8 *);
     void LifeShop_BuildCars(u8 *);
     void LifeShop_BuildHouses(u8 *);
@@ -905,10 +904,6 @@ void LifeShop_BuildTextBox(u8 *arg0) {
 }
 #pragma use_lmw_stmw on
 #pragma c99 on
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
 typedef struct { u32 name, frame; } Tex_447A24;
 typedef struct { Tex_447A24 tex; u32 selected, normal; } Tab_447A24;
 /* the lit and the plain picture are filled in when the menu opens */
@@ -929,7 +924,6 @@ typedef struct {
 } TabSprites_447A24;
 /* the four tabs on top of the menu: name, frame and the lit version of each one */
 void LifeShop_BuildTabs(u8 *self) {
-    s32 Screen_AttachNode();
     Tab_447A24 tabs[4];
     TabSprites_447A24 *sprites = (TabSprites_447A24 *)(self + 0x2E80);
     s32 i;
@@ -1045,7 +1039,6 @@ int LifeShop_BuildItems(u8 *self) {
     s32 ListCursor_SetVisibleRows();
     s32 ListCursor_SetScrollByLine();
     s32 ListCursor_InitGrid();
-    s32 Screen_AttachNode();
     void LifeShopIconList_Append(void *arg0);
     void *LifeShopItemIter_Get(void *arg0);
     s32 LifeItemIcon_SetItem();
@@ -1053,7 +1046,6 @@ int LifeShop_BuildItems(u8 *self) {
     void LifeShopItemIter_Next(s32 *arg0);
     int LifeShopItemIter_NotEqual(void);
     void LifeShopItemList_End(void *arg0, void *arg1);
-    s32 Layout_GetPlace(...);
     s16 *a;
     s16 *b;
     s16 *c;
@@ -1428,7 +1420,6 @@ extern "C" s32 ScrollBar_SetPageRows(...);
 extern "C" s32 ScrollBar_SetCount(...);
 extern "C" s32 LifeItem_GetPicture(...);
 extern "C" s32 CursorFrame_FitPictureFromFile(...);
-extern "C" s32 Layout_GetPlace(...);
 struct V448B6C { virtual void p0(); virtual void p1(); virtual void v10(s32); };
 struct P448B6C { s16 x; s16 y; };
 struct I448B6C { s32 a; s32 b; };
@@ -1579,7 +1570,6 @@ extern "C" void LifeShop_StartItemScroll(u8 *arg0) {
 #pragma c99 on
 typedef struct { s16 x; s16 y; } P4492D0;
 typedef struct { s32 a; s32 b; } I4492D0;
-extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s32, s32);
 extern s32 LifeCar_GetPicture(s32, s32);
 /* Draws the cars on sale, each one in four colours. */
 void LifeShop_BuildCars(u8 *self) {
@@ -1589,7 +1579,6 @@ void LifeShop_BuildCars(u8 *self) {
     void *LifeShopCarIter_Get(void *arg0);
     s32 ListCursor_SetColumns();
     s32 ListCursor_InitGrid();
-    s32 Screen_AttachNode();
     int LifeShopCarIter_NotEqual(void);
     I4492D0 it;
     I4492D0 end;
@@ -2273,7 +2262,6 @@ typedef struct {
     s16 cellX, cellY;               /* 0x463C */
 } Menu_44ACD4;
 #define PLACE_44ACD4(n) ((Place_44ACD4 *(*)(s32, s32))Layout_GetPlace)(0xF2B, n)
-extern void SurfBuilder_Clear(void *);
 extern void ListCursor_SetVerticalMode(void *, s32);
 extern s32 LifeHouse_GetPicture(s32);
 extern s32 LifeHouse_GetPrice(s32);
@@ -2290,7 +2278,6 @@ extern void *LifeShop_FormatMonthlyPayment(void *, s32);
 /* draws the page of places again for the step the player is in */
 void LifeShop_DrawHousePage(void *arg0) {
     void ListCursor_SetIndex(void *, s32);
-    s32 Screen_AttachNode();
     s32 ListCursor_InitGrid();
     u32 i;
     s32 litFirst;
@@ -2831,7 +2818,6 @@ typedef struct {
 } Menu_44CD60;
 /* builds the page with the amount and its three rolling numbers */
 void LifeShop_BuildDonations(void *arg0) {
-    s32 Screen_AttachNode();
     Menu_44CD60 *self = arg0;
     Vec4_44CD60 amountPos;
     Vec4_44CD60 right;
@@ -3142,7 +3128,6 @@ extern "C" void LifeShop_ShowDonationPage(void *p, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void *Picture_Create(void *);
 /* Starts one of the four tabs of the shop. */
 void *LifeShopTab_Create(void *arg0) {
     Picture_Create(arg0);
@@ -3363,7 +3348,6 @@ extern "C" int LifeShopIconList_FreeAll(void *arg0) {
 }
 #pragma cplusplus reset
 
-s32 Memory_NewInHeap(s32, s32);
 /* Adds room for 64 more icons. */
 int LifeShopIconList_AddChunk(void *arg0) {
     void *node = (void *)Memory_NewInHeap(0x10c, 1);
@@ -3650,7 +3634,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_2AFF8[4] = { 34.0f, 512.0f, 306.0f, 0.0f };
 char lbl_1_data_138484[3] = "%d";
 #pragma explicit_zero_data on

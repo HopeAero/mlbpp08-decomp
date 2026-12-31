@@ -1,5 +1,6 @@
 /* Functions from 0x000362DC to 0x0003ABC8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 extern void *lbl_1_data_3970[];
 extern u8 lbl_1_data_2078[16];
 extern u8 lbl_1_data_21D0[12];
@@ -26,7 +27,6 @@ static inline u8 *InitNode362DC(u8 *node) {
 }
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 struct L363DC { s32 vtable; s32 next; };
 struct H363DC {
@@ -159,7 +159,6 @@ extern "C" void *EditTeam_Destroy(void *arg0, s32 arg1) {
 void EditTeam_RemoveStarter(u8 *arg0, int arg1);
 s32 EditTeam_FindSubstitute(u8 *, s32, s32);
 void Traits_Destroy(void *, s32);
-void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 #pragma legacy_struct_alignment on
 #pragma function_align 4

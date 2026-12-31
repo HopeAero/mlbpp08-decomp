@@ -1,5 +1,11 @@
 /* Functions from 0x0007D8B0 to 0x00086460 of ovl_main. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 typedef struct Ent4F58 { u16 *str; s32 val; } Ent4F58;
 typedef struct Rec860C4 { u8 pad0[4]; u8 a[0x14]; u8 b[0x1C]; s32 v; } Rec860C4;
@@ -17,13 +23,9 @@ extern void Player_CreateCopy(void *, void *);
 extern void Player_Copy(void *, void *);
 extern void Player_Destroy(void *, s32);
 extern const u8 lbl_1_rodata_4800[];
-extern void *Engine_GetFiles(void);
 extern int FileLoader_Request(void *, int);
 extern int FileLoader_IsLoaded(void *, int);
 extern void FileLoader_Release(void *, int);
-extern void *Memory_New(u32);
-extern void UpdateTask_Create(void *);
-extern void *Task_Start(void *, void *, int);
 extern void *lbl_1_data_9010[];
 extern s32 lbl_1_data_8F00[];
 extern void *lbl_1_data_8EE8[];
@@ -31,13 +33,11 @@ extern void *lbl_1_data_8ED8[];
 extern void *lbl_1_data_8EC0[];
 extern void RosterRow_Create(void *);
 extern void *NumberMap_Create(void *);
-extern void UpdateTask_Destroy(void*, int);
 extern void *gFade;
 extern void *lbl_1_bss_7538;
 extern void *lbl_1_data_8FC0[];
 extern void *FadeScreen_Create(void *);
 extern void PlayerListMark_Build(void *);
-extern void *Memory_NewInHeap(s32, s32);
 extern s32 lbl_1_data_8FF0[];
 extern s32 lbl_1_data_9000[];
 extern s32 lbl_1_data_9008[];
@@ -75,8 +75,6 @@ extern s32 FadeScreen_SetParent(void *, s32, s32);
 extern s32 FadeScreen_GetParent(void *);
 extern s32 FadeScreen_SetColor(void *, void *);
 extern void Color_SetFromBytes(f32 *, s32, s32, s32, s32);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_Load(void *, s32, s32);
 extern void PlayerListMark_DrawPicture(void *);
 extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
@@ -589,7 +587,6 @@ extern void Player_WriteCode(u8 *, u8 *);
 #pragma function_align 4
 #pragma function_align reset
 
-extern void Memory_Delete(void*);
 
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
@@ -626,17 +623,10 @@ extern "C" void *RosterRowList_Free(void *, int);
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void fn_1_32EB0(void);
 extern "C" void UpdateTask_End_4B1C(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
-extern "C" void Picture_Draw(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 extern const u16 lbl_1_rodata_4828[2];
 extern const u8 lbl_1_rodata_482C[4];
 extern const u8 lbl_1_rodata_4830[4];
@@ -3948,7 +3938,6 @@ void NumberMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3) {
 }
 
 extern void NumberTree_SetPair();
-extern void *Picture_Create(void *);
 extern void *lbl_1_data_8F80[];
 void NumberMap_Clear(void *arg0) {
     NumberTree_Clear((char *)arg0 + 4);
@@ -4196,7 +4185,6 @@ void *PlayerListMark_Create(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Picture_Destroy(void *, s32);
 /* Puts away the mark of a list of players. */
 extern "C" void *PlayerListMark_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -4381,7 +4369,6 @@ s32 Team_IsPlayerList(s32 arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *Memory_NewInHeap(s32, s32);
 extern "C" void *PlayerListMark_Create(void *);
 extern "C" void PlayerListMark_Build(void *);
 /* Makes the mark of a list of players inside a team logo. */
@@ -4576,13 +4563,9 @@ void NamePool_Update(void *arg0) {
     }
 }
 
-extern void *Engine_GetFiles(void);
 extern int FileLoader_Request(void *, int);
 extern int FileLoader_IsLoaded(void *, int);
 extern void FileLoader_Release(void *, int);
-extern void *Memory_New(u32);
-extern void UpdateTask_Create(void *);
-extern void *Task_Start(void *, void *, int);
 extern void *lbl_1_data_9010[];
 /* Frees the file with the lists of made-up names. */
 void NamePool_Release(void) {

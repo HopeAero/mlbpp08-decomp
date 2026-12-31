@@ -1,5 +1,7 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
 void Fielder_QueueThrow(void);
 extern void Play_RaiseDust(f32, f32);
 extern void PlayCamera_RequestShot(void *, s32);
@@ -42,8 +44,6 @@ extern void Input_StartRumble(s32, s32, s32, s32);
 extern void Fielder_SetStep(s32);
 extern void Fielder_StandWithBall(void);
 extern void Fielder_SetSpeedAhead(u8);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void Umpire_ShowCallText(s32);
 
 #pragma cplusplus on

@@ -1,5 +1,9 @@
 /* Functions from 0x005A6190 to 0x005A8B7C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void *lbl_1_data_14E00C[];
 #pragma cplusplus on
@@ -34,10 +38,6 @@ struct Obj5A7008 {
 };
 typedef void (Obj5A7008::*Obj5A7008Fn)();
 #pragma cplusplus reset
-extern int Memory_Delete(void *);
-extern void *Memory_NewInHeap(s32, s32);
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, void *);
 void *SpeechBalloon_Create(void *);
 #pragma cplusplus on
 struct VObj5A6F90 {
@@ -597,7 +597,6 @@ extern "C" void OfficeBalloon_SetKind(Panel_5A7490 *self, s32 choice) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
-void Picture_Load(void *, s32, s32);
 }
 /* the names of the pictures, by kind of panel and by card */
 s32 upNames_5A86D4[3] = { 0x40000758, 0x40000710, 0x400006C8 };
@@ -700,9 +699,6 @@ extern "C" void *OfficeBalloonZoomList_DestroyBlock(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 const f32 lbl_1_rodata_3C5D0[8] = { 0.3f, 0.05f, 4.0f, 2.0f, 6.0f, 2.5f, 8.0f, 3.0f };

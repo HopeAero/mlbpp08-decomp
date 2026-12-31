@@ -1,5 +1,11 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "pair.h"
 
 #pragma cplusplus on
@@ -44,7 +50,6 @@ extern u8 lbl_1_data_13F1F4[12];
 extern u8 lbl_1_data_13F1E8[12];
 void Math_ClearVec4(void *);
 extern void Screen_SetState(void *, int);
-void *Memory_NewInHeap(s32, s32);
 typedef struct Unk4D1F98 { s32 a; s32 b; u8 c0, c1, c2, c3, c4; s32 d, e, f, g, h, i, j, k, l, m, n; } Unk4D1F98;
 #pragma cplusplus on
 extern "C" void fn_1_14348(void *);
@@ -70,10 +75,8 @@ extern "C" void fn_1_E4D1C(void *);
 extern "C" s32 Screen_GetLayer(void *, int);
 #pragma cplusplus reset
 
-extern void *Memory_New(u32);
 extern u32 lbl_1_data_140894[3];
 extern void Pane_Create(void *);
-extern void *Task_Start(void *, void *, s32);
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
@@ -81,7 +84,6 @@ void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -126,7 +128,6 @@ static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
 
 extern "C" {
 extern void ListCursor_Destroy(void *, s32);
-extern void Picture_Create(void *);
 extern void ListCursor_Create(void *);
 }
 
@@ -148,8 +149,6 @@ s32 Input_IsLeftPressed(s32);
 s32 Input_IsRightPressed(s32);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 }
 #pragma dont_inline on
 
@@ -255,7 +254,6 @@ extern "C" {
 
 extern "C" void *DaySimulator_FindNextGame(void);
 extern "C" void *Season_GetUserTeam(void);
-extern "C" void *Memory_NewInHeap(s32, s32);
 static inline void *Get4CE1F8(void *arg0) {
     if (*((u8 *)arg0 + 0x78) != 0) {
         return DaySimulator_FindNextGame();
@@ -268,7 +266,6 @@ static inline void *Get4CE1F8(void *arg0) {
 #pragma cplusplus on
 
 extern "C" void Pane_Create(void *);
-extern "C" void Picture_Create(void *);
 
 #pragma cplusplus reset
 
@@ -316,7 +313,6 @@ struct Vec4D0774 {
 extern "C" void Math_CopyVec4_F118(void *);
 
 extern "C" void *Picture_AddEmpty(s32);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Vec_Subtract(void *, void *, void *);
 extern "C" void Life_GetSeasonStat(void *, void *);
 extern "C" void LifeStats_GetTotalUpTo(void *, void *);
@@ -340,7 +336,6 @@ void Math_CopyVec4_F118(void *);
 
 #pragma switch_tables reset
 
-void *Memory_NewInHeap(s32, s32);
 
 extern u8 lbl_1_data_13F2D8[12];
 
@@ -638,7 +633,6 @@ static inline void *at_4D78E4(Texts4D78E4 *list, u32 index) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -657,7 +651,6 @@ extern "C" void Memory_Delete(void *);
 #pragma cplusplus on
 extern "C" {
 
-void Picture_Load(void *, s32, s32);
 
 }
 #define ATTACH4D7(p, layer) ((void (*)(void *, s32))Pane_SetRoot)(p, layer)
@@ -1135,7 +1128,6 @@ void LifeStartMenu_BuildParts(void *arg0) {
 }
 
 extern void *Picture_AddEmpty(s32);
-extern void Picture_Load(void *, s32, s32);
 extern void ListCursor_SetOrientation(void *, int);
 extern void fn_1_C7D24(void *, int);
 extern void fn_1_C7D2C(void *, int);
@@ -1167,7 +1159,6 @@ extern "C" void *PaletteCycler_New(void *, s32);
 extern "C" s32 FileData_LoadPalette(s32, s32);
 extern "C" s32 Pane_SetPos(void *);
 extern "C" s32 Pane_SetRoot(void *);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Layout_LoadPoint(void *, void *, void *);
 extern "C" void Vec_Add(void *, void *, void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
@@ -1586,7 +1577,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_141000[60] = {
     0, 0, (void *)LifeStartMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)LifeStartMenu_Release, (void *)LifeStartMenu_Init, (void *)SeasonScreen_AreFilesReady,

@@ -1,5 +1,9 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
@@ -27,11 +31,8 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern void *FileData_LoadPalette(s32, u32);
 extern u8 *gGameState;
-extern void* Task_Start(void*, void*, s32);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -54,16 +55,11 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
 extern void Screen_AttachNode(void *, s32);
-extern void Memory_Delete(void *);
 extern u8 *gMatch;
-extern void *Memory_New(u32);
 extern void *lbl_1_data_EC48[];
 extern void RemoteRunSign_Build(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void UpdateTask_Destroy(void*, int);
-extern void *UpdateTask_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -347,7 +343,6 @@ extern u8 *gField;
 
 #pragma dont_inline reset
 
-s16 *Layout_GetPlace(s32, s32);
 
 #pragma dont_inline on
 
@@ -602,8 +597,6 @@ extern "C" void RemoteRunSign_Build(void *arg0, s32 parent)
     self->p = &self->h;
 }
 
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_EC48[8] = {
     0, 0, (void *)RemoteRunSign_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)RemoteRunSign_Update,
     (void *)fn_1_B4454, 0

@@ -1,5 +1,6 @@
 /* Functions from 0x00704158 to 0x00704D18 of ovl_main. */
 #include "common.h"
+#include "engine/2d/update_task.h"
 
 typedef struct { u32 w0, w1, w2; } W6F6068;
 
@@ -387,7 +388,6 @@ extern "C" void fn_1_537C5C(void);
 extern "C" void fn_1_6E5ACC(void);
 extern "C" void fn_1_6E5CE8(void);
 extern "C" void fn_1_6E5CEC(void);
-extern "C" void UpdateTask_TryCast(void);
 u32 lbl_1_data_166508[4] = {0x40000b60, 0x40000c40, 0x40000d20, 0x40000e00};
 static u32 b7045[4] = {0x40000b84, 0x40000c64, 0x40000d44, 0x40000e24};
 static u32 c7045[2] = {0x40000ee0, 0x40000f80};
@@ -609,7 +609,6 @@ extern void fn_1_537C5C(void);
 extern void fn_1_6E5ACC(void);
 extern void fn_1_6E5CE8(void);
 extern void fn_1_6E5CEC(void);
-extern void UpdateTask_TryCast(void);
 
 #pragma dont_inline reset
 

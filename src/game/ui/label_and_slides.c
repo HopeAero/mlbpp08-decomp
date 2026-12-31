@@ -1,5 +1,6 @@
 /* Functions from 0x001B6D20 to 0x001B952C of ovl_main. */
 #include "common.h"
+#include "engine/2d/picture.h"
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
@@ -9,7 +10,6 @@ extern const u16 lbl_1_rodata_14CF2;
 extern const u16 lbl_1_rodata_14CF4;
 extern int Text_GetLength(u8 *, u16 *);
 extern void Label_PlaceLetters(void *, void *, s32);
-extern void Picture_SetLinearFilter(void *, s32);
 
 #pragma dont_inline on
 

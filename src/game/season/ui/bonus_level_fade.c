@@ -1,5 +1,7 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
@@ -27,9 +29,6 @@ typedef struct Slot6A4250 {
     s32 *cur1c;
     s32 pad20[0x100 / 4];
 } Slot6A4250;
-#pragma cplusplus on
-extern "C" void Node_SetAlphaTree(void *, f32);
-#pragma cplusplus reset
 extern s32 lbl_1_data_140894[];
 typedef struct Chunk6A28F4 {
     void *vtbl;
@@ -182,11 +181,8 @@ extern "C" void BonusLevelFade_Update(Panel6A43AC *);
 
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
-
 #pragma cplusplus on
 
-extern void Node_SetAlphaTree(void *, f32);
 #pragma cplusplus on
 
 extern const f32 fadeStep_6A43AC[2];
@@ -258,8 +254,6 @@ struct It6A43AC {
     It6A43AC operator++(int) { It6A43AC t = *this; i++; return t; }
 };
 static inline bool Eq6A43AC(IconList6A43AC *a, u32 i, IconList6A43AC *b, u32 j) { return a == b && i == j; }
-extern "C" void Node_AddAlpha(void *, f32);
-extern "C" f32 Node_GetAlpha(void *);
 extern "C" void BonusLevelFade_Update(Panel6A43AC *self) {
     It6A43AC it;
     s32 i;

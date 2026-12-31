@@ -1,5 +1,6 @@
 /* Functions from 0x001F170C to 0x001F17E8 of ovl_main. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
 #include "item_data.h"
 extern u8 lbl_1_bss_BA58[];
 extern void *Button_Create(void *, void *);
@@ -10,7 +11,6 @@ extern const f32 lbl_1_rodata_184A0;
 extern const f32 lbl_1_rodata_184A4;
 
 
-extern void SurfBuilder_AddGroup(void *, s32, s32);
 
 
 #pragma cplusplus on
@@ -385,8 +385,6 @@ void *SuccessPage_CreateButton(void *arg0, void *arg1, void *arg2, void *arg3, v
     return r;
 }
 
-void SurfBuilder_AddGroupAtPlace(void *, s32, s32, s32, s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
 /* Adds a picture of the page, at a layout place when one is given. */
 void SuccessPage_AddPicture(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
     if (arg4 != 0) {

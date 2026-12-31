@@ -1,5 +1,9 @@
 /* Functions from 0x00089124 to 0x00089F2C of ovl_main. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
@@ -15,13 +19,9 @@
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern void *FileData_LoadTexture(s32, u32);
 extern void *FileData_LoadPalette(s32, u32);
 extern void *Surf_Create(s32, void *, s32, void *, s32);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_SetData(void *, void *);
 #pragma cplusplus on
 struct VObjB8094Cls {
     virtual void vf08();
@@ -57,17 +57,11 @@ extern const f32 lbl_1_rodata_51D8[];
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *lbl_1_data_9420[];
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern u8 *gMatch;
-extern void *Memory_New(u32);
-void Picture_Create(void *);
-extern void UpdateTask_Destroy(void*, int);
 void PitchChart_AttachTo(void *, void *);
 void PitchCount_Build(void *, void *);
 void PitchCount_Show(void *, s32);
 void *PitchCount_Create(void *);
-extern void *UpdateTask_Create(void *);
 extern void *lbl_1_data_9430[];
 
 #pragma cplusplus on
@@ -91,10 +85,6 @@ extern void *lbl_1_data_9430[];
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" s16 *Layout_GetPlace(s32, s32);
-#pragma cplusplus reset
 
 #pragma cplusplus on
 /* follows the pitch the player has chosen: big icon, flash and level */
@@ -200,8 +190,6 @@ static inline void moveTo_8930C(NameLabel_8930C *self, f32 x, f32 y) {
 extern void *PitchCount_Destroy(void *arg0, int arg1);
 extern void PitchCount_UpdatePlace(u8 *arg0);
 extern void UpdateTask_End_4B1C(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 
 /* chooses the name to show and builds one quad per letter */
 void PitchName_Refresh(NameLabel_8930C *self) {
@@ -418,13 +406,6 @@ extern "C" void PitchCount_Show(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 extern void Math_SetFourOnes(f32 *arg0);
 extern s32 SuccessMatch_IsSpecialNow(void);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
-extern void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern s16 *Layout_GetPlace(s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
 extern void Color_SetFromInts(f32 *, s32, s32, s32, s32);
 extern void Node_SetColor(void *, void *);
@@ -503,8 +484,6 @@ void Math_SetFourOnes(f32 *arg0) {
 extern "C" void *FileData_LoadTexture(s32, u32);
 extern "C" void *FileData_LoadPalette(s32, u32);
 extern "C" void *Surf_Create(s32, void *, s32, void *, s32);
-extern "C" void Picture_SetAutoPos(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 #pragma cplusplus reset
 
 const f32 lbl_1_rodata_51D8[2] = { 1.0f, 0.0f };

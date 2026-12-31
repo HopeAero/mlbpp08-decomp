@@ -1,5 +1,9 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V9183CObj {
@@ -46,11 +50,8 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern void *lbl_1_data_95C8[];
 extern void BullpenPanel_Build(void *);
-extern void Picture_SetData(void *, void *);
 extern u8 *gGameState;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -80,12 +81,8 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 #pragma cplusplus reset
 extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
-extern void Memory_Delete(void *);
-extern void *Memory_NewInHeap(s32, s32);
 extern u8 *gMatch;
-extern void UpdateTask_Destroy(void*, int);
 void PitchChart_AttachTo(void *, void *);
-extern void *UpdateTask_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -119,17 +116,6 @@ extern void *UpdateTask_Create(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern s16 *Layout_GetPlace(s32, s32);
-
-#pragma cplusplus on
-extern "C" void Picture_SetData(void *, void *);
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -178,11 +164,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-
 #pragma cplusplus reset
 
 #pragma fp_contract off
@@ -422,8 +403,6 @@ extern "C" void BullpenPanel_Refresh(u8 *self) {
 #pragma use_lmw_stmw reset
 
 extern void UpdateTask_End_4B1C(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 const u8 lbl_1_rodata_5338[192] = {
     0, 231, 1, 4, 1, 9, 1, 0, 0, 0, 1, 16, 1, 11, 0, 0, 1, 15, 1, 3, 1, 0, 0, 0, 0, 238, 1, 18, 1, 0, 1, 0, 1, 15,
     1, 14, 1, 11, 1, 10, 1, 15, 0, 0, 0, 222, 1, 16, 1, 13, 1, 14, 1, 10, 1, 13, 0, 0, 1, 18, 1, 4, 1, 15, 1, 3, 0,

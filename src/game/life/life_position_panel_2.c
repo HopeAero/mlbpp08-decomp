@@ -1,5 +1,11 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "pair.h"
 extern u32 lbl_1_data_13E458[][4];
 struct Rod12_4BFE { u32 a, b, c; };
@@ -129,9 +135,7 @@ extern "C" void MovieView_SetMovie(void *, void *);
 extern "C" Unk4BFEA0 *fn_1_CC724(void *);
 #pragma cplusplus reset
 
-extern void *Memory_New(u32);
 extern void Pane_Create(void *);
-extern void *Task_Start(void *, void *, s32);
 
 typedef struct Unk8003E330 {
  void* unk0;
@@ -142,15 +146,12 @@ typedef struct Unk8003E330 {
  void* unk74;
 } Unk8003E330;
 
-extern void UpdateTask_Create(void*);
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
 void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
-extern void UpdateTask_Destroy(void *, int);
-extern void Memory_Delete(void *);
 
 #pragma use_lmw_stmw on
 #pragma legacy_struct_alignment on
@@ -436,7 +437,6 @@ void fn_1_4C02C0(void) {
 /* Starts one of the panels that ask something about the new player of MLB Life. */
 void *LifeInputPanel_Create(void *arg0) {
     extern void *lbl_1_data_13E670[];
-    extern void UpdateTask_Create(void *);
     extern void Pane_Create(void *);
     UpdateTask_Create(arg0);
     M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_13E670);
@@ -839,11 +839,9 @@ extern "C" void *LifePositionPanel_New(void *arg0, void *arg1) {
 }
 
 extern "C" {
-extern void Picture_Destroy(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *lbl_1_data_13E7B0[28];
-extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void ListCursor_Create(void *);
 }
@@ -920,7 +918,6 @@ virtual void vf3c(f32, f32);
 };
 class VB4C0B5C { public: virtual void vf08(); virtual void vf0c(); virtual void vf10(s32); };
 struct Obj4C0B5C { u8 pad0[0x134]; VA4C0B5C *p134; u8 pad138[8]; u8 sub[0x100]; u8 s[9][0x100]; VB4C0B5C *pb40; u8 sub_b44[0x6C]; f32 x[2]; f32 y0[2]; u32 w; u32 h; };
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" u32 __cvt_fp2unsigned(f32);
 extern "C" void ListCursor_InitGrid(void *, s32, s32, s32, s32);
@@ -980,8 +977,6 @@ extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 
 /* Builds the panel of the nine positions. */
 extern "C" void LifePositionPanel_Build(Obj4C0B5C *self) {
@@ -1079,8 +1074,6 @@ s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void LifePositionPanel_PlaceCursor(u8 *);
 }
 #pragma dont_inline on

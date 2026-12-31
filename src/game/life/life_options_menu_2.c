@@ -1,5 +1,11 @@
 /* Functions from 0x0044E770 to 0x004542C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern s32 datePoints44F1D8[2] ;
 extern s32 namePoints44F1D8[2] ;
@@ -38,8 +44,6 @@ inline void Del44FF10(V44FF10 *p) {
 }
 #pragma cplusplus reset
 
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 extern void LifeOptionsMenu_BuildTitle(void *);
 extern void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 extern void *LifeText_Get(s32, s32);
@@ -50,7 +54,6 @@ extern s32 YesNoWindow_ReadAnswer(void *);
 extern void Screen_SetState(void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -106,7 +109,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 /* file of the page's pictures, files it loads, ids of the pictures and points */
 s32 textFile44F1D8[4] = { 0xF87, 0xF9A, 0x10B7, 0x0, };
 s32 packs44F1D8[6] = { 0x1F, 0x647, 0x0, 0x0, 0x0, 0x0, };
@@ -713,7 +715,6 @@ void LifeOptionsMenu_ClearPictures(void *arg0, u32 *arg1, u16 arg2) {
 
 extern void *Screen_GetLayer(void *, s32);
 extern void *Picture_AddEmpty(void *);
-extern void Picture_Load(void *, s32, s32);
 extern void *Screen_CreatePanel(void *, s32);
 extern void *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetSize(void *, f32, f32);
@@ -1600,8 +1601,6 @@ extern "C" s32 ListCursor_MoveRight(...);
 extern "C" s32 ListCursor_MoveLeft(...);
 extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" s32 ListCursor_GetPreviousIndex(...);
-extern "C" s32 Sound_PlayEffect(...);
-extern "C" s32 Engine_GetSound(...);
 extern "C" { s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); }
 class V452630 { public: virtual void v0(s32 a, s32 b); virtual void v1(s32 a, s32 b); virtual void v2(s32 a, s32 b); virtual void v3(s32 a, s32 b); virtual void v4(s32 a, s32 b); virtual void v5(s32 a, s32 b); virtual void v6(s32 a, s32 b); virtual void v7(s32 a, s32 b); virtual void v8(s32 a, s32 b); virtual void v9(s32 a, s32 b); virtual void v10(s32 a, s32 b); virtual void v11(s32 a, s32 b); virtual void v12(s32 a, s32 b); virtual void v13(s32 a, s32 b); virtual void v14(s32 a, s32 b); virtual void v15(s32 a, s32 b); virtual void v16(s32 a, s32 b); virtual void v17(s32 a, s32 b); virtual void v18(s32 a, s32 b); virtual void v19(s32 a, s32 b); virtual void v20(s32 a, s32 b); virtual void v21(s32 a, s32 b); virtual void v22(s32 a, s32 b); virtual void v23(s32 a, s32 b); virtual void v24(s32 a, s32 b); virtual void v25(s32 a, s32 b); virtual void v26(s32 a, s32 b); virtual void v27(s32 a, s32 b); virtual void v28(s32 a, s32 b); virtual void v29(s32 a, s32 b); virtual void v30(s32 a, s32 b); virtual void v31(s32 a, s32 b); virtual void v32(s32 a, s32 b); virtual void v33(s32 a, s32 b); virtual void v34(s32 a, s32 b); virtual void v35(s32 a, s32 b); virtual void v36(s32 a, s32 b); virtual void v37(s32 a, s32 b); virtual void v38(s32 a, s32 b); virtual void v39(s32 a, s32 b); virtual void v40(s32 a, s32 b); virtual void v41(s32 a, s32 b); virtual void v42(s32 a, s32 b); virtual void v43(s32 a, s32 b); virtual void v44(s32 a, s32 b); virtual void v45(s32 a, s32 b); virtual void v46(s32 a, s32 b); };
 #pragma dont_inline on
@@ -1911,8 +1910,6 @@ void LifeOptionsMenu_UpdatePitcherRows(void * self_) {
 #undef SND_452B5C
 
 extern "C" void ListCursor_SetIndex(void *, s32);
-extern "C" s32 Sound_PlayEffect(...);
-extern "C" s32 Engine_GetSound(...);
 extern "C" { s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsRumbleEnabled(s32); void Input_TestRumble(s32); s32 ListCursor_MoveUp(void *); s32 ListCursor_MoveDown(void *); }
 struct B453174 { u32 a : 4, b : 4, c : 4, d : 4, e : 4, f : 4, g : 4, h : 4; };
 #define W ((B453174 *)(self + 0x2B98))

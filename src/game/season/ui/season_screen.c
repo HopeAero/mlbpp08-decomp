@@ -1,10 +1,10 @@
 /* Functions from 0x005762D4 to 0x00576F60 of ovl_main. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
 #define L57B958_DEFINED
 
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma dont_inline on
 
@@ -61,8 +61,6 @@ extern void Sound_PlayEffect(void *, s32);
 
 #pragma dont_inline reset
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void fn_1_5779A8();
 
 extern void* gSeasonTuning[];

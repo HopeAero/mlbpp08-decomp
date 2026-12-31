@@ -1,5 +1,11 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 typedef struct Fn4A2A60Obj {
@@ -50,26 +56,17 @@ static inline void SetStat4ADD94(Stats4ADD94 *s, s32 i, u8 v) { s->v[i] = v; }
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern void Picture_Create(void *);
 extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern void Pane_Draw(void *);
 static inline s32 get49C420(s32 *p) { return p[3]; }
 extern void *LifePortrait_Create(void *);
-extern void Memory_Delete(void *);
 typedef struct V3_49B5D4 { s32 x, y, z; } V3_49B5D4;
 static inline void cpv3_49B5D4(V3_49B5D4 *d, const V3_49B5D4 *s) { *d = *s; }
-extern void Task_Start(void*, void*, s32);
-extern void Picture_Destroy(void *, s32);
 extern void Layout_LoadPoint(f32 *, s32, s32);
 extern void Math_ClearVec4(void *);
 extern void Math_CopyVec4_F118(void *, void *);
 extern s32 Pane_SetPos();
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern void SurfBuilder_Clear(void *);
 
 // The sequence data precedes five nonvirtual member-function descriptors.
 #pragma force_active on
@@ -84,8 +81,6 @@ struct Obj49B08C {
 #pragma cplusplus reset
 extern s32 LifeSeason_GetStartKind(void);
 
-extern void Screen_AttachNode(void *, void *);
-extern void *Memory_New(u32);
 
 #pragma use_lmw_stmw on
 
@@ -142,7 +137,6 @@ typedef struct Obj49AB64 { u8 pad0[0xE0]; u8 blk1[0xA0]; u8 blk2[0xA0]; s32 unk2
 extern void *LifeYearRow_Create(void *);
 extern void LifeYearRow_Build(u8 *, u32, u32 *);
 
-extern void Screen_DetachNode(void *);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -317,9 +311,6 @@ extern "C" void *LifePortrait_New(void *arg0, void *arg1) {
 }
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 void *lbl_1_data_13CD60[16] = {

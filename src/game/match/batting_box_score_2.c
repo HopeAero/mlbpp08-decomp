@@ -1,5 +1,7 @@
 /* Functions from 0x001A1B84 to 0x001A3DA4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 extern void *NumberPaneList_DestroyLink(void*, int);
@@ -9,11 +11,9 @@ extern void *lbl_1_data_3F958[];
 void *NumberPaneList_DestroyEnd(void *, int);
 void NumberPaneList_InitLink(void *);
 extern void *lbl_1_data_3F928[];
-extern void Memory_Delete(void*);
 extern s32 lbl_1_data_3F970[];
 extern void *lbl_1_data_3F808[];
 void *NumberPaneList_Destroy(void *, s32);
-extern void *Memory_NewInHeap(u32, s32);
 #pragma cplusplus on
 class VObj1A1D54 {
 public:
@@ -483,7 +483,6 @@ extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
 extern "C" void fn_1_F68F0(void);
-extern "C" void UpdateTask_TryCast(void);
 u32 lbl_1_data_3F780 = 0x40000444;
 u32 lbl_1_data_3F784 = 0x40009c60;
 
@@ -731,7 +730,6 @@ s32 BattingBoxScore_CanScrollRight(u8* arg0) {
 s32 NumberPaneList_CountLinks(void *arg0);
 void *BoxScoreTable_CreateNumber(s32 arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5);
 void NumberText_SetAverage(void *arg0, u16 arg1, s32 arg2);
-void Memory_Delete(void *arg0);
 s32 NumberPaneList_GetCount(void *arg0) {
     return NumberPaneList_CountLinks((char *)arg0 + 4);
 }

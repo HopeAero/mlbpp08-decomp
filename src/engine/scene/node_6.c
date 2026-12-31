@@ -1,7 +1,7 @@
 /* Functions from 0x800127D0 to 0x80013318. */
 #include "common.h"
+#include "engine/memory.h"
 
-void Memory_Delete(void *);
 
 extern s32 gNodeCount;
 extern void *lbl_801466D0[];

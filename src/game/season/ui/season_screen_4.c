@@ -1,5 +1,11 @@
 /* Functions from 0x00576F60 to 0x005786A0 of ovl_main. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #define L57B958_DEFINED
 #pragma cplusplus on
 typedef struct T577C04 { s32 a, b; } T577C04;
@@ -16,9 +22,6 @@ extern "C" V57AC84 *Season_GetMode(void);
 #pragma cplusplus reset
 
 extern void *PlayerTable_GetById(void *);
-extern void Memory_Delete(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern s32 SeasonScreen_HasQueuedSeasonScene(void *);
 extern void *SeasonModeTask_Get(void);
 extern void *LifeMode_Get(void);
@@ -50,12 +53,10 @@ extern void MenuScreen_Refresh(void *);
 #pragma cplusplus on
 struct VDelObj575 { virtual void vf08(int); };
 #pragma cplusplus reset
-extern void Task_Kill(void *);
 extern void MenuScreen_Destroy(void *, s32);
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
 extern s32 Match_IsLeagueMode(void);
-extern void *Memory_NewInHeap(s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline on
@@ -395,7 +396,6 @@ extern "C" const s32 lbl_1_rodata_3A790[23] = {
 };
 extern "C" void *LifeHelpTextWindow_New(s32 a, void *b);
 extern "C" void SeasonHelpWindow_SetVisible(void *p, s32 n);
-extern "C" void Node_SetChildrenDrawPass(void *p, s32 n);
 extern "C" void SeasonScreen_SetHelpOverlayStep(void *p, s32 n);
 #pragma cplusplus on
 /* Builds the shared Season controls and dimming overlay. */
@@ -1062,7 +1062,6 @@ const s32 lbl_1_rodata_3A828[4] = { 1671, 3037, 537, 0 };
 const s32 lbl_1_rodata_3A838[4] = { 308, 1673, 0, 0 };
 const s32 lbl_1_rodata_3A848[6] = { 3399, 3401, 1700, 2665, 3397, 0 };
 
-extern void UpdateTask_TryCast(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_RunState(void);
 extern void fn_1_E4D1C(void);

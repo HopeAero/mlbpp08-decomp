@@ -1,5 +1,11 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Ptmf550B68 {
@@ -27,7 +33,6 @@ typedef struct Unk435214Tbl {
     Unk435214 e[2];
 } Unk435214Tbl;
 
-extern void *Memory_New(s32);
 extern void Task_Start(void *, s32, s32);
 void *SeasonItemCountsMenu_Create(void *);
 void SeasonItemCountsMenu_SetStep(void *, s32);
@@ -43,7 +48,6 @@ void SeasonScreen_Build(void *);
 void Screen_AddTitle(void *, s32, u32);
 
 extern void SeasonScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern void SeasonScreen_Create(void *);
 void *memset(void *, int, unsigned long);
 const u32 resources550[4] = { 0xC12, 0xA69, 0x6A4, 0 };
@@ -279,8 +283,6 @@ s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 s32 Input_IsNextTabPressed(s32);
 s32 Input_IsPreviousTabPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void Pane_SetPos(void *, void *);
 /* Moves the highlight or turns the count page. */
 void SeasonItemCountsMenu_HandlePageInput(u8 *self) {
@@ -391,7 +393,6 @@ class Panel550 {
 public:
     virtual void release(); virtual void v0C(); virtual void show(s32);
 };
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void ScrollPageCounter_SetCurrent(void *, s32);
 extern "C" void SeasonItemCountsMenu_HidePreviousPage(u8 *, s32);
 extern "C" void SeasonItemCountsMenu_GetItemCursorPosition(void *, char *);
@@ -438,8 +439,6 @@ extern "C" void SeasonItemCountsMenu_UpdatePageFade(Screen550 *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void Node_SetAlphaTree(void *, f32);
-extern "C" void Node_SetAlpha(void *, f32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 struct Pos550 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -562,7 +561,6 @@ void *NumberText_Create(void *, s32, s32);
 void NumberText_SetColor(void *, s32);
 void Math_CopyVec4_F118(void *, void *);
 void *RenderState_GetAdditiveOverlay(void);
-void Picture_SetAutoPos(void *, s32);
 void Picture_SetRenderState(void *, void *);
 void *Picture_AddFromFile(void *, s32, s32, s32);
 }
@@ -700,7 +698,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_146F50[78] = {
     0, 0, (void *)SeasonItemCountsMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)SeasonItemCountsMenu_Release, (void *)SeasonScreen_Init,

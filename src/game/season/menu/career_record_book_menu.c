@@ -1,5 +1,11 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 extern "C" s32 Input_IsPreviousTabPressed(s32);
@@ -15,7 +21,6 @@ extern "C" void Screen_Update(void *);
 extern void NumberText_SetAverage(void *, s32, s32);
 extern void NumberText_SetEra(void *, s32, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Picture_Load(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 typedef struct { s32 a, b, c; } Words3_5739;
 static inline void cp573174(void *dst, void *src) {
@@ -40,9 +45,6 @@ extern void fn_1_230DD0(void *);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void fn_1_E4D1C(void *);
-extern void Memory_Delete(void *);
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 void *CareerRecordBookMenu_Create(void *);
 extern void fn_1_14348(void *);
 extern void ListCursor_Destroy(void *, s32);
@@ -96,8 +98,6 @@ public:
     virtual void vf50(s32, s32);
 };
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-extern "C" void *Memory_New(u32);
-extern "C" void Memory_Delete(void *);
 class Unk5608BC {
 public:
     char pad[0x2B9C];
@@ -167,8 +167,6 @@ struct Self5634F0 {
     Obj55EFBC *f2E8C[30];
 };
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void Screen_SetState(void *, s32);
 
 extern void SeasonScreen_Destroy(void *, int);
@@ -212,7 +210,6 @@ extern "C" void Screen_UpdateReturn(void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void Picture_Load(void *, s32, s32);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -1012,7 +1009,6 @@ extern "C" void CareerRecordBookMenu_FillRecordCategory(Screen_563880 *self) {
 extern "C" {
 void *Picture_AddFromFile(void *, s32, s32, s32);
 void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
-void Picture_SetAutoPos(void *, s32);
 void *SeasonHelpArrows_New(void *);
 void PageArrows_MoveIconsToLayout(void *, s32, s32 *);
 void SeasonHelpArrows_SetButtonPositions(void *, s32, s32 *);
@@ -1239,7 +1235,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_148CF0[96] = {
     0, 0, (void *)CareerRecordBookMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)CareerRecordBookMenu_Release, (void *)CareerRecordBookMenu_Init,

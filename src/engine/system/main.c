@@ -1,11 +1,10 @@
 /* Functions from 0x8005DE5C to 0x8005E4C4. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 
 
-extern void Node_Destroy(void *, int);
-extern void Memory_Delete(void *);
-extern void Node_Init(void *);
-extern void Node_SetDrawPass(void *, int);
 extern void *lbl_801688B0[];
 extern void *lbl_80168878[];
 extern void DrawList_Add(void *, int);
@@ -53,11 +52,8 @@ void *AmbientLight_Init(void *arg0) {
 
 extern void DrawList_Add(void *, int);
 extern u32 gCurrentCamera;
-extern void Node_Init(void *);
-extern void Node_SetDrawPass(void *, int);
 extern void *lbl_801688B0[];
 extern void *lbl_80168878[];
-extern void *Engine_GetGraphics(void);
 extern void Gfx_SetAmbientColor(void *, void *);
 s32 AmbientLight_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -274,13 +270,9 @@ extern void Node_EndDraw(void);
 extern void Node_ClearChanged(void);
 extern void Node_UpdateMatrix(void);
 extern void Node_Insert(void);
-extern void Node_QueryType(void);
-extern void Node_SetVisible(void);
 extern void Node_Update(void);
-extern void Node_DrawEntry(void);
 extern void Node_DrawSelf(void);
 extern void Node_Draw(void);
-extern void Node_DrawChildren(void);
 void *lbl_80168800[14] = {
     0, 0, (void *)LightSlots_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)Node_Draw, (void *)Node_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged,

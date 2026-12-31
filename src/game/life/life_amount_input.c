@@ -1,5 +1,10 @@
 /* Functions from 0x004BD37C to 0x004BF770 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 void LifeAmountInput_StepWait(void *);
@@ -30,14 +35,11 @@ struct L4BDE78_Del { virtual ~L4BDE78_Del(); };
 typedef struct { s32 x, y, z; } L4BE9A0_Tri;
 typedef struct { L4BE9A0_Tri e[2]; } L4BE9A0_Tbl;
 extern void LifeAmountInput_CopyStep(void *, s32 *);
-extern void UpdateTask_Create(void *);
 extern void *LifeAmountInput_Create(void *, void *, void *, void *);
 extern f64 sin(f64);
 #pragma cplusplus on
 struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
 #pragma cplusplus reset
-extern void Memory_Delete(void*);
-extern void Screen_AttachNode(void *, void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -45,7 +47,6 @@ extern void Screen_AttachNode(void *, void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void UpdateTask_Destroy(void*, int);
 
 
 #pragma dont_inline on
@@ -195,8 +196,6 @@ extern int LifeAmountInput_StepDigit(void *, int, int, int);
 extern void LifeAmountInput_SetValue(void*, int);
 extern int ListCursor_MoveLeft(void *);
 extern int ListCursor_MoveRight(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, int);
 extern int ListCursor_DidWrap(void *);
 extern void LifeAmountInput_Close(void*, int);
 extern void LifeAmountInput_PlaceMark(void *);
@@ -591,8 +590,6 @@ void LifeAmountInput_InitPlaces(void) {
 }
 
 extern void UpdateTask_End_4B1C(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void * lbl_1_data_13DF28[2] = { (void *)0x40034894, 0 };
 void *lbl_1_data_13DF30[8] = {
     0, 0, (void *)LifeAmountInput_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)LifeAmountInput_Update,

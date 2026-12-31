@@ -1,5 +1,10 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #pragma dont_reuse_strings on
 void MatchState_RequestBallpark(void);
 s32 MatchState_GetPhase(void *arg0);
@@ -117,11 +122,9 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 void Uniform_BuildForMatch(void);
 void fn_1_30174C(int *, int);
 void MatchState_SetBallparkTime(void);
-extern void *Engine_GetSound(void);
 void LeagueMatchState_CreateSteps(s32 *);
 void LeagueMatchState_SetLevelStep(s32 *, s32, s32);
 extern void Fade_SetOpacity(f32);
-extern void *Engine_GetRootNode(void);
 extern void *fn_1_506554(s32, void *, void *, s32);
 void MatchState_SetPhase(void *, s32);
 extern void MatchState_ChooseAfterMatch(void *);
@@ -167,7 +170,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -202,15 +204,9 @@ static inline s32 Ovl1E8Ok(void) {
     }
     return 0;
 }
-extern void Memory_Delete(void *);
 
 void *Scene_GetManager(void);
 
-extern void Memory_Delete(void *);
-
-void *Memory_New(u32);
-void *Task_Start(void *, void *, s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -218,20 +214,10 @@ void *Task_Start(void *, void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" void Task_Kill(void *);
-
-#pragma cplusplus reset
 
 static inline s32 Digits2E15DC(s32 x) {
     return (x / 10 >= 1) + 1;
 }
-
-#pragma cplusplus on
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma optimize_for_size on
@@ -290,8 +276,6 @@ extern "C" void *Engine_GetSound(void);
 #pragma opt_propagation reset
 
 void* MatchState_GetCutIns(void);
-
-void Task_Kill(void *);
 
 #pragma use_lmw_stmw on
 
@@ -385,9 +369,6 @@ s32 Fade_IsRunning(void);
 
 #pragma dont_inline reset
 
-void *Memory_New(u32);
-void *Task_Start(void *, void *, s32);
-
 void MatchState_Update(void *);
 
 void MatchState_Release(void *);
@@ -449,13 +430,6 @@ s32 MatchLooks_IsAllDone(void);
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
-#pragma cplusplus on
-extern "C" void *Memory_New(u32);
-extern "C" void Task_Kill(void *);
-extern "C" void *Task_Start(void *, void *, s32);
-
-#pragma cplusplus reset
 
 void MatchState_ReleaseStadium(void *);
 void MatchState_ReleaseCommentary(void *);
@@ -742,8 +716,6 @@ s32 LeagueMatchState_IsInnerOver(void *arg0, s32 arg1);
 void LeagueMatchState_NextStep(void *arg0);
 
 extern void fn_1_2F0CA4(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 s32 lbl_1_data_122200[2] = { 0, 0 };
 Step16 lbl_1_data_122208[11] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
@@ -1433,8 +1405,6 @@ Pmf12 lbl_1_data_122838 = { 0, -1, (void (*)())fn_1_3013CC };
 /* Loads the quick play screen and marks a League match as being played. */
 void LeagueMatchState_RunQuickPlayLoad(u8 *arg0) {
     extern void QuickPlayScreen_StartBuilding(void *);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayMusic(void *, s32, s32);
     if (lbl_1_bss_11F87 == 0) {
         lbl_1_data_1227F0[0].v = lbl_1_data_122820;
         lbl_1_data_1227F0[1].v = lbl_1_data_12282C;

@@ -1,5 +1,12 @@
 /* Functions from 0x00408BE8 to 0x0040D870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct D6A40_Del {
@@ -11,10 +18,8 @@ extern s32 lbl_1_data_133318[14];
 extern void SurfBuilder_AddFromFile(void *, void *, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern void *Memory_New(u32);
 extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
-extern void Screen_AttachNode(void *, s32);
 extern s16 *Layout_GetPlace(s32, s32);
 #pragma cplusplus on
 class VObj408E18 {
@@ -83,7 +88,6 @@ struct Obj408EA8 {
 #pragma cplusplus reset
 extern void Vec_Subtract(f32 *, void *, void *);
 extern void Life_SetSchool(void);
-extern void Memory_Delete(void *);
 extern void LifeInputPanel_Update(void *);
 extern void LifeInputPanel_Release(void *);
 extern void LifeInputPanel_Destroy(void *, int);
@@ -107,9 +111,7 @@ extern const Data60AB0 lbl_1_rodata_292C0[];
 void *LifeText_GetName(s32, s32);
 void *SurfBuilder_Create(s32);
 void *FileData_GetAddress(s32, s32);
-extern void Task_Start(void *, void *, s32);
 extern void *lbl_1_data_133350[];
-extern void *Memory_NewInHeap(u32, int);
 extern void PitchChart_AttachTo(void *, void *);
 void LifeConditionGauge_Build(void *, void *);
 void *LifeConditionGauge_Create(void *arg0);
@@ -253,14 +255,9 @@ extern "C" void LifeSchoolPanel_ShowCursor(void *arg0);
 extern "C" void LifeSchoolPanel_Update(char *p);
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void fn_1_4093F0(void *arg0);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 const Data60AB0 lbl_1_rodata_292C0[12] = {
     { 0, 0, 0, 0, { 0, 0, 0, 0, 0, 0 } },
     { 600, 300, 5, 5, { 236, 0, 1, 0, 0, 0 } },
@@ -295,7 +292,7 @@ extern "C" void LifeSchoolPanel_Build(Obj408EA8 *self) {
     SeasonLayout_GetPicturePosition(v1, 0xFA3, (void *)0x40051684);
     self->unk134->v3C(v1[0] - v0[0], v1[1] - v0[1]);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self->unk134, v0[0], v0[1]);
-    Screen_AttachNode(self->unk140, (s32)LifeInputPanel_GetGroup(self));
+    Screen_AttachNode(self->unk140, (void *)LifeInputPanel_GetGroup(self));
     Pane_SetRoot(self->unk140, 0);
     Picture_Load(self->unk140, 0xFA3, (void *)0x4005180C);
     SeasonLayout_GetPicturePosition(a, 0xFA3, (void *)0x40051670);
@@ -303,7 +300,7 @@ extern "C" void LifeSchoolPanel_Build(Obj408EA8 *self) {
     Vec_Subtract(d, b, a);
 
     for (i = 0; i < 3; i++) {
-        Screen_AttachNode(self->unk240[i], (s32)LifeInputPanel_GetGroup(self));
+        Screen_AttachNode(self->unk240[i], (void *)LifeInputPanel_GetGroup(self));
         Pane_SetRoot(self->unk240[i], 0);
         Picture_Load(self->unk240[i], 0xFA3, (void *)lbl_1_data_133238[i]);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(
@@ -373,8 +370,6 @@ extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 ListCursor_MoveLeft(void *);
 extern s32 ListCursor_MoveRight(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 #pragma dont_inline on
 #pragma cplusplus on
 /* Handles the buttons of the panel about where he comes from. */
@@ -458,7 +453,7 @@ extern "C" void *LifePortraitFrame_New(void *arg0, s32 arg1, s32 arg2) {
         *(s32 *)((u8 *)p + 0x1E0) = 0;
     }
     if (p == 0) return 0;
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     ((VObj4094E4 *)p)->v3C(arg1, arg2);
     return p;
 }
@@ -494,7 +489,7 @@ extern "C" void LifePortraitFrame_Build(u8 *arg0, s32 arg1, s32 arg2) {
         delete old;
     }
     *(D6A40_Del **)(arg0 + 0x1E0) = p;
-    Screen_AttachNode(arg0 + 0xE0, (s32)arg0);
+    Screen_AttachNode(arg0 + 0xE0, (void *)arg0);
     Pane_SetRoot(arg0 + 0xE0, 0);
     SurfBuilder_Clear(*(void **)(arg0 + 0x1E0));
     SurfBuilder_AddFromFile(*(void **)(arg0 + 0x1E0), (void *)0x105E, lbl_1_data_1332B8[0]);
@@ -549,7 +544,7 @@ extern "C" void *LifeCutIn_New(void *arg0) {
         *(s32 *)((u8 *)p + 0xE4) = 1;
     }
     if (p == 0) return 0;
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     ((VObj408C88 *)p)->v3C();
     return p;
 }
@@ -573,7 +568,7 @@ extern "C" void LifeCutIn_Init(Obj40999C *arg0) {
     VObj408E18 *obj;
     VObj408E18 *old;
     Pane_SetRoot(arg0, 0);
-    Screen_AttachNode(&arg0->unkF0, (s32)arg0);
+    Screen_AttachNode(&arg0->unkF0, (void *)arg0);
     Pane_SetRoot(&arg0->unkF0, 0);
     obj = (VObj408E18 *)SurfBuilder_Create(0x40);
     old = arg0->unk1F0;

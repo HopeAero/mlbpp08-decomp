@@ -1,11 +1,14 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma dont_reuse_strings on
 #pragma dont_reuse_strings reset
-extern void Picture_Load(void *, s32, s32);
 extern u8 lbl_1_bss_BA58[];
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 struct V1CE0EC { virtual ~V1CE0EC(); };
 #pragma cplusplus reset
@@ -21,8 +24,6 @@ extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 
 extern u8 *gMatch;
 extern void Screen_SetState(void *, int);
-extern void Memory_Delete(void *);
-extern void Picture_Destroy(void *, int);
 extern void ListCursor_Destroy(void *, int);
 #pragma cplusplus on
 struct fn_1_1C50C8_child {
@@ -43,10 +44,7 @@ extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
-extern void Picture_Create(void *);
 
 extern void ListCursor_Create(void *);
 
@@ -89,7 +87,6 @@ extern "C" void ListCursor_SetIndex(void *, s32);
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void*);
 
 #pragma cplusplus reset
 
@@ -199,7 +196,6 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -233,7 +229,6 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 
 extern void Player_CreateCopy(void *, void *);
 
-void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -243,7 +238,6 @@ void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -1067,7 +1061,6 @@ extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
 extern "C" void fn_1_E4D1C(void);
-extern "C" void UpdateTask_TryCast(void);
 u32 lbl_1_data_48F70[3] = { 0x40020A58, 0x40020AA0, 0x40020AE8 };
 u16 lbl_1_data_48F7C[74] = {
     240, 265, 270, 252, 273, 256, 255, 0, 222, 269, 256, 252, 271, 256, 255, 0, 235, 263, 252, 276, 256, 269, 0,

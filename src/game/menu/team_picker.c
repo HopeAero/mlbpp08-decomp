@@ -1,5 +1,11 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 class V2412A8 {
@@ -27,7 +33,6 @@ struct Obj2412A8 {
 extern const u8 lbl_1_rodata_1EFA0[8][8];
 extern const u8 lbl_1_rodata_1EF90[];
 extern u32 Traits_GetPitcherRole(void *);
-extern void Memory_Delete(void *);
 extern void Slide_Create(void *);
 extern void Slide_SetForgetsAtEnd(void *, s32);
 extern void *TeamPicker_CreateList(void *);
@@ -71,7 +76,6 @@ class V2423Del { public: virtual ~V2423Del(); };
 #pragma cplusplus reset
 struct Rod28_242E { s32 v[7]; };
 extern u8 *gMatch;
-extern void Picture_Load(void *, s32, s32);
 extern struct Rod28_242E lbl_1_rodata_202E4;
 extern void Math_ClearVec4(void *);
 extern void TeamPicker_GetLogoPos(void *, int);
@@ -83,13 +87,6 @@ extern void Layout_LoadPoint(void *, s32, s32);
 extern void TeamPicker_MovePlace(void *, void *, s32);
 extern void TeamPicker_DrawStrips(void *);
 extern void TeamPicker_GoPreviousPlace(s32 *);
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern void UpdateTask_Create(void *);
-extern void *Picture_Create(void *);
-extern void Screen_AttachNode(void *, void *);
-extern void Picture_SetAutoPos(void *, s32);
 extern void *lbl_1_bss_E970[12];
 
 static inline u32 FindOrAdd23CAFC(void *arg0, s32 key) {
@@ -223,7 +220,6 @@ typedef struct TextSprite {
     s32 height;
     u8 fixedLength;
 } TextSprite;
-extern void *Memory_NewInHeap(int, int);
 
 typedef struct Unk2375Inner {
     u8 unk0;
@@ -307,7 +303,6 @@ extern int PickerTeamList_Empty();
 extern int fn_1_243458(int *);
 extern void Slide_Destroy(void *, s32);
 extern void *TeamPicker_DestroyList(void *, s32);
-extern void *UpdateTask_Destroy(void *, s32);
 extern void *PickerTeamList_Create(void *);
 extern void *PickerTeamList_FindEntry(void *, void *);
 extern s32 fn_1_240AE0();
@@ -1015,8 +1010,6 @@ extern void TeamLogo_SetTeam(void *, s32);
 extern void TeamPicker_SetPlace(void *, s32, s32);
 extern void *PickerTeamList_Destroy(void *, int);
 extern void *TeamPicker_Create(void *);
-extern void Task_Kill(void *);
-extern void *Task_Start(void *, void *, int);
 #pragma cplusplus on
 struct Fn23FDBCObj {
     virtual void vf08();
@@ -1179,7 +1172,6 @@ struct VObj24010C {
 };
 #pragma cplusplus reset
 extern s32 TeamPicker_BuildLayers(void *, void *);
-extern void *SurfBuilder_Create(s32);
 extern void fn_1_2419CC(void *);
 
 #pragma cplusplus on
@@ -2791,8 +2783,6 @@ void *PickerTeamList_DestroyBlock(void *arg0, s32 arg1) {
 
 #pragma optimize_for_size off
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 s32 lbl_1_data_64018[7] = { 0x40008ce4, 0x40008d2c, 0x40008d74, 0x40008dbc, 0x40008e04, 0x40008e4c, 0x40008e94 };
 u32 lbl_1_data_64034[3] = { 0x400acce8, 0x400acca0, 0x400acc58 };
 void *lbl_1_data_64040[25] = {

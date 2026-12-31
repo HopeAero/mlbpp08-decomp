@@ -1,5 +1,10 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
 #include "engine/2d/pane.h"
 
 typedef void (*MenuCallback)(void);
@@ -20,14 +25,12 @@ struct VObjDel649A74 { virtual ~VObjDel649A74(); };
 #pragma cplusplus reset
 
 extern void *Player_GetTeam(void *);
-extern void Picture_Load(void *, int, int);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsDataPressed(s32);
 extern s32 PlayerCard_ShowById(void *, u16);
 extern void Screen_SetState(void *, int);
 extern void SeasonScreen_Create(void *);
 extern s32 YesNoWindow_IsCancelled(s32);
-extern void *Task_Start(void *, void *, int);
 extern void *Memory_New(u32);
 #pragma cplusplus on
 class Obj64996C { public: virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7(); virtual void c8(); virtual void c9(); virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3(); virtual void e4(); virtual void e5(); virtual void vC0(s32, s32); };
@@ -41,8 +44,6 @@ extern void DreamDraftMenu_DrawRound(void *);
 extern s32 DreamDraftTeam_GetPicks(s32);
 u8 *DreamDraftMenu_GetTeamTable(void *, s32);
 extern s32 DreamDraftTeam_CalcPayroll(u8 *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
@@ -314,8 +315,6 @@ extern "C" void ScrollList_SetCursorStill(void *, int);
 extern "C" s32 Input_IsDeletePressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
@@ -361,8 +360,6 @@ void *Screen_GetLayer(void *, int);
 
 #pragma dont_inline reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 void SeasonScreen_Build(void *);
 void Math_ClearVec4(void *);
@@ -401,8 +398,6 @@ extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern void Screen_SetState(void *, int);
-extern void Sound_PlayEffect(void *, s32);
-extern void *Engine_GetSound(void);
 extern void OfficeMenu_UpdateHelp(u8 *);
 extern void *OfficeActions_GetRootNode(u8 *);
 extern u8 OfficeActions_IsSubmenuMoving(u8 *);
@@ -694,8 +689,6 @@ extern s32 PlayerCard_ShowById(void *, u16);
 
 #pragma dont_inline reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 extern void Screen_SetState(void *, int);
 
@@ -713,7 +706,6 @@ extern int ScrollListBase_GetIndex();
 
 extern void ScrollList_SetIndex(void *, int, int, int);
 #pragma cplusplus on
-extern "C" void Picture_Load(void *, int, int);
 struct Buf6621EC { u8 b[16]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
@@ -849,7 +841,6 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 extern struct Rod16_6646 lbl_1_rodata_40700;
 extern void * lbl_1_rodata_407FC[3];
 
@@ -1760,8 +1751,6 @@ class T6684B8 { public:
 };
 extern "C" {
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void *RosterPlan_GetShared(void);
 void RosterPlan_Reset(void *);
 s32 DreamDraftTeam_GetPicks(s32 arg0);
@@ -2309,7 +2298,6 @@ void SeasonTeamPicker_SetTeam(void *, void *);
 void SeasonTeamPicker_AddAllTeams(void);
 void NumberText_Create(void);
 void NumberText_SetColor(void);
-void Picture_SetAutoPos(void);
 void Vec_Add(void);
 void Vec_Subtract(void);
 }
@@ -2481,7 +2469,6 @@ void* DreamDraftMenu_GetUserPicks(void) { return draftTeams666FDC; }
 
 /* Creates the last screen before a new season starts: start, created player, Dream Draft and options. */
 void *SeasonReadyMenu_New(void *arg0) {
-    extern void *Task_Start(void *, void *, int);
     extern void *Memory_New(u32);
     extern void *SeasonSetupMenu_Create(void *);
     void *p = Memory_New(0x2C40);

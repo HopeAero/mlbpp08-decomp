@@ -1,5 +1,8 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void *Password_Create(void *);
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
@@ -186,7 +189,6 @@ static inline void S115E10_call(S115E10 *p) {
 }
 #pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 extern void *lbl_1_data_19830[];
 #pragma cplusplus on
 class VObjFDA2C { public: virtual void vf08(s32); };
@@ -224,7 +226,6 @@ struct SeqVecRef {
 };
 #pragma cplusplus reset
 #pragma cplusplus reset
-extern void *Memory_NewInHeap(s32, s32);
 extern u16 Player_GetSavedNameLetter(void *, s32);
 extern void *memset(void *, int, u32);
 extern void Picture_Destroy(void*, int);
@@ -1379,9 +1380,6 @@ void StaminaBar_SetFatigue(u8 *arg0, s32 arg1) {
 
 #pragma scheduling reset
 #pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void *Label_Add(void *, s32, s32);
 extern "C" void Label_SetFont(void *, s32);
 struct S104E8C {
@@ -1449,9 +1447,6 @@ extern "C" void *StaminaBar_New(void *arg0) {
 #pragma dont_inline on
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 extern "C" void Picture_TryCast(void);

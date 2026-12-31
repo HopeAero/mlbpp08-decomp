@@ -1,5 +1,10 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
@@ -62,8 +67,6 @@ extern s32 SeasonPracticeRoster_CountPicked(u8 *);
 extern void SeasonFieldViewStatus_SetNumbers(u8 *, s32, s32);
 extern void Screen_SetState(void *, int);
 extern void SeasonScreen_Create(void *);
-extern void *Task_Start(void *, void *, int);
-extern void *Memory_New(u32);
 extern void __construct_array(void *, void *, void *, int, int);
 typedef struct { s32 a; s32 b; } Unk8_6617B0;
 extern void NumberTextHolder_InitNull(void);
@@ -89,14 +92,11 @@ extern int SeasonPracticeKindGrid_ReleaseCursor();
 extern int SeasonPracticePlayerCard_SetVisible();
 extern void *NodeHolder_Access(void *);
 extern void *NodeHolder_Get(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 struct VObj65FC80 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64(); virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94(); virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4(); virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4(); virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4(); virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4(); };
 #pragma cplusplus reset
@@ -255,7 +255,6 @@ typedef struct Unk8003E330 {
 static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
 void *Screen_GetLayer(void *, int);
-extern void *Memory_New(u32);
 
 extern void SeasonScreen_Destroy(void*, int);
 int SeasonScreen_AreFilesReady(void);
@@ -442,7 +441,6 @@ extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Memory_New(u32);
 extern "C" void *Screen_GetLayer(void *, int);
 extern "C" void *NodeHolder_Access(void *);
 extern "C" void *NodeHolder_Get(void *);
@@ -466,8 +464,6 @@ extern "C" void Pane_SetPos(void *, void *);
 extern "C" s32 Input_IsDeletePressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void *NodeHolder_Get(void *);
 
 #pragma cplusplus reset
@@ -527,8 +523,6 @@ void *Screen_GetLayer(void *, int);
 
 #pragma dont_inline reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 void SeasonScreen_Build(void *);
 void Math_ClearVec4(void *);
@@ -579,8 +573,6 @@ extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern void Screen_SetState(void *, int);
-extern void Sound_PlayEffect(void *, s32);
-extern void *Engine_GetSound(void);
 extern void OfficeMenu_UpdateHelp(u8 *);
 extern void *OfficeActions_GetRootNode(u8 *);
 extern u8 OfficeActions_IsSubmenuMoving(u8 *);
@@ -673,7 +665,6 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec657C18;
 
 #pragma cplusplus reset
 
-void *Memory_New(u32);
 
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
@@ -1972,8 +1963,6 @@ extern "C" void DayWork_ResetAdvanceChoices(void);
 #pragma cplusplus reset
 Unk8003E330 *SeasonSetupFinishMenu_Create(Unk8003E330 *);
 Unk8003E330 *TeamReportsMenu_Create(Unk8003E330 *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 /* Plays the roster check transition sound. */
 void SeasonRosterCheckMenu_PlayRosterCheckSound(void)
 {
@@ -2275,7 +2264,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_15A4C4[39] = {
     0, (void *)0xffffffff, (void *)SeasonFieldViewMenu_HandlePracticeOptions, 0, (void *)0xffffffff,
     (void *)SeasonFieldViewMenu_OpenPlayerSelection, 0, (void *)0xffffffff,

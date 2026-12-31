@@ -1,14 +1,14 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #pragma cplusplus on
 struct VObjC9C88 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 #pragma cplusplus reset
 
-
-
-extern void *Memory_NewInHeap(u32, s32);
 void *WindPanel_Create(u8 *arg0, s32 arg1);
 extern void Screen_AttachNode(void *, s32);
 extern void WindPanel_Build(void *);
@@ -19,12 +19,6 @@ extern s32 AnimatedSprite_New(s32, void *);
 extern void fn_1_21CC4(s32, f32);
 extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
-extern s16 *Layout_GetPlace(s32, s32);
-
-
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -58,10 +52,8 @@ extern "C" void Memory_Delete(void *);
 struct DtorC9A9C {
     virtual void vf08(s32);
 };
-extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 #pragma scheduling off
 
 extern void *lbl_1_data_13F68[];
@@ -383,9 +375,6 @@ s32 *Keyboard_GetVariantRows(PairCB804 *key_) {
 #pragma function_align reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

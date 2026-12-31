@@ -1,5 +1,9 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
@@ -16,12 +20,10 @@ extern void *Math_SetVec4(void *, f32, f32, f32);
 extern void Model_SetPosition(void *, void *);
 extern void PlayScene_TurnRunner(void *, u8);
 extern void PlayScene_SetFielderMotionAt(void *, s32, s32, s32, s32);
-extern void Memory_Delete(void *);
 extern s32 Bases_HasRunnerInPlay(void);
 
 typedef struct Unk12_378 { s32 a; s32 b; s32 c; } Unk12_378;
 typedef struct { u32 w[12]; } Blk30_33BAD8;
-extern void UpdateTask_Destroy(void *, int);
 extern Unk12_378 lbl_1_data_127838;
 extern void PlayScene_CreateModels();
 extern void PlayScene_CreateProp(void *, u8, s32, s32, s32);
@@ -119,7 +121,6 @@ extern void RenderState_SetDepthCompare(void *, s32);
 extern void RenderState_SetLighting(void *, s32);
 extern void ModelNode_SetRenderState(void *, void *);
 extern f32 Model_GetRoundShadowOpacity(void);
-extern void Node_SetAlpha(void *, f32);
 extern void Model_SetRotation(void *, void *);
 extern void Model_SetScale(void *, void *);
 extern void FieldModel_StartMotion(void *, int, int, int);
@@ -153,9 +154,7 @@ struct VoiceObj3789D4 { virtual void release(); };
 #pragma cplusplus reset
 
 extern void Node3D_SetChanged(void *, s32);
-extern void *Memory_New(u32);
 extern void *ModelNode_Init(void);
-extern void Node_SetDrawPass(void *, s32);
 extern void Screen_AttachNode(void *, s32);
 extern void SceneObject_SetShape(void *, s32, s32);
 
@@ -288,7 +287,6 @@ void Fielder_PlayArmsMotion(s32 arg0, s32 arg1);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 
 #pragma use_lmw_stmw on
 
@@ -631,7 +629,6 @@ typedef void (*Step377C64)(void);
 void (*gCallTextSteps[5])(void) = {(Step377C64)Play_StartCallText, (Step377C64)Play_FadeInCallText, (Step377C64)Play_HoldCallText, (Step377C64)Play_FadeOutCallText, (Step377C64)Play_HideCallText};
 extern void *gPlayScene[];
 extern void *lbl_1_data_127A64[];
-extern void UpdateTask_Create(void *);
 extern u8 Practice_GetUniformClash(void);
 extern void Team_HasOwnUniform(s32 value);
 extern void *Scene_Init(void *);
@@ -642,7 +639,6 @@ extern void Camera_SetNearPlane(void *, f32);
 extern void Camera_SetFarPlane(void *arg0, f32 arg1);
 extern void Camera_SetClearsDepth(void *, s32);
 extern void Camera_SetWideAspect(void *);
-extern void *Node_Init(void *);
 extern void *ModelSet_Create(void *);
 extern void ModelSet_Init(void *, void *, void *);
 extern s32 GameRoot_GetScreenLayer(void);
@@ -7476,7 +7472,6 @@ void *fn_1_386D0C(u8 *arg0) { return arg0 + 0x94; }
 void *Camera_GetViewMatrix(u8 *arg0) {
     return arg0 + 0x154;
 }
-extern void *Engine_GetGraphics(void);
 extern s32 Screen_GetPixelWidth(void *);
 extern s32 Screen_GetPixelHeight(void *);
 extern void Camera_ProjectToScreen(const f32 *arg0, f32 *arg1);
@@ -7931,8 +7926,6 @@ void PlayScene_AdvanceRunnerLegs(u8 *arg0, u8 arg1, void *arg2) {
     }
 }
 extern void *PlayScene_Destroy(void *arg0, int arg1);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 extern void PlayScene_Update(u8 *arg0);
 extern void PlayScene_Release();
 /* method table of the class built by PlayScene_Create */

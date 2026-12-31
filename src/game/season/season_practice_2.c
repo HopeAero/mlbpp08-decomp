@@ -1,5 +1,7 @@
 /* Functions from 0x006BE8C0 to 0x006C08EC of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/memory.h"
 #include "unk8003E330.h"
 #include "pair.h"
 extern void *SeasonAutoPractice_Get(void);
@@ -14,8 +16,6 @@ extern void *lbl_1_data_161E30[];
 extern void ListCursor_Create(void *);
 extern s32 ListCursor_GetIndex(void *);
 extern int SeasonShopItem_IsOwned(void *);
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class Obj6BD6D0 {
 };
@@ -24,7 +24,6 @@ class Obj6B67B0 {
 };
 typedef void (Obj6B67B0::*Obj6B67B0Fn)();
 #pragma cplusplus reset
-extern void *Memory_NewInHeap(s32, s32);
 extern void *SeasonPracticeManager_Get(void);
 #pragma cplusplus on
 class VObjB {
@@ -39,7 +38,6 @@ extern void *Player_Create(void *);
 extern void *Player_Destroy(void *, int);
 extern void *memset(void *, int, unsigned long);
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -49,8 +47,6 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-extern void Screen_AttachNode(void *, void *);
-extern void *Memory_New(u32);
 
 #pragma cplusplus on
 #pragma opt_lifetimes off

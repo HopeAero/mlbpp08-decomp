@@ -1,5 +1,6 @@
 /* Functions from 0x0045FD20 to 0x00477F28 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 /* Text number lists of a shared header: every original source file in this area carries its own copy. */
 extern const u8 lbl_1_rodata_2B928[];
 #pragma cplusplus on
@@ -63,8 +64,6 @@ extern void LifeTalk_QueueStory(s32, s32);
 void *Season_GetCalendar(void);
 void LifeTalk_SetNumber(s32, u32);
 
-extern void Memory_Delete(void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -72,8 +71,6 @@ extern void Memory_Delete(void *);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -107,11 +104,6 @@ extern void Memory_Delete(void *);
 
 #pragma opt_common_subs reset
 #pragma dont_inline reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-
 #pragma cplusplus reset
 
 #pragma dont_inline on

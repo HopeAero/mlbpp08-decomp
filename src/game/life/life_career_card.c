@@ -1,5 +1,8 @@
 /* Functions from 0x00408BE8 to 0x0040D870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct D6A40_Del {
@@ -16,7 +19,6 @@ extern void *lbl_1_data_1336B0[];
 extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
 extern void *TeamCellHolder_Destroy(void *, int);
-extern void Screen_AttachNode(void *, s32);
 extern void LifeCareerCard_InitValues(void *, void *);
 extern void LifeCareerCard_BuildParts(void *);
 void TeamCellHolder_InitNull(void *arg0);
@@ -31,7 +33,6 @@ public:
 #pragma cplusplus reset
 extern void *Screen_CreatePanel(void *, s32);
 extern void Picture_Load(void *, s32, void *);
-extern void Memory_Delete(void *);
 extern void __destroy_arr(void *, void *, int, int);
 extern void Picture_Destroy(void *, int);
 #include "pair.h"
@@ -41,7 +42,6 @@ void *SurfBuilder_Create(s32);
 extern s32 fn_1_5FEEF0(u16);
 extern void Math_ClearVec4(void *);
 
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 #pragma push
@@ -71,7 +71,6 @@ extern void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -161,7 +160,6 @@ void *LifeCareerCard_Create(void *arg0) {
 
 extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
-extern void Screen_AttachNode(void *, s32);
 extern void LifeCareerCard_InitValues(void *, void *);
 extern void LifeCareerCard_BuildParts(void *);
 extern void *lbl_1_data_1336B0[];
@@ -174,7 +172,6 @@ void TeamCellHolder_InitNull(void *arg0) {
 }
 void *TeamCellHolder_Destroy(void *arg0, int arg1);
 void Picture_Destroy(void *, int);
-void Memory_Delete(void *);
 void __destroy_arr(void *, void *, int, int);
 #pragma cplusplus on
 class Obj40BA74 { public: virtual ~Obj40BA74(); };
@@ -382,7 +379,7 @@ extern "C" void LifeCareerCard_BuildLabels(void *arg0) {
         SurfBuilder_AddFromFile(*(void **)(p + 0x154), (void *)cardFile40B, labelTexts40B[i]);
     }
     Pane_SetRoot(p + 0x170, 0);
-    Screen_AttachNode(p + 0x170, (s32)arg0);
+    Screen_AttachNode(p + 0x170, (void *)arg0);
     Picture_SetData(p + 0x170, SurfBuilder_Build(*(void **)(p + 0x154), 1));
     ((VObj40C098 *)(p + 0x170))->v10(0);
 }
@@ -421,7 +418,7 @@ extern "C" void LifeCareerCard_BuildProfile(void *arg0) {
     Math_ClearVec4(buf);
     Layout_LoadPoint(buf, (void *)cardFile40B, (void *)kindPos40B);
     Pane_SetRoot(p + 0x470, 0);
-    Screen_AttachNode(p + 0x470, (s32)arg0);
+    Screen_AttachNode(p + 0x470, (void *)arg0);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(p + 0x470, buf[0] - 5.0f, buf[1]);
     {
         u32 *names = kindTexts40B;
@@ -430,7 +427,7 @@ extern "C" void LifeCareerCard_BuildProfile(void *arg0) {
     ((VObj40C098 *)(p + 0x470))->v10(0);
     Layout_LoadPoint(buf, (void *)cardFile40B, (void *)formPos40B);
     Pane_SetRoot(p + 0x570, 0);
-    Screen_AttachNode(p + 0x570, (s32)arg0);
+    Screen_AttachNode(p + 0x570, (void *)arg0);
     Pane_SetPos(p + 0x570, buf);
     {
         u8 *names = (u8 *)formTexts40B;
@@ -440,7 +437,7 @@ extern "C" void LifeCareerCard_BuildProfile(void *arg0) {
     ((VObj40C098 *)(p + 0x570))->v10(0);
     Layout_LoadPoint(buf, (void *)cardFile40B, (void *)handPos40B);
     Pane_SetRoot(p + 0x670, 0);
-    Screen_AttachNode(p + 0x670, (s32)arg0);
+    Screen_AttachNode(p + 0x670, (void *)arg0);
     Pane_SetPos(p + 0x670, buf);
     {
         u32 *names = handTexts40B;
@@ -449,7 +446,7 @@ extern "C" void LifeCareerCard_BuildProfile(void *arg0) {
     ((VObj40C098 *)(p + 0x670))->v10(0);
     Layout_LoadPoint(buf, (void *)cardFile40B, (void *)typePos40B);
     Pane_SetRoot(p + 0x770, 0);
-    Screen_AttachNode(p + 0x770, (s32)arg0);
+    Screen_AttachNode(p + 0x770, (void *)arg0);
     Pane_SetPos(p + 0x770, buf);
     {
         u32 *names = typeTexts40B;
@@ -498,7 +495,7 @@ extern "C" void LifeCareerCard_BuildBusySign(void *arg0) {
         SurfBuilder_AddFromFile(*(void **)(p + 0x150), (void *)cardFile40B, names[*(s32 *)(p + 0xE0)]);
     }
     Pane_SetRoot(p + 0x370, 0);
-    Screen_AttachNode(p + 0x370, (s32)arg0);
+    Screen_AttachNode(p + 0x370, (void *)arg0);
     Picture_SetData(p + 0x370, SurfBuilder_Build(*(void **)(p + 0x150), 1));
     Pane_SetPos(p + 0x370, buf);
     ((VObj40C098 *)(p + 0x370))->v10(0);
@@ -517,7 +514,7 @@ extern "C" void LifeCareerCard_BuildEmptySign(void *arg0) {
         SurfBuilder_AddFromFile(*(void **)(p + 0x14C), (void *)cardFile40B, names[*(s32 *)(p + 0xE0)]);
     }
     Pane_SetRoot(p + 0x270, 0);
-    Screen_AttachNode(p + 0x270, (s32)arg0);
+    Screen_AttachNode(p + 0x270, (void *)arg0);
     Picture_SetData(p + 0x270, SurfBuilder_Build(*(void **)(p + 0x14C), 1));
     Pane_SetPos(p + 0x270, buf);
     ((VObj40C098 *)(p + 0x270))->v10(0);
@@ -680,7 +677,6 @@ extern "C" int LifeCareerCard_HasCareer(u8 *arg0) {
 void TeamCellHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 /* Deletes a team mark that a screen keeps. */
 extern "C" void *TeamCellHolder_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -718,9 +714,6 @@ extern "C" void TeamCellHolder_Set(void *a0, void *a1) {
 #pragma cplusplus reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

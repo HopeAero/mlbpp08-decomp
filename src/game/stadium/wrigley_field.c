@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
 
 #pragma cplusplus on
 struct VObj10 {
@@ -337,7 +338,6 @@ extern void fn_1_6E5ACC(void);
 extern void fn_1_6E5CE8(void);
 extern void fn_1_6E5CEC(void);
 extern void fn_1_6E82F4(void);
-extern void UpdateTask_TryCast(void);
 const u8 lbl_1_rodata_45448[8] = { 1, 4, 0, 0, 0, 0, 0, 0 };
 void *lbl_1_data_165380[44] = {
     0, 0, (void *)WrigleyField_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,

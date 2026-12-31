@@ -1,5 +1,10 @@
 /* Functions from 0x0003ABF8 to 0x00041234 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 
 #pragma cplusplus on
 static inline u8 *ChunkList_70_Get(u8 *list, u32 i) {
@@ -57,7 +62,6 @@ struct VObjC0 {
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
-extern void Memory_Delete(void *);
 void MenuScreen_Destroy(void *, s32);
 extern u8 lbl_1_data_39A8[12];
 extern u8 lbl_1_data_39C0[16];
@@ -65,7 +69,6 @@ void *TeamStrength_Create(void *);
 int TeamStrength_Destroy(int, int);
 void __construct_array(void *, void *, void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
-void *Memory_New(u32);
 #pragma cplusplus on
 class VCls3D3DC {
 public:
@@ -89,7 +92,6 @@ void *TeamStrength_Create(void *arg0);
 #pragma dont_inline off
 #pragma dont_inline off
 extern "C" {
-extern "C" void *Memory_NewInHeap(u32, s32);
 extern u8 lbl_1_data_39A8[];
 extern u8 lbl_1_data_39C0[];
 }
@@ -147,7 +149,6 @@ static inline void Add3CA60(List3CA60 *self, Item3CA60 &e) {
 
 #pragma cplusplus on
 
-extern "C" void Picture_Destroy(void *, s32);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -193,8 +194,6 @@ extern void *TeamGrid_MoveRight(void *);
 extern void *TeamGrid_MoveUp(void *);
 extern void *TeamGrid_MoveDown(void *);
 extern s32 TeamGrid_GetTeam(void *, s32);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 void MenuScreen_Create(void *);
 void fn_1_E4D1C(void *);
 void CityList_Release(void *);
@@ -384,7 +383,7 @@ virtual void v52();
 virtual void v53();
 virtual void sel(s32 n); };
 extern "C" { void *Screen_GetLayer(void *, s32); void *Screen_CreatePanel(void *, s32); void *TeamGrid_New(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-void TeamGrid_SetTeam(void *, void *, s32); void *Scene_LoadCursor(void *, s32, s32); s32 Scene_HasCursor(void *, s32); s16 *Layout_GetPlace(s32, s32); }
+void TeamGrid_SetTeam(void *, void *, s32); void *Scene_LoadCursor(void *, s32, s32); s32 Scene_HasCursor(void *, s32);  }
 extern "C" s32 Pane_SetRoot(void *);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" s32 fn_1_3EAEC(void *arg0);
@@ -425,7 +424,6 @@ void ListCursor_Create(void *);
 void Slide_Create(void *);
 void *CityList_Create(void *);
 void PictureList_Destroy(void *, s32);
-void Picture_Destroy(void *, s32);
 void Pane_Destroy(void *, s32);
 extern void *lbl_1_data_3B18[];
 s32 fn_1_3EAEC(void *arg0) {
@@ -634,7 +632,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_3B18[56] = {
     0, 0, (void *)CityMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)CityMenu_Release, (void *)CityMenu_Init, (void *)Screen_AreFilesReady, (void *)CityMenu_LoadFiles,

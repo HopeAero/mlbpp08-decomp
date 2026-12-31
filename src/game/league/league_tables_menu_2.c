@@ -1,9 +1,12 @@
 /* Functions from 0x003A5004 to 0x003A5868 of ovl_main. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 /* Index of the first of the four records whose counter has run out, or -1. */
 
@@ -41,10 +44,7 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void Memory_Delete(void *);
 extern void fn_1_17308(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void *Screen_GetLayer(s32, s32);
 
 extern __declspec(section ".data") u32 gSeasonFeats;
@@ -57,8 +57,6 @@ extern void *LeagueTableMenu_Create(void*);
 extern void *lbl_1_data_12BD58[];
 extern void SeasonTeamStatsMenu_Create(void*);
 
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 
 #pragma dont_inline on
 
@@ -319,7 +317,6 @@ extern void Screen_GoToNextScene(void *);
 #pragma cplusplus on
 extern "C" s32 LeagueTeam_CalcGamesBehind(s32 arg0);
 
-extern "C" void *Engine_GetSound(void);
 
 #pragma cplusplus reset
 
@@ -400,7 +397,6 @@ class D397EEC { public: virtual ~D397EEC(); };
 #pragma optimize_for_size reset
 
 void fn_1_14348(void *);
-void Memory_Delete(void *);
 
 #define Q ((void *)((u8 *)self + 0x2bb4))
 #define SE() Sound_PlayEffect(Engine_GetSound(), 0x1000)
@@ -454,8 +450,6 @@ void SeasonScreen_Init(void *);
 
 #pragma cplusplus on
 extern "C" {
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 }
 
 #pragma cplusplus reset
@@ -529,7 +523,6 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 
 struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 

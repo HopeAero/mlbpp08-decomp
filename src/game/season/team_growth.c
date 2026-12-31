@@ -1,10 +1,14 @@
 /* Functions from 0x00689648 to 0x006912CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 typedef struct V68BCEC { s32 x, y, z; } V68BCEC;
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class VObj68D8A4 {
 public:
@@ -33,7 +37,6 @@ extern s32 Roster_CountFitFielders(s32);
 s32 Season_GetUserTeam(void);
 int GrowthDetailRowList_AddBlock(void *);
 void *TeamGrowthBase_Create(void *);
-void *Memory_NewInHeap(s32, s32);
 extern void *lbl_1_data_15E644[3];
 void GrowthResult_Copy(s32 *arg0, s32 *__restrict arg1);
 extern void PackedPlayer_SetPitchType(void *);
@@ -46,9 +49,6 @@ void *GrowthResultList_Free(void *, int);
 void *GrowthResultList_Init(void *);
 extern void *lbl_1_data_15E7A0[];
 void *GrowthRowGroupList_Free(void *, int);
-void *Memory_New(s32);
-void Task_Start(void *, void *, int);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class V68E870 {
 public:
@@ -72,7 +72,6 @@ void *PageScrollList_Create(void *, int);
 void *PageScrollList_Destroy(void *, int);
 void *GrowthRowGroupList_Create(void *);
 void *GrowthReviewPage_Create(void *);
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class VCls40 {
 public:
@@ -1226,8 +1225,6 @@ extern void GrowthReviewPage_Build(void *arg0);
 extern void GrowthReviewPage_Update(void *arg0);
 extern void GrowthReviewPage_Release(char *arg0);
 extern void *GrowthRowGroupList_DestroyBlock(void *, s32);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void * gTeamGrowth[1];
 
 void GrowthResultTree_Rebalance(D8008_Tree *tree, D8008_Node *node)
@@ -2255,7 +2252,6 @@ s32 *GrowthRowGroupList_FindEntry(void *arg0, u32 arg1) {
 }
 #pragma cplusplus on
 extern "C" {
-void Memory_Delete(void *);
 }
 
 void *lbl_1_data_15E468[3] = { 0, 0, (void *)PitchResults_Destroy };
@@ -2286,11 +2282,8 @@ void *lbl_1_data_15E678[3] = { 0, (void *)0xffffffff, (void *)GrowthDetailPanel_
 void *lbl_1_data_15E684[3] = { 0, (void *)0xffffffff, (void *)GrowthDetailPanel_StepIdle };
 void *lbl_1_data_15E690[3] = { 0, (void *)0xffffffff, (void *)GrowthDetailPanel_StepIdle };
 void *lbl_1_data_15E69C[3] = { 0, (void *)0xffffffff, (void *)GrowthDetailPanel_StepNextRow };
-extern "C" void Node_SetVisible(void);
 extern "C" void Pane_Update(void);
-extern "C" void Node_DrawEntry(void);
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_UpdateMatrix(void);
 extern "C" void PageArrows_InitCount(void);
 extern "C" void PageArrows_SetIndex(void);

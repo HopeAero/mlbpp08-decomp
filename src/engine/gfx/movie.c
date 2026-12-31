@@ -1,5 +1,6 @@
 /* Functions from 0x80050D28 to 0x80051474. */
 #include "common.h"
+#include "engine/scene/node.h"
 #include "unk8003E330.h"
 typedef struct { f32 x, y, z; } GfxVec;
 typedef struct { GfxVec pos; GfxVec up; GfxVec at; f32 unk24, unk28, unk2C; } GfxCamera;
@@ -62,8 +63,6 @@ typedef struct GfxState {
     s32 quadVertices;
     s32 quadSize;
 } GfxState;
-void Node_Init(void *);
-void Node_Destroy(void *, int);
 
 #pragma cplusplus on
 struct Vec4_42730 {
@@ -143,12 +142,8 @@ extern "C" void Node_EndDraw(void);
 extern "C" void Node_ClearChanged(void);
 extern "C" void Node_UpdateMatrix(void);
 extern "C" void Node_Insert(void);
-extern "C" void Node_QueryType(void);
-extern "C" void Node_SetVisible(void);
 extern "C" void Node_Update(void);
-extern "C" void Node_DrawEntry(void);
 extern "C" void Node_Draw(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" s32 MovieView_Destroy(s32 arg0, int arg1);
 extern "C" void MovieView_Draw(void *arg0);
 
@@ -563,8 +558,6 @@ void Movie_StopOnError(void) {
 }
 
 extern void *lbl_80156128[];
-void Node_Init(void *);
-void Node_SetDrawPass(void *, s32);
 void *MovieView_Create(void *arg0) {
     Node_Init(arg0);
     M2C_FIELD(arg0, void **, 0x0) = ((u8 *)lbl_80156128);
@@ -573,7 +566,6 @@ void *MovieView_Create(void *arg0) {
     return arg0;
 }
 
-extern void Node_Destroy(void *, int);
 extern void Memory_Delete(void *);
 #pragma peephole on
 s32 MovieView_Destroy(s32 arg0, int arg1) {

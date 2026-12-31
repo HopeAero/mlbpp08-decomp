@@ -1,5 +1,11 @@
 /* Functions from 0x0003ABF8 to 0x00041234 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 s32 TeamPanel_CreateIn(...);
 u32 CityLabel_GetPicture(u32 arg0);
@@ -68,7 +74,6 @@ extern u8 lbl_1_data_39A8[12];
 extern u8 lbl_1_data_39C0[16];
 void *TeamStrength_Create(void *);
 int TeamStrength_Destroy(int, int);
-void Screen_AttachNode(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 
 extern u8 lbl_1_data_39A8[12];
@@ -84,7 +89,6 @@ void *TeamStrength_Create(void *arg0);
 #pragma dont_inline off
 #pragma dont_inline off
 extern "C" {
-extern "C" void *Memory_NewInHeap(u32, s32);
 extern u8 lbl_1_data_39A8[];
 extern u8 lbl_1_data_39C0[];
 }
@@ -142,7 +146,6 @@ static inline void Add3CA60(List3CA60 *self, Item3CA60 &e) {
 
 #pragma cplusplus on
 
-extern "C" void Picture_Create(void *);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -161,8 +164,6 @@ extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 void CityList_Release(void *);
 void MenuScreen_Build(void *);
 void Screen_AddHelpItem(void *, s32);
@@ -358,9 +359,7 @@ s32 Input_IsNextTabPressed(s32);
 s32 Input_IsPreviousTabPressed(s32);
 void ListCursor_MoveLeft(void *);
 void ListCursor_MoveRight(void *);
-void *Engine_GetSound(void);
 void Pane_SetRect(void *, void *);
-void Sound_PlayEffect(void *, s32);
 extern u8 lbl_1_bss_7150[16];
 #pragma opt_optimizecontrolflow off
 /* One frame of the city screen: moves, changes list with L and R, accepts or goes back. */
@@ -661,11 +660,6 @@ typedef Vb40298 V40298 __attribute__((aligned(16)));
 class O40298 { public: virtual void v08(); virtual void v0C(); virtual void v10(void *); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 typedef struct R40298 { s32 a0, a1, a2, a3, a4, a5, a6, a7; } R40298;
 extern "C" u8 lbl_1_bss_7150[16];
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void Picture_SetData(void *, void *);
-extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void *Picture_AddFromImageAt(void *arg0, void *arg1, f32 arg2, f32 arg3);
 extern "C" void *Picture_AddFromFileAt(void *arg0, void *arg1, void *arg2, f32 arg3, f32 arg4);
 #pragma push
@@ -801,7 +795,6 @@ void CityMenu_ShowList(Obj40770 *arg0) {
 }
 
 s32 ListCursor_GetIndex(void *);
-void Picture_Create(void *);
 void PictureList_Create(void *);
 #pragma cplusplus on
 class VCls40954 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };

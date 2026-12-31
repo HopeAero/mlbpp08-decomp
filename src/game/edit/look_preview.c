@@ -1,5 +1,8 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
@@ -102,7 +105,6 @@ extern void Model_SetFace(void *, s32);
 extern u16 Roster_GetTeamPlayerIdAt(u8, s32);
 extern s32 PlayerTable_GetId(u16);
 extern void Pane_Draw(void *);
-extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Screen_AttachNode(void *, s32);
 
@@ -174,7 +176,6 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
     return 1;
 }
 extern void *ModelFiles_Get(void);
-extern s32 Picture_IsAutoPos(void *);
 extern void Model_SetNumber(void *, s32, s32, s32);
 extern u32 lbl_1_data_19B60[][3];
 extern void *lbl_1_data_19B78[];
@@ -203,7 +204,6 @@ static inline void S115E10_call(S115E10 *p) {
 #pragma cplusplus reset
 extern void Anim_StartMotion(void *, s32, s32, s32, s32);
 
-extern void Memory_Delete(void*);
 extern void Anim_UpdateBlend(void *, s32);
 #pragma cplusplus on
 class SeqOwner { public: u8 pad0; };
@@ -241,12 +241,8 @@ struct SeqVecRef {
 class VObj10833C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); };
 #pragma cplusplus reset
 extern void Vec4_Set(void *, f32, f32, f32, f32);
-extern void *Memory_NewInHeap(s32, s32);
 extern u8 fn_1_16EA4(void *);
 extern void *memset(void *, int, u32);
-extern void Picture_Destroy(void*, int);
-extern void Picture_SetAutoPos(void*, s32);
-extern void Picture_Load(void*, s32, s32);
 
 typedef struct Unk8003E330 {
     void* unk0;
@@ -475,7 +471,6 @@ extern u8 lbl_1_data_19880[8];
 #pragma function_align reset
 
 #pragma cplusplus on
-extern "C" void Picture_Destroy(void *, int);
 #pragma scheduling on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -1233,7 +1228,6 @@ extern "C" void LookPreview_SetNumber(u8 *arg0, s32 arg1) {
 #pragma scheduling on
 /* Puts away the tag that tells who plays with a team. */
 void* ControlTag_Destroy(register void* arg0, register int arg1) {
-    void Picture_Destroy(void*, int);
     if (arg0 != 0) {
         Picture_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -1632,14 +1626,9 @@ void fn_1_107F84(void) {
 #pragma cplusplus on
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
-extern "C" void Picture_Draw(void);
 const s32 lbl_1_rodata_EFD8[2] = { 52, 0 };
 void *lbl_1_data_19B20[16] = {
     0, 0, (void *)LookPreview_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,

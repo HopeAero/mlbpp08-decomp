@@ -1,5 +1,13 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* Packs this screen loads (0 ends the list). */
 const u32 packs_2A1114[12] = { 0x1f, 0x647, 0x495, 0x69b, 0x689, 0x134, 0x687, 0xbdd, 0x219, 0x29f, 0x7bf, 0x0 };
@@ -65,7 +73,6 @@ extern s32 PlayerPlate_GetHeight(void);
 typedef struct S2A4444 { u8 pad0[0x3B58]; u8 flag[4]; f32 x[2]; f32 y[2]; } S2A4444;
 extern u8 *gMiniMatch;
 extern u8 Lineup_GetFirstReliever(u8);
-extern s32 Picture_Load(void *, s32, s32);
 extern void MenuScreen_Build(void *);
 extern void *Scene_GetManager(void);
 extern s32 fn_1_DA32C(void *);
@@ -82,12 +89,7 @@ struct VDelObj {
     virtual void vf10(s32 arg);
 };
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayMusic(void *, s32, s32);
 extern void fn_1_E4D1C(void *);
-extern void *Memory_NewInHeap(s32, s32);
-extern void *Task_Start(void *, void *, s32);
-extern void Memory_Delete(void *);
 extern void MenuScreen_Destroy(void *, int);
 extern s32 ListCursor_GetIndex(void *);
 extern s32 ListCursor_GetCount(void *);
@@ -123,8 +125,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
 }
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -171,18 +171,12 @@ void Sound_PlayEffect(void *, s32);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-#pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
@@ -298,7 +292,6 @@ extern void CursorFrame_SetStill(void *, s32);
 extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Screen_CreatePanel(void *, s32);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" s32 PlayerPlate_GetWidth(void);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void *PlayerPlate_New(void *, s32);
@@ -317,10 +310,6 @@ extern "C" void CursorFrame_SetSizeKind(void *, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void *PlayerCard_GetNode(void *);
 extern "C" void PlayerCard_SetPos(void *, f32, f32);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void PlayerCard_SetVisible(void *arg0, s32 arg1);
 extern "C" s32 ListCursor_GetVisibleRow(void *);
@@ -361,8 +350,6 @@ void *PracticeDefenseMenu_New(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" {
-extern void *Picture_Create(void *);
-extern void *Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void MenuScreen_Create(void *);
@@ -1229,13 +1216,10 @@ u8 *Match_GetPracticeSettings(void);
 void Screen_AddTitle(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(void *, s32);
-s16 *Layout_GetPlace(s32, s32);
 s32 Match_GetTeam(s32);
 void *TeamCell_Create(void *, s32, s32);
 s32 Team_IsArrange(s32);
 s32 Arrange_GetTeam(s32);
-void Screen_AttachNode(void *, void *);
-s32 Picture_Load(void *, s32, s32);
 void Screen_AddHelpItem(void *, s32);
 s32 PlayerPlate_GetWidth(void);
 s32 PlayerPlate_GetHeight(void);
@@ -1245,10 +1229,6 @@ void PositionBadge_SetPosition(void *, u8);
 s32 PracticeDefenseMenu_GetLineupRow(u8 *, int, int);
 s32 PracticeDefenseMenu_GetPlayerData(void *, s16);
 u8 PracticeDefenseMenu_GetRowPosition(void *, s16);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void Picture_SetData(void *, void *);
 void *Math_SetRect(void *, f32, f32, f32, f32);
 s32 ListCursor_CountRows(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
@@ -1623,7 +1603,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_6ECF0[56] = {
     0, 0, (void *)PracticeDefenseMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)fn_1_E4D1C, (void *)PracticeDefenseMenu_Init, (void *)Screen_AreFilesReady,

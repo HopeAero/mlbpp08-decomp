@@ -1,5 +1,8 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -130,7 +133,6 @@ static inline void S115E10_call(S115E10 *p) {
 
 extern u32 lbl_1_bss_8310;
 
-extern void Memory_Delete(void*);
 #pragma cplusplus on
 class VObj10E738 {
 public:
@@ -179,9 +181,7 @@ struct SeqVecRef {
 #pragma cplusplus reset
 #pragma cplusplus reset
 extern void *ProfileTable_Create(void *);
-extern void *Memory_NewInHeap(s32, s32);
 extern void *memset(void *, int, u32);
-extern void* Task_Start(void*, void*, s32);
 
 typedef struct Unk10D45C {
     u8 pad0[0x8];
@@ -261,7 +261,6 @@ extern void fn_800224D4(void *, int);
 
 #pragma scheduling off
 
-extern void *Memory_NewArrayInHeap(s32, s32);
 
 #pragma scheduling on
 #pragma dont_inline on
@@ -487,7 +486,6 @@ static inline u8 *Unk107CD4_Skip4(u8 *x) { return x + 4; }
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -495,7 +493,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-extern "C" void *Memory_NewInHeap(s32, s32);
 
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
@@ -609,7 +606,6 @@ void *ProfileSaveJob_Start(void *arg0) {
 }
 
 #pragma dont_inline reset
-extern void Memory_DeleteArray(void *);
 extern void SaveJob_Destroy(void *, s32);
 extern void *lbl_1_data_1A0D8[];
 /* Destroys the profile save job and frees its save data buffer. */
@@ -1415,8 +1411,6 @@ extern void fn_1_2EA44(void);
 extern void fn_1_2EA54(void);
 extern void fn_1_2EA5C(void);
 extern void SaveJob_OnWriteDone(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 const u8 lbl_1_rodata_F108[56] = {
     0, 238, 0, 252, 1, 17, 1, 0, 0, 0, 1, 15, 1, 10, 0, 0, 0, 232, 0, 252, 1, 4, 1, 9, 0, 0, 0, 223, 0, 252, 1, 15,
     0, 252, 0, 0, 0, 254, 1, 3, 0, 252, 1, 9, 1, 2, 1, 0, 1, 14, 0, 8, 255, 255, 0, 0

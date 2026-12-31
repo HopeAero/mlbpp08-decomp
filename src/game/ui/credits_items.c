@@ -1,5 +1,9 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -55,8 +59,6 @@ extern "C" {
 }
 #pragma cplusplus reset
 typedef struct S2C23C8 { s32 a, b, c; f32 d, e; } S2C23C8;
-extern void *Engine_GetSound(void);
-extern void Sound_PlayMusic(void *, s32, s32);
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -91,8 +93,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
 }
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -139,12 +139,6 @@ void Sound_PlayEffect(void *, s32);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-
-#pragma cplusplus on
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -290,8 +284,6 @@ void Math_ClearVec4(void *);
 
 extern void Math_CopyVec4_F118();
 
-extern void Sound_PlayEffect(void *, s32);
-
 #pragma dont_inline on
 
 #pragma cplusplus on
@@ -329,7 +321,6 @@ static inline void Fn2AD32CSet(f32 *d, f32 x, f32 y, f32 z, f32 w) {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void *Memory_New(u32);
 
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -453,9 +444,6 @@ extern void Math_ClearVec4(void *);
 
 u32 CreditsDaylight_GetDay(void *arg0);
 
-extern void *Engine_GetSound(void);
-extern void Node_SetAlpha(void *, f32);
-
 extern void Math_CopyFourFloats(void *, void *);
 #pragma cplusplus on
 
@@ -480,7 +468,6 @@ void CreditsScreen_StartBatterMotion(u8 *arg0, int arg1, float arg2);
 #pragma cplusplus reset
 
 extern s32 Random_GetSecondRange(s32, s32);
-extern void Sound_FadeOutMusic(void *, s32);
 s32 CreditsScreen_AddItem(u8 *arg0, u32 arg1, s32 arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
 void CreditsDaylight_SetSpeed(void *arg0, f32 farg0);
 void CreditsDaylight_SetTarget(u8 *arg0, u32 arg1, u32 arg2, u32 arg3);

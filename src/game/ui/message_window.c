@@ -1,5 +1,10 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -62,7 +67,6 @@ extern void WindowBox_SetScale(void *, f32, f32);
 extern void Pane_Draw(void *);
 extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Screen_AttachNode(void *, s32);
 extern void *lbl_1_data_19C90[];
 extern void *lbl_1_data_19C84[];
 
@@ -156,7 +160,6 @@ static inline void S115E10_call(S115E10 *p) {
 }
 #pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 extern void *Pane_Create(void *);
 #pragma cplusplus on
 class VObjFDA2C { public: virtual void vf08(s32); };
@@ -234,7 +237,6 @@ extern "C" void MessageWindow_UpdateStrips(Window_108A38 *);
 extern void *MessageWindow_Create(void *, s32, s32);
 extern void Pane_MeasureTreeBox(void *, s32);
 extern void Vec4_Set(void *, f32, f32, f32, f32);
-extern void *Memory_NewInHeap(s32, s32);
 extern s32 Pane_SetRoot(void *);
 extern void Picture_Destroy(void*, int);
 extern void Pane_Destroy(void*, int);
@@ -289,7 +291,6 @@ extern void* Picture_ResolveData(s32, u32);
 #pragma scheduling on
 
 #pragma cplusplus on
-extern "C" void Screen_DetachNode(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -600,7 +601,6 @@ extern "C" void *MessageWindow_Create(void *arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 /* Destroys an inline list of text line nodes inside a window. */
 extern "C" Obj108114 *WindowLineList_DestroyInline(Obj108114 *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -684,7 +684,7 @@ extern "C" void *MessageWindow_New(void *arg0, s32 arg1, s32 arg2) {
         p = (VObj10833C *)MessageWindow_Create(p, arg1, arg2);
     }
     if (p != 0 && arg0 != 0) {
-        Screen_AttachNode(p, (s32)arg0);
+        Screen_AttachNode(p, (void *)arg0);
     }
     p->vf3C();
     return p;
@@ -760,7 +760,6 @@ typedef struct {
 extern "C" Vc10853C *ScreenShade_Add(void *);
 extern "C" void *WindowBox_New(void *, s32);
 extern "C" void Panel_PlacePieces(void *);
-extern "C" void *Memory_NewInHeap(s32, s32);
 extern "C" void *Pane_Create(void *);
 extern "C" void MessageWindow_BuildContent(u8 *);
 extern "C" s32 Layout_GetHeight(void);
@@ -1008,8 +1007,6 @@ extern "C" void MessageWindow_SetText(u8 *arg0, s32 arg1, s32 arg2) {
     arg0[0x24c] = 0;
     (*(VObj108C00 **)(arg0 + 0x248))->vf10(0);
 }
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void WindowBox_OpenNow(void *);
 extern "C" void ScreenShade_Fade(void *, s32, f32, f32);
 static inline s32 Busy108C78(u8 *p) {
@@ -1117,8 +1114,6 @@ extern "C" void MessageWindow_HandleInput(VObj109180 *arg0) {
     }
 }
 
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void ScreenShade_Fade(void *, s32, f32, f32);
 /* Closes a message window in response to accepting and plays the confirm sound. */
 extern "C" void MessageWindow_Accept(u8 *arg0) {
@@ -1181,7 +1176,7 @@ extern "C" void MessageWindow_BuildContent(u8 *arg0) {
             p = Picture_Create(p);
         }
         *(void **)(arg0 + 0x104) = p;
-        Screen_AttachNode(p, (s32)parent);
+        Screen_AttachNode(p, (void *)parent);
         ((s32 (*)(void *, int))Pane_SetRoot)(*(void **)(arg0 + 0x104), 0);
         break;
     }
@@ -1445,9 +1440,6 @@ extern "C" void *WindowLineNode_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_TryCast(void);
 extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);

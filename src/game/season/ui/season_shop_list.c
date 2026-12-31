@@ -1,5 +1,9 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
@@ -66,7 +70,6 @@ extern void CursorFrameHolder_Destroy(void *, s32);
 extern void SeasonOptionsTabHolder_Destroy(void *, s32);
 extern void TabbedScrollList_Destroy(void *, s32);
 extern void *SeasonShopRowHolder_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void WindowHolder_Destroy(void *, s32);
 extern void Memory_DestroyHolder(void *, s32);
 extern void NodeHolder_InitNull(void);
@@ -214,14 +217,11 @@ public:
     virtual void vf0C();
     virtual void vf10(int);
 };
-extern "C" void *Memory_NewInHeap(s32, s32);
 extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 void SeasonShopRowHolder_Init(int *, int);
 extern void *SeasonShopCart_DestroyBase(void *, int);
-extern void *Memory_New(int);
 extern void *SeasonShopList_Create(void *);
-extern void *Task_Start(void *, void *, s32);
 extern void *lbl_1_data_162A20[];
 extern Unk8003E330* fn_1_62FA00(Unk8003E330*);
 
@@ -1304,7 +1304,6 @@ void *AmbientLightMap_Create(void *arg0);
 void *DirectionalLightMap_Create(void *arg0);
 void *FieldCameraList_Create(void *arg0);
 void FieldViewMap_Clear(void *arg0);
-extern void *Node_Init(void *);
 extern void fn_1_49307C(void*, int);
 void* SeasonStatsKeeper_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { fn_1_49307C(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
@@ -1802,8 +1801,6 @@ extern void fn_1_63016C(void);
 extern void fn_1_630170(void);
 extern void fn_1_630174(void);
 extern void *FieldCameraList_DestroyBlock(void *, s32);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 const u32 lbl_1_rodata_44758[16] = {
     0x40005044, 0x40005C98, 0x40002D14, 0x40002B2C, 0x40005148, 0x40005FB0, 0x40002D5C, 0x40002B74,
     0x4000524C, 0x400062C8, 0x40002DA4, 0x40002BBC, 0x40005350, 0x400065E0, 0x40002DEC, 0x40002C04

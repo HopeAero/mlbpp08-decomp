@@ -2,6 +2,7 @@
 /* every empty name of the step tables is a string of its own */
 #pragma dont_reuse_strings on
 #include "common.h"
+#include "engine/memory.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -157,7 +158,6 @@ typedef struct Seq1418F4 { u8 pad0[4]; void *anim; u8 pad8[4]; void *model; void
 typedef struct Unk143A18 { u8 pad0[4]; void *anim; u8 pad8[4]; void *model; void *form; s32 motion; s32 nextMotion; u8 pad1C[0x14]; s32 count[3]; s32 index; } Unk143A18;
 typedef struct Unk142CC8 { u8 pad0[4]; void *anim; u8 pad8[4]; void *model; void *form; s32 motion; s32 nextMotion; u8 pad1C[0xC]; u8 fromStretch; u8 pad29[7]; s32 count[3]; s32 index; } Unk142CC8;
 
-extern void Memory_Delete(void*);
 extern void Anim_UpdateBlend(void *, s32);
 extern void *lbl_1_data_1D220[];
 #pragma cplusplus on
@@ -450,7 +450,6 @@ static inline u8 *Unk107CD4_Skip4(u8 *x) { return x + 4; }
 #pragma scheduling reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -740,7 +739,6 @@ void Anim_CreateMover(void *arg0);
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void *);
 
 #pragma scheduling on
 

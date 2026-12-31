@@ -1,5 +1,7 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
@@ -47,9 +49,6 @@ extern void *Season_GetUserTeam(void);
 struct RetirePlayerList { virtual s32 Count(); }; /* the season retire candidates */
 struct RetirePlayerDb { virtual void vf08(); virtual s32 Age(u16); virtual s32 vf10(void *); };   /* 0x81049DDC: +0xC age of a player id, +0x10 a number of a record (draft row; probably its age) */
 #pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
 struct Bits60F0 { u32 pad : 14; u32 val : 7; u32 rest : 11; };
 typedef struct {
     u16 a[7];
@@ -69,11 +68,9 @@ static inline void E62AF7C_init(E62AF7C *e) {
     e->c = 0;
     e->d = 0;
 }
-extern void Memory_Delete(void *);
 /* record list refreshed by RenewalPlayerList_DrawVisibleRows: ten visible rows */
 extern s32 lbl_1_data_156970[3]; /* picture for values[0] above, equal to or below values[1] */
 extern s32 lbl_1_data_15697C[1];
-extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class Obj63999C {
 public:
@@ -84,7 +81,6 @@ public:
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 extern s32 BracketLine_IsTeam(void *, s32);
-extern void Memory_Delete(void *);
 extern u8 lbl_1_data_155190[];
 extern void TeamList_CreateCopy(void *, void *);
 extern void TeamList_Destroy(void *, int);
@@ -208,7 +204,6 @@ struct L62E_VObj {
     virtual void vf10(int);
 };
 #pragma cplusplus reset
-void Memory_Delete(void *);
 s32 Team_GetDivision(void *);
 extern u8 *Standings_GetLeagueRow(void *, s32);
 extern u8 *Standings_GetDivisionRow(void *, s32, s32);
@@ -245,8 +240,6 @@ typedef struct D8008_Tree {
     s32 cmp;
 } D8008_Tree;
 D8008_Node *ClubSet_FindFirstTreeEntry(D8008_Tree *tree);
-
-extern void Memory_Delete(void *);
 
 extern s32 Random_GetBelow(s32);
 
@@ -295,8 +288,6 @@ extern "C" void AwardEntry_ClearPlayer(void *);
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-extern s32 Memory_NewInHeap(s32, s32);
-
 static inline u32 get60FB_rec2C(s32 arg0) {
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
     if (diff < 0) {
@@ -323,8 +314,6 @@ typedef struct RankEntry {
     s32 rank;
     s32 value;
 } RankEntry;
-
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -430,7 +419,6 @@ static inline void SetAnim_6118D8(void *widget, s32 kind, s32 variant) {
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 

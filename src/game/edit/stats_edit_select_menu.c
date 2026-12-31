@@ -1,5 +1,13 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef struct { u32 v[2]; } Ids2E7F7C;
@@ -34,9 +42,7 @@ inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus on
 struct VObj2E5244 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
 extern void *Screen_GetLayer(void *, s32);
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class VObj2E22FC { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void vf3C(f32, f32); };
 extern "C" VObj2E22FC *Screen_CreatePanel(void *, s32);
@@ -70,7 +76,6 @@ static inline void V16D_set(V16D *d, const V12D *s) {
     d->b = s->b;
     d->c = s->c;
 }
-extern void Screen_AttachNode();
 #pragma cplusplus on
 struct Cls302040 {
     void f0(); void f1(); void f2(); void f3();
@@ -99,10 +104,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[3] = d;
 }
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
@@ -130,7 +131,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F04[2];
 extern __declspec(section ".data") s32 lbl_1_bss_11F00;
 extern __declspec(section ".data") u32 lbl_1_bss_11EF8[9];
 extern __declspec(section ".data") u32 lbl_1_bss_11EC8[11];
-extern void *Memory_New(u32);
 extern void *memset(void *, int, unsigned long);
 /* One 0xE4-byte record; its last part has a constructor (Player_ClearAbilities) and a destructor (Traits_Destroy). */
 typedef struct { u8 pad0[0x7C]; u8 unk7C[0x68]; } Rec2ED044;
@@ -149,7 +149,6 @@ typedef struct {
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -169,7 +168,6 @@ struct Outer2ED15C {
 };
 #pragma always_inline reset
 #pragma cplusplus reset
-extern void Picture_SetData(void *, void *);
 extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
@@ -185,7 +183,6 @@ static inline s32 Ovl1E8Ok(void) {
     }
     return 0;
 }
-extern void Memory_Delete(void *);
 
 const s32 lbl_1_rodata_255B0[11] = {
     0x1F, 0x486, 0x9D4, 0x689, 0x134, 0x647, 0xD5, 0x487, 0x5AE, 0, 0
@@ -193,8 +190,6 @@ const s32 lbl_1_rodata_255B0[11] = {
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 void *StatsEditSelectMenu_New(void *arg0) {
-    extern void *Memory_New(u32);
-    extern void *Task_Start(void *, void *, s32);
     extern void *StatsEditSelectMenu_Create(void *);
     void *p = Memory_New(0x10000 - 0x1430);
     if (p != 0) {
@@ -280,12 +275,9 @@ extern s32 s_listModels_2DEA34[9] ;
 extern s32 s_statModels_2DEA34[19] ;
 extern "C" {
 extern void MenuScreen_Create(void *);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, u32, u32);
 extern void MenuScreen_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern s32 Player_IsValidSaved(void *);
 extern s16 Player_GetRunsBattedIn(void *);
 extern s16 Player_GetHomeRuns(void *);
@@ -541,10 +533,6 @@ extern "C" void StatsEditSelectMenu_StartLeave(u8 *self) {
 
 extern "C" void fn_1_E5030(void *, s32, s32);
 extern "C" void Screen_AddHelpItem(void *, s32);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 extern "C" void Panel_SetPalette(void *, s32);
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetSpacing(void *, s32);
@@ -557,7 +545,6 @@ extern "C" void PlayerCard_SetPos(void *, f32, f32);
 extern "C" VObj2E5244 *PlayerCard_GetNode(void *);
 extern "C" void PlayerCard_SetVisible(void *, s32);
 extern "C" void PlayerCard_SetPlayer(void *, s32);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" u8 Player_GetMainPosition(s32);
 extern "C" s32 Input_GetButtonPicture(s32, s32);
 extern "C" void *Screen_CreateButtonIcon(void *, s32);
@@ -809,11 +796,7 @@ extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
 #pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
 /* the cursor is on the picture's button: goes back to the list, or accepts */
 #pragma function_align 4
 extern "C" void StatsEditSelectMenu_UpdateDoneButton(void *arg0) {
@@ -1015,7 +998,6 @@ extern "C" void StatsEditSelectMenu_UpdateList(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void *memset(void *, int, unsigned long);
-extern "C" void Task_Kill(void *);
 extern "C" void SavedPlayers_PackAllFromMatch(void *);
 extern "C" void MenuSavePort_StartWrite(void *, s32, void *, s32);
 extern "C" s32 SavePort_IsBusy(void *);
@@ -1138,7 +1120,6 @@ extern "C" void StatsEditSelectMenu_ShowPlayer(void *arg0) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" u8 Player_GetMainPosition(s32);
 #pragma fp_contract off
 extern "C" void StatsEditSelectMenu_ShowPage(u8 *arg0) {
@@ -1281,7 +1262,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_E4D1C(void);
-extern void UpdateTask_TryCast(void);
 s32 s_listModels_2DEA34[9] = {
     0x4000d030, 0x4000d078, 0x4000d0c0, 0x4000d108, 0x4000d150, 0x4000d198, 0x4000d1e0, 0x4000d228, 0x4000d270
 };

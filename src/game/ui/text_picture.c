@@ -1,5 +1,6 @@
 /* Functions from 0x00710038 to 0x007114D8 of ovl_main. */
 #include "common.h"
+#include "engine/2d/update_task.h"
 static const f32 slideGoal[2] = { 1104.885f, 513.9f };
 static const f32 slideStep = 0.368295f;
 
@@ -506,7 +507,6 @@ extern "C" void *fn_1_710914(void *arg0, s32 arg1);
 extern "C" void *fn_1_711108(void *arg0, s32 arg1);
 extern "C" void fn_1_713200(Unk713184 *arg0);
 extern "C" void *fn_1_71327C(void *arg0, s32 arg1);
-extern "C" void UpdateTask_TryCast(void);
 
 /* Opens the roof of Rogers Centre (Toronto), at once or little by little. */
 extern "C" void RogersCentre_OpenRoof(u8 *arg0, s32 animate) {

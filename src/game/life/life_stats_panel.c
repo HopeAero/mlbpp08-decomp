@@ -1,5 +1,10 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 
@@ -22,7 +27,6 @@ static inline s32 getStat4D63C0(s32 mode, s32 idx) {
     }
     return mode == 3 ? b : 0;
 }
-extern void *SurfBuilder_Create(s32);
 extern void LifePortraitFrameHolder_Get(void *);
 extern void LifePortraitFrame_GetFacePlace(void);
 #pragma cplusplus on
@@ -40,13 +44,11 @@ static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
 #pragma cplusplus reset
 extern u8 lbl_1_data_13F1F4[12];
 extern u8 lbl_1_data_13F1E8[12];
-void *Memory_NewInHeap(s32, s32);
 typedef struct Unk4D1F98 { s32 a; s32 b; u8 c0, c1, c2, c3, c4; s32 d, e, f, g, h, i, j, k, l, m, n; } Unk4D1F98;
 #pragma cplusplus on
 extern "C" {
 }
 struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a; b = o.b; c = o.c; d = o.d; return *this; } };
-extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 
 extern u32 lbl_1_data_140894[3];
@@ -66,8 +68,6 @@ void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -84,13 +84,6 @@ extern void Memory_Delete(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-#pragma cplusplus reset
-
-
-
-#pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, s32);
-
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -109,9 +102,7 @@ public:
 static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
 
 extern "C" {
-extern void Picture_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 }
 
@@ -137,7 +128,6 @@ extern "C" {
 
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" void Picture_Destroy(void *, s32);
 
 #pragma cplusplus reset
 
@@ -192,10 +182,6 @@ extern "C" void Picture_Destroy(void *, s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" s32 lbl_1_data_140948[33][5]; /* message ids: [kind][variant] */
 extern "C" s32 lbl_1_data_140BE0[6][5];
 
@@ -234,7 +220,6 @@ extern "C" {
 
 extern "C" void *DaySimulator_FindNextGame(void);
 extern "C" void *Season_GetUserTeam(void);
-extern "C" void *Memory_NewInHeap(s32, s32);
 static inline void *Get4CE1F8(void *arg0) {
     if (*((u8 *)arg0 + 0x78) != 0) {
         return DaySimulator_FindNextGame();
@@ -247,7 +232,6 @@ static inline void *Get4CE1F8(void *arg0) {
 #pragma cplusplus on
 
 extern "C" void __construct_array(void *, void *, void *, s32, s32);
-extern "C" void Picture_Create(void *);
 
 #pragma cplusplus reset
 
@@ -290,7 +274,6 @@ struct Vec4D0774 {
     f32 x, y, z, w;
 } __attribute__((aligned(16)));
 
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void *NumberText_Create(void *, int, int);
 extern "C" void NumberText_SetAlign(void *, int);
 
@@ -309,8 +292,6 @@ typedef void (*SetPosition4D0774)(void *, f32, f32);
 #pragma switch_tables off
 
 #pragma switch_tables reset
-
-void *Memory_NewInHeap(s32, s32);
 
 extern u8 lbl_1_data_13F2D8[12];
 
@@ -607,7 +588,6 @@ static inline void *at_4D78E4(Texts4D78E4 *list, u32 index) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -674,13 +654,6 @@ void fn_1_71920(void *, void *);
 
 void NumberText_SetColor(void *, s32);
 void NumberText_SetSymbol(void *, s32);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void *Layout_GetPlace(s32, s32);
-void Picture_Load(void *, s32, s32);
-void Picture_SetData(void *, void *);
 
 }
 #define ATTACH4D7(p, layer) ((void (*)(void *, s32))Pane_SetRoot)(p, layer)
@@ -691,7 +664,7 @@ extern "C" void LifeStatsPanel_Build(S4D7E38 *self, s32 mode) {
 
     ATTACH4D7(self, 0);
     self->mode = mode;
-    Screen_AttachNode(self->win, (s32)self);
+    Screen_AttachNode(self->win, (void *)self);
     ATTACH4D7(self->win, 0);
     ComposedPictureHolder_Set(self->text, SurfBuilder_Create(0x40));
     SurfBuilder_AddFromFile(ComposedPictureHolder_Get(self->text), 0x1094, 0x40000bac);
@@ -719,7 +692,7 @@ extern "C" void LifeStatsPanel_Build(S4D7E38 *self, s32 mode) {
     LifePortraitFrameHolder_Set(self->sub, LifePortraitFrame_New(self->win, 0, 0));
     p = (s16 *)Layout_GetPlace(0x1094, 0x400000e0);
     PLACE4D7(((void *(*)(void *))LifePortraitFrameHolder_Get)(self->sub), p[0], p[1]);
-    Screen_AttachNode(self->win2, (s32)self->win);
+    Screen_AttachNode(self->win2, (void *)self->win);
     ATTACH4D7(self->win2, 0);
     Picture_Load(self->win2, 0x1094, cursorTex4D7);
     self->x208 = *(s16 *)Layout_GetPlace(0x1094, 0x400000a4);
@@ -788,9 +761,6 @@ extern "C" void LifeStatsPanel_GetFacePlace(u8 *arg0) {
 #pragma cplusplus reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

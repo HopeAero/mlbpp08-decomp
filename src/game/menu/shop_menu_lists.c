@@ -1,10 +1,10 @@
 /* Functions from 0x006D589C to 0x006E0FD0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "unk8003E330.h"
 #include "pair.h"
-extern void *Memory_NewInHeap(s32, s32);
 
-extern void *Memory_NewArrayInHeap(s32, s32);
 void fn_1_6E0D08(void *, s32);
 void SaveJob_SetSection(void *, s32);
 void SaveJob_SetBuffer(void *, void *, s32);
@@ -45,7 +45,6 @@ struct fn_1_4071D8_cls {
 struct fn_1_4072EC_cls {
     virtual ~fn_1_4072EC_cls();
 };
-extern "C" void Memory_Delete(void *);
 struct Del_6E0C6C {
     static void operator delete(void *p) { Memory_Delete(p); }
 };
@@ -54,9 +53,7 @@ static inline void Free_6E0C6C(void *p) {
 }
 #pragma cplusplus reset
 void *ShopRowList_Init(void *);
-extern void *Task_Start(void *, void *, s32);
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -143,7 +140,6 @@ void CardList_GetEndPlace(void *, void *);
 #pragma scheduling reset
 #pragma pop
 
-void *Memory_NewInHeap(s32, s32);
 
 #pragma function_align reset
 

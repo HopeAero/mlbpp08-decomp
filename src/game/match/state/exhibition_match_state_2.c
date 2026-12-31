@@ -1,5 +1,7 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 
 #pragma cplusplus on
 struct Base302304 {};
@@ -7,7 +9,6 @@ typedef void (Base302304::*BaseFn302304)();
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern void *Engine_GetFiles(void);
 extern s32 FileLoader_AreLoaded(void *, s32);
 extern void FileLoader_RequestList(void *, s32);
 extern s32 Random_GetBelow(s32);
@@ -56,15 +57,12 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 #pragma always_inline reset
 #pragma cplusplus reset
 extern void *MatchCrew_Create(void *);
 extern void MatchFiles_Create(s32 *);
 extern u8 *gMatch;
-extern void Memory_Delete(void *);
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -661,9 +659,7 @@ void MatchFiles_Create(s32 *arg0) {
 
 /* Frees the files of the list and takes it apart. */
 void *MatchFiles_Destroy(void *arg0, s32 arg1) {
-    extern void *Engine_GetFiles(void);
     extern void FileLoader_ReleaseList(void *, s32);
-    extern void Memory_Delete(void *);
     if (arg0 != 0) {
         s32 v = *(s32 *)arg0;
         if (v != 0) {

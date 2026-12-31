@@ -1,5 +1,6 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 s32 MiiSlot_MakeHead();
 s32 MiiSlot_MakeIcon();
 s32 MiiSlot_ReadInfo();
@@ -23,10 +24,7 @@ void PaletteCopy_Init(void *);
 #endif
 void MiiSlot_FreeMemory(u8 *arg0);
 extern void PaletteCopy_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern u8 gMem2Heap[32];
-extern void *Heap_Alloc(void *, s32, s32);
-extern void Memory_Free(void *);
 
 #pragma scheduling off
 #pragma scheduling reset
@@ -320,7 +318,6 @@ struct DemoDC44C {
 #pragma function_align 4
 #pragma function_align reset
 
-extern void Memory_Delete(void*);
 #pragma scheduling 750
 #pragma scheduling reset
 #pragma scheduling off

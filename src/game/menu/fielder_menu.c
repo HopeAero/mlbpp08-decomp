@@ -1,5 +1,12 @@
 /* Functions from 0x000EBA78 to 0x000EF62C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef void (*MenuCallback)(void);
@@ -463,8 +470,6 @@ void MatchOptions_InitForPractice(void) {
     dst[0xB7] = src[24];
 }
 
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 extern MenuCallback lbl_1_data_187B0[];
 extern s32 lbl_1_data_187C8[];
 void *Match_GetOptionsAtStart(s32);
@@ -502,8 +507,6 @@ void *FielderMenu_New(void *arg0) {
 
 extern MenuCallback lbl_1_data_18640[];
 extern void LineupMenu_Create(void *);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void);
 extern void __construct_array(void *, void *, void *, u32, u32);
 extern void CursorList_Create(void *);
 extern void ListCursor_Create(void *);
@@ -594,7 +597,6 @@ void LinkedListNode_InitBase(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_187C8);
 }
 
-extern int Memory_Delete(void *);
 void LinkedList_Clear(void *);
 void LinkedList_PopBack(void *);
 void LinkedList_GetBegin(void *, void *);
@@ -684,7 +686,6 @@ extern "C" void *RowNodeList_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void Screen_DetachNode(void *);
 extern "C" void LinkedListIter_Init(s32 *);
 extern "C" void LinkedListIter_Copy(s32 *, s32 *);
 extern "C" void *LinkedListIter_GetValuePtr(void *);
@@ -746,9 +747,7 @@ extern "C" void ListCursor_Destroy(void *, s32);
 extern "C" void CursorList_Destroy(void *, s32);
 extern "C" void *RowNodeList_Destroy(void *, s32);
 extern "C" void LineupMenu_Destroy(void *, s32);
-extern "C" void Picture_Destroy(void);
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" int Memory_Delete(void *);
 #pragma dont_inline on
 /* Destroys the three layout nodes of the bench panel. */
 extern "C" void *FielderMenu_DestroyBenchPanel(void *arg0, s32 arg1) {
@@ -890,7 +889,6 @@ extern "C" void Screen_AddPictureGroup(void *, s32, s32, s32);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Screen_AttachNode(void *, void *);
 class ED30CPane {
 public:
     virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3(); virtual void m4();
@@ -979,8 +977,6 @@ extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
 extern "C" void ListCursor_SetIndex(void *list, s32 row);
 extern "C" void LineupMenu_RestoreBackup(void *);
-extern "C" void *Engine_GetSound();
-extern "C" void Sound_PlayEffect(void *sound, s32 id);
 /* Handles controller input while the cursor is on the top menu buttons. */
 extern "C" void FielderMenu_UpdateTopButtons(ECCFCObj *arg0) {
     s32 done = 0;
@@ -1223,7 +1219,6 @@ void *LinkedListNode_Create(void *arg0, void *arg1) {
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" void *LineupMenu_GetButtonPicture(s32);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" s32 FielderMenu_IsMinorsEnabled(u8 *);
 extern "C" void *FielderMenu_GetOptionFlags(void *);
@@ -1296,7 +1291,6 @@ extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
 extern "C" void fn_1_F68F0(void);
-extern "C" void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_EA40[2] = { 0.0f, 1.0f };
 
 /* Builds the top navigation buttons (Done, Pitchers, and optionally Minors). */
@@ -1568,8 +1562,6 @@ extern "C" void LineupMenu_ShowSheetPlayer(void *, u8);
 extern "C" void FielderMenu_ClampStarterRow(ECCFCObj *);
 extern "C" void LineupPick_Clear(void *);
 extern "C" void LineupPick_Set(void *, s32, s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 #pragma dont_inline on
 /* Updates the two player cards and the player sheet for the highlighted and picked players. */
 extern "C" void FielderMenu_RefreshCards(ECCFCObj *arg0) {
@@ -1787,8 +1779,6 @@ void LineupPick_Set(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, u8 *, 8) = 1;
 }
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void ListCursor_SetIndex(void *, s32);
 #pragma dont_inline on
 #pragma cplusplus on

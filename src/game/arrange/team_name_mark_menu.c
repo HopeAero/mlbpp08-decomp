@@ -1,5 +1,10 @@
 /* Functions from 0x00048DB4 to 0x00050F38 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 extern s32 Arrange_GetHelpText(s32);
@@ -33,11 +38,8 @@ public:
 extern void *NameText_Create(void *, s32);
 extern void *lbl_1_data_4B18[];
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void *Memory_NewInHeap(u32, s32);
 
 extern "C" {
-extern void Picture_SetData(void *, void *);
 }
 #pragma opt_common_subs on
 #pragma optimization_level 4
@@ -49,9 +51,6 @@ extern s32 ListCursor_GetIndex(void *);
 extern u8 *Arrange_GetEditedSlot(void);
 extern void *memcpy(void *, const void *, u32);
 
-extern void Memory_Delete(void *);
-extern void *Memory_NewInHeap(u32, s32);
-extern void Screen_AttachNode(void *, void *);
 extern void *lbl_1_data_4A30[];
 
 #pragma use_lmw_stmw on
@@ -66,7 +65,6 @@ extern void *lbl_1_data_4A30[];
 #pragma dont_inline on
 
 extern "C" s32 Pane_SetPos(void *, f32 *);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Math_ClearVec4(f32 *);
 extern "C" void Layout_LoadPoint(f32 *, s32, u32);
 
@@ -74,8 +72,6 @@ extern "C" void Layout_LoadPoint(f32 *, s32, u32);
 #pragma cplusplus reset
 
 extern s32 Pane_SetPos();
-void Picture_Load(void *, s32, s32);
-extern void Picture_SetAutoPos(void *, s32);
 
 extern void *TeamLogo_CreateIn(void *);
 extern void TeamLogo_SetKind(void *, s32);
@@ -92,7 +88,6 @@ extern void NumberText_SetAlign(void *, s32);
 #pragma dont_inline reset
 
 void NumberText_SetValue(void *, void *, s32, s32);
-void Picture_Load(void *, s32, s32);
 extern void ListCursor_InitLine(void *, s32, s32, s32);
 
 #pragma opt_common_subs off
@@ -198,7 +193,6 @@ s32 fn_1_26080(s32);
 void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 void YesNoWindow_SetText(void *, const f32 *, s32, s32, s32);
 u8 *Arrange_GetEditedSlot(void);
-void Screen_AttachNode(void *, void *);
 void fn_1_4C488(void *, s32);
 void TeamNameMarkMenu_BuildPanels(void *);
 void TeamNameMarkMenu_BuildRows(void *);
@@ -206,7 +200,6 @@ void TeamNameMarkMenu_BuildHelp(void *);
 void TeamNameMarkMenu_BuildPreview(u8 *);
 void TeamNameMarkMenu_Refresh(void *);
 void Math_ClearVec4(f32 *);
-void Picture_Load(void *, s32, s32);
 void Layout_LoadPoint(f32 *, s32, u32);
 }
 /* Builds the Team Name/Mark screen. */
@@ -293,11 +286,6 @@ extern "C" void TeamNameMarkMenu_BuildPanels(void *arg0) {
 #pragma cplusplus reset
 typedef struct { s32 v[8]; } Tbl4C600;
 __declspec(section ".rodata") static Tbl4C600 lbl_1_rodata_33F0 = { { 0x40042B60, 0x40042C18, 0x40042C60, 0x40042CA8, 0x40042CF0, 0x40042D38, 0x40042D80, 0x40042BA8 } };
-extern void Picture_Load(void *, s32, s32);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern s32 TeamNameMarkMenu_IsChanged(void *);
 extern s32 TeamNameMarkMenu_HasLogoText(void *);
 #pragma cplusplus on
@@ -488,8 +476,6 @@ extern void TeamFlag_ShowSlot(void *, void *);
 extern void TeamMark_ShowTeam(u8 *, u8 *);
 extern void Layout_LoadPoint(f32 *, s32, u32);
 extern void TeamLogo_ShowArrangeTeam(void *, void *);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_Load(void *, s32, s32);
 extern s32 fn_1_26040(s32);
 extern void MarkNameLabel_ShowTeam(void *, void *);
 typedef struct { f32 x, y; } V4CCEC __attribute__((aligned(16)));
@@ -650,7 +636,6 @@ u32 lbl_1_data_4A20 = 0x40042830;
 s32 lbl_1_data_4A24[3] = { 0x40042834, 0x4004282c, 0 };
 
 extern void TeamNameMarkMenu_Destroy(void);
-extern void UpdateTask_TryCast(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_RunState(void);
 extern void TeamNameMarkMenu_Release(void);
@@ -721,7 +706,6 @@ void *lbl_1_data_4A30[58] = {
     *)TeamNameMarkMenu_WaitAnswer, (void *)TeamNameMarkMenu_DrawCursor, (void *)TeamNameMarkMenu_LoadCursor
 };
 
-extern void Picture_TryCast(void);
 extern void Pane_Draw(void);
 extern void Pane_Update(void);
 extern void Node_DrawEntry(void);

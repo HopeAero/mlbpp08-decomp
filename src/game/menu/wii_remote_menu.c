@@ -1,7 +1,11 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
-extern void Screen_DetachNode();
 extern void Node3D_Destroy();
 
 extern void Math_ClearVec4(void *);
@@ -36,7 +40,6 @@ public:
     virtual void *vfD0();
 };
 #pragma cplusplus reset
-extern void Node_SetAlphaTree(void *, f32);
 
 extern s32 Screen_IsEnterOver(void *);
 extern s32 Engine_GetSound(void);
@@ -48,15 +51,12 @@ extern void MenuScreen_Build(void *);
 
 extern void Screen_SetState(void *, s32);
 
-extern void Memory_Delete(void);
 /* split prep: prototypes for functions defined before 0x1871F0 and used after it */
 f32 Commentary_GetBallHeight(void);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void Memory_Delete(void);
 
 #pragma dont_inline on
 
@@ -249,14 +249,6 @@ extern f32 Math_GetAbsoluteFloat(f32);
 
 extern void Picture_Destroy();
 extern void Picture_Create();
-extern void Memory_Delete();
-
-extern void Memory_Delete();
-
-#pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
-
-#pragma cplusplus reset
 
 #pragma optimization_level 4
 #pragma opt_optimizecontrolflow off
@@ -546,7 +538,6 @@ s32 Input_IsCancelPressed(s32);
 void Scene_SaveCursor(void *, s32, s32);
 void Match_SetGameMode(s8);
 void fn_1_7580E8(s32);
-void Screen_AttachNode(void *, void *);
 Spot_19F254 *Layout_GetPlace(s32, u32);
 void *MainMenu_GetHelpText(s32);
 void HelpBox_SetText(void *, void *);
@@ -729,11 +720,8 @@ s32 Engine_GetRootNode(void);
 void Camera_SetLookAt(void *, void *, void *, void *);
 void Screen_AddHelpItem(void *, s32);
 void Screen_AddHelpButton(void *, s32, s32);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddFromFile(void *, s32, u32);
 void *Screen_GetLayer(void *, s32);
 void Picture_SetData(void *, void *);
-void *SurfBuilder_Build(void *, s32);
 void *HelpBox_New(void *, s32, s32);
 void HelpBox_SetLines(void *, s32);
 s32 FileData_LoadTexture(s32, s32);
@@ -764,7 +752,6 @@ void Screen_SetQuadTiltY(void *, f32);
 Window_19F254 *CursorFrame_New(void *, s32);
 void CursorFrame_SetOwnPicture(void *, void *);
 void CursorFrame_SetSize(void *, f32, f32);
-void Node_SetDrawPass(void *, s32);
 }
 #pragma dont_inline off
 struct __attribute__((aligned(16))) Colour_19F254 {
@@ -1118,7 +1105,6 @@ extern "C" void WiiRemoteMenu_PulseCardPlates(ModeScreen_19F254 *self, void *unu
 }
 #pragma cplusplus reset
 
-extern void Screen_AttachNode(void *, void *);
 void WiiRemoteMenu_SortCards(u8 *arg0) {
     if (*(s32 *)(arg0 + 0x2938) == 0) {
         Screen_AttachNode(arg0 + 0x32B0, arg0 + 0x2AB0);
@@ -1204,7 +1190,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_3F5E4[55] = {
     0, 0, (void *)WiiRemoteMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)WiiRemoteMenu_Release, (void *)WiiRemoteMenu_Init, (void *)Screen_AreFilesReady, (void *)WiiRemoteMenu_LoadFiles,

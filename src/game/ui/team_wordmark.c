@@ -1,24 +1,22 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 /* How well each kind of pitcher (row) does each pitching job (column). */
 extern const u8 lbl_1_rodata_1EFA0[8][8];
 extern const u8 lbl_1_rodata_1EF90[];
 extern u32 Traits_GetPitcherRole(void *);
-extern void Memory_Delete(void *);
 extern void *lbl_1_data_63FD8[];
 #pragma cplusplus on
 class Fn24036CDel { public: virtual ~Fn24036CDel(); };
 #pragma cplusplus reset
 extern u8 *gMatch;
-extern void Picture_SetData(void *, void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *Picture_Create(void *);
-extern void Picture_Destroy();
-extern void Screen_AttachNode(void *, void *);
-extern void Picture_SetAutoPos(void *, s32);
 extern void *lbl_1_bss_E970[12];
 
 static inline u32 FindOrAdd23CAFC(void *arg0, s32 key) {
@@ -210,7 +208,6 @@ typedef struct Unk23B248Side {
 extern Unk2375Outer *gAtBat;
 extern u8 *CpuSub_GetEntry(s32);
 
-extern void Picture_SetLinearFilter(void *, s32);
 
 #pragma auto_inline off
 
@@ -887,7 +884,6 @@ struct B23ED6C { u8 b[0x100]; };
 struct S23ED6C { void *vt; u8 p0[0xDC - 4]; s32 xdc; u8 xe0; u8 p1[3]; s32 xe4; s32 xe8; s32 xec; u8 xf0; u8 p2[3]; s32 xf4; u8 p3[8]; u8 x100[0xE0]; u8 x1e0[0xE0]; u8 x2c0[0x100]; void *x3c0[4]; B23ED6C x3d0[4]; s32 x7d0; s32 x7d4; };
 extern "C" void *Surf_Create(s32, s32, s32, s32, s32);
 extern "C" void __construct_array(void *, void *, void *, s32, s32);
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern void *lbl_1_data_63FD8[];
 void *fn_1_23ED6C(void *self_, s32 a, u8 b) {
     u8 *q;
@@ -1326,9 +1322,6 @@ u32 TeamWordmark_GetFile(int arg0) {
 #pragma cplusplus on
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

@@ -1,5 +1,7 @@
 /* Functions from 0x8000BBFC to 0x8000DC78. */
 #include "common.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 
 void *FileData_GetAddress(s32, s32);
 void *FileData_LoadTexture(s32, s32);
@@ -8,8 +10,6 @@ extern void *lbl_80146008[];
 extern void *lbl_80145FF0[];
 
 extern void* TextureSwap_Destroy_8000C71C(void*, s32);
-extern void Memory_Delete(void*);
-extern void Memory_DeleteArray(void*);
 #pragma cplusplus on
 struct Pad8000CB18 { s32 a, b, c; };
 class VObj8000CB18 : public Pad8000CB18 {
@@ -87,12 +87,6 @@ typedef struct Sprite_800083DC {
 #pragma cplusplus reset
 #pragma pop
 
-extern void Memory_Delete(void *);
-
-#pragma cplusplus on
-extern "C" void *Memory_New(s32);
-#pragma cplusplus reset
-
 extern void TextureSwap_SetPicturePair(void *arg0, s32 arg1, s32 arg2);
 extern void TextureSwap_SetPalettePair(void *arg0, s32 arg1, s32 arg2);
 extern void TextureSwap_Init(void *);
@@ -161,7 +155,6 @@ extern "C" void ModelRender_DrawModel(void);
 #pragma cplusplus reset
 #pragma pop
 
-void *Engine_GetFiles(void);
 void PackFile_Init(void *);
 void PackFile_Destroy(void *, s32);
 s32 PackFile_Open(void *, void *, s32);
@@ -624,7 +617,6 @@ void *TextureHook_Remove(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void* Memory_New(s32);
 void DefaultRender_Init(void*);
 extern void *lbl_80146018[];
 void* AdditiveShader_Create(void) {
@@ -1034,7 +1026,6 @@ extern "C" void *Shape_Create(void *, s32);
 extern "C" s32 Shape_CopyUVs(void *);
 extern "C" u32 Shape_GetMeshCount(void *);
 extern "C" void **Shape_GetMesh(void *, u32);
-extern "C" void *Memory_NewArray(u32);
 extern "C" void fn_8000D57C(void *, u8 **, const DisplayList_8000D57C *, void *);
 extern "C" s32 fn_8000D2AC(void *arg0, void *arg1) {
     u32 i;

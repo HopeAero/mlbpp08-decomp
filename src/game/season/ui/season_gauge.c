@@ -1,5 +1,8 @@
 /* Functions from 0x0058801C to 0x00594014 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 #pragma cplusplus on
@@ -11,8 +14,6 @@ extern void *lbl_1_data_14CC70[];
 #pragma pack(pop)
 #pragma pack(push, 2)
 #pragma pack(pop)
-extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
 extern void StretchBar_Layout(void *, f32);
 #pragma cplusplus on
 class Vt593Dtor {
@@ -43,9 +44,7 @@ public:
     virtual void vf3C();
 };
 extern "C" void Pane_Draw(void);
-extern "C" void Screen_AttachNode(void *, void *);
 #pragma cplusplus reset
-extern void *Memory_NewInHeap(s32, s32);
 
 #pragma dont_inline on
 
@@ -406,7 +405,6 @@ s32 Pane_SetPos(void *, void *);
 void Layout_LoadPoint(void *, s32, u32);
 void Picture_ApplyDepthMask(void *, void *);
 void StretchBar_SetWidth(void *, f32);
-void *Memory_NewInHeap(s32, s32);
 }
 typedef struct { f32 x, y, z, w; } Vec593524 __attribute__((aligned(16)));
 typedef struct { f32 v[3]; } Vec3_593524;
@@ -665,9 +663,6 @@ void SeasonGauge_SetBarValue(void *arg0, int arg1, f32 arg2) {
 }
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 f32 lbl_1_data_14CC58[6] = { 1.0f, 1.0f, 2.0f, 0.0f, 0.0f, 0.0f };

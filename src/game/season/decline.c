@@ -1,11 +1,13 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
 extern void TraitRule_CompareValue(void *, void *, s32, s32);
-extern void *Memory_New(u32);
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 extern s32 TraitRule_GetArgCount(s32);
 #pragma cplusplus on
@@ -34,7 +36,6 @@ struct V3474C_5BB85C {
 extern "C" V3474C_5BB85C *Season_GetMode(void);
 #pragma cplusplus reset
 void *AllStarGroupPlayers_InsertTreeEntry();
-extern void Screen_AttachNode(void *, void *);
 extern void __destroy_arr(void *, void *, int, int);
 #pragma cplusplus on
 class VCls5B9 {
@@ -116,13 +117,10 @@ typedef struct {
     s32 cmp;
 } D8008_Tree;
 
-extern void *Memory_New(u32);
-extern void Memory_Delete(void *);
 
 void DeclineBase_Create(void *);
 void *DeclineBase_Destroy(void *, s32);
 
-extern void *Memory_NewInHeap(int, int);
 void __construct_array(void *, void *, void *, int, int);
 #pragma cplusplus on
 #pragma cplusplus on
@@ -1097,9 +1095,6 @@ void AllStarGroupMap_SplitNode(D8008_Tree *tree, D8008_Node *node)
 }
 extern void Screen_AttachNodeAt(void);
 extern void fn_1_5C5928(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 extern const s32 lbl_1_rodata_3CCD0[4];

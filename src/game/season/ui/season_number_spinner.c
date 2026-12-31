@@ -1,5 +1,9 @@
 /* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #define L57B958_DEFINED
 typedef struct L57B958_Ptmf { int this_delta; int vtbl_offset; void (*func)(void *); } L57B958_Ptmf;
@@ -10,7 +14,6 @@ extern void SeasonNumberSpinner_InstallStepMethod(void *, L57B958_Ptmf *);
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 extern void Math_ClearVec4(void *);
-extern void UpdateTask_Create(void *);
 extern void ListCursor_Create(void *);
 extern void *lbl_1_data_14B630[];
 #pragma cplusplus on
@@ -23,9 +26,6 @@ extern void Pane_SetPos(void *, void *);
 class V578B { public: virtual void v0(); virtual void v1(); virtual void vf10(int); };
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 extern void *memset(void *, int, unsigned long);
 #pragma dont_inline on
@@ -160,7 +160,6 @@ extern void NumberText_SetAlign(void *, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void UpdateTask_Destroy(void *, int);
 
 #pragma scheduling on
 #pragma opt_strength_reduction off
@@ -690,8 +689,6 @@ void fn_1_57C3AC(void) {
 __declspec(section ".ctors") static void (*const fn_1_57C3AC_ctor)(void) = fn_1_57C3AC;
 
 extern void UpdateTask_End_4B1C(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_14B630[8] = {
     0, 0, (void *)SeasonNumberSpinner_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage,
     (void *)SeasonNumberSpinner_Update, (void *)UpdateTask_End_4B1C, (void *)SeasonNumberSpinner_InitDigitCursor

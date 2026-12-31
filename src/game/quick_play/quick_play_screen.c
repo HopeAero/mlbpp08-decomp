@@ -1,5 +1,11 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 void *Input_GetPad(s32 arg0);
@@ -92,8 +98,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 extern u8 *gMatch;
 extern void QuickPlayScreen_RefreshResult(void *);
 extern int Match_IsSuccessMode(void);
-extern void UpdateTask_Destroy(void *, int);
-void Screen_AttachNode(void *, void *);
 extern void Picture_Load(void *, s32, s32);
 extern void *PlayerTable_GetById(u16);
 void *Player_GetSavedName(void *);
@@ -104,7 +108,6 @@ public:
     virtual ~VObj502128();
 };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 extern void QuickPlay_CopyView(void);
 extern void *Scene_Init(void *);
 extern void *Camera_Create(void *);
@@ -157,7 +160,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void Memory_Delete(void *);
 extern void SlideGroup_Create(void *);
 extern void SlideGroup_Reset(void *);
 extern void SlideGroup_Destroy(void *, s32);
@@ -181,8 +183,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 u8 Player_GetMainPosition();
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound();
-void Sound_PlayEffect(void *, s32);
 extern __declspec(section ".data") u32 lbl_1_bss_204F0;
 
 extern __declspec(section ".data") u32 gSeasonUserInfo;
@@ -193,7 +193,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
 
-extern void Memory_Delete(void *);
 extern u16 Life_GetPlayerId(void);
 
 #pragma dont_inline on
@@ -336,7 +335,6 @@ typedef struct Entry4E2724 {
 #pragma function_align reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -577,7 +575,6 @@ extern s32 Input_IsDataPressed(s32);
 extern void PlayerSheet_ShowPlayer(void *, void *);
 
 extern s32 Input_IsAcceptPressed(s32);
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 
@@ -757,7 +754,6 @@ void QuickPlayScreen_SetState(u8 *__restrict arg0, void *__restrict arg1) {
 extern void Match_ReleaseHudFiles(void);
 extern void Scoreboard_FreeWindPanel(void *);
 extern s32 fn_1_B84E0(void *);
-extern s32 UpdateTask_OnMessage(void *, void *);
 u8 fn_1_506668(u8 *arg0) {
     return arg0[0x28c];
 }
@@ -796,7 +792,6 @@ u32 fn_1_506788(u8 *arg0) {
 }
 State_5065C8 state14387C = { 0, -1, (s32)QuickPlayScreen_BeginLoading };
 #pragma cplusplus on
-extern "C" void UpdateTask_Create(void *);
 extern "C" s32 Match_IsLeagueMode(void);
 extern "C" s32 League_IsSkipping(void);
 extern "C" void QuickPlay_PickFirstStep(void);
@@ -1376,7 +1371,6 @@ extern "C" void QuickPlayScreen_DrawFielders(void *);
 extern "C" s32 QuickPlayScreen_UpdateSpeed(void *, s32);
 extern "C" void QuickPlayScreen_RefreshSpeed(u8 *);
 extern "C" void QuickPlayScreen_CheckPauseButton(u8 *);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void QuickPlayScreen_HideRunnerNames(void *);
 extern "C" void QuickPlayScreen_HidePlayPanels(u8 *);
 extern "C" s32 QuickPlayScreen_CheckSuccessHandOver(u8 *);
@@ -1715,7 +1709,6 @@ extern "C" s32 QuickPauseMenu_IsOnPlayer(void *);
 extern "C" s32 QuickPauseMenu_GetOption(void *);
 extern "C" void *QuickPauseMenu_GetPlayer(void *);
 extern "C" u16 QuickPauseMenu_GetPlayerId(void *);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" s32 Contract_GetYearsWithTeam(u16);
 extern "C" void PlayerSheet_ShowPlayerWithYears(void *, void *, u8);
@@ -2033,7 +2026,6 @@ extern "C" void QuickPlayScreen_WaitTurnMenuOut(u8 *arg0) {
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void Sound_PlayEffect(void *, s32);
 State_5065C8 state143A38 = { 0, -1, (s32)QuickPlayScreen_LeavePlayerSheet };
 /* Quick play screen: closes the player's sheet with accept or back. */
 extern "C" void QuickPlayScreen_UpdatePlayerSheet(u8 *arg0) {
@@ -3032,7 +3024,6 @@ extern "C" void QuickPlayScreen_ShowPanels(u8 *arg0) {
         ShiftPanel_SetVisible(*(void **)(arg0 + 0x20C), 1);
     }
 }
-extern "C" void Node_SetDrawPassTree(void *, s32);
 extern "C" f32 fn_1_5108E0(void *);
 extern "C" s32 fn_1_294DC0(u16, u8, u8);
 extern "C" void MiniMan_SetDepth(void *, u8, f32);
@@ -4266,7 +4257,6 @@ extern "C" void QuickPlayScreen_Update(Obj50ECAC *self) {
 }
 #pragma cplusplus reset
 
-extern void UpdateTask_TryCast(void);
 const u8 lbl_1_rodata_35AD4[12] = { 67, 224, 0, 0, 0, 0, 1, 0, 0, 0, 1, 96 };
 void *lbl_1_data_143AB0[3] = { 0, (void *)0xffffffff, (void *)QuickPlayScreen_WaitAfterNotice };
 void *lbl_1_data_143ABC[3] = { 0, (void *)0xffffffff, (void *)QuickPlayScreen_UpdatePlay };

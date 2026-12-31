@@ -1,5 +1,9 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 #pragma cplusplus on
@@ -20,18 +24,11 @@ extern void *LifeTraitRowHolder_Access(void *);
 extern void LifePrizeRowHolder_Set(void *, void *);
 extern void *LifePrizeRowHolder_Access(void *);
 extern void Vec_AddSelf(void *, void *);
-extern void Memory_Delete(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Layout_LoadPoint(f32 *, s32, s32);
 extern void Math_ClearVec4(void *);
 extern void Math_CopyVec4_F118(void *, void *);
 extern s32 Pane_SetPos();
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern void SurfBuilder_Clear(void *);
 extern void *Picture_AddEmpty(void *);
 extern u8 Life_GetCareerClubCount(void);
 extern void LifeProfileSheet_MeasureRows(u8 *);
@@ -338,12 +335,6 @@ extern "C" void LifeProfileSheet_BuildProfileTitle(void *p) {
     ((VObj49D7B0 *)*(void **)(arg0 + 0x170))->vf10(1);
     SurfBuilder_Clear(*(void **)(arg0 + 0x160));
 }
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern void SurfBuilder_Clear(void *);
 extern void *Picture_AddEmpty(void *);
 #pragma cplusplus on
 /* Puts the heading of the prizes part. */
@@ -807,9 +798,6 @@ extern "C" void LifePrizeRowHolder_Set(void *arg0, void *arg1) {
 #pragma cplusplus reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void * lbl_1_data_13CEC8[16] = {

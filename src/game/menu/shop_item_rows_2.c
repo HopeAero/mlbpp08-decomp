@@ -1,23 +1,19 @@
 /* Functions from 0x006D95C8 to 0x006DAA8C of ovl_main. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
-extern void *Memory_NewInHeap(s32, s32);
 
 extern void *lbl_1_data_1640F4[];
 extern void *ShopCardPool_Get(void);
 void *ShopRowBase_Create(void *);
 extern void *ShopCart_Get(void);
 void *ShopCart_GetEntry(void);
-extern s16 *Layout_GetPlace(s32, s32);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
-extern void SurfBuilder_Clear(void *);
-extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 void Screen_AttachNode(void *, s32);
 #pragma cplusplus on
 class VObj_6D9F8C {
@@ -41,24 +37,15 @@ public:
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
 void *ShopMenu_Create(void *);
 void ShopSubitemRow_DrawMark(void *, s32, s32);
 void ShopItemRow_DrawMark(void *, s32, s32);
-extern void *Task_Start(void *, void *, s32);
 extern void NumberText_SetValue(void *, u32, u32, s32);
 s32 ShopCardPlaceList_GetCount(void *arg0);
 void Pane_Draw(void);
 
-void *Memory_NewInHeap(s32, s32);
 void Screen_AttachNode(void *, s32);
 
-extern void Memory_Delete(void *);
-extern void Node_SetVisible(void *, s32);
-extern void Picture_Create(void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -74,8 +61,6 @@ extern void Picture_Create(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void Picture_Destroy(void *, int);
 
 #pragma dont_inline on
 
@@ -148,8 +133,6 @@ extern "C" void ShopSubitemRow_Build(void *arg0);
 extern "C" void ShopSubitemRow_SetItem(u8 *self, s32 arg1);
 extern "C" void ShopSubitemRow_Refresh(void *arg0);
 extern "C" s32 ShopSubitemRow_GetItem(void *arg0);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 
@@ -257,7 +240,7 @@ static inline void Show6D9854(void *o, s32 x) { ((V6D9854 *)o)->v10(x); }
 #pragma cplusplus reset
 extern s32 lbl_1_data_164028;
 extern s32 lbl_1_data_16402C;
-void Screen_AttachNode(); void *TeamLogo_CreateIn(); void TeamLogo_SetKind(); void Picture_Load();
+void Screen_AttachNode(); void *TeamLogo_CreateIn(); void TeamLogo_SetKind(); 
 void ShopItemRow_Build(u8 *self) {
     s16 *p;
     Screen_AttachNode(self + 0xF0, self);
@@ -518,7 +501,6 @@ extern "C" void ShopItemRow_HideMark(void *arg0) {
     ((VObj_6DAA10 *)((u8 *)arg0 + 0x1F0))->vf10(0);
 }
 
-extern "C" void Picture_Create(void *);
 extern "C" void *lbl_1_data_1640A8[];
 extern "C" void *ShopSubitemRow_Create(void *arg0);
 extern "C" void *ShopSubitemRow_New(s32 arg0) {
@@ -721,10 +703,6 @@ void ShopSubitemRow_Refresh(void *arg0) {
 s32 ShopSubitemRow_GetItem(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xDC);
 }
-
-extern void SurfBuilder_Clear(void *);
-extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-extern s16 *Layout_GetPlace(s32, s32);
 
 void ShopSubitemRow_DrawMark(void *arg0, s32 arg1, s32 arg2) {
     s16 *pos;

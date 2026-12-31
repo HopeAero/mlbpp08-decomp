@@ -1,14 +1,15 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void SuccessEndMenu_ShowName(void *);
 #pragma dont_reuse_strings on
 #pragma dont_reuse_strings reset
-extern void *SurfBuilder_Create(s32);
-extern void *SurfBuilder_Build(void *, s32);
 extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void Picture_Load(void *, s32, s32);
 extern void SuccessWindow_AddTitleBar(void *, void *);
 extern u8 lbl_1_bss_BA58[];
 extern void Picture_SetClipSides(void *, s32, s32, s32, s32);
@@ -25,7 +26,6 @@ struct V1B2C8C { virtual void vf08(); virtual void vf0C(); virtual void vf10(int
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
-extern void Picture_SetData(void *, void *);
 extern u32 SuccessEndMenu_Slide(void *, int);
 
 #pragma cplusplus on
@@ -38,13 +38,9 @@ struct fn_1_1C50C8_child {
 
 extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 extern void *lbl_1_data_48F50[8];
-extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 extern u8 lbl_1_bss_BA58[232];
 
-void Screen_AttachNode(void *, s32);
 
 #pragma dont_inline on
 
@@ -249,20 +245,16 @@ extern "C" void SuccessModel_SetSlide(u8 *arg0, s32 arg1);
 
 #pragma cplusplus on
 extern "C" s32 PlayerPlate_New(...);
-extern "C" void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
 extern "C" s32 SuccessWindow_DrawPictureList(...);
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
-extern void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void *SurfBuilder_Create(s32);
-extern void *SurfBuilder_Build(void *, s32);
 extern void *Picture_AddEmpty(void *);
 #pragma dont_inline on
 
@@ -432,8 +424,6 @@ extern u8 lbl_1_bss_BA58[];
 
 #pragma cplusplus on
 extern "C" void *Picture_AddEmpty(void *);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
 
 #pragma cplusplus reset
 
@@ -646,7 +636,6 @@ TextPos1D5CF4 sValues1D5CF4[] = {
 };
 
 #pragma cplusplus on
-extern "C" s16 *Layout_GetArea(s32, u32);
 #pragma opt_common_subs off
 
 /* Slides the parts of the last menu in or out, with the model. */

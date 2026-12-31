@@ -1,5 +1,11 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 
 /* a picture and the place where it is drawn */
 typedef struct PictureAt { u32 picture; f32 x; f32 y; } PictureAt;
@@ -7,15 +13,11 @@ void *SuccessTalk_Get(void);
 void SuccessWipe_Place(u8 *arg0);
 extern void SuccessMap_Scroll(u8 *arg0, s32 arg1);
 extern void SuccessMap_Place(u8 *arg0, s32 arg1);
-extern void *SurfBuilder_Create(s32);
-extern void *SurfBuilder_Build(void *, s32);
 extern void fn_1_1F044C(void *, s32, void *);
 extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern void Pane_SetPosXY(void *, f32, f32);
-extern void UpdateTask_Create(void *);
 extern s16 lbl_1_bss_93F6;
 extern void Pane_SetScaleXY(void *, f32, f32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void SuccessMap_CenterOn(void *, s32, s32);
 void SuccessStage_DestroyParts(void *);
 extern void FileList_Load(void *);
@@ -25,8 +27,6 @@ extern void Picture_SetClipSides(void *, s32, s32, s32, s32);
 s32 SuccessStage_GetCommandLayer(void *);
 void *SuccessStage_Get(void);
 extern void Task_Kill(s32);
-extern void Memory_Delete(void *);
-extern void UpdateTask_Destroy(void *, int);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -51,7 +51,6 @@ struct VObj1CD934 { virtual void vf08(); virtual void vf0C(); virtual void vf10(
 struct VObj1CCB34 { virtual ~VObj1CCB34(); virtual void vf0C(); virtual void vf10(int); };
 #pragma cplusplus reset
 extern u8 *gGameState;
-extern void Picture_SetData(void *, void *);
 extern const f32 lbl_1_rodata_14D08;
 extern const f32 lbl_1_rodata_14D0C;
 extern s32 Layout_CopyPoint(f32 *, s16 *);
@@ -59,24 +58,14 @@ extern void Pane_SetPos(void *, f32 *);
 extern void Pane_SetRoot();
 
 extern u8 *gMatch;
-extern void *Engine_GetFiles(void);
-extern void Memory_Delete(void *);
-extern void *Memory_NewInHeap(s32, s32);
 extern void Pane_Create(void *);
 void* SuccessResume_Get(void);
 void* SuccessEndMenu_Get(void);
 
-extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-
-extern void *Memory_New(u32);
 extern void *Task_Start(void *, void *, s32);
 extern u8 lbl_1_bss_BA58[];
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
 typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA64;
-
-void Screen_AttachNode(void *, s32);
-
-extern void Picture_Create(void *);
 
 #pragma dont_inline on
 
@@ -98,8 +87,6 @@ extern void Picture_Create(void *);
 
 #pragma cplusplus reset
 
-extern "C" void *Memory_NewInHeap(s32, s32);
-
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -111,13 +98,6 @@ extern "C" void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
-extern void Memory_Delete(void*);
-
-#pragma cplusplus on
-extern "C" void UpdateTask_OnMessage(void *, void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -212,7 +192,7 @@ static inline void *createTextInline(void *arg0, void *arg1, s16 *color) {
     if (p != 0) {
         p = ((void *(*)(void *))Picture_Create)(p);
     }
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     Pane_SetRoot(p, 0);
     Picture_SetData(p, arg1);
     if (color != 0) {
@@ -311,7 +291,7 @@ static inline fn_1_1B8454_font *fn_1_1B8454_attach(fn_1_1B8454_self *self, void 
     }
     Pane_SetScaleXY(icon, layout->scale, layout->scale);
     fn_1_1B8454_font *font = self->lines[line]->font;
-    Screen_AttachNode(icon, (s32)font);
+    Screen_AttachNode(icon, (void *)font);
     return font;
 }
 static inline void fn_1_1B8454_place(fn_1_1B8454_self *self, fn_1_1B8454_layout *layout, void *icon, s32 pos, s32 row) {
@@ -346,7 +326,6 @@ static inline void fn_1_1B8454_place(fn_1_1B8454_self *self, fn_1_1B8454_layout 
 
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -363,7 +342,6 @@ extern void *Memory_NewInHeap(s32, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -397,14 +375,11 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw off
 
 #pragma use_lmw_stmw reset
-
-extern s16 *Layout_GetPlace(s32, s32);
 
 /* pieces of the scroll bar image: [vertical, horizontal][first end, middle, last end] */
 
@@ -416,8 +391,6 @@ f32 Pane_SetY(void *);
 
 #pragma opt_propagation reset
 
-void Memory_Delete(void *);
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -425,10 +398,6 @@ void Memory_Delete(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-extern void *Engine_GetFiles(void);
-
-extern void Memory_Delete(void *);
 
 extern void Sound_Post(s32);
 
@@ -465,7 +434,6 @@ extern "C" void Fade_StartTo(f32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s16 *Layout_GetPlace(s32, s32);
 
 #pragma cplusplus on
 
@@ -477,9 +445,6 @@ extern "C" s16 *Layout_GetPlace(s32, s32);
 
 #pragma dont_inline reset
 
-extern void *SurfBuilder_Create(s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern void *Picture_AddEmpty(void *);
 #pragma dont_inline on
 
@@ -538,7 +503,6 @@ extern int FileList_IsLoaded(void*);
 
 extern void Sound_Post(s32);
 
-extern s16 *Layout_GetPlace(s32, s32);
 extern s32 SuccessStatusPanel_Get();
 
 #pragma cplusplus on
@@ -963,7 +927,6 @@ extern void *SuccessFaceFiles_Create(void *);
 /* Creates the stage where the story is seen: background, characters, date, map and message log. */
 void *SuccessStage_Open(void *arg0, void *arg1) {
     extern void *gSuccessStage[];
-    extern void *Memory_NewInHeap(s32, s32);
     extern void *Task_Start(void *, void *, s32);
     extern void *SuccessStage_Create(void *, void *);
     void *obj;
@@ -1137,7 +1100,6 @@ void* SuccessStage_Destroy(void* arg0, int arg1) {
 void SuccessStage_ForgetChild(void *arg0, void *arg1) {
     extern s32 fn_1_B84E0(void *);
     extern void *Task_GetCaller(void);
-    extern void UpdateTask_OnMessage(void *, void *);
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
         p = Task_GetCaller();
@@ -1154,7 +1116,6 @@ void SuccessStage_ForgetChild(void *arg0, void *arg1) {
 
 #pragma cplusplus on
 extern "C" int FileList_IsLoaded(void *);
-extern "C" void *Engine_GetFiles(void);
 extern "C" s32 FileLoader_IsBusy(void *);
 extern "C" void LoadingSign_Show(s32);
 extern "C" s32 SuccessMap_Update(u8 *, s32);
@@ -1582,16 +1543,12 @@ struct S1CCCCC {
     u8 p3[2];
     f32 x208;
 };
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void Pane_SetScaleXY(void *, f32, f32);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void Sound_Post(s32);
 extern "C" void SuccessWipe_SetPicture(u8 *arg0, s32 arg1);
 extern "C" void* TrainingCards_Get(void);
 extern "C" s32 SuccessFaces_AreLoading(void *arg0);
 #pragma cplusplus on
-extern "C" void UpdateTask_TryCast(void);
 s32 stickers1CCCCC[5][2] = {
     { 0x4002e100, 0x4002e100 },
     { 0x4002e29c, 0x4002e438 },
@@ -1704,7 +1661,6 @@ extern "C" void SuccessWipe_Animate(u8 *arg0, s32 n) {
 #pragma cplusplus reset
 
 extern void Pane_SetScaleXY(void *, f32, f32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
 void *SuccessBackground_Get(void);
 void *SuccessFaceFiles_Get(void);
 void SuccessStage_DestroyParts(void *);
@@ -1741,9 +1697,7 @@ void SuccessWipe_Place(u8 *arg0) {
 
 #pragma cplusplus on
 extern "C" void *Picture_AddEmpty(void *);
-extern "C" void *SurfBuilder_Create(s32);
 extern "C" void fn_1_1F044C(void *, s32, void *);
-extern "C" void *SurfBuilder_Build(void *, s32);
 /* Shows the map of the town. */
 extern "C" void SuccessMap_Show(void *self, s32 arg1) {
     extern PictureAt lbl_1_data_48020[4];
@@ -2138,9 +2092,6 @@ static inline void del1CDA30(void *p) { delete (Obj1CDA30 *)p; }
 static inline void show1CDA30(void *p, s32 a) { ((Obj1CDA30 *)p)->f10(a); }
 #pragma cplusplus reset
 void SuccessDate_AddPicture(u8 *arg0, s32 arg1, s32 arg2);
-void *SurfBuilder_Create(s32);
-void *SurfBuilder_Build(void *, s32);
-void Picture_SetData(void *, void *);
 extern u8 lbl_1_bss_BA58[];
 #define SELF_1CDA30 ((u8 *)arg0)
 /* Draws the date: year, month and week. */

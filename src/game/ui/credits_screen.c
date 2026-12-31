@@ -1,5 +1,11 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
@@ -108,11 +114,8 @@ struct VDelObj {
     virtual void vf10(s32 arg);
 };
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
 extern s32 Random_GetRange(s32, s32);
-extern void Sound_PlayMusic(void *, s32, s32);
 extern void ModelSet_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -141,8 +144,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
 }
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -189,12 +190,6 @@ void Sound_PlayEffect(void *, s32);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-
-#pragma cplusplus on
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -345,8 +340,6 @@ void Math_ClearVec4(void *);
 
 extern void Math_CopyVec4_F118();
 
-extern void Sound_PlayEffect(void *, s32);
-
 #pragma dont_inline on
 
 #pragma cplusplus on
@@ -487,14 +480,12 @@ extern "C" void Quad_SetCornerColor(void *, s32, void *);
 extern "C" {
 }
 
-extern "C" void Node_SetAlpha(void *, f32);
 struct F2BAD58 { f32 v[4]; } __attribute__((aligned(16)));
 
 #pragma cplusplus on
 extern "C" void Node_SetColor(s32);
 extern "C" void Vec4_Set(void *, f32, f32, f32, f32);
 extern "C" void *Vec_NormalizeSelf(void *);
-extern "C" void Screen_DetachNode(void *);
 
 #pragma cplusplus reset
 extern "C" void *Quad_Destroy(void *, int);
@@ -533,7 +524,6 @@ extern "C" void Screen_Create(void *);
 extern "C" void MenuBatterModel_Create(void *);
 extern "C" void ModelSet_Create(void *);
 extern "C" void UniformPainter_Create(void *);
-extern "C" void Node_Init(void *);
 extern "C" void Camera_Create(void *);
 extern "C" void Scene_Init(void *);
 extern "C" void AmbientLight_Init(void *);
@@ -889,7 +879,6 @@ extern "C" void Camera_Destroy(void *, s32);
 extern "C" void AmbientLight_Destroy(void *, int);
 extern "C" void DirectionalLight_Destroy(void *);
 extern "C" void MenuBatterModel_Destroy(void *, int);
-extern "C" void Node_Destroy(void *, s32);
 extern "C" void UniformPainter_Destroy(void *, s32);
 extern "C" void ModelFiles_ReleaseList(void *, s32);
 extern "C" void ModelFiles_ReleaseMemory(void *);
@@ -1167,7 +1156,6 @@ public:
     PMb2BC744 pm2;
 };
 extern "C" {
-void *Engine_GetSound(void);
 int Input_IsMinusPressed(s32);
 int Input_IsFinishPressed(s32);
 extern void *lbl_1_data_728B0[];
@@ -1375,7 +1363,6 @@ extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_23EEC = 0.016666668f;
 
 extern "C" void CreditsDaylight_CalcColor(void *out, C2BCC50 *obj, s32 mode, s32 extra) {
@@ -1882,9 +1869,7 @@ extern void *lbl_1_data_729C4[];
 extern void *lbl_1_data_729D0[];
 extern void *lbl_1_data_72A0C[];
 extern void *lbl_1_data_72A30[];
-extern void *Engine_GetSound(void);
 extern s32 VIEnableDimming(s32);
-extern void Node_SetAlpha(void *, f32);
 const f32 lbl_1_rodata_23FC4[1] = { 5.0f };
 const f32 lbl_1_rodata_23FC8[1] = { 20.0f };
 const f32 lbl_1_rodata_23FCC[1] = { 0.5f };

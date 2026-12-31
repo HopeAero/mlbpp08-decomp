@@ -1,5 +1,8 @@
 /* Functions from 0x006BE1F0 to 0x006BE8C0 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "unk8003E330.h"
 #include "pair.h"
 extern void *SeasonAutoPractice_Get(void);
@@ -41,9 +44,7 @@ extern void Pane_SetY(void *, f32);
 extern void Pane_SetScaleY(void *, f32);
 extern void Pane_AddScaleY(void *, f32);
 extern f32 Pane_GetScaleY(void *);
-extern void *Memory_New(u32);
 extern void Pane_Create(void *);
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class Obj6BD6D0 {
 };
@@ -73,7 +74,6 @@ public:
 extern void Pane_SetRoot(void *, int);
 
 extern void Pane_Destroy(void *, int);
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -83,8 +83,6 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-extern void Screen_AttachNode(void *, void *);
-extern void *Memory_New(u32);
 
 #pragma cplusplus on
 #pragma opt_lifetimes off
@@ -534,9 +532,6 @@ extern void *SeasonPracticeManager_GetRecord(void *, u32);
 #pragma cplusplus reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_TryCast(void);
 extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);

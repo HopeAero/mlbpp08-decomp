@@ -1,5 +1,11 @@
 /* Functions from 0x00462A08 to 0x004633E8 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VObjDel462A08 { virtual ~VObjDel462A08(); };
@@ -15,35 +21,23 @@ extern void *lbl_1_data_13AB40[];
 extern void TalkPanel_Create(void*);
 extern void TalkPanel_Build(void*);
 extern void TalkPanel_Destroy(void *, int);
-extern void Task_Start(void *, void *, s32);
-extern void *Memory_New(u32);
 extern void *TalkPanel_GetContent(void *);
-extern s16 *Layout_GetPlace(s32, s32);
-extern void *SurfBuilder_Create(s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern void *LifeItemIconHolder_Access(void *);
 extern void LifeItemIconHolder_Set(struct VObjDel44E4D4 **, struct VObjDel44E4D4 *);
 extern void InsertPanel_LoadFiles(void*, void*);
 extern void SeasonTeamCellHolder_Init(void*, int);
 extern void ComposedPictureHolder_Init(void*, int);
-extern void Picture_Create(void*);
 extern void *lbl_1_data_13ABA0[];
 typedef struct Unk20_463398 { s32 a; s32 b; s32 c; s32 d; s32 e; } Unk20_463398;
 extern Unk20_463398 lbl_1_rodata_2B580;
 
-extern void Memory_Delete(void *);
-
 #pragma dont_inline on
 
-extern void Screen_AttachNode(void *, void *);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -76,8 +70,6 @@ void LifeItemIconHolder_Init(int *, int);
 #pragma opt_common_subs off
 extern "C" {
 void ComposedPictureHolder_Destroy(void *, int);
-void Picture_Destroy(void *, int);
-void Memory_Delete(void *);
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -120,11 +112,6 @@ void *LifeItemIconHolder_Access(void *arg0);
 #pragma opt_common_subs off
 #pragma opt_common_subs reset
 #pragma dont_inline reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -231,7 +218,6 @@ void *LifeMoodPanel_Create(void *arg0, void *arg1, void *arg2) {
 }
 #pragma dont_inline reset
 
-extern void Picture_Destroy(void *, int);
 extern void ComposedPictureHolder_Destroy(void *, int);
 extern void SeasonTeamCellHolder_Destroy(void *, int);
 /* Deletes the panel with the mood of the team and what it holds. */
@@ -267,11 +253,10 @@ public:
 extern "C" {
 void *Season_GetMode(void); void *SeasonTeamCellHolder_Access(void *); void SeasonTeamCellHolder_Set(void *, void *); 
 void *LifeSeason_GetTeamState(void); s32 Life_GetPlayerId(void); s32 Life_GetOldTeamMood(void); s32 Roster_IsPlayerInMajors(u16); void *SeasonTeamCell_New(void *, s32, s32);
-void SeasonTeamCell_SetTeam(void *, void *, s32, s32); void SurfBuilder_AddFromFile(void *, s32, s32);
+void SeasonTeamCell_SetTeam(void *, void *, s32, s32); 
 void LifeMoodPanel_PlaceMark(void *p);
 u8 (LifeSeason_GetTeamMood)(void *arg0);
-void TalkPanel_Build(void *); void *SurfBuilder_Create(s32); void Screen_AttachNode(void *, void *); void *TalkPanel_GetContent(void *);
- void Picture_SetData(void *, void *); void *SurfBuilder_Build(void *, s32); s16 *Layout_GetPlace(s32, s32); 
+void TalkPanel_Build(void *);   void *TalkPanel_GetContent(void *);
 #pragma fp_contract off
 extern void LifeMoodPanel_Build(u8 *self);
 extern void LifeMoodPanel_RequestFiles(void *arg0);
@@ -290,8 +275,6 @@ extern void TalkPanel_StartLeave(void);
 extern void TalkPanel_TurnPage(void);
 extern void TalkPanel_HasMorePages(void);
 extern void TalkPanel_NeedsAccept(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 
 /* Builds the panel with the mood of the team: logo, line from 0 to 100 and the mark that moves. */
 void LifeMoodPanel_Build(u8 *self) {

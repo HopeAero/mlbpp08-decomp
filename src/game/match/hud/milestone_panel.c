@@ -1,5 +1,7 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
 #include "engine/2d/pane.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
@@ -339,7 +341,6 @@ extern "C" s32 Match_IsLifeMode(void);
 
 #pragma dont_inline reset
 
-s16 *Layout_GetPlace(s32, s32);
 
 #pragma cplusplus on
 extern "C" s32 Match_IsSeasonMode(void);
@@ -665,8 +666,6 @@ typedef struct QB25D8 { u8 p0[7]; u8 x7, x8, x9, xa, xb, xc, xd; } QB25D8;
 u16 Team_FindPlayerId(void *arg0, u8 *arg1, u32 arg2);
 extern void MilestonePanel_Destroy(void);
 extern void MilestonePanel_Update(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 s32 lbl_1_data_DD80[22] = { 8, 9, 11, 12, 10, 3, 4, 6, 7, 5, 1, 0, 2, 13, 14, 15, 16, 21, 18, 20, 19, 17 };
 
 /* Tells whether the player is near one milestone: a round number of his career, a season record or a career

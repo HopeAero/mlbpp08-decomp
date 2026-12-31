@@ -1,5 +1,12 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef void (*MenuCallback)(void);
@@ -50,7 +57,6 @@ static inline int fn670C34_v4C(void *o) { return ((VObj670C34 *)o)->vf4C(); }
 #pragma cplusplus reset
 void OptionRow_SetValue(void *, s32);
 s32 OptionRow_IsLocked(void *);
-void Task_Kill(void *);
 #pragma cplusplus on
 extern "C" void CursorFrame_SetKind(void *, s32);
 struct Ptmf655A20 {
@@ -121,8 +127,6 @@ extern void Screen_SetState(void *, int);
 extern s32 TeamPlayerScrollList_GetSelectedPlayer(u8 *);
 extern void SeasonScreen_Create(void *);
 extern void SeasonModeTask_Get(void);
-extern void *Task_Start(void *, void *, int);
-extern void *Memory_New(u32);
 extern void __construct_array(void *, void *, void *, int, int);
 extern void SeasonCharacter_SetKindAndFace(void *, s32, s32);
 #pragma cplusplus on
@@ -166,11 +170,8 @@ extern s32 Finance_CalcPayroll(void);
 extern s32 SeasonRegisterPanel_IsSelectedMarked(void *);
 extern void SeasonRegisterPanel_ShowCard(void *);
 extern void SeasonRegisterPanel_SetCursorState(void *, s32, s32);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern BOOL SeasonCreatedPlayerMenu_HasRosterEntries(u8 *);
 void ListCursor_Destroy(void *, int);
-extern void Screen_AttachNode(void *, void *);
 extern s32 EarnedPoints_Get(void);
 extern void EarnedPoints_Clear(void);
 extern void *ReleaseMenu_Create(void *);
@@ -193,7 +194,6 @@ extern void Scene_Destroy(void *, int);
 extern void MovieView_Destroy(void *, int);
 extern void *Season_PlaceTeams(void *);
 extern void SeasonSetup_Close();
-extern void Memory_Delete(void *);
 extern s32 SeasonOptions_IsConditionHidden(void);
 #pragma cplusplus on
 struct VObj65CF58 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(void *); };
@@ -443,7 +443,6 @@ typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 typedef struct Unk54CB10Tbl { Unk54CB10 e[3]; } Unk54CB10Tbl;
 
 extern int NumberTree_IsLess(void *, void *, void *);
-void *Memory_NewInHeap(s32, s32);
 void *TalkLog_Get(void);
 void *Season_GetUserTeam(void);
 void *SeasonTradeState_Get(void);
@@ -654,7 +653,6 @@ struct VObj64C0 {
     virtual void vf58(u16);
 };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 extern Unk8003E330 *SeasonSetupSearchResultsMenu_Create(Unk8003E330 *);
 extern void *SeasonCreatedPlayerMenu_Create(void *);
 extern void SeasonRegisterRoster_DeleteReplaced(void *);
@@ -1704,7 +1702,6 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_E1C94(void);
-extern void UpdateTask_TryCast(void);
 f32 lbl_1_data_158280[2] = { 2.0020752f, 0.0f };
 s32 lbl_1_data_158288[4][17] = {
     { -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 2, 1, 1, 0 },
@@ -3082,7 +3079,6 @@ void SeasonGrowthReviewMenu_UpdateSceneAudio(void *arg0) {
 #pragma cplusplus on
 extern "C" void SeasonGrowthReviewMenu_FillProgressDetails(u8 *arg0);
 extern "C" void GrowthReviewTeamPanelHolder_Replace(VObjDel649A74 **arg0, VObjDel649A74 *arg1);
-extern "C" void Node_SetAlpha(void *, f32);
 extern "C" void Math_SetRect(f32 *, f32, f32, f32, f32);
 extern "C" void GrowthReviewQuadHolder_Replace(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
@@ -3092,10 +3088,8 @@ extern "C" void SeasonGrowthMenu_Build(void *);
 extern "C" void Screen_AddTitle(void *, s32, u32);
 extern "C" s32 lbl_1_data_158770;
 extern "C" s32 lbl_1_data_158774;
-extern "C" void *Memory_New(u32);
 extern "C" void *Quad_Create(void *);
 extern "C" void *Screen_GetLayer(void *, int);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void *GrowthReviewQuadHolder_Get(void *);
 extern "C" void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern "C" void Color_Copy(void *, void *);
@@ -3292,8 +3286,6 @@ extern "C" void SeasonGrowthReviewMenu_UpdateDetailEntrance(void *self) {
 extern "C" s32 Input_IsDeletePressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void *NodeHolder_Get(void *);
 extern "C" void *lbl_1_data_1587A4[];
 /* Processes the buttons while the progress detail panel is open. */
@@ -4396,13 +4388,9 @@ extern "C" void *SeasonNoticeCodeList_DestroyBlockChain(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 /* Opens the Season continuation screen. */
 void *SeasonContinueMenu_New(void *arg0) {
-    extern void *Task_Start(void *, void *, int);
-    extern void *Memory_New(u32);
     extern void *SeasonContinueMenu_Create(void *);
     void *p = Memory_New(0x2C40);
     if (p != 0) {
@@ -4974,8 +4962,6 @@ extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern void Screen_SetState(void *, int);
-extern void Sound_PlayEffect(void *, s32);
-extern void *Engine_GetSound(void);
 extern void OfficeMenu_UpdateHelp(u8 *);
 extern void *OfficeActions_GetRootNode(u8 *);
 extern u8 OfficeActions_IsSubmenuMoving(u8 *);
@@ -5226,7 +5212,6 @@ void OfficeMenu_FinishOfficePanelSlide(u8 *arg0) {
     }
 }
 
-extern void *Engine_GetPad(void);
 extern Obj65728C *PadManager_GetMergedPad(void *, s32);
 extern void OfficeMenu_RemoveDivisionStandings(u8 *);
 extern void OfficeMenu_RemoveHeader(u8 *);
@@ -5673,7 +5658,6 @@ extern "C" void OfficeMenu_RemoveGameWeather(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-void *Memory_New(u32);
 void *SeasonMapMenu_Create(void *);
 /* Opens the Season map screen. */
 void *SeasonMapMenu_New(void *arg0) {
@@ -6755,8 +6739,6 @@ void SeasonSetupOptionsMenu_LockRows(void) {
 }
 
 void *SeasonStartContinueMenu_New(void *arg0) {
-    extern void *Task_Start(void *, void *, int);
-    extern void *Memory_New(u32);
     extern void *SeasonStartContinueMenu_Create(void *);
     void *p = Memory_New(0x2C40);
     if (p != 0) {

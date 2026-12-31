@@ -1,22 +1,22 @@
 /* Functions from 0x00477F8C to 0x0047E348 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
-extern void Memory_Delete(void *);
 extern void *lbl_1_data_13B018[24];
 extern void TalkPanel_Create(void*);
 extern void TalkPanel_Build(void *);
 extern void *TalkPanel_GetContent(void *);
 extern int TalkPanel_GetKind(void *);
-extern void *Memory_New(int);
-extern void Task_Start(void *, void *, int);
 extern void TalkPanel_Destroy(void *, int);
 
 typedef struct Unk16_47C82C { s32 a; s32 b; s32 c; s32 d; } Unk16_47C82C;
 extern Unk16_47C82C lbl_1_rodata_2C0F8;
 extern void InsertPanel_LoadFiles(void *, void *);
-extern void Screen_AttachNode(void *, void *);
-extern void Picture_Load(void *, s32, s32);
 
 extern void *Life_GetPlayerRecord(void);
 #pragma use_lmw_stmw on
@@ -59,7 +59,6 @@ void LifeTourPanel_Build(u8 *self) {
     extern void LifeCommandBar_FillMain(void *, s32);
     extern void LifeCommandBar_SetMarkVisible(void *, s32);
     extern void LifeCommandBar_Draw(void *);
-    extern s16 *Layout_GetPlace(s32, s32);
     s16 *p;
     Msg47C534 msg;
     TalkPanel_Build(self);
@@ -147,8 +146,6 @@ void LifeBlankPanel_RequestFiles(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 extern "C" void InsertPanel_Update(void);
 extern "C" void UpdateTask_End_4B1C(void);
 extern "C" void InsertPanel_IsStepDone(void);

@@ -1,5 +1,9 @@
 /* Functions from 0x0057C428 to 0x00587F4C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 /* Which of the numbers of a player go in the columns. */
@@ -49,8 +53,6 @@ public:
     virtual void vf14(void *);
 };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 extern void *TeamPitchList_Create(void *);
 /* list refreshed by TeamPlayerInfoList_DrawVisibleRows: eleven visible rows, picture ids in pack 0xC1E */
 extern void *GridScrollList_GetNode(void *);
@@ -64,7 +66,6 @@ extern s32 *ScrollRangeListIter_Deref(void *);
 extern void ScrollRangeListIter_Next(void *);
 extern void FormIcon_SetForm(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Picture_Load(void *, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 typedef struct Unk57DA70 {
     s32 unk0;
@@ -178,8 +179,6 @@ extern u8 fn_1_5839BC(void);
 extern void PlayerTable_SumPitchLevels(void);
 extern void StatsRowList_Release(void);
 extern void StatsRowList_Update(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 Unk57DA70 energyBonus[8] = {
     { 30, -5 }, { 60, -2 }, { 100, -1 }, { 150, 0 }, { 200, 1 }, { 230, 2 }, { 270, 3 }, { 300, 5 },
 };
@@ -230,7 +229,6 @@ s32 ConditionMap_DestroyTree(s32, int);
 extern s32 Math_LimitTop(s32, s32);
 void ConditionList_PushBack(int, const Unk57E45CEntry *);
 void *ConditionListNode_Create(void *, const Unk57E45CEntry);
-extern void Memory_Delete(void *);
 extern s32 Season_CountTeams();
 extern void Rotation_SetTurn();
 extern void Rotation_Clear();
@@ -380,7 +378,6 @@ typedef struct Unk8003E330 {
  void* unk74;
 } Unk8003E330;
 
-extern void Memory_Delete(void *);
 void ConditionListIter_Set(int *, int);
 void ConditionList_Clear(void *);
 s32 ConditionListNode_Destroy(s32, int);
@@ -760,7 +757,6 @@ void *ConditionList_Create(void *);
 void ConditionListPtr_Set(int *, int);
 int ConditionListPtr_Get(int *);
 void ConditionList_AddBranch(int, void *);
-extern void *Memory_NewInHeap(u32, int);
 
 void ConditionMap_Clear(void *arg0) {
     ConditionMap_ClearTree((char *)arg0 + 4);
@@ -1442,7 +1438,6 @@ struct Self57FD00 {
 };
 #pragma cplusplus on
 extern "C" void StatsRowList_Destroy(void *, s32);
-extern "C" void Memory_Delete(void *);
 class Part57F3E4 {
 public:
     virtual ~Part57F3E4();
@@ -1692,7 +1687,6 @@ extern "C" void TeamPitchList_BuildColumns(Page57F618 *self, void *arg1) {
 #pragma cplusplus reset
 
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" f32 lbl_1_data_14B8F0[];
 extern "C" s32 lbl_1_data_14B8F8[];
 extern "C" void TeamPitchList_DrawVisibleRows(Self57FD00 *self) {
@@ -2810,9 +2804,7 @@ int AbilityScoreList_Add(void *arg0, const s32 *arg1) {
     return AbilityScoreList_Append(arg0, arg1);
 }
 
-extern void *Memory_NewArray(u32 size);
 extern void *__construct_new_array(void *block, void *ctor, void *dtor, u32 size, u32 count);
-extern void Memory_DeleteArray(void *block);
 s32 AbilityScoreList_GetCount(s32 *list);
 void AbilityScoreList_Begin(void *it, u32 list);
 void *AbilityScoreIter_Get(void *it);
@@ -2866,9 +2858,7 @@ void AbilityScore_Init(void *arg0) {
     *(s32 *)((char *)arg0 + 4) = 0;
 }
 
-extern void *Memory_NewArrayInHeap(s32, s32);
 extern void *__construct_new_array(void *, void *, void *, u32, u32);
-extern void Memory_DeleteArray(void *);
 void AbilityScore_MergeSort(s32 *a, s32 *b, u32 lo, u32 hi, s32 (*cmp)(s32 *, s32 *));
 s32 AbilityScore_SortArray(s32 *arg0, u32 arg1, s32 (*arg2)(s32 *, s32 *)) {
     s32 *p;

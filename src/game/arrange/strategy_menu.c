@@ -1,8 +1,12 @@
 /* Functions from 0x0001F874 to 0x0002CE88 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
 #include "engine/2d/pane.h"
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Picture_Destroy(void *, int);
 extern void ListCursor_Destroy(void *, int);
 extern void MenuScreen_Destroy(void *, int);
 extern void Memory_Delete(void *);
@@ -24,7 +28,6 @@ struct VObjC0 {
 };
 #pragma cplusplus reset
 s32 StrategyOption_GetValue(void *);
-extern void Screen_AttachNode(void *, void *);
 extern void *lbl_1_data_2A78[];
 extern void MenuScreen_Create(void *);
 extern void ListCursor_Create(void *);
@@ -52,8 +55,6 @@ public:
     virtual void *vD0();
 };
 #pragma cplusplus reset
-extern void Picture_Create(void*);
-extern void Picture_Destroy(void*, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern s32 Memory_New(s32);
 extern void Task_Start(s32, s32, s32);
@@ -75,7 +76,6 @@ struct Holder2464C {
     u8 flag;
 };
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, u32);
 extern void *ListCursor_GetIndex(void *);
 #pragma cplusplus on
 class VObj130 {
@@ -342,8 +342,6 @@ void ListCursor_SetIndex(void *, s32);
 s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
 void Screen_Update(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 class V241A4 { public:
     virtual void m0();
@@ -430,8 +428,6 @@ s32 Input_IsCancelPressed(s32);
 void ListCursor_SetIndex(void *, s32);
 s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void StrategyMenu_KeepSettings(u8 *);
 void StrategyMenu_Undo(void *);
 void StrategyMenu_DrawCursor(void *);
@@ -822,7 +818,6 @@ void StrategyOption_SetValue(void *arg0, s32 arg1) {
     StrategyOption_Draw(arg0);
 }
 
-extern void Picture_SetAutoPos(void *, s32);
 
 /* Shows the picture of the value of a setting. */
 void StrategyOption_Draw(void *arg0) {
@@ -873,7 +868,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 u32 s_captions_24ABC[8] = {
     0x40031c84, 0x40031ccc, 0x40031d14, 0x40031d5c, 0x40031da4, 0x40031dec, 0x40031e34, 0x40031e7c
 };

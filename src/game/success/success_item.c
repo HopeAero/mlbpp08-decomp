@@ -1,5 +1,8 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 /* a picture and the place where it is drawn */
@@ -108,7 +111,6 @@ public:
 #pragma cplusplus reset
 extern s16 *Layout_GetPlace(s32, s32);
 extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
-extern void Memory_Delete(void *);
 extern s32 lbl_1_data_50174[];
 extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern s32 lbl_1_data_50190[];
@@ -123,8 +125,6 @@ public:
 };
 #pragma cplusplus reset
 extern void *gSuccessEquipList[];
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
 extern void *SurfBuilder_Create(s32);
 void SuccessEquipMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
 #pragma cplusplus on
@@ -215,7 +215,6 @@ extern "C" void SuccessWindow_SetState(void);
 extern "C" void SuccessWindow_StartSlide(void);
 extern "C" void SuccessWindow_UpdateSlides(void);
 extern "C" void fn_1_1EA234(void *arg0, void *arg1);
-extern "C" void UpdateTask_TryCast(void);
 
 #pragma cplusplus reset
 
@@ -526,7 +525,6 @@ extern "C" void ShortBag_RemoveLast(void *arg0) {
 #pragma cplusplus reset
 
 void ShortBag_InitPlace(int *, int);
-extern void *Memory_NewInHeap(int, int);
 void *ShortBag_CreateNode(void *, int);
 /* Gives the place of the first number of the list. */
 void ShortBag_GetFirst(void *arg0, void *arg1) { ShortBag_InitPlace((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
@@ -1556,7 +1554,6 @@ void* SuccessEquipMenu_Destroy(void* arg0, int arg1) {
 void SuccessEquipMenu_ForgetChild(void *arg0, void *arg1) {
     extern s32 fn_1_B84E0(void *);
     extern void Task_GetCaller(void);
-    extern void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         if (((void *(*)(void))Task_GetCaller)() == *(void **)((u8 *)arg0 + 0x60)) {
             *(void **)((u8 *)arg0 + 0x60) = 0;
@@ -2249,7 +2246,6 @@ void* SuccessEquipList_Destroy(void* arg0, int arg1) {
 void fn_1_1EA234(void *arg0, void *arg1) {
     s32 fn_1_B84E0(void *);
     void Task_GetCaller(void);
-    void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         Task_GetCaller();
     }
@@ -2819,7 +2815,6 @@ extern int Input_IsLeftPressed(int);
 
 #pragma cplusplus on
 
-extern "C" void UpdateTask_OnMessage(void *, void *);
 #pragma pool_data off
 void * gSuccessEquipMenu[2];
 void * gSuccessEquipList[2];

@@ -1,12 +1,18 @@
 /* Functions from 0x006D589C to 0x006E0FD0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
 #pragma cplusplus reset
-extern void *Memory_NewInHeap(s32, s32);
 extern void *NoticeQueue_CreateEntry();
 
 extern s32 lbl_1_data_163810[];
@@ -29,17 +35,10 @@ void ShopCardOffer_Build(void *);
 extern u8 gUnlockedExtras[];
 void ShopCardOffer_SayWelcome(void *);
 void ShopCardOffer_ShowPoster(void *);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern void SlideGroup_AddFullScreen(void *, void *);
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 void ShopCardOffer_SayOffer(void *);
 void ShopCardOffer_SetStep(void *, s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
-void Screen_AttachNode(void *, s32);
 void ShopCardOffer_HidePoster(void *);
 void *ShopTalk_Create(void *);
 void SlideGroup_Create(void *);
@@ -110,7 +109,6 @@ public:
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 struct Del_6E0C6C {
     static void operator delete(void *p) { Memory_Delete(p); }
 };
@@ -182,14 +180,11 @@ D8008_Node *NoticeMap_CreateNode(D8008_Node *arg0, s32 *arg1, s32 *arg2, s32 arg
 int NoticeMap_IsLess(void *, void *, void *);
 void *NoticeMap_SetEntry(void *, s32 *, s32 *);
 
-extern void Memory_Delete(void *);
 void NoticeQueue_SetPlace(int *arg0, int arg1);
 void NoticeQueue_Clear(void *arg0);
 s32 NoticeQueue_DestroyEnd(s32 arg0, int arg1);
 extern void *lbl_1_data_163738[];
 extern void *lbl_1_data_163780[];
-extern void Node_SetVisible(void *, s32);
-extern void Picture_Create(void *);
 extern void Math_ClearVec4(void *);
 extern void *ShopNotices_Get(void);
 extern void *TextWindow_New(s32, void *, s32, s32, s32);
@@ -263,7 +258,6 @@ void *ShopCardOffer_Create(void *arg0) {
 }
 #pragma dont_inline reset
 
-extern void Picture_Destroy(void *, int);
 #pragma cplusplus on
 /* Frees the talk that offers the baseball cards. */
 extern "C" void *ShopCardOffer_Destroy(void *arg0, s32 arg1) {
@@ -290,7 +284,7 @@ void *ShopCardOffer_CreateIn(void *arg0) {
         p = ShopCardOffer_Create(p);
     }
     if (p != 0 && arg0 != 0) {
-        Screen_AttachNode(p, (s32)arg0);
+        Screen_AttachNode(p, (void *)arg0);
     }
     ShopCardOffer_Build(p);
     return p;
@@ -461,7 +455,7 @@ extern "C" void ShopCardOffer_BuildPoster(void *arg0) {
     u8 *p = (u8 *)arg0;
     *(void **)(p + 0x1F0) = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(*(void **)(p + 0x1F0), 0x680, 0x4011B964);
-    Screen_AttachNode(p + 0xF0, (s32)arg0);
+    Screen_AttachNode(p + 0xF0, (void *)arg0);
     Pane_SetRoot(p + 0xF0, 0);
     Picture_SetData(p + 0xF0, SurfBuilder_Build(*(void **)(p + 0x1F0), 1));
     ((VObj_6D9F8C *)(p + 0xF0))->vf10(0);
@@ -528,7 +522,7 @@ extern "C" void *ShopNewCards_CreateIn(void *arg0) {
         p = ShopNewCards_Create(p);
     }
     if (p != 0 && arg0 != 0) {
-        Screen_AttachNode(p, (s32)arg0);
+        Screen_AttachNode(p, (void *)arg0);
     }
     ShopNewCards_Build(p);
     return p;
@@ -956,7 +950,7 @@ void *ShopNotices_Create(void *arg0, void *arg1, void *arg2) {
     NoticeQueue_Create(buf);
     NoticeQueue_CopyTo((s32)(p + 0x100), buf);
     NoticeQueue_Destroy(buf, -1);
-    Screen_AttachNode(p + 0x10, (s32)arg2);
+    Screen_AttachNode(p + 0x10, (void *)arg2);
     Pane_SetRoot(p + 0x10, 0);
     return arg0;
 }
@@ -1593,8 +1587,6 @@ void NoticeMap_SplitNode(D8008_Tree *tree, D8008_Node *node)
     }
 }
 extern void Screen_AttachNodeAt(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void * lbl_1_bss_25510[1];

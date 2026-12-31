@@ -1,5 +1,10 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 u32 lbl_1_data_40EC8[4] = {
     0x40000068, 0x4000006C, 0x40000070, 0x40000074,
 };
@@ -13,16 +18,10 @@ u32 lbl_1_data_40EF0[2] = {
 extern void Pane_SetScaleX(void *, f32);
 extern void InningBoard_SetNumber(void *arg0, u32 i, s32 j, u32 n, u32 big);
 extern void InningBoard_SetHeading(void *arg0, s32 i, u32 n);
-extern void *SurfBuilder_Create(s32);
-extern void *SurfBuilder_Build(void *, s32);
 extern void Pane_SetPosXY(void *, f32, f32);
-extern void UpdateTask_Create(void *);
 extern void *lbl_1_data_40EF8[];
 extern void InningBoard_Build(void *);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void Task_Kill(s32);
-extern void Memory_Delete(void *);
-extern void UpdateTask_Destroy(void *, int);
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
@@ -41,7 +40,6 @@ public:
 };
 #pragma cplusplus reset
 extern void fn_800224E4(void *, int);
-extern void Picture_SetData(void *, void *);
 extern void Pane_SetRoot();
 
 extern u8 *gMatch;
@@ -70,7 +68,6 @@ struct fn_1_1B9E18_cls {
 };
 #pragma cplusplus reset
 
-void Screen_AttachNode(void *, s32);
 #pragma cplusplus on
 class Obj1B0E9C {
 public:
@@ -140,14 +137,14 @@ void InningBoard_Build(void *arg0) {
     u8 c;
     s32 j;
     s32 k;
-    Screen_AttachNode(p->x50, (s32)p->x38);
+    Screen_AttachNode(p->x50, (void *)p->x38);
     Pane_SetX(p->x50, p->x40);
     Pane_SetY(p->x50, p->x44);
     p->x130 = (void *)SurfBuilder_Create(0x40);
     ((s32 (*)())SurfBuilder_AddGroup)((s32)p->x130, 0xD5, 0x40000A44);
     ((s32 (*)())SurfBuilder_AddGroup)((s32)p->x130, 0xD5, 0x400012D4);
     ((s32 (*)())SurfBuilder_AddGroup)((s32)p->x130, 0xD5, 0x4000121C);
-    Screen_AttachNode(p->x140, (s32)p->x50);
+    Screen_AttachNode(p->x140, (void *)p->x50);
     Pane_SetRoot(p->x140, 0);
     ((s32 (*)())Picture_SetData)((s32)p->x140, ((s32 (*)())SurfBuilder_Build)((s32)p->x130, 1));
     team[0] = *(u8 **)(gMatch + 0x19EF8);
@@ -433,8 +430,6 @@ extern "C" void fn_1_FFA40(void);
 extern "C" void fn_1_FFA44(void);
 extern "C" void fn_1_FFA48(void);
 extern "C" void fn_1_FFA4C(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void *, void *);
 void *lbl_1_data_40EF8[8] = {
     0, 0, (void *)InningBoard_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InningBoard_Update,
     (void *)UpdateTask_End_4B1C, 0

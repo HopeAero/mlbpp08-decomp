@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
 
 extern void Task_Kill(void *);
 
@@ -549,7 +550,6 @@ extern void fn_1_537C5C(void);
 extern void fn_1_6E5ACC(void);
 extern void fn_1_6E5CE8(void);
 extern void fn_1_6E5CEC(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_165B90[46] = {
     0, 0, (void *)AngelStadium_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,
     (void *)AngelStadium_Release, 0, 0, (void *)fn_1_6FFC34, (void *)PlayCamera_StartInjuryView,

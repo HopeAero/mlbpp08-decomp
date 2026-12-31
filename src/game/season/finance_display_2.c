@@ -1,5 +1,6 @@
 /* Functions from 0x006912E8 to 0x006996F8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -9,8 +10,6 @@ extern void *SeasonSceneQueue_Create(void *);
 extern void *Season_GetCalendar();
 extern void Finance_SetMonthlyItem(void *, s32, s32, s32);
 extern void Finance_SetYearlyItem(void *, s32, s32, s32);
-extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
 #pragma optimize_for_size on
 
 #pragma dont_inline on
@@ -94,7 +93,6 @@ extern void *Memory_New(u32);
 #pragma dont_inline off
 #pragma inline_depth(8)
 typedef struct { f32 v[4]; } V6952B0 __attribute__((aligned(16)));
-void *Memory_New(u32);
 
 #pragma inline_depth(smart)
 #pragma dont_inline reset
@@ -117,7 +115,6 @@ void *Memory_New(u32);
 
 #pragma optimize_for_size reset
 
-extern void Memory_Delete(void *);
 
 static void fn_1_6972D8_old(void) {
     if (lbl_1_bss_22AB8[0] != 0) {

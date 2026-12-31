@@ -1,5 +1,6 @@
 /* Functions from 0x8005F37C to 0x8005F554, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 
 s32 TextureSource_GetCurrent(void) {
     extern s32 gCurrentTextureSource;
@@ -32,7 +33,6 @@ void TextureSource_AfterDraw(void *arg0) {
 extern s32 gTextureSourceCount;
 extern void *lbl_801689D0[];
 extern u8 lbl_8031A080[8];
-void Memory_Delete(void *);
 s32 TextureSource_GetCount(void *arg0) {
     s32 PairList_Count(s32);
     s32 object = M2C_FIELD(arg0, s32 *, 0x18);

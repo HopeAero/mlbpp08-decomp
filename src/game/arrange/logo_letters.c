@@ -1,16 +1,16 @@
 /* Functions from 0x00041298 to 0x00048D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void LogoTextMenu_SetOnKeyboard(void *, s32);
 
-void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class VObjDel41418 { public: virtual void v08(s32); };
 #pragma cplusplus reset
 
-void *Memory_New(u32);
-void Task_Start(void *, void *, s32);
-void Memory_Delete(void *);
 extern void *memcpy(void *, const void *, u32);
 
 #pragma cplusplus reset
@@ -76,7 +76,6 @@ void Sprite_LoadImage(void *, s32, void *);
 
 extern void Sprite_Destroy(void*, int);
 
-void *Memory_NewInHeap(u32, s32);
 
 #pragma dont_inline on
 
@@ -115,7 +114,6 @@ typedef struct { f32 x, y; } V431E4 __attribute__((aligned(16)));
 extern "C" {
 void *LogoLetters_Create(void *arg0);
 void LogoLetters_SetMode(void *arg0, s32 arg1);
-void Screen_AttachNode(void *, void *);
 #define OB(o) (*(C431E4 **)(p + (o)))
 
 }
@@ -346,9 +344,6 @@ void *OriginalTeamMenu_New(void *arg0) {
 #pragma legacy_struct_alignment on
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

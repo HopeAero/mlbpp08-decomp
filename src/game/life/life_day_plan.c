@@ -1,5 +1,10 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 typedef struct Fn4A2A60Obj {
@@ -50,7 +55,6 @@ static inline void SetStat4ADD94(Stats4ADD94 *s, s32 i, u8 v) { s->v[i] = v; }
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern void Picture_Create(void *);
 typedef struct VT49A39C { u8 pad[0x10]; void (*f10)(); s32 (*f14)(); } VT49A39C;
 typedef struct V49A39C { VT49A39C *vt; } V49A39C;
 extern V49A39C *NumberRollHolder_Access(void *);
@@ -69,7 +73,6 @@ extern void NumberRollHolder_Set(void *, void *);
 extern V49A39C *PictureHolder_Access(void *);
 extern void Pane_Draw(void *);
 static inline s32 get49C420(s32 *p) { return p[3]; }
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class Unk499360Del {
 public:
@@ -90,19 +93,10 @@ public:
 #pragma cplusplus reset
 typedef struct V3_49B5D4 { s32 x, y, z; } V3_49B5D4;
 static inline void cpv3_49B5D4(V3_49B5D4 *d, const V3_49B5D4 *s) { *d = *s; }
-extern void Picture_Destroy(void *, s32);
-extern void Picture_Load(void *, s32, s32);
 extern void *ComposedPictureHolder_Get(void *);
-extern void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void *NumberTextHolder_Access(void *);
 extern s32 Pane_SetPos();
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern void SurfBuilder_Clear(void *);
 extern void *Picture_AddEmpty(void *);
 
 // The sequence data precedes five nonvirtual member-function descriptors.
@@ -123,8 +117,6 @@ public:
 extern s32 LifeSeason_GetTeamState(void);
 extern s32 LifeSeason_GetStartKind(void);
 
-extern void Screen_AttachNode(void *, void *);
-extern void *Memory_New(u32);
 
 #pragma use_lmw_stmw on
 
@@ -199,10 +191,8 @@ extern "C" void *LifeDayPlan_Destroy(Unk499360 *p, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" s16 *Layout_GetPlace(s32, s32);
 /* Prepares the box with the plan of the day. */
 extern "C" void LifeDayPlan_Build(void *arg0) {
-    extern s16 *Layout_GetPlace(s32, s32);
     extern void *SeasonTeamCell_New(void *, s32, s32);
     u8 *p = (u8 *)arg0;
     fn_1_49E8A0_child *n;
@@ -240,7 +230,6 @@ s32 lbl_1_data_13CAA0[2] = { 0x4000192C, 0x40001660 };
 s32 lbl_1_data_13CAA8[14] = { 0x40001968, 0x40001968, 0x40001A40, 0x40001A88, 0x40001AD0, 0x40001BA8, 0x40001B60, 0x40001B18, 0x40001BF0, 0x40001C38, 0x40001C80, 0x400019B0, 0x400019F8, 0x40001CC8 };
 s32 lbl_1_data_13CAE0[3] = { 0x40001D64, 0x40001DF4, 0x40001DAC };
 s32 lbl_1_data_13CAEC[27] = { 0x40000D28, 0x40000D70, 0x40000DB8, 0x40000E00, 0x40000E48, 0x40000E90, 0x40000ED8, 0x40000F20, 0x40000F68, 0x40000FB0, 0x40000FF8, 0x40001040, 0x40001088, 0x400010D0, 0x40001118, 0x40001160, 0x400011A8, 0x400011F0, 0x40001238, 0x40001280, 0x400012C8, 0x40001310, 0x40001358, 0x400013A0, 0x400013E8, 0x40001478, 0x400014C0 };
-extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s32, s32);
 extern "C" void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 /* Shows what the day holds: match, rest or travel in each half, the rival, the weather and the city. */
 extern "C" void LifeDayPlan_SetPlan(u8 *self, P4995C8 *p)
@@ -501,8 +490,6 @@ public:
 extern "C" void LifeMoneyBox_SetValue(u8 *self, s32 value, s32 res, u8 *r, s32 *ids, s32 anim) {
     s32 NumberText_SetWithCommas();
     s32 MatchDisplayCounter_StartCount();
-    s32 SurfBuilder_AddFromFileAt();
-    s16 *Layout_GetPlace(s32, s32);
     s16 *a;
     s16 *b;
     s16 w;
@@ -606,9 +593,6 @@ extern "C" void NumberRollHolder_Set(void *arg0, void *arg1) {
 #pragma cplusplus reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_13CBF8[16] = {

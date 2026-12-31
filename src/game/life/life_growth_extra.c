@@ -1,5 +1,6 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -43,7 +44,6 @@ extern s32 Life_GetHistoryCount(void);
 extern u32 *Life_GetHistoryEntry(s32);
 extern void *lbl_1_data_13BC70[];
 extern void GrowthPolicy_Create(void*);
-extern void Memory_Delete(void *);
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -60,7 +60,6 @@ static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
     return 0;
 }
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -135,7 +134,6 @@ struct It483C3C {
 };
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus reset
 

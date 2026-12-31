@@ -1,5 +1,8 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 const f32 lbl_1_rodata_231A8_t[29] = {
     0.0f, 0.0f, -0.2f, 0.5f, 0.5f, 0.3f, 0.5f, 0.7f, 0.5f, 0.6f, 0.5f, 0.4f, 0.0f, 0.0f, 0.0f, -0.3f, 0.0f, 0.0f, 0.0f, 0.0f, -0.5f, -0.5f, -0.5f, -0.5f, -0.5f, -0.4f, 0.0f, 0.0f, 0.0f
 };
@@ -41,8 +44,6 @@ extern u8 *gMiniMatch;
 extern s32 Math_GetDirTo(f32, f32, f32, f32);
 extern void MiniMatch_SetManRunSpeed(u8 *);
 extern void *FileData_GetAddress();
-extern void Memory_Free(void *);
-extern void *Heap_Alloc(void *, s32, s32);
 extern u8 gMem1Heap[];
 void *memset(void *, int, unsigned long);
 /* Work area of this module: freed, reallocated and cleared section by section. */
@@ -115,7 +116,6 @@ extern "C" {
 }
 #pragma cplusplus reset
 extern u8 fn_1_291B40();
-extern void *Engine_GetSound(void);
 extern void (*lbl_1_data_6E324[3])(void);
 
 extern void (*lbl_1_data_6E298[])(void);
@@ -176,8 +176,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
 }
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 extern void *Season_GetCalendar(void);
 extern int Season_IsRegularSeason(void *);
 extern int fn_1_C4044(void);
@@ -272,12 +270,6 @@ typedef struct V28295C { f32 x, y, z, w; } __attribute__((aligned(16))) V28295C;
 #define MAX282C0C(a, b) ((a) > (b) ? (a) : (b))
 
 #pragma ppc_iro_level reset
-
-#pragma cplusplus on
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
-
-#pragma cplusplus reset
 
 s8 Player_GetStealingTrait(void *arg0);
 
@@ -4888,8 +4880,6 @@ void MiniMatch_ReadButtons(void) {
     s32 MiniMatch_IsMachineSide(void);
     u8 Match_GetBattingPlayer(void);
     extern u8 QuickPlay_GetSpeed(void);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     void MiniMatch_PlaceOutfieldNormal(void);
     void MiniMatch_PlaceOutfieldDeep(void);
     void MiniMatch_PlaceOutfieldIn(void);

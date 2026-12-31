@@ -1,5 +1,13 @@
 /* Functions from 0x005421D4 to 0x0054501C of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #define HAVE_S549738
@@ -30,7 +38,6 @@ void *ScrollList_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 void *ScrollList_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
 extern s32 lbl_1_data_15AB4[];
 typedef struct Obj5447E4 { u8 pad[0x8E0]; u8 m8E0[4]; } Obj5447E4;
 #pragma use_lmw_stmw on
@@ -196,8 +203,6 @@ typedef struct Q542A8C_Node { u32 pad0; struct Q542A8C_Node *next; u32 pad8; voi
 typedef struct Q542A8C_It { u32 idx; u8 *cont; } Q542A8C_It;
 
 extern s32 lbl_1_data_15A84[];
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, int);
 int fn_1_54592C();
 int ScrollNodeList_GetSize();
 extern s32 lbl_1_data_1464C8[];
@@ -285,14 +290,9 @@ extern "C" void fn_1_5449E4(void *arg0);
 extern "C" void fn_1_5451E8(void *arg0);
 extern "C" void fn_1_54566C(void *);
 extern "C" void fn_1_547984(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 
 #pragma cplusplus reset
 
@@ -301,11 +301,6 @@ extern "C" void UpdateTask_OnMessage(void);
 #pragma dont_inline reset
 
 extern s32 lbl_1_data_15A9C[];
-
-extern void Screen_AttachNode(void *, void *);
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -319,7 +314,6 @@ extern "C" void Memory_Delete(void *);
 extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Panel_SetPalette(void *, void *);
-extern "C" void *Memory_NewInHeap(s32, s32);
 class Sprite54238C { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 struct Block54238C { s32 *vt; Block54238C *next; Block54238C *prev; void *data[64]; };
 struct Deque54238C { s32 *vt; s32 size; s32 cap; s32 count; s32 *headVt; Block54238C *next; Block54238C *prev; };
@@ -353,7 +347,6 @@ static inline void Push54238C(Deque54238C *q, void *p) {
 #pragma inline_depth(8)
 #pragma cplusplus on
 extern "C" void Panel_SetPalette(void *, void *);
-extern "C" void *Memory_NewInHeap(s32, s32);
 class Sprite5421D4 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 struct Block5421D4 { s32 *vt; Block5421D4 *next; Block5421D4 *prev; void *data[64]; };
 struct Deque5421D4 { s32 *vt; s32 size; s32 cap; s32 count; s32 *headVt; Block5421D4 *next; Block5421D4 *prev; };
@@ -420,7 +413,6 @@ extern "C" void Window_AddPanelByIds(u8 *self, s32 a, s32 b, s32 c, s32 d, void 
 extern void Window_CommitDrawList(void *, void *);
 extern void SurfBuilder_AddFromFileAtPlace(void *, void *, s32, void *, s32);
 extern void SurfBuilder_AddFromFile(void *, void *, s32);
-extern void *Memory_NewInHeap(s32, s32);
 /* Appends a panel pointer to a window's panel list. */
 void WindowPanelList_Push(s32 *arg0, const s32 *arg1) {
     s32 *n;
@@ -630,9 +622,7 @@ void Window_AddText(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) {
 #pragma use_lmw_stmw reset
 #pragma inline_depth(8)
 #pragma cplusplus on
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void *Memory_NewInHeap(s32, s32);
 struct Block543794 { s32 *vt; Block543794 *next; Block543794 *prev; void *data[64]; };
 struct Deque543794 { s32 *vt; s32 size; s32 cap; s32 count; s32 *headVt; Block543794 *next; Block543794 *prev; };
 struct Owner543794 { u8 pad0[0xDC]; Deque543794 shown; u8 padF8[0x1FC - 0xF8]; Deque543794 spare; u8 pad218[0x43C - 0x218]; u8 pooled; u8 last; };
@@ -819,7 +809,6 @@ void Window_SetPanelColor(u8 *self, void *arg1) {
 extern void *lbl_1_data_146420[];
 extern void NumberTextHolder_InitNull(void *);
 extern void NumberTextHolder_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void *NumberText_Create(void *, s32, s32);
 extern void NumberTextHolder_Set(void *, void *);
 extern void *NumberTextHolder_Access(void *);
@@ -966,7 +955,6 @@ int fn_1_54437C(int arg0, int arg1) {
 #pragma dont_inline reset
 
 extern int fn_1_54437C(int, int);
-extern void Memory_Delete(void*);
 void* fn_1_5443BC(void* arg0, int arg1) {
  if (arg0 != 0) { fn_1_54437C((int)arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
@@ -1201,8 +1189,6 @@ extern "C" void TabbedScrollList_UpdateListFocus(void *arg0) {
 
 #pragma cplusplus on
 extern "C" s32 ScrollList_ResetToTop(void *, s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 /* Resets the list to the top and begins moving focus to the tab bar. */
 extern "C" void TabbedScrollList_EnterHeader(void *arg0) {
     Vt544F70 *self = (Vt544F70 *)arg0;
@@ -1408,7 +1394,6 @@ extern "C" void *ScrollListBase_GetSlide(void *);
 
 /* Moves the highlight to the very last item in the scrolling list. */
 void ScrollList_SelectLast(void *arg0);
-
 
 /* Resets the highlight and scroll position back to the first item. */
 s32 ScrollList_ResetToTop(void *arg0, s32 arg1);

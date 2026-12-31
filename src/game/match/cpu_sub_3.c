@@ -1,19 +1,17 @@
 /* Functions from 0x0023BFB4 to 0x0023CFE4 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 #pragma cplusplus on
 class V2443C0 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
-extern void Picture_SetData(void *, void *);
-extern void *Picture_Create(void *);
-extern void Screen_AttachNode(void *, void *);
-extern void *Memory_New(u32);
 extern void *TextBase_Create(void *);
 #pragma cplusplus on
 struct VObj23C5E0 {
@@ -28,7 +26,6 @@ extern void *lbl_1_bss_E970[12];
 
 extern s32 Text_GetLength();
 extern void LogoText_PlaceLetters();
-extern void *Memory_NewArray(u32);
 extern void *memset(void *, int, u32);
 extern const u16 lbl_1_rodata_14CF4;
 /* One letter of a text sprite: corners, texture coordinates and color. */
@@ -96,10 +93,7 @@ static inline void loadLabelPalette(s32 index) {
 extern void TextBase_Destroy(void *, s32);
 extern void *lbl_1_data_61848[];
 extern void *lbl_1_data_617E0[];
-extern void *Memory_NewInHeap(int, int);
-extern void Memory_DeleteArray(void *);
 
-extern void Memory_Delete(void *);
 
 #pragma auto_inline off
 
@@ -230,13 +224,9 @@ extern s32 LogoText_SetText(void *arg0, u16 *arg1);
 extern void Screen_AttachNodeAt(void);
 extern void Text_Draw(void);
 extern void fn_1_1B7688(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Picture_TryCast(void);
 extern void Picture_GetLocalRect(void);
 extern f32 lbl_1_data_617A0[4];
 extern f32 lbl_1_data_617B0[4];
@@ -367,7 +357,6 @@ extern "C" void *TeamCell_CreateOtherIn(void *arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus on
 extern "C" void *TeamLogo_CreateFor(void *, s32, s32);
 extern "C" void *TeamLogo_CreateOtherFor(void *, s32, s32);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" s32 * const lbl_1_rodata_1FF30[];
 extern "C" s32 lbl_1_data_617D0[4];
 s32 * const lbl_1_rodata_1FF30[3] = { (s32 *)&lbl_1_data_617A0, (s32 *)&lbl_1_data_617B0, (s32 *)&lbl_1_data_617C0 };
@@ -475,7 +464,6 @@ extern "C" void TeamCell_SetTeamAndColor(void *arg0, s32 arg1, s32 arg2) {
 /* Gives a cell the background of a league: American, National or none. */
 void TeamCell_SetColor(void *arg0, s32 arg1) {
     extern s32 * const lbl_1_rodata_1FF30[];
-    void Picture_Load(void *, s32, s32);
     s32 *tbl = lbl_1_rodata_1FF30[M2C_FIELD(arg0, s32 *, 0xE8)];
     s32 v;
     if (arg1 == 0) {

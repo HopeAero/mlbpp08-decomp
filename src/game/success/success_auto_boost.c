@@ -1,5 +1,8 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
@@ -35,7 +38,6 @@ extern s16 SuccessAutoBoost_RateBreakingBalls(void *);
 extern int SuccessAutoBoost_FindNextPitch(void *, int);
 extern u8 Player_GetPitchLevel(void *, int);
 extern u8 Player_GetPitchType(void *, int);
-extern void Memory_Delete(void *);
 extern s16 gSuccessBoostCosts[];
 extern void SuccessBoostMenu_ApplyAbility(void *);
 extern void Sound_Post(int);
@@ -87,8 +89,6 @@ extern s16 lbl_1_bss_93F2;
 extern void* SuccessGamble_Get(void);
 extern u32 SuccessBoostMenu_IsGambleReady(u8 *);
 extern s32 SuccessGamble_Open(void *, s32);
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
 extern int FileList_IsLoaded(void *);
 
 #pragma cplusplus on
@@ -149,7 +149,6 @@ extern void SuccessBoostMenu_Refresh(void *, s32);
 
 #pragma fp_contract reset
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -2525,7 +2524,6 @@ void *SuccessBoostMenu_Destroy(void *arg0, int arg1) {
     extern void *gSuccessBoostMenu[];
     extern void *SuccessState_Destroy(void *, int);
     extern void SuccessWindow_Destroy(void *, int);
-    extern void Memory_Delete(void *);
     if (arg0 != 0) {
         gSuccessBoostMenu[0] = 0;
         SuccessState_Destroy((u8 *)arg0 + 0x83C, -1);
@@ -2552,7 +2550,6 @@ public:
 void SuccessBoostMenu_ForgetChild(void *arg0, void *arg1) {
     extern s32 fn_1_B84E0(void *);
     extern void Task_GetCaller(void);
-    extern void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         if (((void *(*)(void))Task_GetCaller)() == *(void **)((u8 *)arg0 + 0x60)) {
             *(void **)((u8 *)arg0 + 0x60) = 0;
@@ -3982,7 +3979,6 @@ extern void SuccessWindow_DestroyCursor(void);
 extern void SuccessWindow_SetState(void);
 extern void SuccessWindow_StartSlide(void);
 extern void SuccessWindow_UpdateSlides(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_54A10[14] = {
     0, 0, (void *)SuccessBoostMenu_Destroy, (void *)UpdateTask_TryCast, (void *)SuccessBoostMenu_ForgetChild,
     (void *)SuccessBoostMenu_Update, (void *)SuccessBoostMenu_Release, (void *)SuccessWindow_SetState,

@@ -1,12 +1,12 @@
 /* Functions from 0x00515178 to 0x00515A50 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
-extern void *Memory_New(s32);
 extern void *memset(void *, int, unsigned long);
 extern void *lbl_1_data_144370[];
 void *QuickPauseDetail_Create(void *arg0);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 struct fn_1_515178_cls {
@@ -339,9 +339,6 @@ extern "C" void QuickPauseDetail_Build(u8 *arg0) {
 
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

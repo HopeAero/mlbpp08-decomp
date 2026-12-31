@@ -1,5 +1,10 @@
 /* Functions from 0x0000F7B8 to 0x000159D0 of ovl_main. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
@@ -95,8 +100,6 @@ s32 LooksEditor_DrawList(void *, s32);
 s32 LooksEditor_MoveInGrid(void *, s32);
 void LooksEditor_OpenGearList(void *, s32, s32, void *);
 void SlideGroup_Update(void *);
-void Picture_Load(void *, s32, s32);
-s16 *Layout_GetPlace(s32, s32);
 s32 Input_IsCancelPressed(s32);
 s32 Input_IsDataPressed(s32);
 s32 Match_IsSuccessMode(void);
@@ -137,8 +140,6 @@ void Player_SetFace(void *, s32);
 void Screen_Update(void);
 void LookPreview_Update(void *);
 s32 SlideGroup_IsOver(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void Screen_SetState(void *, s32);
 u8 Player_GetSkinColor(void *);
 u32 Player_GetHairStyle(void *);
@@ -307,8 +308,6 @@ public:
 };
 #pragma cplusplus reset
 void ScreenBase_UpdateDone(void *);
-void *Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 void MenuScreen_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void *Scene_GetManager(void);
@@ -395,7 +394,6 @@ extern void *LookPreview_Destroy(void *, s32);
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
 extern "C" void MenuScreen_Destroy(void *, s32);
-extern "C" int Memory_Delete(void *ptr);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -2062,7 +2060,6 @@ s32 fn_1_1434C(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" int Memory_Delete(void *);
 /* Frees what a holder keeps, and the holder itself if asked. */
 extern "C" void *Memory_DestroyHolder(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -2090,7 +2087,6 @@ extern "C" void *Memory_DestroyHolder(void *arg0, int arg1) {
 #pragma dont_inline on
 #pragma dont_inline reset
 
-int Memory_Delete(void *);
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -2133,7 +2129,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 
 #pragma dont_inline off
 #pragma dont_inline reset

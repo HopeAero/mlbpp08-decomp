@@ -1,6 +1,9 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #pragma ipa file
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "pair.h"
 
 /* The camera code's constants (PlayCamera_LoadPaths on), in the original's order. */
@@ -9,8 +12,6 @@
 extern void *lbl_1_data_165020[];
 
 extern s32 lbl_1_data_1646C0[][6];
-extern void Picture_Load(void *, s32, s32);
-extern s32 Memory_New(s32);
 extern void *StadiumView_Destroy(void *, s32);
 #pragma cplusplus on
 class C6EDA7C;
@@ -119,7 +120,6 @@ static inline void fn_1_6E4C74_Set(u8 *arg0) {
 }
 
 static inline void fn_1_6E4C74_Show(u8 *arg0) {
-    void Picture_Load(void *, s32, s32);
     s32 i;
     for (i = 1; i <= 5; i++) {
         Picture_Load(arg0 + 0x4910 + i * 0x100, 0x946, lbl_1_data_1646C0[i][*(s32 *)(arg0 + 0x293C + i * 4)]);
@@ -266,7 +266,6 @@ extern "C" {
 void *MatchLoad_Get(void);
 void *Scene_Init(void *);
 void *MatchLoad_GetLayer(void *, s32);
-void Screen_AttachNode(void *, void *);
 void *GameRoot_GetWorldLayer(void);
 void *DirectionalLight_Init(void *);
 void *AmbientLight_Init(void *);

@@ -1,5 +1,10 @@
 /* Functions from 0x005C6D04 to 0x005E5DE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #include "unk8003E330.h"
@@ -108,8 +113,6 @@ class Cls5D928C { public: virtual void vf08(); virtual void vf0C(); virtual void
 
 typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
 static inline void fn_1_5D454C_set(fn_1_1B812C_vec *dst, fn_1_1B812C_vec *src) { *dst = *src; }
-extern void Memory_Delete(void *);
-extern void UpdateTask_Create(void *);
 void PlayerSearch_SetPositionFilter(void *, int);
 
 extern void *lbl_1_data_151DA0[];
@@ -181,7 +184,6 @@ public:
 };
 #pragma cplusplus reset
 
-extern void *Memory_New(s32);
 
 #pragma cplusplus on
 class Obj5DD5F0 {
@@ -228,7 +230,6 @@ public:
 
 extern s32 Season_CountTeams(void);
 extern s32 *Draft_GetOrder(void);
-extern void UpdateTask_Destroy(void *, s32);
 extern void Task_Start(void *, s32, s32);
 extern void *RosterPlan_GetShared(void);
 extern void RosterPlan_LoadTeam(void *, s32, s32);
@@ -305,8 +306,6 @@ extern const s32 lbl_1_rodata_3D164; /* 100 */
 
 #pragma dont_inline reset
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -434,7 +433,6 @@ extern "C" void* RosterPlan_GetTeam(void) ;
 
 #pragma use_lmw_stmw on
 
-s32 Memory_NewInHeap(s32, s32);
 
 #pragma dont_inline on
 
@@ -1018,7 +1016,6 @@ extern s32 Input_IsAcceptPressed(s32);
 extern "C" void *SkipMessageWindow_New(void *, void *, s32, void *);
 extern "C" void SeasonLayout_GetPictureSpanByPair(void *, s32, void *);
 extern "C" void Vec_Divide(f32 *, void *, f32);
-extern "C" void Node_SetDrawPassTree(void *, s32);
 extern "C" void DayAdvance_FlushMessages();
 
 #pragma cplusplus reset
@@ -1029,8 +1026,6 @@ void SeasonScreen_Refresh(void *);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" void *Season_GetSkipTarget(void);
 extern "C" void SkipTarget_SetDay(void *, s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -1276,8 +1271,6 @@ extern "C" void Screen_Update(void *);
 extern "C" void DayGames_ShowStopMark(void *, s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" void *Season_GetSkipTarget(void);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void SkipDaysMenu_Update(Obj5DFA40 *arg0) {
     Screen_Update(arg0);
     if (arg0->unk2CE5 != 0 && Input_IsCancelPressed(0) != 0 && arg0->unk2CE4 == 0) {
@@ -2006,8 +1999,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_151C68[78] = {
     0, 0, (void *)SkipDaysMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)SkipDaysMenu_Release, (void *)SeasonScreen_Init, (void *)SeasonScreen_AreFilesReady, (void *)SkipDaysMenu_RequestFiles,

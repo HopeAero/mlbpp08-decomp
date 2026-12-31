@@ -1,5 +1,11 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
@@ -42,8 +48,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     return *(u16 *)(node + 0xC + off * 2);
 }
 extern void *memset(void *, int, u32);
-void Screen_AttachNode(void *, void *);
-extern void *Memory_NewInHeap(s32, s32);
 extern void *CardEntryList_Init(void *);
 extern void *CardAlbumMenu_Create(void *);
 extern int Team_IsClub(int);
@@ -109,7 +113,6 @@ extern void *lbl_1_bss_13428;
 extern void *lbl_1_bss_13434;
 extern void *lbl_1_bss_1343C;
 typedef struct Tbl2FC78 { s32 v[30]; } Tbl2FC78;
-extern void *Memory_New(u32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern void PictureGroup_Load(void *, s32, u32);
@@ -148,12 +151,10 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void Memory_Delete(void *);
 extern void SlideGroup_Create(void *);
 extern void *Screen_CreatePanel(s32, s32);
 extern void SlideGroup_Reset(void *);
 extern void SlideGroup_Destroy(void *, s32);
-extern s16 *Layout_GetPlace(s32, s32);
 extern void MenuScreen_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *Player_Create(void *);
@@ -169,8 +170,6 @@ void *Screen_GetLayer(void *, s32);
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound();
-void Sound_PlayEffect(void *, s32);
 extern __declspec(section ".data") u32 lbl_1_bss_204F0;
 
 extern __declspec(section ".data") u32 gSeasonUserInfo;
@@ -186,7 +185,6 @@ extern void *Scene_GetManager(void);
 extern s32 Scene_GetCurrent(void *);
 extern void Scene_SaveCursor(void *, s32, s32);
 extern s32 Scene_LoadCursor(void *, s32, s32);
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -316,7 +314,6 @@ extern void *FileData_GetAddress(int, void *);
 #pragma function_align reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -647,7 +644,6 @@ extern "C" void PlayerTable_SetMainTable(void *, s32, s32);
 extern "C" void Roster_SetTeamTable(void *, s32, s32, s32);
 extern "C" void Roster_SetFreeAgentTable(void *, s32);
 extern "C" s32 CardAlbumMenu_GetDataFile(void *, s32);
-extern "C" void *Engine_GetFiles(void);
 extern "C" void *FileLoader_GetBuffer(void *, s32);
 extern "C" s32 strcmp(const char *, const char *);
 extern "C" void CardFile_SwapWord(u32 *);
@@ -919,7 +915,6 @@ extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Player_IsUsed(void *);
 extern "C" void PlayerSheet_ShowPlayer(void *, void *);
 extern "C" void *fn_1_E4E08(void *);
-extern "C" void Sound_PlayEffect(void *, s32);
 #define SOUND_4E7768(id) Sound_PlayEffect(Engine_GetSound(), id)
 #define MOVE_4E7768(mover, part, from, to) SlideGroup_Add(mover, part); SlideGroup_StartAll(mover, from, to, 0, 5)
 /* turns the pages of the album */
@@ -1106,7 +1101,6 @@ extern "C" void *ScreenShade_Add(void *);
 extern "C" s32 Label_GetLetterHeight(void *);
 extern "C" void *Screen_CreatePanel(s32, s32);
 extern "C" void *Screen_CreateButtonIcon(void *, s32);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 #pragma dont_inline on
 /* builds the album: two cards, two pages of 22 lines and the arrows, and the list of the players with a card */
 extern "C" void CardAlbumMenu_BuildParts(Album_4E62E4 *self) {
@@ -1713,7 +1707,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const u8 lbl_1_rodata_2FE14[4] = { 0, 70, 0, 0 };
 void *lbl_1_data_141874[55] = {
     0, 0, (void *)CardAlbumMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

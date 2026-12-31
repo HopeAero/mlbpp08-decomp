@@ -1,5 +1,7 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -38,7 +40,6 @@ extern u8 lbl_1_data_125828[];
 extern s32 lbl_1_data_125820[2];
 extern s32 lbl_1_data_125810[4];
 extern s32 Random_GetBelow(s32);
-extern void Memory_DeleteArray(void *);
 extern void BatModel_Destroy(void *, s32);
 #pragma cplusplus on
 struct ObjVt31F114 { virtual void vf08(int); };
@@ -127,7 +128,6 @@ struct PmfWrap302040 {
 #pragma pop
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *Memory_New(u32);
 extern "C" void *ModelNode_Init(void *obj);
 static inline void *NewModel315FE8(void) {
     void *p = Memory_New(0x110);
@@ -176,7 +176,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -211,12 +210,6 @@ static inline s32 Ovl1E8Ok(void) {
     }
     return 0;
 }
-extern void Memory_Delete(void *);
-
-extern void Memory_Delete(void *);
-
-void *Memory_New(u32);
-void *Task_Start(void *, void *, s32);
 
 #pragma dont_inline on
 
@@ -225,11 +218,6 @@ void *Task_Start(void *, void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" void Task_Kill(void *);
-
-#pragma cplusplus reset
 
 #pragma pool_data on
 
@@ -294,8 +282,6 @@ static inline s32 Digits2E15DC(s32 x) {
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
-
-void Task_Kill(void *);
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -403,9 +389,6 @@ void *MatchLoad_GetCrew(void *);
 
 #pragma dont_inline reset
 
-void *Memory_New(u32);
-void *Task_Start(void *, void *, s32);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -459,13 +442,6 @@ void *Task_Start(void *, void *, s32);
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
-#pragma cplusplus on
-extern "C" void *Memory_New(u32);
-extern "C" void Task_Kill(void *);
-extern "C" void *Task_Start(void *, void *, s32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -663,8 +639,6 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 
 #pragma cplusplus on
 extern "C" {
-void *Memory_New(u32);
-void Task_Kill(void *);
 }
 
 extern "C" {
@@ -780,8 +754,6 @@ extern "C" {
 
 #pragma pop
 #pragma cplusplus reset
-
-extern void Task_Kill(void *);
 
 #pragma pool_data on
 
@@ -1062,7 +1034,6 @@ void *SceneParty_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 #pragma cplusplus on
-extern "C" void *Memory_NewArray(u32);
 extern "C" void *DressedFieldModel_New(void *, s32);
 typedef struct { s32 v[4]; } T4_31F1CC;
 typedef struct { s32 v[5]; } T5_31F1CC;
@@ -1660,7 +1631,6 @@ extern "C" void SceneParty_ShowPitcherAlone(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void *Task_Start(void *, void *, s32);
 extern void *MatchIntro_Create(void *, void *);
 /* Creates the opening scene of a match, the only one there can be. */
 void *MatchIntro_New(void *arg0, void *arg1) {
@@ -1682,7 +1652,6 @@ void *MatchIntro_New(void *arg0, void *arg1) {
 /* Takes the opening scene of a match away. */
 void MatchIntro_Delete(void) {
     extern void* lbl_1_bss_12008[];
-    extern void Task_Kill(void*);
     if (lbl_1_bss_12008[0] != 0) {
         if (lbl_1_bss_12008[0] != 0) {
             Task_Kill(lbl_1_bss_12008[0]);

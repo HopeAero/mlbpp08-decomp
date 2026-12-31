@@ -1,5 +1,10 @@
 /* Functions from 0x005ED614 to 0x005EE9B4 of ovl_main. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "unk8003E330.h"
 #include "pair.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
@@ -14,7 +19,6 @@ extern void *SeasonPictureFrame_Destroy(void *, s32);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 #define OBJ62B680_DEFINED
 #pragma cplusplus reset
@@ -32,7 +36,6 @@ public:
     char sub[4];
 };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 #pragma cplusplus on
 class Obj5ED9EC {
 public:
@@ -120,8 +123,6 @@ public:
 typedef void (Obj60A7B0::*Obj60A7B0Fn)();
 #pragma cplusplus reset
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 #define VCALL(o, off) (*(void (**)(void *, int))((u8 *)*(void **)(o) + (off)))
 
 extern void *PaletteWindowHolder_Destroy(void *, int);
@@ -166,7 +167,6 @@ extern "C" void *SeasonPicture_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void *SeasonPictureTitle_New(void *context);
 extern "C" void *Node_AddChild();
-extern "C" void Task_Start(void *, void *, s32);
 struct V5ED744 { virtual ~V5ED744(); };
 struct W5ED744 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual ~W5ED744(); };
 struct C5ED744 { void upd(); };
@@ -429,7 +429,6 @@ extern void Memory_DestroyHolder(void *, s32);
 extern void SeasonPictureBack_Destroy(void *, s32);
 extern void SeasonPictureBack_Build(void *);
 extern void *Node_AddChild();
-extern void Task_Start(void *, void *, s32);
 extern void NodeHolder_Set(void *, void *);
 extern void NodeHolder_Get(void *);
 extern void *PaletteWindow_New(void);
@@ -581,8 +580,6 @@ extern void Pane_UpdateMatrix(void);
 extern void Pane_ClearChanged(void);
 extern void Pane_StartClip(void);
 extern void Pane_EndClip(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 
 void SeasonPictureFigure_SetLeaving(u8 *arg0, s32 arg1) {
     f32 v;

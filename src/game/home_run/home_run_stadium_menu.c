@@ -1,5 +1,8 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void *gInjuryScene[];
@@ -9,12 +12,10 @@ extern void PlayerTable_ClearTables(void);
 extern void Roster_ClearTables(void);
 extern void Lineup_ClearTables(void);
 extern void *memset(void *, int, u32);
-extern void Memory_Delete(void *);
 
 typedef struct { u32 w[12]; } Blk30_33BAD8;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 
-extern void *Memory_New(u32);
 
 extern void *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
@@ -42,8 +43,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 }
 #pragma cplusplus reset
 
-extern void *Memory_NewInHeap(s32, s32);
-extern void *Task_Start(void *, void *, s32);
 /* split prep (CpuField_Reset): */
 void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
@@ -72,7 +71,6 @@ struct VObj3334CC {
 };
 
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 
 #pragma use_lmw_stmw on
 
@@ -133,10 +131,8 @@ void *HomeRunStadiumMenu_GetChosen(void *arg0) {
 
 extern void* gHomeRunMode[];
 extern u8 gMem1Heap[];
-extern void *Heap_Alloc(void *, s32, s32);
 extern void *memset(void *, int, u32);
 s32 HomeRunMode_AllocateMemory(void) {
-    extern void Memory_Free(void*);
     if (gHomeRunMode[0] != 0) {
         Memory_Free(gHomeRunMode[0]);
         gHomeRunMode[0] = 0;
@@ -148,7 +144,6 @@ s32 HomeRunMode_AllocateMemory(void) {
     return 1;
 }
 void HomeRunMode_FreeMemory(void) {
-    extern void Memory_Free(void*);
     if (gHomeRunMode[0] != 0) {
         Memory_Free(gHomeRunMode[0]);
         gHomeRunMode[0] = 0;
@@ -212,7 +207,6 @@ void *InjuryScene_Open(void *arg0, void *arg1) {
 
 void InjuryScene_Close(void) {
     extern void* gInjuryScene[];
-    extern void Task_Kill(void*);
     if (gInjuryScene[0] != 0) {
         if (gInjuryScene[0] != 0) {
             Task_Kill(gInjuryScene[0]);
@@ -277,7 +271,6 @@ extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 void *lbl_1_data_126278[56] = {
     0, 0, (void *)HomeRunStadiumMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)HomeStadiumMenu_Release, (void *)HomeStadiumMenu_Init, (void *)Screen_AreFilesReady,

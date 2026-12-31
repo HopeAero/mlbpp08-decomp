@@ -1,5 +1,12 @@
 /* Functions from 0x00224BD0 to 0x0022B43C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma merge_float_consts on
 
@@ -37,16 +44,11 @@ extern s32 tbl22A_5FC90[10] ;
 extern void *lbl_1_data_5FEE0[];
 extern s32 lbl_1_data_5FD58[];
 extern s32 lbl_1_bss_BA38[];
-extern void UpdateTask_Destroy(void*, int);
-extern void Memory_Delete(void*);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 void *TrainingCards_Create(void *, void *, void *);
 extern void Sound_Post(s32);
 extern void fn_800224D4(void *, s32);
 extern void TrainingCards_SetFailureSignVisible(u8 *, s32);
 extern void TrainingCards_PulseFailureSign(u8 *);
-extern s32 Engine_GetPad(void);
 extern s32 PadManager_IsMotorEnabled(void);
 extern void Input_StartRumbleWithStrength(s32, s32, f32);
 extern s32 Input_IsAcceptPressed(s32);
@@ -111,11 +113,9 @@ namespace qBA58 { extern "C" StateBA58 lbl_1_bss_BA58; }
 
 #pragma cplusplus on
 extern "C" {
-extern void Screen_AttachNode(void *, void *);
 extern void *SurfBuilder_Create(u32);
 extern void SurfBuilder_AddGroup(int, int, int);
 extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern void Layout_LoadPoint(f32 *, void *, void *);
 extern void Vec_Subtract(f32 *, void *, void *);
 extern void Pane_SetPos(void *, f32 *);
@@ -170,7 +170,6 @@ void *TrainingCards_Open(void *arg0, void *arg1, void *arg2) {
     return lbl_1_bss_BA30[0];
 }
 extern void *lbl_1_data_5FD38[];
-extern void UpdateTask_Create(void *);
 void TrainingCards_DealCards(u8 *);
 void TrainingCards_CopyResult(u8 *, u8 *);
 s32 TrainingCards_ListAilments(u8 *);
@@ -384,7 +383,6 @@ void* TrainingCards_Destroy(void* arg0, int arg1) {
 void TrainingCards_ForgetChild(void *arg0, void *arg1) {
     s32 fn_1_B84E0(void *);
     void Task_GetCaller(void);
-    void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         Task_GetCaller();
     }
@@ -407,7 +405,6 @@ extern void TrainingCards_UpdateBonusSign(u8 *);
 #pragma dont_inline on
 extern void TrainingCards_Update(u8 *arg0);
 extern void TrainingCards_Release(void);
-extern void UpdateTask_TryCast(void);
 s32 digitJoints_227468_5FC48[3][4] = {
     { 0x4005cae0, 0x4005cae4, 0x4005cae8, 0x4005caec },
     { 0x4005caf0, 0x4005caf4, 0x4005caf8, 0x4005cafc },
@@ -689,7 +686,6 @@ s32 TrainingCards_ShowFailure(u8 *arg0) {
     return Input_IsAcceptPressed(0);
 }
 
-extern void Node_SetChildrenAlpha(void *, f32);
 s32 TrainingCards_FadeOut(u8 *arg0) {
 
     TrainingCards_PulseFailureSign(arg0);
@@ -751,12 +747,9 @@ extern "C" f32 TrainingCards_MeasureGauge(void *);
 extern "C" s32 TrainingCards_HasBonus(u8 *);
 extern "C" void TrainingCards_LoadPalette(void *, s32 *, s32);
 extern "C" u8 Player_GetMainPosition(void *);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void *SurfBuilder_Create(u32);
 extern "C" void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Node_SetAlpha(void *, f32);
-extern "C" void Node_SetAlphaTree(void *, f32);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void Picture_SetPalettes(void *, void *);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
@@ -1081,7 +1074,6 @@ extern "C" void TrainingCards_SetNumbersVisible(void *arg0, s32 arg1) {
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 extern "C" void TrainingCards_LoadPalette(void *, s32 *, s32);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void *SurfBuilder_Create(u32);
 extern "C" void TrainingCards_DrawPoints(Scene_227468 *self, u8 num, s32 idx) {
@@ -1909,7 +1901,6 @@ s32 TrainingCards_HasBonus(u8 *arg0) {
 }
 
 extern s32 FileData_LoadPalette(void *, s32);
-extern void *Engine_GetFiles(void);
 extern s32 FileLoader_GetFileSize(void *, s32);
 extern s32 FileLoader_RequestInto(void *, s32, s32, s32);
 extern void FileLoader_Release(void *, s32);
@@ -2036,7 +2027,6 @@ s32 lbl_1_bss_BA40[2];
 s32 lbl_1_bss_BA38[2];
 void * lbl_1_bss_BA30[2];
 
-extern void UpdateTask_OnMessage(void *, void *);
 void *lbl_1_data_5FEE0[8] = {
     0, 0, (void *)SuccessBackground_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)SuccessBackground_CheckLoaded, (void *)SuccessBackground_Release, 0
 };

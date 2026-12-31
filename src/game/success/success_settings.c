@@ -1,24 +1,24 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void *SuccessTalk_Get(void);
 extern s16 lbl_1_bss_93F0;
 extern s16 lbl_1_bss_93EE;
-extern void *SurfBuilder_Create(s32);
-extern void *SurfBuilder_Build(void *, s32);
 extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
-extern void UpdateTask_Create(void *);
 extern u8 gSuccessTrainingTable[];
 extern s32 SuccessTraining_CalcInjuryRate(s32);
 s32 SuccessTraining_CanGetHurt(void);
 extern void FileList_Load(void *);
-extern void Picture_Load(void *, s32, s32);
 extern void SuccessWindow_AddTitleBar(void *, void *);
 extern u8 lbl_1_bss_BA58[];
 void *SuccessStage_Get(void);
 extern void Task_Kill(s32);
-extern void Memory_Delete(void *);
-extern void UpdateTask_Destroy(void *, int);
 extern void *gSuccessSettings;
 extern void *SuccessSettings_Create(void *, void *);
 extern void Math_ClearVec4(void *);
@@ -33,11 +33,8 @@ struct Flags58 { u8 a : 8; };
 extern s32 gSuccessPhase;
 extern u8 *gGameState;
 s32 SuccessSettings_Slide(u8 *arg0);
-extern void Engine_GetPad(void);
 extern s32 PadManager_IsMotorEnabled(void);
 extern void SuccessSettings_PlaceCursor(void *);
-extern void Node_SetAlpha(void *, f32);
-extern void Picture_SetData(void *, void *);
 extern const f32 lbl_1_rodata_14D08;
 extern const f32 lbl_1_rodata_14D0C;
 extern s32 Layout_CopyPoint(f32 *, s16 *);
@@ -47,14 +44,10 @@ void *SuccessSettings_OpenSaveQuestion(void *arg0);
 void* SuccessSettings_GetSaveQuestion(void);
 int SuccessSettings_WasSaveCancelled(void);
 
-extern void Memory_Delete(void *);
-extern void *Memory_NewInHeap(s32, s32);
-
 extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 
 extern u8 lbl_1_bss_E850[4];
 extern void *gSuccessCongrats[];
-extern void *Memory_New(u32);
 extern void *Task_Start(void *, void *, s32);
 extern s32 SuccessItem_IsOwned(void *, int);
 extern s32 Rand_Range(s32);
@@ -73,8 +66,6 @@ extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
-
-extern void Picture_Create(void *);
 
 #pragma dont_inline on
 
@@ -97,8 +88,6 @@ extern "C" void Math_CopyVec4_F118(void *, void *);
 
 #pragma cplusplus reset
 
-extern "C" void *Memory_NewInHeap(s32, s32);
-
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -110,13 +99,6 @@ extern "C" void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
-extern void Memory_Delete(void*);
-
-#pragma cplusplus on
-extern "C" void UpdateTask_OnMessage(void *, void *);
-
-#pragma cplusplus reset
 
 extern void Quad_Destroy(void *, int);
 
@@ -352,7 +334,6 @@ static inline void fn_1_1B8454_place(fn_1_1B8454_self *self, fn_1_1B8454_layout 
 
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -369,7 +350,6 @@ extern void *Memory_NewInHeap(s32, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -404,7 +384,6 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw off
@@ -417,8 +396,6 @@ extern void *Memory_NewInHeap(s32, s32);
 
 #pragma opt_propagation reset
 
-void Memory_Delete(void *);
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -426,8 +403,6 @@ void Memory_Delete(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-extern void Memory_Delete(void *);
 
 extern void Sound_Post(s32);
 
@@ -884,7 +859,6 @@ extern void SuccessSettings_WaitExit(void *);
 /* Closes the settings screen of Success. */
 void *SuccessSettings_Destroy(void *arg0, s32 arg1) {
     extern void Quad_Destroy(void *, int);
-    extern void UpdateTask_Destroy(void *, int);
     if (arg0 != 0) {
         gSuccessSettings = 0;
         Quad_Destroy((u8 *)arg0 + 0xA0, -1);
@@ -898,7 +872,6 @@ void *SuccessSettings_Destroy(void *arg0, s32 arg1) {
 void SuccessSettings_ForgetChild(void *arg0, void *arg1) {
     extern s32 fn_1_B84E0(void *);
     extern void *Task_GetCaller(void);
-    extern void UpdateTask_OnMessage(void *, void *);
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
         p = Task_GetCaller();
@@ -1959,7 +1932,6 @@ void* SuccessTraining_Get(void) { return gSuccessTraining[0]; }
 
 /* Sets up a training session. */
 void *SuccessTraining_Create(void *arg0) {
-    extern void UpdateTask_Create(void *);
     UpdateTask_Create(arg0);
     M2C_FIELD(arg0, void **, 0x0) = lbl_1_data_471B0;
     M2C_FIELD(arg0, u8 *, 0x40) = 0;
@@ -1982,7 +1954,6 @@ void* SuccessTraining_Destroy(void* arg0, int arg1) {
 void SuccessTraining_ForgetChild(void *arg0, void *arg1) {
     extern s32 fn_1_B84E0(void *);
     extern void *Task_GetCaller(void);
-    extern void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         if (Task_GetCaller() == M2C_FIELD(arg0, void **, 0x38)) {
             M2C_FIELD(arg0, void **, 0x38) = 0;
@@ -2618,7 +2589,6 @@ s32 SuccessTraining_CanGetHurt(void) {
 }
 
 s32 SuccessTraining_CanGetHurt(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_47190[8] = {
     0, 0, (void *)SuccessSettings_Destroy, (void *)UpdateTask_TryCast, (void *)SuccessSettings_ForgetChild,
     (void *)SuccessSettings_Update, (void *)SuccessSettings_Release, 0

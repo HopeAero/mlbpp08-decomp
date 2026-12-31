@@ -1,5 +1,6 @@
 /* Functions from 0x0058801C to 0x00594014 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #include "pair.h"
 #pragma pack(push, 2)
 #pragma pack(pop)
@@ -12,11 +13,9 @@ extern s32 LastSeason_GetRunsBattedIn(s32);
 extern s32 LastSeason_GetAverage(s32);
 extern void *LeagueBests_Init(void *);
 extern s32 LeagueBests_Copy(u32 *, u32 *);
-extern void Memory_Delete(void *);
 void *Season_GetMode(void);
 u32 LeagueBests_CalcBatterScore(void *, s32, s32);
 void LeagueBests_Fill(void *, s32);
-extern void *Memory_New(u32);
 void *PerformanceScore_Init(void *);
 extern void *memset(void *, int, unsigned long);
 #pragma cplusplus on

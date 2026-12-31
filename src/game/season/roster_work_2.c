@@ -1,5 +1,6 @@
 /* Functions from 0x005D4B68 to 0x005D4D5C of ovl_main. */
 #include "common.h"
+#include "engine/memory.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -41,7 +42,6 @@ struct Obj5DAE4C {
 typedef void (Obj5DAE4C::*Obj5DAE4CFn)();
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 
 extern const f32 lbl_1_rodata_3D370[];
 extern u32 Engine_GetTick(void);

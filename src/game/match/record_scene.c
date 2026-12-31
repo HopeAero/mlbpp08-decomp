@@ -1,12 +1,15 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
-void UpdateTask_Destroy(void *, s32);
-void Memory_Delete(void *);
 /* One result to enter in the records: two values, each tried in two tables. */
 typedef struct Record52A088 {
     u16 id;
@@ -61,9 +64,7 @@ extern void *fn_800222A0(void *);
 extern void fn_1_A3CB4(void);
 #pragma pack(push, 2)
 #pragma pack(pop)
-extern void *Task_Start(void *, void *, s32);
 extern void Vec_Subtract(void *, void *, void *);
-extern void *Memory_New(u32);
 extern void Vec_NormalizeSelf(void *);
 #pragma cplusplus on
 struct Vec4A16 {
@@ -79,8 +80,6 @@ extern void *gStadium;
 
 typedef struct { u8 pad[0x29]; u8 cnt; } Ent532;
 extern Ent532 *gMatch;
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void *Ballpark_GetStadium(void);
 
 #pragma use_lmw_stmw on
@@ -259,7 +258,6 @@ void *RecordScene_Open(void *arg0, void *arg1) {
 
 void RecordScene_Close(void) {
     extern void* gRecordScene[];
-    extern void Task_Kill(void*);
     if (gRecordScene[0] != 0) {
         if (gRecordScene[0] != 0) {
             Task_Kill(gRecordScene[0]);
@@ -624,8 +622,6 @@ extern void FieldScene_CreateCamera(void);
 extern void FieldScene_CreateLights(void);
 extern void FieldScene_WaitFiles(void);
 extern void FieldScene_UpdateLeave(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_145524[15] = {
     0, 0, (void *)RecordScene_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState, (void *)RecordScene_Release,
     (void *)FieldScene_CreateNodes, (void *)FieldScene_CreateCamera, (void *)FieldScene_CreateLights, (void *)RecordScene_Build, (void *)RecordScene_RequestFiles,

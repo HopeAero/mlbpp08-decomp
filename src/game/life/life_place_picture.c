@@ -1,30 +1,24 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern void Picture_Create(void *);
 extern void Pane_Draw(void *);
-extern void Memory_Delete(void *);
-extern void Picture_Destroy(void *, s32);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern void SurfBuilder_Clear(void *);
 extern void* lbl_1_data_13C8F8[68];
 s32 Life_GetSpouse(void);
 
-extern void Screen_AttachNode(void *, void *);
-extern void *Memory_New(u32);
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 struct V498FA8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(void *); };
 struct V499050 { virtual void vf08(s32 flag); };
@@ -96,7 +90,6 @@ static s32 s13C8F8_anims[42] = {
 static s32 s13C8F8_modeAnims[6] = {
     0x40000628, 0x4000072C, 0x40000830, 0x40000934, 0x40000A38, 0x40000B3C
 };
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void LifePlacePicture_SetPlace(u8 *arg0, s32 arg1);
 class Obj4990E4 { public: virtual ~Obj4990E4(); };
 /* Prepares the picture of the place of a talk. */
@@ -171,9 +164,6 @@ void *LifePlacePicture_GetFile(s32 arg0) {
 #pragma cplusplus on
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 void *lbl_1_data_13CA60[16] = {

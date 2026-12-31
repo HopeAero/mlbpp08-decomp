@@ -1,7 +1,9 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
 #include "engine/2d/pane.h"
-extern void Node_SetAlpha(void *, f32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -30,8 +32,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
 extern void *FileData_LoadTexture(s32, u32);
 extern void *FileData_LoadPalette(s32, u32);
 extern void *Surf_Create(s32, void *, s32, void *, s32);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_SetData(void *, void *);
 #pragma cplusplus on
 struct VObjB8094Cls {
     virtual void vf08();
@@ -63,7 +63,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
 extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern s32 Input_GetControllerType(s32);
@@ -107,8 +106,6 @@ extern u8 *gMatch;
 extern "C" void *FileData_LoadTexture(s32, u32);
 extern "C" void *FileData_LoadPalette(s32, u32);
 extern "C" void *Surf_Create(s32, void *, s32, void *, s32);
-extern "C" void Picture_SetAutoPos(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 
 #pragma cplusplus reset
 
@@ -358,8 +355,6 @@ extern "C" void *PlayerPlate_New(void *, s32);
 
 #pragma dont_inline reset
 
-s16 *Layout_GetPlace(s32, s32);
-extern void Picture_SetData(void *, void *);
 extern void Math_CopyVec4_F118(void *, void *);
 extern void Vec_Subtract(void *, void *, void *);
 
@@ -472,11 +467,6 @@ void ModeLoader_FreeModule(u8 *arg0);
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-extern "C" void Picture_SetData(void *, void *);
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -488,8 +478,6 @@ extern "C" void Picture_SetData(void *, void *);
 #pragma opt_propagation reset
 extern u8 *gMatch;
 extern u8 *gAtBat;
-s16 *Layout_GetPlace(s32, s32);
-void Picture_Load(void *, s32, s32);
 
 #pragma cplusplus reset
 
@@ -1220,8 +1208,6 @@ extern s32 Practice_IsFielding(void);
 #pragma cplusplus reset
 
 extern "C" void RunnerBoxes_Destroy(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 const f32 lbl_1_rodata_9B48[14] = {
     114.753685f, 34.07157f, -78.57531f, -262.0f, -114.753685f, 184.74706f, 0.20556f, -204.32664f, -408.0f,
     -184.74706f, 94.0f, 64.0f, 79.0f, 50.0f

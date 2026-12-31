@@ -1,9 +1,14 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 extern void Node3D_SetUniformScale(void *, f32);
 extern f32 Angle_WrapOnce(f32);
 extern void Node3D_SetRotationZ(void *, f32);
-extern void Node_SetAlpha(void *, f32);
 extern void Node3D_SetChanged(void *, s32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
@@ -31,11 +36,8 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern void *FileData_LoadTexture(s32, u32);
 extern void *FileData_LoadPalette(s32, u32);
-extern void Picture_SetData(void *, void *);
 #pragma cplusplus on
 struct VObjB8094Cls {
     virtual void vf08();
@@ -43,7 +45,6 @@ struct VObjB8094Cls {
     virtual void vf10(int);
 };
 #pragma cplusplus reset
-extern void* Task_Start(void*, void*, s32);
 extern void *ReplayWipe_Create(void *);
 extern void ReplayWipe_Build(void *, void *);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -68,13 +69,8 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, s32);
-extern void Memory_Delete(void *);
 extern u8 *gMatch;
-extern void *Memory_New(u32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void UpdateTask_Destroy(void*, int);
-extern void *UpdateTask_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -104,7 +100,6 @@ extern "C" f32 Math_SinFloat(f32);
 
 #pragma cplusplus reset
 
-extern void *UpdateTask_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -121,7 +116,6 @@ extern void *UpdateTask_Create(void *);
 #pragma cplusplus on
 extern "C" void *FileData_LoadTexture(s32, u32);
 extern "C" void *FileData_LoadPalette(s32, u32);
-extern "C" void Picture_SetData(void *, void *);
 
 #pragma cplusplus reset
 
@@ -209,7 +203,6 @@ extern void Scene_Destroy(void *, s32);
 #pragma cplusplus reset
 #pragma function_align reset
 
-extern void Screen_AttachNode(void *, s32);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -391,7 +384,6 @@ extern void SurfBuilder_AddGroup(void *, s32, s32);
 #pragma dont_inline reset
 
 extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 
 #pragma cplusplus on
 extern "C" s32 Match_IsSeasonMode(void);
@@ -511,7 +503,6 @@ extern s32 Match_IsSeasonMode(void);
 
 #pragma cplusplus on
 extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 
 #pragma cplusplus reset
 
@@ -541,7 +532,6 @@ extern "C" void *ReplayWipe_New(void *arg0, void *arg1) {
 }
 
 extern "C" void *lbl_1_data_F608[];
-extern "C" void *UpdateTask_Create(void *);
 extern "C" void *Scene_Init(void *);
 extern "C" void *Camera_Create(void *);
 extern "C" void Quad_Create(void *);
@@ -786,13 +776,11 @@ extern "C" Color_B61B8 *Math_SetVec4(Color_B61B8 *, f32, f32, f32);
 extern "C" Color_B61B8 *Math_SetRect(Color_B61B8 *, f32, f32, f32, f32);
 extern "C" void Quad_SetCornerColor(void *, s32, Color_B61B8 *);
 extern "C" void Quad_SetRect(void *, Color_B61B8 *);
-extern "C" void Node_SetChildrenAlpha(void *, f32);
 extern "C" void Quad_Destroy(void *, s32);
 extern "C" void Node3D_SetX(void *, f32);
 extern "C" void Node3D_SetY(void *, f32);
 extern "C" void Node3D_SetRotationZ(void *, f32);
 extern "C" void Node3D_SetUniformScale(void *, f32);
-extern "C" void Node_SetAlpha(void *, f32);
 extern "C" f32 Math_SinFloat(f32);
 extern "C" void Quad_SetX(u8 *, f32);
 extern "C" void Quad_SetY(u8 *, f32);
@@ -1066,7 +1054,6 @@ f32 Math_CosFloat(f32 arg0) {
     return cos(arg0);
 }
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void Camera_SetLookAt(void *, Color_B61B8 *, Color_B61B8 *, Color_B61B8 *);
 extern "C" void *TexQuad_New(void *, void *, void *, s32, Color_B61B8 *, Color_B61B8 *, Color_B61B8 *, Color_B61B8 *);
 extern "C" void TexQuad_SetIgnoreParent(void *, s32);
@@ -1097,11 +1084,11 @@ extern "C" void ReplayWipe_Build(void *arg0, void *parent) {
     s32 i, j;
     void *image;
     void *palette;
-    Screen_AttachNode(&self->view, (s32)parent);
-    Screen_AttachNode(&self->camera, (s32)&self->view);
+    Screen_AttachNode(&self->view, (void *)parent);
+    Screen_AttachNode(&self->camera, (void *)&self->view);
     Camera_SetLookAt(&self->camera, Math_SetVec4(&eye, 0.0f, 0.0f, 1400.0f), Math_SetVec4(&target, 0.0f, 0.0f, -1.0f), Math_SetVec4(&up, 0.0f, 1.0f, 0.0f));
     self->camera.show(0);
-    Screen_AttachNode(&self->back, (s32)&self->camera);
+    Screen_AttachNode(&self->back, (void *)&self->camera);
     Quad_SetRect(&self->back, Math_SetRect(&rect, 0.0f, 0.0f, 512.0f, 448.0f));
     Quad_SetCornerColor(&self->back, 0, Math_SetFourFloats(&back0, 0.0f, 0.2f, 0.4f, 1.0f));
     Quad_SetCornerColor(&self->back, 1, Math_SetFourFloats(&back1, 0.0f, 0.2f, 0.4f, 1.0f));
@@ -1110,21 +1097,21 @@ extern "C" void ReplayWipe_Build(void *arg0, void *parent) {
     self->titleImage = (Image_B61B8 *)SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->titleImage, 0x84F, 0x40000948);
     SurfBuilder_AddGroup(self->titleImage, 0x84F, 0x40000BC8);
-    Screen_AttachNode(&self->title, (s32)&self->camera);
+    Screen_AttachNode(&self->title, (void *)&self->camera);
     Picture_SetData(&self->title, SurfBuilder_Build(self->titleImage, 1));
     self->upperImage = (Image_B61B8 *)SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->upperImage, 0x84F, 0x40000C80);
-    Screen_AttachNode(&self->upper, (s32)&self->camera);
+    Screen_AttachNode(&self->upper, (void *)&self->camera);
     Picture_SetData(&self->upper, SurfBuilder_Build(self->upperImage, 1));
     self->lowerImage = (Image_B61B8 *)SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->lowerImage, 0x84F, 0x40000D38);
-    Screen_AttachNode(&self->lower, (s32)&self->camera);
+    Screen_AttachNode(&self->lower, (void *)&self->camera);
     Picture_SetData(&self->lower, SurfBuilder_Build(self->lowerImage, 1));
     {
     image = FileData_LoadTexture(0x84F, 0x40000D60);
     palette = FileData_LoadPalette(0x84F, 0x40001FA0);
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(&self->ray[i], (s32)&self->camera);
+        Screen_AttachNode(&self->ray[i], (void *)&self->camera);
         for (j = 0; j < 4; j++) {
             cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -1143,7 +1130,7 @@ extern "C" void ReplayWipe_Build(void *arg0, void *parent) {
     image = FileData_LoadTexture(0x84F, 0x40006220);
     palette = FileData_LoadPalette(0x84F, 0x4000A460);
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(&self->ring[i], (s32)&self->camera);
+        Screen_AttachNode(&self->ring[i], (void *)&self->camera);
         for (j = 0; j < 4; j++) {
             Color_B61B8 d, c, b, a;
             cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -1164,7 +1151,7 @@ extern "C" void ReplayWipe_Build(void *arg0, void *parent) {
     image = FileData_LoadTexture(0x84F, 0x4001AB80);
     palette = FileData_LoadPalette(0x84F, 0x40022DC0);
     for (s32 i = 0; i < 2; i++) {
-        Screen_AttachNode(&self->plate[i], (s32)&self->camera);
+        Screen_AttachNode(&self->plate[i], (void *)&self->camera);
         for (s32 j = 0; j < 3; j++) {
             Color_B61B8 d, c, b, a;
             cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -1184,7 +1171,7 @@ extern "C" void ReplayWipe_Build(void *arg0, void *parent) {
     }
     for (i = 0; i < 2; i++) {
         u8 emblem;
-        Screen_AttachNode(&self->emblem[i], (s32)&self->plate[i]);
+        Screen_AttachNode(&self->emblem[i], (void *)&self->plate[i]);
         Node3D_SetIgnoreParent(&self->emblem[i], 0);
         u8 *team = *(u8 **)(gMatch + i * 0x89C + 0xF6C);
         if (team != 0) {
@@ -1268,7 +1255,7 @@ extern "C" void ReplayWipe_Build(void *arg0, void *parent) {
     }
     void *leafImage = FileData_LoadTexture(0x84F, 0x4000E6E0);
     void *leafPalette = FileData_LoadPalette(0x84F, 0x40012920);
-    Screen_AttachNode(&self->leaf, (s32)&self->camera);
+    Screen_AttachNode(&self->leaf, (void *)&self->camera);
     for (s32 i = 0; i < 9; i++) {
         Color_B61B8 d, c, b, a;
         cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -1295,7 +1282,6 @@ void Quad_SetAngle(u8 *arg0, f32 arg1) {
     Node3D_SetChanged(arg0 + 0x160, 1);
 }
 
-void Node_SetAlpha(void *, f32);
 /* Sets how see-through a picture of a menu scene is. */
 void Screen_SetQuadAlpha(u8 *arg0, f32 f) {
     Node_SetAlpha(arg0 + 0x160, f);
@@ -1341,8 +1327,6 @@ s32 ReplayWipe_IsCovering(u8 *arg0) {
     return !(*(f32 *)(arg0 + 0x1134) < 80.0f);
 }
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_F608[8] = {
     0, 0, (void *)ReplayWipe_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)ReplayWipe_Update,
     (void *)UpdateTask_End_4B1C, 0

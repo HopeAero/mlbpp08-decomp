@@ -1,5 +1,12 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 typedef struct { u32 v[2]; } Pair2E6280;
 typedef struct { u32 v[3]; } Triple2E62F4;
@@ -37,8 +44,6 @@ inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 typedef struct { s32 a, b, c; } Tri2E4E38;
 void TransferPanel_SetBlockSize(u8 *arg0, u16 arg1, u16 arg2);
 extern void TransferPanel_ShowAllPlates(void *);
-extern void Picture_Load(void *, s32, s32);
-extern void Screen_AttachNode(void *, void *);
 extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, s32, u32);
 extern void TeamMoveMenu_ShowCursors(void *);
@@ -82,7 +87,6 @@ static inline void V16D_set(V16D *d, const V12D *s) {
     d->b = s->b;
     d->c = s->c;
 }
-extern void Screen_AttachNode();
 extern void *TransferWindow_Create(u8 *, void *);
 #pragma cplusplus on
 class V2E8BB0 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); };
@@ -115,11 +119,7 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[3] = d;
 }
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
-extern void Picture_Create(void *);
 extern void *MessageWindow_Create(void *, s32, s32);
-extern void Picture_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_73FE0[];
 extern void *lbl_1_data_73FA0[];
@@ -149,7 +149,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F04[2];
 extern __declspec(section ".data") s32 lbl_1_bss_11F00;
 extern __declspec(section ".data") u32 lbl_1_bss_11EF8[9];
 extern __declspec(section ".data") u32 lbl_1_bss_11EC8[11];
-extern void *Memory_New(u32);
 /* One 0xE4-byte record; its last part has a constructor (Player_ClearAbilities) and a destructor (Traits_Destroy). */
 typedef struct { u8 pad0[0x7C]; u8 unk7C[0x68]; } Rec2ED044;
 /* The object gEditSession points to. */
@@ -167,7 +166,6 @@ typedef struct {
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -188,8 +186,6 @@ struct Outer2ED15C {
 #pragma always_inline reset
 #pragma cplusplus reset
 extern const u32 lbl_1_rodata_2585C[];
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern void *Picture_ResolveData(s32, u32);
 extern void *TransferPanel_Create(void *);
 extern void TransferPanel_SetMode(void *, void *);
@@ -208,14 +204,9 @@ static inline s32 Ovl1E8Ok(void) {
     }
     return 0;
 }
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 
-
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void Panel_SetPalette(void *, s32);
 extern "C" void *Screen_CreateButtonIcon(void *, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
@@ -228,8 +219,6 @@ static inline s32 PageDigits(s32 x) {
 
 #pragma fp_contract reset
 #pragma cplusplus reset
-
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -253,12 +242,6 @@ extern void Memory_Delete(void *);
 #pragma pool_data on
 
 #pragma pool_data reset
-
-#pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
 
 extern void __destroy_arr(void *, void *, u32, u32);
 #pragma use_lmw_stmw on
@@ -1270,7 +1253,6 @@ void TransferWindow_PlaceForDelete(u8 *arg0) {
 extern void TransferWindow_UpdateYesNoInput(void *);
 extern void TransferWindow_UpdateRemoteInput(void *);
 extern void TransferWindow_PlaceCursor(void *);
-extern void Sound_PlayEffect(void *, s32);
 extern void MessageWindow_Cancel(void *);
 extern void MessageWindow_Accept(void *);
 void TransferWindow_HandleInput(void *arg0) {
@@ -1287,8 +1269,6 @@ void TransferWindow_HandleInput(void *arg0) {
 }
 
 void TransferWindow_Cancel(void *arg0) {
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     if (*(s32 *)((char *)arg0 + 0x1C24) == 0) {
         if (*(s32 *)((char *)arg0 + 0x1C18) == 0) {
             *(s32 *)((char *)arg0 + 0x1C18) = 1;
@@ -1645,9 +1625,6 @@ extern void MessageWindow_CenterContent(void);
 extern void MessageWindow_Cleanup(void);
 extern void MessageWindow_Measure(void);
 extern void MessageWindow_Update(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

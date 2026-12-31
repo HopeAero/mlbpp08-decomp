@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -66,7 +67,6 @@ struct StackAE0C {
     s32 d[5];
 };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 
 #pragma cplusplus on
 #pragma dont_inline on

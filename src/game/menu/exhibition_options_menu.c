@@ -1,5 +1,8 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "FCE6CWidget.h"
 extern void *Match_GetCustomOptions(s32);
 extern void *Match_GetCpuCustomOptions(void);
@@ -72,8 +75,6 @@ struct V17B4B4 : V17B4B0 {
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 extern u8 *gGameState;
 extern void *gAtBat[];
 
@@ -101,7 +102,6 @@ public:
     virtual void vfF8(); virtual void vfFC();
 };
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -300,7 +300,7 @@ extern void *FileData_LoadModel(s32, s32);
 typedef struct T7541D4 { u32 a[6]; } T7541D4;
 typedef struct D7541D4 { u32 magic; u32 size; void *data; void *x; } D7541D4;
 extern "C" {
-void *Memory_New(u32); void *FileData_LoadModel(s32, s32); void ModelNode_SetModel(void *, void *);
+ void *FileData_LoadModel(s32, s32); void ModelNode_SetModel(void *, void *);
 }
 __declspec(section ".rodata") static T7541D4 tbl = {{0x40010A08, 0x40010754, 0x40010494, 0x400101D4, 0x4000BCD4, 0x400077CC}};
 #pragma inline_depth(8)
@@ -603,7 +603,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 extern u8 lbl_1_rodata_48370[];
 extern u8 lbl_1_rodata_483F8[];
 extern u8 lbl_1_rodata_48490[];

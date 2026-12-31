@@ -1,5 +1,7 @@
 /* Functions from 0x8001CE4C to 0x8001D974, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 
 #pragma cplusplus on
 struct VObj8001CF04 {
@@ -26,10 +28,6 @@ typedef struct Flags8 {
 
 extern ViewRect gPaneOrigin;
 
-extern void Node_Destroy(void *, int);
-extern void Memory_Delete(void *);
-void Node_Init(void *);
-void Node_SetDrawPass(void *, s32);
 extern void *lbl_80146A10[];
 void *OriginNode_Create(void *arg0) {
     u8 *p = arg0;
@@ -79,12 +77,8 @@ extern void Node_EndDraw(void);
 extern void Node_ClearChanged(void);
 extern void Node_UpdateMatrix(void);
 extern void Node_Insert(void);
-extern void Node_QueryType(void);
-extern void Node_SetVisible(void);
 extern void Node_Update(void);
-extern void Node_DrawEntry(void);
 extern void Node_DrawSelf(void);
-extern void Node_DrawChildren(void);
 void *lbl_80146A10[14] = {
     0, 0, (void *)OriginNode_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)OriginNode_Draw, (void *)Node_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged,

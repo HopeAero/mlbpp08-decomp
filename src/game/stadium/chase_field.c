@@ -1,5 +1,7 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
 #include "pair.h"
 /* Where each of the six panels starts, and how far it moves in a frame (3000 frames in all). */
 static const f32 slideTable[6][2] = {
@@ -15,7 +17,6 @@ static const f32 slideTable[6][2] = {
 /* the original's int to float bias constants sit among its literals (0x180, 0x198) */
 
 extern s32 lbl_1_data_1646C0[][6];
-extern void Picture_Load(void *, s32, s32);
 extern s32 Memory_New(s32);
 extern void *lbl_1_data_164BA8[];
 extern void Task_Start(s32, s32, s32);
@@ -200,7 +201,6 @@ static inline void fn_1_6E4C74_Set(u8 *arg0) {
 }
 
 static inline void fn_1_6E4C74_Show(u8 *arg0) {
-    void Picture_Load(void *, s32, s32);
     s32 i;
     for (i = 1; i <= 5; i++) {
         Picture_Load(arg0 + 0x4910 + i * 0x100, 0x946, lbl_1_data_1646C0[i][*(s32 *)(arg0 + 0x293C + i * 4)]);
@@ -211,7 +211,6 @@ static inline void fn_1_6E4C74_Show(u8 *arg0) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" {
-void Picture_Load(void *, s32, s32);
 }
 
 #pragma use_lmw_stmw reset
@@ -944,7 +943,6 @@ extern void Stadium_WaitFiles(void);
 extern void fn_1_537C5C(void);
 extern s32 fn_1_6E67EC(s32 arg0, int arg1);
 extern void fn_1_6E82F4(void);
-extern void UpdateTask_TryCast(void);
 extern void Task_QueryType(void);
 extern u8 lbl_1_data_164A58[24];
 extern u8 lbl_1_data_164A70[20];

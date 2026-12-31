@@ -1,5 +1,7 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
 #include "FCE6CWidget.h"
 u8 Match_IsLastPossibleInning(void);
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
@@ -594,8 +596,6 @@ extern s32 Match_IsLeagueMode(void);
 
 #pragma pop
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma ppc_iro_level 0
 #pragma opt_common_subs off
@@ -814,8 +814,6 @@ extern s32 Match_IsRealMatch(void);
 #pragma opt_propagation off
 
 #pragma pop
-void* Engine_GetSound(void);
-void Sound_PlayEffect(void*, s32);
 void* AtBatScene_Get(void);
 
 #pragma inline_depth(0)

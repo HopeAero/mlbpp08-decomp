@@ -1,5 +1,8 @@
 /* Functions from 0x001A1B84 to 0x001A3DA4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 
 extern void *NumberPaneList_DestroyLink(void*, int);
 extern void NumberPaneList_FreeLink(void*);
@@ -12,15 +15,12 @@ void NumberPaneList_InitLink(void *);
 extern u8 lbl_1_data_3F928[32];
 void *NumberPaneList_Create(void *);
 void *NumberPaneList_CreateItems(void *);
-extern void Memory_Delete(void*);
 extern unsigned char lbl_1_data_3F970[];
 extern unsigned char lbl_1_data_3F808[];
 extern void *BoxScoreTable_Create(void *);
 extern void *PictureList_Create(void *);
 extern void *Scene_GetManager(void);
 extern s32 Scene_GetPrevious(void *);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 void *BattingBoxScore_Create(void *);
 void *NumberPaneList_Destroy(void *, s32);
 void *PictureList_Destroy(void *, s32);
@@ -158,7 +158,6 @@ extern "C" void *NumberPaneList_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 class Node1A257C { public: virtual ~Node1A257C(); };
-extern "C" void Screen_DetachNode(void *);
 extern "C" void NumberPaneList_ClearPlace(s32 *);
 extern "C" void NumberPaneList_SetPlace(s32 *, s32 *);
 extern "C" void *NumberPaneList_GetEntry(void *);

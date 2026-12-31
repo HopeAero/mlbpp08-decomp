@@ -1,5 +1,7 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -67,7 +69,6 @@ extern u8 lbl_1_data_15495C[12], lbl_1_data_154968[12];
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 /* Object with 32 numbered child icons on a layout. */
 typedef struct Obj605F00 {
     u8 pad0[0x38];
@@ -115,7 +116,6 @@ extern void *SeasonOptions_IsDraftOn(void);
 extern void *Draft_Get(void);
 extern void *Draft_GetBoard(void *);
 extern u16 Draft_GetUserPick(void *, int);
-extern void *Memory_New(u32);
 
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -293,7 +293,6 @@ static inline S5ED744 *mk5ED744(void) {
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 extern void *TimedValue_New(void);
 #pragma dont_inline on
 
@@ -372,7 +371,6 @@ extern u8 *MessageQueue_GetDetails();
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -431,7 +429,6 @@ void TeamNameHolder_InitNull(int *arg0) {
 }
 
 extern void PlayerRowHolder_Destroy();
-extern void Memory_Delete();
 void *TradePanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         __destroy_arr((u8 *)arg0 + 0x1E0, TeamNameHolder_Destroy, 4, 2);
@@ -824,8 +821,6 @@ extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
 extern "C" void fn_1_E4D1C(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_153BE0[24] = {
     0, 0, (void *)TradePanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update, (void *)UpdateTask_End_4B1C,
     (void *)TradePanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter, (void *)TalkPanel_StartLeave,

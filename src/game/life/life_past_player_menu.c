@@ -1,5 +1,10 @@
 /* Functions from 0x00417998 to 0x004188EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #pragma cplusplus on
@@ -17,8 +22,6 @@ struct D890C_Holder {
 };
 #pragma cplusplus reset
 
-void *Memory_New(s32);
-void Memory_Delete(void *);
 void Task_Start(void *, s32, s32);
 void *LifePastPlayerMenu_Create(u8 *);
 /* Creates the menu of a finished career, with eight things to see. */
@@ -177,8 +180,6 @@ extern "C" s32 ListCursor_MoveDown(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
 extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void *LifeData_Get(void);
 extern "C" void LifeData_UsePastPlayer(void *, u8);
 extern "C" s32 Life_IsPitcher(void);
@@ -364,7 +365,6 @@ extern "C" void LifeCareerCardHolder_Set(void *, void *);
 extern "C" VObj417998 *LifeCareerCardHolder_Get(void *);
 extern "C" void LifeCareerCard_ShowCareer(void *, u16, void *, s32);
 extern "C" void *Picture_AddEmpty(void *);
-extern "C" void Picture_Load(void *, u32, u32);
 /* Adds the title of the menu of a finished career. */
 extern "C" void LifePastPlayerMenu_BuildTitle(void *arg0) {
     void *obj = Picture_AddEmpty(Screen_GetLayer(arg0, 0xC));
@@ -506,7 +506,6 @@ extern "C" void LifePastPlayerMenu_ShowHelp(u8 *arg0) {
 void LifeCareerFrameHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 /* Deletes the frame of the eight options of a past player that a screen keeps. */
 extern "C" void *LifeCareerFrameHolder_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -587,7 +586,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_134808[60] = {
     0, 0, (void *)LifePastPlayerMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)LifePastPlayerMenu_Release, (void *)LifePastPlayerMenu_Init,

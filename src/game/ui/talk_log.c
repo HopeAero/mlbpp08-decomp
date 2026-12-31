@@ -1,14 +1,17 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VDelObj { virtual ~VDelObj(); };
 #pragma cplusplus reset
 extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 
-extern void Memory_Delete(void *);
 typedef struct { s32 w[29]; } Blob27E8F4;
-extern void Screen_AttachNode(void *, void *);
 void *TalkLogList_CreateLink(void *, void *);
 extern u8 *gAtBat;
 void TalkLogList_InitLink(void *);
@@ -39,7 +42,6 @@ struct VObj27E198 {
 struct VObj27E5B4 {
     virtual void vf08(); virtual void *vf0C(); virtual void *vf10(); virtual void *vf14();
 };
-extern "C" void Screen_AttachNode(void *, void *);
 
 struct P25E {
     char pad0[0x38];
@@ -49,8 +51,6 @@ struct P25E {
 };
 typedef void (P25E::*P25EFn)(int);
 
-extern "C" void UpdateTask_Create(void *);
-extern "C" void *Task_Start(void *, void *, int);
 
 #pragma dont_inline on
 
@@ -90,12 +90,9 @@ typedef struct Unk27EF90 {
     u8 flag10 : 1;
     u8 rest : 4;
 } Unk27EF90;
-extern void UpdateTask_Destroy(void *, int);
-extern void UpdateTask_OnMessage(void *, void *);
 
 #pragma cplusplus on
 
-extern "C" s32 Memory_NewInHeap(s32, s32);
 extern "C" void *Label_Add(void *, void *, void *);
 
 struct VObj25EC40 {
@@ -271,7 +268,6 @@ static inline E265184 *get265184(H265184 *h, s32 k) {
 
 #pragma pop
 
-extern void *Task_Start(void *, void *, int);
 
 #pragma global_optimizer off
 
@@ -281,9 +277,7 @@ extern void *Task_Start(void *, void *, int);
 
 #pragma function_align reset
 
-void *Task_Start(void *, void *, int);
 
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 struct VObj2777 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
@@ -325,9 +319,7 @@ struct VObj2777 { virtual void vf08(); virtual void vf0C(); virtual void vf10(in
 
 #pragma cplusplus reset
 
-void *Task_Start(void *, void *, int);
 
-extern void Screen_AttachNode(void *, void *);
 
 #pragma cplusplus on
 extern "C" {
@@ -351,7 +343,6 @@ extern "C" {
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
 
-s32 Memory_NewInHeap(s32, s32);
 
 #pragma scheduling off
 
@@ -480,7 +471,6 @@ static inline s32 isForm27903Cb(u16 code, const u16 *forms) {
 
 #pragma cplusplus on
 extern "C" {
-void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -495,7 +485,6 @@ void Screen_AttachNode(void *, void *);
 #pragma  cplusplus on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-extern "C" void Screen_AttachNode(void *, void *);
 
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
@@ -712,7 +701,6 @@ static inline void Cb27DEA4(void *o, void *p) { ((V27DEA4b *)o)->f18(p); }
 typedef struct Q27DEA4 { f32 v[4]; } Q27DEA4 __attribute__((aligned(16)));
 struct Unk27EF90;
 void TalkLog_BuildLines(struct Unk27EF90 *);
-void Node_SetDrawPass(void *, s32);
 extern void Quad_Create(void *);
 extern void Color_SetAlpha(void *arg0, f32 arg1);
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
@@ -1200,10 +1188,8 @@ void WindowLineList_Clear(void *arg0) {
 #pragma cplusplus on
 extern "C" int WindowLineList_IsEmpty(void *);
 extern "C" void TalkLogIter_Copy(s32 *, s32 *);
-extern "C" void Node_SetDrawPass(void *, s32);
 extern "C" int TalkLogList_GetPrevLink(int* arg0);
 extern "C" s32 TalkLogList_GetNextLink(void *arg0);
-extern "C" void UpdateTask_TryCast(void);
 const u16 lbl_1_rodata_230A8 = 65535;
 
 extern "C" void TalkLog_BuildLines(Unk27EF90 *arg0) {

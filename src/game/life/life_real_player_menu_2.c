@@ -1,5 +1,10 @@
 /* Functions from 0x00415F60 to 0x00417960 of ovl_main. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct D6A40_Del {
@@ -12,7 +17,6 @@ struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 struct VObj415024 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
 };
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void fn_1_14348(void *);
 extern "C" void SeasonScreen_Refresh(void *);
 extern "C" void *LifePastFile_Get(void);
@@ -46,7 +50,6 @@ struct VObj3474C {
 };
 extern "C" VObj3474C *Season_GetMode(void);
 extern "C" Obj2C44 *Picture_AddEmpty(void *);
-extern "C" void Picture_Load(void *, s32, u32);
 extern "C" s32 Input_IsUpPressed(s32);
 extern "C" s32 Input_IsDownPressed(s32);
 #pragma cplusplus reset
@@ -65,8 +68,6 @@ void SeasonScreen_Create(void *);
 void SeasonScreen_Init(void);
 void __construct_array(void *, void *, void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
-extern void* Memory_New(u32);
-extern void Task_Start(void*, void*, s32);
 void LifePastFile_Open(void *, s32);
 void LifeAlbumMenu_SetState(void *, s32);
 M2C_UNK LifeAlbumMenu_BuildParts(void *);
@@ -75,12 +76,9 @@ void *Screen_GetLayer(void *, s32);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
 extern void SeasonScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
-void *Engine_GetSound(void);
 struct Rod29D90Ent { s32 unk0; s32 unk4; s32 unk8; };
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
 void Math_ClearVec4(void *);
-void Sound_PlayEffect(void *, s32);
 void Layout_LoadPoint(void *, s32, s32);
 void *CursorFrame_New(void *, s32);
 void Pane_SetPos(void *, void *);
@@ -123,7 +121,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" void Screen_Update(void *);
 #pragma fp_contract off
 extern "C" {
-s16 *Layout_GetPlace(s32, s32);
 }
 #pragma fp_contract reset
 #pragma cplusplus reset
@@ -145,7 +142,6 @@ void *memset(void *, int, u32);
 #pragma cplusplus on
 #pragma fp_contract off
 extern "C" {
-s16 *Layout_GetPlace(s32, s32);
 }
 #pragma fp_contract reset
 #pragma cplusplus reset
@@ -213,7 +209,6 @@ extern "C" s32 Season_GetYear(void *);
 extern "C" s32 Season_GetDayOfMonth(void *);
 extern "C" s32 Season_GetMonth(void *);
 extern "C" s32 Season_GetWeekday(void *);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 /* Builds the screen of the practice: status bar, list of drills and the player's card. */
 extern "C" void LifePracticeMenu_BuildStep(u8 *self) {
     s16 *pos;

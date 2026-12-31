@@ -1,5 +1,7 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void *gInjuryScene[];
@@ -9,20 +11,17 @@ extern void FileList_SetLoading(void *, s32);
 extern void FieldScene_Release(void *);
 extern void SceneMan_Destroy(void *, s32);
 extern void *InjuryScene_Create(void *, void *);
-extern void Memory_Delete(void *);
 
 typedef struct { u32 w[12]; } Blk30_33BAD8;
 extern void BenchPlayers_Destroy(void *, int);
 extern void RecordedCamera_Destroy(void *, int);
 extern void ModelSet_Destroy(void *, int);
-extern void UpdateTask_Destroy(void *, int);
 extern u8 *Ballpark_GetStadium(void *);
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 extern void *MatchLoad_Get(void);
 extern void *MatchLoad_GetCrew(void *);
 extern void Model_SetRotation(void *, void *);
 
-extern void *Memory_New(u32);
 
 extern void *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
@@ -65,7 +64,6 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 
 #pragma use_lmw_stmw on
 
@@ -1003,8 +1001,6 @@ extern void FieldScene_CreateCamera(void);
 extern void FieldScene_CreateLights(void);
 extern void FieldScene_WaitFiles(void);
 extern void FieldScene_UpdateLeave(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 const f32 lbl_1_rodata_26B6C[3] = { 135.0f, 0.6f, 0.0f };
 void *lbl_1_data_126384[15] = {
     0, 0, (void *)InjuryScene_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState, (void *)InjuryScene_Release,

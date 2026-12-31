@@ -1,10 +1,13 @@
 /* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 
 extern void *lbl_1_data_460[];
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void Picture_Destroy(void *, s32);
-extern void UpdateTask_Destroy(void *, s32);
 #pragma cplusplus on
 class Obj5024Cls {
 public:
@@ -33,8 +36,6 @@ struct UnkA2FCCls {
 };
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
-void* Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 struct VObj5D {
     virtual void vf00(int);
@@ -48,7 +49,6 @@ void* Pane_Create(void *);
 extern void *lbl_1_data_6E0[];
 void *Pane_Destroy(void *, int);
 void *Pane_SetPosXY(void *);
-void Screen_AttachNode(void *, s32);
 void PitchChart_AttachTo(void *, s32);
 void PitchChart_Detach(void *);
 void *PitchChart_Create(void *);
@@ -202,7 +202,6 @@ void *PitchChart_CreateIn(void *arg0, void *arg1) {
     PitchChart_Build(p, arg1);
     return p;
 }
-extern void UpdateTask_Create(void *);
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -360,26 +359,26 @@ void PitchChart_Build(void *arg0, void *arg1) {
     u8 *self = (u8 *)arg0;
     s32 i;
 
-    Screen_AttachNode(self + 0x60, (s32)arg1);
+    Screen_AttachNode(self + 0x60, (void *)arg1);
     Pane_SetRoot(self + 0x60, 0);
-    Screen_AttachNode(self + 0x140, (s32)(self + 0x60));
+    Screen_AttachNode(self + 0x140, (void *)(self + 0x60));
     Pane_SetRoot(self + 0x140, 0);
     Picture_Load(self + 0x140, 0x134, 0x400243B0);
     *(void **)(self + 0x240) = SurfBuilder_Create(0x40);
-    Screen_AttachNode(self + 0x250, (s32)(self + 0x60));
+    Screen_AttachNode(self + 0x250, (void *)(self + 0x60));
     Pane_SetRoot(self + 0x250, 0);
     Picture_SetAutoPos(self + 0x250, 0);
     for (i = 0; i < 12; i++) {
         if (i != 0) {
             *(void **)(self + i * 4 + 0x350) = SurfBuilder_Create(0x40);
-            Screen_AttachNode(self + 0x380 + i * 0x100, (s32)(self + 0x60));
+            Screen_AttachNode(self + 0x380 + i * 0x100, (void *)(self + 0x60));
             Pane_SetRoot(self + 0x380 + i * 0x100, 0);
             Picture_SetAutoPos(self + 0x380 + i * 0x100, 0);
         }
     }
     for (i = 0; i < 12; i++) {
         if (i != 0) {
-            Screen_AttachNode(self + 0xF90 + i * 0x100, (s32)(self + 0x60));
+            Screen_AttachNode(self + 0xF90 + i * 0x100, (void *)(self + 0x60));
             Pane_SetRoot(self + 0xF90 + i * 0x100, 0);
             Picture_SetAutoPos(self + 0xF90 + i * 0x100, 0);
             *(s32 *)(self + 0xF88) = FileData_LoadPalette(0x134, 0x40019CC0);
@@ -603,7 +602,7 @@ extern "C" void *GradeIcon_CreateIn(void *arg0) {
         *(s32 *)(obj + 0xE0) = -1;
     }
     if (obj != 0 && arg0 != 0) {
-        Screen_AttachNode(obj, (s32)arg0);
+        Screen_AttachNode(obj, (void *)arg0);
     }
     ((V5DF8 *)obj)->vf3C();
     return obj;
@@ -879,9 +878,6 @@ extern "C" u32 PackedPlayer_GetContact(u8 *arg0) {
 
 extern "C" void *Screen_AttachNodeAt(void *arg0, void *arg1, s32 arg2);
 extern "C" void UpdateTask_End_4B1C(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_TryCast(void);
 extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
@@ -890,8 +886,6 @@ extern "C" void Pane_UpdateMatrix(void);
 extern "C" void Pane_ClearChanged(void);
 extern "C" void Pane_StartClip(void);
 extern "C" void Pane_EndClip(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_460[8] = {
     0, 0, (void *)PitchChart_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)PitchChart_UpdateColors,
     (void *)UpdateTask_End_4B1C, 0

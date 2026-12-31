@@ -1,5 +1,6 @@
 /* Functions from 0x00158E04 to 0x00166398 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 
 #pragma cplusplus on
 class SeqOwner159 { public: u8 pad0; };
@@ -10,7 +11,6 @@ static inline void SeqStep159_call(void *owner, SeqStep159 *step) { (((SeqOwner1
 extern void *lbl_1_data_25910[];
 extern void *lbl_1_data_258F8[];
 extern void* PieceTextures_Destroy(void*, s32);
-extern void Memory_Delete(void*);
 /* Prepares what gives a piece of a character its pictures and colours when it is drawn. */
 void PieceTextures_Create(void *arg0) {
     extern void *lbl_1_data_258E0[];

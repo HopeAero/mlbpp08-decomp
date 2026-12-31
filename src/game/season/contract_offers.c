@@ -1,5 +1,10 @@
 /* Functions from 0x005C6D04 to 0x005E5DE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -92,8 +97,6 @@ extern s32 Roster_CountPlayers(void *);
 extern u32 fn_1_107A00(void *, s32, s32);
 extern int PlayerTable_IsPitcher(void *);
 int OfferRowList_Add(void *, void *);
-extern f32 Node_GetAlpha(void *);
-extern void Node_SetAlphaTree(void *, f32);
 extern void PostseasonResultBanner_SetStatus(void *, s32);
 extern void PostseasonResultBanner_SetStep(void *, s32);
 void *Season_GetMode(void);
@@ -139,9 +142,7 @@ public:
 typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
 static inline void fn_1_5D454C_set(fn_1_1B812C_vec *dst, fn_1_1B812C_vec *src) { *dst = *src; }
 extern void *lbl_1_data_1508C0[];
-extern void Memory_Delete(void *);
 extern void RosterRow_Create(void *);
-extern void UpdateTask_Create(void *);
 
 static inline f32 fn_1_5D4A7C_min(f32 a, f32 b) {
     return (a > b) ? b : a;
@@ -169,7 +170,6 @@ public:
 };
 #pragma cplusplus reset
 
-extern void *Memory_New(s32);
 #pragma cplusplus on
 class Obj5C7278 {
 public:
@@ -183,8 +183,6 @@ extern int Random_GetRange(s32, s32);
 extern void ContractRenewal_New(void);
 extern void *ContractRenewal_Get(void);
 extern void ContractRenewal_Reset();
-extern void UpdateTask_Destroy(void *, s32);
-extern void Task_Start(void *, s32, s32);
 void UpdateTask_End_4B1C(void *);
 extern void *RosterPlan_GetShared(void);
 extern void ContractRenewal_PrepareTeam(void *, s32);
@@ -282,7 +280,6 @@ extern const s32 lbl_1_rodata_3D15C; /* 150 */
 extern const s32 lbl_1_rodata_3D160; /* 100 */
 extern const s32 lbl_1_rodata_3D164; /* 100 */
 
-extern void Screen_AttachNode(void *, void *);
 extern void Pane_SetRoot(void *, s32);
 
 #pragma dont_inline on
@@ -443,7 +440,6 @@ extern "C" s32 RosterPlan_GetImportance(void *, u16);
 
 #pragma use_lmw_stmw on
 
-s32 Memory_NewInHeap(s32, s32);
 
 #pragma dont_inline on
 
@@ -1758,8 +1754,6 @@ void *OfferRowList_GetAt(void *arg0, u32 arg1) {
 
 extern void FreeAgents_ListUserPlayers(void);
 extern void WinterFreeAgents_RecordSigning(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 const u32 lbl_1_rodata_3D338[4] = { 40, 40, 20, 0 };
 void *lbl_1_data_1507F4[15] = {
     0, (void *)0xffffffff, (void *)PostseasonResultBanner_StepIdle, 0, (void *)0xffffffff, (void *)PostseasonResultBanner_StepAppear, 0, (void *)0xffffffff,

@@ -1,5 +1,7 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
 #include "FCE6CWidget.h"
 void AtBat_NotifyPitcher(void *arg0);
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
@@ -781,8 +783,6 @@ void BattingPractice_UpdateWindup(void) {
 extern void BattingPractice_InitPitchFlight(void);
 extern void fn_1_736410(void);
 extern int Pitcher_IsNotSteppingOff(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 /* Batting practice: the ball leaves the pitcher's hand. */
 void BattingPractice_ReleasePitch(void) {
     BattingPractice_InitPitchFlight();

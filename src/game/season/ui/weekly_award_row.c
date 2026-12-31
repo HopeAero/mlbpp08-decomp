@@ -1,5 +1,9 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 /* the variables, the last one first: that is how the compiler lays them out */
 u32 gPlayerPostseasonStatsFirstId[2];
 u32 gPlayerPostseasonStatsSize;
@@ -66,7 +70,6 @@ struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern void *Memory_New(u32);
 extern s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
 extern void *gWeekdayPictures[];
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
@@ -86,7 +89,6 @@ extern void Pane_SetPos();
 extern void Pane_SetRoot(void *, s32);
 extern void *Picture_AddEmpty(void);
 extern s32 Pane_SetPosXY();
-extern void Screen_AttachNode(void *, void *);
 void *TeamScoreList_MergeSort(void *, s32, s32, s32);
 #pragma cplusplus on
 class VCls5B9 {
@@ -165,7 +167,6 @@ extern u32 gSeasonSettings;
 
 extern s32 gSubstitutePositions[];
 extern void *lbl_1_data_14FE90[];
-extern void Memory_Delete(void *);
 extern void *PlayerRanking_Create(void);
 extern void PlayerSearch_ExcludeLifePlayer(void);
 typedef struct {
@@ -751,8 +752,6 @@ extern "C" void *WeekdayPicture_New(void *arg0, s32 arg1) {
     return p;
 }
 
-extern "C" void Picture_SetAutoPos(void *, s32);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void WeekdayPicture_Build(u8 *arg0) {
     VCls5BC0 *o = (VCls5BC0 *)Picture_AddEmpty();
     *(VCls5BC0 **)(arg0 + 0xDC) = o;
@@ -1121,9 +1120,6 @@ s32 Decline_RollHalfLoss(void *arg0, void *arg1) {
 }
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_TryCast(void);
 extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);

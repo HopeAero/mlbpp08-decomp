@@ -1,5 +1,12 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 static u32 cellTexts[9] = { 0x4010BF8C, 0x4010BFD4, 0x4010C01C, 0x4010C37C, 0x4010C2EC, 0x4010C334, 0x4010C49C, 0x4010C40C, 0x4010C454 };
 u32 cellFrames_144E1C[3] = { 0x400C1D7C, 0x400C1E80, 0x400C1F84 };
@@ -11,7 +18,6 @@ struct Page_5203B4;
 extern "C" void ProfilePitcherRecordMenu_BuildTable(Page_5203B4 *);
 #pragma cplusplus reset
 s32 Team_GetByListPlace();
-extern int Memory_Delete(void *);
 void Screen_AddHelpItem(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void MenuScreen_Destroy(void *, s32);
@@ -86,8 +92,6 @@ extern void MenuScreen_Build(void *);
 #pragma cplusplus on
 #pragma fp_contract off
 extern "C" {
-void Node_SetAlpha(void *, f32);
-f32 Node_GetAlpha(void *);
 }
 
 #pragma fp_contract reset
@@ -492,8 +496,6 @@ s32 Input_IsCancelPressed(s32);
 s32 Input_IsDeletePressed(s32);
 s32 Input_IsNextTabPressed(s32);
 s32 Input_IsPreviousTabPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void ScrollBar_SetPosition(void *, s32, s32);
 void ProfilePitcherRecordMenu_StartScroll(void *, s32);
 void ProfilePitcherRecordMenu_ShowVisibleRows(u8 *);
@@ -569,7 +571,6 @@ extern "C" s32 ProfilePitcherRecordMenu_GoBack(V518CCC *arg0) {
 struct Rect_520664 { f32 left, top, right, bottom; };
 extern "C" {
 void *Screen_GetLayer(void *, s32);
-void Screen_AttachNode(void *, void *);
 void fn_1_71920(void *, void *);
 void TableSlide_SetPart(void *, void *, s32);
 void *StretchBar_New(void *);
@@ -577,10 +578,6 @@ void ProfilePitcherRecordMenu_SetBar(void *, void *, s32, f32);
 void Math_ClearRect(void *);
 void *TeamCell_Create(void *, s32, s32);
 void Picture_Load(void *, s32, u32);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddGroupAt(void *, s32, u32, s16, s16);
-void SurfBuilder_AddFromFileAt(void *, s32, u32, s16, s16);
-void *SurfBuilder_Build(void *, s32);
 void Picture_SetData(void *, void *);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
@@ -838,8 +835,6 @@ extern "C" void ProfilePitcherRecordMenu_ShowVisibleRows(u8 *arg0) {
     }
 }
 #pragma cplusplus reset
-extern f32 Node_GetAlpha(void *);
-extern void Node_SetAlpha(void *, f32);
 extern void ProfilePitcherRecordMenu_ShowStat(void *arg0, void *arg1, u32 arg2, s32 arg3);
 typedef struct B521824 { u8 p[0x100]; } B521824;
 typedef struct S521824 {
@@ -1016,7 +1011,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_144E64[55] = {
     0, 0, (void *)ProfilePitcherRecordMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)ProfilePitcherRecordMenu_Release, (void *)ProfilePitcherRecordMenu_Init, (void *)Screen_AreFilesReady, (void *)ProfilePitcherRecordMenu_RequestFiles,

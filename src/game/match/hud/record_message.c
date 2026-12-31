@@ -1,5 +1,9 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void RecordMessage_AddText(u8 *arg0, u16 *arg1);
 extern void *memset(void *, int, u32);
@@ -28,8 +32,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -59,12 +61,8 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
-extern void Screen_AttachNode(void *, s32);
-extern void Memory_Delete(void *);
 extern u8 *gMatch;
 extern void *lbl_1_data_EBE8[];
-extern void *Memory_New(u32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -343,7 +341,6 @@ extern const u16 lbl_1_rodata_14CF4;
 
 #pragma dont_inline reset
 
-s16 *Layout_GetPlace(s32, s32);
 
 #pragma dont_inline on
 
@@ -492,14 +489,14 @@ void *RecordMessage_New(void *arg0) {
         p->length = 0;
     }
     if (p == 0) return 0;
-    Screen_AttachNode(p, (s32)arg0);
-    Screen_AttachNode(p->group, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
+    Screen_AttachNode(p->group, (void *)arg0);
     p->label = HelpBox_New(p->group, 0x100, 0x100);
     Pane_SetRoot(p->label, 0);
     HelpBox_SetLines(p->label, 2);
     pos = Layout_GetPlace(0xBFC, 0x40000FC0);
     Pane_SetPosXY(p->label, (f32)pos[0], (f32)pos[1]);
-    Screen_AttachNode(p->unk3D0, (s32)p->group);
+    Screen_AttachNode(p->unk3D0, (void *)p->group);
     Pane_SetRoot(p->unk3D0, 0);
     Picture_Load(p->unk3D0, 0xBFC, 0x4000104C);
     return p;
@@ -945,9 +942,6 @@ extern "C" void RecordMessage_AddNumber(void *arg0, s32 value)
 #pragma legacy_struct_alignment reset
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

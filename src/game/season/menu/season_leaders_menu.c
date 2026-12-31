@@ -1,5 +1,11 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Ptmf56E6D4 {
@@ -19,7 +25,6 @@ extern void NumberText_SetAverage(void *, s32, s32);
 extern void NumberText_SetEra(void *, s32, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
-extern void Picture_Load(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 struct Rod29D90Ent { s32 unk0; s32 unk4; s32 unk8; };
 struct Rod29F40 { struct Rod29D90Ent e[2]; };
@@ -55,9 +60,6 @@ extern void fn_1_230DD0(void *);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void fn_1_E4D1C(void *);
-extern void Memory_Delete(void *);
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 extern void fn_1_14348(void *);
 extern void AwardEntry_InitPlayerEntry(void *);
 typedef struct Unk55CDA8 {
@@ -91,13 +93,9 @@ public:
     virtual void vf38();
     virtual s32 vf3C();
 };
-extern "C" void *Memory_New(u32);
-extern "C" void Memory_Delete(void *);
 extern s32 lbl_1_data_148930[][2]; /* [1]: title, [2]: icon, [3]...: name[2][30] */
 extern const s32 rowCounts563880[];
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 extern void SeasonScreen_Destroy(void *, int);
 
@@ -473,7 +471,6 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_37C90[3] = { 3038, 831, 0 };
 extern "C" const f32 lbl_1_rodata_37C9C[1] = { 0.0f };
 extern "C" void SeasonLeadersMenu_UpdateLeaderSlide(u8 *self);
@@ -708,7 +705,6 @@ void *SeasonLeadersMenu_InitLeaderEntries(void *arg0) {
 extern "C" void *Window_New(void *);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 extern "C" void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void Window_AddText(void *, s32, s32, s32, s32);
 extern "C" void *SeasonHelpArrows_New(void *);
 extern "C" void PageArrows_MoveIconsToLayout(void *, s32, s32 *);

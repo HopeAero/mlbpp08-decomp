@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 
@@ -45,7 +46,6 @@ static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
 #pragma cplusplus reset
 extern u8 lbl_1_data_13F1F4[12];
 extern u8 lbl_1_data_13F1E8[12];
-void *Memory_NewInHeap(s32, s32);
 typedef struct Unk4D1F98 { s32 a; s32 b; u8 c0, c1, c2, c3, c4; s32 d, e, f, g, h, i, j, k, l, m, n, o; } Unk4D1F98;
 #pragma cplusplus on
 extern "C" {
@@ -80,7 +80,6 @@ void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -229,7 +228,6 @@ extern "C" {
 
 extern "C" void *DaySimulator_FindNextGame(void);
 extern "C" void *Season_GetUserTeam(void);
-extern "C" void *Memory_NewInHeap(s32, s32);
 static inline void *Get4CE1F8(void *arg0) {
     if (*((u8 *)arg0 + 0x78) != 0) {
         return DaySimulator_FindNextGame();
@@ -328,7 +326,6 @@ static inline void Vis4D2130(void **o, s32 v) { ((V4D2130 *)*o)->v10(v); }
 
 #pragma switch_tables reset
 
-void *Memory_NewInHeap(s32, s32);
 
 extern u8 lbl_1_data_13F2D8[12];
 

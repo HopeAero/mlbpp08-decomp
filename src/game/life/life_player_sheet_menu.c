@@ -1,5 +1,12 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void SeasonScreen_Create(void *);
 void LifePlayerSheetMenu_BuildFigures(u8 *);
@@ -10,8 +17,6 @@ void fn_1_441B3C();
 void LifePlayerSheetMenu_ReserveFigures(void *);
 void LifePlayerSheetMenu_RequestFigureFiles(void *);
 
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 
 void* Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
@@ -61,7 +66,6 @@ extern void SeasonScreen_Destroy(void*, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Math_ClearVec4(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void*);
 extern void *Screen_GetLayer(void *, s32);
 /* The two layout files of the screen at 0x438748, the files it loads, and the ids of its items in them. */
 extern u8 *gMatch;
@@ -94,7 +98,6 @@ extern "C" void fn_1_E4D1C(void *);
 
 extern void *lbl_1_data_1374D4[];
 extern void *LifePanelChunk_Create(void *);
-extern void *Memory_NewInHeap(s32, s32);
 extern void MenuBatterAnim_Update(void *);
 extern void MenuPitcherAnim_Update(void *);
 extern s32 Model_IsFaceSet(void *);
@@ -155,8 +158,6 @@ extern "C" V43A200 *Screen_CreatePanel(void *, s32);
 
 extern void SeasonScreen_Destroy(void*, int);
 
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -192,7 +193,6 @@ extern void Screen_Update(void *);
 #pragma cplusplus reset
 
 /* The screen, its width in pixels, and moving an item sideways by an amount. */
-extern void *Engine_GetGraphics(void);
 extern s32 Screen_GetPixelWidth(void *);
 #pragma cplusplus on
 #pragma optimization_level 3
@@ -218,7 +218,6 @@ extern s32 Screen_GetPixelWidth(void *);
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma opt_common_subs off
-extern "C" void Screen_AttachNode(void *, void *);
 
 #pragma opt_common_subs reset
 #pragma fp_contract on
@@ -234,8 +233,6 @@ extern void fn_1_E4D1C(void *);
 
 #pragma dont_inline reset
 
-extern void Picture_Destroy(void *, int);
-extern void Picture_Create(void *);
 
 
 extern void fn_1_E4D1C(void *);
@@ -367,10 +364,8 @@ s32 digitPlacesI_43E54C[2] = { 0x400851E0, 0x400851E4 };
 extern "C" {
 Place_43E54C SeasonLayout_GetPicturePosition(s32, s32);
 Place_43E54C Vec_Subtract(const Place_43E54C &, const Place_43E54C &);
-void Picture_Load(void *, s32, s32);
 void Window_AddTextArray(void *, s32, s32 *, s32, s32, s32);
 void Window_AddPictureArray(void *, s32, s32 *, s32, s32, s32);
-void Picture_SetAutoPos(void *, s32);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void NumberText_SetSymbol(void *, s32);
@@ -431,7 +426,6 @@ void Camera_Create(void *);
 void AmbientLight_Init(void *);
 void DirectionalLight_Init(void *);
 void DirectionalLight_Destroy(void *, s32);
-void Node_Init(void *);
 void ModelSet_Create(void *);
 void MenuBatterModel_Create(void *);
 void MenuBatterAnim_Create(void *);
@@ -509,7 +503,6 @@ extern void MenuPitcherAnim_Destroy(void *, s32);
 extern void MenuBatterAnim_Destroy(void *, s32);
 extern void MenuBatterModel_Destroy(void *, s32);
 extern void ModelSet_Destroy(void *, s32);
-extern void Node_Destroy(void *, s32);
 extern void AmbientLight_Destroy(void *, s32);
 extern void Camera_Destroy(void *, s32);
 extern void Scene_Destroy(void *, s32);
@@ -1763,7 +1756,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_137390[60] = {
     0, 0, (void *)LifePlayerSheetMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)LifePlayerSheetMenu_Release, (void *)SeasonScreen_Init,

@@ -1,5 +1,11 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 int Season_GetUserLeague();
@@ -55,16 +61,11 @@ struct Ptr68105CB { VObjDel44E4D4 *p; inline ~Ptr68105CB() { if (p != 0) delete 
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
 extern void Screen_SetState(void *, int);
-extern void *Task_Start(void *, void *, int);
-extern void *Memory_New(u32);
 /* lbl_1_data_15DF18 is six variables: start scale, end scale and frames of two animations */
 extern double cos(double);
 extern u32 PlayerTable_GetMainPosition(u16);
 extern u32 PlayerTable_GetBattingSide(u16);
 extern u32 PlayerTable_GetThrowingHand(u16);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
-extern void Screen_AttachNode(void *, void *);
 extern void *InsertPanel_Create(void *);
 typedef struct { s32 a, b, c; } Words3_15DE38;
 extern void *lbl_1_data_15DE50[];
@@ -75,7 +76,6 @@ extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-extern void Memory_Delete(void *);
 extern void InsertPanel_GetParent(void);
 typedef struct { char b[0x20]; } Blk20;
 extern void Awards_GetWinner(Blk20 *, int, int);
@@ -138,7 +138,6 @@ void* SeasonMessage_GetQueue(void);
 #pragma cplusplus on
 static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 
 #pragma cplusplus on
 
@@ -295,8 +294,6 @@ extern void *SeasonGrowthMenu_Destroy(void *, int);
 #pragma cplusplus on
 extern "C" void Math_SetRect(f32 *, f32, f32, f32, f32);
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Memory_New(u32);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void *Season_GetUserTeam(void);
 
 #pragma cplusplus reset
@@ -315,8 +312,6 @@ extern "C" void *Season_GetUserTeam(void);
 extern "C" s32 Input_IsDeletePressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
@@ -364,8 +359,6 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 void Math_ClearVec4(void *);
 #pragma dont_inline on
@@ -401,8 +394,6 @@ extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern void Screen_SetState(void *, int);
-extern void Sound_PlayEffect(void *, s32);
-extern void *Engine_GetSound(void);
 extern void OfficeMenu_UpdateHelp(u8 *);
 extern void *OfficeActions_GetRootNode(u8 *);
 extern u8 OfficeActions_IsSubmenuMoving(u8 *);
@@ -486,7 +477,6 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec657C18;
 
 #pragma cplusplus reset
 
-void *Memory_New(u32);
 
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
@@ -721,8 +711,6 @@ static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
 
 #pragma dont_inline reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 extern void Screen_SetState(void *, int);
 
@@ -959,8 +947,6 @@ static inline s32 v3C667A08(void *p) { return ((V667A08 *)p)->v3C(); }
 #pragma cplusplus on
 extern "C" {
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void *Text_GetSeasonText(s32, s32);
 }
 
@@ -1325,7 +1311,6 @@ void tmp_b(void *arg0, int arg1) {
     }
 }
 
-extern void Screen_AttachNode(void *, void *);
 
 #pragma use_lmw_stmw on
 
@@ -1547,8 +1532,6 @@ extern "C" void InsertPanel_IsStepDone(void);
 extern "C" void fn_1_5E2AC4(void);
 extern "C" void fn_1_5E2AC8(void);
 extern "C" void fn_1_5E2AF0(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_15DE38[3] = { 0, (void *)0xffffffff, (void *)ConfettiPanel_StepNone };
 void *lbl_1_data_15DE44[3] = { 0, (void *)0xffffffff, (void *)ConfettiPanel_StepEnter };
 void *lbl_1_data_15DE50[24] = {

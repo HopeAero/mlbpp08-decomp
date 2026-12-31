@@ -1,5 +1,11 @@
 /* Functions from 0x0003ABF8 to 0x00041234 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #pragma cplusplus on
@@ -39,7 +45,6 @@ static inline Rank3D0B0 *ChunkList_70_Find(u8 *list, s32 id) {
 #pragma cplusplus reset
 
 extern void fn_1_14344(void *);
-extern void Memory_Delete(void *);
 extern void *StrengthTable_Destroy(void *, s32);
 void MenuScreen_Destroy(void *, s32);
 f32 Math_GetAbsoluteFloat(f32);
@@ -48,10 +53,8 @@ extern u8 lbl_1_data_39C0[16];
 void *TeamStrength_Create(void *);
 int TeamStrength_Destroy(int, int);
 void *StrengthChart_Create(void *);
-void Screen_AttachNode(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
-void *Memory_New(u32);
 #pragma cplusplus on
 class VCls3D3DC {
 public:
@@ -76,7 +79,6 @@ void *StrengthChart_Create(void *);
 #pragma dont_inline off
 #pragma dont_inline off
 extern "C" {
-extern "C" void *Memory_NewInHeap(u32, s32);
 extern u8 lbl_1_data_39A8[];
 extern u8 lbl_1_data_39C0[];
 }
@@ -134,8 +136,6 @@ static inline void Add3CA60(List3CA60 *self, Item3CA60 &e) {
 
 #pragma cplusplus on
 
-extern "C" void Picture_Create(void *);
-extern "C" void Picture_Destroy(void *, s32);
 extern "C" void *lbl_1_data_39F0[];
 
 /* Prepares the empty figure of a team's strength, with every bar in the middle. */
@@ -283,18 +283,12 @@ struct Panel3D8C8 {
 };
 extern "C" {
 Node3D8C8 *Screen_CreatePanel(void *, s32);
-void Picture_Load(void *, s32, s32);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void Picture_SetData(void *, void *);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetColor(void *, s32);
 void NumberText_SetAlign(void *, s32);
 void NumberText_SetSpacing(void *, s32);
 void Math_ClearRect(void *);
 void Math_CopyVec4(void *, const Rect3D8C8 &);
-s16 *Layout_GetPlace(s32, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetFloat(void *, f32, s32, s32, s32);
 f32 Math_GetRectWidth(f32 *);
@@ -314,22 +308,22 @@ extern "C" void StrengthChart_Build(Panel3D8C8 *self) {
     self->root = Screen_CreatePanel(self, 0);
     Pane_SetRoot(self->root, 0);
     self->root->setSize(502.0f, 303.0f);
-    Screen_AttachNode(self->back, (s32)self);
+    Screen_AttachNode(self->back, (void *)self);
     Pane_SetRoot(self->back, 0);
-    Screen_AttachNode(self->numbers, (s32)self);
+    Screen_AttachNode(self->numbers, (void *)self);
     Pane_SetRoot(self->numbers, 0);
     self->window = Screen_CreatePanel(self->back, 1);
     Pane_SetRoot(self->window, 0);
     self->window->setSize(234.0f, 92.0f);
     p = POS(0x40000134);
     Pane_SetPosXY(self->window, p->x, p->y);
-    Screen_AttachNode(self->title, (s32)self->back);
+    Screen_AttachNode(self->title, (void *)self->back);
     Pane_SetRoot(self->title, 0);
     Picture_Load(self->title, 0xA8B, titleText3D8C8);
     self->headFrame = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->headFrame, 0xA8B, 0x40016800);
     SurfBuilder_AddGroup(self->headFrame, 0xA8B, headText3D8C8);
-    Screen_AttachNode(self->head, (s32)self->back);
+    Screen_AttachNode(self->head, (void *)self->back);
     Pane_SetRoot(self->head, 0);
     Picture_SetData(self->head, SurfBuilder_Build(self->headFrame, 1));
     self->totals[0] = NumberText_Create(self->numbers, 3, 2);
@@ -365,7 +359,7 @@ extern "C" void StrengthChart_Build(Panel3D8C8 *self) {
     SurfBuilder_AddGroup(self->bodyFrame, 0xA8B, bodyText1_3D8C8);
     SurfBuilder_AddGroup(self->bodyFrame, 0xA8B, bodyText0_3D8C8);
     SurfBuilder_AddGroup(self->bodyFrame, 0xA8B, 0x400054A0);
-    Screen_AttachNode(self->body, (s32)self->back);
+    Screen_AttachNode(self->body, (void *)self->back);
     Pane_SetRoot(self->body, 0);
     Picture_SetData(self->body, SurfBuilder_Build(self->bodyFrame, 1));
     {
@@ -436,7 +430,7 @@ extern "C" void StrengthChart_Build(Panel3D8C8 *self) {
         pairY4 = p->y - y4;
         n = 0;
         for (i = 0; i < 20; i++) {
-            Screen_AttachNode(&self->bars[i], (s32)self->numbers);
+            Screen_AttachNode(&self->bars[i], (void *)self->numbers);
             Pane_SetRoot(&self->bars[i], 0);
             if (i == 8) {
                 p = POS(0x40000148);
@@ -687,13 +681,9 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_2B3C[3] = { 999.9f, 90.0f, 0.0f };
 void *lbl_1_data_39F0[16] = {
     0, 0, (void *)StrengthChart_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,

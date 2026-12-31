@@ -1,27 +1,24 @@
 /* Functions from 0x00408BE8 to 0x0040D870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
-extern void *Memory_New(u32);
 extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
-extern void Screen_AttachNode(void *, s32);
 extern void *Screen_CreatePanel(void *, s32);
 extern void Picture_Load(void *, s32, void *);
-extern void Memory_Delete(void *);
 extern void __destroy_arr(void *, void *, int, int);
 extern void Picture_Destroy(void *, int);
 #include "pair.h"
 
 extern void Math_ClearVec4(void *);
 extern void *lbl_1_data_133744[];
-extern void Screen_DetachNode(void *);
 #pragma cplusplus on
 struct V40D3C4Obj { virtual void vf08(int); };
 #pragma cplusplus reset
 void *LifePastPlayerOptions_Create(u8 *arg0);
 void LifePastPlayerOptions_Build(void *arg0);
-
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 #pragma push
@@ -50,8 +47,6 @@ extern void Memory_Delete(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -108,11 +103,8 @@ void Math_CopyVec4_F118();
 
 extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, s32);
 
 void Picture_Destroy(void *, int);
-void Memory_Delete(void *);
 void __destroy_arr(void *, void *, int, int);
 
 #pragma legacy_struct_alignment on
@@ -130,11 +122,6 @@ extern void Layout_LoadPoint(void *, void *, void *);
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-
-#pragma cplusplus reset
-
 void *LifePastPlayerOptions_New(void *arg0) {
     void *p;
     if (arg0 == 0) {
@@ -147,7 +134,7 @@ void *LifePastPlayerOptions_New(void *arg0) {
     if (p == 0) {
         return 0;
     }
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     LifePastPlayerOptions_Build(p);
     return p;
 }
@@ -279,9 +266,6 @@ extern "C" void LifePastPlayerOptions_BuildFrames(u8 *arg0) {
 #pragma cplusplus reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

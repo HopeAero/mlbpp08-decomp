@@ -1,5 +1,8 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
@@ -41,7 +44,6 @@ static inline void advance115034(S115034 *p) {
 extern void WindowBox_SetScale(void *, f32, f32);
 extern void Pane_Draw(void *);
 extern void *Picture_Create(void *);
-extern void Screen_AttachNode(void *, s32);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { u8 pad0[0x30]; s32 unk30; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
@@ -183,7 +185,6 @@ extern void (*lbl_1_data_19FE8[])(void);
 
 extern void (*lbl_1_data_1A000[])(void);
 
-extern void Memory_Delete(void*);
 #pragma cplusplus on
 class SeqOwner { public: u8 pad0; };
 typedef void (SeqOwner::*SeqOwnerFn)();
@@ -218,7 +219,6 @@ struct SeqVecRef {
 };
 #pragma cplusplus reset
 #pragma cplusplus reset
-extern void *Memory_NewInHeap(s32, s32);
 extern void Picture_Destroy(void*, int);
 extern void Picture_SetAutoPos(void*, s32);
 extern void Picture_SetData(void*, s32);
@@ -534,7 +534,6 @@ static inline u8 *Unk107CD4_Skip4(u8 *x) { return x + 4; }
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -542,7 +541,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-extern "C" void *Memory_NewInHeap(s32, s32);
 extern "C" void *Picture_ResolveData(s32, u32);
 
 #pragma opt_common_subs reset
@@ -583,7 +581,7 @@ void *PositionBadge_New(void *arg0) {
         Picture_Create(p);
         *(void **)p = ((u8 *)lbl_1_data_19F10);
     }
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     flag = *Text_GetLanguage() != 0;
     sp = Picture_IsAutoPos(p);
     Picture_SetAutoPos(p, 0);
@@ -936,9 +934,6 @@ void fn_1_10C978(void) {
 extern "C" void CpuPitch_PressButtons(void);
 extern "C" void CpuPitch_UpdateAim(void);
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 extern "C" void Picture_TryCast(void);

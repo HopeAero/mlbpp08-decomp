@@ -1,5 +1,7 @@
 /* Functions from 0x00573DD0 to 0x0057511C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct E575020 { s16 a; s16 b; };
@@ -9,7 +11,6 @@ extern const E575020 lbl_1_data_14AC08[11][5];
 #pragma cplusplus reset
 extern s32 Random_GetBelow(s32);
 typedef struct S575020 { u8 pad0[6]; u8 flags; u8 pad1[13]; u8 *p; } S575020;
-extern void Memory_Delete(void *);
 extern u8 lbl_1_data_12AD54[12];
 extern void *lbl_1_data_14ABF8[];
 #pragma cplusplus on
@@ -32,7 +33,6 @@ struct O574D20 {
 };
 #pragma cplusplus reset
 
-extern void *Memory_New(u32);
 void *InjuryReportList_Create(void *arg0);
 u8 MatchInjury_RollPlayerFlags(u8);
 extern u8 lbl_1_bss_1344C;
@@ -365,8 +365,6 @@ extern "C" void fn_1_5449E4(void);
 extern "C" O574D20 *MatchPlayerRecordCache_DestroyRecordList_5749F0(O574D20 *arg0, s32 arg1);
 extern "C" void TabbedRowList_Release(void);
 extern "C" void TabbedRowList_Update(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 s32 onPics_14AA50[3] = { 0x40021260, 0x400212D0, 0x40021318 };
 s32 offPics_14AA5C[3] = { 0x40021218, 0x400212D0, 0x40021318 };
 s32 onPlaces_14AA68[3] = { 0x400210DC, 0x400210E4, 0x400210E8 };

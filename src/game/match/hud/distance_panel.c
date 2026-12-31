@@ -1,5 +1,10 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V9183CObj {
@@ -46,9 +51,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -71,11 +73,7 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
-extern void Screen_AttachNode(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
 extern void DistancePanel_Build(void *);
 extern void *DistancePanel_Create(void *);
 
@@ -111,17 +109,6 @@ extern void *DistancePanel_Create(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern s16 *Layout_GetPlace(s32, s32);
-
-#pragma cplusplus on
-extern "C" void Picture_SetData(void *, void *);
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -172,11 +159,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-
-#pragma cplusplus reset
-
 #pragma fp_contract off
 #pragma opt_common_subs off
 
@@ -205,7 +187,6 @@ extern "C" void *SurfBuilder_Create(s32);
 
 #pragma cplusplus off
 #pragma function_align 4
-void SurfBuilder_AddFromFile(void *, s32, s32);
 
 #pragma cplusplus reset
 #pragma function_align reset
@@ -227,9 +208,6 @@ extern "C" {
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
-
-extern void *SurfBuilder_Create(s32);
-extern void Picture_SetData(void *, void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -313,7 +291,6 @@ static inline void V44_9BBF0(void *o, s32 a) { ((V9BBF0 *)o)->v44(a); }
 #pragma push
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
-void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class V9BFB4 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); };
 static inline void V10_9BFB4(void *o, int a) { ((V9BFB4 *)o)->v10(a); }
@@ -400,9 +377,6 @@ extern "C" {
 
 #pragma use_lmw_stmw reset
 
-void *SurfBuilder_Create(s32);
-void Picture_SetData(void *, void *);
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -411,9 +385,6 @@ void Picture_SetData(void *, void *);
 #pragma push
 #pragma opt_propagation off
 void NumberText_SetValue(void *, s32, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void Picture_Load(void *, s32, s32);
-void Picture_SetData(void *, void *);
 #pragma cplusplus on
 class VA0DC4 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); };
 static inline void V10_A0DC4(void *o, int a) { ((VA0DC4 *)o)->v10(a); }
@@ -437,7 +408,7 @@ void *DistancePanel_New(void *arg0) {
     if (p == 0) {
         return 0;
     }
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     DistancePanel_Build(p);
     return p;
 }
@@ -445,7 +416,6 @@ void *DistancePanel_New(void *arg0) {
 /* Prepares the empty panel of the distance. */
 void *DistancePanel_Create(void *arg0) {
     extern void *lbl_1_data_AA80[];
-    extern void Picture_Create(void *);
     Pane_Create(arg0);
     M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_AA80);
     M2C_FIELD(arg0, s16 *, 0xDC) = 0;
@@ -512,31 +482,25 @@ struct Sprite_A1388 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
 };
 extern "C" {
-void Screen_AttachNode(void *, s32);
-void *SurfBuilder_Create(s32);
 s32 Match_GetGameMode(void);
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void Picture_SetData(void *, void *);
 void *NumberText_CreateWithStyle(void *, void *, s32);
 void NumberText_SetAlign(void *, s32);
 void NumberText_SetSpacing(void *, s32);
-s16 *Layout_GetPlace(s32, s32);
 }
 /* Creates the pictures and the numbers of the panel of the distance. */
 extern "C" void DistancePanel_Build(void *arg0) {
     DistancePanel_A1388 *self = (DistancePanel_A1388 *)arg0;
     s16 *pos;
 
-    Screen_AttachNode(self->window, (s32)self);
+    Screen_AttachNode(self->window, (void *)self);
     Pane_SetRoot(self->window, 0);
     Pane_SetPosXY(self->window, 400.0f, 300.0f);
-    Screen_AttachNode(self->unit, (s32)self->window);
+    Screen_AttachNode(self->unit, (void *)self->window);
     Pane_SetRoot(self->unit, 0);
     Picture_Load(self->unit, 0x78, 0x40043C6C);
     ((Sprite_A1388 *)self->unit)->vf10(0);
     self->images = SurfBuilder_Create(0x40);
-    Screen_AttachNode(self->picture, (s32)self->window);
+    Screen_AttachNode(self->picture, (void *)self->window);
     Pane_SetRoot(self->picture, 0);
     if (Match_GetGameMode() == 8) {
         SurfBuilder_AddFromFile(self->images, 0x5A8, 0x40000424);
@@ -639,9 +603,6 @@ extern "C" void Hud_ShowHomeRunDistance(u8 *self, u32 a, u32 b, f32 x, f32 y) {
 #pragma cplusplus reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

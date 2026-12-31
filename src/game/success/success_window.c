@@ -1,12 +1,16 @@
 /* Functions from 0x001EFBD0 to 0x001F170C of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "item_data.h"
 extern void Picture_Load(void *, s32, s32);
 extern void SuccessWindow_DrawButton(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void *lbl_1_data_52AB0[];
 extern u8 lbl_1_bss_BA58[];
-extern void *Engine_GetFiles(void);
 extern void FileLoader_Request(void *, void *);
 extern void FileLoader_Release(void *, void *);
 #pragma cplusplus on
@@ -34,12 +38,10 @@ extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(void *, s32);
 extern u8 *Picture_GetData(void *);
-extern void Node_SetAlpha(void *, f32);
 
 extern s32 SuccessWindow_GetButtonPicture();
 extern u8 *gGameState;
 extern s32 lbl_1_data_52AE8[][6];
-extern void UpdateTask_Create(void *);
 extern void *Picture_AddEmpty(void *);
 extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
 #pragma cplusplus on
@@ -71,7 +73,6 @@ struct L1EFCA8_List { u8 pad[0x16]; u16 count; L1EFCA8_Ent *ents; };
 typedef struct LayoutEntry { s32 id; f32 x; f32 y; } LayoutEntry;
 extern void *Label_Add(void *, s32, u16);
 extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
-extern void Memory_Delete(void *);
 extern s32 Rand_Range(s32);
 extern s32 SuccessWindow_FadeShade(s32, void *, s32, s32, f32);
 extern void SuccessWindow_ShowText(void *, void *, s32, s32);
@@ -260,7 +261,6 @@ extern "C" void Picture_SetClipSides(void *arg0, s32 arg1, s32 arg2, s32 arg3, s
 
 #pragma cplusplus reset
 
-extern void UpdateTask_Destroy(void*, int);
 
 #pragma cplusplus on
 extern "C" void *ShortBag_Assign(void *arg0, void *arg1);
@@ -691,7 +691,6 @@ void FileList_Load(void *arg0)
 
 extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
 extern void FileLoader_Request(void *, void *);
-void* Engine_GetFiles(void);
 extern int FileLoader_AreLoaded(void*, void*);
 /* Tells whether every file of a list has arrived. */
 int FileList_IsLoaded(void *arg0) { return FileLoader_AreLoaded(Engine_GetFiles(), arg0); }
@@ -731,7 +730,6 @@ extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(void *, s32);
 extern u8 *Picture_GetData(void *);
-extern void Node_SetAlpha(void *, f32);
 #pragma optimize_for_size on
 /* Sets how see-through a whole picture is. */
 void Picture_SetAlpha(void *arg0, u8 arg1) {
@@ -768,8 +766,6 @@ extern int fn_1_1F1700(void);
 extern void fn_1_1F1708(void);
 extern void fn_1_32EB0(void);
 extern void UpdateTask_End_4B1C(void);
-extern void UpdateTask_TryCast(void);
-void UpdateTask_OnMessage(void *, void *);
 
 const f32 lbl_1_rodata_18480[2] = { 176.0f, -0.0f };
 
@@ -812,7 +808,6 @@ const f32 lbl_1_rodata_18490 = 0.0f;
 
 /* Prepares a black sheet of a given size, invisible at first, to darken what is behind. */
 void SuccessWindow_SetupShade(void *arg0, void *arg1, s32 w, s32 h) {
-    s32 Screen_AttachNode(...);
     typedef struct { f32 v[4]; } __attribute__((aligned(16))) V4;
     V4 r, b1, a1, b2, a2, b3, a3, b4, a4;
     ((s32 (*)())Screen_AttachNode)(arg1, arg0);
@@ -1229,7 +1224,6 @@ void* SuccessPage_Destroy(void* arg0, int arg1) {
 
 void fn_1_1F1530(void *arg0, void *arg1) {
     void Task_GetCaller(void);
-    void UpdateTask_OnMessage(void *, void *);
     if (*(s32 *)((u8 *)arg1 + 4) == 4) {
         Task_GetCaller();
     }

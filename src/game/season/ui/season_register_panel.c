@@ -1,5 +1,10 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "unk8003E330.h"
 #include "pair.h"
 /* kinds of the two marks and ids of the points of the page */
@@ -33,9 +38,7 @@ static inline void clearFlags6C0F58(void *p) {
     ((Flags6C0F58 *)((u8 *)p + 0x2D5E))->hi = 0;
     ((Flags6C0F58 *)((u8 *)p + 0x2D5E))->b = 0;
 }
-extern void Task_Start(void *, void *, s32);
 extern void fn_1_17308(void *);
-extern void *Memory_New(u32);
 #pragma cplusplus on
 class VObj6C2B00 {
 public:
@@ -52,8 +55,6 @@ class Obj6B67B0 {
 };
 typedef void (Obj6B67B0::*Obj6B67B0Fn)();
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 class VObjD {
 public:
@@ -75,7 +76,6 @@ extern void Pane_SetRoot(void *, int);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void *Window_New(void *);
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -1036,7 +1036,6 @@ extern "C" void SeasonRegisterPanel_Refresh(u8 *); void SeasonRegisterPanel_Fini
 extern "C" s32 ListCursor_GetIndex(void *); int Input_IsLeftPressed(int); void ListCursor_MoveLeft(void *); s32 ListCursor_GetPageMove(u8 *); void SeasonRegisterPanel_StartPreviousPage(u8 *);
 extern "C" int Input_IsRightPressed(int); void ListCursor_MoveRight(void *); void SeasonRegisterPanel_StartNextPage(u8 *); int Input_IsDownPressed(int); void ListCursor_MoveDown(void *);
 extern "C" int Input_IsUpPressed(int); void ListCursor_MoveUp(void *); void SeasonRegisterPanel_PlaceCursor(void *); void SeasonRegisterPanel_RefreshCard(u8 *);
-void *Engine_GetSound(void); void Sound_PlayEffect(void *, s32);
 }
 extern "C" void SeasonRegisterPanel_UpdateInput(void * self_) {
     S6C2434 * self = (S6C2434 *)self_;
@@ -1262,7 +1261,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_161F00[94] = {
     0, 0, (void *)SeasonRegisterPanel_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)SeasonRegisterPanel_Release, (void *)SeasonRegisterPanel_Init, (void *)Screen_AreFilesReady, (void *)fn_1_230268,

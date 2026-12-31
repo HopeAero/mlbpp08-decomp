@@ -1,29 +1,22 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
-extern void UpdateTask_Create(void *);
-extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 
-
 extern void Screen_AttachNode(void *, s32);
-extern void* Memory_New(u32);
 extern void NumberText_SetValue(s32, s32, s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
-extern s16 *Layout_GetPlace(s32, s32);
 
 extern u8 *gMatch;
 extern s32 Team_IsArrange();
 
 extern void PitchChart_AttachTo(void *, void *);
-#pragma cplusplus on
-extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
-extern void Picture_SetData(void *, void *);
-extern void Node_SetAlphaTree(void *, f32);
 extern void *SurfBuilder_Create(s32);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
@@ -40,8 +33,6 @@ extern s32 Match_IsLifeMode(void);
 #pragma use_lmw_stmw reset
 
 #pragma function_align 4
-extern void UpdateTask_Create(void *);
-extern void Picture_Create(void *);
 
 #pragma function_align reset
 
@@ -69,17 +60,12 @@ extern "C" void NumberText_SetValue(s32, s32, s32, s32);
 
 #pragma dont_inline reset
 
-s16 *Layout_GetPlace(s32, s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma cplusplus on
 extern "C" {
-void Picture_Destroy(void *, s32);
-void UpdateTask_Destroy(void *, s32);
-void Memory_Delete(void *);
 }
 
 #pragma cplusplus reset
@@ -110,16 +96,13 @@ extern "C" void Screen_AttachNode(void *, s32);
 struct DtorC9A9C {
     virtual void vf08(s32);
 };
-extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 #pragma scheduling off
 
 extern void Screen_AttachNode(void *, s32);
 extern void NumberText_SetValue(s32, s32, s32, s32);
 #pragma scheduling reset
-extern void Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 #pragma dont_inline on
@@ -195,8 +178,6 @@ void *LineupIntro_Create(u8 *arg0, void *arg1, void *arg2) {
     }
     return arg0;
 }
-
-extern void UpdateTask_Destroy(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -318,8 +299,6 @@ static u8 slotOrder[6][4] = {{8}, {7, 9}, {6, 4}, {1, 3, 5}, {2}, {10}};
 f32 slideStep_11490 = 50.0f;
 f32 fadeStep_11494 = 0.1f;
 extern "C" {
-f32 Node_GetAlpha(void *);
-void Node_SetAlphaTree(void *, f32);
 }
 /* Brings the title of the board down and lights the players up group by group. */
 extern "C" void LineupIntro_UpdateIn(char *self) {
@@ -451,10 +430,8 @@ void *SurfBuilder_Create(s32);
 void SurfBuilder_AddFromFile(void *, s32, void *);
 void SurfBuilder_AddGroup(void *, s32, s32);
 void *SurfBuilder_Build(void *, s32);
-void Picture_SetData(void *, void *);
 struct MenuWidget;
 struct MenuWidget *Screen_CreatePanel(void *, s32);
-s16 *Layout_GetPlace(s32, s32);
 void *TeamCell_CreateOtherIn(void *, s32, s32);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
@@ -544,8 +521,6 @@ extern "C" void LineupIntro_DrawTeam(char *arg0) {
 #pragma use_lmw_stmw on
 /* the ten places of the field: shows the player who has each one */
 
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 f32 lbl_1_data_11498[1] = { 50.0f };
 f32 fadeOutStep = 0.1f;
 void * lbl_1_data_114A0[8] = {

@@ -1,5 +1,10 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #pragma dont_reuse_strings on
 void MatchState_RequestBallpark(void);
 
@@ -26,7 +31,6 @@ typedef struct SeqSm41D334 {
 } SeqSm41D334;
 #pragma cplusplus reset
 extern s32 Match_IsSuccessMode(void);
-extern void *Engine_GetFiles(void);
 extern s32 FileLoader_IsLoaded(void *, s32);
 extern s32 FileLoader_AreLoaded(void *, s32);
 extern void FileLoader_RequestList(void *, s32);
@@ -123,10 +127,7 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 #pragma cplusplus reset
 void Uniform_BuildForMatch(void);
 void MatchState_SetBallparkTime(void);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void Fade_SetOpacity(f32);
-extern void *Engine_GetRootNode(void);
 void MatchState_SetPhase(void *, s32);
 extern void MatchState_ChooseAfterMatch(void *);
 extern void Scene_RequestChange(void *, u32);
@@ -185,7 +186,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -220,15 +220,9 @@ static inline s32 Ovl1E8Ok(void) {
     }
     return 0;
 }
-extern void Memory_Delete(void *);
 
 void *Scene_GetManager(void);
 
-extern void Memory_Delete(void *);
-
-void *Memory_New(u32);
-void *Task_Start(void *, void *, s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -236,21 +230,10 @@ void *Task_Start(void *, void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" void Task_Kill(void *);
-
-#pragma cplusplus reset
 
 static inline s32 Digits2E15DC(s32 x) {
     return (x / 10 >= 1) + 1;
 }
-
-#pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma optimize_for_size on
@@ -292,8 +275,6 @@ extern "C" void *Engine_GetSound(void);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Sound_PlayEffect(void *, s32);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -317,13 +298,7 @@ void* MatchState_GetCutIns(void);
 
 void FileLoader_ReleaseList(void *, s32);
 
-void Task_Kill(void *);
 extern s8 *gGameState;
-
-#pragma cplusplus on
-extern "C" void *Engine_GetPad(void);
-
-#pragma cplusplus reset
 
 #pragma use_lmw_stmw on
 
@@ -423,15 +398,10 @@ s32 Fade_IsRunning(void);
 
 #pragma dont_inline reset
 
-void *Memory_New(u32);
 void *PracticeState_Create(s32);
-void *Task_Start(void *, void *, s32);
 
 #pragma cplusplus on
 extern "C" void *PracticeState_Create(s32);
-extern "C" void *Memory_New(u32);
-extern "C" void Task_Kill(void *);
-extern "C" void *Task_Start(void *, void *, s32);
 /* Creates a practice and hangs it from its owner. */
 extern "C" void *PracticeState_Open(void *arg0, s32 arg1) {
     Unk303AB8 *p = (Unk303AB8 *)Memory_New(0x3AE4);
@@ -848,8 +818,6 @@ void PracticeState_RunPause(u8 *arg0);
 void PracticeState_RunLevel(void *p, void *arg1, s32 arg2);
 
 extern void fn_1_2F0CA4(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 s32 lbl_1_data_120954[1] = { 0 };
 s32 lbl_1_data_120958[1] = { 0 };
 s32 lbl_1_data_12095C[1] = { 0 };
@@ -957,8 +925,6 @@ void fn_1_2F8464(void) {
 void PracticeState_ChooseStart(u8 *arg0) {
     extern s32 Match_IsSuccessMode(void);
     extern s32 SuccessMatch_GetKind(void);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayMusic(void *, s32, s32);
     extern void PracticeState_SetInnerStep(s32 *, s32);
     extern s8 *gGameState;
     extern u8 *gAtBat;
@@ -1130,8 +1096,6 @@ void PracticeState_RunPractice(void *self) {
 void PracticeState_StartPractice(u8 *arg0) {
     extern s32 Match_IsSuccessMode(void);
     extern s32 SuccessMatch_GetKind(void);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayMusic(void *, s32, s32);
     extern u8 *gMatch;
     extern void Match_RefreshPlace(void);
     extern void PracticeState_NextStep(void *);
@@ -1167,8 +1131,6 @@ void PracticeState_StartBattingCount(u8 *arg0) {
     extern void BattingPractice_InitPitchCount(void);
     extern u8 SuccessMatch_IsPractice(void);
     extern s32 SuccessMatch_GetKind(void);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     extern void PracticeState_NextStep(void *);
     if (*(u16 *)(gGameState + 0x138) == 0) {
         if (arg0[0x3AE0] == 0) {
@@ -1973,7 +1935,6 @@ void PracticeState_RequestPauseFiles(u8 *arg0)
 
 /* Waits until the shared files are loaded (practice). */
 void PracticeState_WaitPauseFiles(u8 *arg0) {
-    extern void *Engine_GetFiles(void);
     extern s32 FileLoader_IsLoaded(void *, s32);
     extern void PracticeState_NextStep(void *);
     if (FileLoader_IsLoaded(Engine_GetFiles(), 0x460) != 0) {
@@ -2229,9 +2190,6 @@ s32 PracticeState_HasStepChanged(void *arg0) {
 #pragma optimize_for_size reset
 
 #pragma cplusplus on
-extern "C" void *Memory_New(u32);
-extern "C" void Task_Kill(void *);
-extern "C" void *Task_Start(void *, void *, s32);
 
 void *lbl_1_data_121180[10] = {
     0, 0, (void *)PracticeState_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)PracticeState_Update,

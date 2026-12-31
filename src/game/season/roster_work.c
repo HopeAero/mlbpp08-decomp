@@ -1,5 +1,7 @@
 /* Functions from 0x005D3C20 to 0x005D4B68 of ovl_main. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -56,8 +58,6 @@ extern "C" s32 Season_GetNextDay(void *, u32);
 
 typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
 extern void *lbl_1_data_1509F0[];
-extern void Memory_Delete(void *);
-extern void UpdateTask_Create(void *);
 extern void TeamIdList_Create(void *);
 extern void TeamIdListIter_Init(void *);
 
@@ -136,7 +136,6 @@ extern void Season_CollectTeams(void *, s32);
 extern int Random_GetRange(s32, s32);
 extern void TeamIdList_Swap(void *, int, int);
 extern void TeamIdList_SwapEntries(void *, int, int);
-extern void UpdateTask_Destroy(void *, s32);
 extern void *TeamIdList_Destroy(void *, int);
 extern void fn_1_32EB0(void *);
 void UpdateTask_End_4B1C(void *);
@@ -980,8 +979,6 @@ s32 Season_IsDayInRange(u32 *arg0, u32 arg1) {
 
 #pragma dont_inline reset
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_1509F0[26] = {
     0, 0, (void *)RosterWork_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)RosterWork_Update, (void *)RosterWork_End,
     (void *)RosterWork_StartDay, (void *)fn_1_5D4AFC, (void *)RosterWork_CreateTrade, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0

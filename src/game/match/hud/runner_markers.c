@@ -1,5 +1,10 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
@@ -27,13 +32,8 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern void *FileData_LoadPalette(s32, u32);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern s32 Match_IsPracticeMode(void);
-extern void* Task_Start(void*, void*, s32);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -67,15 +67,10 @@ public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10();
 };
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
 extern void Screen_AttachNode(void *, s32);
-extern void Memory_Delete(void *);
 extern u8 *gMatch;
-extern void *Memory_New(u32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void UpdateTask_Destroy(void*, int);
 extern void *lbl_1_data_94F0[];
-extern void *UpdateTask_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -134,7 +129,6 @@ struct PitchChart_887A0 {
     s32 mirrored;               /* 0x1078 */
     u8 mode;                    /* 0x107C */
 };
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void Picture_SetPalettes(void *, void *);
 /* reads the pitches of a player and places their icons */
 
@@ -207,16 +201,9 @@ static inline void moveTo_8930C(NameLabel_8930C *self, f32 x, f32 y) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern s16 *Layout_GetPlace(s32, s32);
 
 #pragma cplusplus on
 extern "C" void *FileData_LoadPalette(s32, u32);
-extern "C" void Picture_SetAutoPos(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 
 #pragma cplusplus reset
 
@@ -492,8 +479,6 @@ extern "C" void RunnerMarkers_SetVisible(void *arg0) {
 #pragma cplusplus reset
 
 extern void UpdateTask_End_4B1C(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 u32 lbl_1_data_9470[32] = {
     0x40047ca0, 0x400cf400, 0x400cf440, 0x400cf480, 0x400cf4c0, 0x400cf500, 0x400cf540, 0x400cf580, 0x400cf5c0,
     0x400cf600, 0x400cf640, 0x400cf680, 0x400cf6c0, 0x400cf700, 0x400cf740, 0x400cf780, 0x400cf7c0, 0x400cf800,

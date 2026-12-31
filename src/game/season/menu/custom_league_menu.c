@@ -1,5 +1,11 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
@@ -55,7 +61,6 @@ struct RetirePlayerDb { virtual void vf08(); virtual s32 Age(u16); virtual s32 v
 #pragma cplusplus reset
 extern void *memset(void *, int, unsigned long);
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 extern "C" void Screen_Update(void *);
 struct Ptmf642AE0 {
     u8 pad[0x2B98];
@@ -82,13 +87,11 @@ static inline void E62AF7C_init(E62AF7C *e) {
     e->d = 0;
 }
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Memory_Delete(void *);
 extern void NumberText_SetColor(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 /* record list refreshed by RenewalPlayerList_DrawVisibleRows: ten visible rows */
 extern s32 lbl_1_data_156970[3]; /* picture for values[0] above, equal to or below values[1] */
 extern s32 lbl_1_data_15697C[1];
-extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class Obj63999C {
 public:
@@ -103,7 +106,6 @@ struct VCls621B58 { virtual void vf08(); virtual void vf0C(); virtual void vf10(
 #pragma cplusplus reset
 extern s32 BracketLine_IsTeam(void *, s32);
 extern u32 lbl_1_data_156E48[2];
-extern void Memory_Delete(void *);
 extern u8 lbl_1_data_155190[];
 extern void TeamList_CreateCopy(void *, void *);
 extern void TeamList_Destroy(void *, int);
@@ -219,7 +221,6 @@ static inline void *L612A14_Init(void *p) {
 }
 extern void *SeasonScreen_Create(void *);
 extern void *SeasonScreen_Destroy(void *, int);
-void Memory_Delete(void *);
 typedef struct Pk9 { u32 a; u32 b; u8 c; } Pk9;
 s32 Team_GetDivision(void *);
 extern u8 *Standings_GetLeagueRow(void *, s32);
@@ -231,8 +232,6 @@ extern const s32 gParkPictureLayouts[38];
 extern s32 gParkPictureIds[76];
 void *Scene_GetManager(void);
 struct D8008_Tree;
-extern void *Memory_New(int);
-extern void *Task_Start(void *, void *, int);
 extern void *Window_New();
 #include "unk8003E330.h"
 #include "pair.h"
@@ -253,7 +252,6 @@ typedef struct D8008_Tree {
     s32 cmp;
 } D8008_Tree;
 
-extern void Memory_Delete(void *);
 
 extern void *Season_GetCalendar(void);
 
@@ -330,7 +328,6 @@ typedef struct RankEntry {
     s32 value;
 } RankEntry;
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -423,7 +420,6 @@ static inline void SetAnim_6118D8(void *widget, s32 kind, s32 variant) {
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -1865,8 +1861,6 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" s32 Input_IsHelpPressed(void);
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 extern "C" s32 Input_IsUpPressed(s32 type);
@@ -2056,7 +2050,6 @@ void SeasonTeamEntry_Init(void *arg0) {
 void *CustomLeagueMenu_Destroy(void *arg0, s32 arg1) {
     extern void ListCursor_Destroy(void *, s32);
     extern void *SeasonScreen_Destroy(void *, int);
-    extern void Memory_Delete(void *);
     if (arg0 != 0) {
         ListCursor_Destroy((u8 *)arg0 + 0x2C14, -1);
         ListCursor_Destroy((u8 *)arg0 + 0x2BA8, -1);
@@ -2204,8 +2197,6 @@ extern s32 ListCursor_MoveLeft(void *p);
 extern s32 ListCursor_MoveRight(void *p);
 extern void CustomLeagueMenu_RefreshLayoutCursor(void *p, s32 v);
 extern void CustomLeagueMenu_SetStep(void *p, s32 v);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *p, s32 v);
 extern s32 Menu_IsButtonDisabled(void *p);
 extern void CursorFrame_SetStill(void *p, s32 v);
 extern void YesNoWindow_Open(void *p, s32 a, s32 b);
@@ -2284,8 +2275,6 @@ extern "C" s32 ListCursor_DidWrap(void *);
 extern "C" void CustomLeagueMenu_RefreshLayoutCursor(void *, s32);
 extern "C" void CustomLeagueMenu_SetStep(void *, s32);
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
 /* Moves through the league grid and marks the chosen club. */
 extern "C" void CustomLeagueMenu_HandleTeamGrid(u8 *arg0) {
@@ -2806,7 +2795,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_3FB58[2] = { 2.0000591f, 0.0f };
 void *lbl_1_data_156D58[60] = {
     0, 0, (void *)CustomLeagueMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,

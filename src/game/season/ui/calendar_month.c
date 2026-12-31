@@ -1,5 +1,13 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
@@ -79,7 +87,6 @@ struct RetirePlayerDb { virtual void vf08(); virtual s32 Age(u16); virtual s32 v
 void SeasonTeamCell_SetTeam(void *, void *, s32, s32);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 struct Bits60F0 { u32 pad : 14; u32 val : 7; u32 rest : 11; };
 typedef struct {
@@ -101,7 +108,6 @@ static inline void E62AF7C_init(E62AF7C *e) {
     e->d = 0;
 }
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Memory_Delete(void *);
 void CalendarMonth_PlaceCursorFrame(void *);
 void CalendarMonth_RefreshCursor(void *);
 void CalendarMonth_Refresh(void *);
@@ -110,7 +116,6 @@ extern void NumberText_SetColor(void *, s32);
 /* record list refreshed by RenewalPlayerList_DrawVisibleRows: ten visible rows */
 extern s32 lbl_1_data_156970[3]; /* picture for values[0] above, equal to or below values[1] */
 extern s32 lbl_1_data_15697C[1];
-extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class Obj63999C {
 public:
@@ -121,11 +126,7 @@ public:
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 extern s32 BracketLine_IsTeam(void *, s32);
-extern void *UpdateTask_Create(void *);
-extern void UpdateTask_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern u8 lbl_1_data_155190[];
-extern void Screen_AttachNode(void *, void *);
 extern void TeamList_CreateCopy(void *, void *);
 extern s32 TeamRecord_GetWins(void *);
 extern void TeamList_Destroy(void *, int);
@@ -167,7 +168,6 @@ extern s32 CalendarMonth_GetDayGrid(void *);
 extern s32 Season_GetDateOf(void *, s32, s32);
 extern s32 CalendarMonth_GetFirstDayCell();
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
-extern void Picture_SetAutoPos(void *, s32);
 extern s32 Season_GetEventDate(void *, s32);
 extern s32 ListCursor_GetColumn(void *);
 extern s32 ListCursor_GetRow(void *);
@@ -235,7 +235,6 @@ struct L62E_VObj {
     virtual void vf10(int);
 };
 #pragma cplusplus reset
-void Memory_Delete(void *);
 s32 Team_GetDivision(void *);
 extern u8 *Standings_GetLeagueRow(void *, s32);
 extern u8 *Standings_GetDivisionRow(void *, s32, s32);
@@ -244,12 +243,9 @@ static inline u8 *fn_1_slotGet(u8 slot, s32 a, s32 b) { u8 s = slot; return Stan
 static inline void fn_1_62B924_u8(u8 k, s32 a) { Standings_GetLeagueRow((void *)k, a); }
 extern const s32 gParkPictureLayouts[38];
 extern s32 gParkPictureIds[76];
-extern void *Memory_New(int);
-extern void *Task_Start(void *, void *, int);
 #include "unk8003E330.h"
 #include "pair.h"
 
-extern void Memory_Delete(void *);
 
 #pragma push
 #pragma ppc_iro_level 0
@@ -296,7 +292,6 @@ extern "C" void AwardEntry_ClearPlayer(void *);
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-extern s32 Memory_NewInHeap(s32, s32);
 
 static inline u32 get60FB_rec2C(s32 arg0) {
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
@@ -325,7 +320,6 @@ typedef struct RankEntry {
     s32 value;
 } RankEntry;
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -418,8 +412,6 @@ static inline void SetAnim_6118D8(void *widget, s32 kind, s32 variant) {
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-extern void Screen_AttachNode(void *, void *);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -586,7 +578,6 @@ extern s32 Postseason_IsDivisionSeriesSetUp(s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
 
 #pragma use_lmw_stmw on
 
@@ -667,7 +658,6 @@ extern "C" void *SeasonTeamCell_New(void *arg0, s32 arg1, u8 arg2);
 struct Id614BFC { u32 a[4]; } __attribute__((aligned(16)));
 extern "C" {
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
-extern void *Memory_New(int);
 extern void Pane_SetPos(void *, void *);
 }
 #pragma dont_inline on
@@ -1338,9 +1328,7 @@ extern void CalendarDay_SetDisabled(void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
 
-extern "C" void *Picture_Create(void *);
 #pragma use_lmw_stmw on
 
 #pragma push
@@ -1469,15 +1457,10 @@ extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
 extern void Vec_Subtract(void);
 extern void *SeasonTeamCell_New(void *, s32, u8);
-extern void *Picture_Create(void *);
-extern void Screen_AttachNode(void *, void *);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_Load(void *, s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void NumberText_SetColor(void *, s32);
 extern void NumberText_SetAlign(void *, s32);
-extern s32 Memory_NewInHeap(s32, s32);
 }
 typedef struct S625A48 {
     u8 pad0[0xdc];
@@ -1679,7 +1662,6 @@ extern void *CalendarTitle_New(void *);
 extern void *CalendarDayInfo_New(void *);
 extern void *CalendarDayGrid_New(void *);
 extern void *ListCursor_Create(void *);
-extern void Screen_AttachNode(void *, void *);
 extern void *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetKind(void *, s32);
 extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
@@ -1697,14 +1679,9 @@ struct Vec62620C { f32 v[4]; Vec62620C() {} } __attribute__((aligned(16)));
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void CalendarMonth_Update(u8 *self);
 extern "C" void CalendarMonth_Release(u8 *arg0);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_155A48[16] = {
     0, 0, (void *)CalendarDay_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,
@@ -1777,8 +1754,6 @@ void CalendarMonth_Update(u8 *self) {
     s32 Input_IsLeftPressed(s32 type);
     s32 Input_IsRightPressed(s32 type);
     s32 Input_IsUpPressed(s32 type);
-    void Sound_PlayEffect(void *, s32);
-    void *Engine_GetSound(void);
     s32 Input_IsDownPressed(s32);
     s32 CalendarMonth_CanWrapRight(void *arg0);
     s32 CalendarMonth_CanWrapLeft(void *arg0);

@@ -1,5 +1,10 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
@@ -53,8 +58,6 @@ extern u8 *gMatch;
 extern void *memset(void *, int, u32);
 extern void *lbl_1_data_1440B0[];
 extern int Match_IsSuccessMode(void);
-void Screen_AttachNode(void *, void *);
-extern void *Memory_NewInHeap(s32, s32);
 extern int Team_IsClub(int);
 extern int MiniMan_GetUniformFile(int);
 extern void *gMiniManBodyPalettes[];
@@ -72,7 +75,6 @@ public:
 class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void *Memory_New(u32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern void PictureGroup_Load(void *, s32, u32);
@@ -111,10 +113,8 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void Memory_Delete(void *);
 extern void *Screen_CreatePanel(s32, s32);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Task_Start(void *, void *, s32);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -134,7 +134,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
 
-extern void Memory_Delete(void *);
 extern u16 Life_GetPlayerId(void);
 
 #pragma dont_inline on
@@ -269,7 +268,6 @@ extern void *FileData_GetAddress(int, void *);
 #pragma function_align reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -393,7 +391,6 @@ extern void NumberText_SetColor(void *, s32);
 s32 FileData_LoadPalette(s32, s32);
 void Picture_SetData(void *, s32);
 
-void Node_SetVisible(void *);
 
 #pragma cplusplus on
 
@@ -816,7 +813,6 @@ struct S512720 {
     D512720 *m11C;
 };
 extern "C" void *lbl_1_data_1440B0[];
-extern "C" void Memory_Delete(void *);
 #define DEL512720(x) if (x) { delete x; x = 0; }
 extern "C" void *QuickLifeTurn_Destroy(S512720 *self, s32 flag) {
     s32 off;
@@ -924,11 +920,6 @@ u8 fn_1_7DAA8(void *);
 u8 Match_FindTeamPitcherRow(void *);
 void *Match_GetRowPlayerRecord(void *, u8);
 u8 Match_GetRowPosition(void *, u8);
-void SurfBuilder_Clear(void *);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-void *SurfBuilder_Build(void *, s32);
 void *Screen_CreatePanel(s32, s32);
 void Pane_SetPos(void *, void *);
 u8 Match_GetInning(void);
@@ -1219,7 +1210,6 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
 #pragma cplusplus reset
 
 extern "C" void Math_ClearVec4(void *);
-extern "C" void *SurfBuilder_Create(s32);
 extern "C" void *Picture_AddEmpty(void *);
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
@@ -1282,8 +1272,6 @@ void MiniMan_GetCapPalette(int arg0) {
 }
 typedef struct { u8 pad[0x894]; u8 *p894; } O513904;
 extern void Screen_AttachNodeAt(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

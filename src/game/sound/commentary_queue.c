@@ -1,5 +1,6 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/task.h"
 extern u8 fn_1_2B8E28(void);
 extern const f32 lbl_1_rodata_13290[];
 f32 CommentaryFacts_GetRightFieldMetres(void *a, int b);
@@ -438,7 +439,6 @@ int Commentary_LandsPastFence(u8 *arg0, f32 arg1) {
 
 void *Commentary_New(void *arg0, u8 arg1) {
     extern void *Memory_New(u32);
-    extern void Task_Start(void *, void *, s32);
     extern void *Commentary_Create(void *);
     u8 *p = (u8 *)Memory_New(0x880);
     if (p != 0) {
@@ -522,7 +522,6 @@ extern void *Memory_New(u32);
 extern s32 CommentaryFacts_Create(void);
 extern s32 Commentary_HandleMessage(void *arg0, void *arg1);
 extern void *Commentary_Destroy(void *arg0, s32 arg1);
-extern void Task_QueryType(void);
 const f32 lbl_1_rodata_13290[2] = { 10.0f, 8.765616f };
 
 void Commentary_Reset(void * self_) {
@@ -1390,7 +1389,6 @@ int Commentary_OnEnd(void *arg0) { return 1; }
 
 void *Commentary_Destroy(void *arg0, s32 arg1) {
     extern void CommentaryFacts_Destroy(void *, s32);
-    extern void Task_Destroy(void *, s32);
     extern void *lbl_1_data_3E080[];
     if (arg0 != 0) {
         void *obj = *(void **)((u8 *)arg0 + 0x214);

@@ -1,5 +1,7 @@
 /* Functions from 0x8000EA88 to 0x8000F7C4. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "draw_passes.h"
 
 #pragma cplusplus on
@@ -138,7 +140,6 @@ void Shadow_SetGroundHeight(void *arg0, f32 farg0) {
 
 void *SkinModel_Init(void *);
 void Node_SetColor(void *, f32 *);
-void Node_SetAlpha(void *, f32);
 void *Mtx_SetIdentity(void *);
 void Vec4_Set(void *, f32, f32, f32, f32);
 
@@ -189,7 +190,6 @@ public:
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void SkinModel_Destroy(void **, s32);
-extern "C" void Memory_Delete(void **);
 #pragma cplusplus reset
 extern void **gShadowRenderState;
 extern void **gProjectedShadowRenderState;
@@ -417,7 +417,6 @@ struct Sprite_8000FA94 {
     f32 x, y, z, w;
 };
 extern "C" {
-void Node_SetAlpha(void *, f32);
 }
 namespace Pictures_8000FA94 { /* the four corners are white unless the caller says otherwise */
 extern "C" Sprite_8000FA94 *TexQuad_New(void *, void *, void *, s32,
@@ -429,9 +428,6 @@ extern "C" Sprite_8000FA94 *TexQuad_New(void *, void *, void *, s32,
 extern "C" void Node_EndDraw(void);
 extern "C" void Node_Insert(void);
 extern "C" void SkinModel_QueryType(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Node3D_Update(void);
 extern "C" void Node3D_Draw(void);
 

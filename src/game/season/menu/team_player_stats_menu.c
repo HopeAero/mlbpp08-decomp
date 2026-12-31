@@ -1,5 +1,9 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 extern "C" void Screen_Update();
@@ -18,7 +22,6 @@ extern void TeamPicker_SetInactive(void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
 extern void *StatsRowList_GetCursor(void *, s32);
 
-extern void *Memory_New(s32);
 extern void Task_Start(void *, s32, s32);
 #pragma cplusplus on
 struct VDel5557D4 { virtual void vf08(int); };
@@ -63,7 +66,6 @@ void Screen_AddTitle(void *, s32, u32);
 void TeamPlayerStatsMenu_SetStep(void *, s32);
 
 extern void SeasonScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern void PlayerRanking_Destroy(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
 extern void ListCursor_Create(void *);
@@ -98,8 +100,6 @@ typedef struct { f32 v[4]; } V550C40 __attribute__((aligned(16)));
 void SeasonScreen_FinishWithSound(void *, s32, s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma opt_optimizecontrolflow reset
 #pragma dont_inline reset
@@ -179,8 +179,6 @@ void *Season_GetMode(void);
 
 #pragma cplusplus on
 extern "C" s32 Input_IsDeletePressed(s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 #pragma cplusplus reset
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -189,8 +187,6 @@ extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
@@ -395,7 +391,7 @@ struct S555B58 { u8 pad0[0x2c18]; s32 sel; u8 pad1[0x46fc - 0x2c1c]; bool flag; 
 extern "C" {
 void *GridScrollList_GetColumnList(void *); int ScrollList_IsBusy(void *); int TeamPlayerInfoList_GetSelectedPlayer(void *); int TeamPitchList_GetSelectedPlayer(void *); int TeamPlayerStatsList_GetSelectedPlayer(void *);
 int TeamPicker_HandleInputNoGcGroupJump(void *); int TeamPicker_HandleInput(void *); void TeamPlayerStatsMenu_SetActiveListFocus(void *, s32); void TeamPlayerStatsMenu_SetStep(void *, s32);
-s32 Input_IsDeletePressed(s32); void TeamPlayerStatsMenu_SortAndFillPlayerRows(void *); void *Engine_GetSound(void); void Sound_PlayEffect(void *, s32);
+s32 Input_IsDeletePressed(s32); void TeamPlayerStatsMenu_SortAndFillPlayerRows(void *);  
 int Input_IsDataPressed(s32); void PlayerCard_ShowById(void *, u16); s32 Input_IsHelpPressed(); void SeasonScreen_OpenHelpOverlay(void *);
 s32 Input_IsAcceptPressed(s32); int TabbedScrollList_GetHeaderIndex(void *); int TeamPlayerStatsMenu_GetTabCategory(void *, int); void TabbedScrollList_SetHeaderIndex(void *, int);
 s32 Input_IsCancelPressed(s32); void SeasonScreen_FinishWithSound(void *, s32, s32);
@@ -824,7 +820,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_147354[97] = {
     0, 0, (void *)TeamPlayerStatsMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)TeamPlayerStatsMenu_Release, (void *)SeasonScreen_Init,

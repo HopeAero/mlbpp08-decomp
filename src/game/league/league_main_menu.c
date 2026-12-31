@@ -1,9 +1,10 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
@@ -180,11 +181,9 @@ void League_StopSkip(s32);
 void LeagueAutoPress_Update(void *);
 void fn_1_CD8D4(void *);
 void Screen_SetState(void *, s32);
-void *Engine_GetSound(void);
 s32 League_IsSkipping(void);
 void LeagueAutoPress_Start(void *);
 void LeagueInput_SetWait(s32, s32);
-void Sound_PlayEffect(void *, s32);
 void *Screen_GetLayer(s32, s32);
 void *CursorFrame_New(void *, s32);
 void CursorFrame_SetKind(void *, s32);
@@ -1018,8 +1017,6 @@ extern "C" void LeagueMainMenu_PlaceCursor(void *arg0) {
 #pragma cplusplus reset
 
 void LeagueMainMenu_PlayCursorSound(void *arg0) {
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     Sound_PlayEffect(Engine_GetSound(), 0x1000);
 }
 
@@ -1224,7 +1221,6 @@ extern "C" void LeagueMainMenu_BuildRanking(void *arg0x) {
 
 extern "C" int YesNoWindow_IsWaiting(void *);
 extern "C" int YesNoWindow_ReadAnswer(void *);
-extern "C" void *Engine_GetSound(void);
 extern "C" void LeagueMainMenu_UpdateSkipAnswer(u8 *arg0) {
     if (YesNoWindow_IsWaiting(*(void **)(arg0 + 0x2BB4)) == 0) {
         if (YesNoWindow_ReadAnswer(*(void **)(arg0 + 0x2BB4)) != 0) {
@@ -1451,7 +1447,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 
 #pragma cplusplus on
 class D397EEC { public: virtual ~D397EEC(); };

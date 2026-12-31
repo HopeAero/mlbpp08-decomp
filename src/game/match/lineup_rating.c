@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 const u8 lbl_1_rodata_25FC8[10] = { 2, 8, 6, 4, 5, 9, 7, 3, 10, 1 };
 const u8 lbl_1_rodata_25FD4[9] = { 3, 4, 1, 5, 2, 6, 7, 8, 9 };
 const u8 lbl_1_rodata_25FE0[8] = { 0, 1, 2, 3, 6, 7, 8, 10 };
@@ -147,7 +148,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -184,9 +184,7 @@ static inline s32 Ovl1E8Ok(void) {
     }
     return 0;
 }
-extern void Memory_Delete(void *);
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 

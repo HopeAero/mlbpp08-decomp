@@ -1,5 +1,8 @@
 /* Functions from 0x002181C0 to 0x002188C0 of ovl_main. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 extern int Input_IsCancelPressed(int);
@@ -10,14 +13,11 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern int Input_IsAcceptPressed(int);
-extern void Memory_Delete(void *);
 extern void Sound_Post(int);
 
 extern void SuccessBlinkWindow_Create(void *);
 
 #include "item_data.h"
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
 extern s32 SuccessOrderBoard_Slide(void *, s32);
 extern int FileList_IsLoaded(void *);
 extern void SuccessOrderBoard_Build(void *);
@@ -70,7 +70,6 @@ struct Unk21E318 {
 
 #pragma fp_contract reset
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -92,8 +91,6 @@ extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
-void *Memory_New(s32);
-void Task_Start(void *, void *, s32);
 
 #pragma dont_inline reset
 
@@ -255,7 +252,6 @@ extern void SuccessOrderBoard_Release(void *arg0);
 extern void SuccessOrderBoard_Update(void *arg0);
 extern void fn_1_1EF9B0(void);
 extern void fn_1_218354(void *arg0, void *arg1);
-extern void UpdateTask_TryCast(void);
 
 #pragma dont_inline reset
 
@@ -315,7 +311,6 @@ void *SuccessOrderBoard_Destroy(void *arg0, int arg1) {
 void fn_1_218354(void *arg0, void *arg1) {
     s32 fn_1_B84E0(void *);
     void Task_GetCaller(void);
-    void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         Task_GetCaller();
     }

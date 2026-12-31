@@ -1,5 +1,12 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* Packs this screen loads (0 ends the list). */
 
@@ -103,10 +110,7 @@ struct VDelObj {
     virtual void vf10(s32 arg);
 };
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
 extern void fn_1_E4D1C(void *);
-extern void *Task_Start(void *, void *, s32);
-extern void Memory_Delete(void *);
 extern void MenuScreen_Destroy(void *, int);
 extern s32 ListCursor_GetIndex(void *);
 extern s32 ListCursor_GetCount(void *);
@@ -173,8 +177,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
 }
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 void *memset(void *, int, unsigned long);
 #pragma use_lmw_stmw on
@@ -222,18 +224,12 @@ void *memset(void *, int, unsigned long);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-#pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
@@ -343,7 +339,6 @@ extern void ScrollBar_Show(void *, s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void ListCursor_SetOrientation(void *, s32);
@@ -408,8 +403,6 @@ struct V2A7E40 {
 
 extern void ListCursor_Create(void *);
 
-extern void Sound_PlayEffect(void *, s32);
-
 #pragma dont_inline on
 
 #pragma cplusplus on
@@ -445,7 +438,6 @@ static inline void Fn2AD32CSet(f32 *d, f32 x, f32 y, f32 z, f32 w) {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void *Memory_New(u32);
 extern void MenuScreen_Init(void *);
 
 #pragma use_lmw_stmw on
@@ -524,8 +516,6 @@ extern "C" {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void Screen_AttachNode(void *, void *);
-
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -563,8 +553,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void *Engine_GetSound(void);
 
 #pragma cplusplus on
 
@@ -1244,9 +1232,7 @@ void SaveScreen_UnpackProfiles(void *arg0) {
 
 /* Creates the full save-data reload menu screen. */
 void *SaveLoadMenu_New(void *arg0) {
-    extern void* Memory_New(u32);
     void *SaveLoadMenu_Create(void *);
-    extern void* Task_Start(void*, void*, s32);
     void *p = Memory_New(0xD2940);
     if (p != 0) {
         p = SaveLoadMenu_Create(p);
@@ -1492,9 +1478,6 @@ extern void SaveScreen_UnpackMatchOptions(void);
 extern void SaveScreen_ResetMatchOptions(void);
 extern void fn_1_B8EA0(void);
 extern void fn_1_B8EB8(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

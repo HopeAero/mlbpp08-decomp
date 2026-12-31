@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/engine.h"
 
 extern u8 *gAtBat;
 extern const f32 lbl_1_rodata_211C8[];
@@ -452,7 +453,6 @@ void Pitch_UpdateWindupControls(void) {
     s32 Vec_GetLength();
     s32 Vec_ScaleSelf();
     s32 Math_CopyPoint();
-    s32 Engine_GetPad();
     s32 PadManager_GetRemote();
     s32 Sound_PlayForPitcher();
     s32 PitcherAnim_GetMotion();

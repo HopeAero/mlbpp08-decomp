@@ -1,5 +1,13 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
@@ -8,7 +16,6 @@ typedef void (SeqOwner41D334::*SeqFn41D334)();
 
 void Screen_SetState(void *, s32);
 s32 Input_IsCancelPressed(s32);
-void Memory_Delete(void *);
 /* One result to enter in the records: two values, each tried in two tables. */
 typedef struct Record52A088 {
     u16 id;
@@ -76,7 +83,6 @@ extern u8 *gField;
 #pragma pack(push, 2)
 #pragma pack(pop)
 extern void fn_1_17308(void *);
-extern void *Task_Start(void *, void *, s32);
 #pragma dont_inline on
 /* Sets a point to zero. */
 inline void Math_ClearVec4(void *arg) {
@@ -86,8 +92,6 @@ inline void Math_ClearVec4(void *arg) {
 }
 #pragma dont_inline reset
 extern void Math_CopyVec4_F118(void *, void *);
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, void *);
 extern void CursorFrame_SetStill(void *, s32);
 #pragma cplusplus on
 struct Vec4A16 {
@@ -101,13 +105,10 @@ struct Vec4A16 {
 
 typedef struct { u8 pad[0x29]; u8 cnt; } Ent532;
 extern Ent532 *gMatch;
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern u8 **lbl_1_bss_12068;
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
-extern void Picture_Create(void *);
 s32 Match_GetGameMode(void);
 void Scene_AddFile(void *, s32);
 void Scene_ForgetAfter(void *, s32);
@@ -146,7 +147,6 @@ struct ObjVtB8 {
 extern u32 lbl_1_data_14588C;
 extern u32 lbl_1_data_145890;
 
-void *Picture_Destroy(void *, int);
 
 #pragma use_lmw_stmw on
 
@@ -630,9 +630,6 @@ void MatchBattedBallMenu_RequestFiles(void *arg0) {
 }
 
 extern void LineupMenu_Build(void *);
-extern void *SurfBuilder_Create(s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern void MatchBattedBallMenu_BuildPictures(void *);
 extern void MatchBattedBallMenu_BuildTabs(void *);
 extern void MatchBattedBallMenu_BuildNumbers(void *);
@@ -826,8 +823,6 @@ void MatchBattedBallMenu_Accept(void *arg0) {
 void Match_SwitchMenuSide(void);
 void Screen_AddTitle(void *, s32, u32);
 void Screen_AddPicture(void *, s32, u32, s32);
-void SurfBuilder_AddGroup(void *, s32, u32);
-void SurfBuilder_AddFromFile(void *, s32, u32);
 void MatchBattedBallMenu_Cancel(void *arg0) {
     if (((struct ObjVtB8 *)arg0)->vfBC() != 0) {
         Screen_SetState(arg0, 7);
@@ -858,7 +853,6 @@ typedef struct { u8 pad0[0x2B40]; u8 layer[0x1E0]; void *cursor; void *mark[6]; 
 extern Tex539DF0 cursorTex539DF0;
 extern void Pane_SetPos(void *, void *);
 extern void *BattedBallTab_New(void *, s32);
-extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 void MatchBattedBallMenu_GetTabPlace(void *arg0, s32 arg1, u32 arg2);
 void MatchBattedBallMenu_GetHandPlace(void *arg0, s32 arg1, u32 arg2);
 void MatchBattedBallMenu_BuildTabs(void *arg0) {
@@ -1177,7 +1171,6 @@ extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
 extern "C" void fn_1_F68F0(void);
-extern "C" void UpdateTask_TryCast(void);
 Tex539DF0 cursorTex539DF0 = { { 0x40081c7c, 0x40081cc4, 0x40081d0c } };
 u32 lbl_1_data_14588C = 0x400a216c;
 u32 lbl_1_data_145890 = 0x400a21d8;

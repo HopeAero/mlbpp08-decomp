@@ -1,6 +1,12 @@
 /* Functions from 0x00540674 to 0x0055065C of ovl_main, found by decomp-toolkit. */
 typedef struct Obj541 { void **vt; } Obj541;
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void *lbl_1_data_146918[];
 extern void *PlayerTable_GetById(u16);
@@ -35,7 +41,6 @@ extern void ListCursor_Destroy(void *, s32);
 extern void SeasonScreen_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 class VtObj_1_5449E8 {
@@ -84,7 +89,6 @@ static inline void *L542CA4_Back(void *self) {
     }
     return L542CA4_Deref(p);
 }
-extern void *SurfBuilder_Create(int);
 static inline int L542CA4_Empty(void *self) {
     return M2C_FIELD(self, s32 *, 0xE0) == 0;
 }
@@ -165,8 +169,6 @@ static inline void *q5425F8_at(Q542A8C_It *p) {
 }
 
 extern void *HeadToHeadMenu_Create(void *);
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, int);
 extern int ScrollListBase_GetIndex();
 
 #pragma cplusplus reset
@@ -242,7 +244,6 @@ extern void PlayerPlate_SetMarkVisible(void *, s32);
 extern void *PlayerTable_GetById(u16);
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -364,20 +365,8 @@ extern "C" int Input_IsCancelPressed(int);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" int ListCursor_MoveRight(void *);
 extern "C" int ListCursor_MoveLeft(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
@@ -476,8 +465,6 @@ extern "C" int Input_IsAcceptPressed(int);
 extern "C" int Input_IsCancelPressed(int);
 extern "C" int Input_IsHelpPressed(void);
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" int ListCursor_MoveLeft(void *);
 extern "C" int ListCursor_MoveRight(void *);
 extern "C" void ListCursor_SetIndex(void *, s32);
@@ -883,9 +870,7 @@ int Input_IsDataPressed(int);
 int Input_IsHelpPressed(void);
 void ListCursor_SetIndex(void *, s32);
 void NumberText_SetUniformNumber(void *, u16, s32);
-void *Engine_GetSound(void);
 void Pane_SetPos(void *, void *);
-void Sound_PlayEffect(void *, s32);
 }
 typedef struct { u8 b[0x10]; } __attribute__((aligned(16))) B54CBD4;
 extern "C" void ScrollList_SetCursorStill(void *arg0);
@@ -1586,7 +1571,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_146918[102] = {
     0, 0, (void *)SeasonUniformNumberMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)SeasonUniformNumberMenu_Release, (void *)SeasonScreen_Init,

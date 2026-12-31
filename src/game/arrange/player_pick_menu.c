@@ -1,5 +1,11 @@
 /* Functions from 0x00048DB4 to 0x00050F38 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 class VDel50588 {
@@ -75,8 +81,6 @@ public:
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void *Picture_Create(void *);
 
 extern "C" {
 }
@@ -100,13 +104,10 @@ extern s32 ListCursor_GetIndex(void *);
 void MenuScreen_Refresh(void *);
 void ListCursor_Create(void *);
 void PictureList_Create(void *);
-void *Picture_Create(void *);
 void Screen_AddHelpItem(void *, s32);
 void Screen_SetState(void *, s32);
 
 extern void fn_1_16070(void *, s32);
-extern void Memory_Delete(void *);
-extern void Screen_AttachNode(void *, void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void PlayerList_Create(void *);
@@ -123,14 +124,12 @@ extern void PlayerList_Empty(void *);
 #pragma cplusplus on
 #pragma dont_inline on
 
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Math_ClearVec4(f32 *);
 extern "C" void Layout_LoadPoint(f32 *, s32, u32);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-void Picture_Load(void *, s32, s32);
 
 #pragma opt_common_subs off
 
@@ -140,7 +139,6 @@ void Picture_Load(void *, s32, s32);
 
 #pragma dont_inline reset
 
-void Picture_Load(void *, s32, s32);
 extern void ListCursor_InitLine(void *, s32, s32, s32);
 #pragma cplusplus on
 class VObj4FA00 {
@@ -171,7 +169,6 @@ extern void TeamLogo_SetTeam(void *, void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-void *Memory_New(u32);
 
 void PictureList_Destroy(void *, s32);
 void ListCursor_Destroy(void *, s32);
@@ -182,8 +179,6 @@ void Scene_SetFiles(void *, void *, s32);
 void ListCursor_SetIndex(void *, s32);
 extern s32 ListCursor_GetCount(void *);
 void TeamNameMenu_SetOnKeyboard(void *, s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 
@@ -207,8 +202,6 @@ void ListCursor_SetIndex(void *, s32);
 s32 ListCursor_GetIndex(void *);
 void ListCursor_MoveUp(void *);
 void ListCursor_MoveDown(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 }
 #pragma opt_optimizecontrolflow reset
@@ -256,7 +249,6 @@ extern void YesNoWindow_SetText(void *, const f32 *, s32, s32, s32);
 extern void YesNoWindow_Open(void *, s32, s32);
 
 
-extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -281,7 +273,6 @@ typedef struct { f32 x, y; } V4C938 __attribute__((aligned(16)));
 
 extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, s32, u32);
-extern void Picture_Load(void *, s32, s32);
 typedef struct { f32 x, y; } V4CCEC __attribute__((aligned(16)));
 #pragma dont_inline on
 
@@ -1473,7 +1464,6 @@ public:
 };
 struct V4F970 { f32 v[4]; } __attribute__((aligned(16)));
 extern "C" {
-extern void Screen_AttachNode(void *, void *);
 extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, s32, u32);
 extern void *Screen_GetLayer(void *, s32);
@@ -1655,7 +1645,6 @@ public:
     virtual void v38(); virtual void v3C(f32, f32);
 };
 extern "C" {
-extern void Screen_AttachNode(void *, void *);
 extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, s32, u32);
 extern void *TeamCell_CreateForMatch(void *, s32, s32, s32, f32, f32);
@@ -1962,7 +1951,6 @@ struct VList5098C {
 };
 #pragma cplusplus reset
 typedef f32 Vec505E0[4] __attribute__((aligned(16)));
-void Screen_AttachNode(void *, void *);
 void DividerLine_DrawVertical(void *, s32);
 int PlayerPlate_New();
 int PlayerPlate_GetHeight();
@@ -2298,7 +2286,6 @@ extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
 extern "C" void fn_1_F68F0(void);
-extern "C" void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_3508[4] = { 2, -1, 100, 30 };
 void * lbl_1_data_4B68[90] = {
     0, 0, (void *)PlayerPickMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

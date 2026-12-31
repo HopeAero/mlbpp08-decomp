@@ -1,5 +1,9 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern double sin(double);
 #pragma cplusplus on
@@ -48,7 +52,6 @@ extern void Camera_Create(void *);
 extern void AmbientLight_Init(void *);
 extern void AmbientLight_Destroy(void *, int);
 extern void Camera_Destroy(void *, int);
-extern void UpdateTask_Create(void *);
 extern void Screen_AttachNode(void *, s32);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
@@ -140,7 +143,6 @@ static inline void S115E10_call(S115E10 *p) {
 }
 #pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 extern void *lbl_1_data_197F0[];
 extern void *lbl_1_data_1980C[];
 extern void *lbl_1_data_19818[];
@@ -181,10 +183,8 @@ struct SeqVecRef {
 #pragma cplusplus reset
 #pragma cplusplus reset
 extern void Vec4_Set(void *, f32, f32, f32, f32);
-extern void *Memory_NewInHeap(s32, s32);
 extern void *FileData_LoadTexture(s32, s32);
 extern void *FileData_LoadPalette(s32, s32);
-extern void* Task_Start(void*, void*, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -482,7 +482,6 @@ struct Paper_1006F4 {
 };
 extern "C" {
 void TexQuad_Show(void *, s32);
-void Node_SetAlpha(void *, f32);
 void Node3D_SetScale(void *, void *);
 void Confetti_ResetPiece(Piece_1006F4 *, f32, s32);
 extern void Confetti_MovePiece(u8 *);
@@ -550,7 +549,6 @@ inline void Paper_1006F4::renew(PieceIter_1006F4 it) {
 extern "C" {
 void Node3D_Destroy(void *, s32);
 void Camera_Destroy(void *, int);
-void UpdateTask_Destroy(void *, int);
 }
 struct Deleted_1002F4 { virtual void vf08(s32); };
 struct Iter_1002F4 {
@@ -718,7 +716,6 @@ void Node3D_Init(void *);
 void *TexQuad_New(void *, void *, void *, s32, Colour_1012BC = WHITE_1012BC, Colour_1012BC = WHITE_1012BC, Colour_1012BC = WHITE_1012BC, Colour_1012BC = WHITE_1012BC);
 void TexQuad_SetIgnoreParent(void *, s32);
 void *TexQuad_GetModel(void *);
-void Node_SetDrawPass(void *, s32);
 void *TexQuad_GetRenderState(void *);
 void RenderState_SetBlendMode(void *, s32);
 void RenderState_SetBlend(void *, s32);
@@ -1011,8 +1008,6 @@ void *LayerGroup_New(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 s32 images_1006F4[3] = { 0x40000280, 0x40000500, 0x40000020 };
 s32 palettes_1006F4[3] = { 0x400004e0, 0x40000760, 0x40000044 };
 void *lbl_1_data_197F0[7] = {

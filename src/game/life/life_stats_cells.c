@@ -1,5 +1,8 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 
@@ -64,7 +67,6 @@ struct Obj4D06C0 {
 #pragma cplusplus reset
 extern u8 lbl_1_data_13F1F4[12];
 extern u8 lbl_1_data_13F1E8[12];
-void *Memory_NewInHeap(s32, s32);
 typedef struct Unk4D1F98 { s32 a; s32 b; u8 c0, c1, c2, c3, c4; s32 d, e, f, g, h, i, j, k, l, m, n; } Unk4D1F98;
 #pragma cplusplus on
 class Unk4C0398 {
@@ -95,10 +97,8 @@ public:
 extern "C" {
 }
 struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a; b = o.b; c = o.c; d = o.d; return *this; } };
-extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 
-extern void *Memory_New(u32);
 extern void *lbl_1_data_140894[];
 extern void *LifeStatsPanel_Create(void *);
 #pragma cplusplus on
@@ -126,8 +126,6 @@ void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -144,11 +142,6 @@ extern void Memory_Delete(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, s32);
-
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -278,7 +271,6 @@ extern "C" {
 
 extern "C" void *DaySimulator_FindNextGame(void);
 extern "C" void *Season_GetUserTeam(void);
-extern "C" void *Memory_NewInHeap(s32, s32);
 static inline void *Get4CE1F8(void *arg0) {
     if (*((u8 *)arg0 + 0x78) != 0) {
         return DaySimulator_FindNextGame();
@@ -356,8 +348,6 @@ extern "C" void *fn_1_4D7970(u8 *);
 #pragma switch_tables off
 
 #pragma switch_tables reset
-
-void *Memory_NewInHeap(s32, s32);
 
 extern u8 lbl_1_data_13F2D8[12];
 
@@ -548,7 +538,7 @@ struct Grid4D6674 : Part4D6674 {
 
 extern "C" u8 *LifeStatsCells_New(void *parent, Layout4D0774 *desc) {
     Grid4D6674 *grid = new Grid4D6674;
-    Screen_AttachNode(grid, (s32)parent);
+    Screen_AttachNode(grid, (void *)parent);
     grid->layout.copy(*(Layout4D6674 *)desc);
     ((Obj4D06C0 *)grid)->v3C();
     return (u8 *)grid;
@@ -848,7 +838,6 @@ void *fn_1_4D7970(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 extern "C" Obj4D7978 *LifeStatsCells_DestroyTextListBase(Obj4D7978 *arg0, s32 arg1) {
     if (arg0 != 0) {
         arg0->vtbl = ((u8 *)lbl_1_data_140870);
@@ -955,16 +944,13 @@ extern "C" void *LifeStatsPanel_New(void *arg0, void *arg1) {
     if (obj == 0) {
         return 0;
     }
-    Screen_AttachNode(obj, (s32)arg0);
+    Screen_AttachNode(obj, (void *)arg0);
     ((Unk4D7C68 *)obj)->vf3C(arg1);
     return obj;
 }
 #pragma cplusplus reset
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

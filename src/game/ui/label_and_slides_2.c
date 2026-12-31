@@ -1,7 +1,10 @@
 /* Functions from 0x001B6D20 to 0x001B952C of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
@@ -12,25 +15,17 @@ extern const u16 lbl_1_rodata_14CF4;
 extern int Text_GetLength(u8 *, u16 *);
 extern void *lbl_1_data_44FB0[];
 extern s32 gTextCount;
-extern void Picture_SetLinearFilter(void *, s32);
 extern const u32 lbl_1_rodata_14CC8[8];
 extern u32 FileData_LoadPalette(int, u32);
 
-extern void Memory_Delete(void *);
-extern void *Memory_NewInHeap(s32, s32);
-extern void Picture_Destroy(void *, int);
 
-void Screen_AttachNode(void *, s32);
-extern void Memory_DeleteArray(void *);
 extern void *TextBase_Destroy(void *, s32);
 
-extern void Picture_Create(void *);
 
 #pragma dont_inline on
 
 #pragma cplusplus on
 
-extern "C" void *Memory_NewInHeap(s32, s32);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -44,7 +39,6 @@ extern "C" void *Memory_NewInHeap(s32, s32);
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void*);
 
 #pragma cplusplus reset
 
@@ -53,13 +47,9 @@ extern void Text_Draw(u8 *arg0);
 extern s32 fn_1_1B7680(void);
 extern s32 fn_1_1B7688(void);
 extern s32 fn_1_1B7690(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Picture_TryCast(void);
 extern void Picture_GetLocalRect(void);
 s32 gTextCount;
 
@@ -80,7 +70,6 @@ extern void *memset(void *, int, unsigned long);
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 
-extern "C" void Picture_Draw(void *);
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
@@ -119,7 +108,6 @@ extern "C" u32 Text_UseColor(u8 *arg0, s32 arg1);
 
 extern "C" void Text_LoadCommonColors(u8 *);
 
-extern "C" void Memory_DeleteArray(void *);
 
 extern "C" void Text_ClearColors(u8 *arg0);
 extern "C" u32 Text_UseColor(u8 *arg0, s32 arg1);
@@ -286,7 +274,7 @@ void *Node_AddChild(void *arg0) {
     if (p != 0) {
         p = ((void *(*)(void *))Pane_Create)(p);
     }
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     Pane_SetRoot(p, 0);
     return p;
 }
@@ -348,7 +336,6 @@ extern "C" s32 Text_GetLetterSpacing(void *arg0);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 
@@ -362,7 +349,6 @@ extern void *Memory_NewInHeap(s32, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void Memory_Delete(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
@@ -388,7 +374,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw off

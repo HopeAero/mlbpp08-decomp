@@ -1,15 +1,21 @@
 /* Functions from 0x00041298 to 0x00048D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 void KeyboardScreen_Build(void *);
 typedef struct { s32 a[3]; } Tbl2C94;
 extern const Tbl2C94 lbl_1_rodata_2C94;
 s32 Screen_GetLayer(void *, s32);
-void Screen_AttachNode(void *, void *);
 void *Picture_AddFromFile(s32, s32, s32, s32);
 void ListCursor_InitLine(void *, s32, s32, s32);
-void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class V41E48 { public: virtual void v0(); virtual void v1(); virtual void vf10(void *); virtual void v3(); };
 class VObj41298 {
@@ -64,8 +70,6 @@ void TeamPanel_SetCity(void *, s32);
 extern u8 *Arrange_GetEditedSlot(void);
 void *fn_1_CA6FC(void *);
 s32 TextField_GetChars(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void fn_1_E4000(void *, void *);
 void fn_1_CC690(void *, s32);
 void Keyboard_SetLetterSet(void *, s32);
@@ -73,18 +77,13 @@ void Keyboard_SetLetterSet(void *, s32);
 extern const s32 lbl_1_rodata_2C50[];
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
-void *Memory_New(u32);
-void Task_Start(void *, void *, s32);
 void KeyboardScreen_Create(void *);
 void ListCursor_Create(void *);
 void PictureList_Create(void *);
-void Picture_Create(void *);
 void Text_Copy(void *, u16 *);
-void Picture_Destroy(void *, s32);
 void PictureList_Destroy(void *, s32);
 void ListCursor_Destroy(void *, s32);
 void KeyboardScreen_Destroy(void *, s32);
-void Memory_Delete(void *);
 extern void *lbl_1_data_3BF8[];
 extern const u16 lbl_1_rodata_2C70[];
 void *InitialMenu_Create(void *arg0);
@@ -595,16 +594,12 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
 extern void Sprite_TryCast(void);
 extern void Sprite_GetLocalRect(void);
 extern void Sprite_Draw(void);
-extern void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_2C50[8] = { 31, 1671, 3037, 515, 2363, 537, 2376, 0 };
 const u16 lbl_1_rodata_2C70[18] = {
     0, 65535, 17385, 0, 16960, 0, 17326, 0, 17146, 0, 17086, 0, 16856, 0, 0, 0, 16256, 0
@@ -715,7 +710,6 @@ void TeamInitial_SetColor(void *arg0, s32 arg1) {
     Sprite_LoadImage(arg0, 0x219, (u8 *)arg0 + 0x110);
 }
 
-void *Memory_NewInHeap(u32, s32);
 void *TeamInitial_Create(void *, s32);
 #pragma cplusplus on
 class VObj42410 {

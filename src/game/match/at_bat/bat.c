@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/engine.h"
 #include "FCE6CWidget.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
@@ -105,7 +106,6 @@ static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 extern s32 Rand_Range(s32);
 extern s32 Match_IsSuccessMode(void);
 
-extern void *Engine_GetPad(void);
 extern void *PadManager_GetMergedPad(void *, s32);
 
 #pragma dont_inline on

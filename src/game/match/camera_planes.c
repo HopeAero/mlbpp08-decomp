@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #include "FCE6CWidget.h"
 typedef struct V4_7556B4 { f32 x, y, z, w; } V4_7556B4;
 
@@ -53,7 +54,6 @@ extern void *gAtBat[];
 typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 

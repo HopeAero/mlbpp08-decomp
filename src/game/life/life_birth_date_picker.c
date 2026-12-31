@@ -1,5 +1,14 @@
 /* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 #pragma cplusplus on
@@ -11,13 +20,6 @@ u8 *Life_GetNewPlayer(void);
 void LifeInputPanel_Update(void *);
 void LifeInputPanel_KeepChoice(void *);
 void fn_1_4C05E8(void);
-void *Memory_New(u32);
-void Screen_AttachNode(void *, void *);
-extern void Picture_Load(void *, s32, s32);
-extern void SurfBuilder_Clear(void *);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern u16 lbl_1_data_132888[16];
 extern s32 lbl_1_data_1328A8[16];
 extern s32 lbl_1_data_132928[22];
@@ -97,14 +99,9 @@ struct fn_1_4040EC_obj {
 #pragma cplusplus reset
 
 void LifeInputPanel_Release(void *);
-void Task_Start(void *, void *, s32);
 void ListCursor_Destroy(void *, s32);
-void Picture_Destroy(void *, s32);
 void LifeInputPanel_Destroy(void *, s32);
-int Memory_Delete(void *);
-void *Memory_NewInHeap(u32, s32);
 void *LifeInputPanel_Create(void *);
-void Picture_Create(void *);
 void *ListCursor_Create(void *);
 extern void *lbl_1_data_132A28[];
 
@@ -137,12 +134,8 @@ extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" int ListCursor_GetIndex(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 }
 
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
 struct ScrollPos4027A0 { f32 v[4]; } __attribute__((aligned(16)));
 struct EmptyPos4027A0 { f32 v[4]; EmptyPos4027A0() {} } __attribute__((aligned(16)));
 #pragma dont_inline off
@@ -183,13 +176,10 @@ extern "C" {
     void *LifeInputPanel_GetGroup(void *);
     V4031EC_134 *Screen_CreatePanel(void *, s32);
     void SeasonLayout_GetPicturePosition(f32 *, s32, s32);
-    void Picture_Load(void *, s32, s32);
 }
 
 #pragma cplusplus reset
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma opt_common_subs off
 
@@ -219,7 +209,6 @@ Pmf403B2C lbl_1_data_132824 = { 0, 0xFFFFFFFF, (u32)ChangeArrow_FadeOut };
 Pmf403B2C lbl_1_data_132830 = { 0, 0xFFFFFFFF, (u32)ChangeArrow_Wait };
 Pmf403B2C lbl_1_data_13283C = { 0, 0xFFFFFFFF, (u32)ChangeArrow_FadeOut };
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
-extern "C" void Picture_SetLinearFilter(void *, s32);
 extern "C" void *Picture_GetData(void *);
 extern "C" s32 SeasonLayout_MeasureFirstPictureHeight(void *);
 class V4039CC {
@@ -435,7 +424,6 @@ extern "C" void *LifeStoryPicture_Destroy(fn_1_4040EC_obj *arg0, int arg1) {
     return arg0;
 }
 
-extern "C" void *SurfBuilder_Create(s32);
 /* Prepares the drawing and puts its first picture. */
 extern "C" void LifeStoryPicture_Init(u8 *arg0, s32 arg1) {
     Pane_SetRoot(arg0, 0);
@@ -802,13 +790,8 @@ extern void LifeInputPanel_SetPoint(void);
 extern void LifeInputPanel_SetPos(void);
 extern void LifeInputPanel_SetVisible(void);
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_132848[16] = {
     0, 0, (void *)ChangeArrow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)ChangeArrow_Update,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

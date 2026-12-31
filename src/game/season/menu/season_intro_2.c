@@ -1,5 +1,9 @@
 /* Functions from 0x00649DB4 to 0x0064AF68 of ovl_main. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
@@ -22,12 +26,9 @@ extern void SeasonCharacter_SetPlace(void *, s32);
 extern void TextWindow_SetSpeed(void *, s32);
 extern void Screen_SetState(void *, int);
 extern void SeasonModeTask_Get(void);
-extern void *Task_Start(void *, void *, int);
-extern void *Memory_New(u32);
 extern void LevelsMenu_SetExporting(void *, s32);
 extern void *SeasonMovingCharacter_New(void *);
 extern void SeasonCharacter_SetKindAndFace(void *, s32, s32);
-extern void Node_SetAlphaTree(void *, f32);
 extern void SeasonSceneQueue_Clear();
 int Scene_GetPrevious(void);
 void MessageQueue_GetFirstId(void);
@@ -48,7 +49,6 @@ void *SeasonModeTask_GetSceneQueue();
 void *SeasonSceneQueue_PopScene();
 extern s32 TalkScreen_StepNextMessage(void);
 extern void TalkScreen_StepRepeat(void);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 struct VObj64AA14 { virtual void vf08(); virtual void vf0C(int, float); virtual void vf10(); virtual void vf14(); virtual void vf18(int); virtual void vf1C(); virtual void vf20(); virtual void vf24(); };
 #pragma cplusplus reset
@@ -282,8 +282,6 @@ extern "C" void SeasonTextRollDivisionHolder_Replace(VObjDel649A74 **arg0, VObjD
 
 /* Creates an alternate season system menu and attaches it to its screen owner. */
 void *SeasonAlternateSystemMenu_New(void *arg0) {
-    extern void *Task_Start(void *, void *, int);
-    extern void *Memory_New(u32);
     extern void *SeasonAlternateSystemMenu_Create(void *);
     void *p = Memory_New(0x2C40);
     if (p != 0) {
@@ -772,7 +770,6 @@ extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 
 /* Starts fading the office introduction panel. */
 extern "C" void SeasonIntro_StartIntroFade(void *arg0) {

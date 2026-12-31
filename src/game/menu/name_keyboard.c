@@ -1,8 +1,15 @@
 /* Functions from 0x0022CF0C to 0x002316B8 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
-extern f32 Node_GetAlpha(void *);
-extern void Node_SetAlphaTree(void *, f32);
 extern void *memset(void *, int, u32);
 extern void *memcpy(void *, const void *, u32);
 void Text_Copy(void *, void *);
@@ -59,8 +66,6 @@ void NameKeyboard_SetFocus(void *, s32);
 s32 TextField_GetCursor(s32);
 void NameKeyboard_ShowText(void *);
 void *TextField_GetChars(s32);
-extern void* Engine_GetSound(void);
-extern void Sound_PlayEffect(void*, s32);
 
 extern s32 Node_IsVisible(void *);
 extern void KeyboardScreen_PlaceCursorIcons(void *, s32);
@@ -74,7 +79,6 @@ extern void KeyboardScreen_CreateButtonPictures(void *, void *, s32);
 extern void *KeyboardScreen_CreateTextField(void *, void *, s32, s32);
 extern s32 lbl_1_data_60268[];
 extern void Button_SetPicture(void *, s32, s32);
-extern void Node_SetAlphaTree(void *, f32);
 #pragma cplusplus on
 class VObjC0_22 {
 public:
@@ -220,18 +224,12 @@ extern void NameKeyboard_BuildParts(void *);
 extern void NameKeyboard_Start(void *);
 extern void Math_ClearVec4(void *);
 #pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void *Picture_AddFromImageAt(void *, void *, f32, f32);
-extern "C" int Memory_NewInHeap(s32, s32);
-extern "C" void Screen_AttachNode(void *, void *);
 
 extern "C" void *Picture_AddFromFile(void *, s32, u32, s32);
 
 #pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -266,10 +264,7 @@ extern void Memory_Delete(void*);
 #pragma cplusplus reset
 
 s32 Text_HasOnlyIconCodes(u16 *p);
-void *Memory_New(s32 arg0);
 void *NameKeyboard_Create(void *arg0);
-void Task_Start(void *arg0, void *arg1, s32 arg2);
-int Memory_NewInHeap(s32, s32);
 #pragma dont_inline on
 
 /* Tells whether a text is made only of codes F00 to FFF, the ones of the list of short names. */
@@ -1069,8 +1064,6 @@ extern "C" void NameKeyboard_BuildTexts(void *arg0) {
     }
 }
 
-extern "C" void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void CursorFrame_SetKind(void *, s32);
 extern "C" void *fn_1_10D1C(void *);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
@@ -1531,11 +1524,9 @@ void NameKeyboard_KeepText(u8 *arg0) {
 #pragma cplusplus on
 class V22FB8C { public: virtual void vf08(int); };
 #pragma cplusplus reset
-extern void Picture_Destroy(void *, s32);
 extern void NodeGroup_Destroy(void *, s32);
 void fn_1_22FB2C(void *arg0) {
 }
-void Picture_Create(void *);
 void NodeGroup_Create(void *);
 /* Prepares the list of ready made short names. */
 u8 *NameList_Create(u8 *arg0) {
@@ -1700,7 +1691,6 @@ void CallText_AddOpacity(void *arg0, f32 arg1) {
     Node_SetAlphaTree(*(void **)((u8 *)arg0 + 0xC), v);
 }
 
-extern f32 Node_GetAlpha(void *);
 void fn_1_22FF00(void *arg0) {
     Node_GetAlpha(M2C_FIELD(arg0, void **, 0xC));
 }
@@ -1923,7 +1913,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void * lbl_1_data_60170[62] = {
     0, 0, (void *)NameKeyboard_Destroy, (void *)UpdateTask_TryCast, (void *)KeyboardScreen_ReceiveKey,
     (void *)Screen_RunState, (void *)NameKeyboard_Release, (void *)NameKeyboard_Init, (void *)Screen_AreFilesReady,
@@ -2037,9 +2026,6 @@ extern "C" void Screen_ShowMainLayers(u8 *arg0);
 extern "C" void Screen_UpdateReturn(VObj22E1A8 *arg0);
 #pragma cplusplus reset
 
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
 /* One frame of a screen going out of view without being closed. */
 void Screen_UpdateHide(void *arg0);
 
@@ -2049,10 +2035,7 @@ void Screen_AddPictureGroup(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 /* Adds one fixed picture to a layer of the screen. */
 void Screen_AddPicture(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-extern void *SurfBuilder_Create(s32);
 
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 
 #pragma dont_inline on
 #pragma dont_inline reset

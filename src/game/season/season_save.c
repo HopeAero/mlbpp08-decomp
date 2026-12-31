@@ -1,5 +1,8 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -85,8 +88,6 @@ extern void SeasonSaveReader_StepBeginLoad(void *arg0);
 extern void SeasonSaveReader_StepRead(u8 *arg0);
 extern void fn_1_5F45F8(u8 *arg0);
 extern void SeasonSaveReader_StepIdle(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void * gWinterFreeAgents[2];
 void * gPlayerMover;
 extern void * gSeasonSaveReader[2];
@@ -123,7 +124,6 @@ typedef struct T5F2C48 {
     s32 unk4;
     u8 cmp[4];
 } T5F2C48;
-extern void Memory_Delete(void *);
 /* Object with 32 numbered child icons on a layout. */
 typedef struct Obj605F00 {
     u8 pad0[0x38];
@@ -221,7 +221,6 @@ void SlotMap_Remove(void *arg0, void *arg1);
 extern void fn_1_5F2EFC(void *, void *);
 extern int NumberTree_IsLess(void *, void *, void *);
 extern void *SeasonSaveReader_Init(void *, void *, void *);
-extern void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 struct VObj5F3560 {
     virtual void vf08();
@@ -266,9 +265,7 @@ extern void *FreeAgents_Create(void *);
 extern void* gWinterFreeAgents[];
 void *WinterFreeAgents_Init(void *);
 extern void *memset(void *, int, unsigned long);
-extern void *Memory_New(u32);
 
-extern void UpdateTask_Create(void *);
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
 extern void SlotTree_Remove(void *, int);
 extern void fn_1_5F32F0(void *, void *, void *);
@@ -378,7 +375,6 @@ extern void EventPanel_LoadFiles(void *, void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus on
-extern "C" void Task_Start(void *, void *, s32);
 struct V5ED744 { virtual ~V5ED744(); };
 struct W5ED744 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual ~W5ED744(); };
 struct C5ED744 { void upd(); };
@@ -441,9 +437,6 @@ static inline S5ED744 *mk5ED744(void) {
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 extern void *TimedValue_New(void);
 #pragma dont_inline on
 
@@ -519,17 +512,12 @@ extern void *SeasonMessage_GetQueue();
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 
-extern void *Memory_New(u32);
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void UpdateTask_Destroy(void *, int);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 
 #pragma dont_inline on
 
@@ -565,7 +553,6 @@ extern void Task_Start(void *, void *, s32);
 
 #pragma dont_inline on
 
-extern void Memory_Delete();
 
 #pragma dont_inline reset
 
@@ -2037,7 +2024,6 @@ void *PeriodStats_Create(void *arg0) {
 }
 
 void *SeasonData_DestroyLeague(void *, s32);
-extern void Memory_Delete(void *);
 
 /* Tail of the Season block: three plain words and four packed ones; only the low bits of each are kept. */
 typedef struct Unk5F3B54 {
@@ -2089,7 +2075,6 @@ void LifeData_ClearCareer(void *);
 void *SeasonSaveBlock_Destroy(void *, int);
 void *LifeSaveBlock_Destroy(void *, int);
 
-void Memory_Delete(void *);
 void *LifeSaveBlock_Init(u8 *arg0) {
     LifeSaveSummary_Clear(arg0);
     LifeData_ClearCareer(arg0 + 0xBC);
@@ -2501,7 +2486,6 @@ void SeasonSaveReader_UpdateSlotStates(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *Memory_New(u32);
 
 #pragma function_align 4
 typedef struct A5F47E4 { u32 p : 4; u32 a : 11; u32 b : 7; u32 c : 7; u32 r : 3; } A5F47E4;

@@ -1,5 +1,6 @@
 /* Functions from 0x80051474 to 0x80053924. */
 #include "common.h"
+#include "engine/system/engine.h"
 #include "unk8003E330.h"
 typedef struct { f32 x, y, z; } GfxVec;
 typedef struct { GfxVec pos; GfxVec up; GfxVec at; f32 unk24, unk28, unk2C; } GfxCamera;
@@ -117,7 +118,6 @@ extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 
 #pragma cplusplus reset
 
-extern s32 Engine_GetGraphics(void);
 
 extern struct { u8 unk0[32]; } gMem2Heap;
 extern s32 gExitMode;
@@ -271,7 +271,7 @@ M2C_UNK VIWaitForRetrace();
 #pragma opt_propagation off
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" { s32 Engine_GetGraphics(void); }
+extern "C" {  }
 
 #pragma cplusplus reset
 #pragma pop

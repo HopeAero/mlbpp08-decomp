@@ -1,5 +1,9 @@
 /* Functions from 0x005C6D04 to 0x005C9C80 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #include "unk8003E330.h"
@@ -106,8 +110,6 @@ void TodayParksPanel_ShowCurrent(void *);
 class VObj5C9930 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); virtual void vf14(); virtual void vf18(); virtual int vf1C(); };
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
-extern void UpdateTask_Create(void *);
 extern void TeamIdList_Create(void *);
 extern void TeamIdListIter_Init(void *);
 
@@ -147,7 +149,6 @@ public:
 };
 #pragma cplusplus reset
 
-extern void *Memory_New(s32);
 #pragma cplusplus on
 class Obj5C7278 {
 public:
@@ -178,7 +179,6 @@ extern void ContractRenewal_Reset();
 extern void *lbl_1_data_1503F8[];
 extern void *lbl_1_bss_20688[];
 void *AskingSalary_Create(void *);
-extern void UpdateTask_Destroy(void *, s32);
 extern void Task_Start(void *, s32, s32);
 extern void *TeamIdList_Destroy(void *, int);
 extern void *lbl_1_data_150398[];
@@ -1394,7 +1394,6 @@ extern void *lbl_1_data_1504C0[];
 extern void *lbl_1_data_150500[];
 extern void *TodayParkStore_Create(void *);
 void *TodayParkList_Create(void *);
-extern void Screen_AttachNode(void *, void *);
 extern void *Fader_Create(void *);
 extern void Fader_SetForgetsAtEnd(void *, s32);
 extern void *TodayParkPicture_New(void *);
@@ -1753,14 +1752,9 @@ void * lbl_1_bss_20688[2];
 #pragma use_lmw_stmw reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_150398[3] = { 0, (void *)0xffffffff, (void *)fn_1_5C6E90 };
 void *lbl_1_data_1503A4[3] = { 0, (void *)0xffffffff, (void *)ContractRenewalTask_NextTeam };
 void *lbl_1_data_1503B0[3] = { 0, (void *)0xffffffff, (void *)ContractRenewalTask_CalcAskingSalaries };

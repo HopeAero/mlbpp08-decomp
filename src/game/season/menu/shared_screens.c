@@ -1,5 +1,12 @@
 /* Functions from 0x005C6D04 to 0x005E5DE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef void (*ScreenCallback)(void);
@@ -159,7 +166,6 @@ class Cls5E53C8 { public:
     virtual void vf158(); virtual void vf15C(); virtual void vf160();
 };
 #pragma cplusplus reset
-extern void Sound_PlayMusic(void *, s32, s32);
 extern s32 Season_CalcOffsetDate(s32, s32);
 s32 PageArrows_GetIndex(void *);
 void StandingsTable_Fill();
@@ -205,7 +211,6 @@ class Obj5DCA60 { public:
 };
 extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void BracketMenu_ShowRoundPicture(void *);
 extern "C" void BracketScreen_AddSimulatorMarks(void *, void *);
 extern "C" void BracketScreen_ShowWholeBracket(void *);
@@ -213,14 +218,12 @@ extern "C" s32 lbl_1_data_151458[2];
 #pragma cplusplus reset
 s32 Postseason_GetRound(void);
 s32 Postseason_IsSeriesClosed(s32);
-void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class Cls5D928C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(int, int); };
 #pragma cplusplus reset
 
 typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
 static inline void fn_1_5D454C_set(fn_1_1B812C_vec *dst, fn_1_1B812C_vec *src) { *dst = *src; }
-extern void Memory_Delete(void *);
 
 static inline f32 fn_1_5D4A7C_min(f32 a, f32 b) {
     return (a > b) ? b : a;
@@ -317,7 +320,6 @@ extern "C" void *AllStarHeaderHolder_Get(void *);
 extern "C" void AllStarHeader_ShowVoteStage(void *, s32);
 #pragma cplusplus reset
 
-extern void *Memory_New(s32);
 
 #pragma cplusplus on
 class Obj5DD5F0 {
@@ -457,7 +459,6 @@ extern const s32 lbl_1_rodata_3D15C; /* 150 */
 extern const s32 lbl_1_rodata_3D160; /* 100 */
 extern const s32 lbl_1_rodata_3D164; /* 100 */
 
-extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline on
 #pragma cplusplus on
@@ -479,8 +480,6 @@ extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline reset
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -1862,7 +1861,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_3D430[2] = { 0, 0 };
 const s32 lbl_1_rodata_3D438[4] = { 132, 2514, 0, 0 };
 __declspec(section ".rodata") struct Rod8 lbl_1_rodata_3D448 = { { (void*)0x21, (void*)0x25 } };
@@ -3099,11 +3097,9 @@ extern "C" void BracketMenu_SetShowWhole(void *, u8);
 extern "C" s32 PlayoffSkipMenu_IsTodayUnplayed(void);
 extern "C" void BracketLines_Hide(void *);
 extern "C" void *fn_1_61A6E8(void *);
-extern "C" void Node_SetChildrenDrawPass(void *, s32);
 extern "C" void *SkipMessageWindow_New(void *, void *, s32, void *);
 extern "C" void SeasonLayout_GetPictureSpanByPair(void *, s32, void *);
 extern "C" void Vec_Divide(f32 *, void *, f32);
-extern "C" void Node_SetDrawPassTree(void *, s32);
 extern "C" void DayAdvance_FlushMessages();
 extern "C" s32 lbl_1_data_1516A8[];
 extern "C" s32 lbl_1_data_1516B0[];
@@ -3196,8 +3192,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" void *Season_GetSkipTarget(void);
 extern "C" void SkipTarget_SetDay(void *, s32);
 extern "C" void BracketScreen_ShowStopMark(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" s32 PassingPicture_IsMoving(s32);
 #pragma dont_inline on
 extern "C" void PlayoffSkipMenu_Update(Obj5DD454 *arg0) {

@@ -1,11 +1,12 @@
 /* Functions from 0x0059F97C to 0x005A06C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 extern void *lbl_1_data_14D9F0[];
 extern void *lbl_1_data_14DA60[];
-void *Memory_New(u32);
-void *Task_Start(void *, void *, s32);
 void *memset(void *, int, u32);
 void ScrollList_Create(void *, s32);
 void CardEntryList_Create(void *);
@@ -14,7 +15,6 @@ void *SearchChoiceNodeList_Create(void *);
 void *SearchChoiceNodeList_Init(void *);
 int SearchChoiceNodeList_Append();
 void *SearchChoiceNodeList_DestroyBase(void *, int);
-int Memory_Delete(void *);
 #pragma cplusplus on
 class VObj59F97C {
 public:
@@ -394,8 +394,6 @@ extern "C" void fn_1_54566C(void);
 extern "C" void fn_1_546FE4(void);
 extern "C" void fn_1_547984(void);
 extern "C" void *SearchChoiceNodeList_DestroyBlock(void *, s32);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 const s32 lbl_1_rodata_3C470[4] = { 0, 2, 3, 4 };
 
 extern "C" void PlayerSearchChoiceList_BuildRows(void *arg0) {
@@ -540,7 +538,6 @@ extern "C" int SearchChoiceNodeList_Clear(void *arg0) {
 }
 #pragma cplusplus reset
 
-s32 Memory_NewInHeap(s32, s32);
 int SearchChoiceNodeList_AddBlock(void *arg0) {
     void *node = (void *)Memory_NewInHeap(0x10c, 1);
     if (node != 0) {

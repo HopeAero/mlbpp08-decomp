@@ -1,9 +1,14 @@
 /* Functions from 0x003B4724 to 0x003B636C of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
 #pragma cplusplus reset
@@ -60,20 +65,11 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void Task_Kill(void *);
-extern void UpdateTask_Destroy(void *, int);
-extern void Memory_Delete(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
-
 extern __declspec(section ".data") u32 gSeasonFeats;
 
 extern __declspec(section ".data") u32 gModeFormations;
 
 extern __declspec(section ".data") u32 gLeagueManagedTeam;
-
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 
 #pragma dont_inline on
 
@@ -331,12 +327,6 @@ extern "C" { void LeagueStartWindow_Open(void *, s32); }
 
 #pragma use_lmw_stmw on
 
-#pragma cplusplus on
-
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
-
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
@@ -355,8 +345,6 @@ extern "C" int LeagueStartWindow_GetResult(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void UpdateTask_Create(void*);
 
 extern void *LeagueSave_Get();
 extern void *Node_AddChild(void *);
@@ -484,8 +472,6 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma cplusplus on
 extern "C" {
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void LeagueStartWindow_Open(void *, s32);
 }
 
@@ -604,11 +590,6 @@ extern s32 Input_IsCancelPressed(s32);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
-#pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -747,8 +728,6 @@ extern void LeagueStartWindow_StepFadeOut(void *arg0);
 extern void* LeagueSave_Destroy(void* arg0, int arg1);
 extern void LeagueSave_Update(u8 *arg0);
 extern void LeagueSave_End(void *arg0);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 
 #pragma cplusplus off
 #pragma cplusplus reset
@@ -774,7 +753,6 @@ extern "C" void *LeagueStartWindow_Create(void *);
 
 extern void Quad_Create(void *);
 extern void *lbl_1_data_12D618[];
-extern void Node_SetAlphaTree(void *, f32);
 extern void Input_SetControllerType(s32, s32);
 struct Unk3B48F8 {
     u8 pad0[0x170];
@@ -861,7 +839,6 @@ int LeagueStartWindow_GetResult(void *arg0) {
 void LeagueStartWindow_StepWait(void) {
 }
 
-extern f32 Node_GetAlpha(void *);
 #pragma cplusplus on
 struct Panel3B4A6C {
     u8 pad0[0x50];
@@ -1059,7 +1036,6 @@ void LeagueStartWindow_Open(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void *Node_AddChild(void *src);
-extern "C" void Screen_AttachNode(void *dst, void *src);
 extern "C" void *ControllerPrompt_New(void *src);
 extern "C" void Quad_SetRect(void *obj, f32 *rect);
 extern "C" void Quad_SetCornerColor(void *obj, s32 i, f32 *color);

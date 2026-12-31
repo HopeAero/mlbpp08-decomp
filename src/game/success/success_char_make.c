@@ -1,10 +1,13 @@
 /* Functions from 0x001BDC48 to 0x001C0FEC of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void SuccessCharMake_DrawOptions(void *arg0, s32 arg1);
 extern u32 SuccessAbilityList_SetFocus(void *, s32);
-extern void *SurfBuilder_Create(s32);
-extern void *SurfBuilder_Build(void *, s32);
 extern void SuccessCharMake_ShowPosition(void *, s32);
 extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
 #pragma cplusplus on
@@ -14,14 +17,11 @@ struct VObj1C068C {
     virtual void v28();
 };
 #pragma cplusplus reset
-extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void FileList_Load(void *);
-extern void Picture_Load(void *, s32, s32);
 extern u8 lbl_1_bss_BA58[];
 extern void Picture_SetClipSides(void *, s32, s32, s32, s32);
 void *SuccessStage_Get(void);
 extern void Task_Kill(s32);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -35,11 +35,9 @@ struct V1D3C0C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); 
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
-extern void Picture_SetData(void *, void *);
 extern s32 SuccessCharMake_GetFormGroup(s32, s32);
 extern u16 lbl_1_data_45728[];
 
-extern void Memory_Delete(void *);
 void* SuccessEndMenu_Get(void);
 extern const s32 lbl_1_rodata_172B0[];
 extern u32 SuccessDataMenu_Slide(void*, int);
@@ -63,9 +61,7 @@ struct MenuStateObj {
 #pragma cplusplus reset
 
 extern void SuccessWindow_ShowText(void *, void *, s32, s32);
-extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 
-extern void *Memory_New(u32);
 extern void *Task_Start(void *, void *, s32);
 extern u8 lbl_1_bss_BA58[];
 #pragma cplusplus on
@@ -92,7 +88,6 @@ struct fn_1_1B9E18_cls {
 };
 #pragma cplusplus reset
 
-void Screen_AttachNode(void *, s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsUpPressed(s32);
@@ -115,13 +110,6 @@ extern s32 Input_IsLeftPressed(s32);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
-extern void Memory_Delete(void*);
-
-#pragma cplusplus on
-extern "C" void UpdateTask_OnMessage(void *, void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -267,7 +255,6 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -306,17 +293,9 @@ extern "C" void Memory_Delete(void *);
 
 #pragma use_lmw_stmw reset
 
-extern s16 *Layout_GetPlace(s32, s32);
-
-
-
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
-
-void Memory_Delete(void *);
-
-extern void Memory_Delete(void *);
 
 extern void Sound_Post(s32);
 
@@ -966,7 +945,6 @@ extern "C" void SuccessCharMake_DestroyParts(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s16 *Layout_GetPlace(s32, s32);
 
 extern "C" void SuccessModel_SetSlide(u8 *arg0, s32 arg1);
 /* Slides the parts of the screen in or out, with the model. */
@@ -1015,7 +993,6 @@ extern "C" void SuccessCharMake_BuildOptions(void *arg0);
 extern "C" void SuccessCharMake_BuildAnswers(u8 *arg0);
 extern "C" s32 PlayerPlate_New(...);
 extern "C" void SuccessCharMake_AddPlacedPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
-extern "C" void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
 extern "C" s32 SuccessWindow_DrawPictureList(...);
 
 extern "C" void *Picture_AddEmpty(void *arg0);
@@ -1072,7 +1049,6 @@ extern "C" void SuccessCharMake_Build(void *arg0) {
 
 #pragma cplusplus reset
 
-extern void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
 #pragma dont_inline on
 /* Adds a picture with its own place to one of the parts of the screen. */
 void SuccessCharMake_AddPlacedPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
@@ -1093,8 +1069,6 @@ void SuccessCharMake_AddPicture(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
 #pragma dont_inline reset
 
 extern void SuccessCharMake_AddPlacedPicture(u8 *, s32, s32, s16, s16);
-extern void *SurfBuilder_Create(s32);
-extern void *SurfBuilder_Build(void *, s32);
 extern void *Picture_AddEmpty(void *);
 extern void SuccessCharMake_DrawAnswerTitles(void *, s32);
 extern void SuccessCharMake_RefreshAnswers(void *);
@@ -2137,7 +2111,6 @@ void* SuccessDataMenu_Destroy(void* arg0, int arg1) {
 void SuccessDataMenu_ForgetChild(void *arg0, void *arg1) {
     extern s32 fn_1_B84E0(void *);
     extern void *Task_GetCaller(void);
-    extern void UpdateTask_OnMessage(void *, void *);
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
         p = Task_GetCaller();
@@ -2407,7 +2380,6 @@ int SuccessDataMenu_ChangePage(void *arg0) {
     return 1;
 }
 
-extern s16 *Layout_GetPlace(s32, s32);
 extern void *SuccessAbilityList_Open(void *, void *);
 extern void *SuccessMateList_Open(void *, void *);
 extern void *SuccessAssessmentPage_Open(void *, void *);
@@ -2667,7 +2639,6 @@ extern void SuccessBlinkWindow_UpdateBlinks(void);
 extern void SuccessBlinkWindow_UpdateSlides(void);
 extern void SuccessDataMenu_DrawCursor(void);
 extern void SuccessDataMenu_RefreshCursor(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_461F8[22] = {
     0, 0, (void *)SuccessDataMenu_Destroy, (void *)UpdateTask_TryCast, (void *)SuccessDataMenu_ForgetChild,
     (void *)SuccessDataMenu_Update, (void *)SuccessDataMenu_Release, (void *)SuccessBlinkWindow_SetState,

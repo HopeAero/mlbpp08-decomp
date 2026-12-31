@@ -1,5 +1,11 @@
 /* Functions from 0x00421164 to 0x004231D8 of ovl_main. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 extern s32 lbl_1_data_134FD0[6];
@@ -9,7 +15,6 @@ extern void *LifeChildrenBoxHolder_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void ListCursor_Destroy(void *, s32);
 extern void SeasonScreen_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void SeasonScreen_Init(void *);
 extern void *Life_GetFamilyMember(u8);
 extern void LifeFamilyMember_Clear(void *);
@@ -50,7 +55,6 @@ struct V421164 {
 extern s32 Screen_GetLayer(void *, s32);
 extern void *Screen_CreatePanel(s32, s32);
 extern void *Picture_AddEmpty(s32);
-extern void Picture_Load(void *, s32, s32);
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
@@ -75,9 +79,7 @@ struct V4221B8 {
 };
 #pragma cplusplus reset
 void Screen_SetState(void *, s32);
-void *Memory_New(u32);
 void *LifeMarriageMenu_Create(void *);
-void Task_Start(void *, void *, s32);
 void fn_1_14348(void *);
 void fn_1_17308(void *);
 void *LifeChildrenBoxHolder_Get(void *);
@@ -538,8 +540,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
 extern "C" void CursorFrame_SetStill(void *, s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 #pragma dont_inline on
 #pragma cplusplus on
 /* Asks whether the player is married; if not, the family stays empty. */
@@ -623,8 +623,6 @@ s32 Input_IsCancelPressed(s32);
 s32 ListCursor_GetIndex(void *);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 /* Asks how many children he has; with none it goes on to the family. */
 void LifeMarriageMenu_UpdateChildCount(void * self_) {
     u8 * self = (u8 *)self_;
@@ -992,7 +990,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_135048[60] = {
     0, 0, (void *)LifeMarriageMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)LifeMarriageMenu_Release, (void *)LifeMarriageMenu_Init,

@@ -1,9 +1,12 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void *SuccessPage_CreateButton(void *, void *, void *, u32, s32);
 extern u8 lbl_1_bss_BA58[];
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 struct V1CE0EC { virtual ~V1CE0EC(); };
 #pragma cplusplus reset
@@ -18,7 +21,6 @@ extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 struct Flags138 { u8 pad : 2; u8 b2 : 1; u8 rest : 5; };
 struct Flags2C2D { u8 pad : 1; u8 b : 2; u8 rest : 5; };
-extern void Picture_SetData(void *, void *);
 extern const f32 lbl_1_rodata_14D08;
 extern const f32 lbl_1_rodata_14D0C;
 extern s32 Layout_CopyPoint(f32 *, s16 *);
@@ -26,16 +28,12 @@ extern void Pane_SetPos(void *, f32 *);
 
 extern u8 *gMatch;
 extern void Screen_SetState(void *, int);
-extern void Memory_Delete(void *);
-extern void *Memory_NewInHeap(s32, s32);
 
 extern s32 lbl_1_data_47248[];
 extern void *lbl_1_data_47298[];
 extern u8 lbl_1_bss_E850[4];
 extern void *gSuccessCongrats[];
 extern void SuccessPage_Create(void *, void *, void *);
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 extern s32 SuccessItem_IsOwned(void *, int);
 extern void *SuccessCongrats_Create(void *, void *, u8);
 extern void SuccessCongrats_SetStep(void *, void *);
@@ -48,7 +46,6 @@ void fn_1_14348(void *);
 void Screen_AttachNode(void *, s32);
 extern s32 Input_IsAcceptPressed(s32);
 
-extern void Picture_Create(void *);
 
 #pragma dont_inline on
 
@@ -70,7 +67,6 @@ extern void Picture_Create(void *);
 
 #pragma cplusplus reset
 
-extern "C" void *Memory_NewInHeap(s32, s32);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -84,7 +80,6 @@ extern "C" void *Memory_NewInHeap(s32, s32);
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void*);
 
 #pragma cplusplus reset
 
@@ -314,7 +309,6 @@ static inline void fn_1_1B8454_place(fn_1_1B8454_self *self, fn_1_1B8454_layout 
 
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -331,7 +325,6 @@ extern void *Memory_NewInHeap(s32, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -365,7 +358,6 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw off
@@ -378,7 +370,6 @@ extern void *Memory_NewInHeap(s32, s32);
 
 #pragma opt_propagation reset
 
-void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -388,7 +379,6 @@ void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 
 extern void Sound_Post(s32);
 extern void SuccessPage_Destroy(void*, int);
@@ -971,7 +961,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_E4D1C(void);
-extern void UpdateTask_TryCast(void);
 s32 lbl_1_data_47248[4] = { 4173, 4177, 0, 0 };
 void * lbl_1_data_47258[6] = {
     (void *)0x40009194, (void *)0x400091f8, (void *)0x4000925c, (void *)0x400092c0, (void *)0x40009324,

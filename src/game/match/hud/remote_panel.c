@@ -1,5 +1,10 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
@@ -27,11 +32,7 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern u8 *gGameState;
-extern void* Task_Start(void*, void*, s32);
 extern void *RemotePanel_Create(void *);
 extern void RemotePanel_Build(void *, void *);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -56,17 +57,11 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
-extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern s32 Pitch_GetInsideOutside(void);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Memory_Delete(void *);
 extern u8 *gMatch;
-extern void *Memory_New(u32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void UpdateTask_Destroy(void*, int);
-extern void *UpdateTask_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -100,11 +95,6 @@ extern void *UpdateTask_Create(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void Picture_SetData(void *, void *);
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -187,8 +177,6 @@ void SurfBuilder_AddFromFile(void *, s32, s32);
 
 #pragma cplusplus reset
 #pragma function_align reset
-
-extern void Screen_AttachNode(void *, s32);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -358,10 +346,8 @@ extern void SurfBuilder_AddGroup(void *, s32, s32);
 
 #pragma dont_inline reset
 
-s16 *Layout_GetPlace(s32, s32);
 extern void SurfBuilder_AddFromFile(void *, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern void NumberText_SetAlign(void *, s32);
 
 #pragma dont_inline on
@@ -474,7 +460,6 @@ void ModeLoader_FreeModule(u8 *arg0);
 #pragma cplusplus on
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 
 #pragma cplusplus reset
 
@@ -612,7 +597,6 @@ u32 sBallImages_B4A34[2][3][5] = { { { 0x400014a8, 0x40001580, 0, 0, 0 }, { 0x40
 u32 sTurnBallImages_B4A34[2][2][3] = { { { 0x40001538, 0, 0 }, { 0x400014f0, 0, 0 } }, { { 0x400011d4, 0, 0 }, { 0x4000118c, 0, 0 } } };
 u32 sNameImages_B4A34[3][3] = { { 0x40001898, 0x40001778, 0 }, { 0x40001898, 0x400017c0, 0 }, { 0x400018e0, 0, 0 } };
 u32 sTurnNameImages_B4A34[2][3] = { { 0x40001808, 0, 0 }, { 0x40001850, 0, 0 } };
-extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void *NumberText_CreateWithStyle(void *, void *, s32);
 /* moves a part to one of the places of the screen layout */
 static inline void place_B4A34(void *part, u32 id) {
@@ -810,16 +794,16 @@ extern "C" void RemotePanel_Build(void *arg0, void *parent) {
     TeamMarks_B4A34 *self = (TeamMarks_B4A34 *)arg0;
     s32 i;
     s32 j;
-    Screen_AttachNode(&self->root, (s32)parent);
+    Screen_AttachNode(&self->root, (void *)parent);
     u8 other = gMatch[3] ^ gMatch[2];
     self->counterTexture = SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile(self->counterTexture, 0xDAF, 0x40001144);
     SurfBuilder_AddFromFile(self->counterTexture, 0xDAF, 0x4000133C);
-    Screen_AttachNode(&self->counter, (s32)&self->root);
+    Screen_AttachNode(&self->counter, (void *)&self->root);
     Pane_SetRoot(&self->counter, 0);
     Picture_SetData(&self->counter, SurfBuilder_Build(self->counterTexture, 1));
     self->counter.show(0);
-    Screen_AttachNode(&self->counterText, (s32)&self->counter);
+    Screen_AttachNode(&self->counterText, (void *)&self->counter);
     Picture_Load(&self->counterText, 0xDAF, 0x40001A00);
     self->numberSetup.count = 120;
     self->numberSetup.x = 0;
@@ -868,36 +852,36 @@ extern "C" void RemotePanel_Build(void *arg0, void *parent) {
         SurfBuilder_Build(self->turnName[i], 1);
     }
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(&self->team[i], (s32)&self->root);
+        Screen_AttachNode(&self->team[i], (void *)&self->root);
         self->team[i].show(0);
-        Screen_AttachNode(&self->mark[i], (s32)&self->team[i]);
+        Screen_AttachNode(&self->mark[i], (void *)&self->team[i]);
         Pane_SetRoot(&self->mark[i], 0);
-        Screen_AttachNode(&self->frameOf[i], (s32)&self->team[i]);
+        Screen_AttachNode(&self->frameOf[i], (void *)&self->team[i]);
         Pane_SetRoot(&self->frameOf[i], 0);
         Picture_Load(&self->frameOf[i], 0xDAF, 0x400016E8);
-        Screen_AttachNode(&self->frameText[i], (s32)&self->frameOf[i]);
+        Screen_AttachNode(&self->frameText[i], (void *)&self->frameOf[i]);
         Pane_SetRoot(&self->frameText[i], 0);
         Picture_Load(&self->frameText[i], 0xDAF, 0x40001730);
-        Screen_AttachNode(&self->nameOf[i], (s32)&self->frameOf[i]);
+        Screen_AttachNode(&self->nameOf[i], (void *)&self->frameOf[i]);
         Pane_SetRoot(&self->nameOf[i], 0);
         if (i == other) {
             Picture_SetData(&self->nameOf[i], SurfBuilder_Build(self->turnName[0], 1));
         } else {
             Picture_SetData(&self->nameOf[i], SurfBuilder_Build(self->name[0], 1));
         }
-        Screen_AttachNode(&self->side[i], (s32)&self->frameOf[i]);
+        Screen_AttachNode(&self->side[i], (void *)&self->frameOf[i]);
         Pane_SetRoot(&self->side[i], 0);
         Picture_Load(&self->side[i], 0xDAF, sSideText_B4A34[i]);
     }
-    Screen_AttachNode(&self->message, (s32)&self->root);
+    Screen_AttachNode(&self->message, (void *)&self->root);
     Pane_SetRoot(&self->message, 0);
     self->message.show(0);
     self->messageTexture = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->messageTexture, 0xDAF, 0x40000E48);
-    Screen_AttachNode(&self->messageBack, (s32)&self->message);
+    Screen_AttachNode(&self->messageBack, (void *)&self->message);
     Pane_SetRoot(&self->messageBack, 0);
     Picture_SetData(&self->messageBack, SurfBuilder_Build(self->messageTexture, 1));
-    Screen_AttachNode(&self->messageText, (s32)&self->message);
+    Screen_AttachNode(&self->messageText, (void *)&self->message);
     Pane_SetRoot(&self->messageText, 0);
 }
 #pragma pop
@@ -906,8 +890,6 @@ extern u8 *gMatch;
 extern u8 *gGameState;
 extern u8 *gAtBat;
 extern "C" s32 Pitch_GetInsideOutside(void);
-s16 *Layout_GetPlace(s32, s32);
-void Picture_Load(void *, s32, s32);
 /* Tells for a second whether the swing with the Remote was early or late, in six words. */
 extern "C" void RemotePanel_ShowSwingTiming(u8 *self) {
     s16 *p;
@@ -949,8 +931,6 @@ extern "C" void RemotePanel_ShowSwingTiming(u8 *self) {
     }
 }
 
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_ED90[8] = {
     0, 0, (void *)RemotePanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)RemotePanel_Update,
     (void *)RemotePanel_FreeParts, 0

@@ -1,7 +1,10 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
@@ -11,9 +14,7 @@ extern const u16 lbl_1_rodata_14CF2;
 extern const u16 lbl_1_rodata_14CF4;
 extern int Text_GetLength(u8 *, u16 *);
 extern u32 FileData_LoadPalette(int, u32);
-extern void Picture_SetData(void *, void *);
 
-extern void *Memory_New(u32);
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
 typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA64;
 
@@ -21,7 +22,6 @@ void Screen_AttachNode(void *, s32);
 struct Rod32_145D8 { s32 w[8]; };
 extern const struct Rod32_145D8 lbl_1_rodata_14C88;
 extern void *lbl_1_data_44F68[];
-extern void Memory_DeleteArray(void *);
 extern void *TextBase_Destroy(void *, s32);
 
 #pragma dont_inline on
@@ -86,7 +86,6 @@ extern void *lbl_1_data_44F18[];
 extern u8 lbl_1_data_41010[15620];
 extern u8 lbl_1_data_44D14[516];
 extern void *FileData_GetAddress(s32, s32);
-void *Memory_NewArray(s32);
 void BigText_SetSize(void *, s32);
 static inline void Clr1B4740(void **pp) {
     *pp = 0;
@@ -240,7 +239,6 @@ void *BigText_Destroy(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw reset
 
 extern u8 gMem2Heap[32];
-extern void *Heap_Alloc(void *, s32, s32);
 extern void *memset(void *, int, unsigned long);
 extern s32 BigText_Allocate(void *arg0, s32 n, s16 kind);
 #pragma cplusplus on
@@ -356,7 +354,6 @@ extern "C" s32 BigText_Allocate(void *arg0, s32 n, s16 kind) {
     Picture_SetData(p, &p->hd);
     return 1;
 }
-extern "C" void Picture_Draw(void *);
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
@@ -423,7 +420,6 @@ extern "C" s32 BigText_SetLetters(u8 *arg0, u16 *arg1, u32 arg2);
 extern const u8 lbl_1_rodata_14C80[8];
 extern const s32 lbl_1_rodata_14CF8;
 extern const s32 lbl_1_rodata_14CFC;
-extern void *Engine_GetGraphics(void);
 extern void *Gfx_GetTextures(void *);
 extern void TexSet_InvalidateAll_80053914(void *, void *);
 extern void *memcpy(void *, const void *, unsigned long);
@@ -1000,7 +996,6 @@ extern "C" void *Label_Add(s32 arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus reset
 
 extern "C" void *lbl_1_data_44F68[];
-extern "C" void Memory_DeleteArray(void *);
 /* Frees a line of text. */
 extern "C" void *Label_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -1109,13 +1104,9 @@ extern "C" void Label_SetLetters(void);
 extern "C" void Label_SetText(void);
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Text_Draw(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
 const u8 lbl_1_rodata_14C80[8] = { 128, 64, 32, 16, 8, 4, 2, 1 };
 const struct Rod32_145D8 lbl_1_rodata_14C88 = {

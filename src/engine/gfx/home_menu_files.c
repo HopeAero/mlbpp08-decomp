@@ -1,5 +1,7 @@
 /* Functions from 0x8004C4EC to 0x80050D28. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
 typedef struct { s32 a, b, c; } Rec12_E2C8;
 #include "unk8003E330.h"
 
@@ -85,8 +87,6 @@ extern void Memory_Delete(void*);
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus on
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 extern "C" void *HomeMenuFiles_Destroy(void *arg0, s32 arg1);
 extern "C" void HomeMenuFiles_Update(PtmfHolder *arg0);
 extern "C" void HomeMenuFiles_Release(void *arg0);
@@ -203,7 +203,6 @@ extern "C" { u8 SCGetLanguage(void); Unk8004E52C HomeMenuFiles_GetFile(Unk8004E5
 
 #pragma opt_propagation off
 s32 HomeMenuFiles_Create(s32 arg0) {
-    extern void UpdateTask_Create(void *);
     extern void *lbl_80155F70[];
     extern Rec12_E2C8 __ptmf_null;
     extern void *gHomeMenuFilesStates[];
@@ -237,7 +236,6 @@ s32 HomeMenuFiles_Create(s32 arg0) {
 #pragma opt_propagation reset
 void *HomeMenuFiles_Destroy(void *arg0, s32 arg1) {
     extern s32 gHomeMenuFiles;
-    void UpdateTask_Destroy(void *, s32);
     void Memory_Delete(void *);
     if (arg0 != 0) {
         gHomeMenuFiles = 0;
@@ -306,7 +304,6 @@ s32 HomeMenuFiles_GetFileSize(Unk8004E52CObject *arg0, s32 arg1) {
 extern "C" void HomeMenuFiles_Update(PtmfHolder *arg0) { (arg0->*(arg0->pmf3C))(); }
 #pragma cplusplus reset
 void HomeMenuFiles_Release(void *arg0) {
-    extern void *Engine_GetFiles(void);
     extern void FileLoader_ReleaseList(s32, s32 *);
     if (*(int *)((char *)arg0 + 0x38) == 2) {
         FileLoader_ReleaseList((s32)Engine_GetFiles(), (s32 *)((char *)arg0 + 0x48));
@@ -318,7 +315,6 @@ void HomeMenuFiles_Release(void *arg0) {
 #pragma opt_common_subs off
 void HomeMenuFiles_UpdateRequest(Unk8004E52CObject *arg0) {
     extern u8 SCGetLanguage(void);
-    extern void *Engine_GetFiles(void);
     extern void *gHomeMenuFilesStates[];
     u8 language = SCGetLanguage();
     Unk8004E5D8Languages languages = lbl_80155EB0;
@@ -352,7 +348,6 @@ void HomeMenuFiles_UpdateRequest(Unk8004E52CObject *arg0) {
 typedef struct Rec_8004E774 { u32 a, b, c; } Rec_8004E774;
 typedef struct Obj_8004E774 { u8 pad0[0x38]; s32 state; Rec_8004E774 rec; u8 handler[4]; } Obj_8004E774;
 void HomeMenuFiles_UpdateWait(void *arg0) {
-    extern void *Engine_GetFiles(void);
     extern void *gHomeMenuFilesStates[];
     Obj_8004E774 *p = arg0;
     if ((u32)FileLoader_AreLoaded(Engine_GetFiles(), (s32 *)p->handler) == 1) {

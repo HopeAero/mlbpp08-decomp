@@ -1,5 +1,11 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -55,8 +61,6 @@ struct V491CF4 { virtual void vf08(); virtual void *vf0C(); };
 void *ListCursor_MoveUp(void *);
 int ListCursor_DidMove(void *);
 int ListCursor_DidWrap(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 extern void *lbl_1_bss_1D968[];
 extern void *lbl_1_bss_1D938[12];
 void LifeChoiceList_StartScroll(char *);
@@ -86,7 +90,6 @@ struct Obj492900 {
 };
 #pragma cplusplus reset
 extern struct Obj492900 *LabelHolder_Access(void *);
-extern void Picture_Load(void *, s32, s32);
 extern s32 LifeChoiceList_GetPictureFile(s32);
 typedef struct { s32 a[12]; } Tbl492B44;
 extern const Tbl492B44 lbl_1_rodata_2CC70;
@@ -104,12 +107,10 @@ extern void ModeMatch_Free(void);
 extern void ConditionRules_Free(void);
 void *LifeMood_Create(void *);
 extern void *gPlayerFilter;
-extern void *Memory_NewInHeap(int, int);
 extern void *LifeItem_GetData(s32);
 extern void LifeText_Get(s32, s32);
 extern s32 Life_GetHistoryCount(void);
 extern u32 *Life_GetHistoryEntry(s32);
-extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Pane_Create(void *);
 extern void ListCursor_Create(void *);
@@ -123,8 +124,6 @@ extern void LabelHolder_Destroy();
 extern MenuCallback lbl_1_data_13C280[];
 extern f32 lbl_1_rodata_2CC60;
 extern void Pane_Destroy(void *, s32);
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 #include "unk8003E330.h"
@@ -166,11 +165,9 @@ static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
 }
 extern void *LifeContactBook_Get(void);
 s32 Life_CountCars(void);
-void* Memory_New(s32);
 extern u16 *LifeText_GetName(int, int);
 extern u16 *Text_Append(u16 *, u16 *);
 extern u16 lbl_1_bss_1D998[0x40];
-extern void Screen_AttachNode();
 #pragma cplusplus on
 struct VObj5C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -182,7 +179,6 @@ struct VObj5C {
 };
 #pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -234,7 +230,6 @@ struct It483C3C {
 };
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
@@ -387,7 +382,6 @@ static inline s32 fn_1_489C70_HasKey(Unk4A2CB4 key) {
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -468,7 +462,6 @@ extern "C" {
 extern void *Life_GetHomeItem(s32);
 extern u16 *Life_GetEquippedItem(s32);
 extern s32 Life_CountHomeItems(void);
-extern void *Memory_NewInHeap(int, int);
 extern u32 lbl_1_data_13A84C[];
 }
 static inline int Grow490130(L490130 *list) {
@@ -847,9 +840,6 @@ extern "C" void* fn_1_493668(void* arg0, int arg1);
 extern "C" void fn_1_5FC6E4(void);
 extern "C" void fn_1_5FC830(void);
 extern "C" void fn_1_5FC9A0(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_TryCast(void);
 extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
@@ -1007,7 +997,6 @@ void PanelHolder_Set(void *, void *);
 void *PanelHolder_Access(void *);
 void *PanelHolder_Get(void *);
 void CursorFrameHolder_Set(void *, void *);
-s16 *Layout_GetPlace(s32, s32);
 void Math_ClearRect(void *);
 void Pane_SetRectTransformed(void *, s32);
 void Pane_SetRect(void *, void *);

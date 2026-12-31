@@ -1,5 +1,7 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/memory.h"
 /* Packs this screen loads (0 ends each list). */
 /* Uniform lists by team (-1 ends each), then the tables that point at them. */
 typedef struct F770 { u8 pad0; u8 a0 : 1; u8 a1 : 1; u8 f20 : 1; u8 f10 : 1; u8 f08 : 1; u8 a5 : 3; u8 c0 : 1; u8 c1 : 1; u8 c2 : 6; } F770;
@@ -184,7 +186,6 @@ static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 extern s32 Match_IsLifeMode(void);
 extern void *Season_GetCalendar(void);
 extern s32 Season_IsAllStarDay(void *);
-extern void *Memory_New(u32);
 extern u8 *gMatch;
 extern u8 *gGameState;
 extern void *gAtBat[];
@@ -214,9 +215,7 @@ public:
 };
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 
-extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline on
 

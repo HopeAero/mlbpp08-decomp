@@ -1,5 +1,12 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void MatchOptions_CopyBlock();
 #pragma cplusplus on
@@ -75,15 +82,11 @@ struct E78E4_Obj {
 #pragma cplusplus reset
 extern void PictureList_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 void LoadingSign_Show(s32);
 extern void *lbl_1_data_169AC[];
 extern void *PictureOption_Create(void *, s32);
 extern void Screen_SetState(void *, int);
-extern void Memory_Delete(void *);
 
-extern void Memory_Delete(void *);
 void* Scene_GetManager(void);
 
 #pragma scheduling off
@@ -112,7 +115,6 @@ void* Scene_GetManager(void);
 
 #pragma dont_inline reset
 
-extern void Screen_AttachNode(void *, s32);
 #pragma cplusplus on
 class D9AE8Obj { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 
@@ -178,7 +180,6 @@ extern void __destroy_arr(void *, void *, int, int);
 
 #pragma function_align reset
 
-extern void Memory_Delete(void*);
 #pragma scheduling 750
 
 #pragma scheduling reset
@@ -211,7 +212,6 @@ extern void Memory_Delete(void*);
 #pragma cplusplus on
 extern "C" void *MenuScreen_Destroy(void *, int);
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Memory_Delete(void *);
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -881,7 +881,6 @@ extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" void Pane_SetRect(void *, void *);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void *Engine_GetSound(void);
 extern "C" s32 OptionWidget_GetId(void *);
 extern "C" s32 OptionList_GetCurrent(void *);
@@ -1754,7 +1753,6 @@ extern "C" {
 extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, s32, s32);
 extern void *Screen_CreatePanel(void *, s32);
-extern void Screen_AttachNode(void *, s32);
 extern void *MatchOptionsMenu_GetHelpPicture(s32);
 extern void Picture_Load(void *, int, void *);
 extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
@@ -1835,7 +1833,7 @@ extern "C" void MatchOptionsMenu_BuildSidePanes(void *self_) {
         ((VE95B0 *)s->back)->v3C(243.0f, 264.0f);
         Pane_SetPosXY(s->back, v70.v[0], v70.v[1]);
         Layout_LoadPoint(v70.v, 0xA9, row[2]);
-        Screen_AttachNode(s->title, (s32)p);
+        Screen_AttachNode(s->title, (void *)p);
         Pane_SetRoot(s->title, 0);
         Picture_Load(s->title, 0xA9, MatchOptionsMenu_GetHelpPicture(0));
         Pane_SetPosXY(s->title, v70.v[0], v70.v[1]);
@@ -1866,12 +1864,12 @@ extern "C" void MatchOptionsMenu_BuildSidePanes(void *self_) {
         s->cursor = StretchFrame_New(Screen_GetLayer(self, 13), 0);
         Pane_SetRoot(s->cursor, 0);
         ((VE95B0 *)s->cursor)->v10(0);
-        Screen_AttachNode(s->clip, (s32)p);
+        Screen_AttachNode(s->clip, (void *)p);
         Pane_SetRoot(s->clip, 0);
         Pane_SetRect(s->clip, lbl_1_bss_81D8);
         Pane_SetRectTransformed(s->clip, 1);
         Pane_SetClipping(s->clip, 1);
-        Screen_AttachNode(s->list, (s32)s->clip);
+        Screen_AttachNode(s->list, (void *)s->clip);
         Pane_SetRoot(s->list, 0);
         Math_ClearVec4(v40.v);
         Math_ClearVec4(v30.v);
@@ -1907,10 +1905,6 @@ typedef struct { f32 v[4]; } VE9B1C __attribute__((aligned(16)));
 typedef struct { s32 type; s32 x4; s32 x8; } RE9B1C;
 typedef struct { s32 a, b, c; } TE9B1C;
 extern "C" {
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void Node_SetAlpha(void *, f32);
 void *Picture_AddFromImage(void *, void *, s32);
 void *EmptyOption_New(void *, s32);
 void *PictureOption_New(void *, void *);
@@ -2065,7 +2059,7 @@ void *MatchOptionItem_New(void *arg0, void *arg1, void *arg2, void *arg3) {
     if (p != 0) {
         p = MatchOptionItem_Create(p, arg1, arg2, arg3);
     }
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     Pane_SetRoot(p, 0);
     return p;
 }
@@ -3012,12 +3006,8 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_169AC[35] = {
     0, 0, (void *)MatchOptionItem_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,
