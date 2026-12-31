@@ -30,6 +30,19 @@ s32 MainSaveLayout_GetSectionCount(void);
 s32 MainSaveLayout_GetFileCount(void);
 const u8 *MainSaveLayout_GetBarTimes(void *, s32);
 u8 *MainSaveLayout_GetTitle(void);
+void *SlotSaveBlock_Destroy(void *, s32);
+s32 RemoteAddress_IsSame(void *);
+s32 RemoteAddress_IsSet(void *);
+void *FileSaveLayout_GetSpaceNeeded(void *);
+void *MainSaveLayout_BuildPath(void *);
+void *MainSaveBlock_Get(void *);
+s32 MainSaveBlock_SetPastRead(void *, s32, s32);
+s32 MainSaveBlock_SetReadAll(void *, s32, s32);
+s32 fn_1_64350(void *);
+void *RemoteSaveBlock_Create(void *, void *);
+void *RemoteSaveBlock_Get(void *);
+s32 fn_1_650F8(void *);
+s32 FileSaveLayout_GetBannerSize(void *);
 
 #ifdef __cplusplus
 }

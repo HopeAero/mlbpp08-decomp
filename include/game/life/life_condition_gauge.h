@@ -23,6 +23,14 @@ void fn_1_40B22C(void);
 void LifeStatsKind_Clear(void *);
 void *LifeStatsTable_GetHeight(void *);
 void *LifeStatsGrid_InitSetup(u8 *);
+void LifeMove_AskCallUp(void *, s32);
+void *LifeDayWork_Create(void *);
+void *LifeModeData_Create(void *);
+void *LifeStatsTable_New(void *, void *, void *);
+void *LifeStatsTable_GetLineCount(void *);
+void *LifeStatsTable_GetLine(void *, s32, u32);
+void *LifeCareerCard_New(void *, void *);
+s32 LifeConditionGauge_SetPos(void *, f32, f32);
 
 #ifdef __cplusplus
 }

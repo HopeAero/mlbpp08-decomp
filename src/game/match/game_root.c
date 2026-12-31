@@ -10,7 +10,6 @@
 #include "engine/2d/pane.h"
 #include "game/match/at_bat/at_bat_input.h"
 #include "game/match/field/play.h"
-#include "game/match/game_root.h"
 #include "game/match/hud/change_board.h"
 #include "game/match/hud/cheer_task.h"
 #include "game/match/hud/runner_boxes.h"
@@ -33,6 +32,29 @@
 #include "game/roster/pitch_chart.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/system/mode_loader.h"
+#include "engine/gfx/home_menu.h"
+#include "engine/model/shape.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *GameRoot_GetCardLayer(void);
+void *GameRoot_GetFrontLayer(void);
+void *GameRoot_GetScreenLayer(void);
+void *GameRoot_GetWorldLayer(void);
+void GameRoot_New(void *);
+void GameRoot_RunStart(u8 *, s32);
+s32 LoadingSign_IsMade(void);
+void LoadingSign_Show(s32);
+void Screen_MoveNode(void *, void *, s32);
+u8 fn_1_B8908(u8 *);
+void fn_1_B8EA0(void *);
+void fn_1_B8EB8(void);
+#ifdef __cplusplus
+}
+#endif
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -714,7 +736,7 @@ typedef struct T_B862C { s32 a[3]; } T_B862C;
 extern void *lbl_1_data_F66C[];
 extern char lbl_1_data_F678[];
 extern char gMem1Heap[];
-void Popup_Open(void *, s32, s32, s32, s32);
+s32 Popup_Open(void *, s32, s32, s32, s32);
 void *Popup_Get(void);
 s32 GameRoot_AllocateGameData(u8 *arg0);
 extern void *memcpy(void *, const void *, u32);
@@ -722,12 +744,8 @@ extern void *memcpy(void *, const void *, u32);
 #pragma opt_optimizecontrolflow off
 /* State of the game that loads what is always needed: game data, Miis, models, and starts the managers. */
 void GameRoot_RunLoading(u8 *self, s32 msg) {
-    s32 fn_1_DBB88();
-    s32 fn_1_DBB80();
     void *fn_1_B8D70(u8 *arg0);
     s32 PieceLoader_Create();
-    s32 ModelFiles_ReserveBasics();
-    s32 Mii_GetManager();
     s32 MiiTeams_Create();
     s32 Mii_CreateManager();
     s32 ModeLoader_New();
@@ -736,12 +754,10 @@ void GameRoot_RunLoading(u8 *self, s32 msg) {
     s32 MainFlowTask_New();
     s32 fn_1_A3CB8();
     s32 FileLoader_GetBuffer();
-    s32 HomeMenu_SetBlocked();
     s32 FileLoader_Request();
     extern const s32 lbl_1_rodata_9B08[];
-    s32 Heap_AllocFromTail();
     extern void *gGameData;
-    s32 FileLoader_GetFileSize();
+    s32 FileLoader_GetFileSize(void *, s32);
     extern u32 gGameDataSize;
     s32 state;
     if (msg == 0) {
@@ -922,7 +938,6 @@ s32 LoadingSign_IsMade(void) {
 
 extern void fn_1_B8CD0(void);
 extern void *fn_1_B8D70(u8 *);
-extern void Input_SetControllerType(s32, s32);
 /* Sets aside the memory of the match, the at-bat, the play and the settings and leaves the pointers to them. */
 s32 GameRoot_AllocateGameData(u8 *arg0) {
     Input_InitPads();
@@ -1041,9 +1056,6 @@ void *RunnerBoxes_New(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 #pragma use_lmw_stmw reset
 extern u8 lbl_1_data_100AC[];
-extern void RunnerModel_Create();
-extern void ModelSet_Create();
-extern void ModelSet_Destroy();
 extern void AmbientLight_Destroy();
 extern void DirectionalLight_Destroy();
 /* Prepares the three little windows of the runners, each with its own camera, lights and model. */

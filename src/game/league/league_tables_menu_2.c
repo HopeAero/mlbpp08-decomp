@@ -22,8 +22,8 @@
 
 /* Index of the first of the four records whose counter has run out, or -1. */
 
-extern s32 Pane_SetPos();
-extern void fn_1_14348(void *);
+extern void Pane_SetPos(void *, void *);
+extern void fn_1_14348(void);
 extern void SeasonScreen_Init(void *);
 #pragma cplusplus on
 struct Obj38DEEC {
@@ -139,7 +139,7 @@ extern void *lbl_1_data_12BD58[];
 
 #pragma dont_inline reset
 
-extern void fn_1_14348(void *);
+extern void fn_1_14348(void);
 
 #pragma dont_inline on
 
@@ -391,7 +391,7 @@ class D397EEC { public: virtual ~D397EEC(); };
 
 #pragma optimize_for_size reset
 
-void fn_1_14348(void *);
+void fn_1_14348(void);
 
 #define Q ((void *)((u8 *)self + 0x2bb4))
 #define SE() Sound_PlayEffect(Engine_GetSound(), 0x1000)
@@ -456,21 +456,19 @@ extern "C" {
 extern void *Screen_GetLayer(s32, s32);
 }
 
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void SeasonTeamStatsMenu_Release(void);
-extern "C" void SeasonTeamStatsMenu_Update(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -554,7 +552,7 @@ struct VDel3A4 {
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-extern void LeagueTableCell_SetBack(struct O3A *, s32);
+extern void LeagueTableCell_SetBack(void *, s32);
 #pragma ppc_iro_level 1
 #pragma ppc_iro_level reset
 
@@ -682,7 +680,7 @@ void LeagueModeStandingsMenu_AddTitle(void *arg0) {
 #pragma cplusplus  on
 extern "C" void *Screen_GetLayer(s32, s32);
 extern "C" s32 StandingsRow_GetTeam(void *);
-extern "C" void LeagueTableCell_SetBack(struct O3A *, s32);
+extern "C" void LeagueTableCell_SetBack(void *, s32);
 class C3A5300 { public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
     virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();

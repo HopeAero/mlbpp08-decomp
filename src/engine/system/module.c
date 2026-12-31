@@ -1,7 +1,17 @@
 /* Functions from 0x80051474 to 0x80053924. */
 #include "common.h"
 #include "engine/system/engine.h"
-#include "engine/system/module.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 Module_Load(void *, s32);
+void Module_Unload(s32, s32);
+void *RemoteData_Create(void *);
+void *RemoteData_Destroy(void *, s32);
+#ifdef __cplusplus
+}
+#endif
 typedef struct { s32 a, b, c; } Rec12_E2C8;
 #include "unk8003E330.h"
 typedef struct { f32 x, y, z; } GfxVec;
@@ -424,7 +434,7 @@ typedef struct File_80051474 { u8 pad0[0x34]; u32 length; u8 pad38[8]; } File_80
 /* Loads entry `index` of gModuleTable from the disc, links it (OSLink) and runs its prolog; if it is already loaded it only counts one more use. */
 s32 Module_Load(void *arg0, s32 index) {
     s32 DVDOpen(char *, File_80051474 *);
-    int Heap_Alloc();
+    void *Heap_Alloc(void *, s32, s32);
     s32 Memory_Free(s32);
     s32 DVDReadPrio(File_80051474 *, void *, u32, s32, s32);
     void DVDClose(File_80051474 *);
@@ -578,7 +588,7 @@ s32 ModuleThread_Start(Unk80051828 *arg0) {
     return 1;
 }
 
-u8 ModuleThread_IsDone(void) {
+s32 ModuleThread_IsDone(void *arg0) {
     extern u8 gModuleThreadDone;
     return gModuleThreadDone;
 }
@@ -637,7 +647,7 @@ s32 ArchiveThread_Start(Unk80051828 *arg0) {
     return 1;
 }
 
-u8 ArchiveThread_IsDone(void) {
+s32 ArchiveThread_IsDone(void *arg0) {
     extern u8 gArchiveThreadDone;
     return gArchiveThreadDone;
 }

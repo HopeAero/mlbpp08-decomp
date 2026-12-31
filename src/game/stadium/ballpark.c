@@ -6,7 +6,6 @@
 #include "engine/gfx/texture_scroll.h"
 #include "engine/system/scene.h"
 #include "game/stadium/angel_stadium.h"
-#include "game/stadium/ballpark.h"
 #include "game/stadium/cellular_field.h"
 #include "game/stadium/citizens_bank_park.h"
 #include "game/stadium/comerica_park.h"
@@ -29,6 +28,32 @@
 #include "game/stadium/tropicana_field.h"
 #include "game/stadium/wrigley_field.h"
 #include "game/ui/text_picture.h"
+#include "engine/gfx/camera.h"
+#include "game/match/hud/score_card.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void Ballpark_EndHighView(void *);
+void Ballpark_FreeStadium(void *);
+void Ballpark_GetBattingDugout(void *);
+void Ballpark_GetBattingOnDeckSpot(void *);
+s32 Ballpark_GetCrowdMood(void *);
+void Ballpark_GetFieldingDugout(void *);
+s32 Ballpark_GetHomeRunShow(void *);
+u8 Ballpark_GetLightSet(void *);
+void *Ballpark_GetNode(void *);
+void *Ballpark_GetStadium(void);
+s32 Ballpark_IsReady(void *, void *);
+u8 Ballpark_IsRoofClosed(void *);
+void Ballpark_RestoreForReplay(void *, void *);
+void *Ballpark_SetCrowdMood(void *, s32);
+void Ballpark_SetHomeRunShow(void *, s32);
+s32 Ballpark_SetRain(void *, s32, s32, s32);
+void Ballpark_SetVideoBoardParent(void *, s32);
+#ifdef __cplusplus
+}
+#endif
 
 #pragma cplusplus on
 struct VC702330 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual s32 v6C(); };
@@ -75,7 +100,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 }
 #pragma cplusplus reset
 extern void Crowd_SetMood(void *, s32);
-extern void Stadium_GetViewPlane(f32 *, void *, s32);
 
 extern u8 *gMatch;
 extern s32 Memory_New(s32);
@@ -93,12 +117,10 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[2] = a;
     p[3] = b;
 }
-extern void Stadium_GetDugoutSpot(void *, int);
+extern void *Stadium_GetDugoutSpot(void *, s32);
 extern void Stadium_Show(void *);
 extern void Stadium_SetVideoBoardParent(void *);
 extern void Stadium_GetOnDeckSpot(s32);
-extern void Camera_Copy(void *, void *);
-extern void Camera_SetChanged(void *, s32);
 typedef struct { f32 x, y; } Vec2f702290;
 extern f32 lbl_1_rodata_45AD0;
 #pragma cplusplus on
@@ -177,7 +199,7 @@ typedef struct O6FBC80 O6FBC80;
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void ModelNode_Init(void *);
+extern void *ModelNode_Init(void *);
 extern void UpdateTask_Create(s32);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
@@ -380,8 +402,6 @@ void Ballpark_Release(void) {
 }
 
 #pragma cplusplus on
-extern "C" void Stadium_FreeSecondLoad(void *);
-extern "C" s32 ScoreCard_IsLoaded(void *);
 /* Loads the stadium step by step, and removes it when another one is needed. */
 extern "C" void Stadium_UpdateLoader(void *arg0) {
     switch (M2C_FIELD(arg0, s32 *, 0x40)) {
@@ -428,7 +448,7 @@ extern "C" void Stadium_UpdateLoader(void *arg0) {
 #pragma cplusplus reset
 
 /* Asks for a stadium by the number of its files, taking away the one before. */
-void Ballpark_RequestFile(void *arg0, s32 arg1, u8 arg2) {
+void Ballpark_RequestFile(void *arg0, s32 arg1, s32 arg2) {
     void *p;
     if (M2C_FIELD(arg0, s32 *, 0x40) != 0) {
         if (M2C_FIELD(arg0, s32 *, 0x44) == arg1) {
@@ -459,17 +479,17 @@ extern u8 gGameState[];
 typedef struct { u8 pad[0x3c]; void *x3c; s32 x40; s32 x44; s32 x48; u8 pad4c[4]; u8 x50; } S701FB4;
 extern const s32 gStadiumSettingToFiles[43] ;
 extern f32 gStadiumGravity[43][2] ;
-extern "C" void CamdenYards_Open(void);
-extern "C" void ChaseField_Open(void);
-extern "C" void TurnerField_Open(void);
-extern "C" void UpdateTask_TryCast(void);
+extern "C" s32 CamdenYards_Open(s32, s32, s32);
+extern "C" s32 ChaseField_Open(s32, s32, s32);
+extern "C" s32 TurnerField_Open(s32, s32, s32);
+extern "C" s32 UpdateTask_TryCast(s32, void *, s32 *);
 const s32 gStadiumSettingToFiles[43] = {
     0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29,
     30, 31, 32, 33, 34, 36, 35, 37, 36, 35, 38, 39, 40
 };
 
 /* Asks for the stadium of the match and sets how the ball flies in it. */
-extern "C" void Ballpark_Request(S701FB4 *p, s32 n) {
+extern "C" void Ballpark_Request(S701FB4 *p, s32 n, s32 arg2) {
     s32 v = gStadiumSettingToFiles[n];
 
     p->x48 = n;
@@ -564,7 +584,7 @@ void *Ballpark_GetNode(void *arg0) {
 }
 
 /* Shows or hides the stadium. */
-s32 Ballpark_Show(void *arg0) {
+s32 Ballpark_Show(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, s32 *, 0x40) != 5) {
         return 0;
     }
@@ -595,12 +615,10 @@ void Ballpark_GetFieldingDugout(void *arg0) {
     Stadium_GetDugoutSpot(M2C_FIELD(arg0, void **, 0x3C), gMatch[2] != 0);
 }
 
-extern void Stadium_GetLeftFoulPole(void *, void *);
 void fn_1_702320(void *arg0, void *arg1) {
     Stadium_GetLeftFoulPole(arg0, M2C_FIELD(arg1, void **, 0x3C));
 }
 
-extern void Stadium_GetRightFoulPole(void *, void *);
 void fn_1_702328(void *arg0, void *arg1) {
     Stadium_GetRightFoulPole(arg0, M2C_FIELD(arg1, void **, 0x3C));
 }
@@ -643,7 +661,7 @@ extern "C" void CameraDirector_UseCamera(O702380 *arg0, void *arg1) {
 
 #pragma cplusplus on
 /* Prepares the stadium for the at-bat camera. */
-extern "C" void Ballpark_SetAtBatView(O702380 *arg0) {
+extern "C" void Ballpark_SetAtBatView(O702380 *arg0, s32 arg1) {
     if (arg0->state == 5) {
         arg0->stadium->vf54();
     }
@@ -651,7 +669,7 @@ extern "C" void Ballpark_SetAtBatView(O702380 *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 /* Prepares the stadium for the cameras of the play. */
-extern "C" void Ballpark_SetFieldView(O702380 *arg0) {
+extern "C" void Ballpark_SetFieldView(O702380 *arg0, s32 arg1) {
     if (arg0->state == 5) {
         arg0->stadium->vf58();
     }
@@ -690,7 +708,7 @@ extern "C" void Ballpark_UpdateScoreboard(O702380 *arg0, s32 arg1) {
 
 #pragma cplusplus on
 /* Tells the scoreboard of the stadium that it was a hit, an error or a fielder's choice. */
-extern "C" void Ballpark_ShowHitSign(O702380 *arg0) {
+extern "C" void Ballpark_ShowHitSign(O702380 *arg0, void *arg1, s32 arg2) {
     if (arg0->state == 5) {
         arg0->stadium->vf68();
     }
@@ -726,7 +744,6 @@ s32 Ballpark_GetCrowdMood(void *arg0) {
     return M2C_FIELD(p, s32 *, 0x48);
 }
 
-void Stadium_RestoreForReplay(void *, void *);
 /* Puts the stadium as it was when the recorded play began. */
 void Ballpark_RestoreForReplay(void *arg0, void *arg1) {
     if (*(s32 *)((u8 *)arg0 + 0x40) == 5) {
@@ -744,7 +761,7 @@ u8 Ballpark_IsRoofClosed(void *arg0) {
 
 #pragma cplusplus on
 /* Changes the wind of the stadium in its own way. */
-extern "C" void Ballpark_ChangeWind(O702380 *arg0) {
+extern "C" void Ballpark_ChangeWind(O702380 *arg0, s32 arg1) {
     if (arg0->state != 5) {
         return;
     }
@@ -760,7 +777,6 @@ s32 Ballpark_SetRain(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return Stadium_SetRain(M2C_FIELD(arg0, void **, 0x3C), arg1, arg2, arg3);
 }
 
-extern u8 Stadium_GetLightSet(void *);
 /* Tells which set of lights the players must have in this stadium at this hour. */
 u8 Ballpark_GetLightSet(void *arg0) {
     void *p = *(void **)((u8 *)arg0 + 0x3C);
@@ -778,7 +794,7 @@ void Ballpark_SetHomeRunShow(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 /* Gives the stadium the light and the sky of the moment. */
-extern "C" void Ballpark_SetTimeOfDay(O702380 *arg0) {
+extern "C" void Ballpark_SetTimeOfDay(O702380 *arg0, u32 arg1, u32 arg2, void *arg3) {
     if (arg0->state == 5) {
         arg0->stadium->vf7C();
     }

@@ -10,6 +10,7 @@ extern "C" {
 
 void PictureModel_UseSecondBlend(void *);
 void *WiiRemoteMenu_New(void *);
+s32 fn_1_19F1C4(u16, u8);
 
 #ifdef __cplusplus
 }

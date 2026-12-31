@@ -1,7 +1,20 @@
 /* Functions from 0x8000A594 to 0x8000AC60. */
 #include "common.h"
 #include "engine/memory.h"
-#include "engine/file/surf.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void Surf_SetFlags(s16 *, s16);
+void Surf_SetPalettes(u32 *, u32, u32);
+void Surf_SetQuadColor(void *, s32, u8, u8, u8, u8);
+void Surf_SetQuadUv(void *, s32, s16, s16, s16, s16);
+void Surf_SetTextures(u32 *, u32, u32);
+s32 fn_8000AC50(void);
+s32 fn_8000AC58(void);
+#ifdef __cplusplus
+}
+#endif
 
 void *memset(void *, int, u32);
 extern void *lbl_80145ED8[];
@@ -14,8 +27,8 @@ typedef u16 MeshCount80009708;
 void Surf_SetQuadCount(s16 *p, MeshCount80009708 value);
 void Surf_SetQuadRect(Container *p, u32 index, s16 a, s16 b, s16 c, s16 d);
 
-void Surf_SetQuadX(Container *p, u32 index, s16 a, s16 b) { p->items[index].fields[2] = a; p->items[index].fields[4] = b; }
-void Surf_SetQuadY(Container *p, u32 index, s16 a, s16 b) { p->items[index].fields[3] = a; p->items[index].fields[5] = b; }
+void Surf_SetQuadX(Container *p, s32 index, s32 a, s16 b) { p->items[index].fields[2] = a; p->items[index].fields[4] = b; }
+void Surf_SetQuadY(Container *p, s32 index, s16 a, s16 b) { p->items[index].fields[3] = a; p->items[index].fields[5] = b; }
 
 #pragma dont_inline on
 void Surf_SetQuadUv(void *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
@@ -28,7 +41,7 @@ void Surf_SetQuadUv(void *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5
     M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x18) + temp_r9), s16 *, 0x12) = arg5;
 }
 
-void Surf_SetQuadPos(void *arg0, s32 arg1, s16 arg2, s16 arg3) {
+void Surf_SetQuadPos(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_r8;
 
     temp_r8 = arg1 * 0x1C;

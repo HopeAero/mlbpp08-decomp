@@ -22,12 +22,23 @@
 #include "game/arrange/strength_chart.h"
 #include "game/home_run/home_run_stadium_menu.h"
 #include "game/menu/keyboard.h"
-#include "game/menu/main_menu.h"
 #include "game/menu/name_keyboard.h"
 #include "game/menu/rules_menu.h"
 #include "game/roster/player_sheet.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/gfx/camera.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/match/hud/replay_wipe.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *MainMenu_New(void *);
+void Picture_SetPieceArea(void *, s32, s32, s32, s32, s32, s32, s32);
+#ifdef __cplusplus
+}
+#endif
 
 #pragma cplusplus on
 class VObjD0 {
@@ -153,7 +164,7 @@ struct SCC42C {
 
 #pragma cplusplus reset
 
-extern void ListCursor_Destroy(void *, s32);
+extern void *ListCursor_Destroy(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -190,7 +201,7 @@ extern "C" s32 Input_IsCancelPressed(s32);
 #pragma cplusplus on
 
 #pragma dont_inline on
-extern "C" u8 *Match_GetPracticeSettings(void);
+extern "C" s8 *Match_GetPracticeSettings(void);
 
 #pragma dont_inline on
 extern "C" s32 Input_IsAcceptPressed(s32);
@@ -477,7 +488,7 @@ static inline void resetSlotCC4D0(SlotCC4D0 *slot) {
 
 #pragma dont_inline reset
 
-extern void Screen_UpdateSheet(void);
+extern void Screen_UpdateSheet(void *);
 
 extern void Scene_SetFiles(void *, const void *, s32);
 extern void Scene_AddFile(void *, s32);
@@ -821,7 +832,6 @@ void *ListCursor_Create(void *);
 void Math_ClearVec4(void *);
 void Math_CopyVec4_F118(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
-void Picture_ClearDescription(void *);
 Vec *Math_SetVec4(Vec *, f32, f32, f32);
 Color *Math_SetFourFloats(Color *, f32, f32, f32, f32);
 void *Scene_GetManager(void);
@@ -831,12 +841,12 @@ s32 Match_GetGameMode(void);
 s32 Scene_GetPrevious(void *);
 void Fade_UncoverFrom(s32, s32, s32, s32);
 f32 Fade_GetOpacity(void);
-void Fade_SetColorVector(void *);
+s32 Fade_SetColorVector(void *);
 void Match_SetGameMode(s32);
-u8 *Match_GetPracticeSettings(void);
+s8 *Match_GetPracticeSettings(void);
 void Match_SetControlMode(s8);
-void Match_SetOptionPreset(s32, s8);
-void Match_SetMenuSide(s16);
+void Match_SetOptionPreset(s32, s32);
+void Match_SetMenuSide(s32);
 void Defense_ResetCustomFormations(u8 *);
 extern u8 *gGameState;
 }
@@ -953,7 +963,7 @@ struct MenuPart { virtual ~MenuPart(); };
 extern "C" {
 void __destroy_arr(void *, void *, s32, s32);
 void Camera_Destroy(void *, s32);
-void ListCursor_Destroy(void *, s32);
+void *ListCursor_Destroy(void *, s32);
 }
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -1068,15 +1078,15 @@ struct RemoteState {
 };
 
 extern "C" {
-void Screen_Update(MainMenu *);
+void Screen_Update(void *);
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
 s32 ListCursor_MoveRight(void *);
 s32 ListCursor_MoveLeft(void *);
 void Scene_SaveCursor(void *, s32, s32);
@@ -1087,7 +1097,7 @@ s32 MergedPad_GetDeviceKind(void *);
 void Node3D_SetRotationY(void *, f32);
 f32 fn_1_CF020(Quad *);
 void TexQuad_Show(Quad *, s32);
-void Screen_SetQuadAlpha(Quad *, f32);
+void Screen_SetQuadAlpha(void *, f32);
 void Node3D_SetRotationZ(void *, f32);
 u16 *MainMenu_GetHelpText(s32);
 void MainMenu_AnimateButtons(MainMenu *);
@@ -1296,7 +1306,7 @@ void MainMenu_UpdateLeave(void *arg0) {
 }
 /* Runs the "attach the controller" dialog, then leaves for the chosen mode. */
 #pragma cplusplus on
-extern "C" void ControllerPrompt_Show(MenuWidget *, s32, s32, s32, s32);
+extern "C" void ControllerPrompt_Show(void *, s32, s32, s32, s32);
 extern "C" void Input_SetControllerType(s32, s32);
 #pragma opt_common_subs off
 /* Runs the window that explains the controls of the mode chosen; on A it enters the mode. */
@@ -1423,15 +1433,13 @@ FRect *Math_SetRect(FRect *, f32, f32, f32, f32);
 }
 
 extern "C" {
-void Camera_SetLookAt(void *camera, Vec *eye, Vec *target, Vec *up);
 void *Screen_GetLayer(MainMenu *, s32);
 void Node3D_SetUniformScale(void *, f32);
 void Node3D_SetRotationZ(void *, f32);
 Node3D *PictureModel_NewFromGroup(void *, s32, s32, f32, f32, s32);
 void Node3D_SetX(void *, f32);
 void Node3D_SetY(void *, f32);
-void Node3D_SetZ(void *, f32);
-void Node3D_SetScale(void *, Vec *);
+void Node3D_SetScale(void *, void *);
 MenuWidget *Screen_CreatePanel(void *, s32);
 void *Surf_Create(s32, void **, s32, void **, s32);
 MenuWidget *Label_Add(void *, s32, s32);
@@ -1439,18 +1447,14 @@ u16 *MainMenu_GetHelpText(s32);
 Quad *TexQuad_New(void *, void *, void *, s32, Color *, Color *, Color *, Color *);
 void TexQuad_SetIgnoreParent(Quad *, s32);
 void TexQuad_SetTexelRect(Quad *, s32, s32, s32, s32);
-void TexQuad_SetSize(Quad *, f32, f32);
+void TexQuad_SetSize(void *, f32, f32);
 void *TexQuad_GetRenderState(Quad *);
 void *TexQuad_GetModel(Quad *);
 void TexQuad_Show(Quad *, s32);
-void Quad_SetX(Quad *, f32);
-void Quad_SetY(Quad *, f32);
-void Quad_SetScaleX(Quad *, f32);
-void Quad_SetScaleY(Quad *, f32);
-void Screen_SetQuadAlpha(Quad *, f32);
-void CursorFrame_SetSize(MenuWidget *, f32, f32);
-void Quad_SetRect(void *, FRect *);
-void Quad_SetCornerColor(void *, s32, Color *);
+void Screen_SetQuadAlpha(void *, f32);
+void CursorFrame_SetSize(void *, f32, f32);
+void Quad_SetRect(void *, void *);
+void Quad_SetCornerColor(void *, s32, void *);
 MenuWidget *ControllerPrompt_New(void *);
 void Input_SetControllerType(s32, s32);
 u16 fn_1_D0824(const MenuRect *);
@@ -1927,7 +1931,6 @@ extern "C" void MainMenu_FadeOutButtons(void *a0) {
 #pragma cplusplus reset
 /* The gold plate of each button blinks: alpha and turn follow pulsePhase, with a pause of sPulseWait frames. */
 void MainMenu_PulseButtonPlates(MainMenu *self) {
-    extern void Quad_SetAngle(Quad *, f32);
     s32 i;
     f32 alpha;
 
@@ -1993,18 +1996,18 @@ f32 Math_WrapAngle(MainMenu *self, f32 x) {
     return x;
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_StartBuild(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_StartBuild(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -2013,7 +2016,7 @@ extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
+extern void ScreenBase_UpdateHelpOverlay(void *);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 const u8 lbl_1_rodata_C6F0[112] = {

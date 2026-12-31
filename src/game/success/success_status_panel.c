@@ -11,6 +11,7 @@
 #include "game/success/success_window.h"
 #include "game/ui/form_icon.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/palette_anim.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -19,7 +20,7 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern s32 lbl_1_data_53AF0[];
-extern void Picture_Load(void *, s32, u32);
+extern void Picture_Load(void *, s32, s32);
 extern const f32 lbl_1_rodata_18588[];
 extern void SuccessStatusPanel_DrawMoney(void *);
 extern void SuccessStatusPanel_DrawVitality(void *);
@@ -54,10 +55,8 @@ extern u8 lbl_1_bss_E850[];
 #include "item_data.h"
 extern void *FormIcon_New(void *, void *);
 extern void *PlayerPlate_New(void *, s32);
-extern s16 *Layout_GetArea(s32, u32);
+extern s16 *Layout_GetArea(s32, s32);
 extern void SuccessStatusPanel_UpdateAutoHide(void *);
-extern void SuccessDate_SetHeight(void *, s32, s32);
-extern s32 SuccessMain_GetMenuKind(void *);
 extern void Picture_SetPalettes(void *, void *);
 #pragma cplusplus on
 struct Unk1FEB54 {
@@ -149,7 +148,6 @@ static u8 s_217968_2[0x14];
 
 #pragma dont_inline on
 
-extern void fn_800224D4(void*, int);
 
 #pragma dont_inline reset
 
@@ -434,7 +432,7 @@ void SuccessStatusPanel_UpdateMove(void * p_) {
 }
 #pragma pop
 #pragma cplusplus on
-extern "C" s32 Input_IsHeld(s32, s32);
+extern "C" s32 Input_IsHeld(void *, s32);
 /* Hides or shows the panel by itself when nothing is pressed for five seconds. */
 extern "C" void SuccessStatusPanel_UpdateAutoHide(void *arg0) {
     class V {

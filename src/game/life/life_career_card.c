@@ -12,6 +12,8 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "game/roster/player_pack.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct D6A40_Del {
     virtual ~D6A40_Del();
@@ -41,13 +43,11 @@ public:
 #pragma cplusplus reset
 extern void Picture_Load(void *, s32, void *);
 extern void __destroy_arr(void *, void *, int, int);
-extern void Picture_Destroy(void *, int);
+extern void *Picture_Destroy(void *, s32);
 #include "pair.h"
 
 
 void *SurfBuilder_Create(s32);
-extern s32 fn_1_5FEEF0(u16);
-extern void Math_ClearVec4(void *);
 
 
 #pragma cplusplus on
@@ -176,7 +176,7 @@ void TeamCellHolder_InitNull(void *arg0) {
     TeamCellHolder_Init((int *)arg0, 0);
 }
 void *TeamCellHolder_Destroy(void *arg0, int arg1);
-void Picture_Destroy(void *, int);
+void *Picture_Destroy(void *, s32);
 void __destroy_arr(void *, void *, int, int);
 #pragma cplusplus on
 class Obj40BA74 { public: virtual ~Obj40BA74(); };
@@ -249,11 +249,10 @@ Data40BDF0 LifeCareer_GetLastPlayer(void *);
 s32 PackedPlayer_GetBirthYear(void *);
 s32 PackedPlayer_GetBirthMonth(void *);
 s32 PackedPlayer_GetBirthDay(void *);
-s32 PackedPlayer_GetMainPosition(void *);
-s32 PackedPlayer_GetBattingSide(void *);
-s32 PackedPlayer_GetThrowingHand(void *);
+u8 PackedPlayer_GetMainPosition(void *);
+u8 PackedPlayer_GetBattingSide(void *);
+u8 PackedPlayer_GetThrowingHand(void *);
 s32 PackedPlayer_GetPlateBack(void *);
-void *PackedPlayer_GetSavedName(void *);
 /* Shows on the card the career kept in a place, or that the place is empty or busy. */
 void LifeCareerCard_ShowCareer(void *self_, s32 arg1, u8 *p, s32 flag) {
     u16 Season_FindTeamOfClub(s32 arg0);
@@ -389,7 +388,7 @@ extern "C" void LifeCareerCard_BuildLabels(void *arg0) {
 class VObj40C200 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec40C200;
 extern "C" void NumberText_SetAlign(void *arg0, u32 arg1);
-extern "C" void NumberText_SetValue(void *arg0, u32 arg1, u32 arg2, s32 arg3);
+extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 typedef struct { u8 pad[0x102]; u16 id[4]; u8 pad10A[0x158 - 0x10A]; void *obj[4]; } Self40C200;
 #define ONE(i, ID) \
     Layout_LoadPoint(&v, (void *)cardFile40B, ID); \
@@ -713,9 +712,9 @@ extern "C" void TeamCellHolder_Set(void *a0, void *a1) {
 }
 #pragma cplusplus reset
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_1336B0[16] = {
     0, 0, (void *)LifeCareerCard_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

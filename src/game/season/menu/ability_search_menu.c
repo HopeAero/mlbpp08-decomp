@@ -14,12 +14,16 @@
 #include "game/season/ui/season_screen.h"
 #include "game/ui/number_text.h"
 #include "game/ui/page_scroll_list.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/menu/ability_plate.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct Ptmf550B68 {
     u8 pad[0x2B98];
     void (Ptmf550B68::*pmf)();
 };
-extern "C" void Screen_Update();
+extern "C" void Screen_Update(void *);
 extern "C" s32 AbilitySearchMenu_IsGradedAbility(s32 arg0, s32 arg1, s32 arg2);
 extern "C" void AbilitySearchMenu_RefreshFilterButtons(void *);
 #pragma cplusplus reset
@@ -27,7 +31,6 @@ extern "C" void AbilitySearchMenu_RefreshFilterButtons(void *);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 #pragma cplusplus reset
 extern s32 *lbl_1_data_147224[];
-extern void Math_ClearVec4(void *);
 struct T553D48 { s32 a, b, c; };
 struct TT553D48 { struct T553D48 t[5]; };
 extern void CursorFrame_SetStill(void *, s32);
@@ -204,7 +207,6 @@ extern "C" s32 ListCursor_MoveUp(void *);
 extern "C" s32 ListCursor_MoveDown(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
-extern "C" s32 ListCursor_DidWrap(void *);
 extern "C" void AbilitySearchMenu_AddAbilityFilter(void *);
 extern "C" void AbilitySearchMenu_RefreshAbilityCursor(void *, s32);
 extern "C" void AbilitySearchMenu_KeepAbilityCursorInRange(u8 *, s32);
@@ -231,7 +233,6 @@ void AbilitySearchMenu_InstallFilterStepMethod(void *__restrict arg0, void *__re
 
 #pragma cplusplus on
 extern "C" s32 Menu_IsButtonDisabled(void *);
-extern "C" void SearchSession_SetAbilityFilterOn(void *, s32);
 extern "C" void PlayerSearch_SetAbilityFilters(void *, void *);
 extern "C" void AbilitySearchMenu_ResetAbilityFilters(u8 *);
 /* Lets the player switch tabs and choose a filter control. */
@@ -384,8 +385,8 @@ extern "C" void AbilitySearchMenu_UpdateAbilityListSlide(void *arg0) {
     }
 }
 extern "C" s32 Text_GetAbilityHelp();
-extern "C" void HelpBox_SetText(void *, s32);
-extern "C" s32 AbilityChoiceList_GetAbility(...);
+extern "C" void HelpBox_SetText(void *, void *);
+extern "C" s32 AbilityChoiceList_GetAbility(void *);
 class C55452C { public:
 virtual void p0();
 virtual void p1();
@@ -667,12 +668,10 @@ typedef struct C554EE8 { u16 v; } C554EE8;
 const C554EE8 none554EE8 = { 0xFFFF };
 /* Highlights the selected ability and displays its explanation. */
 void AbilitySearchMenu_RefreshAbilityCursor(void * self_, s32 flag) {
-    void HelpBox_SetText(void *, s32);
-    s32 AbilityPlate_GetNamePicture();
-    s32 CursorFrame_FitPicture();
+    void HelpBox_SetText(void *, void *);
+    void CursorFrame_FitPicture(void *, void *, s32);
     s32 Text_GetAbilityHelp();
-    void *Pane_GetPos(void *);
-    s32 CursorFrame_SetSizeKind();
+    void CursorFrame_SetSizeKind(void *, s32);
     u8 * self = (u8 *)self_;
     void *o;
     s32 n;
@@ -752,21 +751,15 @@ void AbilitySearchMenu_BuildFilterControls(void *arg0) {
     void AbilitySearchMenu_RefreshFilterButtons(void *);
     void PlayerSearch_GetAbilityFilters(void *, void *);
     void SeasonLayout_GetPicturePosition(void *, s32, s32);
-    void Math_ClearVec4(void *);
     void Pane_SetPos(void *, void *);
-    void Pane_SetRoot(void *, s32);
     void *Picture_AddFromFile(void *, s32, s32, s32);
     s32 AbilityPlate_Show(s32, s32, s32, s32, s32);
     void *TabPanel_New();
-    void TabPanel_SetTabPictures();
-    void *TabPanel_GetPage();
+    void TabPanel_SetTabPictures(void *, s32, s32 *, s32);
+    void *TabPanel_GetPage(void *, s32);
     void *SeasonButton_New();
-    void *AbilityPlate_New();
     void SeasonLayout_GetGridCellPosition();
-    void Math_CopyVec4_F118();
-    void Pane_AddPos();
     void *HelpBox_New();
-    void HelpBox_SetLines();
     void *CursorFrame_New();
     void *AbilityChoiceList_New();
     void *c_0 = arg0;

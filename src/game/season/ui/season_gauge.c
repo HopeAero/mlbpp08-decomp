@@ -8,6 +8,7 @@
 #include "game/roster/pitch_chart.h"
 #include "game/season/player_search.h"
 #include "game/season/ui/season_screen.h"
+#include "engine/2d/picture_group.h"
 #pragma cplusplus on
 struct VDel592E6C { virtual void vf08(s32 arg); };
 #pragma cplusplus reset
@@ -403,8 +404,7 @@ void *StretchBar_New(void *);
 void StretchBar_Layout(void *, f32);
 void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
-s32 Pane_SetPos(void *, void *);
-void Layout_LoadPoint(void *, s32, u32);
+void Pane_SetPos(void *, void *);
 void StretchBar_SetWidth(void *, f32);
 }
 typedef struct { f32 x, y, z, w; } Vec593524 __attribute__((aligned(16)));
@@ -615,7 +615,7 @@ void SeasonGauge_SetWidth(Self593524 *self, f32 value) {
 #pragma dont_inline off
 #pragma inline_depth(8)
 void SeasonLayout_GetPictureSpanByPair(void *);
-void SeasonGauge_SetWidthByPictures(Self593524 *self) {
+void SeasonGauge_SetWidthByPictures(Self593524 *self, s32 arg1, s32 *arg2) {
     Vec593524 pos;
     SeasonLayout_GetPictureSpanByPair(&pos);
     SetSize593(self, pos.x);
@@ -663,8 +663,8 @@ void SeasonGauge_SetBarValue(void *arg0, int arg1, f32 arg2) {
     }
 }
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 f32 lbl_1_data_14CC58[6] = { 1.0f, 1.0f, 2.0f, 0.0f, 0.0f, 0.0f };
 void *lbl_1_data_14CC70[22] = {
     0, 0, (void *)SeasonGauge_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)SeasonGauge_Update, (void *)Pane_Update,

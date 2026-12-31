@@ -27,6 +27,7 @@ void OfficeStadiumPicture_GetCurrentTierFile(void);
 void *OfficeStadiumPicture_Create(void *);
 void OfficeStadiumPicture_ShowCurrent(void *);
 void OfficeStadiumPicture_Draw(void *, void *);
+void OfficeStadiumPicture_BuildWindow(void *);
 
 #ifdef __cplusplus
 }

@@ -20,9 +20,7 @@ extern void Roster_ClearTables(void);
 extern void Lineup_ClearTables(void);
 extern void *memset(void *, int, u32);
 
-typedef struct { u32 w[12]; } Blk30_33BAD8;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
-
 
 extern void *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
@@ -51,7 +49,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 #pragma cplusplus reset
 
 /* split prep (CpuField_Reset): */
-void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -99,7 +96,6 @@ void *HomeRunStadiumMenu_New(void *arg0) {
 }
 
 extern void *lbl_1_data_126278[];
-extern void HomeStadiumMenu_Create(void *);
 #pragma cplusplus on
 extern "C" VObj3334CC *HomeRunStadiumMenu_Create(VObj3334CC *arg0) {
     HomeStadiumMenu_Create(arg0);
@@ -109,7 +105,6 @@ extern "C" VObj3334CC *HomeRunStadiumMenu_Create(VObj3334CC *arg0) {
 }
 #pragma cplusplus reset
 
-extern void HomeStadiumMenu_Destroy(void *, int);
 s32 HomeRunStadiumMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         HomeStadiumMenu_Destroy((void *)arg0, 0);
@@ -225,18 +220,14 @@ void InjuryScene_Close(void) {
 #pragma opt_unroll_loops off
 #pragma opt_strength_reduction off
 
-extern "C" void HomeStadiumMenu_Build(void);
-extern "C" void HomeStadiumMenu_Init(void);
-extern "C" void HomeStadiumMenu_Start(void);
-extern "C" void HomeStadiumMenu_Update(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
 void *lbl_1_data_126278[56] = {
     0, 0, (void *)HomeRunStadiumMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)HomeStadiumMenu_Release, (void *)HomeStadiumMenu_Init, (void *)Screen_AreFilesReady,

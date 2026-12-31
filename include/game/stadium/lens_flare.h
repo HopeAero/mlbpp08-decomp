@@ -12,6 +12,7 @@ s32 DodgerStadium_Open(s32, s32, s32);
 void *LensFlare_Destroy(void *, s32);
 s32 LensFlare_Open(s32, s32);
 void LensFlare_Show(u8 *, s32);
+void LensFlare_Place(void *, void *);
 
 #ifdef __cplusplus
 }

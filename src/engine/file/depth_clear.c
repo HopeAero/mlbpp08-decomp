@@ -307,8 +307,7 @@ void *Node_Insert(void *arg0, void *arg1, s32 arg2) {
 }
 
 /* {key, value} lookup tables for KeyTable_Find, ended by a key of -1 */
-extern void Node_Update(void);
-extern void Node_Draw(void);
+extern void Node_Update(void *);
 void *lbl_80145F28[14] = { 0, 0, (void *)DepthClear_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)Node_Draw, (void *)Node_Update, (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged, (void *)DepthClear_Draw, (void *)Node_EndDraw };
 /* fixes the file offsets and coded constants of a material block just after loading it */
 

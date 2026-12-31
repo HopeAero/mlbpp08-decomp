@@ -32,6 +32,15 @@ s32 Uniform_FindHomeVariant(s32);
 s32 Uniform_FindRoadVariant(s32);
 void *Uniform_GetChestNumberPlace(s32);
 void *Uniform_GetChestLetterPlace(s32);
+s32 ModelFiles_ReserveBasics(void *);
+void ModelFiles_LoadMenuUniform(void *, s32 *, s32);
+void ModelFiles_LoadPlayerFace(void *, s32 *, s32, s32);
+void ModelFiles_LoadPlayerUniform(void *, void *, s32, s32);
+void ModelFiles_LoadCrewFace(void *, s32 *, s32);
+void ModelFiles_LoadCrewUniform(void *, void *, s32);
+void ModelFiles_IsCrewUniformReady(void *, void *);
+s32 ModelFiles_FindFreeFacePair(void *);
+s32 ModelFiles_FindFreeUniformPair(void *);
 
 #ifdef __cplusplus
 }

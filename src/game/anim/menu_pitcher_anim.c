@@ -4,6 +4,7 @@
 #include "game/model/model_set.h"
 #include "game/profile/profile_match.h"
 #include "game/ui/window_box.h"
+#include "game/anim/anim.h"
 #pragma dont_reuse_strings on   /* every empty name of the step tables is its own object */
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
@@ -119,7 +120,7 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
 extern void PitchingForm_GetReleaseFrame(void);
 extern s32 PitchingForm_GetNumber(void *);
 extern s32 PitchingForm_GetFlags(s32);
-extern int Anim_Advance(void *, int, int, int, float);
+extern s32 Anim_Advance(void *, s32, s32, s32, f32);
 typedef struct Seq11FA1C { u8 pad0[4]; void *anim; u8 pad8[8]; void *form; u8 pad14[8]; void *windupForm; u8 pad20[0x18]; s32 count[3]; s32 index; } Seq11FA1C;
 typedef struct Unk120E24 { u8 pad0[4]; void *anim; u8 pad8[8]; void *form; u8 pad14[8]; void *windupForm; u8 pad20[0x18]; s32 count[3]; s32 index; } Unk120E24;
 #pragma cplusplus on
@@ -152,7 +153,6 @@ typedef struct Unk121FE8 { u8 pad0[4]; void *anim; u8 pad8[8]; void *form; u8 pa
 typedef struct Unk11F764 { u8 pad0[4]; void *anim; u8 pad8[0x2C - 8]; s32 timer; u8 pad30[8]; s32 count[3]; s32 index; } Unk11F764;
 typedef struct Unk11FC3C { u8 pad0[4]; void *anim; u8 pad8[0x38 - 8]; s32 counts[3]; s32 idx; } Unk11FC3C;
 
-extern void Anim_UpdateBlend(void *, s32);
 extern void *lbl_1_data_1AF38[];
 #pragma cplusplus on
 class SeqOwner { public: u8 pad0; };
@@ -687,7 +687,6 @@ static inline void clr_11353C(List11353C *l) { s32 i; l->n = 0; for (i = 0; i < 
 #pragma dont_inline reset
 
 extern s32 MotionFiles_GetPitchingForm(void *, s32);
-extern void MotionFiles_LoadPitchingForm(void *, s32, s32);
 
 #pragma dont_inline on
 

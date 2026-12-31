@@ -16,7 +16,9 @@
 #include "game/sound/commentary_task.h"
 #include "game/stadium/ballpark.h"
 #include "game/system/mode_checks_and_memory.h"
-extern void PlayCamera_RequestShot(void *, s32);
+#include "game/match/injury_scene.h"
+#include "game/match/play_camera.h"
+#include "game/roster/player_card.h"
 extern void Fielder_SetHeadTilt(u8, u16);
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
@@ -26,7 +28,6 @@ extern f32 gFielderProbe[];
 extern u8 Math_GetEighthTo(f32, f32, f32, f32);
 extern u8 Anim_MirrorDir(u8);
 
-typedef struct { u32 w[12]; } Blk30_33BAD8;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 
 extern void Fielder_TurnBodyToHead(s32);
@@ -39,7 +40,7 @@ static inline s32 fn_1_368894_chk(s32 i) {
     return M2C_FIELD((u8 *)gField + i * 0xAC, s16 *, 0x2262) & 0x8000;
 }
 extern void *gCurrentFielder;
-extern u32 Math_GetDirTo(f32, f32, f32, f32);
+extern s32 Math_GetDirTo(f32, f32, f32, f32);
 extern void Fielder_SetHeadDir(u8, u16);
 extern void Fielder_SetDir(u8, u16);
 extern s8 Traits_HasSpiderCatch(void *);
@@ -80,7 +81,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 #pragma cplusplus reset
 
 /* split prep (CpuField_Reset): */
-void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -111,7 +111,6 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -131,7 +130,6 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -222,7 +220,6 @@ static inline void setWait(WaitTable waits) {
     M2C_FIELD(gCurrentFielder, u16 *, 0x48) = waits.frames[M2C_FIELD(gCurrentFielder, u8 *, 0x58)];
 }
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
@@ -238,7 +235,6 @@ static inline void setWait(WaitTable waits) {
 #pragma ppc_iro_level 0
 
 #pragma ppc_iro_level reset
-
 
 #pragma ppc_iro_level 0
 #pragma optimization_level 3
@@ -287,11 +283,9 @@ static inline s32 checkCurrentSide(void) {
 
 #pragma opt_propagation reset
 
-
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
-
 
 #pragma ppc_iro_level 0
 
@@ -308,8 +302,6 @@ static inline s32 checkCurrentSide(void) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
-void Fielder_PlayJumpMotion(u8);
 
 #pragma auto_inline off
 #pragma dont_inline reset
@@ -421,7 +413,6 @@ static inline u8 Chk35F5D8b(void) {
 /* frames taken off the wait before a throw: by the arm of the fielder (0x58 of the control block) and the frame of play */
 /* distances, in metres, that separate the six lengths of throw */
 /* farthest throw of the four jump throws of Fielder_TrySpecialThrow */
-
 
 /* the button that cancels the move, only for the infielders */
 static inline u8 cancels35F390(void) {
@@ -707,8 +698,6 @@ static inline f32 throwTo361E80(u16 *angle, u8 *p, f32 *at) {
 
 /* TO REVIEW: the volatile below only forces the second read of 0x3205; the original way to write it is not known. */
 
-extern s32 Traits_HasGoldGlover(void *);
-
 /* the game is set to play the fielding with a pad, and nothing is being replayed */
 static inline s32 byHand36231C(void) {
     s32 flag = 0;
@@ -786,8 +775,8 @@ const u16 turnSlow36304C[16] = {0x17, 0x18, 0x18, 0x19, 0x1A, 0x1A, 0x1B, 0x1C, 
 extern u16 turnStep36304C[4] ;
 
 extern s32 Math_GetAngleDifference(u16, u16);
-extern void Math_SubtractFromAngle(u16 *, u16);
-extern void Math_AddToAngle(u16 *, u16);
+extern void Math_SubtractFromAngle(u16 *, s32);
+extern void Math_AddToAngle(u16 *, s32);
 extern void Fielder_EndCatchMotion(void);
 extern void Fielder_WaitForBall(void);
 extern void Fielder_WaitUnderFly(void);
@@ -1256,7 +1245,6 @@ void Fielder_ApplyGravity(void) {
 }
 
 #pragma auto_inline off
-extern void Fielder_PlayCatchReadyMotion(u8);
 
 static inline s32 tryStart364834(void) {
     if (M2C_FIELD(gField, s8 *, 0x3205) != 0 && M2C_FIELD(gCurrentFielder, u8 *, 0x41) == 1 &&
@@ -1356,8 +1344,8 @@ void Fielder_EndCatchMotion(void) {
 /* Turns the body little by little to where the head is looking. */
 void Fielder_TurnBodyToHead(s32 limit_) {
     s32 Fielder_IsRelayCatch(u32 arg0);
-    void Math_AddToAngle(u16 *, u16);
-    void Math_SubtractFromAngle(u16 *, u16);
+    void Math_AddToAngle(u16 *, s32);
+    void Math_SubtractFromAngle(u16 *, s32);
     u32 limit = (u32)limit_;
     extern int Fielder_IsInRunningJump();
     extern int Fielder_IsInBackTurnedJump();
@@ -1426,7 +1414,7 @@ void Fielder_StartRunToBase(s32 arg0) {
 }
 #pragma dont_inline reset
 extern void Fielder_TurnAround(s32);
-extern u8 Fielder_FindLowBallFrame(s32, f32);
+extern u8 Fielder_FindLowBallFrame(u8, f32);
 
 /* a new motion for the fielder; when that leaves the run the body gets up */
 static inline void changeRun3649BC(void) {
@@ -1658,8 +1646,8 @@ void Fielder_TurnWhileRunning(void) {
 /* Turns the body of the fielder to a direction, a given number of degrees each frame. */
 void Fielder_TurnToGoal(s32 arg0) {
     extern s32 Math_GetAngleDifference(u16, u16);
-    extern void Math_SubtractFromAngle(u16 *, u16);
-    extern void Math_AddToAngle(u16 *, u16);
+    extern void Math_SubtractFromAngle(u16 *, s32);
+    extern void Math_AddToAngle(u16 *, s32);
     u16 angle;
     u16 head;
     u16 step;

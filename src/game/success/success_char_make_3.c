@@ -4,7 +4,6 @@
 #include "engine/memory.h"
 #include "engine/system/sound.h"
 #include "game/success/success_auto_boost.h"
-#include "game/success/success_char_make.h"
 #include "game/success/success_event.h"
 #include "game/success/success_faces.h"
 #include "game/success/success_log.h"
@@ -13,6 +12,20 @@
 #include "game/success/success_stage.h"
 #include "game/success/success_window.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "engine/2d/palette_anim.h"
+#include "game/match/game_root.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *SuccessDataMenu_Get(void);
+void *SuccessDataMenu_Open(void *, void *);
+void *SuccessMain_Create(void *);
+s32 SuccessMain_GetMarkedCommand(u8 *);
+s32 SuccessMain_GetMarkedPlace(u8 *);
+#ifdef __cplusplus
+}
+#endif
 extern void SuccessMain_PickOutings(void *);
 extern s16 lbl_1_bss_93EE;
 extern void *lbl_1_data_46390[];
@@ -250,7 +263,7 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" void Fade_StartTo(f32);
+extern "C" s32 Fade_StartTo(f32);
 extern "C" void Fade_SetFrames(s32);
 #pragma cplusplus reset
 
@@ -261,8 +274,8 @@ extern "C" void Fade_SetFrames(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Fade_StartUncover(void);
-extern "C" void Fade_StartTo(f32);
+extern "C" s32 Fade_StartUncover(void);
+extern "C" s32 Fade_StartTo(f32);
 extern "C" void Fade_SetFrames(s32);
 extern "C" f32 Fade_GetOpacity(void);
 #pragma dont_inline on
@@ -339,7 +352,6 @@ extern "C" u8 Player_GetMainPosition(void *);
 
 /* Gives the View data screen, if it is open. */
 
-extern void fn_800224D4(void*, int);
 
 
 extern void* gSuccessMain[];
@@ -398,7 +410,6 @@ void* SuccessMain_Destroy(void* arg0, int arg1) {
 
 /* Forgets the screen it opened when that one closes. */
 void SuccessMain_ForgetChild(void *arg0, void *arg1) {
-    extern s32 fn_1_B84E0(void *);
     extern void *Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         if (Task_GetCaller() == M2C_FIELD(arg0, void **, 0x60)) {
@@ -410,8 +421,8 @@ void SuccessMain_ForgetChild(void *arg0, void *arg1) {
 
 extern f32 Fade_GetOpacity(void);
 extern void Fade_SetFrames(s32);
-extern void Fade_StartTo(f32);
-extern void Fade_StartUncover(void);
+extern s32 Fade_StartTo(f32);
+extern s32 Fade_StartUncover(void);
 extern void SuccessMain_ShowAbilityPlate(void *);
 extern void SuccessMain_StartIntro(void *, u8);
 extern const s32 lbl_1_rodata_172E8[];

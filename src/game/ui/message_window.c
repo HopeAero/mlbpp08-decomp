@@ -7,9 +7,23 @@
 #include "engine/memory.h"
 #include "engine/math/vec.h"
 #include "game/roster/pitch_chart.h"
-#include "game/ui/message_window.h"
 #include "game/ui/panel.h"
 #include "game/ui/window_box.h"
+#include "engine/file/disc_queue.h"
+#include "game/ui/big_text.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void MessageWindow_CenterContent(u8 *);
+void *MessageWindow_Create(void *, s32, s32);
+void MessageWindow_Measure(u8 *);
+void *MessageWindow_New(void *, s32, s32);
+void MessageWindow_Open(void *, s32, s32);
+void MessageWindow_Update(u8 *);
+#ifdef __cplusplus
+}
+#endif
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -48,7 +62,7 @@ static inline void advance115034(S115034 *p) {
     }
 }
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Pane_SetPosXY();
+extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 class VObj108114 {
 public:
@@ -238,9 +252,9 @@ extern "C" void MessageWindow_LayoutText(Window_108A38 *, u16 *, s32);
 extern "C" void MessageWindow_UpdateStrips(Window_108A38 *);
 #pragma cplusplus reset
 extern void Pane_MeasureTreeBox(void *, s32);
-extern s32 Pane_SetRoot(void *);
-extern void Picture_Destroy(void*, int);
-extern void Pane_Destroy(void*, int);
+extern void Pane_SetRoot(void *, s32);
+extern void *Picture_Destroy(void *, s32);
+extern void *Pane_Destroy(void *, s32);
 extern void Picture_SetData(void*, s32);
 
 #pragma cplusplus on
@@ -267,7 +281,7 @@ extern void Picture_SetData(void*, s32);
 #pragma scheduling on
 
 #pragma scheduling off
-extern void Pane_Destroy(void*, int);
+extern void *Pane_Destroy(void *, s32);
 extern void* Picture_ResolveData(s32, u32);
 
 #pragma scheduling on
@@ -316,8 +330,6 @@ extern void* Picture_ResolveData(s32, u32);
 #pragma use_lmw_stmw reset
 
 #pragma scheduling off
-
-extern void Pane_SetPosXY(void *);
 
 #pragma scheduling on
 #pragma dont_inline on
@@ -370,7 +382,7 @@ static inline f32 *Vec4f_SetX101808(f32 *v, f32 x, const f32 *k) {
 
 #pragma cplusplus reset
 
-extern void Pane_Destroy(void *, int);
+extern void *Pane_Destroy(void *, s32);
 #pragma scheduling on
 
 #pragma scheduling reset
@@ -417,8 +429,8 @@ extern void Pane_Destroy(void *, int);
 #pragma opt_common_subs reset
 
 #pragma cplusplus on
-extern "C" void Picture_Destroy(void *, int);
-extern "C" void Pane_Destroy(void *, int);
+extern "C" void *Picture_Destroy(void *, s32);
+extern "C" void *Pane_Destroy(void *, s32);
 #pragma scheduling on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -958,9 +970,8 @@ extern "C" void MessageWindow_Cleanup(Window_108A38 *self) {
 #pragma cplusplus on
 extern "C" {
 void SurfBuilder_Clear(void *);
-void SurfBuilder_AddSurf(void *, s32);
 s32 SurfBuilder_Build(void *, s32);
-void Pane_SetPos(void *, Vec4_108A38 *);
+void Pane_SetPos(void *, void *);
 }
 /* makes the box big enough for what it holds plus the margins */
 inline void Window_108A38::fit(Vec4_108A38 &least, Vec4_108A38 &want) {
@@ -1000,14 +1011,13 @@ extern "C" void MessageWindow_SetPicture(Window_108A38 *self, s32 id) {
 #pragma cplusplus reset
 
 /* Sets the message text shown in a popup window and hides the background shade. */
-extern "C" void MessageWindow_SetText(u8 *arg0, s32 arg1, s32 arg2) {
+extern "C" void MessageWindow_SetText(u8 *arg0, void *arg1, s32 arg2) {
     WindowBox_CloseNow(*(s32 *)(arg0 + 0xe8));
     MessageWindow_LayoutText((Window_108A38 *)arg0, (u16 *)arg1, arg2);
     arg0[0x24c] = 0;
     (*(VObj108C00 **)(arg0 + 0x248))->vf10(0);
 }
 extern "C" void WindowBox_OpenNow(void *);
-extern "C" void ScreenShade_Fade(void *, s32, f32, f32);
 static inline s32 Busy108C78(u8 *p) {
     s32 busy = 0;
     if (*(s32 *)(p + 0x158) == 2 && *(u8 *)(p + 0x17D) == 0) busy = 1;
@@ -1113,7 +1123,6 @@ extern "C" void MessageWindow_HandleInput(VObj109180 *arg0) {
     }
 }
 
-extern "C" void ScreenShade_Fade(void *, s32, f32, f32);
 /* Closes a message window in response to accepting and plays the confirm sound. */
 extern "C" void MessageWindow_Accept(u8 *arg0) {
     if (arg0[0x241] != 0) {
@@ -1231,11 +1240,11 @@ struct Text_1094C0 {
 };
 extern "C" {
 extern const u16 lbl_1_rodata_14CF2;   /* new line */
-void *GlyphText_Create(Text_1094C0 *);
-void *GlyphText_Destroy(Text_1094C0 *, s32);
-void GlyphText_Clear(Text_1094C0 *);
+void *GlyphText_Create(void *);
+void *GlyphText_Destroy(void *, s32);
+void GlyphText_Clear(void *);
 u16 *GlyphText_GetString(Text_1094C0 *);
-void GlyphText_AppendGlyph(Text_1094C0 *, s32);
+void GlyphText_AppendGlyph(void *, s32);
 void Pane_AddX(void *, f32);
 }
 /* where a walk through the lines is */
@@ -1343,7 +1352,6 @@ extern "C" void MessageWindow_LayoutText(Window_108A38 *self, u16 *chars, s32 ce
 #pragma cplusplus on
 extern "C" {
 Vec4_108A38 *Pane_GetPos(void *);
-void WindowBox_GetCurrentSize(Box_108A38 *, Vec4_108A38 *);
 void Panel_GetCornerSizes(Vec4_108A38 *, Vec4_108A38 *, s32);
 void Pane_SetScaleX(void *, f32);
 }
@@ -1438,13 +1446,13 @@ extern "C" void *WindowLineNode_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
+extern s32 Pane_TryCast(s32, void *, s32 *);
+extern void Pane_GetLocalRect(f32 *);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
+extern void Pane_ClearChanged(void *);
+extern void Pane_StartClip(void *);
+extern void Pane_EndClip(void *);
 void *lbl_1_data_19C20[22] = {
     0, 0, (void *)MessageWindow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)MessageWindow_Update,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

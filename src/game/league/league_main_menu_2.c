@@ -9,7 +9,6 @@
 #include "pair.h"
 #include "game/match/hud/pitching_practice_panel.h"
 #include "game/league/league_flow.h"
-#include "game/league/league_main_menu.h"
 #include "game/league/league_match_card.h"
 #include "game/league/league_team_menus.h"
 #include "game/mii/mii.h"
@@ -22,6 +21,26 @@
 #include "game/system/popup.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
+#include "game/match/announcer.h"
+#include "game/match/hud/edge_marks.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void LeagueMainMatchCard_Build(void *);
+void LeagueMainMatchCard_SetMatch(void *, u8 *);
+void LeagueMatchCard_BuildLayers(void *);
+void *LeagueMatchCard_Create(void *);
+void *LeagueMatchCard_Destroy(void *, s32);
+void *LeagueMode_ApplySceneAudio(void *, void *);
+void LeagueMode_Close(void);
+void *LeagueMode_Get(void);
+void *LeagueMode_Open(void *);
+void LeagueMode_StartSave(void *);
+s32 League_CountHeadToHeadGames(u8, u8);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 extern "C" {
 extern u32 lbl_1_data_12A170[2];
@@ -60,7 +79,7 @@ struct Obj38DEEC {
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 extern s32 LeagueHeadToHead_GetLosses();
-extern s32 LeagueHeadToHead_GetWins();
+extern s32 LeagueHeadToHead_GetWins(s32, s32);
 
 void* LeagueSave_Get(void);
 void LeagueSave_StartSave(void *);
@@ -69,7 +88,6 @@ void LeagueMode_WaitLoad(void *);
 int fn_1_B8908(void);
 extern s32 LeagueSave_GetResult(void *);
 extern void League_ClearUnsaved();
-extern void GameModeParts_Create(void *);
 extern void *LeagueSave_New(void *);
 extern void LeagueSave_ClearData();
 extern void League_InitPlayerTables(void *);
@@ -493,8 +511,6 @@ void LeagueMode_Update(void *arg0) {
     }
 }
 
-void Scene_RequestChange(void *, s32);
-
 void LeagueSave_StartSave(void *);
 void LeagueMode_WaitSave(void *);
 void LeagueMode_WaitLoad(void *);
@@ -552,7 +568,6 @@ void LeagueSave_StartLoad(void *arg0)
     *(s32 *)((u8 *)arg0 + 0x38) = 4;
 }
 
-extern void *LeagueSave_Get();
 extern s32 LeagueSave_GetResult();
 extern u8 lbl_1_data_12A270[];
 void LeagueMode_WaitLoad(void *arg0) {
@@ -607,7 +622,6 @@ extern "C" void *LeagueMatchCard_Destroy(void *arg0, s32 arg1) {
 }
 
 extern "C" s32 LeagueMatchCard_GetState(void *arg0);
-extern "C" void StretchBar_SetPalette(void *, s32, u32);
 extern "C" u32 lbl_1_data_12A170[];
 class Obj397B14 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 

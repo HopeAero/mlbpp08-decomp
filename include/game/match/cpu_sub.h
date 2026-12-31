@@ -37,6 +37,12 @@ void *TeamLogo_CreateIn(void *);
 void *TeamLogo_CreateFor(void *, s32, s32);
 void *TeamLogo_CreateOtherIn(void *);
 void *TeamLogo_CreateOtherFor(void *, s32, s32);
+void TeamCell_SetTeam(void *, s32);
+s32 TeamCell_ShowBackground(void *);
+s32 LogoText_SetLetters(void *, void *);
+void *TeamCell_Init(void *, s32, s32, s32);
+void LogoText_SetLetterY(void *, u8, s32);
+void CpuSub_SetStep(s32);
 
 #ifdef __cplusplus
 }

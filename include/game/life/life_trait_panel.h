@@ -57,6 +57,15 @@ s32 PlayerPlate_ChooseBack(u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 s32 PackedPlayer_GetPlateBack(void *);
 s32 Player_GetPlateBack(void *);
 void Text_CopyTrimmed(u16 *, u16 *, s32);
+void LifeTextFrame_SetLineY(void *, s32, s32);
+void LifeTextFrame_SetLineSpacing(void *, s32, s32);
+void *LifeSaveSummary_Clear(void *);
+void *PlayerPlate_Destroy(void *, s32);
+void PlayerPlate_SetBack(void *, s32);
+void PlayerPlate_SetForm(void *, s32);
+void PlayerPlate_SetNumber(void *, s32);
+void LifeData_UsePastPlayer(void *, u8);
+void PlayerPlate_SetBackVisible(void *, s32);
 
 #ifdef __cplusplus
 }

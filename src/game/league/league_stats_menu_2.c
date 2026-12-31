@@ -40,7 +40,7 @@ extern void NumberText_SetValue(s32, s32, s32, s32);
 
 /* Index of the first of the four records whose counter has run out, or -1. */
 
-extern s32 Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 extern void SeasonScreen_Init(void *);
 extern void fn_1_E4D1C(void *);
 #pragma cplusplus on
@@ -57,7 +57,7 @@ extern u32 lbl_1_data_12B858[];
 extern void *lbl_1_data_12B9C0[];
 void *LeagueTableCell_Create(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern void fn_1_CD830(void *, s32);
+extern void *fn_1_CD830(void *, s32);
 #pragma cplusplus on
 class C3A42 {
 public:
@@ -475,7 +475,7 @@ class D397EEC { public: virtual ~D397EEC(); };
 #pragma fp_contract reset
 
 #pragma cplusplus on
-extern "C" { void fn_1_CD830(void *, s32); }
+extern "C" { void *fn_1_CD830(void *, s32); }
 
 #pragma cplusplus reset
 
@@ -596,19 +596,19 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
+extern "C" void MenuScreen_BuildBackground(void *);
+extern "C" void MenuScreen_BuildParts(void *);
+extern "C" void MenuScreen_HideSheet(void *);
+extern "C" void MenuScreen_OpenSheet(void *);
+extern "C" void MenuScreen_ShowSheet(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
 extern "C" Obj3A308C *LeagueStatsTeamButton_Destroy(Obj3A308C *self, int flag);
 extern "C" void LeagueStatsTeamButton_Build(void *arg0);
 extern "C" s32 LeagueTableMenu_Destroy(s32 arg0, int arg1);
@@ -634,9 +634,9 @@ extern "C" void LeagueTableCell_SetRecord(void);
 extern "C" void LeagueTableCell_SetHighlight(void);
 extern "C" void LeagueTableCell_SetMagicNumber(void);
 extern "C" void LeagueTableCell_SetGamesBehind(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 
 #pragma cplusplus reset
 
@@ -891,7 +891,7 @@ extern "C" void *LeagueTableNumberCell_New(s32 arg0) {
 #pragma cplusplus reset
 
 void LeagueTableNumberCell_Build(O3A *arg0) {
-    extern s32 Pane_SetPos();
+    extern void Pane_SetPos(void *, void *);
     f32 v[4] __attribute__((aligned(16)));
     LeagueTableCell_BuildBack(arg0);
     arg0->f_e0 = NumberText_Create(arg0, 0, 0x10);

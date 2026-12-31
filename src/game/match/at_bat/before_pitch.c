@@ -12,6 +12,13 @@
 #include "game/sound/commentary.h"
 #include "game/success/success_ability_learn.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/anim/anim.h"
+#include "game/match/hud/runner_boxes.h"
+#include "game/match/injury_scene.h"
+#include "game/mii/mii_teams.h"
+#include "game/profile/profile_match.h"
+#include "game/ui/batter_grade_row.h"
+#include "game/ui/credits_screen.h"
 u8 fn_1_73594C(void);
 void AtBat_NotifyPitcher(void *arg0);
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
@@ -656,8 +663,6 @@ void Batter_TurnHead(f32 arg0, f32 arg1) {
     void *Math_SetVec4(f32 *, f32, f32, f32);
     M2C_UNK AtBatScene_GetPlateGroup();
     void *PlateGroup_GetBatter();
-    void *fn_1_B9BD0(void *);
-    void Anim_SetHeadTurn(void *, void *);
     static const f32 lbl_1_rodata_47A30[3] = {0.0f, 3.1415927f, 180.0f};
     f32 v[4] __attribute__((aligned(16)));
     const f32 *k = lbl_1_rodata_47A30;
@@ -813,13 +818,10 @@ int fn_1_735CCC(void) {
 /* Makes the pitch start from the pitcher's hand. */
 void Pitch_SetStartAtHand(void) {
     M2C_UNK AtBatScene_GetPlateGroup();
-    extern void Math_ClearVec4(BatVec *);
-    extern void Math_CopyVec4_F118(BatVec *, BatVec *);
     M2C_UNK PlateGroup_GetPitcherAnim();
     M2C_UNK PitcherAnim_GetForm();
     extern void *PlateGroup_GetPitcher(void *);
     void Pitcher_GetBallHandPos(BatVec *, void *);
-    extern void Model_GetBonePosition(BatVec *, void *, s32);
     extern f32 *Math_GetVectorItem(BatVec *, s32);
     extern const f32 lbl_1_rodata_47A40[];
     extern void *gAtBat[];
@@ -847,19 +849,12 @@ const f32 lbl_1_rodata_47A40[1] = { 0.5139f };
 /* Gives where the ball is in the pitcher's hand, a little beyond the wrist. */
 void Pitcher_GetBallHandPos(BatVec *out, void *obj) {
     struct Mtx735E34 { f32 m[3][4]; } __attribute__((aligned(16)));
-    extern void fn_1_2BDF98(struct Mtx735E34 *);
-    extern void Math_ClearVec4(BatVec *);
-    extern void Math_CopyVec4_F118(BatVec *, BatVec *);
-    extern void Model_GetBonePosition(BatVec *, void *, s32);
-    extern void *fn_1_B9BD0(void *);
-    extern s32 Anim_IsMirrored(void *);
     extern void Model_GetRightHandTransform(struct Mtx735E34 *, void *);
     extern void Model_GetLeftHandTransform(struct Mtx735E34 *, void *);
-    extern void Math_CopyMatrix_33BAD8(struct Mtx735E34 *, struct Mtx735E34 *);
-    extern void Vec4_Set(BatVec *, f32, f32, f32, f32);
-    extern void Vec_Subtract(BatVec *, BatVec *, BatVec *);
+    extern void Vec4_Set(void *, f32, f32, f32, f32);
+    extern void Vec_Subtract(void *, void *, void *);
     extern void Vec_SetLength(BatVec *, f32);
-    extern void Vec_Add(BatVec *, BatVec *, BatVec *);
+    extern void Vec_Add(void *, void *, void *);
     struct Mtx735E34 m;
     struct Mtx735E34 t1;
     struct Mtx735E34 t2;
@@ -896,7 +891,6 @@ u8 Pitcher_GetReleaseStage(void) {
     M2C_UNK PlateGroup_GetReleaseStage();
     return PlateGroup_GetReleaseStage(AtBatScene_GetPlateGroup(AtBatScene_Get()));
 }
-extern f32 Anim_GetControllerFrame(void *arg0);
 /* Tells whether the pitcher's throw to a base has got to the moment the ball leaves. */
 u8 Pitcher_HasReachedPickoffFrame(void) {
     f32 v;

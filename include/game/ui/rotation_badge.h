@@ -10,6 +10,7 @@ extern "C" {
 
 void *RotationBadge_New(void *);
 void *SkipMessageWindow_New(void *, void *, s32, void *);
+void RotationBadge_SetHighlighted(void *, s32);
 
 #ifdef __cplusplus
 }

@@ -26,6 +26,7 @@ s32 SuccessBoost_CalcMissing(void *);
 void SuccessBoostMenu_ApplyAbility(void *);
 void SuccessBoostMenu_ScrollToAbility(void *, s32);
 void SuccessBoostMenu_DrawGrid(void *);
+void SuccessGamble_Build(void *);
 
 #ifdef __cplusplus
 }

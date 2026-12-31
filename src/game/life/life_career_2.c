@@ -19,6 +19,11 @@
 #include "game/season/roster_and_period_stats.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/success/success_mates.h"
+#include "game/life/life_condition_gauge.h"
+#include "game/life/life_growth_extra.h"
+#include "game/roster/player_pack.h"
+#include "game/season/all_star_data.h"
+#include "game/ui/glyph_text.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -33,10 +38,8 @@ extern s32 Life_GetPlayerTeam(void);
 extern void *PackedPlayer_GetUniformNumber(void);
 extern s32 Life_ChooseNickname(void);
 extern s32 LifeStats_GetTotalUpTo(s32, s32);
-extern void Life_AddTitleToHistory(s32);
 void *Life_GetPlayerRecord(void);
 s32 Season_GetYearIndex(void);
-void Life_KeepYearRecord(s32, void *);
 u8 Life_GetYearsWithTeam(void);
 u8 Life_GetPlayerAge(void);
 void LifeRetirement_SetYearsWithTeam(u8 *, u8);
@@ -301,10 +304,8 @@ void Life_AddPracticeBonusDays(s32 arg0, s8 arg1);
 /* Tells what the MLB Life player donated this year. */
 
 /* Sets what the MLB Life player promised to donate for: hits, homers, RBIs, wins, holds or saves. */
-void Life_SetPledgeKind(u8 arg0);
 
 /* Sets how much the MLB Life player promised to donate each time. */
-void Life_SetPledgeAmount(s16 arg0);
 
 /* Tells what the MLB Life player pays each month for his house. */
 
@@ -347,10 +348,8 @@ void Life_SetPledgeAmount(s16 arg0);
 
 extern void *memset(void *, int, unsigned long);
 
-void Life_KeepYearRecord(s32 n, void *src);
 #pragma cplusplus on
 /* Keeps a copy of the MLB Life player as he was one year. */
-extern "C" void Life_KeepYearRecord(s32 n, void *__restrict src);
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma dont_inline off
@@ -503,12 +502,12 @@ extern void *memset(void *, int, u32);
 extern s32 LifeDay_GetFlags();
 extern void LifeDayFlags_StartDay(void *);
 extern u8 *Life_GetDayStats(void);
-extern u32 *LifeStats_GetStreaks(void);
+extern void *LifeStats_GetStreaks(void);
 extern s32 LifeDayFlags_IsFormHeld(void);
 extern void LifeDayFlags_SetFormHeld(void *, s32);
 void Life_CheckDayEvents(void);
 void Life_ClearDayStats(u8 *arg0);
-void Life_ClearDay(void) {
+void Life_ClearDay(void *arg0) {
     Life_GetDayExp();
     Life_ClearDayExp();
     Life_ThrowWornItems();
@@ -603,12 +602,12 @@ void Life_EndDay(void) {
     void Life_UpdateNickname(void);
     s32 LifeTalk_TellTrip();
     s32 LifeGirl_DropForgotten();
-    s32 Season_IsRuleDay();
+    s32 Season_IsRuleDay(s32, s32, u32);
     s32 LifeGoal_CheckAll();
     s32 Life_CheckAchievements();
-    s32 Life_CalcDailyEnergy();
-    s32 LifePlan_GetAct();
-    s32 Life_PlanToday();
+    u8 Life_CalcDailyEnergy(void);
+    s32 LifePlan_GetAct(void *, s32);
+    s32 Life_PlanToday(void *);
     s32 Life_TravelWithTeam();
 s32 Life_UpdateMoveRules(void);
     s32 v;
@@ -727,8 +726,8 @@ void Life_EndMonth(void) {
 
 extern s32 Life_GetPayToday(void);
 extern s32 LifeHouse_IsRental(void);
-extern s32 LifeHouse_GetRent(s32);
-extern s32 Life_CalcLivingCosts(void);
+extern u32 LifeHouse_GetRent(s32);
+extern u32 Life_CalcLivingCosts(void);
 /* Pays the month to the MLB Life player and takes the house payment and the living costs. */
 void Life_RunPayday(void) {
     s32 var_r31;
@@ -758,7 +757,6 @@ void Life_RunPayday(void) {
 
 extern s32 Season_IsEventDay(s32, s32, s32);
 extern s32 Season_IsInPeriod(void *, s32, s32);
-extern s8 PackedPlayer_GetInjuryTrait(void *);
 void Life_UpdateNickname(void) {
     int a = Life_GetNickname();
     void *b = Life_GetPlayerRecord();
@@ -791,8 +789,6 @@ u8 PackedPlayer_GetArmStrength(void *);
 u8 PackedPlayer_GetRunSpeed(void *);
 u8 PackedPlayer_GetFielding(void *);
 s32 Ability_GetLetter(s32, u8);
-s32 LifeGrowth_GetPhase(u8, s32);
-s32 Life_HasHistoryEvent(s32, u16);
 s32 Life_IsAbilityAtLimit(s32);
 void Life_CheckAwards(void);
 void Life_CheckMatchFeats(void);
@@ -889,18 +885,15 @@ static const T3_4A6040 t3_4A6040 = {{{0x1d,0,0x26},{0x1e,1,0x27},{0x1f,2,0x28},{
 extern int Season_IsRegularSeason();
 extern void LifeStats_CopyAwards();
 extern void LifeStats_SetSeasonAwards();
-extern int Life_GetPlayerLeague();
-extern int Postseason_IsMvp();
+extern s32 Life_GetPlayerLeague(void);
 extern int Leaders_IsPlayerIn();
-extern int Awards_IsWinner();
 extern int MonthlyAward_GetPlayer();
 /* Gives the MLB Life player the awards of the season: MVP, Rookie of the Year, monthly prizes, batting title and
    so on. */
 void Life_CheckAwards(void) {
-    s32 AllStar_IsPlayerSelected(u16);
     s32 Season_GetEventDate(void *, s32);
     void LifeStats_SetAwardBit(u32 *arg0, s32 arg1);
-    s32 Season_IsRuleDay();
+    s32 Season_IsRuleDay(s32, s32, u32);
     u32 obj[2];
     s32 i;
     s32 h;
@@ -1034,9 +1027,9 @@ typedef struct {
 typedef struct { u8 n; } N4A6540;
 typedef struct { s32 a; s32 b; } P4A6540;
 extern N4A6540 *gMatch;
-extern int Life_GetDayPitching();
-extern int Season_IsPeriodStart();
-extern void Life_SetNicknameOnce();
+extern u8 *Life_GetDayPitching(void);
+extern s32 Season_IsPeriodStart(void *, s32, s32);
+extern s32 Life_SetNicknameOnce(s32);
 extern const P4A6540 lbl_1_rodata_2DF78[6] ;
 /* Notes the feats of today's match: first start, perfect game, no-hitter, cycle, firsts in the Majors. */
 void Life_CheckMatchFeats(void) {
@@ -1123,9 +1116,7 @@ void Life_CheckGirlRumors(void) {
 s32 Life_UpdateMoveRules(void) {
 
     s32 Season_GetEventDate(void *, s32);
-    s32 AllStar_IsPlayerSelected(u16);
     s32 Season_CalcEventDate(void *, int, int);
-    void LifeMove_AskCallUp(void *, s32);
     void LifeMove_AskSendDown(Unk4A6BB8* arg0, s32 arg1);
     void LifeMoveRules_SetCanBeHurt(Unk4A6BB8* arg0, s32 arg1);
     void fn_1_4A6BD8(Unk4A6BB8* arg0, s32 arg1);
@@ -1192,8 +1183,6 @@ extern void LifeDayFlags_SetSentDown(Unk4A6D6C *, u32);
 extern u32 LifeMove_WasCalledUp(UnkBits_1_460 *);
 extern void LifeDayFlags_SetCalledUp(Unk4A6D6C *, u32);
 extern void LifeMove_ClearNotes(Unk4A6D6C *);
-extern void LifeMove_AskCallUp(void *, s32);
-extern void Life_AddTransferToHistory(s32, u16);
 /* Carries out what the club decided on the MLB Life player: call-up, trade or trip down. */
 void Life_ApplyTeamMove(void) {
     void *obj = LifeSeason_GetMoveRules();
@@ -2513,9 +2502,7 @@ s32 LifeGrowth_AddSpecialExp(s32 idx, s32 delta) {
 #pragma opt_propagation reset
 
 u8 PackedPlayer_GetPitchType(void *, u8);
-u8 PackedPlayer_GetPitchLevel(void *, u8);
 u8 Life_SumPitchLevels(void);
-void PackedPlayer_SetPitchLevel(void *, u8, u8);
 #pragma use_lmw_stmw on
 #pragma function_align 4
 /* Adds experience to one of the pitches of the MLB Life player and raises or lowers its level. */

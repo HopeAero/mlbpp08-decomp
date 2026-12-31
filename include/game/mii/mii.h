@@ -50,6 +50,32 @@ s32 MiiSlot_MakeHead(u8 *);
 s32 MiiSlot_MakeIcon(u8 *);
 s32 MiiSlot_ReadInfo(u8 *);
 void MiiSlot_MakeColors(void *);
+s32 Mii_IsInConsole(void *, void *);
+s32 Mii_LoadFromRemote(void *, s32);
+s32 Mii_TakeDefault(void *, u16, s32);
+u16 Mii_MakeRandomFirstKind(void *);
+u16 fn_1_DBF0C(void *);
+s32 Mii_TakeRandomFirstKind(void *, u16, s32);
+u16 Mii_MakeRandomSecondKind(void *);
+u16 fn_1_DBFBC(void *);
+s32 Mii_TakeRandomSecondKind(void *, u16, s32);
+u16 Mii_MakeRandomThirdKind(void *);
+u16 fn_1_DC06C(void *);
+s32 Mii_TakeRandomThirdKind(void *, u16, s32);
+void *Mii_GetSlot(void *, s32);
+void Mii_MakeAsked(void *);
+void Scene_DrawManager(void *, void *);
+s32 MiiSlot_IsEmpty(s32 *);
+u16 fn_1_DBBC0(void *);
+s32 Mii_TakeFromConsole(void *, void *, u16);
+s32 Mii_IsConsoleFavorite(void *, u16);
+s32 Mii_IsInRemote(void *, void *, u16);
+u16 fn_1_DBDCC(void *);
+s32 Mii_TakeFromRemote(void *, void *, u16, u16);
+void Mii_PrepareDrawing(void *);
+void Mii_RestoreDrawing(void *);
+void fn_1_DA87C(void *, s32);
+void Match_BuildMiiTeam(s32, s32, s32);
 
 #ifdef __cplusplus
 }

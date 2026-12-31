@@ -53,7 +53,7 @@ typedef struct Unk5EBED8 {
     u8 f110;
 } Unk5EBED8;
 extern void *lbl_1_data_152E00[];
-extern void TimedValue_GetProgress(void *);
+extern f32 TimedValue_GetProgress(u8 *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 
@@ -165,7 +165,7 @@ extern "C" void Pane_SetPos(void *, void *);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" {
-s32 ComposedPictureHolder_Get(void *);
+void *ComposedPictureHolder_Get(void *);
 }
 #pragma cplusplus reset
 
@@ -264,7 +264,6 @@ extern "C" void SeasonPictureBand_SetPlace(void *p, s32 arg1) {
 #pragma opt_optimizecontrolflow off
 extern f32 lbl_1_data_152DF8[];
 extern "C" void SeasonPictureBand_SetLeaving(u8 *self, u8 flag) {
-    s32 Layout_GetWidth(void);
     f32 y;
     self[0x110] = flag;
     y = (*(f32 *)lbl_1_data_152DF8) + Layout_GetWidth();
@@ -358,9 +357,9 @@ extern "C" s32 SeasonPictureBand_UpdateMove(s32 a0) {
 #pragma use_lmw_stmw on
 
 #pragma fp_contract off
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 const u32 lbl_1_rodata_3DAB0[10] = {
     0x40000848, 0x40000698, 0x40000704, 0x400008B4, 0x40000920, 0x4000098C, 0x400009F8, 0x40000770,
     0x400007DC, 0x40000A94

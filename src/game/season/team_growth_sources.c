@@ -18,6 +18,7 @@
 #include "game/season/ui/weekly_award_row.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
+#include "game/season/expansion_roster_lists.h"
 extern void *lbl_1_data_15E320[];
 #pragma cplusplus on
 class Unk68546C {
@@ -64,7 +65,7 @@ void fn_1_6877A0(void *arg0);
 void *MatchGrowth_Create(void *arg0);
 extern void OldPlayerTree_Rebalance(void *, void *);
 extern void *lbl_1_data_15E3F0[];
-extern void fn_1_5F9F74(void*);
+extern void **fn_1_5F9F74(void *);
 extern void *fn_1_5F9FC4(void);
 extern void *SeasonPracticeData_Create(void *);
 extern void *memset(void *, int, unsigned long);
@@ -76,12 +77,9 @@ extern s32 fn_1_107A00(void *, s32, s32);
 void OldPlayerMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3);
 s32 Growth_GetLevelCost(void *arg0, s32 arg1);
 extern void *PlayerTable_GetById(u16);
-extern void *Growth_GetRecord(u32);
-extern u8 Growth_GetValue(void *, s32);
 extern s32 Growth_MirrorPitchForLefty(u16, s32);
 extern void *Growth_GetValueKey(s32);
 extern s32 Player_GetValueByKey(void *, s32);
-extern void Growth_SetValue(void *, s32, s32);
 extern void *fn_1_6CC6CC(void);
 extern s32 PracticeGrowth_New(void);
 extern s32 Roster_GetTeamSize(void *, s32);
@@ -117,7 +115,6 @@ extern s32 OldPlayerTree_Destroy(s32, int);
 extern void OldPlayerMap_Clear(void *);
 extern void *OldPlayerTree_Find(void *, void *);
 extern void *OldPlayerTree_Insert();
-extern void PitchResults_AddMatch(void *, void *);
 extern void PracticeGrowth_AddDay(void *);
 
 #pragma opt_common_subs off
@@ -295,16 +292,16 @@ extern "C" void *SeasonSaveCard_Destroy(u8 *self, s32 flag) {
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 extern int SeasonTeamCell_PlaceAt();
-extern int Pane_SetPos();
-extern int SeasonLayout_GetPicturePosition();
+extern void Pane_SetPos(void *, void *);
+extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern int fn_1_A433C();
 extern int NumberText_SetAlign();
-extern int PaletteWindow_SetPalette();
-extern int Window_SetImmediateDraw();
-extern int PaletteWindow_New();
-extern int Window_AddTextArray();
-extern int Picture_AddFromFile();
-extern int Window_AddText();
+extern void PaletteWindow_SetPalette(void *, s32, s32);
+extern void Window_SetImmediateDraw(void *, s32);
+extern void *PaletteWindow_New(void *);
+extern void Window_AddTextArray(void *, void *, void *, s32, void *, s32 *);
+extern void *Picture_AddFromFile(void *, void *, void *, s16 *);
+extern void Window_AddText(void *, void *, s32, void *, s32);
 #pragma cplusplus off
 #pragma cplusplus on
 s32 framePieces686C3C[5] = { 0x400418C8, 0x400417C4, 0x40041134, 0x4004146C, 0x40041524 };
@@ -459,14 +456,14 @@ extern "C" void SeasonSaveCard_Build(void *arg0, s32 arg1, void *arg2) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 #pragma cplusplus reset
-extern int Window_AddPictureAtXY();
-extern int TeamName_Show();
+extern void Window_AddPictureAtXY(void *, void *, s32, s16, s16);
+extern void TeamName_Show(void *, void *, s32, s32);
 extern int SeasonTeamCell_ShowTeamWithNumber();
-extern int Window_AddPicture();
+extern void Window_AddPicture(void *, void *, u32, void *, u32);
 extern int Season_CalcWeekday();
 void *Season_GetCalendar(void);
 s32 SeasonSaveCard_HasTwoDigits(s32 arg0, s32 arg1);
-extern int NumberText_SetValue();
+extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus off
 #pragma cplusplus on
 const s32 monthRects6871FC[2] = {0x400405D4, 0x400405D8};
@@ -610,15 +607,13 @@ void *MatchGrowth_New(void) {
     return p;
 }
 
-extern void GrowthValues_Reset(void *);
-extern s32 MatchTeam_GetPlayerId(void *, s32);
+extern u16 MatchTeam_GetPlayerId(u8 *, s32);
 extern s32 MatchTeam_GetPlayer(void *, s32);
 extern void MatchGrowth_CalcPoints(void *);
 extern void GrowthSource_AddPlayer(void *, u16, void *);
 extern void *MatchGrowth_GetRules(s32);
 extern s32 MatchGrowth_CalcStatPoints(u8 *, s32 *);
 extern int TeamGrowth_GetPitchResults(void *);
-extern int PitchResults_GetPoints(char *, u8, u16 *, char *);
 void fn_1_6877A0(void *arg0) {
 }
 
@@ -698,7 +693,7 @@ void *BackupMatchRoster_Create(u8 *arg0) {
 
 #pragma dont_inline reset
 
-extern void LifeMatch_Destroy_604934(void *, int);
+extern void *LifeMatch_Destroy_604934(void *, s32);
 s32 BackupMatchRoster_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         LifeMatch_Destroy_604934((void *)arg0, 0);
@@ -751,7 +746,7 @@ extern "C" void BackupMatchRoster_FillSpringTeam(Unk687B38 *arg0, s32 arg1, s32 
 }
 #pragma cplusplus reset
 
-extern void LineupBackup_New(void);
+extern void *LineupBackup_New(void);
 extern void Season_SetupTodaysMatch(void *);
 extern void MatchRoster_SetupTeam(void);
 extern void LineupBackup_StoreTeam(void *, void *, void *, void *);
@@ -847,12 +842,9 @@ extern "C" void *TeamGrowthBase_Destroy(u8 *arg0, s32 arg1) {
 }
 
 extern void *PlayerTable_GetById(u16);
-extern void *Growth_GetRecord(u32);
-extern u8 Growth_GetValue(void *, s32);
 extern s32 Growth_MirrorPitchForLefty(u16, s32);
 extern void *Growth_GetValueKey(s32);
 extern s32 Player_GetValueByKey(void *, s32);
-extern void Growth_SetValue(void *, s32, s32);
 extern void *fn_1_6CC6CC(void);
 extern s32 PracticeGrowth_New(void);
 #pragma dont_inline on
@@ -893,7 +885,7 @@ extern "C" void TeamGrowthBase_Init(u8 *arg0) {
 
 #pragma cplusplus reset
 
-s32 TeamGrowth_HasSource(u8 *arg0, u32 arg1) {
+s32 TeamGrowth_HasSource(u8 *arg0, s32 arg1) {
     return (*(u32 *)(arg0 + 0x2C60) & arg1) != 0;
 }
 
@@ -922,7 +914,7 @@ typedef struct Points6817E4 {
     s32 row2[27];
 } Points6817E4;
 
-extern Points6817E4 *GrowthSource_FindPlayer(void *, u16);
+extern void *GrowthSource_FindPlayer(void *, u16);
 extern s32 PlayerTable_IsPitcher(u16);
 extern u32 PlayerTable_GetPitcherStars(u16);
 extern u32 PlayerTable_GetBatterStars(u16);
@@ -964,10 +956,10 @@ void Growth_CollectUserPoints(u8 *arg0) {
 extern "C" {
 void *GrowthIndexList_Create(void *arg0);
 void *GrowthIndexList_Destroy(void *, int);
-void GrowthIndexList_Add(void *arg0);
+void GrowthIndexList_Add(void *, void *);
 int GrowthIndexList_IsEmpty(void);
 void GrowthIndexList_At(void *arg0);
-int PlayerWorth_Interpolate();
+s32 PlayerWorth_Interpolate(s32 *, s32 *, s32 *, s32 *, s32 *, s32);
 }
 typedef struct { s32 lo, hi, x8, xc; } R6882FC;
 typedef struct { u8 b[0x120]; } V6882FC;
@@ -1037,7 +1029,7 @@ void *GrowthIndexList_Destroy(register void *arg0, register int arg1) {
 }
 
 int GrowthIndexList_Append();
-void GrowthIndexList_Add(void *arg0) {
+void GrowthIndexList_Add(void *arg0, void *arg1) {
     GrowthIndexList_Append(arg0);
 }
 
@@ -1452,7 +1444,7 @@ S689144 *OldPlayerTree_SetPair(S689144 *arg0, S689144 *arg1, S689144Body *arg2) 
 }
 
 extern void *lbl_1_data_15E450[];
-extern void GrowthPolicy_Create(void*);
+extern void **GrowthPolicy_Create(void *);
 void* SeasonGrowthPolicy_Create(void* arg0) {
     void* result = arg0;
     GrowthPolicy_Create(result);
@@ -1529,7 +1521,7 @@ s32 GrowthResult_HasSucceeded(void *arg0) {
     return *(s32 *)((u8 *)arg0 + 4) == 1;
 }
 
-s32 Growth_ConvertPoints(void) {
+s32 Growth_ConvertPoints(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4, s32 *arg5) {
     s32 fn_1_689398();
     return fn_1_689398() != 0;
 }
@@ -1618,13 +1610,13 @@ s32 Growth_GetLevelCost(void *arg0, s32 arg1) {
     return e->base + (e->scale * ((arg1 * 1000) / (hi - lo))) / 1000;
 }
 
-extern void MatchRoster_FillAllStars(void);
-extern void MatchRoster_FillTeam(void);
-extern void Season_SetupMatchBetween(void);
-extern void MatchRoster_UsesTodaysStarter(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern s32 MatchRoster_FillAllStars(void *, u8 *, s32);
+extern s32 MatchRoster_FillTeam(void *, void *, s32, s32);
+extern void Season_SetupMatchBetween(void *, s32, s32, s32);
+extern s32 MatchRoster_UsesTodaysStarter(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 const R6882FC lbl_1_rodata_41530[5] = {
     { 30, 35, 10, 1 },
     { 28, 33, 15, 3 },

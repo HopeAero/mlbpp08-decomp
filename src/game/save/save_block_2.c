@@ -8,7 +8,18 @@
 #include "engine/2d/pane.h"
 #include "game/arrange/arrange_teams_menu.h"
 #include "game/roster/pitch_chart.h"
-#include "game/save/save_block.h"
+#include "engine/2d/picture_group.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void ButtonBar_AddItem(void *, s32);
+void ButtonBar_AddPicture(void *, void *, void *);
+void *ButtonBar_GetHelpPicture(s32);
+void ButtonBar_SetPos(u8 *, f32, f32);
+#ifdef __cplusplus
+}
+#endif
 
 extern u32 lbl_1_data_6538[21];
 extern void *Picture_ResolveData(s32, void *);
@@ -71,7 +82,6 @@ public:
 };
 typedef struct { f32 x, y, z, w; } T589F8 __attribute__((aligned(16)));
 extern "C" {
-extern "C" void Layout_LoadPoint(void *, s32, u32);
 #define D58(o, n) ((void (*)(void *, s32))TeamGrid_Show)(o, n)
 #define P(o) (*(void **)(self + o))
 #define M(o) ((V589F8 *)(self + o))
@@ -85,13 +95,11 @@ extern "C" void Layout_LoadPoint(void *, s32, u32);
 
 #pragma cplusplus reset
 
-extern void Layout_LoadPoint(void *, s32, u32);
 
 #pragma cplusplus on
 class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
 extern "C" {
-void Layout_LoadPoint(void *, s32, u32);
 void Input_GetButtonPicture(void* arg0, void* arg1);
 #define F(o) (*(f32 *)(tbl + (o)))
 #define OB(o) (*(C58FF8 **)(p + (o)))
@@ -109,7 +117,6 @@ void Input_GetButtonPicture(void* arg0, void* arg1);
 
 #pragma scheduling reset
 
-extern void Layout_LoadPoint(void *, s32, u32);
 
 #pragma scheduling reset
 
@@ -131,7 +138,7 @@ extern void Layout_LoadPoint(void *, s32, u32);
 
 #pragma cplusplus on
 
-extern "C" s32 Pane_Draw(...);
+extern "C" void Pane_Draw(void *);
 
 #pragma cplusplus reset
 
@@ -568,8 +575,8 @@ extern "C" void ButtonBar_SetPos(u8 *arg0, f32 arg1, f32 arg2) {
 /* Gives the picture of a button for the controller in use. */
 void Input_GetButtonPicture(void* arg0, void* arg1);
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 u32 lbl_1_data_6538[21] = { 0, 1, 0, 18, 14, 0, 12, 2, 12, 2, 12, 1, 2, 2, 2, 2, 14, 12, 2, 2, 2 };
 void *lbl_1_data_658C[15] = {
     0, 0, (void *)ButtonBar_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
@@ -699,6 +706,6 @@ extern void *Picture_ResolveData(s32, void *);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 

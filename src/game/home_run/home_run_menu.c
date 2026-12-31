@@ -16,7 +16,6 @@
 #include "game/arrange/home_stadium_menu.h"
 #include "game/arrange/original_team_menu.h"
 #include "game/arrange/player_pick_menu.h"
-#include "game/home_run/home_run_menu.h"
 #include "game/life/life_trait_panel.h"
 #include "game/menu/display_style_menu.h"
 #include "game/menu/name_keyboard.h"
@@ -28,6 +27,33 @@
 #include "game/roster/player_table.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/number_text.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/match/hud/formation_menu.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *HomeRunMenu_Destroy(void *, s32);
+void *HomeRunMenu_New(void *);
+void HomeRunMenu_Update(u8 *);
+void HomeRunMenu_UpdateSave(u8 *);
+u8 *HomeRunMode_GetClubPointsRow(s32);
+u8 *HomeRunMode_GetClubRow(s32);
+u8 *HomeRunMode_GetPlayerData(void);
+u8 *HomeRunMode_GetPointsRow(s32);
+void HomeRunMode_ReadPlayer(void *, s32, s32);
+void HomeRunMode_SetPlayer(s32, s32, void *);
+void HomeRunMode_StartTry(void);
+void HomeRunSave_Unpack(void);
+void fn_1_32EF40(s32 *);
+void fn_1_32EF54(void);
+void fn_1_32FB94(void *);
+void fn_1_32FC68(u8);
+void fn_1_330540(u8 *);
+void fn_1_330554(void *);
+#ifdef __cplusplus
+}
+#endif
 extern int fn_1_32EEF0(u8 c);
 extern int fn_1_32EEA0(u8 c);
 extern u8* gHomeRunMode[];
@@ -216,7 +242,7 @@ static inline s32 Ovl1E8Ok(void) {
 }
 
 
-extern int Screen_SetState();
+extern void Screen_SetState(void *, s32);
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 extern "C" s32 Input_IsCancelPressed(s32);
@@ -233,7 +259,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 
 #pragma cplusplus on
 extern "C" void *memset(void *, int, unsigned long);
-extern "C" s32 SavePort_IsBusy(void *);
 
 #pragma cplusplus reset
 
@@ -1301,8 +1326,7 @@ inline void Call32D2FC(void *o) { ((V32D2FC *)o)->vf10(1); }
 
 #pragma function_align 4
 
-extern void Player_Copy(void *, void *);
-extern void Player_SetSavedNameLetter(void *, s32, u16);
+extern void *Player_Copy(void *, void *);
 extern void Player_Unpack(void *, void *);
 extern void Player_ReadRosterEntry(void *, void *);
 
@@ -1712,15 +1736,14 @@ typedef struct {
 typedef struct { u8 d[0xB0]; } Big32F0E8;
 typedef struct { u32 a; u32 b; } Small32F0E8;
 typedef struct { u8 x0; u8 x1; u16 a[10]; u8 x16; u8 pad17; u16 x18; u8 x1a; u8 x1b; u8 pad1c[4]; s32 x20; u8 x24; } Info32F0E8;
-extern void Player_GetRoleSettings(void *, void *);
 extern u8 *Lineup_GetPlayerInRow(u8, s16);
 extern s32 Lineup_GetStarterCount(u8);
 extern void Match_BuildMlbTeam(s32, u8);
 extern void Match_BuildTeamFromList(u8, void *, u16, void *);
-extern s32 Player_GetSavedNameLetter(void *, s32);
-extern s32 PackedPlayer_GetMainPosition(void *);
+extern u16 Player_GetSavedNameLetter(void *, s32);
+extern u8 PackedPlayer_GetMainPosition(void *);
 extern void Player_SetRecordTeam(void *, u8);
-extern s32 Player_GetPower(void *);
+extern u8 Player_GetPower(void *);
 extern void Lineup_InitRequest(void *);
 
 /* the ten base values of the player go to the career record */

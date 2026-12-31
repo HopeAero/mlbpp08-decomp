@@ -69,9 +69,6 @@ extern void *lbl_1_data_14E018[];
 #pragma cplusplus on
 struct Obj5A7008;
 extern "C" {
-void SpeechBalloon_Build(Obj5A7008 *);
-void SpeechBalloon_Update(Obj5A7008 *);
-void SpeechBalloon_SetKind(Obj5A7008 *, u32);
 }
 #pragma cplusplus reset
 
@@ -141,7 +138,7 @@ struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 
 #pragma cplusplus on
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern "C" void Pane_SetPos(void *, f32 *);
+extern "C" void Pane_SetPos(void *, void *);
 
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -478,7 +475,6 @@ extern "C" void *OfficeBalloon_New(void *arg0) {
 extern void *Node_AddChild();
 #pragma cplusplus on
 struct V5A794C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(int); };
-extern "C" void SpeechBalloon_Build(Obj5A7008 *arg0);
 extern "C" void OfficeBalloon_Build(void *arg0) {
     u8 *p;
     s32 i;
@@ -503,7 +499,6 @@ extern "C" void OfficeBalloon_Build(void *arg0) {
 struct Obj5A79F8 { char pad0[0x390]; s32 m390; };
 typedef void (Obj5A79F8::*Obj5A79F8Fn)();
 extern void *lbl_1_data_14DF94[];
-extern "C" void SpeechBalloon_Update(Obj5A7008 *arg0);
 extern "C" void OfficeBalloon_Update(Obj5A79F8 *arg0) {
     SpeechBalloon_Update((Obj5A7008 *)arg0);
     (arg0->*((Obj5A79F8Fn *)lbl_1_data_14DF94)[arg0->m390])();
@@ -695,8 +690,8 @@ extern "C" void *OfficeBalloonZoomList_DestroyBlock(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 const f32 lbl_1_rodata_3C5D0[8] = { 0.3f, 0.05f, 4.0f, 2.0f, 6.0f, 2.5f, 8.0f, 3.0f };
 void *lbl_1_data_14DF94[9] = {
     0, (void *)0xffffffff, (void *)OfficeBalloon_StepRest, 0, (void *)0xffffffff, (void *)OfficeBalloon_StepZoom, 0, (void *)0xffffffff,

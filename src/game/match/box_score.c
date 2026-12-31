@@ -8,7 +8,6 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/batting_box_score.h"
-#include "game/match/box_score.h"
 #include "game/match/pitch_plot_result.h"
 #include "game/match/pitch_result.h"
 #include "game/menu/lineup_menu.h"
@@ -16,6 +15,27 @@
 #include "game/season/ui/travel_map.h"
 #include "game/success/success_game_over.h"
 #include "game/ui/number_text.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void BoxScore_BuildColumns(void *);
+void *BoxScore_Create(void *);
+void *BoxScore_Destroy(void *, s32);
+void BoxScore_Init(void *);
+void BoxScore_PlaceTable(void *);
+void BoxScore_PlaceTableForExit(void *);
+void BoxScore_Refresh(u8 *);
+void BoxScore_Release(void *);
+void *MatchResult_Create(void *);
+void *MatchResult_Destroy(void *, s32);
+void MatchResult_Init(void *);
+void *MatchResult_Open(void *);
+void MatchResult_Release(u8 *);
+#ifdef __cplusplus
+}
+#endif
 
 /* No function reads these numbers. */
 const s32 lbl_1_rodata_145A0[3] = { 359, 5, 59 };
@@ -23,7 +43,6 @@ const f32 lbl_1_rodata_145AC[9] = { 107.0f, 0.0f, 141.0f, -3.0f, 199.0f, 25.0f, 
 #pragma cplusplus on
 struct V1CE0EC { virtual ~V1CE0EC(); };
 #pragma cplusplus reset
-extern void Math_ClearVec4(void *);
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
@@ -38,7 +57,7 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 
 extern void Screen_SetState(void *, int);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void ListCursor_Destroy(void *, int);
+extern void *ListCursor_Destroy(void *, s32);
 void *ResultSide_Destroy(void *, s32);
 void *ResultSide_Create(void *);
 void *ResultNumber_Create(void *);
@@ -284,7 +303,7 @@ void *MatchResult_Open(void *arg0) {
 }
 
 extern u8 lbl_1_data_40AE8[256];
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Create(void *);
 extern u8 *Match_GetHomeTeam(void);
 extern u8 *Match_GetAwayTeam(void);
 extern void Match_SetMenuSide(s32);
@@ -408,20 +427,20 @@ extern "C" void MatchResult_Release(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void LineupMenu_GetTeam(void);
-extern void LineupMenu_UpdateSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern u8 LineupMenu_GetTeam(void *);
+extern void LineupMenu_UpdateSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

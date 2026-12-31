@@ -5,7 +5,6 @@
 #include "engine/memory.h"
 #include "game/match/at_bat/at_bat_scene.h"
 #include "game/match/at_bat/pitch_controls.h"
-#include "game/match/at_bat/pitch_flight.h"
 #include "game/match/at_bat/strike_zone.h"
 #include "game/match/hud/pitching_practice_panel.h"
 #include "game/match/match_heroes_and_sides.h"
@@ -17,6 +16,20 @@
 #include "game/stadium/ballpark.h"
 #include "game/success/success_ability_learn.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "engine/system/sound.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void Bat_HideCursor(u8 *);
+void Bat_RefreshCursor(void *);
+void Bat_SetContactCursor(void *);
+void **Math_CreateQuat(void **);
+void Pitch_HideMarks(u8 *);
+#ifdef __cplusplus
+}
+#endif
 extern void Node_SetColor(void *, void *);
 
 extern u8 Player_GetOwnPitchType(void *);
@@ -215,10 +228,8 @@ extern "C" const Spin_263084 gPitchSpins[28] = {
     { { 0.0f, 0.0f, 1.0f }, 0.0f, { 0.0f, 0.0f, 1.0f }, 0.47123894f },
 };
 extern "C" void *fn_1_2359B4(void *, void *, void *, void *);
-extern "C" void fn_1_235D00(void *);
 extern "C" Vec_263084 Vec_Scale(const void *, f32);
 extern "C" void fn_1_235AB0(void *, Vec_263084);
-extern "C" void fn_1_235AF8(void *, s32);
 extern "C" void Pitch_RedrawStrikeZoneFrame(u8 *);
 extern "C" void *ModelNode_Init(void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
@@ -463,7 +474,6 @@ extern "C" void Pitch_HideMarks(u8 *self) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *QuatObj_SetAxisAngle(void *, const void *, f32);
 extern "C" void *ModelNode_GetRenderState(void *);
 extern "C" void Math_CopyQuat(f32 *__restrict arg0, f32 *__restrict arg1);
 /* turns the ball the way this pitch starts and chooses its model */
@@ -528,8 +538,8 @@ void *Math_DestroyQuat(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" u32 Engine_GetFrameCount(void);
 extern "C" void QuatObj_GetMatrix(void *, const void *);
-extern "C" void Mtx_Translate(const void *, f32 *);
-extern "C" void Mtx_ScaleColumns(const void *, f32 *);
+extern "C" void Mtx_Translate(void *, void *);
+extern "C" void Mtx_ScaleColumns(void *, f32 *);
 extern "C" void Node3D_SetLocalMatrix(void *, void *);
 extern "C" void *Math_DestroyQuat(void *arg0, s32 arg1);
 /* a turn made here: the first kind only gets its table of methods, the second is the result of a product and is destroyed */
@@ -611,7 +621,6 @@ void **Math_CreateQuat(void **arg0) {
 #pragma cplusplus on
 extern "C" void Node3D_SetUniformScale(void *, f32);
 extern "C" void Node3D_SetRotationZ(void *, f32);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma fp_contract off

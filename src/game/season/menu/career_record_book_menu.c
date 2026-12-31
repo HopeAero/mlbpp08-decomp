@@ -24,6 +24,8 @@
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
+#include "game/season/season_dates.h"
+#include "game/season/ui/award_display.h"
 #pragma cplusplus on
 extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
@@ -34,7 +36,7 @@ typedef void (Obj5718C8::*Obj5718C8Fn)();
 struct VObj5630BC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual s32 vf3C(); };
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
-extern void NumberText_SetEra(void *, s32, s32);
+extern void NumberText_SetEra(void *, u16, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void Pane_SetPos(void *, void *);
 typedef struct { s32 a, b, c; } Words3_5739;
@@ -180,7 +182,7 @@ extern void Screen_SetState(void *, s32);
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" s32 ScrollListBase_GetIndex(void);
+extern "C" void *ScrollListBase_GetIndex(void *);
 extern "C" void ScrollList_SetCount(void *, s32, s32);
 
 #pragma cplusplus reset
@@ -750,7 +752,6 @@ void Window_AddText(void *, s32, s32, s32, s32);
 void Window_AddPicture(void *, s32, s32, s32, s32);
 void Window_SetImmediateDraw(void *, s32);
 s32 StatText_Get(s32, s32);
-void HelpPane_SetText(void *, s32);
 Entry_563880 *Record_GetCareerBatting(s32, s32);
 Entry_563880 *Record_GetCareerPitching(s32, s32);
 Entry_563880 *Record_GetMatchFeatBatter(s32, s32);
@@ -764,9 +765,7 @@ s32 fn_1_61B2EC(void *);
 s32 Record_GetTeam(void *);
 void Record_GetDate(void *, u16 *, u8 *, u8 *);
 u16 Record_GetYear(void *);
-void NumberText_SetSlugging(void *, s32, s32);
 void NumberText_SetFloat(void *, s32, f32, s32, s32);
-void RecordPlayerFace_ShowRecordHolder(void *, void *);
 void TeamName_Show(void *, s32, s32, s32);
 void TeamName_ShowTeam(void *, s32);
 void PageScrollList_SetCount(void *, s32);
@@ -1010,11 +1009,9 @@ void ScrollList_Init(void *, void *, Place_563880 *, Place_563880 *, s32, s32, s
 void ScrollListBase_AddScrollBarByIds(void *, s32, s32 *, s32);
 void ScrollListBase_AddRowNode(void *, void *, s32);
 void SeasonScreen_RegisterDisplayPicture(void *, void *, s32);
-s32 Season_GetYear(void *);
-u32 Season_GetMonth(void *);
-u32 Season_GetDayOfMonth(void *);
+s32 Season_GetMonth(void *);
 void NumberText_SetAlign(void *, s32);
-void *PageScrollList_New(void *, void *, s32);
+void *PageScrollList_New(void *, void *, void *);
 void PageScrollList_Init(void *, s32, s32, Place_563880 *);
 void PageScrollList_SetClipRect(void *, Frame_563880 *);
 void *SeasonRosterNameRow_New(void *, s32);
@@ -1175,19 +1172,19 @@ extern "C" void CareerRecordBookMenu_BuildRecordBook(Screen_563880 *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -1216,14 +1213,9 @@ void *lbl_1_data_148CF0[96] = {
     0, 0, 0, 0, 0, 0
 };
 
-extern void KeyboardScreen_ReceiveKey(void);
-extern void NameKeyboard_Init(void);
-extern void Screen_UpdateLeave(void);
-extern void SeasonPlayerNameMenu_OpenVoiceEditor(void);
-extern void SeasonPlayerVoiceMenu_FinishVoiceSelection(void);
-extern void SeasonPlayerVoiceMenu_ReturnToPlayerRoster(void);
-extern void SeasonPlayerVoiceMenu_Update(void);
-extern void SeasonPlayerVoiceMenu_Init(void);
+extern void KeyboardScreen_ReceiveKey(void *, void *);
+extern void NameKeyboard_Init(void *);
+extern void Screen_UpdateLeave(void *);
 const s32 lbl_1_rodata_37EC0[4] = { 31, 3025, 515, 0 };
 void *const  lbl_1_rodata_37ED0[4] = { 0, (void *)0xffffffff, (void *)SeasonPlayerVoiceMenu_FinishVoiceSelection, 0 };
 void *lbl_1_data_148E70[62] = {

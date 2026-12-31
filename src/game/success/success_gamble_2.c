@@ -16,6 +16,7 @@
 #include "game/success/success_gamble.h"
 #include "game/success/success_item.h"
 #include "game/success/success_settings.h"
+#include "game/match/at_bat/broken_bat.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -25,11 +26,10 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 void SuccessBoostMenu_SortPage(u8 *, s32);
 extern s32 SuccessBoostMenu_TakeNextSorted(u8 *, s32, s32);
-extern u8 Player_GetPower(u8 *);
-extern u8 Player_GetRunSpeed(u8 *);
-extern u8 Player_GetFielding(u8 *);
+extern u8 Player_GetPower(void *);
+extern u8 Player_GetRunSpeed(void *);
+extern u8 Player_GetFielding(void *);
 extern u8 Player_GetPitchSpeed(void *);
-extern u8 Player_GetPitchLevel(void *, int);
 extern u8 Player_GetPitchType(void *, int);
 extern u8 gSuccessBoostTable[];
 extern const u8 lbl_1_rodata_19EF8[];
@@ -41,8 +41,6 @@ extern u8 lbl_1_bss_E850[];
 #include "item_data.h"
 
 typedef struct { s16 v[5]; } T210DD8;
-extern void Player_SetStamina(u8 *, u8);
-extern void Player_SetControl(u8 *, u8);
 extern void Player_SetErrorResistance(u8 *, u8);
 extern void Player_SetFielding(u8 *, u8);
 extern void Player_SetArmStrength(u8 *, u8);
@@ -130,7 +128,7 @@ extern u8 Player_GetMainPosition(void *);
 
 #pragma cplusplus on
 
-extern "C" u8 Player_GetAptitude(u8 *, s32);
+extern "C" u8 Player_GetAptitude(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -143,9 +141,7 @@ extern "C" u8 Player_GetAptitude(u8 *, s32);
 #pragma dont_inline reset
 
 extern s8 Player_GetClutchTrait(void *);
-extern void Player_SetClutchTrait(void *, s8);
 extern s8 Player_GetVersusLeftyTrait(void *);
-extern void Player_SetVersusLeftyTrait(void *, s8);
 extern s8 Player_GetCatcherTrait(void *);
 #pragma dont_inline on
 
@@ -176,7 +172,6 @@ extern u8 lbl_1_bss_E854[4];
 #pragma dont_inline off
 #pragma inline_depth(8)
 extern u8 Player_GetPitchType(void *, int);
-extern u8 Player_GetPitchLevel(void *, int);
 
 #pragma inline_depth(smart)
 #pragma dont_inline reset
@@ -189,8 +184,6 @@ extern u8 Player_GetPitchLevel(void *, int);
 
 #pragma dont_inline on
 
-extern void Player_SetPitchType(void *, s32, s32);
-extern void Player_SetPitchLevel(void *, u32, u32);
 
 #pragma cplusplus on
 #pragma opt_propagation on
@@ -561,9 +554,9 @@ extern "C" s32 SuccessBoost_CalcMissing(void *arg0) {
 #pragma cplusplus reset
 
 extern void SuccessBoost_CalcTableCost(void *, s32);
-extern u8 Player_GetPower(u8 *);
-extern u8 Player_GetRunSpeed(u8 *);
-extern u8 Player_GetFielding(u8 *);
+extern u8 Player_GetPower(void *);
+extern u8 Player_GetRunSpeed(void *);
+extern u8 Player_GetFielding(void *);
 extern s32 SuccessBoost_CalcPositionCost(void *, s32, u8 *);
 extern s32 SuccessBoost_CalcPitchCost(s32, s32, u8 *);
 

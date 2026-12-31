@@ -19,6 +19,7 @@
 #include "game/season/season_scenes.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/team_growth.h"
+#include "engine/math/mtx.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 class Ptr6AF074 {
@@ -51,15 +52,13 @@ static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib)
     return 0;
 }
 extern u32 Season_GetToday(void);
-extern s32 Season_IsInPeriod(void *, s32, u32);
+extern s32 Season_IsInPeriod(void *, s32, s32);
 extern void SeasonMatch_ClearResultScratch(void *);
-extern void SeasonMatch_PutUserFirst(void *, void *, void *);
-extern void PostMatchIncome_RecordGameEarnings(void *, s32, s32, u8);
 extern void TeamGrowth_AddSource(void *, s32, s32);
-extern void MenuBatterModel_Create(void *);
+extern void *MenuBatterModel_Create(void *);
 extern void fn_1_6A08E0(int *, int);
 extern void *PracticeBallHolder_Destroy(void *, s32);
-extern void MenuBatterModel_Destroy(void *, s32);
+extern void *MenuBatterModel_Destroy(void *, s32);
 extern void *lbl_1_data_15FEE4[];
 #pragma cplusplus on
 class Obj6A041C {
@@ -88,8 +87,7 @@ typedef void (Obj6A1254::*Obj6A1254Fn)();
 typedef struct Pt6A13D8 { s32 a, b; } Pt6A13D8;
 typedef struct Rect6A13D8 { Pt6A13D8 p, q; } __attribute__((aligned(16))) Rect6A13D8;
 #pragma cplusplus reset
-extern void UniformPainter_Load(void *, s32);
-extern s32 Look_GetCatcherGear(void *);
+extern s32 UniformPainter_Load(void *, s32);
 extern void Model_SetGloveShape(void *, s32);
 extern void *lbl_1_data_15FFA0[];
 #pragma cplusplus on
@@ -195,7 +193,7 @@ void *SeasonPracticeModel_Create(void *arg0) {
 
 extern void Model_SetLoadsOwnFiles(void *, s32);
 extern void *Model_CreateBall(void);
-extern void MenuBall_Init(void *, s32, s32);
+extern s32 MenuBall_Init(void *, s32, s32);
 extern void PracticeBallHolder_SetBall(u32 *, u32);
 extern void *fn_1_6A094C(void *);
 extern s32 Model_InitBallHolder(S6A0108 *, s32, s32, s32);
@@ -411,7 +409,6 @@ int fn_1_6A0950(int *);
 extern void MenuBall_SetVisible(void *, s32);
 void SeasonPracticeModel_SetBallPosition(void *, s32);
 void SeasonPracticeModel_AttachBallToHand(u8 *);
-extern void Mtx_GetTranslation(void *, void *);
 /* Shows or hides the practice ball. */
 void SeasonPracticeModel_SetBallVisible(void *arg0, s32 arg1) {
     MenuBall_SetVisible(fn_1_6A094C((u8 *)arg0 + 0x2284), arg1);
@@ -514,15 +511,15 @@ void *SeasonPracticeUniform_Destroy(void *arg0, s32 arg1) {
 
 extern void *ModelFiles_Get();
 extern void *ModelFiles_HasMemory(void *);
-extern void ModelFiles_ReleaseMemory(void *);
+extern void ModelFiles_ReleaseMemory(u8 *);
 extern void ModelFiles_ReleaseList(void *, s32);
 extern void Model_LoadFiles(void *, s32);
 extern s32 ModelFiles_IsListReady(void *, s32);
 extern void *MotionFiles_HasMemory(void *);
-extern void MotionFiles_ReleaseMemory(void *);
-extern void ModelFiles_CreateMemory(void *, s32, s32);
+extern void MotionFiles_ReleaseMemory(u8 *);
+extern s32 ModelFiles_CreateMemory(void *, s32, s32);
 extern void *MotionFiles_Get(void);
-extern void MotionFiles_CreateMemory(void *, s32, s32, s32);
+extern s32 MotionFiles_CreateMemory(void *, s32, s32, s32);
 /* Creates the uniform loading controller for Season practice. */
 void *SeasonPracticeUniform_New(void *arg0) {
     void *p = Memory_New(0x3A44);
@@ -607,12 +604,12 @@ int SeasonPracticeUniform_IsIdle(s32 *arg0) {
     return arg0[0xE] == 0;
 }
 
-void SeasonPractice_IsBatterFormReady(void) {
+void SeasonPractice_IsBatterFormReady(void *arg0) {
     MenuBatterAnim_IsFormReady();
 }
 
 extern void MenuPitcherAnim_IsFormReady(void);
-void SeasonPractice_IsPitcherFormReady(void) {
+void SeasonPractice_IsPitcherFormReady(void *arg0) {
     MenuPitcherAnim_IsFormReady();
 }
 
@@ -624,14 +621,14 @@ s32 SeasonPracticeModel_AreFaceAndUniformReady(void *arg0) {
 
 #pragma dont_inline on
 
-extern void DressedModel_IsShadowOn(void);
-extern void MenuBatterModel_SetShadowDirection(void);
-extern void MenuBatterModel_SetShadowHeight(void);
-extern void MenuBatterModel_SetShadowVisible(void);
-extern void MenuBatterModel_SetVisible(void);
-extern void Model_IsVisible(void);
-extern void Model_Refresh(void);
-extern void Node_Update(void);
+extern u8 DressedModel_IsShadowOn(u8 *);
+extern void MenuBatterModel_SetShadowDirection(void *, s32);
+extern void MenuBatterModel_SetShadowHeight(void *, f32);
+extern void MenuBatterModel_SetShadowVisible(void *, s32);
+extern void MenuBatterModel_SetVisible(void *, s32);
+extern s32 Model_IsVisible(void *);
+extern void Model_Refresh(u8 *);
+extern void Node_Update(void *);
 void *lbl_1_data_15FE38[16] = {
     0, 0, (void *)SeasonRegularMatch_Destroy, (void *)SeasonMatch_ShowsMilestones,
     (void *)SeasonMatch_PrepareRegularSeasonGame, (void *)SeasonMatch_IsOwnClub, (void *)SeasonMatch_GetKind,

@@ -4,7 +4,6 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "FCE6CWidget.h"
-#include "game/match/celebration_cast.h"
 #include "game/match/scene_man.h"
 #include "engine/file/file_data.h"
 #include "engine/gfx/render_state.h"
@@ -15,6 +14,22 @@
 #include "game/model/model.h"
 #include "game/profile/profile_match.h"
 #include "game/roster/pitch_chart.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void CelebrationActor_HideShadow(void *);
+void CelebrationActor_Update(void *);
+void CelebrationCast_Create(void *, void *);
+void CelebrationCast_Free(void *);
+void CelebrationCast_SetShot(void *, s32);
+void CelebrationCast_SetTeam(void *, s32);
+s32 CelebrationCast_Update(void *);
+void Pennant_Build(void *, void *);
+void Pennant_SetTitle(void *, s32, s32, s32);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 struct VDelObj75CB {
     virtual void vf08(s32 arg);
@@ -539,7 +554,7 @@ struct Model754B68 {
 struct Group754B68 { Model754B68 *model[14]; s32 x38; s32 loop; u8 pad40[8]; s8 **faces; s32 face; };
 extern "C" s32 CelebrationCast_FindPlayer(void *, s32, void *);
 struct Model755400;
-extern "C" void CelebrationActor_SetPart(Model755400 *, s32, s32, s32);
+extern "C" void CelebrationActor_SetPart(void *, s32, s32, s32);
 extern "C" void DressedFieldModel_SetClip(void *, s32, s32);
 extern "C" void Model_SetExpression(void *, int);
 /* The movement a step asks for. */
@@ -879,16 +894,16 @@ struct Model755400 {
 extern "C" void *ModelNode_Init(void *);
 extern "C" void ModelNode_SetModel(void *, void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
-extern "C" void FieldModel_Refresh(void);
-extern "C" void FieldModel_SetPlayer(void);
-extern "C" void Model_IsVisible(void);
-extern "C" void Model_SetShadowDirection(void);
-extern "C" void Node_Update(void);
+extern "C" void FieldModel_Refresh(void *);
+extern "C" void FieldModel_SetPlayer(void *, s32, s32, u8 *);
+extern "C" s32 Model_IsVisible(void *);
+extern "C" void Model_SetShadowDirection(void *, void *);
+extern "C" void Node_Update(void *);
 const f32 lbl_1_rodata_48260[2] = { 0.5f, 0.0f };
 const f32 lbl_1_rodata_48268[2] = { 1.0f, 0.0f };
 
 /* Dresses an actor for his part: helmet, mask or cap, or the one covered by a special piece. */
-extern "C" void CelebrationActor_SetPart(Model755400 *self, s32 mode, s32 loop, s32 active);
+extern "C" void CelebrationActor_SetPart(void *, s32, s32, s32);
 #pragma optimize_for_size reset
 #pragma dont_inline reset
 #pragma cplusplus reset

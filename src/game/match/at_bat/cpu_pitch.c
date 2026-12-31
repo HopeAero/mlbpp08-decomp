@@ -19,6 +19,8 @@
 #include "game/success/success_ability_learn.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/points_screen.h"
+#include "game/match/at_bat/broken_bat.h"
+#include "game/match/menu/batter_stats_panel.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -1972,7 +1974,6 @@ void CpuPitch_SetZones(u32 arg0, u32 arg1) {
     *(u8 *)(((s32 *)gAtBat)[0] + 0x37860) = arg0;
     *(u8 *)(((s32 *)gAtBat)[0] + 0x37861) = arg1;
 }
-extern u8 Player_GetPitchLevel(void *, u8);
 void fn_1_731B58(Rgba8 *__restrict dst, const Rgba8 *__restrict src);
 typedef struct { u8 pad[0x37836]; s16 w[14]; } ZoneW;
 const s8 slumpBonus_47824[2][3] = { { -20, -15, -10 }, { -40, -30, -20 } };
@@ -2045,7 +2046,6 @@ void fn_1_731B58(Rgba8 *__restrict dst, const Rgba8 *__restrict src) {
 
 /* After a fastball makes a second one less likely, and more likely after a breaking pitch. */
 void CpuPitch_VaryFastball(void) {
-    extern s32 Pitch_IsFastballVariant(s32);
     if (gMatch[0x6CF] > 1) {
         s32 delta;
         s32 n;

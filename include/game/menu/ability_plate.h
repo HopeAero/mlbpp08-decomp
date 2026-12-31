@@ -34,6 +34,9 @@ void *fn_1_2328CC(void *);
 void *SlidePieces_DestroyLink(void *, s32);
 void *ClippedParts_DestroyLink(void *, s32);
 void *AbilityPlate_New(void *);
+void StadiumPicture_Show(void *, s32, s32);
+void *Layout_ResolveRows(s32, u32);
+s32 Team_GetHomeStadium(s32);
 
 #ifdef __cplusplus
 }

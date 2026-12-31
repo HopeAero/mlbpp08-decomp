@@ -19,6 +19,8 @@ void LifeSaveMenu_EndEnter(void *);
 void LifeSaveMenu_OnLeave(void *);
 void LifeSaveMenu_RequestFiles(void *);
 void LifeSaveMenu_BuildStep(void *);
+void LifeSaveMenu_Update(void *);
+s32 LifeSaveMenu_GoBack(void *);
 
 #ifdef __cplusplus
 }

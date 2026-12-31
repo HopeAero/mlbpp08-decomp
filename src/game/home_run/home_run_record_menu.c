@@ -20,6 +20,8 @@
 #include "game/success/success_game_over.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "game/life/life_trait_panel.h"
+#include "game/match/injury_scene.h"
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsUpPressed(s32);
@@ -28,10 +30,8 @@ extern u32 Node_IsVisible(void *);
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
-typedef struct { u32 w[12]; } Blk30_33BAD8;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 extern void *HomeRunRecordMenu_Create(void *);
-
 
 extern void *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
@@ -74,14 +74,12 @@ void *HomeRunRecordMenu_ChangeToRanking(u8 *arg0);
 s32 HomeRunRecordMenu_ChangeClubOrder(u8 *arg0);
 
 /* split prep (CpuField_Reset): */
-void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -104,7 +102,6 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
 #pragma cplusplus reset
-
 
 /* Creates the screen of the records of Home Run mode. */
 void *HomeRunRecordMenu_New(void *arg0) {
@@ -298,9 +295,7 @@ void NumberText_SetAlign(void *, s32);
 void *NumberText_CreateWithStyle(void *, void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void *PlayerPlate_New(void *, s32);
-void PlayerPlate_SetBack(void *, s32);
 void PlayerPlate_SetName(void *, u16 *);
-void PlayerPlate_SetForm(void *, s32);
 s32 HomeRunRecordMenu_MoveCursor(u8 *);
 s32 HomeRunRecordMenu_ReadButtons(Scene_3335B4 *);
 void HomeRunRecordMenu_ScrollRows(Scene_3335B4 *);
@@ -1796,20 +1791,20 @@ extern "C" void HomeRunRecordMenu_MarkOwnRow(Scene_3335B4 *self, u8 row) {
 }
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_1433C(void);

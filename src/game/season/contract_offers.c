@@ -20,6 +20,9 @@
 #include "game/season/trade.h"
 #include "game/season/ui/season_animated_picture.h"
 #include "game/season/ui/season_character.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/postseason_and_records.h"
+#include "game/success/success_window.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -36,7 +39,7 @@ typedef struct DraftGen {
     unsigned char r;
     unsigned char one;
 } DraftGen;
-extern s32 LeagueBests_GetValue(s32, s32);
+extern s32 LeagueBests_GetValue(s32 *, s32);
 extern s32 PerformanceScore_CalcPoints(s32, s32, s32, s32);
 extern void *lbl_1_bss_206B0[];
 #pragma cplusplus on
@@ -176,15 +179,7 @@ public:
 };
 #pragma cplusplus reset
 
-#pragma cplusplus on
-class Obj5C7278 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-};
-#pragma cplusplus reset
-
-extern s32 Season_CountTeams(void);
+extern s32 Season_CountTeams();
 extern void ContractRenewal_New(void);
 extern void *ContractRenewal_Get(void);
 extern void ContractRenewal_Reset();
@@ -207,7 +202,7 @@ extern void ContractRenewal_ReleaseTeam(void *, s32);
 extern u16 Contract_GetSalary(void *);
 extern void Contract_SetNextSalary(void *, void *);
 
-extern u16 Contract_GetNextSalary(void *);
+extern u16 Contract_GetNextSalary(u16);
 
 /* Raise boost when crossing 3 (x1.75) or 6 (x1.20) years of service, then
    scale it by the current-salary band table (gSalaryRaises). */
@@ -342,7 +337,7 @@ struct Obj5C9D58 {
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
 #pragma opt_propagation reset
-extern void *Node_AddChild();
+extern void *Node_AddChild(void *);
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -400,7 +395,7 @@ extern int PlayerTable_IsFielder(void *);
    how many players reach free agency within y years (plus the free-agent
    pool, team 0x20, for y > 0) and keeps only the new ones per year:
    these are the per-length quotas that FreeAgentMarket_HasYearRoom compares with 500. */
-extern s32 **Season_GetTeamList();
+extern s32 *Season_GetTeamList();
 extern s32 Roster_GetTeamSize(s32, s32);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -437,7 +432,6 @@ extern "C" s32 RosterPlan_GetImportance(void *, u16);
 
 #pragma use_lmw_stmw on
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -462,7 +456,7 @@ extern void RosterRow_CreateCopy();
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-void PlayerScoreList_Destroy(void *, s32);
+void *PlayerScoreList_Destroy(void *, s32);
 void PlayerRanking_SetPlayers(void *, void *);
 s32 PlayerRanking_GetPlayer(void *, s32);
 void *PlayerScoreEntry_Init(void *, u16, s32);
@@ -544,7 +538,7 @@ static inline u32 Or_5CF6E4(u32 v, s32 n, u32 def) {
 
 #pragma dont_inline reset
 
-extern s32 LeagueBests_GetValue(s32, s32);
+extern s32 LeagueBests_GetValue(s32 *, s32);
 extern s32 PerformanceScore_CalcPoints(s32, s32, s32, s32);
 
 extern u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
@@ -889,8 +883,8 @@ s32 TraitRule_IsBelow(s32 a, s32 b) { return a < b; }
 
 s32 TraitRule_IsEqual(s32 a, s32 b) { return a == b; }
 
-extern void ShortBag_Create(void *);
-extern void ShortBag_Destroy(void *, s32);
+extern void *ShortBag_Create(void *);
+extern void *ShortBag_Destroy(void *, s32);
 extern void *lbl_1_data_150880[];
 void *ContractRenewal_Create(void *arg0) {
     WinterFreeAgents_Init(arg0);
@@ -942,13 +936,11 @@ void ContractRenewal_Reset(void *arg0) {
    three groups by the percentages at lbl_1_rodata_3D338, drop one random
    player from 1..3 of the groups, and give the rest the requested salary
    and a CPU contract length (Contract_PickYears). */
-extern u32 ShortBag_GetCount(void *);
+extern s32 ShortBag_GetCount(void *);
 extern void ShortBag_GetFirst(void *, void *);
 extern u16 *ShortBag_GetValue(void *);
-extern void ShortBag_MoveNext(void *);
+extern void *ShortBag_MoveNext(void *);
 extern const u32 lbl_1_rodata_3D338[];
-extern void *ShortBag_CopyPlace(void *, void *);
-extern void ShortBag_RemoveAt(void *, void *, void *);
 extern void ShortBag_GetEnd(void *, void *);
 extern s32 ShortBag_IsOtherPlace(void *, void *);
 extern void ShortBag_Add(void *, void *);
@@ -1061,7 +1053,7 @@ extern u8 Roster_CountPitchers(s32);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" Obj5C7278 *AskingSalary_Open(void);
+extern "C" void *AskingSalary_Open(void);
 extern "C" void ContractRenewal_PrepareTeam(void *arg0, s32 arg1) {
     u8 count = Roster_GetTeamSize(arg1, 0x2c);
     u16 id = 0;
@@ -1115,9 +1107,8 @@ extern "C" void ContractRenewal_PrepareTeam(void *arg0, s32 arg1) {
 #pragma opt_propagation off
 #pragma dont_inline on
 void ContractRenewal_ReleaseTeam(void * self_, s32 p__) {
-    s32 Roster_GetManager(void);
+    void *Roster_GetManager(void);
     s32 ContractRenewal_CanRelease(void *self, void *p, s32 flag);
-    void Roster_MovePlayerToTeam(s32, s32, u16);
     u8 ContractRenewal_CountStayingPlayers(void *arg0, void *arg1, s32 arg2);
     void * p_ = (void *)p__;
     u8 a[0x520];
@@ -1209,7 +1200,6 @@ u8 ContractRenewal_CountStayingPlayers(void *arg0, void *arg1, s32 arg2) {
     return count;
 }
 #pragma cplusplus on
-extern "C" s32 StatKind_GetSeasonValue(...);
 struct V5D2B18 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14(void *); virtual s32 vf18(void *); virtual s32 vf1C(void *); };
 #pragma dont_inline on
 extern "C" s32 ContractRenewal_CanRelease(void *self, void *p, s32 flag) {
@@ -1259,7 +1249,7 @@ void RosterRow_Create(void *arg) {
     }
 }
 
-void RosterRow_CreateWithValues(u8 *arg0, s32 arg1, s32 arg2, u16 arg3, s32 arg4, s32 arg5, s32 arg6) {
+void RosterRow_CreateWithValues(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     int i;
     *(s32 *)(arg0 + 0x0) = 0;
     *(s32 *)(arg0 + 0x4) = arg1;

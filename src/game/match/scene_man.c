@@ -11,6 +11,8 @@
 #include "game/model/model.h"
 #include "game/profile/profile_match.h"
 #include "game/roster/pitch_chart.h"
+#include "game/stadium/collision_geometry.h"
+#include "game/stadium/stadium_mesh.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -71,8 +73,8 @@ extern void DressedFieldModel_SetMotion();
 extern f32 *Model_GetPosition(void *);
 void DressedFieldModel_SetClip(u8 *arg0, s32 arg1, s32 arg2);
 extern double atan2(double, double);
-extern void Vec_Subtract(f32 *, void *, void *);
-extern void Anim_SetFrame(void *, int, int, float);
+extern void Vec_Subtract(void *, void *, void *);
+extern void Anim_SetFrame(void *, s32, s32, f32);
 #pragma cplusplus on
 class V3186A8 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 class V318EC0 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(int); };
@@ -154,7 +156,6 @@ public:
     virtual void vf58();
 };
 #pragma cplusplus reset
-void Model_SetScale();
 #pragma cplusplus on
 inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[0] = a;
@@ -1200,9 +1201,6 @@ extern "C" void SceneMan_WalkToDugout(void *arg0, s32 arg1, s32 arg2, s32 arg3) 
 #pragma cplusplus on
 extern "C" {
 extern void *gStadiumMesh;
-s32 StadiumMesh_IsBlocked(void *, const Vec_317E8C *, const Vec_317E8C *);
-void Plane_MakeFromPoints(Vec_317E8C *, const Vec_317E8C *, const Vec_317E8C *, const Vec_317E8C *);
-f32 Plane_GetDistance(const Vec_317E8C *, const Vec_317E8C *);
 }
 struct Pair_3183E0 { f32 x, z; Pair_3183E0(const f32 *p) { x = p[0]; z = p[1]; } };
 #pragma dont_inline off
@@ -1255,10 +1253,9 @@ extern "C" void SceneMan_SetVisible(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
-void *Vec_Add(Vec_317E8C *, const void *, const void *);
+void Vec_Add(void *, void *, void *);
 f32 *Model_GetRotation(void *);
 s32 Anim_Advance(void *, f32, s32, s32, s32);
-void Anim_UpdateBlend(void *, s32);
 void SceneMan_UpdateWalk(void *);
 }
 #pragma dont_inline off
@@ -1313,8 +1310,8 @@ void SceneMan_UpdateClipping(u8 *arg0) {
 /* Walks towards the goal: speeds up, slows down near it and changes motion when each one ends. */
 #pragma cplusplus on
 extern "C" {
-f32 Vec_GetLength(const void *);
-void *Vec_Scale(void *, const void *, f32);
+f32 Vec_GetLength(void *);
+void Vec_Scale(void *, void *, f32);
 s32 DressedFieldModel_AdvanceMotion(u8 *, f32, int);
 s32 DressedFieldModel_GetMotionLength(u8 *);
 }
@@ -1446,7 +1443,7 @@ extern "C" void SceneMan_StartClip(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 /* Puts the man of a scene in a place of the scene, standing if asked. */
-extern "C" void SceneMan_SetPosition(u8 *arg0, s32 arg1, s32 arg2) {
+extern "C" void SceneMan_SetPosition(u8 *arg0, void *arg1, s32 arg2) {
     ((void (*)(void *))Model_SetPosition)(*(void **)(arg0 + 0x18));
     if (arg2 != 0) {
         ((void (*)(void *, s32))DressedFieldModel_SetMotion)(*(void **)(arg0 + 0x18), 0x13);
@@ -1680,13 +1677,13 @@ s32 DressedFieldModel_Destroy(s32 arg0, int arg1) {
 
 #pragma cplusplus on
 
-extern "C" void DressedFieldModel_Init(void);
-extern "C" void FieldModel_Refresh(void);
-extern "C" void FieldModel_SetPlayer(void);
-extern "C" void Model_IsVisible(void);
-extern "C" void Model_SetShadowDirection(void);
-extern "C" void fn_1_319FC0(void);
-extern "C" void Node_Update(void);
+extern "C" s32 DressedFieldModel_Init(void *, s32, s32);
+extern "C" void FieldModel_Refresh(void *);
+extern "C" void FieldModel_SetPlayer(void *, s32, s32, u8 *);
+extern "C" s32 Model_IsVisible(void *);
+extern "C" void Model_SetShadowDirection(void *, void *);
+extern "C" void fn_1_319FC0(u8 *);
+extern "C" void Node_Update(void *);
 const f32 lbl_1_rodata_26288[4] = { 75.0f, 150.0f, 20.0f, 0.0f };
 void *lbl_1_data_1255F0[26] = {
     0, 0, (void *)DressedFieldModel_Destroy, (void *)Node_QueryType, (void *)DressedModel_SetVisible,

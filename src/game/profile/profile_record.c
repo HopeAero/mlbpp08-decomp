@@ -2,9 +2,39 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "game/menu/boot_scene.h"
-#include "game/profile/profile_record.h"
 #include "game/profile/profile_table.h"
 #include "game/ui/window_box.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void ProfileRecord_AddTeamPlayCount(void *, s32);
+void ProfileRecord_Clear(void *);
+void *ProfileRecord_Create(void *);
+void *ProfileRecord_Destroy(void *, s32);
+u8 *ProfileRecord_GetBattedBallStats(u8 *);
+u8 *ProfileRecord_GetCpuRecord(u8 *);
+u8 *ProfileRecord_GetFilteredCpuRecord(u8 *);
+u8 *ProfileRecord_GetFilteredTotalRecord(u8 *);
+u8 *ProfileRecord_GetFilteredVersusRecord(u8 *, s32);
+void *ProfileRecord_GetName(void *);
+s32 ProfileRecord_GetPitchTypeStats(s32);
+s32 ProfileRecord_GetSlot(void *);
+s32 ProfileRecord_GetStatsBlock(s32);
+void *ProfileRecord_GetSummaryStats(u8 *);
+u16 ProfileRecord_GetTeamPlayCount(u8 *, s32);
+u8 *ProfileRecord_GetTeamStats(u8 *, s32);
+u8 *ProfileRecord_GetTotalRecord(u8 *);
+u8 *ProfileRecord_GetVersusRecord(u8 *, s32);
+s32 ProfileRecord_IsUsed(void *);
+void ProfileRecord_SetSlot(void *, s32);
+void ProfileRecord_SetTeamPlayCount(u8 *, s32, u16);
+void ProfileRecord_SetUsed(void *, s32);
+void fn_1_10D50C(void *, u8);
+s32 fn_1_10D514(void *);
+#ifdef __cplusplus
+}
+#endif
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;

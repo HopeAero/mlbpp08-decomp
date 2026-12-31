@@ -11,6 +11,11 @@ extern "C" {
 void *PlayerSearchResultList_Create(u8 *);
 s32 Roster_IsIndexInMajors(void *, u32);
 u32 Roster_GetMajorsLimit(void);
+s32 StatsListAttachment_Append(void *, void *);
+void PlayerSearchResultList_AppendPlayerRow(void *, s32, s32);
+s32 PlayerSearchResultList_GetSelectedPlayer(void *);
+s32 PlayerSearchResultList_IsSelectedBlocked(void *);
+s32 Roster_IsIndexInMinors(s32, s32);
 
 #ifdef __cplusplus
 }

@@ -74,6 +74,12 @@ void *NodeGroup_Create(void *);
 void fn_1_17308(void *);
 s32 PlayerList_FreeBlocks(void *);
 s32 Traits_Assign(s32, void *);
+void Math_FillVec4(void *, f32, f32, f32, f32);
+void Math_MixPoint(void *, void *, void *, f32);
+void TeamListsMenu_Build(void *);
+void TeamListsMenu_Refresh(void *);
+void fn_1_16660(void *);
+void fn_1_159B8(void *, s32, s32);
 
 #ifdef __cplusplus
 }

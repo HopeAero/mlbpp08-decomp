@@ -15,6 +15,8 @@ void Surf_SetPalettes(u32 *, u32, u32);
 void Surf_SetFlags(s16 *, s16);
 s32 fn_8000AC50(void);
 s32 fn_8000AC58(void);
+void *Surf_Init(void *, s32, s32, s32, s32, u32);
+void Surf_SetQuadPos(void *, s32, s32, s32);
 
 #ifdef __cplusplus
 }

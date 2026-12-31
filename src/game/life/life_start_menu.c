@@ -26,6 +26,9 @@
 #include "game/season/player_stat_records.h"
 #include "game/season/ui/season_screen.h"
 #include "game/ui/number_text.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/edit/pitch_name_keyboard.h"
+#include "game/ui/batter_grade_row.h"
 
 #pragma cplusplus on
 extern "C" inline void *LifeStatsGrid_InitSetup(void *);
@@ -60,7 +63,6 @@ static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
 #pragma cplusplus reset
 extern u8 lbl_1_data_13F1F4[12];
 extern u8 lbl_1_data_13F1E8[12];
-void Math_ClearVec4(void *);
 extern void Screen_SetState(void *, int);
 typedef struct Unk4D1F98 { s32 a; s32 b; u8 c0, c1, c2, c3, c4; s32 d, e, f, g, h, i, j, k, l, m, n; } Unk4D1F98;
 #pragma cplusplus on
@@ -87,7 +89,7 @@ extern "C" s32 Screen_GetLayer(void *, int);
 #pragma cplusplus reset
 
 extern u32 lbl_1_data_140894[3];
-extern void Pane_Create(void *);
+extern void *Pane_Create(void *);
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
@@ -113,11 +115,11 @@ extern void Pane_Create(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern s32 Pane_SetRoot(void*);
+extern void Pane_SetRoot(void *, s32);
 
-extern s32 Pane_SetPosXY(void*);
+extern void Pane_SetPosXY(void *, f32, f32);
 
-extern s32 Pane_SetPos(void*);
+extern void Pane_SetPos(void *, void *);
 
 extern s32 Pane_GetPos(void*);
 
@@ -271,17 +273,15 @@ static inline void *Get4CE1F8(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void Pane_Create(void *);
+extern "C" void *Pane_Create(void *);
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
 
-extern "C" void Math_ClearRect(void *);
 extern "C" s32 Layout_GetWidth(void);
 extern "C" s32 Layout_GetHeight(void);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
-extern "C" void Math_CopyVec4(void *, void *);
 
 extern "C" inline void *LifeStatsGrid_InitSetup(void *arg0) {
     Unk4D1F98 *p = (Unk4D1F98 *)arg0;
@@ -316,7 +316,6 @@ struct Vec4D0774 {
     f32 x, y, z, w;
 } __attribute__((aligned(16)));
 
-extern "C" void Math_CopyVec4_F118(void *);
 
 extern "C" void *Picture_AddEmpty(s32);
 extern "C" void Vec_Subtract(void *, void *, void *);
@@ -325,7 +324,6 @@ extern "C" void Life_GetSeasonStat(void *, void *);
 #pragma cplusplus reset
 
 void LifeTextFrame_SetLine(void *, void *, int);
-void Math_CopyVec4_F118(void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -424,7 +422,7 @@ extern "C" extern u8 lbl_1_data_140858[];
 extern "C" extern u8 lbl_1_data_140864[];
 extern "C" extern u8 lbl_1_data_13F1F4[12];
 extern "C" extern u8 lbl_1_data_13F1E8[12];
-extern "C" void Pane_Create(void *);
+extern "C" void *Pane_Create(void *);
 class Thing4D6674 { public: virtual ~Thing4D6674(); };
 /* list of things in linked blocks of 64 */
 #define LIST_4D6674(NAME, T, VT, BLOCKVT, OUTERVT) \
@@ -949,7 +947,7 @@ void *LifeStartMenu_Destroy(void *arg0, s32 arg1) {
 extern void SeasonScreen_Init(void *);
 extern s32 Scene_GetPrevious(void *);
 extern s32 Scene_HasCursor(void *, s32);
-extern void Scene_LoadCursor(void *, s32, s32);
+extern s32 Scene_LoadCursor(void *, s32, s32);
 /* Prepares the first menu of MLB Life by what is saved and by the screen it comes from. */
 void LifeStartMenu_Init(u8 *arg0) {
     s32 id;
@@ -1132,16 +1130,12 @@ struct V4DB870 {
 #pragma dont_inline on
 struct Obj4DB678 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 extern "C" {
-extern "C" void PaletteCycler_BindPicture(void *, void *);
-extern "C" void PaletteCycler_SetPalette(void *, s32, s32);
 extern "C" s32 Screen_GetLayer(void *, int);
 extern "C" void *Picture_AddEmpty(s32);
 extern "C" void PaletteCycler_SetActive(void *, s32);
-extern "C" void Math_ClearVec4(void *);
-extern "C" void *PaletteCycler_New(void *, s32);
 extern "C" s32 FileData_LoadPalette(s32, s32);
-extern "C" s32 Pane_SetPos(void *);
-extern "C" s32 Pane_SetRoot(void *);
+extern "C" void Pane_SetPos(void *, void *);
+extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Layout_LoadPoint(void *, void *, void *);
 extern "C" void Vec_Add(void *, void *, void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
@@ -1510,20 +1504,20 @@ extern "C" void LifeStartMenu_ShowHelp(u8 *arg0) {
 }
 
 #pragma cplusplus reset
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

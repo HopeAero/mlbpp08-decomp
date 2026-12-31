@@ -4,6 +4,8 @@
 #include "engine/memory.h"
 #include "engine/file/depth_clear.h"
 #include "engine/model/skin_model.h"
+#include "engine/gfx/render_state.h"
+#include "engine/system/tex_set.h"
 
 void *ScreenEffect_Destroy(void *, int);
 
@@ -34,7 +36,7 @@ void *SharedSkin_Init(void *arg0) {
     return arg0;
 }
 
-extern void *SkinModel_Destroy(void *, int);
+extern void *SkinModel_Destroy(void **, s32);
 s32 SharedSkin_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         SkinModel_Destroy((void *)arg0, 0);
@@ -131,7 +133,6 @@ typedef struct ScreenEffect_80011F00 {
 
 void FrameEffect_Apply(void *arg0) {
     extern s32 gGraphics;
-    extern void RenderState_Use(void *);
     extern void *Gfx_GetTextures(s32);
     extern u8 *Gfx_GetFrameBuffer(s32);
     extern void Gfx_ResetTevStages(s32);
@@ -152,7 +153,6 @@ void FrameEffect_Apply(void *arg0) {
     extern u8 Gfx_GetZCompare(s32);
     extern void Gfx_SetBlendMode(s32, s32, s32, s32, s32);
     extern void Gfx_AddTevColorStage(s32);
-    extern void TexSet_Reset(void *);
     extern void TexSet_SetTexObj(void *, s32, TexObj_80011F00 *, s32);
     extern void TexSet_SetCurrent(void *, s32);
     extern void GXInitTexObj(TexObj_80011F00 *, void *, u16, u16, s32, s32, s32, s32);
@@ -303,10 +303,10 @@ void FrameEffect_Apply(void *arg0) {
 void *lbl_80146638[4] = { 0, 0, (void *)ScreenEffect_Destroy, 0 };
 void *lbl_80146648[4] = { 0, 0, (void *)FrameEffect_Destroy, (void *)FrameEffect_Apply };
 
-extern void Node3D_Update(void);
-extern void Node3D_Draw(void);
-extern void Node3D_CalcMatrix(void);
-extern void Node3D_ClearChanged(void);
+extern void Node3D_Update(void *);
+extern void Node3D_Draw(void *);
+extern void Node3D_CalcMatrix(void *);
+extern void Node3D_ClearChanged(void *);
 void *lbl_801465F8[16] = {
     0, 0, (void *)SharedSkin_Destroy, (void *)SkinModel_QueryType, (void *)Node_SetVisible, (void *)Node3D_Draw, (void *)Node3D_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node3D_CalcMatrix, (void *)Node3D_ClearChanged,

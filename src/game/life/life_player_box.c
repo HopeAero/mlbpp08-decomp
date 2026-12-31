@@ -17,6 +17,7 @@
 #include "game/season/ui/season_team_cell.h"
 #include "game/ui/form_icon.h"
 #include "game/ui/number_text.h"
+#include "game/match/hud/zone_grid.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -57,12 +58,11 @@ typedef struct Unk4A2CB4 {
     u16 unk6;
 } Unk4A2CB4;
 
-extern s32 Life_GetHistoryCount(void);
-extern u32 *Life_GetHistoryEntry(s32);
+extern u16 Life_GetHistoryCount(void);
+extern void *Life_GetHistoryEntry(s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void SeasonTeamCellHolder_Init(void *, s32);
 extern void *LifeGaugeHolder_Destroy(void *, int);
-extern void NumberTextHolder_Destroy();
+extern void *NumberTextHolder_Destroy(void *, s32);
 extern void *lbl_1_data_13C648[];
 extern void __destroy_arr(void *, void *, s32, s32);
 #include "unk8003E330.h"
@@ -234,7 +234,7 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma dont_inline reset
 
 extern u16 Life_GetRumorCount(void);
-extern Unk4A2CB4 *Life_GetRumorEntry(s32);
+extern void *Life_GetRumorEntry(s32);
 #pragma use_lmw_stmw off
 static inline s32 fn_1_489C70_Has(s32 arg0, u32 arg1) {
     s32 n = Life_GetRumorCount();
@@ -341,7 +341,7 @@ struct L490130 {
     Node490130 *last;
 };
 extern "C" {
-extern void *Life_GetHomeItem(s32);
+extern u16 *Life_GetHomeItem(s32);
 extern u16 *Life_GetEquippedItem(s32);
 extern s32 Life_CountHomeItems(void);
 extern u32 lbl_1_data_13A84C[];
@@ -611,7 +611,6 @@ static inline void B(L490DA4 *list) {
 
 #pragma pop
 
-extern void ComposedPictureHolder_Init(void *, s32);
 
 #pragma cplusplus on
 #pragma cplusplus reset
@@ -686,7 +685,7 @@ extern "C" {
 }
 #pragma cplusplus reset
 
-extern void *Life_GetHomeItem(s32);
+extern u16 *Life_GetHomeItem(s32);
 
 #pragma optimize_for_size on
 
@@ -744,7 +743,7 @@ void LifeGaugeHolder_InitNull(int *arg0) {
 }
 
 extern void *FormIconHolder_Destroy(void *, int);
-extern void SeasonTeamCellHolder_Destroy(void *, s32);
+extern void *SeasonTeamCellHolder_Destroy(void *, s32);
 extern void *PlayerPlateHolder_Destroy(void *, int);
 /* Deletes the box with the numbers of the player at the top of the home screen and what it holds. */
 void *LifePlayerBox_Destroy(void *arg0, s32 arg1) {
@@ -770,18 +769,15 @@ void *LifePlayerBox_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void *LifeGaugeHolder_Access(void *p);
 extern "C" void LifeGaugeHolder_Set(VObj488 **arg0, VObj488 *arg1);
-extern "C" int NumberTextHolder_Access(...);
-extern "C" int NumberTextHolder_Set(...);
-extern "C" int SeasonTeamCellHolder_Access(...);
-extern "C" int SeasonTeamCellHolder_Set(...);
+extern "C" void NumberTextHolder_Access(void *);
+extern "C" void NumberTextHolder_Set(void *, void *);
 extern "C" int FormIconHolder_Access(int *arg0);
 extern "C" int FormIcon_New(...);
 extern "C" void FormIconHolder_Set(VObj488 **arg0, VObj488 *arg1);
 extern "C" void *PlayerPlateHolder_Access(void *arg0);
-extern "C" int PlayerPlate_New(...);
+extern "C" void *PlayerPlate_New(void *, void *);
 extern "C" void PlayerPlateHolder_Set(VObj488 **arg0, VObj488 *arg1);
 #pragma cplusplus off
-extern s32 fn_1_71920();
 #pragma cplusplus on
 s32 stateMsgs4958E4[2] = { 0x400004B4, 0x400004FC};
 s32 mainMsgs4958E4[2] = { 0x400003FC, 0x40000444};
@@ -869,7 +865,7 @@ extern "C" void LifePlayerBox_Build(void *arg0, void *arg1) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void *LifeGaugeHolder_Access(void *p);
-extern "C" int NumberText_SetSymbol(...);
+extern "C" void NumberText_SetSymbol(void *, s32);
 extern "C" int FormIconHolder_Access(int *arg0);
 extern "C" void *PlayerPlateHolder_Access(void *arg0);
 class O4960BC { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(s32); };
@@ -1071,9 +1067,9 @@ void* LifeMode_Get(void);
 /* Gives the MLB Life mode, if it is open. */
 void* LifeMode_Get(void) { return lbl_1_bss_1DA18[0]; }
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_13C648[16] = {
     0, 0, (void *)LifePlayerBox_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

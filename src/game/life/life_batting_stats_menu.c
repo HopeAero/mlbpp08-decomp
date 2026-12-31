@@ -17,16 +17,15 @@
 #include "game/season/ui/season_screen.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/ui/batter_grade_row.h"
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
-void Math_CopyVec4_F118(void *, void *);
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
 extern void CursorFrame_FitPictureFromFile(void *, s32, void *, s32);
 extern void *CursorFrame_New(s32, s32);
-extern void Math_ClearVec4(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-void Math_ClearVec4(void *);
 extern void Task_Start(void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void SeasonScreen_Build(void *);
@@ -34,7 +33,6 @@ extern void LifeBatterStatsMenu_Build(void *);
 void *LifeBatterStatsMenu_Create(void *arg0);
 extern void *lbl_1_data_135400[];
 extern void *Math_SetPoint(void *, f32, f32);
-extern void Math_CopyPoint(void *, void *);
 #pragma cplusplus on
 class Obj425D84 {
 public:
@@ -203,22 +201,21 @@ static inline void v284260B4(void *p, const f32 *v) { ((V4260B4 *)p)->v28(v[0], 
 #pragma fp_contract off
 #pragma ppc_iro_level 0
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4260B4;
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
 const s32 lbl_1_rodata_2A218[3] = { 3943, 4004, 0 };
 const f32 lbl_1_rodata_2A224[1] = { 0.0f };
 
 /* Builds the second page of statistics: buttons above and the table. */
 void LifeBatterStatsMenu_Build(void * self_) {
-    void Pane_SetRoot(void *, s32);
     void LifeBatterStatsMenu_PlaceCursor(u8 *arg0);
     u8 * self = (u8 *)self_;
     extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -379,7 +376,6 @@ static inline void on426898(void *p, s32 v) { ((O426898 *)p)->v10(v); }
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Math_ClearVec4(void *);
 #pragma fp_contract off
 #pragma opt_common_subs off
 #pragma ppc_iro_level 0

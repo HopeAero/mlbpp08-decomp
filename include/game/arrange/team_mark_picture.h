@@ -13,6 +13,7 @@ void TeamMarkPicture_SetColor(void *, s32);
 void *TeamMarkPicture_GetFile(s32);
 void *TeamMark_CreateIn(void *, s32);
 void *TeamMark_CreateOtherIn(void *, s32);
+void TeamMarkPicture_SetMark(void *, s32);
 
 #ifdef __cplusplus
 }

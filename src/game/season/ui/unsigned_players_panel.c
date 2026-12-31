@@ -13,6 +13,7 @@
 #include "game/season/ui/talk_panel.h"
 #include "game/season/ui/team_player_info_list.h"
 #include "game/ui/scroll_window.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 struct SeasonDayTask {
@@ -83,7 +84,7 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void EventPanel_Create();
 extern void EventPanel_Destroy(void *, int);
-extern void WindowHolder_Destroy();
+extern void *WindowHolder_Destroy(void *, s32);
 extern void *lbl_1_data_152838[];
 void *UnsignedPlayersPanel_Create(void *arg0, int arg1, int arg2);
 void UnsignedPlayersPanel_New(void *arg0, int arg1, int arg2) {
@@ -137,8 +138,6 @@ extern "C" int SeasonMessageExtraList_GetCount(int *arg0);
 extern "C" void *MessageQueue_GetDetails(u8 *arg0);
 extern "C" void *PlayerRowHolder_Get(void *);
 extern "C" void *WindowHolder_Access(void *);
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void SeasonLayout_GetGridCellPosition(void *, s32, void *, s32, s32);
 extern "C" void WindowHolder_Set(void *, void *);
@@ -262,8 +261,8 @@ s32 *SeasonMessageExtraList_FindEntry(void *arg0, u32 arg1) {
     return (s32 *)(node + off * 32 + 0xc);
 }
 
-extern void TalkPanel_StepEnter(void);
-extern void TalkPanel_TurnPage(void);
+extern void TalkPanel_StepEnter(void *);
+extern void TalkPanel_TurnPage(void *);
 void *lbl_1_data_152838[24] = {
     0, 0, (void *)UnsignedPlayersPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update, (void *)UpdateTask_End_4B1C,
     (void *)UnsignedPlayersPanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter, (void *)TalkPanel_StartLeave,

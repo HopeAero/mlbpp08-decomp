@@ -14,12 +14,16 @@
 #include "game/replay/replay.h"
 #include "game/stadium/ballpark.h"
 #include "game/system/mode_checks_and_memory.h"
-extern void PlayCamera_RequestShot(void *, s32);
+#include "game/anim/motion.h"
+#include "game/match/field/play_result.h"
+#include "game/match/field/runner.h"
+#include "game/match/play_camera.h"
+#include "game/stadium/collision_geometry.h"
+#include "game/stadium/stadium_mesh.h"
 extern void Fielder_SetHeadTilt(u8, u16);
 extern void Fielder_LookAhead(void);
 extern void Fielder_ChooseLook(void);
 extern void fn_1_357BFC();
-extern void StadiumMesh_MovePlayer();
 extern void *gStadiumMesh;
 extern f32 gFielderProbe[];
 
@@ -29,7 +33,7 @@ extern u8 Math_GetEighth(u16);
 
 extern void *gField;
 extern void *gCurrentFielder;
-extern u32 Math_GetDirTo(f32, f32, f32, f32);
+extern s32 Math_GetDirTo(f32, f32, f32, f32);
 extern void Fielder_SetHeadDir(u8, u16);
 extern void Fielder_SetDir(u8, u16);
 extern s8 Traits_HasSpiderCatch(void *);
@@ -118,7 +122,6 @@ extern u8 *gAtBat;
 
 #pragma dont_inline reset
 
-extern void Fielder_RollInjury(u8, s32);
 extern void Fielder_WatchBall(void);
 extern void CommentaryTask_CallBobbledBall(void);
 
@@ -219,7 +222,6 @@ extern void CommentaryTask_CallBobbledBall(void);
 
 #pragma auto_inline reset
 
-extern void Line_FindNearestPoint(void *, void *, void *, void *);
 #define FIELD_STATE(type, off) M2C_FIELD(gField, type *, off)
 #define FIELD_BALL(type, off) M2C_FIELD(gMatch, type *, off)
 #define FIELD_CTRL(type, off) M2C_FIELD(gCurrentFielder, type *, off)
@@ -412,7 +414,6 @@ extern u8 Fielder_CanReachInDive(u8);
 extern u8 Fielder_CanReachInLunge(u8);
 extern u8 Fielder_CanReachSliding(u8);
 extern s32 Fielder_IsRisingAfterCrash(s32);
-extern void fn_1_33F7D0(u8);
 extern void *gReplay;
 extern void Fielder_UpdateRun(void);
 extern void Fielder_WaitAtWall(void);
@@ -724,7 +725,6 @@ void Fielder_JumpAtWall(void) {
 #pragma auto_inline reset
 extern u16 Fielder_GetStickDir(u8);
 extern s32 Play_IsFairSpot(f32, f32);
-extern f32 StadiumMesh_GetWallHeight(void *, Mover_35AFDC *);
 extern void Fielder_SetSpeedAhead(u8);
 /* What an outfielder does at the wall: climbs it when it is low, jumps when it is high. */
 static void goAtWall_35BDB4(void) {
@@ -1037,10 +1037,9 @@ extern void fn_1_3F137C(s32);
 extern f32 Math_GetVectorCosine(f32, f32, f32, f32);
 extern void Fielder_SetSpeedToGoal(u8);
 extern void Fielder_AimAtBall(u8);
-extern u32 Math_GetDirTo(f32, f32, f32, f32);
+extern s32 Math_GetDirTo(f32, f32, f32, f32);
 extern void Fielder_LimitRunFrames(s32);
 extern s32 Play_IsWithinFrames(s32);
-extern s32 Fielder_IsSideShuffling(s32);
 extern void Fielder_ChooseLook(void);
 extern s32 labs(s32);
 extern f32 lbl_1_data_127678[];
@@ -1124,7 +1123,7 @@ void Fielder_SetRunMotion(s32 kind, s16 turn) {
 #pragma dont_inline reset
 #pragma dont_inline off
 extern s32 Math_GetAngleDifference(u16, u16);
-extern int Fielder_AimAwayFromHome();
+extern void Fielder_AimAwayFromHome(s32);
 /* The fielder runs: turns, moves one step and looks after the ball. */
 #pragma dont_inline off
 /* Shakes the pad while the chosen fielder runs, faster the better he is. */
@@ -1295,7 +1294,7 @@ void Fielder_HitWall(void) {
     extern int CommentaryTask_CallFielderHitsWall(void *);
     extern int Fielder_PlayWallCrashMotion();
     extern int Fielder_PlayRunIntoWallMotion();
-    extern int Fielder_AimAwayFromHome();
+    extern void Fielder_AimAwayFromHome(s32);
     f32 keep;
     *(s8 *)((u8 *)gField + 0x3207) = -1;
     Input_StartRumble(0xFF, 2, 5, ((u8 *)gMatch)[3] ^ ((u8 *)gMatch)[2] ^ 1);
@@ -1378,7 +1377,6 @@ void Fielder_UpdateDiveSlide(void) {
 
 /* The last part of a dive or slide, before the fielder gets up. */
 void Fielder_UpdateSlideEnd(void) {
-    extern int Bases_GetLeadRunner();
     Fielder_WatchBall();
     if (((u8 *)gCurrentFielder)[0xE] == ((u8 *)gField)[0x3208] && (s8)((u8 *)gField)[0x3207] < 0 && (u8)Fielder_IsThrowOrdered() != 0) {
         u8 r = Fielder_GetOrderedBase();

@@ -25,9 +25,30 @@
 #include "game/roster/player_sheet.h"
 #include "game/save/save_block.h"
 #include "game/save/save_jobs.h"
-#include "game/save/saved_player_browser.h"
 #include "game/success/success_game_over.h"
 #include "game/ui/stretch_frame.h"
+#include "game/home_run/home_run_menu.h"
+#include "game/match/hud/edge_marks.h"
+#include "game/profile/profile_save_job.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+u8 *HomeRunSave_GetBuffer(void);
+void SaveLoadMenu_BuildStep(void *);
+void SaveLoadMenu_LoadFiles(void *);
+void *SaveLoadMenu_New(void *);
+void SaveLoadMenu_Update(void *);
+u8 *SaveScreen_GetSystemBuffer(void);
+void *SavedPlayerBrowser_Create(void *);
+void SavedPlayerBrowser_Open(u8 *);
+void SavedPlayerBrowser_SetPlayers(u8 *, s32, s32);
+void fn_1_2C42F4(void *);
+void fn_1_2C4438(void);
+void fn_1_2C443C(void);
+#ifdef __cplusplus
+}
+#endif
 /* Packs this screen loads (0 ends the list). */
 
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -123,7 +144,7 @@ struct VDelObj {
 };
 #pragma cplusplus reset
 extern void fn_1_E4D1C(void *);
-extern void MenuScreen_Destroy(void *, int);
+extern void *MenuScreen_Destroy(void *, s32);
 
 #pragma cplusplus on
 class Unk2C2D7C {
@@ -154,7 +175,7 @@ public:
     u8 unkF60;
 };
 #pragma cplusplus reset
-extern void MenuScreen_Create(void *);
+extern void *MenuScreen_Create(void *);
 
 typedef struct Unk2C3F2C {
     s32 unk0;
@@ -364,10 +385,10 @@ void Screen_Update(void *);
 
 #pragma scheduling reset
 
-extern void ListCursor_MoveRight(void *);
-extern void ListCursor_MoveLeft(void *);
-extern void ListCursor_MoveUp(void *);
-extern void ListCursor_MoveDown(void *);
+extern s32 ListCursor_MoveRight(void *);
+extern s32 ListCursor_MoveLeft(void *);
+extern s32 ListCursor_MoveUp(void *);
+extern s32 ListCursor_MoveDown(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 
@@ -717,7 +738,7 @@ extern "C" void SavedPlayerBrowser_Update(Unk2C2D7C *self) {
     }
 }
 #pragma cplusplus reset
-s32 ListCursor_IsAtBottom();
+s32 ListCursor_IsAtBottom(void *);
 #pragma cplusplus  on
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -852,7 +873,7 @@ extern "C" void SavedPlayerBrowser_Close(u8 *arg0) {
 
 #pragma cplusplus on
 /* Runs one update frame of the custom player browser and reports whether it has closed. */
-extern "C" u8 SavedPlayerBrowser_Step(ObjA8F60 *arg0) {
+extern "C" s32 SavedPlayerBrowser_Step(ObjA8F60 *arg0) {
     arg0->vf4C();
     return ((u8 *)arg0)[0xF60];
 }
@@ -865,8 +886,6 @@ typedef struct { u8 pad[0x920]; Ent2C333C e[200]; } Obj2C333C;
 extern "C" void SavedPlayerBrowser_Open(u8 *arg0)
 {
   extern void ScrollBar_Show(void *, s32);
-  extern void Pane_SetY(void *, f32);
-  extern void Pane_SetPosXY(void *, f32, f32);
   extern void PlayerSheet_SetInputLocked(void *, s32);
   u8 *p;
   s32 i;
@@ -1179,7 +1198,6 @@ void SaveScreen_UnpackCustomPlayers(void) { SavedPlayers_UnpackAllToMatch(); }
 /* Copies and unpacks the Home Run Derby save section into memory. */
 void SaveScreen_UnpackHomeRun(u8 *arg0) {
     extern void *memcpy(void *, const void *, unsigned long);
-    extern void HomeRunSave_Unpack(void);
     memcpy(HomeRunSave_GetBuffer(), arg0, 0x149A);
     HomeRunSave_Unpack();
 }
@@ -1213,7 +1231,6 @@ void SaveScreen_ResetSystemData(void) { CardCollection_Reset(Save_ResetUnlockedE
 
 /* Unpacks all player profiles from the loaded save data into the profile table. */
 void SaveScreen_UnpackProfiles(void *arg0) {
-    void ProfileSaveJob_UnpackAll(void *);
     ProfileSaveJob_UnpackAll(arg0);
 }
 
@@ -1305,7 +1322,6 @@ void SaveLoadMenu_Update(void *arg0) {
     void SaveLoadMenu_OpenConfirm(void *);
     void SaveLoadMenu_WaitConfirm(void *);
     void SaveLoadMenu_WaitLoad(void *);
-    void Scene_RequestChange(void *, s32);
     s32 done;
     Screen_Update(arg0);
     done = 0;
@@ -1450,11 +1466,11 @@ void SaveLoadMenu_UnpackSection(u8 *self, int id) {
 }
 #pragma function_align reset
 
-extern void fn_1_B8EA0(void);
+extern void fn_1_B8EA0(void *);
 extern void fn_1_B8EB8(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 const s32 lbl_1_rodata_24270[1] = { 0 };
 const Entry_2C4650 lbl_1_rodata_24274[13] = {
     { 0, 0, 0 },

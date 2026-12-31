@@ -15,6 +15,10 @@
 #include "game/life/life_position_panel.h"
 #include "game/roster/pitch_chart.h"
 #include "game/roster/player_code.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/edit/pitch_name_keyboard.h"
+#include "game/life/life_practice_menu_list.h"
+#include "game/match/hud/zone_grid.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -54,7 +58,6 @@ typedef struct Unk4A2CB4 {
     u16 unk6;
 } Unk4A2CB4;
 int ListCursor_DidMove(void *);
-int ListCursor_DidWrap(void *);
 
 #pragma cplusplus on
 struct Obj48AEAC {
@@ -63,8 +66,8 @@ struct Obj48AEAC {
     virtual void vf28(s32); virtual void vf2C(s32); virtual void vf30(s32);
 };
 #pragma cplusplus reset
-extern s32 Life_GetHistoryCount(void);
-extern u32 *Life_GetHistoryEntry(s32);
+extern u16 Life_GetHistoryCount(void);
+extern void *Life_GetHistoryEntry(s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 #include "unk8003E330.h"
@@ -248,7 +251,7 @@ extern "C" s32 ListCursor_MoveRight(void *);
 #pragma dont_inline reset
 
 extern u16 Life_GetRumorCount(void);
-extern Unk4A2CB4 *Life_GetRumorEntry(s32);
+extern void *Life_GetRumorEntry(s32);
 #pragma use_lmw_stmw off
 static inline s32 fn_1_489C70_Has(s32 arg0, u32 arg1) {
     s32 n = Life_GetRumorCount();
@@ -355,7 +358,7 @@ struct L490130 {
     Node490130 *last;
 };
 extern "C" {
-extern void *Life_GetHomeItem(s32);
+extern u16 *Life_GetHomeItem(s32);
 extern u16 *Life_GetEquippedItem(s32);
 extern s32 Life_CountHomeItems(void);
 extern u32 lbl_1_data_13A84C[];
@@ -625,7 +628,6 @@ static inline void B(L490DA4 *list) {
 
 #pragma pop
 
-extern void ComposedPictureHolder_Init(void *, s32);
 extern void *lbl_1_data_13C578[];
 
 #pragma cplusplus on
@@ -700,7 +702,7 @@ extern "C" {
 }
 #pragma cplusplus reset
 
-extern void *Life_GetHomeItem(s32);
+extern u16 *Life_GetHomeItem(s32);
 
 #pragma optimize_for_size on
 
@@ -748,11 +750,6 @@ typedef struct { s16 x; s16 y; } Pt494DA4;
 void LifeCommandBar_Build(u8 *self, void *arg) {
     void LifeCommandBar_PlaceMark(char *arg0);
     void PaletteCycler_SetActive(u8 *arg0, u8 arg1);
-    s32 fn_1_71920();
-    s32 PaletteCycler_BindPicture();
-    s32 PaletteCycler_SetPalette();
-    s32 PaletteCycler_New();
-    s32 ComposedPictureHolder_Set();
     void LifeCommandBar_ClearRow(u8 *arg0, int arg1);
     ((void (*)(void *, s32))Pane_SetRoot)(self, 0);
     ((void (*)(void *, s32))LifeCommandBar_ClearRow)(self, 0);
@@ -1043,9 +1040,9 @@ extern "C" void *LifePlayerBox_New(void *arg0, void *arg1) {
     return obj;
 }
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void *lbl_1_data_13C578[16] = {
     0, 0, (void *)LifeCommandBar_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

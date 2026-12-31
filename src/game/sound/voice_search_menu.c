@@ -26,25 +26,26 @@
 #include "game/ui/message_window.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 extern u16 VoiceSearchMenu_GetKeyAt(void *, int, int);
 
-extern void MenuScreen_Destroy(void *, s32);
+extern void *MenuScreen_Destroy(void *, s32);
 extern s32 VoiceSearchMenu_CanScrollUp(u8 *);
 extern void *VoiceSearchMenu_GetCursorIndex(u8 *);
 extern u32 VoiceSearchMenu_GetCursorKey(u8 *);
 extern void MessageWindow_SetText(void *, void *, s32);
 typedef struct { s32 a[2]; } Pair2710D4;
 extern void *Screen_GetLayer(void *, s32);
-extern void *Picture_ResolveData(s32, s32);
+extern void *Picture_ResolveData(s32, u32);
 extern void YesNoWindow_SetPicture(void *, void *, s32, s32);
 extern void fn_1_17308(void *);
 extern void Screen_SetState(void *, s32);
 extern u8 *gAtBat;
-extern void Math_ClearVec4(void *);
 extern u8 *gMatch;
 
 extern void VoiceSearchMenu_FindFirstMatch(void *);
-extern void MenuScreen_Create(void *);
+extern void *MenuScreen_Create(void *);
 #pragma cplusplus on
 
 struct P25E {
@@ -288,24 +289,24 @@ s32 s_help_27064C = 0x40027E90;
 static s32 s_keysPlace_27064C = 0x40005B38;
 extern s32 s_keysOrigin_27064C;
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void MenuScreen_BuildBackground(void *);
+extern void MenuScreen_BuildParts(void *);
+extern void MenuScreen_CompilePictures(void *);
+extern void MenuScreen_HideSheet(void *);
+extern void MenuScreen_OpenSheet(void *);
+extern void MenuScreen_ShowSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -1081,7 +1082,6 @@ struct Screen_27064C {
 };
 extern "C" {
 extern const u32 lbl_1_rodata_14CE8;   /* the usual style of a text */
-void Layout_LoadPoint(void *, s32, s32);
 void Panel_SetPalette(void *, s32);
 void Screen_AddTitle(void *, s32, s32);
 void *TextField_New(void *, s32, s32);
@@ -1208,7 +1208,6 @@ struct List270F6C {
 struct List270F6C;
 extern "C" {
 void VoiceSearchMenu_DrawList(List270F6C *);
-void Math_CopyVec4_F118(void *, void *);
 void TextField_GetChars(int);
 int TextField_GetCursor(int);
 }
@@ -1469,7 +1468,6 @@ extern "C" void VoiceSearchMenu_BuildList(Screen_27064C *self) {
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
 
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 extern "C" void VoiceSearchMenu_BuildQuestion(void *p) {
     u8 *arg0 = (u8 *)p;

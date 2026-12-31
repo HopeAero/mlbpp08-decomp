@@ -15,6 +15,12 @@ void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 void StretchBar_SetWidth(void *, f32);
 void StretchBar_SetHeight(void *, f32);
 void StretchBar_Layout(void *);
+void Announcer_CallNewBatter(void *);
+void Announcer_ForgetBatter(void *);
+void *LineupColumn_GetSecondPicture(void *);
+void Announcer_UpdateMatchSetup(void *);
+s32 fn_1_234828(void *);
+void StretchBar_SetPalette(void *, s32, u32);
 
 #ifdef __cplusplus
 }

@@ -21,6 +21,9 @@
 #include "game/ui/form_icon.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
+#include "game/ui/panel.h"
 
 extern void *lbl_1_data_189D8[];
 s32 Match_GetGameMode(void);
@@ -28,12 +31,12 @@ s32 Match_GetControlMode(void);
 void __construct_array(void *, void *, void *, s32, s32);
 void *PreMatchSide_Create(void *);
 void *PreMatchSide_Destroy(void *, s32);
-void ListCursor_Create(void *);
+void *ListCursor_Create(void *);
 void PreMatchMenu_InitFlags(u8 *arg0);
 void *fn_1_1B450(void *);
 void LineupMenuFlags_SetHeader(void *, s32);
 void LineupMenuFlags_SetControlTag(void *, s32);
-void ListCursor_Destroy(void *, s32);
+void *ListCursor_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void Screen_AddHelpButton(void *, s32, s32);
 #pragma cplusplus on
@@ -69,7 +72,7 @@ typedef struct UnkF3980 {
     UnkF3980Slot unk2E58[1];
 } UnkF3980;
 s32 Match_IsLifeMode(void);
-s32 Input_GetControllerType(s32);
+u32 Input_GetControllerType(s32);
 void MenuScreen_Refresh(void *);
 void Match_SetMenuSide(s32);
 void PreMatchMenu_SetOptionsButtonVisible(u8 *, u8);
@@ -137,7 +140,7 @@ void *PreMatchSide_Create(void *arg0) {
 
 /* Destroys one team's display slot on the pre-match screen. */
 void *PreMatchSide_Destroy(void *arg0, s32 arg1) {
-    void ListCursor_Destroy(void *, s32);
+    void *ListCursor_Destroy(void *, s32);
     if (arg0 != 0) {
         Picture_Destroy((u8 *)arg0 + 0x80, -1);
         ListCursor_Destroy((u8 *)arg0 + 0xC, -1);
@@ -549,11 +552,8 @@ __declspec(section ".rodata") static T_F3C9C lbl_1_rodata_EB10 = {{7, 8, 9}};
 #pragma opt_optimizecontrolflow off
 /* Builds the Play Ball, Lineup, and optional Options buttons for both players' cursors. */
 void PreMatchMenu_BuildButtons(u8 *self) {
-    void Pane_SetRoot(void *, s32);
     void *Screen_GetLayer(void *, s32);
-    void Layout_LoadPoint(void *, s32, s32);
-    void Math_ClearVec4(void *);
-    s32 ListCursor_InitLine();
+    void ListCursor_InitLine(void *, s32, s32, s32);
     u8 PreMatchMenu_IsOptionsButtonVisible(u8 *arg0);
     V_F3C9C v[3];
     s32 n;
@@ -628,12 +628,8 @@ typedef struct SceneF3E40 { u8 pad0[0x2E50]; TeamF3E40 team[2]; } SceneF3E40;
 #pragma opt_dead_assignments off
 /* Builds both teams' starting lineup boards, home/away badges, option icons, and player cursors. */
 void PreMatchMenu_BuildTeamBoards(void *arg0) {
-    void Layout_LoadPoint(void *, s32, s32);
     void *Screen_GetLayer(void *, s32);
     void *LineupColumn_New(void *, void *, s32, s32);
-    void Pane_SetRoot(void *, s32);
-    void Pane_SetPosXY(void *, f32, f32);
-    void *Screen_CreatePanel(void *, s32);
     void Screen_AddPictureAt(void *, s32, s32, f32, f32, s32);
     s32 Match_IsDhUsed(void);
     s32 Match_IsFirstTeamHome(void);
@@ -642,7 +638,6 @@ void PreMatchMenu_BuildTeamBoards(void *arg0) {
     void *StretchFrame_New(void *, s32);
     s32 ControlTag_PickOwner(s32, s32, s32);
     s32 ControlTag_GetPicture(s32, s32);
-    void Pane_SetZ(void *, f32);
     PosF3E40 v[2];
     s32 i;
     SceneF3E40 *self = (SceneF3E40 *)arg0;
@@ -717,12 +712,8 @@ u8 PreMatchMenu_IsPresetIconVisible(u8 *arg0) {
 
 /* Creates the day or night preview card for the selected stadium. */
 void PreMatchMenu_BuildStadiumPreview(void *arg0) {
-    void Math_ClearVec4(void *);
-    void Layout_LoadPoint(void *, s32, s32);
     s32 Match_IsNight(void);
     void *Screen_GetLayer(void *, s32);
-    void Pane_SetRoot(void *, s32);
-    void Pane_SetPosXY(void *, f32, f32);
     f32 pos[2] __attribute__((aligned(16)));
     s32 a;
     s32 b;
@@ -737,8 +728,6 @@ void PreMatchMenu_BuildStadiumPreview(void *arg0) {
 
 /* Creates the second team's header banner and controller badge on the pre-match screen. */
 void PreMatchMenu_BuildOpponentBanner(void *arg0) {
-    void Math_ClearVec4(void *);
-    void Layout_LoadPoint(void *, s32, s32);
     void *Screen_GetLayer(void *, s32);
     void *TeamCell_CreateForMatch(void *, s32, s32, s32, f32, f32);
     s32 ControlTag_PickOwner(s32, s32, s32);
@@ -795,38 +784,38 @@ void __destroy_arr(void *, void *, s32, s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void LineupMenu_BuildParts(void);
-extern "C" void Screen_GoToNextScene(void);
+extern "C" void LineupMenu_BuildParts(void *);
+extern "C" void Screen_GoToNextScene(void *);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14340(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_UpdateHide(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_RunState(void);
+extern "C" void Screen_ShowMainLayers(u8 *);
+extern "C" void Screen_UpdateHide(void *);
+extern "C" void Screen_UpdateEnter(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_RunState(void *);
 extern "C" void Screen_AreFilesReady(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_Resume(void);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void LineupMenu_UpdateSheet(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void fn_1_230DD0(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_Resume(void *);
 extern "C" void fn_1_14348(void);
 extern "C" void fn_1_14344(void);
-extern "C" void Screen_StartSlideIn(void);
+extern "C" void Screen_StartSlideIn(u8 *);
 extern "C" void fn_1_1433C(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void fn_1_17308(void);
+extern "C" s32 Screen_IsEnterOver(u8 *);
+extern "C" void fn_1_17308(void *);
 extern "C" void fn_1_14338(void);
-extern "C" void Screen_StartSlideOut(void);
+extern "C" void Screen_StartSlideOut(void *);
 extern "C" void fn_1_14330(void);
-extern "C" void Screen_IsLeaveOver(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void LineupMenu_GetTeam(void);
+extern "C" s32 Screen_IsLeaveOver(u8 *);
+extern "C" void Screen_SetNextScene(void *, s32, s32);
+extern "C" s32 fn_1_14320(void *);
+extern "C" void *fn_1_10CA0(void *);
+extern "C" u8 LineupMenu_GetTeam(void *);
 void *lbl_1_data_189D8[62] = {
     0, 0, (void *)PreMatchMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)PreMatchMenu_Release, (void *)PreMatchMenu_Init, (void *)Screen_AreFilesReady, (void
@@ -854,7 +843,7 @@ void *lbl_1_data_189D8[62] = {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-s32 ListCursor_InitLine();
+void ListCursor_InitLine(void *, s32, s32, s32);
 #pragma cplusplus on
 
 #pragma dont_inline on
@@ -863,7 +852,6 @@ struct TF52F4 { s32 a[3]; };
 __declspec(section ".rodata")
 extern const TF52F4 order52F4;
 extern "C" {
-void Layout_LoadPoint(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
 void *LineupColumn_New(void *, void *, s32, s32);
 s32 Match_IsDhUsed(void);
@@ -901,36 +889,36 @@ class V_F63CC { public: virtual void v08(); virtual void v0C(); virtual void v10
 
 #pragma cplusplus reset
 
-extern void Screen_ForgetChild(void);
-extern void Screen_RunState(void);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_RunState(void *);
 extern void Screen_AreFilesReady(void);
-extern void Screen_WaitFiles(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateLeave(void);
-extern void LineupMenu_UpdateSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_UpdateHide(void);
-extern void fn_1_230DD0(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_Suspend(void);
-extern void Screen_Resume(void);
+extern void Screen_WaitFiles(void *);
+extern void Screen_UpdateEnter(void *);
+extern void Screen_UpdateLeave(void *);
+extern void LineupMenu_UpdateSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_UpdateHide(void *);
+extern void fn_1_230DD0(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_ShowMainLayers(u8 *);
+extern void Screen_Suspend(void *);
+extern void Screen_Resume(void *);
 extern void fn_1_14348(void);
 extern void fn_1_14344(void);
-extern void Screen_StartSlideIn(void);
+extern void Screen_StartSlideIn(u8 *);
 extern void fn_1_14340(void);
 extern void fn_1_1433C(void);
-extern void Screen_IsEnterOver(void);
-extern void fn_1_17308(void);
+extern s32 Screen_IsEnterOver(u8 *);
+extern void fn_1_17308(void *);
 extern void fn_1_14338(void);
 extern void fn_1_14334(void);
-extern void Screen_StartSlideOut(void);
+extern void Screen_StartSlideOut(void *);
 extern void fn_1_14330(void);
-extern void Screen_IsLeaveOver(void);
-extern void Screen_SetNextScene(void);
-extern void fn_1_14320(void);
-extern void Screen_GoToNextScene(void);
-extern void fn_1_10CA0(void);
-extern void LineupMenu_BuildParts(void);
-extern void LineupMenu_GetTeam(void);
+extern s32 Screen_IsLeaveOver(u8 *);
+extern void Screen_SetNextScene(void *, s32, s32);
+extern s32 fn_1_14320(void *);
+extern void Screen_GoToNextScene(void *);
+extern void *fn_1_10CA0(void *);
+extern void LineupMenu_BuildParts(void *);
+extern u8 LineupMenu_GetTeam(void *);
 

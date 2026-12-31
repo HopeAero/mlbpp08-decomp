@@ -138,7 +138,6 @@ struct Scene61A14 {
     s32 cameraIndex;
 };
 extern "C" u8 lbl_8031AFFC;
-extern "C" void LightSlots_Reset(void *);
 static inline s32 Visible61A14(const Scene61A14 *s) { return s->b1; }
 extern "C" void Scene_AddToDrawList(Scene61A14 *self) {
     Node61A14 *a[6];
@@ -783,7 +782,7 @@ u8 lbl_8020C388[14448] = {
 
 extern s32 gSceneCount;
 
-extern void Node_Update(void);
+extern void Node_Update(void *);
 void *lbl_8020FBF8[14] = {
     0, 0, (void *)Scene_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)Scene_AddToDrawList, (void *)Node_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged,

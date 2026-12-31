@@ -12,6 +12,7 @@ void *MatchEndCamera_Create(void *);
 void *MatchEndCamera_Destroy(void *, s32);
 s32 MatchEndCamera_StartShot(u8 *, s32);
 s32 MatchEndCamera_IsPlaying(u8 *);
+void MatchEndCamera_Apply(f32 *, f32 *);
 
 #ifdef __cplusplus
 }

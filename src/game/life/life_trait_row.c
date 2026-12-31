@@ -12,6 +12,8 @@
 #include "game/life/life_profile_menu.h"
 #include "game/life/life_trait_row.h"
 #include "game/roster/pitch_chart.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -66,9 +68,7 @@ static inline void cpv3_49B5D4(V3_49B5D4 *d, const V3_49B5D4 *s) { *d = *s; }
 extern void LifeTraitRow_Build(void *, void *);
 extern void *LifeTraitRow_Create(void *);
 extern void *lbl_1_data_13D2A0[];
-extern void Layout_LoadPoint(f32 *, s32, s32);
-extern void Math_ClearVec4(void *);
-extern s32 Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 s32 Life_GetSpouse(void);
 
 // The sequence data precedes five nonvirtual member-function descriptors.
@@ -449,8 +449,8 @@ extern "C" void LifeTraitRow_Build(void *arg0, void *arg1) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_13D2A0[16] = {
     0, 0, (void *)LifeTraitRow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

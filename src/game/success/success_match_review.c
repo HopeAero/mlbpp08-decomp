@@ -33,7 +33,7 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 extern s32 SuccessMatchReview_GetAbilityMessage(void *, u32);
 
 
-extern int SurfBuilder_Create(int);
+extern void *SurfBuilder_Create(s32);
 
 extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern s16 *Layout_GetPlace(s32, s32);
@@ -51,10 +51,10 @@ extern s32 lbl_1_data_5A9A8[];
 extern void ScrollBar_Show(void *, s32);
 extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern void SuccessOrderBoard_BuildRows(void *);
-extern void Quad_SetCornerColor(void *, s32, f32 *);
+extern void Quad_SetCornerColor(void *, s32, void *);
 extern void Quad_SetRect(void *, void *);
 extern f32 *Color_SetAlpha(f32 *, f32);
-extern f32 *Color_Copy(f32 *, f32 *);
+extern void Color_Copy(f32 *, f32 *);
 extern f32 *Math_SetFourFloats(f32 *, f32, f32, f32, f32);
 extern void *PlayerPlate_New(void *, s32);
 extern void *FormIcon_New(void *, void *);
@@ -162,7 +162,7 @@ extern u8 Player_GetMainPosition(void *);
 #pragma cplusplus on
 
 
-extern "C" u8 Player_GetAptitude(u8 *, s32);
+extern "C" u8 Player_GetAptitude(void *, s32);
 
 #pragma use_lmw_stmw on
 

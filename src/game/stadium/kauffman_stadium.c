@@ -39,13 +39,11 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 extern s32 Task_Start(s32, s32, s32);
-extern void Stadium_Create(void *, s32);
+extern void *Stadium_Create(void *, s32);
 extern void Stadium_Build();
-extern void Stadium_Destroy(void *, int);
+extern void *Stadium_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
-extern void PlayCamera_StartHomeRunTrot(void *);
-extern void PlayCamera_UpdateHomeRunTrot(void *);
 extern void Stadium_Release(void *);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
@@ -65,7 +63,7 @@ extern void Stadium_SetFieldView(void *);
 extern void Stadium_Update(void *);
 extern void Stadium_EndSideChange(void *);
 extern void Stadium_StartSideChange(void *);
-extern void Fountains_UpdateRun();
+extern void Fountains_UpdateRun(s32);
 extern void Fountains_UpdateStop();
 #pragma dont_inline on
 
@@ -101,8 +99,8 @@ extern void Stadium_RequestFiles(void *);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-extern "C" s32 ModelNode_SetTextureSet(...);
-extern "C" s32 TextureSet_AddHook(...);
+extern "C" void ModelNode_SetTextureSet(void *, void *);
+extern "C" void TextureSet_AddHook(void *, void *);
 class O6FBC80 {
 public:
     virtual void f08();
@@ -189,7 +187,6 @@ extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void PlayCamera_StartHomeRunTrot(void *);
 #pragma push
 #pragma optimize_for_size on
 #pragma opt_common_subs off
@@ -354,18 +351,18 @@ void *fn_1_6FF2E0(void *arg0, s32 arg1) {
     return KauffmanStadium_Destroy((u8 *)arg0 - 0x40, arg1);
 }
 
-extern void Stadium_ChangeWind(void);
-extern void Stadium_CreateCrowd(void);
-extern void Stadium_CreateVideoBoard(void);
-extern void Stadium_RunStep(void);
-extern void Stadium_SetClosedRoofLights(void);
-extern void Stadium_SetFloodlightsByTime(void);
-extern void Stadium_SetLampGlowByTime(void);
-extern void Stadium_SetPieceDrawMode(void);
-extern void Stadium_SetShadowsByTime(void);
-extern void Stadium_TintBySky(void);
-extern void Stadium_UpdateScoreboard(void);
-extern void Stadium_WaitFiles(void);
+extern void Stadium_ChangeWind(u8 *, s32);
+extern void Stadium_CreateCrowd(u8 *);
+extern void Stadium_CreateVideoBoard(u8 *);
+extern s32 Stadium_RunStep(void *, s32 *);
+extern void Stadium_SetClosedRoofLights(u8 *);
+extern void Stadium_SetFloodlightsByTime(u8 *, s32, s32, s32);
+extern void Stadium_SetLampGlowByTime(void *, s32, s32, s32);
+extern void Stadium_SetPieceDrawMode(u8 *, void *, u32);
+extern void Stadium_SetShadowsByTime(void *, s32, s32, s32);
+extern void Stadium_TintBySky(u8 *, s32, s32, u8 *);
+extern void Stadium_UpdateScoreboard(void *, s32, s32);
+extern void Stadium_WaitFiles(void *);
 extern void fn_1_6E82F4(void);
 void *lbl_1_data_165AC8[44] = {
     0, 0, (void *)KauffmanStadium_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,

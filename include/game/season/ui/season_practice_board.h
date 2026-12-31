@@ -51,6 +51,17 @@ s32 *SeasonPracticePickList_GetAt(void *, u32);
 u8 *SeasonPracticePitchRow_Destroy(u8 *, s32);
 void *SeasonPracticePitchRow_New(void *);
 void SeasonPracticePitchRow_Build(u8 *);
+void MatchBonusRow_SetAmount(void *, s32);
+void *MatchBonusRow_GetVisibleMark(void *);
+void *SeasonPracticeBoard_Create(void *);
+void SeasonPracticeBoard_ToggleGauges(void *);
+void SeasonPracticeBoard_GetSelectedGroup(void *);
+void *SeasonPracticePickIter_Get(void *);
+void SeasonPracticeBoard_Reset(void *);
+void SeasonPracticeBoard_Update(void *);
+u16 SeasonPracticeBoard_GetSelectedPlayer(void *);
+void fn_1_6A7BF4(void *, s32);
+void SeasonPracticeBoard_Release(void *);
 
 #ifdef __cplusplus
 }

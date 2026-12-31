@@ -4,6 +4,7 @@
 #include "game/life/life_career.h"
 #include "game/life/life_day_plan.h"
 #include "game/life/life_growth_extra.h"
+#include "game/ui/glyph_text.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -269,13 +270,11 @@ extern s32 Life_IsPitcher(void);
 
 #pragma dont_inline reset
 
-s32 LifeGrowth_GetPhase(u8, s32);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-u8 PackedPlayer_GetPitchLevel(void *, u8);
 #pragma use_lmw_stmw on
 #pragma function_align 4
 

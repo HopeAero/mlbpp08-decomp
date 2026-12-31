@@ -11,6 +11,9 @@
 #include "game/roster/player_card.h"
 #include "game/roster/player_code.h"
 #include "game/season/condition_and_rotation.h"
+#include "engine/2d/palette_anim.h"
+#include "game/match/hud/edge_marks.h"
+#include "game/season/search_session_and_feats.h"
 #pragma dont_reuse_strings on
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
 typedef struct { s32 d, v; void (*fn)(); } Pmf12;
@@ -39,7 +42,6 @@ static inline int Ready7537B4(u8 *p) {
 }
 
 s32 MatchLoad_Open(s32, void *, s32);
-void Scene_RequestChange(void *, s32);
 void *MatchTask_New(void *, int, u32);
 #pragma cplusplus on
 class V77499C {
@@ -582,9 +584,8 @@ static inline void Attach7606Child(u8 *child, u8 *screen, s32 side) {
 
 #pragma dont_inline reset
 
-extern void Fade_SetOpacity(f32);
+extern s32 Fade_SetOpacity(f32);
 
-extern void fn_800224D4(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -847,11 +848,9 @@ public:
 };
 extern "C" {
 void ModeMatch_StoreMatchResult(void *);
-void EarnedPoints_Add(s32);
 int fn_1_775068(void);
 void MatchTask_SetStep(s32 *p, s32 val);
-void Fade_SetOpacity(f32);
-void Scene_RequestChange(void *, s32);
+s32 Fade_SetOpacity(f32);
 void League_GetNextMatch(void *, void *);
 extern u8 *gMatch;
 extern u8 *gGameState;

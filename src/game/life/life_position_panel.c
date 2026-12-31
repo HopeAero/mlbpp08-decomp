@@ -5,20 +5,20 @@
 #include "engine/memory.h"
 #include "pair.h"
 #include "engine/gfx/random.h"
+#include "game/season/player_generator.h"
 #pragma cplusplus on
-struct Pos4CD480 { f32 v[4]; };
 struct ScrollPos { f32 v[4]; } __attribute__((aligned(16)));
 /* A position filled by the call itself; the caller goes on with the pointer it returns. */
 struct EmptyPos { f32 v[4]; EmptyPos() {} } __attribute__((aligned(16)));
 #define newScrollPos(x, y) (((const ScrollPos &(*)(const EmptyPos &, f32, f32))Math_SetPoint)(EmptyPos(), x, y))
-extern "C" Pos4CD480 *Math_SetPoint(void *, f32, f32);
+extern "C" void Math_SetPoint(void *, f32, f32);
 #pragma cplusplus reset
 void LifeRivalMaker_OpenGenerator(void *);
 #pragma cplusplus on
 extern "C" void fn_1_32EB0(void *);
 #pragma cplusplus reset
 
-void UpdateTask_End_4B1C(void *);
+void UpdateTask_End_4B1C(void);
 
 typedef struct Unk8003E330 {
  void* unk0;
@@ -64,7 +64,6 @@ void *LifeRivalMaker_New(void *arg0) {
     return p;
 }
 
-extern void PlayerGenerator_New(void *, int);
 /* Opens the maker of invented players for the first rival. */
 void LifeRivalMaker_OpenGenerator(void *arg0) {
     PlayerGenerator_New(arg0, 0);

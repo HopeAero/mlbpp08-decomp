@@ -10,17 +10,19 @@
 #include "game/menu/team_setup_scene.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 
 extern void Memory_Delete();
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void MenuScreen_Destroy(void *, s32);
+extern void *MenuScreen_Destroy(void *, s32);
 extern void MenuScreen_Init(void *);
 extern void Screen_Update(void);
-extern void Match_GetMenuSide(void);
+extern u16 Match_GetMenuSide(void);
 const f32 lbl_1_rodata_EC00[2] = { 0.0f, 1.0f };
 extern s32 lbl_1_bss_8258[20];
 extern void *memset(void *, int, unsigned long);
-extern void MenuScreen_Create(void *);
+extern void *MenuScreen_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_18C48[];
 void LineupMenuFlags_Init(u8 *arg0);
@@ -261,8 +263,6 @@ u8 LineupMenuFlags_HasCards(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void Vec_AddSelf(void *, void *);
 extern "C" s32 TeamCell_CreateForMatch(void *, s32, s32, s32, f32, f32);
 extern "C" void LineupMenu_CreateTeamBanner(ObjF6EF4 *arg0, void *arg1, f32 x, f32 y);
@@ -760,20 +760,20 @@ void *PitcherMenu_New(void *arg0) {
     return p;
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_WaitFiles(void);
+extern void MenuScreen_BuildBackground(void *);
+extern void MenuScreen_CompilePictures(void *);
+extern void MenuScreen_HideSheet(void *);
+extern void MenuScreen_OpenSheet(void *);
+extern void MenuScreen_ShowSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_WaitFiles(void *);
 const s32 lbl_1_rodata_EC1C[1] = { 20 };
 void *lbl_1_data_18C48[58] = {
     0, 0, (void *)LineupMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

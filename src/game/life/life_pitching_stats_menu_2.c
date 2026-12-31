@@ -22,10 +22,11 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "game/ui/batter_grade_row.h"
 extern void Player_Unpack(void *, void *);
 
 void Screen_SetState(void *, s32);
-extern void fn_1_14348(void *);
+extern void fn_1_14348(void);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Init(void *);
 void LooksEditor_Update(void *);
@@ -50,7 +51,6 @@ public:
 #pragma cplusplus reset
 
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Math_ClearVec4(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *Screen_GetLayer(void *, s32);
 #pragma cplusplus on
@@ -60,10 +60,10 @@ extern void *Screen_GetLayer(void *, s32);
 extern "C" void Picture_Load(void *, void *, void *);
 #pragma cplusplus reset
 void Screen_Update(void *);
-s32 Input_IsRightPressed(s32);
-s32 Input_IsLeftPressed(s32);
-s32 Input_IsAcceptPressed(s32);
-s32 Input_IsCancelPressed(s32);
+void Input_IsRightPressed(void *);
+void Input_IsLeftPressed(void *);
+void Input_IsAcceptPressed(void *);
+void Input_IsCancelPressed(void *);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
 
@@ -88,7 +88,6 @@ extern "C" void fn_1_17308(void *);
 
 #pragma cplusplus reset
 
-void Math_CopyVec4_F118(void *, void *);
 
 #pragma dont_inline on
 
@@ -116,7 +115,6 @@ void Math_CopyVec4_F118(void *, void *);
 
 #pragma cplusplus on
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 #pragma cplusplus on
 
 #pragma cplusplus off
@@ -183,8 +181,8 @@ extern void Screen_Update(void *);
 
 #pragma dont_inline reset
 
-extern void Picture_Destroy(void *, int);
-extern void Picture_Create(void *);
+extern void *Picture_Destroy(void *, s32);
+extern void *Picture_Create(void *);
 
 #pragma cplusplus on
 class Obj43D0BC {
@@ -214,25 +212,25 @@ extern "C" void LifePitchingStatsMenu_OnLeave(u8 *arg0);
 extern "C" void LifePitchingStatsMenu_Release(u8 *arg0);
 extern "C" void LifePitchingStatsMenu_RequestFiles(void *arg0);
 extern "C" void LifePitchingStatsMenu_Update(u8 *self);
-extern "C" void LooksEditor_HidePreview(void);
-extern "C" void LooksEditor_ShowPreview(void);
-extern "C" void LooksEditor_WaitFiles(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_14314(void);
-extern "C" void fn_1_14318(void);
+extern "C" void LooksEditor_HidePreview(void *);
+extern "C" void LooksEditor_ShowPreview(void *);
+extern "C" void LooksEditor_WaitFiles(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
+extern "C" void *fn_1_10CA0(void *);
+extern "C" void fn_1_14314(void *);
+extern "C" void fn_1_14318(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -445,7 +443,7 @@ extern "C" void LifePitchingStatsMenu_Update(u8 *self) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" void *LifeStatsGrid_New(void *, s32, void *);
+extern "C" void *LifeStatsGrid_New(void *, void *, void *);
 #pragma fp_contract off
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
@@ -570,7 +568,7 @@ void *LifeLooksEditor_New(void *arg0) {
 }
 
 extern void *lbl_1_data_136F68[];
-extern void LooksEditor_Create(void*);
+extern void *LooksEditor_Create(void *);
 /* Starts the appearance screen for MLB Life. */
 void* LifeLooksEditor_Create(void* arg0) {
     void* result = arg0;
@@ -579,7 +577,7 @@ void* LifeLooksEditor_Create(void* arg0) {
     return result;
 }
 
-extern void LooksEditor_Destroy(void*, int);
+extern void *LooksEditor_Destroy(void *, s32);
 /* Deletes the screen of the looks of the new player. */
 void* LifeLooksEditor_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { LooksEditor_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;

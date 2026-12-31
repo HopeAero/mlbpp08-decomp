@@ -14,6 +14,8 @@
 #include "game/league/league_options_menu.h"
 #include "game/league/league_schedule.h"
 #include "game/league/league_team_entry_menu.h"
+#include "game/match/field/fielder_chase.h"
+#include "game/stadium/collision_geometry.h"
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -115,7 +117,6 @@ extern "C" {
  * their original file's .data, so they go first once this file is split at League_SetMatchIndex. */
 }
 #pragma cplusplus reset
-void Runner_SetDir(u32 arg0, u32 arg1);
 extern void LeagueInjuryList_CopyEntry();
 
 extern f32 lbl_1_rodata_28DD8[];
@@ -125,7 +126,6 @@ static inline u8 conv_28DD8(u32 x) {
 }
 extern u8 *gCurrentFielder;
 extern u8 *gMatch;
-extern void Coach_PlayIdleMotion(u8);
 /* Index of the first of the four records whose counter has run out, or -1. */
 #pragma push
 #pragma dont_inline off
@@ -1179,7 +1179,7 @@ void Coach_Init(u8);
 void Umpire_InitPosition(u8);
 void Umpire_PlanMove(u8);
 
-extern u8 Math_GetEighth();
+extern u8 Math_GetEighth(u16);
 
 /* the four umpires (home, first, second and third base) are actors 9 to 12, right after the nine fielders */
 typedef struct {
@@ -1373,7 +1373,6 @@ void Umpire_StartSign(void) {
 }
 
 extern void Umpire_StartSign(void);
-extern void Fielder_SetSpeedAhead(u8);
 /* An umpire standing: watches the ball, and starts a sign or a run when there is one to do. */
 void Umpire_UpdateStand(void) {
     if (*(s8 *)(gField + 9) != 0) {
@@ -1418,13 +1417,11 @@ typedef struct { u8 pad0[0x2B0]; E3B6 e[1]; } W3B6;
 #define WW ((W3B6 *)gField)
 /* An umpire runs to where he can see the play and stops when he arrives. */
 void Umpire_UpdateRun(void) {
-    extern void Fielder_SetSpeedAhead(u8);
     extern void Umpire_PlayStandMotion(u8);
     extern u8 Umpire_IsNearLanding(u8);
     extern u8 Fielder_IsAtGoal(u8);
     extern u8 Fielder_IsMotionDone(u8);
     extern s32 Umpire_IsStanding(u8);
-    extern void Fielder_Move(u8);
     s32 n;
     s32 m;
 
@@ -1587,8 +1584,6 @@ void Umpire_UpdateSign(void) {
 #pragma optimization_level 2
 /* Puts an umpire in his place at the start of a play. */
 void Umpire_InitPosition(u8 arg0) {
-    extern void Fielder_SetDir(s32, u16);
-    extern void Fielder_SetHeadDir(s32, u16);
     extern void Umpire_PlayStandMotion(u8);
     s32 n = arg0 + 9;
 
@@ -1828,7 +1823,7 @@ static inline u8 Near3B8F40(f32 x, f32 y) {
     return best;
 }
 typedef struct V3B820C { f32 x, y, z, w; } __attribute__((aligned(16))) V3B820C;
-void Vec_Subtract(void *, void *, void *); f32 Vec_GetLength(void *); void Line_FindNearestPoint(void *, void *, void *, void *);
+void Vec_Subtract(void *, void *, void *); f32 Vec_GetLength(void *); 
 extern const f32 lbl_1_rodata_28850;
 static inline void Set3B820C(V3B820C *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline f32 Dist3B820C(V3B820C *to, V3B820C *zero, f32 *p, V3B820C *a, V3B820C *d) {

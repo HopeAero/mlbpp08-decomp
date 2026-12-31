@@ -7,6 +7,7 @@
 #include "unk8003E330.h"
 #include "game/roster/pitch_chart.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/picture_group.h"
 
 #pragma cplusplus on
 class VChild4E23E0 {
@@ -67,8 +68,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 }
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Load(void *, s32, u32);
-extern void PictureGroup_SetRoot(void *, s32);
 extern void PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
@@ -284,9 +283,9 @@ extern "C" void PlayerPlateName_SetText(VSelf4E23E0 *arg0, u16 *arg1) {
 }
 #pragma cplusplus reset
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_141540[16] = {
     0, 0, (void *)PlayerPlateName_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

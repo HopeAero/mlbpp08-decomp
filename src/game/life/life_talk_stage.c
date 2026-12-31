@@ -34,12 +34,19 @@
 #include "game/season/ui/season_picture.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "game/life/life_history.h"
+#include "game/life/life_hobby.h"
+#include "game/life/life_talk_hobby.h"
+#include "game/match/hud/zone_grid.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/ui/trade_panel.h"
+#include "game/ui/batter_grade_row.h"
 
 typedef void (*MenuCallback)(void);
 
 struct Rod2B128 { s32 a; s32 b; s32 c; s32 d; };
 typedef struct { u32 v[3]; } Blk12x;
-extern void Picture_Destroy(void *, int);
+extern void *Picture_Destroy(void *, s32);
 typedef struct Obj457798 { u8 pad[0x170]; s32 idx; u8 sub[1]; } Obj457798;
 extern MenuCallback lbl_1_data_13A020[];
 extern void InsertPanel_Create(void *);
@@ -47,18 +54,16 @@ void LifeCutInHolder_Init(int *, int);
 extern s32 LifeSeason_GetDayPart(void);
 extern s32 LifeChoiceList_GetChoice(s32);
 extern void LifeContact_AddTrust(void *, s32);
-extern void Season_GetYearIndex(void);
+extern s32 Season_GetYearIndex(void);
 extern s32 AllStar_GetHostLeague(void);
 extern void *Schedule_GetAllStarGame(void);
 extern s32 Schedule_GetScore(void *, s32);
 extern __declspec(section ".data") u32 lbl_1_bss_1D748;
 extern int Life_GetRank(void);
-extern int LifeHobby_FindBestItem(int);
-extern int LifeHobby_GoFishing(int, int);
 extern int Life_HasItem(int, int, int);
 extern s32 Life_GetSpouse(void);
-extern s32 fn_1_4A39E4(void);
-extern u32 Life_IsDating(u32);
+extern u32 fn_1_4A39E4(void);
+extern u32 Life_IsDating(s32);
 extern void LifeTalk_SetOutcome(u32);
 extern int LifeContact_LimitTrust(int, int, int);
 extern void LifeContact_AddTrust(void *, s32);
@@ -84,7 +89,7 @@ extern void *lbl_1_data_13A2D0[];
 extern MenuCallback lbl_1_data_13A2E8[];
 
 extern MenuCallback lbl_1_data_138DC8[];
-extern void PreMatchMenu_Create(void*);
+extern void *PreMatchMenu_Create(void *);
 extern void *lbl_1_data_13A080[];
 extern const u8 lbl_1_rodata_2B160[];
 void *ScriptValue_Read(void *);
@@ -96,9 +101,9 @@ extern void *TalkPanel_Create(void *);
 extern void LifeStoryPictureHolder_Init(void *, s32);
 extern MenuCallback lbl_1_data_139F48[];
 void SpeechWindow_Build(void);
-extern void Picture_Create(void *);
+extern void *Picture_Create(void *);
 extern s32 VoiceMenu_IsOpen(void *);
-extern void *Life_GetNewPlayer(void);
+extern u8 *Life_GetNewPlayer(void);
 extern void *VoiceMenu_GetVoice(void *);
 extern void PackedPlayer_SetVoiceKey(void *, void *);
 extern void fn_1_CC7C8(void *, s32);
@@ -107,11 +112,10 @@ extern void *PackedPlayer_GetVoiceKey(void *);
 extern void VoiceMenu_Open(void *, void *);
 extern void Match_SetMenuSide(s32);
 extern void *LifePreMatchMenu_Create(Unk8003E330 *);
-extern void InsertPanel_Destroy(void *, int);
+extern void *InsertPanel_Destroy(void *, s32);
 extern void fn_1_5E6E10(void *);
 extern void *Draft_Get(void);
 extern s32 Draft_IsBusy(void *);
-extern void Draft_GetUserPicks(void *, void *, void *);
 extern void *SeasonMessage_GetQueue(void);
 extern void fn_1_459228(void *, void *);
 #pragma cplusplus on
@@ -179,8 +183,6 @@ extern void *LifeDraftPanel_Create(void *);
 Unk8003E330* LifeMatchResult_Create(Unk8003E330* arg0);
 s32 Life_GetPlayerLeague(void);
 s32 Life_GetPlayerDivision(void);
-extern void Math_ClearVec4(void *);
-extern void Math_CopyVec4_F118(void *, void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void SeasonScreen_Build(void *);
 
@@ -289,7 +291,7 @@ void* LifePreMatchMenu_Create(register Unk8003E330* arg0) {
     return arg0;
 }
 
-extern void PreMatchMenu_Destroy(void *, int);
+extern void *PreMatchMenu_Destroy(void *, s32);
 /* Deletes the menu shown before an MLB Life match and what it holds. */
 s32 LifePreMatchMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -362,7 +364,7 @@ void *LifeOrderMenu_New(void *arg0) {
 }
 
 extern MenuCallback lbl_1_data_138EC0[];
-extern void OrderMenu_Create(void*);
+extern void *OrderMenu_Create(void *);
 /* Gives the line-up screen of MLB Life its starting values. */
 void* LifeOrderMenu_Create(void* arg0) {
     Unk8003E330* result = arg0;
@@ -372,7 +374,7 @@ void* LifeOrderMenu_Create(void* arg0) {
     return result;
 }
 
-extern void OrderMenu_Destroy(void*, int);
+extern void *OrderMenu_Destroy(void *, s32);
 #pragma scheduling on
 /* Deletes the line-up screen of MLB Life and what it holds. */
 void *LifeOrderMenu_Destroy(void *arg0, int arg1) {
@@ -387,7 +389,7 @@ void *LifeOrderMenu_Destroy(void *arg0, int arg1) {
 void LifeOrderMenu_Init(void *arg0) {
     void OrderMenu_Init(void *);
     void *OrderMenu_GetFlags(void *);
-    void OrderMenu_SetMinorsTabVisible(void *, s32);
+    void OrderMenu_SetMinorsTabVisible(u8 *, u8);
     void OrderMenu_SetFielderLocked(void *, s32);
     void OrderMenu_SetPitcherLocked(void *, s32);
     OrderMenu_Init(arg0);
@@ -460,7 +462,7 @@ void *LifeMatchEnd_New(void *arg0) {
 }
 
 extern MenuCallback lbl_1_data_138FB8[];
-extern void GameSummary_Create(void*);
+extern void *GameSummary_Create(void *);
 /* Gives the screen at the end of an MLB Life match with the record against that rival its starting values. */
 Unk8003E330* LifeMatchEnd_Create(Unk8003E330* arg0) {
     Unk8003E330* result = arg0;
@@ -469,7 +471,7 @@ Unk8003E330* LifeMatchEnd_Create(Unk8003E330* arg0) {
     return result;
 }
 
-extern void GameSummary_Destroy(void*, int);
+extern void *GameSummary_Destroy(void *, s32);
 /* Deletes the screen at the end of an MLB Life match with the record against that rival and what it holds. */
 s32 LifeMatchEnd_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -484,7 +486,7 @@ extern void GameSummary_Init(void);
 extern s32 Season_GetUserTeam(void);
 extern s32 Season_IsRegularSeason(s32);
 extern s32 Season_IsAllStarDay(s32);
-extern void Schedule_FindRival(s32, s32, s32 *, s32 *);
+extern void Schedule_FindRival(u32, s32, s32 *, s32 *);
 extern s32 HeadToHead_GetWins(s32, s32);
 extern s32 HeadToHead_GetLosses(s32, s32);
 extern void GameSummary_SetHeadToHead(void *, s32, s32, s32, s32);
@@ -535,7 +537,7 @@ void *LifeMatchResult_New(void *arg0) {
 }
 
 extern MenuCallback lbl_1_data_1390B0[];
-extern void MatchResult_Create(void*);
+extern void *MatchResult_Create(void *);
 /* Gives the final score screen of MLB Life its starting values. */
 Unk8003E330* LifeMatchResult_Create(Unk8003E330* arg0) {
     MatchResult_Create(arg0);
@@ -543,7 +545,7 @@ Unk8003E330* LifeMatchResult_Create(Unk8003E330* arg0) {
     return arg0;
 }
 
-extern void MatchResult_Destroy(void *, int);
+extern void *MatchResult_Destroy(void *, s32);
 #pragma scheduling on
 /* Deletes the final score screen of MLB Life and what it holds. */
 void* LifeMatchResult_Destroy(void* arg0, int arg1) {
@@ -647,7 +649,7 @@ extern "C" void LifeDraftPanel_Open(u8 *arg0);
 extern "C" void LifeDraftPanel_Release(void *arg0);
 extern "C" void LifeDraftPanel_Update(struct Obj4567AC *self);
 extern "C" void LifeDraft_ShowNews(void *arg0);
-extern "C" void LifeInputPanel_RunState(void);
+extern "C" void LifeInputPanel_RunState(void *);
 extern "C" s32 LifeMatchEnd_SelectOption(struct VObjC0 *arg0);
 extern "C" int LifeMatchResult_GoBack(struct VObj4556F8 *arg0);
 extern "C" s32 LifeMatchResult_SelectOption(struct VObjC0 *arg0);
@@ -699,54 +701,54 @@ extern "C" void LifeTalkStage_RequestFiles(u8 *arg0);
 extern "C" void LifeTalkStage_StartLeave(u8 *arg0);
 extern "C" void LifeTalkStage_Update(u8 *arg0);
 extern "C" BOOL Life_IsSingle(void);
-extern "C" void LineupMenu_BuildParts(void);
-extern "C" void LineupMenu_GetTeam(void);
-extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void MatchResult_Accept(void);
-extern "C" void MatchResult_Build(void);
-extern "C" void MatchResult_BuildCursor(void);
-extern "C" void MatchResult_BuildParts(void);
-extern "C" void MatchResult_BuildTeams(void);
-extern "C" void MatchResult_Cancel(void);
-extern "C" void MatchResult_HideCursor(void);
-extern "C" void MatchResult_PlaceCursor(void);
-extern "C" void MatchResult_Refresh(void);
-extern "C" void MatchResult_Release(void);
-extern "C" void MatchResult_Update(void);
-extern "C" void OrderMenu_Build(void);
-extern "C" void OrderMenu_BuildParts(void);
-extern "C" void OrderMenu_DrawCursor(void);
-extern "C" void OrderMenu_FillLists(void);
-extern "C" void OrderMenu_IsCpuSide(void);
-extern "C" void OrderMenu_Refresh(void);
-extern "C" void OrderMenu_Release(void);
-extern "C" void OrderMenu_Update(void);
-extern "C" void PreMatchMenu_Build(void);
-extern "C" void PreMatchMenu_BuildButtons(void);
-extern "C" void PreMatchMenu_BuildParts(void);
-extern "C" void PreMatchMenu_FillLineups(void);
-extern "C" void PreMatchMenu_Release(void);
-extern "C" void PreMatchMenu_Update(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void GameSummary_Release(void);
+extern "C" void LineupMenu_BuildParts(void *);
+extern "C" u8 LineupMenu_GetTeam(void *);
+extern "C" void LineupMenu_UpdateSheet(void *);
+extern "C" s32 MatchResult_Accept(void *);
+extern "C" void MatchResult_Build(void *);
+extern "C" void MatchResult_BuildCursor(u8 *);
+extern "C" void MatchResult_BuildParts(u8 *);
+extern "C" void MatchResult_BuildTeams(u8 *);
+extern "C" s32 MatchResult_Cancel(void *);
+extern "C" void MatchResult_HideCursor(u8 *);
+extern "C" void MatchResult_PlaceCursor(u8 *);
+extern "C" void MatchResult_Refresh(void *);
+extern "C" void MatchResult_Release(u8 *);
+extern "C" void MatchResult_Update(void *);
+extern "C" void OrderMenu_Build(void *);
+extern "C" void OrderMenu_BuildParts(void *);
+extern "C" void OrderMenu_DrawCursor(void *);
+extern "C" void OrderMenu_FillLists(void *);
+extern "C" s32 OrderMenu_IsCpuSide(void *);
+extern "C" void OrderMenu_Refresh(void *);
+extern "C" void OrderMenu_Release(u8 *);
+extern "C" void OrderMenu_Update(u8 *);
+extern "C" void PreMatchMenu_Build(void *);
+extern "C" void PreMatchMenu_BuildButtons(u8 *);
+extern "C" void PreMatchMenu_BuildParts(void *);
+extern "C" void PreMatchMenu_FillLineups(u8 *);
+extern "C" void PreMatchMenu_Release(void *);
+extern "C" void PreMatchMenu_Update(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void GameSummary_Release(void *);
 extern "C" void GameSummary_StartBuild(void);
-extern "C" void GameSummary_Build(void);
-extern "C" void GameSummary_Refresh(void);
-extern "C" void GameSummary_Update(void);
-extern "C" void GameSummary_StartLeave(void);
+extern "C" void GameSummary_Build(void *);
+extern "C" void GameSummary_Refresh(void *);
+extern "C" void GameSummary_Update(void *);
+extern "C" void GameSummary_StartLeave(void *);
 extern "C" void GameSummary_OnEntered(void);
-extern "C" void GameSummary_Accept(void);
-extern "C" void GameSummary_Cancel(void);
-extern "C" void GameSummary_BuildParts(void);
-extern "C" void GameSummary_BuildTeamLogos(void);
+extern "C" void GameSummary_Accept(void *);
+extern "C" void GameSummary_Cancel(void *);
+extern "C" void GameSummary_BuildParts(u8 *);
+extern "C" void GameSummary_BuildTeamLogos(void *);
 extern "C" void fn_1_4569AC(void *arg0);
 extern "C" void fn_1_456B2C(void);
 extern "C" void fn_1_456B34(void);
@@ -765,37 +767,37 @@ extern "C" void fn_1_459160(void *arg0);
 extern "C" void UpdateTask_End_4B1C(void *);
 extern "C" void InsertPanel_Update(void *);
 extern "C" void InsertPanel_StepNone(void);
-extern "C" void InsertPanel_StepEnter(void);
+extern "C" void InsertPanel_StepEnter(u8 *);
 extern "C" void InsertPanel_StepLeave(void);
 extern "C" void InsertPanel_StepDone(void);
-extern "C" void InsertPanel_LoadFiles(void *, struct Unk2B200 *);
-extern "C" void InsertPanel_FreeFiles(void);
-extern "C" void InsertPanel_StartEnter(void);
-extern "C" void InsertPanel_StartLeave(void);
-extern "C" void InsertPanel_TurnPage(void);
+extern "C" void InsertPanel_LoadFiles(void *, void *);
+extern "C" void InsertPanel_FreeFiles(u8 *);
+extern "C" void InsertPanel_StartEnter(u8 *);
+extern "C" void InsertPanel_StartLeave(u8 *);
+extern "C" void InsertPanel_TurnPage(u8 *);
 extern "C" int InsertPanel_IsStepDone(void);
 extern "C" void fn_1_5E2AC4(void);
-extern "C" void fn_1_5E2AC8(void);
-extern "C" void fn_1_5E2AF0(void);
-extern "C" void AllStarVotesPanel_New(void);
+extern "C" s32 fn_1_5E2AC8(void);
+extern "C" s32 fn_1_5E2AF0(void);
+extern "C" void *AllStarVotesPanel_New(void *, void *, void *);
 extern "C" void SpeechWindow_Update(void);
-extern "C" void SpeechWindow_End(void);
-extern "C" void fn_1_5E44A8(void);
-extern "C" void Script_RunCommand(void);
-extern "C" void Script_NextCommand(void);
-extern "C" void Script_UpdateCommand(void);
+extern "C" void SpeechWindow_End(void *);
+extern "C" void fn_1_5E44A8(u8 *);
+extern "C" void Script_RunCommand(void *);
+extern "C" void Script_NextCommand(void *);
+extern "C" void Script_UpdateCommand(void *);
 extern "C" void fn_1_5E4E94(void);
 extern "C" void fn_1_5E4E98(void);
-extern "C" void RetiredPlayersPanel_New(void);
-extern "C" void TalkPanel_StepEnter(void);
-extern "C" void TalkPanel_UpdateOpen(void);
-extern "C" void TalkPanel_StepLeave(void);
-extern "C" void TalkPanel_StartEnter(void);
-extern "C" void TalkPanel_TurnPage(void);
-extern "C" void TalkPanel_HasMorePages(void);
+extern "C" void *RetiredPlayersPanel_New(void *, s32, s32);
+extern "C" void TalkPanel_StepEnter(void *);
+extern "C" void TalkPanel_UpdateOpen(void *);
+extern "C" void TalkPanel_StepLeave(u8 *);
+extern "C" void TalkPanel_StartEnter(u8 *);
+extern "C" void TalkPanel_TurnPage(void *);
+extern "C" s32 TalkPanel_HasMorePages(u8 *);
 extern "C" void TalkPanel_NeedsAccept(void);
-extern "C" void TradePanel_New(void);
-extern "C" void WeeklyAwardPanel_New(void);
+extern "C" void TradePanel_New(void *, void *, void *);
+extern "C" void *WeeklyAwardPanel_New(void *, void *, void *);
 extern char lbl_1_data_13A228[32];
 const s32 lbl_1_rodata_2B0E0[6] = { 31, 1607, 3025, 515, 0, 0 };
 const s32 lbl_1_rodata_2B0F8[2] = { 4150, 0 };
@@ -973,9 +975,9 @@ extern "C" void LifeDraftPanel_Update(Obj4567AC *self) {
 
 #pragma cplusplus reset
 
-extern void LifeStoryPictureHolder_Destroy(void *, s32);
+extern void *LifeStoryPictureHolder_Destroy(void *, s32);
 extern void *LifePlacePictureHolder_Destroy(void *, s32);
-extern void TalkPanel_Destroy(void *, s32);
+extern void *TalkPanel_Destroy(void *, s32);
 void LifeTalkStage_SetKind(u8 *arg0, s32 arg1);
 extern void LifeInputPanel_KeepChoice(void *);
 extern s32 ListCursor_GetIndex(void *);
@@ -1010,7 +1012,7 @@ Unk8003E330* LifeTalkInserts_Create(register Unk8003E330* arg0) {
     return arg0;
 }
 
-extern void InsertHost_Destroy(void*, int);
+extern void *InsertHost_Destroy(void *, s32);
 #pragma scheduling on
 /* Deletes the group of pictures and panels that appear during the talks of MLB Life and what it holds. */
 s32 LifeTalkInserts_Destroy(s32 arg0, int arg1) {
@@ -1099,16 +1101,15 @@ void *LifeTalkStage_New(void *arg0, void *arg1, void *arg2) {
 extern s32 lbl_1_data_139C78[];
 extern s32 lbl_1_data_139E58[];
 extern void TalkPanel_Build(void *);
-extern s32 fn_1_4A3960(void);
+extern u32 fn_1_4A3960(void);
 extern void *TalkPanel_GetContent(void *);
 extern void *LifePlacePicture_New(void *, s32);
 extern void LifePlacePictureHolder_Set(void *, void *);
 extern void *LifePlacePictureHolder_Access(void *);
 extern void *Layout_GetPlace(s32, void *);
-extern void fn_1_71920(void *, void *);
-extern s32 CharacterViews_Get(void);
+extern void *CharacterViews_Get(void);
 extern void LifeTalkStage_ShowCharacter(void *);
-extern void *Life_GetFamilyMember(s32);
+extern s32 *Life_GetFamilyMember(s32);
 extern void *LifeStoryPicture_New(void *, s32);
 extern void LifeStoryPictureHolder_Set(void *, void *);
 extern void *LifeStoryPictureHolder_Get(void *);
@@ -1174,23 +1175,22 @@ void LifeTalkStage_ShowCharacter(void *self_) {
     extern s32 lbl_1_data_139D68[];
     extern int CharacterViews_WaitFiles();
     extern int CharacterViews_GetView();
-    extern int CharacterView_SetFrameKind();
-    extern int CharacterView_SetPlace();
+    extern void CharacterView_SetFrameKind(void *, s32);
+    extern void CharacterView_SetPlace(void *, f32, f32);
     extern int CharacterView_SetPose();
     extern int CharacterView_SetVisible();
-    extern int Player_Create();
-    extern int Player_Destroy();
-    extern int LifeSeason_GetTeamState();
+    extern void *Player_Create(void *);
+    extern void *Player_Destroy(void *, s32);
+    extern s32 LifeSeason_GetTeamState(void);
     extern int PlayerTable_GetById();
-    extern int Life_GetPlayerSlot();
+    extern s32 Life_GetPlayerSlot(void);
     extern int Player_UnpackWithRosterEntry();
     extern int Player_Unpack();
     extern int Roster_IsPlayerInMajors();
-    extern int Player_GetRecordTeam();
-    extern int Player_SetRecordTeam();
+    extern void Player_SetRecordTeam(void *, u8);
     extern int LifeStatus_ApplyKeptTeam();
-    extern int Player_SetSkinColor();
-    extern int Player_SetUniformNumber();
+    extern void Player_SetSkinColor(void *, u32);
+    extern void Player_SetUniformNumber(void *, u16);
     void *win;
     u8 *self = (u8 *)self_;
     Obj456EDC obj;
@@ -1272,7 +1272,7 @@ extern s32 LifePlacePicture_GetFile(s32);
 /* Asks for the pictures of the place and the face of a talk. */
 void LifeTalkStage_RequestFiles(u8 *arg0) {
     extern const struct Rod2B128 lbl_1_rodata_2B128;
-    void InsertPanel_LoadFiles();
+    void InsertPanel_LoadFiles(void *, void *);
     s32 id = lbl_1_data_139C78[*(s32 *)(arg0 + 0x1A4)];
     s32 id2 = lbl_1_data_139E58[*(s32 *)(arg0 + 0x1A4)];
 
@@ -1441,7 +1441,7 @@ void *LifeCutInPanel_New(void *arg0, int arg1, int arg2) {
     return p;
 }
 
-extern void InsertPanel_GetParent(void *);
+extern s32 InsertPanel_GetParent(void *);
 extern void *LifeCutIn_New(void);
 extern void LifeCutInHolder_Set(void *, void *);
 extern void LifeCutIn_Start(void *);
@@ -1477,7 +1477,7 @@ void LifeCutInPanel_UpdateDone(void *arg0) {
 void LifeCutInPanel_RequestFiles(void* arg0) {
     struct Unk12 { s32 a; s32 b; s32 c; };
     extern s32 lbl_1_rodata_2B140[];
-    void InsertPanel_LoadFiles();
+    void InsertPanel_LoadFiles(void *, void *);
     struct Unk12 s = (*(struct Unk12 *)lbl_1_rodata_2B140);
     InsertPanel_LoadFiles(arg0, &s);
 }
@@ -1547,7 +1547,7 @@ s32 LifeTalkChoice_IsCentralDivision(void) {
 
 /* Tells a talk of MLB Life if the player's team is in the West division. */
 s32 LifeTalkChoice_IsWestDivision(void) {
-    s32 Life_GetPlayerDivision();
+    s32 Life_GetPlayerDivision(void);
     return (Life_GetPlayerDivision() - 2) == 0;
 }
 
@@ -1837,7 +1837,7 @@ u8 LifeTalkChoice_RollYes(void) {
 }
 #pragma dont_inline reset
 extern MenuCallback lbl_1_data_13A250[];
-extern Unk8003E330* SpeechWindow_Create(Unk8003E330*);
+extern void *SpeechWindow_Create(void *);
 /* Gives the window with the words of an MLB Life talk its starting values. */
 void* LifeSpeechWindow_Create(u32* arg0) {
     SpeechWindow_Create((Unk8003E330*)arg0);
@@ -1845,7 +1845,7 @@ void* LifeSpeechWindow_Create(u32* arg0) {
     return arg0;
 }
 
-extern void SpeechWindow_Destroy(void*, int);
+extern void *SpeechWindow_Destroy(void *, s32);
 #pragma scheduling reset
 /* Deletes the window with the words of an MLB Life talk and what it holds. */
 s32 LifeSpeechWindow_Destroy(s32 arg0, int arg1) {
@@ -2129,7 +2129,7 @@ u8 LifeOffer_GetYears(u8 *arg0) {
     return arg0[8];
 }
 
-void InsertPanel_LoadFiles(void *, Unk2B200 *);
+void InsertPanel_LoadFiles(void *, void *);
 s32 Input_IsAcceptPressed(s32);
 void InsertPanel_Update(void *);
 const f64 lbl_1_rodata_2B1F8[1] = { 4503601774854144.0 };
@@ -2186,7 +2186,7 @@ void fn_1_459044(void) {
 
 /* Gives the part of the season that tells the news of draft day in MLB Life its starting values. */
 void *LifeDraftNews_Create(void *arg0) {
-    extern void DayTasks_Create(void *);
+    extern void *DayTasks_Create(void *);
     extern MenuCallback lbl_1_data_13A348[12];
     DayTasks_Create(arg0);
     *(void **)arg0 = lbl_1_data_13A348;
@@ -2267,7 +2267,7 @@ extern void fn_1_5F14D4(void);
 extern void WinterFreeAgents_AnswerOffers(void);
 extern void WinterFreeAgents_EndDay(void);
 extern void WinterFreeAgents_Free(void);
-extern void Draft_New(void*);
+extern void *Draft_New(void *);
 extern void Draft_Begin(void*, s32);
 void* LifeTalkContractCall_Create(void* arg0);
 s32 LifeTalkCall_GetNumber(s32 *arg0, s32 arg1);
@@ -2329,7 +2329,7 @@ s32 LifeDraftNews_IsBusy(void *arg0) {
 }
 
 extern MenuCallback lbl_1_data_13A378[10];
-extern Unk8003E330* TalkCall_Create(Unk8003E330*);
+extern void *TalkCall_Create(void *);
 #pragma dont_inline on
 /* Gives the thing a talk does when it is about the contract its starting values. */
 void* LifeTalkContractCall_Create(void* arg0) {
@@ -2465,8 +2465,8 @@ extern "C" VObj4556F8 *LifeDraftPanel_New(void *arg0, void *arg1) {
 
 extern "C" void __construct_array(void *, void *, void *, int, int);
 extern "C" void __destroy_arr(void *, void *, int, int);
-extern "C" void ListCursor_Create(void *);
-extern "C" void ListCursor_Destroy(void *, int);
+extern "C" void *ListCursor_Create(void *);
+extern "C" void *ListCursor_Destroy(void *, s32);
 extern "C" MenuCallback lbl_1_data_1391C8[];
 /* Starts the panel that asks in which round the new player was drafted. */
 extern "C" void *LifeDraftPanel_Create(void *arg0) {
@@ -2555,7 +2555,6 @@ extern "C" void fn_1_4A3974(u32);
 extern "C" void Life_SignContract(u32, s32);
 extern "C" void LifeRank_CheckSalary(u32);
 extern "C" u16 *LifeText_FormatDollars(u32);
-extern "C" void Life_AddSigningToHistory(s32, s32);
 extern "C" void WinterFreeAgents_SignFromRow(void *, void *);
 extern "C" void RosterRow_Copy(void *, void *);
 extern "C" u8 gLifeSignedOffer[];

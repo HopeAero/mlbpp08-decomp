@@ -11,10 +11,10 @@
 #include "game/season/season_practice_data.h"
 #include "game/season/ui/season_practice_menu.h"
 #include "game/stadium/ballpark.h"
+#include "engine/math/vec.h"
+#include "game/ui/batter_grade_row.h"
 extern void Pane_SetPos(void *, void *);
-extern void Vec_Subtract(f32 *, void *, void *);
-extern void Vec_Divide(f32 *, void *, f32);
-extern void Math_CopyVec4_F118(void *, f32 *);
+extern void Vec_Subtract(void *, void *, void *);
 extern void Vec_ScaleSelf(f32 *, f32);
 extern s32 lbl_1_data_161C70;
 extern void *lbl_1_data_161BF8[];
@@ -24,27 +24,27 @@ extern void Camera_SetTarget(void *, void *);
 extern void Camera_SetFov(void *, f32);
 extern void CameraDirector_UseCamera(void *, void *);
 extern void *ScrollList_Create(void *);
-extern void CardEntryList_Create(void *);
+extern void *CardEntryList_Create(void *);
 extern void *gStadium;
 extern const f32 lbl_1_rodata_443A0[];
 
-extern void ScrollListBase_ClearCustomSteps(void);
-extern void ScrollListBase_Init(void);
-extern void ScrollListBase_InitClip(void);
-extern void ScrollListBase_IsActive(void);
-extern void ScrollListBase_SetPosition(void);
-extern void ScrollListBase_SetVisible(void);
-extern void ScrollList_GetMovedFlag(void);
-extern void ScrollList_IsCursorActive(void);
-extern void ScrollList_IsFocusedObject(void);
-extern void ScrollList_IsSliding(void);
-extern void ScrollList_Relayout(void);
-extern void ScrollList_SetCursorActive(void);
-extern void ScrollList_SetInputActive(void);
-extern void ScrollList_SetPageCurrent(void);
-extern void ScrollList_SetPageTotal(void);
-extern void fn_1_54566C(void);
-extern void fn_1_546FE4(void);
+extern void ScrollListBase_ClearCustomSteps(void *);
+extern void ScrollListBase_Init(u8 *, void *, s32);
+extern void ScrollListBase_InitClip(u8 *, s32);
+extern u8 ScrollListBase_IsActive(void *);
+extern void ScrollListBase_SetPosition(void *, void *);
+extern void ScrollListBase_SetVisible(void *, void *);
+extern s32 ScrollList_GetMovedFlag(void *);
+extern s32 ScrollList_IsCursorActive(const void *);
+extern s32 ScrollList_IsFocusedObject(void *, void *);
+extern s32 ScrollList_IsSliding(void *);
+extern void ScrollList_Relayout(void *);
+extern void ScrollList_SetCursorActive(void *, s32, s32);
+extern void ScrollList_SetInputActive(void *, void *);
+extern void ScrollList_SetPageCurrent(void *, u8 *);
+extern void ScrollList_SetPageTotal(s32, s32);
+extern void fn_1_54566C(void *);
+extern void fn_1_546FE4(void *);
 extern void *SeasonPracticeScrollList_Destroy(void *arg0, s32 arg1);
 extern void SeasonPracticeScrollList_Build(void *arg0);
 extern void SeasonPracticeScrollList_Update(void *arg0);
@@ -66,9 +66,6 @@ void *lbl_1_data_161C60[4] = { 0, 0, (void *)SeasonPracticeBallpark_Destroy, (vo
 
 s32 lbl_1_data_161C70 = 5;
 
-#pragma cplusplus on
-extern "C" void Math_ClearVec4(void *arg);
-#pragma cplusplus reset
 extern void *lbl_1_data_161C74[];
 extern void *SeasonPracticeIconSlide_Create(void *arg0);
 extern void fn_1_6BC870(void *arg0);
@@ -83,7 +80,6 @@ typedef void (Obj6B67B0::*Obj6B67B0Fn)();
 extern void SeasonPracticeScrollList_ClearHeaders(void *);
 extern void SeasonPracticeScrollList_AddHeader(void *, int);
 extern void Pane_SetPos(void *, void *);
-
 
 #pragma dont_inline on
 
@@ -294,7 +290,6 @@ typedef struct { u8 pad[8]; u8 l1[12][0x18]; u8 l2[0x2c][0x18]; } S6B8148;
 
 #pragma dont_inline on
 
-extern s32 SeasonPractice_GetView(s32);
 void SeasonPracticeCamera_UseView(u8 *arg0, void *arg1);
 extern u8 PackedPlayer_GetBattingSide(void *);
 extern u8 PackedPlayer_GetThrowingHand(void *);
@@ -350,8 +345,8 @@ void *SeasonPracticeScrollList_Create(void *arg0) {
     return arg0;
 }
 
-extern void CardEntryList_Destroy(void *, s32);
-extern void ScrollList_Destroy(void *, s32);
+extern void *CardEntryList_Destroy(void *, s32);
+extern void *ScrollList_Destroy(void *, s32);
 extern void CardEntryList_Add(void *, void *);
 void *SeasonPracticeScrollList_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -443,7 +438,7 @@ void SeasonPracticeHeaderIter_Next(s32 *arg0) {
     *arg0 += 1;
 }
 
-extern s32 CardEntryList_GetCount();
+extern s32 CardEntryList_GetCount(s32 *);
 void SeasonPracticeHeaderList_End(void *, void *);
 void SeasonPracticeHeaderList_End(void *arg0, void *arg1) {
     SeasonPracticeHeaderIter_Set(arg0, CardEntryList_GetCount(arg1), (s32)arg1);
@@ -570,9 +565,7 @@ int SeasonPracticeIconSlide_Destroy(int arg0, int arg1) {
 void fn_1_6BC870(void *arg0) {
 }
 
-extern void Vec_Subtract(f32 *, void *, void *);
-extern void Vec_Divide(f32 *, void *, f32);
-extern void Math_CopyVec4_F118(void *, f32 *);
+extern void Vec_Subtract(void *, void *, void *);
 extern void Vec_ScaleSelf(f32 *, f32);
 extern s32 lbl_1_data_161C70;
 typedef struct Item6BC874 { u8 a[0x10]; f32 b[4]; } Item6BC874;

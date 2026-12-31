@@ -14,6 +14,7 @@ void CreditsScreen_RemoveItem(void *, void *);
 s32 CreditsScreen_GetBatterUniform(u8 *, s32);
 void fn_1_2B9FB0(void *, s32, void *);
 void *CreditsScreen_New(void *);
+void fn_1_2B9FAC(s32);
 
 #ifdef __cplusplus
 }

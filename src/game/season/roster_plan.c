@@ -23,10 +23,13 @@
 #include "game/season/ui/team_player_info_list.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/stretch_frame.h"
+#include "game/league/league_team_entry_menu.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/ui/batter_grade_row.h"
 void *RoleMap_Create(void *arg0);
 extern int RosterPlan_AddPlayer(void *, u16);
 extern int RoleMap_GetCount(void *);
-extern int PlayerTable_GetMainPosition(int);
+extern u32 PlayerTable_GetMainPosition(u16);
 void RoleEntry_Init(void *);
 void RoleMap_Insert(void *, void *, void *, void *);
 void RosterPlan_AddPitcherHand();
@@ -36,7 +39,7 @@ void RosterPlan_UpdateCanPlay(u8 *, void *, s32);
 void *RoleMap_Destroy(void *arg0, int arg1);
 extern void ScrollList_SetCount(void *, s32, s32);
 extern void *lbl_1_data_14F5E8[];
-extern void TeamRanking_Init(void *);
+extern void *TeamRanking_Init(void *);
 void ConditionMapIter_Copy(s32 *arg0, s32 *arg1);
 s32 ConditionPool_TakeLast(void);
 void ConditionMap_Find(void *arg0, void *arg1, void *arg2);
@@ -55,11 +58,9 @@ extern u32 Condition_GetSavedEntry(void);
 extern void ConditionPool_Reset(void *arg0);
 extern void Condition_ClearAll(void);
 extern void ConditionMap_Insert(void *, void *, void *, void *);
-extern void Rotation_SetPitcher(void *arg0, u16 arg1, u32 arg2);
+extern void Rotation_SetPitcher(void *, u16, s32);
 extern u32 SavedConditions_GetEntry(s32 arg0);
 extern u32 SavedTeams_GetEntry(s32 arg0);
-extern void *Lineup_GetClubOrderRow(void *, s32, u16);
-extern void LineupRow_Copy(void *, void *);
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
 class VObj5B1B34 {
@@ -162,7 +163,7 @@ extern const s32 gLineupFillOrder[];
 extern const s32 lbl_1_rodata_3C820[];
 int Rand_TestPerMille(int);
 extern void *Memory_NewInHeap(s32, s32);
-extern void TabbedScrollList_Create(void *);
+extern void *TabbedScrollList_Create(void *);
 extern void CandidateList_Clear(void *);
 extern void *memset(void *, int, u32);
 extern void *lbl_1_data_14F530[];
@@ -262,7 +263,6 @@ public:
 };
 extern "C" void SeasonMessagePanel_SetCharacter(void *, s32);
 extern "C" void *HelpBox_New(void *, s32, s32);
-extern "C" void HelpBox_SetLines(void *, s32);
 extern "C" void HelpPane_Build(O5B1840 *arg0, void *arg1) {
     V5B19A0 *n;
     V5B19A0 *old;
@@ -468,7 +468,7 @@ struct VObj5B242C { virtual void v00(); virtual void v04(); virtual void v08(s32
 typedef struct { s32 index; u8 b; u8 pad[3]; s32 prev; s32 next; void *a; void *c; void *d; } Node5B1FA0;
 void TabPanel_BuildPages(u8 *self) {
     void TabList_Add(void *arg0);
-    s32 Window_New();
+    void *Window_New(void *);
     s32 i;
     Node5B1FA0 *node;
     ((void (*)(void *))SeasonHelp_SetControllerButton)(self);
@@ -577,7 +577,7 @@ void TabPanel_SetAllTabTexts(void *arg0, void *arg1, char *arg2, int arg3) {
 }
 #pragma optimize_for_size reset
 
-void *TabPanel_GetPage(void *arg0) {
+void *TabPanel_GetPage(void *arg0, s32 arg1) {
     void *p = TabPanel_GetTab((char *)arg0 + 0x160);
     return *(void **)(*(char **)p + 0x18);
 }
@@ -808,7 +808,7 @@ void *CandidateList_Create(void *arg0, s32 arg1) {
 #pragma opt_loop_invariants off
 #pragma opt_propagation off
 class D5B29F0 { public: virtual ~D5B29F0(); };
-extern "C" void TabbedScrollList_Destroy(void *, s32);
+extern "C" void *TabbedScrollList_Destroy(void *, s32);
 extern "C" void *lbl_1_data_14F530[];
 /* Destructor: frees every part, then the base class. */
 extern "C" void *CandidateList_Destroy(void *self, s32 flag) {
@@ -944,7 +944,7 @@ void CandidateList_SetCursorStill(u8 *arg0) {
     CursorFrame_SetStill(*(void **)(arg0 + 0x1934));
 }
 
-void CandidateList_CheckRow(u8 *arg0, s32 arg1) {
+void CandidateList_CheckRow(u8 *arg0, s32 arg1, s32 arg2) {
     *(u8 *)(arg0 + arg1 + 0x1548) = 1;
 }
 
@@ -972,14 +972,14 @@ typedef struct { s32 a, b; } It5B2E88;
 typedef struct { s32 a, b, c, d; } Iter5B2E88;
 int ScrollRangeList_Begin();
 int ScrollRangeList_End();
-int ScrollRangeListIter_NotEqual();
-int ScrollRangeListIter_Next();
-int ScrollList_AttachRowWidget();
+s32 ScrollRangeListIter_NotEqual(void *, void *);
+void ScrollRangeListIter_Next(void *);
+void ScrollList_AttachRowWidget(void *, void *, void *);
 int PlayerNameCard_ShowPlayer();
-int PlayerNameCard_ShowTeam();
-int PlayerNameCard_SetMarkVisible();
+void PlayerNameCard_ShowTeam(void *, s32);
+void PlayerNameCard_SetMarkVisible(void *, u8);
 int ScrollList_BuildVisibleRange();
-int ScrollRangeListIter_Deref();
+void *ScrollRangeListIter_Deref(void *);
 #define P(o) (*(void **)(self + (o)))
 
 void CandidateList_UpdateRows(u8 *self) {
@@ -1099,8 +1099,6 @@ void *ScrollListBase_GetBackNode(void *);
 void *ScrollListBase_GetRootNode(void *);
 void *ScrollListBase_GetContentNode(void *);
 void PageArrows_MoveIconsToLayout(void *, s32, s32 *);
-void Math_ClearVec4(void *);
-void Math_CopyVec4_F118(void *, void *);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 s32 Rect_GetHeight(void *);
@@ -1625,7 +1623,7 @@ extern "C" {
 void PlayerSearch_SetPositionFilter(void *, s32);
 void PlayerSearch_RemoveCandidate(void *, u16);
 s32 PlayerSearch_GetResultId(...);
-s32 PlayerSearch_CountCandidates(...);
+s32 PlayerSearch_CountCandidates(void *);
 void RosterPlan_SetBackupCatcher(void *, u8);
 void RosterPlan_SetBenchInfielder(u8 *, s32, u8);
 void RosterPlan_SetBenchOutfielder(u8 *, s32, u8);
@@ -1731,7 +1729,7 @@ struct Obj5B4B84 { virtual u32 v08(); virtual void v0C(); };
 struct S5B4B84 { u8 p0[0x90]; s32 x90; u8 p1[0x1bc8 - 0x94]; Obj5B4B84 obj; };
 typedef struct { u8 d[0x1ae8]; } Tmp5B4B84;
 extern "C" {
-s32 PlayerSearch_CountCandidates(...);
+s32 PlayerSearch_CountCandidates(void *);
 s32 PlayerSearch_GetResultId(...);
 void PlayerSearch_SetStaminaRange(void *, s32, s32);
 void PlayerSearch_SetPitcherType(void *, s32);
@@ -1916,7 +1914,7 @@ extern "C" s32 RosterPlan_FindBestPitcherOfType(Outer *arg0, s32 arg1) {
 extern "C" s32 PlayerSearch_GetResultId(...);
 extern "C" void fn_1_5B5264(void *arg0, s32 arg1);
 extern "C" void PlayerSearch_SetStaminaRange(void *, s32, s32);
-extern "C" s32 PlayerSearch_CountCandidates(...);
+extern "C" s32 PlayerSearch_CountCandidates(void *);
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
@@ -2221,11 +2219,11 @@ s32 RosterPlan_CountMissingMajorsFielders(u8 *arg0) {
     return d > 0 ? d : 0;
 }
 
-void PlayerSearch_CreateFiltered(void *);
-void PlayerSearch_ClearFilters(void *);
+void *PlayerSearch_CreateFiltered(void *);
+void PlayerSearch_ClearFilters(u8 *);
 void PlayerSearch_SetStaminaRange(void *, s32, s32);
 s32 PlayerSearch_ApplyFiltered(void *);
-void PlayerSearch_DestroyFiltered(void *, s32);
+void *PlayerSearch_DestroyFiltered(void *, s32);
 void RosterPlan_ListTeamPitchers(s32 *arg0, void *arg1);
 s32 RosterPlan_CountMissingMajorsPitchers(u8 *arg0) {
     s8 d = *(s32 *)(arg0 + 0x80) - RosterPlan_CountMajorsPitchers(arg0);
@@ -2400,14 +2398,14 @@ int Rand_TestPerMille(int arg0) {
     return arg0 >= Random_GetRange(0, 999) + 1;
 }
 #pragma cplusplus on
-extern "C" s32 TeamRanking_PickFielderNeed(...);
+extern "C" void *TeamRanking_PickFielderNeed(void *, s32);
 extern "C" void RosterPlan_AddCoveredKinds(void *arg0, void *arg1);
-extern "C" s32 RosterPlan_HasBenchFielder(...);
-extern "C" s32 RosterPlan_HasBenchOutfielder(...);
-extern "C" s32 RosterPlan_HasBenchInfielder(...);
+extern "C" void *RosterPlan_HasBenchFielder(void *);
+extern "C" u8 RosterPlan_HasBenchOutfielder(u8 *, u32);
+extern "C" u8 RosterPlan_HasBenchInfielder(u8 *, u32);
 extern "C" unsigned char RosterPlan_HasBackupCatcher(unsigned char *arg0);
 extern "C" u8 RosterPlan_IsPositionFilled(s32 arg0, s32 arg1);
-extern "C" s32 PlayerSearch_SetBattingSideFilter(...);
+extern "C" void PlayerSearch_SetBattingSideFilter(u8 *, s32);
 #pragma use_lmw_stmw on
 struct O5B62D0 { u8 pad[0x38]; s32 kinds[8]; };
 class V5B62D0 {
@@ -2530,10 +2528,10 @@ s32 fn_1_5B66B4(void *arg0) {
     return ((u8 *)arg0)[0x6C];
 }
 #pragma cplusplus on
-extern "C" s32 PlayerScoreList_Destroy(...);
+extern "C" void *PlayerScoreList_Destroy(void *, s32);
 extern "C" s32 fn_1_5BEDF0(...);
 extern "C" s32 PlayerRanking_SetPlayers(...);
-extern "C" s32 PlayerScoreEntry_Init(...);
+extern "C" void PlayerScoreEntry_Init(void *, u16, void *);
 #pragma use_lmw_stmw on
 class V5B66C4 { public: virtual s32 v08(); virtual s32 v0C(); };
 extern "C" s32 RosterPlan_PickFromList(void *self, void *src, s32 sort, u32 n_, s32 flag) {
@@ -2974,30 +2972,30 @@ typedef struct {
     s32 unk4;
     s32 cmp;
 } Unk85028Tree_5B7414;
-extern void ScrollListBase_ClearCustomSteps(void);
-extern void ScrollListBase_Init(void);
-extern void ScrollListBase_InitClip(void);
-extern void ScrollListBase_IsActive(void);
-extern void ScrollListBase_SetPosition(void);
-extern void ScrollListBase_SetVisible(void);
-extern void ScrollList_IsCursorActive(void);
-extern void ScrollList_IsFocusedObject(void);
-extern void ScrollList_IsSliding(void);
-extern void ScrollList_Relayout(void);
-extern void ScrollList_SetCursorActive(void);
-extern void ScrollList_SetPageCurrent(void);
-extern void ScrollList_SetPageTotal(void);
-extern void TabbedScrollList_EnterHeader(void);
-extern void TabbedScrollList_GetEvent(void);
-extern void TabbedScrollList_IsBusy(void);
-extern void TabbedScrollList_SetEnabled(void);
-extern void TabbedScrollList_ShowHeaderCursor(void);
-extern void TabbedScrollList_Update(void);
-extern void fn_1_5449E4(void);
+extern void ScrollListBase_ClearCustomSteps(void *);
+extern void ScrollListBase_Init(u8 *, void *, s32);
+extern void ScrollListBase_InitClip(u8 *, s32);
+extern u8 ScrollListBase_IsActive(void *);
+extern void ScrollListBase_SetPosition(void *, void *);
+extern void ScrollListBase_SetVisible(void *, void *);
+extern s32 ScrollList_IsCursorActive(const void *);
+extern s32 ScrollList_IsFocusedObject(void *, void *);
+extern s32 ScrollList_IsSliding(void *);
+extern void ScrollList_Relayout(void *);
+extern void ScrollList_SetCursorActive(void *, s32, s32);
+extern void ScrollList_SetPageCurrent(void *, u8 *);
+extern void ScrollList_SetPageTotal(s32, s32);
+extern void TabbedScrollList_EnterHeader(void *);
+extern s32 TabbedScrollList_GetEvent(void *);
+extern s32 TabbedScrollList_IsBusy(void *);
+extern void TabbedScrollList_SetEnabled(void *, s32);
+extern void TabbedScrollList_ShowHeaderCursor(u8 *);
+extern void TabbedScrollList_Update(void *);
+extern void fn_1_5449E4(void *);
 extern void fn_1_547984(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void * gRosterPlan;
 
 void * RoleTree_Rebalance(void * arg0, void * arg1) {
@@ -3126,7 +3124,7 @@ void Lineup_SetSavedRowWithDh(void *arg0, s32 arg1, void *arg2) {
 }
 
 /* Gives the lineup a team keeps for matches with the designated hitter. */
-void *Lineup_GetSavedWithDh(void) { return (char *)Team_GetSavedBlock() + 0x2C; }
+void *Lineup_GetSavedWithDh(void *arg0) { return (char *)Team_GetSavedBlock() + 0x2C; }
 
 void Condition_ClearAll(void) { ConditionPool_Reset(gFreeConditions); ConditionMap_Clear(gPlayerConditions); }
 
@@ -3233,7 +3231,7 @@ void Rotation_Clear(void *arg0) {
     }
 }
 
-void Rotation_SetPitcher(void *arg0, u16 arg1, u32 arg2) {
+void Rotation_SetPitcher(void *arg0, u16 arg1, s32 arg2) {
     *(u16 *)((u8 *)Team_GetSavedBlock() + arg2 * 2 + 0x50) = arg1;
 }
 
@@ -3268,7 +3266,7 @@ void Rotation_SetTurn(void *arg0, u8 arg1) {
 }
 
 /* Tells whose turn it is in a team's rotation. */
-u8 Rotation_GetTurn(void) {
+u8 Rotation_GetTurn(void *arg0) {
     return ((u8 *)Team_GetSavedBlock())[0xA8];
 }
 
@@ -3278,7 +3276,7 @@ void Team_SetTactics(void *arg0, void *arg1) {
 }
 
 /* Gives a team's tactics, the orders the machine follows in its matches. */
-void *Team_GetTactics(void) {
+void *Team_GetTactics(s32 arg0) {
     return Team_GetSavedBlock();
 }
 
@@ -3297,7 +3295,7 @@ void Player_SetAbsence(void *arg0, u32 *arg1) {
 }
 
 extern u8 *Player_FindConditionEntry(void *);
-u32 Player_GetAbsence(void *arg0) {
+s32 Player_GetAbsence(void *arg0) {
     return Condition_GetAbsence((u32 *)(Player_FindConditionEntry(arg0) + 4));
 }
 

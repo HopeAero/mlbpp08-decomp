@@ -19,6 +19,7 @@
 #include "game/success/success_window.h"
 #include "game/success/training_cards.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/picture_group.h"
 
 /* a picture and the place where it is drawn */
 typedef struct PictureAt { u32 picture; f32 x; f32 y; } PictureAt;
@@ -62,12 +63,11 @@ struct VObj1CCB34 { virtual ~VObj1CCB34(); virtual void vf0C(); virtual void vf1
 extern u8 *gGameState;
 extern const f32 lbl_1_rodata_14D08;
 extern const f32 lbl_1_rodata_14D0C;
-extern s32 Layout_CopyPoint(f32 *, s16 *);
-extern void Pane_SetPos(void *, f32 *);
+extern void Pane_SetPos(void *, void *);
 extern void Pane_SetRoot();
 
 extern u8 *gMatch;
-extern void Pane_Create(void *);
+extern void *Pane_Create(void *);
 
 extern void *Task_Start(void *, void *, s32);
 extern u8 lbl_1_bss_BA58[];
@@ -240,14 +240,7 @@ static inline void *createTextInline(void *arg0, void *arg1, s16 *color) {
 
 struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
-typedef struct {
-    fn_1_1B8064_pmf pmf;
-    u8 ret;
-    u8 restore;
-    u8 pad[6];
-} fn_1_1B8064_entry;
 /* Copies the entry's handler to out; the caller passes the id too, but it isn't used. */
-extern "C" void fn_1_1B812C(fn_1_1B8064_pmf *out, fn_1_1B8064_entry *entry, u16 id);
 #pragma scheduling once
 #pragma dont_inline off
 
@@ -388,9 +381,9 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 
 /* pieces of the scroll bar image: [vertical, horizontal][first end, middle, last end] */
 
-f32 Pane_SetX(void *);
+void Pane_SetX(void *, f32);
 
-f32 Pane_SetY(void *);
+void Pane_SetY(void *, f32);
 
 #pragma opt_propagation off
 
@@ -407,9 +400,6 @@ f32 Pane_SetY(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-#pragma cplusplus on
-extern "C" void Fade_StartTo(f32);
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -418,7 +408,6 @@ extern "C" void Fade_StartTo(f32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Fade_StartTo(f32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -522,7 +511,6 @@ extern s32 SuccessStatusPanel_Get();
 
 void *SuccessStage_Get(void);
 
-extern void Fade_StartTo(f32);
 extern s32 SuccessStage_IsReady(void *);
 extern void SuccessMap_Show(void *, s32);
 extern void SuccessDate_Show(u8 *);
@@ -879,8 +867,7 @@ namespace q1CAEFC { extern "C" struct G1CAEFC lbl_1_bss_BA58; }
 
 #pragma dont_inline on
 typedef struct { f32 r, g, b, a; } __attribute__((aligned(16))) C1CB218;
-extern s32 Fade_SetOpacity(void);
-extern s32 Fade_SetSeconds(void);
+extern s32 Fade_SetOpacity(f32);
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) O1CB218;
 #define FADE(col, a, b, c, d) Math_CopyFourFloats(&o, Math_SetFourFloats(&col, a, a, a, a)); ((void (*)(void *))Fade_SetColorVector)(&o); ((void (*)(f32))Fade_SetOpacity)(b); ((void (*)(f32))Fade_SetSeconds)(c); Fade_StartTo(d);
 
@@ -1075,7 +1062,6 @@ void* SuccessStage_Destroy(void* arg0, int arg1) {
 
 /* Forgets the event or a loader when it closes. */
 void SuccessStage_ForgetChild(void *arg0, void *arg1) {
-    extern s32 fn_1_B84E0(void *);
     extern void *Task_GetCaller(void);
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
@@ -2191,7 +2177,7 @@ extern "C" s32 SuccessDate_Update(void *arg0) {
 /* Moves the date sign up or down to make room for the ability plate. */
 void SuccessDate_SetHeight(u8 *arg0, s32 arg1, s32 arg2)
 {
-    f32 Pane_SetY(void *);
+    void Pane_SetY(void *, f32);
     void *obj = M2C_FIELD(arg0, void **, 0xE8);
     s16 value;
 

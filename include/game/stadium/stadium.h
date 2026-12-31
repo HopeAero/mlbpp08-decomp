@@ -40,6 +40,21 @@ s32 FenwayPark_Open(s32, s32, s32);
 s32 BullpenStadium_Open(s32, s32, s32);
 void *StadiumView_Destroy(void *, s32);
 void StadiumView_SetLayers(void *, void *);
+s32 Stadium_RunStep(void *, s32 *);
+void Stadium_FreeSecondLoad(void *);
+void Stadium_WaitFiles(void *);
+void Stadium_RestoreForReplay(void *, void *);
+u8 Stadium_GetLightSet(void *);
+s32 Stadium_GetBenchSeatCount(void *, s32);
+void Stadium_GetLeftFoulPole(void *, void *);
+void Stadium_GetRightFoulPole(void *, void *);
+void Stadium_StartSideChange(void *);
+void Stadium_EndSideChange(void *);
+void Stadium_SetTimeOfDay(void *, s32, s32, void *);
+void Stadium_GetViewPlane(f32 *, void *, s32);
+void Stadium_LoadLightSets(void *);
+void Stadium_LoadTurfDetail(void *);
+s32 Stadium_IsHomeTeamBatting(void *);
 
 #ifdef __cplusplus
 }

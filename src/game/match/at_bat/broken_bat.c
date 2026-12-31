@@ -2,7 +2,6 @@
 #include "common.h"
 #include "pair.h"
 #include "game/match/announcer.h"
-#include "game/match/at_bat/broken_bat.h"
 #include "game/match/field/fielder_speed_and_look.h"
 #include "game/match/field/play_calls.h"
 #include "game/league/league_info_menus.h"
@@ -10,6 +9,18 @@
 #include "game/model/model.h"
 #include "game/roster/packed_player.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/match/field/fielder_motion.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void Bat_StartLoose(void);
+void Bat_UpdateLoose(void);
+void Player_GetOtherPosition(u8 *, u8);
+#ifdef __cplusplus
+}
+#endif
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -99,7 +110,6 @@ extern void (*gBrokenBatFuncs[])(void);
 extern const f32 lbl_1_rodata_28F40[];
 typedef struct Ent3FB { u8 a : 5; u8 b : 3; } Ent3FB;
 typedef struct Obj3FB { u8 pad0[0x90]; u8 f90; u8 pad91[0x17]; Ent3FB ent[1]; } Obj3FB;
-extern void Math_ClearVec4(void *);
 
 extern f32 lbl_1_rodata_28DD8[];
 extern const f32 lbl_1_rodata_28DDC[];
@@ -932,14 +942,14 @@ u32 Player_GetPitchType(Obj3FB *arg0, u32 arg1) {
 }
 
 /* Sets which pitch a pitcher has in one of his places. */
-void Player_SetPitchType(Obj3FB *arg0, u32 arg1, s32 arg2) {
+void Player_SetPitchType(Obj3FB *arg0, s32 arg1, s32 arg2) {
     if (arg1 != 0) {
         ((Ent3FB *)(arg1 + (s32)arg0 + 0xA8))->a = arg2;
     }
 }
 
 /* Tells how good one of a pitcher's pitches is, 1 to 7; that of the fastball comes from his speed. */
-u8 Player_GetPitchLevel(u8 *arg0, u32 arg1) {
+u8 Player_GetPitchLevel(u8 *arg0, u8 arg1) {
     u8 v;
     u8 e;
     if (arg1 > 12) {
@@ -1094,9 +1104,7 @@ void Bat_StartLoose(void) {
     F(0x302C) = Rand_Range(0x167);
 }
 #pragma fp_contract off
-void Math_GetDirVector(u16, f32 *, f32 *);
 void Fielder_ShowTroubleMark(u8);
-void Fielder_PlayHitByBatMotion(u8);
 #define C gField
 #define F(o) (*(f32 *)(C + (o)))
 #define H (*(u16 *)(C + 0x305A))

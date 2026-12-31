@@ -11,6 +11,8 @@ extern "C" {
 s32 GameState_Allocate(void);
 void GameState_Free(void);
 u8 Match_GetGameMode_6D3988(void);
+void *CheerTask_New(void *, void *, void *);
+void CheerTask_TryShow(void *);
 
 #ifdef __cplusplus
 }

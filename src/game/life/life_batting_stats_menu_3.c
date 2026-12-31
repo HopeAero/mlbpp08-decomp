@@ -15,8 +15,8 @@
 #include "game/season/ui/season_screen.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "game/ui/batter_grade_row.h"
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
-void Math_CopyVec4_F118(void *, void *);
 void Screen_AddTitleAt(void *, f32, f32, s32, s32);
 extern void SurfBuilder_AddFromFile(s32, s32, s32);
 #pragma cplusplus on
@@ -25,8 +25,6 @@ extern "C" void Screen_Update(void *);
 void LifeContactMenu_Build(void *);
 extern void CursorFrame_FitPictureFromFile(void *, s32, void *, s32);
 extern void *CursorFrame_New(s32, s32);
-extern void Math_ClearVec4(void *);
-void Math_ClearVec4(void *);
 extern void SeasonScreen_Build(void *);
 #pragma cplusplus on
 class Obj425D84 {
@@ -80,16 +78,16 @@ extern "C" s32 ListCursor_MoveRight(void *);
 #pragma opt_common_subs off
 #pragma fp_contract off
 #pragma ppc_iro_level 0
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
 
 #pragma pop
 
@@ -241,7 +239,7 @@ void LifeContactMenu_BuildStep(void *arg0) {
 #pragma cplusplus on
 extern "C" s32 LifeContactPanel_AreFacesReady(void *);
 extern "C" void LifeContactPanel_SetFaceVisible(void *, s32, u8);
-extern "C" void LifeContactPanel_SetFollowsCursor(void *, s32);
+extern "C" void LifeContactPanel_SetFollowsCursor(void *, u8);
 extern "C" void LifeContactMenu_PlaceCursor(u8 *);
 /* Handles the three buttons above the contacts: items, property and friends. */
 extern "C" void LifeContactMenu_Update(Obj427380 *arg0) {
@@ -295,7 +293,6 @@ extern "C" void LifeContactMenu_Update(Obj427380 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Math_ClearVec4(void *);
 extern "C" s32 SurfBuilder_Build(s32, s32);
 extern "C" s32 SurfBuilder_Create(s32);
 extern "C" void Screen_AttachNode(void *, s32);
@@ -311,7 +308,7 @@ public:
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec427C2C;
 /* Builds the screen of friends and acquaintances: panel with tabs, three buttons and cursor. */
 extern "C" void LifeContactMenu_Build(void *self_) {
-    extern void *LifeContactPanel_New(void *, void *, s32);
+    extern void *LifeContactPanel_New(void *, void *, void *);
     extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
     extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
     extern void Vec_Subtract(void *, void *, void *);

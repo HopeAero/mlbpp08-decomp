@@ -20,6 +20,8 @@
 #include "game/success/success_window.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
+#include "engine/2d/picture_group.h"
+#include "game/system/mode_checks_and_memory.h"
 extern void *SuccessPage_CreateButton(void *, void *, void *, u32, s32);
 extern u8 lbl_1_bss_BA58[];
 #pragma cplusplus on
@@ -38,8 +40,7 @@ struct Flags138 { u8 pad : 2; u8 b2 : 1; u8 rest : 5; };
 struct Flags2C2D { u8 pad : 1; u8 b : 2; u8 rest : 5; };
 extern const f32 lbl_1_rodata_14D08;
 extern const f32 lbl_1_rodata_14D0C;
-extern s32 Layout_CopyPoint(f32 *, s16 *);
-extern void Pane_SetPos(void *, f32 *);
+extern void Pane_SetPos(void *, void *);
 
 extern u8 *gMatch;
 
@@ -224,14 +225,7 @@ static inline void *createTextInline(void *arg0, void *arg1, s16 *color) {
 
 struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
-typedef struct {
-    fn_1_1B8064_pmf pmf;
-    u8 ret;
-    u8 restore;
-    u8 pad[6];
-} fn_1_1B8064_entry;
 /* Copies the entry's handler to out; the caller passes the id too, but it isn't used. */
-extern "C" void fn_1_1B812C(fn_1_1B8064_pmf *out, fn_1_1B8064_entry *entry, u16 id);
 #pragma scheduling once
 #pragma dont_inline off
 
@@ -387,9 +381,6 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 #pragma dont_inline on
 
 #pragma dont_inline reset
-#pragma cplusplus on
-extern "C" void Fade_StartTo(f32);
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -398,7 +389,6 @@ extern "C" void Fade_StartTo(f32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Fade_StartTo(f32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -503,7 +493,6 @@ typedef struct { f32 scale; u16 base; s16 x; s16 y; } CursorKind17188;
 
 #pragma dont_inline reset
 
-extern void Fade_StartTo(f32);
 #pragma cplusplus on
 struct Bits1C19D0 { u8 a : 1, b : 4, c : 1, d : 2; };
 struct G1C19D0 {
@@ -875,30 +864,27 @@ void* SuccessCongrats_Destroy(void* arg0, int arg1) {
 #pragma dont_inline on
 void SuccessCongrats_Show(u8 *, int);
 typedef struct { f32 r, g, b, a; } __attribute__((aligned(16))) C1CB218;
-extern s32 Fade_SetOpacity(void);
-extern s32 Fade_SetSeconds(void);
+extern s32 Fade_SetOpacity(f32);
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) O1CB218;
 #define FADE(col, a, b, c, d) Math_CopyFourFloats(&o, Math_SetFourFloats(&col, a, a, a, a)); ((void (*)(void *))Fade_SetColorVector)(&o); ((void (*)(f32))Fade_SetOpacity)(b); ((void (*)(f32))Fade_SetSeconds)(c); Fade_StartTo(d);
-extern void ControlMenu_Build(void);
-extern void ControlMenu_Confirm(void);
-extern void ControlMenu_Update(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
+extern void ControlMenu_Build(void *);
+extern void ControlMenu_Confirm(void *);
+extern void ControlMenu_Update(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
 extern void SuccessCongrats_Build(u8 *arg0);
 extern void SuccessCongrats_DestroyParts(u8 *arg0);
 extern void SuccessCongrats_Release(void);
 extern s32 SuccessCongrats_Update(u8 *self);
 extern void* SuccessControlMenu_Destroy(void* arg0, int arg1);
 extern void SuccessControlMenu_LoadFiles(void *arg0);
-extern void SuccessPage_Release(void);
-extern void SuccessPage_Update(void);
 extern void fn_1_1CB89C(void);
 extern void fn_1_2B22C8(void);
 extern void fn_1_2B22CC(void);
@@ -1072,7 +1058,7 @@ extern s32 lbl_1_data_473BC[];
 void fn_1_1CB89C(void) {
 }
 
-extern void ControlMenu_Destroy(void*, int);
+extern void *ControlMenu_Destroy(void *, s32);
 /* Closes the controller settings of Success. */
 void* SuccessControlMenu_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { ControlMenu_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
@@ -1105,7 +1091,7 @@ s32 SuccessMatch_GetStadium(void) {
 }
 
 /* Gives the home stadium of a Success team. */
-s32 SuccessMatch_GetTeamStadium(s32 arg0) {
+u8 SuccessMatch_GetTeamStadium(u8 arg0) {
     s32 ret = 0x26;
     switch (arg0) {
     case 0x43:
@@ -1160,7 +1146,6 @@ static inline s32 fn_1_1CBA84_isMode34(void) {
 }
 
 s32 fn_1_1CBA60(void) {
-    M2C_UNK Match_IsSuccessMode();
     Match_IsSuccessMode();
     return 0;
 }
@@ -1230,7 +1215,7 @@ s16 SuccessMatch_GetPracticeCount(void) {
 }
 
 /* Finds a player of the team by his number: oneself or one of the forty mates. */
-u8 *SuccessMates_FindPlayer(u32 arg0) {
+u8 *SuccessMates_FindPlayer(u16 arg0) {
     u8 *p;
     u8 *result = 0;
     s32 i;

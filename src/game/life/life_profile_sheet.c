@@ -15,6 +15,8 @@
 #include "game/roster/pitch_chart.h"
 #include "game/sound/commentary.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 struct SeqOwner41D334 { u8 pad0; };
@@ -31,10 +33,7 @@ extern void LifePrizeRowHolder_Set(void *, void *);
 extern void *LifePrizeRowHolder_Access(void *);
 extern void Vec_AddSelf(void *, void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Layout_LoadPoint(f32 *, s32, s32);
-extern void Math_ClearVec4(void *);
-extern void Math_CopyVec4_F118(void *, void *);
-extern s32 Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 extern void LifeProfileSheet_MeasureRows(u8 *);
 extern void LifeProfileSheet_BuildProfileTitle(void *);
 extern void LifeProfileSheet_BuildOrigin(u8 *);
@@ -792,8 +791,8 @@ extern "C" void LifePrizeRowHolder_Set(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 void * lbl_1_data_13CEC8[16] = {
     0, 0, (void *)LifeProfileSheet_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

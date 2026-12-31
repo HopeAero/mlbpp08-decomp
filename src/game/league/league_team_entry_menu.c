@@ -15,6 +15,10 @@
 #include "game/menu/keyboard.h"
 #include "game/roster/pitch_chart.h"
 #include "game/sound/voice_team_menu.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/edit/look_preview.h"
+#include "game/match/hud/pause_stats.h"
+#include "game/roster/player_table.h"
 typedef struct S3AEEF4 {
     u8 b00, b01, b02, pad03;
     u16 h04, h06, h08, h0A, h0C, h0E, h10, h12, h14, h16, h18, h1A, h1C, h1E;
@@ -228,7 +232,6 @@ extern s32 LeagueTeam_IsCpu(s32);
 
 #pragma dont_inline reset
 
-extern void LeagueTeamRoster_Destroy(void *, int);
 extern void LeagueTeamRoster_Fill(void *, s32);
 
 #pragma use_lmw_stmw on
@@ -1034,7 +1037,6 @@ void League_LowerConditionCounters(void *arg0) {
 #pragma use_lmw_stmw reset
 
 void Condition_SetListDays(F3AED8C *arg0, s32 arg1) {
-    extern u32 Math_LimitTop(s32, s32);
     arg0->v = Math_LimitTop(arg1, 0x3F);
 }
 
@@ -1179,7 +1181,6 @@ typedef struct E3AF120 {
 void LeagueTeam_SetupLineups(void *p) {
     void LineupRow_Copy(Unk3AF35C *__restrict dst, Unk3AF35C *__restrict src);
     s32 *Lineup_GetClubOrderRow(u8 *p, s32 i, u16 j);
-    s32 PlayerTable_GetId();
     s32 Lineup_GetTeamOrders();
     s32 kind;
     kind = ((s32 (*)(void *))LeagueTeam_GetTeamId)(p);
@@ -1256,14 +1257,9 @@ void LineupRow_Copy(Unk3AF35C *__restrict dst, Unk3AF35C *__restrict src)
 void LeagueTeam_SetupRotation(void *arg0)
 {
     u8 *Arrange_GetTeam(u32 arg0);
-    s32 PlayerNumberList_Destroy();
     void Roster_SetSlotPitcherRole(Unk3AF584 *p, u32 v);
-    s32 PlayerNumberList_GetAt();
-    s32 PlayerNumberList_GetCount();
-    s32 Roster_ListStarters();
-    s32 PlayerNumberList_Create();
     s32 Roster_GetSlotPitcherRole();
-    s32 PlayerTable_GetMainPosition();
+    u32 PlayerTable_GetMainPosition(u16);
     u8 buf[0x27C0];
     u8 list[0x60];
     u16 id;
@@ -1349,9 +1345,9 @@ extern u8 *Arrange_GetTeam(u32 arg0);
 
 typedef struct { s32 a, b, c, d; } V3B0594 __attribute__((aligned(16)));
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 
 #pragma cplusplus off
 #pragma cplusplus reset

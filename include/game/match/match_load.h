@@ -15,6 +15,8 @@ void *MatchLoad_IsInQuickPlay(s32 *);
 s32 fn_1_301D38(s32 *);
 s32 fn_1_301D40(s32 *);
 void *MatchLoad_CreateNode(void *);
+void *MatchLoad_Open(void *, void *, s32);
+s32 MatchLoad_GetEnd(void *);
 
 #ifdef __cplusplus
 }

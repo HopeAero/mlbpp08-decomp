@@ -13,6 +13,8 @@ s32 SeasonOwnPartPanel_HasMoved(void *);
 void QuickTurnMenu_ReloadOptions(void *);
 void QuickTurnMenu_GetPlayerId(void *);
 void QuickTurnMenu_SetButtonFocus(void *, s32);
+void *QuickTurnMenu_New(void *, void **);
+void QuickTurnMenu_SetStill(void *, s32);
 
 #ifdef __cplusplus
 }

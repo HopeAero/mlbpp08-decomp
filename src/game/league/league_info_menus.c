@@ -30,6 +30,10 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/glyph_text.h"
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
@@ -185,7 +189,7 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
 }
 #pragma pop
 
-extern s32 Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 extern s32 League_GetTeamCount(void *);
 extern void fn_1_14348(void *);
 extern void CursorFrame_SetStill(void *, s32);
@@ -242,7 +246,7 @@ extern void *LeagueTeamPicker_New(void *, void *, s32);
 extern void TeamPicker_SetPos(void *, void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void *memset(void *, int, u32);
-extern void fn_1_CD830(void *, s32);
+extern void *fn_1_CD830(void *, s32);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern __declspec(section ".data") u32 gSavedTeams;
@@ -604,7 +608,7 @@ void *LeagueInjuryScreen_New(void *arg0) {
 }
 
 extern void *LeagueInjuryList_Create(void *);
-extern void SlideGroup_Create(void *);
+extern void *SlideGroup_Create(void *);
 extern void LeagueInjuryScreen_SetDay(void *, s32);
 extern void LeagueInjuryList_ClearAll(void *);
 extern void LeagueInjuryScreen_FillList(void *);
@@ -856,7 +860,7 @@ extern "C" void LeagueInjuryScreen_Leave(void *arg0) {
 extern "C" {
 void *Screen_GetLayer(s32, s32);  
 void *Picture_AddFromFile(void *, s32, u32, s32); void *HelpBox_New(void *, s32, s32);
-void HelpBox_SetLines(void *, s32); void NumberText_SetAlign(void *, s32);
+ void NumberText_SetAlign(void *, s32);
 void *LeagueTeamNamePlate_New(void *, s32, s32, s32); void LeagueTeamNamePlate_SetBackByIndex(void *, s32); void LeagueTeamNamePlate_SetTeam(void *, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);  
   void NumberText_SetValue(s32, s32, s32, s32);
@@ -877,20 +881,20 @@ u32 lbl_1_data_129CC8 = 0x40000058;
 u32 lbl_1_data_129CCC = 0x40000054;
 u32 lbl_1_data_129CD0 = 0x40000050;
 #define P(o) (*(void **)(self + (o)))
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_WaitFiles(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_WaitFiles(void *);
 extern "C" void SeasonScreen_Refresh(void *);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -1009,8 +1013,7 @@ extern "C" void LeagueInjuryScreen_ShowHeading(u8 *arg0, s32 arg1) {
 #pragma dont_inline on
 extern "C" {
 extern "C" void *LeagueInjuryList_GetAt(void *); void *Text_GetSeasonText(s32, s32); void HelpBox_SetText(void *, void *);
-extern "C" void GlyphText_Create(void *); void GlyphText_Destroy(void *, s32); void GlyphText_Clear(void *); void GlyphText_AppendString(void *, void *);
-extern "C" void *GlyphText_GetString(void *); void GlyphText_AppendGlyph(void *, s32); void *Text_FormatNumber(s32);
+  void *Text_FormatNumber(s32);
 }
 extern const s32 lbl_1_rodata_27F38[15] ;
 void LeagueInjuryScreen_ShowText(void * self_, s32 idx) {
@@ -1057,7 +1060,6 @@ extern "C" s32 MatchPlayerRecordCache_GetRecord(u8 *, s32);
 extern "C" u32 Condition_GetInjuryDays(u32 *);
 extern "C" u16 *PlayerTable_GetSavedName(s32);
 extern "C" u16 *Text_GetShortenedName(u16 *);
-extern "C" s32 Memory_Sort(void *, u32, s32, void *);
 extern "C" s32 LeagueInjuryList_Add(void *);
 extern "C" int LeagueInjuryScreen_CompareEntries(int *, int *);
 extern "C" void LeagueInjuryScreen_FillList(void *arg0) {
@@ -1558,7 +1560,7 @@ extern "C" s32 ScrollList_DidSelectionChange(void *);
 extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
 extern "C" s32 Input_IsDeletePressed(s32);
-extern "C" s32 Input_IsDataPressed(s32);
+extern "C" s32 Input_IsDataPressed(void *);
 extern "C" void LeagueInfoMenu_PreviousTeam(void *);
 extern "C" void LeagueInfoMenu_NextTeam(void *);
 extern "C" void LeagueInfoMenu_ReverseOrder(void *);
@@ -1609,7 +1611,6 @@ void LeagueInfoMenu_WaitTeamChange(void *arg0) {
 }
 
 void LeagueInfoMenu_StartListSlide(void *arg0) {
-    extern void *Screen_GetTransitions(void *);
     extern void *ScrollListBase_GetLayerNode(void *, s32);
     extern void *GridScrollList_GetNode(void *);
     extern void SlideGroup_StartAll(void *, void *, s32, s32, s32);
@@ -1629,7 +1630,6 @@ void LeagueInfoMenu_StartListSlide(void *arg0) {
 }
 
 void LeagueInfoMenu_UpdateListSlide(void *arg0) {
-    extern void *Screen_GetTransitions(void *);
     extern void SlideGroup_Update(void *);
     extern void LeagueInfoMenu_ShowTab(void *, s32);
     extern void LeagueInfoMenu_SetCursorsStill(void *, s32);
@@ -1900,7 +1900,7 @@ struct Item3950D4 {
     s32 pos;
     void *data;
 };
-extern "C" void TeamPlayerStatsList_AppendPlayerRow(void *, Item3950D4 *);
+extern "C" void TeamPlayerStatsList_AppendPlayerRow(void *, void *);
 struct Obj3950D4A {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -1940,7 +1940,6 @@ struct Self394EE0 {
     Ent394EE0 ents[1];
 };
 extern "C" u8 PackedPlayer_GetPitchType(void *, u8);
-extern "C" u8 PackedPlayer_GetPitchLevel(void *, u8);
 extern "C" void TeamPitchList_AppendPlayerRow(void *, void *);
 typedef struct Table394EE0_1 { s32 v[15]; } Table394EE0_1;
 extern Table394EE0_1 lbl_1_rodata_27FA8;
@@ -2030,7 +2029,7 @@ void LeagueInfoMenu_BuildBoard(void *p) {
     }
 }
 
-extern "C" void *Math_SetPoint(void *, f32, f32);
+extern "C" void Math_SetPoint(void *, f32, f32);
 extern "C" void TabbedScrollList_InitHeader(u32, void *, void *, void *, s32, s32, s32);
 extern "C" s32 lbl_1_data_129E20[];
 struct VObj395510 {

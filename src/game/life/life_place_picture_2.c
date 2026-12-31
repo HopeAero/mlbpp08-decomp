@@ -44,7 +44,7 @@ void *SeasonSaveReader_Get(void);
 void SeasonSaveReader_StartCheck(void *, int);
 
 void SceneList_Add(void *, void *);
-extern void PlainScreen_Destroy(void *, int);
+extern void *PlainScreen_Destroy(void *, s32);
 extern u8 lbl_1_bss_1DA28[8];
 typedef struct Unk4A2C8C {
     u32 year : 8;
@@ -54,8 +54,8 @@ typedef struct Unk4A2C8C {
     u16 unk4;
     u8 unk6;
 } Unk4A2C8C;
-extern Unk4A2C8C *Life_GetTitleEntry(s32);
-extern void Life_AddTitleEntry(Unk4A2C8C *);
+extern void *Life_GetTitleEntry(s32);
+extern void Life_AddTitleEntry(void *);
 extern s32 Season_GetYear(void *);
 extern s32 Season_GetMonth(void *);
 extern s32 Season_GetDayOfMonth(void *);
@@ -108,7 +108,7 @@ int LifeCareerCheck_HasCareer(void) {
 
 extern void *lbl_1_data_13C8E8[4];
 extern void *lbl_1_bss_1DA30;
-void SceneList_Create(void *);
+void *SceneList_Create(void *);
 void *SceneList_Clear(void *);
 typedef struct Unk498C58 {
     void *vtable;
@@ -126,7 +126,7 @@ void* LifeCareerCheck_New(void *arg0) {
     return p;
 }
 
-extern void PlainScreen_Create(void *);
+extern void *PlainScreen_Create(void *);
 extern void *lbl_1_data_13C814[53];
 /* Gives the short screen that looks for a saved MLB Life career its starting values. */
 void *LifeCareerCheck_Create(void *arg0) {
@@ -154,7 +154,7 @@ void LifeCareerCheck_Release(void *arg0) {
     fn_1_78780(arg0);
 }
 
-extern s32 SeasonSaveReader_IsOpen();
+extern s32 SeasonSaveReader_IsOpen(void);
 s32 SeasonSaveLoader_HasPastFile(u8 *arg0);
 void LifePastCheck_SetHasPlayers(u8 arg0);
 
@@ -186,7 +186,7 @@ extern "C" s32 LifeCareerCheck_Update(void *arg0) {
 #pragma cplusplus reset
 
 extern u8 lbl_1_bss_1DA29[8];
-void LifePastFile_Open(void *, s32);
+void *LifePastFile_Open(void *, s32);
 void *LifePastFile_Get(void);
 void LifePastFile_StartLoad(void *, s32);
 /* Tells if the save also has the file of retired players. */
@@ -361,7 +361,7 @@ void *LifeSceneQueue_Create(void *arg0) {
 }
 #pragma dont_inline reset
 
-void SceneList_Destroy(void *, s32);
+void *SceneList_Destroy(void *, s32);
 /* Deletes the queue of the next screens of MLB Life and what it holds. */
 void *LifeSceneQueue_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
@@ -482,20 +482,20 @@ void LifeSceneQueue_AddDayChange(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_RunState(void);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_RunState(void *);
 extern "C" void fn_1_7877C(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_78784(void);
-extern "C" void Screen_StartLeave(void);
-extern "C" void Screen_EndLeave(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_OpenSheet(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_GoToNextScene(void);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void fn_1_78784(void *);
+extern "C" void Screen_StartLeave(void *);
+extern "C" void Screen_EndLeave(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_OpenSheet(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_GoToNextScene(void *);
 void *lbl_1_data_13C740[53] = {
     0, 0, (void *)LifePastCheck_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)LifePastCheck_Release, (void *)fn_1_7877C, (void *)Screen_AreFilesReady, (void *)fn_1_230268,

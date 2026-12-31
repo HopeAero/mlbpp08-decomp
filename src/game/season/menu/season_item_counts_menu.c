@@ -17,12 +17,13 @@
 #include "game/season/ui/season_screen.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct Ptmf550B68 {
     u8 pad[0x2B98];
     void (Ptmf550B68::*pmf)();
 };
-extern "C" void Screen_Update();
+extern "C" void Screen_Update(void *);
 class Del55AC9C { public: virtual ~Del55AC9C(); };
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -30,7 +31,6 @@ extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 #pragma cplusplus reset
 extern void *lbl_1_data_146F50[];
-extern void Math_ClearVec4(void *);
 void *SeasonItemCountsMenu_Create(void *);
 typedef struct Unk435214 {
     s32 unk0;
@@ -274,7 +274,7 @@ void SeasonItemCountsMenu_InstallStepMethod(void *__restrict arg0, void *__restr
 #pragma opt_optimizecontrolflow off
 typedef struct { f32 v[4]; } V550C40 __attribute__((aligned(16)));
 void SeasonItemCountsMenu_SetStep(void *arg0, s32 arg1);
-void *SeasonMessagePanel_SetMessageText(u8 *, void *);
+void *SeasonMessagePanel_SetMessageText(void *, void *);
 void *Text_GetSeasonText(s32, s32);
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
@@ -554,8 +554,6 @@ void *ScrollPageCounter_New(void *);
 void ScrollPageCounter_SetPositions(void *, s32, s32 *);
 void ScrollPageCounter_SetTotal(void *, s32);
 void SeasonMessagePanel_SetCharacter(void *, s32);
-void Math_CopyVec4_F118(void *, void *);
-void Picture_SetRenderState(void *, void *);
 void *Picture_AddFromFile(void *, s32, s32, s32);
 }
 #pragma dont_inline on
@@ -643,21 +641,21 @@ extern "C" void SeasonItemCountsMenu_BuildPageControls(Screen550 *self) {
 
 #pragma dont_inline on
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_Init(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_Init(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

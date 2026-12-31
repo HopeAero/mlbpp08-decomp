@@ -37,7 +37,6 @@
 #include "game/quick_play/mini_match_pitch.h"
 #include "game/quick_play/quick_life_panel.h"
 #include "game/quick_play/quick_pause_menu.h"
-#include "game/quick_play/quick_play_screen.h"
 #include "game/quick_play/quick_turn_menu.h"
 #include "game/roster/pitch_list.h"
 #include "game/roster/player_code.h"
@@ -47,6 +46,26 @@
 #include "game/stadium/stadium_map_picture.h"
 #include "game/success/success_congrats.h"
 #include "game/ui/runs_flip.h"
+#include "engine/2d/picture_anim.h"
+#include "engine/2d/picture_group.h"
+#include "engine/gfx/camera.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/match/at_bat/at_bat_input.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/pitching_practice_panel.h"
+#include "game/menu/ability_plate.h"
+#include "game/season/player_generator.h"
+#include "game/system/step_stack.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *QuickPlayScreen_Create(void *, void *, void *);
+u8 fn_1_5097C4(u8 *);
+#ifdef __cplusplus
+}
+#endif
 
 #pragma cplusplus on
 struct V4F0F40 {
@@ -139,17 +158,12 @@ public:
 };
 #pragma cplusplus reset
 extern void QuickPlay_CopyView(void);
-extern void Camera_SetClearsColor(void *, s32);
 extern void MenuBackground_GetColor(f32 *);
-extern void Camera_SetClearColor(void *, f32 *);
 extern void *MenuBackground_New(void *, void *);
 extern u8 *gGameState;
-extern void *Layout_ResolveRows(s32, u32);
 extern s32 fn_1_233064(void *, s32, void *, void *);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Load(void *, s32, u32);
-extern void PictureGroup_SetRoot(void *, s32);
 extern void PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
@@ -184,7 +198,7 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void SlideGroup_Create(void *);
+extern void *SlideGroup_Create(void *);
 #pragma cplusplus on
 class V4FDA24 {
 public:
@@ -249,7 +263,7 @@ extern s32 Player_GetTeam(u16);
 
 #pragma dont_inline reset
 
-extern int Season_IsSpringTraining(void);
+extern s32 Season_IsSpringTraining(void *);
 
 #pragma cplusplus on
 struct Obj510E48 {
@@ -495,7 +509,6 @@ void Picture_SetData(void *, s32);
 
 #pragma cplusplus reset
 
-extern void Math_ClearVec4(void *);
 
 #pragma cplusplus on
 #pragma inline_depth (8)
@@ -586,7 +599,7 @@ static inline void SafeDelete502128(VObj502128 *&p) {
 void *Picture_Create(void *);
 
 extern s32 Input_IsCancelPressed(s32);
-extern s32 Input_IsDataPressed(s32);
+extern s32 Input_IsDataPressed(void *);
 extern void PlayerSheet_ShowPlayer(void *, void *);
 
 extern s32 Input_IsAcceptPressed(s32);
@@ -764,8 +777,7 @@ void QuickPlayScreen_SetState(u8 *__restrict arg0, void *__restrict arg1) {
     dst[2] = src[2];
 }
 
-extern s32 fn_1_B84E0(void *);
-u8 fn_1_506668(u8 *arg0) {
+s32 fn_1_506668(u8 *arg0) {
     return arg0[0x28c];
 }
 
@@ -965,7 +977,7 @@ extern "C" void QuickPlayScreen_Release(u8 *arg0) {
 State_5065C8 state143888 = { 0, -1, (s32)fn_1_5065C8 };
 /* Quick play screen: takes the darkness away and lists the files of teams and stadium. */
 void QuickPlayScreen_BeginLoading(void *arg0) {
-    extern void Fade_SetOpacity(f32);
+    extern s32 Fade_SetOpacity(f32);
     extern void QuickPlay_ListTeamFiles();
     void QuickPlayScreen_SetState();
     State_5065C8 s;
@@ -1011,8 +1023,6 @@ void QuickPlayScreen_WaitFiles(u8 *arg0) {
 State_5065C8 state1438B8 = { 0, -1, (s32)QuickPlayScreen_StartPlaying };
 State_5065C8 state1438C4 = { 0, -1, (s32)QuickPlayScreen_UpdatePlayBall };
 #pragma cplusplus on
-extern "C" void Math_ClearVec4(void *pos);
-extern "C" void Layout_LoadPoint(void *pos, s32 id, s32 flags);
 extern "C" void *Picture_Create(void *);
 extern "C" void *PictureAnim_New(void *);
 extern "C" void PictureAnim_SetPicture(void *, void *);
@@ -1020,12 +1030,9 @@ extern "C" void *MiniMan_Create(void *, void *, s32, f32, f32);
 extern "C" void *BatterPanel_New(void *, void *);
 extern "C" void BatterPanel_SetVisible(void *, s32);
 extern "C" void QuickPlayScreen_FillPitcherPanel(void *, s32);
-extern "C" void ShiftPanel_SetVisible(void *, s32);
 extern "C" void *SkillStrip_New(void *);
 extern "C" void SkillStrip_SetVisible(void *, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
-extern "C" void *Scoreboard_New(void *, void *, s32);
-extern "C" void SpeedPanel_SetVisible(void *, int);
 extern "C" void *PitchName_New(void *, s32);
 extern "C" void *PitchSpeed_New(void *);
 extern "C" void *CallText_Create(void *, void *);
@@ -1034,16 +1041,14 @@ extern "C" void *NoticeCard_Create(void *, void *);
 extern "C" void *InningBoard_Add(void *, void *, f32, f32);
 extern "C" void fn_1_1B332C(void *, s32);
 extern "C" void InningBoard_Show(void *, s32);
-extern "C" void *Pane_SetPos(void *, void *);
+extern "C" void Pane_SetPos(void *, void *);
 extern "C" void QuickPlayScreen_RefreshScoreboard(u8 *);
 extern "C" void QuickPlayScreen_RefreshSpeed(u8 *);
 extern "C" void QuickPlayScreen_ShowOrderHelp(u8 *);
 extern "C" void QuickPlayScreen_RefreshButtons(void *);
 extern "C" void QuickPlayScreen_SortDepth(void *);
-extern "C" void MiniMatch_Start(u8);
 extern "C" void QuickPlayScreen_RefreshOrders(Hud_5065C8 *, s32);
 extern "C" void *QuickPauseMenu_New(void *, void **);
-extern "C" void *QuickTurnMenu_New(void *, void **);
 extern "C" void *PlayerSheet_GetNode(void *);
 extern "C" void PlayerSheet_SetInputLocked(void *, s32);
 /* Math_ClearVec4 fills a new point through the pointer a function returning a struct gets */
@@ -1384,7 +1389,6 @@ extern "C" void QuickPlayScreen_DrawRunners(void *);
 extern "C" void QuickPlayScreen_DrawMarks(void *);
 extern "C" void QuickPlayScreen_UpdateRunsFlip(u8 *);
 extern "C" void QuickPlayScreen_SortDepth(void *);
-extern "C" void Injury_ClearPostponed(u8);
 extern "C" void QuickPlayScreen_RefreshPitcherPanel(void *);
 extern "C" void QuickPlayScreen_RefreshBatterPanel(void *);
 extern "C" void QuickPlayScreen_UpdateRunnerNames(void *);
@@ -1687,15 +1691,12 @@ State_5065C8 state1439E4 = { 0, -1, (s32)QuickPlayScreen_WaitPauseOut };
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" s32 Input_IsDataPressed(s32);
+extern "C" s32 Input_IsDataPressed(void *);
 extern "C" s32 Input_IsFinishPressed(s32);
-extern "C" s32 QuickPauseMenu_IsOnPlayer(void *);
-extern "C" s32 QuickPauseMenu_GetOption(void *);
 extern "C" void *QuickPauseMenu_GetPlayer(void *);
 extern "C" u16 QuickPauseMenu_GetPlayerId(void *);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" s32 Contract_GetYearsWithTeam(u16);
-extern "C" void PlayerSheet_ShowPlayerWithYears(void *, void *, u8);
 extern "C" void PlayerSheet_ShowPlayer(void *, void *);
 extern "C" s32 Player_GetConditionData(u16);
 extern "C" u8 Condition_GetInjury(void);
@@ -1911,10 +1912,8 @@ void QuickPlayScreen_WaitTurnMenuIn(u8 *arg0) {
     }
 }
 #pragma cplusplus on
-extern "C" s32 PlayerSheet_SetPlayer(...);
 extern "C" s32 Roster_FindPlayer(...);
 extern "C" s32 Roster_GetSlot(...);
-extern "C" void QuickTurnMenu_SetStill(void *, s32);
 struct V50958C { virtual void v0(); virtual void v1(); virtual void v2(s32); };
 struct S50958C { u8 pad[0x44]; V50958C *a[12]; };
 State_5065C8 state143A14 = { 0, -1, (s32)QuickPlayScreen_WaitTurnMenuOut };
@@ -2033,7 +2032,6 @@ State_5065C8 state143A50 = { 0, -1, (s32)QuickPlayScreen_UpdateTurnMenu };
 /* Quick play screen: goes back from the player's sheet to the menu or to the list it was opened from. */
 extern "C" void QuickPlayScreen_LeavePlayerSheet(u8 *arg0) {
     extern void CursorFrame_SetStill(void *, s32);
-    extern void QuickTurnMenu_SetStill(void *, s32);
     extern void QuickPlayScreen_SetState(void *, void *);
     if (arg0[0x28D] != 0) {
         CursorFrame_SetStill((void *)fn_1_509314(*(u8 **)(arg0 + 0x234)), 0);
@@ -2057,7 +2055,6 @@ extern "C" void QuickPlayScreen_RefreshOrders(Hud_5065C8 *, s32);
 extern "C" void QuickPlayScreen_SetCall(void *, u8);
 extern "C" void QuickPlayScreen_HideRunsFlip(u8 *);
 extern "C" void InningBoard_Show(void *, s32);
-extern "C" void SpeedPanel_SetVisible(void *, int);
 extern "C" void fn_1_509E24(void *, s32);
 extern "C" void QuickPlayScreen_NoteRuns(void);
 extern "C" void QuickPlayScreen_RefreshSpeed(u8 *);
@@ -2317,7 +2314,6 @@ extern void *lbl_1_data_143AD4[];
 void QuickPlayScreen_GoToField(u8 *arg0) {
     extern u8 *gAtBat;
     extern void Match_AssignPlayers();
-    extern void AtBat_SetState(s32);
     extern void Defense_LoadCustomFormations();
     void QuickPlayScreen_StartFade();
     void QuickPlayScreen_SetState();
@@ -2366,7 +2362,6 @@ void QuickPlayScreen_WaitFade(void *arg0) {
 #pragma cplusplus on
 extern "C" void *QuickLifeTurn_New(void *obj);
 extern "C" void QuickLifeTurn_Refresh(void);
-extern "C" void Math_ClearVec4(void *pos);
 extern void *lbl_1_data_143AF8[];
 
 
@@ -2419,10 +2414,7 @@ void QuickPlayScreen_WaitLifeTurnAnswer(void *arg0) {
 
 /* Starts to darken the screen in half a second. */
 void QuickPlayScreen_StartFade(void) {
-    extern void Math_SetFourFloats();
-    extern void Fade_SetOpacity(f32);
-    extern void Fade_SetSeconds(f32);
-    extern void Fade_StartTo(f32);
+    extern s32 Fade_SetOpacity(f32);
     f32 v[4] __attribute__((aligned(16)));
     ((void (*)(f32 *, f32, f32, f32, f32))Math_SetFourFloats)(v, 0.0f, 0.0f, 0.0f, 1.0f);
     Fade_SetColorVector(v);
@@ -2467,14 +2459,14 @@ void QuickPlayScreen_DrawBall(void *arg0) {
 #pragma cplusplus on
 extern "C" void QuickPlayScreen_MarkFielders(u8 *arg0);
 extern "C" void MiniMan_Mirror(u8 *);
-extern "C" s32 Hud_ShowPlayerIcon(...);
+extern "C" void Hud_ShowPlayerIcon(u8 *, u8 *, s32, s32);
 extern "C" void MiniMan_SetPictures(u8 *arg0, u8 *arg1, u8 *arg2);
-extern "C" s32 MiniMan_HasPinstripes(...);
-extern "C" s32 QuickPlay_PickFigurePicture(...);
+extern "C" s32 MiniMan_HasPinstripes(void *, s32, s32, s32);
+extern "C" void *QuickPlay_PickFigurePicture(s32, u8, s32, s32, s32, s32);
 extern "C" void fn_1_5108D8(u8 *arg0, f32 a, f32 b);
 extern "C" void MiniMan_SetPos(u8 *arg0, f32 a, f32 b);
-extern "C" void MiniMan_SetVisible(Obj510E48 *arg0, s32 arg1);
-extern "C" void MiniMan_UpdateMark(Obj510E48 *arg0);
+extern "C" void MiniMan_SetVisible(void *, s32);
+extern "C" void MiniMan_UpdateMark(void *);
 typedef struct { u8 b[0x70]; } R50A8;
 #define EN (((R50A8 *)gMiniMatch)[i].b)
 typedef struct { u8 pad[0x1D0]; void *arr[4]; } S50A8;
@@ -2803,9 +2795,8 @@ void QuickPlayScreen_SetCall(void *arg0, u8 call) {
 }
 #pragma cplusplus on
 extern "C" void CallText_SetX(u8 *, f32);
-extern "C" void CallText_SetHeight(void *, f32);
 extern "C" void QuickPlayScreen_SetCall(void *, u8);
-extern "C" s32 Season_IsAllStarDay(u8 *);
+extern "C" s32 Season_IsAllStarDay(void *);
 /* Shows the word of the call and, with a home run of Season, which number it is. */
 extern "C" s32 QuickPlayScreen_DrawCall(void *arg0) {
     Hud_5065C8 *self = (Hud_5065C8 *)arg0;
@@ -2885,8 +2876,6 @@ void fn_1_50B648(void) {
 }
 extern void PitchName_Refresh(void *);
 extern void PitchName_SetPos(void *, f32, f32);
-extern void Hud_DrawPitchSpeed(void *);
-extern void PitchSpeed_SetPos(void *, f32, f32);
 /* Shows the name and the speed of the last pitch on the quick play screen. */
 void QuickPlayScreen_UpdatePitch(void *arg0) {
     Hud_5065C8 *self = (Hud_5065C8 *)arg0;
@@ -3078,7 +3067,6 @@ extern "C" void QuickPlayScreen_CheckPauseButton(u8 *arg0) {
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *SeasonOptions_GetOwnPart(void);
 extern "C" u8 Bases_HasScoringPosition(void);
 extern "C" u8 Bases_HasScoringThreat(void);
 extern "C" s32 Bases_IsAnyoneOn(void);
@@ -3324,8 +3312,6 @@ void QuickPlayScreen_RefreshResultByStep(void *arg0) {
     }
 }
 
-extern void SpeedPanel_SetVisible(void *, int);
-extern void SpeedPanel_Refresh(void *);
 extern void QuickPlayScreen_RefreshResult(void *);
 
 /* Shows the sign of the speed up to date. */
@@ -3397,7 +3383,6 @@ extern "C" void QuickPlayScreen_HideRunnerNames(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void QuickPlayResult_ShowResult(void *, u8, s32);
 /* At the fastest speed, writes what the last batter did. */
 extern "C" void QuickPlayScreen_RefreshResult(void *arg0) {
     VCls5097CC *o;
@@ -3536,11 +3521,7 @@ extern "C" void *Picture_ResolveData(s32, void *);
 extern "C" u8 QuickPlayScreen_GetController(void);
 extern "C" void QuickPlayScreen_SetStopButton(u8 *, s32);
 extern "C" void QuickPlayScreen_ResetButtons(u8 *);
-extern "C" void *PictureAnim_ResolveData(s32, u32);
 extern "C" void PictureAnim_SetData(void *, void *);
-extern "C" void PictureAnim_SetPlaying(void *, s32);
-extern "C" void PictureAnim_SetLoop(void *, s32);
-extern "C" void PictureGroup_SetY(void *, s32, f32);
 extern "C" void InningBoard_Show(void *, s32);
 extern "C" u8 lbl_1_bss_1E74C;
 /* the plates over the field: each one is a part of the match file that can be shown with another picture */
@@ -4129,8 +4110,8 @@ extern void *lbl_1_data_143B1C[];
 /* In Success, hands the match over to the field when the last innings come. */
 s32 QuickPlayScreen_CheckSuccessHandOver(u8 *arg0) {
     extern u8 *gAtBat;
-    extern void QuickPlay_FinishHalfInningStart();
-    extern void Match_ApplyPlaySettings();
+    extern void QuickPlay_FinishHalfInningStart(void);
+    extern void Match_ApplyPlaySettings(void);
     State_5065C8 s;
     if (Match_IsSuccessMode() != 0) {
         if (fn_1_1CBA60() != 0 && gMatch[0] == 8) {

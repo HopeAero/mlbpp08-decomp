@@ -174,6 +174,7 @@ s32 EditTraitMenu_GetNightGameChoice(void *);
 s32 EditTraitMenu_GetRainChoice(void *);
 s32 EditTraitMenu_GetGoodEyeChoice(void *);
 void *EditTraitMenu_New(void *);
+void *EditTraitMenu_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

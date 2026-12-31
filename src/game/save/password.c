@@ -10,6 +10,7 @@
 #include "game/roster/player_card.h"
 #include "game/roster/player_code.h"
 #include "game/ui/label_and_slides.h"
+#include "game/system/mode_checks_and_memory.h"
 extern void *Password_Create(void *);
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
@@ -234,7 +235,7 @@ struct SeqVecRef {
 #pragma cplusplus reset
 extern u16 Player_GetSavedNameLetter(void *, s32);
 extern void *memset(void *, int, u32);
-extern void Picture_Destroy(void*, int);
+extern void *Picture_Destroy(void *, s32);
 extern void Picture_SetData(void*, s32);
 extern void Picture_Load(void*, s32, s32);
 
@@ -724,7 +725,6 @@ typedef struct Password1029C0 {
     u8 record[0xE4];   /* the player the password stands for */
 } Password1029C0;
 extern void Player_WriteCode(u8 *, u8 *);
-extern s32 Save_PackFields(u8 *, u8 *, u8 *);
 extern u8 lbl_1_data_19880[8];
 
 /* Encodes the player as 6-bit values: packed record, key, length, three check sums, mixed and scrambled. */
@@ -878,11 +878,8 @@ void Password_PackPlayer(void *arg0) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-extern void Player_SetSavedNameLetter(void *, s32, u16);
 extern int Password_UnpackRaw(void *);
 extern void Password_UnpackPlayerFields(void *);
-extern void Save_UnpackFields(void *, char *, void *);
-extern void Player_ReadCode(void *, char *);
 extern void *lbl_1_data_8BB0[16];
 
 #pragma opt_common_subs off
@@ -1206,7 +1203,7 @@ struct Del104D90 {
 };
 extern void *lbl_1_data_199D4[];
 extern "C" void *Password_Destroy(void *, int);
-extern "C" void Picture_Destroy(void *, int);
+extern "C" void *Picture_Destroy(void *, s32);
 #pragma scheduling on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -1265,7 +1262,7 @@ struct S105110 { u8 p0[0x1E0]; u8 m1E0[0x634]; V105110 *x814[1]; };
 extern u16 lbl_1_data_19958[];
 extern u16 lbl_1_data_19990[32] ;
 /* Makes the password of a player and shows it letter by letter. */
-extern "C" void PasswordGrid_ShowPlayer(S105110 *self) {
+extern "C" void PasswordGrid_ShowPlayer(S105110 *self, void *arg1) {
     s32 i;
     s32 j;
     Password_SetPlayer((char *)self + 0x1E0);
@@ -1349,7 +1346,7 @@ void StaminaBar_Build(u8 *self, s32 arg1) {
 }
 
 /* Sets a stamina bar fill length from a percentage between 0 and 100. */
-void StaminaBar_SetPercent(u8 *arg0, u32 arg1) {
+void StaminaBar_SetPercent(u8 *arg0, u8 arg1) {
     s16 *p;
     s16 d;
     if (arg1 > 100) arg1 = 100;
@@ -1441,11 +1438,11 @@ extern "C" void *StaminaBar_New(void *arg0) {
 
 #pragma dont_inline on
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Picture_TryCast(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
+extern "C" s32 Picture_TryCast(s32, void *, s32 *);
 extern "C" void Picture_GetLocalRect(void);
-extern "C" void Picture_Draw(void);
+extern "C" void Picture_Draw(void *);
 extern u8 lbl_1_data_19888[144];
 void *lbl_1_data_19830[16] = {
     0, 0, (void *)LayerGroup_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,

@@ -16,6 +16,8 @@ void MeshPiece_Build(void *);
 void MeshPiece_SetTexture(void *, s32);
 s32 MeshPiece_GetTexture(void *);
 s32 MeshPiece_GetDisplayList(s32);
+void MeshVertex_SetPosition(f32 *, f32 *);
+void MeshVertex_SetUV(u8 *, f32, f32);
 
 #ifdef __cplusplus
 }

@@ -19,6 +19,9 @@
 #include "game/ui/blinker.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/life/life_practice_list.h"
 #pragma cplusplus on
 struct D6A40_Del {
     virtual ~D6A40_Del();
@@ -28,7 +31,7 @@ struct D890C_Holder {
 };
 #pragma cplusplus reset
 extern void *lbl_1_data_1330B8[];
-extern void PanelHolder_Destroy();
+extern void *PanelHolder_Destroy(void *, s32);
 extern s32 Pane_SetPosXY();
 s32 *DrillList_GetAt(void *, u32);
 void ComposedPictureHolder_Init(int *arg0, int arg1);
@@ -37,9 +40,8 @@ void *LifePracticeList_Create(void *);
 extern void *lbl_1_data_133078[];
 void *DrillList_Create(void *);
 void ComposedPictureHolder_InitNull(int *);
-extern void PanelHolder_Init(int *, int);
+extern void PanelHolder_Init(void *, s32);
 extern void CursorFrameHolder_Init(void *, int);
-extern void Blinker_Create(void *);
 s32 *DrillList_GetSlot(void *, u32);
 extern void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
@@ -68,9 +70,8 @@ struct fn_1_4072EC_cls {
 #pragma cplusplus reset
 
 void __destroy_arr(void *, void *, s32, s32);
-void Pane_Destroy(void *, s32);
-void Blinker_Destroy(void *, s32);
-void CursorFrameHolder_Destroy(void *, s32);
+void *Pane_Destroy(void *, s32);
+void *CursorFrameHolder_Destroy(void *, s32);
 void *Pane_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 
@@ -89,8 +90,8 @@ void __construct_array(void *, void *, void *, s32, s32);
 #pragma cplusplus on
 
 extern "C" {
-extern "C" void *ListCursor_MoveUp(void *);
-extern "C" void *ListCursor_MoveDown(void *);
+extern "C" s32 ListCursor_MoveUp(void *);
+extern "C" s32 ListCursor_MoveDown(void *);
 }
 
 extern "C" f32 Pane_GetY(void *);
@@ -116,8 +117,8 @@ extern "C" {
 
 #pragma cplusplus reset
 
-extern void *ListCursor_MoveUp(void *);
-extern void *ListCursor_MoveDown(void *);
+extern s32 ListCursor_MoveUp(void *);
+extern s32 ListCursor_MoveDown(void *);
 
 #pragma opt_common_subs off
 
@@ -330,10 +331,8 @@ struct List4068 {
     s32 color[4];
 };
 extern "C" {
-void LifePracticeList_FillDrills(void *);
 void PanelHolder_Set(void *, void *);
 struct VObj4088A8 *PanelHolder_Access(void *);
-void Math_ClearRect(f32 *);
 void Pane_SetRectTransformed(void *, s32);
 void Pane_SetRect(void *, void *);
 void Pane_SetClipping(void *, s32);
@@ -586,9 +585,8 @@ void LifePracticeList_PlaceCursor(char *arg0) {
     Pane_SetPosXY((f32)*(s16 *)(arg0 + 0x274), a);
 }
 
-void *ListCursor_MoveUp(void *);
+s32 ListCursor_MoveUp(void *);
 int ListCursor_DidMove(void *);
-int ListCursor_DidWrap(void *);
 void LifePracticeList_StartScroll(char *arg0);
 /* Goes to the drill above. */
 void LifePracticeList_MoveUp(u8 *arg0) {
@@ -601,7 +599,7 @@ void LifePracticeList_MoveUp(u8 *arg0) {
     LifePracticeList_StartScroll((char *)arg0);
 }
 
-void *ListCursor_MoveDown(void *);
+s32 ListCursor_MoveDown(void *);
 /* Goes to the drill below. */
 void LifePracticeList_MoveDown(u8 *arg0) {
     ListCursor_MoveDown(arg0 + 0x1FC);
@@ -636,7 +634,7 @@ struct VObj406F74 {
 
 #pragma dont_inline on
 /* Runs one frame of the list of drills and tells whether it is still sliding. */
-extern "C" u8 LifePracticeList_Update(u8 *arg0) {
+extern "C" s32 LifePracticeList_Update(u8 *arg0) {
     f32 speed;
     f32 cur;
 
@@ -807,13 +805,13 @@ s32 *DrillList_GetAt(void *arg0, u32 arg1) {
 
 #pragma cplusplus on
 
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
+extern "C" s32 Pane_TryCast(s32, void *, s32 *);
+extern "C" void Pane_GetLocalRect(f32 *);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
+extern "C" void Pane_ClearChanged(void *);
+extern "C" void Pane_StartClip(void *);
+extern "C" void Pane_EndClip(void *);
 const s32 lbl_1_rodata_29288[1] = { 0 };
 const f32 lbl_1_rodata_2928C[1] = { 1.0f };
 s32 groupTex4068[4] = { 0x40083240, 0x40083460, 0x40083680, 0x400838a0 };

@@ -26,6 +26,7 @@ s32 LifeStats_GetLastFiveStat(u32);
 s32 LifeStats_GetVersusPlayerStat(u32, void *);
 s32 LifeStats_GetScoringRunnersStat(s32, s32);
 s32 LifeStats_GetScoringRunnersStatUpTo(u32, s16);
+s32 LifeStats_GetBestSeason(void *, s16);
 
 #ifdef __cplusplus
 }

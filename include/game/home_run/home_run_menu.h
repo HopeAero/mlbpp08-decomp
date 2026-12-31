@@ -26,6 +26,7 @@ u8 *HomeRunMode_GetClubRow(s32);
 u8 *HomeRunMode_GetClubPointsRow(s32);
 void fn_1_330540(u8 *);
 void fn_1_330554(void *);
+void HomeRunMenu_BuildStep(void *);
 
 #ifdef __cplusplus
 }

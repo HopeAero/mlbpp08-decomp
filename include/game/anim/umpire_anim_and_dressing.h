@@ -58,6 +58,10 @@ u8 *Look_GetCameramanUniform(void);
 s32 Look_GetCameramanFace(void);
 void *CharacterView_Create(void *, s32, s32);
 void CharacterView_SetVisible(void *, u8);
+void UmpireAnim_Update(void *);
+void UmpireAnim_SetModel(void *, void *, void *);
+s32 Look_GetCatcherGear(void *);
+s32 UmpireAnim_Start(void *, s32);
 
 #ifdef __cplusplus
 }

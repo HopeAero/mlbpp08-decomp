@@ -13,6 +13,7 @@
 #include "game/practice/batting_practice_mode.h"
 #include "game/season/roster_and_period_stats.h"
 #include "game/ui/number_text.h"
+#include "game/match/hud/intro_card.h"
 
 extern void NumberText_SetValue(s32, s32, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
@@ -172,7 +173,7 @@ void *IntroCard_Create(void *self, void *arg1) {
 #pragma cplusplus on
 class VDBF55C { public: virtual ~VDBF55C(); };
 extern "C" {
-void Fader_Destroy(void *, s32);
+void *Fader_Destroy(void *, s32);
 extern void *lbl_1_data_10B18[];
 }
 /* Frees the card of the opening. */
@@ -603,18 +604,13 @@ extern "C" u16 Match_GetPlayerEra(void *, u8);
 extern "C" u16 Match_GetPlayerAverage(void *, u8);
 extern "C" u16 Match_GetPlayerHomeRuns(void *, u8);
 extern "C" u16 Match_GetPlayerRunsBattedIn(void *, u8);
-extern "C" u32 MonthStats_GetWins(u16);
-extern "C" u32 MonthStats_GetLosses(u16);
-extern "C" u32 MonthStats_GetSaves(u16);
-extern "C" u32 MonthStats_GetStrikeouts(u16);
 extern "C" u32 Player_GetSeasonHomeRuns(u16);
 extern "C" u32 Player_GetSeasonRunsBattedIn(u16);
 extern "C" u32 Player_GetSeasonStrikeouts(u16);
-extern "C" unsigned int Player_GetSeasonAverage(void);
-extern "C" unsigned int Player_GetSeasonSteals(void);
-extern "C" void Player_GetSeasonWins(void);
-extern "C" void Player_GetSeasonLosses(void);
-extern "C" void Player_GetSeasonSaves(void);
+extern "C" u32 Player_GetSeasonAverage(void *);
+extern "C" void Player_GetSeasonWins(u16);
+extern "C" void Player_GetSeasonLosses(u16);
+extern "C" void Player_GetSeasonSaves(u16);
 #define RECORD_C097C(fn) ((u32 (*)(u16))fn)
 #define ATMOST_C097C(value, top) ((value) > (top) ? (top) : (value))
 #pragma ppc_iro_level 1
@@ -751,7 +747,7 @@ extern "C" void IntroCard_SetPlayer(VC1228 *arg0, void *team, u8 player) {
 
 unsigned int SeasonStats_GetSteals(unsigned int* arg0);
 /* Tells how many bases a player has stolen this season. */
-unsigned int Player_GetSeasonSteals(void) { return SeasonStats_GetSteals((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
+u32 Player_GetSeasonSteals(void *arg0) { return SeasonStats_GetSteals((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
 
 /* Reads the stolen bases from the record of a season. */
 unsigned int SeasonStats_GetSteals(unsigned int *arg0) {

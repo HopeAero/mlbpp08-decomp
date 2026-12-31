@@ -25,6 +25,8 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 extern s32 datePoints44F1D8[2] ;
 extern s32 namePoints44F1D8[2] ;
 
@@ -76,21 +78,21 @@ extern void CursorFrame_SetStill(void *, s32);
 
 extern void *LifeOptionsMenu_Create(void *);
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_Init(void *);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
@@ -143,7 +145,6 @@ typedef struct Bits44FADC {
     u8 pad[2];
     u8 d6;
 } Bits44FADC;
-void Math_ClearVec4(void *);
 static inline void init44E9F0(u8 *p, u8 *end) { do { Math_ClearVec4(p); p += 0x10; } while (p < end); }
 extern void *lbl_1_data_1389A8[];
 /* Starts the MLB Life options. */
@@ -362,11 +363,6 @@ void LifeOptionsMenu_Update(u8 *arg0) {
     LifeOptionsMenu_PlaceCursor(arg0);
 }
 typedef struct { u32 a:4, b:4, c:4, d:4, e:4, f:4, g:4, h:4; } Nib44F2EC;
-s32 fn_1_4D856C(void *);
-s32 fn_1_4D8588(void *);
-s32 fn_1_4D8718(void *);
-s32 LifeSettings_GetPitchMark(void *);
-s32 fn_1_4D8750(void *);
 /* Copies the settings of MLB Life to the options screen. */
 void LifeOptionsMenu_LoadSettings(void * self_) {
     u8 * self = (u8 *)self_;
@@ -474,13 +470,6 @@ u8 LifeOptionsMenu_HasChanges(u8 *self) {
 }
 
 typedef struct { u32 a:4, b:4, c:4, d:4, e:4, f:4, g:4, h:4; } Nib44F868;
-void LifeSettings_SetAutoDifficulty(void *, s32);
-void fn_1_4D855C(void *, s32);
-void fn_1_4D8578(void *, s32);
-void fn_1_4D8594(void *, s32);
-void fn_1_4D8708(void *, s32);
-void LifeSettings_SetPitchMark(void *, s32);
-void fn_1_4D8740(void *, s32);
 #pragma opt_optimizecontrolflow off
 /* Stores the settings chosen on the MLB Life options screen. */
 void LifeOptionsMenu_ApplySettings(u8 *self) {
@@ -552,7 +541,6 @@ void LifeOptionsMenu_ResetSettings(void *arg0) {
     b->d6 = 0;
 }
 typedef struct { f32 x, y, z, w; } V44FB3C __attribute__((aligned(16)));
-void Layout_LoadPoint(void *, s32, s32);
 /* Works out where the rows, the marks and the buttons of the options go. */
 void LifeOptionsMenu_CalcPlaces(void *self_) {
     V44FB3C a;
@@ -1185,8 +1173,6 @@ void LifeOptionsMenu_BuildCursor(void *arg0) {
     CursorFrame_SetSize(*(void **)((u8 *)arg0 + 0x3514), k[2], k[3]);
 }
 
-extern "C" void LifeTextFrame_SetLineSpacing(void *, s32, s32);
-extern "C" void LifeTextFrame_SetLineY(void *, s32, s32);
 extern "C" void LifeTextFrame_SetLine(void *, void *, s32);
 /* Adds the frame of the rows of the options. */
 extern "C" void LifeOptionsMenu_BuildFrame(void *arg0) {
@@ -1543,9 +1529,9 @@ extern "C" void LifeOptionsMenu_WaitExitAnswer(void *arg0) {
         }
     }
 }
-extern "C" s32 YesNoWindow_Open(...);
-extern "C" s32 ListCursor_MoveRight(...);
-extern "C" s32 ListCursor_MoveLeft(...);
+extern "C" void YesNoWindow_Open(void *, s32, s32);
+extern "C" s32 ListCursor_MoveRight(void *);
+extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" { s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); }
 class V452630 { public: virtual void v0(s32 a, s32 b); virtual void v1(s32 a, s32 b); virtual void v2(s32 a, s32 b); virtual void v3(s32 a, s32 b); virtual void v4(s32 a, s32 b); virtual void v5(s32 a, s32 b); virtual void v6(s32 a, s32 b); virtual void v7(s32 a, s32 b); virtual void v8(s32 a, s32 b); virtual void v9(s32 a, s32 b); virtual void v10(s32 a, s32 b); virtual void v11(s32 a, s32 b); virtual void v12(s32 a, s32 b); virtual void v13(s32 a, s32 b); virtual void v14(s32 a, s32 b); virtual void v15(s32 a, s32 b); virtual void v16(s32 a, s32 b); virtual void v17(s32 a, s32 b); virtual void v18(s32 a, s32 b); virtual void v19(s32 a, s32 b); virtual void v20(s32 a, s32 b); virtual void v21(s32 a, s32 b); virtual void v22(s32 a, s32 b); virtual void v23(s32 a, s32 b); virtual void v24(s32 a, s32 b); virtual void v25(s32 a, s32 b); virtual void v26(s32 a, s32 b); virtual void v27(s32 a, s32 b); virtual void v28(s32 a, s32 b); virtual void v29(s32 a, s32 b); virtual void v30(s32 a, s32 b); virtual void v31(s32 a, s32 b); virtual void v32(s32 a, s32 b); virtual void v33(s32 a, s32 b); virtual void v34(s32 a, s32 b); virtual void v35(s32 a, s32 b); virtual void v36(s32 a, s32 b); virtual void v37(s32 a, s32 b); virtual void v38(s32 a, s32 b); virtual void v39(s32 a, s32 b); virtual void v40(s32 a, s32 b); virtual void v41(s32 a, s32 b); virtual void v42(s32 a, s32 b); virtual void v43(s32 a, s32 b); virtual void v44(s32 a, s32 b); virtual void v45(s32 a, s32 b); virtual void v46(s32 a, s32 b); };
 #pragma dont_inline on
@@ -1660,7 +1646,7 @@ typedef struct { u32 a0 : 4; u32 a4 : 4; u32 a8 : 4; u32 a12 : 4; u32 a16 : 4; u
 typedef struct { u32 b0 : 4; u32 b4 : 4; u32 b8 : 4; u32 b12 : 4; u32 b16 : 4; u32 b20 : 4; u32 b24 : 4; u32 b28 : 4; } W9C_452B5C;
 typedef struct { u32 c0 : 4; u32 : 28; } WA0_452B5C;
 typedef struct { u8 p0[0x2B98]; W98_452B5C w98; W9C_452B5C w9c; WA0_452B5C wa0; u8 pA4[2]; u8 mode; u8 pA7[4]; u8 flag; u8 pAC; u8 on; u8 pAE[2]; u8 sub[0x6C]; u8 sub2[4]; } S452B5C;
-extern "C" { s32 ListCursor_MoveRight(...); s32 ListCursor_MoveLeft(...);   s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsRumbleEnabled(s32);  s32 ListCursor_MoveUp(void *); s32 ListCursor_MoveDown(void *); }
+extern "C" { s32 ListCursor_MoveRight(void *); s32 ListCursor_MoveLeft(void *);   s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32);   s32 ListCursor_MoveUp(void *); s32 ListCursor_MoveDown(void *); }
 #define SND_452B5C(id) ((void (*)(s32, s32))Sound_PlayEffect)(((s32 (*)(void))Engine_GetSound)(), id)
 
 /* Handles the 14 rows of the MLB Life options when the player is a pitcher. */
@@ -1854,7 +1840,7 @@ void LifeOptionsMenu_UpdatePitcherRows(void * self_) {
 }
 #undef SND_452B5C
 
-extern "C" { s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsRumbleEnabled(s32);  s32 ListCursor_MoveUp(void *); s32 ListCursor_MoveDown(void *); }
+extern "C" { s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32);   s32 ListCursor_MoveUp(void *); s32 ListCursor_MoveDown(void *); }
 struct B453174 { u32 a : 4, b : 4, c : 4, d : 4, e : 4, f : 4, g : 4, h : 4; };
 #define W ((B453174 *)(self + 0x2B98))
 #define Z ((B453174 *)(self + 0x2B9C))
@@ -2007,7 +1993,7 @@ extern "C" void LifeOptionsMenu_HideValues(u8 *self)
     for (i = 0; i < 2; i++) (*(O453680 **)(self + i * 4 + 0x36C4))->v10(0);
     (*(O453680 **)(self + 0x3524))->v10(0);
 }
-extern "C" { s32 Input_IsRumbleEnabled(s32); }
+extern "C" {  }
 struct B453B00 { u32 a : 4, b : 4, c : 4, d : 4, e : 4, f : 4, g : 4, h : 4; };
 class O453B00 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 #define W ((B453B00 *)(self + 0x2B98))

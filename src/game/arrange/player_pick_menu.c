@@ -27,6 +27,7 @@
 #include "game/ui/message_window.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "engine/2d/picture_group.h"
 #pragma cplusplus on
 class VDel50588 {
 public:
@@ -37,7 +38,6 @@ extern "C" void PickSide_Release(u8 *);
 
 extern s32 Arrange_GetHelpText(s32);
 extern void Math_ClearVec4(f32 *);
-extern void Layout_LoadPoint(f32 *, s32, u32);
 extern void *Screen_GetLayer(void *, s32);
 
 #pragma cplusplus on
@@ -115,19 +115,19 @@ extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
-extern void ListCursor_MoveUp(void *);
-extern void ListCursor_MoveDown(void *);
+extern s32 ListCursor_MoveUp(void *);
+extern s32 ListCursor_MoveDown(void *);
 extern void PlayerPickMenu_UpdateTeamButtons(void *);
 extern s32 ListCursor_GetIndex(void *);
 void MenuScreen_Refresh(void *);
-void ListCursor_Create(void *);
+void *ListCursor_Create(void *);
 void Screen_SetState(void *, s32);
 
 extern void fn_1_16070(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void PlayerList_Create(void *);
-extern void PlayerList_Empty(void *);
+extern void *PlayerList_Create(void *);
+extern s32 PlayerList_Empty(void *);
 
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -141,7 +141,6 @@ extern void PlayerList_Empty(void *);
 #pragma dont_inline on
 
 extern "C" void Math_ClearVec4(f32 *);
-extern "C" void Layout_LoadPoint(f32 *, s32, u32);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -186,7 +185,7 @@ extern void TeamLogo_SetTeam(void *, void *);
 #pragma cplusplus reset
 
 
-void ListCursor_Destroy(void *, s32);
+void *ListCursor_Destroy(void *, s32);
 
 
 void ListCursor_SetIndex(void *, s32);
@@ -211,8 +210,8 @@ s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 void ListCursor_SetIndex(void *, s32);
 s32 ListCursor_GetIndex(void *);
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
 
 }
 #pragma opt_optimizecontrolflow reset
@@ -279,7 +278,6 @@ typedef struct { f32 x, y; } V4C938 __attribute__((aligned(16)));
 #define NEW(off, call) SPR(off) = (void *)(call); Pane_SetRoot(SPR(off), 0)
 
 extern void Math_ClearVec4(f32 *);
-extern void Layout_LoadPoint(f32 *, s32, u32);
 typedef struct { f32 x, y; } V4CCEC __attribute__((aligned(16)));
 #pragma dont_inline on
 
@@ -307,8 +305,8 @@ public:
     virtual void vC8(); virtual void vCC(); virtual void *vD0();
 };
 #pragma cplusplus reset
-extern void PlayerList_Destroy(void *, s32);
-extern void NodeGroup_Destroy(void *, s32);
+extern void *PlayerList_Destroy(void *, s32);
+extern void *NodeGroup_Destroy(void *, s32);
 void *PickPage_Destroy(void *arg0, s32 arg1);
 
 #pragma scheduling reset
@@ -636,7 +634,7 @@ extern "C" void PlayerPickMenu_EnterFromLeft(VObj48DB4 *arg0) {
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" s32 Input_IsDataPressed(s32);
+extern "C" s32 Input_IsDataPressed(void *);
 /* Reads the buttons while the cursor is on the names. */
 extern "C" void PlayerPickMenu_UpdateTable(VObj48DB4 *arg0) {
     if (TeamPicker_IsMoving(*(void **)((u8 *)arg0 + 0x2D4C)) == 0) {
@@ -845,13 +843,13 @@ extern "C" void PlayerPickMenu_MoveLeft(VObj48DB4 *arg0) {
 void *PlayerPickMenu_GetPage(u8 *arg0);
 s32 PlayerPickMenu_GetCursorIndex(u8 *arg0);
 int PlayerPickMenu_IsPlaceFree(void *arg0, void *arg1);
-void *PickSide_GetPlayer(void *arg0, u32 arg1);
+void *PickSide_GetPlayer(void *, s32);
 void PickHold_Clear(void *arg0);
 void PickHold_Set(void *arg0, s32 arg1, s32 arg2);
 s32 PickHold_IsActive(void *arg0);
 int PlayerPlate_IsMarkVisible();
-int fn_1_16EA4();
-int PlayerPickMenu_GetCursorSide();
+u8 fn_1_16EA4(void *);
+void *PlayerPickMenu_GetCursorSide(u8 *);
 #pragma cplusplus on
 struct V4E460b { virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void *v14(s32); };
 class V4E460 {
@@ -1076,8 +1074,8 @@ extern "C" void PlayerPickMenu_Cancel(VObj48DB4 *arg0) {
 #pragma cplusplus on
 extern "C" s32 Input_IsTeamRightPressed(s32);
 extern "C" s32 Input_IsTeamLeftPressed(s32);
-extern "C" s32 Input_IsGroupRightPressed(s32);
-extern "C" s32 Input_IsGroupLeftPressed(s32);
+extern "C" s32 Input_IsGroupRightPressed(void *);
+extern "C" s32 Input_IsGroupLeftPressed(void *);
 extern "C" void TeamPicker_StartForward(s32);
 extern "C" void TeamPicker_StartBack(s32);
 extern "C" void TeamPicker_StartNextGroup(s32);
@@ -1271,7 +1269,7 @@ extern "C" __declspec(weak) void Math_ClearVec4(f32 *place) {
 #pragma cplusplus reset
 typedef f32 Vec4F07C[4] __attribute__((aligned(16)));
 s32 PickHold_GetIndex(void *);
-int Math_CopyVec4_F118();
+void Math_CopyVec4_F118(void *, void *);
 #pragma cplusplus on
 struct V4F07C { virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void *v14(s32); };
 class W4F07C {
@@ -1461,11 +1459,9 @@ public:
 struct V4F970 { f32 v[4]; } __attribute__((aligned(16)));
 extern "C" {
 extern void Math_ClearVec4(f32 *);
-extern void Layout_LoadPoint(f32 *, s32, u32);
 extern void *Screen_GetLayer(void *, s32);
 extern void PlayerPickMenu_BuildTables(void *);
 extern void *TeamPicker_CreateIn(void *, void *, s32);
-extern void TeamPicker_SetPos(void *, void *);
 extern void CursorFrame_SetStill(void *, s32);
 extern void Pane_SetRect(void *, void *);
 extern s32 Arrange_GetHelpText(s32);
@@ -1473,7 +1469,6 @@ extern void MessageWindow_SetText(void *, s32, s32);
 extern void Window_SetFixed(void *, s32);
 extern void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 extern void YesNoWindow_SetText(void *, const f32 *, s32, s32, s32);
-extern void *LineupMenu_GetCardSlot(void *, s32);
 }
 extern "C" void Math_SetPoint(f32 *arg0, f32 arg1, f32 arg2);
 extern "C" void Screen_SetNodePos(void *arg0, f32 arg1, f32 arg2);
@@ -1547,7 +1542,7 @@ extern "C" void PlayerPickMenu_BuildParts(void *arg0) {
 #undef P
 #undef I
 
-void fn_1_4F524(void) {}
+void fn_1_4F524(void *arg0) {}
 
 /* Makes a point with two numbers. */
 void Math_SetPoint(f32 *arg0, f32 arg1, f32 arg2) {
@@ -1638,7 +1633,6 @@ public:
 };
 extern "C" {
 extern void Math_ClearVec4(f32 *);
-extern void Layout_LoadPoint(f32 *, s32, u32);
 extern void *TeamCell_CreateForMatch(void *, s32, s32, s32, f32, f32);
 extern void *TeamLogo_CreateForMatch(void *, s32, s32, s32, f32, f32);
 extern void *PositionBoard_CreateIn(void *);
@@ -1726,9 +1720,6 @@ void fn_1_4FF4C(void) {}
 
 extern void PlayerPickMenu_SlideTeamRight(void *);
 extern void PickPage_PlaceLeft();
-extern s32 TeamPicker_GetPreviousTeam(void *);
-extern s32 TeamPicker_GetNextGroupTeam(void *);
-extern s32 TeamPicker_GetPreviousGroupTeam(void *);
 #pragma cplusplus on
 /* Shows the team before in the lower list. */
 extern "C" void PlayerPickMenu_ShowPrevTeam(u8 *arg0) {
@@ -1759,7 +1750,7 @@ u16 Player_GetSavedNameLetter(void *, int);
 void *PlayerPickMenu_IsSpecialList(void *arg0, void *arg1);
 int Arrange_GetTeam();
 int Player_GetMainPosition();
-int PositionBoard_SetCount();
+void PositionBoard_SetCount(void *, s32, s32);
 int PlayerTable_GetById();
 int PackedPlayer_GetMainPosition();
 #pragma cplusplus on
@@ -1844,7 +1835,7 @@ extern void __register_global_object(void *, void *, void *);
 extern void *memset(void *, int, u32);
 extern void Player_SetSavedNameLetter(void *, s32, u16);
 /* Gives an empty player, used to fill the free places. */
-void *PlayerPickMenu_GetEmptyPlayer(void) {
+void *PlayerPickMenu_GetEmptyPlayer(void *arg0) {
     if (playerMade4D7F0 == 0) {
         Player_Create(player4D7F0);
         __register_global_object(player4D7F0, Player_Destroy, playerRecord4D7F0);
@@ -1937,7 +1928,7 @@ struct VList5098C {
 #pragma cplusplus reset
 typedef f32 Vec505E0[4] __attribute__((aligned(16)));
 int PlayerPlate_New();
-int PlayerPlate_GetHeight();
+s32 PlayerPlate_GetHeight(void);
 void Pane_SetRect(void *, void *);
 #pragma cplusplus on
 struct V505E0 { virtual void v08(); virtual void v0C(); virtual void v10(void *); };
@@ -2043,8 +2034,8 @@ extern "C" void PickPage_Clear(u8 *arg0) {
     *(s32 *)(arg0 + 0x1EC) = 0;
 }
 
-extern void PlayerList_Create(void *);
-extern void PlayerList_Empty(void *);
+extern void *PlayerList_Create(void *);
+extern s32 PlayerList_Empty(void *);
 #pragma cplusplus reset
 extern s16 PlayerPlate_GetWidth(void);
 #pragma cplusplus on
@@ -2157,7 +2148,7 @@ void PickSide_SwapPages(void *arg0) {
 }
 
 /* Gives one of the players of a side. */
-void *PickSide_GetPlayer(void *arg0, u32 arg1) {
+void *PickSide_GetPlayer(void *arg0, s32 arg1) {
     return PlayerList_GetAt((u8 *)arg0 + 0x504, arg1);
 }
 
@@ -2218,21 +2209,21 @@ extern "C" void PickPage_InitFrames(void) {
 }
 #pragma cplusplus reset
 
-extern "C" void LineupMenu_BuildParts(void);
-extern "C" void LineupMenu_GetTeam(void);
-extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" void LineupMenu_BuildParts(void *);
+extern "C" u8 LineupMenu_GetTeam(void *);
+extern "C" void LineupMenu_UpdateSheet(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void *fn_1_10CA0(void *);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -2241,7 +2232,7 @@ extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
 extern "C" void fn_1_328B0(void);
-extern "C" void fn_1_328B4(void);
+extern "C" s32 fn_1_328B4(void);
 extern "C" void fn_1_328BC(void);
 const s32 lbl_1_rodata_3508[4] = { 2, -1, 100, 30 };
 void * lbl_1_data_4B68[90] = {

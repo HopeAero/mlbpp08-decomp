@@ -8,7 +8,6 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
-#include "game/match/hud/injury_banner.h"
 #include "game/match/hud/inning_break_board.h"
 #include "engine/math/math.h"
 #include "engine/system/scene.h"
@@ -19,6 +18,19 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/team_logo.h"
+#include "engine/gfx/camera.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *InjuryBanner_New(void *);
+void ScorePanel_Hide(void *);
+void *ScorePanel_New(void *);
+void fn_1_A3CB4(void);
+void fn_1_A4334(void *, s16);
+#ifdef __cplusplus
+}
+#endif
 void fn_1_A433C(u8 *arg0, u16 arg1);
 #pragma cplusplus on
 struct VTitleA9D48 {
@@ -632,9 +644,9 @@ extern "C" void *fn_1_A3D30(void *arg0, s32 arg1);
 extern "C" void fn_1_A3D88(void);
 extern "C" void fn_1_A3D8C(void);
 extern "C" void fn_1_A3F78(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 const f32 lbl_1_rodata_9898[6] = { 420.0f, 152.0f, 47.0f, 16.0f, 59.0f, 28.0f };
 
 /* the banner about an injured player: club, player and what he is being treated for */
@@ -919,7 +931,6 @@ void fn_1_A3D88(void) {}
 
 void fn_1_A3D8C(void) { lbl_1_bss_78D0[0] = 0; }
 
-void Camera_SetClearsDepth(void *, s32);
 void *Fade_Create(void *);
 s32 fn_1_85C1C(void *);
 /* Creates the layer in front of everything, with the fades of the screen. */

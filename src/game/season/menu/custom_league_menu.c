@@ -14,7 +14,6 @@
 #include "game/menu/name_keyboard.h"
 #include "game/mii/mii.h"
 #include "game/season/day_simulator.h"
-#include "game/season/menu/custom_league_menu.h"
 #include "game/season/menu/draft_prospect_menu.h"
 #include "game/season/player_generator.h"
 #include "game/season/postseason_and_records.h"
@@ -33,6 +32,21 @@
 #include "game/ui/panel.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *CustomLeagueMenu_Create(void *);
+void DraftProspectMenu_New(void *);
+void *SeasonSetup_GetTeamCount(void *);
+void SeasonSetup_SetUserTeam(u8 *, s32);
+void SeasonTeamEntry_Init(void *);
+#ifdef __cplusplus
+}
+#endif
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -175,11 +189,9 @@ extern void CustomLeagueMenu_CheckLayout(void *);
 extern s32 Season_CalcEventDate(void *, s32, s32);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern s32 ListCursor_GetIndex(void *);
-extern void Math_ClearVec4(void *);
 extern s32 Rect_GetWidth(void *);
 extern s32 Rect_GetHeight(void *);
 extern void SeasonLayout_GetIntegerBounds(void *, s32, u32, u32);
-extern void Layout_LoadPoint(void *, s32, u32);
 extern void SeasonScreen_RequestCommonFiles(void *);
 struct D8008_Tree;
 struct D8008_Tree;
@@ -1317,7 +1329,7 @@ extern s32 ListCursor_MoveLeft(void *p);
 extern s32 ListCursor_MoveUp(void *);
 extern s32 ListCursor_MoveDown(void *);
 extern s32 ListCursor_GetIndex(void *);
-extern void ListCursor_SetIndex();
+extern void ListCursor_SetIndex(void *, s32);
 
 #pragma dont_inline on
 
@@ -1933,10 +1945,9 @@ extern "C" void YesNoWindow_SetText(void *, s32, s32, s32, s32);
 
 #pragma cplusplus reset
 
-extern void Math_ClearVec4(void *);
 
 extern void *lbl_1_data_156D58[];
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Create(void *);
 
 static const s32 screenFiles642[2] = { 0x7EF, 0 };
 #pragma cplusplus on
@@ -2004,7 +2015,7 @@ void SeasonTeamEntry_Init(void *arg0) {
 
 /* Cleans up the custom league setup screen when it closes. */
 void *CustomLeagueMenu_Destroy(void *arg0, s32 arg1) {
-    extern void ListCursor_Destroy(void *, s32);
+    extern void *ListCursor_Destroy(void *, s32);
     if (arg0 != 0) {
         ListCursor_Destroy((u8 *)arg0 + 0x2C14, -1);
         ListCursor_Destroy((u8 *)arg0 + 0x2BA8, -1);
@@ -2088,7 +2099,7 @@ void CustomLeagueMenu_Build(L642A_Obj *arg0) {
     extern void fn_1_8216C(void *, s32);
     extern void ListCursor_SetColumns(void *, s32);
     extern void ListCursor_SetCount(void *, s32);
-    extern void ListCursor_SetIndex();
+    extern void ListCursor_SetIndex(void *, s32);
     extern void CustomLeagueMenu_BuildLeagueGrid(void *);
     extern void CustomLeague_LoadTeams(void *);
     extern void CustomLeagueMenu_RefreshLayoutCursor(void *, s32);
@@ -2211,7 +2222,7 @@ void CustomLeagueMenu_HandleLayoutButtons(u8 *arg0) {
     }
 }
 
-extern void ListCursor_SetIndex();
+extern void ListCursor_SetIndex(void *, s32);
 void CustomLeague_SwapTeams(L643_Obj *, s32, s32);
 #pragma cplusplus on
 extern "C" s32 Input_IsUpPressed(s32);
@@ -2225,7 +2236,6 @@ extern "C" s32 ListCursor_MoveUp(void *);
 extern "C" s32 ListCursor_MoveDown(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
-extern "C" s32 ListCursor_DidWrap(void *);
 extern "C" void CustomLeagueMenu_RefreshLayoutCursor(void *, s32);
 extern "C" void CustomLeagueMenu_SetStep(void *, s32);
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
@@ -2345,9 +2355,9 @@ void CustomLeagueMenu_RefreshLayoutCursor(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 /* Sends the edited league layout (slots with a team, in order) to the season data. */
 extern void *SeasonSetup_Get(void);
-extern void SeasonSetup_WriteTeamEntry(void *, s32, s32, s32, s32);
+extern void SeasonSetup_WriteTeamEntry(u8 *, s32, s32, s32, s32);
 extern void SeasonSetup_SetArrangeTeam(void *, s32, s32, s32, s32, s32, u8);
-extern void *Season_PlaceTeams(void *);
+extern void Season_PlaceTeams(void *);
 #pragma use_lmw_stmw on
 /* Takes the teams as the user ordered them in the leagues and divisions and creates the season with them. */
 void CustomLeague_Confirm(void *arg0) {
@@ -2696,21 +2706,21 @@ void DraftProspectMenu_New(void *arg0) {
     }
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_Init(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_Init(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

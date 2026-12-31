@@ -14,6 +14,9 @@
 #include "game/menu/shop_item_rows.h"
 #include "game/roster/pitch_chart.h"
 #include "game/ui/text_window.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
+#include "game/ui/glyph_text.h"
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
 #pragma cplusplus reset
@@ -43,8 +46,8 @@ void ShopCardOffer_SayOffer(void *);
 void ShopCardOffer_SetStep(void *, s32);
 void ShopCardOffer_HidePoster(void *);
 void *ShopTalk_Create(void *);
-void SlideGroup_Create(void *);
-void SlideGroup_Destroy(void *, s32);
+void *SlideGroup_Create(void *);
+void *SlideGroup_Destroy(void *, s32);
 void *ShopNewCards_Create(void *);
 void ShopNewCards_Build(void *);
 extern void *lbl_1_data_1637C8[];
@@ -187,10 +190,8 @@ void NoticeQueue_Clear(void *arg0);
 s32 NoticeQueue_DestroyEnd(s32 arg0, int arg1);
 extern void *lbl_1_data_163738[];
 extern void *lbl_1_data_163780[];
-extern void Math_ClearVec4(void *);
 extern void *ShopNotices_Get(void);
 extern void *TextWindow_New(s32, void *, s32, s32, s32);
-extern void Layout_LoadPoint(void *, s32, s32);
 extern void fn_1_2809D8(void *, s32);
 extern void TextWindow_SetLetterSpacing(void *, s32);
 extern void TextWindow_SetFastTextAllowed(void *, s32);
@@ -758,18 +759,13 @@ void ShopNewCards_UpdateInput(void *arg0) {
 }
 #pragma dont_inline reset
 #pragma opt_lifetimes off
-extern void *GlyphText_Create(void *);
-extern void *ShopWallet_Get(void *);
-extern u16 *GlyphText_GetString(void *);
 extern s32 ShopTalk_GetWindow(void *);
 extern void ShopNewCards_SetStep(void *, s32);
-extern void GlyphText_Destroy(void *, s32);
 extern int ShopNewCards_HasEnoughDoubles(void *);
 extern void GlyphText_AddString(void *, void *);
 extern s32 Text_FormatNumber(s32);
 extern void Text_Copy(void *, s32);
 extern void Text_SetColor(void *, s32);
-extern void ShopWallet_AddDoubles(void *, s32);
 typedef struct { u16 a; u16 b; } Str6D684C;
 __declspec(section ".rodata") static Str6D684C lbl_1_rodata_44CB8 = { 0xD001, 0xFFFF };
 #pragma legacy_struct_alignment on
@@ -825,7 +821,6 @@ extern s32 Shop_GetDoubles(void *);
 extern s32 ShopCardPool_CountFielders(void *);
 extern s32 ShopTalk_GetWindow(void *);
 extern void ShopNewCards_SetStep(void *, s32);
-extern void ShopWallet_SetDoubles(void *, s32);
 #pragma cplusplus on
 class O6D6A28 { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void f(); };
 #pragma cplusplus reset
@@ -1579,8 +1574,8 @@ void NoticeMap_SplitNode(D8008_Tree *tree, D8008_Node *node)
         }
     }
 }
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 void * lbl_1_bss_25510[1];
 
 /* Turns three entries of the table of windows so that it stays balanced. */

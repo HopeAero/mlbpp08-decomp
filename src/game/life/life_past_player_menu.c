@@ -20,6 +20,8 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 
 #pragma cplusplus on
 class VObj417998 {
@@ -52,7 +54,6 @@ void *LifePastPlayerMenu_New(s32 arg0) {
 }
 
 extern void *lbl_1_data_134808[];
-void Math_ClearVec4(void *);
 void LifeCareerCardHolder_Init(void *, s32);
 void LifeCareerFrameHolder_Init(int *, int);
 /* Starts the menu of a finished career. */
@@ -77,7 +78,7 @@ void *LifePastPlayerMenu_Create(u8 *arg0) {
 }
 
 void *LifeCareerFrameHolder_Destroy(void *, int);
-void LifeCareerCardHolder_Destroy(void *, s32);
+void *LifeCareerCardHolder_Destroy(void *, s32);
 /* Deletes the menu of a finished career. */
 void *LifePastPlayerMenu_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -186,7 +187,6 @@ extern "C" s32 ListCursor_MoveUp(void *);
 extern "C" s32 ListCursor_MoveDown(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
-extern "C" void LifeData_UsePastPlayer(void *, u8);
 extern "C" void LifePastPlayerMenu_PlaceCursor(u8 *);
 extern "C" void LifePastPlayerMenu_ShowHelp(u8 *);
 #pragma cplusplus reset
@@ -274,8 +274,6 @@ extern "C" void LifePastPlayerMenu_Update(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-void Math_CopyVec4_F118(void *, void *);
-void Layout_LoadPoint(void *, u32, u32);
 extern void Vec_Add(void *, void *, void *);
 extern u16 lbl_1_bss_13700;
 /* Tells which of the finished careers was chosen. */
@@ -529,20 +527,20 @@ extern "C" void LifeCareerFrameHolder_Set(void *a0, void *a1) {
 }
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

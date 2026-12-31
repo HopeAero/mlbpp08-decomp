@@ -35,6 +35,9 @@ void Model_SetShadowHeight(f32 *, f32);
 f32 Model_GetShadowHeight(f32 *);
 void Model_SetShiny(void *, s32);
 s32 Model_RefreshShine(void *);
+void *MiiTeams_GetMiiSource(void *, s32, s32);
+void Model_GetBonePosition(void *, void *, s32);
+void Model_SetScale(void *, void *);
 
 #ifdef __cplusplus
 }

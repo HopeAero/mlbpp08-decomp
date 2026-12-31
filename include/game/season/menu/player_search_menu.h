@@ -11,6 +11,8 @@ extern "C" {
 s32 SeasonNumberSpinner_GetEditResult(void *);
 void *PlayerSearchRangeList_GetMinValue(u8 *);
 void *PlayerSearchRangeList_GetMaxValue(u8 *);
+void PlayerSearchRangeList_StartChoice(void *);
+void PlayerSearchRangeList_SetValues(void *, s32, s32);
 
 #ifdef __cplusplus
 }

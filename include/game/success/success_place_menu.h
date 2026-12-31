@@ -29,6 +29,7 @@ void NameScreen_SetShownName(void *, void *);
 void *NameScreen_New(void *);
 void fn_1_2181BC(void);
 void NameScreen_Finish(u8 *);
+void *NameScreen_Create(void *);
 
 #ifdef __cplusplus
 }

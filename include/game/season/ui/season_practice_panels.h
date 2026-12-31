@@ -28,6 +28,7 @@ s32 SeasonPractice_GetGearLevel(s32);
 void SeasonPracticeScene_ShowPractice(void *, void *, void *);
 void SeasonPracticeScene_SetModelsVisible(void *, s32);
 s32 fn_1_6B1C4C(s32, s32);
+void *SeasonPracticeLevelIcon_New(void *);
 
 #ifdef __cplusplus
 }

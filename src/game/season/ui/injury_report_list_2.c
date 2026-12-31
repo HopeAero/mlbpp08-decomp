@@ -8,6 +8,10 @@
 #include "game/season/ui/award_display.h"
 #include "game/season/ui/injury_report_list.h"
 #include "game/season/ui/team_player_stats_list.h"
+#include "engine/2d/picture_group.h"
+#include "game/league/league_team_entry_menu.h"
+#include "game/season/ui/team_player_info_list.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct E575020 { s16 a; s16 b; };
 #pragma cplusplus reset
@@ -53,13 +57,11 @@ extern s32 ScrollRangeListIter_NotEqual(void *, void *);
 extern s32 *ScrollRangeListIter_Deref(void *);
 extern void ScrollRangeListIter_Next(void *);
 extern u8 Condition_GetInjuryType(void *);
-extern s32 Condition_IsMoveLocked(void *);
+extern u32 Condition_IsMoveLocked(void *);
 extern s32 StatText_Get(s32, s32);
-extern s32 Condition_GetListDays(void *);
 extern s32 Condition_GetInjuryDays(void *);
 extern void PlayerNameCard_ShowRecord(void *, void *);
 extern void PlayerNameCard_ShowTeam(void *, s32);
-extern void PlayerNameCard_ShowEmpty(void *);
 extern void Window_Clear(void *);
 extern void Window_AddPictureArray(void *, s32, s32 *, s32, s32, s32 *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -85,7 +87,7 @@ struct Obj57477C {
 };
 #pragma cplusplus reset
 extern void *lbl_1_data_14AA8C[];
-extern void TabbedRowList_Create(void *);
+extern u8 *TabbedRowList_Create(void *);
 extern void *memset(void *, int, unsigned long);
 #pragma cplusplus on
 class VObj5740D8 {
@@ -115,7 +117,7 @@ void *InjuryReportList_Create(void *arg0) {
 #pragma opt_common_subs off
 /* Cleans up the injury report list. */
 extern "C" void *InjuryReportList_Destroy(void *arg0, s32 arg1) {
-    extern void TabbedRowList_Destroy(void *, s32);
+    extern u8 *TabbedRowList_Destroy(void *, s32);
     if (arg0 != 0) {
         s32 off;
         s32 n;
@@ -203,13 +205,11 @@ extern s32 lbl_1_data_14AA88[];
 extern void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 extern s32 Rect_GetWidth(void *);
 extern s32 Rect_GetHeight(void *);
-extern void Layout_LoadPoint(void *, s32, s32);
-extern void Math_CopyVec4_F118(void *, void *);
 extern void PlayerNameCard_PlacePartsAt(void *, void *, void *);
 extern void ScrollListBase_ShowPageCounter(void *, s32, void *);
 extern void *TabbedRowList_GetRow(void *, s32);
 extern void *TabbedRowList_GetPanel(void *);
-extern void TabbedRowList_SetDisplay(void *, void *);
+extern void *TabbedRowList_SetDisplay(void *, void *);
 extern void TabbedRowList_BuildRows(void *, void *);
 __declspec(section ".rodata") static Starts574280 startIds574280 = { { 0x40020E40, 0x40020E44, 0x40020E48, 0x40020E4C, 0x40020E50 } };
 __declspec(section ".rodata") static Three574280 stepIds574280 = { 0x40020E40, 0x40020E54, 0x40020E58 };
@@ -343,28 +343,28 @@ u16 InjuryReportList_GetSelectedPlayer(void *arg0) {
 extern "C" void InjuryReportList_DrawVisibleRows(Obj57477C *arg0);
 extern "C" void *MatchPlayerRecordCache_Destroy(void *arg0, s32 arg1);
 extern "C" O574D20 *MatchPlayerRecordCache_DestroyRecordList(O574D20 *arg0, s32 arg1);
-extern "C" void ScrollListBase_ClearCustomSteps(void);
-extern "C" void ScrollListBase_Init(void);
-extern "C" void ScrollListBase_InitClip(void);
-extern "C" void ScrollListBase_IsActive(void);
-extern "C" void ScrollListBase_SetPosition(void);
-extern "C" void ScrollListBase_SetVisible(void);
-extern "C" void ScrollList_IsCursorActive(void);
-extern "C" void ScrollList_IsFocusedObject(void);
-extern "C" void ScrollList_IsSliding(void);
-extern "C" void ScrollList_Relayout(void);
-extern "C" void ScrollList_SetCursorActive(void);
-extern "C" void ScrollList_SetPageCurrent(void);
-extern "C" void ScrollList_SetPageTotal(void);
-extern "C" void TabbedScrollList_EnterHeader(void);
-extern "C" void TabbedScrollList_GetEvent(void);
-extern "C" void TabbedScrollList_IsBusy(void);
-extern "C" void TabbedScrollList_SetEnabled(void);
-extern "C" void TabbedScrollList_ShowHeaderCursor(void);
-extern "C" void fn_1_5449E4(void);
+extern "C" void ScrollListBase_ClearCustomSteps(void *);
+extern "C" void ScrollListBase_Init(u8 *, void *, s32);
+extern "C" void ScrollListBase_InitClip(u8 *, s32);
+extern "C" u8 ScrollListBase_IsActive(void *);
+extern "C" void ScrollListBase_SetPosition(void *, void *);
+extern "C" void ScrollListBase_SetVisible(void *, void *);
+extern "C" s32 ScrollList_IsCursorActive(const void *);
+extern "C" s32 ScrollList_IsFocusedObject(void *, void *);
+extern "C" s32 ScrollList_IsSliding(void *);
+extern "C" void ScrollList_Relayout(void *);
+extern "C" void ScrollList_SetCursorActive(void *, s32, s32);
+extern "C" void ScrollList_SetPageCurrent(void *, u8 *);
+extern "C" void ScrollList_SetPageTotal(s32, s32);
+extern "C" void TabbedScrollList_EnterHeader(void *);
+extern "C" s32 TabbedScrollList_GetEvent(void *);
+extern "C" s32 TabbedScrollList_IsBusy(void *);
+extern "C" void TabbedScrollList_SetEnabled(void *, s32);
+extern "C" void TabbedScrollList_ShowHeaderCursor(u8 *);
+extern "C" void fn_1_5449E4(void *);
 extern "C" O574D20 *MatchPlayerRecordCache_DestroyRecordList_5749F0(O574D20 *arg0, s32 arg1);
-extern "C" void TabbedRowList_Release(void);
-extern "C" void TabbedRowList_Update(void);
+extern "C" void TabbedRowList_Release(u8 *);
+extern "C" void TabbedRowList_Update(void *);
 s32 onPics_14AA50[3] = { 0x40021260, 0x400212D0, 0x40021318 };
 s32 offPics_14AA5C[3] = { 0x40021218, 0x400212D0, 0x40021318 };
 s32 onPlaces_14AA68[3] = { 0x400210DC, 0x400210E4, 0x400210E8 };

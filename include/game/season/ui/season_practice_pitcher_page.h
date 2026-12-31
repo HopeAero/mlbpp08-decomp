@@ -18,6 +18,7 @@ s32 SeasonPracticeEntry_GetGroup(void *);
 void SeasonPracticeEntry_SetGroup(void *, s32, s32);
 s32 SeasonPracticeEntry_GetGroupPlace(void *);
 s32 SeasonPracticeEntry_IsGroupLeader(s32);
+void SeasonFriendshipFace_SetLevel(void *, s32);
 
 #ifdef __cplusplus
 }

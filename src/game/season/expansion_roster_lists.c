@@ -11,6 +11,9 @@
 #include "game/season/message_queue.h"
 #include "game/season/season_practice_data.h"
 #include "game/season/ui/player_rating_display.h"
+#include "game/quick_play/mini_match_pitch.h"
+#include "game/season/arrange_export_task.h"
+#include "game/ui/batter_grade_row.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -40,7 +43,6 @@ typedef struct OptionsTab {
 /* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-void Math_ClearVec4(void *);
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
 struct VObj670C34 {
@@ -213,7 +215,6 @@ s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
 
-extern void YesNoWindow_Open(void *, s32, s32);
 
 #pragma use_lmw_stmw on
 
@@ -353,7 +354,6 @@ extern s32 Input_IsAcceptPressed(s32);
 #pragma dont_inline reset
 
 
-void Math_ClearVec4(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -452,7 +452,6 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void Math_ClearVec4(void *);
 
 #pragma cplusplus reset
 
@@ -979,11 +978,11 @@ extern u8 *Arrange_GetSlot(s32);
 extern void TeamGrid_SetCursorInUse(void *, s32);
 void (fn_1_66B5F4)(u8 *p) {
     extern int TeamGrid_IsAtTop(void *);
-    extern int TeamGrid_MoveUp(void *);
+    extern void *TeamGrid_MoveUp(void *);
     extern int TeamGrid_IsAtBottom(void *);
-    extern int TeamGrid_MoveDown(void *);
-    extern int TeamGrid_MoveLeft(void *);
-    extern int TeamGrid_MoveRight(void *);
+    extern void *TeamGrid_MoveDown(void *);
+    extern void *TeamGrid_MoveLeft(void *);
+    extern void *TeamGrid_MoveRight(void *);
     extern int TeamGrid_GetTeam(void *, int);
     extern int Arrange_IsSlotUsed(int);
     if (Input_IsUpPressed(0) != 0) {
@@ -1421,11 +1420,11 @@ typedef struct GenPlayer {
     u8 unkF;   /* +0xF */
 } GenPlayer;
 void *ExpansionCountryList_Create(void *);
-void *ExpansionCountryList_Destroy(void *, int);
+void *ExpansionCountryList_Destroy(void *, s32);
 void *ExpansionGradeList_Create(void *);
-void *ExpansionGradeList_Destroy(void *, int);
+void *ExpansionGradeList_Destroy(void *, s32);
 void *ExpansionPositionList_Create(void *);
-void *ExpansionPositionList_Destroy(void *, int);
+void *ExpansionPositionList_Destroy(void *, s32);
 void SeasonExpansionRoster_FillCountries(void *);
 void SeasonExpansionRoster_FillGrades(void *);
 void SeasonExpansionRoster_FillPositions(void *);
@@ -1453,7 +1452,7 @@ void *ExpansionCountryList_Create(void *arg0) {
 }
 
 void *ExpansionCountryList_Free(void *, int);
-void *ExpansionCountryList_Destroy(register void *arg0, register int arg1) {
+void *ExpansionCountryList_Destroy(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         ExpansionCountryList_Free(arg0, -1);
         if (arg1 > 0) {
@@ -1472,7 +1471,7 @@ void *ExpansionGradeList_Create(void *arg0) {
 }
 
 void *ExpansionGradeList_Free(void *, int);
-void *ExpansionGradeList_Destroy(register void *arg0, register int arg1) {
+void *ExpansionGradeList_Destroy(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         ExpansionGradeList_Free(arg0, -1);
         if (arg1 > 0) {
@@ -1491,7 +1490,7 @@ void *ExpansionPositionList_Create(void *arg0) {
 }
 
 void *ExpansionPositionList_Free(void *, int);
-void *ExpansionPositionList_Destroy(register void *arg0, register int arg1) {
+void *ExpansionPositionList_Destroy(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         ExpansionPositionList_Free(arg0, -1);
         if (arg1 > 0) {
@@ -1690,7 +1689,6 @@ int ExpansionPositionList_Add(void *arg0, void *arg1) {
     return ExpansionPositionList_Append(arg0, arg1);
 }
 
-void PlaceRecord_SetExpansionPreset(s32, s32, s32);
 void Season_SetArrangeFlag(s32, s32);
 void SeasonExpansionRoster_PickPresetClubs(void) {
     s32 a = Random_GetBelow(6);
@@ -1710,7 +1708,7 @@ int Season_IsTeamCountChanged(void);
 int Season_GetClubId(void *);
 void Roster_ReplanTeam(void *);
 int ExpansionPositionList_AddBlock(void *);
-void fn_1_6842E4(void) {
+void fn_1_6842E4(void *arg0) {
     u8 *a = Season_GetArrangeRecord(0x1e);
     u8 *b = Season_GetArrangeRecord(0x1f);
     if (Season_IsTeamCountChanged()) {
@@ -2199,7 +2197,7 @@ void *Growth_FindRecord(u32 arg0) {
 void* fn_1_6CC6CC(void);
 void* Growth_GetRecordAt(int arg0) { return SeasonPracticeData_GetRecordAt(fn_1_6CC6CC(), arg0); }
 
-void *Growth_GetRecord(u32 arg0) {
+void *Growth_GetRecord(s32 arg0) {
     return Growth_FindRecord(arg0);
 }
 
@@ -2243,13 +2241,13 @@ void Growth_SetChosenBattingForm(u8 *arg0, u16 arg1) {
     *(u16 *)(arg0 + 0x3A) = arg1;
 }
 
-u16 Growth_GetChosenBattingForm(u8 *arg0) { return *(u16 *)(arg0 + 0x3A); }
+s32 Growth_GetChosenBattingForm(u8 *arg0) { return *(u16 *)(arg0 + 0x3A); }
 
 void Growth_SetChosenPitchingForm(u8 *arg0, u16 arg1) {
     *(u16 *)(arg0 + 0x3C) = arg1;
 }
 
-u16 Growth_GetChosenPitchingForm(u8 *arg0) {
+s32 Growth_GetChosenPitchingForm(u8 *arg0) {
     return *(u16 *)(arg0 + 0x3C);
 }
 

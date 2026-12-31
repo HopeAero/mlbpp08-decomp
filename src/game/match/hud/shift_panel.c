@@ -40,7 +40,7 @@ struct VObjB8094Cls {
 };
 #pragma cplusplus reset
 extern s32 MatchLoad_IsInQuickPlay(void);
-extern u32 MatchLoad_Get(void);
+extern s32 MatchLoad_Get();
 extern u8 *gGameState;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -276,7 +276,7 @@ typedef struct {
 } ShiftPanel96530;
 extern "C" {
 u8 *Defense_GetPresetFormation(void *, s32);
-u8 *Defense_GetCustomFormation(void *, u8, s32);
+u8 *Defense_GetCustomFormation(void *, s32, s32);
 }
 extern u8 *gMiniMatch;
 s32 namePos96530[2] = {
@@ -504,7 +504,7 @@ extern "C" void ShiftPanel_UpdateHelp(void *arg0) {
 
 #pragma cplusplus on
 /* Shows or hides the panel of the positions of the fielders. */
-extern "C" void ShiftPanel_SetVisible(void *arg0) {
+extern "C" void ShiftPanel_SetVisible(void *arg0, s32 arg1) {
     ((VCallObjB0660 *)((u8 *)arg0 + 0x10))->vf10();
 }
 #pragma cplusplus reset

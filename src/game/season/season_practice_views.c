@@ -71,7 +71,7 @@ public:
 };
 typedef s32 (Obj6A597C::*Obj6A597CFn)();
 #pragma cplusplus reset
-extern void SeasonLayout_GetPicturePosition(void *, s32, u32);
+extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern void Pane_SetPos(void *, void *);
 
 #pragma dont_inline on
@@ -178,7 +178,7 @@ extern "C" {
 
 #pragma dont_inline on
 
-int SeasonPracticeScene_GetMen(char *);
+s32 SeasonPracticeScene_GetMen(void *);
 #pragma cplusplus  on
 class V6A71B0 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 #pragma dont_inline off
@@ -221,13 +221,13 @@ static inline void V10_6A71B0(void *p, s32 n) { ((V6A71B0 *)p)->v10(n); }
 
 #pragma cplusplus on
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
+extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
 #pragma cplusplus reset
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-extern void SeasonLayout_GetPicturePosition(void *, s32, u32);
+extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
 extern void Pane_SetPos(void *, void *);
 
@@ -357,7 +357,7 @@ extern "C" {
 
 #pragma cplusplus on
 struct V6AF180 { s32 a[4]; } __attribute__((aligned(16)));
-extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
+extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
 #pragma cplusplus reset
@@ -372,7 +372,7 @@ extern "C" void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 struct V6AF9C8 { s32 a[4]; } __attribute__((aligned(16)));
 class O6AF9C8 { public: virtual ~O6AF9C8(); virtual void v0C(); virtual void v10(int); u8 pad[0x20]; u8 b24; };
-extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
+extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
 #define SET6AF9C8(obj, v, id) { O6AF9C8 *o = self->obj; SeasonLayout_GetPicturePosition(&v, 0x13a, id); Pane_SetPos(o, &v); }
 

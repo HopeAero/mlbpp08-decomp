@@ -17,6 +17,14 @@ f32 Camera_GetOrthoHeight(void);
 s32 Camera_TryCast(s32, void *, s32 *);
 s32 Camera_IsChanged(void *);
 void fn_80055610(void);
+void *PolygonList_Create(void *);
+void Camera_SetCenteredScissor(void *, void *);
+void Camera_SetLookAt(void *, void *, void *, void *);
+void Camera_SetChanged(void *, s32);
+void Camera_Copy(void *, void *);
+void Camera_SetClearsColor(void *, s32);
+void Camera_SetClearColor(void *, f32 *);
+void Camera_SetClearsDepth(void *, s32);
 
 #ifdef __cplusplus
 }

@@ -23,6 +23,7 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
 void MatchOptions_CopyBlock();
 #pragma cplusplus on
 struct VEAD8C {
@@ -66,7 +67,7 @@ extern int MatchOptionsMenu_GetItemValue(void *, int);
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
 #endif
-extern void Picture_Create(void *);
+extern void *Picture_Create(void *);
 #pragma cplusplus on
 struct fn_1_EB824_Sub {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
@@ -220,7 +221,7 @@ extern void __destroy_arr(void *, void *, int, int);
 #pragma opt_propagation reset
 
 #pragma cplusplus on
-extern "C" void Picture_Destroy(void *, s32);
+extern "C" void *Picture_Destroy(void *, s32);
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -579,7 +580,7 @@ void *MatchOptionsMenu_Create(void *arg0) {
 /* Destroys one side's option list panel on the match options screen. */
 void *MatchOptionsPane_Destroy(void *arg0, s32 arg1) {
     extern void OptionList_Destroy(void *, s32);
-    extern void Picture_Destroy(void *, s32);
+    extern void *Picture_Destroy(void *, s32);
     if (arg0 != 0) {
         OptionList_Destroy((u8 *)arg0 + 0x380, -1);
         Slide_Destroy((u8 *)arg0 + 0x300, -1);
@@ -1303,7 +1304,6 @@ extern "C" void MatchOptionsMenu_PressAccept(VE8604 *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void Math_ClearVec4(f32 *);
-void Layout_LoadPoint(f32 *, s32, s32);
 /* Gets the widget kind of an option item. */
 s32 OptionWidget_GetKind(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xEC);
@@ -1374,7 +1374,6 @@ s32 MatchOptionItem_GetValue(void *arg0) {
 
 #pragma cplusplus on
 #pragma inline_depth(0)
-extern "C" void OptionList_Select(void *, s32);
 /* Jumps back to OK or cancels the side's option editing when pressing B. */
 extern "C" void MatchOptionsMenu_PressCancel(E7D44_Cls *arg0, s32 arg1) {
     u8 *p = (u8 *)MatchOptionsMenu_GetSidePane(arg0, arg1);
@@ -1747,7 +1746,6 @@ public:
 };
 extern "C" {
 extern void Math_ClearVec4(f32 *);
-extern void Layout_LoadPoint(f32 *, s32, s32);
 extern void *MatchOptionsMenu_GetHelpPicture(s32);
 extern void Picture_Load(void *, int, void *);
 extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
@@ -1897,9 +1895,7 @@ typedef struct { f32 v[4]; } VE9B1C __attribute__((aligned(16)));
 typedef struct { s32 type; s32 x4; s32 x8; } RE9B1C;
 typedef struct { s32 a, b, c; } TE9B1C;
 extern "C" {
-void *Picture_AddFromImage(void *, void *, s32);
-void *PictureOption_New(void *, void *);
-void OptionList_Add(void *, void *);
+void *Picture_AddFromImage(void *, void *, s16 *);
 void *fn_1_CC724(void *);
 void *MatchOptionsMenu_GetWidgetDesc(void *, s32);
 }
@@ -2085,7 +2081,6 @@ s8 *Match_GetOptions(s32);
 s32 Match_GetGameMode(void);
 u8 Match_GetConditionChoice(s32);
 u8 Match_GetOptionPreset(s32);
-void OptionList_Select(void *, s32);
 void *MatchOptionsMenu_GetSidePane(void *arg0, s32 arg1);
 void MatchOptionsMenu_ApplyPreset(void *, s32);
 void MatchOptionsMenu_CopySideBackup(u8 *arg0, int arg1, void *arg2);
@@ -2721,7 +2716,7 @@ extern "C" void MatchOptionsMenu_WriteSideOptions(void *self, s32 side, u8 *d)
 }
 #pragma pop
 
-extern void Match_SetOptions(s32, u8 *);
+extern void Match_SetOptions(s32, void *);
 extern void Match_SetOptionPreset(s32, s32);
 extern void Match_SetConditionChoice(s32, u8);
 extern void Match_SetTeamForm(s32, s32);
@@ -2761,8 +2756,7 @@ void MatchOptionsMenu_ApplySettings(void *arg0) {
 #pragma pop
 
 #pragma pop
-extern void Picture_Create(void *);
-extern void OptionList_Create(void *);
+extern void *Picture_Create(void *);
 /* Initializes one side's option panel structure. */
 void *MatchOptionsPane_Create(void *arg0) {
     Picture_Create((u8 *)arg0 + 0x20);
@@ -2943,19 +2937,19 @@ const s32 lbl_1_rodata_E9E0[2] = { 5, 0 };
 u32 lbl_1_bss_8208[4];
 T_E7460 lbl_1_bss_81F8;
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -2964,12 +2958,12 @@ extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
+extern void ScreenBase_UpdateHelpOverlay(void *);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_169AC[35] = {
     0, 0, (void *)MatchOptionItem_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

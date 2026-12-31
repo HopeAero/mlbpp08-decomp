@@ -23,6 +23,9 @@
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
 #include "game/ui/window_box.h"
+#include "game/season/decline.h"
+#include "game/season/season_dates.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -55,7 +58,7 @@ extern void OfficeActions_FillActionSubmenu(void *);
 extern void *WindowBoxHolder_Get(void *);
 extern void Window_StartOpening(void);
 extern void Window_StartClosing(void);
-extern void *Season_GetCalendar();
+extern void *Season_GetCalendar(void);
 extern void *CursorFrameHolder_Access(void *);
 extern void CursorFrame_SetStill(void *, int);
 extern void OfficeActions_SetStep(void *, int);
@@ -68,11 +71,10 @@ void OfficeActions_CloseActionSubmenu(void *);
 s32 *OfficeActionList_AppendAction();
 s32 *OfficeActionList_GetStoredAction_6938B0(void *, s32);
 s32 *OfficeActionList_GetNestedAction(void *, u32);
-void Math_ClearVec4(f32 *);
 extern void *lbl_1_data_15F2B4[];
 void WindowBoxHolder_Init(int *, int);
 extern void *OfficeActionList_Destroy(void *, int);
-extern s32 Pane_SetPos(void *);
+extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 class VObj08 {
 public:
@@ -94,7 +96,7 @@ extern void *lbl_1_data_15F288[];
 extern void __construct_array(void *, void *, void *, s32, s32);
 void *OfficeActionList_InitStorage(void *);
 void *OfficeActionList_DestroyStorage(void *, int);
-extern void *NodeHolder_Init(void *, int);
+extern void NodeHolder_Init(void *, s32);
 extern void *PictureHolder_Destroy(void *, int);
 extern void *CursorFrameHolder_Destroy(void *, int);
 void WindowBoxHolder_InitNull(int *);
@@ -235,7 +237,6 @@ void OfficeActions_UpdateIdle(void) {
 }
 
 extern const s32 lbl_1_rodata_41A48[108];
-extern void Math_ClearRect(void *);
 extern void *NodeHolder_Access(void *);
 extern void *PictureHolder_Access(void *);
 extern int Node_IsVisible(void *);
@@ -640,16 +641,12 @@ s32 lbl_1_data_15F210[3] = { 0x40029668, 0x4002966c, 0x4002a940 };
 
 /* Checks whether a Season office action is available. */
 s32 OfficeActions_IsChoiceAvailable(void *arg0, s32 arg1) {
-    extern s32 SeasonOptions_IsImprovementOn(void);
-    extern s32 Season_IsWinterBreak(void *);
     extern s32 Season_IsOfficialTime(void *);
     extern s32 Season_IsPreseason(void *);
     extern s32 Season_IsSigningTime(void *);
     extern s32 Season_IsLateSeason(void *);
     extern s32 Season_IsTradeTime(void *);
     extern s32 SeasonOptions_AreTradesOn(void);
-    extern s32 Season_IsPostseason(void *);
-    extern s32 Season_IsTiebreakerTime(void *);
     extern s32 Season_IsSeptember(void *);
 
     switch (arg1) {

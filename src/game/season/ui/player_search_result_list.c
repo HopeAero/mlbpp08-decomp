@@ -8,6 +8,7 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/grid_scroll_list.h"
 #include "game/ui/page_scroll_list.h"
+#include "game/ui/batter_grade_row.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
 extern void StatsRowList_DrawVisibleRows(void *);
@@ -18,7 +19,6 @@ extern void ScrollRangeListIter_Next(void *);
 extern s32 ScrollRangeListIter_NotEqual(void *, void *);
 extern void PlayerNameCard_ShowPlayer(void *, s32);
 extern void PlayerNameCard_SetMarkVisible(void *, u8);
-extern void SearchResultRow_ShowPlayer(void *, s32);
 
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 static inline void push59B9D4(int *s, int v) {
@@ -27,12 +27,10 @@ static inline void push59B9D4(int *s, int v) {
     s[3]++;
 }
 
-extern void Math_ClearVec4(void *);
 
 extern void *PlayerSearchResultList_Create(u8 *);
 extern s32 Season_GetCalendar(void);
 
-void Math_CopyVec4_F118(void *, void *);
 extern void *memset(void *, int, unsigned long);
 extern void *lbl_1_data_14D0B0[];
 extern void StatsRowList_Create(void *);
@@ -230,13 +228,13 @@ typedef struct S_5980DC { u8 p[0x1088]; void *x1088, *x108c; void *x1090[12]; vo
 typedef V_5980DC (*PlaceOf_5980DC)(s32, s32);
 extern "C" {
 V_5980DC SeasonLayout_GetIntegerBounds(s32, s32, s32);
-void StatsListDisplay_CreatePositionedList(void *);
+void *StatsListDisplay_CreatePositionedList(void *);
 void StatsListDisplay_Destroy(void *, s32);
 s32 Rect_GetHeight(const V_5980DC &);
 s32 Rect_GetWidth(const V_5980DC &);
 void ColumnWidthList_Add(void *, const f32 &);
 void StatsListAttachment_Add(void *, const s32 &);
-void StatsRowList_SetDisplay(void *, void *);
+void *StatsRowList_SetDisplay(void *, void *);
 void StatsRowList_BuildColumns(void *, s32);
 void *StatsRowList_GetHeaderStrip(void *, s32);
 void *Picture_AddFromFile(void *, s32, s32, s32);
@@ -246,7 +244,7 @@ void Window_AddPictureAtXY(void *, s32, s32, s16, s16);
 void Window_FlushBatch(void *);
 void *StatsRowList_GetRowWidget(void *, s32, s32);
 void PlayerNameCard_PlacePartsAt(void *, void *, void *);
-void ScrollListBase_ShowPageCounter(u8 *, void *, void *);
+void ScrollListBase_ShowPageCounter(void *, void *, void *);
 }
 #pragma dont_inline on
 #pragma legacy_struct_alignment on
@@ -390,17 +388,17 @@ void PlayerSearchResultList_DrawVisibleRows(u8 *arg0) {
     }
 }
 
-void PlayerSearchResultList_AppendPlayerRow(u8 *arg0, u16 arg1, u8 arg2) {
+void PlayerSearchResultList_AppendPlayerRow(u8 *arg0, s32 arg1, s32 arg2) {
     *(u16 *)(arg0 + *(s32 *)(arg0 + 0xF58) * 2 + 0xF5C) = arg1;
     *(u8 *)(arg0 + *(s32 *)(arg0 + 0xF58) + 0x1022) = arg2;
     *(s32 *)(arg0 + 0xF58) += 1;
 }
 
-u16 PlayerSearchResultList_GetSelectedPlayer(u8 *arg0) {
+s32 PlayerSearchResultList_GetSelectedPlayer(u8 *arg0) {
     return *(u16 *)(arg0 + (s32)ScrollListBase_GetIndex(arg0) * 2 + 0xF5C);
 }
 
-u8 PlayerSearchResultList_IsSelectedBlocked(u8 *arg0) {
+s32 PlayerSearchResultList_IsSelectedBlocked(u8 *arg0) {
     return *(arg0 + (s32)ScrollListBase_GetIndex(arg0) + 0x1022);
 }
 
@@ -447,7 +445,7 @@ int Roster_IsIndexInMajors(void *arg0, u32 arg1) {
     return Roster_GetSlotLevel(Roster_GetSlot()) == 1;
 }
 
-int Roster_IsIndexInMinors(void) {
+int Roster_IsIndexInMinors(s32 arg0, s32 arg1) {
     extern void *Roster_GetSlot(void);
     return Roster_GetSlotLevel(Roster_GetSlot()) == 2;
 }
@@ -461,16 +459,16 @@ u32 Roster_GetMajorsLimit(void) {
     return Season_HasLargeRosters(Season_GetCalendar()) ? 40 : 25;
 }
 
-extern void ScrollList_IsCursorActive(void);
-extern void ScrollList_IsFocusedObject(void);
-extern void ScrollList_Relayout(void);
-extern void ScrollList_SetCursorActive(void);
-extern void ScrollList_SetPageCurrent(void);
-extern void ScrollList_SetPageTotal(void);
-extern void TabbedScrollList_GetEvent(void);
-extern void TabbedScrollList_IsBusy(void);
-extern void TabbedScrollList_SetEnabled(void);
-extern void fn_1_5449E4(void);
+extern s32 ScrollList_IsCursorActive(const void *);
+extern s32 ScrollList_IsFocusedObject(void *, void *);
+extern void ScrollList_Relayout(void *);
+extern void ScrollList_SetCursorActive(void *, s32, s32);
+extern void ScrollList_SetPageCurrent(void *, u8 *);
+extern void ScrollList_SetPageTotal(s32, s32);
+extern s32 TabbedScrollList_GetEvent(void *);
+extern s32 TabbedScrollList_IsBusy(void *);
+extern void TabbedScrollList_SetEnabled(void *, s32);
+extern void fn_1_5449E4(void *);
 extern void StatsRowList_Release(void);
 const u8 lbl_1_rodata_3C148[8] = { 63, 128, 0, 0, 0, 0, 2, 121 };
 void *lbl_1_data_14D0B0[32] = {

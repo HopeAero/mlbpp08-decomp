@@ -166,7 +166,7 @@ s32 SpeechBalloon_IsBusy(void) { return 0; }
 extern s32 lbl_1_data_14DEA0[4];
 #pragma cplusplus on
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern "C" void Pane_SetPos(void *, f32 *);
+extern "C" void Pane_SetPos(void *, void *);
 extern "C" void SpeechBalloon_SetKind(Obj5A7008 *arg0, u32 arg1) {
     f32 pos[4] __attribute__((aligned(16)));
     Obj5A7008 *p = arg0;
@@ -202,10 +202,8 @@ void SpeechBalloon_SetPulseSpeed(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 
-extern "C" void SpeechBalloon_Build(void);
-extern "C" void SpeechBalloon_Update(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 s32 lbl_1_data_14DEA0[4] = { 0x40000070, 0x40000070, 0x40000074, 0x40020e00 };
 f32 lbl_1_data_14DEB0 = 1.015f;
 f32 lbl_1_data_14DEB4 = 1.0f;

@@ -32,6 +32,10 @@ s32 LifeGirl_AnswerProposal(s32, s32);
 s32 LifeGirl_WouldDate(s32);
 void LifeGirl_DropAllButWife(void);
 void LifeGirl_DropAllButFiancee(void);
+void LifeContact_AddPerson(s32, s32, s32, s32);
+void LifeContact_AddPlayer(u16, u8);
+s32 LifeGirl_RateDate(u16, s32);
+s32 LifeGirl_RateEveningDate(u16, s32);
 
 #ifdef __cplusplus
 }

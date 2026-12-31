@@ -3,6 +3,7 @@
 #include "engine/memory.h"
 #include "game/roster/player_card.h"
 #include "game/roster/player_table.h"
+#include "game/roster/player_pack.h"
 extern void *lbl_1_data_3970[];
 extern u8 lbl_1_data_2078[16];
 extern u8 lbl_1_data_21D0[12];
@@ -50,7 +51,6 @@ extern void __register_global_object(void *, void *, void *);
 extern void *memset(void *, int, u32);
 extern u8 *PlayerTable_GetById(u16);
 extern u16 *Roster_GetTeamSlot(u32, s16);
-extern void Player_UnpackWithRosterEntry(void *, void *, void *);
 
 typedef struct Bss6F88 {
     u32 unk_0;
@@ -345,7 +345,7 @@ extern "C" void EditTeam_RemovePlayer(Team364F8 *self, s32 who) {
 
 
 /* Finds the place of a player in the team by his number. */
-int EditTeam_FindPlayer(u8 *arg0, u32 arg1) {
+int EditTeam_FindPlayer(u8 *arg0, u16 arg1) {
     int found = -1;
     int n = *(s32 *)(arg0 + 8);
     int i;

@@ -6,9 +6,24 @@
 #include "engine/system/sound.h"
 #include "game/roster/player_card.h"
 #include "game/success/success_place_menu.h"
-#include "game/success/success_place_steps.h"
 #include "game/success/success_stage.h"
 #include "game/success/success_window.h"
+#include "engine/2d/palette_anim.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/formation_menu.h"
+#include "game/save/save_port.h"
+#include "game/system/popup.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *SuccessPlaceMenu_Get(void);
+void *SuccessPlaceMenu_Open(void *);
+void *SuccessQuitTask_Create(void *);
+void *SuccessSaveTask_Create(void *);
+#ifdef __cplusplus
+}
+#endif
 struct Obj215A88;
 
 extern int Input_IsRightPressed(int);
@@ -127,7 +142,6 @@ extern u8 *gMatch;
 
 #pragma dont_inline on
 
-extern void fn_800224D4(void*, int);
 
 #pragma cplusplus on
 extern "C" int Input_IsDownPressed(int);
@@ -256,13 +270,8 @@ void* SuccessSaveTask_Destroy(void* arg0, int arg1) {
 /* Asks whether to save, writes the story and notes how it went. */
 void SuccessSaveTask_Update(u8 *p) {
     void SuccessSavePort_StartWrite(void *, s32, void *, s32);
-    s32 SavePort_GetResult(void *);
-    s32 SavePort_IsBusy(void *);
-    s32 fn_1_B8908(void);
-    s32 Popup_Open(void *, s32, s32, s32, s32);
     u8 Popup_IsAccepted(u8 *arg0);
     void Popup_SetCursor(u8 *arg0, int arg1);
-    void Popup_Get(void);
     extern u8 lbl_1_bss_B9B4[];
     typedef struct { u8 a : 1; u8 b : 7; } F;
     switch (*(s32 *)(p + 0x38)) {
@@ -347,9 +356,6 @@ void* SuccessQuitTask_Destroy(void* arg0, int arg1) {
 
 /* Asks whether to leave and notes the answer. */
 void SuccessQuitTask_Update(void *arg0) {
-    extern void Popup_Get(void);
-    extern s32 Popup_Open(void *, s32, s32, s32, s32);
-    extern s32 fn_1_B8908(void);
     switch (M2C_FIELD(arg0, s32 *, 0x38)) {
     case 0:
         Popup_Open(((void *(*)(void))Popup_Get)(), 0x7C, 0, 0, 1);
@@ -425,7 +431,6 @@ extern "C" void *SuccessPlaceMenu_Create(void *arg0) {
 
 /* Notes that a task of the menu of places is gone. */
 void SuccessPlaceMenu_ForgetChild(void *arg0, void *arg1) {
-    extern s32 fn_1_B84E0(void *);
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         if (((void *(*)(void))Task_GetCaller)() == M2C_FIELD(arg0, void **, 0x60)) {

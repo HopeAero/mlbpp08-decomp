@@ -24,6 +24,7 @@ s32 LifeSceneQueue_HasNext(void *);
 void *SceneList_GetFront(void *);
 void SceneList_PopFront(void *);
 void LifeSceneQueue_AddDayChange(void *);
+void *LifePlacePicture_New(void *, void *);
 
 #ifdef __cplusplus
 }

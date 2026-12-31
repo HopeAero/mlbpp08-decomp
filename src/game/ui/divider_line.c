@@ -11,7 +11,9 @@
 #include "game/arrange/arrange_teams_menu.h"
 #include "game/arrange/original_team_menu.h"
 #include "game/roster/pitch_chart.h"
-extern void SurfBuilder_AddSurf(void *, s32);
+#include "engine/file/disc_queue.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/ui/batter_grade_row.h"
 extern void DividerLine_Build();
 extern void DividerPieceList_FreeLink(void *);
 
@@ -40,9 +42,7 @@ public:
 #pragma cplusplus reset
 struct L5D0D0_Node;
 extern void DividerLine_Clear(void *);
-extern void Math_CopyPoint(void *, void *);
 struct L5E4A4_Obj;
-extern void Math_CopyVec4_F118(void *, void *);
 extern void DividerLine_GetPieceSize(f32 *, u8 *, u32);
 extern void DividerLine_AddHorizontalStart(f32 *, void *, f32 *, s32);
 extern void DividerLine_AddHorizontal(f32 *, void *, f32 *, s32, s32, s32);
@@ -100,7 +100,6 @@ public:
 };
 typedef struct { f32 x, y, z, w; } T589F8 __attribute__((aligned(16)));
 extern "C" {
-extern "C" void Math_ClearVec4(void *);
 #define D58(o, n) ((void (*)(void *, s32))TeamGrid_Show)(o, n)
 #define P(o) (*(void **)(self + o))
 #define M(o) ((V589F8 *)(self + o))
@@ -127,7 +126,6 @@ inline void Math_ClearVec4(void *arg) {
 class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
 extern "C" {
-void Math_ClearVec4(void *);
 #define F(o) (*(f32 *)(tbl + (o)))
 #define OB(o) (*(C58FF8 **)(p + (o)))
 
@@ -145,7 +143,6 @@ void Math_ClearVec4(void *);
 
 #pragma scheduling reset
 
-extern void Math_ClearVec4(void *);
 
 #pragma cplusplus on
 
@@ -181,7 +178,7 @@ static inline u8 *Get_5A404(s32 i) {
 
 #pragma cplusplus on
 
-extern "C" s32 Pane_Draw(...);
+extern "C" void Pane_Draw(void *);
 static inline void SetFrame_5A84C(u8 *arg0, s32 arg1) {
     u8 *p;
     if (arg0[0x1E4] != (u32)arg1) {
@@ -257,7 +254,6 @@ static inline void SetFrame_5A84C(u8 *arg0, s32 arg1) {
 #pragma dont_inline reset
 
 extern void *lbl_1_data_63C8[];
-extern void Math_ClearVec4(void *);
 void *DividerPieceList_Create(void *);
 void *DividerFrameList_Create(void *);
 void DividerPieceList_ClearLinks(void *);
@@ -896,7 +892,6 @@ void DividerLine_AddHorizontal(f32 *self, void *a, f32 *pos, s32 dir, s32 n, s32
 #pragma fp_contract reset
 typedef struct { s32 unk0; s16 unk4, unk6, unk8, unkA; u8 pad[0x10]; } Rec_5D3D8;
 typedef struct { u8 pad0[0xC]; s16 x; s16 y; u8 pad10[8]; void *x18; } Obj_5D3D8;
-extern void Picture_CopyDrawInfo(void *, void *);
 extern void DividerLine_AddPiece();
 extern void *DividerLine_GetPiece(void *, u32);
 extern void DividerLine_CopyFrame();
@@ -1362,8 +1357,8 @@ void *DividerPieceList_DestroyLink(void *arg0, int arg1) {
 
 #pragma cplusplus on
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void *lbl_1_data_63C8[17] = {
     0, 0, (void *)DividerLine_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

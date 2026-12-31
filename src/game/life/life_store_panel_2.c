@@ -17,6 +17,8 @@
 #include "game/roster/player_card.h"
 #include "game/season/draft_prospects.h"
 #include "game/season/ui/talk_panel.h"
+#include "game/league/league_flow.h"
+#include "game/match/hud/zone_grid.h"
 #pragma cplusplus on
 struct VObjDel462A08 { virtual ~VObjDel462A08(); };
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -30,8 +32,6 @@ extern void TalkPanel_Create(void*);
 extern void *LifeItemIconHolder_Access(void *);
 extern void LifeItemIconHolder_Set(struct VObjDel44E4D4 **, struct VObjDel44E4D4 *);
 extern void InsertPanel_LoadFiles(void*, void*);
-extern void SeasonTeamCellHolder_Init(void*, int);
-extern void ComposedPictureHolder_Init(void*, int);
 extern void *lbl_1_data_13ABA0[];
 typedef struct Unk20_463398 { s32 a; s32 b; s32 c; s32 d; s32 e; } Unk20_463398;
 extern Unk20_463398 lbl_1_rodata_2B580;
@@ -95,7 +95,7 @@ struct O461614 {
     virtual void vf38(); virtual void vf3C(f32, f32);
 };
 extern "C" {
- void *ComposedPictureHolder_Get(void *); void fn_1_71920(void *, void *); }
+ void *ComposedPictureHolder_Get(void *);  }
 #define V(o) ((O461614 *)(o))
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -222,7 +222,7 @@ void *LifeMoodPanel_Create(void *arg0, void *arg1, void *arg2) {
 }
 #pragma dont_inline reset
 
-extern void SeasonTeamCellHolder_Destroy(void *, int);
+extern void *SeasonTeamCellHolder_Destroy(void *, s32);
 /* Deletes the panel with the mood of the team and what it holds. */
 void *LifeMoodPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -254,8 +254,7 @@ public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual s32 v28();
 };
 extern "C" {
- void *SeasonTeamCellHolder_Access(void *); void SeasonTeamCellHolder_Set(void *, void *); 
-   s32 Roster_IsPlayerInMajors(u16); void *SeasonTeamCell_New(void *, s32, s32);
+   s32 Roster_IsPlayerInMajors(u16); void *SeasonTeamCell_New(void *, s32, u8);
 void SeasonTeamCell_SetTeam(void *, void *, s32, s32); 
 void LifeMoodPanel_PlaceMark(void *p);
 u8 (LifeSeason_GetTeamMood)(void *arg0);
@@ -263,8 +262,8 @@ u8 (LifeSeason_GetTeamMood)(void *arg0);
 extern void LifeMoodPanel_Build(u8 *self);
 extern void LifeMoodPanel_RequestFiles(void *arg0);
 extern void LifeMoodPanel_UpdateOpen(u8 *self);
-extern void TalkPanel_StepEnter(void);
-extern void TalkPanel_TurnPage(void);
+extern void TalkPanel_StepEnter(void *);
+extern void TalkPanel_TurnPage(void *);
 
 /* Builds the panel with the mood of the team: logo, line from 0 to 100 and the mark that moves. */
 void LifeMoodPanel_Build(u8 *self) {

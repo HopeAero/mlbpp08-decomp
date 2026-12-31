@@ -45,6 +45,9 @@ s32 LeaguePlayoff_GetTeamCount(void);
 void LeaguePlayoff_MarkPlayed(s32, s32);
 void LeaguePlayoffMenu_New(void *);
 void LeaguePlayoffMenu_NewViewer(void *);
+void *AwardEntry_CopyPlayerEntry(void *, void *);
+void LeaguePlayoff_GetMatchTeams(void *, void *, u32 *, u32 *);
+void League_FindPlayerTeam(u16, u32 *, u32 *);
 
 #ifdef __cplusplus
 }

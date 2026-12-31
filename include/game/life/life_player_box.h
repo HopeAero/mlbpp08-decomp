@@ -17,6 +17,8 @@ void *PlayerPlateHolder_Access(void *);
 void *LifeMode_Open(void *);
 void LifeMode_Close(void);
 void *LifeMode_Get(void);
+void LifePlayerBox_SetValues(void *, void *);
+void FormIconHolder_Set(void *, void *);
 
 #ifdef __cplusplus
 }

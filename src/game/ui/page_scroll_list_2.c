@@ -8,6 +8,10 @@
 #include "game/edit/looks_editor.h"
 #include "game/home_run/home_run_record_menu.h"
 #include "game/roster/player_sheet.h"
+#include "game/life/life_stats_cells.h"
+#include "game/season/menu/season_team_voice_menu.h"
+#include "game/success/success_window.h"
+#include "game/ui/batter_grade_row.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
 extern void **ScrollNodeListIter_Deref(void *);
@@ -21,14 +25,12 @@ void ScrollStepList_End(void *, int *);
 int ScrollStepListIter_NotEqual();
 void *ScrollStepListIter_Deref();
 void ScrollStepListIter_Next(s32 *);
-extern void fn_1_D8C84(void *, s32);
-extern void fn_1_D89B4(void *, s32);
-extern void fn_1_D881C(void *, s32);
-extern void LifeStatsCells_DestroyRowList(void *, s32);
-extern void ListCursor_Destroy(void *, s32);
+extern void *fn_1_D8C84(void *, s32);
+extern void *fn_1_D89B4(void *, s32);
+extern void *fn_1_D881C(void *, s32);
+extern void *ListCursor_Destroy(void *, s32);
 extern void *lbl_1_data_14D1A8[];
 
-extern void *SeasonLayout_GetMarkerHeightByPair(void *, void *);
 extern void *SeasonLayout_GetMarkerWidthByPair(void *, void *);
 extern void ScrollListBase_AddScrollBar(void *, void *);
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
@@ -42,7 +44,6 @@ void *ScrollListBase_GetIndex(void *arg0);
 extern void *ScrollStepList_Add(void *);
 extern s32 ListCursor_GetCount(void *);
 extern s32 ScrollListBase_GetVisibleItems(u8 *);
-extern void Math_ClearVec4(void *);
 extern void ScrollListBase_CalcOffset(void *, s32, void *);
 extern void ScrollListBase_CreateScrollBarNode(void *);
 extern void *ScrollListBase_GetPerLine(void *);
@@ -105,7 +106,6 @@ struct VObj59A548 { virtual void vf08(); virtual void vf0C(); virtual void vf10(
 #pragma cplusplus reset
 
 extern void ScrollListBase_InitClip(u8 *, s32);
-extern void Math_CopyRect(void *, void *);
 extern void ScrollListBase_Build(u8 *, void *);
 extern void ListCursor_SetIndex(void *, s32);
 
@@ -115,7 +115,6 @@ extern s32 Node_AddChild(void *);
 extern void Pane_SetPos(void *, void *);
 void *ScrollListBase_GetContentNode(void *);
 void *Pane_GetPos(void *);
-void Math_CopyVec4_F118(void *, void *);
 void ScrollListBase_SetStep(void *, void *);
 void ListCursor_SetOrientation(void *, s32);
 void fn_1_8216C(void *, s32);
@@ -200,11 +199,11 @@ extern int Input_IsHeld(void *, int);
 
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
-extern "C" void PlayerScoreEntry_Init(void *arg0, s16 arg1, void *arg2);
+extern "C" void PlayerScoreEntry_Init(void *, u16, void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-extern "C" void PlayerScoreEntry_Init(void *arg0, s16 arg1, void *arg2);
+extern "C" void PlayerScoreEntry_Init(void *, u16, void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -214,11 +213,11 @@ extern "C" void PlayerScoreEntry_Init(void *arg0, s16 arg1, void *arg2);
 
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
-extern "C" void PlayerScoreEntry_Init(void *arg0, s16 arg1, void *arg2);
+extern "C" void PlayerScoreEntry_Init(void *, u16, void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-extern "C" void PlayerScoreEntry_Init(void *arg0, s16 arg1, void *arg2);
+extern "C" void PlayerScoreEntry_Init(void *, u16, void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -283,8 +282,8 @@ extern void ScrollListBase_ClearCustomSteps(void *);
 
 #pragma cplusplus on
 extern "C" void *Engine_GetSound(void);
-extern "C" void ListCursor_MoveLeft(void *);
-extern "C" void ListCursor_MoveUp(void *);
+extern "C" s32 ListCursor_MoveLeft(void *);
+extern "C" s32 ListCursor_MoveUp(void *);
 extern "C" s32 ScrollListBase_MapDirection(u8 *arg0, s32 arg1);
 /* a point at the origin: the weak copy of the header's constructor */
 #pragma dont_inline on
@@ -298,8 +297,8 @@ typedef struct { f32 x; f32 y; } V598F98 __attribute__((aligned(16)));
 #pragma cplusplus on
 typedef struct { f32 x; f32 y; } V599224 __attribute__((aligned(16)));
 
-extern "C" void ListCursor_MoveDown(void *);
-extern "C" void ListCursor_MoveRight(void *);
+extern "C" s32 ListCursor_MoveDown(void *);
+extern "C" s32 ListCursor_MoveRight(void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -338,10 +337,10 @@ void ScrollListBase_UpdateHoldSpeed(void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Create(void *);
 extern void fn_1_D87DC(int *, int);
 extern void fn_1_D8974(int *, int);
-extern void ScrollStepList_Create(void *);
+extern void *ScrollStepList_Create(void *);
 void *ScrollNodeList_Init(void *arg0);
 #pragma cplusplus on
 /* a point at the origin: the weak copy of the header's constructor */
@@ -576,7 +575,6 @@ extern "C" void ScrollListBase_SetScrollBarFast(void *arg0, s32 arg1) {
     }
 }
 
-extern void *SeasonLayout_GetMarkerHeightByPair(void *, void *);
 extern void *SeasonLayout_GetMarkerWidthByPair(void *, void *);
 extern void ScrollListBase_AddScrollBar(void *, void *);
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
@@ -645,7 +643,7 @@ void ScrollNodeList_Clear(void *arg0) {
 
 #pragma fp_contract off
 typedef struct { f32 x0, y0, x1, y1; } R59AAA0;
-void *ScrollNodeList_GetAt(void *, s32);
+void *ScrollNodeList_GetAt(void *, void *);
 void *ScrollListBase_GetClipNode(void *arg0);
 void *ScrollListBase_GetContentNode(void *arg0);
 s32 ScrollListBase_GetVisibleLines(u8 *arg0);
@@ -815,8 +813,8 @@ void ScrollListBase_SetPerLine(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x1E4) = ScrollListBase_CountLines(arg0, 0);
 }
 
-extern void ListCursor_GetColumn(void *);
-extern void ListCursor_GetRow(void *);
+extern s32 ListCursor_GetColumn(void *);
+extern s32 ListCursor_GetRow(void *);
 /* Gets the cursor's position across the non-scrolling axis. */
 void ScrollListBase_GetCrossPos(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0xA4) == 0) {
@@ -853,8 +851,8 @@ void *ScrollListBase_GetPerLine(void *arg0) {
 }
 #pragma dont_inline reset
 
-extern void ListCursor_MoveUp(void *);
-extern void ListCursor_MoveLeft(void *);
+extern s32 ListCursor_MoveUp(void *);
+extern s32 ListCursor_MoveLeft(void *);
 /* Moves the list cursor one step backward along the scrolling axis. */
 void ScrollListBase_MovePrevLine(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0xA4) == 0) {
@@ -873,8 +871,8 @@ void ScrollListBase_MovePrevCross(void *arg0) {
     }
 }
 
-extern void ListCursor_MoveRight(void *);
-extern void ListCursor_MoveDown(void *);
+extern s32 ListCursor_MoveRight(void *);
+extern s32 ListCursor_MoveDown(void *);
 /* Moves the list cursor one step forward across the non-scrolling axis. */
 void ScrollListBase_MoveNextCross(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0xA4) == 0) {
@@ -884,8 +882,8 @@ void ScrollListBase_MoveNextCross(void *arg0) {
     }
 }
 
-extern void ListCursor_MoveDown(void *);
-extern void ListCursor_MoveRight(void *);
+extern s32 ListCursor_MoveDown(void *);
+extern s32 ListCursor_MoveRight(void *);
 /* Moves the list cursor one step forward along the scrolling axis. */
 void ScrollListBase_MoveNextLine(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0xA4) == 0) {
@@ -976,7 +974,7 @@ void ScrollListBase_ClearCustomSteps(void *arg0) {
     ScrollStepList_Add((u8 *)arg0 + 0x230);
 }
 
-extern void fn_1_D91A0(void *);
+extern s32 fn_1_D91A0(void *);
 void ScrollStepList_Reset(void *arg0);
 /* Resets the custom per-row spacing list to empty. */
 void ScrollListBase_ResetCustomSteps(void *arg0) {
@@ -1115,8 +1113,8 @@ void ScrollListBase_GetStepAt(u8 *arg0, void *arg1, void *arg2) {
 
 extern s32 Input_IsTeamRightPressed(s32);
 extern s32 Input_IsTeamLeftPressed(s32);
-extern s32 Input_IsGroupRightPressed(s32);
-extern s32 Input_IsGroupLeftPressed(s32);
+extern s32 Input_IsGroupRightPressed(void *);
+extern s32 Input_IsGroupLeftPressed(void *);
 extern s32 Input_GetControllerType(s32);
 extern s32 Engine_GetPad(void);
 #pragma cplusplus on
@@ -1180,12 +1178,12 @@ void ScrollListBase_UpdateHoldSpeed(void *p) {
 s32 fn_1_59B8AC(void) { return 0; }
 
 /* Controls whether holding a controller trigger still lets the list scroll. */
-void ScrollListBase_SetAllowTrigger(void *arg0, u8 arg1) {
+void ScrollListBase_SetAllowTrigger(void *arg0, s32 arg1) {
     *(u8 *)((u8 *)arg0 + 0x661) = arg1;
 }
 
 /* Controls whether team or group shoulder buttons pause list scrolling. */
-void ScrollListBase_SetBlockShoulder(void *arg0, u8 arg1) {
+void ScrollListBase_SetBlockShoulder(void *arg0, s32 arg1) {
     *(u8 *)((u8 *)arg0 + 0x662) = arg1;
 }
 
@@ -1323,7 +1321,7 @@ void *ScrollNodeChunk_Create(void *arg0) {
 }
 
 /* Initializes a candidate player entry with a player ID and rating score. */
-void PlayerScoreEntry_Init(void *arg0, s16 arg1, void *arg2) {
+void PlayerScoreEntry_Init(void *arg0, u16 arg1, void *arg2) {
     *(s32 *)arg0 = 0;
     *(void **)((u8 *)arg0 + 4) = arg2;
     *(s16 *)((u8 *)arg0 + 8) = arg1;

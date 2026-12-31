@@ -590,7 +590,7 @@ s32 THPPlayer_GetAudioInfo(void *info) {
     return 0;
 }
 
-u8 THPPlayer_GetState(void) {
+s32 THPPlayer_GetState(void) {
     return gTHPPlayer.state;
 }
 

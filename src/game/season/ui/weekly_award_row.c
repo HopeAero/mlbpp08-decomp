@@ -11,8 +11,33 @@
 #include "game/season/trade.h"
 #include "game/season/ui/award_display.h"
 #include "game/season/ui/season_message_panel.h"
-#include "game/season/ui/weekly_award_row.h"
 #include "game/ui/number_text.h"
+#include "game/season/season_dates.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *Contract_GetPlayerData(u32);
+void DeclineBase_Create(void *);
+void *DeclineBase_Destroy(void *, s32);
+void Decline_LowerWithoutStats(s32, s32);
+s32 Decline_RollHalfLoss(void *, void *);
+void *PlaceRecord_GetTable(void);
+s32 Position_GetNextSubstitute(s32);
+void *Postseason_GetData(void);
+void *SeasonUserInfo_GetData(void);
+void *TeamScoreList_MergeSort(void *, s32, s32, s32);
+s32 WeekdayPicture_GetFile(void);
+void *WeekdayPicture_GetPictureId(s32, s32);
+void *WeekdayPicture_New(void *, s32);
+void WeekdayPicture_ShowDay(u8 *, s32);
+void *WeeklyAwardRow_New(void *);
+void WeeklyAwardRow_ResetTitlePos(void *);
+void fn_1_5C21FC(u32);
+#ifdef __cplusplus
+}
+#endif
 /* the variables, the last one first: that is how the compiler lays them out */
 u32 gPlayerPostseasonStatsFirstId[2];
 u32 gPlayerPostseasonStatsSize;
@@ -94,7 +119,7 @@ struct Unk5C2F8C {
     s16 unkC;
 };
 #pragma cplusplus reset
-extern void Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 extern void Pane_SetRoot(void *, s32);
 extern void *Picture_AddEmpty(void);
 extern s32 Pane_SetPosXY();
@@ -139,8 +164,7 @@ typedef struct Obj5C1738 {
     u8 pad10C[4];
     u8 m110[0x10];
 } Obj5C1738;
-extern void Pane_Create(void *);
-extern void Math_ClearVec4(void *);
+extern void *Pane_Create(void *);
 extern void *lbl_1_data_14FD00[];
 
 typedef struct Unk5C27C8 {
@@ -250,7 +274,7 @@ void *Window_New(void);
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
-extern "C" void Pane_Destroy(void *, int);
+extern "C" void *Pane_Destroy(void *, s32);
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -376,7 +400,7 @@ public:
 
 #pragma dont_inline reset
 
-extern void Pane_Destroy(void *, int);
+extern void *Pane_Destroy(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Pane_Draw(void *);
@@ -621,8 +645,6 @@ extern "C" void WeeklyAwardRow_Build(Self5C19B8 *self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 Season_GetMonthAt(...);
-extern "C" s32 Season_GetDayOfMonthAt(...);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32); extern "C" void MonthIcon_SetMonth(void *, s32); extern "C" void WeekRange_Clear(void *arg0);
 extern "C" void WeeklyAwardRow_SetTwoLines(void *arg0, int arg1); extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 class C5C1C04 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
@@ -709,7 +731,7 @@ void WeeklyAwardRow_SetWinnerPos(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
     Pane_SetPos(((void *(*)[2])(arg0 + 0xE8))[arg2][arg3], arg1);
 }
 
-s32 WeeklyAwardRow_SetTitlePosXY(void *arg0) {
+s32 WeeklyAwardRow_SetTitlePosXY(void *arg0, f32 arg1, f32 arg2) {
     return Pane_SetPosXY(M2C_FIELD(arg0, void **, 0xE4));
 }
 
@@ -786,7 +808,7 @@ void* PlaceRecord_GetTable(void) {
     return gPlaceRecords[0];
 }
 
-void PlaceRecord_SetTable(u32 arg0) {
+void PlaceRecord_SetTable(u8 *arg0) {
     gPlaceRecords[0] = (void*)arg0;
 }
 
@@ -801,7 +823,7 @@ void* LeagueData_GetData(void) {
     return gLeagueData[0];
 }
 
-void LeagueData_SetData(u32 arg0) {
+void LeagueData_SetData(u8 *arg0) {
     gLeagueData[0] = (void*)arg0;
 }
 
@@ -811,7 +833,7 @@ void* Record_GetTable(void) {
     return gRecordBook[0];
 }
 
-void Record_SetTable(u32 arg0) {
+void Record_SetTable(u8 *arg0) {
     gRecordBook[0] = (void*)arg0;
 }
 
@@ -827,7 +849,7 @@ void* Postseason_GetData(void) {
     return gPostseason[0];
 }
 
-void Postseason_SetData(u32 arg0) {
+void Postseason_SetData(u8 *arg0) {
     gPostseason[0] = (void*)arg0;
 }
 
@@ -1106,13 +1128,13 @@ s32 Decline_RollHalfLoss(void *arg0, void *arg1) {
     return 1;
 }
 
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
+extern s32 Pane_TryCast(s32, void *, s32 *);
+extern void Pane_GetLocalRect(f32 *);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
+extern void Pane_ClearChanged(void *);
+extern void Pane_StartClip(void *);
+extern void Pane_EndClip(void *);
 extern s32 lbl_1_data_14FD88[7];
 extern s32 lbl_1_data_14FDA4[7];
 extern s32 lbl_1_data_14FDC0[7];

@@ -22,6 +22,8 @@
 #include "game/success/success_game_over.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "engine/gfx/file_loader.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -83,7 +85,7 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     return *(u16 *)(node + 0xC + off * 2);
 }
 extern void Screen_UpdateLeave(void *);
-extern void Player_Destroy(void *, int);
+extern void *Player_Destroy(void *, s32);
 #pragma cplusplus on
 class VCls5097CC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 class VObj502128 {
@@ -100,8 +102,6 @@ extern void fn_1_10C98(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Load(void *, s32, u32);
-extern void PictureGroup_SetRoot(void *, s32);
 extern void PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
@@ -137,7 +137,7 @@ static inline void initLayer507160(void **slot, void **parent) {
     }
 }
 extern void *lbl_1_data_142C4C[];
-extern void SlideGroup_Create(void *);
+extern void *SlideGroup_Create(void *);
 extern void *Screen_CreatePanel(s32, s32);
 extern void Panel_SetPalette(void *, s32);
 extern void EditPanel_SetHeight(void *, s32);
@@ -161,7 +161,7 @@ extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 
 u8 Player_GetMainPosition();
-extern u8 Player_GetRoleAptitude(void *, s32);
+extern u8 Player_GetRoleAptitude(u8 *, u32);
 void *Screen_GetLayer(void *, s32);
 void *EditListPanel_Create(void *, void *, s32, s16, s16);
 struct ListPanel_4F14F8;
@@ -1191,7 +1191,6 @@ void EditAbilityMenu_LoadFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-extern void FileLoader_AreLoaded(void *, void *);
 /* Tells whether the files of the ability editor are loaded. */
 void EditAbilityMenu_AreFilesReady(void) {
     FileLoader_AreLoaded(Engine_GetFiles(), (void *)screenFiles);
@@ -1201,7 +1200,7 @@ extern "C" void EditAbilityMenu_ListBatterLines(void* );
 extern "C" void EditAbilityMenu_ListPitcherLines(void* );
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
-extern "C" void Player_Copy(void *, void *);
+extern "C" void *Player_Copy(void *, void *);
 extern "C" void *fn_1_10D1C(void *);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void ButtonPicture_SetButton(void *, s32, s32);
@@ -1601,7 +1600,7 @@ extern "C" void EditAbilityMenu_Draw(Editor_4F14F8 *self) {
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" void PlayerSheet_ShowPlayer(void *, void *);
-extern "C" s32 Input_IsDataPressed(s32);
+extern "C" s32 Input_IsDataPressed(void *);
 extern "C" void Screen_Update(void *);
 extern "C" s32 Input_IsNextTabPressed(s32);
 extern "C" s32 Input_IsPreviousTabPressed(s32);
@@ -1820,7 +1819,7 @@ void EditAbilityMenu_ShowBattingSide(u8 *arg0) {
     Pane_SetPosXY(arg0 + 0x6AE0, (f32)x, (f32)y);
 }
 
-extern u8 Player_GetTrajectory(void *);
+extern u8 Player_GetTrajectory(u8 *);
 extern u8 Player_GetFielding(void *);
 /* Shows the trajectory of the player on its line of the ability editor. */
 void EditAbilityMenu_ShowTrajectory(u8 *arg0) {
@@ -1925,7 +1924,7 @@ void EditAbilityMenu_ShowThrowingHand(u8 *arg0) {
 void EditAbilityMenu_ShowPitchSpeed(u8 *arg0) {
     extern s8 *Text_GetLanguage(void);
     extern u8 Player_GetPitchSpeed(void *);
-    extern s32 Pitch_ClampSpeedKmh(u8);
+    extern u32 Pitch_ClampSpeedKmh(u32);
     extern s32 Pitch_KmhToMph(u8);
     s16 x = (s16)Pane_GetX(arg0 + 0x6DE0);
     s16 y = (s16)Pane_GetY(arg0 + 0x6DE0);
@@ -2411,7 +2410,7 @@ void EditAbilityMenu_OpenThrowingHand(u8 *arg0, s16 arg1, s16 arg2) {
 void EditAbilityMenu_OpenPitchSpeed(u8 *arg0, s16 arg1, s16 arg2) {
     extern s8 *Text_GetLanguage(void);
     extern u8 Player_GetPitchSpeed(void *);
-    extern s32 Pitch_ClampSpeedKmh(u8);
+    extern u32 Pitch_ClampSpeedKmh(u32);
     extern s32 Pitch_KmhToMph(u8);
     extern void EditNumberPanel_SetUnit(u8 *, s32, s32, s32);
     void *panel;
@@ -2486,7 +2485,7 @@ void EditAbilityMenu_OpenStamina(u8 *arg0, s16 arg1, s16 arg2) {
 
 /* Opens the window to change the kind of pitcher: starter, reliever, closer or none of the player. */
 void EditAbilityMenu_OpenPitcherRole(u8 *arg0, s16 arg1, s16 arg2) {
-    extern u8 Player_GetRoleAptitude(void *, s32);
+    extern u8 Player_GetRoleAptitude(u8 *, u32);
     s32 v;
     void *var_r31 = Memory_New(0x2460);
     if (var_r31 != NULL) {
@@ -4582,19 +4581,19 @@ void EditZonePanel_SetZone(u8 *arg0, s32 arg1, s32 arg2) {
     *(s16 *)(arg0 + arg1 * 2 + 0x1A74) = arg2;
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

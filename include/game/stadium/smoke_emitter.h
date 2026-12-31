@@ -13,6 +13,7 @@ void SmokeSettings_SetHoldTime(void *, f32, f32);
 void SmokeSettings_SetFadeOutTime(void *, f32, f32);
 void SmokeSettings_SetAngle(void *, f32, f32);
 void SmokeSettings_SetSpin(void *, f32, f32);
+void SmokeEmitter_Stop(void *);
 
 #ifdef __cplusplus
 }

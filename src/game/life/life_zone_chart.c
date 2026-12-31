@@ -894,7 +894,7 @@ extern "C" void LifeZoneChart_ShowSide(void *arg0, s32 side) {
 #pragma cplusplus reset
 #pragma opt_propagation reset
 
-void LifeZoneChart_SetPos(void *arg0) {
+void LifeZoneChart_SetPos(void *arg0, void *arg1) {
     Pane_SetPos((u8 *)arg0 + 0x50);
 }
 

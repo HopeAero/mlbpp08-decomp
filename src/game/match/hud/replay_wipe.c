@@ -7,7 +7,6 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "game/match/hud/edge_marks.h"
-#include "game/match/hud/replay_wipe.h"
 #include "engine/2d/quad.h"
 #include "engine/file/file_data.h"
 #include "engine/gfx/render_state.h"
@@ -20,6 +19,16 @@
 #include "game/roster/player_sheet.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/system/mode_loader.h"
+#include "engine/gfx/camera.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+f32 Math_CosFloat(f32);
+void *ReplayWipe_New(void *, void *);
+#ifdef __cplusplus
+}
+#endif
 extern void Node3D_SetUniformScale(void *, f32);
 extern void Node3D_SetRotationZ(void *, f32);
 extern void Node3D_SetChanged(void *, s32);
@@ -747,8 +756,8 @@ Made_B61B8 madeEmblems_B61B8[38] = {
 extern "C" Color_B61B8 *Math_SetFourFloats(Color_B61B8 *, f32, f32, f32, f32);
 extern "C" Color_B61B8 *Math_SetVec4(Color_B61B8 *, f32, f32, f32);
 extern "C" Color_B61B8 *Math_SetRect(Color_B61B8 *, f32, f32, f32, f32);
-extern "C" void Quad_SetCornerColor(void *, s32, Color_B61B8 *);
-extern "C" void Quad_SetRect(void *, Color_B61B8 *);
+extern "C" void Quad_SetCornerColor(void *, s32, void *);
+extern "C" void Quad_SetRect(void *, void *);
 extern "C" void Node3D_SetX(void *, f32);
 extern "C" void Node3D_SetY(void *, f32);
 extern "C" void Node3D_SetRotationZ(void *, f32);
@@ -1024,13 +1033,12 @@ f32 Math_CosFloat(f32 arg0) {
     return cos(arg0);
 }
 #pragma cplusplus on
-extern "C" void Camera_SetLookAt(void *, Color_B61B8 *, Color_B61B8 *, Color_B61B8 *);
 extern "C" void *TexQuad_New(void *, void *, void *, s32, Color_B61B8 *, Color_B61B8 *, Color_B61B8 *, Color_B61B8 *);
 extern "C" void TexQuad_SetIgnoreParent(void *, s32);
 extern "C" void TexQuad_SetSize(void *, f32, f32);
 extern "C" void TexQuad_SetTexelRect(void *, s32, s32, s32, s32);
 extern "C" void *TexQuad_GetRenderState(void *);
-extern "C" void Node3D_SetScale(void *, Color_B61B8 *);
+extern "C" void Node3D_SetScale(void *, void *);
 extern "C" void Quad_SetAngle(u8 *, f32);
 extern "C" void Screen_SetQuadAlpha(u8 *, f32);
 /* builds the presentation of the two teams */

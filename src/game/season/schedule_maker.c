@@ -8,7 +8,19 @@
 #include "unk8003E330.h"
 #include "pair.h"
 #include "game/roster/pitch_chart.h"
-#include "game/season/schedule_maker.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *ScheduleMaker_Create(void *);
+void ScheduleMaker_Free(void *);
+void *ScheduleMaker_New(void);
+void *StandingsHeading_New(void *);
+#ifdef __cplusplus
+}
+#endif
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 #pragma cplusplus on
 struct VDel5ED620 { virtual ~VDel5ED620(); };
@@ -17,7 +29,7 @@ struct VDel5ED620 { virtual ~VDel5ED620(); };
 struct V6071A4 { virtual void vf08(int); };
 #pragma cplusplus reset
 extern void *lbl_1_data_154C98[];
-extern void StandingsHelpPrompt_Destroy(void *, s32);
+extern void *StandingsHelpPrompt_Destroy(void *, s32);
 #pragma cplusplus on
 #define OBJ62B680_DEFINED
 #pragma cplusplus reset
@@ -36,7 +48,6 @@ public:
 };
 #pragma cplusplus reset
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
-extern void Layout_LoadPoint(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 class Obj60A7B0 {
@@ -56,7 +67,6 @@ struct VObj606088 {
 #pragma cplusplus reset
 #define VCALL(o, off) (*(void (**)(void *, int))((u8 *)*(void **)(o) + (off)))
 
-extern void Math_ClearVec4(void *);
 
 #pragma cplusplus on
 struct C5ED744 { void upd(); };
@@ -532,7 +542,7 @@ extern "C" void ScheduleMaker_Free(void *obj) {
 #pragma dont_inline on
 #pragma opt_loop_invariants off
 /* Leaves the generator ready: lists empty and the teams of each division and league shuffled in two halves. */
-void ScheduleMaker_Init(void *__restrict arg0);
+void ScheduleMaker_Init(void *);
 
 #pragma opt_loop_invariants reset
 #pragma dont_inline reset
@@ -558,14 +568,14 @@ void ScheduleMaker_Init(void *__restrict arg0);
 #pragma cplusplus reset
 
 extern void SeasonHelpArrows_PlayTabSound(void);
-extern void SeasonHelpArrows_SyncIconVisibility(void);
+extern void *SeasonHelpArrows_SyncIconVisibility(void *);
 extern void PageArrows_MoveLeft(void);
 extern void PageArrows_MoveRight(void);
-extern void PageArrows_SetIndex(void);
-extern void SeasonHelpArrows_InitCount(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void PageArrows_SetIndex(void *, s32);
+extern void SeasonHelpArrows_InitCount(void *, s32);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset

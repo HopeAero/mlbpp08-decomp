@@ -405,7 +405,7 @@ void *AbilityPlate_GetNamePicture(void *arg0) {
 }
 
 /* Turns the picture numbers of a layout table of a file into pictures. */
-u32 *Layout_ResolveRows(s32 arg0, s32 arg1) {
+u32 *Layout_ResolveRows(s32 arg0, u32 arg1) {
     u32 *p;
     u32 *res = FileData_GetAddress(arg0, arg1);
     p = res;
@@ -431,9 +431,6 @@ typedef struct {
     s32 y;
     s32 flags;
 } LayoutRow23306C;
-extern void Picture_SetOwnTextures(void *, s32);
-extern void Picture_SetOwnPalettes(void *, s32);
-extern void Picture_SetTextures(void *, s32);
 #pragma cplusplus on
 class VObj23306C {
 public:
@@ -448,8 +445,8 @@ void fn_1_233064(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma cplusplus on
 extern "C" void *StadiumPicture_Destroy(void *arg0, s32 arg1);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 
 /* Makes the pictures that a layout table tells, each at its place and depth. */
 extern "C" s32 Layout_CreatePictures(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -647,7 +644,7 @@ Data60AB0 lbl_1_data_60AB0[40] = {
 };
 
 /* Tells which stadium is the home of a team. */
-s32 Team_GetHomeStadium(u32 arg0) {
+s32 Team_GetHomeStadium(s32 arg0) {
     s32 r = 0;
     switch (arg0) {
     case 1: r = 1; break;

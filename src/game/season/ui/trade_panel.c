@@ -26,6 +26,8 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
+#include "game/roster/packed_player.h"
+#include "game/ui/batter_grade_row.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 typedef struct MatchSetup {
     u8 pad0[4];
@@ -79,8 +81,8 @@ static inline void SetPlayerPos(PlayerPos5C *player, u8 pos) {
     }
     player->pos = pos;
 }
-extern void PackedPlayer_SetAptitude(void *, u8, u8); /* set the level at a position */
-extern void PackedPlayer_SetRoleAptitude(void *, u8, u8); /* set a pitcher role's level: 0..2 */
+ /* set the level at a position */
+ /* set a pitcher role's level: 0..2 */
 extern const s32 gMadeUpPositions[10][10]; /* [main position][position] */
 extern const s32 lbl_1_rodata_3DFF8[2];
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -134,7 +136,6 @@ public:
 extern void *SeasonOptions_IsDraftOn(void);
 extern void *Draft_Get(void);
 extern void *Draft_GetBoard(void *);
-extern u16 Draft_GetUserPick(void *, int);
 
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -230,15 +231,14 @@ static inline void Call5F59EC(VObj5F59EC *o) {
 typedef struct Unk3DDC0 { u32 unk0; u32 unk4; } Unk3DDC0;
 __declspec(section ".rodata") static Unk3DDC0 cardPacks = { 0xD9A, 0 };
 extern void *TradePanel_Create(void *, void *, void *);
-extern void WindowHolder_Destroy();
-extern void SeasonTeamCellHolder_Destroy();
+extern void *WindowHolder_Destroy(void *, s32);
+extern void *SeasonTeamCellHolder_Destroy(void *, s32);
 extern void *TeamNameHolder_Destroy(void *, int);
 void TeamNameHolder_InitNull(int *arg0);
-extern void NumberTextHolder_Destroy();
+extern void *NumberTextHolder_Destroy(void *, s32);
 extern void TeamNameHolder_Init(int *, int);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Math_ClearVec4(void *);
 
 #pragma cplusplus on
 struct V5ED744 { virtual ~V5ED744(); };
@@ -483,13 +483,10 @@ void PlayerNameCard_PlacePartsAt(void *, void *, void *);
 void NumberTextHolder_Set(void *, void *);
 void *NumberTextHolder_Access(void *);
 void NumberText_SetAlign(void *, s32);
-void SeasonTeamCellHolder_Set(void *, void *);
-void *SeasonTeamCellHolder_Access(void *);
 s32 fn_1_873A4(void *);
 u16 *fn_1_87ED4(void *, s32);
 void PlayerNameCard_ShowPlayer(void *, u16);
 void TeamName_ShowTeam(void *, s32);
-void Math_CopyVec4_F118(void *, void *);
 void *PlayerRowHolder_Get(void *);
 void Window_AddText(void *, u32, s32, s32, s32);
 void *TeamNameHolder_Access(void *);
@@ -710,26 +707,26 @@ extern "C" void *WeeklyAwardPanel_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_Update(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_Build(void);
-extern "C" void SeasonScreen_Init(void);
-extern "C" void SeasonScreen_Refresh(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_Update(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonScreen_Build(void *);
+extern "C" void SeasonScreen_Init(void *);
+extern "C" void SeasonScreen_Refresh(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
 extern "C" void TalkScreen_SetPlace(void);
 extern "C" void fn_1_5DB1B4(void);
 extern "C" void TalkScreen_SetSpeaker(void);
 extern "C" void TalkScreen_ShowSpeaker(void);
-extern "C" void TalkPanel_StepEnter(void);
-extern "C" void TalkPanel_TurnPage(void);
+extern "C" void TalkPanel_StepEnter(void *);
+extern "C" void TalkPanel_TurnPage(void *);
 void *lbl_1_data_153BE0[24] = {
     0, 0, (void *)TradePanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update, (void *)UpdateTask_End_4B1C,
     (void *)TradePanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter, (void *)TalkPanel_StartLeave,

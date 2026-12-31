@@ -5,6 +5,7 @@
 #include "engine/file/depth_clear.h"
 #include "engine/gfx/home_menu_files.h"
 #include "engine/math/mtx.h"
+#include "engine/gfx/file_loader.h"
 
 typedef struct Unk800144B0 {
     u8 unk_0x0[0x50];
@@ -36,7 +37,7 @@ typedef struct Unk80013E34 {
     u8 flags;
 } Unk80013E34;
 
-extern void Node_Destroy(void*, s32);
+extern void *Node_Destroy(void *, s32);
 
 extern s32 gGraphics;
 
@@ -213,9 +214,7 @@ typedef struct {
 } M80013C20;
 void FileList_Update(void *arg0) {
     M80013C20 *m = (M80013C20 *)arg0;
-    s32 FileLoader_IsBusy(void *);
     s32 FileLoader_Request(s32, s32);
-    s32 FileLoader_IsLoaded(void *, u32);
     E80013C20 *p;
     s32 pending;
     u32 i;
@@ -653,7 +652,7 @@ typedef void (*Fn8031A09C)(Obj80014E38 *, f32 *);
 extern "C" Fn8031A09C gDrawListAddFunc;
 extern "C" void Mtx_GetTranslation3(void *, f32 *);
 extern "C" void *Gfx_GetMtxStack(s32);
-extern "C" void MtxStack_Push(void *, void *);
+extern "C" void *MtxStack_Push(void *, void *);
 #pragma cplusplus reset
 typedef struct Vec4_80014BE8 { f32 x, y, z, w; } Vec4_80014BE8;
 typedef struct Mtx34_80014BE8 { f32 m[3][4]; } Mtx34_80014BE8;
@@ -798,7 +797,7 @@ void Node3D_CalcMatrix(void *arg0) {
     void Mtx_RotateZYX(Mtx34_80014F30 *, f32, f32, f32);
     void Mtx_RotateXYZ(Mtx34_80014F30 *, f32, f32, f32);
     void Mtx_TranslateXYZ(Mtx34_80014F30 *, f32, f32, f32);
-    void Mtx_ScaleColumnsXYZ(Mtx34_80014F30 *, f32, f32, f32);
+    void Mtx_ScaleColumnsXYZ(void *, f32, f32, f32);
     Node_80014F30 *self = arg0;
     s32 scaled;   /* set in every case but never read: the original keeps the jumps of an empty else */
 
@@ -943,14 +942,14 @@ struct Node_8001537C {
 };
 extern "C" {
 extern void *gCurrentCamera;
-void Mtx_ConcatSelf(Mtx34_8001537C *, Mtx34_8001537C *);
-void Mtx_RotateX(Mtx34_8001537C *, f32);
-void Mtx_RotateY(Mtx34_8001537C *, f32);
-void Mtx_RotateZ(Mtx34_8001537C *, f32);
-void Mtx_Translate(Mtx34_8001537C *, Vec4_8001537C *);
+void Mtx_ConcatSelf(void *, void *);
+f32 *Mtx_RotateX(void *, f32);
+f32 *Mtx_RotateY(void *, f32);
+f32 *Mtx_RotateZ(void *, f32);
+void Mtx_Translate(void *, void *);
 void Mtx_ScaleColumns(Mtx34_8001537C *, Vec4_8001537C *);
 void Mtx_GetScale(Mtx34_8001537C *, Vec4_8001537C *);
-void Vec_Subtract(Vec4_8001537C *, void *, void *);
+void Vec_Subtract(void *, void *, void *);
 f64 sqrt(f64);
 }
 static inline void Set_8001537C(Vec4_8001537C *v, f32 x, f32 y, f32 z, f32 w) {
@@ -1025,9 +1024,9 @@ void Node3D_LoadMatrix(void *arg0) {
     fn_80046030(gGraphics, (u8 *)arg0 + 0xC0);
 }
 
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
+extern void Node_SetVisible(void *, s32);
+extern void Node_DrawEntry(void *);
+extern void Node_DrawChildren(void *);
 void *lbl_80146738[8] = {
     0, 0, (void *)FileList_Delete, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)fn_80013C1C, (void *)FileList_End, 0
 };

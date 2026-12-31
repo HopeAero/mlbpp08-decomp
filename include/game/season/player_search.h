@@ -37,6 +37,31 @@ void NumberMap_Erase(void *, void *);
 void NumberMap_Begin(s32 *, void *);
 void *PlayerSearch_Create(void *);
 void *PlayerSearch_Destroy(void *, s32);
+void SeasonFeats_SetBatterLeader(s32, s32, s32, u8 *);
+void SeasonFeats_SetPitcherLeader(s32, s32, s32, u8 *);
+void PlayerSearch_SetRookieFilter(void *, s32);
+void PlayerList_FilterByAge(void *, s32, s32);
+void fn_1_588D0C(void *, s32);
+void PlayerSearch_SetPositionFilter(void *, s32);
+void PlayerSearch_SetSalaryRange(void *, s32, s32);
+void PlayerSearch_SetContractYearsRange(void *, s32, s32);
+void PlayerSearch_SetYearsWithTeamRange(void *, s32, s32);
+void PlayerSearch_SetTrajectoryRange(void *, s32, s32);
+void PlayerSearch_SetContactRange(void *, s32, s32);
+void PlayerSearch_SetPowerRange(void *, s32, s32);
+void PlayerSearch_SetRunSpeedRange(void *, s32, s32);
+void PlayerSearch_SetArmStrengthRange(void *, s32, s32);
+void PlayerSearch_SetFieldingRange(void *, s32, s32);
+void PlayerSearch_SetErrorResistanceRange(void *, s32, s32);
+void PlayerSearch_SetPitchSpeedRange(void *, s32, s32);
+void PlayerSearch_SetControlRange(void *, s32, s32);
+void PlayerSearch_SetStaminaRange(void *, s32, s32);
+void PlayerSearch_SetPitchFilter(void *, s32);
+void PlayerSearch_SetSecondPitchFilter(void *, s32);
+void PlayerSearch_SetThrowingHandFilter(void *, s32);
+void PlayerSearch_AddPitcherTypeFilter(void *, s32);
+void PlayerSearch_Reset(void *);
+void *ClubIdList_DestroyOuter(void *, s32);
 
 #ifdef __cplusplus
 }

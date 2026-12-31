@@ -18,6 +18,7 @@ void StrategyMenu_Refresh(void *);
 void StrategyMenu_Update(void *);
 s32 StrategyMenu_SelectOption(void *);
 s32 StrategyMenu_GoBack(void *);
+void StrategyMenu_Init(void *);
 
 #ifdef __cplusplus
 }

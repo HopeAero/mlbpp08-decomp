@@ -109,6 +109,23 @@ void *ScrollNodeList_GetSlot(void *, void *);
 void *ScrollNodeList_At(void *, void *);
 s32 ScrollNodeList_GetSize(s32 *);
 void *LevelsMenu_New(void *);
+u32 Condition_IsMoveLocked(void *);
+void PlayerRowCellHolder_Set(void *, void *);
+void ScrollPageCounter_SetPositions(void *, void *, s32 *);
+void Roster_FixIfInvalid(void *);
+void TabbedScrollList_Build(void *);
+void ScrollList_InitByIds(void *, s32, void *, s32 *, s32, s32, s32);
+void ScrollNodeListIter_Next(void *);
+void ScrollList_RefreshVisibleRange(void *);
+void *ScrollNodeList_GetAt(void *, void *);
+void ScrollRangeListIter_Next(void *);
+void ScrollList_AttachRowWidget(void *, void *, void *);
+s32 ScrollList_IsBusy(void *);
+void ScrollList_SetInputActive(void *, void *);
+s32 ScrollList_IsFocusedObject(void *, void *);
+void ScrollList_SetAutoRefresh(void *, s32);
+void Roster_RefreshTeam(s32, void *);
+void TabbedScrollList_SetHeaderIndex(void *, s32);
 
 #ifdef __cplusplus
 }

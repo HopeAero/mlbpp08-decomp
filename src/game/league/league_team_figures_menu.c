@@ -199,8 +199,8 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
 }
 #pragma pop
 
-extern s32 Pane_SetPos();
-extern void fn_1_14348(void *);
+extern void Pane_SetPos(void *, void *);
+extern void fn_1_14348(void);
 #pragma cplusplus on
 class Obj38BB { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14(); virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); };
 static inline void fn_38BB_v10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)p)->vf10(a, b, c); }
@@ -267,7 +267,6 @@ void MatchResult_SetExtraNumber(u8 *arg0, u8 arg1);
 extern s32 StandingsRow_GetTeam(void *);
 typedef struct S3A6 { u8 pad[0x32f8]; void *vt2; } S3A6;
 typedef struct S3A68AC { u8 pad[0x2e94]; void *vt2; } S3A68AC;
-typedef struct O3A { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; void *f_e4; void *f_e8; } O3A;
 extern __declspec(section ".data") u32 gSavedTeams;
 extern __declspec(section ".data") u32 gSavedTeamSize[2];
 
@@ -953,7 +952,7 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
 extern void LeagueTableHeader_SetKind(void *, s32, s32);
-extern void LeagueTableRowHead_SetTeam(O3A *, s32);
+extern void LeagueTableRowHead_SetTeam(void *, s32);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -991,7 +990,7 @@ extern void LeagueTableRowHead_SetTeam(O3A *, s32);
 #pragma cplusplus  on
 extern "C" void *Screen_GetLayer(s32, s32);
 extern "C" s32 StandingsRow_GetTeam(void *);
-extern "C" void LeagueTableCell_SetBack(struct O3A *, s32);
+extern "C" void LeagueTableCell_SetBack(void *, s32);
 
 #pragma dont_inline on
 
@@ -1001,7 +1000,7 @@ extern "C" void LeagueTableCell_SetBack(struct O3A *, s32);
 extern void *lbl_1_data_12BE80[];
 extern void *lbl_1_data_12BF70[];
 void *TeamFigureList_Create(void *);
-void *TeamFigureList_Destroy(void *, int);
+void *TeamFigureList_Destroy(void *, s32);
 void *TeamFigureStore_Create(void *);
 #pragma dont_inline on
 
@@ -1032,7 +1031,7 @@ void *TeamFigureList_Create(void *arg0) {
 void *TeamFigureStore_Create(void *);
 
 void *TeamFigureStore_Destroy(void *, int);
-void *TeamFigureList_Destroy(register void *arg0, register int arg1) {
+void *TeamFigureList_Destroy(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         TeamFigureStore_Destroy(arg0, -1);
         if (arg1 > 0) {
@@ -1606,8 +1605,8 @@ extern "C" void LeagueMatchEnd_AutoPress(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void MatchResult_Create(void *);
-extern void MatchResult_Destroy(void *, s32);
+extern void *MatchResult_Create(void *);
+extern void *MatchResult_Destroy(void *, s32);
 extern void *lbl_1_data_12C0A8[];
 void LeagueMatchEnd_AutoPressThunk(void *arg0) {
     LeagueMatchEnd_AutoPress((u8 *)arg0 - 0x2e94);
@@ -1834,31 +1833,31 @@ void LeagueDayResultMenu_DestroyThunk(u8 *arg0) {
     ((void (*)(u8 *))LeagueDayResultMenu_Destroy)(arg0 - 0x2BA4);
 }
 
-extern void LineupMenu_GetTeam(void);
-extern void LineupMenu_UpdateSheet(void);
-extern void MatchResult_Refresh(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern u8 LineupMenu_GetTeam(void *);
+extern void LineupMenu_UpdateSheet(void *);
+extern void MatchResult_Refresh(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void GameSummary_Refresh(void);
-extern void GameSummary_Accept(void);
-extern void GameSummary_Cancel(void);
+extern void GameSummary_Refresh(void *);
+extern void GameSummary_Accept(void *);
+extern void GameSummary_Cancel(void *);
 extern void fn_1_CD8D8(void);
 const s32 lbl_1_rodata_28438[6] = { 0, 1, 2, 3, 4, 5 };
 const Rod28450 lbl_1_rodata_28450 = { { 0, 1, 2, 3, 4, 5 } };

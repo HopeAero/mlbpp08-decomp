@@ -20,6 +20,8 @@ void *ArrangeTeam_CreatePlayers(void *);
 void *NameText_Create(void *, s32);
 void *NameText_Destroy(void *, s32);
 void NameText_SetColor(void *, s32);
+s32 TeamLogo_HasBigMark(void *);
+void TeamLogo_ShowDefaultMark(void *, s32, s32);
 
 #ifdef __cplusplus
 }

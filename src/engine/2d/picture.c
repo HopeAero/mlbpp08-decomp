@@ -147,11 +147,11 @@ static inline void *LoadPalList(s32 heap, s32 data)
 extern u8 gPictureTypeId[4];
 extern void *lbl_80146A88[];
 extern s32 gPictureCount;
-void Pane_Create(void *);
-void Pane_Destroy(void *, int);
+void *Pane_Create(void *);
+void *Pane_Destroy(void *, s32);
 int Pane_TryCast(int, void *, int *);
 #pragma use_lmw_stmw on
-void *Picture_ResolveData(s32 arg0, s32 arg1) {
+void *Picture_ResolveData(s32 arg0, u32 arg1) {
     u8 *obj = FileData_GetAddress(arg0, arg1);
     if (obj != NULL) {
         M2C_FIELD(obj, void **, 0x8) = FileData_GetAddress(arg0, M2C_FIELD(obj, s32 *, 0x8));
@@ -162,7 +162,7 @@ void *Picture_ResolveData(s32 arg0, s32 arg1) {
     return obj;
 }
 
-void *Picture_ResolveTextures(s32 arg0, s32 arg1) {
+void *Picture_ResolveTextures(s32 arg0, u32 arg1) {
     u32 *obj = FileData_GetAddress(arg0, arg1);
     u32 n;
     u32 i;
@@ -180,7 +180,7 @@ void *Picture_ResolveTextures(s32 arg0, s32 arg1) {
     return obj;
 }
 
-void *Picture_ResolvePalettes(s32 arg0, s32 arg1) {
+void *Picture_ResolvePalettes(s32 arg0, u32 arg1) {
     u32 *obj = FileData_GetAddress(arg0, arg1);
     u32 n;
     u32 i;
@@ -309,7 +309,7 @@ void Picture_SetFlipY(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, F1 *, 0xF1).b = arg1;
 }
 
-void Picture_SetPaletteOffset(void *arg0, s8 arg1) {
+void Picture_SetPaletteOffset(void *arg0, u8 arg1) {
     M2C_FIELD(arg0, s8 *, 0xF0) = arg1;
 }
 
@@ -727,7 +727,7 @@ extern EAE0_Tlut lbl_802366C0;
 extern u8 gMtxIdentity[0x30];
 void *memcpy(void *, const void *, u32);
 f32 Layout_GetDepthOffset(void *);
-void RenderState_Use(void *);
+void RenderState_Use(void **);
 s32 Gfx_GetLinearFilter(void *);
 void Gfx_SetLinearFilter(void *, s32);
 void Gfx_SetTextured(void *, s32);
@@ -737,8 +737,6 @@ void Pane_SetScissor(void *);
 void Mtx_GetRotationOnly(void *, void *);
 s32 memcmp(void *, void *, u32);
 void *Gfx_GetTextures(void *);
-void TexSet_InvalidateAll_80053918(void *, void *);
-void TexSet_LoadPalette(void *, void *, s32);
 void TexSet_LoadImage(void *, void *, s32);
 s32 Node_GetColor(void *);
 void Math_MultiplyVec4InPlace(f32 *, s32);
@@ -968,11 +966,11 @@ void Picture_Draw(void *self)
     }
 }
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_EndClip(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
+extern void Pane_ClearChanged(void *);
+extern void Pane_EndClip(void *);
 void *lbl_80146A88[22] = {
     0, 0, (void *)Picture_Destroy, (void *)Picture_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

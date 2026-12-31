@@ -1526,7 +1526,7 @@ int BracketPath_Destroy(int arg0, int arg1) {
 
 #pragma cplusplus on
 #pragma optimize_for_size on
-extern "C" void *BracketPath_New(void) {
+extern "C" void *BracketPath_New(void *arg0) {
     S631798 *p = (S631798 *)Memory_New(0xA0);
     ObjVt38 *o;
     if (p != 0) {

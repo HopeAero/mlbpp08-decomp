@@ -9,6 +9,8 @@
 #include "game/season/player_generator.h"
 #include "game/season/postseason_and_records.h"
 #include "game/sound/commentary_task.h"
+#include "game/match/hud/intro_card.h"
+#include "game/system/mode_checks_and_memory.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -36,7 +38,7 @@ extern void PlayerSearch_RemoveCandidate(void *, int);
 extern void PlayerRanking_SortByStat(void *, s32, s32, s32);
 extern s32 PlayerRanking_GetScore(void *, s32);
 extern void *PlayerSearch_CreateFiltered(void *);
-extern void PlayerSearch_ClearFilters(void *);
+extern void PlayerSearch_ClearFilters(u8 *);
 extern u32 PlayerSearch_ApplyFiltered(void *);
 extern void *PlayerSearch_DestroyFiltered(void *, int);
 extern s16 AwardScore_CalcReliever(u16, s32);
@@ -46,13 +48,13 @@ extern int PlayerRanking_Create();
 extern void PlayerRanking_CopyPlayers(void *, s32);
 extern s32 PlayerSearch_GetResultList(void *);
 extern int PlayerRanking_SetScore();
-extern int PlayerRanking_SortByScore();
+extern void PlayerRanking_SortByScore(void *, s32);
 extern void *PlayerRanking_Destroy(void *, int);
 typedef struct { u32 a, b, c; } Pmf5C9D58;
-extern void LeagueBests_Init(void *);
-extern s32 Season_GetCalendar(void);
-extern void LeagueBests_Clear(void *);
-extern void LeagueBests_Fill(void *, u32);
+extern void *LeagueBests_Init(void *);
+extern void *Season_GetCalendar(void);
+extern s32 LeagueBests_Clear(void *);
+extern void LeagueBests_Fill(void *, s32);
 extern void MonthlyAward_PickPlayers(void *, int);
 extern void fn_1_5D0920(void);
 extern void Postseason_FillClubBests(void *, int);
@@ -103,7 +105,6 @@ class VObj5D1604 { public:
 #pragma cplusplus reset
 extern s32 Team_GetLeague(s32);
 u32 Player_GetSeasonAtBats(void *);
-u32 Player_GetSeasonSteals(void *);
 typedef struct { u8 d[0x2370]; } Obj5CB9E0Body;
 typedef struct { u8 a; u8 b; u8 pad[2]; Obj5CB9E0Body body; } Obj5CB9E0Data;
 static inline void copyData5CB9E0(Obj5CB9E0Data *dst, const Obj5CB9E0Data *src) {
@@ -135,7 +136,7 @@ static inline f32 fn_1_5D4A7C_min(f32 a, f32 b) {
 extern void Team_GetLeagueAndDivision(u32, s32 *, s32 *);
 extern const u8 lbl_1_rodata_3D108[8]; /* 90, 95, 100, 105, 110 */
 extern const u8 lbl_1_rodata_3D110[6]; /* 110, 105, 100, 95, 90 */
-extern s32 Player_GetTeam(s32);
+extern void *Player_GetTeam(void *);
 #pragma cplusplus on
 class Obj5D3D7C;
 typedef void (Obj5D3D7C::*Obj5D3D7CFn)();
@@ -158,7 +159,7 @@ public:
     virtual u32 *vf34();
     virtual u32 *vf38();
 };
-extern "C" s32 Season_IsOffSeason(Obj5D64D4 *);
+extern "C" s32 Season_IsOffSeason(void *);
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -204,7 +205,7 @@ extern int Player_CalcSeasonFieldingPercentage(u32);
 s32 Player_CalcSeasonWalksPerNine(void *);
 s32 Player_CalcSeasonAverageAgainst(void *);
 s32 Player_CalcSeasonHomeRunsPerNine(void *);
-s32 Player_GetSeasonStrikeoutsPerNine(void *);
+void Player_GetSeasonStrikeoutsPerNine(void);
 #define A(f) ((s32 (*)(void *))(f))
 #define D0 ((s16)lbl_1_data_150420)
 #define D1 ((s16)lbl_1_data_150424)
@@ -366,7 +367,7 @@ extern int PlayerTable_IsFielder(void *);
    how many players reach free agency within y years (plus the free-agent
    pool, team 0x20, for y > 0) and keeps only the new ones per year:
    these are the per-length quotas that FreeAgentMarket_HasYearRoom compares with 500. */
-extern s32 **Season_GetTeamList();
+extern s32 *Season_GetTeamList();
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -423,7 +424,7 @@ s32 fn_1_5D0D20(s32, int);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-void PlayerScoreList_Destroy(void *, s32);
+void *PlayerScoreList_Destroy(void *, s32);
 u16 PlayerScoreEntry_GetPlayerId(void *);
 void *PlayerScoreList_GetEntry(void *, s32);
 void PlayerRanking_SetPlayers(void *, void *);
@@ -1056,7 +1057,7 @@ void MonthlyAward_RunRelievers(void) {
     MonthlyAward_PickReliever();
 }
 
-extern int PlayerSearch_FillFromOtherTeams();
+extern void PlayerSearch_FillFromOtherTeams(void *, s32, u8, s32, u8, u8, u8);
 extern int PlayerRanking_GetCount();
 extern s32 MonthlyAward_CalcRelieverScore(void *);
 #pragma cplusplus on
@@ -1156,10 +1157,10 @@ void MonthlyAward_PickPlayers(void *arg0, int arg1) {
     PlayerRanking_Destroy(list, -1);
 }
 
-extern s32 MonthStats_GetHits(s32);
-extern s32 MonthStats_GetSteals(s32);
-extern s32 MonthStats_GetHomeRuns(s32);
-extern s32 MonthStats_GetRunsBattedIn(s32);
+extern u32 MonthStats_GetHits(s32);
+extern u32 MonthStats_GetSteals(s32);
+extern u32 MonthStats_GetHomeRuns(s32);
+extern u32 MonthStats_GetRunsBattedIn(s32);
 extern s32 Player_IsMonthBattingQualified(s32);
 s32 MonthlyAward_CalcBatterScore(s32 arg0, s32 arg1) {
     s32 r = PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 0), 15, MonthStats_GetHits(arg1), 50);
@@ -1240,7 +1241,7 @@ void MonthlyAward_RunLeagueRookies(void *arg0, s32 arg1) {
     MonthlyAward_PickRookie(arg0, arg1);
 }
 
-extern void PlayerSearch_Create(void *);
+extern void *PlayerSearch_Create(void *);
 extern void PlayerSearch_ResetFilters(void *);
 extern void PlayerSearch_Apply(void *);
 extern void *PlayerSearch_Destroy(void *, int);
@@ -1330,7 +1331,7 @@ extern "C" void MonthlyAward_PickRookie(void *self, s32 p) {
 #pragma pop
 
 extern void *lbl_1_data_150780[];
-extern void PerformanceScore_Init(void*);
+extern void *PerformanceScore_Init(void *);
 void* fn_1_5D0CE4(void* arg0) {
     void* result = arg0;
     PerformanceScore_Init(result);
@@ -1377,7 +1378,6 @@ typedef struct { s32 b[0x556]; } O5D0DF0;
 typedef struct { u16 a; s32 b; u8 c; } I5D0DF0;
 extern const s32 lbl_1_rodata_3D2E0[6] ;
 extern void fn_1_58BFB0(void *, s32);
-extern void Memory_Sort(void *, s32, s32, void *);
 extern void WeeklyAward_Give(s32, s32, s32);
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
@@ -1455,12 +1455,12 @@ s32 WeeklyCandidate_CompareDown(s32 *arg0, s32 *arg1) {
     return arg1[1] - arg0[1];
 }
 
-extern s32 WeekStats_GetHits(s32);
+extern u32 WeekStats_GetHits(s32);
 extern s32 LeagueBests_GetValue(s32, s32);
 extern s32 PerformanceScore_CalcPoints(s32, s32, s32, s32);
-extern s32 WeekStats_GetSteals(s32);
-extern s32 WeekStats_GetHomeRuns(s32);
-extern s32 WeekStats_GetRunsBattedIn(s32);
+extern u32 WeekStats_GetSteals(s32);
+extern u32 WeekStats_GetHomeRuns(s32);
+extern u32 WeekStats_GetRunsBattedIn(s32);
 extern s32 WeeklyAward_GetAverage(void *);
 s32 WeeklyAward_CalcBatterScore(s32 arg0, s32 arg1) {
     s32 r = PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 0), 3, WeekStats_GetHits(arg1), 50);
@@ -1498,7 +1498,7 @@ u32 WeeklyAward_CalcPitcherScore(void *arg0, void *arg1) {
     return total >= cost ? total - cost : 0;
 }
 
-extern void *Player_IsWeekBattingQualified(void *);
+extern s32 Player_IsWeekBattingQualified(void *);
 extern s32 WeekStats_GetAverage(void *);
 s32 WeeklyAward_GetAverage(void *arg0) {
     if (Player_IsWeekBattingQualified(arg0)) {
@@ -1572,7 +1572,7 @@ void Postseason_PickClubMvp(void *arg0, int arg1) {
 
 #pragma cplusplus on
 
-extern "C" void PerformanceScore_FillBests(void);
+extern "C" void PerformanceScore_FillBests(void *);
 const s32 lbl_1_rodata_3D2E0[6] = { 108, 110, 109, 111, 113, -1 };
 s32 gMonthlyAwardFigures[12] = { 85, 87, 86, 88, 90, -1, 99, 98, 95, 100, 97, -1 };
 s32 gMonthlyRookieFigures[12] = { 85, 87, 86, 88, 90, -1, 99, 98, 95, 100, 97, -1 };

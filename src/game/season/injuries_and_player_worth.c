@@ -16,6 +16,10 @@
 #include "game/season/ui/season_character.h"
 #include "game/season/ui/season_echo_effect.h"
 #include "game/ui/grid_scroll_list.h"
+#include "game/league/league_team_entry_menu.h"
+#include "game/roster/player_pack.h"
+#include "game/ui/glyph_text.h"
+#include "game/ui/scroll_window.h"
 #pragma cplusplus on
 extern "C" {
 }
@@ -49,7 +53,7 @@ static inline int Q57CC68_IsSpecial(u8 *arg0, void *p) {
 extern "C" void MatchPlayerRecordCache_ClearForMatch(void);
 #pragma cplusplus reset
 /* list refreshed by TeamPlayerInfoList_DrawVisibleRows: eleven visible rows, picture ids in pack 0xC1E */
-extern u8 PlayerTable_GetStamina(u16);
+extern u8 PlayerTable_GetStamina(void *);
 extern u8 lbl_1_data_14BB30[16];
 typedef struct Unk4D8540 {
     u32 unk0_0 : 4;
@@ -154,7 +158,7 @@ extern void TeamNews_AddInjury(void *, void *);
 extern void *memcpy(void *, const void *, unsigned long);
 
 extern void *Player_FindConditionEntry();
-extern s32 MatchTeam_GetSeasonTeam(void *);
+extern s32 MatchTeam_GetSeasonTeam(u8 *);
 void *ConditionMap_Destroy(void *, int);
 void ConditionMap_GetFirst(void *, void *);
 void ConditionMap_GetEnd(void *, void *);
@@ -211,7 +215,6 @@ extern void Roster_GetSlot(s32, s32);
 
 #pragma cplusplus on
 extern "C" void fn_1_57DFAC(void *arg0, int arg1);
-class C57DE20 { public: virtual void v08(); virtual void v0C(); virtual s32 v10(void *); };
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -514,7 +517,6 @@ s32 PlayerWorth_CalcRunning(void *arg0, s32 arg1, s32 arg2) {
 u8 PlayerTable_GetThrowingHand(void *);
 u8 PlayerTable_GetControl(void *);
 u8 PlayerTable_GetPitchSpeed(void *);
-u32 PackedPlayer_GetPitchLevel(void *, s32);
 u8 PackedPlayer_GetPitchType(void *, u8);
 u8 PlayerTable_CountPitches(void *);
 u8 PlayerWorth_RateStamina(u32, u8 *);
@@ -784,11 +786,10 @@ void Condition_ClearInjury(u32 *arg0) {
 #pragma cplusplus on
 extern "C" void Condition_LowerInjuryDays(Unk584D80 *arg0);
 extern "C" void Condition_LowerListDays(Unk584D9C *arg0);
-extern "C" void ConditionRules_PickReturnForm(C57DE20 *self, s32 id);
+extern "C" void ConditionRules_PickReturnForm(void *, s32);
 extern "C" void ConditionMap_CreateSnapshot(void *); extern "C" void ConditionMap_GetFirst(void *, void *); extern "C" void ConditionMap_GetEnd(void *, void *);
 extern "C" int ConditionMap_ArePositionsDifferent(void *, void *); extern "C" int ConditionMap_GetEntryAtPosition(int *); extern "C" int *ConditionMap_AdvancePosition(int *);
 extern "C" void *ConditionMap_Destroy(void *, int); extern "C" s32 Condition_GetInjuryDays(void *); extern "C" void Player_SetAbsence(void *, void *);
- extern "C" u32 Condition_GetListDays(void *);
 struct F584B1C { u32 a : 4; u32 b : 4; u32 c : 8; u32 d : 2; u32 e : 14; };
 struct O584B1C { u32 x; struct F584B1C f; };
 struct E584B1C { u16 id; u16 pad; struct O584B1C *obj; };
@@ -867,7 +868,6 @@ void Condition_LowerInjuryDays(Unk584D80 *arg0) {
     }
 }
 
-extern u32 Condition_IsMoveLocked(void *);
 u8 *Player_GetConditionData(u32 arg0);
 void Condition_LowerListDays(Unk584D9C *arg0) {
     if (arg0->unk0_18 != 0) {
@@ -876,12 +876,11 @@ void Condition_LowerListDays(Unk584D9C *arg0) {
 }
 #pragma cplusplus on
 extern "C" u32 Player_IsConditionLocked(u32 arg0);
-extern "C" s32 Roster_RefreshTeam(...);
 typedef struct Obj585154 Obj585154;
 extern "C" s32 Injury_RollPlayed(Obj585154 *self, u32 id, u8 *arg2);
 extern "C" s32 Injury_RollUnused(void *self, u32 id, u8 *info);
-extern "C" s32 fn_1_591B18(...);
-extern "C" s32 Roster_IsPlayerInMajors(...);
+extern "C" s32 fn_1_591B18(void *);
+extern "C" s32 Roster_IsPlayerInMajors(void *);
 extern "C" s16 Roster_GetPlayerIdAt();
 class A584DB8 {
 public:
@@ -1038,8 +1037,7 @@ u32 Player_IsConditionLocked(u32 arg0) {
 #pragma cplusplus on
 extern "C" u32 Condition_GetLayoffDays(void *arg0);
 extern "C" s32 Injury_Start(void *self, u32 id, u32 flags, u8 kind);
-extern "C" s32 MatchInjury_RollCause(...);
-extern "C" s32 PackedPlayer_GetInjuryTrait(...);
+extern "C" s32 MatchInjury_RollCause(void *);
 class Obj585154 {
 public:
     virtual void v08();
@@ -1155,7 +1153,6 @@ u32 Condition_GetLayoffDays(void *arg0) {
 #pragma cplusplus on
 extern "C" int Injury_PutOnList(void *arg0, void *arg1, void *arg2, void *arg3);
 extern "C" void Injury_AddNews(void *arg0, void *arg1);
-extern "C" void Condition_SetListDays(void *, s32);
 extern "C" void Condition_SetMoveLock(void *arg0, int arg1);
 extern "C" void fn_1_585648(void);
 extern "C" void Condition_SetInjuryDays(void *arg0, int arg1);
@@ -1264,7 +1261,6 @@ void Condition_SetMoveLock(void *arg0, int arg1) {
 /* Puts an injured player on the injured list, short or long, by his days. */
 extern "C" int Injury_PutOnList(void *arg0, void *arg1, void *arg2, void *arg3) {
     extern s32 Condition_GetInjuryDays(void *);
-    extern void Condition_SetListDays(void *, s32);
     extern void Player_SetAbsence(void *, void *);
     extern s32 lbl_1_data_14C350[];
     extern s32 lbl_1_data_14C354[];

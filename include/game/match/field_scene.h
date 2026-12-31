@@ -15,6 +15,7 @@ s32 FieldScene_CreateLights(u8 *, void *);
 void FieldScene_RequestFiles(void *);
 void FieldScene_WaitFiles(u8 *);
 void FieldScene_Update(u8 *);
+void FieldScene_UpdateLeave(void *);
 
 #ifdef __cplusplus
 }

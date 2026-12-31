@@ -16,7 +16,16 @@
 #include "game/save/saved_player_browser.h"
 #include "game/sound/commentary.h"
 #include "game/ui/credits_build.h"
-#include "game/ui/credits_items.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+f32 Math_SinFloat_2BFD3C(f32);
+void *SavedPlayerBrowser_New(void *);
+#ifdef __cplusplus
+}
+#endif
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -62,7 +71,7 @@ extern void Vec_Scale(void *, f32, void *);
 extern void Vec_Add(void *, void *, void *);
 extern void *Vec_AddSelf(void *, void *);
 extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
-extern void Node3D_SetPosition(void *, f32 *);
+extern void Node3D_SetPosition(void *, void *);
 extern void Node3D_SetRotation(void *, void *);
 #pragma cplusplus on
 extern "C" {
@@ -247,7 +256,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Math_ClearVec4(void *);
 
 #pragma cplusplus reset
 
@@ -284,9 +292,7 @@ typedef struct Bits2A8078 {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Math_ClearVec4(void *);
 
-extern void Math_CopyVec4_F118();
 
 #pragma dont_inline on
 
@@ -296,7 +302,7 @@ extern void Math_CopyVec4_F118();
 #pragma scheduling reset
 #pragma cplusplus reset
 
-extern void Vec_Subtract(f32 *, void *, void *);
+extern void Vec_Subtract(void *, void *, void *);
 
 #pragma dont_inline reset
 
@@ -431,7 +437,6 @@ extern "C" void *Vec_NormalizeSelf(void *);
 #pragma cplusplus reset
 
 
-extern void Math_ClearVec4(void *);
 
 #pragma dont_inline on
 

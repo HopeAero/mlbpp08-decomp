@@ -13,7 +13,6 @@
 #include "game/match/match_load.h"
 #include "engine/2d/picture_anim.h"
 #include "engine/2d/quad.h"
-#include "game/menu/control_menu.h"
 #include "game/menu/controller_notice.h"
 #include "game/menu/name_keyboard.h"
 #include "game/mii/mii.h"
@@ -23,6 +22,22 @@
 #include "game/ui/controller_prompt.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "game/match/menu/match_sub_menu.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void ControlMenu_Confirm(void *);
+void *ControlMenu_Create(void *, s32);
+void *ControlMenu_Destroy(void *, s32);
+void *ControlMenu_Open(void *);
+void ControlMenu_Update(void *);
+void fn_1_2B22C8(void);
+void fn_1_2B22CC(void);
+void fn_1_2B22D0(void);
+#ifdef __cplusplus
+}
+#endif
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -54,7 +69,7 @@ struct VObj2B485C { virtual void vf08(); virtual void vf0C(); virtual void vf10(
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
 #pragma cplusplus on
-extern "C" int Screen_SetState(void *, s32);
+extern "C" void Screen_SetState(void *, s32);
 class VObj2A50DC {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -303,7 +318,7 @@ extern s32 SuccessMatch_IsSpecialKind(void);
 #pragma cplusplus reset
 
 
-void Screen_UpdateLeave(void);
+void Screen_UpdateLeave(void *);
 
 
 #pragma cplusplus on
@@ -396,7 +411,7 @@ static inline void Fn2AD32CSet(f32 *d, f32 x, f32 y, f32 z, f32 w) {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void SlideGroup_Create(void *);
+extern void *SlideGroup_Create(void *);
 
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -438,9 +453,9 @@ extern u32 fn_1_79B98(s32);
 extern s32 Input_GetControllerType(s32);
 extern void Input_SetControllerType(s32, s32);
 extern void Fade_SetFrames(s32);
-extern void Fade_StartTo(f32);
-extern void Fade_StartUncover(void);
-extern void SlideGroup_Create(void *);
+extern s32 Fade_StartTo(f32);
+extern s32 Fade_StartUncover(void);
+extern void *SlideGroup_Create(void *);
 extern u8 lbl_1_bss_E7B0[];
 extern u8 *gHomeRunMode;
 extern u8 *gGameState;
@@ -1157,7 +1172,6 @@ void fn_1_2B22CC(void) {
 }
 
 void fn_1_2B22D0(void) {
-    M2C_UNK MatchSub_PlayConfirmChime();
     if (MatchLoad_Get() != 0) {
         MatchSub_PlayConfirmChime();
     }
@@ -1539,19 +1553,19 @@ extern "C" void *ControllerNotice_New(void *arg0, s32 arg1, s32 arg2, s32 arg3, 
 #pragma cplusplus reset
 #pragma opt_common_subs off
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);

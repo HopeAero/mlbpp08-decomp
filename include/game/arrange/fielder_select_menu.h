@@ -82,6 +82,21 @@ void *KeptTeam_Create(void *);
 void fn_1_328B0(void);
 s32 fn_1_328B4(void);
 void fn_1_328BC(void);
+s32 fn_1_2E0F4(void *, s32);
+s32 PositionFilter_GetValue(void *, s32);
+s32 RangeFilter_GetValue(void *, s32);
+void ShortNameFilter_SetFrom(void *, void *, u8);
+void LongNameFilter_SetFrom(void *, void *, u8);
+s32 GradeFilter_GetValue(void *, s32);
+u8 fn_1_2E4C8(void *, s32);
+s32 fn_1_2E558(void *, s32);
+s32 AbilityFilter_GetValue(void *, s32);
+void ArrangeRosterMenu_FillTable(void *, s32, s32, s32);
+void Player_SetSavedNameLetter(void *, s32, u16);
+s32 RangeFilter_IsUsed(void *);
+s32 GradeFilter_IsUsed(void *);
+void fn_1_2E4B0(void *, s32, u8);
+s32 fn_1_2E4E4(void *);
 
 #ifdef __cplusplus
 }

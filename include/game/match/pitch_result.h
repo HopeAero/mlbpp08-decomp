@@ -34,6 +34,15 @@ s32 PitchResult_SwitchTeam(void);
 u8 PitchResult_GetPitcherCount(void *);
 u8 PitchResult_GetPitcherRow(void *, s32);
 s32 PitchResult_GetChosenResult(void *);
+void TableRow_BuildPicture(void *);
+void PitchResult_Build(void *);
+void PitchResult_UpdateButtons(void *);
+void PitchResult_Accept(void *);
+void PitchResult_Cancel(void *);
+void PitchResult_BuildParts(void *);
+void PitchResult_ShowTeam(void *);
+s32 PitchResult_SumCounts(void *, void *);
+void PitchResult_MirrorCounts(void *, void *);
 
 #ifdef __cplusplus
 }

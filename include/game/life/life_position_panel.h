@@ -59,6 +59,12 @@ void fn_1_4C091C(void);
 void fn_1_4C0920(void);
 void fn_1_4C0924(void);
 void fn_1_4C0928(void);
+u32 LifeInputPanel_GetStep(void *);
+void LifeInputPanel_SetStepCount(void *, s32);
+void *LifeClinchNews_Create(void *);
+s32 LifeInputPanel_HasChanged(void *);
+void LifeInputPanel_SetPaused(void *, s32);
+void LifeInputPanel_SetStep(void *, s32);
 
 #ifdef __cplusplus
 }

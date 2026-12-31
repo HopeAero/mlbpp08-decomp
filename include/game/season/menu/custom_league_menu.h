@@ -13,6 +13,7 @@ void SeasonTeamEntry_Init(void *);
 void SeasonSetup_SetUserTeam(u8 *, s32);
 void *SeasonSetup_GetTeamCount(void *);
 void DraftProspectMenu_New(void *);
+void CustomLeagueMenu_AssignTeamEntry(void *, void *);
 
 #ifdef __cplusplus
 }

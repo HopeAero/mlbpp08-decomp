@@ -12,6 +12,8 @@ void *fn_1_235A30(void *, s32);
 void fn_1_235B18(u8 *, void *);
 void fn_1_235C4C(u8 *, u32);
 void fn_1_235EE4(void *);
+void fn_1_235AF8(void *, s32);
+void fn_1_235D00(void *);
 
 #ifdef __cplusplus
 }

@@ -31,6 +31,9 @@
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/season/menu/season_team_setup_menu.h"
+#include "game/ui/batter_grade_row.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -60,7 +63,6 @@ typedef struct OptionsTab {
 /* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-void Math_ClearVec4(void *);
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
 struct VObj670C34 {
@@ -89,9 +91,9 @@ struct Ptr68105CB { VObjDel44E4D4 *p; inline ~Ptr68105CB() { if (p != 0) delete 
 #pragma cplusplus reset
 
 extern s32 TradeOffer_IsToUser(void *);
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Create(void *);
 extern s32 Input_IsAcceptPressed(s32);
-extern s32 Input_IsDataPressed(s32);
+extern s32 Input_IsDataPressed(void *);
 extern void ListCursor_SetIndex(void *, s32);
 extern void Screen_SetState(void *, int);
 extern void __construct_array(void *, void *, void *, int, int);
@@ -103,13 +105,12 @@ typedef struct { s32 a[160]; } B66F330;
 class Obj66FF00 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
 extern void *Picture_AddFromFile(void *, s32, s32, s32);
-void ListCursor_Destroy(void *, int);
+void *ListCursor_Destroy(void *, s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-extern s32 ListCursor_DidWrap(void *list);
 struct T555A84 { s32 a, b, c; };
 struct TT555A84 { struct T555A84 t[4]; };
 s32 Contract_GetSalary(u32);
@@ -232,9 +233,8 @@ _1_649724(void *, Unk54CB10);
 
 #pragma cplusplus on
 extern "C" void Window_SetImmediateDraw(void *, int);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
-extern "C" void PlayerNameCard_PlacePartsAt(void *, u8 *, void *);
+extern "C" void PlayerNameCard_PlacePartsAt(void *, void *, void *);
 
 #pragma cplusplus reset
 
@@ -255,8 +255,8 @@ typedef void (Obj64A8B8::*Obj64A8B8Fn)();
 
 void ListCursor_InitLine(void *, int, int, int);
 
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
 s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
@@ -348,7 +348,6 @@ void fn_1_4C488(s32, s32);
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
-void Math_CopyVec4_F118(void *, void *);
 void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 s32 Rect_GetWidth(void *);
 
@@ -454,7 +453,6 @@ void *Screen_GetLayer(void *, int);
 
 
 void SeasonScreen_Build(void *);
-void Math_ClearVec4(void *);
 extern void *memset(void *, int, unsigned long);
 #pragma dont_inline on
 
@@ -566,7 +564,6 @@ extern void *Screen_GetLayer(void *, int);
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void *Screen_GetLayer(void *, int);
 extern "C" s32 Season_CountDivisionTeams(s32, s32);
-extern "C" void Math_ClearVec4(void *);
 
 #pragma cplusplus reset
 
@@ -637,9 +634,9 @@ struct S6595D0 { u8 b[16]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 
-extern void fn_1_14340(void *);
+extern void fn_1_14340(void);
 
-extern void fn_1_14330(void *);
+extern void fn_1_14330(void);
 
 #pragma use_lmw_stmw on
 
@@ -699,7 +696,7 @@ extern void *memset(void *, int, u32);
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" s32 Input_IsDataPressed(s32);
+extern "C" s32 Input_IsDataPressed(void *);
 extern "C" s32 Input_IsHelpPressed(void);
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
 #pragma dont_inline on
@@ -821,7 +818,7 @@ static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
 #pragma dont_inline reset
 #pragma inline_depth(smart)
 
-extern s32 Input_IsDataPressed(s32);
+extern s32 Input_IsDataPressed(void *);
 
 #pragma cplusplus on
 
@@ -1026,7 +1023,7 @@ extern s32 ListCursor_MoveRight(void *);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" s32 Window_AddTextArray(...);
+extern "C" void Window_AddTextArray(void *, void *, void *, s32, void *, s32 *);
 #pragma push
 #pragma pool_data off
 struct V6662EC { s32 a[4]; } __attribute__((aligned(16)));
@@ -1156,11 +1153,11 @@ extern u8 *Arrange_GetSlot(s32);
 extern void TeamGrid_SetCursorInUse(void *, s32);
 void (fn_1_66B5F4)(u8 *p) {
     extern int TeamGrid_IsAtTop(void *);
-    extern int TeamGrid_MoveUp(void *);
+    extern void *TeamGrid_MoveUp(void *);
     extern int TeamGrid_IsAtBottom(void *);
-    extern int TeamGrid_MoveDown(void *);
-    extern int TeamGrid_MoveLeft(void *);
-    extern int TeamGrid_MoveRight(void *);
+    extern void *TeamGrid_MoveDown(void *);
+    extern void *TeamGrid_MoveLeft(void *);
+    extern void *TeamGrid_MoveRight(void *);
     extern int TeamGrid_GetTeam(void *, int);
     extern int Arrange_IsSlotUsed(int);
     if (Input_IsUpPressed(0) != 0) {
@@ -1229,10 +1226,8 @@ extern "C" void SeasonScreen_Refresh(void *);
 #pragma cplusplus reset
 
 /* places of the list and of the status line; pictures and marks of the two pages */
-void SeasonTeamSetupMenu_InstallStepMethod(void *, void *);
 #pragma dont_inline on
 
-extern s32 ListCursor_DidWrap(void *);
 
 #pragma dont_inline reset
 
@@ -1252,8 +1247,7 @@ extern "C" void *Screen_GetLayer(void *, int);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 extern "C" void Window_AddPicture(void *, int, s32, int, s32);
 extern "C" void Window_SetImmediateDraw(void *, int);
-extern "C" void *SeasonTeamCell_New(void *, int, int);
-extern "C" void Math_ClearVec4(void *);
+extern "C" void *SeasonTeamCell_New(void *, s32, u8);
 typedef struct { s32 a[4]; } V66D360 __attribute__((aligned(16)));
 typedef struct { f32 x, y, z, w; } F66D360 __attribute__((aligned(16)));
 
@@ -1288,7 +1282,7 @@ void TradeProposalMenu_New(void *arg0) {
 
 extern void *lbl_1_data_15BB98[];
 extern void CpuTrade_Free(void *);
-extern void CpuTrade_New(void);
+extern void *CpuTrade_New(void);
 #pragma dont_inline on
 /* Prepares the trade proposal screen. */
 void *TradeProposalMenu_Create(void *arg0) {
@@ -1735,7 +1729,6 @@ class S66E500 { public:
     virtual void vC0(s32, s32);
 };
 extern "C" {
-s32 ListCursor_DidWrap(void *list);
 s32 PageArrows_GetIndex(s32);
 void SeasonScreen_OpenHelpOverlay(void *);
 void TradeProposalMenu_SetStep(void *arg0, s32 arg1);
@@ -1751,14 +1744,14 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-s32 Input_IsDataPressed(s32);
+s32 Input_IsDataPressed(void *);
 s32 Input_IsDeletePressed(s32);
 s32 Input_IsNextTabPressed(s32);
 s32 Input_IsPreviousTabPressed(s32);
 s32 Input_IsHelpPressed(void);
 s32 ListCursor_GetIndex(void *);
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
 void Screen_SetState(void *, int);
@@ -1966,12 +1959,12 @@ extern "C" {
 void SeasonTeamCell_SetTeam(void *, void *, s32, s32);
 void SeasonTradeState_SetPartnerTeam(u8 *, s32);
 void NumberText_SetSymbol(void *, s32);
-void PlayerNameCard_ShowPlayer(void *);
+void PlayerNameCard_ShowPlayer(void *, void *);
 s32 Contract_GetSalary(u32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void TradeOffer_ClearPlayers(void *);
 void RosterPlan_LoadTeam(void *, s32, s32);
-void TradeOffer_SetPlayer(s32, void *, s32, u16);
+void TradeOffer_SetPlayer(s32, void *, s32, s32);
 void TradeOffer_SetMoney(s32, void *, s32, s32);
 s32 Trade_CalcAcceptChance(void *);
 }
@@ -2264,7 +2257,7 @@ extern "C" {
 void *Screen_GetLayer(void *, int);
 void Window_SetImmediateDraw(void *, int);
 void Window_AddPanelByPair(void *, s32, s32 *, s32, s32);
-s32 Window_AddTextArray(...);
+void Window_AddTextArray(void *, void *, void *, s32, void *, s32 *);
 void Window_AddPicture(void *, int, s32, int, s32);
 void *Picture_AddFromFile(void *, s32, s32, s32);
 void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
@@ -2273,11 +2266,9 @@ void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void SeasonLayout_GetColumnFirstCellPosition(void *, s32, s32 *, s32, s32);
 void Pane_SetPos(void *, void *);
 void NumberText_SetAlign(void *, s32);
-void *SeasonTeamCell_New(void *, int, int);
+void *SeasonTeamCell_New(void *, s32, u8);
 void SeasonTeamCell_PlaceAt(void *, void *);
-void Math_ClearVec4(void *);
-void Math_CopyVec4_F118(void *, void *);
-void PlayerNameCard_PlacePartsAt(void *, u8 *, void *);
+void PlayerNameCard_PlacePartsAt(void *, void *, void *);
 void SeasonMessagePanel_SetCharacter(void *, s32);
 void *NumberSpinner_New(void *, void *, s32, s32, s32);
 void *NumberSpinner_GetNode(void *);
@@ -2691,18 +2682,18 @@ void TradePlayerMenu_New(void *arg0) {
     }
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);

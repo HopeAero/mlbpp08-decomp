@@ -12,7 +12,6 @@
 #include "game/mii/mii.h"
 #include "game/season/day_simulator.h"
 #include "game/season/menu/season_team_picker.h"
-#include "game/season/menu/season_team_stats_menu.h"
 #include "game/season/trade.h"
 #include "game/season/ui/season_screen.h"
 #include "game/season/ui/season_team_cell.h"
@@ -20,6 +19,21 @@
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
+#include "game/menu/team_picker.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void SeasonTeamStatsMenu_Build(void *);
+void *SeasonTeamStatsMenu_Create(void *);
+void SeasonTeamStatsMenu_New(void *);
+void SeasonTeamStatsMenu_Refresh(void *);
+void SeasonTeamStatsMenu_RequestFiles(void *);
+void SeasonTeamStatsMenu_StartEnter(void *);
+void SeasonTeamStatsMenu_StartLeave(void *);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
@@ -604,22 +618,22 @@ struct Screen_56A988 {
     Part_56A988 *signs[5];           /* 0x2DBC */
 };
 #pragma dont_inline on
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
 extern "C" void SeasonTeamStatsMenu_FinishTeamChange(void *arg0);
 extern "C" void SeasonTeamStatsMenu_GoBack(void *arg0);
 extern "C" void SeasonTeamStatsMenu_UpdatePageSlide(Screen_56A988 *self);
-extern "C" void fn_1_10CA0(void);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -673,7 +687,7 @@ extern "C" void SeasonTeamStatsMenu_UpdatePageSlide(Screen_56A988 *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma cplusplus reset
-extern "C" s32 TeamRecord_GetWinRate(...);
+extern "C" void *TeamRecord_GetWinRate(s32);
 #pragma dont_inline on
 extern s32 TeamStats_GetLossesVsAmerican(void *);
 extern s32 TeamStats_GetWinsVsAmerican(void *);
@@ -905,8 +919,8 @@ extern "C" void SeasonTeamStatsMenu_FillFieldingStats(Screen_56A988 *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern "C" s32 TeamMonth_GetWins(...);
-extern "C" int TeamMonth_GetLosses();
+extern "C" u32 TeamMonth_GetWins(s32, u8);
+extern "C" u32 TeamMonth_GetLosses(s32, u8);
 #define S(o) (*(void **)(self + (o)))
 #define L (*(s32 *)(self + 0x2bd4))
 #pragma dont_inline on
@@ -984,7 +998,6 @@ void Window_AddText(void *, s32, s32, s32, s32);
 void *Picture_AddFromFile(void *, s32, s32, s32);
 void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
 void NumberText_SetAlign(void *, s32);
-void TeamPicker_SetPos(void *, void *);
 void *SeasonTeamWordmark_New(void *, s32, s32);
 void *LeagueTeamNamePlate_New(void *, s32, s32, s32);
 s32 LeagueTeam_GetTeamId(s32);

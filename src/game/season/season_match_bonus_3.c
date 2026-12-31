@@ -95,9 +95,9 @@ extern __declspec(section ".rodata") s32 gBalanceTierThresholds[];
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 extern s32 lbl_1_rodata_421E8[4];
 extern s32 gBalanceTierThresholds[4];
 
@@ -200,7 +200,7 @@ void OptionsRow_Build(void *);
 struct V69FBB8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(u8); };
 extern "C" void OptionsRow_RefreshArtwork(void *);
 extern s32 lbl_1_data_15FD30[26];
-s32 Input_GetControllerType(s32);
+u32 Input_GetControllerType(s32);
 extern void *lbl_1_data_15FDB4[];
 extern u8 lbl_1_bss_22B30[16];
 extern const u32 lbl_1_rodata_42240[];

@@ -10,9 +10,8 @@
 #include "game/season/season_practice.h"
 #include "game/season/ui/season_register_page.h"
 #include "game/season/ui/season_register_panel.h"
-#pragma cplusplus on
-extern "C" void Math_ClearVec4(void *arg);
-#pragma cplusplus reset
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 typedef struct Flags6C0F58 {
     u8 hi : 8;
     u8 b : 1;
@@ -44,7 +43,6 @@ public:
 static inline void fn_vcall44(s32 o) { ((VObjD *)o)->f44(); }
 static inline void fn_vcall48(s32 o) { ((VObjD *)o)->f48(); }
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -317,7 +315,6 @@ typedef struct V6BC874 { f32 v[4]; } __attribute__((aligned(16))) V6BC874;
 
 #pragma global_optimizer reset
 #pragma fp_contract reset
-extern void Math_ClearVec4(void *);
 
 #pragma opt_common_subs off
 
@@ -384,7 +381,6 @@ public:
 };
 #pragma cplusplus reset
 
-
 void *SeasonRegisterPage_Create(void *arg0) {
     int i, j;
     char *p = arg0;
@@ -441,7 +437,6 @@ typedef struct {
 s32 iconSprite6C0A40 = 0x400000DC;
 s32 columnSprite6C0A40 = 0x400000E0;
 s32 rowSprite6C0A40 = 0x400000E8;
-void Layout_LoadPoint(void *, s32, s32);
 void SeasonLayout_GetPictureSpan(V6C0A40 *, s32, s32, s32);
 void *SeasonRosterNameRow_New(void *, s32);
 #pragma cplusplus on
@@ -539,8 +534,8 @@ extern "C" void *SeasonRegisterPage_GetName(void *arg0, u32 arg1) {
 
 /* used by the page of 6C0EC0, defined before it */
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_161E88[18] = {
     0, 0, (void *)SeasonRegisterPage_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

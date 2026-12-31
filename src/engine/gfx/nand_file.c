@@ -342,7 +342,7 @@ extern "C" s32 NandFile_StartCheck(PtmfHolder *arg0, s32 arg1, s32 arg2) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" s32 NandFile_StartRead(PtmfHolder *arg0, s32 arg1, void *arg2, u32 arg3, s32 arg4) {
+extern "C" s32 NandFile_StartRead(PtmfHolder *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
     void DCFlushRange(void *, u32);
     void (PtmfHolder::*callback)(s32);
     s32 busy;
@@ -378,7 +378,7 @@ extern "C" s32 NandFile_StartRead(PtmfHolder *arg0, s32 arg1, void *arg2, u32 ar
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" s32 NandFile_StartWrite(PtmfHolder *arg0, s32 arg1, void *arg2, u32 arg3, s32 arg4) {
+extern "C" s32 NandFile_StartWrite(PtmfHolder *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
     void DCFlushRange(void *, u32);
     void (PtmfHolder::*callback)(s32);
     s32 busy;

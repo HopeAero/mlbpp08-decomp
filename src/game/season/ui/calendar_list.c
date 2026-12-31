@@ -16,6 +16,7 @@
 #include "game/season/ui/calendar_title.h"
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/stretch_frame.h"
+#include "game/season/menu/season_team_voice_menu.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -215,14 +216,14 @@ extern void CalendarRowPtr_InitNull(void *);
 extern void *CalendarList_Create(void *);
 extern void *CalendarRowPtr_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, int, int);
-extern void CursorFrameHolder_Destroy(void *, int);
-extern void WindowHolder_Destroy(void *, int);
-extern void ScrollList_Destroy(void *, int);
+extern void *CursorFrameHolder_Destroy(void *, s32);
+extern void *WindowHolder_Destroy(void *, s32);
+extern void *ScrollList_Destroy(void *, s32);
 extern void *ScrollList_Create(void *, int);
 extern void WindowHolder_Init(void *, int);
 extern void CursorFrameHolder_Init(void *, int);
 extern void __construct_array(void *, void *, void *, int, int);
-extern void *Window_New();
+extern void *Window_New(void *);
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -1363,7 +1364,7 @@ extern "C" void WindowHolder_Set(void *, void *);
 
 #pragma cplusplus on
 extern "C" void *WindowHolder_Access(void *);
-extern "C" void Window_AddPicture(void *, s32, s32, s32, s32);
+extern "C" void Window_AddPicture(void *, void *, u32, void *, u32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -1439,16 +1440,15 @@ struct O629068 { virtual void v08(); virtual void v0C(); virtual void v10(s32); 
 struct S629068 { u8 pad0[0x8B0]; void *m8B0; void *m8B4; void *m8B8[31]; };
 extern "C" void CalendarList_Fill(u8 *self);
 extern "C" int CalendarRowPtr_Get(int* arg0);
-extern "C" void ScrollListBase_ShowPageCounter(u8 *arg0, void *arg1, void *arg2);
+extern "C" void ScrollListBase_ShowPageCounter(void *, void *, void *);
 extern "C" void ScrollListBase_AddScrollBarByIds(void *arg0, void *arg1, void *arg2, s32 arg3);
 extern "C" int CursorFrameHolder_Get_38AA84(int* arg0);
 extern "C" void ScrollList_InitByIds(void *arg0, s32 arg1, void *arg2, s32 *arg3, s32 arg4, s32 arg5, s32 arg6);
-extern "C" s32 CursorFrame_SetSize(...);
-extern "C" void SeasonLayout_GetPictureSpanByPair(void *arg0, void *arg1, s32 *arg2);
-extern "C" void CursorFrame_SetKind(u8 *arg0, s32 arg1);
-extern "C" void CursorFrameHolder_Set(void **arg0, void *);
-extern "C" void CalendarRowPtr_Reset(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
-extern "C" void Window_AddPanelByPair(void *, s32, s32 *, s32, s32);
+extern "C" void CursorFrame_SetSize(void *, f32, f32);
+extern "C" void CursorFrame_SetKind(void *, s32);
+extern "C" void CursorFrameHolder_Set(void *, void *);
+extern "C" void CalendarRowPtr_Reset(void *, void *);
+extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, void *);
 extern "C" void ScrollList_Build(void *arg0);
 s32 lbl_1_data_155C98 = 0x40051DDC;
 s32 lbl_1_data_155CA0[2] = { 0x400000F8, 0x400000FC };
@@ -1515,17 +1515,17 @@ void CalendarList_SetEntry(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 4) = arg2;
 }
 
-extern void ScrollList_GetMovedFlag(void);
-extern void ScrollList_IsCursorActive(void);
-extern void ScrollList_IsFocusedObject(void);
-extern void ScrollList_IsSliding(void);
-extern void ScrollList_Relayout(void);
-extern void ScrollList_SetCursorActive(void);
-extern void ScrollList_SetInputActive(void);
-extern void ScrollList_SetPageCurrent(void);
-extern void ScrollList_SetPageTotal(void);
-extern void fn_1_54566C(void);
-extern void fn_1_546FE4(void);
+extern s32 ScrollList_GetMovedFlag(void *);
+extern s32 ScrollList_IsCursorActive(const void *);
+extern s32 ScrollList_IsFocusedObject(void *, void *);
+extern s32 ScrollList_IsSliding(void *);
+extern void ScrollList_Relayout(void *);
+extern void ScrollList_SetCursorActive(void *, s32, s32);
+extern void ScrollList_SetInputActive(void *, void *);
+extern void ScrollList_SetPageCurrent(void *, u8 *);
+extern void ScrollList_SetPageTotal(s32, s32);
+extern void fn_1_54566C(void *);
+extern void fn_1_546FE4(void *);
 void *lbl_1_data_155CDC[61] = {
     0, 0, (void *)CalendarList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)CalendarList_Update, (void *)fn_1_629318,
     (void *)ScrollListBase_ClearCustomSteps, (void *)ScrollList_Relayout, (void *)ScrollListBase_InitClip,

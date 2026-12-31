@@ -37,6 +37,17 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/sound/commentary_facts.h"
 #include "game/success/success_ability_learn.h"
+#include "engine/2d/palette_anim.h"
+#include "engine/gfx/camera.h"
+#include "engine/system/sound.h"
+#include "game/anim/anim.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/life/life_trait_panel.h"
+#include "game/match/player_change_scene.h"
+#include "game/model/model_set.h"
+#include "game/roster/player_sheet.h"
+#include "game/sound/commentary.h"
+#include "game/system/step_stack.h"
 void *AtBatScene_ShowMatchupRecord(s32 *arg0);
 extern u8 Player_GetOwnPitchType(void *);
 int Runner_IsInReadyPose(u32 arg0);
@@ -87,7 +98,6 @@ extern void Ballpark_SetAtBatView(void *, s32);
 extern void CameraDirector_UseCamera(void *, s32);
 extern s32 fn_1_9D474(void);
 
-extern void ModelSet_Destroy(void *, s32);
 #pragma cplusplus on
 class V77499C {
 public:
@@ -117,7 +127,7 @@ struct V17B4B4 : V17B4B0 {
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
-extern s32 MatchLoad_Get(void);
+extern s32 MatchLoad_Get();
 extern s32 AtBatScene_SetLights(void *);
 extern void AtBatScene_ScaleModel(void *, void *, f32);
 extern void AtBatScene_PlaceModel(void *, void *, f32, f32, f32);
@@ -126,7 +136,7 @@ extern void Node_SetColor(void *, void *);
 extern f32 Field_GetMoundHeight(void);
 extern void *MatchLoad_GetCrew(void *);
 extern void *Ballpark_GetNode(void *);
-extern void PlateGroup_Init(void *, void *);
+extern s32 PlateGroup_Init(void *, void *);
 extern void PlateGroup_PlacePitcher(void);
 extern void *PlateGroup_GetPitcher(void *);
 extern void *ModelNode_Init(void *);
@@ -134,11 +144,10 @@ extern void SceneObject_SetShape(void *, int, u32);
 extern void ModelNode_SetRenderState(void *, void *);
 extern void PlateGroup_PlaceBatter();
 extern void *PlateGroup_GetBatter();
-extern void FieldUmpireModel_Init(void *, void *);
+extern s32 FieldUmpireModel_Init(void *, void *);
 extern void Model_SetDetail(void *, int);
 extern void Model_SetPosition(void *, void *);
 extern void FieldModel_StartMotion(void *, int, int, int);
-extern void Anim_UpdateBlend(void *, int);
 extern void AtBatScene_UpdateUmpire(void *, u8);
 extern void Model_SetRoleAndGear(void *, int);
 extern void *MatchCrew_GetHomeUmpire(void *);
@@ -146,9 +155,9 @@ extern void *MatchCrew_GetFirstUmpire(void *);
 extern void *MatchCrew_GetSecondUmpire(void *);
 extern void *MatchCrew_GetThirdUmpire(void *);
 extern void Look_DressForMatch(void *, void *, int);
-extern void FielderModel_Init(void *, void *);
+extern s32 FielderModel_Init(void *, void *);
 extern void AtBatScene_UpdateFielder(void *, u8);
-extern void RunnerModel_Init(void *, void *);
+extern s32 RunnerModel_Init(void *, void *);
 extern void AtBatScene_DressRunner(void *, int);
 extern void Pitch_CreateModels(void *);
 extern void *lbl_1_data_1684CC[];
@@ -157,7 +166,6 @@ extern void *PitchName_New(void *, int);
 extern void PitchName_SetPos(void *, f32, f32);
 extern void *PitchSpeed_New(void *);
 extern void *AtBatScene_HidePitchSpeed(void *);
-extern void *Scoreboard_New(void *, void *, int);
 extern void *WindPanel_New(void *, void *);
 extern void WindPanel_SetWind(void *, u8, u8);
 extern s32 Pane_SetPosXY(void *);
@@ -166,10 +174,9 @@ extern void *PitchList_New(void *, void *);
 extern void *ShiftPanel_New(void *, void *);
 extern void *FieldingPracticePanel_New(void *, void *, void *);
 extern void *PlayerPlate_New(void *, int);
-extern void PlayerPlate_SetBackVisible(void *, int);
 extern void *RunnerBoxes_New(void *, void *, void *, void *, void *);
 extern void *PitchCount_New(void *, void *);
-extern s32 Input_GetControllerType(s32);
+extern u32 Input_GetControllerType(s32);
 extern void *CheerTask_New(void *, void *, int);
 extern s32 Match_IsLifeMode(void);
 extern s32 Season_IsRegularSeason(void *);
@@ -232,8 +239,8 @@ static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 extern s32 Rand_Range(s32);
 extern s32 Match_IsSuccessMode(void);
-extern void UpdateTask_Create(void *);
-extern void UpdateTask_Destroy(void *, s32);
+extern void *UpdateTask_Create(void *);
+extern void *UpdateTask_Destroy(void *, s32);
 
 #pragma dont_inline on
 
@@ -307,7 +314,7 @@ extern void AtBatScene_ShowBatter(void *);
 #pragma dont_inline reset
 
 extern M2C_UNK AtBatScene_GetPlateGroup();
-extern M2C_UNK PlateGroup_GetPitcherAnim();
+extern void *PlateGroup_GetPitcherAnim(void *);
 extern M2C_UNK PitcherAnim_GetMotion();
 
 extern u8 Fielder_IsMotionDoneBeforePitch(s32);
@@ -416,17 +423,14 @@ void AtBatScene_Build(u8 *);
 static V3_7715 lbl_1_data_1684C0 = { 0, -1, (s32)AtBatScene_Build };
 extern void *lbl_1_data_1684F0[];
 extern void Math_CreateQuat(void *);
-extern void ModelSet_Create(void *);
-extern void PlateGroup_Create(void *);
+extern void *PlateGroup_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void RunnerModel_Create(void);
-extern void RunnerModel_Destroy(void);
-extern void FielderModel_Create(void);
-extern void FielderModel_Destroy(void);
-extern void FieldUmpireModel_Create(void);
-extern void FieldUmpireModel_Destroy(void);
-extern void Camera_SetClearsDepth(void *, s32);
-extern void Camera_SetNearPlane(void *, f32);
+extern void *RunnerModel_Create(void *);
+extern void *RunnerModel_Destroy(void *, s32);
+extern void *FielderModel_Create(void *);
+extern void *FielderModel_Destroy(void *, s32);
+extern void *FieldUmpireModel_Create(void *);
+extern void *FieldUmpireModel_Destroy(void *, s32);
 void fn_1_749F8C(void *, f32, f32, f32, f32);
 
 /* Makes all the characters seen in a match: plate group, fielders, runners and coaches. */
@@ -576,7 +580,7 @@ struct Self_749FD4 {
     Obj_749FD4 *mC0[14];
     Obj_749FD4 *mF8[4];
 };
-extern "C" void BenchPlayers_Destroy(void *, s32);
+extern "C" void *BenchPlayers_Destroy(void *, s32);
 /* Frees everything the scene of the at-bat has made: ball, marks, panels, lights and camera. */
 extern "C" void AtBatScene_Release(u8 *self) {
     s32 i;
@@ -688,9 +692,9 @@ extern "C" void AtBatScene_Release(u8 *self) {
 /* Destroys the scene of the at-bat with its players. */
 extern "C" void *AtBatScene_Destroy(void *arg0, s32 arg1) {
     extern void __destroy_arr(void *, void *, s32, s32);
-    extern void FieldUmpireModel_Destroy(void);
-    extern void FielderModel_Destroy(void);
-    extern void RunnerModel_Destroy(void);
+    extern void *FieldUmpireModel_Destroy(void *, s32);
+    extern void *FielderModel_Destroy(void *, s32);
+    extern void *RunnerModel_Destroy(void *, s32);
     extern void UniformPaintNode_Destroy(void *, s32);
     extern void UniformCanvas_Destroy(void *, s32);
     extern void PlateGroup_Destroy(void *, s32);
@@ -1109,7 +1113,7 @@ void AtBatScene_Update(u8 *arg0) {
     extern s32 Practice_IsPitching(void);
     extern s32 Practice_IsBatting(void);
     extern s32 PitchHistory_New(void *, void *);
-    extern s32 Model_GetSide(void *);
+    extern s32 Model_GetSide(u8 *);
     extern void PlateBatterModel_SetSide(void *, s32);
     extern s32 PlateGroup_GetBatterAnim();
     extern void Anim_SetMoverMirrored(s32, s32);
@@ -1120,7 +1124,7 @@ void AtBatScene_Update(u8 *arg0) {
     extern void AtBatScene_UseCamera(u8 *);
     extern void fn_1_74C5F0(void *);
     extern s32 FieldModel_GetMotion(void *, s32, s32);
-    extern s32 PlateGroup_GetCatcher();
+    extern void *PlateGroup_GetCatcher(void *);
     extern void *PlateGroup_GetUmpire(void *);
     extern void AtBatScene_UpdateIntroCamera(u8 *);
     extern void Model_SetShadowMode(void *, int);
@@ -1482,7 +1486,6 @@ public:
 extern "C" void Math_CopyVec4_F118(s32, void *);
 extern "C" void Node3D_SetChanged(void *, s32);
 extern "C" s32 Node_IsVisible(void *);
-extern "C" s32 Vec4_IsEqual(void *, void *);
 #define GAME ((u8 *)gAtBat[0])
 #pragma use_lmw_stmw on
 
@@ -1548,7 +1551,7 @@ typedef struct {
     u8 pad23DA0[0x23EE8 - 0x23DA0];
     void *m23EE8;
 } Self_74C7D0;
-extern s32 PlateGroup_GetCatcher(void *);
+extern void *PlateGroup_GetCatcher(void *);
 extern void *PlateGroup_GetUmpire(void *);
 /* Hides the players and marks that do not belong to the mode: fielders in batting practice, batter in pitching
    practice and so on. */
@@ -1792,12 +1795,11 @@ void AtBatScene_HideByMode(void *arg0) {
 #define V10_74D478(p, v) Call17B4B0_v10(p, v)
 /* Puts the ball and its shadow where they are: in the pitcher's hand, flying to the plate or hidden. */
 void AtBatScene_PlaceBall(void *arg0) {
-    extern s32 PlateGroup_GetCatcher();
+    extern void *PlateGroup_GetCatcher(void *);
     extern void *PlateGroup_GetPitcher(void *);
     extern s32 PitcherAnim_GetForm();
     extern s32 Node_IsVisible(void *);
     extern s32 PlateGroup_GetReleaseStage(void *);
-    extern void Model_GetBonePosition(f32 *, void *, s32);
     extern void Math_ClearVec4(void *);
     extern void Pitcher_GetBallHandPos(void *, void *);
     extern void PlateGroup_NotifyCatcher(void *, s32);
@@ -1806,7 +1808,6 @@ void AtBatScene_PlaceBall(void *arg0) {
     extern void Math_CopyQuat(void *, void *);
     extern void Math_DestroyQuat(void *, s32);
     extern void Math_CreateQuat(void *);
-    extern void QuatObj_SetAxisAngle(void *, void *, f32);
     extern void QuatObj_GetMatrix(void *, void *);
     extern void QuatObj_Multiply(void *, void *, void *);
     extern void Mtx_Translate(void *, void *);
@@ -1815,8 +1816,8 @@ void AtBatScene_PlaceBall(void *arg0) {
     extern u8 Player_GetOwnPitchType(void *);
     extern s32 PitcherAnim_GetMotion();
     extern f32 Anim_GetControllerFrame();
-    extern f32 PitcherAnim_GetReleaseFrame();
-    extern s32 PlateGroup_GetPitcherAnim();
+    extern f32 PitcherAnim_GetReleaseFrame(void *);
+    extern void *PlateGroup_GetPitcherAnim(void *);
     extern void AtBatScene_PlaceModel(void *, void *, f32, f32, f32);
     extern void AtBatScene_ScaleModel(void *, void *, f32);
     extern const f32 gPitchSpins[][8];
@@ -1978,7 +1979,6 @@ void Bat_NoteCursorColor(u8 arg0) {
 void AtBatScene_PlaceBatter(void *arg0) {
     void *PlateGroup_GetBatter();
     void *Model_GetPosition(void *);
-    void Math_CopyPoint(void *, void *);
     void *Math_SetVec4(f32 *, f32, f32, f32);
     void Model_SetPosition(void *, void *);
     void PlateBatterModel_PlaceBat(void *);
@@ -1999,7 +1999,7 @@ void AtBatScene_PlaceBatter(void *arg0) {
 void AtBatScene_ShowBatter(void *arg0) {
     void AtBatScene_PlaceBatter();
     void *PlateGroup_GetBatter();
-    s32 Practice_IsFielding();
+    s32 Practice_IsFielding(void);
     void Bat_ShowCursor();
     AtBatScene_PlaceBatter(arg0);
     Call17B4B0_v10(PlateGroup_GetBatter((u8 *)arg0 + 0x1B10), 1);
@@ -2011,7 +2011,7 @@ void AtBatScene_ShowBatter(void *arg0) {
 /* Hides the batter and his cursor. */
 void AtBatScene_HideBatter(void *arg0) {
     void *PlateGroup_GetBatter();
-    void Bat_HideCursor();
+    void Bat_HideCursor(u8 *);
     Call17B4B0_v10(PlateGroup_GetBatter((u8 *)arg0 + 0x1B10), 0);
     Bat_HideCursor(arg0);
 }
@@ -2033,7 +2033,6 @@ void AtBatScene_DressFielders(void *arg0) {
     extern void Model_SetGloveColor(void *, void *);
     extern u8 Player_GetThrowingHand(void *);
     extern void Model_SetSide(void *, s32);
-    extern void Anim_SetMirrored(void *, int);
     struct G74DE74 { u8 pad[0x19FA0]; void *e[9][6]; };
     u8 *obj = (u8 *)arg0 + 0xEB60;
     void *item;
@@ -2148,8 +2147,6 @@ s32 AtBatScene_SlideCamera(void *self)
 {
   extern void *Ballpark_GetStadium(void);
   extern void Stadium_AimVideoBoard(void *, s32);
-  extern f32 fn_1_18A9D0(f32);
-  extern void Camera_SetChanged(void *, s32);
   u8 *arg0 = (u8 *) self;
   s32 ret;
   f32 *entry;
@@ -2205,7 +2202,6 @@ s32 AtBatScene_SlideCamera(void *self)
 /* Turns the camera of the at-bat after the ball just hit. */
 void AtBatScene_FollowHit(u8 *arg0) {
     extern s32 Batter_GetMotionState(void);
-    extern void Camera_SetChanged(void *, s32);
     extern void AtBatScene_UseCamera(u8 *);
     f32 ballX, speed;
     f32 eyeX, eyeY, eyeZ, x, y, z, ballY, limit;
@@ -2347,10 +2343,8 @@ static f32 WrapAngle_74E864(f32 a) {
 s32 AtBatScene_Init(void *arg0) {
     extern void UniformPaintNode_Init(void *, void *, s32);
     extern void UniformPaintNode_SetPainter(void *, void *);
-    extern void UniformCanvas_Init(void *);
     extern void ModelSet_Init(void *, void *, s32);
     extern void *MatchLoad_GetLayer(void *, s32);
-    extern void Camera_SetLookAt(void *, void *, void *, void *);
     extern void Camera_SetFov(void *, f32);
     extern void Ballpark_SetVideoBoardParent(void *, s32);
     extern void AtBatScene_SetView(void *, s32);
@@ -2401,7 +2395,6 @@ s32 AtBatScene_Init(void *arg0) {
 /* Asks for the scene of the at-bat to be removed. */
 void AtBatScene_Close(void *arg0) {
     extern void Ballpark_SetVideoBoardParent(void *, s32);
-    extern void fn_800224D4(void *, s32);
     if (Stadium_Get() != 0) {
         Ballpark_SetVideoBoardParent(Stadium_Get(), 0);
     }
@@ -2425,9 +2418,8 @@ void AtBatScene_ScaleModel(void *arg0, void *arg1, f32 a) {
 /* Carries on the movement of a runner on base: his lead, his waiting and his gestures. */
 void AtBatScene_UpdateRunnerMotion(void *arg0, u8 index) {
     extern s32 FieldModel_GetMotion(void *, s32, s32);
-    extern s32 Anim_IsAtEnd(void *, s32, s32);
     extern void Anim_SetFrame(f32, void *, s32, s32);
-    extern void Anim_Advance(void *, s32, s32, s32, f32);
+    extern s32 Anim_Advance(void *, s32, s32, s32, f32);
     extern void AtBatScene_StartRunnerGesture(u8 *, s32);
     u8 *model = (u8 *)arg0 + 0x10000 + index * 0x1C30 - 0x6930;
     s32 offset;
@@ -2660,9 +2652,8 @@ void Runner_PlayMotionBeforePitch(s32 arg0, s32 arg1) {
 /* Puts the model of a fielder where he stands and moves it. */
 void AtBatScene_UpdateFielder(void *arg0, u8 index) {
     extern s32 FieldModel_GetMotion(void *, s32, s32);
-    extern s32 Anim_IsAtEnd(void *, s32, s32);
     extern void Anim_SetFrame(f32, void *, s32, s32);
-    extern void Anim_Advance(void *, s32, s32, s32, f32);
+    extern s32 Anim_Advance(void *, s32, s32, s32, f32);
     f32 rot[4] __attribute__((aligned(16)));
     f32 pos[4] __attribute__((aligned(16)));
     u8 *model;
@@ -2723,7 +2714,6 @@ void AtBatScene_SetUmpireMotion(void *arg0, u32 arg1, s32 arg2) {
 
 /* Tells whether the movement of a fielder's model has ended. */
 u8 AtBatScene_IsFielderMotionDone(void *arg0, s32 arg1) {
-    s32 Anim_IsAtEnd(void *, s32, s32);
     u8 r = 0;
     u8 i = arg1 - 1;
     if (i > 7) {
@@ -2756,9 +2746,8 @@ u8 Fielder_IsMotionDoneBeforePitch(s32 arg0) {
 /* Puts the model of an umpire in his place, facing the plate, and moves it. */
 void AtBatScene_UpdateUmpire(void *arg0, u8 index) {
     extern s32 FieldModel_GetMotion(void *, s32, s32);
-    extern s32 Anim_IsAtEnd(void *, s32, s32);
     extern void Anim_SetFrame(f32, void *, s32, s32);
-    extern void Anim_Advance(void *, s32, s32, s32, f32);
+    extern s32 Anim_Advance(void *, s32, s32, s32, f32);
     extern void *gField;
     f32 pos[4] __attribute__((aligned(16)));
     f32 rot[4] __attribute__((aligned(16)));
@@ -2864,7 +2853,6 @@ void AtBatScene_UpdateBatterPanel(void *arg0)
     }
 }
 #pragma dont_inline on
-extern void HomeRunPanel_Refresh(void *);
 /* Refreshes the panel of Home Run mode: distance, home runs and pitches left. */
 void AtBatScene_RefreshHomeRunPanel(void *arg0) {
     void *p = *(void **)((u8 *)arg0 + 0x12C);
@@ -3129,7 +3117,6 @@ void AtBatScene_SetView(void *arg0, s32 arg1) {
 /* Puts the camera behind the batter as chosen in the options. */
 void Camera_SetBatterView(void *arg0) {
     void Camera_SetFov(void *, f32);
-    void Camera_SetChanged(void *, s32);
     extern void *Ballpark_GetStadium(void);
     extern void Stadium_AimVideoBoard(void *, s32);
     f32 side = 1.0f;
@@ -3154,7 +3141,6 @@ void Camera_SetBatterView(void *arg0) {
 /* Puts the camera far behind the pitcher, looking at the plate. */
 void Camera_SetPitcherView(void *arg0) {
     void Camera_SetFov(void *, f32);
-    void Camera_SetChanged(void *, s32);
     const struct CamPreset *row = &cameraPresets[*((u8 *)gAtBat[0] + 0x375D8)];
     *(f32 *)(*(u8 **)((u8 *)arg0 + 0x170) + 0x40) = 10.26739f * row->x0;
     *(f32 *)(*(u8 **)((u8 *)arg0 + 0x170) + 0x44) = 10.26739f * row->y0;
@@ -3169,7 +3155,6 @@ void Camera_SetPitcherView(void *arg0) {
 /* Puts the camera behind the pitcher, nearer and lower, looking at the plate. */
 void Camera_SetPitcherNearView(void *arg0) {
     void Camera_SetFov(void *, f32);
-    void Camera_SetChanged(void *, s32);
     const struct CamPreset *row = &cameraPresets[*((u8 *)gAtBat[0] + 0x375D8)];
     *(f32 *)(*(u8 **)((u8 *)arg0 + 0x170) + 0x40) = 10.26739f * row->x0;
     *(f32 *)(*(u8 **)((u8 *)arg0 + 0x170) + 0x44) = 10.26739f * row->y0;
@@ -3184,7 +3169,6 @@ void Camera_SetPitcherNearView(void *arg0) {
 /* Puts the camera low behind the plate, looking up at the field. */
 void Camera_SetPlateLowView(void *arg0) {
     void Camera_SetFov(void *, f32);
-    void Camera_SetChanged(void *, s32);
     const struct CamPreset *row = &cameraPresets[*((u8 *)gAtBat[0] + 0x375D8)];
     *(f32 *)(*(u8 **)((u8 *)arg0 + 0x170) + 0x40) = 10.26739f * row->x0;
     *(f32 *)(*(u8 **)((u8 *)arg0 + 0x170) + 0x44) = 10.26739f * row->y0;
@@ -3200,7 +3184,6 @@ void Camera_SetPlateLowView(void *arg0) {
 /* Puts the camera behind the plate a little to one side. */
 void Camera_SetPlateSideView(void *arg0) {
     void Camera_SetFov(void *, f32);
-    void Camera_SetChanged(void *, s32);
     *(f32 *)(*(u8 **)((u8 *)arg0 + 0x170) + 0x40) = -2.8695354f;
     *(f32 *)(*(u8 **)((u8 *)arg0 + 0x170) + 0x44) = 10.26739f * cameraPresets[((u8 *)gAtBat[0])[0x375D8]].y0;
     *(f32 *)(*(u8 **)((u8 *)arg0 + 0x170) + 0x48) = 10.26739f * cameraPresets[((u8 *)gAtBat[0])[0x375D8]].z0;
@@ -3216,10 +3199,8 @@ typedef struct { f32 x, y; } V2_750A44;
 /* Puts the camera close to the batter, from one side. */
 void Camera_SetBatterCloseView(void *arg0) {
     void Camera_SetFov(void *, f32);
-    void Camera_SetChanged(void *, s32);
     void *PlateGroup_GetBatter();
     void *Model_GetPosition(void *);
-    void Math_CopyPoint(void *, void *);
     extern V2_750A44 Ballpark_GetDugoutSpot(void *, s32);
     extern void SideChangeScene_CopyPoint(V2_750A44 *, V2_750A44 *);
     extern f32 *Math_GetVectorItem(f32 *, s32);
@@ -3254,7 +3235,6 @@ void Camera_SetBatterCloseView(void *arg0) {
 /* Puts the camera in front of the mound, looking at the pitcher. */
 void Camera_SetMoundView(u8 *arg0) {
     extern void Camera_SetFov(void *, f32);
-    extern void Camera_SetChanged(void *, s32);
     *(f32 *)(*(u8 **)(arg0 + 0x170) + 0x40) = 0.0f;
     *(f32 *)(*(u8 **)(arg0 + 0x170) + 0x44) = 8.94f;
     *(f32 *)(*(u8 **)(arg0 + 0x170) + 0x48) = -50.0f;
@@ -3374,9 +3354,9 @@ void Pitcher_ResetOnMound(void) {
 #pragma opt_common_subs off
 /* Tells whether the pitcher is within ten frames of letting the ball go. */
 s32 AtBatScene_IsNearRelease(void *arg0) {
-    M2C_UNK PlateGroup_GetPitcherAnim();
+    void *PlateGroup_GetPitcherAnim(void *);
     f32 Anim_GetControllerFrame();
-    f32 PitcherAnim_GetReleaseFrame();
+    f32 PitcherAnim_GetReleaseFrame(void *);
     f32 a = Anim_GetControllerFrame(PlateGroup_GetPitcherAnim((char *)arg0 + 0x1B10));
     f32 b = PitcherAnim_GetReleaseFrame((char *)arg0 + 0x1B10);
     return (u8)(a >= b - 10.0f);
@@ -3467,7 +3447,7 @@ void *AtBatScene_HidePitchSpeed(void *arg0) {
 /* Shows the name of the pitch at a place on the screen. */
 void AtBatScene_ShowPitchName(void *arg0, f32 a, f32 b) {
     void PitchName_Refresh(void *);
-    int PitchName_SetVisible(void *, int);
+    void PitchName_SetVisible(void *, s32);
     void PitchName_SetPos(void *, f32, f32);
     void *p = *(void **)((u8 *)arg0 + 0x114);
     if (p != 0) {
@@ -3487,7 +3467,7 @@ void Hud_ShowPitchName(f32 a, f32 b) {
 
 /* Hides the name of the pitch. */
 void AtBatScene_HidePitchName(void *arg0) {
-    int PitchName_SetVisible(void *, int);
+    void PitchName_SetVisible(void *, s32);
     void *p = *(void **)((u8 *)arg0 + 0x114);
     if (p != 0) {
         PitchName_SetVisible(p, 0);
@@ -3622,7 +3602,6 @@ void Runner_GetModelPos(s32 arg0, s32 arg1) {
 }
 
 extern void *Model_GetRotation(void *);
-extern void Effect_RaiseBounceDust(void *, f32, f32, f32, f32);
 #pragma dont_inline on
 void fn_1_751600(void *arg0, s32 arg1, s32 arg2) {
     if ((u32)arg1 < 3) {
@@ -3662,7 +3641,7 @@ void AtBatScene_ShowBounceDust(u8 *arg0) {
 /* Tells whether the pitcher is making one of his gestures of being under pressure. */
 int AtBatScene_IsPitcherReacting(void *arg0) {
     void *AtBatScene_Get(void);
-    M2C_UNK PlateGroup_GetPitcherAnim();
+    void *PlateGroup_GetPitcherAnim(void *);
     M2C_UNK PitcherAnim_GetMotion();
     if (AtBatScene_Get() != 0) {
         return (u32)(PitcherAnim_GetMotion(PlateGroup_GetPitcherAnim((u8 *)arg0 + 0x1B10)) - 0x15) <= 3;
@@ -3672,8 +3651,7 @@ int AtBatScene_IsPitcherReacting(void *arg0) {
 
 /* Shows the second mark of pressure over the pitcher's head. */
 void AtBatScene_ShowPressureMedium(void *arg0) {
-    void *PlateGroup_GetPitcher();
-    void Model_GetBonePosition(f32 *, void *, s32);
+    void *PlateGroup_GetPitcher(void *);
     void Effect_ShowPressureMedium(void *, f32, f32);
     f32 v[3] __attribute__((aligned(16)));
     if (PlateGroup_GetPitcher((u8 *)arg0 + 0x1B10) != 0 && *(void **)((u8 *)arg0 + 0x140) != 0) {
@@ -3684,8 +3662,7 @@ void AtBatScene_ShowPressureMedium(void *arg0) {
 
 /* Shows the first mark of pressure over the pitcher's head. */
 void AtBatScene_ShowPressureLight(void *arg0) {
-    void *PlateGroup_GetPitcher();
-    void Model_GetBonePosition(f32 *, void *, s32);
+    void *PlateGroup_GetPitcher(void *);
     void Effect_ShowPressureLight(void *, f32, f32, s32);
     f32 v[3] __attribute__((aligned(16)));
     if (PlateGroup_GetPitcher((u8 *)arg0 + 0x1B10) != 0 && *(void **)((u8 *)arg0 + 0x140) != 0) {
@@ -3696,8 +3673,7 @@ void AtBatScene_ShowPressureLight(void *arg0) {
 
 /* Shows the strongest mark of pressure over the pitcher's head. */
 void AtBatScene_ShowPressureHeavy(void *arg0) {
-    void *PlateGroup_GetPitcher();
-    void Model_GetBonePosition(f32 *, void *, s32);
+    void *PlateGroup_GetPitcher(void *);
     void Effect_ShowPressureHeavy(void *, f32, f32);
     f32 v[3] __attribute__((aligned(16)));
     if (PlateGroup_GetPitcher((u8 *)arg0 + 0x1B10) != 0 && *(void **)((u8 *)arg0 + 0x140) != 0) {
@@ -3707,8 +3683,7 @@ void AtBatScene_ShowPressureHeavy(void *arg0) {
 }
 
 void fn_1_75196C(void *arg0) {
-    void *PlateGroup_GetPitcher();
-    void Model_GetBonePosition(f32 *, void *, s32);
+    void *PlateGroup_GetPitcher(void *);
     void Effect_ShowPitcherPuffs(void *, f32, f32);
     f32 v[3] __attribute__((aligned(16)));
     if (*(u8 *)(((s32 *)gAtBat)[0] + 0x375D8) == 0 && PlateGroup_GetPitcher((u8 *)arg0 + 0x1B10) != 0 && *(void **)((u8 *)arg0 + 0x140) != 0) {
@@ -3722,8 +3697,7 @@ void fn_1_75196C(void *arg0) {
 void AtBatScene_ShowPitcherHurt(void *arg0) {
     s32 Match_IsHomeRunMode(void);
     s32 Match_IsPracticeMode(void);
-    void *PlateGroup_GetPitcher();
-    void Model_GetBonePosition(f32 *, void *, s32);
+    void *PlateGroup_GetPitcher(void *);
     void Effect_ShowOverPitcher(void *, f32, f32, f32, f32);
     void Model_SetExpression(void *, int);
     f32 v[3] __attribute__((aligned(16)));
@@ -3751,8 +3725,7 @@ void Pitcher_ShowHitHard(void) {
 #pragma dont_inline on
 /* Shows the alert mark over the pitcher. */
 void AtBatScene_ShowPitcherAlert(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    void *PlateGroup_GetPitcher();
-    void Model_GetBonePosition(f32 *, void *, s32);
+    void *PlateGroup_GetPitcher(void *);
     void Effect_ShowAlertAt(void *, f32, f32, f32, f32);
     f32 v[3] __attribute__((aligned(16)));
     if (PlateGroup_GetPitcher((u8 *)arg0 + 0x1B10) != 0 && *(void **)((u8 *)arg0 + 0x140) != 0) {
@@ -3763,7 +3736,7 @@ void AtBatScene_ShowPitcherAlert(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
 
 /* Shows the alert mark at a place of the field. */
 void AtBatScene_ShowAlertAt(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    void *PlateGroup_GetPitcher();
+    void *PlateGroup_GetPitcher(void *);
     void Effect_ShowAlertAt(void *, f32, f32, f32, f32);
     if (PlateGroup_GetPitcher((u8 *)arg0 + 0x1B10) != 0 && *(void **)((u8 *)arg0 + 0x140) != 0) {
         Effect_ShowAlertAt(*(void **)((u8 *)arg0 + 0x140), arg1, arg2, arg3, 0.65f);
@@ -3772,8 +3745,7 @@ void AtBatScene_ShowAlertAt(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
 
 /* Shows the injury mark over the pitcher. */
 void AtBatScene_ShowPitcherInjury(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    void *PlateGroup_GetPitcher();
-    void Model_GetBonePosition(f32 *, void *, s32);
+    void *PlateGroup_GetPitcher(void *);
     void Effect_ShowInjuryAt(void *, f32, f32, f32, f32);
     f32 v[3] __attribute__((aligned(16)));
     if (PlateGroup_GetPitcher((u8 *)arg0 + 0x1B10) != 0 && *(void **)((u8 *)arg0 + 0x140) != 0) {
@@ -3785,7 +3757,6 @@ void AtBatScene_ShowPitcherInjury(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
 /* Shows the alert mark over the batter. */
 void AtBatScene_ShowBatterAlert(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
     void *PlateGroup_GetBatter();
-    void Model_GetBonePosition(f32 *, void *, s32);
     void Effect_ShowAlertAt(void *, f32, f32, f32, f32);
     f32 v[3] __attribute__((aligned(16)));
     if (PlateGroup_GetBatter((u8 *)arg0 + 0x1B10) != 0 && *(void **)((u8 *)arg0 + 0x140) != 0) {
@@ -3797,7 +3768,6 @@ void AtBatScene_ShowBatterAlert(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
 /* Shows the injury mark over the batter. */
 void AtBatScene_ShowBatterInjury(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
     void *PlateGroup_GetBatter();
-    void Model_GetBonePosition(f32 *, void *, s32);
     void Effect_ShowInjuryAt(void *, f32, f32, f32, f32);
     f32 v[3] __attribute__((aligned(16)));
     if (PlateGroup_GetBatter((u8 *)arg0 + 0x1B10) != 0 && *(void **)((u8 *)arg0 + 0x140) != 0) {
@@ -3841,7 +3811,7 @@ void Batter_ShowInjuryMark(void) {
 }
 
 extern void *fn_1_301D38(void);
-extern void *fn_1_AF1D8(void *);
+extern void fn_1_AF1D8(void *);
 #pragma inline_depth(0)
 /* Shows over the batter that his bat has broken. */
 void Bat_ShowBreakMark(void) {
@@ -3867,8 +3837,7 @@ void Catcher_ShowMissedPitchMark(void) {
 /* Puts the rosin bag beside the mound, or in the pitcher's hand while he uses it. */
 void AtBatScene_PlaceRosinBag(void *arg0) {
     extern void Math_CopyVec4_F118(s32, void *);
-    void Model_GetBonePosition(f32 *, void *, s32);
-    M2C_UNK PlateGroup_GetPitcherAnim();
+    void *PlateGroup_GetPitcherAnim(void *);
     M2C_UNK PitcherAnim_GetMotion();
     f32 v[4] __attribute__((aligned(16)));
     f32 y;
@@ -3929,7 +3898,6 @@ void *AtBatScene_IsMatchupRecordShown(s32 *arg0) {
 
 /* In Success, shows the hint with the name of the pitch that may come. */
 void AtBatScene_ShowPitchHint(void *arg0) {
-    void PitchHint_SetVisible(void *, s32);
     void PitchHint_FadeIn(void *);
     void *p = *(void **)((u8 *)arg0 + 0x164);
     if (p != 0) {
@@ -3950,8 +3918,6 @@ void AtBatScene_ClearPitchHint(void *arg0) {
     }
 }
 
-extern void PitchHint_SetVisible(void *, s32);
-extern void RemotePanel_ShowSwingTiming(void *);
 /* Hides the hint of the pitch that may come. */
 void AtBatScene_HidePitchHint(void *arg0) {
     void *p = *(void **)((u8 *)arg0 + 0x164);
@@ -3963,7 +3929,7 @@ void AtBatScene_HidePitchHint(void *arg0) {
 
 /* With the Wii Remote, tells the batter whether his swing was early or late. */
 void AtBatScene_ShowSwingTiming(void *arg0) {
-    extern s32 Input_GetControllerType(s32);
+    extern u32 Input_GetControllerType(s32);
     void *p;
     if (Input_GetControllerType(0) == 0) {
         p = *(void **)((u8 *)arg0 + 0x168);
@@ -3992,7 +3958,7 @@ void Hud_ShowSwingTiming(void) { AtBatScene_ShowSwingTiming(AtBatScene_Get()); }
 
 /* During the warm-up, tells the panel of the player who pitches that these are practice pitches. */
 void AtBatScene_StartWarmUpHelp(u8 *arg0) {
-    extern s32 Input_GetControllerType(s32);
+    extern u32 Input_GetControllerType(s32);
     void fn_1_75240C(u8 *, u8);
     void fn_1_752414(u8 *, u8);
     if (Input_GetControllerType(0) == 0 && *(u8 **)(arg0 + 0x168) != NULL) {
@@ -4016,7 +3982,7 @@ void fn_1_752414(u8 *arg0, u8 arg1) {
 
 /* Ends the notice of practice pitches in the player's panel. */
 void AtBatScene_EndWarmUpHelp(u8 *arg0) {
-    extern s32 Input_GetControllerType(s32);
+    extern u32 Input_GetControllerType(s32);
     void fn_1_75240C(u8 *, u8);
     void fn_1_752414(u8 *, u8);
     if (Input_GetControllerType(0) == 0 && *(u8 **)(arg0 + 0x168) != NULL) {
@@ -4031,7 +3997,7 @@ void AtBatScene_EndWarmUpHelp(u8 *arg0) {
 }
 /* Turns the batter's model to the other side of the plate when he changes hands. */
 void AtBatScene_SwitchBatterSide(void *arg0) {
-    extern s32 Model_GetSide(void *);
+    extern s32 Model_GetSide(u8 *);
     extern void PlateBatterModel_SetSide(void *, s32);
     extern s32 PlateGroup_GetBatterAnim();
     extern void Anim_SetMoverMirrored(s32, s32);
@@ -4081,13 +4047,12 @@ static void Unused_75267C(f32 *v) {
 /* As a batter comes up, begins one of the opening shots, or goes back to the normal view. */
 void AtBatScene_StartIntroCamera(void *arg0, s32 open) {
     extern s32 rand(void);
-    extern u8 Player_GetOrigin(void *);
     extern void *Ballpark_GetStadium(void);
     extern void fn_1_738898(void *, s32);
     extern void fn_1_2AD784(void *, s32);
     extern void *MatchLoad_GetLayer(void *, s32);
     extern void *fn_1_530B00(void *, s32);
-    extern void BenchPlayers_Destroy(void *, s32);
+    extern void *BenchPlayers_Destroy(void *, s32);
     extern void *BenchPlayers_Create(void *);
     extern void BenchPlayers_Build(void *, void *, void *, s32, s32);
     extern void BenchPlayers_SetVisible(void *, s32);
@@ -4095,7 +4060,6 @@ void AtBatScene_StartIntroCamera(void *arg0, s32 open) {
     extern void AtBatScene_SetView(void *, s32);
     extern void Model_SetShadowMode(void *, int);
     extern void Camera_SetFov(void *, f32);
-    extern void Camera_SetChanged(void *, s32);
     f32 v1[4] __attribute__((aligned(16)));
     f32 v2[4] __attribute__((aligned(16)));
     f32 v3[4] __attribute__((aligned(16)));
@@ -4223,7 +4187,7 @@ extern "C" void AtBatScene_UpdateIntroCamera(u8 *arg0) {
     }
 }
 
-extern "C" void UpdateTask_TryCast(void);
+extern "C" s32 UpdateTask_TryCast(s32, void *, s32 *);
 const f32 lbl_1_rodata_48210[2] = { -0.0006f, -1.0f };
 void *lbl_1_data_1684CC[3] = { 0, (void *)0xffffffff, (void *)AtBatScene_WaitWarmUp };
 void *lbl_1_data_1684D8[3] = { 0, (void *)0xffffffff, (void *)AtBatScene_WaitStadium };

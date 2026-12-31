@@ -51,6 +51,11 @@ s32 Match_CountsForStats(void);
 s32 QuickPlay_IsShown(void);
 s32 QuickPlay_IsActive(void);
 void *PracticeRulesMenu_New(void *);
+void fn_1_295304(void *, u8 *, void *);
+s32 Save_PackFields(void *, void *, void *);
+u16 Save_UnpackFields(void *, void *, void *);
+s32 Memory_Sort(void *, u32, s32, void *);
+s32 MiniMatch_IsUserSide(u8);
 
 #ifdef __cplusplus
 }

@@ -71,6 +71,24 @@ void fn_1_5E5178(void);
 void fn_1_5E541C(void);
 void fn_1_5E5474(void);
 void fn_1_5E54C0(void);
+u16 Draft_GetPick(u8 *, s32);
+s32 Draft_GetPickInRound(u8 *);
+s32 Draft_GetRound(u8 *);
+s32 Draft_HasNotStarted(void *);
+u16 Draft_GetUserPick(void *, s32);
+void LevelTask_Start(void *);
+s32 InsertPanel_GetPlace(void *);
+void InsertHost_Update(void *);
+void InsertHost_Push(void *, void *);
+void fn_1_5E3538(void *);
+void ScriptCmd_GetRun(void *, void *);
+void ScriptCmd_GetCheck(void *, void *);
+void ScriptValue_Read(void *);
+void ScriptCompare_GetTest(void *, void *);
+void Script_UpdateCommand(void *);
+void SpeechWindow_SetScreen(void *, s32);
+s32 LevelTask_IsBusy(void *);
+void InsertPanel_SetNeedsAccept(void *, s32);
 
 #ifdef __cplusplus
 }

@@ -20,6 +20,9 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/life/life_trait_panel.h"
+#include "game/ui/batter_grade_row.h"
 extern void *memset(void *, int, u32);
 extern void *memcpy(void *, const void *, u32);
 #pragma cplusplus on
@@ -102,21 +105,6 @@ public:
     virtual void vf38(); virtual void vf3C(); virtual void vf40(void *);
     virtual void vf44(); virtual void vf48(); virtual void vf4C(void *, s32, s32);
 };
-class VObj230B18 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual s32 vfC4();
-};
 class VObj22E1A8 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -153,15 +141,14 @@ public:
     virtual void vfD8(); virtual s32 vfDC(s32);
 };
 struct fn_1_22FC58_Holder;
-extern "C" void KeyboardScreen_Update(void *);
 extern "C" void NameKeyboard_UpdateTabs(void *);
 extern "C" void NameKeyboard_UpdateSideButtons(void *);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" s32 Input_IsUpPressed(s32);
 extern "C" s32 Input_IsDownPressed(s32);
-extern "C" void ListCursor_MoveUp(void *);
-extern "C" void ListCursor_MoveDown(void *);
+extern "C" s32 ListCursor_MoveUp(void *);
+extern "C" s32 ListCursor_MoveDown(void *);
 extern "C" void NameKeyboard_SelectText(void *, s32);
 extern "C" void NameKeyboard_EnableSideButton(u8 *, s32, s32);
 extern "C" void NameKeyboard_KeepText(u8 *);
@@ -218,13 +205,11 @@ extern void Screen_AddHelpButtonPicture(void *, s32, s32);
 extern void Screen_AddHelpPicture(void *, s32, s32);
 extern void NameKeyboard_BuildParts(void *);
 extern void NameKeyboard_Start(void *);
-extern void Math_ClearVec4(void *);
 #pragma cplusplus on
 
 extern "C" void *Picture_AddFromFile(void *, s32, u32, s32);
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -357,7 +342,6 @@ public:
     virtual void vB8(); virtual void vBC(); virtual void vC0(); virtual void vC4();
     virtual void vC8(); virtual void vCC(); virtual void *vfD0();
 };
-extern "C" void KeyboardScreen_Init(void *);
 /* Sets the usual parts of the screen of the names. */
 extern "C" void NameKeyboard_Init(VObj22D118 *arg0) {
     KeyboardScreen_Init(arg0);
@@ -365,7 +349,6 @@ extern "C" void NameKeyboard_Init(VObj22D118 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void KeyboardScreen_Release(void *);
 /* Frees the pieces of the screen of the names. */
 extern "C" void NameKeyboard_Release(u8 *arg0) {
     u8 *cursor;
@@ -936,20 +919,18 @@ extern "C" void NameKeyboard_Start(void *arg0) {
 void fn_1_22E368(void) {
 }
 
-extern void Screen_AddTitle(void *, s32, u32);
+extern void Screen_AddTitle(void *, s32, s32);
 /* Puts the title of the screen of the names. */
 void NameKeyboard_AddTitle(void *arg0) {
     Screen_AddTitle(arg0, 0x36B, 0x4002BD08);
 }
 
 #pragma cplusplus on
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void Panel_SetPalette(void *, s32);
 extern "C" void Screen_AddPictureGroup(void *, s32, s32, s32);
 extern "C" void Screen_AddPicture(void *, s32, s32, s32);
 extern "C" void *Label_Add(void *, s32, u16);
 extern "C" void *PlayerPlate_New(void *, s32);
-extern "C" void PlayerPlate_SetBackVisible(void *, s32);
 #pragma pool_data off
 /* Makes the panel where the three names are shown. */
 extern "C" void NameKeyboard_BuildPanel(void *self) {
@@ -1151,8 +1132,6 @@ extern "C" void NameKeyboard_FillNameList(void *arg0) {
 
 /* Puts the cursor on what is chosen in the screen of the names. */
 extern "C" void NameKeyboard_DrawCursor(void *self) {
-    void Pane_GetWorldPos(void *, void *);
-    void Math_CopyVec4_F118(void *, void *);
     void CursorFrame_SetStill(void *, s32);
     u8 *arg0 = (u8 *)self;
     f32 pos[4] __attribute__((aligned(16)));
@@ -1307,7 +1286,6 @@ extern "C" void NameKeyboard_ShowSidePreview(void *self) {
     void Keyboard_ShowCursors(void *, s32);
     void Keyboard_SetLetterSet(void *, s32);
     void fn_1_CC690(void *, s32);
-    void KeyboardScreen_ShowIcons(void *, s32);
     s32 NameKeyboard_IsSideButtonEnabled(u8 *, s32);
     u8 *arg0 = (u8 *)self;
 
@@ -1507,10 +1485,10 @@ void NameKeyboard_KeepText(u8 *arg0) {
 #pragma cplusplus on
 class V22FB8C { public: virtual void vf08(int); };
 #pragma cplusplus reset
-extern void NodeGroup_Destroy(void *, s32);
+extern void *NodeGroup_Destroy(void *, s32);
 void fn_1_22FB2C(void *arg0) {
 }
-void NodeGroup_Create(void *);
+void *NodeGroup_Create(void *);
 /* Prepares the list of ready made short names. */
 u8 *NameList_Create(u8 *arg0) {
     Pane_Create(arg0);
@@ -1590,7 +1568,6 @@ void NameList_GoToRight(void *arg0) {
 
 extern void *Button_Create(void *, s32);
 extern void *Button_GetPictures(void);
-extern void PictureGroup_SetRoot(void *, s32);
 extern void *lbl_1_data_60368[];
 #pragma cplusplus on
 /* Makes the big word of the umpire's call, hidden. */
@@ -1851,35 +1828,35 @@ const u16 lbl_1_rodata_1B6F4[] = {
     0x10D, 0x000, 0x0FE, 0x10D, 0x100, 0x0FF, 0x104, 0x10F, 0x10E, 0x009, 0xFFFF
 };
 
-extern void KeyboardScreen_ReceiveKey(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
+extern void KeyboardScreen_ReceiveKey(void *, void *);
+extern void MenuScreen_BuildBackground(void *);
+extern void MenuScreen_BuildParts(void *);
+extern void MenuScreen_CompilePictures(void *);
+extern void MenuScreen_HideSheet(void *);
+extern void MenuScreen_OpenSheet(void *);
+extern void MenuScreen_ShowSheet(void *);
 extern void Screen_AreFilesReady(void);
-extern void Screen_EndSheet(void);
+extern void Screen_EndSheet(void *);
 extern int Screen_GoBack(void *arg0);
-extern void Screen_GoToNextScene(struct VObj230B18 *arg0);
+extern void Screen_GoToNextScene(void *);
 extern s32 Screen_IsEnterOver(u8 *arg0);
 extern s32 Screen_IsLeaveOver(u8 *arg0);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
 extern void Screen_SetNextScene(void *arg0, s32 arg1, s32 arg2);
 extern void Screen_ShowMainLayers(u8 *arg0);
 extern void Screen_StartSlideIn(u8 *arg0);
 extern void Screen_StartSlideOut(void *self);
-extern void Screen_Suspend(void);
+extern void Screen_Suspend(void *);
 extern void Screen_UpdateEnter(void *arg0);
 extern void Screen_UpdateHide(void *arg0);
-extern void Screen_UpdateLeave(struct VObj22E1A8 *arg0);
-extern void Screen_UpdateReturn(struct VObj22E1A8 *arg0);
-extern void Screen_UpdateSheet(struct VObj230B18 *arg0);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -1887,7 +1864,7 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_17308(void);
+extern void fn_1_17308(void *);
 extern void fn_1_230DD0(void *arg0);
 void * lbl_1_data_60170[62] = {
     0, 0, (void *)NameKeyboard_Destroy, (void *)UpdateTask_TryCast, (void *)KeyboardScreen_ReceiveKey,
@@ -1950,7 +1927,7 @@ void Screen_UpdateEnter(void *arg0);
 
 #pragma cplusplus on
 /* One frame of a screen going out; at the end asks for the next scene. */
-extern "C" void Screen_UpdateLeave(VObj22E1A8 *arg0);
+extern "C" void Screen_UpdateLeave(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -1985,12 +1962,12 @@ void Screen_SetNextScene(void *arg0, s32 arg1, s32 arg2);
 
 #pragma cplusplus on
 /* Asks for the scene chosen once the screen has finished leaving. */
-extern "C" void Screen_GoToNextScene(VObj230B18 *arg0);
+extern "C" void Screen_GoToNextScene(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
 /* While a player's sheet is open, closes it with A or B. */
-extern "C" void Screen_UpdateSheet(VObj230B18 *arg0);
+extern "C" void Screen_UpdateSheet(void *);
 
 /* Shows again the layers of a screen that the player's sheet had covered. */
 extern "C" void Screen_ShowMainLayers(u8 *arg0);
@@ -1999,7 +1976,7 @@ extern "C" void Screen_ShowMainLayers(u8 *arg0);
 
 #pragma cplusplus on
 /* One frame of a hidden screen coming back; then it can be used again. */
-extern "C" void Screen_UpdateReturn(VObj22E1A8 *arg0);
+extern "C" void Screen_UpdateReturn(void *);
 #pragma cplusplus reset
 
 /* One frame of a screen going out of view without being closed. */
@@ -2011,8 +1988,6 @@ void Screen_AddPictureGroup(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 /* Adds one fixed picture to a layer of the screen. */
 void Screen_AddPicture(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
@@ -2024,8 +1999,6 @@ void Screen_AddPicture(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
-extern void Math_CopyVec4_F118(void *, void *);
 
 #pragma dont_inline on
 

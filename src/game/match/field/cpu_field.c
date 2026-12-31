@@ -6,12 +6,17 @@
 #include "game/model/model.h"
 #include "game/stadium/ballpark.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/match/field/fielder_plan.h"
+#include "game/match/injury_scene.h"
+#include "game/match/play_camera.h"
+#include "game/roster/player_card.h"
+#include "game/stadium/collision_geometry.h"
+#include "game/stadium/stadium_mesh.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void Vec_NormalizeSelf(void *);
 extern void *gStadiumMesh;
 
-typedef struct { u32 w[12]; } Blk30_33BAD8;
 extern void *gField;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 
@@ -64,7 +69,7 @@ static f32 lbl_1_data_1275A4 = 1.0f;
 static f32 lbl_1_data_1275A8 = 3.0f;
 
 extern void *gCurrentFielder;
-extern u32 Math_GetDirTo(f32, f32, f32, f32);
+extern s32 Math_GetDirTo(f32, f32, f32, f32);
 extern f32 Math_GetDistance(f32, f32, f32, f32);
 extern void *gMatch;
 extern f32 gBasePositions[];
@@ -93,7 +98,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 #pragma cplusplus reset
 
 /* split prep (CpuField_Reset): */
-void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -175,7 +179,6 @@ s16 Bases_GetRunnerFlags(void);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline reset
 
@@ -299,17 +302,11 @@ static f32 fieldTargetZ372358 = 0;
 static u8 fieldTargetActive372358 = 0;
 static u8 fieldTargetSet372358 = 0;
 static s8 fieldRunner375544 = 0; /* runner off his base, -1 when there is none */
-extern s32 StadiumMesh_IsInOpenField(void *, void *);
-extern s32 StadiumMesh_FindFirstSurface(void *, void *, void *, void *, s32);
-extern void Line_FindNearestPoint(void *, void *, void *, void *);
 extern void Vec_Cross(void *, void *, void *);
 extern u8 CpuField_RollDive(void);
 extern s32 CpuField_ShouldDive(s32, f32);
-extern s32 Traits_HasAggressiveFielding(void *);
 extern void CpuField_SteerToBall(f32, f32);
 extern void Math_SetVectorLength(f32, f32, f32, f32 *, f32 *);
-extern f32 StadiumMesh_GetWallHeight(void *, void *);
-extern void PlayCamera_RequestShot(void *, s32);
 extern u8 Fielder_IsBallNear(s32);
 extern u8 Fielder_IsBallPassingClose(s32);
 extern u8 Fielder_IsAtCatchPoint(s32);
@@ -571,7 +568,6 @@ void CpuField_ThrowOrRunToBase(u8 arg0) {
     SteerButton370428(arg0);
 }
 
-extern u32 Traits_HasAggressiveRunning(void *);
 extern u8 Bases_CountRunners(void);
 extern void (*gCpuHeldBallFuncs[])(void);
 /* The computer throws in from the outfield: straight to the base if it is near enough for the arm, otherwise to
@@ -1664,7 +1660,6 @@ void CpuField_UpdateJustCaught(void) {
 
 #pragma fp_contract reset
 #pragma cplusplus reset
-extern f32 Fielder_GetThrowRatioLimit(u8);
 // Base of the 0xAC-byte record of runner `i` in the field state (fields at +0x2230).
 static inline u8 *runnerAt375224(u8 *field, s32 i) {
     return field + i * 0xAC;
@@ -1698,7 +1693,6 @@ typedef struct Field374C74 {
 /* limit of the runner's ratio (ratioBack, ratioNext) under which a throw is in time, for each length of throw given by Ball_GetBaseDistanceLevel */
 extern f32 throwTime374C74[6] ;
 extern f32 lbl_1_data_1275C8[];
-
 
 /* base to throw to: the runner ahead who can still be put out there, 0 when nobody can */
 u8 CpuField_PickThrowBase(void) {
@@ -1962,7 +1956,7 @@ typedef struct Field375544 {
     Player375544 player[9];
 } Field375544;
 
-extern u8 Runner_GetIndex(void *);
+extern s32 Runner_GetIndex(void *);
 
 void CpuField_DecideInfieldPlay(void);
 void CpuField_DecideStealPlay(void);
@@ -2540,7 +2534,6 @@ void fn_1_377100(void) {}
 
 /* After a second, the computer walks a fielder to his place when the play is dead. */
 void CpuField_UpdateGoToBase(void) {
-    extern void CpuField_MoveStick(u8);
     u8 *p = gCurrentFielder;
     if (*(u16 *)(p + 0x4A) < 0x3C) {
         *(u16 *)(p + 0x4A) += 1;

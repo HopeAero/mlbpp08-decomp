@@ -31,6 +31,8 @@
 #include "game/ui/number_text.h"
 #include "game/ui/team_logo.h"
 #include "game/ui/team_wordmark.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 class V46924 {
 public:
@@ -40,7 +42,7 @@ public:
     virtual void v38(); virtual void v3C(f32, f32);
 };
 #pragma cplusplus reset
-void Pane_Destroy(void *, s32);
+void *Pane_Destroy(void *, s32);
 void Camera_Destroy(void *, s32);
 void fn_1_16070(void *, s32);
 void OriginalTeamMenu_SetMode(int *, int);
@@ -135,8 +137,8 @@ s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
 
 #pragma dont_inline reset
 
@@ -153,7 +155,6 @@ void ListCursor_MoveDown(void *);
 #pragma cplusplus on
 typedef struct { f32 x, y; } V41BB8 __attribute__((aligned(16)));
 extern "C" {
-void Layout_LoadPoint(void *, s32, s32);
 s32 Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(s32, s32);
 void Pane_SetRoot(void *, s32);
@@ -167,7 +168,7 @@ void CursorFrame_SetSize(void *, f32, f32);
 #undef F
 #pragma cplusplus reset
 
-extern void Pane_GetWorldPos(void *, void *);
+extern void Pane_GetWorldPos(f32 *, void *);
 extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 struct VObj41F54 {
@@ -203,8 +204,8 @@ extern "C" s32 Input_IsUpPressed(s32);
 extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void ListCursor_MoveUp(void *);
-extern "C" void ListCursor_MoveDown(void *);
+extern "C" s32 ListCursor_MoveUp(void *);
+extern "C" s32 ListCursor_MoveDown(void *);
 
 }
 #pragma opt_optimizecontrolflow reset
@@ -219,7 +220,6 @@ extern "C" void ListCursor_MoveDown(void *);
 class C431E4 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V431E4 __attribute__((aligned(16)));
 extern "C" {
-void Math_ClearVec4(void *);
 void *Screen_CreatePanel(s32, s32);
 void Pane_SetPosXY(void *, f32, f32);
 u8 *Arrange_GetEditedSlot(void);
@@ -233,34 +233,32 @@ s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
 void Screen_Update(void *);
 
 extern u8 *Arrange_GetEditedRecord(void);
 
-extern void Pane_GetWorldPos(void *, void *);
+extern void Pane_GetWorldPos(f32 *, void *);
 extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
-extern "C" void Pane_GetWorldPos(void *, void *);
+extern "C" void Pane_GetWorldPos(f32 *, void *);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus reset
 
-void Math_ClearVec4(void *);
-void Layout_LoadPoint(void *, s32, s32);
 #pragma cplusplus on
 extern "C" void *Screen_CreatePanel(s32, s32);
 
 #pragma cplusplus reset
 
-void Pane_Create(void *);
+void *Pane_Create(void *);
 void *OriginalTeamMenu_Create(void *);
 
 extern void *lbl_1_data_4338[];
 #pragma cplusplus on
 #pragma cplusplus on
-extern "C" void ModelFiles_CreateMemory(void *, s32, s32);
+extern "C" s32 ModelFiles_CreateMemory(void *, s32, s32);
 extern "C" void Arrange_MarkIfChanged(void);
 extern "C" void OriginalTeamMenu_ClearMode(void *arg0);
 extern "C" void *OriginalTeamBackground_Create(void *arg0);
@@ -371,7 +369,7 @@ void *OriginalTeamMenu_GetModeData(void *arg0) {
     return (u8 *)arg0 + 0x3A90;
 }
 #pragma cplusplus on
-extern "C" s32 ModelFiles_ReleaseList(...);
+extern "C" void ModelFiles_ReleaseList(void *, s32);
 class D454B8 {
 public:
     virtual ~D454B8();
@@ -605,8 +603,8 @@ extern "C" s32 Input_IsUpPressed(s32);
 extern "C" s32 Input_IsDownPressed(s32);
 extern "C" void Arrange_KeepRecord(s32);
 extern "C" void OriginalTeamMenu_AskCancel(u8 *);
-extern "C" void ListCursor_MoveUp(void *);
-extern "C" void ListCursor_MoveDown(void *);
+extern "C" s32 ListCursor_MoveUp(void *);
+extern "C" s32 ListCursor_MoveDown(void *);
 extern "C" int OriginalTeamMenu_GetMode(int *);
 #pragma opt_common_subs off
 /* Reads the buttons of the Original Team menu: up, down, accept and back. */
@@ -812,7 +810,7 @@ extern "C" void OriginalTeamMenu_BuildOptions(void *self) {
     ListCursor_InitLine((u8 *)self + 0x3370, 5, 0, 0);
 }
 #pragma use_lmw_stmw reset
-extern "C" s32 Pane_SetScaleXY(...);
+extern "C" void Pane_SetScaleXY(void *, f32, f32);
 extern "C" s32 TeamWordmark_CreateIn(...);
 class M464EC {
 public:
@@ -875,10 +873,10 @@ extern "C" void OriginalTeamMenu_BuildTeam(u8 *self) {
 }
 
 #pragma cplusplus on
-extern "C" void TeamWordmark_RefreshArrangeTeam(void *, u8 *);
+extern "C" void TeamWordmark_RefreshArrangeTeam(void *, void *);
 extern "C" void TeamMark_ShowRecord(void *, u8 *);
 extern "C" void TeamMark_ShowTeam(void *, u8 *);
-extern "C" void TeamLogo_ShowArrangeTeam(void *, u8 *);
+extern "C" s32 TeamLogo_ShowArrangeTeam(void *, void *);
 extern "C" void Pane_AddX(void *, f32);
 /* Shows the edited team's name, city, stadium, emblem and flag on the original team screen. */
 extern "C" void OriginalTeamMenu_DrawTeam(void *arg0) {
@@ -975,8 +973,8 @@ void *UniformView_GetModel(void *);
 void Model_SetRotation(void *, void *);
 void *fn_1_46D38(void *);
 void Camera_SetEye(void *, void *);
-void UniformPainter_Load(void *, s32);
-void *Uniform_BuildEdited(void *);
+s32 UniformPainter_Load(void *, s32);
+void Uniform_BuildEdited(void *);
 void Model_SetUniform(void *, void *);
 extern "C" void Math_SetVec4(f32 *arg0, f32 x, f32 y, f32 z);
 }
@@ -1066,7 +1064,7 @@ void OriginalTeamMenu_ResetToBase(void) {
     p[0x16] = 0x1C;
 }
 
-void *Arrange_GetKeptRecord(s32);
+u8 *Arrange_GetKeptRecord(s32);
 void Arrange_CopyRecord(u8 *, void *);
 /* Gives the team back the look it had when the screen opened. */
 void OriginalTeamMenu_RestoreTeam(void *arg0) {
@@ -1361,33 +1359,33 @@ extern "C" void TeamMarkMenu_Release(void *self) {
 }
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateHide(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern s32 Screen_GoBack(void *);
+extern void Screen_GoToNextScene(void *);
+extern s32 Screen_IsEnterOver(u8 *);
+extern s32 Screen_IsLeaveOver(u8 *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_SetNextScene(void *, s32, s32);
+extern void Screen_ShowMainLayers(u8 *);
+extern void Screen_StartSlideIn(u8 *);
+extern void Screen_StartSlideOut(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateHide(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
+extern void fn_1_230DD0(void *);
 const u8 lbl_1_rodata_2EB0[16] = { 66, 236, 0, 0, 62, 14, 250, 53, 0, 0, 0, 20, 0, 0, 0, 0 };
 void *lbl_1_data_4338[58] = {
     0, 0, (void *)OriginalTeamMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,

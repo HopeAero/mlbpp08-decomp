@@ -22,6 +22,7 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -43,9 +44,9 @@ extern u16 MatchBattedBallMenu_SumFielderCounts(void *, s32, s32, s32);
 extern s32 MatchBattedBallMenu_SumFielders(void *, s32, s32);
 extern void Math_SetPoint(void *, f32, f32);
 extern s16 *Layout_GetFileAddress();
-extern void Layout_LoadPoint(void *, s32, s32);
-extern void CursorFrame_SetKind();
-extern void CursorFrame_SetSize();
+extern s32 Layout_LoadPoint(void *, s32, s32);
+extern void CursorFrame_SetKind(void *, s32);
+extern void CursorFrame_SetSize(void *, f32, f32);
 
 #pragma cplusplus on
 class Cls53A178 {
@@ -102,7 +103,6 @@ inline void Math_ClearVec4(void *arg) {
     v[3] = 1.0f;
 }
 #pragma dont_inline reset
-extern void Math_CopyVec4_F118(void *, void *);
 extern void CursorFrame_SetStill(void *, s32);
 #pragma cplusplus on
 struct Vec4A16 {
@@ -996,9 +996,7 @@ struct P53A37C { u8 pad[0xC]; s16 x; s16 y; };
 extern "C" R53AB10 *Picture_ResolveData(s32, s32);
 struct F53A37C { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" void Math_SetPoint(void *, f32, f32);
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Math_CopyVec4_F118(void *, void *);
-extern "C" void Layout_LoadPoint(void *, s32, s32);
+extern "C" s32 Layout_LoadPoint(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 void MatchBattedBallMenu_BuildNumbers(void * self_) {
     u8 * self = (u8 *)self_;
@@ -1114,19 +1112,19 @@ public:
 #pragma use_lmw_stmw on
 struct S53A764 { u8 pad[0x2D94]; Cls539700 *m2D94; Cls539700 *m2D98; };
 extern "C" void MatchBattedBallMenu_ShowFielderCount(u8 *self, s32 type, s32 val);
-extern "C" void LineupMenu_GetTeam(void);
-extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_14320(void);
+extern "C" u8 LineupMenu_GetTeam(void *);
+extern "C" void LineupMenu_UpdateSheet(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void *fn_1_10CA0(void *);
+extern "C" s32 fn_1_14320(void *);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);

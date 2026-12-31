@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "engine/anim/motion.h"
+#include "engine/math/vec.h"
 
 extern s32 gBoneTableCount;
 extern void *gBoneTreeSkeleton;
@@ -18,8 +19,6 @@ extern s32 gBoneTreeLinks;
 extern s32 gBoneTreeFirstBone;
 extern u8 gBoneTreeHasScale;
 
-void Vec4_FillOnes(void *, s32);
-void Vec4_FillZero(void *, s32);
 void *MotionCache_Init(void *);
 void *MotionCache_Destroy(void *, s32);
 

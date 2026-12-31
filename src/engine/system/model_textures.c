@@ -2,6 +2,8 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "engine/model/shadow.h"
+#include "engine/file/disc_queue.h"
+#include "engine/gfx/gfx.h"
 
 extern u8 gModelTexturesTypeTag[4];
 int TextureSource_QueryType(int, void*, int*);
@@ -100,7 +102,6 @@ int ModelTextures_QueryType(int arg0, void *arg1, int *arg2) {
 }
 
 void ModelTextures_Apply(s32 arg0, void *arg1) {
-    M2C_UNK Gfx_GetTextures(s32);
     M2C_UNK TexSet_Reset();
     M2C_UNK TextureSource_Apply();
     M2C_UNK TextureSource_AddImages(s32, s32, s32);
@@ -196,13 +197,12 @@ void DefaultTextures_SetLinearFilter(void) {
 }
 
 
-extern void RefObject_Release(void);
-extern void TextureSource_GetCount(void);
-extern void TextureSource_GetTexture(void);
-extern void TextureSource_GetPalette(void);
-extern void TextureSource_SetLinearFilter(void);
-extern void fn_8005F444(void);
-extern void fn_8005F454(void);
+extern s32 TextureSource_GetCount(void *);
+extern s32 TextureSource_GetTexture(void *, s32);
+extern s32 TextureSource_GetPalette(void *, s32);
+extern void TextureSource_SetLinearFilter(void *, s32);
+extern void fn_8005F444(void *, s32);
+extern void fn_8005F454(void *, f32);
 void *lbl_80168928[14] = {
     0, 0, (void *)RefObject_Release, (void *)ModelTextures_QueryType, (void *)NullTextures_Destroy, (void *)NullTextures_Apply, (void *)NullTextures_AfterDraw,
     (void *)TextureSource_GetCount, (void *)TextureSource_GetTexture, (void *)TextureSource_GetPalette, (void *)TextureSource_SetLinearFilter, (void *)fn_8005F444,

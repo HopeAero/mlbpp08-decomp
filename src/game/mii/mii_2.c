@@ -25,6 +25,7 @@
 #include "game/system/file_set.h"
 #include "game/system/mode_loader.h"
 #include "game/ui/blinker.h"
+#include "engine/gfx/file_loader.h"
 
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
@@ -252,8 +253,6 @@ extern "C" void Scene_SetupManagerView(void *arg0) {
 typedef struct { void (*f)(void *, s32); s32 a; } P_D9B8C;
 typedef struct { void *(*f)(void *, s32); s32 a; } Q_D9B8C;
 P_D9B8C Scene_GetFactory();
-void Fade_SetFrames();
-void Fade_StartTo();
 #define I(o) (*(s32 *)(self + (o)))
 static inline void *Call_D9B8C(u8 *self, s32 id) {
     Q_D9B8C q = ((Q_D9B8C (*)(s32))Scene_GetFactory)(id);
@@ -539,7 +538,7 @@ void Scene_SaveCursor(DA334Obj *arg0, s32 arg1, s32 arg2) {
 }
 
 /* Gives the option that was chosen the last time a screen was open. */
-u8 Scene_LoadCursor(u8 *arg0, int arg1, int arg2) {
+s32 Scene_LoadCursor(u8 *arg0, int arg1, int arg2) {
     s32 it;
     s32 end;
     u8 result = 0;
@@ -723,7 +722,7 @@ void Scene_SetFiles(void *arg0, void *arg1, s32 arg2) {
 }
 
 extern void FileSet_AddList(s32);
-void fn_1_DA864(void *arg0) {
+void fn_1_DA864(void *arg0, void *arg1) {
     FileSet_AddList(M2C_FIELD(arg0, s32 *, 0x440));
 }
 
@@ -738,7 +737,7 @@ void fn_1_DA874(void *arg0) {
 }
 
 extern void FileSet_Free(s32);
-void fn_1_DA87C(void *arg0) {
+void fn_1_DA87C(void *arg0, s32 arg1) {
     FileSet_Free(M2C_FIELD(arg0, s32 *, 0x440));
 }
 
@@ -753,9 +752,8 @@ void Scene_AreFilesLoaded(void *arg0) {
     FileSet_AreLoaded(M2C_FIELD(arg0, s32 *, 0x440));
 }
 
-extern s32 FileLoader_IsLoaded(void*, s32);
 /* Tells if a file is already in memory. */
-void Scene_IsFileLoaded(s32 arg0, s32 arg1) {
+void Scene_IsFileLoaded(void *arg0, u32 arg1) {
     FileLoader_IsLoaded(Engine_GetFiles(), arg1);
 }
 

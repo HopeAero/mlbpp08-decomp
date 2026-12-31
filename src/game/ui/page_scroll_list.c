@@ -22,7 +22,7 @@ extern s32 ListCursor_GetCount(void *);
 extern s32 ScrollListBase_GetVisibleItems(u8 *);
 extern void Math_ClearVec4(void *);
 extern void ScrollListBase_CalcOffset(void *, s32, void *);
-extern s32 ScrollListBase_GetCount(u8 *);
+extern s32 ScrollListBase_GetCount(void *);
 
 #pragma cplusplus on
 class Unk59A094 {
@@ -135,7 +135,7 @@ extern void *ScrollListBase_GetClipNode(void *);
 extern void ScrollListBase_GetStepAt(u8 *, void *, void *);
 extern void PageScrollList_SetClipRect(s32, s32);
 extern int ScrollListBase_GetSlide(u8 *);
-extern void ScrollListBase_SetExtraRows(char *, int);
+extern void ScrollListBase_SetExtraRows(void *, s32);
 extern void ListCursor_SetColumns(void *, s32);
 extern void ListCursor_SetCount(void *, s32);
 
@@ -296,7 +296,7 @@ void *PageScrollList_Create(void *arg0, void *arg1) {
 
 extern void *ScrollListBase_Destroy(void *, s32);
 /* Cleans up a smooth-scrolling list pane. */
-s32 PageScrollList_Destroy(s32 arg0, int arg1) {
+void *PageScrollList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         ScrollListBase_Destroy((void *)arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
@@ -418,8 +418,8 @@ extern "C" void PageScrollList_SetCount(u8 *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void ListCursor_MoveLeft(void *);
-extern "C" void ListCursor_MoveUp(void *);
+extern "C" s32 ListCursor_MoveLeft(void *);
+extern "C" s32 ListCursor_MoveUp(void *);
 extern "C" s32 ScrollListBase_MapDirection(u8 *arg0, s32 arg1);
 extern "C" void PageScrollList_CullRowsByClip(u8 *);
 extern "C" s32 PageScrollList_CalcScrollDistance(u8 *arg0, s32 arg1);
@@ -500,8 +500,8 @@ int PageScrollList_IsIndexUnchanged(void *arg0, void *arg1) {
 typedef struct { f32 x; f32 y; } V599224 __attribute__((aligned(16)));
 
 class C599224 { public: virtual void a(); virtual void b(); virtual void c(); virtual void d(); virtual void e(); virtual void f(); virtual void g(); virtual void h(); virtual void i(); virtual int vf2C(); };
-extern "C" void ListCursor_MoveDown(void *);
-extern "C" void ListCursor_MoveRight(void *);
+extern "C" s32 ListCursor_MoveDown(void *);
+extern "C" s32 ListCursor_MoveRight(void *);
 #pragma dont_inline on
 /* Slides the list pane forward by one row or wraps back to the top. */
 extern "C" s32 PageScrollList_ScrollForward(void *self_, s32 force) {
@@ -645,12 +645,9 @@ extern "C" void PageScrollList_CullRowsByClip(u8 *self) {
     extern void PageScrollList_SetRowAlpha(u8 *, void *, s32, f32);
     extern s32 PageScrollList_CalcScrollDistance(u8 *, s32);
     extern s32 ListCursor_GetCount(void *);
-    extern void Pane_GetWorldPos(void *, void *);
     extern void Math_CopyRect(void *, void *);
     extern s32 Pane_IsRectTransformed(void *);
     extern s32 ScrollListBase_GetCullAxes(void *);
-    extern f32 Pane_GetWorldX(void *);
-    extern f32 Pane_GetWorldY(void *);
     s32 it[2];
     s32 end[2];
     f32 margin;
@@ -666,7 +663,7 @@ extern "C" void PageScrollList_CullRowsByClip(u8 *self) {
     n = PageScrollList_CalcScrollDistance(self, 1);
     margin = 50.0f > (f32)n ? 50.0f : (f32)n;
     n = ListCursor_GetCount(self + 0x38);
-    Pane_GetWorldPos(&pos, ScrollListBase_GetClipNode(self));
+    Pane_GetWorldPos((f32 *)&pos, ScrollListBase_GetClipNode(self));
     Math_CopyRect(&rect, Pane_GetRect(ScrollListBase_GetClipNode(self)));
     if (Pane_IsRectTransformed(ScrollListBase_GetClipNode(self))) {
         rect.l += pos.x;
@@ -734,8 +731,6 @@ void PageScrollList_SetTopIndex(void * arg0_, s32 num) {
     u8 * arg0 = (u8 *)arg0_;
     s32 n;
     Obj599B30 *self;
-    extern void Pane_SetX(f32);
-    extern void Pane_SetY(f32);
     self = (Obj599B30 *)arg0;
     n = num;
     if (ListCursor_GetCount(self->sub) != 0) {
@@ -746,12 +741,10 @@ void PageScrollList_SetTopIndex(void * arg0_, s32 num) {
             if (n >= max) n = max;
     if (self->kind == 0) {
         f32 v = self->x2 + (f32)-PageScrollList_CalcScrollDistance((u8 *)self, n);
-        ScrollListBase_GetContentNode(self);
-        Pane_SetY(v);
+        Pane_SetY(ScrollListBase_GetContentNode(self), v);
     } else {
         f32 v = self->x1 + (f32)-PageScrollList_CalcScrollDistance((u8 *)self, n);
-        ScrollListBase_GetContentNode(self);
-        Pane_SetX(v);
+        Pane_SetX(ScrollListBase_GetContentNode(self), v);
     }
         }
     ListCursor_SetIndex(self->sub, n);
@@ -965,7 +958,7 @@ extern "C" void ScrollListBase_Build(u8 *arg0, void *arg1);
 #pragma dont_inline reset
 
 /* Sets how many extra rows outside the visible area remain drawn for smooth scrolling. */
-void ScrollListBase_SetExtraRows(char *arg0, int arg1);
+void ScrollListBase_SetExtraRows(void *, s32);
 
 /* Gets how many extra rows outside the visible area remain drawn. */
 void *ScrollListBase_GetExtraRows(void *arg0);
@@ -1027,14 +1020,14 @@ s32 ScrollListBase_CountLines(void *arg0, s32 arg1);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void ListCursor_MoveUp(void *);
-extern void ListCursor_MoveLeft(void *);
+extern s32 ListCursor_MoveUp(void *);
+extern s32 ListCursor_MoveLeft(void *);
 
-extern void ListCursor_MoveRight(void *);
-extern void ListCursor_MoveDown(void *);
+extern s32 ListCursor_MoveRight(void *);
+extern s32 ListCursor_MoveDown(void *);
 
-extern void ListCursor_MoveDown(void *);
-extern void ListCursor_MoveRight(void *);
+extern s32 ListCursor_MoveDown(void *);
+extern s32 ListCursor_MoveRight(void *);
 
 extern s32 ListCursor_GetCount(void *);
 /* Translates a logical list direction into up, down, left, or right based on list orientation. */
@@ -1043,7 +1036,7 @@ s32 ScrollListBase_MapDirection(u8 *arg0, s32 arg1);
 #pragma dont_inline on
 #pragma optimization_level 2
 /* Gets the total number of items in a scrolling list. */
-s32 ScrollListBase_GetCount(u8 *arg0);
+s32 ScrollListBase_GetCount(void *);
 #pragma optimization_level reset
 #pragma dont_inline reset
 

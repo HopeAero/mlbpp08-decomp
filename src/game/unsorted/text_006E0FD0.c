@@ -4,6 +4,7 @@
 #include "engine/2d/update_task.h"
 #include "game/arrange/fielder_select_menu.h"
 #include "game/menu/shop_menu_lists.h"
+#include "game/season/ui/travel_map.h"
 #pragma cplusplus on
 const char *lbl_1_data_164544 = "pawameja3";
 const char *lbl_1_data_164550 = ".dat";
@@ -25,15 +26,8 @@ extern "C" void fn_1_6E0FD0(void) {
 }
 #pragma cplusplus reset
 
-extern void SaveJob_CancelCheck(void);
 extern void SaveJob_Open(void);
 extern void SaveJob_OpenForCheck(void);
-extern void SaveJob_ResumeCheck(void);
-extern void SaveJob_StartCheck(void);
-extern void SaveJob_StartRead(void);
-extern void SaveJob_StartWrite(void);
-extern void SaveJob_Update(void);
-extern void SaveJob_UpdateCheck(void);
 void *lbl_1_data_164588[30] = {
     0, 0, (void *)ExtrasSave_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)SaveJob_Update,
     (void *)ExtrasSave_Release, (void *)ExtrasSave_Write, (void *)SaveJob_StartWrite, (void *)ExtrasSave_Read,

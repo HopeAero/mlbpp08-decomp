@@ -41,8 +41,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
 extern s32 Task_Start(s32, s32, s32);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
-extern void PlayCamera_StartHomeRunTrot(void *);
-extern void PlayCamera_UpdateHomeRunTrot(void *);
 extern void *lbl_1_data_1667F0[];
 typedef struct { u32 a, b, c; } Vec3u;
 static inline void fn_1_6FBB60_release(s32 *slot) {
@@ -59,8 +57,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_EndSideChange(void *);
-extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -122,7 +118,7 @@ typedef struct O6FBC80 O6FBC80;
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void ModelNode_Init(void *);
+extern void *ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
     s32 i;
@@ -168,7 +164,6 @@ static inline void Set6FC8C8(C6FC8C8 *s, f64 x, f64 y, f64 z, f64 w) {
 
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 
 #pragma pop
 
@@ -182,7 +177,6 @@ extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void PlayCamera_StartHomeRunTrot(void *);
 #pragma push
 #pragma optimize_for_size on
 #pragma opt_common_subs off
@@ -339,7 +333,7 @@ public:
 #pragma dont_inline reset
 
 
-extern "C" FieldVec Vec_Add(const FieldVec &, const FieldVec &);
+extern "C" void Vec_Add(void *, void *, void *);
 
 #pragma dont_inline on
 
@@ -398,7 +392,7 @@ struct SpinPanel { u8 pad0[0x5C4]; s32 loadState; u8 pad5C8[0x5F0 - 0x5C8]; void
 extern "C" {
 extern SpinVec *Node3D_GetRotation(void *);
 extern SpinVec *Node3D_GetPosition(void *);
-extern void Node3D_SetRotation(void *, SpinVec *);
+extern void Node3D_SetRotation(void *, void *);
 extern SpinVec Vec_Subtract(SpinVec *, SpinVec *);
 }
 /* Prepares the invented stadium with the ferris wheel (file org05) once its files are loaded and finds the ferris
@@ -442,7 +436,7 @@ extern "C" void Org05Stadium_Build(SpinPanel *self) {
 #pragma cplusplus on
 struct Mtx70540C { f32 m[3][4]; } __attribute__((aligned(16)));
 extern "C" {
-extern void Mtx_RotateZ(Mtx70540C *, f32);
+extern f32 *Mtx_RotateZ(void *, f32);
 extern SpinVec Mtx_MultVec4(Mtx70540C *, SpinVec *);
 extern void Node3D_SetPosition(void *, const SpinVec &);
 }
@@ -553,8 +547,6 @@ void Stadium_GetFiles(Vec3u *arg0, s32 arg1) {
     *arg0 = ((Vec3u *)gStadiumFiles)[i];
 }
 
-extern void Stadium_RunStep(void);
-extern void Stadium_WaitFiles(void);
 const f32 lbl_1_rodata_45BE8[2] = { 0.001f, 0.0f };
 f32 lbl_1_data_1667E8[2] = { 0.0001f, 0.0f };
 void *lbl_1_data_1667F0[44] = {

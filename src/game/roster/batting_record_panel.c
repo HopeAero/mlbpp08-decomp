@@ -11,6 +11,7 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/system/mode_loader.h"
 #include "game/ui/number_text.h"
+#include "engine/2d/picture_group.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -466,7 +467,7 @@ extern void NumberText_SetAlign(void *, s32);
 #pragma cplusplus reset
 
 /* Gives one of the numbers of what a player did in a match, by its place in a list. */
-void MatchStat_Get(void *arg0, u32 arg1) {
+void MatchStat_Get(void *arg0, s32 arg1) {
     ((void (*)(void *, u32))lbl_1_data_D940[arg1])(arg0, arg1);
 }
 
@@ -1283,7 +1284,6 @@ extern "C" void MilestonePanel_UpdatePlace(void *);
 extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void *PictureGroup_New(void *);
 extern "C" void PictureGroup_SetParent(void *, void *);
-extern "C" void PictureGroup_SetRoot(void *, s32);
 extern "C" void PictureGroup_Show(void *, s32, s32);
 /* Creates the pictures and the two numbers of the panel of the milestones. */
 void * MilestonePanel_Build(void * self_) {
@@ -1350,7 +1350,7 @@ void MilestonePanel_UpdatePlace(void *arg0) {
 }
 #pragma cplusplus on
 
-extern "C" void BattingRecord_CountGreatPlays(void);
+extern "C" s32 BattingRecord_CountGreatPlays(u8 *);
 void * lbl_1_data_D940[106] = {
     (void *)BattingRecord_GetPitchesSeen, (void *)BattingRecord_IsFieldStarter,
     (void *)BattingRecord_IsDesignatedHitterStarter, (void *)BattingRecord_GetOutsInField,

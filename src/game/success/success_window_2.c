@@ -2,11 +2,11 @@
 #include "common.h"
 #include "engine/file/surf_builder.h"
 #include "item_data.h"
+#include "game/match/hud/wind_panel.h"
 extern u8 lbl_1_bss_BA58[];
 extern void *Button_Create(void *, void *);
-extern void Button_SetPicture(void *, void *, void *);
 extern void Layout_LoadPoint(f32 *, void *, void *);
-extern void Pane_SetPos(void *, f32 *);
+extern void Pane_SetPos(void *, void *);
 extern const f32 lbl_1_rodata_184A0;
 extern const f32 lbl_1_rodata_184A4;
 

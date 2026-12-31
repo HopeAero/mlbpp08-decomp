@@ -22,17 +22,17 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/life/life_trait_panel.h"
+#include "game/match/injury_scene.h"
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern u32 Node_IsVisible(void *);
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
-typedef struct { u32 w[12]; } Blk30_33BAD8;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 extern u32 *HomeRunMode_GetCurrentResult(void);
 extern void *fn_1_337A08(void *);
-
 
 extern void *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
@@ -69,14 +69,12 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 #pragma cplusplus reset
 
 /* split prep (CpuField_Reset): */
-void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -100,10 +98,8 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
-
 
 void *fn_1_337994(void *arg0) {
     void *p = Memory_NewInHeap(0x38C0, 1);
@@ -231,9 +227,9 @@ void fn_1_337EC4(void *arg0)
     Sound_PlayMusic(Engine_GetSound(), 0x3C01, 0);
     Screen_SetState(arg0, 5);
 }
-void Screen_Update();
-s32 Input_IsAcceptPressed();
-s32 Input_IsCancelPressed();
+void Screen_Update(void *);
+void Input_IsAcceptPressed(void *);
+void Input_IsCancelPressed(void *);
 #pragma cplusplus  on
 class V337F38 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 class W337F38 { public:
@@ -338,15 +334,13 @@ void fn_1_337F38(u8 *self) {
 #pragma cplusplus on
 extern "C" {
 void NumberText_SetAlign(void);
-void PlayerPlate_New(void);
-void PlayerPlate_SetBack(void);
+void *PlayerPlate_New(void *, void *);
 void PlayerPlate_SetName(void);
-void PlayerPlate_SetForm(void);
-void StretchFrame_New(void);
-void fn_1_CC724(void);
-void Screen_AddHelpButton(void);
+void *StretchFrame_New(void *, s32);
+void *fn_1_CC724(void *);
+void Screen_AddHelpButton(void *, s32, s32);
 void NumberText_CreateWithStyle(void);
-void NumberText_SetValue(void);
+void NumberText_SetValue(void *, s32, s32, s32);
 }
 #pragma dont_inline on
 struct S3383F0 { u8 pad0[0x2a48]; void *a[5]; u8 pad1[0x2f60 - 0x2a5c]; void *b[3]; };
@@ -527,7 +521,7 @@ extern "C" void fn_1_3383F0(void *self_) {
 void HomeRunMode_PlaceRecord(void *arg0, s32 index, s32 type);
 void HomeRunMode_StoreTry(void);
 s32 HomeRunMode_BeatsRecord();
-u8 *HomeRunMode_GetSettings();
+u8 *HomeRunMode_GetSettings(void);
 void fn_1_338EFC(void * self_) {
     u8 * self = (u8 *)self_;
     u8 v;
@@ -696,16 +690,16 @@ void HomeRunMode_StoreTry(void)
     *(u32 *)((u8 *)HomeRunMode_GetRankingEntry(10) + 0x20) = *HomeRunMode_GetCurrentResult();
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
 void *lbl_1_data_126198[56] = {
     0, 0, (void *)fn_1_337B2C, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)fn_1_337E7C,

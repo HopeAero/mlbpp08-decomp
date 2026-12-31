@@ -34,6 +34,10 @@ void VoiceTeamMenu_BuildButton(u8 *);
 void VoiceTeamMenu_AddPlayer(u8 *, void *);
 s32 PlayerPointerList_Add(void *, s32 *);
 s32 PlayerPointerList_FreeBlocks(void *);
+void VoiceTeamMenu_Init(void *);
+void PackedPlayer_Copy(void *, void *);
+void *LeagueTeamRoster_Destroy(void *, s32);
+void *PlayerPointerList_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

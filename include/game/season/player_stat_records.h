@@ -66,6 +66,17 @@ s32 RowWidgetList_GetCount(s32 *);
 void ScrollRangeListIter_Copy(s32 *, const s32 *);
 s32 *RowWidgetList_GetAt(void *, u32);
 void *StatsListDisplay_Copy(void *, void *);
+s32 StatKind_GetSeasonValue(s32, void *);
+s32 StatKind_GetCareerValue(s32, void *);
+s32 StatKind_GetLastSeasonValue(s32, void *);
+s32 Player_IsCareerBattingQualified(void *);
+s32 Player_IsCareerPitchingQualified(void *);
+s32 Player_IsCareerWinRateQualified(void *);
+s32 Player_IsSeasonWinRateQualified(void *);
+s32 StatKind_GetCurrentValue(s32, void *);
+u8 *TabbedRowList_Create(void *);
+u8 *TabbedRowList_Destroy(void *, s32);
+u32 SeasonPitching_GetWalks(void *);
 
 #ifdef __cplusplus
 }

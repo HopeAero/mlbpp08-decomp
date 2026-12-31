@@ -16,6 +16,8 @@
 #include "engine/system/scene.h"
 #include "game/model/model.h"
 #include "game/stadium/stadium.h"
+#include "game/match/field/play_scene.h"
+#include "game/model/model_set.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -277,7 +279,6 @@ void RecordScene_Close(void) {
 extern void FieldScene_RequestFiles(void *);
 extern void FileList_AddFile(void *, s32);
 extern void FieldScene_Release(void *);
-extern void ModelSet_Destroy(void *, s32);
 #pragma cplusplus on
 #pragma inline_depth (8)
 #pragma use_lmw_stmw reset
@@ -338,10 +339,10 @@ extern "C" {
 void *MatchLoad_Get(void);
 s32 MatchLoad_GetCrew(void *);
 void FieldScene_Build(void *);
-void FieldScene_CreateNodes(void *, s32);
+s32 FieldScene_CreateNodes(void *, s32);
 void Stadium_SetHighView(void *, s32);
 void Ballpark_SetFieldView(void *, s32);
-void ModelSet_Init(void *, void *, s32);
+s32 ModelSet_Init(void *, void *, void *);
 void RecordedCamera_Load(void *, s32, u32);
 void *FieldScene_GetSpot(s32);
 void *Ballpark_GetFieldingDugout(void *);
@@ -351,15 +352,14 @@ void Vec_Scale(void *, void *, f32);
 void Vec_Add(void *, void *, void *);
 void BenchPlayers_Build(void *, u32, void *, s32, s32);
 void *SceneMan_Create(void *);
-void SceneMan_CreateModel(void *, void *, s32);
+s32 SceneMan_CreateModel(void *, void *, s32);
 void SceneMan_Dress(void *, s32, u32, u32);
 s32 SceneMan_SetupMember(void *, s32, s32, s32);
 void SceneMan_SetVisible(void *, s32);
 void SceneMan_SetPosition(void *, void *, s32);
 void SceneMan_StartMotion(void *, s32, s32, f32);
-void SceneMan_StartClip(void *, s32, u32, s32);
+void SceneMan_StartClip(void *, s32, s32, s32);
 void SceneMan_FacePlace(void *, void *);
-void RecordMessage_Write(void *);
 void CommentaryTask_CallRecord(s32);
 s32 CommentaryTask_Get(void);
 }
@@ -534,7 +534,6 @@ extern "C" void RecordScene_Build(S_52A8C0 *self) {
 extern void FieldScene_Update(void);
 extern void Fade_CoverWith(s32, s32, s32, s32);
 extern void RecordedCamera_Apply(void *, void *);
-extern void Camera_SaveProjection(void *);
 extern void SceneMan_Update(void *);
 void RecordScene_Update(u8 *arg0) {
     s32 i;
@@ -612,11 +611,11 @@ void _epilog(void) {
 void _unresolved(void) {
 }
 
-extern void FieldScene_RunState(void);
-extern void FieldScene_CreateCamera(void);
-extern void FieldScene_CreateLights(void);
-extern void FieldScene_WaitFiles(void);
-extern void FieldScene_UpdateLeave(void);
+extern void FieldScene_RunState(void *);
+extern s32 FieldScene_CreateCamera(void *, void *);
+extern s32 FieldScene_CreateLights(u8 *, void *);
+extern void FieldScene_WaitFiles(u8 *);
+extern void FieldScene_UpdateLeave(void *);
 void *lbl_1_data_145524[15] = {
     0, 0, (void *)RecordScene_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState, (void *)RecordScene_Release,
     (void *)FieldScene_CreateNodes, (void *)FieldScene_CreateCamera, (void *)FieldScene_CreateLights, (void *)RecordScene_Build, (void *)RecordScene_RequestFiles,

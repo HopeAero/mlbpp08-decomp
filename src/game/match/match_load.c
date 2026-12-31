@@ -13,6 +13,7 @@
 #include "game/model/model_files.h"
 #include "game/model/model_set.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "engine/2d/picture_anim.h"
 #pragma dont_reuse_strings on   /* every empty name of the step tables is its own object */
 
 typedef struct { s32 a, b, c; } Src302304;
@@ -656,12 +657,9 @@ void *MatchLoad_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern s32 fn_80020208(void *);
-extern void Sound_LoadGroup(void *, s32);
 extern void fn_1_DA874(void);
 extern BOOL MatchFiles_IsRequested(s32 *);
 extern void ModelFiles_ReleaseList(void *, s32);
-extern void MotionFiles_ReleaseForMatchLoad(void *);
 /* One frame of the match loader. */
 void MatchLoad_Update(u8 *arg0) {
     MatchLoad_RunStates(arg0);
@@ -836,7 +834,6 @@ void MatchLoad_RunSounds(u8 *arg0) {
 #pragma cplusplus reset
 /* Asks for the sounds of the match. */
 void MatchLoad_RequestMatchSounds(u8 *arg0) {
-    extern void Sound_LoadGroup(void *, s32);
     extern void MatchLoad_NextStep(void *);
     if (*(u32 *)(arg0 + 0x38) <= 7) {
         Sound_LoadGroup(Engine_GetSound(), 0);
@@ -846,7 +843,6 @@ void MatchLoad_RequestMatchSounds(u8 *arg0) {
 
 /* Waits until the sounds of the match are loaded. */
 void MatchLoad_WaitMatchSounds(u8 *arg0) {
-    extern s32 Sound_IsLoading(void *);
     extern void MatchLoad_NextStep(void *);
     if (Sound_IsLoading(Engine_GetSound()) == 0) {
         MatchLoad_NextStep(arg0 + 0x8BC);
@@ -1544,14 +1540,12 @@ void MatchLoad_WaitClose(u8 *arg0)
 void MatchLoad_RequestMenuSounds(u8 *arg0)
 {
     extern void MatchLoad_NextStep(void *);
-    extern void Sound_LoadGroup(void *, s32);
     Sound_LoadGroup(Engine_GetSound(), 1);
     MatchLoad_NextStep(arg0 + 0x8BC);
 }
 
 /* Waits until the sounds of the menus are loaded. */
 void MatchLoad_WaitMenuSounds(u8 *arg0) {
-    extern s32 Sound_IsLoading(void *);
     extern void MatchLoad_NextStep(void *);
     if (Sound_IsLoading(Engine_GetSound()) == 0) {
         MatchLoad_NextStep(arg0 + 0x8BC);

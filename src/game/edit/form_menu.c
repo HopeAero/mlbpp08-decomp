@@ -16,6 +16,7 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/roster/player_sheet.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -81,8 +82,6 @@ void *fn_1_8830C(void *, u32);
 void *fn_1_87FE8(void *, u32);
 extern u32 ShopItem_GetPitchingForm(void *);
 extern u32 ShopItem_GetBattingForm(void *);
-extern void LookPreview_ShowPitchingForm(void *, u32);
-extern void LookPreview_ShowBattingForm(void *, u32);
 extern void *lbl_1_data_91B4[];
 void *IdList_Init(void *);
 void *IdList_Get(void *, u32);
@@ -95,7 +94,7 @@ int fn_1_88310(int *);
 
 /* Prepares the list where a batting stance or a pitching form is chosen, with a player who shows it. */
 void *FormMenu_Create(void *arg0) {
-    extern void LookPreview_Create(void *);
+    extern void *LookPreview_Create(void *);
     extern void *lbl_1_data_90CC[];
     extern u8 lbl_1_bss_7548[];
     extern u8 lbl_1_bss_75B0[];
@@ -453,7 +452,7 @@ extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" s32 Input_IsDataPressed(s32);
+extern "C" s32 Input_IsDataPressed(void *);
 extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsUpPressed(s32);
 extern "C" void Screen_SetState(void *, s32);
@@ -696,8 +695,6 @@ void FormMenu_FindPresentForm(u8 *arg0) {
     }
 }
 
-extern u16 Player_GetPitchingForm(u8 *);
-extern u16 Player_GetBattingForm(u8 *);
 #pragma inline_depth(0)
 /* Tells whether a form of the list is the one the player already has. */
 int FormMenu_IsPresentForm(void *arg0, int arg1)
@@ -825,20 +822,20 @@ extern "C" void *IdList_DestroyBlock(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_StartBuild(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_StartBuild(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -846,7 +843,7 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
+extern void ScreenBase_UpdateHelpOverlay(void *);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);

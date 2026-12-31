@@ -19,6 +19,9 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/match/state/exhibition_match_state.h"
+#include "game/ui/batter_grade_row.h"
 
 #pragma cplusplus on
 struct VEFC38 {
@@ -75,14 +78,14 @@ void fn_1_1B448(void *, s32);
 void LineupMenuFlags_SetControlTag(void *, s32);
 void fn_1_10C98(void *, s32);
 void LineupMenu_SaveBackup(void *);
-void Picture_Destroy(void *, s32);
-void Pane_Destroy(void *, s32);
-void PlayerNumberList_Destroy(void *, s32);
+void *Picture_Destroy(void *, s32);
+void *Pane_Destroy(void *, s32);
+void *PlayerNumberList_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
-void ListCursor_Destroy(void *, s32);
+void *ListCursor_Destroy(void *, s32);
 void *MinorFielderMenu_Create(void *);
-void Pane_Create(void *);
-void Picture_Create(void *);
+void *Pane_Create(void *);
+void *Picture_Create(void *);
 #define VCALL(o, off) ((void (*)(void *))(*(u32 **)(o))[(off) / 4])
 #pragma cplusplus on
 class VObjSub {
@@ -161,8 +164,8 @@ void *MinorFielderMenu_New(void *arg0) {
 
 extern void *lbl_1_data_187F8[];
 void __construct_array(void *, void *, void *, s32, s32);
-void ListCursor_Create(void *);
-void PlayerNumberList_Create(void *);
+void *ListCursor_Create(void *);
+void *PlayerNumberList_Create(void *);
 void MinorFielderMenu_InitPick(void *);
 void *MinorFielderTab_Create(void *);
 void *MinorFielderTab_Destroy(void *, s32);
@@ -639,8 +642,7 @@ struct LF04B0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(void
 struct MF04B0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 struct TF04B0 { s32 a[3]; };
 extern "C" {
-int Math_ClearVec4(void *);
-int Pane_SetPosXY(void *, f32, f32);
+void Pane_SetPosXY(void *, f32, f32);
 s32 Match_GetSide(s32);
 void *Screen_GetLayer(void *, s32);
 void *fn_1_10D1C(void *);
@@ -655,7 +657,6 @@ void Pane_SetClipping(void *, s32);
 void Pane_SetRectTransformed(void *, s32);
 void Pane_SetRect(void *, void *);
 void Picture_SetData(void *, s32);
-void Layout_LoadPoint(void *, s32, s32);
 extern s32 lbl_1_data_187F0;
 extern s32 lbl_1_data_187F4;
 extern u8 lbl_1_bss_8228[];
@@ -851,7 +852,7 @@ extern "C" u32 Match_GetBenchPlayerIndex(s32, s32);
 extern "C" u32 Match_GetMinorFielderIndex(s32, s32);
 extern "C" u8 *Lineup_GetRow(u8, s16);
 extern "C" void PlayerPlate_SetNumber(void *, s32);
-extern "C" void ScrollBar_SetCount(void *, s32);
+extern "C" s32 ScrollBar_SetCount(void *, s32);
 #pragma cplusplus reset
 u8 Player_GetMainPosition(void *);
 int PlayerNumberList_ClearAll(void *arg0);
@@ -976,8 +977,7 @@ extern "C" void MinorFielderMenu_FillRow(VObjI *arg0, F11E8Obj *arg1, void *arg2
 #pragma cplusplus reset
 int MinorFielderMenu_GetPickIndex(int *arg0);
 void MinorFielderMenu_RefreshCards(u8 *arg0);
-int Math_ClearVec4(void *);
-int Pane_SetPosXY(void *, f32, f32);
+void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 class ObjF12B8 {
 public:
@@ -991,7 +991,6 @@ public:
 };
 struct VecF12B8 { f32 x, y, z, w; } __attribute__((aligned(16)));
 class F11E8Obj;
-extern "C" void Math_CopyVec4_F118(VecF12B8 *, const VecF12B8 *);
 extern "C" VecF12B8 Pane_GetWorldPos(void *);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
 struct SelfF12B8 {
@@ -1473,20 +1472,20 @@ extern "C" void MinorFielderMenu_SetTab(u8 *arg0, s32 mode) {
 
 #pragma cplusplus on
 
-extern "C" void LineupMenu_BuildParts(void);
-extern "C" void LineupMenu_GetTeam(void);
-extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_14320(void);
+extern "C" void LineupMenu_BuildParts(void *);
+extern "C" u8 LineupMenu_GetTeam(void *);
+extern "C" void LineupMenu_UpdateSheet(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void *fn_1_10CA0(void *);
+extern "C" s32 fn_1_14320(void *);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -1494,7 +1493,7 @@ extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
-extern "C" void fn_1_17308(void);
+extern "C" void fn_1_17308(void *);
 s32 lbl_1_data_187E0[4] = { 0x400480c4, 0x4004a7f8, 0x40047d98, 0x40047e04 };
 s32 lbl_1_data_187F0 = 0x40047e70;
 s32 lbl_1_data_187F4 = 0x40047eb8;
@@ -1785,10 +1784,7 @@ struct VObj_F2E0C;
 extern "C" s32 MinorFielderMenu_GetPickedPlayer(void *p);
 extern "C" s32 MinorFielderMenu_GetFocusedPlayer(void *p);
 extern "C" s32 MinorFielderMenu_IsStarterFielder(VObj_F2E0C *arg0, s32 arg1);
-extern "C" s32 Lineup_FindRowOfPlayer(u8, s16);
 extern "C" void Lineup_SwapPlayers(u8, s16, s16, s32);
-extern "C" void Lineup_CallUpFielder(u8, s16);
-extern "C" void Lineup_SendDownFielder(u8, s16);
 /* Swaps two fielders or calls up / sends down a fielder between majors and minors. */
 int MinorFielderMenu_ApplyMove(VObj * self) {
 
@@ -1906,7 +1902,6 @@ extern "C" BOOL MinorFielderMenu_IsOpenMinorsRow(VObjI *arg0, s32 arg1) {
 }
 
 #pragma ppc_iro_level 0
-extern "C" s16 Lineup_GetPlayerIndex(u8, s16);
 extern "C" u8 Match_GetStarterCount(void);
 class VObj_F2E0C {
 public:

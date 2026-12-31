@@ -5,6 +5,8 @@
 #include "game/anim/motion.h"
 #include "game/sound/commentary_task.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/match/effect.h"
+#include "game/roster/player_card.h"
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma function_align 4
@@ -238,8 +240,7 @@ f64 sqrt(f64);
 f64 sin(f64);
 f64 cos(f64);
 s16 Math_WrapWholeDegrees(s16);
-s16 Math_CenterWholeDegrees(s16);
-void Anim_MirrorDir(s32);
+u8 Anim_MirrorDir(u8);
 void Match_GetPlayerHomeRuns(void);
 s8 Bases_FindClosePlayRunner(s8);
 s32 Runner_IsInPlay(s32);
@@ -256,8 +257,6 @@ s32 Fielder_IsInRunningJump(s32);
 s32 Fielder_IsRelayTurn(s32);
 Fielder *Defense_GetBaseFielder(void);
 s32 Runner_GetHomeSlideStage(s32);
-s32 Traits_HasGoldGlover(void *);
-s32 Traits_GetReach(void *);
 Vec Vec_Subtract(const Vec &, const Vec &);
 void Fielder_ReturnToPosition(s32);
 u8 Defense_PickFielderByButton(void);
@@ -533,7 +532,7 @@ s32 Bases_IsRunnerAtStep(s32 base) {
     return ret;
 }
 
-f32 fn_1_3F1540(void) {
+f32 fn_1_3F1540(s32 arg0) {
     f32 gap = 0.0f;
     gap = 20.0f;
     return gap;
@@ -565,7 +564,7 @@ s32 Bases_IsRunnerComingTo(s8 b) {
 }
 
 
-void fn_1_3F1650(void) { Match_GetPlayerHomeRuns(); }
+void fn_1_3F1650(s32 arg0, s32 arg1) { Match_GetPlayerHomeRuns(); }
 
 /* Works out how far a head must turn, from the direction to look at and the direction of the body, without turning
    right round. */
@@ -692,7 +691,7 @@ void Runner_LookAtHomePlate(void) { lookAt(field->nowRunner, 0.0f, 0.0f); }
 void fn_1_3F1BCC(void) { run->look = 180; }
 
 /* Sets which way a runner faces. */
-void Runner_SetDir(s32 i, u32 way) {
+void Runner_SetDir(u32 i, u32 way) {
     field->runner[i].way = way;
     field->runner[i].dir = eighth(way);
 }
@@ -713,16 +712,16 @@ void Runner_SetHeadTilt(u32 i, s16 tilt) {
 }
 
 /* Sets which way a fielder faces. */
-void Fielder_SetDir(s32 i, u32 way) {
+void Fielder_SetDir(u8 i, u16 way) {
     field->fielder[i].way = way;
     field->fielder[i].dir = eighth(way);
 }
 
 /* Sets which way a fielder's head is turned. */
-void Fielder_SetHeadDir(s32 i, u32 way) { setFielderHead(i, way); }
+void Fielder_SetHeadDir(u8 i, u16 way) { setFielderHead(i, way); }
 
 /* Sets how much a fielder's head is tilted. */
-void Fielder_SetHeadTilt(s32 i, s16 tilt) { field->fielder[i].tilt = tilt; }
+void Fielder_SetHeadTilt(u8 i, u16 tilt) { field->fielder[i].tilt = tilt; }
 
 /* The angle from a fielder's eyes up to the ball. */
 s32 Fielder_GetBallTilt(s32 i) {
@@ -942,7 +941,7 @@ void Fielder_LookAtGoal(void) {
 }
 
 /* Makes a given fielder look straight ahead. */
-void Fielder_ResetLook(s32 i) { lookAhead(i); }
+void Fielder_ResetLook(u8 i) { lookAhead(i); }
 
 /* The fielder being handled looks straight ahead. */
 void Fielder_LookAhead(void) { lookAhead(field->now); }
@@ -1633,18 +1632,18 @@ s16 Fielder_GetStickDir(s32 i) {
 }
 
 /* The direction of the stick of a fielder, in eighths of a turn. */
-s32 Fielder_GetStickEighth(s32 i) {
+u8 Fielder_GetStickEighth(u8 i) {
     return eighth((u16)stickWay(i));
 }
 
 /* Turns an angle into the nearest of eight directions. */
-s32 Math_GetEighth(u32 way) { return eighth(way); }
+u8 Math_GetEighth(u16 way) { return eighth(way); }
 
 /* Turns an angle into one of eight directions, without rounding to the nearest. */
-s32 Math_GetEighthDown(s32 way) { return (way / 45) & 7; }
+u8 Math_GetEighthDown(u16 way) { return (way / 45) & 7; }
 
 /* Points a fielder's run towards the ball. */
-void Fielder_AimAtBall(s32 i) {
+void Fielder_AimAtBall(u8 i) {
     field->fielder[i].goal = Math_WrapWholeDegrees(degreesTo(field->fielder[i].x, field->fielder[i].z, field->ballX, field->ballZ));
 }
 
@@ -1674,7 +1673,7 @@ s32 Math_GetDirTo(f32 x1, f32 z1, f32 x2, f32 z2) { return degreesTo(x1, z1, x2,
 u8 Math_GetEighthTo(f32 x1, f32 z1, f32 x2, f32 z2) { return eighth((u16)degreesTo(x1, z1, x2, z2)); }
 
 /* Gives the position of a stick pushed fully in a direction. */
-void Math_GetStickForDir(u32 way, s16 *x, s16 *z) {
+void Math_GetStickForDir(u16 way, s16 *x, s16 *z) {
     f32 s;
     f32 c;
     f32 a = radians(way);
@@ -1688,19 +1687,19 @@ void Math_GetStickForDir(u32 way, s16 *x, s16 *z) {
 void Math_AddToUnsignedAngle(u16 *p, s16 d) { *p = Math_WrapWholeDegrees(*p + d); }
 
 /* Adds some degrees to an angle and keeps it within a full turn. */
-void Math_AddToAngle(s16 *p, s16 d) { *p = Math_WrapWholeDegrees(*p + d); }
+void Math_AddToAngle(s16 *p, s32 d) { *p = Math_WrapWholeDegrees(*p + d); }
 
 /* Adds some degrees to an angle and keeps it between half a turn left and half a turn right. */
-void Math_AddToCenteredAngle(s16 *p, s16 d) { *p = Math_CenterWholeDegrees(*p + d); }
+void Math_AddToCenteredAngle(s16 *p, s32 d) { *p = Math_CenterWholeDegrees(*p + d); }
 
 /* Takes some degrees from an angle and keeps it within a full turn. */
-void Math_SubtractFromAngle(s16 *p, s16 d) { *p = Math_WrapWholeDegrees(*p - d); }
+void Math_SubtractFromAngle(s16 *p, s32 d) { *p = Math_WrapWholeDegrees(*p - d); }
 
 /* Brings an angle in degrees back within a full turn. */
 s16 Math_WrapDegrees(s16 x) { return Math_WrapWholeDegrees(x); }
 
 /* Gives the step of length one in a direction of the field. */
-void Math_GetDirVector(u32 way, f32 *x, f32 *z) {
+void Math_GetDirVector(u16 way, f32 *x, f32 *z) {
     f32 a = radians(way);
     *x = sin(a);
     *z = cos(a);
@@ -1804,7 +1803,7 @@ void Ball_AimAtBase(u8 base, u8 arm, f32 miss, f32 speed) {
 }
 
 /* Running speed of a runner, from the direction and the speed ability. */
-void Runner_CalcSpeed(s32 i) {
+void Runner_CalcSpeed(u8 i) {
     Field *f = field;
     f32 a = radians(f->runner[i].way);
     f32 s = sin(a);
@@ -2053,10 +2052,10 @@ void Fielder_CalcSpeed(s32 i, u32 dir) {
 #pragma opt_propagation reset
 
 /* Makes a fielder run in the direction he faces. */
-void Fielder_SetSpeedAhead(s32 i) { Fielder_CalcSpeed(i, field->fielder[i].way); }
+void Fielder_SetSpeedAhead(u8 i) { Fielder_CalcSpeed(i, field->fielder[i].way); }
 
 /* Makes a fielder run towards where he wants to go. */
-void Fielder_SetSpeedToGoal(s32 i) { Fielder_CalcSpeed(i, field->fielder[i].goal); }
+void Fielder_SetSpeedToGoal(u8 i) { Fielder_CalcSpeed(i, field->fielder[i].goal); }
 
 #pragma optimization_level 3
 static inline s16 stickWayOf(Fielder *f) {
@@ -2103,7 +2102,7 @@ static inline s32 leaving(s32 i) {
 }
 
 /* Can the fielder pick up or catch the ball where it is? */
-s32 Fielder_CanReachBall(s32 i) {
+u8 Fielder_CanReachBall(u8 i) {
     Field *f = field;
     f32 gap;
     u8 grounder;
@@ -2219,7 +2218,7 @@ s32 Fielder_CanReachPoint(s32 i, f32 x, f32 z, f32 y) {
 }
 
 /* Does the glove reach the ball? The reach depends on the kind of catch. */
-s32 Fielder_CanReachInDive(s32 i) {
+u8 Fielder_CanReachInDive(u8 i) {
     Vec glove;
     s32 shown = 0;
     f32 ahead = 0.9f;
@@ -2297,7 +2296,7 @@ s32 Fielder_CanReachInDive(s32 i) {
 }
 
 /* Tells whether a fielder lunging forward reaches the ball. */
-s32 Fielder_CanReachInLunge(s32 i) {
+u8 Fielder_CanReachInLunge(u8 i) {
     Field *f = field;
     f32 a;
     f32 x;
@@ -2332,7 +2331,7 @@ s32 Fielder_CanReachInLunge(s32 i) {
 }
 
 /* Tells whether the fielder reaches the ball sliding feet first. */
-s32 Fielder_CanReachSliding(s32 i) {
+u8 Fielder_CanReachSliding(u8 i) {
     Field *f = field;
     f32 a;
     f32 x;
@@ -2367,7 +2366,7 @@ s32 Fielder_CanReachSliding(s32 i) {
 }
 
 /* The same for a jump or a dive: higher, but the ball must be close. */
-s32 Fielder_CanReachInJump(s32 i) {
+u8 Fielder_CanReachInJump(u8 i) {
     if (field->held || field->unk3200) {
         return 0;
     }
@@ -2502,7 +2501,7 @@ s32 Fielder_CheckThrowArrival(s32 i) {
 }
 extern "C" {
 /* Tells whether a throw is less than three metres from a fielder. */
-s32 Fielder_IsThrowClose(s32 i) {
+u8 Fielder_IsThrowClose(u8 i) {
     if (field->held || field->unk3200 || (s32)field->aside == 2) {
         return 0;
     }
@@ -2539,12 +2538,12 @@ s32 Ball_HasReachedBase(u8 base) {
 }
 
 /* Tells whether a fielder has arrived where he was going. */
-u8 Fielder_IsAtGoal(s32 i) {
+u8 Fielder_IsAtGoal(u8 i) {
     return span(field->fielder[i].x, field->fielder[i].z, field->fielder[i].baseX, field->fielder[i].baseZ) < 0.2f;
 }
 
 /* Tells whether a fielder is close to where he is going. */
-u8 Fielder_IsNearGoal(s32 i) {
+u8 Fielder_IsNearGoal(u32 i) {
     return span(field->fielder[i].x, field->fielder[i].z, field->fielder[i].baseX, field->fielder[i].baseZ) < 2.0f;
 }
 
@@ -2568,7 +2567,7 @@ s8 Bases_FindBaseAt(f32 x, f32 z) {
 }
 
 /* The first moment the ball flies low within reach of the fielder, or 0. */
-u8 Fielder_FindLowBallFrame(s32 i, f32 reach) {
+u8 Fielder_FindLowBallFrame(u8 i, f32 reach) {
     f32 x;
     f32 y;
     s32 end;
@@ -2607,7 +2606,7 @@ u8 Fielder_FindLowBallFrame(s32 i, f32 reach) {
 }
 
 /* Finds when the ball will pass near a fielder, at any height. */
-u8 Fielder_FindBallPassFrame(s32 i, f32 reach) {
+u8 Fielder_FindBallPassFrame(u8 i, f32 reach) {
     Match *game;
     Field *f;
     f32 x;
@@ -2660,7 +2659,7 @@ s32 Fielder_IsAtCatchPoint(s32 i) {
 }
 
 /* Tells whether a fielder has reached the place from which he will catch the fly. */
-s32 Fielder_IsAtFlySpot(s32 i) {
+u8 Fielder_IsAtFlySpot(u8 i) {
     if (field->unk153 == 2) {
         if (fielderGapTo(i, match->wallX, match->wallZ) < 0.75f) {
             return 1;
@@ -2675,7 +2674,7 @@ s32 Fielder_IsAtFlySpot(s32 i) {
 }
 
 /* Tells whether a fielder is where it was worked out that he would meet the ball. */
-s32 Fielder_IsAtMeetingPoint(s32 i) {
+u8 Fielder_IsAtMeetingPoint(u8 i) {
     if (span(field->fielder[i].x, field->fielder[i].z, match->wallX, match->wallZ) < 0.5f) {
         return 1;
     }
@@ -2683,7 +2682,7 @@ s32 Fielder_IsAtMeetingPoint(s32 i) {
 }
 
 /* Tells whether a fielder is in time at the point where he would take a ball that got past the infield. */
-s32 Fielder_IsAtBackPoint(s32 i) {
+u8 Fielder_IsAtBackPoint(u8 i) {
     if (field->time > field->unk164) {
         return 0;
     }
@@ -2718,7 +2717,7 @@ s32 Math_ArePointsClose(f32 x1, f32 z1, f32 x2, f32 z2) {
 }
 
 /* Tells whether a fielder is near the place where a fly will land. */
-s32 Fielder_IsNearLanding(s32 i) {
+u8 Fielder_IsNearLanding(u8 i) {
     if (span(field->fielder[i].x, field->fielder[i].z, match->fallX, match->fallZ) < 3.0f) {
         return 1;
     }
@@ -2726,7 +2725,7 @@ s32 Fielder_IsNearLanding(s32 i) {
 }
 
 /* Tells whether a fielder is close to the landing place of a fly or a little behind it. */
-s32 Fielder_IsBehindLanding(s32 i) {
+u8 Fielder_IsBehindLanding(u8 i) {
     if (span(field->fielder[i].x, 2.0f + field->fielder[i].z, match->fallX, match->fallZ) < 4.0f) {
         return 1;
     }
@@ -2948,7 +2947,7 @@ s32 Bases_IsAtStandingSpot(u8 idx, f32 x, f32 y) {
 }
 
 /* Tells whether a runner passes close enough to be tagged by a fielder in the middle of a throw. */
-s32 Fielder_CanTagMidMotion(s32 i) {
+u8 Fielder_CanTagMidMotion(u8 i) {
     if (span(field->fielder[field->now].x, field->fielder[field->now].z, field->runner[i].x, field->runner[i].z) < 2.2f) {
         return 1;
     }

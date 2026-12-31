@@ -49,6 +49,30 @@ u8 Roster_CountPitchers(void *);
 s32 Roster_CountFitFielders(void *);
 u8 Roster_CountMajorsPitchers(void *);
 s32 Player_IsMoveLocked(void *);
+s32 GameMode_GetAgeGroup(void *);
+void PlayerTable_ResetTeamRoles(void *);
+s32 PlayerTable_IsRelieverRole(void *);
+s32 PlayerTable_IsCloserRole(void *);
+void Roster_MovePlayerLevel(void *, u16, u32, s32);
+void PerformanceScore_CalcRawBatter(void *, u16);
+void PerformanceScore_CalcLastSeasonBatter(void *, u16);
+u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
+s32 fn_1_590478(void *);
+s32 fn_1_5904D4(void *);
+s32 PerformanceScore_CalcInningsRate(void *);
+s32 PerformanceScore_CalcGamesRate(u32);
+s32 PackedPlayer_CalcAgeOnDate(s32, s32, s32, void *);
+s32 Player_CalcAgeOnDate(s32, s32, s32, void *);
+s32 PlayerTable_HasRelieverAptitude(void *);
+s32 PlayerTable_HasCloserAptitude(void *);
+void fn_1_590B38(u16);
+void PlayerTable_SetSetupRole(u16);
+void PlayerTable_SetCloserRole(u16);
+void PlayerTable_SetPinchHitterRole(u16);
+void PlayerTable_SetPinchRunnerRole(u16);
+void PlayerTable_SetDefensiveSubRole(u16);
+void PlayerTable_SetDefensiveLiabilityRole(u16);
+s32 Roster_CountMajorsAtPosition(void *, u8);
 
 #ifdef __cplusplus
 }

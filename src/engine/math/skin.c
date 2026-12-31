@@ -487,7 +487,7 @@ static inline void Ctor577B8(u8 *p) {
 void *gSkinSharedMatrix;
 void *gSkin;
 void *Skin_Get(void) {
-    void *Memory_New(s32);
+    void *Memory_New(u32);
     void __construct_array(void *, void (*)(void *), s32 (*)(s32, s32), s32, s32);
     extern void *lbl_8015694C[];
     extern void *lbl_80156940[];
@@ -558,7 +558,6 @@ typedef struct Skin_800579D0 {
 /* matrices of a bone and its children: world matrix times the rest matrix (bones marked as fixed keep the parent's) */
 void Skin_CalcBoneTree(Skin_800579D0 *skin, Matrix_800579D0 *src, s32 bone, Matrix_800579D0 *rest) {
     void PSMTXConcat(void *, void *, void *);
-    void Mtx_ConcatSelf2(void *, void *);
     extern u8 *gGraphics;
     Matrix_800579D0 *m;
 
@@ -579,7 +578,6 @@ void Skin_CalcBoneTree(Skin_800579D0 *skin, Matrix_800579D0 *src, s32 bone, Matr
 /* the same with one common matrix (gSkinSharedMatrix) for every bone */
 void Skin_CalcBoneTreeShared(Skin_800579D0 *skin, Matrix_800579D0 *src, s32 bone) {
     void PSMTXConcat(void *, void *, void *);
-    void Mtx_ConcatSelf2(void *, void *);
     extern u8 *gGraphics;
     Matrix_800579D0 *m = &skin->out[bone];
 

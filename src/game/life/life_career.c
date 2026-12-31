@@ -5,6 +5,7 @@
 #include "game/life/life_talk_morning.h"
 #include "game/season/condition.h"
 #include "game/season/player_generator.h"
+#include "game/ui/glyph_text.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -542,7 +543,7 @@ void Life_ResetCondition(void) {
 
 #pragma dont_inline on
 /* Stores which player is the user's in MLB Life. */
-void Life_SetPlayerId(s16 arg0) {
+void Life_SetPlayerId(u16 arg0) {
     *(s16 *)gLifePlayer = arg0;
 }
 #pragma dont_inline reset
@@ -913,7 +914,7 @@ u8 Life_GetMedicineCount(void) {
     return ((u8 *)gLifePlayer)[0x13];
 }
 
-void Life_AddMinorsMatches(u8 arg0) {
+void Life_AddMinorsMatches(s32 arg0) {
     ((u8 *)gLifePlayer)[0x1E] += arg0;
 }
 
@@ -923,7 +924,7 @@ u8 Life_GetMinorsMatches(void) {
     return gLifePlayer[0x1E];
 }
 
-void Life_AddSponsorGearCount(u8 arg0) { ((u8 *)gLifePlayer)[0x16] += arg0; }
+void Life_AddSponsorGearCount(s32 arg0) { ((u8 *)gLifePlayer)[0x16] += arg0; }
 
 void Life_SetSponsorGearCount(u8 arg0) { ((u8 *)gLifePlayer)[0x16] = arg0; }
 
@@ -975,7 +976,7 @@ u8 Life_GetRoutineDays4(void) {
 
 void fn_1_4A212C(u8 arg0) { ((u8 *)gLifePlayer)[0x1C] = arg0; }
 
-void fn_1_4A213C(u32 arg0) {
+void fn_1_4A213C(s32 arg0) {
     u32 v = 9999999;
     if (arg0 < v) v = arg0;
     *(u32 *)((u8 *)gLifePlayer + 0x70) = v;
@@ -1054,7 +1055,7 @@ void Life_AddCareerEarnings(u32 arg0) {
 /* Sets the tax the MLB Life player pays over the year. */
 void Life_SetYearTax(s32 arg0) { *(s32 *)((u8 *)gLifePlayer + 0x4C) = arg0; }
 
-void Life_AddShopSpending(u32 arg0) {
+void Life_AddShopSpending(s32 arg0) {
     u32 *p = (u32 *)((u8 *)gLifePlayer + 0x64);
     u32 sum = arg0 + *p;
     *p = sum < 9999999 ? sum : 9999999;
@@ -1063,7 +1064,7 @@ void Life_AddShopSpending(u32 arg0) {
 u32 Life_GetShopSpending(void) { return ((u32 *)gLifePlayer)[0x64 / 4]; }
 
 /* Adds a donation to the totals of the year and of the career. */
-void Life_AddDonation(u32 arg0) {
+void Life_AddDonation(s32 arg0) {
     u32 sum = arg0 + *(u32 *)((u8 *)gLifePlayer + 0x5C);
     *(u32 *)((u8 *)gLifePlayer + 0x5C) = (sum < 9999999) ? sum : 9999999;
     sum = arg0 + *(u32 *)((u8 *)gLifePlayer + 0x60);
@@ -1084,19 +1085,19 @@ u32 Life_GetYearDonations(void) { return *(u32 *)((u8 *)gLifePlayer + 0x5C); }
 s32 Life_GetCareerDonations(void) { return ((s32 *)gLifePlayer)[0x60 / 4]; }
 
 /* Sets what the MLB Life player promised to donate for: hits, homers, RBIs, wins, holds or saves. */
-void Life_SetPledgeKind(u8 arg0) { ((u8 *)gLifePlayer)[0x15] = arg0; }
+void Life_SetPledgeKind(s32 arg0) { ((u8 *)gLifePlayer)[0x15] = arg0; }
 
 /* Tells what the MLB Life player promised to donate for. */
 u8 Life_GetPledgeKind(void) { return ((u8 *)gLifePlayer)[0x15]; }
 
 /* Sets how much the MLB Life player promised to donate each time. */
-void Life_SetPledgeAmount(s16 arg0) { *(s16 *)((u8 *)gLifePlayer + 0x32) = arg0; }
+void Life_SetPledgeAmount(u16 arg0) { *(s16 *)((u8 *)gLifePlayer + 0x32) = arg0; }
 
 /* Tells how much the MLB Life player promised to donate each time. */
 u16 Life_GetPledgeAmount(void) { return *(u16 *)((u8 *)gLifePlayer + 0x32); }
 
 /* Sets what the MLB Life player pays each month for his house. */
-void Life_SetHousePayment(s16 arg0) { *(s16 *)((u8 *)gLifePlayer + 0x28) = arg0; }
+void Life_SetHousePayment(s32 arg0) { *(s16 *)((u8 *)gLifePlayer + 0x28) = arg0; }
 
 /* Tells what the MLB Life player pays each month for his house. */
 u16 Life_GetHousePayment(void) { return *(u16 *)((u8 *)gLifePlayer + 0x28); }
@@ -1211,13 +1212,13 @@ void Life_SetSchool(u8 arg0) { ((u8 *)gLifePlayer)[0x90] = arg0; }
 u8 Life_GetSchool(void) { return ((u8 *)gLifePlayer)[0x90]; }
 
 /* Sets the hobby chosen for the new player of MLB Life. */
-void Life_SetHobby(u8 arg0) { ((u8 *)gLifePlayer)[0x91] = arg0; }
+void Life_SetHobby(s32 arg0) { ((u8 *)gLifePlayer)[0x91] = arg0; }
 
 /* Tells the hobby chosen for the new player of MLB Life. */
 s32 Life_GetHobby(void) { return ((u8 *)gLifePlayer)[0x91]; }
 
 /* Sets the house where the MLB Life player lives. */
-void Life_SetHouse(u8 arg0) { ((u8 *)gLifePlayer)[0x92] = arg0; }
+void Life_SetHouse(s32 arg0) { ((u8 *)gLifePlayer)[0x92] = arg0; }
 
 /* Tells the house where the MLB Life player lives. */
 s32 Life_GetHouse(void) { return ((u8 *)gLifePlayer)[0x92]; }
@@ -1235,13 +1236,13 @@ void Life_SetSpouse(s32 arg0) { *(s16 *)((u8 *)gLifePlayer + 0x2E) = arg0; }
 s32 Life_GetSpouse(void) { return *(u16 *)((u8 *)gLifePlayer + 0x2E); }
 
 /* Sets who the MLB Life player is going to marry. */
-void Life_SetFiancee(s16 arg0) { *(s16 *)((u8 *)gLifePlayer + 0x34) = arg0; }
+void Life_SetFiancee(s32 arg0) { *(s16 *)((u8 *)gLifePlayer + 0x34) = arg0; }
 
 /* Tells who the MLB Life player is going to marry, 0 if nobody. */
 s32 Life_GetFiancee(void) { return *(u16 *)((u8 *)gLifePlayer + 0x34); }
 
 /* Sets which girl was invited to watch the match. */
-void Life_SetMatchGuest(u16 arg0) { *(u16 *)((u8 *)gLifePlayer + 0x36) = arg0; }
+void Life_SetMatchGuest(s32 arg0) { *(u16 *)((u8 *)gLifePlayer + 0x36) = arg0; }
 
 /* Tells which girl was invited to watch the match. */
 u16 Life_GetMatchGuest(void) { return *(u16 *)((u8 *)gLifePlayer + 0x36); }
@@ -1279,7 +1280,7 @@ void Life_SetLastTrait(s32 arg0, u8 arg1) { gLifePlayer[arg0 + 0x9C] = arg1; }
 u8 Life_GetLastTrait(s32 arg0) { return gLifePlayer[arg0 + 0x9C]; }
 
 /* Sets how many of a medicine are left in the shop. */
-void LifeShop_SetMedicineStock(u8 arg0, u8 arg1) { u8 i = arg0 - 1; (gLifePlayer + 0x9D)[i] = arg1; }
+void LifeShop_SetMedicineStock(s32 arg0, s32 arg1) { u8 i = arg0 - 1; (gLifePlayer + 0x9D)[i] = arg1; }
 
 /* Tells how many of a medicine are left in the shop. */
 u8 LifeShop_GetMedicineStock(u8 arg0) { u8 i = arg0 - 1; return (gLifePlayer + 0x9D)[i]; }
@@ -1295,7 +1296,7 @@ u8 Life_GetSkillLevel(s32 arg0) { return *(u8 *)((u8 *)gLifePlayer + arg0 * 4 + 
 
 #pragma function_align 4
 /* Adds experience to a hobby skill and raises or lowers its level; tells if it changed. */
-s32 Life_AddSkillExp(s32 arg0, s32 arg1)
+s32 Life_AddSkillExp(s32 arg0, s16 arg1)
 {
     u8 *p = (u8 *)gLifePlayer + arg0 * 4;
     u8 level = p[0xB0];
@@ -1353,7 +1354,6 @@ u8 *Life_GetNewPlayer(void) {
 }
 
 extern void *memset(void *, int, unsigned long);
-extern void PackedPlayer_SetPitchType(void *, u32, u32);
 /* Empties the player being made to start MLB Life. */
 void Life_ClearNewPlayer(void) {
     memset(&gLifeNewPlayer, 0, 0xB0);
@@ -1999,11 +1999,11 @@ void Life_SetEverCalledUp(u32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 1; u32 
 
 u32 Life_WasEverCalledUp(void) { return ((struct { u8 pad[0x68BC]; u32 a : 1; u32 b : 1; u32 c : 1; } *)gLifePlayer)->b; }
 
-void Life_SetPasswordItemUsed(u32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 1; u32 b : 1; u32 c : 1; } *)gLifePlayer)->c = arg0; }
+void Life_SetPasswordItemUsed(s32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 1; u32 b : 1; u32 c : 1; } *)gLifePlayer)->c = arg0; }
 
 u32 Life_IsPasswordItemUsed(void) { return ((struct { u8 pad[0x68BC]; u32 a : 1; u32 b : 1; u32 c : 1; } *)gLifePlayer)->c; }
 
-void Life_SetDebutPlanned(u32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 3; u32 f : 1; u32 g : 1; u32 b : 27; } *)gLifePlayer)->f = arg0; }
+void Life_SetDebutPlanned(s32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 3; u32 f : 1; u32 g : 1; u32 b : 27; } *)gLifePlayer)->f = arg0; }
 
 s32 Life_IsDebutPlanned(void) { return ((struct { u8 pad[0x68BC]; u32 a : 3; u32 f : 1; u32 g : 1; u32 b : 27; } *)gLifePlayer)->f; }
 
@@ -2015,7 +2015,7 @@ void fn_1_4A3974(u32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 5; u32 f5 : 1; u
 
 u32 fn_1_4A398C(void) { return ((struct { u8 pad[0x68BC]; u32 a : 5; u32 f5 : 1; u32 f6 : 1; u32 f7 : 1; u32 b : 24; } *)gLifePlayer)->f5; }
 
-void fn_1_4A39A0(u32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 5; u32 f5 : 1; u32 f6 : 1; u32 f7 : 1; u32 b : 24; } *)gLifePlayer)->f6 = arg0; }
+void fn_1_4A39A0(s32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 5; u32 f5 : 1; u32 f6 : 1; u32 f7 : 1; u32 b : 24; } *)gLifePlayer)->f6 = arg0; }
 
 u32 fn_1_4A39B8(void) { return ((Fn4A39Bits *)gLifePlayer)->f6; }
 
@@ -2023,7 +2023,7 @@ void fn_1_4A39CC(u32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 5; u32 f5 : 1; u
 
 u32 fn_1_4A39E4(void) { return ((struct { u8 pad[0x68BC]; u32 a : 7; u32 f : 1; u32 b : 24; } *)gLifePlayer)->f; }
 
-void fn_1_4A39F8(u32 arg0) { ((Fn4A39Bits *)gLifePlayer)->f8 = arg0; }
+void fn_1_4A39F8(s32 arg0) { ((Fn4A39Bits *)gLifePlayer)->f8 = arg0; }
 
 u32 fn_1_4A3A10(void) { return ((Fn4A3A10Obj *)gLifePlayer)->f8; }
 
@@ -2031,7 +2031,7 @@ void fn_1_4A3A24(u32 arg0) { ((Fn4A39Bits *)gLifePlayer)->f9 = arg0; }
 
 u32 fn_1_4A3A3C(void) { return ((Fn4A39Bits *)gLifePlayer)->f9; }
 
-void fn_1_4A3A50(u32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 10; u32 f : 1; u32 b : 21; } *)gLifePlayer)->f = arg0; }
+void fn_1_4A3A50(s32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 10; u32 f : 1; u32 b : 21; } *)gLifePlayer)->f = arg0; }
 
 u32 fn_1_4A3A68(void) { return ((struct { u8 pad[0x68BC]; u32 a : 10; u32 f : 1; u32 b : 21; } *)gLifePlayer)->f; }
 
@@ -2039,59 +2039,59 @@ void fn_1_4A3A7C(u32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 11; u32 f : 1; u
 
 u32 fn_1_4A3A94(void) { return ((Fn4A3A10Obj *)gLifePlayer)->f11; }
 
-void fn_1_4A3AA8(u32 arg0) { ((Fn4A3A10Obj *)gLifePlayer)->f12 = arg0; }
+void fn_1_4A3AA8(s32 arg0) { ((Fn4A3A10Obj *)gLifePlayer)->f12 = arg0; }
 
 u32 fn_1_4A3AC0(void) { return ((Fn4A3A10Obj *)gLifePlayer)->f12; }
 
-void fn_1_4A3AD4(u32 arg0) { ((struct { u8 pad[0x68BC]; u32 p : 13; u32 a : 1; u32 b : 1; u32 c : 17; } *)gLifePlayer)->a = arg0; }
+void fn_1_4A3AD4(s32 arg0) { ((struct { u8 pad[0x68BC]; u32 p : 13; u32 a : 1; u32 b : 1; u32 c : 17; } *)gLifePlayer)->a = arg0; }
 
 u32 fn_1_4A3AEC(void) { return ((struct { u8 pad[0x68BC]; u32 p : 13; u32 a : 1; u32 b : 1; u32 c : 17; } *)gLifePlayer)->a; }
 
-void Life_SetCar9BuyTold(u32 arg0) { ((struct { u8 pad[0x68BC]; u32 p : 13; u32 a : 1; u32 b : 1; u32 c : 17; } *)gLifePlayer)->b = arg0; }
+void Life_SetCar9BuyTold(s32 arg0) { ((struct { u8 pad[0x68BC]; u32 p : 13; u32 a : 1; u32 b : 1; u32 c : 17; } *)gLifePlayer)->b = arg0; }
 
 u32 Life_IsCar9BuyTold(void) { return ((struct { u8 pad[0x68BC]; u32 p : 13; u32 a : 1; u32 b : 1; u32 c : 17; } *)gLifePlayer)->b; }
 
-void Life_SetCar10BuyTold(u32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 15; u32 f : 1; u32 g : 1; u32 h : 1; u32 b : 14; } *)gLifePlayer)->f = arg0; }
+void Life_SetCar10BuyTold(s32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 15; u32 f : 1; u32 g : 1; u32 h : 1; u32 b : 14; } *)gLifePlayer)->f = arg0; }
 
 u32 Life_IsCar10BuyTold(void) { return ((struct { u8 pad[0x68BC]; u32 a : 15; u32 f : 1; u32 g : 1; u32 h : 1; u32 b : 14; } *)gLifePlayer)->f; }
 
-void Life_SetCar5BuyTold(u32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 15; u32 f : 1; u32 g : 1; u32 h : 1; u32 b : 14; } *)gLifePlayer)->g = arg0; }
+void Life_SetCar5BuyTold(s32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 15; u32 f : 1; u32 g : 1; u32 h : 1; u32 b : 14; } *)gLifePlayer)->g = arg0; }
 
 u32 Life_IsCar5BuyTold(void) { return ((struct { u8 pad[0x68BC]; u32 pre : 16; u32 a : 1; u32 b : 1; u32 c : 1; u32 d : 1; u32 rest : 12; } *)gLifePlayer)->a; }
 
-void Life_SetHouse4BuyTold(u32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 15; u32 f : 1; u32 g : 1; u32 h : 1; u32 b : 14; } *)gLifePlayer)->h = arg0; }
+void Life_SetHouse4BuyTold(s32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 15; u32 f : 1; u32 g : 1; u32 h : 1; u32 b : 14; } *)gLifePlayer)->h = arg0; }
 
 u32 Life_IsHouse4BuyTold(void) { return ((Fn4A3Flags *)gLifePlayer)->b; }
 
-void Life_SetHouse5BuyTold(u32 arg0) { ((struct { u8 pad[0x68BC]; u32 pre : 16; u32 a : 1; u32 b : 1; u32 c : 1; u32 d : 1; u32 rest : 12; } *)gLifePlayer)->c = arg0; }
+void Life_SetHouse5BuyTold(s32 arg0) { ((struct { u8 pad[0x68BC]; u32 pre : 16; u32 a : 1; u32 b : 1; u32 c : 1; u32 d : 1; u32 rest : 12; } *)gLifePlayer)->c = arg0; }
 
 u32 Life_IsHouse5BuyTold(void) { return ((struct { u8 pad[0x68BC]; u32 pre : 16; u32 a : 1; u32 b : 1; u32 c : 1; u32 d : 1; u32 rest : 12; } *)gLifePlayer)->c; }
 
-void Life_SetTvBuyTold(u32 arg0) { ((struct { u8 pad[0x68BC]; u32 pre : 16; u32 a : 1; u32 b : 1; u32 c : 1; u32 d : 1; u32 rest : 12; } *)gLifePlayer)->d = arg0; }
+void Life_SetTvBuyTold(s32 arg0) { ((struct { u8 pad[0x68BC]; u32 pre : 16; u32 a : 1; u32 b : 1; u32 c : 1; u32 d : 1; u32 rest : 12; } *)gLifePlayer)->d = arg0; }
 
 u32 Life_IsTvBuyTold(void) { return ((Fn4A3Flags *)gLifePlayer)->d; }
 
-void Life_SetPlaneBuyTold(u32 arg0) { ((Fn4A3Flags *)gLifePlayer)->e = arg0; }
+void Life_SetPlaneBuyTold(s32 arg0) { ((Fn4A3Flags *)gLifePlayer)->e = arg0; }
 
 u32 Life_IsPlaneBuyTold(void) { return ((Fn4A3Flags *)gLifePlayer)->e; }
 
-void Life_SetCar9SaleTold(u32 arg0) { ((Fn4A3C34Bits *)gLifePlayer)->fa = arg0; }
+void Life_SetCar9SaleTold(s32 arg0) { ((Fn4A3C34Bits *)gLifePlayer)->fa = arg0; }
 
 u32 Life_IsCar9SaleTold(void) { return ((Fn4A3C34Bits *)gLifePlayer)->fa; }
 
-void Life_SetCar10SaleTold(u32 arg0) { ((Fn4A3C34Bits *)gLifePlayer)->fb = arg0; }
+void Life_SetCar10SaleTold(s32 arg0) { ((Fn4A3C34Bits *)gLifePlayer)->fb = arg0; }
 
 u32 Life_IsCar10SaleTold(void) { return ((Fn4A3C34Bits *)gLifePlayer)->fb; }
 
-void Life_SetCar5SaleTold(u32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 23; u32 f : 1; u32 g : 1; u32 b : 7; } *)gLifePlayer)->f = arg0; }
+void Life_SetCar5SaleTold(s32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 23; u32 f : 1; u32 g : 1; u32 b : 7; } *)gLifePlayer)->f = arg0; }
 
 u32 Life_IsCar5SaleTold(void) { return ((struct { u8 pad[0x68BC]; u32 a : 23; u32 f : 1; u32 g : 1; u32 b : 7; } *)gLifePlayer)->f; }
 
-void Life_SetHouse4SaleTold(u32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 23; u32 f : 1; u32 g : 1; u32 b : 7; } *)gLifePlayer)->g = arg0; }
+void Life_SetHouse4SaleTold(s32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 23; u32 f : 1; u32 g : 1; u32 b : 7; } *)gLifePlayer)->g = arg0; }
 
 u32 Life_IsHouse4SaleTold(void) { return ((struct { u8 pad[0x68BC]; u32 a : 23; u32 f : 1; u32 g : 1; u32 b : 7; } *)gLifePlayer)->g; }
 
-void Life_SetHouse5SaleTold(u8 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 25; u32 b : 1; u32 c : 1; u32 d : 1; u32 e : 4; } *)gLifePlayer)->b = arg0; }
+void Life_SetHouse5SaleTold(s32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 25; u32 b : 1; u32 c : 1; u32 d : 1; u32 e : 4; } *)gLifePlayer)->b = arg0; }
 
 u32 Life_IsHouse5SaleTold(void) { return ((struct { u8 pad[0x68BC]; u32 a : 25; u32 b : 1; u32 c : 1; u32 d : 1; u32 e : 4; } *)gLifePlayer)->b; }
 
@@ -2099,7 +2099,7 @@ void fn_1_4A3D10(u8 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 25; u32 b : 1; u3
 
 u32 fn_1_4A3D28(void) { return ((struct { u8 pad[0x68BC]; u32 p : 26; u32 a : 1; u32 b : 1; u32 c : 1; u32 d : 1; u32 e : 2; } *)gLifePlayer)->a; }
 
-void fn_1_4A3D3C(u8 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 25; u32 b : 1; u32 c : 1; u32 d : 1; u32 e : 4; } *)gLifePlayer)->d = arg0; }
+void fn_1_4A3D3C(s32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 25; u32 b : 1; u32 c : 1; u32 d : 1; u32 e : 4; } *)gLifePlayer)->d = arg0; }
 
 s32 fn_1_4A3D54(void) { return ((struct { u8 pad[0x68BC]; u32 p : 26; u32 a : 1; u32 b : 1; u32 c : 1; u32 d : 1; u32 e : 2; } *)gLifePlayer)->b; }
 
@@ -2115,11 +2115,11 @@ u32 fn_1_4A3DC0(void) { return ((struct { u8 pad[0x68BC]; u32 hi : 29; u32 c : 1
 
 s32 fn_1_4A3DD4(void) { return ((struct { u8 pad[0x68BC]; u32 hi : 29; u32 c : 1; u32 b : 1; u32 a : 1; } *)gLifePlayer)->a; }
 
-void fn_1_4A3DE8(u32 arg0) { ((struct { u8 pad[0x68C0]; u32 a : 1; u32 b : 1; u32 c : 30; } *)gLifePlayer)->a = arg0; }
+void fn_1_4A3DE8(s32 arg0) { ((struct { u8 pad[0x68C0]; u32 a : 1; u32 b : 1; u32 c : 30; } *)gLifePlayer)->a = arg0; }
 
 u32 fn_1_4A3E00(void) { return ((struct { u8 pad[0x68C0]; u32 a : 1; u32 b : 1; u32 c : 30; } *)gLifePlayer)->a; }
 
-void fn_1_4A3E14(u32 arg0) { ((struct { u8 pad[0x68C0]; u32 a : 1; u32 b : 1; u32 c : 30; } *)gLifePlayer)->b = arg0; }
+void fn_1_4A3E14(s32 arg0) { ((struct { u8 pad[0x68C0]; u32 a : 1; u32 b : 1; u32 c : 30; } *)gLifePlayer)->b = arg0; }
 
 u32 fn_1_4A3E2C(void) { return ((struct { u8 pad[0x68C0]; u32 a : 1; u32 b : 1; u32 c : 30; } *)gLifePlayer)->b; }
 
@@ -2127,7 +2127,7 @@ void Life_SetWasInMinors(u32 arg0) { ((struct { u8 pad[0x68C0]; u32 a : 2; u32 f
 
 u32 Life_WasInMinors(void) { return ((struct { u8 pad[0x68C0]; u32 a : 2; u32 f : 1; u32 b : 29; } *)gLifePlayer)->f; }
 
-void fn_1_4A3E6C(u32 arg0) { ((struct { u8 pad[0x68C0]; u32 a : 3; u32 f : 1; u32 b : 28; } *)gLifePlayer)->f = arg0; }
+void fn_1_4A3E6C(s32 arg0) { ((struct { u8 pad[0x68C0]; u32 a : 3; u32 f : 1; u32 b : 28; } *)gLifePlayer)->f = arg0; }
 
 u32 fn_1_4A3E84(void) { return ((Fn4A3E84Obj *)gLifePlayer)->f3; }
 
@@ -2135,7 +2135,7 @@ void fn_1_4A3E98(u32 arg0) { ((struct { u8 pad[0x68C0]; u32 a : 4; u32 f : 1; u3
 
 u32 fn_1_4A3EB0(void) { return ((Fn4A3E84Obj *)gLifePlayer)->f4; }
 
-void fn_1_4A3EC4(u32 arg0) { ((Fn4A3E84Obj *)gLifePlayer)->f5 = arg0; }
+void fn_1_4A3EC4(s32 arg0) { ((Fn4A3E84Obj *)gLifePlayer)->f5 = arg0; }
 
 u32 fn_1_4A3EDC(void) { return ((Fn4A3E84Obj *)gLifePlayer)->f5; }
 
@@ -2147,7 +2147,7 @@ void fn_1_4A3F1C(u32 arg0) { ((struct { u8 pad[0x68C0]; u32 a : 7; u32 f : 1; u3
 
 u32 fn_1_4A3F34(void) { return ((struct { u8 pad[0x68C0]; u32 a : 7; u32 f : 1; u32 b : 24; } *)gLifePlayer)->f; }
 
-extern u32 *LifeStats_GetPastCareer(void);
+extern void *LifeStats_GetPastCareer(void);
 u32 LifeStats_GetPastCareerStat(s32 arg0) {
     u32 r = 0;
     u32 *p = LifeStats_GetPastCareer();

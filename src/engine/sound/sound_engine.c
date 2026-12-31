@@ -3,10 +3,32 @@
 #include "engine/sound/kss_stream.h"
 #include "engine/sound/phrase_stream.h"
 #include "engine/sound/sound_director.h"
-#include "engine/sound/sound_engine.h"
 #include "engine/sound/sound_sequence.h"
 #include "engine/sound/sound_voice.h"
 #include "engine/sound/sound_work.h"
+#include "engine/sound/sound_heap.h"
+#include "engine/sound/sound_load.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 Commentary_CanSay(s32, s32, s32, s32);
+s32 SoundEngine_FindOrder(s32);
+s32 SoundEngine_GetMusic(s32);
+s32 SoundEngine_GetPlayState(s32);
+s32 SoundEngine_GetSoundType(s32);
+void SoundEngine_Init(void);
+s32 SoundEngine_PickChannels(s32, s32, s32, u32, s32, s32);
+void SoundEngine_PostOrder(s32, s32, s32, s32);
+void SoundEngine_RunChanges(void);
+s32 SoundEngine_RunCommand(s32, u16, s32);
+s32 SoundEngine_StartGroupSound(void *);
+void SoundEngine_StopGroupSounds(void);
+u16 SoundSeq_PlayFromGroup(void *, s32, s32);
+s32 Sound_IsSurroundMode(void);
+#ifdef __cplusplus
+}
+#endif
 extern void *lbl_801540F0[];
 extern s32 lbl_8031AC9C;
 M2C_UNK fn_800379E4(M2C_UNK, M2C_UNK);
@@ -37,8 +59,6 @@ typedef struct MemBlock {
     u32 magic;
     u8 pad14[0x2C];
 } MemBlock;
-void SoundHeap_InsertFree(MemBlock *);
-void SoundLoad_Update(s32);
 void SoundEngine_RunOrders(void);
 void fn_80027F60(void);
 void SoundEngine_RunEvents(void);
@@ -125,7 +145,6 @@ typedef struct Unk8023FD68 {
     s32 unk30;
     s32 unk34;
 } Unk8023FD68;
-extern u32 KssStream_GetPlayingPhrase(s32);
 
 typedef struct Unk80236930 {
     u8 unk0[4];
@@ -787,7 +806,6 @@ void SoundEngine_RunOrders(void) {
     } SndReq;
     extern volatile s32 lbl_8031ACC8;
     extern volatile s32 lbl_8031ACC4;
-    s32 SoundLoad_IsBusy(void);
     SndReq req;
     SndCmd *e;
 
@@ -1098,7 +1116,6 @@ static inline s32 stream8002873C(Req8002873C *req, u32 flags) {
     ((void (*)(u16, s32, u16))SoundEngine_RunCommand)((flags & 3) + 0x406, 0, 0x8000);
     return 0;
 }
-void KssStream_QueuePhrase(M2C_UNK, M2C_UNK);
 s32 Commentary_PickPhrase(void *);
 struct Req8002873C;
 s32 SoundEngine_StartBankSound(struct Req8002873C *);
@@ -1895,7 +1912,7 @@ void SoundEngine_PostOrder(s32 id, s32 a, s32 b, s32 c) {
 }
 #pragma pop
 
-void SoundEngine_PostChange(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
+void SoundEngine_PostChange(s32 arg0, s32 arg1, s16 arg2, s32 arg3) {
     s32 next;
     s32 index;
     Unk802418A8 *entry;
@@ -2104,7 +2121,6 @@ u16 SoundSeq_QueueGroupSound(void *arg0, s16 arg1, void *arg2, u32 arg3) {
     return *(u16 *)arg2;
 }
 #pragma optimize_for_size reset
-void KssStream_ClearQueues(s32, s32);
 M2C_UNK KssStream_StartFadeOutAll(s32, M2C_UNK, M2C_UNK);
 #define speech80029E58 (*(SndSpeech *)lbl_80242878)
 static inline s32 mode80029E58(s32 id, s32 mode) {
@@ -2850,7 +2866,6 @@ void SoundCmd_FadeOutKssFast(s32 arg0) {
 }
 
 void SoundCmd_ClearKss(s32 arg0, s32 arg1) {
-    void KssStream_ClearQueues(s32, s32);
     s32 idx = arg0 & 0xF;
 
     if (idx == 0) {
@@ -3058,7 +3073,6 @@ inline void *operator new(unsigned long, void *p) { return p; }
 #pragma cplusplus on
 #pragma inline_depth(4)
 /* Puts a free block back in the list of the heap, which is kept in the order of the addresses. */
-extern "C" void SoundHeap_InsertFree(MemBlock *block);
 
 #pragma cplusplus reset
 #pragma pop

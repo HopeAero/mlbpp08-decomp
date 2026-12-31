@@ -37,12 +37,11 @@ static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
 struct Obj4CCFCC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
-struct Pos4CD480 { f32 v[4]; };
 struct ScrollPos { f32 v[4]; } __attribute__((aligned(16)));
 /* A position filled by the call itself; the caller goes on with the pointer it returns. */
 struct EmptyPos { f32 v[4]; EmptyPos() {} } __attribute__((aligned(16)));
 #define newScrollPos(x, y) (((const ScrollPos &(*)(const EmptyPos &, f32, f32))Math_SetPoint)(EmptyPos(), x, y))
-extern "C" Pos4CD480 *Math_SetPoint(void *, f32, f32);
+extern "C" void Math_SetPoint(void *, f32, f32);
 #pragma cplusplus reset
 __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
     f32 *v = (f32 *)arg;
@@ -88,7 +87,7 @@ struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a;
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern s32 Pane_SetPos(void*);
+extern void Pane_SetPos(void *, void *);
 
 #pragma cplusplus on
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -507,7 +506,7 @@ struct Skill4CE938 {
     void *mark;
     u8 hasBack, hasName, hasMark;
 };
-extern "C" void LifeAbilityPlate_ShowPitch(Skill4CE938 *self, u8 kind, u8 a, s32 b, u8 c) {
+extern "C" void LifeAbilityPlate_ShowPitch(Skill4CE938 *self, u8 kind, u8 a, s32 b, s32 c) {
     
     if (self->hasBack == 0) {
         Screen_AttachNode(&self->back, (void *)self->iconStyle);
@@ -569,7 +568,7 @@ void LifeAbilityPlate_SetPitchLevel(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void LifeAbilityPlate_ShowGauge(void *arg0) {
+extern "C" void LifeAbilityPlate_ShowGauge(void *arg0, u8 arg1) {
     if (*((u8 *)arg0 + 0xCB2) != 0) {
         (*(Obj4CCFCC **)((u8 *)arg0 + 0xCAC))->vf10();
     }
@@ -582,13 +581,12 @@ void LifeAbilityPlate_SetGauge(void* arg0) {
     SeasonGauge_SetValue(*(void**)((u8*)arg0 + 0xCAC));
 }
 
-void LifeAbilityPlate_SetGaugeChange(void *arg0) {
+void LifeAbilityPlate_SetGaugeChange(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
     void SeasonChangeGauge_SetChange(void *);
     if (M2C_FIELD(arg0, u8 *, 0xCB2) != 0) {
         SeasonChangeGauge_SetChange(M2C_FIELD(arg0, void **, 0xCAC));
     }
 }
-void SeasonChangeGauge_StartChange(void*);
 void LifeAbilityPlate_StartGauge(void* arg0) {
     if (*((u8*)arg0 + 0xCB2) != 0) {
         SeasonChangeGauge_StartChange(*(void**)((u8*)arg0 + 0xCAC));
@@ -608,7 +606,6 @@ void LifeAbilityPlate_ResumeGauge(void *arg0) {
     SeasonChangeGauge_Resume(*(void **)((u8 *)arg0 + 0xCAC));
 }
 
-s32 SeasonChangeGauge_IsIdle(void*);
 s32 LifeAbilityPlate_IsGaugeDone(void* arg0) {
     if (*((u8*)arg0 + 0xCB2) != 0) {
         return SeasonChangeGauge_IsIdle(*(void**)((u8*)arg0 + 0xCAC));
@@ -627,7 +624,7 @@ s32 fn_1_4CED28(s32 arg0, int arg1) {
 
 void *fn_1_4CED80(void *arg0) {
     extern void *lbl_1_data_13F008[];
-    extern void fn_1_62FA00(void *);
+    extern void *fn_1_62FA00(void *);
     extern void fn_1_62FAB8(void *);
     void *obj = Memory_New(0x48);
     if (obj != NULL) {
@@ -643,11 +640,11 @@ void *fn_1_4CED80(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void fn_1_62FABC(void);
+extern "C" void fn_1_62FABC(void *);
 extern "C" void fn_1_62FAE4(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void *lbl_1_data_13EFCC[15] = {
     0, 0, (void *)LifeAbilityPlate_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

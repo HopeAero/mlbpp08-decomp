@@ -7,6 +7,7 @@
 #include "game/season/player_generator.h"
 #include "game/season/season_scenes.h"
 #include "game/season/season_setup_and_calendar.h"
+#include "game/season/season_dates.h"
 
 extern void* lbl_1_bss_22AB8[];
 extern void Finance_SetMonthlyItem(void *, s32, s32, s32);
@@ -181,7 +182,6 @@ extern u8 lbl_1_bss_1EC3C;
 extern void *gSeasonSettings;
 s32 Finance_CalcMatchPoints(s32, s32);
 extern s32 Season_IsSpringTraining(void *);
-extern s32 Season_IsPostseason(void *);
 
 /* Half price or one and a half times the price, depending on the current mode. */
 static inline s32 ScalePriceByMode(s32 price) {

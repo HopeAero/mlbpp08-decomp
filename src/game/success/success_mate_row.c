@@ -11,22 +11,24 @@
 #include "game/roster/player_sheet.h"
 #include "game/ui/form_icon.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/picture_group.h"
+#include "game/match/at_bat/broken_bat.h"
+#include "game/ui/batter_grade_row.h"
 
-extern s32 SurfBuilder_Clear();
+extern void SurfBuilder_Clear(void *);
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
 typedef void (*VF214AF8_0)(void *);
 typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
-extern void Player_Destroy(void *, int);
-extern void Picture_Load(void *, s32, u32);
+extern void *Player_Destroy(void *, s32);
+extern void Picture_Load(void *, s32, s32);
 extern u8 Player_GetTrajectory(u8 *);
-extern u8 Player_GetPower(u8 *);
-extern u8 Player_GetRunSpeed(u8 *);
-extern u8 Player_GetFielding(u8 *);
+extern u8 Player_GetPower(void *);
+extern u8 Player_GetRunSpeed(void *);
+extern u8 Player_GetFielding(void *);
 extern u8 Player_GetPitchSpeed(void *);
-extern u8 Player_GetPitchLevel(void *, int);
 extern void *lbl_1_data_53358[];
 extern void Player_Copy(void *);
 extern u8 *Text_GetLanguage(void);
@@ -45,7 +47,7 @@ public:
 
 #pragma cplusplus reset
 
-extern int SurfBuilder_Create(int);
+extern void *SurfBuilder_Create(s32);
 
 extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
@@ -60,15 +62,12 @@ extern s32 sprintf(char *, const char *, ...);
 extern s32 Pitch_KmhToMph(u8);
 extern void Picture_LoadKeepTextures(void *, s32, s32);
 extern void Player_SetMainPosition(void *, s32);
-extern void Player_SetSavedName(void *, void *);
 extern s32 Player_GetAbilityLevel(void *, s32);
 extern u16 SuccessMate_GetCharacter(u8 *arg0);
 extern u8 SuccessMate_GetCondition(u8 *arg0);
 extern void FormIcon_SetPlaying(void *, s32);
 extern void *PlayerPlate_New(void *, s32);
 extern void *FormIcon_New(void *, void *);
-extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, s32);
 u32 lbl_1_data_53030[6] = {
     0x4000D694, 0x4000D694, 0x4000D694, 0x4000D6DC, 0x4000D6DC, 0x4000D6DC,
 };
@@ -135,7 +134,7 @@ s16 lbl_1_data_53338[4] = { 0x11B, 0x11B, 0x11B, -1 };
 const u8 lbl_1_rodata_18508[6][2] = { { 1, 7 }, { 2, 8 }, { 3, 9 }, { 4, 10 }, { 5, 11 }, { 6, 12 } };
 const u8 lbl_1_rodata_18514[6][2] = { { 1, 7 }, { 6, 12 }, { 5, 11 }, { 4, 10 }, { 3, 9 }, { 2, 8 } };
 
-extern u8 Player_GetThrowingHand(u8 *);
+extern u8 Player_GetThrowingHand(void *);
 extern s32 Ability_GetLetter(s32, u16);
 extern void PositionBadge_SetPosition(void *, u8);
 extern u32 SuccessMate_IsUsed(void *);
@@ -286,7 +285,7 @@ void* SuccessPlayer_Destroy(void* arg0, int arg1) {
 
 #pragma dont_inline on
 /* Destroys the record of a team mate. */
-void* SuccessMate_Destroy(register void* arg0, register int arg1) {
+void* SuccessMate_Destroy(register void* arg0, s32 arg1) {
     if (arg0 != 0) {
         SuccessPlayer_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -527,7 +526,7 @@ extern "C" void SuccessMateRow_Build(void *arg0) {
 extern void *SuccessMateRow_Create(void *, s32, s32, s32, s32);
 extern void Screen_AttachNode(void *, s32);
 extern s32 SuccessPlayer_Create(s32 arg0);
-extern void* SuccessMate_Destroy(void* arg0, int arg1);
+extern void *SuccessMate_Destroy(void *, s32);
 extern void* SuccessPlayer_Destroy(void* arg0, int arg1);
 /* Gives the condition of a team mate or of the player. */
 u8 SuccessMate_GetCondition(u8 *arg0) {
@@ -807,9 +806,9 @@ extern "C" void SuccessMateRow_DrawAbilities(u8 *arg0, s32 arg1) {
 
 extern void SuccessMateRow_Build(void *);
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 const f32 lbl_1_rodata_18548[2] = { 0.0f, 1.0f };
 void *lbl_1_data_53358[16] = {
     0, 0, (void *)SuccessMateRow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,

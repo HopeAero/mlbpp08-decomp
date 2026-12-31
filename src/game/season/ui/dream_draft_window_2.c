@@ -12,18 +12,13 @@
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
 extern s32 lbl_1_data_149FF0[];
-struct Sub57191C { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); };
-struct Obj57191C {
-    virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    char pad[0xE0]; Sub57191C *mE4; s32 mE8; Sub57191C *mEC; s32 mF0;
-};
 struct Obj571728 {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
     virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
     virtual void v50(s32, s32, s32);
 };
-extern "C" void SeasonAnimatedPicture_StartAnimation(Obj57191C *);
+extern "C" void SeasonAnimatedPicture_StartAnimation(void *);
 extern "C" f32 TimedValue_GetProgress(u8 *);
 #pragma cplusplus reset
 extern void *lbl_1_data_14A008[];
@@ -70,7 +65,7 @@ public:
     Unk571Del *m_EC;
 };
 extern "C" void Pane_Create(void);
-extern "C" void Pane_Destroy(void *, s32);
+extern "C" void *Pane_Destroy(void *, s32);
 #pragma cplusplus reset
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
@@ -110,7 +105,6 @@ extern struct Data148238 { s32 pad[4]; s32 a[12]; s32 b[0x28]; s32 c[8]; s32 d[8
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -326,7 +320,6 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma optimize_for_size on
 
 #pragma cplusplus on
@@ -350,14 +343,14 @@ extern "C" int TimedValue_Destroy(int arg0, int arg1);
 extern "C" void TimedValue_Start(u8 *arg0, f32 f1, f32 f2, f32 f3);
 extern "C" void TimedValue_StartTimer(Obj571478 *arg0, f32 arg1);
 extern "C" void SeasonAnimatedPicture_PlaceSelectedArtwork(void);
-extern "C" void SeasonAnimatedPicture_Draw(void);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
+extern "C" void SeasonAnimatedPicture_Draw(void *);
+extern "C" s32 Pane_TryCast(s32, void *, s32 *);
+extern "C" void Pane_GetLocalRect(f32 *);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
+extern "C" void Pane_ClearChanged(void *);
+extern "C" void Pane_StartClip(void *);
+extern "C" void Pane_EndClip(void *);
 extern const u8 lbl_1_rodata_3A028[8];
 extern const s32 lbl_1_rodata_3A030[2];
 extern const u8 lbl_1_rodata_3A038[8];

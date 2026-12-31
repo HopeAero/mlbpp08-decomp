@@ -18,8 +18,6 @@ void ModelDetail_InitLimits(void) {
 __declspec(section ".ctors") static void (*const ModelDetail_InitLimits_ctor)(void) = ModelDetail_InitLimits;
 
 
-extern void ModelDetail_Destroy(void);
-extern void ModelDetail_RunStep(void);
 extern s32 lbl_1_data_24B1C[1];
 extern s32 lbl_1_data_24B20[2];
 void *lbl_1_data_24B04[3] = { 0, (void *)0xffffffff, (void *)fn_1_15678C };

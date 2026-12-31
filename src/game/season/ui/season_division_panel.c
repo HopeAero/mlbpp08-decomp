@@ -36,7 +36,9 @@
 #include "game/season/ui/trade_panel.h"
 #include "game/season/ui/unsigned_players_panel.h"
 #include "game/ui/number_text.h"
-int PlaceNumberHolder_Set();
+#include "game/league/league_flow.h"
+#include "game/quick_play/mini_match_pitch.h"
+#include "game/ui/batter_grade_row.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -66,7 +68,6 @@ typedef struct OptionsTab {
 /* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-void Math_ClearVec4(void *);
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
 struct VObj670C34 {
@@ -105,14 +106,13 @@ extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-extern void DayTasks_IsBusy(void *);
 extern void *lbl_1_data_15DC58[];
 extern void QueuedMessage_GetId(void);
 extern s32 fn_1_67CAFC();
 extern void MessageQueue_RemoveFirst(void *);
 extern void SeasonMessageList_Begin(void *, void *);
-extern void SeasonMessageListIter_Get(void *);
-extern void SeasonMessageListIter_Next(void *);
+extern void *SeasonMessageListIter_Get(void *);
+extern void *SeasonMessageListIter_Next(void *);
 extern void SeasonMessageList_End(void *, void *);
 extern s32 SeasonMessageListIter_NotEqual(void *, void *);
 #pragma cplusplus on
@@ -122,7 +122,7 @@ extern void FaderHolder_Init(int *, int);
 struct Rod8_67D { u32 a, b; };
 extern void *lbl_1_data_15DC88[];
 extern void *lbl_1_data_15DCB8[];
-extern void InsertPanel_GetParent(void);
+extern s32 InsertPanel_GetParent(void *);
 extern void *Window_New(void);
 extern void WindowHolder_Set(void *, void *);
 extern void *WindowHolder_Access(void *);
@@ -167,11 +167,11 @@ public:
     virtual void vf10(int);
 };
 #pragma cplusplus reset
-extern void PictureHolder_Destroy(void *, int);
-extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
+extern void *PictureHolder_Destroy(void *, s32);
+extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
 typedef struct Unk2B200 { s32 a; s32 b; } Unk2B200;
-void InsertPanel_LoadFiles(void *, Unk2B200 *);
+void InsertPanel_LoadFiles(void *, void *);
 void InsertPanel_SetStepDone(void *arg0, s32 arg1);
 #pragma cplusplus on
 struct VObj67D {
@@ -216,7 +216,7 @@ typedef struct AbilityReview {
     s32 highRank;
 } AbilityReview;
 
-extern void WindowHolder_Destroy(void *, int);
+extern void *WindowHolder_Destroy(void *, s32);
 extern void WindowHolder_Init(void *, int);
 #pragma cplusplus on
 struct VObj168 {
@@ -315,7 +315,6 @@ struct Obj67C9DC {
     VObj168 *tgt;
 };
 #pragma cplusplus reset
-extern s32 Script_GetArg(void *, s32);
 void* SeasonMessage_GetQueue(void);
 
 #define N_COLOR(n) (*(s32 *)((n) + 0x148))
@@ -324,7 +323,7 @@ void* SeasonMessage_GetQueue(void);
 #define N_R(n) (*(u8 **)((n) + 0x154))
 
 extern void* lbl_1_data_15DD18[14];
-extern void MessageQueue_Create(void*);
+extern void *MessageQueue_Create(void *);
 extern void *Season_GetCalendar(void);
 typedef struct Unk8003E330 {
  void* unk0;
@@ -421,7 +420,6 @@ s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
 
-extern void YesNoWindow_Open(void *, s32, s32);
 
 extern void NumberText_SetValue(void *, s32, s32, s32);
 
@@ -476,7 +474,7 @@ extern s32 lbl_1_data_158288[4][17];
 #pragma dont_inline on
 
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-void SeasonLayout_GetPicturePosition(void *, s32, s32);
+void SeasonLayout_GetPicturePosition(void *, void *, s32);
 void Pane_SetPos(void *, void *);
 void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 s32 Rect_GetHeight(void *);
@@ -509,7 +507,7 @@ extern "C" s32 fn_1_605828(void);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
+extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
 #pragma cplusplus reset
@@ -579,7 +577,6 @@ extern s32 Input_IsAcceptPressed(s32);
 
 
 
-void Math_ClearVec4(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -695,7 +692,6 @@ extern s32 Season_GetToday(void);
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void *Season_GetCalendar(void);
 extern "C" s32 Season_CountDivisionTeams(s32, s32);
-extern "C" void Math_ClearVec4(void *);
 extern "C" s32 Season_GetLastSeasonIndex(void *);
 extern "C" s32 *Standings_GetDivisionRow(u8, s32, s32);
 extern "C" s32 StandingsRow_GetTeam(void *);
@@ -1069,7 +1065,7 @@ typedef struct RosterItem664 {
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
+extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
 #pragma cplusplus reset
@@ -1257,11 +1253,11 @@ extern u8 *Arrange_GetSlot(s32);
 extern void TeamGrid_SetCursorInUse(void *, s32);
 void (fn_1_66B5F4)(u8 *p) {
     extern int TeamGrid_IsAtTop(void *);
-    extern int TeamGrid_MoveUp(void *);
+    extern void *TeamGrid_MoveUp(void *);
     extern int TeamGrid_IsAtBottom(void *);
-    extern int TeamGrid_MoveDown(void *);
-    extern int TeamGrid_MoveLeft(void *);
-    extern int TeamGrid_MoveRight(void *);
+    extern void *TeamGrid_MoveDown(void *);
+    extern void *TeamGrid_MoveLeft(void *);
+    extern void *TeamGrid_MoveRight(void *);
     extern int TeamGrid_GetTeam(void *, int);
     extern int Arrange_IsSlotUsed(int);
     if (Input_IsUpPressed(0) != 0) {
@@ -1587,7 +1583,7 @@ extern void PictureHolder_Init(void *, int);
 extern void *lbl_1_data_15D848[];
 
 #pragma cplusplus on
-extern "C" s32 TeamNameHolder_Set(...);
+extern "C" void TeamNameHolder_Set(void *, void *);
 struct V67B884 { s32 a[4]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
@@ -1608,8 +1604,6 @@ static s32 rowRect_67BFFC[2] = { 0x400001C4, 0x400001C8 };
 s32 cardPos_67BFFC[2] = { 0x40000130, 0x4000012C };
 s32 iconPos_67BFFC[4] = { 0x40000134, 0x40000138, 0x4000013C, 0x40000128 };
 typedef V67BFFC (*Pos67BFFC)(s32, s32);
-extern "C" void SeasonTeamCellHolder_Set(void *, void *);
-extern "C" s32 SeasonTeamCellHolder_Access(...);
 extern "C" void NumberTextHolder_Set(void *, void *);
 /* Creates the rows, emblems and figures in the division panel. */
 extern "C" void SeasonDivisionPanel_Build(S67BFFC *self) {
@@ -1656,7 +1650,7 @@ extern "C" void SeasonDivisionPanel_Build(S67BFFC *self) {
 #pragma cplusplus on
 extern "C" s32 TeamRecord_GetWins(...);
 extern "C" s32 Standings_GetRowPlace(...);
-extern "C" s32 TeamName_ShowTeam(...);
+extern "C" void TeamName_ShowTeam(void *, s32);
 struct O67C390 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 struct S67C390 { u8 pad0[0xDC]; s32 dc; void *e0; void *e4[7]; void *m100[7]; void *m11c[7]; void *m138[7][3]; void *m18c[7]; };
 extern s32 lbl_1_data_15D820;
@@ -1713,7 +1707,7 @@ extern void InsertHost_Create(void*);
 /* Initializes the flags panel used by the season preview. */
 Unk8003E330* SeasonInserts_Create(Unk8003E330* arg0) { InsertHost_Create(arg0); arg0->unk0 = ((u8 *)lbl_1_data_15DBA0); return arg0; }
 
-extern void InsertHost_Destroy(void*, int);
+extern void *InsertHost_Destroy(void *, s32);
 /* Destroys the preview flags panel through its base panel destructor. */
 void* SeasonInserts_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { InsertHost_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
@@ -1760,11 +1754,11 @@ void* fn_1_67C804(void* arg0, void* arg1) {
 #pragma pop
 
 extern void *lbl_1_data_15DC10[];
-extern void SpeechWindow_Create(void*);
+extern void *SpeechWindow_Create(void *);
 /* Initializes the speech window used during season matches. */
 Unk8003E330* SeasonSpeechWindow_Create(Unk8003E330* arg0) { SpeechWindow_Create(arg0); arg0->unk0 = ((u8 *)lbl_1_data_15DC10); return arg0; }
 
-extern void SpeechWindow_Destroy(void*, int);
+extern void *SpeechWindow_Destroy(void *, s32);
 /* Destroys the speech window used during season matches. */
 void* SeasonSpeechWindow_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { SpeechWindow_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
@@ -1961,7 +1955,6 @@ extern "C" void *SeasonDayTasks_New(void *arg0) {
 }
 #pragma cplusplus reset
 
-void Season_RunDayEvents(void *);
 s32 Season_GetYesterday(void *);
 void *Season_GetCalendar(void);
 s32 Season_IsPeriodEnd(s32, s32, s32);
@@ -2013,7 +2006,7 @@ void *DayAdvanceFade_Create(void *arg0, int arg1, int arg2) {
 }
 #pragma dont_inline reset
 
-extern void InsertPanel_Destroy(void *, int);
+extern void *InsertPanel_Destroy(void *, s32);
 extern void *FaderHolder_Destroy(void *, int);
 extern void FaderHolder_Set(void *, void *);
 /* Cleans up the day-advance fade and its pictures. */
@@ -2154,7 +2147,7 @@ void* SeasonMessageQueue_Create(void* arg0) {
     return result;
 }
 
-extern void MessageQueue_Destroy(void*, int);
+extern void *MessageQueue_Destroy(void *, s32);
 /* Destroys the travel notice list through the base list destructor. */
 void* SeasonMessageQueue_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { MessageQueue_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
@@ -2211,34 +2204,33 @@ void *SeasonMessageQueue_CreateDetails(void) {
     return p;
 }
 
-extern void Season_RunNightEvents(void);
 extern void InsertPanel_StepNone(void);
-extern void InsertPanel_StepEnter(void);
+extern void InsertPanel_StepEnter(u8 *);
 extern void InsertPanel_StepShown(void);
 extern void InsertPanel_StepLeave(void);
 extern void InsertPanel_StepDone(void);
-extern void InsertPanel_FreeFiles(void);
-extern void InsertPanel_TurnPage(void);
-extern void InsertPanel_IsStepDone(void);
+extern void InsertPanel_FreeFiles(u8 *);
+extern void InsertPanel_TurnPage(u8 *);
+extern u8 InsertPanel_IsStepDone(void *);
 extern void fn_1_5E2AC4(void);
-extern void fn_1_5E2AC8(void);
-extern void fn_1_5E2AF0(void);
-extern void AllStarVotesPanel_New(void);
+extern s32 fn_1_5E2AC8(void);
+extern s32 fn_1_5E2AF0(void);
+extern void *AllStarVotesPanel_New(void *, void *, void *);
 extern void SpeechWindow_Update(void);
-extern void SpeechWindow_End(void);
-extern void fn_1_5E44A8(void);
-extern void Script_RunCommand(void);
-extern void Script_NextCommand(void);
-extern void Script_UpdateCommand(void);
-extern void FreeAgentSigningsPanel_New(void);
-extern void fn_1_5E8E18(void);
-extern void fn_1_5E8E20(void);
-extern void fn_1_5E8E28(void);
-extern void fn_1_5E8E30(void);
-extern void fn_1_5E8E38(void);
-extern void fn_1_5E8E40(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void SpeechWindow_End(void *);
+extern void fn_1_5E44A8(u8 *);
+extern void Script_RunCommand(void *);
+extern void Script_NextCommand(void *);
+extern void Script_UpdateCommand(void *);
+extern void FreeAgentSigningsPanel_New(void *, s32, s32);
+extern void *fn_1_5E8E18(void *);
+extern void *fn_1_5E8E20(void *);
+extern void *fn_1_5E8E28(void *);
+extern void *fn_1_5E8E30(void *);
+extern void *fn_1_5E8E38(void *);
+extern void *fn_1_5E8E40(void *);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 extern char lbl_1_data_15DBE8[32];
 void *lbl_1_data_15D848[34] = {
     0, 0, (void *)SeasonDivisionPanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,

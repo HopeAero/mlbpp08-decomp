@@ -802,9 +802,6 @@ extern s32 Lineup_FindBestStarter(u8 *, s32, u32, u8, u8 *);
 
 #pragma function_align reset
 
-extern s32 Traits_GetDayGame(void *);
-extern s32 Traits_GetNightGame(void *);
-extern s32 Traits_GetRain(void *);
 /* Moves a player's form one step by chance, by how he does in day games, night games and rain. */
 void Lineup_AdjustCondition(Slot3125F4 *arg0) {
     if (arg0->unk3 < 5 && !arg0->f18) {
@@ -1319,7 +1316,6 @@ s32 Lineup_RatePitcher(u8 *arg0) {
 #pragma fp_contract on
 /* Rates a player as a catcher. */
 s32 Lineup_RateCatcher(u8 *arg0) {
-    extern s32 Traits_HasBlocker(void *);
     s32 v = arg0[0x75] * 20 + arg0[0x76] * 10;
     s32 r;
     v += arg0[0x77] * 20;

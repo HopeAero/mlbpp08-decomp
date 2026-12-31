@@ -13,6 +13,7 @@
 #include "game/season/ui/talk_panel.h"
 #include "game/season/ui/team_player_info_list.h"
 #include "game/ui/scroll_window.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 struct SeasonDayTask {
@@ -91,9 +92,9 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void EventPanel_Create();
 extern void EventPanel_Destroy(void *, int);
-extern void WindowHolder_Destroy();
-extern void WindowHolder_Init();
-extern void PictureHolder_Destroy();
+extern void *WindowHolder_Destroy(void *, s32);
+extern void WindowHolder_Init(void *, s32);
+extern void *PictureHolder_Destroy(void *, s32);
 extern void *lbl_1_data_1529A8[];
 void *DraftPicksPanel_Create(void *arg0, int arg1, int arg2);
 
@@ -200,11 +201,9 @@ __declspec(section ".rodata") static P5E73AC k20 = { 0x40000090, 0x40000094 };
 __declspec(section ".rodata") static P5E73AC k28 = { 0x40000080, 0x40000084 };
 __declspec(section ".rodata") static Q5E73AC k30 = { { { 0x40000070, 0x40000078 }, { 0x40000074, 0x4000007C } } };
 __declspec(section ".rodata") static C5E73AC kc = { { 1, 0, 1 } };
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void WindowHolder_Set(void *, void *);
-extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, s32);
+extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, void *);
 extern "C" void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 extern "C" void PictureHolder_Set(void *, void *);
@@ -294,7 +293,7 @@ u8 TalkCall_IsDone(void *p) {
 
 void TalkCall_SetDone(void *arg0, u8 arg1) { *((u8 *)arg0 + 0x35) = arg1; }
 
-void fn_1_5E7784(void) {
+void fn_1_5E7784(void *arg0) {
 }
 
 void *TalkCalls_Create(void *arg0) {
@@ -346,8 +345,8 @@ extern "C" void TalkCalls_IsDone(V5E7870 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void TalkPanel_StepEnter(void);
-extern void TalkPanel_TurnPage(void);
+extern void TalkPanel_StepEnter(void *);
+extern void TalkPanel_TurnPage(void *);
 void *lbl_1_data_1529A8[24] = {
     0, 0, (void *)DraftPicksPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update, (void *)UpdateTask_End_4B1C,
     (void *)DraftPicksPanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter, (void *)TalkPanel_StartLeave,

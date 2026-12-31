@@ -14,8 +14,11 @@
 #include "game/success/success_char_make.h"
 #include "game/success/success_game_over.h"
 #include "game/success/success_window.h"
+#include "engine/2d/palette_anim.h"
+#include "game/match/game_root.h"
+#include "game/success/success_faces.h"
 extern void SuccessCharMake_ListFormGroups(u8 *arg0);
-extern void *SuccessPage_CreateButton(void *, void *, void *, u32, s32);
+extern void *SuccessPage_CreateButton(void *, void *, void *, void *, void *);
 extern void SuccessCharMake_OpenPage(void *);
 #pragma cplusplus on
 struct VObj1C068C {
@@ -278,8 +281,6 @@ extern void* SuccessGameOver_Destroy(void* arg0, int arg1);
 extern void SuccessGameOver_DestroyParts(void *arg0);
 extern void SuccessGameOver_Release(void);
 extern s32 SuccessGameOver_Update(void *arg0);
-extern void SuccessPage_Release(void);
-extern void SuccessPage_Update(void);
 
 /* Sets up the Game Over scene, with the uniform of the team he plays in. */
 void *SuccessGameOver_Create(void *arg0, void *arg1) {
@@ -365,9 +366,9 @@ s32 SuccessGameOver_Update(void *arg0) {
 }
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" void Fade_StartTo(f32);
+extern "C" s32 Fade_StartTo(f32);
 extern "C" void Fade_SetFrames(s32);
-extern "C" void Fade_StartCover(void);
+extern "C" s32 Fade_StartCover(void);
 extern "C" void Button_SetPicture(void *, s32, void *);
 extern u32 lbl_1_data_45698[];
 #pragma cplusplus reset
@@ -460,7 +461,7 @@ extern "C" int SuccessGameOver_PlayPictures(void *arg0) {
 
 #pragma cplusplus on
 extern u32 lbl_1_data_45668[];
-extern "C" void Fade_StartUncover(void);
+extern "C" s32 Fade_StartUncover(void);
 extern "C" f32 Fade_GetOpacity(void);
 extern "C" void *Picture_AddFromFile(void *arg0, void *arg1, void *arg2, s16 *arg3);
 #pragma dont_inline on
@@ -531,9 +532,9 @@ void SuccessGameOver_Release(void) {
 }
 
 #pragma cplusplus on
-extern "C" s32 Player_SetBirthDay(...);
-extern "C" s32 Player_SetBirthMonth(...);
-extern "C" s32 Player_SetBirthYear(...);
+extern "C" void Player_SetBirthDay(void *, u32);
+extern "C" void Player_SetBirthMonth(void *, u32);
+extern "C" void Player_SetBirthYear(void *, u32);
 /* Deletes the pictures of the Game Over scene. */
 extern "C" void SuccessGameOver_DestroyParts(void *arg0) {
     class V {
@@ -636,16 +637,16 @@ void *SuccessCharMake_Open(void *arg0, void *arg1) {
 #pragma cplusplus on
 extern "C" void SuccessCharMake_ListForms(u8 *arg0, s32 arg1);
 
-extern "C" void fn_1_779FC(u8 *, s32);
+extern "C" void fn_1_779FC(void *, u32);
 extern "C" void Player_SetAccessory2(u8 *, s32);
 extern "C" void Player_SetAccessory1(u8 *, s32);
-extern "C" void Player_SetGloveColor(u8 *, s32);
+extern "C" void Player_SetGloveColor(void *, u32);
 extern "C" void Player_SetBatType(u8 *, s32);
-extern "C" void Player_SetRecordTeam(u8 *, s32);
+extern "C" void Player_SetRecordTeam(void *, u8);
 extern "C" void Player_SetMainPosition(u8 *, s32);
 extern "C" void Player_SetThrowingHand(u8 *, s32);
 extern "C" void Player_SetBattingSide(u8 *, s32);
-extern "C" void Player_SetSkinColor(u8 *, s32);
+extern "C" void Player_SetSkinColor(void *, u32);
 extern "C" void Player_SetRoleAptitude(u8 *, u8, u8);
 extern "C" s32 Team_GetByListPlace(s32);
 /* Sets up the making of the player: a plain player and the lists of what can be chosen. */
@@ -721,7 +722,6 @@ void *SuccessCharMake_Destroy(void *arg0, int arg1) {
 
 /* Forgets the player's model when it closes. */
 void SuccessCharMake_ForgetChild(void *arg0, void *arg1) {
-    extern s32 fn_1_B84E0(void *);
     extern void *Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         if (Task_GetCaller() == M2C_FIELD(arg0, void **, 0x60)) {
@@ -773,7 +773,6 @@ s32 SuccessCharMake_LoadFiles(void *arg0) {
 /* Builds the screen with the player's model and starts bringing it in. */
 s32 SuccessCharMake_StartEntry(void *arg0) {
     extern void SuccessCharMake_Build(void *);
-    extern void *SuccessModel_Open(void *, s32, s32, void *);
     extern u32 SuccessCharMake_Slide(void *, s32);
     extern const s32 lbl_1_rodata_14E18[];
     extern u8 lbl_1_bss_BA58[232];
@@ -837,7 +836,6 @@ s32 SuccessCharMake_WaitExit(void *arg0) {
 /* Closes the screen and chooses the next phase: the story, or back to the start. */
 s32 SuccessCharMake_Close(void *arg0) {
     extern s32 gSuccessPhase;
-    extern void fn_800224D4(void *, int);
     s32 v;
     if (M2C_FIELD(arg0, s8 *, 0x24A) > 0 && Fade_IsRunning() != 0) {
         return 0;

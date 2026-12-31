@@ -15,6 +15,9 @@
 #include "game/anim/character_view_anim.h"
 #include "game/model/character_view.h"
 #include "game/model/model.h"
+#include "game/mii/mii_teams.h"
+#include "game/model/model_set.h"
+#include "game/system/quat.h"
 #pragma cplusplus on
 extern "C" void Vec_AddSelf(void *, void *);
 #pragma cplusplus reset
@@ -56,11 +59,9 @@ static inline void advance115034(S115034 *p) {
     }
 }
 extern void DirectionalLight_Destroy(void *);
-extern void ModelSet_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void AmbientLight_Destroy(void *, int);
 extern void Camera_Destroy(void *, int);
-extern void ModelSet_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Screen_AttachNode(void *, s32);
 
@@ -385,7 +386,7 @@ static inline f32 *Vec4f_Set10612C(f32 *v, const f32 &x, const f32 &y, const f32
 }
 
 extern "C" void Camera_SetMode(void *, s32);
-extern "C" void Camera_SetEye(void *, f32 *);
+extern "C" void Camera_SetEye(void *, void *);
 extern "C" void Camera_SetTarget(void *, f32 *);
 extern "C" void Camera_SetUp(void *, f32 *);
 extern "C" void Camera_SetFov(void *, f32);
@@ -811,9 +812,7 @@ static void lean14C794(f32 *v) {
 }
 
 extern void *lbl_1_data_1EB88[];
-extern void *CharacterViewModel_Create(void *);
-extern void ModelNode_Init(void *);
-extern void Quat_Create(void *);
+extern void *ModelNode_Init(void *);
 
 /* Prepares the scene that shows a single character: camera, lights, pieces, model and its objects. */
 void *CharacterView_Construct(void *arg0) {
@@ -935,9 +934,9 @@ struct Actor14CB60 {
     virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(f32); virtual void vf48(); virtual void vf4C();
     virtual void vf50(); virtual void vf54(); virtual void vf58(void *);
 };
-extern "C" void Node_SetColor(void *, f32 *);
+extern "C" void Node_SetColor(void *, void *);
 extern "C" void Vec_NormalizeSelf(void *);
-extern "C" void ModelSet_Init(void *, void *, s32);
+extern "C" s32 ModelSet_Init(void *, void *, void *);
 extern "C" void Model_SetLoadsOwnFiles(void *, s32);
 extern "C" void ModelNode_SetRenderState(void *, void *);
 static inline f32 *setVec14CB60(f32 *v, f32 x, f32 y, f32 z, f32 w) {
@@ -1141,7 +1140,6 @@ static f32 lbl_1_data_1DC18[][7] = {
     { 0.0f, 8.5f, 102.0f, 0.0f, 8.5f, 0.0f, 0.38397247f },
     { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f }
 };
-extern "C" void CharacterView_SetPose();
 static struct {
     f32 values[41];
     const u8 *targets[10];
@@ -1187,7 +1185,7 @@ static V3_11AA64 s_14D270_step0 = STEP(CharacterView_WaitMotion), s_14D270_step1
 static V3_11AA64 s_14D270_step3 = STEP(CharacterView_UpdateFlyingBat), s_14D270_step4 = STEP(CharacterView_WaitThrowMotion), s_14D270_step5 = STEP(fn_1_14DE24);
 #pragma explicit_zero_data reset
 extern "C" u8 *gGraphics;
-extern "C" void Pane_SetRect(void *, f32 *);
+extern "C" void Pane_SetRect(void *, void *);
 /* Fits the scene to its frame on screen: clips to it and moves the camera so the character stays in its middle. */
 extern "C" void CharacterView_FitFrame(void *arg0) {
     u8 *p = (u8 *)arg0;
@@ -1232,9 +1230,6 @@ void fn_1_14D06C(void) {
 #pragma cplusplus on
 struct SeqStep14D070 { SeqOwnerStFn fn; const char *name; };
 static inline void run14D070(void *owner, SeqStep14D070 *step) { (((SeqOwnerSt *)owner)->*(step->fn))(); }
-extern "C" void CharacterViewAnim_Update(void *);
-extern "C" s32 Model_IsFaceReady(void *);
-extern "C" s32 Model_IsUniformReady(void *);
 typedef struct Names14D070 { V3_11AA64 v; s32 pad; V3_11AA64 w; s32 pad2; } Names14D070;
 __declspec(section ".rodata") static Names14D070 s_names14D070 = { { 0, 0, 0 }, (s32)lbl_1_data_1EB08, { 0, 0, 0 }, (s32)lbl_1_data_1EB0C };
 /* Each frame of the scene: once everything is loaded the character is shown, then it runs its current step. */
@@ -1281,8 +1276,7 @@ void CharacterView_PlaceObjects(u8 *arg0) {
     Node3D_SetLocalMatrix(arg0 + 0x4680, d);
 }
 #pragma cplusplus on
-extern "C" void Model_GetBonePosition(void *, void *, s32);
-extern "C" f32 Vec_GetLength(f32 *);
+extern "C" f32 Vec_GetLength(void *);
 /* Runs the current step of the scene and turns the character the way its hips look. */
 typedef struct Names14D270 {
     Step23D38 s[6];
@@ -1373,18 +1367,12 @@ extern "C" void CharacterView_StartThrow(Host14D630 *arg0) {
         arg0->sm.count[i] = 0;
     }
 }
-extern "C" void Quat_Normalize(void *);
 #pragma cplusplus on
 #pragma function_align 4
-extern "C" s32 CharacterViewAnim_IsReleaseFrame(void *);
 extern "C" f32 *Model_GetRotation(void *);
-extern "C" void *Mtx_RotateXYZVec(void *, f32 *);
-extern "C" void Mtx_MultVec4(f32 *, void *, f32 *);
+extern "C" void Mtx_MultVec4(f32 *, void *, void *);
 extern "C" void *Node3D_GetLocalMatrix(void *);
-extern "C" void Mtx_GetTranslation(f32 *, void *);
-extern "C" void Quat_FromMatrix(void *, void *);
 extern "C" void *Mtx_MakeRotationY(void *, f32);
-extern "C" void Quat_FromAxisAngle(void *, f32 *, f32);
 struct Mtx14D7B0 { u32 m[12]; };
 /* The bat leaves the hand: takes where it was going from the camera and gives it a flight and a spin. */
 extern "C" void CharacterView_ThrowBat(u8 *p) {
@@ -1461,9 +1449,6 @@ extern "C" void CharacterView_ThrowBat(u8 *p) {
 }
 #pragma function_align reset
 #pragma cplusplus reset
-extern "C" void Quat_Multiply(void *, void *, void *);
-extern "C" void Quat_ToMatrix(void *, void *);
-extern "C" void Mtx_SetTranslation(void *, void *);
 #pragma cplusplus on
 typedef f32 Vec14DACC[4] __attribute__((aligned(16)));
 struct VecS14DACC { f32 x, y, z, w; } __attribute__((aligned(16)));
@@ -1496,7 +1481,6 @@ extern "C" void CharacterView_UpdateFlyingBat(u8 *p) {
 }
 #pragma cplusplus reset
 
-extern "C" void Quat_Normalize(void *);
 extern "C" void Vec_AddSelf(void *, void *);
 #pragma cplusplus reset
 /* Waits for the moment of the motion in which the object is let go. */
@@ -1597,7 +1581,6 @@ extern "C" {
 
 #pragma optimize_for_size reset
 
-extern void Model_GetBonePosition(void *, void *, s32);
 
 void *lbl_1_data_1EB88[8] = {
     0, 0, (void *)CharacterView_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)CharacterView_RunStep,

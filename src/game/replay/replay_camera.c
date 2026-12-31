@@ -6,6 +6,9 @@
 #include "game/replay/replay.h"
 #include "game/stadium/ballpark.h"
 #include "game/stadium/stadium.h"
+#include "game/match/play_camera.h"
+#include "game/replay/replay_mix.h"
+#include "game/system/mode_checks_and_memory.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -229,9 +232,6 @@ struct ReplayCamera_52B240 {
     s32 placeTime;
 };
 extern "C" {
-void ReplayShots_Clear(void *);
-void ReplayShots_Add(void *, s32);
-void ReplayShots_Shuffle(void *);
 s16 ReplayShots_Get(void *, s32);
 }
 /* fills the list of shots allowed for this play, shuffles it and takes one for the pitch and another for the hit */
@@ -304,7 +304,6 @@ extern "C" void ReplayCamera_Update(Obj52B510 *arg0, s32 arg1, s32 arg2) {
 }
 
 extern void *gCutIn;
-extern "C" void Replay_RestoreCamera(void *, void *);
 extern "C" void ReplayCamera_FollowRecorded(void *arg0, void *arg1) {
     u8 *p;
     u16 b;
@@ -345,13 +344,9 @@ u8 choosePitch_52B61C, lbl_1_bss_1E7A1;
 static u8 pitchChoice_52B61C, hitChoice_52B61C;
 static u8 holdPos_52B61C, holdTarget_52B61C, holdZoom_52B61C;
 extern "C" {
-void Replay_GetManPlace(const s16 *__restrict, f32 *__restrict);
-void Replay_GetObjectPlace(const s16 *__restrict, f32 *__restrict);
 f32 *PlayCamera_GetPlace(u8 *, f32 *, u8);
-f32 *PlayCamera_GetReplayTarget(u8 *, f32 *, u8);
-f32 PlayCamera_GetReplayZoom(u8 *, u8);
 void ReplayCamera_FollowTarget(ReplayCamera_52B240 *, View_52B61C *__restrict, s32);
-void Camera_SetEye(void *, f32 *);
+void Camera_SetEye(void *, void *);
 void Camera_SetFov(void *, f32);
 f64 atan2(f64, f64);
 }
@@ -873,7 +868,6 @@ extern "C" void ReplayCamera_ChangeHitShot(ReplayCamera_52B240 *self, Vec_52B240
 #pragma opt_lifetimes reset
 #pragma cplusplus reset
 
-extern void fn_1_295304(void);
 void *gReplayCameraSteps[12] = {
     0, (void *)0xffffffff, (void *)ReplayCamera_FollowRecorded, 0, (void *)0xffffffff, (void *)ReplayCamera_RunShots, 0, (void *)0xffffffff,
     (void *)ReplayCamera_WaitCutIn, 0, (void *)0xffffffff, (void *)fn_1_295304

@@ -18,6 +18,11 @@ typedef struct Obj541 { void **vt; } Obj541;
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/page_scroll_list.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/menu/team_picker.h"
+#include "game/season/day_simulator.h"
+#include "game/season/player_generator.h"
+#include "game/ui/batter_grade_row.h"
 extern void *PlayerTable_GetById(u16);
 
 #define HAVE_S549738
@@ -281,7 +286,6 @@ extern void NumberText_SetAlign(void *, s32);
 
 #pragma dont_inline reset
 
-extern void Math_ClearVec4(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -289,7 +293,6 @@ extern void Math_ClearVec4(void *);
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void Math_CopyVec4_F118(void *, void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -706,10 +709,8 @@ void HeadToHeadMenu_Build(u8 *self) {
     void HeadToHeadMenu_SetTableStep(void *arg0, s32 arg1);
     void HeadToHeadMenu_BuildResultsGrid(void *);
     s32 Season_CountDivisionTeams(s32, s32);
-    s32 Season_GetYearIndex();
-    s32 Standings_GetDivisionRow();
-    s32 Team_GetLeagueAndDivision();
-    s32 Season_GetUserTeam();
+    u8 *Standings_GetDivisionRow(void *, s32, s32);
+    void Team_GetLeagueAndDivision(u32, s32 *, s32 *);
     s32 *p;
     u8 i;
     u8 j;
@@ -853,8 +854,6 @@ void HeadToHeadMenu_FillResults(void *arg0) {
     void *Pane_GetPos(int);
     void Vec_Add(void *, void *, void *);
     void Pane_SetPos(void *, void *);
-    void Math_ClearVec4(void *);
-    void Math_CopyVec4_F118(void *, void *);
     u8 *HeadToHead_Get();
     void NumberText_SetValue(void *, s32, s32, s32);
     void StandingsNumber_StyleEqualValue();
@@ -1025,9 +1024,7 @@ typedef struct Point54E { f32 x, y, z, w; } Point54E __attribute__((aligned(16))
 extern Point54E lbl_1_bss_1E9F0;
 extern "C" {
 void *Picture_AddFromFile(void *, s32, u32, s32);
-void TeamPicker_SetPos(void *, void *);
 void *Math_SetPoint(void *, f32, f32);
-void Math_CopyPoint(void *, void *);
 void SeasonLayout_GetPictureSpanByPair(void *, void *, void *);
 void SeasonLayout_GetPictureSpan(void *, s32, s32, s32);
 s32 SeasonLayout_GetMarkerWidthByPair(s32, void *);
@@ -1091,21 +1088,21 @@ struct Screen54FA {
     Widget54FA *marks[2][21];         /* 4738 */
     Widget54FA *pictures[2][7];       /* 47E0 */
 };
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_Init(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonScreen_Init(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);

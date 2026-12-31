@@ -14,6 +14,10 @@
 #include "engine/system/scene.h"
 #include "game/arrange/arrange_teams_menu.h"
 #include "game/model/field_model.h"
+#include "engine/2d/picture_group.h"
+#include "game/match/field/play_scene.h"
+#include "game/mii/mii_teams.h"
+#include "game/model/model_set.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -59,9 +63,8 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 extern u8 *gMatch;
 extern void *gStadium;
 extern void FieldScene_RequestFiles(void *);
-extern void ModelSet_Destroy(void *, s32);
 extern void FieldScene_Build(void *);
-extern void FieldScene_CreateNodes(void *, int);
+extern s32 FieldScene_CreateNodes(void *, s32);
 extern void *Ballpark_GetStadium(void);
 extern void Stadium_SetHighView(void *, int);
 extern void Stadium_SetCrowdLevel(void *, int);
@@ -76,8 +79,6 @@ public:
 extern void *FieldScene_Create(void *, void *);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Load(void *, s32, u32);
-extern void PictureGroup_SetRoot(void *, s32);
 extern void PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
@@ -344,7 +345,7 @@ void Match_SelectPlayerRecord(void *arg0, s32 arg1) {
 extern void Match_SelectPlayerRecord(void *, s32);
 extern void *gScoreCard[];
 extern void FileList_AddFile(void *, int);
-void fn_1_4E282C(void *arg0, void *arg1, s32 arg2) {
+void fn_1_4E282C(void *arg0, void *arg1, u8 arg2) {
     Match_SelectPlayerRecord(arg0, arg2);
 }
 
@@ -435,27 +436,27 @@ extern "C" {
 extern void *MatchLoad_Get(void *);
 extern s32 MatchLoad_GetCrew(void *);
 extern void FieldScene_Build(void *);
-extern void FieldScene_CreateNodes(void *, int);
+extern s32 FieldScene_CreateNodes(void *, s32);
 extern void RecordedCamera_Load(void *, s32, s32);
 extern void ModelSet_Init(void *, s32, s32);
 extern void *SceneMan_Create(void *);
-extern void SceneMan_CreateModel(void *, void *, s32);
+extern s32 SceneMan_CreateModel(void *, void *, s32);
 extern void SceneMan_SetVisible(void *, s32);
 extern void SceneMan_Dress(void *, s32, void *, void *);
 extern void SceneMan_StartClip(void *, s32, s32, s32);
 extern T4E2A48 *Ballpark_GetBattingOnDeckSpot(void *);
 extern void SceneMan_Update(void *);
 extern void *BatModel_Create(void *);
-extern void BatModel_Attach(void *, s32, s32, s32);
+extern s32 BatModel_Attach(void *, s32, s32, s32);
 static inline u8 G4E2A48(u8 *p) { return p[0x57]; }
 extern void BatModel_SetType(void *, u8);
 extern void SceneMan_SetupMember(void *, s32, s32, s32);
-extern void SceneMan_SetPosition(void *, V4E2A48 *, s32);
-extern void Model_SetRotation(void *, V4E2A48 *);
+extern void SceneMan_SetPosition(void *, void *, s32);
+extern void Model_SetRotation(void *, void *);
 extern void Anim_SetFrame(void *, s32, s32, f32);
-extern void SceneMan_WalkTo(void *, V4E2A48 *, s32, s32);
+extern void SceneMan_WalkTo(void *, void *, s32, s32);
 extern void SceneMan_StartMotion(void *, s32, s32, f32);
-extern void SceneMan_FacePlace(void *, V4E2A48 *);
+extern void SceneMan_FacePlace(void *, void *);
 }
 /* Builds the scene of a run walked in: the runner from third, the next batter, catcher, umpire and pitcher. */
 extern "C" void WalkedInRunScene_Build(Self4E2A48 *self) {
@@ -548,14 +549,12 @@ static inline void Cp4E2F18(V4E2F18 *d, const V4E2F18 *s) { d->x = s->x; d->y = 
 extern "C" {
 extern void FieldScene_Update(void);
 extern void RecordedCamera_Apply(void *, void *);
-extern void Camera_SaveProjection(void *);
-extern void Model_GetBonePosition(V4E2F18 *, void *, s32);
 extern void Model_GetBoneTransform(f32 (*)[4], void *, s32);
 extern void SceneMan_GetPosition(V4E2F18 *, void *);
-extern void Vec_Subtract(V4E2F18 *, V4E2F18 *, V4E2F18 *);
+extern void Vec_Subtract(void *, void *, void *);
 extern V4E2F18 *Anim_GetHeadTurn(void *);
 extern f64 atan2(f64, f64);
-extern void Anim_SetHeadTurn(void *, V4E2F18 *);
+extern void Anim_SetHeadTurn(void *, void *);
 extern void Anim_UpdateBlend(void *, s32);
 extern void ScoreCard_Start(void *, s32, s32);
 extern s32 BatModel_IsVisible(void *);
@@ -701,11 +700,11 @@ void Input_ClearPressed(s32 arg0, u16 arg1) {
 void Input_ClearHeld(s32 arg0, u16 arg1) {
     gInputPads[arg0].unk28 &= arg1 ^ 0xFFFF;
 }
-extern void FieldScene_RunState(void);
-extern void FieldScene_CreateCamera(void);
-extern void FieldScene_CreateLights(void);
-extern void FieldScene_WaitFiles(void);
-extern void FieldScene_UpdateLeave(void);
+extern void FieldScene_RunState(void *);
+extern s32 FieldScene_CreateCamera(void *, void *);
+extern s32 FieldScene_CreateLights(u8 *, void *);
+extern void FieldScene_WaitFiles(u8 *);
+extern void FieldScene_UpdateLeave(void *);
 void *lbl_1_data_141580[16] = {
     0, 0, (void *)SpareScene_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState,
     (void *)SpareScene_Release, (void *)FieldScene_CreateNodes, (void *)FieldScene_CreateCamera, (void *)FieldScene_CreateLights,

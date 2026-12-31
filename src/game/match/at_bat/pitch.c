@@ -14,6 +14,9 @@
 #include "game/sound/commentary.h"
 #include "game/sound/commentary_facts.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/match/at_bat/pitch_flight.h"
+#include "game/match/field/fielder_speed_and_look.h"
+#include "game/roster/player_card.h"
 struct PlayState;
 extern struct PlayState *gAtBat;
 extern u8 *gMatch;
@@ -22,11 +25,7 @@ extern s32 abs(s32);
 extern u8 Player_GetPitchType(void *, u8);
 extern u32 __cvt_fp2unsigned(f32);
 extern u32 Random_Next(void);
-extern u16 Player_GetPitchingForm(void *);
 extern s32 PitchingForm_GetKind(u16);
-extern void Math_GetDirVector(u16, f32 *, f32 *);
-extern void Pitch_UpdateArrivalMark(void *);
-extern void AtBatScene_ShowBounceDust(void *);
 f32 Pitch_GetTypeBreakX(s32 i);
 f32 Pitch_GetTypeBreakY(s32 i);
 u32 Math_ClampUnsigned(u32 a, u32 b, u32 c);
@@ -389,7 +388,7 @@ f32 Pitch_ScaleFlightTime(f32 time, f32 speed) {
 /* Sets up the pitch: end points, frames in the air and the change per frame up to the third order. */
 #pragma cplusplus on
 /* Prepares the flight of the pitch: how long it takes and how it curves, by its type, speed and spin. */
-extern "C" void Pitch_InitFlight(void) {
+extern "C" void Pitch_InitFlight(void *arg0) {
     s32 level;
     s32 side;
     u32 kind;
@@ -657,7 +656,7 @@ f32 Pitch_GetSlotBreakY(s32 level) {
 }
 
 /* Frames a pitch of this speed takes to reach the plate. */
-s32 Pitch_CalcFlightFrames(f32 speed) {
+s32 Pitch_CalcFlightFrames(f32 speed, u8 arg1) {
     f32 plate = Pitch_CalcPlateSpeed(speed);
     f32 v0 = 0.2777778f * speed;
     f32 v1 = 0.2777778f * plate;

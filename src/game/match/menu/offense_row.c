@@ -21,7 +21,7 @@
 static inline s32 Lt251BD0(s32 a, s32 b) { return a < b + 8; }
 
 extern void *lbl_1_data_64738[];
-extern void PlainScreen_Create(void*);
+extern void *PlainScreen_Create(void *);
 
 void** MatchSubReturn_Create(void** arg0);
 void *MatchSubReturn_New(void *arg0) {
@@ -39,7 +39,7 @@ void** MatchSubReturn_Create(void** arg0) {
     return arg0;
 }
 
-extern void PlainScreen_Destroy(void*, int);
+extern void *PlainScreen_Destroy(void *, s32);
 void* MatchSubReturn_Destroy(register void* arg0, register int arg1) {
     if (arg0 != 0) {
         PlainScreen_Destroy(arg0, 0);
@@ -106,8 +106,8 @@ struct Obj250168 {
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(int, int);
 };
 extern "C" void *OffenseRow_Create(void *);
-extern "C" void Picture_Create(void *);
-extern "C" void Picture_Destroy(void *, int);
+extern "C" void *Picture_Create(void *);
+extern "C" void *Picture_Destroy(void *, s32);
 
 extern "C" s32 MatchSubReturn_SelectOption(Obj250168 *arg0) {
     arg0->vfC0(0x199, 2);
@@ -241,27 +241,27 @@ extern "C" void OffenseRow_Fill(void *arg0, int arg1, int arg2, int arg3) {
 }
 #pragma cplusplus reset
 
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, int);
+extern void *Picture_Create(void *);
+extern void *Picture_Destroy(void *, s32);
 
-extern void Screen_EndLeave(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_OpenSheet(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_StartLeave(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
+extern void Screen_EndLeave(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_OpenSheet(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_StartLeave(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
 extern void fn_1_7877C(void);
 extern void fn_1_78780(void);
-extern void fn_1_78784(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void fn_1_78784(void *);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_64738[54] = {
     0, 0, (void *)MatchSubReturn_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_78780, (void *)fn_1_7877C, (void *)Screen_AreFilesReady, (void *)fn_1_230268,

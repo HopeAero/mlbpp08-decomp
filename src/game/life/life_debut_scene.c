@@ -28,7 +28,9 @@
 #include "game/roster/pitch_chart.h"
 #include "game/season/day_simulator.h"
 #include "game/season/season_setup_and_calendar.h"
-void FieldScene_CreateNodes();
+#include "game/life/life_ability_history_menu.h"
+#include "game/ui/batter_grade_row.h"
+s32 FieldScene_CreateNodes(void *, s32);
 #include "pair.h"
 typedef struct { u16 id; u8 pad[0xA]; s32 val; u8 pad2[0x1C]; } Ent4C;
 typedef struct { u8 pad0[0xF8]; Ent4C ent[40]; } Tbl4C4188;
@@ -46,12 +48,12 @@ s32 LifeRest_IsRelaxingItem(s32);
 s32 *LifeItemList_FindEntry_4C3EC8(void *, u32);
 extern s32 Life_CountHomeItems(void);
 extern u16 *Life_GetHomeItem(s32);
-extern u16 *Life_GetEquippedItem(s32);
+extern void *Life_GetEquippedItem(s32);
 extern void LifeRest_KeepBestItem(void *, void *);
 extern void *lbl_1_data_13EA88[];
 extern void *LifeStatsTitle_Create(void *);
 extern void LifeStatsTitle_SetKind(void *, int);
-extern void *Life_GetNewPlayer(void);
+extern u8 *Life_GetNewPlayer(void);
 #pragma cplusplus on
 class Unk4CE03C {
 public:
@@ -66,14 +68,12 @@ public:
 static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
-struct Pos4CD480 { f32 v[4]; };
 struct ScrollPos { f32 v[4]; } __attribute__((aligned(16)));
 /* A position filled by the call itself; the caller goes on with the pointer it returns. */
 struct EmptyPos { f32 v[4]; EmptyPos() {} } __attribute__((aligned(16)));
 #define newScrollPos(x, y) (((const ScrollPos &(*)(const EmptyPos &, f32, f32))Math_SetPoint)(EmptyPos(), x, y))
-extern "C" Pos4CD480 *Math_SetPoint(void *, f32, f32);
+extern "C" void Math_SetPoint(void *, f32, f32);
 #pragma cplusplus reset
-void Math_ClearVec4(void *);
 extern void *lbl_1_data_13EAC8[];
 extern u8 lbl_1_data_155658[32];
 extern void *lbl_1_data_13EAE8[];
@@ -169,10 +169,7 @@ extern "C" void Roster_PutPlayerInTeam(void *, void *, int, void *, int);
 extern "C" Vt3474C *Season_GetMode(void);
 #pragma cplusplus reset
 #pragma optimization_level 3
-#pragma cplusplus on
-extern "C" void Math_CopyVec4_F118(void *, void *);
 
-#pragma cplusplus reset
 #pragma optimization_level reset
 
 #pragma cplusplus on
@@ -245,13 +242,10 @@ extern "C" int Picture_LoadPalettes(...);
 extern "C" s32 Season_GetLastSeasonIndex(void *arg0);
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" u8 LifeRetirement_GetYearIndex(u8* arg0);
-#pragma cplusplus reset
-#pragma cplusplus on
 extern "C" u8 *Life_GetRetirementData(void);
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" int Vec_Add(...);
+extern "C" void Vec_Add(void *, void *, void *);
 #pragma cplusplus reset
 #pragma cplusplus on
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V4C2E40;
@@ -393,7 +387,7 @@ void *fn_1_4C32E0(register void *arg0, register int arg1) {
 }
 
 #pragma dont_inline on
-void *fn_1_4C3338(register void *arg0, register int arg1) {
+void *fn_1_4C3338(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         fn_1_4C32E0(arg0, -1);
         if (arg1 > 0) {
@@ -404,7 +398,7 @@ void *fn_1_4C3338(register void *arg0, register int arg1) {
 }
 #pragma dont_inline reset
 
-extern void *fn_1_4C3338(void *, int);
+extern void *fn_1_4C3338(void *, s32);
 s32 fn_1_4C3390(s32 arg0, int arg1) {
     if (arg0 != 0) {
         fn_1_4C3338((void *)arg0, 0);
@@ -664,7 +658,7 @@ s32 *LifeRest_GetListedItem(void *arg0, u32 arg1) {
 }
 
 /* Lists the articles that help to rest, at home or in the bag. */
-void LifeRest_ListItems(void *arg0, int arg1) {
+void LifeRest_ListItems(void *arg0, void *arg1) {
     int i;
     int n;
     u16 *p;
@@ -870,7 +864,7 @@ void LifeDebutScene_RequestFiles(u8 *arg0) {
 extern u8 *gMatch;
 extern void *MatchLooks_Get(void);
 extern int MatchLooks_IsAllDone();
-extern int MatchLooks_IsSceneDone();
+extern s32 MatchLooks_IsSceneDone(void *);
 extern void MatchLooks_StartForScene();
 extern int Match_IsLifeMode(void);
 /* Waits for the files and the look of the player in the scene of the debut. */
@@ -909,10 +903,10 @@ typedef struct { f32 v; u32 b; } R4C429C;
 extern R4C429C Ballpark_GetDugoutSpot(void *, s32);
 extern void *gStadium;
 extern void *SceneMan_Create(void *);
-extern void fn_1_61FB30(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void fn_1_61FB30();
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 const CondEntry condTable[20] = {
     { 10, 2, 20, 0, 115 },
     { 11, 2, 20, 0, 116 },
@@ -1040,7 +1034,6 @@ void *lbl_1_data_13EAE8[3] = { 0, 0, (void *)fn_1_4C32E0 };
 void *lbl_1_data_13EAF4[3] = { 0, 0, (void *)fn_1_4C3670 };
 void *lbl_1_data_13EB00[4] = { 0, 0, (void *)fn_1_4C3784, 0 };
 
-extern void FieldScene_UpdateLeave(void);
 void *lbl_1_data_13EB10[16] = {
     0, 0, (void *)LifeDebutScene_Delete, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState,
     (void *)LifeDebutScene_Destroy, (void *)FieldScene_CreateNodes, (void *)FieldScene_CreateCamera, (void *)FieldScene_CreateLights,

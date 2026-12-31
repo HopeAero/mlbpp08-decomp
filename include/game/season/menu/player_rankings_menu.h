@@ -20,6 +20,8 @@ void PlayerRankingsMenu_RefreshFirstThreeRankings(void *);
 s32 PlayerRankingsMenu_GetTabStatGroup(void *, s32);
 s32 PlayerRankingsMenu_BuildRankingTabs(void *);
 void PlayerRankingsMenu_OpenWithPreset(s32);
+void PlayerRankingsMenu_Release(void *);
+void PlayerRankingsMenu_Update(void *);
 
 #ifdef __cplusplus
 }

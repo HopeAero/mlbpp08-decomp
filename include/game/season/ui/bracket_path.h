@@ -11,6 +11,7 @@ extern "C" {
 void BracketPath_SetPicture(u8 *, void *, s32, s32);
 void BracketPath_Start(u8 *);
 s32 BracketPath_Update(void *);
+void *BracketPath_New(void *);
 
 #ifdef __cplusplus
 }

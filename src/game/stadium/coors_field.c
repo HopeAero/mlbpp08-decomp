@@ -23,8 +23,6 @@ extern s32 Task_Start(s32, s32, s32);
 extern void *lbl_1_data_165520[];
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
-extern void PlayCamera_StartHomeRunTrot(void *);
-extern void PlayCamera_UpdateHomeRunTrot(void *);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -41,9 +39,7 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_EndSideChange(void *);
-extern void Stadium_StartSideChange(void *);
-extern void Fountains_UpdateRun();
+extern void Fountains_UpdateRun(s32);
 extern void Fountains_UpdateStop();
 #pragma dont_inline on
 
@@ -200,9 +196,6 @@ s32 fn_1_6F6EFC(void *arg0, s32 arg1) {
 }
 
 extern void Stadium_RequestFiles(void);
-extern void Stadium_RunStep(void);
-extern void Stadium_SetTimeOfDay(void);
-extern void Stadium_WaitFiles(void);
 void *lbl_1_data_165520[44] = {
     0, 0, (void *)JacobsField_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,
     (void *)Stadium_Release, 0, 0, (void *)fn_1_6F6BAC, (void *)PlayCamera_StartInjuryView,

@@ -21,6 +21,8 @@ void fn_1_981D4(void);
 void Defense_ResetAllFormations(void);
 void Defense_RestoreFormations(void *);
 void Defense_PrepareFormations(void);
+void FormationMenu_UpdateSaving(void *);
+s32 SavePort_IsBusy(void *);
 
 #ifdef __cplusplus
 }

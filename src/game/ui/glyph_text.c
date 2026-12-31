@@ -5,6 +5,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "engine/2d/picture_group.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -79,8 +80,6 @@ class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Load(void *, s32, u32);
-extern void PictureGroup_SetRoot(void *, s32);
 extern void PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
@@ -259,7 +258,7 @@ static inline void set4E3E70(V4E3E70 *v) { v->x = 0; v->y = 0; v->z = 0; }
 
 #pragma function_align 4
 
-void Memory_ClearBytes(u8 *arg0, u32 arg1) {
+void Memory_ClearBytes(u8 *arg0, s32 arg1) {
     while (arg1 != 0) {
         *arg0++ = 0;
         arg1--;
@@ -835,7 +834,7 @@ void PackedPlayer_SetPitchType(Unk4E5558 *arg0, u32 arg1, u32 arg2) {
 }
 
 /* Tells how good one of a pitcher's pitches is, 1 to 7, from his stored record. */
-u8 PackedPlayer_GetPitchLevel(Unk4E5558 *arg0, u32 arg1) {
+u8 PackedPlayer_GetPitchLevel(Unk4E5558 *arg0, u8 arg1) {
     u8 v;
     if (arg1 < 1) {
         arg1 = 1;
@@ -860,7 +859,7 @@ u8 PackedPlayer_GetPitchLevel(Unk4E5558 *arg0, u32 arg1) {
 }
 
 /* Sets how good one of a pitcher's pitches is in his stored record. */
-void PackedPlayer_SetPitchLevel(Unk4E5558 *arg0, u32 arg1, u32 arg2) {
+void PackedPlayer_SetPitchLevel(Unk4E5558 *arg0, u8 arg1, u8 arg2) {
     if (arg1 < 1) {
         arg1 = 1;
     }

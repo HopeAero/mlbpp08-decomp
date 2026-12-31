@@ -10,6 +10,7 @@ extern "C" {
 
 u8 SeasonPracticeIconSlide_IsMoving(void *);
 void *SeasonPracticeIconHolder_Access(void *);
+void SeasonPracticeMenu_GetPractice(void *);
 
 #ifdef __cplusplus
 }

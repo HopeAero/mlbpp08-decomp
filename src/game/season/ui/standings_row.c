@@ -18,6 +18,9 @@
 #include "game/success/success_mates.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
+#include "game/menu/team_grid.h"
+#include "game/roster/packed_player.h"
+#include "game/ui/glyph_text.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 typedef struct MatchSetup {
     u8 pad0[4];
@@ -71,8 +74,8 @@ static inline void SetPlayerPos(PlayerPos5C *player, u8 pos) {
     }
     player->pos = pos;
 }
-extern void PackedPlayer_SetAptitude(void *, u8, u8); /* set the level at a position */
-extern void PackedPlayer_SetRoleAptitude(void *, u8, u8); /* set a pitcher role's level: 0..2 */
+ /* set the level at a position */
+ /* set a pitcher role's level: 0..2 */
 extern const s32 gMadeUpPositions[10][10]; /* [main position][position] */
 extern const s32 lbl_1_rodata_3DFF8[2];
 extern s32 Team_GetLeague();
@@ -609,9 +612,8 @@ extern u8 PackedPlayer_GetErrorResistance(void *);  /* error 0x374/4 */
  /* pitch speed km/h 0x3C6/8 */
 extern u8 PackedPlayer_GetControl(void *);  /* control 0x3CE/8 */
 extern u8 PackedPlayer_GetStamina(void *);  /* stamina 0x3D6/8 */
-extern u8 PackedPlayer_GetPitchLevel(void *, u8);      /* pitch slot level */
-extern void PackedPlayer_SetPitchLevel(void *, u8, u8); /* set pitch slot level */
-extern void PackedPlayer_SetContact(void *, u8);
+      /* pitch slot level */
+ /* set pitch slot level */
 
 /* Picks the ability to raise for a player of a team that did not win (flag 1): the "highest" one. */
 
@@ -1120,9 +1122,9 @@ extern "C" void StandingsRow_ShowBadges(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 const s32 numberWidths[4] = { 3, 3, 4, 5 };
 void *lbl_1_data_154B98[34] = {
     0, 0, (void *)StandingsRow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,

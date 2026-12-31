@@ -4,8 +4,27 @@
 #include "engine/memory.h"
 #include "pair.h"
 #include "game/arrange/home_stadium_menu.h"
-#include "game/menu/shop_cart.h"
 #include "game/save/unlocked_extras.h"
+#include "engine/2d/picture_anim.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *ShopCardPool_Get(void);
+void ShopCart_Buy(void *);
+void ShopCart_Close(void);
+void *ShopCart_Get(void);
+void *ShopCart_GetEntry(void *, s32);
+s32 ShopCart_IsGroupOwned(void *, s32);
+void *SoundMenu_Create(void *, s32);
+void *SoundMenu_New(s32);
+void *SoundMenu_NewInMatch(s32);
+void SoundOptions_ApplyLevels(u8 *);
+void SoundOptions_Load(void *);
+void SoundOptions_Reset(void);
+#ifdef __cplusplus
+}
+#endif
 /* Texts loaded before the page opens, 0 ends the list. */
 /* Pictures of the two plates, 0 ends each list. */
 
@@ -186,7 +205,7 @@ void *ShopCart_Get(void) {
 
 extern void ShopCardPool_ClearOrders(void *);
 extern void *ShopItem_Get(u32);
-extern u8 ShopCartEntry_GetAmount(void *);
+extern u8 ShopCartEntry_GetAmount(u8 *);
 extern void ShopCardPool_AddMixedCards(void *, s32);
 extern void ShopCardPool_AddFielderCards(void *, s32);
 extern void ShopCardPool_AddPitcherCards(void *, s32);
@@ -300,7 +319,6 @@ void *ShopCart_GetEntry(void *arg0, s32 arg1) {
 }
 
 #pragma opt_propagation off
-extern s32 Sound_GetOutputMode(void *);
 #pragma optimization_level 1
 void SoundOptions_Reset(void) {
     extern void Sound_SetOutputMode(void *, s32);

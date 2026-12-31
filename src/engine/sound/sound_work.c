@@ -5,6 +5,8 @@
 #include "engine/sound/sound_engine.h"
 #include "engine/sound/sound_sequence.h"
 #include "engine/sound/sound_work.h"
+#include "engine/sound/kss_stream.h"
+#include "engine/sound/sound_heap.h"
 extern u8 lbl_80153950[360], lbl_80153AC4[20];
 static const u8 lbl_80129F88[20] = { 0, 0, 64, 0, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1 };
 static const u8 streamConfig1[20] = { 0, 0, 64, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1 };
@@ -30,7 +32,6 @@ typedef struct MemBlock {
     u32 magic;
     u8 pad14[0x2C];
 } MemBlock;
-void SoundHeap_InsertFree(MemBlock *);
 
 extern s32 lbl_8031AC10, lbl_8031AC14;
 extern s32 lbl_8031AC24, lbl_8031AC28;
@@ -60,7 +61,6 @@ typedef struct Unk800283FCPacket {
     u8 unk50[0x14];
 } Unk800283FCPacket;
 void *memset(void *, int, unsigned long);
-void SoundEngine_RunRequest(s32, Unk800283FCPacket *);
 
 extern s32 gSoundVoicePanMode, lbl_8031ACA8;
 extern const f32 lbl_8031BC90, lbl_8031BC94;
@@ -188,7 +188,6 @@ extern UnkListNode *lbl_8031ABE0;
 extern s32 gDrawListBucketCount;
 extern s32 lbl_8031ABEC;
 extern UnkListNode lbl_80236750[32];
-
 
 extern void (*lbl_802366D0[32])(void *);
 extern s32 lbl_8031ABE8;
@@ -498,9 +497,7 @@ extern s32 lbl_8031AC00, lbl_8031AC04, lbl_8031AC08, lbl_8031AC18, lbl_8031AC1C,
 #pragma inline_depth(1024)
 #pragma use_lmw_stmw reset
 
-
 extern s32 gSoundPhraseLevel;
-
 
 #pragma inline_depth(0)
 
@@ -658,8 +655,6 @@ typedef struct Req8002873C {
 M2C_UNK memcpy(u8 *, s32, M2C_UNK);
 #pragma cplusplus on
 struct SndRequest80028DAC;
-struct SndRecord80028DAC;
-extern "C" void SoundEngine_FillChannels(SndRequest80028DAC *, SndRecord80028DAC *, s32);
 #pragma cplusplus reset
 static inline s32 findChannel8002873C(void) {
     s32 i;
@@ -690,7 +685,6 @@ static inline s32 stream8002873C(Req8002873C *req, u32 flags) {
     ((void (*)(u16, s32, u16))SoundEngine_RunCommand)((flags & 3) + 0x406, 0, 0x8000);
     return 0;
 }
-void KssStream_QueuePhrase(M2C_UNK, M2C_UNK);
 struct Req8002873C;
 static inline s32 findChannel800283FC(void) {
     s32 i;
@@ -731,7 +725,6 @@ static inline s32 fadeTime800283FC(Unk800283FCPacket *req) {
 #pragma inline_depth(4)
 #pragma auto_inline off
 /* Carries out one request, by the class of its sound: voice, command, effect, music piece or stream. */
-void SoundEngine_RunRequest(s32 source, Unk800283FCPacket *req);
 
 #pragma pop
 
@@ -840,16 +833,6 @@ struct SndRequest80028DAC {
     s32 channel;
     u32 flags;
 };
-struct SndRecord80028DAC {
-    u8 priority;
-    u8 unk1;
-    u8 first;
-    u8 last;
-    u8 count;
-    u8 unk5[3];
-    u32 flags;
-    s32 *tracks;
-};
 static inline s32 isWrong80028DAC(s32 *data) {
     u32 start;
     u32 end;
@@ -875,7 +858,6 @@ static inline u32 flags80028DAC(SndRequest80028DAC *req) {
 #pragma inline_depth(4)
 #pragma function_align 4
 /* Fills in the channels of a sound that starts, one for each of its tracks. */
-void SoundEngine_FillChannels(SndRequest80028DAC *req, SndRecord80028DAC *records, s32 index);
 
 #pragma pop
 }
@@ -1007,7 +989,6 @@ static inline void copy80029E58(SndSpeech80029E58 *to, const SndSpeech80029E58 *
 
 #pragma pop
 
-
 #pragma optimize_for_size reset
 
 static inline s32 findActiveChannelId(void) {
@@ -1046,7 +1027,6 @@ static inline s32 findActiveChannelId(void) {
 #pragma use_lmw_stmw on
 
 #pragma pop
-
 
 #pragma dont_inline on
 
@@ -1223,7 +1203,6 @@ static inline Blk8002B2C8 &head8002B2C8(void) {
 #pragma cplusplus on
 #pragma inline_depth(4)
 /* Puts a free block back in the list of the heap, which is kept in the order of the addresses. */
-extern "C" void SoundHeap_InsertFree(MemBlock *block);
 
 #pragma cplusplus reset
 #pragma pop

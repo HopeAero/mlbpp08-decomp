@@ -62,6 +62,28 @@ void SeasonPictureLogo_SetKind(u8 *, u32);
 void SeasonPictureLogo_SetLeaving(u8 *, s32);
 void SeasonPictureLogo_StartTurn(u8 *, s32);
 s32 SeasonPictureLogo_UpdateTurn(u8 *);
+s32 fn_1_5EDA00(void *);
+void SeasonPicture_StartEnter(void *);
+void SeasonPicture_StartLeave(void *);
+void *GrowthReviewTeamPanelHolder_Destroy(void *, s32);
+void SeasonPictureFigure_Build(void *);
+void *SeasonPictureTitle_Destroy(void *, s32);
+void SeasonPicturePanel_SetKind(u8 *, s32);
+void fn_1_5EB884(void *, void *);
+void SeasonPictureFrame_BuildSides(void *, void *);
+void fn_1_5EBB88(void *);
+s32 SeasonPictureFrame_UpdateLights(void *);
+void *SeasonPictureBack_Destroy(void *, s32);
+void SeasonPictureBack_Build(void *);
+s32 SeasonPictureBack_UpdateSlide(void *);
+s32 SeasonPictureTimes_GetLength(void *);
+s32 SeasonPictureTimes_IsStart(void *, u32);
+s32 SeasonPictureTimes_IsOver(void *, s32);
+void SeasonPictureTimes_Reverse(void *);
+void *SeasonPictureLogo_Destroy(void *, s32);
+void SeasonPicture_SetVisible(void *, s32);
+void fn_1_5EBA6C(void *);
+void SeasonPictureFrame_StartLine(void *, s32);
 
 #ifdef __cplusplus
 }

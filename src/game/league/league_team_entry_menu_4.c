@@ -24,7 +24,7 @@ extern void *lbl_1_data_12D218[];
 extern void Vec_Add(void *, void *, void *);
 extern void CursorFrame_SetSize(void *, f32, f32);
 
-extern s32 Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 struct Obj38DEEC {
     char pad[0x2ba4];
@@ -661,11 +661,9 @@ class V3A9D4C { public: virtual void v0(); virtual void v1(); virtual void show(
 
 typedef struct { s32 a, b, c, d; } V3B0594 __attribute__((aligned(16)));
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
-
-s32 Pane_SetPos(void *);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 
 #pragma cplusplus off
 #pragma cplusplus reset

@@ -3,7 +3,16 @@
 #include "engine/scene/node.h"
 #include "engine/2d/sprite.h"
 #include "engine/file/depth_clear.h"
-#include "engine/gfx/gfx.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *DiscErrorScreen_Create(void *);
+s32 DisplayListBuffer_GetSize(void *);
+void Gfx_WaitDrawDone(s32);
+#ifdef __cplusplus
+}
+#endif
 extern void *lbl_80155D58[];
 #include "unk8003E330.h"
 typedef struct { f32 x, y, z; } GfxVec;
@@ -68,7 +77,6 @@ typedef struct GfxState {
     s32 quadSize;
 } GfxState;
 extern void *lbl_80155D68[];
-void Sprite_Destroy(void *, int);
 
 #pragma cplusplus on
 struct VBase5C {
@@ -157,7 +165,7 @@ extern s32 Engine_GetGraphics(void);
 
 extern struct { u8 unk0[32]; } gMem2Heap;
 
-extern void* Memory_NewArray(s32);
+extern void *Memory_NewArray(u32);
 extern void KPADSetPosParam(void*, f32, f32);
 extern void KPADSetHoriParam(void*, f32, f32);
 extern void KPADSetDistParam(void*, f32, f32);
@@ -571,7 +579,7 @@ static inline void Release_80042204(Ring_80042204 *p) {
 s32 DisplayListBuffer_Init(void *arg0, u32 count, u32 size) {
     s32 Engine_GetGraphics(void);
     s32 Memory_Free(s32);
-    int Heap_Alloc();
+    void *Heap_Alloc(void *, s32, s32);
     void Memory_DeleteArray(void *);
     extern u8 gMem1Heap[];
     Ring_80042204 *p = arg0;
@@ -698,9 +706,7 @@ void *DiscErrorScreen_Destroy(void *arg0, s32 arg1) {
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus on
-extern "C" void Node_Update(void);
-extern "C" void Node_DrawSelf(void);
-extern "C" void Node_Draw(void);
+extern "C" void Node_Update(void *);
 extern "C" void fn_8003EE7C(void);
 extern "C" void Pad_IsHeld(void);
 extern "C" void Pad_IsPressed(void);

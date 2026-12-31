@@ -25,6 +25,8 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "engine/2d/picture_group.h"
+#include "game/match/menu/batter_stats_panel.h"
 
 extern void *lbl_1_data_65B1C[];
 extern void VoiceLetterMenu_ChooseName(u8 *);
@@ -403,7 +405,6 @@ typedef struct { u16 a[2]; } Pair272E88;
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 
 #pragma cplusplus reset
@@ -799,13 +800,12 @@ s32 VoiceLetterMenu_SelectOption(void *arg0) {
 extern "C" void VoiceLetterMenu_BuildQuestion(u8 *arg0);
 struct V2730C8 { virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 extern "C" {
-void Math_ClearVec4(void *); void Layout_LoadPoint(void *, s32, s32); void *Screen_GetLayer(void *, s32);
+void Math_ClearVec4(void *);  void *Screen_GetLayer(void *, s32);
 void Panel_SetPalette(void *, s32); 
 void *Label_Add(void *, void *, void *); 
 void *YesNoWindow_Add(void *, s32, s32, s32, s32);  
 extern const s32 lbl_1_rodata_14CE8;
 void *HelpBox_New(void *, s32, s32);
-void HelpBox_SetLines(void *, s32);
 void *StretchFrame_New(void *, s32);
 void VoiceLetterMenu_BuildLetters(u8 *);
 void VoiceLetterMenu_BuildList(u8 *);
@@ -902,7 +902,6 @@ typedef struct { u16 a, b; } P2735C0;
 __declspec(section ".rodata") static P2735C0 lbl_1_rodata_2204C = { 0, 0xFFFF };
 #pragma legacy_struct_alignment on
 extern "C" {
-void Layout_LoadPoint(void *, s32, s32);
 void HelpBox_SetText(void *, void *);
 void VoiceLetterMenu_DrawList(void *);
 }
@@ -1069,7 +1068,6 @@ extern "C" void VoiceLetterMenu_BuildList(u8 *self) {
 #pragma cplusplus reset
 
 extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, s32);
 extern void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 void VoiceLetterMenu_BuildQuestion(u8 *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
@@ -1163,18 +1161,18 @@ void VoiceLetterMenu_GoToNextScene(void) {
 }
 
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

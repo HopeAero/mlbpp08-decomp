@@ -23,6 +23,8 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(void *, s32);
 void fn_1_14348(void *);
@@ -31,11 +33,11 @@ void PitchResult_ShowChosen(void *);
 void MenuScreen_Refresh(void *);
 void PitchResult_PlaceCursors(void *);
 void *ProfileMatchSave_Create(void *);
-void MenuScreen_Create(void *);
-void ProfileMatch_Create(void *);
+void *MenuScreen_Create(void *);
+void **ProfileMatch_Create(void *);
 s32 ProfileMatch_IsCounted(void *);
 void ProfileMatch_Destroy(void *, s32);
-void MenuScreen_Destroy(void *, s32);
+void *MenuScreen_Destroy(void *, s32);
 void Screen_ShowHelpBar(void *, s32);
 extern void *lbl_1_data_3F9B8[];
 typedef struct Obj1A3ECC {
@@ -129,7 +131,7 @@ void *TableCellList_Destroy(void *, s32);
 #pragma cplusplus on
 struct V1A47AC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 #pragma cplusplus reset
-void Picture_Destroy(void *, s32);
+void *Picture_Destroy(void *, s32);
 
 extern void *TableCellList_DestroyLink(void*, int);
 extern void TableCellList_FreeLink(void*);
@@ -145,7 +147,7 @@ void ProfileSaveJob_Stop(void);
 void fn_1_E4D1C(void *);
 void MenuScreen_Build(void *);
 void Screen_AddHelpItem(void *, s32);
-void ProfileSaveJob_Start(void *);
+void *ProfileSaveJob_Start(void *);
 s32 YesNoWindow_Add(s32, s32, s32, s32, s32);
 s32 MessageWindow_New(s32, s32, s32);
 
@@ -347,7 +349,7 @@ void *TableRow_New(void *arg0) {
 }
 
 void *PitchResultColumn_Create(void *);
-void Picture_Create(void *);
+void *Picture_Create(void *);
 extern void *lbl_1_data_3FAD4[];
 void *TableRow_Create(void *arg0) {
     Pane_Create(arg0);
@@ -535,7 +537,6 @@ s32 StretchBar_GetSurface(s32);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" void TableRow_AddCell(void *arg0, s32 arg1, f32 a, f32 b, f32 c) {
-    extern void Pane_SetPosXY(void *obj, f32 x, f32 y);
     extern void *SurfBuilder_Create(s32 size);
     extern void SurfBuilder_AddSurfAt(void *dst, s32 src, s16 x, s16 y);
     void *obj = StretchBar_New(arg0);
@@ -591,7 +592,7 @@ void *TableCellList_CreateLink(void *arg0, void *arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void TableRow_AddNumber(u8 *arg0) {
+extern "C" void TableRow_AddNumber(u8 *arg0, void *arg1) {
     ((Obj1A4CB0 *)(arg0 + 0x200))->vf08();
 }
 extern "C" void TableRow_BuildPicture(u8 *arg0) {
@@ -642,7 +643,6 @@ s32 TableCellList_GetAt(s32 arg0, int arg1) {
     return 0;
 }
 
-extern void Math_ClearVec4(void *);
 extern s32 gTableCellPictures[][3];
 s32 TableCellList_CountLinks(u8 *arg0);
 void TableCellList_GetCount(u8 *arg0) {
@@ -678,8 +678,8 @@ void *TableCellList_DestroyLink(void *arg0, int arg1) {
 }
 
 extern void *lbl_1_data_3FC18[];
-extern void NodeGroup_Create(void *);
-extern void ListCursor_Create(void *);
+extern void *NodeGroup_Create(void *);
+extern void *ListCursor_Create(void *);
 extern void PlayerRowList_Create(void *);
 void *PitchResult_Create(void *arg0) {
     u8 *end;
@@ -718,8 +718,8 @@ void *PitchResultColumn_Create(void *arg0) {
     return arg0;
 }
 
-extern void ListCursor_Destroy(void *, s32);
-extern void NodeGroup_Destroy(void *, s32);
+extern void *ListCursor_Destroy(void *, s32);
+extern void *NodeGroup_Destroy(void *, s32);
 #pragma dont_inline on
 void* ResultScreen_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { LineupMenu_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
@@ -918,7 +918,6 @@ void PitchResult_PlaceCursors(void *);
 void PitchResult_ShowChosen(void *);
 void PitchResult_ScrollDown(void *);
 s32 PitchResult_HasRowsAbove(void *);
-extern void Math_CopyVec4_F118(void *, void *);
 s32 ListCursor_GetIndex(void *);
 #pragma cplusplus on
 struct V1A618CObj {
@@ -987,7 +986,7 @@ void PitchResult_MoveDown(void *arg0) {
     }
 }
 
-void ListCursor_MoveLeft(void *);
+s32 ListCursor_MoveLeft(void *);
 void PitchResult_MoveLeft(void *arg0) {
     ListCursor_MoveLeft((char *)arg0 + 0x3028);
     PitchResult_PlaceCursors(arg0);
@@ -995,7 +994,7 @@ void PitchResult_MoveLeft(void *arg0) {
     Sound_PlayEffect(Engine_GetSound(), 0x1000);
 }
 
-void ListCursor_MoveRight(void *);
+s32 ListCursor_MoveRight(void *);
 void PitchResult_MoveRight(void *arg0) {
     ListCursor_MoveRight((char *)arg0 + 0x3028);
     PitchResult_PlaceCursors(arg0);
@@ -1041,9 +1040,7 @@ extern "C" void Match_ListPitchersUsed(void *, void *);
 extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" s32 PlayerRowList_GetCount(void *);
-extern "C" void Math_ClearVec4(void *);
 extern "C" void Picture_Load(void *, s32, s32);
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern s32 lbl_1_data_3FB9C[];
 }
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec1A5DA0;
@@ -1127,11 +1124,9 @@ __declspec(weak) void Math_ClearVec4(void *point) {
 }
 #pragma dont_inline reset
 }
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void *SurfBuilder_Create(s32);
 extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 extern "C" s32 SurfBuilder_Build(s32, s32);
 extern "C" void Picture_SetData(void *, s32);
@@ -1534,37 +1529,37 @@ void PitchResultColumn_SetCount(void **arg0, s32 arg1) {
         NumberText_SetSpacing(*arg0, -2);
     }
 }
-extern void LineupMenu_GetTeam(void);
-extern void LineupMenu_UpdateSheet(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern u8 LineupMenu_GetTeam(void *);
+extern void LineupMenu_UpdateSheet(void *);
+extern void MenuScreen_BuildBackground(void *);
+extern void MenuScreen_BuildParts(void *);
+extern void MenuScreen_CompilePictures(void *);
+extern void MenuScreen_HideSheet(void *);
+extern void MenuScreen_OpenSheet(void *);
+extern void MenuScreen_ShowSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 const f32 lbl_1_rodata_14120[4] = { 10.0f, 160.0f, 108.0f, 412.0f };
 void *lbl_1_data_3F9B8[56] = {
     0, 0, (void *)ProfileMatchSave_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

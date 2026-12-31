@@ -11,6 +11,8 @@
 #include "game/life/life_career.h"
 #include "game/season/day_simulator.h"
 #include "game/season/season_setup_and_calendar.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -22,13 +24,10 @@ void *SlideList_Create(void *);
 #pragma cplusplus on
 struct V1B975C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); };
 #pragma cplusplus reset
-extern void Math_ClearVec4(void *);
 #pragma cplusplus on
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
-extern s32 Layout_CopyPoint(f32 *, s16 *);
-extern void Pane_SetPos(void *, f32 *);
+extern void Pane_SetPos(void *, void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_45518[];
 extern void *TextWindow_GetTeamName(void *, u32);
@@ -39,7 +38,7 @@ extern void __destroy_arr(void *, void *, s32, s32);
 extern void TextWindow_TypeLetters();
 extern u8* MessageQueue_GetDetails(void*);
 extern void* Text_GetEnglishWord(s32, s32);
-extern s32 TextWindow_WriteText(void*, void*, void*);
+extern void TextWindow_WriteText(void *, void *, void *);
 extern void** IconHolder_Access(void*);
 extern void TextWindow_StartPage(void*);
 
@@ -360,16 +359,16 @@ void *SeasonMessage_Add(void *arg0, void *arg1, void *arg2, void *arg3, void *ar
 
 #pragma cplusplus on
 
-extern "C" void Slide_AddDrawing(void);
-extern "C" void Slide_Clear(void);
-extern "C" void Slide_Destroy(void);
-extern "C" void Slide_Finish(void);
-extern "C" void Slide_HasArrived(void);
-extern "C" void Slide_Return(void);
-extern "C" void Slide_Start(void);
-extern "C" void Slide_StartTo(void);
-extern "C" void Slide_TakePlaces(void);
-extern "C" void Slide_Update(void);
+extern "C" void Slide_AddDrawing(void *, void *);
+extern "C" void Slide_Clear(u8 *);
+extern "C" void *Slide_Destroy(void *, s32);
+extern "C" void Slide_Finish(void *);
+extern "C" s32 Slide_HasArrived(void *);
+extern "C" void Slide_Return(void *);
+extern "C" void Slide_Start(void *, u32, f32, f32);
+extern "C" void Slide_StartTo(void *, f32 *, void *);
+extern "C" void Slide_TakePlaces(u8 *);
+extern "C" s32 Slide_Update(void *);
 
 /* Creates the ten icons that can go among the words. */
 extern "C" void SeasonMessage_Build(void *self, void *parent) {
@@ -642,7 +641,7 @@ void SeasonMessage_WriteText3(void* arg0, void* arg1) { TextWindow_WriteText(arg
 /* Writes the fourth text the message carries. */
 void SeasonMessage_WriteText4(void* arg0, void* arg1) { TextWindow_WriteText(arg0, MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x118, arg1); }
 
-extern s32 TextWindow_WriteNumber(void*, u32, void*);
+extern void TextWindow_WriteNumber(u8 *, u32, s32 *);
 /* Writes the first number the message carries. */
 void SeasonMessage_WriteNumber1(void* arg0, void* arg1) { TextWindow_WriteNumber(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x18), arg1); }
 
@@ -655,7 +654,7 @@ void SeasonMessage_WriteNumber3(void* arg0, void* arg1) { TextWindow_WriteNumber
 /* Writes the fourth number the message carries. */
 void SeasonMessage_WriteNumber4(void* arg0, void* arg1) { TextWindow_WriteNumber(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x24), arg1); }
 
-extern s32 TextWindow_WriteOrdinal(void*, u32, void*);
+extern void TextWindow_WriteOrdinal(void *, u32, void *);
 /* Writes the first number as a position: 1st, 2nd, 3rd. */
 void SeasonMessage_WriteOrdinal1(void* arg0, void* arg1) { TextWindow_WriteOrdinal(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x18), arg1); }
 
@@ -668,7 +667,7 @@ void SeasonMessage_WriteOrdinal3(void* arg0, void* arg1) { TextWindow_WriteOrdin
 /* Writes the fourth number as a position. */
 void SeasonMessage_WriteOrdinal4(void* arg0, void* arg1) { TextWindow_WriteOrdinal(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x24), arg1); }
 
-extern s32 TextWindow_WriteInnings(void*, u32, void*);
+extern void TextWindow_WriteInnings(void *, u32, void *);
 /* Writes the first number as innings pitched, with thirds. */
 void SeasonMessage_WriteInnings1(void* arg0, void* arg1) { TextWindow_WriteInnings(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x18), arg1); }
 
@@ -681,7 +680,7 @@ void SeasonMessage_WriteInnings3(void* arg0, void* arg1) { TextWindow_WriteInnin
 /* Writes the fourth number as innings pitched, with thirds. */
 void SeasonMessage_WriteInnings4(void* arg0, void* arg1) { TextWindow_WriteInnings(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x24), arg1); }
 
-extern s32 TextWindow_WriteMonth(void*, u32, void*);
+extern void TextWindow_WriteMonth(void *, u32, void *);
 /* Writes the first number as the name of a month. */
 void SeasonMessage_WriteMonth1(void* arg0, void* arg1) { TextWindow_WriteMonth(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x18), arg1); }
 
@@ -756,7 +755,7 @@ void SeasonMessage_WritePlayer6(void *arg0, int arg1) {
     TextWindow_WritePlayerName(arg0, TextWindow_GetPlayerName(arg0, p[7]), arg1);
 }
 
-extern s32 TextWindow_WriteAverage(void*, s32, s32, u32, void*);
+extern void TextWindow_WriteAverage(void *, s32, s32, u32, void *);
 /* Writes the first number as a batting average, with three decimals. */
 void SeasonMessage_WriteAverage(void* arg0, void* arg1) {
     u32 v = *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x18);
@@ -787,7 +786,7 @@ void fn_1_1B9174(void* arg0, void* arg1) {
     TextWindow_WriteNumber(arg0, v, arg1);
 }
 
-extern s32 TextWindow_WriteEarnedRunAverage(void*, u32, void*);
+extern void TextWindow_WriteEarnedRunAverage(void *, u32, void *);
 extern void *TextWindow_GetInjuryName(void *, int);
 extern u32 *Player_GetConditionData(int);
 int IconHolder_Get(int *);

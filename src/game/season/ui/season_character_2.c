@@ -5,7 +5,28 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/roster/pitch_chart.h"
-#include "game/season/ui/season_character.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 CharacterEffects_IsPlaying(void *);
+s32 CharacterEffects_Play(void *, s32);
+s32 CharacterEffects_Stop(void *);
+u16 PlayerScoreEntry_GetPlayerId(void *);
+void *PlayerScoreList_GetEntry(u8 *, u32);
+void *SeasonCharacter_Destroy(void *, s32);
+void SeasonCharacter_Draw(void *);
+void SeasonCharacter_EndBlink(void *);
+void SeasonCharacter_GetPlacePosition(void *, f32 *, s32);
+void SeasonCharacter_ResetPosition(void *);
+void SeasonCharacter_SetPlace(void *, s32);
+void SeasonCharacter_ShowShopGirl(void *);
+s32 SeasonCharacter_StopEffect(void *);
+void SeasonCharacter_WaitBlink(void *);
+void fn_1_53FACC(void);
+#ifdef __cplusplus
+}
+#endif
 void SeasonCharacter_ShowManager(void *);
 void SeasonCharacter_ShowSecretary(void *);
 #pragma cplusplus on
@@ -821,15 +842,15 @@ void SeasonCharacter_GetPlacePosition(void *arg0, f32 *arg1, s32 arg2) {
     arg1[2] = v[2];
     arg1[3] = v[3];
 }
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 const s32 gSeasonCharacterFileList[7] = { 3396, 3397, 3398, 3395, 3399, 3401, 0 };
 
 void SeasonCharacter_ResetPosition(void *arg0) {
     Pane_SetPosXY(M2C_FIELD(arg0, void **, 0xDC), 0.0f, 0.0f);
 }
 
-s32 SeasonCharacter_PlayEffect(void *arg0) {
+s32 SeasonCharacter_PlayEffect(void *arg0, s32 arg1) {
     return ((s32 (*)(void *))CharacterEffects_Play)(M2C_FIELD(arg0, void **, 0xF4));
 }
 

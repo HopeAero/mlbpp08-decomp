@@ -271,9 +271,9 @@ typedef struct { u8 p0[0xDC]; void *xdc; void *xe0; void *xe4[4]; s32 xf4; } SEF
 #pragma use_lmw_stmw on
 #pragma opt_optimizecontrolflow off
 void BatterGradeRow_Build(SEF88 *self, s32 kind) {
-    void Math_CopyVec4_F118(f32* arg0, f32* arg1);
-    void Math_ClearVec4(Vec4f *arg0);
-    s32 Pane_SetPos();
+    void Math_CopyVec4_F118(void *, void *);
+    void Math_ClearVec4(void *);
+    void Pane_SetPos(void *, void *);
     void **q;
     u8 *a0;
     u8 *a1;

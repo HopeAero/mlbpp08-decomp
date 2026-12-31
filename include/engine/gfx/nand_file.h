@@ -13,6 +13,9 @@ s32 NandFile_AllocBuffers(void *);
 s32 NandFile_IsBusy(void *);
 s32 NandFile_GetResult(void *);
 s32 NandFile_GetCheckAnswer(void *);
+void *NandFile_Create(void *);
+void NandFile_Update(void *);
+s32 NandFile_Reset(void *);
 
 #ifdef __cplusplus
 }

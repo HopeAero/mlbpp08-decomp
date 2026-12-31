@@ -6,6 +6,7 @@
 #include "unk8003E330.h"
 #include "game/menu/boot_scene.h"
 #include "game/menu/card_team_menu.h"
+#include "engine/2d/picture_group.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -44,8 +45,6 @@ extern void *PlayerTable_GetById(u16);
 extern void Player_Unpack(void *, void *);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Load(void *, s32, u32);
-extern void PictureGroup_SetRoot(void *, s32);
 extern void PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
@@ -290,7 +289,7 @@ extern u8 gCardStates[];
 
 extern u8 gCardStates[1232];
 
-void CardCollection_Reset(void) {
+void CardCollection_Reset(void *arg0) {
     memset(gCardStates, 0, 0x4CE);
 }
 
@@ -350,7 +349,7 @@ u16 CardCollection_GetPlayerId(u32 arg0, s32 arg1) {
     return p[arg1];
 }
 
-s32 CardCollection_GetCardCount(u32 arg0) {
+s32 CardCollection_GetCardCount(s32 arg0) {
     if (Team_IsClub(arg0) != 0) {
         return CardCollection_GetTeamSize(arg0);
     }

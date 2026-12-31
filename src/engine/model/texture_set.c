@@ -4,6 +4,8 @@
 #include "engine/gfx/gfx.h"
 #include "engine/model/shadow.h"
 #include "engine/model/texture_source.h"
+#include "engine/file/disc_queue.h"
+#include "engine/model/texture_set_link.h"
 
 typedef union Unk8001614CColor {
     u16 value;
@@ -19,7 +21,7 @@ extern u8 gTextureSetType[8];
 extern void *lbl_801467D8[];
 extern u8 lbl_80145FF0[24];
 int ModelTextures_QueryType(int, void*, int*);
-void ModelTextures_Init(void*);
+void *ModelTextures_Init(void *);
 void DCFlushRange(void *, u32);
 void *memset(void *, int, u32);
 void DeferredFree_Add(s32);
@@ -282,7 +284,7 @@ s32 PaletteCopy_GetPalette(s32 arg0) {
     return arg0 + 0x10;
 }
 
-void fn_80016374(void) {
+void fn_80016374(void *arg0) {
 
 }
 
@@ -336,7 +338,6 @@ typedef struct Link80016CDC {
     struct Link80016CDC *prev;
 } Link80016CDC;
 
-void Link_SetPrev(Link80016CDC *arg0, Link80016CDC *arg1);
 static void Link_DetachPrev(Link80016CDC *arg0);
 
 static inline void Link_DetachPrev(Link80016CDC *arg0) {
@@ -681,7 +682,6 @@ extern "C" void TextureSet_AfterDraw(void *arg0) {
 
 
 
-extern void RefObject_Release(void);
 void *lbl_801467D8[14] = {
     0, 0, (void *)RefObject_Release, (void *)TextureSet_QueryType, (void *)TextureSet_Destroy, (void *)TextureSet_Apply, (void *)TextureSet_AfterDraw,
     (void *)TextureSet_GetTextureCount, (void *)TextureSet_GetTexture, (void *)TextureSet_GetPalette, (void *)TextureSource_SetLinearFilter, (void *)fn_8005F444,

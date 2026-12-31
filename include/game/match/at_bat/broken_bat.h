@@ -11,6 +11,11 @@ extern "C" {
 void Player_GetOtherPosition(u8 *, u8);
 void Bat_StartLoose(void);
 void Bat_UpdateLoose(void);
+void Player_SetSavedName(void *, void *);
+void Player_SetLastName(void *, void *);
+void Player_SetFirstName(void *, void *);
+void Player_SetPitchType(void *, s32, s32);
+u8 Player_GetPitchLevel(void *, u8);
 
 #ifdef __cplusplus
 }

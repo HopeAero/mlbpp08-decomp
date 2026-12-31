@@ -8,7 +8,6 @@
 #include "game/anim/umpire_anim_and_dressing.h"
 #include "game/arrange/fielder_role_menu.h"
 #include "game/life/life_career.h"
-#include "game/life/life_contact_panel.h"
 #include "game/life/life_form_panel.h"
 #include "game/life/life_items_menu.h"
 #include "game/life/life_people.h"
@@ -19,6 +18,27 @@
 #include "game/season/ui/season_character.h"
 #include "game/success/success_game_over.h"
 #include "game/ui/number_text.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_talk_day.h"
+#include "game/model/character_view.h"
+#include "game/roster/player_sheet.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *LifeContactBook_Get(void);
+s32 LifeContactBook_GetCount(void *);
+void *LifeContactGroup_Create(void *);
+u8 LifeContactPanel_AreFacesReady(u8 *);
+void *LifeContactPanel_Create(void *);
+s32 LifeContactPanel_GetChosen(u8 *);
+void LifeContactPanel_SetFaceVisible(void *, u8, s32);
+void LifeContactPanel_SetFollowsCursor(void *, u8);
+void LifeContactPanel_SetFullRows(void *, void *);
+#ifdef __cplusplus
+}
+#endif
 extern int Season_IsInPeriod(int, int, int);
 extern s32 Season_GetToday(void);
 #pragma cplusplus on
@@ -48,7 +68,7 @@ extern void *CharacterViews_Create(void *, s32);
 extern void CharacterViews_LoadFiles(void *);
 extern void LifeContactSteps_Run(void *, void *, s32);
 extern void LifeContactSteps_NextOuter(void *);
-void *ListCursor_MoveUp(void *);
+s32 ListCursor_MoveUp(void *);
 
 #pragma cplusplus on
 struct Obj48AEAC {
@@ -58,12 +78,11 @@ struct Obj48AEAC {
 };
 #pragma cplusplus reset
 extern void Picture_Load(void *, s32, s32);
-extern void Picture_Create(void *);
+extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Pane_Create(void *);
-extern void Math_ClearVec4(void *);
-extern void Pane_Destroy(void *, s32);
-extern void Picture_Destroy(void *, s32);
+extern void *Pane_Create(void *);
+extern void *Pane_Destroy(void *, s32);
+extern void *Picture_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 #include "unk8003E330.h"
 #include "pair.h"
@@ -86,7 +105,7 @@ extern s32 Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 extern "C" s32 ListCursor_MoveRight(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
-extern "C" void *ListCursor_MoveDown(void *);
+extern "C" s32 ListCursor_MoveDown(void *);
 extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsUpPressed(s32);
 class C4802DC { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual s32 v1C(); virtual void v20(); virtual s32 v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); virtual void v48(); virtual void v4C(s32); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); };
@@ -97,12 +116,12 @@ class C4802DC { public: virtual void v08(); virtual void v0C(); virtual void v10
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void **PanelPictureList_At(void *, u32);
+extern void **PanelPictureList_At(void *, void *);
 
 #pragma cplusplus on
 #pragma ppc_iro_level 1
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V4809E0;
-extern "C" { V4809E0 SeasonLayout_GetPicturePosition(s32, s32); void Math_CopyVec4_F118(V4809E0 *, const V4809E0 *); }
+extern "C" { V4809E0 SeasonLayout_GetPicturePosition(s32, s32);  }
 #define NB(p) (((u32 (*)(void *))LifeFormGroupList_GetCount)(p))
 #define OBJ(off, i) (*PanelPictureList_At((u8 *)self + off, i))
 #pragma dont_inline on
@@ -153,7 +172,7 @@ public:
 
 #pragma cplusplus on
 /* Gives one of the people the player knows, by place. */
-extern "C" void *LifeContactBook_GetAt(void *self, u32 index);
+extern "C" void *LifeContactBook_GetAt(void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -454,7 +473,6 @@ struct Screen484690 {
     int steps[1];               /* 0x2BD8 */
 };
 extern "C" {
-void Math_ClearVec4(void *);
 V4809E0 Vec_Subtract(const V4809E0 *, const V4809E0 *);
 void LifeContactPanel_SortContacts(u8 *);
 s32 Pane_SetRoot(void *, s32);
@@ -639,7 +657,6 @@ typedef struct { u8 pad[0x6C]; } E484F3C;
 void LifeContactPanel_SortContacts(u8 *self) {
     void LifeContactTabList_Add(void *arg0, void *arg1);
     int LifeContactGroup_GetCount(int *arg0);
-    s32 fn_1_46E358();
     void *LifeContactGroup_Add(void *arg0, void *arg1);
     s32 LifeContact_GetKind(void *);
     s32 count;
@@ -699,16 +716,13 @@ void LifeContactPanel_SortContacts(u8 *self) {
 /* Puts in a row the 3D character of a player, a manager or a coach. */
 void LifeContactPanel_ShowFace(u8 *self, void *obj, s32 idx) {
     s32 LifeContact_GetKind(void *);
-    s32 Player_Destroy();
-    s32 CharacterView_SetPose();
-    s32 Roster_IsPlayerInMajors();
+    void *Player_Destroy(void *, s32);
+    s32 Roster_IsPlayerInMajors(void *);
     s32 Player_GetTeam(u16);
-    s32 Player_SetSkinColor();
-    s32 LifeSeason_GetTeamState();
-    s32 Player_GetRecordTeam();
-    s32 Player_SetRecordTeam();
-    s32 Player_Unpack();
-    s32 Player_Create();
+    void Player_SetSkinColor(void *, u32);
+    void Player_SetRecordTeam(void *, u8);
+    void Player_Unpack(void *, void *);
+    void *Player_Create(void *);
     u8 tmp[0xE0];
     s32 kind;
     void *o;
@@ -899,7 +913,7 @@ public:
     Sub4856D8B sub300;
 };
 /* Shows or hides the frame over the chosen contact. */
-extern "C" void LifeContactPanel_ShowCursor(u8 *arg0) {
+extern "C" void LifeContactPanel_ShowCursor(u8 *arg0, s32 arg1) {
     (*(Obj485354 **)(arg0 + 0x2BA4))->vf10();
 }
 /* Puts the frame over the chosen contact. */

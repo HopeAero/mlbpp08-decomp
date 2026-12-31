@@ -6,9 +6,19 @@
 #include "engine/2d/pane.h"
 #include "draw_passes.h"
 #include "engine/gfx/random.h"
-#include "engine/model/loading_sign.h"
 #include "engine/scene/node3d.h"
 #include "engine/system/scene.h"
+#include "engine/math/math.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *LoadingSign_Create(void *, s32);
+void LoadingSign_Hide(void *);
+void Node_Detach_80010AEC(void *);
+#ifdef __cplusplus
+}
+#endif
 
 #pragma cplusplus on
 struct VObj_80010A50 {
@@ -60,7 +70,6 @@ void *LoadingSign_Create(void *arg0, s32 arg1) {
 
 void *LoadingSign_Init(void *p, s32 arg1) {
     extern void Node_Init(void *, void *);
-    extern void Camera_Create(void *);
     extern void __construct_array(void *, void *, void *, s32, s32);
     extern void *lbl_80146400[];
     extern void *gLoadingSign;
@@ -94,7 +103,7 @@ void *LoadingSign_Init(void *p, s32 arg1) {
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
 extern "C" void Camera_Destroy(void *, s32);
-extern "C" void Node_Destroy(void *, s32);
+extern "C" void *Node_Destroy(void *, s32);
 extern void *lbl_80146400[];
 #pragma push
 #pragma use_lmw_stmw on

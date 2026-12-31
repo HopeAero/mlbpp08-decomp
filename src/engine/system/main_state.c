@@ -13,6 +13,7 @@
 #include "engine/system/exit.h"
 #include "engine/system/frame_heap.h"
 #include "engine/system/sound.h"
+#include "engine/system/module.h"
 
 
 typedef s32 (*StateFunc8005E934)(s32, s32);
@@ -23,19 +24,17 @@ extern StateTable8005E934 gMainStates;
 extern StateFunc8005E934 gMainState;
 extern s32 gRootTask;
 extern s32 Engine_GetRootNode(void);
-extern void LoadingSign_Start(void *);
 extern s32 gMainDisplay;
 extern s32 lbl_8031AF60;
 extern s32 gDiscErrorKind;
 extern u8 gDiscErrorActive;
-void Engine_GetPad(void);
-void Engine_GetFiles(void);
+void *Engine_GetPad(void);
+void *Engine_GetFiles(void);
 void PadManager_Update(void);
 void FileLoader_Update(void);
 void HomeMenu_UpdateBlocked(s32);
 void HomeMenu_Update(s32);
 void HomeMenu_SetFilesReady(s32);
-void HomeMenu_SetBlocked(s32);
 s32 HomeMenuFiles_Start(s32);
 s32 HomeMenuFiles_IsLoaded(s32);
 extern s32 lbl_8031AF6C;
@@ -44,28 +43,20 @@ extern s32 lbl_8031AF78;
 extern s32 lbl_8031A230;
 extern s32 lbl_8031A234;
 void DiscErrorScreen_Init(s32);
-void Exit_SetResetIgnored(s32);
 s32 BootScreenTask_New(s32);
 s32 BootScreenTask_IsDone(s32);
 void BootScreenTask_SetVisible(s32, s32);
 void Task_Kill(s32);
 void Task_Update(s32);
 void DiscErrorScreen_SetMessage(s32, s32);
-void Display_Update(s32);
 #pragma cplusplus on
 struct Obj8031AF68 {
     virtual ~Obj8031AF68();
 };
-extern "C" Obj8031AF68 *ArchiveThread_Create(void *);
-extern "C" void ArchiveThread_Start(Obj8031AF68 *);
-extern "C" s32 ArchiveThread_IsDone(Obj8031AF68 *);
 extern Obj8031AF68 *lbl_8031AF68;
 struct Obj8031AF70 {
     virtual ~Obj8031AF70();
 };
-extern "C" Obj8031AF70 *ModuleThread_Create(void *);
-extern "C" void ModuleThread_Start(Obj8031AF70 *);
-extern "C" s32 ModuleThread_IsDone(Obj8031AF70 *);
 extern Obj8031AF70 *lbl_8031AF70;
 #pragma cplusplus reset
 
@@ -320,7 +311,6 @@ extern "C" s32 MainState_LoadModule(s32 arg0, s32 arg1) {
 extern s32 gMainDisplay;
 extern s32 lbl_8031AF60;
 void DiscErrorScreen_SetMessage(s32, s32);
-void Display_Update(s32);
 extern s32 gDiscErrorKind;
 extern u8 gDiscErrorActive;
 
@@ -328,9 +318,9 @@ extern u8 gDiscErrorActive;
 #pragma opt_propagation off
 s32 MainState_Run(s32 arg0, s32 arg1) {
     void Engine_SetFrameCount(s32);
-    void Engine_GetPad(void);
-    void Engine_GetFiles(void);
-    void Engine_GetSound(void);
+    void *Engine_GetPad(void);
+    void *Engine_GetFiles(void);
+    void *Engine_GetSound(void);
     void Sound_Update(void);
     void PadManager_Update(void);
     void FileLoader_Update(void);
@@ -422,10 +412,6 @@ s32 OSSetThreadPriority(void *thread, s32 priority);
 void OSPanic(const char *file, int line, const char *msg, ...);
 void PadManager_Init(void *arg0);
 s32 FileLoader_Init(void *arg0, s32 arg1);
-s32 Gfx_Init(void *arg0, s32 arg1);
-void fn_80044A20(void *arg0, const f32 *arg1);
-void fn_80044A34(void *arg0, const f32 *arg1);
-void *HomeMenu_Create(void *self);
 void *Task_Init(void *self);
 void *Display_Init(void *self);
 void fn_80040B8C(void *arg0);

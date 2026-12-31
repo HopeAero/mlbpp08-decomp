@@ -2,6 +2,8 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/system/mode_checks_and_memory.h"
 
 typedef struct Record2CFE8 {
     u16 shortName; /* first letter only: 0xFFFF = empty place */
@@ -45,8 +47,6 @@ u16 Arrange_PackTeams(u8 *arg0) {
 
 extern void *lbl_1_bss_4B30;
 extern u16 Arrange_UnpackTeam(void *, void *);
-extern u16 Save_UnpackFields(void *, void *, void *);
-extern void Player_ReadCodeWithStats(void *, void *);
 #pragma use_lmw_stmw on
 #pragma function_align 4
 /* Reads the 32 teams of Arrange from the saved game. */
@@ -169,8 +169,6 @@ typedef struct Rec_2D0E4 {
 typedef struct Group2D0E4 { u8 pad0[0x7C]; Rec_2D0E4 records[40]; } Group2D0E4;
 extern void *lbl_1_bss_4B30;
 s32 fn_1_2D6AC(const void *arg0, void *arg1);
-void Player_WriteCodeWithStats(void *, void *);
-s32 Save_PackFields(void *, void *, void *);
 void Traits_Destroy(void *, s32);
 /* Is there a player in this record? */
 static inline s32 isUsed2D0E4(Rec_2D0E4 *rec) {
@@ -284,7 +282,6 @@ s32 Arrange_PackTeam(void *arg0, u8 *out) {
 #pragma pop
 #pragma scheduling reset
 extern const u8 lbl_1_rodata_958[];
-s32 Save_PackFields(void *, void *, void *);
 typedef struct D2D6AC {
     u8 a[3];
     u8 b[27];

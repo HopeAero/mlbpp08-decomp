@@ -11,6 +11,7 @@
 #include "game/roster/pitch_chart.h"
 #include "game/season/ui/dream_draft_window.h"
 #include "game/ui/label_and_slides.h"
+#include "game/season/ui/season_picture.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 
 #pragma cplusplus on
@@ -199,10 +200,9 @@ extern "C" int SeasonPictureTitle_UpdateOpen(u8 *arg0) {
 #pragma dont_inline on
 
 f32 lbl_1_data_153978[2] = { 2.0000763f, 0.0f };
-extern void SeasonPictureTitle_Destroy(void);
-extern void Pane_Draw(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Draw(void *);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_153980[16] = {
     0, 0, (void *)SeasonPictureTitle_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

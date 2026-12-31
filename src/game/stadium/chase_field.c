@@ -9,6 +9,7 @@
 #include "game/replay/replay_mix.h"
 #include "game/stadium/chase_field.h"
 #include "game/stadium/lamp_glare.h"
+#include "game/stadium/stadium_view.h"
 /* Where each of the six panels starts, and how far it moves in a frame (3000 frames in all). */
 static const f32 slideTable[6][2] = {
     { -790.1264f, -0.26337546f },
@@ -27,7 +28,7 @@ extern s32 Memory_New(s32);
 extern void *lbl_1_data_164BA8[];
 extern void Task_Start(s32, s32, s32);
 extern void Memory_Delete(void *);
-extern void Stadium_Create(void *, s32);
+extern void *Stadium_Create(void *, s32);
 extern void *Stadium_Destroy(void *, s32);
 extern void Stadium_Build(void);
 extern const f32 lbl_1_rodata_44F34;
@@ -82,7 +83,6 @@ public:
 extern "C" void Stadium_Update(void *);
 #pragma cplusplus reset
 extern struct { u8 pad[0x44]; s32 idx; } *gStadium;
-extern void StadiumView_SetLight(void *, s32);
 extern void Stadium_ShowLampPieces(void *);
 
 #pragma cplusplus on
@@ -273,7 +273,7 @@ extern "C" void ChaseField_OpenRoof(u8 *arg0, s32 arg1);
 #pragma use_lmw_stmw on
 struct V6E5054 { virtual void d8(); virtual void d12(); virtual void d16(); virtual void d20(); virtual void d24(); virtual void d28(); virtual void d32(); virtual void d36(); virtual void d40(); virtual void d44(); virtual void d48(); virtual void d52(); virtual void d56(); virtual void d60(); virtual void d64(); virtual void d68(); virtual void d72(); virtual void d76(); virtual void d80(); virtual void d84(); virtual void d88(); virtual void d92(); virtual void d96(); virtual void d100(); virtual void d104(); virtual void d108(); virtual void d112(); virtual void d116(); virtual void d120(); virtual void d124(); virtual void d128(); virtual void d132(); virtual void d136(); virtual void d140(); virtual void d144(); virtual void d148(); virtual void d152(); virtual void d156(); virtual void d160(); virtual void vA4(s32, s32, u8 *); virtual void vA8(); virtual void vAC(s32); };
 extern "C" s32 Match_IsSeasonMode(void *);
-extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, u8 *);
+extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 /* Gives Chase Field (Arizona) its light and its sky, and closes the roof when it rains. */
 extern "C" void ChaseField_SetTimeOfDay(u8 *self, s32 a, s32 b, u8 *c) {
     if (self[0x5D0] == 0) {
@@ -342,7 +342,7 @@ struct C6E5230 {
     u8 pad5F4[0x250];
     s32 idx[6];
 };
-extern "C" void Stadium_HideUnseenParts(C6E5230 *);
+extern "C" void Stadium_HideUnseenParts(void *);
 /* Shows only what the camera sees of Chase Field (Arizona); the roof has its own rule. */
 extern "C" void ChaseField_HideUnseenParts(C6E5230 *self) {
     Stadium_HideUnseenParts(self);
@@ -667,7 +667,7 @@ void *Crowd_Create(void *arg0, s32 arg1, s32 arg2) {
 #pragma dont_inline reset
 
 extern void __destroy_new_array(s32, void *);
-extern void Task_Destroy(void *, s32);
+extern void *Task_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 void *CrowdPicture_Destroy(register void *arg0, register int arg1);
 
@@ -914,27 +914,25 @@ void Crowd_Update(void * arg0) {
 extern void CamdenYards_Build(void);
 extern void CamdenYards_ChangeWind(u8 *arg0, s32 arg1);
 extern s32 CamdenYards_Destroy(s32 arg0, int arg1);
-extern void PlayCamera_StartHomeRunTrot(void);
-extern void PlayCamera_UpdateHomeRunTrot(void);
-extern void Stadium_ChangeWind(void);
-extern void Stadium_CreateCrowd(void);
-extern void Stadium_CreateVideoBoard(void);
-extern void Stadium_EndSideChange(void);
-extern void Stadium_Release(void);
+extern void Stadium_ChangeWind(u8 *, s32);
+extern void Stadium_CreateCrowd(u8 *);
+extern void Stadium_CreateVideoBoard(u8 *);
+extern void Stadium_EndSideChange(void *);
+extern void Stadium_Release(void *);
 extern void Stadium_RequestFiles(void);
-extern void Stadium_RunStep(void);
-extern void Stadium_SetClosedRoofLights(void);
-extern void Stadium_SetFloodlightsByTime(void);
-extern void Stadium_SetLampGlowByTime(void);
-extern void Stadium_SetPieceDrawMode(void);
-extern void Stadium_SetShadowsByTime(void);
-extern void Stadium_StartSideChange(void);
-extern void Stadium_TintBySky(void);
-extern void Stadium_UpdateScoreboard(void);
-extern void Stadium_WaitFiles(void);
+extern s32 Stadium_RunStep(void *, s32 *);
+extern void Stadium_SetClosedRoofLights(u8 *);
+extern void Stadium_SetFloodlightsByTime(u8 *, s32, s32, s32);
+extern void Stadium_SetLampGlowByTime(void *, s32, s32, s32);
+extern void Stadium_SetPieceDrawMode(u8 *, void *, u32);
+extern void Stadium_SetShadowsByTime(void *, s32, s32, s32);
+extern void Stadium_StartSideChange(void *);
+extern void Stadium_TintBySky(u8 *, s32, s32, u8 *);
+extern void Stadium_UpdateScoreboard(void *, s32, s32);
+extern void Stadium_WaitFiles(void *);
 extern s32 fn_1_6E67EC(s32 arg0, int arg1);
 extern void fn_1_6E82F4(void);
-extern void Task_QueryType(void);
+extern s32 Task_QueryType(s32, void *, s32 *);
 extern u8 lbl_1_data_164A58[24];
 extern u8 lbl_1_data_164A70[20];
 extern u8 lbl_1_data_164A84[20];

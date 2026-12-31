@@ -12,6 +12,8 @@ void *ProfileSaveJob_Start(void *);
 void ProfileSaveJob_Stop(void);
 void *ProfileSaveJob_GetCurrent(void);
 void ProfileSaveJob_UnpackAll(void *);
+void ProfileSaveJob_PackOne(void *, void *);
+void ProfileSaveJob_UnpackOne(void *, void *);
 
 #ifdef __cplusplus
 }

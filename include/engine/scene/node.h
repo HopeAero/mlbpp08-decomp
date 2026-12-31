@@ -22,6 +22,9 @@ void Node_SetChildrenDrawPass(void *, s32);
 s32 Node_QueryType(s32, void *, s32 *);
 void *Node_Init(void *);
 void *Node_Destroy(void *, s32);
+s32 Node_GetDrawPass(void *);
+void Node_DrawSelf(void);
+void Node_Draw(void *);
 
 #ifdef __cplusplus
 }

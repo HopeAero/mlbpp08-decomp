@@ -10,6 +10,10 @@
 #include "game/menu/keyboard.h"
 #include "game/success/success_shop.h"
 #include "game/system/popup.h"
+#include "engine/2d/palette_anim.h"
+#include "game/match/hud/formation_menu.h"
+#include "game/save/save_jobs.h"
+#include "game/save/save_port.h"
 
 extern int Input_IsCancelPressed(int);
 extern s32 gSuccessPhase;
@@ -26,8 +30,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 struct Unk12 { s32 a; s32 b; s32 c; };
-extern s32 SuccessSavePort_StartQuietRead(void *, s32, void *, s32);
-void SuccessStart_SetStep(u8 *arg0, struct Unk12 *arg1);
 extern void *lbl_1_data_5F864[];
 extern void *lbl_1_data_5F870[];
 extern void *lbl_1_data_5F87C[];
@@ -42,14 +44,12 @@ extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
 extern s32 SurfBuilder_Build(s32, s32);
 
 #include "item_data.h"
-extern s32 SavePort_GetResult(void *);
-extern s32 SavePort_IsBusy(void *);
-extern s32 SuccessResume_Get(void);
+extern void *SuccessResume_Get(void);
 extern u32 strlen(const char *);
 extern int sprintf(char *, const char *, ...);
 extern s32 gSuccessFreePitchers;
 extern s32 gSuccessFreeBatters;
-extern void SuccessResume_SetQuestion(void *, s32);
+extern s32 SuccessResume_SetQuestion(void *, s32);
 extern void *SuccessResume_Open(void *, void *);
 extern void fn_80010CB8(void *, s32);
 extern void *PadManager_GetMergedPad(void *, s32);
@@ -141,7 +141,6 @@ extern u8 *gMatch;
 
 #pragma dont_inline on
 
-extern void fn_800224D4(void*, int);
 
 #pragma cplusplus on
 extern "C" int Input_IsDownPressed(int);
@@ -874,7 +873,6 @@ void SuccessStart_StepWaitNotice(u8 *arg0) {
     extern struct Unk12 lbl_1_data_5F828;
     extern u8 *gMatch;
     s32 fn_1_B8908(void);
-    s32 SavePort_IsBusy(void *);
     struct Unk12 s;
     Popup_Get();
     if (fn_1_B8908() == 0 && SavePort_IsBusy(*(void **)(*(u8 **)(gMatch + 0x20000 - 0x5F54) + 0x9F8)) == 0) {
@@ -928,7 +926,7 @@ extern "C" void SuccessStart_StepCheckSave(u8 *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 SuccessResume_Get(void);
+extern "C" void *SuccessResume_Get(void);
 extern "C" s32 SuccessResume_GetAnswer(void);
 extern "C" void BlinkPicture_Show(void *);
 extern "C" {

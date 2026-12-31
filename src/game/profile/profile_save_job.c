@@ -6,10 +6,22 @@
 #include "game/arrange/fielder_select_menu.h"
 #include "game/profile/profile_match.h"
 #include "game/profile/profile_record.h"
-#include "game/profile/profile_save_job.h"
 #include "game/profile/profile_table.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/window_box.h"
+#include "engine/2d/palette_anim.h"
+#include "game/system/mode_checks_and_memory.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *ProfileSaveJob_GetCurrent(void);
+void *ProfileSaveJob_Start(void *);
+void ProfileSaveJob_Stop(void);
+void ProfileSaveJob_UnpackAll(void *);
+#ifdef __cplusplus
+}
+#endif
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -188,11 +200,6 @@ struct SeqVecRef {
 #pragma cplusplus reset
 extern void *memset(void *, int, u32);
 
-typedef struct Unk10D45C {
-    u8 pad0[0x8];
-    u16 unk8[12];
-} Unk10D45C;
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -257,7 +264,6 @@ typedef struct Unk10D45C {
 
 #pragma scheduling reset
 
-extern void fn_800224D4(void *, int);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 
@@ -265,7 +271,6 @@ extern void fn_800224D4(void *, int);
 #pragma use_lmw_stmw reset
 
 #pragma scheduling off
-
 
 #pragma scheduling on
 #pragma dont_inline on
@@ -360,7 +365,6 @@ static inline f32 *Vec4f_SetX101808(f32 *v, f32 x, const f32 *k) {
 #pragma scheduling on
 
 extern void *memset(void *, int, u32);
-extern void Save_UnpackFields(void *, char *, void *);
 
 #pragma opt_common_subs off
 
@@ -545,7 +549,6 @@ static inline void Start108C78(u8 *p) {
 #pragma optimize_for_size reset
 
 /* one record of the table */
-void ProfileRecord_SetName(Unk10D45C *, u16 *);
 /* the table */
 
 #pragma dont_inline on
@@ -606,12 +609,10 @@ void *ProfileSaveJob_Destroy(void *arg0, s32 arg1) {
 /* Requests removal of the active profile save job task. */
 void ProfileSaveJob_Stop(void) {
     extern void* lbl_1_bss_8318[];
-    extern void fn_800224D4(void*, int);
     if (lbl_1_bss_8318[0] != 0) {
         fn_800224D4(lbl_1_bss_8318[0], 1);
     }
 }
-
 
 /* Clears the active profile save job pointer when the task shuts down. */
 void ProfileSaveJob_OnStop(void) {
@@ -637,7 +638,6 @@ typedef struct BitPacker8300 {
 typedef struct BitMasks10E99C { u32 mask[8]; } BitMasks10E99C;
 extern BitMasks10E99C lbl_1_data_1A0B8;
 extern void ProfileSaveJob_WriteRecordFields(void *);
-extern s32 Save_PackFields(u8 *, u8 *, u8 *);
 #pragma cplusplus on
 /* Packs all profiles into the save job's internal buffer before writing to storage. */
 extern "C" void ProfileSaveJob_SaveBuffer(VObj10E738 *arg0) { arg0->vf78(arg0->unk68); }
@@ -646,7 +646,6 @@ extern "C" void ProfileSaveJob_SaveBuffer(VObj10E738 *arg0) { arg0->vf78(arg0->u
 #pragma opt_propagation off
 extern void ProfileSaveJob_BuildFieldWidths(s32);
 extern void ProfileSaveJob_ReadRecordFields(void *);
-extern void Save_UnpackFields(void *, char *, void *);
 
 #pragma dont_inline on
 s32 lbl_1_bss_8300 = 0;  /* entries */
@@ -808,7 +807,6 @@ void ProfileSaveJob_PackOne(u8 *arg0, void *arg1) {
 void ProfileSaveJob_UnpackOne(u8 *arg0, void *arg1) {
     extern void ProfileSaveJob_BuildFieldWidths(s32);
     extern void ProfileSaveJob_ReadRecordFields(void *);
-    extern void Save_UnpackFields(void *, char *, void *);
     lbl_1_bss_8314 = 0;
     lbl_1_bss_8304 = 0;
     lbl_1_bss_8300 = 0;
@@ -1367,18 +1365,8 @@ void ProfileSaveJob_AppendBits(u32 value, u8 *values, u8 *widths, u8 bits) {
 
 #pragma cplusplus reset
 
-extern void SaveJob_CancelCheck(void);
-extern void SaveJob_Close(void);
 extern void SaveJob_Open(void);
 extern void SaveJob_OpenForCheck(void);
-extern void SaveJob_Read(void);
-extern void SaveJob_ResumeCheck(void);
-extern void SaveJob_StartCheck(void);
-extern void SaveJob_StartRead(void);
-extern void SaveJob_StartWrite(void);
-extern void SaveJob_Update(void);
-extern void SaveJob_UpdateCheck(void);
-extern void SaveJob_Write(void);
 const u8 lbl_1_rodata_F108[56] = {
     0, 238, 0, 252, 1, 17, 1, 0, 0, 0, 1, 15, 1, 10, 0, 0, 0, 232, 0, 252, 1, 4, 1, 9, 0, 0, 0, 223, 0, 252, 1, 15,
     0, 252, 0, 0, 0, 254, 1, 3, 0, 252, 1, 9, 1, 2, 1, 0, 1, 14, 0, 8, 255, 255, 0, 0

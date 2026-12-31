@@ -17,6 +17,8 @@ u8 LifeGrowth_GetPitcherHighest(s32, s32);
 u8 LifeGrowth_GetPitchTotalLimit(s32);
 u8 *LifeGrowth_GetPitcherStart(s32, s32);
 u8 *LifeGrowth_GetFielderStart(s32, s32);
+void *fn_1_489DF0(void *);
+s32 LifeGrowth_GetPhase(u8, s32);
 
 #ifdef __cplusplus
 }

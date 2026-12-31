@@ -172,7 +172,7 @@ extern "C" void LineupIntro_DrawPlayers(char *self_) {
 #pragma opt_common_subs reset
 
 /* Shows or hides the board of the line-up. */
-extern "C" void LineupIntro_SetVisible(VHolder *arg0) {
+extern "C" void LineupIntro_SetVisible(VHolder *arg0, s32 arg1) {
     arg0->sub.vf10();
 }
 

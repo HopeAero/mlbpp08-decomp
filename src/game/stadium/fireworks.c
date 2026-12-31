@@ -259,14 +259,12 @@ typedef struct { u32 a, b, c, d; } __attribute__((aligned(16))) W6FD148;
 extern "C" {
     void Vec_Add(void *, void *, void *);
     void Announcer_PlayFireworks(void);
-    void FireworkBurst_Update(void *);
     u32 Buttons_Get(void);
     u32 Buttons_GetHeld(u32, s32, s32);
     u32 Buttons_GetPressed(u32, s32, s32);
 }
 static inline bool free_6FD148(u8 *o) { return !((bool *)o)[0x16C]; }
 #define rnd_6FD148() (1.0f - 0.002f * (f32)(rand_6FD148() % 1000))
-extern "C" void FireworkBurst_Start(u8 *arg0, f32 *__restrict arg1, f32 arg2, u8 arg3);
 static inline void burst_6FD148(u8 *self) {
     V6FD148 p;
     V6FD148 t;
@@ -328,8 +326,8 @@ extern "C" void Fireworks_Update(void *arg0) {
 
 #pragma optimize_for_size on
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
+extern s32 UpdateTask_TryCast(s32, void *, s32 *);
+extern s32 UpdateTask_OnMessage(void *, void *);
 void *lbl_1_data_1659B8[8] = {
     0, 0, (void *)Fireworks_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)Fireworks_Update,
     (void *)Fireworks_Release, 0

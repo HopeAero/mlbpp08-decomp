@@ -17,6 +17,8 @@
 #include "game/season/ui/award_display.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -128,8 +130,6 @@ typedef struct L643_Obj { char pad[0x2FD8]; L643_Ent ent[42]; L643_Ent saved[42]
 extern void Pane_SetPos(void *, void *);
 extern s32 Season_CalcEventDate(void *, s32, s32);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
-extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, u32);
 #pragma cplusplus on
 class L62EB20_Obj {
 public:
@@ -184,7 +184,7 @@ static inline u8 *fn_1_slotGet(u8 slot, s32 a, s32 b) { u8 s = slot; return Stan
 static inline void fn_1_62B924_u8(u8 k, s32 a) { Standings_GetLeagueRow((void *)k, a); }
 extern const s32 gParkPictureLayouts[38];
 extern s32 gParkPictureIds[76];
-extern void Window_AddPictureArray(void *, int, void *, int, int, int);
+extern void Window_AddPictureArray(void *, void *, void *, s32, void *, s32 *);
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -1247,9 +1247,9 @@ s32 sidePlace_155930 = 0x40051E48;
 
 extern void *CalendarDayInfo_Destroy(u8 *arg0, s32 arg1);
 extern void CalendarDayInfo_Build(u8 *arg0);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 s32 stagePlace = 0x40051e60;
 s32 markPlaces_155938[2] = { 0x40051E44, 0x40051E40 };
 s32 numberPlaces_155940[2][2] = { { 0x40051E78, 0x40051E7C }, { 0x40051E70, 0x40051E74 } };
@@ -1397,7 +1397,7 @@ extern "C" void *CalendarDayInfo_New(void *arg0) {
     return p;
 }
 
-extern "C" void Window_AddPanelByIds(void *, s32, s32, s32, s32, s32);
+extern "C" void Window_AddPanelByIds(void *, s32, s32, s32, s32, void *);
 struct S624EDC;
 extern "C" void CalendarDayInfo_BuildGame(S624EDC *, void *);
 extern "C" void CalendarDayInfo_BuildEvent(u8 *, void *);

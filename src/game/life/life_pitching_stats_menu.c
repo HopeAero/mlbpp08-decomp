@@ -17,14 +17,14 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "game/ui/batter_grade_row.h"
 
 void Screen_SetState(void *, s32);
-extern void fn_1_14348(void *);
+extern void fn_1_14348(void);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Init(void *);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Math_ClearVec4(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *Screen_GetLayer(void *, s32);
 #pragma cplusplus on
@@ -34,10 +34,10 @@ extern void *Screen_GetLayer(void *, s32);
 extern "C" void Picture_Load(void *, void *, void *);
 #pragma cplusplus reset
 void Screen_Update(void *);
-s32 Input_IsRightPressed(s32);
-s32 Input_IsLeftPressed(s32);
-s32 Input_IsAcceptPressed(s32);
-s32 Input_IsCancelPressed(s32);
+void Input_IsRightPressed(void *);
+void Input_IsLeftPressed(void *);
+void Input_IsAcceptPressed(void *);
+void Input_IsCancelPressed(void *);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
 
@@ -62,7 +62,6 @@ extern "C" void fn_1_17308(void *);
 
 #pragma cplusplus reset
 
-void Math_CopyVec4_F118(void *, void *);
 
 #pragma dont_inline on
 
@@ -90,7 +89,6 @@ void Math_CopyVec4_F118(void *, void *);
 
 #pragma cplusplus on
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 #pragma cplusplus on
 
 #pragma cplusplus off
@@ -157,8 +155,8 @@ extern void Screen_Update(void *);
 
 #pragma dont_inline reset
 
-extern void Picture_Destroy(void *, int);
-extern void Picture_Create(void *);
+extern void *Picture_Destroy(void *, s32);
+extern void *Picture_Create(void *);
 extern void *lbl_1_data_136D78[];
 
 /* Starts the second page of a pitcher's statistics. */
@@ -354,7 +352,7 @@ extern "C" void LifePitcherStatsMenu_Update(u8 *self) {
 #pragma dont_inline reset
 #pragma cplusplus on
 extern "C" void *LifeStatsList_New(void *, s32, void *);
-extern "C" void *Math_SetPoint(void *, f32, f32);
+extern "C" void Math_SetPoint(void *, f32, f32);
 extern "C" void Vec_Subtract(void *, void *, void *);
 #pragma fp_contract off
 #pragma opt_common_subs off
@@ -363,20 +361,20 @@ class O43D4A0 { public: virtual void v08(); virtual void v0C(); virtual void v10
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V43D4A0;
 extern s32 lbl_1_data_136D68[4] ;
 typedef struct { u8 pad[0x2C80]; u8 part[3][0x100]; } W43D4A0;
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);

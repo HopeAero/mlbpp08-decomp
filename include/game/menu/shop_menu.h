@@ -12,6 +12,7 @@ void *ShopMenu_Create(void *);
 void *CardList_Create(void *);
 void ShopCardDraw_Clear(void *);
 void CardList_Clear(void *);
+void *CardList_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

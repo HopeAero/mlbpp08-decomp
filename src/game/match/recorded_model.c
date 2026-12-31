@@ -1228,7 +1228,7 @@ typedef struct {
 extern double atan2(double, double);
 extern double cos(double);
 extern double sin(double);
-f32 Vec_GetLength(f32 *);
+f32 Vec_GetLength(void *);
 void Vec_AddSelf(void *, void *);
 
 #pragma fp_contract off
@@ -1317,7 +1317,7 @@ s32 RecordedModel_Advance(void *arg0) {
     return 1;
 }
 
-s32 RecordedModel_AttachTo(void *arg0) {
+s32 RecordedModel_AttachTo(void *arg0, void *arg1) {
     void *p = M2C_FIELD(arg0, void **, 0);
     if (p != 0) {
         Screen_AttachNode(p);
@@ -1327,7 +1327,7 @@ s32 RecordedModel_AttachTo(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *RecordedModel_SetVisible(void *arg0) {
+extern "C" void *RecordedModel_SetVisible(void *arg0, s32 arg1) {
     Unk315FC8 *o = *(Unk315FC8 **)arg0;
     if (o != 0) {
         return o->v2();

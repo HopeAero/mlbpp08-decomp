@@ -22,6 +22,9 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/season/season_dates.h"
+#include "game/ui/batter_grade_row.h"
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
@@ -49,7 +52,6 @@ typedef struct OptionsTab {
 /* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-void Math_ClearVec4(void *);
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 struct VObjDel649A74 { virtual ~VObjDel649A74(); };
@@ -82,21 +84,19 @@ struct VT64AAFC { virtual void v08(); virtual void v0C(); virtual void v10(int);
 #pragma cplusplus reset
 extern void *NodeHolder_Access(void *);
 extern void *NodeHolder_Get(void *);
-extern s32 Season_GetLastSeasonYear(void);
 #pragma cplusplus on
 extern "C" void SeasonTextRollShadeHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
-extern "C" void SeasonTextRollDivisionHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
+extern "C" void SeasonTextRollDivisionHolder_Replace(void *, void *);
 #pragma cplusplus reset
 extern s32 SeasonDivisionPanel_GetHeight(void *);
 extern void *Picture_AddFromFile(void *, s32, s32, s32);
 extern void PictureHolder_Set(void *, void *);
-extern void Math_ClearRect(void *);
 extern void WindowHolder_Set(void *, void *);
 extern void *WindowHolder_Access(void *);
 void *PictureHolder_Access(void *);
 typedef struct { char b[0x20]; } Blk20;
 extern void *PlayerRowHolder_Get(void *);
-extern void PlayerNameCard_ShowRecord(void *, Blk20 *);
+extern void PlayerNameCard_ShowRecord(void *, void *);
 #pragma cplusplus on
 struct Obj661704Base {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -136,7 +136,7 @@ public:
     virtual void vf10(int);
 };
 #pragma cplusplus reset
-extern void PictureHolder_Destroy(void *, int);
+extern void *PictureHolder_Destroy(void *, s32);
 extern void SeasonScreen_Build(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
@@ -153,13 +153,13 @@ void SeasonScreen_RequestCommonFiles(void *);
 void SeasonScreen_Build(void *);
 extern void *Season_GetTeamStadium(void *);
 
-extern void WindowHolder_Destroy(void *, int);
+extern void *WindowHolder_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, int, int);
 extern void WindowHolder_Init(void *, int);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 void SeasonScreen_Refresh(void *);
-void fn_1_14348(void *);
+void fn_1_14348(void);
 void fn_1_17308(void *);
 
 #define N_COLOR(n) (*(s32 *)((n) + 0x148))
@@ -167,7 +167,7 @@ void fn_1_17308(void *);
 #define N_L(n) (*(u8 **)((n) + 0x150))
 #define N_R(n) (*(u8 **)((n) + 0x154))
 
-extern void PictureHolder_InitNull(void *);
+extern void PictureHolder_InitNull(s32 *);
 extern void Screen_Update(void *);
 #pragma cplusplus on
 static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
@@ -211,9 +211,9 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) B647ED4;
 
 #pragma dont_inline on
 extern void *lbl_1_data_1574D0[];
-extern void Memory_DestroyHolder(void *, int);
+extern void *Memory_DestroyHolder(void *, s32);
 extern void NodeHolder_Init(void *, int);
-extern void WindowHolder_InitNull(void *);
+extern void WindowHolder_InitNull(s32 *);
 
 void * SeasonTextRoll_Create(void * self_) {
     void SeasonTextRollShadeHolder_Init(int* arg0, int arg1);
@@ -279,7 +279,7 @@ void SeasonTextRollDivisionHolder_InitNull(void *arg0) {
 }
 
 #pragma dont_inline on
-extern void IntList_Destroy(void *, int);
+extern void *IntList_Destroy(void *, s32);
 void *SeasonTextRoll_Destroy(u8 *self, s32 flag) {
     void *SeasonTextRollShadeHolder_Destroy(void *arg0, int arg1);
     void *SeasonTextRollDivisionHolder_Destroy(void *arg0, int arg1);
@@ -340,8 +340,8 @@ extern "C" s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
 extern "C" void Window_SetImmediateDraw(void *, int);
 extern "C" void Window_AddPictureAtXY(void *, s32, s32, s16, s16);
 extern "C" void PaletteWindow_SetPalette(void *, s32, s32);
-extern "C" Obj661704Base *SeasonTextRollLeadersPanel_New(void *);
-extern "C" Obj661704Base *SeasonTextRollPostseasonPanel_New(void *);
+extern "C" void *SeasonTextRollLeadersPanel_New(void *);
+extern "C" void *SeasonTextRollPostseasonPanel_New(void *);
 extern "C" void SeasonTextRollLeadersHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
 extern "C" void SeasonTextRollAwardsHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
 extern "C" void SeasonTextRollPostseasonHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
@@ -352,16 +352,14 @@ extern "C" s32 SeasonTextRollLeadersPanel_GetHeight(void *);
 extern "C" s32 SeasonTextRollAwardsPanel_GetHeight(void *);
 extern "C" s32 SeasonTextRollPostseasonPanel_GetHeight(void *);
 extern "C" void SeasonTextRoll_SetStep(void *, int);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 extern "C" s32 Rect_GetHeight(void *);
 extern "C" void Window_AddTextAtXY(void *, s32, s32, s16, s16);
 extern "C" void PlayerRowHolder_Set(void *, void *);
-extern "C" void PlayerNameCard_PlacePartsAt(void *, u8 *, void *);
+extern "C" void PlayerNameCard_PlacePartsAt(void *, void *, void *);
 extern "C" Blk20 *AllStar_GetMvp(void);
-extern "C" Blk20 *Postseason_GetMvp(void);
+extern "C" void *Postseason_GetMvp(void);
 extern "C" void Pane_CalcTreeScreenRect(void *, void *);
-extern "C" void Math_CopyVec4(void *, void *);
 static const s32 pairs[6][2] = { {0,0}, {0,1}, {0,2}, {1,0}, {1,1}, {1,2} };
 s32 lbl_1_data_157430[2] = { 0x4000158c, 0x400015f8 };
 s32 dDig_157438[10] = { 0x40001664, 0x400016ac, 0x400016f4, 0x4000173c, 0x40001784, 0x400017cc, 0x40001814, 0x4000185c, 0x400018a4, 0x400018ec };
@@ -542,20 +540,20 @@ extern "C" void SeasonTextRoll_Build(u8 *arg0) {
 #pragma legacy_struct_alignment reset
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

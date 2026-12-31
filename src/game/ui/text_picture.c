@@ -8,7 +8,25 @@
 #include "game/stadium/chase_field.h"
 #include "game/stadium/lamp_glare.h"
 #include "game/stadium/stadium.h"
-#include "game/ui/text_picture.h"
+#include "game/match/camera_planes.h"
+#include "game/season/season_dates.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 RfkStadium_Open(s32, s32, s32);
+s32 RogersCentre_Open(s32, s32, s32);
+void StadiumTree_Create(void *);
+void *StadiumTree_Destroy(void *, s32);
+void StadiumTree_Load(void *, s32, s32);
+void TextPicture_Create(void *);
+s32 TextPicture_SetSize(void *, u32, u32);
+void TextPicture_SetStyle(void *, s32);
+void fn_1_7113E0(void *, s32);
+void *fn_1_71327C(void *, s32);
+#ifdef __cplusplus
+}
+#endif
 static const f32 slideGoal[2] = { 1104.885f, 513.9f };
 static const f32 slideStep = 0.368295f;
 
@@ -32,16 +50,13 @@ typedef struct {
     s32 *unk838;
     s32 unk83C;
 } Obj710F20;
-extern void PlayCamera_StartHomeRunTrot(void *);
-extern void PlayCamera_UpdateHomeRunTrot(void *);
 extern void Memory_DeleteArray(void *);
 extern u8 lbl_1_bss_25780[8];
 extern void StadiumMesh_MarkInView(void *, s32);
 extern void Stadium_MarkVisibleParts(void *, s32, s32);
-extern void *Memory_NewArray(s32);
+extern void *Memory_NewArray(u32);
 extern void *memset(void *, int, u32);
 extern void Memory_Free(void *);
-typedef struct { u32 unk0; void *unk4; u8 unk8_0 : 1; u8 unk8_1 : 1; u8 unk8_rest : 6; } Unk713184;
 
 #pragma function_align 4
 
@@ -49,8 +64,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_EndSideChange(void *);
-extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -111,7 +124,6 @@ extern void DeferredFree_Add(void *);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" s32 Camera_TestPlane(void *, void *);
 
 #pragma cplusplus reset
 
@@ -379,7 +391,6 @@ struct C_710204 {
     u8 pad5D1[0x26B];
     s32 x840;
 };
-extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 extern "C" void RogersCentre_OpenRoof(u8 *, s32);
 /* Gives Rogers Centre (Toronto) its light and its sky, and closes the roof when it rains. */
 extern "C" void RogersCentre_SetTimeOfDay(C_710204 *self, s32 a, s32 b, u8 *d) {
@@ -466,11 +477,9 @@ extern "C" void RogersCentre_CloseRoof(u8 *arg0, s32 animate);
 extern "C" s32 RogersCentre_Destroy(s32 arg0, int arg1);
 extern "C" s32 RogersCentre_GetRoofFrame(void *arg0);
 extern "C" void RogersCentre_SetRoofFrame(u8 *arg0, s32 frame);
-extern "C" void Stadium_RunStep(void);
-extern "C" void Stadium_WaitFiles(void);
 extern "C" void *fn_1_710914(void *arg0, s32 arg1);
 extern "C" void *fn_1_711108(void *arg0, s32 arg1);
-extern "C" void fn_1_713200(Unk713184 *arg0);
+extern "C" void fn_1_713200(void *);
 
 /* Opens the roof of Rogers Centre (Toronto), at once or little by little. */
 extern "C" void RogersCentre_OpenRoof(u8 *arg0, s32 animate) {
@@ -780,7 +789,6 @@ s32 RfkStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
 extern s32 Season_GetMonth(void *);
-extern s32 Season_GetDayOfMonth(void *);
 #pragma function_align 4
 /* Prepares RFK Stadium (Washington) once its files are loaded and picks which trees to show by the date. */
 void RfkStadium_Build(Obj710F20 *self) {
@@ -1005,7 +1013,7 @@ void fn_1_7113E0(void *arg0, s32 arg1) {
 
 /* Gives a text picture its size and its memory. */
 s32 TextPicture_SetSize(void *arg0, u32 arg1, u32 arg2) {
-    s32 TextPicture_AllocBuffers(struct TextImage711110 *, u32);
+    s32 TextPicture_AllocBuffers(void *, u32);
     s32 format = *(s32 *)((u8 *)arg0 + 0x1C);
     u32 size;
 
@@ -1038,10 +1046,10 @@ s32 TextPicture_SetSize(void *arg0, u32 arg1, u32 arg2) {
     return 1;
 }
 
-extern s32 TextPicture_DrawTextIn256Tones(struct TextImage711110 *, s32, s32, s32, u16, u16 *);
-extern s32 TextPicture_DrawTextIn16Tones(struct TextImage711110 *, s32, s32, s32, u16, u16 *);
+extern s32 TextPicture_DrawTextIn256Tones(void *, s32, s32, s32, u16, u16 *);
+extern s32 TextPicture_DrawTextIn16Tones(void *, s32, s32, s32, u16, u16 *);
 /* Writes a text inside a rectangle of the picture. */
-int TextPicture_DrawText(void *arg0, s32 x, s32 y, s32 right, u16 bottom, u16 *text) {
+int TextPicture_DrawText(void *arg0, u16 x, u16 y, u16 right, u16 bottom, u16 *text) {
     switch (*(s32 *)((u8 *)arg0 + 0x1C)) {
     case 0x13:
         return TextPicture_DrawTextIn256Tones((struct TextImage711110 *)arg0, x, y, right, bottom, text);
@@ -1059,7 +1067,7 @@ int TextPicture_DrawText(void *arg0, s32 x, s32 y, s32 right, u16 bottom, u16 *t
 const f32 lbl_1_rodata_45EA0[4] = { 0.0f, 10.0f, 5.0f, 1.0f };
 
 /* draws a line of text into an I8 picture */
-s32 TextPicture_DrawTextIn256Tones(TextImage711110 *self, s32 x, s32 y, s32 right, u16 bottom, u16 *text);
+s32 TextPicture_DrawTextIn256Tones(void *, s32, s32, s32, u16, u16 *);
 #pragma pop
 #pragma push
 #pragma dont_inline off
@@ -1067,7 +1075,7 @@ s32 TextPicture_DrawTextIn256Tones(TextImage711110 *self, s32 x, s32 y, s32 righ
 #pragma fp_contract off
 #pragma function_align 4
 /* draws a line of text into an I4 picture, two pixels in a byte */
-s32 TextPicture_DrawTextIn16Tones(TextImage711110 *self, s32 x, s32 y, s32 right, u16 bottom, u16 *text);
+s32 TextPicture_DrawTextIn16Tones(void *, s32, s32, s32, u16, u16 *);
 #pragma pop
 
 #pragma opt_optimizecontrolflow off
@@ -1077,13 +1085,13 @@ s32 TextPicture_DrawTextIn16Tones(TextImage711110 *self, s32 x, s32 y, s32 right
 #pragma function_align 4
 #pragma ppc_iro_level 1
 /* Gets the memory of a text picture and clears it. */
-s32 TextPicture_AllocBuffers(TextImage711110 *self, u32 size);
+s32 TextPicture_AllocBuffers(void *, u32);
 #pragma ppc_iro_level reset
 #pragma function_align reset
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-void fn_1_713200(Unk713184 *arg0);
+void fn_1_713200(void *);
 
 void *lbl_1_data_167438[44] = {
     0, 0, (void *)RogersCentre_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,

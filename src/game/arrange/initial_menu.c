@@ -12,7 +12,6 @@
 #include "engine/2d/sprite.h"
 #include "game/arrange/batting_order_menu.h"
 #include "game/arrange/fielder_select_menu.h"
-#include "game/arrange/initial_menu.h"
 #include "game/arrange/team_panel.h"
 #include "game/edit/looks_editor.h"
 #include "game/menu/keyboard.h"
@@ -22,6 +21,18 @@
 #include "game/roster/pitch_chart.h"
 #include "game/roster/player_code.h"
 #include "game/season/ui/travel_map.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *InitialMenu_New(void *);
+s32 KeyboardScreen_CompareText(u16 *, u16 *, s32);
+void LogoText_FromChars(void *, s32);
+#ifdef __cplusplus
+}
+#endif
 
 typedef struct { s32 a[3]; } Tbl2C94;
 extern const Tbl2C94 lbl_1_rodata_2C94;
@@ -63,8 +74,6 @@ struct VObjC0 {
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32);
 };
 #pragma cplusplus reset
-void KeyboardScreen_Init(void *);
-void KeyboardScreen_Update(void *);
 void InitialMenu_UpdateButtons(void *);
 s32 Keyboard_IsShowingVariants(void);
 void InitialMenu_SetOnKeyboard(void *, s32);
@@ -134,7 +143,6 @@ void InitialMenu_Init(void *arg0) {
     KeyboardScreen_Init(arg0);
 }
 
-extern void KeyboardScreen_Release(void *);
 #pragma cplusplus on
 /* Frees the parts of the initial screen when it closes. */
 extern "C" void InitialMenu_Release(void *arg0) {
@@ -219,7 +227,6 @@ extern "C" void InitialMenu_Update(VObj41298 *arg0) {
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void TeamPanel_ShowInitial(void *, u16);
 class S41698 {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
@@ -259,8 +266,8 @@ s32 Input_IsLeftPressed(s32);
 s32 Input_IsRightPressed(s32);
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
 
 /* Moves through the side buttons of the initial screen: letters, cancel and OK. */
 void InitialMenu_UpdateButtons(void * self_) {
@@ -351,7 +358,6 @@ extern "C" s32 InitialMenu_SelectOption(VObjC0 *arg0) {
 #pragma cplusplus reset
 
 s32 TextField_TypeChar(void *, s32);
-void TeamPanel_ShowInitial(void *, u16);
 #pragma cplusplus on
 #pragma inline_depth(0)
 /* Takes the letter typed and shows it over the mark of the team. */
@@ -397,8 +403,6 @@ void Arrange_ConfirmInitial(void *arg0) {
 class C41BB8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V41BB8 __attribute__((aligned(16)));
 extern "C" {
-void Math_ClearVec4(void *);
-void Layout_LoadPoint(void *, s32, s32);
 void *Screen_CreatePanel(s32, s32);
 void Panel_SetPalette(void *, s32);
 void KeyboardScreen_BuildParts(void *, s32, s32, s32, s32);
@@ -533,27 +537,26 @@ typedef struct {
 
 extern void *lbl_1_data_3DF0[];
 void TeamInitial_SetLetter(void *, s32);
-extern void KeyboardScreen_ReceiveKey(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
+extern void KeyboardScreen_ReceiveKey(void *, void *);
+extern void MenuScreen_BuildBackground(void *);
+extern void MenuScreen_BuildParts(void *);
+extern void MenuScreen_CompilePictures(void *);
+extern void MenuScreen_HideSheet(void *);
+extern void MenuScreen_OpenSheet(void *);
+extern void MenuScreen_ShowSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
 extern s32 TeamInitial_Destroy(s32 arg0, int arg1);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
-extern void Sprite_GetLocalRect(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 const s32 lbl_1_rodata_2C50[8] = { 31, 1671, 3037, 515, 2363, 537, 2376, 0 };
 const u16 lbl_1_rodata_2C70[18] = {
     0, 65535, 17385, 0, 16960, 0, 17326, 0, 17146, 0, 17086, 0, 16856, 0, 0, 0, 16256, 0
@@ -618,7 +621,6 @@ void *TeamInitial_Create(void *arg0, s32 n) {
     return p;
 }
 
-extern void Sprite_Destroy(void*, int);
 /* Frees the letter drawn over a team's mark. */
 s32 TeamInitial_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -650,7 +652,7 @@ void TeamInitial_SetLetter(void *arg0, s32 arg1) {
 }
 
 /* Changes the colour of the letter drawn over a team's mark. */
-void TeamInitial_SetColor(void *arg0, s32 arg1) {
+void TeamInitial_SetColor(void *arg0, u32 arg1) {
     struct Tbl423A0 { s32 *v[2]; } t;
     s32 *p;
     M2C_FIELD(arg0, s32 *, 0x130) = arg1;

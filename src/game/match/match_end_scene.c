@@ -14,6 +14,8 @@
 #include "engine/system/scene.h"
 #include "game/menu/ability_plate.h"
 #include "game/stadium/ballpark.h"
+#include "game/model/model_set.h"
+#include "game/stadium/stadium.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -43,7 +45,6 @@ inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
 extern double atan2(double, double);
 
-extern void ModelSet_Destroy(void *, s32);
 extern void FieldScene_RequestFiles(void *);
 extern void FileList_AddFile(void *, int);
 #pragma cplusplus on
@@ -58,7 +59,6 @@ public:
     Cam3232C4Fn update;
 };
 typedef int (Pm31F530::*Pmf31F530)();
-extern "C" int SceneParty_StartPart(Pm31F530 *self, int idx);
 #pragma cplusplus reset
 #pragma cplusplus reset
 typedef struct { s32 a, b, c; } V12D;
@@ -390,7 +390,7 @@ inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 
 #pragma pool_data reset
 
-void MatchLooks_Get(void);
+void *MatchLooks_Get(void);
 
 s32 MatchLooks_IsAllDone(void);
 
@@ -1187,7 +1187,6 @@ void MatchEndScene_WaitFiles(u8 *arg0) {
 }
 /* Builds the scene of the end of the match: people, camera and the card of the score. */
 void MatchEndScene_Build(u8 *p) {
-    void Stadium_SetCrowdLevel(void *, s32);
     void *SceneParty_Create(void *arg0);
     extern void ModelSet_Init(void *, s32, s32);
     extern void Hud_StartRunsCard(void);
@@ -1197,10 +1196,6 @@ void MatchEndScene_Build(u8 *p) {
     extern void MatchEndCamera_Setup(void *, s32);
     extern void MatchEndScene_PlaceMeeting(struct Scene31D *);
     extern void Stadium_SetHighView(void *, s32);
-    extern void Stadium_ShowOutside(void *);
-    extern void Stadium_ShowMoundAndLines(void *);
-    extern void Ballpark_SetFieldView(void *, s32);
-    extern s32 ScoreCard_IsLoaded(void *);
     extern void ScoreCard_Start(void *, s32, s32);
     void *x;
     FieldScene_Build(p);
@@ -1239,8 +1234,6 @@ extern "C" void SceneMan_Update(void *);
 extern "C" void Camera_SaveProjection(void *);
 extern "C" Spot31D Ballpark_GetDugoutSpot(void *, s32);
 extern "C" void CameraDirector_UseCamera(void *, void *);
-extern "C" void MatchEndCamera_Apply(f32 *, f32 *);
-extern "C" s32 ScoreCard_IsLoaded(void *);
 extern "C" void ScoreCard_Start(void *, s32, s32);
 static inline s32 playing31D(Camera31D *camera) {
     if (MatchEndCamera_IsPlaying((u8 *)camera) == 0) {
@@ -1397,10 +1390,9 @@ extern "C" void MatchEndScene_PlaceMeeting(Scene31D *self) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" Actor31D *SceneMan_Create(void *);
-extern "C" void SceneMan_CreateModel(Actor31D *, void *, s32);
-extern "C" s32 SceneMan_SetupMember(Actor31D *, s32, void *, s32);
-extern "C" void SceneMan_WalkToDugout(Actor31D *, s32, s32, s32);
-extern "C" void SceneMan_SkipRandomFrames(Actor31D *);
+extern "C" s32 SceneMan_CreateModel(void *, void *, s32);
+extern "C" s32 SceneMan_SetupMember(void *, s32, void *, s32);
+extern "C" void SceneMan_SkipRandomFrames(void *);
 struct Defense31D { u8 pad0[0x379C8]; struct { f32 x, y; u8 pad8[0x1C]; } man[9]; };
 struct Field31D { u8 pad0[0x2C8]; struct { f32 x, y; u8 pad8[0x148]; } man[9]; };
 /* puts the players of the field in the scene */
@@ -1454,10 +1446,10 @@ void *MatchEndScene_Destroy(void *arg0, s32 arg1) {
 }
 
 const f32 lbl_1_rodata_2636C[3] = { 200.0f, 50.0f, 0.0f };
-extern void FieldScene_RunState(void);
-extern void FieldScene_CreateCamera(void);
-extern void FieldScene_CreateLights(void);
-extern void FieldScene_UpdateLeave(void);
+extern void FieldScene_RunState(void *);
+extern s32 FieldScene_CreateCamera(void *, void *);
+extern s32 FieldScene_CreateLights(u8 *, void *);
+extern void FieldScene_UpdateLeave(void *);
 extern int FieldScene_CreateNodes();
 void *lbl_1_data_1256C8[16] = {
     0, 0, (void *)MatchEndScene_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState,

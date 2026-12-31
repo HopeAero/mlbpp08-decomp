@@ -14,6 +14,7 @@
 #include "game/success/success_ability_learn.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/points_screen.h"
+#include "game/match/at_bat/pitch_flight.h"
 
 extern u8 Player_GetOwnPitchType(void *);
 extern u8 *gAtBat;
@@ -307,7 +308,6 @@ f32 Pitch_CalcControlChance(void) {
 #pragma fp_contract off
 extern s32 Trait_IsLostWinActive(void);
 extern s32 Pitcher_IsFielderPitching(void);
-extern void Pitch_InitArrivalMark(void *);
 extern f32 Pitch_CalcControlChance(void);
 void Pitch_RollArrivalPoint(void) {
     s32 stamina = (s32)PITCH_F32(0x376F8);

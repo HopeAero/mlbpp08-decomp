@@ -18,6 +18,12 @@ void Replay_CloseSign(u8 *);
 u8 Replay_IsSignGone(void *);
 void Replay_DestroySign(u8 *);
 u8 Replay_IsRecordingDone(u8 *);
+void Replay_StopRecording(void *);
+s32 Replay_DecideToShow(void *);
+void Replay_NoteSplash(void *);
+void ReplayShots_Clear(void *);
+void ReplayShots_Add(void *, s32);
+void ReplayShots_Shuffle(void *);
 
 #ifdef __cplusplus
 }

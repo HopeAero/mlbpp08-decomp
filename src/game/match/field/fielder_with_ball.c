@@ -16,13 +16,15 @@
 #include "game/model/model.h"
 #include "game/sound/commentary_task.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/league/league_team_menus.h"
+#include "game/match/injury_scene.h"
+#include "game/roster/player_card.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void (*gHoldBallFuncs[])(void);
 extern void (*gRunWithBallFuncs[])(void);
 extern f32 gFielderProbe[];
 
-typedef struct { u32 w[12]; } Blk30_33BAD8;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 
 extern u16 Fielder_GetStickDir(u8);
@@ -33,8 +35,6 @@ static inline s32 fn_1_368894_chk(s32 i) {
     return M2C_FIELD((u8 *)gField + i * 0xAC, s16 *, 0x2262) & 0x8000;
 }
 extern void *gCurrentFielder;
-extern void Fielder_SetHeadDir(u8, u16);
-extern void Fielder_SetDir(u8, u16);
 extern s16 Math_WrapWholeDegrees(s16);
 extern void *gMatch;
 static inline s32 fn_1_339F08_noFlags(void) {
@@ -45,10 +45,8 @@ static inline s32 fn_1_339F08_noFlags(void) {
     return 0;
 }
 extern void *gThrowStepDust[];
-extern void Fielder_ClearStepDustMarks(void *);
 extern void Input_StartRumble(s32, s32, s32, s32);
 extern f32 gBasePositions[];
-extern void Fielder_SetSpeedAhead(u8);
 static inline s32 fn_1_368984_check(void) {
     u8 *p = gField;
     s32 i;
@@ -72,7 +70,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 #pragma cplusplus reset
 
 /* split prep (CpuField_Reset): */
-void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -103,7 +100,6 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -123,7 +119,6 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -148,7 +143,6 @@ extern u8 *gAtBat;
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -156,7 +150,6 @@ extern u8 *gAtBat;
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline reset
 
@@ -213,7 +206,6 @@ static inline WaitTable waitTable(const u8 *frames) {
 static inline void setWait(WaitTable waits) {
     M2C_FIELD(gCurrentFielder, u16 *, 0x48) = waits.frames[M2C_FIELD(gCurrentFielder, u8 *, 0x58)];
 }
-
 
 #pragma dont_inline off
 
@@ -277,7 +269,6 @@ static inline s32 checkCurrentSide(void) {
 
 #pragma opt_propagation reset
 
-
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
@@ -297,9 +288,6 @@ static inline s32 checkCurrentSide(void) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
-extern void Math_GetDirVector(u16, f32 *, f32 *);
-
 
 s8 Fielder_GetOrderedThrow(u16 *, f32 *);
 void Fielder_ChooseThrowMotion(void);
@@ -637,7 +625,6 @@ static inline u8 Chk361488(void) {
     }
     return (*(u32 *)((u8 *)gCurrentFielder + 0x14C) & 0x7E) != 0;
 }
-extern f32 fn_1_3F1540(s32);
 extern s32 Fielder_IsBarehandCatch(s32);
 
 /* a fielder and the play, as this function sees them */
@@ -1057,7 +1044,6 @@ s32 Fielder_TrySpecialThrow(u8 to) {
     }
     return 0;
 }
-extern void Math_GetDirVector(u16, f32 *, f32 *);
 extern s32 abs(s32);
 
 typedef struct Player360AFC {
@@ -1523,7 +1509,6 @@ s32 Fielder_TryFeedToSecond(u32 idx) {
     return 0;
 }
 extern s32 Traits_HasPopularBatter(void *);
-extern s32 Traits_HasGoldGlover(void *);
 
 /* the inning is over and the first baseman has the ball */
 static inline s32 firstBasemanAfterThird36231C(void) {
@@ -1828,8 +1813,6 @@ void Fielder_ResetThrowStepDust(s32 arg0) {
 /* degrees that the body turns in one frame, by the stage of the run */
 
 extern s32 Math_GetAngleDifference(u16, u16);
-extern void Math_SubtractFromAngle(u16 *, u16);
-extern void Math_AddToAngle(u16 *, u16);
 
 /* the fielder slows down a little; 0 when he has stopped */
 static inline s32 brake36304C(void) {

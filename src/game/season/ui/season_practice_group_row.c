@@ -227,7 +227,7 @@ extern "C" {
 
 #pragma dont_inline on
 
-int SeasonPracticeScene_GetMen(char *);
+s32 SeasonPracticeScene_GetMen(void *);
 #pragma cplusplus  on
 class V6A71B0 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 #pragma dont_inline off
@@ -291,12 +291,6 @@ typedef void (Obj6A92A8::*Obj6A92A8Fn)();
 #pragma dont_inline on
 
 #pragma dont_inline reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-extern "C" void SeasonFriendshipFace_SetLevel(void *, s32);
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -398,8 +392,6 @@ struct Obj6A597C;
 
 #pragma cplusplus reset
 
-extern void StretchBar_SetPalette(void *, s32, u32);
-extern void SeasonFriendshipFace_SetLevel(void *, s32);
 extern f32 lbl_1_bss_22B98;
 extern f32 lbl_1_bss_22B9C;
 
@@ -558,8 +550,8 @@ extern "C" void *SeasonPracticingPanel_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void *lbl_1_data_160B30[34] = {
     0, 0, (void *)SeasonPracticeGroupRow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

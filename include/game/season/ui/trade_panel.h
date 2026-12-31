@@ -17,6 +17,7 @@ void *TalkScreenBase_Create(void *);
 void *TalkScreenBase_Destroy(void *, s32);
 u8 *fn_1_5F0FBC(void);
 void *WeeklyAwardPanel_Destroy(void *, s32);
+void Draft_GetUserPicks(void *, void *, void *);
 
 #ifdef __cplusplus
 }

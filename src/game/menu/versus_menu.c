@@ -20,6 +20,9 @@
 #include "game/ui/controller_prompt.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/match/menu/batter_stats_panel.h"
 extern void *Match_GetCustomOptions(s32);
 extern void *Match_GetCpuCustomOptions(void);
 extern s32 Match_GetControlMode(void);
@@ -68,14 +71,14 @@ struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
-extern s32 Input_GetControllerType(s32);
+extern u32 Input_GetControllerType(s32);
 extern u8 *gMatch;
 extern u8 *gGameState;
 
 void* Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 
-extern void *Picture_Create(void);
+extern void *Picture_Create(void *);
 extern void Picture_Load(void *, s32, void *);
 
 #pragma dont_inline on
@@ -371,8 +374,8 @@ extern void ProfileTable_SetSideSlot(s32, s32);
 extern s32 ListCursor_GetVisibleRows(void *);
 extern s16 *Layout_GetPlace(s32 id, s32 key);
 extern void VersusMenu_ClearMode(void);
-extern void ListCursor_MoveUp(void *);
-extern void ListCursor_MoveDown(void *);
+extern s32 ListCursor_MoveUp(void *);
+extern s32 ListCursor_MoveDown(void *);
 extern s32 ListCursor_GetIndex(void *);
 extern s32 Label_GetWidth(void *);
 extern void *ProfileTable_GetRecord(s32);
@@ -443,13 +446,12 @@ extern const s32 lbl_1_rodata_4D3E8[3];
 
 #pragma cplusplus on
 extern "C" void *lbl_1_data_169270[];
-extern "C" void ListCursor_Create(void);
-extern "C" void ListCursor_Destroy(void);
-extern "C" void Picture_Destroy(void);
-extern "C" void Slide_Create(void);
-extern "C" void Slide_Destroy(void);
-extern "C" void Picture_ClearDescription(void *);
-extern "C" void SlideGroup_Create(void *);
+extern "C" void *ListCursor_Create(void *);
+extern "C" void *ListCursor_Destroy(void *, s32);
+extern "C" void *Picture_Destroy(void *, s32);
+extern "C" void *Slide_Create(void *);
+extern "C" void *Slide_Destroy(void *, s32);
+extern "C" void *SlideGroup_Create(void *);
 #pragma inline_depth(smart)
 #pragma opt_common_subs off
 #pragma opt_propagation off
@@ -586,8 +588,8 @@ extern "C" Obj758954 *VersusMenu_Create(Obj758954 *self) {
 #pragma opt_propagation off
 class O758 { public: virtual ~O758(); };
 typedef struct S758EAC { void *vt; u8 p4[0x3bd0 - 4]; O758 *a3bd0[2]; u8 q0[0x3de0-0x3bd8]; O758 *a3de0[2]; u8 q1[0x3ff0-0x3de8]; O758 *a3ff0[2]; O758 *a3ff8[2]; u8 q2[0x4580-0x4000]; O758 *a4580[2]; u8 q3[0x4e18-0x4588]; O758 *a4e18[2]; u8 q4[0x5020-0x4e20]; O758 *a5020[2][5]; O758 *a5048[2][5]; u8 q5[0x5a70-0x5070]; O758 *a5a70[2][5]; u8 q6[0x64a0-0x5a98]; O758 *a64a0[2]; u8 q7[0x66b0-0x64a8]; O758 *p66b0; u8 q8[0x6734-0x66b4]; O758 *p6734; O758 *a6738[2]; O758 *a6740[2]; u8 q9[0x6960-0x6748]; O758 *a6960[2]; } S758EAC;
-extern "C" void SlideGroup_Destroy(void *, s32);
-extern "C" void StepState_Destroy(void *, s32);
+extern "C" void *SlideGroup_Destroy(void *, s32);
+extern "C" s32 *StepState_Destroy(void *, s32);
 /* Destructor: frees every part, then the members from the last to the first. */
 extern "C" void *VersusMenu_Destroy(S758EAC *self, s32 arg1) {
     O758 *none;
@@ -903,7 +905,6 @@ void VersusMenu_HideCursors(void *arg0) {
 
 void VersusMenu_StartSlideIn(Obj758954 *self) {
     extern void Screen_StartSlideIn(void);
-    extern void *Screen_GetTransitions(void *);
     extern void SlideGroup_Clear(void *);
     extern void SlideGroup_Add(void *, void *);
     extern s32 lbl_1_data_169250[];
@@ -928,7 +929,6 @@ void VersusMenu_StartSlideIn(Obj758954 *self) {
 
 void VersusMenu_StartSlideOut(Obj758954 *self) {
     extern void Screen_StartSlideOut(void);
-    extern void *Screen_GetTransitions(void *);
     extern void SlideGroup_Clear(void *);
     extern void SlideGroup_Add(void *, void *);
     extern s32 lbl_1_data_169250[];
@@ -1286,7 +1286,6 @@ public:
 };
 #pragma cplusplus reset
 extern void *HelpBox_New(void *obj, s32, s32);
-extern void HelpBox_SetLines(void *obj, s32);
 extern void Picture_SetData(void *obj, void *);
 extern void Screen_AddHelpButton(void *obj, s32, s32);
 extern s32 lbl_1_rodata_14CE8;
@@ -1625,7 +1624,7 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
 #pragma cplusplus on
 #pragma fp_contract off
 extern "C" s32 ListCursor_GetVisibleRow(void *);
-extern "C" void CursorFrame_SetStill(void *, u8);
+extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" s32 lbl_1_data_169220[2][4];
 extern "C" void VersusMenu_PlaceCursor(void *arg0, s32 side, s32 show, u8 active) {
     Obj758954 *self = (Obj758954 *)arg0;
@@ -1797,24 +1796,24 @@ void SaveScreen_UnpackMatchOptions(void *arg0) {
 #pragma opt_lifetimes off
 
 extern void Screen_AreFilesReady(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_230DD0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern s32 Screen_GoBack(void *);
+extern void Screen_GoToNextScene(void *);
+extern s32 Screen_IsEnterOver(u8 *);
+extern s32 Screen_IsLeaveOver(u8 *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_SetNextScene(void *, s32, s32);
+extern void Screen_ShowMainLayers(u8 *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateEnter(void *);
+extern void Screen_UpdateHide(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void fn_1_230DD0(void *);
 void *lbl_1_data_169270[58] = {
     0, 0, (void *)VersusMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)VersusMenu_LoadFiles,

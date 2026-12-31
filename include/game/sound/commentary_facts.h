@@ -69,6 +69,7 @@ u32 Commentary_GetHomeRunHittersCode(void *);
 s32 Commentary_WereEarlyRunsEnough(void);
 s32 Commentary_IsTeamCatchingUp(void *);
 s32 Commentary_IsPlayerAgainstCpu(void);
+void *LineScore_Add(void *, s32, s32, f32, f32);
 
 #ifdef __cplusplus
 }

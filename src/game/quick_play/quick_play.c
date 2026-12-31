@@ -25,6 +25,9 @@
 #include "game/season/roster_plan.h"
 #include "game/sound/commentary.h"
 #include "game/success/success_ability_list.h"
+#include "game/quick_play/mini_match_pitch.h"
+#include "game/roster/player_pack.h"
+#include "game/ui/glyph_text.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -44,9 +47,8 @@ extern void Stats_AddOne(void *);
 extern void QuickPlay_SetStep(int);
 typedef u16 Arg743014;
 extern void PitchLog_SetResult(Arg743014);
-extern void Memory_ClearBytes(void *, s32);
 extern u8 Player_GetPower(void *);
-extern u8 Player_GetContact(void *);
+extern u8 Player_GetContact(u8 *);
 extern u8 Player_GetRunSpeed(void *);
 extern s8 Player_GetStealTacticTrait(void *);
 extern s8 Player_GetStealingTrait(void *);
@@ -666,9 +668,8 @@ extern s8 Player_GetPatienceTrait(void *);
 extern s8 Player_GetThrowingTrait(void *);
 extern u8 Player_HasHeadfirstSlideTrait(void *);
 extern s32 Player_HasPivotManTrait(void *);
-extern s32 Player_GetPositionFit(void *, u32);
 extern s8 Player_GetCatcherTrait(void *);
-extern u8 Player_GetErrorResistance(void *);
+extern u8 Player_GetErrorResistance(u8 *);
 extern s32 fn_1_724460(void);
 extern s32 QuickPlay_DecideSteal(void);
 extern s32 QuickPlay_GetSwingEagerness(void);
@@ -678,7 +679,7 @@ extern s8 Player_GetQuickReleaseTrait(void *);
 extern s8 Player_GetLuckTrait(void *);
 extern s8 Player_HasGyroballTrait(void *);
 extern s32 Pitch_CalcFlightFrames(f32, u8);
-extern u8 Player_GetArmStrength(void *);
+extern u8 Player_GetArmStrength(u8 *);
 extern void QuickPlay_ProtectOwnPitcher(void);
 extern void QuickPlay_SetPitchQuality(void);
 extern void QuickPlay_NextStep(void);
@@ -765,7 +766,6 @@ void QuickPlay_EndHalfInning(void) {
 BOOL QuickPlay_IsUserBatting(void);
 /* Quick play: before each batter the machine makes its changes: pitcher, fielders, pinch hitter and pinch runners. */
 void QuickPlay_MakeSubstitutions(void) {
-    extern void CpuSub_SetStep(s32);
     extern void Lineup_KeepPositions(void);
 
     CpuSub_SetStep(0);
@@ -1287,7 +1287,7 @@ void QuickPlay_RollPitch(void) {
     extern u8 QuickPlay_TryBunt(void);
     extern s8 QuickPlay_RollSwing(void);
     extern s8 Player_GetSwingTrait(void *);
-    extern s32 SuccessMatch_IsAnyNow();
+    extern s32 SuccessMatch_IsAnyNow(void);
     extern s32 QuickPlay_RollGuessEscape(void);
     extern void CpuBat_GuessPitch(void);
     extern void QuickPlay_AddBall(void);
@@ -1339,8 +1339,8 @@ void QuickPlay_RollPitch(void) {
     }
 }
 
-extern s32 Match_IsSuccessMode();
-extern s32 Rand_Range();
+extern s32 Match_IsSuccessMode(void);
+extern s32 Rand_Range(s32);
 /* Quick play: rolls how well the batter meets the ball, his contact against the quality of the pitch. */
 u8 QuickPlay_RollContact(void) {
     s8 level;
@@ -1380,7 +1380,7 @@ void QuickPlay_ResolveBallSwing(void) {
 
 /* Quick play: the batter guessed the pitch, so he hits it better. */
 void QuickPlay_ResolveGuessedSwing(void) {
-    extern s32 SuccessMatch_IsAnyNow();
+    extern s32 SuccessMatch_IsAnyNow(void);
     extern void QuickPlay_AddBall(void);
     s32 index;
     s32 level;
@@ -1489,7 +1489,6 @@ u8 QuickPlay_RollMissedPitch(void) {
 }
 
 extern u8 Player_GetControl(s32);
-extern s32 Ability_GetLetter(s32, u32);
 /* Quick play: rolls whether a walk is in fact a batter hit by the pitch, by the pitcher's control. */
 int QuickPlay_RollHitByPitch(void) {
     int ret = 0;
@@ -2427,7 +2426,7 @@ void QuickPlay_ResolveNormalSwing(s32 arg0) {
     s32 QuickPlay_GetOwnPitcherLuck(void);
     s32 QuickPlay_GetBatterFormBonus(void);
     s32 QuickPlay_CalcScoreLuck();
-    s32 Player_GetClutchTrait();
+    s8 Player_GetClutchTrait(void *);
     s32 n;
     u8 *s;
     u16 h;

@@ -20,6 +20,11 @@
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
 #include "game/ui/talk_log.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/life/life_item.h"
+#include "game/match/hud/zone_grid.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct VObjDel462A08 { virtual ~VObjDel462A08(); };
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -57,7 +62,6 @@ public:
 #pragma pack(pop)
 extern void TalkPanel_UpdateOpen(void *);
 extern void InsertPanel_SetStepDone(void *, s32);
-extern void InsertPanel_SetNeedsAccept(void *, int);
 extern s32 LifeText_GetName(s32, s32);
 extern void LifeItemEntry_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -66,7 +70,7 @@ extern void LifeStorePanel_ShowName(void *);
 extern void *ListCursor_GetLastVisibleRow(void *);
 extern void ScrollBar_SetPosition(void *, void *, s32);
 
-extern void TalkPanel_Destroy(void *, int);
+extern void *TalkPanel_Destroy(void *, s32);
 extern void *TalkPanel_GetContent(void *);
 #pragma cplusplus on
 extern "C" void LifeItemEntry_Copy(void *, s32);
@@ -74,8 +78,7 @@ extern "C" void LifeItemEntry_Copy(void *, s32);
 extern u8 *MessageQueue_GetDetails();
 extern void *LifeItemIcon_New(void *);
 extern void *LifeItemIconHolder_Access(void *);
-extern void LifeItemIcon_SetOwnItem(void *, void *);
-extern void LifeItemIconHolder_Set(struct VObjDel44E4D4 **, struct VObjDel44E4D4 *);
+extern void LifeItemIconHolder_Set(void *, void *);
 #pragma cplusplus on
 class VCls462618 {
 public:
@@ -86,12 +89,10 @@ public:
 };
 #pragma cplusplus reset
 extern void *Screen_CreatePanel(void *);
-extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, void *, s32);
-extern void ComposedPictureHolder_Init(void*, int);
 extern s32 LifeStoreItemList_FindEntry(void *arg0, u32 arg1);
 extern void CursorFrameHolder_Init(void *, int);
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Create(void *);
 
 
 #pragma dont_inline on
@@ -124,7 +125,7 @@ extern void PanelHolder_InitNull();
 extern void NumberTextHolder_InitNull();
 extern void NumberTextHolder_Destroy();
 extern void PanelHolder_Destroy(void *, int);
-extern "C" void *LifeItemIconHolder_Destroy(VObjDel44E4D4 **, int);
+extern "C" void *LifeItemIconHolder_Destroy(void *, s32);
 extern "C" void LifeItemIconHolder_Init(int *, int);
 extern "C" void LabelHolder_Init(int *, int);
 extern "C" void LifeItemIconHolder_InitNull(int *);
@@ -288,11 +289,11 @@ extern "C" void *LabelHolder_Destroy(VObjDel44E4D4 **arg0, int arg1);
 #pragma dont_inline on
 #pragma opt_common_subs off
 extern "C" {
-void CursorFrameHolder_Destroy(void *, int);
-void YesNoWindowHolder_Destroy();
+void *CursorFrameHolder_Destroy(void *, s32);
+void *YesNoWindowHolder_Destroy(void *, s32);
 s32 EventPanel_Destroy(s32 arg0, int arg1);
 void *LifeStoreItemList_Destroy(void *arg0, int arg1);
-void ListCursor_Destroy(void *, s32);
+void *ListCursor_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 extern void *lbl_1_data_13AAA0[];
 void *LifeStorePanel_Destroy(u8 *self, s32 flag);
@@ -384,14 +385,13 @@ void LifeStorePanel_Build(u8 *arg0) {
     }
 }
 int YesNoWindow_SetText(); int YesNoWindow_Open(); int YesNoWindowHolder_Get(); int YesNoWindow_IsWaiting(); int YesNoWindow_ReadAnswer();
-int TalkPanel_GetPageCount(); int Input_IsRightPressed(); int Input_IsLeftPressed(); int ListCursor_MoveLeft(); int ListCursor_MoveRight();
+int TalkPanel_GetPageCount(); int Input_IsRightPressed(); int Input_IsLeftPressed(); s32 ListCursor_MoveLeft(void *); s32 ListCursor_MoveRight(void *);
 #pragma opt_optimizecontrolflow off
 /* Handles the article received: goes on, or chooses which one to throw away when the house is full. */
 void LifeStorePanel_UpdateOpen(u8 *self) {
-    void ListCursor_MoveDown(void *);
-    s32 ListCursor_DidWrap(void *);
+    s32 ListCursor_MoveDown(void *);
     s32 ListCursor_DidMove(void *);
-    void ListCursor_MoveUp(void *);
+    s32 ListCursor_MoveUp(void *);
     void LifeStorePanel_StartScroll(u8 *arg0);
     void LifeStorePanel_ReplaceItem(void *arg0);
     s32 TalkPanel_GetPage(void *);
@@ -498,7 +498,7 @@ void LifeStorePanel_ShowPage(void *arg0) {
     }
 }
 #pragma cplusplus on
-extern "C" void LabelHolder_Set(VObjDel462A08 **arg0, VObjDel462A08 *arg1);
+extern "C" void LabelHolder_Set(void *, void *);
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void *LabelHolder_Access(void *);
@@ -527,7 +527,7 @@ void PanelHolder_Set(void *, void *); void *PanelHolder_Access(void *); void Pan
  void *ComposedPictureHolder_Get(void *); 
 void NumberTextHolder_Set(void *, void *); void *NumberTextHolder_Access(void *); void NumberText_SetAlign(void *, s32); void NumberText_SetSymbol(void *, s32);
 void *Life_GetHouse(void); s32 LifeHouse_GetStorageSize(void *); void NumberText_SetValue(void *, s32, s32, s32); s32 Life_CountHomeItems(void);
-void *Label_Add(void *, s32, u16); u16 *Life_GetHomeItem(s32); void fn_1_71920(void *, void *); void Math_ClearRect(void *);
+void *Label_Add(void *, s32, u16); u16 *Life_GetHomeItem(s32);  
  void Pane_SetRect(void *, void *); 
 void ListCursor_SetOrientation(void *, s32); void ListCursor_SetCount(void *, s32); void ListCursor_SetColumns(void *, s32); void ListCursor_SetVisibleColumns(void *, s32);
 void ListCursor_SetVisibleRows(void *, s32);   void *ListCursor_CountRows(void *, s32);
@@ -1042,7 +1042,7 @@ extern "C" void *LabelHolder_Get(void *p) {
 
 #pragma cplusplus on
 /* Changes a text that a holder keeps and deletes the one before. */
-extern "C" void LabelHolder_Set(VObjDel462A08 **arg0, VObjDel462A08 *arg1);
+extern "C" void LabelHolder_Set(void *, void *);
 #pragma cplusplus reset
 
 /* Sets what the holder of the picture of an article keeps. */
@@ -1050,7 +1050,7 @@ void LifeItemIconHolder_Init(int* arg0, int arg1);
 
 #pragma cplusplus on
 /* Deletes the picture of an article that its holder keeps. */
-extern "C" void *LifeItemIconHolder_Destroy(VObjDel44E4D4 **arg0, int arg1);
+extern "C" void *LifeItemIconHolder_Destroy(void *, s32);
 
 /* Gives the picture of an article that its holder keeps, to use it at once. */
 extern "C" void * LifeItemIconHolder_Access(void *arg0);
@@ -1059,7 +1059,7 @@ extern "C" void * LifeItemIconHolder_Access(void *arg0);
 
 #pragma cplusplus on
 /* Changes the picture of an article that a holder keeps and deletes the one before. */
-extern "C" void LifeItemIconHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
+extern "C" void LifeItemIconHolder_Set(void *, void *);
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -1074,12 +1074,12 @@ extern "C" {
 u8 (LifeSeason_GetTeamMood)(void *arg0);
   void *TalkPanel_GetContent(void *);
 #pragma fp_contract off
-extern void TalkPanel_StepEnter(void);
-extern void TalkPanel_StepLeave(void);
-extern void TalkPanel_StartEnter(void);
-extern void TalkPanel_StartLeave(void);
-extern void TalkPanel_TurnPage(void);
-extern void TalkPanel_HasMorePages(void);
+extern void TalkPanel_StepEnter(void *);
+extern void TalkPanel_StepLeave(u8 *);
+extern void TalkPanel_StartEnter(u8 *);
+extern void TalkPanel_StartLeave(u8 *);
+extern void TalkPanel_TurnPage(void *);
+extern s32 TalkPanel_HasMorePages(u8 *);
 extern void TalkPanel_NeedsAccept(void);
 
 }
@@ -1102,9 +1102,9 @@ u8 LifeSeason_GetTeamMood(void *arg0);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void CursorFrameHolder_Destroy(void *, int);
+extern void *CursorFrameHolder_Destroy(void *, s32);
 extern void PanelHolder_Destroy(void *, int);
-extern void ListCursor_Destroy(void *, s32);
+extern void *ListCursor_Destroy(void *, s32);
 #pragma dont_inline on
 
 #pragma cplusplus on
@@ -1117,10 +1117,9 @@ extern "C" {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void ListCursor_MoveUp(void *);
+extern s32 ListCursor_MoveUp(void *);
 extern s32 ListCursor_DidMove(void *);
-extern s32 ListCursor_DidWrap(void *);
-extern void ListCursor_MoveDown(void *);
+extern s32 ListCursor_MoveDown(void *);
 
 extern void *CursorFrameHolder_Access(void *);
 

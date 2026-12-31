@@ -14,6 +14,9 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/ui/batter_grade_row.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -42,7 +45,7 @@ static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
 }
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
 #pragma cplusplus on
-extern "C" int Screen_SetState(void *, s32);
+extern "C" void Screen_SetState(void *, s32);
 #pragma cplusplus reset
 extern void ListCursor_SetIndex(void *, s32);
 void *Match_GetPracticeOptions(int);
@@ -64,19 +67,7 @@ struct VDelObj {
     virtual void vf10(s32 arg);
 };
 #pragma cplusplus reset
-typedef struct Bits297E7C {
-    u32 a : 3;
-    u32 pad1 : 6;
-    u32 b : 2;
-    u32 c : 2;
-    u32 pad2 : 12;
-    u32 d : 1;
-    u32 pad3 : 1;
-    u32 e : 2;
-    u32 pad4 : 3;
-} Bits297E7C;
 extern s32 ListCursor_GetIndex(void *);
-
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -117,7 +108,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -256,10 +246,9 @@ extern "C" s32 Input_IsCancelPressed(s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
-void Screen_UpdateLeave(void);
+void Screen_UpdateLeave(void *);
 u8 *Match_GetPracticeSettings(void);
-Bits297E7C *Match_GetRules(void);
+void *Match_GetRules(void);
 
 #pragma cplusplus on
 
@@ -267,7 +256,6 @@ Bits297E7C *Match_GetRules(void);
 
 #pragma cplusplus on
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Math_ClearVec4(void *);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 
 #pragma cplusplus reset
@@ -313,7 +301,7 @@ struct VObj2A11C0 {
 #pragma cplusplus reset
 
 extern void *PracticeMenu_Create(void *);
-extern void ListCursor_Destroy(void *, s32);
+extern void *ListCursor_Destroy(void *, s32);
 extern void *lbl_1_data_6EF84[];
 /* The match settings word of Match_GetRules, with the two flags of Bits297E7C.b apart. */
 typedef struct Bits2A8078 {
@@ -379,7 +367,7 @@ void *PracticeMenu_New(void *arg0) {
     return p;
 }
 
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Create(void *);
 extern void ListCursor_InitGrid(void *, s32, s32, s32, s32);
 void *PracticeMenu_Create(void *arg0) {
     S2A8078 *self = (S2A8078 *)arg0;
@@ -560,9 +548,7 @@ extern "C" void PracticeMenu_StartLeave(void *arg0) {
 #pragma cplusplus on
 extern "C" {
 void *HelpBox_New(void *, s32, s32);
-void HelpBox_SetLines(void *, s32);
 void CursorFrame_SetKind(void *, s32);
-void Layout_LoadPoint(void *, s32, s32);
 void PracticeMenu_BuildParts(void *);
 }
 typedef struct Places_2A8748 { s32 id[3]; } Places_2A8748;
@@ -607,19 +593,19 @@ extern "C" void PracticeMenu_BuildParts(void *arg0) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

@@ -19,7 +19,6 @@ s32 teamPlaces19B1EC[2][2] = { { 0x4000B7D0, 0x4000B7D4 }, { 0x4000A020, 0x4000A
 s32 inningPlaces19B1EC[2][4] = { { 0x4000B7F8, 0x4000B7FC, 0x4000B800, 0x4000B804 }, { 0x4000A048, 0x4000A04C, 0x4000A050, 0x4000A054 } };
 s32 runPlaces19B1EC[2][6] = { { 0x4000B808, 0x4000B80C, 0x4000B810, 0x4000B814, 0x4000B818, 0x4000B81C }, { 0x4000A058, 0x4000A05C, 0x4000A060, 0x4000A064, 0x4000A068, 0x4000A06C } };
 extern void NumberText_SetSymbol(void *arg0, s32 arg1);
-extern void NumberText_AddSymbol(void *arg0, s32 arg1);
 
 extern u8 *gMatch;
 
@@ -346,7 +345,7 @@ void LineScore_Refresh(Board_19B1EC *);
 }
 #pragma use_lmw_stmw on
 /* the constructor */
-extern "C" Board_19B1EC *LineScore_Create(Board_19B1EC *self, s32 mode, s32 turn, u8 small, f32 x, f32 y) {
+extern "C" Board_19B1EC *LineScore_Create(Board_19B1EC *self, s32 mode, s32 turn, s32 small, f32 x, f32 y) {
     Pane_Create(self);
     self->vtable = lbl_1_data_3F0B8;
     self->unkDC = 0;
@@ -881,13 +880,13 @@ void LineScore_TurnPage(u8 *arg0) {
 }
 
 
-s32 LineScore_HasTwoPages(void) {
+s32 LineScore_HasTwoPages(void *arg0) {
     return gMatch[0] > 10;
 }
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void * lbl_1_data_3F0B8[16] = {
     0, 0, (void *)LineScore_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

@@ -11,6 +11,8 @@ extern "C" {
 void *BigText_Add(s32, s32, s32, s32, s32);
 void BigText_SetSize(void *, s32);
 u8 *Glyph_Unpack(u8 *, u8 *, s32, s32);
+void ScreenShade_Fade(void *, s32, f32, f32);
+u8 *Glyph_Find(s32, s32);
 
 #ifdef __cplusplus
 }

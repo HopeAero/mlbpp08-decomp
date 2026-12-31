@@ -3,8 +3,58 @@
 #include "engine/system/engine.h"
 #include "engine/2d/pane.h"
 #include "engine/gfx/file_loader.h"
-#include "engine/gfx/gfx.h"
 #include "engine/system/tex_set.h"
+#include "engine/gfx/camera.h"
+#include "engine/math/vec.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void Gfx_ApplyScissor(void *);
+void Gfx_ApplyViewport(void *);
+void Gfx_CheckFrameLate(void *);
+void Gfx_ClearFrameLate(void *);
+u8 Gfx_GetAlphaUpdate(void *);
+s32 Gfx_GetAmbientColor(s32);
+s32 Gfx_GetBlendDst(void *);
+s32 Gfx_GetBlendOp(void *);
+s32 Gfx_GetBlendSrc(void *);
+s32 Gfx_GetBlendType(void *);
+u8 Gfx_GetColorUpdate(void *);
+u32 Gfx_GetCullMode(void *);
+s32 Gfx_GetMtxStack(s32);
+s32 Gfx_GetScissor(s32);
+s32 Gfx_GetTevColor(s32);
+s32 Gfx_GetTextures(s32);
+s32 Gfx_GetViewport(s32);
+u8 Gfx_GetZCompLoc(void *);
+u8 Gfx_GetZCompare(void *);
+s32 Gfx_GetZFunc(void *);
+void Gfx_InitDisplayCopy(void *);
+u8 Gfx_IsFogEnabled(void *);
+u8 Gfx_IsFrameLate(void *);
+s32 Gfx_IsLightingOn(void *);
+u8 Gfx_IsVertexColorOn(void *);
+s32 Gfx_LayoutToScreenX(s32);
+s32 Gfx_LayoutToScreenY(s32);
+void Gfx_ResetLights(void *);
+void Gfx_ResetTexMaps(void *);
+void Gfx_SetColorUpdate(void *, u8);
+void Gfx_SetCullMode(void *, s32);
+void Gfx_SetVertexColor(void *, s32);
+void Gfx_SetViewportOffset(void *, f32, f32);
+s32 Gfx_UpdateRetraceCount(void *);
+void Gfx_WaitDrawDone(s32);
+void Gfx_WaitRetrace(void *);
+void fn_80044A08(void *, s32);
+s32 fn_80044A10(void *);
+s32 fn_80045D08(s32);
+void fn_80046854(void);
+void fn_800472B4(void *);
+void fn_800477A8(void);
+#ifdef __cplusplus
+}
+#endif
 
 const f32 lbl_8031BDE8 = -10.0f;
 #include "unk8003E330.h"
@@ -540,7 +590,6 @@ static inline void GfxSetAmbient_800443E0(Renderer_800443E0 *p, Vec4_800443E0 *c
 }
 
 static inline void GfxSetLight_800443E0(Renderer_800443E0 *p, s32 i, Vec4_800443E0 *dir, Vec4_800443E0 *color) {
-    s32 Vec4_IsEqual(void *, void *);
     s32 Math_AreVec4Equal();
     void GXInitLightColor(void *, GXColor_800443E0 *);
     void GXInitLightPos(void *, f32, f32, f32);
@@ -668,8 +717,6 @@ static inline void GfxAllocFrameBuffers_800443E0(Renderer_800443E0 *p) {
 static inline s32 GfxWidth_800443E0(Renderer_800443E0 *p) { return p->width; }
 static inline s32 GfxHeight_800443E0(Renderer_800443E0 *p) { return p->height; }
 static inline void GfxInitScale_800443E0(Renderer_800443E0 *p) {
-    f32 Camera_GetOrthoWidth(void);
-    f32 Camera_GetOrthoHeight(void);
     Vec2_800443E0 scale;
     Vec2_800443E0 viewScale;
     scale.x = 0.9333f;
@@ -695,10 +742,8 @@ static inline void GfxSetMaterial_800443E0(s32 channel, f32 r, f32 g, f32 b, f32
 const f32 lbl_8031BE0C[1] = { 480.0f };
 
 /* Starts the renderer: video mode, frame buffer, command buffer, copy buffer, default lights and a first clear. */
-s32 Gfx_Init(GfxState *gfx) {
+s32 Gfx_Init(GfxState *gfx, s32 arg1) {
     void DCFlushRange(void *, u32);
-    f32 Camera_GetOrthoWidth(void);
-    f32 Camera_GetOrthoHeight(void);
     s32 GXInit(void *, s32);
     void Gfx_PickRenderMode(void *);
     int Gfx_InitFifo(u8 *);
@@ -803,7 +848,7 @@ f32 Unused_80044A50(void *arg0) {
     return (f32)M2C_FIELD(arg0, u32 *, 0x1E94);
 }
 
-f32 fn_80044A50(void) { return 16777215.0f; }
+f32 fn_80044A50(s32 arg0) { return 16777215.0f; }
 
 M2C_UNK Gfx_DisableColorChannels(void *arg0) {
     M2C_UNK GXSetNumChans(M2C_UNK);
@@ -1100,7 +1145,7 @@ void GXSetTevColorOp(s32, s32, s32, s32, s32, s32);
 void GXSetTevColorIn(s32, s32, s32, s32, s32);
 void GXSetTevAlphaOp(s32, s32, s32, s32, s32, s32);
 void GXSetTevAlphaIn(s32, s32, s32, s32, s32);
-void Gfx_SetTextured(void *arg0, u8 arg1) {
+void Gfx_SetTextured(void *arg0, s32 arg1) {
     M2C_UNK GXSetTevOp(s32, M2C_UNK);
     s32 temp_r3;
     s32 temp_r3_2;
@@ -1194,7 +1239,7 @@ void Gfx_SetTextured(void *arg0, u8 arg1) {
     M2C_FIELD(arg0, s32 *, 0x2194) = 2;
 }
 
-u8 Gfx_IsTextured(void *arg0) {
+s32 Gfx_IsTextured(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x2058);
 }
 
@@ -1351,7 +1396,7 @@ void Gfx_SetLight(void *arg0, s32 i, f32 *dir, f32 *color) {
 #pragma push
 #pragma ppc_iro_level 1
 /* Changes the colour of one of the two diffuse lights. */
-void Gfx_SetLightColor(void *arg0, s32 i, f32 *arg2) {
+void Gfx_SetLightColor(void *arg0, u32 i, f32 *arg2) {
     s32 Math_AreVec4Equal();
     void GXInitLightColor(void *, GXColor_800443E0 *);
     void GXInitLightPos(void *, f32, f32, f32);
@@ -1377,7 +1422,7 @@ u8 *Gfx_GetLightDir(u8 *arg0, s32 arg1) {
     return arg0 + arg1 * 0x10 + 0x20A0;
 }
 
-u8 *Gfx_GetLightColor(u8 *arg0, s32 arg1) {
+u8 *Gfx_GetLightColor(u8 *arg0, u32 arg1) {
     return arg0 + arg1 * 0x10 + 0x20C0;
 }
 
@@ -2782,7 +2827,6 @@ static inline void GfxResetTexCoords_80049640(GfxState *p) {
 void Gfx_ResetState(GfxState *p) {
     void GXSetDither(s32);
     void GXSetDstAlpha(s32, s32);
-    s32 Layout_GetHeight(void);
     M2C_UNK GXSetNumChans(M2C_UNK);
     M2C_UNK GXSetChanCtrl(s32, s32, s32, s32, s32, s32, s32);
     GfxRect rect;
@@ -2880,11 +2924,11 @@ void Gfx_ResetState(GfxState *p) {
     GfxResetTexCoords_80049640(p);
 }
 #pragma pop
-void Gfx_SetLinearFilter(void *arg0, s8 arg1) {
+void Gfx_SetLinearFilter(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s8 *, 0x205B) = arg1;
 }
 
-u8 Gfx_GetLinearFilter(void *arg0) {
+s32 Gfx_GetLinearFilter(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x205B);
 }
 
@@ -3691,7 +3735,7 @@ M2C_UNK Gfx_RedrawScreenCopy(GfxState *p) {
     void GXCopyTex(s32, s32);
     void GXPixModeSync(void);
     void GXSetScissor(s32, s32, s32, s32);
-    void TexSet_InvalidateAll_80053914();
+    void TexSet_InvalidateAll_80053914(void *, void *);
     void TexSet_LoadImage(void *, void *, s32);
     void Gfx_DrawTexelRect(void *, f32 *, f32 *, f32 *, s32, f32);
     f32 pos[4] __attribute__((aligned(16)));

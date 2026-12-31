@@ -22,6 +22,17 @@ void Player_GetSeasonLongestSaveStreak(void);
 void GameModeParts_Destroy(void);
 void Random_SkipSome(void);
 s32 Roster_GetTablePlace(s32);
+void SearchResultRow_ShowPlayer(void *, s32);
+void SearchSession_SetAbilityFilterOn(void *, s32);
+void SearchSession_SetNameFilterOn(void *, s32);
+void SearchSession_SetNames(void *, void *, void *, void *);
+void SearchSession_GetNames(void *, void *, void *, void *);
+void SearchSession_SortResults(void *, s32, s32);
+s32 SearchSession_GetResultsScene(void *);
+s32 SearchSession_GetReturnScene(void *);
+void GameModeParts_Create(void *);
+void SearchSession_SetChosenPlayer(void *, u16);
+void EarnedPoints_Add(s32);
 
 #ifdef __cplusplus
 }

@@ -12,6 +12,9 @@
 #include "game/roster/player_code.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/talk_log.h"
+#include "game/ui/message_window.h"
+#include "game/ui/number_text.h"
+#include "game/ui/text_window.h"
 #pragma cplusplus on
 struct VDelObj { virtual ~VDelObj(); };
 #pragma cplusplus reset
@@ -75,7 +78,6 @@ extern void *TalkLogIter_MovePrev(void *);
 extern void *TalkLogIter_Get(void *);
 extern void TalkLog_SetVisible(void *, int);
 extern void TalkLog_UpdateInput(void *);
-extern void TextWindow_SetRunning(void *, int);
 extern void fn_1_32EB0(void *);
 
 typedef struct Unk27EF90 {
@@ -373,10 +375,6 @@ extern "C" {
 
 extern s32 lbl_1_rodata_22170[];
 extern s32 lbl_1_rodata_22178[];
-extern s32 Voice_GetExcitedName(s32);
-extern s32 Voice_GetMainName(s32);
-extern s32 Voice_GetColorName(s32);
-extern s32 Voice_GetNameVariant(s32, s32);
 #pragma push
 #pragma dont_inline off
 static inline s32 convert278DC8(s32 kind, s32 val) {
@@ -667,7 +665,6 @@ void TalkLogList_End(void *arg0, void *arg1) { TalkLogIter_Set((int *)arg0, (int
 
 int TalkLogIter_NotEqual(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
 
-extern s32 WindowLineList_DestroyInline(void *, s32);
 extern s32 TalkLogList_Destroy(void *, s32);
 void *TalkLog_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {

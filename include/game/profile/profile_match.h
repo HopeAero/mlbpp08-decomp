@@ -21,6 +21,12 @@ void Anim_CreateMover(void *);
 void *Anim_DestroyMover(void *, s32);
 s32 Anim_IsMoverMirrored(void *);
 s32 Anim_IsOnFrame(void *, f32);
+void **ProfileMatch_Create(void *);
+s32 Anim_IsMoverMotionOver(void *);
+f32 Anim_GetControllerFrame(void *);
+void Profile_SetSavedSide(s32);
+s32 ProfileMatch_IsCounted(void *);
+void ProfileCard_SetEmptyMark(void *, s32);
 
 #ifdef __cplusplus
 }

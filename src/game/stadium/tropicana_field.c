@@ -8,6 +8,7 @@
 #include "game/stadium/comerica_park.h"
 #include "game/stadium/lamp_glare.h"
 #include "game/stadium/stadium.h"
+#include "game/stadium/stadium_view.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -40,8 +41,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
 extern s32 Task_Start(s32, s32, s32);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
-extern void PlayCamera_StartHomeRunTrot(void *);
-extern void PlayCamera_UpdateHomeRunTrot(void *);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -55,8 +54,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_EndSideChange(void *);
-extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -97,7 +94,7 @@ extern void Stadium_RequestFiles(void *);
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void ModelNode_Init(void *);
+extern void *ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
     s32 i;
@@ -133,7 +130,6 @@ static inline s32 fn_1_6FCECC_init(u8 *p) {
 
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 
 #pragma pop
 
@@ -147,7 +143,6 @@ extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void PlayCamera_StartHomeRunTrot(void *);
 #pragma push
 #pragma optimize_for_size on
 #pragma opt_common_subs off
@@ -236,7 +231,6 @@ struct T6FFDDC {
 
 #pragma cplusplus reset
 
-extern void StadiumView_SetLight(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -322,7 +316,6 @@ extern void StadiumView_SetLight(void *, s32);
 #pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 
 #pragma pop
 #pragma cplusplus reset
@@ -447,8 +440,6 @@ s32 fn_1_70F940(s32 arg0, int arg1) {
     return TropicanaField_Destroy(arg0 - 0x40, arg1);
 }
 
-extern void Stadium_RunStep(void);
-extern void Stadium_WaitFiles(void);
 const f32 lbl_1_rodata_45E30[6] = { 0.0f, 14.0f, 5.0f, 1.0f, -108.0f, 27.0f };
 void *lbl_1_data_167208[44] = {
     0, 0, (void *)BuschStadium_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,

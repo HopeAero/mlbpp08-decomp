@@ -34,6 +34,10 @@ void TableRowList_InitLink(void *);
 void BoxScore_OnNextTab(void);
 void BoxScore_OnPreviousTab(void);
 void *NumberPaneList_DestroyLink(void *, s32);
+s32 BattingBoxScore_SelectOption(void *);
+s32 BattingBoxScore_GoBack(void *);
+s32 BattingBoxScore_SwitchTeam(void *);
+s32 ResultScreen_ShowsSeasonStats(void *);
 
 #ifdef __cplusplus
 }

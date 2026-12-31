@@ -10,6 +10,8 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/team_logo.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void Memory_Delete(void *);
 #pragma cplusplus on
@@ -50,8 +52,6 @@ public:
 };
 #pragma cplusplus reset
 extern void Memory_Delete(void*);
-extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, u32);
 #pragma cplusplus on
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
@@ -313,8 +313,6 @@ public:
     virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
     virtual void v38(); virtual void v3C(f32, f32);
 };
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Layout_LoadPoint(void *, s32, u32);
 extern "C" s32 Memory_New(s32);
 extern u32 lbl_1_rodata_14CE8;
 extern "C" void *TeamNameText_CreateIn(void *, s32, u16);
@@ -418,7 +416,7 @@ void NameText_SetPos(void *arg0, f32 arg1, f32 arg2) {
 #pragma cplusplus on
 extern "C" s32 NameText_GetHeight(void *);
 /* Writes the name of the team in its panel, centred. */
-extern "C" void TeamPanel_SetName(u8 *arg0) {
+extern "C" void TeamPanel_SetName(u8 *arg0, void *arg1) {
     f32 pos[2] __attribute__((aligned(16)));
     s32 width;
     s32 height;
@@ -452,7 +450,7 @@ void TeamPanel_SetCity(void *arg0, s32 arg1) {
 }
 
 /* Passes the letter under the cursor to the initial of the panel. */
-void TeamPanel_ShowInitial(void *arg0) {
+void TeamPanel_ShowInitial(void *arg0, u16 arg1) {
     void TeamInitial_SetChar(void *);
     void *p = M2C_FIELD(arg0, void **, 0xE4);
     if (p != NULL) {
@@ -461,7 +459,7 @@ void TeamPanel_ShowInitial(void *arg0) {
 }
 
 /* Changes the initial of the team in its panel. */
-void TeamPanel_SetInitial(void *arg0) {
+void TeamPanel_SetInitial(void *arg0, s32 arg1) {
     void TeamInitial_SetLetter(void *);
     void *p = M2C_FIELD(arg0, void **, 0xE4);
     if (p != NULL) {
@@ -470,7 +468,7 @@ void TeamPanel_SetInitial(void *arg0) {
 }
 
 /* Changes the colour of the initial of the team in its panel. */
-void TeamPanel_SetInitialColor(void *arg0) {
+void TeamPanel_SetInitialColor(void *arg0, s32 arg1) {
     void TeamInitial_SetColor(void *);
     void *p = M2C_FIELD(arg0, void **, 0xE4);
     if (p != NULL) {
@@ -571,9 +569,9 @@ s32 TeamPanel_GetStadiumPicture(s32 arg0) {
     return table[arg0];
 }
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 extern void Picture_GetLocalRect(void);
 u32 lbl_1_data_2B68[100] = {
     0x4003cfc4, 0x4003d030, 0x4003d09c, 0x4003d108, 0x4003d174, 0x4003d1e0, 0x4003d24c, 0x4003d2b8, 0x4003d324,

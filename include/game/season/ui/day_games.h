@@ -13,6 +13,8 @@ s32 fn_1_62DDBC(void);
 void DayGames_End(u8 *);
 s32 DayGames_IsSimulationIdle(void *);
 s32 DayGames_IsFromDivision(void *, s32, s32);
+void DayGames_StartDay(void *);
+void DayGames_ShowStopMark(void *, s32);
 
 #ifdef __cplusplus
 }

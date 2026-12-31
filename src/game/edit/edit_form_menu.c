@@ -21,6 +21,9 @@
 #include "game/save/unlocked_extras.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "engine/2d/picture_group.h"
+#include "engine/gfx/file_loader.h"
+#include "game/roster/player_card.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -60,8 +63,6 @@ public:
 #pragma cplusplus reset
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Load(void *, s32, u32);
-extern void PictureGroup_SetRoot(void *, s32);
 extern void PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
@@ -421,7 +422,6 @@ static inline void SafeDelete502128(VObj502128 *&p) {
 #pragma opt_common_subs reset
 #pragma dont_inline reset
 
-extern void FileLoader_AreLoaded(void *, void *);
 
 #pragma function_align 4
 #define F47(o) ((s32)Player_GetMainPosition((o) + 0x7B98))
@@ -488,7 +488,7 @@ void* EditLooksEditor_Create(void** arg0) {
     return arg0;
 }
 
-extern void LooksEditor_Destroy(void *, int);
+extern void *LooksEditor_Destroy(void *, s32);
 /* Destroys the appearance screen of the player editor. */
 s32 EditLooksEditor_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -508,7 +508,7 @@ void EditLooksEditor_LoadFiles(void *arg0) {
 /* Tells whether the files of the appearance screen of the player editor are loaded. */
 void EditLooksEditor_AreFilesReady(void) { Scene_AreFilesLoaded(Scene_GetManager()); }
 
-extern void Player_Copy(void *, void *);
+extern void *Player_Copy(void *, void *);
 extern void LooksEditor_Build(void *);
 extern void LooksEditor_Update(void *);
 /* Builds the appearance screen with the player being edited. */
@@ -567,7 +567,6 @@ void* EditFormMenu_Create(void* arg0) {
     return arg0;
 }
 
-extern void FormMenu_Destroy(void *, int);
 /* Destroys the screen that chooses a form. */
 s32 EditFormMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -590,8 +589,6 @@ void EditFormMenu_AreFilesReady(void) {
 }
 typedef struct E4FBDD4 { void *p; u32 id; } E4FBDD4;
 extern void *ShopItem_Get(u32);
-extern u16 Player_GetPitchingForm(void *);
-extern u16 Player_GetBattingForm(void *);
 extern E4FBDD4 lbl_1_bss_7548[];
 extern E4FBDD4 lbl_1_bss_75B8[];
 extern E4FBDD4 lbl_1_bss_7670[];
@@ -884,18 +881,18 @@ extern "C" void EditFormMenu_Update(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void LooksEditor_HidePreview(void);
-extern void LooksEditor_ShowPreview(void);
-extern void LooksEditor_WaitFiles(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
+extern void LooksEditor_HidePreview(void *);
+extern void LooksEditor_ShowPreview(void *);
+extern void LooksEditor_WaitFiles(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
 const s32 lbl_1_rodata_34860[8] = { 31, 1607, 671, 1983, 1673, 3024, 0, 0 };
 const s32 lbl_1_rodata_34880[10] = { 31, 1607, 671, 1983, 1673, 3019, 4174, 3418, 0, 0 };
 void *lbl_1_data_142C60[56] = {

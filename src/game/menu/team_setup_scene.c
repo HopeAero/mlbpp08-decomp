@@ -12,7 +12,6 @@
 #include "game/menu/fielder_menu.h"
 #include "game/menu/keyboard.h"
 #include "game/menu/name_keyboard.h"
-#include "game/menu/team_setup_scene.h"
 #include "game/roster/pitch_chart.h"
 #include "game/save/password.h"
 #include "game/save/save_block.h"
@@ -21,6 +20,25 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/rotation_badge.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_pack.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void Match_BuildArrangeTeam(s32, s32, s32);
+void *PlayerRow_GetFormIcon(void *);
+s32 PlayerRow_GetPlate(void *);
+s32 PlayerRow_GetRotationBadge(void *);
+s32 PlayerRow_GetStaminaBar(void *);
+s32 PlayerRow_GetWarmUpGauge(void *);
+u32 StadiumPreview_GetFile(s32);
+void *StadiumPreview_New(void *, s32, s32);
+s32 TeamLogo_GetMatchFile(s32, s32);
+void *TeamSetupScene_Create(void *);
+#ifdef __cplusplus
+}
+#endif
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -61,7 +79,6 @@ static inline void advance115034(S115034 *p) {
 extern const s32 lbl_1_rodata_ED90[];
 extern u8 *Match_GetSide(s32);
 extern void Match_BuildMlbTeam(u8, s32);
-extern void Match_BuildMiiTeam(s32, s32, s32);
 #pragma cplusplus on
 class VObjFC9A8 {
 public:
@@ -261,7 +278,6 @@ extern void Surf_SetQuadArea(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 Match_IsDhUsed(void);
 extern s32 Arrange_GetTeam(s32);
 extern u16 Player_GetSavedNameLetter(void *, s32);
-extern void Player_GetRoleSettings(void *, void *);
 extern void Lineup_InitRequest(void *);
 extern void Match_BuildTeamFromList(u8, void *, u16, void *);
 extern void *memset(void *, int, u32);
@@ -271,7 +287,7 @@ extern s32 Lineup_GetMinorFielderCount(u8);
 extern void* Lineup_GetPlayer(u8, s16);
 extern s32 Match_GetUniformKind(s32);
 extern void fn_1_77A10(void*, u8);
-extern void Picture_Destroy(void*, int);
+extern void *Picture_Destroy(void *, s32);
 extern void Picture_SetAutoPos(void*, s32);
 extern void Picture_SetData(void*, s32);
 extern void Picture_Load(void*, s32, s32);
@@ -282,7 +298,7 @@ typedef struct UnkFCE9C {
     u8 unkF0[0x104];
     s32 unk1F4;
 } UnkFCE9C;
-extern void PlainScreen_Destroy(void*, int);
+extern void *PlainScreen_Destroy(void *, s32);
 
 typedef struct Unk1_bss_23118 {
     u8 pad0[0x13A];
@@ -361,7 +377,6 @@ extern "C" {
 s32 PlayerPlate_GetWidth(void *);
 void *PlayerPlate_New(void *, s32);
 void *FormIcon_New(void *, s32);
-void StaminaBar_SetPercent(void *, s32);
 void RotationBadge_SetNumber(void *, s32);
 void WarmUpGauge_SetValue(void *, s32);
 /* Builds a player row's name plate, form icon, and layout-specific badges or gauges. */
@@ -468,7 +483,7 @@ void* TeamSetupScene_Create(void *arg0) {
 }
 
 extern void *lbl_1_data_19110[];
-extern void PlainScreen_Create(void*);
+extern void *PlainScreen_Create(void *);
 /* Prepares the step that gets both teams ready before a match. */
 void* TeamSetupScene_Init(void* arg0) {
     void* result = arg0;
@@ -526,14 +541,14 @@ void TeamSetupScene_BuildTeams(void) {
     }
 }
 #pragma cplusplus on
-extern "C" s32 Match_SetConditionChoice(...);
-extern "C" s32 Match_SetOptionsAtStart(...);
-extern "C" s32 Match_GetCustomOptions(...);
-extern "C" int Input_GetControllerType(s32);
-extern "C" s32 Match_GetRules(...);
-extern "C" s32 Match_GetCpuCustomOptions(...);
-extern "C" s32 Match_SetOptions(...);
-extern "C" s32 Match_GetOptions(...);
+extern "C" void Match_SetConditionChoice(s32, s8);
+extern "C" void Match_SetOptionsAtStart(s32, void *);
+extern "C" s8 *Match_GetCustomOptions(s32);
+extern "C" u32 Input_GetControllerType(s32);
+extern "C" void *Match_GetRules(void);
+extern "C" s8 *Match_GetCpuCustomOptions(void);
+extern "C" void Match_SetOptions(s32, void *);
+extern "C" s8 *Match_GetOptions(s32);
 extern "C" int Match_GetControlMode(void);
 #pragma legacy_struct_alignment on
 struct CFD1CC {
@@ -652,7 +667,7 @@ extern "C" void TeamSetupScene_SetupOptions(void *self) {
 #pragma cplusplus reset
 
 extern int Match_GetControlMode(void);
-extern int Input_GetControllerType(s32);
+extern u32 Input_GetControllerType(s32);
 /* Forces simplified batting, fielding, and baserunning options when a side uses the Wii Remote. */
 void TeamSetupScene_ApplyWiiRemoteOptions(void *arg0, u8 *arg1, s32 arg2) {
     int a = Match_GetControlMode();
@@ -818,7 +833,6 @@ extern "C" void* StadiumPreview_Destroy(void* arg0, s32 arg1) {
 #pragma scheduling off
 extern int Match_GetGameMode(void);
 extern void *TeamCell_Create(s32, s32, s32);
-extern void fn_1_CC9F0(void *, void *);
 extern void *SeasonTeamCell_New(s32, s32, s32);
 extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 extern s32 Season_IsAllStarDay(void *);
@@ -968,23 +982,23 @@ s32 TeamLogo_GetMatchFile(s32 arg0, s32 arg1) {
     return TeamLogo_GetFile(arg0);
 }
 
-extern void Screen_EndLeave(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_OpenSheet(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_StartLeave(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
+extern void Screen_EndLeave(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_OpenSheet(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_StartLeave(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
 extern void fn_1_7877C(void);
 extern void fn_1_78780(void);
-extern void fn_1_78784(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void fn_1_78784(void *);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 const f32 lbl_1_rodata_ED58[14] = {
     0.0f, -57.0f, 3.0f, 119.0f, 1.0f, -22.0f, 76.0f, -3.0f, -53.0f, 1.0f, 104.0f, 98.0f, -3.0f, 123.0f
 };

@@ -68,6 +68,13 @@ void Finance_PayLuxuryTax(void);
 void Finance_AddStandingsIncome(void);
 s32 Finance_IsInDebt(void *);
 void SeasonTrophies_AddYearAwards(void);
+s32 SeasonOwnPartPanel_GetHelpTextId(void *);
+u16 SeasonOwnPartPanel_GetPlayerUnderCursor(void *);
+s32 SeasonOwnPartPanel_IsUnchanged(void *);
+void SeasonOwnPartPanel_LoadOptions(void *);
+void SeasonOwnPartPanel_SaveOptions(void *);
+void SeasonOwnPartPanel_Enter(void *, s32);
+void SeasonTrophies_AddMonthlyAwards(void *);
 
 #ifdef __cplusplus
 }

@@ -11,6 +11,8 @@ extern "C" {
 void *NullTextures_Get(void);
 s32 ModelTextures_QueryType(s32, void *, s32 *);
 void ModelTextures_AfterDraw(void *);
+void *ModelTextures_Init(void *);
+void *ModelTextures_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

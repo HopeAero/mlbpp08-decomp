@@ -27,6 +27,7 @@ void Injury_LowerNewsDays(void);
 u32 Player_IsConditionLocked(u32);
 u32 Condition_GetLayoffDays(void *);
 s32 Injury_PutOnList(void *, void *, void *, void *);
+u8 *Player_GetConditionData(u32);
 
 #ifdef __cplusplus
 }

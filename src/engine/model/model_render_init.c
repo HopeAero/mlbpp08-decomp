@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "engine/system/task.h"
 typedef struct {
     f32 x, y, z, w;
 } Vec4_80060E78;
@@ -11,7 +12,6 @@ static Vec4_80060E78 lbl_802B5940;
 
 extern s32 gModelRenderTypeTag;
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Color_SetWhite(void);
 
 void ModelRender_InitStatics(void) {
     Vec4_80060E78 *p;

@@ -10,6 +10,7 @@ extern "C" {
 
 f32 Math_CosFloat_5B8FE0(f32);
 void DriftingTeamMark_SetTeam(void *, s32);
+void DriftingTeamMark_PlaceMarks(void *, s32, void *);
 
 #ifdef __cplusplus
 }

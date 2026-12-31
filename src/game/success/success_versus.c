@@ -16,6 +16,9 @@
 #include "game/success/success_versus.h"
 #include "game/success/success_window.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/palette_anim.h"
+#include "game/match/game_root.h"
+#include "game/ui/team_wordmark.h"
 
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
@@ -27,14 +30,14 @@ extern void SuccessVersus_DrawSituation(void *);
 extern void SuccessVersus_FadeSituation(void *);
 extern s32 SuccessShop_FindGearToEquip(void *);
 extern s32 SuccessEquipList_Open();
-extern s32 SuccessEquipList_Get(void);
+extern void *SuccessEquipList_Get(void);
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
 typedef void (*VF214AF8_0)(void *);
 typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
-extern void Picture_Load(void *, s32, u32);
+extern void Picture_Load(void *, s32, s32);
 extern int Input_IsAcceptPressed(int);
 
 extern s32 SuccessItem_Remove(void *, s32, s32);
@@ -62,7 +65,7 @@ extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(s32, s32);
 
 extern u8 lbl_1_bss_E850[];
-extern u32 SuccessItem_IsOwned(void *, int);
+extern s32 SuccessItem_IsOwned(void *, s32);
 #include "item_data.h"
 static u32 s5ACD0[8] = {
     0x10FB, 0x10FC, 0x400000A4, 0x400000A8, 0x40002794, 0x400026BC,
@@ -153,7 +156,6 @@ extern void SuccessVersus_MoveLogo(u8 *, s32, s32);
 extern s32 SuccessVersus_GetLogoX(u8 *, s32);
 extern u32 lbl_1_data_5AE70[];
 extern u32 lbl_1_data_5AE68[];
-extern void fn_1_23FABC(void *, s32, s32, s32);
 extern void *TeamWordmark_CreateIn(void *, s32, s32);
 extern void Math_CopyVec4_F118(void *, void *);
 extern void Pane_SetPos(void *, void *);
@@ -198,7 +200,7 @@ struct Unk21F478 {
 #pragma fp_contract off
 
 #pragma cplusplus on
-extern "C" s32 SuccessTabButtons_Remove(...);
+extern "C" void SuccessTabButtons_Remove(void *, s32);
 
 #pragma cplusplus reset
 
@@ -269,7 +271,6 @@ extern void Fade_CoverWith(s32, s32, s32, s32);
 
 #pragma dont_inline on
 
-extern void fn_800224D4(void*, int);
 
 #pragma cplusplus on
 extern "C" int Input_IsDownPressed(int);
@@ -505,7 +506,7 @@ extern "C" {
 }
 #pragma cplusplus reset
 
-s32 Input_IsHeld(s32, s32);
+s32 Input_IsHeld(void *, s32);
 
 #pragma dont_inline reset
 
@@ -514,9 +515,7 @@ s32 Input_IsHeld(s32, s32);
 /* Builds all the parts of the versus screen. */
 extern "C" void SuccessVersus_Build(void *a0) {
     extern void Screen_AttachNode(void *, s32);
-    extern void Pane_SetRoot(void *, int);
-    extern void Picture_Load(void *, s32, u32);
-    extern void Pane_SetPosXY(void *, f32, f32);
+    extern void Picture_Load(void *, s32, s32);
     extern void SuccessVersus_BuildTitle(void *);
     extern void SuccessVersus_BuildLogos(void *);
     extern void SuccessVersus_BuildVsSign(u8 *);
@@ -1127,7 +1126,6 @@ s32 SuccessVersus_GetLogoX(u8 *arg0, s32 arg1) {
 
 /* Moves a logo a step to its place. */
 void SuccessVersus_MoveLogo(u8 *arg0, s32 arg1, s32 arg2) {
-    extern void Pane_SetPosXY(void *, f32, f32);
     s16 *p = (s16 *)(arg0 + 0x196) + arg1;
     if (*p < arg2) {
         *p += 0x14;
@@ -1303,7 +1301,6 @@ void* SuccessShop_Destroy(void* arg0, int arg1) {
 
 /* Notes that the list of gear it had opened is gone. */
 void SuccessShop_ForgetChild(void *arg0, void *arg1) {
-    extern s32 fn_1_B84E0(void *);
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         if (((void *(*)(void))Task_GetCaller)() == M2C_FIELD(arg0, void **, 0x60)) {
@@ -1666,7 +1663,7 @@ extern "C" void SuccessShop_MoveCursor(u8 *self_, s32 dir) {
 
 #pragma cplusplus on
 class S21F034 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); };
-extern "C" { void SuccessShop_Reset(void *, s32);  s32 SuccessShop_GetEntryItem(void *, s32); s32 SuccessShop_GetEntrySlot(void *, s8); s32 SuccessShop_CheckBuy(void *, s32);  s32 SuccessShop_CheckSell(void *, s32, s32);  s32 SuccessItem_AddGearToSlot(void *, s32, s32, s32, s32, s32, s32, s32, s32); s32 SuccessItem_Add(void *, s32); }
+extern "C" {   s32 SuccessShop_GetEntryItem(void *, s32);      s32 SuccessItem_AddGearToSlot(void *, s32, s32, s32, s32, s32, s32, s32, s32); s32 SuccessItem_Add(void *, s32); }
 #define W(o) (*(s32 *)(self + (o)))
 #pragma dont_inline on
 /* Buys or sells what is pointed at, undoes, changes between buying and selling, or finishes. */
@@ -2036,7 +2033,7 @@ extern "C" void SuccessShop_DestroyParts(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void SuccessWindow_BlinkCursor(void);
+extern "C" void SuccessWindow_BlinkCursor(void *);
 const s32 lbl_1_rodata_1A4B8[2] = { 4339, 0 };
 u32 lbl_1_data_5AE68[2] = { 0x400001d8, 0x400001dc };
 u32 lbl_1_data_5AE70[2] = { 0x400001f8, 0x400001fc };

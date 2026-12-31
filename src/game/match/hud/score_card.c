@@ -6,11 +6,24 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-#include "game/match/hud/score_card.h"
 #include "engine/file/file_data.h"
 #include "engine/scene/node3d.h"
 #include "engine/sound/sound_director.h"
 #include "engine/system/scene.h"
+#include "engine/gfx/file_loader.h"
+#include "engine/gfx/render_state.h"
+#include "engine/math/math.h"
+#include "game/arrange/arrange_team.h"
+#include "game/menu/boot_scene.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *ScoreCard_Create(void *);
+void ScoreCard_FreeParts(void *);
+#ifdef __cplusplus
+}
+#endif
 extern void ScoreCard_SetOldScore(void *, u16, u16);
 extern void ScoreCard_SetNewScore(void *, u16, u16);
 extern void Node3D_SetUniformScale(void *, f32);
@@ -156,7 +169,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 
 /* Prepares the empty card of the score. */
 void *ScoreCard_Create(void *p) {
-    void *Camera_Create(void *);
     extern void *lbl_1_data_9580[];
     s32 i;
     s32 j;
@@ -346,7 +358,6 @@ void *ScoreCard_Destroy(u8 *self, s32 deleting) {
     return self;
 }
 
-extern int FileLoader_IsLoaded(void *, int);
 extern void ScoreCard_UpdateMotion(u8 *);
 /* Loads the file of the card of the score and then moves the card. */
 void ScoreCard_Update(u8 *arg0) {
@@ -764,7 +775,6 @@ void ScoreCard_BuildEffects(void *card) {
     extern void *TexQuad_New(void *, void *, void *, s32, Color8F80C *, Color8F80C *, Color8F80C *, Color8F80C *);
     extern void Node3D_SetX(void *, f32);
     extern void Node3D_SetY(void *, f32);
-    extern void RenderState_SetBlendMode(void *, s32);
     extern void TexQuad_SetIgnoreParent(void *, s32);
     extern void TexQuad_SetSize(void *, f32, f32);
     extern void TexQuad_SetUV(void *, f32, f32, f32, f32);
@@ -1229,14 +1239,11 @@ void ScoreCard_BuildLogos(void *card) {
     extern void *TexQuad_New(void *, void *, void *, s32, Color8F80C *, Color8F80C *, Color8F80C *, Color8F80C *);
     extern void Node3D_SetX(void *, f32);
     extern void Node3D_SetY(void *, f32);
-    extern void RenderState_SetBlendMode(void *, s32);
     extern void TexQuad_SetIgnoreParent(void *, s32);
     extern void TexQuad_SetSize(void *, f32, f32);
     extern void TexQuad_SetUV(void *, f32, f32, f32, f32);
     extern void TexQuad_SetTexelRect(void *, s32, s32, s32, s32);
     extern void *TexQuad_GetRenderState(void *);
-    extern s32 Team_IsArrange(u8);
-    extern s32 Arrange_BuildMatchTeam(u8 *);
     extern void *TeamWordmark_CreateIn(void *, s32, s32);
     extern void TeamWordmark_RefreshArrangeTeam(void *, s32);
     extern void TeamWordmark_SetTeam(void *, s32);

@@ -7,6 +7,7 @@
 #include "game/arrange/arrange_teams_menu.h"
 #include "game/save/save_block.h"
 #include "game/save/save_jobs.h"
+#include "engine/gfx/home_menu.h"
 
 extern s32 FileData_LoadPalette(s32, s32);
 struct L5D0D0_Node;
@@ -58,7 +59,6 @@ extern "C" void *lbl_1_data_6B68[3];
 #pragma cplusplus reset
 extern u8 lbl_1_bss_7328[];
 extern void *lbl_1_data_6B78[];
-extern void SaveWindow_Create(void *);
 
 #pragma cplusplus on
 class V5829C {
@@ -566,7 +566,6 @@ extern "C" void SavePort_Update(L624E8_Obj *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void HomeMenu_SetBlocked(s8);
 /* Drops the job in hand when the way in to the saved game closes. */
 extern "C" void SavePort_Close(L624E8_Obj *arg0) {
     bool ready = false;
@@ -621,7 +620,6 @@ extern "C" int SavePort_TryFirstJob(L624E8_Obj *arg0) {
     }
     return ret;
 }
-extern "C" void SaveStepsJob_Drop(L617C8_Obj *arg0);
 #pragma peephole reset
 /* Leaves the job in hand on the saved game. */
 extern "C" void SavePort_DropJob(L624E8_Obj *arg0) {
@@ -695,7 +693,6 @@ public:
     virtual void vf18(); virtual void vf1C(); virtual s32 vf20(); virtual u8 *vf24();
 };
 #pragma cplusplus reset
-extern void HomeMenu_SetBlocked(s8);
 
 s32 SavePort_StartDeleteJob(void) { return 0; }
 
@@ -764,8 +761,6 @@ void SavePort_StepWaitFiles(L624E8_Obj *, s32);
 void SavePort_StepFirstJob(Machine_628B4 *, s32);
 void SavePort_StepIdle(L624E8_Obj *, s32);
 void SavePort_StepWork(Machine_628B4 *, s32);
-void SaveStepsJob_Drop(L617C8_Obj *);
-void SaveBlock_ResetForRetry(V5FEB0 *);
 void SavePort_StepWait(Machine_628B4 *, s32);
 }
 /* the function of each state, as the compiler lays out a pointer to a member: no offset, not virtual, the function */

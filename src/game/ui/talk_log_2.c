@@ -1,6 +1,7 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "game/ui/talk_log.h"
+#include "game/ui/number_text.h"
 
 extern u8 *gAtBat;
 extern u8 *gMatch;
@@ -279,10 +280,6 @@ extern "C" {
 
 extern s32 lbl_1_rodata_22170[];
 extern s32 lbl_1_rodata_22178[];
-extern s32 Voice_GetExcitedName(s32);
-extern s32 Voice_GetMainName(s32);
-extern s32 Voice_GetColorName(s32);
-extern s32 Voice_GetNameVariant(s32, s32);
 #pragma push
 #pragma dont_inline off
 static inline s32 convert278DC8(s32 kind, s32 val) {

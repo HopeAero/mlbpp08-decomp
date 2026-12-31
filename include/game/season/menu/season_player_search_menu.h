@@ -13,6 +13,7 @@ void SeasonPlayerSearchMenu_OpenNameFilter(void *);
 void SeasonPlayerSearchMenu_OpenAbilityFilters(void *);
 s32 SeasonPlayerSearchMenu_GoBack(u8 *);
 void SeasonPlayerSearchMenu_Build(void *);
+void fn_1_55BD60(void *);
 
 #ifdef __cplusplus
 }

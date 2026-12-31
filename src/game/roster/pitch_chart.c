@@ -5,10 +5,11 @@
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "game/roster/player_card.h"
+#include "game/quick_play/mini_match_pitch.h"
 
 extern void *lbl_1_data_460[];
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Picture_Destroy(void *, s32);
+extern void *Picture_Destroy(void *, s32);
 #pragma cplusplus on
 class Obj5024Cls {
 public:
@@ -203,8 +204,8 @@ void *PitchChart_CreateIn(void *arg0, void *arg1) {
     PitchChart_Build(p, arg1);
     return p;
 }
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
+extern void *Picture_Create(void *);
+extern void *Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 typedef struct { u8 state : 5; u8 kind : 3; } Mark4D7C;
 typedef struct {
@@ -553,13 +554,13 @@ void PitchChart_SetPlayer(void *arg0, D_55D4 *d) {
 
 #pragma cplusplus on
 /* Shows or hides the pitch figure. */
-extern "C" void PitchChart_SetVisible(void *arg0) {
+extern "C" void PitchChart_SetVisible(void *arg0, s32 arg1) {
     VObj5D *p = (VObj5D *)((u8 *)arg0 + 0x60);
     p->vf08();
 }
 #pragma cplusplus reset
 /* Puts the pitch figure at a place. */
-void *PitchChart_SetPos(void *arg0) {
+void *PitchChart_SetPos(void *arg0, f32 arg1, f32 arg2) {
     return Pane_SetPosXY((u8 *)arg0 + 0x60);
 }
 
@@ -668,7 +669,6 @@ extern "C" void GradeIcon_ShowPlayerValue(void *arg0, void *arg1, s32 arg2) {
     }
 }
 #pragma function_align reset
-extern "C" s32 Ability_GetLetter(s32, u32);
 extern "C" int PlayerSheet_GetPositionIcon(u32 arg0, int arg1);
 struct Obj612C {
     u8 pad[0x5c];
@@ -818,74 +818,74 @@ s32 GradeIcon_GetPlayerPicture(void * self_, s32 id) {
 }
 
 /* Reads a player's main position from his stored record. */
-extern "C" u32 PackedPlayer_GetMainPosition(u8 *arg0) {
+extern "C" u8 PackedPlayer_GetMainPosition(u8 *arg0) {
     return (*(u32 *)(arg0 + 0x5C) >> 6) & 0xF;
 }
 
 /* Reads how high a batter tends to hit the ball from his stored record. */
-extern "C" u32 PackedPlayer_GetTrajectory(u8 *arg0) {
+extern "C" u8 PackedPlayer_GetTrajectory(u8 *arg0) {
     return (*(u32 *)(arg0 + 0x68) >> 9) & 7;
 }
 
 /* Reads which hand a player throws with from his stored record. */
-extern "C" u32 PackedPlayer_GetThrowingHand(u8 *arg0) {
+extern "C" u8 PackedPlayer_GetThrowingHand(u8 *arg0) {
     return (*(u32 *)(arg0 + 0x68) >> 14) & 3;
 }
 
 /* Reads which side a player bats from in his stored record. */
-extern "C" u32 PackedPlayer_GetBattingSide(u8 *arg0) {
+extern "C" u8 PackedPlayer_GetBattingSide(u8 *arg0) {
     return (*(u32 *)(arg0 + 0x68) >> 16) & 3;
 }
 
 /* Reads a pitcher's stamina, 0 to 255, from his stored record. */
-extern "C" u32 PackedPlayer_GetStamina(u8 *arg0) {
+extern "C" u8 PackedPlayer_GetStamina(u8 *arg0) {
     return (*(u32 *)(arg0 + 0x78) >> 2) & 0xFF;
 }
 
 /* Reads a pitcher's control, 0 to 255, from his stored record. */
-extern "C" u32 PackedPlayer_GetControl(u8 *arg0) {
+extern "C" u8 PackedPlayer_GetControl(u8 *arg0) {
     return (*(u32 *)(arg0 + 0x78) >> 10) & 0xFF;
 }
 
 /* Reads how well a player avoids errors, 1 to 15, from his stored record. */
-extern "C" u32 PackedPlayer_GetErrorResistance(u8 *arg0) {
+extern "C" u8 PackedPlayer_GetErrorResistance(u8 *arg0) {
     return (*(u32 *)(arg0 + 0x6C) >> 8) & 0xF;
 }
 
 /* Reads a player's fielding, 1 to 15, from his stored record. */
-extern "C" u32 PackedPlayer_GetFielding(u8 *arg0) {
+extern "C" u8 PackedPlayer_GetFielding(u8 *arg0) {
     return (*(u32 *)(arg0 + 0x6C) >> 12) & 0xF;
 }
 
 /* Reads a player's arm strength, 1 to 15, from his stored record. */
-extern "C" u32 PackedPlayer_GetArmStrength(u8 *arg0) {
+extern "C" u8 PackedPlayer_GetArmStrength(u8 *arg0) {
     return (*(u32 *)(arg0 + 0x6C) >> 16) & 0xF;
 }
 
 /* Reads a player's running speed, 1 to 15, from his stored record. */
-extern "C" u32 PackedPlayer_GetRunSpeed(u8 *arg0) {
+extern "C" u8 PackedPlayer_GetRunSpeed(u8 *arg0) {
     return (*(u32 *)(arg0 + 0x6C) >> 20) & 0xF;
 }
 
 /* Reads a player's power, 0 to 255, from his stored record. */
-extern "C" u32 PackedPlayer_GetPower(u8 *arg0) {
+extern "C" u8 PackedPlayer_GetPower(u8 *arg0) {
     return *(u32 *)(arg0 + 0x6C) >> 24;
 }
 
 /* Reads a player's contact, 1 to 15, from his stored record. */
-extern "C" u32 PackedPlayer_GetContact(u8 *arg0) {
+extern "C" u8 PackedPlayer_GetContact(u8 *arg0) {
     return (*(u32 *)(arg0 + 0x68) >> 5) & 0xF;
 }
 
 extern "C" void *Screen_AttachNodeAt(void *arg0, void *arg1, s32 arg2);
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_GetLocalRect(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
+extern "C" s32 Pane_TryCast(s32, void *, s32 *);
+extern "C" void Pane_GetLocalRect(f32 *);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
+extern "C" void Pane_ClearChanged(void *);
+extern "C" void Pane_StartClip(void *);
+extern "C" void Pane_EndClip(void *);
 void *lbl_1_data_460[8] = {
     0, 0, (void *)PitchChart_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)PitchChart_UpdateColors,
     (void *)UpdateTask_End_4B1C, 0

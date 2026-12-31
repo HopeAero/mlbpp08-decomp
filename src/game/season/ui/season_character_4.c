@@ -24,6 +24,8 @@
 #include "game/season/ui/season_float_effect.h"
 #include "game/season/ui/season_spin_effect.h"
 #include "game/season/ui/stats_row_list.h"
+#include "game/season/day_simulator.h"
+#include "game/season/player_search.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -34,7 +36,7 @@ extern s32 lbl_1_data_146254[];
 extern s32 lbl_1_data_1461C4[3];
 typedef struct { s32 a, b, c; } Tri53F6;
 extern void *Pane_Create(void *);
-extern void Pane_SetRoot();
+extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 class Cls53CBF4 {
@@ -101,7 +103,7 @@ extern void *Roster_GetSlot(void *, s32);
 extern u8 Roster_GetSlotPitcherRole(void *);
 extern void TeamRoles_FixLineup(void *, s32);
 extern void TeamRoles_Close(void);
-extern void Pane_Destroy(void *, s32);
+extern void *Pane_Destroy(void *, s32);
 typedef struct { s32 x, y, z; } Tri32A;
 typedef struct { u8 pad[0xFC]; Tri32A v; } Obj53CB54;
 extern void *lbl_1_data_145B1C[];
@@ -307,13 +309,13 @@ extern void *TeamRoles_Destroy(void *arg0, s32 arg1);
 extern void *SeasonButton_Destroy(void *arg0, s32 arg1);
 extern void *CharacterEffects_Destroy(void *arg0, s32 arg1);
 extern void CharacterEffects_Build(void *arg0);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
+extern s32 Pane_TryCast(s32, void *, s32 *);
+extern void Pane_GetLocalRect(f32 *);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
+extern void Pane_ClearChanged(void *);
+extern void Pane_StartClip(void *);
+extern void Pane_EndClip(void *);
 
 #pragma dont_inline reset
 
@@ -402,7 +404,7 @@ public:
 extern void *lbl_1_data_145B64[23];
 void *SeasonPulseEffect_Create(void *arg0) {
     typedef struct { s32 a, b, c; } Words3;
-    void SeasonAnimatedPicture_Init(void *);
+    void *SeasonAnimatedPicture_Init(void *);
     extern void *lbl_1_data_145B10[];
     SeasonAnimatedPicture_Init(arg0);
     *(void **)arg0 = lbl_1_data_145B64;
@@ -411,7 +413,7 @@ void *SeasonPulseEffect_Create(void *arg0) {
     return arg0;
 }
 
-extern void SeasonAnimatedPicture_Destroy(void *, int);
+extern void *SeasonAnimatedPicture_Destroy(void *, s32);
 s32 SeasonPulseEffect_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         SeasonAnimatedPicture_Destroy((void *)arg0, 0);
@@ -697,7 +699,7 @@ extern void TeamRoles_FixLineup(void *, s32);
 extern void TeamRoles_Close(void);
 #pragma cplusplus on
 extern "C" {
-void PlayerScoreList_Destroy(void *, s32);
+void *PlayerScoreList_Destroy(void *, s32);
 void *PlayerScoreEntry_Init(void *, u16, s32);
 void PlayerRanking_SetPlayers(void *, void *);
 s32 PlayerRanking_GetPlayer(void *, s32);
@@ -770,13 +772,12 @@ int PlayerScoreList_GetCount(int* arg0) { return PlayerScoreList_CountEntries(ar
 #pragma pop
 
 #pragma cplusplus on
-extern "C" void PlayerScoreList_Destroy(void *, s32);
+extern "C" void *PlayerScoreList_Destroy(void *, s32);
 extern "C" u32 fn_1_107A00(void *, s32, s32);
 extern "C" void *PlayerScoreEntry_Init(void *, u16, s32);
 extern "C" void PlayerRanking_SetPlayers(void *, void *);
 extern "C" void fn_1_58015C(void *);
 extern "C" s32 PlayerRanking_GetPlayer(void *, s32);
-extern "C" void Rotation_SetPitcher(void *, u16, s32);
 extern "C" void TeamRoles_SetStarterRole(s32, s32);
 static inline void *makeEntry53D4F0(void *entry, u32 id) {
     return PlayerScoreEntry_Init(entry, id, 0);
@@ -819,8 +820,7 @@ extern "C" void PlayerTable_SetPitcherRole(s32, s32);
 extern "C" u16 PlayerScoreEntry_GetPlayerId(void *p);
 extern "C" void *PlayerScoreList_GetEntry(u8 *arg0, u32 arg1);
 extern "C" void fn_1_590B38(u16);
-extern "C" s32 PlayerTable_HasStarterStamina(...);
-extern "C" void PlayerSearch_SetPositionFilter(void *, s32);
+extern "C" s32 PlayerTable_HasStarterStamina(void *);
 #pragma use_lmw_stmw on
 class L53D63C {
 public:
@@ -893,7 +893,6 @@ extern "C" int Ability_IsLetterInRange(int, int, int, int);
 extern "C" u8 PlayerTable_GetStamina(u16);
 extern "C" void PlayerTable_SetPitcherRole(s32, s32);
 extern "C" void PlayerTable_SetSetupRole(u16);
-extern "C" void PlayerSearch_SetPositionFilter(void *, s32);
 class L53D900 {
 public:
     virtual s32 v8();
@@ -946,7 +945,6 @@ void TeamRoles_AssignRelievers(void * self_) {
 
 void *PlayerScoreList_GetEntry(u8 *arg0, u32 arg1) { return PlayerScoreList_AccessEntry(arg0, arg1); }
 
-extern void PlayerSearch_SetPositionFilter(void *, s32);
 extern s32 PlayerSearch_GetResultId(void *, s32);
 extern s32 RosterPlan_GetWholeTeamRole(void *, u16);
 extern void PlayerTable_SetCloserRole(u16);
@@ -1038,8 +1036,8 @@ void *lbl_1_data_145B40[3] = { 0, (void *)0xffffffff, (void *)SeasonPulseEffect_
 void *lbl_1_data_145B4C[3] = { 0, (void *)0xffffffff, (void *)SeasonPulseEffect_StepIdle };
 void *lbl_1_data_145B58[3] = { 0, (void *)0xffffffff, (void *)SeasonPulseEffect_StepGrow };
 
-extern "C" void SeasonAnimatedPicture_Draw(void);
-extern "C" void SeasonAnimatedPicture_Build(void);
+extern "C" void SeasonAnimatedPicture_Draw(void *);
+extern "C" void SeasonAnimatedPicture_Build(void *, s32, s32, s32);
 void *lbl_1_data_145B64[23] = {
     0, 0, (void *)SeasonPulseEffect_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)SeasonAnimatedPicture_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,
@@ -1208,7 +1206,6 @@ static inline void Open_53E45C(void *self) { ((Self53E45C *)self)->panel.v0C(); 
 static inline void Close_53E45C(void *self) { ((Self53E45C *)self)->panel.v08(); }
 static inline s32 Mode_53E45C(void *p) { return ((Mode53E45C *)p)->v0C(); }
 #pragma cplusplus reset
-extern void Season_AddLineupFlags(void *, s32);
 void TeamRoles_FixLineup(void *self_, s32 arg) {
 #define self ((u8 *)self_)
     Ent53E60C *e;
@@ -1691,7 +1688,7 @@ extern "C" void *SeasonButton_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-s32 SeasonButton_GetPictureId(void *arg0) {
+s32 SeasonButton_GetPictureId(void *arg0, s32 arg1) {
     return gSeasonButtonPictures[*(s32 *)((u8 *)arg0 + 0xE4)];
 }
 

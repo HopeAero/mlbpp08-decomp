@@ -9,6 +9,7 @@
 #include "pair.h"
 #include "game/roster/pitch_chart.h"
 #include "game/roster/player_card.h"
+#include "game/ui/glyph_text.h"
 void Pane_SetPos(void *);
 void *LifePitchChart_Create(void *);
 void PitchChart_AttachTo(void *, void *);
@@ -353,7 +354,6 @@ struct Label4055 {
 struct Pitch4055 { u8 type : 5; u8 level : 3; };
 struct Player4055;
 extern "C" s32 PackedPlayer_GetPitchType(Player4055 *, u8);
-extern "C" s32 PackedPlayer_GetPitchLevel(Player4055 *, u8);
 struct Player4055 {
     s32 typeOf(s32 slot) { return PackedPlayer_GetPitchType(this, slot); }
     s32 levelOf(s32 slot) { return PackedPlayer_GetPitchLevel(this, slot); }
@@ -536,7 +536,7 @@ extern "C" void LifePitchChart_SetPlayer(Panel4055 *self, Player4055 *player) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-void LifePitchChart_SetPos(void *arg0) {
+void LifePitchChart_SetPos(void *arg0, void *arg1) {
     Pane_SetPos((u8 *)arg0 + 0x1BC0);
 }
 

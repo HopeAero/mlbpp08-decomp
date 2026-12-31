@@ -27,12 +27,13 @@
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
+#include "game/life/life_practice_panel.h"
 #pragma cplusplus on
-extern "C" void fn_1_14348(void *);
+extern "C" void fn_1_14348(void);
 extern "C" void SeasonScreen_Refresh(void *);
 #pragma cplusplus reset
 void SeasonScreen_Build(void *);
-void SeasonScreen_Init(void);
+void SeasonScreen_Init(void *);
 void *LifeAbilityMenu_Create(void *);
 void *Screen_GetLayer(void *, s32);
 
@@ -212,7 +213,6 @@ void *SeasonRosterNameRow_New(void *, s32);
 void PaletteWindow_SetPalette(void *, s32, s32);
 void GradeIcon_ShowPackedValue(void *, void *, s32);
 void NumberText_SetAlign(void *, s32);
-void NumberText_SetUniformNumber(void *, u16, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 u8 PackedPlayer_GetRecordTeam(void *);
 u16 PackedPlayer_GetUniformNumber(void *);
@@ -224,7 +224,6 @@ s32 BattingForm_GetKind(u16);
 s32 PitchingForm_GetKind(u16);
 void SeasonGauge_SetWidthByPictures(void *, s32, s32 *);
 u8 Pitch_KmhToMph(u8);
-u16 AbilityExp_GetAbility(void *, s32);
 u8 PackedPlayer_GetTrajectory(void *);
 u8 PackedPlayer_GetStamina(void *);
 u8 PackedPlayer_GetControl(void *);
@@ -544,7 +543,6 @@ s32 PageArrows_GetIndex(void *);
 s32 Input_IsNextTabPressed(s32);
 s32 Input_IsPreviousTabPressed(s32);
 s32 Input_IsMinusPressed(s32);
-void LifeAbilityPlate_ShowGauge(void *, u8);
 }
 struct Fade_40E6AC {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
@@ -1177,20 +1175,20 @@ s32 PackedPlayer_GetIntimidatingPitcherTrait(void *);
 s32 PackedPlayer_GetLowPitchTrait(void *);
 int AbilityPlate_ClampLevel(int, int, int);
 }
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -1398,9 +1396,7 @@ int AbilityPlate_MaxLevel(int a, int b) {
 #pragma opt_optimizecontrolflow off
 #pragma legacy_struct_alignment on
 extern "C" {
-void LifeAbilityPlate_ShowPitch(void *, u8, u8, s32, s32);
 u8 *fn_1_40888C(void *, u8);
-u16 AbilityExp_GetPitch(void *, u8);
 s32 SeasonLayout_GetMarkerHeightByPair(s32, s32 *);
 }
 /* the twelve kinds of pitch, two columns of six */

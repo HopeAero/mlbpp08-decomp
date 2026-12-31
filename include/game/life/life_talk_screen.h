@@ -59,6 +59,9 @@ void LifePortraitFrameHolder_Init(s32 *, s32);
 void *LifePortraitFrameHolder_Destroy(void *, s32);
 void *LifePortraitFrameHolder_Get(void *);
 void LifePortraitFrameHolder_Set(void *, void *);
+void LifeTalkScreen_SetSpeaker(void *, s32);
+void fn_1_41C348(void *, s32);
+void TeamStaffLook_Copy(void *, void *);
 
 #ifdef __cplusplus
 }

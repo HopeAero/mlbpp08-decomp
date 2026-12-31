@@ -1,6 +1,8 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "engine/model/projected_shadow_shader.h"
+#include "engine/file/disc_queue.h"
+#include "engine/system/task.h"
 typedef struct { f32 r, g, b, a; } Color80060C60;
 static Color80060C60 lbl_802B5910 = {0}; static Color80060C60 lbl_802B5920[2] = {0}; static Color80060C60 lbl_802B5940 = {0};
 extern s32 gGraphics;
@@ -91,14 +93,7 @@ void *ModelRender_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern void RefObject_Release(void);
-extern void ModelRender_BeginModel(void);
-extern void ModelRender_SetVertexFormat(void);
-extern void ModelRender_SetSurface(void);
 extern void ModelRender_SetTexture(void);
-extern void ModelRender_LoadMatrixList(void);
-extern void ModelRender_EndModel(void);
-extern void ModelRender_DrawModel(void);
 extern u8 lbl_8031A248[];
 extern u8 lbl_8031A258[];
 extern u8 lbl_8031A268[];

@@ -11,6 +11,7 @@
 #include "game/season/roster_and_period_stats.h"
 #include "game/stadium/ballpark.h"
 #include "game/ui/points_screen.h"
+#include "game/ui/batter_grade_row.h"
 extern s32 CommentaryFacts_WonPlayerOfMonth(void *, u16, u32, u32);
 f32 fn_1_18AC10(void);
 f32 Commentary_GetLandingX(void);
@@ -53,9 +54,7 @@ extern f32 fn_1_18949C(void);
 extern f32 fn_1_18948C(void);
 extern void *gField;
 extern f32 lbl_1_rodata_132B0;
-extern void Math_ClearVec4(void *);
-extern void Math_CopyVec4_F118(void *, void *);
-extern void Vec_Subtract(f32 *, void *, void *);
+extern void Vec_Subtract(void *, void *, void *);
 extern void Vec_Cross(f32 *, void *, void *);
 s32 fn_1_18CE34(void);
 s32 fn_1_18CDEC(void);
@@ -1147,7 +1146,7 @@ s32 fn_1_1892CC(void *arg0) {
 static const f32 originCoord[] = { 0.0f };
 
 f32 fn_1_189378(void *arg0) {
-    extern void *Commentary_GetChaserNumber();
+    extern void *Commentary_GetChaserNumber(void);
     extern f32 Commentary_GetFielderToLanding(void *, u8);
     f32 var_f31 = 50.0f;
     if (Commentary_GetChaserNumber() != 0) {
@@ -1504,7 +1503,6 @@ s32 fn_1_18A048(s32 arg0) {
     return var_r31;
 }
 
-extern void *Commentary_GetChaserNumber();
 extern s32 fn_1_189EFC(s32);
 extern s32 fn_1_1896C8(void *);
 s32 fn_1_18A0BC(void) {
@@ -1975,7 +1973,7 @@ static const f32 lbl_1_rodata_132D4[] __attribute__((aligned(4))) = { -1.0f };
 static const f32 lbl_1_rodata_132D8[] = { 2.0f };
 
 f32 fn_1_18B49C(void) {
-    extern void *Commentary_GetChaserNumber();
+    extern void *Commentary_GetChaserNumber(void);
     f32 d, c, b;
     f32 a = lbl_1_rodata_132D4[0];
     if (Commentary_GetChaserNumber() != 0) {
@@ -6800,7 +6798,7 @@ s32 fn_1_195F14(void) {
 }
 
 u32 fn_1_196080(u32 arg0);
-unsigned int Player_GetSeasonHittingStreak(void);
+u32 Player_GetSeasonHittingStreak(u16);
 u8 CommentaryFacts_GetBatterHittingStreak(void *);
 int CommentaryFacts_IsRegularSeasonGame(void *);
 s32 fn_1_191A90(void);
@@ -6844,7 +6842,7 @@ u32 fn_1_196080(u32 arg0) {
 }
 
 unsigned int SeasonStats_GetHittingStreak(unsigned int* arg0);
-unsigned int Player_GetSeasonHittingStreak(void) { return SeasonStats_GetHittingStreak((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
+u32 Player_GetSeasonHittingStreak(u16 arg0) { return SeasonStats_GetHittingStreak((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
 
 unsigned int SeasonStats_GetHittingStreak(unsigned int *arg0) {
     return arg0[0x34 / 4] >> 22;

@@ -349,7 +349,7 @@ extern "C" void *EdgeMarks_Destroy(void *arg0, s32 arg1) {
 void fn_1_9DAC0(void) {
 }
 #pragma cplusplus on
-extern "C" void *PlayerPlate_New(void *, s32);
+extern "C" void *PlayerPlate_New(void *, void *);
 struct V9DE48 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -749,7 +749,6 @@ void Match_PrepareMenuData(void) {
     Match_SetMenuTeam(1);
     MatchSub_SaveBackup();
 }
-void CommentaryTask_NoteMenBeforeChange(void *);
 void Match_SetMenuTeam(int);
 void Scene_RequestChange(u8 *, s32);
 /* Opens the screen for a change that must be made: batter, runner, fielder or pitcher. */
@@ -928,8 +927,8 @@ extern "C" void *PitchHistory_Destroy(void *arg0, int arg1) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-extern "C" int Input_IsGroupRightPressed_7A150();
-extern "C" int Input_IsGroupLeftPressed_7A1F0();
+extern "C" s32 Input_IsGroupRightPressed_7A150(void *);
+extern "C" s32 Input_IsGroupLeftPressed_7A1F0(void *);
 extern "C" int Match_GetPausePad();
 extern u8 *gMatch;
 extern u8 *gGameState;

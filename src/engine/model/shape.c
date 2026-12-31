@@ -3,8 +3,26 @@
 #include "engine/system/engine.h"
 #include "engine/math/buttons.h"
 #include "engine/math/skin.h"
-#include "engine/model/shape.h"
 #include "engine/system/main.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 DiscCheck_Start(void);
+s32 Display_GetNode(void);
+void *Heap_AllocFromTail(void *, u32, s32);
+s32 Shape_GetMeshCount(void *);
+s32 fn_8005810C(void *, u8 *);
+s32 fn_800581AC(void *, s32);
+s32 fn_800581C0(void *, s32);
+s32 fn_8005821C(void *, s32);
+s32 fn_80058230(void *, s32 *);
+s32 fn_800582B8(void *, s32);
+s32 fn_800582CC(void *, s32);
+s32 fn_80058328(void *, s32);
+#ifdef __cplusplus
+}
+#endif
 
 #pragma cplusplus on
 struct Unk8005833C {
@@ -175,7 +193,6 @@ extern "C" {
 /* the same, taking each bone back to its rest position first (matrix * inverse) */
 
 #pragma pop
-
 
 #pragma push
 #pragma inline_depth(1)
@@ -352,8 +369,7 @@ s32 fn_80058328(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" s32 Shape_CopyGroups(void *, s32, s32);
-extern "C" void *Memory_New(s32);
-extern "C" void ListNode_Init(void *);
+extern "C" void *Memory_New(u32);
 extern "C" void *lbl_801569B8[];
 extern "C" void *Shape_Create(s32 arg0, s32 arg1) {
     Unk8005833C *object;
@@ -455,7 +471,7 @@ static inline void Clear_80058554(ShapeObject *shape) {
 }
 
 static inline ShapePart *CopyParts_80058554(void *self, s32 count, const ShapePart *source) {
-    void *Memory_NewArray(s32);
+    void *Memory_NewArray(u32);
     extern void DCFlushRange(void *, u32);
     extern void *memcpy(void *, const void *, u32);
     ShapePart *part; const ShapePart *next; ShapePart *parts; s32 i;
@@ -564,7 +580,7 @@ typedef struct Item_80058BC4 {
     u8 data[0x1C];
 } Item_80058BC4;
 static inline Item_80058BC4 *copy80058BC4(s16 count, const Item_80058BC4 *source) {
-    void *Memory_NewArray(s32);
+    void *Memory_NewArray(u32);
     extern void DCFlushRange(void *, u32);
     extern void *memcpy(void *, const void *, u32);
     Item_80058BC4 *items;
@@ -580,7 +596,7 @@ static inline Item_80058BC4 *copy80058BC4(s16 count, const Item_80058BC4 *source
     return items;
 }
 void *Shape_CopyBuffers(ShapeObject *self, s16 count, const ShapeBuffer *source) {
-    void *Memory_NewArray(s32);
+    void *Memory_NewArray(u32);
     extern void DCFlushRange(void *, u32);
     extern void *memcpy(void *, const void *, u32);
     s16 i;
@@ -683,7 +699,7 @@ typedef struct Shape_80058E8C {
 #pragma function_align 4
 /* makes the flat list of everything a shape draws; does nothing if it is already made */
 s32 Shape_CreateMeshes(void *self) {
-    void *Memory_NewArray(s32);
+    void *Memory_NewArray(u32);
     extern void *memset(void *, int, u32);
     Shape_80058E8C *shape = (Shape_80058E8C *)self;
     s32 i;
@@ -874,7 +890,7 @@ void Shape_FlushMeshes(void *arg0) {
 s32 DiscCheck_Start(void) {
     void OSCancelThread(s32);
     s32 DiscCheck_CreateThread(s32);
-    void *Memory_New(s32);
+    void *Memory_New(u32);
     void Memory_Delete(s32);
     void OSDetachThread(s32);
     extern s32 gDiscCheckThread;
@@ -897,7 +913,7 @@ s32 DiscCheck_Start(void) {
 }
 
 extern void *gProject;
-void *Memory_New(s32);
+void *Memory_New(u32);
 extern void *memset(void *, int, u32);
 s32 Project_LoadWithRetry(void *);
 
@@ -1104,7 +1120,7 @@ typedef struct {
 /* Sector of the copy of file id that is closest to sector t (a file can be on the disc more than once). */
 u32 Project_FindSector(u32 id, u32 t) {
     extern void *gProject;
-    void *Memory_New(s32);
+    void *Memory_New(u32);
     s32 abs(s32);
     s32 i, j;
     O800599E4 *o;
@@ -1250,7 +1266,7 @@ extern void DCFlushRange(void *, u32);
 extern void Thread_Yield(void);
 extern s32 Project_Relocate(void *, void *);
 extern void Memory_Free(void *);
-extern void *Memory_NewArray(s32);
+extern void *Memory_NewArray(u32);
 extern void Memory_DeleteArray(void *);
 extern s32 DVDOpen(s32, void *);
 extern void DVDClose(void *);
@@ -1451,7 +1467,7 @@ s32 Project_Relocate(void *arg0, void *arg1) {
 s32 Display_Init(s32 arg0) {
     extern void *lbl_80166F08[];
     extern s32 gDisplay;
-    void Node_Init(void *);
+    void *Node_Init(void *);
     M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_80166F08);
     Node_Init((void *)(arg0 + 0x10));
     gDisplay = arg0;
@@ -1469,7 +1485,7 @@ s32 Display_Destroy(s32 arg0, s32 arg1) {
     return arg0;
 }
 
-void Display_Update(void) {
+void Display_Update(s32 arg0) {
     M2C_UNK DeferredFree_Flush();
     s32 Display_DrawFrame();
     if (Display_DrawFrame() != 0) {
@@ -1488,12 +1504,9 @@ void Memory_Free(void *arg0);
 
 void *Heap_Alloc(void *heapArg, s32 size, s32 align);
 
-
 extern void *Heap_Alloc(void *, s32, s32);
 extern void Node_Destroy(s32, s32);
-void *Memory_New(s32 arg0);
-
-void *Memory_NewArray(s32 arg0);
+void *Memory_New(u32);
 
 void Memory_Delete(s32 arg0);
 

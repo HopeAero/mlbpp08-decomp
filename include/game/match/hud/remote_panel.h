@@ -9,6 +9,7 @@ extern "C" {
 #endif
 
 void *RemotePanel_New(void *, void *);
+void RemotePanel_ShowSwingTiming(void *);
 
 #ifdef __cplusplus
 }

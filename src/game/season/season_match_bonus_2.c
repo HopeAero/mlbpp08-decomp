@@ -11,11 +11,35 @@
 #include "game/season/finance_display.h"
 #include "game/season/menu/custom_league_menu.h"
 #include "game/season/season_data_base.h"
-#include "game/season/season_match_bonus.h"
 #include "game/season/season_practice_data.h"
 #include "game/season/ui/roster_panel.h"
 #include "game/season/ui/season_division_panel.h"
 #include "game/season/ui/season_practice_panels.h"
+#include "game/season/team_growth_sources.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *OptionRow_New(void *);
+void OptionsRow_Build(void *);
+void *OptionsRow_Init(void *);
+void PostMatchIncome_CalcMatchRewards(void *, s32, s32, s32);
+s32 PostMatchIncome_GetBonusEntry(void *, s32);
+void *PostMatchIncome_GetBreakdown(void);
+s32 PostMatchIncome_GetCategoryEntry(void *, s32);
+void *SeasonMatchBonus_Init(void *);
+void SeasonSetup_Close(void);
+void SeasonSetup_Create(void);
+void *SeasonSetup_Get(void);
+void SeasonSetup_RankSetupTeams(u8 *);
+void SeasonSetup_RestoreDefaultTeamList(u8 *);
+void SeasonSetup_SetArrangeTeam(void *, void *, s32, s32, s32, s32, u8);
+void SeasonSetup_SortTeamsByPayroll(u8 *);
+void SeasonSetup_WriteTeamEntry(u8 *, s32, s32, s32, s32);
+void fn_1_69E4A8(u8 *);
+#ifdef __cplusplus
+}
+#endif
 #ifdef __cplusplus
 #else
 #endif
@@ -35,14 +59,13 @@ typedef struct {
 } D8008_Tree;
 
 extern void fn_1_60456C(void);
-extern void Season_GetCalendar(void);
+extern void *Season_GetCalendar(void);
 extern int Season_IsWinterBreak(void);
 extern void *TeamGrowth_Get(void);
 extern void TeamGrowth_Free(void *);
 extern void TeamGrowth_New(void *);
 extern int TeamGrowth_HasSaved(void *);
-extern int TeamGrowth_HasSource(void *, int);
-extern void TeamGrowth_AddSource(void *, int, int);
+extern void TeamGrowth_AddSource(void *, s32, void *);
 void fn_1_69CD74(int *, int);
 void *SeasonSetup_GetTeamEntry();
 typedef struct { s32 a; s32 pad; s32 b; s32 c; s32 d; s32 pad2[3]; s32 e; } EB30Dst;
@@ -54,7 +77,6 @@ int SeasonTeamSetupList_CursorNotEqual();
 void *SeasonTeamSetupList_CursorGet();
 void SeasonTeamSetupList_CursorAdvance(s32 *arg0);
 void *SeasonTeamSetupList_CursorCopy(void *arg0, void *arg1);
-void CustomLeagueMenu_AssignTeamEntry(void *, void *);
 extern void* gSeasonSetup[];
 typedef struct { u8 pad0[4]; u16 pitches; u8 pad6[6]; u8 xC; u8 xD; u8 xE; u8 xF; u8 x10; u8 x11; } Field_69B1EC;
 typedef struct { u8 pad0[7]; u8 x7; u8 x8; u8 x9; u8 xA; u8 padB[6]; u8 x11; u8 x12; u8 pad13[3]; u8 x16; u8 pad17[2]; u8 x19; } Bat_69B1EC;
@@ -78,9 +100,9 @@ extern void *lbl_1_data_15F968[];
 void *SeasonTeamSetupList_Init(void *);
 void *SeasonTeamSetupList_InitStorage(void *);
 void *SeasonTeamSetupList_Assign(void *, void *);
-void *fn_1_5FF3A0(void);
+u8 *fn_1_5FF3A0(void);
 void SeasonSetup_RestoreArrangeTeams(u8 *arg0, s32 arg1, void *arg2);
-void DayAdvance_CreateLong(void *);
+void *DayAdvance_CreateLong(void *);
 void SeasonMatchBonusMap_InitEntry(void *, s32 *, s32 *);
 void *SeasonTravelDayAdvance_Init(void *);
 void *SeasonSetup_Init(void *);
@@ -98,9 +120,9 @@ struct V69D7E0Obj {
 };
 extern "C" V69D7E0Obj *DayWork_GetManager(void);
 #pragma cplusplus reset
-void Season_GetChangeFlags(void);
+void *Season_GetChangeFlags(void);
 void DayEvents_Clear(void);
-void DayAdvance_StepUpdateLeaders(void *);
+s32 DayAdvance_StepUpdateLeaders(void *);
 extern void *lbl_1_data_15F8E0[];
 
 #pragma cplusplus on
@@ -359,15 +381,15 @@ void SeasonMatchBonus_UpdateBonusLevel(void *arg0, L69B618_State *state, s32 arg
         state->result = 0;
     }
 }
-extern void DayAdvance_MoveDate(void);
-extern void DayAdvance_StepBattingRecords(void);
-extern void DayAdvance_StepBegin(void);
-extern void DayAdvance_StepEndDay(void);
-extern void DayAdvance_StepPitchingRecords(void);
-extern void DayAdvance_StepRestPitchers(void);
-extern void DayAdvance_StepWaitDay(void);
-extern void DayAdvance_StepWaitNight(void);
-extern void DayAdvance_StepWaitTeams(void);
+extern void DayAdvance_MoveDate(u8 *);
+extern s32 DayAdvance_StepBattingRecords(u8 *);
+extern s32 DayAdvance_StepBegin(void *);
+extern s32 DayAdvance_StepEndDay(void *);
+extern s32 DayAdvance_StepPitchingRecords(u8 *);
+extern s32 DayAdvance_StepRestPitchers(u8 *);
+extern s32 DayAdvance_StepWaitDay(void *);
+extern s32 DayAdvance_StepWaitNight(void *);
+extern s32 DayAdvance_StepWaitTeams(void *);
 extern void *SeasonSetup_Destroy(void *arg0, int arg1);
 extern void *SeasonTeamSetupList_Destroy(void *, int);
 extern void *SeasonTeamSetupList_DestroyBlockChain(void *, s32);
@@ -380,10 +402,10 @@ extern int SeasonTravelDayAdvance_StepNextDay(u8 *arg0);
 extern int SeasonTravelDayAdvance_StepPitchingRecords(void *arg0);
 extern int SeasonTravelDayAdvance_StepUpdateLeaders(void *arg0);
 extern void SeasonTravelDayAdvance_StepWinterGrowth(void);
-extern void DayAdvance_StartJumpTo(void);
-extern void DayAdvance_StepIdle(void);
-extern void DayAdvance_StartTeamDecisions(void);
-extern void DayAdvance_StepFinish(void);
+extern void DayAdvance_StartJumpTo(u8 *, s32);
+extern s32 DayAdvance_StepIdle(void);
+extern s32 DayAdvance_StartTeamDecisions(void *);
+extern s32 DayAdvance_StepFinish(u8 *);
 extern void SeasonTravelDayAdvance_Setup(void);
 extern void SeasonTravelDayAdvance_Update(void);
 extern void SeasonTravelDayAdvance_Release(void);
@@ -1022,8 +1044,8 @@ void SeasonMatchBonusMap_RebalanceAfterInsert(D8008_Tree *tree, D8008_Node *node
 
 void Record_UpdateCareerBatting(int);
 void Record_UpdateCareerPitching(int);
-void DayAdvance_StepRecordsDone(void *);
-void DayAdvance_StepCheckStop(void *);
+s32 DayAdvance_StepRecordsDone(u8 *);
+s32 DayAdvance_StepCheckStop(u8 *);
 #pragma dont_inline on
 /* Recursively destroys a branch of the bonus tree. */
 void SeasonMatchBonusMap_DestroySubtree(D8008_Tree *tree, D8008_Node *node)
@@ -1122,7 +1144,7 @@ void SeasonTravelDayAdvance_Release(void) {
     fn_1_6AD408();
 }
 
-void DayAdvance_ResetRecordSteps(void *);
+void DayAdvance_ResetRecordSteps(s32 *);
 /* Resets the travel step and both record cursors. */
 void SeasonTravelDayAdvance_ResetRecordCursors(void *arg0) {
     DayAdvance_ResetRecordSteps(arg0);
@@ -1285,7 +1307,7 @@ void *SeasonSetup_Destroy(void *arg0, int arg1) {
 }
 
 /* Stores the expansion options and rebuilds the setup lists. */
-void SeasonSetup_SetExpansionOptions(u8 *arg0, u8 arg1, u8 arg2) {
+void SeasonSetup_SetExpansionOptions(u8 *arg0, s32 arg1, s32 arg2) {
     arg0[0x110] = arg2;
     arg0[0x113] = arg1;
     SeasonSetup_RebuildTeamLists(arg0);
@@ -1623,7 +1645,6 @@ int SeasonTeamSetupList_CursorNotEqual();
 void SeasonTeamSetupList_CursorAdvance(s32 *arg0);
 void *SeasonTeamSetupList_CursorCopy(void *arg0, void *arg1);
 void SeasonTeamSetupList_CursorSet(void *arg0, s32 arg1, s32 arg2);
-extern void CustomLeagueMenu_AssignTeamEntry(void *, void *);
 int SeasonTeamSetupList_GetSize(int *arg0);
 int fn_1_69F324(int *arg0);
 #pragma dont_inline on
@@ -1835,7 +1856,7 @@ void *SeasonSetup_GetShownTeam(void *arg0, const u8 *arg1) {
 }
 
 /* Gives one of the teams of the season being prepared. */
-void SeasonSetup_GetTeam() {
+void SeasonSetup_GetTeam(void *arg0, s32 arg1) {
     SeasonSetup_GetTeamEntry();
 }
 

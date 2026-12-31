@@ -28,6 +28,11 @@
 #include "game/sound/commentary.h"
 #include "game/sound/commentary_facts.h"
 #include "game/success/success_ability_learn.h"
+#include "engine/math/buttons.h"
+#include "game/anim/anim.h"
+#include "game/match/announcer.h"
+#include "game/match/state/exhibition_match_state.h"
+#include "game/success/success_settings.h"
 /*P*/ 
 /*P*/ u8 fn_1_73594C(void);
 /*P*/ u8 fn_1_735994(void);
@@ -92,7 +97,6 @@ extern void Pitcher_ResetOnMound(void);
 extern s32 Match_IsPracticeMode(void);
 extern void Defense_UpdateBeforePitch(void);
 extern void *Pitch_RollDelivery(void);
-extern void Pitch_InitFlight(void *);
 extern void Pitch_ShowMistakeMark(void);
 extern void AtBatScene_HidePitchList(void *);
 extern void AtBatScene_HidePitchName(void *);
@@ -136,7 +140,6 @@ static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
 extern void *PlateGroup_GetBatter();
-extern void Anim_UpdateBlend(void *, int);
 extern void *AtBatScene_HidePitchSpeed(void *);
 extern s32 Match_IsLifeMode(void);
 extern u8 *gMatch;
@@ -188,7 +191,7 @@ extern s32 Match_CountsForStats(void);
 void *fn_1_73BEB4(void);
 extern void AtBat_RegisterPitcher(void);
 void AtBatScene_HideBuntMark(u8 *);
-extern s32 AtBatScene_IsMatchupRecordShown(void *);
+extern void *AtBatScene_IsMatchupRecordShown(void *);
 extern void Bat_SetCursorColor(void *, s32);
 s32 Bat_CheckFoulOffBody(void);
 extern void Bat_NoteCursorColor(s32);
@@ -586,8 +589,8 @@ static inline BOOL throwsStrike(s32 speed) {
     return strike;
 }
 
-extern s32 Match_IsSuccessMode();
-extern s32 Rand_Range();
+extern s32 Match_IsSuccessMode(void);
+extern s32 Rand_Range(s32);
 
 s32 Bases_CountOccupied(void);
 
@@ -819,7 +822,6 @@ void AtBat_StartBatter(void) {
     extern s32 CommentaryTask_UpdateBigMoment();
     extern void CommentaryTask_ResetBatter();
     extern void CommentaryTask_CallNewBatter();
-    extern void Announcer_CallNewBatter(void *);
     extern void *gAtBat[];
     extern void *gField;
     *(f32 *)((u8 *)gAtBat[0] + 0x375A8) = 0.0f;
@@ -867,9 +869,8 @@ void AtBat_StartBatter(void) {
 
 /* Lets the machine change its pitcher before the batter. */
 void AtBat_CheckPitcherChange(void) {
-    extern s32 Match_IsRealMatch();
-    extern s32 SuccessMatch_IsAnyNow();
-    extern void CpuSub_SetStep(s32);
+    extern s32 Match_IsRealMatch(void);
+    extern s32 SuccessMatch_IsAnyNow(void);
     if (gMatch[0x3D2] == 0 && gMatch[0x3D4] == 0 && gMatch[0x51] == 0 && gMatch[0x6CA] != 0) {
         if ((Match_IsRealMatch() != 0 || SuccessMatch_IsAnyNow() != 0) && gMatch[0x4E] == 0) {
             CpuSub_UpdatePitcher();
@@ -891,11 +892,10 @@ void AtBat_CheckPitcherChange(void) {
 #pragma fp_contract off
 /* Lets the machine send pinch hitters, pinch runners and new fielders before the batter. */
 void AtBat_CheckSubstitutions(void) {
-    extern s32 SuccessMatch_IsAnyNow();
-    extern s32 Match_IsRealMatch();
+    extern s32 SuccessMatch_IsAnyNow(void);
+    extern s32 Match_IsRealMatch(void);
     extern s32 CommentaryTask_Get();
     extern void CpuSub_UpdateWarmUps(s32);
-    extern void CpuSub_SetStep(s32);
     if (gMatch[0x3D4] == 0 && gMatch[0x3D2] == 0) {
         GF(0x375FC) = 0.0f;
         GF(0x37C50) = 0.0f;
@@ -958,8 +958,7 @@ inline void Call738634(void *o) { ((V738634 *)o)->vf10(1); }
 void AtBat_ShowBatterIntro(void) {
     extern void *PlateGroup_GetBatter();
     extern void PlateGroup_StartBatterIntro(void *);
-    void *Buttons_Get(void);
-    s32 Buttons_GetPressed(void *, s32, s32);
+    u32 Buttons_GetPressed(void *, s32, s32);
     if (Stadium_Get() != 0) {
         fn_1_738898((u8 *)Ballpark_GetStadium(Stadium_Get()), 1);
     }
@@ -1024,8 +1023,7 @@ void fn_1_738898(u8 *arg0, u8 arg1) {
 /* Waits until the batter has got to the plate; a button cuts it short. */
 void AtBat_WaitBatterIntro(void) {
     void *AtBatScene_Get(void);
-    void *Buttons_Get(void);
-    s32 Buttons_GetPressed(void *, s32, s32);
+    u32 Buttons_GetPressed(void *, s32, s32);
     void AtBatScene_StartIntroCamera(void *, s32);
     void PlateGroup_StartBatterIntro(void *);
     u8 *p;
@@ -1136,7 +1134,6 @@ void AtBat_StartReady(void) {
     extern void Replay_DestroySign(void);
     extern s32 CommentaryTask_Get();
     extern s32 CommentaryTask_UpdateBigMoment(s32);
-    extern s32 Trait_HasPokerFace(void);
     extern u8 fn_1_73594C(void);
     extern u8 fn_1_735A4C(void);
     extern u8 Batter_IsRecentering(void);
@@ -1177,7 +1174,6 @@ void AtBat_UpdateReady(void) {
     extern void Replay_StartRecording(void *);
     extern void Pitch_ReadPickoffOrder();
     extern void *Bases_ReadStealOrders(void);
-    extern s32 Trait_HasPokerFace(void);
     extern s32 CommentaryTask_Get();
     extern u8 fn_1_73632C(void);
     extern u8 fn_1_7362E0(void);
@@ -2324,11 +2320,9 @@ void fn_1_73B6B4(void) {
 #pragma use_lmw_stmw on
 /* The batter fouls the ball off his own body: it is a strike, it hurts and he may be injured. */
 void AtBat_UpdateFoulOffBody(void) {
-    s32 Injury_CanBatterBeHurt();
     /*x*/ extern s32 CommentaryTask_Get();
     void Replay_StopRecording(s32);
     extern u8 lbl_1_bss_2599B;
-    extern s8 Player_GetInjuryTrait(void *);
     u32 frame;
     s32 n;
     s32 i;
@@ -2719,7 +2713,7 @@ void AtBat_ResetForBatter(void) {
     extern void AtBat_ResetPitch();
     extern void AtBat_CenterCursors();
     extern void AtBat_PlacePlayers();
-    extern s32 Match_IsSeasonMode();
+    extern s32 Match_IsSeasonMode(void);
     extern void AtBatScene_HideRunnerPanels();
     extern void AtBat_NotifyPitcher();
     extern void fn_1_75196C();
@@ -2784,7 +2778,6 @@ void AtBat_CenterCursors(void) {
 }
 #pragma pop
 extern int fn_1_7360A8(void*);
-void Pitch_InitFlight(void*);
 void* Pitch_RollDelivery(void);
 void Pitch_ShowMistakeMark(void);
 s32 Pitcher_RollInjury(void);
@@ -3194,7 +3187,6 @@ void Runner_AdjustStealStart(void) {
 
 /* Tells whether a power swing at this place can send the ball against the batter's own body. */
 s32 Bat_CanFoulOffBody(f32 arg0, f32 arg1) {
-    s32 Injury_CanBatterBeHurt();
     u8 *p = (u8 *)gAtBat[0] + 0x30000;
     if (p[0x768E] == 0 && p[0x767C] != 0 && Injury_CanBatterBeHurt() != 0
         && *(s16 *)((u8 *)gAtBat[0] + 0x37678) < -2
@@ -3318,7 +3310,6 @@ extern void *AtBatScene_GetUmpire(void *, s32);
 extern void *gField;
 extern void *Math_SetVec4(f32 *, f32, f32, f32);
 extern void Model_SetRotation(void *, void *);
-extern void Anim_SetHeadTurn(void *, void *);
 /* Turns a character and his head towards the ball. */
 void Model_FaceBall(void *arg0, f32 arg1, f32 arg2) {
     f32 a[3] __attribute__((aligned(16)));

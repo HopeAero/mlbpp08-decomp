@@ -40,6 +40,11 @@ s32 Scene_GetCurrent(void *);
 void RoleMenu_Update(void *);
 s32 RoleMenu_GoBack(void *);
 s32 Scene_GetPrevious(void *);
+void FielderRoleMenu_Init(void *);
+void FielderRoleMenu_Release(void *);
+void FielderRoleMenu_Refresh(void *);
+void FielderRoleMenu_Update(void *);
+void FielderRoleMenu_BuildParts(void *);
 
 #ifdef __cplusplus
 }

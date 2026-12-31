@@ -24,6 +24,8 @@
 #include "game/success/success_item.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
+#include "game/menu/keyboard.h"
+#include "game/season/player_search.h"
 struct Unk12 { s32 a; s32 b; s32 c; };
 
 #include "unk8003E330.h"
@@ -33,29 +35,29 @@ extern s32 lbl_1_data_150528[2] ;
 
 extern s32 DayAdvance_DestroyLong(s32 arg0, int arg1);
 extern void DayAdvance_MoveDate(u8 *arg0);
-extern void DayAdvance_Start(void);
-extern void DayAdvance_StepBattingRecords(void);
-extern void DayAdvance_StepBegin(void);
-extern void DayAdvance_StepCheckStop(void);
-extern void DayAdvance_StepEndDay(void);
-extern void DayAdvance_StepNextDay(void);
-extern void DayAdvance_StepPitchingRecords(void);
-extern void DayAdvance_StepRestPitchers(void);
-extern void DayAdvance_StepUpdateLeaders(void);
-extern void DayAdvance_StepWaitDay(void);
-extern void DayAdvance_StepWaitNight(void);
-extern void DayAdvance_StepWaitTeams(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_Refresh(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
+extern void DayAdvance_Start(void *, u8, u8);
+extern s32 DayAdvance_StepBattingRecords(u8 *);
+extern s32 DayAdvance_StepBegin(void *);
+extern s32 DayAdvance_StepCheckStop(u8 *);
+extern s32 DayAdvance_StepEndDay(void *);
+extern s32 DayAdvance_StepNextDay(void *);
+extern s32 DayAdvance_StepPitchingRecords(u8 *);
+extern s32 DayAdvance_StepRestPitchers(u8 *);
+extern s32 DayAdvance_StepUpdateLeaders(void *);
+extern s32 DayAdvance_StepWaitDay(void *);
+extern s32 DayAdvance_StepWaitNight(void *);
+extern s32 DayAdvance_StepWaitTeams(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_Refresh(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
 extern void DayAdvanceLong_Setup(void);
 extern void DayAdvanceLong_Update(void *arg0);
 extern void DayAdvanceLong_Release(void *arg0);
@@ -63,19 +65,19 @@ extern void DayAdvance_StartJumpTo(u8 *arg0, s32 arg1);
 extern s32 fn_1_5D9D30(s32 arg0, int arg1);
 extern void fn_1_5D9DF0(void);
 extern void AllStarTeamMenu_RequestFiles(void);
-extern void AllStarTeamMenu_Build(void);
-extern void AllStarTeamMenu_Update(void);
+extern void AllStarTeamMenu_Build(void *);
+extern void AllStarTeamMenu_Update(u8 *);
 extern void AllStarTeamMenu_CreatePanel(void);
-extern void AllStarTeamMenu_GetVoteStage(void);
-extern void AllStarTeamMenu_GetVotePhase(void);
-extern void AllStarTeamMenu_HasExtraText(void);
-extern void AllStarVoteMenu_Init(void);
-extern void DayAdvance_StepIdle(void);
-extern void DayAdvance_ResetRecordSteps(void);
-extern void DayAdvance_StepRecordsDone(void);
-extern void DayAdvance_StartTeamDecisions(void);
+extern s32 AllStarTeamMenu_GetVoteStage(void);
+extern s32 AllStarTeamMenu_GetVotePhase(void);
+extern s32 AllStarTeamMenu_HasExtraText(void);
+extern void AllStarVoteMenu_Init(void *);
+extern s32 DayAdvance_StepIdle(void);
+extern void DayAdvance_ResetRecordSteps(s32 *);
+extern s32 DayAdvance_StepRecordsDone(u8 *);
+extern s32 DayAdvance_StartTeamDecisions(void *);
 extern void fn_1_60456C(void);
-extern void DayAdvance_StepFinish(void);
+extern s32 DayAdvance_StepFinish(u8 *);
 s32 lbl_1_data_150AA8[2] = { 32, 0 };
 
 #pragma cplusplus on
@@ -249,14 +251,13 @@ typedef struct {
 
 typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
 static inline void fn_1_5D454C_set(fn_1_1B812C_vec *dst, fn_1_1B812C_vec *src) { *dst = *src; }
-void PlayerSearch_SetPositionFilter(void *, int);
 
 static inline f32 fn_1_5D4A7C_min(f32 a, f32 b) {
     return (a > b) ? b : a;
 }
 extern const u8 lbl_1_rodata_3D108[8]; /* 90, 95, 100, 105, 110 */
 extern const u8 lbl_1_rodata_3D110[6]; /* 110, 105, 100, 95, 90 */
-extern s32 Player_GetTeam(s32);
+extern void *Player_GetTeam(void *);
 #pragma cplusplus on
 class Obj5D3D7C;
 typedef void (Obj5D3D7C::*Obj5D3D7CFn)();
@@ -294,15 +295,15 @@ public:
 extern s32 Schedule_IsGameState(void *, s32);
 
 extern void *lbl_1_data_150BB0[];
-extern Unk8003E330* AllStarVoteMenu_Create(Unk8003E330*);
+extern void *AllStarVoteMenu_Create(void *);
 
 extern void TeamIdList_Empty(void *);
-extern s32 Season_CountTeams(void);
-extern void TeamIdList_Add(void *, s32 *);
+extern s32 Season_CountTeams();
+extern void TeamIdList_Add(void *, void *);
 extern void Season_CollectTeams(void *, s32);
 extern void Task_Start(void *, s32, s32);
 extern void *TeamIdList_Destroy(void *, int);
-extern void *TeamIdListIter_Next(void *);
+extern void TeamIdListIter_Next(void *);
 extern int TeamIdListIter_AreDifferent(void *, void *);
 #pragma dont_inline on
 
@@ -676,7 +677,7 @@ u32 Season_GetToday(void);
 
 void *fn_1_5D98F8(void *);
 
-extern void *fn_1_5D9930(void *, int);
+extern void *fn_1_5D9930(void *, s32);
 
 #pragma cplusplus on
 
@@ -848,13 +849,13 @@ extern "C" s32 Schedule_IsWinnerTeam(void *, s32);
 extern "C" void AllStar_SetWinningLeague(s32);
 extern "C" void Standings_Update(void);
 extern "C" void Standings_UpdateMagicNumbers(void);
-extern "C" void Postseason_CheckClinches(s32);
+extern "C" s32 Postseason_CheckClinches(s32);
 extern "C" void Contract_AddDaysToAll(void *, s32);
 class MsgMgr5D8794 {
 public:
     virtual void vf08(s32, s32);
 };
-extern "C" s32 Season_GetPhaseAt(Obj5D64D4 *arg0, u32 arg1);
+extern "C" s32 Season_GetPhaseAt(void *, s32);
 /* Does the work of a day that ends by the time of year: standings, tiebreakers and rounds of the postseason. */
 extern "C" void DayWork_ProcessDay(VObj_5D8664 *arg0) {
     switch (Season_GetPhaseAt((Obj5D64D4 *)Season_GetCalendar(), Season_GetToday())) {
@@ -970,7 +971,6 @@ void MonthStats_ClearAll(void);
 void Contract_AddDaysToAll(void *arg0, s32 arg1) {
     extern s32 **Season_GetTeamList();
     extern void *Roster_GetSlot(void *, s32);
-    extern u16 Roster_GetSlotPlayerId(void *);
     extern void Contract_AddTeamDays(u16, s32);
     extern void Contract_AddServiceDays(u16, s32);
     extern u8 Roster_GetSlotLevel(void *);
@@ -1021,7 +1021,7 @@ s32 Season_GetMonth();
 s32 Season_IsStartOfMonth(s32, s32, s32);
 void Season_AdvanceYear(void);
 s32 Roster_GetManager(void);
-void Player_RefreshConditionList();
+void Player_RefreshConditionList(void *);
 void Roster_RefreshPlayerTeams(void);
 void Condition_ResetAllPlayers(void);
 void Postseason_SetGamesToday(s32);
@@ -1053,7 +1053,7 @@ public:
     virtual void vf38();
 };
 #pragma cplusplus reset
-void Growth_GetCpuManager(void);
+void *Growth_GetCpuManager(void);
 void Growth_ImproveCpuTeams(void);
 void Record_AddYearFeats(void);
 void Roster_ClearSeptemberMarks(void);
@@ -1119,7 +1119,6 @@ void LastSeason_StoreStats(void);
 void SeasonStats_ClearAll(void);
 void Season_SetOpened(s32);
 #pragma cplusplus on
-extern "C" s32 Season_IsPeriodEnd(Obj5D644C *arg0, s32 unused, u32 arg2);
 /* On the last day of spring training turns the season before into last season: figures kept and cleared, and one
    more year for those who played. */
 extern "C" s32 Season_CloseYear(void) {
@@ -1191,7 +1190,7 @@ extern "C" void DayWork_StartSeason(Cls5D8D48 *arg0) {
     ((Cls5D8BD0 *)Season_GetCalendar())->vf20();
 }
 
-extern "C" s32 Season_IsInPeriod(Obj5D644C *arg0, s32 unused, u32 arg2);
+extern "C" s32 Season_IsInPeriod(void *, s32, s32);
 #pragma dont_inline on
 /* Clears last year's results when a new season opens. */
 extern "C" s32 Season_OpenSeason(void) {
@@ -1295,7 +1294,6 @@ extern "C" void DayWork_StartAllStarDay(void *);
 extern "C" void DayWork_StartSpringDay(void *);
 extern "C" void DayWork_StartCampDay(void *);
 extern "C" void DayWork_StartWinterDay(void *);
-extern "C" s32 Season_IsSpringTrainingAt(Obj5D64D4 *arg0, u32 arg1);
 /* Gets a new day ready: weather, playoff matches and the players' figures. */
 extern "C" void Season_StepDay(void *arg0) {
     ((CObj5D1410 *)arg0)->vf0C();
@@ -1378,7 +1376,7 @@ void *DayAdvance_CreateLong(void *arg0) {
     return arg0;
 }
 
-extern void DayAdvance_Destroy(void *, int);
+extern void *DayAdvance_Destroy(void *, s32);
 /* Puts away the task that lets days go by. */
 s32 DayAdvance_DestroyLong(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -1616,7 +1614,7 @@ extern "C" void fn_1_5D9854(Obj5D9854 *arg0, void *arg1, void *arg2) {
 #pragma inline_depth(1000)
 #pragma cplusplus reset
 #pragma optimize_for_size reset
-void fn_1_5D98F4(void) {
+void fn_1_5D98F4(s32 arg0) {
     fn_1_63AB90();
 }
 
@@ -1627,7 +1625,7 @@ void *fn_1_5D98F8(void *arg0) {
     return arg0;
 }
 
-void *fn_1_5D9930(register void *arg0, register int arg1) {
+void *fn_1_5D9930(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         PlayerRanking_Destroy(arg0, -1);
         if (arg1 > 0) {

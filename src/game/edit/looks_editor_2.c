@@ -824,7 +824,7 @@ void AnimPicture_Start(s32 arg0, void *arg1) {
     PictureAnim_SetPlaying(*(s32 *)(arg0 + 0x1E0), 1);
 }
 
-void fn_1_159B8(void *arg0) {
+void fn_1_159B8(void *arg0, s32 arg1, s32 arg2) {
     void PictureAnim_Load(s32);
     PictureAnim_Load(M2C_FIELD(arg0, s32 *, 0x1E0));
 }
@@ -836,9 +836,9 @@ s32 fn_1_159C0(void *arg0) {
 void *fn_1_159C8(void *arg0) {
     return (char *)arg0 + 0xE0;
 }
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 
 /* Gets a number in between two others. */
 f32 Math_Mix(f32 *arg0, f32 *arg1, f32 *arg2);

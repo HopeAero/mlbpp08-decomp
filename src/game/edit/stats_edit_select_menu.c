@@ -20,6 +20,9 @@
 #include "game/sound/voice_search_menu.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "game/match/hud/formation_menu.h"
+#include "game/roster/player_code.h"
+#include "game/save/save_jobs.h"
 
 typedef struct { u32 v[2]; } Ids2E7F7C;
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
@@ -283,7 +286,7 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, u32, u32);
 extern s16 Player_GetRunsBattedIn(void *);
 extern s16 Player_GetHomeRuns(void *);
-extern s16 Player_GetBattingAverage(void *);
+extern u16 Player_GetBattingAverage(void *);
 extern s16 Player_GetEarnedRunAverage(void *);
 extern void *lbl_1_data_73C80[];
 extern u8 *gMatch;
@@ -535,7 +538,7 @@ extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void NumberText_SetDecimal(void *, s16, s16, s32, s32, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
-extern "C" void PlayerCard_SetPos(void *, f32, f32);
+extern "C" void *PlayerCard_SetPos(void *, f32, f32);
 extern "C" VObj2E5244 *PlayerCard_GetNode(void *);
 extern "C" void PlayerCard_SetPlayer(void *, s32);
 extern "C" u8 Player_GetMainPosition(s32);
@@ -844,8 +847,6 @@ extern "C" void StatsEditSelectMenu_UpdateDoneButton(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void StatsEditSelectMenu_ShowPage(u8 *);
-extern "C" s32 Input_IsGroupLeftPressed(s32);
-extern "C" s32 Input_IsGroupRightPressed(s32);
 /* moves the cursor over the list of players (2 columns, 14 per page) and turns the pages */
 #pragma function_align 4
 extern "C" void StatsEditSelectMenu_UpdateList(void *arg0) {
@@ -987,9 +988,6 @@ extern "C" void StatsEditSelectMenu_UpdateList(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void *memset(void *, int, unsigned long);
-extern "C" void SavedPlayers_PackAllFromMatch(void *);
-extern "C" void MenuSavePort_StartWrite(void *, s32, void *, s32);
-extern "C" s32 SavePort_IsBusy(void *);
 extern "C" void StatsEditSelectMenu_ShowPage(u8 *);
 extern "C" void StatsEditSelectMenu_ShowPlayer(void *);
 extern "C" void StatsEditSelectMenu_UpdateExit(u8 *arg0) {
@@ -1206,20 +1204,20 @@ extern "C" void StatsEditSelectMenu_RefreshPages(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

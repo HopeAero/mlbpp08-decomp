@@ -11,6 +11,7 @@ extern "C" {
 void SimMatch_New(void);
 void SimMatch_Delete(void);
 void SimMatch_Start(void *);
+s32 SimMatch_PlayInnings(void *);
 
 #ifdef __cplusplus
 }

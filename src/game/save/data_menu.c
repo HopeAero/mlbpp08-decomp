@@ -18,7 +18,12 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
-extern s32 MenuSavePort_StartWrite(void *, s32, void *, s32);
+#include "game/arrange/fielder_select_menu.h"
+#include "game/match/hud/formation_menu.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/save/save_blocks.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/system/popup.h"
 typedef struct { u8 pad[0x38]; u16 v[16]; } S2C7204;
 typedef struct { u8 pad[0xC]; s32 unkC; s32 unk10; u32 count; u16 v[16]; } S2C712C;
 
@@ -28,7 +33,6 @@ struct VDelObj2C4F78 { virtual void vf08(s32 arg); };
 typedef struct VDelObj2C4F78 VDelObj2C4F78;
 extern void *lbl_1_data_73224[];
 extern void *SavedPlayersStore_GetPlayer(void *, s32, s32);
-extern void Player_SetSavedNameLetter(void *, s32, u16);
 s32 SavedPlayersStore_WaitSingleOp(u8 *);
 s32 SavedPlayersStore_UpdateSwapJob(u8 *);
 s32 SavedPlayersStore_UpdateLoadJob(u8 *);
@@ -42,7 +46,6 @@ const u16 charIds_2C4774[8] = { 0xE9, 0xEA, 0, 0xDF, 0xDC, 0xEF, 0xDC, 0xFFFF };
 const s32 pageStart_2C4774[4] = { 0, 10, 12, 14 };
 extern void *SavedPlayersStore_GetSlotState(void *, s32);
 extern void Player_WriteCodeWithStats(void *, void *);
-extern void Save_PackFields(void *, void *, void *);
 #pragma cplusplus on
 struct VCls2D4A68 {
     virtual void vf08();
@@ -51,7 +54,7 @@ struct VCls2D4A68 {
 };
 #pragma cplusplus reset
 extern void Screen_SetState(void *, s32);
-extern void Picture_Create(void *);
+extern void *Picture_Create(void *);
 extern void *__construct_array(void *, void *, void *, s32, s32);
 extern void SavePort_SelectChannel();
 typedef struct Grid2C8 {
@@ -192,7 +195,7 @@ extern "C" s32 DataMenu_SelectItem(V2C48A8 *self, s32 i) {
 #pragma cplusplus reset
 
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Picture_Destroy(void *, s32);
+extern void *Picture_Destroy(void *, s32);
 extern void *DataMenu_Create(void *);
 extern void Blowfish_Destroy(void *, s32);
 extern void SavedPlayersStore_SetMode(void *, s32);
@@ -290,7 +293,7 @@ void *DataMenu_New(void *arg0) {
     return p;
 }
 
-extern void ListCursor_Destroy(void *);
+extern void *ListCursor_Destroy(void *, s32);
 static inline void del2C4F78(VDelObj2C4F78 **pp) {
     if (*pp != 0) {
         if (*pp != 0) {
@@ -306,12 +309,12 @@ __declspec(weak) void Math_ClearVec4(f32 *v) {
 /* Initializes the My Data menu screen, restores saved cursors, and checks whether custom players exist. */
 void * DataMenu_Create(void * s_) {
     void ListCursor_SetIndex(void *, s32);
-    s32 Input_GetControllerType(s32);
+    u32 Input_GetControllerType(s32);
     u8 *MyDataSession_Get(void);
-    s32 Scene_LoadCursor();
+    s32 Scene_LoadCursor(void *, s32, s32);
     extern u8 *gMatch;
-    s32 ListCursor_InitGrid();
-    s32 ListCursor_Create();
+    void ListCursor_InitGrid(void *, s32, s32, s32, s32);
+    void *ListCursor_Create(void *);
     u8 * s = (u8 *)s_;
     s32 i;
     ((void (*)(void *))MenuScreen_Create)(s);
@@ -522,7 +525,6 @@ extern void DataMenu_UpdateInput(void *);
 extern void DataMenu_SlidePageIn(void *);
 extern void DataMenu_SlidePageOut(void *);
 extern void DataMenu_WaitSaveCheck(void *);
-extern s32 SavePort_IsBusy(void *);
 extern s32 Player_IsValidSaved(void *);
 extern u8 *gMatch;
 /* Updates the active animation or input state of the My Data menu screen. */
@@ -731,10 +733,10 @@ class O2C5A8C { public:
 extern "C" {
 void DataMenu_RefreshCursor(void *);
 u16 ListCursor_GetIndex(void *);
-s32 ListCursor_MoveRight(...);
-s32 ListCursor_MoveLeft(...);
-s32 ListCursor_MoveUp(...);
-s32 ListCursor_MoveDown(...);
+s32 ListCursor_MoveRight(void *);
+s32 ListCursor_MoveLeft(void *);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsRightPressed(s32);
@@ -919,7 +921,6 @@ void CursorFrame_SetSize(void *, f32, f32);
 void CursorFrame_SetKind(void *, s32);
 s16 *Layout_GetPlace(s32, s32);
 void *HelpBox_New(void *, s32, s32);
-void HelpBox_SetLines(void *, s32);
 void *Label_Add(void *, u16, u16);
 void *MainSavePort_New(void *, s32);
 extern s32 lbl_1_data_73100[];
@@ -1294,7 +1295,6 @@ typedef struct {
     P2C72D0 data[2][200];
 } S2C72D0;
 extern u8 lbl_1_bss_EBE0[][0xC8];
-extern s32 MenuSavePort_StartWrite(void *, s32, void *, s32);
 #pragma function_align 4
 /* Copies up to fifteen packed custom players using the configured index lists and saves if needed. */
 s32 SavedPlayersStore_CopyBatch(S2C72D0 *self, u32 a, s32 b, u32 c) {
@@ -1644,7 +1644,6 @@ s32 SavedPlayersStore_UpdateLoadJob(u8 *arg0) {
 
 /* Advances the asynchronous save job that writes a custom player slot. */
 s32 SavedPlayersStore_UpdateSaveJob(u8 *arg0) {
-    s32 MenuSavePort_StartWrite(void *, s32, void *, s32);
     if (SavePort_IsBusy(*(void **)arg0) == 0) {
         if (arg0[0x6E] == 0xFF) {
             *(s32 *)(arg0 + 0x60) = 3;
@@ -1693,7 +1692,7 @@ void SavedPlayersStore_ClearSlot(Grid2C8 *arg0, s32 arg1) {
     arg0->vals[arg1] = 4;
 }
 
-void fn_1_2C83B4(void) {
+void fn_1_2C83B4(void *arg0, s32 arg1) {
 }
 
 void fn_1_2C83B8(void) {
@@ -2003,15 +2002,15 @@ static inline BOOL valid2C8D44(P2C8D44 *p) {
     }
     return p->x51 != 0;
 }
-extern void Screen_ForgetChild(void);
-extern void Screen_RunState(void);
-extern void Screen_WaitFiles(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_Suspend(void);
-extern void Screen_Resume(void);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_RunState(void *);
+extern void Screen_WaitFiles(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_Resume(void *);
 extern void fn_1_14348(void);
 extern void fn_1_14344(void);
 extern void fn_1_14340(void);
@@ -2019,11 +2018,11 @@ extern void fn_1_1433C(void);
 extern void fn_1_14338(void);
 extern void fn_1_14334(void);
 extern void fn_1_14330(void);
-extern void fn_1_14328(void);
-extern void fn_1_14320(void);
-extern void Screen_GoToNextScene(void);
+extern s32 fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern void Screen_GoToNextScene(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_10CA0(void);
+extern void *fn_1_10CA0(void *);
 void * lbl_1_data_73224[57] = {
     0, 0, (void *)DataMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)DataMenu_Cleanup, (void *)fn_1_2C50B8, (void *)Screen_AreFilesReady, (void *)DataMenu_LoadFiles,
@@ -2077,11 +2076,7 @@ void PlayerSaveList_Update(S2C8D44 *self) {
     BOOL found;
     void MenuSavePort_StartCheck(void *);
     s32 SavePort_GetResult(void *);
-    void *Save_GetSection(s32);
     s32 MenuSavePort_StartRead(void *, s32, void *, s32);
-    s32 MenuSavePort_StartWrite(void *, s32, void *, s32);
-    void *Popup_Get(void);
-    s32 Popup_Open(void *, s32, s32, s32, s32);
     switch (self->state) {
     case 0:
         break;

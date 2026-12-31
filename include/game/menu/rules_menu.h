@@ -19,6 +19,7 @@ void fn_1_757084(u8 *);
 void fn_1_757E9C(s32);
 void fn_1_7580E8(s32);
 void fn_1_758334(void *);
+void fn_1_75709C(void *);
 
 #ifdef __cplusplus
 }

@@ -7,6 +7,7 @@
 #include "game/anim/catcher_anim.h"
 #include "game/profile/profile_match.h"
 #include "game/sound/commentary_queue.h"
+#include "game/model/model.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -113,7 +114,7 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
     if (Unk153C98_changed(a) || Unk153C98_level(a, a->index + 1) != step) return 0;
     return 1;
 }
-extern int Anim_Advance(void *, int, int, int, float);
+extern s32 Anim_Advance(void *, s32, s32, s32, f32);
 typedef struct { char pad[0x30]; int arr[3]; int idx; } S139B4C;
 extern const f32 lbl_1_rodata_12BF0;
 #pragma cplusplus on
@@ -141,7 +142,6 @@ static inline void S115E10_call(S115E10 *p) {
 typedef struct Seq14252C { u8 pad0[4]; void *anim; u8 pad8[4]; void *model; void *form; s32 motion; s32 nextMotion; u8 pad1C[0x14]; s32 count[3]; s32 index; } Seq14252C;
 extern const f32 lbl_1_rodata_12C08[];
 extern void Anim_StartMotion(void *, s32, s32, s32, s32);
-extern void PlateModel_NoteMotion(void *, s32, s32, s32, s32);
 typedef struct Unk141D70 { u8 pad0[4]; void *anim; u8 pad8[4]; void *model; void *form; s32 motion; s32 nextMotion; u8 pad1C[0xD]; u8 unk29; u8 pad2A[6]; s32 count[3]; s32 index; } Unk141D70;
 extern s32 PitchingForm_GetMotion(void *, s32);
 extern s32 PitchingForm_GetFile(void *);
@@ -160,7 +160,6 @@ typedef struct Seq1418F4 { u8 pad0[4]; void *anim; u8 pad8[4]; void *model; void
 typedef struct Unk143A18 { u8 pad0[4]; void *anim; u8 pad8[4]; void *model; void *form; s32 motion; s32 nextMotion; u8 pad1C[0x14]; s32 count[3]; s32 index; } Unk143A18;
 typedef struct Unk142CC8 { u8 pad0[4]; void *anim; u8 pad8[4]; void *model; void *form; s32 motion; s32 nextMotion; u8 pad1C[0xC]; u8 fromStretch; u8 pad29[7]; s32 count[3]; s32 index; } Unk142CC8;
 
-extern void Anim_UpdateBlend(void *, s32);
 extern void *lbl_1_data_1D220[];
 #pragma cplusplus on
 class SeqOwner { public: u8 pad0; };
@@ -195,7 +194,7 @@ struct SeqVecRef {
     s32 operator[](s32 i) const { return begin[i]; }
 };
 #pragma cplusplus reset
-extern "C" void Anim_SetFrame(void *, int, int, float);
+extern "C" void Anim_SetFrame(void *, s32, s32, f32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -820,7 +819,7 @@ extern "C" s32 PitchingForm_GetFile(void *);
 /* What the player model is doing: the request, and the step and sub-step it starts with. */
 struct Req139570 { u8 pad0[0x10]; void *form; u8 pad14[4]; u32 nextMotion; u8 pad1C[0xD]; u8 skip; u8 pad2A[0xA]; s32 step; s32 sub; };
 /* Asks the pitcher for one of his 36 motions: throw, step off, look at a runner, pickoff, joy, tiredness. */
-s32 PitcherAnim_Start(struct Req139570 *arg0, u32 arg1) {
+s32 PitcherAnim_Start(struct Req139570 *arg0, s32 arg1) {
     switch (arg1) {
     case 0: arg0->step = 1; arg0->sub = 0; break;
     case 1: arg0->step = 1; arg0->sub = 0; break;
@@ -917,7 +916,7 @@ void PitcherAnim_SetModel(void *arg0, void *arg1, void *arg2) {
 #pragma dont_inline reset
 
 /* Tells the pitcher's motion to pitch from the stretch, without windup. */
-void PitcherAnim_SetFromStretch(void *arg0, u8 arg1) {
+void PitcherAnim_SetFromStretch(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, u8 *, 0x28) = arg1;
 }
 

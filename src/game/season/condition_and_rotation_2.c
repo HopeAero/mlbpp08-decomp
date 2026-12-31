@@ -26,6 +26,10 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
+#include "game/life/life_real_player_menu.h"
+#include "game/quick_play/mini_match_pitch.h"
+#include "game/season/ui/stats_row_list.h"
+#include "game/ui/batter_grade_row.h"
 /* Which of the numbers of a player go in the columns. */
 static const u8 pitcherColumns[11] = { 2, 8, 3, 9, 7, 4, 10, 5, 11, 6, 12 };
 static const u8 batterColumns[11] = { 6, 12, 5, 11, 7, 4, 10, 3, 9, 2, 8 };
@@ -47,7 +51,7 @@ extern u16 Rotation_GetPitcher(void *, s32);
 extern u8 Rotation_GetTurn(void *);
 extern u16 Rotation_PickFillInStarter(void *);
 u16 Rotation_GetStarterAt(void *arg0, s32 arg1);
-extern void IdList_Create(void *);
+extern void *IdList_Create(void *);
 void Pane_SetPos(void *, void *);
 extern void *lbl_1_data_14B900[];
 #pragma cplusplus on
@@ -74,9 +78,7 @@ public:
 extern void *TeamPitchList_Create(void *);
 /* list refreshed by TeamPlayerInfoList_DrawVisibleRows: eleven visible rows, picture ids in pack 0xC1E */
 extern unsigned int Node_IsVisible(void *);
-extern void StatsRowList_DrawVisibleRows(void *);
 extern void ScrollRangeList_Begin(void *, void *);
-extern void ScrollRangeListIter_Next(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 typedef struct Unk57DA70 {
@@ -85,26 +87,15 @@ typedef struct Unk57DA70 {
 } Unk57DA70;
 /* What energyBonus adds to the condition roll: the first line with a limit that is high enough counts. */
 
-extern s32 PlayerTable_GetMainPosition(u16);
-extern void ScrollListBase_ClearCustomSteps(void);
-extern void ScrollListBase_Init(void);
-extern void ScrollListBase_InitClip(void);
-extern void ScrollListBase_IsActive(void);
-extern void ScrollListBase_SetPosition(void);
-extern void ScrollListBase_SetVisible(void);
-extern void ScrollList_IsFocusedObject(void);
-extern void Season_GetTeamOfPlayer(void);
+extern u32 PlayerTable_GetMainPosition(u16);
+extern void ScrollListBase_ClearCustomSteps(void *);
+extern void ScrollListBase_Init(u8 *, void *, s32);
+extern void ScrollListBase_InitClip(u8 *, s32);
+extern u8 ScrollListBase_IsActive(void *);
+extern void ScrollListBase_SetPosition(void *, void *);
+extern void ScrollListBase_SetVisible(void *, void *);
 extern u8 PlayerTable_GetBattingSide(void *);
 extern u8 PlayerTable_GetThrowingHand(void *);
-extern void PlayerTable_GetTrajectory(void);
-extern u8 PlayerTable_GetContact(void *);
-extern u8 PlayerTable_GetPower(void *);
-extern u8 PlayerTable_GetRunSpeed(void *);
-extern u8 PlayerTable_GetArmStrength(void *);
-extern u8 PlayerTable_GetFielding(void *);
-extern u8 PlayerTable_GetErrorResistance(void *);
-extern void PlayerTable_GetPitchSpeed(void);
-extern void PlayerTable_GetControl(void);
 extern u8 PlayerTable_GetStamina(u16);
 extern void *TeamPitchList_Destroy(void *arg0, s32 arg1);
 #pragma cplusplus on
@@ -157,9 +148,8 @@ extern s32 fn_1_5838B8(void *arg0);
 extern void PlayerValue_GetYearsWithTeam(void *arg0);
 extern void PlayerValue_GetSalary(void *arg0);
 extern u8 fn_1_5839BC(void);
-extern void PlayerTable_SumPitchLevels(void);
+extern u8 PlayerTable_SumPitchLevels(void *);
 extern void StatsRowList_Release(void);
-extern void StatsRowList_Update(void);
 Unk57DA70 energyBonus[8] = {
     { 30, -5 }, { 60, -2 }, { 100, -1 }, { 150, 0 }, { 200, 1 }, { 230, 2 }, { 270, 3 }, { 300, 5 },
 };
@@ -233,7 +223,6 @@ typedef struct Unk14BB40 {
     s32 unk14;
 } Unk14BB40;
 s32 PlayerValue_GetGradeScale(s32 arg0);
-extern s32 Ability_GetLetter(s32, u32);
 s32 PlayerValue_IsGraded(s32 arg0);
 s32 fn_1_583ABC(s32 arg0);
 extern Unk14BB40 gPlayerValueKeys[];
@@ -313,7 +302,7 @@ extern void *memset(void *, int, unsigned long);
 extern void *lbl_1_data_14B8E4[];
 extern void *Player_FindConditionEntry();
 extern int ConditionEntry_IsPlayer(void *, void *);
-extern s32 MatchTeam_GetSeasonTeam(void *);
+extern s32 MatchTeam_GetSeasonTeam(u8 *);
 extern int Condition_GetFatigue_5C15BC(void *);
 extern int Condition_GetFatigue(void *);
 extern int Player_GetFatigue(u16, int);
@@ -1378,10 +1367,10 @@ void *TeamPitchList_Create(void *arg0) {
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 SeasonGradeIcon_ShowPackedValue(...);
+extern "C" s32 SeasonGradeIcon_ShowPackedValue(void *, void *, void *, s32, void *);
 extern "C" s32 Pitch_KmhToMph(...);
-extern "C" s32 NumberText_SetSymbol(...);
-extern "C" s32 PackedPlayer_GetThrowingHand(...);
+extern "C" void NumberText_SetSymbol(void *, s32);
+extern "C" u8 PackedPlayer_GetThrowingHand(void *);
 // x
 #pragma use_lmw_stmw on
 struct Vec57FD00 { f32 x, y, z, w; } __attribute__((aligned(16)));
@@ -1514,11 +1503,8 @@ void StatsListDisplay_Destroy(void *, s32);
 s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
 s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
 void SeasonLayout_GetIntegerBounds(Place57F618 *, s32, s32, s32);
-s32 Rect_GetHeight(Place57F618 *);
-s32 Rect_GetWidth(Place57F618 *);
-void Math_CopyVec4_F118(Place57F618 *, Place57F618 *);
-void StatsRowList_SetDisplay(void *, void *);
-void StatsRowList_BuildColumns(void *, void *);
+s32 Rect_GetHeight(void *);
+s32 Rect_GetWidth(void *);
 void *StatsRowList_GetHeaderStrip(void *, s32);
 void *StatsRowList_GetRowWidget(void *, s32, s32);
 void Window_SetImmediateDraw(void *, s32);
@@ -2071,7 +2057,7 @@ extern "C" void IdList_Begin(void *arg0, u32 arg1);
 extern "C" int IdListIter_NotEqual(void);
 extern "C" int IdList_IsEmpty(void);
 extern "C" int PlayerSlotMap_ArePositionsDifferent(void);
-extern "C" void PlayerSlotMap_GetEnd(void *arg0);
+extern "C" void PlayerSlotMap_GetEnd(void *, void *);
 #pragma dont_inline off
 #pragma inline_depth(8)
 class Obj5809C0 {
@@ -2277,7 +2263,7 @@ void PlayerSlotMap_Clear(void *arg0) {
     PlayerSlotMap_ClearTree((char *)arg0 + 4);
 }
 
-void PlayerSlotMap_GetEnd(void *arg0) {
+void PlayerSlotMap_GetEnd(void *arg0, void *arg1) {
     PlayerSlotMap_SetPosition(arg0, 0);
 }
 
@@ -2930,7 +2916,7 @@ void AbilityScoreList_End(void *arg0, void *arg1) {
 }
 
 void AbilityScoreList_GetAt(char *arg0);
-void AbilityRank_GetAt(char *arg0) {
+void AbilityRank_GetAt(char *arg0, s32 arg1) {
     AbilityScoreList_GetAt(arg0 + 0x20);
 }
 void AbilityScoreList_GetAt(char *arg0) {

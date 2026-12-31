@@ -4,7 +4,15 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
-#include "game/season/ui/bonus_level_fade.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 BonusLevelFade_IsActive(void *);
+void BonusLevelFade_Start(void *);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 class Ptr6AF074 {

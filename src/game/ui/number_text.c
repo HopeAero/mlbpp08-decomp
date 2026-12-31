@@ -12,6 +12,7 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/text_field.h"
+#include "game/arrange/fielder_select_menu.h"
 
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
@@ -59,7 +60,6 @@ extern void *TextField_GetSizeKind(void *, s32);
 extern void NumberText_SetFloat(void *, s32, f32, s32, s32);
 
 extern void *lbl_1_data_161F0[];
-extern void Screen_Destroy(void *, int);
 void MenuScreen_InitMarks(u8 *arg0);
 
 #pragma scheduling off
@@ -215,7 +215,6 @@ extern "C" void fn_1_E3D58(void *arg0, s32 arg1);
 extern "C" void fn_1_E3D68(void *arg0, s32 arg1);
 extern "C" void fn_1_E3D78(void *arg0, s32 arg1);
 extern "C" void fn_1_E3D80(void *arg0, s32 arg1);
-extern "C" void KeyboardText_SetLimit(void *, s32);
 struct L_E39AC { virtual void v08(); virtual void v0C(); virtual void v10(void *); u8 pad[0x18]; };
 struct O_E39AC { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 struct S_E39AC { u8 p0[0xDC]; s32 xdc; void *xe0; u8 p1[0xF0 - 0xE4]; u8 xf0[0x1F4 - 0xF0]; s32 x1f4; L_E39AC x1f8; L_E39AC x214; };
@@ -309,7 +308,6 @@ void fn_1_E3D80(void *arg0, s32 arg1) {
     Text_SetLineSpacing(M2C_FIELD(arg0, void **, 0x100), arg1);
 }
 typedef struct { u16 a, b; } P_E3D88;
-extern void KeyboardText_ReplaceChars(void *, s32, s32, u16 *);
 __declspec(section ".rodata") static P_E3D88 lbl_1_rodata_E4A8 = { 0, 0xFFFF };
 #pragma legacy_struct_alignment on
 /* Writes a letter in the text box at the cursor. */
@@ -319,7 +317,6 @@ s32 TextField_TypeChar(u8 *self, u16 *str) {
     void KeyboardText_SetText(void *);
     u16 *Text_Append(u16 *dst, u16 *src);
     void *fn_1_E3F60(void *arg0);
-    s32 Text_Copy();
     s32 flag = 0;
     if (KeyboardText_IsOverLimit(*(void **)(self + 0xE0))) {
         KeyboardText_ReplaceChars(*(void **)(self + 0xE0), *(s32 *)(self + 0x1F0), 1, str);
@@ -399,7 +396,7 @@ s32 Text_GetEndLength(u16 *arg0) {
 }
 
 extern void KeyboardText_SetText(void *);
-void fn_1_E4000(void *arg0) {
+void fn_1_E4000(void *arg0, void *arg1) {
     KeyboardText_SetText(M2C_FIELD(arg0, void **, 0xE0));
 }
 
@@ -417,7 +414,6 @@ __declspec(section ".rodata") static CodesE4010 blankCodesE4010 = { { 0, 0xFFFF 
 /* Erases the letter at a place of the text box. */
 void TextField_EraseAt(void *arg0, s32 arg1) {
     extern s32 KeyboardText_CountChars(void *);
-    extern void KeyboardText_ReplaceChars(void *, s32, s32, u16 *);
     OneCodeE4010 last = lastCodeE4010;
     CodesE4010 blank __attribute__((aligned(4))) = blankCodesE4010;
     s32 n = KeyboardText_CountChars(*(void **)((u8 *)arg0 + 0xE0));
@@ -475,7 +471,7 @@ void fn_1_E4188(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 /* Shows or hides the cursor of the text box. */
-extern "C" void TextField_ShowCursor(u8 *arg0) {
+extern "C" void TextField_ShowCursor(u8 *arg0, s32 arg1) {
     ((E5BA8Obj *)(arg0 + 0xF0))->vf10();
 }
 #pragma cplusplus reset
@@ -488,7 +484,7 @@ void TextField_PlaceCursor(void *arg0) {
 }
 
 extern u32 Engine_GetFrameCount(void);
-extern void Math_CopyFourFloats(f32 *, void *);
+extern void Math_CopyFourFloats(void *, void *);
 extern void Quad_SetCornerColor(void *, s32, void *);
 extern void Pane_Draw(void *);
 /* Draws the text box with its cursor blinking. */
@@ -559,7 +555,6 @@ extern "C" void TextField_UnmarkCells(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void KeyboardText_SetLimit(void *, s32);
 extern void TextField_PlaceCursor(void *);
 /* Changes how many letters fit in the text box. */
 void TextField_SetLimit(void *arg0, s32 arg1) {
@@ -605,7 +600,7 @@ typedef struct {
     u32 unk8;
 } UnkE4B8;
 extern const u32 lbl_1_rodata_E4B8[];
-extern u32 Voice_GetMainName(u32);
+extern s32 Voice_GetMainName(s32);
 #pragma optimize_for_size on
 /* Finds the recording that goes with a name for another commentator or list. */
 u32 Voice_GetPairedName(u32 arg0, s32 arg1) {
@@ -636,7 +631,7 @@ u32 Voice_GetPairedName(u32 arg0, s32 arg1) {
 static inline int InR_E4644(u32 x, u32 lo, u32 hi) { int r = 0; if (x > lo && x < hi) r = 1; return r; }
 static inline int In2_E4644(u32 x, u32 a, u32 b, u32 c, u32 d) { int r = 0; if ((x > a && x < b) || (x > c && x < d)) r = 1; return r; }
 /* Finds the shouted recording of a player's name. */
-u32 Voice_GetExcitedName(u32 x) {
+s32 Voice_GetExcitedName(s32 x) {
     int ok; u32 v = 0;
     if (In2_E4644(x, 0x8802, 0x8df6, 0x11002, 0x115f6)) {
         v = x+0x2000;
@@ -657,7 +652,7 @@ u32 Voice_GetExcitedName(u32 x) {
 #pragma dont_inline reset
 #pragma ppc_iro_level reset
 /* Finds the main commentator's recording of a player's name. */
-u32 Voice_GetMainName(u32 x_) {
+s32 Voice_GetMainName(s32 x_) {
     s32 x = (s32)x_;
     switch (x) {
     case 0x8803 ... 0x8DF5:
@@ -690,7 +685,7 @@ u32 Voice_GetMainName(u32 x_) {
 static inline int InR_E491C(u32 x, u32 lo, u32 hi) { int r = 0; if (x > lo && x < hi) r = 1; return r; }
 static inline int In2_E491C(u32 x, u32 a, u32 b, u32 c, u32 d) { int r = 0; if ((x > a && x < b) || (x > c && x < d)) r = 1; return r; }
 /* Finds the second commentator's recording of a player's name. */
-u32 Voice_GetColorName(u32 x) {
+s32 Voice_GetColorName(s32 x) {
     int ok; u32 v = 0;
     if (In2_E491C(x, 0x8802, 0x8df6, 0x11002, 0x115f6)) {
         v = x+0xD800;
@@ -730,7 +725,7 @@ int Voice_IsListC(u32 x) {
 }
 
 /* Finds another recording of a player's name so that it does not always sound the same. */
-u32 Voice_GetNameVariant(u32 x, int flag) {
+s32 Voice_GetNameVariant(s32 x, int flag) {
     int inRange;
     u32 r;
     r = 0;
@@ -904,26 +899,26 @@ s32 fn_1_E73BC(void *arg0);
 
 void *fn_1_E73C4(void *arg0);
 
-extern void MenuScreen_Build(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_Init(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_Update(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_E4D1C(void);
+extern void MenuScreen_Build(void *);
+extern void MenuScreen_BuildBackground(void *);
+extern void MenuScreen_BuildParts(void *);
+extern void MenuScreen_CompilePictures(void *);
+extern void MenuScreen_HideSheet(void *);
+extern void MenuScreen_Init(void *);
+extern void MenuScreen_OpenSheet(void *);
+extern void MenuScreen_ShowSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_Update(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void fn_1_E4D1C(void *);
 void *lbl_1_data_161F0[56] = {
     0, 0, (void *)MenuScreen_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)fn_1_230268,

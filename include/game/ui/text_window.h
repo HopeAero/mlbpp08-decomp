@@ -24,6 +24,20 @@ void TextWindow_SetBaseColor(u8 *, s32);
 void TextWindow_SetColor(u8 *, s32);
 void TextWindow_WriteNumber(u8 *, u32, s32 *);
 u16 *Text_AppendLetters(u16 *, u16 *, s32);
+void TextWindow_SetSpeed(void *, s32);
+s32 Label_GetLetterHeight(void *);
+void TextWindow_TypeLetters(void *);
+void *TextWindow_GetPlayerName(void *, void *);
+void TextWindow_WriteText(void *, void *, void *);
+void TextWindow_WritePlayerName(void *, void *, s32 *);
+void TextWindow_WriteOrdinal(void *, u32, void *);
+void TextWindow_WriteInnings(void *, u32, void *);
+void TextWindow_WriteEarnedRunAverage(void *, u32, void *);
+void *TextWindow_GetInjuryName(void *, s32);
+void TextWindow_WriteMonth(void *, u32, void *);
+void TextWindow_WriteAverage(void *, s32, s32, u32, void *);
+void TextWindow_SetWaiting(void *, s32);
+void TextWindow_SetRunning(void *, s32);
 
 #ifdef __cplusplus
 }

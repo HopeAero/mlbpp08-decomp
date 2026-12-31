@@ -13,6 +13,8 @@
 #include "game/ui/grid_scroll_list.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
+#include "game/season/ui/player_search_result_list.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct Ptmf56E6D4 {
     u8 pad[0x2B98];
@@ -48,7 +50,6 @@ void SeasonScreen_RequestCommonFiles(void *);
 extern void Screen_Update(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
-extern void Math_ClearVec4(void *);
 #pragma cplusplus on
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 class VtObj55D080 {
@@ -123,11 +124,7 @@ public:
     virtual void vfC0(s32, s32);
 };
 #pragma cplusplus reset
-extern s32 SearchSession_GetReturnScene(void *);
 extern s32 PlayerSearch_GetMode(void);
-extern s32 PlayerSearchResultList_IsSelectedBlocked(void *);
-extern s32 PlayerSearchResultList_GetSelectedPlayer(void *);
-extern void SearchSession_SetChosenPlayer(void *, u16);
 extern void Screen_SetState(void *, s32);
 extern void PlayerSearchResultsMenu_FillResults(void *);
 
@@ -225,7 +222,7 @@ void PlayerSearchResultsMenu_InstallStepMethod(void *__restrict arg0, Unk55CDA8 
 }
 
 #pragma cplusplus on
-extern "C" s32 Input_IsDataPressed(s32);
+extern "C" s32 Input_IsDataPressed(void *);
 extern "C" s32 Input_IsDeletePressed(s32);
 extern "C" s32 Input_IsHelpPressed(void);
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
@@ -256,7 +253,7 @@ extern "C" void PlayerSearchResultsMenu_HandleResultInput(u8 *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 PlayerSearchResultsMenu_ChooseSelectedPlayer(Unk55D030 *arg0) {
+extern "C" u32 PlayerSearchResultsMenu_ChooseSelectedPlayer(Unk55D030 *arg0) {
     s32 r;
     SearchSession_Get();
     if (PlayerSearch_GetMode() == 0) {
@@ -286,8 +283,6 @@ extern "C" s32 PlayerSearchResultsMenu_SelectOption(Unk55D030 *arg0) {
 extern "C" s32 ScrollListBase_GetIndex(void);
 extern "C" s32 PlayerSearch_GetResultCount(void *);
 extern "C" s32 PlayerSearch_GetResult(void *, s32);
-extern "C" void SearchSession_SortResults(void *, s32, s32);
-extern "C" void PlayerSearchResultList_AppendPlayerRow(void *, s32, s32);
 extern "C" void ScrollList_SetCount(void *, s32, s32);
 /* Fills the player list with the current search results. */
 extern "C" void PlayerSearchResultsMenu_FillResults(void *arg0) {
@@ -328,19 +323,19 @@ void fn_1_55D20C(void *arg0) {
     PlayerSearchResultsMenu_FillResults(arg0);
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

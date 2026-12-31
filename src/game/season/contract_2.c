@@ -121,7 +121,6 @@ typedef struct {
     s32 cmp;
 } Tree5CC1A0;
 extern void *lbl_1_data_150644[];
-void PlayerSearch_SetPositionFilter(void *, int);
 void *RosterPlan_PickFromList(void *, void *, int, void *, int);
 void FreeAgentTree_Init(void *);
 void FreeAgentMap_Clear(void *);
@@ -141,7 +140,7 @@ public:
 #pragma cplusplus reset
 
 
-extern s32 Season_CountTeams(void);
+extern s32 Season_CountTeams();
 extern void RosterPlan_LoadTeam(void *, s32, s32);
 #pragma dont_inline on
 
@@ -244,9 +243,9 @@ extern "C" void BracketSegment_GrowAcross(u8 *arg0);
 extern "C" void BracketSegment_GrowDown(u8 *arg0);
 extern "C" void *FreeAgentMarket_Destroy(void *arg0, s32 arg1);
 extern "C" void *FreeAgentMap_Destroy(void *, int);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -338,7 +337,6 @@ extern "C" void *BracketSegment_New(void *arg0) {
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
 #pragma opt_propagation reset
-extern void BracketPiece_GetPictureData(void *);
 extern s32 SeasonLayout_MeasurePictureStripWidth();
 #pragma cplusplus on
 
@@ -513,7 +511,7 @@ void fn_1_5CA524(void *arg0, void *arg1) {
 
 void *FreeAgentNeeds_Create(void *arg0) {
     typedef struct { u8 pad[0x78]; u8 m78[4]; } Obj;
-    extern void RosterIdList_Create(void *);
+    extern void *RosterIdList_Create(void *);
     extern void fn_1_5CA5C8(void *);
     RosterIdList_Create(arg0);
     NumberMap_Create((u8 *)arg0 + 0x78);
@@ -523,7 +521,7 @@ void *FreeAgentNeeds_Create(void *arg0) {
 }
 
 void fn_1_5CA5C8(void *arg0) {
-    extern void RosterIdList_Clear(void *);
+    extern s32 RosterIdList_Clear(void *);
     RosterIdList_Clear(arg0);
 }
 
@@ -549,7 +547,6 @@ int fn_1_5CA5DC(void *arg0) {
 #pragma dont_inline reset
 
 extern void *lbl_1_data_150630[];
-void *PlayerOffers_Create();
 void *FreeAgentMap_Create(void *);
 void *FreeAgentMap_Destroy(void *, int);
 void *FreeAgentNeeds_Destroy(void *, s32);
@@ -668,7 +665,6 @@ int FreeAgentMapIter_GetNode(int* arg0) { return *arg0; }
 int FreeAgentTree_GetNext(int);
 void FreeAgentMap_Begin(int *arg0, void *arg1);
 void FreeAgentMap_End(int *arg0, void *arg1);
-extern void fn_1_81B84(void *, void *);
 int *FreeAgentMapIter_Next(int *arg0) {
     if (*arg0 != 0) {
         *arg0 = FreeAgentTree_GetNext(*arg0);
@@ -678,7 +674,6 @@ int *FreeAgentMapIter_Next(int *arg0) {
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
 void *FreeAgentMarket_GetPlayerOffers(u8 *self, u32 id) {
-    void RosterRow_SetOfferingTeam(u8 *arg0, s32 arg1, s32 arg2);
     s32 n[32];
     s32 a[32];
     s32 b[32];
@@ -748,7 +743,6 @@ extern void FreeAgentMarket_PlanTeamOffers(void *);
 void FreeAgentMarket_MakeOffers(u8 *arg0) {
     extern void FreeAgentMarket_AddNewFreeAgents(u8 *);
     extern s32 **Season_GetTeamList();
-    extern int RosterRow_HasNewTeam(u8 *);
     extern int PlayerSearch_SetCandidates();
     extern void RosterPlan_LoadTeam(void *, s32, s32);
     u8 a[16];
@@ -933,7 +927,7 @@ s32 Contract_WillBeFreeAgent(void *arg0, s32 arg1);
 void FreeAgentMarket_AddNewFreeAgents(u8 *arg0) {
     extern s32 **Season_GetTeamList();
     extern void *Roster_GetSlot(void *, s32);
-    extern void RosterRow_CreateWithValues(u8 *, s32, s32, u16, s32, s32, s32);
+    extern void RosterRow_CreateWithValues(void *, s32, s32, s32, s32, s32, s32);
     extern s32 Roster_GetTeamSize(s32, s32);
     s32 n = Season_CountTeams();
     s32 **p = Season_GetTeamList();
@@ -968,7 +962,7 @@ void FreeAgentMap_Find(int *arg0, void *arg1, void *arg2);
 int FreeAgentMapIter_AreDifferent(void *, void *);
 int FreeAgentMapIter_GetNode(int *);
 s32 Player_GetTeam(s32);
-void RosterIdList_Add(void *, u16 *);
+s32 RosterIdList_Add(void *, u16 *);
 u16 *RosterIdList_GetAt(void *, s32);
 int *FreeAgentMapIter_Next(int *);
 int fn_1_5CA5CC(void *arg0);
@@ -1033,7 +1027,6 @@ extern "C" void FreeAgentMarket_PlanTeamOffers(void *self_) {
 void FreeAgentMarket_AddOffer(u8 *arg0, u16 id, void *arg2) {
     void FreeAgentMap_Find(int *arg0, void *arg1, void *arg2);
     void RosterRow_SetTeamRole(void *arg0, s32 arg1, u8 arg2);
-    void RosterRow_SetOfferingTeam(u8 *arg0, s32 arg1, s32 arg2);
     void *RosterPlan_GetTeam(void);
     int obj;
     if (id != 0) {
@@ -1182,7 +1175,6 @@ extern "C" void *FreeAgentMarket_FindBatter(u8 *arg0, s32 arg1, s32 arg2, s32 ar
 
 extern void PlayerSearch_SetPitcherType(void *, s32);
 extern void PlayerSearch_ExcludePitcherType(void *, s32);
-extern void PlayerSearch_SetThrowingHandFilter(void *, s32);
 #pragma cplusplus on
 extern "C" void *FreeAgentMarket_FindPitcher(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *r31 = RosterPlan_GetShared();
@@ -1255,8 +1247,8 @@ void FreeAgentMap_End(int *arg0, void *arg1) { FreeAgentMapIter_Set(arg0, 0); }
 void FreeAgentMap_Find(int *arg0, void *arg1, void *arg2) { FreeAgentMapIter_Set(arg0, (int)FreeAgentTree_Find((char *)arg1 + 4, arg2)); }
 
 void *RosterIdList_GetItem(void *, u32);
-void RosterIdList_Append(void *, void *);
-void RosterIdList_Clear(void *);
+s32 RosterIdList_Append(void *, void *);
+s32 RosterIdList_Clear(void *);
 int fn_1_5CBF48(int *);
 int FreeAgentTree_GetNext(int arg0) {
     Node5CBE84 *node = (Node5CBE84 *)arg0;

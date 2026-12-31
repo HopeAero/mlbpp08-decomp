@@ -6,14 +6,17 @@
 #include "game/match/field/fielder_speed_and_look.h"
 #include "game/match/field/play_calls.h"
 #include "game/sound/commentary_task.h"
+#include "game/anim/anim.h"
+#include "game/match/field/fielder_with_ball.h"
+#include "game/match/injury_scene.h"
+#include "game/roster/player_card.h"
+#include "game/stadium/stadium_mesh.h"
 extern f64 cos(f64);
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
-extern void StadiumMesh_MovePlayer();
 extern void *gStadiumMesh;
 extern u8 Anim_MirrorDir(u8);
 
-typedef struct { u32 w[12]; } Blk30_33BAD8;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 
 extern u8 Math_GetEighth(u16);
@@ -23,7 +26,6 @@ static inline s32 fn_1_368894_chk(s32 i) {
     return M2C_FIELD((u8 *)gField + i * 0xAC, s16 *, 0x2262) & 0x8000;
 }
 extern void *gCurrentFielder;
-extern void Fielder_SetDir(u8, u16);
 extern s16 Math_WrapWholeDegrees(s16);
 extern void *gMatch;
 static inline s32 fn_1_339F08_noFlags(void) {
@@ -57,7 +59,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 #pragma cplusplus reset
 
 /* split prep (CpuField_Reset): */
-void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -88,7 +89,6 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -102,7 +102,6 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 #pragma opt_propagation reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -141,7 +140,6 @@ extern u8 *gAtBat;
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -151,7 +149,6 @@ extern u8 *gAtBat;
 #pragma dont_inline reset
 
 static inline void tryStart353834(void *owner) {
-    s32 Ball_GetBaseDistanceLevel(u8);
     extern void CommentaryTask_CallMisplay(void *);
     u8 *p;
     s32 r;
@@ -199,7 +196,6 @@ static inline void setWait(WaitTable waits) {
     M2C_FIELD(gCurrentFielder, u16 *, 0x48) = waits.frames[M2C_FIELD(gCurrentFielder, u8 *, 0x58)];
 }
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
@@ -215,7 +211,6 @@ static inline void setWait(WaitTable waits) {
 #pragma ppc_iro_level 0
 
 #pragma ppc_iro_level reset
-
 
 #pragma ppc_iro_level 0
 #pragma optimization_level 3
@@ -391,7 +386,6 @@ static inline s32 Lv362AE8(f32 v) {
 }
 
 #pragma auto_inline off
-extern void Fielder_PlayCatchReadyMotion(u8);
 
 static inline s32 tryStart364834(void) {
     if (M2C_FIELD(gField, s8 *, 0x3205) != 0 && M2C_FIELD(gCurrentFielder, u8 *, 0x41) == 1 &&
@@ -1017,7 +1011,7 @@ s32 Fielder_IsBaseCatch(u32 arg0) {
 }
 
 /* Tells whether the fielder at first is scooping a throw that bounced. */
-s32 Fielder_IsBounceCatchAtBase(u32 arg0) {
+s32 Fielder_IsBounceCatchAtBase(u8 arg0) {
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     s32 off;
     u32 r;
@@ -1047,7 +1041,7 @@ s32 Fielder_IsBounceCatchAtBase(u32 arg0) {
 }
 
 /* Tells whether the fielder at first is scooping a very low throw that bounced. */
-s32 Fielder_IsLowBounceCatchAtBase(u32 arg0) {
+s32 Fielder_IsLowBounceCatchAtBase(u8 arg0) {
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     s32 off;
     u32 r;
@@ -1305,8 +1299,7 @@ void Fielder_PlayCatchMotion(s32 player, s32 mode, s32 arg2) {
     extern s32 Fielder_IsInOverheadStretch(s32);
     extern s32 Fielder_IsInLowBounceStretch(s32);
     extern s32 Fielder_IsInBounceStretch(s32);
-    extern s32 Traits_HasBarehand(void *);
-    extern s32 Fielder_IsBackTurnedAtWall(s32);
+    extern s32 Fielder_IsBackTurnedAtWall(u32);
     extern s32 Fielder_IsBackTurnedCatch(s32);
     extern s32 Catcher_IsInHighCatch(s32);
     extern s32 Catcher_IsInChestCatch(s32);
@@ -1316,7 +1309,6 @@ void Fielder_PlayCatchMotion(s32 player, s32 mode, s32 arg2) {
     extern s32 Fielder_IsInRelayMotion(s32);
     extern s32 abs(s32);
     extern s32 Fielder_IsRunningCatch(s32);
-    extern f32 Anim_GetFrame(void *, s32, s32);
     extern f32 Motion_GetLastFrame(s32);
     extern void FieldModel_ClearMotions(void *);
     extern void FieldModel_AddMotion(void *, s32, s32, s32);

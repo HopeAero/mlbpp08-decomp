@@ -15,6 +15,7 @@
 #include "game/season/ui/season_team_cell.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
+#include "game/season/ui/match_display_counter.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -72,7 +73,6 @@ extern void *NumberTextHolder_Get(void *);
 extern void NumberText_SetAlign(void *, s32);
 extern void *MatchDisplayCounter_Create(void);
 extern void MatchDisplayCounter_SetNumberText(void *, void *);
-extern void MatchDisplayCounter_SetUsesCommas(void *, s32);
 extern void NumberRollHolder_Set(void *, void *);
 extern V49A39C *PictureHolder_Access(void *);
 extern void Pane_Draw(void *);
@@ -100,7 +100,7 @@ static inline void cpv3_49B5D4(V3_49B5D4 *d, const V3_49B5D4 *s) { *d = *s; }
 extern void *ComposedPictureHolder_Get(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void *NumberTextHolder_Access(void *);
-extern s32 Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 
 // The sequence data precedes five nonvirtual member-function descriptors.
 #pragma force_active on
@@ -129,10 +129,9 @@ typedef struct { u32 pad : 26; s32 f26 : 3; u32 f29 : 1; u32 low : 2; } Fn5FF500
 typedef struct { u32 pad : 24; s32 f24 : 2; u32 low : 6; } Fn5FF500Bits24;
 extern void *lbl_1_data_13CC38[];
 extern void PictureHolder_Init(void *, s32);
-extern void PictureHolder_Destroy(void *, s32);
-extern void ComposedPictureHolder_Init(void *, s32);
+extern void *PictureHolder_Destroy(void *, s32);
 extern void NumberTextHolder_Init(void *, s32);
-extern void NumberTextHolder_Destroy(void *, s32);
+extern void *NumberTextHolder_Destroy(void *, s32);
 extern void *NumberRollHolder_Destroy(void *, s32);
 void NumberRollHolder_Init(int *, int);
 void *LifeMoneyBox_Create(void *);
@@ -297,7 +296,7 @@ extern "C" void LifeDayPlan_SetPlan(u8 *self, P4995C8 *p)
 #pragma cplusplus reset
 
 /* Tells which picture of a city goes with a place of the trips. */
-extern "C" s32 LifeDayPlan_GetCityPicture(u32 arg0) {
+extern "C" s32 LifeDayPlan_GetCityPicture(s32 arg0) {
     switch (arg0) {
     case 1: return 0;
     case 2: return 1;
@@ -487,7 +486,6 @@ public:
 };
 /* Writes an amount of money, at once or rolling up or down to it. */
 extern "C" void LifeMoneyBox_SetValue(u8 *self, s32 value, s32 res, u8 *r, s32 *ids, s32 anim) {
-    s32 MatchDisplayCounter_StartCount();
     s16 *a;
     s16 *b;
     s16 w;
@@ -590,8 +588,8 @@ extern "C" void NumberRollHolder_Set(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_13CBF8[16] = {
     0, 0, (void *)LifeDayPlan_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

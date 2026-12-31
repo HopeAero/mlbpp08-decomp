@@ -24,6 +24,7 @@
 #include "game/ui/number_text.h"
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/scroll_window.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 extern "C" void Screen_Update();
 class Del55AC9C { public: virtual ~Del55AC9C(); };
@@ -32,7 +33,6 @@ class Del55AC9C { public: virtual ~Del55AC9C(); };
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 #pragma cplusplus reset
-extern void Math_ClearVec4(void *);
 typedef struct Unk435214 {
     s32 unk0;
     s32 unk4;
@@ -417,7 +417,7 @@ void LeagueRecordsMenu_New(void *arg0) {
     }
 }
 
-extern void LeaderBoard_New(void);
+extern void *LeaderBoard_New(void);
 extern void *LeaderBoard_Get(void);
 extern void LeaderBoard_Fill(int, int);
 /* Prepares the league records display. */
@@ -955,7 +955,7 @@ extern "C" void LeagueRecordsMenu_FillRecordPage(Screen558 *self)
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
-extern "C" void *PageScrollList_New(void *, void *, s32);
+extern "C" void *PageScrollList_New(void *, void *, void *);
 extern "C" void SeasonLayout_GetPictureSpan(void *, s32, s32, s32);
 extern "C" void PaletteWindow_SetPalette(void *, s32, s32);
 extern "C" void PlayerNameCard_PlacePartsAt(void *, void *, void *);
@@ -969,7 +969,6 @@ extern "C" void Window_AddPicture(void *, s32, s32, s32, s32);
 extern "C" void SeasonScreen_RegisterDisplayPicture(void *, void *, s32);
 extern "C" void Vec_AddSelf(void *, void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" s32 FileData_LoadPalette(s32, s32);
 typedef struct { u8 v[3]; } Kinds558;
@@ -1372,20 +1371,20 @@ extern "C" void SeasonPlayerSearchMenu_StartLeave(void *arg0) {
 
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

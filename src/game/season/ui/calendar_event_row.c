@@ -19,6 +19,7 @@
 #include "game/season/ui/season_message_panel.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
+#include "game/season/season_dates.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -62,8 +63,6 @@ static inline s32 WeekEndDay(s32 week) {
 }
 
 extern u32 Season_GetToday(void);
-extern s32 Season_GetMonthAt(void *, s32);
-extern s32 Season_GetDayOfMonthAt(void *, s32);
 
 #pragma cplusplus on
 struct RetirePlayerList { virtual s32 Count(); }; /* the season retire candidates */
@@ -1573,9 +1572,9 @@ extern "C" void MonthIconHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1) {
 
 #pragma cplusplus reset
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 s32 lbl_1_data_155C04[3] = { 0x400000b4, 0x400000bc, 0x400000b8 };
 void *lbl_1_data_155C10[34] = {
     0, 0, (void *)CalendarEventRow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,

@@ -21,6 +21,10 @@ u8 SuccessLooksEditor_LoadPlayer(void *);
 void *SuccessGameOver_Create(void *, void *);
 s32 SuccessPage_GetLayer(void *);
 s32 SuccessCharMake_GetFormGroup(s32, s32);
+void ScrollBar_SetLength(void *, s32);
+void TableSlide_Update(void *);
+void TableSlide_ScrollAcross(void *, f32, f32);
+void TableSlide_ScrollDown(void *, f32, f32);
 
 #ifdef __cplusplus
 }

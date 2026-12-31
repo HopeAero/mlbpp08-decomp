@@ -36,6 +36,14 @@ void *SwingReach_Destroy(void *, s32);
 f32 SwingReach_GetSide(void *);
 f32 SwingReach_GetHeight(void *);
 f32 SwingReach_GetFrontShare(void *);
+s32 MotionFiles_CreateMemory(void *, s32, s32, s32);
+void MotionFiles_LoadBattingForm(void *, s32, s32);
+void MotionFiles_LoadPitchingForm(void *, s32, s32);
+void MotionFiles_ReleaseForMatchLoad(void *);
+void *ModelSet_Create(void *);
+void *ModelSet_Destroy(void *, s32);
+f32 SwingReach_GetBackShare(void *);
+void CharacterViews_LoadFiles(void *);
 
 #ifdef __cplusplus
 }

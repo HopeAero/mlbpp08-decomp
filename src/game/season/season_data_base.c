@@ -32,6 +32,10 @@
 #include "game/season/ui/award_display.h"
 #include "game/season/ui/calendar_month.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/match/at_bat/broken_bat.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/ui/weekly_award_row.h"
+#include "game/ui/picture_model.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -85,7 +89,6 @@ struct RetirePlayerDb { virtual void vf08(); virtual s32 Age(u16); virtual s32 v
 extern u8 *gMatch;
 extern void *memset(void *, int, unsigned long);
 extern u8 lbl_1_data_156980[];
-extern void TabbedRowList_Create(void *);
 void *RenewalPlayerList_Create(void *arg0);
 extern u32 fn_1_107A00(s32, s32, s32);
 struct Rod3F3E8 { s32 f0, f4, f8, fC, f10, f14, f18, f1C; };
@@ -127,7 +130,7 @@ public:
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 extern void *IdList_Create(void *);
-extern void IdList_Destroy(void *, s32);
+extern void *IdList_Destroy(void *, s32);
 extern s32 BracketLine_IsTeam(void *, s32);
 extern u32 lbl_1_data_156E48[2];
 extern u8 lbl_1_data_155190[];
@@ -135,7 +138,7 @@ extern void *gGrowthTraits[];
 extern s32 GrowthTrait_CallHas(s32 (**arg0)(void *), s32 arg1, void *arg2);
 extern s32 GrowthTrait_CallSet(s32 (**arg0)(void *, s32), s32 arg1, void *arg2, s32 arg3);
 extern s32 PlayerTable_IsPitcher();
-extern void TeamList_CreateCopy(void *, void *);
+extern void *TeamList_CreateCopy(void *, void *);
 #pragma cplusplus on
 struct VObj624D54 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -167,12 +170,12 @@ typedef struct L643_Ent { s32 a, b, c, d, e, f, g, h, i; } L643_Ent;
 typedef struct L643_Obj { char pad[0x2FD8]; L643_Ent ent[42]; L643_Ent saved[42]; } L643_Obj;
 extern s32 Season_CalcEventDate(void *, s32, s32);
 extern s32 fn_1_63C580(void *);
-extern u16 Player_GetSourceId();
+extern s32 Player_GetSourceId(u16);
 struct D8008_Tree;
 extern s32 Roster_CountPlayers();
 void ClubSet_Clear(void *arg0);
 extern void *lbl_1_data_1565F8[];
-extern void Condition_ClearAll();
+extern void Condition_ClearAll(void);
 extern void UpdateTask_End_4B1C(void *);
 extern void *ClubSet_Destroy(void *, s32);
 extern void *ImportPlaceList_Init(void *);
@@ -473,13 +476,13 @@ extern void Roster_SetSlotPlayerId(u16 *, u16);
 #pragma inline_depth(smart)
 #pragma use_lmw_stmw reset
 
-extern void PackedPlayer_SetId(u16 *, u16);
+extern void PackedPlayer_SetId(void *, u16);
 
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
 
 extern void *TeamIdList_Destroy(void *, int);
-extern void *TeamIdListIter_Next(void *);
+extern void TeamIdListIter_Next(void *);
 extern s32 TeamIdListIter_AreDifferent(void *, void *);
 
 #pragma opt_loop_invariants reset
@@ -1682,7 +1685,7 @@ static inline int VF20_62DDC4(void *g) { return ((VC62DDC4 *)g)->v20(); }
 
 void Roster_SetSlotPlayerId(u16 *arg0, u16 arg1);
 void PlayerTables_CopyClubRosters(void *arg0);
-void PlayerTables_NoteExisting(char *owner);
+void PlayerTables_NoteExisting(void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -1960,7 +1963,7 @@ static inline s32 isAtLeast(u32 value, u32 min) {
 #pragma inline_depth(8)
 extern "C" {
 void *IdList_Create(void *);
-void IdList_Destroy(void *, s32);
+void *IdList_Destroy(void *, s32);
 }
 struct It2_638704 {
     It2_638704() {}
@@ -2184,10 +2187,6 @@ extern "C" void SeasonDataBase_DescribeParts(Cls63AF24 *self) {
 
 #pragma cplusplus on
 extern "C" void SeasonFeats_SetTable(u8 *);
-extern "C" void PlaceRecord_SetTable(u8 *);
-extern "C" void Postseason_SetData(u8 *);
-extern "C" void LeagueData_SetData(u8 *);
-extern "C" void Record_SetTable(u8 *);
 extern "C" void SeasonSettings_SetData(u8 *);
 extern "C" void SavedTeams_SetTable(u8 *, int);
 extern "C" void SavedConditions_SetTable(u8 *, int);
@@ -2226,7 +2225,7 @@ extern "C" void SeasonDataBase_ClearRecords(L63AD_Obj *arg0) {
 }
 
 extern "C" void SeasonDataBase_CopyRosterIds(L63AD_Obj *arg0);
-extern "C" void SeasonDataBase_RunSetup(L63AD_Obj *arg0, u32 arg1) {
+extern "C" void SeasonDataBase_RunSetup(L63AD_Obj *arg0, s32 arg1) {
     if (arg1 & 4) {
         arg0->vf40();
     }
@@ -2311,7 +2310,7 @@ extern "C" void SeasonDataBase_AssignPlayerTeams(void *arg0) {
     TeamIdList_Destroy(buf, -1);
 }
 
-extern "C" void Roster_DeleteLostPlayers(char *);
+extern "C" void Roster_DeleteLostPlayers(void *);
 extern "C" void Lineup_BuildAllTeams(void);
 extern "C" void Rotation_BuildAllTeams(void *);
 extern "C" void Condition_RollStartForms(void);
@@ -2455,14 +2454,14 @@ s32 GrowthTraitCheck_Destroy(s32 arg0, int arg1) {
 
 extern void *GrowthTrait_GetRules(s32);
 extern s32 Growth_HasTrait(s32, void *);
-void *GrowthTraitCheck_CanGain(void *arg0, s32 arg1, void *arg2) {
+void *GrowthTraitCheck_CanGain(void *arg0, u8 arg1, void *arg2) {
     if (Growth_HasTrait(arg1, arg2) != 0) {
         return 0;
     }
     return DeclineTraitCheck_RunRules(arg0, GrowthTrait_GetRules(arg1), (s32)arg2, 0);
 }
 
-s32 Growth_GetTraitGrade(s32 arg0, void *arg1, s32 arg2) {
+s32 Growth_GetTraitGrade(u8 arg0, void *arg1, s32 arg2) {
     u8 *row = ((u8 (*)[0x14])gGrowthTraits)[arg0];
     if (row[0x10] == 0) {
         return 0;
@@ -2484,7 +2483,7 @@ s32 Growth_HasTrait(s32 arg0, void *arg1) {
     return GrowthTrait_CallHas((s32 (**)(void *))((u8 (*)[0x14])gGrowthTraits)[arg0], arg0, arg1) >= 1;
 }
 
-s32 Growth_GiveTrait(s32 arg0, void *arg1, s32 arg2) {
+s32 Growth_GiveTrait(u8 arg0, void *arg1, s32 arg2) {
     u8 *row = ((u8 (*)[0x14])gGrowthTraits)[arg0];
     s32 ret = 0;
     if (row[0x10] != 0) {
@@ -2501,7 +2500,7 @@ s32 GrowthTrait_CallSet(s32 (**arg0)(void *, s32), s32 arg1, void *arg2, s32 arg
     return arg0[1](arg2, arg3);
 }
 
-s32 Growth_PickRandomTrait(void) {
+s32 Growth_PickRandomTrait(u16 arg0) {
     s32 base;
     s32 n;
     if (PlayerTable_IsPitcher() != 0) {
@@ -2516,7 +2515,7 @@ s32 Growth_PickRandomTrait(void) {
 
 extern s32 fn_1_63BAE4(void *, s32);
 extern s32 fn_1_63BAE4(void *, s32);
-s32 fn_1_63BACC(s32 arg0) {
+s32 fn_1_63BACC(u8 arg0) {
     return fn_1_63BAE4(((u8 (*)[0x14])gGrowthTraits)[arg0], arg0);
 }
 s32 fn_1_63BAE4(void *arg0, s32 arg1) {
@@ -2637,7 +2636,6 @@ void Season_AddArrangeTeam(void *arg0, s32 arg1, s32 arg2) {
 extern void ImportPlaceList_Append(void *, void *);
 extern u16 PackedPlayer_GetId(void);
 extern u8 PackedPlayer_GetOrigin(void *);
-extern s32 fn_1_19F1C4(u16, u8);
 extern s32 fn_1_63C5F4(u16, u8);
 void ArrangeImport_RemoveClub(void *, void *);
 /* Takes a club off the list of those that leave the league to make room for an Arrange team. */
@@ -2795,10 +2793,10 @@ typedef struct ArrangeLoader {
 /* Set of slot indices (ImportRotationMap_Create / ImportRotationMap_Destroy): vtable + tree. */
 typedef struct IdSet { void *vtable; D8008_Tree tree; } IdSet;
 extern SeasonData *Season_GetData(void);
-extern void fn_1_86644(void *);
+extern s32 fn_1_86644(void *);
 extern u16 Player_GetSavedNameLetter(void *, s32);
-extern void Player_Pack(SeasonPlayer *, void *);
-extern void Player_GetRoleSettings(u64 *, void *);
+extern void Player_Pack(void *, void *);
+extern void Player_GetRoleSettings(void *, void *);
 extern s32 Contract_CalcSalaryByValue(u16, s32);
 extern void Rotation_SetPitcher(s32, u16, s32);
 extern s32 lbl_1_data_156918[];
@@ -3349,26 +3347,26 @@ void ImportRotationTree_SplitNode(D8008_Tree *tree, D8008_Node *node)
         }
     }
 }
-extern void DeclineTrait_SetSafePitch(void);
-extern void Ability_HasSafePitchById_5FCA40(void);
-extern void DeclineTrait_SetHeavyBall(void);
-extern void Ability_HasHeavyBallById_5FCA88(void);
-extern void DeclineTrait_SetQuickRelease(void);
-extern void DeclineTrait_GetQuickRelease(void);
-extern void DeclineTrait_SetGreatCatcher(void);
-extern void Ability_HasGreatCatcherById_5FCAFC(void);
-extern void DeclineTrait_SetGoodCatcher(void);
-extern void Ability_HasGoodCatcherById_5FCB44(void);
-extern void DeclineTrait_SetHeadfirstSlide(void);
-extern void DeclineTrait_HasHeadfirstSlide(void);
-extern void DeclineTrait_SetGreatInfieldHitter(void);
-extern void Ability_HasGreatInfieldHitterById_5FCBD4(void);
-extern void DeclineTrait_SetInfieldHitter(void);
-extern void Ability_HasInfieldHitterById_5FCC1C(void);
-extern void DeclineTrait_SetBuntMaster(void);
-extern void Ability_HasBuntMasterById_5FCC64(void);
-extern void DeclineTrait_SetBunter(void);
-extern void Ability_HasBunterById_5FCCAC(void);
+extern void DeclineTrait_SetSafePitch(void *, s32);
+extern s32 Ability_HasSafePitchById_5FCA40(void *);
+extern void DeclineTrait_SetHeavyBall(void *, s32);
+extern s32 Ability_HasHeavyBallById_5FCA88(void *);
+extern void DeclineTrait_SetQuickRelease(void *, s32);
+extern s32 DeclineTrait_GetQuickRelease(void *);
+extern void DeclineTrait_SetGreatCatcher(void *, s32);
+extern s32 Ability_HasGreatCatcherById_5FCAFC(void *);
+extern void DeclineTrait_SetGoodCatcher(void *, s32);
+extern s32 Ability_HasGoodCatcherById_5FCB44(void *);
+extern void DeclineTrait_SetHeadfirstSlide(void *, s32);
+extern s32 DeclineTrait_HasHeadfirstSlide(void *);
+extern void DeclineTrait_SetGreatInfieldHitter(void *, s32);
+extern s32 Ability_HasGreatInfieldHitterById_5FCBD4(void *);
+extern void DeclineTrait_SetInfieldHitter(void *, s32);
+extern s32 Ability_HasInfieldHitterById_5FCC1C(void *);
+extern void DeclineTrait_SetBuntMaster(void *, s32);
+extern s32 Ability_HasBuntMasterById_5FCC64(void *);
+extern void DeclineTrait_SetBunter(void *, s32);
+extern s32 Ability_HasBunterById_5FCCAC(void *);
 extern int SeasonCheer_Destroy(int arg0, int arg1);
 extern void fn_1_63D8C0(void);
 void * gArrangeImport[1];
@@ -3548,7 +3546,6 @@ u8 PitchSlot_Mirror(u8 x) {
 }
 
 extern u8 Player_GetPitchType(void *, u8);
-extern u8 Player_GetPitchLevel(void *, u8);
 extern void Season_NoteArrangePlace(void *, int);
 extern void ArrangeImport_AddExpansionPlace(void *, void *);
 u8 PitchSlot_MirrorForHand(u8 x, u8 *p) {
@@ -3921,7 +3918,6 @@ void *RenewalPlayerList_Create(void *arg0) {
 #pragma opt_loop_invariants off
 #pragma opt_propagation off
 class V63E328 { public: virtual ~V63E328(); };
-extern "C" void TabbedRowList_Destroy(void *, s32);
 extern "C" u8 lbl_1_data_156980[];
 /* Destructor: frees every part, then the base class. */
 extern "C" void *RenewalPlayerList_Destroy(void *self, s32 flag) {

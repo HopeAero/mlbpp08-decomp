@@ -3,6 +3,8 @@
 #include "engine/memory.h"
 #include "engine/sound/sound_load.h"
 #include "engine/system/sound.h"
+#include "engine/sound/kss_stream.h"
+#include "engine/sound/sound_engine.h"
 
 extern void *lbl_8014EB20[];
 
@@ -70,11 +72,11 @@ void Sound_LoadGroup(int* arg0, int arg1) {
  arg0[10] = arg1;
 }
 
-s32 Sound_IsLoading(void) {
+s32 Sound_IsLoading(void *arg0) {
     return SoundLoad_IsBusy() != 0;
 }
 
-s32 fn_80020208(void) {
+s32 fn_80020208(void *arg0) {
     return 2;
 }
 
@@ -92,7 +94,7 @@ void Sound_PlayEffect(void *arg0, s32 arg1) {
     }
 }
 
-void Sound_CheckPlaying(void) {
+void Sound_CheckPlaying(void *arg0, s32 arg1) {
     M2C_UNK Sound_IsPlaying();
     Sound_IsPlaying();
 }
@@ -115,7 +117,6 @@ void Sound_FadeOutMusic(void *arg0, s32 arg1) {
 }
 
 s32 fn_80020318(void *arg0) {
-    s32 SoundEngine_GetPlayState(s32);
     s32 SoundEngine_GetMusicPiece(void);
     if (SoundEngine_GetPlayState(0) == -1) {
         return 1;
@@ -133,9 +134,6 @@ s32 fn_80020318(void *arg0) {
 }
 
 s32 Sound_IsPlaying(void *arg0, s32 arg1) {
-    s32 SoundEngine_GetSoundType(s32);
-    s32 SoundEngine_GetPlayState(s32);
-    u32 KssStream_GetPlayingPhrase(s32);
     s32 Sound_FindQueuedPhrase(s32, s32);
     s32 result;
     s32 i;
@@ -167,8 +165,6 @@ void Sound_PlayEffect_8002047C(void *arg0, s32 arg1) {
 
 /* Plays the current track, setting its volume, and plays it again if it stops. */
 void Sound_UpdateMusic(void *self) {
-    s32 SoundEngine_GetSoundType(s32);
-    s32 SoundEngine_GetPlayState(s32);
     void Sound_PostChange(s32, s32, s16);
     if (M2C_FIELD(self, s32 *, 0xC) != 0) {
         switch (M2C_FIELD(self, s32 *, 0x1C)) {
@@ -196,7 +192,7 @@ void Sound_UpdateMusic(void *self) {
     }
 }
 #pragma fp_contract reset
-void *PictureAnim_ResolveData(s32 arg0, s32 arg1) {
+void *PictureAnim_ResolveData(s32 arg0, u32 arg1) {
     M2C_UNK FileData_GetAddress();
     s32 Picture_ResolveData(s32, s32);
     s32 off;

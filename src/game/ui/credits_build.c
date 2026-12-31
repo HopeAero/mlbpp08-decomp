@@ -20,6 +20,11 @@
 #include "game/model/model.h"
 #include "game/roster/player_card.h"
 #include "game/ui/credits_screen.h"
+#include "engine/gfx/camera.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/mii/mii_teams.h"
+#include "game/roster/player_pack.h"
+#include "game/ui/batter_grade_row.h"
 /* Packs this screen loads (0 ends the list). */
 extern const u32 packs_2A1114[12];
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -55,8 +60,8 @@ static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
 }
 extern u8 *gMiniMatch;
-extern void *FileData_GetAddress();
-extern void *Picture_ResolveData(s32, s32);
+extern void *FileData_GetAddress(s32, s32);
+extern void *Picture_ResolveData(s32, u32);
 #pragma cplusplus on
 class Del28276C {
 public:
@@ -64,7 +69,7 @@ public:
 };
 #pragma cplusplus reset
 extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
-extern void Node3D_SetPosition(void *, f32 *);
+extern void Node3D_SetPosition(void *, void *);
 extern void Node3D_SetRotation(void *, void *);
 #pragma cplusplus on
 class Obj2B9E48 {
@@ -279,7 +284,6 @@ static s32 panelIds298F54[] = {
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Math_ClearVec4(void *);
 extern "C" u32 FileData_LoadPalette(int, u32);
 extern "C" void Quad_SetRect(void *, void *);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
@@ -322,9 +326,7 @@ typedef struct Bits2A8078 {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Math_ClearVec4(void *);
 
-extern void Math_CopyVec4_F118();
 
 #pragma dont_inline on
 
@@ -437,7 +439,6 @@ extern void Player_Unpack(void *dst, int srcAddr);
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec4_2B917C;
 extern "C" {
 extern void CreditsScreen_BuildLights(u8 *, s32);
-extern void Camera_SetLookAt(void *, void *, void *, void *);
 extern void CreditsScreen_LoadTimeline(u8 *);
 extern void CreditsDaylight_SetHour(void *, f32);
 extern void CreditsDaylight_SetSpeed(void *, f32);
@@ -544,7 +545,6 @@ void CreditsScreen_LoadTimeline(u8 *self) {
 #pragma dont_inline on
 extern "C" {
 extern int Life_GetPlayerRecord(void);
-extern u8 PackedPlayer_GetRecordTeam(Bits50x *);
 extern void Player_Unpack(void *, int);
 extern int Uniform_GetClubUniform(int, int);
 extern int Uniform_GetSuccessUniform(int, int);
@@ -554,7 +554,6 @@ extern int Uniform_GetSuccessUniform(int, int);
 #pragma cplusplus on
 class C2B95D0 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) V2B95D0;
-extern "C" void Math_ClearRect(void *);
 extern "C" void CreditsScreen_BuildSky(u8 *self, u8 *o) {
     V2B95D0 v;
     V2B95D0 c0;
@@ -738,7 +737,7 @@ extern "C" int CreditsScreen_GetBatterUniform(u8 *arg0, int arg1) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-void fn_1_2B9FAC(void) {
+void fn_1_2B9FAC(s32 arg0) {
 }
 
 void fn_1_2B9FB0(void *arg0, s32 arg1, void *arg2) {
@@ -806,7 +805,7 @@ struct NewColour_2B9FB4 { f32 v[4]; NewColour_2B9FB4() {} } __attribute__((align
 
 #pragma function_align 4
 /* Makes the picture number `id`: finds its sheet, cuts it out of there and gives it its size. */
-extern "C" int CreditsScreen_BuildTextItem(u8 *self, s32 id, TextIcon_2B9FB4 *icon) {
+extern "C" int CreditsScreen_BuildTextItem(u8 *self, u32 id, TextIcon_2B9FB4 *icon) {
     s32 perSheet[19] = { 34, 34, 34, 34, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 1, 2, 2, 1, 6 };
     s32 sheet = 0;
     s32 index = id;
@@ -893,7 +892,7 @@ struct IconSheet_2BA534 {
 };
 extern "C" {
 extern IconFile_2BA534 lbl_1_data_72588[];
-extern void *Picture_ResolveData(s32, s32);
+extern void *Picture_ResolveData(s32, u32);
 extern void *TexQuad_GetRenderState(void *);
 extern void *TexQuad_GetModel(void *);
 }
@@ -982,10 +981,9 @@ struct Model_2BA978 {
     virtual void vf58(void *);
 };
 extern "C" {
-extern void ModelSet_Init(void *, void *, s32);
+extern s32 ModelSet_Init(void *, void *, void *);
 extern void Model_SetPosition(void *, void *);
 extern void Model_SetRotation(void *, void *);
-extern void Model_SetScale(void *, void *);
 extern void Model_SetFieldRole(void *, s32);
 extern void Model_SetGloveShape(void *, s32);
 extern void Model_SetExpression(void *, s32);
@@ -1113,7 +1111,7 @@ extern "C" void CreditsScreen_BuildGlobe(void *self, u8 *arg1, void *arg2) {
 }
 
 #pragma cplusplus on
-extern "C" void Node_SetColor(s32);
+extern "C" void Node_SetColor(void *, void *);
 extern "C" void *Vec_NormalizeSelf(void *);
 #pragma cplusplus on
 /* Sets the scene's lights from setting number `index` of the light file: a header word, then five colours for each setting. */

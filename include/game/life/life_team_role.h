@@ -19,6 +19,10 @@ s32 LifeStatLine_IsPlayed(void *);
 s32 Math_LimitRange(s32, s32, s32);
 s32 Math_LimitBottom(s32, s32);
 s32 PlayerScoreList_Clear(void *);
+void *LifeSaveCard_New(void *, void *);
+void *LifeSaveCard_Destroy(void *, s32);
+s32 LifeSaveCard_HasSave(void *);
+void LifeSaveCard_SetSave(void *, s32, void *, s32);
 
 #ifdef __cplusplus
 }

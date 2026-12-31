@@ -25,6 +25,13 @@ u8 *Uniform_GetDefaultChoices(void);
 s32 Arrange_BuildMatchTeam(u8 *);
 void Arrange_KeepBackup(void);
 void Arrange_MarkIfChanged(void);
+s32 Match_GetIconTeam(u8 *);
+s32 Arrange_BuildWorkTeam(u8, u8, u8, u8, void *);
+void Arrange_SaveTeamAs(s32, void *);
+void Arrange_CopyTeam(s32, s32);
+void Arrange_CreateTeam(s32, s32);
+s32 Arrange_IsRecordChanged(s32);
+void Arrange_FixRotation(void *);
 
 #ifdef __cplusplus
 }

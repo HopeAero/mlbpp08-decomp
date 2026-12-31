@@ -14,6 +14,7 @@ void fn_1_2AE27C(void *, u8);
 void fn_1_2AEA24(void *, f32);
 void PlayerChangeScene_Update(void *);
 void *PlayerChangeScene_Destroy(void *, s32);
+void Camera_SetNearPlane(void *, f32);
 
 #ifdef __cplusplus
 }

@@ -19,6 +19,11 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/quick_play/mini_match_pitch.h"
+#include "game/roster/player_sheet.h"
+#include "game/ui/batter_grade_row.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 s32 sMsg66A9A4_15B7B8[2] = { 0x40000078, 0x4000007C };
@@ -51,7 +56,6 @@ typedef struct OptionsTab {
 /* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-void Math_ClearVec4(void *);
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
 struct VObj670C34 {
@@ -84,25 +88,24 @@ typedef struct Unk435214Tbl {
     Unk435214 e[2];
 } Unk435214Tbl;
 
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Create(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
 extern void Screen_SetState(void *, int);
-extern void SeasonScreen_Create(void *);
+extern void *SeasonScreen_Create(void *);
 #pragma cplusplus on
 class Obj657618 { public: virtual ~Obj657618(); virtual void vf08(s32); };
 #pragma cplusplus reset
 /* lbl_1_data_15DF18 is six variables: start scale, end scale and frames of two animations */
 extern double cos(double);
 extern void *Picture_AddFromFile(void *, s32, s32, s32);
-void ListCursor_Destroy(void *, int);
+void *ListCursor_Destroy(void *, s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern void SeasonSetupMenu_RefreshSetupCursor(void *, int);
-extern s32 ListCursor_DidWrap(void *list);
 extern void *Window_New(void);
 extern void Pane_SetPos(void *, void *);
 extern void *Text_GetSeasonText(s32, s32);
@@ -137,7 +140,7 @@ public:
 extern void SeasonScreen_Build(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
-extern void SeasonScreen_UpdateSceneAudio(void *);
+extern void SeasonScreen_UpdateSceneAudio(void);
 #pragma cplusplus on
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -209,7 +212,7 @@ static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
 void *Screen_GetLayer(void *, int);
 
-extern void SeasonScreen_Destroy(void*, int);
+extern void *SeasonScreen_Destroy(void *, s32);
 int SeasonScreen_AreFilesReady(void);
 #pragma cplusplus on
 
@@ -265,8 +268,8 @@ typedef void (Obj64A8B8::*Obj64A8B8Fn)();
 
 void ListCursor_InitLine(void *, int, int, int);
 
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
 s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
@@ -296,7 +299,6 @@ s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
 
-extern void YesNoWindow_Open(void *, s32, s32);
 
 #pragma use_lmw_stmw on
 
@@ -354,7 +356,6 @@ void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
 void *HelpBox_New(void *, s32, s32);
-void HelpBox_SetLines(void *, s32);
 
 #pragma pop
 
@@ -453,7 +454,6 @@ void *Screen_GetLayer(void *, int);
 
 
 void SeasonScreen_Build(void *);
-void Math_ClearVec4(void *);
 extern void *memset(void *, int, unsigned long);
 #pragma dont_inline on
 
@@ -568,7 +568,6 @@ extern void *Screen_GetLayer(void *, int);
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void *Screen_GetLayer(void *, int);
-extern "C" void Math_ClearVec4(void *);
 
 #pragma cplusplus reset
 
@@ -637,9 +636,9 @@ struct S6595D0 { u8 b[16]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 
-extern void fn_1_14340(void *);
+extern void fn_1_14340(void);
 
-extern void fn_1_14330(void *);
+extern void fn_1_14330(void);
 
 #pragma use_lmw_stmw on
 
@@ -1242,7 +1241,6 @@ void *SeasonSetupMenu_BuildNextTeamLineup(void *arg0) {
 
 /* Builds the Season setup screen. */
 void SeasonSetupMenu_Build(u8 *arg0) {
-    extern void ListCursor_SetVerticalMode(void *, int);
     extern void SeasonSetupMenu_BuildSetupRows(void *);
     extern void SeasonSetupMenu_RefreshSetupCursor(void *, int);
     SeasonScreen_Build(arg0);
@@ -1385,7 +1383,6 @@ extern "C" {
 void *Screen_GetLayer(void *, int);
 void *Picture_AddFromFile(void *, s32, s32, s32);
 void *HelpBox_New(void *, s32, s32);
-void HelpBox_SetLines(void *, s32);
 void *Window_New(void);
 void Window_AddPicture(void *, s32, s32, s32, s32);
 void Window_SetImmediateDraw(void *, int);
@@ -1456,25 +1453,25 @@ void TeamEntryMenu_New(void *arg0) {
     }
 }
 
-extern void Screen_ForgetChild(void);
-extern void Screen_RunState(void);
-extern void SeasonScreen_UpdateLeave(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_EndSheet(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void Screen_UpdateReturn(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void Screen_Suspend(void);
-extern void Screen_Resume(void);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_RunState(void *);
+extern void SeasonScreen_UpdateLeave(u8 *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void Screen_UpdateReturn(void *);
+extern void SeasonScreen_FinishPictureBuild(u8 *);
+extern void Screen_Suspend(void *);
+extern void Screen_Resume(void *);
 extern void fn_1_14344(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14338(void);
 extern void fn_1_14334(void);
-extern void fn_1_14328(void);
-extern void fn_1_14320(void);
+extern s32 fn_1_14328(void);
+extern s32 fn_1_14320(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_10CA0(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
+extern void *fn_1_10CA0(void *);
+extern s32 SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_GetSceneHelpMode(void);
 void *lbl_1_data_15B7D0[78] = {
     0, 0, (void *)SeasonSetupMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

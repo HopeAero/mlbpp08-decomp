@@ -14,6 +14,8 @@
 #include "game/season/condition_and_rotation.h"
 #include "game/season/injuries_and_player_worth.h"
 #include "game/season/ui/weekly_award_row.h"
+#include "game/season/player_search.h"
+#include "game/season/season_setup_and_calendar.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
 extern void TraitRule_CompareValue(void *, void *, s32, s32);
@@ -458,7 +460,6 @@ void Decline_InitRanking(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void PlayerList_FilterByAge(void *, s32, s32);
 extern "C" s32 PlayerRanking_GetPlayer(void *, s32);
 extern "C" s32 StatKind_GetSeasonValue(s32, u16);
 extern "C" void Decline_LowerByStats(void *, u16);
@@ -783,7 +784,6 @@ void AllStarTeamPanel_Build(u8 *arg0) {
 }
 
 void AllStarTeamPanel_ShowTeam(u8 *arg0, s32 arg1, s32 arg2) {
-    extern u8 *AllStar_GetPlayerEntry(s32 *, s32);
     extern int SeasonPlayerRecord_IsMarkedCleared(u8 *);
     extern void AllStarGroupMap_Find(int *, void *, void *);
     extern void AllStarGroupMap_GetEnd(int *);
@@ -1073,9 +1073,9 @@ void AllStarGroupMap_SplitNode(D8008_Tree *tree, D8008_Node *node)
         }
     }
 }
-extern void fn_1_5C5928(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void fn_1_5C5928(void *);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 extern const s32 lbl_1_rodata_3CCD0[4];
 extern const s32 lbl_1_rodata_3CCE0[4];
 extern const s32 lbl_1_rodata_3CCF0[4];

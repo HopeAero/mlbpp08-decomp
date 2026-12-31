@@ -26,6 +26,9 @@
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
 #include "game/ui/talk_log.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/match/hud/zone_grid.h"
 #pragma cplusplus on
 class Obj464214 {
 public:
@@ -59,11 +62,11 @@ int LifeTeammateListNode_Destroy(int, int);
 void LifeTeammateListNode_Free(void *);
 
 extern void TalkPanel_Create(void*);
-extern void *TalkPanel_GetKind(void *);
+extern u8 *TalkPanel_GetKind(void *);
 extern void InsertPanel_LoadFiles(void*, void*);
 extern void PanelHolder_Init(void *, int);
 extern void CursorFrameHolder_Init(void *, int);
-extern void NodeGroup_Create(void *);
+extern void *NodeGroup_Create(void *);
 extern void *LifeTeammateList_Create(void *);
 extern void *lbl_1_data_13AC60[];
 void *LifeTeammateListNode_InitSentinel(void *arg0);
@@ -123,7 +126,7 @@ extern void PanelHolder_Destroy(void *, int);
 #pragma dont_inline on
 #pragma opt_common_subs off
 extern "C" {
-void CursorFrameHolder_Destroy(void *, int);
+void *CursorFrameHolder_Destroy(void *, s32);
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -145,7 +148,7 @@ struct O461614 {
     virtual void vf38(); virtual void vf3C(f32, f32);
 };
 extern "C" {
-void PanelHolder_Set(void *, void *); void *PanelHolder_Access(void *); void fn_1_71920(void *, void *); void Math_ClearRect(void *);
+void PanelHolder_Set(void *, void *); void *PanelHolder_Access(void *);  
  void Pane_SetRect(void *, void *); 
     void ListCursor_SetScrollByLine(void *, s32); s32 ListCursor_GetVisibleRows(void *); void *ScrollBar_Add(void *, void *, void *, f32, s32, s32, s32, s32, s32); void *fn_1_10D1C(void); void ScrollBar_SetPos(void *, f32, f32);
  void CursorFrameHolder_Set(void *, void *); }
@@ -193,11 +196,11 @@ extern void *LifeTeammateListNode_GetValue(void *arg0);
 extern void *LifeTeammateList_Destroy(void *, int);
 extern void InsertPanel_StepNone(void);
 extern void InsertPanel_StepDone(void);
-extern void InsertPanel_FreeFiles(void);
-extern void InsertPanel_IsStepDone(void);
+extern void InsertPanel_FreeFiles(u8 *);
+extern u8 InsertPanel_IsStepDone(void *);
 extern void fn_1_5E2AC4(void);
-extern void TalkPanel_StepEnter(void);
-extern void TalkPanel_TurnPage(void);
+extern void TalkPanel_StepEnter(void *);
+extern void TalkPanel_TurnPage(void *);
 
 }
 #pragma cplusplus reset
@@ -327,8 +330,8 @@ void LifeTeammateList_GetEnd(void* arg0, void* arg1) { LifeTeammateListIter_Set(
 /* Tells if two places of the list of new teammates are different. */
 int LifeTeammateListIter_NotEqual(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
 
-extern void NodeGroup_Destroy(void *, s32);
-extern void CursorFrameHolder_Destroy(void *, int);
+extern void *NodeGroup_Destroy(void *, s32);
+extern void *CursorFrameHolder_Destroy(void *, s32);
 extern void PanelHolder_Destroy(void *, int);
 #pragma dont_inline on
 /* Deletes the panel with the players who came to the team this year and what it holds. */
@@ -399,7 +402,7 @@ void *PanelHolder_Get(void *);
 s16 PlayerPlate_GetWidth(void); 
 void *PlayerPlate_New(void *, s32); 
 void *PlayerCard_CreateIn(void *, void *, s32, s32, s32); void *PlayerCard_GetNode(void);
-void PlayerCard_SetPos(void *, f32, f32); 
+void *PlayerCard_SetPos(void *, f32, f32); 
 }
 #pragma dont_inline off
 #pragma auto_inline off
@@ -629,10 +632,9 @@ void LifeNewTeammatesPanel_Update(void) {
 }
 
 extern void PlayerCard_SetInputLocked(void *, s32);
-extern void ListCursor_MoveUp(void *);
+extern s32 ListCursor_MoveUp(void *);
 extern s32 ListCursor_DidMove(void *);
-extern s32 ListCursor_DidWrap(void *);
-extern void ListCursor_MoveDown(void *);
+extern s32 ListCursor_MoveDown(void *);
 void LifeNewTeammatesPanel_UpdateScroll(u8 *arg0);
 void LifeNewTeammatesPanel_ShowChosen(char *arg0);
 void LifeNewTeammatesPanel_StartScroll(char *arg0);

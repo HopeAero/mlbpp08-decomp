@@ -15,6 +15,12 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/palette_anim.h"
+#include "engine/gfx/file_loader.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/formation_menu.h"
+#include "game/save/save_jobs.h"
+#include "game/save/save_port.h"
 
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
@@ -29,7 +35,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 struct Unk12 { s32 a; s32 b; s32 c; };
 extern void *lbl_1_data_5F794[];
-extern s32 SuccessSavePort_StartQuietRead(void *, s32, void *, s32);
 void SuccessStart_SetStep(u8 *arg0, struct Unk12 *arg1);
 extern struct Unk12 lbl_1_data_5F7A0;
 extern void *lbl_1_data_5F788[];
@@ -43,7 +48,7 @@ extern s32 lbl_1_data_5B860[];
 extern void SurfBuilder_AddFromFile(s32, s32, s32);
 extern void *lbl_1_data_5B808[];
 extern void __destroy_arr(void *, void (*)(void *, int), u32, u32);
-extern void Picture_Load(void *, s32, u32);
+extern void Picture_Load(void *, s32, s32);
 extern void Picture_SetPaletteOffset(void *, u8);
 extern int Input_IsAcceptPressed(int);
 extern void SuccessShop_UpdateScrollBar(void *);
@@ -73,7 +78,7 @@ struct V21DA9C {
 #pragma cplusplus reset
 extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern void SuccessWindow_ShowText(void *, s32, s32, s32);
-extern s16 SuccessWindow_FadeShade(s32, void *, s32, s16, f32);
+extern s32 SuccessWindow_FadeShade(s32, void *, s32, s32, f32);
 extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
 extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(s32, s32);
@@ -113,9 +118,9 @@ typedef struct Obj221F54 {
 extern u8 lbl_1_bss_E850[];
 extern void SuccessShop_BackupItems(void *);
 extern void SuccessShop_RestoreItems(void *);
-extern u8 SuccessItem_CountGear(void *, int);
+extern s32 SuccessItem_CountGear(void *, s32);
 extern u32 SuccessItem_IsOwned(void *, int);
-extern u8 SuccessItem_CountInBag(void *, int);
+extern s32 SuccessItem_CountInBag(void *, s32);
 extern s32 SuccessItem_FindFreeSlot(void *, s32);
 extern s32 SuccessItem_CountBag(void *);
 extern void SuccessShop_FillBuyPage(Obj221F54 *, s32);
@@ -235,7 +240,6 @@ extern "C" void __construct_array(void *, s32 (*)(s32), void *(*)(void *, int), 
 
 #pragma dont_inline on
 
-extern void fn_800224D4(void*, int);
 
 #pragma dont_inline reset
 
@@ -331,7 +335,7 @@ extern u8 lbl_1_bss_E854[4];
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" s32 SuccessWindow_SetupShade();
+extern "C" void SuccessWindow_SetupShade(void *, void *, s32, s32);
 
 #pragma cplusplus on
 
@@ -469,7 +473,6 @@ struct VObj_214050 {
 
 #pragma dont_inline on
 
-extern s32 FileLoader_AreLoaded(void *, void *);
 
 #pragma cplusplus on
 extern "C" {
@@ -2138,7 +2141,6 @@ s32 SuccessShop_GetSellPrice(void *arg0, s32 arg1) {
 
 /* Notes that a mark or window of the start screen is gone. */
 void SuccessStart_ForgetChild(void *arg0, void *arg1) {
-    extern s32 fn_1_B84E0(void *);
     extern void Task_GetCaller(void);
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
@@ -2373,11 +2375,8 @@ void SuccessStart_SetStep(u8 *__restrict arg0, struct Unk12 *__restrict arg1) {
 
 /* Waits for the save and the files, then counts the free places. */
 void SuccessStart_StepWaitFiles(u8 *arg0) {
-    s32 SavePort_IsBusy(void *);
-    s32 SavePort_GetResult(void *);
     void SavedPlayers_UnpackArray(void *, void *, s32);
     void SuccessStart_CountFreePlaces(void *);
-    void LoadingSign_Show(s32);
     struct Unk12 params;
 
     if (SavePort_IsBusy(*(void **)(*(u8 **)(gMatch + 0x1A0AC) + 0x9F8)) == 0) {

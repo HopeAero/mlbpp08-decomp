@@ -35,6 +35,13 @@ void PlayerSheet_SetVisible(void *, s32);
 u8 Player_GetOrigin(void *);
 u8 fn_1_ECBC(void *);
 u8 fn_1_ECC4(void *);
+u16 Player_GetBattingForm(void *);
+void PlayerSheet_ShowPackedPlayer(void *, void *, void *);
+void PlayerSheet_GoToOwnPage(void *);
+void PlayerSheet_SetController(void *, s32);
+void PlayerSheet_ShowPlayerWithYears(void *, void *, u8);
+void PlayerSheet_SetPlayer(void *, void *, void *, u8);
+void *PlayerSheet_SetPos(void *, f32, f32);
 
 #ifdef __cplusplus
 }

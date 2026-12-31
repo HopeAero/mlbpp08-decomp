@@ -48,7 +48,6 @@ extern s32 lbl_1_rodata_39CD8[];
 extern s32 lbl_1_rodata_39CE0[][2];
 int SeasonSceneRecord_GetHelpSet();
 void SeasonSceneAudio_ApplySceneAudio(void *);
-extern s32 NameKeyboard_HasText(void *, s32);
 extern void SeasonPlayerVoiceMenu_CreateVoicePicker(void *);
 extern void SeasonPlayerVoiceMenu_LoadCurrentVoice(void *);
 extern void SeasonScreen_Init(void *);
@@ -75,14 +74,11 @@ struct Obj56562C {
 };
 #pragma cplusplus reset
 extern void SeasonPlayerVoiceMenu_SetStep(void *, s32);
-extern void NameKeyboard_GetText(void *, s32, void *);
-extern void SeasonPlayerEdit_SetPlayerNames(void *, u16, void *, void *, void *);
 extern void *PlayerTable_GetById(u32);
 extern void *PackedPlayer_GetFirstName(void *);
 extern void *PackedPlayer_GetLastName(void *);
 extern void *PackedPlayer_GetSavedName(void *);
 extern void *Screen_GetLayer(void *, s32);
-extern void NameKeyboard_SetText(void *, int, void *);
 extern void *lbl_1_data_148F68[];
 extern void YearStatsMenu_RefreshYearDetails(void *);
 extern void *Season_GetUserTeam(void);
@@ -518,24 +514,24 @@ int SeasonSceneConfig_ContainsScene(s32 *arg0, s32 arg1);
 
 #pragma dont_inline on
 
-extern void Screen_RunState(void);
-extern void Screen_WaitFiles(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_Suspend(void);
-extern void Screen_Resume(void);
+extern void Screen_RunState(void *);
+extern void Screen_WaitFiles(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_Resume(void *);
 extern void fn_1_14344(void);
 extern void fn_1_14340(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14338(void);
 extern void fn_1_14334(void);
 extern void fn_1_14330(void);
-extern void fn_1_14320(void);
-extern void Screen_GoToNextScene(void);
+extern s32 fn_1_14320(void *);
+extern void Screen_GoToNextScene(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_10CA0(void);
-extern void Screen_ForgetChild(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
+extern void *fn_1_10CA0(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
 
 extern void *lbl_1_data_148E70[62];
 
@@ -1014,7 +1010,7 @@ extern void *Season_GetToday(void);
 extern s32 Schedule_HasTeamGame(void *, void *);
 extern void *Season_GetCalendar(void);
 extern s32 Season_IsRuleDay(void *, s32, void *);
-s32 SeasonSceneAudio_TryPlayHomeMusic(void) {
+s32 SeasonSceneAudio_TryPlayHomeMusic(void *arg0) {
     void *p;
     void *q;
     if (Match_IsSeasonMode() != 0 && Season_GetPlayStyle() != 2) {
@@ -1335,19 +1331,19 @@ extern "C" void YearStatsMenu_HandleYearDetails(void *arg0) {
         YearStatsMenu_SetStep(arg0, 0);
     }
 }
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -1721,11 +1717,11 @@ void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
 void CursorFrame_SetKind(void *, s32);
 void CursorFrame_SetSizeVector(void *, Rect_565F8C);
 void NumberText_SetAlign(void *, s32);
-void *SeasonTeamCell_New(void *, s32, s32);
+void *SeasonTeamCell_New(void *, s32, u8);
 void SeasonTeamCell_PlaceAt(void *, void *);
 void SeasonTeamCell_SetTeam(void *, void *, s32, s32);
 void SeasonMessagePanel_SetCharacter(void *, s32);
-void SeasonMessagePanel_SetMessageText(void *, void *);
+void *SeasonMessagePanel_SetMessageText(void *, void *);
 void *Text_GetSeasonText(s32, s32);
 }
 #pragma fp_contract off

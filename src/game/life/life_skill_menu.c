@@ -19,9 +19,13 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "engine/file/file_data.h"
+#include "game/season/ui/season_gauge.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-extern "C" void fn_1_14348(void *);
+extern "C" void fn_1_14348(void);
 extern "C" void SeasonScreen_Refresh(void *);
 struct VObj4129D4 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -70,8 +74,6 @@ void *Screen_GetLayer(void *, s32);
 struct Rod29D90Ent { s32 unk0; s32 unk4; s32 unk8; };
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
 void LifeSkillGrid_NextPlace(f32 *arg0, u8 arg1, f32 *arg2, u8 *arg3, u8 *arg4, f32 arg5, f32 arg6);
-void Math_ClearVec4(void *);
-void Layout_LoadPoint(void *, s32, s32);
 void Pane_SetPos(void *, void *);
 void fn_1_17308(void *);
 void Screen_SetState(void *, s32);
@@ -351,11 +353,6 @@ typedef struct Pos412C24 { Vec412C24 a, b, c; } Pos412C24;
 /* Builds the bars of the seven skills with the experience of each one. */
 void LifeSkillMenu_BuildSkillBars(u8 *self, void *arg1) {
     void *LifeSkillGrid_Init(void *arg0);
-    s32 SeasonGauge_SetBarVisible();
-    s32 SeasonGauge_IsBarVisible();
-    s32 SeasonGauge_SetValue();
-    s32 SeasonGauge_SetWidth();
-    s32 SeasonGauge_New();
     s32 Life_GetSkillExp();
     Pos412C24 pos;
     Vec412C24 d;
@@ -414,7 +411,6 @@ typedef struct S412EF8 { u8 pad[0x2dac]; void *tex; s32 count; void **list; u8 p
 /* Builds the nine hobbies and greys those the player cannot do yet. */
 void LifeSkillMenu_BuildHobbies(u8 *arg0, void *arg1) {
     void *LifeSkillGrid_Init(void *arg0);
-    void *FileData_LoadPalette(s32, s32);
     s32 LifeHobby_HasWhatItNeeds(s32);
     void Picture_SetPalettes(void *, void *);
     u32 i;
@@ -446,7 +442,7 @@ void LifeSkillMenu_BuildHobbies(u8 *arg0, void *arg1) {
 }
 #pragma opt_common_subs reset
 
-extern u32 Life_GetNickname(void);
+extern s32 Life_GetNickname(void);
 void *LifeSkillMenu_FindPicture(u8 *, u32, u32);
 #pragma dont_inline on
 /* Draws the player's nickname on the sheet. */
@@ -713,8 +709,6 @@ typedef struct O413C6C { u8 d[0x100]; } __attribute__((aligned(16))) O413C6C;
 /* Works out how high the mark of the rank goes by the player's points. */
 void LifeSkillMenu_CalcRankMark(void *out, s32 level) {
     u8 *LifeSkillMenu_GetRankRow(u32);
-    void Math_CopyVec4_F118(void *, void *);
-    f32 Pane_GetY(void *);
     struct Vec16 top;
     struct Vec16 bottom;
     struct Vec16 pos;
@@ -787,20 +781,20 @@ u8 *LifeSkillMenu_GetRankRow(u32 arg0) {
 }
 #pragma opt_propagation reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

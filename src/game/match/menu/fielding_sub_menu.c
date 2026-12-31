@@ -20,13 +20,14 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/match/announcer.h"
+#include "game/ui/batter_grade_row.h"
 
 #pragma cplusplus on
 extern "C" s16 PlayerPlate_GetHeight(void);
 #pragma cplusplus reset
 extern u8 *Match_GetChangeState(void);
-extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, s32);
 
 typedef struct Unk24E004 {
     void* unk0;
@@ -50,7 +51,7 @@ extern void CursorFrame_SetStill(void *, s32);
 
 extern void *lbl_1_data_645E4[];
 
-extern void Pane_SetPos(void *);
+extern void Pane_SetPos(void *, void *);
 
 #pragma auto_inline off
 
@@ -290,7 +291,6 @@ extern void (Pane_SetPos)(void *);
 
 #pragma cplusplus reset
 
-extern void Layout_LoadPoint(void *, s32, s32);
 
 #pragma dont_inline on
 
@@ -449,7 +449,6 @@ extern "C" Unk24EC24Sub *PlayerRow_GetPlate(void *);
 extern "C" void *PlayerRow_GetFormIcon(void *);
 
 extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" s32 DefenseSubMenu_SelectOption(Unk248778 *arg0, s32 arg1);
 
 #pragma cplusplus reset
 #pragma opt_propagation off
@@ -465,7 +464,7 @@ s32 ListCursor_GetIndex(void *);
 #pragma cplusplus on
 
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
-extern "C" s32 Screen_GetLayer(...);
+extern "C" s32 Screen_GetLayer(void *, s32);
 typedef f32 V248BAC[4] __attribute__((aligned(16)));
 
 extern "C" {
@@ -515,7 +514,7 @@ extern int Match_GetRowMark(void *, int);
 #pragma always_inline on
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern u8 Match_IsDhUsed(void);
+extern s32 Match_IsDhUsed(void);
 extern u8 Match_GetRowPlayerIndex(void *, u8);
 
 #pragma inline_depth reset
@@ -523,16 +522,16 @@ extern u8 Match_GetRowPlayerIndex(void *, u8);
 #pragma always_inline reset
 
 extern u8 Match_GetRowPlayerIndex(void *, u8);
-extern u8 Match_IsDhUsed(void);
+extern s32 Match_IsDhUsed(void);
 
-extern u8 Match_IsDhUsed(void);
+extern s32 Match_IsDhUsed(void);
 extern u8 Match_GetRowPlayerIndex(void *, u8);
 #define SW24C590(a, b) { u8 tmp = (a); (a) = (b); (b) = tmp; }
 
 #pragma always_inline on
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern u8 Match_IsDhUsed(void);
+extern s32 Match_IsDhUsed(void);
 extern u8 Match_GetRowPlayerIndex(void *, u8);
 
 #pragma inline_depth reset
@@ -551,7 +550,7 @@ extern u8 Match_GetRowPlayerIndex(void *, u8);
 #pragma opt_propagation reset
 
 extern void *Match_GetFieldingTeam(void);
-extern int Lineup_CountStarters();
+extern u8 Lineup_CountStarters(u8 *);
 extern u8 Match_GetRowPosition(void *, u8);
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -763,12 +762,10 @@ public:
     virtual void vF4();
 };
 extern "C" void *Match_GetFieldingTeam(void);
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void *fn_1_10D1C(void);
-extern "C" u8 Match_IsDhUsed(void);
+extern "C" s32 Match_IsDhUsed(void);
 extern "C" void *LineupColumn_New(void *, void *, s32, s32);
-extern "C" void *LineupColumn_GetSecondPicture(void *);
 extern "C" void *PlayerRow_New(void *, void *, s32, s32);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" s32 lbl_1_data_645E0[];
@@ -851,13 +848,12 @@ extern "C" void FieldingSubMenu_BuildParts(u8 *self) {
 #pragma cplusplus reset
 
 extern "C" s32 ListCursor_DisableEntry(...);
-extern "C" s32 fn_1_82174(...);
+extern "C" void fn_1_82174(void *, s32);
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
-extern "C" s32 Screen_GetLayer(...);
-extern "C" s32 Match_GetRules(...);
+extern "C" s32 Screen_GetLayer(void *, s32);
+extern "C" void *Match_GetRules(void);
 typedef f32 V24E754[4] __attribute__((aligned(16)));
 class O24E754 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-extern "C" void DefenseSubMenu_SetResetEnabled(Unk24DEB0 *arg0, s32 arg1);
 /* Builds the top navigation tabs for the fielding sub screen, hiding bullpen if disabled by rules. */
 extern "C" void FieldingSubMenu_BuildTopButtons(u8 *self) {
     V24E754 v[6];
@@ -1018,7 +1014,6 @@ extern "C" void FieldingSubMenu_FillBenchRow(void *arg0, Unk2472D4Sub *arg1, voi
     FormIcon_SetPicture(PlayerRow_GetFormIcon(arg1), c);
 }
 
-extern "C" int LineupPick_IsActive(u8 *);
 
 /* Undoes fielding and bullpen substitutions and resets the bench list scroll position. */
 extern "C" void FieldingSubMenu_ResetChanges(Unk248778 *arg0) {
@@ -1031,16 +1026,12 @@ extern "C" void FieldingSubMenu_ResetChanges(Unk248778 *arg0) {
     DefenseSubMenu_SetResetEnabled((Unk24DEB0 *)arg0, 0);
     arg0->unkEC();
 }
-extern "C" int LineupPick_GetIndex(void *);
-extern "C" int LineupPick_GetColumn(void *);
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V24ED48;
 extern "C" {
-extern "C" void Math_CopyVec4_F118();
-extern "C" void CursorFrame_SetSize();
-extern "C" void CursorFrame_SetSizeKind();
+extern "C" void CursorFrame_SetSize(void *, f32, f32);
+extern "C" void CursorFrame_SetSizeKind(void *, s32);
 extern "C" void LineupColumn_GetPlate();
 extern "C" void LineupColumn_GetPositionBadge();
-extern "C" void FielderMenu_RefreshCards();
 }
 class O24ED48 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 class L24ED48 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void *v14(s32); virtual void v18(); virtual void v1C(s32); };
@@ -1113,8 +1104,6 @@ extern "C" void FieldingSubMenu_DrawCursor(u8 *self) {
 #pragma opt_optimizecontrolflow reset
 
 extern "C" void ListCursor_SetIndex(void *, s32);
-extern "C" int LineupPick_IsActive(u8 *);
-extern "C" int LineupPick_GetColumn(void *);
 /* Moves the cursor up within the starters, positions, or scrollable bench list on the fielding sub screen. */
 extern "C" void FieldingSubMenu_MoveUp(Unk24E0DC *arg0) {
     s32 old = arg0->unk31A8;
@@ -1389,7 +1378,6 @@ extern "C" void FieldingSubMenu_PressAccept(u8 *obj) {
     ((C24F7B0 *)obj)->vF0();
 }
 
-extern "C" int LineupPick_GetIndex(void *);
 extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" u8 Match_GetRowPlayerIndex(void *, u8);
 #pragma opt_common_subs off
@@ -1526,21 +1514,20 @@ extern "C" void FieldingSubMenu_ClampBenchCursor(Unk24E0DC *arg0) {
 
 #pragma opt_common_subs reset
 
-extern "C" void DefenseSubMenu_UpdateTopButtons(void);
-extern "C" void FielderMenu_EndScroll(void);
-extern "C" void FielderMenu_UpdateList(void);
-extern "C" void LineupMenu_BuildParts(void);
-extern "C" void LineupMenu_GetTeam(void);
-extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_14320(void);
+extern "C" void FielderMenu_EndScroll(void *);
+extern "C" void FielderMenu_UpdateList(void *);
+extern "C" void LineupMenu_BuildParts(void *);
+extern "C" u8 LineupMenu_GetTeam(void *);
+extern "C" void LineupMenu_UpdateSheet(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void *fn_1_10CA0(void *);
+extern "C" s32 fn_1_14320(void *);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -1551,8 +1538,8 @@ extern "C" void fn_1_14348(void);
 const f32 lbl_1_rodata_204CC[5] = { 197.0f, 111.0f, 322.0f, 390.0f, 10.0f };
 s32 lbl_1_data_645E0[1] = { 0x4000062c };
 
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_RunState(void);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_RunState(void *);
 void *lbl_1_data_645E4[85] = {
     0, 0, (void *)FieldingSubMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)FieldingSubMenu_Release, (void *)FieldingSubMenu_Init, (void *)Screen_AreFilesReady,

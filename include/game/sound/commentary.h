@@ -91,6 +91,10 @@ s32 fn_1_1956C4(void *);
 u32 fn_1_195818(u32);
 s32 fn_1_195884(u32);
 u32 fn_1_1958EC(u32);
+void *fn_1_188724(void *);
+void fn_1_18872C(void *, void *);
+void fn_1_188880(void *, void *);
+u32 Player_GetSeasonHittingStreak(u16);
 
 #ifdef __cplusplus
 }

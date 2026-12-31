@@ -25,15 +25,15 @@ struct V1CE0EC { virtual ~V1CE0EC(); };
 #pragma cplusplus on
 struct V1B2C8C { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 #pragma cplusplus reset
-extern void ListCursor_MoveLeft(void *);
-extern void ListCursor_MoveRight(void *);
+extern s32 ListCursor_MoveLeft(void *);
+extern s32 ListCursor_MoveRight(void *);
 extern s32 ListCursor_GetIndex(void *);
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 
 extern u8 *gMatch;
-extern void ListCursor_Destroy(void *, int);
+extern void *ListCursor_Destroy(void *, s32);
 #pragma cplusplus on
 struct fn_1_1C50C8_child {
     virtual void vf08();
@@ -53,7 +53,7 @@ extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 
 
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Create(void *);
 
 #pragma dont_inline on
 
@@ -249,8 +249,8 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Fade_StartUncover(void);
-extern "C" void Fade_StartTo(f32);
+extern "C" s32 Fade_StartUncover(void);
+extern "C" s32 Fade_StartTo(f32);
 extern "C" void Fade_SetFrames(s32);
 extern "C" f32 Fade_GetOpacity(void);
 #pragma dont_inline on
@@ -323,8 +323,8 @@ extern "C" f32 Fade_GetOpacity(void);
 
 extern f32 Fade_GetOpacity(void);
 extern void Fade_SetFrames(s32);
-extern void Fade_StartTo(f32);
-extern void Fade_StartUncover(void);
+extern s32 Fade_StartTo(f32);
+extern s32 Fade_StartUncover(void);
 
 extern u8 lbl_1_bss_BA58[232];
 
@@ -644,16 +644,16 @@ extern "C" const s16 lbl_1_rodata_17D40[5][4][2];
 
 #pragma cplusplus reset
 
-extern void StepState_Destroy(void *, int);
-extern void MenuScreen_Destroy(void *, int);
+extern s32 *StepState_Destroy(void *, s32);
+extern void *MenuScreen_Destroy(void *, s32);
 #pragma cplusplus on
 class VDel1D704C { public: virtual void vf08(s32); };
 #pragma cplusplus reset
 extern void *MenuScreen_Create(void *);
 extern f32 Fade_GetOpacity(void);
 extern void Fade_SetFrames(s32);
-extern void Fade_StartTo(f32);
-extern void Fade_StartUncover(void);
+extern s32 Fade_StartTo(f32);
+extern s32 Fade_StartUncover(void);
 extern void *lbl_1_data_49010[];
 extern const f32 lbl_1_rodata_17D98;
 
@@ -763,13 +763,13 @@ void SuccessSaveMenu_StopCard(u8 *arg0) {
     PlayerSheet_SetInputLocked(*(void **)(arg0 + 0x2ca4), 1);
 }
 #pragma cplusplus on
-extern "C" s32 CursorFrame_FitPictureFromFile(...);
+extern "C" void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern u32 lbl_1_data_48F70[];
 extern "C" void Screen_FinishHelpBar(void *);
 extern "C" void Screen_ClearHelpBar(void *);
-extern "C" s32 PlayerSaveList_StartSave(...);
+extern "C" void PlayerSaveList_StartSave(void *, s32);
 extern "C" void CursorFrame_SetStill(void *, s32);
-extern "C" s32 Screen_Update(...);
+extern "C" void Screen_Update(void *);
 /* Reads the buttons: save the player, see his password or leave. */
 extern "C" void SuccessSaveMenu_ReadButtons(void *arg0) {
     class V {
@@ -932,7 +932,7 @@ extern "C" void SuccessSaveMenu_UpdateQuestion(void *arg0) {
 extern "C" void fn_1_E5030(void *, s32, s32);
 extern "C" void *PlayerSheet_CreateIn(void *, s32);
 extern "C" void *PlayerSheet_GetNode(void *);
-extern "C" void PlayerSheet_SetPos(void *, f32, f32);
+extern "C" void *PlayerSheet_SetPos(void *, f32, f32);
 extern "C" void PlayerSheet_ShowPlayer(void *, void *);
 extern "C" void PlayerSheet_GoToOwnPage(void *);
 extern "C" void *PasswordGrid_New(s32);
@@ -1010,23 +1010,23 @@ void fn_1_1D7B90(void) {
 #pragma cplusplus on
 #pragma cplusplus reset
 
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_Init(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_E4D1C(void);
+extern "C" void MenuScreen_BuildBackground(void *);
+extern "C" void MenuScreen_BuildParts(void *);
+extern "C" void MenuScreen_CompilePictures(void *);
+extern "C" void MenuScreen_HideSheet(void *);
+extern "C" void MenuScreen_Init(void *);
+extern "C" void MenuScreen_OpenSheet(void *);
+extern "C" void MenuScreen_ShowSheet(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void fn_1_E4D1C(void *);
 u32 lbl_1_data_48F70[3] = { 0x40020A58, 0x40020AA0, 0x40020AE8 };
 u16 lbl_1_data_48F7C[74] = {
     240, 265, 270, 252, 273, 256, 255, 0, 222, 269, 256, 252, 271, 256, 255, 0, 235, 263, 252, 276, 256, 269, 0,

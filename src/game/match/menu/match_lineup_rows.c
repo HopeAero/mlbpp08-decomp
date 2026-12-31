@@ -13,6 +13,7 @@
 #include "game/model/model_files.h"
 #include "game/profile/profile_match.h"
 #include "game/roster/pitch_chart.h"
+#include "engine/math/mtx.h"
 
 #pragma cplusplus on
 class Cls25AF94 {
@@ -38,14 +39,13 @@ static inline void SafeDelete25BB70(VDel25BB70 *&p) {
 #pragma cplusplus reset
 
 extern void *lbl_1_data_650F0[];
-extern void MenuBatterModel_Create(void *);
-extern void Model_CreateBall(void *);
-extern void MenuPitcherAnim_Create(void *);
+extern void *MenuBatterModel_Create(void *);
+extern void *Model_CreateBall(void *);
 extern void MenuBatterModel_Init(void *, s32);
 extern void Model_SetLoadsOwnFiles(void *, s32);
 extern void Model_SetFieldRole(void *, s32);
 extern void Anim_SetMoverMirrored(void *, s32);
-extern void MenuBall_Init(void *, s32, s32);
+extern s32 MenuBall_Init(void *, s32, s32);
 extern void MenuBall_SetShadowHeight(void *, f32);
 #pragma cplusplus on
 struct Unk25B084Src { u8 pad[0x5E]; u16 unk5E; };
@@ -63,7 +63,6 @@ public:
     Unk25B084Src *unk2628;
 };
 extern "C" void fn_1_25B158(void *, s32);
-extern "C" void MenuPitcherAnim_StartThrowing(void *);
 
 #pragma cplusplus on
 /* Creates one of the two players shown in the small 3D scene of the field positions, with his ball. */
@@ -113,7 +112,6 @@ extern "C" void Mtx_ScaleColumnsXYZ(void *, f32, f32, f32);
 extern "C" void MenuBall_SetTransform(void *, void *);
 extern "C" void MenuBall_SetVisible(void *, s32);
 extern "C" void MenuBall_SetShadowOn(void *, s32);
-extern "C" void Mtx_GetTranslation(void *, void *);
 extern "C" void MenuBall_SetPosition(void *, void *);
 extern "C" void fn_1_25B158(void *arg0, s32 arg1) {
     u8 b[0x10] __attribute__((aligned(16)));
@@ -143,22 +141,17 @@ extern "C" void fn_1_25B158(void *arg0, s32 arg1) {
     }
 }
 #pragma cplusplus reset
-extern void MenuPitcherAnim_Update();
-extern void MenuPitcherAnim_IsFormReady();
 extern void Look_DressForMatch();
-extern void Look_GetGloveModel();
-extern void MenuBall_Move();
-extern void MenuBall_SetRotation();
-extern void MenuBall_Rotate();
-extern void Model_SetGloveColor();
-extern void Model_SetAccessory1();
-extern void Model_SetAccessory2();
-extern void Model_DressPlayer();
-extern void MenuBatterModel_SetSide();
-extern void Anim_SetFrame();
-extern void ModelFiles_LoadCrewFace();
-extern void ModelFiles_LoadCrewUniform();
-extern void ModelFiles_IsCrewUniformReady();
+extern s32 Look_GetGloveModel(void *);
+extern void MenuBall_Move(void *, s32);
+extern void MenuBall_SetRotation(void *, s32);
+extern void MenuBall_Rotate(void *, s32);
+extern void Model_SetGloveColor(void *, s32);
+extern void Model_SetAccessory1(void *, s32);
+extern void Model_SetAccessory2(void *, s32);
+extern void Model_DressPlayer(u8 *);
+extern void MenuBatterModel_SetSide(void *, s32);
+extern void Anim_SetFrame(void *, s32, s32, f32);
 extern void PitchingForm_GetKind();
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -181,7 +174,6 @@ const T025B288 lbl_1_rodata_20718 = { { -0.16f, -0.13f, -0.075f, 0.1f } };
 #define W(o) (*(s32 *)(self + (o)))
 #define O25 (self + 0x25A4)
 void Anim_SetMoverMirrored(void *, s32);
-void MenuPitcherAnim_StartThrowing(void *);
 void fn_1_25B158(void *arg0, s32 arg1);
 void MenuBall_SetShadowOn(void *, s32);
 void MenuBall_SetShadowHeight(void *, f32);
@@ -302,14 +294,14 @@ void fn_1_25B288(u8 *self) {
 #pragma dont_inline reset
 #pragma inline_depth(smart)
 
-extern void DressedModel_IsShadowOn(void);
-extern void MenuBatterModel_SetShadowDirection(void);
-extern void MenuBatterModel_SetShadowHeight(void);
-extern void MenuBatterModel_SetShadowVisible(void);
-extern void MenuBatterModel_SetVisible(void);
-extern void Model_IsVisible(void);
-extern void Model_Refresh(void);
-extern void Node_Update(void);
+extern u8 DressedModel_IsShadowOn(u8 *);
+extern void MenuBatterModel_SetShadowDirection(void *, s32);
+extern void MenuBatterModel_SetShadowHeight(void *, f32);
+extern void MenuBatterModel_SetShadowVisible(void *, s32);
+extern void MenuBatterModel_SetVisible(void *, s32);
+extern s32 Model_IsVisible(void *);
+extern void Model_Refresh(u8 *);
+extern void Node_Update(void *);
 void *lbl_1_data_650F0[24] = {
     0, 0, (void *)BullpenPitcherModel_Destroy, (void *)Node_QueryType, (void *)MenuBatterModel_SetVisible,
     (void *)Model_Refresh, (void *)Node_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt,

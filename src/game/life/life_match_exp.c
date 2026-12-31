@@ -7,6 +7,8 @@
 #include "game/life/life_club_icons.h"
 #include "game/life/life_day_plan.h"
 #include "game/life/life_player.h"
+#include "game/life/life_growth_extra.h"
+#include "game/quick_play/mini_match_pitch.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -353,13 +355,11 @@ typedef struct Points_49F048 {
     s16 zone[9];        /* 0x90, the nine zones of the plate */
 } Points_49F048;
 extern "C" {
-extern s32 LifeGrowth_GetPhase(u8, s32);
 extern s32 Life_GetGrowthType(void);
 extern s32 Life_GetBatterType(void);
 extern s32 Life_GetPitcherType(void);
 extern void *Life_GetDayExp(void);
 extern void Life_AddEnergy(s8);
-extern s32 Ability_GetLetter(s32, u32);
 }
 
 static inline void AddPitch_49F048(Points_49F048 *total, u8 kind, s16 points) { total->pitch[kind] += points; }

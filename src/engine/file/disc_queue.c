@@ -2,8 +2,19 @@
 #include "common.h"
 #include "engine/2d/picture.h"
 #include "engine/2d/picture_group.h"
-#include "engine/file/disc_queue.h"
 #include "engine/file/surf.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 *DiscQueue_Get(void);
+s32 DiscQueue_Update(void *);
+void Node_Attach(void *, void *);
+void Node_Detach(void *);
+void Node_InsertAt(void *, void *, s32);
+#ifdef __cplusplus
+}
+#endif
 
 typedef struct Entry80233B80 {
     volatile s32 state;
@@ -1649,7 +1660,6 @@ typedef struct Surf8000A594 {
     SurfPair8000A594 pairB;
 } Surf8000A594;
 void *Memory_NewArrayInHeap(s32, s32);
-void *Surf_Init(Surf8000A594 *, s32, s32, s32, s32, u32);
 #pragma push
 #pragma use_lmw_stmw on
 s32 Surf_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -1663,7 +1673,6 @@ s32 Surf_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma optimize_for_size off
 #pragma opt_common_subs off
 #pragma dont_inline off
-void *Surf_Init(Surf8000A594 *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u32 count);
 #pragma pop
 
 void Surf_SetQuadCount(s16 *p, MeshCount80009708 value);

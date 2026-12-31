@@ -18,6 +18,8 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/roster/player_sheet.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState lbl_1_bss_EAE0;
 #define MS_I (lbl_1_bss_EAE0.i)
@@ -49,10 +51,10 @@ struct VObj296FE0 { virtual void vf08(s32 flag); };
 extern void *lbl_1_data_6E610[];
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
 #pragma cplusplus on
-extern "C" int Screen_SetState(void *, s32);
+extern "C" void Screen_SetState(void *, s32);
 #pragma cplusplus reset
 extern void ListCursor_SetIndex(void *, s32);
-void *Match_GetPracticeOptions(int);
+s8 *Match_GetPracticeOptions(s32);
 void Match_SetOptionPreset(int, int);
 static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
@@ -87,7 +89,7 @@ static inline void ClearWork_29509C(void) {
     memset(gMiniMatch + 0xCA0, 0, 2);
 }
 #pragma pop
-extern s32 Picture_Load(void *, s32, s32);
+extern void Picture_Load(void *, s32, s32);
 extern u8 *gGameState;
 #pragma cplusplus on
 extern "C" {
@@ -470,14 +472,12 @@ static u8 *B296;
 #pragma use_lmw_stmw reset
 
 void *PracticeRulesMenu_Create(void *arg0) {
-    extern void ListCursor_Create(void *);
+    extern void *ListCursor_Create(void *);
     extern void __construct_array(void *, void *, void *, s32, s32);
     extern void *Picture_Create(void *);
     extern void *Picture_Destroy(void *, s32);
     extern u8 *Match_GetPracticeSettings(void);
     extern void ListCursor_SetOrientation(void *, s32);
-    extern void ListCursor_SetVerticalMode(void *, s32);
-    extern void ListCursor_SetHorizontalMode(void *, s32);
     u8 *self = (u8 *)arg0;
     u8 *p;
 
@@ -523,7 +523,7 @@ void *PracticeRulesMenu_Create(void *arg0) {
 extern "C" void *PracticeRulesMenu_Destroy(void *arg0, s32 arg1) {
     extern void __destroy_arr(void *, void *, s32, s32);
     extern void *Picture_Destroy(void *, s32);
-    extern void ListCursor_Destroy(void *, s32);
+    extern void *ListCursor_Destroy(void *, s32);
     u8 *self = (u8 *)arg0;
     u32 off;
     s32 i;
@@ -678,17 +678,17 @@ extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 ListCursor_GetIndex(void *);
-extern void ListCursor_MoveUp(void *);
-extern void ListCursor_MoveDown(void *);
+extern s32 ListCursor_MoveUp(void *);
+extern s32 ListCursor_MoveDown(void *);
 extern void ListCursor_SetIndex(void *, s32);
 extern u8 *Match_GetPracticeSettings(void);
-extern Bits297E7C *Match_GetRules(void);
-extern void *Match_GetPracticeOptions(int);
-extern int Screen_SetState(void *, s32);
+extern void *Match_GetRules(void);
+extern s8 *Match_GetPracticeOptions(s32);
+extern void Screen_SetState(void *, s32);
 extern Pos297234 *Layout_GetPlace(s32, u32);
 extern void HelpBox_SetText(void *, void *);
 extern void Picture_SetAutoPos(void *, s32);
-extern s32 Picture_Load(void *, s32, s32);
+extern void Picture_Load(void *, s32, s32);
 extern void Picture_SetPalettes(void *, void *);
 }
 s32 optionCount_6E480[6] = { 5, 2, 2, 2, 3, -1 };
@@ -837,7 +837,7 @@ void PracticeRulesMenu_Refresh(void) {
 
 void Screen_UpdateLeave(void);
 u8 *Match_GetPracticeSettings(void);
-Bits297E7C *Match_GetRules(void);
+void *Match_GetRules(void);
 void PracticeRulesMenu_StartLeave(void) {
 }
 
@@ -869,7 +869,6 @@ typedef struct {
 } S297930;
 extern void *Screen_GetLayer(void *, s32);
 extern void *HelpBox_New(void *, s32, s32);
-extern void HelpBox_SetLines(void *, s32);
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern void Screen_AddHelpButtonPicture(void *, s32, s32);
 extern void Screen_AddHelpButton(void *, s32, s32);
@@ -967,19 +966,19 @@ void PracticeRulesMenu_ResetSettings(void) {
     p[0xE] = 1;
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

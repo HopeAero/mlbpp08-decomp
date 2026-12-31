@@ -208,7 +208,7 @@ struct SeqVecRef {
 class VObj108C00 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
 extern s32 Pane_SetRoot(void *);
-extern void Pane_Destroy(void*, int);
+extern void *Pane_Destroy(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -234,7 +234,7 @@ extern void Pane_Destroy(void*, int);
 #pragma scheduling on
 
 #pragma scheduling off
-extern void Pane_Destroy(void*, int);
+extern void *Pane_Destroy(void *, s32);
 
 #pragma scheduling on
 
@@ -336,7 +336,7 @@ static inline f32 *Vec4f_SetX101808(f32 *v, f32 x, const f32 *k) {
 
 #pragma cplusplus reset
 
-extern void Pane_Destroy(void *, int);
+extern void *Pane_Destroy(void *, s32);
 #pragma scheduling on
 
 #pragma scheduling reset
@@ -383,7 +383,7 @@ extern void Pane_Destroy(void *, int);
 #pragma opt_common_subs reset
 
 #pragma cplusplus on
-extern "C" void Pane_Destroy(void *, int);
+extern "C" void *Pane_Destroy(void *, s32);
 #pragma scheduling on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -621,7 +621,7 @@ void AcceptPrompt_Update(s32 arg0) {
     Pane_SetScaleY((void*)(arg0 + 0x40), scale);
 }
 
-s32 AcceptPrompt_SetRoot(void* arg0) {
+s32 AcceptPrompt_SetRoot(void* arg0, s32 arg1) {
     return Pane_SetRoot((u8*)arg0 + 0x40);
 }
 
@@ -647,7 +647,7 @@ void AcceptPrompt_SetPos(s32 arg0) {
 }
 
 extern s32 Node_SetDrawPassTree(void*);
-s32 AcceptPrompt_SetDrawPass(void* arg0) {
+s32 AcceptPrompt_SetDrawPass(void* arg0, s32 arg1) {
     return Node_SetDrawPassTree((u8*)arg0 + 0x40);
 }
 

@@ -16,6 +16,8 @@ void Defense_GoToDugout(void);
 void Defense_ResetAfterHomeRun(void);
 void Defense_ReleaseSpareFielders(void);
 void Fielder_ReturnToPosition(u8);
+void Fielder_UpdatePlan(s32);
+void CpuField_MoveStick(s32);
 
 #ifdef __cplusplus
 }

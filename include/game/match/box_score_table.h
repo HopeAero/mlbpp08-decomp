@@ -18,6 +18,11 @@ s32 BoxScoreTable_SwitchTeam(void);
 void BoxScoreTable_BuildFrame(void *);
 void BoxScoreTable_UpdateScroll(u8 *);
 void *BoxScoreTable_CreateDashes(void *, void *, f32, f32);
+void BoxScoreTable_PlaceTable(void *);
+void BoxScoreTable_ScrollUp(void *);
+void BoxScoreTable_ScrollDown(void *);
+void BoxScoreTable_ScrollRight(void *);
+void BoxScoreTable_ScrollLeft(void *);
 
 #ifdef __cplusplus
 }

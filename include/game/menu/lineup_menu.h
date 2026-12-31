@@ -20,6 +20,7 @@ void *LineupMenu_AppendTeamLogoFile(void *, void *);
 s32 LineupMenu_GetTeamLogo(void *);
 u8 Condition_GetInjuryType(u32 *);
 void *PitcherMenu_New(void *);
+void *LineupMenu_GetCardSlot(void *, s32);
 
 #ifdef __cplusplus
 }

@@ -27,6 +27,12 @@
 #include "game/season/trade.h"
 #include "game/season/ui/award_display.h"
 #include "game/ui/number_text.h"
+#include "engine/2d/picture_group.h"
+#include "engine/model/skin_model.h"
+#include "game/roster/packed_player.h"
+#include "game/roster/player_pack.h"
+#include "game/ui/batter_grade_row.h"
+#include "game/ui/player_plate_name.h"
 
 extern void *fn_1_4DF194(u8 *);
 extern void *fn_1_4DF2E8(void *);
@@ -48,10 +54,9 @@ extern void *LifeSaveSummary_Clear(Bits4E0460 *);
 extern s32 Match_IsLifeMode(void);
 extern u8 Player_GetAptitude(void *, s32);
 typedef struct Elem4E0600 { s32 a; s32 b; u16 c; s32 d; u16 e; u8 f; u8 g; } Elem4E0600;
-extern void LifeCareer_Copy(void *, void *);
 extern void *LifeContactBook_Get(void);
 extern s32 LifeContactBook_GetCount(void *);
-extern Elem4E0600 *LifeContactBook_GetAt(void *, s32);
+extern void *LifeContactBook_GetAt(void *, s32);
 extern void LifeData_StoreContact(Elem4E0600 *__restrict, Elem4E0600 *__restrict);
 typedef struct {
     u32 pad : 16;
@@ -176,7 +181,6 @@ extern s32 lbl_1_data_14112C[];
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void SeasonDataBase_Create(void *);
 extern void *LifeData_ClearCareer(void *);
 typedef struct {
     u8 unk0[0x18];
@@ -200,8 +204,7 @@ void *LeagueData_Clear(void *arg0);
 s32 fn_1_4DFC64(s32 arg0);
 s32 PlayerSeasonData_Create(s32 arg0);
 s32 fn_1_4DFD44(s32 arg0);
-extern void Life_ClearCareer(void *);
-extern void LifeCareer_Create(void *);
+extern void *Life_ClearCareer(void *);
 extern void *lbl_1_data_14141C[];
 
 #pragma cplusplus on
@@ -215,7 +218,6 @@ void (LifeTraitPanel_StartScroll)(u8 *arg0);
 #pragma cplusplus on
 #pragma fp_contract off
 extern "C" {
-s32 Math_ClearVec4(...);
 }
 extern "C" void LifeData_CreateParts(void *arg0);
 extern "C" void LifeData_DescribeParts(void);
@@ -227,20 +229,13 @@ extern "C" void *PlayerPlate_Destroy(u8 *arg0, s32 arg1);
 extern "C" void PlayerPlate_ShowInfo(u8 *arg0);
 extern "C" s32 PlayerPlate_ShowPackedPlayer(u8 *arg0);
 extern "C" s32 PlayerPlate_ShowPlayer(u8 *arg0);
-extern "C" void Season_SetupLeague(void);
 extern "C" void fn_1_4DFF84(void *arg0);
 extern "C" void fn_1_4DFF88(void *arg0);
 extern "C" void fn_1_4E02CC(void *arg0);
 extern "C" void fn_1_4E16C0(void);
-extern "C" void fn_1_63ADCC(void);
-extern "C" void fn_1_63AE48(void);
-extern "C" void SeasonDataBase_StepMarkLoaded(void);
-extern "C" void SeasonDataBase_StepWaitReady(void);
-extern "C" void SeasonDataBase_CopyStartingData(void);
-extern "C" void SeasonDataBase_AfterLoad(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 
 #pragma fp_contract reset
 #pragma cplusplus reset
@@ -658,7 +653,7 @@ void *AllStarData_Clear(u8 *arg0) {
 extern void *PostseasonData_Destroy(void *, int);
 extern void SeasonState_Clear(void *);
 extern void LifeSettings_Create(void *);
-extern void LifeTeamState_Create(void *);
+extern void *LifeTeamState_Create(void *);
 extern void LifeDifficulty_ClearRecord(void *);
 /* Leaves empty a place in a team of the All-Star Game. */
 void *AllStarPlayer_Clear(void *arg0) {
@@ -801,7 +796,6 @@ void *PlayerSeasonData_Clear(void *p) {
 
 extern void *memset(void *, int, u32);
 extern void *LifeSeason_DestroyState(void *, s32);
-extern void *SeasonDataBase_Destroy(void *, s32);
 void *fn_1_4DFD74(void *arg0);
 s32 fn_1_4DFD44(s32 arg0) {
     fn_1_4DFD74((void *)arg0);
@@ -870,7 +864,7 @@ void *LifeData_Get(void) {
 }
 
 Unk8003E330* LifePlayerTables_Create(Unk8003E330* arg0);
-extern void LifeContactBook_Create(void);
+extern void *LifeContactBook_Create(void);
 /* Makes what the data of MLB Life need: the tables of players and the contacts. */
 void LifeData_CreateParts(void *arg0) {
     Unk8003E330 *p;
@@ -901,7 +895,6 @@ void LifeData_CloseContacts(void) {
 
 extern const f32 lbl_1_rodata_2FAB8[];
 extern void SeasonDataBase_DescribeParts(void);
-extern void fn_1_63B798(void *, f32);
 extern void fn_1_63B7A0(void *, f32, void *);
 extern void fn_1_63B7B0(void *, f32, void *);
 #pragma opt_propagation off
@@ -928,13 +921,10 @@ void LifeData_DescribeParts(void) {
 extern void *LifeSeason_DestroyState(void *, s32);
 extern void *SeasonData_DestroyLeague(void *, s32);
 extern void *LifeData_DestroyCareer(void *, s32);
-extern void SeasonDataBase_Update(void *);
 void fn_1_4DFF84(void *arg0) {
     SeasonDataBase_Update(arg0);
 }
 
-void SeasonDataBase_Release(void *);
-void SeasonDataBase_ClearRecords(void *);
 void fn_1_4DFF88(void *arg0) {
     SeasonDataBase_Release(arg0);
 }
@@ -951,7 +941,6 @@ typedef struct LifeTableDesc {
 } LifeTableDesc;
 extern void *PlayerTablesPlaces_Clear(void *);
 extern void PlayerTables_SetPlaces(void *, void *);
-extern void SeasonDataBase_ConnectTables(void *);
 extern void fn_1_4E12D4(u32);
 extern void fn_1_4E12C8(u32);
 extern void Season_SetState(u32);
@@ -1041,7 +1030,7 @@ s32 LifeData_GetCareer(s32 arg0) {
 extern void *memcpy(void *, const void *, unsigned long);
 extern void *memset(void *, int, unsigned long);
 extern void LifeContactBook_Clear();
-extern void LifeContactBook_Add();
+extern void LifeContactBook_Add(void *, void *);
 extern void LifeDayFlags_Clear(void);
 extern void Life_RecheckDayEvents(void);
 extern void Life_SetPlayerData(u32);
@@ -1055,7 +1044,6 @@ void LifeData_TakeSave(u8 *self, u8 *src) {
 }
 
 extern void LifeData_StoreContacts(void *);
-extern void Clock_GetDate(void *);
 extern s32 Season_GetYear(void *);
 extern s32 Season_GetMonth(void *);
 extern s32 Season_GetDayOfMonth(void *);
@@ -1209,7 +1197,7 @@ void LifeData_GivePastPlayers(void *arg0, void *arg1) {
 }
 
 /* Makes the screens read one of the three players whose career ended. */
-void LifeData_UsePastPlayer(u8 *self, s32 idx) {
+void LifeData_UsePastPlayer(u8 *self, u8 idx) {
     s32 off = idx * 0x9E38;
     Life_SetPlayerData((u32)(self + 0xF0000 + off + 0x21F8));
     LifeStats_SetData((u32)(self + 0x100000 + off - 0x7534));
@@ -1644,9 +1632,6 @@ extern "C" void *PlayerPlate_Destroy(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" s32 NumberText_SetAlign(...);
-extern "C" s32 Layout_LoadPoint(...);
-extern "C" s32 Math_ClearVec4(...);
-extern "C" s32 PlayerPlateName_New(...);
 extern "C" {
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4E1514;
 void PlayerPlate_SetBack(u8 *arg0, s32 arg1);
@@ -1720,7 +1705,6 @@ void PlayerPlate_SetBack(u8 *arg0, s32 arg1) {
     Picture_SetAutoPos(arg0 + 0xE0, r);
 }
 void Text_CopyTrimmed(u16 *arg0, u16 *arg1, s32 arg2);
-void PlayerPlateName_SetText();
 /* Writes the name on a player's plate. */
 void PlayerPlate_SetName(u8 *self, s32 name) {
     u16 buf[11] = {0};
@@ -1858,7 +1842,7 @@ extern "C" void PlayerPlate_SetNumber(u8 *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 /* Shows or hides the background of the plate, leaving the name alone. */
-extern "C" void PlayerPlate_SetBackVisible(u8 *arg0) {
+extern "C" void PlayerPlate_SetBackVisible(u8 *arg0, s32 arg1) {
     ((VCls4E1B70 *)(arg0 + 0xE0))->vf10();
 }
 
@@ -1922,7 +1906,6 @@ void *PlayerPlate_DescribePlayer(void *arg0, void *arg1) {
 
 extern int PackedPlayer_GetOriginIcon(void *);
 extern s32 PackedPlayer_GetPlateBack(void *);
-extern void *PackedPlayer_GetSavedName(void *);
 #pragma dont_inline on
 /* Works out what the plate of a stored player says. */
 void *PlayerPlate_DescribePackedPlayer(void *arg0, void *arg1) {
@@ -1992,7 +1975,6 @@ const f32 lbl_1_rodata_2FAB8[10] = {
 
 /* Chooses the colours of a plate by the positions a player can play. */
 s32 PlayerPlate_ChooseBack(u8 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9) {
-    s32 Player_PickPositionByRank();
     u32 flags = 0;
     u32 i;
     u32 mask;

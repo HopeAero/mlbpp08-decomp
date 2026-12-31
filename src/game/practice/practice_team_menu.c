@@ -15,6 +15,7 @@
 #include "game/mii/mii.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "game/menu/ability_plate.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -43,7 +44,7 @@ static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
 }
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
 #pragma cplusplus on
-extern "C" int Screen_SetState(void *, s32);
+extern "C" void Screen_SetState(void *, s32);
 #pragma cplusplus reset
 void Match_SetOptionPreset(int, int);
 static inline void h2A0138(int a, u8 *p) {
@@ -61,17 +62,6 @@ struct VDelObj {
     virtual void vf10(s32 arg);
 };
 #pragma cplusplus reset
-typedef struct Bits297E7C {
-    u32 a : 3;
-    u32 pad1 : 6;
-    u32 b : 2;
-    u32 c : 2;
-    u32 pad2 : 12;
-    u32 d : 1;
-    u32 pad3 : 1;
-    u32 e : 2;
-    u32 pad4 : 3;
-} Bits297E7C;
 
 extern void *lbl_1_data_6F168[];
 extern void *PracticeTeamMenu_Create(void *);
@@ -115,7 +105,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -254,10 +243,9 @@ extern "C" s32 Input_IsCancelPressed(s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 void Screen_UpdateLeave(void);
-u8 *Match_GetPracticeSettings(void);
-Bits297E7C *Match_GetRules(void);
+s8 *Match_GetPracticeSettings(void);
+void *Match_GetRules(void);
 
 #pragma cplusplus on
 
@@ -381,13 +369,12 @@ void PracticeTeamMenu_Build(void *arg0) {
 extern "C" {
 void TeamGrid_SetCursorTag(void *, s32, s32);
 u8 *Arrange_GetSlot(s32);
-void TeamWordmark_ShowArrangeTeam(void *, void *, s32, s32);
+void TeamWordmark_ShowArrangeTeam(void *, u8 *, s32, s32);
 void TeamWordmark_SetTeam(void *, s32);
 void Match_SetTeam(s32, s32);
 u8 *Match_GetSide(s32);
-s32 Team_GetHomeStadium(s32);
 void Match_SetStadium(s32);
-void Match_SetControlMode(s32);
+void Match_SetControlMode(s8);
 void Match_SetDhUsed(s32);
 void Match_SetNight(s32);
 void Match_SetFirstTeamHome(s32);
@@ -626,8 +613,7 @@ extern "C" void PracticeTeamMenu_Release(void *arg0) {
 extern "C" {
 void *TeamWordmark_CreateIn(void *, s32, s32);
 void *TeamGrid_New(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-void fn_1_3EAEC(void *, s32);
-void TeamGrid_RefreshArrangeTeams(void *);
+s32 fn_1_3EAEC(void *, s32);
 }
 typedef struct Layers_2A9B54 { s32 of[2]; } Layers_2A9B54;
 /* makes the parts of the team choice: one or two logos, the grid of teams and the frames */
@@ -680,19 +666,19 @@ extern "C" void PracticeTeamMenu_BuildParts(void *arg0) {
 void PracticeTeamMenu_Refresh(void) {}
 void PracticeTeamMenu_StartLeave(void) {}
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

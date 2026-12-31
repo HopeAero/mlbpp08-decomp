@@ -8,6 +8,8 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 
 extern void *memset(void *, int, unsigned long);
 extern void *lbl_1_data_144370[];
@@ -126,12 +128,6 @@ static u32 lbl_1_data_144350[8] = {
     0x40000180, 0x40000184, 0x40000188, 0x4000018C, 0x40000190, 0x40000194, 0x400001A0, 0,
 };
 #pragma cplusplus on
-extern "C" void Math_ClearVec4(void *);
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void Layout_LoadPoint(void *, s32, u32);
-#pragma cplusplus reset
-#pragma cplusplus on
 extern "C" void Pane_SetPos(void *, void *);
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -167,9 +163,9 @@ struct Self5153EC {
 extern "C" u16 lbl_1_rodata_14CF4[];
 extern "C" void *Match_GetSide(void *);
 extern "C" void *Match_GetRowPlayerRecord(void *, u8);
-extern "C" s32 Match_GetRowPosition(void *, u8);
+extern "C" u8 Match_GetRowPosition(void *, u8);
 extern "C" void SurfBuilder_Clear(void *);
-extern "C" void SurfBuilder_AddGroup(void *, s32, u32);
+extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 extern "C" s32 SurfBuilder_Build(void *, s32);
 extern "C" void Picture_SetData(void *, s32);
 extern "C" u8 *Match_GetRowPitchingRecord(void *, u8);
@@ -179,7 +175,7 @@ extern "C" s32 Match_GetPlayerAverage(void *, u8);
 extern "C" s32 Match_GetPlayerRunsBattedIn(void *, u8);
 extern "C" s32 Match_GetPlayerHomeRuns(void *, u8);
 extern "C" u8 *Match_GetRowBattingRecord(void *, u8);
-extern "C" void NumberText_SetEra(void *, s32, s32);
+extern "C" void NumberText_SetEra(void *, u16, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" u16 *Text_GetPlateResultWord(u8);
 static inline void SetA5153EC(void *o, s32 v) {
@@ -302,8 +298,6 @@ extern "C" void QuickPauseDetail_ShowPlayer(void *self_, void *arg1, s32 arg2) {
 
 extern f32 lbl_1_bss_1E760[];
 extern u32 lbl_1_rodata_14CE8;
-extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, u32);
 extern void Pane_SetPos(void *, void *);
 extern void *SurfBuilder_Create(s32);
 extern void *PlayerPlate_New(void *, s32);
@@ -337,10 +331,9 @@ extern "C" void QuickPauseDetail_Build(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void * lbl_1_data_144370[16] = {
     0, 0, (void *)QuickPauseDetail_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

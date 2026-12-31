@@ -27,6 +27,11 @@ void *SuccessStart_Destroy(void *, s32);
 void SuccessStart_Release(void *);
 void SuccessStart_LoadFiles(u8 *);
 void SuccessStart_StepWaitFiles(u8 *);
+void SuccessShop_Reset(void *, s32);
+s32 SuccessShop_GetEntrySlot(void *, s32);
+s32 SuccessShop_CheckBuy(void *, s32);
+s32 SuccessShop_CheckSell(void *, s32, s32);
+void SuccessStart_SetStep(u8 *, void *);
 
 #ifdef __cplusplus
 }

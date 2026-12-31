@@ -30,6 +30,8 @@ s32 Bases_HasRunnerInPlay(void);
 s32 Fielder_CheckNoRunnerLeft(s32);
 s32 Fielder_IsCatching(s32);
 void Fielder_PlayCatchMotion(s32, s32, s32);
+s32 Fielder_IsBounceCatchAtBase(u8);
+s32 Fielder_IsLowBounceCatchAtBase(u8);
 
 #ifdef __cplusplus
 }

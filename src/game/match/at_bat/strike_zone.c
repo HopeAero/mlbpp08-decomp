@@ -3,11 +3,22 @@
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
-#include "game/match/at_bat/strike_zone.h"
 #include "engine/gfx/mesh_piece.h"
 #include "engine/model/model_node.h"
 #include "engine/system/model_textures.h"
 #include "game/menu/name_keyboard.h"
+#include "game/match/state/exhibition_match_state.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *fn_1_235A30(void *, s32);
+void fn_1_235B18(u8 *, void *);
+void fn_1_235C4C(u8 *, u32);
+void fn_1_235EE4(void *);
+#ifdef __cplusplus
+}
+#endif
 
 #pragma cplusplus on
 class VObj231524 {
@@ -40,7 +51,7 @@ extern "C" void Node3D_SetChanged(void *, s32);
 
 #pragma dont_inline reset
 
-extern void ModelNode_Init(void *);
+extern void *ModelNode_Init(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -429,7 +440,7 @@ typedef struct {
 extern Unk23483C *gMatch;
 extern u8 *gGameState;
 extern u8 *gAtBat;
-extern void PieceMesh_Init(void *);
+extern void *PieceMesh_Init(void *);
 extern void StrikeZone_DrawFrame(void *, void *, s32);
 
 #pragma use_lmw_stmw on
@@ -488,7 +499,7 @@ void *fn_1_2359B4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg0;
 }
 
-extern void PieceMesh_Destroy(void *, s32);
+extern void *PieceMesh_Destroy(void *, s32);
 void *fn_1_235A30(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         ModelNode_Destroy((char *)arg0 + 0x150, -1);
@@ -620,7 +631,7 @@ extern "C" void fn_1_235C4C(u8 *arg0, u32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void PieceMesh_SetPieceCount(void *, s32);
+extern "C" s32 PieceMesh_SetPieceCount(void *, s32);
 extern "C" void Node3D_SetPosition(void *, s32);
 extern "C" void ModelNode_SetShader(void *, void *);
 extern "C" void *PieceMesh_GetPiece(void *, s32);
@@ -747,8 +758,7 @@ extern "C" void fn_1_236258(void *arg0) {
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma fp_contract off
-extern "C" void MeshPiece_AddVertex(void *, const Vertex_235EE4 *);
-extern "C" s32 Trait_IsHotZone(u8, s32);
+extern "C" s32 MeshPiece_AddVertex(void *, void *);
 /* draws the nine cells of the zone: the lines between them, then the hot and the cold ones */
 extern "C" void fn_1_23630C(void *arg0, void *arg1, f32 gap) {
     Vec_235EE4 *box = (Vec_235EE4 *)arg1;

@@ -92,9 +92,9 @@ extern "C" void SeasonFriendshipFace_Build(u8 *arg0) {
 void SeasonFriendshipFace_SetLevel(u8 *arg0, int arg1) { Picture_Load(*(void **)(arg0 + 0xDC), 0x13A, lbl_1_data_161870[arg1]); }
 
 #pragma dont_inline on
-extern void Pane_Draw(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Draw(void *);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 s32 lbl_1_data_161870[3] = { 0x400c6b6c, 0x400c6b24, 0x400c6adc };   // size 16 but this is 12
 void *lbl_1_data_161880[16] = {
     0, 0, (void *)SeasonFriendshipFace_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,

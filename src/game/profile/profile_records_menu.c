@@ -16,6 +16,8 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/gfx/file_loader.h"
+#include "game/match/menu/batter_stats_panel.h"
 #pragma cplusplus on
 class Fn51F124Del { public: virtual ~Fn51F124Del(); };
 #pragma cplusplus reset
@@ -48,8 +50,8 @@ struct V51F334 {
 extern s32 gProfileRecordScenes[7];
 extern s32 gProfileRecordHelp[7];
 void __construct_array(void *, void *, void *, s32, s32);
-void Picture_Create(void *);
-void Picture_Destroy(void *, s32);
+void *Picture_Create(void *);
+void *Picture_Destroy(void *, s32);
 s32 Scene_LoadCursor(void *, s32, s32);
 extern void *lbl_1_data_144D18[];
 
@@ -64,7 +66,6 @@ s16 *Layout_GetPlace(s32, void *);
 
 #pragma use_lmw_stmw reset
 
-extern void FileLoader_AreLoaded(void *, void *);
 
 #pragma use_lmw_stmw on
 
@@ -273,9 +274,8 @@ void fn_1_51F5EC(void) {
 extern "C" {
 void *Screen_GetLayer(void *, s32);
 s16 *Layout_GetPlace(s32, void *);
-s32 Picture_Load(void *, s32, s32);
+void Picture_Load(void *, s32, s32);
 void *HelpBox_New(void *, s32, s32);
-void HelpBox_SetLines(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 }
@@ -362,8 +362,8 @@ void *ProfilePitcherRecordMenu_New(void *arg0) {
 #pragma cplusplus on
 extern "C" {
 extern u8 lbl_1_data_144E64[];
-void Picture_Create(void *);
-void Picture_Destroy(void *, s32);
+void *Picture_Create(void *);
+void *Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 void *Fader_Create(void *);
 void *Fader_Destroy(void *, s32);
@@ -496,20 +496,20 @@ inline Screen51FA18::Screen51FA18() {
     }
 }
 
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);

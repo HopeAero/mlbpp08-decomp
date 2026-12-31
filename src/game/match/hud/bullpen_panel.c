@@ -7,6 +7,7 @@
 #include "engine/2d/pane.h"
 #include "game/roster/player_card.h"
 #include "game/save/save_block.h"
+#include "game/life/life_trait_panel.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -280,8 +281,6 @@ static inline void vis915A4(void *o) { ((V915A4 *)o)->vf10(0); }
 #pragma cplusplus reset
 extern const u16 lbl_1_rodata_14CF4;
 extern void PlayerPlate_SetName(void *, u16 *);
-extern void PlayerPlate_SetBack(void *, s32);
-extern void PlayerPlate_SetForm(void *, s32);
 extern void WarmUpGauge_SetValue(void *, s32);
 s32 lbl_1_data_95A0[4] = { 0x4000AC38, 0x4000ACF0, 0, 0 };
 s32 lbl_1_data_95B0[2] = { 0x400066A8, 0x400066AC };
@@ -354,9 +353,7 @@ void BullpenPanel_Build(void *self_) {
 #pragma cplusplus on
 #pragma inline_depth(8)
 static inline void setPortrait9183C(void *o, void *v) { ((V9183CObj *)o)->vf44(v); }
-void PlayerPlate_SetBack(void *, s32);
 void PlayerPlate_SetName(void *, u16 *);
-void PlayerPlate_SetForm(void *, s32);
 void WarmUpGauge_SetValue(void *, s32);
 extern u8 *gMatch;
 extern const u16 lbl_1_rodata_14CF4;

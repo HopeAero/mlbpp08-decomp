@@ -32,6 +32,11 @@ s32 YesNoWindow_ReadAnswer(void *);
 void *TeamMarkMenu_New(void *);
 void *TeamMarkMenu_Destroy(u8 *, s32);
 void TeamMarkMenu_Release(void *);
+void OriginalTeamMenu_Init(void *);
+void OriginalTeamMenu_Refresh(void *);
+void OriginalTeamMenu_Update(void *);
+void Arrange_CopyRecord(u8 *, void *);
+void TeamMarkMenu_Init(void *);
 
 #ifdef __cplusplus
 }

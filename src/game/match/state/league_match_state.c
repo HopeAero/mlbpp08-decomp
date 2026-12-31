@@ -15,6 +15,7 @@
 #include "game/life/life_match_teams.h"
 #include "game/season/team_news.h"
 #include "game/sound/commentary_task.h"
+#include "game/quick_play/quick_play_screen.h"
 #pragma dont_reuse_strings on
 void MatchState_RequestBallpark(void);
 s32 MatchState_GetPhase(void *arg0);
@@ -82,7 +83,6 @@ static inline void Set2F8534(V16D *d, V12D v) {
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
 typedef struct { s32 d, v; void (*fn)(); } Pmf12;
 typedef struct { Pmf12 v; const char *name; } Step16;
-extern void QuickPlayScreen_StartBuilding(void *);
 static inline void V16D_set(V16D *d, const V12D *s) {
     d->a = s->a;
     d->b = s->b;
@@ -133,20 +133,15 @@ void fn_1_30174C(int *, int);
 void MatchState_SetBallparkTime(void);
 void LeagueMatchState_CreateSteps(s32 *);
 void LeagueMatchState_SetLevelStep(s32 *, s32, s32);
-extern void Fade_SetOpacity(f32);
+extern s32 Fade_SetOpacity(f32);
 extern void *fn_1_506554(s32, void *, void *, s32);
 void MatchState_SetPhase(void *, s32);
 extern void MatchState_ChooseAfterMatch(void *);
-extern void QuickPlayScreen_ReleaseFiles(void *);
-extern void Scene_RequestChange(void *, u32);
-extern void CommentaryTask_AskReset(void *);
 extern void MatchState_ResetForReturn(void *);
 s32 Fade_IsRunning(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
-extern void QuickPlayScreen_StartLoading(void *);
-extern s32 fn_1_506668(void *);
 extern __declspec(section ".data") u32 lbl_1_bss_11F30;
 
 extern __declspec(section ".data") u32 lbl_1_bss_11F14;
@@ -336,8 +331,6 @@ inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 
 #pragma use_lmw_stmw reset
 
-extern s32 Fade_IsRunning();
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -354,7 +347,6 @@ extern s32 Fade_IsRunning();
 
 #pragma dont_inline reset
 
-s32 Fade_IsRunning(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -402,7 +394,7 @@ void MatchState_SetFileLists(void *, const void *, const void *);
 #pragma optimization_level reset
 #pragma use_lmw_stmw reset
 
-void MatchLooks_Get(void);
+void *MatchLooks_Get(void);
 void MatchLooks_StartAll(void);
 
 s32 MatchLooks_IsAllDone(void);
@@ -555,7 +547,7 @@ void *LeagueMatchState_Create(s32 arg0) {
 }
 
 extern u8 lbl_1_bss_1EC3C;
-void MatchState_Destroy(void *, s32);
+void *MatchState_Destroy(void *, s32);
 s32 fn_1_CD270(void);
 void LeagueMatchState_SetStep(void *, s32);
 void MatchState_CreateCommentary(void *);
@@ -714,7 +706,7 @@ void LeagueMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 s32 LeagueMatchState_IsInnerOver(void *arg0, s32 arg1);
 void LeagueMatchState_NextStep(void *arg0);
 
-extern void fn_1_2F0CA4(void);
+extern s32 fn_1_2F0CA4(void);
 s32 lbl_1_data_122200[2] = { 0, 0 };
 Step16 lbl_1_data_122208[11] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
@@ -1403,7 +1395,6 @@ Pmf12 lbl_1_data_122838 = { 0, -1, (void (*)())fn_1_3013CC };
 #pragma use_lmw_stmw on
 /* Loads the quick play screen and marks a League match as being played. */
 void LeagueMatchState_RunQuickPlayLoad(u8 *arg0) {
-    extern void QuickPlayScreen_StartBuilding(void *);
     if (lbl_1_bss_11F87 == 0) {
         lbl_1_data_1227F0[0].v = lbl_1_data_122820;
         lbl_1_data_1227F0[1].v = lbl_1_data_12282C;

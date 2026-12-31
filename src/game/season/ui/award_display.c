@@ -9,11 +9,33 @@
 #include "game/season/postseason_and_records.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/trade.h"
-#include "game/season/ui/award_display.h"
 #include "game/season/ui/match_display_counter.h"
 #include "game/season/ui/season_animated_picture.h"
 #include "game/season/ui/team_player_info_list.h"
 #include "game/ui/scroll_window.h"
+#include "game/roster/player_table.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void AwardEntry_ClearPlayer(void *);
+s32 AwardEntry_HasTeam(void *);
+void *AwardEntry_InitExtendedEntry(void *);
+void *AwardEntry_InitPlayerEntry(void *);
+void AwardEntry_LoadPlayerClubDetails(void *, void *);
+void MatchDisplayCounter_SetColors(void *, s32, s32);
+u32 MonthlyAwardDisplay_IsPitchingAward(u8 *);
+void *MonthlyAwardDisplay_New(void *);
+void MonthlyAwardDisplay_ShowLeagueWinner(void *, void *, s32, s32);
+void MonthlyAwardDisplay_ShowReliever(void *, void *, s32);
+void MonthlyAwardDisplay_ShowRookie(void *, void *, s32);
+void *SeasonAnimatedBanner_New(void *);
+void SeasonRosterNameRow_ShowEmptyRow(void *);
+s32 WeeklyAwardDisplay_ShowWinner(u8 *, s32, s32, s32);
+void *fn_1_57AD3C(void *);
+#ifdef __cplusplus
+}
+#endif
 #define L57B958_DEFINED
 #pragma cplusplus on
 class VObj57979C {
@@ -29,13 +51,13 @@ static inline void SafeDelete57979C(VObj57979C *&p) {
     }
 }
 #pragma cplusplus reset
-extern void Pane_Create(void *);
+extern void *Pane_Create(void *);
 __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
     f32 *v = (f32 *)arg;
     v[0] = v[1] = v[2] = 0.0f;
     v[3] = 1.0f;
 }
-extern void *TimedValue_Create(void *);
+extern void TimedValue_Create(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void NumberText_SetColor(void *, void *);
 extern void *lbl_1_data_14B608[];
@@ -52,8 +74,8 @@ extern const f32 lbl_1_rodata_3A898[];
 extern void *lbl_1_data_14B584[];
 extern void *lbl_1_data_14B590[];
 extern void *lbl_1_data_14B490[];
-extern void PlayerPlate_Create(void *);
-extern void PlayerPlate_Destroy(void *, int);
+extern void *PlayerPlate_Create(void *);
+extern void *PlayerPlate_Destroy(void *, s32);
 extern void SeasonAnimatedPicture_Finish(void *);
 extern void *SeasonRosterNameRow_Create(void *);
 extern void SeasonPlayerRecord_SetPlayerId(void *, void *);
@@ -83,16 +105,15 @@ extern "C" void Pane_Draw(void *);
 #pragma cplusplus reset
 typedef struct O3A { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; void *f_e4; void *f_e8; } O3A;
 /* list refreshed by RosterEventList_DrawVisibleEvents: eleven visible rows, picture ids in pack 0x6AA */
-void MonthIcon_SetMonth(O3A *, s32);
+void MonthIcon_SetMonth(void *, s32);
 
 #pragma cplusplus on
 struct V57A264 { virtual void v0(); virtual void v1(); virtual void vf10(int); };
 struct V57A264A { virtual void v0(); virtual void v1(); virtual void vf10(); };
 #pragma cplusplus reset
 extern void *PlayerTable_GetById(void *);
-extern void *PlayerTable_GetSavedName(void *);
-extern u8 PackedPlayer_GetPlateBack(void *);
-extern u8 PackedPlayer_GetOriginIcon(void *);
+extern s32 PackedPlayer_GetPlateBack(void *);
+extern s32 PackedPlayer_GetOriginIcon(void *);
 extern void PlayerPlate_Build(void *);
 extern void PlayerPlate_ShowInfo(void *, void *, int, int);
 extern void *memcpy(void *, const void *, unsigned long);
@@ -113,14 +134,14 @@ extern s32 Season_GetMonth(void *);
 #pragma cplusplus on
 struct V57A1A4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
-extern void Pane_Destroy(void *, s32);
+extern void *Pane_Destroy(void *, s32);
 extern s32 MonthlyAwardDisplay_DrawWinnerByRole(void *, s32);
 #pragma cplusplus on
 struct V3C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void vf3c(); };
 #pragma cplusplus reset
 extern void *lbl_1_data_14B348[];
 extern void Window_AddPicture(void *, s32, u32, s32, s32);
-extern void PaletteWindow_SetPalette(void *, s32, u32);
+extern void PaletteWindow_SetPalette(void *, s32, s32);
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetRoot(void *, s32);
@@ -568,7 +589,7 @@ extern "C" u32 MonthlyAwardDisplay_IsPitchingAward(u8 *arg0) {
     return (arg0[0x27] >> 7) & 1;
 }
 
-extern "C" void NumberText_SetEra(void *, s32, s32);
+extern "C" void NumberText_SetEra(void *, u16, s32);
 extern s32 lbl_1_data_14B320[];
 #pragma cplusplus on
 /* Shows the pitching figures on the award card. */
@@ -593,7 +614,7 @@ void MonthlyAwardDisplay_DrawPitchingFigures(void *__restrict arg0, void *__rest
     }
 }
 #pragma cplusplus reset
-extern "C" void NumberText_SetAverage(void *, s32, s32);
+extern "C" void NumberText_SetAverage(void *, u16, s32);
 /* Shows the batting figures on the award card. */
 extern "C" void MonthlyAwardDisplay_DrawBattingFigures(void *__restrict arg0, void *__restrict arg1) {
     f32 tmp[4] __attribute__((aligned(16)));
@@ -784,7 +805,7 @@ void SeasonPlayerRecord_SetPlayerId(void *arg0, void *arg1) {
     AwardEntry_LoadPlayerAndTeam(arg0, (void *)(u16)arg1);
 }
 /* Checks whether this award entry belongs to a given player. */
-s32 SeasonAwardEntry_IsForPlayer(void *arg0, u16 arg1) {
+s32 SeasonAwardEntry_IsForPlayer(void *arg0, s32 arg1) {
     return *(u16 *)((u8 *)arg0 + 0x1E) == arg1;
 }
 
@@ -813,10 +834,10 @@ extern "C" void AwardEntry_LoadPlayerClubDetails(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-extern void SeasonAnimatedPicture_Init(void *);
+extern void *SeasonAnimatedPicture_Init(void *);
 extern void SeasonAnimatedPicture_PlacePicture(void *, s32, s32, s32);
 extern void SeasonFloatEffect_Build(void);
-extern void SeasonFloatEffect_Create(void *);
+extern void *SeasonFloatEffect_Create(void *);
 extern void *lbl_1_data_14B5A8[];
 extern void *lbl_1_data_14B560[];
 extern u32 lbl_1_data_14B4E8[2];
@@ -826,7 +847,7 @@ struct Rod12 { u32 a, b, c; };
 #pragma cplusplus on
 struct V4C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void vf4c(); };
 #pragma cplusplus reset
-extern void SeasonFloatEffect_Destroy(void *, int);
+extern void *SeasonFloatEffect_Destroy(void *, s32);
 s32 fn_1_57ACE4(s32 arg0, int arg1) {
     if (arg0 != 0) {
         SeasonFloatEffect_Destroy((void *)arg0, 0);
@@ -867,7 +888,7 @@ void *SeasonAnimatedBanner_Create(void *arg0) {
 }
 #pragma dont_inline reset
 
-extern void SeasonAnimatedPicture_Destroy(void *, int);
+extern void *SeasonAnimatedPicture_Destroy(void *, s32);
 /* Destroys the animated banner. */
 s32 SeasonAnimatedBanner_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -1043,21 +1064,20 @@ extern "C" V578A *MatchDisplayCounter_Create(void) {
 }
 #pragma cplusplus reset
 
-extern void PlayerPlate_ShowPackedPlayer(void);
-extern void PlayerPlate_ShowPlayer(void);
-extern void TimedValue_StartTimer(void);
-extern void SeasonAnimatedPicture_Draw(void);
-extern void SeasonFloatEffect_UpdateIdle(void);
-extern void SeasonFloatEffect_Update(void);
-extern void SeasonFloatEffect_StartAnimation(void);
-extern void MatchDisplayCounter_Advance(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
+extern s32 PlayerPlate_ShowPackedPlayer(u8 *);
+extern s32 PlayerPlate_ShowPlayer(u8 *);
+extern void TimedValue_StartTimer(void *, f32);
+extern void SeasonAnimatedPicture_Draw(void *);
+extern void SeasonFloatEffect_UpdateIdle(void *);
+extern void SeasonFloatEffect_Update(void *);
+extern void SeasonFloatEffect_StartAnimation(void *);
+extern s32 Pane_TryCast(s32, void *, s32 *);
+extern void Pane_GetLocalRect(f32 *);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
+extern void Pane_ClearChanged(void *);
+extern void Pane_StartClip(void *);
+extern void Pane_EndClip(void *);
 const f32 lbl_1_rodata_3A898[2] = { 0.0f, 3.0f };
 s32 lbl_1_data_14B320[10] = {
     0x400000e0, 0x400000e8, 0x400000e4, 0x400000dc, 0x400000d8, 0x400000d4, 0x400000d0, 0, 0x400000f8, 0x40000138

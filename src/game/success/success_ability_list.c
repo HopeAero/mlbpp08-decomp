@@ -14,6 +14,7 @@
 #include "game/success/success_status_panel.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/stretch_frame.h"
+#include "game/match/at_bat/broken_bat.h"
 
 /* a picture and the place where it is drawn */
 typedef struct PictureAt { u32 picture; f32 x; f32 y; } PictureAt;
@@ -30,11 +31,10 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern s32 *lbl_1_data_53D38[];
-extern u8 Player_GetPower(u8 *);
-extern u8 Player_GetRunSpeed(u8 *);
-extern u8 Player_GetFielding(u8 *);
+extern u8 Player_GetPower(void *);
+extern u8 Player_GetRunSpeed(void *);
+extern u8 Player_GetFielding(void *);
 extern u8 Player_GetPitchSpeed(void *);
-extern u8 Player_GetPitchLevel(void *, int);
 extern u8 Player_GetPitchType(void *, int);
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern void AbilityPlate_Show(s32, s32, s32, s32, s32);
@@ -73,7 +73,7 @@ extern void SuccessStatusPanel_DrawBatting(void *);
 extern void SuccessStatusPanel_DrawPitchPicture(u8 *arg0, s32 arg1);
 extern void SuccessStatusPanel_DrawPitchName(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void SuccessStatusPanel_DrawPitchArrow(u8 *arg0, s32 arg1);
-extern u8 Player_GetThrowingHand(u8 *);
+extern u8 Player_GetThrowingHand(void *);
 extern u8 lbl_1_bss_E854[];
 extern s8 Player_GetVersusLeftyTrait(void *);
 extern s8 Player_GetClutchTrait(void *);
@@ -118,7 +118,7 @@ void SuccessAbilityList_DrawBattingPlates(u8 *);
 #pragma fp_contract off
 
 #pragma cplusplus on
-extern "C" s32 SuccessTabButtons_Remove(...);
+extern "C" void SuccessTabButtons_Remove(void *, s32);
 
 #pragma cplusplus reset
 
@@ -274,7 +274,7 @@ s32 lbl_1_data_5405C[5] = { 0x40013080, 0x40031E80, 0x40031EC0, 0x40031F00, 0x40
 }
 
 extern "C" s32 FileData_LoadPalette(s32, s32);
-extern "C" u8 Player_GetAptitude(u8 *, s32);
+extern "C" u8 Player_GetAptitude(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -1001,7 +1001,7 @@ extern "C" void SuccessAbilityList_LoadColors(u8 *arg0) {
 }
 #pragma cplusplus on
 extern "C" void SuccessAbilityList_ShowLayer(u8 *arg0, s32 arg1);
-extern "C" s32 SuccessWindow_GetButtonPicture(...);
+extern "C" s32 SuccessWindow_GetButtonPicture(s32);
 extern u8 *gGameState[];
 extern "C" void SuccessAbilityList_DrawAtLayout(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 /* Draws one of the four pages: pitching, batting, fielding or other. */

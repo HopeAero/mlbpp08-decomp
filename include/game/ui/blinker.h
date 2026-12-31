@@ -26,6 +26,8 @@ s32 BlinkList_GetPrevLink(s32 *);
 s32 BlinkList_GetNextLink(void *);
 void *BlinkList_GetLinkValue(void *);
 void *BlinkList_DestroyLink(void *, s32);
+void *Blinker_Create(void *);
+void *Blinker_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

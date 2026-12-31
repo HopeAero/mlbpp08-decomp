@@ -36,6 +36,9 @@ s32 LifeItem_GetPrice(s32);
 s32 LifeItem_GetShopRank(s32);
 s32 LifeItem_GetFlags(void *);
 void *LifeItemIcon_New(void *);
+void *fn_1_493458(void *);
+void *Rotation_Create(void *);
+s32 LifeChoiceList_UpdateScroll(void *);
 
 #ifdef __cplusplus
 }

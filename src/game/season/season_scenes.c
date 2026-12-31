@@ -15,6 +15,7 @@
 #include "game/season/ui/roster_panel.h"
 #include "game/season/ui/season_character.h"
 #include "game/season/ui/season_screen.h"
+#include "game/season/team_growth_sources.h"
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
 #pragma cplusplus reset
@@ -31,7 +32,7 @@ static inline void *Slot_GetOrCreate(void **slot) {
     return *slot;
 }
 extern s32 Season_GetMonth();
-extern s32 Season_GetYearIndex();
+extern s32 Season_GetYearIndex(void);
 extern int Finance_GetMoney(void);
 extern void *Finance_GetLedger(void);
 #pragma cplusplus on
@@ -59,7 +60,7 @@ public:
 struct VObj62B6C8 { virtual void vf08(s32, s32); };
 #pragma cplusplus reset
 extern s32 Season_GetToday(void);
-extern s32 Season_IsEventDay(void *, s32, s32);
+extern s32 Season_IsEventDay(void *, s32, u32);
 extern s32 Finance_IsInDebt(void);
 void SeasonSceneQueue_AddQueuedSceneLink(void *arg0, void *arg1);
 extern s32 Scene_GetCurrent(void);
@@ -500,8 +501,7 @@ void SeasonSceneQueue_AddQueuedSceneLink(void *arg0, void *arg1) {
 }
 
 extern u32 Season_GetPlayStyle(void);
-extern void BackupMatchRoster_Create(void *);
-extern void BackupMatchRoster_SetupToday(void *, int);
+extern void *BackupMatchRoster_Create(void *);
 extern void BackupMatchRoster_Destroy(void *, int);
 /* Chooses a weekly-plan scene for the play style and requested branch. */
 s32 SeasonWeeklyPlan_ChooseNextScene(s32 arg0, s32 arg1) {
@@ -567,7 +567,7 @@ s32 fn_1_697CB4(s32 arg0) {
 }
 
 /* Registers that a season message code has been displayed. */
-void SeasonMessage_MarkDisplayed(s32 arg0) {
+void SeasonMessage_MarkDisplayed(s32 arg0, s32 arg1) {
     s32 idx = arg0 / 32;
     u32 *p = (u32 *)((u8 *)Season_GetState() + idx * 4);
     p[0x88 / 4] |= 1 << (arg0 - idx * 32);
@@ -754,7 +754,6 @@ void *FinanceDisplay_Create(void *arg0, void *arg1) {
 #pragma cplusplus on
 /* Cleans up the financial display’s labels and graphics. */
 extern "C" void *FinanceDisplay_Destroy(void *arg0, s32 arg1) {
-    extern void Pane_Destroy(void *, int);
     s32 off;
     s32 i;
     u8 *self = (u8 *)arg0;
@@ -810,9 +809,9 @@ extern "C" VObj698418 *FinanceDisplay_New(void *arg0, void *arg1) {
 #pragma use_lmw_stmw on
 extern "C" s32 Finance_GetMonthlyItem(void *arg0, s32 arg1);
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 s32 lbl_1_data_15F4E8[2] = { 303, 304 };
 void *lbl_1_data_15F4F0[18] = { 0, 0, (void *)SeasonSceneQueue_Destroy, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 u32 lbl_1_data_15F538[4] = { 0x40001AE0, 0x40001B28, 0x40001B70, 0 };

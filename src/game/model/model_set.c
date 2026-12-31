@@ -5,12 +5,34 @@
 #include "engine/memory.h"
 #include "game/anim/umpire_anim_and_dressing.h"
 #include "game/model/model.h"
-#include "game/model/model_set.h"
 #include "game/sound/commentary_queue.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *CharacterViews_Create(void *, s32);
+void CharacterViews_CreateAll(void *, s32);
+void *CharacterViews_Get(void);
+void *CharacterViews_GetView(void *, s32);
+s32 Look_GetLifeEyeColorFile(void);
+s32 Look_GetLifeEyeColorPicture(s32);
+void *Model_GetLifeCharacter(s32);
+void *MotionFiles_Create(void *);
+void *MotionFiles_Destroy(void *, s32);
+void *MotionFiles_Get(void);
+u8 MotionFiles_HasMemory(void *);
+void MotionFiles_ReleaseMemory(u8 *);
+void MotionFiles_RequestShared(u8 *);
+void MotionFiles_WaitShared(u8 *);
+void PaletteSlot_Create(void **);
+void PieceSlot_SetPalette(void *, void *, s32);
+#ifdef __cplusplus
+}
+#endif
 
 
 extern void *lbl_1_data_26B28[4];
-extern void ModelFiles_CreateMemory(void *, s32, s32);
+extern s32 ModelFiles_CreateMemory(void *, s32, s32);
 extern void *lbl_1_data_26B08[8];
 typedef struct Obj175DBC {
     void *vt; u8 pad4[0x34]; s32 count; s32 *views;
@@ -41,14 +63,8 @@ void* MotionFiles_Get(void) { return gMotionFiles[0]; }
 
 extern void *lbl_1_data_269D0[4];
 extern void File_InitRequest(void *);
-extern void FilePool_Create(void *);
+extern void *FilePool_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void BattingForm_Create(void);
-extern void BatterSharedMotions_Create(void *);
-extern void BatterExtraMotions_Create(void *);
-extern void PitchingForm_Create(void);
-extern void CatcherMotions_Create(void *);
-extern void UmpireMotions_Create(void *);
 /* Prepares the keeper of motions: nine batting forms, four pitching forms and the shared ones. */
 void *MotionFiles_Create(void *arg0) {
     u8 *p = arg0;
@@ -96,7 +112,7 @@ void *MotionFiles_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void FilePool_CreateMemory(void *arg0, s32 arg1, s32 arg2);
+s32 FilePool_CreateMemory(void *, s32, s32);
 /* Takes the memory for the batting and pitching forms: all of them in a match, the ones needed in a menu. */
 s32 MotionFiles_CreateMemory(u8 *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
@@ -178,7 +194,7 @@ void MotionFiles_LoadBattingForm(Unk175BC4 *arg0, s32 arg1, s32 arg2)
 }
 
 /* Whether the batting form of a place is loaded. */
-void MotionFiles_IsBattingFormReady(u8 *arg0)
+void MotionFiles_IsBattingFormReady(u8 *arg0, s32 arg1)
 {
     FilePool_IsReady(arg0 + 0x24);
 }
@@ -194,7 +210,7 @@ void MotionFiles_LoadPitchingForm(u8 *arg0, s32 arg1, s32 arg2)
 }
 
 /* Whether the pitching form of a place is loaded. */
-void MotionFiles_IsPitchingFormReady(u8 *arg0)
+void MotionFiles_IsPitchingFormReady(u8 *arg0, s32 arg1)
 {
     FilePool_IsReady(arg0 + 0x238);
 }
@@ -310,14 +326,14 @@ void *CharacterViews_Create(void *arg0, s32 arg1) {
 #pragma pop
 void Model_LoadFiles(void *, s32);
 /* Asks for the pieces of the characters a menu shows. */
-void CharacterViews_LoadFiles(void)
+void CharacterViews_LoadFiles(void *arg0)
 {
     Model_LoadFiles(ModelFiles_Get(), 5);
 }
 
 void ModelFiles_IsListReady(void *, s32);
 /* Waits for the pieces of the characters a menu shows. */
-void CharacterViews_WaitFiles(void)
+void CharacterViews_WaitFiles(void *arg0)
 {
     ModelFiles_IsListReady(ModelFiles_Get(), 5);
 }

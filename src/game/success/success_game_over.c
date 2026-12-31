@@ -11,9 +11,27 @@
 #include "game/edit/looks_editor.h"
 #include "game/menu/name_keyboard.h"
 #include "game/season/ui/travel_map.h"
-#include "game/success/success_game_over.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
+#include "engine/gfx/file_loader.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *ScrollBar_Create(void *, f32, void *, void *, void *, void *, void *, void *, void *);
+s32 ScrollBar_SetCount(void *, s32);
+s32 ScrollBar_SetPageRows(void *, s32);
+void ScrollBar_SetPos(void *, f32, f32);
+void ScrollBar_SetPosition(void *, s32, s32);
+void *SuccessGameOver_Create(void *, void *);
+u8 SuccessLooksEditor_LoadPlayer(void *);
+void *SuccessLooksEditor_Open(void *);
+void *TableSlide_Create(void *);
+void *TableSlide_Destroy(void *, s32);
+void TableSlide_SetPart(void *, s32, s32);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -39,9 +57,9 @@ extern void Pane_SetRoot();
 extern const s32 lbl_1_rodata_14DD8[];
 extern void FileLoader_RequestList(void *, void *);
 extern void FileLoader_ReleaseList(void *, void *);
-extern void LooksEditor_Destroy(void *, int);
+extern void *LooksEditor_Destroy(void *, s32);
 extern void LooksEditor_Build(void *);
-extern void Pane_Create(void *);
+extern void *Pane_Create(void *);
 extern void *lbl_1_data_45578[];
 
 extern s32 gSuccessGameOver[2];
@@ -67,7 +85,7 @@ struct fn_1_1BB2E8_cls {
 void Screen_AttachNode(void *, s32);
 extern void *lbl_1_data_45568[];
 extern void TableSlide_InitPart(void *);
-extern void Slide_SetForgetsAtEnd(void *, u8);
+extern void Slide_SetForgetsAtEnd(void *, s32);
 extern void TableSlide_SetFixedAcross(u8 *, int, u8);
 extern void TableSlide_SetFixedDown(u8 *, int, u8);
 
@@ -386,8 +404,8 @@ void ScrollBar_Update(void *arg0) {
     void Pane_AddX(void *, f32);
     f32 Pane_SetY(void *);
     f32 Pane_SetX(void *);
-    s32 Pane_GetX();
-    s32 Pane_GetY();
+    f32 Pane_GetX(void *);
+    f32 Pane_GetY(void *);
     typedef struct { u8 a[0x3C]; s32 n, page, cur, h, vert, stop; f32 pos, k, spd; u8 active; u8 b[0x1F]; void *w; } S;
     S *p = (S *)arg0;
     f32 t;
@@ -453,8 +471,8 @@ s32 ScrollBar_SetPageRows(void *arg0, s32 arg1) {
 void ScrollBar_SetPosition(void *arg0, s32 i, s32 fl) {
     f32 Pane_SetY(void *);
     f32 Pane_SetX(void *);
-    s32 Pane_GetX();
-    s32 Pane_GetY();
+    f32 Pane_GetX(void *);
+    f32 Pane_GetY(void *);
     typedef struct { u8 a[0x3C]; s32 n, page, cur, h, vert, stop; f32 pos, k, spd; u8 b[0x20]; void *w; } S;
     S *p = (S *)arg0;
     f32 t;
@@ -525,13 +543,13 @@ extern void Surf_SetQuadRect(void *, s32, s16, s16, s16, s16);
 
 f32 Pane_SetX(void *);
 /* Puts the bar at a place across the screen. */
-f32 ScrollBar_SetPosX(void *arg0) {
+f32 ScrollBar_SetPosX(void *arg0, f32 arg1) {
     return Pane_SetX(M2C_FIELD(arg0, void **, 0x64));
 }
 
 f32 Pane_SetY(void *);
 /* Puts the bar at a height of the screen. */
-f32 ScrollBar_SetPosY(void *arg0) {
+f32 ScrollBar_SetPosY(void *arg0, f32 arg1) {
     return Pane_SetY(M2C_FIELD(arg0, void **, 0x64));
 }
 
@@ -543,7 +561,7 @@ void ScrollBar_SetPos(void *arg0, f32 arg1, f32 arg2) {
 
 #pragma cplusplus on
 /* Shows or hides the bar. */
-extern "C" void ScrollBar_Show(u8 *arg0) {
+extern "C" void ScrollBar_Show(u8 *arg0, s32 arg1) {
     (*(CObj1BA8B4 **)(arg0 + 0x64))->vf10();
 }
 #pragma cplusplus reset
@@ -779,7 +797,7 @@ void TableSlide_InitPart(void *arg0) {
 }
 
 /* Sets whether the slide forgets its drawings when it ends. */
-void Slide_SetForgetsAtEnd(void *arg0, u8 arg1) {
+void Slide_SetForgetsAtEnd(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, u8 *, 0x2C) = arg1;
 }
 
@@ -891,7 +909,6 @@ void SuccessLooksEditor_LoadFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-extern void FileLoader_AreLoaded(void *, void *);
 /* Tells whether the files of the appearance screen are ready. */
 void SuccessLooksEditor_AreFilesLoaded(void) {
     FileLoader_AreLoaded(Engine_GetFiles(), ((u8 *)lbl_1_rodata_14DD8));
@@ -948,17 +965,17 @@ void *SuccessGameOver_Open(void *arg0, void *arg1) {
     Task_Start(p, arg0, -1);
     return (void *)gSuccessGameOver[0];
 }
-extern void LooksEditor_HidePreview(void);
-extern void LooksEditor_ShowPreview(void);
-extern void LooksEditor_WaitFiles(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
+extern void LooksEditor_HidePreview(void *);
+extern void LooksEditor_ShowPreview(void *);
+extern void LooksEditor_WaitFiles(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
 const f32 lbl_1_rodata_14DD0[2] = { 0.0f, 0.0f };
 const s32 lbl_1_rodata_14DD8[8] = { 31, 1607, 671, 1983, 1673, 3024, 0, 0 };
 

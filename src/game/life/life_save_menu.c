@@ -27,6 +27,7 @@
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
 #include "game/ui/text_window.h"
+#include "game/ui/batter_grade_row.h"
 struct T555A84 { s32 a, b, c; };
 struct TT555A84 { struct T555A84 t[4]; };
 extern struct TT555A84 lbl_1_rodata_2AE28;
@@ -109,7 +110,6 @@ public:
 #pragma cplusplus reset
 
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Math_ClearVec4(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *LifeTitlesMenu_Create(void *);
 extern void LifeTitlesMenu_Build(void *);
@@ -129,12 +129,12 @@ extern "C" void Picture_Load(void *, void *, void *);
 #pragma cplusplus reset
 typedef struct { s32 a, b, c, d; } V16S_43A200;
 void Screen_Update(void *);
-s32 Input_IsUpPressed(s32);
-s32 Input_IsDownPressed(s32);
-s32 Input_IsRightPressed(s32);
-s32 Input_IsLeftPressed(s32);
-s32 Input_IsAcceptPressed(s32);
-s32 Input_IsCancelPressed(s32);
+void Input_IsUpPressed(void *);
+void Input_IsDownPressed(void *);
+void Input_IsRightPressed(void *);
+void Input_IsLeftPressed(void *);
+void Input_IsAcceptPressed(void *);
+void Input_IsCancelPressed(void *);
 s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
 s32 ListCursor_MoveLeft(void *);
@@ -147,8 +147,8 @@ s32 ListCursor_MoveRight(void *);
 #pragma cplusplus reset
 
 extern s32 PageArrows_GetIndex(s32);
-extern s32 Input_IsNextTabPressed(s32);
-extern s32 Input_IsPreviousTabPressed(s32);
+extern void Input_IsNextTabPressed(void *);
+extern void Input_IsPreviousTabPressed(void *);
 
 #pragma cplusplus on
 class VDel438544 {
@@ -339,12 +339,12 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma dont_inline reset
 
-extern s32 Input_IsUpPressed(s32);
-extern s32 Input_IsDownPressed(s32);
-extern s32 Input_IsRightPressed(s32);
-extern s32 Input_IsLeftPressed(s32);
-extern s32 Input_IsAcceptPressed(s32);
-extern s32 Input_IsCancelPressed(s32);
+extern void Input_IsUpPressed(void *);
+extern void Input_IsDownPressed(void *);
+extern void Input_IsRightPressed(void *);
+extern void Input_IsLeftPressed(void *);
+extern void Input_IsAcceptPressed(void *);
+extern void Input_IsCancelPressed(void *);
 extern void YesNoWindow_Open(void *, s32, s32);
 
 #pragma cplusplus on
@@ -406,7 +406,6 @@ virtual void v17(s32);
 
 #pragma dont_inline reset
 
-extern void Math_ClearVec4(void *);
 
 #pragma cplusplus on
 extern "C" void CursorFrame_SetStill(void *, s32);
@@ -425,12 +424,12 @@ extern "C" s32 ListCursor_MoveUp(void *);
 extern "C" s32 ListCursor_MoveDown(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
-extern "C" s32 Input_IsUpPressed(s32);
-extern "C" s32 Input_IsDownPressed(s32);
-extern "C" s32 Input_IsRightPressed(s32);
-extern "C" s32 Input_IsLeftPressed(s32);
-extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" s32 Input_IsCancelPressed(s32);
+extern "C" void Input_IsUpPressed(void *);
+extern "C" void Input_IsDownPressed(void *);
+extern "C" void Input_IsRightPressed(void *);
+extern "C" void Input_IsLeftPressed(void *);
+extern "C" void Input_IsAcceptPressed(void *);
+extern "C" void Input_IsCancelPressed(void *);
 
 #pragma cplusplus reset
 
@@ -796,8 +795,6 @@ extern "C" void LifeTitlesMenu_Build(void *self_) {
     extern u32 Life_GetTitleCount(void *);
     extern void NumberText_SetAlign(void *, s32);
     extern void NumberText_SetSymbol(void *, s32);
-    extern void LifeTextFrame_SetLineY(void *, s32, s32);
-    extern void LifeTextFrame_SetLineSpacing(void *, s32, s32);
     Vec443D6C v;
     Vec443D6C w;
     V16S_43A200 c __attribute__((aligned(16)));
@@ -1007,11 +1004,11 @@ extern "C" void *LifeRecordBookMenu_New(void *arg0) {
 #pragma cplusplus reset
 
 extern void *lbl_1_data_137FB0[];
-extern void SeasonRecordBookMenu_Create(void*);
+extern void *SeasonRecordBookMenu_Create(void *);
 /* Starts the record book, in MLB Life. */
 Unk8003E330* LifeRecordBookMenu_Create(Unk8003E330* arg0) { SeasonRecordBookMenu_Create(arg0); arg0->unk0 = ((u8 *)lbl_1_data_137FB0); return arg0; }
 
-extern void SeasonRecordBookMenu_Destroy(void*, int);
+extern void *SeasonRecordBookMenu_Destroy(void *, s32);
 /* Deletes the record book, in MLB Life. */
 void* LifeRecordBookMenu_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { SeasonRecordBookMenu_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
@@ -1058,11 +1055,10 @@ void *LifeSaveMenu_New(void *arg0) {
 
 extern u8 lbl_1_data_138118[240];
 void *LifeSaveMenu_Create(void *);
-void LifeSaveCardHolder_InitNull(void);
-void LifeSaveCardHolder_Destroy(void);
+void LifeSaveCardHolder_InitNull(s32 *);
+void *LifeSaveCardHolder_Destroy(void *, s32);
 /* Starts the screen that saves the MLB Life game. */
 void *LifeSaveMenu_Create(void *arg0) {
-    void Math_ClearVec4(void *);
     void __construct_array(void *, void *, void *, s32, s32);
     u8 *p;
     SeasonScreen_Create(arg0);
@@ -1246,11 +1242,11 @@ extern "C" void LifeSaveMenu_WaitRead(void *self) {
     }
 }
 #pragma cplusplus reset
-extern "C" s32 SeasonScreen_OpenHelpOverlay(...);
+extern "C" void SeasonScreen_OpenHelpOverlay(void *);
 extern "C" void *LifeText_Get(s32, s32);
 extern "C" s32 YesNoWindow_SetText(...);
-extern "C" s32 SeasonSaveReader_StartSave(...);
-extern "C" s32 SeasonSaveReader_MustReload(...);
+extern "C" void SeasonSaveReader_StartSave(u8 *, s32);
+extern "C" s32 SeasonSaveReader_MustReload(void *);
 void LifeSaveMenu_PlaceCursor(void *arg0);
 void LifeSaveMenu_SetState(void *arg0, s32 arg1);
 #pragma cplusplus on
@@ -1456,7 +1452,6 @@ extern "C" void LifeSaveCardHolder_Set(void *, void *);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void Layout_LoadPoint(void *, void *, void *);
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Math_ClearVec4(void *);
 #pragma cplusplus reset
 void LifeSaveMenu_InitCursor(void *);
 extern void LifeSaveMenu_CalcPlaces(void *);
@@ -1550,33 +1545,33 @@ extern "C" void LifeSaveMenu_BuildCursors(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonRecordBookMenu_Refresh(void);
-extern "C" void SeasonRecordBookMenu_ShowHiddenPage(void);
-extern "C" void SeasonRecordBookMenu_StartEnter(void);
-extern "C" void SeasonRecordBookMenu_StartLeave(void);
-extern "C" void SeasonRecordBookMenu_UpdateHide(void);
-extern "C" void SeasonRecordBookMenu_UpdateReturn(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonRecordBookMenu_Refresh(void *);
+extern "C" void SeasonRecordBookMenu_ShowHiddenPage(void *);
+extern "C" void SeasonRecordBookMenu_StartEnter(void *);
+extern "C" void SeasonRecordBookMenu_StartLeave(void *);
+extern "C" void SeasonRecordBookMenu_UpdateHide(void *);
+extern "C" void SeasonRecordBookMenu_UpdateReturn(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
 extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
-extern "C" void SeasonRecordBookMenu_Init(void);
+extern "C" void SeasonRecordBookMenu_Init(void *);
 const u16 lbl_1_rodata_2AE10[4] = { 0, 65535, 0, 0 };
 const s32 lbl_1_rodata_2AE18[2] = { 4153, 0 };
 const f32 lbl_1_rodata_2AE20[2] = { 0.0f, 1.0f };

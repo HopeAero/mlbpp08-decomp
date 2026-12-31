@@ -30,6 +30,9 @@
 #include "game/sound/commentary_queue.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "engine/gfx/file_loader.h"
+#include "game/match/at_bat/broken_bat.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -70,18 +73,10 @@ extern void Screen_UpdateLeave(void *);
 extern void LookPreview_Update(void *);
 extern s32 fn_1_1430C(void *);
 void *Player_GetFirstName(void *);
-void *Player_GetLastName(void *);
-void NameKeyboard_SetText(void *, s32, void *);
-void NameKeyboard_GetText(void *, s32, void *);
 void EditNameMenu_FillMissing(void *);
 typedef struct S4FF0A8_14 { u8 b[0x14]; } S4FF0A8_14;
 typedef struct S4FF0A8_1C { u8 b[0x1c]; } S4FF0A8_1C;
-extern int NameKeyboard_HasText(void *, int);
-extern int NameKeyboard_IsPlainText(void *, int);
 void EditNameMenu_PickRealPlayer(void *, void *);
-void Player_SetFirstName(void *, void *);
-void Player_SetLastName(void *, void *);
-void Player_SetSavedName(void *, void *);
 #pragma cplusplus on
 class VObj502128 {
 public:
@@ -93,8 +88,6 @@ extern void Screen_SetState(void *, s32);
 extern void fn_1_10C98(void *, s32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Load(void *, s32, u32);
-extern void PictureGroup_SetRoot(void *, s32);
 extern void PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
@@ -129,7 +122,7 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void SlideGroup_Create(void *);
+extern void *SlideGroup_Create(void *);
 extern void *Screen_CreatePanel(s32, s32);
 void **EditNameMenu_Create(void **);
 #pragma cplusplus on
@@ -484,7 +477,6 @@ static inline void SafeDelete502128(VObj502128 *&p) {
 #pragma opt_common_subs reset
 #pragma dont_inline reset
 
-extern void FileLoader_AreLoaded(void *, void *);
 
 #pragma function_align 4
 #define F47(o) ((s32)Player_GetMainPosition((o) + 0x7B98))
@@ -528,7 +520,7 @@ extern void FileLoader_AreLoaded(void *, void *);
 
 #pragma cplusplus reset
 
-extern void Player_Copy(void *, void *);
+extern void *Player_Copy(void *, void *);
 
 #pragma cplusplus on
 struct V4FBBE4 {
@@ -548,8 +540,6 @@ struct V4FBBE4 {
 
 #pragma cplusplus reset
 
-extern u16 Player_GetPitchingForm(void *);
-extern u16 Player_GetBattingForm(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -568,8 +558,7 @@ void *PlayerEditor_New(void *arg0) {
 }
 
 extern void *lbl_1_data_142F8C[];
-extern void LookPreview_Create(void *);
-u8 EditSession_IsEdited(void *);
+extern void *LookPreview_Create(void *);
 /* Prepares the player editor and marks the player as edited if he differs from the original. */
 void *PlayerEditor_Create(void *arg0) {
     u8 *self = arg0;
@@ -619,27 +608,24 @@ void *PlayerEditor_Create(void *arg0) {
 
 extern s32 Player_GetFace(void *);
 extern void LookPreview_SetFace(void *, s32);
-extern s32 Player_GetHairStyle(void *);
-extern s32 Player_GetBeard(void *);
-extern s32 Player_GetGlasses(void *);
+extern u32 Player_GetHairStyle(void *);
+extern u32 Player_GetBeard(void *);
+extern u32 Player_GetGlasses(void *);
 extern void Model_SetGlasses(void *, s32);
-extern s32 Player_GetEarringSide(void *);
+extern u32 Player_GetEarringSide(void *);
 extern void Model_SetGloveColor(void *, s32);
 extern void Model_SetAccessory1(void *, s32);
 extern void Model_SetAccessory2(void *, s32);
-extern s32 Player_GetHairColor(void *);
-extern s32 Player_GetBeardColor(void *);
-extern s32 Player_GetGlassesColor(void *);
-extern s32 Player_GetEarringColor(void *);
+extern u32 Player_GetHairColor(void *);
+extern u32 Player_GetBeardColor(void *);
+extern u32 Player_GetGlassesColor(void *);
+extern u32 Player_GetEarringColor(void *);
 extern u16 Player_GetUniformNumber(void *);
-extern void LookPreview_SetNumber(void *, u16);
 extern void LookPreview_SetHeldBat(void *, u8);
 extern u8 Player_GetSkinColor(void *);
 extern void Model_SetSkinColor(void *, s32);
 extern void PositionBadge_SetPosition(void *, u8);
-extern void NumberText_SetUniformNumber(void *, u16, s32);
-extern void Player_GetRoleSettings(void *, void *);
-extern s32 Input_IsDataPressed(s32);
+extern s32 Input_IsDataPressed(void *);
 extern void PlayerSheet_ShowPlayer(void *, void *);
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern s32 Roster_GetTeamSlot(u8, s32);
@@ -717,7 +703,7 @@ extern "C" u8 *PlayerEditor_Destroy(u8 *self, s32 flag) {
 extern void Screen_Update(void *);
 extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsRightPressed(s32);
-extern s32 Input_IsHeld(s32, s32);
+extern s32 Input_IsHeld(void *, s32);
 extern s32 PitchingForm_GetKind(s32);
 extern s32 PlayerEditor_HasBattingForms(void *, s32);
 extern void **MyDataSession_Get(void);
@@ -1625,7 +1611,7 @@ void EditNameMenu_FillMissing(void *arg0) {
     }
 }
 
-extern s32 Roster_GetTeamPlayerIdAt(u8, s32);
+extern s32 Roster_GetTeamPlayerIdAt(u8, s16);
 extern void Player_ReadRosterEntry(void *, s32);
 /* Picks a major league player at random. */
 void EditNameMenu_PickRealPlayer(void *arg0, void *arg1) {
@@ -1635,22 +1621,22 @@ void EditNameMenu_PickRealPlayer(void *arg0, void *arg1) {
     Player_ReadRosterEntry(arg1, Roster_GetTeamSlot(a, (s16)b));
 }
 
-extern void KeyboardScreen_ReceiveKey(void);
-extern void NameKeyboard_Init(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_StartBuild(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void KeyboardScreen_ReceiveKey(void *, void *);
+extern void NameKeyboard_Init(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_StartBuild(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -1658,7 +1644,7 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
+extern void ScreenBase_UpdateHelpOverlay(void *);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);

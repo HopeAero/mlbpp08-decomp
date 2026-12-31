@@ -40,7 +40,7 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
 }
 void Fountains_SetFlow(void *arg0, f32 arg1, f32 arg2);
 extern void Memory_Delete(void *);
-void PieceMesh_Destroy(void *, s32);
+void *PieceMesh_Destroy(void *, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -89,7 +89,7 @@ typedef struct { u8 pad0[0x11]; u8 x11; u8 x12; u8 x13; u8 x14; u8 x15; } G_6FAD
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
 extern "C" void TextureScroll_SetSpeed(void *, f32, f32);
-extern "C" s32 ModelNode_SetTextureSet(...);
+extern "C" void ModelNode_SetTextureSet(void *, void *);
 class O6FBC80 {
 public:
     virtual void f08();
@@ -159,8 +159,8 @@ s32 FireworkBurst_Destroy(s32 arg0, s32 arg1) {
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void PieceMesh_Init(void *);
-extern void ModelNode_Init(void *);
+extern void *PieceMesh_Init(void *);
+extern void *ModelNode_Init(void *);
 extern s32 FireworkBurst_Build(u8 *, s32, s32);
 /* Creates one burst of the fireworks, still unlit. */
 s32 FireworkBurst_Open(s32 arg0, s32 arg1) {
@@ -204,10 +204,10 @@ extern "C" void ModelNode_SetRenderState(void *, void *);
 extern "C" void ModelNode_SetShader(void *, void *);
 extern "C" void TextureTable_SetTextures(void *, void *);
 extern "C" void TextureTable_SetPalettes(void *, void *);
-extern "C" void PieceMesh_SetPieceCount(void *, s32);
+extern "C" s32 PieceMesh_SetPieceCount(void *, s32);
 extern "C" void *PieceMesh_GetPiece(void *, s32);
 extern "C" void MeshVertex_Init(void *);
-extern "C" void MeshPiece_AddVertex(void *, void *);
+extern "C" s32 MeshPiece_AddVertex(void *, void *);
 extern "C" s32 rand(void);
 extern "C" s32 FireworkBurst_CreatePalettes(u8 *);
 

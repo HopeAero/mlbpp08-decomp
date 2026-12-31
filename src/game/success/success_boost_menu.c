@@ -18,6 +18,9 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/palette_anim.h"
+#include "game/match/at_bat/broken_bat.h"
+#include "game/match/game_root.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -62,7 +65,7 @@ extern void SuccessBoostMenu_Refresh(void *, s32);
 #pragma fp_contract off
 
 #pragma cplusplus on
-extern "C" s32 SuccessTabButtons_Remove(...);
+extern "C" void SuccessTabButtons_Remove(void *, s32);
 
 #pragma cplusplus reset
 
@@ -372,7 +375,7 @@ extern "C" void SuccessBoostMenu_DestroyParts(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 SuccessWindow_SetupShade();
+extern "C" void SuccessWindow_SetupShade(void *, void *, s32, s32);
 const f32 lbl_1_rodata_18B38[1] = { 0.0f };
 
 /* Slides the boost screen in or out sideways. */
@@ -487,16 +490,15 @@ extern s32 lbl_1_data_598D8[];
 extern s32 lbl_1_data_59990[];
 extern void SuccessBoostMenu_DrawPlate(void *, s32, s32, s32, s32, s32);
 extern void SuccessBoostMenu_DrawNamePicture(void *, s32, s32, void *, s32, s32, s32);
-extern void Picture_Load(void *, s32, u32);
+extern void Picture_Load(void *, s32, s32);
 extern void Picture_SetPaletteOffset(void *, u8);
 extern int Input_IsAcceptPressed(int);
-extern u8 Player_GetPower(u8 *);
-extern u8 Player_GetRunSpeed(u8 *);
-extern u8 Player_GetFielding(u8 *);
+extern u8 Player_GetPower(void *);
+extern u8 Player_GetRunSpeed(void *);
+extern u8 Player_GetFielding(void *);
 extern u8 Player_GetPitchSpeed(void *);
 void SuccessBoostMenu_DrawArrows(void *);
 void SuccessBoostMenu_DrawDigits();
-extern u8 Player_GetPitchLevel(void *, int);
 extern u8 Player_GetPitchType(void *, int);
 extern const u8 lbl_1_rodata_18B68[];
 extern u8 gSuccessBoostTable[];
@@ -571,13 +573,13 @@ struct Unk21E318 {
 
 extern void SuccessBoostMenu_Refresh(void *, s32);
 
-extern void SuccessBlinkWindow_InitBlinks(void);
-extern void SuccessBlinkWindow_IsBlinkOn(void);
-extern void SuccessBlinkWindow_SetBlinkGroup(void);
-extern void SuccessBlinkWindow_SetBlinkOn(void);
-extern void SuccessBlinkWindow_StartBlink(void);
-extern void SuccessBlinkWindow_StopBlink(void);
-extern void SuccessBlinkWindow_UpdateBlinks(void);
+extern void SuccessBlinkWindow_InitBlinks(void *);
+extern u8 SuccessBlinkWindow_IsBlinkOn(u8 *, s32);
+extern void SuccessBlinkWindow_SetBlinkGroup(u8 *, s32, s32, void *, s32, s32, u8);
+extern void SuccessBlinkWindow_SetBlinkOn(u8 *, s32, u8);
+extern void SuccessBlinkWindow_StartBlink(u8 *, s32, s32, u8, u8);
+extern void SuccessBlinkWindow_StopBlink(void *, s32, s32, s32);
+extern void SuccessBlinkWindow_UpdateBlinks(void *);
 extern void* SuccessGamble_Destroy(void* arg0, int arg1);
 extern void SuccessGamble_Release(void *arg0);
 extern void SuccessGamble_Update(void *arg0);
@@ -618,7 +620,6 @@ s8 lbl_1_bss_B94C[2];
 #pragma dont_inline on
 
 
-extern void fn_800224D4(void*, int);
 
 #pragma cplusplus on
 extern "C" int Input_IsDownPressed(int);
@@ -698,7 +699,7 @@ extern "C" void SuccessBoostMenu_UpdateScrollBar(void *);
 #pragma dont_inline off
 #pragma inline_depth(8)
 extern s32 SuccessBoost_GetPitchSlot(u32 arg0);
-extern u8 Player_GetThrowingHand(u8 *);
+extern u8 Player_GetThrowingHand(void *);
 static inline s32 Less206D1C(u8 *p) {
     return Rand_Range(0x63) < *(s8 *)(p + 0x42) * 15;
 }
@@ -1265,7 +1266,6 @@ extern "C" void SuccessBoostMenu_DrawArrows(void *obj) {
 #pragma opt_propagation off
 /* Places the scroll bar by the line and its size by the count. */
 extern "C" void SuccessBoostMenu_UpdateScrollBar(void *arg0) {
-    extern void Pane_SetScaleY(void *, f32);
     class V {
     public:
         virtual void v08(s32) = 0; virtual void v0C() = 0; virtual void v10(s32) = 0;
@@ -2762,7 +2762,7 @@ s16 markPos20A95C[6][2] = {
     { 26, 367 },
 };
 extern "C" s16 *Layout_GetPlace(s32, s32);
-extern "C" void Picture_Load(void *, s32, u32);
+extern "C" void Picture_Load(void *, s32, s32);
 extern "C" int SurfBuilder_Create(int);
 extern "C" void SurfBuilder_AddGroup(int, int, int);
 extern "C" s32 SurfBuilder_Build(s32, s32);
@@ -3006,7 +3006,7 @@ extern "C" void SuccessBoostMenu_BuildLeaveQuestion(u8 *arg0) {
 
 /* Draws the special ability or pitch before and after. */
 s32 SuccessBoostMenu_CompareSpecial(void * arg0, s32 id) {
-    u8 Player_GetThrowingHand(u8 *);
+    u8 Player_GetThrowingHand(void *);
     s32 SuccessBoost_FindPitchUpgrade(void *arg0, s32 arg1);
 
     typedef struct { s32 a, b, c; u16 lv; u8 d[14]; } T;
@@ -3104,7 +3104,7 @@ s32 SuccessBoostMenu_CompareSpecial(void * arg0, s32 id) {
 
 #pragma cplusplus on
 extern "C" void SuccessBoostMenu_CalcPitching(void *, s32);
-extern "C" u8 Player_GetThrowingHand(u8 *);
+extern "C" u8 Player_GetThrowingHand(void *);
 /* Draws the pitching values before and after and lights the one that grows. */
 extern "C" void SuccessBoostMenu_ComparePitching(void *arg0, s32 id) {
     typedef struct { u8 a[0xC8]; u16 flags; u8 b[0x111]; s8 shown; s8 cursor; u8 c; s16 x; } S;
@@ -3549,7 +3549,6 @@ void *SuccessGamble_Create(void *arg0, s32 arg1) {
 }
 
 void fn_1_20C78C(void *arg0, void *arg1) {
-    s32 fn_1_B84E0(void *);
     void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         Task_GetCaller();
@@ -3580,7 +3579,6 @@ extern "C" void SuccessGamble_Update(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void SuccessGamble_Build(void *);
 /* Builds the gamble board and starts sliding it in. */
 int SuccessGamble_StartEntry(void *arg0) {
     SuccessGamble_Build(arg0);

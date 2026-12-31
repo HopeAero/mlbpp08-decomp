@@ -22,6 +22,8 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/math/vec.h"
+#include "game/ui/batter_grade_row.h"
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
@@ -50,7 +52,6 @@ extern u8 lbl_1_data_129F70[20];
 extern void Vec_Add(void *, void *, void *);
 extern u8 lbl_1_data_129F84[32];
 extern void CursorFrame_SetSize(void *, f32, f32);
-extern void Math_ClearVec4(void *);
 #pragma cplusplus on
 class Obj3A1048 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
@@ -58,7 +59,7 @@ extern void NumberText_SetValue(s32, s32, s32, s32);
 
 /* Index of the first of the four records whose counter has run out, or -1. */
 
-extern s32 Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 extern void fn_1_14348(void *);
 extern void CursorFrame_SetStill(void *, s32);
 #pragma cplusplus on
@@ -126,7 +127,7 @@ struct VCls39890C {
     virtual void vf3C();
     virtual void vf40();
 };
-extern "C" VCls39890C *LeagueMainMatchCard_New(VCls39890C *);
+extern "C" void *LeagueMainMatchCard_New(void *);
 struct Obj38DEEC {
     char pad[0x2ba4];
     void (Obj38DEEC::*pmf)();
@@ -321,8 +322,6 @@ extern s32 Input_IsCancelPressed(s32);
 
 #pragma dont_inline on
 
-extern void Math_CopyVec4_F118(void *, void *);
-
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
@@ -496,7 +495,7 @@ extern "C" void fn_1_17308(void *);
 
 #pragma cplusplus on
 
-extern "C" void *Math_SetPoint(void *, f32, f32);
+extern "C" void Math_SetPoint(void *, f32, f32);
 
 #pragma cplusplus reset
 
@@ -932,8 +931,7 @@ void LeagueMainMenu_TrySkipToPlayoff(void *arg0) {
 /* NONMATCHING: the two-word rodata copy differs by one addi. */
 void LeagueMainMenu_BuildCursors(void *arg0) {
     extern void *Screen_GetLayer(s32, s32);
-    extern void *Math_SetPoint(void *, f32, f32);
-    extern void Pane_SetRoot(void *, s32);
+    extern void Math_SetPoint(void *, f32, f32);
     extern void CursorFrame_SetSize(void *, f32, f32);
     extern void CursorFrame_SetKind(void *, s32);
     f32 pos[2][4] __attribute__((aligned(16)));
@@ -957,7 +955,6 @@ void LeagueMainMenu_BuildCursors(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void LeagueMainMenu_PlaceCursor(void *arg0) {
-    extern void Vec4_Set(void *, f32, f32, f32, f32);
     extern void LeagueMainMenu_GetButtonPosition(void *, u32, void *);
     extern void LeagueMainMenu_GetMatchPosition(void *, s32, void *);
     f32 size[4] __attribute__((aligned(16)));
@@ -1085,7 +1082,7 @@ void LeagueMainMenu_SetDayNumber(u8 *arg0, s32 arg1) {
 
 void LeagueMainMenu_BuildMatchList(u8 *arg0) {
     extern void *LeagueMatchList_New(void);
-    extern s32 Pane_SetPos();
+    extern void Pane_SetPos(void *, void *);
     f32 v[4] __attribute__((aligned(16)));
     Screen_GetLayer((s32)arg0, 0xA);
     *(void **)(arg0 + 0x2BE8) = LeagueMatchList_New();
@@ -1141,10 +1138,10 @@ extern "C" void LeagueMainMenu_UpdateQuitAnswer(u8 *);
 extern "C" void LeagueMainMenu_StartSave(void *);
 extern "C" void LeagueMainMenu_WaitSave(void *);
 extern "C" void LeagueMainMenu_UpdateStartWindow(V39729C *);
-extern "C" void LeagueRankRow_ShowGamesBehind(char *arg0, f32 arg1);
+extern "C" void LeagueRankRow_ShowGamesBehind(void *, f32);
 extern u8 lbl_1_rodata_28058[];
-extern "C" void LeagueRankRow_ShowMagicNumber(char *arg0, s32 arg1);
-extern "C" void LeagueRankRow_ShowClinched(char *arg0);
+extern "C" void LeagueRankRow_ShowMagicNumber(void *, s32);
+extern "C" void LeagueRankRow_ShowClinched(void *);
 extern u8 lbl_1_data_129FA8[];
 extern "C" void LeagueMainMenu_BuildRanking(void *arg0x) {
 
@@ -1366,17 +1363,17 @@ void LeagueMode_StartSave(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -1393,10 +1390,6 @@ class D397EEC { public: virtual ~D397EEC(); };
 #pragma opt_common_subs off
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" VCls39890C *LeagueMainMatchCard_New(VCls39890C *owner);
 #pragma cplusplus reset
 
 void *lbl_1_data_129FE4[83] = {

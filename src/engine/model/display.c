@@ -4,6 +4,7 @@
 #include "engine/sound/sound_director.h"
 #include "engine/system/frame_heap.h"
 #include "engine/system/tex_set.h"
+#include "engine/gfx/render_state.h"
 
 #pragma push
 #pragma cplusplus on
@@ -170,7 +171,6 @@ struct Sub8005A588 {
 typedef struct VT8005A588 { void *pad[5]; void (*f14)(void *); } VT8005A588;
 typedef struct Sub8005A588b { VT8005A588 *vt; } Sub8005A588;
 
-extern void RenderState_Use(int);
 extern void Gfx_GetTextures(void);
 extern int fn_80044A10(void);
 extern void Gfx_CheckFrameLate(void);
@@ -182,7 +182,7 @@ extern void fn_800472B4(void);
 extern void Gfx_WaitRetrace(void);
 extern void Gfx_UpdateRetraceCount(void);
 extern void Gfx_ResetState(void);
-extern void HomeMenu_Get(void);
+extern s32 HomeMenu_Get(void);
 extern void fn_8004D91C(void);
 extern int lbl_8031AEF8;
 u8 lbl_8031A218 = 1;

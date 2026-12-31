@@ -9,10 +9,10 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/points_screen.h"
+#include "game/match/injury_scene.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
-typedef struct { u32 w[12]; } Blk30_33BAD8;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 extern u32 *HomeRunMode_GetCurrentResult(void);
 #pragma cplusplus on
@@ -69,14 +69,12 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 #pragma cplusplus reset
 
 /* split prep (CpuField_Reset): */
-void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -156,7 +154,7 @@ extern "C" void HomeRunPointsScreen_GoToNextScene(VObj3334CC *arg0) {
     arg0->vfC0(0x3A, 0);
 }
 #pragma cplusplus reset
-extern void PointsScreen_Destroy(void *, int);
+extern void *PointsScreen_Destroy(void *, s32);
 s32 HomeRunPointsScreen_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         PointsScreen_Destroy((void *)arg0, 0);
@@ -165,17 +163,17 @@ s32 HomeRunPointsScreen_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-extern void PointsScreen_Update(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
+extern void PointsScreen_Update(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
 void *lbl_1_data_125F00[58] = {
     0, 0, (void *)HomeRunPointsScreen_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)PointsScreen_LoadFiles,

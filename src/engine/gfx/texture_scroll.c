@@ -6,6 +6,11 @@
 #include "engine/gfx/texture_scroll.h"
 #include "engine/model/projected_shadow_shader.h"
 #include "engine/system/scene.h"
+#include "engine/file/disc_queue.h"
+#include "engine/math/math.h"
+#include "engine/math/mtx.h"
+#include "engine/system/task.h"
+#include "engine/system/tex_set.h"
 
 extern void *lbl_801468D0[];
 extern void *Camera_Destroy(void *, s32);
@@ -86,7 +91,6 @@ extern "C" void TextureScroll_Apply(void *arg0, void *arg1);
 
 extern "C" void TextureScroll_Apply(void *arg0, void *arg1) {
     extern s32 gGraphics;
-    extern void *Mtx_SetIdentity(void *);
     extern void TexSet_SetMatrix(void *, s32, s32 *);
     extern void *Gfx_GetTextures(s32);
     Scroll_80018310 *self = (Scroll_80018310 *)arg0;
@@ -249,10 +253,7 @@ void PieceMesh_Draw(void *arg0) {
     extern void Gfx_SetTextureWrap(s32, s32, s32);
     extern s32 Gfx_GetTextureWrapS(s32);
     extern s32 Gfx_GetTextureWrapT(s32);
-    extern s32 Texture_IsBadPalette(void *);
-    extern void TexSet_Reset(void *);
     extern void TexSet_LoadImage(void *, void *, s32);
-    extern void TexSet_LoadPalette(void *, void *, s32);
     extern void GXCallDisplayList(void *, u32);
     extern s32 gGraphics;
     PieceMesh_80018628 *self = arg0;
@@ -302,7 +303,6 @@ void PieceMesh_Draw(void *arg0) {
 
 
 void *fn_800188CC(void *arg0) {
-    void Camera_Create(void *);
     void *BuiltinText_Create(void *);
     void __construct_array(void *, void *(*)(void *), void *(*)(void *, s32), s32, s32);
     *(void **)arg0 = ((u8 *)lbl_801468D0);
@@ -435,7 +435,7 @@ s32 PackFile_Open(void *arg0, void *arg1, s32 arg2) {
 
 #pragma push
 #pragma optimize_for_size on
-s32 PackFile_FindOffset(void *arg0, u32 arg1) {
+s32 PackFile_FindOffset(void *arg0, s32 arg1) {
     u32 count;
     u8 *p;
     u8 *base;
@@ -472,17 +472,10 @@ s32 Gfx_IsTextured(s32);
 M2C_UNK Gfx_SetTextured(s32, u8);
 M2C_UNK Gfx_SetVertexColor(s32, u8);
 extern s32 gGraphics;
-extern void RefObject_Release(void);
-extern void ModelRender_QueryType(void);
-extern void ModelRender_BeginPass(void);
-extern void ModelRender_EndPass(void);
-extern void ModelRender_DrawModel(void);
-extern void ModelRender_BeginModel(void);
-extern void ModelRender_SetVertexFormat(void);
-extern void ModelRender_SetSurface(void);
+extern s32 ModelRender_QueryType(s32, void *, s32 *);
+extern void ModelRender_BeginPass(s32, s32);
+extern void ModelRender_EndPass(void *);
 extern void ModelRender_SetTexture(void);
-extern void ModelRender_EndModel(void);
-extern void ModelRender_LoadMatrixList(void);
 }
 void *lbl_80146878[6] = { 0, 0, (void *)TextureScroll_Destroy, (void *)TextureScroll_EditLists, (void *)TextureScroll_Apply, (void *)TextureSetHook_AfterDraw };
 void *lbl_80146890[16] = {

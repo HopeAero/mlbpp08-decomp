@@ -14,6 +14,9 @@
 #include "game/roster/player_code.h"
 #include "game/season/player_stat_records.h"
 #include "game/season/season_setup_and_calendar.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/life/life_club_offers_panel.h"
+#include "game/season/season_dates.h"
 
 #pragma cplusplus on
 extern "C" inline void *LifeStatsGrid_InitSetup(void *);
@@ -243,9 +246,7 @@ static inline void *Get4CE1F8(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void Math_ClearRect(void *);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
-extern "C" void Math_CopyVec4(void *, void *);
 
 extern "C" inline void *LifeStatsGrid_InitSetup(void *arg0) {
     Unk4D1F98 *p = (Unk4D1F98 *)arg0;
@@ -286,7 +287,7 @@ struct Vec4D0774 {
     f32 x, y, z, w;
 } __attribute__((aligned(16)));
 
-extern "C" void ColumnWidthList_GetAt(void *, u32);
+extern "C" void ColumnWidthList_GetAt(void *, s32);
 extern "C" void Life_GetSeasonStat(void *, void *);
 extern "C" void LifeStats_GetTotalUpTo(void *, void *);
 extern "C" void Life_GetMinorsStat(void *);
@@ -353,7 +354,7 @@ void LifeStats_UpdateStreaks(void *, void *, void *);
 
 #pragma scheduling on
 
-extern void *MatchTeam_GetSeasonTeam(void *);
+extern s32 MatchTeam_GetSeasonTeam(u8 *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw on
@@ -581,7 +582,6 @@ void LifeStats_UpdateStreaks(void * unused_, void * p_, void * q_) {
 }
 #pragma dont_inline reset
 
-s32 Season_HasGamesNow(void *);
 void Schedule_StoreMatchScore(void);
 void Life_UpdateTeamMood(void *, void *, void *);
 typedef int Amt;
@@ -752,7 +752,6 @@ extern void LifeDifficulty_AddLevel(u8 *, s8);
 void LifeDifficulty_Adjust(void * unused0) {
     void LifeDifficulty_ResetCounts(u8 *arg0);
     void LifeDayFlags_SetDifficultyDown(Unk4A6BB8* arg0, s32 arg1);
-    s32 LifeDay_GetFlags();
     void LifeDayFlags_SetDifficultyUp(UnkFlags40A9 *arg0, s32 arg1);
     void LifeDifficulty_Apply(void *arg0, s32 side, s32 level);
 
@@ -1083,7 +1082,7 @@ s32 LifeStats_GetScoringRunnersStatUpTo(u32 arg0, s16 arg1) {
 #pragma use_lmw_stmw reset
 
 /* Gives the best number he had in a season so far. */
-u32 LifeStats_GetBestSeason(void *arg0, s32 arg1) {
+s32 LifeStats_GetBestSeason(void *arg0, s16 arg1) {
     u32 max = 0;
     u8 i;
     for (i = 0; i <= arg1; i++) {

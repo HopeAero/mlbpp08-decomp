@@ -11,7 +11,7 @@
 #include "game/season/ui/season_character.h"
 
 extern void *StretchBar_New(void *);
-extern void StretchBar_LoadPictures(void *, s32, s32, s32, s32);
+extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void *lbl_1_data_14A9C0[];
 extern s32 lbl_1_data_14A9B0[];
 
@@ -90,7 +90,7 @@ extern "C" void StandingsHelpPrompt_Build(void *arg0) {
 }
 
 /* Shows or hides the navigation prompt. */
-extern "C" void StandingsHelpPrompt_SetPromptVisible(void *arg0) {
+extern "C" void StandingsHelpPrompt_SetPromptVisible(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, Obj573F3C **, 0x160)->vf10();
 }
 #pragma cplusplus reset
@@ -152,9 +152,9 @@ extern "C" void *InjuryReportList_New(void *arg0, void *arg1) {
 #pragma use_lmw_stmw on
 extern "C" void PageArrows_MoveLeft(void);
 extern "C" void PageArrows_MoveRight(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 s32 lbl_1_data_14A9B0[4] = { 0x400021e4, 0x4000222c, 0x40002274, 0 };
 void *lbl_1_data_14A9C0[22] = {
     0, 0, (void *)StandingsHelpPrompt_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,

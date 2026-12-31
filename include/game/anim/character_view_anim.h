@@ -14,6 +14,9 @@ void CharacterViewAnim_SetPitchingForm(void *, s32, s32);
 void CharacterViewAnim_StartPose(void *);
 s32 CharacterViewAnim_IsMoving(void *);
 s32 CharacterViewAnim_IsThrowStarting(void *);
+void CharacterViewAnim_Update(void *);
+void CharacterViewAnim_SetPose(void *, void *);
+s32 CharacterViewAnim_IsReleaseFrame(void *);
 
 #ifdef __cplusplus
 }

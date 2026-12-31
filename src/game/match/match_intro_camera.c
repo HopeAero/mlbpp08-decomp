@@ -4,6 +4,8 @@
 #include "game/match/match_intro_camera.h"
 #include "game/match/recorded_camera.h"
 #include "engine/math/mtx.h"
+#include "engine/gfx/camera.h"
+#include "engine/math/vec.h"
 
 #pragma cplusplus on
 struct Base302304 {};
@@ -18,9 +20,8 @@ extern void *lbl_1_data_125A60[];
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
 extern void *lbl_1_data_125A3C[];
 extern void *lbl_1_data_125A54[];
-extern void Vec_Divide(f32 *, void *, f32);
 extern s32 __ptmf_cmpr(void *, void *);
-extern void Vec_Subtract(f32 *, void *, void *);
+extern void Vec_Subtract(void *, void *, void *);
 #pragma cplusplus on
 struct Pm31F530 { };
 class Cam3232C4;
@@ -607,7 +608,6 @@ typedef void (Base30C208::*BaseFn30C208)();
 #pragma fp_contract on
 
 extern void Camera_SetFov(void *, f32);
-extern void Camera_SetChanged(void *, int);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -667,10 +667,10 @@ extern void *Vec_AddSelf(void *, void *);
 
 #pragma dont_inline reset
 
-extern void *MatchIntroCamera_Destroy(void *, int);
+extern void *MatchIntroCamera_Destroy(void *, s32);
 
-void RecordedCamera_Create(f32 *p);
-void RecordedCamera_Load(u8 *self, void *arg1, void *arg2);
+void RecordedCamera_Create(void *);
+void RecordedCamera_Load(void *, void *, void *);
 
 void *MatchIntroCamera_Create(u8 *arg0) {
     f32 *p = (f32 *)arg0;
@@ -685,7 +685,7 @@ void *MatchIntroCamera_Create(u8 *arg0) {
     return arg0;
 }
 
-void *MatchIntroCamera_Destroy(register void *arg0, register int arg1) {
+void *MatchIntroCamera_Destroy(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         RecordedCamera_Destroy(arg0, -1);
         if (arg1 > 0) {
@@ -886,7 +886,7 @@ void MatchIntroCamera_UpdateOpening(u8 *arg0) {
 
 extern f32 *Mtx_RotateY(void *, f32);
 extern void Mtx_MultVec4(f32 *, void *, void *);
-extern void Vec_Add(f32 *, void *, void *);
+extern void Vec_Add(void *, void *, void *);
 void MatchIntroCamera_UpdateSecondView(u8 *arg0)
 {
     typedef struct { f32 m[12]; } Mtx34T;

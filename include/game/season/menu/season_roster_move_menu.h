@@ -23,6 +23,7 @@ void SeasonTabbedReportMenu_AddReportEntranceSlide(void *);
 void SeasonTabbedReportMenu_AddReportExitSlide(void *);
 void SeasonTabbedReportMenu_Update(void *);
 void *SeasonTabbedReportMenu_GetNextRowLayer(u8 *);
+void SeasonMessagePanelHolder_Set(void *, void *);
 
 #ifdef __cplusplus
 }

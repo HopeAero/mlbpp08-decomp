@@ -26,6 +26,10 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "engine/gfx/file_loader.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/sound/voice_team_menu.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -108,8 +112,6 @@ extern void *lbl_1_bss_13434;
 extern void *lbl_1_bss_1343C;
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Load(void *, s32, u32);
-extern void PictureGroup_SetRoot(void *, s32);
 extern void PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
@@ -474,7 +476,6 @@ static inline void SafeDelete502128(VObj502128 *&p) {
 #pragma opt_common_subs reset
 #pragma dont_inline reset
 
-extern void FileLoader_AreLoaded(void *, void *);
 
 #pragma function_align 4
 #define F47(o) ((s32)Player_GetMainPosition((o) + 0x7B98))
@@ -518,14 +519,14 @@ extern void FileLoader_AreLoaded(void *, void *);
 
 #pragma cplusplus reset
 
-extern void Player_Copy(void *, void *);
+extern void *Player_Copy(void *, void *);
 
-extern void Player_Copy(void *, void *);
+extern void *Player_Copy(void *, void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-extern s32 Input_IsDataPressed(s32);
+extern s32 Input_IsDataPressed(void *);
 extern void PlayerSheet_ShowPlayer(void *, void *);
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern s32 Roster_GetTeamSlot(u8, s32);
@@ -570,7 +571,6 @@ extern "C" {
 #pragma cplusplus on
 extern "C" {
 void *HelpBox_New(void *, s32, s32);
-void HelpBox_SetLines(void *, s32);
 void ButtonPicture_SetButton(void *, s32, s32);
 }
 
@@ -609,7 +609,7 @@ void HelpBox_SetText(void *, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Player_Copy(void *, void *);
+extern "C" void *Player_Copy(void *, void *);
 
 #pragma cplusplus reset
 int Traits_Destroy(int arg0, int arg1);
@@ -683,8 +683,7 @@ struct S502830 {
 struct D502830 { u8 x0; u8 x1; u8 pad2[2]; s32 x4; u8 pad8[0xc]; s32 x14; s32 x18; u8 pad1c[4]; s32 x20; u8 x24[0xe4]; u8 x108[0xe4]; u8 x1ec[0xe4]; u8 x2d0[4]; };
 extern "C" {
 void Screen_SetState(void *, s32);
-void Player_Copy(void *, void *);
-void PackedPlayer_Copy(void *, void *);
+void *Player_Copy(void *, void *);
 u8 fn_1_2B5940(void *);
 void PlayerTable_SetMainTable(void *, s32, s32);
 void *PlayerTable_GetById(u16);
@@ -1000,7 +999,6 @@ s32 lbl_1_data_143674[1] = {0x40001F3C};
 extern u8 Player_GetMainPosition(void *);
 extern void ButtonPicture_SetButton(void *, s32, s32);
 extern void *HelpBox_New(void *, s32, s32);
-extern void HelpBox_SetLines(void *, s32);
 extern void EditTraitMenu_Draw(void *);
 
 #pragma dont_inline off
@@ -1372,9 +1370,9 @@ struct D505804 {
 };
 extern "C" {
 void Screen_Update(void *); 
- void Player_Copy(void *, void *); 
+ void *Player_Copy(void *, void *); 
   void PlayerSheet_ShowPlayer(void *, void *);
-s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsDataPressed(s32);
+s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsDataPressed(void *);
 }
 #define SND(n) Sound_PlayEffect(Engine_GetSound(), n)
 #pragma dont_inline off
@@ -1701,20 +1699,19 @@ void *fn_1_506554(void *arg0, void *arg1, void *arg2, s32 arg3) {
 }
 #pragma use_lmw_stmw reset
 
-extern void EditTraitMenu_Destroy(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

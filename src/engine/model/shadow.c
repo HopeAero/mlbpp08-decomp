@@ -44,8 +44,8 @@ extern "C" {
     void **ProjectedShadowShader_Create();
     s32 Shadow_CreateRenderStates();
     s32 ModelNode_SetModel(void *);
-    void ModelNode_SetRenderState(void *, void **);
-    void ModelNode_SetShader(void *, void **);
+    void ModelNode_SetRenderState(void *, void *);
+    void ModelNode_SetShader(void *, void *);
     extern void **gShadowRenderState;
     extern void **gProjectedShadowRenderState;
     extern void **gProjectedShadowShader;
@@ -77,8 +77,8 @@ void Shadow_SetModel(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x160) = arg1;
 }
 
-void ModelNode_SetRenderState(void *, void **);
-void ModelNode_SetShader(void *, void **);
+void ModelNode_SetRenderState(void *, void *);
+void ModelNode_SetShader(void *, void *);
 
 #pragma cplusplus on
 extern "C" void Shadow_SetProjected(void *arg0, s32 arg1) {
@@ -143,7 +143,7 @@ void Shadow_SetGroundHeight(void *arg0, f32 farg0) {
 }
 
 void *SkinModel_Init(void *);
-void Node_SetColor(void *, f32 *);
+void Node_SetColor(void *, void *);
 
 void *Shadow_Init(void *arg0) {
     struct { u8 pad[0x148]; u8 a : 1; u8 b : 1; u8 c : 6; } *p = arg0;
@@ -191,7 +191,7 @@ public:
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void SkinModel_Destroy(void **, s32);
+extern "C" void *SkinModel_Destroy(void **, s32);
 #pragma cplusplus reset
 extern void **gShadowRenderState;
 extern void **gProjectedShadowRenderState;
@@ -426,8 +426,8 @@ extern "C" Sprite_8000FA94 *TexQuad_New(void *, void *, void *, s32,
 }
 #pragma push
 #pragma ppc_iro_level 1
-extern "C" void Node3D_Update(void);
-extern "C" void Node3D_Draw(void);
+extern "C" void Node3D_Update(void *);
+extern "C" void Node3D_Draw(void *);
 
 #pragma pop
 #pragma cplusplus reset

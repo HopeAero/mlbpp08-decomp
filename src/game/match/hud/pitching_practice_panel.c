@@ -10,6 +10,7 @@
 #include "game/roster/player_card.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/number_text.h"
+#include "engine/scene/node3d.h"
 extern void Node3D_SetUniformScale(void *, f32);
 extern void Node3D_SetChanged(void *, s32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -66,7 +67,7 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 extern s32 Input_GetControllerType(s32);
 extern void *FileData_LoadModel(void *, void *);
 extern void *ModelNode_SetModel(void *, void *);
-extern void ModelNode_Destroy(void *, s32);
+extern void *ModelNode_Destroy(void *, s32);
 extern void PitchingPracticePanel_FreeParts(void *);
 extern void *PitchingPracticePanel_Create(void *, void *, void *);
 extern void PitchingPracticePanel_Update(void *);
@@ -189,7 +190,7 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma cplusplus reset
 #pragma function_align reset
 
-extern void ModelNode_Init(void *);
+extern void *ModelNode_Init(void *);
 
 /* Creates the panel of pitching practice. */
 void *PitchingPracticePanel_New(void *arg0, void *arg1, void *arg2) {
@@ -289,7 +290,6 @@ void PitchName_SetPos(void *, f32, f32);
 void ModelNode_SetRenderState(void *, void *);
 void Node3D_SetX(void *, f32);
 void Node3D_SetY(void *, f32);
-void Node3D_SetZ(void *, f32);
 s32 SuccessMatch_IsPitchingPractice(void);
 void *SceneObject_SetShape(void *, void *, void *);
 }

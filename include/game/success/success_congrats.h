@@ -27,6 +27,8 @@ s16 SuccessMatch_GetPracticeCount(void);
 void SuccessItem_HasRookieCharm(void);
 s32 SuccessItem_HasPsychicGoggles(void);
 s32 SuccessMatch_IsStarted(void);
+u8 SuccessMatch_GetTeamStadium(u8);
+void *SuccessMates_FindPlayer(u16);
 
 #ifdef __cplusplus
 }

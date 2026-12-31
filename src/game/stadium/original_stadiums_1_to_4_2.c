@@ -28,11 +28,7 @@ extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
-extern void PlayCamera_StartHomeRunTrot(void *);
-extern void PlayCamera_UpdateHomeRunTrot(void *);
-extern s32 PlayCamera_TryCutGameEndingTrot(void *);
 extern void PlayCamera_Approach(void *, f32);
-extern void PlayCamera_StartHomeRunThirdBase(void *);
 
 #pragma function_align 4
 
@@ -40,8 +36,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_EndSideChange(void *);
-extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -89,8 +83,8 @@ extern void Stadium_RequestFiles(void *);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-extern "C" s32 ModelNode_SetTextureSet(...);
-extern "C" s32 TextureSet_AddHook(...);
+extern "C" void ModelNode_SetTextureSet(void *, void *);
+extern "C" void TextureSet_AddHook(void *, void *);
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus reset
@@ -127,17 +121,12 @@ extern "C" s32 TextureSet_AddHook(...);
 
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 
 #pragma pop
 
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void PlayCamera_StartHomeRunTrot(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -353,8 +342,6 @@ extern int FileData_LoadTexture();
 extern int FileData_LoadPalette();
 extern void TextureReplace_SetSource(void *, void *);
 
-extern "C" void Stadium_RunStep(void);
-extern "C" void Stadium_WaitFiles(void);
 u32 lbl_1_data_166508[4] = {0x40000b60, 0x40000c40, 0x40000d20, 0x40000e00};
 static u32 b7045[4] = {0x40000b84, 0x40000c64, 0x40000d44, 0x40000e24};
 static u32 c7045[2] = {0x40000ee0, 0x40000f80};
@@ -475,10 +462,7 @@ extern "C" void Org02Stadium_StartHomeRunCamera(u8 *arg0) {
 #pragma cplusplus on
 struct Cam704B04 { u8 pad0[0x6C]; f32 scale; u8 pad70[4]; f32 eyeX, eyeZ, eyeY, targetX, targetZ, targetY, stepX, stepZ, stepY; };
 extern "C" {
-extern void PlayCamera_UpdateHomeRunTrot(void *);
 extern void PlayCamera_Approach(void *, f32);
-extern void PlayCamera_StartHomeRunThirdBase(void *);
-extern s32 PlayCamera_TryCutGameEndingTrot(void *);
 }
 /* Keeps the camera on the show of the invented stadium with the big neon signs (file org02) for some seconds and
    then goes on to the batter. */
@@ -551,8 +535,6 @@ void *fn_1_704D10(void *arg0, s32 arg1) {
 
 #pragma dont_inline on
 typedef struct { f32 r, g, b, a; } V704F10 __attribute__((aligned(16)));
-extern void Stadium_RunStep(void);
-extern void Stadium_WaitFiles(void);
 
 #pragma dont_inline reset
 

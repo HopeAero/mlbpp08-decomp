@@ -10,6 +10,11 @@ extern "C" {
 
 void *QuickPlayScreen_Create(void *, void *, void *);
 u8 fn_1_5097C4(u8 *);
+s32 QuickPlayScreen_StartLoading(void *);
+s32 QuickPlayScreen_StartBuilding(void *);
+void QuickPlayScreen_ReleaseFiles(void *);
+void MiniMatch_NoteNamedPlayer(void *);
+s32 fn_1_506668(void *);
 
 #ifdef __cplusplus
 }

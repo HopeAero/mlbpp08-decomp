@@ -14,6 +14,9 @@
 #include "game/league/league_options_menu.h"
 #include "game/model/model.h"
 #include "game/season/ui/injury_report_list.h"
+#include "game/anim/anim.h"
+#include "game/roster/player_card.h"
+#include "game/stadium/collision_geometry.h"
 /* Speed grade (0-15) of a man to one of the five classes used below. */
 /* Factor of the seconds a fielder needs, by speed grade. */
 /* Factor by difficulty; 4 = played by hand. */
@@ -1086,7 +1089,7 @@ static inline u8 Near3B8F40(f32 x, f32 y) {
     return best;
 }
 typedef struct V3B820C { f32 x, y, z, w; } __attribute__((aligned(16))) V3B820C;
-void Vec_Subtract(void *, void *, void *); f32 Vec_GetLength(void *); void Line_FindNearestPoint(void *, void *, void *, void *);
+void Vec_Subtract(void *, void *, void *); f32 Vec_GetLength(void *); 
 extern const f32 lbl_1_rodata_28850;
 static inline void Set3B820C(V3B820C *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline f32 Dist3B820C(V3B820C *to, V3B820C *zero, f32 *p, V3B820C *a, V3B820C *d) {
@@ -1131,7 +1134,6 @@ static inline void *fn_1_3D248C_Player(int i) {
 }
 
 static inline void fn_1_3D248C_Seek(unsigned char *w, int i) {
-    void Anim_SetShare(void *, float);
     Anim_SetShare((unsigned char *)fn_1_3D248C_Player(i) + 0x250, *(float *)(w + i * 0x150 + 0x3d0));
 }
 
@@ -1312,7 +1314,7 @@ static inline void End_3D703C(void) {
 }
 /* One step of the replay after a play. */
 
-int Match_IsHomeRunMode();
+s32 Match_IsHomeRunMode(void);
 
 #pragma auto_inline reset
 #pragma dont_inline reset
@@ -1479,7 +1481,6 @@ static inline s32 adj3DADBC(u8 c) {
 
 #pragma pop
 
-void PlayScene_ShowBall(void *);
 
 extern void *lbl_1_data_131D80[];
 #pragma dont_inline off
@@ -1755,7 +1756,7 @@ void Play_RecordPutout(void) {
 #pragma dont_inline reset
 
 /* Charges an error to a fielder and to his team, once in each play. */
-void Play_RecordError(u32 arg0) {
+void Play_RecordError(u8 arg0) {
     u8 *p;
     int i;
     u32 off;
@@ -2610,12 +2611,11 @@ static inline s32 isNextBaseTaken(void) {
     }
     return *(s32 *)(gField + 0x118 + ((s8)gCurrentRunner[0x2E] + 1) * 4) != 0;
 }
-s32 Traits_GetInjury(void *);
 s32 Match_IsSeasonMode(void);
 s32 Match_IsLeagueMode(void);
 s32 Match_IsLifeMode(void);
 /* Decides by chance whether a fielder is hurt in a dive, a crash or a hit by the ball. */
-void Fielder_RollInjury(s32 idx, s32 a1)
+void Fielder_RollInjury(u8 idx, s32 a1)
 {
     u8 *p = gField + idx * 0x150;
     s32 kind = a1;

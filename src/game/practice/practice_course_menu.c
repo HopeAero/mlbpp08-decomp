@@ -65,7 +65,7 @@ struct ObjA8F60 {
     u8 pad[0x2A20 - 4];
     VObjA8F60 *obj;
 };
-extern "C" int Screen_SetState(void *, s32);
+extern "C" void Screen_SetState(void *, s32);
 #pragma cplusplus reset
 void Match_SetOptionPreset(int, int);
 static inline void h2A0138(int a, u8 *p) {
@@ -268,7 +268,7 @@ static inline s32 fn_1_290D50_ok(s32 i) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Screen_UpdateLeave(void);
+void Screen_UpdateLeave(void *);
 u8 *Match_GetPracticeSettings(void);
 
 static s32 panelIds298F54[] = {
@@ -283,7 +283,7 @@ static s32 panelIds298F54[] = {
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void *PlayerCard_GetNode(void *);
-extern "C" void PlayerCard_SetPos(void *, f32, f32);
+extern "C" void *PlayerCard_SetPos(void *, f32, f32);
 extern "C" void PlayerCard_SetSide(void *, s32);
 extern "C" s32 Match_GetTeam(s32);
 extern "C" s32 Arrange_GetTeam(s32);
@@ -406,20 +406,20 @@ public:
 };
 extern "C" void Player_Copy(void *, s32);
 extern "C" void *ZoneGrid_New(void *, void *, s32, f32, f32);
-extern "C" void MenuScreen_Refresh(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void MenuScreen_Refresh(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -427,7 +427,7 @@ extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
-extern "C" void fn_1_17308(void);
+extern "C" void fn_1_17308(void *);
 extern "C" void PracticeCourseMenu_Build(u8 *self);
 extern "C" void PracticeCourseMenu_Update(ObjA8F60 *arg0);
 extern "C" void PracticeCourseMenu_StoreCourses(u8 *arg0);

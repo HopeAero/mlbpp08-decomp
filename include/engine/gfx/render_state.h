@@ -35,6 +35,8 @@ void RenderState_SetLighting(void *, s32);
 void RenderState_SetFog(void *, s32);
 void RenderState_SetCulling(void *, s32);
 void fn_80019FE8(void *, s32);
+void CaptureTexture_SetSource(void *, s32 *);
+void RenderState_Use(void **);
 
 #ifdef __cplusplus
 }

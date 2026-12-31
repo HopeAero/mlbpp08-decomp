@@ -1,6 +1,7 @@
 /* Functions from 0x0053B0EC to 0x0053C9DC of ovl_main. */
 #include "common.h"
 #include "game/season/ui/season_character.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -23,7 +24,6 @@ typedef void (Tgt52B510::*Ptmf52B510)();
 #pragma force_active reset
 #pragma pack(push, 2)
 #pragma pack(pop)
-extern void Math_ClearVec4(void *);
 #pragma cplusplus on
 struct Vec4A16 {
     f32 x, y, z, w;
@@ -161,7 +161,6 @@ struct Vec4A16 {
 #pragma ppc_iro_level 1
 #pragma function_align 4
 struct F53A37C { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern "C" void Math_ClearVec4(void *);
 
 #pragma ppc_iro_level reset
 #pragma function_align reset
@@ -253,7 +252,6 @@ extern "C" {
 #pragma ppc_iro_level 1
 struct V53C224 { s32 a[4]; } __attribute__((aligned(16)));
 struct F53C224 { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern "C" void Math_ClearVec4(void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma ppc_iro_level reset
@@ -281,7 +279,6 @@ extern "C" {
 }
 #pragma cplusplus reset
 
-extern void Math_ClearVec4(void *);
 
 
 #pragma cplusplus on

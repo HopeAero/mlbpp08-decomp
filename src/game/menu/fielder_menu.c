@@ -10,7 +10,6 @@
 #include "engine/2d/pane.h"
 #include "game/arrange/batting_order_menu.h"
 #include "game/edit/pitch_name_keyboard.h"
-#include "game/menu/fielder_menu.h"
 #include "game/menu/lineup_menu.h"
 #include "game/menu/name_keyboard.h"
 #include "game/mii/mii.h"
@@ -19,6 +18,37 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/match/state/exhibition_match_state.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void FielderMenu_BuildTopButtons(u8 *);
+s32 FielderMenu_CanScrollDown(void *);
+s32 FielderMenu_CanScrollUp(void *);
+void *FielderMenu_Create(void *);
+void *FielderMenu_Destroy(void *, s32);
+void FielderMenu_DrawCursor(u8 *);
+void FielderMenu_LoadFiles(void *);
+void *FielderMenu_New(void *);
+void LineupMenuFlags_SetTeamBanner(void *, s32);
+void LineupPick_Clear(void *);
+void LineupPick_Set(void *, s32, s32);
+u8 *MatchOptionsMenu_GetItemRule(s32, s32);
+void MatchOptions_ApplyPreset(void *, s32, s32, s32);
+void MatchOptions_InitForMatch(void);
+void MatchOptions_InitForPractice(void);
+s8 MatchOptions_PackDifficulty(s32, s32);
+void MatchOptions_ResetAllCustom(void);
+void MatchOptions_ResetDefaults(u8 *, s32);
+void *RowNodeList_Create(void *);
+void *RowNodeList_Destroy(void *, s32);
+void fn_1_ED098(void);
+#ifdef __cplusplus
+}
+#endif
 
 typedef void (*MenuCallback)(void);
 
@@ -395,7 +425,7 @@ void MatchOptions_ApplyPreset(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-extern u8 *Match_GetPracticeSettings(void);
+extern s8 *Match_GetPracticeSettings(void);
 extern u8 *gGameState;
 /* Sets default player and CPU options for Practice mode and stores backup copies. */
 void MatchOptions_InitForPractice(void) {
@@ -480,8 +510,8 @@ void MatchOptions_InitForPractice(void) {
 
 extern MenuCallback lbl_1_data_187B0[];
 extern s32 lbl_1_data_187C8[];
-void *Match_GetOptionsAtStart(s32);
-void *Match_GetCpuCustomOptions(void);
+s8 *Match_GetOptionsAtStart(s32);
+s8 *Match_GetCpuCustomOptions(void);
 /* Resets saved custom options and match-start option copies to defaults. */
 void MatchOptions_ResetAllCustom(void) {
     s32 i;
@@ -513,7 +543,7 @@ void *FielderMenu_New(void *arg0) {
 
 extern MenuCallback lbl_1_data_18640[];
 extern void __construct_array(void *, void *, void *, u32, u32);
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Create(void *);
 extern u32 *Match_GetRules(void);
 void *FielderMenu_InitBenchPanel(void *arg0);
 void LineupPick_Init(void *arg0);
@@ -744,7 +774,7 @@ extern "C" void LinkedListIter_PostIncrement(void *arg0, void *arg1, int arg2) {
 extern "C" void LinkedListIter_Assign(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 
 extern "C" void *FielderMenu_DestroyBenchPanel(void *, s32);
-extern "C" void ListCursor_Destroy(void *, s32);
+extern "C" void *ListCursor_Destroy(void *, s32);
 extern "C" void __destroy_arr(void *, void *, s32, s32);
 #pragma dont_inline on
 /* Destroys the three layout nodes of the bench panel. */
@@ -871,8 +901,6 @@ public:
 };
 
 extern "C" s32 Match_GetSide(s32);
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 class ED30CPane {
 public:
@@ -1217,26 +1245,26 @@ extern "C" void FielderMenu_MoveRight(ECCFCObj *arg0);
 extern "C" void FielderMenu_MoveUp(ECCFCObj *arg0);
 extern "C" void FielderMenu_PressAccept(ECCFCObj *arg0);
 extern "C" void FielderMenu_PressCancel(ECCFCObj *arg0);
-extern "C" void LineupMenu_BuildParts(void);
-extern "C" void LineupMenu_GetTeam(void);
-extern "C" void LineupMenu_UpdateSheet(void);
+extern "C" void LineupMenu_BuildParts(void *);
+extern "C" u8 LineupMenu_GetTeam(void *);
+extern "C" void LineupMenu_UpdateSheet(void *);
 extern "C" int LinkedListNode_GetNext(void *arg0);
 extern "C" int LinkedListNode_GetPrev(void *arg0);
 extern "C" void *LinkedListNode_GetValuePtr(void *arg0);
 extern "C" s32 LinkedList_GetNth(s32 arg0, int arg1);
 extern "C" int RowNodeList_GetCount(void *arg0);
 extern "C" void RowNodeList_SetVisible(s32 arg0, s32 arg1);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_14320(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void *fn_1_10CA0(void *);
+extern "C" s32 fn_1_14320(void *);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -1244,7 +1272,7 @@ extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
-extern "C" void fn_1_17308(void);
+extern "C" void fn_1_17308(void *);
 const f32 lbl_1_rodata_EA40[2] = { 0.0f, 1.0f };
 
 /* Builds the top navigation buttons (Done, Pitchers, and optionally Minors). */
@@ -1411,8 +1439,7 @@ extern "C" void FielderMenu_FillBenchRow(ECCFCObj *arg0, EDCC4Obj *arg1, void *a
 extern "C" void FielderMenu_RefreshCards(ECCFCObj *arg0);
 extern "C" int LineupPick_GetIndex(int* arg0);
 extern "C" int LineupPick_GetColumn(int* arg0);
-extern "C" BOOL LineupPick_IsActive(u8 *arg0);
-extern "C" s32 Math_CopyVec4_F118(...);
+extern "C" s32 LineupPick_IsActive(u8 *);
 #pragma dont_inline on
 #pragma opt_optimizecontrolflow off
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) VEDD84;
@@ -1420,7 +1447,7 @@ class OEDD84 { public: virtual void f8(); virtual void fC(); virtual void f10(s3
 class CEDD84 { public: virtual void f8(); virtual void fC(); virtual void f10(); virtual void *f14(s32); virtual void f18(); virtual void f1C(s32); };
 class DEDD84 { public: virtual void f8(); virtual void fC(); virtual void f10(); virtual void *f14(s32); };
 extern "C" {
-void *CursorFrame_SetSizeKind(void *, s32);
+void CursorFrame_SetSizeKind(void *, s32);
 }
 #define I(o) (*(s32 *)(self + (o)))
 #define C ((CEDD84 *)(self + 0x2e5c))
@@ -1499,7 +1526,7 @@ extern "C" void FielderMenu_DrawCursor(u8 *self) {
 #pragma opt_optimizecontrolflow reset
 
 /* Checks whether a player or position is currently picked up for swapping. */
-BOOL LineupPick_IsActive(u8 *arg0) {
+s32 LineupPick_IsActive(u8 *arg0) {
     return arg0[8];
 }
 
@@ -1786,7 +1813,6 @@ s32 FielderMenu_CanScrollDown(void *arg0) {
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" s32 Lineup_FindRowOfPlayer(u8, s16);
 extern "C" void Lineup_SwapPlayers(u8, u8, u8, s32);
 extern "C" void Lineup_SwapRowPositions(u8, u8, u8, s32);
 #pragma cplusplus on

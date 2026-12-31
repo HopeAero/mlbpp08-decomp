@@ -17,6 +17,12 @@ void BatterAnim_SetRate(void *, f32);
 void BatterAnim_SetDelay(void *, s32);
 void BatterAnim_SetHomeRunPose(void *, s32);
 s32 CatcherAnim_Destroy(s32, s32);
+void BatterAnim_Update(void *);
+s32 BatterAnim_IsBeforeContact(void *);
+s32 BatterAnim_IsContactFrame(void *);
+void *CatcherAnim_Create(void *);
+s32 BatterAnim_Start(void *, s32);
+void BatterAnim_SetSeeThrough(void *, s32, s32);
 
 #ifdef __cplusplus
 }

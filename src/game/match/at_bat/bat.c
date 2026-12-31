@@ -32,6 +32,7 @@
 #include "game/season/ui/travel_map.h"
 #include "game/sound/commentary.h"
 #include "game/ui/points_screen.h"
+#include "game/arrange/uniform_editor.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -133,7 +134,6 @@ extern s32 Match_GetFieldingLead(void);
 s32 Match_IsHomeRunMode(void);
 extern s32 Match_IsBattingDrill(void);
 extern void Sound_PlayForBatter(s32);
-extern void Math_CopyPoint(void *, void *);
 void Bat_EaseCursorSize(void);
 void Bat_ScaleCursorStep(f32 *dx, f32 *dy);
 int Input_GetCrossBits(int arg0);
@@ -159,7 +159,6 @@ extern s32 Bat_ResolveBunt(void);
 void Bat_UpdateCalm(void);
 extern void Bat_TogglePowerSwing(void);
 extern s32 Bat_RollBreak(f32);
-extern s32 AtBatScene_IsMatchupRecordShown(void *);
 extern void Pad_GetAcceleration(void *, void *, s32);
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Vec_ScaleSelf(void *, f32);
@@ -171,7 +170,6 @@ extern s8 Player_GetSafePitchTrait(s32);
 extern f32 Pitch_GetHitSpeedBonus(u8, u8);
 extern void Bat_SetCursorColor(void *, s32);
 extern f32 Rand_AroundZero(f32);
-extern s32 Trait_IsHotZone(u8, s32);
 extern u8 Player_GetMainPosition(void *);
 s32 Bat_IsZoneMemoryKept(void);
 extern void Math_CountDown(u8 *);
@@ -1921,7 +1919,7 @@ s32 Pitch_GetInsideOutside(void) {
 
 /* Tells whether the machine's pitcher learns from the player's swings: only in a match, from its third level up. */
 s32 Bat_IsZoneMemoryKept(void) {
-    extern s32 Match_IsRealMatch();
+    extern s32 Match_IsRealMatch(void);
     s32 r = 0;
     if (Match_IsRealMatch() != 0) {
         u8 *p = gMatch;

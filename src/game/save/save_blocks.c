@@ -8,22 +8,19 @@
 
 extern void *lbl_1_bss_7338[];
 extern void *lbl_1_data_6CA8[];
-extern void FileSaveBlock_Create(void *);
+extern void *FileSaveBlock_Create(void *);
 extern void *lbl_1_data_6D18[];
 extern s32 lbl_1_bss_7340[];
 extern void *MainSaveLayout_Create(void *);
 s32 MainSaveLayout_Destroy(s32, int);
-extern void FileSaveBlock_Destroy(void *, s32);
-extern s32 SaveBlock_GetSizeOfSection(void *, s32);
+extern void *FileSaveBlock_Destroy(void *, s32);
 extern void SaveBlock_CalcChecksum(void *, s32, s32, void *);
 
 extern void *lbl_1_data_6E50[];
 extern void *memset(void *, int, unsigned long);
-void* MainSaveBlock_Get(void);
+void *MainSaveBlock_Get(void *);
 extern s32 SaveBlock_IsChecksumGood(void *, s32, s32, s32);
 extern void *lbl_1_data_6D90[];
-extern void SaveBlock_BeginRequest(void *);
-extern s32 SaveStates_FindMissingKinds(void *, u32);
 void *MainSaveBlock_Create(void *arg0) {
     FileSaveBlock_Create(arg0);
     M2C_FIELD(arg0, void **, 0x38) = ((u8 *)lbl_1_data_6CA8);
@@ -44,7 +41,7 @@ void *MainSaveBlock_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-void* MainSaveBlock_Get(void) { return lbl_1_bss_7338[0]; }
+void* MainSaveBlock_Get(void *arg0) { return lbl_1_bss_7338[0]; }
 
 extern void FileSaveBlock_FillHeader(void);
 void MainSaveBlock_FillHeader(void) {
@@ -148,7 +145,7 @@ int MainSaveBlock_SetQuietRead(void *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-int MainSaveBlock_SetPastRead(void *arg0, s32 arg1) {
+int MainSaveBlock_SetPastRead(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x31C) = 3;
     SaveBlock_BeginRequest(arg0);
     M2C_FIELD(arg0, s32 *, 0x318) = 0xE;
@@ -176,14 +173,13 @@ int MainSaveBlock_SetDirectWrite(void *arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
-extern void SaveBlock_BeginRequest(void *);
 int MainSaveBlock_SetCheck(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x31C) = 8;
     SaveBlock_BeginRequest(arg0);
     return 1;
 }
 
-int MainSaveBlock_SetReadAll(void *arg0, s32 arg1) {
+int MainSaveBlock_SetReadAll(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x31C) = 9;
     SaveBlock_BeginRequest(arg0);
     M2C_FIELD(arg0, s32 *, 0x318) = 0xF;
@@ -194,7 +190,7 @@ int MainSaveBlock_SetReadAll(void *arg0, s32 arg1) {
 void fn_1_6434C(void) {
 }
 
-int fn_1_64350(void) { return 1; }
+int fn_1_64350(void *arg0) { return 1; }
 
 extern void FileSaveBlock_StartKinds(void *, int);
 void MainSaveBlock_PickKinds(char *arg0) {
@@ -257,10 +253,8 @@ void *SlotSaveBlock_Create(u8 *arg0, s32 arg1) {
 
 extern void *lbl_1_data_6D18[];
 extern s32 lbl_1_bss_7340[];
-extern void FileSaveBlock_Destroy(void *, s32);
-extern s32 SaveBlock_GetSizeOfSection(void *, s32);
+extern void *FileSaveBlock_Destroy(void *, s32);
 extern void SaveBlock_CalcChecksum(void *, s32, s32, void *);
-extern s32 SaveStates_FindMissingKinds(void *, u32);
 #pragma cplusplus on
 struct Obj644AC {
     u8 pad[0x104];
@@ -439,7 +433,7 @@ s32 SlotSaveBlock_HasData(char *arg0) {
 
 s32 SlotSaveBlock_GetSection(char *arg0) { return *(s32 *)(arg0 + 0x114); }
 
-void *RemoteSaveBlock_Create(char *arg0) {
+void *RemoteSaveBlock_Create(char *arg0, void *arg1) {
     u8 *p;
     u32 i;
     SaveBlock_Create(arg0);
@@ -469,7 +463,7 @@ void *RemoteSaveBlock_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-void *RemoteSaveBlock_Get(void) {
+void *RemoteSaveBlock_Get(void *arg0) {
     if (lbl_1_bss_7348[0] == 0) {
         char *p = Memory_NewInHeap(0x1E0, 1);
         if (p != 0) {
@@ -639,9 +633,9 @@ void* FileSaveLayout_GetGameComment(void);
 extern void* lbl_1_data_6E38[];
 void* FileSaveLayout_GetGameComment(void) { return lbl_1_data_6E38[0]; }
 
-int fn_1_650F8(void) { return 1; }
+int fn_1_650F8(void *arg0) { return 1; }
 
-s32 FileSaveLayout_GetBannerSize(void) { return 0x72A0; }
+s32 FileSaveLayout_GetBannerSize(void *arg0) { return 0x72A0; }
 
 #pragma cplusplus on
 struct Obj65108 {
@@ -728,7 +722,7 @@ u8 *MainSaveLayout_GetFileInfo(void) {
 s32 MainSaveLayout_GetSectionCount(void) { return 0x10; }
 
 char *MainSaveLayout_BuildPath(char *arg0) {
-    extern void SaveLayout_ClearPath(char *);
+    extern void SaveLayout_ClearPath(void *);
     extern int sprintf(char *, const char *, ...);
     extern char lbl_1_data_6ED8[];
     u8 *p = Save_GetMainFileInfo();
@@ -750,16 +744,15 @@ u8 *MainSaveLayout_GetTitle(void) {
     return lbl_1_data_6F18;
 }
 
-extern void SaveBlock_IsPartEmpty(void);
-extern void FileSaveBlock_Init(void);
-extern void FileSaveBlock_Prepare(void);
+extern void FileSaveBlock_Init(void *);
+extern void FileSaveBlock_Prepare(void *);
 extern void fn_1_63790(void);
-extern void FileSaveBlock_IsHeaderGood(void);
-extern void FileSaveBlock_GetFileLayout(void);
-extern void FileSaveBlock_UseOwnLayout(void);
-extern void FileSaveBlock_Reset(void);
-extern void FileSaveBlock_GetHeader(void);
-extern void FileSaveBlock_GetLayout(void);
+extern s32 FileSaveBlock_IsHeaderGood(void *);
+extern s32 FileSaveBlock_GetFileLayout(void *);
+extern void FileSaveBlock_UseOwnLayout(void *);
+extern void FileSaveBlock_Reset(void *);
+extern void *FileSaveBlock_GetHeader(void *);
+extern s32 FileSaveBlock_GetLayout(void *);
 extern char lbl_1_data_6D80[12];
 extern u8 lbl_1_data_6DE0[44];
 extern u8 lbl_1_data_6E10[40];

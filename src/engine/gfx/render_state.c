@@ -1,7 +1,18 @@
 /* Functions from 0x80017C54 to 0x800181E4. */
 #include "common.h"
 #include "engine/file/file_data.h"
-#include "engine/gfx/render_state.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *CaptureTexture_Destroy(void *, s32);
+void *CaptureTexture_Init(void *);
+void CaptureTexture_SetSize(void *, s32, s32);
+void *TextureReplace_Destroy(void *, s32);
+void TextureReplace_Init(void *);
+#ifdef __cplusplus
+}
+#endif
 
 extern void *lbl_80146860[];
 extern u8 lbl_80145FF0[];
@@ -89,7 +100,7 @@ void CaptureTexture_SetSource(void *__restrict arg0, void *__restrict arg1) {
 
 extern u8 gMem1Heap[32];
 void DCFlushRange(void *, u32);
-void *Heap_Alloc(void *, u32, s32);
+void *Heap_Alloc(void *, s32, s32);
 u32 GXGetTexBufferSize(u16, u16, s32, s32, s32);
 void CaptureTexture_SetSize(void *arg0, s32 arg1, s32 arg2) {
     void Memory_Free(s32);

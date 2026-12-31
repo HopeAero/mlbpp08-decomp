@@ -3,6 +3,7 @@
 #include "engine/memory.h"
 #include "game/model/model_set.h"
 #include "game/profile/profile_match.h"
+#include "game/model/model.h"
 /* motion numbers, ten per case; BatterAnim_StartHomeRunWatch picks the table and homeRunPose the entry */
 const s32 lbl_1_rodata_11990_t[10] = { 0, 4, 8, 12, 16, 20, 24, 28, 32, 36 };
 static const s32 lbl_1_rodata_119B8_t[10] = { 2, 6, 10, 14, 18, 22, 26, 30, 34, 38 };
@@ -181,7 +182,6 @@ static inline void S115E10_call(S115E10 *p) {
 extern void *BatterSharedMotions_GetMotion(void *, s32);
 extern s32 BatterSharedMotions_GetFile(void *);
 extern void Anim_StartMotion(void *, s32, s32, s32, s32);
-extern void PlateModel_NoteMotion(void *, s32, s32, s32, s32);
 typedef struct Fn126EA0S { void *unk0; void *anim; char pad8[0x18]; int a; int b; char pad2[0x4C]; int arr[3]; int idx; } Fn126EA0S;
 typedef struct Counter3C { void *unk0; void *anim; u8 pad8[0x6C]; s32 count[3]; s32 index; } Counter3C;
 extern void *Anim_IsMirrored(void *);
@@ -228,7 +228,7 @@ struct SeqVecRef {
     s32 operator[](s32 i) const { return begin[i]; }
 };
 #pragma cplusplus reset
-extern "C" void Anim_SetFrame(void *, int, int, float);
+extern "C" void Anim_SetFrame(void *, s32, s32, f32);
 typedef struct Counter12F18C {
     u8 pad0[4];
     void *anim;
@@ -857,7 +857,7 @@ extern int fn_1_1821C8(void *);
 /* the state to run next and the step it starts with */
 static inline void StepHost122B74_go(StepHost122B74 *self, s32 state, s32 sub) { self->state = state; self->sub = sub; }
 /* Asks the batter for one of his 58 motions: stance, step, swing, finish, bunt, dodge, celebration. */
-s32 BatterAnim_Start(StepHost122B74 *self, u32 cmd) {
+s32 BatterAnim_Start(StepHost122B74 *self, s32 cmd) {
     switch (cmd) {
     case 0:
         StepHost122B74_go(self, 1, 0);
@@ -1097,7 +1097,7 @@ void BatterAnim_SetModel(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s
 }
 #pragma dont_inline reset
 
-extern void BattingForm_GetNumber(void *);
+extern s32 BattingForm_GetNumber(void *);
 /* Tells which batting form the batter has. */
 void BatterAnim_GetForm(void *arg0) {
     BattingForm_GetNumber(M2C_FIELD(arg0, void **, 0x10));
@@ -1200,7 +1200,7 @@ s32 BatterAnim_IsMotionOver(s32 *arg0, s32 arg1) {
 }
 
 /* Tells whether the batter's form covers the view from behind, so that his bat has to be see-through. */
-void BatterAnim_SetSeeThrough(u8 *arg0, u8 arg1, u8 arg2) {
+void BatterAnim_SetSeeThrough(u8 *arg0, s32 arg1, s32 arg2) {
     arg0[0x64] = arg1;
     arg0[0x65] = arg2;
 }
@@ -1346,7 +1346,6 @@ void BatterAnim_StepBegin(s32 *p) {
 }
 extern s8 lbl_1_bss_8331;
 #pragma cplusplus on
-extern "C" void BatModel_SetOpacity(void *, f32);
 extern "C" void BatterAnim_RunNone(void);
 extern "C" void BatterAnim_RunSettle(struct StepRun *);
 extern "C" void BatterAnim_RunStance(struct StepRun *);
@@ -1653,7 +1652,6 @@ extern "C" void BatterAnim_RunStance(StepRun *arg0) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 typedef struct S12501C { u8 p0[4]; void *anim; u8 p8[4]; void *model; void *form; u8 p14[0xC]; s32 motion; s32 nextMotion; s32 timer; u8 p2C[0x48]; s32 count[3]; s32 index; } S12501C;
-extern void PlateModel_NoteLegsAndTrunk(void *, s32, s32, s32);
 
 static inline void Set12501C(S12501C *self, s32 v)
 {
@@ -2193,9 +2191,7 @@ extern "C" {
 s32 BattingForm_GetMotion(void *, s32);
 s32 BattingForm_GetFile(void *);
 void Anim_StartMotion(void *, s32, s32, s32, s32);
-void PlateModel_NoteMotion(void *, s32, s32, s32, s32);
 void Anim_StartTwoMotions(void *, s32, s32, s32, s32, s32, s32);
-void PlateModel_NoteTwoMotions(void *, s32, s32, s32, s32, s32);
 void Anim_SetShare(void *, f32);
 f32 Anim_GetFrame(void *, s32, s32);
 void *Anim_IsMirrored(void *);
@@ -3550,7 +3546,6 @@ extern "C" void BatterAnim_StartShowDragBunt(Unk12F62C *arg0) {
     }
 }
 typedef struct S12F8E0 { u8 p0[4]; void *anim; s32 mirrored; void *model; u8 p10[4]; void *sharedMotions; u8 p18[0x1C]; f32 reachHeight; f32 rate; u8 p3C[0x20]; s32 buntSide; } S12F8E0;
-extern void PlateModel_NoteTwoMotions(void *, s32, s32, s32, s32, s32);
 extern void Anim_StartTwoMotions(void *, s32, s32, s32, s32, s32, s32);
 extern void Anim_SetShare(void *, f32);
 
@@ -3772,7 +3767,6 @@ extern "C" void BatterAnim_PlayRunAfterPushBunt(void *self_) {
     }
 }
 
-extern "C" void PlateModel_NoteMotion(void *, s32, s32, s32, s32);
 extern "C" void Anim_StartMotion(void *, s32, s32, s32, s32);
 extern "C" int Anim_Advance(void *, int, int, int, float);
 extern "C" s32 BatterSharedMotions_GetFile(void *);
@@ -3809,7 +3803,6 @@ extern "C" void BatterAnim_PlayRunAfterDragBunt(u8 *arg0) {
     }
 }
 typedef struct S130B04 { u8 p0[4]; void *anim; s32 mirrored; void *model; u8 p10[4]; void *sharedMotions; u8 p18[8]; s32 motion; s32 nextMotion; u8 p28[0xC]; f32 reachHeight; f32 rate; u8 p3C[0x20]; s32 buntSide; u8 p60[0x14]; s32 count[3]; s32 index; } S130B04;
-extern void PlateModel_NoteTwoMotions(void *, s32, s32, s32, s32, s32);
 extern void Anim_StartTwoMotions(void *, s32, s32, s32, s32, s32, s32);
 extern void Anim_SetShare(void *, f32);
 
@@ -3865,7 +3858,6 @@ void BatterAnim_WaitDragBuntTakeOff(S130B04 *self)
     }
 }
 
-extern "C" void PlateModel_NoteMotion(void *, s32, s32, s32, s32);
 extern "C" void Anim_StartMotion(void *, s32, s32, s32, s32);
 extern "C" int Anim_Advance(void *, int, int, int, float);
 extern "C" s32 BatterSharedMotions_GetFile(void *);
@@ -4069,7 +4061,6 @@ typedef struct Obj_131B14 {
     s32 count[3];
     s32 index;
 } Obj_131B14;
-extern void PlateModel_NoteExtraMotion(void *, u16, s32, s32);
 extern s32 BatterExtraMotions_GetFile(void *);
 extern s32 BatterExtraMotions_GetMotion(void *, s32);
 static inline void play_131B14(Obj_131B14 *self, s32 id) {

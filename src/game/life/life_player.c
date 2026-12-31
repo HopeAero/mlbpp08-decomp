@@ -3,10 +3,83 @@
 #include "game/arrange/pitcher_select_menu.h"
 #include "game/life/life_growth_extra.h"
 #include "game/life/life_people.h"
-#include "game/life/life_player.h"
 #include "game/roster/packed_player.h"
 #include "game/roster/player_pack.h"
 #include "game/success/success_mates.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_real_player_menu.h"
+#include "game/match/match_setup.h"
+#include "game/season/season_dates.h"
+#include "game/sound/commentary.h"
+#include "game/ui/glyph_text.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void LifeGrowth_SlowNewSpecials(void);
+void LifeStats_ClearMinors(void);
+void LifeStats_ClearRecentMatches(void);
+void LifeStats_ClearVersusPlayers(void);
+u8 *LifeStats_FindVersusPlayer(u32);
+void *LifeStats_GetMinors(void);
+void *LifeStats_GetPastCareer(void);
+u8 *LifeStats_GetSeason(s32);
+void *LifeStats_GetSeasonAwards(s32);
+void *LifeStats_GetStreaks(void);
+void LifeStats_SetSeasonAwards(s32, s32 *);
+void *LifeTeamState_Create(void *);
+u8 Life_CalcDailyEnergy(void);
+u32 Life_CalcLivingCosts(void);
+s32 Life_CalcPledgeAmount(s32);
+u32 Life_CalcYearTax(u32);
+s32 Life_CanAffordHouse(s32, s32);
+s32 Life_CanPayOffHouse(void);
+s32 Life_ChooseNickname(void);
+u8 Life_CountChildren(void);
+void Life_FindDebutDay(void);
+s32 Life_GetAbility(u32);
+u8 *Life_GetDayBatting(void);
+u8 *Life_GetDayPitching(void);
+u8 *Life_GetDayStats(void);
+void Life_GetPayToday(void);
+s32 Life_GetPlayerAge(void);
+s32 Life_GetPlayerDivision(void);
+s32 Life_GetPlayerLeague(void);
+void *Life_GetPlayerRecord(void);
+s32 Life_GetPlayerSlot(void);
+s32 Life_GetPlayerTeam(void);
+void Life_GetSeasonStats(void);
+u8 Life_GetYearsWithTeam(void);
+void Life_GiveItem(s32);
+s32 Life_HasComputer(s32);
+s32 Life_HasItem(s32, s32, s32);
+s32 Life_HasTrait(s32);
+s32 Life_IsAbilityAtLimit(s32);
+s32 Life_IsAtHome(void);
+s32 Life_IsDebutDay(void);
+s32 Life_IsFielder(void);
+s32 Life_IsPitcher(void);
+s32 Life_IsPlayerInMajors(void);
+s32 Life_IsPlayerInMinors(void);
+void Life_KeepSalary(void);
+void Life_MoveHouse(s32, s32);
+void Life_PayOffHouse(void);
+s32 Life_RemoveItem(s32);
+s32 Life_RemoveThisItem(u32);
+s32 Life_SetNicknameOnce(s32);
+void Life_SignContract(u32, s32);
+u8 Life_SumPitchLevels(void);
+void Life_ThrowWornItems(void);
+void Life_UpdateLookGear(void);
+void Life_UseCurrentPlayerRecord(void);
+void Life_UsePastPlayerRecord(void);
+s32 Math_GetSmallerU8_4BC620(s32, s32);
+u32 PackedPlayer_HasPitch(void *, u8);
+u8 *fn_1_4BA8B0(void);
+void fn_1_4BC400(s32, s32);
+#ifdef __cplusplus
+}
+#endif
 
 void *memset(void *, int, unsigned long);
 int Life_GetPlayerId(void);
@@ -23,7 +96,7 @@ s32 Life_GetTrait(s32);
 s32 *Life_GetFamilyMember(s32);
 void Life_AddMoney(s32);
 void Life_SetHousePayment(s32);
-void Life_SetHouseMonthsLeft(s32);
+void Life_SetHouseMonthsLeft(u16);
 void *Life_GetHouse(void);
 u32 LifeHouse_GetPrice(s32);
 u32 LifeHouse_GetResale(s32);
@@ -33,16 +106,14 @@ s32 LifeHouse_IsRental(s32);
 u32 LifeHouse_CalcPayment(u32);
 u32 LifeHouse_CalcFirstPayment(u32);
 void *Season_GetCalendar(void);
-s32 Season_CalcDayOfYear(void *, s32, s32);
 void *Schedule_GetGame(s32, s32);
 s32 Schedule_GetGameTeam(void *, s32);
 void Life_SetDebutDay(u16);
 void LifeGrowth_RaisePitchLimit(void);
 extern u8 PackedPlayer_SumPitchLevels(void*);
 u8 PackedPlayer_GetPitchType(void *arg0, u8 arg1);
-u8 PackedPlayer_GetPitchLevel(void *arg0, u8 arg1);
 u8 LifeGrowthLimits_GetPitchTotal(void *arg0);
-u8 *Life_GetGrowthLimits(void);
+void *Life_GetGrowthLimits(void);
 s32 LifeStaffLook_Create(s32 arg0);
 void LifeStaffLook_Clear(u8 *arg0);
 void LifeTeamState_Clear(u8 *arg0);
@@ -52,7 +123,7 @@ typedef struct { s32 id; u8 value; } Bonus4BC4FC;
 typedef struct { Bonus4BC4FC e[26]; } BonusTable4BC4FC;
 extern const BonusTable4BC4FC lbl_1_rodata_2E218;
 extern void Life_AddEnergy(s8 arg0);
-extern void Life_AddSkillExp(s32 arg0, s32 arg1);
+extern s32 Life_AddSkillExp(s32, s16);
 typedef struct Blk4B9C50A { s32 w[16]; } Blk4B9C50A;
 typedef struct Blk4B9C50B { s32 w[17]; } Blk4B9C50B;
 typedef struct Blk4B9C50C { s32 w[7]; } Blk4B9C50C;
@@ -164,7 +235,7 @@ void LifeStats_ClearMinors(void) {
 }
 
 /* Gives the numbers against one of the 400 players he has faced. */
-u8 *LifeStats_GetVersusPlayer(s32 arg0) { return gLifeStats + arg0 * 0xC + 0x2210; }
+u8 *LifeStats_GetVersusPlayer(u16 arg0) { return gLifeStats + arg0 * 0xC + 0x2210; }
 
 #pragma function_align 4
 typedef struct { u8 pad[8]; u16 id; u16 padA; } E4B9D70;
@@ -272,7 +343,6 @@ void *Life_GetYearRecord(s32);
 void *PlayerTable_GetById(u16);
 u8 *Life_GetRetirementData(void);
 u8 LifeRetirement_GetAge(u8 *arg0);
-s32 Season_GetTeamOfPlayer(u16);
 void Player_GetSeasonStats(u16);
 void Life_GetSeasonStats(void) {
     Player_GetSeasonStats(Life_GetPlayerId());
@@ -417,7 +487,7 @@ u8 Life_GetYearsWithTeam(void) {
 s32 Season_GetToday(void);
 u16 Life_GetDebutDay(void);
 s32 Season_GetTeamStadium(s32);
-s32 Travel_GetPlace();
+s32 Travel_GetPlace(void);
 u8 LifeRetirement_GetYearsWithTeam(u8 *arg0) {
     return *arg0;
 }
@@ -601,7 +671,7 @@ void LifeEquipment_WearBat(void) {
 #pragma dont_inline reset
 void *Season_GetCalendar(void);
 s32 Season_GetMonth(void);
-void Life_CalcJanuaryPay(void);
+u32 Life_CalcJanuaryPay(void);
 s32 Life_GetSpouse(void);
 /* Tells how much the MLB Life player is paid this month. */
 void Life_GetPayToday(void) {
@@ -664,7 +734,6 @@ s32 Life_ChooseNickname(void) {
     u32 LifeStatLine_GetAtBatsOrWins(void *);
     u8 PackedPlayer_SumPitchLevels(void *);
     u8 PackedPlayer_GetPitchType(void *, u8);
-    u8 PackedPlayer_GetPitchLevel(void *, u8);
     u8 PackedPlayer_GetMainPosition(void *);
     u8 PackedPlayer_GetStamina(void *);
     u8 PackedPlayer_GetControl(void *);
@@ -677,13 +746,10 @@ s32 Life_ChooseNickname(void) {
     u32 LifeStats_GetTotalUpTo(s32, s16);
     u32 Life_GetSeasonStat(s32, s16);
     s32 Ability_GetLetter(s32, u8);
-    s32 fn_1_18E314(void *, s32);
     s32 Season_GetYearIndex(void);
-    s32 LifeSeason_GetStartKind(void);
     s32 Life_GetDraftRound(void);
     u8 Life_GetCareerClubCount(void);
     u16 Stats_CalcEra(u16, u16);
-    u16 Stats_CalcAverage(u32, u32);
     s8 PackedPlayer_GetBattlerTrait(void *);
     u16 PackedPlayer_GetPitchingForm(void *);
     s32 i;
@@ -978,7 +1044,7 @@ s32 Life_GetAbility(u32 sel) {
     }
     return r;
 }
-void *Life_GetDayExp();
+void *Life_GetDayExp(void);
 s32 LifeDayExp_GetSpecial();
 void LifeDayExp_SetSpecial(u8 *arg0, s32 arg1, s16 arg2);
 #pragma use_lmw_stmw on
@@ -1030,7 +1096,6 @@ void LifeGrowth_SlowNewSpecials(void) {
 // 49
 
 u8 PackedPlayer_GetPitchType(void *arg0, u8 arg1);
-u8 PackedPlayer_GetPitchLevel(void *arg0, u8 arg1);
 void LifeDayExp_SetSpecial(u8 *arg0, s32 arg1, s16 arg2) {
     *(s16 *)(arg0 + arg1 * 2 + 0x14) = arg2;
 }
@@ -1114,7 +1179,7 @@ u8 LifeGrowthLimits_GetPitchTotal(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 /* Raises to the top the limit of an ability by training with a friend who is better at it. */
-s32 LifeGrowth_LearnFromPlayer(void *self, u32 n) {
+s32 LifeGrowth_LearnFromPlayer(void *self, u8 n) {
     void LifeGrowth_RaiseLimit(s32 arg0);
     void *m;
     s32 i;
@@ -1198,7 +1263,7 @@ goto done;
 s32 Life_ArePitchesAtLimit(void);
 #pragma dont_inline on
 /* Raises the total of breaking balls allowed by training with a pitcher friend who has more. */
-s32 LifeGrowth_LearnPitchesFromPlayer(void *arg0, u32 arg1) {
+s32 LifeGrowth_LearnPitchesFromPlayer(void *arg0, u8 arg1) {
     u8 v;
     if (arg1 < 0x50) {
         return 0;
@@ -1217,7 +1282,7 @@ s32 LifeGrowth_LearnPitchesFromPlayer(void *arg0, u32 arg1) {
 }
 #pragma dont_inline reset
 typedef struct Unk4BBF44 { u16 a; u8 b; u8 c; } Unk4BBF44;
-u8 *Life_GetGrowthLimits(void);
+void *Life_GetGrowthLimits(void);
 void LifeGrowthLimits_SetHighest(u8 *arg0, s32 arg1, u8 arg2);
 void LifeGrowthLimits_SetPitchTotal(u8 *arg0, s32 arg1);
 void LifeItemEntry_Create(void *arg0);
@@ -1245,8 +1310,8 @@ void Life_RemoveHomeItem(s32);
 void fn_1_4A212C(void);
 void fn_1_4A213C(s32);
 u8 Contract_GetYears(u16);
-s32 Life_GetSalary(void);
-void Life_SetNextSalary(s32);
+u32 Life_GetSalary(void);
+void Life_SetNextSalary(u32);
 void Contract_SetNextSalary(u16, u16);
 void Contract_ApplyNextSalary(u16);
 void Contract_SetYears(u16, s32);
@@ -1271,7 +1336,7 @@ s32 LifeItem_CanEquip(s32);
 s32 LifeItem_GetFlags(s32);
 void Life_SetEquippedItem(s32, Unk4BBF44 *);
 u32 LifeHouse_GetStorageSize(void *);
-s32 Life_AddHomeItem(Unk4BBF44 *);
+s32 Life_AddHomeItem(void *);
 #pragma opt_optimizecontrolflow off
 /* Puts an article on the player if its place is free, or keeps it at home: 0 worn, 1 at home, 2 no room. */
 s32 Life_StoreItem(Unk4BBF44 *arg0) {

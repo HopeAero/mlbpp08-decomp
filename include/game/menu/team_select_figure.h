@@ -16,6 +16,9 @@ void TeamSelectFigure_FadeToMotion(void *, void *, f32);
 void TeamSelectFigure_UpdateMotion(u8 *);
 s32 TeamSelectFigure_IsBatter(u8 *);
 s32 TeamSelectFigure_HoldsBat(u8 *);
+void fn_1_22B944(void *, void *);
+void fn_1_22B948(void *, void *);
+void *TeamSelectFigure_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

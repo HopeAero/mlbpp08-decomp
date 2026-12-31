@@ -24,7 +24,8 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/text_picture.h"
-extern int Screen_SetState();
+#include "game/menu/fielder_menu.h"
+extern void Screen_SetState(void *, s32);
 #pragma cplusplus on
 struct VDelObj75CB {
     virtual void vf08(s32 arg);
@@ -119,13 +120,13 @@ static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 void* Scene_GetManager(void);
 extern s32 Scene_AreFilesLoaded(void*);
-extern s32 Scene_AddFile(void *, u32);
+extern void Scene_AddFile(void *, s32);
 extern s32 Scene_IsFileLoaded(void *, u32);
 extern void StadiumPicture_Show(void *, s32, s32);
 extern u32 lbl_1_data_169358[];
 void Scene_SetFiles(void *, void *, s32);
 
-extern void *Picture_Create(void);
+extern void *Picture_Create(void *);
 extern void Picture_Load(void *, s32, void *);
 
 #pragma dont_inline on
@@ -219,7 +220,7 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
 #pragma dont_inline reset
 
-extern int Screen_SetState();
+extern void Screen_SetState(void *, s32);
 
 void *ProfileTable_GetSideRecord(s32);
 
@@ -497,9 +498,9 @@ extern void *memset(void *, int, u32);
 #pragma scheduling reset
 
 #pragma cplusplus on
-extern "C" void MenuScreen_Create(void *);
-extern "C" void Picture_Destroy(void);
-extern "C" void SlideGroup_Create(void *);
+extern "C" void *MenuScreen_Create(void *);
+extern "C" void *Picture_Destroy(void *, s32);
+extern "C" void *SlideGroup_Create(void *);
 #pragma inline_depth(smart)
 #pragma opt_common_subs off
 
@@ -589,10 +590,6 @@ extern "C" void *MatchOptions_PackCustom(void) {
 #pragma opt_lifetimes off
 
 void SaveScreen_ResetMatchOptions(void) {
-    extern void MatchOptions_InitForMatch(void);
-    extern void MatchOptions_ResetDefaults(void *, s32);
-    extern void MatchOptions_ApplyPreset(void *, s32, s32, s32);
-    extern void Match_SetOptionsAtStart(s32, void *);
     s32 i;
     void *v;
     MatchOptions_InitForMatch();
@@ -621,41 +618,41 @@ void *StadiumSelectMenu_New(void *arg0) {
 }
 typedef struct { u8 pad0[0x2938]; s32 x2938; s32 x293c; u8 x2940; u8 flags[0x2968-0x2941]; s32 count; s32 list[38]; s32 x2a04; s16 x2a08, x2a0a; s32 x2a0c, x2a10; f32 x2a14; s32 x2a18, x2a1c, x2a20; u8 p3[0x2a30-0x2a24]; u8 m2a30[0x110]; u8 m2b40[0x100]; s32 x2c40; u8 p4[0x2d50-0x2c44]; s32 x2d50[5]; u8 p5[0x2f60-0x2d64]; u8 m2f60[0x108]; u8 x3068; } S75D23C;
 extern void *lbl_1_data_169668[];
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_Init(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_Refresh(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void MenuScreen_BuildBackground(void *);
+extern void MenuScreen_BuildParts(void *);
+extern void MenuScreen_CompilePictures(void *);
+extern void MenuScreen_HideSheet(void *);
+extern void MenuScreen_Init(void *);
+extern void MenuScreen_OpenSheet(void *);
+extern void MenuScreen_Refresh(void *);
+extern void MenuScreen_ShowSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_17308(void);
-extern void fn_1_E4D1C(void);
+extern void fn_1_17308(void *);
+extern void fn_1_E4D1C(void *);
 const s32 lbl_1_rodata_4D448[3] = { 3799, 2274, 0 };
 
 void *StadiumSelectMenu_Create(void *s_) {
     void StadiumSelectMenu_GetListedTeam(void);
-    s32 Team_GetHomeStadium();
+    s32 Team_GetHomeStadium(s32);
     s32 n;
     s32 i;
     s32 j;
@@ -742,8 +739,8 @@ void StadiumSelectMenu_GetListedTeam(void) {
 #pragma use_lmw_stmw on
 extern "C" void *StadiumSelectMenu_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_169668[];
-    extern void Picture_Destroy(void *, s32);
-    extern void MenuScreen_Destroy(void *, s32);
+    extern void *Picture_Destroy(void *, s32);
+    extern void *MenuScreen_Destroy(void *, s32);
     u32 off;
     s32 i;
     u8 *self = (u8 *)arg0;
@@ -863,7 +860,7 @@ extern "C" s32 Stadium_GetRightFieldDistance(s32, s32);
 extern "C" void NumberText_SetValue(void *, u16, s32, s32);
 extern "C" void Picture_Load(void *, s32, void *);
 extern "C" void *Scene_GetManager(void);
-extern "C" s32 Scene_AddFile(void *, u32);
+extern "C" void Scene_AddFile(void *, s32);
 extern "C" s32 Scene_AreFilesLoaded(void *);
 extern "C" s32 Scene_IsFileLoaded(void *, u32);
 extern "C" u32 lbl_1_data_169358[];
@@ -1027,7 +1024,7 @@ extern "C" void Screen_Update(void *);
 extern "C" void StadiumSelectMenu_ShowStadium(void *, s32, s32);
 extern "C" void Picture_Load(void *, s32, void *);
 extern "C" void *Scene_GetManager(void);
-extern "C" s32 Scene_AddFile(void *, u32);
+extern "C" void Scene_AddFile(void *, s32);
 extern "C" s32 Scene_AreFilesLoaded(void *);
 extern "C" s32 Scene_IsFileLoaded(void *, u32);
 extern "C" u32 lbl_1_data_169358[];

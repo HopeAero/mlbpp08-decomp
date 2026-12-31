@@ -15,6 +15,9 @@ void PitcherAnim_GetForm(void *);
 void PitcherAnim_SetDeliveryRate(void *, f32);
 void *UmpireAnim_Create(void *);
 s32 UmpireAnim_Destroy(s32, s32);
+void PitcherAnim_Update(void *);
+s32 PitcherAnim_Start(void *, s32);
+void PitcherAnim_SetFromStretch(void *, s32);
 
 #ifdef __cplusplus
 }

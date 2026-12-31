@@ -14,18 +14,19 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
-int Screen_SetState();
+#include "engine/gfx/file_loader.h"
+void Screen_SetState(void *, s32);
 /* The files of this page. */
 const s32 gProfilePitchingFiles[4] = { 0x1F, 0x647, 0xD36, 0 };
 #pragma cplusplus on
 class Fn51F124Del { public: virtual ~Fn51F124Del(); };
 #pragma cplusplus reset
 void __destroy_arr(void *, void *, s32, s32);
-extern void NumberText_SetValue(void *, u32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 void MenuScreen_Refresh(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-void Picture_Create(void *);
-void Picture_Destroy(void *, s32);
+void *Picture_Create(void *);
+void *Picture_Destroy(void *, s32);
 
 extern void *lbl_1_data_1447FC[];
 extern void *lbl_1_data_144690[];
@@ -86,7 +87,6 @@ extern "C" void *ProfilePitchingMenu_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-extern void FileLoader_AreLoaded(void *, void *);
 void ProfilePitchingMenu_AreFilesReady(void) {
     FileLoader_AreLoaded(Engine_GetFiles(), (void *)gProfilePitchingFiles);
 }
@@ -562,20 +562,20 @@ extern "C" void ProfilePitchingMenu_ShowStats(void *self) {
 #pragma use_lmw_stmw reset
 #pragma auto_inline reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -583,7 +583,7 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_17308(void);
+extern void fn_1_17308(void *);
 void *lbl_1_data_1447FC[55] = {
     0, 0, (void *)ProfilePitchingMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)ProfilePitchingMenu_AreFilesReady, (void *)ProfilePitchingMenu_RequestFiles, (void *)Screen_WaitFiles,

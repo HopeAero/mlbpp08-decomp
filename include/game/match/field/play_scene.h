@@ -115,6 +115,27 @@ void PlayScene_SetHomeRunTitle(void *, u32);
 void Math_SplitTwoDigits(u32, u16 *, u16 *);
 void Camera_ProjectToScreen(const f32 *, f32 *);
 void Play_CreateMatchScene(void);
+void PlayScene_ShowBall(void *);
+void PlayScene_HideBall(void *);
+void PlayScene_ShowBallShadow(void *);
+void PlayScene_HideBallShadow(void *);
+void PlayScene_ShowFielder(void *, u8);
+void PlayScene_HideFielder(void *, u8);
+void PlayScene_ShowRunner(void *, u8);
+void PlayScene_HideRunner(void *, u8);
+void PlayScene_ShowCursor(void *, s32);
+void PlayScene_HideCursor(void *, s32);
+void PlayScene_SetCursorTurn(void *, s32, s32);
+void PlayScene_SpinCursor(void *, s32, s32);
+s32 PlayScene_IsHomeArrivalDone(void *);
+void CallText_SetHeight(void *, f32);
+void Camera_SaveProjection(void *);
+void PlayScene_SetTagAtBaseMotion(void *, u8);
+void PlayScene_SetRunningTagMotion(void *, u8);
+void PlayScene_SetSlowTagMotion(void *, u8);
+void PlayScene_SetCoachRunMotion(void *, u8);
+void Hud_UpdateFlightDistance(u16);
+void PlayScene_StartSplash(void *, f32, f32, f32);
 
 #ifdef __cplusplus
 }

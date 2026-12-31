@@ -4,6 +4,7 @@
 #include "engine/memory.h"
 #include "engine/file/depth_clear.h"
 #include "engine/model/model_render.h"
+#include "engine/model/default_render.h"
 #pragma cplusplus on
 struct VObj800156C4 {
     virtual void vf08();
@@ -72,7 +73,6 @@ s32 ModelNode_GetModel(void *arg0) {
 #pragma cplusplus on
 extern "C" void ModelNode_SetShaderMode(Owner800156E0 *arg0, s32 arg1) {
     void **fn_8000E198();
-    void **DefaultRender_Get();
     Unk800157E0Ref *value;
     arg0->mode = arg1;
     if (arg1 == 2) {
@@ -151,7 +151,7 @@ s32 ModelNode_GetTextureSet(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xFC);
 }
 
-extern void Node3D_Init(void *);
+extern void *Node3D_Init(void *);
 extern void *lbl_80146798[];
 extern s32 gModelNodeCount;
 #pragma cplusplus on
@@ -170,7 +170,7 @@ extern "C" void *ModelNode_Init(VObj800156C4 *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Node3D_Destroy(void *, s32);
+extern "C" void *Node3D_Destroy(void *, s32);
 extern "C" void *ModelNode_Destroy(void *arg0, s32 arg1) {
     VObj800156C4 *p;
     if (arg0 != 0) {
@@ -202,7 +202,6 @@ extern "C" void *ModelNode_Destroy(void *arg0, s32 arg1) {
 extern "C" s32 ModelNode_FillDefaults(Unk800157E0Owner *arg0) {
     void **RenderState_GetLit();
     void **DefaultTextures_Get();
-    void **DefaultRender_Get();
     Unk800157E0Ref *value;
 
     if (arg0->slot == 0) {
@@ -285,7 +284,7 @@ extern "C" void ModelNode_Draw(void *arg0) {
 
 void ModelNode_LoadMatrix(void *arg0) {
     s32 Model_GetMatrixCount(s32);
-    M2C_UNK Node3D_LoadMatrix(void *);
+    void Node3D_LoadMatrix(void *);
     M2C_UNK Gfx_SetMatrixArray(s32, s32, s32);
     extern s32 gGraphics;
     s32 var_r5;
@@ -305,10 +304,10 @@ void ModelNode_LoadMatrix(void *arg0) {
 }
 
 
-extern void Node3D_Update(void);
-extern void Node3D_Draw(void);
-extern void Node3D_CalcMatrix(void);
-extern void Node3D_ClearChanged(void);
+extern void Node3D_Update(void *);
+extern void Node3D_Draw(void *);
+extern void Node3D_CalcMatrix(void *);
+extern void Node3D_ClearChanged(void *);
 void *lbl_80146798[16] = {
     0, 0, (void *)ModelNode_Destroy, (void *)ModelNode_QueryType, (void *)Node_SetVisible, (void *)Node3D_Draw, (void *)Node3D_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node3D_CalcMatrix, (void *)Node3D_ClearChanged,

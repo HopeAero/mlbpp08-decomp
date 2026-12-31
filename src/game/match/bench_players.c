@@ -9,6 +9,8 @@
 #include "game/roster/player_card.h"
 #include "game/stadium/ballpark.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/mii/mii_teams.h"
+#include "game/stadium/stadium.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -114,7 +116,6 @@ static inline void *NewModel315FE8(void) {
     return p;
 }
 #pragma cplusplus reset
-void Model_SetScale();
 #pragma cplusplus on
 inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[0] = a;
@@ -1455,13 +1456,12 @@ typedef struct EntrantList {
 #pragma cplusplus on
 extern "C" {
 EntrantPlace *Stadium_GetBenchSeats(void *, s32);
-s32 Stadium_GetBenchSeatCount(void *, s32);
 void *__construct_new_array(void *, void *, void *, u32, s32);
 EntrantSource *MatchCrew_GetBenchPlayer(void *, s32, s32);
 void *BenchPlayers_CopyLook(void *, EntrantLook *, EntrantSource *);
 void Model_SetGloveShape(void *, s32);
 EntrantVec *Vec4_SetFromVec3(EntrantVec *, const f32 *, f32);
-void *Vec_Scale(EntrantVec *, EntrantVec *, f32);
+void Vec_Scale(void *, void *, f32);
 void Model_SetPosition(void *, void *);
 void Model_SetRotation(void *, void *);
 void Model_SetShadowMode(void *, s32);

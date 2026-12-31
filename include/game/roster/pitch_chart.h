@@ -23,6 +23,9 @@ void GradeIcon_ShowValue(void *, s32, s32);
 s32 GradeIcon_GetPlayerPicture(void *, s32);
 void *Screen_AttachNodeAt(void *, void *, s32);
 void Screen_InsertNode(void *, void *, s32);
+void PitchChart_SetPlayer(void *, void *);
+void PitchChart_SetVisible(void *, s32);
+void *PitchChart_SetPos(void *, f32, f32);
 
 #ifdef __cplusplus
 }

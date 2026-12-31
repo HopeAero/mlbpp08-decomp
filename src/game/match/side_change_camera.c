@@ -4,6 +4,9 @@
 #include "game/match/recorded_camera.h"
 #include "game/match/side_change_camera.h"
 #include "engine/math/mtx.h"
+#include "engine/gfx/camera.h"
+#include "engine/math/vec.h"
+#include "game/system/mode_checks_and_memory.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -279,7 +282,6 @@ extern Unk6F388 __ptmf_null;
 #pragma cplusplus on
 extern "C" void RecordedCamera_Apply(void *, void *);
 extern "C" void Camera_SetFov(void *, f32);
-extern "C" void Camera_SetChanged(void *, s32);
 #pragma scheduling 750
 
 #pragma cplusplus on
@@ -556,7 +558,7 @@ void SideChangeCamera_SetShot(void *arg0, void *arg1) {
     }
 }
 
-extern void Vec_Subtract(f32 *, void *, void *);
+extern void Vec_Subtract(void *, void *, void *);
 extern f32 *Mtx_RotateY(void *, f32);
 extern void Mtx_MultVec4(f32 *, void *, void *);
 /* Camera of the change of sides: turns a little and moves its target each frame. */
@@ -707,7 +709,6 @@ void SideChangeCamera_SetNextShot(void *arg0) {
     }
     SideChangeCamera_SetShot(arg0, (void *)n);
 }
-extern void Vec_Divide(void *, void *, f32);
 extern void SideChangeCamera_UpdateOrbit(u8 *);
 extern void *lbl_1_data_6F394[];
 /* Camera of the change of sides: goes down slowly for the board of the line-up in the first inning. */
@@ -809,7 +810,6 @@ void fn_1_2AD194(void **arg0) {
 /* Camera of the change of sides: puts the shot 0 or 1 by chance. */
 void SideChangeCamera_SetRandomShot(void *arg0) {
     extern void SideChangeCamera_SetShot(void *, void *);
-    extern s32 Rand_Range(s32);
     SideChangeCamera_SetShot(arg0, (void *)Rand_Range(2));
 }
 #pragma dont_inline reset
@@ -832,7 +832,7 @@ static inline void SetVec4(f32 *d, f32 x, f32 y, f32 z) {
     d[3] = 1.0f;
 }
 /* Camera of the change of sides: follows a fielder on his way, if he is far enough. */
-s32 SideChangeCamera_StartFollow(u8 *arg0, s32 arg1, f32 *from) {
+s32 SideChangeCamera_StartFollow(u8 *arg0, s32 arg1, f32 *from, f32 arg3) {
     extern u8 *gField;
     BallCamera *self = (BallCamera *)arg0;
     f32 look[4] __attribute__((aligned(16)));

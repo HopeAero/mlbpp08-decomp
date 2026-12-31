@@ -13,6 +13,7 @@
 #include "game/mii/mii_team.h"
 #include "game/profile/profile_match.h"
 #include "game/roster/pitch_chart.h"
+#include "game/anim/anim.h"
 
 typedef struct { char pad[0x194]; int arr[3]; int idx; } Fn15B400S;
 typedef struct { char pad[0x180]; short s; char pad2[0x12]; int arr[3]; int idx; } Fn15B81CS;
@@ -292,7 +293,7 @@ s32 MiiTeams_Open(u8 *arg0) {
 }
 
 /* Whether the builder of teams of Miis is in use. */
-u8 MiiTeams_IsOpen(u8 *arg0) {
+s32 MiiTeams_IsOpen(u8 *arg0) {
     return arg0[0x170];
 }
 
@@ -1852,7 +1853,6 @@ f32 Model_GetRoundShadowOpacity(void) {
 }
 typedef struct Quat162 { f32 x, y, z, w; } Quat162;
 void *Look_Create(void *);
-void *Anim_CreateController(void *);
 void *Model_CreateBody(void *);
 void *PieceModel_Create(void *);
 void *MiiFaceModel_Create(void *);
@@ -1862,14 +1862,11 @@ typedef struct Placing { f32 m[3][4]; } Placing;
 typedef struct Point4 { f32 x, y, z, w; } Point4;
 void *Node3D_GetScale(void *);
 void Mtx_MakeTRS(Placing *, void *, void *, void *);
-void Node3D_SetLocalMatrix(void *, const Placing *);
+void Node3D_SetLocalMatrix(void *, void *);
 void Node3D_SetChanged(void *, s32);
 Placing *Node3D_GetLocalMatrix(void *);
-u8 *Anim_GetBoneMatrix(void *, s32);
-void Mtx_ConcatSelf2(Placing *, void *);
 Placing Mtx_Concat3(const Placing *, const Placing *);
 #pragma cplusplus on
-extern "C" void Mtx_Set(Placing *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 /* A transform that is worked out when the game loads: from its numbers, or from two others. */
 struct FixedPlacing {
     Placing placing;
@@ -1929,8 +1926,8 @@ void *Model_Create(void *self) {
 
 /* Destroys a character: its shadows, its fourteen pieces, its Mii face, its skeleton and its look. */
 void *Model_Destroy(void *arg0, s32 arg1) {
-    void Shadow_Destroy(void *, s32);
-    void ModelNode_Destroy(void *, s32);
+    void **Shadow_Destroy(void *, s32);
+    void *ModelNode_Destroy(void *, s32);
     void PieceModel_Destroy(void *, s32);
     void MiiFaceModel_Destroy(void *, s32);
     void BodyModel_Destroy(void *, s32);
@@ -2385,7 +2382,7 @@ void Model_GetRotation(u8 *arg0) {
 
 void Node3D_SetScale(void *);
 /* Changes the size of a character. */
-void Model_SetScale(u8 *arg0) {
+void Model_SetScale(u8 *arg0, void *arg1) {
     Node3D_SetScale(arg0 + 0x3E0);
 }
 #pragma use_lmw_stmw on
@@ -2494,7 +2491,6 @@ public:
     virtual void show(s32);
 };
 extern "C" {
-void Anim_SetPoseOn(void *, s32);
 }
 /* A piece shows only when the character shows and has one chosen. */
 #define SHOW_PIECE(chosen, at) \
@@ -2526,7 +2522,7 @@ extern "C" void Model_SetPiecesVisible(u8 *p, s32 on) {
 #pragma cplusplus reset
 
 /* Whether a character is being shown. */
-unsigned int Model_IsVisible(void *arg0) { return (*(unsigned char *)((char *)arg0 + 0x24) >> 6) & 1; }
+s32 Model_IsVisible(void *arg0) { return (*(unsigned char *)((char *)arg0 + 0x24) >> 6) & 1; }
 #pragma cplusplus on
 class ShadowItem {
 public:
@@ -2672,24 +2668,24 @@ void Model_SetShiny(void *arg0, s32 arg1) {
 }
 
 /* Whether the helmet of a character shines. */
-u8 Model_IsShiny(void *arg0) {
+s32 Model_IsShiny(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x344);
 }
 
 /* Shows or hides the number on the shirt of a character. */
-void Model_SetNumberVisible(void *arg0) {
+void Model_SetNumberVisible(void *arg0, s32 arg1) {
     Look_SetNumberVisible((u8 *)arg0 + 0x44);
 }
 
 void Look_SetChestLetterVisible(void *);
 /* Shows or hides the letter or badge on the chest of a character. */
-void Model_SetChestLetterVisible(void *arg0) {
+void Model_SetChestLetterVisible(void *arg0, s32 arg1) {
     Look_SetChestLetterVisible((u8 *)arg0 + 0x44);
 }
 
 void Look_SetCapLetterVisible(void *);
 /* Shows or hides the letter on the cap or helmet of a character. */
-void Model_SetCapLetterVisible(void *arg0) {
+void Model_SetCapLetterVisible(void *arg0, s32 arg1) {
     Look_SetCapLetterVisible((u8 *)arg0 + 0x44);
 }
 
@@ -2699,7 +2695,7 @@ extern "C" void *ModelSet_GetHairLayer(void *);
 extern "C" void *ModelSet_GetMiiFaceLayer(void *);
 extern "C" void BodyModel_Init(void *, void *, s32, s32, void *);
 extern "C" void PieceModel_Init(void *, void *, s32, s32, s32, void *);
-extern "C" void MiiFaceModel_Init(void *, void *, s32);
+extern "C" s32 MiiFaceModel_Init(void *, void *, s32);
 extern "C" void PieceSlot_SetPicture(void *, s32, u32);
 extern "C" void PieceSlot_SetPalette(void *, s32, u32);
 extern "C" void ModelNode_SetShaderMode(void *, s32);
@@ -3006,11 +3002,9 @@ void Model_PlacePieces(void *self) {
     }
 }
 
-void Mtx_ScaleRows(void *, void *);
-void Mtx_RotateXYZVec(void *, void *);
 void Mtx_Translate(void *, void *);
 /* Tells that a character wears a whole head of Success, with cap and mask apart. */
-void Model_SetSpecialHeadOn(u8 *arg0, u8 arg1) {
+void Model_SetSpecialHeadOn(u8 *arg0, s32 arg1) {
     arg0[0x345] = arg1;
 }
 
@@ -3041,9 +3035,9 @@ void *FileData_LoadTexture(s32, s32);
 void *FileData_LoadPalette(s32, s32);
 void AdditiveShader_SetTexture(DrawStyle *, void *);
 void AdditiveShader_SetPalette(DrawStyle *, void *);
-void AdditiveShader_SetModel(DrawStyle *, void *);
+s32 AdditiveShader_SetModel(void *, void *);
 void *ModelNode_GetModel(void *);
-void ModelNode_SetShader(void *, DrawStyle *);
+void ModelNode_SetShader(void *, void *);
 }
 /* The style that draws a piece twice, the second time with a reflection. */
 static inline DrawStyle *shinyStyle(void) {
@@ -3098,10 +3092,10 @@ extern "C" s32 Model_RefreshShine(void *self) {
 #pragma cplusplus reset
 
 /* Tells that a character wears the face of a Mii. */
-void Model_SetMiiFaceOn(u8 *arg0, u8 arg1) {
+void Model_SetMiiFaceOn(u8 *arg0, s32 arg1) {
     arg0[0x3D0] = arg1;
 }
-extern void Node_Update(void);
+extern void Node_Update(void *);
 void *lbl_1_data_25F54[7] = {
     0, 0, (void *)MiiTeams_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)MiiTeams_RunStep,
     (void *)MiiTeams_Release

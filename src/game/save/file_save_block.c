@@ -645,8 +645,8 @@ extern "C" void *FileSaveBlock_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-void* FileSaveBlock_Get(void);
-void* FileSaveBlock_Get(void) { return lbl_1_bss_7330[0]; }
+void *FileSaveBlock_Get(void *);
+void* FileSaveBlock_Get(void *arg0) { return lbl_1_bss_7330[0]; }
 
 #pragma cplusplus on
 extern "C" void FileSaveBlock_Init(L63734_Obj *arg0) {
@@ -667,8 +667,6 @@ void fn_1_63790(void) {
 }
 
 #pragma cplusplus on
-extern "C" void SaveBlock_GetKind(L602FC_Obj *arg0);
-extern "C" s32 SaveBlock_GetFile(L602FC_Obj *arg0);
 #pragma ppc_iro_level 0
 extern "C" int FileSaveBlock_IsHeaderGood(V63794_Obj *obj) {
     u32 i;

@@ -15,6 +15,9 @@ s32 DeferredFree_Init(s32);
 s32 SkinModel_QueryType(s32, void *, s32 *);
 s32 SkinModel_FillDefaults(s32);
 void SkinModel_LoadMatrix(void *);
+s32 Clock_GetDate(void *);
+s32 Motion_GetLength(void *);
+void SkinModel_CalcPose(void *, void *, f32);
 
 #ifdef __cplusplus
 }

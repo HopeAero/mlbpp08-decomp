@@ -35,13 +35,40 @@
 #include "game/menu/keyboard.h"
 #include "game/mii/mii_teams.h"
 #include "game/model/model_set.h"
-#include "game/replay/replay.h"
 #include "game/replay/replay_mix.h"
 #include "game/roster/player_card.h"
 #include "game/roster/player_code.h"
 #include "game/stadium/ballpark.h"
 #include "game/stadium/stadium.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/gfx/camera.h"
+#include "game/anim/anim.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/match/field/fielder_speed_and_look.h"
+#include "game/match/injury_scene.h"
+#include "game/match/play_camera.h"
+#include "game/roster/player_sheet.h"
+#include "game/sound/commentary_facts.h"
+#include "game/sound/commentary_queue.h"
+#include "game/ui/batter_grade_row.h"
+#include "game/ui/credits_screen.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *AtBatScene_GetFielder(void *, s32);
+void *AtBatScene_GetUmpire(void *, s32);
+void Replay_CloseSign(u8 *);
+void Replay_DestroySign(u8 *);
+s32 Replay_HasRecording(void *);
+s32 Replay_IsBottomHalf(u8 *);
+u8 Replay_IsRecordingDone(u8 *);
+u8 Replay_IsSignGone(void *);
+void Replay_SetReason(void *, s32);
+void Replay_StartClosing(u8 *, u8);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -110,8 +137,6 @@ extern u8 *gField;
 #pragma pack(push, 2)
 #pragma pack(pop)
 extern void Replay_WriteInningText(void *, s32, u8, u8, u16 *);
-extern void Math_ClearVec4(void *);
-extern void Math_CopyVec4_F118(void *, void *);
 extern void Node_SetColor(void *, void *);
 extern void Vec_NormalizeSelf(void *);
 extern s32 FieldModel_GetMotion(void *, s32, s32);
@@ -130,22 +155,21 @@ extern void Model_SetPosition(void *, void *);
 typedef struct { u8 pad[0x29]; u8 cnt; } Ent532;
 typedef struct { u8 pad0[0x48]; u8 *p48; u8 pad1[0x1CC - 0x4C]; s32 idx; u8 sub[1]; } Obj5324;
 extern Ent532 *gMatch;
-extern void ReplayWipe_Start(void *);
 extern void Screen_StartFadeOut(s32);
 extern void Replay_Record(void *);
 extern void Replay_StartPlayback(u8 *, s32, u8);
 extern void Replay_SortHighlights(u8 *);
 extern void Replay_UpdatePlayback(void *);
 extern void *ModelFiles_Get(void *);
-extern s32 ModelFiles_IsCrewFaceReady(void *, s32);
-extern s32 ModelFiles_IsPlayerFaceReady(void *, s32, s32);
+extern void *ModelFiles_IsCrewFaceReady(void *, s32);
+extern void *ModelFiles_IsPlayerFaceReady(void *, s32, s32);
 extern void ModelFiles_LoadPlayerUniform(void *, void *, s32, s32);
-extern void ModelFiles_LoadCrewFace(void *, void *, s32);
-extern void ModelFiles_LoadPlayerFace(void *, void *, s32, s32);
+extern void ModelFiles_LoadCrewFace(void *, s32 *, s32);
+extern void ModelFiles_LoadPlayerFace(void *, s32 *, s32, s32);
 extern void ReplaySteps_RunPrevious(void *);
 extern void ReplaySteps_RunNext(void *);
 extern void ReplaySteps_Next(void *);
-extern s32 ModelFiles_IsPlayerUniformReady(void *, s32, s32);
+extern void *ModelFiles_IsPlayerUniformReady(void *, s32, s32);
 extern s32 lbl_1_bss_1E138[2];
 extern void ModelFiles_LoadCrewUniform(void *, void *, s32);
 void ReplaySteps_Previous(void *);
@@ -234,7 +258,7 @@ struct Single528884 : Base528884 {
 #pragma use_lmw_stmw on
 #pragma cplusplus reset
 
-extern void BenchPlayers_Destroy(void *, s32);
+extern void *BenchPlayers_Destroy(void *, s32);
 #pragma cplusplus on
 #pragma inline_depth (8)
 #pragma use_lmw_stmw reset
@@ -243,7 +267,6 @@ extern void BenchPlayers_Destroy(void *, s32);
 #pragma inline_depth reset
 #pragma use_lmw_stmw on
 
-extern void Camera_SaveProjection(void *);
 
 /* Replay of a play: what was recorded (one key frame every three frames, one tick per frame) and the models that act it out again. */
 #pragma cplusplus on
@@ -374,16 +397,12 @@ s32 Screen_GetPixelWidth(void *);
 s32 Screen_GetPixelHeight(void *);
 s32 Model_GetPosition(void *);
 extern void *gAtBat;
-void Replay_StoreMatchState(void *);
 void *PlateGroup_GetBatter(void *);
 void *PlateGroup_GetPitcher(void *);
 void *PlateGroup_GetCatcher(void *);
 void *PlateGroup_GetUmpire(void *);
 s32 PlateGroup_GetWindupKind(void *);
-void Replay_StorePitcherLook(void *, void *);
 void Replay_StoreFielderLook(void *, s32);
-u16 Player_GetPitchingForm(void *);
-u16 Player_GetBattingForm(void *);
 f32 Field_GetMoundHeight(void *);
 void *MatchLoad_Get(void);
 void *MatchLoad_GetCrew(void *);
@@ -401,7 +420,6 @@ Score_52CE5C *Stadium_GetDugoutSpot(void *, s32);
 void Replay_SelectRecording(u8 *);
 s32 AtBatScene_GetLightSet(void *);
 s32 fn_1_52D594(void *__restrict, void *__restrict);
-void Camera_SetClearsDepth(void *, s32);
 }
 /* shows a model only while its point on the screen is inside the picture */
 extern "C" void Replay_ShowModelIfSeen(Model_52C8A4 *model) {
@@ -1209,7 +1227,6 @@ extern "C" void Replay_WriteCaption(void *arg0) {
 void Replay_StartPlayback(u8 *self, s32 a, u8 b) {
     void ReplaySteps_Set(s32 *arg0, s32 arg1, s32 arg2);
     void Replay_SelectRecording(u8 *arg0);
-    extern void Ballpark_SetAtBatView(void *, s32);
     extern void Replay_RestoreBallpark(void *);
     ((u8 *)gMatch)[0x3D4] = 1;
     *(s32 *)(self + 0x138) = 2;
@@ -1249,14 +1266,12 @@ void Replay_ChangeToHitPart(Replay_52C8A4 *self);
 void Replay_UpdateSteps(u8 *);
 u8 *Input_GetPad(s32);
 void *PadManager_GetRemote(void *, s32);
-s32 ReplayWipe_IsCovering(void *);
 #pragma cplusplus  on
 class Pad52E674_c { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual s32 vf18(s32); };
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline s32 Btn52E674(void *p, s32 n) { return ((Pad52E674_c *)p)->vf18(n); }
 #pragma cplusplus reset
-void Replay_ReadKey(u8 *, u8 *, u16, s32);
 void ReplayCamera_Update(u8 *, u8 *, void *);
 void Replay_HideUnseenModels(u8 *);
 static u32 lbl_1_data_145590 = 2;
@@ -1369,11 +1384,7 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) V52EACC;
 #define AT_52EACC ((f32 (*)(f32, f32))Math_Atan2)
 /* Makes the plate umpire and the catcher of a replay look at the ball. */
 void Replay_TurnMenBehindPlate(u8 *self) {
-    s32 Anim_SetHeadTurn();
-    s32 Math_Atan2();
-    s32 Math_GetDistance();
     s32 Model_GetPosition();
-    s32 Math_CopyPoint();
     V52EACC a;
     V52EACC b;
     V52EACC c;
@@ -1455,17 +1466,9 @@ extern void *lbl_1_bss_1E9B0;
 void Model_SetShadowMode(void *, s32);
 void fn_1_2AD784(void *, s32);
 void Replay_RestorePitcherMotion(u8 *, void *, s32);
-void Replay_RestoreBatterPlace(void *, void *);
 void Replay_RestoreBatterMotion(void *, void *, s32, s32, s32);
-void fn_1_537B38(void *, void *);
-void Replay_RestoreFielder(void *, void *);
-void Replay_RestoreRunner(void *, void *);
 void Replay_RestorePlateUmpireMotion(void *, void *, s32);
-void Replay_RestoreCatcherPlace(void *, void *);
 void Replay_RestoreCatcherMotion(void *, void *, s32);
-void Replay_RestoreBaseUmpire(void *, void *);
-void Replay_RestoreObject(void *, void *);
-void Replay_RestoreShown(void *, void *);
 void Node3D_SetPosition(void *, void *);
 void BenchPlayers_SeatFromReplay(void *, s32, void *);
 void BenchPlayers_UpdateClipping(void *);
@@ -1535,16 +1538,6 @@ extern "C" void Replay_UpdatePitchModels(void *arg0) {
 #pragma cplusplus on
 extern "C" {
 u16 fn_1_52F4D0(u16 *);
-void Replay_RestoreHitFielder(void *, void *);
-void Replay_RestoreFielderMotion(void *, void *);
-void Anim_UpdateBlend(void *, s32);
-void Replay_GetManPlace(void *, void *);
-void Replay_RestoreHitRunner(void *, void *);
-void Replay_RestoreRunnerMotion(void *, void *);
-void Replay_RestoreOnDeckBatter(void *, void *, void *);
-void Replay_RestoreCoach(void *, void *);
-void Replay_RestoreHitUmpire(void *, void *);
-void Replay_RestoreUmpireMotion(void *, void *);
 s32 Node_IsVisible(void *);
 void FieldBat_SetVisible(void *, s32);
 }
@@ -1649,10 +1642,6 @@ u16 fn_1_52F4D4(u16 *arg0) {
 }
 #pragma cplusplus on
 extern "C" {
-void Model_SetScale(void *, void *);
-void PlayCamera_Start(void *, s32);
-void Ballpark_SetFieldView(void *, s32);
-void Ballpark_SetCrowdLevel(void *, s32);
 void Replay_DestroyPitchModels(Dtor53F298 **);
 void Replay_BuildHitModels(void *);
 void Replay_SetHitLights(void *);
@@ -1837,9 +1826,7 @@ extern "C" void Replay_DestroyOverlay(u8 *arg0) {
 
 extern "C" {
 void *MatchLoad_GetLayer(void *, s32);
-void Camera_SetLookAt(void *, void *, void *, void *);
-void *ModelSet_Create(void *);
-void ModelSet_Init(void *, void *, s32);
+s32 ModelSet_Init(void *, void *, void *);
 void BenchPlayers_Build(void *, s32, void *, s32, s32);
 void BenchPlayers_SetVisible(void *, s32);
 }
@@ -1940,23 +1927,21 @@ extern "C" void Replay_DestroyPitchModels(Dtor53F298 **arg0) {
 #pragma cplusplus on
 extern "C" {
 void *PlatePitcherModel_Create(void *);
-void PlatePitcherModel_Init(void *, void *);
-void Replay_RestorePitcherLook(void *, void *);
+s32 PlatePitcherModel_Init(void *, void *);
 void Model_SetAccessory1(void *, s32);
 void Model_SetAccessory2(void *, s32);
 void *PlateBatterModel_Create(void *);
 void Anim_SetPoseChange(void *, void *);
 void *FielderModel_Create(void *);
-void FielderModel_Init(void *, void *);
+s32 FielderModel_Init(void *, void *);
 void *RunnerModel_Create(void *);
-void RunnerModel_Init(void *, void *);
-void Replay_RestoreRunnerLook(void *, void *);
-void *PlateUmpireModel_Create(void *);
-void PlateUmpireModel_Init(void *, void *);
+s32 RunnerModel_Init(void *, void *);
+void **PlateUmpireModel_Create(void *);
+s32 PlateUmpireModel_Init(void *, void *);
 void *PlateCatcherModel_Create(void *);
-void PlateCatcherModel_Init(void *, void *);
+s32 PlateCatcherModel_Init(void *, void *);
 void *FieldUmpireModel_Create(void *);
-void FieldUmpireModel_Init(void *, void *);
+s32 FieldUmpireModel_Init(void *, void *);
 void *ModelNode_Init(void *);
 void SceneObject_SetShape(void *, s32, s32);
 void Node3D_SetScale(void *, void *);
@@ -2118,10 +2103,8 @@ void *FieldBat_Create(void *);
 void FieldBat_Init(void *, void *);
 void Anim_SetWaistUnmirrored(void *, s32);
 void Model_SetRoleAndGear(void *, s32);
-void Replay_RestoreLooseBat(void *, void *);
-void Replay_RestoreOnDeckLook(void *, void *, void *);
 void *FieldCoachModel_Create(void *);
-void FieldCoachModel_Init(void *, void *);
+s32 FieldCoachModel_Init(void *, void *);
 s32 fn_1_530B00(u8 *, s32);
 }
 static inline Model_52C8A4 *newRunner_5305A0(void) {
@@ -2257,11 +2240,8 @@ s32 fn_1_530B00(u8 *arg0, s32 arg1) {
 
 /* Moves the bodies of a replay one frame and puts the ball in the hand of who holds it. */
 void Replay_UpdateMotions(u8 *arg0) {
-    extern void Anim_UpdateBlend(void *, s32);
     extern void PlateBatterModel_PlaceBat(void *);
-    extern void fn_1_2BDF98(void *);
     extern void Model_GetBoneTransform(void *, void *, s32);
-    extern void Math_CopyMatrix_33BAD8(void *, void *);
     extern void FieldBat_SetTransform(void *, void *);
     extern void FieldBat_SetVisible(void *, s32);
     typedef struct {
@@ -2309,7 +2289,7 @@ void Replay_UpdateMotions(u8 *arg0) {
         break;
     }
 }
-void FieldBat_Destroy(void *, s32);
+void *FieldBat_Destroy(void *, s32);
 #pragma cplusplus  on
 class D530C60 { public: virtual ~D530C60(); };
 struct S530C60 {
@@ -2903,7 +2883,6 @@ void Replay_BeginLoading(u8 *arg0) {
 
 /* Asks for the motions of the batter's form. */
 void Replay_RequestBattingForm(u8 *arg0) {
-    extern void MotionFiles_LoadBattingForm(void *, u8, s32);
     extern void ReplaySteps_RunNext(void *);
     u8 var = Replay_GetBattingForm(arg0);
     MotionFiles_LoadBattingForm(MotionFiles_Get(), var, *(s32 *)(*(u8 **)(arg0 + 0x48) + 0x36090));
@@ -2926,10 +2905,6 @@ void Replay_WaitBattingForm(u8 *arg0)
 void Replay_RequestPitchingForm(u8 *arg0)
 {
     extern u8 Replay_GetPitchingForm();
-    extern s32 PitchingForm_GetSecondForm(u8);
-    extern s32 PitchingForm_GetThirdForm(u8);
-    extern s32 PitchingForm_GetFourthForm(u8);
-    extern void MotionFiles_LoadPitchingForm(void *, s32, s32);
     extern void ReplaySteps_RunNext(void *);
     u8 r = Replay_GetPitchingForm(arg0);
     s32 var = -1;

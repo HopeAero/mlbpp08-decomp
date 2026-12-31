@@ -572,7 +572,7 @@ void *WindowBox_Create(void *self) {
     return self;
 }
 
-extern void Panel_Destroy(void*, int);
+extern void *Panel_Destroy(void *, s32);
 #pragma scheduling on
 /* Destroys an animated popup window frame. */
 void* WindowBox_Destroy(void* arg0, int arg1) {
@@ -626,7 +626,7 @@ struct StepData_10A198 {
     s32 function;
 };
 extern "C" {
-s32 Panel_Init(Box_10A198 *);
+s32 Panel_Init(void *);
 u8 WindowBox_IsWaitingOpen(u8 *);
 u8 WindowBox_IsWaitingClose(u8 *);
 s32 WindowBox_StepOpening(Box_10A198 *);
@@ -705,7 +705,7 @@ extern "C" s32 WindowBox_Init(Box_10A198 *self) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void Panel_Draw(Box_10A198 *);
+extern "C" void Panel_Draw(void *);
 STEPS_10A198(waitClosed_10A3F4_0, opening_10A3F4_0, waitOpen_10A3F4_0, closing_10A3F4_0)
 STEPS_10A198(waitClosed_10A3F4_1, opening_10A3F4_1, waitOpen_10A3F4_1, closing_10A3F4_1)
 STEPS_10A198(waitClosed_10A3F4_2, opening_10A3F4_2, waitOpen_10A3F4_2, closing_10A3F4_2)
@@ -809,7 +809,6 @@ extern "C" void WindowBox_CloseNow(Box_10A198 *self) {
 
 /* Computes the screen layout rectangle of a popup window frame. */
 void WindowBox_GetLayoutBounds(u8 *arg0, void *arg1) {
-    extern void *Pane_GetPos(void *);
     extern void Panel_CalcInnerPos(void *, s32, s32, f32 *, f32 *);
     f32 b[4] __attribute__((aligned(16)));
     f32 a[4] __attribute__((aligned(16)));
@@ -888,8 +887,8 @@ extern "C" s32 WindowBox_StepClosing(Box_10A198 *self) {
 }
 #pragma cplusplus reset
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 extern void Picture_GetLocalRect(void);
 void *lbl_1_data_19DF0[24] = {
     0, (void *)0xffffffff, (void *)WindowBox_IsWaitingOpen, 0, (void *)0xffffffff, (void *)WindowBox_StepOpening, 0,

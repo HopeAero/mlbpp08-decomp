@@ -32,6 +32,28 @@ void SeasonCheer_Free(void);
 void SeasonCheer_RollDay(void);
 void *RenewalPlayerList_New(void *, void *);
 void *RenewalPlayerList_Destroy(void *, s32);
+void *SeasonDataBase_Create(void *);
+void *SeasonDataBase_Destroy(void *, s32);
+void SeasonDataBase_Update(void *);
+void SeasonDataBase_Release(void *);
+void fn_1_63ADCC(void *);
+void fn_1_63AE48(void *);
+void SeasonDataBase_StepMarkLoaded(void *);
+void SeasonDataBase_StepWaitReady(void *);
+void SeasonDataBase_ConnectTables(void *);
+void SeasonDataBase_ClearRecords(void *);
+void SeasonDataBase_CopyStartingData(void *);
+void Season_SetupLeague(void *);
+void SeasonDataBase_AfterLoad(void *);
+void fn_1_63B798(void *, f32);
+void *fn_1_63BAEC(void *);
+u8 PitchSlot_MirrorForHand(u8, void *);
+void SeasonDataBase_RunSetup(void *, s32);
+void *GrowthTraitCheck_CanGain(void *, u8, void *);
+s32 Growth_GetTraitGrade(u8, void *, s32);
+s32 Growth_GiveTrait(u8, void *, s32);
+s32 Growth_PickRandomTrait(u16);
+s32 fn_1_63BACC(u8);
 
 #ifdef __cplusplus
 }

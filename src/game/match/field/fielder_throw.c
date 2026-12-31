@@ -16,11 +16,13 @@
 #include "game/sound/commentary_task.h"
 #include "game/stadium/ballpark.h"
 #include "game/system/mode_checks_and_memory.h"
-extern void PlayCamera_RequestShot(void *, s32);
+#include "game/league/league_team_menus.h"
+#include "game/match/field/fielder_with_ball.h"
+#include "game/match/injury_scene.h"
+#include "game/match/play_camera.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
-typedef struct { u32 w[12]; } Blk30_33BAD8;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 
 extern void *gField;
@@ -28,8 +30,6 @@ static inline s32 fn_1_368894_chk(s32 i) {
     return M2C_FIELD((u8 *)gField + i * 0xAC, s16 *, 0x2262) & 0x8000;
 }
 extern void *gCurrentFielder;
-extern void Fielder_SetHeadDir(u8, u16);
-extern void Fielder_SetDir(u8, u16);
 extern const f32 gLegSpeeds[];
 extern void (*gThrowEndFuncs[])(void);
 extern s16 Math_WrapWholeDegrees(s16);
@@ -45,7 +45,6 @@ extern void (*gThrowMotionFuncs[])(void);
 extern void *gThrowStepDust[];
 extern void Input_StartRumble(s32, s32, s32, s32);
 extern f32 gBasePositions[];
-extern void Fielder_SetSpeedAhead(u8);
 typedef struct { f32 x, y; } V2_36C4FC;
 static inline s32 fn_1_368984_check(void) {
     u8 *p = gField;
@@ -57,7 +56,6 @@ static inline s32 fn_1_368984_check(void) {
     }
     return 1;
 }
-extern void Fielder_RunStepDust(void *, u8);
 #pragma cplusplus on
 struct VObj3858A4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 static inline void releaseState3797F0(void *state) {
@@ -71,7 +69,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 #pragma cplusplus reset
 
 /* split prep (CpuField_Reset): */
-void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -122,7 +119,6 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -154,7 +150,6 @@ extern u8 *gAtBat;
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -164,7 +159,6 @@ extern u8 *gAtBat;
 #pragma dont_inline reset
 
 static inline void tryStart353834(void *owner) {
-    s32 Ball_GetBaseDistanceLevel(u8);
     extern void CommentaryTask_CallMisplay(void *);
     u8 *p;
     s32 r;
@@ -212,7 +206,6 @@ static inline void setWait(WaitTable waits) {
     M2C_FIELD(gCurrentFielder, u16 *, 0x48) = waits.frames[M2C_FIELD(gCurrentFielder, u8 *, 0x58)];
 }
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
@@ -228,7 +221,6 @@ static inline void setWait(WaitTable waits) {
 #pragma ppc_iro_level 0
 
 #pragma ppc_iro_level reset
-
 
 #pragma ppc_iro_level 0
 #pragma optimization_level 3
@@ -276,7 +268,6 @@ static inline s32 checkCurrentSide(void) {
 
 #pragma opt_propagation reset
 
-
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
@@ -296,8 +287,6 @@ static inline s32 checkCurrentSide(void) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
-extern void Math_GetDirVector(u16, f32 *, f32 *);
 
 #pragma auto_inline off
 #pragma dont_inline reset
@@ -406,7 +395,6 @@ static inline s32 Lv362AE8(f32 v) {
 }
 
 #pragma auto_inline off
-extern void Fielder_PlayCatchReadyMotion(u8);
 
 static inline s32 tryStart364834(void) {
     if (M2C_FIELD(gField, s8 *, 0x3205) != 0 && M2C_FIELD(gCurrentFielder, u8 *, 0x41) == 1 &&
@@ -723,7 +711,6 @@ void Fielder_PrepareThrow(void) {
     }
 }
 
-
 void fn_1_36B2E0(void) {
 }
 
@@ -875,7 +862,6 @@ void Fielder_UpdateThrow(void) {
 }
 
 extern void (*gThrowStartFuncs[])(void);
-extern void Fielder_SetHeadDir(u8 a, u16 b);
 void (*gThrowStepFuncs[3])(void) = {
     (void (*)(void))Fielder_TurnAndStartThrow, (void (*)(void))Fielder_UpdateThrowMotion,
     (void (*)(void))Fielder_UpdateThrowEnd
@@ -1638,7 +1624,6 @@ void Fielder_UpdateSpinThrow(void) {
 /* One frame of the throw to first that completes the double play: the ball leaves the hand at its moment. */
 void Fielder_UpdateDoublePlayThrow(void) {
     extern void Fielder_TurnToGoal(s32);
-    extern int Fielder_IsInDoublePlayThrowEnd(u8);
 
     if (M2C_FIELD(gCurrentFielder, f32 *, 0x8C) < 33.0f) {
         Fielder_Move(M2C_FIELD(gField, u8 *, 0x31FC));
@@ -1775,10 +1760,6 @@ void Fielder_UpdateLongQuickThrow(void) {
         Fielder_SetStep(2);
     }
 }
-
-extern void Math_GetStickForDir(u16, void *, void *);
-
-extern void PlayCamera_RequestShot(void *, s32);
 
 #pragma dont_inline off
 #pragma always_inline on
@@ -2301,7 +2282,6 @@ void Fielder_EndChargingThrow(void) {
     }
 }
 
-extern void Fielder_SetHeadDir(u8, u16);
 /* The fielder ends a jump throw to the side of his throwing hand, or behind him and stands. */
 void Fielder_EndJumpThrowArmSide(void) {
     if (Play_IsFielderMotionDone(M2C_FIELD(gField, u8 *, 0x31FC))) {
@@ -2350,7 +2330,6 @@ void Fielder_EndSpinThrow(void) {
     }
 }
 
-extern int Fielder_IsInDoublePlayThrowEnd(u8);
 /* The fielder ends the throw to first that completes the double play and stands. */
 void Fielder_EndDoublePlayThrow(void) {
     Fielder_Move(M2C_FIELD(gField, u8 *, 0x31FC));

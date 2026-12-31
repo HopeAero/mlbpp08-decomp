@@ -17,6 +17,9 @@
 #include "game/profile/profile_table.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/match/hud/zone_grid.h"
+#include "game/profile/profile_record.h"
 static u32 cellTexts[9] = { 0x4010BF8C, 0x4010BFD4, 0x4010C01C, 0x4010C37C, 0x4010C2EC, 0x4010C334, 0x4010C49C, 0x4010C40C, 0x4010C454 };
 u32 cellFrames_144E1C[3] = { 0x400C1D7C, 0x400C1E80, 0x400C1F84 };
 u32 titleText_144E28 = 0x400005B0;
@@ -52,11 +55,11 @@ struct V518CCC {
     s32 m4370;
 };
 #pragma cplusplus reset
-extern void NumberText_SetValue(void *, u32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 void MenuScreen_Refresh(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-void Picture_Create(void *);
-void Picture_Destroy(void *, s32);
+void *Picture_Create(void *);
+void *Picture_Destroy(void *, s32);
 
 s16 *Layout_GetPlace(s32, void *);
 
@@ -100,12 +103,12 @@ extern "C" {
 #pragma cplusplus on
 extern "C" {
 extern void *lbl_1_data_144E64[];
-void Picture_Create(void *);
-void Picture_Destroy(void *, s32);
+void *Picture_Create(void *);
+void *Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 void *Fader_Create(void *);
 void *Fader_Destroy(void *, s32);
-void TableSlide_Create(void *);
+void *TableSlide_Create(void *);
 }
 #pragma push
 #pragma dont_inline off
@@ -248,7 +251,7 @@ extern "C" void *ProfilePitcherRecordMenu_Create(void *self) {
 #pragma opt_loop_invariants off
 #pragma opt_propagation off
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" void TableSlide_Destroy(void *, s32);
+extern "C" void *TableSlide_Destroy(void *, s32);
 #define FREE_51FD50(p) if (p != 0) { delete p; p = 0; }
 /* frees the entry "off" bytes into one of the tables; its address is worked out again after the call */
 #define AT_51FD50(table) ((Screen51FA18 *)p)->table[0]
@@ -350,7 +353,6 @@ typedef struct S5200F0 { u8 p[0x2938]; E5200F0 e[32]; E5200F0 total; } S5200F0;
 int Screen_SetState();
 void ProfilePitcherRecordMenu_Build(void *self_) {
     s32 Stats_CalcEra();
-    s32 ProfileRecord_GetTeamStats();
     void ProfilePitcherRecordMenu_CopyStats(u8 *arg0, u8 *__restrict arg1);
     s32 Team_GetByListPlace();
     S5200F0 *self = self_;
@@ -565,11 +567,9 @@ extern "C" s32 ProfilePitcherRecordMenu_GoBack(V518CCC *arg0) {
 struct Rect_520664 { f32 left, top, right, bottom; };
 extern "C" {
 void *Screen_GetLayer(void *, s32);
-void fn_1_71920(void *, void *);
 void TableSlide_SetPart(void *, void *, s32);
 void ProfilePitcherRecordMenu_SetBar(void *, void *, s32, f32);
-void Math_ClearRect(void *);
-void Picture_Load(void *, s32, u32);
+void Picture_Load(void *, s32, s32);
 void Picture_SetData(void *, void *);
 void NumberText_SetAlign(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
@@ -959,19 +959,19 @@ void ProfilePitcherRecordMenu_ShowStat(void *arg0, void *arg1, u32 arg2, s32 arg
     }
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -979,7 +979,7 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_17308(void);
+extern void fn_1_17308(void *);
 void *lbl_1_data_144E64[55] = {
     0, 0, (void *)ProfilePitcherRecordMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)ProfilePitcherRecordMenu_Release, (void *)ProfilePitcherRecordMenu_Init, (void *)Screen_AreFilesReady, (void *)ProfilePitcherRecordMenu_RequestFiles,

@@ -8,6 +8,7 @@
 #include "game/ui/number_text.h"
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/scroll_window.h"
+#include "game/season/menu/season_team_voice_menu.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
 
@@ -656,7 +657,6 @@ extern void NumberText_SetAlign(void *, s32);
 extern int SearchFilterPictureList_Add(void *, const s32 *);
 extern int SearchFilterNumberList_Add(void *, const s32 *);
 extern int SearchFilterGradeList_Add(void *, const s32 *);
-extern void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 extern s32 Rect_GetHeight(void *);
 extern void Window_AddText(void *, s32, u32, s32, s32);
 }
@@ -1307,12 +1307,12 @@ extern "C" void *SearchFilterPictureList_DestroyBlock(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Node_SetVisible(void *, s32);
+extern "C" void Node_DrawEntry(void *);
+extern "C" void Node_DrawChildren(void *);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void *lbl_1_data_14D458[16] = {
     0, 0, (void *)SearchFilterView_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

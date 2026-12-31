@@ -9,6 +9,8 @@
 #include "engine/sound/sound_load.h"
 #include "engine/sound/sound_sequence.h"
 #include "engine/sound/sound_work.h"
+#include "engine/scene/node.h"
+#include "engine/sound/sound_voice.h"
 extern const f32 lbl_8031BC50[1];
 extern const f32 lbl_8031BC60[1];
 extern const f32 lbl_8031BCB0[1], lbl_8031BCB4[1];
@@ -269,7 +271,6 @@ void DrawList_Add(void *arg0, s32 arg1) {
         head->unk4 = node;
     }
 }
-s32 Node_GetDrawPass(void *);
 extern void (*lbl_802366D0[32])(void *);
 extern s32 gDrawListBucketCount;
 extern s32 lbl_8031ABEC;
@@ -375,7 +376,6 @@ void DrawList_SetAddFunc(s32 arg0) {
 #pragma push
 #pragma inline_depth(4)
 #pragma fp_contract off
-s32 Node_GetDrawPass(void *);
 extern void (*lbl_802366D0[32])(void *);
 extern s32 gDrawListBucketCount;
 extern s32 lbl_8031ABEC;
@@ -719,8 +719,8 @@ extern "C" void *TexQuad_NewFromFile(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32
 #pragma opt_unroll_loops off
 #pragma opt_common_subs off
 #pragma function_align 4
-extern "C" void PieceMesh_Init(void *);
-extern "C" void ModelNode_Init(void *);
+extern "C" void *PieceMesh_Init(void *);
+extern "C" void *ModelNode_Init(void *);
 extern "C" void TexQuad_Build(void *);
 extern void *(*lbl_8014EC70[4])(void *, s32);
 static inline void Set800234C0(f32 *v, f32 x, f32 y, f32 z, f32 w) {
@@ -800,17 +800,17 @@ public:
 extern "C" {
 void TextureTable_SetTextures(void *, void *);
 void TextureTable_SetPalettes(void *, void *);
-void PieceMesh_SetPieceCount(void *, s32);
+s32 PieceMesh_SetPieceCount(void *, s32);
 void TexQuad_CalcCorners(u8 *, s32, f32, f32);
 void *PieceMesh_GetPiece(u8 *, s32);
 void MeshPiece_Reset(void);
 void MeshPiece_Build(void *);
-void MeshPiece_AddVertex(void *, u8 *);
-void Node3D_SetPosition(void *, f32 *);
+s32 MeshPiece_AddVertex(void *, void *);
+void Node3D_SetPosition(void *, void *);
 void ModelNode_SetShader(void *, void *);
 void ModelNode_SetTextureSet(void *, void *);
 void MeshPiece_SetTexture(void *, s32);
-void MeshPiece_AllocVertices(void *, s32, s32);
+s32 MeshPiece_AllocVertices(void *, s32, s32);
 void MeshVertex_Init(void *);
 void MeshVertex_SetColor(void *, void *);
 void Node3D_SetChanged(void *, s32);
@@ -1010,7 +1010,7 @@ extern void MeshVertex_SetPosition(f32 *, f32 *);
 extern void *PieceMesh_GetPiece(u8 *, s32);
 extern void MeshPiece_Reset(void);
 extern void MeshPiece_Build(void *);
-extern void MeshPiece_AddVertex(void *, u8 *);
+extern s32 MeshPiece_AddVertex(void *, void *);
 void TexQuad_SetColor(s32 arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     f32 vec[4] __attribute__((aligned(16)));
     vec[0] = farg0;
@@ -3262,7 +3262,6 @@ void fn_80026A20(void) {
 
 void SoundDirector_EndPhrase(s32 arg0, s32 arg1) {
     M2C_UNK SoundEngine_QueueEvent(s32, s32, s32, s32);
-    M2C_UNK SoundChannel_SetVolume(u16, s32);
     extern s32 lbl_8031AC18;
     extern s32 lbl_8031AC1C;
     extern s32 lbl_8031AC4C;
@@ -3517,15 +3516,15 @@ void fn_80027178(void) {
 
 }
 
-void fn_8002717C(void) {
+void fn_8002717C(void *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
 
 }
 
-void fn_80027180(void) {
+void fn_80027180(void *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
 
 }
 
-void fn_80027184(void) {
+void fn_80027184(void *arg0, s32 *arg1) {
 
 }
 
@@ -3537,13 +3536,13 @@ void fn_8002718C(void) {
 
 }
 
-s32 fn_80027190(void) { return 0; }
+s32 fn_80027190(void *arg0, u16 * *arg1, s32 *arg2, s32 *arg3, s32 arg4) { return 0; }
 
-void fn_80027198(void) {
+void fn_80027198(void *arg0, s32 *arg1) {
 
 }
 
-void fn_8002719C(void) {
+void fn_8002719C(void *arg0, s32 *arg1) {
 
 }
 
@@ -3581,7 +3580,7 @@ void fn_8002724C(void *arg0) {
     }
 }
 
-void fn_8002729C(void) {
+void fn_8002729C(void *arg0) {
 
 }
 extern s32 lbl_8031AC40;
@@ -3590,7 +3589,6 @@ extern s32 lbl_8031AC50;
 #pragma use_lmw_stmw on
 /* Loads the sound set of a mode (0 is the common one, loaded only once) and stops what the old set was playing. */
 void SoundLoad_LoadModeSet(s32 mode, s32 file) {
-    M2C_UNK SoundChannel_SetVolume(u16, s32);
     s32 address;
 
     switch (mode) {

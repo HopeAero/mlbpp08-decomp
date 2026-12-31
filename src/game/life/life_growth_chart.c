@@ -4,7 +4,6 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
-#include "game/life/life_growth_chart.h"
 #include "game/life/life_pitch_chart.h"
 #include "game/menu/keyboard.h"
 #include "game/roster/player_card.h"
@@ -12,6 +11,18 @@
 #include "game/season/ui/season_gauge.h"
 #include "game/success/success_mates.h"
 #include "game/ui/page_scroll_list.h"
+#include "game/life/life_practice_panel.h"
+#include "game/life/life_zone_chart.h"
+#include "game/ui/glyph_text.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+s16 LifeDayExp_GetSpecial(u8 *, s32);
+void *LifeGrowthChart_New(void *);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -36,8 +47,8 @@ extern void *Life_GetDayExp(void *);
 extern s32 LifeGrowthChart_ShowBasic(void *, s32, s32);
 extern s32 LifeGrowthChart_FillBasic(void *, s32);
 extern s32 Pitch_KmhToMph(u32);
-extern u32 PackedPlayer_GetStamina(u8 *);
-extern u32 PackedPlayer_GetControl(u8 *);
+extern u8 PackedPlayer_GetStamina(void *);
+extern u8 PackedPlayer_GetControl(void *);
 
 /* packed date: year since 1900, then the month */
 typedef struct { u32 year : 8; u32 month : 4; u32 rest : 20; } PackedDate;
@@ -68,8 +79,8 @@ void LifeAbilityPlate_ResumeGauge(void *);
 extern f32 Pane_GetY(void*);
 extern void *LifeGrowthChart_Create(void *);
 extern void PitchChart_AttachTo(void *, void *);
-extern s32 Life_GetHistoryCount(void);
-extern u32 *Life_GetHistoryEntry(s32);
+extern u16 Life_GetHistoryCount(void);
+extern void *Life_GetHistoryEntry(s32);
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -92,7 +103,7 @@ static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
 #pragma dont_inline reset
 
 extern u8 PackedPlayer_GetMainPosition(void *);
-extern s32 Pane_SetPosXY();
+extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus on
 class C4802DC { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual s32 v1C(); virtual void v20(); virtual s32 v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); virtual void v48(); virtual void v4C(s32); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); };
@@ -171,9 +182,9 @@ struct It483C3C {
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 
-extern s32 Pane_SetRoot(void*);
+extern void Pane_SetRoot(void *, s32);
 
-extern s32 Pane_SetPos(void*);
+extern void Pane_SetPos(void *, void *);
 
 #pragma dont_inline on
 
@@ -249,7 +260,7 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma dont_inline reset
 
 extern u16 Life_GetRumorCount(void);
-extern Unk4A2CB4 *Life_GetRumorEntry(s32);
+extern void *Life_GetRumorEntry(s32);
 #pragma use_lmw_stmw off
 static inline s32 fn_1_489C70_Has(s32 arg0, u32 arg1) {
     s32 n = Life_GetRumorCount();
@@ -760,7 +771,6 @@ struct Ball48AFF4 { u8 kind : 5; u8 level : 3; };
 extern "C" {
 extern void *Life_GetAbilityExp(void);
 extern u8 *LifeGrowth_GetRecordBeforeDay(void);
-extern u16 AbilityExp_GetAbility(void *, s32);
 extern Rect48AFF4 SeasonLayout_GetIntegerBoundsByPair(s32, u32 *);
 extern Place48AFF4 SeasonLayout_GetPicturePosition(s32, u32);
 extern Place48AFF4 SeasonLayout_GetGridCellPosition(s32, u32 *, s32, s32);
@@ -769,8 +779,8 @@ extern Place48AFF4 Vec_Add(const Place48AFF4 &, const Place48AFF4 &);
 extern Place48AFF4 Vec_Subtract(const Place48AFF4 &, const Place48AFF4 &);
 extern s32 SeasonLayout_GetMarkerHeightByPair(s32, u32 *);
 extern Part48A0F4 *Screen_CreatePanel(void *, s32);
-extern s32 Rect_GetHeight(Rect48AFF4 *);
-extern s32 Rect_GetWidth(Rect48AFF4 *);
+extern s32 Rect_GetHeight(void *);
+extern s32 Rect_GetWidth(void *);
 extern Part48A0F4 *Window_New(void *);
 extern void Window_SetImmediateDraw(void *, s32);
 extern void Window_FlushBatch(void *);
@@ -784,23 +794,18 @@ extern Part48A0F4 *SeasonGradeIcon_New(void *);
 extern Part48A0F4 *SeasonChangeGauge_New(void *, s32);
 extern void SeasonGauge_SetWidthByPictures(void *, s32, u32 *);
 extern void LifePitchChart_SetPlayer(void *, void *);
-extern void LifePitchChart_SetPos(void *, const Place48AFF4 *);
-extern void *LifeZoneChart_New(void *, void *, s32);
-extern void LifeZoneChart_SetPlayer(void *, void *);
-extern void LifeZoneChart_SetPos(void *, const Place48AFF4 *);
+extern void LifePitchChart_SetPos(void *, void *);
 extern void LifeGrowthChart_FillPitcher(u8 *);
 extern void LifeGrowthChart_FillFielder(u8 *);
 extern Part48A0F4 *PageScrollList_New(void *, void *, s32);
 extern void ScrollListBase_SetExtraRows(void *, s32);
 extern Ball48AFF4 *fn_1_40888C(void *, s32);
-extern u32 PackedPlayer_GetThrowingHand(void *);
-extern s32 PackedPlayer_GetPitchLevel(void *, u32);
-extern u16 AbilityExp_GetPitch(void *, u8);
+extern u8 PackedPlayer_GetThrowingHand(void *);
 extern s16 LifeDayExp_GetPitch(void *, u8);
 extern Part48A0F4 *LifeAbilityPlate_New(void *);
 extern Part48A0F4 *ChangeArrow_New(void *, s32);
 extern void ChangeArrow_Start(void *);
-extern void LifeAbilityPlate_ShowPitch(void *, s32, s32, s32, s32);
+extern void LifeAbilityPlate_ShowPitch(void *, u8, u8, s32, s32);
 extern void LifeAbilityPlate_ShowSpecial(void *, s32, s32, s32, s32);
 extern void LifeAbilityPlate_SetGaugeChange(void *, s32, f32, f32);
 extern void LifeAbilityPlate_StartGauge(void *);
@@ -809,7 +814,7 @@ extern u8 Player_GetAbilityPlate(void *, s32);
 extern u16 AbilityExp_GetSpecial(void *, s32);
 extern void PageScrollList_InitByIds(void *, s32, s32, s32, u32 *);
 extern void ScrollListBase_AddScrollBarByIds(void *, s32, u32 *, s32);
-extern void Pane_AddPos(void *, const Place48AFF4 *);
+extern void Pane_AddPos(void *, void *);
 extern void Pane_AddPosXY(void *, f32, f32);
 extern void Pane_AddY(void *, f32);
 extern Vec48AFF4 *Pane_GetPos(void *);
@@ -1146,13 +1151,13 @@ extern "C" void LifeGrowthChart_FillPitcher(u8 *arg0) {
     r |= LifeGrowthChart_FillBasic(arg0, 9);
     *(bool *)(arg0 + 0x6A6) = !r;
 }
-extern "C" s32 PackedPlayer_GetErrorResistance(...);
-extern "C" s32 PackedPlayer_GetFielding(...);
-extern "C" s32 PackedPlayer_GetArmStrength(...);
-extern "C" s32 PackedPlayer_GetRunSpeed(...);
-extern "C" s32 PackedPlayer_GetPower(...);
-extern "C" s32 PackedPlayer_GetContact(...);
-extern "C" s32 PackedPlayer_GetTrajectory(...);
+extern "C" u8 PackedPlayer_GetErrorResistance(void *);
+extern "C" u8 PackedPlayer_GetFielding(void *);
+extern "C" u8 PackedPlayer_GetArmStrength(void *);
+extern "C" u8 PackedPlayer_GetRunSpeed(void *);
+extern "C" u8 PackedPlayer_GetPower(void *);
+extern "C" u8 PackedPlayer_GetContact(void *);
+extern "C" u8 PackedPlayer_GetTrajectory(void *);
 /* Fills the seven bars of a fielder, from trajectory to errors. */
 extern "C" void LifeGrowthChart_FillFielder(u8 *self) {
     bool any = false;

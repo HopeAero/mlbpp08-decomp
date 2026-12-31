@@ -43,8 +43,8 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
 }
 extern s32 Task_Start(s32, s32, s32);
 extern void Memory_Delete(void *);
-void PieceMesh_Destroy(void *, s32);
-void Task_Destroy(void *, s32);
+void *PieceMesh_Destroy(void *, s32);
+void *Task_Destroy(void *, s32);
 #pragma cplusplus on
 struct V700D2C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14();
@@ -100,8 +100,8 @@ static inline void fn_1_6FBB60_release(s32 *slot) {
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void PieceMesh_Init(void *);
-extern void ModelNode_Init(void *);
+extern void *PieceMesh_Init(void *);
+extern void *ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
     s32 i;
@@ -326,16 +326,16 @@ extern "C" void RenderState_SetBlendMode(void *, s32);
 extern "C" void ModelNode_SetRenderState(void *, void *);
 extern "C" void Vec_NormalizeSelf(void *);
 extern "C" void Vec_ScaleSelf(void *, f32);
-extern "C" void Vec_Add(void *, const void *, const void *);
+extern "C" void Vec_Add(void *, void *, void *);
 extern "C" u32 Random_GetBelow_8005F600(s32);
-extern "C" void PieceMesh_SetPieceCount(void *, s32);
+extern "C" s32 PieceMesh_SetPieceCount(void *, s32);
 extern "C" void ModelNode_SetShader(void *, void *);
 extern "C" VT706480 *NullTextures_Get(void);
 extern "C" void ModelNode_SetTextureSet(void *, void *);
 extern "C" VT706480 *PieceMesh_GetPiece(void *, s32);
 extern "C" VT706480 *RenderState_Create(void);
 extern "C" void MeshVertex_Init(void *);
-extern "C" void MeshPiece_AddVertex(void *, f32 *);
+extern "C" s32 MeshPiece_AddVertex(void *, void *);
 /* one falling piece: which of the 13 shapes, and where it goes */
 struct Leaf706480 {
     s32 kind;
@@ -605,7 +605,7 @@ extern "C" void Rain_SetSlant(Fall706480 *self, s32 team, s32 grade) {
 
 #pragma use_lmw_stmw on
 
-extern "C" void Task_QueryType(void);
+extern "C" s32 Task_QueryType(s32, void *, s32 *);
 void *lbl_1_data_166CC0[8] = {
     0, 0, (void *)Rain_Destroy, (void *)Task_QueryType, (void *)Rain_RunStep, (void *)Rain_Build, (void *)Rain_Update,
     (void *)Rain_Release

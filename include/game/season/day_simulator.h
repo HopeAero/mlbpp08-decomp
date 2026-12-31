@@ -48,6 +48,22 @@ void Season_LowerConditionCounters(void);
 void Season_ClearConditionCounters(void);
 s32 *Season_GetUserInfo(void);
 s32 Season_IsTeamCountChanged(void);
+void DaySimulator_Update(void *);
+void DaySimulator_Start(void *);
+void DaySimulator_StepStart(void *);
+void DaySimulator_AdvanceGameIndex(void *);
+void DaySimulator_UpdateStandings(void *);
+void SortTable_Delete(void *);
+void SortTable_Sort(void *, s32);
+void SeasonStats_LoadTeam(void *, void *, s32);
+void SeasonStats_StoreMatch(void *, void *, void *, void *);
+void SeasonStats_StoreTie(void *, void *, void *);
+void fn_1_62EB1C(void *);
+s32 SortTable_Init(void *, u32, s32);
+void SeasonStats_StoreRoster(void *, void *, void *, void *);
+void Season_AddLineupFlags(void *, s32);
+s32 Season_HasArrangeUniform(void *);
+void SpringCamp_GetSite_631194(s32);
 
 #ifdef __cplusplus
 }

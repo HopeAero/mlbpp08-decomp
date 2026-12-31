@@ -52,8 +52,6 @@ public:
     s32 index;
 };
 #pragma cplusplus reset
-extern void Runner_StartHomeRunTrot(void *);
-extern void Runner_StartHomeRunThirdBase(void *);
 extern void PlayCamera_SetPathFrame(void *, s32, s32);
 extern void Screen_StartFadeOut(s32);
 extern s32 lbl_1_data_1652EC[];
@@ -415,7 +413,7 @@ void PlayCamera_LoadPaths(u8 *arg0, s32 arg1) {
 #pragma cplusplus on
 /* Starts the camera of the play: 8 high, 14 high that turns, 9 as on television, 11 home run trot, 7 Home Run
    mode, 6 baserunning practice, 5 injury, 0 ball by the pole. */
-extern "C" s32 PlayCamera_Start(C6EDA7C *self, s32 arg1) {
+extern "C" s32 PlayCamera_Start(C6EDA7C *self, u8 arg1) {
     if (QuickPlay_IsActive() != 0) {
         return 0;
     }
@@ -524,7 +522,7 @@ f32 *PlayCamera_GetPlace(u8 *arg0, f32 *arg1, u8 arg2) {
 }
 
 /* Gives one of the fixed points the camera of the replays looks at. */
-f32 *PlayCamera_GetReplayTarget(s32 arg0, f32 *arg1, u8 arg2) {
+f32 *PlayCamera_GetReplayTarget(u8 *arg0, f32 *arg1, u8 arg2) {
     f32 *src = (f32 *)s_places + arg2 * 4;
     arg1[0] = src[0];
     arg1[1] = src[1];
@@ -533,8 +531,8 @@ f32 *PlayCamera_GetReplayTarget(s32 arg0, f32 *arg1, u8 arg2) {
     return arg1;
 }
 
-extern void Vec_Subtract(f32 *, f32 *, f32 *);
-extern f32 Vec_GetLength(f32 *);
+extern void Vec_Subtract(void *, void *, void *);
+extern f32 Vec_GetLength(void *);
 
 static inline void Vec4f_Set(f32 *v, f32 x, f32 y, f32 z, f32 w) {
     v[0] = x;
@@ -570,12 +568,12 @@ static inline f32 getCameraDistance(f32 w) {
 }
 
 /* Gives one of the openings the camera of the replays uses. */
-f32 PlayCamera_GetReplayZoom(s32 arg0, u8 arg1) {
+f32 PlayCamera_GetReplayZoom(u8 *arg0, u8 arg1) {
     return lbl_1_data_165050[arg1];
 }
 
 /* Tells how far the camera is from what it looks at. */
-void PlayCamera_GetDistance(void) {
+void PlayCamera_GetDistance(void *arg0) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     f32 c[4] __attribute__((aligned(16)));

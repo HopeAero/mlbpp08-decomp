@@ -24,6 +24,8 @@ s32 SeasonUniformNumberMenu_FillRosterNames(u8 *);
 void SeasonUniformNumberMenu_GetClub(void);
 void SeasonUniformNumberMenu_ReadRosterNumbers(void *, s32 *, s32 *, s32 *);
 void HeadToHeadMenu_New(void *);
+void SeasonUniformNumberMenu_Update(void *);
+void SeasonUniformNumberMenu_ApplyRosterNumbers(void *, s32 *);
 
 #ifdef __cplusplus
 }

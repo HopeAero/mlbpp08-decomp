@@ -84,6 +84,25 @@ s32 Commentary_GetWinningPitcher(void);
 s32 Commentary_GetLosingPitcher(void);
 s32 Commentary_GetSavingPitcher(void);
 s32 Commentary_AreConditionsMet(void *, s32);
+void **BatterSharedMotions_Create(void *);
+void **BatterExtraMotions_Create(void *);
+void BattingForm_Create(void *);
+s32 BattingForm_GetMotion(void *, s32);
+void **CatcherMotions_Create(void *);
+void PitchingForm_Create(void *);
+void **UmpireMotions_Create(void *);
+void Commentary_CountStepOffs(void *);
+void Commentary_ResetSide(void *);
+void Commentary_ResetBatter(void *);
+void Commentary_ResetPlay(void *);
+void Commentary_ResetFormationNotes(void *);
+void Commentary_UpdateFormationNotes(void *);
+void Commentary_AddVoiceName(void *, void *);
+s32 BatterSharedMotions_GetFile(void *);
+s32 BatterExtraMotions_GetFile(void *);
+s32 CatcherMotions_GetFile(void *);
+s32 UmpireMotions_GetFile(void *);
+void *Commentary_New(void *, s32);
 
 #ifdef __cplusplus
 }

@@ -108,7 +108,7 @@ s32 LooksEditor_MoveInGrid(void *, s32);
 void LooksEditor_OpenGearList(void *, s32, s32, void *);
 void SlideGroup_Update(void *);
 s32 Input_IsCancelPressed(s32);
-s32 Input_IsDataPressed(s32);
+s32 Input_IsDataPressed(void *);
 s32 Match_IsSuccessMode(void);
 s32 Match_IsLifeMode(void);
 u8 Player_GetMainPosition(void *);
@@ -117,7 +117,7 @@ void Model_SetGloveColor(void *, s32);
 void Model_SetAccessory1(void *, s32);
 void Model_SetAccessory2(void *, s32);
 void Player_SetBatType(void *, s32);
-void Player_SetGloveColor(void *, s32);
+void Player_SetGloveColor(void *, u32);
 void Player_SetAccessory1(void *, s32);
 void Player_SetAccessory2(void *, s32);
 void Model_SetSkinColor(void *, s32);
@@ -303,7 +303,7 @@ public:
 };
 #pragma cplusplus reset
 void ScreenBase_UpdateDone(void *);
-void MenuScreen_Create(void *);
+void *MenuScreen_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void fn_1_E4D1C(void *);
 void MenuScreen_Build(void *);
@@ -378,7 +378,7 @@ void *LooksEditor_Create(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" void MenuScreen_Destroy(void *, s32);
+extern "C" void *MenuScreen_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -1641,7 +1641,7 @@ void Player_SetFace(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xE0) = arg1;
 }
 
-void ScrollBar_SetCount(void *, s32);
+s32 ScrollBar_SetCount(void *, s32);
 void ScrollBar_SetLength(void *, s32);
 void ScrollBar_SetPos(void *, f32, f32);
 
@@ -2081,24 +2081,24 @@ extern "C" void *Memory_DestroyHolder(void *arg0, int arg1) {
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern int MenuScreen_Init(void *);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_StartBuild(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
+extern void MenuScreen_BuildBackground(void *);
+extern void MenuScreen_BuildParts(void *);
+extern void MenuScreen_CompilePictures(void *);
+extern void MenuScreen_HideSheet(void *);
+extern void MenuScreen_Init(void *);
+extern void MenuScreen_OpenSheet(void *);
+extern void MenuScreen_ShowSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_StartBuild(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void ScreenBase_UpdateHelpOverlay(void *);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
@@ -2119,7 +2119,7 @@ extern void ScreenBase_OnResume(void);
 #pragma dont_inline reset
 
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void MenuScreen_Destroy(void *, s32);
+extern void *MenuScreen_Destroy(void *, s32);
 
 #pragma cplusplus on
 

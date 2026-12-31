@@ -3,10 +3,18 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
-#include "game/life/life_notice_list.h"
 #include "game/life/life_talk_screen.h"
 #include "game/life/life_talk_stage.h"
 #include "game/season/season_setup_and_calendar.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *LifeDayAdvance_New(void *);
+void *LifeNightfall_New(void *);
+#ifdef __cplusplus
+}
+#endif
 
 extern void *LifeRosterWork_New(void);
 extern void DayAdvanceLong_Setup(void *);
@@ -21,7 +29,7 @@ extern s32 Schedule_CountGamesByTime(s32, s32);
 extern void DayAdvance_StartRecordsOnly(void *);
 typedef struct L4BDAC8_Tri { int x, y, z; } L4BDAC8_Tri;
 extern void LifeSeason_SetSkipping(void *);
-extern void DayAdvance_StepFinish(void *);
+extern s32 DayAdvance_StepFinish(u8 *);
 extern void DayAdvance_Start(void);
 extern void MessageQueue_Clear(void);
 extern void fn_1_4A3A50(int);
@@ -38,7 +46,7 @@ struct V4BD7A0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); 
 struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
 #pragma cplusplus reset
 typedef struct L4BD99C_Vec { int x, y, z; } L4BD99C_Vec;
-extern void DayAdvance_CreateLong(void*);
+extern void *DayAdvance_CreateLong(void *);
 
 /* Gives the task that lets the days of MLB Life go by its starting values. */
 void* LifeDayAdvance_Create(void* arg0) {
@@ -122,7 +130,7 @@ void LifeDayAdvance_EndDay(void) {
 }
 
 extern void LifeSeason_SetSkipping(void *);
-extern void DayAdvance_StepFinish(void *);
+extern s32 DayAdvance_StepFinish(u8 *);
 extern void DayAdvance_Start(void);
 extern void MessageQueue_Clear(void);
 extern void fn_1_4A3A50(int);
@@ -218,22 +226,22 @@ extern "C" u8 LifeNightfall_IsBusy(u8 *arg0) {
 
 #pragma cplusplus on
 #pragma opt_propagation off
-extern "C" void DayAdvance_StepIdle(void);
-extern "C" void DayAdvance_ResetRecordSteps(void);
-extern "C" void DayAdvance_StepBegin(void);
-extern "C" void DayAdvance_StepBattingRecords(void);
-extern "C" void DayAdvance_StepPitchingRecords(void);
-extern "C" void DayAdvance_StepRecordsDone(void);
-extern "C" void DayAdvance_StepCheckStop(void);
-extern "C" void DayAdvance_StepRestPitchers(void);
-extern "C" void DayAdvance_StepEndDay(void);
-extern "C" void DayAdvance_StepWaitTeams(void);
-extern "C" void DayAdvance_StepUpdateLeaders(void);
-extern "C" void DayAdvance_StartTeamDecisions(void);
-extern "C" void DayAdvance_StepNextDay(void);
-extern "C" void DayAdvance_StepWaitNight(void);
-extern "C" void DayAdvance_StepWaitDay(void);
-extern "C" void DayAdvance_StartJumpTo(void);
+extern "C" s32 DayAdvance_StepIdle(void);
+extern "C" void DayAdvance_ResetRecordSteps(s32 *);
+extern "C" s32 DayAdvance_StepBegin(void *);
+extern "C" s32 DayAdvance_StepBattingRecords(u8 *);
+extern "C" s32 DayAdvance_StepPitchingRecords(u8 *);
+extern "C" s32 DayAdvance_StepRecordsDone(u8 *);
+extern "C" s32 DayAdvance_StepCheckStop(u8 *);
+extern "C" s32 DayAdvance_StepRestPitchers(u8 *);
+extern "C" s32 DayAdvance_StepEndDay(void *);
+extern "C" s32 DayAdvance_StepWaitTeams(void *);
+extern "C" s32 DayAdvance_StepUpdateLeaders(void *);
+extern "C" s32 DayAdvance_StartTeamDecisions(void *);
+extern "C" s32 DayAdvance_StepNextDay(void *);
+extern "C" s32 DayAdvance_StepWaitNight(void *);
+extern "C" s32 DayAdvance_StepWaitDay(void *);
+extern "C" void DayAdvance_StartJumpTo(u8 *, s32);
 void *lbl_1_data_13DCC0[30] = {
     0, 0, (void *)LifeDayAdvance_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)LifeDayAdvance_Update,
     (void *)LifeDayAdvance_Release, (void *)LifeDayAdvance_Start, (void *)LifeDayAdvance_Setup,

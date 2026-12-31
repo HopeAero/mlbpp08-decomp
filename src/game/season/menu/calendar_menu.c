@@ -24,6 +24,8 @@
 #include "game/ui/message_window.h"
 #include "game/ui/number_text.h"
 #include "game/ui/page_scroll_list.h"
+#include "game/season/season_dates.h"
+#include "game/ui/glyph_text.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -99,7 +101,7 @@ static inline f32 fn_1_5D4A7C_min(f32 a, f32 b) {
 extern void *Screen_GetLayer(void *, int);
 extern const u8 lbl_1_rodata_3D108[8]; /* 90, 95, 100, 105, 110 */
 extern const u8 lbl_1_rodata_3D110[6]; /* 110, 105, 100, 95, 90 */
-extern s32 Player_GetTeam(s32);
+extern void *Player_GetTeam(void *);
 #pragma cplusplus on
 class Obj5D3D7C;
 typedef void (Obj5D3D7C::*Obj5D3D7CFn)();
@@ -145,7 +147,6 @@ typedef struct { s32 a, b, c; } Unk5DD540_vec;
 
 /* Raise boost when crossing 3 (x1.75) or 6 (x1.20) years of service, then
    scale it by the current-salary band table (gSalaryRaises). */
-extern u16 Contract_GetPastServiceTime(void *);
 
 /* New salary from the raise percent: service boosts (Contract_ScaleRaise), rounding
    of the percent, pre-arbitration ceiling, then clamp to 390..30000 and give
@@ -648,7 +649,7 @@ extern "C" u32 Season_GetToday(void);
 
 #pragma dont_inline reset
 
-extern "C" s32 Season_IsInPeriod(Obj5D644C *arg0, s32 unused, u32 arg2);
+extern "C" s32 Season_IsInPeriod(void *, s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -818,8 +819,8 @@ public:
 };
 #pragma cplusplus reset
 
-extern void *fn_1_14340(void *);
-extern void *fn_1_14330(void *);
+extern void fn_1_14340(void);
+extern void fn_1_14330(void);
 #pragma cplusplus on
 class VObj5DF48C { public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
@@ -920,7 +921,7 @@ extern "C" s32 Input_IsCancelPressed(s32);
 
 #pragma cplusplus reset
 
-extern void SlideGroup_Create(void *);
+extern void *SlideGroup_Create(void *);
 extern void *lbl_1_data_151A18[];
 
 #pragma cplusplus on
@@ -1045,7 +1046,6 @@ public:
 };
 extern "C" void *CalendarMonth_New(void *, void *);
 extern "C" void CalendarMonth_SetMonthRange(void *, s32, s32);
-extern "C" void CalendarList_SetVisible(void *, s32);
 extern "C" void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 extern "C" void CalendarMenu_Build(Obj5DE6C4 *arg0) {
     void *p;
@@ -1069,15 +1069,10 @@ extern "C" void CalendarMenu_Build(Obj5DE6C4 *arg0) {
     arg0->dayAdvance = arg0->vfF4();
 }
 
-extern "C" void GlyphText_Create(void *);
 extern "C" void *Text_GetSeasonText(s32, s32);
-extern "C" void GlyphText_AppendString(void *, void *);
 extern "C" void GlyphText_AppendNumber(void *, s32, s32);
 extern "C" void *fn_1_55BD60(void *);
 extern "C" void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-extern "C" void GlyphText_Destroy(void *, s32);
-extern "C" s32 Season_GetMonthAt(Obj5D64D4 *arg0, u32 arg1);
-extern "C" s32 Season_GetDayOfMonthAt(Obj5D64D4 *arg0, u32 arg1);
 extern "C" void CalendarMenu_SetSkipQuestion(void *arg0, s32 arg1) {
     u8 buf[0x1B8];
     s32 a = Season_GetMonthAt((Obj5D64D4 *)Season_GetCalendar(), arg1);
@@ -1121,7 +1116,6 @@ struct Obj5DECAC {
 typedef void (Obj5DECAC::*Obj5DECAC_PMF)();
 extern "C" {
     void SlideGroup_Update(void *);
-    void CalendarList_SetVisible(void *, s32);
     void CalendarMonth_SetActive(void *, s32);
     void ScrollList_SetCursorStill(void *, s32);
 }
@@ -1145,11 +1139,10 @@ s32 CalendarMonth_CanSkipToChosenDay(void *);
 s32 CalendarMonth_IsCursorOnDay(void *, s32);
 s32 CalendarMonth_GetChosenDate(void *);
 s32 Input_IsDeletePressed(s32);
-s32 CalendarList_GetChosenDay(void *);
 void CalendarMenu_SetSkipQuestion(void *, s32);
 void YesNoWindow_Open(void *, s32, s32);
 void SlideGroup_StartAll(void *, s32, s32, s32, s32);
-s32 Input_IsPressed(s32, s32);
+s32 Input_IsPressed(void *, s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 }
@@ -1258,7 +1251,6 @@ public:
 extern "C" {
 void *Text_GetSeasonText(s32, s32);
 s32 CalendarList_IsChosenAhead(void *);
-s32 CalendarList_GetChosenDay(void *);
 void CalendarMenu_SetSkipQuestion(void *, s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
@@ -1302,8 +1294,6 @@ extern "C" void CalendarMenu_UpdateListView(u8 *self) {
 }
 #pragma cplusplus reset
 
-extern "C" s32 CalendarList_GetChosenDay(void *);
-extern "C" void SkipTarget_Set(void *, s32, s32);
 extern "C" void Screen_SetState(void *, s32);
 extern "C" void CalendarMenu_WaitListSkipAnswer(Obj5DE6C4 *arg0) {
     if (YesNoWindow_IsWaiting(arg0->yesNoWindow) == 0) {
@@ -1329,7 +1319,6 @@ extern "C" void CalendarMenu_WaitMonthSkipAnswer(Obj5DE6C4 *arg0) {
     extern u32 Season_GetToday(void);
     extern s32 Season_GetYearIndex(void);
     extern s32 CalendarMonth_GetChosenDate(void *);
-    extern void SkipTarget_Set(void *, s32, s32);
     if (YesNoWindow_IsWaiting(arg0->yesNoWindow) == 0) {
         if (YesNoWindow_ReadAnswer(arg0->yesNoWindow) != 0) {
             if (Season_IsInPeriod((Obj5D644C *)Season_GetCalendar(), 0xE, Season_GetToday()) != 0) {
@@ -1386,26 +1375,26 @@ extern "C" void CalendarMenu_BuildHelpBar(Obj5DBC58 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_17308(void);
+extern void fn_1_17308(void *);
 void *lbl_1_data_1519C4[3] = { 0, (void *)0xffffffff, (void *)CalendarMenu_UpdateMonthView };
 void *lbl_1_data_1519D0[3] = { 0, (void *)0xffffffff, (void *)CalendarMenu_UpdateListView };
 void *lbl_1_data_1519DC[3] = { 0, (void *)0xffffffff, (void *)CalendarMenu_UpdateMonthView };

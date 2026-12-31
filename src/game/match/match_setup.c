@@ -19,6 +19,11 @@
 #include "game/roster/player_code.h"
 #include "game/roster/player_sheet.h"
 #include "game/season/season_setup_and_calendar.h"
+#include "engine/math/buttons.h"
+#include "game/match/announcer.h"
+#include "game/match/cpu_sub.h"
+#include "game/roster/player_card.h"
+#include "game/ui/glyph_text.h"
 extern s32 Lineup_IsRealPitcherIn(u8 *);
 
 typedef struct { u8 a[13]; u8 m[4][9]; u8 b[14]; } Clr32C940;
@@ -442,8 +447,7 @@ extern u8 Injury_IsBatterInjured(void);
 #pragma pool_data reset
 
 extern void ResultScene_Release(void *arg0);
-extern void FieldScene_CreateNodes(void);
-extern void FieldScene_UpdateLeave(void);
+extern s32 FieldScene_CreateNodes(void *, s32);
 u32 lbl_1_bss_12028[12];
 void * lbl_1_bss_12078[2];
 u8 lbl_1_bss_12080;
@@ -1406,7 +1410,7 @@ s32 Injury_CanReplacePitcher(u8 *arg0, u8 arg1) {
 }
 
 /* Tells whether the batter may be injured: there is somebody to take his place. */
-BOOL Injury_CanBatterBeHurt(void) {
+u32 Injury_CanBatterBeHurt(void) {
     extern s32 Match_IsPracticeMode(void);
     extern u8 Player_GetMainPosition(void *);
     extern s32 Injury_CanReplacePitcher(u8 *, u8);
@@ -1520,7 +1524,7 @@ s32 Injury_CanBaseRunnerBeHurt(s32 arg0) {
 }
 #pragma dont_inline reset
 /* Same question for a row of a team's line-up. */
-BOOL Injury_CanStarterBeHurt(u8 *arg0, s32 arg1) {
+s32 Injury_CanStarterBeHurt(u8 *arg0, s32 arg1) {
     BOOL result;
     u8 kind;
     if (((*(u32 *)(gGameState + 0x14C) >> 16) & 1) == 0) {
@@ -1560,7 +1564,6 @@ typedef struct { u8 p[0x2B8]; u8 a[2]; } S328E9C;
 #define W(i) (*(s32 *)(((u8 *(*)(s32))Input_GetPad)((u8)(i))))
 /* Keeps the buttons and sticks of the two controllers for the match. */
 void Input_KeepPads(void) {
-    extern void Buttons_Get();
     extern void RemoteShake_Detect();
     u32 i;
     s32 j;
@@ -1762,7 +1765,6 @@ void Match_ResetCount(void) {
 void Match_RefreshPlace(void) {
     extern s32 Match_IsSeasonMode(void);
     extern s32 Match_IsLifeMode(void);
-    extern u8 Team_GetHomeStadium(u8);
     u8 *p;
     *(s32 *)(gMatch + 8) = 0;
     if (gMatch[0x2B] == 2) {
@@ -1963,7 +1965,6 @@ void Match_RefreshFielders(void) {
     extern void Match_FillSlot(u8 *dst, u8 *src, u8 idx);
     extern void Match_RefreshBatter(void);
     extern u8 Player_GetThrowingHand(void *);
-    extern u16 Player_GetPitchingForm(void *);
     u8 *team = *(u8 **)(gMatch + 0x19EF4);
     s32 i;
 
@@ -1995,7 +1996,6 @@ void Bases_Clear(void) {
 
 /* Erases the records of all the players of the match. */
 void Match_ClearRecords(void) {
-    extern void Memory_ClearBytes(void *, u32);
     Memory_ClearBytes(gMatch + 0xBF30, 0x280);
     Memory_ClearBytes(gMatch + 0xC1B0, 0x1C20);
     Memory_ClearBytes(gMatch + 0xDDD0, 0xF00);
@@ -2004,7 +2004,6 @@ void Match_ClearRecords(void) {
 /* Erases everything kept about the at-bats. */
 void AtBat_ClearAll(void) {
     extern u8 *gAtBat;
-    extern void Memory_ClearBytes(void *, u32);
     Memory_ClearBytes(gAtBat + 0x37568, 0x80);
     Memory_ClearBytes(gAtBat + 0x375E8, 0x6C);
     Memory_ClearBytes(gAtBat + 0x37654, 0x74);
@@ -2023,9 +2022,7 @@ void AtBat_ClearAll(void) {
     Memory_ClearBytes(gAtBat + 0x37C18, 0x28);
 }
 extern void Injury_ClearNotice(void);
-extern void CpuSub_SetStep(s32);
 extern u8 *lbl_1_bss_12060;
-extern void Memory_ClearBytes(void *, u32);
 extern s32 lbl_1_bss_12070[2];
 extern s32 lbl_1_bss_1206C;
 extern u8 lbl_1_data_125A98;
@@ -2126,7 +2123,6 @@ void AtBat_ResetStates(void) {
 
 /* Prepares a new match and tells the announcer about it. */
 void Match_Start(void) {
-    extern void Announcer_UpdateMatchSetup(void *);
     extern void Match_Setup(void);
     extern void AtBat_ResetStates(void);
     Match_Setup();
@@ -2162,7 +2158,6 @@ void Match_RefreshBatter(void) {
     SetSlotFromOrder(gMatch + 0x19F20, v, Lineup_GetNextSpot(team));
 }
 #pragma pop
-extern void Announcer_UpdateMatchSetup(void *);
 extern void Match_Setup(void);
 extern void AtBat_ResetStates(void);
 extern void Match_FillSlot(u8 *dst, u8 *src, u8 idx);
@@ -2212,7 +2207,6 @@ s32 Lineup_GetNextSpot(s32);
 void Stats_AddOne(u8 *);
 void Match_RefreshBatter(void);
 void Match_ChangeWeather(void);
-void CpuSub_SetStep(s32);
 void Ballpark_UpdateScoreboard(void *, s32);
 /* Brings up the next batter: order, count, rain and wind. */
 void Match_NextBatter(void) {
@@ -2340,7 +2334,7 @@ s32 Bases_CountScoringAtPitch(void) {
 }
 
 /* Plays a sound of the side at bat, in the speaker of its Wii Remote if it is used alone. */
-void Sound_PlayForBatter(u32 arg0) {
+void Sound_PlayForBatter(s32 arg0) {
     u8 *p = gMatch;
     s32 side = p[2] ^ p[3];
     if (p[0x6C7] == 0 && *(u8 *)(gGameState + side + 0x2B8) == 0) {
@@ -2669,7 +2663,7 @@ typedef struct T32B890 { P32B890 p[44]; } T32B890;
 typedef struct R32B890 { u8 b[0x5A]; } R32B890;
 typedef struct G32B890 { u8 pad[0xC1B6]; R32B890 t[2][40]; } G32B890;
 /* Gives a player's at-bats, with this match added. */
-u16 Match_GetPlayerAtBats(u8 *a, s32 idx) {
+u16 Match_GetPlayerAtBats(u8 *a, u8 idx) {
     s32 res = 0;
     if (Match_IsSuccessMode() != 0) {
         u8 *p = *(u8 **)(a + idx * 0x2C + 0x10C);
@@ -2689,7 +2683,7 @@ u16 Match_GetPlayerAtBats(u8 *a, s32 idx) {
 #pragma ppc_iro_level reset
 
 /* Gives a player's hits, with this match added. */
-u16 Match_GetPlayerHits(u8 *arg0, s32 arg1) {
+u16 Match_GetPlayerHits(u8 *arg0, u8 arg1) {
     s32 value = 0;
     s32 side;
 
@@ -2830,7 +2824,7 @@ static inline s32 Get32BF94(u8 *p, s32 v) {
     return v;
 }
 /* Tells how good a player is at his other positions: 1 poor, 2 fair, 3 good. */
-s32 Player_GetSubPositionGrade(u8 *arg0) {
+u8 Player_GetSubPositionGrade(u8 *arg0) {
     u8 a;
     u8 b;
     s32 r;
@@ -2962,7 +2956,6 @@ void Match_ResumeFromPause(void) {
 
 extern s32 Practice_IsSingleSkill(void);
 extern s32 Match_IsFullMatch(void);
-extern void AtBatScene_ShowPitchCount(void *);
 /* Hides the panels and stops what is running when the pause opens. */
 void Match_PrepareForPause(void) {
     if (Match_IsPracticeMode() != 0 && *(u16 *)(gGameState + 0x138) != 3 && AtBatScene_Get() != 0) {

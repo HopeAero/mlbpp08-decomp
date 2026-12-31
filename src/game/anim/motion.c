@@ -6,6 +6,9 @@
 #include "game/match/field/play_calls.h"
 #include "game/league/league_info_menus.h"
 #include "game/league/league_options_menu.h"
+#include "game/anim/anim.h"
+#include "game/match/field/fielder_catch.h"
+#include "game/stadium/collision_geometry.h"
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
@@ -184,7 +187,7 @@ typedef struct Unk3DD330 {
 /* member-function state constants {0, -1, func} of PlayTask_Create */
 extern Unk3DD330 lbl_1_data_131CD4;
 static const float gArmThrowPace[16] = { 0.7f, 0.8f, 0.83f, 0.86f, 0.89f, 0.91f, 0.94f, 0.97f, 1.0f, 1.03f, 1.06f, 1.09f, 1.12f, 1.15f, 1.18f, 1.21f };
-void Anim_Advance(void *, int, int, int, float);
+s32 Anim_Advance(void *, s32, s32, s32, f32);
 extern __declspec(section ".data") u32 gSeasonFeats;
 
 extern __declspec(section ".data") u32 gModeFormations;
@@ -1053,7 +1056,7 @@ static inline u8 Near3B8F40(f32 x, f32 y) {
     return best;
 }
 typedef struct V3B820C { f32 x, y, z, w; } __attribute__((aligned(16))) V3B820C;
-void Vec_Subtract(void *, void *, void *); f32 Vec_GetLength(void *); void Line_FindNearestPoint(void *, void *, void *, void *);
+void Vec_Subtract(void *, void *, void *); f32 Vec_GetLength(void *); 
 extern const f32 lbl_1_rodata_28850;
 static inline void Set3B820C(V3B820C *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline f32 Dist3B820C(V3B820C *to, V3B820C *zero, f32 *p, V3B820C *a, V3B820C *d) {
@@ -1124,7 +1127,6 @@ void Motion_AdvanceThrow(f32 dt)
 /* The outfielder falls from the wall, stays in the pose of the fall until he touches the ground and then gets up. */
 void Motion_UpdateWallJumpLand(void) {
     void FieldModel_StartMotion(void *, int, int, int);
-    int Bases_HasRunnerInPlay(void);
     s32 Fielder_GetFramesToLand(s32);
     if (gField[0x3258] == 0) {
         if (*(float *)(gField + 0x3250) < 0.9f) {
@@ -1236,7 +1238,6 @@ void Motion_AdvanceThrowPhases(float rate0, float rate1, float rate2, float rate
    FAKEMATCH only in that this copy is not in the game. */
 static void playPitch_3C83A0(void) {
     void FieldModel_StartMotion(void *, int, int, int);
-    int Bases_HasRunnerInPlay(void);
     if (gField[0x3258] == 0) {
         if (*(float *)(gField + 0x3250) >= 13.0f) {
             if (*(float *)(gField + *(int *)(gField + 0x3254) * 0x150 + 0x2d0) > 0.0f) return;
@@ -1265,7 +1266,7 @@ void fn_1_3BC1D8(void) {}
 
 extern unsigned char *gField;
 
-void Anim_Advance(void *, int, int, int, float);
+s32 Anim_Advance(void *, s32, s32, s32, f32);
 void Motion_AdvanceThrowPhases(float, float, float, float);
 void Motion_AdvanceThrow(float);
 
@@ -2440,7 +2441,7 @@ void fn_1_3C05A0(void) {}
 
 /* The fielder is in the air, reaching for a ball on the side of his throwing hand. */
 void Motion_UpdateJumpArmSide(void) {
-    void Anim_Advance(void *, int, int, int, float);
+    s32 Anim_Advance(void *, s32, s32, s32, f32);
     void FieldModel_StartMotion(void *, int, int, int);
     s32 Fielder_GetFramesToLand(s32);
     if (*(f32 *)(gField + *(u32 *)(gField + 0x3254) * 0x150 + 0x2DC) < 0.0f
@@ -3690,7 +3691,7 @@ void Motion_UpdateTakeoutThrow(void) {
 /* The man at second throws to first to complete the double play. */
 void Motion_UpdateDoublePlayThrow(void) {
     void FieldModel_StartMotion(void *, int, int, int);
-    void Anim_SetFrame(void *, int, int, float);
+    void Anim_SetFrame(void *, s32, s32, f32);
     float Anim_GetThrowReleaseFrame(void *);
     float Anim_GetThrowFirstPhaseEnd(void *);
     float Anim_GetThrowSecondPhaseEnd(void *);
@@ -4398,7 +4399,6 @@ void fn_1_3C7530(void) {
 /* Looking up at a fly, the fielder walks forward with his bare hand raised. */
 void Motion_UpdateTrackFlyForward(void) {
     void FieldModel_StartMotion(void *, int, int, int);
-    int Fielder_GetRunPace(int);
     int v;
     switch ((u8)Fielder_GetRunPace((u8)*(unsigned int *)(gField + 0x3254))) {
     case 0:
@@ -5690,7 +5690,6 @@ void Motion_UpdateBackTurnedJump(void) {
 /* The outfielder comes down crouched from a jump made turned round. */
 void Motion_UpdateBackTurnedJumpLand(void) {
     void FieldModel_StartMotion(void *, int, int, int);
-    int Bases_HasRunnerInPlay(void);
     if (gField[0x3258] == 0) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
@@ -5750,7 +5749,6 @@ void Motion_UpdateBackTurnedJumpArmSide(void) {
 /* The outfielder comes down from a jump, turned round, towards his throwing hand. */
 void Motion_UpdateBackTurnedJumpArmSideLand(void) {
     void FieldModel_StartMotion(void *, int, int, int);
-    int Bases_HasRunnerInPlay(void);
     if (gField[0x3258] == 0) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
@@ -6438,7 +6436,7 @@ void Motion_UpdateKneelingThrowArmSide(void) {
 /* From lying down, the fielder rises to his knees to throw ahead. */
 void Motion_UpdateKneelToThrowAhead(void) {
     void FieldModel_StartMotion(void *, int, int, int);
-    void Anim_SetFrame(void *, int, int, float);
+    void Anim_SetFrame(void *, s32, s32, f32);
     if (gField[0x3258] == 0) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
@@ -6451,7 +6449,7 @@ void Motion_UpdateKneelToThrowAhead(void) {
     }
 }
 
-void Anim_SetFrame(void *, int, int, float);
+void Anim_SetFrame(void *, s32, s32, f32);
 /* From lying down, the fielder rises to his knees to throw towards his glove. */
 void Motion_UpdateKneelToThrowGloveSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
@@ -6470,7 +6468,7 @@ void Motion_UpdateKneelToThrowGloveSide(void) {
 /* From lying down, the fielder rises to his knees to throw towards his throwing hand. */
 void Motion_UpdateKneelToThrowArmSide(void) {
     void FieldModel_StartMotion(void *, int, int, int);
-    void Anim_SetFrame(void *, int, int, float);
+    void Anim_SetFrame(void *, s32, s32, f32);
     if (gField[0x3258] == 0) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
@@ -6548,7 +6546,6 @@ void Motion_UpdateWalkFakingThrow(void) {
 /* The running fielder raises his arm to fake a throw. */
 void Motion_UpdateRunFakeThrowRaise(void) {
     void FieldModel_AddMotion(void *, int, int, int);
-    int Fielder_GetRunPace(int);
     int v;
     if (gField[0x3258] == 0) {
         if (Play_GetScene() == 0) return;
@@ -7045,7 +7042,6 @@ static inline void *fn_1_3D248C_Player(int i) {
 }
 
 static inline void fn_1_3D248C_Seek(unsigned char *w, int i) {
-    void Anim_SetShare(void *, float);
     Anim_SetShare((unsigned char *)fn_1_3D248C_Player(i) + 0x250, *(float *)(w + i * 0x150 + 0x3d0));
 }
 
@@ -7055,7 +7051,7 @@ static inline unsigned char *world_3D248C(void) { return gField; }
 /* The pitcher ends his delivery turning towards a low hit to right field, and settles. */
 void Motion_UpdateWatchHitToRight(void) {
     void FieldModel_AddMotion(void *, int, int, int);
-    void Anim_SetFrame(void *, int, int, float);
+    void Anim_SetFrame(void *, s32, s32, f32);
     unsigned char *p;
     if (gField[0x3258] == 0) {
         *(float *)(gField + *(int *)(gField + 0x3254) * 0x150 + 0x3d0) = 0.0f;
@@ -7106,8 +7102,7 @@ void Motion_UpdatePitcherLowCatchBehindReady() {}
 /* The pitcher turns and catches low, behind him, a ball hit back at him in the air. */
 void Motion_UpdatePitcherLowCatchBehind(void) {
     extern unsigned char *gField;
-    int Bases_HasRunnerInPlay(void);
-    void Anim_Advance(void *, int, int, int, float);
+    s32 Anim_Advance(void *, s32, s32, s32, f32);
     void FieldModel_StartMotion(void *, int, int, int);
     int v;
     if (Bases_HasRunnerInPlay() == 0) {
@@ -7385,7 +7380,6 @@ void Motion_UpdateRelayCatchReady(void) {}
 /* The relay man catches the throw at chest height. */
 void Motion_UpdateRelayCatch(void) {
     void FieldModel_StartMotion(void *, int, int, int);
-    int Bases_HasRunnerInPlay(void);
     if (gField[0x3258] == 0) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
@@ -7411,7 +7405,6 @@ void Motion_UpdateRelayHighCatchReady(void) {}
 /* The relay man catches a high throw. */
 void Motion_UpdateRelayHighCatch(void) {
     void FieldModel_StartMotion(void *, int, int, int);
-    int Bases_HasRunnerInPlay(void);
     if (gField[0x3258] == 0) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
@@ -7438,7 +7431,6 @@ void Motion_UpdateRelayLowCatchReady(void) {
 /* The relay man catches a low throw. */
 void Motion_UpdateRelayLowCatch(void) {
     void FieldModel_StartMotion(void *, int, int, int);
-    int Bases_HasRunnerInPlay(void);
     if (gField[0x3258] == 0) {
         if (Play_GetScene() == 0) return;
         if (((void **)((unsigned char *)Play_GetScene() + 0xf0))[*(unsigned int *)(gField + 0x3254)] == 0) return;
@@ -7813,7 +7805,7 @@ s32 Fielder_IsInWallCrash(u32 arg0) {
 }
 
 /* Tells whether the man at first is stretching for a throw over his head. */
-s32 Fielder_IsInOverheadStretch(u32 arg0) {
+s32 Fielder_IsInOverheadStretch(u8 arg0) {
     u32 r;
     s32 off;
     if (Play_GetScene() == 0) {
@@ -7930,7 +7922,7 @@ s32 Pitcher_IsDucking(u32 arg0) {
 }
 
 /* Tells whether the pitcher is catching a hard ball hit back at him, or recovering from it. */
-s32 Pitcher_IsInComebackerCatch(u32 arg0) {
+s32 Pitcher_IsInComebackerCatch(u8 arg0) {
     u32 r;
     s32 off;
     if (Play_GetScene() == 0) {
@@ -8146,7 +8138,7 @@ static inline u32 Id3D567C(u32 i) {
 }
 
 /* Tells whether the catcher has his hands over his head, waiting for the ball or with it. */
-s32 Catcher_IsInHighCatch(u32 arg0) { u32 id = Id3D567C(arg0); if (id - 0x122 <= 4) return 1; return 0; }
+s32 Catcher_IsInHighCatch(s32 arg0) { u32 id = Id3D567C(arg0); if (id - 0x122 <= 4) return 1; return 0; }
 #pragma opt_optimizecontrolflow reset
 
 #pragma opt_optimizecontrolflow off
@@ -8455,7 +8447,7 @@ static inline void *Get3D6198(u8 i) {
     return r;
 }
 /* Gives the frame at which the ball leaves the hand in the throw a fielder is making. */
-void Fielder_GetThrowReleaseFrame(u32 arg0) {
+void Fielder_GetThrowReleaseFrame(s32 arg0) {
     Anim_GetThrowReleaseFrame(Get3D6198(arg0));
 }
 #pragma inline_depth()
@@ -8476,7 +8468,7 @@ static inline u32 Id3D6228(u32 i) {
     return r;
 }
 /* Tells whether the man at second is recovering after the throw of the double play. */
-s32 Fielder_IsInDoublePlayThrowEnd(u32 arg0) { u32 id = Id3D6228(arg0); if (id == 0x317) return 1; return 0; }
+s32 Fielder_IsInDoublePlayThrowEnd(u8 arg0) { u32 id = Id3D6228(arg0); if (id == 0x317) return 1; return 0; }
 #pragma opt_optimizecontrolflow reset
 #pragma dont_inline on
 #pragma dont_inline off
@@ -8551,7 +8543,7 @@ static inline u32 Id3D6490(u32 i) {
 }
 
 /* Tells whether the fielder is moving sideways, crouched, to get in front of the ball. */
-s32 Fielder_IsSideShuffling(u32 arg0) { u32 id = Id3D6490(arg0); if (id - 0x1B <= 1) return 1; return 0; }
+s32 Fielder_IsSideShuffling(s32 arg0) { u32 id = Id3D6490(arg0); if (id - 0x1B <= 1) return 1; return 0; }
 #pragma opt_optimizecontrolflow reset
 #pragma dont_inline reset
 

@@ -19,6 +19,13 @@ void Picture_Draw(void *);
 s32 Picture_IsAutoPos(void *);
 s16 *Layout_GetPlace(s32, s32);
 s16 *Layout_GetArea(s32, s32);
+u8 Picture_GetPaletteOffset(void *);
+void Picture_SetOwnTextures(void *, s32);
+void Picture_SetOwnPalettes(void *, s32);
+void Picture_SetInset(void *, f32);
+void Picture_SetTextures(void *, s32);
+void Picture_SetRenderState(void *, void *);
+void Picture_SetPaletteOffset(void *, u8);
 
 #ifdef __cplusplus
 }

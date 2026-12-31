@@ -15,6 +15,10 @@
 #include "game/season/player_generator.h"
 #include "game/ui/form_icon.h"
 #include "game/ui/number_text.h"
+#include "engine/file/disc_queue.h"
+#include "game/life/life_career.h"
+#include "game/life/life_player.h"
+#include "game/season/roster_and_period_stats.h"
 
 #pragma cplusplus on
 struct DtorBAD98 { virtual void vf08(s32); };
@@ -40,7 +44,7 @@ extern void *SeasonStats_GetHits(void *);
 extern void *Stats_CalcRate(void *, u32);
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
-extern void MatchLoad_Get(void);
+extern s32 MatchLoad_Get();
 extern s32 MatchLoad_IsInQuickPlay(void);
 extern s32 fn_1_8B374(void *);
 extern void PauseStats_UpdateHidden(void *);
@@ -223,8 +227,7 @@ extern "C" void *PauseStats_Create(void *arg0) {
 /* Frees the panel of numbers of the pause. */
 extern "C" void *PauseStats_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_10AF8[];
-    extern void Pane_Destroy(void *, int);
-    extern void StepState_Destroy(void *, s32);
+    extern s32 *StepState_Destroy(void *, s32);
     s32 off;
     s32 i;
     u8 *self = (u8 *)arg0;
@@ -405,8 +408,8 @@ void PauseStats_UpdateHidden(void * self_) {
 #pragma dont_inline reset
 /* moves the pages of the panel and hides it when the play starts */
 #pragma cplusplus on
-extern "C" s32 Input_IsGroupLeftPressed_7A1F0(s32);
-extern "C" s32 Input_IsGroupRightPressed_7A150(s32);
+extern "C" s32 Input_IsGroupLeftPressed_7A1F0(void *);
+extern "C" s32 Input_IsGroupRightPressed_7A150(void *);
 #pragma push
 #pragma fp_contract off
 /* Goes from one page of numbers to another with two buttons and closes with the pause. */
@@ -489,7 +492,6 @@ extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *FormIcon_New(void *, void *);
 extern "C" void FormIcon_SetPlaying(void *, s32);
 extern "C" u32 *Match_GetRules(void);
-extern "C" void SurfBuilder_AddSurfAtPos(void *, s32, s16 *);
 extern "C" void ButtonPicture_SetButton(void *, s32, s32);
 struct Colors_BD804 { u16 v[6]; };
 __declspec(section ".rodata") static Colors_BD804 nameColors_BD804 = { { 0xDF, 0xF0, 0xE8, 0xE8, 0xF4, 0xFFFF } };
@@ -669,9 +671,9 @@ extern "C" u32 Player_GetSeasonRunsBattedIn(u16);
 extern "C" u32 LifeStats_GetAllStarStat(s32, s16);
 extern "C" u32 LifeStats_GetPostseasonStat(s32, s16);
 extern "C" u32 LifeStats_GetWorldSeriesStat(s32, s16);
-extern "C" u32 LifeStats_GetLastFiveStat(s32);
-extern "C" unsigned int Player_GetSeasonAverage(void);
-extern "C" unsigned int Player_GetSeasonAtBats(void);
+extern "C" s32 LifeStats_GetLastFiveStat(u32);
+extern "C" u32 Player_GetSeasonAverage(void *);
+extern "C" u32 Player_GetSeasonAtBats(void *);
 #define RECORD(fn) ((u32 (*)(u16))fn)
 #pragma push
 #pragma use_lmw_stmw on
@@ -767,7 +769,7 @@ extern "C" void PauseStats_RefreshBatter(void *arg0) {
 #pragma cplusplus reset
 
 /* Works out the batting average of a player this season. */
-unsigned int Player_GetSeasonAverage(void) { return SeasonStats_CalcAverage((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
+u32 Player_GetSeasonAverage(void *arg0) { return SeasonStats_CalcAverage((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
 
 /* Works out the batting average from the record of a season. */
 unsigned int SeasonStats_CalcAverage(unsigned int* arg0) {
@@ -806,7 +808,7 @@ u32 SeasonStats_GetSacrificeFlies(u32 *arg0) { return (arg0[3] >> 2) & 0x3FF; }
 
 #pragma dont_inline on
 /* Tells how many at-bats a player has this season. */
-unsigned int Player_GetSeasonAtBats(void) { return SeasonStats_GetAtBats((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
+u32 Player_GetSeasonAtBats(void *arg0) { return SeasonStats_GetAtBats((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
 #pragma dont_inline reset
 /* writes the pitcher's numbers for the page: earned run average, games, wins, losses and saves; 0xFFFF = not kept there */
 #pragma cplusplus on
@@ -814,15 +816,11 @@ extern "C" u16 Match_GetPlayerEra(void *, u8);
 extern "C" u16 Match_GetPlayerOutsPitched(void *, u8);
 extern "C" u16 Match_GetPlayerEarnedRuns(void *, u8);
 extern "C" u32 Player_GetSeasonStrikeouts(u16);
-extern "C" u32 MonthStats_GetWins(u16);
-extern "C" u32 MonthStats_GetLosses(u16);
-extern "C" u32 MonthStats_GetSaves(u16);
-extern "C" u32 MonthStats_GetStrikeouts(u16);
 extern "C" void NumberText_SetEra(void *, u16, s32);
 extern "C" int Math_LimitTop(int, int);
-extern "C" void Player_GetSeasonWins(void);
-extern "C" void Player_GetSeasonLosses(void);
-extern "C" void Player_GetSeasonSaves(void);
+extern "C" void Player_GetSeasonWins(u16);
+extern "C" void Player_GetSeasonLosses(u16);
+extern "C" void Player_GetSeasonSaves(u16);
 extern "C" void Player_GetSeasonEra(void);
 extern "C" int Stats_CalcCappedRate(int, int);
 #pragma push
@@ -940,20 +938,20 @@ extern "C" void PauseStats_RefreshPitcher(void *arg0) {
 #pragma cplusplus reset
 
 /* Tells how many matches a pitcher has won this season. */
-void Player_GetSeasonWins(void) { SeasonPitching_GetWins(Player_GetSeasonStatsById()); }
+void Player_GetSeasonWins(u16 arg0) { SeasonPitching_GetWins(Player_GetSeasonStatsById()); }
 
 /* Reads the wins from the pitching record of a season. */
 u32 SeasonPitching_GetWins(void *arg0) { return *(u32 *)arg0 >> 22; }
 
 /* Tells how many matches a pitcher has lost this season. */
-void Player_GetSeasonLosses(void) { SeasonPitching_GetLosses(Player_GetSeasonStatsById()); }
+void Player_GetSeasonLosses(u16 arg0) { SeasonPitching_GetLosses(Player_GetSeasonStatsById()); }
 
 /* Reads the losses from the pitching record of a season. */
 u32 SeasonPitching_GetLosses(void *arg0) { return (*(u32 *)arg0 >> 12) & 0x3FF; }
 
 extern unsigned int SeasonPitching_GetSaves(unsigned int* arg0);
 /* Tells how many matches a pitcher has saved this season. */
-void Player_GetSeasonSaves(void) { SeasonPitching_GetSaves(Player_GetSeasonStatsById()); }
+void Player_GetSeasonSaves(u16 arg0) { SeasonPitching_GetSaves(Player_GetSeasonStatsById()); }
 
 /* Reads the saves from the pitching record of a season. */
 unsigned int SeasonPitching_GetSaves(unsigned int* arg0) {
@@ -1105,9 +1103,7 @@ s32 PauseStats_GetNumberPlace(void *arg0, s32 type, s32 idx) {
 }
 /* Tells whether the match has a panel of numbers for the pause. */
 s32 PauseStats_IsAllowed(void) {
-    s32 Life_GetPlayerId();
     extern u8 lbl_1_bss_12068[];
-    s32 Life_IsPitcher();
     s32 Season_IsWorldSeriesTime();
     s32 Season_IsPostseason();
     s32 Season_IsAllStarDay();

@@ -26,6 +26,9 @@
 #include "game/ui/divider_line.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "game/menu/team_picker.h"
+#include "game/roster/player_code.h"
+#include "game/ui/batter_grade_row.h"
 typedef struct { u8 a; u8 b; } Pair29E20;
 extern void *lbl_1_data_134328[];
 #pragma cplusplus on
@@ -36,7 +39,7 @@ struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 struct VObj415024 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
 };
-extern "C" void fn_1_14348(void *);
+extern "C" void fn_1_14348(void);
 extern "C" void SeasonScreen_Refresh(void *);
 class Obj2C44 {
 public:
@@ -90,12 +93,11 @@ void *Screen_GetLayer(void *, s32);
 void *SeasonTeamPicker_New(void *, void *, s32);
 void SeasonTeamPicker_AddAllTeams(void);
 extern void *lbl_1_data_134428[];
-extern void LifeFamilyNameMenu_Create(void*);
+extern void *LifeFamilyNameMenu_Create(void *);
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
-void Math_ClearVec4(void *);
 void fn_1_17308(void *);
 void Screen_SetState(void *, s32);
 
@@ -107,7 +109,6 @@ void fn_1_17308(void *);
 #pragma dont_inline reset
 
 extern void *Screen_CreatePanel(void *, void *);
-extern void Math_ClearVec4(void *);
 
 #pragma dont_inline on
 
@@ -351,7 +352,7 @@ struct W4143A4 {
 };
 extern "C" {
 void PlayerCard_SetInputLocked(void *, s32);
-s32 Input_IsDataPressed(s32);
+s32 Input_IsDataPressed(void *);
 s32 Input_IsFinishPressed(s32);
 }
 /* Handles the screen of real players: change team, move, choose and see the player's sheet. */
@@ -598,9 +599,7 @@ extern "C" s32 LifeRealPlayerMenu_MoveCursor(void *arg0) {
 #pragma cplusplus reset
 
 extern int Input_IsTeamRightPressed(int);
-extern int Input_IsGroupRightPressed(int);
 extern int Input_IsTeamLeftPressed(int);
-extern int Input_IsGroupLeftPressed(int);
 extern void TeamPicker_StartForward(int);
 extern void TeamPicker_StartNextGroup(int);
 extern void TeamPicker_StartBack(int);
@@ -755,14 +754,12 @@ static const f32 kZero414710[1] = { 0.0f };
 
 #pragma cplusplus on
 extern "C" void *PlayerCard_GetNode(void *);
-extern "C" void TeamPicker_SetPos(void *, void *);
-extern "C" void PlayerCard_SetPos(void *, f32, f32);
+extern "C" void *PlayerCard_SetPos(void *, f32, f32);
 extern "C" void SeasonTeamPicker_SetTeam(void *, s32);
-extern "C" VObj415024 *StretchFrame_New(void *, s32);
+extern "C" void *StretchFrame_New(void *, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void PlayerSheet_ShowPlayer(void *, void *);
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Math_ClearVec4(void *);
 extern "C" void *Screen_CreatePanel(void *, void *);
 struct Panel415124 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int); virtual void vf14();
@@ -960,7 +957,7 @@ s32 PlayerTable_GetById(s32);
 void Player_Unpack(void *, s32);
 s32 Roster_GetSlot(s32, s32);
 void Player_ReadRosterEntry(void *, s32);
-void *Lineup_GetPlayerInRow(s32, s32);
+void *Lineup_GetPlayerInRow(s32, s16);
 void Player_Copy(void *, s32);
 void *LifeBabyNameMenu_Create(void *);
 void LifeFamilyNameMenu_BuildStep(void *);
@@ -986,7 +983,7 @@ void* LifeBabyNameMenu_Create(void* arg0) {
 }
 #pragma dont_inline reset
 
-extern void LifeFamilyNameMenu_Destroy(void *, int);
+extern void *LifeFamilyNameMenu_Destroy(void *, s32);
 /* Deletes the keyboard screen of the baby's name. */
 s32 LifeBabyNameMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -1149,7 +1146,6 @@ extern "C" void *LifePracticeListHolder_Destroy(void *arg0, s32 arg1);
 
 #pragma cplusplus reset
 
-void Math_ClearVec4(void *);
 
 #pragma cplusplus on
 
@@ -1173,30 +1169,30 @@ class Obj2C44;
 #pragma cplusplus reset
 
 #pragma dont_inline on
-extern void KeyboardScreen_ReceiveKey(void);
-extern void LifeFamilyNameMenu_AddTitle(void);
-extern void LifeFamilyNameMenu_Init(void);
-extern void LifeFamilyNameMenu_LeaveLetters(void);
-extern void LifeFamilyNameMenu_LoadText(void);
-extern void LifeFamilyNameMenu_Refresh(void);
-extern void LifeFamilyNameMenu_RequestFiles(void);
-extern void LifeFamilyNameMenu_StoreText(void);
-extern void LifeFamilyNameMenu_TypeLetter(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void KeyboardScreen_ReceiveKey(void *, void *);
+extern void LifeFamilyNameMenu_AddTitle(void *);
+extern void LifeFamilyNameMenu_Init(u8 *);
+extern void LifeFamilyNameMenu_LeaveLetters(void *);
+extern void LifeFamilyNameMenu_LoadText(void *);
+extern void LifeFamilyNameMenu_Refresh(void *);
+extern void LifeFamilyNameMenu_RequestFiles(void *);
+extern void LifeFamilyNameMenu_StoreText(void *);
+extern void LifeFamilyNameMenu_TypeLetter(u8 *, s32);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

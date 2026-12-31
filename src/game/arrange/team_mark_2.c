@@ -11,6 +11,7 @@
 #include "game/mii/mii.h"
 #include "game/roster/player_code.h"
 #include "game/ui/number_text.h"
+#include "game/quick_play/mini_match_pitch.h"
 #pragma cplusplus on
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -72,8 +73,8 @@ extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
-extern void ListCursor_MoveUp(void *);
-extern void ListCursor_MoveDown(void *);
+extern s32 ListCursor_MoveUp(void *);
+extern s32 ListCursor_MoveDown(void *);
 
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -150,8 +151,8 @@ s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
 }
 #pragma opt_optimizecontrolflow reset
 #pragma cplusplus reset
@@ -332,7 +333,6 @@ extern "C" void TeamNameMarkMenu_RefreshStep(VObj48DB4 *arg0) {
 #pragma cplusplus reset
 extern void Screen_Update(void *);
 extern void YesNoWindow_SetText(void *, const f32 *, s32, s32, s32);
-extern void YesNoWindow_Open(void *, s32, s32);
 #pragma cplusplus on
 class O4BE40 { public:
     virtual void v0();

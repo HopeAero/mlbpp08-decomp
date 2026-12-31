@@ -9,6 +9,8 @@ extern "C" {
 #endif
 
 void *PracticeHelp_New(void *);
+void *PracticeGuide_GetPicture(u16, u16, s32);
+u16 PracticeGuide_GetPageCount(u16);
 
 #ifdef __cplusplus
 }

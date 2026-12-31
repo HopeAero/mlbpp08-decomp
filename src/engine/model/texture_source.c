@@ -2,6 +2,8 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "engine/model/shadow.h"
+#include "engine/file/disc_queue.h"
+#include "engine/gfx/gfx.h"
 
 s32 TextureSource_GetCurrent(void) {
     extern s32 gCurrentTextureSource;
@@ -67,8 +69,7 @@ void fn_8005F454(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x14) = farg0;
 }
 
-void TextureSource_AddImages(void *arg0, u32 arg1, s32 arg2) {
-    s32 Gfx_GetTextures(s32);
+void TextureSource_AddImages(void *arg0, s32 arg1, s32 arg2) {
     void Gfx_SetLinearFilter(s32, s32);
     void TexSet_AddImages(s32, u32, s32);
     extern s32 gGraphics;
@@ -110,7 +111,6 @@ void *TextureSource_Destroy(void *arg0, s32 arg1) {
 }
 
 
-extern void RefObject_Release(void);
 void *lbl_801689D0[14] = {
     0, 0, (void *)RefObject_Release, (void *)TextureSource_QueryType, (void *)TextureSource_Destroy, (void *)TextureSource_Apply, (void *)TextureSource_AfterDraw,
     (void *)TextureSource_GetCount, (void *)TextureSource_GetTexture, (void *)TextureSource_GetPalette, (void *)TextureSource_SetLinearFilter, (void *)fn_8005F444,

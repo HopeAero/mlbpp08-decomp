@@ -10,6 +10,8 @@
 #include "game/season/ui/season_practice_board.h"
 #include "game/season/ui/season_practice_player_card.h"
 #include "game/ui/scroll_window.h"
+#include "game/match/at_bat/broken_bat.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
   #pragma cplusplus reset
@@ -41,7 +43,7 @@ extern "C" void Pane_Draw(void *);
 #pragma cplusplus reset
 
 extern void *WindowHolder_Access(void *);
-extern void Window_AddPicture(void *, void *, void *, s32, s32);
+extern void Window_AddPicture(void *, void *, u32, void *, u32);
 
 #pragma cplusplus on
 class Obj6A597C {
@@ -157,7 +159,7 @@ struct Vec6A5D78 { f32 v[4]; } __attribute__((aligned(16)));
 
 #pragma dont_inline on
 
-int SeasonPracticeScene_GetMen(char *);
+s32 SeasonPracticeScene_GetMen(void *);
 #pragma cplusplus  on
 class V6A71B0 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 #pragma dont_inline off
@@ -225,7 +227,6 @@ s32 lbl_1_data_1605A4 = 0x400EC1D8;
 s32 lbl_1_data_1605A8 = 0x400EC1DC;
 extern u32 Player_GetPitchType(void *arg0, u32 arg1);
 extern u8 Player_GetThrowingHand(void *arg0);
-extern u8 Player_GetPitchLevel(void *arg0, u32 arg1);
 void SeasonPracticePitchRow_ShowPitch(u8 *self, s32 b, void *c) {
     s32 y; s32 x;
     ((void (*)(void *))Window_ClearDrawLists)(WindowHolder_Access(self + 0xDC));
@@ -247,7 +248,6 @@ void SeasonPracticePitchRow_ShowPitch(u8 *self, s32 b, void *c) {
 #pragma use_lmw_stmw reset
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, u32);
-extern void Math_CopyVec4_F118(void *, void *);
 extern s32 lbl_1_data_1605B4[];
 
 void SeasonPracticePitchRow_GetFirstPlace(void *arg0) {
@@ -312,8 +312,8 @@ extern "C" void SeasonPracticeArrowHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D
     *arg0 = arg1;
 }
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 u32 lbl_1_data_1605AC = 0x400ec1d4;
 u32 lbl_1_data_1605B0 = 0x400ec1d0;
 s32 lbl_1_data_1605B4[3] = { 0x400EC1E0, 0x400EC1E4, 0x400EC1E8 };

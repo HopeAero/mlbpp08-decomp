@@ -289,7 +289,7 @@ s32 MiniMatch_GetSideOwner();
 s32 Match_IsSuccessMode(void);
 s32 fn_1_294FFC(s32 arg0, s32 arg1, s32 arg2);
 /* Small field: tells whether a team is run by the user. */
-int MiniMatch_IsUserSide(void) {
+int MiniMatch_IsUserSide(u8 arg0) {
     return !MiniMatch_GetSideOwner();
 }
 

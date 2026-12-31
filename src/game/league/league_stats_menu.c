@@ -22,6 +22,8 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/ui/batter_grade_row.h"
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
@@ -46,7 +48,6 @@ struct VObjC0 {
 #pragma cplusplus reset
 extern void *Text_GetSeasonText(s32, s32);
 extern void CursorFrame_SetSize(void *, f32, f32);
-extern void Math_ClearVec4(void *);
 extern void *lbl_1_data_12B608[];
 extern void *PlayerRankingsMenu_Create(void *, s32, s32);
 #pragma cplusplus on
@@ -57,7 +58,7 @@ extern u8 *gMatch;
 /* Index of the first of the four records whose counter has run out, or -1. */
 
 typedef struct F3A1550 { u32 hi:8; u8 b; } F3A1550;
-extern s32 Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 extern void *lbl_1_data_12B438[];
 void *TeamIdStore_Create(void *);
 void *StandingsCalc_Get(void);
@@ -91,7 +92,7 @@ extern s32 StandingsRow_GetTeam(void *);
 extern void *gLeagueTeamBests[];
 extern void *lbl_1_bss_13624[];
 extern void *lbl_1_data_12B518[];
-extern void fn_1_CD830(void *, s32);
+extern void *fn_1_CD830(void *, s32);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern __declspec(section ".data") u32 gSavedTeams;
 extern __declspec(section ".data") u32 gSavedTeamSize[2];
@@ -298,7 +299,6 @@ extern s32 Input_IsCancelPressed(s32);
 
 #pragma dont_inline on
 
-extern void Math_CopyVec4_F118(void *, void *);
 
 #pragma dont_inline reset
 
@@ -535,7 +535,7 @@ class D397EEC { public: virtual ~D397EEC(); };
 #pragma fp_contract reset
 
 #pragma cplusplus on
-extern "C" { void fn_1_CD830(void *, s32);  }
+extern "C" { void *fn_1_CD830(void *, s32);  }
 
 #pragma cplusplus reset
 
@@ -611,8 +611,6 @@ extern void Screen_SetState(void *, s32);
 
 #pragma cplusplus on
 extern "C" {
-extern void Math_ClearVec4(void *);
-extern void Math_CopyVec4_F118(void *, void *);
 extern void *Screen_GetLayer(s32, s32);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -1079,11 +1077,6 @@ extern "C" Ent_3A1F50 LeagueTeamBests_GetMostHomeRuns(s32);
 extern "C" Ent_3A1F50 LeagueTeamBests_GetMostRuns(s32);
 extern "C" Ent_3A1F50 LeagueTeamBests_GetMostRunsAllowed(s32);
 extern "C" Ent_3A1F50 LeagueTeamBests_GetMostDoublePlays(s32);
-extern "C" void LeagueTeamBests_SetMostHits(s32, Ent_3A1F50 *);
-extern "C" void LeagueTeamBests_SetMostHomeRuns(s32, Ent_3A1F50 *);
-extern "C" void LeagueTeamBests_SetMostRuns(s32, Ent_3A1F50 *);
-extern "C" void LeagueTeamBests_SetMostRunsAllowed(s32, Ent_3A1F50 *);
-extern "C" void LeagueTeamBests_SetMostDoublePlays(s32, Ent_3A1F50 *);
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline void cp_3A1F50(Ent_3A1F50 *d, const Ent_3A1F50 &s) { d->a = s.a; d->b = s.b; d->c = s.c; d->d = s.d; d->e = s.e; }
@@ -1276,24 +1269,24 @@ extern "C" void LeagueStatsMenu_Release(void *arg0) {
 
 #pragma cplusplus on
 extern "C" s32 LeagueStatsMenu_IsTeamItem(s32, u32);
-extern "C" void PlayerRankingsMenu_Refresh(void);
-extern "C" void PlayerRankingsMenu_RefreshFirstThreeRankings(void);
-extern "C" void PlayerRankingsMenu_StartEnter(void);
-extern "C" void PlayerRankingsMenu_StartLeave(void);
-extern "C" void PlayerRankingsMenu_Update(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void PlayerRankingsMenu_Refresh(void *);
+extern "C" void PlayerRankingsMenu_RefreshFirstThreeRankings(void *);
+extern "C" void PlayerRankingsMenu_StartEnter(void *);
+extern "C" void PlayerRankingsMenu_StartLeave(void *);
+extern "C" void PlayerRankingsMenu_Update(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -1312,8 +1305,8 @@ extern "C" s32 LeagueRankingsMenu_Destroy(s32 arg0, int arg1);
 extern "C" void LeagueRankingsMenu_Release(void);
 extern "C" void LeagueRankingsMenu_RequestFiles(void);
 extern "C" void LeagueRankingsMenu_Build(void *arg0);
-extern "C" void PlayerRankingsMenu_GetTabStatGroup(void);
-extern "C" void PlayerRankingsMenu_BuildRankingTabs(void);
+extern "C" s32 PlayerRankingsMenu_GetTabStatGroup(void *, s32);
+extern "C" s32 PlayerRankingsMenu_BuildRankingTabs(void *);
 void *lbl_1_data_12B438[4] = { 0, 0, (void *)TeamIdList_Destroy, 0 };
 void *lbl_1_data_12B448[6] = {
     0, 0, (void *)LeagueStandingsCalc_Destroy, (void *)fn_1_3A1B54, (void *)fn_1_3A1B5C, (void *)LeagueStandingsCalc_GetMaxWins
@@ -1585,11 +1578,10 @@ void LeagueStatsMenu_BuildButtons(void *arg0) {
 
 extern void *HelpBox_New(void *, s32, s32);
 extern void HelpBox_SetText(void *, void *);
-extern void HelpBox_SetLines(void *, s32);
 extern s32 lbl_1_data_12B4C8[];
 extern u16 lbl_1_data_12B4D0[];
 void LeagueStatsMenu_BuildHelp(void *arg0) {
-    extern s32 Pane_SetPos();
+    extern void Pane_SetPos(void *, void *);
     f32 v[4] __attribute__((aligned(16)));
     void *p = HelpBox_New(Screen_GetLayer((s32)arg0, 0xB), 0x100, 0x30);
     *(void **)((u8 *)arg0 + 0x2C48) = p;
@@ -1625,7 +1617,7 @@ void *LeagueRankingsMenu_Create(void *arg0) {
     return arg0;
 }
 
-extern void PlayerRankingsMenu_Destroy(void *, int);
+extern void *PlayerRankingsMenu_Destroy(void *, s32);
 s32 LeagueRankingsMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         PlayerRankingsMenu_Destroy((void *)arg0, 0);

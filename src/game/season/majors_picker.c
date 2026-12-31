@@ -15,6 +15,7 @@
 #include "game/season/ui/player_search_result_list.h"
 #include "game/season/ui/weekly_award_row.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/ui/page_scroll_list.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 const s32 sNeed3BFB8[6] = { 1, 1, 1, 2, 5, 10 };
 static const s32 sBonus3BFD0[6] = { 3, 1, 0, -1, -3, 0 };
@@ -102,7 +103,7 @@ static inline void fn_1_599AA0_inl(u8 *arg0, void *arg1) {
 }
 
 extern void *RosterPlan_GetTeam(void);
-extern u32 RosterPlan_CountPlayers(void *);
+extern s32 RosterPlan_CountPlayers(void *);
 extern s32 RosterPlan_GetImportance(void *, s32);
 extern u32 fn_1_591BB0(void *, u32);
 extern void MajorsPicker_CallUpMissing(void *, s32, s32);
@@ -157,7 +158,6 @@ extern "C" void MajorsPicker_ChooseMajors(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" s32 PlayerSearch_GetResultId(...);
-extern "C" void PlayerSearch_SetPositionFilter(void *list, s32 kind);
 extern "C" void PlayerSearch_FillFromTeam(void *, void *, void *, void *, s32, s32);
 #pragma use_lmw_stmw on
 class V595E70 {
@@ -223,7 +223,6 @@ s32 MajorsPicker_IsUnimportant(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void PlayerSearch_SetPositionFilter(void *list, s32 kind);
 extern "C" void MajorsPicker_FillFromTeam(void *list, void *kind, void *arg);
 extern "C" s32 MajorsPicker_ListCallUps(struct Obj596278 *list, s32 mode, u32 count, s32 arg3);
 extern "C" s32 MajorsPicker_MoveListed(u8 *list, s32 mode, s32 count, s32 max, s32 arg4);
@@ -377,8 +376,8 @@ void MajorsPicker_ListSendDowns(Obj596278 *arg0, s32 arg1, u32 arg2, s32 arg3) {
 typedef struct It580 { void *node; void *list; } It580;
 extern void IdList_Begin(It580 *, void *);
 extern u16 *IdListIter_Get(It580 *);
-extern void IdListIter_Next(It580 *);
-extern void IdList_End(It580 *, void *);
+extern void IdListIter_Next(void *);
+extern void IdList_End(void *, void *);
 extern s32 IdListIter_NotEqual(It580 *, It580 *);
 extern s32 MajorsPicker_HasStayedEnough(void *, u32);
 extern s32 MajorsPicker_DeservesSendDown(void *, s32);
@@ -425,9 +424,9 @@ extern "C" void MajorsPicker_TryCallUp(void *arg0, s32 arg1) {
 extern "C" s32 MajorsPicker_SendDown(void *self, s32 flag, s32 count, void *y);
 extern "C" s32 MajorsPicker_FindPitcherToSendDown(void *self, s32 x, s32 flag);
 extern "C" s32 MajorsPicker_FindFielderToSendDown(void *self, s32 x, s32 flag);
-extern "C" s32 PlayerTable_IsPitcher(...);
-extern "C" s32 RosterPlan_HasTooManyMajorsPitchers(...);
-extern "C" s32 RosterPlan_HasTooManyMajorsFielders(...);
+extern "C" s32 PlayerTable_IsPitcher(void *);
+extern "C" u32 RosterPlan_HasTooManyMajorsPitchers(u8 *);
+extern "C" u32 RosterPlan_HasTooManyMajorsFielders(u8 *);
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
 class V596804 {
@@ -470,12 +469,11 @@ extern "C" s32 MajorsPicker_MakeRoomFor(void *self, s32 x) {
 }
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
-extern "C" s32 PlayerScoreList_Destroy(...);
-extern "C" s32 PlayerScoreList_GetEntry(...);
-extern "C" s32 PlayerScoreEntry_GetPlayerId(...);
+extern "C" void *PlayerScoreList_Destroy(void *, s32);
+extern "C" void *PlayerScoreList_GetEntry(u8 *, u32);
+extern "C" u16 PlayerScoreEntry_GetPlayerId(void *);
 extern "C" s32 PlayerRanking_SetPlayers(...);
-extern "C" s32 PlayerScoreList_GetCount(...);
-extern "C" void PlayerScoreEntry_Init(void *arg0, s16 arg1, void *arg2);
+extern "C" s32 PlayerScoreList_GetCount(s32 *);
 extern "C" s32 MajorsPicker_GetSearchPosition(void *arg0, s16 arg1, s32 arg2);
 #pragma use_lmw_stmw on
 class V596990 {
@@ -774,8 +772,6 @@ extern "C" s32 MajorsPicker_GetSearchPosition(void *arg0, s16 arg1, s32 arg2) {
     return r;
 }
 
-extern "C" void PlayerSearch_SetPositionFilter(void *, s32);
-extern "C" void PlayerSearch_SetThrowingHandFilter(void *, s32);
 extern "C" void PlayerSearch_SetPitcherType(void *, s32);
 extern "C" void MajorsPicker_FilterByPitcherRole(Unk5975BCObj *arg0, s16 arg1, s32 arg2) {
     void *o = RosterPlan_GetShared();
@@ -945,7 +941,7 @@ extern "C" s32 MajorsPicker_HasStayedEnough(void *arg0, u32 arg1) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern u32 RosterPlan_CountMajors(void *);
+extern s32 RosterPlan_CountMajors(void *);
 extern s32 RosterPlan_HasEnoughMajorsFielders(void *);
 extern s32 RosterPlan_HasEnoughMajorsPitchers(void *);
 extern s32 RosterPlan_CountExtraMajorsFielders(void *);
@@ -957,8 +953,8 @@ u32 MajorsPicker_GetLimit(void *arg0) {
 }
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" s32 RosterPlan_CountMajorsPitchers(...);
-extern "C" s32 RosterPlan_CountMajorsFielders(...);
+extern "C" s32 RosterPlan_CountMajorsPitchers(void *);
+extern "C" s32 RosterPlan_CountMajorsFielders(void *);
 class V597A30 {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();

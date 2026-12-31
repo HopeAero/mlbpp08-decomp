@@ -502,12 +502,12 @@ extern "C" s32 DreamDraftWindow_ShowOpenedContents(u8 *arg0) {
 
 #pragma cplusplus on
 extern "C" void DreamDraftWindow_HideDraftContents(u8 *arg0);
-extern "C" void WindowBox_GetLayoutBounds(void);
-extern "C" void WindowBox_SetOuterHeight(void);
-extern "C" void WindowBox_SetOuterWidth(void);
+extern "C" void WindowBox_GetLayoutBounds(u8 *, void *);
+extern "C" void WindowBox_SetOuterHeight(void *, f32);
+extern "C" void WindowBox_SetOuterWidth(void *, f32);
 extern "C" void WindowBox_Update(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 extern "C" void Picture_GetLocalRect(void);
 
 /* Hides the draft details and resets the window size. */
@@ -522,7 +522,7 @@ extern "C" void DreamDraftWindow_HideDraftContents(u8 *arg0) {
 #pragma cplusplus reset
 
 extern void PlayerNameCard_ShowPlayer(void *);
-void DreamDraftWindow_ShowPickedPlayer(u8 *arg0) {
+void DreamDraftWindow_ShowPickedPlayer(u8 *arg0, u16 arg1) {
     PlayerNameCard_ShowPlayer(*(void **)(arg0 + 0x180));
 }
 
@@ -532,7 +532,7 @@ void DreamDraftWindow_ShowPickingTeam(u8 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_1_57139C(u8 *arg0) {
+extern "C" void fn_1_57139C(u8 *arg0, u8 arg1) {
     (*(Cls572EA4 **)(arg0 + 0x18C))->vf10();
 }
 #pragma cplusplus reset

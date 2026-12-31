@@ -9,6 +9,7 @@ extern "C" {
 #endif
 
 void SaveScreen_UnpackMatchOptions(void *);
+void *VersusMenu_Create(void *);
 
 #ifdef __cplusplus
 }

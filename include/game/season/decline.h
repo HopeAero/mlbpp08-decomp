@@ -16,6 +16,7 @@ void *DeclineTraitCheck_Create(void *);
 void *DeclineTraitCheck_RunRules(void *, void *, s32, s32);
 void *AllStarTeamPanel_New(void *, void *);
 s32 AllStarGroupMap_IsLess(void *, void *, void *);
+void Decline_RunYear(void *);
 
 #ifdef __cplusplus
 }

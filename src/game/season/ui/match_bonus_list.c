@@ -6,24 +6,29 @@
 #include "unk8003E330.h"
 #include "game/season/ui/bonus_level_fade.h"
 #include "game/season/ui/bonus_mark_effect.h"
-#include "game/season/ui/match_bonus_list.h"
 #include "game/season/ui/season_character.h"
 #include "game/season/ui/season_practice_board.h"
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/stretch_frame.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/life/life_stats_cells.h"
+#include "game/season/ui/season_change_gauge.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void MatchBonusList_AddRow(void *, void *);
+void *MatchBonusList_Create(void *);
+void MatchBonusList_StartEffects(void *);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 class Ptr6AF074 {
 public:
     VObjDel44E4D4 *p;
     inline ~Ptr6AF074() { if (p != 0) delete p; }
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct Obj6A4250 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
 };
 #pragma cplusplus reset
 typedef struct Slot6A4250 {
@@ -68,8 +73,6 @@ public:
 typedef void (Obj6A041C::*Obj6A041CFn)();
 #pragma cplusplus reset
 typedef struct T6A385C { char pad[0x954]; s32 list[2]; } T6A385C;
-extern void SeasonChangeGauge_StartChange(void *);
-extern s32 SeasonChangeGauge_IsIdle(void *);
 s32 MatchBonusRow_GetBar(void *);
 int MatchBonusRowIter_Equal(void *, void *);
 int MatchBonusRowIter_NotEqual(void *, void *);
@@ -77,10 +80,6 @@ void MatchBonusRowList_Begin(void *, u32);
 s32 *MatchBonusRowIter_Get(s32 *);
 void MatchBonusRowIter_Next(s32 *);
 void MatchBonusRowList_End(void *, void *);
-#pragma cplusplus on
-extern "C" void *MatchBonusRow_GetVisibleMark(struct S6A5220 *);
-extern "C" void BonusLevelFade_AddNumber(Slot6A4250 *, Obj6A4250 *, s32);
-#pragma cplusplus reset
 extern int MatchBonusRowList_Append(void *, void *);
 s32 *MatchBonusRowList_FindEntry(void *, u32);
 void MatchBonusRowList_Add(void *, void *);
@@ -122,7 +121,7 @@ typedef struct Rect6A13D8 { Pt6A13D8 p, q; } __attribute__((aligned(16))) Rect6A
 extern void *lbl_1_data_1601CC[];
 extern void *lbl_1_data_160158[];
 extern void *TabbedScrollList_Create(void *);
-extern void TabbedScrollList_Destroy(void *, s32);
+extern void *TabbedScrollList_Destroy(void *, s32);
 
 #pragma cplusplus on
 class Obj6A597C {
@@ -254,7 +253,6 @@ void fn_1_6A34A0(void) {
 struct V6A34A4 { s32 a[4]; } __attribute__((aligned(16)));
 struct D6A34A4 { s32 n; s32 ids[11]; u16 a, b; } __attribute__((aligned(16)));
 struct S6A34A4 { u8 pad[0xA74]; void *mA74; void *mA78; void *mA7C; void *mA80; void *mA84; };
-extern "C" void Picture_ClearDescription(void *);
 extern "C" void TabbedScrollList_Build(void *);
 extern "C" void SeasonLayout_GetPictureSpanByPair(V6A34A4 *, s32, void *);
 extern "C" void CursorFrame_SetSizeVector(void *, void *);
@@ -383,7 +381,7 @@ int MatchBonusRowList_GetSize(int *arg0) {
 #pragma dont_inline reset
 
 int MatchBonusRowList_GetCount(int* arg0);
-void fn_1_6A3858(void) {
+void fn_1_6A3858(void *arg0) {
 }
 
 int MatchBonusList_AreBarsDone(T6A385C *arg0) {
@@ -397,7 +395,6 @@ int MatchBonusList_AreBarsDone(T6A385C *arg0) {
     return 1;
 }
 
-extern void SeasonChangeGauge_FinishChange(void *);
 void MatchBonusList_FinishBars(T6A385C *arg0) {
     s32 it[2];
     s32 end[2];
@@ -465,7 +462,6 @@ void MatchBonusList_StartEffects(void *arg0) {
     BonusLevelFade_Start(*(void **)((char *)arg0 + 0xA78));
 }
 
-extern void BonusLevelFade_Update(void *);
 extern void TabbedScrollList_Update(void *);
 void MatchBonusList_Update(void *arg0) {
     if (MatchBonusRowList_GetSize((int *)((u8 *)arg0 + 0x954)) == 0) {
@@ -628,7 +624,6 @@ void MatchBonusRowList_InitBlock(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void LifeStatsCells_DestroyRowList(void);
 extern "C" void *MatchBonusRowList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj08 *obj = *(VObj08 **)((char *)arg0 + 4);
@@ -666,20 +661,20 @@ extern "C" void *BonusLevelFade_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 
-extern "C" void ScrollList_IsCursorActive(void);
-extern "C" void ScrollList_IsFocusedObject(void);
-extern "C" void ScrollList_IsSliding(void);
-extern "C" void ScrollList_Relayout(void);
-extern "C" void ScrollList_SetCursorActive(void);
-extern "C" void ScrollList_SetPageCurrent(void);
-extern "C" void ScrollList_SetPageTotal(void);
-extern "C" void TabbedScrollList_EnterHeader(void);
-extern "C" void TabbedScrollList_GetEvent(void);
-extern "C" void TabbedScrollList_IsBusy(void);
-extern "C" void TabbedScrollList_SetEnabled(void);
-extern "C" void TabbedScrollList_ShowHeaderCursor(void);
-extern "C" void fn_1_5449E4(void);
-extern "C" void fn_1_5451E8(void);
+extern "C" s32 ScrollList_IsCursorActive(const void *);
+extern "C" s32 ScrollList_IsFocusedObject(void *, void *);
+extern "C" s32 ScrollList_IsSliding(void *);
+extern "C" void ScrollList_Relayout(void *);
+extern "C" void ScrollList_SetCursorActive(void *, s32, s32);
+extern "C" void ScrollList_SetPageCurrent(void *, u8 *);
+extern "C" void ScrollList_SetPageTotal(s32, s32);
+extern "C" void TabbedScrollList_EnterHeader(void *);
+extern "C" s32 TabbedScrollList_GetEvent(void *);
+extern "C" s32 TabbedScrollList_IsBusy(void *);
+extern "C" void TabbedScrollList_SetEnabled(void *, s32);
+extern "C" void TabbedScrollList_ShowHeaderCursor(u8 *);
+extern "C" void fn_1_5449E4(void *);
+extern "C" void fn_1_5451E8(void *);
 const s32 lbl_1_rodata_42570[2] = { 5, 4 };
 void *lbl_1_data_160158[29] = {
     0, 0, (void *)MatchBonusList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)MatchBonusList_Update, (void *)MatchBonusList_Release,

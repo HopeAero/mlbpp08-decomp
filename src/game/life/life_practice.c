@@ -11,7 +11,7 @@ extern const Ent4C81E4 gLifeBatterPractices[45];
 extern void LifeItemList_Empty(void *);
 extern s32 Life_CountHomeItems(void);
 extern u16 *Life_GetHomeItem(s32);
-extern u16 *Life_GetEquippedItem(s32);
+extern void *Life_GetEquippedItem(s32);
 #pragma cplusplus on
 class Unk4CE03C {
 public:
@@ -26,12 +26,11 @@ public:
 static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
-struct Pos4CD480 { f32 v[4]; };
 struct ScrollPos { f32 v[4]; } __attribute__((aligned(16)));
 /* A position filled by the call itself; the caller goes on with the pointer it returns. */
 struct EmptyPos { f32 v[4]; EmptyPos() {} } __attribute__((aligned(16)));
 #define newScrollPos(x, y) (((const ScrollPos &(*)(const EmptyPos &, f32, f32))Math_SetPoint)(EmptyPos(), x, y))
-extern "C" Pos4CD480 *Math_SetPoint(void *, f32, f32);
+extern "C" void Math_SetPoint(void *, f32, f32);
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {

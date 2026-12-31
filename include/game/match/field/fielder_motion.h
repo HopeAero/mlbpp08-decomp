@@ -93,6 +93,16 @@ void Fielder_PlayRunLegsMotion(s32);
 void Fielder_PlayMotion(s32, s32);
 void Fielder_PlayArmsMotion(s32, s32);
 void Fielder_PlayBaseSlideMotion(s32);
+void Runner_PlayBrakeMotion(u8);
+void Fielder_PlayHitByBatMotion(u8);
+void fn_1_33F7D0(u8);
+void Fielder_PlayCatchReadyMotion(u8);
+void Fielder_PlayJumpMotion(u8);
+void Fielder_PlaySlidingCatchMotion(u8);
+void Coach_PlayIdleMotion(u8);
+void Coach_PlayClosePlaySign(u8);
+void Coach_PlayWaveHomeSign(u8);
+void Coach_PlayHomeRunSign(u8);
 
 #ifdef __cplusplus
 }

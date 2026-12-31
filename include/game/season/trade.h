@@ -117,6 +117,17 @@ void *fn_1_63AB78(void);
 void *LastSeason_GetTable(void);
 void *fn_1_63AB90(void);
 void *fn_1_63AB9C(void);
+void TradeNotice_SetPlayers(void *, void *, s32);
+s32 SeasonCelebration_IsOver(void *);
+s32 TeamHistory_GetLastWorldSeries(u8);
+s32 TeamHistory_CountWorldSeriesRun(u8);
+s32 TeamHistory_GetLastPennant(u8);
+s32 TeamHistory_CountPennantRun(u8);
+s32 TeamHistory_GetLastChampionship(u8);
+s32 TeamHistory_CountChampionshipRun(u8);
+s32 TeamHistory_GetLastPostseason(u8);
+s32 TeamHistory_CountPostseasonRun(u8);
+void CpuTrade_Free(void *);
 
 #ifdef __cplusplus
 }

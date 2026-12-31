@@ -120,8 +120,8 @@ extern void *lbl_1_data_153BA4[];
 void SpeechWindowList_Clear(void *);
 void *SpeechWindowListNode_Destroy(void *, int);
 void *SpeechWindowListNode_Create(void *);
-extern void InsertPanel_StartEnter(void *);
-extern void InsertPanel_StartLeave(void *);
+extern void InsertPanel_StartEnter(u8 *);
+extern void InsertPanel_StartLeave(u8 *);
 extern void InsertPanel_TurnPage(void *);
 extern void TalkPanel_StartSlide(void *, s32);
 typedef struct { s32 v[3]; } Vec5EF804;
@@ -175,7 +175,7 @@ typedef void (C5ED744::*PM5ED744)();
 
 extern void *Node_AddChild();
 extern void InsertPanel_Create(void *);
-extern void InsertPanel_GetParent(void *);
+extern s32 InsertPanel_GetParent(void *);
 extern void *TalkPanel_Create();
 extern void Panel_SetPalette(void *, int);
 extern void *Slide_New(void);
@@ -274,7 +274,7 @@ int arg2;
 }
 #pragma dont_inline reset
 
-extern void InsertPanel_Destroy(void *, int);
+extern void *InsertPanel_Destroy(void *, s32);
 #pragma cplusplus on
 extern "C" void *TalkPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -452,7 +452,7 @@ int TalkPanel_HasMorePages(u8 *arg0) { return *(s32 *)(arg0 + 0x18c) < *(s32 *)(
 
 #pragma cplusplus on
 #pragma inline_depth reset
-extern "C" void TalkPanel_ShowBack(Owner5EF97C *arg0) { arg0->unk184->v10(); }
+extern "C" void TalkPanel_ShowBack(Owner5EF97C *arg0, s32 arg1) { arg0->unk184->v10(); }
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 
@@ -808,7 +808,7 @@ void fn_1_5F0408(void) {
 extern int Match_IsLifeMode(void);
 extern void *LifeSpeechWindow_New(void *);
 extern void SpeechWindow_SetScreen(void *, int);
-extern void Script_Open(void *, int, int);
+extern s32 Script_Open(void *, s32, s32);
 void SpeechWindows_SetScreen(void *arg0, int arg1, int arg2) {
     *(int *)((char *)arg0 + 0x3c) = arg1;
     *(int *)((char *)arg0 + 0x38) = arg2;
@@ -865,12 +865,12 @@ void TradePanel_New(void *owner, void *arg1, void *arg2) {
     }
 }
 
-extern void InsertPanel_Update(void);
+extern void InsertPanel_Update(void *);
 extern void InsertPanel_StepNone(void);
 extern void InsertPanel_StepDone(void);
 extern void InsertPanel_RequestFiles(void);
-extern void InsertPanel_FreeFiles(void);
-extern void InsertPanel_IsStepDone(void);
+extern void InsertPanel_FreeFiles(u8 *);
+extern u8 InsertPanel_IsStepDone(void *);
 extern void fn_1_5E2AC4(void);
 s32 lbl_1_data_153A20[5] = { 0, 0x40000030, 0x40000034, 0x40000038, 0x4000003c };
 void *lbl_1_data_153A34[3] = { 0, (void *)0xffffffff, (void *)fn_1_5EF5F4 };

@@ -146,8 +146,8 @@ s32 Season_IsInPeriod(void *, s32, s32);
 
 s32 Schedule_GetGameTeam(void *, s32);
 s32 Postseason_GetSeriesTeam(s32, s32);
-u32 Season_CalcEventDate(void *, s32, s32);
-u32 Season_GetEventDate(void *, s32);
+s32 Season_CalcEventDate(void *, s32, s32);
+s32 Season_GetEventDate(void *, s32);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 #pragma cplusplus on
@@ -177,12 +177,12 @@ int Schedule_HasGame(void *a);
 
 s32 Team_GetLeague(s32);
 
-u32 Season_GetLastSeasonIndex(void *);
-void fn_1_62B6A4(void);
+s32 Season_GetLastSeasonIndex(void *);
+void *fn_1_62B6A4(void);
 s32 Season_FindOpeningDay(s32, s32);
 void Life_AddRankPoints(s32);
 void Life_AddFans(s32);
-s32 *Postseason_GetSeriesOfYear(u8, s32);
+void *Postseason_GetSeriesOfYear(u8, s32);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 
@@ -286,9 +286,9 @@ s32 Season_GetLastSeasonYear(void *);
 u32 Season_CalcOffsetDate(void *, s32);
 s32 Season_IsEventDay(void *, s32, u32);
 s32 Season_IsRuleDay(void *, s32, u32);
-s32 Life_FindClubIndex(s32);
+s32 Life_FindClubIndex(u8);
 void *Schedule_GetAllStarGame(void);
-u8 Schedule_GetScore(void *, s32);
+u8 Schedule_GetScore(u8 *, s32);
 u32 TeamRecord_GetWins(s32);
 u32 Team_GetDivisionPlace(s32);
 s32 Team_IsLastInDivision(s32);
@@ -304,7 +304,7 @@ void *Season_GetLeagueData(void);
 s32 Season_GetTeamEntry(void *, u32);
 s32 TeamEntry_GetLeague(s32);
 s32 TeamEntry_GetDivision(s32);
-void LifeTalk_SetTeam(s32, s32);
+void LifeTalk_SetTeam(s32, u32);
 /* A round of the finals: its number, the two series that played today and the texts of the news. */
 typedef struct RoundNews {
     s32 round;
@@ -346,7 +346,7 @@ __declspec(section ".rodata") static DivisionNames divisionNames = { {
 #pragma use_lmw_stmw on
 #pragma legacy_struct_alignment on
 /* The news of the day: goes through the calendar and tells everything that happens today. */
-void LifeNews_TellDay(void) {
+void LifeNews_TellDay(void *arg0) {
     u32 today;
     s32 year;
     s32 yearsPlayed;
@@ -771,7 +771,7 @@ void LifeDivisionWinnerList_Clear(void *arg0) {
 }
 void *TeamIdList_Create(void *);
 void *TeamIdList_Destroy(void *, s32);
-void TeamIdList_Add(void *, s32 *);
+void TeamIdList_Add(void *, void *);
 u32 TeamIdList_GetCount(void *);
 s32 *fn_1_476F74(void *, u32);
 int fn_1_476F4C(void *);
@@ -869,7 +869,7 @@ void fn_1_46499C(NewsText);
 /* The award news: the monthly prizes, the records and the yearly ones the player won. */
 #pragma use_lmw_stmw on
 /* Tells the prizes he won himself and gives their reward: rank points, fans and an article. */
-void LifeNews_TellOwnPrizes(void) {
+void LifeNews_TellOwnPrizes(void *arg0) {
     u32 i;
     s32 month;
     s32 today;

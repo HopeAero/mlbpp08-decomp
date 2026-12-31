@@ -15,6 +15,10 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/season/team_score_list.h"
+#include "game/season/ui/season_team_cell.h"
+#include "game/ui/batter_grade_row.h"
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
@@ -42,7 +46,6 @@ typedef struct OptionsTab {
 /* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-void Math_ClearVec4(void *);
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -399,11 +402,7 @@ typedef struct {
 void DraftRosterSummaryMenu_BuildSummaryControls(void *self_) {
     extern void Window_AddPicture(void *, s32, u32, s32, s32);
     extern void Window_AddPanelByPair(void *, s32, void *, s32, s32);
-    extern void *SeasonTeamCell_New(void *, s32, s32);
-    extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
-    extern void *TeamName_Create(void *, s32, s32);
     extern void TeamName_ShowTeam(void *, s32);
-    extern void *PositionBadge_New(void *);
     extern void PositionBadge_SetPosition(void *, u8);
     extern void NumberText_SetAlign(void *, s32);
     extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -499,20 +498,20 @@ void SeasonTextRoll_New(void *arg0) {
 }
 #pragma dont_inline on
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

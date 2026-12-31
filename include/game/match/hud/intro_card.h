@@ -9,6 +9,7 @@ extern "C" {
 #endif
 
 void *IntroCard_New(void *, void *);
+u32 Player_GetSeasonSteals(void *);
 
 #ifdef __cplusplus
 }

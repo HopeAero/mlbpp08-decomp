@@ -91,11 +91,11 @@ void UpdateTask_Update(void) {
 }
 
 #pragma cplusplus on
-extern "C" void ModelNode_SetRenderState(void *, VObj8000AD2C *);
-extern "C" void ModelNode_SetTextureSet(void *, VObj8000AD2C *);
+extern "C" void ModelNode_SetRenderState(void *, void *);
+extern "C" void ModelNode_SetTextureSet(void *, void *);
 extern "C" VObj8000AD2C *RenderState_GetBlended(void);
 extern "C" VObj8000AD2C *TextureSet_Create(void);
-extern "C" void TextureSet_AddHook(VObj8000AD2C *, void *);
+extern "C" void TextureSet_AddHook(void *, void *);
 #pragma cplusplus reset
 
 #pragma push
@@ -134,7 +134,7 @@ public:
     virtual void vf0C();
     virtual void vf10();
 };
-extern "C" void FlipSprite_Show(void *arg0) {
+extern "C" void FlipSprite_Show(void *arg0, s32 arg1) {
     ((VObj8000AE14 *)((u8 *)arg0 + 0x40))->vf10();
 }
 #pragma cplusplus reset

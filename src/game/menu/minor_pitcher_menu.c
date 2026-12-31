@@ -20,6 +20,9 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/match/state/exhibition_match_state.h"
+#include "game/ui/batter_grade_row.h"
 
 const s32 lbl_1_rodata_EC98[12] = { 0x1F, 0x687, 0xBDD, 0x69B, 0x6A6, 0x33, 0x134, 0x689, 0x29F, 0x7BF, 0x219, 0 };
 #pragma cplusplus on
@@ -70,13 +73,13 @@ struct Obj2DE0Owner {
 void *MinorPitcherMenu_Create(void *);
 extern void *lbl_1_data_18EE4[];
 void __construct_array(void *, void *, void *, s32, s32);
-void ListCursor_Create(void *);
-void PlayerNumberList_Create(void *);
+void *ListCursor_Create(void *);
+void *PlayerNumberList_Create(void *);
 void MinorPitcherMenu_InitPick(void *);
 void *MinorPitcherColumn_Create(void *);
 void *MinorPitcherColumn_Destroy(void *, int);
-void Pane_Create(void *);
-void Pane_Destroy(void *, s32);
+void *Pane_Create(void *);
+void *Pane_Destroy(void *, s32);
 
 /* Creates the screen for moving pitchers between the major and minor leagues. */
 void *MinorPitcherMenu_New(void *arg0) {
@@ -143,8 +146,8 @@ void *MinorPitcherColumn_Destroy(void *arg0, int arg1) {
 }
 
 void __destroy_arr(void *, void *, s32, s32);
-void PlayerNumberList_Destroy(void *, s32);
-void ListCursor_Destroy(void *, s32);
+void *PlayerNumberList_Destroy(void *, s32);
+void *ListCursor_Destroy(void *, s32);
 /* Destroys the major/minor-league pitcher roster screen. */
 void *MinorPitcherMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -491,8 +494,6 @@ public:
 static s32 d0 = 0x40049258, d1 = 0x4004A65C, d2 = 0x4004A7F8, d3 = 0x4004A4C0, d4 = 0x4004A4C0;
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) VecFA30C;
 extern "C" {
-extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, s32);
 extern void *Screen_GetLayer(void *, s32);
 extern void *fn_1_10D1C(void *);
 extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
@@ -609,8 +610,6 @@ extern "C" void MinorPitcherMenu_BuildParts(u8 *self) {
 #pragma cplusplus reset
 
 
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
@@ -673,16 +672,15 @@ public:
 extern "C" {
 s32 Match_GetSide(s32);
 s32 Match_GetRowPlayerRecord(s32, void *);
-s32 Lineup_FindRowOfPlayer(u8, s16);
 s32 Lineup_CountStarters(s32);
 s32 Match_CountTeamRelievers(s32);
 s32 Match_CountTeamMinorPitchers(s32);
-s32 Match_GetRelieverIndex(s32, s32);
-s32 Match_GetMinorPitcherIndex(s32, s32);
+u8 Match_GetRelieverIndex(u8 *, s32);
+s32 Match_GetMinorPitcherIndex(u8 *, s32);
 s32 Match_GetRowPosition(s32, s32);
 s32 Player_GetMainPosition(s32);
 void PlayerPlate_SetNumber(void *, s32);
-void ScrollBar_SetCount(void *, s32);
+s32 ScrollBar_SetCount(void *, s32);
 int MinorPitcherMenu_GetFreeMajorSlots(VObj *);
 int MinorPitcherMenu_GetSendablePitchers(VObj *);
 }
@@ -804,7 +802,6 @@ static inline void CFAF4C(void *o, s32 x) { ((VFAF4C *)o)->v1C(x); }
 typedef struct { f32 x, y, z, w; } TFAF4C __attribute__((aligned(16)));
 TFAF4C Pane_GetWorldPos(void *);
 void CursorFrame_SetSizeKind(void *, s32);
-void Math_CopyVec4_F118(void *, void *);
 /* Positions the cursor and held-pitcher frames across the majors and minors pitcher lists. */
 void MinorPitcherMenu_DrawCursor(void *self_) {
     TFAF4C a;
@@ -873,9 +870,9 @@ int MinorPitcherMenu_GetPickColumn(int* arg0) { return *arg0; }
 /* Gets the row index of the picked-up pitcher. */
 int MinorPitcherMenu_GetPickIndex(int* arg0) { return arg0[1]; }
 
-extern void LineupMenu_SetCardVisible(u8 *, s32, s32);
-extern void LineupMenu_ShowCardPlayer(u8 *, s32, s32);
-extern void LineupMenu_ShowSheetPlayer(u8 *, s32);
+extern void LineupMenu_SetCardVisible(void *, s32, s32);
+extern void LineupMenu_ShowCardPlayer(void *, s32, u8);
+extern void LineupMenu_ShowSheetPlayer(void *, u8);
 extern s32 MinorPitcherMenu_GetFocusedPlayer(u8 *);
 extern s32 MinorPitcherMenu_GetPickedPlayer(u8 *);
 /* Updates the player cards and player sheet for the highlighted and picked pitchers. */
@@ -1035,7 +1032,7 @@ void MinorPitcherMenu_ClampBullpenRow(void *);
 void MinorPitcherMenu_ScrollBullpenToTop(void *, s32);
 void ListCursor_SetIndex(void *, s32);
 u8 Lineup_GetActiveCount(u8);
-int Match_GetRelieverCount(int);
+u8 Match_GetRelieverCount(s32);
 void MinorPitcherMenu_ClampMinorsRow(void *);
 int MinorPitcherMenu_ApplyMove(void *);
 #pragma cplusplus on
@@ -1375,10 +1372,7 @@ void MinorPitcherMenu_ClampMinorsRow(void *arg0) {
 extern "C" s32 MinorPitcherMenu_GetPickedPlayer(u8 *);
 extern "C" s32 MinorPitcherMenu_IsStarterBatter(VObj *arg0, s32 arg1);
 extern "C" u8 Match_GetPitcherIndex(s32);
-extern "C" s32 Lineup_FindRowOfPlayer(u8, s16);
 extern "C" void Lineup_SwapPlayers(u8, s16, s16, s32);
-extern "C" void Lineup_CallUpPitcher(u8, s16);
-extern "C" void Lineup_SendDownPitcher(u8, s16);
 #pragma use_lmw_stmw on
 /* Swaps two pitchers or calls up / sends down a pitcher between majors and minors. */
 extern "C" int MinorPitcherMenu_ApplyMove(void *p) {
@@ -1428,7 +1422,6 @@ extern "C" int MinorPitcherMenu_ApplyMove(void *p) {
 #pragma cplusplus reset
 
 u8 *PlayerNumberList_GetAt(void *, s32);
-s32 Lineup_GetPlayerIndex(u8, s16);
 u8 *Lineup_GetRow(u8, s16);
 s32 Match_GetStarterCount(void);
 int MinorPitcherMenu_IsOpenBullpenRow(void *, int);
@@ -1466,7 +1459,6 @@ extern "C" int MinorPitcherMenu_ReadPickColumn(int* arg0);
 extern "C" int MinorPitcherMenu_GetPickIndex(int* arg0);
 struct VFC690 { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void p15(); virtual void p16(); virtual void p17(); virtual void p18(); virtual void p19(); virtual void p20(); virtual void p21(); virtual void p22(); virtual void p23(); virtual void p24(); virtual void p25(); virtual void p26(); virtual void p27(); virtual void p28(); virtual void p29(); virtual void p30(); virtual void p31(); virtual void p32(); virtual void p33(); virtual void p34(); virtual void p35(); virtual void p36(); virtual void p37(); virtual void p38(); virtual void p39(); virtual void p40(); virtual void p41(); virtual void p42(); virtual void p43(); virtual void p44(); virtual void p45(); virtual void p46(); virtual void p47(); virtual void p48(); virtual void p49(); virtual void p50(); virtual void p51(); virtual void p52(); virtual s32 vDC(); };
 extern "C" u8 *PlayerNumberList_GetAt(void *, s32);
-extern "C" s32 Lineup_GetPlayerIndex(u8, s16);
 extern "C" int MinorPitcherMenu_IsOpenBullpenRow(void *arg0, int arg1);
 extern "C" int MinorPitcherMenu_IsOpenMinorsRow(void *arg0, int arg1);
 /* Gets the roster index of the picked-up pitcher, or a negative code for an open slot row. */
@@ -1532,20 +1524,20 @@ extern "C" s32 MinorPitcherMenu_IsStarterBatter(VObj *arg0, s32 arg1) {
 
 const f32 lbl_1_rodata_ED00[8] = { 25.0f, 174.0f, 153.0f, 397.0f, 198.0f, 111.0f, 324.0f, 391.0f };
 
-extern void LineupMenu_BuildParts(void);
-extern void LineupMenu_GetTeam(void);
-extern void LineupMenu_UpdateSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_14320(void);
+extern void LineupMenu_BuildParts(void *);
+extern u8 LineupMenu_GetTeam(void *);
+extern void LineupMenu_UpdateSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -1553,7 +1545,7 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_17308(void);
+extern void fn_1_17308(void *);
 void *lbl_1_data_18EE4[121] = {
     0, 0, (void *)MinorPitcherMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)MinorPitcherMenu_Release, (void *)MinorPitcherMenu_Init,

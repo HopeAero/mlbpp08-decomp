@@ -11,6 +11,12 @@ extern "C" {
 void *LifePracticeList_New(void *, void *);
 void ComposedPictureHolder_InitNull(s32 *);
 void ComposedPictureHolder_Set(void *, void *);
+void LifePracticeList_PlaceCursor(void *);
+void LifePracticeList_MoveUp(void *);
+void LifePracticeList_MoveDown(void *);
+s32 LifePracticeList_GetDrill(void *);
+void ComposedPictureHolder_Init(void *, s32);
+s32 LifePracticeList_Update(void *);
 
 #ifdef __cplusplus
 }

@@ -163,13 +163,13 @@ extern "C" void fn_1_58C90C_tmp(void *arg0, s32 arg1) {
 
 #pragma dont_inline reset
 
-extern void SeasonAnimatedPicture_Draw(void);
+extern void SeasonAnimatedPicture_Draw(void *);
 extern void *SeasonSpinEffect_Destroy(void *arg0, int arg1);
 extern void SeasonSpinEffect_StepIdle(void);
 extern void SeasonSpinEffect_StepGrow(void *arg0);
 extern void SeasonSpinEffect_StepHold(void *arg0);
 extern void SeasonSpinEffect_StepFadeOut(void *arg0);
-extern void Pane_Update(void);
+extern void Pane_Update(void *);
 void *lbl_1_data_14CCE8[3] = { 0, (void *)0xffffffff, (void *)SeasonSpinEffect_StepIdle };
 void *lbl_1_data_14CCF4[3] = { 0, (void *)0xffffffff, (void *)SeasonSpinEffect_StepHold };
 void *lbl_1_data_14CD00[3] = { 0, (void *)0xffffffff, (void *)SeasonSpinEffect_StepFadeOut };
@@ -177,7 +177,7 @@ void *lbl_1_data_14CD0C[3] = { 0, (void *)0xffffffff, (void *)SeasonSpinEffect_S
 void *lbl_1_data_14CD18[3] = { 0, (void *)0xffffffff, (void *)SeasonSpinEffect_StepGrow };
 
 #pragma cplusplus on
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_UpdateMatrix(void *);
 extern "C" void fn_1_593B18(void *arg0);
 extern "C" void SeasonSpinEffect_Update(struct Ptmf593B1C *arg0);
 extern "C" void SeasonSpinEffect_StartAnimation(void *arg0);
@@ -479,8 +479,8 @@ struct V593CEC { virtual void vf08(); virtual void vf0C(); virtual void vf10(int
 struct Q593CEC { f32 x, y, z, w; };
 extern "C" void SeasonAnimatedPicture_Finish(void *);
 extern "C" void Vec_Scale2(Q593CEC *, Q593CEC *);
-extern "C" void Vec_Add(Q593CEC *, Q593CEC *, Q593CEC *);
-extern "C" void Pane_SetScale(void *, Q593CEC *);
+extern "C" void Vec_Add(void *, void *, void *);
+extern "C" void Pane_SetScale(void *, void *);
 extern "C" Q593CEC lbl_1_bss_1EBE0;
 extern "C" Q593CEC lbl_1_bss_1EBD0;
 extern "C" void *lbl_1_data_14CD0C[];
@@ -513,7 +513,7 @@ extern "C" void SeasonSpinEffect_StepFadeOut(void *arg0) {
 
 extern "C" s32 SeasonAnimatedPicture_GetPlaceIndex(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
-extern "C" s32 Pane_SetPos(void *, void *);
+extern "C" void Pane_SetPos(void *, void *);
 
 struct V593DFC { virtual void vf08(f32, f32, f32); virtual void vf0C(); virtual void vf10(int); virtual void vf14(f32); virtual void vf18(void *); };
 extern "C" void SeasonAnimatedPicture_StartAnimation(void *);

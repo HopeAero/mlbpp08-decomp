@@ -9,6 +9,7 @@
 #include "engine/2d/quad.h"
 #include "game/edit/pitch_name_keyboard.h"
 #include "game/roster/player_card.h"
+#include "engine/2d/palette_anim.h"
 u32 lbl_1_data_40EC8[4] = {
     0x40000068, 0x4000006C, 0x40000070, 0x40000074,
 };
@@ -43,7 +44,6 @@ public:
     int state;
 };
 #pragma cplusplus reset
-extern void fn_800224E4(void *, int);
 extern void Pane_SetRoot();
 
 extern u8 *gMatch;
@@ -114,7 +114,7 @@ struct V1B3314 { virtual void vf08(); virtual void vf0C(); virtual void vf10(u8)
 
 #pragma cplusplus reset
 
-extern "C" void NumberText_SetValue(void *, void *, s32, s32);
+extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -241,7 +241,7 @@ extern "C" void InningBoard_Show(u8 *arg0, int arg1) {
     ((V1B3314 *)(arg0 + 0x50))->vf10(arg1);
 }
 #pragma cplusplus reset
-void fn_1_1B332C(void *arg0) {
+void fn_1_1B332C(void *arg0, s32 arg1) {
     Pane_SetRoot((u8 *)arg0 + 0x50);
 }
 #pragma use_lmw_stmw on

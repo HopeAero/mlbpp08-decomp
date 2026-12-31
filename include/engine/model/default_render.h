@@ -11,6 +11,8 @@ extern "C" {
 void *DefaultRender_Get(void);
 s32 DefaultRender_QueryType(s32, void *, s32 *);
 void *DefaultRender_Destroy(void *, s32);
+void DefaultRender_DrawPass(void *, void *);
+void *DefaultRender_Init(void *);
 
 #ifdef __cplusplus
 }

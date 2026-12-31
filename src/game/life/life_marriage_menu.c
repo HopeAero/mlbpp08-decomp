@@ -15,6 +15,8 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 
 extern s32 lbl_1_data_134FD0[6];
 extern void *LifeChildrenBoxHolder_Destroy(void *, int);
@@ -25,7 +27,6 @@ extern void LifeFamilyMember_Clear(void *);
 extern void *memset(void *, int, u32);
 extern void LifeChildrenBoxHolder_Init(int *, int);
 extern void LifeChildrenBoxHolder_InitNull(void *);
-extern void Math_ClearVec4(void *);
 extern void __construct_array();
 extern void *lbl_1_data_135048[];
 #pragma cplusplus on
@@ -57,7 +58,6 @@ struct V421164 {
 extern s32 Screen_GetLayer(void *, s32);
 extern void *Screen_CreatePanel(s32, s32);
 extern void *Picture_AddEmpty(s32);
-extern void Layout_LoadPoint(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 struct V421C1C {
@@ -292,7 +292,6 @@ static s32 a60_4218AC[2] = { 0x40000090, 0x40000094 };
 static s32 a68_4218AC[2] = { 0x40000098, 0x4000009C };
 s32 lbl_1_data_135038 = 0x400000A0;
 static s32 a74_4218AC[3] = { 0x40000050, 0x40000054, 0x40000058 };
-extern void Math_CopyVec4_F118(void *, void *);
 extern void Vec_Add(void *, void *, void *);
 /* Works out where the options of the screen of the marriage go. */
 void LifeMarriageMenu_CalcPlaces(void *self) {
@@ -470,7 +469,6 @@ extern "C" void LifeMarriageMenu_BuildOptions(void *arg0) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Math_ClearVec4(void *);
 extern void *LifeChildrenBox_New(s32, u32);
 extern void LifeChildrenBoxHolder_Set(void *, void *);
 #pragma cplusplus on
@@ -694,10 +692,10 @@ void LifeMarriageMenu_UpdateChildCount(void * self_) {
 }
 #pragma opt_optimizecontrolflow reset
 #pragma pop
-extern int ListCursor_MoveDown();
-extern int Input_IsDownPressed();
-extern int ListCursor_MoveUp();
-extern int Input_IsUpPressed();
+extern s32 ListCursor_MoveDown(void *);
+extern void Input_IsDownPressed(void *);
+extern s32 ListCursor_MoveUp(void *);
+extern void Input_IsUpPressed(void *);
 // x
 #pragma cplusplus on
 class V4226EC { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void m(s32, s32); };
@@ -938,20 +936,20 @@ extern "C" void LifeChildrenBoxHolder_Set(void *a0, void *a1) {
 }
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

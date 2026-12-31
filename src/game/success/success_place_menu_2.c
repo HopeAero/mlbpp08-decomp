@@ -10,6 +10,8 @@
 #include "game/success/success_match_review.h"
 #include "game/success/success_place_menu.h"
 #include "game/success/success_window.h"
+#include "engine/2d/palette_anim.h"
+#include "game/match/game_root.h"
 
 extern int Input_IsCancelPressed(int);
 typedef void (*VF214AF8)(void *, int);
@@ -22,7 +24,7 @@ extern int Input_IsAcceptPressed(int);
 
 
 #include "item_data.h"
-extern void Quad_Destroy(void *, s32);
+extern void *Quad_Destroy(void *, s32);
 extern void Quad_Create(void *, void *);
 extern void *gSuccessOrderBoard[];
 extern const s32 lbl_1_rodata_1A3E8[];
@@ -109,7 +111,6 @@ public:
 
 #pragma cplusplus reset
 
-extern void fn_800224D4(void*, int);
 
 #pragma dont_inline reset
 
@@ -228,8 +229,8 @@ extern int Input_IsAcceptPressed(int);
 #pragma cplusplus reset
 
 #pragma dont_inline on
-extern void SuccessBlinkWindow_InitBlinks(void);
-extern void SuccessBlinkWindow_StopBlink(void);
+extern void SuccessBlinkWindow_InitBlinks(void *);
+extern void SuccessBlinkWindow_StopBlink(void *, s32, s32, s32);
 extern void *SuccessOrderBoard_Destroy(void *arg0, int arg1);
 extern void SuccessOrderBoard_Release(void *arg0);
 extern void SuccessOrderBoard_Update(void *arg0);
@@ -291,7 +292,6 @@ void *SuccessOrderBoard_Destroy(void *arg0, int arg1) {
 }
 
 void fn_1_218354(void *arg0, void *arg1) {
-    s32 fn_1_B84E0(void *);
     void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         Task_GetCaller();
@@ -412,7 +412,7 @@ void SuccessOrderBoard_Release(void *arg0) {
 }
 
 s32 SuccessOrderBoard_Confirm(void *);
-s32 Input_IsHeld(s32, s32);
+s32 Input_IsHeld(void *, s32);
 /* Closes the board, or scrolls the bench with up and down. */
 s32 SuccessOrderBoard_ReadButtons(void *arg0) {
     u8 *self = (u8 *)arg0;

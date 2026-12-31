@@ -27,6 +27,8 @@ void SuccessBoostMenu_LoadPitching(u8 *);
 void SuccessBoostMenu_LoadBatting(u8 *);
 s32 SuccessGamble_Open(void *, s32);
 void *SuccessGamble_Get(void);
+void SuccessBoostMenu_DrawCursor(void *);
+void SuccessBoostMenu_UpdateHighlight(void *);
 
 #ifdef __cplusplus
 }

@@ -37,6 +37,10 @@ void *SeasonData_Clear(void *);
 void SeasonSaveReader_StartSave(u8 *, s32);
 void *SeasonSaveReader_GetSeasonBlock(void *);
 void *SeasonSaveReader_GetLifeBlock(void *);
+void SeasonSaveSummary_Clear(void *);
+void SeasonSaveReader_StartLoad(void *, s32);
+void SeasonSaveReader_StartCheck(void *, s32);
+u8 *SeasonSaveReader_GetSeasonSummary(void *, s32);
 
 #ifdef __cplusplus
 }

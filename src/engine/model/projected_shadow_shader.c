@@ -5,9 +5,11 @@
 #include "VObj80060B68.h"
 #include "engine/model/model_render.h"
 #include "engine/system/tex_set.h"
+#include "engine/file/disc_queue.h"
+#include "engine/system/task.h"
 
-extern void DefaultRender_Destroy(void*, int);
-Unk8003E330 *DefaultRender_Init(Unk8003E330 *);
+extern void *DefaultRender_Destroy(void *, s32);
+void *DefaultRender_Init(void *);
 extern void *lbl_80146058[];
 extern u8 lbl_8031AA88[8];
 int DefaultRender_QueryType(int, void*, int*);
@@ -154,7 +156,6 @@ struct Model8000DFCC {
     void *state;
 };
 extern "C" Model8000DFCC *gModelRenderModel;
-extern "C" void ModelRender_DrawMesh(VObj80060B68 *, Mesh8000DFCC *);
 #pragma use_lmw_stmw on
 extern "C" void fn_8000DFCC(VObj80060B68 *arg0, const Model8000DFCC *model) {
     void *state = model->state;
@@ -207,11 +208,6 @@ void* fn_8000E12C(void* arg0, int arg1) {
 int fn_8000E184(void) { return 1; }
 
 
-extern void RefObject_Release(void);
-extern void ModelRender_BeginModel(void);
-extern void ModelRender_SetVertexFormat(void);
-extern void ModelRender_LoadMatrixList(void);
-extern void ModelRender_EndModel(void);
 void *lbl_80146058[18] = {
     0, 0, (void *)RefObject_Release, (void *)fn_8000DD08, (void *)fn_8000E12C, (void *)fn_8000E184, (void *)ModelRender_BeginPass,
     (void *)ModelRender_EndPass, (void *)fn_8000DD28, (void *)fn_8000DFCC, (void *)ModelRender_BeginModel, (void *)ModelRender_SetVertexFormat,

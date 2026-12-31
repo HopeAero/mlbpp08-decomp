@@ -15,6 +15,12 @@ void PitchingSubMenu_Init(void *);
 void PitchingSubMenu_SetupFlags(void *);
 void PitchingSubMenu_Release(void *);
 void PitchingSubMenu_Update(void *);
+void PitchingSubMenu_Build(void *);
+void PitchingSubMenu_EnterFromBottom(void *);
+void PitchingSubMenu_EnterFromTop(void *);
+s32 PitchingSubMenu_SelectOption(void *, s32);
+void PitchingSubMenu_AfterEnter(void *);
+void PitchingSubMenu_OnLeave(void *);
 
 #ifdef __cplusplus
 }

@@ -18,6 +18,7 @@ void CountPanel_SetTime(u8 *, void *);
 void *InningBoard_AddFlatLogos(void *, s32, f32, f32);
 void *InningBoard_Destroy(void *, s32);
 void InningBoard_Update(u8 *);
+void *CountPanel_Add(void *, s32);
 
 #ifdef __cplusplus
 }

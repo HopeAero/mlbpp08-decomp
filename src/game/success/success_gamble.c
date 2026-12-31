@@ -18,7 +18,6 @@ typedef void (*VF214AF8_0)(void *);
 typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
-extern void Picture_SetPaletteOffset(void *, u8);
 extern int Input_IsAcceptPressed(int);
 extern u8 gSuccessBoostTable[];
 extern s16 gSuccessBoostCosts[];
@@ -46,9 +45,9 @@ extern void Picture_SetClipSides(void *, s32, s32, s32, s32);
 extern int SurfBuilder_Create(int);
 extern int Picture_AddFromImage(int, int, int);
 
-extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
+extern void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
 extern void SuccessWindow_ShowText(void *, s32, s32, s32);
-extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
+extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 extern s32 SurfBuilder_Build(s32, s32);
 
 #include "item_data.h"
@@ -198,7 +197,7 @@ extern void SuccessBoostMenu_SaveTrial();
 
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern u8 Player_GetThrowingHand(u8 *);
+extern u8 Player_GetThrowingHand(void *);
 
 #pragma inline_depth(smart)
 #pragma dont_inline reset
@@ -245,7 +244,7 @@ extern u8 Player_GetThrowingHand(u8 *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" u8 Player_GetThrowingHand(u8 *);
+extern "C" u8 Player_GetThrowingHand(void *);
 
 #pragma cplusplus reset
 
@@ -1128,7 +1127,7 @@ void SuccessBoostMenu_SaveTrial(u8 *arg0) {
     }
 }
 
-extern u8 Player_GetThrowingHand(u8 *);
+extern u8 Player_GetThrowingHand(void *);
 extern u32 SuccessBoostMenu_IsOffered(u8 *, s32);
 extern void SuccessBoostMenu_SortPages(u8 *);
 extern const u8 lbl_1_rodata_18C50[];

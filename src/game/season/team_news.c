@@ -4,8 +4,35 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/roster/player_code.h"
-#include "game/season/team_news.h"
 #include "game/ui/scroll_window.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *CleanupList_Create(void *);
+void *ModeFormations_GetFirst(void);
+void *ModeFormations_GetSecond(void);
+void ModeFormations_Load(void);
+void ModeFormations_SetDefault(void);
+void ModeFormations_Store(void);
+void *SpeechBalloon_Create(void *);
+void *SpeechBalloon_Destroy(void *, s32);
+void *SpeechBalloon_New(void *);
+void SpeechBalloon_StartPulse(void *);
+void TeamNews_AddTrade(s32, void *);
+void TeamNews_ClearInjuries(void);
+void TeamNews_ClearLevelMoves(void);
+void TeamNews_ClearTrades(void);
+void *TeamNews_GetInjury(s32, s32);
+s32 TeamNews_GetInjuryCount(s32);
+void *TeamNews_GetLevelMove(s32, s32);
+s32 TeamNews_GetLevelMoveCount(s32);
+void *TeamNews_GetTrade(s32, s32);
+s32 TeamNews_GetTradeCount(s32);
+void TeamNews_LowerInjuryDays(void);
+#ifdef __cplusplus
+}
+#endif
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
@@ -15,7 +42,6 @@ typedef struct E5A6190 { u8 b[0x28]; } E5A6190;
 extern int memcmp(const void *, const void *, unsigned long);
 extern void *lbl_1_data_14DE24[];
 extern void *gGameState;
-extern void *Defense_GetCustomFormation(void *, int, int);
 extern void *memcpy(void *, const void *, unsigned long);
 extern void Pane_Draw(void *);
 extern void *Picture_AddEmpty(void);

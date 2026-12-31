@@ -20,6 +20,7 @@ void SeasonPlayerEditSelectMenu_RequestFiles(void *);
 void SeasonPlayerEditSelectMenu_Build(void *);
 void Menu_IsButtonDisabled(void *);
 void SeasonPlayerEditSelectMenu_RestoreRosterCursor(u8 *);
+void SeasonPlayerEditSelectMenu_Update(void *);
 
 #ifdef __cplusplus
 }

@@ -24,6 +24,14 @@ void HomeStadiumMenu_UpdateScroll(u8 *);
 void HomeStadiumMenu_Refresh(u8 *);
 void HomeStadiumMenu_Leave(void *);
 u8 *HomeRunMode_GetCurrentResult(void);
+void *HomeStadiumMenu_Create(void *);
+s32 Save_IsFlagSet(void *, s32);
+void *HomeStadiumMenu_Destroy(void *, s32);
+void HomeStadiumMenu_Init(void *);
+void HomeStadiumMenu_Start(void *);
+void HomeStadiumMenu_Update(void *);
+s32 ListCursor_DidWrap(void *);
+void HomeStadiumMenu_Build(void *);
 
 #ifdef __cplusplus
 }

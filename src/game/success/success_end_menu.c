@@ -14,6 +14,7 @@
 #include "game/success/success_stage.h"
 #include "game/success/success_window.h"
 #include "game/ui/label_and_slides.h"
+#include "game/life/life_trait_panel.h"
 extern void SuccessEndMenu_ShowName(void *);
 #pragma dont_reuse_strings on
 #pragma dont_reuse_strings reset
@@ -245,7 +246,7 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" s32 PlayerPlate_New(...);
+extern "C" void *PlayerPlate_New(void *, void *);
 
 #pragma cplusplus reset
 
@@ -814,8 +815,7 @@ void SuccessEndMenu_ReplacePicture(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 a
 #pragma cplusplus on
 /* Shows the name and the positions of the player. */
 extern "C" void SuccessEndMenu_ShowName(void *p_) {
-    s32 PlayerPlate_ChooseBack();
-    u8 Player_GetAptitude(u8 *, s32);
+    u8 Player_GetAptitude(void *, s32);
     u8 *p = (u8 *)p_;
     class V {
     public:

@@ -1,5 +1,9 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/system/popup.h"
+#include "game/ui/batter_grade_row.h"
+#include "game/ui/glyph_text.h"
+#include "game/ui/number_text.h"
 
 extern u8 *gAtBat;
 __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
@@ -304,12 +308,10 @@ static inline s32 c26FA7C(void *o) { return ((V26FA7C *)o)->v45(); }
 
 #pragma cplusplus on
 extern "C" {
-void Math_ClearVec4(void *); 
 }
 
 #pragma cplusplus reset
 
-extern void Math_ClearVec4(void *);
 
 struct Vec275804 { f32 x, y; } __attribute__((aligned(16)));
 #pragma legacy_struct_alignment on
@@ -401,10 +403,6 @@ extern "C" {
 
 extern s32 lbl_1_rodata_22170[];
 extern s32 lbl_1_rodata_22178[];
-extern s32 Voice_GetExcitedName(s32);
-extern s32 Voice_GetMainName(s32);
-extern s32 Voice_GetColorName(s32);
-extern s32 Voice_GetNameVariant(s32, s32);
 #pragma push
 #pragma dont_inline off
 static inline s32 convert278DC8(s32 kind, s32 val) {
@@ -1330,12 +1328,6 @@ void Popup_SetSlotLetter(u16 *text, u32 form) {
 #pragma dont_inline off
 #pragma inline_depth(8)
 typedef struct { u8 pad0[8]; s32 count; u8 padC[0x1b8 - 0xC]; } Msg27914C;
-void GlyphText_Create(Msg27914C *);
-void Popup_WriteCodeNumber(Msg27914C *, s32);
-u16 *GlyphText_GetString(Msg27914C *);
-void GlyphText_Destroy(Msg27914C *, s32);
-void GlyphText_Clear(void *);
-void GlyphText_AppendString(void *, u16 *);
 
 static inline s32 len27914C(const u16 *text) {
     const u16 *s = text;

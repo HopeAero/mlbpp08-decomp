@@ -6,9 +6,19 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-#include "game/season/menu/player_search_menu.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/stretch_frame.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *PlayerSearchRangeList_GetMaxValue(u8 *);
+void *PlayerSearchRangeList_GetMinValue(u8 *);
+s32 SeasonNumberSpinner_GetEditResult(void *);
+#ifdef __cplusplus
+}
+#endif
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
 extern void CursorFrame_SetStill(void *, s32);
@@ -27,7 +37,6 @@ static inline void push59B9D4(int *s, int v) {
 }
 
 void *ScrollListBase_GetIndex(void *arg0);
-extern void Math_ClearVec4(void *);
 
 #pragma cplusplus on
 class Unk59DE14Obj {
@@ -59,7 +68,6 @@ extern void ScrollListBase_InitClip(u8 *, s32);
 
 extern void Pane_SetPos(void *, void *);
 void *ScrollListBase_GetContentNode(void *);
-void Math_CopyVec4_F118(void *, void *);
 void *ScrollList_Create(void *, s32);
 void *PlayerSearchRangeList_Create(void *, s32);
 extern void *memset(void *, int, unsigned long);
@@ -323,7 +331,7 @@ void *PlayerSearchRangeList_Create(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void ScrollList_Destroy(void *, s32);
+extern "C" void *ScrollList_Destroy(void *, s32);
 extern "C" void *PlayerSearchRangeList_Destroy(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
     Unk59D594Obj *o;
@@ -559,21 +567,21 @@ extern u8 lbl_1_bss_1EC00[16];
 /* builds the screen: title, labels of the mode, the two counters and the arrows */
 #pragma optimization_level 4
 #pragma ppc_iro_level 1
-extern "C" void ScrollListBase_Init(void);
-extern "C" void ScrollListBase_IsActive(void);
-extern "C" void ScrollListBase_SetPosition(void);
-extern "C" void ScrollListBase_SetVisible(void);
-extern "C" void ScrollList_GetMovedFlag(void);
-extern "C" void ScrollList_IsCursorActive(void);
-extern "C" void ScrollList_IsFocusedObject(void);
-extern "C" void ScrollList_IsSliding(void);
-extern "C" void ScrollList_Relayout(void);
-extern "C" void ScrollList_SetCursorActive(void);
-extern "C" void ScrollList_SetInputActive(void);
-extern "C" void ScrollList_SetPageCurrent(void);
-extern "C" void ScrollList_SetPageTotal(void);
-extern "C" void fn_1_54566C(void);
-extern "C" void fn_1_546FE4(void);
+extern "C" void ScrollListBase_Init(u8 *, void *, s32);
+extern "C" u8 ScrollListBase_IsActive(void *);
+extern "C" void ScrollListBase_SetPosition(void *, void *);
+extern "C" void ScrollListBase_SetVisible(void *, void *);
+extern "C" s32 ScrollList_GetMovedFlag(void *);
+extern "C" s32 ScrollList_IsCursorActive(const void *);
+extern "C" s32 ScrollList_IsFocusedObject(void *, void *);
+extern "C" s32 ScrollList_IsSliding(void *);
+extern "C" void ScrollList_Relayout(void *);
+extern "C" void ScrollList_SetCursorActive(void *, s32, s32);
+extern "C" void ScrollList_SetInputActive(void *, void *);
+extern "C" void ScrollList_SetPageCurrent(void *, u8 *);
+extern "C" void ScrollList_SetPageTotal(s32, s32);
+extern "C" void fn_1_54566C(void *);
+extern "C" void fn_1_546FE4(void *);
 extern "C" void fn_1_547984(void);
 
 /* Builds one row of the player search, with its label and the boxes of the lowest and highest values. */

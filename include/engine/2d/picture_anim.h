@@ -14,6 +14,14 @@ void Sound_PlayEffect_8002047C(void *, s32);
 void PictureAnim_SetSpeed(void *, f32);
 void PictureAnim_SetTime(void *, f32);
 f32 PictureAnim_GetTime(void *);
+s32 Sound_LoadOutputMode(void *);
+s32 Sound_GetOutputMode(void *);
+void Sound_LoadGroup(void *, s32);
+void PictureAnim_SetPlaying(void *, s32);
+void PictureAnim_SetLoop(void *, s32);
+s32 Sound_IsLoading(void *);
+s32 fn_80020208(void *);
+void *PictureAnim_ResolveData(s32, u32);
 
 #ifdef __cplusplus
 }

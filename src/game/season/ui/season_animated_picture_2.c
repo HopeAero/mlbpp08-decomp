@@ -65,7 +65,7 @@ public:
     Ptr571 m_E0;
 };
 extern "C" void Pane_Create(void);
-extern "C" void Pane_Destroy(void *, s32);
+extern "C" void *Pane_Destroy(void *, s32);
 #pragma cplusplus reset
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
@@ -398,13 +398,13 @@ extern "C" void *SeasonEnergyBar_Destroy(Unk571AEB *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void Pane_TryCast(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_StartClip(void);
-extern "C" void Pane_EndClip(void);
-extern "C" void Pane_GetLocalRect(void);
+extern "C" s32 Pane_TryCast(s32, void *, s32 *);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
+extern "C" void Pane_ClearChanged(void *);
+extern "C" void Pane_StartClip(void *);
+extern "C" void Pane_EndClip(void *);
+extern "C" void Pane_GetLocalRect(f32 *);
 extern "C" void SeasonEnergyBar_Build(u8 *arg0);
 
 u32 lbl_1_data_14A608 = 0x40035468;

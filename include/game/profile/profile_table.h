@@ -21,6 +21,8 @@ void *ProfileTable_GetSelectedRecord(void);
 s32 ProfileTable_GetSelectedSlot(void);
 s32 ProfileTable_GetSideSlot(s32);
 u8 ProfileTable_IsDirty(void);
+void ProfileTable_SetRecord(void *, s32);
+void ProfileTable_SetDirty(s32);
 
 #ifdef __cplusplus
 }

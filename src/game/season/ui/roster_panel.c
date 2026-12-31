@@ -11,12 +11,26 @@
 #include "game/practice/batting_practice_mode.h"
 #include "game/roster/pitch_chart.h"
 #include "game/season/season_scenes.h"
-#include "game/season/ui/roster_panel.h"
 #include "game/season/ui/season_team_cell.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/scroll_window.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/season_own_part_panel.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void Finance_AddTaxCount(void);
+void *Finance_GetLevelBonusState(void *);
+void Finance_SetEventBonusEarned(s32, s32);
+void TeamHistory_SetEntry(void *, s32, s32);
+void *fn_1_6CBF68(void);
+void fn_1_6CC6CC(void);
+#ifdef __cplusplus
+}
+#endif
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -79,11 +93,10 @@ extern void WindowHolder_Set(void *, void *);
 extern void Window_SetImmediateDraw(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *PositionBadgeHolder_Destroy(void *, s32);
-extern void SeasonTeamCellHolder_Destroy(void *, s32);
-extern void NumberTextHolder_Destroy(void *, s32);
-extern void WindowHolder_Destroy(void *, s32);
+extern void *SeasonTeamCellHolder_Destroy(void *, s32);
+extern void *NumberTextHolder_Destroy(void *, s32);
+extern void *WindowHolder_Destroy(void *, s32);
 extern void PositionBadgeHolder_InitNull(int *);
-void SeasonTeamCellHolder_Init(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_162B00[];
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
@@ -206,8 +219,8 @@ extern "C" void NumberText_SetAlign(void *, s32);
 
 #pragma pop
 
-extern void NumberTextHolder_Destroy(void *, s32);
-extern void WindowHolder_Destroy(void *, s32);
+extern void *NumberTextHolder_Destroy(void *, s32);
+extern void *WindowHolder_Destroy(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -402,14 +415,12 @@ struct V6CB7AC { s32 a[4]; } __attribute__((aligned(16)));
 struct O6CB7AC { virtual void v08(); virtual void v0C(); virtual void v10(int); };
 struct S6CB7AC { u8 pad[0xE8]; void *a[4]; void *b[4]; void *c[4][9]; void *d[4][10]; u8 m238[4]; };
 extern "C" void RosterPanel_ShowTotals(u8 *arg0);
-extern "C" void *SeasonTeamCellHolder_Access(u8 *);
 extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, s32);
 extern "C" void PositionBadge_SetPosition(void *, u8);
 extern "C" void Window_SetImmediateDraw(void *, s32);
 extern "C" void *PositionBadgeHolder_Get(void **);
 extern "C" void PositionBadgeHolder_Set(VObjDel44E4D4 **, VObjDel44E4D4 *);
 extern "C" void NumberTextHolder_Set(void *, void *);
-extern "C" void SeasonTeamCellHolder_Set(void *, void *);
 const s32 lbl_1_rodata_447E8[9] = { 0x40000090, 0x40000094, 0x40000098, 0x4000009C, 0x400000A0, 0x400000A4, 0x400000A8, 0x400000AC, 0x400000B0 };
 static const s32 r28_6CB7AC[4][10] = {
     { 0x400000B8, 0x400000BC, 0x400000C0, 0x400000C4, 0x400000C8, 0x400000CC, 0x400000D0, 0x400000D4, 0x400000D8, 0x400000DC },
@@ -478,13 +489,9 @@ extern void RosterPanel_ShowPage(u8 *, s32);
 void RosterPanel_ShowTotals(u8 *arg0) {
     extern s32 Season_GetUserTeam(void);
     extern s32 fn_1_107A00(s32, s32, s32);
-    extern void *SeasonTeamCellHolder_Access(u8 *);
     extern s32 Roster_GetTeamSize(s32, s32);
-    extern s32 PlayerTable_GetMainPosition(s32);
-    extern s32 Finance_CalcPayroll(void);
-    extern void *Season_GetCalendar(void);
+    extern u32 PlayerTable_GetMainPosition(u16);
     extern s32 Season_GetLastSeasonIndex(void *);
-    extern s32 Finance_GetTaxLimit(s32);
     s32 team;
     s32 count;
     s32 i;
@@ -594,7 +601,7 @@ extern "C" void PositionBadgeHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg
     *arg0 = arg1;
 }
 
-extern "C" void *Season_GetUserInfo(void);
+extern "C" s32 *Season_GetUserInfo(void);
 #pragma dont_inline on
 extern "C" void *fn_1_6CBF68(void) { return Season_GetUserInfo(); }
 #pragma dont_inline reset
@@ -646,17 +653,17 @@ void TeamHistoryEntry_Copy(s32 *__restrict arg0, s32 *__restrict arg1) {
 
 void* TeamHistory_GetEntry();
 u32 TeamHistoryEntry_GetLeaguePlace(u32 *);
-void TeamHistory_GetLeaguePlace(void) { TeamHistoryEntry_GetLeaguePlace(TeamHistory_GetEntry()); }
+void TeamHistory_GetLeaguePlace(s32 arg0, s32 arg1) { TeamHistoryEntry_GetLeaguePlace(TeamHistory_GetEntry()); }
 
 u32 TeamHistoryEntry_GetLeaguePlace(u32 *arg0) { return *arg0 >> 27; }
 
 u32 TeamHistoryEntry_GetDivisionPlace(u32 *);
-void TeamHistory_GetDivisionPlace(void) { TeamHistoryEntry_GetDivisionPlace(TeamHistory_GetEntry()); }
+void TeamHistory_GetDivisionPlace(s32 arg0, s32 arg1) { TeamHistoryEntry_GetDivisionPlace(TeamHistory_GetEntry()); }
 
 u32 TeamHistoryEntry_GetDivisionPlace(u32 *arg0) { return (*arg0 >> 24) & 7; }
 
 u32 TeamHistoryEntry_GetPitchSpeed(u32 *);
-void TeamHistory_GetPitchSpeed(void) { TeamHistoryEntry_GetPitchSpeed(TeamHistory_GetEntry()); }
+void TeamHistory_GetPitchSpeed(s32 arg0, u8 arg1) { TeamHistoryEntry_GetPitchSpeed(TeamHistory_GetEntry()); }
 
 u32 TeamHistoryEntry_GetPitchSpeed(u32 *arg0) { return (*arg0 >> 12) & 0xFFF; }
 
@@ -664,21 +671,21 @@ u32 TeamHistoryEntry_GetControl(u32 *arg0) { return *arg0 & 0xFFF; }
 
 #pragma dont_inline on
 const f32 lbl_1_rodata_448FC[1] = { 0.0f };
-float TeamHistory_GetControl(void) {
+f32 TeamHistory_GetControl(s32 arg0, u8 arg1) {
     u32 v = TeamHistoryEntry_GetControl(TeamHistory_GetEntry());
     return 0.1f * v;
 }
 
 u32 TeamHistoryEntry_GetStamina(u32 *p) { return p[1] >> 20; }
 
-float TeamHistory_GetStamina(void) {
+f32 TeamHistory_GetStamina(s32 arg0, u8 arg1) {
     u32 v = TeamHistoryEntry_GetStamina(TeamHistory_GetEntry());
     return 0.1f * v;
 }
 
 u32 TeamHistoryEntry_GetPitchLevel(u32 *arg0) { return (arg0[1] >> 9) & 0x7FF; }
 
-float TeamHistory_GetPitchLevel(void) {
+f32 TeamHistory_GetPitchLevel(s32 arg0, u8 arg1) {
     u32 v = TeamHistoryEntry_GetPitchLevel(TeamHistory_GetEntry());
     return 0.1f * v;
 }
@@ -687,7 +694,7 @@ u32 TeamHistoryEntry_GetTrajectory(u32* arg0) {
     return (arg0[1] >> 1) & 0xFF;
 }
 
-float TeamHistory_GetTrajectory(void) {
+f32 TeamHistory_GetTrajectory(s32 arg0, u8 arg1) {
     u32 v = TeamHistoryEntry_GetTrajectory(TeamHistory_GetEntry());
     return 0.1f * v;
 }
@@ -696,7 +703,7 @@ u32 TeamHistoryEntry_GetContact(u32* arg0) {
     return arg0[2] >> 24;
 }
 
-float TeamHistory_GetContact(void) {
+f32 TeamHistory_GetContact(s32 arg0, u8 arg1) {
     u32 v = TeamHistoryEntry_GetContact(TeamHistory_GetEntry());
     return 0.1f * v;
 }
@@ -705,28 +712,28 @@ u32 TeamHistoryEntry_GetPower(u32* arg0) {
     return (arg0[2] >> 12) & 0xFFF;
 }
 
-float TeamHistory_GetPower(void) {
+f32 TeamHistory_GetPower(s32 arg0, u8 arg1) {
     u32 v = TeamHistoryEntry_GetPower(TeamHistory_GetEntry());
     return 0.1f * v;
 }
 
 u32 TeamHistoryEntry_GetRunSpeed(u32 *arg0) { return (arg0[2] >> 3) & 0x1FF; }
 
-float TeamHistory_GetRunSpeed(void) {
+f32 TeamHistory_GetRunSpeed(s32 arg0, u8 arg1) {
     u32 v = TeamHistoryEntry_GetRunSpeed(TeamHistory_GetEntry());
     return 0.1f * v;
 }
 
 u32 TeamHistoryEntry_GetArmStrength(u32 *arg0) { return arg0[3] >> 23; }
 
-float TeamHistory_GetArmStrength(void) {
+f32 TeamHistory_GetArmStrength(s32 arg0, u8 arg1) {
     u32 v = TeamHistoryEntry_GetArmStrength(TeamHistory_GetEntry());
     return 0.1f * v;
 }
 
 u32 TeamHistoryEntry_GetFielding(u32 *arg0) { return (arg0[3] >> 14) & 0x1FF; }
 
-float TeamHistory_GetFielding(void) {
+f32 TeamHistory_GetFielding(s32 arg0, u8 arg1) {
     u32 v = TeamHistoryEntry_GetFielding(TeamHistory_GetEntry());
     return 0.1f * v;
 }
@@ -769,9 +776,9 @@ void *fn_1_6CC6F0(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void *lbl_1_data_162B00[34] = {
     0, 0, (void *)RosterPanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

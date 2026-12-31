@@ -25,7 +25,8 @@ typedef struct Obj541 { void **vt; } Obj541;
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
-void ScrollList_SetCursorStill(void *arg0);
+#include "game/season/injuries_and_player_worth.h"
+void ScrollList_SetCursorStill(void *, s32);
 typedef struct { s32 a, b, c; } L5BB54_Vec;
 struct T54863C { s32 a, b, c; };
 struct TT54863C { struct T54863C t[5]; };
@@ -60,10 +61,10 @@ public:
     virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual int vf64();
 };
 #pragma cplusplus reset
-extern void ListCursor_Destroy(void *, s32);
-extern void CursorFrameHolder_Destroy(void *, s32);
-extern void WindowHolder_Destroy(void *, s32);
-extern void PictureHolder_Destroy(void *, s32);
+extern void *ListCursor_Destroy(void *, s32);
+extern void *CursorFrameHolder_Destroy(void *, s32);
+extern void *WindowHolder_Destroy(void *, s32);
+extern void *PictureHolder_Destroy(void *, s32);
 void *MessageDialogHolder_Destroy(void *, int);
 void *MenuButtonHolder_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -96,7 +97,7 @@ extern void MenuButtonHolder_Set(void *, void *);
 typedef struct L54A58C_Pair { u32 a, b; } L54A58C_Pair;
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 void ListCursor_SetIndex(void *, s32);
-extern void CursorFrame_SetStill(void *);
+extern void CursorFrame_SetStill(void *, s32);
 extern int ListCursor_GetIndex(void *);
 extern void Pane_SetPos(void *, void *);
 extern const f32 lbl_1_rodata_36F68;
@@ -195,14 +196,6 @@ static inline void *L543C28_Get(void *self) {
     return L543C28_Deref(p);
 }
 
-typedef struct UnkBits_1_328 {
-    u32 unk0_0 : 16;
-    u32 unk0_16 : 2;
-    u32 unk0_18 : 2;
-    u32 unk0_20 : 2;
-    u32 unk0_22 : 10;
-} UnkBits_1_328;
-
 typedef struct Q542A8C_Node { u32 pad0; struct Q542A8C_Node *next; u32 pad8; void *items[1]; } Q542A8C_Node;
 typedef struct Q542A8C_It { u32 idx; u8 *cont; } Q542A8C_It;
 static inline void *q5425F8_at(Q542A8C_It *p) {
@@ -268,13 +261,13 @@ extern void fn_1_14348(void);
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" s32 PictureHolder_Set(...);
-extern "C" void Window_AddPicture(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
-extern "C" s32 Window_AddPanelByPair(...);
-extern "C" void Window_SetImmediateDraw(void *arg0, u8 arg1);
+extern "C" void PictureHolder_Set(void *, void *);
+extern "C" void Window_AddPicture(void *, void *, u32, void *, u32);
+extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, void *);
+extern "C" void Window_SetImmediateDraw(void *, s32);
 extern "C" void Pane_SetRoot(void *, int);
 extern "C" s32 WindowHolder_Access(...);
-extern "C" s32 WindowHolder_Set(...);
+extern "C" void WindowHolder_Set(void *, void *);
 class VCell540D94;
 class VObjDel44E4D4;
 extern "C" s32 CursorFrameHolder_Get_38AA84(void *);
@@ -289,8 +282,6 @@ extern int ScrollListBase_GetIndex(void *);
 #pragma dont_inline reset
 
 extern void *PlayerTable_GetById(u16);
-extern UnkBits_1_328 *Player_GetConditionData(u16);
-u32 Condition_IsMoveLocked(UnkBits_1_328 *);
 #pragma cplusplus on
 class VCell540D94 {
 public:
@@ -520,7 +511,7 @@ static inline void *Get543794(Deque543794 *q, u32 idx) {
 
 extern void NumberText_SetValue(void *, s32, s32, s32);
 
-extern void NumberTextHolder_Destroy(void *, s32);
+extern void *NumberTextHolder_Destroy(void *, s32);
 extern void NumberTextHolder_Set(void *, void *);
 extern void *NumberTextHolder_Access(void *);
 extern void NumberText_SetAlign(void *, s32);
@@ -539,7 +530,7 @@ extern void NumberText_SetAlign(void *, s32);
 
 #pragma dont_inline reset
 
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Create(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -582,7 +573,7 @@ void *ScrollListBase_GetSlide(void *);
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
-extern "C" void ScrollList_SetCount(u8 *, s32, s32);
+extern "C" void ScrollList_SetCount(void *, s32, s32);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -658,11 +649,10 @@ extern void *lbl_1_data_1465C8[];
 void * LevelsMenu_Create(void * self_) {
     void MessageDialogHolder_Init(int* arg0, int arg1);
     void MenuButtonHolder_InitNull(void *arg0);
-    s32 NumberTextHolder_Init();
-    s32 PictureHolder_Init();
+    void NumberTextHolder_Init(void *, s32);
+    void PictureHolder_Init(void *, s32);
     void *LevelList_Destroy(void *arg0, int arg1);
     void *LevelList_Create(void *arg0);
-    s32 YesNoWindowHolder_Init();
     void CursorFrameHolder_InitNull(void *arg0);
     u8 * self = (u8 *)self_;
     SeasonScreen_Create(self);
@@ -833,7 +823,7 @@ extern "C" void LevelsMenu_OnOpen(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_1_17308(void);
+extern "C" void fn_1_17308(void *);
 #pragma cplusplus reset
 /* Hides the top button cursor as the roster level screen closes. */
 extern "C" void LevelsMenu_OnLeave(void *arg0) {
@@ -999,7 +989,7 @@ extern "C" void LevelsMenu_MoveCursor(u8 *arg0) {
 }
 
 extern "C" void LevelsMenu_UpdatePreviewCard(void *, s32, s32);
-extern "C" int Input_IsDataPressed(int);
+extern "C" s32 Input_IsDataPressed(void *);
 /* Handles moving through the two player columns, viewing player cards, and picking a player to move. */
 extern "C" void LevelsMenu_UpdateListInput(u8 *arg0) {
     int col = ListCursor_GetIndex(arg0 + 0x2C58) != 0;
@@ -1091,7 +1081,7 @@ struct W548DAC {
 };
 struct P548DAC { u16 id; u8 pad[7]; u8 b9; };
 struct S548DAC { u8 pad[0x2D48]; s32 m2d48; bool b2d4c; u8 pad2[0x2E0C - 0x2D4D]; W548DAC *w[2]; };
-extern "C" void ScrollList_SetCursorStill(void *arg0);
+extern "C" void ScrollList_SetCursorStill(void *, s32);
 /* Handles choosing the swap partner in the other column and checks roster minimums before moving. */
 extern "C" void LevelsMenu_UpdateSwapInput(void *arg0) {
     u16 a;
@@ -1214,7 +1204,7 @@ void SeasonLayout_GetPicturePosition(void *, void *, s32);
 void *PlayerCard_GetNode(void *);
 void Pane_SetPos(void *, void *);
 
-void CursorFrame_SetStill(void *);
+void CursorFrame_SetStill(void *, s32);
 }
 struct Owner5492F4 { u8 pad0[0x2B98]; void *icon[2]; s32 marker; u8 pad2BA4[0x2C58 - 0x2BA4]; u8 cursor[0x168]; s32 nameBox; s32 frameBox; s32 countBox; u8 pad2DCC[0x2E0C - 0x2DCC]; void *list[2]; };
 /* Updates the mini player card preview for the highlighted player or comparison pair. */
@@ -1379,7 +1369,7 @@ extern "C" void LevelList_Erase(int *arg0, void *arg1, L5D0D0_Node **arg2) {
     (*(s32 *)((u8 *)arg1 + 0x1C))--;
 }
 #pragma dont_inline reset
-extern "C" s32 MessageWindow_SetText(...);
+extern "C" void MessageWindow_SetText(void *, void *, s32);
 extern "C" void *Text_GetSeasonText(s32, s32);
 extern "C" void *LevelList_GetRow(void *arg0);
 extern "C" u8 PackedPlayer_GetMainPosition(void *);
@@ -1565,8 +1555,6 @@ extern "C" void LevelsMenu_ResetLists(u8 *arg0) {
 
 #pragma cplusplus on
 extern "C" s32 Player_GetCondition(u16);
-extern "C" UnkBits_1_328 *Player_GetConditionData(u16);
-extern "C" u32 Condition_IsMoveLocked(UnkBits_1_328 *);
 extern "C" void RosterMenu_AddRow(void *, const L5BB54_Vec *);
 /* Fills a column of the roster screen with its players. */
 extern "C" void RosterMenu_FillColumn(u8 *arg0, s32 arg1, s32 arg2, u16 *arg3) {
@@ -1836,8 +1824,8 @@ void LevelsMenu_SetPreviewPlayer(void *arg0, void *arg1, s32 arg2) {
 }
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" int Season_IsRegularSeason(...);
-extern "C" int Season_GetMonth(...);
+extern "C" s32 Season_IsRegularSeason(void *);
+extern "C" s32 Season_GetMonth(void *);
 struct O54A964 { virtual void x8(); virtual void xC(); virtual void v10(s32); virtual void x14(); virtual void x18(); virtual void x1C(); virtual void x20(); virtual void x24(); virtual void v28(void *); virtual void x2C(); virtual void x30(); virtual void x34(); virtual void x38(); virtual void x3C(); virtual void x40(); virtual void x44(); virtual void x48(); virtual void x4C(); virtual void x50(); virtual void x54(); virtual void x58(); virtual void x5C(); virtual void x60(); virtual void x64(); virtual void x68(); virtual void x6C(); virtual void x70(); virtual void x74(); virtual void x78(); virtual void x7C(); virtual void x80(); virtual void x84(); virtual void x88(); virtual void x8C(); virtual void x90(); virtual void x94(); virtual void x98(); virtual void x9C(); virtual void xA0(); virtual void xA4(); virtual void xA8(); virtual void xAC(); virtual void xB0(); virtual void xB4(); virtual void xB8(); virtual void xBC(); virtual void xC0(); virtual void xC4(); virtual void xC8(); virtual void xCC(); virtual void xD0(); virtual void xD4(); virtual void xD8(); virtual void xDC(); virtual void xE0(); virtual void xE4(); virtual void xE8(); virtual void xEC(); virtual void xF0(); virtual void vF4(); virtual void xF8(); virtual void xFC(); virtual void v100(void *); virtual void x104(); virtual void x108(); virtual void v10C(); };
 static inline void C10_54A964(void *o, s32 a) { ((O54A964 *)o)->v10(a); }
 static inline void C28_54A964(void *o, void *a) { ((O54A964 *)o)->v28(a); }
@@ -1855,7 +1843,7 @@ struct VObjDel44E4D4;
 extern "C" void MessageDialogHolder_Set(VObjDel44E4D4 **, VObjDel44E4D4 *);
 #pragma cplusplus reset
 extern void Window_AddText(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
-extern void Window_AddTextArray(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4, void *arg5);
+extern void Window_AddTextArray(void *, void *, void *, s32, void *, s32 *);
 #pragma optimization_level 3
 /* Builds all panels, counters, buttons, preview cards, roster columns, and warning dialog of the screen. */
 void LevelsMenu_BuildParts(void *self_) {
@@ -2125,20 +2113,20 @@ void *LevelListNodeBase_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_Init(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_Init(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

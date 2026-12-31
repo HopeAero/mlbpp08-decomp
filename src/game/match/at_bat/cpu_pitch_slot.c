@@ -1,6 +1,7 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "game/match/menu/batter_stats_panel.h"
+#include "engine/gfx/random.h"
 
 extern u8 *gAtBat;
 extern u8 *gMatch;
@@ -175,7 +176,6 @@ void CpuPitch_BalanceFastballs(void) {
 typedef struct { u8 pad[0x37836]; s16 v[15]; u8 b37854; u8 pad2[0x62]; u8 b378b7; } S262EFC;
 
 void CpuPitch_PickSlotByWeight(void) {
-    extern int Random_GetRange(int, int);
     u8 *team;
     u32 i;
     s16 v;

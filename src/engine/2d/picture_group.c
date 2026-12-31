@@ -3,6 +3,8 @@
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
 #include "engine/2d/palette_anim.h"
+#include "engine/file/disc_queue.h"
+#include "engine/math/vec.h"
 
 typedef struct Unk80021D5C {
     u8 unk0[0x54];
@@ -38,7 +40,6 @@ static inline Unk80021040 *Fn800211D8Find(Unk80021040 *arg0, s32 id) {
 M2C_UNK Picture_SetPalettes(s32, s32);
 M2C_UNK Memory_DeleteArray(s32);
 extern void *lbl_8014EB50[];
-M2C_UNK PaletteAnim_CopyPalettes();
 typedef struct Unk80021FCC {
     void *vtbl;
     u8 unk4[0x34];
@@ -58,7 +59,7 @@ typedef struct Unk80021FCC {
     f32 time;
 } Unk80021FCC;
 
-struct Unk80022380 *UpdateTask_Create(struct Unk80022380 *);
+void *UpdateTask_Create(void *);
 s32 Memory_New(s32);
 s32 Task_Start(s32, s32, s32);
 
@@ -181,7 +182,7 @@ static inline void Clear_80020E5C(Unk80021040 *arg0) {
     }
 }
 #pragma use_lmw_stmw on
-extern "C" s32 PictureGroup_Load(Unk80021040 *arg0, s32 arg1, s32 arg2) {
+extern "C" s32 PictureGroup_Load(Unk80021040 *arg0, s32 arg1, u32 arg2) {
     s32 PictureGroup_Build(Unk80021040 *);
     u8 *obj = (u8 *)PictureGroup_ResolveData(arg1, arg2);
     arg0->data = obj;
@@ -417,11 +418,10 @@ static inline void Clear_800215F0(Group_800215F0 *self) {
 extern "C" void PictureGroup_InitElement(void *);
 #pragma use_lmw_stmw off
 extern "C" s32 PictureGroup_Build(Group_800215F0 *self) {
-    extern s32 Memory_NewArray(s32);
+    extern void *Memory_NewArray(u32);
     extern void *__construct_new_array(void *, void (*)(void *), void (*)(void *), u32, u32);
     extern void *memset(void *, int, u32);
     extern s32 Memory_New(s32);
-    extern void Node_Attach(void *, void *);
     extern void Pane_SetRoot(void *, s32);
     if (self->count != self->table->count) {
         Clear_800215F0(self);
@@ -510,11 +510,10 @@ struct Element_8002183C {
 };
 struct Group_8002183C { u8 pad0[0x40]; Element_8002183C *elements; u32 count; };
 extern "C" {
-void Node_SetColor(void *, Color_8002183C *);
-void Pane_SetPos(void *, Vec_8002183C *);
-void Pane_SetScale(void *, Vec_8002183C *);
+void Node_SetColor(void *, void *);
+void Pane_SetPos(void *, void *);
+void Pane_SetScale(void *, void *);
 Color_8002183C Math_LerpVec4(const f32 *, const f32 *, f32);
-void Vec_Lerp(Vec_8002183C *, const f32 *, const f32 *, f32);
 }
 #pragma ppc_iro_level 1
 #pragma fp_contract off
@@ -585,7 +584,6 @@ extern "C" void PictureGroup_Animate(void *arg0) {
 #pragma pop
 
 
-Unk80021FCC *PaletteAnim_Create(Unk80021FCC *);
 s32 Memory_New(s32);
 s32 Task_Start(s32, s32, s32);
 void PaletteAnim_New(s32 arg0) {
@@ -654,14 +652,12 @@ void PaletteAnim_SetSpeed(void *arg0, f32 farg0) {
 #pragma pop
 
 
-Unk80021FCC *PaletteAnim_Create(Unk80021FCC *self);
 
 extern void *UpdateTask_Destroy(void *, int);
 extern void Memory_Delete(void *);
 
 
 #pragma function_align 4
-s32 PaletteAnim_CopyPalettes(Unk80021FCC *arg0);
 #pragma function_align reset
 
 typedef struct Unk80022380 {
@@ -678,7 +674,7 @@ s32 UpdateTask_OnMessage(void *, void *);
 
 int UpdateTask_TryCast(int arg0, void *arg1, int *arg2);
 
-Unk80022380 *UpdateTask_Create(Unk80022380 *arg0);
+void *UpdateTask_Create(void *);
 
 void *UpdateTask_Destroy(void *arg0, int arg1);
 

@@ -16,6 +16,8 @@ void SeasonGauge_Update(void *);
 void SeasonGauge_SetBarVisible(u8 *, s32, s32);
 void SeasonGauge_SetValue(void *, f32);
 void SeasonGauge_SetBarValue(void *, s32, f32);
+s32 SeasonGauge_IsBarVisible(void *, s32);
+void SeasonGauge_SetWidth(void *, f32);
 
 #ifdef __cplusplus
 }

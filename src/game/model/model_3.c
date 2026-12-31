@@ -15,7 +15,6 @@ extern void *PlateModel_Create(void*);
 extern void *BatModel_Create(void*);
 extern void *lbl_1_data_26868[];
 extern void BatModel_RefreshModel(u8 *);
-extern void Node_Draw(void *);
 extern void BatModel_Init(u8 *, s32, s32);
 
 extern void Node3D_SetChanged(void *, int);
@@ -85,20 +84,20 @@ extern void *BatModel_Destroy(void *, s32);
 extern void BatModel_Update(u8 *arg0);
 extern u8 DressedModel_IsShadowOn(u8 *arg0);
 extern void DressedModel_SetVisible(void *self, int arg1);
-extern void Model_GetShadowHeight(void);
-extern void Model_IsShadowShown(void);
+extern f32 Model_GetShadowHeight(f32 *);
+extern u8 Model_IsShadowShown(u8 *);
 extern int Model_IsVisible(void *);
 extern void Model_Refresh(u8 *p);
 extern void Model_SetShadowDirection(void *arg0, s32 arg1);
-extern void Model_SetShadowHeight(void *arg0, f32 arg1);
+extern void Model_SetShadowHeight(f32 *, f32);
 extern void Model_SetShadowVisible(void *self, s32 arg1);
-extern void Model_ShowShadow(void);
+extern void Model_ShowShadow(u8 *, u8);
 extern void* PlateCatcherModel_Destroy(void* arg0, int arg1);
 extern void PlateCatcherModel_SetVisible(void *arg0, int arg1);
 extern void* PlateModel_Destroy(void* arg0, int arg1);
 extern void* PlatePitcherModel_Destroy(void* arg0, int arg1);
 extern void* PlateUmpireModel_Destroy(void* arg0, int arg1);
-extern void Node_Update(void);
+extern void Node_Update(void *);
 
 /* Gets a character ready to be dressed. */
 int Model_Init(void *p);
@@ -544,7 +543,7 @@ void *PlateBatterModel_GetBat(void *arg0) {
 
 #pragma cplusplus on
 /* Readies the catcher of the at-bat: middle detail, his gear and round shadow. */
-extern "C" int PlateCatcherModel_Init(VObj1705D8 *arg0) {
+extern "C" int PlateCatcherModel_Init(VObj1705D8 *arg0, void *arg1) {
     Model_Init(arg0);
     Model_SetDetail(arg0, 1);
     Model_SetRoleAndGear(arg0, 3);
@@ -553,7 +552,7 @@ extern "C" int PlateCatcherModel_Init(VObj1705D8 *arg0) {
     return 1;
 }
 /* Readies the pitcher of the at-bat: middle detail, glove and shadow at the height of the mound. */
-extern "C" int PlatePitcherModel_Init(VObj1705D8 *arg0) {
+extern "C" int PlatePitcherModel_Init(VObj1705D8 *arg0, void *arg1) {
     Model_Init(arg0);
     Model_SetDetail(arg0, 1);
     Model_SetRoleAndGear(arg0, 2);
@@ -563,7 +562,7 @@ extern "C" int PlatePitcherModel_Init(VObj1705D8 *arg0) {
     return 1;
 }
 /* Readies the umpire behind the plate: middle detail, mask and round shadow. */
-extern "C" int PlateUmpireModel_Init(VObj1705D8 *arg0) {
+extern "C" int PlateUmpireModel_Init(VObj1705D8 *arg0, void *arg1) {
     Model_Init(arg0);
     Model_SetDetail(arg0, 1);
     Model_SetRoleAndGear(arg0, 6);
@@ -592,7 +591,7 @@ void PlateBatterModel_SetSide(void *arg0, s32 arg1) {
 }
 
 /* Gives the batter of the at-bat one of the 13 bats. */
-void PlateBatterModel_SetBatType(void *arg0) {
+void PlateBatterModel_SetBatType(void *arg0, s32 arg1) {
     BatModel_SetType((u8 *)arg0 + 0x1C30);
 }
 
@@ -650,7 +649,7 @@ void PlateCatcherModel_SetVisible(void *arg0, int arg1) {
 
 extern void Model_SetSide();
 /* Chooses the hand the catcher throws with. */
-void PlateCatcherModel_SetSide(void) {
+void PlateCatcherModel_SetSide(void *arg0, s32 arg1) {
     Model_SetSide();
 }
 

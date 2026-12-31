@@ -9,11 +9,13 @@
 #include "game/season/majors_picker.h"
 #include "game/season/postseason_and_records.h"
 #include "game/season/roster_plan.h"
+#include "game/season/performance_score.h"
+#include "game/season/season_dates.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
 /* Layout ids (file 0x714) of the gauge set up by BracketSegment_PlaceFirst and BracketSegment_Place: start/end pairs, then positions per kind. */
-extern s32 LeagueBests_GetValue(s32, s32);
+extern s32 LeagueBests_GetValue(s32 *, s32);
 extern s32 PerformanceScore_CalcPoints(s32, s32, s32, s32);
 #pragma cplusplus on
 struct CObj53EA30 { virtual void vf08(); virtual void vf0C(); virtual s32 vf10(s32); virtual s32 vf14(u16); };
@@ -60,12 +62,12 @@ typedef void (Obj5DAE4C::*Obj5DAE4CFn)();
 #pragma cplusplus reset
 extern s32 Season_IsEventDay(s32, s32, u32);
 #pragma cplusplus on
-extern "C" s32 Season_GetNextDay(void *, u32);
+extern "C" s32 Season_GetNextDay(void *, s32);
 #pragma cplusplus reset
 
 typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
 extern void *lbl_1_data_1509F0[];
-extern void TeamIdList_Create(void *);
+extern void *TeamIdList_Create(void *);
 extern void TeamIdListIter_Init(void *);
 
 extern u32 *TeamIdStore_GetAt(void *, int);
@@ -107,20 +109,7 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class Obj5D64D4 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C();
-    virtual u32 *vf30(s32);
-    virtual u32 *vf34();
-    virtual u32 *vf38();
-};
-extern "C" s32 Season_IsRegularSeason(Obj5D64D4 *);
-extern "C" int Season_IsTiebreakerTime(Obj5D64D4 *);
-extern "C" int Season_IsDivisionSeriesTime(Obj5D64D4 *);
-extern "C" int Season_IsChampionshipTime(Obj5D64D4 *);
-extern "C" int Season_IsPostseason(Obj5D64D4 *);
+extern "C" s32 Season_IsRegularSeason(void *);
 #pragma cplusplus reset
 
 typedef struct Obj5C7114 {
@@ -131,8 +120,8 @@ typedef struct Obj5C7114 {
     u8 running;
 } Obj5C7114;
 
-extern s32 Season_CountTeams(void);
-extern void TeamIdList_Add(void *, s32 *);
+extern s32 Season_CountTeams();
+extern void TeamIdList_Add(void *, void *);
 extern void TeamIdList_Begin(void *, void *);
 extern void TeamIdListIter_Assign(void *, void *);
 extern void *CpuTrade_Get(void);
@@ -149,10 +138,10 @@ extern void RosterPlan_LoadTeam(void *, s32, s32);
 extern void *lbl_1_data_15099C[];
 extern void *lbl_1_data_1509A8[];
 extern void TeamIdList_End(void *, void *);
-extern void *TeamIdListIter_Next(void *);
+extern void TeamIdListIter_Next(void *);
 extern void TeamRoles_ApplyPlan();
 extern void Roster_RefreshTeam(int, int);
-extern void MajorsPicker_Create(void *);
+extern void *MajorsPicker_Create(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -353,7 +342,6 @@ extern "C" void *PlayerFilter_Get(void);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
 #define W(i) ((s32 (*)(void *, s32))LeagueBests_GetValue)(self, i)
 #define A ((u32 (*)(s32, s32, u32, s32))PerformanceScore_CalcPoints)
 #define B ((u32 (*)(s32, s32, u32, s32))PerformanceScore_CalcPointsLowerBetter)
@@ -376,7 +364,7 @@ u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
 
 #pragma dont_inline reset
 
-extern s32 LeagueBests_GetValue(s32, s32);
+extern s32 LeagueBests_GetValue(s32 *, s32);
 extern s32 PerformanceScore_CalcPoints(s32, s32, s32, s32);
 
 #pragma dont_inline on
@@ -555,7 +543,7 @@ void *RosterWork_Create(void *arg0) {
     return arg0;
 }
 
-extern void CpuTrade_New(void);
+extern void *CpuTrade_New(void);
 extern void *fn_1_5D9930(void *, int);
 extern int FrameBudget_Destroy(int, int);
 u8 *RosterWork_Destroy(u8 *arg0, s32 arg1) {
@@ -639,7 +627,6 @@ void RosterWork_StepBegin(void *arg0) {
 #pragma cplusplus on
 extern "C" u32 Season_GetToday(void);
 extern "C" s32 Season_IsDayInRange(u32 *, u32);
-extern "C" int Season_IsWorldSeriesTime(Obj5D64D4 *);
 
 #pragma cplusplus reset
 void RosterWork_PlanPostseason(void *arg0) {
@@ -801,7 +788,6 @@ extern void RosterWork_GoToFirstTeam(Obj5C7114 *);
 void RosterWork_StepNextTeam(Obj5C7114 *arg0) {
     extern int TeamIdListIter_IsSame(void *, void *);
     extern void RosterWork_AddProgress(u8 *);
-    extern s32 Season_IsWinter(void *);
     s32 tmp[4];
     TeamIdListIter_Next(arg0->teamIter);
     RosterWork_AddProgress((u8 *)arg0);

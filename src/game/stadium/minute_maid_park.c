@@ -10,6 +10,7 @@
 #include "game/stadium/lamp_glare.h"
 #include "game/stadium/smoke_emitter.h"
 #include "game/stadium/stadium.h"
+#include "game/match/camera_planes.h"
 
 #pragma cplusplus on
 struct VObj10 {
@@ -41,7 +42,6 @@ struct V6FD964 {
 #pragma cplusplus reset
 
 extern void Task_Kill(void *);
-extern void SmokeEmitter_Stop(void *);
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -59,7 +59,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 extern u32 __ptmf_null[4];
 
 extern u8 *gMatch;
-extern s32 Stadium_IsHomeTeamBatting(void *);
 extern s32 Memory_New(s32);
 typedef struct { f32 x, y, z, w; } Q6FBA00;
 #pragma cplusplus on
@@ -91,13 +90,8 @@ extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
 typedef struct { u32 x, y, z; } Vec3u_6F61B0;
-extern void PlayCamera_UsePlace(void *, s32);
 extern f32 PlayCamera_GetDistance(void *);
-extern void PlayCamera_StartHomeRunTrot(void *);
-extern void PlayCamera_UpdateHomeRunTrot(void *);
-extern s32 PlayCamera_TryCutGameEndingTrot(void *);
 extern void PlayCamera_Approach(void *, f32);
-extern void PlayCamera_StartHomeRunThirdBase(void *);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -111,8 +105,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_EndSideChange(void *);
-extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -434,7 +426,6 @@ struct C_6FD9B4 {
     u8 pad5D1[0x26F];
     s32 x840;
 };
-extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 extern "C" void MinuteMaidPark_OpenRoof(u8 *, s32);
 /* Gives Minute Maid Park (Houston) its light and its sky, and closes the roof when it rains. */
 extern "C" void MinuteMaidPark_SetTimeOfDay(C_6FD9B4 *self, s32 a, s32 b, u8 *d) {
@@ -466,7 +457,6 @@ extern "C" void MinuteMaidPark_SetTimeOfDay(C_6FD9B4 *self, s32 a, s32 b, u8 *d)
 #pragma pop
 
 #pragma cplusplus on
-extern "C" s32 Camera_TestPlane(void *, void *);
 /* Shows only what the camera sees of Minute Maid Park (Houston); the roof has its own rule. */
 extern "C" void MinuteMaidPark_HideUnseenParts(u8 *arg0) {
     u8 *p;
@@ -532,7 +522,6 @@ Vec_6FD7D4 *Node3D_GetPosition(void *);
 void Announcer_PlayTrainStart(void *);
 void Announcer_PlayTrainEnd(void *);
 void SmokeEmitter_MoveTo(s32, Vec_6FD7D4 *);
-void SmokeEmitter_Stop(void *);
 void MinuteMaidPark_StartTrainSmoke(Stadium_6FD7D4 *);
 void Task_Kill(void *);
 }
@@ -595,9 +584,7 @@ extern "C" void MinuteMaidPark_RunHomeRunShow(Stadium_6FD7D4 *self, s32 step) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void PlayCamera_UsePlace(void *, s32);
 extern "C" f32 PlayCamera_GetDistance(void *);
-extern "C" void PlayCamera_StartHomeRunTrot(void *);
 #pragma push
 #pragma optimize_for_size on
 #pragma opt_common_subs off
@@ -608,8 +595,6 @@ extern "C" s32 MinuteMaidPark_GetRoofFrame(void *arg0);
 extern "C" void MinuteMaidPark_SetRoofFrame(Stadium_6FD7D4 *self, s32 time);
 extern "C" void MinuteMaidPark_StartHomeRunCamera(void *self, s32 arg1);
 extern "C" void MinuteMaidPark_UpdateHomeRunCamera(void *view, s32);
-extern "C" void Stadium_RunStep(void);
-extern "C" void Stadium_WaitFiles(void);
 extern "C" void fn_1_6FED64(void *arg0, s32 arg1);
 extern "C" void fn_1_6FED6C(void *arg0, s32 arg1);
 extern "C" s32 fn_1_6FED74(s32 arg0, s32 arg1);

@@ -8,10 +8,10 @@
 #include "game/season/ui/leader_snapshot.h"
 #include "game/sound/commentary_task.h"
 #include "game/success/success_ability_learn.h"
+#include "game/match/at_bat/broken_bat.h"
 
 extern u8 *gAtBat;
 extern u8 *gGameState;
-extern void LeaderSnapshot_Close(void *);
 extern u8 *gMatch;
 
 #pragma cplusplus on
@@ -108,8 +108,7 @@ typedef struct Condition266FA8 {
     u16 thrown;
 } Condition266FA8;
 #define PITCHER_266FA8 ((Pitcher266FA8 *)gAtBat)
-extern s32 Player_GetPitchSpeed(void *);
-extern u8 Player_GetPitchLevel(void *, u8);
+extern u8 Player_GetPitchSpeed(void *);
 extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);

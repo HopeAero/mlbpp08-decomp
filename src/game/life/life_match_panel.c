@@ -12,6 +12,10 @@
 #include "game/roster/pitch_chart.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "game/life/life_career_card.h"
+#include "game/life/life_team_role.h"
+#include "game/life/life_trait_panel.h"
+#include "game/match/cpu_sub.h"
 #pragma cplusplus on
 class VObj4C6E44 {
 public:
@@ -52,9 +56,6 @@ s32 markPlaceB_4C61D0 = 0x40000130;
 s32 markPlaceC_4C61D0 = 0x40000138;
 s32 portraitPlace_4C61D0 = 0x4000012C;
 extern void Layout_LoadPoint(void *, void *, void *);
-extern s32 TeamCell_Create(void *, s32, s32);
-extern void TeamCellHolder_Set(void *, s32);
-extern void *TeamCellHolder_Get(void *);
 extern void *PlayerPlate_New(void *, int);
 #pragma cplusplus on
 class Unk4CE03C {
@@ -70,12 +71,11 @@ public:
 static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
-struct Pos4CD480 { f32 v[4]; };
 struct ScrollPos { f32 v[4]; } __attribute__((aligned(16)));
 /* A position filled by the call itself; the caller goes on with the pointer it returns. */
 struct EmptyPos { f32 v[4]; EmptyPos() {} } __attribute__((aligned(16)));
 #define newScrollPos(x, y) (((const ScrollPos &(*)(const EmptyPos &, f32, f32))Math_SetPoint)(EmptyPos(), x, y))
-extern "C" Pos4CD480 *Math_SetPoint(void *, f32, f32);
+extern "C" void Math_SetPoint(void *, f32, f32);
 #pragma cplusplus reset
 void Math_ClearVec4(void *);
 #pragma cplusplus on
@@ -111,7 +111,7 @@ struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a;
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern s32 Pane_SetPos(void*);
+extern void Pane_SetPos(void *, void *);
 
 #pragma dont_inline on
 
@@ -297,10 +297,9 @@ void Picture_LoadPalettes(void *, s32, void *);
 #define PLACE_4C61D0(p, at) ((void (*)(void *, void *))Pane_SetPos)(p, at)
 #define PLACE_XY_4C61D0(p, x, y) ((void (*)(void *, f32, f32))Pane_SetPosXY)(p, x, y)
 #define FIND_4C61D0(at, file, name) Layout_LoadPoint(at, (void *)(file), (void *)(name))
-extern "C" void LifeSaveCard_Destroy(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 const u16 lbl_1_rodata_2EF48[10] = { 3850, 3851, 3852, 3853, 3854, 0, 65535, 0, 0, 0 };
 
 /* numbers of the panel: order, hour, runs and outs, with their signs */
@@ -569,7 +568,6 @@ extern "C" void LifeSaveCard_BuildPanel(void *arg0) {
 extern "C" {
 void Panel_SetPalette(void *, s32);
 void PlayerPlate_SetName(void *, void *);
-void PlayerPlate_SetBack(void *, s32);
 }
 /* Shows the saved-game card again: the +DD picture, the empty slot picture, or the whole card. */
 extern "C" void LifeSaveCard_Refresh(void *arg0) {

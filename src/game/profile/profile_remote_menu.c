@@ -22,6 +22,11 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/match/hud/formation_menu.h"
+#include "game/match/hud/zone_grid.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/save/save_port.h"
 void Screen_SetState(void *, s32);
 extern void *lbl_1_data_145128[];
 void ProfileStepList_ClearLinks(void *);
@@ -38,10 +43,10 @@ struct V522EF0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int
 #pragma cplusplus reset
 void MenuScreen_Refresh(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-void Picture_Create(void *);
-void Picture_Destroy(void *, s32);
+void *Picture_Create(void *);
+void *Picture_Destroy(void *, s32);
 extern void *lbl_1_data_145030[];
-void ProfileRecord_Create(void *);
+void *ProfileRecord_Create(void *);
 void *ProfileStepList_CreateItems(void *);
 
 s16 *Layout_GetPlace(s32, void *);
@@ -230,8 +235,7 @@ int ProfileStepList_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0 !
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" void fn_1_DA87C(void *, s32);
-extern "C" void ProfileRecord_Destroy(void *, s32);
+extern "C" void *ProfileRecord_Destroy(void *, s32);
 const s32 helpTexts_5225FC[6] = { 0xF2F, 0x5AE, 0x687, 0xBDD, 0x219, 0 };
 extern "C" void *ProfileStepList_DestroyItems(void *, int);
 extern "C" void *ProfileRemoteMenu_Destroy(void *arg0, s32 arg1) {
@@ -372,7 +376,6 @@ struct Screen_522644 {
 };
 extern "C" {
 extern const u32 lbl_1_rodata_14CE8;
-void fn_1_71920(void *, void *);
 void *Screen_GetLayer(void *, s32);
 void *StretchFrame_New(void *, s32);
 void Panel_SetPalette(void *, s32);
@@ -383,7 +386,6 @@ void CursorFrame_SetKind(void *, s32);
 void *TransferWindow_New(void *, s32);
 void *RemoteSavePort_New(void *, s32);
 void *HelpBox_New(void *, s32, s32);
-void HelpBox_SetLines(void *, s32);
 }
 #define PLACE_522644(code) Layout_GetPlace(0xF2F, (void *)(code))
 #pragma fp_contract off
@@ -789,7 +791,7 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-s32 Input_IsDataPressed(s32);
+s32 Input_IsDataPressed(void *);
 s32 ListCursor_MoveRight(void *);
 s32 ListCursor_MoveLeft(void *);
 void Screen_SetState(void *, s32);
@@ -839,28 +841,23 @@ void TransferWindow_OpenRemoteChoice(void *, s32, s32);
 s32 TransferWindow_IsAccepted(void *);
 u16 TransferWindow_GetChoice(void *);
 void ProfileTable_SelectRecord(s32);
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
 void TransferWindow_SetProfileTitle(void *, s32, s32);
 void TransferWindow_ShowQuestion(void *, s32);
 void TransferWindow_ShowArrow(void *, s32);
 void TransferWindow_ShowProfile(void *, s32, s32, void *);
 void TransferWindow_SetPlainBlanks(void *, s32, s32);
-s32 SavePort_GetResult(void *);
 void TransferWindow_ShowPlayer(void *, s32, void *, u8);
 void TransferWindow_SetPanelKind(void *, s32, s32);
 void TransferWindow_PlacePanels(void *, s32, s32, s32, s32);
 void TransferWindow_OpenYesNo(void *, s32, s32);
-void SavePort_SelectChannel(void *, s32);
 s32 RemoteSavePort_StartQuietRead(void *, s32, void *, s32);
 s32 RemoteSavePort_StartRead(void *, s32, void *, s32);
 s32 RemoteSavePort_StartWrite(void *, s32, void *, s32);
-s32 SavePort_IsBusy(void *);
-void ProfileSaveJob_UnpackOne(void *, void *);
-void ProfileRecord_Create(void *);
+void *ProfileRecord_Create(void *);
 void ProfileTable_SetRecord(void *, s32);
-void ProfileRecord_Destroy(void *, s32);
-void ProfileSaveJob_PackOne(void *, void *);
+void *ProfileRecord_Destroy(void *, s32);
 void ProfileRecord_Copy(void *, void *);
 void ProfileTable_SetDirty(s32);
 }
@@ -1267,8 +1264,6 @@ void ProfileRecord_Copy(void *dst, void *src) {
 
 extern void *gPlayerCodeFields;
 extern s32 Save_UnpackFields(void *, void *, void *);
-extern void Player_ReadCodeWithStats(void *, void *);
-extern void Player_SetSavedNameLetter(void *, s32, u16);
 s32 ProfileRemoteMenu_UnpackPlayer(void *arg0, void *arg1, void *arg2) {
     s32 buf[64] = {0};
     s32 ret = Save_UnpackFields(arg1, buf, gPlayerCodeFields);
@@ -1298,20 +1293,20 @@ void *ProfileStepList_DestroyLink(void *arg0, int arg1) {
     return arg0;
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -1319,7 +1314,7 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_17308(void);
+extern void fn_1_17308(void *);
 void *lbl_1_data_145030[62] = {
     0, 0, (void *)ProfileRemoteMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)ProfileRemoteMenu_RequestFiles,

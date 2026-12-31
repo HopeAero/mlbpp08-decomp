@@ -79,6 +79,14 @@ void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 s32 SlideGroup_IsOver(void *);
 s32 SlideGroup_HasPiece(s32, u32);
 void SlideGroup_FindClippedParts(void *);
+void NameKeyboard_SetText(void *, s32, void *);
+void NameKeyboard_GetText(void *, s32, void *);
+s32 NameKeyboard_HasText(void *, s32);
+s32 NameKeyboard_IsPlainText(void *, s32);
+void *Screen_Destroy(void *, s32);
+void Scene_RequestNoHistory(void *, s32);
+void SlideGroup_CopyBox(void *, void *);
+void SlideGroup_MovePiece(void *, void *);
 
 #ifdef __cplusplus
 }

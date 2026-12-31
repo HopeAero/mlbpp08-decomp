@@ -10,7 +10,6 @@
 #include "game/sound/commentary.h"
 #include "game/success/success_ability_learn.h"
 #include "game/success/success_ability_list.h"
-#include "game/success/success_auto_boost.h"
 #include "game/success/success_boost_menu.h"
 #include "game/success/success_boost_steps.h"
 #include "game/success/success_event.h"
@@ -19,6 +18,34 @@
 #include "game/success/success_status_panel.h"
 #include "game/success/success_window.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "engine/2d/palette_anim.h"
+#include "game/match/at_bat/broken_bat.h"
+#include "game/match/game_root.h"
+#include "game/match/match_setup.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 Player_GetAbilityLevel(u8 *, s32);
+void Player_GetDayGameTrait(void *, void *);
+void Player_GetRainTrait(void *, void *);
+void *SuccessAutoBoost_Create(void *);
+void *SuccessBoostMenu_Get(void);
+s32 SuccessParam_AddMotivation(void *, s32);
+s32 SuccessParam_AddVitality(void *, s32);
+void SuccessParam_ApplyGear(void *, u8 *);
+s32 SuccessParam_GetAbility(void *, s32);
+u32 SuccessParam_GetBattingForm(void);
+u32 SuccessParam_GetPitchingForm(void *);
+f32 SuccessParam_GetTopSpeed(void *, u8 *);
+u8 SuccessParam_GetTopSpeedMph(void *, u8 *);
+s32 SuccessParam_HasAbility(s32, s32, s32);
+s32 SuccessParam_ScaleByMotivation(void *, s32);
+s32 SuccessParam_SetAbility(s32, s32, s32);
+void SuccessParam_SetTopSpeed(f32, void *, u8 *);
+#ifdef __cplusplus
+}
+#endif
 
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
@@ -36,9 +63,9 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 extern int Input_IsAcceptPressed(int);
 extern s32 SuccessAutoBoost_RateLevel();
 extern u8 Player_GetTrajectory(u8 *);
-extern u8 Player_GetPower(u8 *);
-extern u8 Player_GetRunSpeed(u8 *);
-extern u8 Player_GetFielding(u8 *);
+extern u8 Player_GetPower(void *);
+extern u8 Player_GetRunSpeed(void *);
+extern u8 Player_GetFielding(void *);
 extern u8 Player_GetPitchSpeed(void *);
 extern s32 SuccessAutoBoost_RateSpeed(void *, int);
 extern s32 SuccessAutoBoost_RateControl(void *, int);
@@ -46,7 +73,6 @@ extern s32 SuccessAutoBoost_RateStamina(void *, int);
 extern s32 SuccessAutoBoost_Pay(s16 *, s32, s32);
 extern s16 SuccessAutoBoost_RateBreakingBalls(void *);
 extern int SuccessAutoBoost_FindNextPitch(void *, int);
-extern u8 Player_GetPitchLevel(void *, int);
 extern u8 Player_GetPitchType(void *, int);
 extern s16 gSuccessBoostCosts[];
 extern void SuccessBoostMenu_ApplyAbility(void *);
@@ -73,19 +99,18 @@ extern s32 SuccessItem_Remove(void *, s32, s32);
 extern u8 lbl_1_bss_E850[];
 extern u32 SuccessItem_IsOwned(void *, int);
 #include "item_data.h"
-extern void Player_SetStamina(u8 *, u8);
-extern void Player_SetControl(u8 *, u8);
+extern void Player_SetStamina(void *, u8);
+extern void Player_SetControl(void *, u8);
 extern void Player_SetErrorResistance(u8 *, u8);
 extern void Player_SetFielding(u8 *, u8);
 extern void Player_SetArmStrength(u8 *, u8);
 extern void Player_SetRunSpeed(u8 *, u8);
-extern void Player_SetPower(u8 *, u8);
+extern void Player_SetPower(void *, u8);
 extern void Player_SetContact(u8 *, u8);
 extern void Player_SetTrajectory(u8 *, u8);
 extern s32 SuccessBoost_CalcMissing(void *);
 extern s8 lbl_1_bss_B978[];
 extern void SuccessAutoBoost_RaisePitch(void *arg0, s32 slot, u32 id);
-extern u8 Player_GetSubPositionGrade(void *);
 extern void SuccessBoostMenu_MoveCursor(void *, s32);
 extern s8 Player_GetCatcherTrait(void *);
 extern u8 lbl_1_bss_BA58[];
@@ -178,7 +203,6 @@ extern void SuccessBoostMenu_ScrollToAbility(void *, s32);
 
 #pragma dont_inline on
 
-extern void fn_800224D4(void*, int);
 
 #pragma cplusplus on
 extern "C" int Input_IsDownPressed(int);
@@ -2331,7 +2355,7 @@ void SuccessParam_ApplyGear(void *arg0, u8 *a) {
 }
 
 /* At the start of each week moves the counters: affection fades, days pass and the shop's goods are cleared. */
-void SuccessParam_StartWeek(void) {
+void SuccessParam_StartWeek(void *arg0) {
     if (lbl_1_bss_BA58[0x2C4A] == 1) {
         if (*(s8 *)&lbl_1_bss_BA58[0x2D03] > 50) {
             lbl_1_bss_BA58[0x2D03]--;
@@ -2443,7 +2467,6 @@ public:
 
 /* Notes that the gamble board it had opened is gone. */
 void SuccessBoostMenu_ForgetChild(void *arg0, void *arg1) {
-    extern s32 fn_1_B84E0(void *);
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         if (((void *(*)(void))Task_GetCaller)() == *(void **)((u8 *)arg0 + 0x60)) {
@@ -2511,7 +2534,6 @@ int SuccessBoostMenu_WaitEntry(void* arg0) {
 extern "C" s32 SuccessBoostMenu_ReadButtons(u8 *);
 extern "C" s32 SuccessBoostMenu_UpdateLeaveQuestion(void *);
 extern "C" s32 SuccessBoostMenu_UpdateGamble(u8 *);
-extern "C" void SuccessBoostMenu_UpdateHighlight(struct Obj20ABB0 *);
 /* One frame of use: the list, the question when leaving, or the gamble. */
 extern "C" s32 SuccessBoostMenu_UpdateUse(void *arg0) {
     class V {
@@ -3263,9 +3285,8 @@ extern u8 lbl_1_data_553BC[];
 extern u8 lbl_1_data_553DC[];
 extern u8 SuccessAutoBoost_GetPitch(void *arg0, int arg1);
 extern s32 SuccessAutoBoost_PickNewPitch(void *arg0);
-extern u8 Player_GetThrowingHand(u8 *);
+extern u8 Player_GetThrowingHand(void *);
 extern u8 Player_GetPitchType(void *, int);
-extern u8 Player_GetPitchLevel(void *, int);
 static inline s32 Less206D1C(u8 *p) {
     return Rand_Range(0x63) < *(s8 *)(p + 0x42) * 15;
 }
@@ -3824,7 +3845,6 @@ s32 SuccessAutoBoost_RateStamina(void *p, int id) {
     return r;
 }
 
-extern void Player_SetPitchType(void *, s32, s32);
 extern void Player_SetPitchLevel(void *, u32, u32);
 /* Rates the breaking balls from 0 to 30 by how many and how strong. */
 s16 SuccessAutoBoost_RateBreakingBalls(void *arg0) {
@@ -3853,8 +3873,7 @@ s16 SuccessAutoBoost_RateBreakingBalls(void *arg0) {
     }
     return total;
 }
-extern void SuccessBoostMenu_DrawCursor(void);
-extern void SuccessWindow_BlinkCursor(void);
+extern void SuccessWindow_BlinkCursor(void *);
 void *lbl_1_data_54A10[14] = {
     0, 0, (void *)SuccessBoostMenu_Destroy, (void *)UpdateTask_TryCast, (void *)SuccessBoostMenu_ForgetChild,
     (void *)SuccessBoostMenu_Update, (void *)SuccessBoostMenu_Release, (void *)SuccessWindow_SetState,

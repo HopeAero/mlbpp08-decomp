@@ -44,6 +44,16 @@ s32 SeasonPractice_GetFieldRole();
 void *PracticeGrowth_New(void);
 void SeasonFieldViewStatus_ShowMessage(u8 *, s32);
 void SeasonFieldViewStatus_SetNumbers(u8 *, s32, s32);
+void *SeasonFriendshipChart_New(void *);
+s32 SeasonPractice_HasPlayerAt(void *);
+void SeasonPracticeManager_Clear(void *);
+void SeasonPracticeManager_JoinGroup(void *, u8, s32, u32);
+void *SeasonPracticeData_Create(void *);
+void PracticeGrowth_AddDay(void *);
+s32 SeasonPractice_IsInGroupAt(s32);
+void SeasonPracticeManager_Close(void *);
+s32 SeasonPractice_GetView(s32);
+u32 SeasonPractice_GetPosition(void *);
 
 #ifdef __cplusplus
 }

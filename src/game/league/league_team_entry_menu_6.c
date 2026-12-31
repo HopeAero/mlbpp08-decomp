@@ -17,6 +17,14 @@
 #include "game/season/ui/award_display.h"
 #include "game/ui/controller_prompt.h"
 #include "game/ui/label_and_slides.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/league/league_stats_menu.h"
+#include "game/match/hud/formation_menu.h"
+#include "game/menu/keyboard.h"
+#include "game/save/save_jobs.h"
+#include "game/save/save_port.h"
+#include "game/season/condition.h"
+#include "game/season/player_stat_records.h"
 #pragma cplusplus on
 struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
 #pragma cplusplus reset
@@ -37,7 +45,6 @@ typedef struct F3A1550 { u32 hi:8; u8 b; } F3A1550;
 void *LevelMoveRecord_Init(void *);
 void *TradeRecord_Init(void *);
 extern void *memcpy(void *, const void *, unsigned long);
-void StandingsEntry_Init(F3A1550 *);
 #pragma cplusplus on
 struct Obj38DEEC {
     char pad[0x2ba4];
@@ -756,7 +763,6 @@ extern "C" void *LeagueStartWindow_Create(void *);
 #pragma cplusplus reset
 
 extern void *lbl_1_data_12D618[];
-extern void Input_SetControllerType(s32, s32);
 struct Unk3B48F8 {
     u8 pad0[0x170];
     void *panel[2];   /* 0x170 */
@@ -988,7 +994,6 @@ void LeagueStartWindow_StepReady(void *self) {
 #pragma dont_inline off
 #pragma function_align 4
 extern "C" void LeagueStartWindow_StepFadeOut(void *arg0) {
-    extern void Input_SetControllerType(s32, s32);
     u8 *self = (u8 *)arg0;
     Unk3B48F8 *menu = (Unk3B48F8 *)arg0;
     f32 t = Node_GetAlpha(*(void **)(self + 0x60)) - 0.1f;
@@ -1037,8 +1042,8 @@ void LeagueStartWindow_Open(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void Quad_SetRect(void *obj, f32 *rect);
-extern "C" void Quad_SetCornerColor(void *obj, s32 i, f32 *color);
+extern "C" void Quad_SetRect(void *, void *);
+extern "C" void Quad_SetCornerColor(void *, s32, void *);
 #pragma optimize_for_size off
 #pragma dont_inline off
 extern "C" void LeagueStartWindow_BuildParts(u8 *arg0, void *arg1) {
@@ -1227,7 +1232,6 @@ void *SavedTeam_Init(u8 *arg0)
 }
 
 void SavedRotation_Init(u8 *arg0);
-void Condition_Init(void *);
 void SavedRotation_Init(u8 *arg0)
 {
     u16 *a = (u16 *)arg0;
@@ -1412,9 +1416,6 @@ void LeagueSave_StepWaitRead(u8 *arg0);
 
 s32 LeagueSave_OpenPort(u8 *arg0);
 void LeagueSave_ClosePort(const u8 *arg0);
-extern s32 SavePort_GetResult(void *);
-extern s32 SavePort_IsBusy(void *);
-extern void MainSavePort_StartWrite(void *, s32, void *, s32);
 void LeagueSave_StepOpenToSave(u8 *arg0) {
     if (LeagueSave_OpenPort(arg0) != 0) {
         *(s32 *)(arg0 + 0x38) = 2;
@@ -1455,7 +1456,6 @@ void LeagueSave_StepOpenToLoad(u8 *arg0) {
     }
 }
 
-extern void MainSavePort_StartQuietRead(void *, s32, void *, s32);
 void LeagueSave_StepRead(u8 *arg0) {
     if (SavePort_IsBusy(*(void **)(arg0 + 0x21864)) == 0) {
         MainSavePort_StartQuietRead(*(void **)(arg0 + 0x21864), 0, arg0 + 0x3C, 0x21828);
@@ -1540,12 +1540,9 @@ void LeagueSave_LoadTeamPlayers(void *arg0, void *arg1, void *arg2) {
     extern s32 Team_IsArrange(void *);
     extern u8 *Arrange_GetTeam(u32);
     extern void Player_GetRoleSettings(void *, s32);
-    extern s32 Player_GetSavedNameLetter(void *, s32);
-    extern u32 Player_GetId(void *);
+    extern u16 Player_GetSavedNameLetter(void *, s32);
     extern void Player_Pack(void *, void *);
-    extern void PackedPlayer_SetId(void *, s32);
-    extern u16 Roster_GetSlotPlayerId(void *);
-    extern void PackedPlayer_ClearSeasonFigures(void *);
+    extern void PackedPlayer_SetId(void *, u16);
     u8 *in;
     Entry3B5FB0 *out;
     s32 j;

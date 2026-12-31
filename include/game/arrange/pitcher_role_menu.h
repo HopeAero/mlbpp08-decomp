@@ -42,6 +42,17 @@ s32 PlayerNumberList_ReadCount(s32 *);
 s32 PlayerNumberList_Clear(void *);
 void PlayerNumberList_InitBlock(void *);
 void *PlayerNumberList_FindByte(void *, s32);
+void Math_ClearRect(void *);
+void Picture_ClearDescription(void *);
+void PitcherRoleMenu_Init(void *);
+void Math_CopyVec4(void *, void *);
+void PitcherRoleMenu_DrawCard(void *);
+void PitcherRoleMenu_DrawGroups(void *);
+void PitcherRoleMenu_SortNodes(void *);
+void PitcherRoleMenu_CalcGroupPlaces(void *);
+void PitcherRoleMenu_LoadRoles(void *);
+void PitcherRoleMenu_KeepRoles(void *);
+void PitcherRoleMenu_ResetRoles(void *);
 
 #ifdef __cplusplus
 }

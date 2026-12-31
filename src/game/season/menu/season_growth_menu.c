@@ -14,6 +14,8 @@
 #include "game/season/ui/season_screen.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "game/season/contract.h"
+#include "game/ui/batter_grade_row.h"
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
@@ -41,7 +43,6 @@ typedef struct OptionsTab {
 /* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-void Math_ClearVec4(void *);
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -51,7 +52,7 @@ struct Ptr68105CB { VObjDel44E4D4 *p; inline ~Ptr68105CB() { if (p != 0) delete 
 #pragma cplusplus reset
 
 extern s32 Input_IsAcceptPressed(s32);
-extern s32 Input_IsDataPressed(s32);
+extern s32 Input_IsDataPressed(void *);
 #pragma cplusplus on
 /* Screen object that owns the widgets freed by DraftRosterSummaryMenu_Release. */
 class Obj657618 { public: virtual ~Obj657618(); virtual void vf08(s32); };
@@ -64,7 +65,7 @@ extern void SeasonScreen_Init(void *);
 extern void *WinterFreeAgents_Get(void);
 extern void WinterFreeAgents_EndDay(void);
 extern void WinterFreeAgents_Free(void);
-extern void RosterRowList_Destroy(void *, s32);
+extern void *RosterRowList_Destroy(void *, s32);
 extern void *lbl_1_data_157DC0[];
 #pragma cplusplus on
 extern "C" void SeasonScreen_Init(void *);
@@ -403,11 +404,8 @@ extern "C" void SeasonGrowthMenu_ShowSelectedPlayer(void *self, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern s32 Input_IsRepeating(s32, s32);
-extern void GrowthPanel_MoveLeft(void *);
-extern void GrowthPanel_MoveRight(void *);
-extern void RosterRowList_Create(void *);
-extern void fn_1_5CAC44(void *, void *);
+extern s32 Input_IsRepeating(void *, s32);
+extern void *RosterRowList_Create(void *);
 void *RosterEventReviewMenu_Create(u8 *arg0);
 
 void RosterEventReviewMenu_New(void *arg0) {
@@ -495,21 +493,20 @@ extern "C" void RosterEventReviewMenu_StartLeave(u8 *arg0) {
 
 #pragma cplusplus reset
 
-extern void RosterEventReviewMenu_Update(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

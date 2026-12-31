@@ -25,8 +25,6 @@ extern "C" void fn_1_6539C(void) {
 __declspec(section ".ctors") static void (*const fn_1_6539C_ctor)(void) = fn_1_6539C;
 #pragma cplusplus reset
 
-extern void FileSaveLayout_GetSpaceNeeded(void);
-extern void SlotSaveLayout_BuildPath(void);
 void *lbl_1_data_6F78[14] = {
     0, 0, (void *)LifeSaveLayout_Destroy, (void *)LifeSaveLayout_GetSection, (void *)LifeSaveLayout_GetKind, (void *)SlotSaveLayout_GetSectionCount, (void *)SlotSaveLayout_GetFileCount,
     (void *)SlotSaveLayout_BuildPath, (void *)FileSaveLayout_GetSpaceNeeded, (void *)FileSaveLayout_GetHeaderSize, (void *)SaveLayout_GetHeaderOffset, (void *)LifeSaveLayout_GetTitle,

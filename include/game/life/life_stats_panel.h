@@ -9,6 +9,7 @@ extern "C" {
 #endif
 
 void *LifeStatsPanel_Create(void *);
+void LifeStatsPanel_SetValues(void *, void *);
 
 #ifdef __cplusplus
 }

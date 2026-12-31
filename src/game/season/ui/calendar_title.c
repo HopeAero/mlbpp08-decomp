@@ -18,6 +18,9 @@
 #include "game/season/ui/calendar_month.h"
 #include "game/season/ui/leader_snapshot.h"
 #include "game/season/ui/season_character.h"
+#include "engine/2d/picture_group.h"
+#include "game/season/season_dates.h"
+#include "game/ui/batter_grade_row.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -26,7 +29,6 @@
 extern s32 lbl_1_data_155BE8[3];
 typedef struct CalendarEvents4 { s32 id[4]; } CalendarEvents4; /* March exhibition events 16-19 */
 extern const u8 lbl_1_rodata_3F1A0[16];
-extern s32 Season_CalcFirstWeekday(void *, s32, s32);
 extern s32 Season_GetDaysInMonth(void *, s32, s32);
 
 /* First and last day of a week of the season calendar. */
@@ -94,8 +96,8 @@ public:
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 extern u8 lbl_1_data_155190[];
-extern void TeamList_CreateCopy(void *, void *);
-extern void TeamList_Destroy(void *, int);
+extern void *TeamList_CreateCopy(void *, void *);
+extern void *TeamList_Destroy(void *, s32);
 #pragma cplusplus on
 struct VObj624D54 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -123,8 +125,6 @@ typedef struct L643_Ent { s32 a, b, c, d, e, f, g, h, i; } L643_Ent;
 typedef struct L643_Obj { char pad[0x2FD8]; L643_Ent ent[42]; L643_Ent saved[42]; } L643_Obj;
 extern void Pane_SetPos(void *, void *);
 extern s32 Season_CalcEventDate(void *, s32, s32);
-extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, u32);
 #pragma cplusplus on
 class L62EB20_Obj {
 public:
@@ -193,7 +193,7 @@ public:
 #pragma cplusplus reset
 void MonthIconHolder_Init(int *, int);
 void *MonthIconHolder_Destroy(int *, int);
-void NumberTextHolder_Destroy(void);
+void *NumberTextHolder_Destroy(void *, s32);
 extern u8 lbl_1_data_155C10[136];
 void fn_1_62867C(void *, s32, s32);
 s32 fn_1_46AA04(void *);
@@ -206,7 +206,7 @@ void GameList_GetFirst(void *, void *);
 void *GameList_GetEntry(void *);
 s32 Schedule_GetGameTeam(void *, s32);
 void Schedule_SetGameTeam(void *, s32, s32);
-void GameList_MoveNext(void *);
+void *GameList_MoveNext(void *);
 void GameList_GetEnd(void *, void *);
 int GameList_AreDifferent(void *, void *);
 #pragma cplusplus on
@@ -236,7 +236,7 @@ public:
 };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, int, int);
-extern void WindowHolder_Destroy(void *, int);
+extern void *WindowHolder_Destroy(void *, s32);
 extern void WindowHolder_Init(void *, int);
 extern void __construct_array(void *, void *, void *, int, int);
 #include "unk8003E330.h"
@@ -762,9 +762,9 @@ static inline void showPart6162D8(void *p, s32 a) { ((Part6162D8 *)p)->v2(a); }
 
 #pragma optimization_level reset
 
-int TeamList_Create();
+void *TeamList_Create(void *);
 int TeamList_Add();
-int TeamList_Clear();
+void TeamList_Clear(void *);
 #pragma use_lmw_stmw on
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -791,10 +791,10 @@ static inline void b617C10(void *o, s32 x) { ((V617C10 *)o)->v10(x); }
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 int TeamList_GetFirst();
-int TeamList_GetTeamAtPosition();
-int TeamList_AdvancePosition();
-int TeamList_GetEnd();
-int TeamList_ArePositionsDifferent();
+void *TeamList_GetTeamAtPosition(void *);
+void *TeamList_AdvancePosition(void *);
+void TeamList_GetEnd(void *, void *);
+s32 TeamList_ArePositionsDifferent(void *, void *);
 #define END() (TieList_End(&e2, &t), &e2)
 
 #pragma use_lmw_stmw reset
@@ -1362,10 +1362,7 @@ extern "C" {
 
 #pragma cplusplus on
 extern "C" {
-extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, u32);
 extern void *CalendarTitle_New(void *);
-extern s32 Season_CalcFirstWeekday(void *, s32, s32);
 }
 struct Vec62620C { f32 v[4]; Vec62620C() {} } __attribute__((aligned(16)));
 static inline void *Make62620C(void *q) { if (q != 0) { q = ((void *(*)(void *))Pane_Create)(q); } return q; }
@@ -1434,7 +1431,7 @@ static inline s32 L627820_Part(void *arg0)
 
 #pragma dont_inline reset
 
-extern void StandingsHelpPrompt_Create(void *);
+extern void *StandingsHelpPrompt_Create(void *);
 extern void *lbl_1_data_155B90[];
 #pragma dont_inline on
 
@@ -1449,7 +1446,7 @@ void *CalendarTitle_Create(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void StandingsHelpPrompt_Destroy(void *, s32);
+extern "C" void *StandingsHelpPrompt_Destroy(void *, s32);
 extern "C" void *lbl_1_data_155B90[];
 extern "C" void *CalendarTitle_Destroy(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
@@ -1681,7 +1678,7 @@ extern "C" void *TeamList_MovePrev(void *arg0) {
 }
 #pragma cplusplus reset
 
-L5D0D0_Node *TeamList_GetLinkAtPosition(void *arg0, L5D0D0_Node **arg1);
+void *TeamList_GetLinkAtPosition(void *, void *);
 void TeamList_InitPosition(int* arg0, int arg1);
 void *TeamList_CreateLink(void *, void *);
 void TeamList_InsertBefore(int *arg0, void *arg1, L5D0D0_Node **arg2, void *arg3) {
@@ -1716,8 +1713,8 @@ void TeamList_AddAll(void *arg0, void *arg1) {
     }
 }
 
-void fn_1_46A96C(void *);
-void fn_1_46A9A8(void *, s32);
+void *fn_1_46A96C(void *);
+void *fn_1_46A9A8(void *, s32);
 void fn_1_46AA00(void *, s32 *);
 void GameList_CopyGame(void *, void *);
 int fn_1_62858C(void *, s32);
@@ -1894,9 +1891,9 @@ extern "C" void *CalendarEventRow_New(void *arg0) {
 
 extern "C" void PageArrows_MoveLeft(void);
 extern "C" void PageArrows_MoveRight(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void *lbl_1_data_155B90[22] = {
     0, 0, (void *)CalendarTitle_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

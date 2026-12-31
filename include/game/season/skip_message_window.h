@@ -13,6 +13,7 @@ void SkipMessageWindow_StartClosing(u8 *);
 void WindowBox_SetInnerHeight(u8 *, f32);
 void WindowBox_SetInnerWidth(u8 *, f32);
 void WindowBox_SetInnerSize(u8 *, f32, f32);
+void SkipMessageWindow_SetText(u8 *, s32);
 
 #ifdef __cplusplus
 }

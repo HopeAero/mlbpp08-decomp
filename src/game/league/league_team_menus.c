@@ -42,6 +42,15 @@
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
 #include "game/ui/team_logo.h"
+#include "engine/2d/picture_group.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/league/league_main_menu.h"
+#include "game/match/at_bat/broken_bat.h"
+#include "game/menu/team_picker.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_list_sort.h"
+#include "game/ui/batter_grade_row.h"
 
 typedef void (*ScreenCallback)(void);
 
@@ -131,7 +140,6 @@ static inline LNode3FF2A8 *PopFront3FF2A8(u8 *list) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" s32 lbl_1_data_1287B8[];
-extern "C" s32 TeamLogo_HasBigMark(void *);
 extern "C" s32 LeagueTeam_GetChampionPicture(void *);
 #pragma cplusplus reset
 static inline BOOL InRange1B1C(s32 v) {
@@ -172,7 +180,6 @@ struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 extern void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 extern u32 lbl_1_data_128AF8[];
-extern s32 Layout_LoadPoint(void *, s32, u32);
 extern void *LeagueTeamMenu_GetOption();
 void LeagueTeamMenu_GetOptionPosition(void *, u32, void *);
 extern void CursorFrame_SetSize(void *, f32, f32);
@@ -184,15 +191,13 @@ extern void *TeamListsMenu_Create(void *);
 extern ScreenCallback lbl_1_data_128B50[];
 int CursorFrameHolder_Get_38AA84(int *arg0);
 void *LeaguePlayerEditSelectMenu_Create(void *arg0);
-extern void Math_ClearVec4(void *);
 #pragma cplusplus on
 class V38AD88 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void vf28(); };
 #pragma cplusplus reset
-extern void TeamListsMenu_Destroy(void *, s32);
+extern void *TeamListsMenu_Destroy(void *, s32);
 extern void TeamListsMenu_Init(void *);
 extern void LeagueTeamMenu_SetStartersOn(void *, int);
 extern void Slide_SetForgetsAtEnd(void *, s32);
-extern void fn_1_2419D8(void *, s32);
 extern void LeagueTeamMenu_LoadCursor(void *);
 #pragma cplusplus on
 class Sub38872C { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void *v18(void *, u8); };
@@ -230,7 +235,7 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
 #pragma pop
 
 extern ScreenCallback lbl_1_data_127F78[];
-extern s32 Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 extern s32 League_GetTeamCount(void *);
 extern void fn_1_14348(void *);
 extern void TeamListsMenu_Refresh(void *);
@@ -241,7 +246,7 @@ extern void LeagueTeamMenu_UpdateSlide(void *);
 extern void LeagueTeamMenu_UpdateStartersPanel(void *);
 extern void CursorFrame_SetStill(void *, s32);
 extern void LeagueOrderFiles_Load(void *, void *);
-extern void *SeasonTeamLogo_New();
+extern void *SeasonTeamLogo_New(void *, s32);
 extern void SeasonTeamLogo_SetTeam(void *, void *, s32);
 extern void *LeagueBattingOrderMenu_Create(u8 *);
 extern void **LeagueOrderFiles_Create(void **);
@@ -258,7 +263,7 @@ extern void LeagueOrderRoster_LoadTeam(void *, void *);
 extern void Arrange_SetEditedSlot();
 extern void *LeagueOrderRoster_Destroy(void *, s32);
 extern void fn_1_1B448(u8 *, u8);
-extern void *fn_1_1B450(u8 *);
+extern void *fn_1_1B450(void *);
 #pragma cplusplus on
 class Obj388B64 {
 public:
@@ -344,7 +349,7 @@ static inline u32 read12BE48(u8 *table, s32 offset) {
 }
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void *memset(void *, int, u32);
-extern void fn_1_CD830(void *, s32);
+extern void *fn_1_CD830(void *, s32);
 #pragma cplusplus on
 class Obj3A09 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 #pragma cplusplus reset
@@ -433,7 +438,7 @@ void LevelsMenu_SetColumnMax(void *, s32, s32);
 extern ScreenCallback lbl_1_data_1288C8[];
 extern ScreenCallback lbl_1_data_128F28[];
 extern ScreenCallback lbl_1_data_1288E8[];
-extern void LevelsMenu_Create(void*);
+extern void *LevelsMenu_Create(void *);
 typedef struct Unk8003E330 {
  void* unk0;
  s32 unk4;
@@ -444,13 +449,12 @@ typedef struct Unk8003E330 {
 } Unk8003E330;
 
 extern ScreenCallback lbl_1_data_128A00[];
-extern void Match_SetGameMode(int);
 
 extern ScreenCallback lbl_1_data_128198[];
-extern void RoleMenu_Create(void*);
+extern void *RoleMenu_Create(void *);
 extern void fn_1_CD87C(void *, int);
 extern void RosterList_GetPlayers(void *);
-extern void LeagueRoster_Destroy(void *, int);
+extern void *LeagueRoster_Destroy(void *, s32);
 extern void *LeaguePitcherRoleMenu_Create(void *);
 extern void *FielderRoleMenu_Create(void *);
 extern void *FielderRoleMenu_Destroy(void *, s32);
@@ -470,7 +474,7 @@ loop:
 }
 #pragma pop
 
-void Fielder_RunStepDust(u8 *arg0, s32 arg1) {
+void Fielder_RunStepDust(u8 *arg0, u8 arg1) {
     u8 *p = gField + arg1 * 0x150;
     s32 one = 1;
     u8 *e = arg0;
@@ -591,8 +595,6 @@ extern void LeagueSaveScreen_SetStep(void *, int);
 s32 LeagueSaveScreen_GetStep(void* arg0) { return *(s32*)((u8*)arg0 + 0x2BA4); }
 
 void LeagueSaveScreen_StartSaving(void* arg0) {
-    void* LeagueMode_Get(void);
-    void LeagueMode_StartSave(void*);
     LeagueMode_StartSave(LeagueMode_Get());
     LeagueSaveScreen_SetStep(arg0, 2);
 }
@@ -605,7 +607,6 @@ void LeagueSaveScreen_Start(void *arg0) {
 }
 
 void LeagueSaveScreen_WaitSaving(void* arg0) {
-    void* LeagueMode_Get(void);
     s32 LeagueMode_IsBusy(void*);
     if (LeagueMode_IsBusy(LeagueMode_Get()) == 0) {
         LeagueSaveScreen_SetStep(arg0, 0);
@@ -662,7 +663,7 @@ extern "C" s32 LeagueFielderRoleMenu_GoBack(void *arg0) {
 #pragma cplusplus reset
 void RosterList_GetPlayers(void* arg0);
 void* RosterList_GetPlayerIds(void* arg0);
-void RosterList_GetCount(void *);
+s32 RosterList_GetCount(void *);
 #pragma cplusplus on
 class Fn388900Obj {
 public:
@@ -729,7 +730,7 @@ Unk8003E330* LeagueRolesMenu_Create(Unk8003E330* arg0) {
     return arg0;
 }
 
-extern void RoleMenu_Destroy(void *, int);
+extern void *RoleMenu_Destroy(void *, s32);
 s32 LeagueRolesMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         RoleMenu_Destroy((void *)arg0, 0);
@@ -853,7 +854,7 @@ void LeagueBattingOrderMenu_LoadFiles(u8 *arg0) {
 #pragma dont_inline reset
 
 void LeagueBattingOrderMenu_PlaceTeamName(u8 *arg0) {
-    extern s32 Pane_SetPos();
+    extern void Pane_SetPos(void *, void *);
     extern s32 lbl_1_data_128278[2];
     f32 v[4] __attribute__((aligned(16)));
     *(void **)(arg0 + 0x10000 - 0x6B08) = SeasonTeamLogo_New(arg0 + 0x2B50, 2);
@@ -954,7 +955,7 @@ void LeagueSecondOrderMenu_LoadFiles(u8 *arg0) {
 #pragma dont_inline reset
 
 void LeagueSecondOrderMenu_PlaceTeamName(u8 *arg0) {
-    extern s32 Pane_SetPos();
+    extern void Pane_SetPos(void *, void *);
     extern s32 lbl_1_data_128278[2];
     f32 v[4] __attribute__((aligned(16)));
     *(void **)(arg0 + 0x10000 - 0x6B08) = SeasonTeamLogo_New(arg0 + 0x2B50, 2);
@@ -1058,14 +1059,12 @@ const Tbl3889CC lbl_1_rodata_27BE0 = { { 31, 1671, 3037, 2411, 308, 1673, 671, 1
 __declspec(section ".rodata") static Tb3893B8 lbl_1_rodata_27C08 = { { 0xFFFF, 0, 0, 0, 0, 0, 0, 0, 0, 0 } };
 #pragma use_lmw_stmw on
 #pragma legacy_struct_alignment on
-extern s32 LeagueTeam_GetTeamId();
-extern u8 *League_GetTeamSlot();
-extern void Arrange_CopyRecord();
+extern s32 LeagueTeam_GetTeamId(void);
+extern void *League_GetTeamSlot(void);
 extern s32 Roster_CountPlayers();
 extern void *LeagueRoster_GetSlot(void *, s32, s32);
-extern void OrderEntry_Copy();
-extern void Player_Copy();
-extern void Player_SetSavedName();
+extern void OrderEntry_Copy(void *, u8 *);
+extern void *Player_Copy(void *, void *);
 #define self me
 #define team side
 void LeagueOrderRoster_LoadTeam(void *s_, void *team_) {
@@ -1295,22 +1294,20 @@ void LeaguePitcherRoleMenu_GetPlayerCount(s32 arg0) {
     RosterList_GetCount((void *)(arg0 + 0x41D0));
 }
 
-extern void RosterList_GetRotation(void *);
+extern u8 *RosterList_GetRotation(void *);
 void LeaguePitcherRoleMenu_GetRotation(s32 arg0) {
     RosterList_GetRotation((void *)(arg0 + 0x41D0));
 }
 
-extern void RosterList_GetRotationCount(void *);
+extern u8 *RosterList_GetRotationCount(void *);
 void LeaguePitcherRoleMenu_GetRotationCount(s32 arg0) {
     RosterList_GetRotationCount((void *)(arg0 + 0x41D0));
 }
 
 #pragma cplusplus on
 extern "C" void LeaguePitcherRoleMenu_SavePitcherRoles(Obj389930 *arg0) {
-    extern void PitcherRoleMenu_KeepRoles(void *);
     extern void Player_GetRoleSettings(void *, s32);
     extern u16 Roster_GetPlayerIdAt(void *, u32, s32);
-    extern void Rotation_SetPitcher(void *, u16, s32);
     extern void LeagueTeam_SetRotationTurn(void);
     extern void LeagueTeam_GetRotationTurn(void);
     s32 p;
@@ -1340,8 +1337,6 @@ extern "C" void LeaguePitcherRoleMenu_SavePitcherRoles(Obj389930 *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void PitcherRoleMenu_KeepRoles(void *);
-extern "C" void Rotation_SetPitcher(void *, u16, s32);
 extern "C" void LeagueTeam_SetRotationTurn(void);
 extern "C" void LeagueTeam_GetRotationTurn(void);
 #pragma cplusplus reset
@@ -1358,7 +1353,7 @@ void *LeagueStrategyMenu_Create(void *arg0) {
 }
 #pragma dont_inline reset
 
-extern void StrategyMenu_Destroy(void *, int);
+extern void *StrategyMenu_Destroy(void *, s32);
 s32 LeagueStrategyMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         StrategyMenu_Destroy((void *)arg0, 0);
@@ -1590,93 +1585,77 @@ extern "C" void LeagueChampionScreen_UpdateInput(void *arg0) {
         Screen_SetState(arg0, 7);
     }
 }
-extern "C" void BattingOrderMenu_Build(void);
-extern "C" void BattingOrderMenu_DrawCards(void);
-extern "C" void BattingOrderMenu_Exchange(void);
-extern "C" void FielderRoleMenu_Build(void);
-extern "C" void FielderRoleMenu_BuildParts(void);
-extern "C" void FielderRoleMenu_DrawCursor(void);
-extern "C" void FielderRoleMenu_DrawHelp(void);
-extern "C" void FielderRoleMenu_DrawMarks(void);
-extern "C" void FielderRoleMenu_Init(void);
-extern "C" void FielderRoleMenu_IsPlayerListed(void);
-extern "C" void FielderRoleMenu_LoadFiles(void);
-extern "C" void FielderRoleMenu_LoadRoles(void);
-extern "C" void FielderRoleMenu_Refresh(void);
-extern "C" void FielderRoleMenu_Release(void);
-extern "C" void FielderRoleMenu_StartScroll(void);
-extern "C" void FielderRoleMenu_Update(void);
-extern "C" void KeyboardScreen_ReceiveKey(void);
-extern "C" void LeagueRoster_FindRotation(void);
-extern "C" void LeagueRoster_GetPlayerId(void);
-extern "C" void LeagueRoster_Refresh(void);
-extern "C" void LevelsMenu_ApplyAndExit(void);
-extern "C" void LevelsMenu_BuildButtons(void);
-extern "C" void LevelsMenu_BuildHelpBar(void);
-extern "C" void LevelsMenu_BuildStep(void);
-extern "C" void LevelsMenu_CancelAndExit(void);
-extern "C" void LevelsMenu_Confirm(void);
-extern "C" void LevelsMenu_GetButtonPos(void);
-extern "C" void LevelsMenu_InitButtonCursor(void);
-extern "C" void LevelsMenu_OnEnter(void);
-extern "C" void LevelsMenu_OnLeave(void);
-extern "C" void LevelsMenu_OnOpen(void);
-extern "C" void LevelsMenu_SetButtonDisabled(void);
-extern "C" void LevelsMenu_Update(void);
-extern "C" void LineupMenu_BuildParts(void);
-extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void NameKeyboard_Init(void);
-extern "C" void PitcherRoleMenu_CalcGroupPlaces(void);
-extern "C" void PitcherRoleMenu_DrawCard(void);
-extern "C" void PitcherRoleMenu_DrawGroups(void);
-extern "C" void PitcherRoleMenu_Init(void);
-extern "C" void PitcherRoleMenu_LoadRoles(void);
-extern "C" void PitcherRoleMenu_Release(void);
-extern "C" void PitcherRoleMenu_ResetRoles(void);
-extern "C" void PitcherRoleMenu_SortNodes(void);
-extern "C" void RoleMenu_Build(void);
-extern "C" void RoleMenu_Init(void);
-extern "C" void RoleMenu_LoadFiles(void);
-extern "C" void RoleMenu_Refresh(void);
-extern "C" void RoleMenu_Release(void);
-extern "C" void RoleMenu_Update(void);
-extern "C" void RosterMenu_FillColumn(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonPlayerEditSelectMenu_Update(void);
-extern "C" void SeasonPlayerNameMenu_LoadPlayerNames(void);
-extern "C" void SeasonPlayerNameMenu_StorePlayerNames(void);
-extern "C" void SeasonPlayerVoiceMenu_Build(void);
-extern "C" void SeasonPlayerVoiceMenu_Update(void);
-extern "C" void SeasonScreen_Refresh(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void SeasonUniformNumberMenu_ApplyRosterNumbers(void);
-extern "C" void SeasonUniformNumberMenu_Update(void);
-extern "C" void SecondOrderMenu_CopyOrder(void);
-extern "C" void SecondOrderMenu_DrawAll(void);
-extern "C" void SecondOrderMenu_LoadOrder(void);
-extern "C" void StrategyMenu_Build(void);
-extern "C" void StrategyMenu_GoBack(void);
-extern "C" void StrategyMenu_Init(void);
-extern "C" void StrategyMenu_LoadFiles(void);
-extern "C" void StrategyMenu_Refresh(void);
-extern "C" void StrategyMenu_Release(void);
-extern "C" void StrategyMenu_SelectOption(void);
-extern "C" void StrategyMenu_Update(void);
-extern "C" void fn_1_107B9C(void);
-extern "C" void fn_1_107BC0(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void FielderRoleMenu_Build(u8 *);
+extern "C" void FielderRoleMenu_BuildParts(void *);
+extern "C" void FielderRoleMenu_DrawCursor(u8 *);
+extern "C" void FielderRoleMenu_DrawHelp(void *);
+extern "C" void FielderRoleMenu_DrawMarks(void *);
+extern "C" void FielderRoleMenu_Init(void *);
+extern "C" s32 FielderRoleMenu_IsPlayerListed(void *, void *);
+extern "C" void FielderRoleMenu_LoadFiles(void *);
+extern "C" void FielderRoleMenu_LoadRoles(void *);
+extern "C" void FielderRoleMenu_Refresh(void *);
+extern "C" void FielderRoleMenu_Release(void *);
+extern "C" void FielderRoleMenu_StartScroll(u8 *);
+extern "C" void FielderRoleMenu_Update(void *);
+extern "C" void KeyboardScreen_ReceiveKey(void *, void *);
+extern "C" void LeagueRoster_FindRotation(u8 *, void *);
+extern "C" void LeagueRoster_GetPlayerId(void *, void *, void *);
+extern "C" void LeagueRoster_Refresh(void *);
+extern "C" s32 LevelsMenu_ApplyAndExit(void *);
+extern "C" void LevelsMenu_BuildButtons(u8 *);
+extern "C" void LevelsMenu_BuildHelpBar(u8 *);
+extern "C" void LevelsMenu_BuildStep(void *);
+extern "C" s32 LevelsMenu_CancelAndExit(void *);
+extern "C" void LevelsMenu_Confirm(void *, void *, void *);
+extern "C" void LevelsMenu_GetButtonPos(void *, u8 *, s32);
+extern "C" void LevelsMenu_InitButtonCursor(void *, void *);
+extern "C" void LevelsMenu_OnEnter(void *);
+extern "C" void LevelsMenu_OnLeave(void *);
+extern "C" void LevelsMenu_OnOpen(void *);
+extern "C" void LevelsMenu_SetButtonDisabled(u8 *, s32, s32);
+extern "C" void LevelsMenu_Update(void *);
+extern "C" void LineupMenu_BuildParts(void *);
+extern "C" void LineupMenu_UpdateSheet(void *);
+extern "C" void NameKeyboard_Init(void *);
+extern "C" void PitcherRoleMenu_Release(void *);
+extern "C" void RoleMenu_Build(void *);
+extern "C" void RoleMenu_Init(void *);
+extern "C" void RoleMenu_LoadFiles(void *);
+extern "C" void RoleMenu_Refresh(void *);
+extern "C" void RoleMenu_Release(void *);
+extern "C" void RoleMenu_Update(void *);
+extern "C" void RosterMenu_FillColumn(u8 *, s32, s32, u16 *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonPlayerNameMenu_LoadPlayerNames(void *);
+extern "C" void SeasonPlayerNameMenu_StorePlayerNames(void *);
+extern "C" void SeasonPlayerVoiceMenu_Build(void *);
+extern "C" void SeasonPlayerVoiceMenu_Update(void *);
+extern "C" void SeasonScreen_Refresh(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
+extern "C" void StrategyMenu_Build(void *);
+extern "C" s32 StrategyMenu_GoBack(void *);
+extern "C" void StrategyMenu_Init(void *);
+extern "C" void StrategyMenu_LoadFiles(void *);
+extern "C" void StrategyMenu_Refresh(void *);
+extern "C" void StrategyMenu_Release(void *);
+extern "C" s32 StrategyMenu_SelectOption(void *);
+extern "C" void StrategyMenu_Update(void *);
+extern "C" void *fn_1_107B9C(void *, void *);
+extern "C" void *fn_1_107BC0(void *, void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -1724,7 +1703,7 @@ extern "C" void LeagueTeamSelectMenu_Refresh(void *arg0);
 extern "C" void LeagueTeamSelectMenu_StartLeave(void *arg0);
 extern "C" s32 LeagueUniformNumberMenu_Destroy(s32 arg0, int arg1);
 extern "C" void LeagueUniformNumberMenu_LoadFiles(void *arg0);
-extern "C" void SeasonPlayerVoiceMenu_Init(void);
+extern "C" void SeasonPlayerVoiceMenu_Init(void *);
 __declspec(section ".rodata") Unk389F7C lbl_1_rodata_27C20 = { 1141, 0, 0, 0 };
 
 void LeagueChampionScreen_BuildPicture(void *p) {
@@ -1861,7 +1840,7 @@ extern s32 League_GetTeamCount();
 extern u32 gRosterPlan;
 extern s32 LeagueTeam_IsCpu(s32);
 extern void RosterPlan_LoadTeam(void *, s32, s32);
-extern void MajorsPicker_Create(void *);
+extern void *MajorsPicker_Create(void *);
 void *RosterPlan_GetShared(void);
 void *MajorsPicker_Destroy(void *arg0, s32 arg1);
 void LevelsMenu_SetExporting(void *arg0, s32 arg1);
@@ -1939,7 +1918,7 @@ u32* LeagueLevelsMenu_Create(u32* arg0) {
     return arg0;
 }
 
-extern void LevelsMenu_Destroy(void *, int);
+extern void *LevelsMenu_Destroy(void *, s32);
 s32 LeagueLevelsMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         LevelsMenu_Destroy((void *)arg0, 0);
@@ -1986,9 +1965,8 @@ void LeagueLevelsMenu_BuildPreviewCards(void *arg0) {
 #pragma cplusplus on
 class V38A98C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void *vf24(s32); };
 #pragma cplusplus reset
-u8 PackedPlayer_GetMainPosition();
+u8 PackedPlayer_GetMainPosition(void *);
 void PlayerCard_SetSide(void *, s32, u32);
-void PlayerCard_SetPackedPlayer(void *, void *, void *);
 void PlayerCard_SetInjury(void *, u8);
 #pragma cplusplus on
 extern "C" void LeagueLevelsMenu_SetPreviewPlayer(void *arg0, void *arg1, s32 arg2) {
@@ -2439,11 +2417,9 @@ void LeagueTeamMenu_BuildLogo(void *arg0) {
     Pane_SetPos(*(void **)((u8 *)arg0 + 0x3318), w);
 }
 
-extern void LeagueTeamRoster_Destroy(void *, int);
 extern void LeagueTeamRoster_Fill(void *, s32);
 extern u8 fn_1_16EA4(void *);
 extern int fn_1_16EAC(void *, void *);
-extern void PlayerList_SortByOrder(void *, int);
 
 #pragma use_lmw_stmw on
 void LeagueTeamMenu_FillLists(u8 *arg0, void *arg1, void *arg2) {
@@ -2477,8 +2453,7 @@ void LeagueTeamMenu_BuildStartersPanel(void *arg0) {
     extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
     extern void *fn_1_CC724(void *);
     extern void *LeagueStartersPanel_New(void *, void *, s32);
-    extern void Pane_SetRoot(void *, s32);
-    extern s32 Pane_SetPos();
+    extern void Pane_SetPos(void *, void *);
     extern u32 lbl_1_data_128B24[];
 
     f32 v[4] __attribute__((aligned(16)));
@@ -2556,7 +2531,7 @@ void *LeaguePlayerNameMenu_New(void *arg0) {
 }
 
 extern ScreenCallback lbl_1_data_128C48[];
-extern void SeasonPlayerNameMenu_Create(void *);
+extern void *SeasonPlayerNameMenu_Create(void *);
 void *LeaguePlayerNameMenu_Create(register void *arg0) {
     SeasonPlayerNameMenu_Create(arg0);
     M2C_FIELD(arg0, u32 *, 0) = (u32)((u8 *)lbl_1_data_128C48);
@@ -2574,7 +2549,6 @@ s32 LeaguePlayerNameMenu_Destroy(s32 arg0, int arg1) {
 }
 
 #pragma cplusplus on
-extern "C" s32 NameKeyboard_HasText(void *, s32);
 extern "C" s32 LeaguePlayerNameMenu_OpenVoiceEditor(V388690 *arg0) {
     if (NameKeyboard_HasText(arg0, 2) == 0) {
         return 0;
@@ -2586,7 +2560,6 @@ extern "C" s32 LeaguePlayerNameMenu_OpenVoiceEditor(V388690 *arg0) {
 
 void *LeaguePlayerVoiceMenu_Create(void *);
 void *LeaguePlayerNameMenu_Create(void *);
-s32 NameKeyboard_HasText(void *, s32);
 void *LeaguePlayerVoiceMenu_New(void *arg0) {
     void *p = Memory_New(0x2BB0);
     if (p != 0) {
@@ -2599,7 +2572,7 @@ void *LeaguePlayerVoiceMenu_New(void *arg0) {
 }
 
 extern ScreenCallback lbl_1_data_128D40[];
-extern void SeasonPlayerVoiceMenu_Create(void *);
+extern void *SeasonPlayerVoiceMenu_Create(void *);
 void *LeaguePlayerVoiceMenu_Create(register void *arg0) {
     SeasonPlayerVoiceMenu_Create(arg0);
     M2C_FIELD(arg0, u32 *, 0) = (u32)((u8 *)lbl_1_data_128D40);
@@ -2763,7 +2736,6 @@ void LeagueTeamSelectMenu_FillTeams(void *arg0) {
 }
 
 void LeagueTeamSelectMenu_UpdateInput(void *arg0) {
-    extern s32 Input_IsRepeating(s32, s32);
     extern s32 Input_IsPressed(s32, s32);
     extern void LeagueTeamSelectMenu_MoveNext(void *);
     extern void LeagueTeamSelectMenu_MovePrevious(void *);
@@ -2822,9 +2794,8 @@ void *LeagueUniformNumberMenu_Create(void *);
 void LeagueTeamSelectMenu_BuildTeamList(void *arg0) {
     extern void *Screen_GetLayer(s32, s32);
     extern void *LeagueTeamCards_New(void *, s32);
-    extern void Pane_SetRoot(void *, s32);
     extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-    extern s32 Pane_SetPos();
+    extern void Pane_SetPos(void *, void *);
     extern void LeagueTeamCards_ShowCursor(void *, s32);
     extern u32 lbl_1_data_128E30;
     extern s32 lbl_1_data_128E34;

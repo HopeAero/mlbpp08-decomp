@@ -10,11 +10,32 @@
 #include "game/arrange/arrange_teams_menu.h"
 #include "game/edit/looks_editor.h"
 #include "game/menu/keyboard.h"
-#include "game/menu/keyboard_screen.h"
 #include "game/menu/name_keyboard.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "engine/2d/picture_group.h"
+#include "game/match/game_root.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void KeyboardScreen_Build(void *);
+void *KeyboardScreen_Create(void *);
+void KeyboardScreen_CreateButtonPictures(void *, void *, s32);
+void KeyboardScreen_CreateCursorIcons(void *, void *, s32);
+void KeyboardScreen_CreateKeyboard(void *, void *, s32);
+void KeyboardScreen_CreatePanels(void *, void *, s32);
+s32 KeyboardScreen_CreateTextField(void *, void *, s32, s32);
+void *KeyboardScreen_Destroy(void *, s32);
+void KeyboardScreen_PlaceButtonPictures(void *, s32);
+void KeyboardScreen_PlaceCursorIcons(void *, s32);
+s32 KeyboardScreen_UpdateKeyboard(void *, s32);
+void *fn_1_CA6F4(void *);
+void *fn_1_CA6FC(void *);
+#ifdef __cplusplus
+}
+#endif
 
 #pragma cplusplus on
 struct VObjCA704 {
@@ -94,7 +115,6 @@ public:
 #pragma scheduling reset
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *lbl_1_data_14058[];
-extern s32 fn_1_B84E0(void *);
 extern s32 fn_1_CA468(void *);
 extern void Screen_ForgetChild(void *, void *);
 #pragma cplusplus on
@@ -118,7 +138,6 @@ public:
 #pragma cplusplus reset
 extern void *Keyboard_New();
 extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, s32);
 const s32 lbl_1_rodata_BFA0[2] = { 0x400001B4, 0x40009BB0 };
 typedef struct { s32 v[2]; } CA648Tbl;
 #pragma dont_inline on
@@ -283,7 +302,7 @@ extern "C" void KeyboardScreen_Release(u8 *arg0) {
 #pragma cplusplus reset
 
 /* Empty first step of every frame of the keyboard screens. */
-void KeyboardScreen_Update(void) {
+void KeyboardScreen_Update(void *arg0) {
 }
 
 #pragma cplusplus on
@@ -638,15 +657,15 @@ void *Keyboard_New(s32 arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus on
 #pragma opt_common_subs off
 
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
 void * lbl_1_data_14058[58] = {
     0, 0, (void *)KeyboardScreen_Destroy, (void *)UpdateTask_TryCast, (void *)KeyboardScreen_ReceiveKey,
     (void *)Screen_RunState, (void *)KeyboardScreen_Release, (void *)KeyboardScreen_Init,

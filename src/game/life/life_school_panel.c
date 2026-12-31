@@ -87,14 +87,14 @@ struct Obj408EA8 {
     u8 unk544[0x4];
 };
 #pragma cplusplus reset
-extern void Vec_Subtract(f32 *, void *, void *);
+extern void Vec_Subtract(void *, void *, void *);
 extern void Life_SetSchool(void);
 extern void LifeInputPanel_Update(void *);
 extern void LifeInputPanel_Release(void *);
-extern void LifeInputPanel_Destroy(void *, int);
-extern void LifeInputPanel_Create(void *);
+extern void *LifeInputPanel_Destroy(void *, s32);
+extern void *LifeInputPanel_Create(void *);
 extern void __destroy_arr(void *, void *, int, int);
-extern void Picture_Destroy(void *, int);
+extern void *Picture_Destroy(void *, s32);
 extern void *lbl_1_data_133248[];
 #include "pair.h"
 typedef struct {
@@ -227,21 +227,21 @@ void LifeSchoolPanel_RunStep(void *arg0) {
 #pragma fp_contract off
 extern "C" void *LifeCutIn_Destroy(Obj40999C *arg0, s32 arg1);
 extern "C" void LifeCutIn_Init(Obj40999C *arg0);
-extern "C" void LifeInputPanel_GetPoint(void);
-extern "C" void LifeInputPanel_GetX(void);
-extern "C" void LifeInputPanel_GetY(void);
-extern "C" void LifeInputPanel_IsAccepted(void);
-extern "C" void LifeInputPanel_IsCancelled(void);
-extern "C" void LifeInputPanel_IsVisible(void);
-extern "C" void LifeInputPanel_NextStep(void);
-extern "C" void LifeInputPanel_PreviousStep(void);
-extern "C" void LifeInputPanel_RunState(void);
-extern "C" void LifeInputPanel_SetAccepted(void);
-extern "C" void LifeInputPanel_SetCancelled(void);
-extern "C" void LifeInputPanel_SetLevel(void);
-extern "C" void LifeInputPanel_SetPoint(void);
-extern "C" void LifeInputPanel_SetPos(void);
-extern "C" void LifeInputPanel_SetVisible(void);
+extern "C" s32 LifeInputPanel_GetPoint(void *);
+extern "C" s32 LifeInputPanel_GetX(void *);
+extern "C" s32 LifeInputPanel_GetY(void *);
+extern "C" u8 LifeInputPanel_IsAccepted(u8 *);
+extern "C" u8 LifeInputPanel_IsCancelled(u8 *);
+extern "C" s32 LifeInputPanel_IsVisible(void *);
+extern "C" void LifeInputPanel_NextStep(u8 *);
+extern "C" void LifeInputPanel_PreviousStep(u8 *);
+extern "C" void LifeInputPanel_RunState(void *);
+extern "C" void LifeInputPanel_SetAccepted(u8 *, u8);
+extern "C" void LifeInputPanel_SetCancelled(u8 *, u8);
+extern "C" s32 LifeInputPanel_SetLevel(void *);
+extern "C" s32 LifeInputPanel_SetPoint(void *);
+extern "C" s32 LifeInputPanel_SetPos(void *);
+extern "C" void LifeInputPanel_SetVisible(void *, s32);
 extern "C" void LifePortraitFrame_Build(u8 *arg0, s32 arg1, s32 arg2);
 extern "C" void *LifePortraitFrame_Destroy(VObj4094E4Hold *arg0, s32 arg1);
 extern "C" void LifeSchoolPanel_Build(Obj408EA8 *self);
@@ -250,9 +250,9 @@ extern "C" void LifeSchoolPanel_Open(char *arg0);
 extern "C" void LifeSchoolPanel_ShowCursor(void *arg0);
 extern "C" void LifeSchoolPanel_Update(char *p);
 extern "C" void fn_1_4093F0(void *arg0);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 const Data60AB0 lbl_1_rodata_292C0[12] = {
     { 0, 0, 0, 0, { 0, 0, 0, 0, 0, 0 } },
     { 600, 300, 5, 5, { 236, 0, 1, 0, 0, 0 } },

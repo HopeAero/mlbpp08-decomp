@@ -11,6 +11,8 @@ extern "C" {
 void *fn_1_23ED6C(void *, s32, u8);
 void fn_1_23FD4C(void *, s32);
 u32 TeamWordmark_GetFile(s32);
+void *fn_1_23EFAC(void *, s32);
+void fn_1_23FABC(void *, s32, s32, s32);
 
 #ifdef __cplusplus
 }

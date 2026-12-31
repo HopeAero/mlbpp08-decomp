@@ -10,7 +10,6 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-#include "game/match/hud/formation_menu.h"
 #include "game/match/hud/pitching_practice_panel.h"
 #include "engine/file/file_data.h"
 #include "game/menu/name_keyboard.h"
@@ -22,6 +21,27 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/save/save_jobs.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void Defense_PrepareFormations(void);
+void Defense_ResetAllFormations(void);
+void Defense_RestoreFormations(void *);
+void FormationMenu_Build(u8 *);
+void *FormationMenu_Create(void *, s32);
+void *FormationMenu_Destroy(void *, s32);
+void FormationMenu_HideCursor(u8 *);
+void FormationMenu_LoadFiles(void *);
+void *FormationMenu_New(void *);
+void *FormationMenu_NewInMatch(void *);
+void FormationMenu_ShowCursor(u8 *);
+void FormationMenu_Update(void *);
+void fn_1_981D4(void);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -97,7 +117,7 @@ extern void ListCursor_SetVisiblePlace(void *, u8, u8);
 extern void *Match_GetMenuSide(void);
 extern u8 *Match_GetSide(void *);
 extern s32 ListCursor_GetIndex(void *);
-extern void Defense_ResetCustomFormations(void *);
+extern void Defense_ResetCustomFormations(u8 *);
 extern u8 *gGameState;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -545,8 +565,8 @@ s32 batterTex974AC[2] = { 0x40008550, 0x40008508 };
 #pragma cplusplus on
 extern "C" {
 extern void *lbl_1_data_A618[];
-void ListCursor_Create(void *);
-void ListCursor_Destroy(void *, s32);
+void *ListCursor_Create(void *);
+void *ListCursor_Destroy(void *, s32);
 void *FormationCard_Create(u8 *);
 void *FormationCard_Destroy(void *, s32);
 void *fn_1_9A84C(void *);
@@ -895,7 +915,6 @@ typedef struct {
     u8 pad4[0x5CA0 - 0x2ACC]; P97EE0 out[2][2][7];
 } S97EE0;
 int Screen_SetState();
-void MainSavePort_StartWrite(void *, s32, void *, s32);
 void Defense_SetCustomFormationStep(void *, u8, s32, s32, P97EE0 *);
 P97EE0 *Defense_GetCustomFormation(void *, u8, s32);
 s32 SavePort_IsBusy(s32 *);
@@ -986,8 +1005,8 @@ void fn_1_981D4(void) {
 extern "C" void FormationMenu_DimOthers(u8 *self);
 extern "C" void FormationMenu_SlideMenuIn(S994D8 *arg0);
 extern "C" void FormationMenu_SlideMenuOut(S994D8 *arg0);
-extern "C" void ListCursor_MoveDown(void *);
-extern "C" void ListCursor_MoveUp(void *);
+extern "C" s32 ListCursor_MoveDown(void *);
+extern "C" s32 ListCursor_MoveUp(void *);
 extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
@@ -1153,8 +1172,8 @@ extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsNextTabPressed(s32);
 extern s32 Input_IsPreviousTabPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
-extern void ListCursor_MoveUp(void *);
-extern void ListCursor_MoveDown(void *);
+extern s32 ListCursor_MoveUp(void *);
+extern s32 ListCursor_MoveDown(void *);
 /* Reads the buttons of the menu of the infield: which man to move, undo or standard places. */
 void FormationMenu_UpdateInfield(void * self_) {
     void FormationMenu_UpdateMark(u8 *arg0);
@@ -1275,8 +1294,8 @@ extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsNextTabPressed(s32);
 extern s32 Input_IsPreviousTabPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
-extern void ListCursor_MoveUp(void *);
-extern void ListCursor_MoveDown(void *);
+extern s32 ListCursor_MoveUp(void *);
+extern s32 ListCursor_MoveDown(void *);
 /* Reads the buttons of the menu of the outfield: which man to move, undo or standard places. */
 void FormationMenu_UpdateOutfield(void * self_) {
     void FormationMenu_UpdateMark(u8 *arg0);
@@ -1393,10 +1412,10 @@ void FormationMenu_UpdateOutfield(void * self_) {
 extern "C" {
 s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
-void ListCursor_MoveRight(void *);
-void ListCursor_MoveLeft(void *);
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
+s32 ListCursor_MoveRight(void *);
+s32 ListCursor_MoveLeft(void *);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
 void FormationMenu_RefreshCursor(u8 *);
 void FormationMenu_KeepMoves(u8 *);
 void FormationMenu_RefreshButtons(u8 *);
@@ -2376,7 +2395,6 @@ __declspec(section ".rodata") static Order9BAD8 order9BAD8 = { { 0, 1, 2, 3, 4, 
 /* draws the seven models from the farthest to the nearest */
 void FormationMenu_SortMen(u8 *self) {
     Order9BAD8 order = order9BAD8;
-    extern f32 Pane_GetY(void *);
     s32 i;
     s32 j;
     for (i = 0; i < 7; i++) {
@@ -2761,19 +2779,19 @@ void FormationMenu_GetSecondFormation(u8 *arg0, s32 arg1) {
     }
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);

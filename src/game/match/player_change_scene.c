@@ -6,7 +6,6 @@
 #include "game/match/bench_players.h"
 #include "game/match/hud/pitching_practice_panel.h"
 #include "game/match/hud/runner_boxes.h"
-#include "game/match/player_change_scene.h"
 #include "game/match/recorded_camera.h"
 #include "game/match/recorded_model.h"
 #include "engine/file/file_data.h"
@@ -19,6 +18,24 @@
 #include "game/sound/commentary_facts.h"
 #include "game/sound/commentary_task.h"
 #include "game/stadium/stadium.h"
+#include "engine/gfx/camera.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/match/announcer.h"
+#include "game/match/field/play_scene.h"
+#include "game/mii/mii_teams.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *PlayerChangeScene_Destroy(void *, s32);
+void PlayerChangeScene_Update(void *);
+void fn_1_2AE26C(void *);
+void fn_1_2AE274(void *, f32);
+void fn_1_2AE27C(void *, u8);
+void fn_1_2AEA24(void *, f32);
+#ifdef __cplusplus
+}
+#endif
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -55,7 +72,7 @@ extern void Vec_Scale(void *, f32, void *);
 extern void Vec_Add(void *, void *, void *);
 extern u8 fn_1_AB514(u8 *);
 extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
-extern void Node3D_SetPosition(void *, f32 *);
+extern void Node3D_SetPosition(void *, void *);
 extern s32 MatchLoad_Get();
 extern u8 *gGameState;
 #pragma cplusplus on
@@ -72,9 +89,6 @@ struct VObjG : VObjF { s32 pad[13]; s32 f38; };
 extern "C" {
 }
 #pragma cplusplus reset
-extern void CommentaryTask_UpdateBigMoment(void *);
-extern void CommentaryTask_ResetBatter(void *);
-extern void Announcer_CallNewBatter(void *);
 extern void Fade_CoverWith(s32, s32, s32, s32);
 extern void CameraDirector_UseCamera(void *, void *);
 
@@ -304,7 +318,6 @@ extern void SceneMan_Dress(void *, s32, void *, s32);
 extern void Math_CopyVec4_F118();
 
 extern void FieldScene_Update(void *);
-extern void Camera_SaveProjection(void *);
 extern s32 BatModel_IsVisible(void *);
 extern void Model_GetBoneTransform(void *, void *, s32);
 extern void BatModel_SetTransform(void *, void *);
@@ -320,13 +333,12 @@ extern void *FieldScene_Destroy(void *, s32);
 #pragma cplusplus on
 extern "C" void RecordedCamera_Apply(void *, void *);
 extern "C" void Camera_SetFov(void *, f32);
-extern "C" void Camera_SetChanged(void *, s32);
 #pragma scheduling 750
 
 #pragma scheduling reset
 #pragma cplusplus reset
 
-extern void Vec_Subtract(f32 *, void *, void *);
+extern void Vec_Subtract(void *, void *, void *);
 
 #pragma dont_inline reset
 
@@ -449,11 +461,11 @@ extern s32 PitchingForm_GetFile(void *);
 extern void SceneMan_StartClip(void *, s32, s32, s32);
 extern void *RecordedModel_Create(void *);
 extern void RecordedModel_Load(void *, s32, s32, s32, s32, s32);
-extern void RecordedModel_AttachTo(void *, void *);
-extern void RecordedModel_SetVisible(void *, s32);
-extern void RecordedModel_Start(void *, s32);
+extern s32 RecordedModel_AttachTo(void *, void *);
+extern void *RecordedModel_SetVisible(void *, s32);
+extern s32 RecordedModel_Start(void *, s32);
 extern void *SceneMan_Create(void *);
-extern void SceneMan_CreateModel(void *, void *, s32);
+extern s32 SceneMan_CreateModel(void *, void *, s32);
 extern Vec4_2ADBE4 *FieldScene_GetSpot(s32);
 extern s32 ChangeList_GetEntering(void *, u8);
 extern void fn_1_319FE8(void *, s32);
@@ -623,7 +635,6 @@ extern s32 PitchingForm_GetWarmUpReturnClip(void *);
 extern s32 PitchingForm_GetWarmUpSetReturnClip(void *);
 extern f32 PitchingForm_GetReleaseFrame(void *);
 extern f32 PitchingForm_GetSetReleaseFrame(void *);
-extern void Model_GetBonePosition(void *, void *, s32);
 extern void Node3D_SetUniformScale(void *, f32);
 extern void Mtx_ScaleColumnsXYZ(void *, f32, f32, f32);
 extern void Node3D_SetLocalMatrix(void *, void *);
@@ -908,7 +919,6 @@ extern "C" void PlayerChangeScene_ShowPinchRunners(void *arg0) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void Camera_SetChanged(void *, s32);
 
 void fn_1_2AE26C(void *arg0) { Math_CopyVec4_F118((u8 *)arg0 + 0x60); }
 
@@ -965,7 +975,6 @@ extern "C" void PlayerChangeScene_SpreadFielders(u8 *arg0, f32 *place, f32 *angl
 extern "C" {
 extern Point_2ADBE4 *Ballpark_GetFieldingDugout(void *);
 extern u8 ChangeList_GetNewPosition(void *, u8);
-extern void Math_CopyPoint(void *, void *);
 s32 fn_1_2AF534(s32);
 }
 

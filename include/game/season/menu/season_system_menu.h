@@ -16,6 +16,7 @@ void SeasonSystemMenu_Refresh(void *);
 void SeasonSystemMenu_StartLeave(void *);
 void SeasonSystemMenu_RequestFiles(void *);
 void SeasonSystemMenu_Build(void *);
+void SeasonSystemMenu_Update(void *);
 
 #ifdef __cplusplus
 }

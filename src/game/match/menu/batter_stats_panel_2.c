@@ -10,10 +10,12 @@
 #include "game/edit/looks_editor.h"
 #include "game/roster/pitch_chart.h"
 #include "game/ui/panel.h"
+#include "game/match/at_bat/broken_bat.h"
+#include "game/match/hud/edge_marks.h"
+#include "game/roster/player_card.h"
 
 extern void Text_SetLineSpacing(void *);
 extern void *Scene_CreateManager(void);
-extern void Scene_RequestChange(void *, s32);
 extern void *lbl_1_data_65408[];
 extern u8 lbl_1_data_65414[];
 extern void *lbl_1_data_65440[];
@@ -47,8 +49,8 @@ extern "C" void *MainFlowTask_Create(void *arg0);
 extern void *lbl_1_data_65420[];
 extern s32 lbl_1_bss_EA38[2];
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 /* Allocates and attaches the root game flow task that creates the scene manager. */
 extern "C" void MainFlowTask_New(void *arg0) {
     void *p = Memory_New(0x50);
@@ -140,7 +142,6 @@ extern "C" void MainFlowTask_StepInitialize(P25E *arg0, s32 arg1) {
 }
 
 extern void *Scene_CreateManager(void);
-extern void Scene_RequestChange(void *, s32);
 extern void *lbl_1_data_65408[];
 extern u8 lbl_1_data_65414[];
 extern void *lbl_1_data_65440[];
@@ -224,7 +225,6 @@ extern "C" void *HelpBox_Destroy(void *arg0, int arg1) {
 }
 extern "C" s32 HelpBox_Init(Cls25ED *self);
 extern "C" void HelpBox_ResetWidth(Cls25ED *self);
-extern "C" void Panel_SetOuterHeight(void);
 extern "C" void Picture_GetLocalRect(void);
 
 /* Initializes the nine-slice frame graphics and default size of a help-text box. */
@@ -269,7 +269,7 @@ extern "C" void HelpBox_SetTextY(void *arg0, s32 arg1) {
 }
 
 /* Sets the vertical spacing between lines in a help-text box's text label. */
-extern "C" void HelpBox_SetLineSpacing(void *arg0) {
+extern "C" void HelpBox_SetLineSpacing(void *arg0, s32 arg1) {
     Text_SetLineSpacing(*(void **)((u8 *)arg0 + 0x158));
 }
 
@@ -283,10 +283,6 @@ extern "C" s32 Pitch_IsFastballVariant(u32 arg0) {
 
 #pragma cplusplus reset
 extern int Player_GetPitchType();
-extern int Player_GetPitchLevel();
-extern int Traits_HasGyroball();
-extern int Traits_GetFastballLife();
-extern int Traits_GetBreakingSpin();
 #pragma opt_lifetimes off
 extern u8 *gMatch;
 extern const u8 lbl_1_rodata_20AB0[];

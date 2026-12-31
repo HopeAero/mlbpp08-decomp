@@ -19,6 +19,7 @@ void ClubSet_RemoveAtPosition(void *, s32 *);
 void ClubSet_Clear(void *);
 void ClubSet_GetEndPosition(void *);
 void ClubTeamMap_SetPosition(s32 *, s32);
+void *ClubTeamMap_FindTreeEntry(void *, void *);
 
 #ifdef __cplusplus
 }

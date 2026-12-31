@@ -15,6 +15,10 @@ s32 PlayerNameCard_GetWindow(void *);
 void RankingColumn_SetBestAndWorst(s32, s32, s32, s32);
 u8 *RankingColumn_Get(s32, s32);
 void *RankingColumn_GetCount(s32);
+void *PlayerPool_Create(void *);
+void PlayerPool_SetAll(void *);
+void PlayerNameCard_ShowEmpty(void *);
+s32 TeamPlayerInfoList_GetSelectedPlayer(void *);
 
 #ifdef __cplusplus
 }

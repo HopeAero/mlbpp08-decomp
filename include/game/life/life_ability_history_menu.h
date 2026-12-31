@@ -9,6 +9,7 @@ extern "C" {
 #endif
 
 void *LifeAbilityHistoryMenu_New(void *);
+u8 LifeRetirement_GetYearIndex(void *);
 
 #ifdef __cplusplus
 }

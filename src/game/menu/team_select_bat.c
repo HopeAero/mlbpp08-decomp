@@ -19,7 +19,7 @@ public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void BatModel_Destroy(void *, s32);
+extern void *BatModel_Destroy(void *, s32);
 extern void BatModel_SetType(void *, s32);
 extern void BatModel_SetSide(void *, s32);
 extern void Model_GetBoneTransform(void *, void *, s32);
@@ -55,8 +55,8 @@ extern "C" void Node3D_SetChanged(void *, s32);
 
 #pragma dont_inline reset
 
-extern void BatModel_Create(void *);
-extern void ModelNode_Init(void *);
+extern void *BatModel_Create(void *);
+extern void *ModelNode_Init(void *);
 extern void *lbl_1_data_600C0[];
 extern const f32 lbl_1_rodata_1AC98[];
 #pragma dont_inline on
@@ -394,7 +394,7 @@ extern "C" void TeamSelectBat_FadeToMiiTeam(u8 *arg0, s32 arg1, s32 arg2, s32 ar
 #pragma cplusplus reset
 
 #pragma opt_propagation reset
-void TeamSelectBat_ApplyLook(u8 *arg0) {
+void TeamSelectBat_ApplyLook(u8 *arg0, s32 arg1, s32 arg2, u32 arg3) {
     extern s32 lbl_1_data_60058[];
     u8 *base = (u8 *)FileData_GetAddress(0x10F2, 0x40000020);
     u8 *entry = NULL;

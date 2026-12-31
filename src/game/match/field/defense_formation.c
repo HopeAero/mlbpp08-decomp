@@ -17,6 +17,9 @@
 #include "game/sound/commentary.h"
 #include "game/success/success_ability_learn.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/stadium/stadium_mesh.h"
+#include "game/ui/batter_grade_row.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -99,7 +102,6 @@ static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma dont_inline on
 
 extern void Sound_PlayForBatter(s32);
-extern void Math_CopyPoint(void *, void *);
 extern void Vec_AddSelf(void *, void *);
 #pragma auto_inline off
 /* State of the at-bat and of the game, read by offset until their layouts are known. */
@@ -727,8 +729,6 @@ void Fielder_RunToShiftPlace(void) {
 
 extern void (*gFielderShiftSteps[])(void);
 
-extern void Math_SubtractFromAngle(u16 *, s32);
-extern void Math_AddToAngle(u16 *, s32);
 
 /* A fielder who has reached his new place turns towards the plate and goes back to waiting. */
 void Fielder_TurnBackInPlace(void) {
@@ -1021,11 +1021,6 @@ typedef struct Vec_737638 {
     f32 x, y, z, w;
 } Vec_737638 __attribute__((aligned(16)));
 extern "C" {
-u8 *Defense_GetCustomFormation(void *, s32, s32);
-void Math_ClearVec4(Vec_737638 *);
-void Math_CopyVec4_F118(Vec_737638 *, Vec_737638 *);
-void Math_CopyPoint(void *, void *);
-s32 StadiumMesh_FindFirstSurface(void *, void *, void *, void *, u32);
 Vec_737638 Vec_Scale(const Vec_737638 &, f32);
 Vec_737638 Vec_Subtract(const Vec_737638 &, const Vec_737638 &);
 void Vec_AddSelf(void *, void *);

@@ -121,7 +121,7 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
 }
 typedef struct { char pad0[4]; void *anim; char pad8[0x1C]; int timer; int framesToContact; char pad2C[8]; int arr[3]; int idx; } Fn11DCA4S;
 extern s32 MotionFiles_IsBattingFormReady(void *, s32);
-extern int Anim_Advance(void *, int, int, int, float);
+extern s32 Anim_Advance(void *, s32, s32, s32, f32);
 #pragma cplusplus on
 struct S115E10Obj { void f(); };
 struct S115E10Ent { void (S115E10Obj::*fn)(); s32 pad; };
@@ -153,7 +153,6 @@ typedef struct Unk11BCFC { u8 pad0[4]; void *anim; u8 pad8[0x34 - 8]; s32 counts
 typedef struct Unk11DB08 { u8 pad0[4]; void *anim; u8 pad8[8]; void *form; u8 pad14[0x14]; s32 framesToContact; u8 pad2C[8]; s32 count[3]; s32 index; } Unk11DB08;
 typedef struct Counter11B6E0 { u8 pad0[4]; void *anim; u8 pad8[8]; void *form; u8 pad14[0x20]; s32 count[3]; s32 index; } Counter11B6E0;
 
-extern void Anim_UpdateBlend(void *, s32);
 #pragma cplusplus on
 class SeqOwner { public: u8 pad0; };
 typedef void (SeqOwner::*SeqOwnerFn)();
@@ -203,8 +202,7 @@ typedef struct SeqHost11B3B8 {
     u8 pad2D[3];
     SeqSm sm;
 } SeqHost11B3B8;
-extern "C" void Anim_SetFrame(void *, int, int, float);
-extern "C" s32 BattingForm_GetMotion(void *, s32);
+extern "C" void Anim_SetFrame(void *, s32, s32, f32);
 extern "C" s32 BattingForm_GetFile(void *);
 extern void Anim_FadeToLegsAndTrunk(void *, s32, s32, s32, s32, f32);
 typedef struct SeqHost11BE6C {
@@ -695,7 +693,6 @@ static inline void clr_11353C(List11353C *l) { s32 i; l->n = 0; for (i = 0; i < 
 #pragma dont_inline reset
 
 extern s32 MotionFiles_GetBattingForm(void *, s32);
-extern void MotionFiles_LoadBattingForm(void *, s32, s32);
 
 #pragma dont_inline on
 

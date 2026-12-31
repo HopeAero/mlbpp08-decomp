@@ -30,18 +30,12 @@ static inline void cp573174(void *dst, void *src) {
     *(Words3_5739 *)dst = *(Words3_5739 *)src;
 }
 
-extern s32 NameKeyboard_HasText(void *, s32);
-extern void NameKeyboard_GetText(void *, s32, void *);
-extern void SearchSession_SetNames(void *, void *, void *, void *);
-extern void SearchSession_SetNameFilterOn(void *, s32);
-extern void NameKeyboard_SetText(void *, int, void *);
 #pragma cplusplus on
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 extern s32 lbl_1_data_148930[][2]; /* [1]: title, [2]: icon, [3]...: name[2][30] */
 extern const s32 rowCounts563880[];
 #pragma cplusplus reset
 extern void *lbl_1_data_147DE8[62];
-extern void SearchSession_GetNames(void *, void *, void *, void *);
 void SeasonNameSearchMenu_New(void *arg0) {
     void *p = Memory_New(0x2F10);
     void *q = p ? SeasonNameSearchMenu_Create(p) : p;
@@ -101,17 +95,17 @@ void SeasonNameSearchMenu_AddTitle(void *arg0) {
     Screen_AddTitle(arg0, 0x36B, 0x4002BD50);
 }
 
-extern void KeyboardScreen_ReceiveKey(void);
-extern void NameKeyboard_Init(void);
-extern void Screen_EndSheet(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
+extern void KeyboardScreen_ReceiveKey(void *, void *);
+extern void NameKeyboard_Init(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
 void * lbl_1_data_147DE8[62] = {
     0, 0, (void *)SeasonNameSearchMenu_Destroy, (void *)UpdateTask_TryCast, (void *)KeyboardScreen_ReceiveKey, (void *)Screen_RunState,
     (void *)NameKeyboard_Release, (void *)NameKeyboard_Init, (void *)Screen_AreFilesReady,

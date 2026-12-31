@@ -39,6 +39,10 @@
 #include "game/ui/rotation_badge.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/talk_log.h"
+#include "engine/2d/picture_group.h"
+#include "engine/math/vec.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/batter_grade_row.h"
 
 typedef void (*ScreenCallback)(void);
 
@@ -136,7 +140,6 @@ extern s32 lbl_1_data_150E48[];
 class VObj5DAC68 { public: virtual void vf08(s32); };
 class VObj5DB024 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual s32 vf20(); virtual s32 vf24(); };
 struct Unk5E2F60;
-extern "C" void fn_1_5E3538(struct Unk5E2F60 *);
 extern "C" void MessageQueue_Clear(void);
 class Obj5DB024 { public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -194,7 +197,7 @@ class Cls5E53C8 { public:
 };
 #pragma cplusplus reset
 s32 PageArrows_GetIndex(void *);
-void StandingsTable_Fill();
+void StandingsTable_Fill(void *, s32, s32);
 extern s32 Season_IsEventDay(s32, s32, u32);
 typedef struct { u8 d[0x2370]; } Obj5CB9E0Body;
 typedef struct { u8 a; u8 b; u8 pad[2]; Obj5CB9E0Body body; } Obj5CB9E0Data;
@@ -216,7 +219,6 @@ public:
 };
 #pragma cplusplus reset
 extern s32 lbl_1_data_151448[4];
-void Math_ClearVec4(void *);
 #pragma cplusplus on
 class Obj5DCA60 { public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -235,7 +237,6 @@ class Obj5DCA60 { public:
     virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
     virtual void vfE8(); virtual void vfEC(); virtual void *vfF0(); virtual void *vfF4(void *, s32);
 };
-extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
 extern "C" void BracketMenu_ShowRoundPicture(void *);
 extern "C" void BracketScreen_AddSimulatorMarks(void *, void *);
@@ -258,7 +259,7 @@ extern void *Screen_GetLayer(void *, int);
 extern void *SeasonPicture_New(void *, void *);
 extern const u8 lbl_1_rodata_3D108[8]; /* 90, 95, 100, 105, 110 */
 extern const u8 lbl_1_rodata_3D110[6]; /* 110, 105, 100, 95, 90 */
-extern s32 Player_GetTeam(s32);
+extern void *Player_GetTeam(void *);
 extern void SeasonPicture_SetKind(void *, void *, void *);
 extern void SeasonPicture_SetVisible(void *, int);
 void *Scene_GetManager(void);
@@ -266,7 +267,7 @@ void Scene_SetFiles(void *, void *, s32);
 extern u32 SeasonOptionBits_IsDraftOn(u32 *);
 extern u32 SeasonOptionBits_AreFreeAgentsOn(u32 *);
 extern s32 Season_PickDayEvent(void *);
-extern void *SeasonScreen_FinishWithSound(void *, int, u32);
+extern void SeasonScreen_FinishWithSound(void *, s32, s32);
 extern void *SeasonPicture_GetFile(void *);
 extern void Scene_AddFile(void *, void *);
 extern const s32 lbl_1_rodata_3D4E0[];
@@ -340,7 +341,6 @@ public:
     virtual s32 vfF4(); virtual void vfF8();
 };
 extern "C" void *AllStarHeaderHolder_Get(void *);
-extern "C" void AllStarHeader_ShowVoteStage(void *, s32);
 #pragma cplusplus reset
 
 
@@ -416,7 +416,7 @@ public:
 #pragma cplusplus reset
 extern s32 Scene_AreFilesLoaded(void *);
 extern void *BracketMenu_GetParkFiles(void *);
-extern s32 TodayParkPicture_AddTodaysFiles(void *);
+extern void TodayParkPicture_AddTodaysFiles(void *);
 extern s32 BracketScreen_IsSimulatorIdle(void *);
 extern void BracketScreen_StartMoves(void *);
 
@@ -587,7 +587,7 @@ static inline s32 wantsTeam5CACD0(s32 team) { return ((CObj53EA30 *)PlayerFilter
    how many players reach free agency within y years (plus the free-agent
    pool, team 0x20, for y > 0) and keeps only the new ones per year:
    these are the per-length quotas that FreeAgentMarket_HasYearRoom compares with 500. */
-extern s32 **Season_GetTeamList();
+extern s32 *Season_GetTeamList();
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -952,7 +952,7 @@ s32 Season_IsStartOfMonth(s32, s32, s32);
 
 #pragma dont_inline reset
 
-extern "C" s32 Season_IsInPeriod(Obj5D644C *arg0, s32 unused, u32 arg2);
+extern "C" s32 Season_IsInPeriod(void *, s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -1052,9 +1052,9 @@ s32 AllStarTeamMenu_HasExtraText(void) { return 0; }
 extern ScreenCallback lbl_1_data_150CD0[];
 extern void AllStarTeamPanel_New(void);
 extern void *SeasonScreen_Create(void *);
-extern void SeasonScreen_Destroy(void *, int);
+extern void *SeasonScreen_Destroy(void *, s32);
 extern void WindowHolder_Init(void *, int);
-extern void WindowHolder_Destroy(void *, int);
+extern void *WindowHolder_Destroy(void *, s32);
 extern void HelpArrowsHolder_Init(int *, int);
 extern void *HelpArrowsHolder_Destroy(void *, int);
 extern void AllStarPanelHolder_Init(int *, int);
@@ -1238,7 +1238,6 @@ struct S5DA0F8 {
 };
 extern "C" {
 void WindowHolder_Set(void *, void *); void *WindowHolder_Access(void *);  void Window_AddText(void *, s32, s32, s32, s32);
- void DriftingTeamMark_PlaceMarks(void *, s32, void *); 
 }
 
 s32 lbl_1_data_150CB0 = 0x40000684;
@@ -1343,7 +1342,6 @@ int AllStarVoteMenu_UpdatePanels(u8 *arg0) {
 int AllStarPanelHolder_Get(int *);
 #pragma cplusplus on
 extern "C" void AllStarVoteMenu_ShowVoteStage(Obj5DA610 *arg0, s32 arg1);
-extern "C" void AllStarHeader_ShowLeague(void *, s32);
 extern "C" void *TeamPanelHolder_Get(void *arg0);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -1739,31 +1737,31 @@ void TalkScreen_SetFade(void *arg0, f32 arg1, void *arg2) {
     Fade_SetColorVector(arg2);
 }
 #pragma dont_inline reset
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void *);
-extern void SeasonScreen_HasSceneHelpMode(void);
+extern void MenuScreen_BuildBackground(void *);
+extern void MenuScreen_BuildParts(void *);
+extern void MenuScreen_HideSheet(void *);
+extern void MenuScreen_OpenSheet(void *);
+extern void MenuScreen_ShowSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern s32 SeasonScreen_AreFilesReady(void *);
+extern void SeasonScreen_BuildSceneHelp(void *);
+extern void SeasonScreen_FinishPictureBuild(u8 *);
+extern s32 SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_Refresh(void *);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
-extern void fn_1_10CA0(void);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void SeasonScreen_UpdateLeave(u8 *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void *fn_1_14330(void *);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -1771,7 +1769,7 @@ extern void fn_1_1433C(void);
 extern void *fn_1_14340(void *);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_17308(void);
+extern void fn_1_17308(void *);
 extern void SeasonScreen_UpdateSceneAudio(void *);
 extern void SeasonScreen_GetSceneHelpMode(void);
 extern void TalkScreen_FadeIn(void *arg0, void *arg1, f32 arg2);
@@ -1806,7 +1804,7 @@ extern void LeagueStandingsMenu_Build(u8 *arg0);
 extern void LeagueStandingsMenu_StartEnter(void *arg0);
 extern void LeagueStandingsMenu_StartLeave(void *arg0);
 extern void LeagueStandingsMenu_Update(u8 *arg0);
-extern void *IntList_Destroy(register void *arg0, register int arg1);
+extern void *IntList_Destroy(void *, s32);
 extern void *IntList_Free(void *, int);
 extern void *IntList_DestroyBlock(void *, s32);
 extern void PlayoffSkipMenu_StepRequestParks(void *arg0);
@@ -1927,7 +1925,6 @@ void TalkScreen_IsCallDone(void *arg0) {
     TalkCalls_IsDone(M2C_FIELD(arg0, s32 *, 0x2BB4));
 }
 
-void InsertHost_Push(struct Unk5E2F60 *, void *);
 void TalkCalls_Start(s32);
 void TalkScreen_PushInsert(void *arg0) {
     ((void (*)(s32))InsertHost_Push)(M2C_FIELD(arg0, s32 *, 0x2BB0));
@@ -2013,12 +2010,11 @@ typedef struct S5DB2F4 { u8 p0[0x2ba8]; s32 x2ba8; u8 p1[4]; u16 x2bb0; } S5DB2F
 /* Chooses which special event is shown today, such as the draft or the winter meetings. */
 s32 Season_PickDayEvent(void *arg0) {
     void SeasonOptions_AreFreeAgentsOn(void);
-    s32 Match_IsSeasonMode();
-    s32 Draft_WasHeld();
+    void Draft_WasHeld(void);
     void SeasonOptions_IsDraftOn(void);
     s32 SpringCamp_GetSite();
-    s32 SeasonOptions_IsImprovementOn();
-    s32 Season_FindOpeningDay();
+    u32 SeasonOptions_IsImprovementOn(void);
+    s32 Season_FindOpeningDay(s32, s32);
     S5DB2F4 *self = (S5DB2F4 *)arg0;
     s32 team;
     s32 cur;
@@ -2258,10 +2254,7 @@ void DayGamesMenu_RequestFiles(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void Screen_AddTitleAt(void *, s32, s32, f32, f32);
-extern "C" void AcceptPrompt_SetRoot(void *, s32);
-extern "C" void AcceptPrompt_SetDrawPass(void *, s32);
 extern "C" void AcceptPrompt_SetPos(void *, void *);
 extern "C" void DayGamesMenu_Build(void *arg0) {
     extern s32 lbl_1_data_151140[];
@@ -2336,7 +2329,7 @@ s32 fn_1_5DBD80(void) {
     return 2;
 }
 
-void DayGamesMenu_SetAutoLeave(void *arg0, u8 arg1) {
+void DayGamesMenu_SetAutoLeave(void *arg0, s32 arg1) {
     *((u8 *)arg0 + 0x2BA4) = arg1;
 }
 
@@ -2344,7 +2337,7 @@ void *DayGamesMenu_GetGameList(void *arg0) {
     return *(void **)((u8 *)arg0 + 0x2B9C);
 }
 
-void DayGamesMenu_SetWaitAccept(void *arg0, u8 arg1) {
+void DayGamesMenu_SetWaitAccept(void *arg0, s32 arg1) {
     *((u8 *)arg0 + 0x2BA5) = arg1;
 }
 
@@ -2665,7 +2658,7 @@ void *IntList_Create(void *arg0) {
 
 void *IntList_Free(void *, int);
 #pragma dont_inline on
-void *IntList_Destroy(register void *arg0, register int arg1) {
+void *IntList_Destroy(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         IntList_Free(arg0, -1);
         if (arg1 > 0) {
@@ -2868,7 +2861,7 @@ void PlayoffDayMenu_Build(u8 *arg0) {
     PlayoffSkipMenu_Build(arg0);
 }
 
-void PlayoffDayMenu_Finish(void *arg0, u32 arg1) {
+void PlayoffDayMenu_Finish(void *arg0, s32 arg1) {
     SeasonScreen_FinishWithSound(arg0, 2, arg1);
 }
 
@@ -2888,7 +2881,7 @@ void PlayoffDayMenu_StepWaitAccept(void *arg0) {
 
 extern void *BracketMenu_GetBracket(void *);
 extern void PlayoffSkipMenu_StartFades(void *);
-extern void BracketScreen_AreSimulatedGamesDone(void *);
+extern u32 BracketScreen_AreSimulatedGamesDone(void *);
 #pragma cplusplus on
 extern "C" void *BracketMenu_GetBracket(void *);
 #pragma scheduling off
@@ -3046,8 +3039,7 @@ extern "C" s32 PlayoffSkipMenu_IsTodayUnplayed(void);
 extern "C" void BracketLines_Hide(void *);
 extern "C" void *fn_1_61A6E8(void *);
 extern "C" void SeasonLayout_GetPictureSpanByPair(void *, s32, void *);
-extern "C" void Vec_Divide(f32 *, void *, f32);
-extern "C" void DayAdvance_FlushMessages();
+extern "C" void DayAdvance_FlushMessages(u8 *, s32);
 extern "C" s32 lbl_1_data_1516A8[];
 extern "C" s32 lbl_1_data_1516B0[];
 const s32 lbl_1_rodata_3D4E0[6] = { 2329, 2942, 2945, 2944, 0, 0 };
@@ -3470,7 +3462,7 @@ void PlayoffSkipMenu_StepBeginDay(void *arg0) {
     PlayoffSkipMenu_BeginDay(arg0);
 }
 
-extern void DayAdvance_FlushMessages();
+extern void DayAdvance_FlushMessages(u8 *, s32);
 extern s32 BracketScreen_BeginDay(void *);
 extern void *lbl_1_data_151804[];
 extern void *lbl_1_data_151810[];

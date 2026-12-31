@@ -16,6 +16,8 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/system/file_set.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -29,13 +31,13 @@ extern void PanelPictureList_Begin(void *, u32);
 extern void PanelPictureIter_Copy(void *, void *);
 extern void *PanelPictureIter_Get(void *);
 extern void LifeInputPanel_Release(void *);
-extern void PanelPictureIter_Next(void *);
+extern void PanelPictureIter_Next(s32 *);
 extern void PanelPictureList_End(void *, void *);
 extern int PanelPictureIter_NotEqual(void *, void *);
 
 typedef struct Rod2C148 { u32 v[10]; } Rod2C148;
 extern __declspec(section ".rodata") Rod2C148 lbl_1_rodata_2C148;
-void *ListCursor_MoveUp(void *);
+s32 ListCursor_MoveUp(void *);
 
 #pragma cplusplus on
 struct Obj47F914 {
@@ -63,14 +65,12 @@ extern void *lbl_1_data_13B6FC[];
 extern void *LifeInputPanel_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_13B680[];
-extern void PanelPictureList_Create(void *);
+extern void *PanelPictureList_Create(void *);
 extern void *LifeFormGroupList_Create(void *);
 extern void *LifeFormList_Create(void *);
 extern void *LifeFormList_Destroy(void *, int);
-extern void Math_ClearVec4(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void LifeInputPanel_Destroy(void *, s32);
-extern void fn_1_D8B7C(void *, s32);
+extern void *LifeInputPanel_Destroy(void *, s32);
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -298,7 +298,7 @@ void *Math_SetRect(const struct EmptyRect47F &, f32, f32, f32, f32);
 s32 Scene_GetPrevious(void *);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 void ScrollBar_Show(void *, s32);
-void PanelPictureList_Append(void *, void *);
+void PanelPictureList_Append(void *, void **);
 void LifeInputPanel_Build(void *);
 void *LifeInputPanel_GetGroup(void *);
 void LifeInputPanel_SetStepCount(void *, s32);
@@ -430,7 +430,7 @@ extern "C" s32 ListCursor_MoveRight(void *);
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 Input_IsLeftPressed(s32);
-extern "C" void *ListCursor_MoveDown(void *);
+extern "C" s32 ListCursor_MoveDown(void *);
 extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsUpPressed(s32);
 class C4802DC { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual s32 v1C(); virtual void v20(); virtual s32 v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); virtual void v48(); virtual void v4C(s32); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); };
@@ -589,7 +589,7 @@ void LifeFormPanel_KeepChoice(void *arg0) {
 #pragma cplusplus on
 #pragma ppc_iro_level 1
 class C4809E0 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
-extern "C" { void Math_CopyVec4_F118(V4809E0 *, const V4809E0 *); }
+extern "C" {  }
 extern "C" { u32 PanelPictureList_GetSize(void *); void ScrollBar_Show(void *, s32); }
 #define NB(p) (((u32 (*)(void *))LifeFormGroupList_GetCount)(p))
 #define OBJ(off, i) (*PanelPictureList_At((u8 *)self + off, i))
@@ -682,14 +682,14 @@ void LifeFormGroupList_GetCount(void) {
 }
 #pragma cplusplus on
 extern "C" {
-void Vec_Subtract(V4809E0 *, const V4809E0 *, const V4809E0 *);
+void Vec_Subtract(void *, void *, void *);
 void CursorFrame_SetSize(void *, f32, f32);
 u16 PackedPlayer_GetBattingForm(void *);
 u16 PackedPlayer_GetPitchingForm(void *);
 void *LifeFormList_GetAt(void *, u32);
 s32 LifeFormList_GetCount(void *);
 u32 __cvt_fp2unsigned(f32);
-s32 ListCursor_SetScrollByLine(...);
+void ListCursor_SetScrollByLine(void *, s32);
 }
 struct Raw480F44 { f32 x, y, z, w; };
 typedef Raw480F44 Point480F44 __attribute__((aligned(16)));
@@ -954,7 +954,7 @@ void LifeFormGroupList_Add(void) {
 }
 #pragma cplusplus on
 #pragma dont_inline off
-extern "C" void *Math_SetPoint(void *, f32, f32);
+extern "C" void Math_SetPoint(void *, f32, f32);
 struct ScrollPos47F { f32 v[4]; } __attribute__((aligned(16)));
 struct EmptyPos47F { f32 v[4]; EmptyPos47F() {} } __attribute__((aligned(16)));
 #define newScrollPos47F(x, y) (((const ScrollPos47F &(*)(const EmptyPos47F &, f32, f32))Math_SetPoint)(EmptyPos47F(), x, y))
@@ -1276,21 +1276,21 @@ extern "C" void *LifeFormGroupList_DestroyBlock(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 
-extern "C" void LifeInputPanel_GetPoint(void);
-extern "C" void LifeInputPanel_GetX(void);
-extern "C" void LifeInputPanel_GetY(void);
-extern "C" void LifeInputPanel_IsAccepted(void);
-extern "C" void LifeInputPanel_IsCancelled(void);
-extern "C" void LifeInputPanel_IsVisible(void);
-extern "C" void LifeInputPanel_NextStep(void);
-extern "C" void LifeInputPanel_PreviousStep(void);
-extern "C" void LifeInputPanel_RunState(void);
-extern "C" void LifeInputPanel_SetAccepted(void);
-extern "C" void LifeInputPanel_SetCancelled(void);
-extern "C" void LifeInputPanel_SetLevel(void);
-extern "C" void LifeInputPanel_SetPoint(void);
-extern "C" void LifeInputPanel_SetPos(void);
-extern "C" void LifeInputPanel_SetVisible(void);
+extern "C" s32 LifeInputPanel_GetPoint(void *);
+extern "C" s32 LifeInputPanel_GetX(void *);
+extern "C" s32 LifeInputPanel_GetY(void *);
+extern "C" u8 LifeInputPanel_IsAccepted(u8 *);
+extern "C" u8 LifeInputPanel_IsCancelled(u8 *);
+extern "C" s32 LifeInputPanel_IsVisible(void *);
+extern "C" void LifeInputPanel_NextStep(u8 *);
+extern "C" void LifeInputPanel_PreviousStep(u8 *);
+extern "C" void LifeInputPanel_RunState(void *);
+extern "C" void LifeInputPanel_SetAccepted(u8 *, u8);
+extern "C" void LifeInputPanel_SetCancelled(u8 *, u8);
+extern "C" s32 LifeInputPanel_SetLevel(void *);
+extern "C" s32 LifeInputPanel_SetPoint(void *);
+extern "C" s32 LifeInputPanel_SetPos(void *);
+extern "C" void LifeInputPanel_SetVisible(void *, s32);
 void *lbl_1_data_13B680[28] = {
     0, 0, (void *)LifeFormPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)LifeFormPanel_RunStep,
     (void *)LifeFormPanel_Release, (void *)LifeInputPanel_SetLevel, (void *)LifeInputPanel_SetVisible,

@@ -21,6 +21,13 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/palette_anim.h"
+#include "engine/2d/picture_group.h"
+#include "game/match/game_root.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/success/training_cards.h"
+#include "game/ui/batter_grade_row.h"
 extern s16 lbl_1_bss_93F0;
 extern s16 lbl_1_bss_93EE;
 extern u8 gSuccessTrainingTable[];
@@ -29,9 +36,7 @@ s32 SuccessTraining_CanGetHurt(void);
 extern u8 lbl_1_bss_BA58[];
 extern void Task_Kill(s32);
 extern void *gSuccessSettings;
-extern void Math_ClearVec4(void *);
 #pragma cplusplus on
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 struct Flags1BC { u8 pad : 1; u8 b1 : 1; u8 rest : 6; };
@@ -45,8 +50,7 @@ extern s32 PadManager_IsMotorEnabled(void);
 extern void SuccessSettings_PlaceCursor(void *);
 extern const f32 lbl_1_rodata_14D08;
 extern const f32 lbl_1_rodata_14D0C;
-extern s32 Layout_CopyPoint(f32 *, s16 *);
-extern void Pane_SetPos(void *, f32 *);
+extern void Pane_SetPos(void *, void *);
 extern u8 lbl_1_bss_E7B0[16];
 void *SuccessSettings_OpenSaveQuestion(void *arg0);
 void* SuccessSettings_GetSaveQuestion(void);
@@ -57,7 +61,6 @@ extern void *gSuccessCongrats[];
 extern void *Task_Start(void *, void *, s32);
 extern void *PictureGroup_FindPicture(void *, s32, s32);
 extern void *Button_GetPictures(void *);
-extern void StretchFrame_SetPosVector(void *, void *);
 extern u8 lbl_1_bss_BA58[];
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
 typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA64;
@@ -74,7 +77,6 @@ extern s32 Input_IsLeftPressed(s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Math_CopyVec4_F118(void *, void *);
 
 #pragma cplusplus reset
 
@@ -102,8 +104,8 @@ extern "C" void Math_CopyVec4_F118(void *, void *);
 
 #pragma dont_inline reset
 
-extern void Quad_SetRect(void *, f32 *);
-extern void Quad_SetCornerColor(void *, s32, f32 *);
+extern void Quad_SetRect(void *, void *);
+extern void Quad_SetCornerColor(void *, s32, void *);
 
 #pragma cplusplus reset
 
@@ -239,14 +241,7 @@ static inline void *createTextInline(void *arg0, void *arg1, s16 *color) {
 
 struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
-typedef struct {
-    fn_1_1B8064_pmf pmf;
-    u8 ret;
-    u8 restore;
-    u8 pad[6];
-} fn_1_1B8064_entry;
 /* Copies the entry's handler to out; the caller passes the id too, but it isn't used. */
-extern "C" void fn_1_1B812C(fn_1_1B8064_pmf *out, fn_1_1B8064_entry *entry, u16 id);
 #pragma scheduling once
 #pragma dont_inline off
 
@@ -350,7 +345,6 @@ static inline void fn_1_1B8454_place(fn_1_1B8454_self *self, fn_1_1B8454_layout 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-void Math_CopyVec4_F118(void *, void *);
 #pragma cplusplus on
 
 #pragma dont_inline on
@@ -495,8 +489,6 @@ typedef struct { f32 scale; u16 base; s16 x; s16 y; } CursorKind17188;
 #pragma cplusplus reset
 
 #pragma opt_propagation reset
-
-extern void fn_800224D4(void*, int);
 
 #pragma cplusplus on
 
@@ -847,7 +839,6 @@ void *SuccessSettings_Destroy(void *arg0, s32 arg1) {
 
 /* Forgets a window it opened when that one closes. */
 void SuccessSettings_ForgetChild(void *arg0, void *arg1) {
-    extern s32 fn_1_B84E0(void *);
     extern void *Task_GetCaller(void);
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
@@ -1808,7 +1799,6 @@ s32 SuccessSettings_RunVoice(u8 *arg0) {
     extern s32 VoiceMenu_New(void *, s32);
     extern void VoiceMenu_OpenWithDefault(s32, s32, s32);
     extern s32 VoiceMenu_GetVoice(s32);
-    extern void Player_SetVoiceKey(void *, s32);
     if (*(s32 *)(arg0 + 0x1A8) == 0) {
         FileList_Load((void *)scenes178A8);
         *(s32 *)(arg0 + 0x1A8) += 1;
@@ -1921,7 +1911,6 @@ void* SuccessTraining_Destroy(void* arg0, int arg1) {
 
 /* Forgets the window of the points when it closes. */
 void SuccessTraining_ForgetChild(void *arg0, void *arg1) {
-    extern s32 fn_1_B84E0(void *);
     extern void *Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         if (Task_GetCaller() == M2C_FIELD(arg0, void **, 0x38)) {
@@ -1944,7 +1933,6 @@ u32 SuccessTraining_Play(void *arg0) {
     void SuccessTraining_Start(u8 *);
     void SuccessTraining_StartScene(u8 *);
     void *TrainingCards_Open(void *, void *, void *);
-    s32 TrainingCards_Get(void);
     u8 *p = (u8 *)arg0;
     if ((s8)p[0x40] == 0) {
         lbl_1_bss_BA58[0x138] |= 0x40;
@@ -2501,7 +2489,6 @@ s32 SuccessTraining_CalcInjuryRate(s32 n) {
     return v;
 }
 
-extern s32 Traits_GetInjury(void *);
 /* Gives how easily the player gets hurt. */
 s8 Player_GetInjuryTrait(void *arg0) {
     return Traits_GetInjury((u8 *)arg0 + 0x7C);

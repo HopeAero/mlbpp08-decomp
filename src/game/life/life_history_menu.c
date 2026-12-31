@@ -22,6 +22,10 @@
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/panel.h"
 #include "game/ui/scroll_window.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/life/life_ability_history_menu.h"
+#include "game/season/menu/season_team_voice_menu.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 class VDel437404 {
 public:
@@ -60,11 +64,9 @@ public:
 void Pane_SetPos(void *, void *);
 
 extern void *LifeHistoryMenu_Create(void *);
-extern u8 LifeRetirement_GetYearIndex(void *);
 struct S437A18;
 extern void LifeHistoryMenu_Build(struct S437A18 *self);
 extern void LifeCareerSheetMenu_BuildStep(void *);
-extern void Math_ClearVec4(void *);
 extern void LifeCareerSheetMenu_Destroy(void*, int);
 /* The two layout files of the screen at 0x438748, the files it loads, and the ids of its items in them. */
 extern void *lbl_1_data_136300[1];
@@ -269,16 +271,16 @@ extern "C" void LifeHistoryMenu_Update(u8 *self) {
         }
     }
 }
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
 const s32 screenFiles437590[5] = { 4182, 4178, 4170, 3994, 0 };
 const f32 lbl_1_rodata_2A8F4[1] = { 0.0f };
 
@@ -325,24 +327,18 @@ struct S437A18 {
 #pragma dont_inline on
 #pragma optimization_level 3
 #pragma cplusplus on
-extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
+extern "C" void ScrollListBase_AddScrollBarByIds(void *, void *, void *, s32);
 extern "C" void ScrollListBase_SetExtraRows(void *, s32);
-extern "C" void Math_ClearRect(void *);
-extern "C" s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
 extern "C" s32 Rect_GetWidth(void *);
 extern "C" s32 Rect_GetHeight(void *);
-extern "C" void SeasonLayout_GetIntegerBoundsByPair(void *, s32, void *);
-extern "C" void *Picture_AddFromFile(void *, s32, u32, s32);
-extern "C" void Math_CopyVec4_F118(void *, void *);
+extern "C" void *Picture_AddFromFile(void *, void *, void *, s16 *);
 extern "C" void Vec_Add(void *, void *, void *);
-extern "C" void Window_AddText(void *, s32, u32, s32, u32);
+extern "C" void Window_AddText(void *, void *, s32, void *, s32);
 extern "C" void Window_SetImmediateDraw(void *, s32);
-extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
-struct List43904C;
+extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 struct V43A200;
-typedef struct List43904C List43904C;
 typedef struct V43A200 V43A200;
-extern "C" List43904C *PageScrollList_New(void *, void *, s32);
+extern "C" void *PageScrollList_New(void *, void *, void *);
 extern "C" void PageScrollList_SetClipRect(void *, f32 *);
 struct O437A18 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -358,7 +354,7 @@ typedef struct { f32 x, y, z, w; } V437A18 __attribute__((aligned(16)));
 typedef struct { s32 x, y, z, w; } I437A18 __attribute__((aligned(16)));
 typedef struct { f32 a, b, c, d; } B437A18 __attribute__((aligned(16)));
 extern "C" {
- s32 LifeHistoryLine_GetLineCount(void); void LifeHistoryLine_Attach(void *, void *); void LifeHistoryLine_SetPos(void *, void *); 
+ s32 LifeHistoryLine_GetLineCount(void);   
 void NumberText_SetAlign(void *, s32); void NumberText_SetValue(void *, s32, s32, s32); void NumberText_SetSymbol(void *, s32);
 void *Math_SetPoint(void *, f32, f32); void PageScrollList_InitByIds(void *, s32, s32, s32, void *); 
 }

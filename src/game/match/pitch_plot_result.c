@@ -20,6 +20,12 @@
 #include "game/roster/pitch_chart.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/life/life_player.h"
+#include "game/match/hud/match_title.h"
+#include "game/menu/fielder_menu.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 class Item1AC33C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
 #pragma cplusplus reset
@@ -118,7 +124,6 @@ struct ObjVtD0 {
 #pragma cplusplus reset
 
 extern void Layout_LoadPoint(void *, s32, void *);
-extern void Math_ClearVec4(void *);
 extern s32 PitchResult_GetTypePicture(s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *lbl_1_data_40050[];
@@ -133,7 +138,7 @@ static inline void SetPosFC(void *p, f32 x, f32 y) {
     M2C_FIELD(p, f32 *, 0x100) = y;
 }
 extern void PitchResult_Init(void *);
-extern void PitchResult_SwitchTeam(void);
+extern s32 PitchResult_SwitchTeam(void);
 extern void Match_SwitchMenuSide(void);
 extern void PitchResult_Release(void *);
 extern void PitchPlotResult_SetReplay(void *, int);
@@ -141,9 +146,9 @@ extern s32 PitchPlotResult_ShowNextPitch(void *);
 extern void PitchPlotResult_HideMarks(void *);
 
 extern void __destroy_arr(void *, void *, int, int);
-extern void PitchResult_Destroy(void *, int);
+extern void *PitchResult_Destroy(void *, s32);
 void PitchResult_Update(void *);
-extern void PitchResult_Create(void *);
+extern void *PitchResult_Create(void *);
 extern void *lbl_1_data_40108[];
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern s32 Scene_GetPrevious(void);
@@ -1227,7 +1232,6 @@ void PitchPlotResult_FillTeamTypes(void * arg0_) {
 
 extern void Layout_LoadPoint(void *, s32, void *);
 extern void *PitchTypeTable_New();
-extern void Math_ClearVec4(void *);
 void PitchTypeRow_ShowType(void *arg0, int arg1) {
     (*(struct Obj7FC4 **)((char *)arg0 + 0xF4))->vf10(arg1);
 }
@@ -1464,15 +1468,10 @@ extern "C" void ResultScreen_Init(void *arg0) {
     extern void fn_1_16070(void *, s32);
     extern void *fn_1_1B450(void *);
     extern void LineupMenuFlags_SetHeader(void *, s32);
-    extern void LineupMenuFlags_SetTeamBanner(void *, s32);
     extern void LineupMenuFlags_SetControlTag(void *, s32);
-    extern void fn_1_1B458(void *, s32);
     extern s32 Match_GetGameMode(void);
-    extern void *Season_GetCalendar(void);
     extern s32 Season_IsRegularSeason(void *);
     extern s32 Season_IsAllStarDay(void *);
-    extern s32 Life_IsPlayerInMajors(void);
-    extern s32 fn_1_C4044(void);
     extern void ResultScreen_SetSeasonStats(void *, u8);
 
     LineupMenu_Init(arg0);
@@ -1523,7 +1522,7 @@ s32 ResultScreenFlags_HasTeamCell(u8 *arg0) {
     return *arg0;
 }
 
-u32 ResultScreen_GetTeamSide(s32 arg0, s32 arg1) {
+s32 ResultScreen_GetTeamSide(void *arg0, s32 arg1) {
     u32 ret = 0;
     if (arg1 == 0) {
         if (Match_GetHomeTeam() == Match_GetSide(0)) {
@@ -1584,21 +1583,21 @@ void *PitchingBoxScore_New(void *arg0) {
     return obj;
 }
 
-extern void LineupMenu_GetTeam(void);
-extern void LineupMenu_UpdateSheet(void);
-extern void MenuScreen_Refresh(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern u8 LineupMenu_GetTeam(void *);
+extern void LineupMenu_UpdateSheet(void *);
+extern void MenuScreen_Refresh(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -1606,23 +1605,23 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_17308(void);
-extern void ResultScreen_Destroy(void);
-extern void PitchResult_LoadFiles(void);
-extern void PitchResult_Build(void);
-extern void PitchResult_PlaceParts(void);
-extern void PitchResult_Refresh(void);
-extern void PitchResult_UpdateButtons(void);
-extern void PitchResult_PlacePartsForExit(void);
-extern void PitchResult_Accept(void);
-extern void PitchResult_Cancel(void);
-extern void PitchResult_MoveUp(void);
-extern void PitchResult_MoveDown(void);
-extern void PitchResult_MoveLeft(void);
-extern void PitchResult_MoveRight(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void fn_1_17308(void *);
+extern void *ResultScreen_Destroy(void *, s32);
+extern void PitchResult_LoadFiles(void *);
+extern void PitchResult_Build(void *);
+extern void PitchResult_PlaceParts(void *);
+extern void PitchResult_Refresh(void *);
+extern void PitchResult_UpdateButtons(void *);
+extern void PitchResult_PlacePartsForExit(void *);
+extern void PitchResult_Accept(void *);
+extern void PitchResult_Cancel(void *);
+extern void PitchResult_MoveUp(void *);
+extern void PitchResult_MoveDown(void *);
+extern void PitchResult_MoveLeft(void *);
+extern void PitchResult_MoveRight(void *);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 extern void Picture_GetLocalRect(void);
 const u8 lbl_1_rodata_143A4[36] = {
     0, 0, 0, 30, 0, 27, 0, 30, 0, 64, 0, 108, 0, 36, 0, 45, 0, 109, 0, 110, 0, 33, 0, 34, 0, 110, 0, 138, 128, 0, 0,

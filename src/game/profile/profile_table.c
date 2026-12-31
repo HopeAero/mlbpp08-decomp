@@ -868,7 +868,7 @@ s32 ProfileTable_GetSideSlot(s32 arg0) {
 #pragma dont_inline reset
 
 /* Marks whether the player profile table has unsaved changes. */
-void ProfileTable_SetDirty(u8 arg0) {
+void ProfileTable_SetDirty(s32 arg0) {
     if (lbl_1_bss_82F8 == NULL) {
         if (lbl_1_bss_82F8 == NULL) {
             void *p = Memory_NewInHeap(0xA864, 1);

@@ -19,6 +19,7 @@
 #include "game/season/ui/season_number_spinner.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "game/life/life_advantage_panel.h"
 #pragma cplusplus on
 struct D6A40_Del {
     virtual ~D6A40_Del();
@@ -106,7 +107,7 @@ struct fn_1_4040EC_obj {
 #pragma cplusplus reset
 
 void LifeInputPanel_Release(void *);
-void LifeInputPanel_Destroy(void *, s32);
+void *LifeInputPanel_Destroy(void *, s32);
 void *LifeInputPanel_Create(void *);
 extern void *lbl_1_data_132A28[];
 
@@ -755,24 +756,23 @@ void LifeBirthDatePicker_UpdateDigit(void *arg0) {
 
 void *ComposedPictureHolder_Destroy(void *arg0, int arg1);
 
-extern void ChangeArrow_Destroy(void);
-extern void LifeInputPanel_GetPoint(void);
-extern void LifeInputPanel_GetX(void);
-extern void LifeInputPanel_GetY(void);
-extern void LifeInputPanel_IsAccepted(void);
-extern void LifeInputPanel_IsCancelled(void);
-extern void LifeInputPanel_IsVisible(void);
-extern void LifeInputPanel_NextStep(void);
-extern void LifeInputPanel_PreviousStep(void);
-extern void LifeInputPanel_RunState(void);
-extern void LifeInputPanel_SetAccepted(void);
-extern void LifeInputPanel_SetCancelled(void);
-extern void LifeInputPanel_SetLevel(void);
-extern void LifeInputPanel_SetPoint(void);
-extern void LifeInputPanel_SetPos(void);
-extern void LifeInputPanel_SetVisible(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern s32 LifeInputPanel_GetPoint(void *);
+extern s32 LifeInputPanel_GetX(void *);
+extern s32 LifeInputPanel_GetY(void *);
+extern u8 LifeInputPanel_IsAccepted(u8 *);
+extern u8 LifeInputPanel_IsCancelled(u8 *);
+extern s32 LifeInputPanel_IsVisible(void *);
+extern void LifeInputPanel_NextStep(u8 *);
+extern void LifeInputPanel_PreviousStep(u8 *);
+extern void LifeInputPanel_RunState(void *);
+extern void LifeInputPanel_SetAccepted(u8 *, u8);
+extern void LifeInputPanel_SetCancelled(u8 *, u8);
+extern s32 LifeInputPanel_SetLevel(void *);
+extern s32 LifeInputPanel_SetPoint(void *);
+extern s32 LifeInputPanel_SetPos(void *);
+extern void LifeInputPanel_SetVisible(void *, s32);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_132848[16] = {
     0, 0, (void *)ChangeArrow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)ChangeArrow_Update,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

@@ -32,8 +32,6 @@ typedef struct Unk236EEntry {
     u8 unk5;
 } Unk236EEntry;
 
-void *CpuSub_GetEntryPlayer(Unk236EEntry *arg0);
-Unk236EEntry *CpuSub_GetRunnerEntry(s32 arg0);
 
 typedef struct Unk2375Outer {
     u8 pad0[0x3864C];
@@ -433,10 +431,8 @@ s32 CpuSub_PickPinchRunner(u32 arg0, u32 arg1, s32 arg2) {
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" u32 Traits_GetStealing(void *);
-extern "C" u32 Traits_GetBaseRunning(void *);
-extern "C" u32 Traits_GetHeadfirstSlide(void *);
-extern "C" u32 Traits_HasTackle(void *);
+extern "C" s32 Traits_GetStealing(void *);
+extern "C" s32 Traits_GetBaseRunning(void *);
 #pragma cplusplus reset
 /* Gives points to a player as a pinch runner: speed, condition and how he runs or steals. */
 s32 CpuSub_RatePinchRunner(void *arg0, u32 arg1, s32 arg2) {
@@ -592,7 +588,7 @@ u32 CpuSub_IsRunnerSubstitute(s32 arg0) {
 }
 
 /* Notes which kind of change the machine is looking at, or none. */
-void CpuSub_SetStep(u8 arg0) {
+void CpuSub_SetStep(s32 arg0) {
     gAtBat->unk3864C = arg0;
 }
 

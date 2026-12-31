@@ -18,6 +18,8 @@ void *CellBox_New(void *);
 void CellBox_SetPictures(u8 *, s32, s32);
 void *SeasonStretchEffect_New(void *);
 void *RowWidget_New(void *);
+void StandingsCalc_SortTeams(void *, void *, u32);
+s32 StandingsCalc_CalcMagicNumber(void *, u8 *, s32);
 
 #ifdef __cplusplus
 }

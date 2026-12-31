@@ -14,6 +14,13 @@ void TeamSelectMenu_WaitFigures(u8 *);
 void TeamSelectMenu_WaitMiis(u8 *);
 void TeamSelectMenu_StartEnter(u8 *);
 void TeamSelectMenu_StartLeave(u8 *);
+void *TeamSelectMenu_Create(void *);
+void *TeamSelectMenu_Destroy(void *, s32);
+void TeamSelectMenu_Build(void *);
+void TeamSelectMenu_UpdateStep(void *);
+void TeamSelectMenu_SlideFiguresIn(void *);
+void TeamSelectMenu_SlideFiguresOut(void *);
+void TeamSelectMenu_StoreTeams(void *);
 
 #ifdef __cplusplus
 }

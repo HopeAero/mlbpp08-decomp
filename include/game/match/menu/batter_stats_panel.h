@@ -14,6 +14,8 @@ void *HelpBox_Destroy(void *, s32);
 void HelpBox_SetTextY(void *, s32);
 s32 Pitch_IsFastballVariant(u32);
 s32 Pitch_GetSlotStrength(s32);
+void HelpBox_SetLines(void *, s32);
+void HelpBox_SetLineSpacing(void *, s32);
 
 #ifdef __cplusplus
 }

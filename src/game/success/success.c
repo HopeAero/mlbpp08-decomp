@@ -19,6 +19,10 @@
 #include "game/success/success.h"
 #include "game/success/success_event.h"
 #include "game/success/success_mates.h"
+#include "game/match/hud/formation_menu.h"
+#include "game/menu/keyboard.h"
+#include "game/roster/player_sheet.h"
+#include "game/success/success_char_make.h"
 extern void Success_StepWaitSystem(u8 *);
 extern void Success_StepStart(void *);
 extern void Success_StepGoToStart(void *);
@@ -669,7 +673,6 @@ void Success_OpenScreen(u32 id) {
 
 /* Notes that the display it had opened is gone. */
 void Success_ForgetChild(void *arg0, void *arg1) {
-    extern s32 fn_1_B84E0(void *);
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         if (((void *(*)(void))Task_GetCaller)() == M2C_FIELD(arg0, void **, 0x9F0)) {
@@ -819,7 +822,7 @@ struct Record1F2030;
 extern "C" void MatchResult_Copy(Record1F2030 *, const Record1F2030 *);
 extern "C" s32 Engine_GetFrameCount();
 extern u8 gMem1Heap[];
-extern "C" s32 NamePool_New(...);
+extern "C" void *NamePool_New(void *);
 extern const f32 lbl_1_rodata_184AC[];
 extern u8 lbl_1_data_52C58[];
 extern void *lbl_1_data_52FD0[];
@@ -960,7 +963,6 @@ void Success_SetStep(void *arg0, struct Unk12 *arg1);
 #pragma dont_inline reset
 /* Waits for the memory card task and the first files, then goes on. */
 void Success_StepWaitSystem(u8 *arg0) {
-    extern s32 SavePort_IsBusy(void *);
     extern s32 FileLoader_IsBusy(void *);
     extern void Sound_LoadGroup(void *, s32);
     struct Unk12 s;
@@ -1040,7 +1042,7 @@ void Success_StepFadeExit(u8 *arg0)
 {
     extern struct Unk12 lbl_1_data_52CA0;
     extern void Success_SetStep();
-    extern void Sound_LoadGroup();
+    extern void Sound_LoadGroup(void *, s32);
     struct Unk12 s;
     s32 v = *(s32 *)(arg0 + 0xA04) - 1;
     *(s32 *)(arg0 + 0xA04) = v;
@@ -1311,7 +1313,6 @@ void Success_StepOpenMain(void* arg0) {
     extern void *lbl_1_data_52EB0[];
     extern s32 gSuccessScreenToOpen;
     s32 FileLoader_IsBusy(void*);
-    s32 SuccessMain_Get(void);
     void Success_SetStep(void*, struct Unk12*);
     struct Unk12 s;
     if (FileLoader_IsBusy(Engine_GetFiles()) == 0 && SuccessMain_Get() == 0) {
@@ -1374,7 +1375,6 @@ void SuccessMatch_StepShowVersus(u8 *arg0) {
     extern void *lbl_1_data_52ED4[];
     s32 Fade_IsRunning(void);
     void fn_1_226210(void);
-    u8 Player_GetRecordTeam(void *);
     void *SuccessVersus_Open(void *, void *, void *, s32, s32, s32, s32, s32);
     void Success_SetStep(void *, struct Unk12 *);
     struct Unk12 s;
@@ -1411,7 +1411,7 @@ void SuccessMatch_StepShowVersus(u8 *arg0) {
 void SuccessMatch_StepHoldVersus(u8 *arg0) {
     struct Unk12 { s32 a; s32 b; s32 c; };
     extern void *lbl_1_data_52EE0[];
-    extern s32 SuccessVersus_IsBusy();
+    extern s32 SuccessVersus_IsBusy(void *);
     extern void SuccessVersus_Close();
     void Success_SetStep();
     struct Unk12 s;
@@ -1487,7 +1487,6 @@ void SuccessMatch_StepShowResult(u8 *arg0) {
     extern void *lbl_1_data_52EF8[];
     extern void *lbl_1_data_52F04[];
     extern u8 lbl_1_bss_9538;
-    u8 Player_GetRecordTeam(void *);
     void *SuccessVersus_Open(void *, void *, void *, s32, s32, s32, s32, s32);
     void SuccessVersus_SetScore(void *, s32, s32);
     void Success_SetStep(void *, struct Unk12 *);
@@ -1531,7 +1530,7 @@ void SuccessMatch_StepShowResult(u8 *arg0) {
 void SuccessMatch_StepHoldResult(u8 *arg0) {
     struct Unk12 { s32 a; s32 b; s32 c; };
     extern void *lbl_1_data_52F10[];
-    extern s32 SuccessVersus_IsBusy();
+    extern s32 SuccessVersus_IsBusy(void *);
     extern void SuccessVersus_Close();
     void Success_SetStep();
     struct Unk12 s;
@@ -1586,8 +1585,8 @@ void Success_StepOpenEnding(void *arg0) {
     void fn_1_226210(void);
     f32 Fade_GetOpacity(void);
     void Fade_SetFrames(s32);
-    void Fade_StartTo(f32);
-    void Fade_StartUncover(void);
+    s32 Fade_StartTo(f32);
+    s32 Fade_StartUncover(void);
     void Success_SetStep(void *, struct Unk12 *);
     struct Unk12 s;
     lbl_1_bss_BA58[0x138] |= 0x40;
@@ -1613,7 +1612,6 @@ void Success_StepRegisterPlayer(void *arg0) {
     void Player_SetRecordTeam(void *, u8);
     u32 Success_StoreCreatedPlayer(void *);
     void FileLoader_RequestList(void *, void *);
-    void Memory_Clear(void *, s32);
     void *memcpy(void *, const void *, u32);
     void SuccessSavePort_StartWrite(void *, s32, void *, s32);
     void Success_SetStep(void *, struct Unk12 *);
@@ -1638,7 +1636,6 @@ void Success_StepOpenSaveMenu(u8 *arg0) {
     extern void *lbl_1_bss_9554;
     extern void *lbl_1_data_52F4C[];
     s32 FileLoader_IsBusy(void *);
-    s32 SavePort_IsBusy(void *);
     void fn_1_226210(void);
     void *SuccessSaveMenu_Open(void *, u8);
     void Success_SetStep(void *, struct Unk12 *);
@@ -1759,7 +1756,6 @@ void Success_StepReturnToStart(void *arg0) {
     extern u8 lbl_1_data_52C00[];
     extern void *lbl_1_data_52FA0[];
     extern s32 gSuccessPhase;
-    s32 SavePort_IsBusy(void *);
     void FileLoader_ReleaseList(void *, void *);
     void Success_SetStep(void *, struct Unk12 *);
     struct Unk12 s;

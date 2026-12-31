@@ -17,6 +17,8 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/text_picture.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct Sprite1E5B0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
@@ -64,14 +66,13 @@ struct V1A3AC {
     virtual void vfC0(s32 id, s32 flag);
 };
 #pragma cplusplus reset
-void Layout_LoadPoint(void *, s32, s32);
 void Pane_SetRoot(void *, s32);
 s32 PictureList_CountLinks(void *);
 s32 CursorList_CountLinks(void *);
 void BattingOrderMenu_CopyOrder(void *);
 void *LineupMenu_GetCard(void *, s32);
 void PlayerCard_SetPlayer(void *, void *);
-void PlayerCard_SetInjury(void *, s32);
+void PlayerCard_SetInjury(void *, void *);
 extern void *fn_1_E4E08(void *);
 extern void PlayerSheet_ShowPlayer(void *, void *);
 #pragma cplusplus on
@@ -93,7 +94,7 @@ struct MarkFlags198B0 {
 void ScrollBar_SetPosition(s32, s32, s32);
 void SlideGroup_Update(void *);
 s32 Input_IsCancelPressed(s32);
-s32 Input_IsDataPressed(s32);
+s32 Input_IsDataPressed(void *);
 u8 Player_GetMainPosition(void *);
 
 void CursorFrame_SetStill(void *, s32);
@@ -173,8 +174,6 @@ extern u8 gKeptBattingOrder[];
 typedef struct ListNodeVtbl { void *unk0; void *unk4; void (*dtor)(void *, int); } ListNodeVtbl;
 typedef struct ListNode { ListNodeVtbl *vtbl; struct ListNode *next; struct ListNode *prev; } ListNode;
 void __construct_array(void *, void *, void *, s32, s32);
-void Math_ClearVec4(void *);
-void Math_CopyVec4_F118(void *, void *);
 void Pane_SetPosXY(void *, f32, f32);
 extern void *lbl_1_data_2478[];
 extern void *BattingOrderMenu_Create(void*);
@@ -184,7 +183,7 @@ void BenchList_Copy(u8 *, void *);
 void *SecondOrderMenu_Create(void *);
 void BattingOrderMenu_DrawCursors(void *);
 u8 *Arrange_GetEditedSlot(void);
-void *Arrange_GetEditedPlayer(int);
+u8 *Arrange_GetEditedPlayer(s32);
 s32 Player_GetPower(void *);
 void Screen_AttachNode(void *, s32);
 void LineupMenu_Build(void *);
@@ -229,7 +228,7 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 
 #pragma dont_inline reset
 
-void ScrollBar_SetCount(void *, s32);
+s32 ScrollBar_SetCount(void *, s32);
 void ScrollBar_SetPos(void *, f32, f32);
 
 #pragma cplusplus on
@@ -300,7 +299,7 @@ static inline void ListNode_Delete(ListNode *node) {
 
 #pragma pop
 
-extern void Pane_Create(void *);
+extern void *Pane_Create(void *);
 
 #pragma dont_inline off
 
@@ -332,7 +331,7 @@ struct T15F34Obj { virtual void vf08(); virtual void vf0C(); virtual void *vf10(
 #pragma dont_inline reset
 
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Pane_Destroy(void *, s32);
+extern void *Pane_Destroy(void *, s32);
 
 #pragma cplusplus on
 
@@ -342,7 +341,7 @@ extern void Pane_Destroy(void *, s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 Input_GetButtonPicture(...);
+extern "C" void Input_GetButtonPicture(void *, void *);
 struct S162E8 {
 #define P(o) virtual void p##o();
     P(08)P(0C)P(10)P(14)P(18)P(1C)P(20)P(24)P(28)P(2C)P(30)P(34)P(38)P(3C)P(40)P(44)P(48)P(4C)P(50)P(54)P(58)P(5C)P(60)P(64)P(68)P(6C)P(70)P(74)P(78)P(7C)P(80)P(84)P(88)P(8C)P(90)P(94)P(98)P(9C)P(A0)P(A4)P(A8)P(AC)P(B0)P(B4)P(B8)P(BC)P(C0)P(C4)P(C8)P(CC)P(D0)P(D4)P(D8)P(DC)
@@ -416,7 +415,7 @@ void Screen_AddHelpItem(void *, s32);
 extern "C" {
 s32 ListCursor_MoveRight(void *);
 s32 ListCursor_MoveLeft(void *);
-s32 Input_IsDataPressed(s32);
+s32 Input_IsDataPressed(void *);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsUpPressed(s32);
 s32 Input_IsRightPressed(s32);
@@ -446,7 +445,7 @@ s32 Input_IsAcceptPressed(s32);
 extern "C" {
 void ScrollBar_SetPosition(s32, s32, s32); 
 void PlayerCard_SetPlayer(void *, void *); void PlayerCard_SetInputLocked(void *, bool); 
-void *fn_1_E4E08(void *); void PlayerSheet_ShowPlayer(void *, void *); void PlayerCard_SetInjury(void *, s32); 
+void *fn_1_E4E08(void *); void PlayerSheet_ShowPlayer(void *, void *); void PlayerCard_SetInjury(void *, void *); 
 }
 #pragma fp_contract off
 
@@ -536,7 +535,7 @@ void *BattingOrderMenu_New(void *arg0) {
 /* Prepares the batting order screen. */
 void *BattingOrderMenu_Create(void *arg0) {
     extern void *lbl_1_data_259C[];
-    extern void LineupMenu_Create(void *);
+    extern void *LineupMenu_Create(void *);
     extern void *OrderRow_Create(void *);
     extern void *OrderRow_Destroy(void *, int);
     extern s32 BenchList_Create(s32);
@@ -977,7 +976,7 @@ extern "C" void *PictureList_GetEntry(void *arg0) {
 /* Makes a new place of a list of pictures equal to another one. */
 void PictureList_CopyPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 
-extern void LineupMenu_Destroy(void *, s32);
+extern void *LineupMenu_Destroy(void *, s32);
 /* Frees the batting order screen. */
 void *BattingOrderMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -2265,7 +2264,6 @@ void BattingOrderMenu_PlaceTeamName(void *arg0) {
 #pragma cplusplus on
 extern "C" s16 PlayerPlate_GetHeight(void);
 struct V1DB98 { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern "C" void Math_ClearVec4(void *);
 extern "C" void BattingOrderMenu_BuildRows(void *, s32, void *, V1DB98, bool);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void Pane_SetRectTransformed(void *, s32);
@@ -2308,7 +2306,7 @@ class V1E06C { public: virtual void v08(); virtual void v0C(); virtual void v10(
 struct Vec1E06C { f32 v[4]; } __attribute__((aligned(16)));
 typedef struct E1E06C { void *a; V1E06C *b; void *c; u8 pad[4]; u8 obj[0x100]; } E1E06C;
 extern "C" {
-void Layout_LoadPoint(void *, s32, s32); void Vec_AddSelf(void *, void *); s16 PlayerPlate_GetHeight(void); void *NumberText_Create(s32, s32, s32);
+ void Vec_AddSelf(void *, void *); s16 PlayerPlate_GetHeight(void); void *NumberText_Create(s32, s32, s32);
 void Pane_SetRoot(void *, s32); void Pane_SetPosXY(void *, f32, f32); void NumberText_SetSymbol(void *, int); void NumberText_SetValue(void *, s32, s32, s32);
  void PositionBadge_SetPosition(void *, u8); 
 }
@@ -3040,21 +3038,21 @@ extern void *lbl_1_data_2750[6] ;
 extern void *lbl_1_data_2780[8] ;
 extern void *lbl_1_data_27A0[4] ;
 extern void *lbl_1_data_27B0[6] ;
-extern "C" void LineupMenu_BuildParts(void);
-extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_WaitFiles(void);
+extern "C" void LineupMenu_BuildParts(void *);
+extern "C" void LineupMenu_UpdateSheet(void *);
+extern "C" void MenuScreen_BuildBackground(void *);
+extern "C" void MenuScreen_CompilePictures(void *);
+extern "C" void MenuScreen_HideSheet(void *);
+extern "C" void MenuScreen_OpenSheet(void *);
+extern "C" void MenuScreen_ShowSheet(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_WaitFiles(void *);
 extern "C" void fn_1_F68F0(void);
 void *lbl_1_data_2478[73] = {
     0, 0, (void *)SecondOrderMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

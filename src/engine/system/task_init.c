@@ -45,8 +45,6 @@ void Task_InitMessages(void) {
     gTaskTypeTag = 0x23D;
 }
 
-extern void Task_OnMessage(void);
-extern void TaskNode_Destroy(void);
 void * lbl_8020FC30[3] = { 0, 0, (void *)TaskKilledMessage_Destroy };
 void * lbl_8020FC3C[3] = { 0, 0, (void *)TaskKillMessage_Destroy };
 void * lbl_8020FC48[3] = { 0, 0, (void *)TaskUpdateMessage_Destroy };

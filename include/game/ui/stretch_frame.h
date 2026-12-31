@@ -23,6 +23,9 @@ void *fn_1_73C2C(u32, s32);
 void *CursorFrame_New(void *, s32);
 void CursorFrame_SetOwnPicture(void *, void *);
 void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
+void StretchFrame_SetPosVector(void *, void *);
+void CursorFrame_AddWidth(void *, f32);
+void CursorFrame_AddHeight(void *, f32);
 
 #ifdef __cplusplus
 }

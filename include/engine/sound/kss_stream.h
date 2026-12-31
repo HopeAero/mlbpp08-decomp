@@ -17,6 +17,10 @@ s32 KssStream_CalcTimeLeft(u32);
 void KssStream_UpdateAll(void);
 s32 KssPhrase_GetBank(s32);
 s32 KssPhrase_GetLocalIndex(s32);
+s32 KssStream_QueuePhrase(u32, void *);
+s32 KssStream_QueuePhraseWithEntry(u32, void *, s32, void *);
+u32 KssStream_GetPlayingPhrase(s32);
+void KssStream_ClearQueues(s32, s32);
 
 #ifdef __cplusplus
 }

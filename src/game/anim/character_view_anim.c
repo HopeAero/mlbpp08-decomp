@@ -6,6 +6,7 @@
 #include "game/model/model_set.h"
 #include "game/profile/profile_match.h"
 #include "game/ui/window_box.h"
+#include "game/anim/anim.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -116,7 +117,7 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
 extern s32 MotionFiles_IsBattingFormReady(void *, s32);
 extern void PitchingForm_GetReleaseFrame(void);
 extern s32 PitchingForm_GetNumber(void *);
-extern int Anim_Advance(void *, int, int, int, float);
+extern s32 Anim_Advance(void *, s32, s32, s32, f32);
 #pragma cplusplus on
 struct S115E10Obj { void f(); };
 struct S115E10Ent { void (S115E10Obj::*fn)(); s32 pad; };
@@ -148,7 +149,6 @@ typedef struct Counter3E { void *unk0; void *anim; u8 pad8[0x38]; s32 count[3]; 
 typedef struct Unk11971C { void *unk0; void *anim; u8 pad8[0x2C]; s32 timer; u8 pad38[8]; s32 count[3]; s32 index; } Unk11971C;
 typedef struct Unk11901C { u8 pad0[0x34]; s32 timer; u8 pad38[8]; s32 count[3]; s32 index; } Unk11901C;
 
-extern void Anim_UpdateBlend(void *, s32);
 #pragma cplusplus on
 class SeqOwner { public: u8 pad0; };
 typedef void (SeqOwner::*SeqOwnerFn)();
@@ -184,7 +184,7 @@ struct SeqVecRef {
 #pragma cplusplus reset
 extern "C" s32 MotionFiles_IsPitchingFormReady(void *, s32);
 extern "C" s32 CharacterViewAnim_IsMoving(void *);
-extern "C" void Anim_SetFrame(void *, int, int, float);
+extern "C" void Anim_SetFrame(void *, s32, s32, f32);
 typedef struct SeqHost115C60 {
     u8 pad0[4];
     void *anim;
@@ -802,7 +802,6 @@ void CharacterViewAnim_SetPose(void *arg0, void *arg1) {
 }
 
 extern s32 MotionFiles_GetBattingForm(void *, s32);
-extern void MotionFiles_LoadBattingForm(void *, s32, s32);
 /* Asks for the motions of a batting form to show it in a menu. */
 void CharacterViewAnim_SetBattingForm(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, u8 *, 0x38) = 0;
@@ -815,7 +814,6 @@ void CharacterViewAnim_SetBattingForm(void *arg0, s32 arg1, s32 arg2) {
 }
 
 extern s32 MotionFiles_GetPitchingForm(void *, s32);
-extern void MotionFiles_LoadPitchingForm(void *, s32, s32);
 /* Asks for the motions of a pitching form to show it in a menu. */
 void CharacterViewAnim_SetPitchingForm(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, u8 *, 0x38) = 0;

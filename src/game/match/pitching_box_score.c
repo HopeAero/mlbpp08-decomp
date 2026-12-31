@@ -18,6 +18,7 @@
 #include "game/season/ui/travel_map.h"
 #include "game/success/success_game_over.h"
 #include "game/ui/number_text.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct V1AC60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 class Item1AC33C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
@@ -72,21 +73,17 @@ struct ObjVt14 {
 #pragma cplusplus reset
 
 extern void Layout_LoadPoint(void *, s32, void *);
-extern void Math_ClearVec4(void *);
-extern void BoxScore_Accept(void);
-extern void BoxScore_Build(void);
-extern void BoxScore_Cancel(void);
-extern void LineupMenu_GetTeam(void);
-extern void LineupMenu_UpdateSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_WaitFiles(void);
+extern u8 LineupMenu_GetTeam(void *);
+extern void LineupMenu_UpdateSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_WaitFiles(void *);
 extern void BoxScore_OnNextTab(void);
 extern void BoxScore_OnPreviousTab(void);
 extern void* InningFractionList_DestroyEnd(void* arg0, int arg1);
@@ -112,13 +109,13 @@ extern void InningFractionList_ShowAll(s32 arg0, s32 arg1);
 extern int InningFractionList_GetPrevLink(int* arg0);
 extern s32 InningFractionList_GetNextLink(void *arg0);
 extern void *InningFractionList_GetLinkValue(void *arg0);
-extern void BoxScoreTable_LoadFiles(void);
-extern void BoxScoreTable_PlaceTable(void);
-extern void BoxScoreTable_UpdateScroll(void);
-extern void BoxScoreTable_ScrollUp(void);
-extern void BoxScoreTable_ScrollDown(void);
-extern void BoxScoreTable_ScrollRight(void);
-extern void BoxScoreTable_ScrollLeft(void);
+extern void BoxScoreTable_LoadFiles(void *);
+extern void BoxScoreTable_PlaceTable(void *);
+extern void BoxScoreTable_UpdateScroll(u8 *);
+extern void BoxScoreTable_ScrollUp(void *);
+extern void BoxScoreTable_ScrollDown(void *);
+extern void BoxScoreTable_ScrollRight(void *);
+extern void BoxScoreTable_ScrollLeft(void *);
 s8 lbl_1_bss_9340;
 
 static inline void SetPosFC(void *p, f32 x, f32 y) {
@@ -288,7 +285,6 @@ static inline u8 addB(u8 x, u8 y) {
 #pragma dont_inline reset
 
 extern void Layout_LoadPoint(void *, s32, void *);
-extern void Math_ClearVec4(void *);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -505,7 +501,7 @@ extern "C" void InningFractionList_MoveNext(void *arg0, void *arg1, int arg2) {
 void InningFractionList_CopyPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 
 extern void *InningFractionList_Destroy(void *, int);
-extern void BoxScoreTable_Destroy(void *, int);
+extern void *BoxScoreTable_Destroy(void *, s32);
 extern void BoxScoreTable_Init(void);
 void *PitchingBoxScore_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -579,22 +575,21 @@ extern "C" void BoxScoreTable_BuildFrame(void *);
 extern "C" s32 Match_GetSide(s32);
 extern "C" void PlayerRowList_Create(void *);
 extern "C" void Match_ListPitchersUsed(s32, void *);
-extern "C" void *BoxScore_GetClipPane(void *, s32);
+extern "C" u8 *BoxScore_GetClipPane(u8 *, s32);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void Layout_LoadPoint(void *, s32, void *);
-extern "C" void *BoxScore_GetSlidePane(void *, s32);
+extern "C" u8 *BoxScore_GetSlidePane(u8 *, s32);
 extern "C" s16 PlayerPlate_GetWidth(void);
-extern "C" void TableRow_BuildPicture(void *);
 extern "C" u8 PlayerRowList_GetCount(void *);
 extern "C" u8 PlayerRowList_GetAt(void *, s32);
-extern "C" void *Match_GetPitchingStats(s32, u8);
+extern "C" u8 *Match_GetPitchingStats(s32, s32);
 extern "C" s32 Match_GetPlayerRecord(s32, u8);
 extern "C" void *PitchingBoxScore_CreateDecisionMark(void *, void *, u32, u8 *, f32, f32);
 extern "C" void TableRow_AddNumber(void *, s32);
 extern "C" void *PitchingBoxScore_CreateInningFraction(void *, void *, s32, s32, f32, f32);
 extern "C" void *BoxScore_GetScrollBar(void *, s32);
 extern "C" f32 ScrollBar_GetPosY(void *);
-extern "C" void ScrollBar_SetPosY(void *, f32);
+extern "C" f32 ScrollBar_SetPosY(void *, f32);
 enum Row1AB3FC { ROW_EVEN = 1, ROW_ODD = 2 };
 extern "C" void PitchingBoxScore_CreateStat(void *self, void *parent, u8 *rec, s32 idx, s32 type, f32 x, f32 y);
 #pragma push
@@ -853,7 +848,7 @@ struct Vec1AC06C { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct B1AC06C { u8 a : 1; u8 f : 1; u8 r : 6; };
 extern "C" u32 Match_GetWinner(void);
 extern "C" u32 Match_GetLoser(void);
-extern "C" u32 Match_GetDecisionPitcher(s32);
+extern "C" u8 Match_GetDecisionPitcher(s32);
 extern s32 lbl_1_data_40398[];
 extern "C" void *PitchingBoxScore_CreateDecisionMark(void *self, void *parent, u32 idx, u8 *rec, f32 x, f32 y) {
     s32 n = Match_GetSide((s32)((ObjVtE4 *)self)->vfDC());

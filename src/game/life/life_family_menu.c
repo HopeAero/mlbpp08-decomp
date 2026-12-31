@@ -11,7 +11,6 @@
 #include "game/arrange/pitcher_select_menu.h"
 #include "game/life/life_birth_date_picker.h"
 #include "game/life/life_family_card.h"
-#include "game/life/life_family_menu.h"
 #include "game/life/life_talk_screen.h"
 #include "game/menu/name_keyboard.h"
 #include "game/mii/mii.h"
@@ -22,6 +21,17 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *LifeFamilyMenu_New(void *);
+s32 NamePool_IsReady(void *);
+void PackedDate_Copy(s32 *, s32 *);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 class VObjDel41DCBC { public: virtual void v08(s32); };
 struct D6A40_Del { virtual ~D6A40_Del(); };
@@ -203,7 +213,7 @@ extern void *LifeFamilyCardHolder_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *LifeFacePickerHolder_Destroy(void *, int);
 extern void *LifeDateFrameHolder_Destroy(void *, int);
-extern void ListCursor_Destroy(void *, s32);
+extern void *ListCursor_Destroy(void *, s32);
 extern void SeasonScreen_Init(void *);
 extern s32 NamePool_New(void *);
 extern s32 Life_GetFamilyMember(u16);
@@ -301,8 +311,8 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
 void ListCursor_SetIndex(void *, s32);
@@ -442,7 +452,7 @@ static inline Date41E064 Fix41E064(Date41E064 t, S41E064 *self, s32 month, s32 d
     t.day = day;
     return t;
 }
-extern void NamePool_PickPitchName(void *, s32, void *);
+extern s32 NamePool_PickPitchName(void *, s32, void *);
 /* Gives the family its first birth dates, faces and names. */
 void LifeFamilyMenu_FillDefaults(void *self_) {
     void LifeFamilyMenu_SortChildren(void *);
@@ -516,7 +526,6 @@ s32 NamePool_IsReady(void *arg0) {
 #pragma ppc_iro_level 1
 #pragma opt_common_subs off
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V41E3C8;
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void Vec_Add(void *, void *, void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
 extern "C" void Math_CopyVec4_F118(void *, void *);
@@ -1048,8 +1057,8 @@ s32 Input_IsCancelPressed(s32);
 void ListCursor_SetIndex(void *, s32);
 s32 ListCursor_GetIndex(void *);
 s32 ListCursor_GetPreviousIndex(void *);
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
 void Pane_SetPos(void *, void *);
@@ -1396,7 +1405,7 @@ void LifeFamilyMenu_UpdateDateDigit(void *arg0) {
 #pragma ppc_iro_level 0
 typedef struct { u32 year : 8, month : 4, day : 5, rest : 15; } D420644;
 extern s32 LifeFamilyDate_CalcAge(D420644);
-extern void *Life_GetNewPlayer(void);
+extern u8 *Life_GetNewPlayer(void);
 extern u16 PackedPlayer_GetBirthYear(void *);
 extern s32 PackedPlayer_GetBirthMonth(void *);
 extern s32 PackedPlayer_GetBirthDay(void *);
@@ -1752,20 +1761,20 @@ extern "C" void LifeDateFrameHolder_Set(void *a0, void *a1) {
 }
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

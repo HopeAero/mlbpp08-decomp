@@ -11,6 +11,7 @@ extern "C" {
 void *SceneMan_Destroy(void *, s32);
 void *DressedFieldModel_New(void *, s32);
 void *DressedFieldModel_Create(void *);
+void SceneMan_WalkToDugout(void *, s32, s32, s32);
 
 #ifdef __cplusplus
 }

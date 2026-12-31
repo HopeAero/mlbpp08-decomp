@@ -29,6 +29,18 @@ void SeasonExpansionRoster_FillPositions(void *);
 void SeasonExpansionRoster_PickPresetClubs(void);
 void *Growth_FindRecord(u32);
 void *Growth_GetRecordAt(s32);
+void Growth_CreateRecord(void *);
+void Growth_SetValue(void *, s32, s32);
+u8 Growth_GetValue(void *, s32);
+u8 Growth_GetChosenTrait(void *);
+s32 Growth_HasChosenTrait(void *);
+void *ExpansionCountryList_Destroy(void *, s32);
+void *ExpansionGradeList_Destroy(void *, s32);
+void *ExpansionPositionList_Destroy(void *, s32);
+void fn_1_6842E4(void *);
+void *Growth_GetRecord(s32);
+s32 Growth_GetChosenBattingForm(void *);
+s32 Growth_GetChosenPitchingForm(void *);
 
 #ifdef __cplusplus
 }

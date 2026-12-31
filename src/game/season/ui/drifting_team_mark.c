@@ -9,10 +9,18 @@
 #include "game/season/condition_pool.h"
 #include "game/season/menu/season_team_picker.h"
 #include "game/season/ui/dream_draft_window.h"
-#include "game/season/ui/drifting_team_mark.h"
 #include "game/season/ui/season_team_logo.h"
 #include "game/ui/credits_items.h"
 #include "game/ui/label_and_slides.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void DriftingTeamMark_SetTeam(void *, s32);
+f32 Math_CosFloat_5B8FE0(f32);
+#ifdef __cplusplus
+}
+#endif
 
 typedef struct { s32 a, b, c; } Words3;
 
@@ -49,7 +57,7 @@ void Pane_Draw(void *);
 
 #pragma dont_inline reset
 
-extern "C" void *SeasonTeamWordmark_New(void *, s32, s32);
+extern "C" void *SeasonTeamWordmark_New(void *, void *, void *);
 
 extern "C" void DriftingTeamMark_Build(void *arg0) {
     void *p;
@@ -177,8 +185,8 @@ void DriftingTeamMark_SetTeam(void *arg0, s32 arg1) {
     SeasonTeamLogo_SetTeam(M2C_FIELD(arg0, void **, 0xEC), arg1, 0);
 }
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 const f32 lbl_1_rodata_3C860[2] = { 1.0f, 0.0f };
 void *lbl_1_data_14F628[3] = { 0, (void *)0xffffffff, (void *)DriftingTeamMark_StepNextMark };
 void *lbl_1_data_14F634[3] = { 0, (void *)0xffffffff, (void *)DriftingTeamMark_StepHold };

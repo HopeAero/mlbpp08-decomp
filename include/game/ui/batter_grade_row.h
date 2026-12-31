@@ -9,6 +9,10 @@ extern "C" {
 #endif
 
 void *BatterGradeRow_Destroy(void *, s32);
+void Math_ClearVec4(void *);
+void Math_CopyVec4_F118(void *, void *);
+void BatterGradeRow_SetPlayer(void *, void *, void *);
+void BatterGradeRow_Build(void *, s32);
 
 #ifdef __cplusplus
 }

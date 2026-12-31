@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
+#include "engine/gfx/file_loader.h"
 typedef struct { s32 a, b, c; } Rec12_E2C8;
 #include "unk8003E330.h"
 
@@ -103,7 +104,6 @@ extern "C" void HomeMenuFiles_UpdateDone(void);
 
 s32 FileLoader_RequestList(s32 arg0, s32 *arg1);
 
-s32 FileLoader_AreLoaded(void *arg0, s32 *arg1);
 
 #pragma dont_inline on
 void FileLoader_ReleaseList(s32 arg0, s32 *arg1);
@@ -381,7 +381,7 @@ void *MtxStack_Destroy(void *arg0, int arg1) {
 int MtxStack_Alloc(void *arg0,int arg1){extern unsigned char gMem1Heap[];int value;value=*(int*)((char*)arg0+8);if(value){Memory_Free(value);*(int*)((char*)arg0+8)=0;}value=Heap_Alloc(gMem1Heap,arg1*0x30,0x20);*(int*)((char*)arg0+8)=value;if(!value)return 0;MTXInitStack((char*)arg0+4,arg1);*(int*)arg0=arg1;return 1;}
 
 void *MTXPush(void *);
-void *MtxStack_Push(void *arg0) { extern void *MTXPush(void *); return MTXPush((char *)arg0 + 4); }
+void *MtxStack_Push(void *arg0, void *arg1) { extern void *MTXPush(void *); return MTXPush((char *)arg0 + 4); }
 
 void *MTXPop(void *);
 void *MtxStack_Pop(void *arg0) { extern void *MTXPop(void *); return MTXPop((char *)arg0 + 4); }

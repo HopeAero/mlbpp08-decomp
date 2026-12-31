@@ -164,7 +164,7 @@ s32 Buttons_Destroy(s32 arg0, int arg1) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" s32 Buttons_GetHeld(void *arg0, s32 arg1) {
+extern "C" s32 Buttons_GetHeld(void *arg0, s32 arg1, s32 arg2) {
     s32 result = 0;
     Obj80040E14 *object;
     s32 index;
@@ -176,7 +176,7 @@ extern "C" s32 Buttons_GetHeld(void *arg0, s32 arg1) {
     }
     return result;
 }
-extern "C" s32 Buttons_GetPressed(void *arg0, s32 arg1) {
+extern "C" u32 Buttons_GetPressed(void *arg0, s32 arg1, s32 arg2) {
     s32 result = 0;
     Obj80040E14 *object;
     s32 index;

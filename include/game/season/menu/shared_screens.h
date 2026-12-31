@@ -97,6 +97,20 @@ s32 IntList_PopBack(void *);
 s32 fn_1_5DE0BC(void);
 s32 PlayoffSkipMenu_IsTodayUnplayed(void);
 s32 *IntList_GetAt(void *, u32);
+void *AllStarVoteMenu_Create(void *);
+void AllStarVoteMenu_Init(void *);
+void TalkScreen_Release(void *);
+void TalkScreen_Build(void *);
+void TalkScreen_Update(void *);
+void DayGamesMenu_Refresh(void *);
+void DayGamesMenu_Update(void *);
+void BracketMenu_Build(void *);
+void *PlayoffDayMenu_Create(void *);
+void PlayoffSkipMenu_Update(void *);
+void PlayoffDayMenu_StartDay(void *);
+void DayGamesMenu_SetAutoLeave(void *, s32);
+void DayGamesMenu_SetWaitAccept(void *, s32);
+void PlayoffDayMenu_Finish(void *, s32);
 
 #ifdef __cplusplus
 }

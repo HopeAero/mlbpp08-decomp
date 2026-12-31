@@ -20,6 +20,7 @@ u8 LifeCutIn_IsOver(void *);
 void LifeCutIn_SetSpeed(void *, s32);
 void *LifeText_GetName(s32, s32);
 void *LifeConditionGauge_New(void *, void *);
+void LifeCutIn_Update(void *);
 
 #ifdef __cplusplus
 }

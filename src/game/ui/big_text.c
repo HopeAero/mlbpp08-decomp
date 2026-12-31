@@ -6,8 +6,17 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/roster/pitch_chart.h"
-#include "game/ui/big_text.h"
 #include "game/ui/label_and_slides.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *BigText_Add(s32, s32, s32, s32, s32);
+void BigText_SetSize(void *, s32);
+u8 *Glyph_Unpack(u8 *, u8 *, s32, s32);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
@@ -78,7 +87,7 @@ struct fn_1_1B4D8C_cls {
 };
 #pragma cplusplus reset
 
-extern void Quad_SetCornerColor(void *, s32, f32 *);
+extern void Quad_SetCornerColor(void *, s32, void *);
 
 #pragma cplusplus reset
 
@@ -114,7 +123,6 @@ void ScreenShade_Fade(f32 *o, s32 a, f32 x, f32 y) {
 }
 
 extern void *BigText_Create(void *, s32);
-extern void *TextBase_Create(u8 *);
 #pragma cplusplus on
 struct V1B68B0 {
     virtual void vf08(int); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -757,7 +765,7 @@ extern "C" void Glyph_Shrink(u8 (*image)[32], s32 srcH, s32 srcW, s32 dstH, s32 
 #pragma use_lmw_stmw reset
 #pragma ppc_iro_level 0
 /* Finds the packed drawing of a letter. */
-extern "C" u8 *Glyph_Find(u16 code, s32 mode) {
+extern "C" u8 *Glyph_Find(s32 code, s32 mode) {
     u16 index = code & 0x1FFF;
     u8 *wide = (mode == 1) ? (u8 *)FileData_GetAddress(0xED7, 0x40000020) : lbl_1_data_41010;
     u8 *narrow = (mode == 1) ? (u8 *)0 : lbl_1_data_44D14;
@@ -1014,7 +1022,7 @@ extern "C" void *Label_Destroy(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-extern "C" s32 FileData_LoadTexture();
+extern "C" void *FileData_LoadTexture(s32, s32);
 #pragma push
 #pragma ppc_iro_level 0
 /* Gets the memory for a line of up to so many letters and its letter pictures. */
@@ -1095,10 +1103,9 @@ extern "C" s32 Label_Allocate(void *arg0, s32 n, s16 kind) {
 }
 #pragma pop
 
-extern "C" void Label_SetText(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 extern "C" void Picture_GetLocalRect(void);
 const u8 lbl_1_rodata_14C80[8] = { 128, 64, 32, 16, 8, 4, 2, 1 };
 const struct Rod32_145D8 lbl_1_rodata_14C88 = {

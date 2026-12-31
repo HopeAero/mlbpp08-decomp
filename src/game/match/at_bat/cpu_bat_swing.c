@@ -6,6 +6,7 @@
 #include "game/match/at_bat/pitch_delivery.h"
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/roster/player_card.h"
 
 extern u8 *gAtBat;
 extern u8 *gMatch;
@@ -596,8 +597,6 @@ typedef struct Batter265B64 {
     u8 record[1];
 } Batter265B64;
 #define PITCH_265B64 ((Pitch265B64 *)gAtBat)
-extern s32 Traits_GetPatience(void *);
-extern u32 Traits_HasGoodEye(void *);
 static const f32 sLevelLimit[5][3] = {
     { 0.03f, 0.06f, 0.08f },
     { 0.035f, 0.085f, 0.1f },

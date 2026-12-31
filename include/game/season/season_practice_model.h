@@ -22,6 +22,11 @@ void SeasonPracticeModel_AttachBallToHand(u8 *);
 void *SeasonPracticeUniform_New(void *);
 void SeasonPracticeUniform_StartLoading(void *);
 s32 SeasonPracticeModel_AreFaceAndUniformReady(void *);
+void *SeasonRegularMatch_Init(void *);
+void SeasonPracticeModel_MoveBall(void *, s32);
+s32 SeasonPracticeUniform_IsIdle(void *);
+void SeasonPractice_IsBatterFormReady(void *);
+void SeasonPractice_IsPitcherFormReady(void *);
 
 #ifdef __cplusplus
 }

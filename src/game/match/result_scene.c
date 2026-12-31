@@ -25,6 +25,8 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/stadium/ballpark.h"
 #include "game/stadium/stadium.h"
+#include "engine/gfx/camera.h"
+#include "game/anim/anim.h"
 extern void *InningBoard_Add(void *arg0, s32 arg1, f32 arg2, f32 arg3);
 
 typedef struct { s32 a, b, c; } Src302304;
@@ -878,7 +880,6 @@ typedef void (Base30C208::*BaseFn30C208)();
 #pragma fp_contract on
 
 extern void Camera_SetFov(void *, f32);
-extern void Camera_SetChanged(void *, int);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -934,7 +935,6 @@ static inline f32 *Set3168CC(f32 *v, f32 x, f32 y, f32 z, f32 w) { v[0] = x; v[1
 extern int Random_GetBelow_8005F600(int);
 
 extern void *gField;
-extern void Anim_UpdateBlend();
 
 typedef struct {
     void *a;
@@ -995,7 +995,6 @@ extern void CameraDirector_UseCamera(void *, void *);
 
 #pragma dont_inline reset
 
-extern void Ballpark_SetTimeOfDay(void *, u32, u32, void *);
 
 #pragma dont_inline off
 static inline void Init3241D4(void) {
@@ -1612,9 +1611,9 @@ void *HomeRunMenu_GetText(s32 arg0) {
 }
 
 #pragma function_align 4
-extern void Model_IsVisible(void);
-extern void Model_SetShadowDirection(void);
-extern void Node_Update(void);
+extern s32 Model_IsVisible(void *);
+extern void Model_SetShadowDirection(void *, void *);
+extern void Node_Update(void *);
 extern const u8 lbl_1_rodata_26660[68];
 extern const u8 lbl_1_rodata_266A4[60];
 const u8 lbl_1_rodata_26660[68] = {

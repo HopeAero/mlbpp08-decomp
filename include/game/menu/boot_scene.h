@@ -34,6 +34,8 @@ void BootScene_AreFilesLoaded(void);
 void BootScene_Build(void *);
 void BootScene_Update(u8 *);
 void BootScene_GoToLogos(void *);
+s32 Team_GetVoiceNumber(void *);
+void *Team_GetAbbreviation(u8);
 
 #ifdef __cplusplus
 }

@@ -44,22 +44,17 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 extern s32 Task_Start(s32, s32, s32);
-extern void Stadium_Create(void *, s32);
+extern void *Stadium_Create(void *, s32);
 extern void *lbl_1_data_166240[];
 extern void Stadium_Build();
-extern void Stadium_Destroy(void *, int);
+extern void *Stadium_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
 typedef struct { u32 x, y, z; } Vec3u_6F61B0;
-extern void PlayCamera_UsePlace(void *, s32);
 extern f32 PlayCamera_GetDistance(void *);
-extern void PlayCamera_StartHomeRunTrot(void *);
-extern void PlayCamera_UpdateHomeRunTrot(void *);
-extern s32 PlayCamera_TryCutGameEndingTrot(void *);
 extern void PlayCamera_Approach(void *, f32);
-extern void PlayCamera_StartHomeRunThirdBase(void *);
 extern void Stadium_Release(void *);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
@@ -151,7 +146,7 @@ typedef struct O6FBC80 O6FBC80;
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void ModelNode_Init(void *);
+extern void *ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
     s32 i;
@@ -211,9 +206,7 @@ extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void PlayCamera_UsePlace(void *, s32);
 extern "C" f32 PlayCamera_GetDistance(void *);
-extern "C" void PlayCamera_StartHomeRunTrot(void *);
 #pragma push
 #pragma optimize_for_size on
 #pragma opt_common_subs off
@@ -508,18 +501,18 @@ s32 YankeeStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 extern const f32 lbl_1_rodata_45B5C;
-extern void Stadium_ChangeWind(void);
-extern void Stadium_CreateCrowd(void);
-extern void Stadium_CreateVideoBoard(void);
-extern void Stadium_RunStep(void);
-extern void Stadium_SetClosedRoofLights(void);
-extern void Stadium_SetFloodlightsByTime(void);
-extern void Stadium_SetLampGlowByTime(void);
-extern void Stadium_SetPieceDrawMode(void);
-extern void Stadium_SetShadowsByTime(void);
-extern void Stadium_TintBySky(void);
-extern void Stadium_UpdateScoreboard(void);
-extern void Stadium_WaitFiles(void);
+extern void Stadium_ChangeWind(u8 *, s32);
+extern void Stadium_CreateCrowd(u8 *);
+extern void Stadium_CreateVideoBoard(u8 *);
+extern s32 Stadium_RunStep(void *, s32 *);
+extern void Stadium_SetClosedRoofLights(u8 *);
+extern void Stadium_SetFloodlightsByTime(u8 *, s32, s32, s32);
+extern void Stadium_SetLampGlowByTime(void *, s32, s32, s32);
+extern void Stadium_SetPieceDrawMode(u8 *, void *, u32);
+extern void Stadium_SetShadowsByTime(void *, s32, s32, s32);
+extern void Stadium_TintBySky(u8 *, s32, s32, u8 *);
+extern void Stadium_UpdateScoreboard(void *, s32, s32);
+extern void Stadium_WaitFiles(void *);
 extern void YankeeStadium_Build(void);
 extern s32 YankeeStadium_Destroy(s32 arg0, int arg1);
 extern void fn_1_6E82F4(void);

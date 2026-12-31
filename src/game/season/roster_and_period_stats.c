@@ -24,6 +24,7 @@
 #include "game/season/ui/season_change_gauge.h"
 #include "game/season/ui/weekly_award_row.h"
 #include "game/ui/label_and_slides.h"
+#include "game/league/league_team_entry_menu.h"
 extern void Player_KeepLastTitles(void *);
 extern void Player_SetTitlePlace(void *, s32, s32);
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
@@ -274,7 +275,6 @@ extern s32 Season_GetYear();
 extern void TeamIdList_Add(void*, void*);
 extern s32 Season_IsInPeriod(void *, s32, void *);
 extern void *Schedule_GetSlot(void *, s32);
-void AwardEntry_CopyPlayerEntry(void *, void *);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
     *(void **)p = ((u8 *)lbl_1_data_155190);
@@ -302,9 +302,9 @@ extern s32 Roster_GetPlayerIdAt(s32, s32, s32);
 extern const s32 gParkPictureLayouts[38];
 extern s32 gParkPictureIds[76];
 s32 Scene_IsFileLoaded(void *, s32);
-void TodayParkList_Create(void *);
+void *TodayParkList_Create(void *);
 void TodayParkPicture_ListToday(void *);
-void TodayParkList_Destroy(void *, s32);
+void *TodayParkList_Destroy(void *, s32);
 void TodayParkIter_Init(void *, s32, s32);
 void *TodayParkIter_Get(void *);
 void TodayParkPicture_Show(void *, s32, s32);
@@ -346,7 +346,6 @@ s32 SeasonInjury_Destroy(s32 arg0, int arg1) {
 extern "C" void *Player_GetTeam(void *);
 extern "C" void *SeasonMessage_GetQueue(void);
 extern "C" u8 Condition_GetInjuryType(s32);
-extern "C" u32 Condition_GetListDays(void *);
 /* Tells the user that a player of his has healed, whether he can already play or is still on the injured list. */
 extern "C" void SeasonInjury_AnnounceHealed(s32 arg0, s32 arg1, u8 *arg2) {
     if ((s32)Player_GetTeam((void *)arg1) == (s32)Season_GetUserTeam() && Condition_GetInjuryType((s32)(arg2 + 4)) != 0) {
@@ -1863,7 +1862,7 @@ void PeriodStats_AddWins(s32 arg0) {
 }
 
 /* Gives the wins of a pitcher of this month. */
-u32 MonthStats_GetWins(s32 arg0) {
+u32 MonthStats_GetWins(u16 arg0) {
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
     if (diff < 0) {
         diff = 0;
@@ -1902,7 +1901,7 @@ void PeriodStats_AddLosses(s32 arg0) {
 }
 
 /* Gives the losses of a pitcher of this month. */
-u32 MonthStats_GetLosses(s32 arg0) {
+u32 MonthStats_GetLosses(u16 arg0) {
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
     if (diff < 0) {
         diff = 0;
@@ -1941,7 +1940,7 @@ void PeriodStats_AddSaves(s32 arg0) {
 }
 
 /* Gives the saves of a pitcher of this month. */
-u32 MonthStats_GetSaves(s32 arg0) {
+u32 MonthStats_GetSaves(u16 arg0) {
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
     if (diff < 0) {
         diff = 0;
@@ -2124,7 +2123,7 @@ void PeriodStats_AddStrikeouts(s32 arg0, s32 arg1) {
 }
 
 /* Gives the strikeouts of a pitcher of this month. */
-u32 MonthStats_GetStrikeouts(s32 arg0) {
+u32 MonthStats_GetStrikeouts(u16 arg0) {
     s32 diff = arg0 - gPlayerPostseasonStatsFirstId;
     if (diff < 0) {
         diff = 0;
@@ -2739,8 +2738,8 @@ void Player_GetAge(void *arg0, void *arg1) {
     );
 }
 
-extern s32 Player_GetBirthDay(void *);
-extern s32 Player_GetBirthMonth(void *);
+extern u16 Player_GetBirthDay(u8 *);
+extern u16 Player_GetBirthMonth(u8 *);
 extern s32 Player_GetBirthYear(void *);
 /* Works out today's age of a player who is not in the season. */
 void SeasonMode_GetLooseAge(void *arg0, void *arg1) {
@@ -2950,7 +2949,7 @@ void PlayerTables_CopyAllRosters(void *arg0) {
 #pragma inline_depth(smart)
 #pragma use_lmw_stmw reset
 
-extern void PackedPlayer_SetId(u16 *, u16);
+extern void PackedPlayer_SetId(void *, u16);
 #pragma cplusplus on
 /* Copies the records of the players of the game into the season. */
 extern "C" void PlayerTables_CopyPlayers(void *arg0) {
@@ -2994,7 +2993,7 @@ void PlayerTables_NoteExisting(char *owner) {
     }
 }
 extern void *TeamIdList_Destroy(void *, int);
-extern void *TeamIdListIter_Next(void *);
+extern void TeamIdListIter_Next(void *);
 extern s32 TeamIdListIter_AreDifferent(void *, void *);
 extern void NumberMap_Erase(void *, void *);
 extern void NumberMap_Begin(void *, void *);
@@ -3215,10 +3214,9 @@ void TodayParkList_End(void *arg0, void *arg1) {
 extern void IntList_Last(void *, void *);
 extern s32 *IntListIter_Get(void *);
 extern void IntList_Begin(void *, void *);
-extern void IntListIter_Next(void *);
+extern void IntListIter_Next(s32 *);
 extern void IntList_End(void *, void *);
 extern s32 IntListIter_NotEqual(void *, void *);
-extern void fn_1_DA87C(void *, s32);
 /* Lets go of the files of all the stadiums of the day but the first. */
 s32 TodayParkPicture_FreeOthers(void *arg0) {
     s32 cur[2];
@@ -3248,7 +3246,7 @@ void TodayParkPicture_ListToday(void *o) {
     s32 Postseason_GetSeriesWinner(s32 arg0);
     s32 Postseason_IsSeriesClosed(s32 arg0);
     int TodayParkList_IsEmpty(void);
-    void Schedule_IsNightGame(void);
+    s32 Schedule_IsNightGame(void *);
     s32 Season_GetTeamStadium(s32 arg0);
     void TodayParkEntry_Init(void *arg0, s32 arg1, s32 arg2);
     TodayParkList_Clear(o);
@@ -4083,17 +4081,15 @@ void *Postseason_GetMvp(void) {
 #pragma dont_inline reset
 
 /* Tells whether a player was the most valuable of the World Series. */
-int Postseason_IsMvp(u32 arg0) {
+int Postseason_IsMvp(u16 arg0) {
     return *(u16 *)((char *)Postseason_GetMvp() + 0x1E) == arg0;
 }
 
 #pragma dont_inline on
 
-extern void Roster_MovePlayerLevel(void);
-extern void GameMode_GetAgeGroup(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 const f32 lbl_1_rodata_3EE10[1] = { 0.01f };
 const f32 lbl_1_rodata_3EE14[1] = { 0.0f };
 const s32 gTitleStatIds[10] = { 15, 6, 7, 11, 33, 34, 35, 40, 49, 0 };

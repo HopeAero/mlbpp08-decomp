@@ -3,6 +3,8 @@
 #include "engine/system/task.h"
 #include "game/sound/commentary_facts.h"
 #include "game/ui/points_screen.h"
+#include "engine/sound/kss_stream.h"
+#include "game/match/game_root.h"
 extern u8 fn_1_2B8E28(void);
 extern const f32 lbl_1_rodata_13290[];
 f32 CommentaryFacts_GetRightFieldMetres(void *a, int b);
@@ -127,7 +129,7 @@ int BatterSharedMotions_Destroy(int arg0, int arg1) {
     return arg0;
 }
 
-s32 BatterSharedMotions_GetFile(void) {
+s32 BatterSharedMotions_GetFile(void *arg0) {
     return 0x7CC;
 }
 
@@ -173,7 +175,7 @@ int BatterExtraMotions_Destroy(int arg0, int arg1) {
     return arg0;
 }
 
-s32 BatterExtraMotions_GetFile(void) {
+s32 BatterExtraMotions_GetFile(void *arg0) {
     return 0xB93;
 }
 
@@ -241,7 +243,7 @@ int CatcherMotions_Destroy(int arg0, int arg1) {
     return arg0;
 }
 
-int CatcherMotions_GetFile(void) {
+int CatcherMotions_GetFile(void *arg0) {
     return 0x8b8;
 }
 
@@ -366,7 +368,7 @@ int UmpireMotions_Destroy(int arg0, int arg1) {
     return arg0;
 }
 
-s32 UmpireMotions_GetFile(void) {
+s32 UmpireMotions_GetFile(void *arg0) {
     return 0x8b9;
 }
 
@@ -435,7 +437,7 @@ int Commentary_LandsPastFence(u8 *arg0, f32 arg1) {
     return r;
 }
 
-void *Commentary_New(void *arg0, u8 arg1) {
+void *Commentary_New(void *arg0, s32 arg1) {
     extern void *Memory_New(u32);
     extern void *Commentary_Create(void *);
     u8 *p = (u8 *)Memory_New(0x880);
@@ -517,7 +519,7 @@ void Commentary_CountStepOffs(u8 *arg0) {
 typedef struct { s32 a; u16 b; u8 c; } E18297C;
 typedef struct { u8 p0[0x22C]; E18297C e[30]; u8 p1[0x3EC - 0x22C - 30 * 8]; s32 w[259]; } S18297C;
 extern void *Memory_New(u32);
-extern s32 CommentaryFacts_Create(void);
+extern s32 CommentaryFacts_Create(void *);
 extern s32 Commentary_HandleMessage(void *arg0, void *arg1);
 extern void *Commentary_Destroy(void *arg0, s32 arg1);
 const f32 lbl_1_rodata_13290[2] = { 10.0f, 8.765616f };
@@ -1341,7 +1343,6 @@ struct Obj1835F0 { char pad0[0x218]; void (Obj1835F0::*m218)(); };
 extern int Commentary_OnStart(void *);
 extern s32 Commentary_OnFrame(void *);
 extern int Commentary_OnEnd(void *);
-extern s32 fn_1_B84E0(void *);
 s32 Commentary_HandleMessage(void *arg0, void *arg1) {
     switch (fn_1_B84E0(arg1)) {
     default:
@@ -1434,7 +1435,6 @@ s32 Commentary_GetQueuedFrames(void *arg0) {
 
 #pragma dont_inline on
 s32 Commentary_GetFramesLeft(void *arg0) {
-    extern s32 KssStream_CalcTimeLeft(s32);
     extern const f32 lbl_1_rodata_132A4;
     s32 a = Commentary_GetQueuedFrames(arg0);
     s32 t;
@@ -2088,7 +2088,7 @@ u32 Commentary_GetKeptName(void *arg0, u32 arg1) {
 extern void *lbl_1_data_3D7E8[];
 s32 CommentaryFacts_GetMemberId(void *, void *); s32 CommentaryFacts_GetWinningHomeRuns(void *, u16); s32 CommentaryFacts_GetMonthHomeRuns(void *, u16);
 s32 CommentaryFacts_GetHomeRunRank(void *, u16, u32); s32 CommentaryFacts_GetAverageRank(void *, u16, u32); s32 CommentaryFacts_GetRunsBattedInRank(void *, u16, u32); s32 CommentaryFacts_CountRookieOfMonthRun(void *, u16); s32 CommentaryFacts_GetMonth(void *); s32 CommentaryFacts_CountMonthlyAwardRun(void *, u16); s32 CommentaryFacts_CountMonthsAwardedInBothLeagues(void *, u16); s32 CommentaryFacts_GetWinningHits(void *, u16); s32 CommentaryFacts_GetGrandSlams(void *, void *); s32 CommentaryFacts_GetProYears(void *, s32);
-s32 CommentaryFacts_IsHitsLeader(void *, u16, u32); s32 CommentaryFacts_IsMajorsHitsLeader(void *, u16, u32); u32 CommentaryFacts_GetDayOfMonth(void *); u32 CommentaryFacts_GetAtBats(void *, u16); s32 CommentaryFacts_WonRookieOfMonth(void *, u16, u32, u32); s32 CommentaryFacts_WonMonthlyAward(void *, u16, u32, u32);
+s32 CommentaryFacts_IsHitsLeader(void *, u16, u32); s32 CommentaryFacts_IsMajorsHitsLeader(void *, u16, u32); u32 CommentaryFacts_GetDayOfMonth(void *); u32 CommentaryFacts_GetAtBats(void *, u16); s32 CommentaryFacts_WonRookieOfMonth(void *, u16, s32, s32); s32 CommentaryFacts_WonMonthlyAward(void *, u16, u32, u32);
 s32 CommentaryFacts_WonMvp(void *, u16);
 s32 CommentaryFacts_WonBestPitcherAward(void *, u16);
 s32 CommentaryFacts_WonWinsTitle(void *, u16);
@@ -2670,17 +2670,17 @@ s32 Commentary_GetSavingPitcher(void) {
     }
     return ret;
 }
-extern int fn_1_1926D0();
-extern int fn_1_1954B0();
-extern int fn_1_195460();
-extern int fn_1_195534();
-extern int fn_1_195474();
-extern int fn_1_1955CC();
-extern int fn_1_19563C();
-extern int Commentary_CheckCondition();
-extern int fn_1_19540C();
-extern int fn_1_1953DC();
-extern int fn_1_195500();
+extern f32 fn_1_1926D0(void *, u32);
+extern void fn_1_1954B0(u8 *, s32, s32);
+extern s32 fn_1_195460(u8 *, s32);
+extern s32 fn_1_195534(void *, s32, s32, s32);
+extern f32 fn_1_195474(u8 *, s32);
+extern s32 fn_1_1955CC(void *, s32, f32, f32);
+extern s32 fn_1_19563C(void *, s32);
+extern s32 Commentary_CheckCondition(void *, u32);
+extern void fn_1_19540C(u8 *, s32, s32);
+extern s32 fn_1_1953DC(u8 *, s32);
+extern s32 fn_1_195500(void *, s32, s32);
 #pragma opt_common_subs off
 typedef struct E186710 { s32 id; s32 val; f32 f; } E186710;
 #define P5500(s, a, b) ((s32 (*)(void *, s32, s32))fn_1_195500)(s, a, b)

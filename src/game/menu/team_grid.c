@@ -265,7 +265,7 @@ extern Unk2375Outer *gAtBat;
 
 extern void CursorFrame_SetStill(void *, s32);
 
-extern void Pane_SetPos(void *);
+extern void Pane_SetPos(void *, void *);
 
 #pragma auto_inline off
 
@@ -1279,8 +1279,8 @@ typedef struct { f32 x0, y0, x1, y1; } GridRect;
 extern "C" {
 void *Math_SetRect(GridRect *, f32, f32, f32, f32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, f32, s32, s32);
-void ScrollBar_SetPosX(void *, f32);
-void ScrollBar_SetPosY(void *, f32);
+f32 ScrollBar_SetPosX(void *, f32);
+f32 ScrollBar_SetPosY(void *, f32);
 void CursorFrame_SetKind(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 s32 TeamList_GetTeam(s32, s32);
@@ -1469,7 +1469,7 @@ extern "C" void TeamGrid_SetCursorInUse(void *self_, s32 side) {
 #pragma ppc_iro_level reset
 #undef GRID
 
-void ListCursor_IsAtTop(void *);
+u8 ListCursor_IsAtTop(void *);
 s32 TeamList_GetTeam(s32, s32);
 void TeamGrid_PlaceCursor(void *, s32);
 void TeamGrid_UpdateScrollBar(void *, s32, s32);
@@ -1544,19 +1544,17 @@ void TeamGrid_IsAtTop(void *arg0) {
     ListCursor_IsAtTop((char *)arg0 + *(s32 *)((char *)arg0 + 0x5C) * 0x6C + 0x64);
 }
 
-void ListCursor_IsAtBottom(void *);
+s32 ListCursor_IsAtBottom(void *);
 /* Tells whether the cursor of a grid of teams is on the last row. */
 void TeamGrid_IsAtBottom(void *arg0) {
     ListCursor_IsAtBottom((char *)arg0 + *(s32 *)((char *)arg0 + 0x5C) * 0x6C + 0x64);
 }
 
-void ListCursor_IsAtLeft(void *);
 /* Tells whether the cursor of a grid of teams is on the first column. */
 void TeamGrid_IsAtLeft(void *arg0) {
     ListCursor_IsAtLeft((char *)arg0 + *(s32 *)((char *)arg0 + 0x5C) * 0x6C + 0x64);
 }
 
-void ListCursor_IsAtRight(void *);
 /* Tells whether the cursor of a grid of teams is on the last column. */
 void TeamGrid_IsAtRight(void *arg0) {
     ListCursor_IsAtRight((char *)arg0 + *(s32 *)((char *)arg0 + 0x5C) * 0x6C + 0x64);
@@ -1621,7 +1619,7 @@ extern "C" void TeamGrid_ShowCellMark(u8 *arg0, s32 arg1, s32 arg2) {
     ((V244AC4 *)((void **)(arg0 + 0x4D0))[arg1])->vf50(arg2);
 }
 
-extern "C" void fn_1_244AE8(u8 *arg0) {
+extern "C" void fn_1_244AE8(u8 *arg0, s32 arg1) {
     ((V244AC4 *)(arg0 + 0x6D0))->vf10();
 }
 
@@ -1739,7 +1737,7 @@ s32 TeamList_GetTeam(s32 kind, s32 n) {
 #pragma cplusplus reset
 /* place of a team in a grid of that kind, or -1 */
 /* place of a team in a grid of that kind, or -1 */
-s32 TeamList_FindTeam(u32 kind, s32 team) {
+s32 TeamList_FindTeam(s32 kind, s32 team) {
     s32 index = 0;
     s32 i;
 
@@ -2034,22 +2032,22 @@ void CareerStats_AddHomeRuns(unsigned int *arg0, int arg1) { struct { unsigned i
 void PackedPlayer_SetTrajectory(void *arg0, unsigned int arg1) { struct { unsigned int a:20; unsigned int b:3; unsigned int c:9; } *p = (void *)((char *)arg0 + 0x68); if (arg1 > 3) arg1 = 3; p->b = arg1; }
 
 /* Writes a batter's contact, between 1 and 15, on his stored record. */
-void PackedPlayer_SetContact(void *arg0, unsigned int arg1) { struct { unsigned int a:23; unsigned int b:4; unsigned int c:5; } *p = (void *)((char *)arg0 + 0x68); if (arg1 < 1) arg1 = 1; if (arg1 > 15) arg1 = 15; p->b = arg1; }
+void PackedPlayer_SetContact(void *arg0, u8 arg1) { struct { unsigned int a:23; unsigned int b:4; unsigned int c:5; } *p = (void *)((char *)arg0 + 0x68); if (arg1 < 1) arg1 = 1; if (arg1 > 15) arg1 = 15; p->b = arg1; }
 
 /* Writes a batter's power on his stored record. */
-void PackedPlayer_SetPower(void *arg0, unsigned int arg1) { struct { unsigned int a:8; unsigned int b:24; } *p = (void *)((char *)arg0 + 0x6c); p->a = arg1; }
+void PackedPlayer_SetPower(void *arg0, u8 arg1) { struct { unsigned int a:8; unsigned int b:24; } *p = (void *)((char *)arg0 + 0x6c); p->a = arg1; }
 
 /* Writes a player's running speed, between 1 and 15, on his stored record. */
-void PackedPlayer_SetRunSpeed(char *arg0, unsigned int arg1) { struct { unsigned int a:8; unsigned int b:4; unsigned int c:20; } *p = (void *)(arg0 + 0x6c); if (arg1 < 1) arg1 = 1; if (arg1 > 15) arg1 = 15; p->b = arg1; }
+void PackedPlayer_SetRunSpeed(char *arg0, u8 arg1) { struct { unsigned int a:8; unsigned int b:4; unsigned int c:20; } *p = (void *)(arg0 + 0x6c); if (arg1 < 1) arg1 = 1; if (arg1 > 15) arg1 = 15; p->b = arg1; }
 
 /* Writes a player's fielding, between 1 and 15, on his stored record. */
-void PackedPlayer_SetFielding(char *arg0, unsigned int arg1) { struct { unsigned int a:16; unsigned int b:4; unsigned int c:12; } *p = (void *)(arg0 + 0x6c); if (arg1 < 1) arg1 = 1; if (arg1 > 15) arg1 = 15; p->b = arg1; }
+void PackedPlayer_SetFielding(char *arg0, u8 arg1) { struct { unsigned int a:16; unsigned int b:4; unsigned int c:12; } *p = (void *)(arg0 + 0x6c); if (arg1 < 1) arg1 = 1; if (arg1 > 15) arg1 = 15; p->b = arg1; }
 
 /* Writes how well a player avoids errors, between 1 and 15, on his stored record. */
-void PackedPlayer_SetErrorResistance(char *arg0, unsigned int arg1) { struct { unsigned int a:20; unsigned int b:4; unsigned int c:8; } *p = (void *)(arg0 + 0x6c); if (arg1 < 1) arg1 = 1; if (arg1 > 15) arg1 = 15; p->b = arg1; }
+void PackedPlayer_SetErrorResistance(char *arg0, u8 arg1) { struct { unsigned int a:20; unsigned int b:4; unsigned int c:8; } *p = (void *)(arg0 + 0x6c); if (arg1 < 1) arg1 = 1; if (arg1 > 15) arg1 = 15; p->b = arg1; }
 
 /* Writes a pitcher's top speed in his stored record, between 80 and 170 km/h. */
-void PackedPlayer_SetPitchSpeed(void *arg0, unsigned int arg1) {
+void PackedPlayer_SetPitchSpeed(void *arg0, u8 arg1) {
     struct { unsigned int a:6; unsigned int b:8; unsigned int c:8; unsigned int d:8; unsigned int e:2; } *p = (void *)((unsigned char *)arg0 + 0x78);
     if (arg1 < 80) arg1 = 80;
     if (arg1 > 170) arg1 = 170;
@@ -2057,13 +2055,13 @@ void PackedPlayer_SetPitchSpeed(void *arg0, unsigned int arg1) {
 }
 
 /* Writes a pitcher's control on his stored record. */
-void PackedPlayer_SetControl(void *arg0, unsigned int arg1) {
+void PackedPlayer_SetControl(void *arg0, u8 arg1) {
     struct { unsigned int a:6; unsigned int b:8; unsigned int c:8; unsigned int d:8; unsigned int e:2; } *p = (void *)((unsigned char *)arg0 + 0x78);
     p->c = arg1;
 }
 
 /* Writes a pitcher's stamina on his stored record. */
-void PackedPlayer_SetStamina(void *arg0, unsigned int arg1) {
+void PackedPlayer_SetStamina(void *arg0, u8 arg1) {
     struct { unsigned int a:6; unsigned int b:8; unsigned int c:8; unsigned int d:8; unsigned int e:2; } *p = (void *)((unsigned char *)arg0 + 0x78);
     p->d = arg1;
 }

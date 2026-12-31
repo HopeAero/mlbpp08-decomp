@@ -15,6 +15,10 @@ u8 TalkCall_IsDone(void *);
 void TalkCall_SetDone(void *, u8);
 void *TalkCalls_Create(void *);
 void fn_1_5E7868(void);
+void TalkCalls_Update(void *);
+void TalkCalls_Start(void *);
+void TalkCalls_End(void *);
+void TalkCalls_IsDone(void *);
 
 #ifdef __cplusplus
 }

@@ -7,6 +7,7 @@
 #include "game/arrange/batting_order_menu.h"
 #include "game/roster/pitch_chart.h"
 #include "game/ui/number_text.h"
+#include "game/roster/player_card.h"
 
 typedef struct DD6A8Slot {
     u8 flags : 5;
@@ -173,18 +174,7 @@ static inline void DB954ArgsInit(DB954Args *args, s32 width, s32 height) {
 
 #pragma scheduling reset
 
-extern void Traits_SetPitcherConsistency(void *, s32);
-extern void Traits_SetVersusLeftyBatter(void *, s32);
 extern void Traits_SetPoorSetPosition(void *, s32);
-extern void Traits_SetBreakingSpin(void *, s32);
-extern void Traits_SetFastballLife(void *, s32);
-extern void Traits_SetPinchPitching(void *, s32);
-extern void Traits_SetAfterHit(void *, s32);
-extern void Traits_SetRecovery(void *, s32);
-extern void Traits_SetHeavyBall(void *, s32);
-extern void Traits_SetSafePitch(void *, s32);
-extern void Traits_SetLuck(void *, s32);
-extern void Traits_SetQuickRelease(void *, s32);
 extern void Traits_SetGyroball(void *, s32);
 extern void Traits_SetNaturalCut(void *, s32);
 extern void Traits_SetPickoff(void *, s32);
@@ -201,10 +191,6 @@ extern void Traits_SetSlowStarter(void *, s32);
 extern void Traits_SetStrongFinisher(void *, s32);
 extern void Traits_SetPoorCloser(void *, s32);
 extern void Traits_SetReflexes(void *, s32);
-extern void Traits_SetConsistency(void *, s32);
-extern void Traits_SetStealing(void *, s32);
-extern void Traits_SetBaseRunning(void *, s32);
-extern void Traits_SetThrowing(void *, s32);
 extern void Traits_SetHotHitter(void *, s32);
 extern void Traits_SetBackToBack(void *, s32);
 extern void Traits_SetToughOut(void *, s32);
@@ -217,25 +203,19 @@ extern void Traits_SetHitForAvg(void *, s32);
 extern void Traits_SetPowerHitter(void *, s32);
 extern void Traits_SetBunt(void *, s32);
 extern void Traits_SetBasesLoaded(void *, s32);
-extern void Traits_SetPinchHitterRole(void *, s32);
 extern void Traits_SetTwoStrikeWeakness(void *, s32);
 extern void Traits_SetFirstPitch(void *, s32);
-extern void Traits_SetBarehand(void *, s32);
-extern void Traits_SetPullHitter(void *, s32);
 extern void Traits_SetTackle(void *, s32);
 extern void Traits_SetHeadfirstSlide(void *, s32);
 extern void Traits_SetOwnManner(void *, s32);
 extern void Traits_SetBlocker(void *, s32);
 extern void Traits_SetIntimidatingHitter(void *, s32);
-extern void Traits_SetTeamMorale(void *, s32);
 extern void Traits_SetMoodMaker(void *, s32);
 extern void Traits_SetErrorProne(void *, s32);
-extern void Traits_SetBuntTactic(void *, s32);
 extern void Traits_SetTableSetter(void *, s32);
 extern void Traits_SetBreakup(void *, s32);
 extern void Traits_SetLaserBeam(void *, s32);
 extern void Traits_SetSpiderCatch(void *, s32);
-extern void Traits_SetPivotMan(void *, s32);
 
 #pragma function_align 4
 static inline u32 DD6A8_Pick(const u8 *data, s32 length, u32 first, u32 stride, u32 n)
@@ -471,10 +451,8 @@ extern "C" void *TextField_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void TextField_Build(void);
-extern void TextField_HasText(void);
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 const f32 lbl_1_rodata_E460[4] = { 0.02f, 1.3f, 176.0f, 0.0f };
 void *lbl_1_data_161A8[18] = {
     0, 0, (void *)TextField_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)TextField_Draw, (void *)Pane_Update,

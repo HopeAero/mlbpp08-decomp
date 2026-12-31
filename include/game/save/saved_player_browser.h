@@ -20,6 +20,8 @@ void SaveLoadMenu_BuildStep(void *);
 void SaveLoadMenu_Update(void *);
 void fn_1_2C4438(void);
 void fn_1_2C443C(void);
+void SaveLoadMenu_Init(void *);
+s32 SavedPlayerBrowser_Step(void *);
 
 #ifdef __cplusplus
 }

@@ -2,12 +2,22 @@
 #include "common.h"
 #include "unk8003E330.h"
 #include "engine/gfx/gfx.h"
-#include "engine/gfx/home_menu.h"
 #include "engine/gfx/home_menu_files.h"
 #include "engine/gfx/movie.h"
 #include "engine/sound/sound_sequence.h"
 #include "engine/sound/sound_voice.h"
 #include "engine/system/exit.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *HomeMenu_Destroy(void *, s32);
+s32 HomeMenu_Get(void);
+s32 HomeMenu_IsOpen(void);
+void fn_8004D91C(void *);
+#ifdef __cplusplus
+}
+#endif
 extern s8 gHomeMenuBlocked;
 typedef struct { f32 x, y, z; } GfxVec;
 typedef struct { GfxVec pos; GfxVec up; GfxVec at; f32 unk24, unk28, unk2C; } GfxCamera;
@@ -149,7 +159,7 @@ extern u32 OSGetTick(void);
 u32 VIGetTvFormat(void);
 
 extern s32 Engine_GetGraphics(void);
-extern void** Engine_GetPad(void);
+extern void *Engine_GetPad(void);
 extern void C_MTXOrtho(void*, f32, f32, f32, f32, f32, f32);
 extern void GXSetProjection(void*, s32);
 M2C_UNK GXSetNumChans(M2C_UNK);
@@ -212,15 +222,12 @@ extern "C" { void PADControlMotor(s32, s32); }
 
 M2C_UNK Gfx_DisableColorChannels(void *arg0);
 
-void Gfx_ResetTevStages(Unk80044BCC *self);
 
 
-void Gfx_ResetTexCoords(Unk80044BCC *state);
 
 #pragma dont_inline on
 #pragma push
 #pragma opt_propagation off
-void Gfx_SetLighting(void *arg0, s32 arg1);
 #pragma pop
 
 #pragma dont_inline reset
@@ -236,7 +243,6 @@ void GXSetTevAlphaIn(s32, s32, s32, s32, s32);
 #pragma push
 #pragma scheduling once
 #pragma scheduling 750
-void Gfx_SetAmbientColor(void *arg0, f32 *arg1);
 #pragma pop
 #pragma schedule twice
 #pragma scheduling reset
@@ -246,7 +252,6 @@ void GXSetViewport(f32, f32, f32, f32, f32, f32);
 
 void GXLoadPosMtxImm(GfxMtx34 *, s32);
 
-void Gfx_SetProjection(GfxState *__restrict arg0, GfxMtx44 *__restrict mtx);
 
 #define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
@@ -265,7 +270,7 @@ void GXBegin(s32, s32, s32);
 #pragma ppc_iro_level 1
 
 /* Clears the colour, alpha and depth asked for by drawing a quad over the whole screen, and puts the state back. */
-void Gfx_ClearBuffers(GfxState *p, s32 colorUpdate, s32 alphaUpdate, f32 *color, s32 zUpdate, f32 depth);
+void Gfx_ClearBuffers(void *, s32, s32, f32 *, s32, f32);
 #pragma pop
 
 #define GFX_MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -299,25 +304,20 @@ void Gfx_ClearBuffers(GfxState *p, s32 colorUpdate, s32 alphaUpdate, f32 *color,
 
 
 
-void Gfx_SetAlphaUpdate(void *arg0, u8 arg1);
 
 
 void GXSetZMode(u8, s32, u8);
 
-void Gfx_SetZMode(void *arg0, u8 arg1, s32 arg2, u8 arg3);
 
 
 
-u8 Gfx_GetZUpdate(void *arg0);
 
 void GXSetCullMode(s32);
 
 
 
-void Gfx_SetZCompLoc(void *arg0, u8 arg1);
 
 
-void Gfx_SetBlendMode(void *self, s32 blendMode, s32 sourceFactor, s32 destinationFactor, s32 logicOperation);
 
 
 
@@ -325,15 +325,10 @@ void Gfx_SetBlendMode(void *self, s32 blendMode, s32 sourceFactor, s32 destinati
 
 void Gfx_SetAlphaCompare(void *self, s32 compare0, s32 reference0, s32 operation, s32 compare1, s32 reference1);
 
-s32 Gfx_GetAlphaComp0(void *arg0);
 
-u8 Gfx_GetAlphaRef0(void *arg0);
 
-s32 Gfx_GetAlphaOp(void *arg0);
 
-s32 Gfx_GetAlphaComp1(void *arg0);
 
-u8 Gfx_GetAlphaRef1(void *arg0);
 
 #define MAX_4C3E0(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_4C3E0(a, b) ((a) > (b) ? (b) : (a))
@@ -1050,7 +1045,7 @@ s32 HomeMenu_IsOpen(void) {
     return gHomeMenuOpen;
 }
 #pragma cplusplus on
-extern "C" { u8 SCGetLanguage(void); s32 HomeMenu_SoundCallback(void); Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *, s32); s32 HomeMenuFiles_GetFileSize(Unk8004E52CObject *, s32); }
+extern "C" { u8 SCGetLanguage(void); s32 HomeMenu_SoundCallback(void); Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *, s32);  }
 typedef struct Res_8004DA90 {
     void *file[4];
     void *buffer;
@@ -1155,18 +1150,7 @@ typedef struct GXColor_8004DD84 { u8 r, g, b, a; } GXColor_8004DD84;
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 void HomeMenu_DrawBlockedIcon(void *self, u8 alpha) {
-    void Gfx_SetAmbientColor(void *, f32 *);
-    void Gfx_SetAlphaUpdate(void *, u8);
-    void Gfx_SetZMode(void *, u8, s32, u8);
-    u8 Gfx_GetZUpdate(void *);
-    void Gfx_SetZCompLoc(void *, u8);
-    void Gfx_SetBlendMode(void *, s32, s32, s32, s32);
     void Gfx_SetAlphaCompare(void *, s32, s32, s32, s32, s32);
-    s32 Gfx_GetAlphaComp0(void *);
-    u8 Gfx_GetAlphaRef0(void *);
-    s32 Gfx_GetAlphaOp(void *);
-    s32 Gfx_GetAlphaComp1(void *);
-    u8 Gfx_GetAlphaRef1(void *);
     void PSMTXIdentity(GfxMtx34 *);
     M2C_UNK GXSetTexCoordGen2(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetChanCtrl(s32, s32, s32, s32, s32, s32, s32);
@@ -1306,7 +1290,6 @@ s32 HomeMenu_MoveCursorByDpad(void *arg0, u32 buttons, f32 *stick) {
 
 Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *arg0, s32 arg1);
 
-s32 HomeMenuFiles_GetFileSize(Unk8004E52CObject *arg0, s32 arg1);
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off

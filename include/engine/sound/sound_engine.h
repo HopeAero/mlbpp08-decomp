@@ -22,6 +22,9 @@ s32 SoundEngine_FindOrder(s32);
 void SoundEngine_StopGroupSounds(void);
 s32 Sound_IsSurroundMode(void);
 s32 SoundEngine_RunCommand(s32, u16, s32);
+void SoundEngine_RunRequest(s32, void *);
+void SoundEngine_FillChannels(void *, void *, s32);
+void SoundEngine_PostChange(s32, s32, s16, s32);
 
 #ifdef __cplusplus
 }

@@ -10,6 +10,7 @@ extern "C" {
 
 void SpeechBalloon_StopPulse(void *);
 void SpeechBalloon_SetPulseSpeed(void *, s32);
+void SpeechBalloon_SetKind(void *, u32);
 
 #ifdef __cplusplus
 }

@@ -42,6 +42,11 @@ void fn_1_41770C(void *);
 void LifeCareerCardHolder_Init(s32 *, s32);
 void *LifeCareerCardHolder_Destroy(void *, s32);
 void LifeCareerCardHolder_Set(void *, void *);
+void LifeAlbumMenu_Update(void *);
+void *LifeCareer_Create(void *);
+void *LifeCareer_Copy(void *, void *);
+void *LifeCareerCardHolder_Get(void *);
+s32 Season_GetTeamOfPlayer(u16);
 
 #ifdef __cplusplus
 }

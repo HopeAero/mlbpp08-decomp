@@ -32,6 +32,9 @@
 #include "game/season/ui/travel_map.h"
 #include "game/stadium/comerica_park.h"
 #include "game/system/popup.h"
+#include "engine/gfx/home_menu.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/save/save_port.h"
 
 extern s32 Team_GetLeague(s32);
 
@@ -99,7 +102,7 @@ extern void Memory_Free(void *);
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void ModelNode_Init(void *);
+extern void *ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
     s32 i;
@@ -438,7 +441,7 @@ const u16 fullName29_713520[7] = { 0xEE, 0xE1, 0x11, 0xDC, 0xDC, 0xDC, 0xFFFF };
 #pragma use_lmw_stmw on
 extern u8 lbl_1_data_1676A4[];
 /* Gives the short written name of a team, such as BAL or BAL with its AAA mark for a farm team. */
-void *Team_GetAbbreviation(s32 id) {
+void *Team_GetAbbreviation(u8 id) {
     void *a[33] = { (void *)shortName0_713520, (void *)shortName1_713520, (void *)shortName2_713520, (void *)shortName3_713520, (void *)shortName4_713520, (void *)shortName5_713520, (void *)shortName6_713520, (void *)shortName7_713520, (void *)shortName8_713520, (void *)shortName9_713520, (void *)shortName10_713520, (void *)shortName11_713520, (void *)shortName12_713520, (void *)shortName13_713520, (void *)shortName14_713520, (void *)shortName15_713520, (void *)shortName16_713520, (void *)shortName17_713520, (void *)shortName18_713520, (void *)shortName19_713520, (void *)shortName20_713520, (void *)shortName21_713520, (void *)shortName22_713520, (void *)shortName23_713520, (void *)shortName24_713520, (void *)shortName25_713520, (void *)shortName26_713520, (void *)shortName27_713520, (void *)shortName28_713520, (void *)shortName29_713520, (void *)shortName30_713520, (void *)shortName31_713520, 0 };
     void *b[11] = { (void *)titleName0_713520, (void *)titleName1_713520, (void *)titleName2_713520, (void *)titleName3_713520, (void *)titleName4_713520, (void *)titleName5_713520, (void *)titleName6_713520, (void *)titleName7_713520, (void *)titleName8_713520, (void *)titleName9_713520, 0 };
     void *c[5] = { (void *)groupName0_713520, (void *)groupName1_713520, (void *)groupName2_713520, (void *)groupName3_713520, 0 };
@@ -636,7 +639,7 @@ class Obj7139FC { public: virtual void v0(); virtual void v1(); virtual void v2(
 #pragma cplusplus reset
 #pragma cplusplus on
 /* Tells which of the eight famous rivalries between leagues two teams of the season make, or none. */
-extern "C" s32 Season_GetRivalry(s32 a, s32 b) {
+extern "C" s32 Season_GetRivalry(u8 a, u8 b) {
     s32 r = 8;
     s32 x, y;
     if (Match_IsSeasonMode() == 0 && Match_IsLifeMode() == 0) return 8;
@@ -1056,8 +1059,7 @@ int Team_GetVoiceNumber(unsigned char *p) {
 
 extern void *lbl_1_data_167930[];
 extern void BootScene_ResetGame(void *);
-extern void StepState_Destroy(void *, s32);
-extern void ScreenBase_Destroy(void *, s32);
+extern s32 *StepState_Destroy(void *, s32);
 s32 BootScene_Create(s32 arg0);
 /* Tells which team goes at a place of the lists of teams, ordered by league and division. */
 u32 Team_GetByListPlace(u32 arg0) {
@@ -1117,7 +1119,6 @@ void BootScene_LoadFiles(void *arg0) {
 void BootScene_AreFilesLoaded(void) { Scene_AreFilesLoaded(Scene_GetManager()); }
 
 void fn_1_7148DC(void *);
-void HomeMenu_SetBlocked(s8);
 /* Gets the first scene ready to run. */
 void BootScene_Build(void *arg0) {
     fn_1_7148DC(arg0);
@@ -1126,11 +1127,8 @@ void BootScene_Build(void *arg0) {
     Screen_SetState(arg0, 5);
 }
 extern u8 gMem2Heap[];
-s32 fn_1_8B374();
-s32 SavePort_IsBusy();
-s32 BootSavePort_StartReadAll();
-s32 SavePort_GetResult();
-void CardCollection_Reset();
+s32 fn_1_8B374(void *);
+void CardCollection_Reset(void *);
 void *Save_ResetUnlockedExtras(void);
 #define GET(n) r = Save_GetSection(n); p = *(u8 **)(self + 0x58) + r[0];
 #define CHK ((s32 (*)(u8 *, s32))Memory_IsAllZero)(p, r[1]) == 0
@@ -1267,8 +1265,6 @@ void fn_1_7148DC(void *arg0) {
 extern u8 *gGameState;
 extern u8 *gHomeRunMode;
 extern void Scene_SaveCursor(void *, s32, s32);
-extern void Player_SetSavedNameLetter(void *, s32, u16);
-extern void CardCollection_Reset(void *);
 /* Puts every part of the game at its starting values: created players, Arrange teams, settings and modes. */
 void BootScene_ResetGame(void *arg0) {
     s32 i;

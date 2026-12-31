@@ -17,6 +17,13 @@ void SeasonPracticeKindGrid_ReleaseCursor(void *);
 void SeasonPracticeKindGrid_SetCellMasked(u8 *, s32, s32);
 void *SeasonPracticeKindGrid_GetKind(void *);
 void SeasonPracticeKindGrid_PlaceCursor(void *);
+void SeasonPracticeKindGrid_Build(void *);
+s32 SeasonPracticeKindGrid_GetOpenCell(u8 *);
+s32 SeasonPracticeKindGrid_GetPractice(void *, s32);
+void SeasonPracticeKindGrid_Move(void *, s32);
+s32 SeasonPracticeKindGrid_Cancel(void *);
+void SeasonPracticeKindGrid_ToggleLevels(void *);
+s32 SeasonPracticeKindGrid_HasMoved(void *);
 
 #ifdef __cplusplus
 }

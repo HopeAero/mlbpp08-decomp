@@ -29,6 +29,11 @@ s32 TeamPicker_HandleInput(void *);
 s32 TeamPicker_HandleInputNoGcGroupJump(void *);
 void SeasonTeamPicker_AddAllTeams(void *);
 void SeasonTeamPicker_AddTeamsAndGroups(void *);
+s32 RosterIdList_Append(void *, void *);
+s32 SeasonTeamPicker_GetNextTeam(u8 *);
+s32 SeasonTeamPicker_GetPreviousTeam(void *);
+s32 SeasonTeamPicker_GetNextGroupTeam(u8 *);
+s32 SeasonTeamPicker_GetPreviousGroupTeam(u8 *);
 
 #ifdef __cplusplus
 }

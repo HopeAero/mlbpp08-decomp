@@ -11,6 +11,8 @@
 #include "game/life/life_trait_panel.h"
 #include "game/success/success_game_over.h"
 #include "game/ui/stretch_frame.h"
+#include "game/system/file_set.h"
+#include "game/ui/batter_grade_row.h"
 
 #pragma cplusplus on
 class VDel4FB554 { public: virtual void vf08(s32); };
@@ -35,7 +37,7 @@ class VCls4DDBF0 { public:
 };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void ListCursor_Destroy(void *, s32);
+extern void *ListCursor_Destroy(void *, s32);
 
 extern void *Screen_CreatePanel(s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -109,16 +111,15 @@ extern s32 lbl_1_data_14112C[];
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void Slide_Destroy(void *, s32);
-extern void *fn_1_D8B7C(void *, s32);
-extern void LifeInputPanel_Destroy(void *, s32);
+extern void *Slide_Destroy(void *, s32);
+extern void *LifeInputPanel_Destroy(void *, s32);
 
 #pragma cplusplus on
 
-extern void LifeInputPanel_Create(void *);
-extern void PanelPictureList_Create(void *);
-extern void Slide_Create(void *);
-extern void ListCursor_Create(void *);
+extern void *LifeInputPanel_Create(void *);
+extern void *PanelPictureList_Create(void *);
+extern void *Slide_Create(void *);
+extern void *ListCursor_Create(void *);
 extern void *lbl_1_data_1412D8[];
 /* Gives the panel that asks one more trait of the new player its starting values. */
 void *LifeTraitPanel_Create(void *arg0) {
@@ -364,18 +365,16 @@ public:
     virtual void v3C(f32, f32);
 };
 extern "C" {
-s32 Math_ClearVec4(...);
 void LifeInputPanel_Build(void *);
 void *LifeInputPanel_GetGroup(void *);
 V4DDFC8 SeasonLayout_GetPicturePosition(s32, s32);
 V4DDFC8 *Math_SetRect(V4DDFC8 *, f32, f32, f32, f32);
-void Pane_SetRect(void *, V4DDFC8 *);
-void Math_CopyVec4_F118(V4DDFC8 *, const V4DDFC8 *);
+void Pane_SetRect(void *, void *);
 V4DDFC8 Vec_Subtract(const V4DDFC8 *, const V4DDFC8 *);
 void *Picture_AddEmpty(void *);
 void PanelPictureList_Append(void *, void **);
 void ListCursor_SetOrientation(void *, s32);
-void ListCursor_SetCount(void *, u8);
+void ListCursor_SetCount(void *, s32);
 void ListCursor_SetColumns(void *, s32);
 void ListCursor_SetVisibleRows(void *, s32);
 void ListCursor_SetScrollByLine(void *, s32);
@@ -460,7 +459,7 @@ extern "C" void LifeTraitPanel_Build(u8 *self) {
 
 extern s32 ListCursor_GetVisibleRow(void *);
 extern s32 ListCursor_GetColumn(void *);
-extern void *Life_GetNewPlayer(void);
+extern u8 *Life_GetNewPlayer(void);
 extern u8 PackedPlayer_GetMainPosition(void *);
 #pragma cplusplus on
 /* Hides or shows the frame over the chosen trait. */
@@ -475,8 +474,8 @@ void LifeTraitPanel_PlaceCursor(u8 *arg0) {
     Pane_SetPosXY(*(void **)(arg0 + 0x7A8), (f32)(*(u16 *)(arg0 + 0x81A) + *(u16 *)(arg0 + 0x81E) * ListCursor_GetColumn(arg0 + 0x7AC)), a);
 }
 #pragma cplusplus on
-extern "C" s32 ListCursor_GetRow(...);
-extern "C" s32 Math_SetPoint(...);
+extern "C" s32 ListCursor_GetRow(void *);
+extern "C" void Math_SetPoint(void *, f32, f32);
 struct ScrollPos4DE6C8 { f32 v[4]; } __attribute__((aligned(16)));
 struct EmptyPos4DE6C8 { f32 v[4]; EmptyPos4DE6C8() {} } __attribute__((aligned(16)));
 struct ScrollMove4DE6C8 {
@@ -680,21 +679,21 @@ void LifeTraitPanel_MarkTaken(void * arg0_) {
 #pragma dont_inline reset
 
 #pragma opt_propagation off
-extern void LifeInputPanel_GetPoint(void);
-extern void LifeInputPanel_GetX(void);
-extern void LifeInputPanel_GetY(void);
-extern void LifeInputPanel_IsAccepted(void);
-extern void LifeInputPanel_IsCancelled(void);
-extern void LifeInputPanel_IsVisible(void);
-extern void LifeInputPanel_NextStep(void);
-extern void LifeInputPanel_PreviousStep(void);
-extern void LifeInputPanel_RunState(void);
-extern void LifeInputPanel_SetAccepted(void);
-extern void LifeInputPanel_SetCancelled(void);
-extern void LifeInputPanel_SetLevel(void);
-extern void LifeInputPanel_SetPoint(void);
-extern void LifeInputPanel_SetPos(void);
-extern void LifeInputPanel_SetVisible(void);
+extern s32 LifeInputPanel_GetPoint(void *);
+extern s32 LifeInputPanel_GetX(void *);
+extern s32 LifeInputPanel_GetY(void *);
+extern u8 LifeInputPanel_IsAccepted(u8 *);
+extern u8 LifeInputPanel_IsCancelled(u8 *);
+extern s32 LifeInputPanel_IsVisible(void *);
+extern void LifeInputPanel_NextStep(u8 *);
+extern void LifeInputPanel_PreviousStep(u8 *);
+extern void LifeInputPanel_RunState(void *);
+extern void LifeInputPanel_SetAccepted(u8 *, u8);
+extern void LifeInputPanel_SetCancelled(u8 *, u8);
+extern s32 LifeInputPanel_SetLevel(void *);
+extern s32 LifeInputPanel_SetPoint(void *);
+extern s32 LifeInputPanel_SetPos(void *);
+extern void LifeInputPanel_SetVisible(void *, s32);
 u32 lbl_1_data_141268[17] = {
     0x40177b4c, 0x40177b94, 0x40177e1c, 0x40177bdc, 0x40177c24, 0x40177cfc, 0x40177e64, 0x40177f3c, 0x40177d44,
     0x40177eac, 0x40177d8c, 0x40177dd4, 0x40177ef4, 0x40177cb4, 0x40177c6c, 0x401780a4, 0x401780ec
@@ -726,7 +725,6 @@ void *lbl_1_data_1412D8[28] = {
 #pragma optimize_for_size reset
 
 #pragma cplusplus on
-extern "C" s32 Math_ClearVec4(...);
 extern "C" {
 }
 #pragma cplusplus reset

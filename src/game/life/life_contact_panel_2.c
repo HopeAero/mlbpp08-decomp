@@ -2,8 +2,23 @@
 #include "common.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
-#include "game/life/life_contact_panel.h"
 #include "game/life/life_form_panel.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void LifeContactBook_Clear(s32 *);
+void LifeContactBook_Close(void);
+void *LifeContactBook_Create(void);
+void *LifeContactBook_FindPerson(void *, s32);
+void *LifeContactBook_Get(void);
+s32 LifeContactBook_GetCount(void *);
+void LifeContactBook_Remove(void *, void *);
+void *LifeContactPanel_Create(void *);
+void LifeContactPanel_SetFullRows(void *, void *);
+#ifdef __cplusplus
+}
+#endif
 typedef struct Link483D20 { s32 unk0; s32 unk4; } Link483D20;
 #pragma cplusplus on
 class VObj483D20 {
@@ -84,7 +99,7 @@ class C4802DC { public: virtual void v08(); virtual void v0C(); virtual void v10
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void **PanelPictureList_At(void *, u32);
+extern void **PanelPictureList_At(void *, void *);
 
 #pragma cplusplus on
 #pragma ppc_iro_level 1
@@ -329,7 +344,7 @@ struct Store482EE8 {
 };
 struct List482EE8 { void *vtbl; Store482EE8 store; };
 /* Gives one of the people the player knows, by place. */
-extern "C" void *LifeContactBook_GetAt(void *self, u32 index) {
+extern "C" void *LifeContactBook_GetAt(void *self, s32 index) {
     return ((List482EE8 *)self)->store.at(index);
 }
 #pragma cplusplus reset

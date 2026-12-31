@@ -24,6 +24,12 @@ void *SeasonRegisterListIter_Get(void *);
 void *SeasonRegisterListIter_Next(void *);
 s32 fn_1_6C039C(void);
 void *SeasonRegisterPage_New(void *);
+void Season_SaveTeamLevel(void *);
+void SeasonRegisterRoster_KeepStartCount(void *);
+void SeasonRegisterRoster_SaveToFreeAgents(void *);
+void SeasonRegisterRoster_SaveToTeam(void *, s32);
+void SeasonRegisterRoster_DeleteReplaced(void *);
+void fn_1_6BFD10(void *);
 
 #ifdef __cplusplus
 }

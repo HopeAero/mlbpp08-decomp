@@ -10,6 +10,8 @@ extern "C" {
 
 s32 Team_GetMarkerCapColor(s32, u8);
 s32 Team_GetMarkerShirtColor(s32, u8);
+void LineupIntro_DrawPlayers(void *);
+void LineupIntro_SetVisible(void *, s32);
 
 #ifdef __cplusplus
 }

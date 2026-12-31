@@ -15,6 +15,7 @@
 #include "game/edit/looks_editor.h"
 #include "game/mii/mii.h"
 #include "game/season/ui/travel_map.h"
+#include "game/match/hud/edge_marks.h"
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
@@ -26,7 +27,6 @@ static inline int Ready7537B4(u8 *p) {
     return a && b;
 }
 
-void Scene_RequestChange(void *, s32);
 #pragma cplusplus on
 class V77499C {
 public:
@@ -121,7 +121,6 @@ void *OpeningMovieScene_Create(void *arg0) {
 void *OpeningMovieScene_Destroy(void *arg0, s32 arg1) {
     extern void MovieView_Destroy(void *, s32);
     extern void Camera_Destroy(void *, s32);
-    extern void ScreenBase_Destroy(void *, s32);
     if (arg0 != NULL) {
         MovieView_Destroy((u8 *)arg0 + 0x440, -1);
         Camera_Destroy((u8 *)arg0 + 0x180, -1);
@@ -141,8 +140,7 @@ void OpeningMovieScene_LoadFiles(void *arg0) {
 #pragma cplusplus on
 struct Pad7173E4 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual s32 v18(s32); };
 extern "C" {
-void Fade_SetOpacity(f32);
-void Scene_RequestChange(void *, s32);
+s32 Fade_SetOpacity(f32);
 void *PadManager_GetRemote(void *, s32);
 void ***PadManager_GetGcPad(void *, s32);
 s32 Movie_InitPlayer(void *);
@@ -153,13 +151,12 @@ s32 Movie_UpdateLoad(void *, void *);
 void Camera_SetMode(void *, s32);
 }
 extern "C" void *lbl_1_data_167C28;
-extern "C" void ScreenBase_ForgetChild(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_OpenSheet(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_WaitFiles(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_OpenSheet(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_WaitFiles(void *);
 extern "C" void OpeningMovieScene_AreFilesReady(void);
 extern "C" void OpeningMovieScene_Update(void *self_);
 extern "C" void OpeningMovieScene_UpdateLeave(void *arg0);

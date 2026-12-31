@@ -50,6 +50,10 @@ s32 SeasonPracticeScrollList_GetSelected(u8 *);
 void *SeasonPracticeIconSlide_New(void);
 void SeasonPracticeIconSlide_Start(u8 *, s32, s32, void *, s32, s32);
 void SeasonPracticeIconSlide_Update(void *);
+s32 SeasonPracticePickList_Append(void *, void *);
+void *SeasonPracticePlayerRow_New(void *);
+void SeasonPracticePlayerRow_SetGaugeVisible(u8 *, s32);
+s32 SeasonPracticeScrollList_GetPlayerIndex(void *);
 
 #ifdef __cplusplus
 }

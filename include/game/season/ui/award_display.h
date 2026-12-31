@@ -23,6 +23,7 @@ void AwardEntry_LoadPlayerClubDetails(void *, void *);
 void *fn_1_57AD3C(void *);
 void *SeasonAnimatedBanner_New(void *);
 void MatchDisplayCounter_SetColors(void *, s32, s32);
+void RecordPlayerFace_ShowRecordHolder(void *, void *);
 
 #ifdef __cplusplus
 }

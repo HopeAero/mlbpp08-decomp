@@ -11,6 +11,9 @@ extern "C" {
 void *LifeStatsCells_GetRow(void *, u8);
 void *LifeStatsCells_GetHeader(void *);
 void *fn_1_4D7970(u8 *);
+void *LifeStatsCells_DestroyRowList(void *, s32);
+void *LifeStatsCells_DestroyTextList(void *, s32);
+void *LifeStatsPanel_New(void *, void *);
 
 #ifdef __cplusplus
 }

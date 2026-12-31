@@ -9,6 +9,9 @@
 #include "game/league/league_options_menu.h"
 #include "game/model/model.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/anim/anim.h"
+#include "game/match/field/play_scene.h"
+#include "game/roster/player_card.h"
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -117,7 +120,6 @@ extern u8 *gField;
 extern u8 *gMatch;
 extern u8 *gCurrentRunner;
 extern s32 PlayScene_IsRunnerMotionDone(void *, s32);
-extern void PlayScene_IsHomeArrivalDone(void *);
 /* Index of the first of the four records whose counter has run out, or -1. */
 #pragma push
 #pragma dont_inline off
@@ -1051,7 +1053,6 @@ static inline void *fn_1_3D248C_Player(int i) {
 }
 
 static inline void fn_1_3D248C_Seek(unsigned char *w, int i) {
-    void Anim_SetShare(void *, float);
     Anim_SetShare((unsigned char *)fn_1_3D248C_Player(i) + 0x250, *(float *)(w + i * 0x150 + 0x3d0));
 }
 
@@ -1295,7 +1296,6 @@ typedef struct T3ECC94 { u8 pad00[0x22]; u8 b22; u8 pad23[0xA6]; u8 st[4]; u8 pa
 typedef struct R3EE8C8 { u8 b[0xAC]; } R3EE8C8;
 #define P ((R3EE8C8 *)gField)
 
-extern u32 Traits_HasAggressiveRunning(void *);
 extern void CpuRun_PressHurry(u8);
 extern void (*gCpuRunFuncs[])(void);
 
@@ -1676,7 +1676,6 @@ void CpuRun_UpdateReturn(void) {
 #pragma dont_inline reset
 #pragma dont_inline off
 #pragma inline_depth(8)
-u8 Fielder_FindLowBallFrame(u8, f32);
 /* Decides when a runner stopped between bases goes on or back. */
 void CpuRun_UpdateStopped(void) {
     if (runner3EF434->stateTime < 0x10) return;

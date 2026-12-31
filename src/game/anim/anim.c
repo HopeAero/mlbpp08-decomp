@@ -44,7 +44,6 @@ void Anim_SetHeadTiltOn(char *, char);
 
 extern void __destroy_arr(void *, void *, int, int);
 
-extern void Quat_Create(void *);
 
 extern void *Anim_CreateBone(u8 *);
 extern void __construct_array(void *, void *, void *, int, int);
@@ -80,7 +79,6 @@ typedef struct State172678 {
 } State172678;
 
 extern f32 lbl_1_bss_8DC0[][4];
-extern void Quat_SetIdentity(void *);
 extern void Anim_UnpackTurn(void *, void *, u32 *);
 extern s32 Anim_FindNextKey(void *, s32, s32, u32 *);
 typedef void (*SetVec172678)(void *, f32, f32, f32, f32);
@@ -90,7 +88,6 @@ typedef struct Vec174218 {
 } Vec174218;
 
 extern s32 Anim_FindLastKey(void *, s32, s32, u32 *);
-extern void Vec_Lerp(void *, void *, void *, f32);
 
 typedef struct Flags170878 { u8 lo : 4; u8 hi : 4; } Flags170878;
 typedef struct Flags172678 { u8 first : 1; u8 unk : 1; u8 second : 1; u8 rest : 5; } Flags172678;
@@ -666,7 +663,6 @@ void Anim_UpdateBlend(Mix171634 *m, s32 force) {
 
 #pragma optimize_for_size off
 #pragma optimize_for_size reset
-extern void Quat_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
 #pragma scheduling off
 #pragma scheduling reset
@@ -970,22 +966,22 @@ u8 *Anim_GetBoneMatrix(u8 **arg0, int arg1) {
 }
 
 /* With four motions at once, sets how far to go from the first to the second of each pair. */
-void Anim_SetFourWayShare(char *self, float v) {
+void Anim_SetFourWayShare(char *self, f32 v) {
     *(float *)(self + 0xBC) = v;
 }
 
 /* With four motions at once, sets how far to go from the first pair to the second. */
-void Anim_SetFourWayCross(char *arg0, float arg1) {
+void Anim_SetFourWayCross(char *arg0, f32 arg1) {
     *(float *)(arg0 + 0xC0) = arg1;
 }
 
 /* With four motions at once, tells how far it is from the first to the second of each pair. */
-float Anim_GetFourWayShare(char *self) {
+f32 Anim_GetFourWayShare(char *self) {
     return *(float *)(self + 0xBC);
 }
 
 /* With four motions at once, tells how far it is from the first pair to the second. */
-float Anim_GetFourWayCross(char *self) {
+f32 Anim_GetFourWayCross(char *self) {
     return *(float *)(self + 0xC0);
 }
 
@@ -1013,7 +1009,7 @@ f32* Anim_GetHeadTurn(u8* arg0) {
 }
 
 /* Stops working out the pose of a character while he is hidden, to save time. */
-void Anim_SetPoseOn(u8* arg0, u8 arg1) {
+void Anim_SetPoseOn(u8* arg0, s32 arg1) {
     arg0[0xE0] = arg1;
 }
 
@@ -1030,7 +1026,6 @@ s32 Anim_GetPoseChange(void *arg0) {
 }
 
 extern f32 lbl_1_bss_8DC0[][4];
-extern void Quat_SetIdentity(void *);
 extern void Anim_UnpackTurn(void *, void *, u32 *);
 extern s32 Anim_FindNextKey(void *, s32, s32, u32 *);
 /* Takes the first keys of a motion for every bone, so that it can be read from its beginning. */
@@ -1249,12 +1244,7 @@ extern void Anim_ReadPose(void *, void *, void *, void *);
 extern void Anim_MirrorPose(void *, void *, void *, void *);
 extern void Anim_JoinBones(void *, void *);
 extern void Anim_MixPoses(void *, void *, void *, void *, void *, void *, void *, f32);
-extern void Quat_FromAxisAngle(void *, void *, f32);
-extern void Quat_MultiplyBy(void *, void *);
-extern void Quat_FromAngles(void *, void *);
-extern void Quat_ToMatrix(void *, void *);
 typedef struct Bone17 { u8 p[0xE0]; } Bone17;
-int Mtx_SetTranslation();
 #pragma cplusplus on
 struct Hook17310C { virtual void unk0(); virtual void turn(void *); };
 /* Reads the bones of every active animation, mixes them and leaves the 19 bone matrices ready to draw. */
@@ -1384,9 +1374,6 @@ void Anim_ReadPose(void *ctx, void *arg1, void *arg2, void *arg3) {
 extern void Vec_AddSelf();
 typedef struct Bone173770 { u8 pad0[0x80]; Vec174218 turn; Vec174218 turnAll; u8 padA0[0x20]; Vec174218 at; Vec174218 atAll; } Bone173770;
 typedef struct Pose173770 { u8 pad0[0x30]; Bone173770 bones[19]; } Pose173770;
-extern void Quat_Scale(void *, f32);
-extern void Quat_Normalize(void *);
-extern void Quat_Invert(void *);
 /* Works out the final turn and place of every bone from its own and its parent's. */
 void Anim_JoinBones(void *ctx, void *pose) {
     Bone173770 *bone;
@@ -1979,7 +1966,6 @@ reverseEnd:
         }
     }
 }
-extern void Quat_Slerp(void *, void *, void *, f32);
 typedef struct Bone174BBC { u8 pad0[0x80]; Vec174218 turn; Vec174218 local; u8 padA0[0x20]; Vec174218 at; Vec174218 local2; } Bone174BBC;
 extern void Vec_ScaleSelf(void *, f32);
 extern void Vec_Scale(void *, void *, f32);
@@ -2027,7 +2013,6 @@ void Anim_MixPoses(void *ctx, void *legs, void *upper, void *pose, void *legs2, 
     }
     Quat_Destroy(&q, -1);
 }
-extern void Quat_Multiply(void *, void *, void *);
 #define FLIP(b) \
     (b)->turn.x *= -1.0f; \
     (b)->turn.y *= -1.0f; \

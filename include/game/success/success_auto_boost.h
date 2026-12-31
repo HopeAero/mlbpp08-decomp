@@ -25,6 +25,8 @@ s32 SuccessParam_ScaleByMotivation(void *, s32);
 void SuccessParam_ApplyGear(void *, u8 *);
 void *SuccessBoostMenu_Get(void);
 void *SuccessAutoBoost_Create(void *);
+s32 SuccessAutoBoost_Run(void *);
+void SuccessParam_StartWeek(void *);
 
 #ifdef __cplusplus
 }

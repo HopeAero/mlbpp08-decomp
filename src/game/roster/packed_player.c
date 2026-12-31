@@ -7,7 +7,20 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "game/menu/card_album_menu.h"
-#include "game/roster/packed_player.h"
+#include "engine/2d/picture_group.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *CardAlbumMenu_New(void *);
+s32 PackedPlayer_IsUsed(u8 *);
+void PackedPlayer_SetBattingAverage(u8 *, u32);
+void PackedPlayer_SetEarnedRunAverage(u8 *, u32);
+void PackedPlayer_SetRunsBattedIn(u8 *, u32);
+u8 Player_PickPositionByRank(u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
+#ifdef __cplusplus
+}
+#endif
 
 #pragma cplusplus on
 extern "C" {
@@ -72,8 +85,6 @@ class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Load(void *, s32, u32);
-extern void PictureGroup_SetRoot(void *, s32);
 extern void PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
@@ -550,7 +561,7 @@ Ret4E5B0C PackedPlayer_GetAptitude(void *arg0, s32 arg1) {
 }
 
 /* Sets how well a player handles a position in his stored record. */
-void PackedPlayer_SetAptitude(void *arg0, u32 arg1, u32 arg2) {
+void PackedPlayer_SetAptitude(void *arg0, u8 arg1, u8 arg2) {
     Bits5C *a = (Bits5C *)((char *)arg0 + 0x5C);
     Bits60 *p = (Bits60 *)((char *)arg0 + 0x60);
     if (arg2 > 7) {
@@ -580,7 +591,7 @@ u32 PackedPlayer_GetRoleAptitude(void *arg0, s32 arg1) {
     return r;
 }
 
-void PackedPlayer_SetRoleAptitude(u8 *arg0, s32 arg1, u32 arg2) {
+void PackedPlayer_SetRoleAptitude(u8 *arg0, u8 arg1, u8 arg2) {
     BitWord60 *p = (BitWord60 *)(arg0 + 0x60);
     if (arg2 > 7) {
         arg2 = 7;

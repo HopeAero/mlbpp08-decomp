@@ -15,6 +15,7 @@
 #include "game/season/season_scenes.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/label_and_slides.h"
+#include "game/season/season_dates.h"
 
 extern void* lbl_1_bss_22AB8[];
 extern void *ArrangeExportTask_New(void);
@@ -220,7 +221,6 @@ class VObj6993A8 { public:
 };
 #pragma cplusplus reset
 extern s32 Season_IsSpringTraining(void *);
-extern s32 Season_IsPostseason(void *);
 
 /* Half price or one and a half times the price, depending on the current mode. */
 static inline s32 ScalePriceByMode(s32 price) {
@@ -291,14 +291,6 @@ extern "C" void *fn_1_6993A8(void *arg0) {
 #pragma inline_depth(8)
 #pragma inline_max_size(2000)
 extern "C" {
-void MeshPane_SetMesh(void *, void *);
-void MeshPane_SetMaterial(void *, void *);
-void MeshPane_SetRenderState(void *, void *);
-void Polygon_Create(void *);
-void Polygon_SetCorners(void *, void *, void *, void *, void *);
-void Polygon_CalcNormal(void *);
-void Polygon_SetColors(void *, void *, void *, void *, void *);
-void PolygonList_AddPolygon(void *, void *);
 }
 extern "C" u8 lbl_1_bss_22AC0[];
 extern "C" f32 lbl_1_data_15F588[2];
@@ -360,9 +352,9 @@ extern "C" void fn_1_699454(Self699454 *self) {
 #pragma opt_common_subs reset
 #pragma ppc_iro_level reset
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 const f32 lbl_1_rodata_421B8[6] = { 0.5f, 100.0f, 0.101960786f, 0.5411765f, 0.1882353f, 50.0f };
 f32 lbl_1_data_15F588[2] = { 2.0f, 4.0f };
 void *lbl_1_data_15F590[16] = {

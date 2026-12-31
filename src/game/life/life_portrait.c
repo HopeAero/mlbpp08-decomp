@@ -14,6 +14,9 @@
 #include "game/model/model_set.h"
 #include "game/roster/player_sheet.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/picture_group.h"
+#include "game/life/life_trait_panel.h"
+#include "game/ui/batter_grade_row.h"
 int LifePortraitSteps_Destroy(int arg0, int arg1);
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
@@ -78,7 +81,7 @@ extern s32 CharacterViews_WaitFiles(void *);
 extern void LifePortraitSteps_Next(void *);
 extern void LifePortraitSteps_Run(void *, void *, s32);
 extern u8 lbl_1_data_13CDA0[];
-extern void Pane_Destroy(void *, s32);
+extern void *Pane_Destroy(void *, s32);
 #pragma cplusplus on
 class Obj49B1F0 {
 public:
@@ -91,8 +94,6 @@ typedef struct A_49B4A4 { Q_49B5D4 e[5]; } A_49B4A4;
 static inline void cpv3_49B5D4(V3_49B5D4 *d, const V3_49B5D4 *s) { *d = *s; }
 extern void *const lbl_1_rodata_2DAB0[];
 extern s32 Pane_SetPosXY(void*);
-extern void Layout_LoadPoint(f32 *, s32, s32);
-extern void Math_ClearVec4(void *);
 extern s32 Pane_SetPos();
 
 // The sequence data precedes five nonvirtual member-function descriptors.
@@ -133,7 +134,7 @@ extern s32 lbl_1_bss_1DA3C;
 
 #pragma use_lmw_stmw reset
 
-extern void Pane_Create(void *);
+extern void *Pane_Create(void *);
 void LifePortraitSteps_Init(s32 *arg0);
 extern void *lbl_1_data_13CE50[];
 
@@ -307,10 +308,8 @@ s32 LifePortrait_GetGroup(s32 arg0) {
 /* Builds the portrait: frame and plate with the name in the colour of his positions. */
 extern "C" void LifePortrait_Build(void *p) {
     extern void *PlayerPlate_New(s32, s32);
-    extern void PlayerPlate_SetBack(void *, s32);
     extern s32 PackedPlayer_GetSavedName(void *);
     extern void PlayerPlate_SetName(void *, s32);
-    extern s32 PackedPlayer_GetPlateBack(void *);
     extern void LifePortraitSteps_SetOwner(int *, int);
     s32 *tbl;
     s32 *d = (s32 *)lbl_1_data_13CDA0;

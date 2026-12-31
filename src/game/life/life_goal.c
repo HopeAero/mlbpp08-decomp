@@ -17,6 +17,10 @@
 #include "game/season/player_stat_records.h"
 #include "game/season/roster_and_period_stats.h"
 #include "game/season/season_setup_and_calendar.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/season/all_star_data.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/trade.h"
 
 #pragma cplusplus on
 extern "C" inline void *LifeStatsGrid_InitSetup(void *);
@@ -285,9 +289,7 @@ static inline void *Get4CE1F8(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void Math_ClearRect(void *);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
-extern "C" void Math_CopyVec4(void *, void *);
 
 extern "C" inline void *LifeStatsGrid_InitSetup(void *arg0) {
     Unk4D1F98 *p = (Unk4D1F98 *)arg0;
@@ -705,7 +707,7 @@ void LifeSettings_Reset(Bits4D84DC *arg0) {
     arg0->c8 = 1;
 }
 
-void LifeSettings_SetAutoDifficulty(Unk4D8540 *arg0, u32 arg1) {
+void LifeSettings_SetAutoDifficulty(Unk4D8540 *arg0, s32 arg1) {
     arg0->autoDifficulty = arg1;
 }
 
@@ -713,7 +715,7 @@ u32 LifeSettings_GetAutoDifficulty(u32 *arg0) {
     return *arg0 >> 28;
 }
 
-void fn_1_4D855C(Unk4D8540 *arg0, u32 arg1) {
+void fn_1_4D855C(Unk4D8540 *arg0, s32 arg1) {
     arg0->unk0_4 = arg1;
 }
 
@@ -721,15 +723,15 @@ s32 fn_1_4D856C(u32 *arg0) {
     return (*arg0 >> 24) & 0xF;
 }
 
-void fn_1_4D8578(UnkBits_1_FD0 *arg0, u32 arg1) {
+void fn_1_4D8578(UnkBits_1_FD0 *arg0, s32 arg1) {
     arg0->unk8_8 = arg1;
 }
 
-u32 fn_1_4D8588(UnkBits_1_FD0 *arg0) {
+s32 fn_1_4D8588(UnkBits_1_FD0 *arg0) {
     return arg0->unk8_8;
 }
 
-void fn_1_4D8594(Unk4D8540 *arg0, u32 arg1) {
+void fn_1_4D8594(Unk4D8540 *arg0, s32 arg1) {
     arg0->unk0_8 = arg1;
 }
 
@@ -849,23 +851,23 @@ void fn_1_4D8708(Bits4D8708 *arg0, int arg1) {
     arg0->low = arg1;
 }
 
-u32 fn_1_4D8718(u32 *arg0) {
+s32 fn_1_4D8718(u32 *arg0) {
     return arg0[1] & 0xF;
 }
 
-void LifeSettings_SetPitchMark(Unk4D8724 *arg0, u32 arg1) {
+void LifeSettings_SetPitchMark(Unk4D8724 *arg0, s32 arg1) {
     arg0->pitchMark = arg1;
 }
 
-u32 LifeSettings_GetPitchMark(u32 *arg0) {
+s32 LifeSettings_GetPitchMark(u32 *arg0) {
     return arg0[2] >> 28;
 }
 
-void fn_1_4D8740(Unk4D8724 *arg0, u32 arg1) {
+void fn_1_4D8740(Unk4D8724 *arg0, s32 arg1) {
     arg0->unk8_4 = arg1;
 }
 
-u32 fn_1_4D8750(Bits4D8750 *arg0) {
+s32 fn_1_4D8750(Bits4D8750 *arg0) {
     return arg0->b0;
 }
 typedef struct { u32 x : 20; u32 f20 : 4; u32 f24 : 4; u32 f28 : 4; u32 h0 : 4; u32 y : 8; u32 c12 : 4; u32 z : 8; u32 c24 : 4; u32 w : 4; } S4D875C;
@@ -1207,9 +1209,9 @@ extern "C" void *LifeGoalLine_Create(void *parent, Entry4D8C90 *entry) {
 #pragma use_lmw_stmw on
 #pragma function_align 4
 #pragma legacy_struct_alignment on
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 extern "C" void Picture_GetLocalRect(void);
 u32 lbl_1_data_140948[166] = {
     0, 0, 0, 0, 0, 0, 0, 0,
@@ -1306,13 +1308,13 @@ s32 Season_GetMonth(void *);
 s32 Season_GetDayOfMonth(void *);
 u16 Life_GetGoalCount(void);
 Unk4D9E20 *Life_GetGoalEntry(s32);
-void Life_AddGoalEntry(Unk4D9E20 *);
+void Life_AddGoalEntry(void *);
 s32 LifeGoalEntry_Create(s32);
 void LifeGoal_Add(s32, s32);
 s32 LifeGoal_Has(s32, u32);
 void LifeGoalEntry_SetToday(Unk4D9E20 *);
 
-void LifeGoalLine_SetPos(u8 *arg0) {
+void LifeGoalLine_SetPos(u8 *arg0, void *arg1) {
     Pane_SetPos(arg0 + 0x100);
 }
 
@@ -1391,7 +1393,7 @@ void LifeGoal_CheckAll(void) {
     }
 }
 
-extern s32 fn_1_4A3A94();
+extern u32 fn_1_4A3A94(void);
 extern s32 LifeGoal_GetTestKind(s32);
 extern void LifeGoal_CheckAward(void *);
 extern void LifeGoal_CheckLeader(void *);
@@ -1429,7 +1431,6 @@ void LifeGoal_Check(u16 *arg0) {
 
 extern s32 Season_IsEventDay(void *, s32, void *);
 void *Season_GetToday(void);
-extern s32 Awards_IsWinner(s32, s32, u16);
 /* Looks if a goal about a prize was reached. */
 void LifeGoal_CheckAward(void *arg0) {
     u16 *p = arg0;
@@ -1536,16 +1537,10 @@ typedef struct { s32 a; s32 b; } P4DA420;
 #define ST(x, id) ((u32 (*)(s32, s16))Life_GetSeasonStat)(x, id)
 /* Looks if a goal about team, numbers or firsts was reached; it fails at the end of the season. */
 void LifeGoal_CheckProgress(void *arg0) {
-    s32 Season_IsRegularSeason();
-    s32 AllStar_IsPlayerSelected();
+    s32 Season_IsRegularSeason(void *);
     int Season_IsRuleDay();
-    s32 Season_GetLastSpringDay();
-    s32 AwardEntry_IsPlayer();
+    s32 Season_GetLastSpringDay(void);
     s32 MonthlyAward_GetPlayer();
-    s32 TeamHistory_CountPennantRun();
-    s32 TeamHistory_GetLastPennant();
-    s32 TeamHistory_GetLastChampionship();
-    s32 TeamHistory_GetLastWorldSeries();
     u16 kind = *(u16 *)((u8 *)arg0 + 4);
     u8 *a = (u8 *)((s32 (*)(void))Life_GetDayPitching)();
     u8 *b = (u8 *)((s32 (*)(void))Life_GetDayBatting)();

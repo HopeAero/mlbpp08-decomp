@@ -32,6 +32,7 @@ void *ProfileRecord_GetSummaryStats(u8 *);
 s32 ProfileRecord_GetPitchTypeStats(s32);
 u8 *ProfileRecord_GetBattedBallStats(u8 *);
 u8 *ProfileRecord_GetTeamStats(u8 *, s32);
+void ProfileRecord_SetName(void *, u16 *);
 
 #ifdef __cplusplus
 }

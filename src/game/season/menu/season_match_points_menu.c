@@ -16,6 +16,8 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
+#include "game/quick_play/mini_match_pitch.h"
+#include "game/ui/batter_grade_row.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -45,7 +47,6 @@ typedef struct OptionsTab {
 /* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-void Math_ClearVec4(void *);
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
 struct VObj670C34 {
@@ -83,7 +84,7 @@ extern void *SeasonMatchPointsMenu_Create(void *);
 extern void *lbl_1_data_15A3B0[];
 extern void *lbl_1_data_15A398[];
 extern void SeasonScreen_Init(void *);
-extern s32 fn_1_CC724(void *);
+extern void *fn_1_CC724(void *);
 #pragma cplusplus on
 extern "C" void SeasonScreen_Init(void *);
 #pragma cplusplus reset
@@ -100,11 +101,6 @@ extern void Screen_AddTitleAt(void *, f32, f32, int, int);
 
 extern s32 SeasonSceneAudio_TryPlayHomeMusic(void *);
 extern void SeasonScreen_UpdateSceneAudio(void *);
-extern void MatchBonusList_StartBars(void *);
-extern void fn_1_6A3858(void *);
-extern s32 MatchBonusList_AreBarsDone(void *);
-extern void MatchBonusList_FinishBars(void *);
-extern void MatchBonusList_ShowLevelChanges(void *);
 extern void *PointsTotalHolder_Access(void *);
 extern void MatchBonusTotal_StartCount(void);
 typedef struct { s32 a, b, c; } Unk15A3A4;
@@ -133,7 +129,7 @@ typedef struct AbilityReview {
     s32 highRank;
 } AbilityReview;
 
-void fn_1_14348(void *);
+void fn_1_14348(void);
 void fn_1_17308(void *);
 
 #define N_COLOR(n) (*(s32 *)((n) + 0x148))
@@ -147,7 +143,7 @@ static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
 void *Screen_GetLayer(void *, int);
 
-int SeasonScreen_AreFilesReady(void);
+s32 SeasonScreen_AreFilesReady(void *);
 #pragma cplusplus on
 
 /* split prep (SeasonOptionsMenu_Create): */
@@ -221,7 +217,6 @@ s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
 
-extern void YesNoWindow_Open(void *, s32, s32);
 
 #pragma use_lmw_stmw on
 
@@ -378,7 +373,6 @@ void *Screen_GetLayer(void *, int);
 #pragma dont_inline reset
 
 
-void Math_ClearVec4(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -489,7 +483,6 @@ extern void *Screen_GetLayer(void *, int);
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void *Screen_GetLayer(void *, int);
-extern "C" void Math_ClearVec4(void *);
 
 #pragma cplusplus reset
 
@@ -927,22 +920,22 @@ extern "C" void PointsTotalHolder_Set(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_FinishPictureBuild(u8 *);
+extern s32 SeasonScreen_HasSceneHelpMode(void);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void SeasonScreen_UpdateLeave(u8 *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);

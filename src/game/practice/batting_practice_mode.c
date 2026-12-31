@@ -11,6 +11,7 @@
 #include "game/roster/pitch_chart.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/window_box.h"
+#include "game/match/at_bat/broken_bat.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -223,7 +224,7 @@ struct SeqVecRef {
 };
 #pragma cplusplus reset
 #pragma cplusplus reset
-extern void Picture_Destroy(void*, int);
+extern void *Picture_Destroy(void *, s32);
 extern void Picture_SetAutoPos(void*, s32);
 extern void Picture_SetData(void*, s32);
 
@@ -235,7 +236,6 @@ typedef struct Unk1_bss_23118 {
 extern Unk1_bss_23118* gGameState;
 extern u8* gAtBat;
 extern u8 *gMatch;
-extern void Player_SetPitchType(void *, u8, u8);
 extern void (*lbl_1_data_19F50[])(void);
 extern void (*lbl_1_data_19F90[])(void);
 extern void (*lbl_1_data_19FD0[])(void);
@@ -412,7 +412,7 @@ static inline f32 *Vec4f_SetX101808(f32 *v, f32 x, const f32 *k) {
 #pragma opt_common_subs reset
 
 #pragma cplusplus on
-extern "C" void Picture_Destroy(void *, int);
+extern "C" void *Picture_Destroy(void *, s32);
 #pragma scheduling on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -594,7 +594,7 @@ void *PositionBadge_New(void *arg0) {
 
 #pragma scheduling reset
 
-extern void Picture_Destroy(void*, int);
+extern void *Picture_Destroy(void *, s32);
 /* Destroys a fielding position badge icon. */
 void* PositionBadge_Destroy(void* arg0, int arg1) {
     void* object = arg0;
@@ -608,7 +608,7 @@ void* PositionBadge_Destroy(void* arg0, int arg1) {
 
 #pragma opt_propagation off
 /* Changes a fielding position badge to display the given position number. */
-void PositionBadge_SetPosition(void *arg0, s32 arg1) {
+void PositionBadge_SetPosition(void *arg0, u8 arg1) {
     u32 flag;
     s32 sp;
     s8 b = *Text_GetLanguage();
@@ -929,11 +929,11 @@ void fn_1_10C978(void) {
 
 #pragma cplusplus on
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Picture_TryCast(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_UpdateMatrix(void *);
+extern "C" s32 Picture_TryCast(s32, void *, s32 *);
 extern "C" void Picture_GetLocalRect(void);
-extern "C" void Picture_Draw(void);
+extern "C" void Picture_Draw(void *);
 s32 lbl_1_data_19EB0[24] = {
     0x400c1234, 0x400c1114, 0x400c10cc, 0x400c0ff4, 0x400c1084, 0x400c103c, 0x400c0f64, 0x400c0fac, 0x400c0f1c,
     0x400c115c, 0x400c11ec, 0x400c11a4, 0x400c1234, 0x400c1114, 0x400c10cc, 0x400c0ff4, 0x400c1084, 0x400c103c,

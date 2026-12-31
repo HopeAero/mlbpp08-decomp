@@ -13,6 +13,8 @@
 #include "game/life/life_day_plan.h"
 #include "game/roster/pitch_chart.h"
 #include "game/season/ui/season_team_cell.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -65,12 +67,10 @@ static inline s32 get49C420(s32 *p) { return p[3]; }
 typedef struct V3_49B5D4 { s32 x, y, z; } V3_49B5D4;
 static inline void cpv3_49B5D4(V3_49B5D4 *d, const V3_49B5D4 *s) { *d = *s; }
 extern void *lbl_1_data_13D388[];
-extern void SeasonTeamCellHolder_Destroy(void);
+extern void *SeasonTeamCellHolder_Destroy(void *, s32);
 extern void *LifeClubIcons_Create(void *);
 extern void LifeClubIcons_Build(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Layout_LoadPoint(f32 *, s32, s32);
-extern void Math_ClearVec4(void *);
 
 // The sequence data precedes five nonvirtual member-function descriptors.
 #pragma force_active on
@@ -309,8 +309,6 @@ extern "C" void *LifeClubIcons_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma opt_common_subs off
 extern "C" {
-void *SeasonTeamCellHolder_Access(void *);
-void SeasonTeamCellHolder_Set(void *, void *);
 void SeasonTeamCell_PlaceAt(void *, void *);
 }
 struct Sprite_49ED94 : public VObj49D7B0 {
@@ -369,8 +367,8 @@ s32 LifeMatchExp_IsInfieldPlay(u32 arg0) {
     return 0;
 }
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_13D388[16] = {
     0, 0, (void *)LifeClubIcons_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

@@ -49,6 +49,8 @@ void League_MarkUnsaved(void);
 void League_ClearManagedTeam(void);
 void LeagueUniformNumberMenu_New(void *);
 void LeagueStartMenu_New(void *);
+void Fielder_ClearStepDustMarks(void *);
+void Fielder_RunStepDust(void *, u8);
 
 #ifdef __cplusplus
 }

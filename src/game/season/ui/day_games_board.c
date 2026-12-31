@@ -12,6 +12,8 @@
 #include "game/season/ui/dream_draft_window.h"
 #include "game/season/ui/game_score_line.h"
 #include "game/season/ui/season_picture.h"
+#include "engine/2d/picture_group.h"
+#include "game/roster/packed_player.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 typedef struct MatchSetup {
     u8 pad0[4];
@@ -65,8 +67,8 @@ static inline void SetPlayerPos(PlayerPos5C *player, u8 pos) {
     }
     player->pos = pos;
 }
-extern void PackedPlayer_SetAptitude(void *, u8, u8); /* set the level at a position */
-extern void PackedPlayer_SetRoleAptitude(void *, u8, u8); /* set a pitcher role's level: 0..2 */
+ /* set the level at a position */
+ /* set a pitcher role's level: 0..2 */
 extern const s32 gMadeUpPositions[10][10]; /* [main position][position] */
 extern const s32 lbl_1_rodata_3DFF8[2];
 extern u8 lbl_1_data_15498C[12], lbl_1_data_154998[12], lbl_1_data_1549A4[12], lbl_1_data_154980[12], lbl_1_data_1549B0[12];
@@ -106,7 +108,6 @@ typedef struct Unk5F3978 {
 } Unk5F3978;
 extern void *lbl_1_data_153F4C[];
 extern void *Schedule_GetSlot(s32, s32);
-extern s32 Schedule_HasGame();
 #pragma cplusplus on
 class Unk5F0FCCDel {
 public:
@@ -120,7 +121,6 @@ public:
 #pragma cplusplus reset
 
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
-extern void Layout_LoadPoint(void *, s32, s32);
 
 #pragma cplusplus on
 class Obj60A7B0 {
@@ -705,9 +705,7 @@ extern "C" void DayGamesBoard_StartSimulation(void *arg0, u32 arg1) {
 }
 
 extern "C" void *Schedule_GetSlot(s32, s32);
-extern "C" s32 Schedule_GetGameTeam(s32 *, s32);
-extern "C" s32 Schedule_IsDayGame(struct Unk5FD28C *);
-extern "C" s32 Schedule_IsGameState(struct Unk5FD28C *, s32);
+extern "C" s32 Schedule_GetGameTeam(void *, s32);
 extern "C" void DayGamesBoard_SetDate(u8 *arg0, s32 arg1) {
     s32 n = 0;
     s32 i;

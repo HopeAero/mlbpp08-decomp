@@ -20,6 +20,13 @@ void OffenseSubMenu_SetResetEnabled(void *, s32);
 s32 OffenseSubMenu_CanScrollUp(void *);
 s32 OffenseSubMenu_CanScrollDown(void *);
 void OffenseSubMenu_ShowSheetForPlayer(void *, void *, s32);
+void OffenseSubMenu_Build(void *);
+s32 OffenseSubMenu_GoBack(void *);
+void OffenseSubMenu_Refresh(void *);
+void OffenseSubMenu_OnLeave(void *);
+void OffenseSubMenu_BuildParts(void *);
+void OffenseSubMenu_ScrollUp(void *);
+void OffenseSubMenu_ScrollDown(void *);
 
 #ifdef __cplusplus
 }

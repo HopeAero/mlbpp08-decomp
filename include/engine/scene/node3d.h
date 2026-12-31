@@ -25,6 +25,7 @@ void Node3D_CalcMatrix(void *);
 void Node3D_ClearChanged(void *);
 void Node3D_TurnToCamera(void *);
 void Node3D_LoadMatrix(void *);
+void Node3D_SetZ(void *, f32);
 
 #ifdef __cplusplus
 }

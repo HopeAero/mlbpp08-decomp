@@ -11,6 +11,9 @@ extern "C" {
 void TransferWindow_SetMode(void *, s32);
 s32 TransferWindow_IsYesChosen(u8 *);
 void *TransferWindow_New(void *, void *);
+void TransferWindow_SetTeamTitle(void *, s32, s32);
+void TransferWindow_SetProfileTitle(void *, s32, s32);
+void fn_1_2E8328(void *, s32, s32);
 
 #ifdef __cplusplus
 }

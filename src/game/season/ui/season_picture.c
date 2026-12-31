@@ -20,6 +20,7 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/scroll_window.h"
+#include "game/match/hud/zone_grid.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 #pragma cplusplus reset
@@ -54,7 +55,7 @@ extern void *MonthlyAwardDisplayHolder_Destroy(void *, int);
 struct S5E9A90 { u8 pad[0x1A0]; Obj5E85Del *obj; };
 #pragma cplusplus reset
 extern void EventPanel_Destroy(void *, int);
-extern void AwardEntry_InitPlayerEntry(void *);
+extern void *AwardEntry_InitPlayerEntry(void *);
 
 #pragma dont_inline on
 
@@ -201,7 +202,7 @@ __declspec(section ".rodata") static P5E9BF4 lbl_1_rodata_3DA20 = { { 0x40000A40
 __declspec(section ".rodata") static P5E9BF4 k8 = { { 0x40000CE0, 0x40000E30 } };
 __declspec(section ".rodata") static C5E9BF4 k10 = { { { 0x40000080, 0x40000084 }, { 0x40000088, 0x4000008C }, { 0x40000090, 0x40000094 }, { 0x40000098, 0x4000009C } } };
 __declspec(section ".rodata") static D5E9BF4 k30 = { { 0x40000070, 0x40000074, 0x40000078, 0x4000007C } };
-extern "C" void Window_AddPanelByIds(void *, s32, s32, s32, s32, s32);
+extern "C" void Window_AddPanelByIds(void *, s32, s32, s32, s32, void *);
 extern "C" void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
 extern "C" void *MonthlyAwardDisplay_New(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -250,11 +251,11 @@ extern "C" void MonthlyAwardPanel_Build(S5E9BF4 *self) {
 #pragma cplusplus reset
 
 extern void *lbl_1_data_152D00[];
-extern void NumberTextHolder_InitNull();
-extern void NumberTextHolder_Destroy();
-extern void PanelHolder_InitNull();
-extern void PanelHolder_Init();
-extern void PanelHolder_Destroy();
+extern void NumberTextHolder_InitNull(s32 *);
+extern void *NumberTextHolder_Destroy(void *, s32);
+extern void PanelHolder_InitNull(s32 *);
+extern void PanelHolder_Init(void *, s32);
+extern void *PanelHolder_Destroy(void *, s32);
 struct Unk12 { s32 a; s32 b; s32 c; };
 extern struct Unk12 lbl_1_rodata_3DA60;
 void MonthlyAwardPanel_RequestFiles(void* arg0) {
@@ -344,12 +345,12 @@ extern "C" {
 extern s32 gTitleLeadersCategories[][4];
 extern s32 lbl_1_data_152CA8[];
  void PanelHolder_Set(void *, void *); void *PanelHolder_Access(void *); void *PanelHolder_Get(void *);
-   s32 ComposedPictureHolder_Get(void *);
+   void *ComposedPictureHolder_Get(void *);
  s32 TalkPanel_GetKind(void *); 
  void PlayerRowHolder_Set(void *, void *); void PlayerNameCard_PlaceParts(void *, s32, void *);
  void NumberTextHolder_Set(void *, void *); void *NumberTextHolder_Access(void *); void NumberText_SetAlign(void *, s32);
-void fn_1_71920(void *, void *); void LeaderBoard_New(void); void LeaderBoard_Fill(s32, s32); s32 LeaderBoard_GetCount(s32, s32);
-Q5EA170 *LeaderBoard_GetEntry(s32, s32, s32); void NumberText_SetValue(void *, s32, s32, s32); void LeaderEntry_CopyTo(Q5EA170 *, void *);
+ void *LeaderBoard_New(void); void LeaderBoard_Fill(s32, s32); s32 LeaderBoard_GetCount(s32, s32);
+Q5EA170 *LeaderBoard_GetEntry(s32, s32, s32); void NumberText_SetValue(void *, s32, s32, s32); void LeaderEntry_CopyTo(void *, void *);
 void PlayerNameCard_ShowRecord(void *, void *); void TitleLeadersPanel_DrawFigure(void *, s32, s32, s32); 
  void LeaderBoard_Free(void);
 }
@@ -458,7 +459,7 @@ extern s32 lbl_1_data_152CD0[];
 #define DRAW_5EA834(X, D) do { void *spr = (void *)ComposedPictureHolder_Get(&self->h[a]); SurfBuilder_AddFromFileAt(spr, 0x111f, lbl_1_data_152CD0[D], (X), self->y + b * self->lh); } while (0)
 void TitleLeadersPanel_DrawFigure(void *arg0, s32 a, s32 b, s32 c) {
     S_5EA834 *self = (S_5EA834 *)arg0;
-    s32 ComposedPictureHolder_Get(void *);
+    void *ComposedPictureHolder_Get(void *);
     s32 value = self->val[a * 3 + b];
 
     if (c == 0) {
@@ -603,7 +604,7 @@ void fn_1_5EB1D4(void) {
 }
 
 #pragma cplusplus on
-extern "C" void SeasonPictureFigure_Destroy(void *, s32);
+extern "C" void *SeasonPictureFigure_Destroy(void *, s32);
 extern "C" void *SeasonPicturePanel_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
         V5EC670Cls *o;
@@ -652,8 +653,8 @@ extern "C" void *SeasonPicturePanel_Destroy(u8 *arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 
 #pragma fp_contract off
-extern "C" void TalkPanel_StepEnter(void);
-extern "C" void TalkPanel_TurnPage(void);
+extern "C" void TalkPanel_StepEnter(void *);
+extern "C" void TalkPanel_TurnPage(void *);
 
 #pragma fp_contract reset
 

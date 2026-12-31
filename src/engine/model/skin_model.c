@@ -6,6 +6,9 @@
 #include "engine/math/mtx.h"
 #include "engine/model/shape.h"
 #include "engine/sound/sound_director.h"
+#include "engine/math/skin.h"
+#include "engine/math/vec.h"
+#include "engine/system/frame_heap.h"
 
 typedef struct Unk80011Entry {
     void **vtbl;
@@ -209,7 +212,7 @@ s32 Clock_GetDate(u16 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *Memory_NewArray(s32);
+extern "C" void *Memory_NewArray(u32);
 extern "C" Unk80011Entry *__construct_new_array(void *, void *, void *, s32, s32);
 extern "C" void __destroy_new_array(void *, void *);
 extern "C" void fn_8001111C(Unk80011Entry *);
@@ -351,11 +354,8 @@ typedef struct { u8 *a; u8 *b; u8 *c; } Set11418;
 s32 SkinModel_InitWorkspace(void) {
     extern u8 *lbl_8031AAF8;
     extern u8 gMem1Heap[];
-    s32 Skin_Get(void);
     void *Heap_Alloc(void *, s32, s32);
-    void Vec4_FillZero(void *, s32);
     void Vec4_FillZeroW1(void *, s32);
-    void Vec4_FillOnes(void *, s32);
     Set11418 *set;
 
     if (lbl_8031AAF8 == 0) {
@@ -402,9 +402,8 @@ static inline s32 HasMap11550(Obj11550 *self, Node11550 *node) {
 #pragma push
 #pragma ppc_iro_level 1
 void SkinModel_CalcPose(void *arg0, void *arg1, f32 time) {
-    void *Memory_NewArray(s32);
+    void *Memory_NewArray(u32);
     void Vec4_CopyArray(void *, void *, s32);
-    void Vec4_FillOnes(void *, s32);
     void Motion_CalcPose(void *, void *, void *, void *, f32);
     void BoneTree_Start(void *, void *, void *, void *, void *);
     void BoneTree_CalcMatricesScaled(void *, s32);
@@ -508,7 +507,7 @@ s32 SkinModel_CreateBones(Obj118A8 *self) {
     void Vec4_SetZero(void *);
     void Vec4_SetZeroW1(void *);
     void Vec4_CopyArray(void *, void *, s32);
-    void *Memory_NewArray(s32);
+    void *Memory_NewArray(u32);
     s32 Model_GetMaxMatrixCount(void *, void *);
     extern s32 lbl_8031AAF0[2];
     extern u8 gMem1Heap[];
@@ -592,7 +591,6 @@ static inline void Copy11AE0(Mtx11AE0 *d, const Mtx11AE0 *s) { *d = *s; }
 #pragma push
 #pragma use_lmw_stmw on
 s32 SkinModel_LoadBoneMatrices(void *arg0, s32 arg1, s32 *__restrict arg2, s32 arg3) {
-    void *FrameHeap_Alloc(s32);
     void Gfx_SetMatrixArray(s32, void *, s32);
     void Skin_SetSkeleton(void *, void *);
     void Skin_CalcBoneMatrices(void *, void *);
@@ -639,14 +637,14 @@ s32 SkinModel_LoadBoneMatrices(void *arg0, s32 arg1, s32 *__restrict arg2, s32 a
 
 
 
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
-extern void Node3D_Update(void);
-extern void Node3D_Draw(void);
-extern void Node3D_CalcMatrix(void);
-extern void Node3D_ClearChanged(void);
-extern void ModelNode_Draw(void);
+extern void Node_SetVisible(void *, s32);
+extern void Node_DrawEntry(void *);
+extern void Node_DrawChildren(void *);
+extern void Node3D_Update(void *);
+extern void Node3D_Draw(void *);
+extern void Node3D_CalcMatrix(void *);
+extern void Node3D_ClearChanged(void *);
+extern void ModelNode_Draw(void *);
 void * lbl_80146598[4] = { 0, 0, (void *)fn_80011374, (void *)fn_800112F8 };
 void * lbl_801465A8[4] = { 0, 0, (void *)fn_80011140, (void *)fn_800111A8 };
 void *lbl_801465B8[16] = {

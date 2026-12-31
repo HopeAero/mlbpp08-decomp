@@ -11,6 +11,9 @@
 #include "game/roster/player_card.h"
 #include "game/season/draft_prospects.h"
 #include "game/season/ui/talk_panel.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_item.h"
+#include "game/season/player_generator.h"
 
 extern void *lbl_1_data_13B018[24];
 extern void TalkPanel_Create(void*);
@@ -24,7 +27,7 @@ extern void InsertPanel_LoadFiles(void *, void *);
 
 #pragma use_lmw_stmw reset
 
-void PackedPlayer_GetMainPosition(void);
+u8 PackedPlayer_GetMainPosition(void *);
 
 #pragma use_lmw_stmw on
 
@@ -48,13 +51,10 @@ const Msg47C534 lbl_1_rodata_2C0C8 = { { 2, 0xb, 0, 0, 0, 0, 0 } };
 /* Shows the part of the home screen the talk is explaining: the plan of the day, the row of options, a button or
    the player's numbers. */
 void LifeTourPanel_Build(u8 *self) {
-    extern void *LifeDayPlan_New(void *);
     extern void LifeDayPlanHolder_Set(void *, void *);
-    extern void Travel_GetPlace(void);
     extern s32 LifeDayPlan_GetCityPicture(void);
     extern void *LifeDayPlanHolder_Get(void *);
     extern void LifeDayPlan_SetPlan(void *, Msg47C534);
-    extern void *LifeCommandBar_New(void *, void *);
     extern void LifeCommandBarHolder_Set(void *, void *);
     extern void *LifeCommandBarHolder_Get(void *);
     extern void LifeCommandBar_FillMain(void *, s32);
@@ -141,14 +141,14 @@ void LifeBlankPanel_Build(void *arg0) {
 
 /* Asks for no files, since this panel leaves its place empty. */
 void LifeBlankPanel_RequestFiles(void *arg0) {
-    extern void InsertPanel_LoadFiles();
+    extern void InsertPanel_LoadFiles(void *, void *);
     s32 sp8 = 0;
     InsertPanel_LoadFiles(arg0, &sp8);
 }
 
 #pragma cplusplus on
-extern "C" void TalkPanel_TurnPage(void);
-extern "C" void TalkPanel_StepEnter(void);
+extern "C" void TalkPanel_TurnPage(void *);
+extern "C" void TalkPanel_StepEnter(void *);
 void *lbl_1_data_13B018[24] = {
     0, 0, (void *)LifeBlankPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update,
     (void *)UpdateTask_End_4B1C, (void *)LifeBlankPanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter,

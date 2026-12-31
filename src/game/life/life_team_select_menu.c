@@ -19,6 +19,10 @@
 #include "game/season/ui/season_screen.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "game/arrange/team_strength_menu.h"
+#include "game/match/cpu_sub.h"
+#include "game/menu/card_team_menu.h"
+#include "game/ui/panel.h"
 extern __declspec(section ".data") u32 lbl_1_bss_1D748;
 
 typedef struct Unk8003E330 {
@@ -93,7 +97,7 @@ public:
 extern void SeasonScreen_Refresh(void *);
 extern void SeasonScreen_Build(void *);
 
-void Screen_Update();
+void Screen_Update(void *);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 
@@ -125,7 +129,7 @@ s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
-void Input_IsNextTabPressed();
+void Input_IsNextTabPressed(void *);
 s32 Input_IsPreviousTabPressed();
 void LifeTeamSelectMenu_Update(void *p);
 #pragma cplusplus on
@@ -256,13 +260,10 @@ s32 cursorSpot454E68 = 0x400000B8;
 typedef struct { u8 pad[0x2BAC]; void *numbers[8]; } Self454E68;
 void LifeTeamSelectMenu_Build(void *self_) {
     u8 *self = self_;
-    void *Screen_CreatePanel(void *, s32);
     extern void *TeamGrid_New(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-    extern void fn_1_3EAEC(void *, s32);
-    extern void TeamGrid_SetPos(void *, f32, f32);
+    extern s32 fn_1_3EAEC(void *, s32);
     extern void *TeamWordmark_CreateIn(void *, s32, s32);
     extern void TeamWordmark_SetTeam(void *, s32);
-    extern void *TeamCell_Create(void *, s32, s32);
     extern void NumberText_SetAlign(void *, s32);
     s16 *p;
     s32 i;
@@ -322,7 +323,6 @@ static inline void v444552C8(void *p, s32 a) { ((V4552C8 *)p)->v44(a); }
 #pragma cplusplus off
 void LifeTeamSelectMenu_ShowTeam(u8 *self) {
     extern void TeamWordmark_SetTeam(void *, s32);
-    extern void CardTeamMenu_ReadTeamData(s32, void *);
     extern void NumberText_SetValue(void *, s32, s32, s32);
     extern void NumberText_SetFloat(void *, s32, s32, s32, f32);
     struct { u8 b[8]; f32 f; } info;
@@ -401,18 +401,16 @@ s32 LifeVoiceMenu_Destroy(s32 arg0, int arg1) {
 #pragma scheduling reset
 #pragma scheduling reset
 
-extern void LifeVoiceMenu_Build(void);
-extern void LifeVoiceMenu_Update(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
 void *lbl_1_data_138BE8[60] = {
     0, 0, (void *)LifeTeamSelectMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)LifeTeamSelectMenu_Release, (void *)LifeTeamSelectMenu_Init, (void *)SeasonScreen_AreFilesReady, (void *)LifeTeamSelectMenu_RequestFiles,

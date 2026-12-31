@@ -8,9 +8,26 @@
 #include "game/edit/looks_editor.h"
 #include "game/menu/boot_scene.h"
 #include "game/menu/name_keyboard.h"
-#include "game/model/mini_man.h"
 #include "game/roster/player_sheet.h"
 #include "game/season/season_setup_and_calendar.h"
+#include "engine/2d/picture_group.h"
+#include "game/menu/ability_plate.h"
+#include "game/season/player_generator.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void Hud_ShowPlayerIcon(u8 *, u8 *, s32, s32);
+void MiniMan_HideMark(void *);
+void MiniMan_Mirror(u8 *);
+void MiniMan_SetPictures(u8 *, u8 *, u8 *);
+void MiniMan_SetPos(u8 *, f32, f32);
+void MiniMan_ShowMark(void *, s32, s32);
+void fn_1_5108D8(u8 *, f32, f32);
+void fn_1_5108E0(void *);
+#ifdef __cplusplus
+}
+#endif
 
 #pragma cplusplus on
 class V510D00 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -92,12 +109,9 @@ struct Cls510518 {
     u8 m1C4[0x28];
 };
 #pragma cplusplus reset
-extern void *Layout_ResolveRows(s32, u32);
 extern s32 fn_1_233064(void *, s32, void *, void *);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Load(void *, s32, u32);
-extern void PictureGroup_SetRoot(void *, s32);
 extern void PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
@@ -895,7 +909,7 @@ void MiniMan_SetPictures(u8 *arg0, u8 *arg1, u8 *arg2) {
 #pragma pop
 /* Puts a little man in front of or behind the others, and one of his two pictures over or under the other by the
    way he faces. */
-void MiniMan_SetDepth(u8 *arg0, s32 arg1, f32 a) {
+void MiniMan_SetDepth(u8 *arg0, u8 arg1, f32 a) {
     if ((u8)(arg1 + 0xFD) <= 2) {
         Pane_SetZ(*(void **)(arg0 + 0xC), a - (*(const f32 *)lbl_1_rodata_35E38));
     } else {
@@ -986,7 +1000,6 @@ extern u8 lbl_1_data_143E9C[];
 extern "C" {
 s32 Match_GetIconTeam(void *);
 void Picture_SetPalettes(void *, void *);
-s32 LineupPlayer_GetIconClub(void *);
 s32 MiniMan_GetBodyPalette(s32);
 s32 MiniMan_GetCapPalette(s32);
 void PaletteCopy_Load(void *, s32);
@@ -1095,7 +1108,6 @@ struct Club_51048C {
 extern "C" {
 s32 Arrange_GetTeam(s32);
 s32 Season_IsAllStarDay(void);
-u32 Palette_GetFileColor(s32, s32, s32);
 Looks_51048C *LineupPlayer_GetSeasonArrangeRecord(void *);
 }
 #define SHADE_51048C(part_, step) Color_51048C(Palette_GetFileColor(0x35A, 0x40000420, colors->part[part_] * 16 + (step)))

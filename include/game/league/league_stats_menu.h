@@ -38,6 +38,7 @@ void *LeagueTableSelfCell_New(s32);
 void *LeagueTableNumberCell_New(s32);
 void *LeagueTableRecordCell_New(s32);
 void *LeagueTableGapCell_New(s32, s32);
+void StandingsEntry_Init(void *);
 
 #ifdef __cplusplus
 }

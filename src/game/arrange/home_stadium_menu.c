@@ -12,11 +12,9 @@
 #include "game/menu/boot_scene.h"
 #include "game/roster/pitch_chart.h"
 #include "game/ui/team_logo.h"
-
-#pragma cplusplus on
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Layout_LoadPoint(void *, s32, s32);
-#pragma cplusplus reset
+#include "engine/2d/picture_group.h"
+#include "game/arrange/initial_menu.h"
+#include "game/ui/batter_grade_row.h"
 
 #pragma cplusplus on
 struct VObj532A4 {
@@ -48,11 +46,9 @@ s32 FileData_LoadPalette(s32, s32);
 void Picture_SetPalettes(void*, void*);
 void* TeamFlag_Create(void*, s32);
 void TeamInitial_SetLetter(void*);
-void TeamInitial_SetColor(void*, u32);
 typedef struct Ids513BC { s32 v[32]; } Ids513BC;
 
 void TeamFlag_SetMode(void *, s32);
-void Math_ClearVec4(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -129,9 +125,7 @@ extern "C" void* TeamFlag_CreateOtherIn(void* arg0) {
     return p;
 }
 
-extern "C" void Layout_LoadPoint(void *, s32, s32);
-extern "C" void *TeamInitial_CreateIn(void *, s32);
-extern "C" void Pane_SetPos(void *, f32 *);
+extern "C" void Pane_SetPos(void *, void *);
 /* Builds a team flag: cap, colours, initial and MLB logo. */
 extern "C" void TeamFlag_Build(u8 *arg0) {
     f32 v[4] __attribute__((aligned(16)));
@@ -263,7 +257,6 @@ s32 TeamFlag_GetMode(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xDC);
 }
 
-struct HomeStadiumScene *HomeStadiumMenu_Create(struct HomeStadiumScene *);
 /* Creates the Home Stadium screen for the scene manager. */
 void* HomeStadiumMenu_New(void* arg0) {
     void* p = Memory_New(0x55B0);
@@ -324,7 +317,6 @@ typedef struct HomeStadiumScene {
 
 #pragma use_lmw_stmw on
 /* Creates the home stadium screen and lists the stadiums that can be chosen. */
-HomeStadiumScene *HomeStadiumMenu_Create(HomeStadiumScene *s);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
@@ -348,9 +340,9 @@ HomeStadiumScene *HomeStadiumMenu_Create(HomeStadiumScene *s);
 
 #pragma dont_inline on
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void * lbl_1_data_4CD0[16] = {
     0, 0, (void *)TeamFlag_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

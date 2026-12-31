@@ -10,6 +10,8 @@ extern "C" {
 
 void BonusLevelFade_Start(void *);
 s32 BonusLevelFade_IsActive(void *);
+void BonusLevelFade_AddNumber(void *, void *, s32);
+void BonusLevelFade_Update(void *);
 
 #ifdef __cplusplus
 }

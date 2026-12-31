@@ -16,21 +16,25 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/panel.h"
 #include "game/ui/window_box.h"
+#include "engine/gfx/camera.h"
+#include "engine/gfx/file_loader.h"
+#include "engine/gfx/home_menu.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 struct VDelObj { virtual ~VDelObj(); };
 #pragma cplusplus reset
 
-extern void Pane_Destroy(void *, s32);
+extern void *Pane_Destroy(void *, s32);
 
 extern void FileLoader_ReleaseList(void *, void *);
 extern void ScreenBase_Release(void *);
 extern s32 Layout_GetWidth(void);
 extern void Pane_SetPosXY(void *, f32, f32);
-extern void *Picture_ResolveData(s32, s32);
+extern void *Picture_ResolveData(s32, u32);
 extern u8 *gAtBat;
 extern u8 *gMatch;
 
-extern void Pane_Create(void *);
+extern void *Pane_Create(void *);
 #pragma cplusplus on
 
 struct P25E {
@@ -349,10 +353,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 
 extern s32 lbl_1_rodata_22170[];
 extern s32 lbl_1_rodata_22178[];
-extern s32 Voice_GetExcitedName(s32);
-extern s32 Voice_GetMainName(s32);
-extern s32 Voice_GetColorName(s32);
-extern s32 Voice_GetNameVariant(s32, s32);
 #pragma push
 #pragma dont_inline off
 static inline s32 convert278DC8(s32 kind, s32 val) {
@@ -447,8 +447,8 @@ static inline s32 isForm27903Cb(u16 code, const u16 *forms) {
 #pragma function_align reset
 
 #pragma cplusplus on
-extern "C" void ScreenBase_Create(void *);
-extern "C" void Pane_Create(void *);
+extern "C" void *ScreenBase_Create(void *);
+extern "C" void *Pane_Create(void *);
 extern "C" void __construct_array(void *, void *, void *, s32, s32);
 extern "C" void *lbl_1_data_6DB10[];
 /* a line of the window that asks for a number */
@@ -511,7 +511,7 @@ extern "C" void *Popup_Create(void *arg0) {
 extern void* gPopup[];
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void Camera_Destroy(void *, s32);
-extern void ScreenBase_Destroy(void *, s32);
+extern void *ScreenBase_Destroy(void *, s32);
 void *Popup_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         gPopup[0] = 0;
@@ -552,7 +552,6 @@ public:
 };
 extern "C" {
 void ScreenBase_Init(void *);
-void Camera_SetClearsDepth(void *, int);
 #pragma cplusplus on
 extern "C" void Popup_Init(u8 *self) {
     ScreenBase_Init(self);
@@ -601,7 +600,6 @@ void Popup_Release(u8 *self) {
 }
 #pragma cplusplus reset
 
-extern void FileLoader_AreLoaded(void *, void *);
 void Popup_AreFilesReady(void) {
     FileLoader_AreLoaded(Engine_GetFiles(), (void *)edgeFile_27A51C);
 }
@@ -640,11 +638,10 @@ typedef struct {
 extern "C" s32 Layout_GetWidth(void);
 extern "C" s32 Layout_GetHeight(void);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void *Picture_ResolveData(s32, s32);
+extern "C" void *Picture_ResolveData(s32, u32);
 extern "C" void ScreenBase_Build(void *);
 extern "C" Vc27A2C4 *ScreenShade_Add(void *);
 extern "C" Vc27A2C4 *Screen_CreateButtonIcon(void *, s32);
-extern "C" void HomeMenu_SetBlocked(s32);
 extern "C" void Popup_Build(S27A2C4 *self)
 {
     s32 i;
@@ -766,7 +763,6 @@ Vec_27A51C *Pane_GetPos(void *);
 void Pane_SetPos(void *, void *);
 void Pane_SetPosXY(void *, f32, f32);
 void Pane_SetX(void *, f32);
-void Panel_GetCenter(void *, void *);
 }
 struct Popup_27A51C {
     u8 pad0[0x50];
@@ -1037,7 +1033,6 @@ extern "C" void Popup_UpdateInput(Popup_27A51C *self) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
-void Panel_CalcTextBounds(void *, void *, void *, s32, s32, s32, s32);
 s32 Layout_GetWidth(void);
 }
 /* opens the window with room for the text and gives back where the text starts */
@@ -1072,7 +1067,6 @@ extern "C" void Popup_OpenWindow(Popup_27A51C *self, Vec_27A51C *pos, s32 column
 #pragma cplusplus on
 #pragma fp_contract off
 extern "C" {
-void WindowBox_GetCurrentSize(void *, void *);
 void Panel_GetCornerSizes(void *, void *, s32);
 void Pane_SetScaleX(void *, f32);
 }
@@ -1286,7 +1280,7 @@ void *PopupLine_Destroy(register void *arg0, register int arg1) {
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 extern "C" void Popup_DrawProgress(u8 *arg0, s32 arg1) {
-    extern void GlyphText_AppendGlyph(void *, u16);
+    extern void GlyphText_AppendGlyph(void *, s32);
     extern void *GlyphText_GetString(void *);
     extern u32 gFrameCount;
     u8 buf[0x1B8];
@@ -1428,7 +1422,7 @@ __declspec(section ".rodata") static Digits27C208 lbl_1_rodata_23070 = { { 0xCB,
 __declspec(section ".rodata") static Sign27C208 lbl_1_rodata_23088 = { { 0x1B, 0xFFFF } };
 extern u16 gNumberText[];
 void GlyphText_Clear(void *);
-void GlyphText_AppendString(void *, u16 *);
+void GlyphText_AppendString(void *, void *);
 int sprintf(char *, const char *, ...);
 #pragma legacy_struct_alignment on
 #pragma dont_inline off
@@ -1483,23 +1477,23 @@ static inline void number27C208(void *self, s32 n) {
     }
     GlyphText_AppendString(self, gNumberText);
 }
-extern void ScreenBase_ForgetChild(void);
-extern void Screen_EndSheet(void);
-extern void Screen_OpenSheet(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_StartBuild(void);
-extern void Screen_Suspend(void);
-extern void Screen_WaitFiles(void);
+extern void ScreenBase_ForgetChild(void *, void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_OpenSheet(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_StartBuild(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_WaitFiles(void *);
 extern void ScreenBase_CompilePictures(void);
 extern void ScreenBase_UpdateHide(void);
 extern void ScreenBase_ShowHiddenPage(void);
 extern void ScreenBase_UpdateReturn(void);
-extern void ScreenBase_UpdateEnter(void);
-extern void ScreenBase_UpdateLeave(void);
+extern void ScreenBase_UpdateEnter(void *);
+extern void ScreenBase_UpdateLeave(void *);
 extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateSheet(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
+extern void ScreenBase_UpdateSheet(void *);
+extern void ScreenBase_UpdateHelpOverlay(void *);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_ShowSheetLayer(void);
 extern void ScreenBase_HideSheetLayer(void);
@@ -1518,7 +1512,7 @@ void *lbl_1_data_6DB10[34] = {
     (void *)ScreenBase_OnSuspend, (void *)ScreenBase_OnResume, 0
 };
 
-void Popup_WriteCodeNumber(void *self, u32 kind) {
+void Popup_WriteCodeNumber(void *self, s32 kind) {
     GlyphText_Clear(self);
     switch (kind) {
     case 0:

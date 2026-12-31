@@ -85,7 +85,7 @@ void OfferDialog_InstallStepMethod(void *, Tri32);
 void SeasonNumberSpinner_SetValueRange(void *, s32, s32);
 void SeasonNumberSpinner_RefreshDigitCursor(void *);
 void OfferDialog_SetStep(u8 *, s32);
-void *CursorFrame_SetStill(void *);
+void CursorFrame_SetStill(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern void Pane_SetPos(void *, void *);
 /* list screen refreshed by ReleaseList_DrawVisibleRows: ten visible rows over up to 44 records */

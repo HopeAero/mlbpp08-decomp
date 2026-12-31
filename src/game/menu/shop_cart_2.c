@@ -4,11 +4,21 @@
 #include "pair.h"
 #include "engine/gfx/random.h"
 #include "game/menu/card_collection.h"
-#include "game/menu/shop_cart.h"
 #include "game/menu/shop_item_rows.h"
 #include "game/menu/shop_menu.h"
 #include "game/menu/shop_menu_lists.h"
 #include "game/roster/player_card.h"
+#include "game/menu/card_album_menu.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void ShopCardPool_Clear(u8 *);
+void ShopCardPool_Close(void);
+void *ShopCardPool_Get(void);
+#ifdef __cplusplus
+}
+#endif
 /* Texts loaded before the page opens, 0 ends the list. */
 /* Pictures of the two plates, 0 ends each list. */
 
@@ -75,7 +85,6 @@ void *ShopCardPlaceList_Create(void *);
 
 extern void *lbl_1_data_164610[];
 extern u8 Player_GetMainPosition(void *);
-extern s32 CardCollection_GetCardCount(s32);
 void ShopCardPool_LoadPlayer(void *, void *, void *);
 void *ShopCardPool_Create(void *arg0) {
     s32 i;
@@ -206,7 +215,6 @@ void ShopCardPlaceList_GetEnd(void *arg0, void *arg1) { ShopCardPlaceList_InitPl
 int ShopCardPlaceList_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
 
 extern void *ShopCardPlaceList_Destroy(void *, int);
-extern void CardList_Destroy(void *, int);
 void *ShopCardPool_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         ShopCardPlaceList_Destroy((u8 *)arg0 + 0x23c, -1);
@@ -262,7 +270,7 @@ extern "C" void ShopCardPlaceList_ClearPlace(s32 *arg0);
 extern "C" s32 ShopCardPool_GetPitcherTotal(void *arg0);
 extern "C" s32 ShopCardPool_GetFielderTotal(void *arg0);
 extern "C" void CardList_GetAt(void);
-extern "C" s32 ShopCardPool_CountFielders(...);
+extern "C" s32 ShopCardPool_CountFielders(void *);
 class Obj6E1CB0;
 extern "C" void ShopCardPlaceList_GetEntry(Obj6E1CB0 **arg0);
 #pragma cplusplus reset
@@ -418,11 +426,10 @@ void ShopCardPool_FillMissing(u8 *self) {
     void CardEntry_CopyTo(void *arg0, void *arg1);
     void ShopCardPlaceList_MoveNext(s32 *arg0, void **arg1);
     int ShopCardPlaceList_AreSame(void *arg0, void *arg1);
-    s32 ShopCardPlaceList_GetCount();
+    s32 ShopCardPlaceList_GetCount(void *);
     void ShopCardPlaceList_Add(void *arg0, void *arg1);
-    s32 CardList_GetCount();
+    s32 CardList_GetCount(s32 *);
     void CardEntry_Set(void *arg0, s32 arg1, s32 arg2);
-    s32 CardCollection_GetState();
     B6E1D50 buf;
     L6E1D50 list;
     P6E1D50 pair;

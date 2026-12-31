@@ -27,6 +27,9 @@ void Runner_StartHomeArrival(void);
 s32 Runner_StartHomeWelcome(void);
 void fn_1_3EF0B8(void);
 s32 Bases_GetLeadRunner(void);
+void Runner_StartFall(u8);
+void Runner_StartHomeRunTrot(void *);
+void Runner_StartHomeRunThirdBase(void *);
 
 #ifdef __cplusplus
 }

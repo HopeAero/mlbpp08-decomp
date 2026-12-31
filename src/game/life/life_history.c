@@ -11,6 +11,7 @@
 #include "game/life/life_people.h"
 #include "game/roster/pitch_chart.h"
 #include "game/roster/player_code.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -51,7 +52,7 @@ typedef struct Unk4A2CB4 {
     u16 unk4;
     u16 unk6;
 } Unk4A2CB4;
-void *ListCursor_MoveUp(void *);
+s32 ListCursor_MoveUp(void *);
 
 #pragma cplusplus on
 struct Obj47F914 {
@@ -69,17 +70,16 @@ extern void *LifeHobbyPanel_Create(void *);
 extern void LifeText_Get(s32, s32);
 extern void *LifeInputPanel_Create(void *);
 extern s32 Life_GetHistoryCount(void);
-extern u32 *Life_GetHistoryEntry(s32);
+extern void *Life_GetHistoryEntry(s32);
 extern void *lbl_1_data_13C048[];
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Pane_Create(void *);
-extern void Math_ClearVec4(void *);
+extern void *Pane_Create(void *);
 typedef struct Tbl13BF88 { s32 unk0; s32 *unk4; s32 *unk8; s32 unkC; } Tbl13BF88;
 extern Tbl13BF88 *lbl_1_data_13BF88[];
 extern void *lbl_1_data_13BFE4[];
-extern void Pane_Destroy(void *, s32);
+extern void *Pane_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void LifeInputPanel_Destroy(void *, s32);
+extern void *LifeInputPanel_Destroy(void *, s32);
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -96,7 +96,7 @@ struct Obj48E {
 };
 #pragma cplusplus reset
 extern void LifeInputPanel_Open(void *);
-extern u8 Life_GetHobby(void);
+extern s32 Life_GetHobby(void);
 extern void LifeInputPanel_SetState(void *, s32);
 extern void fn_1_4C05E8(void);
 extern void LifeInputPanel_KeepChoice(void *);
@@ -115,7 +115,7 @@ extern s32 Season_GetCalendar(void);
 extern s32 Season_GetYear(s32);
 extern s32 Season_GetMonth(s32);
 extern s32 Season_GetDayOfMonth(s32);
-extern void Life_AddHistoryEntry(Unk4A2BC4Msg *);
+extern void Life_AddHistoryEntry(void *);
 static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
 {
     u16 n = Life_GetHistoryCount();
@@ -146,7 +146,7 @@ extern "C" s32 ListCursor_MoveRight(void *);
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 Input_IsLeftPressed(s32);
-extern "C" void *ListCursor_MoveDown(void *);
+extern "C" s32 ListCursor_MoveDown(void *);
 extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsUpPressed(s32);
 class C4802DC { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual s32 v1C(); virtual void v20(); virtual s32 v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); virtual void v48(); virtual void v4C(s32); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); };
@@ -224,7 +224,7 @@ struct It483C3C {
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 
-extern s32 Pane_SetRoot(void*);
+extern void Pane_SetRoot(void *, s32);
 
 extern s32 Pane_SetPos(void*);
 
@@ -302,7 +302,7 @@ extern s32 Pane_SetPos(void*);
 extern s32 Life_GetSpouse(void);
 
 extern u16 Life_GetRumorCount(void);
-extern Unk4A2CB4 *Life_GetRumorEntry(s32);
+extern void *Life_GetRumorEntry(s32);
 #pragma use_lmw_stmw off
 static inline s32 fn_1_489C70_Has(s32 arg0, u32 arg1) {
     s32 n = Life_GetRumorCount();
@@ -446,11 +446,11 @@ static inline void addText48CA30(u16 *to, const u16 *from) {
     }
     to[length] = 0xFFFF;
 }
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_EndClip(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
+extern "C" void Pane_ClearChanged(void *);
+extern "C" void Pane_EndClip(void *);
 extern "C" void Picture_GetLocalRect(void);
 extern u8 lbl_1_rodata_2C7A0[];
 Tbl13BF88 * lbl_1_data_13BF88[2] = { (Tbl13BF88 *)&lbl_1_rodata_2C7A0, 0 };
@@ -550,11 +550,11 @@ extern "C" void LifeHistoryLine_WriteText(void *arg0, void *parent, s32 arg2, s3
 #pragma cplusplus reset
 #pragma function_align reset
 
-void LifeHistoryLine_Attach(u8 *arg0) {
+void LifeHistoryLine_Attach(u8 *arg0, void *arg1) {
     Screen_AttachNode(arg0 + 0x100);
 }
 
-void LifeHistoryLine_SetPos(u8 *arg0) {
+void LifeHistoryLine_SetPos(u8 *arg0, void *arg1) {
     Pane_SetPos(arg0 + 0x100);
 }
 
@@ -619,7 +619,7 @@ void Life_AddMeetingToHistory(s16 arg0) {
 }
 
 /* Writes in the history a title or prize he won. */
-void Life_AddTitleToHistory(s16 arg0) {
+void Life_AddTitleToHistory(s32 arg0) {
     Unk4A2BC4Msg msg;
     msg.year = 0;
     msg.month = 0;
@@ -664,7 +664,7 @@ void Life_AddDraftToHistory(s16 arg0, s16 arg1, s16 arg2) {
 }
 
 /* Writes in the history the change of team, with his new number. */
-void Life_AddTransferToHistory(s16 arg0, s16 arg1) {
+void Life_AddTransferToHistory(s32 arg0, u16 arg1) {
     Unk4A2BC4Msg msg;
     msg.year = 0;
     msg.month = 0;
@@ -683,7 +683,7 @@ void Life_AddTransferToHistory(s16 arg0, s16 arg1) {
 }
 
 /* Writes in the history that he signed with a team as a free agent. */
-void Life_AddSigningToHistory(s16 arg0, s16 arg1) {
+void Life_AddSigningToHistory(s32 arg0, s32 arg1) {
     Unk4A2BC4Msg msg;
     msg.year = 0;
     msg.month = 0;
@@ -720,7 +720,7 @@ void Life_AddChildToHistory(s16 arg0) {
 }
 
 /* Tells if an event is already in the history of the career. */
-s32 Life_HasHistoryEvent(s32 arg0, u32 arg1)
+s32 Life_HasHistoryEvent(s32 arg0, u16 arg1)
 {
     u16 n = Life_GetHistoryCount();
     s32 i;
@@ -836,11 +836,10 @@ typedef struct {
     s32 xbc0;
     s32 xbc4;
 } Self48DE8C;
-extern void *LifeInputPanel_Build(void *);
+extern void LifeInputPanel_Build(void *);
 extern void *LifeInputPanel_GetGroup(void *);
 extern Vc48DE8C *Screen_CreatePanel(void *, s32);
 extern V48DE8C SeasonLayout_GetPicturePosition(s32, s32);
-extern void Math_CopyVec4_F118(V48DE8C *, const V48DE8C *);
 extern s32 __cvt_fp2unsigned(f32);
 extern Vc48DE8C *CursorFrame_New(void *, s32);
 extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
@@ -996,21 +995,21 @@ s32 lbl_1_data_13C020[10] = {
 u32 gap_05_0001D8D4_bss[23];
 u16 lbl_1_bss_1D878[46];
 
-extern void LifeInputPanel_GetPoint(void);
-extern void LifeInputPanel_GetX(void);
-extern void LifeInputPanel_GetY(void);
-extern void LifeInputPanel_IsAccepted(void);
-extern void LifeInputPanel_IsCancelled(void);
-extern void LifeInputPanel_IsVisible(void);
-extern void LifeInputPanel_NextStep(void);
-extern void LifeInputPanel_PreviousStep(void);
-extern void LifeInputPanel_RunState(void);
-extern void LifeInputPanel_SetAccepted(void);
-extern void LifeInputPanel_SetCancelled(void);
-extern void LifeInputPanel_SetLevel(void);
-extern void LifeInputPanel_SetPoint(void);
-extern void LifeInputPanel_SetPos(void);
-extern void LifeInputPanel_SetVisible(void);
+extern s32 LifeInputPanel_GetPoint(void *);
+extern s32 LifeInputPanel_GetX(void *);
+extern s32 LifeInputPanel_GetY(void *);
+extern u8 LifeInputPanel_IsAccepted(u8 *);
+extern u8 LifeInputPanel_IsCancelled(u8 *);
+extern s32 LifeInputPanel_IsVisible(void *);
+extern void LifeInputPanel_NextStep(u8 *);
+extern void LifeInputPanel_PreviousStep(u8 *);
+extern void LifeInputPanel_RunState(void *);
+extern void LifeInputPanel_SetAccepted(u8 *, u8);
+extern void LifeInputPanel_SetCancelled(u8 *, u8);
+extern s32 LifeInputPanel_SetLevel(void *);
+extern s32 LifeInputPanel_SetPoint(void *);
+extern s32 LifeInputPanel_SetPos(void *);
+extern void LifeInputPanel_SetVisible(void *, s32);
 void *lbl_1_data_13C048[28] = {
     0, 0, (void *)LifeHobbyPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)LifeHobbyPanel_RunStep, (void *)LifeHobbyPanel_Release,
     (void *)LifeInputPanel_SetLevel, (void *)LifeInputPanel_SetVisible, (void *)LifeInputPanel_IsVisible,

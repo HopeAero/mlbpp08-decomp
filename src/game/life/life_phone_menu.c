@@ -18,6 +18,7 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/season_screen.h"
 #include "game/season/ui/travel_map.h"
+#include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
 class VObj454994 {
 public:
@@ -43,8 +44,6 @@ extern void fn_1_E4D1C(void);
 extern void fn_1_17308(void *);
 extern void LifeContactPanel_ShowCursor(void *, s32);
 extern void SeasonScreen_Refresh(void *);
-extern void Math_ClearVec4(void *);
-extern void Math_CopyVec4_F118(void *, void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Screen_AddTitleAt(void *, f32, f32, s32, s32);
 extern void LifePhoneMenu_Build(void *);
@@ -126,9 +125,9 @@ void LifePhoneMenu_BuildStep(void *arg0) {
     LifePhoneMenu_Build(arg0);
     Screen_SetState(arg0, 5);
 }
-void Screen_Update();
-void LifeContactPanel_SetFaceVisible();
-void LifeContactPanel_SetFollowsCursor();
+void Screen_Update(void *);
+void LifeContactPanel_SetFaceVisible(void *, u8, s32);
+void LifeContactPanel_SetFollowsCursor(void *, u8);
 s32 LifeContactPanel_AreFacesReady();
 void *LifeContactPanel_GetChosen();
 void LifeSceneQueue_Add();
@@ -359,25 +358,25 @@ void LifeTeamSelectMenu_Init(void *arg0) {
 
 void LifeTeamSelectMenu_Release(void) { fn_1_E4D1C(); }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void MenuScreen_BuildBackground(void *);
+extern void MenuScreen_BuildParts(void *);
+extern void MenuScreen_HideSheet(void *);
+extern void MenuScreen_OpenSheet(void *);
+extern void MenuScreen_ShowSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

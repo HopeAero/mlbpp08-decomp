@@ -30,6 +30,7 @@ void ButtonIcon_SetFrame(void *, s32);
 void ButtonIcon_SetGrey(void *);
 void *ButtonIcon_GetKindData(u32);
 s32 fn_1_5AEC8(s32, s32);
+void QuickPlayResult_ShowResult(void *, u8, s32);
 
 #ifdef __cplusplus
 }

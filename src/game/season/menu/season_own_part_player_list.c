@@ -6,6 +6,7 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "game/ui/stretch_frame.h"
+#include "game/ui/batter_grade_row.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -63,8 +64,8 @@ extern void *Window_New(void *);
 extern void WindowHolder_Set(void *, void *);
 extern void Window_SetImmediateDraw(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void CursorFrameHolder_Destroy(void *, s32);
-extern void WindowHolder_Destroy(void *, s32);
+extern void *CursorFrameHolder_Destroy(void *, s32);
+extern void *WindowHolder_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
 typedef struct T163130Dst { s32 a, b, c, d; } T163130Dst;
@@ -110,7 +111,6 @@ struct Ptmf53C0A8 {
 extern void *ScrollListBase_GetLayerNode(void *, s32);
 extern s32 PlayerTable_GetById(s32);
 
-extern void Math_CopyVec4_F118(void *, void *);
 
 #pragma cplusplus on
 class VCls40 {
@@ -219,7 +219,7 @@ extern "C" void SeasonLayout_GetGridCellPosition(void *, s32, void *, s32, s32);
 
 #pragma pop
 
-extern void WindowHolder_Destroy(void *, s32);
+extern void *WindowHolder_Destroy(void *, s32);
 extern void WindowHolder_Init(void *, s32);
 #pragma dont_inline on
 
@@ -266,7 +266,7 @@ extern void ScrollList_SetCount(void *, s32, s32);
 
 #pragma dont_inline reset
 
-void fn_1_547984(void *);
+void fn_1_547984(void);
 
 #pragma dont_inline on
 
@@ -421,9 +421,9 @@ extern int *PlayerRowCellHolder_Access(void *);
 extern void ScrollList_Create(void *, s32);
 extern void WindowHolder_Init(void *, s32);
 extern void CursorFrameHolder_Init(void *, s32);
-extern void ScrollList_Destroy(void *, s32);
-extern void PlayerRowCellHolder_InitNull(void);
-extern void PlayerRowCellHolder_Destroy(void);
+extern void *ScrollList_Destroy(void *, s32);
+extern void PlayerRowCellHolder_InitNull(void *);
+extern void *PlayerRowCellHolder_Destroy(void *, s32);
 extern void *lbl_1_data_162CA0[];
 
 #pragma use_lmw_stmw on
@@ -560,13 +560,11 @@ void SeasonOwnPartPlayerList_SetPlayers(u8 *arg0, u16 *arg1, s32 arg2) {
 struct V6CF798 { s32 a[4]; } __attribute__((aligned(16)));
 struct F6CF798 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct S6CF798 { u8 pad[0x91C]; u8 m91c[44][4]; u8 m9cc[4]; void *m9d0; };
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void ScrollList_Build(void *);
 extern "C" void *ScrollListBase_GetBackNode(void *);
 extern "C" void *ScrollListBase_GetRootNode(void *);
 extern "C" void *ScrollListBase_GetContentNode(void *);
-extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, s32);
+extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, void *);
 extern "C" void Window_SetImmediateDraw(void *, s32);
 extern "C" void PlayerRowCellHolder_Set(void *, void *);
 extern "C" void *PlayerRowCellHolder_Get(void *);
@@ -631,23 +629,23 @@ extern "C" void SeasonOwnPartPlayerList_Build(S6CF798 *self) {
 
 #pragma cplusplus on
 
-extern "C" void ScrollListBase_ClearCustomSteps(void);
-extern "C" void ScrollListBase_Init(void);
-extern "C" void ScrollListBase_InitClip(void);
-extern "C" void ScrollListBase_IsActive(void);
-extern "C" void ScrollListBase_SetPosition(void);
-extern "C" void ScrollListBase_SetVisible(void);
-extern "C" void ScrollList_GetMovedFlag(void);
-extern "C" void ScrollList_IsCursorActive(void);
-extern "C" void ScrollList_IsFocusedObject(void);
-extern "C" void ScrollList_IsSliding(void);
-extern "C" void ScrollList_Relayout(void);
-extern "C" void ScrollList_SetCursorActive(void);
-extern "C" void ScrollList_SetInputActive(void);
-extern "C" void ScrollList_SetPageCurrent(void);
-extern "C" void ScrollList_SetPageTotal(void);
-extern "C" void fn_1_54566C(void);
-extern "C" void fn_1_546FE4(void);
+extern "C" void ScrollListBase_ClearCustomSteps(void *);
+extern "C" void ScrollListBase_Init(u8 *, void *, s32);
+extern "C" void ScrollListBase_InitClip(u8 *, s32);
+extern "C" u8 ScrollListBase_IsActive(void *);
+extern "C" void ScrollListBase_SetPosition(void *, void *);
+extern "C" void ScrollListBase_SetVisible(void *, void *);
+extern "C" s32 ScrollList_GetMovedFlag(void *);
+extern "C" s32 ScrollList_IsCursorActive(const void *);
+extern "C" s32 ScrollList_IsFocusedObject(void *, void *);
+extern "C" s32 ScrollList_IsSliding(void *);
+extern "C" void ScrollList_Relayout(void *);
+extern "C" void ScrollList_SetCursorActive(void *, s32, s32);
+extern "C" void ScrollList_SetInputActive(void *, void *);
+extern "C" void ScrollList_SetPageCurrent(void *, u8 *);
+extern "C" void ScrollList_SetPageTotal(s32, s32);
+extern "C" void fn_1_54566C(void *);
+extern "C" void fn_1_546FE4(void *);
 void *lbl_1_data_162CA0[62] = {
     0, 0, (void *)SeasonOwnPartPlayerList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)SeasonOwnPartPlayerList_Update, (void *)fn_1_547984,
     (void *)ScrollListBase_ClearCustomSteps, (void *)ScrollList_Relayout, (void *)ScrollListBase_InitClip,

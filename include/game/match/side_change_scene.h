@@ -19,6 +19,8 @@ s32 fn_1_2AB34C(void *);
 s32 fn_1_2AB354(s32 *);
 void *fn_1_2AB800(void);
 s32 fn_1_2AB80C(void *);
+void *SideChangeScene_Open(void *, void *);
+void fn_1_2AACB4(void *, void *);
 
 #ifdef __cplusplus
 }

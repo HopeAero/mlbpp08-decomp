@@ -87,6 +87,19 @@ s32 PlayerValue_IsGraded(s32);
 s32 fn_1_583ABC(s32);
 s32 Player_GetValueByKey(s32, s32);
 void Player_SetValueByKey(s32, s32, s32);
+void LineupFiller_ReplaceInjured(void *, void *, void *);
+s32 ModeMatch_UsesSeasonStats(void *);
+void ConditionRules_UpdateDay(void *);
+void ConditionRules_PickReturnForm(void *, s32);
+void *ConditionMap_InsertTreeEntry(void *, void *, void *);
+void *FatigueRules_Create(void *);
+void TeamPitchList_AppendPlayerRow(void *, void *);
+void *Rotation_CreateBase(void *);
+void Rotation_Refresh(void *, void *);
+s32 PlayerSlotMap_GetEntryAtPosition(void *);
+void *PlayerSlotMap_FindTreeEntry(void *, void *);
+void PlayerSlotMap_GetEnd(void *, void *);
+u8 fn_1_57D320(void *, s32);
 
 #ifdef __cplusplus
 }

@@ -10,6 +10,9 @@
 #include "game/roster/player_sheet.h"
 #include "game/sound/commentary_facts.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/file_loader.h"
+#include "game/match/game_root.h"
 
 extern void *gFirstCommentator;
 extern void *gSecondCommentator;
@@ -20,7 +23,6 @@ extern u32 Player_GetSeasonHittingStreak(u16);
 extern s32 CommentaryFacts_IsSpringGame(void *);
 extern s32 CommentaryFacts_IsAllStarGame(void *);
 extern int FileLoader_Request(void *, int);
-extern int FileLoader_IsLoaded(void *, int);
 extern void Task_Init(void *);
 extern void CommentaryTask_Reset(void *);
 extern s32 CommentaryTask_ResolveScript(void *, s32);
@@ -50,7 +52,7 @@ s32 CommentaryFacts_IsInterleagueGame(void *);
 s32 CommentaryFacts_WonAward(void *, void *, s32);
 s32 MonthlyAward_IsRookieWinner(s32, s32, void *);
 u8 *Record_GetSeasonPitching(s32, s32);
-s32 Record_IsActive(void);
+s32 Record_IsActive(void *);
 extern int Season_IsAllStarGame(void);
 extern u8 *Commentary_GetBattingTeam(void);
 u8 *Commentary_GetFieldingTeam(void);
@@ -67,14 +69,14 @@ extern s32 fn_1_295A40(void *, s32);
 extern u8 *gMatch;
 extern u8 **lbl_1_bss_12068;
 extern u32 Schedule_CountSeriesGames(u8, u8);
-extern u8 *League_GetSettings(void);
+extern void *League_GetSettings(void);
 extern s32 CommentaryFacts_IsRegularSeasonGame(void *);
 extern s32 StatKind_GetCurrentValue(s32, s32);
 extern u16 Player_GetSeasonWins(u16 arg0);
 u8 *CommentaryFacts_FindPitcher(int, u8 *);
 s32 CommentaryFacts_IsStatLeader(void *, void *, s32, void *);
 s32 CommentaryFacts_IsTiedForStatLead(void *, void *, s32, void *);
-s32 LeaderSnapshot_Get();
+void *LeaderSnapshot_Get(void);
 s32 LeaderSnapshot_GetRankedValue();
 extern s32 CommentaryFacts_GetProYears(void *, void *);
 extern void *TeamRecord_GetWins(u8);
@@ -474,7 +476,7 @@ s32 CommentaryFacts_IsChampionshipGame(void *arg0) {
     return ret;
 }
 
-extern int Season_IsEventDay(void *, int, int);
+extern s32 Season_IsEventDay(void *, s32, u32);
 s32 CommentaryFacts_GetFirstRoundGameNumber(void *arg0) {
     s32 ret = 0;
     if (CommentaryFacts_IsFirstRoundGame(arg0) != 0) {
@@ -979,7 +981,7 @@ s32 fn_1_269230(void *arg0, void *arg1) {
     return ret;
 }
 
-extern void LeaderSnapshot_SortCategory();
+extern void LeaderSnapshot_SortCategory(void *, s32);
 extern u16 LeaderSnapshot_GetRankedPlayer();
 #pragma use_lmw_stmw on
 s32 CommentaryFacts_IsStatLeader(void *arg0, void *arg1, s32 arg2, void *arg3) {
@@ -1191,7 +1193,7 @@ s32 CommentaryFacts_WonTripleCrown(void *arg0, void *arg1) {
 #pragma dont_inline reset
 
 typedef struct L26A_Ent { u32 p0; u32 p1; s32 v[2]; s32 pad:25; s32 sel:3; s32 rest:4; } L26A_Ent;
-extern L26A_Ent *Postseason_GetSeriesOfYear(u8, s32);
+extern void *Postseason_GetSeriesOfYear(u8, s32);
 
 s32 CommentaryFacts_IsSeasonMode(void *);
 s32 CommentaryFacts_IsLifeMode(void *);
@@ -1205,7 +1207,7 @@ s32 CommentaryFacts_GetTeamLeague(void *arg0, u8 *arg1) {
     return ret;
 }
 
-s32 CommentaryFacts_GetTeamDivision(void *arg0, u8 *arg1) {
+u32 CommentaryFacts_GetTeamDivision(void *arg0, u8 *arg1) {
     s32 ret = 3;
     if (arg1 != 0 && (CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0)) {
         ret = Team_GetDivision(arg1[3]);
@@ -1233,7 +1235,7 @@ s32 CommentaryFacts_WonPitcherOfMonth(void *arg0, u16 arg1, s32 arg2, u32 arg3) 
 }
 
 #pragma use_lmw_stmw on
-s32 CommentaryFacts_WonPlayerOfMonth(void *arg0, u16 arg1, s32 arg2, u32 arg3) {
+s32 CommentaryFacts_WonPlayerOfMonth(void *arg0, u16 arg1, u32 arg2, u32 arg3) {
     s32 ret = 0;
     if (CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0) {
         s32 k = 6;
@@ -1252,7 +1254,7 @@ s32 CommentaryFacts_WonPlayerOfMonth(void *arg0, u16 arg1, s32 arg2, u32 arg3) {
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-s32 CommentaryFacts_WonMonthlyAward(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
+s32 CommentaryFacts_WonMonthlyAward(void *arg0, u16 arg1, u32 arg2, u32 arg3) {
     s32 ret = 0;
     if (CommentaryFacts_WonPlayerOfMonth(arg0, arg1, arg2, arg3) != 0 || CommentaryFacts_WonPitcherOfMonth(arg0, arg1, arg2, arg3) != 0) {
         ret = 1;
@@ -1323,7 +1325,7 @@ s32 CommentaryFacts_GetHomeRunRank(void *arg0, void *arg1, void *arg2) {
     return CommentaryFacts_GetStatRank(arg0, arg1, 6, arg2);
 }
 
-s32 CommentaryFacts_GetAverageRank(void *arg0, void *arg1, void *arg2) {
+u32 CommentaryFacts_GetAverageRank(void *arg0, void *arg1, void *arg2) {
     return CommentaryFacts_GetStatRank(arg0, arg1, 0xF, arg2);
 }
 
@@ -1331,7 +1333,7 @@ s32 CommentaryFacts_GetEraRank(void *arg0, void *arg1, void *arg2) {
     return CommentaryFacts_GetStatRank(arg0, arg1, 0x23, arg2);
 }
 
-s32 CommentaryFacts_GetSeasonSaves(void *arg0, u16 *arg1) {
+u32 CommentaryFacts_GetSeasonSaves(void *arg0, u16 *arg1) {
     if (CommentaryFacts_IsSeasonMode(arg0) == 0 && CommentaryFacts_IsLeagueMode(arg0) == 0 && CommentaryFacts_IsLifeMode(arg0) == 0) {
         return 0;
     }
@@ -1377,7 +1379,7 @@ void CommentaryFacts_GetFirstRoundClincher(void *arg0, void *arg1) { Season_GetC
 
 void CommentaryFacts_GetPennantClincher(void *arg0, void *arg1) { Season_GetClubId(SeasonMatch_GetPennantClincher(arg1)); }
 
-void CommentaryFacts_GetChampionClincher(void) { Season_GetClubId(SeasonMatch_GetChampionClincher()); }
+void CommentaryFacts_GetChampionClincher(void *arg0) { Season_GetClubId(SeasonMatch_GetChampionClincher()); }
 
 s32 CommentaryFacts_CountWorldSeriesRun(void *arg0, u8 *arg1) {
     s32 ret = 0;
@@ -1742,7 +1744,7 @@ s32 CommentaryFacts_CalcFielderRunAngle(void *arg0, int arg1) {
     return ret;
 }
 
-s32 CommentaryFacts_CalcHitAngle(void) {
+s32 CommentaryFacts_CalcHitAngle(void *arg0) {
     f32 a[3] __attribute__((aligned(16)));
     f32 b[3] __attribute__((aligned(16)));
     s32 ret;
@@ -1811,7 +1813,7 @@ int fn_1_26B284(void) {
     return (s8)gGameState[0x154] == 0;
 }
 
-u16 CommentaryFacts_GetAverage(void *arg0, s32 arg1) {
+u16 CommentaryFacts_GetAverage(void *arg0, u16 arg1) {
     u16 ret = 0;
     if (CommentaryFacts_IsRegularSeasonGame(arg0) != 0 && arg1 != 0) {
         ret = StatKind_GetCurrentValue(0xF, arg1);
@@ -1819,7 +1821,7 @@ u16 CommentaryFacts_GetAverage(void *arg0, s32 arg1) {
     return ret;
 }
 
-s32 CommentaryFacts_GetRunsBattedIn(void *arg0, s32 arg1) {
+s32 CommentaryFacts_GetRunsBattedIn(void *arg0, u16 arg1) {
     s32 ret = 0;
     if (CommentaryFacts_IsRegularSeasonGame(arg0) != 0 && arg1 != 0) {
         ret = StatKind_GetCurrentValue(7, arg1);
@@ -1827,7 +1829,7 @@ s32 CommentaryFacts_GetRunsBattedIn(void *arg0, s32 arg1) {
     return ret;
 }
 
-s32 CommentaryFacts_GetHomeRuns(void *arg0, s32 arg1) {
+u32 CommentaryFacts_GetHomeRuns(void *arg0, u16 arg1) {
     s32 ret = 0;
     if (CommentaryFacts_IsRegularSeasonGame(arg0) != 0 && arg1 != 0) {
         ret = StatKind_GetCurrentValue(6, arg1);
@@ -1843,7 +1845,7 @@ s32 CommentaryFacts_GetAtBats(void *arg0, s32 arg1) {
     return ret;
 }
 
-s32 CommentaryFacts_GetPlateAppearances(void *arg0, s32 arg1) {
+s32 CommentaryFacts_GetPlateAppearances(void *arg0, u16 arg1) {
     s32 ret = 0xFFFF;
     if (CommentaryFacts_IsRegularSeasonGame(arg0) != 0 && arg1 != 0) {
         ret = StatKind_GetCurrentValue(21, arg1);
@@ -2024,7 +2026,7 @@ s32 CommentaryFacts_IsTiebreakerGame(void *arg0) {
     return ret;
 }
 
-s32 CommentaryFacts_GetRunsBattedInRank(void *arg0, void *arg1, void *arg2) {
+u32 CommentaryFacts_GetRunsBattedInRank(void *arg0, void *arg1, void *arg2) {
     return CommentaryFacts_GetStatRank(arg0, arg1, 7, arg2);
 }
 
@@ -2040,9 +2042,9 @@ s32 CommentaryFacts_IsRegularSeasonGame(void *arg0) {
     return ret;
 }
 
-void CommentaryFacts_RefreshLeaders(void) {
+void CommentaryFacts_RefreshLeaders(void *arg0) {
     M2C_UNK LeaderSnapshot_FillCategories();
-    s32 LeaderSnapshot_Get();
+    void *LeaderSnapshot_Get(void);
     if (LeaderSnapshot_Get() != 0) {
         LeaderSnapshot_FillCategories();
     }
@@ -2075,7 +2077,7 @@ u8 *CommentaryFacts_FindPitcher(int arg0, u8 *arg1) {
     return r;
 }
 #pragma optimize_for_size reset
-u16 CommentaryFacts_GetBatterWinningHits(void) {
+u16 CommentaryFacts_GetBatterWinningHits(void *arg0) {
     int off = Commentary_GetBatterSlot() * 0x2c;
     return Player_GetSeasonWinningHits(*(u16 *)(Commentary_GetBattingTeam() + off + 0xf8));
 }
@@ -2228,7 +2230,7 @@ s32 CommentaryFacts_AreTeamsNextInDivision(void *arg0) {
 }
 
 s32 WeeklyAward_WonLastWeek(s32);
-s32 CommentaryFacts_WonWeeklyAward(void *arg0, s32 arg1) {
+s32 CommentaryFacts_WonWeeklyAward(void *arg0, u16 arg1) {
     s32 ret = 0;
     if ((CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0) && CommentaryFacts_IsRegularSeasonGame(arg0) != 0) {
         ret = WeeklyAward_WonLastWeek(arg1);
@@ -2238,7 +2240,7 @@ s32 CommentaryFacts_WonWeeklyAward(void *arg0, s32 arg1) {
 
 #pragma push
 #pragma use_lmw_stmw on
-s32 CommentaryFacts_WonRookieOfMonth(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 CommentaryFacts_WonRookieOfMonth(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
     s32 result = 0;
     if ((CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0) && CommentaryFacts_IsRegularSeasonGame(arg0) != 0) {
         switch ((u32)arg2) {
@@ -2254,7 +2256,7 @@ s32 CommentaryFacts_WonRookieOfMonth(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #pragma pop
 
-s32 CommentaryFacts_CountRookieOfMonthAwards(void *arg0, void *arg1) {
+u32 CommentaryFacts_CountRookieOfMonthAwards(void *arg0, void *arg1) {
     s32 ret = 0;
     if ((CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0) && CommentaryFacts_IsRegularSeasonGame(arg0) != 0) {
         u32 i;
@@ -2267,8 +2269,8 @@ s32 CommentaryFacts_CountRookieOfMonthAwards(void *arg0, void *arg1) {
     return ret;
 }
 
-extern s32 CommentaryFacts_WonRookieOfMonth(void *, s32, s32, s32);
-s32 CommentaryFacts_CountRookieOfMonthRun(void *arg0, s32 arg1) {
+extern s32 CommentaryFacts_WonRookieOfMonth(void *, u16, s32, s32);
+s32 CommentaryFacts_CountRookieOfMonthRun(void *arg0, u16 arg1) {
     s32 ret = 0;
     u32 i;
     if (CommentaryFacts_IsRegularSeasonGame(arg0) != 0) {
@@ -2355,7 +2357,7 @@ s32 CommentaryFacts_GetCareerStrikeouts(void *arg0, void *arg1) {
     return ret;
 }
 
-s32 CommentaryFacts_HoldsSeasonWinsRecord(void *self, u32 arg1) {
+s32 CommentaryFacts_HoldsSeasonWinsRecord(void *self, u16 arg1) {
     s32 ret = 0;
     if ((CommentaryFacts_IsSeasonMode(self) != 0 || CommentaryFacts_IsLifeMode(self) != 0) && CommentaryFacts_IsRegularSeasonGame(self) != 0) {
         u8 *item = (u8 *)Record_GetSeasonPitching(4, 1);
@@ -2514,7 +2516,6 @@ void CommentaryTask_WaitFile(u8 *arg0) {
 }
 
 extern int FileLoader_Request(void *, int);
-extern int FileLoader_IsLoaded(void *, int);
 extern void Task_Init(void *);
 extern void CommentaryTask_Reset(void *);
 extern s32 CommentaryTask_ResolveScript(void *, s32);
@@ -2532,7 +2533,6 @@ void CommentaryTask_LoadScripts(u8 *arg0) {
 }
 
 s32 CommentaryTask_ResolveScript(void *arg0, s32 arg1) {
-    extern void *FileData_GetAddress(s32, s32);
     s32 *res = 0;
     s32 *p;
     s32 v;
@@ -2559,7 +2559,6 @@ s32 CommentaryTask_ResolveScript(void *arg0, s32 arg1) {
     return (s32)res;
 }
 
-s32 fn_1_B84E0(void *);
 void CommentaryTask_RunEvents(u8 *arg0);
 s32 CommentaryTask_OnMessage(u8 *arg0, void *arg1) {
     if (fn_1_B84E0(arg1) == 3 || fn_1_B84E0(arg1) == 4 || fn_1_B84E0(arg1) == 9) {
@@ -3198,7 +3197,7 @@ void CommentaryTask_ResetSide(void *arg0) {
     if (gSecondCommentator != 0) Commentary_ResetSide(gSecondCommentator);
 }
 
-void CommentaryTask_UpdateBall(void) {
+void CommentaryTask_UpdateBall(void *arg0) {
     if (gFirstCommentator != 0) Commentary_CountBallPastOutfielder(gFirstCommentator);
     if (gSecondCommentator != 0) Commentary_CountBallPastOutfielder(gSecondCommentator);
 }
@@ -3215,7 +3214,7 @@ void CommentaryTask_NoteInjuryEnd(void) {
     if (gSecondCommentator != 0) Commentary_NoteInjuryEnd(gSecondCommentator);
 }
 
-void CommentaryTask_StopHomeRunCall(void) {
+void CommentaryTask_StopHomeRunCall(void *arg0) {
     if (gFirstCommentator != 0) Commentary_StopTalking(gFirstCommentator);
     if (gSecondCommentator != 0) Commentary_StopTalking(gSecondCommentator);
 }
@@ -3255,7 +3254,7 @@ void CommentaryTask_ResetFormationNotes(void) {
 }
 
 extern void Commentary_UpdateBigMoment(void *);
-void CommentaryTask_UpdateBigMoment(void) {
+void CommentaryTask_UpdateBigMoment(void *arg0) {
     if (gFirstCommentator != 0) Commentary_UpdateBigMoment(gFirstCommentator);
     if (gSecondCommentator != 0) Commentary_UpdateBigMoment(gSecondCommentator);
 }
@@ -3267,7 +3266,7 @@ void CommentaryTask_ResetPitch(void *arg0) {
 }
 
 extern void Commentary_ResetBatter(void *);
-void CommentaryTask_ResetBatter(void) {
+void CommentaryTask_ResetBatter(void *arg0) {
     if (gFirstCommentator != 0) Commentary_ResetBatter(gFirstCommentator);
     if (gSecondCommentator != 0) Commentary_ResetBatter(gSecondCommentator);
 }
@@ -3281,12 +3280,12 @@ void fn_1_26E59C(void *arg0, s32 arg1) {
 void fn_1_26E5F0(void *arg0, s32 arg1) { M2C_FIELD(arg0, u8 *, 0x36) = arg1; }
 
 extern void Commentary_NoteMenBeforeChange(void *);
-void CommentaryTask_NoteMenBeforeChange(void) {
+void CommentaryTask_NoteMenBeforeChange(void *arg0) {
     if (gFirstCommentator != 0) Commentary_NoteMenBeforeChange(gFirstCommentator);
     if (gSecondCommentator != 0) Commentary_NoteMenBeforeChange(gSecondCommentator);
 }
 
-s32 CommentaryTask_GetFramesLeft(void) {
+s32 CommentaryTask_GetFramesLeft(void *arg0) {
     s32 a = 0;
     s32 b = 0;
     if (gFirstCommentator != 0) a = Commentary_GetFramesLeft(gFirstCommentator);
@@ -3296,19 +3295,19 @@ s32 CommentaryTask_GetFramesLeft(void) {
 }
 
 extern void Commentary_SetBigMoment(void *);
-void CommentaryTask_SetBigMoment(void) {
+void CommentaryTask_SetBigMoment(void *arg0) {
     if (gFirstCommentator != 0) Commentary_SetBigMoment(gFirstCommentator);
     if (gSecondCommentator != 0) Commentary_SetBigMoment(gSecondCommentator);
 }
 
 extern void Commentary_ClearBigMoment(void *);
-void CommentaryTask_ClearBigMoment(void) {
+void CommentaryTask_ClearBigMoment(void *arg0) {
     if (gFirstCommentator != 0) Commentary_ClearBigMoment(gFirstCommentator);
     if (gSecondCommentator != 0) Commentary_ClearBigMoment(gSecondCommentator);
 }
 
 extern void Commentary_AskReset(void *);
-void CommentaryTask_AskReset(void) {
+void CommentaryTask_AskReset(void *arg0) {
     if (gFirstCommentator != 0) Commentary_AskReset(gFirstCommentator);
     if (gSecondCommentator != 0) Commentary_AskReset(gSecondCommentator);
 }

@@ -24,7 +24,6 @@ extern "C" void fn_1_498544(void) {
 }
 #pragma cplusplus reset
 
-extern void LifePastFile_Update(void);
 void *lbl_1_data_13C720[8] = {
     0, 0, (void *)LifePastFile_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)LifePastFile_Update,
     (void *)fn_1_496CA8, 0

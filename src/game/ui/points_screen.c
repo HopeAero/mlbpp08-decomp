@@ -18,6 +18,9 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "game/match/hud/replay_wipe.h"
+#include "game/menu/main_menu.h"
+#include "game/roster/player_card.h"
 
 typedef struct DD6A8Slot {
     u8 flags : 5;
@@ -39,7 +42,7 @@ static inline u8 DD6A8_LimitByte(u8 value, u8 max)
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
 #endif
-extern void Picture_Create(void *);
+extern void *Picture_Create(void *);
 static inline void E592C_Free(void **slot) {
     if (*slot != 0) {
         Memory_DeleteArray(*slot);
@@ -206,18 +209,7 @@ static inline void DB954ArgsInit(DB954Args *args, s32 width, s32 height) {
 
 #pragma scheduling reset
 
-extern void Traits_SetPitcherConsistency(void *, s32);
-extern void Traits_SetVersusLeftyBatter(void *, s32);
 extern void Traits_SetPoorSetPosition(void *, s32);
-extern void Traits_SetBreakingSpin(void *, s32);
-extern void Traits_SetFastballLife(void *, s32);
-extern void Traits_SetPinchPitching(void *, s32);
-extern void Traits_SetAfterHit(void *, s32);
-extern void Traits_SetRecovery(void *, s32);
-extern void Traits_SetHeavyBall(void *, s32);
-extern void Traits_SetSafePitch(void *, s32);
-extern void Traits_SetLuck(void *, s32);
-extern void Traits_SetQuickRelease(void *, s32);
 extern void Traits_SetGyroball(void *, s32);
 extern void Traits_SetNaturalCut(void *, s32);
 extern void Traits_SetPickoff(void *, s32);
@@ -234,10 +226,6 @@ extern void Traits_SetSlowStarter(void *, s32);
 extern void Traits_SetStrongFinisher(void *, s32);
 extern void Traits_SetPoorCloser(void *, s32);
 extern void Traits_SetReflexes(void *, s32);
-extern void Traits_SetConsistency(void *, s32);
-extern void Traits_SetStealing(void *, s32);
-extern void Traits_SetBaseRunning(void *, s32);
-extern void Traits_SetThrowing(void *, s32);
 extern void Traits_SetHotHitter(void *, s32);
 extern void Traits_SetBackToBack(void *, s32);
 extern void Traits_SetToughOut(void *, s32);
@@ -250,25 +238,19 @@ extern void Traits_SetHitForAvg(void *, s32);
 extern void Traits_SetPowerHitter(void *, s32);
 extern void Traits_SetBunt(void *, s32);
 extern void Traits_SetBasesLoaded(void *, s32);
-extern void Traits_SetPinchHitterRole(void *, s32);
 extern void Traits_SetTwoStrikeWeakness(void *, s32);
 extern void Traits_SetFirstPitch(void *, s32);
-extern void Traits_SetBarehand(void *, s32);
-extern void Traits_SetPullHitter(void *, s32);
 extern void Traits_SetTackle(void *, s32);
 extern void Traits_SetHeadfirstSlide(void *, s32);
 extern void Traits_SetOwnManner(void *, s32);
 extern void Traits_SetBlocker(void *, s32);
 extern void Traits_SetIntimidatingHitter(void *, s32);
-extern void Traits_SetTeamMorale(void *, s32);
 extern void Traits_SetMoodMaker(void *, s32);
 extern void Traits_SetErrorProne(void *, s32);
-extern void Traits_SetBuntTactic(void *, s32);
 extern void Traits_SetTableSetter(void *, s32);
 extern void Traits_SetBreakup(void *, s32);
 extern void Traits_SetLaserBeam(void *, s32);
 extern void Traits_SetSpiderCatch(void *, s32);
-extern void Traits_SetPivotMan(void *, s32);
 
 #pragma function_align 4
 static inline u32 DD6A8_Pick(const u8 *data, s32 length, u32 first, u32 stride, u32 n)
@@ -468,9 +450,9 @@ struct Points_E0D88 {
     f32 digitHeight;
 };
 extern "C" {
-void SlideGroup_Create(void *);
+void *SlideGroup_Create(void *);
 void Math_ClearVec4(f32 *);
-void Picture_Create(void *);
+void *Picture_Create(void *);
 }
 extern void *lbl_1_data_16080[];
 /* the pictures: title pieces for each kind of screen, captions, where each digit goes */
@@ -557,7 +539,7 @@ extern "C" void *PointsScreen_Create(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Picture_Destroy(void *, s32);
+extern "C" void *Picture_Destroy(void *, s32);
 extern void *lbl_1_data_16080[];
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
@@ -934,7 +916,7 @@ typedef struct Colour_E1C98 { f32 r, g, b, a; } __attribute__((aligned(16))) Col
 extern "C" {
 void *Screen_GetLayer(void *, s32);
 Colour_E1C98 *Math_SetRect(Colour_E1C98 *, f32, f32, f32, f32);
-void NumberText_SetValue(u8 *, u32, u32, s32);
+void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void Picture_SetData(void *, void *);
 void *TexQuad_NewFromFile(void *, s32, s32, s32, s32, Colour_E1C98 *, Colour_E1C98 *, Colour_E1C98 *, Colour_E1C98 *);
@@ -1053,10 +1035,6 @@ f32 fn_1_E2BF0(u8 *);
 void PointsScreen_MovePaperX(u8 *, f32);
 void PointsScreen_MovePaperY(u8 *, f32);
 f32 fn_1_E2C10(u8 *);
-f32 fn_1_CF020(void *);
-void Screen_SetQuadTiltY(void *, f32);
-void Quad_SetScaleX(void *, f32);
-void Quad_SetScaleY(void *, f32);
 void Screen_SetQuadAlpha(void *, f32);
 s32 PointsScreen_ThrowPaper(Points_E0D88 *, f32, f32, f32, f32, Vec4_E0D88 *, s8);
 s32 PointsScreen_LightSpark(Points_E0D88 *, f32, f32, f32, f32);
@@ -1158,8 +1136,6 @@ extern "C" void PointsScreen_UpdateParty(Points_E0D88 *self) {
 #pragma cplusplus reset
 
 extern s32 Random_GetRange(s32, void *);
-extern void Quad_SetX(void *, f32);
-extern void Quad_SetY(void *, f32);
 /* a random number below the limit */
 s32 Rand_GetUpTo(s32 arg0) {
     return Random_GetRange(0, (void *)arg0);
@@ -1187,9 +1163,6 @@ f32 fn_1_E2C10(u8 *arg0) {
 #pragma dont_inline on
 extern "C" {
 f32 PointsScreen_GetTurn(void *, f32);
-void Quad_SetX(void *, f32);
-void Quad_SetY(void *, f32);
-void Quad_SetAngle(void *, f32);
 void Math_CopyVec4_F118(void *, void *);
 void *TexQuad_GetRenderState(void *);
 }
@@ -1369,7 +1342,7 @@ void File_ReleaseRequest(s32 *arg0) {
 }
 
 /* Tells whether a request of files has been made. */
-BOOL File_HasRequest(s32 *arg0) {
+s32 File_HasRequest(s32 *arg0) {
     return *arg0 != 0;
 }
 
@@ -1426,7 +1399,7 @@ s32 FilePool_CreateMemory(E3564_Pool *arg0, s32 arg1, s32 arg2) {
 }
 #pragma optimize_for_size reset
 
-u8 fn_1_E35F8(u8 *arg0) {
+s32 fn_1_E35F8(u8 *arg0) {
     return *arg0;
 }
 
@@ -1509,20 +1482,20 @@ void FilePool_IsReady(u8 *arg0, s32 arg1) {
     FileLoader_IsLoaded(Engine_GetFiles(), *(s32 *)(arg0 + arg1 * 4 + 0x194));
 }
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);

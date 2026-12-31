@@ -7,6 +7,7 @@
 #include "game/stadium/comerica_park.h"
 #include "game/stadium/stadium.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/stadium/stadium_mesh.h"
 
 #pragma cplusplus on
 struct VObj10 {
@@ -28,8 +29,6 @@ extern s32 Task_Start(s32, s32, s32);
 extern void Memory_Delete(void *);
 extern void Node3D_SetChanged(void *, s32);
 extern void Stadium_SetAtBatView(void *);
-extern void PlayCamera_StartHomeRunTrot(void *);
-extern void PlayCamera_UpdateHomeRunTrot(void *);
 extern void *WrigleyField_Create(void *, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
@@ -105,7 +104,6 @@ s32 WrigleyField_Open(s32 arg0, s32 arg1, s32 arg2) {
     return result;
 }
 
-extern void StadiumMesh_SetOpenField(void *, f32);
 /* Prepares Wrigley Field (Chicago) once its files are loaded and finds the buses that pass behind it. */
 void WrigleyField_Build(void *arg0) {
     s32 off;
@@ -301,8 +299,6 @@ s32 WrigleyField_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-extern void Stadium_EndSideChange(void *);
-extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
 s32 fn_1_6F5FB8(void *arg0, s32 arg1) {
     return WrigleyField_Destroy((s32)((u8 *)arg0 - 0x40), arg1);
@@ -310,9 +306,6 @@ s32 fn_1_6F5FB8(void *arg0, s32 arg1) {
 #pragma dont_inline reset
 
 extern void Stadium_RequestFiles(void);
-extern void Stadium_RunStep(void);
-extern void Stadium_SetTimeOfDay(void);
-extern void Stadium_WaitFiles(void);
 const u8 lbl_1_rodata_45448[8] = { 1, 4, 0, 0, 0, 0, 0, 0 };
 void *lbl_1_data_165380[44] = {
     0, 0, (void *)WrigleyField_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,

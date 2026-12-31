@@ -26,12 +26,6 @@ extern "C" void fn_1_63E10(void) {
 }
 #pragma cplusplus reset
 
-extern void SaveBlock_IsPartEmpty(void);
-extern void FileSaveBlock_Init(void);
-extern void FileSaveBlock_Prepare(void);
-extern void FileSaveBlock_IsHeaderGood(void);
-extern void FileSaveBlock_UseOwnLayout(void);
-extern void FileSaveBlock_Reset(void);
 void *lbl_1_data_6C40[26] = {
     0, 0, (void *)FileSaveBlock_Destroy, (void *)FileSaveBlock_Init, (void *)FileSaveBlock_Prepare, (void *)fn_1_5FEFC, (void *)FileSaveBlock_GetLayout, 0,
     (void *)SaveBlock_GetData, (void *)SaveBlock_IsPartEmpty, (void *)fn_1_63790, (void *)FileSaveBlock_IsHeaderGood, (void *)FileSaveBlock_GetHeader,

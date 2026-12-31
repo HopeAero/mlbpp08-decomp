@@ -18,6 +18,8 @@ void *SeasonMessage_DestroyDetails(void *, s32);
 void fn_1_46055C(void);
 s32 SeasonMessageExtraList_Clear(void *);
 void *LifeChoicePanel_New(void *, s32, s32);
+void *SeasonMessageExtraList_Destroy(void *, s32);
+void *IdList_DestroyMember(void *, s32);
 
 #ifdef __cplusplus
 }

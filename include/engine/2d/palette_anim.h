@@ -11,6 +11,10 @@ extern "C" {
 s32 PaletteAnim_Step(void *);
 void *fn_800222A0(void *);
 s32 fn_800224F4(void *);
+void *PaletteAnim_Create(void *);
+s32 PaletteAnim_CopyPalettes(void *);
+void fn_800224D4(void *, s32);
+void fn_800224E4(void *, s32);
 
 #ifdef __cplusplus
 }

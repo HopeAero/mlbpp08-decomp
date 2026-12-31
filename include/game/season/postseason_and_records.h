@@ -86,6 +86,37 @@ void DayEvents_Clear(void *);
 void DayEvents_AddUserFlag(u32 *, u32);
 void DayEvents_AddLeagueFlag(u32 *, u32);
 void *Retirement_CreateTask(void *);
+void BracketScreen_Release(void *);
+void BracketScreen_Build(void *, void *);
+s32 BracketScreen_AreMovesRunning(void *);
+void BracketScreen_StartFades(void *);
+s32 BracketScreen_IsFirstFadeDone(void *);
+s32 BracketScreen_IsSecondFadeDone(void *);
+void BracketScreen_BeginDay(void *);
+void BracketScreen_Refresh(void *, s32);
+u32 BracketScreen_AreSimulatedGamesDone(void *);
+void BracketScreen_SkipSimulation(void *);
+void BracketScreen_ShowStopMark(void *);
+void *PostseasonCheck_Create(void *);
+void Postseason_CloseTiebreaker(void *);
+void Postseason_CheckDivisionSeries(void *);
+void Postseason_CheckChampionships(void *);
+void Postseason_CheckWorldSeries(void *);
+void fn_1_61A828(void *, s32);
+s32 fn_1_61B2EC(void *);
+s32 Record_GetTeam(void *);
+void Record_GetDate(void *, u16 *, u8 *, u8 *);
+s32 Roster_FillEmptySlot(void *, s32, void *);
+void Standings_SortAllTeams(void *, s32);
+s32 Roster_ToSeasonPlayerId(void *, s32);
+void fn_1_61FB24(void *);
+s32 DayEvents_HasAnyUser(void *);
+s32 fn_1_621B04(void *);
+s32 BracketScreen_IsSimulatorIdle(void *);
+void Postseason_IsWildCard(void *, s32);
+void Postseason_StartFirstRound(void *);
+void Postseason_StartChampionships(void *);
+void Postseason_StartWorldSeries(void *);
 
 #ifdef __cplusplus
 }

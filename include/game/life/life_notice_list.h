@@ -11,6 +11,8 @@ extern "C" {
 void *LifeDayAdvance_New(void *);
 void *LifeNightfall_New(void *);
 void *LifeNoticeList_New(void *);
+void LifeNightfall_Start(void *);
+void *LifeAmountInput_New(void *, void *, void *, void *, void *);
 
 #ifdef __cplusplus
 }

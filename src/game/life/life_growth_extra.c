@@ -3,6 +3,7 @@
 #include "engine/memory.h"
 #include "game/life/life_career.h"
 #include "game/life/life_form_panel.h"
+#include "game/season/player_generator.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -43,7 +44,6 @@ typedef struct Unk4A2CB4 {
 typedef struct { u8 b[10]; } Row10;
 typedef struct { u8 b[5]; } Row5;
 extern void *lbl_1_data_13BC70[];
-extern void GrowthPolicy_Create(void*);
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -75,7 +75,7 @@ extern "C" { }
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void **PanelPictureList_At(void *, u32);
+extern void **PanelPictureList_At(void *, void *);
 
 #pragma cplusplus on
 #pragma ppc_iro_level 1
@@ -300,7 +300,7 @@ static inline f32 GetAgeRate489(u8 age, s32 kind) {
     return ageRate489[age - 0x12][kind] / 100.0f;
 }
 /* Tells in which phase of his career a player is: about to improve, at his best, past his peak. */
-s32 LifeGrowth_GetPhase(s32 arg0, s32 arg1) {
+s32 LifeGrowth_GetPhase(u8 arg0, s32 arg1) {
     f32 max = 0.0f;
     f32 v = max;
     s32 i;

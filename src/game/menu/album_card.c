@@ -13,6 +13,7 @@
 #include "game/ui/card_text.h"
 #include "game/ui/number_text.h"
 #include "game/ui/team_logo.h"
+#include "engine/2d/picture_group.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -79,8 +80,6 @@ class VCls4E9A00 { public:
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Load(void *, s32, u32);
-extern void PictureGroup_SetRoot(void *, s32);
 extern void PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
@@ -117,7 +116,7 @@ static inline void initLayer507160(void **slot, void **parent) {
 }
 extern s16 *Layout_GetPlace(s32, s32);
 extern void *Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
+extern void *Picture_Destroy(void *, s32);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -408,7 +407,7 @@ void *AlbumCard_Create(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void *lbl_1_data_141D88[];
-extern "C" void Picture_Destroy(void *, s32);
+extern "C" void *Picture_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 extern "C" void *AlbumCard_Destroy(void *arg0, s32 arg1) {
     struct Obj4E9C0C { virtual void vf08(s32) = 0; };
@@ -891,12 +890,10 @@ void AlbumCard_SetPhoto(char *arg0, s32 arg1, u16 arg2) {
 }
 #pragma cplusplus on
 extern "C" void AlbumCard_PlaceNumber(void *, NumberLayout4EA854, s32);
-extern "C" void NumberText_SetUniformNumber(void *, u16, s32);
-extern "C" void NumberText_AddSymbol(void *, s32);
 extern "C" void NumberText_SetEra(void *, u16, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
-extern "C" Obj4E3F3C *GlyphText_Create(Obj4E3F3C *);
-extern "C" Obj4E3F3C *GlyphText_Destroy(Obj4E3F3C *, s32);
+extern "C" void *GlyphText_Create(void *);
+extern "C" void *GlyphText_Destroy(void *, s32);
 extern "C" u16 *GlyphText_GetString(Obj4E3F3C *);
 #pragma dont_inline off
 /* The value and the number of the n-th place of the card. */
@@ -1134,7 +1131,7 @@ extern "C" void AlbumCard_Refresh(void *arg0) {
 #pragma cplusplus reset
 
 void *GlyphText_AddString(void *arg0, u16 *arg1) {
-    void GlyphText_AppendString();
+    void GlyphText_AppendString(void *, void *);
     GlyphText_AppendString(arg0, arg1);
     return arg0;
 }
@@ -1146,11 +1143,11 @@ void CardText_SetVisible(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Node_DrawEntry(void *);
+extern "C" void Node_DrawChildren(void *);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 #pragma pool_data off
 extern const u8 lbl_1_rodata_2FEB0[512];
 extern const u8 lbl_1_rodata_300B0[464];

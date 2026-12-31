@@ -16,6 +16,8 @@
 #include "game/season/ui/award_display.h"
 #include "game/season/ui/calendar_month.h"
 #include "game/ui/scroll_window.h"
+#include "engine/2d/picture_group.h"
+#include "game/season/player_generator.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -119,7 +121,6 @@ typedef struct L643_Ent { s32 a, b, c, d, e, f, g, h, i; } L643_Ent;
 typedef struct L643_Obj { char pad[0x2FD8]; L643_Ent ent[42]; L643_Ent saved[42]; } L643_Obj;
 extern s32 Season_CalcEventDate(void *, s32, s32);
 extern void SeasonLayout_GetIntegerBounds(void *, s32, u32, u32);
-extern void Layout_LoadPoint(void *, s32, u32);
 #pragma cplusplus on
 class L62EB20_Obj {
 public:
@@ -169,7 +170,7 @@ static inline void *L612A14_Init(void *p) {
     *(s32 *)((u8 *)p + 0xE0) = 0;
     return p;
 }
-extern u8 Season_CountDivisionTeams(void *, s32);
+extern s32 Season_CountDivisionTeams(void *, s32);
 static inline u8 fn_1_slot14(void) { return 0x14; }
 static inline u8 *fn_1_slotGet(u8 slot, s32 a, s32 b) { u8 s = slot; return Standings_GetDivisionRow((void *)s, a, b); }
 static inline void fn_1_62B924_u8(u8 k, s32 a) { Standings_GetLeagueRow((void *)k, a); }
@@ -1230,7 +1231,7 @@ s32 down622458 = 0x40072E88;
 s32 WeekdayPicture_GetFile(void);
 s32 WeekdayPicture_GetPictureId(s32, s32);
 void Window_AddPicture(void *, s32, s32, s32, s32);
-void Window_AddPanelByIds(void *, s32, s32, s32, s32, s32);
+void Window_AddPanelByIds(void *, s32, s32, s32, s32, void *);
 #pragma dont_inline off
 #pragma ppc_iro_level 0
 void CalendarDayGrid_Build(struct S622458 *self) {
@@ -1331,8 +1332,7 @@ void Schedule_Build(void) {
 /* Tells if the real schedule of 2008 can be used: first year and divisions of the original size. */
 s32 Schedule_CanUseOfficial(void) {
     extern s32 Season_IsYearIndex(s32);
-    extern u32 Season_GetDivisionSize(u32, u32);
-    extern u8 Season_CountDivisionTeams(void *, s32);
+    extern s32 Season_CountDivisionTeams(void *, s32);
     u32 i;
     u32 j;
     if (Season_IsYearIndex(0) == 0) {
@@ -1350,9 +1350,9 @@ s32 Schedule_CanUseOfficial(void) {
     return 1;
 }
 
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 void * lbl_1_data_1557B0[34] = {
     0, 0, (void *)CalendarDayGrid_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

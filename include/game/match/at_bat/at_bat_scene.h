@@ -50,6 +50,10 @@ void *AtBatScene_ShowMatchupRecord(s32 *);
 void AtBatScene_ClearPitchHint(void *);
 void AtBatScene_StartWarmUpHelp(u8 *);
 void AtBatScene_SwitchBatterSide(void *);
+void AtBatScene_HideBall(void *);
+void AtBatScene_ShowPitchCount(void *);
+void AtBatScene_ShowBounceDust(void *);
+void *AtBatScene_IsMatchupRecordShown(void *);
 
 #ifdef __cplusplus
 }

@@ -61,6 +61,21 @@ void NumberText_PlaceDigits(void *);
 s32 fn_1_E73B4(s32 *);
 s32 fn_1_E73BC(void *);
 void *fn_1_E73C4(void *);
+void TextField_Build(void *);
+s32 TextField_TypeChar(void *, u16 *);
+s32 TextField_HasText(void *);
+void NumberText_AddSymbol(void *, s32);
+void NumberText_ClearBox(void *);
+void fn_1_E4E10(void *, s32);
+void NumberText_SetRateToFive(void *, u16, s32);
+void NumberText_SetSlugging(void *, u16, s32);
+void NumberText_SetUniformNumber(void *, u16, s32);
+void fn_1_E4000(void *, void *);
+void TextField_ShowCursor(void *, s32);
+s32 Voice_GetExcitedName(s32);
+s32 Voice_GetMainName(s32);
+s32 Voice_GetColorName(s32);
+s32 Voice_GetNameVariant(s32, s32);
 
 #ifdef __cplusplus
 }

@@ -18,24 +18,28 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "game/match/hud/formation_menu.h"
+#include "game/match/match_load.h"
+#include "game/match/menu/match_sub_menu.h"
+#include "game/save/save_jobs.h"
 /* Texts loaded before the page opens, 0 ends the list. */
 const u32 pageTexts_44EA0[2] = { 0x946, 0 };
 /* Pictures of the two plates, 0 ends each list. */
 
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateLeave(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
+extern s32 fn_1_14320(void *);
+extern s32 fn_1_14328(void);
 extern void fn_1_14330(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
@@ -194,12 +198,11 @@ public:
 
 #pragma dont_inline on
 
-void SoundOptions_ApplyFrom(s8 *__restrict arg0);
 
 typedef struct { s32 v[11]; } A6E2FF0;
 void *SoundMenu_Create(void *self_, s32 flag_) {
     void *Blinker_Destroy(void *, s32);
-    extern void Blinker_Create(void *);
+    extern void *Blinker_Create(void *);
     u8 *self = (u8 *)self_;
     u8 flag = flag_;
     MenuScreen_Create(self);
@@ -574,8 +577,6 @@ extern "C" void SoundMenu_Update(Page6E3620 *self) {
 
 typedef struct S6E3E6C { u8 p0[0x293c]; s32 a[11]; s32 b[12]; u8 flag; u8 p1[3]; s32 state; void *obj; u8 p2[0x5944 - 0x29a4]; s32 wait; } S6E3E6C;
 void SoundMenu_UpdateSave(u8 *arg0) {
-    s32 SavePort_IsBusy();
-    s32 MainSavePort_StartWrite();
     S6E3E6C *self = (S6E3E6C *)arg0;
     switch (self->state) {
     case 0:
@@ -642,8 +643,6 @@ extern "C" void SoundMenu_HideCursor(u8 *arg0) {
 #pragma cplusplus reset
 
 void SoundMenu_PlayConfirmChime(void) {
-    M2C_UNK MatchSub_PlayConfirmChime();
-    s32 MatchLoad_Get();
     if (MatchLoad_Get() != 0) {
         MatchSub_PlayConfirmChime();
     }

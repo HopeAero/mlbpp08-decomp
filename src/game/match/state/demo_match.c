@@ -24,6 +24,11 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/picture_model.h"
+#include "engine/gfx/camera.h"
+#include "engine/system/sound.h"
+#include "game/match/hud/edge_marks.h"
+#include "game/menu/ability_plate.h"
+#include "game/menu/name_keyboard.h"
 #pragma cplusplus on
 struct V716F34 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14(s32); };
 #pragma cplusplus reset
@@ -46,7 +51,6 @@ static inline int Ready7537B4(u8 *p) {
     return a && b;
 }
 
-void Scene_RequestChange(void *, s32);
 #pragma cplusplus on
 class V77499C {
 public:
@@ -104,13 +108,12 @@ static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 
 extern void Fade_SetColor(s32, s32, s32);
-extern void Fade_StartTo(f32);
+extern s32 Fade_StartTo(f32);
 
 extern s32 fn_1_8B374(void *);
 
-void Scene_RequestNoHistory(void *, long);
 
-extern void *Picture_Create(void);
+extern void *Picture_Create(void *);
 extern void Picture_Load(void *, s32, void *);
 extern void Fade_UncoverFrom(s32, s32, s32, s32);
 extern s32 Input_IsFinishPressed(s32);
@@ -184,11 +187,10 @@ struct Title_7150A0 {
     Text_7150A0 *message;       /* 0x1240 */
 };
 extern "C" {
-void Picture_Destroy(void *, s32);
+void *Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
-void fn_80061910(s32);
 void Fade_SetColor(s32, s32, s32);
-void Fade_StartTo(f32);
+s32 Fade_StartTo(f32);
 s32 Scene_GetPrevious(void *);
 void Input_SetControllerType(s32, s32);
 extern void *lbl_1_data_167B94[];
@@ -246,9 +248,8 @@ extern "C" void *fn_1_7150A0(void *arg0) {
 #pragma cplusplus on
 extern "C" {
 void __destroy_arr(void *, void *, s32, s32);
-void StepState_Destroy(void *, s32);
+s32 *StepState_Destroy(void *, s32);
 void Camera_Destroy(void *, s32);
-void ScreenBase_Destroy(void *, s32);
 }
 extern "C" void *fn_1_715254(Title_7150A0 *self, s32 arg1) {
     if (self != 0) {
@@ -336,7 +337,6 @@ void fn_1_71552C(void) { Scene_AreFilesLoaded(Scene_GetManager()); }
 void fn_1_715550(u8 *arg0) {
     extern void *Math_SetVec4(f32 *, f32, f32, f32);
     extern void Fade_UncoverFrom(s32, s32, s32, s32);
-    extern void Camera_SetLookAt(void *, void *, void *, void *);
     extern void Camera_SetFov(void *, f32);
     extern void TitleScreen_BuildParts(void *);
     extern void fn_1_717030(void *);
@@ -376,7 +376,7 @@ void *PadManager_GetRemote(void *, s32);
 void ***PadManager_GetGcPad(void *, s32);
 s32 MergedPad_IsGcPadConnected(void *);
 s32 Remote_GetDeviceKind(void *);
-void ModeLoader_Get(void);
+void *ModeLoader_Get(void);
 void fn_1_AC040(void);
 void fn_1_AC050(void);
 u32 Engine_GetFrameCount(void);
@@ -392,13 +392,12 @@ static inline void blink_715698(Title_7150A0 *self, s32 period, s32 on) {
     self->blink = frame;
     self->pressStart.setVisible(frame < on);
 }
-extern "C" void ScreenBase_ForgetChild(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_OpenSheet(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_WaitFiles(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_OpenSheet(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_WaitFiles(void *);
 extern "C" void fn_1_715698(Title_7150A0 *self);
 extern "C" void fn_1_715C84(Title_7150A0 *self);
 extern "C" void fn_1_715D44(u8 *arg0);
@@ -529,7 +528,6 @@ extern "C" void fn_1_715698(Title_7150A0 *self) {
 extern int Fade_IsRunning();
 #pragma cplusplus on
 #pragma cplusplus on
-extern "C" void Scene_RequestChange(void *, s32);
 extern "C" u8 *gGameState;
 /* The title is over: leaves the demo's settings and goes on once the screen is dark. */
 extern "C" void fn_1_715C84(Title_7150A0 *self) {
@@ -705,7 +703,6 @@ struct Play_71649C {
 };
 extern "C" {
 u8 *Text_GetLanguage(void);
-u8 Team_GetHomeStadium(u8);
 void Match_BuildMlbTeam(s32, s32);
 s32 Lineup_GetMinorPitcherCount(u8);
 s32 Lineup_GetActiveCount(u8);

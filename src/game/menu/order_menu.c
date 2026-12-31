@@ -20,18 +20,20 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 
 extern const s32 lbl_1_rodata_EBB0[];
 s32 Match_GetGameMode(void);
 s32 Match_GetControlMode(void);
 void __construct_array(void *, void *, void *, s32, s32);
-void ListCursor_Create(void *);
+void *ListCursor_Create(void *);
 void *fn_1_1B450(void *);
 void LineupMenuFlags_SetHeader(void *, s32);
 void LineupMenuFlags_SetControlTag(void *, s32);
 void OrderMenu_SetFielderLocked(void *, s32);
 void OrderMenu_SetPitcherLocked(u8 *, u8);
-void ListCursor_Destroy(void *, s32);
+void *ListCursor_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void *OrderMenuTab_Destroy(void *, s32);
 void *OrderMenuTab_Create(void *);
@@ -67,7 +69,7 @@ extern "C" void *PlayerRow_GetFormIcon(void *);
 #pragma cplusplus reset
 void Screen_AddHelpLabel(void *, s32, s32, s32);
 s32 Match_IsLifeMode(void);
-s32 Input_GetControllerType(s32);
+u32 Input_GetControllerType(s32);
 s32 Match_GetMenuSide(void);
 void Match_SwitchMenuSide(void);
 void MenuScreen_Refresh(void *);
@@ -151,7 +153,6 @@ public:
 #pragma opt_lifetimes reset
 
 #pragma dont_inline reset
-extern void Math_ClearVec4(void *);
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
 #pragma opt_dead_assignments off
@@ -331,28 +332,28 @@ void OrderMenu_LoadFiles(void *arg0) {
 
 #pragma cplusplus on
 extern "C" s32 OrderMenu_IsMinorsTabVisible(u8 *arg0);
-extern "C" void LineupMenu_BuildParts(void);
-extern "C" void Screen_GoToNextScene(void);
+extern "C" void LineupMenu_BuildParts(void *);
+extern "C" void Screen_GoToNextScene(void *);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14340(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_Resume(void);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void LineupMenu_UpdateSheet(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_Resume(void *);
 extern "C" void fn_1_14348(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_17308(void);
+extern "C" void fn_1_17308(void *);
 extern "C" void fn_1_14338(void);
 extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void LineupMenu_GetTeam(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" void *fn_1_10CA0(void *);
+extern "C" u8 LineupMenu_GetTeam(void *);
 /* Pictures and layouts of this screen. */
 u32 backPicture_18AD0 = 0x40028CF8;
 static u32 titlePicture = 0x40028860;
@@ -581,7 +582,7 @@ extern "C" s32 OrderMenu_GoBack(UnkF523C *arg0) {
 }
 #pragma cplusplus reset
 s32 LineupMenu_GetButtonPicture();
-s32 ListCursor_InitLine();
+void ListCursor_InitLine(void *, s32, s32, s32);
 #pragma cplusplus on
 
 #pragma dont_inline on
@@ -620,7 +621,6 @@ struct DF52F4 {
     u8 menu[1];
 };
 extern "C" {
-void Layout_LoadPoint(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
 void *LineupColumn_New(void *, void *, s32, s32);
 s32 Match_IsDhUsed(void);
@@ -1107,28 +1107,28 @@ extern "C" s32 OrderMenu_IsCpuSide(UnkF668C *arg0) {
 
 const f32 lbl_1_rodata_EBF0[4] = { 214.0f, 139.0f, 465.0f, 390.0f };
 
-extern void Screen_ForgetChild(void);
-extern void Screen_RunState(void);
-extern void Screen_WaitFiles(void);
-extern void Screen_UpdateLeave(void);
-extern void LineupMenu_UpdateSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_Suspend(void);
-extern void Screen_Resume(void);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_RunState(void *);
+extern void Screen_WaitFiles(void *);
+extern void Screen_UpdateLeave(void *);
+extern void LineupMenu_UpdateSheet(void *);
+extern void Screen_EndSheet(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_Resume(void *);
 extern void fn_1_14348(void);
 extern void fn_1_14344(void);
 extern void fn_1_14340(void);
 extern void fn_1_1433C(void);
-extern void fn_1_17308(void);
+extern void fn_1_17308(void *);
 extern void fn_1_14338(void);
 extern void fn_1_14334(void);
 extern void fn_1_14330(void);
-extern void fn_1_14320(void);
-extern void Screen_GoToNextScene(void);
-extern void fn_1_10CA0(void);
-extern void LineupMenu_BuildParts(void);
-extern void LineupMenu_GetTeam(void);
+extern s32 fn_1_14320(void *);
+extern void Screen_GoToNextScene(void *);
+extern void *fn_1_10CA0(void *);
+extern void LineupMenu_BuildParts(void *);
+extern u8 LineupMenu_GetTeam(void *);
 
 void *lbl_1_data_18AF0[86] = {
     0, 0, (void *)OrderMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState, (void

@@ -33,6 +33,10 @@ void PlayerOffers_AddTeamOffer(void *, void *, s32);
 void OfferRowList_Begin(void *, u32);
 void *OfferRowIter_Get(void *);
 void PlayerOffers_Accept(void *, void *);
+void *TraitRuleCheck_Create(void *);
+s32 RosterRow_HasNewTeam(void *);
+void RosterRow_SetOfferingTeam(void *, s32, s32);
+void *PlayerOffers_Create(void *);
 
 #ifdef __cplusplus
 }

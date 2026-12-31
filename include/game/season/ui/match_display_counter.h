@@ -10,6 +10,8 @@ extern "C" {
 
 void MatchDisplayCounter_StartCount(void *, void *, void *, s32);
 void MatchDisplayCounter_IsRunning(void);
+s32 MatchDisplayCounter_Advance(void *);
+void MatchDisplayCounter_SetUsesCommas(void *, s32);
 
 #ifdef __cplusplus
 }

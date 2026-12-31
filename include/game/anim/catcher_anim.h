@@ -16,6 +16,10 @@ f32 CatcherAnim_GetGloveSide(void *);
 void CatcherAnim_SetGloveHeight(void *, f32);
 void *PitcherAnim_Create(void *);
 s32 PitcherAnim_Destroy(s32, s32);
+void CatcherAnim_Update(void *);
+void CatcherAnim_SetModel(void *, void *, void *);
+f32 CatcherAnim_GetGloveHeight(void *);
+s32 CatcherAnim_Start(void *, s32);
 
 #ifdef __cplusplus
 }

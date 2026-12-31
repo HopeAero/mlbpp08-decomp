@@ -5,6 +5,7 @@
 #include "game/anim/batter_anim.h"
 #include "game/profile/profile_match.h"
 #include "game/sound/commentary_queue.h"
+#include "game/model/model.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -110,7 +111,7 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
     if (Unk153C98_changed(a) || Unk153C98_level(a, a->index + 1) != step) return 0;
     return 1;
 }
-extern int Anim_Advance(void *, int, int, int, float);
+extern s32 Anim_Advance(void *, s32, s32, s32, f32);
 extern const f32 lbl_1_rodata_12BF0;
 #pragma cplusplus on
 struct S115E10Obj { void f(); };
@@ -136,14 +137,11 @@ static inline void S115E10_call(S115E10 *p) {
 #pragma cplusplus reset
 typedef struct Seq14252C { u8 pad0[4]; void *anim; u8 pad8[4]; void *model; void *motions; s32 zone; s32 gloveSide; u8 pad1C[0x14]; s32 count[3]; s32 index; } Seq14252C;
 extern void Anim_StartMotion(void *, s32, s32, s32, s32);
-extern void PlateModel_NoteMotion(void *, s32, s32, s32, s32);
 typedef struct Unk11BCFC { u8 pad0[4]; void *anim; u8 pad8[0x34 - 8]; s32 counts[3]; s32 idx; } Unk11BCFC;
 typedef struct Unk133ACC { u8 pad0[4]; void *anim; u8 pad8[4]; void *model; void *motions; u8 pad14[0xC]; s32 motion; s32 nextMotion; u8 pad28[0xC]; s32 count[3]; s32 index; } Unk133ACC;
 typedef struct Unk133160 { u8 pad0[4]; void *anim; u8 pad8[4]; void *model; void *motions; u8 pad14[0xC]; s32 motion; s32 nextMotion; u8 pad28[4]; u8 unk2C; u8 pad2D[7]; s32 count[3]; s32 index; } Unk133160;
 
 typedef struct Seq1335E8 { u8 pad0[4]; void *anim; u8 pad8[4]; void *model; void *motions; u8 pad14[0xC]; s32 motion; s32 nextMotion; u8 pad28[0xC]; s32 count[3]; s32 index; } Seq1335E8;
-extern s32 CatcherMotions_GetFile(void *);
-extern void Anim_UpdateBlend(void *, s32);
 extern u8 lbl_1_data_1D220[];
 #pragma cplusplus on
 class SeqOwner { public: u8 pad0; };
@@ -787,7 +785,7 @@ typedef struct BitPacker8300 {
 /* What the player model is doing: the request, and the step and sub-step it starts with. */
 struct Req1327D0 { u8 pad0[0x24]; u32 nextMotion; u8 pad28[0x10]; s32 step; s32 sub; };
 /* Asks the catcher for one of his 33 motions: rest, sign, reach, catch, block, throw. */
-s32 CatcherAnim_Start(struct Req1327D0 *arg0, u32 arg1) {
+s32 CatcherAnim_Start(struct Req1327D0 *arg0, s32 arg1) {
     switch (arg1) {
     case 0: arg0->step = 1; arg0->sub = 0; break;
     case 1: arg0->step = 2; arg0->sub = 0; break;
@@ -1581,9 +1579,6 @@ extern "C" void CatcherAnim_RunReach(StepRun *arg0) {
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-void PlateModel_NoteFourMotions(void *, s32, u16, s32, u16, s32, u16, s32, u16, s32);
-void Anim_SetFourWayShare(void *, f32);
-void Anim_SetFourWayCross(void *, f32);
 /* A player: its model, whether it uses the other hand, the bat or glove it holds, its motions, the stance and how far the four motions are mixed. */
 struct Play_134DF8 { s32 vt; void *anim; s32 mirrored; void *model; void *motions; u32 zone; f32 gloveSide; f32 gloveHeight; s32 motion; s32 nextMotion; s32 unk28; u8 flag; u8 pad2D[7]; s32 count[3]; s32 index; };
 /* Mixes the four corners of a zone so that the glove goes to the exact point. */

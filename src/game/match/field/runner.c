@@ -14,6 +14,14 @@
 #include "game/menu/ability_plate.h"
 #include "game/model/model.h"
 #include "game/sound/commentary_task.h"
+#include "engine/system/sound.h"
+#include "game/anim/anim.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/match/decision.h"
+#include "game/match/field/fielder.h"
+#include "game/match/match_plate_appearance.h"
+#include "game/match/match_setup.h"
+#include "game/match/play_camera.h"
 /* the play: fielders and runners (same layout as in fn_1_3F137C's file) */
 struct Fielder_3DFF54;
 typedef struct Runner_3DFF54 {
@@ -405,11 +413,10 @@ extern u8 *gMatch;
 extern u8 *gCurrentRunner;
 extern void Runner_WatchBall(void);
 extern void Coach_LookAtBatter(void);
-extern void Coach_PlayIdleMotion(u8);
 extern void (*gRunnerOnBaseSteps[])(void);
 extern void Runner_TouchHome();
 extern s32 PlayScene_IsRunnerMotionDone(void *, s32);
-extern void PlayScene_IsHomeArrivalDone(void *);
+extern s32 PlayScene_IsHomeArrivalDone(void *);
 extern void PlayScene_PrepareHomeRunScene(void *, s32);
 extern void PlayScene_SetRunnerMotion(void *, s32, s32);
 extern void PlayScene_SetCoachMotion(void *, s32, s32);
@@ -1303,7 +1310,7 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 extern u8 *gField;
 extern void *gStadium;
 
-extern u8 Math_GetEighth();
+extern u8 Math_GetEighth(u16);
 
 extern f32 umpireGoalB[4][2];
 extern f32 umpireGoalA[4][2];
@@ -1358,7 +1365,6 @@ static inline void *fn_1_3D248C_Player(int i) {
 }
 
 static inline void fn_1_3D248C_Seek(unsigned char *w, int i) {
-    void Anim_SetShare(void *, float);
     Anim_SetShare((unsigned char *)fn_1_3D248C_Player(i) + 0x250, *(float *)(w + i * 0x150 + 0x3d0));
 }
 
@@ -1579,7 +1585,7 @@ static inline s32 isNextBaseTaken(void) {
 
 /* Handles every runner, the batter and the base coaches for one frame. */
 void Bases_Update(void) {
-    extern u8 Math_GetEighth();
+    extern u8 Math_GetEighth(u16);
     extern f32 Play_GetRunnerFrame(void);
     extern void Bases_CalcBallDistance(void);
     extern void Runner_Update(u32);
@@ -1820,7 +1826,6 @@ void Runner_LeaveBase(void) {
 
 /* A runner going forward brakes and turns round to go back to the base behind. */
 void Runner_TurnToReturn(void) {
-    extern void Runner_PlayBrakeMotion(u8);
     extern void Runner_RaiseStopDust(f32, f32);
     extern void Runner_AddTurnDelay(void);
     *(s16 *)(gCurrentRunner + 0x1C) = Math_GetDirTo(*(f32 *)(gCurrentRunner + 4), *(f32 *)(gCurrentRunner + 8), gBasePositions[(s8)gCurrentRunner[0x2E] >> 1][0], gBasePositions[(s8)gCurrentRunner[0x2E] >> 1][1]);
@@ -1887,7 +1892,6 @@ void Runner_StartReturn(void) {
 void Runner_TurnToAdvance(void) {
     extern s32 Math_GetDirTo(f32, f32, f32, f32);
     extern void Runner_AddTurnDelay(void);
-    extern void Runner_PlayBrakeMotion(u8);
     extern void Runner_RaiseStopDust(f32, f32);
     runner_3DFF54->goal = Math_GetDirTo(runner_3DFF54->x, runner_3DFF54->z, gBasePositions[(runner_3DFF54->from >> 1) + 1][0], gBasePositions[(runner_3DFF54->from >> 1) + 1][1]);
     switch (runner_3DFF54->startLevel) {
@@ -2043,7 +2047,6 @@ void Runner_UpdateRunToFirst(void) {
     extern void Runner_LowerHead(void);
     extern u32 Traits_GetHeadfirstSlide(void *);
     extern void CommentaryTask_CallHeadfirstSlide(void *);
-    extern void CommentaryTask_SetBigMoment(void *);
     extern void Runner_RollInjury(s32, s32);
     extern void Runner_UpdateRun(void);
     if (runner_3DFF54->startLevel <= 1) {
@@ -2197,7 +2200,6 @@ void Runner_UpdateTurnToAdvance(void) {
         gCurrentRunner[1]++;
     }
 }
-extern void Runner_PlayBrakeMotion(u8);
 extern s32 Math_GetDirTo(f32, f32, f32, f32);
 extern void Runner_SetDir(u32, u32);
 #pragma dont_inline off
@@ -2415,7 +2417,6 @@ void Runner_UpdateAdvanceRun(void) {
 #pragma dont_inline reset
 #pragma function_align reset
 extern void Runner_TouchNextBase(void);
-extern void Fielder_KnockDownByCollision(u8);
 #pragma dont_inline off
 static inline void arrive_3E2390(void) {
     if (!taken_3E0DA4() || runner_3DFF54->flags >= 0) {
@@ -2541,7 +2542,6 @@ static inline s8 state_3E29D0(void) {
 }
 /* Asks for a special camera when a runner is about to reach a base or score. */
 void Runner_RequestCamera(void) {
-    extern void *PlayCamera_RequestShot(void *, s32);
     extern u8 *Ballpark_GetStadium(void);
     u8 first = first_3E29D0();
     if (first == 0 && field_3DFF54->nowRunner == 0 && field_3DFF54->bounces != 0 && field_3DFF54->bounces != field_3DFF54->unk31FF && field_3DFF54->unk6 != 0 && field_3DFF54->chosen >= 7) {
@@ -2566,7 +2566,7 @@ void Runner_SteerToNextBase(void) {
     extern s16 Math_WrapWholeDegrees(s16);
     extern s32 Math_GetDirTo(f32, f32, f32, f32);
     extern void Math_SubtractFromAngle(u16 *, s32);
-    extern void Math_AddToAngle(u16 *, u16);
+    extern void Math_AddToAngle(u16 *, s32);
     extern void Runner_CalcSpeed(u8);
     f32 x, z;
     u16 turn;
@@ -2735,7 +2735,6 @@ void Runner_UpdateReturnRun(void) {
     extern void Runner_WatchBall(void);
     extern void Runner_LookWhereRunning(void);
     extern s32 Runner_IsToldToAdvance(void);
-    extern void Runner_PlayBrakeMotion(u8);
     extern void Runner_TurnToAdvance(void);
     extern u8 Bases_IsPointOnBase(u8, f32, f32);
     extern void Runner_TouchPreviousBase(void);
@@ -2962,7 +2961,7 @@ void Runner_UpdateOnBase(void) {
 /* a runner waiting on his base turns to the next one */
 void Runner_TurnToNextBase(void) {
     extern s32 Traits_HasOwnManner(void *);
-    extern u8 Math_GetEighth();
+    extern u8 Math_GetEighth(u16);
     extern s16 Math_WrapWholeDegrees(s16);
     extern s32 Math_GetDirTo(f32, f32, f32, f32);
     extern void Math_AddToUnsignedAngle(u16 *, s16);
@@ -3401,7 +3400,7 @@ void Runner_UpdateOverrunFirst(void) {
     extern s32 Math_GetDirTo(f32, f32, f32, f32);
     extern void Math_SubtractFromAngle(u16 *, s32);
     extern void Runner_CalcSpeed(u8);
-    extern void Math_AddToAngle(u16 *, u16);
+    extern void Math_AddToAngle(u16 *, s32);
     extern void Runner_Move(f32);
     extern u8 Bases_IsNearStandingSpot(u8, f32, f32);
     extern void Runner_SettleOnBase(void);
@@ -3659,7 +3658,7 @@ void Runner_UpdateWalkToDugout(void) {
     extern s16 Math_WrapWholeDegrees(s16);
     extern void Math_SubtractFromAngle(u16 *, s32);
     extern void Runner_CalcSpeed(u8);
-    extern void Math_AddToAngle(u16 *, u16);
+    extern void Math_AddToAngle(u16 *, s32);
     extern void Runner_UpdateRun(void);
     extern u8 Math_ArePointsClose(f32, f32, f32, f32);
     f32 x, z;
@@ -3754,7 +3753,7 @@ void Runner_UpdateStartWalkOff(void) {
     extern s16 Math_WrapWholeDegrees(s16);
     extern void Math_SubtractFromAngle(u16 *, s32);
     extern void Runner_CalcSpeed(u8);
-    extern void Math_AddToAngle(u16 *, u16);
+    extern void Math_AddToAngle(u16 *, s32);
     extern void Runner_UpdateRun(void);
     extern void Runner_UpdateWalkOffMotion(s32);
     u16 turn;
@@ -3816,7 +3815,7 @@ static inline void mark_3E69C4(void) {
     }
 }
 /* a runner falls while running in the direction arg0 (eighths of a turn) */
-void Runner_StartFall(s32 arg0) {
+void Runner_StartFall(u8 arg0) {
     extern void Sound_PlayForBatter(s32);
     extern void Runner_ShowHurtMark(s32);
     extern void Runner_SetDir(u32, u32);
@@ -3874,9 +3873,6 @@ void Coach_Update(void) {
     gCoachSteps[gCurrentRunner[1]]();
 }
 
-extern void Coach_PlayClosePlaySign(u8);
-extern void Coach_PlayWaveHomeSign(u8);
-extern void Coach_PlayHomeRunSign(u8);
 /* A base coach watches the play and makes his sign when there is something to tell; at third he waves the runner
    home. */
 void Coach_UpdateWatch(void) {
@@ -4459,7 +4455,6 @@ static inline void pose_3E848C(s32 i) {
 }
 /* gets ready the runner who starts on base arg0 */
 void Runner_InitOnBase(u8 arg0) {
-    extern void Traits_CopyFromPlayer(void *, void *);
     extern void Traits_Destroy(void *, s32);
     extern void fn_1_3DCCA0(int);
     extern void Runner_UpdateOrders(s32);
@@ -4535,7 +4530,6 @@ static inline void look_3E8710(f32 x, f32 z) {
 }
 /* the batter becomes a runner */
 void Runner_InitBatterRun(void) {
-    extern void Traits_CopyFromPlayer(void *, void *);
     extern void Traits_Destroy(void *, s32);
     extern void fn_1_3DCCBC(void);
     extern void Runner_SetBatterStartDelay(s32);
@@ -5368,7 +5362,6 @@ void Runner_SetBatterStartDelay(s32 n) {
 #pragma dont_inline off
 /* gets the batter ready to run, as runner arg0 */
 void Runner_InitPracticeRunner(u8 arg0) {
-    extern void Traits_CopyFromPlayer(void *, void *);
     extern void Traits_Destroy(void *, s32);
     extern void fn_1_3DCCA0(int);
     extern void Runner_SetBatterStartDelay(s32);
@@ -5426,7 +5419,7 @@ void Runner_TryAddPracticeRunner(void) {
     }
 }
 #pragma pop
-extern void Hud_StartHitSign(s32);
+extern void Hud_StartHitSign(u8);
 #pragma dont_inline off
 typedef struct Hit_3EBA8C {
     u8 done;
@@ -5647,15 +5640,10 @@ static inline void close_3EC2B4(void) {
 void Runner_SetOut(u32 arg0) {
     extern void Umpire_ShowOutSign(s32);
     extern void Play_RecordPutout(void);
-    extern void SuccessMatch_ChangeOwnOutCount(s32, s32);
-    extern void SuccessMatch_CountOwnOut(void);
     extern void Announcer_CallOuts(void *);
-    extern void Announcer_CallSituation(void);
-    extern void Pitcher_CountOut(void);
     extern s32 Play_AnnounceBuntOut(u32);
     extern void CommentaryTask_CallForceOut(void *);
     extern void CommentaryTask_CallBatterOutByRule(void *);
-    extern void Sound_Post(s32);
     extern void CommentaryTask_CallPickoffAtFirst(void *);
     extern void CommentaryTask_CallPickoffAtSecond(void *);
     extern void CommentaryTask_CallPickoffAtThird(void *);
@@ -6268,7 +6256,6 @@ void Runner_UpdateRun(void) {
 #pragma dont_inline off
 /* the ball is in play: the runners who are forced have to go on */
 void Bases_UpdateForces(void) {
-    extern void *PlayCamera_RequestShot(void *, s32);
     extern u8 *Ballpark_GetStadium(void);
     extern void Play_DecideHitOrError(void);
     u32 i;
@@ -6444,7 +6431,7 @@ static inline void vacate_3EE6D4(u8 i) {
     }
 }
 /* a home run: the batter goes round the bases in the scene */
-void Runner_StartHomeRunTrot(void) {
+void Runner_StartHomeRunTrot(void *arg0) {
     extern void PlayScene_PrepareHomeRunScene(void *, s32);
     extern s32 Play_GetHomeRunImportance(void);
     extern s32 Random_GetBelow_8005F600(s32);
@@ -6508,7 +6495,7 @@ static inline void vacate_3EE8C8(u8 i) {
     }
 }
 /* Next part of the home run scene: the batter meets the third-base coach. */
-void Runner_StartHomeRunThirdBase(void) {
+void Runner_StartHomeRunThirdBase(void *arg0) {
     extern void PlayScene_PrepareHomeRunScene(void *, s32);
     extern void PlayScene_SetRunnerMotion(void *, s32, s32);
     s32 i;

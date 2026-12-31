@@ -7,6 +7,8 @@
 #include "unk8003E330.h"
 #include "pair.h"
 #include "game/roster/pitch_chart.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 typedef struct D8008_Node {
     u8 pad0[0x8];
     s32 unk8;
@@ -23,8 +25,6 @@ typedef struct {
 extern void *lbl_1_data_15F308[];
 void *OfficeCalendarActionMap_Init(void *arg0);
 void *OfficeCalendarActionMap_RemoveAll(void *arg0);
-void Math_ClearVec4(f32 *);
-void Layout_LoadPoint(void *, s32, s32);
 extern u32 lbl_1_data_15F304;
 extern s32 Pane_SetPos(void *);
 void OfficeCalendarActionIcons_RefreshArtwork(u8 *arg0);
@@ -100,9 +100,9 @@ int OfficeCalendarActionIcons_Build(u8 *arg0, void *arg1);
 
 extern void *OfficeCalendarActionIcons_Destroy(u8 *arg0, s32 arg1);
 extern void *OfficeCalendarActionMap_Destroy(void *arg0, int arg1);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -132,7 +132,6 @@ void *OfficeCalendarActionIcons_Init(u8 *arg0, void *arg1) {
 /* Releases the calendar icon panel's controls and action code map. */
 extern "C" void *OfficeCalendarActionIcons_Destroy(u8 *arg0, s32 arg1) {
     extern void *OfficeCalendarActionMap_Destroy(void *, int);
-    extern void Pane_Destroy(void *, int);
     if (arg0 != 0) {
         VObj08 *a = *(VObj08 **)(arg0 + 0xE0);
         *(void **)arg0 = ((u8 *)lbl_1_data_15F308);
@@ -198,7 +197,7 @@ void OfficeCalendarActionIcons_AddAction(u8 *arg0, s32 arg1) {
 }
 
 /* Passes the new position to the calendar action panel child. */
-void OfficeCalendarActionIcons_SetPanelPosition(u8 *arg0) {
+void OfficeCalendarActionIcons_SetPanelPosition(u8 *arg0, void *arg1) {
     void *p = *(void **)(arg0 + 0xDC);
     if (p != 0) {
         Pane_SetPos(p);
@@ -266,8 +265,6 @@ int *OfficeCalendarActionMap_CursorAdvance(int *arg0) {
     return arg0;
 }
 
-void Math_ClearVec4(f32 *);
-void Layout_LoadPoint(void *, s32, s32);
 /* Computes vertical spacing between action icons from layout coordinates. */
 f32 OfficeCalendarActionIcons_GetIconSpacing(void) {
     f32 a[4] __attribute__((aligned(16)));

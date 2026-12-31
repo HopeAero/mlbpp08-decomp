@@ -22,6 +22,7 @@
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
+#include "game/menu/team_picker.h"
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
@@ -33,7 +34,7 @@ struct Ptmf444AF4 {
 };
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
-extern void NumberText_SetEra(void *, s32, s32);
+extern void NumberText_SetEra(void *, u16, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern s32 TeamFigure_IsPlain(void *);
 extern s32 TeamFigure_IsWorst(void *);
@@ -48,7 +49,6 @@ extern void *Screen_GetLayer(void *, s32);
 extern void SeasonStandingsMenu_ShowSelectedStandingsView(void *, s32);
 extern void fn_1_17308(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void TeamFigureList_Destroy(void *, s32);
 extern void *SeasonStandingsMenu_Create(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void fn_1_14348(void *);
@@ -464,7 +464,7 @@ void SeasonStandingsMenu_Build(u8 *self) {
     void SeasonStandingsMenu_FillPitchingRows(void *arg0);
     void SeasonStandingsMenu_FillBattingRows(void *arg0);
     void SeasonStandingsMenu_SetStep(void *arg0, s32 arg1);
-    s32 Season_GetLastSeasonIndex();
+    s32 Season_GetLastSeasonIndex(void *);
     u32 i;
     u32 j;
     SeasonScreen_Build(self);
@@ -604,8 +604,8 @@ struct Obj_5690A8 {
 };
 extern "C" {
 void TeamFigureList_Fill(void *, s32, void *, s32);
-s32 StandingsRow_GetTeam(s32 *);
-void *TeamFigureRow_GetFigure(void *, s32);
+s32 StandingsRow_GetTeam(void *);
+u8 *TeamFigureRow_GetFigure(void *, s32);
 void SeasonStandingsMenu_DrawBattingFigures(u8 *arg0, void *arg1, s32 arg2, s32 arg3);
 }
 #pragma dont_inline on
@@ -885,21 +885,20 @@ void *Picture_AddFromFile(void *, s32, s32, s32);
 void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
 void NumberText_SetAlign(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
-void TeamPicker_SetPos(void *, void *);
 }
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void fn_1_10CA0(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);

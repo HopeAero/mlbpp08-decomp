@@ -27,6 +27,7 @@ void FlipSprite_SetBillboard(void *, s32);
 void *FlipSprite_Init(void *);
 void DepthClear_SetTop(void *, f32);
 void DepthClear_SetBottom(void *, f32);
+void FlipSprite_Show(void *, s32);
 
 #ifdef __cplusplus
 }

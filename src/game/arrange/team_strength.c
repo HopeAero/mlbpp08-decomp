@@ -238,7 +238,7 @@ extern "C" void TeamStrength_CalcClub(u8 *self)
 #pragma inline_max_total_size(40000)
 #pragma always_inline on
 extern "C" {  
- s32 Traits_GetPitcherRole(void *); u8 *Arrange_GetTeam(void *); void TeamStrength_CalcAverages(struct Out3BD50 *, u8 *, u8 *, s32, u8 *, s32); }
+ u32 Traits_GetPitcherRole(void *); u8 *Arrange_GetTeam(void *); void TeamStrength_CalcAverages(struct Out3BD50 *, u8 *, u8 *, s32, u8 *, s32); }
 struct Ent3B500 { u8 id, pos, x; };
 struct Team3B500 { u8 pad0[3]; Ent3B500 a[9]; Ent3B500 b[9]; u8 pad39[0x7C - 0x39]; Rec3ACFC players[40]; };
 static inline s32 Valid3B500(Rec3ACFC *r)

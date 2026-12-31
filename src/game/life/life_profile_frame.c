@@ -14,6 +14,8 @@
 #include "game/roster/player_card.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -72,9 +74,7 @@ extern void LifeProfileFrame_BuildPanel(void *);
 extern void LifeProfileFrame_BuildPicture(void *);
 extern void LifeProfileFrame_BuildData(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Layout_LoadPoint(f32 *, s32, s32);
-extern void Math_ClearVec4(void *);
-extern s32 Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 
 // The sequence data precedes five nonvirtual member-function descriptors.
 #pragma force_active on
@@ -394,9 +394,8 @@ u16 PackedPlayer_GetBirthYear(void *);
 u16 PackedPlayer_GetBirthMonth(void *);
 u16 PackedPlayer_GetBirthDay(void *);
 s32 ShopItem_GetNamePicture(s32);
-void *ShopItem_Get(s32);
+void *ShopItem_Get(u32);
 void NumberText_SetValue(void *, s32, s32, s32);
-void NumberText_SetUniformNumber(void *, s32, s32);
 void NumberText_SetSymbol(void *, s32);
 }
 /* the profile panel (the names of its parts are guesses from the player data they show) */
@@ -601,8 +600,8 @@ extern "C" void LifeProfileFrame_BuildData(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_13D018[16] = {
     0, 0, (void *)LifeProfileFrame_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

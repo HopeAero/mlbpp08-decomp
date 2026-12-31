@@ -11,6 +11,7 @@
 #include "game/practice/batting_practice_mode.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "game/match/hud/lineup_intro_colors.h"
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 
@@ -248,7 +249,6 @@ void LineupIntro_UpdateIn(char *arg0);
 void fn_1_C4788(char *arg0);
 void LineupIntro_UpdateOut(char *arg0);
 void LineupIntro_DrawTeam(char *arg0);
-void LineupIntro_DrawPlayers(char *arg0);
 /* Runs the present step of the board of the line-up. */
 void LineupIntro_Update(char *arg0) {
     switch (*(int *)(arg0 + 0x3C)) {

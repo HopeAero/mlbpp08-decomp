@@ -13,6 +13,8 @@ void fn_1_A3CB4(void);
 void *ScorePanel_New(void *);
 void fn_1_A4334(void *, s16);
 void ScorePanel_Hide(void *);
+void InjuryBanner_ShowResult(void *, void *, s32, void *);
+void *InningBreakBoard_New(void *, void *);
 
 #ifdef __cplusplus
 }

@@ -27,6 +27,12 @@
 #include "game/season/season_data_base.h"
 #include "game/sound/commentary.h"
 #include "game/sound/commentary_facts.h"
+#include "game/match/field/fielder.h"
+#include "game/match/side_change_scene.h"
+#include "game/quick_play/mini_match.h"
+#include "game/roster/player_pack.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/success/success_ability_list.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -55,7 +61,6 @@ extern void (*lbl_1_data_168408[])(void);
 extern u8 Player_GetPitchType(void *, u8);
 extern u8 Match_IsOver(void);
 extern void Stats_AddOne(void *);
-extern void Math_CountUp(void *);
 typedef u16 Arg743014;
 extern void PitchLog_SetResult(Arg743014);
 extern s32 Match_IsPracticeMode(void);
@@ -544,8 +549,8 @@ static inline BOOL throwsStrike(s32 speed) {
     return strike;
 }
 
-extern s32 Match_IsSuccessMode();
-extern s32 Rand_Range();
+extern s32 Match_IsSuccessMode(void);
+extern s32 Rand_Range(s32);
 
 void Bases_AdvanceRunners(void);
 
@@ -1202,7 +1207,6 @@ extern u32 lbl_1_bss_12070;
 extern u8 **lbl_1_bss_12068;
 void SeasonCheer_CountPlateAppearance(void *);
 s32 Play_IsNotOrdinaryOut(s16);
-void MiniMatch_ShowHitCall(s32);
 void SuccessMatch_CountOwnWalkAllowed(void);
 void SuccessMatch_CountOwnHomeRunAllowed(void);
 void fn_1_74535C(void);
@@ -2018,7 +2022,6 @@ void Match_AddRuns(s32 arg0) {
 #pragma use_lmw_stmw reset
 
 extern u8 Match_AreRunsAdded(void);
-extern void Math_CountUp(void *);
 extern void Stats_AddOne(void *);
 /* Ends the match when the home team goes ahead in its last inning. */
 void Match_CheckWalkOff(void) {
@@ -2783,7 +2786,6 @@ u8 Match_IsOver(void) {
     return r;
 }
 
-extern u8 fn_1_57D320(void *, s32);
 void fn_1_745828(u8 *arg0, s32 arg1) {
     if (Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0 || Match_IsLifeMode() != 0) {
         if (*(u16 *)(*(u8 **)(arg0 + 0x18) + 4) != 0) {
@@ -2910,7 +2912,6 @@ typedef struct { void *player; s32 unk4; u8 *name; u8 pad[0xC]; } E745C90;
 #define E (((E745C90 *)(gMatch + 0x19FA0))[num])
 /* In quick play, rolls whether the fielder of the play makes an error, and writes it down. */
 void HitForecast_RollError(s32 num) {
-    s32 Player_GetPositionFit();
     s32 next;
     s32 t;
     s32 kind;
@@ -2954,7 +2955,6 @@ void HitForecast_RollError(s32 num) {
 /* Works out whether the ball goes over the fence, and on which side. */
 u8 HitForecast_ResolveHomeRun(void) {
     s32 StadiumMesh_ClearsWall(void *mesh, f32 *spot, f32 *range);
-    void *StadiumMesh_Get(void);
     static const s16 limits[9] = { -44, -33, -22, -11, 11, 22, 33, 44, 181 };
     static const u8 poses[9][2] = {
         { 0, 0 }, { 0, 0x1B }, { 1, 0x1B }, { 1, 0x1C }, { 2, 0x1C }, { 1, 0x1C }, { 1, 0x1D }, { 0, 0x1D }, { 0, 0 }
@@ -3698,7 +3698,6 @@ u8 HitForecast_IsCatchable(void) {
 
 /* Rolls whether a batter with the infield hit ability reaches first on a grounder to the left side. */
 u8 HitForecast_RollInfieldHit(void) {
-    s8 Player_GetInfieldHitTrait(void *);
     if (Match_IsSuccessMode() == 0 && Player_GetInfieldHitTrait(*(void **)(gMatch + 0x19F10)) != 0) {
         if (*(s16 *)((u8 *)gAtBat[0] + 0x37680) < -0x20 && Rand_Range(0x14) < Player_GetRunSpeed(*(void **)(gMatch + 0x19F10))) {
             return 1;

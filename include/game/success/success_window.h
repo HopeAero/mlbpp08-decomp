@@ -40,6 +40,12 @@ void *SuccessPage_Destroy(void *, s32);
 void fn_1_1F1530(void *, void *);
 s32 fn_1_1F1700(void);
 void SuccessPage_AddPicture(void *, s32, void *, s32, s32);
+void Math_CopyRect(void *, void *);
+void *ShortBag_CopyPlace(void *, void *);
+void ShortBag_RemoveAt(void *, void *, void *);
+void SuccessMatch_ListFreeNumbers(void *, void *, s32);
+void SuccessPage_Update(void *);
+void SuccessPage_Release(void *);
 
 #ifdef __cplusplus
 }

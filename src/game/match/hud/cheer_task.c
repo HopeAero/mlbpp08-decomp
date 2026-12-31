@@ -9,6 +9,7 @@
 #include "game/menu/name_keyboard.h"
 #include "game/season/season_data_base.h"
 #include "game/ui/page_scroll_list.h"
+#include "game/match/hud/cheer_panel.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -606,7 +607,6 @@ void CheerTask_StepSetWait(u8 *arg0) {
 }
 
 s32 CheerPanel_IsRunning(void *arg0);
-void CheerPanel_Start(void *);
 void CheerTask_StepWait(u8 *arg0) {
     if (*(s32 *)(arg0 + 0x3C) <= 0 && CheerPanel_IsRunning(*(void **)(arg0 + 0x38)) == 0) {
         CheerPanel_Start(*(void **)(arg0 + 0x38));
@@ -625,7 +625,6 @@ s32 CheerPanel_IsRunning(void *arg0) {
 
 extern s32 Input_IsFinishPressed(s32);
 s32 CheerPanel_IsSlideOver(void *);
-void CheerPanel_Finish(void *);
 void CheerTask_StepWaitClose(u8 *arg0) {
     if (Input_IsAcceptPressed(0) != 0 || Input_IsCancelPressed(0) != 0 || Input_IsFinishPressed(0) != 0) {
         if (CheerPanel_IsSlideOver(*(void **)(arg0 + 0x38)) != 0) {

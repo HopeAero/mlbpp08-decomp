@@ -23,6 +23,16 @@ void SoundOptions_Load(void *);
 void *SoundMenu_New(s32);
 void *SoundMenu_NewInMatch(s32);
 void *SoundMenu_Create(void *, s32);
+void ShopWallet_AddCost(void *, s32);
+s32 ShopWallet_CanAfford(void *, s32);
+void ShopWallet_Pay(void *);
+void ShopWallet_SetDoubles(void *, s32);
+void ShopWallet_AddDoubles(void *, s32);
+void ShopCardPool_DrawCards(void *, void *, s32, s32, s32, s32, s32);
+void ShopCardPool_FillMissing(void *);
+void SoundOptions_ApplyFrom(void *);
+void *ShopWallet_Get(void *);
+void ShopWallet_Save(void *);
 
 #ifdef __cplusplus
 }

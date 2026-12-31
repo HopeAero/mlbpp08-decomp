@@ -55,7 +55,7 @@ typedef void (Cls302040::*Pmf302040)();
 #pragma cplusplus reset
 void ExhibitionMatchState_SetStep(s32 *, s32);
 s8 Traits_GetLuck(u8 *);
-s32 Traits_GetWalkOff(u8 *);
+s32 Traits_GetWalkOff(void *);
 void ExhibitionMatchState_SetLevelStep(s32 *, s32, s32);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
@@ -319,7 +319,7 @@ s32 Scene_AreFilesLoaded(void);
 
 #pragma pool_data reset
 
-void MatchLooks_Get(void);
+void *MatchLooks_Get(void);
 void MatchLooks_StartAll(void);
 
 s32 MatchLooks_IsAllDone(void);
@@ -2051,7 +2051,7 @@ void *lbl_1_data_1252D0[10] = {
 };
 
 /* Tells whether a part of the strike zone is a good one, or a bad one, for the batter. */
-s32 Trait_IsHotZone(u32 i, s32 on)
+s32 Trait_IsHotZone(u8 i, s32 on)
 {
     s32 r = 0;
     s32 v;

@@ -52,6 +52,9 @@ void TeamFigureRow_SumPitching(u8 *, s32, void *);
 void TirednessRules_RefillAllEnergy(void);
 void *Player_GetEnergy(void *);
 void TirednessRules_AddMatchFatigue(void *);
+void TeamRanking_PickWeakerCategory(void *, s32, s32, s32 *, s32);
+void TirednessRules_TakeMatchEnergy(void *, void *);
+void Player_GetEnergyBonus(s32);
 
 #ifdef __cplusplus
 }

@@ -7,9 +7,25 @@
 #include "game/league/league_flow.h"
 #include "game/roster/pitch_chart.h"
 #include "game/season/ui/dream_draft_window.h"
-#include "game/season/ui/season_picture.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/scroll_window.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *SeasonPictureBack_Create(void *);
+void *SeasonPictureColors_Get(s32, s32);
+s32 SeasonPictureColors_Has(s32, s32);
+u32 SeasonPictureKind_GetFile(s32);
+u32 SeasonPictureKind_GetFrontPicture(void *, s32);
+u32 SeasonPictureKind_GetPartPicture(void *, s32, s32);
+s32 SeasonPictureKind_HasFigure(void *, s32);
+void *SeasonPictureLights_Destroy(u8 *, s32);
+void *SeasonPictureTimes_Get(s32);
+u32 fn_1_5EC94C(void *, s32);
+#ifdef __cplusplus
+}
+#endif
 
 /* a text of the list: its file, a list of ten identifiers, one or two texts and one more identifier */
 typedef struct Row5EC5C8 { u32 file; const u32 *ids; u32 text[2]; u32 id; } Row5EC5C8;
@@ -72,8 +88,8 @@ extern void Window_AddText(void *, u32, u32, s32, s32);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void WindowHolder_Destroy();
-extern void PictureHolder_Destroy();
+extern void *WindowHolder_Destroy(void *, s32);
+extern void *PictureHolder_Destroy(void *, s32);
 
 #pragma dont_inline on
 
@@ -183,7 +199,7 @@ struct V5E9BF4 { s32 a[4]; } __attribute__((aligned(16)));
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" {
-s32 ComposedPictureHolder_Get(void *);
+void *ComposedPictureHolder_Get(void *);
 }
 #pragma cplusplus reset
 
@@ -418,9 +434,9 @@ extern "C" void *SeasonPictureLights_Destroy(u8 *arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 
 #pragma fp_contract off
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 extern u32 lbl_1_data_152E80[62];
 extern u32 lbl_1_data_152F78[62];
 extern u32 lbl_1_data_153070[62];

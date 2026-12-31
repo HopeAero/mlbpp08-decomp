@@ -13,6 +13,12 @@ s32 DiscQueue_Update(void *);
 void Node_Attach(void *, void *);
 void Node_Detach(void *);
 void Node_InsertAt(void *, void *, s32);
+s32 DiscQueue_CreateRequest(s32 *);
+void DiscQueue_CancelHandle(s32 *, void *);
+s32 DiscQueue_GetRequestState(s32 *, s32);
+void RefObject_Release(void *);
+void SurfBuilder_AddSurf(void *, s32);
+void SurfBuilder_AddSurfAtPos(void *, s32, s16 *);
 
 #ifdef __cplusplus
 }

@@ -8,7 +8,20 @@
 #include "game/life/life_career.h"
 #include "game/life/life_stat_readers.h"
 #include "game/season/player_generator.h"
-#include "game/stadium/particle_emitter.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 ParticleEmitter_Build(u8 *);
+void *ParticleEmitter_Destroy(void *, s32);
+void ParticleEmitter_MoveParticles(void *, void *);
+void ParticleEmitter_Stop(void *);
+s32 ParticleEmitter_UpdateLife(void *);
+void ParticleEmitter_UpdateParticles(void *);
+void *RecordWatch_Open(void);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -243,7 +256,7 @@ extern "C" s32 ParticleEmitter_RunStep(fn_1_527AC4_Cls *arg0, s32 *arg1) {
 
 #pragma cplusplus on
 extern "C" void *ModelNode_Init(void *);
-extern "C" void PieceMesh_SetPieceCount(void *, s32);
+extern "C" s32 PieceMesh_SetPieceCount(void *, s32);
 extern "C" void Node3D_SetPosition(void *, void *);
 extern "C" void ModelNode_SetShader(void *, void *);
 extern "C" VObj526550 *PieceMesh_GetPiece(void *, s32);
@@ -441,9 +454,9 @@ struct S52806C {
     u8 gfx[0x24];
     X52806C vtx[4];
 };
-extern "C" void MeshPiece_AddVertex(void *, void *);
+extern "C" s32 MeshPiece_AddVertex(void *, void *);
 extern "C" V52806C Mtx_MultVec4(M52806C *, V52806C *);
-extern "C" void Mtx_RotateZ(M52806C *, f32);
+extern "C" f32 *Mtx_RotateZ(void *, f32);
 extern "C" V52806C Vec_Add(V52806C *, V52806C *);
 extern "C" void Vec_AddSelf(void *, void *);
 extern "C" void ParticleEmitter_UpdateParticles(void *arg0) {
@@ -523,7 +536,7 @@ extern "C" void ParticleEmitter_Stop(void *arg0) {
     }
 }
 
-extern "C" void ParticleEmitter_SetVisible(void *arg0) {
+extern "C" void ParticleEmitter_SetVisible(void *arg0, s32 arg1) {
     (*(Obj528464 **)((u8 *)arg0 + 0x74))->vf10();
 }
 

@@ -18,6 +18,8 @@
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
+#include "game/menu/team_picker.h"
+#include "game/season/season_dates.h"
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
@@ -552,22 +554,22 @@ extern "C" void SeasonTeamHistoryMenu_HandleTabInput(Screen_56D284 *self) {
 struct O56D9CC { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 struct S56D9CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct T56D9CC { char pad[0x2c3c]; O56D9CC *o[2]; };
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateSheet(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_UpdateHelpOverlay(void);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateSheet(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
 extern "C" void SeasonTeamHistoryMenu_GoBack(void *arg0);
 extern "C" void SeasonTeamHistoryMenu_RefreshAfterTeamChange(void *arg0);
 extern "C" void SeasonTeamHistoryMenu_UpdatePageSlide(u8 *self);
-extern "C" void fn_1_10CA0(void);
+extern "C" void *fn_1_10CA0(void *);
 extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
+extern "C" s32 fn_1_14320(void *);
+extern "C" s32 fn_1_14328(void);
 extern "C" void fn_1_14330(void);
 extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
@@ -621,7 +623,6 @@ extern "C" void SeasonTeamHistoryMenu_UpdatePageSlide(u8 *self) {
 #pragma cplusplus reset
 #pragma opt_lifetimes reset
 #pragma cplusplus on
-extern "C" s32 Season_GetLastSeasonYear(void);
 #pragma dont_inline on
 struct O56DB48 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 /* Shows the first page of historical totals for the selected club. */
@@ -649,7 +650,6 @@ void SeasonTeamHistoryMenu_FillHistorySummary(void * self_) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern s32 Season_GetLastSeasonYear(void);
 extern void NumberText_SetFloat(void *, s32, s32, s32);
 /* Shows the club's historical win rate and related totals. */
 void SeasonTeamHistoryMenu_FillHistoryWinRate(void *self) {
@@ -702,8 +702,7 @@ void Window_AddText(void *, s32, s32, s32, s32);
 void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
 void NumberText_SetAlign(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
-void TeamPicker_SetPos(void *, void *);
-void *SeasonTeamWordmark_New(void *, s32, s32);
+void *SeasonTeamWordmark_New(void *, void *, void *);
 }
 /* builds the page */
 extern "C" void SeasonTeamHistoryMenu_BuildHistoryViews(Screen_56D284 *self) {

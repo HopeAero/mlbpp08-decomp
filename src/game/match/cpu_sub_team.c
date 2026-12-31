@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/2d/pane.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "engine/file/file_data.h"
 
 /* How well each kind of pitcher (row) does each pitching job (column). */
 /* worth of each form of the day, from the best to the worst */
@@ -146,7 +147,6 @@ typedef struct LabelSprite {
 extern const s32 lbl_1_rodata_1FF50[12];
 /* Loads one of the 12 palettes the label sprites share. */
 static inline void loadLabelPalette(s32 index) {
-    extern void *FileData_LoadPalette(s32, s32);
     s32 id = lbl_1_rodata_1FF50[index];
 
     lbl_1_bss_E970[index] = (void *)id;

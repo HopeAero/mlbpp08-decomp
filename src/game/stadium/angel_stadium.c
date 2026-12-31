@@ -31,7 +31,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 
 extern void *lbl_1_data_165B90[];
 extern u8 *gMatch;
-extern s32 Stadium_IsHomeTeamBatting(void *);
 extern s32 Memory_New(s32);
 extern void* gStadium[];
 #pragma cplusplus on
@@ -52,13 +51,8 @@ extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
-extern void PlayCamera_UsePlace(void *, s32);
 extern f32 PlayCamera_GetDistance(void *);
-extern void PlayCamera_StartHomeRunTrot(void *);
-extern void PlayCamera_UpdateHomeRunTrot(void *);
-extern s32 PlayCamera_TryCutGameEndingTrot(void *);
 extern void PlayCamera_Approach(void *, f32);
-extern void PlayCamera_StartHomeRunThirdBase(void *);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -72,9 +66,7 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_EndSideChange(void *);
-extern void Stadium_StartSideChange(void *);
-extern void Fountains_UpdateRun();
+extern void Fountains_UpdateRun(s32);
 extern void Fountains_UpdateStop();
 #pragma dont_inline on
 
@@ -111,8 +103,8 @@ extern void FileList_AddFile(void *, s32);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-extern "C" s32 ModelNode_SetTextureSet(...);
-extern "C" s32 TextureSet_AddHook(...);
+extern "C" void ModelNode_SetTextureSet(void *, void *);
+extern "C" void TextureSet_AddHook(void *, void *);
 class O6FBC80 {
 public:
     virtual void f08();
@@ -184,7 +176,6 @@ static inline void Set6FC8C8(C6FC8C8 *s, f64 x, f64 y, f64 z, f64 w) {
 
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 
 #pragma pop
 
@@ -198,9 +189,7 @@ extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void PlayCamera_UsePlace(void *, s32);
 extern "C" f32 PlayCamera_GetDistance(void *);
-extern "C" void PlayCamera_StartHomeRunTrot(void *);
 #pragma push
 #pragma optimize_for_size on
 #pragma opt_common_subs off
@@ -509,8 +498,6 @@ void *fn_1_6FFC34(void *arg0, s32 arg1) {
     return AngelStadium_Destroy((u8 *)arg0 - 0x40, arg1);
 }
 
-extern void Stadium_RunStep(void);
-extern void Stadium_WaitFiles(void);
 void *lbl_1_data_165B90[46] = {
     0, 0, (void *)AngelStadium_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,
     (void *)AngelStadium_Release, 0, 0, (void *)fn_1_6FFC34, (void *)PlayCamera_StartInjuryView,

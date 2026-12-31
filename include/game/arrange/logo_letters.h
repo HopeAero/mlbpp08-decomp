@@ -12,6 +12,9 @@ void LogoLetters_SetColor(void *, s32);
 void LogoLetters_SetMode(void *, s32);
 void *LogoLetters_Create(void *);
 void *OriginalTeamMenu_New(void *);
+void LogoLetters_SetText(void *, u16 *);
+void LogoLetters_SetLetters(u8 *, u8 *);
+void LogoLetters_ShowRecord(void *, void *);
 
 #ifdef __cplusplus
 }

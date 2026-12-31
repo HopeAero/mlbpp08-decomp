@@ -379,7 +379,6 @@ struct EdgeMarks {
     u8 pad7A0[0x118];
     s8 set;             /* 0x8B8 */
 };
-extern "C" void EdgeMarks_Project(EdgePoint *, EdgeMarks *, f32, f32);
 extern "C" void Picture_SetPalettes(void *, void *);
 /* cells of the layout that hold the place of the name for each side */
 /* the arrow blinks while the ball is his */

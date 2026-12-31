@@ -3,6 +3,7 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/gfx/random.h"
+#include "game/roster/player_card.h"
 
 #pragma cplusplus on
 struct Base302304 {};
@@ -699,7 +700,6 @@ s32 MatchFiles_AreLoaded(s32 *arg0) {
 void *MatchCrew_Create(void *p) {
     u8 *arg0 = p;
     extern void *lbl_1_data_125324[];
-    extern void Player_ClearAbilities(void *);
     *(void **)arg0 = ((u8 *)lbl_1_data_125324);
     Player_ClearAbilities(arg0 + 0x80);
     Player_ClearAbilities(arg0 + 0x164);
@@ -1214,13 +1214,13 @@ void Lineup_SetUnsortedTeam(s32 i, u32 a, u32 b, s32 c) {
 }
 
 /* Tells which player of the team is in a row of the lineup. */
-u8 Lineup_GetPlayerIndex(s32 i, s32 j) {
+s32 Lineup_GetPlayerIndex(u8 i, s16 j) {
     return ((u8 *)lbl_1_bss_11FD0[i].unk0 + j * 6)[1];
 }
 
 #pragma optimize_for_size on
 /* Tells in which row of the lineup a player is. */
-s32 Lineup_FindRowOfPlayer(s32 i, s32 v) {
+s32 Lineup_FindRowOfPlayer(u8 i, s16 v) {
     s32 n;
     u8 *e = (u8 *)lbl_1_bss_11FD0[i].unk0;
     s16 cnt = lbl_1_bss_11FD0[i].p[0x16];
@@ -1233,17 +1233,17 @@ s32 Lineup_FindRowOfPlayer(s32 i, s32 v) {
 }
 #pragma optimize_for_size reset
 /* Gives a row of a team's lineup. */
-u8 *Lineup_GetRow(s32 i, s32 j) {
+u8 *Lineup_GetRow(s32 i, s16 j) {
     return (u8 *)lbl_1_bss_11FD0[i].unk0 + j * 6;
 }
 
 /* Gives the player who is in a row of the lineup. */
-u8 *Lineup_GetPlayerInRow(s32 i, s32 j) {
+u8 *Lineup_GetPlayerInRow(s32 i, s16 j) {
     return (u8 *)lbl_1_bss_11FD0[i].unk4 + ((u8 *)lbl_1_bss_11FD0[i].unk0 + j * 6)[1] * 0x2c;
 }
 
 /* Gives a player of the team by his place in the roster. */
-u8 *Lineup_GetPlayer(s32 i, s32 j) {
+u8 *Lineup_GetPlayer(u8 i, s16 j) {
     return (u8 *)lbl_1_bss_11FD0[i].unk4 + j * 0x2c;
 }
 
@@ -1274,7 +1274,7 @@ u8 *Lineup_FindPlayerByPosition(s32 i, s32 v) {
 #pragma dont_inline reset
 
 /* Sets one entry of a team's lineup. */
-void Lineup_SetEntry(s32 i, s32 j, const u8 *__restrict arg2) {
+void Lineup_SetEntry(u8 i, s16 j, const u8 *__restrict arg2) {
     u8 *__restrict d = (u8 *)lbl_1_bss_11FD0[i].unk0 + j * 6;
     d[0] = arg2[0];
     d[1] = arg2[1];
@@ -1289,7 +1289,7 @@ typedef struct { u8 v; } Byte3116FC;
 typedef struct { Byte3116FC b0, b1, b2, b3, b4, b5; } Six3116FC;
 typedef struct { u8 b0, b1, b2, b3, b4, b5; } Six3115B4;
 /* Swaps a byte of two rows of the table and sorts it again. */
-void Lineup_SwapPlayers(s32 i, s32 a, s32 b, s32 flag) {
+void Lineup_SwapPlayers(s32 i, s16 a, s16 b, s32 flag) {
     Lbl11FD0Ent *e = &lbl_1_bss_11FD0[i];
     u8 t;
     Six3115B4 *p;
@@ -1313,7 +1313,7 @@ void Lineup_SwapPlayers(s32 i, s32 a, s32 b, s32 flag) {
 #pragma dont_inline off
 typedef struct { u8 b0, b1, b2, b3, b4, b5; } Six311658;
 /* Swaps a byte of two rows of the table and sorts it again. */
-void Lineup_SwapRowPositions(s32 i, s32 a, s32 b, s32 flag) {
+void Lineup_SwapRowPositions(u8 i, u8 a, u8 b, s32 flag) {
     Lbl11FD0Ent *e = &lbl_1_bss_11FD0[i];
     u8 t;
     Six311658 *p;
@@ -1335,7 +1335,7 @@ void Lineup_SwapRowPositions(s32 i, s32 a, s32 b, s32 flag) {
 
 #pragma opt_unroll_loops off
 /* Takes a fielder off the active roster and puts him last among those in the minors. */
-void Lineup_SendDownFielder(s32 i, s16 j) {
+void Lineup_SendDownFielder(u8 i, s16 j) {
     Lbl11FD0Ent *e = &lbl_1_bss_11FD0[i];
     s16 cnt = e->p[6] + e->p[0xF];
     Six3116FC *d = (Six3116FC *)e->unk0 + j;
@@ -1365,7 +1365,7 @@ void Lineup_SendDownFielder(s32 i, s16 j) {
     Lineup_MakeGroups(e->p, e->unk0, e->unk4, e->p[0x16]);
 }
 /* Moves a row up to the start of its group and marks it. */
-void Lineup_CallUpFielder(s32 i, s16 j) {
+void Lineup_CallUpFielder(u8 i, s16 j) {
     Lbl11FD0Ent *e = &lbl_1_bss_11FD0[i];
     s16 first = e->p[2] + e->p[0xE];
     Six3116FC *d = (Six3116FC *)e->unk0 + j;
@@ -1397,7 +1397,7 @@ void Lineup_CallUpFielder(s32 i, s16 j) {
 
 #pragma opt_unroll_loops off
 /* Takes a pitcher off the active roster and puts him last among those in the minors. */
-void Lineup_SendDownPitcher(s32 i, s16 j) {
+void Lineup_SendDownPitcher(u8 i, s16 j) {
     Lbl11FD0Ent *e = &lbl_1_bss_11FD0[i];
     s16 cnt = e->p[8] + e->p[0x11];
     Six3116FC *d = (Six3116FC *)e->unk0 + j;
@@ -1428,7 +1428,7 @@ void Lineup_SendDownPitcher(s32 i, s16 j) {
 }
 #pragma opt_unroll_loops reset
 /* Moves a row up to the start of its group and marks it. */
-void Lineup_CallUpPitcher(s32 i, s16 j) {
+void Lineup_CallUpPitcher(u8 i, s16 j) {
     Lbl11FD0Ent *e = &lbl_1_bss_11FD0[i];
     s16 first = e->p[4] + e->p[0x10];
     Six3116FC *d = (Six3116FC *)e->unk0 + j;
@@ -1493,7 +1493,7 @@ u8 Lineup_GetFirstMinorPitcher(s32 i) { return lbl_1_bss_11FD0[i].p[8]; }
 u8 Lineup_GetSubstituteCount(s32 i) { return lbl_1_bss_11FD0[i].p[0x10] + lbl_1_bss_11FD0[i].p[0xE]; }
 
 /* Tells the row where the players who can come in begin. */
-u8 Lineup_GetFirstSubstitute(s32 i) { return lbl_1_bss_11FD0[i].p[2]; }
+u8 Lineup_GetFirstSubstitute(u8 i) { return lbl_1_bss_11FD0[i].p[2]; }
 
 /* Tells how many players are on the active roster. */
 u8 Lineup_GetActiveCount(s32 i) { return lbl_1_bss_11FD0[i].p[0xD] + lbl_1_bss_11FD0[i].p[0xE] + lbl_1_bss_11FD0[i].p[0x10]; }

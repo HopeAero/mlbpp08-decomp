@@ -11,6 +11,8 @@ extern "C" {
 void *WindPanel_Create(u8 *, s32);
 void WindPanel_Build(void *);
 s32 Button_GetPictures(void *);
+s32 *Keyboard_GetVariantRows(void *);
+void Button_SetPicture(void *, void *, void *);
 
 #ifdef __cplusplus
 }

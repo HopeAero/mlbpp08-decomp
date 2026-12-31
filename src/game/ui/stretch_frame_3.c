@@ -6,7 +6,21 @@
 #include "engine/2d/pane.h"
 #include "game/practice/batting_practice_mode.h"
 #include "game/roster/pitch_chart.h"
-#include "game/ui/stretch_frame.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
+void *CursorFrame_New(void *, s32);
+void CursorFrame_SetOwnPicture(void *, void *);
+void StretchFrame_SetColorStep(void *, s32);
+void StretchFrame_SetInnerSize(void *, f32, f32);
+void StretchFrame_SetKind(void *, s32);
+void StretchFrame_SetOwnPicture(u8 *, void *);
+void StretchFrame_SetPos(void *, f32, f32);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 struct S6F7C8 {
     s32 state;
@@ -660,9 +674,8 @@ extern void (S6F7C8::*const __ptmf_null)();
 extern void Pane_Draw(void *);
 
 #pragma cplusplus on
-extern "C" s32 Picture_ResolveData(s32, s32);
-struct C71EAC;
-extern "C" C71EAC *StretchFrame_New(void *arg0, s32 arg1);
+extern "C" void *Picture_ResolveData(s32, u32);
+extern "C" void *StretchFrame_New(void *, s32);
 
 #pragma cplusplus reset
 
@@ -674,14 +687,6 @@ extern "C" C71EAC *StretchFrame_New(void *arg0, s32 arg1);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct C71EAC {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(u8);
-    char pad[0xb1c];
-    u8 flags[9];
-};
 
 struct VObj73E20 {
     virtual void vf08(s32);
@@ -691,7 +696,7 @@ struct VObj73E20 {
 #pragma cplusplus reset
 
 /* Makes a frame of nine pieces of one of the ready made kinds. */
-extern "C" C71EAC *StretchFrame_New(void *arg0, s32 arg1);
+extern "C" void *StretchFrame_New(void *, s32);
 
 #pragma cplusplus reset
 
@@ -708,7 +713,7 @@ typedef struct Vec2f {
 } Vec2f;
 
 #pragma cplusplus on
-extern "C" s32 Picture_ResolveData(s32, s32);
+extern "C" void *Picture_ResolveData(s32, u32);
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma inline_depth(smart)
@@ -716,7 +721,7 @@ extern "C" s32 Picture_ResolveData(s32, s32);
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 #pragma dont_inline off
-s32 Picture_ResolveData(s32, s32);
+void *Picture_ResolveData(s32, u32);
 /* Changes the picture of a frame for that of another kind. */
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
@@ -796,8 +801,8 @@ struct V72CE0 {
 #pragma dont_inline off
 #pragma inline_depth(8)
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
@@ -935,7 +940,7 @@ void CursorFrame_SetSizeVector(u8 *arg0, Vec2f pos) {
     *(f32 *)(arg0 + 0xE8) = y;
 }
 
-s32 Picture_ResolveData(s32, s32);
+void *Picture_ResolveData(s32, u32);
 typedef struct D742A0 { u8 pad0[0xC]; s16 x, y; u8 pad1[6]; u16 n; } D742A0;
 void CursorFrame_FitPicture(void *, D742A0 *, s32);
 /* Changes the size of the cursor to that of the option it marks. */
@@ -1054,12 +1059,12 @@ void CursorFrame_SetStill(u8 *arg0, s32 arg1) {
 }
 
 /* Tells whether the cursor is blinking, that is, whether it has the buttons. */
-u8 CursorFrame_IsBlinking(u8 *arg0) {
+s32 CursorFrame_IsBlinking(u8 *arg0) {
     return (*(u8 **)(arg0 + 0xE0))[0x10C];
 }
 
-extern void Pane_Update(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_UpdateMatrix(void *);
 const u8 lbl_1_rodata_4560[236] = {
     5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5,
     8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8, 5, 8,

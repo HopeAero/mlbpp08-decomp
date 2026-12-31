@@ -17,6 +17,7 @@
 #include "game/season/condition_and_rotation.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "engine/2d/picture_group.h"
 
 extern void *NumberPaneList_DestroyLink(void*, int);
 void *BoxScoreTable_CreateNumber(s32 arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5);
@@ -149,7 +150,6 @@ extern "C" {
 extern u32 lbl_1_data_3F780;
 extern u32 lbl_1_data_3F784;
 extern s32 PlayerRowList_Create(s32);
-extern void Match_ListBattersByOrder(s32, void *, s32);
 extern u8 *BoxScore_GetClipPane(u8 *, s32);
 extern u8 *BoxScore_GetSlidePane(u8 *, s32);
 extern u8 PlayerRowList_GetCount(u8 *);
@@ -157,9 +157,7 @@ extern u8 PlayerRowList_GetAt(u8 *, s32);
 extern s32 BoxScore_GetScrollBar(u8 *, s32);
 extern void Pane_SetRect(void *, void *);
 inline void Math_ClearVec4(f32 *);
-extern void Layout_LoadPoint(f32 *, s32, u32);
 extern s16 PlayerPlate_GetWidth(void);
-extern void TableRow_BuildPicture(void *);
 extern void TableRow_AddNumber(void *, void *);
 extern void *Picture_AddFromFile(void *, s32, u32, u32);
 extern void *PlayerPlate_New(void *, s32);
@@ -169,7 +167,6 @@ extern void *BattingBoxScore_CreateStat(Obj1A283C *, void *, u8 *, s32, s32, f32
 extern void *BattingBoxScore_CreateTotal(Obj1A283C *, void *, u8 *, s32, f32, f32);
 extern u16 *Match_GetPlayerSeasonBatting(void *, s32);
 extern void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
-extern u8 *Match_GetBattingStats(s32, u8);
 }
 
 #pragma dont_inline on
@@ -404,29 +401,26 @@ extern "C" s32 ResultScreen_ShowsSeasonStats(unsigned char *);
 extern "C" unsigned short BattingBoxScore_GetMatchAtBats(unsigned char *);
 extern "C" unsigned short BattingBoxScore_GetSeasonAtBats(unsigned short *);
 extern "C" void *BattingBoxScore_CreateAverage(s32, s32, f32, f32, f32);
-extern "C" void BoxScore_Accept(void);
-extern "C" void BoxScore_Build(void);
-extern "C" void BoxScore_Cancel(void);
-extern "C" void LineupMenu_GetTeam(void);
-extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void Screen_EndSheet(void);
-extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_Resume(void);
-extern "C" void Screen_RunState(void);
-extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateLeave(void);
-extern "C" void Screen_UpdateReturn(void);
-extern "C" void Screen_WaitFiles(void);
-extern "C" void NumberPaneList_DestroyItems(void);
-extern "C" void NumberPaneList_Clear(void);
-extern "C" void BattingBoxScore_Destroy(void);
+extern "C" u8 LineupMenu_GetTeam(void *);
+extern "C" void LineupMenu_UpdateSheet(void *);
+extern "C" void Screen_EndSheet(void *);
+extern "C" void Screen_ForgetChild(void *, void *);
+extern "C" void Screen_GoToNextScene(void *);
+extern "C" void Screen_Resume(void *);
+extern "C" void Screen_RunState(void *);
+extern "C" void Screen_Suspend(void *);
+extern "C" void Screen_UpdateLeave(void *);
+extern "C" void Screen_UpdateReturn(void *);
+extern "C" void Screen_WaitFiles(void *);
+extern "C" void *NumberPaneList_DestroyItems(void *, s32);
+extern "C" void NumberPaneList_Clear(s32);
+extern "C" void *BattingBoxScore_Destroy(void *, s32);
 extern "C" void BattingBoxScore_Init(void);
 extern "C" void BattingBoxScore_Release(void);
 extern "C" void BattingBoxScore_Update(void);
-extern "C" void BattingBoxScore_SelectOption(void);
-extern "C" void BattingBoxScore_GoBack(void);
-extern "C" void BattingBoxScore_SwitchTeam(void);
+extern "C" s32 BattingBoxScore_SelectOption(void *);
+extern "C" s32 BattingBoxScore_GoBack(void *);
+extern "C" s32 BattingBoxScore_SwitchTeam(void *);
 extern "C" void BoxScore_OnNextTab(void);
 extern "C" void BoxScore_OnPreviousTab(void);
 extern "C" s32 BattingBoxScore_GetVisibleRows(void);
@@ -443,11 +437,6 @@ extern "C" void* TableRowList_DestroyEnd(void* arg0, int arg1);
 extern "C" int TableRowList_GetPrevLink(int* arg0);
 extern "C" s32 TableRowList_GetNextLink(void *arg0);
 extern "C" void *TableRowList_GetLinkValue(void *arg0);
-extern "C" void BoxScoreTable_PlaceTable(void);
-extern "C" void BoxScoreTable_ScrollUp(void);
-extern "C" void BoxScoreTable_ScrollDown(void);
-extern "C" void BoxScoreTable_ScrollRight(void);
-extern "C" void BoxScoreTable_ScrollLeft(void);
 u32 lbl_1_data_3F780 = 0x40000444;
 u32 lbl_1_data_3F784 = 0x40009c60;
 

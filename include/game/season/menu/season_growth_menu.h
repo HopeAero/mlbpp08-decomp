@@ -16,6 +16,7 @@ void SeasonGrowthMenu_RequestFiles(void *);
 void SeasonGrowthMenu_Update(void *);
 void SeasonGrowthMenu_ShowSelectedPlayer(void *, s32);
 void RosterEventReviewMenu_New(void *);
+void SeasonGrowthMenu_Build(void *);
 
 #ifdef __cplusplus
 }

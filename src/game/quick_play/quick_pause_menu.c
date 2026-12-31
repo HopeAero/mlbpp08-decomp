@@ -11,13 +11,23 @@
 #include "game/menu/name_keyboard.h"
 #include "game/practice/batting_practice_mode.h"
 #include "game/quick_play/quick_pause_detail.h"
-#include "game/quick_play/quick_pause_menu.h"
 #include "game/save/save_block.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/form_icon.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/picture_group.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *QuickPauseMenu_Create(void *);
+void QuickPauseMenu_Open(void *);
+#ifdef __cplusplus
+}
+#endif
 
 typedef struct { s32 a, b, c; } Unk51421C;
 
@@ -64,7 +74,7 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 }
 extern u8 *gMatch;
 extern void *memset(void *, int, u32);
-extern void UpdateTask_Destroy(void *, int);
+extern void *UpdateTask_Destroy(void *, s32);
 #pragma cplusplus on
 class VObj502128 {
 public:
@@ -74,11 +84,9 @@ public:
 #pragma cplusplus on
 class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
-extern void ListCursor_Destroy(void *, s32);
+extern void *ListCursor_Destroy(void *, s32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Load(void *, s32, u32);
-extern void PictureGroup_SetRoot(void *, s32);
 extern void PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
@@ -136,7 +144,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
 
-
 #pragma dont_inline on
 
 #pragma use_lmw_stmw on
@@ -149,7 +156,6 @@ extern __declspec(section ".data") u32 gLifeStats;
 
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -169,7 +175,7 @@ extern __declspec(section ".data") u32 gLifeStats;
 
 #pragma cplusplus on
 
-extern void ListCursor_Create(void *);
+extern void *ListCursor_Create(void *);
 
 #pragma cplusplus reset
 
@@ -417,7 +423,6 @@ extern "C" s32 ListCursor_GetIndex(void *);
 
 #pragma cplusplus reset
 
-extern void Math_ClearVec4(void *);
 extern s32 ListCursor_GetIndex(void *);
 
 #pragma cplusplus on
@@ -506,7 +511,7 @@ static inline void SafeDelete502128(VObj502128 *&p) {
 
 #pragma cplusplus reset
 
-extern void PositionBadge_SetPosition(void *, s32);
+extern void PositionBadge_SetPosition(void *, u8);
 extern s32 Input_IsCancelPressed(s32);
 
 extern s32 Input_IsLeftPressed(s32);
@@ -598,12 +603,6 @@ extern "C" void CursorFrame_SetStill(void *, s32);
 
 #pragma cplusplus on
 extern "C" s32 Input_IsCancelPressed(s32);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void Math_ClearVec4(void *pos);
-extern "C" void Layout_LoadPoint(void *pos, s32 id, s32 flags);
 
 #pragma cplusplus reset
 
@@ -777,9 +776,7 @@ struct LineupBoard_511864 {
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 
-extern "C" void Math_ClearVec4(void *);
 extern "C" void *SurfBuilder_Create(s32);
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
 #pragma cplusplus reset
@@ -803,7 +800,7 @@ typedef struct {
 
 #pragma cplusplus on
 
-extern void UpdateTask_Create(void *);
+extern void *UpdateTask_Create(void *);
 extern void *lbl_1_data_144300[];
 
 void *QuickPauseMenu_Create(void *arg0) {
@@ -833,7 +830,7 @@ void *QuickPauseMenu_Create(void *arg0) {
 
 #pragma dont_inline reset
 void *QuickPauseMenu_Destroy(void *arg0, s32 arg1) {
-    extern void ListCursor_Destroy(void *, s32);
+    extern void *ListCursor_Destroy(void *, s32);
     if (arg0 != 0) {
         ListCursor_Destroy((u8 *)arg0 + 0x48, -1);
         UpdateTask_Destroy(arg0, 0);
@@ -995,8 +992,8 @@ void QuickPauseMenu_UpdateInput(u8 *arg0) {
     }
 }
 #pragma cplusplus on
-extern "C" s32 CursorFrame_SetSizeKind(...);
-extern "C" s32 CursorFrame_SetKind(...);
+extern "C" void CursorFrame_SetSizeKind(void *, s32);
+extern "C" void CursorFrame_SetKind(void *, s32);
 extern "C" s32 CursorFrame_SetSizeVector(...);
 struct V5143 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma dont_inline off
@@ -1041,7 +1038,7 @@ int QuickPauseMenu_IsOnPlayer(u8 *arg0) {
     return ListCursor_GetIndex(arg0 + 0x48) / *(s32 *)(arg0 + 0xb4) != 1;
 }
 
-extern void *Match_GetSide(s32);
+extern u8 *Match_GetSide(s32);
 extern s32 Match_GetRowPlayerRecord(void *, s32);
 s32 Season_IsAllStarDay(void);
 #pragma dont_inline on
@@ -1075,7 +1072,7 @@ s32 QuickPauseMenu_GetPlayer(u8 *arg0) {
 #pragma dont_inline on
 s32 QuickPauseMenu_GetPlayerId(u8 *arg0) {
     extern s32 ListCursor_GetIndex(void *);
-    extern void *Match_GetSide(s32);
+    extern u8 *Match_GetSide(s32);
     extern s32 MatchTeam_GetPlayerId(void *, s32);
     s32 q;
     s32 r;
@@ -1155,7 +1152,7 @@ void ButtonBar_Finish(void *);
 enum Kind51474C { TEAM_VISITOR_51474C = 2, TEAM_HOME_51474C = 3 };
 #pragma fp_contract off
 extern "C" void QuickPauseMenu_Build(Board51474C *self, void **parts);
-extern "C" void UpdateTask_TryCast(void);
+extern "C" s32 UpdateTask_TryCast(s32, void *, s32 *);
 const Head51474C sHead51474C[4] = {
     { 0, 2, 99.0f, 253.0f },
     { 2, 0, 201.0f, 296.0f },

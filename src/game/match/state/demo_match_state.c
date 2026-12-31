@@ -6,6 +6,8 @@
 #include "game/match/hud/edge_marks.h"
 #include "game/match/state/match_state.h"
 #include "game/anim/umpire_anim_and_dressing.h"
+#include "game/life/life_match_teams.h"
+#include "game/match/state/exhibition_match_state.h"
 #pragma dont_reuse_strings on
 
 typedef struct { s32 a, b, c; } Src302304;
@@ -371,7 +373,7 @@ s32 Scene_AreFilesLoaded(void);
 #pragma optimization_level reset
 #pragma use_lmw_stmw reset
 
-void MatchLooks_Get(void);
+void *MatchLooks_Get(void);
 void MatchLooks_StartAll(void);
 
 s32 MatchLooks_IsAllDone(void);
@@ -500,8 +502,6 @@ void DemoMatchState_RunStates(void *self) {
 
 /* Prepares the two teams, the coaches and the umpires of the demo match. */
 void DemoMatchState_Setup(u8 *arg0) {
-    void Match_CopyTeamsToLineups(void);
-    void MatchCrew_Generate(s32);
     void DemoMatchState_NextStep(void *);
     Match_CopyTeamsToLineups();
     MatchCrew_Generate(*(s32 *)(arg0 + 0x60));

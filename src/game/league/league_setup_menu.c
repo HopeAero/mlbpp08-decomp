@@ -30,6 +30,8 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/match/menu/batter_stats_panel.h"
+#include "game/sound/commentary_task.h"
 extern u32 lbl_1_data_12A150[];
 extern void *Window_New();
 extern void Window_SetImmediateDraw(void *, s32);
@@ -197,8 +199,8 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
 #pragma pop
 
 extern s32 LeagueSetupMenu_GetMode(void *);
-extern s32 Pane_SetPos();
-extern void fn_1_14348(void *);
+extern void Pane_SetPos(void *, void *);
+extern void fn_1_14348(void);
 extern void CursorFrame_SetStill(void *, s32);
 #pragma cplusplus on
 class Obj38BB { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14(); virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); };
@@ -271,7 +273,7 @@ static inline u32 read12BE48(u8 *table, s32 offset) {
     return *(u32 *)(table + offset);
 }
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern void fn_1_CD830(void *, s32);
+extern void *fn_1_CD830(void *, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern __declspec(section ".data") u32 gSavedTeams;
 extern __declspec(section ".data") u32 gSavedTeamSize[2];
@@ -564,7 +566,6 @@ extern "C" void Screen_SetState(void *, s32);
 
 #pragma dont_inline reset
 
-extern u8 LeagueSettings_GetSeriesLength(void *);
 
 #pragma dont_inline on
 
@@ -650,7 +651,7 @@ void *Text_GetSeasonText(s32, s32); void HelpBox_SetText(void *, void *);
 
 #pragma cplusplus on
 
-extern "C" void *Math_SetPoint(void *, f32, f32);
+extern "C" void Math_SetPoint(void *, f32, f32);
 
 #pragma cplusplus reset
 
@@ -755,7 +756,7 @@ extern void Window_AddPicture(void *, s32, u32, s32, u32);
 #pragma fp_contract reset
 
 #pragma cplusplus on
-extern "C" { void fn_1_CD830(void *, s32); }
+extern "C" { void *fn_1_CD830(void *, s32); }
 
 #pragma cplusplus reset
 
@@ -923,7 +924,6 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
 extern void *HelpBox_New(void *, s32, s32);
-extern void HelpBox_SetLines(void *, s32);
 
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
@@ -1199,7 +1199,7 @@ extern s32 picturePos3AC[18] ;
 void *LeagueSetupMenu_Create(void *arg0, s32 arg1) {
     s32 last;
     s32 row;
-    extern void fn_1_CD830(void *, s32);
+    extern void *fn_1_CD830(void *, s32);
     extern void *lbl_1_data_12CB48[];
     fn_1_CD830(arg0, 1);
     *(u32 *)arg0 = (u32)((u8 *)lbl_1_data_12CB48);
@@ -1487,17 +1487,17 @@ void LeagueSetupMenu_LoadOptions(void *__restrict arg0) {
     LeagueSetupMenu_SetGames(self, m * a[0]);
     LeagueSetupMenu_RefreshGameCount(self);
 }
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void fn_1_10CA0(void);
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
+extern s32 fn_1_14320(void *);
 extern void fn_1_14330(void);
 extern void fn_1_14334(void);
 extern void fn_1_14338(void);
@@ -1997,7 +1997,7 @@ void LeagueSetupOption_SetKind(void *arg0, s32 arg1) {
 void LeagueSetupMenu_BuildGamesInput(void *arg0) {
     extern void *Screen_GetLayer(s32, s32);
     extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-    extern s32 Pane_SetPos();
+    extern void Pane_SetPos(void *, void *);
     extern void *LeagueNumberInput_GetPane(void *);
     f32 v[4] __attribute__((aligned(16)));
     M2C_FIELD(arg0, void **, 0x2BD8) = LeagueNumberInput_New(arg0, (s32)Screen_GetLayer((s32)arg0, 0xB));
@@ -2087,7 +2087,7 @@ void *LeagueSetupMenu_GetOption(void *arg0, s32 arg1) {
 }
 
 void LeagueSetupMenu_BuildHelp(void *arg0) {
-    extern s32 Pane_SetPos();
+    extern void Pane_SetPos(void *, void *);
     f32 v[4] __attribute__((aligned(16)));
     void *p = HelpBox_New(Screen_GetLayer((s32)arg0, 0xB), 0x100, 0x30);
     *(void **)((u8 *)arg0 + 0x2BDC) = p;

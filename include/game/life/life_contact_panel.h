@@ -22,6 +22,8 @@ s32 LifeContactBook_GetCount(void *);
 void LifeContactBook_Clear(s32 *);
 void LifeContactBook_Remove(void *, void *);
 void *LifeContactBook_FindPerson(void *, s32);
+void *LifeContactPanel_New(void *, void *, void *);
+void LifeContactPanel_ShowCursor(void *, s32);
 
 #ifdef __cplusplus
 }

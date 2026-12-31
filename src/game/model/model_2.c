@@ -98,14 +98,14 @@ extern u8 lbl_1_data_26178[];
 int Model_AreFacesOn(void);
 extern void Node3D_SetLocalMatrix(void *, int);
 extern void Node3D_SetChanged(void *, int);
-extern void ModelNode_Init(void *);
+extern void *ModelNode_Init(void *);
 extern u32 lbl_1_data_26410[14];
-extern void *FileData_LoadPalette(s32, u32);
+extern void *FileData_LoadPalette(s32, s32);
 extern void Model_SetSide(void *, s32);
 extern void Model_SetDetail(void *, s32);
 extern void Model_SetShadowMode(void *, s32);
 extern int FieldModel_Init(void *);
-extern void SkinModel_Init(void *);
+extern void *SkinModel_Init(void *);
 extern void *lbl_1_data_265A8[];
 extern void Model_SetDrawStyle(void *, s32);
 extern void __construct_array(void *, void *, void *, int, int);
@@ -216,7 +216,7 @@ extern Vec16FA40 Mtx_MakeTRS(int, int, int);
 extern int MotionClips_GetFile(void);
 extern int MotionClips_GetEntry(int);
 extern u32 *FileData_GetAddress(int, int);
-extern void Anim_StartMotion(u8 *arg0, int arg1, int arg2, int arg3, int arg4);
+extern void Anim_StartMotion(void *, s32, s32, s32, s32);
 extern void *lbl_1_data_263B8[];
 
 extern void Shadow_SetLightDir(void *);
@@ -225,7 +225,7 @@ extern void Shadow_SetLightDir(void *);
 
 #pragma dont_inline reset
 
-extern void Shadow_Destroy(void *, int);
+extern void **Shadow_Destroy(void *, s32);
 extern void Model_AttachPieces(void *);
 
 /* Whether the characters show their own faces, hair and accessories; if not, all have the blank face. */
@@ -366,10 +366,10 @@ extern void *PieceSet_Destroy(void *arg0, int arg1);
 extern void* PlateModel_Destroy(void* arg0, int arg1);
 extern void* RunnerModel_Destroy(void* arg0, int arg1);
 extern void* UniformDoll_Destroy(void* arg0, int arg1);
-extern void Node_Update(void);
-extern void Node3D_Update(void);
-extern void Node3D_Draw(void);
-extern void ModelNode_FillDefaults(void);
+extern void Node_Update(void *);
+extern void Node3D_Update(void *);
+extern void Node3D_Draw(void *);
+extern s32 ModelNode_FillDefaults(void *);
 
 /* Gets a character ready to be dressed. */
 int Model_Init(void *p) {
@@ -627,17 +627,17 @@ void Model_SetNumber(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma dont_inline reset
 
 /* Tells a character to ask by itself for the files of its face and uniform. */
-void Model_SetLoadsOwnFiles(u8 *arg0, u8 arg1) {
+void Model_SetLoadsOwnFiles(u8 *arg0, s32 arg1) {
     arg0[0x1BD5] = arg1;
 }
 
 /* Whether the face of a character has already been put once. */
-u8 Model_IsFaceSet(u8 *arg0) {
+s32 Model_IsFaceSet(u8 *arg0) {
     return arg0[0x1C0A];
 }
 
 /* Whether the uniform of a character has already been put once. */
-u8 Model_IsUniformSet(u8 *arg0) {
+s32 Model_IsUniformSet(u8 *arg0) {
     return arg0[0x1C0B];
 }
 
@@ -647,7 +647,7 @@ int Model_IsFaceReady(u8 *arg0) {
     return 0;
 }
 
-void fn_1_167454(u8 *arg0, u8 arg1) {
+void fn_1_167454(u8 *arg0, s32 arg1) {
     arg0[0x1BC7] = arg1;
 }
 
@@ -850,7 +850,7 @@ void Model_SetLifeCharacter(u8 *arg0, s32 arg1) {
 }
 
 /* Gives a character a Mii, or takes it away. */
-void Model_SetMii(u8 *arg0) {
+void Model_SetMii(u8 *arg0, s32 arg1) {
     Look_SetMii(arg0 + 0x44);
     arg0[0x1BC4] = 1;
     arg0[0x1BC5] = 1;
@@ -3126,7 +3126,7 @@ void PieceSet_SetRightEarringPlace(void *arg0, s32 arg1, s32 arg2) {
 }
 
 extern void *lbl_1_data_263A8[];
-extern void Anim_SetWaistUnmirrored(u8 *, int);
+extern void Anim_SetWaistUnmirrored(void *, s32);
 /* Tells in which of the pictures of the left earring its colour goes. */
 void PieceSet_SetLeftEarringPlace(u8 *arg0, s32 arg1, s32 arg2) {
     *(s32 *)(arg0 + arg2 * 4 + 0x16E0) = arg1;
@@ -3289,7 +3289,7 @@ void *FieldBat_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 /* Loads the whole bat of the plays in the field. */
-extern "C" int FieldBat_Init(VObj16683C *arg0) {
+extern "C" int FieldBat_Init(VObj16683C *arg0, s32 arg1) {
     VObj16683C *p;
     ((void (*)(void *))Screen_AttachNode)(arg0);
     ModelNode_SetModel(arg0, (s32)FileData_LoadModel(0x6A1, 0x4002E7EC));
@@ -3313,7 +3313,7 @@ extern "C" int FieldBat_Init(VObj16683C *arg0) {
 }
 #pragma cplusplus reset
 
-void fn_1_16CB4C(void) {
+void fn_1_16CB4C(void *arg0) {
 }
 
 /* Moves the bat of the plays in the field to a place. */
@@ -3333,7 +3333,7 @@ struct VObj16CB58 {
     virtual void vf10();
 };
 /* Shows or hides the bat of the plays in the field. */
-extern "C" void FieldBat_SetVisible(VObj16CB58 *arg0) {
+extern "C" void FieldBat_SetVisible(VObj16CB58 *arg0, s32 arg1) {
     arg0->vf10();
 }
 #pragma cplusplus reset
@@ -3406,7 +3406,7 @@ void* FieldCoachModel_Destroy(void* arg0, int arg1) {
 #pragma dont_inline on
 #pragma cplusplus on
 /* Readies the figure of a coach on the field, with cap and bare hands. */
-extern "C" int FieldCoachModel_Init(VObj1705D8 *arg0) {
+extern "C" int FieldCoachModel_Init(VObj1705D8 *arg0, void *arg1) {
     FieldModel_Init(arg0);
     Model_SetDetail(arg0, 1);
     Model_SetRoleAndGear(arg0, 8);
@@ -3438,7 +3438,7 @@ void* FielderModel_Destroy(void* arg0, int arg1) {
 
 #pragma cplusplus on
 /* Readies the figure of a fielder, with cap and glove. */
-extern "C" int FielderModel_Init(VObj1705D8 *arg0) {
+extern "C" int FielderModel_Init(VObj1705D8 *arg0, void *arg1) {
     FieldModel_Init(arg0);
     Model_SetDetail(arg0, 1);
     Model_SetRoleAndGear(arg0, 5);
@@ -3470,7 +3470,7 @@ void* RunnerModel_Destroy(void* arg0, int arg1) {
 
 #pragma cplusplus on
 /* Readies the figure of a runner, with helmet and bare hands. */
-extern "C" int RunnerModel_Init(VObj1705D8 *arg0) {
+extern "C" int RunnerModel_Init(VObj1705D8 *arg0, void *arg1) {
     FieldModel_Init(arg0);
     Model_SetDetail(arg0, 1);
     Model_SetRoleAndGear(arg0, 4);
@@ -3510,7 +3510,7 @@ void *FieldUmpireModel_Destroy(void *arg0, int arg1) {
 
 #pragma cplusplus on
 /* Readies the figure of an umpire of the bases, with cap and bare hands. */
-extern "C" int FieldUmpireModel_Init(VObj1705D8 *arg0) {
+extern "C" int FieldUmpireModel_Init(VObj1705D8 *arg0, void *arg1) {
     FieldModel_Init(arg0);
     Model_SetDetail(arg0, 1);
     Model_SetRoleAndGear(arg0, 7);
@@ -3582,7 +3582,7 @@ extern s32 BatModel_Attach(void *, s32, s32, s32);
 extern void Model_SetDetail(void *, s32);
 extern void Model_SetShadowMode(void *, s32);
 /* Readies the piece that shows the face of a Mii. */
-int MiiFaceModel_Init(void *arg0) {
+int MiiFaceModel_Init(void *arg0, void *arg1, s32 arg2) {
     MiiHeadModel_Attach(arg0);
     Node3D_SetChanged(arg0, 0);
     return 1;
@@ -3679,7 +3679,7 @@ void CharacterViewModel_SetSide(void *arg0, s32 arg1) {
 }
 
 /* Gives the character of a menu scene one of the 13 bats. */
-void CharacterViewModel_SetBatType(void *arg0) {
+void CharacterViewModel_SetBatType(void *arg0, u32 arg1) {
     BatModel_SetType((u8 *)arg0 + 0x1C20);
 }
 
@@ -4502,13 +4502,13 @@ int Look_GetLeftEarringPlace(char *self) {
 void Look_SetNumberVisible(char *obj, char val) { *(char *)(obj + 0x1fc) = val; }
 
 /* Whether the number of the shirt is painted. */
-unsigned char Look_IsNumberVisible(char *obj) { return *(unsigned char *)(obj + 0x1fc); }
+s32 Look_IsNumberVisible(char *obj) { return *(unsigned char *)(obj + 0x1fc); }
 
 /* Keeps whether the letter of the chest is painted. */
 void Look_SetChestLetterVisible(char *obj, char val) { *(char *)(obj + 0x1fd) = val; }
 
 /* Whether the letter of the chest is painted. */
-unsigned char Look_IsChestLetterVisible(char *obj) { return *(unsigned char *)(obj + 0x1fd); }
+s32 Look_IsChestLetterVisible(char *obj) { return *(unsigned char *)(obj + 0x1fd); }
 
 /* Keeps whether the letter of the cap is painted. */
 void Look_SetCapLetterVisible(char *self, char val) {
@@ -4516,7 +4516,7 @@ void Look_SetCapLetterVisible(char *self, char val) {
 }
 
 /* Whether the letter of the cap is painted. */
-u8 Look_IsCapLetterVisible(u8 *arg0) {
+s32 Look_IsCapLetterVisible(u8 *arg0) {
     return arg0[0x1FE];
 }
 
@@ -4616,7 +4616,7 @@ void MenuBatterModel_SetSide(void *arg0, s32 arg1) {
 }
 
 /* Gives the character of a menu one of the 13 bats. */
-void MenuBatterModel_SetBatType(void *arg0) {
+void MenuBatterModel_SetBatType(void *arg0, s32 arg1) {
     BatModel_SetType((u8 *)arg0 + 0x1C20);
 }
 
@@ -4701,31 +4701,31 @@ void* PlateModel_Destroy(void* arg0, int arg1) {
 }
 
 /* Gets the number of a motion kept by the replay of the at-bat. */
-u32 PlateMotion_GetNumber(u32 arg0) {
+s32 PlateMotion_GetNumber(u16 arg0) {
     return arg0 & 0xFFF;
 }
 
 /* Whether a kept motion belongs to the own form of the player or to the motions everybody shares. */
-u32 PlateMotion_IsOwnForm(u32 arg0) {
+s32 PlateMotion_IsOwnForm(u16 arg0) {
     return (u16)arg0 >> 15;
 }
 
 /* Whether a kept motion is one of a mix of four. */
-u32 PlateMotion_IsFourWay(u32 arg0) {
+s32 PlateMotion_IsFourWay(s32 arg0) {
     return (arg0 >> 14) & 1;
 }
 
 /* Whether a kept motion was put with legs and trunk apart. */
-u32 PlateMotion_IsLegsApart(u32 arg0) {
+s32 PlateMotion_IsLegsApart(u16 arg0) {
     return (arg0 >> 13) & 1;
 }
 
 /* Whether a kept motion comes from the extra file of the batter. */
-u32 PlateMotion_IsFromExtraFile(u32 arg0) {
+s32 PlateMotion_IsFromExtraFile(u16 arg0) {
     return (arg0 >> 12) & 1;
 }
 /* Keeps which motion a character of the at-bat has started, for the replay. */
-void PlateModel_NoteMotion(Obj16F228 *arg0, int flip, u16 id, s32 n, s32 part) {
+void PlateModel_NoteMotion(Obj16F228 *arg0, int flip, s32 id, s32 n, s32 part) {
     Clips16F13C *q = (Clips16F13C *)arg0;
     s32 i;
     s32 j;
@@ -4750,7 +4750,7 @@ void PlateModel_NoteMotion(Obj16F228 *arg0, int flip, u16 id, s32 n, s32 part) {
 }
 
 /* Keeps the two motions a character of the at-bat is mixing, for the replay. */
-void PlateModel_NoteTwoMotions(Obj16F228 *arg0, int arg1, u16 arg2, s32 arg3, u16 arg4, s32 arg5) {
+void PlateModel_NoteTwoMotions(Obj16F228 *arg0, int arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     arg0->a[0] = 0xFFFF;
     arg0->a[1] = 0xFFFF;
     arg0->a[2] = 0xFFFF;
@@ -4801,7 +4801,7 @@ void PlateModel_NotePartMotion(Obj16F228 *arg0, int flip, u16 id, s32 part) {
 }
 
 /* Keeps the motions of legs and trunk of a character of the at-bat, put at the same time, for the replay. */
-void PlateModel_NoteLegsAndTrunk(Obj16F228 *arg0, int arg1, u16 arg2, u16 arg3) {
+void PlateModel_NoteLegsAndTrunk(Obj16F228 *arg0, int arg1, s32 arg2, s32 arg3) {
     arg0->a[0] = 0xFFFF;
     arg0->a[1] = 0xFFFF;
     arg0->a[2] = 0xFFFF;
@@ -5008,7 +5008,7 @@ s32 BatModel_GetState(void *arg0) {
 }
 
 extern u32 lbl_1_data_267F8[14];
-extern void *FileData_LoadTexture(s32, u32);
+extern void *FileData_LoadTexture(s32, s32);
 extern void AdditiveShader_SetTexture(void *, void *);
 extern void AdditiveShader_SetPalette(void *, void *);
 void BatModel_SetType(arg0, arg1)

@@ -11,7 +11,6 @@
 #include "game/match/announcer.h"
 #include "game/match/pitch_result.h"
 #include "game/league/league_main_menu.h"
-#include "game/league/league_match_card.h"
 #include "game/league/league_options_menu.h"
 #include "game/league/league_schedule.h"
 #include "game/league/league_team_entry_menu.h"
@@ -21,6 +20,32 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/ui/batter_grade_row.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void LeagueMainMatchCard_BuildBackground(void *);
+void LeagueMainMatchCard_BuildParts(void *);
+s32 LeagueNumberInput_GetAnswer(void *);
+void *LeagueNumberInput_New(void *, s32);
+void LeagueNumberInput_Open(u8 *);
+void LeagueNumberInput_SetLimits(void *, s32, s32);
+void LeagueNumberInput_SetValue(void *, s32);
+void *LeagueOptionsMenu_New(void *);
+void *LeagueOptionsMenu_NewForSetup(void *);
+void LeagueOptionsMenu_SetMode(void *, s32);
+u8 League_GetHeadToHeadGameNumber(void);
+void *League_GetMatchIndex(void);
+void League_GetMatchTeams(s32, s32, s32 *, s32 *);
+s32 League_GetSeriesGameNumber(s32, s32);
+s32 League_IsOpeningMatch(void);
+void League_SetMatchIndex(void *);
+void League_StoreMatchScore(void *, void *, s32, s32);
+#ifdef __cplusplus
+}
+#endif
 extern u32 lbl_1_data_12A150[];
 extern void Window_SetImmediateDraw(void *, s32);
 extern void Window_AddText(void *, s32, u32, s32, u32);
@@ -151,7 +176,6 @@ struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
 #pragma cplusplus on
 class Obj399564 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 #pragma cplusplus reset
-extern void Math_ClearVec4(void *);
 extern int League_IsSeasonKind(void);
 #pragma cplusplus on
 class Obj3979C4 { public: virtual void v08(s32); };
@@ -181,7 +205,7 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
 }
 #pragma pop
 
-extern s32 Pane_SetPos();
+extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 class Obj38BB { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14(); virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); };
 static inline void fn_38BB_v10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)p)->vf10(a, b, c); }
@@ -504,7 +528,7 @@ extern "C" s32 Input_IsDownPressed(s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void LeaguePlayoff_SetMatch(s32, s32, const Unk399118 *);
+extern "C" void LeaguePlayoff_SetMatch(s32, s32, void *);
 
 #pragma cplusplus reset
 
@@ -710,7 +734,6 @@ class D397EEC { public: virtual ~D397EEC(); };
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-extern void LeagueMatchCard_SetMatch();
 
 void LeagueMainMatchCard_BuildBackground(void *arg0) {
     void *parent;
@@ -1095,7 +1118,7 @@ s32 League_GetSeriesGameNumber(s32 arg0, s32 arg1) {
 
 void LeaguePlayoff_StoreMatchScore(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern Unk399118 *LeaguePlayoff_GetMatch();
-    extern void LeaguePlayoff_SetMatch();
+    extern void LeaguePlayoff_SetMatch(s32, s32, void *);
     extern void LeagueGame_SetScore(Unk399118 *, s32, s32);
     Unk399118 sp8;
 
@@ -1335,22 +1358,17 @@ void LeagueNumberInput_Start(void *arg0) {
 }
 
 #pragma fp_contract off
-extern void LeagueMainMatchCard_Destroy(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
+extern void Pane_Update(void *);
+extern void Pane_Draw(void *);
+extern void Pane_UpdateMatrix(void *);
 const u32 lbl_1_rodata_28070[2] = { 4, 5 };
 __declspec(section ".rodata") void *lbl_1_rodata_28078[6] = {
     0, (void *)-1, (void *)LeagueNumberInput_StepWait, 0, (void *)-1, (void *)LeagueNumberInput_StepChange
 };
 
 void LeagueNumberInput_Build(u8 *arg0, void *arg1) {
-    extern void Pane_SetRoot(void *, s32);
     extern void NumberText_SetAlign(void *, s32);
-    extern void *Screen_CreateButtonIcon(void *, u32);
-    extern void Math_ClearVec4(void *);
     extern void ButtonIcon_GetSize(void *, f32 *);
-    extern void Pane_SetPosXY(void *, f32, f32);
     extern const u32 lbl_1_rodata_28070[];
     f32 size[4] __attribute__((aligned(16)));
     s16 w;

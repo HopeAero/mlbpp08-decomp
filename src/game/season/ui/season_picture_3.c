@@ -84,7 +84,7 @@ extern void __destroy_arr(void *, void *, s32, s32);
 extern void SeasonPictureFigure_SetKind(void *);
 u32 SeasonPictureKind_GetFile(s32 arg0);
 u32 SeasonPictureKind_GetFrontPicture(void *arg0, s32 arg1);
-extern void SeasonPictureFigure_Create(void *);
+extern void *SeasonPictureFigure_Create(void *);
 extern void *lbl_1_data_152D60[];
 
 #pragma dont_inline on
@@ -196,7 +196,7 @@ struct V5E9BF4 { s32 a[4]; } __attribute__((aligned(16)));
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" {
-s32 ComposedPictureHolder_Get(void *);
+void *ComposedPictureHolder_Get(void *);
 }
 #pragma cplusplus reset
 
@@ -416,7 +416,7 @@ extern "C" void SeasonPictureFrame_BuildSides(u8 *arg0, void *arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-void fn_1_5EBA6C(void) {
+void fn_1_5EBA6C(void *arg0) {
 }
 
 void fn_1_5EBA70(void) {
@@ -445,7 +445,7 @@ s32 SeasonPictureFrame_UpdateSides(u8 *arg0) {
     return a != 0 || b != 0;
 }
 
-void SeasonPictureFrame_StartLine(void *arg0) {
+void SeasonPictureFrame_StartLine(void *arg0, s32 arg1) {
     ((void (*)(s32))SeasonPictureBand_StartMove)(*(s32 *)((u8 *)arg0 + 0x40));
 }
 
@@ -571,9 +571,9 @@ extern "C" void *SeasonPictureLights_New(void *arg0);
 #pragma use_lmw_stmw on
 
 #pragma fp_contract off
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 
 extern "C" void SeasonPictureLights_SetPlace(void *p, s32 arg1);
 #pragma fp_contract reset

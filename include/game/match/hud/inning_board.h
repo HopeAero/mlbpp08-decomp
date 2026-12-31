@@ -29,6 +29,9 @@ void fn_1_1B40A0(void);
 void fn_1_1B40A4(void);
 void fn_1_1B40A8(void);
 s32 ScreenShade_Destroy(s32, s32);
+void StepTask_Resume(void *);
+void fn_1_1B3FF8(void *, void *);
+void StepTask_Suspend(void *);
 
 #ifdef __cplusplus
 }

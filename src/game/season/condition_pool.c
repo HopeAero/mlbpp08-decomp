@@ -4,8 +4,18 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/season/condition_and_rotation.h"
-#include "game/season/condition_pool.h"
 #include "game/season/roster_plan.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *ConditionMap_Create(void *);
+void *ConditionPool_Create(void *);
+void *DriftingTeamMark_Destroy(void *, s32);
+void *DriftingTeamMark_New(void *);
+#ifdef __cplusplus
+}
+#endif
 
 typedef struct { s32 a, b, c; } Words3;
 
@@ -44,7 +54,7 @@ void *ConditionPool_Create(void *arg0) {
     return arg0;
 }
 
-void *ConditionPool_Destroy(register void *arg0, register int arg1) {
+void *ConditionPool_Destroy(register void *arg0, s32 arg1) {
     if (arg0 != 0) {
         ConditionPool_DestroyBase(arg0, -1);
         if (arg1 > 0) {

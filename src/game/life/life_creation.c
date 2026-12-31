@@ -7,6 +7,8 @@
 #include "game/life/life_day_plan.h"
 #include "game/life/life_player.h"
 #include "game/life/life_team_role.h"
+#include "game/roster/packed_player.h"
+#include "game/ui/glyph_text.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -36,7 +38,6 @@ static inline u8 GetStat4ADD94(Stats4ADD94 *s, s32 i) { return s->v[i]; }
 static inline void SetStat4ADD94(Stats4ADD94 *s, s32 i, u8 v) { s->v[i] = v; }
 extern void LifeCreation_GiveBreakingBalls(void *, Fn4A2A60Obj *, s32);
 extern Stats4ADD94 *LifeGrowth_GetFielderStart(s32, s32);
-extern void PackedPlayer_SetAptitude(void *, u8, u8);
 extern void *lbl_1_data_13DA7C[];
 extern void *lbl_1_data_13DA88[];
 #pragma cplusplus on
@@ -178,7 +179,6 @@ struct fn_1_49E8A0_child {
 
 #pragma function_align reset
 
-extern void PackedPlayer_SetPitchType(void *, u32, u32);
 
 #pragma dont_inline on
 
@@ -197,8 +197,6 @@ extern void PackedPlayer_SetPitchType(void *, u32, u32);
 #pragma dont_inline reset
 
 u8 PackedPlayer_GetPitchType(void *, u8);
-u8 PackedPlayer_GetPitchLevel(void *, u8);
-void PackedPlayer_SetPitchLevel(void *, u8, u8);
 #pragma use_lmw_stmw on
 #pragma function_align 4
 
@@ -317,7 +315,6 @@ extern "C" void LifeCreation_SetupPlayer(void *arg0) {
 #pragma pop
 #pragma pop
 extern "C" u8 PackedPlayer_GetPitchType(void *, u8);
-extern "C" u8 PackedPlayer_GetPitchLevel(void *, u8);
 extern "C" s32 Pitch_KmhToMph(u32);
 extern "C" void *lbl_1_data_13DA64[];
 /* experience points of the player: 9999 = learned for good, 4999 = half learned */

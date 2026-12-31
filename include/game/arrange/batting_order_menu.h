@@ -45,6 +45,14 @@ void *SecondOrderMenu_New(void *);
 void SecondOrderMenu_BuildOptions(void *);
 u8 SecondOrderMenu_HasKeptOrder(void);
 s32 fn_1_1F650(void);
+void BattingOrderMenu_Init(void *);
+void BattingOrderMenu_Build(void *);
+s32 BattingOrderMenu_Exchange(void *);
+void BattingOrderMenu_DrawCards(void *);
+void *SecondOrderMenu_Create(void *);
+void SecondOrderMenu_LoadOrder(void *);
+void SecondOrderMenu_DrawAll(void *);
+void SecondOrderMenu_CopyOrder(void *);
 
 #ifdef __cplusplus
 }

@@ -12,7 +12,23 @@
 #include "game/roster/pitch_chart.h"
 #include "game/roster/player_card.h"
 #include "game/roster/player_code.h"
-#include "game/ui/team_logo.h"
+#include "game/arrange/team_mark.h"
+/* not from their header: this file has another function of it with other types */
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *ArrangeTeam_CreatePlayers(void *);
+void *TeamLogo_Create(void *, void *, s32);
+void *TeamLogo_Destroy(void *, s32);
+void *TeamLogo_GetFile(s32);
+s32 TeamLogo_Init(void *);
+void TeamLogo_SetKind(void *, s32);
+void TeamLogo_SetTeam(void *, s32);
+void TeamLogo_SetTeamAndKind(void *, s32, s32);
+s32 TeamLogo_ShowRecord(void *, u8 *);
+#ifdef __cplusplus
+}
+#endif
 
 #pragma cplusplus on
 class Fn24036CDel { public: virtual ~Fn24036CDel(); };
@@ -28,7 +44,6 @@ public:
 };
 #pragma cplusplus reset
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_SetInset(void *, f32);
 extern void TeamLogo_SetPicture(void *, s32, s32);
 extern u32 Node_IsVisible(void *);
 
@@ -640,8 +655,6 @@ extern s32 TeamLogo_CreateArrangeDrawing(void *, s32);
 extern void fn_1_23E2F0(void *, s32);
 /* Shows the logo of an Arrange team from the data of its look. */
 s32 TeamLogo_ShowRecord(void *arg0, u8 *arg1) {
-    extern void TeamMark_ShowRecord(void *, void *);
-    extern void TeamMarkPicture_SetMark(void *, s32);
     extern void TeamLogo_ShowKind(void *);
     s32 state = M2C_FIELD(arg0, s32 *, 0x1F0);
 
@@ -698,8 +711,6 @@ s32 TeamLogo_ShowRecord(void *arg0, u8 *arg1) {
 
 /* Shows the logo of a team made in Arrange. */
 s32 TeamLogo_ShowArrangeTeam(void *arg0, void *arg1) {
-    extern void TeamMark_ShowTeam(void *, void *);
-    extern void TeamMarkPicture_SetMark(void *, s32);
     extern void TeamLogo_ShowKind(void *);
     s32 state = M2C_FIELD(arg0, s32 *, 0x1F0);
     u8 *info = (u8 *)arg1 + 0x42;
@@ -758,7 +769,7 @@ s32 TeamLogo_ShowArrangeTeam(void *arg0, void *arg1) {
 
 #pragma dont_inline reset
 /* Shows a made-up mark for a club, of one colour for each side. */
-void TeamLogo_ShowDefaultMark(void *arg0, u8 arg1, s32 arg2) {
+void TeamLogo_ShowDefaultMark(void *arg0, s32 arg1, s32 arg2) {
     u8 group[0x2448];
 
     ArrangeTeam_CreatePlayers(group);
@@ -855,9 +866,9 @@ extern s32 TeamLogo_ShowArrangeTeam(void *, void *);
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 
-extern "C" void Pane_Update(void);
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
 void *lbl_1_data_63810[16] = {
     0, 0, (void *)TeamLogo_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,
