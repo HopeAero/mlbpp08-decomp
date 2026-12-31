@@ -12,6 +12,10 @@
 #include "game/roster/packed_player.h"
 #include "game/ui/glyph_text.h"
 #include "game/life/life_growth_extra.h"
+
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
 static inline u8 GetStat4ADD94(Stats4ADD94 *s, s32 i) { return s->v[i]; }
 static inline void SetStat4ADD94(Stats4ADD94 *s, s32 i, u8 v) { s->v[i] = v; }
 extern void LifeCreation_GiveBreakingBalls(void *, Fn4A2A60Obj *, s32);

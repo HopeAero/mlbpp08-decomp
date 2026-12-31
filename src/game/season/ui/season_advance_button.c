@@ -1138,7 +1138,7 @@ inline Table66E354 *copyTable66E354(Table66E354 *dst, const Table66E354 *src) {
 
 #pragma cplusplus reset
 
-void tmp_a(void *arg0, int arg1) {
+static void tmp_a(void *arg0, int arg1) {
     u8 count = 0;
     u16 *p = (u16 *)arg0;
     u32 i = 0;
@@ -1147,7 +1147,7 @@ void tmp_a(void *arg0, int arg1) {
     }
 }
 
-void tmp_b(void *arg0, int arg1) {
+static void tmp_b(void *arg0, int arg1) {
     u8 count = 0;
     u16 *p = (u16 *)arg0;
     u32 i = 0;

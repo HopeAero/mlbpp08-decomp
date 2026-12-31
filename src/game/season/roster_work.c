@@ -572,7 +572,7 @@ void RosterWork_StepBegin(void *arg0) {
 #pragma dont_inline reset
 #pragma cplusplus on
 extern "C" u32 Season_GetToday(void);
-extern "C" s32 Season_IsDayInRange(u32 *, u32);
+static s32 Season_IsDayInRange(u32 *, u32);
 
 #pragma cplusplus reset
 void RosterWork_PlanPostseason(void *arg0) {
@@ -892,7 +892,7 @@ float FrameBudget_GetSpent(u8 *arg0);
 #pragma dont_inline on
 /* Is day `arg1` inside the tramo {first, last} (days of the year, gSeasonPeriods)? A tramo with
  * first >= last wraps the new year: first..Dec 31 and Jan 1..last. */
-s32 Season_IsDayInRange(u32 *arg0, u32 arg1) {
+static s32 Season_IsDayInRange(u32 *arg0, u32 arg1) {
     if (arg0[0] < arg0[1]) {
         return arg0[0] <= arg1 && arg1 <= arg0[1];
     }

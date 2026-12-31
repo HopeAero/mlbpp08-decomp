@@ -3057,7 +3057,7 @@ extern "C" void *AbilityScoreList_DestroyBlock(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_1_58286C_tmp(void *arg0, s32 arg1) {
+static void fn_1_58286C_tmp(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Fn5826F4Cls *p;
         *(void **)arg0 = ((u8 *)lbl_1_data_14BB30);

@@ -35,6 +35,10 @@
 #include "game/edit/looks_editor.h"
 #include "game/match/match_task.h"
 #include "game/save/data_menu.h"
+
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
 extern void *memset(void *, int, unsigned long);
 
 typedef struct S2D9A58 {

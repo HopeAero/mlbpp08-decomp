@@ -70,7 +70,7 @@ extern void *RosterScrollList_Create(void *, int);
 extern void ScrollList_SetIndex(void *, int, int, int);
 void PlayerRowCellHolder_Init(int *arg0, int arg1);
 extern void FormIconHolder_Init(s32 *, s32);
-int fn_1_54592C();
+static int fn_1_54592C();
 int ScrollNodeList_GetSize();
 #pragma cplusplus on
 /* Creates a scrolling player column for the major and minor league roster screen. */

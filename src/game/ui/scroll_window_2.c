@@ -189,7 +189,7 @@ public:
 #pragma cplusplus reset
 
 extern s32 lbl_1_data_15A84[];
-int fn_1_54592C();
+static int fn_1_54592C();
 int ScrollNodeList_GetSize();
 extern s32 lbl_1_data_1464C8[];
 typedef struct { void (*f[4])(s32); } Tbl36F50;

@@ -10,6 +10,10 @@
 #include "game/life/life_shop_menu.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/season_dates.h"
+
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
 typedef struct { s32 v[5]; } Tbl4CBFDC;
 extern s32 Life_GetSkillLevel(s32);
 typedef struct { s32 v[5]; } Tbl4CBECC;

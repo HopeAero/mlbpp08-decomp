@@ -6,6 +6,10 @@
 #include "game/life/life_day_plan.h"
 #include "game/life/life_school_panel.h"
 #include "game/life/life_start_days.h"
+
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;

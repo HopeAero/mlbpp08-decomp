@@ -161,7 +161,7 @@ extern s32 Player_IsConditionLocked();
 extern u32 lbl_1_data_14C9F8[3];
 
 #pragma cplusplus on
-extern "C" void fn_1_58C90C_tmp(void *arg0, s32 arg1) {
+static void fn_1_58C90C_tmp(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Vt593Dtor *p;
         *(void **)arg0 = lbl_1_data_14C9F8;

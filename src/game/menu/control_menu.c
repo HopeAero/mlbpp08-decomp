@@ -29,6 +29,10 @@
 #include "engine/system/engine.h"
 #include "game/edit/looks_editor.h"
 #include "game/match/match_heroes_and_sides.h"
+
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {

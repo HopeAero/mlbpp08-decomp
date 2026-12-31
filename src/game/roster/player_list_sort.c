@@ -9,6 +9,10 @@
 #include "game/save/team_move_menu.h"
 #include "game/stadium/particle_emitter.h"
 
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
+
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
     *dst = *src;
 }

@@ -22,6 +22,10 @@
 #include "game/ui/talk_log.h"
 #include "game/life/life_menu.h"
 
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
+
 /* Life Choice Panel: 0x1A0 bytes. */
 typedef struct LifeChoicePanel {
     u8 pad0[0x19C];

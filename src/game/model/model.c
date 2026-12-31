@@ -294,7 +294,7 @@ static inline void setCatcherGear(u8 *p, s32 value) {
 
 #pragma dont_inline reset
 
-void BatModel_SetType();
+static void BatModel_SetType();
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -354,7 +354,7 @@ int arg1;
 }
 
 /* Gets which of the 13 bats it is. */
-s32 BatModel_GetType(void *arg0) {
+static s32 BatModel_GetType(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x28C);
 }
 

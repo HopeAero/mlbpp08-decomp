@@ -229,7 +229,6 @@ typedef struct { s32 a, b; } I5765E8;
 typedef struct { s32 a, b, c; } J5765E8;
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) V5765E8;
 typedef struct { s32 a, b, c, d; u8 list[0x240]; s32 x250; s32 x254; s32 x258; s32 pad; V5765E8 x260; } __attribute__((aligned(16))) O5765E8;
-extern s32 numberPos5765E8[4] ;
 s32 markPos5765E8[2] = { 0x40021600, 0x40021604 };
 extern void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 extern s32 Rect_GetWidth(void *);
@@ -330,7 +329,7 @@ void RosterEventList_Build(S5765E8 *self, void *arg1) {
             Pane_SetRoot(self->picture[j], 0);
             self->number[j] = MonthIcon_New(self->panel[j], 1);
             Pane_SetRoot(self->number[j], 0);
-            SeasonLayout_GetPicturePosition(&v50, 0x6AA, numberPos5765E8[0]);
+            SeasonLayout_GetPicturePosition(&v50, 0x6AA, mode0Places_14AE50[0]);
             Pane_SetPos(self->number[j], &v50);
             n = j * 2;
             self->mark[n] = (void *)NumberText_Create(self->panel[j], 0, 0x10);

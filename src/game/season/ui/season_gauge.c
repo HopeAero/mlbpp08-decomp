@@ -11,6 +11,10 @@
 #include "game/season/player_search.h"
 #include "game/season/ui/season_screen.h"
 #include "engine/2d/picture_group.h"
+
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
 #pragma cplusplus on
 struct VDel592E6C { virtual void vf08(s32 arg); };
 #pragma cplusplus reset
@@ -117,7 +121,7 @@ struct S589938 { u8 pad[0x28]; Pmf589938 fn; };
 extern u32 lbl_1_data_14C9F8[3];
 
 #pragma cplusplus on
-extern "C" void fn_1_58C90C_tmp(void *arg0, s32 arg1) {
+static void fn_1_58C90C_tmp(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Vt593Dtor *p;
         *(void **)arg0 = lbl_1_data_14C9F8;

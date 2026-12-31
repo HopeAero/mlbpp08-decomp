@@ -30,6 +30,10 @@
 #include "game/ui/stretch_frame.h"
 #include "game/edit/looks_editor.h"
 
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
+
 /* Practice Order Menu: 0x3A90 bytes. */
 typedef struct PracticeOrderMenu {
     u8 pad0[0x3624];

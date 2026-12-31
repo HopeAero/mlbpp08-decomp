@@ -14,6 +14,10 @@
 #include "game/season/ui/row_widgets.h"
 #include "game/ui/label_and_slides.h"
 #include "game/arrange/pitcher_role_menu.h"
+
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {

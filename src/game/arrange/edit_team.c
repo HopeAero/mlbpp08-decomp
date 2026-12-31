@@ -5,6 +5,10 @@
 #include "game/roster/player_table.h"
 #include "game/roster/player_pack.h"
 #include "game/match/match_task.h"
+
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
 extern void *lbl_1_data_3970[];
 extern u8 lbl_1_data_2078[16];
 extern u8 lbl_1_data_21D0[12];

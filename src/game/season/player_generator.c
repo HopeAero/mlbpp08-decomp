@@ -62,6 +62,10 @@
 #include "game/season/team_score_list.h"
 #include "game/season/ui/season_change_gauge.h"
 
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
+
 /* Byte Map: 0x14 bytes. */
 typedef struct ByteMap {
     /* 00 */ s32 unk0;

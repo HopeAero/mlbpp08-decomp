@@ -32,6 +32,10 @@
 #include "game/arrange/fielder_role_menu.h"
 #include "game/edit/looks_editor.h"
 
+#pragma cplusplus on
+inline void operator delete(void *p) { Memory_Delete(p); }
+#pragma cplusplus reset
+
 /* Practice Batter Menu: 0x56C0 bytes. */
 typedef struct PracticeBatterMenu {
     u8 pad0[0x31A8];
