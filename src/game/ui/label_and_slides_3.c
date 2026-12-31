@@ -410,7 +410,7 @@ extern "C" void SeasonMessage_StartPage(u8 *arg0) {
     TextWindow_StartPage(arg0);
 }
 
-extern void TextWindow_StartText(void*);
+extern "C" void TextWindow_StartText(void*);
 /* Hides the icons and starts another message. */
 extern "C" void SeasonMessage_StartText(u8 *arg0) {
     u8 *base = arg0 + 0x20000;

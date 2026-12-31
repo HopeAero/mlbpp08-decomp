@@ -213,10 +213,10 @@ typedef struct {
     u8 pad1[7];
     void *x2c14;
 } S41A004;
-extern void Screen_Update(void *);
-extern s32 Input_IsDownPressed(s32);
-extern s32 Input_IsCancelPressed(s32);
-extern void LoadingSign_Show(s32);
+extern "C" void Screen_Update(void *);
+extern "C" s32 Input_IsDownPressed(s32);
+extern "C" s32 Input_IsCancelPressed(s32);
+extern "C" void LoadingSign_Show(s32);
 extern void Screen_SetState(void *, int);
 #define CALL41A004(s) ((V41A004 *)(s))->vC0(0x198, 0)
 extern "C" void LifeCareerRoll_Update(S41A004 *self);

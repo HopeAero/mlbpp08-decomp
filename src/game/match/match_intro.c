@@ -1079,7 +1079,7 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V31C858;
 #pragma optimize_for_size on
 extern "C" void Model_GetBoneTransform(void *, void *, s32);
 
-void fn_1_319FE8(u8 *arg0, s32 arg1);
+extern "C" void fn_1_319FE8(u8 *arg0, s32 arg1);
 
 #pragma optimize_for_size reset
 

@@ -644,11 +644,12 @@ extern "C" void SuccessStatusPanel_DrawLabels(u8 *arg0) {
 
 #pragma cplusplus on
 /* Draws the name of the player with the colour of his positions. */
+extern "C" s32 PlayerPlate_ChooseBack();
+extern "C" u8 Player_GetAptitude(u8 *, s32);
 void SuccessStatusPanel_DrawName(void * p_) {
     extern const u32 lbl_1_rodata_185A4[];
     extern const f32 lbl_1_rodata_185A0[];
-    s32 PlayerPlate_ChooseBack();
-    u8 Player_GetAptitude(u8 *, s32);
+
     u8 * p = (u8 *)p_;
     class V {
     public:

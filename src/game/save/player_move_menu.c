@@ -309,7 +309,7 @@ extern "C" void SavedPlayersStore_SetPaused(u8 *arg0, u8 arg1);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-u8 SavedPlayersStore_HasSlot0(u8 *arg0);
+extern "C" u8 SavedPlayersStore_HasSlot0(u8 *arg0);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on

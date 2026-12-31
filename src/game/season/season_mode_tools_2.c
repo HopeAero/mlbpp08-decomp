@@ -170,7 +170,7 @@ extern "C" {
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma auto_inline on
-extern void Window_Clear(void *);
+extern "C" void Window_Clear(void *);
 
 #pragma auto_inline reset
 #pragma cplusplus reset

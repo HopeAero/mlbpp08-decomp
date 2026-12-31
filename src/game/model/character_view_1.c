@@ -1219,22 +1219,22 @@ typedef struct { C14BF54 c[3]; } R14BF54;
 extern R14BF54 lbl_1_data_1DC18[];
 extern f32 poseTable[];
 struct O14BF54 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(f32); };
-void CharacterViewModel_SetRole(void *, s32);
-void Model_SetLifeCharacter(void *, s32);
-void CharacterViewModel_SetBatType(void *, u32);
-void Model_SetGloveColor(void *, u32);
-void CharacterViewAnim_SetPose(void *, s32);
-void CharacterViewAnim_SetBattingForm(void *, s32, s32);
-void CharacterViewAnim_SetPitchingForm(void *, s32, s32);
-void CharacterViewModel_SetSide(void *, s32);
-void Model_SetExpression(void *, s32);
-void CharacterViewAnim_StartPose(void *);
-void *FileData_LoadModel(void *, void *);
-void ModelNode_SetModel(void *, void *);
-void Node3D_SetChanged(void *, s32);
-s32 Anim_IsMoverMirrored(void *);
-void Model_SetShadowMode(void *, s32);
-void Model_SetRotation(void *, void *);
+extern "C" void CharacterViewModel_SetRole(void *, s32);
+extern "C" void Model_SetLifeCharacter(void *, s32);
+extern "C" void CharacterViewModel_SetBatType(void *, u32);
+extern "C" void Model_SetGloveColor(void *, u32);
+extern "C" void CharacterViewAnim_SetPose(void *, s32);
+extern "C" void CharacterViewAnim_SetBattingForm(void *, s32, s32);
+extern "C" void CharacterViewAnim_SetPitchingForm(void *, s32, s32);
+extern "C" void CharacterViewModel_SetSide(void *, s32);
+extern "C" void Model_SetExpression(void *, s32);
+extern "C" void CharacterViewAnim_StartPose(void *);
+extern "C" void *FileData_LoadModel(void *, void *);
+extern "C" void ModelNode_SetModel(void *, void *);
+extern "C" void Node3D_SetChanged(void *, s32);
+extern "C" s32 Anim_IsMoverMirrored(void *);
+extern "C" void Model_SetShadowMode(void *, s32);
+extern "C" void Model_SetRotation(void *, void *);
 static inline V14BF54 *make4_14BF54(V14BF54 *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; return v; }
 static inline V14BF54 *make3_14BF54(V14BF54 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = z; return v; }
 static inline void set4_14BF54(V14BF54 *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }

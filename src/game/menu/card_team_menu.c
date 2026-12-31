@@ -130,7 +130,7 @@ extern void *Slide_Destroy(void *, s32);
 
 #pragma cplusplus on
 
-extern void *Slide_Create(void *);
+extern "C" void *Slide_Create(void *);
 
 #pragma cplusplus reset
 

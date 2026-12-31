@@ -209,8 +209,8 @@ extern "C" void *ModelSet_Destroy(u8 *arg0, s32 arg1)
     return arg0;
 }
 
-extern void ModelSet_LoadPieces(void *);
-extern void ModelSet_SetPieceVariants(void *);
+extern "C" void ModelSet_LoadPieces(struct ResourceSet176488 *);
+extern "C" void ModelSet_SetPieceVariants(u8 *);
 /* Loads everything the characters of a scene share: painter, layers of drawing and every piece whose file is in
    memory. */
 extern "C" s32 ModelSet_Init(u8 *arg0, void *arg1, void *arg2) {
@@ -245,8 +245,8 @@ extern "C" s32 ModelSet_Init(u8 *arg0, void *arg1, void *arg2) {
     Screen_AttachNode(arg0 + 0x140, arg0);
     Screen_AttachNode(arg0 + 0x1C0, arg0);
     ModelStates_Init(arg0 + 0x1964);
-    ModelSet_LoadPieces(arg0);
-    ModelSet_SetPieceVariants(arg0);
+    ModelSet_LoadPieces((struct ResourceSet176488 *)arg0);
+    ModelSet_SetPieceVariants((u8 *)arg0);
     return 1;
 }
 

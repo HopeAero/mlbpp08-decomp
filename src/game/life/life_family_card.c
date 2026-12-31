@@ -93,8 +93,8 @@ static inline f32 sub_47CC1C(const f32 *a, const f32 *b) { f32 y = b[0]; return 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 __declspec(section ".rodata") static s32 r_47CC1C = 0x30;
-extern void NumberText_SetAlign(void *, s32);
-extern void *NumberText_Create(void *, s32, s32);
+extern "C" void NumberText_SetAlign(void *, s32);
+extern "C" void *NumberText_Create(void *, s32, s32);
 
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
@@ -208,19 +208,19 @@ static s32 s68_47D[4] = { 0x40000074, 0x40000078, 0x4000007C, 0x40000080 };
 static s32 s78_47D[1] = { 0x40000068 };
 static s32 s7C_47D[1] = { 0x4000006C };
 
-extern void *PlayerPlate_New(void *, int);
-extern void PlayerPlate_SetBack(void *, int);
-extern void PlayerPlate_SetName(void *, void *);
-extern void Layout_LoadPoint(void *, void *, void *);
-extern void Pane_SetRoot(void *, int);
-extern void Pane_SetPos(void *, void *);
+extern "C" void *PlayerPlate_New(void *, int);
+extern "C" void PlayerPlate_SetBack(void *, int);
+extern "C" void PlayerPlate_SetName(void *, void *);
+extern "C" void Layout_LoadPoint(f32 *, s32, s32);
+extern "C" void Pane_SetRoot(void *, s32);
+extern "C" void Pane_SetPos(void *, f32 *);
 void LifeFamilyCard_BuildName(void *arg0, void *arg1) {
     u8 buf[16] __attribute__((aligned(16)));
     Math_ClearVec4(buf);
-    Layout_LoadPoint(buf, (void *)s00_47D[0], (void *)lbl_1_data_13B184[0]);
+    Layout_LoadPoint((f32 *)buf, (s32)s00_47D[0], (s32)lbl_1_data_13B184[0]);
     M2C_FIELD(arg0, void **, 0xF8) = PlayerPlate_New(arg0, 1);
     Pane_SetRoot(M2C_FIELD(arg0, void **, 0xF8), 0);
-    Pane_SetPos(M2C_FIELD(arg0, void **, 0xF8), buf);
+    Pane_SetPos(M2C_FIELD(arg0, void **, 0xF8), (f32 *)buf);
     if (M2C_FIELD(arg1, s32 *, 0) == 3) {
         PlayerPlate_SetBack(M2C_FIELD(arg0, void **, 0xF8), 0x15);
     } else if (M2C_FIELD(arg1, s32 *, 0) == 1) {
@@ -233,7 +233,7 @@ void LifeFamilyCard_BuildName(void *arg0, void *arg1) {
 
 extern void *SurfBuilder_Create(int);
 extern void SurfBuilder_AddGroup(void *, void *, int);
-extern void SurfBuilder_AddFromFile(void *, void *, void *);
+extern "C" void SurfBuilder_AddFromFile(void *, void *, void *);
 extern void *SurfBuilder_Build(void *, int);
 
 class Unk47D820 {
@@ -258,9 +258,9 @@ extern "C" void LifeFamilyCard_BuildFrame(void *arg0) {
 typedef struct { u32 y : 8; u32 m : 4; u32 d : 5; u32 rest : 15; } __attribute__((aligned(16))) D47D8F4;
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) V47D8F4;
 
-extern void PackedDate_CopyFrom(void *, void *);
-extern void NumberText_SetPlaces(void *, s32);
-extern void NumberText_SetValue(void *, s32, s32, s32);
+extern "C" void PackedDate_CopyFrom(void *, void *);
+extern "C" void NumberText_SetPlaces(void *, s32);
+extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 
 void LifeFamilyCard_BuildBirthDate(void *arg0, void *arg1) {
 
@@ -376,8 +376,8 @@ extern "C" void LifeFamilyCard_BuildPanel(void *arg0, void *arg1) {
 
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, (void *)s00_47D[0], (void *)s60_47D[0]);
-    Layout_LoadPoint(b, (void *)s00_47D[0], (void *)s60_47D[1]);
+    Layout_LoadPoint(a, (s32)s00_47D[0], (s32)s60_47D[0]);
+    Layout_LoadPoint(b, (s32)s00_47D[0], (s32)s60_47D[1]);
     obj = Screen_CreatePanel(arg0, 0);
     M2C_FIELD(arg0, void **, 0xE0) = obj;
     if (M2C_FIELD(arg1, s32 *, 0) == 3) {

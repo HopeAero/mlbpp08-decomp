@@ -1563,14 +1563,14 @@ extern "C" {
 }
 #define W4D2130(g, j) (((f32 *(*)(void *, u32))ColumnWidthList_GetAt)((u8 *)((void *(*)(void *))fn_1_4D7970)(g) + 0xC, j))
 static inline void Vis4D2130(void **o, s32 v) { ((V4D2130 *)*o)->v10(v); }
-void *ScrollListBase_GetIndex(void *);
-extern void *ScrollListBase_GetPrevIndex(void *arg0);
-extern s32 ScrollList_GetVisibleSlot(void *arg0);
-extern void Math_CopyRect(f32 *__restrict arg0, f32 *__restrict arg1);
-extern void ScrollListBase_GetClipRect(void *arg0);
-extern s32 PageScrollList_CalcScrollDistance(void *arg0, s32 arg1);
-extern int NumberTextList_GetSize(void *arg0);
-extern void **PanelPictureList_At(void *, void *);
+extern "C" void *ScrollListBase_GetIndex(void *);
+extern "C" void *ScrollListBase_GetPrevIndex(void *arg0);
+extern "C" s32 ScrollList_GetVisibleSlot(void *arg0);
+extern "C" void Math_CopyRect(f32 *__restrict arg0, f32 *__restrict arg1);
+extern "C" void ScrollListBase_GetClipRect(void *arg0);
+extern "C" s32 PageScrollList_CalcScrollDistance(void *arg0, s32 arg1);
+extern "C" int NumberTextList_GetSize(void *arg0);
+extern "C" void **PanelPictureList_At(void *, void *);
 /* Shows only the numbers that are in view and hides the others, to save work. */
 extern "C" void LifeStatsGrid_ShowVisibleCells(void *self_) {
     S4D2130 *self = (S4D2130 *)self_;

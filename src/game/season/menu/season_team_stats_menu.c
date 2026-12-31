@@ -689,27 +689,27 @@ extern "C" void SeasonTeamStatsMenu_UpdatePageSlide(Screen_56A988 *self) {
 #pragma cplusplus reset
 extern "C" void *TeamRecord_GetWinRate(s32);
 #pragma dont_inline on
-extern s32 TeamStats_GetLossesVsAmerican(void *);
-extern s32 TeamStats_GetWinsVsAmerican(void *);
-extern s32 TeamStats_GetLossesVsNational(void *);
-extern s32 TeamStats_GetWinsVsNational(void *);
-extern s32 TeamStats_GetLossesVsWest(void *);
-extern s32 TeamStats_GetWinsVsWest(void *);
-extern s32 TeamStats_GetLossesVsCentral(void *);
-extern s32 TeamStats_GetWinsVsCentral(void *);
-extern s32 TeamStats_GetLossesVsEast(void *);
-extern s32 TeamStats_GetWinsVsEast(void *);
+extern "C" s32 TeamStats_GetLossesVsAmerican(void *);
+extern "C" s32 TeamStats_GetWinsVsAmerican(void *);
+extern "C" s32 TeamStats_GetLossesVsNational(void *);
+extern "C" s32 TeamStats_GetWinsVsNational(void *);
+extern "C" s32 TeamStats_GetLossesVsWest(void *);
+extern "C" s32 TeamStats_GetWinsVsWest(void *);
+extern "C" s32 TeamStats_GetLossesVsCentral(void *);
+extern "C" s32 TeamStats_GetWinsVsCentral(void *);
+extern "C" s32 TeamStats_GetLossesVsEast(void *);
+extern "C" s32 TeamStats_GetWinsVsEast(void *);
 extern "C" s32 TeamRecord_GetLongestLossStreak(void *);
 extern "C" s32 TeamRecord_GetLongestWinStreak(void *);
-extern s32 TeamRecord_CountLast10Losses(void *);
-extern s32 TeamRecord_CountLast10Wins(void *);
-extern s32 TeamRecord_GetRoadLosses(void *);
-extern s32 TeamRecord_GetRoadWins(void *);
-extern s32 TeamRecord_GetHomeLosses(void *);
-extern s32 TeamRecord_GetHomeWins(void *);
+extern "C" s32 TeamRecord_CountLast10Losses(void *);
+extern "C" s32 TeamRecord_CountLast10Wins(void *);
+extern "C" s32 TeamRecord_GetRoadLosses(void *);
+extern "C" s32 TeamRecord_GetRoadWins(void *);
+extern "C" s32 TeamRecord_GetHomeLosses(void *);
+extern "C" s32 TeamRecord_GetHomeWins(void *);
 extern "C" s32 TeamRecord_GetLosses(void *);
 extern "C" s32 TeamRecord_GetWins(void *);
-extern s32 TeamRecord_GetGamesPlayed(void *);
+extern "C" s32 TeamRecord_GetGamesPlayed(void *);
 /* Shows the club's win rate and results against other divisions and leagues. */
 void SeasonTeamStatsMenu_FillTeamRecord(void * self_) {
     u8 * self = (u8 *)self_;

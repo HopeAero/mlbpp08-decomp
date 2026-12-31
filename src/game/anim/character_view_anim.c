@@ -214,7 +214,7 @@ typedef struct SeqHost118B70 {
 extern "C" int fn_1_1821C8(void *);
 extern "C" s32 BattingForm_GetMotion(void *, s32);
 extern "C" s32 BattingForm_GetFile(void *);
-extern void Anim_FadeToLegsAndTrunk(void *, s32, s32, s32, s32, f32);
+extern "C" void Anim_FadeToLegsAndTrunk(void *, s32, s32, s32, s32, f32);
 typedef struct SeqHost1189B0 {
     u8 pad0[4];
     void *anim;

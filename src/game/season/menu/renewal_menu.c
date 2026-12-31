@@ -2027,7 +2027,7 @@ extern "C" void RenewalMenu_Refresh(L6410_Obj *arg0) {
     arg0->m32C4->v2(1);
 }
 
-extern void fn_1_17308(void *);
+extern "C" void fn_1_17308(void *);
 /* Starts leaving the renewal menu and hides its prompt cursor. */
 extern "C" void RenewalMenu_StartLeave(L6410_Obj *arg0) {
     fn_1_17308(arg0);

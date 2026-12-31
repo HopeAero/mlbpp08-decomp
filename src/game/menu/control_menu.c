@@ -1359,7 +1359,7 @@ extern "C" {
 VObj2B2E14 *PadManager_GetGcPad(s32, s32);
 void fn_80010CB8(void *, s32);
 }
-extern void Match_ApplyPlaySettings(void);
+extern "C" void Match_ApplyPlaySettings(void);
 #pragma cplusplus on
 #define MATCH_FLAGS (gHomeRunMode[0xFEC])
 /* Keeps the options of the controllers and applies them to the match. */

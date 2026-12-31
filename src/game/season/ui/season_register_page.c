@@ -279,7 +279,7 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec6BB9A8;
 extern void PlayerPlate_SetNumberVisible(void *, void *);
 #pragma cplusplus on
 
-extern void PlayerPlate_SetNumber(void *, void *);
+extern "C" void PlayerPlate_SetNumber(void *, void *);
 
 #pragma cplusplus on
 

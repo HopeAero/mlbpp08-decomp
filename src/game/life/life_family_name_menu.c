@@ -1373,7 +1373,7 @@ void LifeFamilyNameMenu_ShowSidePreview(void * self_) {
 extern "C" s32 Text_IsIconName(void *);
 #pragma cplusplus reset
 #pragma cplusplus on
-void fn_1_E4000(void *, void *);
+extern "C" void fn_1_E4000(void *, void *);
 /* Puts a name in the line or, if it is a ready made one, on the plate. */
 extern "C" void LifeFamilyNameMenu_SetText(void *__restrict arg0_, s32 idx, void * __restrict src) {
 #define self ((u8 *)arg0_)

@@ -175,7 +175,7 @@ extern __declspec(section ".data") u32 gLifeStats;
 
 #pragma cplusplus on
 
-extern void *ListCursor_Create(void *);
+extern "C" void *ListCursor_Create(void *);
 
 #pragma cplusplus reset
 
@@ -800,7 +800,7 @@ typedef struct {
 
 #pragma cplusplus on
 
-extern void *UpdateTask_Create(void *);
+extern "C" void *UpdateTask_Create(void *);
 extern void *lbl_1_data_144300[];
 
 void *QuickPauseMenu_Create(void *arg0) {

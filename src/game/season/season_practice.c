@@ -360,9 +360,9 @@ extern "C" void *SeasonPracticeArrow_New(void *arg0) {
 }
 
 extern Pmf6BE45C lbl_1_data_161D7C;
-extern void *Picture_AddFromFile(void *, s32, u32, s32);
-extern void *Pane_GetPos(void *);
-extern void Picture_SetLinearFilter(void *, s32);
+extern "C" void *Picture_AddFromFile(void *, s32, u32, s32);
+extern "C" void *Pane_GetPos(void *);
+extern "C" void Picture_SetLinearFilter(void *, s32);
 #pragma cplusplus on
 extern "C" void SeasonPracticeArrow_Build(u8 *arg0) {
     void *obj;

@@ -641,7 +641,7 @@ extern "C" void LifeSkinPanel_HideCursor(u8 *arg0) {
     (*(Obj4CCFCC **)(arg0 + 0xA88))->vf10();
 }
 
-void LifeInputPanel_SetState(char *p, int v);
+extern "C" void LifeInputPanel_SetState(char *p, int v);
 /* Opens the panel of the skin colour at the present one. */
 extern "C" void LifeSkinPanel_Open(void *arg0) {
     LifeInputPanel_Open(arg0);
@@ -658,7 +658,7 @@ public:
 extern "C" void LifeSkinPanel_StartScroll(u8 *);
 extern "C" void LifeSkinPanel_KeepChoice(u8 *);
 extern "C" void LifeSkinPanel_PlaceCursor(u8 *);
-void fn_1_4C05E4(void);
+extern "C" void fn_1_4C05E4(void);
 #pragma dont_inline on
 /* Handles the panel of the skin colour. */
 extern "C" void LifeSkinPanel_Update(Obj4C0E90 *self) {

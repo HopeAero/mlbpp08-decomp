@@ -295,7 +295,7 @@ void SurfBuilder_AddFromFile(void *, s32, s32);
 
 #pragma cplusplus reset
 
-extern void SurfBuilder_AddGroup(void *, s32, s32);
+extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 #pragma fp_contract off
 
 #pragma fp_contract reset

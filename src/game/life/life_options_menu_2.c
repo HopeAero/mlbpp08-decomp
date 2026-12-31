@@ -695,7 +695,7 @@ extern "C" void LifeOptionsMenu_BuildTitle(void *arg0) {
     Picture_Load(obj, textFile44F1D8[0], backPic44F1D8);
     (*(V44F108 **)((u8 *)arg0 + 0x351C))->v10(1);
 }
-extern void *(FileData_LoadPalette)(s32, s32);
+extern "C" void *FileData_LoadPalette(s32, s32);
 /* Takes the colours in which each value of the options is written. */
 void LifeOptionsMenu_LoadColors(void * self_) {
     u8 * self = (u8 *)self_;

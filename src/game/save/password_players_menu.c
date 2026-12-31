@@ -1566,7 +1566,7 @@ extern "C" void PasswordPlayersMenu_SyncToMatch(void *self) {
 #pragma opt_loop_invariants reset
 
 extern "C" void PasswordPlayersMenu_SyncToMatch(void *);
-u8 SavedPlayersStore_HasSlot0(u8 *arg0);
+extern "C" u8 SavedPlayersStore_HasSlot0(u8 *arg0);
 /* Synchronizes custom players to match memory if needed and starts exiting the screen. */
 extern "C" void PasswordPlayersMenu_UpdateExit(u8 *arg0) {
     switch (*(s32 *)(arg0 + 0x5624)) {

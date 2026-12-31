@@ -225,7 +225,7 @@ extern "C" void LifeMarriageMenu_OnEnter(char *arg0) {
     (*(V421164 **)(arg0 + 0x2DF4))->vf10(0);
 }
 
-void SeasonScreen_Refresh(void *);
+extern "C" void SeasonScreen_Refresh(void *);
 /* Ends the entrance of the screen of the marriage; the cursors appear with the first frame. */
 extern "C" void LifeMarriageMenu_EndEnter(char *arg0) {
     SeasonScreen_Refresh(arg0);

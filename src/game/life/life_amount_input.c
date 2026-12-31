@@ -388,8 +388,8 @@ extern "C" void LifeAmountInput_Close(void *arg0, int arg1) {
 }
 #pragma cplusplus reset
 
-void NumberText_SetValue(void *, s32, s32, s32);
-void GradeIcon_SetPicture(void *, s32);
+extern "C" void NumberText_SetValue(void *, s32, s32, s32);
+extern "C" void GradeIcon_SetPicture(void *, s32);
 /* Writes the number, kept between its limits. */
 void LifeAmountInput_SetValue(void *arg0, int arg1) {
     u8 *p = (u8 *)arg0;

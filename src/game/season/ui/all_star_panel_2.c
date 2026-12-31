@@ -534,7 +534,7 @@ extern "C" void AllStarHeading_SetPosition(void *arg0, s32 arg1) {
 }
 
 extern void *lbl_1_data_150348[16];
-extern void PictureHolder_InitNull(void *);
+extern "C" void PictureHolder_InitNull(void *);
 extern "C" void Pane_Draw(void *);
 extern "C" void *AllStarHeader_Destroy(VObjE4 *arg0, s32 arg1) {
     if (arg0 != 0) {

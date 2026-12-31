@@ -29,8 +29,6 @@ extern void Picture_SetData(void *, void *);
 extern u8 *gMatch;
 extern void *Picture_Destroy(void *, s32);
 
-
-
 extern void *Picture_Create(void *);
 
 #pragma dont_inline on
@@ -74,13 +72,13 @@ E1B226C lbl_1_data_40E18[3] = { {0x400006BC,0x40000104}, {0x400006BC,0x40000108}
 E1B226C lbl_1_data_40E30[6] = { {0x400006BC,0x40000104}, {0x400006BC,0x40000108}, {0,0}, {0x400006BC,0x40000124}, {0x400006BC,0x40000128}, {0,0} };
 E1B226C lbl_1_data_40E60[3] = { {0x400006BC,0x40000124}, {0x400006BC,0x40000128}, {0,0} };
 E1B226C *lbl_1_data_40E78[2][2] = { { lbl_1_data_40E30, lbl_1_data_40E60 }, { lbl_1_data_40E30, lbl_1_data_40E60 } };
-extern void SurfBuilder_AddGroupAtPlace(void *, s32, s32, s32, s32);
-extern s16 *Layout_GetPlace(s32, s32);
-extern void *NumberText_Create(void *, s32, s32);
-extern void NumberText_SetAlign(void *, s32);
-extern void NumberText_SetColor(void *, s32);
-extern void NumberText_SetSpacing(void *, s32);
-extern void NumberText_SetValue(void *, s32, s32, s32);
+extern "C" void SurfBuilder_AddGroupAtPlace(void *, s32, s32, s32, s32);
+extern "C" s16 *Layout_GetPlace(s32, s32);
+extern "C" void *NumberText_Create(void *, s32, s32);
+extern "C" void NumberText_SetAlign(void *, s32);
+extern "C" void NumberText_SetColor(void *, s32);
+extern "C" void NumberText_SetSpacing(void *, s32);
+extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 
 typedef struct S1B226C { u8 pad0[0xDC]; s32 xDC; void *xE0; u8 pad1[0xC]; u8 xF0[0x100]; u8 x1F0[0x200]; u8 x3F0[0x300]; u8 x6F0[0x200]; void *x8F0; } S1B226C;
 /* Creates the pictures and lights of the panel with strikes, balls and outs. */
@@ -166,12 +164,11 @@ extern "C" void CountPanel_SetOuts(u8 *arg0, u8 arg1) {
 }
 
 extern "C" void *InningBoard_Create(void *, s32, f32, f32, s32);
-extern "C" void NumberText_SetValue(void *, void *, s32, s32);
 /* Writes the minutes the match has lasted. */
 extern "C" void CountPanel_SetTime(u8 *arg0, void *arg1) {
     void *p = *(void **)(arg0 + 0x8f0);
     if (p != 0) {
-        NumberText_SetValue(p, arg1, 1, 0);
+        NumberText_SetValue(p, (s32)arg1, 1, 0);
     }
 }
 

@@ -884,7 +884,6 @@ extern "C" void LifeTitlesMenu_ShowPage(u8 *arg0) {
 
 /* Fades the medals out, changes the page in the middle and fades them in. */
 void LifeTitlesMenu_UpdatePageFade(void *arg0) {
-    extern void LifeTitlesMenu_ShowPage(void *);
     u8 *self = (u8 *)arg0;
     s32 n = *(s32 *)(self + 0x2cc8);
     f32 t = 0.0f;
@@ -892,7 +891,7 @@ void LifeTitlesMenu_UpdatePageFade(void *arg0) {
         t = 1.0f - (f32)n / 15.0f;
     } else if (n == 15) {
         t = 0.0f;
-        LifeTitlesMenu_ShowPage(arg0);
+        LifeTitlesMenu_ShowPage((u8 *)arg0);
     } else {
         t = (f32)(n - 15) / 15.0f;
     }

@@ -743,8 +743,8 @@ extern "C" void SeasonSlideEffect_StepFadeOut(void *arg0) {
     }
 }
 
-extern void SeasonAnimatedPicture_StartAnimation(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
+extern "C" void SeasonAnimatedPicture_StartAnimation(void *);
+extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 extern "C" void SeasonSlideEffect_StartAnimation(void *arg0) {
     struct Rod16 tmp __attribute__((aligned(16)));

@@ -5224,7 +5224,7 @@ extern "C" int MainSavePort_StartWrite(W6DE2C *arg0, s32 arg1, void *arg2, s32 a
     return 0;
 }
 
-extern int MainSaveBlock_SetDirectWrite(void *, s32, void *, s32);
+extern "C" int MainSaveBlock_SetDirectWrite(void *, s32, void *, s32);
 extern "C" int MainSavePort_StartDirectWrite(W6DE2C *arg0, s32 arg1, void *arg2, s32 arg3) {
     int r = 0;
     if (arg0->i38 != 4 || lbl_1_bss_7328[0] != 0) {

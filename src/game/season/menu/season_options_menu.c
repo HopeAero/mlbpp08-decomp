@@ -694,8 +694,8 @@ s32 SeasonScreen_AreFilesReady(void *);
 #pragma cplusplus on
 
 /* split prep (SeasonOptionsMenu_Create): */
-void* SeasonGrowthMenu_Destroy(void* arg0, int arg1);
-void SeasonGrowthMenu_RequestFiles(void *arg0);
+extern "C" void* SeasonGrowthMenu_Destroy(void* arg0, int arg1);
+extern "C" void SeasonGrowthMenu_RequestFiles(void *arg0);
 
 #pragma cplusplus on
 

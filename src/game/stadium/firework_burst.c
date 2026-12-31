@@ -229,7 +229,7 @@ static inline void setPos_6FC48C(void *o, f32 x, f32 y, f32 z) {
     v.w = 1.0f;
     Node3D_SetPosition(o, &v);
 }
-extern void Screen_AttachNode(void *arg0, s32 arg1);
+extern "C" void Screen_AttachNode(void *arg0, s32 arg1);
 #pragma opt_propagation off
 struct P6FC48C {
     f32 x, y, z, w;

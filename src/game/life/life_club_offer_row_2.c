@@ -156,14 +156,14 @@ s32 lbl_1_data_13B078[4] = { 0x40008CD8, 0x40008DDC, 0x40008EE0, 0x40008BD4 };
 static s32 t1_47CC1C[2] = { 0x40008720, 0x40008724 };
 static s32 t2_47CC1C = 0x40008718;
 extern "C" const s32 lbl_1_rodata_14CE8;
-extern void *Label_Add(void *, s32, u16);
-extern void NumberText_SetAlign(void *, s32);
-extern void *Math_SetPoint(void *, f32, f32);
-extern void *SeasonTeamCell_New(void *, s32, s32);
-extern void SeasonTeamCell_PlaceAt(void *, void *);
-extern void *NumberText_Create(void *, s32, s32);
-extern void NumberText_SetColor(void *, s32);
-extern void Math_CopyVec4_F118(void *, void *);
+extern "C" void *Label_Add(void *, s32, u16);
+extern "C" void NumberText_SetAlign(void *, s32);
+extern "C" void *Math_SetPoint(void *, f32, f32);
+extern "C" void *SeasonTeamCell_New(void *, s32, s32);
+extern "C" void SeasonTeamCell_PlaceAt(void *, void *);
+extern "C" void *NumberText_Create(void *, s32, s32);
+extern "C" void NumberText_SetColor(void *, s32);
+extern "C" void Math_CopyVec4_F118(void *, void *);
 
 /* Builds the row with the offer of one club: logo, salary, years and extra promise. */
 extern "C" void LifeClubOfferRow_Build(void *arg0) {

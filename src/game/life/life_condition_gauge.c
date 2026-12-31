@@ -178,8 +178,8 @@ typedef struct { u8 p0[0x35]; u8 b35; u8 p36[0x40 - 0x36]; V409E38 a; V409E38 b;
 #define F63250 ((V409E38 (*)(const V409E38 &, const V409E38 &))Vec_Add)
 extern s32 lbl_1_data_1333D8;
 extern s32 lbl_1_data_1333DC;
-extern void Pane_SetPos(void *, void *);
-extern s32 Pane_GetPos(void*);
+extern "C" void Pane_SetPos(void *, void *);
+extern "C" s32 Pane_GetPos(void*);
 extern "C" void Vec_Scale2(void *, void *, f32);
 extern "C" void Vec_Scale(void *, void *, f32);
 extern "C" void Vec_Add(void *, void *, void *);

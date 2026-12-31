@@ -215,7 +215,7 @@ extern s32 Scene_LoadCursor(void *, s32, s32);
 
 #pragma cplusplus on
 
-extern void *ListCursor_Create(void *);
+extern "C" void *ListCursor_Create(void *);
 
 #pragma cplusplus reset
 
@@ -469,8 +469,9 @@ extern "C" void *CardPlayerMenu_New(void *arg0) {
     return p;
 }
 extern void *lbl_1_data_141EA4[];
+extern "C" void *Blinker_Create(void *);
 void * CardPlayerMenu_Create(void * self_) {
-    void *Blinker_Create(void *);
+
     u8 * self = (u8 *)self_;
     s32 i;
     MenuScreen_Create(self);

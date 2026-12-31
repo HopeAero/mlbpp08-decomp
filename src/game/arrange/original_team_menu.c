@@ -774,8 +774,8 @@ __declspec(section ".rodata") static Tbl46330 lbl_1_rodata_2E40 = { { { 0x400425
 extern void *OriginalTeamMenu_GetModeData(void *);
 extern int OriginalTeamMenu_GetMode(int *);
 extern s32 OriginalTeamMenu_HasClub(void *);
-extern void Pane_SetPos(void *, void *);
-extern void *Pane_GetPos(void *);
+extern "C" void Pane_SetPos(void *, void *);
+extern "C" void *Pane_GetPos(void *);
 #pragma use_lmw_stmw on
 class Spr46330 {
 public:

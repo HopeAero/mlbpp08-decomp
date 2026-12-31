@@ -448,12 +448,12 @@ static inline void c50_68F20C(void *o, int a, int b) { ((C68F20C *)o)->v50(a, b)
 static inline void c40_68F20C(void *o, int a) { ((C68F20C *)o)->v40(a); }
 extern s32 lbl_1_data_15EDE8;
 extern s32 lbl_1_data_15EDEC[];
-extern void Window_Clear(void *);
-extern void Window_AddText(void *, s32, s32, s32, s32);
-extern void ScrollList_UpdateVisibleNodes(void *, s32);
-extern void ScrollList_SetCount(void *, s32, s32);
-extern void PaletteWindow_SetPalette(void *, s32, s32);
-extern s32 SeasonMessage_WasDisplayed(void *);
+extern "C" void Window_Clear(void *);
+extern "C" void Window_AddText(void *, s32, s32, s32, s32);
+extern "C" void ScrollList_UpdateVisibleNodes(void *, s32);
+extern "C" void ScrollList_SetCount(void *, s32, s32);
+extern "C" void PaletteWindow_SetPalette(void *, s32, s32);
+extern "C" s32 SeasonMessage_WasDisplayed(void *);
 
 extern "C" void SeasonHelpPanel_ShowTab(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;

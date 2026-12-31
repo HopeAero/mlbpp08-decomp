@@ -200,7 +200,7 @@ void OptionsRow_Build(void *);
 struct V69FBB8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(u8); };
 extern "C" void OptionsRow_RefreshArtwork(void *);
 extern s32 lbl_1_data_15FD30[26];
-u32 Input_GetControllerType(s32);
+extern "C" u32 Input_GetControllerType(s32);
 extern void *lbl_1_data_15FDB4[];
 extern u8 lbl_1_bss_22B30[16];
 extern const u32 lbl_1_rodata_42240[];
@@ -372,7 +372,7 @@ extern "C" void *OptionsMenu_CountChoices(void *arg0) {
     return ((void **)lbl_1_data_15FD30)[*(s32 *)((u8 *)arg0 + 0xE0)];
 }
 
-void Picture_LoadPalettes(void *, s32, void *);
+extern "C" void Picture_LoadPalettes(void *, s32, void *);
 extern u8 lbl_1_bss_22B40[16];
 
 /* The option rows: file pictures of the row, then the values of each kind of row (color and picture). */
