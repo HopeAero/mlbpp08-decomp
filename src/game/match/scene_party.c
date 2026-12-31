@@ -11,6 +11,30 @@
 #include "game/model/field_model.h"
 #include "game/model/model.h"
 #include "game/model/model_set.h"
+
+/* Scene Party: 0x710 bytes. */
+typedef struct SceneParty {
+    u8 pad0[0x4];
+    /* 004 */ void *unk4;
+    u8 pad8[0x58];
+    /* 060 */ s32 unk60;
+    /* 064 */ s32 unk64;
+    u8 pad68[0x668];
+    /* 6D0 */ u8 unk6D0;
+    u8 pad6D1[0xF];
+    /* 6E0 */ f32 unk6E0;
+    /* 6E4 */ f32 unk6E4;
+    /* 6E8 */ f32 unk6E8;
+    /* 6EC */ f32 unk6EC;
+    /* 6F0 */ f32 unk6F0;
+    /* 6F4 */ f32 unk6F4;
+    /* 6F8 */ f32 unk6F8;
+    /* 6FC */ f32 unk6FC;
+    /* 700 */ s32 unk700;
+    u8 pad704[0x4];
+    /* 708 */ s32 unk708;
+    u8 pad70C[0x4];
+} SceneParty;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -921,16 +945,16 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V31C858;
 /* Makes the group of up to ten players shown in a scene between plays. */
 void *SceneParty_Create(void *arg0) {
     s32 i;
-    M2C_FIELD(arg0, s32 *, 0x60) = 0;
-    M2C_FIELD(arg0, s32 *, 0x64) = 0;
+    ((SceneParty *)arg0)->unk60 = 0;
+    ((SceneParty *)arg0)->unk64 = 0;
     BatModel_Create((u8 *)arg0 + 0x70);
-    M2C_FIELD(arg0, f32 *, 0x6E0) = M2C_FIELD(arg0, f32 *, 0x6E4) = M2C_FIELD(arg0, f32 *, 0x6E8) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x6EC) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x6F0) = M2C_FIELD(arg0, f32 *, 0x6F4) = M2C_FIELD(arg0, f32 *, 0x6F8) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x6FC) = 1.0f;
-    M2C_FIELD(arg0, u8 *, 0x6D0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x700) = 0;
-    M2C_FIELD(arg0, s32 *, 0x708) = 0;
+    ((SceneParty *)arg0)->unk6E0 = ((SceneParty *)arg0)->unk6E4 = ((SceneParty *)arg0)->unk6E8 = 0.0f;
+    ((SceneParty *)arg0)->unk6EC = 1.0f;
+    ((SceneParty *)arg0)->unk6F0 = ((SceneParty *)arg0)->unk6F4 = ((SceneParty *)arg0)->unk6F8 = 0.0f;
+    ((SceneParty *)arg0)->unk6FC = 1.0f;
+    ((SceneParty *)arg0)->unk6D0 = 0;
+    ((SceneParty *)arg0)->unk700 = 0;
+    ((SceneParty *)arg0)->unk708 = 0;
     for (i = 0; i < 10; i++) {
         M2C_FIELD(arg0, s32 *, 0x4 + i * 4) = 0;
         M2C_FIELD(arg0, s32 *, 0x2C + i * 4) = 0;
@@ -1050,7 +1074,7 @@ extern "C" void SceneParty_Setup(S31F1CC *self, void *obj, s32 type, s32 a, s32 
 #pragma cplusplus on
 /* Starts one of the parts of the scene of the end: who is seen and what they do. */
 extern "C" int SceneParty_StartPart(Pm31F530 *self, int idx) {
-    if (idx >= *(int *)((u8 *)self + 0x60)) {
+    if (idx >= ((SceneParty *)self)->unk60) {
         return 0;
     } else {
         int v = (*(int **)((u8 *)self + 0x64))[idx];
@@ -1080,7 +1104,7 @@ extern "C" s32 SceneParty_Update(u8 *arg0) {
     }
     if (BatModel_IsVisible(arg0 + 0x70) != 0) {
         u8 buf[0x30];
-        Model_GetBoneTransform(buf, *(void **)(arg0 + 4), 0x12);
+        Model_GetBoneTransform(buf, ((SceneParty *)arg0)->unk4, 0x12);
         BatModel_SetTransform(arg0 + 0x70, buf);
     }
     return flag == 0;
@@ -1410,7 +1434,7 @@ extern "C" void SceneParty_ShowLastOut(S31FE6C *self) {
 extern u8 lbl_1_data_125808[];
 /* End of the match, part 1: the batter of the last out. */
 extern "C" void SceneParty_ShowLastBatter(u8 *arg0) {
-    SceneParty_SetPlayers((struct Party31FB *)arg0, (struct Part31FB *)lbl_1_data_125808, 1); fn_1_319FE8(*(u8 **)(arg0 + 4), 0);
+    SceneParty_SetPlayers((struct Party31FB *)arg0, (struct Part31FB *)lbl_1_data_125808, 1); fn_1_319FE8((u8 *)((SceneParty *)arg0)->unk4, 0);
 }
 
 #pragma optimize_for_size reset
@@ -1442,13 +1466,13 @@ void SceneParty_ShowTwoFielders(u8 *arg0) {
 
 /* End of the match, part 3: the outfielder who was not chosen before. */
 void SceneParty_ShowOtherOutfielder(u8 *self) {
-    if (*(s32 *)(self + 0x708) == 6) {
+    if (((SceneParty *)self)->unk708 == 6) {
         lbl_1_data_125820[1] = 7;
     } else {
         lbl_1_data_125820[1] = 6;
     }
     SceneParty_SetPlayers((struct Party31FB *)self, (struct Part31FB *)lbl_1_data_125820, 1);
-    fn_1_319FE8(*(u8 **)(self + 4), 0);
+    fn_1_319FE8((u8 *)((SceneParty *)self)->unk4, 0);
 }
 
 /* End of the match, part 4: eight of the nine of the field together. */
@@ -1528,7 +1552,7 @@ extern "C" void SceneParty_ShowFiveAtMeeting(u8 *arg0) {
 extern "C" void SceneParty_ShowHeroAtMeeting(u8 *arg0) {
     u8 *p;
     u32 i;
-    if (*(s32 *)(arg0 + 0x700) == 1) {
+    if (((SceneParty *)arg0)->unk700 == 1) {
         *(s32 *)(((u8 *)lbl_1_data_125960) + 4) = 10;
     } else {
         *(s32 *)(((u8 *)lbl_1_data_125960) + 4) = 9;
@@ -1548,8 +1572,8 @@ extern "C" void SceneParty_ShowHeroAtMeeting(u8 *arg0) {
 /* Winning hit, part 12: the pitcher alone. */
 extern "C" void SceneParty_ShowPitcherAlone(u8 *arg0) {
     SceneParty_SetPlayers((struct Party31FB *)arg0, (struct Part31FB *)((u8 *)lbl_1_data_1259A0), 1);
-    Model_SetPosition(*(void **)(arg0 + 4), arg0 + 0x6E0);
-    Model_SetRotation(*(void **)(arg0 + 4), arg0 + 0x6F0);
+    Model_SetPosition(((SceneParty *)arg0)->unk4, arg0 + 0x6E0);
+    Model_SetRotation(((SceneParty *)arg0)->unk4, arg0 + 0x6F0);
     (*(V320330 **)(arg0 + 4))->v5C(1);
 }
 #pragma cplusplus reset

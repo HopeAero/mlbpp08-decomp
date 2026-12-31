@@ -24,6 +24,18 @@
 #include "game/menu/keyboard.h"
 #include "game/profile/profile_table.h"
 #include "game/ui/panel.h"
+
+/* Profile Name Menu: 0x2DE0 bytes. */
+typedef struct ProfileNameMenu {
+    u8 pad0[0x2BBC];
+    /* 2BBC */ void *unk2BBC;
+    u8 pad2BC0[0x4];
+    /* 2BC4 */ void *unk2BC4;
+    /* 2BC8 */ void *unk2BC8;
+    u8 pad2BCC[0x200];
+    /* 2DCC */ s32 unk2DCC;
+    u8 pad2DD0[0x10];
+} ProfileNameMenu;
 #pragma cplusplus on
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
@@ -296,7 +308,7 @@ extern "C" void TextField_CursorRight(void *);
 extern "C" void TextField_CursorLeft(void *);
 extern "C" void ProfileNameMenu_Update(VObj526BF4 *arg0) {
     KeyboardScreen_Update(arg0);
-    switch (*(s32 *)((u8 *)arg0 + 0x2DCC)) {
+    switch (((ProfileNameMenu *)arg0)->unk2DCC) {
     case 0:
         ProfileNameMenu_UpdateList(arg0);
         break;
@@ -403,8 +415,8 @@ extern "C" void ProfileNameMenu_UpdateList(void *arg0) {
 #pragma cplusplus reset
 
 void ProfileNameMenu_UpdateQuestion(u8 *arg0) {
-    if (YesNoWindow_IsWaiting(*(void **)(arg0 + 0x2BC8)) == 0) {
-        if (YesNoWindow_ReadAnswer(*(void **)(arg0 + 0x2BC8)) != 0) {
+    if (YesNoWindow_IsWaiting(((ProfileNameMenu *)arg0)->unk2BC8) == 0) {
+        if (YesNoWindow_ReadAnswer(((ProfileNameMenu *)arg0)->unk2BC8) != 0) {
             ProfileTable_GetSelectedRecord();
             ProfileTable_SetSideSlot(0, (s32)ProfileRecord_GetSlot());
         }
@@ -540,9 +552,9 @@ extern void ProfileCard_SetPrompt(void *, s32, s32);
 extern void Keyboard_SetLetterSet(void *, s32);
 void *ProfileNameMenu_ShowCard(void *arg0) {
     ProfileTable_GetSelectedRecord();
-    ProfileCard_Show(M2C_FIELD(arg0, void **, 0x2BC4), (s32)ProfileRecord_GetSlot());
+    ProfileCard_Show(((ProfileNameMenu *)arg0)->unk2BC4, (s32)ProfileRecord_GetSlot());
     if (ProfileTable_GetSideRecord(0) != 0) {
-        ProfileCard_SetPrompt(M2C_FIELD(arg0, void **, 0x2BC4), 1, 0);
+        ProfileCard_SetPrompt(((ProfileNameMenu *)arg0)->unk2BC4, 1, 0);
     }
 }
 
@@ -597,7 +609,7 @@ void ProfileNameMenu_TypeLetter(u8 *arg0, s32 arg1) {
         ProfileNameMenu_DrawCursor(arg0);
         ProfileNameMenu_SetFocus(arg0, 0);
     }
-    ProfileCard_SetName(M2C_FIELD(arg0, void **, 0x2BC4), TextField_GetChars(fn_1_CA6FC(arg0)));
+    ProfileCard_SetName(((ProfileNameMenu *)arg0)->unk2BC4, TextField_GetChars(fn_1_CA6FC(arg0)));
 }
 
 void ProfileNameMenu_LeaveLetters(u8 *arg0) {
@@ -623,18 +635,18 @@ extern "C" void ProfileNameMenu_DeleteLetter(void *arg0) {
     } else if (n == 0 && v != 0xFFFF && v != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1005);
     }
-    ProfileCard_SetName(M2C_FIELD(arg0, void **, 0x2BC4), TextField_GetChars(fn_1_CA6FC(arg0)));
+    ProfileCard_SetName(((ProfileNameMenu *)arg0)->unk2BC4, TextField_GetChars(fn_1_CA6FC(arg0)));
 }
 #pragma cplusplus reset
 
 void ProfileNameMenu_SetFocus(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x2DCC) = arg1;
+    ((ProfileNameMenu *)arg0)->unk2DCC = arg1;
     if (arg1 == 1) {
         Keyboard_ShowFrame(fn_1_CA6F4(arg0), 1);
-        CursorFrame_SetStill(M2C_FIELD(arg0, void **, 0x2BBC), 1);
+        CursorFrame_SetStill(((ProfileNameMenu *)arg0)->unk2BBC, 1);
     } else if (arg1 == 0) {
         Keyboard_ShowFrame(fn_1_CA6F4(arg0), 0);
-        CursorFrame_SetStill(M2C_FIELD(arg0, void **, 0x2BBC), 0);
+        CursorFrame_SetStill(((ProfileNameMenu *)arg0)->unk2BBC, 0);
     }
 }
 

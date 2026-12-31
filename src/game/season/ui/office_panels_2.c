@@ -29,6 +29,15 @@
 #include "game/season/season_dates.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/season/day_simulator.h"
+
+/* Office Actions: 0x3F4 bytes. */
+typedef struct OfficeActions {
+    u8 pad0[0x44];
+    /* 044 */ s32 unk44;
+    u8 pad48[0x31C];
+    /* 364 */ f32 unk364;
+    u8 pad368[0x8C];
+} OfficeActions;
 typedef struct { u32 value; } Deque693C80_Elem;
 typedef struct Deque693C80_Node {
     void *vtable;
@@ -202,7 +211,7 @@ __declspec(section ".rodata") static TriTbl lbl_1_rodata_41CA0 = {
 void OfficeActions_SetStep(void *arg0, int arg1) {
     TriTbl tbl;
     Tri32 v;
-    M2C_FIELD(arg0, s32 *, 0x44) = arg1;
+    ((OfficeActions *)arg0)->unk44 = arg1;
     tbl = lbl_1_rodata_41CA0;
     v = tbl.e[arg1];
     OfficeActions_InstallStepMethod(arg0, (s32 *)&v);
@@ -245,25 +254,25 @@ void OfficeActions_UpdateActionWindow(u8 *arg0) {
         Pane_SetClipping(NodeHolder_Access(arg0 + 0x370), 1);
         Pane_SetTreeRect(NodeHolder_Access(arg0 + 0x370), rect);
         if (lbl_1_bss_22A88[0] != 0) {
-            *(f32 *)(arg0 + 0x364) = 0.12f + *(f32 *)(arg0 + 0x364);
+            ((OfficeActions *)arg0)->unk364 = 0.12f + ((OfficeActions *)arg0)->unk364;
         } else {
-            *(f32 *)(arg0 + 0x364) = *(f32 *)(arg0 + 0x364) - 0.12f;
+            ((OfficeActions *)arg0)->unk364 = ((OfficeActions *)arg0)->unk364 - 0.12f;
         }
     } else {
         if (lbl_1_bss_22A88[0] != 0) {
-            *(f32 *)(arg0 + 0x364) = 1.0f;
+            ((OfficeActions *)arg0)->unk364 = 1.0f;
         } else {
-            *(f32 *)(arg0 + 0x364) = 0.0f;
+            ((OfficeActions *)arg0)->unk364 = 0.0f;
         }
         CursorFrame_SetStill(CursorFrameHolder_Access(arg0 + 0x3E8), 0);
         *(arg0 + 0x360) = 0;
         OfficeActions_RefreshActionCursor(arg0);
         OfficeActions_SetStep(arg0, 0);
     }
-    Node_SetAlphaTree(NodeHolder_Access(arg0 + 0x370), *(f32 *)(arg0 + 0x364));
+    Node_SetAlphaTree(NodeHolder_Access(arg0 + 0x370), ((OfficeActions *)arg0)->unk364);
     for (i = 0; i < 7; i++) {
         if (Node_IsVisible(PictureHolder_Access(arg0 + i * 4 + 0x374)) != 0) {
-            Node_SetAlpha(PictureHolder_Access(arg0 + i * 4 + 0x3AC), *(f32 *)(arg0 + 0x364));
+            Node_SetAlpha(PictureHolder_Access(arg0 + i * 4 + 0x3AC), ((OfficeActions *)arg0)->unk364);
         }
     }
 }
@@ -755,7 +764,7 @@ extern "C" void OfficeActions_BuildActionDisplay(void *arg0, void *arg1) {
     WindowBox_OpenNow(WindowBoxHolder_Get(&((MenuObj *)arg0)->frames[0]));
     ListCursor_SetIndex(&((MenuObj *)arg0)->cursors[0], ((s32 *)lbl_1_bss_22A80)[0]);
     if (lbl_1_bss_22A88[0] != 0) {
-        *(f32 *)((u8 *)arg0 + 0x364) = 1.0f;
+        ((OfficeActions *)arg0)->unk364 = 1.0f;
         OfficeActions_FillActionSubmenu(arg0);
         WindowBox_OpenNow(WindowBoxHolder_Get(&((MenuObj *)arg0)->frames[1]));
         ListCursor_SetIndex(&((MenuObj *)arg0)->cursors[1], ((s32 *)lbl_1_bss_22A80)[1]);

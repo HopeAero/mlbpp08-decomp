@@ -30,6 +30,15 @@
 #include "game/edit/looks_editor.h"
 #include "game/roster/player_table.h"
 
+/* Stats Edit Menu: 0xB1D0 bytes. */
+typedef struct StatsEditMenu {
+    u8 pad0[0x2938];
+    /* 2938 */ s32 unk2938;
+    u8 pad293C[0x88C];
+    /* 31C8 */ s32 menuSavePort;
+    u8 pad31CC[0x8004];
+} StatsEditMenu;
+
 /* Screen object of this file (0xB1D0 bytes, vtable lbl_1_data_73B34). */
 typedef struct Screen2DA73C {
     void *vtbl;             /* 0x0000 */
@@ -272,13 +281,13 @@ void StatsEditMenu_LoadFiles(void *arg0) {
 void StatsEditMenu_Build(void *arg0) {
     MenuScreen_Build(arg0);
     StatsEditMenu_BuildParts(arg0);
-    M2C_FIELD(arg0, s32 *, 0x31C8) = MenuSavePort_New(arg0, 0);
+    ((StatsEditMenu *)arg0)->menuSavePort = MenuSavePort_New(arg0, 0);
     Screen_SetState(arg0, 5);
 }
 
 void StatsEditMenu_Update(void *arg0) {
     Screen_Update(arg0);
-    switch (M2C_FIELD(arg0, s32 *, 0x2938)) {
+    switch (((StatsEditMenu *)arg0)->unk2938) {
     case 0:
         StatsEditMenu_UpdateButtons(arg0);
         break;

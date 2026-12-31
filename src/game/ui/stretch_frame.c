@@ -10,6 +10,20 @@
 #include "engine/file/file_data.h"
 #include "game/roster/pitch_chart.h"
 #include "engine/file/surf.h"
+
+/* Stretch Frame: 0x120 bytes. */
+typedef struct StretchFrame {
+    u8 pad0[0xDC];
+    /* 0DC */ void *unkDC;
+    /* 0E0 */ u8 *surf;
+    u8 padE4[0x4];
+    /* 0E8 */ s32 unkE8;
+    u8 padEC[0x4];
+    /* 0F0 */ s32 unkF0;
+    u8 padF4[0x19];
+    /* 10D */ u8 unk10D;
+    u8 pad10E[0x12];
+} StretchFrame;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -882,14 +896,14 @@ static inline void showPicture722D8(u8 *self, s32 index) {
 extern "C" void StretchFrame_Build(u8 *self) {
     void *x = Memory_NewInHeap(0x100, 1);
     if (x != 0) x = ((void *(*)(void *))Picture_Create)(x);
-    *(void **)(self + 0xDC) = x;
+    ((StretchFrame *)self)->unkDC = x;
     Screen_AttachNode(x, self);
-    Pane_SetRoot(*(void **)(self + 0xDC), 0);
+    Pane_SetRoot(((StretchFrame *)self)->unkDC, 0);
     *(void **)(self + 0xE0) = Surf_Create(1, 0, 1, 0, 9);
-    setWindow722D8(self, *(s32 *)(self + 0xE8));
-    *(s32 *)(self + 0xF0) = 0;
+    setWindow722D8(self, ((StretchFrame *)self)->unkE8);
+    ((StretchFrame *)self)->unkF0 = 0;
     showPicture722D8(self, 0);
-    self[0x10D] = 1;
+    ((StretchFrame *)self)->unk10D = 1;
     fn_1_733B4(self, 0);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self, 0.0f, 0.0f);
     StretchFrame_StretchWidth(self, 0.0f);
@@ -1099,7 +1113,7 @@ extern "C" void StretchFrame_SetInnerSize(void *self_, f32 x, f32 y) {
 /* Gives a frame its whole width. */
 void StretchFrame_SetWidth(u8 *arg0, f32 arg1) {
     void StretchFrame_StretchWidth(void *, f32);
-    s16 *r = *(s16 **)(*(u8 **)(arg0 + 0xE0) + 0x18);
+    s16 *r = *(s16 **)(((StretchFrame *)arg0)->surf + 0x18);
     f32 w = r[4] - r[2];
     w += r[0x58] - r[0x56];
     if (arg1 < w) {
@@ -1158,7 +1172,7 @@ void StretchFrame_StretchWidth(void *arg0, f32 arg1) {
 /* Gives a frame its whole height. */
 void StretchFrame_SetHeight(u8 *arg0, f32 arg1) {
     void StretchFrame_StretchHeight(void *, f32);
-    s16 *r = *(s16 **)(*(u8 **)(arg0 + 0xE0) + 0x18);
+    s16 *r = *(s16 **)(((StretchFrame *)arg0)->surf + 0x18);
     f32 w = r[5] - r[3];
     w += r[0x21] - r[0x1F];
     if (arg1 < w) {
@@ -1331,13 +1345,13 @@ static inline void *Other7376C(E7376C *e, u32 idx)
 extern "C" void *StretchFrame_GetColorStep(void *__restrict arg0, s32 idx_)
 {
     u32 idx = idx_;
-    s32 kind = *(s32 *)((u8 *)arg0 + 0xE8);
+    s32 kind = ((StretchFrame *)arg0)->unkE8;
 
     if (kind == 5) {
         E7376C *e = *(E7376C **)((u8 *)arg0 + 0x110);
         if (e != 0) {
             if (e->id[0] == 0 || *(s32 *)((u8 *)e + 0x2C) == 0) {
-                s32 k = *(s32 *)((u8 *)arg0 + 0xF0);
+                s32 k = ((StretchFrame *)arg0)->unkF0;
                 if (idx < 2) {
                     e->n = 1;
                     e->p = &e->snd;
@@ -1362,7 +1376,7 @@ extern "C" void *StretchFrame_GetColorStep(void *__restrict arg0, s32 idx_)
         }
         return 0;
     } else {
-        u8 *p = (u8 *)fn_1_73C2C(kind, *(s32 *)((u8 *)arg0 + 0xF0));
+        u8 *p = (u8 *)fn_1_73C2C(kind, ((StretchFrame *)arg0)->unkF0);
         s32 v;
         if (p == 0) {
             return 0;

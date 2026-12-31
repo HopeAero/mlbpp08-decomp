@@ -16,6 +16,7 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/menu/card_album_menu.h"
 #include "game/ui/page_scroll_list.h"
+#include "game/season/ui/season_practice_icon_slide_data.h"
 extern void Pane_SetPos(void *, void *);
 extern void Vec_Subtract(void *, void *, void *);
 extern void Vec_ScaleSelf(f32 *, f32);
@@ -522,18 +523,18 @@ void *SeasonPracticeIconSlide_New(void) {
 void *SeasonPracticeIconSlide_Create(void *arg0) {
     char *end = (char *)arg0 + 0x220;
     char *p = (char *)arg0 + 0x10;
-    M2C_FIELD(arg0, void **, 0) = lbl_1_data_161C74;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((SeasonPracticeIconSlide *)arg0)->vtable = lbl_1_data_161C74;
+    ((SeasonPracticeIconSlide *)arg0)->unk4 = 0;
     do {
         Math_ClearVec4(p);
         p += 0x10;
     } while (p < end);
-    M2C_FIELD(arg0, s32 *, 0x224) = 0;
-    M2C_FIELD(arg0, u8 *, 0x228) = 0;
-    M2C_FIELD(arg0, u8 *, 0x229) = 0;
-    M2C_FIELD(arg0, u8 *, 0x22a) = 0;
-    M2C_FIELD(arg0, s32 *, 0x22c) = 0;
-    M2C_FIELD(arg0, s32 *, 0x230) = 0;
+    ((SeasonPracticeIconSlide *)arg0)->unk224 = 0;
+    ((SeasonPracticeIconSlide *)arg0)->unk228 = 0;
+    ((SeasonPracticeIconSlide *)arg0)->unk229 = 0;
+    ((SeasonPracticeIconSlide *)arg0)->unk22A = 0;
+    ((SeasonPracticeIconSlide *)arg0)->unk22C = 0;
+    ((SeasonPracticeIconSlide *)arg0)->unk230 = 0;
     return arg0;
 }
 

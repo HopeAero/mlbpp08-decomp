@@ -3,11 +3,18 @@
 #include "engine/memory.h"
 #include "game/save/save_jobs.h"
 
+/* Life Save Layout: 0x208 bytes. */
+typedef struct LifeSaveLayout {
+    u8 pad0[0x104];
+    /* 104 */ void *unk104;
+    u8 pad108[0x100];
+} LifeSaveLayout;
+
 extern void SlotSaveLayout_Destroy(void*, int);
 extern u8 lbl_1_data_6F78[56];
 void *LifeSaveLayout_Create(void *arg0) {
     SlotSaveLayout_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x104) = lbl_1_data_6F78;
+    ((LifeSaveLayout *)arg0)->unk104 = lbl_1_data_6F78;
     return arg0;
 }
 

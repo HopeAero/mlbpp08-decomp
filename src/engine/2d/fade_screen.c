@@ -9,6 +9,27 @@
 #include "engine/gfx/gfx.h"
 #include "engine/file/disc_queue.h"
 
+/* Fade Screen: 0x190 bytes. */
+typedef struct FadeScreen {
+    /* 000 */ void *vtable;
+    u8 pad4[0x34];
+    /* 038 */ s32 unk38;
+    /* 03C */ s32 unk3C;
+    u8 pad40[0x110];
+    /* 150 */ s32 unk150;
+    u8 pad154[0xC];
+    /* 160 */ f32 unk160;
+    /* 164 */ f32 unk164;
+    /* 168 */ f32 unk168;
+    /* 16C */ f32 unk16C;
+    /* 170 */ f32 unk170;
+    /* 174 */ f32 unk174;
+    /* 178 */ f32 unk178;
+    /* 17C */ f32 unk17C;
+    /* 180 */ u8 unk180;
+    u8 pad181[0xF];
+} FadeScreen;
+
 
 void EffectNode_SetEffect(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
@@ -95,8 +116,8 @@ extern "C" void *FadeScreen_Create(void *arg0) {
 #pragma cplusplus reset
 
 void FadeScreen_SetParent(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x38) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
+    ((FadeScreen *)arg0)->unk38 = arg2;
+    ((FadeScreen *)arg0)->unk3C = arg1;
     if (arg1) {
         Node_InsertAt((u8 *)arg0 + 0x40, (void *)arg1, arg2);
     } else {
@@ -105,7 +126,7 @@ void FadeScreen_SetParent(void *arg0, s32 arg1, s32 arg2) {
 }
 
 s32 FadeScreen_GetParent(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x3C);
+    return ((FadeScreen *)arg0)->unk3C;
 }
 
 void FadeScreen_SetColor(f32 *__restrict arg0, f32 *__restrict arg1) {
@@ -116,35 +137,35 @@ void FadeScreen_SetColor(f32 *__restrict arg0, f32 *__restrict arg1) {
 }
 
 void FadeScreen_SetOpacity(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x16C) = farg0;
+    ((FadeScreen *)arg0)->unk16C = farg0;
 }
 
 f32 FadeScreen_GetOpacity(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x16C);
+    return ((FadeScreen *)arg0)->unk16C;
 }
 
 void FadeScreen_SetFrames(void *arg0, void *arg1_) {
     u32 arg1 = (u32)arg1_;
     f32 v = (f32)arg1;
-    M2C_FIELD(arg0, f32 *, 0x178) = 0.016666668f * v;
+    ((FadeScreen *)arg0)->unk178 = 0.016666668f * v;
 }
 
 void FadeScreen_SetSeconds(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x178) = farg0;
+    ((FadeScreen *)arg0)->unk178 = farg0;
 }
 
 void FadeScreen_StartTo(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x170) = farg0;
-    M2C_FIELD(arg0, u8 *, 0x180) = 1;
-    M2C_FIELD(arg0, f32 *, 0x17C) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x174) = M2C_FIELD(arg0, f32 *, 0x16C);
+    ((FadeScreen *)arg0)->unk170 = farg0;
+    ((FadeScreen *)arg0)->unk180 = 1;
+    ((FadeScreen *)arg0)->unk17C = 0.0f;
+    ((FadeScreen *)arg0)->unk174 = ((FadeScreen *)arg0)->unk16C;
 }
 
 void FadeScreen_StartUncover(void *arg0) {
-    M2C_FIELD(arg0, f32 *, 0x170) = 0.0f;
-    M2C_FIELD(arg0, u8 *, 0x180) = 1;
-    M2C_FIELD(arg0, f32 *, 0x17C) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x174) = M2C_FIELD(arg0, f32 *, 0x16C);
+    ((FadeScreen *)arg0)->unk170 = 0.0f;
+    ((FadeScreen *)arg0)->unk180 = 1;
+    ((FadeScreen *)arg0)->unk17C = 0.0f;
+    ((FadeScreen *)arg0)->unk174 = ((FadeScreen *)arg0)->unk16C;
 }
 
 extern void *lbl_80146718[];
@@ -160,14 +181,14 @@ static inline void Vec4f_Set(f32 *v, f32 x, f32 y, f32 z, f32 w) {
 }
 
 void FadeScreen_StartCover(void *arg0) {
-    M2C_FIELD(arg0, f32 *, 0x170) = 1.0f;
-    M2C_FIELD(arg0, u8 *, 0x180) = 1;
-    M2C_FIELD(arg0, f32 *, 0x17C) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x174) = M2C_FIELD(arg0, f32 *, 0x16C);
+    ((FadeScreen *)arg0)->unk170 = 1.0f;
+    ((FadeScreen *)arg0)->unk180 = 1;
+    ((FadeScreen *)arg0)->unk17C = 0.0f;
+    ((FadeScreen *)arg0)->unk174 = ((FadeScreen *)arg0)->unk16C;
 }
 
 u8 FadeScreen_IsRunning(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x180);
+    return ((FadeScreen *)arg0)->unk180;
 }
 
 void *FadeScreen_Init(void *arg0) {
@@ -176,23 +197,23 @@ void *FadeScreen_Init(void *arg0) {
     f32 one;
     f32 v[4] __attribute__((aligned(16)));
     UpdateTask_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x0) = ((u8 *)lbl_80146718);
+    ((FadeScreen *)arg0)->vtable = ((u8 *)lbl_80146718);
     Sprite_Create((u8 *)arg0 + 0x40);
     val = 0.13333334f;
     zero = 0.0f;
     one = 1.0f;
-    M2C_FIELD(arg0, s32 *, 0x38) = -1;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x150) = 0;
-    M2C_FIELD(arg0, f32 *, 0x160) = zero;
-    M2C_FIELD(arg0, f32 *, 0x164) = zero;
-    M2C_FIELD(arg0, f32 *, 0x168) = zero;
-    M2C_FIELD(arg0, f32 *, 0x16C) = zero;
-    M2C_FIELD(arg0, f32 *, 0x170) = zero;
-    M2C_FIELD(arg0, f32 *, 0x174) = zero;
-    M2C_FIELD(arg0, f32 *, 0x178) = val;
-    M2C_FIELD(arg0, f32 *, 0x17C) = zero;
-    M2C_FIELD(arg0, u8 *, 0x180) = 0;
+    ((FadeScreen *)arg0)->unk38 = -1;
+    ((FadeScreen *)arg0)->unk3C = 0;
+    ((FadeScreen *)arg0)->unk150 = 0;
+    ((FadeScreen *)arg0)->unk160 = zero;
+    ((FadeScreen *)arg0)->unk164 = zero;
+    ((FadeScreen *)arg0)->unk168 = zero;
+    ((FadeScreen *)arg0)->unk16C = zero;
+    ((FadeScreen *)arg0)->unk170 = zero;
+    ((FadeScreen *)arg0)->unk174 = zero;
+    ((FadeScreen *)arg0)->unk178 = val;
+    ((FadeScreen *)arg0)->unk17C = zero;
+    ((FadeScreen *)arg0)->unk180 = 0;
     v[0] = zero;
     v[1] = zero;
     v[2] = zero;
@@ -225,7 +246,7 @@ struct V13744 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32)
 extern "C" s32 HomeMenu_IsOpen(void *);
 static inline f32 Dt13744() { return *(f32 *)((u8 *)gGraphics + 0x2054); }
 extern "C" void FadeScreen_Update(u8 *self) {
-    switch (*(s32 *)(self + 0x150)) {
+    switch (((FadeScreen *)self)->unk150) {
     case 0: {
         memset(&gFadeScreenSprd, 0, 28);
         gFadeScreenSprd.magic = 0x53505244;
@@ -235,37 +256,37 @@ extern "C" void FadeScreen_Update(u8 *self) {
         Sprite_SetImage(self + 0x40, &gFadeScreenSprd);
         ((V13744 *)(self + 0x40))->vf10(0);
         Node_SetColor(self + 0x40, self + 0x160);
-        *(s32 *)(self + 0x38) = -1;
-        if (*(s32 *)(self + 0x3C) != 0) {
-            Node_InsertAt(self + 0x40, (void *)(*(s32 *)(self + 0x3C)), -1);
+        ((FadeScreen *)self)->unk38 = -1;
+        if (((FadeScreen *)self)->unk3C != 0) {
+            Node_InsertAt(self + 0x40, (void *)(((FadeScreen *)self)->unk3C), -1);
         } else {
             Node_Detach(self + 0x40);
         }
-        *(s32 *)(self + 0x150) = 1;
+        ((FadeScreen *)self)->unk150 = 1;
         break;
     }
     case 1:
-        if (self[0x180] != 0 && HomeMenu_IsOpen(self) == 0) {
-            f32 duration = *(f32 *)(self + 0x178);
+        if (((FadeScreen *)self)->unk180 != 0 && HomeMenu_IsOpen(self) == 0) {
+            f32 duration = ((FadeScreen *)self)->unk178;
             f32 t = 1.0f;
-            if (0.0f != *(f32 *)(self + 0x178)) {
-                t = *(f32 *)(self + 0x17C) / *(f32 *)(self + 0x178);
+            if (0.0f != ((FadeScreen *)self)->unk178) {
+                t = ((FadeScreen *)self)->unk17C / ((FadeScreen *)self)->unk178;
                 if (t > 1.0f) {
                     t = 1.0f;
                 }
             }
             if (1.0f == t) {
-                self[0x180] = 0;
+                ((FadeScreen *)self)->unk180 = 0;
             } else {
-                *(f32 *)(self + 0x17C) += Dt13744();
-                if (*(f32 *)(self + 0x17C) > *(f32 *)(self + 0x178)) {
-                    *(f32 *)(self + 0x17C) = *(f32 *)(self + 0x178);
+                ((FadeScreen *)self)->unk17C += Dt13744();
+                if (((FadeScreen *)self)->unk17C > ((FadeScreen *)self)->unk178) {
+                    ((FadeScreen *)self)->unk17C = ((FadeScreen *)self)->unk178;
                 }
             }
-            *(f32 *)(self + 0x16C) = *(f32 *)(self + 0x174) * (1.0f - t) + *(f32 *)(self + 0x170) * t;
+            ((FadeScreen *)self)->unk16C = ((FadeScreen *)self)->unk174 * (1.0f - t) + ((FadeScreen *)self)->unk170 * t;
         }
         Node_SetColor(self + 0x40, self + 0x160);
-        if (0.0f == *(f32 *)(self + 0x16C)) {
+        if (0.0f == ((FadeScreen *)self)->unk16C) {
             if (((V13744 *)(self + 0x40))->shown) {
                 ((V13744 *)(self + 0x40))->vf10(0);
             }

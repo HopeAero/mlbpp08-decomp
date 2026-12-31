@@ -17,6 +17,32 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/season/day_simulator.h"
 #include "game/season/menu/season_options_menu.h"
+
+/* Office Division Standings: 0x940 bytes. */
+typedef struct OfficeDivisionStandings {
+    /* 000 */ void *vtable;
+    u8 pad4[0xD8];
+    /* 0DC */ void *unkDC;
+    /* 0E0 */ void *unkE0;
+    /* 0E4 */ void *unkE4;
+    /* 0E8 */ void *unkE8;
+    u8 padEC[0x840];
+    /* 92C */ void *unk92C;
+    /* 930 */ s32 unk930;
+    u8 pad934[0xC];
+} OfficeDivisionStandings;
+
+/* Office Standings Widget List: 0x50C bytes. */
+typedef struct OfficeStandingsWidgetList {
+    /* 000 */ s32 unk0;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    /* 00C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 014 */ void *unk14;
+    /* 018 */ void *unk18;
+    u8 pad1C[0x4F0];
+} OfficeStandingsWidgetList;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -137,12 +163,12 @@ extern void Pane_UpdateMatrix(void *);
 void *OfficeDivisionStandings_Init(void *arg0, void *arg1, void *arg2)
 {
     Pane_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_15F368);
+    ((OfficeDivisionStandings *)arg0)->vtable = ((u8 *)lbl_1_data_15F368);
     M2C_FIELD(arg0, s32 *, 0xDC) = 0;
     OfficeStandingsValueList_InitStorage((char *)arg0 + 0xEC);
     OfficeStandingsWidgetList_InitStorage((char *)arg0 + 0x40C);
-    M2C_FIELD(arg0, void **, 0x92C) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x930) = Math_LimitRange(0, (int)arg2, 7);
+    ((OfficeDivisionStandings *)arg0)->unk92C = arg1;
+    ((OfficeDivisionStandings *)arg0)->unk930 = Math_LimitRange(0, (int)arg2, 7);
     return arg0;
 }
 
@@ -274,37 +300,37 @@ s32 OfficeDivisionStandings_Build(u8 *self, void *a) {
     if (p != 0) {
         p = Pane_Create(p);
     }
-    *(void **)(self + 0xdc) = p;
+    ((OfficeDivisionStandings *)self)->unkDC = p;
     Screen_AttachNode(p, a);
-    Pane_SetRoot(*(void **)(self + 0xdc), 0);
-    p = ((void *(*)(void *, s32))Screen_CreatePanel)(*(void **)(self + 0xdc), 0);
-    *(void **)(self + 0xe0) = p;
+    Pane_SetRoot(((OfficeDivisionStandings *)self)->unkDC, 0);
+    p = ((void *(*)(void *, s32))Screen_CreatePanel)(((OfficeDivisionStandings *)self)->unkDC, 0);
+    ((OfficeDivisionStandings *)self)->unkE0 = p;
     Pane_SetRoot(p, 0);
-    Panel_SetOpacity(*(void **)(self + 0xe0), 0.75f);
-    OfficeDivisionStandings_GetFrameSize((f32 *)&v1, *(s32 *)(self + 0x930));
-    v13_6952B0(*(void **)(self + 0xe0), v1.v);
+    Panel_SetOpacity(((OfficeDivisionStandings *)self)->unkE0, 0.75f);
+    OfficeDivisionStandings_GetFrameSize((f32 *)&v1, ((OfficeDivisionStandings *)self)->unk930);
+    v13_6952B0(((OfficeDivisionStandings *)self)->unkE0, v1.v);
     p = Memory_New(0x100);
     if (p != 0) {
         p = Picture_Create(p);
     }
-    *(void **)(self + 0xe4) = p;
-    Screen_AttachNode(p, *(void **)(self + 0xdc));
-    Pane_SetRoot(*(void **)(self + 0xe4), 0);
-    Picture_Load(*(void **)(self + 0xe4), 0x7a, lbl_1_data_15F364);
+    ((OfficeDivisionStandings *)self)->unkE4 = p;
+    Screen_AttachNode(p, ((OfficeDivisionStandings *)self)->unkDC);
+    Pane_SetRoot(((OfficeDivisionStandings *)self)->unkE4, 0);
+    Picture_Load(((OfficeDivisionStandings *)self)->unkE4, 0x7a, lbl_1_data_15F364);
     p = Memory_New(0x100);
     if (p != 0) {
         p = Picture_Create(p);
     }
-    *(void **)(self + 0xe8) = p;
-    Screen_AttachNode(p, *(void **)(self + 0xdc));
-    Pane_SetRoot(*(void **)(self + 0xe8), 0);
-    Picture_Load(*(void **)(self + 0xe8), 0x7a, lbl_1_data_15F360);
-    for (i = 0; i < *(s32 *)(self + 0x930); i++) {
-        e.a = SeasonTeamLogo_New(*(void **)(self + 0xdc), 0);
+    ((OfficeDivisionStandings *)self)->unkE8 = p;
+    Screen_AttachNode(p, ((OfficeDivisionStandings *)self)->unkDC);
+    Pane_SetRoot(((OfficeDivisionStandings *)self)->unkE8, 0);
+    Picture_Load(((OfficeDivisionStandings *)self)->unkE8, 0x7a, lbl_1_data_15F360);
+    for (i = 0; i < ((OfficeDivisionStandings *)self)->unk930; i++) {
+        e.a = SeasonTeamLogo_New(((OfficeDivisionStandings *)self)->unkDC, 0);
         Pane_SetRoot(e.a, 0);
         OfficeDivisionStandings_GetEmblemPosition((f32 *)&v2, i);
         ((void (*)(void *, void *))Pane_SetPos)(e.a, &v2);
-        e.b = NumberText_Create(*(void **)(self + 0xdc), 0, 5);
+        e.b = NumberText_Create(((OfficeDivisionStandings *)self)->unkDC, 0, 5);
         Pane_SetRoot(e.b, 0);
         NumberText_SetAlign(e.b, 1);
         OfficeDivisionStandings_GetValuePosition((f32 *)&v3, i);
@@ -316,7 +342,7 @@ s32 OfficeDivisionStandings_Build(u8 *self, void *a) {
             p = Picture_Create(p);
         }
         e.c = p;
-        Screen_AttachNode(p, *(void **)(self + 0xdc));
+        Screen_AttachNode(p, ((OfficeDivisionStandings *)self)->unkDC);
         Pane_SetRoot(e.c, 0);
         v2_6952B0(e.c, 0);
         OfficeStandingsWidgetList_AppendToStorage(self + 0x40c, &e);
@@ -342,7 +368,7 @@ void OfficeStandingsValueList_AppendToStorage(void *arg0, void *arg1) {
 
 /* Positions the child holding the division standings artwork. */
 void OfficeDivisionStandings_SetPanelPosition(u8 *arg0, void *arg1) {
-    void *p = *(void **)(arg0 + 0xDC);
+    void *p = ((OfficeDivisionStandings *)arg0)->unkDC;
     if (p != 0) {
         Pane_SetPos(p);
     }
@@ -482,7 +508,7 @@ int OfficeStandingsWidgetList_CursorNotEqual(void) {
 
 /* Tests whether two standings display positions are the same. */
 int OfficeStandingsWidgetList_CursorEqual(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = (u32)((OfficeStandingsWidgetList *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -499,8 +525,8 @@ void OfficeStandingsWidgetList_CursorBegin(void *arg0, s32 arg1) {
 
 /* Stores a position in the standings display list. */
 void OfficeStandingsWidgetList_CursorSet(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((OfficeStandingsWidgetList *)arg0)->unk0 = arg1;
+    ((OfficeStandingsWidgetList *)arg0)->unk4 = arg2;
 }
 
 void OfficeStandingsValueList_CursorSet(void *arg0, s32 arg1, s32 arg2);
@@ -700,10 +726,10 @@ void *OfficeStandingsWidgetList_Destroy(void *arg0, int arg1) {
 
 /* Copies a standings display record into the next list slot. */
 int OfficeStandingsWidgetList_Append(void *arg0, void *arg1) {
-    OfficeStandingsWidgetList_CopyRecord((Rec6965FC *)((char *)*(void **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 0x14 + 12), (Rec6965FC *)arg1);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    *(s32 *)((char *)arg0 + 0xc) += 1;
-    if (*(s32 *)((char *)arg0 + 0xc) >= 0x40) {
+    OfficeStandingsWidgetList_CopyRecord((Rec6965FC *)((char *)((OfficeStandingsWidgetList *)arg0)->unk18 + ((OfficeStandingsWidgetList *)arg0)->unkC * 0x14 + 12), (Rec6965FC *)arg1);
+    ((OfficeStandingsWidgetList *)arg0)->unk4 += 1;
+    ((OfficeStandingsWidgetList *)arg0)->unkC += 1;
+    if (((OfficeStandingsWidgetList *)arg0)->unkC >= 0x40) {
         OfficeStandingsWidgetList_AddBlock(arg0);
     }
     return 1;
@@ -738,11 +764,11 @@ extern "C" int OfficeStandingsWidgetList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((OfficeStandingsWidgetList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((OfficeStandingsWidgetList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((OfficeStandingsWidgetList *)arg0)->unk4 = 0;
+    ((OfficeStandingsWidgetList *)arg0)->unk8 = 1;
+    ((OfficeStandingsWidgetList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -755,12 +781,12 @@ int OfficeStandingsWidgetList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((OfficeStandingsWidgetList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((OfficeStandingsWidgetList *)arg0)->unk18 + 4) = node;
+    ((OfficeStandingsWidgetList *)arg0)->unk18 = node;
+    ((OfficeStandingsWidgetList *)arg0)->unk8 += 1;
+    ((OfficeStandingsWidgetList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -918,8 +944,8 @@ extern void *lbl_1_data_15F3C8[];
 /* Initializes a block of standings display records. */
 RET628 OfficeStandingsWidgetList_InitBlock(void *arg0) {
     M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_15F3C8);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((OfficeStandingsWidgetList *)arg0)->unk8 = (s32)arg0;
+    ((OfficeStandingsWidgetList *)arg0)->unk4 = (s32)arg0;
     RETURN628
 }
 

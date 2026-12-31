@@ -20,6 +20,8 @@
 #include "game/ui/batter_grade_row.h"
 #include "engine/2d/picture_group.h"
 #include "engine/file/surf_builder.h"
+#include "game/success/success_assessment_page_data.h"
+#include "game/success/success_love_page_data.h"
 
 #pragma cplusplus on
 struct VObj214AF8s { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); };
@@ -233,7 +235,7 @@ extern "C" u32 SuccessAssessmentPage_Slide(void *arg0, int arg1) {
         }
     }
     r = ((VObj_214050 *)arg0)->vf34();
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0xF0), *(s16 *)((u8 *)arg0 + 0x52), 0.0f);
+    Pane_SetPosXY(((SuccessAssessmentPage *)arg0)->unkF0, ((SuccessAssessmentPage *)arg0)->unk52, 0.0f);
     return r != 0;
 }
 #pragma cplusplus reset
@@ -363,16 +365,16 @@ extern s32 SuccessLovePage_IsFirstGirlKnown();
 /* Prepares the love page and notes which of the three girls the player has met. */
 extern "C" void *SuccessLovePage_Create(void *self, void *owner) {
     SuccessBlinkWindow_Create(self);
-    M2C_FIELD(self, void **, 0) = ((u8 *)lbl_1_data_5A3C0);
-    M2C_FIELD(self, u8 *, 0x121) = 0;
-    M2C_FIELD(self, u8 *, 0x122) = 0;
-    M2C_FIELD(self, u8 *, 0x123) = 0;
-    M2C_FIELD(self, void **, 0xEC) = owner;
+    ((SuccessLovePage *)self)->vtable = ((u8 *)lbl_1_data_5A3C0);
+    ((SuccessLovePage *)self)->unk121 = 0;
+    ((SuccessLovePage *)self)->unk122 = 0;
+    ((SuccessLovePage *)self)->unk123 = 0;
+    ((SuccessLovePage *)self)->unkEC = owner;
     if (SuccessLovePage_IsFirstGirlKnown(self) != 0) {
-        M2C_FIELD(self, u8 *, 0x121) = 1;
+        ((SuccessLovePage *)self)->unk121 = 1;
     }
-    M2C_FIELD(self, u8 *, 0x122) = SuccessEvent_IsFlagSet(0x66);
-    M2C_FIELD(self, u8 *, 0x123) = SuccessEvent_IsFlagSet(0x3E);
+    ((SuccessLovePage *)self)->unk122 = SuccessEvent_IsFlagSet(0x66);
+    ((SuccessLovePage *)self)->unk123 = SuccessEvent_IsFlagSet(0x3E);
     SuccessLovePage_Init(self);
     ((Unk21E318 *)self)->vf1C(1);
     return self;
@@ -420,7 +422,7 @@ extern "C" void SuccessLovePage_Update(void *arg0) {
     extern s32 SuccessLovePage_UpdateUse(void *);
     extern int SuccessLovePage_WaitExit(void *);
     extern int SuccessLovePage_Finish(void *);
-    switch (*(s8 *)((u8 *)arg0 + 0x35)) {
+    switch (((SuccessLovePage *)arg0)->unk35) {
     case 1:
         if ((u32)SuccessLovePage_StartEntry(arg0) == 1) ((V1FA7A0 *)arg0)->vf1C(2);
         break;
@@ -466,7 +468,7 @@ extern "C" s32 SuccessLovePage_UpdateUse(void *arg0) {
         virtual void v18() = 0; virtual void v1C() = 0; virtual void v20() = 0; virtual void v24() = 0;
         virtual void v28() = 0;
     };
-    if (*(u8 *)((u8 *)arg0 + 0x120) != 0) {
+    if (((SuccessLovePage *)arg0)->unk120 != 0) {
         SuccessLovePage_Slide(arg0, -1);
         return 1;
     }
@@ -495,7 +497,7 @@ void SuccessLovePage_Release(void) {
 
 /* Asks the love page to close. */
 s32 SuccessLovePage_Close(void *arg0) {
-    *(u8 *)((u8 *)arg0 + 0x120) = 1;
+    ((SuccessLovePage *)arg0)->unk120 = 1;
     return 1;
 }
 
@@ -513,7 +515,7 @@ void SuccessLovePage_Init(void *arg0) {
     p[0x100 / 4] = 0;
     p[0x10C / 4] = 0;
     p[0x118 / 4] = 0;
-    *(u8 *)((u8 *)arg0 + 0x120) = 0;
+    ((SuccessLovePage *)arg0)->unk120 = 0;
 }
 
 #pragma cplusplus on
@@ -548,12 +550,12 @@ extern "C" void SuccessLovePage_DestroyParts(u8 *arg0) {
         p = *(VObj214AF8a **)(arg0 + 0xF4);
         if (p != 0) {
             if (p != 0) p->v08(1);
-            *(void **)(arg0 + 0xF4) = 0;
+            ((SuccessLovePage *)arg0)->unkF4 = 0;
         }
         p = *(VObj214AF8a **)(arg0 + 0xF0);
         if (p != 0) {
             if (p != 0) p->v08(1);
-            *(void **)(arg0 + 0xF0) = 0;
+            ((SuccessLovePage *)arg0)->unkF0 = 0;
         }
     }
 }

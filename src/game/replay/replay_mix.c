@@ -10,6 +10,7 @@
 #include "game/mii/mii_teams.h"
 #include "game/anim/anim.h"
 #include "game/sound/commentary_queue.h"
+#include "game/replay/replay_data.h"
 #pragma cplusplus on
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
@@ -1647,7 +1648,7 @@ void Replay_RestoreBatterLook(void *arg0, void *arg1) {
     extern void BatModel_SetSide(void *, s32);
     Model_ApplyLook(arg1, arg0);
     BatModel_SetType(PlateBatterModel_GetBat(arg1), M2C_FIELD(arg0, s32 *, 0x54));
-    if (M2C_FIELD(arg0, s32 *, 0x4) == 0) {
+    if (((Replay *)arg0)->unk4 == 0) {
         Anim_SetMirrored((u8 *)arg1 + 0x250, 0);
         BatModel_SetSide(PlateBatterModel_GetBat(arg1), 0);
     } else {

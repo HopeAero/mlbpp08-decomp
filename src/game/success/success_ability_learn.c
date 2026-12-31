@@ -5,6 +5,7 @@
 #include "game/success/success_ability_learn.h"
 #include "game/success/success_ability_list.h"
 #include "game/roster/player_card.h"
+#include "game/success/success_ability_list_data.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -194,7 +195,7 @@ void SuccessAbilityList_AddStatePlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     } else {
         SuccessAbilityList_DrawFramePicture(arg0, 3, 4, lbl_1_rodata_18968[arg3][0], lbl_1_rodata_18968[arg3][1]);
     }
-    arg0[0x238]++;
+    ((SuccessAbilityList *)arg0)->unk238++;
 }
 /* Draws the role and the tactics of the player. */
 void SuccessAbilityList_DrawTacticPlates(void *arg0) {
@@ -366,35 +367,35 @@ void SuccessAbilityList_AddTacticPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s
     } else {
         SuccessAbilityList_DrawFramePicture(arg0, 3, 4, lbl_1_rodata_18968[arg4][0], lbl_1_rodata_18968[arg4][1]);
     }
-    arg0[0x238]++;
+    ((SuccessAbilityList *)arg0)->unk238++;
 }
 
 /* Moves the cursor on the last page. */
 s32 SuccessAbilityList_MoveOnOther(s8 *arg0, s32 arg1) {
     switch (arg1) {
     case 1:
-        arg0[0x3C]++;
+        ((SuccessAbilityList *)arg0)->unk3C++;
         if (arg0[0x3C] >= 30) {
-            arg0[0x3C] = 0;
+            ((SuccessAbilityList *)arg0)->unk3C = 0;
         }
         break;
     case 2:
-        arg0[0x3C]--;
+        ((SuccessAbilityList *)arg0)->unk3C--;
         if (arg0[0x3C] < 0) {
-            arg0[0x3C] = 29;
+            ((SuccessAbilityList *)arg0)->unk3C = 29;
         }
         break;
     case 3:
         if (arg0[0x3C] < 5) {
             return 0;
         }
-        arg0[0x3C] -= 5;
+        ((SuccessAbilityList *)arg0)->unk3C -= 5;
         break;
     case 4:
         if (arg0[0x3C] >= 25) {
             return 0;
         }
-        arg0[0x3C] += 5;
+        ((SuccessAbilityList *)arg0)->unk3C += 5;
         break;
     }
     return 1;
@@ -404,9 +405,9 @@ extern void CursorFrame_SetSize(void *, f32, f32);
 /* Places the cursor on the last page. */
 void SuccessAbilityList_PlaceOtherCursor(u8 *arg0) {
     s8 i;
-    CursorFrame_SetSize(*(void **)(arg0 + 0x1E0), 98.0f, 28.0f);
-    i = arg0[0x3C];
-    Pane_SetPosXY(*(void **)(arg0 + 0x1E0), (f32)sPos18968[i][0], (f32)sPos18968[i][1]);
+    CursorFrame_SetSize(((SuccessAbilityList *)arg0)->unk1E0, 98.0f, 28.0f);
+    i = ((SuccessAbilityList *)arg0)->unk3C;
+    Pane_SetPosXY(((SuccessAbilityList *)arg0)->unk1E0, (f32)sPos18968[i][0], (f32)sPos18968[i][1]);
     SuccessAbilityList_PickDescription(arg0);
 }
 /* Draws the pitching abilities of the player. */
@@ -596,28 +597,28 @@ extern "C" void SuccessAbilityList_AddPitchingPlate(u8 *arg0, s32 arg1, s32 arg2
         arg0[arg4 * 2 + 0x1E9] = arg3;
     } else {
         SuccessAbilityList_DrawFramePicture(arg0, 1, 4, sPos18968_189F8[arg4][0], sPos18968_189F8[arg4][1]);
-        arg0[0x239]++;
+        ((SuccessAbilityList *)arg0)->unk239++;
     }
-    arg0[0x238]++;
+    ((SuccessAbilityList *)arg0)->unk238++;
 }
 
 /* Moves the cursor on the pitching page. */
 extern "C" s32 SuccessAbilityList_MoveOnPitching(u8 *p, s32 dir) {
     switch (dir) {
     case 1:
-        p[0x3C]++;
-        if ((s8)p[0x3C] >= (s8)p[0x238]) {
-            p[0x3C] = 0;
+        ((SuccessAbilityList *)p)->unk3C++;
+        if ((s8)((SuccessAbilityList *)p)->unk3C >= (s8)((SuccessAbilityList *)p)->unk238) {
+            ((SuccessAbilityList *)p)->unk3C = 0;
         }
         break;
     case 2:
-        p[0x3C]--;
-        if ((s8)p[0x3C] < 0) {
-            p[0x3C] = p[0x238] - 1;
+        ((SuccessAbilityList *)p)->unk3C--;
+        if ((s8)((SuccessAbilityList *)p)->unk3C < 0) {
+            ((SuccessAbilityList *)p)->unk3C = ((SuccessAbilityList *)p)->unk238 - 1;
         }
         break;
     case 3:
-        switch ((s8)p[0x3C]) {
+        switch ((s8)((SuccessAbilityList *)p)->unk3C) {
         case 0:
         case 1:
         case 2:
@@ -631,30 +632,30 @@ extern "C" s32 SuccessAbilityList_MoveOnPitching(u8 *p, s32 dir) {
         case 9:
         case 10:
         case 11:
-            p[0x3C] -= 4;
+            ((SuccessAbilityList *)p)->unk3C -= 4;
             break;
         case 12:
-            p[0x3C] = 8;
+            ((SuccessAbilityList *)p)->unk3C = 8;
             break;
         case 13:
-            p[0x3C] = 9;
+            ((SuccessAbilityList *)p)->unk3C = 9;
             break;
         case 14:
-            p[0x3C] = 0xA;
+            ((SuccessAbilityList *)p)->unk3C = 0xA;
             break;
         case 15:
-            p[0x3C] = 0xA;
+            ((SuccessAbilityList *)p)->unk3C = 0xA;
             break;
         case 16:
-            p[0x3C] = 0xB;
+            ((SuccessAbilityList *)p)->unk3C = 0xB;
             break;
         default:
-            p[0x3C] -= 5;
+            ((SuccessAbilityList *)p)->unk3C -= 5;
             break;
         }
         break;
     case 4:
-        switch ((s8)p[0x3C]) {
+        switch ((s8)((SuccessAbilityList *)p)->unk3C) {
         case 0:
         case 1:
         case 2:
@@ -663,19 +664,19 @@ extern "C" s32 SuccessAbilityList_MoveOnPitching(u8 *p, s32 dir) {
         case 5:
         case 6:
         case 7:
-            p[0x3C] += 4;
+            ((SuccessAbilityList *)p)->unk3C += 4;
             break;
         case 8:
-            p[0x3C] = 0xC;
+            ((SuccessAbilityList *)p)->unk3C = 0xC;
             break;
         case 9:
-            p[0x3C] = 0xD;
+            ((SuccessAbilityList *)p)->unk3C = 0xD;
             break;
         case 10:
-            p[0x3C] = 0xE;
+            ((SuccessAbilityList *)p)->unk3C = 0xE;
             break;
         case 11:
-            p[0x3C] = 0x10;
+            ((SuccessAbilityList *)p)->unk3C = 0x10;
             break;
         case 0x1B:
         case 0x1C:
@@ -684,7 +685,7 @@ extern "C" s32 SuccessAbilityList_MoveOnPitching(u8 *p, s32 dir) {
         case 0x1F:
             return 0;
         default:
-            p[0x3C] += 5;
+            ((SuccessAbilityList *)p)->unk3C += 5;
             break;
         }
         break;

@@ -33,6 +33,7 @@
 #include "game/ui/number_text.h"
 #include "game/match/menu/fielding_sub_menu.h"
 #include "engine/gfx/camera.h"
+#include "game/match/menu/bullpen_stage_data.h"
 
 /* How well each kind of pitcher (row) does each pitching job (column). */
 extern const u8 lbl_1_rodata_1EFA0[8][8];
@@ -1275,15 +1276,15 @@ extern "C" void BullpenStage_Build(Stage24A824 *self, s32 parent, s32 view) {
 extern s32 ModelFiles_IsListReady(void *, s32);
 /* Waits for bullpen model files to finish loading and then animates both 3D warming-up pitchers. */
 void BullpenStage_Update(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x1B6C)) {
+    switch (((BullpenStage *)arg0)->unk1B6C) {
     case 1:
         if (ModelFiles_IsListReady(ModelFiles_Get(), 4)) {
-            *(s32 *)(arg0 + 0x1B6C) = 2;
+            ((BullpenStage *)arg0)->unk1B6C = 2;
         }
         break;
     case 3:
-        fn_1_25B288(*(void **)(arg0 + 0x1B64));
-        fn_1_25B288(*(void **)(arg0 + 0x1B68));
+        fn_1_25B288(((BullpenStage *)arg0)->unk1B64);
+        fn_1_25B288(((BullpenStage *)arg0)->unk1B68);
         break;
     }
 }

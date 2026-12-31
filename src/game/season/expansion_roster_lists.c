@@ -19,6 +19,42 @@
 #include "game/season/roster_work.h"
 #include "game/season/season_setup_and_calendar.h"
 
+/* Expansion Country List: 0x10C bytes. */
+typedef struct ExpansionCountryList {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    /* 00C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 014 */ void *unk14;
+    /* 018 */ void *unk18;
+    u8 pad1C[0xF0];
+} ExpansionCountryList;
+
+/* Expansion Grade List: 0x10C bytes. */
+typedef struct ExpansionGradeList {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    /* 00C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 014 */ void *unk14;
+    /* 018 */ void *unk18;
+    u8 pad1C[0xF0];
+} ExpansionGradeList;
+
+/* Expansion Position List: 0x8C bytes. */
+typedef struct ExpansionPositionList {
+    /* 00 */ void *vtable;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    /* 0C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 14 */ void *unk14;
+    /* 18 */ void *unk18;
+    u8 pad1C[0x70];
+} ExpansionPositionList;
+
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
@@ -1579,9 +1615,9 @@ void *ExpansionPositionList_Free(void *arg0, int arg1) {
 }
 
 int ExpansionPositionList_Append(void *arg0, void *arg1) {
-    ExpansionPositionList_CopyEntry(*(char **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 2 + 0xc, arg1);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    if (++*(s32 *)((char *)arg0 + 0xc) >= 0x40) {
+    ExpansionPositionList_CopyEntry(*(char **)((char *)arg0 + 0x18) + ((ExpansionPositionList *)arg0)->unkC * 2 + 0xc, arg1);
+    ((ExpansionPositionList *)arg0)->unk4 += 1;
+    if (++((ExpansionPositionList *)arg0)->unkC >= 0x40) {
         ExpansionPositionList_AddBlock(arg0);
     }
     return 1;
@@ -1628,11 +1664,11 @@ extern "C" int ExpansionPositionList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((ExpansionPositionList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((ExpansionPositionList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((ExpansionPositionList *)arg0)->unk4 = 0;
+    ((ExpansionPositionList *)arg0)->unk8 = 1;
+    ((ExpansionPositionList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1649,12 +1685,12 @@ int ExpansionPositionList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((ExpansionPositionList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((ExpansionPositionList *)arg0)->unk18 + 4) = node;
+    ((ExpansionPositionList *)arg0)->unk18 = node;
+    ((ExpansionPositionList *)arg0)->unk8 += 1;
+    ((ExpansionPositionList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -1676,8 +1712,8 @@ extern "C" int ExpansionPositionList_DropLastBlock(void *arg0) {
     if (node != 0) {
         node->vf08(1);
     }
-    *(s32 *)((char *)arg0 + 0xc) = 0x3f;
-    *(s32 *)((char *)arg0 + 8) -= 1;
+    ((ExpansionPositionList *)arg0)->unkC = 0x3f;
+    ((ExpansionPositionList *)arg0)->unk8 -= 1;
     return 1;
 }
 #pragma cplusplus reset
@@ -1762,11 +1798,11 @@ extern "C" int ExpansionGradeList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((ExpansionGradeList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((ExpansionGradeList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((ExpansionGradeList *)arg0)->unk4 = 0;
+    ((ExpansionGradeList *)arg0)->unk8 = 1;
+    ((ExpansionGradeList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1779,12 +1815,12 @@ int ExpansionGradeList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((ExpansionGradeList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((ExpansionGradeList *)arg0)->unk18 + 4) = node;
+    ((ExpansionGradeList *)arg0)->unk18 = node;
+    ((ExpansionGradeList *)arg0)->unk8 += 1;
+    ((ExpansionGradeList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -1801,8 +1837,8 @@ extern "C" int ExpansionGradeList_DropLastBlock(void *arg0) {
     if (node != 0) {
         node->vf08(1);
     }
-    *(s32 *)((char *)arg0 + 0xc) = 0x3f;
-    *(s32 *)((char *)arg0 + 8) -= 1;
+    ((ExpansionGradeList *)arg0)->unkC = 0x3f;
+    ((ExpansionGradeList *)arg0)->unk8 -= 1;
     return 1;
 }
 #pragma cplusplus reset
@@ -1888,11 +1924,11 @@ extern "C" int ExpansionCountryList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((ExpansionCountryList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((ExpansionCountryList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((ExpansionCountryList *)arg0)->unk4 = 0;
+    ((ExpansionCountryList *)arg0)->unk8 = 1;
+    ((ExpansionCountryList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1905,12 +1941,12 @@ int ExpansionCountryList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((ExpansionCountryList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((ExpansionCountryList *)arg0)->unk18 + 4) = node;
+    ((ExpansionCountryList *)arg0)->unk18 = node;
+    ((ExpansionCountryList *)arg0)->unk8 += 1;
+    ((ExpansionCountryList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -1927,17 +1963,17 @@ extern "C" int ExpansionCountryList_DropLastBlock(void *arg0) {
     if (node != 0) {
         node->vf08(1);
     }
-    *(s32 *)((char *)arg0 + 0xc) = 0x3f;
-    *(s32 *)((char *)arg0 + 8) -= 1;
+    ((ExpansionCountryList *)arg0)->unkC = 0x3f;
+    ((ExpansionCountryList *)arg0)->unk8 -= 1;
     return 1;
 }
 #pragma cplusplus reset
 
 extern void *lbl_1_data_15E0A0[];
 void *ExpansionCountryList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_15E0A0);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((ExpansionCountryList *)arg0)->vtable = ((u32 *)lbl_1_data_15E0A0);
+    ((ExpansionCountryList *)arg0)->unk8 = (s32)arg0;
+    ((ExpansionCountryList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -1960,9 +1996,9 @@ extern "C" void *ExpansionCountryList_DestroyBlock(void *arg0, s32 arg1) {
 
 extern void *lbl_1_data_15E088[];
 void *ExpansionGradeList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_15E088);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((ExpansionGradeList *)arg0)->vtable = ((u32 *)lbl_1_data_15E088);
+    ((ExpansionGradeList *)arg0)->unk8 = (s32)arg0;
+    ((ExpansionGradeList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -1991,9 +2027,9 @@ void ExpansionPositionList_CopyEntry(void *arg0, void *__restrict arg1) {
 
 extern void *lbl_1_data_15E070[];
 void *ExpansionPositionList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_15E070);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((ExpansionPositionList *)arg0)->vtable = ((u32 *)lbl_1_data_15E070);
+    ((ExpansionPositionList *)arg0)->unk8 = (s32)arg0;
+    ((ExpansionPositionList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 

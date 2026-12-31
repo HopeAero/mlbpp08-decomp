@@ -35,6 +35,13 @@
 #include "engine/system/engine.h"
 #include "game/match/hud/pitching_practice_panel.h"
 
+/* Save Job: 0x6C bytes. */
+typedef struct SaveJob {
+    u8 pad0[0x38];
+    /* 38 */ void *unk38;
+    u8 pad3C[0x30];
+} SaveJob;
+
 #include "pair.h"
 extern void *lbl_1_bss_8188[4];
 extern void *lbl_1_bss_8198[4];
@@ -1744,7 +1751,7 @@ extern "C" void SaveJob_Update(V5BC0 *self) {
     case 5:
         if (!Busy5BC0(self)) {
             self->vf54();
-            MainSavePort_StartRead(*(void **)((u8 *)self + 0x38), self->unk3C, self->unk40, self->unk44);
+            MainSavePort_StartRead(((SaveJob *)self)->unk38, self->unk3C, self->unk40, self->unk44);
             self->unk4C = 6;
         }
         break;
@@ -1848,7 +1855,7 @@ extern "C" void SaveJob_PackBuffer(void) {
 
 /* Waits until the writing ends and notes whether it went well. */
 extern "C" void SaveJob_WaitWrite(D5DE0_Obj *arg0) {
-    switch (SavePort_GetResult(*(void **)((u8 *)arg0 + 0x38))) {
+    switch (SavePort_GetResult(((SaveJob *)arg0)->unk38)) {
     case 1:
         arg0->vf4C();
         arg0->unk48 = 1;
@@ -1873,7 +1880,7 @@ extern "C" void SaveJob_OnWriteDone(void) {
 
 /* Waits until the reading ends and notes whether it went well. */
 extern "C" void SaveJob_WaitRead(D5DE0_Obj *arg0) {
-    switch (SavePort_GetResult(*(void **)((u8 *)arg0 + 0x38))) {
+    switch (SavePort_GetResult(((SaveJob *)arg0)->unk38)) {
     case 1:
         arg0->vf58();
         arg0->unk48 = 1;

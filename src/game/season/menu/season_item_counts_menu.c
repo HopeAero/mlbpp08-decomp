@@ -20,6 +20,23 @@
 #include "game/ui/number_text.h"
 #include "game/ui/batter_grade_row.h"
 #include "engine/system/task.h"
+
+/* Season Item Counts Menu: 0x2C70 bytes. */
+typedef struct SeasonItemCountsMenu {
+    u8 pad0[0x2BA4];
+    /* 2BA4 */ s32 state;
+    /* 2BA8 */ s32 unk2BA8;
+    /* 2BAC */ s32 unk2BAC;
+    /* 2BB0 */ s32 unk2BB0;
+    /* 2BB4 */ s32 unk2BB4;
+    u8 pad2BB8[0x18];
+    /* 2BD0 */ s32 unk2BD0;
+    u8 pad2BD4[0x3C];
+    /* 2C10 */ u8 *unk2C10;
+    u8 pad2C14[0x4];
+    /* 2C18 */ void *unk2C18;
+    u8 pad2C1C[0x54];
+} SeasonItemCountsMenu;
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
@@ -231,7 +248,7 @@ void SeasonItemCountsMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
     Screen_AddTitle(arg0, 0xC12, headerId550);
     SeasonItemCountsMenu_BuildPageControls(arg0);
-    SeasonItemCountsMenu_DrawItemCounts(arg0, *(s32 *)((char *)arg0 + 0x2BA8), 1.0f);
+    SeasonItemCountsMenu_DrawItemCounts(arg0, ((SeasonItemCountsMenu *)arg0)->unk2BA8, 1.0f);
     SeasonItemCountsMenu_SetStep(arg0, 0);
 }
 
@@ -248,7 +265,7 @@ __declspec(section ".rodata") static Unk435214Tbl screenSteps550 = { { { 0, -1, 
 /* Selects the active step for the Season count display. */
 void SeasonItemCountsMenu_SetStep(void *arg0, s32 arg1) {
     Unk435214Tbl steps;
-    ((Screen550 *)arg0)->state = arg1;
+    ((SeasonItemCountsMenu *)arg0)->state = arg1;
     steps = screenSteps550;
     ((void (*)(void *, Unk435214))SeasonItemCountsMenu_InstallStepMethod)(arg0, steps.e[arg1]);
 }
@@ -280,22 +297,22 @@ void SeasonItemCountsMenu_HandlePageInput(u8 *self) {
     void SeasonItemCountsMenu_GetItemCursorPosition(void *arg0, char *arg1);
     V550C40 v;
     s32 m;
-    s32 n = *(s32 *)(self + 0x2bb4);
+    s32 n = ((SeasonItemCountsMenu *)self)->unk2BB4;
 
     ((void (*)(void *, void *))SeasonItemCountsMenu_GetItemCursorPosition)(&v, self);
-    ((s32 (*)())Pane_SetPos)(*(void **)(self + 0x2c18), &v);
-    if (*(s32 *)(self + 0x2bb0) == 3) goto c3;
-    if (*(s32 *)(self + 0x2bb0) == 4) goto c4;
-    if (*(s32 *)(self + 0x2bb0) == 5) goto c5;
+    ((s32 (*)())Pane_SetPos)(((SeasonItemCountsMenu *)self)->unk2C18, &v);
+    if (((SeasonItemCountsMenu *)self)->unk2BB0 == 3) goto c3;
+    if (((SeasonItemCountsMenu *)self)->unk2BB0 == 4) goto c4;
+    if (((SeasonItemCountsMenu *)self)->unk2BB0 == 5) goto c5;
     goto done;
     c3:
         if (Input_IsUpPressed(0) == 0 && Input_IsDownPressed(0) == 0) {
             if (Input_IsLeftPressed(0) != 0) {
-                if (*(s32 *)(self + 0x2bb4) > 0) {
+                if (((SeasonItemCountsMenu *)self)->unk2BB4 > 0) {
                     n--;
                 }
             } else if (Input_IsRightPressed(0) != 0) {
-                if (*(s32 *)(self + 0x2bb4) < 2) {
+                if (((SeasonItemCountsMenu *)self)->unk2BB4 < 2) {
                     n++;
                 }
             }
@@ -303,71 +320,71 @@ void SeasonItemCountsMenu_HandlePageInput(u8 *self) {
         goto done;
     c4:
         if (Input_IsUpPressed(0) != 0) {
-            if (*(s32 *)(self + 0x2bb4) % 2 == 1) {
+            if (((SeasonItemCountsMenu *)self)->unk2BB4 % 2 == 1) {
                 n--;
             }
         } else if (Input_IsDownPressed(0) != 0) {
-            if (*(s32 *)(self + 0x2bb4) % 2 == 0) {
+            if (((SeasonItemCountsMenu *)self)->unk2BB4 % 2 == 0) {
                 n++;
             }
         } else if (Input_IsLeftPressed(0) != 0) {
-            if (*(s32 *)(self + 0x2bb4) > 1) {
+            if (((SeasonItemCountsMenu *)self)->unk2BB4 > 1) {
                 n -= 2;
             }
         } else if (Input_IsRightPressed(0) != 0) {
-            if (*(s32 *)(self + 0x2bb4) < 2) {
+            if (((SeasonItemCountsMenu *)self)->unk2BB4 < 2) {
                 n += 2;
             }
         }
         goto done;
     c5:
         if (Input_IsUpPressed(0) != 0) {
-            if (*(s32 *)(self + 0x2bb4) % 3 == 1) {
+            if (((SeasonItemCountsMenu *)self)->unk2BB4 % 3 == 1) {
                 n--;
             }
         } else if (Input_IsDownPressed(0) != 0) {
-            if (*(s32 *)(self + 0x2bb4) % 3 == 0) {
+            if (((SeasonItemCountsMenu *)self)->unk2BB4 % 3 == 0) {
                 n++;
             }
         } else if (Input_IsLeftPressed(0) != 0) {
-            if (*(s32 *)(self + 0x2bb4) == 2) {
+            if (((SeasonItemCountsMenu *)self)->unk2BB4 == 2) {
                 n = 0;
-            } else if (*(s32 *)(self + 0x2bb4) > 2) {
+            } else if (((SeasonItemCountsMenu *)self)->unk2BB4 > 2) {
                 n = 2;
             }
         } else if (Input_IsRightPressed(0) != 0) {
-            if (*(s32 *)(self + 0x2bb4) == 2) {
+            if (((SeasonItemCountsMenu *)self)->unk2BB4 == 2) {
                 n = 3;
-            } else if (*(s32 *)(self + 0x2bb4) < 2) {
+            } else if (((SeasonItemCountsMenu *)self)->unk2BB4 < 2) {
                 n = 2;
             }
         }
     done:;
-    if (*(s32 *)(self + 0x2bb4) != n) {
+    if (((SeasonItemCountsMenu *)self)->unk2BB4 != n) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        *(s32 *)(self + 0x2bb4) = n;
-        SeasonMessagePanel_SetMessageText(*(u8 **)(self + 0x2c10), Text_GetSeasonText(0x23, helpText550[*(s32 *)(self + 0x2ba8)][n]));
+        ((SeasonItemCountsMenu *)self)->unk2BB4 = n;
+        SeasonMessagePanel_SetMessageText(((SeasonItemCountsMenu *)self)->unk2C10, Text_GetSeasonText(0x23, helpText550[((SeasonItemCountsMenu *)self)->unk2BA8][n]));
     }
     if (Input_IsPreviousTabPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
-        m = *(s32 *)(self + 0x2ba8);
-        *(s32 *)(self + 0x2bac) = m;
-        *(s32 *)(self + 0x2bd0) = 0;
+        m = ((SeasonItemCountsMenu *)self)->unk2BA8;
+        ((SeasonItemCountsMenu *)self)->unk2BAC = m;
+        ((SeasonItemCountsMenu *)self)->unk2BD0 = 0;
         m--;
-        *(s32 *)(self + 0x2ba8) = m;
+        ((SeasonItemCountsMenu *)self)->unk2BA8 = m;
         if (m < 0) {
-            *(s32 *)(self + 0x2ba8) = 5;
+            ((SeasonItemCountsMenu *)self)->unk2BA8 = 5;
         }
         SeasonItemCountsMenu_SetStep(self, 1);
     } else if (Input_IsNextTabPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
-        m = *(s32 *)(self + 0x2ba8);
-        *(s32 *)(self + 0x2bac) = m;
+        m = ((SeasonItemCountsMenu *)self)->unk2BA8;
+        ((SeasonItemCountsMenu *)self)->unk2BAC = m;
                 m++;
-        *(s32 *)(self + 0x2ba8) = m;
-        *(s32 *)(self + 0x2bd0) = 0;
+        ((SeasonItemCountsMenu *)self)->unk2BA8 = m;
+        ((SeasonItemCountsMenu *)self)->unk2BD0 = 0;
         if (m == 6) {
-            *(s32 *)(self + 0x2ba8) = 0;
+            ((SeasonItemCountsMenu *)self)->unk2BA8 = 0;
         }
         SeasonItemCountsMenu_SetStep(self, 1);
     } else if (Input_IsAcceptPressed(0) != 0) {

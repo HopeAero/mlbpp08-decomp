@@ -32,6 +32,24 @@
 #include "game/season/draft_prospects.h"
 #include "game/season/player_generator.h"
 
+/* Draft Menu: 0x2C10 bytes. */
+typedef struct DraftMenu {
+    u8 pad0[0x2BA4];
+    /* 2BA4 */ s32 unk2BA4;
+    u8 pad2BA8[0x4];
+    /* 2BAC */ s32 unk2BAC;
+    /* 2BB0 */ s32 unk2BB0;
+    /* 2BB4 */ u8 unk2BB4;
+    u8 pad2BB5[0x3F];
+    /* 2BF4 */ void *unk2BF4;
+    /* 2BF8 */ void *unk2BF8;
+    u8 pad2BFC[0x4];
+    /* 2C00 */ void *unk2C00;
+    /* 2C04 */ void *unk2C04;
+    /* 2C08 */ s32 unk2C08;
+    u8 pad2C0C[0x4];
+} DraftMenu;
+
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
 
@@ -239,7 +257,7 @@ extern "C" void DraftMenu_StartEnter(u8 *arg0) {
 extern "C" void DraftMenu_Refresh(u8 *arg0) {
     SeasonScreen_Refresh(arg0);
     if (Draft_HasNotStarted((void *)(Draft_GetBoard((void *)Draft_Get())))) {
-        PassingPicture_Start(*(void **)(arg0 + 0x2C00));
+        PassingPicture_Start(((DraftMenu *)arg0)->unk2C00);
         (*(VObj64B **)(arg0 + 0x2C00))->vf10(1);
     }
 }
@@ -314,9 +332,9 @@ __declspec(section ".rodata") static Unk556F1C_Table lbl_1_rodata_3FC28 = { {
 extern "C" void DraftMenu_SetStep(void *arg0, s32 arg1) {
     Unk556F1C_Table tbl;
     Unk556F1C_Entry sel;
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
+    ((DraftMenu *)arg0)->unk2BA4 = arg1;
     tbl = lbl_1_rodata_3FC28;
-    sel = tbl.e[M2C_FIELD(arg0, s32 *, 0x2BA4)];
+    sel = tbl.e[((DraftMenu *)arg0)->unk2BA4];
     DraftMenu_InstallStepMethod(arg0, &sel);
 }
 
@@ -335,18 +353,18 @@ extern "C" void DraftMenu_InstallStepMethod(void *__restrict arg0, Unk556F1C_Ent
 
 /* Waits for the draft board introduction before starting picks. */
 extern "C" void DraftMenu_FinishDraftIntro(u8 *arg0) {
-    if (PassingPicture_IsMoving(*(void **)(arg0 + 0x2C00)) == 0) {
+    if (PassingPicture_IsMoving(((DraftMenu *)arg0)->unk2C00) == 0) {
         DraftMenu_SetStep(arg0, 1);
     }
 }
 
 /* Reveals the next pick after ten updates. */
 extern "C" void DraftMenu_AdvancePickClock(u8 *arg0) {
-    s32 n = *(s32 *)(arg0 + 0x2BAC) + 1;
-    *(s32 *)(arg0 + 0x2BAC) = n;
+    s32 n = ((DraftMenu *)arg0)->unk2BAC + 1;
+    ((DraftMenu *)arg0)->unk2BAC = n;
     if (n % 10 == 0) {
         DraftBoard_RunPick(arg0);
-        *(s32 *)(arg0 + 0x2BAC) = 0;
+        ((DraftMenu *)arg0)->unk2BAC = 0;
     }
 }
 
@@ -366,25 +384,25 @@ extern "C" void YesNoWindow_Open(void *, s32, s32);
 /* Runs a round of the draft on the board: picks one after another and turning its pages. */
 extern "C" void DraftMenu_UpdateRound(u8 *arg0) {
     if (Draft_GetRound((u8 *)(Draft_GetBoard((void *)Draft_Get()))) >= 1) {
-        if (Input_IsLeftPressed(0) != 0 && arg0[0x2BB4] != 0) {
+        if (Input_IsLeftPressed(0) != 0 && ((DraftMenu *)arg0)->unk2BB4 != 0) {
             DraftMenu_TurnPage(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x100E);
-        } else if (Input_IsRightPressed(0) != 0 && arg0[0x2BB4] == 0) {
+        } else if (Input_IsRightPressed(0) != 0 && ((DraftMenu *)arg0)->unk2BB4 == 0) {
             DraftMenu_TurnPage(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x100E);
         } else if (Input_IsHelpPressed() != 0) {
             SeasonScreen_OpenHelpOverlay(arg0);
         }
     }
-    *(s32 *)(arg0 + 0x2BAC) += 1;
-    if ((Draft_GetRound((u8 *)(Draft_GetBoard((void *)Draft_Get()))) == 0 && *(s32 *)(arg0 + 0x2BAC) % 10 == 0) || Input_IsAcceptPressed(0) != 0) {
+    ((DraftMenu *)arg0)->unk2BAC += 1;
+    if ((Draft_GetRound((u8 *)(Draft_GetBoard((void *)Draft_Get()))) == 0 && ((DraftMenu *)arg0)->unk2BAC % 10 == 0) || Input_IsAcceptPressed(0) != 0) {
         Draft_NextRound((u8 *)(Draft_GetBoard((void *)Draft_Get())));
         if (Draft_IsOver((void *)(Draft_GetBoard((void *)Draft_Get()))) != 0) {
             YesNoWindow_Open(*(void **)(arg0 + 0x2C08), 1, 1);
             DraftMenu_SetStep(arg0, 5);
         } else {
             Draft_ResetPickInRound((u8 *)(Draft_GetBoard((void *)Draft_Get())));
-            if (arg0[0x2BB4] == 0) {
+            if (((DraftMenu *)arg0)->unk2BB4 == 0) {
                 DraftMenu_TurnPage(arg0);
             } else {
                 DraftMenu_SetStep(arg0, 1);
@@ -404,24 +422,24 @@ extern "C" void DraftMenu_UpdateRoundSlide(u8 *arg0) {
     SlideGroup_Update(arg0 + 0x2BBC);
     SlideGroup_Update(arg0 + 0x2BD8);
     if (SlideGroup_IsOver(arg0 + 0x2BBC) != 0 && SlideGroup_IsOver(arg0 + 0x2BD8) != 0) {
-        ((VObj64B **)(arg0 + 0x2BF4))[arg0[0x2BB4]]->vf10(0);
-        *(bool *)(arg0 + 0x2BB4) = !arg0[0x2BB4];
-        if (Draft_GetPickInRound((u8 *)(Draft_GetBoard((void *)Draft_Get()))) >= *(s32 *)(arg0 + 0x2BB0)) {
+        ((VObj64B **)(arg0 + 0x2BF4))[((DraftMenu *)arg0)->unk2BB4]->vf10(0);
+        *(bool *)(arg0 + 0x2BB4) = !((DraftMenu *)arg0)->unk2BB4;
+        if (Draft_GetPickInRound((u8 *)(Draft_GetBoard((void *)Draft_Get()))) >= ((DraftMenu *)arg0)->unk2BB0) {
             DraftMenu_SetStep(arg0, 3);
         } else {
             DraftMenu_SetStep(arg0, 0);
-            Window_AddPictureArray(*(void **)(arg0 + 0x2C04), 0x369, lbl_1_data_157048, 2, 0x369, lbl_1_data_157050);
-            PassingPicture_Start(*(void **)(arg0 + 0x2C00));
+            Window_AddPictureArray(((DraftMenu *)arg0)->unk2C04, 0x369, lbl_1_data_157048, 2, 0x369, lbl_1_data_157050);
+            PassingPicture_Start(((DraftMenu *)arg0)->unk2C00);
         }
     }
 }
 
 extern "C" void DraftMenu_WaitEndAnswer(void *arg0) {
-    if (YesNoWindow_IsWaiting((void *)(*(s32 *)((u8 *)arg0 + 0x2C08))) == 0) {
-        if (YesNoWindow_IsCancelled((void *)(*(s32 *)((u8 *)arg0 + 0x2C08))) != 0) {
+    if (YesNoWindow_IsWaiting((void *)(((DraftMenu *)arg0)->unk2C08)) == 0) {
+        if (YesNoWindow_IsCancelled((void *)(((DraftMenu *)arg0)->unk2C08)) != 0) {
             DraftMenu_SetBoardPromptsPressed(arg0, 0);
             DraftMenu_SetStep(arg0, 3);
-        } else if (YesNoWindow_ReadAnswer((void *)(*(s32 *)((u8 *)arg0 + 0x2C08))) != 0) {
+        } else if (YesNoWindow_ReadAnswer((void *)(((DraftMenu *)arg0)->unk2C08)) != 0) {
             void *p;
             SeasonMessage_QueueDraftPicks();
             Draft_SetHeld(1);
@@ -473,8 +491,8 @@ void DraftMenu_TurnPage(void * self_) {
 
 /* Updates the button prompts on both draft board pages. */
 extern "C" void DraftMenu_SetBoardPromptsPressed(void *arg0, s32 arg1) {
-    DraftBoard_SetPromptPressed(*(void **)((char *)arg0 + 0x2BF4), arg1);
-    DraftBoard_SetPromptPressed(*(void **)((char *)arg0 + 0x2BF8), arg1);
+    DraftBoard_SetPromptPressed(((DraftMenu *)arg0)->unk2BF4, arg1);
+    DraftBoard_SetPromptPressed(((DraftMenu *)arg0)->unk2BF8, arg1);
 }
 
 #pragma dont_inline on

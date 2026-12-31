@@ -39,6 +39,8 @@
 #include "game/match/match_task.h"
 #include "game/match/state/exhibition_match_state.h"
 #include "game/success/success_auto_boost.h"
+#include "game/success/success_ability_list_data.h"
+#include "game/success/success_status_panel_data.h"
 
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
@@ -1954,7 +1956,7 @@ int SuccessAbilityList_Finish(void *);
 #pragma cplusplus on
 /* Runs the page of abilities through its steps. */
 extern "C" void SuccessAbilityList_Update(void *arg0) {
-    switch (*(s8 *)((u8 *)arg0 + 0x35)) {
+    switch (((SuccessAbilityList *)arg0)->unk35) {
     case 1:
         if ((u32)SuccessAbilityList_StartEntry(arg0) == 1) ((V1FA7A0 *)arg0)->vf1C(2);
         break;
@@ -1993,7 +1995,7 @@ int SuccessAbilityList_WaitEntry(void* arg0) {
 
 /* One frame of use of the page of abilities. */
 s32 SuccessAbilityList_UpdateUse(void *arg0) {
-    if (*(u8 *)((u8 *)arg0 + 0x23A) != 0 || SuccessAbilityList_ReadButtons(arg0) != 0) {
+    if (((SuccessAbilityList *)arg0)->unk23A != 0 || SuccessAbilityList_ReadButtons(arg0) != 0) {
         SuccessAbilityList_Slide(arg0, -1);
         return 1;
     }
@@ -2037,22 +2039,22 @@ extern "C" s32 SuccessAbilityList_ReadButtons(u8 *p) {
         return ((s32 (*)(s32))fn_1_1FAE04)((s32)(p));
     }
     if (Input_IsNextTabPressed(0) != 0) {
-        if (p[0x23B] != 0) {
-            (p + *(s8 *)(p + 0xF4))[0x1E4] = p[0x3C];
+        if (((SuccessAbilityList *)p)->unk23B != 0) {
+            (p + ((SuccessAbilityList *)p)->unkF4)[0x1E4] = ((SuccessAbilityList *)p)->unk3C;
         }
         p[0xF4]++;
-        if (*(s8 *)(p + 0xF4) >= 4) {
+        if (((SuccessAbilityList *)p)->unkF4 >= 4) {
             p[0xF4] = 0;
         }
         SuccessAbilityList_ShowPage(p);
         Sound_Post(0x1004);
         ((V *)p)->v24();
     } else if (Input_IsPreviousTabPressed(0) != 0) {
-        if (p[0x23B] != 0) {
-            (p + *(s8 *)(p + 0xF4))[0x1E4] = p[0x3C];
+        if (((SuccessAbilityList *)p)->unk23B != 0) {
+            (p + ((SuccessAbilityList *)p)->unkF4)[0x1E4] = ((SuccessAbilityList *)p)->unk3C;
         }
         p[0xF4]--;
-        if (*(s8 *)(p + 0xF4) < 0) {
+        if (((SuccessAbilityList *)p)->unkF4 < 0) {
             p[0xF4] = 3;
         }
         SuccessAbilityList_ShowPage(p);
@@ -2177,7 +2179,7 @@ extern "C" u32 SuccessAbilityList_SetFocus(V1FAE0C *arg0, s32 arg1) {
 #pragma cplusplus reset
 /* Tells whether the page of abilities has finished coming in. */
 s32 SuccessAbilityList_IsReady(u8 *arg0) {
-    return *(s8 *)(arg0 + 0x35) >= 3;
+    return ((SuccessAbilityList *)arg0)->unk35 >= 3;
 }
 
 /* Opens the panel at the bottom with vitality, money, motivation and abilities. */
@@ -2232,8 +2234,8 @@ void* SuccessStatusPanel_Destroy(void* arg0, int arg1) {
 void SuccessStatusPanel_ForgetChild(void *arg0, void *arg1) {
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
-        if (((void *(*)(void))Task_GetCaller)() == *(void **)((u8 *)arg0 + 0x84)) {
-            *(void **)((u8 *)arg0 + 0x84) = 0;
+        if (((void *(*)(void))Task_GetCaller)() == ((SuccessStatusPanel *)arg0)->unk84) {
+            ((SuccessStatusPanel *)arg0)->unk84 = 0;
         }
     }
     UpdateTask_OnMessage(arg0, arg1);
@@ -2246,7 +2248,7 @@ void SuccessStatusPanel_Update(void *arg0) {
     extern void SuccessStatusPanel_UpdateVitality(void *);
     extern void SuccessStatusPanel_UpdatePitchColors(void *);
     extern void SuccessStatusPanel_UpdateMove(void *);
-    if (M2C_FIELD(arg0, s8 *, 0x3C)) {
+    if (((SuccessStatusPanel *)arg0)->unk3C) {
         SuccessStatusPanel_ReadButtons(arg0);
         SuccessStatusPanel_UpdateVitality(arg0);
         SuccessStatusPanel_UpdateMoney(arg0);
@@ -2270,13 +2272,13 @@ void SuccessStatusPanel_ReadButtons(void *arg0) {
     extern u8 *gGameState[];
     s8 v = *(s8 *)((u8 *)arg0 + 0x3D);
     if (v != 0) {
-        *(u8 *)((u8 *)arg0 + 0x3D) = v - 1;
-    } else if (*(s32 *)((u8 *)arg0 + 0x40) >= 3) {
+        ((SuccessStatusPanel *)arg0)->unk3D = v - 1;
+    } else if (((SuccessStatusPanel *)arg0)->unk40 >= 3) {
         if (SuccessStatusPanel_CanFlip(arg0) != 0) {
-            if (*(s32 *)((u8 *)arg0 + 0x48) == 1) {
-                *(s32 *)((u8 *)arg0 + 0x48) = 0;
+            if (((SuccessStatusPanel *)arg0)->unk48 == 1) {
+                ((SuccessStatusPanel *)arg0)->unk48 = 0;
             } else {
-                *(s32 *)((u8 *)arg0 + 0x48) = 1;
+                ((SuccessStatusPanel *)arg0)->unk48 = 1;
             }
             SuccessStatusPanel_DrawAbilities(arg0);
             Sound_Post(0x1004);
@@ -2294,7 +2296,7 @@ s32 SuccessStatusPanel_CanFlip(void *arg0) {
     if (Input_IsMinusPressed(0) == 0) {
         return 0;
     }
-    if (*(s32 *)((u8 *)arg0 + 0x40) == 0) {
+    if (((SuccessStatusPanel *)arg0)->unk40 == 0) {
         if (SuccessShop_Get() != 0 || SuccessBoostMenu_Get() != 0) {
             return 0;
         }

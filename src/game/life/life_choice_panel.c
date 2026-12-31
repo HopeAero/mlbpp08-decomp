@@ -21,6 +21,21 @@
 #include "game/season/ui/talk_panel.h"
 #include "game/ui/talk_log.h"
 #include "game/life/life_menu.h"
+
+/* Life Choice Panel: 0x1A0 bytes. */
+typedef struct LifeChoicePanel {
+    u8 pad0[0x19C];
+    /* 19C */ u8 sub;
+    u8 pad19D[0x3];
+} LifeChoicePanel;
+
+/* Life Growth Panel: 0x330 bytes. */
+typedef struct LifeGrowthPanel {
+    u8 pad0[0x23C];
+    /* 23C */ s32 unk23C;
+    /* 240 */ void *lifeGrowthChart;
+    u8 pad244[0xEC];
+} LifeGrowthPanel;
 extern u8 lbl_1_bss_1D770;
 #pragma cplusplus on
 inline void VObj4615B0_vf10(void *p, int a) {
@@ -42,7 +57,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 
 extern void TalkPanel_Create(void*);
 extern void *lbl_1_data_13AA38[];
-typedef struct Obj460878 { u8 pad[0x19C]; u8 sub; } Obj460878;
 extern u8 *TalkPanel_GetKind(void *);
 extern void *LifeChoiceList_New(void *, void *, void *);
 extern void *LifeChoicePanel_Create(void *, int, int);
@@ -112,10 +126,10 @@ void LifeGrowthPanel_Build(u8 *arg0) {
     Pane_SetRoot(arg0 + 0x250, 0);
     VObj4615B0_vf10(arg0 + 0x250, 1);
     LifeAbilityExp_Copy((u16 *)(arg0 + 0x19A), Life_GetAbilityExp());
-    *(void **)(arg0 + 0x240) = LifeGrowthChart_New(arg0);
+    ((LifeGrowthPanel *)arg0)->lifeGrowthChart = LifeGrowthChart_New(arg0);
     p = Life_GetPlayerRecord();
-    LifeGrowthChart_SetPlayer(*(void **)(arg0 + 0x240), TalkPanel_GetContent(arg0), p);
-    *(s32 *)(arg0 + 0x23C) = 0;
+    LifeGrowthChart_SetPlayer(((LifeGrowthPanel *)arg0)->lifeGrowthChart, TalkPanel_GetContent(arg0), p);
+    ((LifeGrowthPanel *)arg0)->unk23C = 0;
 }
 #pragma push
 #pragma legacy_struct_alignment on
@@ -139,23 +153,23 @@ void LifeAbilityExp_Copy(u16 * dst_, u16 * src_) {
 void LifeGrowthPanel_UpdateOpen(u8 *arg0) {
     TalkPanel_UpdateOpen(arg0);
     InsertPanel_SetStepDone(arg0, 0);
-    switch (*(s32 *)(arg0 + 0x23C)) {
+    switch (((LifeGrowthPanel *)arg0)->unk23C) {
     case 0:
-        LifeGrowthChart_StartBasics(*(void **)(arg0 + 0x240));
-        *(s32 *)(arg0 + 0x23C) = 1;
+        LifeGrowthChart_StartBasics(((LifeGrowthPanel *)arg0)->lifeGrowthChart);
+        ((LifeGrowthPanel *)arg0)->unk23C = 1;
         break;
     case 1:
-        if (LifeGrowthChart_AreBasicsDone(*(u8 **)(arg0 + 0x240)) != 0) {
-            *(s32 *)(arg0 + 0x23C) = 2;
+        if (LifeGrowthChart_AreBasicsDone((u8 *)((LifeGrowthPanel *)arg0)->lifeGrowthChart) != 0) {
+            ((LifeGrowthPanel *)arg0)->unk23C = 2;
         }
         break;
     case 2:
-        LifeGrowthChart_StartList(*(void **)(arg0 + 0x240));
-        *(s32 *)(arg0 + 0x23C) = 3;
+        LifeGrowthChart_StartList(((LifeGrowthPanel *)arg0)->lifeGrowthChart);
+        ((LifeGrowthPanel *)arg0)->unk23C = 3;
         break;
     case 3:
-        if (LifeGrowthChart_IsDone(*(u8 **)(arg0 + 0x240)) != 0) {
-            *(s32 *)(arg0 + 0x23C) = 4;
+        if (LifeGrowthChart_IsDone((u8 *)((LifeGrowthPanel *)arg0)->lifeGrowthChart) != 0) {
+            ((LifeGrowthPanel *)arg0)->unk23C = 4;
         }
         break;
     case 4:
@@ -437,7 +451,7 @@ void LifeChoicePanel_Build(void *arg0) {
     q = TalkPanel_GetKind(arg0);
     LifeChoiceListHolder_Set((u8 *)arg0 + 0x19C, LifeChoiceList_New(TalkPanel_GetContent(arg0), arg0, q));
     p = Layout_GetPlace(0x10AD, 0x4000004C);
-    Pane_SetPosXY(LifeChoiceListHolder_Get(&((Obj460878 *)arg0)->sub), (f32)p[0], (f32)p[1]);
+    Pane_SetPosXY(LifeChoiceListHolder_Get(&((LifeChoicePanel *)arg0)->sub), (f32)p[0], (f32)p[1]);
 }
 
 extern s32 LifeChoiceList_UpdateScroll(void *);

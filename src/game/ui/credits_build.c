@@ -33,6 +33,7 @@
 #include "game/menu/main_menu.h"
 #include "game/model/model_files.h"
 #include "game/model/piece_textures.h"
+#include "game/ui/credits_screen_data.h"
 /* Packs this screen loads (0 ends the list). */
 extern const u32 packs_2A1114[12];
 extern MSortState I296;
@@ -453,14 +454,14 @@ extern "C" void CreditsScreen_Build(u8 *self) {
     ((void (*)(void *, void *, void *))CreditsScreen_PlaceGlobe)(self, self + 0x55F10, self + 0x3460);
     switch (Scene_GetPrevious(Scene_GetManager())) {
         case 0x197:
-            CreditsScreen_BuildBatter(self, 2, *(s32 *)(self + 0x56248));
+            CreditsScreen_BuildBatter(self, 2, ((CreditsScreen *)self)->unk56248);
             break;
         case 0x130:
         case 0xD1:
-            CreditsScreen_BuildBatter(self, 0, *(s32 *)(self + 0x56248));
+            CreditsScreen_BuildBatter(self, 0, ((CreditsScreen *)self)->unk56248);
             break;
         default:
-            CreditsScreen_BuildBatter(self, 1, *(s32 *)(self + 0x56248));
+            CreditsScreen_BuildBatter(self, 1, ((CreditsScreen *)self)->unk56248);
             break;
     }
     ((void (*)(void *))fn_1_2B9774)(self);
@@ -486,15 +487,15 @@ extern u32 lbl_1_data_72750[];
 void CreditsScreen_LoadTimeline(u8 *self) {
     u8 *p;
     u32 i;
-    *(void **)(self + 0x560A0) = FileData_GetAddress(0xC1D, 0x40005864);
+    ((CreditsScreen *)self)->unk560A0 = FileData_GetAddress(0xC1D, 0x40005864);
     memset(self + 0x560B8, 0, 0x64);
     p = self;
     for (i = 0; i < 0x2C; i++, p += 4) {
         *(void **)(p + 0x560B8) = FileData_GetAddress(0xC1D, lbl_1_data_72750[i]);
     }
-    *(void **)(self + 0x560AC) = FileData_GetAddress(0xC1D, 0x400054E0);
-    *(void **)(self + 0x560B0) = FileData_GetAddress(0xC1D, 0x40005608);
-    *(void **)(self + 0x560B4) = FileData_GetAddress(0xC1D, 0x40005730);
+    ((CreditsScreen *)self)->unk560AC = FileData_GetAddress(0xC1D, 0x400054E0);
+    ((CreditsScreen *)self)->unk560B0 = FileData_GetAddress(0xC1D, 0x40005608);
+    ((CreditsScreen *)self)->unk560B4 = FileData_GetAddress(0xC1D, 0x40005730);
 }
 
 #pragma cplusplus on
@@ -538,14 +539,14 @@ void fn_1_2B9774(void) {
 #pragma cplusplus on
 extern "C" int Surf_Create(int, u32 *, int, u32 *, int);
 extern "C" void CreditsScreen_BuildTitle(u8 *arg0) {
-    *(u32 *)(arg0 + 0x3D00) = (u32)FileData_LoadTexture(0x9d5, 0x40076F80);
-    *(u32 *)(arg0 + 0x3D04) = (u32)FileData_LoadPalette(0x9d5, 0x400871C0);
-    *(u32 *)(arg0 + 0x3D08) = Surf_Create(1, (u32 *)(arg0 + 0x3D00), 1, (u32 *)(arg0 + 0x3D04), 1);
-    Picture_SetPieceArea((void *)(*(u32 *)(arg0 + 0x3D08)), 0, 0, 0, 0, 0x200, 0x50, 0);
+    ((CreditsScreen *)arg0)->unk3D00 = (u32)FileData_LoadTexture(0x9d5, 0x40076F80);
+    ((CreditsScreen *)arg0)->unk3D04 = (u32)FileData_LoadPalette(0x9d5, 0x400871C0);
+    ((CreditsScreen *)arg0)->surf = Surf_Create(1, (u32 *)(arg0 + 0x3D00), 1, (u32 *)(arg0 + 0x3D04), 1);
+    Picture_SetPieceArea((void *)(((CreditsScreen *)arg0)->surf), 0, 0, 0, 0, 0x200, 0x50, 0);
     Screen_AttachNode(arg0 + 0x3C00, arg0 + 0x3910);
     Node_SetDrawPass(arg0 + 0x3C00, 9);
     Pane_SetRoot(arg0 + 0x3C00, 0);
-    Picture_SetData(arg0 + 0x3C00, (void *)fn_1_B9BC8((void *)(*(u32 *)(arg0 + 0x3D08))));
+    Picture_SetData(arg0 + 0x3C00, (void *)fn_1_B9BC8((void *)(((CreditsScreen *)arg0)->surf)));
     Pane_SetY(arg0 + 0x3C00, (f32)((Layout_GetHeight() - 0x50) / 2));
     ((VObj2B485C *)(arg0 + 0x3C00))->vf10(0);
 }
@@ -965,27 +966,27 @@ extern "C" void CreditsScreen_BuildBatter(u8 *self, s32 kind, s32 unused) {
             break;
         }
         case 0:
-            *(s32 *)(self + 0x5569C) = (s32)Look_GetSpecialUniform(7, 0);
+            ((CreditsScreen *)self)->unk5569C = (s32)Look_GetSpecialUniform(7, 0);
             Model_SetSkinColor(self + 0x533B0, 0);
             Model_SetFace(self + 0x533B0, 0xF6);
             Model_SetExpression(self + 0x533B0, 0);
             break;
         default:
-            *(s32 *)(self + 0x5569C) = (s32)Look_GetSpecialUniform(5, 0);
+            ((CreditsScreen *)self)->unk5569C = (s32)Look_GetSpecialUniform(5, 0);
             Model_SetSkinColor(self + 0x533B0, 0);
             Model_SetFace(self + 0x533B0, 0xF6);
             Model_SetExpression(self + 0x533B0, 0);
             break;
     }
-    Model_SetUniform(self + 0x533B0, (void *)(*(s32 *)(self + 0x5569C)));
-    *(f32 *)(self + 0x55694) = 0.5f;
-    *(u32 *)(self + 0x55684) = 0x40072CC4;
-    *(u32 *)(self + 0x55688) = 0x40073844;
-    *(u32 *)(self + 0x5568C) = 0x40075144;
-    *(u32 *)(self + 0x55690) = 0x40076924;
-    CreditsScreen_StartBatterMotion(self, 0, *(f32 *)(self + 0x55694));
-    *(s32 *)(self + 0x56274) = 1;
-    *(s32 *)(self + 0x56278) = 5;
+    Model_SetUniform(self + 0x533B0, (void *)(((CreditsScreen *)self)->unk5569C));
+    ((CreditsScreen *)self)->unk55694 = 0.5f;
+    ((CreditsScreen *)self)->unk55684 = 0x40072CC4;
+    ((CreditsScreen *)self)->unk55688 = 0x40073844;
+    ((CreditsScreen *)self)->unk5568C = 0x40075144;
+    ((CreditsScreen *)self)->unk55690 = 0x40076924;
+    CreditsScreen_StartBatterMotion(self, 0, ((CreditsScreen *)self)->unk55694);
+    ((CreditsScreen *)self)->unk56274 = 1;
+    ((CreditsScreen *)self)->unk56278 = 5;
 }
 #pragma cplusplus reset
 

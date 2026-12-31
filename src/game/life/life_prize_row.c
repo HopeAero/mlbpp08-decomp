@@ -13,6 +13,13 @@
 #include "game/roster/pitch_chart.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+
+/* Life Prize Row: 0x5E0 bytes. */
+typedef struct LifePrizeRow {
+    u8 pad0[0xDC];
+    /* 0DC */ void *surfBuilder;
+    u8 padE0[0x500];
+} LifePrizeRow;
 static inline s32 GetMode499BA8(void) { return ((s32 (*)(void))LifeSeason_GetStartKind)(); }
 static inline Flags4ADD94 *PlayerFlags(Fn4A2A60Obj *p) { return (Flags4ADD94 *)&p->pad60[1]; }
 static inline u32 GetFlag70_19(Fn4A2A60Obj *p) { return PlayerFlags(p)->a70_19; }
@@ -168,13 +175,13 @@ extern "C" void LifePrizeRow_Build(u8 *self, u32 kind, s32 n)
     Math_ClearVec4(&c);
     Math_ClearVec4(&d);
     Math_ClearVec4(&e);
-    *(void **)(self + 0xDC) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0xDC), lbl_1_data_13CC78[0], lbl_1_data_13CCF4[0]);
+    ((LifePrizeRow *)self)->surfBuilder = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((LifePrizeRow *)self)->surfBuilder, lbl_1_data_13CC78[0], lbl_1_data_13CCF4[0]);
     Pane_SetRoot(self + 0xE0, 0);
     Screen_AttachNode(self + 0xE0, self);
-    Picture_SetData(self + 0xE0, SurfBuilder_Build(*(void **)(self + 0xDC), 1));
+    Picture_SetData(self + 0xE0, SurfBuilder_Build(((LifePrizeRow *)self)->surfBuilder, 1));
     ((O49A780 *)(self + 0xE0))->v10(1);
-    SurfBuilder_Clear(*(void **)(self + 0xDC));
+    SurfBuilder_Clear(((LifePrizeRow *)self)->surfBuilder);
     Layout_LoadPoint(&b.x, lbl_1_data_13CC78[0], lbl_1_data_13CD04[0]);
     Pane_SetRoot(self + 0x1E0, 0);
     Screen_AttachNode(self + 0x1E0, self);

@@ -36,6 +36,28 @@
 #include "game/arrange/strength_chart.h"
 #include "game/arrange/team_strength.h"
 #include "game/save/save_jobs.h"
+
+/* Arrange Menu: 0x5F00 bytes. */
+typedef struct ArrangeMenu {
+    u8 pad0[0x3308];
+    /* 3308 */ s32 unk3308;
+    /* 330C */ s32 unk330C;
+    u8 pad3310[0x6C];
+    /* 337C */ void *unk337C;
+    u8 pad3380[0xF00];
+    /* 4280 */ void *chart;
+    u8 pad4284[0x1C7C];
+} ArrangeMenu;
+
+/* Arrange Save: 0x70 bytes. */
+typedef struct ArrangeSave {
+    /* 00 */ void *vtable;
+    u8 pad4[0x64];
+    /* 68 */ void *unk68;
+    /* 6C */ u8 unk6C;
+    /* 6D */ u8 unk6D;
+    u8 pad6E[0x2];
+} ArrangeSave;
 s32 TeamCounts_GetAll(void *);
 s32 TeamCounts_GetMinors(void *);
 s32 TeamCounts_GetAllFielders(void *);
@@ -473,14 +495,14 @@ void *ArrangeSave_Start(void *arg0) {
 /* Prepares the job that saves the Arrange teams, with memory for all of them. */
 void *ArrangeSave_Create(void *arg0) {
     SaveJob_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = (u8 *)lbl_1_data_2E18;
+    ((ArrangeSave *)arg0)->vtable = (u8 *)lbl_1_data_2E18;
     lbl_1_bss_4B38[0] = 0;
-    M2C_FIELD(arg0, void **, 0x68) = 0;
-    ((u8 *)arg0)[0x6C] = 0;
-    ((u8 *)arg0)[0x6D] = 0;
+    ((ArrangeSave *)arg0)->unk68 = 0;
+    ((ArrangeSave *)arg0)->unk6C = 0;
+    ((ArrangeSave *)arg0)->unk6D = 0;
     SaveJob_SetSection(arg0, 2);
-    M2C_FIELD(arg0, void **, 0x68) = Memory_NewArray(0x36B00);
-    memset(M2C_FIELD(arg0, void **, 0x68), 0, 0x36B00);
+    ((ArrangeSave *)arg0)->unk68 = Memory_NewArray(0x36B00);
+    memset(((ArrangeSave *)arg0)->unk68, 0, 0x36B00);
     SaveJob_SetBuffer(arg0, M2C_FIELD(arg0, s32 *, 0x68), 0x36B00);
     return arg0;
 }
@@ -500,10 +522,10 @@ void SaveJob_SetBuffer(void *arg0, s32 arg1, s32 arg2) {
 /* Frees the job that saves the Arrange teams. */
 void *ArrangeSave_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        M2C_FIELD(arg0, void **, 0) = (u8 *)lbl_1_data_2E18;
-        if (M2C_FIELD(arg0, void **, 0x68) != 0) {
-            Memory_DeleteArray(M2C_FIELD(arg0, void **, 0x68));
-            M2C_FIELD(arg0, void **, 0x68) = 0;
+        ((ArrangeSave *)arg0)->vtable = (u8 *)lbl_1_data_2E18;
+        if (((ArrangeSave *)arg0)->unk68 != 0) {
+            Memory_DeleteArray(((ArrangeSave *)arg0)->unk68);
+            ((ArrangeSave *)arg0)->unk68 = 0;
         }
         SaveJob_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -534,7 +556,7 @@ void* ArrangeSave_Get(void) { return lbl_1_bss_4B38[0]; }
 void Arrange_ClearChanged(void);
 /* Packs the 32 teams of Arrange just before writing them. */
 void ArrangeSave_PackTeams(void *arg0) {
-    Arrange_PackTeams(M2C_FIELD(arg0, void **, 0x68));
+    Arrange_PackTeams(((ArrangeSave *)arg0)->unk68);
 }
 
 /* After writing, notes that nothing is left to save. */
@@ -1688,7 +1710,7 @@ extern "C" void ArrangeMenu_Refresh(void *arg0) {
 /* One frame of the Arrange menu: in use, changing the view, or saving. */
 void ArrangeMenu_Update(void *arg0) {
     fn_1_16660(arg0);
-    switch (M2C_FIELD(arg0, s32 *, 0x3308)) {
+    switch (((ArrangeMenu *)arg0)->unk3308) {
     case 0:
         ArrangeMenu_UpdateOptions(arg0);
         break;
@@ -1718,7 +1740,7 @@ extern "C" void Screen_SetState(void *, s32);
 /* Reads the buttons of the Arrange menu. */
 extern "C" void ArrangeMenu_UpdateOptions(void *arg0) {
     Obj30888 *obj = (Obj30888 *)arg0;
-    if (*(s32 *)((u8 *)arg0 + 0x330C) == 0 && TeamListsMenu_UpdateTabs() != 0) {
+    if (((ArrangeMenu *)arg0)->unk330C == 0 && TeamListsMenu_UpdateTabs() != 0) {
         return;
     }
     if (Input_IsAcceptPressed(0) != 0) {
@@ -1755,8 +1777,8 @@ extern "C" void ArrangeMenu_WaitView(void *arg0) {
     SlideGroup_Update(Screen_GetTransitions(arg0));
     if (SlideGroup_IsOver(Screen_GetTransitions(arg0)) != 0) {
         SlideGroup_Clear(Screen_GetTransitions(arg0));
-        M2C_FIELD(arg0, s32 *, 0x3308) = 0;
-        switch (M2C_FIELD(arg0, s32 *, 0x330C)) {
+        ((ArrangeMenu *)arg0)->unk3308 = 0;
+        switch (((ArrangeMenu *)arg0)->unk330C) {
         case 0:
             ((Obj2FDA4 *)((u8 *)arg0 + 0x2940))->vf10(1);
             ((Obj2FDA4 *)((u8 *)arg0 + 0x41A0))->vf10(0);
@@ -1771,7 +1793,7 @@ extern "C" void ArrangeMenu_WaitView(void *arg0) {
 
 /* Starts to save the teams of Arrange before leaving. */
 extern "C" void ArrangeMenu_StartSave(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x3308) = 3;
+    ((ArrangeMenu *)arg0)->unk3308 = 3;
     ((VObj30784 *)ArrangeSave_Get())->vf1C();
 }
 
@@ -1858,7 +1880,7 @@ int Arrange_IsChanged(void) {
 
 /* Asks the Arrange menu to save before leaving. */
 void ArrangeMenu_RequestSave(void* arg0) {
-    M2C_FIELD(arg0, s32 *, 0x3308) = 2;
+    ((ArrangeMenu *)arg0)->unk3308 = 2;
 }
 
 extern const f32 lbl_1_rodata_B00[];
@@ -1906,7 +1928,7 @@ extern "C" void ArrangeMenu_DrawCursor(void *arg0) {
     idx = ListCursor_GetIndex((char *)arg0 + 0x3310);
     Pane_GetWorldPos(v, (char *)arg0 + (idx << 8) + 0x3390);
     Math_CopyVec4_F118(pos, v);
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x337C), pos[0], pos[1]);
+    Pane_SetPosXY(((ArrangeMenu *)arg0)->unk337C, pos[0], pos[1]);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -1986,9 +2008,9 @@ void ArrangeMenu_BuildStrength(void *self) {
     Pane_SetRoot(((Scene31170 *)self)->panel, 0);
     Math_ClearVec4(&v);
     Layout_LoadPoint(&v, 0xA99, 0x4000010C);
-    ((Scene31170 *)self)->chart = StrengthChart_CreateIn(((Scene31170 *)self)->panel);
-    Pane_SetRoot(((Scene31170 *)self)->chart, 0);
-    Pane_SetPosXY(((Scene31170 *)self)->chart, v.x, v.y);
+    ((ArrangeMenu *)self)->chart = StrengthChart_CreateIn(((Scene31170 *)self)->panel);
+    Pane_SetRoot(((ArrangeMenu *)self)->chart, 0);
+    Pane_SetPosXY(((ArrangeMenu *)self)->chart, v.x, v.y);
     SlideGroup_Clear(Screen_GetTransitions(self));
     SlideGroup_Add(Screen_GetTransitions(self), ((Scene31170 *)self)->panel);
     SlideGroup_Start(Screen_GetTransitions(self), ((Scene31170 *)self)->panel, 2, 3, 1, 1);
@@ -1997,15 +2019,15 @@ void ArrangeMenu_BuildStrength(void *self) {
     kind = ((u8 *(*)(void))Arrange_GetEditedSlot)()[1] + 0x21;
     StrengthTable_Fill(((Scene31170 *)self)->data);
     info = StrengthTable_FindTeam(((Scene31170 *)self)->data, kind);
-    StrengthChart_SetCount(((Scene31170 *)self)->chart, ((s32 (*)(s32))StrengthTable_GetTeamCount)((s32)(((Scene31170 *)self)->data)), 0);
+    StrengthChart_SetCount(((ArrangeMenu *)self)->chart, ((s32 (*)(s32))StrengthTable_GetTeamCount)((s32)(((Scene31170 *)self)->data)), 0);
     for (i = 1; i < 5; i++) {
-        StrengthChart_SetCount(((Scene31170 *)self)->chart, ((s32 (*)(s32, s32))TeamStrength_GetPlayerCount)((s32)(info), (s32)(i)), i);
+        StrengthChart_SetCount(((ArrangeMenu *)self)->chart, ((s32 (*)(s32, s32))TeamStrength_GetPlayerCount)((s32)(info), (s32)(i)), i);
     }
     for (j = 0; j < 20; j++) {
-        StrengthChart_SetValue(((Scene31170 *)self)->chart, j, ((f32 (*)(void *, s32))TeamStrength_GetValue)(info, j));
+        StrengthChart_SetValue(((ArrangeMenu *)self)->chart, j, ((f32 (*)(void *, s32))TeamStrength_GetValue)(info, j));
         s32 rate = TeamStrength_GetScore((u8 *)info, j);
-        StrengthChart_SetBar((u8 *)(((Scene31170 *)self)->chart), (s32)j, rate);
-        StrengthChart_SetRank(((Scene31170 *)self)->chart, StrengthTable_GetRank(((Scene31170 *)self)->data, kind, j), j);
+        StrengthChart_SetBar((u8 *)(((ArrangeMenu *)self)->chart), (s32)j, rate);
+        StrengthChart_SetRank(((ArrangeMenu *)self)->chart, StrengthTable_GetRank(((Scene31170 *)self)->data, kind, j), j);
     }
 }
 #pragma cplusplus reset

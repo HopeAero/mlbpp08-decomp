@@ -29,6 +29,22 @@
 #include "game/ui/batter_grade_row.h"
 #include "engine/file/file_data.h"
 #include "engine/system/task.h"
+
+/* League Records Menu: 0x3EE0 bytes. */
+typedef struct LeagueRecordsMenu {
+    u8 pad0[0x2BC0];
+    /* 2BC0 */ s32 unk2BC0;
+    /* 2BC4 */ s32 unk2BC4;
+    /* 2BC8 */ s32 unk2BC8;
+    /* 2BCC */ s32 unk2BCC;
+    /* 2BD0 */ s32 unk2BD0;
+    /* 2BD4 */ s32 unk2BD4;
+    /* 2BD8 */ u8 unk2BD8;
+    u8 pad2BD9[0x17];
+    /* 2BF0 */ void *unk2BF0;
+    /* 2BF4 */ void *unk2BF4;
+    u8 pad2BF8[0x12E8];
+} LeagueRecordsMenu;
 #pragma cplusplus on
 extern "C" void Screen_Update();
 #pragma cplusplus reset
@@ -608,13 +624,13 @@ void LeagueRecordsMenu_RequestFiles(void *arg0) {
 void LeagueRecordsMenu_Build(u8 *arg0) {
     SeasonScreen_Build(arg0);
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-        if ((*(s32 *)(arg0 + 0x2BC0) = Season_GetUserLeague()) == 0) {
-            *(s32 *)(arg0 + 0x2BC8) = 0;
+        if ((((LeagueRecordsMenu *)arg0)->unk2BC0 = Season_GetUserLeague()) == 0) {
+            ((LeagueRecordsMenu *)arg0)->unk2BC8 = 0;
         } else {
-            *(s32 *)(arg0 + 0x2BC8) = 2;
+            ((LeagueRecordsMenu *)arg0)->unk2BC8 = 2;
         }
     } else if (Match_IsLeagueMode() != 0) {
-        *(s32 *)(arg0 + 0x2BC0) = 2;
+        ((LeagueRecordsMenu *)arg0)->unk2BC0 = 2;
     }
     LeagueRecordsMenu_BuildRecordLists((Screen558 *)arg0);
     LeagueRecordsMenu_SetPageStep(arg0, 0);
@@ -635,7 +651,7 @@ __declspec(section ".rodata") static Unk435214Tbl stateMethods558 = { { { 0, -1,
 void LeagueRecordsMenu_SetPageStep(void *arg0, s32 arg1) {
     Unk435214Tbl tbl;
     Unk435214 v;
-    *(s32 *)((u8 *)arg0 + 0x2BCC) = arg1;
+    ((LeagueRecordsMenu *)arg0)->unk2BCC = arg1;
     tbl = stateMethods558;
     v = tbl.e[arg1];
     LeagueRecordsMenu_InstallStepMethod(arg0, &v);
@@ -735,23 +751,23 @@ typedef struct V558FE8 { f32 x, y, z, w; } __attribute__((aligned(16))) V558FE8;
 extern "C" void LeagueRecordsMenu_UpdateRecordPageSlide(u8 *self) {
     V558FE8 v;
     s32 x;
-    *(s32 *)(self + 0x2BD0) += 0x40;
+    ((LeagueRecordsMenu *)self)->unk2BD0 += 0x40;
     Math_SetPoint(&v, 0.0f, 0.0f);
-    x = *(s32 *)(self + 0x2BD0);
+    x = ((LeagueRecordsMenu *)self)->unk2BD0;
     if (x < 0x280) {
-        v.x += (f32)(*(s32 *)(self + 0x2BD4) * x);
-        ((C558FE8 *)ScrollListBase_GetLayerNode(*(void **)(self + 0x2BF0), 6))->v2(0);
-        ((C558FE8 *)ScrollListBase_GetLayerNode(*(void **)(self + 0x2BF4), 6))->v2(0);
+        v.x += (f32)(((LeagueRecordsMenu *)self)->unk2BD4 * x);
+        ((C558FE8 *)ScrollListBase_GetLayerNode(((LeagueRecordsMenu *)self)->unk2BF0, 6))->v2(0);
+        ((C558FE8 *)ScrollListBase_GetLayerNode(((LeagueRecordsMenu *)self)->unk2BF4, 6))->v2(0);
     } else if (x >= 0x280 && x < 0x500) {
-        v.x += (f32)(*(s32 *)(self + 0x2BD4) * (x - 0x500));
-        ((C558FE8 *)ScrollListBase_GetLayerNode(*(void **)(self + 0x2BF0), 6))->v2(0);
-        ((C558FE8 *)ScrollListBase_GetLayerNode(*(void **)(self + 0x2BF4), 6))->v2(0);
-        if (!self[0x2BD8]) {
-            self[0x2BD8] = 1;
+        v.x += (f32)(((LeagueRecordsMenu *)self)->unk2BD4 * (x - 0x500));
+        ((C558FE8 *)ScrollListBase_GetLayerNode(((LeagueRecordsMenu *)self)->unk2BF0, 6))->v2(0);
+        ((C558FE8 *)ScrollListBase_GetLayerNode(((LeagueRecordsMenu *)self)->unk2BF4, 6))->v2(0);
+        if (!((LeagueRecordsMenu *)self)->unk2BD8) {
+            ((LeagueRecordsMenu *)self)->unk2BD8 = 1;
             LeagueRecordsMenu_FillRecordPage((Screen558 *)self);
         }
-    } else if (*(s32 *)(self + 0x2BD0) >= 0x500) {
-        ((C558FE8 *)ScrollListBase_GetLayerNode(*(void **)(self + *(s32 *)(self + 0x2BC4) * 4 + 0x2BF0), 6))->v2(1);
+    } else if (((LeagueRecordsMenu *)self)->unk2BD0 >= 0x500) {
+        ((C558FE8 *)ScrollListBase_GetLayerNode(*(void **)(self + ((LeagueRecordsMenu *)self)->unk2BC4 * 4 + 0x2BF0), 6))->v2(1);
         LeagueRecordsMenu_SetPageStep(self, 0);
     }
     P558FE8(0x2BF0)->v8(&v);

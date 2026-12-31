@@ -20,6 +20,30 @@
 #include "game/ui/stretch_frame.h"
 #include "game/system/file_set.h"
 #include "game/ui/batter_grade_row.h"
+
+/* Life Form Panel: 0x2910 bytes. */
+typedef struct LifeFormPanel {
+    u8 pad0[0x240];
+    /* 0240 */ void *unk240;
+    u8 pad244[0x18C];
+    /* 03D0 */ u32 unk3D0;
+    u8 pad3D4[0x26C];
+    /* 0640 */ f32 unk640;
+    /* 0644 */ f32 unk644;
+    u8 pad648[0x8];
+    /* 0650 */ s32 unk650;
+    /* 0654 */ s32 unk654;
+    /* 0658 */ u8 unk658;
+    u8 pad659[0x2063];
+    /* 26BC */ u8 unk26BC;
+    /* 26BD */ u8 unk26BD;
+    u8 pad26BE[0x242];
+    /* 2900 */ u8 unk2900;
+    /* 2901 */ u8 unk2901;
+    u8 pad2902[0x2];
+    /* 2904 */ void *unk2904;
+    u8 pad2908[0x8];
+} LifeFormPanel;
 #pragma cplusplus on
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
@@ -380,14 +404,14 @@ void PackedPlayer_SetBattingForm(void *, u16);
 void LifeFormPanel_Open(char *arg0) {
     LifeInputPanel_Open(arg0);
     if (PackedPlayer_GetMainPosition(Life_GetNewPlayer()) == 1) {
-        arg0[0x658] = 1;
+        ((LifeFormPanel *)arg0)->unk658 = 1;
     } else {
-        arg0[0x658] = 0;
+        ((LifeFormPanel *)arg0)->unk658 = 0;
     }
     LifeFormPanel_FillGroups(arg0);
     if (lbl_1_bss_1D814 != 0) {
-        arg0[0x26BD] = 1;
-        arg0[0x26BC] = 0;
+        ((LifeFormPanel *)arg0)->unk26BD = 1;
+        ((LifeFormPanel *)arg0)->unk26BC = 0;
         LifeFormPanel_ShowForms((Screen47F *)arg0);
         LifeInputPanel_SetStep(arg0, 1);
     } else {
@@ -419,12 +443,12 @@ extern "C" void LifeFormPanel_Update(u8 *self)
 {
     fn_1_4C05E4();
     if (SELF->v24()) {
-        if (self[0x2900]) {
+        if (((LifeFormPanel *)self)->unk2900) {
             if (((C4802DC *)(self + 0x2880))->v1C()) {
-                self[0x2900] = 0;
-                self[0x2901] = 0;
+                ((LifeFormPanel *)self)->unk2900 = 0;
+                ((LifeFormPanel *)self)->unk2901 = 0;
                 SUB->v10(1);
-            } else if (self[0x2901]) {
+            } else if (((LifeFormPanel *)self)->unk2901) {
                 SUB->v10(0);
                 return;
             } else {
@@ -432,7 +456,7 @@ extern "C" void LifeFormPanel_Update(u8 *self)
                 return;
             }
         }
-        if (Input_IsUpPressed(0) && !self[0x2900]) {
+        if (Input_IsUpPressed(0) && !((LifeFormPanel *)self)->unk2900) {
             s32 r = (s32)ListCursor_MoveUp(self + 0x244);
             if (lbl_1_bss_1D814) {
                 LifeFormPanel_StartScroll(self);
@@ -443,7 +467,7 @@ extern "C" void LifeFormPanel_Update(u8 *self)
             } else if (r) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
-        } else if (Input_IsDownPressed(0) && !self[0x2900]) {
+        } else if (Input_IsDownPressed(0) && !((LifeFormPanel *)self)->unk2900) {
             s32 r = (s32)ListCursor_MoveDown(self + 0x244);
             if (lbl_1_bss_1D814) {
                 LifeFormPanel_StartScroll(self);
@@ -454,7 +478,7 @@ extern "C" void LifeFormPanel_Update(u8 *self)
             } else if (r) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
-        } else if (Input_IsLeftPressed(0) && !self[0x2900]) {
+        } else if (Input_IsLeftPressed(0) && !((LifeFormPanel *)self)->unk2900) {
             s32 r = ListCursor_MoveLeft(self + 0x244);
             if (lbl_1_bss_1D814) {
                 if (r) {
@@ -464,7 +488,7 @@ extern "C" void LifeFormPanel_Update(u8 *self)
             } else if (r) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
-        } else if (Input_IsRightPressed(0) && !self[0x2900]) {
+        } else if (Input_IsRightPressed(0) && !((LifeFormPanel *)self)->unk2900) {
             s32 r = ListCursor_MoveRight(self + 0x244);
             if (lbl_1_bss_1D814) {
                 if (r) {
@@ -474,7 +498,7 @@ extern "C" void LifeFormPanel_Update(u8 *self)
             } else if (r) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
-        } else if (Input_IsAcceptPressed(0) && !self[0x2900]) {
+        } else if (Input_IsAcceptPressed(0) && !((LifeFormPanel *)self)->unk2900) {
             if (!lbl_1_bss_1D814) {
                 lbl_1_bss_1D810 = *LifeFormPanel_GetGroup(self + 0x65C, ListCursor_GetIndex(self + 0x244));
                 lbl_1_bss_1D814 = 1;
@@ -486,14 +510,14 @@ extern "C" void LifeFormPanel_Update(u8 *self)
             }
             SELF->v68();
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        } else if (Input_IsCancelPressed(0) && !self[0x2900]) {
+        } else if (Input_IsCancelPressed(0) && !((LifeFormPanel *)self)->unk2900) {
             if (lbl_1_bss_1D814) {
                 u8 *p;
                 LifeFormPanel_ShowGroups(self);
                 p = Life_GetNewPlayer();
                 PackedPlayer_SetPitchingForm(p, 0);
                 PackedPlayer_SetBattingForm(p, 0);
-                self[0x26BC] = 1;
+                ((LifeFormPanel *)self)->unk26BC = 1;
                 lbl_1_bss_1D814 = 0;
                 LifeInputPanel_SetChanged(self, 1);
             } else {
@@ -514,7 +538,7 @@ extern "C" void LifeFormPanel_Update(u8 *self)
         if (lbl_1_bss_1D814) {
             ListCursor_GetRow(self + 0x244);
             ListCursor_GetVisibleRow(self + 0x244);
-            ScrollBar_SetPosition(*(void **)(self + 0x2904), ListCursor_GetLastVisibleRow(self + 0x244), 0);
+            ScrollBar_SetPosition(((LifeFormPanel *)self)->unk2904, ListCursor_GetLastVisibleRow(self + 0x244), 0);
         }
     }
 }
@@ -535,13 +559,13 @@ void fn_1_4807B8(void) {
 /* Puts the frame over the chosen group or form. */
 void LifeFormPanel_PlaceCursor(u8 *arg0) {
     if (lbl_1_bss_1D814 != 0) {
-        f32 y = *(f32 *)(arg0 + 0x644) + (f32)(*(s32 *)(arg0 + 0x654) * ListCursor_GetVisibleRow(arg0 + 0x244));
-        f32 x = *(f32 *)(arg0 + 0x640) + (f32)(*(s32 *)(arg0 + 0x650) * ListCursor_GetColumn(arg0 + 0x244));
-        ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(arg0 + 0x240), x, y);
+        f32 y = ((LifeFormPanel *)arg0)->unk644 + (f32)(((LifeFormPanel *)arg0)->unk654 * ListCursor_GetVisibleRow(arg0 + 0x244));
+        f32 x = ((LifeFormPanel *)arg0)->unk640 + (f32)(((LifeFormPanel *)arg0)->unk650 * ListCursor_GetColumn(arg0 + 0x244));
+        ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeFormPanel *)arg0)->unk240, x, y);
     } else {
-        f32 y = *(f32 *)(arg0 + 0x644) + (f32)(*(s32 *)(arg0 + 0x654) * ListCursor_GetRow(arg0 + 0x244));
-        f32 x = *(f32 *)(arg0 + 0x640) + (f32)(*(s32 *)(arg0 + 0x650) * ListCursor_GetColumn(arg0 + 0x244));
-        ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(arg0 + 0x240), x, y);
+        f32 y = ((LifeFormPanel *)arg0)->unk644 + (f32)(((LifeFormPanel *)arg0)->unk654 * ListCursor_GetRow(arg0 + 0x244));
+        f32 x = ((LifeFormPanel *)arg0)->unk640 + (f32)(((LifeFormPanel *)arg0)->unk650 * ListCursor_GetColumn(arg0 + 0x244));
+        ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeFormPanel *)arg0)->unk240, x, y);
     }
 }
 
@@ -581,39 +605,39 @@ extern "C" void LifeFormPanel_ShowGroups(void *self)
         ((C4809E0 *)OBJ(0x3D4, i))->v10(0);
         ((C4809E0 *)OBJ(0x4F4, i))->v10(0);
     }
-    if (((u8 *)self)[0x658]) {
+    if (((LifeFormPanel *)self)->unk658) {
         Math_CopyVec4_F118((V4809E0 *)((u8 *)self + 0x640), &SeasonLayout_GetPicturePosition(0xFA3, 0x400B3D80));
-        *(s32 *)((u8 *)self + 0x650) = (s32)(SeasonLayout_GetPicturePosition(0xFA3, 0x400B3D84).x - *(f32 *)((u8 *)self + 0x640));
-        *(s32 *)((u8 *)self + 0x654) = (s32)(SeasonLayout_GetPicturePosition(0xFA3, 0x400B3D88).y - *(f32 *)((u8 *)self + 0x644));
+        ((LifeFormPanel *)self)->unk650 = (s32)(SeasonLayout_GetPicturePosition(0xFA3, 0x400B3D84).x - ((LifeFormPanel *)self)->unk640);
+        ((LifeFormPanel *)self)->unk654 = (s32)(SeasonLayout_GetPicturePosition(0xFA3, 0x400B3D88).y - ((LifeFormPanel *)self)->unk644);
         {
             u8 j;
             for (j = 0; j < NB((u8 *)self + 0x65C); j++) {
                 Picture_Load(OBJ(0x2B0, j), 0xFA3, upperTabTex47F[*LifeFormPanel_GetGroup((u8 *)self + 0x65C, j)]);
                 ((void (*)(void *, f32, f32))Pane_SetPosXY)(OBJ(0x2B0, j),
-                    *(f32 *)((u8 *)self + 0x640) + (f32)(*(s32 *)((u8 *)self + 0x650) * (j % 3)),
-                    *(f32 *)((u8 *)self + 0x644) + (f32)(*(s32 *)((u8 *)self + 0x654) * (j / 3)));
+                    ((LifeFormPanel *)self)->unk640 + (f32)(((LifeFormPanel *)self)->unk650 * (j % 3)),
+                    ((LifeFormPanel *)self)->unk644 + (f32)(((LifeFormPanel *)self)->unk654 * (j / 3)));
                 ((C4809E0 *)OBJ(0x2B0, j))->v10(1);
             }
         }
         ((s32 (*)(s32, s32, s32, s32, s32))ListCursor_InitGrid)((s32)((u8 *)self + 0x244), (s32)(NB((u8 *)self + 0x65C)), (s32)(3), (s32)(1), (s32)(0));
     } else {
         Math_CopyVec4_F118((V4809E0 *)((u8 *)self + 0x640), &SeasonLayout_GetPicturePosition(0xFA3, 0x400B3D80));
-        *(s32 *)((u8 *)self + 0x650) = (s32)(SeasonLayout_GetPicturePosition(0xFA3, 0x400B3D84).x - *(f32 *)((u8 *)self + 0x640));
-        *(s32 *)((u8 *)self + 0x654) = (s32)(SeasonLayout_GetPicturePosition(0xFA3, 0x400B3D88).y - *(f32 *)((u8 *)self + 0x644));
+        ((LifeFormPanel *)self)->unk650 = (s32)(SeasonLayout_GetPicturePosition(0xFA3, 0x400B3D84).x - ((LifeFormPanel *)self)->unk640);
+        ((LifeFormPanel *)self)->unk654 = (s32)(SeasonLayout_GetPicturePosition(0xFA3, 0x400B3D88).y - ((LifeFormPanel *)self)->unk644);
         {
             u8 j;
             for (j = 0; j < NB((u8 *)self + 0x65C); j++) {
                 Picture_Load(OBJ(0x2B0, j), 0xFA3, lowerTabTex47F[(u32)(*LifeFormPanel_GetGroup((u8 *)self + 0x65C, j) - 5)]);
                 ((void (*)(void *, f32, f32))Pane_SetPosXY)(OBJ(0x2B0, j),
-                    *(f32 *)((u8 *)self + 0x640) + (f32)(*(s32 *)((u8 *)self + 0x650) * (j % 3)),
-                    *(f32 *)((u8 *)self + 0x644) + (f32)(*(s32 *)((u8 *)self + 0x654) * (j / 3)));
+                    ((LifeFormPanel *)self)->unk640 + (f32)(((LifeFormPanel *)self)->unk650 * (j % 3)),
+                    ((LifeFormPanel *)self)->unk644 + (f32)(((LifeFormPanel *)self)->unk654 * (j / 3)));
                 ((C4809E0 *)OBJ(0x2B0, j))->v10(1);
             }
         }
         ((s32 (*)(s32, s32, s32, s32, s32))ListCursor_InitGrid)((s32)((u8 *)self + 0x244), (s32)(NB((u8 *)self + 0x65C)), (s32)(3), (s32)(1), (s32)(0));
-        ((s32 (*)(s32, s32, s32, s32))CursorFrame_FitPictureFromFile)((s32)(*(void **)((u8 *)self + 0x240)), (s32)(0xFA3), (s32)(0x400B44A0), (s32)(1));
+        ((s32 (*)(s32, s32, s32, s32))CursorFrame_FitPictureFromFile)((s32)(((LifeFormPanel *)self)->unk240), (s32)(0xFA3), (s32)(0x400B44A0), (s32)(1));
     }
-    if (((u8 *)self)[0x658]) {
+    if (((LifeFormPanel *)self)->unk658) {
         if (lbl_1_bss_1D810 <= 4) {
             u8 k;
             for (k = 0; k < NB((u8 *)self + 0x65C); k++) {
@@ -636,7 +660,7 @@ extern "C" void LifeFormPanel_ShowGroups(void *self)
     }
     ((s32 (*)(s32))LifeFormPanel_PlaceCursor)((s32)(self));
     ((void (*)(void *, f32, f32))Pane_SetPosXY)((u8 *)self + 0x27A0, 0.0f, 0.0f);
-    ScrollBar_Show(*(void **)((u8 *)self + 0x2904), 0);
+    ScrollBar_Show(((LifeFormPanel *)self)->unk2904, 0);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -787,12 +811,12 @@ extern "C" void LifeFormPanel_ShowVisibleForms(u8 *arg0) {
     if (first + 15 < count) {
         last = first + 15;
     }
-    if (arg0[0x2901] != 0) {
-        for (i = 0; i < *(u32 *)(arg0 + 0x3D0); i++) {
+    if (((LifeFormPanel *)arg0)->unk2901 != 0) {
+        for (i = 0; i < ((LifeFormPanel *)arg0)->unk3D0; i++) {
             (*(Obj48AEAC **)PanelPictureList_At(arg0 + 0x2B0, (void *)i))->vf10(1);
         }
     } else {
-        for (i = 0; i < *(u32 *)(arg0 + 0x3D0); i++) {
+        for (i = 0; i < ((LifeFormPanel *)arg0)->unk3D0; i++) {
             (*(Obj48AEAC **)PanelPictureList_At(arg0 + 0x2B0, (void *)i))->vf10(0);
         }
         for (; first <= last; first++) {

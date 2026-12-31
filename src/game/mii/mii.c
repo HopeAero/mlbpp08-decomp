@@ -12,6 +12,14 @@
 #include "engine/gfx/file_loader.h"
 #include "engine/system/engine.h"
 #include "game/screen.h"
+
+/* Mii: 0x2C60 bytes. */
+typedef struct Mii {
+    u8 pad0[0x2B78];
+    /* 2B78 */ s32 unk2B78;
+    /* 2B7C */ s32 unk2B7C;
+    u8 pad2B80[0xE0];
+} Mii;
 s32 MiiSlot_MakeHead();
 s32 MiiSlot_MakeIcon();
 s32 MiiSlot_ReadInfo();
@@ -191,14 +199,14 @@ s32 Mii_LoadFromRemote(u8 *arg0, s32 arg1) {
     s32 r;
     switch (arg1) {
     case 0:
-        if (*(s32 *)(arg0 + 0x2B7C) == 0) {
-            *(s32 *)(arg0 + 0x2B78) = 5;
+        if (((Mii *)arg0)->unk2B7C == 0) {
+            ((Mii *)arg0)->unk2B78 = 5;
             return 1;
         }
         break;
     case 1:
-        if (*(s32 *)(arg0 + 0x2B78) == 0) {
-            *(s32 *)(arg0 + 0x2B7C) = 5;
+        if (((Mii *)arg0)->unk2B78 == 0) {
+            ((Mii *)arg0)->unk2B7C = 5;
             return 1;
         }
         break;

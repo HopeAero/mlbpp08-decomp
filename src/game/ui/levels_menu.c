@@ -33,6 +33,7 @@
 #include "game/edit/looks_editor.h"
 #include "game/season/ui/season_change_gauge.h"
 #include "game/ui/page_scroll_list.h"
+#include "game/ui/levels_menu_data.h"
 void ScrollList_SetCursorStill(void *, s32);
 struct T54863C { s32 a, b, c; };
 struct TT54863C { struct T54863C t[5]; };
@@ -785,7 +786,7 @@ extern "C" void LevelsMenu_BuildStep(void *arg0) {
 
 /* Puts the help of the buttons on the majors and minors screen. */
 extern "C" void LevelsMenu_BuildHelpBar(u8 *arg0) {
-    if (Match_IsSeasonMode() != 0 && *(s32 *)(arg0 + 0x2D48) == 0) {
+    if (Match_IsSeasonMode() != 0 && ((LevelsMenu *)arg0)->unk2D48 == 0) {
         Season_GetCalendar();
         if (Season_IsSeptember() != 0) {
             Screen_ClearHelpBar(arg0);
@@ -830,7 +831,7 @@ __declspec(section ".rodata") static struct TT54863C stateSteps54863C = { {
 extern "C" void LevelsMenu_SetState(void *arg0, s32 arg1) {
     struct TT54863C tbl;
     struct T54863C sel;
-    *(s32 *)((char *)arg0 + 0x2BE4) = arg1;
+    ((LevelsMenu *)arg0)->unk2BE4 = arg1;
     tbl = stateSteps54863C;
     sel = tbl.t[arg1];
     LevelsMenu_SetStepFunc(arg0, (s32 *)&sel);
@@ -863,12 +864,12 @@ extern "C" void LevelsMenu_ResetLists(u8 *);
 extern "C" void LevelsMenu_RedrawColumn(u8 *, int);
 /* Reads the buttons of the majors and minors screen: moves, changes column, accepts or goes back. */
 extern "C" void LevelsMenu_MoveCursor(u8 *arg0) {
-    if (((VtObj_1_5449E8 *)*(void **)(arg0 + 0x2E0C))->vf3C() != 0 || ((VtObj_1_5449E8 *)*(void **)(arg0 + 0x2E10))->vf3C() != 0) {
+    if (((VtObj_1_5449E8 *)((LevelsMenu *)arg0)->unk2E0C)->vf3C() != 0 || ((VtObj_1_5449E8 *)((LevelsMenu *)arg0)->unk2E10)->vf3C() != 0) {
         return;
     }
     if (Input_IsUpPressed(0) != 0) {
-        RosterScrollList_GoToBottom(*(void **)(arg0 + 0x2E0C));
-        RosterScrollList_GoToBottom(*(void **)(arg0 + 0x2E10));
+        RosterScrollList_GoToBottom(((LevelsMenu *)arg0)->unk2E0C);
+        RosterScrollList_GoToBottom(((LevelsMenu *)arg0)->unk2E10);
         LevelsMenu_ChangeMode(arg0, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0) != 0) {
@@ -887,13 +888,13 @@ extern "C" void LevelsMenu_MoveCursor(u8 *arg0) {
     } else if (Input_IsAcceptPressed(0) != 0) {
         int sel = ListCursor_GetIndex(arg0 + 0x2BEC);
         if (sel == 0) {
-            if (arg0[0x2CEC] != 0) {
+            if (((LevelsMenu *)arg0)->unk2CEC != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             } else {
                 ((VtObj548 *)arg0)->vfB8(0);
             }
         } else if (sel == 1) {
-            if (arg0[0x2CED] != 0) {
+            if (((LevelsMenu *)arg0)->unk2CED != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             } else {
                 LevelsMenu_ResetLists(arg0);
@@ -909,7 +910,7 @@ extern "C" void LevelsMenu_MoveCursor(u8 *arg0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
         }
     } else if (Input_IsDeletePressed(0) != 0) {
-        if (*(s32 *)(arg0 + 0x2D48) == 0 && Match_IsSeasonMode() != 0) {
+        if (((LevelsMenu *)arg0)->unk2D48 == 0 && Match_IsSeasonMode() != 0) {
             Season_GetCalendar();
             if (Season_IsSeptember() != 0) {
                 *(bool *)(arg0 + 0x2D4C) = !*(bool *)(arg0 + 0x2D4C);
@@ -932,10 +933,10 @@ extern "C" void LevelsMenu_UpdateListInput(u8 *arg0) {
         LevelsMenu_UpdatePreviewCard(arg0, 0, 0);
         return;
     }
-    if (((VtObj_1_5449E8 *)*(void **)(arg0 + 0x2E0C))->vf3C() != 0) {
+    if (((VtObj_1_5449E8 *)((LevelsMenu *)arg0)->unk2E0C)->vf3C() != 0) {
         return;
     }
-    if (((VtObj_1_5449E8 *)*(void **)(arg0 + 0x2E10))->vf3C() != 0) {
+    if (((VtObj_1_5449E8 *)((LevelsMenu *)arg0)->unk2E10)->vf3C() != 0) {
         return;
     }
     if (RosterScrollList_IsAtTop(*(void **)(arg0 + col * 4 + 0x2E0C)) != 0 && Input_IsUpPressed(0) != 0) {
@@ -977,11 +978,11 @@ extern "C" void LevelsMenu_UpdateListInput(u8 *arg0) {
         PlayerCard_ShowById(arg0, id);
     } else if (Input_IsDeletePressed(0) != 0) {
         u16 id = ((S549738 *)RosterScrollList_GetSelectedEntry(*(u8 **)(arg0 + col * 4 + 0x2E0C)))->a;
-        if (*(s32 *)(arg0 + 0x2D48) == 1 && ((S549738 *)RosterScrollList_GetSelectedEntry(*(u8 **)(arg0 + col * 4 + 0x2E0C)))->d == 0 && id != 0) {
+        if (((LevelsMenu *)arg0)->unk2D48 == 1 && ((S549738 *)RosterScrollList_GetSelectedEntry(*(u8 **)(arg0 + col * 4 + 0x2E0C)))->d == 0 && id != 0) {
             *(bool *)&((S549738 *)RosterScrollList_GetSelectedEntry(*(u8 **)(arg0 + col * 4 + 0x2E0C)))->c = !*(bool *)&((S549738 *)RosterScrollList_GetSelectedEntry(*(u8 **)(arg0 + col * 4 + 0x2E0C)))->c;
             LevelsMenu_RedrawColumn(arg0, col);
             Sound_PlayEffect(Engine_GetSound(), 0x1004);
-        } else if (*(s32 *)(arg0 + 0x2D48) == 0 && Match_IsSeasonMode() != 0) {
+        } else if (((LevelsMenu *)arg0)->unk2D48 == 0 && Match_IsSeasonMode() != 0) {
             Season_GetCalendar();
             if (Season_IsSeptember() != 0) {
                 *(bool *)(arg0 + 0x2D4C) = !*(bool *)(arg0 + 0x2D4C);
@@ -1146,9 +1147,9 @@ extern "C" void LevelsMenu_UpdatePreviewCard(void *self, s32 i, s32 flag) {
     u16 v = *(u16 *)RosterScrollList_GetSelectedEntry((u8 *)((Owner5492F4 *)self)->list[ListCursor_GetIndex(((Owner5492F4 *)self)->cursor) != 0]);
     if (v == 0 || flag != 0) {
         PlayerCard_SetVisible(((Owner5492F4 *)self)->icon[i], 0);
-        ((Cell5492F4 *)PictureHolder_Access(&((Owner5492F4 *)self)->nameBox))->v2(0);
-        (((Cell5492F4 *(*)(void *))WindowHolder_Access)(&((Owner5492F4 *)self)->frameBox))->v2(0);
-        ((Cell5492F4 *)NumberTextHolder_Access(&((Owner5492F4 *)self)->countBox))->v2(0);
+        ((Cell5492F4 *)PictureHolder_Access(&((LevelsMenu *)self)->nameBox))->v2(0);
+        (((Cell5492F4 *(*)(void *))WindowHolder_Access)(&((LevelsMenu *)self)->frameBox))->v2(0);
+        ((Cell5492F4 *)NumberTextHolder_Access(&((LevelsMenu *)self)->countBox))->v2(0);
     } else if (v != 0) {
         ((Self5492F4 *)self)->vf110(((Owner5492F4 *)self)->icon[i], v);
         PlayerCard_SetVisible(((Owner5492F4 *)self)->icon[i], 1);
@@ -1156,18 +1157,18 @@ extern "C" void LevelsMenu_UpdatePreviewCard(void *self, s32 i, s32 flag) {
             Buf5492F4 buf;
             SeasonLayout_GetPicturePosition(&buf, (void *)0xC5F, lbl_1_data_1465BC[2]);
             Pane_SetPos((void *)PlayerCard_GetNode(((Owner5492F4 *)self)->icon[0]), &buf);
-            ((void (*)(void *, s32))CursorFrame_SetStill)((void *)CursorFrameHolder_Access(&((Owner5492F4 *)self)->marker), 1);
-            ((Cell5492F4 *)PictureHolder_Access(&((Owner5492F4 *)self)->nameBox))->v2(0);
-            (((Cell5492F4 *(*)(void *))WindowHolder_Access)(&((Owner5492F4 *)self)->frameBox))->v2(0);
-            ((Cell5492F4 *)NumberTextHolder_Access(&((Owner5492F4 *)self)->countBox))->v2(0);
+            ((void (*)(void *, s32))CursorFrame_SetStill)((void *)CursorFrameHolder_Access(&((LevelsMenu *)self)->marker), 1);
+            ((Cell5492F4 *)PictureHolder_Access(&((LevelsMenu *)self)->nameBox))->v2(0);
+            (((Cell5492F4 *(*)(void *))WindowHolder_Access)(&((LevelsMenu *)self)->frameBox))->v2(0);
+            ((Cell5492F4 *)NumberTextHolder_Access(&((LevelsMenu *)self)->countBox))->v2(0);
         } else {
             Buf5492F4 buf;
-            ((Cell5492F4 *)NumberTextHolder_Access(&((Owner5492F4 *)self)->countBox))->v2(0);
-            (((Cell5492F4 *(*)(void *))WindowHolder_Access)(&((Owner5492F4 *)self)->frameBox))->v2(0);
-            ((Cell5492F4 *)PictureHolder_Access(&((Owner5492F4 *)self)->nameBox))->v2(0);
+            ((Cell5492F4 *)NumberTextHolder_Access(&((LevelsMenu *)self)->countBox))->v2(0);
+            (((Cell5492F4 *(*)(void *))WindowHolder_Access)(&((LevelsMenu *)self)->frameBox))->v2(0);
+            ((Cell5492F4 *)PictureHolder_Access(&((LevelsMenu *)self)->nameBox))->v2(0);
             SeasonLayout_GetPicturePosition(&buf, (void *)0xC5F, lbl_1_data_1465BC[1]);
             Pane_SetPos((void *)PlayerCard_GetNode(((Owner5492F4 *)self)->icon[0]), &buf);
-            ((void (*)(void *, s32))CursorFrame_SetStill)((void *)CursorFrameHolder_Access(&((Owner5492F4 *)self)->marker), 0);
+            ((void (*)(void *, s32))CursorFrame_SetStill)((void *)CursorFrameHolder_Access(&((LevelsMenu *)self)->marker), 0);
         }
     }
 }
@@ -1184,17 +1185,17 @@ extern "C" void LevelRow_Swap(S549738 *, S549738 *);
 extern "C" void LevelsMenu_RedrawColumn(u8 *, int);
 /* Moves a player to an empty slot in the other column or swaps two selected players. */
 extern "C" void LevelsMenu_SwapSelected(u8 *arg0) {
-    S549738 *a = (S549738 *)RosterScrollList_GetSelectedEntry(*(u8 **)(arg0 + 0x2E0C));
-    S549738 *b = (S549738 *)RosterScrollList_GetSelectedEntry(*(u8 **)(arg0 + 0x2E10));
+    S549738 *a = (S549738 *)RosterScrollList_GetSelectedEntry((u8 *)((LevelsMenu *)arg0)->unk2E0C);
+    S549738 *b = (S549738 *)RosterScrollList_GetSelectedEntry((u8 *)((LevelsMenu *)arg0)->unk2E10);
     s32 it0;
     s32 it1;
     LevelList_GetFirst(&it0, arg0 + 0x2D50);
-    for (int i = 0; i < (s32)ScrollListBase_GetIndex(*(void **)(arg0 + 0x2E0C)); i++) {
+    for (int i = 0; i < (s32)ScrollListBase_GetIndex(((LevelsMenu *)arg0)->unk2E0C); i++) {
         s32 tmp;
         LevelListIter_PostIncrement(&tmp, (void **)&it0, 0);
     }
     LevelList_GetFirst(&it1, arg0 + 0x2D70);
-    for (int i = 0; i < (s32)ScrollListBase_GetIndex(*(void **)(arg0 + 0x2E10)); i++) {
+    for (int i = 0; i < (s32)ScrollListBase_GetIndex(((LevelsMenu *)arg0)->unk2E10); i++) {
         s32 tmp;
         LevelListIter_PostIncrement(&tmp, (void **)&it1, 0);
     }
@@ -1312,8 +1313,8 @@ extern "C" void *LevelList_GoNext(void *arg0);
 extern "C" s32 LevelsMenu_CheckMinCounts(u8 *self) {
     s32 n1 = 0;
     s32 n2 = 0;
-    u16 a = *(u16 *)RosterScrollList_GetSelectedEntry(*(u8 **)(self + 0x2e0c));
-    u16 b = *(u16 *)RosterScrollList_GetSelectedEntry(*(u8 **)(self + 0x2e10));
+    u16 a = *(u16 *)RosterScrollList_GetSelectedEntry((u8 *)((LevelsMenu *)self)->unk2E0C);
+    u16 b = *(u16 *)RosterScrollList_GetSelectedEntry((u8 *)((LevelsMenu *)self)->unk2E10);
     s32 it;
     s32 end;
     for (LevelList_GetFirst(&it, self + 0x2d50); LevelList_GetEnd(&end, self + 0x2d50), LevelList_IsNotEnd(&it, &end); LevelList_GoNext(&it)) {
@@ -1593,19 +1594,19 @@ extern "C" void LevelsMenu_RedrawColumn(u8 *arg0, int arg1) {
         count++;
     }
     ScrollList_SetCount(*(u8 **)(arg0 + 0x2E0C + arg1 * 4), count, -1);
-    RosterScrollList_RefreshRows(*(u8 **)(arg0 + 0x2E0C + arg1 * 4), *(s32 *)(arg0 + arg1 * 4 + 0x2CC8) - LevelList_GetCount(arg0 + 0x2D50 + arg1 * 0x20), arg0[0x2D4C]);
+    RosterScrollList_RefreshRows(*(u8 **)(arg0 + 0x2E0C + arg1 * 4), *(s32 *)(arg0 + arg1 * 4 + 0x2CC8) - LevelList_GetCount(arg0 + 0x2D50 + arg1 * 0x20), ((LevelsMenu *)arg0)->unk2D4C);
     if (arg1 == 0) {
-        if (*(s32 *)(arg0 + 0x2CE0) >= nFree) {
+        if (((LevelsMenu *)arg0)->unk2CE0 >= nFree) {
             NumberText_SetColor(NumberTextHolder_Access(arg0 + 0x2DE4), 3);
         } else {
             NumberText_SetColor(NumberTextHolder_Access(arg0 + 0x2DE4), 1);
         }
-        if (*(s32 *)(arg0 + 0x2CE4) >= nFlagged) {
+        if (((LevelsMenu *)arg0)->unk2CE4 >= nFlagged) {
             NumberText_SetColor(NumberTextHolder_Access(arg0 + 0x2DE8), 3);
         } else {
             NumberText_SetColor(NumberTextHolder_Access(arg0 + 0x2DE8), 1);
         }
-        if (*(s32 *)(arg0 + 0x2CE8) >= nPitchers + nFielders) {
+        if (((LevelsMenu *)arg0)->unk2CE8 >= nPitchers + nFielders) {
             NumberText_SetColor(NumberTextHolder_Access(arg0 + 0x2DEC), 3);
         } else {
             NumberText_SetColor(NumberTextHolder_Access(arg0 + 0x2DEC), 1);
@@ -1699,14 +1700,14 @@ extern "C" void LevelsMenu_InitLimits(u8 *arg0) {
     } else {
         LevelsMenu_SetColumnMax(arg0, a, a - 10);
     }
-    LevelsMenu_SetInitialCounts(arg0, *(s32 *)(arg0 + 0x2CD0), *(s32 *)(arg0 + 0x2CD4));
+    LevelsMenu_SetInitialCounts(arg0, ((LevelsMenu *)arg0)->unk2CD0, ((LevelsMenu *)arg0)->unk2CD4);
     LevelsMenu_SetLimitCounters(arg0, 1, 9, b, 0, 0);
 }
 #pragma cplusplus reset
 /* Sets the maximum number of players allowed in each of the two columns. */
 void LevelsMenu_SetColumnMax(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)(arg0 + 0x2CC8) = arg1;
-    *(s32 *)(arg0 + 0x2CCC) = arg2;
+    ((LevelsMenu *)arg0)->unk2CC8 = arg1;
+    ((LevelsMenu *)arg0)->unk2CCC = arg2;
 }
 
 extern void MenuButtonHolder_Set(void *, void *);
@@ -1714,18 +1715,18 @@ extern void *SeasonPlayerCard_New(void *, void *, s32, s32, s32);
 extern void CursorFrameHolder_Set(void *, void *);
 /* Records the starting number of players in each of the two columns. */
 void LevelsMenu_SetInitialCounts(void *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)((u8 *)arg0 + 0x2CD0) = arg1;
-    *(s32 *)((u8 *)arg0 + 0x2CD4) = arg2;
+    ((LevelsMenu *)arg0)->unk2CD0 = arg1;
+    ((LevelsMenu *)arg0)->unk2CD4 = arg2;
 }
 
 #pragma use_lmw_stmw on
 /* Sets the minimum pitcher, minimum fielder, and maximum player counts shown on screen. */
 void LevelsMenu_SetLimitCounters(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    *(s32 *)((u8 *)arg0 + 0x2CD8) = arg1;
-    *(s32 *)((u8 *)arg0 + 0x2CDC) = arg2;
-    *(s32 *)((u8 *)arg0 + 0x2CE8) = arg3;
-    *(s32 *)((u8 *)arg0 + 0x2CE0) = arg4;
-    *(s32 *)((u8 *)arg0 + 0x2CE4) = arg5;
+    ((LevelsMenu *)arg0)->unk2CD8 = arg1;
+    ((LevelsMenu *)arg0)->unk2CDC = arg2;
+    ((LevelsMenu *)arg0)->unk2CE8 = arg3;
+    ((LevelsMenu *)arg0)->unk2CE0 = arg4;
+    ((LevelsMenu *)arg0)->unk2CE4 = arg5;
     NumberText_SetValue(NumberTextHolder_Access((u8 *)arg0 + 0x2DF0), arg1, 1, 0);
     NumberText_SetValue(NumberTextHolder_Access((u8 *)arg0 + 0x2DF4), arg2, 1, 0);
     NumberText_SetValue(NumberTextHolder_Access((u8 *)arg0 + 0x2E00), arg3, 1, 0);
@@ -1924,9 +1925,9 @@ extern "C" void LevelsMenu_InitRoster(void *arg0) {
         *(u16 *)((u8 *)arg0 + i * 2 + 0x2CEE) = Roster_GetPlayerIdAt(team, i, 1);
         player = Roster_GetSlot(team, i);
         if (Roster_GetSlotLevel(player) == 1) {
-            (*(s32 *)((u8 *)arg0 + 0x2CD0))++;
+            (((LevelsMenu *)arg0)->unk2CD0)++;
         } else if (Roster_GetSlotLevel(player) == 2) {
-            (*(s32 *)((u8 *)arg0 + 0x2CD4))++;
+            (((LevelsMenu *)arg0)->unk2CD4)++;
         }
     }
     RosterSort_SortIdsByLevel((u16 *)((u8 *)arg0 + 0x2CEE), n, team);

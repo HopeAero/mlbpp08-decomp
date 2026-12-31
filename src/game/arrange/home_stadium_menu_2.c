@@ -18,6 +18,15 @@
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
 #include "game/menu/team_grid.h"
+
+/* Home Stadium Menu: 0x55B0 bytes. */
+typedef struct HomeStadiumMenu {
+    u8 pad0[0x2B90];
+    /* 2B90 */ u8 unk2B90;
+    u8 pad2B91[0xD];
+    /* 2B9E */ s16 unk2B9E;
+    u8 pad2BA0[0x2A10];
+} HomeStadiumMenu;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -769,12 +778,12 @@ extern "C" void HomeStadiumMenu_DrawPhoto(void* arg0, s32 arg1, s32 arg2) {
 /* Slides the list of stadiums until the chosen one can be seen. */
 extern "C" void HomeStadiumMenu_ScrollList(u8 *arg0) {
     f32 y = Pane_GetY(arg0 + 0x2A20);
-    f32 v = -y - (f32)(*(s16 *)(arg0 + 0x2B9E) * ListCursor_GetFirstRow(arg0 + 0x5538));
+    f32 v = -y - (f32)(((HomeStadiumMenu *)arg0)->unk2B9E * ListCursor_GetFirstRow(arg0 + 0x5538));
     if (v) {
         ((VObj5309C *)(arg0 + 0x2B10))->vf28();
         ((VObj5309C *)(arg0 + 0x2B10))->vf10(8, 0.0f, v);
         ((VObj5309C *)(arg0 + 0x2B10))->vf18(arg0 + 0x2A20);
-        arg0[0x2B90] = 1;
+        ((HomeStadiumMenu *)arg0)->unk2B90 = 1;
     }
 }
 #pragma cplusplus reset

@@ -29,6 +29,43 @@
 #include "engine/2d/picture.h"
 #include "engine/system/engine.h"
 #include "game/profile/profile_table.h"
+
+/* Versus Menu: 0x6970 bytes. */
+typedef struct VersusMenu {
+    u8 pad0[0x2938];
+    /* 2938 */ u8 unk2938;
+    u8 pad2939[0x3D7B];
+    /* 66B4 */ s32 unk66B4;
+    /* 66B8 */ s32 unk66B8;
+    /* 66BC */ s32 unk66BC;
+    /* 66C0 */ s32 unk66C0;
+    /* 66C4 */ s32 unk66C4;
+    /* 66C8 */ s32 unk66C8;
+    /* 66CC */ s32 unk66CC;
+    /* 66D0 */ s32 unk66D0;
+    /* 66D4 */ s32 unk66D4;
+    /* 66D8 */ s32 unk66D8;
+    /* 66DC */ s32 unk66DC;
+    /* 66E0 */ s32 unk66E0;
+    /* 66E4 */ s16 unk66E4;
+    /* 66E6 */ s16 unk66E6;
+    u8 pad66E8[0xC];
+    /* 66F4 */ s32 unk66F4;
+    /* 66F8 */ s32 unk66F8;
+    /* 66FC */ s32 unk66FC;
+    /* 6700 */ s32 unk6700;
+    /* 6704 */ s32 unk6704;
+    /* 6708 */ s32 unk6708;
+    /* 670C */ s32 unk670C;
+    /* 6710 */ s32 unk6710;
+    /* 6714 */ s32 unk6714;
+    /* 6718 */ s32 unk6718;
+    /* 671C */ s32 unk671C;
+    /* 6720 */ s32 unk6720;
+    /* 6724 */ s16 unk6724;
+    /* 6726 */ s16 unk6726;
+    u8 pad6728[0x248];
+} VersusMenu;
 extern s8 *Match_GetCustomOptions(s32);
 extern s8 *Match_GetCpuCustomOptions(void);
 extern s32 Match_GetControlMode(void);
@@ -854,8 +891,8 @@ extern "C" void VersusMenu_UpdateControllerJoin(Obj758954 *self) {
 #pragma cplusplus reset
 void VersusMenu_PlaceCursor(void *, s32, s32, u8);
 void VersusMenu_ShowCursors(u8 *arg0) {
-    VersusMenu_PlaceCursor(arg0, 0, 1, arg0[0x2938]);
-    VersusMenu_PlaceCursor(arg0, 1, 1, arg0[0x2938]);
+    VersusMenu_PlaceCursor(arg0, 0, 1, ((VersusMenu *)arg0)->unk2938);
+    VersusMenu_PlaceCursor(arg0, 1, 1, ((VersusMenu *)arg0)->unk2938);
 }
 
 void VersusMenu_HideCursors(void *arg0) {
@@ -1442,20 +1479,20 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
         ((Obj757964 *)&self->f4D10[i])->vf10(8, 0.0f, -(56.0f * ListCursor_GetFirstRow(&self->slot[i])));
         ((Obj757964 *)&self->f4D10[i])->vf24();
     }
-    *(s32 *)((u8 *)self + 0x66b4) = 0xd6;
-    *(s32 *)((u8 *)self + 0x66b8) = 0x40001af4;
-    *(s32 *)((u8 *)self + 0x66bc) = 0x40001b3c;
-    *(s32 *)((u8 *)self + 0x66c0) = 0x40001b84;
-    *(s32 *)((u8 *)self + 0x66c4) = 0x40001bcc;
-    *(s32 *)((u8 *)self + 0x66c8) = 0x40001c14;
-    *(s32 *)((u8 *)self + 0x66cc) = 0x40001c5c;
-    *(s32 *)((u8 *)self + 0x66d0) = 0x40001ca4;
-    *(s32 *)((u8 *)self + 0x66d4) = 0x40001cec;
-    *(s32 *)((u8 *)self + 0x66d8) = 0x40001d34;
-    *(s32 *)((u8 *)self + 0x66dc) = 0x40151800;
-    *(s32 *)((u8 *)self + 0x66e0) = 0x4014c8a0;
-    *(s16 *)((u8 *)self + 0x66e4) = 6;
-    *(s16 *)((u8 *)self + 0x66e6) = 6;
+    ((VersusMenu *)self)->unk66B4 = 0xd6;
+    ((VersusMenu *)self)->unk66B8 = 0x40001af4;
+    ((VersusMenu *)self)->unk66BC = 0x40001b3c;
+    ((VersusMenu *)self)->unk66C0 = 0x40001b84;
+    ((VersusMenu *)self)->unk66C4 = 0x40001bcc;
+    ((VersusMenu *)self)->unk66C8 = 0x40001c14;
+    ((VersusMenu *)self)->unk66CC = 0x40001c5c;
+    ((VersusMenu *)self)->unk66D0 = 0x40001ca4;
+    ((VersusMenu *)self)->unk66D4 = 0x40001cec;
+    ((VersusMenu *)self)->unk66D8 = 0x40001d34;
+    ((VersusMenu *)self)->unk66DC = 0x40151800;
+    ((VersusMenu *)self)->unk66E0 = 0x4014c8a0;
+    ((VersusMenu *)self)->unk66E4 = 6;
+    ((VersusMenu *)self)->unk66E6 = 6;
     self->f6734 = (s32)CursorFrame_New((void *)Screen_GetLayer(self, 13), 0);
     Pane_SetRoot((void *)self->f6734, 0);
     CursorFrame_SetOwnPicture((void *)self->f6734, self->f66B4);
@@ -1466,20 +1503,20 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
     else
         pos = Layout_GetPlace(214, s_75AEF4_cursorAlt[self->f2948]);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)((void *)self->f6734, pos[0], pos[1]);
-    *(s32 *)((u8 *)self + 0x66f4) = 0xd6;
-    *(s32 *)((u8 *)self + 0x66f8) = 0x40001dc0;
-    *(s32 *)((u8 *)self + 0x66fc) = 0x40001e08;
-    *(s32 *)((u8 *)self + 0x6700) = 0x40001e50;
-    *(s32 *)((u8 *)self + 0x6704) = 0x40001e98;
-    *(s32 *)((u8 *)self + 0x6708) = 0x40001ee0;
-    *(s32 *)((u8 *)self + 0x670c) = 0x40001f28;
-    *(s32 *)((u8 *)self + 0x6710) = 0x40001f70;
-    *(s32 *)((u8 *)self + 0x6714) = 0x40001fb8;
-    *(s32 *)((u8 *)self + 0x6718) = 0x40002000;
-    *(s32 *)((u8 *)self + 0x671c) = 0x40151840;
-    *(s32 *)((u8 *)self + 0x6720) = 0x4014d120;
-    *(s16 *)((u8 *)self + 0x6724) = 6;
-    *(s16 *)((u8 *)self + 0x6726) = 6;
+    ((VersusMenu *)self)->unk66F4 = 0xd6;
+    ((VersusMenu *)self)->unk66F8 = 0x40001dc0;
+    ((VersusMenu *)self)->unk66FC = 0x40001e08;
+    ((VersusMenu *)self)->unk6700 = 0x40001e50;
+    ((VersusMenu *)self)->unk6704 = 0x40001e98;
+    ((VersusMenu *)self)->unk6708 = 0x40001ee0;
+    ((VersusMenu *)self)->unk670C = 0x40001f28;
+    ((VersusMenu *)self)->unk6710 = 0x40001f70;
+    ((VersusMenu *)self)->unk6714 = 0x40001fb8;
+    ((VersusMenu *)self)->unk6718 = 0x40002000;
+    ((VersusMenu *)self)->unk671C = 0x40151840;
+    ((VersusMenu *)self)->unk6720 = 0x4014d120;
+    ((VersusMenu *)self)->unk6724 = 6;
+    ((VersusMenu *)self)->unk6726 = 6;
     for (s32 i = 0; i < 2; i++) {
         self->f6738[i] = (s32)CursorFrame_New((void *)Screen_GetLayer(self, 13), 0);
         Pane_SetRoot((void *)self->f6738[i], 0);

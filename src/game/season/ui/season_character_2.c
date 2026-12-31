@@ -7,6 +7,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/roster/pitch_chart.h"
+#include "game/season/ui/season_character_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -800,9 +801,9 @@ extern "C" void SeasonCharacter_ShowManager(void *arg0) {
 extern void Pane_SetPos(void *, void *);
 void SeasonCharacter_SetPlace(void *arg0, s32 arg1) {
     u8 buf[0x10] __attribute__((aligned(16)));
-    M2C_FIELD(arg0, s32 *, 0x100) = arg1;
+    ((SeasonCharacter *)arg0)->unk100 = arg1;
     SeasonLayout_GetPicturePosition(buf, 0xD49, gSeasonCharacterPlaces[arg1]);
-    Pane_SetPos(M2C_FIELD(arg0, void **, 0xDC), buf);
+    Pane_SetPos(((SeasonCharacter *)arg0)->unkDC, buf);
 }
 
 void SeasonCharacter_GetPlacePosition(void *arg0, f32 *arg1, s32 arg2) {
@@ -818,7 +819,7 @@ extern void Pane_UpdateMatrix(void *);
 const s32 gSeasonCharacterFileList[7] = { 3396, 3397, 3398, 3395, 3399, 3401, 0 };
 
 void SeasonCharacter_ResetPosition(void *arg0) {
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0xDC), 0.0f, 0.0f);
+    Pane_SetPosXY(((SeasonCharacter *)arg0)->unkDC, 0.0f, 0.0f);
 }
 
 s32 SeasonCharacter_PlayEffect(void *arg0, s32 arg1) {

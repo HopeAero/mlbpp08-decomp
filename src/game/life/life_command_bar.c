@@ -21,6 +21,7 @@
 #include "game/life/life_practice_menu_list.h"
 #include "game/match/hud/zone_grid.h"
 #include "game/life/life_career.h"
+#include "game/life/life_command_bar_data.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -661,19 +662,19 @@ void LifeCommandBar_Build(u8 *self, void *arg) {
     ((void (*)(void *, s32))Pane_SetRoot)(self, 0);
     ((void (*)(void *, s32))LifeCommandBar_ClearRow)(self, 0);
     ((void (*)(void *, s32))LifeCommandBar_ClearRow)(self, 1);
-    *(s32 *)(self + 0xDC) = 0;
-    *(s32 *)(self + 0xE0) = -1;
+    ((LifeCommandBar *)self)->unkDC = 0;
+    ((LifeCommandBar *)self)->unkE0 = -1;
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0x240, self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x240, 0);
     ((void (*)(void *, void *))ComposedPictureHolder_Set)(self + 0x440, SurfBuilder_Create(0x40));
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0x450, self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x450, 0);
     Picture_Load(self + 0x450, 0x109A, 0x40001100);
-    *(void **)(self + 0x448) = ((void *(*)(void *, s32))PaletteCycler_New)(arg, 2);
-    ((void (*)(void *, s32, void *))PaletteCycler_SetPalette)(*(void **)(self + 0x448), 0, ((void *(*)(s32, u32))FileData_LoadPalette)(0x1F, 0x40087B40));
-    ((void (*)(void *, s32, void *))PaletteCycler_SetPalette)(*(void **)(self + 0x448), 1, ((void *(*)(s32, u32))FileData_LoadPalette)(0x1F, 0x40088860));
-    ((void (*)(void *, void *))PaletteCycler_BindPicture)(*(void **)(self + 0x448), self + 0x450);
-    PaletteCycler_SetActive(*(u8 **)(self + 0x448), 1);
+    ((LifeCommandBar *)self)->unk448 = ((void *(*)(void *, s32))PaletteCycler_New)(arg, 2);
+    ((void (*)(void *, s32, void *))PaletteCycler_SetPalette)(((LifeCommandBar *)self)->unk448, 0, ((void *(*)(s32, u32))FileData_LoadPalette)(0x1F, 0x40087B40));
+    ((void (*)(void *, s32, void *))PaletteCycler_SetPalette)(((LifeCommandBar *)self)->unk448, 1, ((void *(*)(s32, u32))FileData_LoadPalette)(0x1F, 0x40088860));
+    ((void (*)(void *, void *))PaletteCycler_BindPicture)(((LifeCommandBar *)self)->unk448, self + 0x450);
+    PaletteCycler_SetActive((u8 *)((LifeCommandBar *)self)->unk448, 1);
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0x340, self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x340, 0);
     ((void (*)(void *, void *))ComposedPictureHolder_Set)(self + 0x444, SurfBuilder_Create(0x40));
@@ -718,10 +719,10 @@ void LifeCommandBar_OpenSecondGroup(u8 *arg0, s32 arg1) {
     LifeCommandBar_AddSub(arg0, 0x12, 1);
     LifeCommandBar_AddSub(arg0, 0x13, 1);
     if (arg1) {
-        *(s32 *)(arg0 + 0xDC) = 1;
+        ((LifeCommandBar *)arg0)->unkDC = 1;
         ListCursor_InitLine(arg0 + 0x150, LifeCommandBar_CountOptions(arg0, 1), 1, 0);
     }
-    *(s32 *)(arg0 + 0xE0) = 1;
+    ((LifeCommandBar *)arg0)->unkE0 = 1;
 }
 #pragma optimization_level reset
 
@@ -733,10 +734,10 @@ void LifeCommandBar_OpenFirstGroup(u8 *arg0, s32 arg1) {
     LifeCommandBar_AddSub(arg0, 0x10, 1);
     LifeCommandBar_AddSub(arg0, 0x11, 1);
     if (arg1 != 0) {
-        *(s32 *)(arg0 + 0xDC) = 1;
+        ((LifeCommandBar *)arg0)->unkDC = 1;
         ListCursor_InitLine(arg0 + 0x150, LifeCommandBar_CountOptions(arg0, 1), 1, 0);
     }
-    *(s32 *)(arg0 + 0xE0) = 0;
+    ((LifeCommandBar *)arg0)->unkE0 = 0;
 }
 
 void LifeCommandBar_AddOption(void*, s32, s32, s32);
@@ -812,7 +813,7 @@ void LifeCommandBar_Draw(u8 *self) {
     s32 k;
     s32 i;
 
-    if (*(s32 *)(self + 0xDC) == 0) {
+    if (((LifeCommandBar *)self)->unkDC == 0) {
         if (LifeCommandBar_GetMainOption(self) == 3) {
             LifeCommandBar_OpenFirstGroup(self, 0);
         } else if (LifeCommandBar_GetMainOption(self) == 0xB) {
@@ -825,24 +826,24 @@ void LifeCommandBar_Draw(u8 *self) {
     SurfBuilder_Clear(ComposedPictureHolder_Get(self + 0x440));
     for (i = 0; i < LifeCommandBar_CountOptions(self, 0); i++) {
         SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + 0x444), 0x109A, lbl_1_data_13C4D0[((Obj495238 *)self)->a[i].id],
-                    (s16)(*(s16 *)(self + 0x22C) + i * *(s16 *)(self + 0x230)), *(s16 *)(self + 0x22E));
+                    (s16)(((LifeCommandBar *)self)->unk22C + i * ((LifeCommandBar *)self)->unk230), ((LifeCommandBar *)self)->unk22E);
         SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + 0x440), 0x109A, lbl_1_data_13C570[0],
-                    (s16)(*(s16 *)(self + 0x22C) + i * *(s16 *)(self + 0x230)), *(s16 *)(self + 0x22E));
-        if (*(s32 *)(self + 0xDC) == 1 && i != ListCursor_GetIndex(self + 0xE4)) {
+                    (s16)(((LifeCommandBar *)self)->unk22C + i * ((LifeCommandBar *)self)->unk230), ((LifeCommandBar *)self)->unk22E);
+        if (((LifeCommandBar *)self)->unkDC == 1 && i != ListCursor_GetIndex(self + 0xE4)) {
             SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + 0x444), 0x109A, lbl_1_data_13C520[((Obj495238 *)self)->a[i].id],
-                        (s16)(*(s16 *)(self + 0x22C) + i * *(s16 *)(self + 0x230)), *(s16 *)(self + 0x22E));
+                        (s16)(((LifeCommandBar *)self)->unk22C + i * ((LifeCommandBar *)self)->unk230), ((LifeCommandBar *)self)->unk22E);
         }
     }
     for (j = 0; j < LifeCommandBar_CountOptions(self, 1); j++) {
-        i = *(s16 *)(self + 0x230);
-        k = i * ListCursor_GetIndex(self + 0xE4); i = (s16)(j * i + (k + *(s16 *)(self + 0x22C)));
+        i = ((LifeCommandBar *)self)->unk230;
+        k = i * ListCursor_GetIndex(self + 0xE4); i = (s16)(j * i + (k + ((LifeCommandBar *)self)->unk22C));
         SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + 0x444), 0x109A, lbl_1_data_13C4D0[((Obj495238 *)self)->b[j].id],
-                    i, (s16)(*(s16 *)(self + 0x22E) + *(s16 *)(self + 0x232)));
+                    i, (s16)(((LifeCommandBar *)self)->unk22E + ((LifeCommandBar *)self)->unk232));
         {
-            i = *(s16 *)(self + 0x230);
-            k = i * ListCursor_GetIndex(self + 0xE4); i = (s16)(j * i + (k + *(s16 *)(self + 0x22C)));
+            i = ((LifeCommandBar *)self)->unk230;
+            k = i * ListCursor_GetIndex(self + 0xE4); i = (s16)(j * i + (k + ((LifeCommandBar *)self)->unk22C));
             SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + 0x440), 0x109A, lbl_1_data_13C570[0],
-                        i, (s16)(*(s16 *)(self + 0x22E) + *(s16 *)(self + 0x232)));
+                        i, (s16)(((LifeCommandBar *)self)->unk22E + ((LifeCommandBar *)self)->unk232));
         }
     }
     Picture_SetData(self + 0x240, SurfBuilder_Build(ComposedPictureHolder_Get(self + 0x440), 0));
@@ -855,24 +856,24 @@ void LifeCommandBar_PlaceMark(char *arg0) {
     s32 a;
     s32 b;
     f32 x;
-    s32 n = *(s32 *)(arg0 + 0xDC);
+    s32 n = ((LifeCommandBar *)arg0)->unkDC;
     if (n == 0) {
-        a = *(s16 *)(arg0 + 0x230) * ListCursor_GetIndex(arg0 + 0xE4);
-        Pane_SetPosXY(arg0 + 0x450, (f32)(*(s16 *)(arg0 + 0x22C) + a), (f32)*(s16 *)(arg0 + 0x22E));
+        a = ((LifeCommandBar *)arg0)->unk230 * ListCursor_GetIndex(arg0 + 0xE4);
+        Pane_SetPosXY(arg0 + 0x450, (f32)(((LifeCommandBar *)arg0)->unk22C + a), (f32)((LifeCommandBar *)arg0)->unk22E);
     } else {
-        a = *(s16 *)(arg0 + 0x230) * ListCursor_GetIndex(arg0 + 0xE4);
-        b = *(s16 *)(arg0 + 0x230) * ListCursor_GetIndex(arg0 + 0x150);
-        x = *(s16 *)(arg0 + 0x22C) + (a + b);
-        Pane_SetPosXY(arg0 + 0x450, x, (f32)(*(s16 *)(arg0 + 0x22E) + n * *(s16 *)(arg0 + 0x232)));
+        a = ((LifeCommandBar *)arg0)->unk230 * ListCursor_GetIndex(arg0 + 0xE4);
+        b = ((LifeCommandBar *)arg0)->unk230 * ListCursor_GetIndex(arg0 + 0x150);
+        x = ((LifeCommandBar *)arg0)->unk22C + (a + b);
+        Pane_SetPosXY(arg0 + 0x450, x, (f32)(((LifeCommandBar *)arg0)->unk22E + n * ((LifeCommandBar *)arg0)->unk232));
     }
 }
 
 /* Moves one option to the left in the present row. */
 void LifeCommandBar_MoveLeft(u8 *arg0) {
-    ListCursor_MoveLeft(arg0 + *(s32 *)(arg0 + 0xDC) * 0x6c + 0xE4);
-    if (ListCursor_DidMove(arg0 + *(s32 *)(arg0 + 0xDC) * 0x6c + 0xE4) == 0) {
+    ListCursor_MoveLeft(arg0 + ((LifeCommandBar *)arg0)->unkDC * 0x6c + 0xE4);
+    if (ListCursor_DidMove(arg0 + ((LifeCommandBar *)arg0)->unkDC * 0x6c + 0xE4) == 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-    } else if (ListCursor_DidWrap(arg0 + *(s32 *)(arg0 + 0xDC) * 0x6c + 0xE4) != 0) {
+    } else if (ListCursor_DidWrap(arg0 + ((LifeCommandBar *)arg0)->unkDC * 0x6c + 0xE4) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
     LifeCommandBar_Draw(arg0);
@@ -880,10 +881,10 @@ void LifeCommandBar_MoveLeft(u8 *arg0) {
 
 /* Moves one option to the right in the present row. */
 void LifeCommandBar_MoveRight(u8 *arg0) {
-    ListCursor_MoveRight(arg0 + *(s32 *)(arg0 + 0xDC) * 0x6c + 0xE4);
-    if (ListCursor_DidMove(arg0 + *(s32 *)(arg0 + 0xDC) * 0x6c + 0xE4) == 0) {
+    ListCursor_MoveRight(arg0 + ((LifeCommandBar *)arg0)->unkDC * 0x6c + 0xE4);
+    if (ListCursor_DidMove(arg0 + ((LifeCommandBar *)arg0)->unkDC * 0x6c + 0xE4) == 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-    } else if (ListCursor_DidWrap(arg0 + *(s32 *)(arg0 + 0xDC) * 0x6c + 0xE4) != 0) {
+    } else if (ListCursor_DidWrap(arg0 + ((LifeCommandBar *)arg0)->unkDC * 0x6c + 0xE4) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
     LifeCommandBar_Draw(arg0);
@@ -905,18 +906,18 @@ void LifeCommandBar_SelectOption(u8 *arg0, void *arg1_) {
 
 /* Tells if the cursor is in the main row or in the small one below. */
 s32 LifeCommandBar_GetLevel(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xDC);
+    return ((LifeCommandBar *)arg0)->unkDC;
 }
 
 /* Tells the option chosen in the present row. */
 u32 LifeCommandBar_GetChosen(u8 *arg0) {
-    int n = ListCursor_GetIndex(arg0 + *(s32 *)(arg0 + 0xDC) * 0x6c + 0xE4);
-    return *(s32 *)((u32)(arg0 + *(s32 *)(arg0 + 0xDC) * 0x38) + n * 8 + 0x1BC);
+    int n = ListCursor_GetIndex(arg0 + ((LifeCommandBar *)arg0)->unkDC * 0x6c + 0xE4);
+    return *(s32 *)((u32)(arg0 + ((LifeCommandBar *)arg0)->unkDC * 0x38) + n * 8 + 0x1BC);
 }
 
 /* Tells which button of the main row is under the cursor. */
 int LifeCommandBar_GetMainOption(u8 *arg0) {
-    return *(s32 *)(arg0 + ListCursor_GetIndex(arg0 + *(s32 *)(arg0 + 0xDC) * 0x6c + 0xE4) * 8 + 0x1BC);
+    return *(s32 *)(arg0 + ListCursor_GetIndex(arg0 + ((LifeCommandBar *)arg0)->unkDC * 0x6c + 0xE4) * 8 + 0x1BC);
 }
 
 /* Counts the options of a row. */

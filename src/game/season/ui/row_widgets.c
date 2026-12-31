@@ -15,6 +15,41 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/season/team_score_list.h"
 
+/* Cell Box: 0xF0 bytes. */
+typedef struct CellBox {
+    u8 pad0[0xDC];
+    /* DC */ void *stretchBarDC;
+    /* E0 */ void *stretchBarE0;
+    u8 padE4[0xC];
+} CellBox;
+
+/* Cell Box List: 0x10C bytes. */
+typedef struct CellBoxList {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    /* 00C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 014 */ void *unk14;
+    /* 018 */ void *unk18;
+    u8 pad1C[0xF0];
+} CellBoxList;
+
+/* Cell Strip: 0x210 bytes. */
+typedef struct CellStrip {
+    u8 pad0[0x1FC];
+    /* 1FC */ void *window;
+    /* 200 */ u32 unk200;
+    u8 pad204[0xC];
+} CellStrip;
+
+/* Season Stretch Effect: 0x110 bytes. */
+typedef struct SeasonStretchEffect {
+    u8 pad0[0x108];
+    /* 108 */ void *stretchBar;
+    u8 pad10C[0x4];
+} SeasonStretchEffect;
+
 extern void SeasonLayout_GetPicturePosition();
 extern void Pane_SetPos(void *, void *);
 void *CellBoxList_DestroyBase(void *, int);
@@ -447,9 +482,9 @@ extern "C" void *CellStrip_New(void *arg0) {
 extern void *Window_New(void);
 extern void Window_SetImmediateDraw(void *, s32);
 void CellStrip_Build(u8 *arg0) {
-    *(void **)(arg0 + 0x1FC) = Window_New();
-    Pane_SetRoot(*(void **)(arg0 + 0x1FC), 0);
-    Window_SetImmediateDraw(*(void **)(arg0 + 0x1FC), 0);
+    ((CellStrip *)arg0)->window = Window_New();
+    Pane_SetRoot(((CellStrip *)arg0)->window, 0);
+    Window_SetImmediateDraw(((CellStrip *)arg0)->window, 0);
 }
 #pragma cplusplus on
 extern "C" int CellBoxList_IsEmpty(int *arg0);
@@ -481,7 +516,7 @@ extern "C" void CellStrip_AddCells(u8 *self, s32 arg1, s32 arg2, f32 *pos, s32 n
     s32 i;
     for (i = 0; i < n; i++) {
         V594DA4 *obj = 0;
-        if (CellBoxList_IsEmpty((int *)(self + 0xdc)) != 0 || *(u32 *)(self + 0x200) >= (u32)CellBoxList_GetSize((int *)(self + 0xdc))) {
+        if (CellBoxList_IsEmpty((int *)(self + 0xdc)) != 0 || ((CellStrip *)self)->unk200 >= (u32)CellBoxList_GetSize((int *)(self + 0xdc))) {
             obj = (V594DA4 *)CellBox_New(self);
             ((void (*)(void *, void *))CellBoxList_Add)(self + 0xdc, &obj);
         } else {
@@ -490,8 +525,8 @@ extern "C" void CellStrip_AddCells(u8 *self, s32 arg1, s32 arg2, f32 *pos, s32 n
         CellBox_SetPictures((u8 *)obj, arg1, arg2);
         CellBox_SetWidth((u8 *)obj, a);
         obj->v10(0);
-        ((void (*)(void *, void *, s16, s16))Window_AddImageAtXY)(*(void **)(self + 0x1fc), ((void *(*)(void *))CellBox_GetImage)(obj), pos[0] + CellStrip_CalcWidth(self), pos[1]);
-        *(u32 *)(self + 0x200) += 1;
+        ((void (*)(void *, void *, s16, s16))Window_AddImageAtXY)(((CellStrip *)self)->window, ((void *(*)(void *))CellBox_GetImage)(obj), pos[0] + CellStrip_CalcWidth(self), pos[1]);
+        ((CellStrip *)self)->unk200 += 1;
     }
 }
 #pragma cplusplus reset
@@ -538,7 +573,7 @@ void CellStrip_AddCellsFrom(void *arg0, s32 arg1, s32 arg2) {
 
 extern void Window_FlushBatch(void *);
 void CellStrip_Flush(void *arg0) {
-    Window_FlushBatch(*(void **)((u8 *)arg0 + 0x1FC));
+    Window_FlushBatch(((CellStrip *)arg0)->window);
 }
 
 void CellStrip_PlaceNumber(void *arg0, s32 arg1, void *arg2, void *arg3) {
@@ -625,11 +660,11 @@ extern "C" int CellBoxList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((CellBoxList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((CellBoxList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((CellBoxList *)arg0)->unk4 = 0;
+    ((CellBoxList *)arg0)->unk8 = 1;
+    ((CellBoxList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -642,20 +677,20 @@ int CellBoxList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((CellBoxList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((CellBoxList *)arg0)->unk18 + 4) = node;
+    ((CellBoxList *)arg0)->unk18 = node;
+    ((CellBoxList *)arg0)->unk8 += 1;
+    ((CellBoxList *)arg0)->unkC = 0;
     return 1;
 }
 
 extern void *lbl_1_data_14CE58[];
 void *CellBoxList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_14CE58);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((CellBoxList *)arg0)->vtable = ((u32 *)lbl_1_data_14CE58);
+    ((CellBoxList *)arg0)->unk8 = (s32)arg0;
+    ((CellBoxList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -726,10 +761,10 @@ extern "C" void *CellBox_New(void *arg0) {
 extern "C" void CellBox_Build(u8 *arg0) {
     void *objs[2];
     u32 i;
-    *(void **)(arg0 + 0xdc) = StretchBar_New(arg0);
-    *(void **)(arg0 + 0xe0) = StretchBar_New(arg0);
-    objs[0] = *(void **)(arg0 + 0xdc);
-    objs[1] = *(void **)(arg0 + 0xe0);
+    ((CellBox *)arg0)->stretchBarDC = StretchBar_New(arg0);
+    ((CellBox *)arg0)->stretchBarE0 = StretchBar_New(arg0);
+    objs[0] = ((CellBox *)arg0)->stretchBarDC;
+    objs[1] = ((CellBox *)arg0)->stretchBarE0;
     for (i = 0; i < 2; i++) {
         Pane_SetRoot(objs[i], 0);
         StretchBar_SetAxis(objs[i], 0);
@@ -755,16 +790,16 @@ static inline s32 PictureIndex5956BC(s32 kind) {
 
 void CellBox_SetPictures(u8 *arg0, s32 arg1, s32 arg2) {
     s32 idx = PictureIndex5956BC(arg1);
-    StretchBar_LoadPictures(*(void **)(arg0 + 0xdc), 0x84c, lbl_1_data_14CE68[arg2][idx], lbl_1_data_14CE68[arg2][1], lbl_1_data_14CE68[arg2][2]);
-    StretchBar_LoadPictures(*(void **)(arg0 + 0xe0), 0x84c, lbl_1_data_14CF58[idx], lbl_1_data_14CF58[1], lbl_1_data_14CF58[2]);
+    StretchBar_LoadPictures(((CellBox *)arg0)->stretchBarDC, 0x84c, lbl_1_data_14CE68[arg2][idx], lbl_1_data_14CE68[arg2][1], lbl_1_data_14CE68[arg2][2]);
+    StretchBar_LoadPictures(((CellBox *)arg0)->stretchBarE0, 0x84c, lbl_1_data_14CF58[idx], lbl_1_data_14CF58[1], lbl_1_data_14CF58[2]);
 }
 
 #pragma push
 #pragma opt_common_subs off
 void CellBox_SetWidth(u8 *arg0, float arg1) {
     *(float *)(arg0 + 0xe4) = arg1;
-    StretchBar_SetWidth(*(void **)(arg0 + 0xdc), (double)arg1);
-    StretchBar_SetWidth(*(void **)(arg0 + 0xe0), *(float *)(arg0 + 0xe4));
+    StretchBar_SetWidth(((CellBox *)arg0)->stretchBarDC, (double)arg1);
+    StretchBar_SetWidth(((CellBox *)arg0)->stretchBarE0, *(float *)(arg0 + 0xe4));
 }
 #pragma pop
 extern void *SeasonAnimatedPicture_GetPicture(void *);
@@ -826,9 +861,9 @@ extern "C" void *SeasonStretchEffect_New(void *arg0) {
 void SeasonStretchEffect_Build(u8 *arg0) {
     SeasonAnimatedPicture_BuildDefault(arg0);
     SeasonAnimatedPicture_GetPicture(arg0);
-    *(void **)(arg0 + 0x108) = StretchBar_New();
-    Pane_SetRoot(*(void **)(arg0 + 0x108), 0);
-    StretchBar_SetAxis(*(void **)(arg0 + 0x108), 1);
+    ((SeasonStretchEffect *)arg0)->stretchBar = StretchBar_New();
+    Pane_SetRoot(((SeasonStretchEffect *)arg0)->stretchBar, 0);
+    StretchBar_SetAxis(((SeasonStretchEffect *)arg0)->stretchBar, 1);
 }
 
 void fn_1_595960(void *arg0) {
@@ -844,7 +879,7 @@ extern "C" void SeasonStretchEffect_Update(Unk595968 *arg0) {
     ((V5959 *)SeasonAnimatedPicture_GetTimer(arg0))->vf10();
     (arg0->*(arg0->cb))();
     TimedValue_GetCurrentValue((void *)SeasonAnimatedPicture_GetTimer(arg0));
-    StretchBar_SetHeight(*(void **)((u8 *)arg0 + 0x108));
+    StretchBar_SetHeight(((SeasonStretchEffect *)arg0)->stretchBar);
 }
 
 #pragma cplusplus on
@@ -872,10 +907,10 @@ extern "C" void SeasonStretchEffect_StepFadeOut(void *arg0) {
 extern "C" void SeasonStretchEffect_StartAnimation(void *arg0) {
     f32 *c = (f32 *)((u8 *)lbl_1_rodata_3BFA0);
     SeasonAnimatedPicture_StartAnimation(arg0);
-    StretchPicture_SetHeight(*(u8 **)((u8 *)arg0 + 0x108), c[3]);
+    StretchPicture_SetHeight((u8 *)((SeasonStretchEffect *)arg0)->stretchBar, c[3]);
     ((V595B08 *)SeasonAnimatedPicture_GetPicture(arg0))->vf10(1);
     ((V595B08 *)SeasonAnimatedPicture_GetTimer(arg0))->vf08(c[3], c[4], c[0]);
-    ((V595B08 *)SeasonAnimatedPicture_GetFader(arg0))->vf18(*(void **)((u8 *)arg0 + 0x108));
+    ((V595B08 *)SeasonAnimatedPicture_GetFader(arg0))->vf18(((SeasonStretchEffect *)arg0)->stretchBar);
     ((V595B08 *)SeasonAnimatedPicture_GetFader(arg0))->vf14(c[5]);
     *(Words3_5959D0 *)((u8 *)arg0 + 0xFC) = (*(Words3_5959D0 *)lbl_1_data_14CFEC);
 }
@@ -901,9 +936,9 @@ extern "C" s32 lbl_1_data_14CFC0[];
 extern "C" s32 SeasonAnimatedPicture_GetPlaceIndex(void *);
 extern "C" void SeasonStretchEffect_PlaceSelectedArtwork(u8 *arg0) {
     f32 v[4] __attribute__((aligned(16)));
-    StretchBar_LoadPictures(*(void **)(arg0 + 0x108), 0xd43, lbl_1_data_14CFA8[SeasonAnimatedPicture_GetPlaceIndex(arg0)][0], lbl_1_data_14CFA8[SeasonAnimatedPicture_GetPlaceIndex(arg0)][1], lbl_1_data_14CFA8[SeasonAnimatedPicture_GetPlaceIndex(arg0)][2]);
+    StretchBar_LoadPictures(((SeasonStretchEffect *)arg0)->stretchBar, 0xd43, lbl_1_data_14CFA8[SeasonAnimatedPicture_GetPlaceIndex(arg0)][0], lbl_1_data_14CFA8[SeasonAnimatedPicture_GetPlaceIndex(arg0)][1], lbl_1_data_14CFA8[SeasonAnimatedPicture_GetPlaceIndex(arg0)][2]);
     SeasonLayout_GetPicturePosition(v, SeasonAnimatedPicture_GetLayoutId(arg0), lbl_1_data_14CFC0[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
-    Pane_SetPos(*(void **)(arg0 + 0x108), v);
+    Pane_SetPos(((SeasonStretchEffect *)arg0)->stretchBar, v);
 }
 
 #pragma cplusplus reset

@@ -29,6 +29,7 @@
 #include "game/arrange/team_mark.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/arrange/team_mark_menu_data.h"
 
 #pragma cplusplus on
 struct VObjC0 {
@@ -311,39 +312,39 @@ void TeamMarkMenu_Update(u8 *self) {
             FDC_47894(self);
             Screen_SetState(self, 7);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            M10_47894(*(void **)(self + 0x2938), 0);
+            M10_47894(((TeamMarkMenu *)self)->unk2938, 0);
         }
     } else if (Input_IsCancelPressed(0) != 0) {
         if (FBC_47894(self) != 0) {
             Screen_SetState(self, 7);
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
-            M10_47894(*(void **)(self + 0x2938), 0);
+            M10_47894(((TeamMarkMenu *)self)->unk2938, 0);
         }
     } else if (Input_IsLeftPressed(0) != 0) {
         ListCursor_MoveLeft(self + 0x293C);
-        if (*(s32 *)(self + 0x2A18) == 1) {
-            *(s32 *)(self + 0x2A18) = 0;
+        if (((TeamMarkMenu *)self)->unk2A18 == 1) {
+            ((TeamMarkMenu *)self)->unk2A18 = 0;
             TeamMarkMenu_Refresh(self);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0) != 0) {
-        if (*(s32 *)(self + 0x2A18) == 0 && *(s32 *)(self + 0x2A1C) + *(s32 *)(self + 0x2A14) < 0x13) {
-            *(s32 *)(self + 0x2A18) = 1;
+        if (((TeamMarkMenu *)self)->unk2A18 == 0 && ((TeamMarkMenu *)self)->unk2A1C + ((TeamMarkMenu *)self)->unk2A14 < 0x13) {
+            ((TeamMarkMenu *)self)->unk2A18 = 1;
             TeamMarkMenu_Refresh(self);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsUpPressed(0) != 0) {
-        old = *(s32 *)(self + 0x2A1C) + *(s32 *)(self + 0x2A14);
+        old = ((TeamMarkMenu *)self)->unk2A1C + ((TeamMarkMenu *)self)->unk2A14;
         TeamMarkMenu_MoveUp(self);
         TeamMarkMenu_Refresh(self);
-        if (old != *(s32 *)(self + 0x2A1C) + *(s32 *)(self + 0x2A14)) {
+        if (old != ((TeamMarkMenu *)self)->unk2A1C + ((TeamMarkMenu *)self)->unk2A14) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsDownPressed(0) != 0) {
-        old = *(s32 *)(self + 0x2A1C) + *(s32 *)(self + 0x2A14);
+        old = ((TeamMarkMenu *)self)->unk2A1C + ((TeamMarkMenu *)self)->unk2A14;
         TeamMarkMenu_MoveDown(self);
         TeamMarkMenu_Refresh(self);
-        if (old != *(s32 *)(self + 0x2A1C) + *(s32 *)(self + 0x2A14)) {
+        if (old != ((TeamMarkMenu *)self)->unk2A1C + ((TeamMarkMenu *)self)->unk2A14) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsPreviousTabPressed(0) != 0) {
@@ -385,11 +386,11 @@ void TeamMarkMenu_Confirm(void *arg0) {
 /* Moves one row up in the list of team marks. */
 s32 TeamMarkMenu_MoveUp(void *arg0) {
     s32 ret = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x2A1C) > 0 && M2C_FIELD(arg0, s32 *, 0x2A14) == 1) {
-        M2C_FIELD(arg0, s32 *, 0x2A1C)--;
+    if (((TeamMarkMenu *)arg0)->unk2A1C > 0 && ((TeamMarkMenu *)arg0)->unk2A14 == 1) {
+        ((TeamMarkMenu *)arg0)->unk2A1C--;
         ret = 1;
-    } else if (M2C_FIELD(arg0, s32 *, 0x2A14) > 0) {
-        M2C_FIELD(arg0, s32 *, 0x2A14)--;
+    } else if (((TeamMarkMenu *)arg0)->unk2A14 > 0) {
+        ((TeamMarkMenu *)arg0)->unk2A14--;
         ret = 1;
     }
     return ret;
@@ -398,18 +399,18 @@ s32 TeamMarkMenu_MoveUp(void *arg0) {
 extern u8 lbl_1_rodata_2F74[];
 /* Moves one row down in the list of team marks. */
 s32 TeamMarkMenu_MoveDown(void *arg0) {
-    s32 a = M2C_FIELD(arg0, s32 *, 0x2A14);
-    s32 b = M2C_FIELD(arg0, s32 *, 0x2A1C);
+    s32 a = ((TeamMarkMenu *)arg0)->unk2A14;
+    s32 b = ((TeamMarkMenu *)arg0)->unk2A1C;
     s32 ret = 0;
     u16 total = b + a;
     if (b + a == 18 && a == 11) {
         return 0;
     }
     if (b + 12 < 19 && a == 10) {
-        M2C_FIELD(arg0, s32 *, 0x2A1C)++;
+        ((TeamMarkMenu *)arg0)->unk2A1C++;
         ret = 1;
     } else if (total < 19) {
-        M2C_FIELD(arg0, s32 *, 0x2A14)++;
+        ((TeamMarkMenu *)arg0)->unk2A14++;
         ret = 1;
     }
     return ret;
@@ -715,7 +716,7 @@ u8 TeamMarkMenu_GetColor(void *arg0) {
 
 /* Works out which mark is in the place of the list where the cursor is. */
 u8 TeamMarkMenu_GetMarkAtCursor(void *arg0) {
-    return lbl_1_rodata_2F74[M2C_FIELD(arg0, s32 *, 0x2A1C) * 2 + M2C_FIELD(arg0, s32 *, 0x2A14) * 2 + M2C_FIELD(arg0, s32 *, 0x2A18)];
+    return lbl_1_rodata_2F74[((TeamMarkMenu *)arg0)->unk2A1C * 2 + ((TeamMarkMenu *)arg0)->unk2A14 * 2 + ((TeamMarkMenu *)arg0)->unk2A18];
 }
 
 #pragma cplusplus on
@@ -726,20 +727,20 @@ extern "C" void TeamMarkMenu_BuildPanels(u8 *arg0) {
     s32 base = Screen_GetLayer(arg0, 5);
     Math_ClearVec4(v);
     Layout_LoadPoint(v, 0x929, 0x40073680);
-    *(void **)(arg0 + 0x2A24) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
-    Pane_SetRoot(*(void **)(arg0 + 0x2A24), 0);
+    ((TeamMarkMenu *)arg0)->panel2A24 = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
+    Pane_SetRoot(((TeamMarkMenu *)arg0)->panel2A24, 0);
     (*(V46924 **)(arg0 + 0x2A24))->v3C(*(f32 *)(c + 0x110), *(f32 *)(c + 0x114));
-    Pane_SetPosXY(*(void **)(arg0 + 0x2A24), v[0], v[1]);
+    Pane_SetPosXY(((TeamMarkMenu *)arg0)->panel2A24, v[0], v[1]);
     Layout_LoadPoint(v, 0x929, 0x40073684);
-    *(void **)(arg0 + 0x2A28) = Screen_CreatePanel((void *)base, 0);
-    Pane_SetRoot(*(void **)(arg0 + 0x2A28), 0);
+    ((TeamMarkMenu *)arg0)->panel2A28 = Screen_CreatePanel((void *)base, 0);
+    Pane_SetRoot(((TeamMarkMenu *)arg0)->panel2A28, 0);
     (*(V46924 **)(arg0 + 0x2A28))->v3C(*(f32 *)(c + 0x118), *(f32 *)(c + 0x11C));
-    Pane_SetPosXY(*(void **)(arg0 + 0x2A28), v[0], v[1]);
+    Pane_SetPosXY(((TeamMarkMenu *)arg0)->panel2A28, v[0], v[1]);
     Layout_LoadPoint(v, 0x929, 0x40073688);
-    *(void **)(arg0 + 0x2A2C) = Screen_CreatePanel((void *)base, 1);
-    Pane_SetRoot(*(void **)(arg0 + 0x2A2C), 0);
+    ((TeamMarkMenu *)arg0)->panel2A2C = Screen_CreatePanel((void *)base, 1);
+    Pane_SetRoot(((TeamMarkMenu *)arg0)->panel2A2C, 0);
     (*(V46924 **)(arg0 + 0x2A2C))->v3C(*(f32 *)(c + 0x120), *(f32 *)(c + 0x124));
-    Pane_SetPosXY(*(void **)(arg0 + 0x2A2C), v[0], v[1]);
+    Pane_SetPosXY(((TeamMarkMenu *)arg0)->panel2A2C, v[0], v[1]);
 }
 #pragma cplusplus reset
 
@@ -748,11 +749,11 @@ void TeamMarkMenu_BuildHelp(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0x929, 0x400736D0);
-    M2C_FIELD(arg0, void **, 0x2A34) = HelpBox_New(Screen_GetLayer(arg0, 4), 0x100, 0x30);
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0x2A34), 0);
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x2A34), pos[0], pos[1]);
-    HelpBox_SetLines(M2C_FIELD(arg0, void **, 0x2A34), 1);
-    HelpBox_SetText(M2C_FIELD(arg0, void **, 0x2A34), Arrange_GetHelpText(0x15));
+    ((TeamMarkMenu *)arg0)->helpBox = HelpBox_New(Screen_GetLayer(arg0, 4), 0x100, 0x30);
+    Pane_SetRoot(((TeamMarkMenu *)arg0)->helpBox, 0);
+    Pane_SetPosXY(((TeamMarkMenu *)arg0)->helpBox, pos[0], pos[1]);
+    HelpBox_SetLines(((TeamMarkMenu *)arg0)->helpBox, 1);
+    HelpBox_SetText(((TeamMarkMenu *)arg0)->helpBox, Arrange_GetHelpText(0x15));
 }
 extern void Screen_EndSheet(void *);
 extern void Screen_ForgetChild(void *, void *);

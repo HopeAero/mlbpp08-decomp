@@ -32,6 +32,13 @@
 #include "game/match/game_root.h"
 #include "game/screen.h"
 
+/* Cursor Tree: 0x18 bytes. */
+typedef struct CursorTree {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    u8 pad8[0x10];
+} CursorTree;
+
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
 #endif
@@ -825,8 +832,8 @@ void fn_1_DAAE8(int* arg0, int arg1) { *arg0 = arg1; }
 
 /* Leaves the tree of chosen options empty. */
 void CursorTree_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((CursorTree *)arg0)->unk0 = 0;
+    ((CursorTree *)arg0)->unk4 = 0;
 }
 
 s32 CursorTree_Destroy(s32 arg0, int arg1);

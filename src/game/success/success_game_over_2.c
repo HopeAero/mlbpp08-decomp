@@ -22,6 +22,16 @@
 #include "engine/system/task.h"
 #include "game/match/hud/wind_panel.h"
 #include "game/screen.h"
+#include "game/success/success_char_make_data.h"
+
+/* Success Game Over: 0x84 bytes. */
+typedef struct SuccessGameOver {
+    u8 pad0[0x6C];
+    /* 6C */ s32 unk6C;
+    u8 pad70[0x10];
+    /* 80 */ u8 unk80;
+    u8 pad81[0x3];
+} SuccessGameOver;
 extern void SuccessCharMake_ListFormGroups(u8 *arg0);
 extern void *SuccessPage_CreateButton(void *, void *, void *, void *, void *);
 extern void SuccessCharMake_OpenPage(void *);
@@ -280,9 +290,9 @@ void *SuccessGameOver_Create(void *arg0, void *arg1) {
     self[0x78 / 4] = 0;
     *(f32 *)&self[0x7C / 4] = 1.0f;
     if (lbl_1_bss_BA58[0x2C48] == 1) {
-        ((u8 *)arg0)[0x80] = 0;
+        ((SuccessGameOver *)arg0)->unk80 = 0;
     } else {
-        ((u8 *)arg0)[0x80] = 1;
+        ((SuccessGameOver *)arg0)->unk80 = 1;
     }
     SuccessGameOver_SetStep(arg0, 0);
     SuccessGameOver_SetPicture(arg0, 0);
@@ -315,7 +325,7 @@ void* SuccessGameOver_Destroy(void* arg0, int arg1) {
 #pragma dont_inline on
 /* Takes the Game Over scene through its steps. */
 s32 SuccessGameOver_Update(void *arg0) {
-    switch (M2C_FIELD(arg0, s32 *, 0x6C)) {
+    switch (((SuccessGameOver *)arg0)->unk6C) {
     case 0:
         if (SuccessGameOver_IsFadeInDone()) {
             SuccessGameOver_SetStep(arg0, 1);
@@ -702,8 +712,8 @@ void *SuccessCharMake_Destroy(void *arg0, int arg1) {
 void SuccessCharMake_ForgetChild(void *arg0, void *arg1) {
     extern void *Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
-        if (Task_GetCaller() == M2C_FIELD(arg0, void **, 0x60)) {
-            M2C_FIELD(arg0, void **, 0x60) = 0;
+        if (Task_GetCaller() == ((SuccessCharMake *)arg0)->unk60) {
+            ((SuccessCharMake *)arg0)->unk60 = 0;
         }
     }
     UpdateTask_OnMessage(arg0, arg1);
@@ -758,7 +768,7 @@ s32 SuccessCharMake_StartEntry(void *arg0) {
         return 0;
     }
     SuccessCharMake_Build(arg0);
-    M2C_FIELD(arg0, void **, 0x60) = SuccessModel_Open(arg0, M2C_FIELD(arg0, s32 *, 0x6C), 0, lbl_1_bss_BA58);
+    ((SuccessCharMake *)arg0)->unk60 = SuccessModel_Open(arg0, ((SuccessCharMake *)arg0)->unk6C, 0, lbl_1_bss_BA58);
     SuccessCharMake_Slide(arg0, 1);
     return 1;
 }
@@ -767,7 +777,7 @@ s32 SuccessCharMake_StartEntry(void *arg0) {
 s32 SuccessCharMake_WaitEntry(void *arg0) {
     extern s32 SuccessModel_IsReady(void *);
     extern u32 SuccessCharMake_Slide(void *, s32);
-    if (M2C_FIELD(arg0, void **, 0x60) != 0 && SuccessModel_IsReady(M2C_FIELD(arg0, void **, 0x60)) == 0) {
+    if (((SuccessCharMake *)arg0)->unk60 != 0 && SuccessModel_IsReady(((SuccessCharMake *)arg0)->unk60) == 0) {
         return 0;
     }
     if (SuccessCharMake_Slide(arg0, 0) == 1) {
@@ -785,7 +795,7 @@ extern "C" s32 SuccessCharMake_UpdateUse(void *arg0) {
     extern void SuccessCharMake_FadePages(void *);
     extern void SuccessCharMake_BlinkArrows(void *);
     u8 r = SuccessCharMake_ReadButtons(arg0);
-    M2C_FIELD(arg0, s8 *, 0x24A) = r;
+    ((SuccessCharMake *)arg0)->unk24A = r;
     if ((s8)r != 0) {
         SuccessCharMake_Slide(arg0, -1);
         return 1;
@@ -804,7 +814,7 @@ s32 SuccessCharMake_WaitExit(void *arg0) {
     if (SuccessCharMake_Slide(arg0, 0) == 1) {
         return 0;
     }
-    if (M2C_FIELD(arg0, s8 *, 0x24A) > 0) {
+    if (((SuccessCharMake *)arg0)->unk24A > 0) {
         Fade_CoverWith(0x1E, 0, 0, 0);
         Sound_Post(0x409);
     }
@@ -815,12 +825,12 @@ s32 SuccessCharMake_WaitExit(void *arg0) {
 s32 SuccessCharMake_Close(void *arg0) {
     extern s32 gSuccessPhase;
     s32 v;
-    if (M2C_FIELD(arg0, s8 *, 0x24A) > 0 && Fade_IsRunning() != 0) {
+    if (((SuccessCharMake *)arg0)->unk24A > 0 && Fade_IsRunning() != 0) {
         return 0;
     }
     fn_800224D4(arg0, 1);
     v = 9;
-    if (M2C_FIELD(arg0, s8 *, 0x24A) > 0) {
+    if (((SuccessCharMake *)arg0)->unk24A > 0) {
         v = 0xC;
     }
     gSuccessPhase = v;
@@ -842,7 +852,7 @@ extern s32 SuccessCharMake_GoBack(void *);
 extern void SuccessCharMake_MoveCursor(void *, s32);
 /* Reads the buttons of the making of the player. */
 s32 SuccessCharMake_ReadButtons(void *arg0) {
-    if (*(u8 *)((u8 *)arg0 + 0x245) != 0) {
+    if (((SuccessCharMake *)arg0)->unk245 != 0) {
         return 0;
     }
     if (Input_IsAcceptPressed(0)) {

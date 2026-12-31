@@ -22,6 +22,20 @@
 #include "game/ui/batter_grade_row.h"
 #include "engine/system/task.h"
 #include "game/ui/stretch_frame.h"
+
+/* Life Batter Stats Menu: 0x3120 bytes. */
+typedef struct LifeBatterStatsMenu {
+    u8 pad0[0x3084];
+    /* 3084 */ s32 unk3084;
+    u8 pad3088[0x8];
+    /* 3090 */ f32 unk3090;
+    /* 3094 */ f32 unk3094;
+    u8 pad3098[0x8];
+    /* 30A0 */ f32 unk30A0;
+    u8 pad30A4[0xC];
+    /* 30B0 */ u8 unk30B0;
+    u8 pad30B1[0x6F];
+} LifeBatterStatsMenu;
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
@@ -138,11 +152,11 @@ class S425EA8 { public:
 extern "C" void LifeBatterStatsMenu_Update(u8 *self) {
     Screen_Update(self);
     if (Input_IsAcceptPressed(0)) {
-        if (self[0x30B0]) {
+        if (((LifeBatterStatsMenu *)self)->unk30B0) {
             if (ListCursor_GetIndex(self + 0x30B4) == 1) {
-                CursorFrame_SetStill((void *)(*(s32 *)(self + 0x3084)), 1);
+                CursorFrame_SetStill((void *)(((LifeBatterStatsMenu *)self)->unk3084), 1);
                 ((A425EA8 *)(self + 0x2F80))->v10(1);
-                self[0x30B0] = 0;
+                ((LifeBatterStatsMenu *)self)->unk30B0 = 0;
             } else {
                 (*(A425EA8 **)(self + 0x3084))->v10(0);
                 ((S425EA8 *)self)->msg((void *)0x15D, 0);
@@ -152,22 +166,22 @@ extern "C" void LifeBatterStatsMenu_Update(u8 *self) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
         }
     } else if (Input_IsCancelPressed(0)) {
-        if (self[0x30B0]) {
+        if (((LifeBatterStatsMenu *)self)->unk30B0) {
             ((S425EA8 *)self)->msg(LifeBattingStatsMenu_GetReturnScene(), 0);
             Screen_SetState(self, 7);
         } else {
             (*(A425EA8 **)(self + 0x3080))->v2C(1);
-            CursorFrame_SetStill((void *)(*(s32 *)(self + 0x3084)), 0);
+            CursorFrame_SetStill((void *)(((LifeBatterStatsMenu *)self)->unk3084), 0);
             ((A425EA8 *)(self + 0x2F80))->v10(0);
-            self[0x30B0] = 1;
+            ((LifeBatterStatsMenu *)self)->unk30B0 = 1;
         }
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     } else if (Input_IsLeftPressed(0)) {
-        if (self[0x30B0] && ListCursor_MoveLeft(self + 0x30B4)) {
+        if (((LifeBatterStatsMenu *)self)->unk30B0 && ListCursor_MoveLeft(self + 0x30B4)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0)) {
-        if (self[0x30B0] && ListCursor_MoveRight(self + 0x30B4)) {
+        if (((LifeBatterStatsMenu *)self)->unk30B0 && ListCursor_MoveRight(self + 0x30B4)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     }
@@ -275,8 +289,8 @@ void *Vec2_InitZero(void *arg0) {
 
 /* Puts the cursor of the second page of a batter's statistics on the chosen option. */
 void LifeBatterStatsMenu_PlaceCursor(u8 *arg0) {
-    f32 ofs = *(f32 *)(arg0 + 0x30A0) * (f32)ListCursor_GetIndex(arg0 + 0x30B4);
-    Pane_SetPosXY(*(void **)(arg0 + 0x3084), *(f32 *)(arg0 + 0x3090) + ofs, *(f32 *)(arg0 + 0x3094));
+    f32 ofs = ((LifeBatterStatsMenu *)arg0)->unk30A0 * (f32)ListCursor_GetIndex(arg0 + 0x30B4);
+    Pane_SetPosXY(*(void **)(arg0 + 0x3084), ((LifeBatterStatsMenu *)arg0)->unk3090 + ofs, ((LifeBatterStatsMenu *)arg0)->unk3094);
 }
 
 /* Creates the screen of batting statistics. */

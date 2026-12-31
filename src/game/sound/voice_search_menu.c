@@ -33,6 +33,7 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/arrange/logo_text_menu.h"
 #include "game/edit/looks_editor.h"
+#include "game/sound/voice_search_menu_data.h"
 extern u16 VoiceSearchMenu_GetKeyAt(void *, int, int);
 
 extern void *MenuScreen_Destroy(void *, s32);
@@ -457,7 +458,7 @@ void VoiceSearchMenu_LoadFiles(void *arg0) {
 void VoiceSearchMenu_Build(void *arg0) {
     void *p;
     MenuScreen_Build(arg0);
-    p = *(void **)((char *)arg0 + 0x2938);
+    p = ((VoiceSearchMenu *)arg0)->unk2938;
     if (p != 0) {
         Screen_AttachNode(fn_1_CC724(arg0), p);
     }
@@ -498,7 +499,7 @@ s32 VoiceSearchMenu_MoveUp(u8 *);
 s32 VoiceSearchMenu_MoveDown(u8 *);
 void VoiceSearchMenu_Update(void *arg0) {
     Screen_Update(arg0);
-    switch (*(s32 *)((char *)arg0 + 0x2948)) {
+    switch (((VoiceSearchMenu *)arg0)->unk2948) {
     case 0:
         VoiceSearchMenu_UpdateButtons(arg0);
         break;
@@ -723,11 +724,11 @@ s32 VoiceSearchMenu_MoveUp(u8 *arg0) {
     s32 r = 0;
     VoiceSearchMenu_GetCursorIndex(arg0);
     do {
-        if (VoiceSearchMenu_CanScrollUp(arg0) != 0 && *(s32 *)(arg0 + 0x3708) == 1) {
-            *(s32 *)(arg0 + 0x370C) -= 1;
+        if (VoiceSearchMenu_CanScrollUp(arg0) != 0 && ((VoiceSearchMenu *)arg0)->unk3708 == 1) {
+            ((VoiceSearchMenu *)arg0)->unk370C -= 1;
             r = 1;
-        } else if (*(s32 *)(arg0 + 0x3708) > 0) {
-            *(s32 *)(arg0 + 0x3708) -= 1;
+        } else if (((VoiceSearchMenu *)arg0)->unk3708 > 0) {
+            ((VoiceSearchMenu *)arg0)->unk3708 -= 1;
             r = 1;
         }
     } while (((u32 (*)(u8 *))VoiceSearchMenu_GetCursorKey)(arg0) == 0xFEFE);
@@ -742,18 +743,18 @@ s32 VoiceSearchMenu_MoveDown(u8 *arg0) {
     u16 sum;
     s32 cur;
     r = 0;
-    sum = *(s32 *)(arg0 + 0x370C) + *(s32 *)(arg0 + 0x3708);
+    sum = ((VoiceSearchMenu *)arg0)->unk370C + ((VoiceSearchMenu *)arg0)->unk3708;
     last = VoiceSearchMenu_CountMatches(arg0) - 1;
     cur = (s32)VoiceSearchMenu_GetCursorIndex(arg0);
-    if (cur == last && *(s32 *)(arg0 + 0x3708) == 7) {
+    if (cur == last && ((VoiceSearchMenu *)arg0)->unk3708 == 7) {
         return 0;
     }
     do {
-        if (VoiceSearchMenu_CanScrollDown(arg0) != 0 && *(s32 *)(arg0 + 0x3708) == 6) {
-            *(s32 *)(arg0 + 0x370C) += 1;
+        if (VoiceSearchMenu_CanScrollDown(arg0) != 0 && ((VoiceSearchMenu *)arg0)->unk3708 == 6) {
+            ((VoiceSearchMenu *)arg0)->unk370C += 1;
             r = 1;
         } else if (sum < VoiceSearchMenu_CountMatches(arg0) - 1) {
-            *(s32 *)(arg0 + 0x3708) += 1;
+            ((VoiceSearchMenu *)arg0)->unk3708 += 1;
             r = 1;
         }
     } while (((u32 (*)(void *))VoiceSearchMenu_GetCursorKey)(arg0) == 0xFEFE);
@@ -765,20 +766,20 @@ s32 VoiceSearchMenu_MoveDown(u8 *arg0) {
 extern "C" void VoiceSearchMenu_ConfirmTyped(void *arg0) {
     void *p;
     (*(VObj2777 **)((u8 *)arg0 + 0x3100))->vf10(1);
-    if (YesNoWindow_IsWaiting(*(void **)((u8 *)arg0 + 0x3100)) == 0) {
-        if (YesNoWindow_ReadAnswer(*(void **)((u8 *)arg0 + 0x3100)) != 0) {
+    if (YesNoWindow_IsWaiting(((VoiceSearchMenu *)arg0)->unk3100) == 0) {
+        if (YesNoWindow_ReadAnswer(((VoiceSearchMenu *)arg0)->unk3100) != 0) {
             if (((VObj270154 *)arg0)->vfB8(0) != 0) {
-                **(s32 **)((u8 *)arg0 + 0x2940) = *(s32 *)((u8 *)arg0 + 0x2944);
-                ((u8 *)arg0)[0x293C] = 1;
+                **(s32 **)((u8 *)arg0 + 0x2940) = ((VoiceSearchMenu *)arg0)->unk2944;
+                ((VoiceSearchMenu *)arg0)->unk293C = 1;
                 Screen_SetState(arg0, 7);
             }
-            p = Voice_GetNameText(*(s32 *)((u8 *)arg0 + 0x2944));
+            p = Voice_GetNameText(((VoiceSearchMenu *)arg0)->unk2944);
             if (p != 0) {
                 (*(VObj270154b **)((u8 *)arg0 + 0x2BE0))->vf40(p);
             }
         } else {
-            *(s32 *)((u8 *)arg0 + 0x2948) = 2;
-            StretchFrame_SetStill(*(void **)((u8 *)arg0 + 0x294C), 0);
+            ((VoiceSearchMenu *)arg0)->unk2948 = 2;
+            StretchFrame_SetStill(((VoiceSearchMenu *)arg0)->unk294C, 0);
             VoiceSearchMenu_RefreshStep(arg0);
         }
     }
@@ -788,20 +789,20 @@ extern "C" void VoiceSearchMenu_ConfirmTyped(void *arg0) {
 extern "C" void VoiceSearchMenu_ConfirmChoice(void *arg0) {
     void *p;
     (*(VObj2777 **)((u8 *)arg0 + 0x3100))->vf10(1);
-    if (YesNoWindow_IsWaiting(*(void **)((u8 *)arg0 + 0x3100)) == 0) {
-        if (YesNoWindow_ReadAnswer(*(void **)((u8 *)arg0 + 0x3100)) != 0) {
+    if (YesNoWindow_IsWaiting(((VoiceSearchMenu *)arg0)->unk3100) == 0) {
+        if (YesNoWindow_ReadAnswer(((VoiceSearchMenu *)arg0)->unk3100) != 0) {
             if (((VObj270154 *)arg0)->vfB8(0) != 0) {
-                **(s32 **)((u8 *)arg0 + 0x2940) = *(s32 *)((u8 *)arg0 + 0x2944);
-                ((u8 *)arg0)[0x293C] = 1;
+                **(s32 **)((u8 *)arg0 + 0x2940) = ((VoiceSearchMenu *)arg0)->unk2944;
+                ((VoiceSearchMenu *)arg0)->unk293C = 1;
                 Screen_SetState(arg0, 7);
             }
-            p = Voice_GetNameText(*(s32 *)((u8 *)arg0 + 0x2944));
+            p = Voice_GetNameText(((VoiceSearchMenu *)arg0)->unk2944);
             if (p != 0) {
                 (*(VObj270154b **)((u8 *)arg0 + 0x2BE0))->vf40(p);
             }
         } else {
-            *(s32 *)((u8 *)arg0 + 0x2948) = 2;
-            StretchFrame_SetStill(*(void **)((u8 *)arg0 + 0x294C), 0);
+            ((VoiceSearchMenu *)arg0)->unk2948 = 2;
+            StretchFrame_SetStill(((VoiceSearchMenu *)arg0)->unk294C, 0);
             VoiceSearchMenu_RefreshStep(arg0);
         }
     }
@@ -818,23 +819,23 @@ extern "C" u16 VoiceSearchMenu_GetLastMatch(void *);
 extern "C" u16 VoiceSearchMenu_GetFirstMatch(void *);
 
 extern "C" s32 VoiceSearchMenu_CanScrollUp(u8 *arg0) {
-    return *(s32 *)(arg0 + 0x370C) > 0;
+    return ((VoiceSearchMenu *)arg0)->unk370C > 0;
 }
 
 extern "C" u32 VoiceSearchMenu_CanScrollDown(u8 *arg0) {
     VoiceSearchMenu_GetLastMatch(arg0);
     VoiceSearchMenu_GetFirstMatch(arg0);
-    return *(u32 *)(arg0 + 0x370C) + 8 < *(u32 *)(arg0 + 0x3714);
+    return (u32)((VoiceSearchMenu *)arg0)->unk370C + 8 < (u32)((VoiceSearchMenu *)arg0)->unk3714;
 }
 
 extern "C" void *VoiceSearchMenu_GetCursorIndex(u8 *arg0) {
-    return (void *)(*(s32 *)(arg0 + 0x3708) + *(s32 *)(arg0 + 0x370C));
+    return (void *)(((VoiceSearchMenu *)arg0)->unk3708 + ((VoiceSearchMenu *)arg0)->unk370C);
 }
 
 extern "C" s32 VoiceSearchMenu_CountMatches(u8 *arg0) {
     VoiceSearchMenu_GetLastMatch(arg0);
     VoiceSearchMenu_GetFirstMatch(arg0);
-    return *(s32 *)(arg0 + 0x3714);
+    return ((VoiceSearchMenu *)arg0)->unk3714;
 }
 
 #pragma cplusplus reset
@@ -845,9 +846,9 @@ u32 VoiceSearchMenu_GetCursorKey(u8 *arg0) { return Voice_GetGeneralNameKey(Voic
 extern "C" void YesNoWindow_Open(void *, s32, s32);
 extern "C" void VoiceSearchMenu_AskChoice(u8 *arg0) {
     (*(VObj2777 **)(arg0 + 0x3100))->vf10(0);
-    YesNoWindow_Open(*(void **)(arg0 + 0x3100), 0, 0);
-    *(s32 *)(arg0 + 0x2948) = 4;
-    StretchFrame_SetStill(*(void **)(arg0 + 0x294C), 1);
+    YesNoWindow_Open(((VoiceSearchMenu *)arg0)->unk3100, 0, 0);
+    ((VoiceSearchMenu *)arg0)->unk2948 = 4;
+    StretchFrame_SetStill(((VoiceSearchMenu *)arg0)->unk294C, 1);
     (*(VObj2777 **)(arg0 + 0x2950))->vf10(0);
 }
 #pragma cplusplus reset
@@ -867,10 +868,10 @@ extern "C" void VoiceSearchMenu_WaitNotFound(void *p) {
 }
 
 extern "C" void VoiceSearchMenu_ShowNotFound(u8 *arg0) {
-    MessageWindow_Open(*(void **)(arg0 + 0x3104), 1, 1);
+    MessageWindow_Open(((VoiceSearchMenu *)arg0)->unk3104, 1, 1);
     (*(VObj2777 **)(arg0 + 0x3104))->vf10(1);
-    *(s32 *)(arg0 + 0x2948) = 5;
-    StretchFrame_SetStill(*(void **)(arg0 + 0x294C), 1);
+    ((VoiceSearchMenu *)arg0)->unk2948 = 5;
+    StretchFrame_SetStill(((VoiceSearchMenu *)arg0)->unk294C, 1);
     (*(VObj2777 **)(arg0 + 0x2950))->vf10(0);
 }
 
@@ -1407,28 +1408,28 @@ void MessageWindow_SetKeepsOpen(u8 *arg0, u8 arg1) {
 void VoiceSearchMenu_BuildNotFoundMessage(u8 *arg0) {
     s32 half = Layout_GetWidth() / 2;
     void *p = MessageWindow_New((void *)Screen_GetLayer(arg0, 0xD), 1, 5);
-    *(void **)(arg0 + 0x3104) = p;
+    ((VoiceSearchMenu *)arg0)->unk3104 = p;
     Pane_SetRoot(p, 0);
-    Pane_SetPosXY(*(void **)(arg0 + 0x3104), (f32)half, 240.0f);
-    MessageWindow_SetText(*(void **)(arg0 + 0x3104), VoiceMenu_GetHelpText(9), 1);
+    Pane_SetPosXY(((VoiceSearchMenu *)arg0)->unk3104, (f32)half, 240.0f);
+    MessageWindow_SetText(((VoiceSearchMenu *)arg0)->unk3104, VoiceMenu_GetHelpText(9), 1);
 }
 
 s32 VoiceSearchMenu_MoveKeyCursor(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)(arg0 + 0x2BF0) += arg1;
-    *(s32 *)(arg0 + 0x2BF4) += arg2;
-    if (*(s32 *)(arg0 + 0x2BF4) < 0) {
-        *(s32 *)(arg0 + 0x2BF4) = 0;
+    ((VoiceSearchMenu *)arg0)->unk2BF0 += arg1;
+    ((VoiceSearchMenu *)arg0)->unk2BF4 += arg2;
+    if (((VoiceSearchMenu *)arg0)->unk2BF4 < 0) {
+        ((VoiceSearchMenu *)arg0)->unk2BF4 = 0;
         return 1;
-    } else if (*(s32 *)(arg0 + 0x2BF4) > 2) {
-        *(s32 *)(arg0 + 0x2BF4) = 2;
+    } else if (((VoiceSearchMenu *)arg0)->unk2BF4 > 2) {
+        ((VoiceSearchMenu *)arg0)->unk2BF4 = 2;
         return 1;
     }
-    if (*(s32 *)(arg0 + 0x2BF0) < 0) {
-        *(s32 *)(arg0 + 0x2BF0) = 9;
-    } else if (*(s32 *)(arg0 + 0x2BF0) > 9) {
-        *(s32 *)(arg0 + 0x2BF0) = 0;
+    if (((VoiceSearchMenu *)arg0)->unk2BF0 < 0) {
+        ((VoiceSearchMenu *)arg0)->unk2BF0 = 9;
+    } else if (((VoiceSearchMenu *)arg0)->unk2BF0 > 9) {
+        ((VoiceSearchMenu *)arg0)->unk2BF0 = 0;
     }
-    if (VoiceSearchMenu_GetKeyAt(arg0, *(s32 *)(arg0 + 0x2BF0), *(s32 *)(arg0 + 0x2BF4)) == 0x70) {
+    if (VoiceSearchMenu_GetKeyAt(arg0, ((VoiceSearchMenu *)arg0)->unk2BF0, ((VoiceSearchMenu *)arg0)->unk2BF4) == 0x70) {
         return VoiceSearchMenu_MoveKeyCursor(arg0, arg1, arg2);
     }
     return 0;
@@ -1437,7 +1438,7 @@ s32 VoiceSearchMenu_MoveKeyCursor(u8 *arg0, s32 arg1, s32 arg2) {
 u16 VoiceSearchMenu_GetKeyAt(void *, int, int);
 #pragma dont_inline on
 u16 VoiceSearchMenu_GetCursorKeyLetter(void *arg0) {
-    return VoiceSearchMenu_GetKeyAt(arg0, *(int *)((char *)arg0 + 0x2bf0), *(int *)((char *)arg0 + 0x2bf4));
+    return VoiceSearchMenu_GetKeyAt(arg0, ((VoiceSearchMenu *)arg0)->unk2BF0, ((VoiceSearchMenu *)arg0)->unk2BF4);
 }
 #pragma dont_inline reset
 
@@ -1456,30 +1457,30 @@ u16 VoiceSearchMenu_GetKeyAt(void *arg0, int arg1, int arg2) {
 void VoiceSearchMenu_TypeKey(void *arg0) {
     s_typed_27064C[0] = VoiceSearchMenu_GetCursorKeyLetter(arg0) & 0x1FFF;
     s_typed_27064C[1] = 0xFFFF;
-    TextField_TypeChar(*(int *)((char *)arg0 + 0x2bf8));
+    TextField_TypeChar(((VoiceSearchMenu *)arg0)->unk2BF8);
     VoiceSearchMenu_RefreshStep(arg0);
     Sound_PlayEffect(Engine_GetSound(), 0x1001);
-    *(int *)((char *)arg0 + 0x2944) = 0;
+    ((VoiceSearchMenu *)arg0)->unk2944 = 0;
 }
 
 void VoiceSearchMenu_EraseLetter(void *arg0) {
-    int n = TextField_GetCursor((void *)(*(int *)((char *)arg0 + 0x2bf8)));
+    int n = TextField_GetCursor((void *)(((VoiceSearchMenu *)arg0)->unk2BF8));
     if (n > 0) {
-        TextField_GetChars((void *)(*(int *)((char *)arg0 + 0x2bf8)));
+        TextField_GetChars((void *)(((VoiceSearchMenu *)arg0)->unk2BF8));
         if (Text_GetEndLength() == 0x14) {
-            TextField_EraseAt((void *)(*(int *)((char *)arg0 + 0x2bf8)), n);
+            TextField_EraseAt((void *)(((VoiceSearchMenu *)arg0)->unk2BF8), n);
         } else {
-            TextField_EraseAt((void *)(*(int *)((char *)arg0 + 0x2bf8)), n);
-            TextField_CursorLeft((void *)(*(int *)((char *)arg0 + 0x2bf8)));
+            TextField_EraseAt((void *)(((VoiceSearchMenu *)arg0)->unk2BF8), n);
+            TextField_CursorLeft((void *)(((VoiceSearchMenu *)arg0)->unk2BF8));
         }
         VoiceSearchMenu_RefreshStep(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     }
-    *(int *)((char *)arg0 + 0x2944) = 0;
+    ((VoiceSearchMenu *)arg0)->unk2944 = 0;
 }
 
 int VoiceSearchMenu_IsFieldEmpty(void *__restrict arg0) {
-    return !TextField_GetCursor((void *)(*(int *)((char *)arg0 + 0x2bf8)));
+    return !TextField_GetCursor((void *)(((VoiceSearchMenu *)arg0)->unk2BF8));
 }
 #pragma use_lmw_stmw on
 #pragma function_align 4
@@ -1488,7 +1489,7 @@ s32 VoiceSearchMenu_FindTypedName(u8 *arg0, s32 *out) {
     s32 found = 0;
     u32 exact = 0;
     s32 first = 0;
-    u16 *name = ((u16 *(*)(s32))TextField_GetChars)(*(s32 *)(arg0 + 0x2BF8));
+    u16 *name = ((u16 *(*)(s32))TextField_GetChars)(((VoiceSearchMenu *)arg0)->unk2BF8);
     s32 len = Text_GetEndLength();
     s32 n = Voice_CountGeneralNames();
     u16 head = name[0];
@@ -1530,18 +1531,18 @@ s32 VoiceSearchMenu_FindTypedName(u8 *arg0, s32 *out) {
         }
     }
     if (found && out != 0) {
-        *(s32 *)(arg0 + 0x2944) = first;
+        ((VoiceSearchMenu *)arg0)->unk2944 = first;
         *out = Voice_GetGeneralNameKey((void *)first);
     }
     if (cnt > 1) found = 0;
-    *(s32 *)(arg0 + 0x3714) = cnt;
+    ((VoiceSearchMenu *)arg0)->unk3714 = cnt;
     return found;
 }
 #pragma use_lmw_stmw reset
 #pragma function_align reset
 /* Finds the first recorded name that starts like the typed text. */
 u16 VoiceSearchMenu_GetFirstMatch(void *__restrict arg0) {
-    u16 *s = ((u16 *(*)(int))TextField_GetChars)(*(s32 *)((u8 *)arg0 + 0x2BF8));
+    u16 *s = ((u16 *(*)(int))TextField_GetChars)(((VoiceSearchMenu *)arg0)->unk2BF8);
     s32 len = Text_GetEndLength();
     s32 n = Voice_CountGeneralNames();
     u16 key = s[0];
@@ -1584,7 +1585,7 @@ u16 VoiceSearchMenu_GetFirstMatch(void *__restrict arg0) {
 u16 VoiceSearchMenu_GetLastMatch(void *__restrict arg0) {
     s32 count;
     u16 result = 0;
-    u16 *list = ((u16 *(*)(s32))TextField_GetChars)(*(s32 *)((u8 *)arg0 + 0x2BF8));
+    u16 *list = ((u16 *(*)(s32))TextField_GetChars)(((VoiceSearchMenu *)arg0)->unk2BF8);
     s32 n;
     u16 key;
     s32 i;
@@ -1631,24 +1632,24 @@ u16 VoiceSearchMenu_GetLastMatch(void *__restrict arg0) {
 }
 #pragma optimize_for_size reset
 void VoiceSearchMenu_FindFirstMatch(void *arg0) {
-    TextField_GetChars((void *)(*(int *)((char *)arg0 + 0x2bf8)));
+    TextField_GetChars((void *)(((VoiceSearchMenu *)arg0)->unk2BF8));
     VoiceSearchMenu_GetFirstMatch(arg0);
 }
 
 s32 VoiceSearchMenu_HasMatches(u8 *arg0) {
     VoiceSearchMenu_FindFirstMatch(arg0);
-    return *(s32 *)(arg0 + 0x3714) > 0;
+    return ((VoiceSearchMenu *)arg0)->unk3714 > 0;
 }
 
 /* Puts the list of recorded names back at its start after a new search. */
 void VoiceSearchMenu_ResetList(u8 *arg0) {
     VoiceSearchMenu_FindFirstMatch(arg0);
     if (Voice_CountPlayerNames() > 8) {
-        *(s32 *)(arg0 + 0x370C) = 0;
-        *(s32 *)(arg0 + 0x3708) = 0;
+        ((VoiceSearchMenu *)arg0)->unk370C = 0;
+        ((VoiceSearchMenu *)arg0)->unk3708 = 0;
     } else {
-        *(s32 *)(arg0 + 0x370C) = Voice_CountPlayerNames() - 8;
-        *(s32 *)(arg0 + 0x3708) = 8 - Voice_CountPlayerNames();
+        ((VoiceSearchMenu *)arg0)->unk370C = Voice_CountPlayerNames() - 8;
+        ((VoiceSearchMenu *)arg0)->unk3708 = 8 - Voice_CountPlayerNames();
     }
     VoiceSearchMenu_RefreshStep(arg0);
 }

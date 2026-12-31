@@ -17,6 +17,13 @@
 #include "engine/2d/picture_group.h"
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/ui/batter_grade_row.h"
+
+/* Quick Turn Menu: 0xEC bytes. */
+typedef struct QuickTurnMenu {
+    u8 pad0[0x44];
+    /* 44 */ s32 unk44;
+    u8 pad48[0xA4];
+} QuickTurnMenu;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -174,7 +181,7 @@ extern "C" void QuickTurnMenu_Update(void *arg0) {
 
 void QuickTurnMenu_SetStep(void *arg0, s32 arg1) {
     Unk1443E8 tbl[1];
-    *(s32 *)((u8 *)arg0 + 0x44) = arg1;
+    ((QuickTurnMenu *)arg0)->unk44 = arg1;
     tbl[0] = ((Unk1443E8 *)lbl_1_data_1443E8)[arg1];
     QuickTurnMenu_CopyStep(arg0, tbl);
 }

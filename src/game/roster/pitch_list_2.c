@@ -15,6 +15,15 @@
 #include "engine/math/math.h"
 #include "game/screen.h"
 #include "game/system/mode_checks_and_memory.h"
+
+/* Pitch Count: 0x160 bytes. */
+typedef struct PitchCount {
+    u8 pad0[0x14C];
+    /* 14C */ f32 unk14C;
+    u8 pad150[0x4];
+    /* 154 */ f32 unk154;
+    u8 pad158[0x8];
+} PitchCount;
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -333,8 +342,8 @@ extern "C" void *PitchCount_Destroy(void *arg0, int arg1) {
 void PitchCount_UpdatePlace(u8 *arg0) {
     u8 mode = gAtBat[0x375D8];
     if ((u8)(mode + 0xFF) <= 1) {
-        Pane_SetX(arg0 + 0x40, *(f32 *)(arg0 + 0x14C));
-        Pane_SetY(arg0 + 0x40, *(f32 *)(arg0 + 0x154));
+        Pane_SetX(arg0 + 0x40, ((PitchCount *)arg0)->unk14C);
+        Pane_SetY(arg0 + 0x40, ((PitchCount *)arg0)->unk154);
     } else {
         Pane_SetX(arg0 + 0x40, *(f32 *)(arg0 + ((MatchState *)gMatch)->leftBatter * 4 + 0x14C));
         Pane_SetY(arg0 + 0x40, *(f32 *)(arg0 + ((MatchState *)gMatch)->leftBatter * 4 + 0x154));

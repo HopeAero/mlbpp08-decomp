@@ -17,6 +17,7 @@
 #include "game/success/success_item.h"
 #include "game/success/success_settings.h"
 #include "game/match/at_bat/broken_bat.h"
+#include "game/success/success_boost_menu_data.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -313,7 +314,7 @@ u32 SuccessBoostMenu_IsOffered(u8 * p, s32 id) {
 #pragma opt_loop_invariants reset
 /* Sorts the six pages. */
 void SuccessBoostMenu_SortPages(u8 *p) {
-    s32 saved = *(s8 *)(p + 0x74);
+    s32 saved = ((SuccessBoostMenu *)p)->unk74;
     s32 i;
 
     for (i = 0; i < 6; i++) {
@@ -338,9 +339,9 @@ void SuccessBoostMenu_SortPage(u8 *p, s32 side) {
     entry = block;
 
     p[0x74] = side;
-    *(u32 *)(p + 0x81C) = 0;
-    *(u32 *)(p + 0x820) = 0;
-    *(u32 *)(p + 0x824) = 0;
+    ((SuccessBoostMenu *)p)->unk81C = 0;
+    ((SuccessBoostMenu *)p)->unk820 = 0;
+    ((SuccessBoostMenu *)p)->unk824 = 0;
     for (i = 0; i < *(s8 *)(countBase + 0x816); i++, entry++) {
         s32 slot = SuccessBoostMenu_TakeNextSorted(p, side, index);
         if (slot < 0) {
@@ -1862,16 +1863,16 @@ void SuccessBoostMenu_RaisePitch(u8 *arg0, s32 slot, s32 id) {
 
 /* Scrolls the list so that the same ability stays under the cursor. */
 void SuccessBoostMenu_ScrollToAbility(void *arg0, s32 arg1) {
-    s32 saved = *(s8 *)((u8 *)arg0 + *(s8 *)((u8 *)arg0 + 0x74) + 0x1B8);
+    s32 saved = *(s8 *)((u8 *)arg0 + ((SuccessBoostMenu *)arg0)->unk74 + 0x1B8);
     s32 i;
-    for (i = 0; i < *(s8 *)((u8 *)arg0 + *(s8 *)((u8 *)arg0 + 0x74) + 0x816); i++) {
-        *(s8 *)((u8 *)arg0 + *(s8 *)((u8 *)arg0 + 0x74) + 0x1B8) = i;
-        if (arg1 == SuccessBoostMenu_GetAbility(arg0, *(s8 *)((u8 *)arg0 + 0x1C4))) {
+    for (i = 0; i < *(s8 *)((u8 *)arg0 + ((SuccessBoostMenu *)arg0)->unk74 + 0x816); i++) {
+        *(s8 *)((u8 *)arg0 + ((SuccessBoostMenu *)arg0)->unk74 + 0x1B8) = i;
+        if (arg1 == SuccessBoostMenu_GetAbility(arg0, ((SuccessBoostMenu *)arg0)->unk1C4)) {
             break;
         }
     }
-    if (i >= *(s8 *)((u8 *)arg0 + *(s8 *)((u8 *)arg0 + 0x74) + 0x816)) {
-        *(s8 *)((u8 *)arg0 + *(s8 *)((u8 *)arg0 + 0x74) + 0x1B8) = saved;
+    if (i >= *(s8 *)((u8 *)arg0 + ((SuccessBoostMenu *)arg0)->unk74 + 0x816)) {
+        *(s8 *)((u8 *)arg0 + ((SuccessBoostMenu *)arg0)->unk74 + 0x1B8) = saved;
     }
 }
 

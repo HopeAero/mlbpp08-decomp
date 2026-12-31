@@ -28,6 +28,17 @@
 #include "game/season/ui/injury_report_list.h"
 #include "game/season/ui/season_screen.h"
 #include "game/season/ui/trade_report_list.h"
+
+/* Season Roster News Menu: 0x2BE0 bytes. */
+typedef struct SeasonRosterNewsMenu {
+    u8 pad0[0x2BA4];
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ s32 unk2BA8;
+    u8 pad2BAC[0x24];
+    /* 2BD0 */ void *unk2BD0;
+    /* 2BD4 */ u8 unk2BD4;
+    u8 pad2BD5[0xB];
+} SeasonRosterNewsMenu;
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
@@ -385,20 +396,20 @@ extern "C" void SeasonRosterNewsMenu_Release(void *arg0) {
 /* Starts the entrance to the roster news display. */
 extern "C" void SeasonRosterNewsMenu_StartEnter(void *arg0) {
     fn_1_14348(arg0);
-    ((Unk56093C **)((u8 *)arg0 + 0x2BAC))[*(s32 *)((u8 *)arg0 + 0x2BA8)]->vf10(0);
+    ((Unk56093C **)((u8 *)arg0 + 0x2BAC))[((SeasonRosterNewsMenu *)arg0)->unk2BA8]->vf10(0);
 }
 
 #pragma cplusplus on
 extern "C" void SeasonRosterNewsMenu_Refresh(void *arg0) {
     SeasonScreen_Refresh(arg0);
-    ((Unk56093C **)((u8 *)arg0 + 0x2BAC))[*(s32 *)((u8 *)arg0 + 0x2BA8)]->vf10(1);
+    ((Unk56093C **)((u8 *)arg0 + 0x2BAC))[((SeasonRosterNewsMenu *)arg0)->unk2BA8]->vf10(1);
 }
 #pragma cplusplus reset
 
 /* Starts leaving the roster news display. */
 extern "C" void SeasonRosterNewsMenu_StartLeave(void *arg0) {
     fn_1_17308(arg0);
-    ((Unk56093C **)((u8 *)arg0 + 0x2BAC))[*(s32 *)((u8 *)arg0 + 0x2BA8)]->vf10(0);
+    ((Unk56093C **)((u8 *)arg0 + 0x2BAC))[((SeasonRosterNewsMenu *)arg0)->unk2BA8]->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -437,7 +448,7 @@ __declspec(section ".rodata") static struct TT56E710 screenSteps56E = { { { 0, -
 void SeasonRosterNewsMenu_SetStep(void *arg0, int arg1) {
     struct TT56E710 tbl;
     struct T56E710 sel;
-    *(s32 *)((char *)arg0 + 0x2BA4) = arg1;
+    ((SeasonRosterNewsMenu *)arg0)->unk2BA4 = arg1;
     tbl = screenSteps56E;
     sel = tbl.t[arg1];
     SeasonRosterNewsMenu_InstallStepMethod(arg0, &sel);
@@ -462,7 +473,7 @@ extern "C" void SeasonRosterNewsMenu_HandleListInput(u8 *self) {
     s32 n;
     s32 i;
     if (CUR->v64() == 0) {
-        if (((s32 (*)(void *))TeamPicker_HandleInput)(*(void **)(self + 0x2bd0))) {
+        if (((s32 (*)(void *))TeamPicker_HandleInput)(((SeasonRosterNewsMenu *)self)->unk2BD0)) {
             ((void (*)(void *, s32))SeasonRosterNewsMenu_SetNewsListFocus)(self, 1);
             SeasonRosterNewsMenu_SetStep(self, 3);
         } else if (CUR->v38()) {
@@ -476,11 +487,11 @@ extern "C" void SeasonRosterNewsMenu_HandleListInput(u8 *self) {
             }
         } else if (Input_IsAcceptPressed(0)) {
             n = ((s32 (*)(void *))TabbedScrollList_GetHeaderIndex)(CUR);
-            if (n != *(s32 *)(self + 0x2ba8)) {
+            if (n != ((SeasonRosterNewsMenu *)self)->unk2BA8) {
                 for (i = 0; i < 3; i++) {
                     ((void (*)(void *, s32))TabbedScrollList_SetHeaderIndex)(((T56E7FC *)self)->o[i], n);
                 }
-                *(s32 *)(self + 0x2ba8) = n;
+                ((SeasonRosterNewsMenu *)self)->unk2BA8 = n;
                 SeasonRosterNewsMenu_SetStep(self, 1);
                 Sound_PlayEffect(Engine_GetSound(), 0x100e);
             }
@@ -509,7 +520,7 @@ void SeasonRosterNewsMenu_StartTabSlide(void *arg0) {
     void **p;
     int i;
     v = 1;
-    if (*(unsigned char *)((char *)arg0 + 0x2BD4) != 0) {
+    if (((SeasonRosterNewsMenu *)arg0)->unk2BD4 != 0) {
         v = 2;
     }
     Screen_GetTransitions(arg0);
@@ -530,13 +541,13 @@ void SeasonRosterNewsMenu_StartTabSlide(void *arg0) {
 void SeasonRosterNewsMenu_UpdateTabSlide(void *arg0) {
     SlideGroup_Update(Screen_GetTransitions(arg0));
     if (SlideGroup_IsOver(Screen_GetTransitions(arg0))) {
-        if (*(unsigned char *)((char *)arg0 + 0x2BD4) != 0) {
+        if (((SeasonRosterNewsMenu *)arg0)->unk2BD4 != 0) {
             SeasonRosterNewsMenu_SetStep(arg0, 1);
-            *(unsigned char *)((char *)arg0 + 0x2BD4) = 0;
+            ((SeasonRosterNewsMenu *)arg0)->unk2BD4 = 0;
             SeasonRosterNewsMenu_ShowCurrentTab(arg0);
         } else {
             SeasonRosterNewsMenu_SetStep(arg0, 0);
-            *(unsigned char *)((char *)arg0 + 0x2BD4) = 1;
+            ((SeasonRosterNewsMenu *)arg0)->unk2BD4 = 1;
             SeasonRosterNewsMenu_SetNewsListFocus(arg0, (void *)0);
         }
     }
@@ -549,9 +560,9 @@ void SeasonRosterNewsMenu_StartTeamChange(void *arg0) {
 #pragma cplusplus on
 /* Reloads roster news after the team selector stops. */
 extern "C" void SeasonRosterNewsMenu_FinishTeamChange(u8 *arg0) {
-    if (TeamPicker_IsMoving(*(void **)(arg0 + 0x2BD0)) == 0) {
+    if (TeamPicker_IsMoving(((SeasonRosterNewsMenu *)arg0)->unk2BD0) == 0) {
         SeasonRosterNewsMenu_SetNewsListFocus((char *)arg0, (void *)0);
-        ((VObj56EB34 *)arg0)->vfF4(SeasonTeamPicker_GetTeam(*(void **)(arg0 + 0x2BD0)));
+        ((VObj56EB34 *)arg0)->vfF4(SeasonTeamPicker_GetTeam(((SeasonRosterNewsMenu *)arg0)->unk2BD0));
         ((void (*)(void *, s32))SeasonRosterNewsMenu_SetStep)(arg0, 0);
     }
 }
@@ -615,7 +626,7 @@ extern "C" void SeasonRosterNewsMenu_InitNewsTabs(u8 *arg0) {
     SeasonRosterNewsMenu_PlaceTabPicture(arg0, 0, 0);
     SeasonRosterNewsMenu_PlaceTabPicture(arg0, 1, 1);
     SeasonRosterNewsMenu_PlaceTabPicture(arg0, 2, 2);
-    *(s32 *)(arg0 + 0x2BA8) = 0;
+    ((SeasonRosterNewsMenu *)arg0)->unk2BA8 = 0;
     V56ED8C a;
     V56ED8C b;
     Math_ClearVec4(&a);
@@ -634,7 +645,7 @@ extern "C" void SeasonRosterNewsMenu_InitNewsTabs(u8 *arg0) {
         CursorFrame_FitPictureFromFile(((S56ED8C *)arg0)->bac[i], 0x6AA, tabTex56E[0], 1);
         TabbedScrollList_InitHeader(((S56ED8C *)arg0)->bc4[i], ((S56ED8C *)arg0)->bac[i], &b, &a, 3, 0, 0);
     }
-    SeasonTeamPicker_AddAllTeams(*(void **)(arg0 + 0x2BD0));
+    SeasonTeamPicker_AddAllTeams(((SeasonRosterNewsMenu *)arg0)->unk2BD0);
     ((VObj56EB34 *)arg0)->vfF4((s32)Season_GetUserTeam());
     SeasonRosterNewsMenu_ShowCurrentTab(arg0);
 }
@@ -660,9 +671,9 @@ extern "C" void SeasonRosterNewsMenu_ShowCurrentTab(void *arg0) {
         (*(VObj562D68 **)(p + 0x2BAC))->vf10(0);
         p += 4;
     }
-    ((VObj562D68 *)ScrollListBase_GetLayerNode(*(void **)((u8 *)arg0 + *(s32 *)((u8 *)arg0 + 0x2BA8) * 4 + 0x2BC4), 0))->vf10(1);
-    (*(VObj562D68 **)((u8 *)arg0 + *(s32 *)((u8 *)arg0 + 0x2BA8) * 4 + 0x2BAC))->vf10(1);
-    ((VObj56EB34 *)arg0)->vfF4(SeasonTeamPicker_GetTeam(*(void **)((u8 *)arg0 + 0x2BD0)));
+    ((VObj562D68 *)ScrollListBase_GetLayerNode(*(void **)((u8 *)arg0 + ((SeasonRosterNewsMenu *)arg0)->unk2BA8 * 4 + 0x2BC4), 0))->vf10(1);
+    (*(VObj562D68 **)((u8 *)arg0 + ((SeasonRosterNewsMenu *)arg0)->unk2BA8 * 4 + 0x2BAC))->vf10(1);
+    ((VObj56EB34 *)arg0)->vfF4(SeasonTeamPicker_GetTeam(((SeasonRosterNewsMenu *)arg0)->unk2BD0));
 }
 
 #pragma cplusplus reset
@@ -680,7 +691,7 @@ void SeasonRosterNewsMenu_SetNewsListFocus(char *arg0, void *arg1) {
         CursorFrame_SetStill(*(void **)(p + 0x2BAC), (s32)arg1);
         p += 4;
     }
-    TeamPicker_SetInactive(*(void **)(arg0 + 0x2BD0), (s32)arg1);
+    TeamPicker_SetInactive(((SeasonRosterNewsMenu *)arg0)->unk2BD0, (s32)arg1);
 }
 
 #pragma cplusplus on
@@ -694,26 +705,26 @@ extern "C" void SeasonRosterNewsMenu_FillEventList(u8 *arg0, s32 arg1) {
     s32 n;
     s32 j;
 
-    (*(VObj56EB34 **)(arg0 + *(s32 *)(arg0 + 0x2BA8) * 4 + 0x2BC4))->vf70();
+    (*(VObj56EB34 **)(arg0 + ((SeasonRosterNewsMenu *)arg0)->unk2BA8 * 4 + 0x2BC4))->vf70();
     count = 0;
     total = 0;
     for (i = 0; i <= 31; i++) {
-        if (SeasonTeamPicker_MatchesTeam(*(void **)(arg0 + 0x2BD0), arg1, i) != 0) {
-            if (*(s32 *)(arg0 + 0x2BA8) == 0) {
+        if (SeasonTeamPicker_MatchesTeam(((SeasonRosterNewsMenu *)arg0)->unk2BD0, arg1, i) != 0) {
+            if (((SeasonRosterNewsMenu *)arg0)->unk2BA8 == 0) {
                 n = TeamNews_GetTradeCount(i);
-            } else if (*(s32 *)(arg0 + 0x2BA8) == 2) {
+            } else if (((SeasonRosterNewsMenu *)arg0)->unk2BA8 == 2) {
                 n = TeamNews_GetLevelMoveCount(i);
-            } else if (*(s32 *)(arg0 + 0x2BA8) == 1) {
+            } else if (((SeasonRosterNewsMenu *)arg0)->unk2BA8 == 1) {
                 n = TeamNews_GetInjuryCount(i);
             }
             total += n;
             for (j = 0; j < n; j++) {
-                if (*(s32 *)(arg0 + 0x2BA8) == 0) {
-                    TradeReportList_AppendReportEntry(*(void **)(arg0 + *(s32 *)(arg0 + 0x2BA8) * 4 + 0x2BC4), (void *)TeamNews_GetTrade(i, j), i);
-                } else if (*(s32 *)(arg0 + 0x2BA8) == 2) {
-                    RosterEventList_AppendEvent(*(void **)(arg0 + *(s32 *)(arg0 + 0x2BA8) * 4 + 0x2BC4), (void *)TeamNews_GetLevelMove(i, j), i);
-                } else if (*(s32 *)(arg0 + 0x2BA8) == 1) {
-                    InjuryReportList_AppendReportEntry(*(void **)(arg0 + *(s32 *)(arg0 + 0x2BA8) * 4 + 0x2BC4), (void *)TeamNews_GetInjury(i, j), i);
+                if (((SeasonRosterNewsMenu *)arg0)->unk2BA8 == 0) {
+                    TradeReportList_AppendReportEntry(*(void **)(arg0 + ((SeasonRosterNewsMenu *)arg0)->unk2BA8 * 4 + 0x2BC4), (void *)TeamNews_GetTrade(i, j), i);
+                } else if (((SeasonRosterNewsMenu *)arg0)->unk2BA8 == 2) {
+                    RosterEventList_AppendEvent(*(void **)(arg0 + ((SeasonRosterNewsMenu *)arg0)->unk2BA8 * 4 + 0x2BC4), (void *)TeamNews_GetLevelMove(i, j), i);
+                } else if (((SeasonRosterNewsMenu *)arg0)->unk2BA8 == 1) {
+                    InjuryReportList_AppendReportEntry(*(void **)(arg0 + ((SeasonRosterNewsMenu *)arg0)->unk2BA8 * 4 + 0x2BC4), (void *)TeamNews_GetInjury(i, j), i);
                 }
                 if (++count >= 30) {
                     i = 31;
@@ -722,7 +733,7 @@ extern "C" void SeasonRosterNewsMenu_FillEventList(u8 *arg0, s32 arg1) {
             }
         }
     }
-    ScrollList_SetCount(*(void **)(arg0 + *(s32 *)(arg0 + 0x2BA8) * 4 + 0x2BC4), total != 0 ? total : 1, -1);
+    ScrollList_SetCount(*(void **)(arg0 + ((SeasonRosterNewsMenu *)arg0)->unk2BA8 * 4 + 0x2BC4), total != 0 ? total : 1, -1);
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset

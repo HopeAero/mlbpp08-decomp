@@ -8,6 +8,7 @@
 #include "game/match/hud/wind_panel.h"
 #include "game/ui/batter_grade_row.h"
 #include "engine/2d/picture_group.h"
+#include "game/success/success_love_page_data.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -225,7 +226,7 @@ extern "C" u32 SuccessLovePage_Slide(void *arg0, int arg1) {
         }
     }
     r = ((VObj_214050 *)arg0)->vf34();
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0xF0), *(s16 *)((u8 *)arg0 + 0x52), 0.0f);
+    Pane_SetPosXY(((SuccessLovePage *)arg0)->unkF0, ((SuccessLovePage *)arg0)->unk52, 0.0f);
     return r != 0;
 }
 #pragma cplusplus reset

@@ -25,6 +25,8 @@
 #include "engine/2d/picture.h"
 #include "engine/file/surf_builder.h"
 #include "game/success/success_window.h"
+#include "game/success/success_boost_menu_data.h"
+#include "game/success/success_gamble_data.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -367,7 +369,7 @@ extern "C" u32 SuccessBoostMenu_Slide(void *arg0, int arg1) {
         }
     }
     r = ((VObj_1FE2B0 *)arg0)->vf34();
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0xA0), *(s16 *)((u8 *)arg0 + 0x56), *(const f32 *)&lbl_1_rodata_18B38);
+    Pane_SetPosXY(((SuccessBoostMenu *)arg0)->unkA0, ((SuccessBoostMenu *)arg0)->unk56, *(const f32 *)&lbl_1_rodata_18B38);
     return r != 0;
 }
 
@@ -673,12 +675,12 @@ extern "C" void SuccessBoostMenu_Refresh(void *self, s32 mode) {
     s32 i;
     s32 y;
     if (mode == 0) {
-        if (((S209294 *)self)->x74 != 0 && ((S209294 *)self)->x74 != 2) {
-            ((S209294 *)self)->x75 = 1;
+        if (((SuccessBoostMenu *)self)->unk74 != 0 && ((SuccessBoostMenu *)self)->unk74 != 2) {
+            ((SuccessBoostMenu *)self)->unk75 = 1;
         } else {
-            ((S209294 *)self)->x75 = 0;
+            ((SuccessBoostMenu *)self)->unk75 = 0;
         }
-        ((S209294 *)self)->x1c4 = ((S209294 *)self)->x40 = ((S209294 *)self)->x1be[((S209294 *)self)->x74];
+        ((SuccessBoostMenu *)self)->unk1C4 = ((SuccessBoostMenu *)self)->unk40 = ((S209294 *)self)->x1be[((SuccessBoostMenu *)self)->unk74];
         if (((S209294 *)self)->icon[0]) {
             if (((S209294 *)self)->icon[0]) ((S209294 *)self)->icon[0]->v08(1);
             ((S209294 *)self)->icon[0] = 0;
@@ -691,12 +693,12 @@ extern "C" void SuccessBoostMenu_Refresh(void *self, s32 mode) {
             SuccessWindow_DrawButton(0, (s32)(((S209294 *)self)->icon[0]), 0x12, 8);
             SuccessWindow_DrawButton(1, (s32)(((S209294 *)self)->icon[0]), 0x1d2, 8);
         }
-        SuccessWindow_DrawPictureList(((S209294 *)self)->face[0], (s32)((S209294 *)self)->icon[0], 0x943, lbl_1_data_59458[((S209294 *)self)->x74]);
+        SuccessWindow_DrawPictureList(((S209294 *)self)->face[0], (s32)((S209294 *)self)->icon[0], 0x943, lbl_1_data_59458[((SuccessBoostMenu *)self)->unk74]);
         ((S209294 *)self)->v24();
         if ((s32)((u8 *)self)[0x75] == 1) SuccessBoostMenu_PlaceGridCursor((u8 *)self);
         SuccessBoostMenu_DrawArrows(((S209294 *)self));
     }
-    ((S209294 *)self)->xc8 = 0;
+    ((SuccessBoostMenu *)self)->unkC8 = 0;
     for (i = 3; i < 9; i++) {
         ((S209294 *)self)->face[i]->v10(0);
         if (((S209294 *)self)->icon[i]) {
@@ -705,14 +707,14 @@ extern "C" void SuccessBoostMenu_Refresh(void *self, s32 mode) {
         }
         ((S209294 *)self)->icon[i] = (V209294 *)SurfBuilder_Create(0x40);
     }
-    SuccessWindow_DrawButton(3, (s32)(((S209294 *)self)->icon[3]), 0x1a, !((S209294 *)self)->x75 ? 0x98 : 0x78);
-    y = !((S209294 *)self)->x75 ? 0xb8 : 0x98;
-    SuccessBoostMenu_DrawPoints((int)self, 3, ((S209294 *)self)->x325a, 0x8b, y, 0);
-    SuccessBoostMenu_DrawPoints((int)self, 3, ((S209294 *)self)->x325c, 0xcf, y, 0);
-    SuccessBoostMenu_DrawPoints((int)self, 3, ((S209294 *)self)->x325e, 0x113, y, 0);
-    SuccessBoostMenu_DrawPoints((int)self, 3, ((S209294 *)self)->x3262, 0x157, y, 0);
-    SuccessBoostMenu_DrawPoints((int)self, 3, ((S209294 *)self)->x3260, 0x19b, y, 0);
-    switch (((S209294 *)self)->x74) {
+    SuccessWindow_DrawButton(3, (s32)(((S209294 *)self)->icon[3]), 0x1a, !((SuccessBoostMenu *)self)->unk75 ? 0x98 : 0x78);
+    y = !((SuccessBoostMenu *)self)->unk75 ? 0xb8 : 0x98;
+    SuccessBoostMenu_DrawPoints((int)self, 3, ((SuccessBoostMenu *)self)->unk325A, 0x8b, y, 0);
+    SuccessBoostMenu_DrawPoints((int)self, 3, ((SuccessBoostMenu *)self)->unk325C, 0xcf, y, 0);
+    SuccessBoostMenu_DrawPoints((int)self, 3, ((SuccessBoostMenu *)self)->unk325E, 0x113, y, 0);
+    SuccessBoostMenu_DrawPoints((int)self, 3, ((SuccessBoostMenu *)self)->unk3262, 0x157, y, 0);
+    SuccessBoostMenu_DrawPoints((int)self, 3, ((SuccessBoostMenu *)self)->unk3260, 0x19b, y, 0);
+    switch (((SuccessBoostMenu *)self)->unk74) {
     case 0:
     case 2:
         SuccessBoostMenu_DrawList((u8 *)self);
@@ -725,11 +727,11 @@ extern "C" void SuccessBoostMenu_Refresh(void *self, s32 mode) {
     case 4:
     case 5:
         if (mode == 0 || mode == 2) SuccessBoostMenu_DrawGrid(((S209294 *)self));
-        ((S209294 *)self)->x158 = 5;
-        ((S209294 *)self)->cursor[((S209294 *)self)->x158]->v10(0);
-        ((S209294 *)self)->x19c = 0x1c;
-        ((S209294 *)self)->num[((S209294 *)self)->x19c]->v10(0);
-        SuccessBoostMenu_DrawLine(((S209294 *)self), 1, 0, SuccessBoostMenu_GetAbility(((S209294 *)self), ((S209294 *)self)->x1c4));
+        ((SuccessBoostMenu *)self)->unk158 = 5;
+        ((S209294 *)self)->cursor[((SuccessBoostMenu *)self)->unk158]->v10(0);
+        ((SuccessBoostMenu *)self)->unk19C = 0x1c;
+        ((S209294 *)self)->num[((SuccessBoostMenu *)self)->unk19C]->v10(0);
+        SuccessBoostMenu_DrawLine(((S209294 *)self), 1, 0, SuccessBoostMenu_GetAbility(((S209294 *)self), ((SuccessBoostMenu *)self)->unk1C4));
         break;
     }
     SuccessBoostMenu_RateSelected((u8 *)self);
@@ -737,12 +739,12 @@ extern "C" void SuccessBoostMenu_Refresh(void *self, s32 mode) {
     ((S209294 *)self)->x184 = 0;
     SuccessBoostMenu_PickDescription((u8 *)self);
     for (i = 3; i < 9; i++) {
-        if (((S209294 *)self)->xc8 & (1 << i)) {
+        if (((SuccessBoostMenu *)self)->unkC8 & (1 << i)) {
             Picture_SetData((void *)((s32)((S209294 *)self)->face[i]), (void *)((s32)SurfBuilder_Build((void *)((s32)((S209294 *)self)->icon[i]), 1)));
             ((S209294 *)self)->face[i]->v10(1);
         }
     }
-    if (((S209294 *)self)->xc8 & 0x20) {
+    if (((SuccessBoostMenu *)self)->unkC8 & 0x20) {
         ((void (*)(void *, f32))Node_SetAlpha)(((S209294 *)self)->face[5], 0.5f);
     }
 }
@@ -751,23 +753,23 @@ extern "C" void SuccessBoostMenu_Refresh(void *self, s32 mode) {
 
 /* Works out the cost, the chance and the next level of the ability pointed at. */
 extern "C" void SuccessBoostMenu_RateSelected(u8 *p) {
-    s32 id = SuccessBoostMenu_GetAbility(p, *(s8 *)(p + 0x1C4));
+    s32 id = SuccessBoostMenu_GetAbility(p, ((SuccessBoostMenu *)p)->unk1C4);
     p[0x83B] = SuccessBoostMenu_CalcChance(p, id);
-    p[0x838] = id;
+    ((SuccessBoostMenu *)p)->unk838 = id;
     if (id <= 7 || (id >= 0x2F && id <= 0x7B)) {
         if (id >= 0x32 && id <= 0x7B && *(s8 *)&lbl_1_bss_B983 != 0) {
-            p[0x83A] = 2;
+            ((SuccessBoostMenu *)p)->unk83A = 2;
         } else {
-            p[0x83A] = 0;
+            ((SuccessBoostMenu *)p)->unk83A = 0;
         }
-        p[0x839] = 0;
+        ((SuccessBoostMenu *)p)->unk839 = 0;
     } else {
         if ((id >= 0x8B && id <= 0x8F) || id == 0x1D || id == 0x24) {
-            p[0x83A] = 3;
+            ((SuccessBoostMenu *)p)->unk83A = 3;
         } else {
-            p[0x83A] = 1;
+            ((SuccessBoostMenu *)p)->unk83A = 1;
         }
-        p[0x839] = (u8)Player_GetAbilityLevel(p + 0x83C, *(u16 *)((u8 *)gSuccessBoostTable + (id - 1) * 0x1C + 0xC)) + 1;
+        ((SuccessBoostMenu *)p)->unk839 = (u8)Player_GetAbilityLevel(p + 0x83C, *(u16 *)((u8 *)gSuccessBoostTable + (id - 1) * 0x1C + 0xC)) + 1;
     }
 }
 
@@ -845,7 +847,7 @@ extern "C" void SuccessBoostMenu_DrawList(u8 *arg0) {
         (*(V1FC75C **)(p + 0xE4))->vf10(0);
         p += 4;
     }
-    c = arg0[0x74];
+    c = (u8)((SuccessBoostMenu *)arg0)->unk74;
     arg0[0x19C] = 0;
     p = arg0 + c;
     if ((s8)p[0x1B8] >= (s8)p[0x816] - 5) {
@@ -873,7 +875,7 @@ extern "C" void SuccessBoostMenu_DrawLine(void *arg0, s32 arg1, s32 arg2, s32 ar
     s32 mark;
     s32 rank;
     y = arg2 * 0x1e + 0xd9;
-    if ((s32)((u8 *)arg0)[0x75] == 1) {
+    if ((s32)(u8)((SuccessBoostMenu *)arg0)->unk75 == 1) {
         y -= 0x20;
     }
         (*(void (*)(u8 *, s32, s32, s32, s32))SuccessBoostMenu_DrawPicture)((u8 *)arg0, 3, 0, 0x1a, y);
@@ -888,21 +890,21 @@ extern "C" void SuccessBoostMenu_DrawLine(void *arg0, s32 arg1, s32 arg2, s32 ar
         (*(void (*)(u8 *, s32, s32, s32, s32))SuccessBoostMenu_DrawPicture)((u8 *)arg0, 6, 2, 0x1a, y);
     } else {
         arg3 = (u32)(rank - 1) <= 0x62;
-        if (arg3 && gSuccessBoostCosts[0] != 0 && *(s16 *)((u8 *)arg0 + 0x325a) < gSuccessBoostCosts[0]) v = 1; else v = 0;
+        if (arg3 && gSuccessBoostCosts[0] != 0 && ((SuccessBoostMenu *)arg0)->unk325A < gSuccessBoostCosts[0]) v = 1; else v = 0;
         SuccessBoostMenu_DrawPoints((int)arg0, 4, gSuccessBoostCosts[0], 0x8b, y + 4, v);
-        if (arg3 && gSuccessBoostCosts[1] != 0 && *(s16 *)((u8 *)arg0 + 0x325c) < gSuccessBoostCosts[1]) v = 1; else v = 0;
+        if (arg3 && gSuccessBoostCosts[1] != 0 && ((SuccessBoostMenu *)arg0)->unk325C < gSuccessBoostCosts[1]) v = 1; else v = 0;
         SuccessBoostMenu_DrawPoints((int)arg0, 4, gSuccessBoostCosts[1], 0xcf, y + 4, v);
-        if (arg3 && gSuccessBoostCosts[2] != 0 && *(s16 *)((u8 *)arg0 + 0x325e) < gSuccessBoostCosts[2]) v = 1; else v = 0;
+        if (arg3 && gSuccessBoostCosts[2] != 0 && ((SuccessBoostMenu *)arg0)->unk325E < gSuccessBoostCosts[2]) v = 1; else v = 0;
         SuccessBoostMenu_DrawPoints((int)arg0, 4, gSuccessBoostCosts[2], 0x113, y + 4, v);
-        if (arg3 && gSuccessBoostCosts[3] != 0 && *(s16 *)((u8 *)arg0 + 0x3262) < gSuccessBoostCosts[3]) v = 1; else v = 0;
+        if (arg3 && gSuccessBoostCosts[3] != 0 && ((SuccessBoostMenu *)arg0)->unk3262 < gSuccessBoostCosts[3]) v = 1; else v = 0;
         SuccessBoostMenu_DrawPoints((int)arg0, 4, gSuccessBoostCosts[3], 0x157, y + 4, v);
-        if (arg3 && gSuccessBoostCosts[4] != 0 && *(s16 *)((u8 *)arg0 + 0x3260) < gSuccessBoostCosts[4]) v = 1; else v = 0;
+        if (arg3 && gSuccessBoostCosts[4] != 0 && ((SuccessBoostMenu *)arg0)->unk3260 < gSuccessBoostCosts[4]) v = 1; else v = 0;
         SuccessBoostMenu_DrawPoints((int)arg0, 4, gSuccessBoostCosts[4], 0x19b, y + 4, v);
-        *(u16 *)((u8 *)arg0 + 0xc8) |= 0x10;
+        ((SuccessBoostMenu *)arg0)->unkC8 |= 0x10;
         if (rank == -1) {
             (*(void (*)(u8 *, s32, s32, s32, s32))SuccessBoostMenu_DrawPicture)((u8 *)arg0, 5, 1, 0x1a, y);
         } else if (rank < 100) {
-            if (arg1 != 0 || arg2 == (s8)((u8 *)arg0)[0x1c4]) {
+            if (arg1 != 0 || arg2 == (s8)(u8)((SuccessBoostMenu *)arg0)->unk1C4) {
                 (*(void (*)(u8 *, s32, s32, s32, s32))SuccessBoostMenu_DrawPicture)((u8 *)arg0, 5, 3, 0x1a, y);
                 (*(void (*)(u8 *, s32, s32, s32, s32))SuccessBoostMenu_DrawPicture)((u8 *)arg0, 6, 4, 0x1a, y);
                 SuccessBoostMenu_DrawValue((int)arg0, 6, rank, 0x143, y + 4, 0);
@@ -933,7 +935,7 @@ extern "C" void SuccessBoostMenu_DrawNamePicture(void *arg0, s32 arg1, s32 arg2,
         arg6 = 1;
     }
     if (arg1 != 0) {
-        p = *(Unk1FEB54 **)((u8 *)arg0 + ((u8 *)arg0)[0x159]++ * 4 + 0x18C);
+        p = *(Unk1FEB54 **)((u8 *)arg0 + ((SuccessBoostMenu *)arg0)->unk159++ * 4 + 0x18C);
     } else {
         p = *(Unk1FEB54 **)((u8 *)arg0 + ((u8 *)arg0)[0x158]++ * 4 + 0xCC);
     }
@@ -1140,31 +1142,31 @@ void SuccessBoostMenu_BuildScrollBar(u8 *arg0) {
     s32 i;
     s16 *a;
     s16 *b;
-    arg0[0x1B0] = 0;
-    arg0[0x1B1] = 1;
+    ((SuccessBoostMenu *)arg0)->unk1B0 = 0;
+    ((SuccessBoostMenu *)arg0)->unk1B1 = 1;
     for (i = 0; i < 2; i++) {
         *(s32 *)(p + 0x1A0) = (s32)SurfBuilder_Create(0x40);
-        *(void **)(p + 0x1A8) = Picture_AddEmpty(*(void **)(arg0 + 0xA0));
+        *(void **)(p + 0x1A8) = Picture_AddEmpty(((SuccessBoostMenu *)arg0)->unkA0);
         p += 4;
     }
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x1A4)), 0x943, lbl_1_data_59800[7], 0, 0);
-    Picture_SetData((void *)(*(s32 *)(arg0 + 0x1AC)), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x1A4)), 1)));
+    SurfBuilder_AddGroupAt((void *)(((SuccessBoostMenu *)arg0)->unk1A4), 0x943, lbl_1_data_59800[7], 0, 0);
+    Picture_SetData((void *)(((SuccessBoostMenu *)arg0)->unk1AC), (void *)((s32)SurfBuilder_Build((void *)(((SuccessBoostMenu *)arg0)->unk1A4), 1)));
     a = Layout_GetPlace(0x943, 0x40021F04);
     b = Layout_GetPlace(0x943, 0x40021F08);
-    *(f32 *)(arg0 + 0x1B4) = b[1] - a[1];
+    ((SuccessBoostMenu *)arg0)->unk1B4 = b[1] - a[1];
     SuccessBoostMenu_DrawArrows(arg0);
     SuccessBoostMenu_UpdateScrollBar(arg0);
 }
 
 /* Makes the arrows of the list blink. */
 void SuccessBoostMenu_BlinkArrows(u8 *obj) {
-    u8 c = obj[0x1b0] + 1;
-    obj[0x1b0] = c;
+    u8 c = ((SuccessBoostMenu *)obj)->unk1B0 + 1;
+    ((SuccessBoostMenu *)obj)->unk1B0 = c;
     if ((s8)c < 16) {
         return;
     }
-    obj[0x1b0] = 0;
-    obj[0x1b1] ^= 1;
+    ((SuccessBoostMenu *)obj)->unk1B0 = 0;
+    ((SuccessBoostMenu *)obj)->unk1B1 ^= 1;
     SuccessBoostMenu_DrawArrows(obj);
 }
 
@@ -2754,7 +2756,7 @@ extern "C" void SuccessBoostMenu_BuildHighlight(Obj20ABB0 *obj) {
 #pragma cplusplus on
 /* Makes the light on the ability grow and fade. */
 extern "C" void SuccessBoostMenu_UpdateHighlight(Obj20ABB0 *obj) {
-    if (obj->unk1DB == 0 || (s32)*(u8 *)((u8 *)obj + 0x75) == 1) {
+    if (obj->unk1DB == 0 || (s32)(u8)((SuccessBoostMenu *)obj)->unk75 == 1) {
         s32 i;
         u8 *p = (u8 *)obj;
         for (i = 0; i < 2; i++) {
@@ -2831,20 +2833,20 @@ extern "C" void SuccessBoostMenu_PickDescription(u8 *p) {
     s32 id;
     s32 n;
     Rec *rec;
-    if (*(s8 *)(p + 0x83B) == 0) {
-        p[0x17C] = 0;
+    if (((SuccessBoostMenu *)p)->unk83B == 0) {
+        ((SuccessBoostMenu *)p)->unk17C = 0;
         return;
     }
     n = 1;
-    p[0x17C] = 1;
-    id = SuccessBoostMenu_GetAbility(p, *(s8 *)(p + 0x1C4));
+    ((SuccessBoostMenu *)p)->unk17C = 1;
+    id = SuccessBoostMenu_GetAbility(p, ((SuccessBoostMenu *)p)->unk1C4);
     rec = (Rec *)((u8 *)gSuccessBoostTable + (id - 1) * 0x1C);
     if (rec->text == 0) {
         u32 k = rec->kind;
         if (k <= 0x11) {
             n = Player_GetAbilityLevel(p + 0x83C, k) + 1;
         }
-        *(s32 *)(p + 0x180) = ((s32 (*)(s32, s32))Text_GetAbilityHelp)(k, (u8)n);
+        ((SuccessBoostMenu *)p)->unk180 = ((s32 (*)(s32, s32))Text_GetAbilityHelp)(k, (u8)n);
     } else if (id >= 0x32 && id <= 0x7B) {
         s32 v;
         n = SuccessBoost_GetPitchSlot(id) + 1;
@@ -2856,29 +2858,29 @@ extern "C" void SuccessBoostMenu_PickDescription(u8 *p) {
             v = 0;
         }
         if (v == 0) {
-            *(s32 *)(p + 0x180) = rec->none;
+            ((SuccessBoostMenu *)p)->unk180 = rec->none;
         } else if (*(s8 *)&lbl_1_bss_B983 != 0) {
-            *(s32 *)(p + 0x180) = rec->big;
+            ((SuccessBoostMenu *)p)->unk180 = rec->big;
         } else {
-            *(s32 *)(p + 0x180) = rec->plain;
+            ((SuccessBoostMenu *)p)->unk180 = rec->plain;
         }
     } else {
-        *(s32 *)(p + 0x180) = rec->plain;
+        ((SuccessBoostMenu *)p)->unk180 = rec->plain;
     }
 }
 
 /* Shows the explanation when the ability pointed at changes. */
 extern "C" void SuccessBoostMenu_UpdateDescription(u8 *arg0) {
-    if (arg0[0x17C] == 0 || *(u32 *)(arg0 + 0x180) == 0) {
-        arg0[0x17D] = 0;
+    if (((SuccessBoostMenu *)arg0)->unk17C == 0 || (u32)((SuccessBoostMenu *)arg0)->unk180 == 0) {
+        ((SuccessBoostMenu *)arg0)->unk17D = 0;
         (*(V1FC75C **)(arg0 + 0x174))->vf10(0);
         (*(V1FC75C **)(arg0 + 0x178))->vf10(0);
-    } else if (*(u32 *)(arg0 + 0x184) != *(u32 *)(arg0 + 0x180)) {
+    } else if (((SuccessBoostMenu *)arg0)->unk184 != (u32)((SuccessBoostMenu *)arg0)->unk180) {
         s32 wide;
         s32 x;
         S1FC120Obj *obj;
         void *mgr;
-        *(u32 *)(arg0 + 0x184) = *(u32 *)(arg0 + 0x180);
+        ((SuccessBoostMenu *)arg0)->unk184 = (u32)((SuccessBoostMenu *)arg0)->unk180;
         wide = Text_CountLetters(*(const u16 **)(arg0 + 0x180)) > 0x37;
         x = 0x17C - wide * 0x1A;
         obj = *(S1FC120Obj **)(arg0 + 0x170);
@@ -2886,12 +2888,12 @@ extern "C" void SuccessBoostMenu_UpdateDescription(u8 *arg0) {
             delete obj;
             *(S1FC120Obj **)(arg0 + 0x170) = 0;
         }
-        *(s32 *)(arg0 + 0x170) = (s32)SurfBuilder_Create(0x40);
+        ((SuccessBoostMenu *)arg0)->surfBuilder170 = (s32)SurfBuilder_Create(0x40);
         mgr = SuccessStage_Get();
         if (mgr != 0) {
-            SuccessWindow_SetHelpBox(mgr, *(void **)(arg0 + 0x174), *(void **)(arg0 + 0x170), wide, 0xE, x);
+            SuccessWindow_SetHelpBox(mgr, ((SuccessBoostMenu *)arg0)->unk174, *(void **)(arg0 + 0x170), wide, 0xE, x);
         }
-        SuccessWindow_ShowText(*(void **)(arg0 + 0x178), (void *)(*(s32 *)(arg0 + 0x180)), 0x28, x + 0x12 - wide * 2);
+        SuccessWindow_ShowText(((SuccessBoostMenu *)arg0)->unk178, (void *)(((SuccessBoostMenu *)arg0)->unk180), 0x28, x + 0x12 - wide * 2);
     }
 }
 
@@ -2904,8 +2906,8 @@ extern "C" void SuccessBoostMenu_BuildLeaveQuestion(u8 *arg0) {
         delete obj;
         *(S1FC120Obj **)(arg0 + 0x15C) = 0;
     }
-    *(s32 *)(arg0 + 0x15C) = (s32)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x15C)), 0x943, lbl_1_data_59800[0x30], 0, 0);
+    ((SuccessBoostMenu *)arg0)->surfBuilder15C = (s32)SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroupAt((void *)(((SuccessBoostMenu *)arg0)->surfBuilder15C), 0x943, lbl_1_data_59800[0x30], 0, 0);
     for (i = 0; i < 3; i++) {
         s32 v;
         s16 *p;
@@ -2917,9 +2919,9 @@ extern "C" void SuccessBoostMenu_BuildLeaveQuestion(u8 *arg0) {
             v = 0x40040000 - 0x6648;
         }
         p = Layout_GetPlace(0x943, v);
-        SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x15C)), 0x943, lbl_1_data_598D8[i + 0x1E], p[0], p[1] - 4);
+        SurfBuilder_AddFromFileAt((void *)(((SuccessBoostMenu *)arg0)->surfBuilder15C), 0x943, lbl_1_data_598D8[i + 0x1E], p[0], p[1] - 4);
     }
-    Picture_SetData((void *)(*(s32 *)(arg0 + 0x160)), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x15C)), 1)));
+    Picture_SetData((void *)(((SuccessBoostMenu *)arg0)->unk160), (void *)((s32)SurfBuilder_Build((void *)(((SuccessBoostMenu *)arg0)->surfBuilder15C), 1)));
     (*(Unk1FEB54 **)(arg0 + 0x160))->vf10(1);
 }
 #pragma cplusplus reset
@@ -2958,7 +2960,7 @@ s32 SuccessBoostMenu_CompareSpecial(void * arg0, s32 id) {
         if (t->lv > 0x11) {
             f -= 3;
         }
-        if (*(s8 *)((u8 *)arg0 + 0x83B) == 0) {
+        if (((SuccessBoostMenu *)arg0)->unk83B == 0) {
             g = f;
         } else {
             g = f + 1;
@@ -2972,7 +2974,7 @@ s32 SuccessBoostMenu_CompareSpecial(void * arg0, s32 id) {
         }
         g = 0;
     } else if (id >= 0x27 && id <= 0x2E) {
-        if (*(s8 *)((u8 *)arg0 + 0x83B) != 0) {
+        if (((SuccessBoostMenu *)arg0)->unk83B != 0) {
             switch (id) {
             case 0x27:
                 h = 5;
@@ -2985,7 +2987,7 @@ s32 SuccessBoostMenu_CompareSpecial(void * arg0, s32 id) {
                 break;
             }
         }
-    } else if (*(s8 *)((u8 *)arg0 + 0x83B) != 0) {
+    } else if (((SuccessBoostMenu *)arg0)->unk83B != 0) {
         n = SuccessBoost_GetPitchSlot(id);
         if (n >= 0) {
             c = n;
@@ -3010,7 +3012,7 @@ s32 SuccessBoostMenu_CompareSpecial(void * arg0, s32 id) {
         x2 = 0x132;
     }
     y = 0x4B;
-    if (*(s8 *)((u8 *)arg0 + 0x75) == 0) {
+    if (((SuccessBoostMenu *)arg0)->unk75 == 0) {
         y = 0x60;
     }
     if (d != 0) {
@@ -3023,7 +3025,7 @@ s32 SuccessBoostMenu_CompareSpecial(void * arg0, s32 id) {
     } else {
         SuccessBoostMenu_DrawName(p, 1, id, g, x2, y, 0);
     }
-    ((u8 *)arg0)[0x1DB] = 0;
+    ((SuccessBoostMenu *)arg0)->unk1DB = 0;
 }
 
 #pragma cplusplus on
@@ -3261,12 +3263,12 @@ void SuccessBoostMenu_LoadPitching(u8 * arg0_) {
 /* Draws the batting values before and after and lights the one that grows. */
 void SuccessBoostMenu_CompareBatting(void *arg0, s32 arg1) {
     ((void (*)(void *))SuccessBoostMenu_CalcBatting)(arg0);
-    M2C_FIELD(arg0, u16 *, 0xC8) |= 0x100;
-    M2C_FIELD(arg0, u8 *, 0x1DB) = 0;
+    ((SuccessBoostMenu *)arg0)->unkC8 |= 0x100;
+    ((SuccessBoostMenu *)arg0)->unk1DB = 0;
     if ((u32)(arg1 - 1) <= 6) {
-        M2C_FIELD(arg0, u8 *, 0x1DB) = 1;
-        M2C_FIELD(arg0, u8 *, 0x1DC) = 0;
-        M2C_FIELD(arg0, u16 *, 0x1DE) = (arg1 - 1) * 0x3D + 0x48;
+        ((SuccessBoostMenu *)arg0)->unk1DB = 1;
+        ((SuccessBoostMenu *)arg0)->unk1DC = 0;
+        ((SuccessBoostMenu *)arg0)->unk1DE = (arg1 - 1) * 0x3D + 0x48;
     }
 }
 #define D318 ((void (*)(void *, s32, s32, s32, s32, s32))SuccessBoostMenu_DrawLetter)
@@ -3483,7 +3485,7 @@ void fn_1_20C78C(void *arg0, void *arg1) {
 #pragma cplusplus on
 /* Runs the gamble board through its steps. */
 extern "C" void SuccessGamble_Update(void *arg0) {
-    switch (*(s8 *)((u8 *)arg0 + 0x35)) {
+    switch (((SuccessGamble *)arg0)->unk35) {
     case 1:
         if ((u32)SuccessGamble_StartEntry(arg0) == 1) ((V20C7E0 *)arg0)->vf1C(2);
         break;
@@ -3522,10 +3524,10 @@ u32 SuccessGamble_UpdatePlay(void *);
 #pragma cplusplus on
 /* One frame: choose to gamble or not, then the wheel. */
 extern "C" s32 SuccessGamble_UpdateUse(u8 *arg0) {
-    if ((s8)arg0[0xF8] == 0) {
+    if ((s8)((SuccessGamble *)arg0)->unkF8 == 0) {
         s32 r = SuccessGamble_ReadButtons(arg0);
         if (r == 1) {
-            arg0[0xF8] += 1;
+            ((SuccessGamble *)arg0)->unkF8 += 1;
         } else if (r == -1) {
             SuccessGamble_Slide(arg0, -1);
             return 1;
@@ -3611,20 +3613,20 @@ s32 SuccessGamble_ReadButtons(u8 *arg0) {
 #pragma cplusplus on
 /* Moves the cursor between yes and no. */
 extern "C" void SuccessGamble_MoveCursor(u8 *arg0, s32 arg1) {
-    s8 old = arg0[0x3C];
+    s8 old = ((SuccessGamble *)arg0)->unk3C;
     switch (arg1) {
     case 1:
         if (old == 0) {
-            arg0[0x3C] ^= 1;
+            ((SuccessGamble *)arg0)->unk3C ^= 1;
         }
         break;
     case 2:
         if (old != 0) {
-            arg0[0x3C] ^= 1;
+            ((SuccessGamble *)arg0)->unk3C ^= 1;
         }
         break;
     }
-    if (old != (s8)arg0[0x3C]) {
+    if (old != (s8)((SuccessGamble *)arg0)->unk3C) {
         Sound_Post(0x1000);
         SuccessGamble_DrawAnswers(arg0);
         ((V20C968 *)arg0)->vf24();
@@ -3634,7 +3636,7 @@ extern "C" void SuccessGamble_MoveCursor(u8 *arg0, s32 arg1) {
 
 /* Takes the answer: gamble or leave. */
 s32 SuccessGamble_Confirm(u8 *arg0) {
-    if ((s8)arg0[0x3C] == 0) {
+    if ((s8)((SuccessGamble *)arg0)->unk3C == 0) {
         Sound_Post(0x2351);
         return 1;
     }

@@ -8,6 +8,21 @@
 #include "game/roster/pitch_chart.h"
 #include "engine/2d/picture_anim.h"
 #include "game/screen.h"
+
+/* Fader: 0x58 bytes. */
+typedef struct Fader {
+    u8 pad0[0x4];
+    /* 04 */ s32 unk4;
+    /* 08 */ f32 unk8;
+    /* 0C */ f32 unkC;
+    /* 10 */ f32 unk10;
+    u8 pad14[0x2];
+    /* 16 */ u8 unk16;
+    u8 pad17[0x1D];
+    /* 34 */ f32 unk34;
+    /* 38 */ f32 unk38;
+    u8 pad3C[0x1C];
+} Fader;
 #pragma cplusplus on
 struct V143C8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); };
 #pragma cplusplus reset
@@ -323,11 +338,11 @@ extern "C" void Fader_StartTo(void *arg0, f32 arg1, u32 arg2) {
         virtual int vf28() = 0;
     };
     if (((Obj *)arg0)->vf28() == 0) {
-        *(u8 *)((char *)arg0 + 0x16) = 1;
-        *(f32 *)((char *)arg0 + 8) = arg1;
-        *(f32 *)((char *)arg0 + 0xc) = 0.0f;
-        *(int *)((char *)arg0 + 4) = 0;
-        *(f32 *)((char *)arg0 + 0x10) = 1.0f / arg2;
+        ((Fader *)arg0)->unk16 = 1;
+        ((Fader *)arg0)->unk8 = arg1;
+        ((Fader *)arg0)->unkC = 0.0f;
+        ((Fader *)arg0)->unk4 = 0;
+        ((Fader *)arg0)->unk10 = 1.0f / arg2;
     }
 }
 #pragma cplusplus reset
@@ -347,12 +362,12 @@ extern "C" void Fader_StartBetween(Obj15660 *arg0, u32 arg1, f32 arg2, f32 arg3)
     int begin;
     int end2;
     if (arg0->vf28() == 0) {
-        *(f32 *)((u8 *)arg0 + 0x34) = arg2;
-        *(f32 *)((u8 *)arg0 + 0x38) = arg3;
+        ((Fader *)arg0)->unk34 = arg2;
+        ((Fader *)arg0)->unk38 = arg3;
         arg0->running = 1;
-        *(f32 *)((u8 *)arg0 + 0xc) = 0.0f;
-        *(int *)((u8 *)arg0 + 4) = 1;
-        *(f32 *)((u8 *)arg0 + 0x10) = 1.0f / arg1;
+        ((Fader *)arg0)->unkC = 0.0f;
+        ((Fader *)arg0)->unk4 = 1;
+        ((Fader *)arg0)->unk10 = 1.0f / arg1;
         for (fn_1_1469C(&it, arg0->pieces); fn_1_146AC(&end, arg0->pieces), FaderList_HasMore(&it, &end); FaderList_GoNext((void **)&it)) {
             Fader_NoteOpacities(arg0, *(void **)FaderList_GetEntry(&it));
         }
@@ -492,7 +507,7 @@ int Fader_UpdateBetween(void *arg0);
 /* One frame of the appearing or fading; tells when it ends. */
 int Fader_Update(void *arg0) {
     int result = 0;
-    switch (*(int *)((char *)arg0 + 4)) {
+    switch (((Fader *)arg0)->unk4) {
     case 0:
         result = Fader_UpdateTo(arg0);
         break;

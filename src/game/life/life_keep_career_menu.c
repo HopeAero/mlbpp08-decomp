@@ -23,6 +23,23 @@
 #include "game/life/life_condition_gauge.h"
 #include "game/ui/label_and_slides.h"
 
+/* Life Keep Career Menu: 0x2C80 bytes. */
+typedef struct LifeKeepCareerMenu {
+    /* 0000 */ void *vtable;
+    u8 pad4[0x2BDC];
+    /* 2BE0 */ u8 unk2BE0;
+    /* 2BE1 */ u8 unk2BE1;
+    u8 pad2BE2[0x2];
+    /* 2BE4 */ s32 unk2BE4;
+    u8 pad2BE8[0x6C];
+    /* 2C54 */ s32 unk2C54;
+    /* 2C58 */ s32 unk2C58;
+    /* 2C5C */ s32 unk2C5C;
+    /* 2C60 */ s32 unk2C60;
+    /* 2C64 */ s32 unk2C64;
+    u8 pad2C68[0x18];
+} LifeKeepCareerMenu;
+
 extern u8 lbl_1_data_134918[68];
 extern u8 lbl_1_data_134958[240];
 extern void *lbl_1_data_1348F8[];
@@ -121,18 +138,18 @@ void *LifeKeepCareerMenu_Create(void *arg0) {
     void __construct_array(void *, void *, void *, s32, s32);
     u8 *p;
     SeasonScreen_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = lbl_1_data_134958;
+    ((LifeKeepCareerMenu *)arg0)->vtable = lbl_1_data_134958;
     p = (u8 *)arg0 + 0x2BB0;
     do {
         Math_ClearVec4(p);
         p += 0x10;
     } while (p < (u8 *)arg0 + 0x2BE0);
     ListCursor_Create((u8 *)arg0 + 0x2BE8);
-    M2C_FIELD(arg0, s32 *, 0x2C54) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C58) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C5C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C60) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C64) = 0;
+    ((LifeKeepCareerMenu *)arg0)->unk2C54 = 0;
+    ((LifeKeepCareerMenu *)arg0)->unk2C58 = 0;
+    ((LifeKeepCareerMenu *)arg0)->unk2C5C = 0;
+    ((LifeKeepCareerMenu *)arg0)->unk2C60 = 0;
+    ((LifeKeepCareerMenu *)arg0)->unk2C64 = 0;
     __construct_array((u8 *)arg0 + 0x2C68, LifeCareerCardHolder_InitNull, LifeCareerCardHolder_Destroy, 4, 3);
     return arg0;
 }
@@ -160,8 +177,8 @@ void LifeKeepCareerMenu_Init(void *arg0) {
     LifeData_Get();
     LifeData_UseCurrentPlayer();
     LifeCareers_ClearAll();
-    M2C_FIELD(arg0, u8 *, 0x2BE1) = 0;
-    M2C_FIELD(arg0, u8 *, 0x2BE0) = 0;
+    ((LifeKeepCareerMenu *)arg0)->unk2BE1 = 0;
+    ((LifeKeepCareerMenu *)arg0)->unk2BE0 = 0;
     SeasonScreen_Init(arg0);
 }
 
@@ -257,7 +274,7 @@ void LifeKeepCareerMenu_WaitExitAnswer(void *);
 #pragma use_lmw_stmw on
 /* Changes what the screen to keep a career is doing. */
 void LifeKeepCareerMenu_SetState(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x2BE4) = arg1;
+    ((LifeKeepCareerMenu *)arg0)->unk2BE4 = arg1;
     {
         PtmfTable table = lbl_1_rodata_29F78;
         LifeKeepCareerMenu_SetHandler(arg0, table.entries[arg1]);

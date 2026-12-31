@@ -30,6 +30,7 @@
 #include "game/roster/player_card.h"
 #include "game/ui/glyph_text.h"
 #include "game/league/league_info_menus.h"
+#include "game/match/result_scene_data.h"
 extern s32 Lineup_IsRealPitcherIn(u8 *);
 
 typedef struct { u8 a[13]; u8 m[4][9]; u8 b[14]; } Clr32C940;
@@ -3115,7 +3116,7 @@ extern "C" void ResultScene_Release(void *arg0) {
         *(V31A444 **)((u8 *)arg0 + 0x1B14) = 0;
     }
     p = (u8 *)arg0;
-    for (i = 0; i < *(s32 *)((u8 *)arg0 + 0x1A28); i++) {
+    for (i = 0; i < ((ResultScene *)arg0)->unk1A28; i++) {
         V31A444 *q = *(V31A444 **)(p + 0x1A0C);
         if (q != 0) {
             if (q != 0) {

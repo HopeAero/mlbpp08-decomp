@@ -35,6 +35,21 @@
 #include "game/season/trade.h"
 #include "game/ui/page_scroll_list.h"
 
+/* Trade Player Menu: 0x2D80 bytes. */
+typedef struct TradePlayerMenu {
+    /* 0000 */ void *vtable;
+    u8 pad4[0x2BA0];
+    /* 2BA4 */ s32 unk2BA4;
+    u8 pad2BA8[0x58];
+    /* 2C00 */ s32 unk2C00;
+    /* 2C04 */ s32 unk2C04;
+    /* 2C08 */ void *unk2C08;
+    /* 2C0C */ s32 unk2C0C;
+    u8 pad2C10[0xB0];
+    /* 2CC0 */ void *unk2CC0;
+    u8 pad2CC4[0xBC];
+} TradePlayerMenu;
+
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
@@ -1115,12 +1130,12 @@ inline Table66E354 *copyTable66E354(Table66E354 *dst, const Table66E354 *src) {
 
 void *TradePlayerMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_15BEF8);
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = -1;
-    M2C_FIELD(arg0, s32 *, 0x2C00) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C04) = 0;
+    ((TradePlayerMenu *)arg0)->vtable = ((u8 *)lbl_1_data_15BEF8);
+    ((TradePlayerMenu *)arg0)->unk2BA4 = -1;
+    ((TradePlayerMenu *)arg0)->unk2C00 = 0;
+    ((TradePlayerMenu *)arg0)->unk2C04 = 0;
     M2C_FIELD(arg0, s32 *, 0x2C08) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C0C) = 0;
+    ((TradePlayerMenu *)arg0)->unk2C0C = 0;
     M2C_FIELD(arg0, s32 *, 0x2CC0) = 0;
     memset((u8 *)arg0 + 0x2C10, 0, 0xB0);
     memset((u8 *)arg0 + 0x2CC4, 0, 0xB0);
@@ -1215,7 +1230,7 @@ void TradePlayerMenu_InstallStepMethod(void *, void *);
 void TradePlayerMenu_SetStep(void *arg0, s32 arg1) {
     Unk55CDA8 tbl[1];
     Unk55CDA8 sel;
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
+    ((TradePlayerMenu *)arg0)->unk2BA4 = arg1;
     tbl[0] = lbl_1_rodata_40B7C[0];
     sel = tbl[arg1];
     TradePlayerMenu_InstallStepMethod(arg0, &sel);
@@ -1229,12 +1244,12 @@ void TradePlayerMenu_InstallStepMethod(void *__restrict arg0, void *__restrict a
 
 #pragma dont_inline off
 void TradePlayerMenu_SelectPlayer(u8 *arg0) {
-    s32 row = (s32)ScrollListBase_GetIndex(*(void **)(arg0 + 0x2C08));
+    s32 row = (s32)ScrollListBase_GetIndex(((TradePlayerMenu *)arg0)->unk2C08);
     u16 id = *(u16 *)(arg0 + row * 2 + 0x2BA8);
-    fn670C34_v4C(*(void **)(arg0 + 0x2C08));
-    if (fn670C34_v4C(*(void **)(arg0 + 0x2C08)) == 1) {
-        SeasonPlayerCard_ShowById(*(void **)(arg0 + 0x2CC0), id);
-    } else if (fn670C34_v3C(*(void **)(arg0 + 0x2C08)) == 0) {
+    fn670C34_v4C(((TradePlayerMenu *)arg0)->unk2C08);
+    if (fn670C34_v4C(((TradePlayerMenu *)arg0)->unk2C08) == 1) {
+        SeasonPlayerCard_ShowById(((TradePlayerMenu *)arg0)->unk2CC0, id);
+    } else if (fn670C34_v3C(((TradePlayerMenu *)arg0)->unk2C08) == 0) {
         if (Input_IsAcceptPressed(0) != 0) {
             if (PlayerNameCard_IsMarkVisible(*(void **)(arg0 + row * 4 + 0x2C10)) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);

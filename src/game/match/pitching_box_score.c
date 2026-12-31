@@ -25,6 +25,14 @@
 #include "game/match/batting_box_score.h"
 #include "game/roster/player_code.h"
 
+/* Pitching Box Score: 0x43C0 bytes. */
+typedef struct PitchingBoxScore {
+    u8 pad0[0x2CF8];
+    /* 2CF8 */ s32 unk2CF8;
+    /* 2CFC */ s32 unk2CFC;
+    u8 pad2D00[0x16C0];
+} PitchingBoxScore;
+
 extern void BoxScoreTable_Update(void);
 extern void BoxScoreTable_Release(void);
 #pragma cplusplus on
@@ -622,8 +630,8 @@ extern "C" void PitchingBoxScore_BuildTable(u8 *self) {
         }
         ((E1AB3FC *)(self + 0x3884))->v10(q);
     }
-    *(s32 *)(self + 0x2cf8) = 0xb;
-    *(s32 *)(self + 0x2cfc) = n + 1;
+    ((PitchingBoxScore *)self)->unk2CF8 = 0xb;
+    ((PitchingBoxScore *)self)->unk2CFC = n + 1;
     void *end = TableRow_New(BoxScore_GetSlidePane(self, 4));
     ((O1AB3FC *)end)->v10(0);
     ((E1AB3FC *)(self + 0x379c))->v10(end);
@@ -632,8 +640,8 @@ extern "C" void PitchingBoxScore_BuildTable(u8 *self) {
     ScrollBar_SetPosY((void *)BoxScore_GetScrollBar((u8 *)self, 1), y);
     ScrollBar_SetPageRows((void *)BoxScore_GetScrollBar((u8 *)self, 1), 8);
     ScrollBar_SetPageRows((void *)BoxScore_GetScrollBar((u8 *)self, 0), 0xb);
-    ScrollBar_SetCount((void *)BoxScore_GetScrollBar((u8 *)self, 1), *(s32 *)(self + 0x2cf8));
-    ScrollBar_SetCount((void *)BoxScore_GetScrollBar((u8 *)self, 0), *(s32 *)(self + 0x2cfc));
+    ScrollBar_SetCount((void *)BoxScore_GetScrollBar((u8 *)self, 1), ((PitchingBoxScore *)self)->unk2CF8);
+    ScrollBar_SetCount((void *)BoxScore_GetScrollBar((u8 *)self, 0), ((PitchingBoxScore *)self)->unk2CFC);
 }
 #pragma pop
 #pragma cplusplus reset

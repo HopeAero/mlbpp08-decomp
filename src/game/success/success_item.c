@@ -23,6 +23,32 @@
 #include "game/success/success_match.h"
 #include "game/success/success_stage.h"
 #include "game/success/success_status_panel.h"
+#include "game/success/success_equip_list_data.h"
+
+/* Success Equip Menu: 0xB0 bytes. */
+typedef struct SuccessEquipMenu {
+    u8 pad0[0x35];
+    /* 35 */ s8 unk35;
+    u8 pad36[0x2];
+    /* 38 */ void *surfBuilder38;
+    /* 3C */ void *unk3C;
+    /* 40 */ s8 unk40;
+    u8 pad41[0x1];
+    /* 42 */ u8 unk42;
+    u8 pad43[0x1];
+    /* 44 */ s16 unk44;
+    u8 pad46[0x16];
+    /* 5C */ void *unk5C;
+    /* 60 */ void *unk60;
+    u8 pad64[0x1];
+    /* 65 */ u8 unk65;
+    u8 pad66[0xA];
+    /* 70 */ void *surfBuilder70;
+    u8 pad74[0xC];
+    /* 80 */ s32 unk80;
+    /* 84 */ void *unk84;
+    u8 pad88[0x28];
+} SuccessEquipMenu;
 
 /* a picture and the place where it is drawn */
 
@@ -1429,8 +1455,8 @@ void* SuccessEquipMenu_Destroy(void* arg0, int arg1) {
 void SuccessEquipMenu_ForgetChild(void *arg0, void *arg1) {
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
-        if (((void *(*)(void))Task_GetCaller)() == *(void **)((u8 *)arg0 + 0x60)) {
-            *(void **)((u8 *)arg0 + 0x60) = 0;
+        if (((void *(*)(void))Task_GetCaller)() == ((SuccessEquipMenu *)arg0)->unk60) {
+            ((SuccessEquipMenu *)arg0)->unk60 = 0;
         }
     }
     UpdateTask_OnMessage(arg0, arg1);
@@ -1445,7 +1471,7 @@ extern "C" int SuccessEquipMenu_WaitExit(void *);
 extern "C" int SuccessEquipMenu_Finish(void *);
 /* Runs the equipment screen: build, slide in, use, slide out, close. */
 extern "C" void SuccessEquipMenu_Update(void *arg0) {
-    switch (*(s8 *)((u8 *)arg0 + 0x35)) {
+    switch (((SuccessEquipMenu *)arg0)->unk35) {
     case 0:
         if ((u32)fn_1_1E8C90(arg0) == 1) ((V1DF354 *)arg0)->vf1C(1);
         break;
@@ -1595,7 +1621,7 @@ extern "C" int SuccessEquipMenu_SelectKind(void *arg0) {
         Sound_Post(0x1003);
         return 0;
     }
-    if (SuccessItem_CountKind(lbl_1_bss_E850, *(s8 *)((u8 *)arg0 + 0x40)) == 0) {
+    if (SuccessItem_CountKind(lbl_1_bss_E850, ((SuccessEquipMenu *)arg0)->unk40) == 0) {
         Sound_Post(0x1003);
         return 0;
     }
@@ -1605,9 +1631,9 @@ extern "C" int SuccessEquipMenu_SelectKind(void *arg0) {
 
 /* Opens the list of the chosen kind of gear and waits until it closes. */
 extern "C" s32 SuccessEquipMenu_UpdateList(u8 *arg0) {
-    if ((s8)arg0[0x65] == 0) {
-        *(void **)(arg0 + 0x60) = SuccessEquipList_Open(arg0, *(void **)(arg0 + 0x5C), 0, *(s8 *)(arg0 + 0x40));
-        arg0[0x65] = arg0[0x65] + 1;
+    if ((s8)((SuccessEquipMenu *)arg0)->unk65 == 0) {
+        ((SuccessEquipMenu *)arg0)->unk60 = SuccessEquipList_Open(arg0, ((SuccessEquipMenu *)arg0)->unk5C, 0, ((SuccessEquipMenu *)arg0)->unk40);
+        ((SuccessEquipMenu *)arg0)->unk65 = ((SuccessEquipMenu *)arg0)->unk65 + 1;
     } else if (SuccessEquipList_Get() == 0) {
         return 1;
     }
@@ -1648,7 +1674,7 @@ void SuccessEquipMenu_Init(void *p) {
 /* Deletes the windows, icons and texts of the equipment screen. */
 extern "C" void SuccessEquipMenu_DestroyParts(u8 *arg0) {
     s32 i;
-    if (*(s32 *)(arg0 + 0x80) != 0) {
+    if (((SuccessEquipMenu *)arg0)->unk80 != 0) {
         s32 manager = (s32)SuccessStatusPanel_Get();
         if (manager != 0) {
             SuccessStatusPanel_Refresh((void *)manager);
@@ -1732,7 +1758,7 @@ extern "C" u32 SuccessEquipMenu_Slide(void *arg0, int arg1) {
         }
     }
     r = ((VObj1E9440 *)arg0)->vf34();
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x80), 0.0f, *(s16 *)((u8 *)arg0 + 0x44));
+    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x80), 0.0f, ((SuccessEquipMenu *)arg0)->unk44);
     return r != 0;
 }
 
@@ -1745,9 +1771,9 @@ extern "C" void SuccessEquipMenu_DrawTab(u8 *arg0) {
         }
         *(Obj1E951 **)(arg0 + 0x70) = 0;
     }
-    *(void **)(arg0 + 0x70) = SurfBuilder_Create(0x40);
-    ((void (*)(void *, s32, s32, s32, s32))SuccessEquipMenu_DrawPicture)(arg0, 1, 2, ((s8)arg0[0x40]) * 0x58 + 0x24, 0x117);
-    Picture_SetData(*(void **)(arg0 + 0x84), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x70)), 1)));
+    ((SuccessEquipMenu *)arg0)->surfBuilder70 = SurfBuilder_Create(0x40);
+    ((void (*)(void *, s32, s32, s32, s32))SuccessEquipMenu_DrawPicture)(arg0, 1, 2, ((s8)(u8)((SuccessEquipMenu *)arg0)->unk40) * 0x58 + 0x24, 0x117);
+    Picture_SetData(((SuccessEquipMenu *)arg0)->unk84, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x70)), 1)));
 }
 
 extern "C" void SuccessEquipMenu_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
@@ -2037,10 +2063,10 @@ extern "C" void SuccessEquipMenu_DrawCursor(u8 *arg0) {
         delete obj;
         *(Obj1F01B0 **)(arg0 + 0x38) = 0;
     }
-    *(void **)(arg0 + 0x38) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(arg0 + 0x38), 0x10F1, lbl_1_data_50174[(s8)arg0[0x42]]);
-    Picture_SetData(*(void **)(arg0 + 0x3C), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x38)), 1)));
-    Pane_SetPosXY(*(void **)(arg0 + 0x3C), 28.0f, (f32)((s8)arg0[0x40] * 64 + 0x55));
+    ((SuccessEquipMenu *)arg0)->surfBuilder38 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((SuccessEquipMenu *)arg0)->surfBuilder38, 0x10F1, lbl_1_data_50174[(s8)((SuccessEquipMenu *)arg0)->unk42]);
+    Picture_SetData(((SuccessEquipMenu *)arg0)->unk3C, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x38)), 1)));
+    Pane_SetPosXY(((SuccessEquipMenu *)arg0)->unk3C, 28.0f, (f32)((s8)(u8)((SuccessEquipMenu *)arg0)->unk40 * 64 + 0x55));
     (*(Obj1EBD04 **)(arg0 + 0x3C))->vf10(1);
 }
 #pragma cplusplus reset
@@ -2169,8 +2195,8 @@ int SuccessEquipList_WaitEntry(void *arg0) {
 extern "C" int SuccessEquipList_UpdateUse(Obj1EA *arg0) {
     if (SuccessEquipList_ReadButtons(arg0) != 0) {
         SuccessEquipList_Slide(arg0, -1);
-        if (*(s32 *)((u8 *)arg0 + 0x64) == 1) {
-            ((u8 *)arg0)[0xCE] = 2;
+        if (((SuccessEquipList *)arg0)->unk64 == 1) {
+            ((SuccessEquipList *)arg0)->unkCE = 2;
         }
         return 1;
     }
@@ -2283,14 +2309,14 @@ void SuccessEquipList_DrawEntries(void *);
 /* Puts on the piece of gear being pointed at. */
 s32 SuccessEquipList_EquipSelected(u8 *arg0) {
     extern u8 lbl_1_bss_E850[];
-    if ((s8)arg0[0xA6] == 0 || (arg0[0xA7] == (arg0 + ((s8)arg0[0x40] << 1))[0x9C] && (s8)arg0[0xA8] == (s8)(arg0 + ((s8)arg0[0x40] << 1))[0x9D])) {
+    if ((s8)((SuccessEquipList *)arg0)->unkA6 == 0 || (((SuccessEquipList *)arg0)->unkA7 == (arg0 + ((s8)((SuccessEquipList *)arg0)->unk40 << 1))[0x9C] && (s8)((SuccessEquipList *)arg0)->unkA8 == (s8)(arg0 + ((s8)((SuccessEquipList *)arg0)->unk40 << 1))[0x9D])) {
         Sound_Post(0x1003);
         return 0;
     }
     Sound_Post(0x1001);
-    arg0[0xA7] = (arg0 + ((s8)arg0[0x40] << 1))[0x9C];
-    arg0[0xA8] = (arg0 + ((s8)arg0[0x40] << 1))[0x9D];
-    SuccessItem_Equip(lbl_1_bss_E850, arg0[0xA7], ((s8 *)arg0)[0xA8]);
+    ((SuccessEquipList *)arg0)->unkA7 = (arg0 + ((s8)((SuccessEquipList *)arg0)->unk40 << 1))[0x9C];
+    ((SuccessEquipList *)arg0)->unkA8 = (arg0 + ((s8)((SuccessEquipList *)arg0)->unk40 << 1))[0x9D];
+    SuccessItem_Equip(lbl_1_bss_E850, ((SuccessEquipList *)arg0)->unkA7, ((s8 *)arg0)[0xA8]);
     SuccessEquipList_DrawEntries(arg0);
     ((void (*)(void *))SuccessEquipList_RefreshOthers)(arg0);
     return 0;

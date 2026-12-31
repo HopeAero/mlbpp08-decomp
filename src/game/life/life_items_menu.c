@@ -38,6 +38,46 @@
 #include "game/ui/message_window.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/season/season_save_reader_data.h"
+
+/* Life Items Menu: 0x49B0 bytes. */
+typedef struct LifeItemsMenu {
+    u8 pad0[0x2F68];
+    /* 2F68 */ void *lifeTextFrame;
+    u8 pad2F6C[0x214];
+    /* 3180 */ void *yesNoWindow;
+    /* 3184 */ void *messageWindow;
+    u8 pad3188[0x16E8];
+    /* 4870 */ u8 unk4870;
+    u8 pad4871[0x12F];
+    /* 49A0 */ s32 unk49A0;
+    /* 49A4 */ s32 unk49A4;
+    /* 49A8 */ void *unk49A8;
+    /* 49AC */ void *unk49AC;
+} LifeItemsMenu;
+
+/* Life Load Menu: 0x2C70 bytes. */
+typedef struct LifeLoadMenu {
+    u8 pad0[0x2BE0];
+    /* 2BE0 */ s32 unk2BE0;
+    u8 pad2BE4[0x6C];
+    /* 2C50 */ s32 unk2C50;
+    /* 2C54 */ void *empty;
+    u8 pad2C58[0x18];
+} LifeLoadMenu;
+
+/* Life Property Menu: 0x4210 bytes. */
+typedef struct LifePropertyMenu {
+    u8 pad0[0x2E70];
+    /* 2E70 */ void *lifeTextFrame;
+    /* 2E74 */ u8 unk2E74;
+    u8 pad2E75[0x136B];
+    /* 41E0 */ s32 unk41E0;
+    u8 pad41E4[0x20];
+    /* 4204 */ void *yesNoWindow;
+    /* 4208 */ u8 unk4208;
+    u8 pad4209[0x7];
+} LifePropertyMenu;
 extern void *lbl_1_data_1358F0[];
 #pragma cplusplus on
 struct D890C_Holder {
@@ -577,7 +617,7 @@ void LifePropertyMenu_BuildStep(void *arg0) {
     LifePropertyMenu_BuildButtons(arg0);
     LifePropertyMenu_BuildCursor(arg0);
     LifePropertyMenu_BuildQuestion(arg0);
-    LifePropertyFocus_Init((s32 *)((u8 *)arg0 + 0x41E4), (s32)((u8 *)arg0 + 0x2F90), (s32)((u8 *)arg0 + 0x30B0), (s32)((u8 *)arg0 + 0x3880), *(s32 *)((u8 *)arg0 + 0x41E0), (s32 *)((u8 *)arg0 + 0x3FB0));
+    LifePropertyFocus_Init((s32 *)((u8 *)arg0 + 0x41E4), (s32)((u8 *)arg0 + 0x2F90), (s32)((u8 *)arg0 + 0x30B0), (s32)((u8 *)arg0 + 0x3880), ((LifePropertyMenu *)arg0)->unk41E0, (s32 *)((u8 *)arg0 + 0x3FB0));
     LifePropertyMenu_ShowDescription(arg0);
 }
 
@@ -752,9 +792,9 @@ u16 LifeText_GetDigitCode(u16 arg0) {
 /* Opens the yes or no window with a question. */
 void LifePropertyMenu_OpenQuestion(u8 *arg0, s32 arg1) {
     Sound_PlayEffect(Engine_GetSound(), 0x1001);
-    YesNoWindow_SetText(*(void **)(arg0 + 0x4204), (void *)arg1, 1, 0, 0x19);
-    YesNoWindow_Open(*(void **)(arg0 + 0x4204), 1, 0);
-    arg0[0x4208] = 1;
+    YesNoWindow_SetText(((LifePropertyMenu *)arg0)->yesNoWindow, (void *)arg1, 1, 0, 0x19);
+    YesNoWindow_Open(((LifePropertyMenu *)arg0)->yesNoWindow, 1, 0);
+    ((LifePropertyMenu *)arg0)->unk4208 = 1;
 }
 
 /* Places the two sheets that hold the property screen. */
@@ -805,28 +845,28 @@ void LifePropertyMenu_BuildTextBox(void *arg0) {
     Math_ClearVec4(b);
     Layout_LoadPoint(a, places427F04[4][0], places427F04[4][1]);
     Layout_LoadPoint(b, places427F04[5][0], places427F04[5][1]);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0x2E70), 0);
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x2E70), a[0] - b[0], a[1] - b[1]);
-    LifeTextFrame_SetLineCount(*(void **)((u8 *)arg0 + 0x2E70), 2);
-    *(u8 *)((u8 *)arg0 + 0x2E74) = 1;
+    Pane_SetRoot(((LifePropertyMenu *)arg0)->lifeTextFrame, 0);
+    Pane_SetPosXY(((LifePropertyMenu *)arg0)->lifeTextFrame, a[0] - b[0], a[1] - b[1]);
+    LifeTextFrame_SetLineCount(((LifePropertyMenu *)arg0)->lifeTextFrame, 2);
+    ((LifePropertyMenu *)arg0)->unk2E74 = 1;
 }
 
 /* Shows or hides the description. */
 void LifePropertyMenu_ShowText(u8 *arg0, u8 arg1) {
-    LifeTextFrame_ShowLine(*(void **)(arg0 + 0x2E70), (s32)arg1, 0);
-    arg0[0x2E74] = arg1;
+    LifeTextFrame_ShowLine(((LifePropertyMenu *)arg0)->lifeTextFrame, (s32)arg1, 0);
+    ((LifePropertyMenu *)arg0)->unk2E74 = arg1;
 }
 
 void *YesNoWindow_Add(s32, s32, s32, s32, s32);
 void LifePropertyMenu_DrawLabels(void *, s32);
 /* Tells whether the description is shown. */
 s32 LifePropertyMenu_IsTextShown(u8 *arg0) {
-    return arg0[0x2E74];
+    return ((LifePropertyMenu *)arg0)->unk2E74;
 }
 
 /* Adds the yes or no window of the property screen. */
 void LifePropertyMenu_BuildQuestion(void *arg0) {
-    *(void **)((u8 *)arg0 + 0x4204) = YesNoWindow_Add(Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
+    ((LifePropertyMenu *)arg0)->yesNoWindow = YesNoWindow_Add(Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
 }
 
 /* Adds the fixed titles of the property screen. */
@@ -2154,29 +2194,29 @@ extern "C" void LifeItemsMenu_OpenButtonScene(Obj427380 *);
 extern "C" void LifeItemsMenu_Update(u8 *self)
 {
     Screen_Update(self);
-    if (*(s32 *)(self + 0x49a4) == 1) {
-        if (YesNoWindow_IsWaiting(*(void **)(self + 0x3180))) return;
-        if (!YesNoWindow_ReadAnswer(*(void **)(self + 0x3180))) {
-            *(s32 *)(self + 0x49a4) = 0;
+    if (((LifeItemsMenu *)self)->unk49A4 == 1) {
+        if (YesNoWindow_IsWaiting(((LifeItemsMenu *)self)->yesNoWindow)) return;
+        if (!YesNoWindow_ReadAnswer(((LifeItemsMenu *)self)->yesNoWindow)) {
+            ((LifeItemsMenu *)self)->unk49A4 = 0;
         } else {
             LifeItemsMenu_Accept(self);
-            if (*(s32 *)(self + 0x49a0) == 0) {
+            if (((LifeItemsMenu *)self)->unk49A0 == 0) {
                 LifeItemFocus_ShowActions(self + 0x4870);
                 LifeItemActions_Refresh(self + 0x4550);
             }
             ((s32 (*)(s32))LifeItemsMenu_ShowDescription)((s32)(self));
         }
-    } else if (*(s32 *)(self + 0x49a4) == 2) {
-        if (!Window_IsMoving(*(void **)(self + 0x3184))) {
-            *(s32 *)(self + 0x49a0) = 0;
-            *(s32 *)(self + 0x49a4) = 0;
+    } else if (((LifeItemsMenu *)self)->unk49A4 == 2) {
+        if (!Window_IsMoving(((LifeItemsMenu *)self)->messageWindow)) {
+            ((LifeItemsMenu *)self)->unk49A0 = 0;
+            ((LifeItemsMenu *)self)->unk49A4 = 0;
             LifeItemFocus_ShowActions(self + 0x4870);
             LifeItemActions_Refresh(self + 0x4550);
         }
     } else if (((F42BFAC *)(self + 0x4870))->f1) {
         if (((s32 (*)(u8 *))LifeItemFocus_UpdateSlide)(self + 0x4870)) {
             LifeItemFocus_EndSlide(self + 0x4870);
-            if (self[0x4870] & 8) LifeItemFocus_PlaceAfterSlide((Flag0 *)(self + 0x4870));
+            if (((LifeItemsMenu *)self)->unk4870 & 8) LifeItemFocus_PlaceAfterSlide((Flag0 *)(self + 0x4870));
         }
     } else if (Input_IsRightPressed(0) || Input_IsLeftPressed(0) || Input_IsUpPressed(0) || Input_IsDownPressed(0)) {
         LifeItemFocus_Move(self + 0x4870, 0);
@@ -2184,8 +2224,8 @@ extern "C" void LifeItemsMenu_Update(u8 *self)
         ((s32 (*)(s32))LifeItemsMenu_ShowDescription)((s32)(self));
     } else if (Input_IsCancelPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        if (LifeItemFocus_Move(self + 0x4870, (u8)*(s32 *)(self + 0x49a0))) {
-            if (*(s32 *)(self + 0x49a0) != 0) *(s32 *)(self + 0x49a0) = 0;
+        if (LifeItemFocus_Move(self + 0x4870, (u8)((LifeItemsMenu *)self)->unk49A0)) {
+            if (((LifeItemsMenu *)self)->unk49A0 != 0) ((LifeItemsMenu *)self)->unk49A0 = 0;
             ((s32 (*)(s32))LifeItemsMenu_ShowDescription)((s32)(self));
         } else {
             ((V42BFAC *)self)->vC0(0x14f, 0);
@@ -2203,7 +2243,7 @@ extern "C" void LifeItemsMenu_Update(u8 *self)
             }
         } else {
             LifeItemsMenu_Accept(self);
-            if (*(s32 *)(self + 0x49a0) == 0) {
+            if (((LifeItemsMenu *)self)->unk49A0 == 0) {
                 LifeItemFocus_ShowActions(self + 0x4870);
                 LifeItemActions_Refresh(self + 0x4550);
             }
@@ -2661,7 +2701,7 @@ void LifeItemsMenu_ShowDescription(void *arg0) {
     } else {
         return;
     }
-    LifeTextFrame_SetLine(*(void **)((u8 *)arg0 + 0x2F68), buf, 0);
+    LifeTextFrame_SetLine(((LifeItemsMenu *)arg0)->lifeTextFrame, buf, 0);
 }
 #pragma opt_optimizecontrolflow reset
 #pragma pop
@@ -2783,9 +2823,9 @@ void LifeItemsMenu_BuildTextBox(u8 *arg0) {
     *(s32 *)(arg0 + 0x2F68) = (s32)LifeTextFrame_New(arg0 + 0x2E40, 0, 0x100, 0x40);
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, lbl_1_rodata_2A4C8[12], lbl_1_rodata_2A4C8[13]);
-    Pane_SetRoot(*(void **)(arg0 + 0x2F68), 0);
-    Pane_SetPosXY(*(void **)(arg0 + 0x2F68), pos[0], pos[1]);
-    LifeTextFrame_SetLineCount(*(void **)(arg0 + 0x2F68), 2);
+    Pane_SetRoot(((LifeItemsMenu *)arg0)->lifeTextFrame, 0);
+    Pane_SetPosXY(((LifeItemsMenu *)arg0)->lifeTextFrame, pos[0], pos[1]);
+    LifeTextFrame_SetLineCount(((LifeItemsMenu *)arg0)->lifeTextFrame, 2);
 }
 
 #pragma cplusplus reset
@@ -2903,7 +2943,7 @@ void LifeItemsMenu_BuildTitle(void *arg0) {
 
 /* Adds the yes or no window of the screen of items. */
 void LifeItemsMenu_BuildQuestion(void *arg0) {
-    *(void **)((u8 *)arg0 + 0x3180) = YesNoWindow_Add(Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
+    ((LifeItemsMenu *)arg0)->yesNoWindow = YesNoWindow_Add(Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
 }
 
 /* Adds the notice window of the screen of items. */
@@ -2929,8 +2969,8 @@ void LifeItemsMenu_BuildGauges(u8 *arg0) {
 
 /* Writes the present energy and fatigue on the bars. */
 void LifeItemsMenu_UpdateGauges(u8 *arg0) {
-    LifeGauge_SetValue(*(void **)(arg0 + 0x49A8), (u8)Life_GetEnergy());
-    LifeGauge_SetValue(*(void **)(arg0 + 0x49AC), (u8)Life_GetFatigue());
+    LifeGauge_SetValue(((LifeItemsMenu *)arg0)->unk49A8, (u8)Life_GetEnergy());
+    LifeGauge_SetValue(((LifeItemsMenu *)arg0)->unk49AC, (u8)Life_GetFatigue());
 }
 
 #pragma cplusplus on
@@ -2942,7 +2982,7 @@ extern "C" void LifeItemsMenu_OpenButtonScene(Obj427380 *arg0) {
 #pragma cplusplus reset
 /* Does what the accept button asks: choose an item or do the action. */
 void LifeItemsMenu_Accept(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x49A0)) {
+    switch (((LifeItemsMenu *)arg0)->unk49A0) {
     case 0:
         LifeItemsMenu_ChooseSlot(arg0);
         break;
@@ -3299,17 +3339,17 @@ s32 LifeItem_GetGearKind(void *arg0, void *arg1)
 void LifeItemsMenu_OpenQuestion(u8 *arg0, s32 arg1, s32 arg2)
 {
     Sound_PlayEffect(Engine_GetSound(), 0x1001);
-    YesNoWindow_SetText(*(void **)(arg0 + 0x3180), (void *)arg2, 1, 0, 0x19);
-    YesNoWindow_Open(*(void **)(arg0 + 0x3180), 1, 0);
-    *(s32 *)(arg0 + 0x49A4) = arg1;
+    YesNoWindow_SetText(((LifeItemsMenu *)arg0)->yesNoWindow, (void *)arg2, 1, 0, 0x19);
+    YesNoWindow_Open(((LifeItemsMenu *)arg0)->yesNoWindow, 1, 0);
+    ((LifeItemsMenu *)arg0)->unk49A4 = arg1;
 }
 
 /* Opens the notice window with a text and a sound. */
 void LifeItemsMenu_OpenNotice(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Sound_PlayEffect(Engine_GetSound(), arg3);
-    MessageWindow_SetText(*(void **)(arg0 + 0x3184), arg2, 1);
-    MessageWindow_Open(*(void **)(arg0 + 0x3184), 1, 0);
-    *(s32 *)(arg0 + 0x49A4) = arg1;
+    MessageWindow_SetText(((LifeItemsMenu *)arg0)->messageWindow, arg2, 1);
+    MessageWindow_Open(((LifeItemsMenu *)arg0)->messageWindow, 1, 0);
+    ((LifeItemsMenu *)arg0)->unk49A4 = arg1;
 }
 
 /* Adds the dark cover of an action that cannot be chosen. */
@@ -5087,7 +5127,7 @@ __declspec(section ".rodata") static void *lbl_1_rodata_2A740[9] = {
 /* Changes what the screen that loads a game is doing. */
 void LifeLoadMenu_SetState(void *arg0, int arg1) {
     Unk54CB10Tbl tbl;
-    *(int *)((char *)arg0 + 0x2be0) = arg1;
+    ((LifeLoadMenu *)arg0)->unk2BE0 = arg1;
     tbl = *(Unk54CB10Tbl *)lbl_1_rodata_2A740;
     LifeLoadMenu_SetHandler(arg0, tbl.e[arg1]);
 }
@@ -5139,12 +5179,12 @@ void LifeLoadMenu_WaitRead(void *arg0) {
 
 /* Tells whether the reading or writing of saved games is over. */
 int SeasonSaveReader_IsDone(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x50);
+    return ((SeasonSaveReader *)arg0)->unk50;
 }
 
 /* Tells whether the saved games could be read or written. */
 int SeasonSaveReader_HasSucceeded(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x51);
+    return ((SeasonSaveReader *)arg0)->unk51;
 }
 
 /* Tells whether a saved game slot can be used (0 when the card check gave 1; SeasonSave_FindNewest skips those). */
@@ -5174,7 +5214,7 @@ extern "C" void LifeLoadMenu_UpdateChoice(u8 *arg0) {
         LifeSaveCard_SetSave(LifeSaveCardHolder_Get(arg0 + 0x2C58), 0, 0, 1);
         LifeSaveCard_SetSave(LifeSaveCardHolder_Get(arg0 + 0x2C5C), 1, 0, 1);
         LifeSaveCard_SetSave(LifeSaveCardHolder_Get(arg0 + 0x2C60), 2, 0, 1);
-        CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x2C50)), 1);
+        CursorFrame_SetStill((void *)(((LifeLoadMenu *)arg0)->unk2C50), 1);
         LifeLoadMenu_SetState(arg0, 0);
     } else if (Input_IsUpPressed(0)) {
         ListCursor_MoveUp(arg0 + 0x2BE4);
@@ -5188,7 +5228,7 @@ extern "C" void LifeLoadMenu_UpdateChoice(u8 *arg0) {
         idx = ListCursor_GetIndex(arg0 + 0x2BE4);
         if (LifeSaveCard_HasSave(LifeSaveCardHolder_Get(arg0 + idx * 4 + 0x2C58)) != 0) {
             SeasonSaveReader_StartLoad(SeasonSaveReader_Get(), idx);
-            CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x2C50)), 1);
+            CursorFrame_SetStill((void *)(((LifeLoadMenu *)arg0)->unk2C50), 1);
             LifeLoadMenu_SetState(arg0, 2);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
         } else {
@@ -5205,7 +5245,7 @@ extern "C" void LifeLoadMenu_UpdateChoice(u8 *arg0) {
 
 /* Tells whether the saved games have to be read again. */
 int SeasonSaveReader_MustReload(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x56);
+    return ((SeasonSaveReader *)arg0)->unk56;
 }
 
 #pragma cplusplus on
@@ -5232,7 +5272,7 @@ extern "C" void LifeLoadMenu_WaitLoad(Obj427380 *arg0) {
                     LifeSaveCard_SetSave(LifeSaveCardHolder_Get((u8 *)arg0 + 0x2C5C), 1, 0, 1);
                     LifeSaveCard_SetSave(LifeSaveCardHolder_Get((u8 *)arg0 + 0x2C60), 2, 0, 1);
                 }
-                CursorFrame_SetStill((void *)(*(s32 *)((u8 *)arg0 + 0x2C50)), 0);
+                CursorFrame_SetStill((void *)(((LifeLoadMenu *)arg0)->unk2C50), 0);
                 LifeLoadMenu_SetState(arg0, 1);
             }
         }
@@ -5242,7 +5282,7 @@ extern "C" void LifeLoadMenu_WaitLoad(Obj427380 *arg0) {
 #pragma cplusplus reset
 /* Tells whether the saved games stay as they were after a failed attempt. */
 s32 SeasonSaveReader_WasRefused(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x58) == 1;
+    return ((SeasonSaveReader *)arg0)->unk58 == 1;
 }
 
 #pragma dont_inline on
@@ -5275,8 +5315,8 @@ M2C_UNK LifeLoadMenu_BuildParts(void *arg0) {
 #pragma cplusplus on
 /* Adds the title of the screen that loads a game. */
 extern "C" void LifeLoadMenu_BuildTitle(u8 *arg0) {
-    *(void **)(arg0 + 0x2C54) = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
-    Picture_Load(*(void **)(arg0 + 0x2C54), lbl_1_data_135AD0[0], lbl_1_data_135B1C);
+    ((LifeLoadMenu *)arg0)->empty = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
+    Picture_Load(((LifeLoadMenu *)arg0)->empty, lbl_1_data_135AD0[0], lbl_1_data_135B1C);
     (*(Obj425D84 **)(arg0 + 0x2C54))->vf10(1);
 }
 
@@ -5302,7 +5342,7 @@ extern "C" void LifeLoadMenu_BuildCursor(u8 *arg0) {
     Pane_SetRoot(obj, 0);
     Pane_SetPos(*(void **)(arg0 + 0x2C50), arg0 + 0x2BB0 + ListCursor_GetIndex(arg0 + 0x2BE4) * 0x10);
     CursorFrame_SetSize(*(void **)(arg0 + 0x2C50), 492.0f, 108.0f);
-    CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x2C50)), 1);
+    CursorFrame_SetStill((void *)(((LifeLoadMenu *)arg0)->unk2C50), 1);
     (*(Obj425D84 **)(arg0 + 0x2C50))->vf10(1);
 }
 

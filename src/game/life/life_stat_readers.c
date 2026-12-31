@@ -23,6 +23,7 @@
 #include "game/life/life_items_menu.h"
 #include "game/life/life_talk_screen.h"
 #include "game/season/season_setup_and_calendar.h"
+#include "game/arrange/player_number_list_data.h"
 static inline s32 GetMode499BA8(void) { return ((s32 (*)(void))LifeSeason_GetStartKind)(); }
 static inline Flags4ADD94 *PlayerFlags(Fn4A2A60Obj *p) { return (Flags4ADD94 *)&p->pad60[1]; }
 static inline u32 GetFlag70_19(Fn4A2A60Obj *p) { return PlayerFlags(p)->a70_19; }
@@ -4403,8 +4404,8 @@ extern "C" int PlayerNumberList_DropLastBlock(void *arg0) {
     if (node != 0) {
         node->vf08(1);
     }
-    M2C_FIELD(arg0, s32 *, 0xc) = 0x3f;
-    M2C_FIELD(arg0, s32 *, 8) -= 1;
+    ((PlayerNumberList *)arg0)->unkC = 0x3f;
+    ((PlayerNumberList *)arg0)->unk8 -= 1;
     return 1;
 }
 #pragma cplusplus reset

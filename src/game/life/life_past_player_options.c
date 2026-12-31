@@ -12,6 +12,14 @@
 #include "game/ui/batter_grade_row.h"
 #include "engine/2d/picture.h"
 #include "engine/2d/picture_group.h"
+
+/* Life Past Player Options: 0x970 bytes. */
+typedef struct LifePastPlayerOptions {
+    u8 pad0[0x160];
+    /* 160 */ void *unk160;
+    /* 164 */ void *unk164;
+    u8 pad168[0x808];
+} LifePastPlayerOptions;
 extern void __construct_array(void *, void *, void *, int, int);
 extern void __destroy_arr(void *, void *, int, int);
 #include "pair.h"
@@ -235,15 +243,15 @@ extern "C" void LifePastPlayerOptions_BuildFrames(u8 *arg0) {
     Layout_LoadPoint(&b, (s32)slotFile40D, (s32)boxAPos40D[1]);
     Layout_LoadPoint(&c, (s32)slotFile40D, (s32)boxBPos40D[0]);
     Layout_LoadPoint(&d, (s32)slotFile40D, (s32)boxBPos40D[1]);
-    *(void **)(arg0 + 0x160) = (Screen_CreatePanel)(arg0, 0);
-    Pane_SetRoot(*(void **)(arg0 + 0x160), 0);
+    ((LifePastPlayerOptions *)arg0)->unk160 = (Screen_CreatePanel)(arg0, 0);
+    Pane_SetRoot(((LifePastPlayerOptions *)arg0)->unk160, 0);
     (*(VObj40D6F0 **)(arg0 + 0x160))->vf3C(b.x - a.x, b.y - a.y);
-    Pane_SetPos(*(void **)(arg0 + 0x160), &a);
+    Pane_SetPos(((LifePastPlayerOptions *)arg0)->unk160, &a);
     (*(VObj40D6F0 **)(arg0 + 0x160))->vf10(1);
-    *(void **)(arg0 + 0x164) = (Screen_CreatePanel)(arg0, 1);
-    Pane_SetRoot(*(void **)(arg0 + 0x164), 0);
+    ((LifePastPlayerOptions *)arg0)->unk164 = (Screen_CreatePanel)(arg0, 1);
+    Pane_SetRoot(((LifePastPlayerOptions *)arg0)->unk164, 0);
     (*(VObj40D6F0 **)(arg0 + 0x164))->vf3C(d.x - c.x, d.y - c.y);
-    Pane_SetPos(*(void **)(arg0 + 0x164), &c);
+    Pane_SetPos(((LifePastPlayerOptions *)arg0)->unk164, &c);
     (*(VObj40D6F0 **)(arg0 + 0x164))->vf10(1);
 }
 #pragma cplusplus reset

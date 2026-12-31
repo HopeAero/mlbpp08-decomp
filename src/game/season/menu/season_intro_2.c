@@ -37,6 +37,36 @@
 #include "game/ui/text_window.h"
 #include "game/season/ui/office_panels.h"
 
+/* Season Alternate System Menu: 0x2C40 bytes. */
+typedef struct SeasonAlternateSystemMenu {
+    /* 0000 */ u32 unk0;
+    u8 pad4[0x2C3C];
+} SeasonAlternateSystemMenu;
+
+/* Season Intro: 0x2BF0 bytes. */
+typedef struct SeasonIntro {
+    u8 pad0[0x2B98];
+    /* 2B98 */ void *unk2B98;
+    /* 2B9C */ void *unk2B9C;
+    /* 2BA0 */ void *unk2BA0;
+    /* 2BA4 */ void *unk2BA4;
+    u8 pad2BA8[0x10];
+    /* 2BB8 */ void *unk2BB8;
+    /* 2BBC */ void *officeHeader;
+    /* 2BC0 */ s32 unk2BC0;
+    /* 2BC4 */ s32 unk2BC4;
+    /* 2BC8 */ s32 unk2BC8;
+    /* 2BCC */ s32 unk2BCC;
+    /* 2BD0 */ s32 unk2BD0;
+    /* 2BD4 */ s32 unk2BD4;
+    /* 2BD8 */ s32 unk2BD8;
+    /* 2BDC */ s32 unk2BDC;
+    /* 2BE0 */ void *officeStadiumPicture;
+    /* 2BE4 */ void *unk2BE4;
+    /* 2BE8 */ s32 unk2BE8;
+    u8 pad2BEC[0x4];
+} SeasonIntro;
+
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
 
@@ -243,7 +273,7 @@ void *SeasonAlternateSystemMenu_Create(register void *arg0) {
     extern void SeasonAlternateSystemMenu_MarkEntered(void *);
     extern void *lbl_1_data_157630[];
     SeasonSystemMenu_Create(arg0);
-    M2C_FIELD(arg0, u32 *, 0) = (u32)((u8 *)lbl_1_data_157630);
+    ((SeasonAlternateSystemMenu *)arg0)->unk0 = (u32)((u8 *)lbl_1_data_157630);
     SeasonAlternateSystemMenu_MarkEntered(Season_GetData());
     return arg0;
 }
@@ -360,15 +390,15 @@ Unk8003E330 *SeasonIntro_Create(Unk8003E330 *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2BBC) = 0;
     M2C_FIELD(arg0, s32 *, 0x2BE0) = 0;
     M2C_FIELD(arg0, s32 *, 0x2BE4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BE8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BCC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BD0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BD8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BDC) = 0;
+    ((SeasonIntro *)arg0)->unk2BE8 = 0;
+    ((SeasonIntro *)arg0)->unk2BC0 = 0;
+    ((SeasonIntro *)arg0)->unk2BC4 = 0;
+    ((SeasonIntro *)arg0)->unk2BC8 = 0;
+    ((SeasonIntro *)arg0)->unk2BCC = 0;
+    ((SeasonIntro *)arg0)->unk2BD0 = 0;
+    ((SeasonIntro *)arg0)->unk2BD4 = 0;
+    ((SeasonIntro *)arg0)->unk2BD8 = 0;
+    ((SeasonIntro *)arg0)->unk2BDC = 0;
     return arg0;
 }
 
@@ -411,22 +441,22 @@ extern "C" void SeasonIntro_Release(void *arg0) {
     VObjDel649A74 *o = *(VObjDel649A74 **)((u8 *)arg0 + 0x2BE4);
     if (o != 0) {
         delete o;
-        *(void **)((u8 *)arg0 + 0x2BE4) = 0;
+        ((SeasonIntro *)arg0)->unk2BE4 = 0;
     }
     o = *(VObjDel649A74 **)((u8 *)arg0 + 0x2BE0);
     if (o != 0) {
         delete o;
-        *(void **)((u8 *)arg0 + 0x2BE0) = 0;
+        ((SeasonIntro *)arg0)->officeStadiumPicture = 0;
     }
     o = *(VObjDel649A74 **)((u8 *)arg0 + 0x2BBC);
     if (o != 0) {
         delete o;
-        *(void **)((u8 *)arg0 + 0x2BBC) = 0;
+        ((SeasonIntro *)arg0)->officeHeader = 0;
     }
     o = *(VObjDel649A74 **)((u8 *)arg0 + 0x2BB8);
     if (o != 0) {
         delete o;
-        *(void **)((u8 *)arg0 + 0x2BB8) = 0;
+        ((SeasonIntro *)arg0)->unk2BB8 = 0;
     }
     TalkScreen_Release(arg0);
 }
@@ -457,7 +487,7 @@ void SeasonIntro_CreateInserts(void *arg0) {
 
 /* Creates the message display used by the office introduction. */
 void *SeasonIntro_AddIntroMessage(u8 *arg0) {
-    return SeasonMessage_Add(arg0, *(void **)(arg0 + 0x2B9C), (void *)3, (void *)1, (void *)1);
+    return SeasonMessage_Add(arg0, ((SeasonIntro *)arg0)->unk2B9C, (void *)3, (void *)1, (void *)1);
 }
 
 /* Creates the introduction message for the active setup selection. */
@@ -472,15 +502,15 @@ void SeasonIntro_BuildCharacters(char *arg0) {
     char *p = arg0;
     s32 i = 0;
     for (; i < 8; i++) {
-        void *q = SeasonMovingCharacter_New(*(void **)(arg0 + 0x2BA0));
+        void *q = SeasonMovingCharacter_New(((SeasonIntro *)arg0)->unk2BA0);
         *(void **)(p + 0x2BC0) = q;
         Pane_SetRoot(q, 0);
         SeasonCharacter_SetKindAndFace(q, (void *)i, 0);
         p += 4;
     }
     {
-        void *r = ((void *(*)(void *))OfficeBalloon_New)(*(void **)(arg0 + 0x2B9C));
-        *(void **)(arg0 + 0x2BE4) = r;
+        void *r = ((void *(*)(void *))OfficeBalloon_New)(((SeasonIntro *)arg0)->unk2B9C);
+        ((SeasonIntro *)arg0)->unk2BE4 = r;
         Pane_SetRoot(r, 0);
     }
 }
@@ -490,20 +520,20 @@ void SeasonIntro_BuildOfficePreview(u8 *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     void *p;
     TalkScreen_Build(arg0);
-    *(void **)(arg0 + 0x2BE0) = OfficeStadiumPicture_New(*(void **)(arg0 + 0x2B98));
-    Pane_SetRoot(*(void **)(arg0 + 0x2BE0), 0);
-    OfficeStadiumPicture_ShowCurrent(*(void **)(arg0 + 0x2BE0));
+    ((SeasonIntro *)arg0)->officeStadiumPicture = OfficeStadiumPicture_New(((SeasonIntro *)arg0)->unk2B98);
+    Pane_SetRoot(((SeasonIntro *)arg0)->officeStadiumPicture, 0);
+    OfficeStadiumPicture_ShowCurrent(((SeasonIntro *)arg0)->officeStadiumPicture);
     ((void (*)(void *, f32, f32))Math_SetPoint)(pos, 0.0f, 80.0f);
-    Pane_SetPos(*(void **)(arg0 + 0x2BE0), pos);
-    *(void **)(arg0 + 0x2BBC) = OfficeHeader_Create(*(void **)(arg0 + 0x2B98));
-    Pane_SetRoot(*(void **)(arg0 + 0x2BBC), 0);
-    OfficeHeader_Refresh(*(void **)(arg0 + 0x2BBC));
-    SpeechBalloon_SetMessage(*(void **)(arg0 + 0x2BE4), *(void **)(arg0 + 0x2BA4));
+    Pane_SetPos(((SeasonIntro *)arg0)->officeStadiumPicture, pos);
+    ((SeasonIntro *)arg0)->officeHeader = OfficeHeader_Create(((SeasonIntro *)arg0)->unk2B98);
+    Pane_SetRoot(((SeasonIntro *)arg0)->officeHeader, 0);
+    OfficeHeader_Refresh(((SeasonIntro *)arg0)->officeHeader);
+    SpeechBalloon_SetMessage(((SeasonIntro *)arg0)->unk2BE4, ((SeasonIntro *)arg0)->unk2BA4);
     p = Memory_New(0x58);
     if (p != 0) {
         p = Fader_Create(p);
     }
-    *(void **)(arg0 + 0x2BB8) = p;
+    ((SeasonIntro *)arg0)->unk2BB8 = p;
     SeasonIntro_ShowStartingFunds(arg0);
 }
 
@@ -551,13 +581,13 @@ s32 SeasonIntro_FinishIntroMessageStep(void *arg0) {
     if (TalkScreen_StepNextMessage() == 0) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x2BE8) = 1;
+    ((SeasonIntro *)arg0)->unk2BE8 = 1;
     return 1;
 }
 
 /* Runs the introduction step while its completion flag is clear. */
 s32 SeasonIntro_RunPendingIntroStep(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x2BE8) != 0) {
+    if (((SeasonIntro *)arg0)->unk2BE8 != 0) {
         return 0;
     }
     TalkScreen_StepRepeat();
@@ -611,7 +641,7 @@ extern "C" void SeasonIntro_StartIntroFade(void *arg0) {
     o->vf18(*(s32 *)((char *)arg0 + 0x2BA0));
     o = *(VObj64AA14 **)((char *)arg0 + 0x2BB8);
     o->vf0C(5, 0.0f);
-    *(s32 *)((char *)arg0 + 0x2BE8) = 2;
+    ((SeasonIntro *)arg0)->unk2BE8 = 2;
 }
 
 #pragma push
@@ -621,7 +651,7 @@ extern "C" void SeasonIntro_FinishIntroFade(u8 *arg0) {
     if ((*(VT64AA90 **)(arg0 + 0x2BB8))->vf1C() != 0) {
         switch ((*(VT64AA90 **)(arg0 + 0x2BB8))->vf28()) {
         case 0:
-            *(s32 *)(arg0 + 0x2BE8) = 0;
+            ((SeasonIntro *)arg0)->unk2BE8 = 0;
             break;
         }
     }
@@ -648,7 +678,7 @@ extern "C" void SeasonIntro_ShowStartingFunds(void *self) {
 
 /* Restores the standard artwork state for the introduction panel. */
 extern "C" void SeasonIntro_ResetIntroPanelArtwork(u8 *arg0) {
-    Node_SetAlphaTree(*(void **)(arg0 + 0x2BA0), 1.0f);
+    Node_SetAlphaTree(((SeasonIntro *)arg0)->unk2BA0, 1.0f);
 }
 
 /* Returns to the prior season report or continues to the next queued scene. */
@@ -683,7 +713,7 @@ extern "C" s32 SeasonIntro_AreCharactersMoving(u8 *arg0) {
 extern "C" void SeasonIntro_SyncMessageWithPanels(u8 *arg0, s32 arg1) {
     s32 i;
     if (arg1 == 0x1F) {
-        OfficeBalloon_SetPictureSet(*(void **)(arg0 + 0x2BE4), 3);
+        OfficeBalloon_SetPictureSet(((SeasonIntro *)arg0)->unk2BE4, 3);
     } else if (arg1 == 8) {
         for (i = 0; i < 8; i++) {
             SeasonIntro_SyncMessageWithPanel(arg0, i);
@@ -706,7 +736,7 @@ extern "C" void SeasonIntro_SyncMessageWithPanel(u8 *arg0, s32 arg1) {
     if ((u32)(var - 3) <= 1) {
         var = 3;
     }
-    OfficeBalloon_SetPictureSet(*(void **)(arg0 + 0x2BE4), var);
+    OfficeBalloon_SetPictureSet(((SeasonIntro *)arg0)->unk2BE4, var);
 }
 
 #pragma cplusplus reset
@@ -717,7 +747,7 @@ extern "C" void fn_1_64AD94(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 /* Restores the default state of the introduction message display. */
 void SeasonIntro_ResetIntroMessageState(u8 *arg0) {
-    OfficeBalloon_SetPictureSet(*(void **)(arg0 + 0x2BE4), 3);
+    OfficeBalloon_SetPictureSet(((SeasonIntro *)arg0)->unk2BE4, 3);
 }
 
 void SeasonIntro_SetCharacterFace(u8 *arg0, s32 arg1, s32 arg2) {
@@ -736,7 +766,7 @@ extern "C" void SeasonIntro_SetCharacterVisible(u8 *arg0, s32 arg1, s32 arg2) {
 }
 #pragma cplusplus reset
 s32 SeasonIntro_SetPayroll(u8 *arg0) {
-    return OfficeHeader_SetPayroll(*(void **)(arg0 + 0x2BBC));
+    return OfficeHeader_SetPayroll(((SeasonIntro *)arg0)->officeHeader);
 }
 
 void SeasonMovingCharacter_SlideToPlace(void *, s32);

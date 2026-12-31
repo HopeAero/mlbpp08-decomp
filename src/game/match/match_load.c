@@ -18,6 +18,18 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "engine/2d/picture_anim.h"
 #include "engine/gfx/file_loader.h"
+
+/* Match Load: 0x8F4 bytes. */
+typedef struct MatchLoad {
+    u8 pad0[0x38];
+    /* 038 */ u32 unk38;
+    /* 03C */ void *unk3C;
+    u8 pad40[0x85C];
+    /* 89C */ void *node89C;
+    /* 8A0 */ void *node8A0;
+    /* 8A4 */ void *node8A4;
+    u8 pad8A8[0x4C];
+} MatchLoad;
 #pragma dont_reuse_strings on   /* every empty name of the step tables is its own object */
 
 static inline void Copy302304(Dst302304 *dst, const Src302304 *src) {
@@ -677,9 +689,9 @@ extern "C" void MatchLoad_Release(u8 *arg0) {
 /* Notes the mode of the match and makes the nodes it hangs from. */
 s32 MatchLoad_Init(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0x38) = arg1;
-    *(void **)(arg0 + 0x89C) = MatchLoad_CreateNode(arg0);
-    *(void **)(arg0 + 0x8A0) = MatchLoad_CreateNode(arg0);
-    *(void **)(arg0 + 0x8A4) = MatchLoad_CreateNode(arg0);
+    ((MatchLoad *)arg0)->node89C = MatchLoad_CreateNode(arg0);
+    ((MatchLoad *)arg0)->node8A0 = MatchLoad_CreateNode(arg0);
+    ((MatchLoad *)arg0)->node8A4 = MatchLoad_CreateNode(arg0);
     return 1;
 }
 
@@ -808,7 +820,7 @@ void MatchLoad_RunSounds(u8 *arg0) {
 /* Asks for the sounds of the match. */
 void MatchLoad_RequestMatchSounds(u8 *arg0) {
     extern void MatchLoad_NextStep(void *);
-    if (*(u32 *)(arg0 + 0x38) <= 7) {
+    if (((MatchLoad *)arg0)->unk38 <= 7) {
         Sound_LoadGroup(Engine_GetSound(), 0);
     }
     MatchLoad_NextStep(arg0 + 0x8BC);
@@ -1152,34 +1164,34 @@ void MatchLoad_CreateMatch(u8 *self) {
             ((void (*)(void *, void *))Screen_AttachNode)(*(void **)(self + i * 4 + 0x8a8), ((void *(*)(void))GameRoot_GetWorldLayer)());
         }
     }
-    switch (*(u32 *)(self + 0x38)) {
+    switch (((MatchLoad *)self)->unk38) {
     case 0:
-        *(void **)(self + 0x3c) = ((void *(*)(void *, s32))ExhibitionMatchState_Open)(*(void **)(self + 0x89c), -1);
+        ((MatchLoad *)self)->unk3C = ((void *(*)(void *, s32))ExhibitionMatchState_Open)(((MatchLoad *)self)->node89C, -1);
         break;
     case 1:
-        *(void **)(self + 0x3c) = ((void *(*)(void *, s32))SeasonMatchState_Open)(*(void **)(self + 0x89c), -1);
+        ((MatchLoad *)self)->unk3C = ((void *(*)(void *, s32))SeasonMatchState_Open)(((MatchLoad *)self)->node89C, -1);
         break;
     case 2:
-        *(void **)(self + 0x3c) = ((void *(*)(void *, s32))LeagueMatchState_Open)(*(void **)(self + 0x89c), -1);
+        ((MatchLoad *)self)->unk3C = ((void *(*)(void *, s32))LeagueMatchState_Open)(((MatchLoad *)self)->node89C, -1);
         break;
     case 3:
-        *(void **)(self + 0x3c) = ((void *(*)(void *, s32))LifeMatchState_Open)(*(void **)(self + 0x89c), -1);
+        ((MatchLoad *)self)->unk3C = ((void *(*)(void *, s32))LifeMatchState_Open)(((MatchLoad *)self)->node89C, -1);
         break;
     case 4:
-        *(void **)(self + 0x3c) = ((void *(*)(void *, s32))SuccessMatchState_Open)(*(void **)(self + 0x89c), -1);
+        ((MatchLoad *)self)->unk3C = ((void *(*)(void *, s32))SuccessMatchState_Open)(((MatchLoad *)self)->node89C, -1);
         break;
     case 5:
-        *(void **)(self + 0x3c) = ((void *(*)(void *, s32))PracticeState_Open)(*(void **)(self + 0x89c), -1);
+        ((MatchLoad *)self)->unk3C = ((void *(*)(void *, s32))PracticeState_Open)(((MatchLoad *)self)->node89C, -1);
         break;
     case 6:
-        *(void **)(self + 0x3c) = ((void *(*)(void *, s32))HomeRunState_Open)(*(void **)(self + 0x89c), -1);
+        ((MatchLoad *)self)->unk3C = ((void *(*)(void *, s32))HomeRunState_Open)(((MatchLoad *)self)->node89C, -1);
         break;
     case 7:
-        *(void **)(self + 0x3c) = ((void *(*)(void *, s32))DemoMatchState_Open)(*(void **)(self + 0x89c), -1);
+        ((MatchLoad *)self)->unk3C = ((void *(*)(void *, s32))DemoMatchState_Open)(((MatchLoad *)self)->node89C, -1);
         break;
     }
-    if (*(void **)(self + 0x3c) != 0) {
-        ((void (*)(void *, void *))fn_1_2F0A2C)(*(void **)(self + 0x3c), self + 0x4c);
+    if (((MatchLoad *)self)->unk3C != 0) {
+        ((void (*)(void *, void *))fn_1_2F0A2C)(((MatchLoad *)self)->unk3C, self + 0x4c);
         MatchLoad_SetStep((s32 *)(self + 0x8bc), 1);
     }
 }
@@ -1187,9 +1199,9 @@ void MatchLoad_CreateMatch(u8 *self) {
 void MatchLoad_SetStep(s32 *p, s32 val);
 /* Waits until the match is loaded and takes away the loading sign. */
 void MatchLoad_WaitMatchReady(u8 *arg0) {
-    if (MatchState_GetPhase(*(void **)(arg0 + 0x3C)) != 1) {
+    if (MatchState_GetPhase(((MatchLoad *)arg0)->unk3C) != 1) {
         LoadingSign_Show(0);
-        switch (*(u32 *)(arg0 + 0x38)) {
+        switch (((MatchLoad *)arg0)->unk38) {
         case 0: MatchLoad_SetStep((s32 *)(arg0 + 0x8BC), 2); break;
         case 1: MatchLoad_SetStep((s32 *)(arg0 + 0x8BC), 3); break;
         case 2: MatchLoad_SetStep((s32 *)(arg0 + 0x8BC), 4); break;
@@ -1206,19 +1218,19 @@ void MatchLoad_WaitMatchReady(u8 *arg0) {
 void MatchLoad_WatchExhibition(u8 *arg0)
 {
     extern void MatchLoad_SetLevelStep(s32 *, s32, s32);
-    switch (MatchState_GetPhase(*(void **)(arg0 + 0x3C))) {
+    switch (MatchState_GetPhase(((MatchLoad *)arg0)->unk3C)) {
     case 3:
-        if (*(void **)(arg0 + 0x3C) != 0) {
-            Task_Kill(*(void **)(arg0 + 0x3C));
-            *(void **)(arg0 + 0x3C) = 0;
+        if (((MatchLoad *)arg0)->unk3C != 0) {
+            Task_Kill(((MatchLoad *)arg0)->unk3C);
+            ((MatchLoad *)arg0)->unk3C = 0;
         }
         LoadingSign_Show(1);
         MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 6);
         break;
     case 4:
-        if (*(void **)(arg0 + 0x3C) != 0) {
-            Task_Kill(*(void **)(arg0 + 0x3C));
-            *(void **)(arg0 + 0x3C) = 0;
+        if (((MatchLoad *)arg0)->unk3C != 0) {
+            Task_Kill(((MatchLoad *)arg0)->unk3C);
+            ((MatchLoad *)arg0)->unk3C = 0;
         }
         LoadingSign_Show(1);
         MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 7);
@@ -1230,10 +1242,10 @@ void MatchLoad_WatchExhibition(u8 *arg0)
 void MatchLoad_WatchSeason(u8 *arg0)
 {
     extern void MatchLoad_SetLevelStep(s32 *, s32, s32);
-    if (MatchState_GetPhase(*(void **)(arg0 + 0x3C)) == 3) {
-        if (*(void **)(arg0 + 0x3C) != 0) {
-            Task_Kill(*(void **)(arg0 + 0x3C));
-            *(void **)(arg0 + 0x3C) = 0;
+    if (MatchState_GetPhase(((MatchLoad *)arg0)->unk3C) == 3) {
+        if (((MatchLoad *)arg0)->unk3C != 0) {
+            Task_Kill(((MatchLoad *)arg0)->unk3C);
+            ((MatchLoad *)arg0)->unk3C = 0;
         }
         MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 6);
     }
@@ -1243,10 +1255,10 @@ void MatchLoad_WatchSeason(u8 *arg0)
 void MatchLoad_WatchLeague(u8 *arg0)
 {
     extern void MatchLoad_SetLevelStep(s32 *, s32, s32);
-    if (MatchState_GetPhase(*(void **)(arg0 + 0x3C)) == 3) {
-        if (*(void **)(arg0 + 0x3C) != 0) {
-            Task_Kill(*(void **)(arg0 + 0x3C));
-            *(void **)(arg0 + 0x3C) = 0;
+    if (MatchState_GetPhase(((MatchLoad *)arg0)->unk3C) == 3) {
+        if (((MatchLoad *)arg0)->unk3C != 0) {
+            Task_Kill(((MatchLoad *)arg0)->unk3C);
+            ((MatchLoad *)arg0)->unk3C = 0;
         }
         MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 6);
     }
@@ -1256,10 +1268,10 @@ void MatchLoad_WatchLeague(u8 *arg0)
 void MatchLoad_WatchLife(u8 *arg0)
 {
     extern void MatchLoad_SetLevelStep(s32 *, s32, s32);
-    if (MatchState_GetPhase(*(void **)(arg0 + 0x3C)) == 3) {
-        if (*(void **)(arg0 + 0x3C) != 0) {
-            Task_Kill(*(void **)(arg0 + 0x3C));
-            *(void **)(arg0 + 0x3C) = 0;
+    if (MatchState_GetPhase(((MatchLoad *)arg0)->unk3C) == 3) {
+        if (((MatchLoad *)arg0)->unk3C != 0) {
+            Task_Kill(((MatchLoad *)arg0)->unk3C);
+            ((MatchLoad *)arg0)->unk3C = 0;
         }
         MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 6);
     }
@@ -1269,10 +1281,10 @@ void MatchLoad_WatchLife(u8 *arg0)
 void MatchLoad_WatchSuccess(u8 *arg0)
 {
     extern void MatchLoad_SetLevelStep(s32 *, s32, s32);
-    if (MatchState_GetPhase(*(void **)(arg0 + 0x3C)) == 3) {
-        if (*(void **)(arg0 + 0x3C) != 0) {
-            Task_Kill(*(void **)(arg0 + 0x3C));
-            *(void **)(arg0 + 0x3C) = 0;
+    if (MatchState_GetPhase(((MatchLoad *)arg0)->unk3C) == 3) {
+        if (((MatchLoad *)arg0)->unk3C != 0) {
+            Task_Kill(((MatchLoad *)arg0)->unk3C);
+            ((MatchLoad *)arg0)->unk3C = 0;
         }
         MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 6);
     }
@@ -1282,19 +1294,19 @@ void MatchLoad_WatchSuccess(u8 *arg0)
 void MatchLoad_WatchPractice(u8 *arg0)
 {
     extern void MatchLoad_SetLevelStep(s32 *, s32, s32);
-    switch (MatchState_GetPhase(*(void **)(arg0 + 0x3C))) {
+    switch (MatchState_GetPhase(((MatchLoad *)arg0)->unk3C)) {
     case 3:
-        if (*(void **)(arg0 + 0x3C) != 0) {
-            Task_Kill(*(void **)(arg0 + 0x3C));
-            *(void **)(arg0 + 0x3C) = 0;
+        if (((MatchLoad *)arg0)->unk3C != 0) {
+            Task_Kill(((MatchLoad *)arg0)->unk3C);
+            ((MatchLoad *)arg0)->unk3C = 0;
         }
         LoadingSign_Show(1);
         MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 6);
         break;
     case 4:
-        if (*(void **)(arg0 + 0x3C) != 0) {
-            Task_Kill(*(void **)(arg0 + 0x3C));
-            *(void **)(arg0 + 0x3C) = 0;
+        if (((MatchLoad *)arg0)->unk3C != 0) {
+            Task_Kill(((MatchLoad *)arg0)->unk3C);
+            ((MatchLoad *)arg0)->unk3C = 0;
         }
         LoadingSign_Show(1);
         MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 7);
@@ -1306,19 +1318,19 @@ void MatchLoad_WatchPractice(u8 *arg0)
 void MatchLoad_WatchHomeRun(u8 *arg0)
 {
     extern void MatchLoad_SetLevelStep(s32 *, s32, s32);
-    switch (MatchState_GetPhase(*(void **)(arg0 + 0x3C))) {
+    switch (MatchState_GetPhase(((MatchLoad *)arg0)->unk3C)) {
     case 3:
-        if (*(void **)(arg0 + 0x3C) != 0) {
-            Task_Kill(*(void **)(arg0 + 0x3C));
-            *(void **)(arg0 + 0x3C) = 0;
+        if (((MatchLoad *)arg0)->unk3C != 0) {
+            Task_Kill(((MatchLoad *)arg0)->unk3C);
+            ((MatchLoad *)arg0)->unk3C = 0;
         }
         LoadingSign_Show(1);
         MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 6);
         break;
     case 4:
-        if (*(void **)(arg0 + 0x3C) != 0) {
-            Task_Kill(*(void **)(arg0 + 0x3C));
-            *(void **)(arg0 + 0x3C) = 0;
+        if (((MatchLoad *)arg0)->unk3C != 0) {
+            Task_Kill(((MatchLoad *)arg0)->unk3C);
+            ((MatchLoad *)arg0)->unk3C = 0;
         }
         LoadingSign_Show(1);
         MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 7);
@@ -1330,10 +1342,10 @@ void MatchLoad_WatchHomeRun(u8 *arg0)
 void MatchLoad_WatchDemo(u8 *arg0)
 {
     extern void MatchLoad_SetLevelStep(s32 *, s32, s32);
-    if (MatchState_GetPhase(*(void **)(arg0 + 0x3C)) == 3) {
-        if (*(void **)(arg0 + 0x3C) != 0) {
-            Task_Kill(*(void **)(arg0 + 0x3C));
-            *(void **)(arg0 + 0x3C) = 0;
+    if (MatchState_GetPhase(((MatchLoad *)arg0)->unk3C) == 3) {
+        if (((MatchLoad *)arg0)->unk3C != 0) {
+            Task_Kill(((MatchLoad *)arg0)->unk3C);
+            ((MatchLoad *)arg0)->unk3C = 0;
         }
         MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 6);
     }

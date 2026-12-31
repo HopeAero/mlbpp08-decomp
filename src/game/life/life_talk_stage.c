@@ -54,6 +54,38 @@
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
 
+/* Life Draft Panel: 0x7D0 bytes. */
+typedef struct LifeDraftPanel {
+    u8 pad0[0x134];
+    /* 134 */ void *unk134;
+    u8 pad138[0x608];
+    /* 740 */ void *unk740;
+    u8 pad744[0x6C];
+    /* 7B0 */ f32 unk7B0;
+    /* 7B4 */ f32 unk7B4;
+    u8 pad7B8[0x8];
+    /* 7C0 */ u32 unk7C0;
+    /* 7C4 */ u32 unk7C4;
+    u8 pad7C8[0x8];
+} LifeDraftPanel;
+
+/* Life Talk Stage: 0x1B0 bytes. */
+typedef struct LifeTalkStage {
+    u8 pad0[0x1A4];
+    /* 1A4 */ s32 unk1A4;
+    u8 pad1A8[0x4];
+    /* 1AC */ u8 unk1AC;
+    /* 1AD */ u8 unk1AD;
+    u8 pad1AE[0x2];
+} LifeTalkStage;
+
+/* Life Voice Menu: 0x2BA0 bytes. */
+typedef struct LifeVoiceMenu {
+    u8 pad0[0x2B98];
+    /* 2B98 */ void *voiceMenu;
+    u8 pad2B9C[0x4];
+} LifeVoiceMenu;
+
 typedef void (*MenuCallback)(void);
 
 struct Rod2B128 { s32 a; s32 b; s32 c; s32 d; };
@@ -196,20 +228,20 @@ extern "C" void LifeVoiceMenu_Build(VObj4556F8 *arg0) {
     fn_1_16070(arg0->vfD0(), 0);
     fn_1_CC7C8(arg0->vfD0(), 0);
     SeasonScreen_Build(arg0);
-    *(void **)((u8 *)arg0 + 0x2B98) = VoiceMenu_New(arg0, 0);
-    VoiceMenu_Open(*(void **)((u8 *)arg0 + 0x2B98), (void *)PackedPlayer_GetVoiceKey(Life_GetNewPlayer()));
+    ((LifeVoiceMenu *)arg0)->voiceMenu = VoiceMenu_New(arg0, 0);
+    VoiceMenu_Open(((LifeVoiceMenu *)arg0)->voiceMenu, (void *)PackedPlayer_GetVoiceKey(Life_GetNewPlayer()));
     Screen_SetState(arg0, 5);
 }
 
 /* Waits until a voice is chosen: keeps it and goes on, or goes back. */
 extern "C" void LifeVoiceMenu_Update(VObj4556F8 *arg0) {
-    if (VoiceMenu_IsOpen(*(void **)((u8 *)arg0 + 0x2B98)) == 0) {
-        if (((s32 (*)(void *))VoiceMenu_WasCancelled)(*(void **)((u8 *)arg0 + 0x2B98)) != 0) {
+    if (VoiceMenu_IsOpen(((LifeVoiceMenu *)arg0)->voiceMenu) == 0) {
+        if (((s32 (*)(void *))VoiceMenu_WasCancelled)(((LifeVoiceMenu *)arg0)->voiceMenu) != 0) {
             arg0->vfC0(0x1A1, 0);
             Screen_SetState(arg0, 7);
         } else {
             void *p = Life_GetNewPlayer();
-            PackedPlayer_SetVoiceKey(p, (u32)((void *)VoiceMenu_GetVoice(*(void **)((u8 *)arg0 + 0x2B98))));
+            PackedPlayer_SetVoiceKey(p, (u32)((void *)VoiceMenu_GetVoice(((LifeVoiceMenu *)arg0)->voiceMenu)));
             arg0->vfC0(0x142, 0);
             Screen_SetState(arg0, 7);
         }
@@ -799,9 +831,9 @@ extern "C" void LifeDraftPanel_Build(Obj4563BC *self) {
 #pragma dont_inline on
 /* Moves the frame over the chosen draft round. */
 extern "C" void LifeDraftPanel_PlaceCursor(char *arg0) {
-    f32 x = *(f32 *)(arg0 + 0x7b4) + (f32)(*(u32 *)(arg0 + 0x7c4) * ListCursor_GetRow(arg0 + 0x744));
-    f32 y = *(f32 *)(arg0 + 0x7b0) + (f32)(*(u32 *)(arg0 + 0x7c0) * ListCursor_GetColumn(arg0 + 0x744));
-    Pane_SetPosXY(*(void **)(arg0 + 0x740), y, x);
+    f32 x = ((LifeDraftPanel *)arg0)->unk7B4 + (f32)(((LifeDraftPanel *)arg0)->unk7C4 * ListCursor_GetRow(arg0 + 0x744));
+    f32 y = ((LifeDraftPanel *)arg0)->unk7B0 + (f32)(((LifeDraftPanel *)arg0)->unk7C0 * ListCursor_GetColumn(arg0 + 0x744));
+    Pane_SetPosXY(((LifeDraftPanel *)arg0)->unk740, y, x);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -1054,7 +1086,7 @@ extern void *LifeStoryPicture_New(void *, void *);
 
 /* Sets which place and person a talk of MLB Life shows. */
 void LifeTalkStage_SetKind(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x1A4) = arg1;
+    ((LifeTalkStage *)arg0)->unk1A4 = arg1;
 }
 
 /* Puts up the place, the player and the face of the person who talks. */
@@ -1064,8 +1096,8 @@ void LifeTalkStage_Build(u8 *arg0) {
 
     TalkPanel_Build(arg0);
 
-    id = lbl_1_data_139C78[*(s32 *)(arg0 + 0x1A4)];
-    if (*(s32 *)(arg0 + 0x1A4) == 9 && fn_1_4A3960() != 0) {
+    id = lbl_1_data_139C78[((LifeTalkStage *)arg0)->unk1A4];
+    if (((LifeTalkStage *)arg0)->unk1A4 == 9 && fn_1_4A3960() != 0) {
         id = 0xA;
     }
 
@@ -1080,8 +1112,8 @@ void LifeTalkStage_Build(u8 *arg0) {
         LifeTalkStage_ShowCharacter(arg0);
     }
 
-    id = lbl_1_data_139E58[*(s32 *)(arg0 + 0x1A4)];
-    if (*(s32 *)(arg0 + 0x1A4) == 0x39) {
+    id = lbl_1_data_139E58[((LifeTalkStage *)arg0)->unk1A4];
+    if (((LifeTalkStage *)arg0)->unk1A4 == 0x39) {
         if (Life_GetSpouse() == 6) {
             id = 0;
         } else if (Life_GetSpouse() == 7) {
@@ -1210,13 +1242,13 @@ void LifeTalkStage_ShowCharacter(void *self_) {
 void LifeTalkStage_RequestFiles(u8 *arg0) {
     extern const struct Rod2B128 lbl_1_rodata_2B128;
     void InsertPanel_LoadFiles(void *, void *);
-    s32 id = lbl_1_data_139C78[*(s32 *)(arg0 + 0x1A4)];
-    s32 id2 = lbl_1_data_139E58[*(s32 *)(arg0 + 0x1A4)];
+    s32 id = lbl_1_data_139C78[((LifeTalkStage *)arg0)->unk1A4];
+    s32 id2 = lbl_1_data_139E58[((LifeTalkStage *)arg0)->unk1A4];
 
-    if (*(s32 *)(arg0 + 0x1A4) == 9 && fn_1_4A3960() != 0) {
+    if (((LifeTalkStage *)arg0)->unk1A4 == 9 && fn_1_4A3960() != 0) {
         id = 0xA;
     }
-    if (*(s32 *)(arg0 + 0x1A4) == 0x39) {
+    if (((LifeTalkStage *)arg0)->unk1A4 == 0x39) {
         if (Life_GetSpouse() == 6) {
             id2 = 0;
         } else if (Life_GetSpouse() == 7) {
@@ -1259,7 +1291,7 @@ void LifeTalkStage_Update(u8 *arg0) {
     extern void InsertPanel_SetStepDone(void *, s32);
     extern void InsertPanel_Update(void *);
     InsertPanel_Update(arg0);
-    if (arg0[0x1AC] != 0) {
+    if (((LifeTalkStage *)arg0)->unk1AC != 0) {
         InsertPanel_SetStepDone(arg0, 0);
         if (CharacterViews_Get() != 0) {
             LifeTalkStage_ShowCharacter(arg0);
@@ -1285,9 +1317,9 @@ s32 LifeTalkStage_IsStepDone(u8 *arg0) {
     extern s32 lbl_1_data_139D68[];
     s32 r;
     if (InsertPanel_IsStepDone() != 0) {
-        if (arg0[0x1AD] == 0) {
+        if (((LifeTalkStage *)arg0)->unk1AD == 0) {
             r = CharacterViews_GetView(CharacterViews_Get(), 1);
-            if (lbl_1_data_139D68[*(s32 *)(arg0 + 0x1A4)] == -1) {
+            if (lbl_1_data_139D68[((LifeTalkStage *)arg0)->unk1A4] == -1) {
                 CharacterView_SetVisible(r, 0);
             } else {
                 CharacterView_SetVisible(r, 1);
@@ -2439,12 +2471,12 @@ extern "C" void LifeDraftPanel_Release(void *arg0) {
     Obj45632C *p = *(Obj45632C **)((u8 *)arg0 + 0x134);
     if (p != 0) {
         delete p;
-        *(void **)((u8 *)arg0 + 0x134) = 0;
+        ((LifeDraftPanel *)arg0)->unk134 = 0;
     }
     p = *(Obj45632C **)((u8 *)arg0 + 0x740);
     if (p != 0) {
         delete p;
-        *(void **)((u8 *)arg0 + 0x740) = 0;
+        ((LifeDraftPanel *)arg0)->unk740 = 0;
     }
     LifeInputPanel_Release(arg0);
 }

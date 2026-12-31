@@ -17,6 +17,14 @@
 #include "game/stadium/stadium.h"
 #include "game/match/state/exhibition_match_state.h"
 
+/* Bench Players: 0x10 bytes. */
+typedef struct BenchPlayers {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    /* 0C */ s32 unkC;
+} BenchPlayers;
+
 static inline void Copy302304(Dst302304 *dst, const Src302304 *src) {
     dst->a = src->a;
     dst->b = src->b;
@@ -1267,9 +1275,9 @@ void *FieldScene_FindFielderSlot(void *self, u8 *team, s32 position) {
 #pragma opt_strength_reduction reset
 
 void BenchPlayers_Create(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((BenchPlayers *)arg0)->unk0 = 0;
+    ((BenchPlayers *)arg0)->unk4 = 0;
+    ((BenchPlayers *)arg0)->unk8 = 0;
 }
 
 extern void __destroy_new_array(void *, void *);
@@ -1601,8 +1609,8 @@ extern "C" void BenchPlayers_UpdateClipping(M317AD4 *self) {
 #pragma cplusplus on
 extern "C" void BenchPlayers_SetVisible(u8 *arg0, s32 arg1) {
     s32 i;
-    if (*(s32 *)arg0 != 0) {
-        for (i = 0; i < *(s32 *)(arg0 + 0xc); i++) {
+    if (((BenchPlayers *)arg0)->unk0 != 0) {
+        for (i = 0; i < ((BenchPlayers *)arg0)->unkC; i++) {
             (*(V3186A8 ***)arg0)[i]->vf10(arg1);
         }
     }

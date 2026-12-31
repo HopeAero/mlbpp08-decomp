@@ -25,6 +25,57 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/scroll_window.h"
+
+/* Life Growth Chart: 0x6AC bytes. */
+typedef struct LifeGrowthChart {
+    u8 pad0[0x38];
+    /* 038 */ void *unk38;
+    /* 03C */ s32 unk3C;
+    u8 pad40[0xC];
+    /* 04C */ u8 unk4C;
+    u8 pad4D[0x3];
+    /* 050 */ s32 unk50;
+    /* 054 */ s32 unk54;
+    u8 pad58[0xC];
+    /* 064 */ void *unk64;
+    u8 pad68[0xC];
+    /* 074 */ s32 unk74;
+    /* 078 */ s32 unk78;
+    u8 pad7C[0x1C];
+    /* 098 */ s32 unk98;
+    /* 09C */ s32 unk9C;
+    u8 padA0[0x18];
+    /* 0B8 */ u8 unkB8;
+    u8 padB9[0x3];
+    /* 0BC */ s32 unkBC;
+    /* 0C0 */ s32 unkC0;
+    u8 padC4[0xC];
+    /* 0D0 */ void *unkD0;
+    u8 padD4[0xC];
+    /* 0E0 */ s32 unkE0;
+    /* 0E4 */ s32 unkE4;
+    u8 padE8[0x1C];
+    /* 104 */ s32 unk104;
+    /* 108 */ s32 unk108;
+    u8 pad10C[0x1C];
+    /* 128 */ s32 unk128;
+    /* 12C */ s32 unk12C;
+    u8 pad130[0x1C];
+    /* 14C */ s32 unk14C;
+    /* 150 */ s32 unk150;
+    u8 pad154[0x1C];
+    /* 170 */ s32 unk170;
+    /* 174 */ s32 unk174;
+    u8 pad178[0x1C];
+    /* 194 */ s32 unk194;
+    /* 198 */ s32 unk198;
+    u8 pad19C[0x4F8];
+    /* 694 */ s32 unk694;
+    u8 pad698[0xC];
+    /* 6A4 */ u8 unk6A4;
+    /* 6A5 */ u8 unk6A5;
+    u8 pad6A6[0x6];
+} LifeGrowthChart;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -529,7 +580,7 @@ void LifeGrowthChart_SetPlayer(u8 *arg0, void *arg1_, void *arg2_) {
     s32 arg1 = (s32)arg1_;
     s32 arg2 = (s32)arg2_;
     *(s32 *)(arg0 + 0x38) = arg2;
-    *(s32 *)(arg0 + 0x3C) = arg1;
+    ((LifeGrowthChart *)arg0)->unk3C = arg1;
     LifeGrowthChart_Build(arg0, (void *)arg1);
 }
 #pragma cplusplus on
@@ -670,20 +721,20 @@ int LifeGrowthArrow_IsUp(u8 *arg0) {
 #pragma cplusplus on
 /* Starts moving the bars of the basic abilities. */
 extern "C" void LifeGrowthChart_StartBasics(u8 *arg0) {
-    if (arg0[0x6A5] == 0) {
-        if (PackedPlayer_GetMainPosition(*(void **)(arg0 + 0x38)) == 1) {
-            if (arg0[0x4C] != 0) {
-                SeasonChangeGauge_Resume((u8 *)(*(void **)(arg0 + 0x64)));
+    if (((LifeGrowthChart *)arg0)->unk6A5 == 0) {
+        if (PackedPlayer_GetMainPosition(((LifeGrowthChart *)arg0)->unk38) == 1) {
+            if (((LifeGrowthChart *)arg0)->unk4C != 0) {
+                SeasonChangeGauge_Resume((u8 *)(((LifeGrowthChart *)arg0)->unk64));
                 (*(Obj48AEAC **)(arg0 + 0x58))->vf10(1);
             }
         } else {
-            if (arg0[0xB8] != 0) {
-                SeasonChangeGauge_Resume((u8 *)(*(void **)(arg0 + 0xD0)));
+            if (((LifeGrowthChart *)arg0)->unkB8 != 0) {
+                SeasonChangeGauge_Resume((u8 *)(((LifeGrowthChart *)arg0)->unkD0));
                 (*(Obj48AEAC **)(arg0 + 0xC4))->vf10(1);
             }
         }
-        *(s32 *)(arg0 + 0x694) = 0;
-        arg0[0x6A5] = 1;
+        ((LifeGrowthChart *)arg0)->unk694 = 0;
+        ((LifeGrowthChart *)arg0)->unk6A5 = 1;
     }
 }
 
@@ -1105,19 +1156,19 @@ extern "C" s16 LifeDayExp_GetSpecial(u8 *arg0, s32 arg1) {
 extern "C" void LifeGrowthChart_FillPitcher(u8 *arg0) {
     bool r = false;
     u32 v;
-    if (arg0[0x6A4] != 0) {
-        v = Pitch_KmhToMph((u8)PackedPlayer_GetPitchSpeed(*(void **)(arg0 + 0x38)));
+    if (((LifeGrowthChart *)arg0)->unk6A4 != 0) {
+        v = Pitch_KmhToMph((u8)PackedPlayer_GetPitchSpeed(((LifeGrowthChart *)arg0)->unk38));
     } else {
-        v = Pitch_ClampSpeedKmh((u8)PackedPlayer_GetPitchSpeed(*(void **)(arg0 + 0x38)));
+        v = Pitch_ClampSpeedKmh((u8)PackedPlayer_GetPitchSpeed(((LifeGrowthChart *)arg0)->unk38));
     }
-    *(s32 *)(arg0 + 0x50) = (u8)v;
-    *(s32 *)(arg0 + 0x54) = 0x11;
+    ((LifeGrowthChart *)arg0)->unk50 = (u8)v;
+    ((LifeGrowthChart *)arg0)->unk54 = 0x11;
     r |= LifeGrowthChart_FillBasic(arg0, 7);
-    *(s32 *)(arg0 + 0x74) = (u8)PackedPlayer_GetControl(*(u8 **)(arg0 + 0x38));
-    *(s32 *)(arg0 + 0x78) = 6;
+    ((LifeGrowthChart *)arg0)->unk74 = (u8)PackedPlayer_GetControl(*(u8 **)(arg0 + 0x38));
+    ((LifeGrowthChart *)arg0)->unk78 = 6;
     r |= LifeGrowthChart_FillBasic(arg0, 8);
-    *(s32 *)(arg0 + 0x98) = (u8)PackedPlayer_GetStamina(*(u8 **)(arg0 + 0x38));
-    *(s32 *)(arg0 + 0x9C) = 7;
+    ((LifeGrowthChart *)arg0)->unk98 = (u8)PackedPlayer_GetStamina(*(u8 **)(arg0 + 0x38));
+    ((LifeGrowthChart *)arg0)->unk9C = 7;
     r |= LifeGrowthChart_FillBasic(arg0, 9);
     *(bool *)(arg0 + 0x6A6) = !r;
 }
@@ -1131,26 +1182,26 @@ extern "C" u8 PackedPlayer_GetTrajectory(void *);
 /* Fills the seven bars of a fielder, from trajectory to errors. */
 extern "C" void LifeGrowthChart_FillFielder(u8 *self) {
     bool any = false;
-    *(s32 *)(self + 0xbc) = (u8)((s32 (*)(void *))PackedPlayer_GetTrajectory)(*(void **)(self + 0x38)) + 1;
-    *(s32 *)(self + 0xc0) = 0xC;
+    ((LifeGrowthChart *)self)->unkBC = (u8)((s32 (*)(void *))PackedPlayer_GetTrajectory)(((LifeGrowthChart *)self)->unk38) + 1;
+    ((LifeGrowthChart *)self)->unkC0 = 0xC;
     any = any | LifeGrowthChart_FillBasic(self, 0);
-    *(s32 *)(self + 0xe0) = (u8)((s32 (*)(void *))PackedPlayer_GetContact)(*(void **)(self + 0x38));
-    *(s32 *)(self + 0xe4) = 0;
+    ((LifeGrowthChart *)self)->unkE0 = (u8)((s32 (*)(void *))PackedPlayer_GetContact)(((LifeGrowthChart *)self)->unk38);
+    ((LifeGrowthChart *)self)->unkE4 = 0;
     any = any | LifeGrowthChart_FillBasic(self, 1);
-    *(s32 *)(self + 0x104) = (u8)((s32 (*)(void *))PackedPlayer_GetPower)(*(void **)(self + 0x38));
-    *(s32 *)(self + 0x108) = 1;
+    ((LifeGrowthChart *)self)->unk104 = (u8)((s32 (*)(void *))PackedPlayer_GetPower)(((LifeGrowthChart *)self)->unk38);
+    ((LifeGrowthChart *)self)->unk108 = 1;
     any = any | LifeGrowthChart_FillBasic(self, 2);
-    *(s32 *)(self + 0x128) = (u8)((s32 (*)(void *))PackedPlayer_GetRunSpeed)(*(void **)(self + 0x38));
-    *(s32 *)(self + 0x12c) = 2;
+    ((LifeGrowthChart *)self)->unk128 = (u8)((s32 (*)(void *))PackedPlayer_GetRunSpeed)(((LifeGrowthChart *)self)->unk38);
+    ((LifeGrowthChart *)self)->unk12C = 2;
     any = any | LifeGrowthChart_FillBasic(self, 3);
-    *(s32 *)(self + 0x14c) = (u8)((s32 (*)(void *))PackedPlayer_GetArmStrength)(*(void **)(self + 0x38));
-    *(s32 *)(self + 0x150) = 3;
+    ((LifeGrowthChart *)self)->unk14C = (u8)((s32 (*)(void *))PackedPlayer_GetArmStrength)(((LifeGrowthChart *)self)->unk38);
+    ((LifeGrowthChart *)self)->unk150 = 3;
     any = any | LifeGrowthChart_FillBasic(self, 4);
-    *(s32 *)(self + 0x170) = (u8)((s32 (*)(void *))PackedPlayer_GetFielding)(*(void **)(self + 0x38));
-    *(s32 *)(self + 0x174) = 4;
+    ((LifeGrowthChart *)self)->unk170 = (u8)((s32 (*)(void *))PackedPlayer_GetFielding)(((LifeGrowthChart *)self)->unk38);
+    ((LifeGrowthChart *)self)->unk174 = 4;
     any = any | LifeGrowthChart_FillBasic(self, 5);
-    *(s32 *)(self + 0x194) = (u8)((s32 (*)(void *))PackedPlayer_GetErrorResistance)(*(void **)(self + 0x38));
-    *(s32 *)(self + 0x198) = 5;
+    ((LifeGrowthChart *)self)->unk194 = (u8)((s32 (*)(void *))PackedPlayer_GetErrorResistance)(((LifeGrowthChart *)self)->unk38);
+    ((LifeGrowthChart *)self)->unk198 = 5;
     any = any | LifeGrowthChart_FillBasic(self, 6);
     *(bool *)(self + 0x6A6) = !any;
 }

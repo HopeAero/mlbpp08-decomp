@@ -28,6 +28,26 @@
 #include "game/season/menu/season_team_voice_menu.h"
 #include "game/ui/batter_grade_row.h"
 #include "engine/2d/picture.h"
+
+/* Life History Menu: 0x5250 bytes. */
+typedef struct LifeHistoryMenu {
+    /* 0000 */ void *vtable;
+    u8 pad4[0x2BB4];
+    /* 2BB8 */ s32 unk2BB8;
+    /* 2BBC */ s32 unk2BBC;
+    /* 2BC0 */ void *unk2BC0;
+    /* 2BC4 */ s32 unk2BC4;
+    /* 2BC8 */ s32 unk2BC8;
+    u8 pad2BCC[0x1954];
+    /* 4520 */ s32 unk4520;
+    u8 pad4524[0x1C];
+    /* 4540 */ s16 unk4540;
+    u8 pad4542[0x6BE];
+    /* 4C00 */ u8 unk4C00;
+    u8 pad4C01[0x3];
+    /* 4C04 */ s32 unk4C04;
+    u8 pad4C08[0x648];
+} LifeHistoryMenu;
 extern void *lbl_1_data_136198[];
 
 extern void SeasonScreen_Init(void *);
@@ -60,13 +80,13 @@ void *LifeHistoryMenu_Create(void *arg0) {
     u8 *p;
     u8 *q;
     LifeCareerSheetMenu_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_136198);
-    M2C_FIELD(arg0, s32 *, 0x2BBC) = 0;
+    ((LifeHistoryMenu *)arg0)->vtable = ((u8 *)lbl_1_data_136198);
+    ((LifeHistoryMenu *)arg0)->unk2BBC = 0;
     M2C_FIELD(arg0, s32 *, 0x2BC0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC8) = 0;
+    ((LifeHistoryMenu *)arg0)->unk2BC4 = 0;
+    ((LifeHistoryMenu *)arg0)->unk2BC8 = 0;
     Math_ClearVec4((u8 *)arg0 + 0x4530);
-    M2C_FIELD(arg0, u8 *, 0x4C00) = 0;
+    ((LifeHistoryMenu *)arg0)->unk4C00 = 0;
     p = (u8 *)arg0;
     q = (u8 *)arg0;
     for (i = 0; i < 50; i++) {
@@ -198,11 +218,11 @@ extern s32 Input_IsPreviousTabPressed(s32);
 void LifeHistoryMenu_BuildStep(u8 *arg0) {
     LifeCareerSheetMenu_BuildStep(arg0);
     if (Scene_GetCurrent(Scene_GetManager()) == 0x188) {
-        *(s32 *)(arg0 + 0x4520) = LifeRetirement_GetYearIndex(Life_GetRetirementData()) + 2;
+        ((LifeHistoryMenu *)arg0)->unk4520 = LifeRetirement_GetYearIndex(Life_GetRetirementData()) + 2;
     } else {
-        *(s32 *)(arg0 + 0x4520) = Season_GetYearIndex() + 2;
+        ((LifeHistoryMenu *)arg0)->unk4520 = Season_GetYearIndex() + 2;
     }
-    *(s16 *)(arg0 + 0x4540) = Life_GetHistoryCount();
+    ((LifeHistoryMenu *)arg0)->unk4540 = Life_GetHistoryCount();
     LifeHistoryMenu_Build((struct S437A18 *)arg0);
     Screen_SetState(arg0, 5);
 }
@@ -210,26 +230,26 @@ void LifeHistoryMenu_BuildStep(u8 *arg0) {
 #pragma cplusplus on
 extern "C" s32 SeasonLayout_GetMarkerWidthByPair(s32, void *);
 extern "C" void LifeHistoryMenu_Update(u8 *self) {
-    if (self[0x4C00] != 0) {
-        s32 index = PageArrows_GetIndex((void *)(*(s32 *)(self + 0x2BC4)));
-        LifeHistoryMenu_SlidePages(self, PageArrows_GetPreviousIndex(*(s32 *)(self + 0x2BC4)), index);
+    if (((LifeHistoryMenu *)self)->unk4C00 != 0) {
+        s32 index = PageArrows_GetIndex((void *)(((LifeHistoryMenu *)self)->unk2BC4));
+        LifeHistoryMenu_SlidePages(self, PageArrows_GetPreviousIndex(((LifeHistoryMenu *)self)->unk2BC4), index);
     } else {
         LifeCareerSheetMenu_Update();
         if (Input_IsNextTabPressed(0) != 0) {
             if ((*(Obj43B55C **)(self + 0x2BC4))->vf48() != 0) {
-                Picture_Load(*(void **)(self + 0x2BC0), 0x1056, (s32)namePictures437A18[PageArrows_GetIndex((void *)(*(s32 *)(self + 0x2BC4)))]);
-                Pane_SetPos(*(void **)(self + 0x2BC0), self + 0x4530);
-                *(s32 *)(self + 0x2BB8) = 0;
-                self[0x4C00] = 1;
-                *(s32 *)(self + 0x4C04) = 0;
+                Picture_Load(((LifeHistoryMenu *)self)->unk2BC0, 0x1056, (s32)namePictures437A18[PageArrows_GetIndex((void *)(((LifeHistoryMenu *)self)->unk2BC4))]);
+                Pane_SetPos(((LifeHistoryMenu *)self)->unk2BC0, self + 0x4530);
+                ((LifeHistoryMenu *)self)->unk2BB8 = 0;
+                ((LifeHistoryMenu *)self)->unk4C00 = 1;
+                ((LifeHistoryMenu *)self)->unk4C04 = 0;
             }
         } else if (Input_IsPreviousTabPressed(0) != 0) {
             if ((*(Obj43B55C **)(self + 0x2BC4))->vf44() != 0) {
-                Picture_Load(*(void **)(self + 0x2BC0), 0x1056, (s32)namePictures437A18[PageArrows_GetIndex((void *)(*(s32 *)(self + 0x2BC4)))]);
-                Pane_SetPos(*(void **)(self + 0x2BC0), self + 0x4530);
-                *(s32 *)(self + 0x2BB8) = 1;
-                self[0x4C00] = 1;
-                *(s32 *)(self + 0x4C04) = 0;
+                Picture_Load(((LifeHistoryMenu *)self)->unk2BC0, 0x1056, (s32)namePictures437A18[PageArrows_GetIndex((void *)(((LifeHistoryMenu *)self)->unk2BC4))]);
+                Pane_SetPos(((LifeHistoryMenu *)self)->unk2BC0, self + 0x4530);
+                ((LifeHistoryMenu *)self)->unk2BB8 = 1;
+                ((LifeHistoryMenu *)self)->unk4C00 = 1;
+                ((LifeHistoryMenu *)self)->unk4C04 = 0;
             }
         }
     }

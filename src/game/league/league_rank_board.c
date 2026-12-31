@@ -22,6 +22,14 @@
 #include "game/ui/panel.h"
 #include "game/match/game_root.h"
 #include "engine/file/file_data.h"
+
+/* League Rank Board: 0x210 bytes. */
+typedef struct LeagueRankBoard {
+    u8 pad0[0xDC];
+    /* 0DC */ void *unkDC;
+    /* 0E0 */ void *unkE0;
+    u8 padE4[0x12C];
+} LeagueRankBoard;
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
@@ -822,12 +830,12 @@ extern "C" void LeagueRankBoard_BuildParts(void *arg0) {
     *(Obj3A09 **)((u8 *)arg0 + 0xDC) = o;
     Pane_SetRoot(o, 0);
     (*(Obj3A09 **)((u8 *)arg0 + 0xDC))->v3C(182.0f, 339.0f);
-    Panel_SetPalette(*(void **)((u8 *)arg0 + 0xDC), 3);
+    Panel_SetPalette(((LeagueRankBoard *)arg0)->unkDC, 3);
     h = Picture_AddFromFile(arg0, 0x945, baseTex3A0, 0);
-    *(void **)((u8 *)arg0 + 0xE0) = h;
+    ((LeagueRankBoard *)arg0)->unkE0 = h;
     Pane_SetRoot(h, 0);
     SeasonLayout_GetPicturePosition(v, 0x93E, basePos3A0);
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0xE0), v);
+    Pane_SetPos(((LeagueRankBoard *)arg0)->unkE0, v);
 }
 
 extern void *lbl_1_data_12B390[];

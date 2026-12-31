@@ -33,6 +33,37 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "game/edit/looks_editor.h"
+#include "game/arrange/player_number_list_data.h"
+
+/* Pitcher Role Menu: 0x41D0 bytes. */
+typedef struct PitcherRoleMenu {
+    u8 pad0[0x2940];
+    /* 2940 */ void *unk2940;
+    u8 pad2944[0x17C];
+    /* 2AC0 */ void *unk2AC0;
+    u8 pad2AC4[0x31C];
+    /* 2DE0 */ u8 unk2DE0;
+    u8 pad2DE1[0x203];
+    /* 2FE4 */ f32 unk2FE4;
+    u8 pad2FE8[0x4];
+    /* 2FEC */ f32 unk2FEC;
+    u8 pad2FF0[0x16C];
+    /* 315C */ f32 unk315C;
+    u8 pad3160[0x9B0];
+    /* 3B10 */ void *unk3B10;
+    /* 3B14 */ void *unk3B14;
+    u8 pad3B18[0x88];
+    /* 3BA0 */ u8 unk3BA0;
+    u8 pad3BA1[0x617];
+    /* 41B8 */ s32 unk41B8;
+    /* 41BC */ s32 unk41BC;
+    u8 pad41C0[0x4];
+    /* 41C4 */ s32 unk41C4;
+    /* 41C8 */ s32 unk41C8;
+    /* 41CC */ u8 unk41CC;
+    /* 41CD */ u8 unk41CD;
+    u8 pad41CE[0x2];
+} PitcherRoleMenu;
 extern void Traits_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus on
@@ -556,12 +587,12 @@ extern "C" void PitcherRoleMenu_Build(u8 *self) {
     ((void (*)(void *, s32))ListCursor_SetVisibleColumns)(self + 0x2944, 2);
     ((void (*)(void *, s32))ListCursor_SetVisibleRows)(self + 0x2944, 1);
     ((void (*)(void *, s32))ListCursor_SetIndex)(self + 0x2944, 0);
-    *(s32 *)(self + 0x41b8) = 0;
-    *(s32 *)(self + 0x41bc) = 0;
-    *(s32 *)(self + 0x41c4) = 0;
-    self[0x2de0] = 0;
-    self[0x41cc] = 0;
-    self[0x41cd] = 0;
+    ((PitcherRoleMenu *)self)->unk41B8 = 0;
+    ((PitcherRoleMenu *)self)->unk41BC = 0;
+    ((PitcherRoleMenu *)self)->unk41C4 = 0;
+    ((PitcherRoleMenu *)self)->unk2DE0 = 0;
+    ((PitcherRoleMenu *)self)->unk41CC = 0;
+    ((PitcherRoleMenu *)self)->unk41CD = 0;
     v->m53();
     Screen_SetState(self, 5);
 }
@@ -603,7 +634,7 @@ s32 NumberList_GetCount(void *arg0) {
 /* Draws the pitcher role screen again with its scroll bar. */
 void PitcherRoleMenu_Refresh(void *arg0) {
     MenuScreen_Refresh(arg0);
-    MessageWindow_Open(M2C_FIELD(arg0, void **, 0x2ac0), 1, 1);
+    MessageWindow_Open(((PitcherRoleMenu *)arg0)->unk2AC0, 1, 1);
 }
 typedef struct { u8 p[0x18]; } L23420;
 typedef struct { u8 p[0x14]; } Str23420;
@@ -660,7 +691,7 @@ extern "C" void PitcherRoleMenu_Update(u8 *self)
     s32 flag;
     Screen_Update(self);
     flag = 0;
-    if (Window_IsMoving(*(void **)(self + 0x2AC0)) != 0) {
+    if (Window_IsMoving(((PitcherRoleMenu *)self)->unk2AC0) != 0) {
         return;
     }
     if (!BY(0x41CD)) {
@@ -1153,16 +1184,16 @@ void Math_CopyVec4(f32* arg0, f32* arg1) {
 #pragma dont_inline on
 /* Moves the cursor to the pitcher before, going to the group above when needed. */
 void PitcherRoleMenu_MoveUp(void *arg0) {
-    if (--M2C_FIELD(arg0, s32 *, 0x41C4) < 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x41BC) == 0) {
-            M2C_FIELD(arg0, s32 *, 0x41BC) = 7;
-            M2C_FIELD(arg0, s32 *, 0x41C4) = 0;
+    if (--((PitcherRoleMenu *)arg0)->unk41C4 < 0) {
+        if (((PitcherRoleMenu *)arg0)->unk41BC == 0) {
+            ((PitcherRoleMenu *)arg0)->unk41BC = 7;
+            ((PitcherRoleMenu *)arg0)->unk41C4 = 0;
         } else {
-            M2C_FIELD(arg0, s32 *, 0x41BC)--;
-            if (NumberList_GetCount((char *)arg0 + M2C_FIELD(arg0, s32 *, 0x41BC) * 0x18 + 0x40F8) != 0) {
-                M2C_FIELD(arg0, s32 *, 0x41C4) = NumberList_GetCount((char *)arg0 + M2C_FIELD(arg0, s32 *, 0x41BC) * 0x18 + 0x40F8) - 1;
+            ((PitcherRoleMenu *)arg0)->unk41BC--;
+            if (NumberList_GetCount((char *)arg0 + ((PitcherRoleMenu *)arg0)->unk41BC * 0x18 + 0x40F8) != 0) {
+                ((PitcherRoleMenu *)arg0)->unk41C4 = NumberList_GetCount((char *)arg0 + ((PitcherRoleMenu *)arg0)->unk41BC * 0x18 + 0x40F8) - 1;
             } else {
-                M2C_FIELD(arg0, s32 *, 0x41C4) = 0;
+                ((PitcherRoleMenu *)arg0)->unk41C4 = 0;
             }
         }
     }
@@ -1171,21 +1202,21 @@ void PitcherRoleMenu_MoveUp(void *arg0) {
 /* Moves the cursor to the next pitcher, going to the group below when needed. */
 void PitcherRoleMenu_MoveDown(void *arg0) {
     M2C_FIELD(arg0, u32 *, 0x41C4)++;
-    if (M2C_FIELD(arg0, u32 *, 0x41C4) >= NumberList_GetCount((char *)arg0 + M2C_FIELD(arg0, s32 *, 0x41BC) * 0x18 + 0x40F8)) {
-        M2C_FIELD(arg0, s32 *, 0x41C4) = 0;
-        M2C_FIELD(arg0, s32 *, 0x41BC) = (M2C_FIELD(arg0, s32 *, 0x41BC) + 1) % 8;
+    if ((u32)((PitcherRoleMenu *)arg0)->unk41C4 >= NumberList_GetCount((char *)arg0 + ((PitcherRoleMenu *)arg0)->unk41BC * 0x18 + 0x40F8)) {
+        ((PitcherRoleMenu *)arg0)->unk41C4 = 0;
+        ((PitcherRoleMenu *)arg0)->unk41BC = (((PitcherRoleMenu *)arg0)->unk41BC + 1) % 8;
     }
 }
 #pragma dont_inline reset
 /* Moves up the place where the picked pitcher will be put. */
 void PitcherRoleMenu_MoveDropUp(void *arg0) {
-    if (--M2C_FIELD(arg0, s32 *, 0x41C8) < 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x41BC) == 0) {
-            M2C_FIELD(arg0, s32 *, 0x41BC) = 7;
-            M2C_FIELD(arg0, s32 *, 0x41C8) = 0;
+    if (--((PitcherRoleMenu *)arg0)->unk41C8 < 0) {
+        if (((PitcherRoleMenu *)arg0)->unk41BC == 0) {
+            ((PitcherRoleMenu *)arg0)->unk41BC = 7;
+            ((PitcherRoleMenu *)arg0)->unk41C8 = 0;
         } else {
-            M2C_FIELD(arg0, s32 *, 0x41BC)--;
-            M2C_FIELD(arg0, s32 *, 0x41C8) = NumberList_GetCount((char *)arg0 + M2C_FIELD(arg0, s32 *, 0x41BC) * 0x18 + 0x40F8);
+            ((PitcherRoleMenu *)arg0)->unk41BC--;
+            ((PitcherRoleMenu *)arg0)->unk41C8 = NumberList_GetCount((char *)arg0 + ((PitcherRoleMenu *)arg0)->unk41BC * 0x18 + 0x40F8);
         }
     }
 }
@@ -1194,9 +1225,9 @@ void PitcherRoleMenu_MoveDropUp(void *arg0) {
 /* Moves down the place where the picked pitcher will be put. */
 void PitcherRoleMenu_MoveDropDown(void *arg0) {
     M2C_FIELD(arg0, u32 *, 0x41C8)++;
-    if (M2C_FIELD(arg0, u32 *, 0x41C8) > NumberList_GetCount((char *)arg0 + M2C_FIELD(arg0, s32 *, 0x41BC) * 0x18 + 0x40F8)) {
-        M2C_FIELD(arg0, s32 *, 0x41C8) = 0;
-        M2C_FIELD(arg0, s32 *, 0x41BC) = (M2C_FIELD(arg0, s32 *, 0x41BC) + 1) % 8;
+    if ((u32)((PitcherRoleMenu *)arg0)->unk41C8 > NumberList_GetCount((char *)arg0 + ((PitcherRoleMenu *)arg0)->unk41BC * 0x18 + 0x40F8)) {
+        ((PitcherRoleMenu *)arg0)->unk41C8 = 0;
+        ((PitcherRoleMenu *)arg0)->unk41BC = (((PitcherRoleMenu *)arg0)->unk41BC + 1) % 8;
     }
 }
 #pragma dont_inline reset
@@ -1237,7 +1268,7 @@ extern "C" void PitcherRoleMenu_DrawCursor(u8 *self) {
         f32 x = ((M21EFC *)self)->x0[I21(0x41B8)] + ((M21EFC *)self)->dx[I21(0x41B8)] * (f32)ListCursor_GetVisibleColumn(self + 0x2944);
         Pane_SetPosXY(A21(I21(0x41B8)), x, y);
     } else if (I21(0x41B8) == 1) {
-        if (*(u32 *)(self + 0x41C4) < (u32)((s32 (*)(void *))NumberList_GetCount)(REC21(I21(0x41BC)))) {
+        if ((u32)((PitcherRoleMenu *)self)->unk41C4 < (u32)((s32 (*)(void *))NumberList_GetCount)(REC21(I21(0x41BC)))) {
             s32 idx;
             CursorFrame_SetStill(A21(I21(0x41B8)), 0);
             idx = *(s32 *)((s32 (*)(void *, u32))NumberList_GetAt)(REC21(I21(0x41BC)), I21(0x41C4));
@@ -1277,8 +1308,8 @@ extern "C" void PitcherRoleMenu_DrawCursor(u8 *self) {
     if (Node_IsVisible(A21(2))) {
         f32 x = Pane_GetX(A21(2));
         f32 y = Pane_GetY(A21(2));
-        Pane_SetPosXY(*(void **)(self + 0x3B10), x - 35.0f, y - 12.0f);
-        Pane_SetPosXY(*(void **)(self + 0x3B14), 80.0f + x, y - 12.0f);
+        Pane_SetPosXY(((PitcherRoleMenu *)self)->unk3B10, x - 35.0f, y - 12.0f);
+        Pane_SetPosXY(((PitcherRoleMenu *)self)->unk3B14, 80.0f + x, y - 12.0f);
         (*(O21EFC **)(self + 0x3B10))->v10(1);
         (*(O21EFC **)(self + 0x3B14))->v10(1);
     } else {
@@ -1348,7 +1379,7 @@ void PitcherRoleMenu_DrawCard(S223C8 *self) {
 void PitcherRoleMenu_SetHelp(void *arg0, s32 arg1) {
     Picture_Load((char *)arg0 + 0x2CE0, 0x9D4, sortPictures2110C[arg1]);
     if ((u32)(arg1 - 0xB) <= 1) {
-        M2C_FIELD(arg0, u8 *, 0x2DE0) = 1;
+        ((PitcherRoleMenu *)arg0)->unk2DE0 = 1;
     }
 }
 
@@ -1356,14 +1387,14 @@ void PitcherRoleMenu_SetHelp(void *arg0, s32 arg1) {
 /* Chooses the help line for the option or the group under the cursor. */
 extern "C" void PitcherRoleMenu_DrawHelp(void *arg0) {
     s32 v;
-    if (M2C_FIELD(arg0, u8 *, 0x2DE0) != 0) {
-        M2C_FIELD(arg0, u8 *, 0x2DE0) = 0;
+    if (((PitcherRoleMenu *)arg0)->unk2DE0 != 0) {
+        ((PitcherRoleMenu *)arg0)->unk2DE0 = 0;
     } else {
-        v = M2C_FIELD(arg0, s32 *, 0x41B8);
+        v = ((PitcherRoleMenu *)arg0)->unk41B8;
         if (v == 0) {
             ((VObj130 *)arg0)->v130((int)ListCursor_GetIndex((char *)arg0 + 0x2944));
         } else if (v == 1) {
-            ((VObj130 *)arg0)->v130(M2C_FIELD(arg0, s32 *, 0x41BC) + 2);
+            ((VObj130 *)arg0)->v130(((PitcherRoleMenu *)arg0)->unk41BC + 2);
         } else if (v == 2) {
             ((VObj130 *)arg0)->v130(10);
         }
@@ -1438,25 +1469,25 @@ extern "C" void PitcherRoleMenu_StartScroll(u8 *self) {
     f32 y;
     f32 lo;
     x = Pane_GetY(self + 0x2FF0);
-    lo = -(*(f32 *)(self + 0x315C) - (*(f32 *)(self + 0x2FEC) - *(f32 *)(self + 0x2FE4)));
+    lo = -(((PitcherRoleMenu *)self)->unk315C - (((PitcherRoleMenu *)self)->unk2FEC - ((PitcherRoleMenu *)self)->unk2FE4));
     d = 0.0f;
-    if (*(s32 *)(self + 0x41B8) != 0) {
-        if (NumberList_GetCount(self + *(s32 *)(self + 0x41BC) * 0x18 + 0x40F8) != 0) {
-            f32 cursor = Pane_GetY(*(void **)(self + *(s32 *)(self + 0x41B8) * 4 + 0x2938));
+    if (((PitcherRoleMenu *)self)->unk41B8 != 0) {
+        if (NumberList_GetCount(self + ((PitcherRoleMenu *)self)->unk41BC * 0x18 + 0x40F8) != 0) {
+            f32 cursor = Pane_GetY(*(void **)(self + ((PitcherRoleMenu *)self)->unk41B8 * 4 + 0x2938));
             y = cursor;
         } else {
-            f32 empty = Pane_GetY(*(void **)(self + 0x2940));
+            f32 empty = Pane_GetY(((PitcherRoleMenu *)self)->unk2940);
             y = empty;
         }
         f32 h = (s16)PlayerPlate_GetHeight();
-        f32 top = *(f32 *)(self + 0x2FE4) + h;
+        f32 top = ((PitcherRoleMenu *)self)->unk2FE4 + h;
         if (y < top && x <= 0.0f) {
             d = top - y;
             if (h + (x + d) > 0.0f) {
                 d = -x;
             }
         }
-        f32 r = *(f32 *)(self + 0x2FEC) - h;
+        f32 r = ((PitcherRoleMenu *)self)->unk2FEC - h;
         f32 b = y + h;
         if (b > r && x > lo) {
             d = -(b - r);
@@ -1468,7 +1499,7 @@ extern "C" void PitcherRoleMenu_StartScroll(u8 *self) {
             ((VObj22930 *)(self + 0x3B20))->vf28();
             ((VObj22930 *)(self + 0x3B20))->vf10(8, 0.0f, d);
             ((VObj22930 *)(self + 0x3B20))->vf18(self + 0x2FF0);
-            self[0x3BA0] = 1;
+            ((PitcherRoleMenu *)self)->unk3BA0 = 1;
         }
     }
 }
@@ -2069,11 +2100,11 @@ extern "C" int PlayerNumberList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((PlayerNumberList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((PlayerNumberList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((PlayerNumberList *)arg0)->unk4 = 0;
+    ((PlayerNumberList *)arg0)->unk8 = 1;
+    ((PlayerNumberList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -2103,9 +2134,9 @@ void *NumberList_DestroyLink(void *arg0, int arg1) {
 
 /* Prepares a block of a list of player numbers. */
 void PlayerNumberList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_2A0C);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((PlayerNumberList *)arg0)->vtable = ((u32 *)lbl_1_data_2A0C);
+    ((PlayerNumberList *)arg0)->unk8 = (s32)arg0;
+    ((PlayerNumberList *)arg0)->unk4 = (s32)arg0;
 }
 
 #pragma cplusplus on

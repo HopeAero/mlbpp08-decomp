@@ -7,6 +7,7 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/number_text.h"
 #include "game/life/life_stats.h"
+#include "game/edit/id_list_data.h"
 
 extern u8 lbl_1_data_91A8[];
 extern u8 lbl_1_data_91B4[];
@@ -320,7 +321,7 @@ s32 LifeStats_IsStatKnown(s32 a, s32 b) {
 
 #pragma dont_inline reset
 void *IdList_InitCopy(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, u32 *, 0) = (u32)lbl_1_data_91B4;
+    ((IdList *)arg0)->unk0 = (u32)lbl_1_data_91B4;
     IdList_InitBlock((u8 *)arg0 + 0x10);
     IdList_CopyFrom(arg0, arg1);
     return arg0;

@@ -29,6 +29,14 @@
 #include "game/season/player_stat_records.h"
 #include "game/menu/boot_scene.h"
 #include "game/roster/player_pack.h"
+#include "game/league/league_save_data.h"
+
+/* League Start Window: 0x180 bytes. */
+typedef struct LeagueStartWindow {
+    u8 pad0[0x60];
+    /* 060 */ void *child;
+    u8 pad64[0x11C];
+} LeagueStartWindow;
 
 /* Index of the first of the four records whose counter has run out, or -1. */
 
@@ -1023,9 +1031,9 @@ extern "C" void Quad_SetCornerColor(void *, s32, void *);
 extern "C" void LeagueStartWindow_BuildParts(u8 *arg0, void *arg1) {
     s32 i;
 
-    *(void **)(arg0 + 0x60) = Node_AddChild(arg1);
+    ((LeagueStartWindow *)arg0)->child = Node_AddChild(arg1);
     (*(Obj3A1048 **)(arg0 + 0x60))->vf10(0);
-    Screen_AttachNode(arg0 + 0x70, *(void **)(arg0 + 0x60));
+    Screen_AttachNode(arg0 + 0x70, ((LeagueStartWindow *)arg0)->child);
     Pane_SetRoot(arg0 + 0x70, 0);
     f32 rect[4] __attribute__((aligned(16)));
     Quad_SetRect(arg0 + 0x70, setQuad(rect, 0.0f, 0.0f, Layout_GetWidth(), Layout_GetHeight()));
@@ -1034,7 +1042,7 @@ extern "C" void LeagueStartWindow_BuildParts(u8 *arg0, void *arg1) {
         Quad_SetCornerColor(arg0 + 0x70, i, setQuad(color, 0.0f, 0.0f, 0.0f, 0.75f));
     }
     for (i = 0; i < 2; i++) {
-        void *p = ControllerPrompt_New(*(void **)(arg0 + 0x60));
+        void *p = ControllerPrompt_New(((LeagueStartWindow *)arg0)->child);
         ((void **)(arg0 + 0x170))[i] = p;
         Pane_SetRoot(p, 0);
     }
@@ -1356,7 +1364,7 @@ void* LeagueSave_Get(void);
 void* LeagueSave_Get(void) { return gLeagueSave[0]; }
 
 void LeagueSave_Update(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x38)) {
+    switch (((LeagueSave *)arg0)->unk38) {
     case 1:
         LeagueSave_StepOpenToSave(arg0);
         break;
@@ -1391,30 +1399,30 @@ s32 LeagueSave_OpenPort(u8 *arg0);
 void LeagueSave_ClosePort(const u8 *arg0);
 void LeagueSave_StepOpenToSave(u8 *arg0) {
     if (LeagueSave_OpenPort(arg0) != 0) {
-        *(s32 *)(arg0 + 0x38) = 2;
+        ((LeagueSave *)arg0)->unk38 = 2;
     } else {
-        *(s32 *)(arg0 + 0x21868) = 2;
-        *(s32 *)(arg0 + 0x38) = 0;
+        ((LeagueSave *)arg0)->unk21868 = 2;
+        ((LeagueSave *)arg0)->unk38 = 0;
     }
 }
 
 void LeagueSave_StepWrite(u8 *arg0) {
-    if (SavePort_IsBusy(*(void **)(arg0 + 0x21864)) == 0) {
+    if (SavePort_IsBusy(((LeagueSave *)arg0)->unk21864) == 0) {
         MainSavePort_StartWrite(*(void **)(arg0 + 0x21864), 0, arg0 + 0x3C, 0x21828);
-        *(s32 *)(arg0 + 0x38) = 3;
+        ((LeagueSave *)arg0)->unk38 = 3;
     }
 }
 
 void LeagueSave_StepWaitWrite(u8 *arg0) {
-    switch (SavePort_GetResult(*(void **)(arg0 + 0x21864))) {
+    switch (SavePort_GetResult(((LeagueSave *)arg0)->unk21864)) {
     case 1:
-        *(s32 *)(arg0 + 0x21868) = 1;
-        *(s32 *)(arg0 + 0x38) = 0;
+        ((LeagueSave *)arg0)->unk21868 = 1;
+        ((LeagueSave *)arg0)->unk38 = 0;
         LeagueSave_ClosePort(arg0);
         break;
     case 2:
-        *(s32 *)(arg0 + 0x21868) = 2;
-        *(s32 *)(arg0 + 0x38) = 0;
+        ((LeagueSave *)arg0)->unk21868 = 2;
+        ((LeagueSave *)arg0)->unk38 = 0;
         LeagueSave_ClosePort(arg0);
         break;
     }
@@ -1422,30 +1430,30 @@ void LeagueSave_StepWaitWrite(u8 *arg0) {
 
 void LeagueSave_StepOpenToLoad(u8 *arg0) {
     if (LeagueSave_OpenPort(arg0) != 0) {
-        *(s32 *)(arg0 + 0x38) = 5;
+        ((LeagueSave *)arg0)->unk38 = 5;
     } else {
-        *(s32 *)(arg0 + 0x21868) = 2;
-        *(s32 *)(arg0 + 0x38) = 0;
+        ((LeagueSave *)arg0)->unk21868 = 2;
+        ((LeagueSave *)arg0)->unk38 = 0;
     }
 }
 
 void LeagueSave_StepRead(u8 *arg0) {
-    if (SavePort_IsBusy(*(void **)(arg0 + 0x21864)) == 0) {
+    if (SavePort_IsBusy(((LeagueSave *)arg0)->unk21864) == 0) {
         MainSavePort_StartQuietRead(*(void **)(arg0 + 0x21864), 0, arg0 + 0x3C, 0x21828);
-        *(s32 *)(arg0 + 0x38) = 6;
+        ((LeagueSave *)arg0)->unk38 = 6;
     }
 }
 
 void LeagueSave_StepWaitRead(u8 *arg0) {
-    switch (SavePort_GetResult(*(void **)(arg0 + 0x21864))) {
+    switch (SavePort_GetResult(((LeagueSave *)arg0)->unk21864)) {
     case 1:
-        *(s32 *)(arg0 + 0x21868) = 1;
-        *(s32 *)(arg0 + 0x38) = 0;
+        ((LeagueSave *)arg0)->unk21868 = 1;
+        ((LeagueSave *)arg0)->unk38 = 0;
         LeagueSave_ClosePort(arg0);
         break;
     case 2:
-        *(s32 *)(arg0 + 0x21868) = 2;
-        *(s32 *)(arg0 + 0x38) = 0;
+        ((LeagueSave *)arg0)->unk21868 = 2;
+        ((LeagueSave *)arg0)->unk38 = 0;
         LeagueSave_ClosePort(arg0);
         break;
     }
@@ -1582,7 +1590,7 @@ void LeagueSave_ClosePort(const u8 *arg0) {
     if (*(void * const *)(arg0 + 0x21864) != 0) {
         Task_Kill(*(void * const *)(arg0 + 0x21864));
     }
-    *(void **)(arg0 + 0x21864) = 0;
+    ((LeagueSave *)arg0)->unk21864 = 0;
 }
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;

@@ -26,6 +26,13 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/roster/player_pack.h"
 #include "game/season/ui/season_screen.h"
+
+/* League Starters Panel: 0x1F0 bytes. */
+typedef struct LeagueStartersPanel {
+    u8 pad0[0xDC];
+    /* 0DC */ s32 unkDC;
+    u8 padE0[0x110];
+} LeagueStartersPanel;
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
@@ -955,7 +962,7 @@ extern "C" void *LeagueStartersPanel_New(void *arg0, void *arg1, s32 arg2) {
 
 #pragma cplusplus on
 extern "C" void LeagueStartersPanel_Start(Obj3A76 *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 0xDC) = arg1;
+    ((LeagueStartersPanel *)arg0)->unkDC = arg1;
     arg0->vf3C();
     LeagueStartersPanel_BuildPanels(arg0);
     LeagueStartersPanel_BuildRows(arg0);

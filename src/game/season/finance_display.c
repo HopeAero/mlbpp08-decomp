@@ -10,6 +10,7 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
+#include "game/season/finance_display_data.h"
 
 extern void* lbl_1_bss_22AB8[];
 extern void Pane_SetPos(void *, void *);
@@ -246,12 +247,12 @@ extern "C" void FinanceDisplay_FillMonthlyLedger(void *arg0, s32 arg1, void *arg
     s32 c = Finance_CalcMonthProfit(arg2);
 
     Finance_GetMoney();
-    if (*(s32 *)((u8 *)arg0 + 0x160) == 0) {
+    if (((FinanceDisplay *)arg0)->unk160 == 0) {
         for (s32 i = 0; i <= 4; i++) {
             FinanceDisplay_SetLedgerAmount(arg0, i, Finance_GetMonthlyItem(arg2, i));
         }
         FinanceDisplay_SetLedgerAmount(arg0, 0xA, a);
-    } else if (*(s32 *)((u8 *)arg0 + 0x160) == 1) {
+    } else if (((FinanceDisplay *)arg0)->unk160 == 1) {
         for (s32 i = 5; i <= 9; i++) {
             FinanceDisplay_SetLedgerAmount(arg0, i, Finance_GetMonthlyItem(arg2, i));
         }
@@ -272,13 +273,13 @@ extern "C" void FinanceDisplay_FillYearlyLedger(void *arg0, void *arg1) {
     s32 c = Finance_CalcYearProfit(arg1);
 
     Finance_GetMoney();
-    if (*(s32 *)((u8 *)arg0 + 0x160) == 0) {
+    if (((FinanceDisplay *)arg0)->unk160 == 0) {
         s32 i;
         for (i = 0; i <= 4; i++) {
             FinanceDisplay_SetLedgerAmount(arg0, i, ((s32 (*)(void *, s32))Finance_GetYearItem)(arg1, i));
         }
         FinanceDisplay_SetLedgerAmount(arg0, 0xA, a);
-    } else if (*(s32 *)((u8 *)arg0 + 0x160) == 1) {
+    } else if (((FinanceDisplay *)arg0)->unk160 == 1) {
         s32 i;
         for (i = 5; i <= 9; i++) {
             FinanceDisplay_SetLedgerAmount(arg0, i, ((s32 (*)(void *, s32))Finance_GetYearItem)(arg1, i));

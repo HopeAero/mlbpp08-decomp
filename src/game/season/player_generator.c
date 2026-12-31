@@ -62,6 +62,21 @@
 #include "game/season/team_score_list.h"
 #include "game/season/ui/season_change_gauge.h"
 
+/* Byte Map: 0x14 bytes. */
+typedef struct ByteMap {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    u8 pad8[0xC];
+} ByteMap;
+
+/* Match Entry Chunk: 0x10C bytes. */
+typedef struct MatchEntryChunk {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    u8 padC[0x100];
+} MatchEntryChunk;
+
 typedef void (*ScreenCallback)(void);
 
 #include "unk8003E330.h"
@@ -1784,7 +1799,7 @@ void *MatchEntryIter_Get(void *arg0) {
     return MatchEntryList_GetAt(field, value);
 }
 
-int ByteMap_ArePositionsEqual(void *arg0, void *arg1) { return *(s32 *)arg0 == *(s32 *)arg1; }
+int ByteMap_ArePositionsEqual(void *arg0, void *arg1) { return ((ByteMap *)arg0)->unk0 == *(s32 *)arg1; }
 
 void MatchEntryIter_Next(s32 *arg0) {
     *arg0 += 1;
@@ -2200,9 +2215,9 @@ int ByteMap_ArePositionsDifferent(void *arg0, void *arg1) {
 
 extern void *lbl_1_data_154094[];
 void *MatchEntryChunk_Create(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_154094);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((MatchEntryChunk *)arg0)->vtable = ((u32 *)lbl_1_data_154094);
+    ((MatchEntryChunk *)arg0)->unk8 = (s32)arg0;
+    ((MatchEntryChunk *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -2231,8 +2246,8 @@ s32 *ByteMap_CopyPosition(s32 *arg0, s32 *arg1) { *arg0 = *arg1; return arg0; }
 void ByteMap_SetPosition(int* arg0, int arg1) { *arg0 = arg1; }
 
 void ByteMap_InitTree(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((ByteMap *)arg0)->unk0 = 0;
+    ((ByteMap *)arg0)->unk4 = 0;
 }
 
 extern void ByteMap_ClearTree(void *);
@@ -2299,7 +2314,7 @@ void ByteMap_ClearTree(void *arg0) {
     if (tree->root != 0) {
         ByteMap_FreeTreeBranch(tree, tree->root);
         tree->root = 0;
-        *(s32 *)((char *)arg0 + 4) = 0;
+        ((ByteMap *)arg0)->unk4 = 0;
     }
 }
 

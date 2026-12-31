@@ -28,6 +28,21 @@
 #include "game/life/life_condition_gauge.h"
 #include "game/life/life_start_days.h"
 #include "game/ui/stretch_frame.h"
+
+/* Life Batting Stats Menu: 0x3120 bytes. */
+typedef struct LifeBattingStatsMenu {
+    u8 pad0[0x3080];
+    /* 3080 */ void *unk3080;
+    /* 3084 */ void *unk3084;
+    u8 pad3088[0x8];
+    /* 3090 */ f32 unk3090;
+    /* 3094 */ f32 unk3094;
+    u8 pad3098[0x8];
+    /* 30A0 */ f32 unk30A0;
+    u8 pad30A4[0xC];
+    /* 30B0 */ u8 unk30B0;
+    u8 pad30B1[0x6F];
+} LifeBattingStatsMenu;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -177,7 +192,7 @@ void LifeBattingStatsMenu_BuildStep(u8 *arg0) {
         v = Scene_GetPrevious();
         if ((u32)(v - 0x15E) > 2) {
             lbl_1_bss_1D5A8[0] = (void *)v;
-            arg0[0x30B0] = 1;
+            ((LifeBattingStatsMenu *)arg0)->unk30B0 = 1;
         }
     }
     Screen_AddTitle(arg0, 0xF67, 0x40021D0C);
@@ -200,7 +215,7 @@ static inline void flag426898(u8 *self, s32 v) {
 /* Handles the batting statistics: change page or move along the table by years. */
 extern "C" void LifeBattingStatsMenu_Update(u8 *self) {
     ((void (*)(void *))Screen_Update)(self);
-    if (((s32 (*)(void *))LifeStatsGrid_IsMoving)(*(void **)(self + 0x3080)) == 0) {
+    if (((s32 (*)(void *))LifeStatsGrid_IsMoving)(((LifeBattingStatsMenu *)self)->unk3080) == 0) {
         if (Input_IsAcceptPressed(0) != 0) {
             s32 b;
             s32 a = 0;
@@ -212,7 +227,7 @@ extern "C" void LifeBattingStatsMenu_Update(u8 *self) {
             } else {
                 b = 1;
             }
-            if (self[0x30b0] != 0) {
+            if (((LifeBattingStatsMenu *)self)->unk30B0 != 0) {
                 if (c != 0) {
                     if (b == ListCursor_GetIndex(self + 0x30b4)) {
                         PICK(0x160);
@@ -231,7 +246,7 @@ extern "C" void LifeBattingStatsMenu_Update(u8 *self) {
                 SND(0x1001);
             }
         } else if (Input_IsCancelPressed(0) != 0) {
-            if (self[0x30b0] != 0) {
+            if (((LifeBattingStatsMenu *)self)->unk30B0 != 0) {
                 msg426898(self, lbl_1_bss_1D5A8[0], 0);
                 Screen_SetState(self, 7);
             } else {
@@ -239,11 +254,11 @@ extern "C" void LifeBattingStatsMenu_Update(u8 *self) {
             }
             SND(0x1002);
         } else if (Input_IsLeftPressed(0) != 0) {
-            if (self[0x30b0] != 0 && ListCursor_MoveLeft(self + 0x30b4) != 0) {
+            if (((LifeBattingStatsMenu *)self)->unk30B0 != 0 && ListCursor_MoveLeft(self + 0x30b4) != 0) {
                 SND(0x1000);
             }
         } else if (Input_IsRightPressed(0) != 0) {
-            if (self[0x30b0] != 0 && ListCursor_MoveRight(self + 0x30b4) != 0) {
+            if (((LifeBattingStatsMenu *)self)->unk30B0 != 0 && ListCursor_MoveRight(self + 0x30b4) != 0) {
                 SND(0x1000);
             }
         }
@@ -380,8 +395,8 @@ void LifeBattingStatsMenu_Build(void * self_) {
 
 /* Puts the cursor of the screen of batting statistics on the chosen option. */
 void LifeBattingStatsMenu_PlaceCursor(u8 *arg0) {
-    f32 ofs = *(f32 *)(arg0 + 0x30A0) * (f32)ListCursor_GetIndex(arg0 + 0x30B4);
-    Pane_SetPosXY(*(void **)(arg0 + 0x3084), *(f32 *)(arg0 + 0x3090) + ofs, *(f32 *)(arg0 + 0x3094));
+    f32 ofs = ((LifeBattingStatsMenu *)arg0)->unk30A0 * (f32)ListCursor_GetIndex(arg0 + 0x30B4);
+    Pane_SetPosXY(((LifeBattingStatsMenu *)arg0)->unk3084, ((LifeBattingStatsMenu *)arg0)->unk3090 + ofs, ((LifeBattingStatsMenu *)arg0)->unk3094);
 }
 
 extern void* lbl_1_bss_1D5A8[];

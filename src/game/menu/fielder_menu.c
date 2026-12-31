@@ -25,6 +25,21 @@
 #include "game/edit/looks_editor.h"
 #include "game/success/success_game_over.h"
 #include "game/ui/panel.h"
+
+/* Fielder Menu: 0x3260 bytes. */
+typedef struct FielderMenu {
+    u8 pad0[0x2A0];
+    /* 02A0 */ s32 unk2A0;
+    /* 02A4 */ s32 unk2A4;
+    /* 02A8 */ s32 unk2A8;
+    u8 pad2AC[0x2888];
+    /* 2B34 */ void *lineupColumn;
+    u8 pad2B38[0x65C];
+    /* 3194 */ void *scrollBar;
+    u8 pad3198[0xB9];
+    /* 3251 */ u8 unk3251;
+    u8 pad3252[0xE];
+} FielderMenu;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -580,9 +595,9 @@ void *FielderMenu_InitBenchPanel(void *arg0) {
     Pane_Create(arg0);
     Pane_Create((char *)arg0 + 0xE0);
     Pane_Create((char *)arg0 + 0x1C0);
-    *(int *)((char *)arg0 + 0x2A0) = 0;
-    *(int *)((char *)arg0 + 0x2A4) = 0;
-    *(int *)((char *)arg0 + 0x2A8) = 0;
+    ((FielderMenu *)arg0)->unk2A0 = 0;
+    ((FielderMenu *)arg0)->unk2A4 = 0;
+    ((FielderMenu *)arg0)->unk2A8 = 0;
     return arg0;
 }
 
@@ -1123,9 +1138,9 @@ extern "C" void FielderMenu_BuildParts(ECCFCObj *arg0) {
     Pane_SetRoot(*(ED30CPane **)((u8 *)arg0 + 0x3190), 0);
     (*(ED30CPane **)((u8 *)arg0 + 0x3190))->vf3C(159.0f, 328.0f);
     Pane_SetPosXY(*(ED30CPane **)((u8 *)arg0 + 0x3190), a[0], a[1]);
-    *(void **)((u8 *)arg0 + 0x3194) = ScrollBar_Add(arg0, (u8 *)arg0 + 0x2EF0, 0x28, 0xA, 9, (s32)(c[1] - b[1]), 0, 0, 0.125f);
-    Pane_SetRoot(fn_1_10D1C(*(void **)((u8 *)arg0 + 0x3194)), 0);
-    ScrollBar_SetPos(*(void **)((u8 *)arg0 + 0x3194), b[0], b[1]);
+    ((FielderMenu *)arg0)->scrollBar = ScrollBar_Add(arg0, (u8 *)arg0 + 0x2EF0, 0x28, 0xA, 9, (s32)(c[1] - b[1]), 0, 0, 0.125f);
+    Pane_SetRoot(fn_1_10D1C(((FielderMenu *)arg0)->scrollBar), 0);
+    ScrollBar_SetPos(((FielderMenu *)arg0)->scrollBar, b[0], b[1]);
     Screen_AttachNode((u8 *)arg0 + 0x2FD0, (u8 *)arg0 + 0x2EF0);
     Pane_SetRoot((u8 *)arg0 + 0x2FD0, 0);
     Pane_SetRect((u8 *)arg0 + 0x2FD0, lbl_1_bss_8208);
@@ -1136,9 +1151,9 @@ extern "C" void FielderMenu_BuildParts(ECCFCObj *arg0) {
     f32 d[4] __attribute__((aligned(16)));
     Math_ClearVec4(d);
     Layout_LoadPoint(d, 0x33, 0x40045DB0);
-    *(void **)((u8 *)arg0 + 0x2B34) = LineupColumn_New((void *)Screen_GetLayer(arg0, 10), arg0, Match_IsDhUsed(), 0);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0x2B34), 0);
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x2B34), d[0], d[1]);
+    ((FielderMenu *)arg0)->lineupColumn = LineupColumn_New((void *)Screen_GetLayer(arg0, 10), arg0, Match_IsDhUsed(), 0);
+    Pane_SetRoot(((FielderMenu *)arg0)->lineupColumn, 0);
+    Pane_SetPosXY(((FielderMenu *)arg0)->lineupColumn, d[0], d[1]);
     f32 e[4] __attribute__((aligned(16)));
     Math_ClearVec4(e);
     Layout_LoadPoint(e, 0x33, 0x40045DB4);
@@ -1275,7 +1290,7 @@ extern "C" void FielderMenu_BuildTopButtons(u8 *arg0) {
     } else {
         count = 2;
     }
-    if (arg0[0x3251] != 0) {
+    if (((FielderMenu *)arg0)->unk3251 != 0) {
         count = 2;
     }
     for (i = 0; i < count; i++) {
@@ -1327,9 +1342,9 @@ extern "C" void FielderMenu_FillLists(ECCFCObj *arg0) {
         void *entry = Match_GetRowPlayer((void *)p, i);
         s32 a = Match_GetRowPosition(p, i);
         s32 b = Match_GetRowForm(p, i);
-        LineupColumn_GetPlate(*(void **)((u8 *)arg0 + 0x2B34), i)->vf44(*(void **)((u8 *)entry + 0xC));
-        PositionBadge_SetPosition(LineupColumn_GetPositionBadge(*(void **)((u8 *)arg0 + 0x2B34), i), a);
-        FormIcon_SetForm(LineupColumn_GetFormIcon(*(void **)((u8 *)arg0 + 0x2B34), i), b);
+        LineupColumn_GetPlate(((FielderMenu *)arg0)->lineupColumn, i)->vf44(*(void **)((u8 *)entry + 0xC));
+        PositionBadge_SetPosition(LineupColumn_GetPositionBadge(((FielderMenu *)arg0)->lineupColumn, i), a);
+        FormIcon_SetForm(LineupColumn_GetFormIcon(((FielderMenu *)arg0)->lineupColumn, i), b);
     }
     arg0->unk31B0 = Match_CountTeamBench((u8 *)p);
     arg0->unk31B4 = Match_CountTeamRelievers((u8 *)p);

@@ -22,6 +22,15 @@
 #include "game/season/ui/season_screen.h"
 #include "game/season/ui/season_team_cell.h"
 #include "game/season/ui/travel_map.h"
+
+/* League Table Gap Cell: 0xF0 bytes. */
+typedef struct LeagueTableGapCell {
+    u8 pad0[0xE0];
+    /* E0 */ s32 unkE0;
+    u8 padE4[0x4];
+    /* E8 */ s32 unkE8;
+    u8 padEC[0x4];
+} LeagueTableGapCell;
 #pragma cplusplus on
 extern "C" {
 extern u32 lbl_1_data_12B708, lbl_1_data_12B70C, lbl_1_data_12B710;
@@ -1029,17 +1038,17 @@ extern "C" void LeagueTableGapCell_Build(O3A *arg0, s32 arg1) {
     V3A3FDC a;
     V3A3FDC b;
     LeagueTableCell_BuildBack(arg0);
-    *(s32 *)((u8 *)arg0 + 0xE0) = arg1;
+    ((LeagueTableGapCell *)arg0)->unkE0 = arg1;
     if ((u32)arg1 <= 1) {
         arg0->f_e4 = ((void *(*)(void *))Picture_AddEmpty)(arg0);
         Pane_SetRoot(arg0->f_e4, 0);
     }
-    if (*(s32 *)((u8 *)arg0 + 0xE0) - 1 <= 1U) {
+    if (((LeagueTableGapCell *)arg0)->unkE0 - 1 <= 1U) {
         arg0->f_e8 = NumberText_Create(arg0, 0, 0x10);
         Pane_SetRoot(arg0->f_e8, 0);
         NumberText_SetAlign(arg0->f_e8, 2);
     }
-    switch (*(s32 *)((u8 *)arg0 + 0xE0)) {
+    switch (((LeagueTableGapCell *)arg0)->unkE0) {
     case 0:
         Picture_Load(arg0->f_e4, 0xBF9, t[14]);
         break;
@@ -1060,14 +1069,14 @@ extern "C" void LeagueTableGapCell_Build(O3A *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void LeagueTableGapCell_SetGamesBehind(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0xE0) == 2) {
-        NumberText_SetDecimalOrBlank(*(s32 *)(arg0 + 0xE8), 1);
+    if (((LeagueTableGapCell *)arg0)->unkE0 == 2) {
+        NumberText_SetDecimalOrBlank(((LeagueTableGapCell *)arg0)->unkE8, 1);
     }
 }
 
 void LeagueTableGapCell_SetMagicNumber(u8 *arg0, s32 arg1) {
-    if (*(s32 *)(arg0 + 0xE0) == 1) {
-        NumberText_SetValue((void *)(*(s32 *)(arg0 + 0xE8)), arg1, 1, 0);
+    if (((LeagueTableGapCell *)arg0)->unkE0 == 1) {
+        NumberText_SetValue((void *)(((LeagueTableGapCell *)arg0)->unkE8), arg1, 1, 0);
     }
 }
 

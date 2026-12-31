@@ -17,6 +17,7 @@
 #include "game/match/bench_players.h"
 #include "game/match/hud/change_board.h"
 #include "game/roster/player_code.h"
+#include "game/match/player_change_scene_data.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 extern MSortState I296;
@@ -490,30 +491,30 @@ void PlayerChangeScene_Build(u8 *self) {
     Stadium_SetDistantDrawing(((s32 (*)())Ballpark_GetStadium)(((s32 (*)())Stadium_Get)()), 1);
     ((s32 (*)())fn_1_2AD784)(((s32 (*)())Ballpark_GetStadium)(((s32 (*)())Stadium_Get)()), 0);
     Stadium_ShowOutside(((s32 (*)())Ballpark_GetStadium)(((s32 (*)())Stadium_Get)()));
-    ModelSet_Init(self + 0x70, *(void **)(self + 0x48), 0);
+    ModelSet_Init(self + 0x70, ((PlayerChangeScene *)self)->unk48, 0);
     o = (u8 *)Match_GetChangeState();
     if (o[0xB1] & 1) {
-        *(s32 *)(self + 0x1A0C) = 0;
+        ((PlayerChangeScene *)self)->unk1A0C = 0;
         PlayerChangeScene_ListPinchChanges(self, o);
         PlayerChangeScene_WalkNewBatter(self, (void *)((MatchState *)gMatch)->batter.who);
     } else if (o[0xB1] & 0xE) {
-        *(s32 *)(self + 0x1A0C) = 1;
+        ((PlayerChangeScene *)self)->unk1A0C = 1;
         PlayerChangeScene_ListPinchChanges(self, o);
         PlayerChangeScene_ShowPinchRunners(self);
     } else if (*(s32 *)(o + 0xA8) != 0) {
-        *(s32 *)(self + 0x1A0C) = 2;
+        ((PlayerChangeScene *)self)->unk1A0C = 2;
         PlayerChangeScene_ListFielderChanges(self, o);
         PlayerChangeScene_ShowNewPitcher(self);
     } else if (o[0xA5] != 0) {
-        *(s32 *)(self + 0x1A0C) = 3;
+        ((PlayerChangeScene *)self)->unk1A0C = 3;
         PlayerChangeScene_ListFielderChanges(self, o);
-        if (*(s32 *)(self + 0x1A0C) == 3) {
+        if (((PlayerChangeScene *)self)->unk1A0C == 3) {
             PlayerChangeScene_ShowNewFielders(self);
         } else {
             PlayerChangeScene_ShowFieldView(self);
         }
     }
-    switch (*(s32 *)(self + 0x1A0C)) {
+    switch (((PlayerChangeScene *)self)->unk1A0C) {
     case 2:
         if (Announcer_Get() != 0) {
             Announcer_IntroducePitcher(Announcer_Get(), ((s32 *)lbl_1_bss_12068)[1], (void *)((MatchState *)gMatch)->fielder[0].who);

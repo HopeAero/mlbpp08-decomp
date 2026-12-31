@@ -18,6 +18,16 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/season_change_gauge.h"
 
+/* Level Task: 0xF8 bytes. */
+typedef struct LevelTask {
+    /* 00 */ void *vtable;
+    u8 pad4[0xE8];
+    /* EC */ s32 unkEC;
+    /* F0 */ s32 unkF0;
+    /* F4 */ u8 unkF4;
+    u8 padF5[0x3];
+} LevelTask;
+
 #include "unk8003E330.h"
 #include "pair.h"
 /* Layout ids (file 0x714) of the gauge set up by BracketSegment_PlaceFirst and BracketSegment_Place: start/end pairs, then positions per kind. */
@@ -1148,13 +1158,13 @@ int Draft_PickWeightedFloat(void *mgr, void *wv, int n) {
 
 void *LevelTask_Init(void *arg0) {
     UpdateTask_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_151F20);
+    ((LevelTask *)arg0)->vtable = ((u8 *)lbl_1_data_151F20);
     *(fn_1_1B812C_vec *)((u8 *)arg0 + 0x38) = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_151EF8);
     IdList_Create((u8 *)arg0 + 0x44);
     IdListIter_InitNull((u8 *)arg0 + 0xE4);
-    M2C_FIELD(arg0, s32 *, 0xEC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF0) = 0;
-    M2C_FIELD(arg0, u8 *, 0xF4) = 0;
+    ((LevelTask *)arg0)->unkEC = 0;
+    ((LevelTask *)arg0)->unkF0 = 0;
+    ((LevelTask *)arg0)->unkF4 = 0;
     return arg0;
 }
 
@@ -1263,23 +1273,23 @@ extern void *lbl_1_data_151F14[];
 #pragma scheduling reset
 void LevelTask_StepSum(u8 *arg0) {
     s32 tmp[3];
-    *(s32 *)(arg0 + 0xF0) = 0;
-    for (; *(s32 *)(arg0 + 0xF0) < 0x2C; *(s32 *)(arg0 + 0xF0) += 1) {
+    ((LevelTask *)arg0)->unkF0 = 0;
+    for (; ((LevelTask *)arg0)->unkF0 < 0x2C; ((LevelTask *)arg0)->unkF0 += 1) {
         IdList_End(tmp, arg0 + 0x44);
         if (IdListIter_Equal(arg0 + 0xE4, tmp)) {
-            arg0[0xF4] = 0;
+            ((LevelTask *)arg0)->unkF4 = 0;
             *(fn_1_1B812C_vec *)(arg0 + 0x38) = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_151F14);
             LevelTask_CalcAverage(arg0);
             fn_1_5FF624();
             return;
         }
-        *(s32 *)(arg0 + 0xEC) += PlayerWorth_Calc((void *)(*(u16 *)IdListIter_Get(arg0 + 0xE4)), 0, 1);
+        ((LevelTask *)arg0)->unkEC += PlayerWorth_Calc((void *)(*(u16 *)IdListIter_Get(arg0 + 0xE4)), 0, 1);
         IdListIter_Next(arg0 + 0xE4);
     }
 }
 #pragma scheduling off
 s32 LevelTask_IsBusy(u8 *arg0) {
-    return arg0[0xF4];
+    return ((LevelTask *)arg0)->unkF4;
 }
 
 #pragma scheduling on
@@ -1287,7 +1297,7 @@ u32 LevelTask_CalcAverage(u8 *arg0) {
     if (IdList_IsEmpty(arg0 + 0x44)) {
         return 0;
     }
-    return *(u32 *)(arg0 + 0xEC) / fn_1_873A4(arg0 + 0x44);
+    return (u32)((LevelTask *)arg0)->unkEC / fn_1_873A4(arg0 + 0x44);
 }
 #pragma scheduling reset
 

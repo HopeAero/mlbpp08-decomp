@@ -28,6 +28,24 @@
 #include "game/arrange/logo_text_menu.h"
 #include "game/edit/looks_editor.h"
 #include "game/menu/keyboard.h"
+
+/* Name Keyboard: 0x2F00 bytes. */
+typedef struct NameKeyboard {
+    u8 pad0[0x2C34];
+    /* 2C34 */ s32 unk2C34;
+    /* 2C38 */ s32 unk2C38;
+    u8 pad2C3C[0x5C];
+    /* 2C98 */ void *unk2C98;
+    u8 pad2C9C[0x24];
+    /* 2CC0 */ u16 unk2CC0;
+    u8 pad2CC2[0x20E];
+    /* 2ED0 */ s32 unk2ED0;
+    /* 2ED4 */ s32 unk2ED4;
+    /* 2ED8 */ s16 unk2ED8;
+    /* 2EDA */ s16 unk2EDA;
+    /* 2EDC */ s16 unk2EDC;
+    u8 pad2EDE[0x22];
+} NameKeyboard;
 extern void *memset(void *, int, u32);
 extern void *memcpy(void *, const void *, u32);
 #pragma cplusplus on
@@ -420,7 +438,7 @@ void NameKeyboard_Refresh(void *arg0) {
 /* One frame of the screen of the names, by what has the cursor. */
 extern "C" void NameKeyboard_Update(u8 *arg0) {
     KeyboardScreen_Update(arg0);
-    switch (*(s32 *)(arg0 + 0x2C34)) {
+    switch (((NameKeyboard *)arg0)->unk2C34) {
     case 0:
         NameKeyboard_UpdateTabs(arg0);
         break;
@@ -439,7 +457,7 @@ extern "C" void NameKeyboard_Update(u8 *arg0) {
         }
         break;
     }
-    if (*(s32 *)(arg0 + 0x2C34) == 1 || *(s32 *)(arg0 + 0x2C34) == 2) {
+    if (((NameKeyboard *)arg0)->unk2C34 == 1 || ((NameKeyboard *)arg0)->unk2C34 == 2) {
         if (Input_IsPreviousTabPressed(0) != 0) {
             TextField_CursorLeft((void *)NameKeyboard_GetTextField(arg0));
             Sound_PlayEffect(Engine_GetSound(), 0x1004);
@@ -567,15 +585,15 @@ extern "C" void NameKeyboard_UpdateSideButtons(void *arg0) {
         }
     } else if (Input_IsCancelPressed(0) != 0) {
         if (sel == 3) {
-            if (M2C_FIELD(arg0, s32 *, 0x2C38) == 2) {
+            if (((NameKeyboard *)arg0)->unk2C38 == 2) {
                 NameKeyboard_SetListName((u8 *)arg0, 0);
             }
             if (Text_IsAllIcons((u16 *)((u8 *)arg0 + 0x2CC2)) != 0) {
                 TextField_Clear((void *)NameKeyboard_GetTextField(arg0));
                 NameKeyboard_SetListName((u8 *)arg0, (u8 *)arg0 + 0x2CC2);
             } else {
-                if (M2C_FIELD(arg0, s32 *, 0x2C38) == 2) {
-                    void *input = M2C_FIELD(arg0, void **, 0x2C98);
+                if (((NameKeyboard *)arg0)->unk2C38 == 2) {
+                    void *input = ((NameKeyboard *)arg0)->unk2C98;
                     if (Text_HasSmallSymbols((u16 *)((u8 *)arg0 + 0x2CC2)) != 0 || Text_HasSpecialLetters((u16 *)((u8 *)arg0 + 0x2CC2)) != 0) {
                         TextField_SetLimit(input, 6);
                         TextField_MarkCells((u8 *)input, 6, 4);
@@ -586,11 +604,11 @@ extern "C" void NameKeyboard_UpdateSideButtons(void *arg0) {
                 }
                 fn_1_E4000((void *)NameKeyboard_GetTextField(arg0), (u8 *)arg0 + 0x2CC2);
             }
-            if (M2C_FIELD(arg0, s32 *, 0x2C38) == 0) {
+            if (((NameKeyboard *)arg0)->unk2C38 == 0) {
                 M2C_FIELD(arg0, VObj22F034 **, 0x2C9C)->vf40((u8 *)arg0 + 0x2CC2);
-            } else if (M2C_FIELD(arg0, s32 *, 0x2C38) == 1) {
+            } else if (((NameKeyboard *)arg0)->unk2C38 == 1) {
                 M2C_FIELD(arg0, VObj22F034 **, 0x2CA0)->vf40((u8 *)arg0 + 0x2CC2);
-            } else if (M2C_FIELD(arg0, s32 *, 0x2C38) == 2) {
+            } else if (((NameKeyboard *)arg0)->unk2C38 == 2) {
                 M2C_FIELD(arg0, VObj22F034 **, 0x2CA8)->vf4C((u8 *)arg0 + 0x2CC2, 0, 6);
             }
             NameKeyboard_SetFocus(arg0, 0);
@@ -696,42 +714,42 @@ extern "C" s32 NameKeyboard_UpdateNameList(void *arg0) {
     s32 done = 0;
 
     if (Input_IsUpPressed(0) != 0) {
-        if (--M2C_FIELD(arg0, s32 *, 0x2ED4) < 0) {
-            M2C_FIELD(arg0, s32 *, 0x2ED4) = 4;
-            if (--M2C_FIELD(arg0, s16 *, 0x2EDA) < 0) {
-                M2C_FIELD(arg0, s16 *, 0x2EDA) = M2C_FIELD(arg0, s16 *, 0x2EDC) - 1;
+        if (--((NameKeyboard *)arg0)->unk2ED4 < 0) {
+            ((NameKeyboard *)arg0)->unk2ED4 = 4;
+            if (--((NameKeyboard *)arg0)->unk2EDA < 0) {
+                ((NameKeyboard *)arg0)->unk2EDA = ((NameKeyboard *)arg0)->unk2EDC - 1;
             }
             NameKeyboard_FillNameList(arg0);
         }
         NameKeyboard_DrawCursor(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0) != 0) {
-        if (++M2C_FIELD(arg0, s32 *, 0x2ED4) > 4) {
-            M2C_FIELD(arg0, s32 *, 0x2ED4) = 0;
-            if (++M2C_FIELD(arg0, s16 *, 0x2EDA) > M2C_FIELD(arg0, s16 *, 0x2EDC) - 1) {
-                M2C_FIELD(arg0, s16 *, 0x2EDA) = 0;
+        if (++((NameKeyboard *)arg0)->unk2ED4 > 4) {
+            ((NameKeyboard *)arg0)->unk2ED4 = 0;
+            if (++((NameKeyboard *)arg0)->unk2EDA > ((NameKeyboard *)arg0)->unk2EDC - 1) {
+                ((NameKeyboard *)arg0)->unk2EDA = 0;
             }
             NameKeyboard_FillNameList(arg0);
         }
         NameKeyboard_DrawCursor(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsLeftPressed(0) != 0) {
-        if (--M2C_FIELD(arg0, s32 *, 0x2ED0) < 0) {
-            M2C_FIELD(arg0, s32 *, 0x2ED0) = 2;
+        if (--((NameKeyboard *)arg0)->unk2ED0 < 0) {
+            ((NameKeyboard *)arg0)->unk2ED0 = 2;
             done = 1;
         }
         NameKeyboard_DrawCursor(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsRightPressed(0) != 0) {
-        if (++M2C_FIELD(arg0, s32 *, 0x2ED0) > 2) {
-            M2C_FIELD(arg0, s32 *, 0x2ED0) = 0;
+        if (++((NameKeyboard *)arg0)->unk2ED0 > 2) {
+            ((NameKeyboard *)arg0)->unk2ED0 = 0;
             done = 1;
         }
         NameKeyboard_DrawCursor(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsAcceptPressed(0) != 0) {
-        s32 index = M2C_FIELD(arg0, s32 *, 0x2ED0) + M2C_FIELD(arg0, s32 *, 0x2ED4) * 3 + M2C_FIELD(arg0, s16 *, 0x2EDA) * 15;
-        if (index < M2C_FIELD(arg0, s16 *, 0x2ED8)) {
+        s32 index = ((NameKeyboard *)arg0)->unk2ED0 + ((NameKeyboard *)arg0)->unk2ED4 * 3 + ((NameKeyboard *)arg0)->unk2EDA * 15;
+        if (index < ((NameKeyboard *)arg0)->unk2ED8) {
             void *text = (void *)lbl_1_data_600D0[index];
             M2C_FIELD(arg0, VObj22F034 **, 0x2CA8)->vf4C(text, 0, 6);
             NameKeyboard_SetListName((u8 *)arg0, text);
@@ -818,7 +836,7 @@ void fn_1_22E1B8(void) {
 
 /* Tells whether the start button may finish the screen; if a text is open, closes it first. */
 s32 NameKeyboard_CanFinish(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x2C34) == 0) {
+    if (((NameKeyboard *)arg0)->unk2C34 == 0) {
         return 1;
     }
     Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -1126,11 +1144,11 @@ extern "C" void NameKeyboard_ShowText(void *arg0) {
     s32 mode;
 
     data = TextField_GetChars(NameKeyboard_GetTextField(arg0));
-    if (M2C_FIELD(arg0, s32 *, 0x2C38) == 2) {
+    if (((NameKeyboard *)arg0)->unk2C38 == 2) {
         NameKeyboard_SetListName((u8 *)arg0, 0);
     }
 
-    mode = M2C_FIELD(arg0, s32 *, 0x2C38);
+    mode = ((NameKeyboard *)arg0)->unk2C38;
     if (mode == 0) {
         M2C_FIELD(arg0, VObj22F034 **, 0x2C9C)->vf40(data);
     } else if (mode == 1) {
@@ -1197,14 +1215,14 @@ extern "C" void NameKeyboard_SelectText(void *arg0, s32 arg1) {
     v = lbl_1_rodata_1AD5C[arg1];
     KeyboardScreen_PlaceCursorIcons(arg0, v);
     KeyboardScreen_PlaceButtonPictures(arg0, v);
-    *(s32 *)((u8 *)arg0 + 0x2C38) = arg1;
+    ((NameKeyboard *)arg0)->unk2C38 = arg1;
 }
 #pragma cplusplus reset
 
 #pragma dont_inline on
 /* Gives the text box of the name being written. */
 s32 NameKeyboard_GetTextField(void *arg0) {
-    return ((s32 *)((u8 *)arg0 + 0x2C90))[M2C_FIELD(arg0, s32 *, 0x2C38)];
+    return ((s32 *)((u8 *)arg0 + 0x2C90))[((NameKeyboard *)arg0)->unk2C38];
 }
 
 #pragma cplusplus on
@@ -1407,7 +1425,7 @@ s32 fn_1_22FA40(void *arg0) {
 void NameKeyboard_SetListName(u8 *arg0, void *arg1) {
     if (arg1 == 0) {
         memset(arg0 + 0x2CAC, 0, 0x14);
-        *(u16 *)(arg0 + 0x2CC0) = 0xFFFF;
+        ((NameKeyboard *)arg0)->unk2CC0 = 0xFFFF;
     } else {
         Text_Copy(arg0 + 0x2CAC, arg1);
     }

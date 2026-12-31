@@ -28,6 +28,23 @@
 #include "game/edit/look_preview.h"
 #include "game/edit/looks_editor.h"
 
+/* Pre Match Menu: 0x3180 bytes. */
+typedef struct PreMatchMenu {
+    /* 0000 */ u8 unk0;
+    /* 0001 */ u8 unk1;
+    /* 0002 */ u8 unk2;
+    u8 pad3[0x2E3D];
+    /* 2E40 */ void *teamCell;
+    u8 pad2E44[0x14];
+    /* 2E58 */ void *unk2E58;
+    u8 pad2E5C[0x18C];
+    /* 2FE8 */ void *unk2FE8;
+    u8 pad2FEC[0x184];
+    /* 3170 */ void *stadiumPreview;
+    /* 3174 */ s32 unk3174;
+    u8 pad3178[0x8];
+} PreMatchMenu;
+
 extern void *lbl_1_data_189D8[];
 s32 Match_GetGameMode(void);
 s32 Match_GetControlMode(void);
@@ -115,9 +132,9 @@ void *PreMatchMenu_Create(void *arg0) {
 
 /* Enables the options button and control/preset badges by default on the pre-match screen. */
 void PreMatchMenu_InitFlags(u8 *arg0) {
-    arg0[0] = 1;
-    arg0[1] = 1;
-    arg0[2] = 1;
+    ((PreMatchMenu *)arg0)->unk0 = 1;
+    ((PreMatchMenu *)arg0)->unk1 = 1;
+    ((PreMatchMenu *)arg0)->unk2 = 1;
 }
 
 /* Initializes one team's cursor and display slot on the pre-match screen. */
@@ -220,7 +237,7 @@ void *PreMatchMenu_GetFlags(void *arg0) {
 }
 
 /* Sets whether the difficulty preset icon is shown on the pre-match screen. */
-void PreMatchMenu_SetPresetIconVisible(void *arg0, s32 arg1) { ((u8 *)arg0)[1] = arg1; }
+void PreMatchMenu_SetPresetIconVisible(void *arg0, s32 arg1) { ((PreMatchMenu *)arg0)->unk1 = arg1; }
 
 /* Sets whether the control style icon is shown on the pre-match screen. */
 void PreMatchMenu_SetControlIconVisible(u8* arg0, u8 arg1) {
@@ -354,7 +371,7 @@ extern "C" void PreMatchMenu_Update(UnkF353C *arg0) {
                     Sound_PlayEffect(Engine_GetSound(), 0x1000);
                 }
             } else if (Input_IsAcceptPressed(pad)) {
-                *(s32 *)((u8 *)arg0 + 0x3174) = pad;
+                ((PreMatchMenu *)arg0)->unk3174 = pad;
                 PreMatchMenu_ConfirmSide((UnkF3980 *)arg0, i);
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
             } else if (Input_IsCancelPressed(pad)) {
@@ -458,12 +475,12 @@ void PreMatchMenu_RefreshCursor(u8 *arg0, s32 arg1) {
 
     if (ListCursor_GetIndex(p + 0x2E5C) == ListCursor_GetIndex(arg0 + ((arg1 + 1) % 2) * 0x190 + 0x2E5C)) {
         if (!PreMatchMenu_IsCpuWatch()) {
-            fn_1_733B4(M2C_FIELD(arg0, void **, 0x2E58), 1);
-            fn_1_733B4(M2C_FIELD(arg0, void **, 0x2FE8), 2);
+            fn_1_733B4(((PreMatchMenu *)arg0)->unk2E58, 1);
+            fn_1_733B4(((PreMatchMenu *)arg0)->unk2FE8, 2);
         }
     } else {
-        fn_1_733B4(M2C_FIELD(arg0, void **, 0x2E58), 0);
-        fn_1_733B4(M2C_FIELD(arg0, void **, 0x2FE8), 0);
+        fn_1_733B4(((PreMatchMenu *)arg0)->unk2E58, 0);
+        fn_1_733B4(((PreMatchMenu *)arg0)->unk2FE8, 0);
     }
 }
 
@@ -479,7 +496,7 @@ extern "C" s32 PreMatchMenu_SelectOption(void *arg0, s32 arg1) {
         self->vC0(0xC, 0);
         if (Match_GetControlMode() != 1) {
             Match_SetMenuSide(0);
-        } else if (*(s32 *)((u8 *)arg0 + 0x3174) == 0) {
+        } else if (((PreMatchMenu *)arg0)->unk3174 == 0) {
             Match_SetMenuSide(0);
         } else {
             Match_SetMenuSide(1);
@@ -678,7 +695,7 @@ u8 PreMatchMenu_IsControlIconVisible(u8* arg0) {
 
 /* Checks whether the difficulty-preset badge is enabled on the pre-match screen. */
 u8 PreMatchMenu_IsPresetIconVisible(u8 *arg0) {
-    return arg0[1];
+    return ((PreMatchMenu *)arg0)->unk1;
 }
 
 /* Creates the day or night preview card for the selected stadium. */
@@ -691,9 +708,9 @@ void PreMatchMenu_BuildStadiumPreview(void *arg0) {
     Layout_LoadPoint(pos, 0x671, 0x400000B0);
     a = Match_GetStadium();
     b = Match_IsNight();
-    M2C_FIELD(arg0, void **, 0x3170) = StadiumPreview_New((void *)Screen_GetLayer(arg0, 8), a, b);
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0x3170), 0);
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x3170), pos[0], pos[1]);
+    ((PreMatchMenu *)arg0)->stadiumPreview = StadiumPreview_New((void *)Screen_GetLayer(arg0, 8), a, b);
+    Pane_SetRoot(((PreMatchMenu *)arg0)->stadiumPreview, 0);
+    Pane_SetPosXY(((PreMatchMenu *)arg0)->stadiumPreview, pos[0], pos[1]);
 }
 
 /* Creates the second team's header banner and controller badge on the pre-match screen. */
@@ -708,7 +725,7 @@ void PreMatchMenu_BuildOpponentBanner(void *arg0) {
     k = 0x40000000;
     Layout_LoadPoint(pos, 0x671, k + 0x6C);
     team = *(u8 *)Match_GetSide(1);
-    M2C_FIELD(arg0, void **, 0x2E40) = TeamCell_CreateForMatch((void *)Screen_GetLayer(arg0, 0xC), team, 1, 2, pos[0], pos[1]);
+    ((PreMatchMenu *)arg0)->teamCell = TeamCell_CreateForMatch((void *)Screen_GetLayer(arg0, 0xC), team, 1, 2, pos[0], pos[1]);
     Layout_LoadPoint(pos, 0x671, k + 0x70);
     b = Match_GetControlMode();
     Screen_AddLoadedPictureAt(arg0, (void *)((s32)ControlTag_GetPicture(ControlTag_PickOwner(Match_GetGameMode(), b, 1), 0)), 0xC, pos[0], pos[1]);

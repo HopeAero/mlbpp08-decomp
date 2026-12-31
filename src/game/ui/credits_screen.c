@@ -35,6 +35,7 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/credits_items.h"
 #include "game/roster/pitch_list.h"
+#include "game/ui/credits_screen_data.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 extern MSortState I296;
@@ -976,25 +977,25 @@ extern "C" void CreditsScreen_LoadFiles(u8 *arg0) {
     }
     type = Scene_GetPrevious(Scene_GetManager());
     if (type == 0x130 || type == 0xD2) {
-        *(s32 *)(arg0 + 0x56248) = Season_GetTeamStadium(((VObj2BC4F8 *)Season_GetMode())->vf28()) - 1;
+        ((CreditsScreen *)arg0)->unk56248 = Season_GetTeamStadium(((VObj2BC4F8 *)Season_GetMode())->vf28()) - 1;
     } else {
-        *(s32 *)(arg0 + 0x56248) = Random_GetRange(0, 0x1D);
+        ((CreditsScreen *)arg0)->unk56248 = Random_GetRange(0, 0x1D);
     }
     if (*(s32 *)(arg0 + 0x56248) == 3 || *(s32 *)(arg0 + 0x56248) == 9) {
-        arg0[0x3ECD7] = 1;
+        ((CreditsScreen *)arg0)->unk3ECD7 = 1;
     } else {
-        arg0[0x3ECD7] = 0;
+        ((CreditsScreen *)arg0)->unk3ECD7 = 0;
     }
     Scene_SetFiles(Scene_GetManager(), (void *)lbl_1_rodata_23EC8, 1);
     ModelFiles_CreateMemory(ModelFiles_Get(), 2, 4);
     Model_LoadFiles(ModelFiles_Get(), 3);
-    *(s32 *)(arg0 + 0x5569C) = CreditsScreen_GetBatterUniform(arg0, Scene_GetPrevious(Scene_GetManager()));
+    ((CreditsScreen *)arg0)->unk5569C = CreditsScreen_GetBatterUniform(arg0, Scene_GetPrevious(Scene_GetManager()));
     ModelFiles_LoadMenuUniform(ModelFiles_Get(), (s32 *)(*(s32 *)(arg0 + 0x5569C)), 0);
-    arg0[0x3ECD8] = 1;
-    arg0[0x3ECD6] = 1;
-    arg0[0x3ECD9] = 1;
-    arg0[0x5A0EA] = 1;
-    arg0[0x3ECDA] = 0;
+    ((CreditsScreen *)arg0)->unk3ECD8 = 1;
+    ((CreditsScreen *)arg0)->unk3ECD6 = 1;
+    ((CreditsScreen *)arg0)->unk3ECD9 = 1;
+    ((CreditsScreen *)arg0)->unk5A0EA = 1;
+    ((CreditsScreen *)arg0)->unk3ECDA = 0;
     Sound_LoadGroup(Engine_GetSound(), 0);
     Screen_SetState(arg0, 2);
 }
@@ -1006,7 +1007,7 @@ s32 CreditsScreen_AreFilesReady(u8 *arg0) {
     s32 r;
     Scene_GetManager();
     if (Scene_AreFilesLoaded() != 0 && Sound_IsLoading(Engine_GetSound()) == 0) {
-        if (*(s32 *)(arg0 + 0x5569C) != 0) {
+        if (((CreditsScreen *)arg0)->unk5569C != 0) {
             r = 0;
             if (ModelFiles_IsListReady(ModelFiles_Get(), 3) != 0 && ModelFiles_HasMemory(ModelFiles_Get()) != 0) {
                 r = 1;
@@ -1755,12 +1756,12 @@ const f32 lbl_1_rodata_24028[17] = {
 };
 void CreditsScreen_Skip(u8 *p)
 {
-    p[0x3ECD4] = 0;
-    p[0x3ECD5] = 1;
+    ((CreditsScreen *)p)->unk3ECD4 = 0;
+    ((CreditsScreen *)p)->unk3ECD5 = 1;
     *(Unk6F388 *)(p + 0x5A104) = *(Unk6F388 *)((s32 *)lbl_1_data_729A0);
-    *(s32 *)(p + 0x5625c) = 2;
-    if (*(s32 *)(p + 0x5624c) != 5) {
-        *(s32 *)(p + 0x5624c) = 3;
+    ((CreditsScreen *)p)->unk5625C = 2;
+    if (((CreditsScreen *)p)->unk5624C != 5) {
+        ((CreditsScreen *)p)->unk5624C = 3;
     }
 }
 
@@ -1787,15 +1788,15 @@ extern "C" int CreditsScreen_StartShow(u8 *p)
         f32 color[4] __attribute__((aligned(16)));
         Quad_SetCornerColor(p + 0x59C90, i, Math_SetFourFloats(color, 0.0f, 0.0f, 0.0f, 1.0f));
     }
-    if (p[0x3ECD8] != 0) {
+    if (((CreditsScreen *)p)->unk3ECD8 != 0) {
         ((VObj2B485C *)(p + 0x533B0))->vf10(1);
     }
     ((VObj2B485C *)(p + 0x59ED0))->vf10(1);
     ((VObj2B485C *)(p + 0x59FD0))->vf10(1);
     ((VObj2B485C *)(p + 0x55F10))->vf10(1);
-    *(f32 *)(p + 0x3ECF0) = 0.0f;
+    ((CreditsScreen *)p)->unk3ECF0 = 0.0f;
     *(Unk6F388 *)(p + 0x5A104) = *(Unk6F388 *)((u8 *)lbl_1_data_729B8);
-    p[0x3ECD4] = 1;
+    ((CreditsScreen *)p)->unk3ECD4 = 1;
     return 1;
 }
 #pragma cplusplus reset
@@ -2087,33 +2088,33 @@ extern s32 Anim_Advance(void *, s32, s32, s32, f32);
 void CreditsScreen_StartBatterMotion(u8 *arg0, int arg1, float arg2);
 #pragma dont_inline off
 void CreditsScreen_UpdateBatter(u8 *arg0) {
-    if (Anim_Advance(*(void **)(arg0 + 0x55680), 1, 0, 2, *(f32 *)(arg0 + 0x55694)) != 0) {
+    if (Anim_Advance(((CreditsScreen *)arg0)->unk55680, 1, 0, 2, ((CreditsScreen *)arg0)->unk55694) != 0) {
         s32 *state = (s32 *)(arg0 + 0x56274);
         if (state[1] != 5) {
             state[0] = state[1];
             state[1] = 5;
         }
-        switch (*(s32 *)(arg0 + 0x56274)) {
+        switch (((CreditsScreen *)arg0)->unk56274) {
         case 0:
             *(f32 *)(arg0 + 0x55694) = 0.0f;
             break;
         case 1:
             *(f32 *)(arg0 + 0x55694) = lbl_1_rodata_23FCC[0];
-            CreditsScreen_StartBatterMotion(arg0, 0, *(f32 *)(arg0 + 0x55694));
+            CreditsScreen_StartBatterMotion(arg0, 0, ((CreditsScreen *)arg0)->unk55694);
             break;
         case 2:
             *(f32 *)(arg0 + 0x55694) = lbl_1_rodata_23FCC[0];
-            CreditsScreen_StartBatterMotion(arg0, 1, *(f32 *)(arg0 + 0x55694));
-            *(s32 *)(arg0 + 0x56278) = 3;
+            CreditsScreen_StartBatterMotion(arg0, 1, ((CreditsScreen *)arg0)->unk55694);
+            ((CreditsScreen *)arg0)->unk56278 = 3;
             break;
         case 3:
             *(f32 *)(arg0 + 0x55694) = lbl_1_rodata_23FCC[0];
-            CreditsScreen_StartBatterMotion(arg0, 2, *(f32 *)(arg0 + 0x55694));
-            *(s32 *)(arg0 + 0x56278) = 4;
+            CreditsScreen_StartBatterMotion(arg0, 2, ((CreditsScreen *)arg0)->unk55694);
+            ((CreditsScreen *)arg0)->unk56278 = 4;
             break;
         case 4:
             *(f32 *)(arg0 + 0x55694) = lbl_1_rodata_23FCC[0];
-            CreditsScreen_StartBatterMotion(arg0, 3, *(f32 *)(arg0 + 0x55694));
+            CreditsScreen_StartBatterMotion(arg0, 3, ((CreditsScreen *)arg0)->unk55694);
             break;
         }
     }

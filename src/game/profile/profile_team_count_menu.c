@@ -19,6 +19,13 @@
 #include "engine/file/file_data.h"
 #include "game/profile/profile_record.h"
 #include "game/ui/panel.h"
+
+/* Profile Team Count Menu: 0x7150 bytes. */
+typedef struct ProfileTeamCountMenu {
+    u8 pad0[0x7040];
+    /* 7040 */ void *panel;
+    u8 pad7044[0x10C];
+} ProfileTeamCountMenu;
 #pragma cplusplus on
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
@@ -230,11 +237,11 @@ extern "C" void ProfileTeamCountMenu_Build(u8 *self) {
     Pane_SetRoot(self + 0x2940, 0);
     ((VObj5251C0 *)(self + 0x2940))->vf10(1);
     s16 *ofs = Layout_GetPlace(0xF83, 0x40000070);
-    *(void **)(self + 0x7040) = Screen_CreatePanel((void *)((self + 0x2940)), 0);
-    Pane_SetRoot(*(void **)(self + 0x7040), 0);
+    ((ProfileTeamCountMenu *)self)->panel = Screen_CreatePanel((void *)((self + 0x2940)), 0);
+    Pane_SetRoot(((ProfileTeamCountMenu *)self)->panel, 0);
     (*(VObj5251C0 **)(self + 0x7040))->vf3C(492.0f, 352.0f);
-    Pane_SetPosXY(*(void **)(self + 0x7040), ofs[0], ofs[1]);
-    Panel_SetPalette(*(void **)(self + 0x7040), 0);
+    Pane_SetPosXY(((ProfileTeamCountMenu *)self)->panel, ofs[0], ofs[1]);
+    Panel_SetPalette(((ProfileTeamCountMenu *)self)->panel, 0);
     table = ProfileTable_GetSelectedRecord();
     for (i = 0; i < 0x20; i++) {
         s32 id = Team_GetByListPlace(i + 1);

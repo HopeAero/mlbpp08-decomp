@@ -31,6 +31,21 @@
 #include "game/match/hud/intro_card.h"
 #include "game/roster/player_ranking.h"
 #include "game/roster/player_table.h"
+
+/* Schedule Maker: 0x60BC bytes. */
+typedef struct ScheduleMaker {
+    u8 pad0[0x4894];
+    /* 4894 */ s32 unk4894;
+    u8 pad4898[0x3F0];
+    /* 4C88 */ s32 unk4C88;
+    u8 pad4C8C[0x90];
+    /* 4D1C */ s32 unk4D1C;
+    u8 pad4D20[0x48];
+    /* 4D68 */ s32 unk4D68;
+    u8 pad4D6C[0x1348];
+    /* 60B4 */ s32 unk60B4;
+    /* 60B8 */ s32 unk60B8;
+} ScheduleMaker;
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 extern s32 Team_GetLeague();
 extern s32 Season_IsSpringTraining(void *);
@@ -644,11 +659,11 @@ void ScheduleMaker_Init(void *__restrict arg0)
     u32 k;
     u32 i;
 
-    *(s32 *)((u8 *)arg0 + 0x60B4) = 1;
+    ((ScheduleMaker *)arg0)->unk60B4 = 1;
     n = ((s32 (*)(void *, s32, s32))Season_CalcFirstWeekday)(Season_GetCalendar(), Season_GetShortYear(), 7);
-    *(s32 *)((u8 *)arg0 + 0x60B8) = 0;
+    ((ScheduleMaker *)arg0)->unk60B8 = 0;
     if (n >= 3) {
-        *(s32 *)((u8 *)arg0 + 0x60B8) = 1;
+        ((ScheduleMaker *)arg0)->unk60B8 = 1;
     }
         ScheduleMaker_ClearTeams(arg0);
         ScheduleMaker_ClearRounds(arg0);
@@ -916,12 +931,12 @@ void ScheduleMaker_PlaceDivision(u8 *arg0, s32 *arg1) {
     for (i = 0; i < 18; i++) {
         s32 b;
         u32 base;
-        idx = *(s32 *)(arg0 + 0x60B8) + s_6083A0_t0[i];
+        idx = ((ScheduleMaker *)arg0)->unk60B8 + s_6083A0_t0[i];
         n = s_6083A0_t1[i];
         b = s_6083A0_t2[i];
         base = ScheduleMaker_CalcDay(idx, arg1[idx], 1);
         for (j = 0; j < n; j++) {
-            GameList_Copy(arg0 + 0x2278 + ((j + base) + *(s32 *)(arg0 + 0x60B4)) * 0x24,
+            GameList_Copy(arg0 + 0x2278 + ((j + base) + ((ScheduleMaker *)arg0)->unk60B4) * 0x24,
                         arg0 + 0x460C + b * 0x144 + tmp[b] * 0x24);
         }
         arg1[idx] = n + arg1[idx];
@@ -943,12 +958,12 @@ void ScheduleMaker_PlaceLeague(u8 *arg0, s32 *arg1) {
     for (i = 0; i < 28; i++) {
         s32 b;
         u32 base;
-        idx = *(s32 *)(arg0 + 0x60B8) + s_6084B8_t0[i];
+        idx = ((ScheduleMaker *)arg0)->unk60B8 + s_6084B8_t0[i];
         n = s_6084B8_t1[i];
         b = s_6084B8_t2[i];
         base = ScheduleMaker_CalcDay(idx, arg1[idx], 1);
         for (j = 0; j < n; j++) {
-            GameList_Copy(arg0 + 0x2278 + ((j + base) + *(s32 *)(arg0 + 0x60B4)) * 0x24,
+            GameList_Copy(arg0 + 0x2278 + ((j + base) + ((ScheduleMaker *)arg0)->unk60B4) * 0x24,
                         arg0 + 0x4898 + b * 0x1F8 + tmp[b] * 0x24);
         }
         arg1[idx] = n + arg1[idx];
@@ -957,14 +972,14 @@ void ScheduleMaker_PlaceLeague(u8 *arg0, s32 *arg1) {
         }
         tmp[b]++;
     }
-    r = ScheduleMaker_CalcDay(*(s32 *)(arg0 + 0x60B8) + 0xF, 4, 1);
+    r = ScheduleMaker_CalcDay(((ScheduleMaker *)arg0)->unk60B8 + 0xF, 4, 1);
     {
         u8 *column = arg0 + tmp[0] * 0x24;
         for (j = 0; j < 2; j++) {
             GameList_Copy(arg0 + (r + j) * 0x24 + 0x2278, column + 0x4898);
         }
     }
-    r = ScheduleMaker_CalcDay(*(s32 *)(arg0 + 0x60B8) + 0xF, 6, 1);
+    r = ScheduleMaker_CalcDay(((ScheduleMaker *)arg0)->unk60B8 + 0xF, 6, 1);
     {
         u8 *column = arg0 + tmp[1] * 0x24;
         for (j = 0; j < 2; j++) {
@@ -983,12 +998,12 @@ void ScheduleMaker_PlaceInterleague(u8 *arg0, s32 *arg1) {
     for (i = 0; i < 4; i++) {
         s32 base, k;
         u32 first;
-        base = *(s32 *)(arg0 + 0x60B8) + ((s32 *)((u8 *)lbl_1_rodata_3EB68 + 0x228))[i];
+        base = ((ScheduleMaker *)arg0)->unk60B8 + ((s32 *)((u8 *)lbl_1_rodata_3EB68 + 0x228))[i];
         n = ((s32 *)((u8 *)lbl_1_rodata_3EB68 + 0x238))[i];
         k = ((s32 *)((u8 *)lbl_1_rodata_3EB68 + 0x248))[i];
         first = ScheduleMaker_CalcDay(base, arg1[base], 1);
         for (j = 0; j < n; j++) {
-            GameList_Copy(arg0 + 0x2278 + ((j + first) + *(s32 *)(arg0 + 0x60B4)) * 0x24,
+            GameList_Copy(arg0 + 0x2278 + ((j + first) + ((ScheduleMaker *)arg0)->unk60B4) * 0x24,
                         arg0 + 0x4C8C + k * 0x48 + cnt[k] * 0x24);
         }
         arg1[base] = n + arg1[base];
@@ -1005,12 +1020,12 @@ void ScheduleMaker_PlaceRivals(u8 *arg0, s32 *arg1) {
     for (i = 0; i < 2; i++) {
         s32 idx, b;
         u32 base;
-        idx = *(s32 *)(arg0 + 0x60B8) + ((s32 *)((u8 *)lbl_1_rodata_3EB68 + 0x258))[i];
+        idx = ((ScheduleMaker *)arg0)->unk60B8 + ((s32 *)((u8 *)lbl_1_rodata_3EB68 + 0x258))[i];
         n = ((s32 *)((u8 *)lbl_1_rodata_3EB68 + 0x260))[i];
         b = ((s32 *)((u8 *)lbl_1_rodata_3EB68 + 0x268))[i];
         base = ScheduleMaker_CalcDay(idx, arg1[idx], 1);
         for (j = 0; j < n; j++) {
-            GameList_Copy(arg0 + 0x2278 + ((j + base) + *(s32 *)(arg0 + 0x60B4)) * 0x24,
+            GameList_Copy(arg0 + 0x2278 + ((j + base) + ((ScheduleMaker *)arg0)->unk60B4) * 0x24,
                         arg0 + 0x4D20 + b * 0x24 + tmp[b] * 0x24);
         }
         arg1[idx] = n + arg1[idx];
@@ -1758,10 +1773,10 @@ void ScheduleMaker_ClearRounds(void *arg0) {
         }
         GameList_Clear((char *)arg0 + 0x4D20 + i * 0x24);
     }
-    *(s32 *)((char *)arg0 + 0x4894) = 0;
-    *(s32 *)((char *)arg0 + 0x4C88) = 0;
-    *(s32 *)((char *)arg0 + 0x4D1C) = 0;
-    *(s32 *)((char *)arg0 + 0x4D68) = 0;
+    ((ScheduleMaker *)arg0)->unk4894 = 0;
+    ((ScheduleMaker *)arg0)->unk4C88 = 0;
+    ((ScheduleMaker *)arg0)->unk4D1C = 0;
+    ((ScheduleMaker *)arg0)->unk4D68 = 0;
 }
 #pragma use_lmw_stmw reset
 

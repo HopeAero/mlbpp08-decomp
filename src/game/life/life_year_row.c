@@ -16,6 +16,13 @@
 #include "game/ui/number_text.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+
+/* Life Year Row: 0x380 bytes. */
+typedef struct LifeYearRow {
+    u8 pad0[0x220];
+    /* 220 */ void *surfBuilder;
+    u8 pad224[0x15C];
+} LifeYearRow;
 static inline s32 GetMode499BA8(void) { return ((s32 (*)(void))LifeSeason_GetStartKind)(); }
 static inline Flags4ADD94 *PlayerFlags(Fn4A2A60Obj *p) { return (Flags4ADD94 *)&p->pad60[1]; }
 static inline u32 GetFlag70_19(Fn4A2A60Obj *p) { return PlayerFlags(p)->a70_19; }
@@ -221,13 +228,13 @@ extern "C" void LifeYearRow_Build(u8 *self, u32 n, u32 *values)
     Math_ClearVec4(&e);
     Math_ClearVec4(&f);
     Math_ClearVec4(&g);
-    *(void **)(self + 0x220) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x220), lbl_1_data_13CD48[0], frame49AD5C[0]);
+    ((LifeYearRow *)self)->surfBuilder = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((LifeYearRow *)self)->surfBuilder, lbl_1_data_13CD48[0], frame49AD5C[0]);
     Pane_SetRoot(self + 0x230, 0);
     Screen_AttachNode(self + 0x230, self);
-    Picture_SetData(self + 0x230, SurfBuilder_Build(*(void **)(self + 0x220), 1));
+    Picture_SetData(self + 0x230, SurfBuilder_Build(((LifeYearRow *)self)->surfBuilder, 1));
     ((O49AD5C *)(self + 0x230))->v10(1);
-    SurfBuilder_Clear(*(void **)(self + 0x220));
+    SurfBuilder_Clear(((LifeYearRow *)self)->surfBuilder);
     Layout_LoadPoint(&e.x, lbl_1_data_13CD48[0], lbl_1_data_13CD54[0]);
     Layout_LoadPoint(&f.x, lbl_1_data_13CD48[0], lbl_1_data_13CD54[1]);
     Layout_LoadPoint(&g.x, lbl_1_data_13CD48[0], lbl_1_data_13CD54[2]);

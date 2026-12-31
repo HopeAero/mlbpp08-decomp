@@ -27,6 +27,14 @@
 #include "game/life/life_zone_chart.h"
 #include "game/menu/team_grid.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/life/life_condition_gauge_data.h"
+
+/* Life Practice Panel: 0x4D0 bytes. */
+typedef struct LifePracticePanel {
+    u8 pad0[0xDC];
+    /* 0DC */ void *unkDC;
+    u8 padE0[0x3F0];
+} LifePracticePanel;
 #pragma cplusplus on
 struct D890C_Holder {
     D6A40_Del *object;
@@ -523,32 +531,32 @@ void LifePracticePanel_ShowBatting(u8 *self) {
     void GradeIcon_ShowPackedValue(void *, void *, s32);
     void *d = Life_GetAbilityExp();
         f32 r;
-    NumberText_SetValue(NumberTextHolder_Access(self + 0x124), PackedPlayer_GetTrajectory(*(void **)(self + 0xdc)) + 1, 1, 0);
-    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(self + 0x128)), *(void **)(self + 0xdc), 0xc);
+    NumberText_SetValue(NumberTextHolder_Access(self + 0x124), PackedPlayer_GetTrajectory(((LifePracticePanel *)self)->unkDC) + 1, 1, 0);
+    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(self + 0x128)), ((LifePracticePanel *)self)->unkDC, 0xc);
     r = AbilityExp_GetAbility(d, 0) / 9999.0f;
     SeasonGauge_SetValue(fn_1_246094(self + 0x12c), r);
-    NumberText_SetValue(NumberTextHolder_Access(self + 0x130), PackedPlayer_GetContact(*(void **)(self + 0xdc)), 1, 0);
-    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(self + 0x134)), *(void **)(self + 0xdc), 0);
+    NumberText_SetValue(NumberTextHolder_Access(self + 0x130), PackedPlayer_GetContact(((LifePracticePanel *)self)->unkDC), 1, 0);
+    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(self + 0x134)), ((LifePracticePanel *)self)->unkDC, 0);
     r = AbilityExp_GetAbility(d, 1) / 9999.0f;
     SeasonGauge_SetValue(fn_1_246094(self + 0x138), r);
-    NumberText_SetValue(NumberTextHolder_Access(self + 0x13c), PackedPlayer_GetPower(*(void **)(self + 0xdc)), 1, 0);
-    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(self + 0x140)), *(void **)(self + 0xdc), 1);
+    NumberText_SetValue(NumberTextHolder_Access(self + 0x13c), PackedPlayer_GetPower(((LifePracticePanel *)self)->unkDC), 1, 0);
+    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(self + 0x140)), ((LifePracticePanel *)self)->unkDC, 1);
     r = AbilityExp_GetAbility(d, 2) / 9999.0f;
     SeasonGauge_SetValue(fn_1_246094(self + 0x144), r);
-    NumberText_SetValue(NumberTextHolder_Access(self + 0x148), PackedPlayer_GetRunSpeed(*(void **)(self + 0xdc)), 1, 0);
-    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(self + 0x14c)), *(void **)(self + 0xdc), 2);
+    NumberText_SetValue(NumberTextHolder_Access(self + 0x148), PackedPlayer_GetRunSpeed(((LifePracticePanel *)self)->unkDC), 1, 0);
+    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(self + 0x14c)), ((LifePracticePanel *)self)->unkDC, 2);
     r = AbilityExp_GetAbility(d, 3) / 9999.0f;
     SeasonGauge_SetValue(fn_1_246094(self + 0x150), r);
-    NumberText_SetValue(NumberTextHolder_Access(self + 0x154), PackedPlayer_GetArmStrength(*(void **)(self + 0xdc)), 1, 0);
-    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(self + 0x158)), *(void **)(self + 0xdc), 3);
+    NumberText_SetValue(NumberTextHolder_Access(self + 0x154), PackedPlayer_GetArmStrength(((LifePracticePanel *)self)->unkDC), 1, 0);
+    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(self + 0x158)), ((LifePracticePanel *)self)->unkDC, 3);
     r = AbilityExp_GetAbility(d, 4) / 9999.0f;
     SeasonGauge_SetValue(fn_1_246094(self + 0x15c), r);
-    NumberText_SetValue(NumberTextHolder_Access(self + 0x160), PackedPlayer_GetFielding(*(void **)(self + 0xdc)), 1, 0);
-    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(self + 0x164)), *(void **)(self + 0xdc), 4);
+    NumberText_SetValue(NumberTextHolder_Access(self + 0x160), PackedPlayer_GetFielding(((LifePracticePanel *)self)->unkDC), 1, 0);
+    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(self + 0x164)), ((LifePracticePanel *)self)->unkDC, 4);
     r = AbilityExp_GetAbility(d, 5) / 9999.0f;
     SeasonGauge_SetValue(fn_1_246094(self + 0x168), r);
-    NumberText_SetValue(NumberTextHolder_Access(self + 0x16c), PackedPlayer_GetErrorResistance(*(void **)(self + 0xdc)), 1, 0);
-    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(self + 0x170)), *(void **)(self + 0xdc), 5);
+    NumberText_SetValue(NumberTextHolder_Access(self + 0x16c), PackedPlayer_GetErrorResistance(((LifePracticePanel *)self)->unkDC), 1, 0);
+    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(self + 0x170)), ((LifePracticePanel *)self)->unkDC, 5);
     r = AbilityExp_GetAbility(d, 6) / 9999.0f;
     SeasonGauge_SetValue(fn_1_246094(self + 0x174), r);
 }
@@ -677,7 +685,7 @@ void LifePracticePanel_SetConditionTravel(u8 *arg0, s32 arg1) {
 
 /* Tells the gauge of the form how far its face has to move. */
 void LifeConditionGauge_SetTravel(void *arg0, f32 arg1) {
-    *(f32 *)((u8 *)arg0 + 0x64) = arg1;
+    ((LifeConditionGauge *)arg0)->unk64 = arg1;
 }
 
 /* Keeps the bar of a pitch in an empty place. */

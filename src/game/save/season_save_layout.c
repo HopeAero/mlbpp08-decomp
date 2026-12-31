@@ -3,11 +3,18 @@
 #include "engine/memory.h"
 #include "game/save/save_jobs.h"
 
+/* Season Save Layout: 0x208 bytes. */
+typedef struct SeasonSaveLayout {
+    u8 pad0[0x104];
+    /* 104 */ void *unk104;
+    u8 pad108[0x100];
+} SeasonSaveLayout;
+
 extern void SlotSaveLayout_Destroy(void*, int);
 extern u8 lbl_1_data_7010[56];
 void *SeasonSaveLayout_Create(void *arg0) {
     SlotSaveLayout_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x104) = lbl_1_data_7010;
+    ((SeasonSaveLayout *)arg0)->unk104 = lbl_1_data_7010;
     return arg0;
 }
 

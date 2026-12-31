@@ -15,6 +15,19 @@
 #include "game/arrange/arrange_teams_menu.h"
 #include "game/ui/batter_grade_row.h"
 
+/* Batter Stats Panel: 0x200 bytes. */
+typedef struct BatterStatsPanel {
+    u8 pad0[0x1E0];
+    /* 1E0 */ void *playerPlate;
+    /* 1E4 */ void *batterGradeRow;
+    /* 1E8 */ void *surfBuilder;
+    /* 1EC */ void *unk1EC;
+    /* 1F0 */ void *unk1F0;
+    /* 1F4 */ void *unk1F4;
+    /* 1F8 */ void *unk1F8;
+    /* 1FC */ void *label;
+} BatterStatsPanel;
+
 
 extern void *lbl_1_data_65398[18];
 #pragma cplusplus on
@@ -69,17 +82,17 @@ extern "C" void BatterStatsPanel_Release(char *arg0) {
     p = *(VObj25E364 **)(arg0 + 0x1E0);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x1E0) = 0;
+        ((BatterStatsPanel *)arg0)->playerPlate = 0;
     }
     p = *(VObj25E364 **)(arg0 + 0x1E4);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x1E4) = 0;
+        ((BatterStatsPanel *)arg0)->batterGradeRow = 0;
     }
     p = *(VObj25E364 **)(arg0 + 0x1E8);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x1E8) = 0;
+        ((BatterStatsPanel *)arg0)->surfBuilder = 0;
     }
     q = arg0;
     for (i = 0; i < 4; i++) {
@@ -93,7 +106,7 @@ extern "C" void BatterStatsPanel_Release(char *arg0) {
     p = *(VObj25E364 **)(arg0 + 0x1FC);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x1FC) = 0;
+        ((BatterStatsPanel *)arg0)->label = 0;
     }
 }
 
@@ -119,23 +132,23 @@ extern "C" void BatterStatsPanel_Build(u8 *self) {
     s32 *t = lbl_1_data_65370;
     f32 ofs = 0.0f;
     s32 i;
-    *(void **)(self + 0x1e8) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x1e8), 0x64c, t[0]);
-    SurfBuilder_AddGroup(*(void **)(self + 0x1e8), 0x64c, t[1]);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x1e8), 0x64c, t[2]);
+    ((BatterStatsPanel *)self)->surfBuilder = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((BatterStatsPanel *)self)->surfBuilder, 0x64c, t[0]);
+    SurfBuilder_AddGroup(((BatterStatsPanel *)self)->surfBuilder, 0x64c, t[1]);
+    SurfBuilder_AddFromFile(((BatterStatsPanel *)self)->surfBuilder, 0x64c, t[2]);
     Screen_AttachNode(self + 0xe0, self);
     Pane_SetRoot(self + 0xe0, 0);
-    Picture_SetData(self + 0xe0, SurfBuilder_Build(*(void **)(self + 0x1e8), 1));
+    Picture_SetData(self + 0xe0, SurfBuilder_Build(((BatterStatsPanel *)self)->surfBuilder, 1));
     Math_ClearVec4(&v1);
     Layout_LoadPoint(&v1, 0x64c, t[3]);
-    *(void **)(self + 0x1e0) = PlayerPlate_New(self, 1);
-    Pane_SetRoot(*(void **)(self + 0x1e0), 0);
-    Pane_SetPosXY(*(void **)(self + 0x1e0), v1.v[0], v1.v[1]);
+    ((BatterStatsPanel *)self)->playerPlate = PlayerPlate_New(self, 1);
+    Pane_SetRoot(((BatterStatsPanel *)self)->playerPlate, 0);
+    Pane_SetPosXY(((BatterStatsPanel *)self)->playerPlate, v1.v[0], v1.v[1]);
     Math_ClearVec4(&v2);
     Layout_LoadPoint(&v2, 0x64c, t[4]);
-    *(void **)(self + 0x1e4) = BatterGradeRow_New(self, 1);
-    Pane_SetRoot(*(void **)(self + 0x1e4), 0);
-    Pane_SetPosXY(*(void **)(self + 0x1e4), v2.v[0] + ofs, v2.v[1] + ofs);
+    ((BatterStatsPanel *)self)->batterGradeRow = BatterGradeRow_New(self, 1);
+    Pane_SetRoot(((BatterStatsPanel *)self)->batterGradeRow, 0);
+    Pane_SetPosXY(((BatterStatsPanel *)self)->batterGradeRow, v2.v[0] + ofs, v2.v[1] + ofs);
     ids = *(Ids25E49C *)&t[5];
     for (i = 0; i < 4; i++) {
         Math_ClearVec4(&v3);
@@ -149,9 +162,9 @@ extern "C" void BatterStatsPanel_Build(u8 *self) {
     }
     Math_ClearVec4(&v4);
     Layout_LoadPoint(&v4, 0x64c, 0x40000128);
-    *(void **)(self + 0x1fc) = Label_Add(self, (void *)0x80, (void *)0x80);
-    Pane_SetRoot(*(void **)(self + 0x1fc), 0);
-    Pane_SetPosXY(*(void **)(self + 0x1fc), v4.v[0], v4.v[1]);
+    ((BatterStatsPanel *)self)->label = Label_Add(self, (void *)0x80, (void *)0x80);
+    Pane_SetRoot(((BatterStatsPanel *)self)->label, 0);
+    Pane_SetPosXY(((BatterStatsPanel *)self)->label, v4.v[0], v4.v[1]);
     (*(V25E49C **)(self + 0x1fc))->v10(0);
 }
 extern "C" s32 Text_MeasureWidth(u16 *arg0);
@@ -177,11 +190,11 @@ extern "C" void BatterStatsPanel_Fill(u8 *self, s32 a1, u8 *rec, s32 a3) {
     s32 i;
     u16 *name;
     (*(V25E6F0 **)(self + 0x1e0))->v44();
-    BatterGradeRow_SetPlayer(*(void **)(self + 0x1e4), (void *)a1, (void *)a3);
-    NumberText_SetValue(*(void **)(self + 0x1ec), rec[0xb], 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x1f0), rec[0xc], 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x1f4), rec[0x16], 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x1f8), rec[0x1a], 1, 0);
+    BatterGradeRow_SetPlayer(((BatterStatsPanel *)self)->batterGradeRow, (void *)a1, (void *)a3);
+    NumberText_SetValue(((BatterStatsPanel *)self)->unk1EC, rec[0xb], 1, 0);
+    NumberText_SetValue(((BatterStatsPanel *)self)->unk1F0, rec[0xc], 1, 0);
+    NumberText_SetValue(((BatterStatsPanel *)self)->unk1F4, rec[0x16], 1, 0);
+    NumberText_SetValue(((BatterStatsPanel *)self)->unk1F8, rec[0x1a], 1, 0);
     Sep25E6F0 sep = (*(const Sep25E6F0 *)lbl_1_rodata_20804);
     total = 0;
     Buf25E6F0 buf __attribute__((aligned(8))) = lbl_1_rodata_20808;

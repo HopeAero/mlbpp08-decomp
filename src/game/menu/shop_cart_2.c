@@ -10,6 +10,15 @@
 #include "game/menu/shop_menu_lists.h"
 #include "game/roster/player_card.h"
 #include "game/menu/card_album_menu.h"
+#include "game/menu/card_list_data.h"
+
+/* Shop Card Pool: 0x268 bytes. */
+typedef struct ShopCardPool {
+    u8 pad0[0x254];
+    /* 254 */ s32 unk254;
+    /* 258 */ s32 unk258;
+    u8 pad25C[0xC];
+} ShopCardPool;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -364,11 +373,11 @@ void ShopCardPool_DrawCards(u8 *self, u8 *obj, s32 n, s32 a, s32 b, s32 c, s32 d
 
 void *ShopCardPool_Create(void *);
 s32 ShopCardPool_GetFielderTotal(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x254);
+    return ((ShopCardPool *)arg0)->unk254;
 }
 
 s32 ShopCardPool_GetPitcherTotal(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x258);
+    return ((ShopCardPool *)arg0)->unk258;
 }
 
 void ShopCardPlaceList_ClearPlace(s32 *arg0) {
@@ -573,9 +582,9 @@ void CardEntry_Copy(void *arg0, void *arg1);
 int CardList_Append(void *arg0, void *arg1) {
     void CardEntry_Copy(void *, void *);
     int CardList_AddBlock(void *);
-    CardEntry_Copy(*(char **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 8 + 0xc, arg1);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    if (++*(s32 *)((char *)arg0 + 0xc) >= 0x40) {
+    CardEntry_Copy(*(char **)((char *)arg0 + 0x18) + ((CardList *)arg0)->unkC * 8 + 0xc, arg1);
+    ((CardList *)arg0)->unk4 += 1;
+    if (++((CardList *)arg0)->unkC >= 0x40) {
         CardList_AddBlock(arg0);
     }
     return 1;
@@ -591,12 +600,12 @@ int CardList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((CardList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((CardList *)arg0)->unk18 + 4) = node;
+    ((CardList *)arg0)->unk18 = node;
+    ((CardList *)arg0)->unk8 += 1;
+    ((CardList *)arg0)->unkC = 0;
     return 1;
 }
 

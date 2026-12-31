@@ -40,6 +40,31 @@
 #include "game/season/roster_work.h"
 #include "game/season/season_dates.h"
 #include "game/season/team_score_list.h"
+#include "game/season/day_simulator_data.h"
+
+/* Roster Check: 0x174 bytes. */
+typedef struct RosterCheck {
+    /* 000 */ void *vtable;
+    u8 pad4[0x168];
+    /* 16C */ void *levelTask;
+    /* 170 */ u8 unk170;
+    u8 pad171[0x3];
+} RosterCheck;
+
+/* Season Date Panel: 0x100 bytes. */
+typedef struct SeasonDatePanel {
+    /* 000 */ void *vtable;
+    u8 pad4[0xD8];
+    /* 0DC */ s32 unkDC;
+    /* 0E0 */ s32 unkE0;
+    /* 0E4 */ s32 unkE4;
+    /* 0E8 */ s32 unkE8;
+    /* 0EC */ s32 unkEC;
+    /* 0F0 */ s32 unkF0;
+    /* 0F4 */ s32 unkF4;
+    /* 0F8 */ s32 unkF8;
+    u8 padFC[0x4];
+} SeasonDatePanel;
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -1535,15 +1560,15 @@ static inline int VF20_62DDC4(void *g) { return ((VC62DDC4 *)g)->v20(); }
 
 void *SeasonDatePanel_Create(void *arg0) {
     Pane_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_156008);
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xEC) = 0;
+    ((SeasonDatePanel *)arg0)->vtable = ((u8 *)lbl_1_data_156008);
+    ((SeasonDatePanel *)arg0)->unkDC = 0;
+    ((SeasonDatePanel *)arg0)->unkE0 = 0;
+    ((SeasonDatePanel *)arg0)->unkF0 = 0;
+    ((SeasonDatePanel *)arg0)->unkF4 = 0;
+    ((SeasonDatePanel *)arg0)->unkF8 = 0;
+    ((SeasonDatePanel *)arg0)->unkE4 = 0;
+    ((SeasonDatePanel *)arg0)->unkE8 = 0;
+    ((SeasonDatePanel *)arg0)->unkEC = 0;
     return arg0;
 }
 
@@ -1733,20 +1758,20 @@ extern void *lbl_1_data_156128[];
 /* Prepares the task that plays by itself the other games of the day. */
 void *DaySimulator_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_156128);
-    M2C_FIELD(arg0, s32 *, 0x38) = 2;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0x2C;
+    ((DaySimulator *)arg0)->vtable = ((u8 *)lbl_1_data_156128);
+    ((DaySimulator *)arg0)->unk38 = 2;
+    ((DaySimulator *)arg0)->unk40 = 0;
+    ((DaySimulator *)arg0)->unk44 = 0x2C;
     M2C_FIELD(arg0, s32 *, 0x48) = 0x2C;
     FrameBudget_Create((u32 *)((u8 *)arg0 + 0x4C));
-    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x60) = 0;
-    M2C_FIELD(arg0, s32 *, 0x64) = 0;
-    M2C_FIELD(arg0, s32 *, 0x68) = 0;
-    M2C_FIELD(arg0, u8 *, 0x6C) = 1;
-    M2C_FIELD(arg0, u8 *, 0x6D) = 0;
-    M2C_FIELD(arg0, u8 *, 0x6E) = 0;
-    M2C_FIELD(arg0, s32 *, 0x70) = 0;
+    ((DaySimulator *)arg0)->unk5C = 0;
+    ((DaySimulator *)arg0)->unk60 = 0;
+    ((DaySimulator *)arg0)->unk64 = 0;
+    ((DaySimulator *)arg0)->unk68 = 0;
+    ((DaySimulator *)arg0)->unk6C = 1;
+    ((DaySimulator *)arg0)->unk6D = 0;
+    ((DaySimulator *)arg0)->unk6E = 0;
+    ((DaySimulator *)arg0)->unk70 = 0;
     return arg0;
 }
 
@@ -1815,8 +1840,8 @@ extern "C" void DaySimulator_Start(Obj62EAA0 *arg0) {
 
 /* Changes the step of the task that plays the other games. */
 extern "C" void DaySimulator_SetState(void *arg0, int arg1) {
-    *(s32 *)((u8 *)arg0 + 0x3C) = *(s32 *)((u8 *)arg0 + 0x40);
-    *(s32 *)((u8 *)arg0 + 0x40) = arg1;
+    ((DaySimulator *)arg0)->unk3C = ((DaySimulator *)arg0)->unk40;
+    ((DaySimulator *)arg0)->unk40 = arg1;
 }
 
 extern "C" void DaySimulator_StepIdle(void) {}
@@ -1830,8 +1855,8 @@ extern "C" s32 Postseason_GetGamesToday(void);
 /* Looks at how many games there are today and starts, or ends if there are none. */
 extern "C" void DaySimulator_StepBegin(u8 *arg0) {
     *(u32 *)(arg0 + 0x5C) = Season_GetToday();
-    *(s32 *)(arg0 + 0x64) = Postseason_GetGamesToday();
-    if (*(s32 *)(arg0 + 0x64) != 0) {
+    ((DaySimulator *)arg0)->unk64 = Postseason_GetGamesToday();
+    if (((DaySimulator *)arg0)->unk64 != 0) {
         DaySimulator_SetState(arg0, 3);
     } else {
         DaySimulator_SetState(arg0, 5);
@@ -1844,27 +1869,27 @@ extern "C" s32 Season_IsAnyTeamPlace(void *);
 extern "C" int DaySimulator_FindNextGame(void *self, s32 *a, s32 *b) {
     int ret = 1;
     while (!DaySimulator_AreGamesDone((u8 *)self)) {
-        void *p = (void *)Schedule_GetGame(*(s32 *)((u8 *)self + 0x5C), (s32)DaySimulator_GetGameCount(self));
+        void *p = (void *)Schedule_GetGame(((DaySimulator *)self)->unk5C, (s32)DaySimulator_GetGameCount(self));
         if (p == 0) {
             break;
         }
         if (Schedule_IsGameState(p, 2)) {
-            *(s32 *)((u8 *)self + 0x60) += 1;
+            ((DaySimulator *)self)->unk60 += 1;
             continue;
         }
         if (Schedule_IsGameState(p, 0)) {
-            *(s32 *)((u8 *)self + 0x60) += 1;
-            *(s32 *)((u8 *)self + 0x68) += 1;
+            ((DaySimulator *)self)->unk60 += 1;
+            ((DaySimulator *)self)->unk68 += 1;
             continue;
         }
         if (DaySimulator_HasMark((u8 *)self, 0x20) && !Schedule_IsDayGame(p)) {
-            *(s32 *)((u8 *)self + 0x60) += 1;
+            ((DaySimulator *)self)->unk60 += 1;
             continue;
         }
         *a = Schedule_GetGameTeam(p, 0);
         *b = Schedule_GetGameTeam(p, 1);
         if (!Season_IsAnyTeamPlace((void *)*a) || !Season_IsAnyTeamPlace((void *)*b)) {
-            *(s32 *)((u8 *)self + 0x60) += 1;
+            ((DaySimulator *)self)->unk60 += 1;
             continue;
         }
         if (DaySimulator_HasMark((u8 *)self, 4) || DaySimulator_HasMark((u8 *)self, 8)) {
@@ -1879,7 +1904,7 @@ extern "C" int DaySimulator_FindNextGame(void *self, s32 *a, s32 *b) {
                     ret = 1;
                     break;
                 }
-                *(s32 *)((u8 *)self + 0x60) += 1;
+                ((DaySimulator *)self)->unk60 += 1;
                 continue;
             }
         }
@@ -1967,14 +1992,14 @@ extern void Standings_UpdateMagicNumber(s32, s32);
 /* Works out again the standings and magic numbers of the divisions of the two teams. */
 void DaySimulator_UpdateStandings(u8 *arg0) {
     s32 a, b, c, d;
-    arg0[0x6D] = 1;
+    ((DaySimulator *)arg0)->unk6D = 1;
     a = Team_GetLeague(*(void **)(arg0 + 0x44));
     b = Team_GetDivision(*(void **)(arg0 + 0x44));
-    if (*(s32 *)(arg0 + 0x44) != 0x21 && *(s32 *)(arg0 + 0x44) != 0x25) {
+    if (((DaySimulator *)arg0)->unk44 != 0x21 && ((DaySimulator *)arg0)->unk44 != 0x25) {
         Standings_UpdateDivision(a, b);
         Standings_UpdateMagicNumber(a, b);
-        c = Team_GetLeague(*(void **)(arg0 + 0x48));
-        d = Team_GetDivision(*(void **)(arg0 + 0x48));
+        c = Team_GetLeague(((DaySimulator *)arg0)->unk48);
+        d = Team_GetDivision(((DaySimulator *)arg0)->unk48);
         if (a != c || b != d) {
             Standings_UpdateDivision(c, d);
             Standings_UpdateMagicNumber(c, d);
@@ -2128,12 +2153,12 @@ void *RosterCheck_Create(void *arg0) {
     extern void *lbl_1_data_156224[];
     extern void *lbl_1_data_1561A0[];
     UpdateTask_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_156224);
+    ((RosterCheck *)arg0)->vtable = ((u8 *)lbl_1_data_156224);
     *(fn_1_1B812C_vec *)((u8 *)arg0 + 0x38) = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_1561A0);
     TeamIdList_Create((u8 *)arg0 + 0x44);
     TeamIdListIter_Init((u8 *)arg0 + 0x164);
     M2C_FIELD(arg0, s32 *, 0x16C) = 0;
-    M2C_FIELD(arg0, u8 *, 0x170) = 0;
+    ((RosterCheck *)arg0)->unk170 = 0;
     return arg0;
 }
 
@@ -2171,7 +2196,7 @@ void fn_1_62F634(void) {
 }
 
 void RosterCheck_CreateLevelTask(void *arg0) {
-    *(void **)((char *)arg0 + 0x16C) = Season_CreateLevelTask();
+    ((RosterCheck *)arg0)->levelTask = Season_CreateLevelTask();
 }
 
 void fn_1_62F668(void) {
@@ -2227,19 +2252,19 @@ void RosterCheck_StepNextTeam(Obj5C7114 *arg0) {
 }
 
 void RosterCheck_StepStartLevels(void *arg0) {
-    LevelTask_Start(*(void **)((u8 *)arg0 + 0x16C));
+    LevelTask_Start(((RosterCheck *)arg0)->levelTask);
     *(struct Unk62F738 *)((u8 *)arg0 + 0x38) = (*(struct Unk62F738 *)lbl_1_data_1561F4);
 }
 
 void RosterCheck_StepWaitLevels(void *arg0) {
-    if (LevelTask_IsBusy(*(void **)((u8 *)arg0 + 0x16C)) == 0) {
+    if (LevelTask_IsBusy(((RosterCheck *)arg0)->levelTask) == 0) {
         *(struct Unk62F738 *)((u8 *)arg0 + 0x38) = (*(struct Unk62F738 *)lbl_1_data_156200);
     }
 }
 
 void RosterCheck_StepEnd(u8 *arg0) {
     extern void *lbl_1_data_15620C[];
-    arg0[0x170] = 0;
+    ((RosterCheck *)arg0)->unk170 = 0;
     *(Unk3DD330 *)(arg0 + 0x38) = (*(Unk3DD330 *)lbl_1_data_15620C);
 }
 
@@ -2268,7 +2293,7 @@ void RosterCheck_Start(Obj5C7114 *arg0) {
 }
 
 s32 RosterCheck_IsRunning(u8 *arg0) {
-    return arg0[0x170];
+    return ((RosterCheck *)arg0)->unk170;
 }
 
 void *fn_1_62FA00(void *arg0) {

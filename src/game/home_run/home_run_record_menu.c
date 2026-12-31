@@ -25,6 +25,25 @@
 #include "game/life/life_trait_panel.h"
 #include "game/match/injury_scene.h"
 #include "game/edit/looks_editor.h"
+
+/* Home Run Record Menu: 0x9B50 bytes. */
+typedef struct HomeRunRecordMenu {
+    u8 pad0[0x2938];
+    /* 2938 */ s32 unk2938;
+    /* 293C */ s32 unk293C;
+    u8 pad2940[0x8];
+    /* 2948 */ s32 unk2948;
+    /* 294C */ s32 unk294C;
+    /* 2950 */ s32 unk2950;
+    /* 2954 */ s32 unk2954;
+    /* 2958 */ s32 unk2958;
+    u8 pad295C[0xC];
+    /* 2968 */ s32 unk2968;
+    /* 296C */ s32 unk296C;
+    u8 pad2970[0x1B4];
+    /* 2B24 */ void *unk2B24;
+    u8 pad2B28[0x7028];
+} HomeRunRecordMenu;
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsUpPressed(s32);
@@ -619,46 +638,46 @@ extern "C" void HomeRunRecordMenu_Update(Scene_3335B4 *self) {
 
 /* Runs the change from one of the four lists of records to another. */
 void HomeRunRecordMenu_UpdateChange(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x2948)) {
+    switch (((HomeRunRecordMenu *)arg0)->unk2948) {
     case 5:
         goto done;
     case 0:
         if (HomeRunRecordMenu_ChangeRankingOrder(arg0) != 0) {
-            *(s32 *)(arg0 + 0x2968) = *(s32 *)(arg0 + 0x2938) - 4;
-            if (*(s32 *)(arg0 + 0x2968) < 0) {
-                *(s32 *)(arg0 + 0x2968) = 0;
+            ((HomeRunRecordMenu *)arg0)->unk2968 = ((HomeRunRecordMenu *)arg0)->unk2938 - 4;
+            if (((HomeRunRecordMenu *)arg0)->unk2968 < 0) {
+                ((HomeRunRecordMenu *)arg0)->unk2968 = 0;
             }
-            *(s32 *)(arg0 + 0x2948) = 5;
+            ((HomeRunRecordMenu *)arg0)->unk2948 = 5;
             Screen_SetState(arg0, 6);
         }
         break;
     case 1:
         if (HomeRunRecordMenu_ChangeClubOrder(arg0) != 0) {
-            *(s32 *)(arg0 + 0x2968) = *(s32 *)(arg0 + 0x293C) - 7;
-            if (*(s32 *)(arg0 + 0x2968) < 0) {
-                *(s32 *)(arg0 + 0x2968) = 0;
+            ((HomeRunRecordMenu *)arg0)->unk2968 = ((HomeRunRecordMenu *)arg0)->unk293C - 7;
+            if (((HomeRunRecordMenu *)arg0)->unk2968 < 0) {
+                ((HomeRunRecordMenu *)arg0)->unk2968 = 0;
             }
-            *(s32 *)(arg0 + 0x2948) = 5;
+            ((HomeRunRecordMenu *)arg0)->unk2948 = 5;
             Screen_SetState(arg0, 6);
         }
         break;
     case 2:
         if (HomeRunRecordMenu_ChangeToClubs(arg0) != 0) {
-            *(s32 *)(arg0 + 0x2968) = *(s32 *)(arg0 + 0x293C) - 7;
-            if (*(s32 *)(arg0 + 0x2968) < 0) {
-                *(s32 *)(arg0 + 0x2968) = 0;
+            ((HomeRunRecordMenu *)arg0)->unk2968 = ((HomeRunRecordMenu *)arg0)->unk293C - 7;
+            if (((HomeRunRecordMenu *)arg0)->unk2968 < 0) {
+                ((HomeRunRecordMenu *)arg0)->unk2968 = 0;
             }
-            *(s32 *)(arg0 + 0x2948) = 5;
+            ((HomeRunRecordMenu *)arg0)->unk2948 = 5;
             Screen_SetState(arg0, 6);
         }
         break;
     case 3:
         if (HomeRunRecordMenu_ChangeToRanking(arg0) != 0) {
-            *(s32 *)(arg0 + 0x2968) = *(s32 *)(arg0 + 0x2938) - 4;
-            if (*(s32 *)(arg0 + 0x2968) < 0) {
-                *(s32 *)(arg0 + 0x2968) = 0;
+            ((HomeRunRecordMenu *)arg0)->unk2968 = ((HomeRunRecordMenu *)arg0)->unk2938 - 4;
+            if (((HomeRunRecordMenu *)arg0)->unk2968 < 0) {
+                ((HomeRunRecordMenu *)arg0)->unk2968 = 0;
             }
-            *(s32 *)(arg0 + 0x2948) = 5;
+            ((HomeRunRecordMenu *)arg0)->unk2948 = 5;
             Screen_SetState(arg0, 6);
         }
         break;
@@ -675,25 +694,25 @@ s32 HomeRunRecordMenu_MoveCursor(u8 *arg0) {
     u8 moved = 0;
     s16 *pos;
 
-    if (*(s32 *)(arg0 + 0x2958) == 0) {
+    if (((HomeRunRecordMenu *)arg0)->unk2958 == 0) {
         if (Input_IsLeftPressed(0) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            *(s32 *)(arg0 + 0x2954) -= 1;
-            if (*(s32 *)(arg0 + 0x2954) < 0) {
-                *(s32 *)(arg0 + 0x2954) = 3;
+            ((HomeRunRecordMenu *)arg0)->unk2954 -= 1;
+            if (((HomeRunRecordMenu *)arg0)->unk2954 < 0) {
+                ((HomeRunRecordMenu *)arg0)->unk2954 = 3;
             }
             moved = 1;
         } else if (Input_IsRightPressed(0) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            *(s32 *)(arg0 + 0x2954) += 1;
-            if (*(s32 *)(arg0 + 0x2954) >= 4) {
-                *(s32 *)(arg0 + 0x2954) = 0;
+            ((HomeRunRecordMenu *)arg0)->unk2954 += 1;
+            if (((HomeRunRecordMenu *)arg0)->unk2954 >= 4) {
+                ((HomeRunRecordMenu *)arg0)->unk2954 = 0;
             }
             moved = 1;
         }
         if (moved == 1) {
-            pos = Layout_GetPlace(cursorPlaces_3335B4[*(s32 *)(arg0 + 0x2954)].layout, cursorPlaces_3335B4[*(s32 *)(arg0 + 0x2954)].item);
-            StretchFrame_SetPos(*(void **)(arg0 + 0x2B24), pos[0], pos[1]);
+            pos = Layout_GetPlace(cursorPlaces_3335B4[((HomeRunRecordMenu *)arg0)->unk2954].layout, cursorPlaces_3335B4[((HomeRunRecordMenu *)arg0)->unk2954].item);
+            StretchFrame_SetPos(((HomeRunRecordMenu *)arg0)->unk2B24, pos[0], pos[1]);
             return 1;
         }
     }
@@ -905,28 +924,28 @@ void fn_1_3349F4(void *arg0, f32 farg0) {
 
 /* Changes between the ranking by home runs and the ranking by points. */
 s32 HomeRunRecordMenu_ChangeRankingOrder(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x296C)) {
+    switch (((HomeRunRecordMenu *)arg0)->unk296C) {
     case 0:
         HomeRunRecordMenu_StartRowsOut((Scene_3335B4 *)arg0, 0);
-        *(s32 *)(arg0 + 0x296C) = 1;
+        ((HomeRunRecordMenu *)arg0)->unk296C = 1;
         break;
     case 1:
         if (HomeRunRecordMenu_SlideRowsOut((Scene_3335B4 *)arg0, 0) != 0) {
-            *(s32 *)(arg0 + 0x296C) = 2;
+            ((HomeRunRecordMenu *)arg0)->unk296C = 2;
         }
         break;
     case 2:
         HomeRunRecordMenu_FillRanking((Scene_3335B4 *)arg0);
-        *(s32 *)(arg0 + 0x296C) = 3;
+        ((HomeRunRecordMenu *)arg0)->unk296C = 3;
         break;
     case 3:
         HomeRunRecordMenu_PrepareRows((Scene_3335B4 *)arg0, 0);
-        *(s32 *)(arg0 + 0x296C) = 4;
+        ((HomeRunRecordMenu *)arg0)->unk296C = 4;
         break;
     case 4:
         if (HomeRunRecordMenu_SlideRowsIn((Scene_3335B4 *)arg0, 0) != 0) {
-            *(s32 *)(arg0 + 0x294C) = *(s32 *)(arg0 + 0x2950);
-            *(s32 *)(arg0 + 0x296C) = 0;
+            ((HomeRunRecordMenu *)arg0)->unk294C = ((HomeRunRecordMenu *)arg0)->unk2950;
+            ((HomeRunRecordMenu *)arg0)->unk296C = 0;
             return 1;
         }
         break;
@@ -936,28 +955,28 @@ s32 HomeRunRecordMenu_ChangeRankingOrder(u8 *arg0) {
 
 /* Changes from the ranking to the best of each club. */
 s32 HomeRunRecordMenu_ChangeToClubs(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x296C)) {
+    switch (((HomeRunRecordMenu *)arg0)->unk296C) {
     case 0:
         HomeRunRecordMenu_StartRowsOut((Scene_3335B4 *)arg0, 0);
-        *(s32 *)(arg0 + 0x296C) = 1;
+        ((HomeRunRecordMenu *)arg0)->unk296C = 1;
         break;
     case 1:
         if (HomeRunRecordMenu_SlideRowsOut((Scene_3335B4 *)arg0, 0) != 0) {
-            *(s32 *)(arg0 + 0x296C) = 2;
+            ((HomeRunRecordMenu *)arg0)->unk296C = 2;
         }
         break;
     case 2:
         HomeRunRecordMenu_FillClubs((Scene_3335B4 *)arg0);
-        *(s32 *)(arg0 + 0x296C) = 3;
+        ((HomeRunRecordMenu *)arg0)->unk296C = 3;
         break;
     case 3:
         HomeRunRecordMenu_PrepareRows((Scene_3335B4 *)arg0, 1);
-        *(s32 *)(arg0 + 0x296C) = 4;
+        ((HomeRunRecordMenu *)arg0)->unk296C = 4;
         break;
     case 4:
         if (HomeRunRecordMenu_SlideRowsIn((Scene_3335B4 *)arg0, 1) != 0) {
-            *(s32 *)(arg0 + 0x294C) = *(s32 *)(arg0 + 0x2950);
-            *(s32 *)(arg0 + 0x296C) = 0;
+            ((HomeRunRecordMenu *)arg0)->unk294C = ((HomeRunRecordMenu *)arg0)->unk2950;
+            ((HomeRunRecordMenu *)arg0)->unk296C = 0;
             return 1;
         }
         break;
@@ -967,28 +986,28 @@ s32 HomeRunRecordMenu_ChangeToClubs(u8 *arg0) {
 
 /* Changes from the best of each club to the ranking. */
 void *HomeRunRecordMenu_ChangeToRanking(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x296C)) {
+    switch (((HomeRunRecordMenu *)arg0)->unk296C) {
     case 0:
         HomeRunRecordMenu_StartRowsOut((Scene_3335B4 *)arg0, 1);
-        *(s32 *)(arg0 + 0x296C) = 1;
+        ((HomeRunRecordMenu *)arg0)->unk296C = 1;
         break;
     case 1:
         if (HomeRunRecordMenu_SlideRowsOut((Scene_3335B4 *)arg0, 1) != 0) {
-            *(s32 *)(arg0 + 0x296C) = 2;
+            ((HomeRunRecordMenu *)arg0)->unk296C = 2;
         }
         break;
     case 2:
         HomeRunRecordMenu_FillRanking((Scene_3335B4 *)arg0);
-        *(s32 *)(arg0 + 0x296C) = 3;
+        ((HomeRunRecordMenu *)arg0)->unk296C = 3;
         break;
     case 3:
         HomeRunRecordMenu_PrepareRows((Scene_3335B4 *)arg0, 0);
-        *(s32 *)(arg0 + 0x296C) = 4;
+        ((HomeRunRecordMenu *)arg0)->unk296C = 4;
         break;
     case 4:
         if (HomeRunRecordMenu_SlideRowsIn((Scene_3335B4 *)arg0, 0) != 0) {
-            *(s32 *)(arg0 + 0x294C) = *(s32 *)(arg0 + 0x2950);
-            *(s32 *)(arg0 + 0x296C) = 0;
+            ((HomeRunRecordMenu *)arg0)->unk294C = ((HomeRunRecordMenu *)arg0)->unk2950;
+            ((HomeRunRecordMenu *)arg0)->unk296C = 0;
             return (void *)1;
         }
         break;
@@ -998,28 +1017,28 @@ void *HomeRunRecordMenu_ChangeToRanking(u8 *arg0) {
 
 /* Changes the best of each club between home runs and points. */
 s32 HomeRunRecordMenu_ChangeClubOrder(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x296C)) {
+    switch (((HomeRunRecordMenu *)arg0)->unk296C) {
     case 0:
         HomeRunRecordMenu_StartRowsOut((Scene_3335B4 *)arg0, 1);
-        *(s32 *)(arg0 + 0x296C) = 1;
+        ((HomeRunRecordMenu *)arg0)->unk296C = 1;
         break;
     case 1:
         if (HomeRunRecordMenu_SlideRowsOut((Scene_3335B4 *)arg0, 1) != 0) {
-            *(s32 *)(arg0 + 0x296C) = 2;
+            ((HomeRunRecordMenu *)arg0)->unk296C = 2;
         }
         break;
     case 2:
         HomeRunRecordMenu_FillClubs((Scene_3335B4 *)arg0);
-        *(s32 *)(arg0 + 0x296C) = 3;
+        ((HomeRunRecordMenu *)arg0)->unk296C = 3;
         break;
     case 3:
         HomeRunRecordMenu_PrepareRows((Scene_3335B4 *)arg0, 1);
-        *(s32 *)(arg0 + 0x296C) = 4;
+        ((HomeRunRecordMenu *)arg0)->unk296C = 4;
         break;
     case 4:
         if (HomeRunRecordMenu_SlideRowsIn((Scene_3335B4 *)arg0, 1) != 0) {
-            *(s32 *)(arg0 + 0x294C) = *(s32 *)(arg0 + 0x2950);
-            *(s32 *)(arg0 + 0x296C) = 0;
+            ((HomeRunRecordMenu *)arg0)->unk294C = ((HomeRunRecordMenu *)arg0)->unk2950;
+            ((HomeRunRecordMenu *)arg0)->unk296C = 0;
             return 1;
         }
         break;

@@ -33,6 +33,25 @@
 #include "game/ui/panel.h"
 #include "game/ui/team_logo.h"
 
+/* Card Album Menu: 0x58E0 bytes. */
+typedef struct CardAlbumMenu {
+    u8 pad0[0x293C];
+    /* 293C */ s32 unk293C;
+    u8 pad2940[0x2FA0];
+} CardAlbumMenu;
+
+/* Card Entry List: 0x10C bytes. */
+typedef struct CardEntryList {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    /* 00C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 014 */ void *unk14;
+    /* 018 */ void *unk18;
+    u8 pad1C[0xF0];
+} CardEntryList;
+
 extern void *lbl_1_data_141874[];
 struct T4E671C { u32 w[15]; };
 
@@ -582,12 +601,12 @@ __declspec(section ".rodata") static struct T4E671C screenFiles_4E671C = { {
 #pragma dont_inline on
 void CardAlbumMenu_RequestFiles(u8 *arg0) {
     struct T4E671C buf;
-    *(s32 *)(arg0 + 0x293C) = Scene_LoadCursor(Scene_GetManager(), 0x3E, 0);
+    ((CardAlbumMenu *)arg0)->unk293C = Scene_LoadCursor(Scene_GetManager(), 0x3E, 0);
     buf = screenFiles_4E671C;
-    buf.w[7] = (u32)TeamLogo_GetFile(*(s32 *)(arg0 + 0x293C));
-    buf.w[11] = CardCollection_GetTeamFile(*(s32 *)(arg0 + 0x293C));
-    buf.w[12] = CardAlbumMenu_GetDataFile(arg0, *(s32 *)(arg0 + 0x293C));
-    buf.w[13] = CardAlbumMenu_GetCommentFile(arg0, *(s32 *)(arg0 + 0x293C));
+    buf.w[7] = (u32)TeamLogo_GetFile(((CardAlbumMenu *)arg0)->unk293C);
+    buf.w[11] = CardCollection_GetTeamFile(((CardAlbumMenu *)arg0)->unk293C);
+    buf.w[12] = CardAlbumMenu_GetDataFile(arg0, ((CardAlbumMenu *)arg0)->unk293C);
+    buf.w[13] = CardAlbumMenu_GetCommentFile(arg0, ((CardAlbumMenu *)arg0)->unk293C);
     Scene_SetFiles(Scene_GetManager(), &buf, 1);
     Screen_SetState(arg0, 2);
 }
@@ -1363,7 +1382,7 @@ __declspec(section ".rodata") static Def4E8D84 noText_4E8D84 = { { 0xE9, 0x10A, 
 extern "C" s32 CardAlbumMenu_GetCommentFile(void *, s32);
 #pragma dont_inline on
 extern "C" s32 CardAlbumMenu_LoadComment(u8 *arg0, u16 arg1, u8 *arg2) {
-    u8 *file = (u8 *)FileLoader_GetBuffer(Engine_GetFiles(), CardAlbumMenu_GetCommentFile(arg0, *(s32 *)(arg0 + 0x293C)));
+    u8 *file = (u8 *)FileLoader_GetBuffer(Engine_GetFiles(), CardAlbumMenu_GetCommentFile(arg0, ((CardAlbumMenu *)arg0)->unk293C));
     Hdr4E8D84 hdr;
     u8 *p;
     s16 id;
@@ -1529,11 +1548,11 @@ extern "C" int CardEntryList_FreeBlocks(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((CardEntryList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((CardEntryList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((CardEntryList *)arg0)->unk4 = 0;
+    ((CardEntryList *)arg0)->unk8 = 1;
+    ((CardEntryList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1546,20 +1565,20 @@ int CardEntryList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((CardEntryList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((CardEntryList *)arg0)->unk18 + 4) = node;
+    ((CardEntryList *)arg0)->unk18 = node;
+    ((CardEntryList *)arg0)->unk8 += 1;
+    ((CardEntryList *)arg0)->unkC = 0;
     return 1;
 }
 
 extern void *lbl_1_data_141968[];
 void *CardEntryList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_141968);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((CardEntryList *)arg0)->vtable = ((u32 *)lbl_1_data_141968);
+    ((CardEntryList *)arg0)->unk8 = (s32)arg0;
+    ((CardEntryList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 

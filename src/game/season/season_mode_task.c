@@ -32,6 +32,13 @@
 #include "game/season/ui/offer_dialog.h"
 #include "game/season/ui/season_shop_list.h"
 #include "engine/file/surf_builder.h"
+
+/* Season Mode Task: 0x40 bytes. */
+typedef struct SeasonModeTask {
+    u8 pad0[0x38];
+    /* 38 */ s32 unk38;
+    u8 pad3C[0x4];
+} SeasonModeTask;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -421,7 +428,7 @@ s32 Season_StartMode(u8 *arg0) {
 
 void SeasonModeTask_Update(u8 *arg0) {
     extern void fn_1_696FDC(void *);
-    if (*(s32 *)(arg0 + 0x38) == 1) {
+    if (((SeasonModeTask *)arg0)->unk38 == 1) {
         fn_1_696FDC(arg0);
     }
 }

@@ -8,6 +8,14 @@
 #include "game/life/life_talk_stage.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/life/life_day_plan.h"
+
+/* Life Day Advance: 0x78 bytes. */
+typedef struct LifeDayAdvance {
+    u8 pad0[0x38];
+    /* 38 */ void *lifeRosterWork;
+    /* 3C */ void *lifeDraftNews;
+    u8 pad40[0x38];
+} LifeDayAdvance;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -82,8 +90,8 @@ void LifeDayAdvance_Setup(void *arg0) {
 
 /* Makes the two helpers of the change of day: trades of the clubs and news of the draft. */
 void LifeDayAdvance_CreateParts(void *arg0) {
-    M2C_FIELD(arg0, void **, 0x38) = LifeRosterWork_New();
-    M2C_FIELD(arg0, void **, 0x3C) = LifeDraftNews_New(arg0);
+    ((LifeDayAdvance *)arg0)->lifeRosterWork = LifeRosterWork_New();
+    ((LifeDayAdvance *)arg0)->lifeDraftNews = LifeDraftNews_New(arg0);
 }
 
 /* Runs one frame of the change of day. */

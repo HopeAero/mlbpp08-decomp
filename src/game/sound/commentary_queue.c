@@ -11,6 +11,7 @@
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "game/roster/player_sheet.h"
+#include "game/sound/commentary_data.h"
 extern u8 fn_1_2B8E28(void);
 extern const f32 lbl_1_rodata_13290[];
 f32 CommentaryFacts_GetRightFieldMetres(void *, void *);
@@ -699,16 +700,16 @@ void Commentary_ResetPitch(u8 *arg0) {
 extern s16 KssStream_GetPhraseDuration(void *);
 extern u16 Sound_GetQueuedCount(s32);
 void Commentary_ResetPlay(u8 *arg0) {
-    arg0[0x1C1] = 0;
-    arg0[0x1C2] = 0;
-    arg0[0x1C3] = 0;
-    arg0[0x1C4] = 0;
-    arg0[0x1BC] = 0;
-    arg0[0x1BE] = 0;
-    arg0[0x1BD] = 0;
-    arg0[0x1BF] = 0;
-    arg0[0x1C6] = 0;
-    arg0[0x1F9] = 0;
+    ((Commentary *)arg0)->unk1C1 = 0;
+    ((Commentary *)arg0)->unk1C2 = 0;
+    ((Commentary *)arg0)->unk1C3 = 0;
+    ((Commentary *)arg0)->unk1C4 = 0;
+    ((Commentary *)arg0)->unk1BC = 0;
+    ((Commentary *)arg0)->unk1BE = 0;
+    ((Commentary *)arg0)->unk1BD = 0;
+    ((Commentary *)arg0)->unk1BF = 0;
+    ((Commentary *)arg0)->unk1C6 = 0;
+    ((Commentary *)arg0)->unk1F9 = 0;
 }
 const f32 lbl_1_rodata_1329C = 5.0f;
 const f32 lbl_1_rodata_132A0 = 15.0f;
@@ -1412,15 +1413,15 @@ void *Commentary_Destroy(void *arg0, s32 arg1) {
 }
 
 void Commentary_ResetFormationNotes(u8 *arg0) {
-    arg0[0x1E4] = 0;
-    arg0[0x31C] = 0;
-    arg0[0x31D] = 0;
-    arg0[0x1FB] = 0;
-    arg0[0x1BC] = 0;
-    arg0[0x1BE] = 0;
-    arg0[0x1BD] = 0;
-    arg0[0x1BF] = 0;
-    arg0[0x1E6] = 0;
+    ((Commentary *)arg0)->unk1E4 = 0;
+    ((Commentary *)arg0)->unk31C = 0;
+    ((Commentary *)arg0)->unk31D = 0;
+    ((Commentary *)arg0)->unk1FB = 0;
+    ((Commentary *)arg0)->unk1BC = 0;
+    ((Commentary *)arg0)->unk1BE = 0;
+    ((Commentary *)arg0)->unk1BD = 0;
+    ((Commentary *)arg0)->unk1BF = 0;
+    ((Commentary *)arg0)->unk1E6 = 0;
 }
 
 #pragma dont_inline on
@@ -1631,12 +1632,12 @@ void Commentary_QueuePhraseThenPlayer(void *arg0, s32 arg1, s32 arg2, s32 arg3) 
 #pragma dont_inline on
 void Commentary_QueueNameThenPhrase(u8 *arg0, s32 arg1, u8 arg2) {
     if (Commentary_CountFreeEntries(arg0) >= 2) {
-        u32 n = *(u32 *)(arg0 + 0x334);
+        u32 n = ((Commentary *)arg0)->unk334;
         if (n != 0) {
-            u32 i = *(u32 *)(arg0 + 0x338);
+            u32 i = ((Commentary *)arg0)->unk338;
             if (n > i) {
                 s32 v;
-                *(u32 *)(arg0 + 0x338) = i + 1;
+                ((Commentary *)arg0)->unk338 = i + 1;
                 v = *(s32 *)(arg0 + 0x324 + i * 4);
                 if (v != 0) {
                     if (arg2 == 1) {
@@ -1653,12 +1654,12 @@ void Commentary_QueueNameThenPhrase(u8 *arg0, s32 arg1, u8 arg2) {
 
 void Commentary_QueuePhraseThenName(u8 *arg0, s32 arg1, u32 arg2) {
     if (Commentary_CountFreeEntries(arg0) >= 2) {
-        u32 n = *(u32 *)(arg0 + 0x334);
+        u32 n = ((Commentary *)arg0)->unk334;
         if (n != 0) {
-            u32 i = *(u32 *)(arg0 + 0x338);
+            u32 i = ((Commentary *)arg0)->unk338;
             if (n > i) {
                 s32 v;
-                *(u32 *)(arg0 + 0x338) = i + 1;
+                ((Commentary *)arg0)->unk338 = i + 1;
                 v = *(s32 *)(arg0 + 0x324 + i * 4);
                 if (v != 0) {
                     if (arg2 == 1) {
@@ -1701,11 +1702,11 @@ void Commentary_QueueFullPlayerThenPhrase(u8 *arg0, s32 arg1, s32 arg2) {
 
 void Commentary_QueueFullNameThenPhrase(u8 *arg0, s32 arg1) {
     if (Commentary_CountFreeEntries(arg0) >= 2) {
-        u32 n = *(u32 *)(arg0 + 0x334);
+        u32 n = ((Commentary *)arg0)->unk334;
         if (n != 0) {
-            u32 i = *(u32 *)(arg0 + 0x338);
+            u32 i = ((Commentary *)arg0)->unk338;
             if (n > i) {
-                *(u32 *)(arg0 + 0x338) = i + 1;
+                ((Commentary *)arg0)->unk338 = i + 1;
                 Commentary_QueueFullVoiceThenPhrase(arg0, *(s32 *)(arg0 + 0x324 + i * 4), arg1);
             }
         }
@@ -1775,11 +1776,11 @@ void Commentary_QueuePhraseThenFullPlayer(u8 *arg0, s32 arg1, s32 arg2) {
 void Commentary_QueuePhraseThenFullVoice(void *arg0, s32 arg1, s32 arg2);
 void Commentary_QueuePhraseThenFullName(u8 *arg0, s32 arg1) {
     if (Commentary_CountFreeEntries(arg0) >= 2) {
-        u32 n = *(u32 *)(arg0 + 0x334);
+        u32 n = ((Commentary *)arg0)->unk334;
         if (n != 0) {
-            u32 i = *(u32 *)(arg0 + 0x338);
+            u32 i = ((Commentary *)arg0)->unk338;
             if (n > i) {
-                *(u32 *)(arg0 + 0x338) = i + 1;
+                ((Commentary *)arg0)->unk338 = i + 1;
                 Commentary_QueuePhraseThenFullVoice(arg0, *(s32 *)(arg0 + 0x324 + i * 4), arg1);
             }
         }
@@ -1834,12 +1835,12 @@ void Commentary_QueuePhraseThenFullVoice(void *arg0, s32 arg1, s32 arg2) {
 
 void Commentary_QueuePairedNameThenPhrase(u8 *arg0, s32 arg1, u32 arg2) {
     if (Commentary_CountFreeEntries(arg0) >= 2) {
-        u32 n = *(u32 *)(arg0 + 0x334);
+        u32 n = ((Commentary *)arg0)->unk334;
         if (n != 0) {
-            if (n > *(u32 *)(arg0 + 0x338)) {
-                s32 v = Voice_GetPairedName(*(void **)(arg0 + 0x324 + *(u32 *)(arg0 + 0x338) * 4), Commentary_UsesFirstVoice(arg0));
+            if (n > ((Commentary *)arg0)->unk338) {
+                s32 v = Voice_GetPairedName(*(void **)(arg0 + 0x324 + ((Commentary *)arg0)->unk338 * 4), Commentary_UsesFirstVoice(arg0));
                 if (v != 0) {
-                    *(u32 *)(arg0 + 0x338) = *(u32 *)(arg0 + 0x338) + 1;
+                    ((Commentary *)arg0)->unk338 = ((Commentary *)arg0)->unk338 + 1;
                     if (arg2 == 1) {
                         v = Voice_GetExcitedName(v);
                     }
@@ -1855,12 +1856,12 @@ void Commentary_QueuePairedNameThenPhrase(u8 *arg0, s32 arg1, u32 arg2) {
 
 void Commentary_QueuePhraseThenPairedName(u8 *arg0, s32 arg1, u32 arg2) {
     if (Commentary_CountFreeEntries(arg0) >= 2) {
-        u32 n = *(u32 *)(arg0 + 0x334);
+        u32 n = ((Commentary *)arg0)->unk334;
         if (n != 0) {
-            if (n > *(u32 *)(arg0 + 0x338)) {
-                s32 v = Voice_GetPairedName(*(void **)(arg0 + 0x324 + *(u32 *)(arg0 + 0x338) * 4), Commentary_UsesFirstVoice(arg0));
+            if (n > ((Commentary *)arg0)->unk338) {
+                s32 v = Voice_GetPairedName(*(void **)(arg0 + 0x324 + ((Commentary *)arg0)->unk338 * 4), Commentary_UsesFirstVoice(arg0));
                 if (v != 0) {
-                    *(u32 *)(arg0 + 0x338) = *(u32 *)(arg0 + 0x338) + 1;
+                    ((Commentary *)arg0)->unk338 = ((Commentary *)arg0)->unk338 + 1;
                     if (arg2 == 1) {
                         v = Voice_GetExcitedName(v);
                     }
@@ -1997,19 +1998,19 @@ extern s32 Commentary_IsOutfieldDeep(void);
 extern s32 Commentary_HasOutfieldMoved(void);
 void Commentary_UpdateFormationNotes(u8 *arg0) {
     if (Commentary_IsAtBat() != 0) {
-        if (arg0[0x1BC] == 0 && Commentary_IsInfieldNormal() == 0) {
+        if (((Commentary *)arg0)->unk1BC == 0 && Commentary_IsInfieldNormal() == 0) {
             if (Commentary_HasInfieldMoved() != 0) {
-                arg0[0x1BD] = 1;
+                ((Commentary *)arg0)->unk1BD = 1;
             }
         } else {
-            arg0[0x1BD] = 0;
+            ((Commentary *)arg0)->unk1BD = 0;
         }
-        if (arg0[0x1BE] == 0 && (Commentary_IsOutfieldIn() != 0 || Commentary_IsOutfieldDeep() != 0)) {
+        if (((Commentary *)arg0)->unk1BE == 0 && (Commentary_IsOutfieldIn() != 0 || Commentary_IsOutfieldDeep() != 0)) {
             if (Commentary_HasOutfieldMoved() != 0) {
-                arg0[0x1BF] = 1;
+                ((Commentary *)arg0)->unk1BF = 1;
             }
         } else {
-            arg0[0x1BF] = 0;
+            ((Commentary *)arg0)->unk1BF = 0;
         }
     }
 }
@@ -2084,7 +2085,7 @@ void Commentary_AddVoiceName(void *arg0, void *arg1) {
 
 u32 Commentary_GetKeptName(void *arg0, u32 arg1) {
     u32 ret = 0;
-    if (arg1 < 4 && *(u32 *)((u8 *)arg0 + 0x334) < 4) {
+    if (arg1 < 4 && ((Commentary *)arg0)->unk334 < 4) {
         ret = *(u32 *)((u8 *)arg0 + arg1 * 4 + 0x324);
     }
     return ret;
@@ -2734,10 +2735,10 @@ s32 Commentary_AreConditionsMet(void *self, s32 list) {
         case 0x2d7 ... 0x326:
         switch (id) {
         case 0x2d7:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x189)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk189));
             break;
         case 0x2d8:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x18a)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk18A));
             break;
         case 0x2d9:
             r = ((u8)Commentary_IsTopicRecent((u8 *)self, (u16)(s32)e->f) != 0);
@@ -2749,223 +2750,223 @@ s32 Commentary_AreConditionsMet(void *self, s32 list) {
             r = P5534(self, e->val, (s32)e->f, ((s32 (*)(s32))Rand_GetUpTo)(0x64));
             break;
         case 0x2dc:
-            r = P5534(self, e->val, (s32)e->f, (*(s32 *)((u8 *)self + 0x3ac)));
+            r = P5534(self, e->val, (s32)e->f, (((Commentary *)self)->unk3AC));
             break;
         case 0x2dd:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1d0)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1D0));
             break;
         case 0x2de:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x191)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk191));
             break;
         case 0x2df:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x190)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk190));
             break;
         case 0x2e0:
-            r = P5534(self, e->val, (s32)e->f, (*(s32 *)((u8 *)self + 0x1cc)));
+            r = P5534(self, e->val, (s32)e->f, (((Commentary *)self)->unk1CC));
             break;
         case 0x2e1:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x35)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk35));
             break;
         case 0x2e2:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x198)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk198));
             break;
         case 0x2e3:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1d1)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1D1));
             break;
         case 0x2e4:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1ba)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1BA));
             break;
         case 0x2e5:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1bb)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1BB));
             break;
         case 0x2e6:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1d4)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1D4));
             break;
         case 0x2e7:
-            r = P5500(self, e->val, ((*(u8 *)((u8 *)self + 0x1ea)) != 0));
+            r = P5500(self, e->val, ((((Commentary *)self)->unk1EA) != 0));
             break;
         case 0x2e8:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x19c)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk19C));
             break;
         case 0x2e9:
-            r = P5534(self, e->val, (s32)e->f, (*(s32 *)((u8 *)self + 0x1ac)));
+            r = P5534(self, e->val, (s32)e->f, (((Commentary *)self)->unk1AC));
             break;
         case 0x2ea:
-            r = P5534(self, e->val, (s32)e->f, (*(s32 *)((u8 *)self + 0x1a8)));
+            r = P5534(self, e->val, (s32)e->f, (((Commentary *)self)->unk1A8));
             break;
         case 0x2ed:
-            r = P5534(self, e->val, (s32)e->f, (*(s32 *)((u8 *)self + 0x18c)));
+            r = P5534(self, e->val, (s32)e->f, (((Commentary *)self)->unk18C));
             break;
         case 0x2ee:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1b8)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1B8));
             break;
         case 0x2ef:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1c5)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1C5));
             break;
         case 0x2f0:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1c0)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1C0));
             break;
         case 0x2f1:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1c7)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1C7));
             break;
         case 0x2f2:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1d2)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1D2));
             break;
         case 0x2f3:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1b9)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1B9));
             break;
         case 0x2f4:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1b4)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1B4));
             break;
         case 0x2f5:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1b5)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1B5));
             break;
         case 0x2f6:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1b6)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1B6));
             break;
         case 0x2f7:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1b7)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1B7));
             break;
         case 0x2f8:
-            r = P5500(self, e->val, ((*(u8 *)((u8 *)self + 0x19d)) != 0));
+            r = P5500(self, e->val, ((((Commentary *)self)->unk19D) != 0));
             break;
         case 0x2f9:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x37)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk37));
             break;
         case 0x2fa:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1c1)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1C1));
             break;
         case 0x2fb:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x38)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk38));
             break;
         case 0x2fc:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1c2)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1C2));
             break;
         case 0x2fd:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x39)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk39));
             break;
         case 0x2fe:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1c4)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1C4));
             break;
         case 0x2ff:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1d3)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1D3));
             break;
         case 0x300:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1c6)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1C6));
             break;
         case 0x301:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x19a)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk19A));
             break;
         case 0x302:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x19b)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk19B));
             break;
         case 0x303:
-            r = P5534(self, e->val, (s32)e->f, (*(s32 *)((u8 *)self + 0x194)));
+            r = P5534(self, e->val, (s32)e->f, (((Commentary *)self)->unk194));
             break;
         case 0x304:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x199)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk199));
             break;
         case 0x305:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x18b)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk18B));
             break;
         case 0x306:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1d2)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1D2));
             break;
         case 0x307:
-            r = P5534(self, e->val, (s32)e->f, (*(u8 *)((u8 *)self + 0x1e4)));
+            r = P5534(self, e->val, (s32)e->f, (((Commentary *)self)->unk1E4));
             break;
         case 0x309:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1f0)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1F0));
             break;
         case 0x308:
-            r = P5500(self, e->val, ((*(u8 *)((u8 *)self + 0x1ec)) != 0));
+            r = P5500(self, e->val, ((((Commentary *)self)->unk1EC) != 0));
             break;
         case 0x30a:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1e7)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1E7));
             break;
         case 0x30b:
-            r = P5500(self, e->val, ((*(u8 *)((u8 *)self + 0x1ed)) != 0));
+            r = P5500(self, e->val, ((((Commentary *)self)->unk1ED) != 0));
             break;
         case 0x30c:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1e8)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1E8));
             break;
         case 0x30d:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x33c)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk33C));
             break;
         case 0x30e:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x20b)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk20B));
             break;
         case 0x30f:
-            r = P5500(self, e->val, ((*(u8 *)((u8 *)self + 0x209)) != 0));
+            r = P5500(self, e->val, ((((Commentary *)self)->unk209) != 0));
             break;
         case 0x310:
-            r = P5500(self, e->val, ((*(u8 *)((u8 *)self + 0x1fb)) != 0));
+            r = P5500(self, e->val, ((((Commentary *)self)->unk1FB) != 0));
             break;
         case 0x311:
-            r = P5534(self, e->val, (s32)e->f, (*(u8 *)((u8 *)self + 0x31c)));
+            r = P5534(self, e->val, (s32)e->f, (((Commentary *)self)->unk31C));
             break;
         case 0x312:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x31d)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk31D));
             break;
         case 0x313:
-            r = P5500(self, e->val, ((*(u8 *)((u8 *)self + 0x1bd)) != 0));
+            r = P5500(self, e->val, ((((Commentary *)self)->unk1BD) != 0));
             break;
         case 0x314:
-            r = P5500(self, e->val, ((*(u8 *)((u8 *)self + 0x1bc)) != 0));
+            r = P5500(self, e->val, ((((Commentary *)self)->unk1BC) != 0));
             break;
         case 0x315:
-            r = P5500(self, e->val, ((*(u8 *)((u8 *)self + 0x1bf)) != 0));
+            r = P5500(self, e->val, ((((Commentary *)self)->unk1BF) != 0));
             break;
         case 0x316:
-            r = P5500(self, e->val, ((*(u8 *)((u8 *)self + 0x1be)) != 0));
+            r = P5500(self, e->val, ((((Commentary *)self)->unk1BE) != 0));
             break;
         case 0x317:
-            r = P5500(self, e->val, ((*(u8 *)((u8 *)self + 0x1e6)) != 0));
+            r = P5500(self, e->val, ((((Commentary *)self)->unk1E6) != 0));
             break;
         case 0x318:
-            r = P5500(self, e->val, ((*(u8 *)((u8 *)self + 0x1e5)) != 0));
+            r = P5500(self, e->val, ((((Commentary *)self)->unk1E5) != 0));
             break;
         case 0x319:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1eb)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1EB));
             break;
         case 0x31a:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1f8)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1F8));
             break;
         case 0x31b:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1f9)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1F9));
             break;
         case 0x31c:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x206)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk206));
             break;
         case 0x31d:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x207)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk207));
             break;
         case 0x31e:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1fa)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1FA));
             break;
         case 0x31f:
-            r = P5500(self, e->val, ((*(u8 *)((u8 *)self + 0x20d)) != 0));
+            r = P5500(self, e->val, ((((Commentary *)self)->unk20D) != 0));
             break;
         case 0x320:
-            r = P5500(self, e->val, ((*(u8 *)((u8 *)self + 0x20a)) != 0));
+            r = P5500(self, e->val, ((((Commentary *)self)->unk20A) != 0));
             break;
         case 0x321:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x36)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk36));
             break;
         case 0x322:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x20f)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk20F));
             break;
         case 0x323:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x34)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk34));
             break;
         case 0x324:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x20e)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk20E));
             break;
         case 0x325:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x210)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk210));
             break;
         case 0x326:
-            r = P5500(self, e->val, (*(u8 *)((u8 *)self + 0x1ef)));
+            r = P5500(self, e->val, (((Commentary *)self)->unk1EF));
             break;
         }
             break;

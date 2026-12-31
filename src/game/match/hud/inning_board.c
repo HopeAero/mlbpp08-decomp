@@ -15,6 +15,7 @@
 #include "game/roster/player_card.h"
 #include "engine/2d/palette_anim.h"
 #include "engine/system/task.h"
+#include "game/match/hud/inning_board_data.h"
 u32 lbl_1_data_40EC8[4] = {
     0x40000068, 0x4000006C, 0x40000070, 0x40000074,
 };
@@ -196,7 +197,7 @@ void InningBoard_Build(void *arg0) {
 
 /* Shows or hides the board with the innings. */
 extern "C" void InningBoard_Show(u8 *arg0, int arg1) {
-    arg0[0x3C] = arg1;
+    ((InningBoard *)arg0)->unk3C = arg1;
     ((V1B3314 *)(arg0 + 0x50))->vf10(arg1);
 }
 #pragma cplusplus reset

@@ -16,6 +16,19 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/edit/looks_editor.h"
+
+/* Remote Guide: 0x2D70 bytes. */
+typedef struct RemoteGuide {
+    /* 0000 */ void *vtable;
+    u8 pad4[0x2934];
+    /* 2938 */ u8 unk2938;
+    u8 pad2939[0x207];
+    /* 2B40 */ s32 unk2B40;
+    /* 2B44 */ s32 unk2B44;
+    u8 pad2B48[0x208];
+    /* 2D50 */ s32 unk2D50;
+    u8 pad2D54[0x1C];
+} RemoteGuide;
 /* Packs this screen loads (0 ends the list). */
 extern const u32 packs_2A1114[12] ;
 extern MSortState I296;
@@ -324,14 +337,14 @@ void *RemoteGuide_OpenForPauser(void *arg0) {
 void *RemoteGuide_Create(void *arg0, int arg1) {
     extern void __construct_array(void *, void *, void *, s32, s32);
     MenuScreen_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_6F468);
-    M2C_FIELD(arg0, u8 *, 0x2938) = 1;
+    ((RemoteGuide *)arg0)->vtable = ((u8 *)lbl_1_data_6F468);
+    ((RemoteGuide *)arg0)->unk2938 = 1;
     __construct_array((u8 *)arg0 + 0x2940, Picture_Create, Picture_Destroy, 0x100, 2);
     __construct_array((u8 *)arg0 + 0x2B50, Picture_Create, Picture_Destroy, 0x100, 2);
-    M2C_FIELD(arg0, s32 *, 0x2D50) = 0;
+    ((RemoteGuide *)arg0)->unk2D50 = 0;
     SlideGroup_Create((u8 *)arg0 + 0x2D54);
-    M2C_FIELD(arg0, s32 *, 0x2B40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2B44) = 0;
+    ((RemoteGuide *)arg0)->unk2B40 = 0;
+    ((RemoteGuide *)arg0)->unk2B44 = 0;
     return arg0;
 }
 
@@ -345,7 +358,7 @@ extern "C" void *RemoteGuide_Destroy(void *arg0, int arg1) {
     s32 off;
     s32 i;
     if (arg0 != 0) {
-        M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_6F468);
+        ((RemoteGuide *)arg0)->vtable = ((u8 *)lbl_1_data_6F468);
         for (i = 0, off = 0; i < 2; i++, off += 4) {
             if (*(VDelObj **)((u8 *)arg0 + off + 0x2B40) != 0) {
                 if (*(VDelObj **)((u8 *)arg0 + off + 0x2B40) != 0) {
@@ -418,28 +431,28 @@ extern "C" void RemoteGuide_Update(u8 *self) {
     Screen_Update(self);
     SlideGroup_Update(self + 0x2D54);
     id = 0;
-    if (self[0x2938] == 0) {
+    if (((RemoteGuide *)self)->unk2938 == 0) {
         id = gGameState[9];
     }
     if (SlideGroup_IsOver(self + 0x2D54) == 0) {
         return;
     }
-    if (Input_IsRightPressed(id) != 0 && *(s32 *)(self + 0x2D50) == 0) {
+    if (Input_IsRightPressed(id) != 0 && ((RemoteGuide *)self)->unk2D50 == 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
         ((void (*)(void *, s32))RemoteGuide_ResetSlide)(self, 0);
         ((void (*)(void *, s32, void *, s32))RemoteGuide_StartSlide)(self, 1, self + 0x2A40, 3);
         ((void (*)(void *, s32, void *, s32))RemoteGuide_StartSlide)(self, 1, self + 0x2C50, 3);
         ((void (*)(void *, s32, void *, s32))RemoteGuide_StartSlide)(self, 2, self + 0x2940, 2);
         ((void (*)(void *, s32, void *, s32))RemoteGuide_StartSlide)(self, 2, self + 0x2B50, 2);
-        *(s32 *)(self + 0x2D50) = 1;
-    } else if (Input_IsLeftPressed(id) != 0 && *(s32 *)(self + 0x2D50) == 1) {
+        ((RemoteGuide *)self)->unk2D50 = 1;
+    } else if (Input_IsLeftPressed(id) != 0 && ((RemoteGuide *)self)->unk2D50 == 1) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
         ((void (*)(void *, s32))RemoteGuide_ResetSlide)(self, 0);
         ((void (*)(void *, s32, void *, s32))RemoteGuide_StartSlide)(self, 2, self + 0x2A40, 3);
         ((void (*)(void *, s32, void *, s32))RemoteGuide_StartSlide)(self, 2, self + 0x2C50, 3);
         ((void (*)(void *, s32, void *, s32))RemoteGuide_StartSlide)(self, 1, self + 0x2940, 2);
         ((void (*)(void *, s32, void *, s32))RemoteGuide_StartSlide)(self, 1, self + 0x2B50, 2);
-        *(s32 *)(self + 0x2D50) = 0;
+        ((RemoteGuide *)self)->unk2D50 = 0;
     } else if (Input_IsAcceptPressed(id) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         ((V2B03BC *)self)->vC0(0x1A1, 0);

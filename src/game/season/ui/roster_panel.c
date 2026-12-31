@@ -22,6 +22,7 @@
 #include "game/season/ui/season_own_part_panel.h"
 #include "game/screen.h"
 #include "game/season/day_simulator.h"
+#include "game/season/ui/roster_panel_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -461,9 +462,9 @@ extern "C" void RosterPanel_ShowPage(u8 *arg0, s32 arg1)
 {
     u8 *p = arg0 + 0xE8;
     s32 i;
-    *(s32 *)(arg0 + 0xE0) = arg1;
+    ((RosterPanel *)arg0)->unkE0 = arg1;
     for (i = 0; i < 4; i++) {
-        ((VObj6C *)NodeHolder_Access(p))->vf10(i == *(s32 *)(arg0 + 0xE0));
+        ((VObj6C *)NodeHolder_Access(p))->vf10(i == ((RosterPanel *)arg0)->unkE0);
         p += 4;
     }
 }
@@ -477,10 +478,10 @@ void RosterPanel_ShowNextPage(u8 *arg0)
 {
     S6CBCE8Tbl tbl = lbl_1_rodata_448C0;
     S6CBCE8Cnt cnt = lbl_1_rodata_448F0;
-    s32 i = (*(s32 *)(arg0 + 0xDC) + 1) % cnt.v[*(s32 *)(arg0 + 0xE4)];
+    s32 i = (((RosterPanel *)arg0)->unkDC + 1) % cnt.v[((RosterPanel *)arg0)->unkE4];
 
-    *(s32 *)(arg0 + 0xDC) = i;
-    RosterPanel_ShowPage(arg0, tbl.v[*(s32 *)(arg0 + 0xE4)][i]);
+    ((RosterPanel *)arg0)->unkDC = i;
+    RosterPanel_ShowPage(arg0, tbl.v[((RosterPanel *)arg0)->unkE4][i]);
     Sound_PlayEffect(Engine_GetSound(), 0x1004);
 }
 #pragma use_lmw_stmw reset

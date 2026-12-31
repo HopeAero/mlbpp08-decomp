@@ -16,6 +16,14 @@
 #include "game/season/condition_and_rotation.h"
 #include "game/season/ui/season_character.h"
 
+/* All Star Position Chunk: 0x10C bytes. */
+typedef struct AllStarPositionChunk {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    u8 padC[0x100];
+} AllStarPositionChunk;
+
 #include "unk8003E330.h"
 #include "pair.h"
 /* Layout ids (file 0x714) of the gauge set up by BracketSegment_PlaceFirst and BracketSegment_Place: start/end pairs, then positions per kind. */
@@ -1368,9 +1376,9 @@ int AllStarPositionStore_AddChunk(void *arg0) {
 
 extern void *lbl_1_data_150710[];
 void *AllStarPositionChunk_Create(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_150710);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((AllStarPositionChunk *)arg0)->vtable = ((u32 *)lbl_1_data_150710);
+    ((AllStarPositionChunk *)arg0)->unk8 = (s32)arg0;
+    ((AllStarPositionChunk *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 

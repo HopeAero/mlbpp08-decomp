@@ -24,6 +24,18 @@
 #include "game/season/season_dates.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/life/life_talk_day.h"
+#include "game/season/ui/calendar_event_row_data.h"
+
+/* Calendar Title: 0x210 bytes. */
+typedef struct CalendarTitle {
+    /* 000 */ void *vtable;
+    u8 pad4[0x160];
+    /* 164 */ s32 unk164;
+    /* 168 */ s32 unk168;
+    /* 16C */ s32 unk16C;
+    /* 170 */ s32 unk170;
+    u8 pad174[0x9C];
+} CalendarTitle;
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -1327,11 +1339,11 @@ extern void *lbl_1_data_155B90[];
 
 void *CalendarTitle_Create(void *arg0) {
     StandingsHelpPrompt_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x0) = ((u8 *)lbl_1_data_155B90);
-    M2C_FIELD(arg0, s32 *, 0x164) = 0;
-    M2C_FIELD(arg0, s32 *, 0x168) = 0;
-    M2C_FIELD(arg0, s32 *, 0x16C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x170) = 0;
+    ((CalendarTitle *)arg0)->vtable = ((u8 *)lbl_1_data_155B90);
+    ((CalendarTitle *)arg0)->unk164 = 0;
+    ((CalendarTitle *)arg0)->unk168 = 0;
+    ((CalendarTitle *)arg0)->unk16C = 0;
+    ((CalendarTitle *)arg0)->unk170 = 0;
     return arg0;
 }
 
@@ -1478,10 +1490,10 @@ void CalendarTitle_SetMonthColor(void *arg0, s32 arg1) {
     u32 *dst;
     u32 i;
     u32 v[4];
-    v[0] = *(u32 *)((u8 *)arg0 + 0x164);
-    v[1] = *(u32 *)((u8 *)arg0 + 0x168);
-    v[2] = *(u32 *)((u8 *)arg0 + 0x16C);
-    v[3] = *(u32 *)((u8 *)arg0 + 0x170);
+    v[0] = (u32)((CalendarTitle *)arg0)->unk164;
+    v[1] = (u32)((CalendarTitle *)arg0)->unk168;
+    v[2] = (u32)((CalendarTitle *)arg0)->unk16C;
+    v[3] = (u32)((CalendarTitle *)arg0)->unk170;
     dst = ((u32 (*)[2])((u8 *)arg0 + 0x1A4))[arg1];
     for (i = 0; i < 4; i++) {
         Picture_SetPalettes(v[i], dst);
@@ -1738,11 +1750,11 @@ void GameList_SwapSides(void *arg0) {
 #pragma dont_inline on
 void *CalendarEventRow_Create(void *arg0) {
     CalendarListRow_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = lbl_1_data_155C10;
+    ((CalendarEventRow *)arg0)->vtable = lbl_1_data_155C10;
     WindowHolder_Init((u8 *)arg0 + 0xEC, 0);
     __construct_array((u8 *)arg0 + 0xF0, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 3);
     MonthIconHolder_Init((int *)((u8 *)arg0 + 0xFC), 0);
-    M2C_FIELD(arg0, s32 *, 0x100) = -1;
+    ((CalendarEventRow *)arg0)->unk100 = -1;
     return arg0;
 }
 #pragma dont_inline reset

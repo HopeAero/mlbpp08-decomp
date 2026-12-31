@@ -16,6 +16,18 @@
 #include "game/life/life_talk_day.h"
 #include "game/season/season_dates.h"
 #include "game/season/season_setup_and_calendar.h"
+
+/* Life Award Line List: 0x10C bytes. */
+typedef struct LifeAwardLineList {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    /* 00C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 014 */ void *unk14;
+    /* 018 */ void *unk18;
+    u8 pad1C[0xF0];
+} LifeAwardLineList;
 typedef struct UnkBits_1_3A0 {
     u32 unk0;
     u32 unk4_0 : 12;
@@ -288,11 +300,11 @@ extern "C" int LifeAwardLineList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((LifeAwardLineList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((LifeAwardLineList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((LifeAwardLineList *)arg0)->unk4 = 0;
+    ((LifeAwardLineList *)arg0)->unk8 = 1;
+    ((LifeAwardLineList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -305,20 +317,20 @@ int LifeAwardLineList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((LifeAwardLineList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((LifeAwardLineList *)arg0)->unk18 + 4) = node;
+    ((LifeAwardLineList *)arg0)->unk18 = node;
+    ((LifeAwardLineList *)arg0)->unk8 += 1;
+    ((LifeAwardLineList *)arg0)->unkC = 0;
     return 1;
 }
 
 extern void *lbl_1_data_13AEE8[];
 void *LifeAwardLineList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_13AEE8);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((LifeAwardLineList *)arg0)->vtable = ((u32 *)lbl_1_data_13AEE8);
+    ((LifeAwardLineList *)arg0)->unk8 = (s32)arg0;
+    ((LifeAwardLineList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 

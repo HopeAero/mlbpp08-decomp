@@ -22,6 +22,13 @@
 #include "game/match/hud/zone_grid.h"
 #include "game/profile/profile_record.h"
 #include "engine/2d/picture.h"
+
+/* Profile Pitcher Record Menu: 0x7F30 bytes. */
+typedef struct ProfilePitcherRecordMenu {
+    u8 pad0[0x2FF0];
+    /* 2FF0 */ s16 unk2FF0;
+    u8 pad2FF2[0x4F3E];
+} ProfilePitcherRecordMenu;
 static u32 cellTexts[9] = { 0x4010BF8C, 0x4010BFD4, 0x4010C01C, 0x4010C37C, 0x4010C2EC, 0x4010C334, 0x4010C49C, 0x4010C40C, 0x4010C454 };
 u32 cellFrames_144E1C[3] = { 0x400C1D7C, 0x400C1E80, 0x400C1F84 };
 u32 titleText_144E28 = 0x400005B0;
@@ -776,7 +783,7 @@ extern "C" void ProfilePitcherRecordMenu_ShowVisibleRows(u8 *arg0) {
     V522EF0 *b = (V522EF0 *)(arg0 + 0x3CF0);
     s32 i;
     for (i = 0; i < 0x20; i++) {
-        if (i >= *(s16 *)(arg0 + 0x2FF0) && i <= *(s16 *)(arg0 + 0x2FF0) + 10) {
+        if (i >= ((ProfilePitcherRecordMenu *)arg0)->unk2FF0 && i <= ((ProfilePitcherRecordMenu *)arg0)->unk2FF0 + 10) {
             a->vf10(1);
             b->vf10(1);
         } else {

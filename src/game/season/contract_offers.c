@@ -29,6 +29,17 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/success/success_item.h"
 
+/* Postseason Result Banner: 0x180 bytes. */
+typedef struct PostseasonResultBanner {
+    u8 pad0[0x44];
+    /* 044 */ u8 unk44;
+    u8 pad45[0x3];
+    /* 048 */ s32 unk48;
+    /* 04C */ s32 unk4C;
+    /* 050 */ void *unk50;
+    u8 pad54[0x12C];
+} PostseasonResultBanner;
+
 #include "unk8003E330.h"
 #include "pair.h"
 /* Layout ids (file 0x714) of the gauge set up by BracketSegment_PlaceFirst and BracketSegment_Place: start/end pairs, then positions per kind. */
@@ -495,7 +506,7 @@ void *PostseasonResultBanner_Create(void *arg0) {
 
 #pragma dont_inline on
 void PostseasonResultBanner_SetStatus(void *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 0x4C) = arg1;
+    ((PostseasonResultBanner *)arg0)->unk4C = arg1;
 }
 
 #pragma cplusplus on
@@ -542,17 +553,17 @@ void PostseasonResultBanner_Init(void *arg0) {
 }
 
 s32 PostseasonResultBanner_GetStep(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x48);
+    return ((PostseasonResultBanner *)arg0)->unk48;
 }
 
 s32 PostseasonResultBanner_IsShown(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x48) == 3;
+    return ((PostseasonResultBanner *)arg0)->unk48 == 3;
 }
 
 #pragma dont_inline on
 void PostseasonResultBanner_SetStep(void *arg0, s32 arg1) {
     Unk1507F4 tbl[1];
-    *(s32 *)((u8 *)arg0 + 0x48) = arg1;
+    ((PostseasonResultBanner *)arg0)->unk48 = arg1;
     tbl[0] = ((Unk1507F4 *)lbl_1_data_1507F4)[arg1];
     PostseasonResultBanner_SetStepFunc(arg0, tbl);
 }
@@ -572,27 +583,27 @@ void PostseasonResultBanner_StepIdle(void) {
 
 #pragma cplusplus on
 extern "C" void PostseasonResultBanner_StepAppear(u8 *arg0) {
-    arg0[0x44] = 0;
+    ((PostseasonResultBanner *)arg0)->unk44 = 0;
     (*(VObj5D1914 **)(arg0 + 0x50))->vf10(1);
-    Node_SetAlphaTree(*(void **)(arg0 + 0x50), 0.0f);
+    Node_SetAlphaTree(((PostseasonResultBanner *)arg0)->unk50, 0.0f);
     PostseasonResultBanner_SetStatus(arg0, 1);
     PostseasonResultBanner_SetStep(arg0, 2);
 }
 #pragma cplusplus reset
 
 void PostseasonResultBanner_StepFadeIn(u8 *arg0) {
-    f32 t = 0.1f + Node_GetAlpha(*(void **)(arg0 + 0x50));
+    f32 t = 0.1f + Node_GetAlpha(((PostseasonResultBanner *)arg0)->unk50);
     if (t > 1.0f) {
         t = 1.0f;
     }
-    Node_SetAlphaTree(*(void **)(arg0 + 0x50), t);
+    Node_SetAlphaTree(((PostseasonResultBanner *)arg0)->unk50, t);
     if (t >= 1.0f) {
         PostseasonResultBanner_SetStep(arg0, 3);
     }
 }
 
 void PostseasonResultBanner_StepWait(u8 *arg0) {
-    if (*(u8 *)(arg0 + 0x44) == 0) {
+    if (((PostseasonResultBanner *)arg0)->unk44 == 0) {
         return;
     }
     PostseasonResultBanner_SetStep(arg0, 4);
@@ -600,11 +611,11 @@ void PostseasonResultBanner_StepWait(u8 *arg0) {
 
 #pragma cplusplus on
 extern "C" void PostseasonResultBanner_StepFadeOut(u8 *arg0) {
-    f32 t = Node_GetAlpha(*(void **)(arg0 + 0x50)) - 0.1f;
+    f32 t = Node_GetAlpha(((PostseasonResultBanner *)arg0)->unk50) - 0.1f;
     if (t < 0.0f) {
         t = 0.0f;
     }
-    Node_SetAlphaTree(*(void **)(arg0 + 0x50), t);
+    Node_SetAlphaTree(((PostseasonResultBanner *)arg0)->unk50, t);
     if (t <= 0.0f) {
         (*(Cls5D1A28 **)(arg0 + 0x50))->vf10(0);
         PostseasonResultBanner_SetStatus(arg0, 2);
@@ -620,7 +631,7 @@ void PostseasonResultBanner_Show(void *arg0) {
 }
 
 void PostseasonResultBanner_Close(u8 *arg0) {
-    *(u8 *)(arg0 + 0x44) = 1;
+    ((PostseasonResultBanner *)arg0)->unk44 = 1;
 }
 #pragma cplusplus on
 class O5D1D64 {

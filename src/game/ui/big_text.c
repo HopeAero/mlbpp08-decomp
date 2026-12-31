@@ -12,6 +12,20 @@
 #include "engine/gfx/gfx.h"
 #include "engine/model/skin_model.h"
 #include "game/screen.h"
+
+/* Big Text: 0x1D0 bytes. */
+typedef struct BigText {
+    u8 pad0[0x178];
+    /* 178 */ u32 unk178;
+    /* 17C */ u32 unk17C;
+    u8 pad180[0x10];
+    /* 190 */ u8 unk190;
+    u8 pad191[0x2B];
+    /* 1BC */ void *unk1BC;
+    u8 pad1C0[0x4];
+    /* 1C4 */ void *unk1C4;
+    u8 pad1C8[0x8];
+} BigText;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -189,13 +203,13 @@ void *BigText_Destroy(void *arg0, s32 arg1) {
     register u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
         *(void **)self = ((u8 *)lbl_1_data_44F18);
-        if (M2C_FIELD(arg0, void **, 0x1C4) != 0) {
-            Memory_DeleteArray(M2C_FIELD(arg0, void **, 0x1C4));
-            M2C_FIELD(arg0, void **, 0x1C4) = 0;
+        if (((BigText *)arg0)->unk1C4 != 0) {
+            Memory_DeleteArray(((BigText *)arg0)->unk1C4);
+            ((BigText *)arg0)->unk1C4 = 0;
         }
-        if (M2C_FIELD(arg0, void **, 0x1BC) != 0) {
-            Memory_DeleteArray(M2C_FIELD(arg0, void **, 0x1BC));
-            M2C_FIELD(arg0, void **, 0x1BC) = 0;
+        if (((BigText *)arg0)->unk1BC != 0) {
+            Memory_DeleteArray(((BigText *)arg0)->unk1BC);
+            ((BigText *)arg0)->unk1BC = 0;
         }
         for (i = 0, off = 0; i < 2; i++, off += 8) {
             void **pp;
@@ -346,12 +360,12 @@ extern "C" s32 BigText_Allocate(void *arg0, s32 n, s16 kind) {
 /* Draws the text and changes to the other page of letters if it was rewritten. */
 void BigText_Draw(void *arg0) {
     Picture_Draw(arg0);
-    if (M2C_FIELD(arg0, u8 *, 0x190) != 0) {
-        M2C_FIELD(arg0, u32 *, 0x178) += 1;
-        if (M2C_FIELD(arg0, u32 *, 0x178) >= M2C_FIELD(arg0, u32 *, 0x17C)) {
-            M2C_FIELD(arg0, u32 *, 0x178) = 0;
+    if (((BigText *)arg0)->unk190 != 0) {
+        ((BigText *)arg0)->unk178 += 1;
+        if (((BigText *)arg0)->unk178 >= ((BigText *)arg0)->unk17C) {
+            ((BigText *)arg0)->unk178 = 0;
         }
-        M2C_FIELD(arg0, u8 *, 0x190) = 0;
+        ((BigText *)arg0)->unk190 = 0;
     }
 }
 

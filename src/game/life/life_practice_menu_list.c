@@ -25,6 +25,22 @@
 #include "game/arrange/pitcher_role_menu.h"
 #include "game/life/life_practice_list.h"
 #include "engine/file/file_data.h"
+
+/* Life Practice List: 0x11E0 bytes. */
+typedef struct LifePracticeList {
+    u8 pad0[0x268];
+    /* 0268 */ f32 unk268;
+    /* 026C */ f32 unk26C;
+    /* 0270 */ s16 unk270;
+    /* 0272 */ s16 unk272;
+    /* 0274 */ s16 unk274;
+    /* 0276 */ s16 unk276;
+    /* 0278 */ s32 unk278;
+    /* 027C */ u8 unk27C;
+    u8 pad27D[0xEFF];
+    /* 117C */ void *unk117C;
+    u8 pad1180[0x60];
+} LifePracticeList;
 #pragma cplusplus on
 struct D890C_Holder {
     D6A40_Del *object;
@@ -534,11 +550,11 @@ void LifePracticeList_RefreshRows(u8 *self) {
     s32 top;
     s32 i;
     void *o;
-    top = (s32)(-Pane_GetY(self + 0x280) / (f32) * (s32 *)(self + 0x278));
+    top = (s32)(-Pane_GetY(self + 0x280) / (f32) ((LifePracticeList *)self)->unk278);
     for (i = 0; i < 6; i++) {
         idx = i + top;
         o = self + 0x440 + i * 0x100;
-        ((void (*)(void *, f32, f32))Pane_SetPosXY)(o, (f32) * (s16 *)(self + 0x270), (f32)(*(s16 *)(self + 0x272) + *(s32 *)(self + 0x278) * idx));
+        ((void (*)(void *, f32, f32))Pane_SetPosXY)(o, (f32) ((LifePracticeList *)self)->unk270, (f32)(((LifePracticeList *)self)->unk272 + ((LifePracticeList *)self)->unk278 * idx));
         Picture_SetAutoPos(o, 0);
         if ((u32)DrillList_GetSize((int *)(self + 0xDC)) > idx) {
             u8 t = LifeAbility_GetLevel(((u8 *(*)(s32))Life_GetPracticeRecord)(*DrillList_At(self + 0xDC, idx)));
@@ -551,9 +567,9 @@ void LifePracticeList_RefreshRows(u8 *self) {
 extern void CursorFrameHolder_Access(void *);
 /* Puts the cursor on the chosen drill. */
 void LifePracticeList_PlaceCursor(char *arg0) {
-    f32 a = (f32)(*(s16 *)(arg0 + 0x276) + *(s32 *)(arg0 + 0x278) * ListCursor_GetVisibleRow(arg0 + 0x1FC));
+    f32 a = (f32)(((LifePracticeList *)arg0)->unk276 + ((LifePracticeList *)arg0)->unk278 * ListCursor_GetVisibleRow(arg0 + 0x1FC));
     CursorFrameHolder_Access(arg0 + 0x1178);
-    Pane_SetPosXY((f32)*(s16 *)(arg0 + 0x274), a);
+    Pane_SetPosXY((f32)((LifePracticeList *)arg0)->unk274, a);
 }
 
 s32 ListCursor_MoveUp(void *);
@@ -587,11 +603,11 @@ extern f32 Pane_GetY(void *);
 void LifePracticeList_StartScroll(char *arg0) {
     f32 f;
     f32 v;
-    arg0[0x27C] = 1;
+    ((LifePracticeList *)arg0)->unk27C = 1;
     f = Pane_GetY(arg0 + 0x280);
-    v = (f32)(-(*(s32 *)(arg0 + 0x278) * ListCursor_GetFirstRow(arg0 + 0x1FC)));
-    *(f32 *)(arg0 + 0x26C) = v;
-    *(f32 *)(arg0 + 0x268) = (v - f) / 8.0f;
+    v = (f32)(-(((LifePracticeList *)arg0)->unk278 * ListCursor_GetFirstRow(arg0 + 0x1FC)));
+    ((LifePracticeList *)arg0)->unk26C = v;
+    ((LifePracticeList *)arg0)->unk268 = (v - f) / 8.0f;
 }
 
 extern void Pane_AddY(void *, f32);
@@ -611,33 +627,33 @@ extern "C" s32 LifePracticeList_Update(u8 *arg0) {
 
     ((VObj406F74 *)(arg0 + 0x1040))->vf10(1);
     Blinker_Update((s32)(arg0 + 0x1180));
-    if (arg0[0x27C] != 0) {
-        if (Pane_GetY(arg0 + 0x280) != *(f32 *)(arg0 + 0x26C)) {
-            Pane_AddY(arg0 + 0x280, *(f32 *)(arg0 + 0x268));
-            speed = *(f32 *)(arg0 + 0x268);
+    if (((LifePracticeList *)arg0)->unk27C != 0) {
+        if (Pane_GetY(arg0 + 0x280) != ((LifePracticeList *)arg0)->unk26C) {
+            Pane_AddY(arg0 + 0x280, ((LifePracticeList *)arg0)->unk268);
+            speed = ((LifePracticeList *)arg0)->unk268;
             if (speed > 0.0f) {
                 cur = Pane_GetY(arg0 + 0x280);
-                if (cur >= *(f32 *)(arg0 + 0x26C)) {
-                    Pane_SetY(arg0 + 0x280, *(f32 *)(arg0 + 0x26C));
-                    arg0[0x27C] = 0;
+                if (cur >= ((LifePracticeList *)arg0)->unk26C) {
+                    Pane_SetY(arg0 + 0x280, ((LifePracticeList *)arg0)->unk26C);
+                    ((LifePracticeList *)arg0)->unk27C = 0;
                 }
             } else if (speed < 0.0f) {
                 cur = Pane_GetY(arg0 + 0x280);
-                if (cur <= *(f32 *)(arg0 + 0x26C)) {
-                    Pane_SetY(arg0 + 0x280, *(f32 *)(arg0 + 0x26C));
-                    arg0[0x27C] = 0;
+                if (cur <= ((LifePracticeList *)arg0)->unk26C) {
+                    Pane_SetY(arg0 + 0x280, ((LifePracticeList *)arg0)->unk26C);
+                    ((LifePracticeList *)arg0)->unk27C = 0;
                 }
             }
         } else {
-            arg0[0x27C] = 0;
+            ((LifePracticeList *)arg0)->unk27C = 0;
         }
     }
     if ((u32)DrillList_GetSize((int *)(arg0 + 0xDC)) > 5) {
-        ScrollBar_SetPosition(*(void **)(arg0 + 0x117C), ListCursor_GetFirstRow(arg0 + 0x1FC) + ListCursor_GetVisibleRows(arg0 + 0x1FC) - 1, 0);
+        ScrollBar_SetPosition(((LifePracticeList *)arg0)->unk117C, ListCursor_GetFirstRow(arg0 + 0x1FC) + ListCursor_GetVisibleRows(arg0 + 0x1FC) - 1, 0);
     }
     LifePracticeList_RefreshRows((u8 *)arg0);
     LifePracticeList_PlaceCursor((char *)arg0);
-    return arg0[0x27C];
+    return ((LifePracticeList *)arg0)->unk27C;
 }
 #pragma dont_inline reset
 #pragma cplusplus reset

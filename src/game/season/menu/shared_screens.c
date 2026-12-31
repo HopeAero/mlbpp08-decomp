@@ -55,6 +55,25 @@
 #include "game/season/ui/draft_picks_panel.h"
 #include "game/season/ui/passing_picture.h"
 #include "game/season/ui/season_picture.h"
+#include "game/season/menu/int_list_data.h"
+
+/* Day Event Screen: 0x2BC0 bytes. */
+typedef struct DayEventScreen {
+    u8 pad0[0x2BA4];
+    /* 2BA4 */ void *unk2BA4;
+    /* 2BA8 */ void *unk2BA8;
+    /* 2BAC */ s32 unk2BAC;
+    u8 pad2BB0[0x10];
+} DayEventScreen;
+
+/* League Standings Menu: 0x2BB0 bytes. */
+typedef struct LeagueStandingsMenu {
+    u8 pad0[0x2B98];
+    /* 2B98 */ void *unk2B98;
+    /* 2B9C */ void *standingsHeading;
+    /* 2BA0 */ void *standingsTable;
+    u8 pad2BA4[0xC];
+} LeagueStandingsMenu;
 
 typedef void (*ScreenCallback)(void);
 
@@ -1912,7 +1931,7 @@ void DayEventScreen_RequestFiles(void *arg0) {
     } else {
         fn_1_230268(arg0);
         Scene_SetFiles(Scene_GetManager(), ((u8 *)lbl_1_rodata_3D4E0), 1);
-        p = (void *)SeasonPicture_GetFile((s32)(*(void **)((u8 *)arg0 + 0x2BA8)));
+        p = (void *)SeasonPicture_GetFile((s32)(((DayEventScreen *)arg0)->unk2BA8));
         Scene_AddFile(Scene_GetManager(), (s32)p);
     }
 }
@@ -1930,15 +1949,15 @@ extern "C" void DayEventScreen_Build(Obj5E0628 *arg0) {
     fn_1_16070(arg0->vfD0(), 0);
     SeasonScreen_Build(arg0);
     void *p = SeasonPicture_New(arg0, Screen_GetLayer(arg0, 2));
-    *(void **)((u8 *)arg0 + 0x2BA4) = p;
-    SeasonPicture_SetKind(*(void **)((u8 *)arg0 + 0x2BA4), *(void **)((u8 *)arg0 + 0x2BA8), Season_GetUserTeam());
-    SeasonPicture_SetVisible(*(void **)((u8 *)arg0 + 0x2BA4), 0);
+    ((DayEventScreen *)arg0)->unk2BA4 = p;
+    SeasonPicture_SetKind(((DayEventScreen *)arg0)->unk2BA4, ((DayEventScreen *)arg0)->unk2BA8, Season_GetUserTeam());
+    SeasonPicture_SetVisible(((DayEventScreen *)arg0)->unk2BA4, 0);
 }
 
 extern "C" void DayEventScreen_Refresh(void *arg0) {
     SeasonScreen_Refresh(arg0);
-    SeasonPicture_SetVisible(*(void **)((u8 *)arg0 + 0x2BA4), 1);
-    SeasonPicture_StartEnter(*(void **)((u8 *)arg0 + 0x2BA4));
+    SeasonPicture_SetVisible(((DayEventScreen *)arg0)->unk2BA4, 1);
+    SeasonPicture_StartEnter(((DayEventScreen *)arg0)->unk2BA4);
 }
 
 extern "C" void DayEventScreen_PlayEventMusic(void *arg0) {
@@ -1954,23 +1973,23 @@ extern "C" void DayEventScreen_Update(Obj5DB7E4 *arg0) {
 #pragma cplusplus reset
 
 extern "C" void DayEventScreen_StepWaitOpen(void *arg0) {
-    if (SeasonPicture_IsMoving(*(void **)((u8 *)arg0 + 0x2BA4)) == 0) {
+    if (SeasonPicture_IsMoving(((DayEventScreen *)arg0)->unk2BA4) == 0) {
         *(struct Rod12b *)((u8 *)arg0 + 0x2B98) = (*(struct Rod12b *)lbl_1_data_151034);
     }
 }
 
 extern "C" void DayEventScreen_StepShow(void *arg0) {
-    s32 v = *(s32 *)((u8 *)arg0 + 0x2BAC) + 1;
-    *(s32 *)((u8 *)arg0 + 0x2BAC) = v;
+    s32 v = ((DayEventScreen *)arg0)->unk2BAC + 1;
+    ((DayEventScreen *)arg0)->unk2BAC = v;
     if (v >= 0x1E0 || Input_IsAcceptPressed(0) != 0) {
-        SeasonPicture_StartLeave(*(void **)((u8 *)arg0 + 0x2BA4));
+        SeasonPicture_StartLeave(((DayEventScreen *)arg0)->unk2BA4);
         *(struct Rod12b *)((u8 *)arg0 + 0x2B98) = (*(struct Rod12b *)lbl_1_data_151040);
     }
 }
 
 extern "C" void DayEventScreen_StepWaitClose(void *arg0) {
-    if (SeasonPicture_IsMoving(*(void **)((u8 *)arg0 + 0x2BA4)) == 0) {
-        SeasonPicture_SetVisible(*(void **)((u8 *)arg0 + 0x2BA4), 0);
+    if (SeasonPicture_IsMoving(((DayEventScreen *)arg0)->unk2BA4) == 0) {
+        SeasonPicture_SetVisible(((DayEventScreen *)arg0)->unk2BA4, 0);
         SeasonScreen_FinishWithSound(arg0, 2, 0);
     }
 }
@@ -2288,12 +2307,12 @@ extern "C" void LeagueStandingsMenu_Release(void *arg0) {
     Obj5DBED8 *p = *(Obj5DBED8 **)((u8 *)arg0 + 0x2B98);
     if (p != 0) {
         delete p;
-        *(void **)((u8 *)arg0 + 0x2B98) = 0;
+        ((LeagueStandingsMenu *)arg0)->unk2B98 = 0;
     }
     p = *(Obj5DBED8 **)((u8 *)arg0 + 0x2B9C);
     if (p != 0) {
         delete p;
-        *(void **)((u8 *)arg0 + 0x2B9C) = 0;
+        ((LeagueStandingsMenu *)arg0)->standingsHeading = 0;
     }
     fn_1_E4D1C(arg0);
 }
@@ -2325,43 +2344,43 @@ extern "C" void LeagueStandingsMenu_Build(u8 *arg0) {
     if (p != 0) {
         p = Pane_Create(p);
     }
-    *(void **)(arg0 + 0x2B98) = p;
-    Screen_AttachNode(*(void **)(arg0 + 0x2B98), Screen_GetLayer(arg0, 0));
-    Pane_SetRoot(*(void **)(arg0 + 0x2B98), 0);
+    ((LeagueStandingsMenu *)arg0)->unk2B98 = p;
+    Screen_AttachNode(((LeagueStandingsMenu *)arg0)->unk2B98, Screen_GetLayer(arg0, 0));
+    Pane_SetRoot(((LeagueStandingsMenu *)arg0)->unk2B98, 0);
     SeasonLayout_GetPicturePosition(a, 0xD2F, t[2]);
-    Pane_SetPos(*(void **)(arg0 + 0x2B98), a);
+    Pane_SetPos(((LeagueStandingsMenu *)arg0)->unk2B98, a);
     Screen_GetLayer(arg0, 5);
-    *(void **)(arg0 + 0x2B9C) = StandingsHeading_New();
-    Pane_SetRoot(*(void **)(arg0 + 0x2B9C), 0);
+    ((LeagueStandingsMenu *)arg0)->standingsHeading = StandingsHeading_New();
+    Pane_SetRoot(((LeagueStandingsMenu *)arg0)->standingsHeading, 0);
     SeasonLayout_GetPicturePosition(b, 0xD2F, t[1]);
-    Pane_SetPos(*(void **)(arg0 + 0x2B9C), b);
+    Pane_SetPos(((LeagueStandingsMenu *)arg0)->standingsHeading, b);
     (*(Obj5DC3EC **)(arg0 + 0x2B9C))->vf3C(9);
     n = Season_GetUserLeague();
     (*(Obj5DC3EC **)(arg0 + 0x2B9C))->vf40((s32)((s32 *)Season_GetUserDivision() + n));
-    *(void **)(arg0 + 0x2BA0) = StandingsTable_New(arg0, *(void **)(arg0 + 0x2B98));
+    ((LeagueStandingsMenu *)arg0)->standingsTable = StandingsTable_New(arg0, ((LeagueStandingsMenu *)arg0)->unk2B98);
     LeagueStandingsMenu_ShowTabHeading(arg0);
     LeagueStandingsMenu_FillTable(arg0);
-    SeasonScreen_RegisterDisplayPicture(arg0, StandingsTable_GetList(*(void **)(arg0 + 0x2BA0)), 0);
+    SeasonScreen_RegisterDisplayPicture(arg0, StandingsTable_GetList(((LeagueStandingsMenu *)arg0)->standingsTable), 0);
 }
 #pragma cplusplus reset
 
 void LeagueStandingsMenu_StartEnter(void *arg0) {
     void *p;
     fn_1_14340(arg0);
-    SeasonScreen_AddListTransition(arg0, StandingsTable_GetList(*(void **)((u8 *)arg0 + 0x2BA0)), 1);
-    p = (void *)StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BA0));
+    SeasonScreen_AddListTransition(arg0, StandingsTable_GetList(((LeagueStandingsMenu *)arg0)->standingsTable), 1);
+    p = (void *)StandingsTable_GetHeading(((LeagueStandingsMenu *)arg0)->standingsTable);
     SlideGroup_Add(Screen_GetTransitions(arg0), p);
-    p = (void *)StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BA0));
+    p = (void *)StandingsTable_GetHeading(((LeagueStandingsMenu *)arg0)->standingsTable);
     SlideGroup_Start(Screen_GetTransitions(arg0), p, 1, 2, 0, 5);
 }
 
 void LeagueStandingsMenu_StartLeave(void *arg0) {
     void *p;
     fn_1_14330(arg0);
-    SeasonScreen_AddListTransition(arg0, StandingsTable_GetList(*(void **)((u8 *)arg0 + 0x2BA0)), 2);
-    p = (void *)StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BA0));
+    SeasonScreen_AddListTransition(arg0, StandingsTable_GetList(((LeagueStandingsMenu *)arg0)->standingsTable), 2);
+    p = (void *)StandingsTable_GetHeading(((LeagueStandingsMenu *)arg0)->standingsTable);
     SlideGroup_Add(Screen_GetTransitions(arg0), p);
-    p = (void *)StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BA0));
+    p = (void *)StandingsTable_GetHeading(((LeagueStandingsMenu *)arg0)->standingsTable);
     SlideGroup_Start(Screen_GetTransitions(arg0), p, 2, 2, 0, 5);
 }
 
@@ -2376,7 +2395,7 @@ extern "C" void LeagueStandingsMenu_FillTable(void *);
 extern "C" void LeagueStandingsMenu_Update(u8 *arg0) {
     s32 done;
     Screen_Update(arg0);
-    if (fn_1_60642C(*(void **)(arg0 + 0x2BA0)) == 0) {
+    if (fn_1_60642C(((LeagueStandingsMenu *)arg0)->standingsTable) == 0) {
         done = 0;
         if (Input_IsPreviousTabPressed(0) != 0) {
             (*(Cls5E53C8 **)(arg0 + 0x2B9C))->vf44();
@@ -2402,7 +2421,7 @@ extern "C" void LeagueStandingsMenu_Update(u8 *arg0) {
 #pragma cplusplus reset
 
 void LeagueStandingsMenu_ShowTabHeading(void *arg0) {
-    s32 n = PageArrows_GetIndex(*(void **)((u8 *)arg0 + 0x2B9C));
+    s32 n = PageArrows_GetIndex(((LeagueStandingsMenu *)arg0)->standingsHeading);
     int a, b;
     if (n <= 3) {
         b = n;
@@ -2414,13 +2433,13 @@ void LeagueStandingsMenu_ShowTabHeading(void *arg0) {
         b = 3;
         a = 2;
     }
-    StandingsHeading_SetDivision(*(void **)((u8 *)arg0 + 0x2B9C), a, b);
+    StandingsHeading_SetDivision(((LeagueStandingsMenu *)arg0)->standingsHeading, a, b);
 }
 
 void LeagueStandingsMenu_FillTable(void *arg0) {
-    s32 n = PageArrows_GetIndex(M2C_FIELD(arg0, void **, 0x2B9C));
+    s32 n = PageArrows_GetIndex(((LeagueStandingsMenu *)arg0)->standingsHeading);
     s32 q = n / 4;
-    StandingsTable_Fill(M2C_FIELD(arg0, void **, 0x2BA0), q, n - q * 4);
+    StandingsTable_Fill(((LeagueStandingsMenu *)arg0)->standingsTable, q, n - q * 4);
 }
 
 extern void *lbl_1_data_151558[];
@@ -2576,11 +2595,11 @@ extern "C" int IntList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((IntList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((IntList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((IntList *)arg0)->unk4 = 0;
+    ((IntList *)arg0)->unk8 = 1;
+    ((IntList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma dont_inline reset
@@ -2588,9 +2607,9 @@ extern "C" int IntList_Clear(void *arg0) {
 
 extern void *lbl_1_data_151570[];
 void *IntList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_151570);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((IntList *)arg0)->vtable = ((u32 *)lbl_1_data_151570);
+    ((IntList *)arg0)->unk8 = (s32)arg0;
+    ((IntList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -3309,8 +3328,8 @@ extern "C" int IntList_DropLastBlock(void *arg0) {
     if (node != 0) {
         node->vf08(1);
     }
-    M2C_FIELD(arg0, s32 *, 0xc) = 0x3f;
-    M2C_FIELD(arg0, s32 *, 8) -= 1;
+    ((IntList *)arg0)->unkC = 0x3f;
+    ((IntList *)arg0)->unk8 -= 1;
     return 1;
 }
 #pragma cplusplus reset

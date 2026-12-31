@@ -15,6 +15,25 @@
 #include "engine/gfx/texture_scroll.h"
 #include "engine/model/texture_table.h"
 #include "engine/system/model_textures.h"
+
+/* Particle Emitter: 0x2D0 bytes. */
+typedef struct ParticleEmitter {
+    u8 pad0[0x34];
+    /* 034 */ void *unk34;
+    u8 pad38[0x4];
+    /* 03C */ void *unk3C;
+    u8 pad40[0x4];
+    /* 044 */ s32 unk44;
+    u8 pad48[0xD];
+    /* 055 */ u8 unk55;
+    u8 pad56[0x2];
+    /* 058 */ f32 unk58;
+    u8 pad5C[0x18];
+    /* 074 */ void *unk74;
+    u8 pad78[0x108];
+    /* 180 */ s32 unk180;
+    u8 pad184[0x14C];
+} ParticleEmitter;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -256,18 +275,18 @@ extern "C" s32 ParticleEmitter_Build(u8 *self) {
     if (obj != 0) {
         obj = ModelNode_Init(obj);
     }
-    *(void **)(self + 0x74) = obj;
+    ((ParticleEmitter *)self)->unk74 = obj;
     PieceMesh_SetPieceCount(self + 0x5C, 1);
-    Screen_AttachNode(*(void **)(self + 0x74), *(void **)(self + 0x3C));
+    Screen_AttachNode(((ParticleEmitter *)self)->unk74, ((ParticleEmitter *)self)->unk3C);
     color[0] = 0.0f;
     color[1] = 0.0f;
     color[2] = 0.0f;
     color[3] = 1.0f;
-    Node3D_SetPosition(*(void **)(self + 0x74), color);
-    ModelNode_SetShader(*(void **)(self + 0x74), self + 0x5C);
+    Node3D_SetPosition(((ParticleEmitter *)self)->unk74, color);
+    ModelNode_SetShader(((ParticleEmitter *)self)->unk74, self + 0x5C);
     o = (VObj526550 *)PieceMesh_GetPiece(self + 0x5C, 0);
     MeshPiece_SetTexture(o, 0);
-    MeshPiece_AllocVertices(o, 0, *(s32 *)(self + 0x44) << 2);
+    MeshPiece_AllocVertices(o, 0, ((ParticleEmitter *)self)->unk44 << 2);
     o = (VObj526550 *)RenderState_Create();
     RenderState_SetDepthWrite(o, 0);
     RenderState_SetDepthCompare(o, 2);
@@ -275,30 +294,30 @@ extern "C" s32 ParticleEmitter_Build(u8 *self) {
     RenderState_SetLighting(o, 0);
     RenderState_SetBlend(o, 1);
     RenderState_SetBlendMode(o, 0);
-    ModelNode_SetRenderState(*(void **)(self + 0x74), o);
+    ModelNode_SetRenderState(((ParticleEmitter *)self)->unk74, o);
     if (o != 0) {
         o->vf08();
     }
-    if (*(s32 *)(self + 0x180) != 0) {
+    if (((ParticleEmitter *)self)->unk180 != 0) {
         o = (VObj526550 *)TextureTable_Create(1);
         TextureTable_SetTextures(o, self + 0x180);
         TextureTable_SetPalettes(o, self + 0x190);
-        ModelNode_SetTextureSet(*(void **)(self + 0x74), o);
+        ModelNode_SetTextureSet(((ParticleEmitter *)self)->unk74, o);
         if (o != 0) {
             o->vf08();
         }
     } else {
         o = (VObj526550 *)NullTextures_Get();
-        ModelNode_SetTextureSet(*(void **)(self + 0x74), o);
+        ModelNode_SetTextureSet(((ParticleEmitter *)self)->unk74, o);
         if (o != 0) {
             o->vf08();
         }
     }
     (*(VObj526550 **)(self + 0x74))->vf10(0);
-    n = *(s32 *)(self + 0x44);
+    n = ((ParticleEmitter *)self)->unk44;
     *(bool *)(self + 0x54) = false;
-    *(void **)(self + 0x34) = __construct_new_array(Memory_NewArray(n * 0x90 + 0x10), (void *)Particle_Create, 0, 0x90, n);
-    memset(*(void **)(self + 0x34), 0, *(s32 *)(self + 0x44) * 0x90);
+    ((ParticleEmitter *)self)->unk34 = __construct_new_array(Memory_NewArray(n * 0x90 + 0x10), (void *)Particle_Create, 0, 0x90, n);
+    memset(((ParticleEmitter *)self)->unk34, 0, ((ParticleEmitter *)self)->unk44 * 0x90);
     Corner527B60 corners[4] = { { 0.0f, 1.0f }, { 0.0f, 0.0f }, { 1.0f, 0.0f }, { 1.0f, 1.0f } };
     for (i = 0; i < 4; i++) {
         MeshVertex_Init(&((Emitter527B60 *)self)->vtx[i]);
@@ -335,7 +354,7 @@ extern "C" void ParticleEmitter_Release(O527E8C *self) {
 }
 
 extern "C" s32 ParticleEmitter_Update(u8 *arg0) {
-    if (arg0[0x55] != 0) {
+    if (((ParticleEmitter *)arg0)->unk55 != 0) {
         ParticleEmitter_UpdateParticles(arg0);
     }
     if (ParticleEmitter_UpdateLife(arg0) == 0) return 0;
@@ -516,10 +535,10 @@ s32 ParticleEmitter_AddParticle(u8 *self, struct ParticleC5284E0 *src) {
     s32 result;
     struct ParticleC5284E0 *p;
 
-    self[0x55] = 1;
+    ((ParticleEmitter *)self)->unk55 = 1;
     result = 0;
     p = *(struct ParticleC5284E0 **)(self + 0x34);
-    for (i = 0; i < *(s32 *)(self + 0x44); i++, p++) {
+    for (i = 0; i < ((ParticleEmitter *)self)->unk44; i++, p++) {
         if (p->unk84 <= 0.0f) {
             p->v0.raw[0] = src->v0.raw[0];
             p->v0.raw[1] = src->v0.raw[1];
@@ -547,19 +566,19 @@ s32 ParticleEmitter_AddParticle(u8 *self, struct ParticleC5284E0 *src) {
             p->v3.f.y = src->v3.f.y;
             p->v3.f.z = src->v3.f.z;
             p->v3.f.w = src->v3.f.w;
-            Vec_ScaleSelf(&p->v2, *(f32 *)(self + 0x58));
-            Vec_ScaleSelf(&p->v4, *(f32 *)(self + 0x58));
-            p->unk74 *= *(f32 *)(self + 0x58);
-            p->unk88 *= *(f32 *)(self + 0x58);
-            Vec_ScaleSelf(&p->v5, *(f32 *)(self + 0x58));
-            Vec_ScaleSelf(&p->v6, *(f32 *)(self + 0x58));
+            Vec_ScaleSelf(&p->v2, ((ParticleEmitter *)self)->unk58);
+            Vec_ScaleSelf(&p->v4, ((ParticleEmitter *)self)->unk58);
+            p->unk74 *= ((ParticleEmitter *)self)->unk58;
+            p->unk88 *= ((ParticleEmitter *)self)->unk58;
+            Vec_ScaleSelf(&p->v5, ((ParticleEmitter *)self)->unk58);
+            Vec_ScaleSelf(&p->v6, ((ParticleEmitter *)self)->unk58);
             if (p->unk80 > 0.0f) {
-                p->unk8C = *(f32 *)(self + 0x58) * p->v0.f.w / p->unk80;
+                p->unk8C = ((ParticleEmitter *)self)->unk58 * p->v0.f.w / p->unk80;
             } else {
                 p->unk8C = 0.0f;
             }
             if (p->unk78 > 0.0f) {
-                p->unk88 = *(f32 *)(self + 0x58) * p->v0.f.w / p->unk78;
+                p->unk88 = ((ParticleEmitter *)self)->unk58 * p->v0.f.w / p->unk78;
                 p->v0.f.w = 0.0f;
             } else {
                 p->unk88 = 0.0f;
@@ -594,9 +613,9 @@ extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
 extern void RecordWatch_Load(void *);
 void ParticleEmitter_MoveParticles(void *arg0, void *arg1) {
-    u8 *q = *(u8 **)((u8 *)arg0 + 0x34);
+    u8 *q = (u8 *)((ParticleEmitter *)arg0)->unk34;
     s32 i;
-    for (i = 0; i < *(s32 *)((u8 *)arg0 + 0x44); i++) {
+    for (i = 0; i < ((ParticleEmitter *)arg0)->unk44; i++) {
         if (*(f32 *)(q + 0x84) > 0.0f) {
             Vec_AddSelf(q + 0x10, arg1);
         }

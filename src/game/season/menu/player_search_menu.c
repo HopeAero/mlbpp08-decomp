@@ -13,6 +13,8 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/life/life_birth_date_picker.h"
 #include "game/season/ui/season_number_spinner.h"
+#include "game/season/menu/player_search_range_list_data.h"
+#include "game/season/ui/season_number_spinner_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -293,11 +295,11 @@ extern "C" void *PlayerSearchRangeList_New(void *arg0, void *arg1, void *arg2) {
 
 void *PlayerSearchRangeList_Create(void *arg0, s32 arg1) {
     ScrollList_Create(arg0, 0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_14D630);
-    M2C_FIELD(arg0, s32 *, 0x8BC) = 1;
-    M2C_FIELD(arg0, s32 *, 0x8C0) = arg1;
-    M2C_FIELD(arg0, u8 *, 0x8C4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x8CC) = 0;
+    ((PlayerSearchRangeList *)arg0)->vtable = ((u8 *)lbl_1_data_14D630);
+    ((PlayerSearchRangeList *)arg0)->unk8BC = 1;
+    ((PlayerSearchRangeList *)arg0)->unk8C0 = arg1;
+    ((PlayerSearchRangeList *)arg0)->unk8C4 = 0;
+    ((PlayerSearchRangeList *)arg0)->unk8CC = 0;
     M2C_FIELD(arg0, s32 *, 0x8D0) = 0;
     memset((u8 *)arg0 + 0x8D4, 0, 8);
     memset((u8 *)arg0 + 0x8DC, 0, 8);
@@ -369,7 +371,7 @@ __declspec(section ".rodata") static void *lbl_1_rodata_3C438[9] = {
 };
 void PlayerSearchRangeList_SetStep(void *arg0, s32 arg1) {
     Unk59E088Tbl tbl;
-    M2C_FIELD(arg0, s32 *, 0x8BC) = arg1;
+    ((PlayerSearchRangeList *)arg0)->unk8BC = arg1;
     tbl = *(Unk59E088Tbl *)lbl_1_rodata_3C438;
     PlayerSearchRangeList_InstallStepMethod(arg0, tbl.e[arg1]);
 }
@@ -390,16 +392,16 @@ void PlayerSearchRangeList_HandleRowInput(u8 *arg0) {
     s32 r = (s32)ScrollListBase_GetIndex(arg0);
     if (Input_IsAcceptPressed(0) != 0) {
         if (r == 0) {
-            CursorFrame_SetStill(*(void **)(arg0 + 0x8D0), 1);
+            CursorFrame_SetStill(((PlayerSearchRangeList *)arg0)->unk8D0, 1);
             PlayerSearchRangeList_SetStep(arg0, 2);
-            SeasonNumberSpinner_RefreshDigitCursor((void *)(*(s32 *)(arg0 + (arg0[0x8C4] << 2) + 0x8D4)));
+            SeasonNumberSpinner_RefreshDigitCursor((void *)(*(s32 *)(arg0 + (((PlayerSearchRangeList *)arg0)->unk8C4 << 2) + 0x8D4)));
         } else if (r == 1) {
-            *(s32 *)(arg0 + 0x8C8) = 3;
+            ((PlayerSearchRangeList *)arg0)->unk8C8 = 3;
             PlayerSearchRangeList_SetStep(arg0, 0);
         }
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
     } else if (Input_IsCancelPressed(0) != 0) {
-        *(s32 *)(arg0 + 0x8C8) = 2;
+        ((PlayerSearchRangeList *)arg0)->unk8C8 = 2;
         PlayerSearchRangeList_SetStep(arg0, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     }
@@ -409,25 +411,25 @@ void PlayerSearchRangeList_HandleRowInput(u8 *arg0) {
 extern "C" void PlayerSearchRangeList_HandleSpinnerInput(u8 *arg0) {
     s32 state;
     if (*(bool *)(arg0 + 0x8C4)) {
-        NumberSpinner_SetValue(*(void **)(arg0 + 0x8D4),
-                    (s32)NumberSpinner_GetValue(*(void **)(arg0 + 0x8D4)) > (s32)NumberSpinner_GetValue(*(void **)(arg0 + 0x8D8))
-                        ? (s32)NumberSpinner_GetValue(*(void **)(arg0 + 0x8D8))
-                        : (s32)NumberSpinner_GetValue(*(void **)(arg0 + 0x8D4)));
+        NumberSpinner_SetValue(((PlayerSearchRangeList *)arg0)->unk8D4,
+                    (s32)NumberSpinner_GetValue(((PlayerSearchRangeList *)arg0)->unk8D4) > (s32)NumberSpinner_GetValue(((PlayerSearchRangeList *)arg0)->unk8D8)
+                        ? (s32)NumberSpinner_GetValue(((PlayerSearchRangeList *)arg0)->unk8D8)
+                        : (s32)NumberSpinner_GetValue(((PlayerSearchRangeList *)arg0)->unk8D4));
     } else {
-        NumberSpinner_SetValue(*(void **)(arg0 + 0x8D8),
-                    (s32)NumberSpinner_GetValue(*(void **)(arg0 + 0x8D4)) > (s32)NumberSpinner_GetValue(*(void **)(arg0 + 0x8D8))
-                        ? (s32)NumberSpinner_GetValue(*(void **)(arg0 + 0x8D4))
-                        : (s32)NumberSpinner_GetValue(*(void **)(arg0 + 0x8D8)));
+        NumberSpinner_SetValue(((PlayerSearchRangeList *)arg0)->unk8D8,
+                    (s32)NumberSpinner_GetValue(((PlayerSearchRangeList *)arg0)->unk8D4) > (s32)NumberSpinner_GetValue(((PlayerSearchRangeList *)arg0)->unk8D8)
+                        ? (s32)NumberSpinner_GetValue(((PlayerSearchRangeList *)arg0)->unk8D4)
+                        : (s32)NumberSpinner_GetValue(((PlayerSearchRangeList *)arg0)->unk8D8));
     }
     state = SeasonNumberSpinner_GetEditResult(*(void **)(arg0 + *(bool *)(arg0 + 0x8C4) * 4 + 0x8D4));
     if (state == 3) {
         *(bool *)(arg0 + 0x8C4) = !*(bool *)(arg0 + 0x8C4);
         SeasonNumberSpinner_RefreshDigitCursor((void *)(*(s32 *)(arg0 + *(bool *)(arg0 + 0x8C4) * 4 + 0x8D4)));
     } else if (state == 1) {
-        *(s32 *)(arg0 + 0x8C8) = 1;
+        ((PlayerSearchRangeList *)arg0)->unk8C8 = 1;
         PlayerSearchRangeList_SetStep(arg0, 0);
     } else if (state == 2) {
-        CursorFrame_SetStill(*(void **)(arg0 + 0x8D0), 0);
+        CursorFrame_SetStill(((PlayerSearchRangeList *)arg0)->unk8D0, 0);
         PlayerSearchRangeList_SetStep(arg0, 1);
     }
 }
@@ -435,32 +437,32 @@ extern "C" void PlayerSearchRangeList_HandleSpinnerInput(u8 *arg0) {
 
 extern void CursorFrame_SetStill(void *, s32);
 s32 SeasonNumberSpinner_GetEditResult(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xE4);
+    return ((SeasonNumberSpinner *)arg0)->unkE4;
 }
 
 void PlayerSearchRangeList_StartChoice(u8 *arg0) {
-    *(s32 *)(arg0 + 0x8c8) = 0;
-    *(u8 *)(arg0 + 0x8c4) = 0;
-    CursorFrame_SetStill(*(void **)(arg0 + 0x8d0), 0);
+    ((PlayerSearchRangeList *)arg0)->unk8C8 = 0;
+    ((PlayerSearchRangeList *)arg0)->unk8C4 = 0;
+    CursorFrame_SetStill(((PlayerSearchRangeList *)arg0)->unk8D0, 0);
     PlayerSearchRangeList_SetStep(arg0, 1);
 }
 
 void PlayerSearchRangeList_SetValues(u8 *arg0, s32 arg1, s32 arg2) {
     if (arg2 == -1) {
-        NumberSpinner_SetValue(*(void **)(arg0 + 0x8d4), 0);
-        NumberSpinner_SetValue(*(void **)(arg0 + 0x8d8), 0);
+        NumberSpinner_SetValue(((PlayerSearchRangeList *)arg0)->unk8D4, 0);
+        NumberSpinner_SetValue(((PlayerSearchRangeList *)arg0)->unk8D8, 0);
     } else {
-        NumberSpinner_SetValue(*(void **)(arg0 + 0x8d4), arg2);
-        NumberSpinner_SetValue(*(void **)(arg0 + 0x8d8), arg1);
+        NumberSpinner_SetValue(((PlayerSearchRangeList *)arg0)->unk8D4, arg2);
+        NumberSpinner_SetValue(((PlayerSearchRangeList *)arg0)->unk8D8, arg1);
     }
 }
 
 void *PlayerSearchRangeList_GetMinValue(u8 *arg0) {
-    return (void *)NumberSpinner_GetValue(*(void **)(arg0 + 0x8d4));
+    return (void *)NumberSpinner_GetValue(((PlayerSearchRangeList *)arg0)->unk8D4);
 }
 
 void *PlayerSearchRangeList_GetMaxValue(u8 *arg0) {
-    return (void *)NumberSpinner_GetValue(*(void **)(arg0 + 0x8d8));
+    return (void *)NumberSpinner_GetValue(((PlayerSearchRangeList *)arg0)->unk8D8);
 }
 
 extern void ScrollList_Build(void *);

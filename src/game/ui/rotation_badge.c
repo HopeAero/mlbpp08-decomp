@@ -17,6 +17,15 @@
 #include "engine/math/vec.h"
 #include "game/season/menu/season_team_voice_menu.h"
 #include "game/ui/blinker.h"
+
+/* Rotation Badge: 0x100 bytes. */
+typedef struct RotationBadge {
+    u8 pad0[0xF4];
+    /* 0F4 */ void *unkF4;
+    u8 padF8[0x2];
+    /* 0FA */ u8 unkFA;
+    u8 padFB[0x5];
+} RotationBadge;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
     for (i = 0; i < 235; i++) {
@@ -497,23 +506,23 @@ extern "C" void RotationBadge_Build(u8 *arg0) {
     ((s32 (*)(void *, int))Pane_SetRoot)(arg0, 0);
     Picture_Load(arg0, 0x647, 0x40072898);
     obj = NumberText_Create(arg0, 1, 0x10);
-    *(void **)(arg0 + 0xF4) = obj;
+    ((RotationBadge *)arg0)->unkF4 = obj;
     NumberText_SetAlign(obj, 1);
-    ((s32 (*)(void *, int))Pane_SetRoot)(*(void **)(arg0 + 0xF4), 0);
-    NumberText_SetValue(*(void **)(arg0 + 0xF4), 0, 1, 0);
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(arg0 + 0xF4), 21.0f, 23.0f);
-    NumberText_SetSpacing(*(void **)(arg0 + 0xF4), -1);
+    ((s32 (*)(void *, int))Pane_SetRoot)(((RotationBadge *)arg0)->unkF4, 0);
+    NumberText_SetValue(((RotationBadge *)arg0)->unkF4, 0, 1, 0);
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(((RotationBadge *)arg0)->unkF4, 21.0f, 23.0f);
+    NumberText_SetSpacing(((RotationBadge *)arg0)->unkF4, -1);
 }
 #pragma cplusplus reset
 
 extern "C" void RotationBadge_SetNumber(u8 *arg0, u32 arg1) {
     if (arg1 < 10) {
-        ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(arg0 + 0xF4), 21.0f, 23.0f);
+        ((void (*)(void *, f32, f32))Pane_SetPosXY)(((RotationBadge *)arg0)->unkF4, 21.0f, 23.0f);
     } else {
-        ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(arg0 + 0xF4), 25.0f, 23.0f);
+        ((void (*)(void *, f32, f32))Pane_SetPosXY)(((RotationBadge *)arg0)->unkF4, 25.0f, 23.0f);
     }
     NumberText_SetValue(*(void **)(arg0 + 0xF4), arg1, 1, 0);
-    arg0[0xFA] = arg1;
+    ((RotationBadge *)arg0)->unkFA = arg1;
 }
 
 extern "C" void RotationBadge_SetHighlighted(u8 *arg0, s32 arg1) {

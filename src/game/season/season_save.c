@@ -35,6 +35,7 @@
 #include "game/season/performance_score.h"
 #include "game/season/roster_work.h"
 #include "game/season/ui/season_change_gauge.h"
+#include "game/season/season_save_reader_data.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 /* Player record, word 0x5C: main fielding position (1 = pitcher). */
 extern void FreeAgents_ListUserPlayers(u8 *);
@@ -1757,23 +1758,23 @@ void* SeasonSaveReader_Destroy(void* arg0, int arg1) {
 
 void SeasonSaveReader_Start(u8 *arg0) {
     void *p;
-    if (*(s32 *)(arg0 + 0x44) == 0) {
+    if (((SeasonSaveReader *)arg0)->unk44 == 0) {
         *(s32 *)(arg0 + 0x3BC) = SlotSavePort_New(arg0, 1, 0);
-        if (*(s32 *)(arg0 + 0x48) == 1) {
+        if (((SeasonSaveReader *)arg0)->unk48 == 1) {
             p = Memory_New(0x119888);
             if (p != 0) {
                 p = SeasonSaveBlock_Init(p);
             }
-            *(void **)(arg0 + 0x60) = p;
+            ((SeasonSaveReader *)arg0)->unk60 = p;
         }
-    } else if (*(s32 *)(arg0 + 0x44) == 1) {
+    } else if (((SeasonSaveReader *)arg0)->unk44 == 1) {
         *(s32 *)(arg0 + 0x3BC) = SlotSavePort_New(arg0, 2, 0);
-        if (*(s32 *)(arg0 + 0x48) == 1) {
+        if (((SeasonSaveReader *)arg0)->unk48 == 1) {
             p = Memory_New(0xF2264);
             if (p != 0) {
                 p = LifeSaveBlock_Init(p);
             }
-            *(void **)(arg0 + 0x64) = p;
+            ((SeasonSaveReader *)arg0)->unk64 = p;
         }
     }
     SeasonSaveReader_SetStep(arg0, 0xD);
@@ -1919,13 +1920,13 @@ void *LifeSaveBlock_Init(u8 *arg0) {
 }
 
 void SeasonSaveReader_Release(u8 *arg0) {
-    if (*(void **)(arg0 + 0x60) != 0) {
-        SeasonSaveBlock_Destroy(*(void **)(arg0 + 0x60), 1);
-        *(void **)(arg0 + 0x60) = 0;
+    if (((SeasonSaveReader *)arg0)->unk60 != 0) {
+        SeasonSaveBlock_Destroy(((SeasonSaveReader *)arg0)->unk60, 1);
+        ((SeasonSaveReader *)arg0)->unk60 = 0;
     }
-    if (*(void **)(arg0 + 0x64) != 0) {
-        LifeSaveBlock_Destroy(*(void **)(arg0 + 0x64), 1);
-        *(void **)(arg0 + 0x64) = 0;
+    if (((SeasonSaveReader *)arg0)->unk64 != 0) {
+        LifeSaveBlock_Destroy(((SeasonSaveReader *)arg0)->unk64, 1);
+        ((SeasonSaveReader *)arg0)->unk64 = 0;
     }
 }
 
@@ -1950,20 +1951,20 @@ void *LifeSaveBlock_Destroy(void *arg0, int arg1) {
 }
 
 void SeasonSaveReader_StartSave(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x4C) = arg1;
+    ((SeasonSaveReader *)arg0)->unk4C = arg1;
     (*(s32 *)gSeasonSaveLastSlot) = arg1;
     SeasonSaveReader_SetStep(arg0, 7);
 }
 
 void SeasonSaveReader_StartLoad(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x4C) = arg1;
+    ((SeasonSaveReader *)arg0)->unk4C = arg1;
     (*(s32 *)gSeasonSaveLastSlot) = arg1;
     SeasonSaveReader_SetStep(arg0, 10);
 }
 
 void SeasonSaveReader_StartCheck(u8 *arg0, s32 arg1) {
     if (arg1 != 0) {
-        s32 state = *(s32 *)(arg0 + 0x48);
+        s32 state = ((SeasonSaveReader *)arg0)->unk48;
         if (state == 0) {
             SeasonSaveReader_SetStep(arg0, 0);
         } else if (state == 1) {
@@ -1990,7 +1991,7 @@ u8 *SeasonSaveReader_GetSeasonSummary(u8 *arg0, s32 arg1) {
 }
 
 void *SeasonSaveReader_GetSeasonBlock(void *arg0) {
-    return M2C_FIELD(arg0, void **, 0x60);
+    return ((SeasonSaveReader *)arg0)->unk60;
 }
 
 u8 *SeasonSaveReader_GetLifeSummary(u8 *arg0, s32 arg1) {
@@ -1998,7 +1999,7 @@ u8 *SeasonSaveReader_GetLifeSummary(u8 *arg0, s32 arg1) {
 }
 
 void *SeasonSaveReader_GetLifeBlock(void *arg0) {
-    return M2C_FIELD(arg0, void **, 0x64);
+    return ((SeasonSaveReader *)arg0)->unk64;
 }
 
 #pragma cplusplus on
@@ -2008,9 +2009,9 @@ extern "C" void fn_1_5F3DFC(Obj6928D8 *self) { (self->*self->m38)(); }
 void SeasonSaveReader_SetStep(void *arg0, s32 arg1) {
     Unk5F3E24_Table tbl;
     Unk5F3E24_Entry sel;
-    *(s32 *)((u8 *)arg0 + 0x5C) = arg1;
+    ((SeasonSaveReader *)arg0)->unk5C = arg1;
     tbl = (*(Unk5F3E24_Table *)gSeasonSaveReaderSteps);
-    sel = tbl.e[*(s32 *)((u8 *)arg0 + 0x5C)];
+    sel = tbl.e[((SeasonSaveReader *)arg0)->unk5C];
     SeasonSaveReader_CopyStep(arg0, &sel);
 }
 
@@ -2023,32 +2024,32 @@ void SeasonSaveReader_CopyStep(void *__restrict arg0, Unk5F3E24_Entry *__restric
 }
 
 void SeasonSaveReader_StepBeginCheck(void *arg0) {
-    ((u8 *)arg0)[0x50] = 0;
+    ((SeasonSaveReader *)arg0)->unk50 = 0;
     SeasonSaveReader_SetStep(arg0, 1);
 }
 
 void SeasonSaveReader_StepReadCheck(u8 *arg0) {
-    if (SavePort_IsBusy(*(void **)(arg0 + 0x3BC)) == 0) {
-        SlotSavePort_StartFilesCheck(*(void **)(arg0 + 0x3BC));
+    if (SavePort_IsBusy(((SeasonSaveReader *)arg0)->slotSavePort) == 0) {
+        SlotSavePort_StartFilesCheck(((SeasonSaveReader *)arg0)->slotSavePort);
         SeasonSaveReader_SetStep(arg0, 2);
     }
 }
 
 void SeasonSaveReader_StepEndCheck(u8 *arg0) {
-    switch (SavePort_GetResult(*(void **)(arg0 + 0x3BC))) {
+    switch (SavePort_GetResult(((SeasonSaveReader *)arg0)->slotSavePort)) {
     case 1:
-        if (SlotSavePort_HasAnyFile(*(void **)(arg0 + 0x3BC)) != 0) {
-            arg0[0x51] = 1;
+        if (SlotSavePort_HasAnyFile(((SeasonSaveReader *)arg0)->slotSavePort) != 0) {
+            ((SeasonSaveReader *)arg0)->unk51 = 1;
         } else {
-            arg0[0x51] = 0;
+            ((SeasonSaveReader *)arg0)->unk51 = 0;
         }
         SeasonSaveReader_UpdateSlotStates(arg0, 0);
-        arg0[0x50] = 1;
+        ((SeasonSaveReader *)arg0)->unk50 = 1;
         break;
     case 2:
-        arg0[0x51] = 0;
-        arg0[0x50] = 1;
-        arg0[0x56] = 1;
+        ((SeasonSaveReader *)arg0)->unk51 = 0;
+        ((SeasonSaveReader *)arg0)->unk50 = 1;
+        ((SeasonSaveReader *)arg0)->unk56 = 1;
         break;
     }
 }
@@ -2056,17 +2057,17 @@ void SeasonSaveReader_StepEndCheck(u8 *arg0) {
 extern void SeasonSaveReader_SetStep(void *, s32);
 void SeasonSaveReader_ClearSummaries(u8 *arg0);
 void SeasonSaveReader_StepBeginSummaries(u8 *arg0) {
-    arg0[0x50] = 0;
+    ((SeasonSaveReader *)arg0)->unk50 = 0;
     SeasonSaveReader_SetStep(arg0, 4);
 }
 
 void SeasonSaveReader_StepReadSummaries(u8 *arg0) {
-    if (SavePort_IsBusy(*(void **)(arg0 + 0x3BC)) == 0) {
+    if (SavePort_IsBusy(((SeasonSaveReader *)arg0)->slotSavePort) == 0) {
         SeasonSaveReader_ClearSummaries(arg0);
-        if (*(s32 *)(arg0 + 0x44) == 0) {
-            SlotSavePort_StartSummaryRead(*(void **)(arg0 + 0x3BC), arg0 + 0x68, arg0 + 0xC8, arg0 + 0x128, 0x60);
-        } else if (*(s32 *)(arg0 + 0x44) == 1) {
-            SlotSavePort_StartSummaryRead(*(void **)(arg0 + 0x3BC), arg0 + 0x188, arg0 + 0x244, arg0 + 0x300, 0xBC);
+        if (((SeasonSaveReader *)arg0)->unk44 == 0) {
+            SlotSavePort_StartSummaryRead(((SeasonSaveReader *)arg0)->slotSavePort, arg0 + 0x68, arg0 + 0xC8, arg0 + 0x128, 0x60);
+        } else if (((SeasonSaveReader *)arg0)->unk44 == 1) {
+            SlotSavePort_StartSummaryRead(((SeasonSaveReader *)arg0)->slotSavePort, arg0 + 0x188, arg0 + 0x244, arg0 + 0x300, 0xBC);
         }
         SeasonSaveReader_SetStep(arg0, 5);
     }
@@ -2080,43 +2081,43 @@ void SeasonSaveReader_StepEndSummaries(u8 *self) {
     void NandSavePort_StartCheck(void *);
     s32 fn_1_49718C(void *);
     s32 LifePastFile_HasOldVersion(void *);
-    switch (SavePort_GetResult(*(void **)(self + 0x3BC))) {
+    switch (SavePort_GetResult(((SeasonSaveReader *)self)->slotSavePort)) {
     case 1:
-        if (((s32 (*)())LifePastFile_HasOldVersion)(*(void **)(self + 0x3BC)) != 0) {
-            *(s32 *)(self + 0x58) = 2;
-            self[0x50] = 1;
-            self[0x56] = 0;
-            self[0x51] = 1;
+        if (((s32 (*)())LifePastFile_HasOldVersion)(((SeasonSaveReader *)self)->slotSavePort) != 0) {
+            ((SeasonSaveReader *)self)->unk58 = 2;
+            ((SeasonSaveReader *)self)->unk50 = 1;
+            ((SeasonSaveReader *)self)->unk56 = 0;
+            ((SeasonSaveReader *)self)->unk51 = 1;
         } else {
             SeasonSaveReader_UpdateSlotStates(self, 1);
-            *(s32 *)(self + 0x58) = 1;
-            self[0x50] = 1;
-            self[0x56] = 0;
-            self[0x51] = 1;
+            ((SeasonSaveReader *)self)->unk58 = 1;
+            ((SeasonSaveReader *)self)->unk50 = 1;
+            ((SeasonSaveReader *)self)->unk56 = 0;
+            ((SeasonSaveReader *)self)->unk51 = 1;
         }
-        self[0x57] = 0;
-        ((s32 (*)())NandSavePort_StartCheck)(*(void **)(self + 0x3BC));
+        ((SeasonSaveReader *)self)->unk57 = 0;
+        ((s32 (*)())NandSavePort_StartCheck)(((SeasonSaveReader *)self)->slotSavePort);
         SeasonSaveReader_SetStep(self, 6);
         break;
     case 2:
-        if (((s32 (*)())fn_1_49718C)(*(void **)(self + 0x3BC)) == 1) {
-            self[0x52] = 1;
-            self[0x53] = 1;
-            self[0x54] = 1;
-            self[0x55] = 1;
-            *(s32 *)(self + 0x58) = 1;
-            self[0x50] = 1;
-            self[0x56] = 0;
-            self[0x51] = 1;
-            self[0x57] = 1;
+        if (((s32 (*)())fn_1_49718C)(((SeasonSaveReader *)self)->slotSavePort) == 1) {
+            ((SeasonSaveReader *)self)->unk52 = 1;
+            ((SeasonSaveReader *)self)->unk53 = 1;
+            ((SeasonSaveReader *)self)->unk54 = 1;
+            ((SeasonSaveReader *)self)->unk55 = 1;
+            ((SeasonSaveReader *)self)->unk58 = 1;
+            ((SeasonSaveReader *)self)->unk50 = 1;
+            ((SeasonSaveReader *)self)->unk56 = 0;
+            ((SeasonSaveReader *)self)->unk51 = 1;
+            ((SeasonSaveReader *)self)->unk57 = 1;
         } else {
-            *(s32 *)(self + 0x58) = 2;
-            self[0x50] = 1;
-            self[0x56] = 0;
-            self[0x51] = 0;
-            self[0x57] = 0;
+            ((SeasonSaveReader *)self)->unk58 = 2;
+            ((SeasonSaveReader *)self)->unk50 = 1;
+            ((SeasonSaveReader *)self)->unk56 = 0;
+            ((SeasonSaveReader *)self)->unk51 = 0;
+            ((SeasonSaveReader *)self)->unk57 = 0;
         }
-        ((s32 (*)())NandSavePort_StartCheck)(*(void **)(self + 0x3BC));
+        ((s32 (*)())NandSavePort_StartCheck)(((SeasonSaveReader *)self)->slotSavePort);
         SeasonSaveReader_SetStep(self, 6);
         break;
     }
@@ -2126,62 +2127,62 @@ void SeasonSaveReader_StepCheckAgain(u8 *arg0) {
     extern s32 LifePastFile_HasOldVersion(void *);
     extern s32 fn_1_49718C(void *);
     extern void NandSavePort_StartCheck(void *);
-    s32 side = SavePort_GetResult(*(void **)(arg0 + 0x3BC));
-    if ((side == 2 && *(s32 *)(arg0 + 0x58) == 1) || (*(s32 *)(arg0 + 0x58) == 2 && side == 1)) {
+    s32 side = SavePort_GetResult(((SeasonSaveReader *)arg0)->slotSavePort);
+    if ((side == 2 && ((SeasonSaveReader *)arg0)->unk58 == 1) || (((SeasonSaveReader *)arg0)->unk58 == 2 && side == 1)) {
         if (side == 2) {
             SeasonSaveReader_SetStep(arg0, 5);
         } else {
             SeasonSaveReader_SetStep(arg0, 3);
         }
-        arg0[0x52] = 1;
-        arg0[0x53] = 1;
-        arg0[0x54] = 1;
-        arg0[0x55] = 1;
+        ((SeasonSaveReader *)arg0)->unk52 = 1;
+        ((SeasonSaveReader *)arg0)->unk53 = 1;
+        ((SeasonSaveReader *)arg0)->unk54 = 1;
+        ((SeasonSaveReader *)arg0)->unk55 = 1;
         (*(s32 *)gSeasonSaveLastSlot) = -1;
-        arg0[0x50] = 0;
-        arg0[0x56] = 1;
-    } else if (LifePastFile_HasOldVersion(*(void **)(arg0 + 0x3BC)) != 0) {
+        ((SeasonSaveReader *)arg0)->unk50 = 0;
+        ((SeasonSaveReader *)arg0)->unk56 = 1;
+    } else if (LifePastFile_HasOldVersion(((SeasonSaveReader *)arg0)->slotSavePort) != 0) {
         SeasonSaveReader_SetStep(arg0, 3);
-        arg0[0x52] = 1;
-        arg0[0x53] = 1;
-        arg0[0x54] = 1;
-        arg0[0x55] = 1;
+        ((SeasonSaveReader *)arg0)->unk52 = 1;
+        ((SeasonSaveReader *)arg0)->unk53 = 1;
+        ((SeasonSaveReader *)arg0)->unk54 = 1;
+        ((SeasonSaveReader *)arg0)->unk55 = 1;
         (*(s32 *)gSeasonSaveLastSlot) = -1;
-        arg0[0x50] = 0;
-        arg0[0x56] = 1;
-    } else if (fn_1_49718C(*(void **)(arg0 + 0x3BC)) == 1 && arg0[0x57] == 0) {
+        ((SeasonSaveReader *)arg0)->unk50 = 0;
+        ((SeasonSaveReader *)arg0)->unk56 = 1;
+    } else if (fn_1_49718C(((SeasonSaveReader *)arg0)->slotSavePort) == 1 && ((SeasonSaveReader *)arg0)->unk57 == 0) {
         SeasonSaveReader_SetStep(arg0, 3);
-        arg0[0x52] = 1;
-        arg0[0x53] = 1;
-        arg0[0x54] = 1;
-        arg0[0x55] = 1;
+        ((SeasonSaveReader *)arg0)->unk52 = 1;
+        ((SeasonSaveReader *)arg0)->unk53 = 1;
+        ((SeasonSaveReader *)arg0)->unk54 = 1;
+        ((SeasonSaveReader *)arg0)->unk55 = 1;
         (*(s32 *)gSeasonSaveLastSlot) = -1;
-        arg0[0x50] = 0;
-        arg0[0x56] = 1;
+        ((SeasonSaveReader *)arg0)->unk50 = 0;
+        ((SeasonSaveReader *)arg0)->unk56 = 1;
     }
-    if (SavePort_IsBusy(*(void **)(arg0 + 0x3BC)) == 0) {
-        NandSavePort_StartCheck(*(void **)(arg0 + 0x3BC));
+    if (SavePort_IsBusy(((SeasonSaveReader *)arg0)->slotSavePort) == 0) {
+        NandSavePort_StartCheck(((SeasonSaveReader *)arg0)->slotSavePort);
     }
 }
 
 void SeasonSaveReader_StepPrepareSave(u8 *arg0) {
-    s32 mode = *(s32 *)(arg0 + 0x44);
+    s32 mode = ((SeasonSaveReader *)arg0)->unk44;
     if (mode == 0) {
-        SeasonWork_FillSave(Season_GetData(), *(void **)(arg0 + 0x60));
+        SeasonWork_FillSave(Season_GetData(), ((SeasonSaveReader *)arg0)->unk60);
     } else if (mode == 1) {
-        Life_FillSaveSummary(LifeData_Get(), *(void **)(arg0 + 0x64));
+        Life_FillSaveSummary(LifeData_Get(), ((SeasonSaveReader *)arg0)->unk64);
     }
-    *(u8 *)(arg0 + 0x50) = 0;
+    ((SeasonSaveReader *)arg0)->unk50 = 0;
     SeasonSaveReader_SetStep(arg0, 8);
 }
 
 void SeasonSaveReader_StepWrite(u8 *arg0) {
-    SavePort_GetResult(*(void **)(arg0 + 0x3BC));
-    if (SavePort_IsBusy(*(void **)(arg0 + 0x3BC)) == 0) {
-        if (*(s32 *)(arg0 + 0x44) == 0) {
-            SlotSavePort_StartWrite(*(void **)(arg0 + 0x3BC), *(s32 *)(arg0 + 0x4C), (void *)(*(s32 *)(arg0 + 0x60)), 0x119888);
-        } else if (*(s32 *)(arg0 + 0x44) == 1) {
-            SlotSavePort_StartWrite(*(void **)(arg0 + 0x3BC), *(s32 *)(arg0 + 0x4C), (void *)(*(s32 *)(arg0 + 0x64)), 0xF2264);
+    SavePort_GetResult(((SeasonSaveReader *)arg0)->slotSavePort);
+    if (SavePort_IsBusy(((SeasonSaveReader *)arg0)->slotSavePort) == 0) {
+        if (((SeasonSaveReader *)arg0)->unk44 == 0) {
+            SlotSavePort_StartWrite(((SeasonSaveReader *)arg0)->slotSavePort, ((SeasonSaveReader *)arg0)->unk4C, (void *)(*(s32 *)(arg0 + 0x60)), 0x119888);
+        } else if (((SeasonSaveReader *)arg0)->unk44 == 1) {
+            SlotSavePort_StartWrite(((SeasonSaveReader *)arg0)->slotSavePort, ((SeasonSaveReader *)arg0)->unk4C, (void *)(*(s32 *)(arg0 + 0x64)), 0xF2264);
         }
         SeasonSaveReader_SetStep(arg0, 9);
     }
@@ -2231,17 +2232,17 @@ void fn_1_5F4428(u8 *arg0)
 }
 
 void SeasonSaveReader_StepBeginLoad(void *arg0) {
-    ((u8 *)arg0)[0x50] = 0;
+    ((SeasonSaveReader *)arg0)->unk50 = 0;
     SeasonSaveReader_SetStep(arg0, 0xB);
 }
 
 void SeasonSaveReader_StepRead(u8 *arg0) {
-    SavePort_GetResult(*(void **)(arg0 + 0x3BC));
-    if (SavePort_IsBusy(*(void **)(arg0 + 0x3BC)) == 0) {
-        if (*(s32 *)(arg0 + 0x44) == 0) {
-            SlotSavePort_StartRead(*(void **)(arg0 + 0x3BC), *(s32 *)(arg0 + 0x4C), (void *)(*(s32 *)(arg0 + 0x60)), 0x119888);
-        } else if (*(s32 *)(arg0 + 0x44) == 1) {
-            SlotSavePort_StartRead(*(void **)(arg0 + 0x3BC), *(s32 *)(arg0 + 0x4C), (void *)(*(s32 *)(arg0 + 0x64)), 0xF2264);
+    SavePort_GetResult(((SeasonSaveReader *)arg0)->slotSavePort);
+    if (SavePort_IsBusy(((SeasonSaveReader *)arg0)->slotSavePort) == 0) {
+        if (((SeasonSaveReader *)arg0)->unk44 == 0) {
+            SlotSavePort_StartRead(((SeasonSaveReader *)arg0)->slotSavePort, ((SeasonSaveReader *)arg0)->unk4C, (void *)(*(s32 *)(arg0 + 0x60)), 0x119888);
+        } else if (((SeasonSaveReader *)arg0)->unk44 == 1) {
+            SlotSavePort_StartRead(((SeasonSaveReader *)arg0)->slotSavePort, ((SeasonSaveReader *)arg0)->unk4C, (void *)(*(s32 *)(arg0 + 0x64)), 0xF2264);
         }
         SeasonSaveReader_SetStep(arg0, 0xC);
     }
@@ -2289,25 +2290,25 @@ void SeasonSaveReader_UpdateSlotStates(u8 *arg0, s32 arg1) {
     extern s32 SlotSavePort_GetSlotState(void *, s32);
     extern s32 SlotSavePort_GetMainFileState(void *);
     extern s32 SeasonSave_FindNewest(void *);
-    if (SlotSavePort_GetSlotState(*(void **)(arg0 + 0x3BC), 0) == 1) {
-        arg0[0x52] = 0;
+    if (SlotSavePort_GetSlotState(((SeasonSaveReader *)arg0)->slotSavePort, 0) == 1) {
+        ((SeasonSaveReader *)arg0)->unk52 = 0;
     } else {
-        arg0[0x52] = 1;
+        ((SeasonSaveReader *)arg0)->unk52 = 1;
     }
-    if (SlotSavePort_GetSlotState(*(void **)(arg0 + 0x3BC), 1) == 1) {
-        arg0[0x53] = 0;
+    if (SlotSavePort_GetSlotState(((SeasonSaveReader *)arg0)->slotSavePort, 1) == 1) {
+        ((SeasonSaveReader *)arg0)->unk53 = 0;
     } else {
-        arg0[0x53] = 1;
+        ((SeasonSaveReader *)arg0)->unk53 = 1;
     }
-    if (SlotSavePort_GetSlotState(*(void **)(arg0 + 0x3BC), 2) == 1) {
-        arg0[0x54] = 0;
+    if (SlotSavePort_GetSlotState(((SeasonSaveReader *)arg0)->slotSavePort, 2) == 1) {
+        ((SeasonSaveReader *)arg0)->unk54 = 0;
     } else {
-        arg0[0x54] = 1;
+        ((SeasonSaveReader *)arg0)->unk54 = 1;
     }
-    if (SlotSavePort_GetMainFileState(*(void **)(arg0 + 0x3BC)) == 1) {
-        arg0[0x55] = 0;
+    if (SlotSavePort_GetMainFileState(((SeasonSaveReader *)arg0)->slotSavePort) == 1) {
+        ((SeasonSaveReader *)arg0)->unk55 = 0;
     } else {
-        arg0[0x55] = 1;
+        ((SeasonSaveReader *)arg0)->unk55 = 1;
     }
     if (arg1 != 0 && (*(s32 *)gSeasonSaveLastSlot) == -1 && (arg0[0x52] != 0 || arg0[0x53] != 0 || arg0[0x54] != 0)) {
         (*(s32 *)gSeasonSaveLastSlot) = SeasonSave_FindNewest(arg0);

@@ -8,6 +8,22 @@
 #include "game/season/team_score_list.h"
 #include "game/season/trade.h"
 #include "game/season/season_dates.h"
+
+/* Life Division Winner Block: 0x24 bytes. */
+typedef struct LifeDivisionWinnerBlock {
+    /* 00 */ void *vtable;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    u8 padC[0x18];
+} LifeDivisionWinnerBlock;
+
+/* Life Wild Card Block: 0x14 bytes. */
+typedef struct LifeWildCardBlock {
+    /* 00 */ void *vtable;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    u8 padC[0x8];
+} LifeWildCardBlock;
 /* Text number lists of a shared header: every original source file in this area carries its own copy. */
 extern const u8 lbl_1_rodata_2B928[];
 #pragma cplusplus on
@@ -1226,9 +1242,9 @@ s32 *fn_1_477DDC(void *list, u32 index) {
 
 extern void *lbl_1_data_13AE94[];
 void *LifeDivisionWinnerBlock_Create(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_13AE94);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((LifeDivisionWinnerBlock *)arg0)->vtable = ((u32 *)lbl_1_data_13AE94);
+    ((LifeDivisionWinnerBlock *)arg0)->unk8 = (s32)arg0;
+    ((LifeDivisionWinnerBlock *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -1254,9 +1270,9 @@ extern "C" void *LifeDivisionWinnerBlock_Destroy(void *arg0, s32 arg1) {
 
 extern void *lbl_1_data_13AE88[];
 void *LifeWildCardBlock_Create(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_13AE88);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((LifeWildCardBlock *)arg0)->vtable = ((u32 *)lbl_1_data_13AE88);
+    ((LifeWildCardBlock *)arg0)->unk8 = (s32)arg0;
+    ((LifeWildCardBlock *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 

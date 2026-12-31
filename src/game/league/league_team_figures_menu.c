@@ -40,6 +40,72 @@
 #include "game/ui/number_text.h"
 #include "game/edit/looks_editor.h"
 #include "game/menu/keyboard.h"
+#include "game/match/match_result_data.h"
+
+/* League Day Result Menu: 0x2C20 bytes. */
+typedef struct LeagueDayResultMenu {
+    u8 pad0[0x2BE8];
+    /* 2BE8 */ void *unk2BE8;
+    u8 pad2BEC[0xC];
+    /* 2BF8 */ void *unk2BF8;
+    u8 pad2BFC[0x24];
+} LeagueDayResultMenu;
+
+/* League Team Figures Menu: 0x44B0 bytes. */
+typedef struct LeagueTeamFiguresMenu {
+    u8 pad0[0x2BA4];
+    /* 2BA4 */ void *bg;
+    /* 2BA8 */ s32 unk2BA8;
+    /* 2BAC */ s32 unk2BAC;
+    /* 2BB0 */ s32 unk2BB0;
+    /* 2BB4 */ s32 unk2BB4;
+    /* 2BB8 */ s32 unk2BB8;
+    /* 2BBC */ s32 unk2BBC;
+    /* 2BC0 */ s32 unk2BC0;
+    /* 2BC4 */ s32 unk2BC4;
+    /* 2BC8 */ s32 unk2BC8;
+    /* 2BCC */ s32 unk2BCC;
+    /* 2BD0 */ s32 unk2BD0;
+    /* 2BD4 */ s32 unk2BD4;
+    /* 2BD8 */ s32 unk2BD8;
+    /* 2BDC */ s32 unk2BDC;
+    /* 2BE0 */ s32 unk2BE0;
+    /* 2BE4 */ s32 unk2BE4;
+    /* 2BE8 */ s32 unk2BE8;
+    /* 2BEC */ s32 unk2BEC;
+    /* 2BF0 */ s32 unk2BF0;
+    /* 2BF4 */ s32 unk2BF4;
+    /* 2BF8 */ s32 unk2BF8;
+    /* 2BFC */ s32 unk2BFC;
+    /* 2C00 */ s32 unk2C00;
+    /* 2C04 */ s32 unk2C04;
+    /* 2C08 */ s32 unk2C08;
+    /* 2C0C */ s32 unk2C0C;
+    /* 2C10 */ s32 unk2C10;
+    /* 2C14 */ s32 unk2C14;
+    /* 2C18 */ s32 unk2C18;
+    /* 2C1C */ s32 unk2C1C;
+    /* 2C20 */ s32 unk2C20;
+    /* 2C24 */ s32 unk2C24;
+    /* 2C28 */ s32 unk2C28;
+    /* 2C2C */ s32 unk2C2C;
+    /* 2C30 */ s32 unk2C30;
+    /* 2C34 */ s32 unk2C34;
+    /* 2C38 */ s32 unk2C38;
+    /* 2C3C */ s32 unk2C3C;
+    /* 2C40 */ s32 unk2C40;
+    /* 2C44 */ s32 unk2C44;
+    /* 2C48 */ s32 unk2C48;
+    /* 2C4C */ s32 unk2C4C;
+    /* 2C50 */ s32 unk2C50;
+    /* 2C54 */ s32 unk2C54;
+    /* 2C58 */ s32 unk2C58;
+    /* 2C5C */ s32 unk2C5C;
+    /* 2C60 */ s32 unk2C60;
+    /* 2C64 */ s32 unk2C64;
+    /* 2C68 */ s32 unk2C68;
+    u8 pad2C6C[0x1844];
+} LeagueTeamFiguresMenu;
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
     StretchBar_LoadPictures(o, 0x945, p->a, p->b, p->c);
@@ -930,54 +996,54 @@ void *LeagueTeamFiguresMenu_Destroy(void *arg0, int arg1) {
 
 void LeagueTeamFiguresMenu_Init(void *arg0) {
     SeasonScreen_Init(arg0);
-    M2C_FIELD(arg0, s32 *, 0x2C50) = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C50 = 0;
     M2C_FIELD(arg0, s32 *, 0x2BA4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BA8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BCC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BD0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BAC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BD8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BDC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BE0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BE4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BE8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BEC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BB0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BF0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BF4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BF8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BFC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C00) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C04) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BB4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C08) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C0C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BB8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C24) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C28) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C2C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BBC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C48) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C4C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C5C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C64) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C60) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C68) = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BA8 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BC0 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BC4 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BC8 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BCC = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BD0 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BD4 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BAC = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BD8 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BDC = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BE0 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BE4 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BE8 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BEC = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BB0 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BF0 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BF4 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BF8 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BFC = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C00 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C04 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BB4 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C08 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C0C = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C10 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C14 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C18 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C1C = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BB8 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C20 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C24 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C28 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C2C = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C30 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C34 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2BBC = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C38 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C3C = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C40 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C44 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C48 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C4C = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C5C = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C64 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C60 = 0;
+    ((LeagueTeamFiguresMenu *)arg0)->unk2C68 = 0;
 }
 
 #pragma cplusplus on
@@ -1036,7 +1102,7 @@ void LeagueTeamFiguresMenu_Build(void *arg0) {
     LeagueTeamFiguresMenu_FillFigures(arg0);
     LeagueTeamFiguresMenu_BuildTabButtons(arg0);
     LeagueTeamFiguresMenu_BuildTable(arg0);
-    LeagueTeamFiguresMenu_ShowPage(arg0, *(s32 *)((u8 *)arg0 + 0x2C58));
+    LeagueTeamFiguresMenu_ShowPage(arg0, ((LeagueTeamFiguresMenu *)arg0)->unk2C58);
 }
 
 #pragma dont_inline on
@@ -1048,12 +1114,12 @@ void LeagueTeamFiguresMenu_Update(void *arg0) {
 
 void LeagueTeamFiguresMenu_UpdateTabInput(void *arg0) {
     if (Input_IsNextTabPressed(0) != 0 || Input_IsPreviousTabPressed(0) != 0) {
-        if (*(s32 *)((u8 *)arg0 + 0x2C58) == 0) {
-            *(s32 *)((u8 *)arg0 + 0x2C58) = 1;
+        if (((LeagueTeamFiguresMenu *)arg0)->unk2C58 == 0) {
+            ((LeagueTeamFiguresMenu *)arg0)->unk2C58 = 1;
         } else {
-            *(s32 *)((u8 *)arg0 + 0x2C58) = 0;
+            ((LeagueTeamFiguresMenu *)arg0)->unk2C58 = 0;
         }
-        LeagueTeamFiguresMenu_ShowPage(arg0, *(s32 *)((u8 *)arg0 + 0x2C58));
+        LeagueTeamFiguresMenu_ShowPage(arg0, ((LeagueTeamFiguresMenu *)arg0)->unk2C58);
         Sound_PlayEffect(Engine_GetSound(), 0x100A);
     }
 }
@@ -1074,7 +1140,7 @@ void LeagueTeamFiguresMenu_FillFigures(void *arg0) {
         q += 0xC20;
     }
     if (Input_GetControllerType(0) == 1) {
-        *(s32 *)((u8 *)arg0 + 0x2C54) = 1;
+        ((LeagueTeamFiguresMenu *)arg0)->unk2C54 = 1;
     }
 }
 
@@ -1141,10 +1207,10 @@ void LeagueTeamFiguresMenu_BuildTable(void *arg0)
 
     LeagueTableMenu_GetPartPosition(a, (s32)arg0, 2);
     LeagueTableMenu_GetPartPosition(b, (s32)arg0, 3);
-    ((Obj3A5F58 *)arg0)->bg = LeagueTableHeader_New((s32)h, -1, -1);
-    Pane_SetRoot(((Obj3A5F58 *)arg0)->bg, 0);
+    ((LeagueTeamFiguresMenu *)arg0)->bg = LeagueTableHeader_New((s32)h, -1, -1);
+    Pane_SetRoot(((LeagueTeamFiguresMenu *)arg0)->bg, 0);
     LeagueTableMenu_GetPartPosition(c, (s32)arg0, 0);
-    Pane_SetPos(((Obj3A5F58 *)arg0)->bg, c);
+    Pane_SetPos(((LeagueTeamFiguresMenu *)arg0)->bg, c);
     for (i = 0; i < ((s32 (*)(void))League_GetTeamCount)(); i++) {
         ((Obj3A5F58 *)arg0)->row[i] = LeagueTableRowHead_New((s32)h, -1, 0x2C, 0);
         Pane_SetRoot(((Obj3A5F58 *)arg0)->row[i], 0);
@@ -1527,7 +1593,7 @@ void LeagueMatchResult_Init(u8 *arg0) {
 }
 
 void MatchResult_SetExtraNumber(u8 *arg0, u8 arg1) {
-    arg0[0x31D0] = arg1;
+    ((MatchResult *)arg0)->unk31D0 = arg1;
 }
 
 extern void MatchResult_Release(void);
@@ -1642,10 +1708,10 @@ void LeagueDayResultMenu_Build(u8 *arg0) {
     LeagueMainMenu_BuildMatchCards(arg0);
     LeagueMainMenu_BuildRanking(arg0);
     SeasonLayout_GetPicturePosition(v, 0x93E, lbl_1_data_12C1B8);
-    Pane_SetPos(*(void **)(arg0 + 0x2BE8), v);
+    Pane_SetPos(((LeagueDayResultMenu *)arg0)->unk2BE8, v);
     SeasonLayout_GetPicturePosition(w, 0x93E, lbl_1_data_12C1BC);
-    Pane_SetPos(*(void **)(arg0 + 0x2BF8), w);
-    LeagueMatchList_SetKind(*(void **)(arg0 + 0x2BE8), 1);
+    Pane_SetPos(((LeagueDayResultMenu *)arg0)->unk2BF8, w);
+    LeagueMatchList_SetKind(((LeagueDayResultMenu *)arg0)->unk2BE8, 1);
     if (League_IsSkipping() != 0) {
         LeagueAutoPress_Start(arg0 + 0x2BA4);
         LeagueInput_SetWait(LeagueAutoPress_GetPort((int *)(arg0 + 0x2BA4)), 0x1E);

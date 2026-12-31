@@ -55,6 +55,55 @@
 #include "game/season/season_save.h"
 #include "game/season/ui/offer_dialog.h"
 
+/* Dream Draft Menu: 0x4050 bytes. */
+typedef struct DreamDraftMenu {
+    u8 pad0[0x2BA4];
+    /* 2BA4 */ u8 unk2BA4;
+    u8 pad2BA5[0x3];
+    /* 2BA8 */ s32 unk2BA8;
+    /* 2BAC */ s32 unk2BAC;
+    /* 2BB0 */ s32 unk2BB0;
+    u8 pad2BB4[0x4];
+    /* 2BB8 */ s32 unk2BB8;
+    /* 2BBC */ s32 unk2BBC;
+    /* 2BC0 */ s32 unk2BC0;
+    /* 2BC4 */ s32 unk2BC4;
+    u8 pad2BC8[0x8];
+    /* 2BD0 */ u8 unk2BD0;
+    /* 2BD1 */ u8 unk2BD1;
+    /* 2BD2 */ u8 unk2BD2;
+    u8 pad2BD3[0x1];
+    /* 2BD4 */ void *unk2BD4;
+    /* 2BD8 */ s32 unk2BD8;
+    u8 pad2BDC[0x4];
+    /* 2BE0 */ s32 unk2BE0;
+    /* 2BE4 */ s32 unk2BE4;
+    /* 2BE8 */ s32 unk2BE8;
+    u8 pad2BEC[0x12C];
+    /* 2D18 */ s32 unk2D18;
+    /* 2D1C */ s32 unk2D1C;
+    /* 2D20 */ s32 unk2D20;
+    u8 pad2D24[0x258];
+    /* 2F7C */ void *unk2F7C;
+    /* 2F80 */ void *unk2F80;
+    /* 2F84 */ void *unk2F84;
+    /* 2F88 */ void *unk2F88;
+    /* 2F8C */ s32 unk2F8C;
+    /* 2F90 */ void *unk2F90;
+    u8 pad2F94[0xC];
+    /* 2FA0 */ void *unk2FA0;
+    u8 pad2FA4[0x4B4];
+    /* 3458 */ void *unk3458;
+    /* 345C */ void *unk345C;
+    /* 3460 */ void *unk3460;
+    u8 pad3464[0xBC0];
+    /* 4024 */ void *unk4024;
+    u8 pad4028[0x14];
+    /* 403C */ void *unk403C;
+    /* 4040 */ void *unk4040;
+    u8 pad4044[0xC];
+} DreamDraftMenu;
+
 typedef void (*MenuCallback)(void);
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
@@ -1043,7 +1092,7 @@ void DreamDraftMenu_Build(u8 *self) {
     PTR(0x2BD4) = Season_GetUserTeam();
     INT(0x2BC4) = Roster_GetTeamSize((void *)0x20, 0x2C);
     PTR(0x2BB4) = (void *)Season_GetTeamList();
-    if (self[0x2BA4]) {
+    if (((DreamDraftMenu *)self)->unk2BA4) {
         u32 i;
         draftRound669520 = draftRounds669520;
         for (i = 0; i < (u32)INT(0x2BBC); i++) {
@@ -1198,10 +1247,10 @@ void DreamDraftMenu_WaitContinueAnswer(u8 *arg0);
 void DreamDraftMenu_SetStep(void *arg0, s32 arg1) {
     Unk6675DC tbl;
     Unk6675DCEntry sel;
-    M2C_FIELD(arg0, s32 *, 0x2BE4) = M2C_FIELD(arg0, s32 *, 0x2BE0);
-    M2C_FIELD(arg0, s32 *, 0x2BE0) = arg1;
+    ((DreamDraftMenu *)arg0)->unk2BE4 = ((DreamDraftMenu *)arg0)->unk2BE0;
+    ((DreamDraftMenu *)arg0)->unk2BE0 = arg1;
     tbl = (*(Unk6675DC *)lbl_1_rodata_40890);
-    sel = tbl.e[M2C_FIELD(arg0, s32 *, 0x2BE0)];
+    sel = tbl.e[((DreamDraftMenu *)arg0)->unk2BE0];
     DreamDraftMenu_CopyStep(arg0, &sel);
 }
 
@@ -1227,15 +1276,15 @@ void DreamDraftMenu_UpdateOptions(u8 *self) {
     void DreamDraftMenu_ShowPlayer(void *arg0);
     u8 DreamDraftTeam_GetPitcherCount(void* arg0);
     s32 flag = 0;
-    CursorFrame_SetStill((void *)(*(s32 *)(self + 0x2D1C)), 1);
-    TeamPicker_SetInactive(*(void **)(self + 0x345C), 1);
-    TeamPicker_SetInactive(*(void **)(self + 0x3460), 1);
-    CursorFrame_SetStill((void *)(*(s32 *)(self + 0x2D20)), 0);
-    ((s32 (*)())PlayerCard_SetVisible)(*(void **)(self + 0x3458), 0);
-    ((s32 (*)())PlayerCard_SetInputLocked)(*(void **)(self + 0x3458), 1);
-    if (self[0x2BD2] != 0) {
-        *(s32 *)(self + 0x2BB8) = 2;
-        ((void (*)(void *, void *))Pane_SetPos)(*(void **)(self + 0x2D20), ((void *(*)(void *))Pane_GetPos)(*(void **)(self + 0x4024)));
+    CursorFrame_SetStill((void *)(((DreamDraftMenu *)self)->unk2D1C), 1);
+    TeamPicker_SetInactive(((DreamDraftMenu *)self)->unk345C, 1);
+    TeamPicker_SetInactive(((DreamDraftMenu *)self)->unk3460, 1);
+    CursorFrame_SetStill((void *)(((DreamDraftMenu *)self)->unk2D20), 0);
+    ((s32 (*)())PlayerCard_SetVisible)(((DreamDraftMenu *)self)->unk3458, 0);
+    ((s32 (*)())PlayerCard_SetInputLocked)(((DreamDraftMenu *)self)->unk3458, 1);
+    if (((DreamDraftMenu *)self)->unk2BD2 != 0) {
+        ((DreamDraftMenu *)self)->unk2BB8 = 2;
+        ((void (*)(void *, void *))Pane_SetPos)(*(void **)(self + 0x2D20), ((void *(*)(void *))Pane_GetPos)(((DreamDraftMenu *)self)->unk4024));
         flag = 1;
     }
     if (Input_IsAcceptPressed(0)) {
@@ -1244,12 +1293,12 @@ void DreamDraftMenu_UpdateOptions(u8 *self) {
     }
     if (flag) {
         s32 i;
-        CursorFrame_SetStill((void *)(*(s32 *)(self + 0x2D20)), 1);
+        CursorFrame_SetStill((void *)(((DreamDraftMenu *)self)->unk2D20), 1);
         for (i = 0; i < 4; i++) {
-            if (i != *(s32 *)(self + 0x2BB8)) a66767C(((S66767C *)self)->o[i], 1);
+            if (i != ((DreamDraftMenu *)self)->unk2BB8) a66767C(((S66767C *)self)->o[i], 1);
         }
-        DreamDraftMenu_SetStep(self, *(s32 *)(self + 0x2BB8) + 1);
-        switch (*(s32 *)(self + 0x2BE0)) {
+        DreamDraftMenu_SetStep(self, ((DreamDraftMenu *)self)->unk2BB8 + 1);
+        switch (((DreamDraftMenu *)self)->unk2BE0) {
         case 4:
             YesNoWindow_SetText(*(void **)(self + 0x2F8C), Text_GetSeasonText(0x11, 2), 1, 1, 0x19);
             YesNoWindow_Open(*(void **)(self + 0x2F8C), 1, 1);
@@ -1257,16 +1306,16 @@ void DreamDraftMenu_UpdateOptions(u8 *self) {
         case 1:
         case 3:
             DreamDraftMenu_FillPlayers(self, (s32)*(void **)(self + 0x2BE0));
-            ScrollList_SetIndex(*(void **)(self + 0x2FA0), 0, 1, 1);
+            ScrollList_SetIndex(((DreamDraftMenu *)self)->unk2FA0, 0, 1, 1);
             DreamDraftMenu_ShowPlayer(self);
             break;
         }
     } else if (Input_IsCancelPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        CursorFrame_SetStill((void *)(*(s32 *)(self + 0x2D20)), 1);
+        CursorFrame_SetStill((void *)(((DreamDraftMenu *)self)->unk2D20), 1);
         if (DreamDraftTeam_GetPitcherCount(draftTeams666FDC) >= 1 && DreamDraftTeam_GetFielderCount(draftTeams666FDC) >= 9) {
             YesNoWindow_SetText(*(void **)(self + 0x2F8C), Text_GetSeasonText(0x11, 6), 1, 1, 0x19);
-            self[0x2BA4] = 1;
+            ((DreamDraftMenu *)self)->unk2BA4 = 1;
             DreamDraftMenu_SetStep(self, 0xB);
         } else {
             YesNoWindow_SetText(*(void **)(self + 0x2F8C), Text_GetSeasonText(0x11, 1), 1, 1, 0x19);
@@ -1274,12 +1323,12 @@ void DreamDraftMenu_UpdateOptions(u8 *self) {
         }
         YesNoWindow_Open(*(void **)(self + 0x2F8C), 1, 1);
     } else if (Input_IsLeftPressed(0)) {
-        if (--*(s32 *)(self + 0x2BB8) < 0) *(s32 *)(self + 0x2BB8) = 3;
-        ((void (*)(void *, void *))Pane_SetPos)(*(void **)(self + 0x2D20), ((void *(*)(void *))Pane_GetPos)(((void **)(self + 0x401C))[*(s32 *)(self + 0x2BB8)]));
+        if (--((DreamDraftMenu *)self)->unk2BB8 < 0) ((DreamDraftMenu *)self)->unk2BB8 = 3;
+        ((void (*)(void *, void *))Pane_SetPos)(*(void **)(self + 0x2D20), ((void *(*)(void *))Pane_GetPos)(((void **)(self + 0x401C))[((DreamDraftMenu *)self)->unk2BB8]));
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsRightPressed(0)) {
-        if (++*(s32 *)(self + 0x2BB8) == 4) *(s32 *)(self + 0x2BB8) = 0;
-        ((void (*)(void *, void *))Pane_SetPos)(*(void **)(self + 0x2D20), ((void *(*)(void *))Pane_GetPos)(((void **)(self + 0x401C))[*(s32 *)(self + 0x2BB8)]));
+        if (++((DreamDraftMenu *)self)->unk2BB8 == 4) ((DreamDraftMenu *)self)->unk2BB8 = 0;
+        ((void (*)(void *, void *))Pane_SetPos)(*(void **)(self + 0x2D20), ((void *(*)(void *))Pane_GetPos)(((void **)(self + 0x401C))[((DreamDraftMenu *)self)->unk2BB8]));
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDeletePressed(0)) {
         DreamDraftMenu_SetStep(self, 6);
@@ -1338,7 +1387,7 @@ void DreamDraftMenu_UpdatePlayers(u8 *arg0) {
         }
     } else if (Input_IsCancelPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        if (*(u8 *)(arg0 + 0x2BD2) != 0) {
+        if (((DreamDraftMenu *)arg0)->unk2BD2 != 0) {
             p = Text_GetSeasonText(0x11, 6);
             YesNoWindow_SetText(P(0x2F8C), p, 1, 1, 0x19);
             YesNoWindow_Open(P(0x2F8C), 1, 1);
@@ -1374,12 +1423,12 @@ void DreamDraftMenu_UpdatePlayers(u8 *arg0) {
 /* Tells whether the user can pick the player under the cursor, and says why not. */
 s32 DreamDraftMenu_CanPickPlayer(u8 *p) {
     s32 ok = 0;
-    s32 team = *(s32 *)(p + 0x2BD8);
+    s32 team = ((DreamDraftMenu *)p)->unk2BD8;
     s32 *tbl;
     u32 idx;
     if (team > 0x20) return 0;
     tbl = (s32 *)DreamDraftMenu_GetTeamTable(p, team);
-    idx = ScrollListBase_GetIndex(*(void **)(p + 0x2FA0));
+    idx = ScrollListBase_GetIndex(((DreamDraftMenu *)p)->unk2FA0);
     if (idx < (u32)Roster_GetTeamSize((void *)team, 0x2C) && tbl[idx] == 0x2C) {
         u16 id = fn_1_107A00((void *)team, idx, 0x2C);
         if (id != 0) {
@@ -1387,15 +1436,15 @@ s32 DreamDraftMenu_CanPickPlayer(u8 *p) {
                 if (DreamDraftTeam_CanPickPitcher(draftTeams666FDC, (u8)draftRounds669520) != 0) {
                     ok = 1;
                 } else {
-                    MessageWindow_SetText(*(void **)(p + 0x2F90), Text_GetSeasonText(0x11, 4), 1);
-                    MessageWindow_Open(*(void **)(p + 0x2F90), 1, 1);
+                    MessageWindow_SetText(((DreamDraftMenu *)p)->unk2F90, Text_GetSeasonText(0x11, 4), 1);
+                    MessageWindow_Open(((DreamDraftMenu *)p)->unk2F90, 1, 1);
                 }
             } else {
                 if (DreamDraftTeam_CanPickFielder(draftTeams666FDC, (u8)draftRounds669520) != 0) {
                     ok = 1;
                 } else {
-                    MessageWindow_SetText(*(void **)(p + 0x2F90), Text_GetSeasonText(0x11, 5), 1);
-                    MessageWindow_Open(*(void **)(p + 0x2F90), 1, 1);
+                    MessageWindow_SetText(((DreamDraftMenu *)p)->unk2F90, Text_GetSeasonText(0x11, 5), 1);
+                    MessageWindow_Open(((DreamDraftMenu *)p)->unk2F90, 1, 1);
                 }
             }
         }
@@ -1413,13 +1462,13 @@ u8 DreamDraftTeam_GetFielderCount(void *arg0) { return *((u8 *)arg0 + 0x55); }
 extern void DreamDraftMenu_AssignPlayers(u8 *self);
 /* Waits for a notice to close; when the draft is over hands out the players and leaves. */
 void DreamDraftMenu_WaitNotice(u8 *arg0) {
-    if (Window_IsMoving(*(void **)(arg0 + 0x2F90)) == 0) {
-        if (*(u8 *)(arg0 + 0x2BA4) != 0) {
+    if (Window_IsMoving(((DreamDraftMenu *)arg0)->unk2F90) == 0) {
+        if (((DreamDraftMenu *)arg0)->unk2BA4 != 0) {
             DreamDraftMenu_AssignPlayers(arg0);
             DreamDraftMenu_FreeDraft();
             SeasonScreen_FinishWithSound(arg0, 1, 0);
         } else {
-            DreamDraftMenu_SetStep(arg0, *(s32 *)(arg0 + 0x2BE4));
+            DreamDraftMenu_SetStep(arg0, ((DreamDraftMenu *)arg0)->unk2BE4);
         }
     }
 }
@@ -1429,17 +1478,17 @@ extern void DreamDraftMenu_DrawTotals(u8 *);
 #pragma cplusplus on
 /* Waits for the answer to "Pick this player?" and gives him to the user's team. */
 extern "C" void DreamDraftMenu_WaitPickAnswer(u8 *arg0) {
-    if (YesNoWindow_IsWaiting((void *)(*(s32 *)(arg0 + 0x2F8C))) == 0) {
-        if (YesNoWindow_IsCancelled((void *)(*(s32 *)(arg0 + 0x2F8C))) != 0) {
+    if (YesNoWindow_IsWaiting((void *)(((DreamDraftMenu *)arg0)->unk2F8C)) == 0) {
+        if (YesNoWindow_IsCancelled((void *)(((DreamDraftMenu *)arg0)->unk2F8C)) != 0) {
             DreamDraftMenu_SetStep(arg0, 1);
-        } else if (YesNoWindow_ReadAnswer((void *)(*(s32 *)(arg0 + 0x2F8C))) != 0) {
+        } else if (YesNoWindow_ReadAnswer((void *)(((DreamDraftMenu *)arg0)->unk2F8C)) != 0) {
             s32 i = ((s32 (*)(s32))ScrollListBase_GetIndex)(*(s32 *)(arg0 + 0x2FA0));
             u16 v = ((u16 *)(arg0 + 0x2BEC))[i];
-            DreamDraftMenu_MarkPicked(arg0, *(s32 *)(arg0 + 0x2BD8), *(s32 *)(arg0 + 0x2BD4), (u16)i);
+            DreamDraftMenu_MarkPicked(arg0, ((DreamDraftMenu *)arg0)->unk2BD8, *(s32 *)(arg0 + 0x2BD4), (u16)i);
             DreamDraftTeam_AddPick(draftTeams666FDC, v);
             DreamDraftPool_RemovePlayer(v);
             DreamDraftMenu_DrawTotals(arg0);
-            *(s32 *)(arg0 + 0x2BC0) = 1;
+            ((DreamDraftMenu *)arg0)->unk2BC0 = 1;
             Window_StartOpening((void *)(*(s32 *)(arg0 + 0x4040)));
             (*(VObj667EE4 **)(arg0 + 0x2F94))->vf10(1);
             DreamDraftMenu_SetStep(arg0, 8);
@@ -1467,7 +1516,7 @@ u8 *DreamDraftMenu_GetTeamTable(void *arg0, s32 arg1) {
 #pragma function_align 4
 /* Gives the players a team has picked so far. */
 void *DreamDraftMenu_GetTeamPicks(u8 *arg0, s32 arg1) {
-    u32 n = *(u32 *)(arg0 + 0x2BBC);
+    u32 n = (u32)((DreamDraftMenu *)arg0)->unk2BBC;
     s32 *p = lbl_1_bss_228C8[0];
     u32 i;
     for (i = 0; i < n; i++) {
@@ -1487,13 +1536,13 @@ s32 DreamDraftTeam_GetPicks(s32 arg0) {
 void DreamDraftMenu_DrawTotals(u8 *arg0) {
     s32 r;
     DreamDraftMenu_DrawRound(arg0);
-    *(s32 *)(arg0 + 0x2BA8) = DreamDraftTeam_GetPitcherCount(draftTeams666FDC);
-    NumberText_SetValue(*(void **)(arg0 + 0x2F84), *(s32 *)(arg0 + 0x2BA8), 1, 0);
-    *(s32 *)(arg0 + 0x2BAC) = DreamDraftTeam_GetFielderCount(draftTeams666FDC);
-    NumberText_SetValue(*(void **)(arg0 + 0x2F80), *(s32 *)(arg0 + 0x2BAC), 1, 0);
+    ((DreamDraftMenu *)arg0)->unk2BA8 = DreamDraftTeam_GetPitcherCount(draftTeams666FDC);
+    NumberText_SetValue(((DreamDraftMenu *)arg0)->unk2F84, ((DreamDraftMenu *)arg0)->unk2BA8, 1, 0);
+    ((DreamDraftMenu *)arg0)->unk2BAC = DreamDraftTeam_GetFielderCount(draftTeams666FDC);
+    NumberText_SetValue(((DreamDraftMenu *)arg0)->unk2F80, ((DreamDraftMenu *)arg0)->unk2BAC, 1, 0);
     r = DreamDraftTeam_CalcPayroll(draftTeams666FDC);
-    *(s32 *)(arg0 + 0x2BB0) = r;
-    NumberText_SetValue(*(void **)(arg0 + 0x2F88), r, 1, 0);
+    ((DreamDraftMenu *)arg0)->unk2BB0 = r;
+    NumberText_SetValue(((DreamDraftMenu *)arg0)->unk2F88, r, 1, 0);
 }
 
 #pragma cplusplus on
@@ -1501,22 +1550,22 @@ void DreamDraftMenu_DrawTotals(u8 *arg0) {
 extern "C" void DreamDraftMenu_WaitAutoAnswer(u8 *arg0) {
     s32 i;
     u8 *q;
-    if (YesNoWindow_IsWaiting((void *)(*(s32 *)(arg0 + 0x2F8C))) == 0) {
-        if (YesNoWindow_IsCancelled((void *)(*(s32 *)(arg0 + 0x2F8C))) != 0) {
+    if (YesNoWindow_IsWaiting((void *)(((DreamDraftMenu *)arg0)->unk2F8C)) == 0) {
+        if (YesNoWindow_IsCancelled((void *)(((DreamDraftMenu *)arg0)->unk2F8C)) != 0) {
             q = arg0;
             for (i = 0; i < 4; i++) {
                 (*(VObj668144 **)(q + 0x402C))->vf10(0);
                 q += 4;
             }
             DreamDraftMenu_SetStep(arg0, 0);
-        } else if (YesNoWindow_ReadAnswer((void *)(*(s32 *)(arg0 + 0x2F8C))) != 0) {
-            *(u8 *)(arg0 + 0x2BD0) = 1;
-            *(s32 *)(arg0 + 0x2BC0) = 0;
+        } else if (YesNoWindow_ReadAnswer((void *)(((DreamDraftMenu *)arg0)->unk2F8C)) != 0) {
+            ((DreamDraftMenu *)arg0)->unk2BD0 = 1;
+            ((DreamDraftMenu *)arg0)->unk2BC0 = 0;
             Window_StartOpening((void *)(*(s32 *)(arg0 + 0x4040)));
             (*(VObj668144 **)(arg0 + 0x2F94))->vf10(1);
             DreamDraftMenu_SetStep(arg0, 8);
         } else {
-            *(u8 *)(arg0 + 0x2BD0) = 0;
+            ((DreamDraftMenu *)arg0)->unk2BD0 = 0;
             q = arg0;
             for (i = 0; i < 4; i++) {
                 (*(VObj668144 **)(q + 0x402C))->vf10(0);
@@ -1533,12 +1582,12 @@ extern "C" void DreamDraftMenu_SetSearchCount(void *arg0, s32 arg1);
 #pragma dont_inline on
 /* Opens the player search with the players nobody has picked yet. */
 extern "C" void DreamDraftMenu_OpenSearch(u8 *p) {
-    u16 *list = (u16 *)Memory_NewArray((*(s32 *)(p + 0x2BC4) + (*(s32 *)(p + 0x2BBC) - 1) * 0x2C) * 2);
+    u16 *list = (u16 *)Memory_NewArray((((DreamDraftMenu *)p)->unk2BC4 + (((DreamDraftMenu *)p)->unk2BBC - 1) * 0x2C) * 2);
     s32 count = 0;
     s32 i;
     SeasonTradeState_Open();
     SearchSession_SetMode((u8 *)SeasonTradeState_GetSearch(), 4);
-    for (i = 0; i < *(s32 *)(p + 0x2BBC); i++) {
+    for (i = 0; i < ((DreamDraftMenu *)p)->unk2BBC; i++) {
         s32 team = lbl_1_bss_228C8[0][i];
         u32 n = Roster_GetTeamSize((void *)team, 0x2C);
         s32 *tbl = (s32 *)DreamDraftMenu_GetTeamTable(p, team);
@@ -1572,13 +1621,13 @@ void DreamDraftMenu_SetSearchList(void *arg0, void *arg1) {
 
 /* Waits for the team bar to stop and fills the list with the players of the new team. */
 void DreamDraftMenu_WaitTeamChange(u8 *arg0) {
-    if (TeamPicker_IsMoving(*(void **)(arg0 + *(s32 *)(arg0 + 0x2D18) * 4 + 0x345C)) == 0) {
-        *(void **)(arg0 + *(s32 *)(arg0 + 0x2D18) * 4 + 0x2BD8) = (void *)SeasonTeamPicker_GetTeam(*(void **)(arg0 + *(s32 *)(arg0 + 0x2D18) * 4 + 0x345C));
-        DreamDraftMenu_FillPlayers(arg0, *(s32 *)(arg0 + 0x2BE4));
-        ScrollList_SetCursorStill(*(void **)(arg0 + 0x2FA0), 0);
-        ScrollList_SetIndex(*(void **)(arg0 + 0x2FA0), 0, 1, 1);
+    if (TeamPicker_IsMoving(*(void **)(arg0 + ((DreamDraftMenu *)arg0)->unk2D18 * 4 + 0x345C)) == 0) {
+        *(void **)(arg0 + ((DreamDraftMenu *)arg0)->unk2D18 * 4 + 0x2BD8) = (void *)SeasonTeamPicker_GetTeam(*(void **)(arg0 + ((DreamDraftMenu *)arg0)->unk2D18 * 4 + 0x345C));
+        DreamDraftMenu_FillPlayers(arg0, ((DreamDraftMenu *)arg0)->unk2BE4);
+        ScrollList_SetCursorStill(((DreamDraftMenu *)arg0)->unk2FA0, 0);
+        ScrollList_SetIndex(((DreamDraftMenu *)arg0)->unk2FA0, 0, 1, 1);
         DreamDraftMenu_ShowPlayer(arg0);
-        DreamDraftMenu_SetStep(arg0, *(s32 *)(arg0 + 0x2BE4));
+        DreamDraftMenu_SetStep(arg0, ((DreamDraftMenu *)arg0)->unk2BE4);
     }
 }
 
@@ -1662,69 +1711,69 @@ extern "C" void DreamDraftMenu_RunRound(u8 *self)
 {
     s32 n;
     if ((*(M6684B8 **)(self + 0x4040))->v5C()) {
-        fn_1_57139C(*(void **)(self + 0x4040), self[0x2BD1]);
+        fn_1_57139C(((DreamDraftMenu *)self)->unk4040, ((DreamDraftMenu *)self)->unk2BD1);
     } else {
         return;
     }
-    if (Input_IsCancelPressed(0) != 0 && self[0x2BD0] != 0 && self[0x2BD1] == 0 && self[0x2BA4] == 0) {
+    if (Input_IsCancelPressed(0) != 0 && ((DreamDraftMenu *)self)->unk2BD0 != 0 && ((DreamDraftMenu *)self)->unk2BD1 == 0 && ((DreamDraftMenu *)self)->unk2BA4 == 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        self[0x2BD1] = 1;
+        ((DreamDraftMenu *)self)->unk2BD1 = 1;
     }
-    if (*(s32 *)(self + 0x2BC0) < *(s32 *)(self + 0x2BBC) - 1) {
+    if (((DreamDraftMenu *)self)->unk2BC0 < ((DreamDraftMenu *)self)->unk2BBC - 1) {
         s32 id;
-        if (draftRound669520 >= (draftShort666FDC != 0 ? 0xA : 0x18) || (self[0x2BD0] != 0 && *(s32 *)(self + 0x2BC0) == 0)) {
+        if (draftRound669520 >= (draftShort666FDC != 0 ? 0xA : 0x18) || (((DreamDraftMenu *)self)->unk2BD0 != 0 && ((DreamDraftMenu *)self)->unk2BC0 == 0)) {
             void *p = RosterPlan_GetShared();
             RosterPlan_Reset(p);
-            RosterPlan_AddPlayers(p, (u16 *)(DreamDraftTeam_GetPicks((s32)(draftTeams666FDC + *(s32 *)(self + 0x2BC0) * 0x5C))));
-            fn_1_668920(p, lbl_1_bss_228C8[0][*(s32 *)(self + 0x2BC0)]);
-            fn_1_668928((u8 *)p, DreamDraftTeam_GetFielderQuota(draftTeams666FDC + *(s32 *)(self + 0x2BC0) * 0x5C));
-            fn_1_668938((u8 *)p, DreamDraftTeam_GetPitcherQuota(draftTeams666FDC + *(s32 *)(self + 0x2BC0) * 0x5C));
+            RosterPlan_AddPlayers(p, (u16 *)(DreamDraftTeam_GetPicks((s32)(draftTeams666FDC + ((DreamDraftMenu *)self)->unk2BC0 * 0x5C))));
+            fn_1_668920(p, lbl_1_bss_228C8[0][((DreamDraftMenu *)self)->unk2BC0]);
+            fn_1_668928((u8 *)p, DreamDraftTeam_GetFielderQuota(draftTeams666FDC + ((DreamDraftMenu *)self)->unk2BC0 * 0x5C));
+            fn_1_668938((u8 *)p, DreamDraftTeam_GetPitcherQuota(draftTeams666FDC + ((DreamDraftMenu *)self)->unk2BC0 * 0x5C));
             DreamDraftMenu_SplitPicks(self);
             RosterPlan_AssignRoles(p, 0, 1);
         }
         if (draftShort666FDC != 0) {
-            id = DreamDraftPool_PickForShortRound(lbl_1_bss_228C8[0][*(s32 *)(self + 0x2BC0)], draftRound669520);
+            id = DreamDraftPool_PickForShortRound(lbl_1_bss_228C8[0][((DreamDraftMenu *)self)->unk2BC0], draftRound669520);
         } else {
-            id = DreamDraftPool_PickForRound(lbl_1_bss_228C8[0][*(s32 *)(self + 0x2BC0)], draftRound669520);
+            id = DreamDraftPool_PickForRound(lbl_1_bss_228C8[0][((DreamDraftMenu *)self)->unk2BC0], draftRound669520);
         }
-        DreamDraftTeam_AddPick(draftTeams666FDC + *(s32 *)(self + 0x2BC0) * 0x5C, id);
+        DreamDraftTeam_AddPick(draftTeams666FDC + ((DreamDraftMenu *)self)->unk2BC0 * 0x5C, id);
         n = (u16)Roster_FindPlayerSlotIndex(id);
-        DreamDraftMenu_MarkPicked(self, ((T6684B8 *)Season_GetMode())->v24(id), lbl_1_bss_228C8[0][*(s32 *)(self + 0x2BC0)], n);
-        DreamDraftMenu_FillPlayers(self, *(s32 *)(self + 0x2BE8));
-        DreamDraftWindow_ShowPickedPlayer(*(void **)(self + 0x4040), id);
-        DreamDraftWindow_ShowPickingTeam(*(void **)(self + 0x4040), lbl_1_bss_228C8[0][*(s32 *)(self + 0x2BC0)]);
-        (*(s32 *)(self + 0x2BC0))++;
+        DreamDraftMenu_MarkPicked(self, ((T6684B8 *)Season_GetMode())->v24(id), lbl_1_bss_228C8[0][((DreamDraftMenu *)self)->unk2BC0], n);
+        DreamDraftMenu_FillPlayers(self, ((DreamDraftMenu *)self)->unk2BE8);
+        DreamDraftWindow_ShowPickedPlayer(((DreamDraftMenu *)self)->unk4040, id);
+        DreamDraftWindow_ShowPickingTeam(((DreamDraftMenu *)self)->unk4040, lbl_1_bss_228C8[0][((DreamDraftMenu *)self)->unk2BC0]);
+        (((DreamDraftMenu *)self)->unk2BC0)++;
         return;
     }
-    self[0x2BD2] = ++draftRound669520 >= draftRounds669520;
+    ((DreamDraftMenu *)self)->unk2BD2 = ++draftRound669520 >= draftRounds669520;
     DreamDraftMenu_DrawRound(self);
-    *(s32 *)(self + 0x2BC0) = 0;
-    if (self[0x2BD0] != 0) {
+    ((DreamDraftMenu *)self)->unk2BC0 = 0;
+    if (((DreamDraftMenu *)self)->unk2BD0 != 0) {
         DreamDraftMenu_DrawTotals(self);
-        if (self[0x2BD1] != 0) {
-            self[0x2BD0] = 0;
-            self[0x2BD1] = 0;
+        if (((DreamDraftMenu *)self)->unk2BD1 != 0) {
+            ((DreamDraftMenu *)self)->unk2BD0 = 0;
+            ((DreamDraftMenu *)self)->unk2BD1 = 0;
             for (n = 0; n < 4; n++) { u8 *p = self + n * 4; (*(O6684B8 **)(p + 0x402C))->v10(0); }
             (*(O6684B8 **)(self + 0x2F94))->v10(0);
             (*(M6684B8 **)(self + 0x4040))->v60();
             DreamDraftMenu_SetStep(self, 0);
         }
-    } else if (self[0x2BA4] != 0) {
-        *(s32 *)(self + 0x2BC0) = 1;
+    } else if (((DreamDraftMenu *)self)->unk2BA4 != 0) {
+        ((DreamDraftMenu *)self)->unk2BC0 = 1;
     } else {
         (*(O6684B8 **)(self + 0x2F94))->v10(0);
         (*(M6684B8 **)(self + 0x4040))->v60();
         DreamDraftMenu_SetStep(self, 1);
     }
-    if (self[0x2BD2] != 0) {
-        self[0x2BD0] = 0;
-            self[0x2BD1] = 0;
+    if (((DreamDraftMenu *)self)->unk2BD2 != 0) {
+        ((DreamDraftMenu *)self)->unk2BD0 = 0;
+            ((DreamDraftMenu *)self)->unk2BD1 = 0;
             for (n = 0; n < 4; n++) { u8 *p = self + n * 4; (*(O6684B8 **)(p + 0x402C))->v10(0); }
             (*(O6684B8 **)(self + 0x2F94))->v10(0);
             (*(M6684B8 **)(self + 0x4040))->v60();
-        MessageWindow_SetText(*(void **)(self + 0x2F90), Text_GetSeasonText(0x11, 0), 1);
-        MessageWindow_Open(*(void **)(self + 0x2F90), 1, 1);
-        *(s32 *)(self + 0x2BE0) = 0;
+        MessageWindow_SetText(((DreamDraftMenu *)self)->unk2F90, Text_GetSeasonText(0x11, 0), 1);
+        MessageWindow_Open(((DreamDraftMenu *)self)->unk2F90, 1, 1);
+        ((DreamDraftMenu *)self)->unk2BE0 = 0;
         DreamDraftMenu_SetStep(self, 9);
     }
 }
@@ -1766,8 +1815,8 @@ void DreamDraftMenu_SplitPicks(u8 *arg0) {
 
     NumberMap_Create(a);
     NumberMap_Create(b);
-    for (i = 0; i < DreamDraftTeam_GetPickCount(draftTeams666FDC + *(s32 *)(arg0 + 0x2BC0) * 0x5C); i++) {
-        v = DreamDraftTeam_GetPickPlayer(draftTeams666FDC + *(s32 *)(arg0 + 0x2BC0) * 0x5C, i);
+    for (i = 0; i < DreamDraftTeam_GetPickCount(draftTeams666FDC + ((DreamDraftMenu *)arg0)->unk2BC0 * 0x5C); i++) {
+        v = DreamDraftTeam_GetPickPlayer(draftTeams666FDC + ((DreamDraftMenu *)arg0)->unk2BC0 * 0x5C, i);
         if (PlayerTable_IsFielder((void *)(u32)v)) {
             NumberMap_Insert(outA, a, &v, &v);
         } else {
@@ -1798,7 +1847,7 @@ void DreamDraftMenu_DrawRound(void *arg0) {
     if (n > draftRounds669520) {
         n = draftRounds669520;
     }
-    NumberText_SetValue(*(void **)((u8 *)arg0 + 0x2F7C), n, 1, 0);
+    NumberText_SetValue(((DreamDraftMenu *)arg0)->unk2F7C, n, 1, 0);
     switch (n % 10) {
     case 1:
         idx = 0;
@@ -1824,7 +1873,7 @@ void DreamDraftMenu_DrawRound(void *arg0) {
     }
     idx *= 4;
     tbl = suffixPicture669520;
-    Picture_Load(*(void **)((u8 *)arg0 + 0x403C), 0xD4B, *(s32 *)((u8 *)tbl + idx));
+    Picture_Load(((DreamDraftMenu *)arg0)->unk403C, 0xD4B, *(s32 *)((u8 *)tbl + idx));
 }
 #pragma opt_propagation reset
 void *Roster_GetSlot(void *, s32);
@@ -1908,8 +1957,8 @@ extern "C" void DreamDraftMenu_AssignPlayers(u8 *self) {
         ((W668B84 *)Roster_GetManager())->v18();
         Roster_RefreshPlayerTeams();
         PlayerMover_Free();
-        Roster_ReplanTeam(*(void **)(self + 0x2BD4));
-        Rotation_Build(*(void **)(self + 0x2BD4));
+        Roster_ReplanTeam(((DreamDraftMenu *)self)->unk2BD4);
+        Rotation_Build(((DreamDraftMenu *)self)->unk2BD4);
         Rotation_ResetAllTeams();
         draftDone666FDC = 1;
         SeasonSetup_SetDreamDraftDone((u8 *)SeasonSetup_Get());
@@ -1931,14 +1980,14 @@ void SeasonSetup_SetDreamDraftDone(u8 *arg0) {
 #pragma dont_inline reset
 /* Waits for the answer to "Exit draft. Are you sure?". */
 void DreamDraftMenu_WaitExitAnswer(u8 *arg0) {
-    if (YesNoWindow_IsWaiting((void *)(*(s32 *)(arg0 + 0x2F8C))) == 0) {
-        if (YesNoWindow_IsCancelled((void *)(*(s32 *)(arg0 + 0x2F8C))) != 0) {
-            DreamDraftMenu_SetStep(arg0, *(s32 *)(arg0 + 0x2BE4));
-        } else if (YesNoWindow_ReadAnswer((void *)(*(s32 *)(arg0 + 0x2F8C))) != 0) {
+    if (YesNoWindow_IsWaiting((void *)(((DreamDraftMenu *)arg0)->unk2F8C)) == 0) {
+        if (YesNoWindow_IsCancelled((void *)(((DreamDraftMenu *)arg0)->unk2F8C)) != 0) {
+            DreamDraftMenu_SetStep(arg0, ((DreamDraftMenu *)arg0)->unk2BE4);
+        } else if (YesNoWindow_ReadAnswer((void *)(((DreamDraftMenu *)arg0)->unk2F8C)) != 0) {
             DreamDraftMenu_FreeDraft();
             SeasonScreen_FinishWithSound(arg0, 1, 0);
         } else {
-            DreamDraftMenu_SetStep(arg0, *(s32 *)(arg0 + 0x2BE4));
+            DreamDraftMenu_SetStep(arg0, ((DreamDraftMenu *)arg0)->unk2BE4);
         }
     }
 }
@@ -1947,24 +1996,24 @@ void DreamDraftMenu_WaitExitAnswer(u8 *arg0) {
 struct VObj668EF4B { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 /* Waits for the answer to the question of ending the draft or going on with it. */
 extern "C" void DreamDraftMenu_WaitContinueAnswer(u8 *arg0) {
-    if (YesNoWindow_IsWaiting((void *)(*(s32 *)(arg0 + 0x2F8C))) == 0) {
-        if (YesNoWindow_IsCancelled((void *)(*(s32 *)(arg0 + 0x2F8C))) != 0) {
-            *(u8 *)(arg0 + 0x2BA4) = 0;
-            DreamDraftMenu_SetStep(arg0, *(s32 *)(arg0 + 0x2BE4));
-        } else if (YesNoWindow_ReadAnswer((void *)(*(s32 *)(arg0 + 0x2F8C))) != 0) {
-            if (*(u8 *)(arg0 + 0x2BD2) != 0) {
+    if (YesNoWindow_IsWaiting((void *)(((DreamDraftMenu *)arg0)->unk2F8C)) == 0) {
+        if (YesNoWindow_IsCancelled((void *)(((DreamDraftMenu *)arg0)->unk2F8C)) != 0) {
+            ((DreamDraftMenu *)arg0)->unk2BA4 = 0;
+            DreamDraftMenu_SetStep(arg0, ((DreamDraftMenu *)arg0)->unk2BE4);
+        } else if (YesNoWindow_ReadAnswer((void *)(((DreamDraftMenu *)arg0)->unk2F8C)) != 0) {
+            if (((DreamDraftMenu *)arg0)->unk2BD2 != 0) {
                 DreamDraftMenu_AssignPlayers(arg0);
                 DreamDraftMenu_FreeDraft();
                 SeasonScreen_FinishWithSound(arg0, 1, 0);
             } else {
-                *(s32 *)(arg0 + 0x2BC0) = 1;
+                ((DreamDraftMenu *)arg0)->unk2BC0 = 1;
                 Window_StartOpening((void *)(*(s32 *)(arg0 + 0x4040)));
                 (*(VObj668EF4B **)(arg0 + 0x2F94))->vf10(1);
                 DreamDraftMenu_SetStep(arg0, 8);
             }
         } else {
-            *(u8 *)(arg0 + 0x2BA4) = 0;
-            DreamDraftMenu_SetStep(arg0, *(s32 *)(arg0 + 0x2BE4));
+            ((DreamDraftMenu *)arg0)->unk2BA4 = 0;
+            DreamDraftMenu_SetStep(arg0, ((DreamDraftMenu *)arg0)->unk2BE4);
         }
     }
 }
@@ -2013,16 +2062,16 @@ void DreamDraftMenu_FillPlayers(u8 *self, s32 mode) {
     s32 count;
     s32 n;
     s32 i;
-    *(s32 *)(self + 0x2D18) = mode != 1;
-    *(s32 *)(self + 0x2BE8) = mode;
-    id = ((s32 *)(self + 0x2BD8))[*(s32 *)(self + 0x2D18)];
+    ((DreamDraftMenu *)self)->unk2D18 = mode != 1;
+    ((DreamDraftMenu *)self)->unk2BE8 = mode;
+    id = ((s32 *)(self + 0x2BD8))[((DreamDraftMenu *)self)->unk2D18];
     list = ((s32 *(*)(void *, s32))DreamDraftMenu_GetTeamTable)(self, id);
     nums = ((u16 *(*)(void *, s32))DreamDraftMenu_GetTeamPicks)(self, id);
-    TeamPicker_Show(*(void **)(self + 0x345C), *(s32 *)(self + 0x2D18) == 0);
-    TeamPicker_Show(*(void **)(self + 0x3460), *(s32 *)(self + 0x2D18) == 1);
-    count = id == 0x20 ? *(s32 *)(self + 0x2BC4) : 0x2C;
-    if (*(s32 *)(self + 0x2D18) == 1) count = draftRounds669520;
-    ((void (*)(void *, s32, s32))ScrollList_SetCount)(*(void **)(self + 0x2FA0), count, 2);
+    TeamPicker_Show(((DreamDraftMenu *)self)->unk345C, ((DreamDraftMenu *)self)->unk2D18 == 0);
+    TeamPicker_Show(((DreamDraftMenu *)self)->unk3460, ((DreamDraftMenu *)self)->unk2D18 == 1);
+    count = id == 0x20 ? ((DreamDraftMenu *)self)->unk2BC4 : 0x2C;
+    if (((DreamDraftMenu *)self)->unk2D18 == 1) count = draftRounds669520;
+    ((void (*)(void *, s32, s32))ScrollList_SetCount)(((DreamDraftMenu *)self)->unk2FA0, count, 2);
     n = ((s32 (*)(s32))Roster_CountPlayers)(id);
     for (i = 0; i < count; i++) {
         if (mode == 1) {
@@ -2083,12 +2132,12 @@ void DreamDraftMenu_ShowPlayer(void *arg0) {
     s32 i = ScrollListBase_GetIndex(*(s32 *)((u8 *)arg0 + 0x2FA0));
     s32 v = *(u16 *)((u8 *)arg0 + i * 2 + 0x2BEC);
     if (v != 0) {
-        SeasonPlayerCard_ShowById(*(void **)((u8 *)arg0 + 0x3458), v);
-        PlayerCard_SetVisible(*(void **)((u8 *)arg0 + 0x3458), 1);
-        PlayerCard_SetInputLocked(*(void **)((u8 *)arg0 + 0x3458), 0);
+        SeasonPlayerCard_ShowById(((DreamDraftMenu *)arg0)->unk3458, v);
+        PlayerCard_SetVisible(((DreamDraftMenu *)arg0)->unk3458, 1);
+        PlayerCard_SetInputLocked(((DreamDraftMenu *)arg0)->unk3458, 0);
     } else {
-        PlayerCard_SetVisible(*(void **)((u8 *)arg0 + 0x3458), 0);
-        PlayerCard_SetInputLocked(*(void **)((u8 *)arg0 + 0x3458), 1);
+        PlayerCard_SetVisible(((DreamDraftMenu *)arg0)->unk3458, 0);
+        PlayerCard_SetInputLocked(((DreamDraftMenu *)arg0)->unk3458, 1);
     }
 }
 #pragma cplusplus on

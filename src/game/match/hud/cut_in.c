@@ -16,6 +16,25 @@
 #include "engine/gfx/camera.h"
 #include "engine/file/file_data.h"
 #include "engine/model/model_node.h"
+
+/* Cut In: 0x174C4 bytes. */
+typedef struct CutIn {
+    u8 pad0[0x44];
+    /* 00044 */ s32 unk44;
+    /* 00048 */ u8 unk48;
+    u8 pad49[0x3];
+    /* 0004C */ void *unk4C;
+    /* 00050 */ void *unk50;
+    /* 00054 */ void *unk54;
+    u8 pad58[0x80];
+    /* 000D8 */ s32 unkD8;
+    /* 000DC */ s32 unkDC;
+    u8 padE0[0x173C8];
+    /* 174A8 */ s32 unk174A8;
+    u8 pad174AC[0x8];
+    /* 174B4 */ s32 unk174B4;
+    u8 pad174B8[0xC];
+} CutIn;
 extern void Node3D_SetChanged(void *, s32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
@@ -401,15 +420,15 @@ void *CutIn_New(void *arg0) {
 extern void *gCutIn[2];
 /* Asks for one of the titles: home run, grand slam and so on. */
 void CutIn_SetKind(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0xD8) = arg1;
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
+    ((CutIn *)arg0)->unkD8 = arg1;
+    ((CutIn *)arg0)->unkDC = 0;
 }
 
 void CutIn_FreeScene(void *);
 void FileLoader_ReleaseList(void *, s32);
 /* Tells whether a 3D title has been asked for or is being shown. */
 s32 CutIn_IsAsked(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xD8) != 0;
+    return ((CutIn *)arg0)->unkD8 != 0;
 }
 
 s32 fn_1_A1C48(void *arg0) {
@@ -432,9 +451,9 @@ extern "C" void CutIn_Update(void *arg0) {
 /* Frees the 3D title and its files. */
 void CutIn_Release(u8 *arg0) {
     CutIn_FreeScene(arg0);
-    if (arg0[0x48] != 0) {
-        FileLoader_ReleaseList(Engine_GetFiles(), *(s32 *)(arg0 + 0x174A8));
-        arg0[0x48] = 0;
+    if (((CutIn *)arg0)->unk48 != 0) {
+        FileLoader_ReleaseList(Engine_GetFiles(), ((CutIn *)arg0)->unk174A8);
+        ((CutIn *)arg0)->unk48 = 0;
         *(s32 *)(arg0 + 0x174A8) = 0;
     }
 }
@@ -744,21 +763,21 @@ extern "C" void CutIn_FreeScene(void *arg0) {
         VCallObj96324 *o = *(VCallObj96324 **)((u8 *)arg0 + 0x54);
         if (o != 0) {
             if (o != 0) o->vf08(1);
-            *(void **)((u8 *)arg0 + 0x54) = 0;
+            ((CutIn *)arg0)->unk54 = 0;
         }
     }
     {
         VCallObj96324 *o = *(VCallObj96324 **)((u8 *)arg0 + 0x50);
         if (o != 0) {
             if (o != 0) o->vf08(1);
-            *(void **)((u8 *)arg0 + 0x50) = 0;
+            ((CutIn *)arg0)->unk50 = 0;
         }
     }
     {
         VCallObj96324 *o = *(VCallObj96324 **)((u8 *)arg0 + 0x4C);
         if (o != 0) {
             if (o != 0) o->vf08(1);
-            *(void **)((u8 *)arg0 + 0x4C) = 0;
+            ((CutIn *)arg0)->unk4C = 0;
         }
     }
 }
@@ -829,40 +848,40 @@ Vec3i stateBuild_A1BA4 = { 0, -1, (s32)CutIn_WaitForKind };
 /* Loads the two files of the 3D title. */
 void CutIn_UpdateLoading(u8 *arg0) {
     s32 ok;
-    switch (*(s32 *)(arg0 + 0x44)) {
+    switch (((CutIn *)arg0)->unk44) {
     case 0:
-        if (arg0[0x48] != 0) {
+        if (((CutIn *)arg0)->unk48 != 0) {
             ok = 1;
         } else {
-            if (*(s32 *)(arg0 + 0x174B4) == 0) {
+            if (((CutIn *)arg0)->unk174B4 == 0) {
                 *(const s32 **)(arg0 + 0x174A8) = filesA_A1BA4;
             } else {
                 *(const s32 **)(arg0 + 0x174A8) = filesB_A1BA4;
             }
             if (FileLoader_RequestList(Engine_GetFiles(), *(const s32 **)(arg0 + 0x174A8)) != 0) {
-                arg0[0x48] = 1;
+                ((CutIn *)arg0)->unk48 = 1;
                 ok = 1;
             } else {
                 ok = 0;
             }
         }
         if (ok != 0) {
-            *(s32 *)(arg0 + 0x44) = 1;
+            ((CutIn *)arg0)->unk44 = 1;
         }
         break;
     case 1:
-        if (arg0[0x48] != 0) {
+        if (((CutIn *)arg0)->unk48 != 0) {
             ok = FileLoader_AreLoaded(Engine_GetFiles(), *(const s32 **)(arg0 + 0x174A8));
         } else {
             ok = 0;
         }
         if (ok != 0) {
-            *(s32 *)(arg0 + 0x44) = 2;
+            ((CutIn *)arg0)->unk44 = 2;
         }
         break;
     case 2:
         *(Vec3i *)(arg0 + 0x38) = stateBuild_A1BA4;
-        *(s32 *)(arg0 + 0x44) = 0;
+        ((CutIn *)arg0)->unk44 = 0;
         break;
     }
 }
@@ -919,12 +938,12 @@ int CutIn_IsLoaded(u8 *arg0) {
 Vec3i statePlay_A1BA4 = { 0, -1, (s32)CutIn_Play };
 /* Waits until a title is asked for and builds its scene. */
 void CutIn_WaitForKind(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0xD8) != 0) {
+    if (((CutIn *)arg0)->unkD8 != 0) {
         if (CutIn_Build((struct CutIn_A1BA4 *)arg0) == 0) {
             CutIn_FreeScene(arg0);
         } else {
             *(Vec3i *)(arg0 + 0x38) = statePlay_A1BA4;
-            *(s32 *)(arg0 + 0x44) = 0;
+            ((CutIn *)arg0)->unk44 = 0;
         }
     }
 }

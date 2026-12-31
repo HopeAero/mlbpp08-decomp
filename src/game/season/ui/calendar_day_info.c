@@ -22,6 +22,33 @@
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/season/ui/season_team_cell.h"
+
+/* Calendar Day Info: 0x130 bytes. */
+typedef struct CalendarDayInfo {
+    /* 000 */ void *vtable;
+    u8 pad4[0xD8];
+    /* 0DC */ void *unkDC;
+    /* 0E0 */ void *unkE0;
+    /* 0E4 */ void *window;
+    /* 0E8 */ s32 unkE8;
+    /* 0EC */ s32 unkEC;
+    /* 0F0 */ s32 unkF0;
+    /* 0F4 */ s32 unkF4;
+    /* 0F8 */ s32 unkF8;
+    /* 0FC */ s32 unkFC;
+    u8 pad100[0x4];
+    /* 104 */ s32 unk104;
+    /* 108 */ s32 unk108;
+    /* 10C */ s32 unk10C;
+    /* 110 */ s32 unk110;
+    /* 114 */ s32 unk114;
+    /* 118 */ void *unk118;
+    /* 11C */ s32 unk11C;
+    /* 120 */ s32 unk120;
+    /* 124 */ s32 unk124;
+    /* 128 */ s32 unk128;
+    /* 12C */ s32 unk12C;
+} CalendarDayInfo;
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -1178,27 +1205,27 @@ s32 numberPlaces_155940[2][2] = { { 0x40051E78, 0x40051E7C }, { 0x40051E70, 0x40
 extern s32 countPlaces[];
 void *CalendarDayInfo_Create(void *arg0) {
     Pane_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x0) = ((u8 *)lbl_1_data_155960);
+    ((CalendarDayInfo *)arg0)->vtable = ((u8 *)lbl_1_data_155960);
     M2C_FIELD(arg0, s32 *, 0xE4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x104) = 0;
+    ((CalendarDayInfo *)arg0)->unk104 = 0;
     M2C_FIELD(arg0, s32 *, 0x118) = 0;
     M2C_FIELD(arg0, s32 *, 0xDC) = 0;
     M2C_FIELD(arg0, s32 *, 0xE0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x108) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10C) = 0;
-    M2C_FIELD(arg0, s32 *, 0xEC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xFC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x110) = 0;
-    M2C_FIELD(arg0, s32 *, 0x114) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x11C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x120) = 0;
-    M2C_FIELD(arg0, s32 *, 0x124) = 0;
-    M2C_FIELD(arg0, s32 *, 0x128) = 0;
-    M2C_FIELD(arg0, s32 *, 0x12C) = 0;
+    ((CalendarDayInfo *)arg0)->unkE8 = 0;
+    ((CalendarDayInfo *)arg0)->unkF8 = 0;
+    ((CalendarDayInfo *)arg0)->unk108 = 0;
+    ((CalendarDayInfo *)arg0)->unk10C = 0;
+    ((CalendarDayInfo *)arg0)->unkEC = 0;
+    ((CalendarDayInfo *)arg0)->unkFC = 0;
+    ((CalendarDayInfo *)arg0)->unk110 = 0;
+    ((CalendarDayInfo *)arg0)->unk114 = 0;
+    ((CalendarDayInfo *)arg0)->unkF0 = 0;
+    ((CalendarDayInfo *)arg0)->unkF4 = 0;
+    ((CalendarDayInfo *)arg0)->unk11C = 0;
+    ((CalendarDayInfo *)arg0)->unk120 = 0;
+    ((CalendarDayInfo *)arg0)->unk124 = 0;
+    ((CalendarDayInfo *)arg0)->unk128 = 0;
+    ((CalendarDayInfo *)arg0)->unk12C = 0;
     return arg0;
 }
 #pragma cplusplus on
@@ -1341,9 +1368,9 @@ extern "C" void CalendarDayInfo_Build(u8 *arg0) {
     u8 *q;
     u32 i;
     Math_ClearVec4(buf);
-    *(void **)(arg0 + 0xE4) = Window_New(arg0);
-    Pane_SetRoot(*(void **)(arg0 + 0xE4), 0);
-    Window_AddPanelByIds(*(void **)(arg0 + 0xE4), 0x6A0, menuPlace_15591C, menuStepPlace, 0, 0);
+    ((CalendarDayInfo *)arg0)->window = Window_New(arg0);
+    Pane_SetRoot(((CalendarDayInfo *)arg0)->window, 0);
+    Window_AddPanelByIds(((CalendarDayInfo *)arg0)->window, 0x6A0, menuPlace_15591C, menuStepPlace, 0, 0);
     q = arg0;
     for (i = 0; i < 2; i++) {
         p = Memory_New(0xE0);
@@ -1355,8 +1382,8 @@ extern "C" void CalendarDayInfo_Build(u8 *arg0) {
         Pane_SetRoot(p, 0);
         q += 4;
     }
-    CalendarDayInfo_BuildGame((S624EDC *)arg0, *(void **)(arg0 + 0xDC));
-    CalendarDayInfo_BuildEvent(arg0, *(void **)(arg0 + 0xE0));
+    CalendarDayInfo_BuildGame((S624EDC *)arg0, ((CalendarDayInfo *)arg0)->unkDC);
+    CalendarDayInfo_BuildEvent(arg0, ((CalendarDayInfo *)arg0)->unkE0);
     (*(VObj625740 **)(arg0 + 0xE0))->vf10(0);
 }
 #pragma cplusplus on
@@ -1441,11 +1468,11 @@ extern "C" void CalendarDayInfo_BuildEvent(u8 *arg0, void *arg1) {
         if (o != 0) {
             o = Picture_Create(o);
         }
-        *(void **)(arg0 + 0x118) = o;
+        ((CalendarDayInfo *)arg0)->unk118 = o;
     }
-    Screen_AttachNode(*(void **)(arg0 + 0x118), arg1);
-    Pane_SetRoot(*(void **)(arg0 + 0x118), 0);
-    Picture_SetAutoPos(*(void **)(arg0 + 0x118), 0);
+    Screen_AttachNode(((CalendarDayInfo *)arg0)->unk118, arg1);
+    Pane_SetRoot(((CalendarDayInfo *)arg0)->unk118, 0);
+    Picture_SetAutoPos(((CalendarDayInfo *)arg0)->unk118, 0);
 }
 
 #pragma push
@@ -1533,11 +1560,11 @@ extern "C" void CalendarDayInfo_ShowEvent(u8 *arg0, s32 arg1, s32 arg2) {
         q += 4;
     }
     if (arg2 > 0) {
-        Picture_Load(*(void **)(arg0 + 0x118), 0x6A0, countPictures[arg2]);
+        Picture_Load(((CalendarDayInfo *)arg0)->unk118, 0x6A0, countPictures[arg2]);
         (*(VObj625740 **)(arg0 + 0x118))->vf10(1);
         if ((u32)(arg1 - 2) <= 2) {
             SeasonLayout_GetPicturePosition(buf, 0x6A0, countPlaces[arg1 - 2]);
-            Pane_SetPos(*(void **)(arg0 + 0x118), buf);
+            Pane_SetPos(((CalendarDayInfo *)arg0)->unk118, buf);
         }
     }
 }

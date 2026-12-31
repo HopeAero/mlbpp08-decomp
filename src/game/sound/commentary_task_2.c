@@ -24,6 +24,47 @@
 #include "game/season/team_score_list.h"
 #include "game/season/trade.h"
 
+/* Commentary Task: 0x324 bytes. */
+typedef struct CommentaryTask {
+    u8 pad0[0x34];
+    /* 034 */ s32 unk34;
+    /* 038 */ s32 unk38;
+    /* 03C */ s32 unk3C;
+    /* 040 */ s32 unk40;
+    /* 044 */ s32 unk44;
+    /* 048 */ s32 unk48;
+    /* 04C */ s32 unk4C;
+    /* 050 */ s32 unk50;
+    /* 054 */ s32 unk54;
+    /* 058 */ u32 unk58;
+    /* 05C */ s32 unk5C;
+    /* 060 */ s32 unk60;
+    /* 064 */ s32 unk64;
+    /* 068 */ s32 unk68;
+    /* 06C */ s32 unk6C;
+    /* 070 */ s32 unk70;
+    /* 074 */ s32 unk74;
+    /* 078 */ s32 unk78;
+    /* 07C */ s32 unk7C;
+    /* 080 */ s32 unk80;
+    /* 084 */ s32 unk84;
+    /* 088 */ s32 unk88;
+    /* 08C */ s32 unk8C;
+    /* 090 */ s32 unk90;
+    /* 094 */ s32 unk94;
+    /* 098 */ s32 unk98;
+    /* 09C */ s32 unk9C;
+    /* 0A0 */ s32 unkA0;
+    /* 0A4 */ s32 unkA4;
+    /* 0A8 */ u32 unkA8;
+    /* 0AC */ u32 unkAC;
+    u8 padB0[0x270];
+    /* 320 */ u8 unk320;
+    /* 321 */ u8 unk321;
+    /* 322 */ u8 unk322;
+    u8 pad323[0x1];
+} CommentaryTask;
+
 extern void *gFirstCommentator;
 extern void *gSecondCommentator;
 extern void Commentary_Reset(void *);
@@ -2401,14 +2442,14 @@ void CommentaryTask_Free(void) {
 
 void CommentaryTask_ClearEvents(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x58) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    ((CommentaryTask *)arg0)->unk38 = 0;
+    ((CommentaryTask *)arg0)->unk3C = 0;
+    ((CommentaryTask *)arg0)->unk40 = 0;
+    ((CommentaryTask *)arg0)->unk44 = 0;
+    ((CommentaryTask *)arg0)->unk48 = 0;
+    ((CommentaryTask *)arg0)->unk4C = 0;
+    ((CommentaryTask *)arg0)->unk50 = 0;
+    ((CommentaryTask *)arg0)->unk54 = 0;
 }
 
 #pragma global_optimizer off
@@ -2427,7 +2468,7 @@ s32 CommentaryTask_HasPlayEvent(u8 *arg0) {
 
     ret = 0;
     i = 0;
-    for (p = arg0; i < *(u32 *)(arg0 + 0x58); p += 4, i++) {
+    for (p = arg0; i < ((CommentaryTask *)arg0)->unk58; p += 4, i++) {
         if (CommentaryTask_IsPlayEvent(arg0, *(s32 *)(p + 0x38))) {
             ret = 1;
             break;
@@ -2466,27 +2507,27 @@ void CommentaryTask_Reset(void *arg0) {
     CommentaryTask_ClearEvents(arg0);
     if (gFirstCommentator != 0) Commentary_Reset(gFirstCommentator);
     if (gSecondCommentator != 0) Commentary_Reset(gSecondCommentator);
-    *(s32 *)((u8 *)arg0 + 0x5C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x60) = 0;
-    *(s32 *)((u8 *)arg0 + 0x64) = 0;
+    ((CommentaryTask *)arg0)->unk5C = 0;
+    ((CommentaryTask *)arg0)->unk60 = 0;
+    ((CommentaryTask *)arg0)->unk64 = 0;
     *(s32 *)((u8 *)arg0 + 0xA8) = 0;
     *(s32 *)((u8 *)arg0 + 0xAC) = 0;
     for (i = 0; i < 156; i++) {
         ((s32 *)arg0)[i + 0x2C] = 0;
     }
-    ((u8 *)arg0)[0x320] = 0;
-    ((u8 *)arg0)[0x321] = 1;
-    ((u8 *)arg0)[0x322] = 0;
+    ((CommentaryTask *)arg0)->unk320 = 0;
+    ((CommentaryTask *)arg0)->unk321 = 1;
+    ((CommentaryTask *)arg0)->unk322 = 0;
 }
 
 void CommentaryTask_RequestFile(u8 *arg0) {
     FileLoader_Request(Engine_GetFiles(), 0xA6E);
-    *(s32 *)(arg0 + 0x34) = 1;
+    ((CommentaryTask *)arg0)->unk34 = 1;
 }
 
 void CommentaryTask_WaitFile(u8 *arg0) {
     if (FileLoader_IsLoaded(Engine_GetFiles(), 0xA6E) != 0) {
-        *(s32 *)(arg0 + 0x34) = 2;
+        ((CommentaryTask *)arg0)->unk34 = 2;
     }
 }
 
@@ -2504,7 +2545,7 @@ void CommentaryTask_LoadScripts(u8 *arg0) {
             *(s32 *)(p + 0xB0) = CommentaryTask_ResolveScript(arg0, gCommentaryScripts[i]);
         }
     }
-    *(s32 *)(arg0 + 0x34) = 3;
+    ((CommentaryTask *)arg0)->unk34 = 3;
 }
 
 s32 CommentaryTask_ResolveScript(void *arg0, s32 arg1) {
@@ -2539,7 +2580,7 @@ s32 CommentaryTask_OnMessage(u8 *arg0, void *arg1) {
     if (fn_1_B84E0(arg1) == 3 || fn_1_B84E0(arg1) == 4 || fn_1_B84E0(arg1) == 9) {
         return 0;
     }
-    switch (*(s32 *)(arg0 + 0x34)) {
+    switch (((CommentaryTask *)arg0)->unk34) {
     case 0:
         CommentaryTask_RequestFile(arg0);
         break;
@@ -2583,17 +2624,17 @@ void CommentaryTask_RunEvents(u8 *self) {
     void Commentary_StartConditions(u8 *arg0);
     s32 Task_GetPauseCount(void *arg0);
     u32 i;
-    self[0x322] = 0;
+    ((CommentaryTask *)self)->unk322 = 0;
     CommentaryTask_ChooseSpeaker(self);
     if (gSecondCommentator) {
-        if (!self[0x321]) {
+        if (!((CommentaryTask *)self)->unk321) {
             if (!Task_GetPauseCount(gSecondCommentator)) Task_Pause(gSecondCommentator);
         } else {
             if (Task_GetPauseCount(gSecondCommentator) == 1) Task_Resume(gSecondCommentator);
         }
     }
     if (gFirstCommentator) {
-        if (!self[0x320]) {
+        if (!((CommentaryTask *)self)->unk320) {
             if (Task_GetPauseCount(gFirstCommentator)) Task_Pause(gFirstCommentator);
         } else {
             if (Task_GetPauseCount(gFirstCommentator) == 1) Task_Resume(gFirstCommentator);
@@ -2603,13 +2644,13 @@ void CommentaryTask_RunEvents(u8 *self) {
     ((s32 (*)())CommentaryTask_UpdateFormationNotes)(self);
     CommentaryTask_AddEvent(self, 0x6f);
     CommentaryTask_AddEvent(self, 0x70);
-    if (self[0x320] && gFirstCommentator) fn_1_194EE4(gFirstCommentator);
-    if (!self[0x320] && self[0x321] && gSecondCommentator) fn_1_194EE4(gSecondCommentator);
-    for (i = 0; i < *(u32 *)(self + 0x58); i++) {
+    if (((CommentaryTask *)self)->unk320 && gFirstCommentator) fn_1_194EE4(gFirstCommentator);
+    if (!((CommentaryTask *)self)->unk320 && ((CommentaryTask *)self)->unk321 && gSecondCommentator) fn_1_194EE4(gSecondCommentator);
+    for (i = 0; i < ((CommentaryTask *)self)->unk58; i++) {
         switch (*(u32 *)(self + i * 4 + 0x38)) {
         case 0x1:
-            if (self[0x320]) Commentary_NoteMatchEnd(gFirstCommentator);
-            if (self[0x321] && !self[0x320]) Commentary_NoteMatchEnd(gSecondCommentator);
+            if (((CommentaryTask *)self)->unk320) Commentary_NoteMatchEnd(gFirstCommentator);
+            if (((CommentaryTask *)self)->unk321 && !((CommentaryTask *)self)->unk320) Commentary_NoteMatchEnd(gSecondCommentator);
             CommentaryTask_RunScript(self, 0x1);
             break;
         case 0x2:
@@ -2769,16 +2810,16 @@ void CommentaryTask_RunEvents(u8 *self) {
             CommentaryTask_RunScript(self, 0x2b);
             break;
         case 0x4e:
-            if (self[0x320]) Commentary_SayInjury(gFirstCommentator, *(s32 *)(self + 0x5c));
-            if (self[0x321]) Commentary_SayInjury(gSecondCommentator, *(s32 *)(self + 0x5c));
+            if (((CommentaryTask *)self)->unk320) Commentary_SayInjury(gFirstCommentator, ((CommentaryTask *)self)->unk5C);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayInjury(gSecondCommentator, ((CommentaryTask *)self)->unk5C);
             break;
         case 0x4f:
-            if (self[0x320]) Commentary_SayInjuryResult(gFirstCommentator, *(s32 *)(self + 0x5c), 0x0);
-            if (self[0x321]) Commentary_SayInjuryResult(gSecondCommentator, *(s32 *)(self + 0x5c), 0x0);
+            if (((CommentaryTask *)self)->unk320) Commentary_SayInjuryResult(gFirstCommentator, ((CommentaryTask *)self)->unk5C, 0x0);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayInjuryResult(gSecondCommentator, ((CommentaryTask *)self)->unk5C, 0x0);
             break;
         case 0x50:
-            if (self[0x320]) Commentary_SayInjuryResult(gFirstCommentator, *(s32 *)(self + 0x5c), 0x1);
-            if (self[0x321]) Commentary_SayInjuryResult(gSecondCommentator, *(s32 *)(self + 0x5c), 0x1);
+            if (((CommentaryTask *)self)->unk320) Commentary_SayInjuryResult(gFirstCommentator, ((CommentaryTask *)self)->unk5C, 0x1);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayInjuryResult(gSecondCommentator, ((CommentaryTask *)self)->unk5C, 0x1);
             break;
         case 0x51:
             CommentaryTask_RunScript(self, 0x51);
@@ -2910,13 +2951,13 @@ void CommentaryTask_RunEvents(u8 *self) {
             CommentaryTask_RunScript(self, 0x64);
             break;
         case 0x65:
-            if (self[0x320] && gFirstCommentator) fn_1_194EE4(gFirstCommentator);
-            if (self[0x321] && gSecondCommentator) fn_1_194EE4(gSecondCommentator);
+            if (((CommentaryTask *)self)->unk320 && gFirstCommentator) fn_1_194EE4(gFirstCommentator);
+            if (((CommentaryTask *)self)->unk321 && gSecondCommentator) fn_1_194EE4(gSecondCommentator);
             CommentaryTask_RunLastScript(self, 0x65);
             break;
         case 0x66:
-            if (self[0x320] && gFirstCommentator) fn_1_194EE4(gFirstCommentator);
-            if (self[0x321] && gSecondCommentator) fn_1_194EE4(gSecondCommentator);
+            if (((CommentaryTask *)self)->unk320 && gFirstCommentator) fn_1_194EE4(gFirstCommentator);
+            if (((CommentaryTask *)self)->unk321 && gSecondCommentator) fn_1_194EE4(gSecondCommentator);
             CommentaryTask_RunLastScript(self, 0x66);
             break;
         case 0x67:
@@ -2929,12 +2970,12 @@ void CommentaryTask_RunEvents(u8 *self) {
             CommentaryTask_RunScript(self, 0x69);
             break;
         case 0x6a:
-            if (self[0x320]) Commentary_SayFewFielderChanges(gFirstCommentator);
-            if (self[0x321]) Commentary_SayFewFielderChanges(gSecondCommentator);
+            if (((CommentaryTask *)self)->unk320) Commentary_SayFewFielderChanges(gFirstCommentator);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayFewFielderChanges(gSecondCommentator);
             break;
         case 0x6b:
-            if (self[0x320]) Commentary_SayManyFielderChanges(gFirstCommentator);
-            if (self[0x321]) Commentary_SayManyFielderChanges(gSecondCommentator);
+            if (((CommentaryTask *)self)->unk320) Commentary_SayManyFielderChanges(gFirstCommentator);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayManyFielderChanges(gSecondCommentator);
             break;
         case 0x6c:
             CommentaryTask_RunScript(self, 0x6c);
@@ -2958,8 +2999,8 @@ void CommentaryTask_RunEvents(u8 *self) {
             CommentaryTask_RunScript(self, 0x72);
             break;
         case 0x73:
-            if (self[0x320]) Commentary_SayStartingFielder(gFirstCommentator, *(s32 *)(self + 0x60), *(s32 *)(self + 0x64));
-            if (self[0x321]) Commentary_SayStartingFielder(gSecondCommentator, *(s32 *)(self + 0x60), *(s32 *)(self + 0x64));
+            if (((CommentaryTask *)self)->unk320) Commentary_SayStartingFielder(gFirstCommentator, ((CommentaryTask *)self)->unk60, ((CommentaryTask *)self)->unk64);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayStartingFielder(gSecondCommentator, ((CommentaryTask *)self)->unk60, ((CommentaryTask *)self)->unk64);
             break;
         case 0x74:
             CommentaryTask_RunScript(self, 0x74);
@@ -2975,68 +3016,68 @@ void CommentaryTask_RunEvents(u8 *self) {
             if (gSecondCommentator) Commentary_StartConditions(gSecondCommentator);
             break;
         case 0x78:
-            if (self[0x320]) Commentary_SayFielderLeaving(gFirstCommentator, *(s32 *)(self + 0x68));
-            if (self[0x321]) Commentary_SayFielderLeaving(gSecondCommentator, *(s32 *)(self + 0x68));
+            if (((CommentaryTask *)self)->unk320) Commentary_SayFielderLeaving(gFirstCommentator, ((CommentaryTask *)self)->unk68);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayFielderLeaving(gSecondCommentator, ((CommentaryTask *)self)->unk68);
             break;
         case 0x79:
-            if (self[0x320]) Commentary_SayFielderEntering(gFirstCommentator, *(s32 *)(self + 0x88), 0x2);
-            if (self[0x321]) Commentary_SayFielderEntering(gSecondCommentator, *(s32 *)(self + 0x88), 0x2);
+            if (((CommentaryTask *)self)->unk320) Commentary_SayFielderEntering(gFirstCommentator, ((CommentaryTask *)self)->unk88, 0x2);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayFielderEntering(gSecondCommentator, ((CommentaryTask *)self)->unk88, 0x2);
             break;
         case 0x7a:
-            if (self[0x320]) Commentary_SayFielderLeaving(gFirstCommentator, *(s32 *)(self + 0x6c));
-            if (self[0x321]) Commentary_SayFielderLeaving(gSecondCommentator, *(s32 *)(self + 0x6c));
+            if (((CommentaryTask *)self)->unk320) Commentary_SayFielderLeaving(gFirstCommentator, ((CommentaryTask *)self)->unk6C);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayFielderLeaving(gSecondCommentator, ((CommentaryTask *)self)->unk6C);
             break;
         case 0x7b:
-            if (self[0x320]) Commentary_SayFielderEntering(gFirstCommentator, *(s32 *)(self + 0x8c), 0x3);
-            if (self[0x321]) Commentary_SayFielderEntering(gSecondCommentator, *(s32 *)(self + 0x8c), 0x3);
+            if (((CommentaryTask *)self)->unk320) Commentary_SayFielderEntering(gFirstCommentator, ((CommentaryTask *)self)->unk8C, 0x3);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayFielderEntering(gSecondCommentator, ((CommentaryTask *)self)->unk8C, 0x3);
             break;
         case 0x7c:
-            if (self[0x320]) Commentary_SayFielderLeaving(gFirstCommentator, *(s32 *)(self + 0x70));
-            if (self[0x321]) Commentary_SayFielderLeaving(gSecondCommentator, *(s32 *)(self + 0x70));
+            if (((CommentaryTask *)self)->unk320) Commentary_SayFielderLeaving(gFirstCommentator, ((CommentaryTask *)self)->unk70);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayFielderLeaving(gSecondCommentator, ((CommentaryTask *)self)->unk70);
             break;
         case 0x7d:
-            if (self[0x320]) Commentary_SayFielderEntering(gFirstCommentator, *(s32 *)(self + 0x90), 0x4);
-            if (self[0x321]) Commentary_SayFielderEntering(gSecondCommentator, *(s32 *)(self + 0x90), 0x4);
+            if (((CommentaryTask *)self)->unk320) Commentary_SayFielderEntering(gFirstCommentator, ((CommentaryTask *)self)->unk90, 0x4);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayFielderEntering(gSecondCommentator, ((CommentaryTask *)self)->unk90, 0x4);
             break;
         case 0x7e:
-            if (self[0x320]) Commentary_SayFielderLeaving(gFirstCommentator, *(s32 *)(self + 0x74));
-            if (self[0x321]) Commentary_SayFielderLeaving(gSecondCommentator, *(s32 *)(self + 0x74));
+            if (((CommentaryTask *)self)->unk320) Commentary_SayFielderLeaving(gFirstCommentator, ((CommentaryTask *)self)->unk74);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayFielderLeaving(gSecondCommentator, ((CommentaryTask *)self)->unk74);
             break;
         case 0x7f:
-            if (self[0x320]) Commentary_SayFielderEntering(gFirstCommentator, *(s32 *)(self + 0x94), 0x5);
-            if (self[0x321]) Commentary_SayFielderEntering(gSecondCommentator, *(s32 *)(self + 0x94), 0x5);
+            if (((CommentaryTask *)self)->unk320) Commentary_SayFielderEntering(gFirstCommentator, ((CommentaryTask *)self)->unk94, 0x5);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayFielderEntering(gSecondCommentator, ((CommentaryTask *)self)->unk94, 0x5);
             break;
         case 0x80:
-            if (self[0x320]) Commentary_SayFielderLeaving(gFirstCommentator, *(s32 *)(self + 0x78));
-            if (self[0x321]) Commentary_SayFielderLeaving(gSecondCommentator, *(s32 *)(self + 0x78));
+            if (((CommentaryTask *)self)->unk320) Commentary_SayFielderLeaving(gFirstCommentator, ((CommentaryTask *)self)->unk78);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayFielderLeaving(gSecondCommentator, ((CommentaryTask *)self)->unk78);
             break;
         case 0x81:
-            if (self[0x320]) Commentary_SayFielderEntering(gFirstCommentator, *(s32 *)(self + 0x98), 0x6);
-            if (self[0x321]) Commentary_SayFielderEntering(gSecondCommentator, *(s32 *)(self + 0x98), 0x6);
+            if (((CommentaryTask *)self)->unk320) Commentary_SayFielderEntering(gFirstCommentator, ((CommentaryTask *)self)->unk98, 0x6);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayFielderEntering(gSecondCommentator, ((CommentaryTask *)self)->unk98, 0x6);
             break;
         case 0x82:
-            if (self[0x320]) Commentary_SayFielderLeaving(gFirstCommentator, *(s32 *)(self + 0x84));
-            if (self[0x321]) Commentary_SayFielderLeaving(gSecondCommentator, *(s32 *)(self + 0x84));
+            if (((CommentaryTask *)self)->unk320) Commentary_SayFielderLeaving(gFirstCommentator, ((CommentaryTask *)self)->unk84);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayFielderLeaving(gSecondCommentator, ((CommentaryTask *)self)->unk84);
             break;
         case 0x83:
-            if (self[0x320]) Commentary_SayFielderEntering(gFirstCommentator, *(s32 *)(self + 0xa4), 0x7);
-            if (self[0x321]) Commentary_SayFielderEntering(gSecondCommentator, *(s32 *)(self + 0xa4), 0x7);
+            if (((CommentaryTask *)self)->unk320) Commentary_SayFielderEntering(gFirstCommentator, ((CommentaryTask *)self)->unkA4, 0x7);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayFielderEntering(gSecondCommentator, ((CommentaryTask *)self)->unkA4, 0x7);
             break;
         case 0x84:
-            if (self[0x320]) Commentary_SayFielderLeaving(gFirstCommentator, *(s32 *)(self + 0x80));
-            if (self[0x321]) Commentary_SayFielderLeaving(gSecondCommentator, *(s32 *)(self + 0x80));
+            if (((CommentaryTask *)self)->unk320) Commentary_SayFielderLeaving(gFirstCommentator, ((CommentaryTask *)self)->unk80);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayFielderLeaving(gSecondCommentator, ((CommentaryTask *)self)->unk80);
             break;
         case 0x85:
-            if (self[0x320]) Commentary_SayFielderEntering(gFirstCommentator, *(s32 *)(self + 0xa0), 0x8);
-            if (self[0x321]) Commentary_SayFielderEntering(gSecondCommentator, *(s32 *)(self + 0xa0), 0x8);
+            if (((CommentaryTask *)self)->unk320) Commentary_SayFielderEntering(gFirstCommentator, ((CommentaryTask *)self)->unkA0, 0x8);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayFielderEntering(gSecondCommentator, ((CommentaryTask *)self)->unkA0, 0x8);
             break;
         case 0x86:
-            if (self[0x320]) Commentary_SayFielderLeaving(gFirstCommentator, *(s32 *)(self + 0x7c));
-            if (self[0x321]) Commentary_SayFielderLeaving(gSecondCommentator, *(s32 *)(self + 0x7c));
+            if (((CommentaryTask *)self)->unk320) Commentary_SayFielderLeaving(gFirstCommentator, ((CommentaryTask *)self)->unk7C);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayFielderLeaving(gSecondCommentator, ((CommentaryTask *)self)->unk7C);
             break;
         case 0x87:
-            if (self[0x320]) Commentary_SayFielderEntering(gFirstCommentator, *(s32 *)(self + 0x9c), 0x9);
-            if (self[0x321]) Commentary_SayFielderEntering(gSecondCommentator, *(s32 *)(self + 0x9c), 0x9);
+            if (((CommentaryTask *)self)->unk320) Commentary_SayFielderEntering(gFirstCommentator, ((CommentaryTask *)self)->unk9C, 0x9);
+            if (((CommentaryTask *)self)->unk321) Commentary_SayFielderEntering(gSecondCommentator, ((CommentaryTask *)self)->unk9C, 0x9);
             break;
         case 0x88:
             CommentaryTask_RunScript(self, 0x88);
@@ -3127,14 +3168,14 @@ extern void fn_1_18872C(void *, void *);
 void CommentaryTask_RunScript(u8 *arg0, s32 arg1) {
     u32 i;
 
-    if (arg0[0x322] != 0) {
+    if (((CommentaryTask *)arg0)->unk322 != 0) {
         return;
     }
-    if (arg0[0x320] != 0 && ((void **)(arg0 + 0xB0))[arg1] != 0) {
+    if (((CommentaryTask *)arg0)->unk320 != 0 && ((void **)(arg0 + 0xB0))[arg1] != 0) {
         fn_1_188880(gFirstCommentator, ((void **)(arg0 + 0xB0))[arg1]);
     }
-    if (arg0[0x321] != 0) {
-        if (arg0[0x320] != 0) {
+    if (((CommentaryTask *)arg0)->unk321 != 0) {
+        if (((CommentaryTask *)arg0)->unk320 != 0) {
             Commentary_CopyTeamName(gSecondCommentator, Commentary_GetTeamNameLine(gFirstCommentator));
             for (i = 0; i < 4; i++) {
                 Commentary_AddVoiceName(gSecondCommentator, (void *)Commentary_GetKeptName(gFirstCommentator, i));
@@ -3151,13 +3192,13 @@ void *Commentary_GetTeamNameLine(u8 *arg0) {
 }
 
 void CommentaryTask_RunLastScript(u8 *arg0, s32 arg1) {
-    if (arg0[0x320] != 0 && ((void **)(arg0 + 0xB0))[arg1] != 0) {
+    if (((CommentaryTask *)arg0)->unk320 != 0 && ((void **)(arg0 + 0xB0))[arg1] != 0) {
         fn_1_188880(gFirstCommentator, ((void **)(arg0 + 0xB0))[arg1]);
     }
-    if (arg0[0x321] != 0 && ((void **)(arg0 + 0xB0))[arg1] != 0) {
+    if (((CommentaryTask *)arg0)->unk321 != 0 && ((void **)(arg0 + 0xB0))[arg1] != 0) {
         fn_1_188880(gSecondCommentator, ((void **)(arg0 + 0xB0))[arg1]);
     }
-    arg0[0x322] = 1;
+    ((CommentaryTask *)arg0)->unk322 = 1;
 }
 
 void CommentaryTask_StopSpeech(void *arg0) {
@@ -3445,19 +3486,19 @@ void CommentaryTask_CallThirdRunnerSafeOnTag(void *arg0) { CommentaryTask_AddEve
 
 void CommentaryTask_CallInjury(void *arg0, void *arg1_) {
     int arg1 = (int)arg1_;
-    *(int *)((char *)arg0 + 0x5c) = arg1;
+    ((CommentaryTask *)arg0)->unk5C = arg1;
     CommentaryTask_AddEvent(arg0, 0x4e);
 }
 
 void CommentaryTask_CallInjuredLeaves(void *arg0, void *arg1_) {
     int arg1 = (int)arg1_;
-    *(int *)((char *)arg0 + 0x5c) = arg1;
+    ((CommentaryTask *)arg0)->unk5C = arg1;
     CommentaryTask_AddEvent(arg0, 0x4f);
 }
 
 void CommentaryTask_CallInjuredStays(void *arg0, void *arg1_) {
     int arg1 = (int)arg1_;
-    *(int *)((char *)arg0 + 0x5c) = arg1;
+    ((CommentaryTask *)arg0)->unk5C = arg1;
     CommentaryTask_AddEvent(arg0, 0x50);
 }
 
@@ -3536,12 +3577,12 @@ void CommentaryTask_CallNewBatter(void *arg0) { CommentaryTask_AddEvent(arg0, 0x
 #pragma function_align 4
 void CommentaryTask_UpdateIdleTalk(u8 *arg0) {
     Tbl26EB54 tbl = (*(const Tbl26EB54 *)gCommentaryIdleTalk);
-    if ((*(u32 *)(arg0 + 0xA8))-- == 0) {
-        CommentaryTask_AddEvent(arg0, tbl.e[*(u32 *)(arg0 + 0xAC)].c);
-        *(u32 *)(arg0 + 0xA8) = tbl.e[*(u32 *)(arg0 + 0xAC)].a + Rand_RangeFromMatch(tbl.e[*(u32 *)(arg0 + 0xAC)].b);
-        *(u32 *)(arg0 + 0xAC) = (*(u32 *)(arg0 + 0xAC) + 1) % 19;
-    } else if (*(u32 *)(arg0 + 0xA8) > 200) {
-        *(u32 *)(arg0 + 0xA8) = 200;
+    if ((((CommentaryTask *)arg0)->unkA8)-- == 0) {
+        CommentaryTask_AddEvent(arg0, tbl.e[((CommentaryTask *)arg0)->unkAC].c);
+        ((CommentaryTask *)arg0)->unkA8 = tbl.e[((CommentaryTask *)arg0)->unkAC].a + Rand_RangeFromMatch(tbl.e[((CommentaryTask *)arg0)->unkAC].b);
+        ((CommentaryTask *)arg0)->unkAC = (((CommentaryTask *)arg0)->unkAC + 1) % 19;
+    } else if (((CommentaryTask *)arg0)->unkA8 > 200) {
+        ((CommentaryTask *)arg0)->unkA8 = 200;
     }
 }
 #pragma function_align reset
@@ -3601,8 +3642,8 @@ void CommentaryTask_CallFirstLineup(void *arg0) { CommentaryTask_AddEvent(arg0, 
 
 void CommentaryTask_CallStartingFielder(u8 *arg0, void *arg1_, s32 arg2) {
     s32 arg1 = (s32)arg1_;
-    *(s32 *)(arg0 + 0x60) = arg1;
-    *(s32 *)(arg0 + 0x64) = arg2;
+    ((CommentaryTask *)arg0)->unk60 = arg1;
+    ((CommentaryTask *)arg0)->unk64 = arg2;
     CommentaryTask_AddEvent(arg0, 0x73);
 }
 
@@ -3613,73 +3654,73 @@ void CommentaryTask_CallWarmUp(void *arg0) { CommentaryTask_AddEvent(arg0, 0x75)
 void CommentaryTask_StartConditions(void *arg0) { CommentaryTask_AddEvent(arg0, 0x77); }
 
 void CommentaryTask_CallCatcherLeaving(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x68) = arg1;
+    ((CommentaryTask *)arg0)->unk68 = arg1;
     CommentaryTask_AddEvent(arg0, 0x78);
 }
 
 void CommentaryTask_CallCatcherEntering(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x88) = arg1;
+    ((CommentaryTask *)arg0)->unk88 = arg1;
     CommentaryTask_AddEvent(arg0, 0x79);
 }
 
-void CommentaryTask_CallFirstBasemanLeaving(void *arg0, int arg1) { *(int *)((char *)arg0 + 0x6c) = arg1; CommentaryTask_AddEvent(arg0, 0x7a); }
+void CommentaryTask_CallFirstBasemanLeaving(void *arg0, int arg1) { ((CommentaryTask *)arg0)->unk6C = arg1; CommentaryTask_AddEvent(arg0, 0x7a); }
 
-void CommentaryTask_CallFirstBasemanEntering(void *arg0, int arg1) { *(int *)((char *)arg0 + 0x8c) = arg1; CommentaryTask_AddEvent(arg0, 0x7b); }
+void CommentaryTask_CallFirstBasemanEntering(void *arg0, int arg1) { ((CommentaryTask *)arg0)->unk8C = arg1; CommentaryTask_AddEvent(arg0, 0x7b); }
 
-void CommentaryTask_CallSecondBasemanLeaving(void *arg0, int arg1) { *(int *)((char *)arg0 + 0x70) = arg1; CommentaryTask_AddEvent(arg0, 0x7c); }
+void CommentaryTask_CallSecondBasemanLeaving(void *arg0, int arg1) { ((CommentaryTask *)arg0)->unk70 = arg1; CommentaryTask_AddEvent(arg0, 0x7c); }
 
 void CommentaryTask_CallSecondBasemanEntering(void *arg0, int arg1) {
-    *(int *)((char *)arg0 + 0x90) = arg1;
+    ((CommentaryTask *)arg0)->unk90 = arg1;
     CommentaryTask_AddEvent(arg0, 0x7d);
 }
 
 void CommentaryTask_CallThirdBasemanLeaving(void *arg0, int arg1) {
-    *(int *)((char *)arg0 + 0x74) = arg1;
+    ((CommentaryTask *)arg0)->unk74 = arg1;
     CommentaryTask_AddEvent(arg0, 0x7e);
 }
 
 void CommentaryTask_CallThirdBasemanEntering(void *arg0, int arg1) {
-    *(int *)((char *)arg0 + 0x94) = arg1;
+    ((CommentaryTask *)arg0)->unk94 = arg1;
     CommentaryTask_AddEvent(arg0, 0x7f);
 }
 
 void CommentaryTask_CallShortstopLeaving(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x78) = arg1;
+    ((CommentaryTask *)arg0)->unk78 = arg1;
     CommentaryTask_AddEvent(arg0, 0x80);
 }
 
 void CommentaryTask_CallShortstopEntering(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x98) = arg1;
+    ((CommentaryTask *)arg0)->unk98 = arg1;
     CommentaryTask_AddEvent(arg0, 0x81);
 }
 
 void CommentaryTask_CallLeftFielderLeaving(void *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 0x84) = arg1;
+    ((CommentaryTask *)arg0)->unk84 = arg1;
     CommentaryTask_AddEvent(arg0, 0x82);
 }
 
 void CommentaryTask_CallLeftFielderEntering(void *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 0xA4) = arg1;
+    ((CommentaryTask *)arg0)->unkA4 = arg1;
     CommentaryTask_AddEvent(arg0, 0x83);
 }
 
 void CommentaryTask_CallCenterFielderLeaving(void *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 0x80) = arg1;
+    ((CommentaryTask *)arg0)->unk80 = arg1;
     CommentaryTask_AddEvent(arg0, 0x84);
 }
 
 void CommentaryTask_CallCenterFielderEntering(void *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 0xA0) = arg1;
+    ((CommentaryTask *)arg0)->unkA0 = arg1;
     CommentaryTask_AddEvent(arg0, 0x85);
 }
 
 void CommentaryTask_CallRightFielderLeaving(void *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 0x7C) = arg1;
+    ((CommentaryTask *)arg0)->unk7C = arg1;
     CommentaryTask_AddEvent(arg0, 0x86);
 }
 
 void CommentaryTask_CallRightFielderEntering(void *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 0x9C) = arg1;
+    ((CommentaryTask *)arg0)->unk9C = arg1;
     CommentaryTask_AddEvent(arg0, 0x87);
 }
 
@@ -3694,8 +3735,8 @@ void CommentaryTask_CallPitch(void *arg0) {
 }
 
 void CommentaryTask_ChooseSpeaker(u8 *arg0) {
-    arg0[0x320] = 0;
-    arg0[0x321] = 1;
+    ((CommentaryTask *)arg0)->unk320 = 0;
+    ((CommentaryTask *)arg0)->unk321 = 1;
 }
 
 extern void *gVoiceMenuHelpTexts[];

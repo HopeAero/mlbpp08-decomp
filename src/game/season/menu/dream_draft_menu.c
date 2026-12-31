@@ -34,6 +34,45 @@
 #include "game/ui/levels_menu.h"
 #include "game/ui/scroll_window.h"
 
+/* Camp Site Menu: 0x2C30 bytes. */
+typedef struct CampSiteMenu {
+    u8 pad0[0x2BA4];
+    /* 2BA4 */ s32 unk2BA4;
+    u8 pad2BA8[0x88];
+} CampSiteMenu;
+
+/* Season Day Menu: 0x2BA0 bytes. */
+typedef struct SeasonDayMenu {
+    u8 pad0[0x2B98];
+    /* 2B98 */ s32 unk2B98;
+    u8 pad2B9C[0x4];
+} SeasonDayMenu;
+
+/* Season Shop: 0x2BB0 bytes. */
+typedef struct SeasonShop {
+    u8 pad0[0x2B98];
+    /* 2B98 */ void *unk2B98;
+    u8 pad2B9C[0x14];
+} SeasonShop;
+
+/* Season Start Menu: 0x2C50 bytes. */
+typedef struct SeasonStartMenu {
+    u8 pad0[0x2BA4];
+    /* 2BA4 */ s32 unk2BA4;
+    u8 pad2BA8[0x6C];
+    /* 2C14 */ s32 unk2C14;
+    /* 2C18 */ void *unk2C18;
+    u8 pad2C1C[0x8];
+    /* 2C24 */ void *unk2C24;
+    /* 2C28 */ void *unk2C28;
+    /* 2C2C */ void *unk2C2C;
+    /* 2C30 */ void *unk2C30;
+    /* 2C34 */ void *unk2C34;
+    u8 pad2C38[0x4];
+    /* 2C3C */ void *unk2C3C;
+    u8 pad2C40[0x10];
+} SeasonStartMenu;
+
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
@@ -1130,7 +1169,7 @@ extern "C" void SeasonShop_Build(u8 *arg0) {
     SeasonValueDisplay_SetLabelAndPosition(((void *(*)(void *))SeasonShop_GetMoneyPanel)(arg0 + 0x2BA0), 0x9D8, t + 4, t[6]);
     n = Finance_GetMoney();
     SeasonValueDisplay_SetTargetValue(((void *(*)(void *))SeasonShop_GetMoneyPanel)(arg0 + 0x2BA0), n);
-    SeasonScreen_RegisterDisplayPicture(arg0, *(void **)(arg0 + 0x2B98), 0);
+    SeasonScreen_RegisterDisplayPicture(arg0, ((SeasonShop *)arg0)->unk2B98, 0);
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -1232,8 +1271,8 @@ void SeasonShop_Leave(u8 *arg0, s32 arg1) {
         p = Finance_GetMoney();
         SeasonShop_GetMoneyPanel(arg0 + 0x2BA0);
         Finance_AddExpense(8, p - SeasonValueDisplay_GetTargetValue());
-        SeasonShopList_SavePurchases(*(void **)(arg0 + 0x2B98));
-        if (SeasonShopList_HasPurchases((u8 *)(*(void **)(arg0 + 0x2B98))) != 0) {
+        SeasonShopList_SavePurchases(((SeasonShop *)arg0)->unk2B98);
+        if (SeasonShopList_HasPurchases((u8 *)(((SeasonShop *)arg0)->unk2B98)) != 0) {
             SeasonShop_Say(arg0, 3);
         } else {
             SeasonShop_Say(arg0, 2);
@@ -1458,7 +1497,7 @@ void CampSiteMenu_CopyStep(void *, Unk55CDA8);
 /* Changes the step the spring training screen is in; it has only one. */
 void CampSiteMenu_SetStep(void *arg0, s32 arg1) {
     Unk55CDA8 tbl[1];
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
+    ((CampSiteMenu *)arg0)->unk2BA4 = arg1;
     tbl[0] = ((Unk55CDA8 *)lbl_1_rodata_407FC)[0];
     CampSiteMenu_CopyStep(arg0, tbl[arg1]);
 }
@@ -1692,7 +1731,7 @@ void SeasonStartMenu_DrawChoice(u8 *, s32);
 void SeasonStartMenu_SetStep(void *arg0, s32 arg1) {
     struct TT555A84 tbl;
     struct T555A84 sel;
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
+    ((SeasonStartMenu *)arg0)->unk2BA4 = arg1;
     tbl = (*(struct TT555A84 *)lbl_1_rodata_40810);
     sel = tbl.t[arg1];
     SeasonStartMenu_CopyStep(arg0, &sel);
@@ -1727,12 +1766,12 @@ extern "C" void SeasonStartMenu_UpdateStartChoice(u8 *arg0) {
     } else if (Input_IsAcceptPressed(0) != 0) {
         if (ListCursor_GetIndex(arg0 + 0x2BA8) == 0) {
             SeasonStartMenu_SetStep(arg0, 1);
-            *(s32 *)(arg0 + 0x2C14) = 0;
+            ((SeasonStartMenu *)arg0)->unk2C14 = 0;
             SeasonStartMenu_DrawChoice(arg0, 1);
             (*(VObj64B **)(arg0 + 0x2C18))->vf10(0);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
         } else if (ListCursor_GetIndex(arg0 + 0x2BA8) == 1) {
-            if (Node_IsVisible(*(void **)(arg0 + 0x2C3C)) != 0) {
+            if (Node_IsVisible(((SeasonStartMenu *)arg0)->unk2C3C) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             } else {
                 SeasonSetup_SetStartChoice(SeasonSetup_Get(), 1);
@@ -1808,22 +1847,22 @@ __declspec(section ".rodata") void * lbl_1_rodata_40810[12] = {
 
 /* Changes with a fade the pair start or continue for the pair default or own settings. */
 extern "C" void SeasonStartMenu_UpdateTurn(u8 *arg0) {
-    s32 n = ++*(s32 *)(arg0 + 0x2C14);
+    s32 n = ++((SeasonStartMenu *)arg0)->unk2C14;
     if (n < 0x12) {
-        Pane_AddRotX(*(void **)(arg0 + 0x2C28), Math_DegreesToRadians(5.0f));
-        Pane_AddRotX(*(void **)(arg0 + 0x2C2C), Math_DegreesToRadians(5.0f));
-        Pane_AddRotX(*(void **)(arg0 + 0x2C3C), Math_DegreesToRadians(5.0f));
+        Pane_AddRotX(((SeasonStartMenu *)arg0)->unk2C28, Math_DegreesToRadians(5.0f));
+        Pane_AddRotX(((SeasonStartMenu *)arg0)->unk2C2C, Math_DegreesToRadians(5.0f));
+        Pane_AddRotX(((SeasonStartMenu *)arg0)->unk2C3C, Math_DegreesToRadians(5.0f));
     } else if (n == 0x12) {
         (*(Obj660128 **)(arg0 + 0x2C28))->v10(0);
         (*(Obj660128 **)(arg0 + 0x2C2C))->v10(0);
         (*(Obj660128 **)(arg0 + 0x2C3C))->v10(0);
         (*(Obj660128 **)(arg0 + 0x2C30))->v10(1);
         (*(Obj660128 **)(arg0 + 0x2C34))->v10(1);
-        Pane_SetRotX(*(void **)(arg0 + 0x2C30), Math_DegreesToRadians(270.0f));
-        Pane_SetRotX(*(void **)(arg0 + 0x2C34), Math_DegreesToRadians(270.0f));
+        Pane_SetRotX(((SeasonStartMenu *)arg0)->unk2C30, Math_DegreesToRadians(270.0f));
+        Pane_SetRotX(((SeasonStartMenu *)arg0)->unk2C34, Math_DegreesToRadians(270.0f));
     } else if (n < 0x24) {
-        Pane_AddRotX(*(void **)(arg0 + 0x2C30), Math_DegreesToRadians(5.0f));
-        Pane_AddRotX(*(void **)(arg0 + 0x2C34), Math_DegreesToRadians(5.0f));
+        Pane_AddRotX(((SeasonStartMenu *)arg0)->unk2C30, Math_DegreesToRadians(5.0f));
+        Pane_AddRotX(((SeasonStartMenu *)arg0)->unk2C34, Math_DegreesToRadians(5.0f));
     } else if (n >= 0x24) {
         SeasonStartMenu_SetStep(arg0, 2);
         (*(Obj660128 **)(arg0 + 0x2C18))->v10(1);
@@ -1845,7 +1884,7 @@ extern "C" void SeasonStartMenu_UpdateSettingsChoice(u8 *arg0) {
     } else if (Input_IsCancelPressed(0) != 0) {
         SeasonStartMenu_SetStep(arg0, 3);
         ListCursor_SetIndex(arg0 + 0x2BA8, 0);
-        *(s32 *)(arg0 + 0x2C14) = 0;
+        ((SeasonStartMenu *)arg0)->unk2C14 = 0;
         SeasonStartMenu_DrawChoice(arg0, 0);
         (*(VObj64B **)(arg0 + 0x2C18))->vf10(0);
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
@@ -1878,12 +1917,12 @@ extern "C" int SeasonSetup_HasSavedSeason(u8 *arg0);
 struct V6660B0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 /* Changes with a fade back to the pair start or continue. */
 extern "C" void SeasonStartMenu_UpdateTurnBack(u8 *p) {
-    *(s32 *)(p + 0x2C14) += 1;
-    if (*(s32 *)(p + 0x2C14) < 0x12) {
-        Pane_AddRotX(*(void **)(p + 0x2C30), Math_DegreesToRadians(5.0f));
-        Pane_AddRotX(*(void **)(p + 0x2C34), Math_DegreesToRadians(5.0f));
+    ((SeasonStartMenu *)p)->unk2C14 += 1;
+    if (((SeasonStartMenu *)p)->unk2C14 < 0x12) {
+        Pane_AddRotX(((SeasonStartMenu *)p)->unk2C30, Math_DegreesToRadians(5.0f));
+        Pane_AddRotX(((SeasonStartMenu *)p)->unk2C34, Math_DegreesToRadians(5.0f));
     }
-    if (*(s32 *)(p + 0x2C14) == 0x12) {
+    if (((SeasonStartMenu *)p)->unk2C14 == 0x12) {
         (*(V6660B0 **)(p + 0x2C30))->vf10(0);
         (*(V6660B0 **)(p + 0x2C34))->vf10(0);
         (*(V6660B0 **)(p + 0x2C28))->vf10(1);
@@ -1891,14 +1930,14 @@ extern "C" void SeasonStartMenu_UpdateTurnBack(u8 *p) {
         if (SeasonSetup_HasSavedSeason((u8 *)SeasonSetup_Get()) == 0) {
             (*(V6660B0 **)(p + 0x2C3C))->vf10(1);
         }
-        Pane_SetRotX(*(void **)(p + 0x2C28), Math_DegreesToRadians(270.0f));
-        Pane_SetRotX(*(void **)(p + 0x2C2C), Math_DegreesToRadians(270.0f));
-        Pane_SetRotX(*(void **)(p + 0x2C3C), Math_DegreesToRadians(270.0f));
+        Pane_SetRotX(((SeasonStartMenu *)p)->unk2C28, Math_DegreesToRadians(270.0f));
+        Pane_SetRotX(((SeasonStartMenu *)p)->unk2C2C, Math_DegreesToRadians(270.0f));
+        Pane_SetRotX(((SeasonStartMenu *)p)->unk2C3C, Math_DegreesToRadians(270.0f));
     }
-    if (*(s32 *)(p + 0x2C14) < 0x24) {
-        Pane_AddRotX(*(void **)(p + 0x2C28), Math_DegreesToRadians(5.0f));
-        Pane_AddRotX(*(void **)(p + 0x2C2C), Math_DegreesToRadians(5.0f));
-        Pane_AddRotX(*(void **)(p + 0x2C3C), Math_DegreesToRadians(5.0f));
+    if (((SeasonStartMenu *)p)->unk2C14 < 0x24) {
+        Pane_AddRotX(((SeasonStartMenu *)p)->unk2C28, Math_DegreesToRadians(5.0f));
+        Pane_AddRotX(((SeasonStartMenu *)p)->unk2C2C, Math_DegreesToRadians(5.0f));
+        Pane_AddRotX(((SeasonStartMenu *)p)->unk2C3C, Math_DegreesToRadians(5.0f));
     } else {
         SeasonStartMenu_SetStep(p, 0);
         (*(V6660B0 **)(p + 0x2C18))->vf10(1);
@@ -1916,8 +1955,8 @@ void SeasonStartMenu_DrawChoice(u8 *arg0, s32 arg1) {
     char buf[0x10] __attribute__((aligned(16)));
     s32 idx = ListCursor_GetIndex(arg0 + 0x2BA8);
     SeasonLayout_GetPicturePosition(buf, 0x7C0, lbl_1_data_15B368[idx][0]);
-    Pane_SetPos(*(void **)(arg0 + 0x2C18), buf);
-    HelpBox_SetText(*(void **)(arg0 + 0x2C24), Text_GetSeasonText(10, idx + arg1 * 2));
+    Pane_SetPos(((SeasonStartMenu *)arg0)->unk2C18, buf);
+    HelpBox_SetText(((SeasonStartMenu *)arg0)->unk2C24, Text_GetSeasonText(10, idx + arg1 * 2));
 }
 #pragma cplusplus on
 extern "C" void CursorFrame_SetHeight(void *, f32);
@@ -2041,7 +2080,7 @@ void SeasonDayMenu_RequestFiles(void *arg0) {
 /* Starts the task of the season screen without choices. */
 void SeasonDayMenu_Build(u8 *arg0) {
     SeasonScreen_Build(arg0);
-    *(s32 *)(arg0 + 0x2B98) = ((s32 (*)(u8 *))fn_1_6C72F8)(arg0);
+    ((SeasonDayMenu *)arg0)->unk2B98 = ((s32 (*)(u8 *))fn_1_6C72F8)(arg0);
     fn_1_62FAEC();
 }
 

@@ -46,6 +46,52 @@
 #include "game/save/save_jobs.h"
 #include "game/ui/panel.h"
 
+/* Edit Number Menu: 0x5910 bytes. */
+typedef struct EditNumberMenu {
+    u8 pad0[0x21C];
+    /* 021C */ u32 unk21C;
+    u8 pad220[0x271C];
+    /* 293C */ void *unk293C;
+    u8 pad2940[0x54];
+    /* 2994 */ void *unk2994;
+    u8 pad2998[0x40];
+    /* 29D8 */ void *unk29D8;
+    u8 pad29DC[0x2D68];
+    /* 5744 */ s32 unk5744;
+    /* 5748 */ s32 unk5748;
+    u8 pad574C[0x4];
+    /* 5750 */ s32 unk5750;
+    /* 5754 */ s32 unk5754;
+    /* 5758 */ s32 unk5758;
+    u8 pad575C[0x1B4];
+} EditNumberMenu;
+
+/* Edit Select Menu: 0x2DF0 bytes. */
+typedef struct EditSelectMenu {
+    u8 pad0[0x2938];
+    /* 2938 */ s32 unk2938;
+    /* 293C */ s32 unk293C;
+    u8 pad2940[0x2C0];
+    /* 2C00 */ void *unk2C00;
+    u8 pad2C04[0x1DC];
+    /* 2DE0 */ void *unk2DE0;
+    /* 2DE4 */ void *unk2DE4;
+    /* 2DE8 */ void *unk2DE8;
+    u8 pad2DEC[0x4];
+} EditSelectMenu;
+
+/* Used Number List: 0x20C bytes. */
+typedef struct UsedNumberList {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    /* 00C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 014 */ void *unk14;
+    /* 018 */ void *unk18;
+    u8 pad1C[0x1F0];
+} UsedNumberList;
+
 #pragma cplusplus on
 extern "C" {
 }
@@ -490,7 +536,7 @@ void * EditNumberMenu_Create(void * o_) {
 
 /* Prepares one of the two lists of numbers in use: major league squad and minors. */
 void *EditNumberMenu_CreateList(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x21C) = (u32)((u8 *)lbl_1_data_143368);
+    ((EditNumberMenu *)arg0)->unk21C = (u32)((u8 *)lbl_1_data_143368);
     UsedNumberList_Create(arg0);
     return arg0;
 }
@@ -1358,27 +1404,27 @@ extern "C" void EditNumberMenu_DrawList(u8 *self) {
     s32 start;
     s32 i;
     s32 *e;
-    n = fn_1_50188C((int *)(self + *(s32 *)(self + 0x5744) * 0x220 + 0x5300));
-    *(s32 *)(self + 0x5758) = n;
+    n = fn_1_50188C((int *)(self + ((EditNumberMenu *)self)->unk5744 * 0x220 + 0x5300));
+    ((EditNumberMenu *)self)->unk5758 = n;
     if (n % 2 == 0) {
-        *(s32 *)(self + 0x5758) = n / 2;
+        ((EditNumberMenu *)self)->unk5758 = n / 2;
     } else {
-        *(s32 *)(self + 0x5758) = n / 2 + 1;
+        ((EditNumberMenu *)self)->unk5758 = n / 2 + 1;
     }
-    ScrollBar_SetCount(*(void **)(self + 0x29d8), *(s32 *)(self + 0x5758));
-    if ((*(s32 *)(self + 0x5754) = *(s32 *)(self + 0x5758) - 8) < 0) {
-        *(s32 *)(self + 0x5754) = 0;
+    ScrollBar_SetCount(((EditNumberMenu *)self)->unk29D8, ((EditNumberMenu *)self)->unk5758);
+    if ((((EditNumberMenu *)self)->unk5754 = ((EditNumberMenu *)self)->unk5758 - 8) < 0) {
+        ((EditNumberMenu *)self)->unk5754 = 0;
     }
-    if (*(s32 *)(self + 0x5750) > *(s32 *)(self + 0x5754)) {
-        *(s32 *)(self + 0x5750) = *(s32 *)(self + 0x5754);
+    if (((EditNumberMenu *)self)->unk5750 > ((EditNumberMenu *)self)->unk5754) {
+        ((EditNumberMenu *)self)->unk5750 = ((EditNumberMenu *)self)->unk5754;
     }
-    a = *(s32 *)(self + 0x5750) + 7;
-    if (a >= *(s32 *)(self + 0x5758)) {
-        a = *(s32 *)(self + 0x5758) - 1;
+    a = ((EditNumberMenu *)self)->unk5750 + 7;
+    if (a >= ((EditNumberMenu *)self)->unk5758) {
+        a = ((EditNumberMenu *)self)->unk5758 - 1;
     }
-    ScrollBar_SetPosition(*(void **)(self + 0x29d8), a, 1);
-    start = *(s32 *)(self + 0x5750) * 2;
-    top = fn_1_50188C((int *)(self + *(s32 *)(self + 0x5744) * 0x220 + 0x5300)) - start;
+    ScrollBar_SetPosition(((EditNumberMenu *)self)->unk29D8, a, 1);
+    start = ((EditNumberMenu *)self)->unk5750 * 2;
+    top = fn_1_50188C((int *)(self + ((EditNumberMenu *)self)->unk5744 * 0x220 + 0x5300)) - start;
     if (top > 16) {
         top = 16;
     }
@@ -1386,7 +1432,7 @@ extern "C" void EditNumberMenu_DrawList(u8 *self) {
         ((V10_501B28 *)(self + 0x2a00))[i].v10(0);
     }
     for (top--; top >= 0; top--) {
-        e = fn_1_501890(self + *(s32 *)(self + 0x5744) * 0x220 + 0x5300, start + top);
+        e = fn_1_501890(self + ((EditNumberMenu *)self)->unk5744 * 0x220 + 0x5300, start + top);
         ((V10_501B28 *)(self + 0x2a00))[top].v10(1);
         NumberText_SetUniformNumber(((T501B28 *)self)->a[top], *(u16 *)((u8 *)e + 6), 0);
         (((T501B28 *)self)->b[top])->v48(e[0]);
@@ -1400,29 +1446,29 @@ extern "C" void EditNumberMenu_DrawList(u8 *self) {
 void EditNumberMenu_DrawPage(u8 *arg0) {
     s32 i;
     for (i = 0; i < 14; i++) {
-        Picture_Load(arg0 + 0x4100 + i * 0x100, 0xbad, headingIds_4FF6E8[*(s32 *)(arg0 + 0x5744)][i]);
+        Picture_Load(arg0 + 0x4100 + i * 0x100, 0xbad, headingIds_4FF6E8[((EditNumberMenu *)arg0)->unk5744][i]);
     }
-    Picture_Load(arg0 + 0x4f00, 0xbad, titleIds_4FF6E8[*(s32 *)(arg0 + 0x5744) ^ 1]);
+    Picture_Load(arg0 + 0x4f00, 0xbad, titleIds_4FF6E8[((EditNumberMenu *)arg0)->unk5744 ^ 1]);
 }
 
 #pragma cplusplus on
 /* Puts the cursor on the number, on OK or on cancel. */
 extern "C" void EditNumberMenu_DrawCursor(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x5748)) {
+    switch (((EditNumberMenu *)arg0)->unk5748) {
     case 0:
         (*(VArg4F9190 **)(arg0 + 0x2994))->vf10(1);
-        Screen_AttachNode(*(void **)(arg0 + 0x2994), arg0 + 0x5000);
-        CursorFrame_SetSize(*(void **)(arg0 + 0x2994), 65.0f, 45.0f);
+        Screen_AttachNode(((EditNumberMenu *)arg0)->unk2994, arg0 + 0x5000);
+        CursorFrame_SetSize(((EditNumberMenu *)arg0)->unk2994, 65.0f, 45.0f);
         break;
     case 1:
         (*(VArg4F9190 **)(arg0 + 0x2994))->vf10(1);
-        Screen_AttachNode(*(void **)(arg0 + 0x2994), arg0 + 0x5100);
-        CursorFrame_SetSize(*(void **)(arg0 + 0x2994), 65.0f, 45.0f);
+        Screen_AttachNode(((EditNumberMenu *)arg0)->unk2994, arg0 + 0x5100);
+        CursorFrame_SetSize(((EditNumberMenu *)arg0)->unk2994, 65.0f, 45.0f);
         break;
     case 2:
         (*(VArg4F9190 **)(arg0 + 0x2994))->vf10(1);
-        Screen_AttachNode(*(void **)(arg0 + 0x2994), *(void **)(arg0 + 0x293C));
-        CursorFrame_SetSize(*(void **)(arg0 + 0x2994), 151.0f, 64.0f);
+        Screen_AttachNode(((EditNumberMenu *)arg0)->unk2994, ((EditNumberMenu *)arg0)->unk293C);
+        CursorFrame_SetSize(((EditNumberMenu *)arg0)->unk2994, 151.0f, 64.0f);
         break;
     default:
         (*(VArg4F9190 **)(arg0 + 0x2994))->vf10(0);
@@ -1467,9 +1513,9 @@ int UsedNumberList_AddBlock(void *arg0);
 int UsedNumberList_Add(void *arg0, void *arg1) {
     void UsedNumberList_CopyEntry(void *, void *);
     int UsedNumberList_AddBlock(void *);
-    UsedNumberList_CopyEntry(*(char **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 8 + 0xc, arg1);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    if (++*(s32 *)((char *)arg0 + 0xc) >= 0x40) {
+    UsedNumberList_CopyEntry(*(char **)((char *)arg0 + 0x18) + ((UsedNumberList *)arg0)->unkC * 8 + 0xc, arg1);
+    ((UsedNumberList *)arg0)->unk4 += 1;
+    if (++((UsedNumberList *)arg0)->unkC >= 0x40) {
         UsedNumberList_AddBlock(arg0);
     }
     return 1;
@@ -1491,11 +1537,11 @@ extern "C" int UsedNumberList_Empty(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((UsedNumberList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((UsedNumberList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((UsedNumberList *)arg0)->unk4 = 0;
+    ((UsedNumberList *)arg0)->unk8 = 1;
+    ((UsedNumberList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1511,12 +1557,12 @@ int UsedNumberList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((UsedNumberList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((UsedNumberList *)arg0)->unk18 + 4) = node;
+    ((UsedNumberList *)arg0)->unk18 = node;
+    ((UsedNumberList *)arg0)->unk8 += 1;
+    ((UsedNumberList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -1530,9 +1576,9 @@ void UsedNumberList_CopyEntry(void *__restrict arg0, void *__restrict arg1) {
 extern void *lbl_1_data_143380[];
 /* Prepares a block of 64 numbers of a list. */
 void *UsedNumberList_CreateBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_143380);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((UsedNumberList *)arg0)->vtable = ((u32 *)lbl_1_data_143380);
+    ((UsedNumberList *)arg0)->unk8 = (s32)arg0;
+    ((UsedNumberList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -1651,9 +1697,9 @@ void EditSelectMenu_BuildReset(u8 *arg0) {
     Pane_SetRoot(arg0 + 0x2cd0, 0);
     Picture_Load(arg0 + 0x2cd0, 0xbac, lbl_1_data_143390);
     Screen_AttachNode(arg0 + 0x2cd0, (void *)Screen_GetLayer(arg0, 7));
-    *(void **)(arg0 + 0x2de0) = FileData_GetAddress(0x609, 0x40000020);
-    *(void **)(arg0 + 0x2de4) = FileData_GetAddress(0x609, 0x400416A0);
-    *(void **)(arg0 + 0x2de8) = FileData_GetAddress(0x609, 0x40041060);
+    ((EditSelectMenu *)arg0)->unk2DE0 = FileData_GetAddress(0x609, 0x40000020);
+    ((EditSelectMenu *)arg0)->unk2DE4 = FileData_GetAddress(0x609, 0x400416A0);
+    ((EditSelectMenu *)arg0)->unk2DE8 = FileData_GetAddress(0x609, 0x40041060);
 }
 
 extern void EditSelectMenu_BuildReset(u8 *arg0);
@@ -1672,17 +1718,17 @@ extern "C" void EditSelectMenu_Build(u8 *arg0) {
 
         Player_Create(found);
         count = 200;
-        if (*(s32 *)(arg0 + 0x2938) >= 1 && *(s32 *)(arg0 + 0x2938) <= 30) {
+        if (((EditSelectMenu *)arg0)->unk2938 >= 1 && ((EditSelectMenu *)arg0)->unk2938 <= 30) {
             count = 40;
         }
         for (i = 0; i < count; i++) {
             if (Player_IsUsed(arg0 + 0x2954)) {
-                Entry5024DC entry = ((VObj5024DC *)arg0)->vfE8(*(s32 *)(arg0 + 0x2938), i);
+                Entry5024DC entry = ((VObj5024DC *)arg0)->vfE8(((EditSelectMenu *)arg0)->unk2938, i);
 
                 Player_Copy(found, &entry);
                 Player_Destroy(&entry, -1);
                 if (Player_GetId(found) == *(s32 *)((u8 *)EditSession_Get() + 0x10)) {
-                    *(s32 *)(arg0 + 0x293C) = i;
+                    ((EditSelectMenu *)arg0)->unk293C = i;
                     break;
                 }
             }
@@ -1716,7 +1762,7 @@ void EditSelectMenu_BuildTeams(u8 *o) {
     s32 i;
     s32 end;
     s32 j;
-    *(void **)(o + 0x2C00) = ((void *(*)(void *, void *, s32))TeamPicker_CreateIn)(o, (void *)Screen_GetLayer(o, 3), 7);
+    ((EditSelectMenu *)o)->unk2C00 = ((void *(*)(void *, void *, s32))TeamPicker_CreateIn)(o, (void *)Screen_GetLayer(o, 3), 7);
     for (i = 1; i <= 30; i++) {
         if (i >= 1 && i <= 14) {
             if (i >= 1 && i <= 5) {
@@ -1738,7 +1784,7 @@ void EditSelectMenu_BuildTeams(u8 *o) {
     }
     end = Roster_CountTeamPlayers(0) / 40 + 0x9C;
     for (j = 0x9C; j <= end; j++) {
-        ((void (*)(void *, s32, s32, s32, s32, s32, s32))TeamPicker_Add)(*(void **)(o + 0x2C00), j, 1, 2, 2, 0, 0);
+        ((void (*)(void *, s32, s32, s32, s32, s32, s32))TeamPicker_Add)(((EditSelectMenu *)o)->unk2C00, j, 1, 2, 2, 0, 0);
     }
 }
 #pragma cplusplus on

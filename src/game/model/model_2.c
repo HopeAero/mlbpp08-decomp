@@ -19,6 +19,16 @@
 #include "engine/model/texture_set.h"
 #include "game/model/uniform_painter.h"
 #include "game/screen.h"
+#include "game/model/bat_model_data.h"
+
+/* Field Bat: 0x140 bytes. */
+typedef struct FieldBat {
+    u8 pad0[0x130];
+    /* 130 */ void *unk130;
+    /* 134 */ s32 unk134;
+    /* 138 */ s32 unk138;
+    u8 pad13C[0x4];
+} FieldBat;
 s32 lbl_1_data_25FC8[] = {
     0x4002C720, 0x4002C760, 0x4002C7A0, 0x4002C7E0, 0x4002C820, 0x4002C860, 0x4002C8A0
 };
@@ -3244,8 +3254,8 @@ int FieldModel_Init(void *arg0) {
 void *FieldBat_Create(void *arg0) {
     ModelNode_Init(arg0);
     TextureSwap_Create((u8 *)arg0 + 0x110);
-    *(s32 *)((u8 *)arg0 + 0x134) = 0;
-    *(s32 *)((u8 *)arg0 + 0x138) = 0;
+    ((FieldBat *)arg0)->unk134 = 0;
+    ((FieldBat *)arg0)->unk138 = 0;
     return arg0;
 }
 
@@ -3317,7 +3327,7 @@ unsigned int FieldBat_IsVisible(void *arg0) { return (*(unsigned char *)((char *
 
 /* Chooses the shape of the bat of the plays in the field: whole, one of the two broken halves or cracked. */
 void FieldBat_SetShape(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x134) = arg1;
+    ((FieldBat *)arg0)->unk134 = arg1;
     switch (arg1) {
     case 0:
         ModelNode_SetModel(arg0, (void *)FileData_LoadModel(0x6A1, 0x4002E7EC));
@@ -3336,20 +3346,20 @@ void FieldBat_SetShape(u8 *arg0, s32 arg1) {
 
 /* Gets the shape of the bat of the plays in the field. */
 s32 FieldBat_GetShape(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x134);
+    return ((FieldBat *)arg0)->unk134;
 }
 
 /* Gives the bat of the plays in the field the colours of one of the 13 bats. */
 void FieldBat_SetType(u8 *arg0, void *arg1_) {
     int arg1 = (int)arg1_;
-    *(int *)(arg0 + 0x138) = arg1;
-    *(void **)(arg0 + 0x130) = FileData_LoadPalette(0x6A1, lbl_1_data_26410[arg1]);
+    ((FieldBat *)arg0)->unk138 = arg1;
+    ((FieldBat *)arg0)->unk130 = FileData_LoadPalette(0x6A1, lbl_1_data_26410[arg1]);
     TextureSwap_SetPalettes(arg0 + 0x110, (s32)(arg0 + 0x130), 1);
 }
 
 /* Gets which of the 13 bats the one of the plays in the field is. */
 int FieldBat_GetType(u8 *arg0) {
-    return *(int *)(arg0 + 0x138);
+    return ((FieldBat *)arg0)->unk138;
 }
 
 /* Puts the bat of the plays in the field in a hand, with its place and turn. */
@@ -4932,20 +4942,20 @@ s32 BatModel_Attach(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 /* Leaves the bat whole again. */
 void BatModel_MakeWhole(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x284) = 0;
-    *(u8 *)((u8 *)arg0 + 0x290) = 1;
+    ((BatModel *)arg0)->unk284 = 0;
+    ((BatModel *)arg0)->unk290 = 1;
 }
 
 #pragma cplusplus on
 /* Shows or hides a bat, with its second half if it is broken. */
 extern "C" void BatModel_SetVisible(u8 *arg0, s32 arg1) {
     ((VObj16683C *)(arg0 + 0x40))->vf10(arg1);
-    if (*(u8 *)(arg0 + 0x640) != 0) {
+    if (((BatModel *)arg0)->unk640 != 0) {
         ((VObj16683C *)(arg0 + 0x2A0))->vf10(arg1);
     } else {
         ((VObj16683C *)(arg0 + 0x2A0))->vf10(0);
     }
-    switch (*(s32 *)(arg0 + 0x284)) {
+    switch (((BatModel *)arg0)->unk284) {
     case 0:
     case 2:
         ((VObj16683C *)(arg0 + 0x150))->vf10(0);
@@ -4953,7 +4963,7 @@ extern "C" void BatModel_SetVisible(u8 *arg0, s32 arg1) {
         break;
     case 1:
         ((VObj16683C *)(arg0 + 0x150))->vf10(arg1);
-        if (*(u8 *)(arg0 + 0x640) != 0) {
+        if (((BatModel *)arg0)->unk640 != 0) {
             ((VObj16683C *)(arg0 + 0x470))->vf10(arg1);
         } else {
             ((VObj16683C *)(arg0 + 0x470))->vf10(0);
@@ -4965,26 +4975,26 @@ extern "C" void BatModel_SetVisible(u8 *arg0, s32 arg1) {
 
 /* Whether a bat is shown. */
 s32 BatModel_IsVisible(void* arg0) {
-    return (M2C_FIELD(arg0, u8*, 0x64) >> 6) & 1;
+    return (((BatModel *)arg0)->unk64 >> 6) & 1;
 }
 
 #pragma dont_inline on
 /* Chooses the hand the bat is made for: right-handed or left-handed. */
 void BatModel_SetSide(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x288) = arg1;
-    M2C_FIELD(arg0, u8 *, 0x290) = 1;
+    ((BatModel *)arg0)->unk288 = arg1;
+    ((BatModel *)arg0)->unk290 = 1;
 }
 #pragma dont_inline reset
 
 /* Sets whether a bat is whole, broken in two or cracked. */
 void BatModel_SetState(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x284) = arg1;
-    M2C_FIELD(arg0, u8 *, 0x290) = 1;
+    ((BatModel *)arg0)->unk284 = arg1;
+    ((BatModel *)arg0)->unk290 = 1;
 }
 
 /* Gets whether the bat is whole, broken or cracked. */
 s32 BatModel_GetState(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x284);
+    return ((BatModel *)arg0)->unk284;
 }
 
 extern u32 lbl_1_data_267F8[14];
@@ -5045,8 +5055,8 @@ void BatModel_SetShadowDirection(void *arg0) {
 #pragma cplusplus on
 /* Chooses whether a bat casts its shadow. */
 extern "C" void BatModel_SetShadow(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x640) = arg1;
-    ((VObj16FA1C *)arg0)->vf10((M2C_FIELD(arg0, u8 *, 0x64) >> 6) & 1);
+    ((BatModel *)arg0)->unk640 = arg1;
+    ((VObj16FA1C *)arg0)->vf10((((BatModel *)arg0)->unk64 >> 6) & 1);
 }
 #pragma cplusplus reset
 

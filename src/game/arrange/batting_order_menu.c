@@ -27,6 +27,27 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+
+/* Batting Order Menu: 0x48F0 bytes. */
+typedef struct BattingOrderMenu {
+    u8 pad0[0x2B44];
+    /* 2B44 */ s32 unk2B44;
+    u8 pad2B48[0x3A8];
+    /* 2EF0 */ s32 state;
+    /* 2EF4 */ s32 unk2EF4;
+    /* 2EF8 */ s32 unk2EF8;
+    /* 2EFC */ s32 unk2EFC;
+    /* 2F00 */ u8 unk2F00;
+    u8 pad2F01[0x1F3];
+    /* 30F4 */ u8 unk30F4;
+    u8 pad30F5[0x170B];
+    /* 4800 */ u8 unk4800;
+    u8 pad4801[0x37];
+    /* 4838 */ s32 unk4838;
+    u8 pad483C[0xAB];
+    /* 48E7 */ u8 unk48E7;
+    u8 pad48E8[0x8];
+} BattingOrderMenu;
 #pragma cplusplus on
 struct Sprite1E5B0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
@@ -1083,7 +1104,7 @@ void BattingOrderMenu_Refresh(void *arg0) {
 /* When a change of view ends, puts the other order back over the rest. */
 void BattingOrderMenu_EndSwap(void *arg0) {
     fn_1_17308(arg0);
-    if (M2C_FIELD(arg0, u8 *, 0x30F4) != 0) {
+    if (((BattingOrderMenu *)arg0)->unk30F4 != 0) {
         Screen_AttachNode((char *)arg0 + 0x2F10, (void *)Screen_GetLayer(arg0, 9));
     }
 }
@@ -1276,7 +1297,7 @@ extern "C" int BattingOrderMenu_SelectOption(Obj18C80 *arg0, int arg1) {
 void BattingOrderMenu_KeepOrder(u8 *arg0) {
     u8 *p;
     s32 i;
-    if (arg0[0x48E7] != 0) {
+    if (((BattingOrderMenu *)arg0)->unk48E7 != 0) {
         p = arg0 + 0x48CC;
         for (i = 0; i < 9; i++) {
             OrderEntry_Copy(BattingOrderMenu_GetTeamEntry(arg0, i), p);
@@ -1302,37 +1323,37 @@ void BattingOrderMenu_MoveUp(u8 *arg0) {
     s32 BattingOrderMenu_HasBenchBelow(void *);
     s32 BattingOrderMenu_HasBenchAbove(void *);
     int OrderPick_IsActive(u8 *);
-    s32 old = *(s32 *)(arg0 + 0x2EFC);
-    if (*(s32 *)(arg0 + 0x2EF8) == 3) {
-        if (BattingOrderMenu_HasBenchAbove(arg0) != 0 && *(s32 *)(arg0 + 0x2EFC) == 1) {
+    s32 old = ((BattingOrderMenu *)arg0)->unk2EFC;
+    if (((BattingOrderMenu *)arg0)->unk2EF8 == 3) {
+        if (BattingOrderMenu_HasBenchAbove(arg0) != 0 && ((BattingOrderMenu *)arg0)->unk2EFC == 1) {
             BattingOrderMenu_ScrollBenchUp((struct Unk1CA08 *)arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             return;
         }
-        if (*(s32 *)(arg0 + 0x2EFC) > 0) {
-            *(s32 *)(arg0 + 0x2EFC) = *(s32 *)(arg0 + 0x2EFC) - 1;
+        if (((BattingOrderMenu *)arg0)->unk2EFC > 0) {
+            ((BattingOrderMenu *)arg0)->unk2EFC = ((BattingOrderMenu *)arg0)->unk2EFC - 1;
         } else if (OrderPick_IsActive(arg0 + 0x48C0) != 0) {
             if (BattingOrderMenu_HasBenchBelow(arg0) != 0) {
-                *(s32 *)(arg0 + 0x2EFC) = 8;
+                ((BattingOrderMenu *)arg0)->unk2EFC = 8;
             } else {
-                s32 count = arg0[0x4800];
-                *(s32 *)(arg0 + 0x2EFC) = Math_MinInt(&count, &lastRowDown) - 1;
+                s32 count = ((BattingOrderMenu *)arg0)->unk4800;
+                ((BattingOrderMenu *)arg0)->unk2EFC = Math_MinInt(&count, &lastRowDown) - 1;
             }
         } else {
-            *(s32 *)(arg0 + 0x2EF0) = 0;
+            ((BattingOrderMenu *)arg0)->state = 0;
             ListCursor_SetIndex(arg0 + 0x2D4C, 2);
         }
     } else {
         if (old > 0) {
-            *(s32 *)(arg0 + 0x2EFC) = old - 1;
+            ((BattingOrderMenu *)arg0)->unk2EFC = old - 1;
         } else if (OrderPick_IsActive(arg0 + 0x48C0) != 0) {
-            *(s32 *)(arg0 + 0x2EFC) = 8;
+            ((BattingOrderMenu *)arg0)->unk2EFC = 8;
         } else {
-            *(s32 *)(arg0 + 0x2EF0) = 0;
+            ((BattingOrderMenu *)arg0)->state = 0;
             ListCursor_SetIndex(arg0 + 0x2D4C, 0);
         }
     }
-    if (old != *(s32 *)(arg0 + 0x2EFC) || *(s32 *)(arg0 + 0x2EF0) == 0) {
+    if (old != ((BattingOrderMenu *)arg0)->unk2EFC || ((BattingOrderMenu *)arg0)->state == 0) {
         BattingOrderMenu_DrawCursors(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
@@ -1351,36 +1372,36 @@ int OrderPick_IsActive(u8 *arg0) {
 
 /* Moves the cursor down in the batting order or in the bench. */
 void BattingOrderMenu_MoveDown(u8 *arg0) {
-    s32 old = *(s32 *)(arg0 + 0x2EFC);
-    if (*(s32 *)(arg0 + 0x2EF8) == 3) {
-        if (BattingOrderMenu_HasBenchBelow(arg0) != 0 && *(s32 *)(arg0 + 0x2EFC) == 8) {
+    s32 old = ((BattingOrderMenu *)arg0)->unk2EFC;
+    if (((BattingOrderMenu *)arg0)->unk2EF8 == 3) {
+        if (BattingOrderMenu_HasBenchBelow(arg0) != 0 && ((BattingOrderMenu *)arg0)->unk2EFC == 8) {
             BattingOrderMenu_ScrollBenchDown((struct Unk1CA08 *)arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             return;
         }
-        if (*(s32 *)(arg0 + 0x2EFC) + *(s32 *)(arg0 + 0x4838) < arg0[0x4800] - 1) {
-            *(s32 *)(arg0 + 0x2EFC) = *(s32 *)(arg0 + 0x2EFC) + 1;
+        if (((BattingOrderMenu *)arg0)->unk2EFC + ((BattingOrderMenu *)arg0)->unk4838 < ((BattingOrderMenu *)arg0)->unk4800 - 1) {
+            ((BattingOrderMenu *)arg0)->unk2EFC = ((BattingOrderMenu *)arg0)->unk2EFC + 1;
         } else if (OrderPick_IsActive(arg0 + 0x48C0) != 0) {
             if (BattingOrderMenu_HasBenchAbove(arg0) != 0) {
-                *(s32 *)(arg0 + 0x2EFC) = 1;
+                ((BattingOrderMenu *)arg0)->unk2EFC = 1;
             } else {
-                *(s32 *)(arg0 + 0x2EFC) = 0;
+                ((BattingOrderMenu *)arg0)->unk2EFC = 0;
             }
         } else {
-            *(s32 *)(arg0 + 0x2EF0) = 0;
+            ((BattingOrderMenu *)arg0)->state = 0;
             ListCursor_SetIndex(arg0 + 0x2D4C, 2);
         }
     } else {
         if (old < 8) {
-            *(s32 *)(arg0 + 0x2EFC) = old + 1;
+            ((BattingOrderMenu *)arg0)->unk2EFC = old + 1;
         } else if (OrderPick_IsActive(arg0 + 0x48C0) != 0) {
-            *(s32 *)(arg0 + 0x2EFC) = 0;
+            ((BattingOrderMenu *)arg0)->unk2EFC = 0;
         } else {
-            *(s32 *)(arg0 + 0x2EF0) = 0;
+            ((BattingOrderMenu *)arg0)->state = 0;
             ListCursor_SetIndex(arg0 + 0x2D4C, 0);
         }
     }
-    if (old != *(s32 *)(arg0 + 0x2EFC) || *(s32 *)(arg0 + 0x2EF0) == 0) {
+    if (old != ((BattingOrderMenu *)arg0)->unk2EFC || ((BattingOrderMenu *)arg0)->state == 0) {
         BattingOrderMenu_DrawCursors(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
@@ -1439,40 +1460,40 @@ int OrderPick_GetKind(int* arg0) { return *arg0; }
 #pragma dont_inline on
 /* Moves the cursor to the column before. */
 void BattingOrderMenu_MoveLeft(u8 *arg0) {
-    s32 old = *(s32 *)(arg0 + 0x2EF8);
+    s32 old = ((BattingOrderMenu *)arg0)->unk2EF8;
     if (OrderPick_IsActive(arg0 + 0x48C0) != 0) {
         if (OrderPick_GetKind((int *)(arg0 + 0x48C0)) == 1) {
             return;
         }
         if (OrderPick_GetKind((int *)(arg0 + 0x48C0)) == 0) {
-            if (*(s32 *)(arg0 + 0x2EF8) == 3) {
-                *(s32 *)(arg0 + 0x2EF8) = 0;
+            if (((BattingOrderMenu *)arg0)->unk2EF8 == 3) {
+                ((BattingOrderMenu *)arg0)->unk2EF8 = 0;
             }
         } else if (OrderPick_GetKind((int *)(arg0 + 0x48C0)) == 2) {
-            if (*(s32 *)(arg0 + 0x2EF8) == 0) {
+            if (((BattingOrderMenu *)arg0)->unk2EF8 == 0) {
                 return;
             }
         }
     } else {
-        *(s32 *)(arg0 + 0x2EF8) -= 1;
-        if (*(s32 *)(arg0 + 0x2EF8) < 0) {
-            if (arg0[0x4800] != 0) {
-                *(s32 *)(arg0 + 0x2EF8) = 3;
+        ((BattingOrderMenu *)arg0)->unk2EF8 -= 1;
+        if (((BattingOrderMenu *)arg0)->unk2EF8 < 0) {
+            if (((BattingOrderMenu *)arg0)->unk4800 != 0) {
+                ((BattingOrderMenu *)arg0)->unk2EF8 = 3;
             } else {
-                *(s32 *)(arg0 + 0x2EF8) = 2;
+                ((BattingOrderMenu *)arg0)->unk2EF8 = 2;
             }
         }
-        if (*(s32 *)(arg0 + 0x2EF8) == 3) {
-            if (*(s32 *)(arg0 + 0x2EFC) == 0 && BattingOrderMenu_HasBenchAbove(arg0) != 0) {
-                *(s32 *)(arg0 + 0x2EFC) = 1;
-            } else if (*(s32 *)(arg0 + 0x2EFC) > arg0[0x4800] - 1) {
-                *(s32 *)(arg0 + 0x2EFC) = arg0[0x4800] - 1;
+        if (((BattingOrderMenu *)arg0)->unk2EF8 == 3) {
+            if (((BattingOrderMenu *)arg0)->unk2EFC == 0 && BattingOrderMenu_HasBenchAbove(arg0) != 0) {
+                ((BattingOrderMenu *)arg0)->unk2EFC = 1;
+            } else if (((BattingOrderMenu *)arg0)->unk2EFC > ((BattingOrderMenu *)arg0)->unk4800 - 1) {
+                ((BattingOrderMenu *)arg0)->unk2EFC = ((BattingOrderMenu *)arg0)->unk4800 - 1;
             }
         } else {
-            *(s32 *)(arg0 + 0x2EFC) = Math_MinInt((s32 *)(arg0 + 0x2EFC), &lastRowPrevious);
+            ((BattingOrderMenu *)arg0)->unk2EFC = Math_MinInt((s32 *)(arg0 + 0x2EFC), &lastRowPrevious);
         }
     }
-    if (old != *(s32 *)(arg0 + 0x2EF8)) {
+    if (old != ((BattingOrderMenu *)arg0)->unk2EF8) {
         BattingOrderMenu_DrawCursors(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
@@ -1492,7 +1513,7 @@ extern "C" void BattingOrderMenu_Accept(u8 *self) {
     if (OrderPick_IsActive(self + 0x48C0) != 0) {
         if (((V1C374 *)self)->v104() != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            self[0x48E7] = 1;
+            ((BattingOrderMenu *)self)->unk48E7 = 1;
             ((List1E5B0 *)(self + 0x2DD4))->vf14(0)->vf10(0);
             BattingOrderMenu_DrawOrder(self);
             OrderPick_Clear(self + 0x48C0);
@@ -1502,25 +1523,25 @@ extern "C" void BattingOrderMenu_Accept(u8 *self) {
         }
     } else {
         Sound_PlayEffect(Engine_GetSound(), 0x100A);
-        if (*(s32 *)(self + 0x2EF8) == 2) {
+        if (((BattingOrderMenu *)self)->unk2EF8 == 2) {
             Panel1E5B0 *p = (Panel1E5B0 *)self;
-            u8 v = p->entries[*(s32 *)(self + 0x2EFC)].mark = !p->entries[*(s32 *)(self + 0x2EFC)].mark;
-            OrderRow_SetMark((F054Obj *)&p->slots[*(s32 *)(self + 0x2EFC)], v != 0);
-            self[0x48E7] = 1;
+            u8 v = p->entries[((BattingOrderMenu *)self)->unk2EFC].mark = !p->entries[((BattingOrderMenu *)self)->unk2EFC].mark;
+            OrderRow_SetMark((F054Obj *)&p->slots[((BattingOrderMenu *)self)->unk2EFC], v != 0);
+            ((BattingOrderMenu *)self)->unk48E7 = 1;
             ((List1E5B0 *)(self + 0x2DD4))->vf14(0)->vf10(0);
         } else {
             s32 a = 0;
             s32 b;
-            if (*(s32 *)(self + 0x2EF8) == 0) {
-                a = *(s32 *)(self + 0x2EFC);
+            if (((BattingOrderMenu *)self)->unk2EF8 == 0) {
+                a = ((BattingOrderMenu *)self)->unk2EFC;
                 b = 0;
-            } else if (*(s32 *)(self + 0x2EF8) == 1) {
-                a = *(s32 *)(self + 0x2EFC);
+            } else if (((BattingOrderMenu *)self)->unk2EF8 == 1) {
+                a = ((BattingOrderMenu *)self)->unk2EFC;
                 b = 1;
-            } else if (*(s32 *)(self + 0x2EF8) == 3) {
-                a = *(s32 *)(self + 0x2EFC) + *(s32 *)(self + 0x4838);
-                *(s32 *)(self + 0x2EF8) = 0;
-                *(s32 *)(self + 0x2EFC) = 0;
+            } else if (((BattingOrderMenu *)self)->unk2EF8 == 3) {
+                a = ((BattingOrderMenu *)self)->unk2EFC + ((BattingOrderMenu *)self)->unk4838;
+                ((BattingOrderMenu *)self)->unk2EF8 = 0;
+                ((BattingOrderMenu *)self)->unk2EFC = 0;
                 b = 2;
             }
             OrderPick_Set(self + 0x48C0, a, b);
@@ -1646,7 +1667,7 @@ extern "C" void BattingOrderMenu_ScrollBenchUp(Unk1CA08 *arg0) {
     arg0->benchSlide.vf28();
     arg0->benchSlide.vf10(8, 0.0f, v);
     arg0->benchSlide.vf18((u8 *)arg0 + 0x4720);
-    ScrollBar_SetPosition((void *)M2C_FIELD(arg0, s32 *, 0x2B44), --M2C_FIELD(arg0, s32 *, 0x4838) + 9, 0);
+    ScrollBar_SetPosition((void *)((BattingOrderMenu *)arg0)->unk2B44, --((BattingOrderMenu *)arg0)->unk4838 + 9, 0);
     arg0->state = 2;
 }
 
@@ -1658,7 +1679,7 @@ extern "C" void BattingOrderMenu_ScrollBenchDown(Unk1CA08 *arg0) {
     arg0->benchSlide.vf28();
     arg0->benchSlide.vf10(8, 0.0f, v);
     arg0->benchSlide.vf18((u8 *)arg0 + 0x4720);
-    ScrollBar_SetPosition((void *)M2C_FIELD(arg0, s32 *, 0x2B44), ++M2C_FIELD(arg0, s32 *, 0x4838) + 9, 0);
+    ScrollBar_SetPosition((void *)((BattingOrderMenu *)arg0)->unk2B44, ++((BattingOrderMenu *)arg0)->unk4838 + 9, 0);
     arg0->state = 2;
 }
 
@@ -1667,12 +1688,12 @@ extern "C" void BattingOrderMenu_ScrollBenchDown(Unk1CA08 *arg0) {
 
 /* Tells whether there are bench players above the ones seen. */
 s32 BattingOrderMenu_HasBenchAbove(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x4838) > 0;
+    return ((BattingOrderMenu *)arg0)->unk4838 > 0;
 }
 
 /* Tells whether there are bench players below the ones seen. */
 s32 BattingOrderMenu_HasBenchBelow(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x4838) + 10 < *(u8 *)((u8 *)arg0 + 0x4800);
+    return ((BattingOrderMenu *)arg0)->unk4838 + 10 < ((BattingOrderMenu *)arg0)->unk4800;
 }
 
 #pragma cplusplus on
@@ -1698,7 +1719,7 @@ void BattingOrderMenu_WaitSwap(void *arg0) {
     SlideGroup_Update(Screen_GetTransitions(arg0));
     if (SlideGroup_IsOver(Screen_GetTransitions(arg0)) != 0) {
         SlideGroup_Clear(Screen_GetTransitions(arg0));
-        M2C_FIELD(arg0, s32 *, 0x2EF0) = M2C_FIELD(arg0, s32 *, 0x2EF4);
+        ((BattingOrderMenu *)arg0)->state = ((BattingOrderMenu *)arg0)->unk2EF4;
     }
 }
 
@@ -1728,8 +1749,8 @@ extern "C" void BattingOrderMenu_SwapView(u8 *arg0) {
     PlayerCard_SetInputLocked(LineupMenu_GetCard(arg0, 0), !M2C_FIELD(arg0, bool *, 0x30F4));
     PlayerCard_SetInputLocked(LineupMenu_GetCard(arg0, 1), !M2C_FIELD(arg0, bool *, 0x30F4));
     M2C_FIELD(arg0, bool *, 0x30F4) = !M2C_FIELD(arg0, bool *, 0x30F4);
-    M2C_FIELD(arg0, s32 *, 0x2EF4) = M2C_FIELD(arg0, s32 *, 0x2EF0);
-    M2C_FIELD(arg0, s32 *, 0x2EF0) = 3;
+    ((BattingOrderMenu *)arg0)->unk2EF4 = ((BattingOrderMenu *)arg0)->state;
+    ((BattingOrderMenu *)arg0)->state = 3;
     BattingOrderMenu_DrawViewButton(arg0);
     Sound_PlayEffect(Engine_GetSound(), 0x100E);
 }
@@ -1906,7 +1927,7 @@ extern "C" void BattingOrderMenu_DrawCards(Obj1B3BC *arg0) {
     s32 index;
     LineupMenu_SetCardVisible(arg0, 0, 0);
     LineupMenu_SetCardVisible(arg0, 1, 0);
-    if (((Unk1C5F4 *)arg0)->state == 1) {
+    if (((BattingOrderMenu *)arg0)->state == 1) {
         index = BattingOrderMenu_GetCursorPlayer((u8 *)arg0);
         if (index >= 0) {
             LineupMenu_SetCardVisible(arg0, 0, 1);
@@ -2465,7 +2486,7 @@ extern "C" void BattingOrderMenu_DrawAll(void *arg0) {
 
 /* Changes the picture that tells what the R button shows. */
 void BattingOrderMenu_DrawViewButton(u8 *arg0) {
-    if (arg0[0x30F4] != 0) {
+    if (((BattingOrderMenu *)arg0)->unk30F4 != 0) {
         Picture_Load(arg0 + 0x2DF0, 0x96B, swappedOrderPicture);
     } else {
         Picture_Load(arg0 + 0x2DF0, 0x96B, normalOrderPicture);
@@ -2631,7 +2652,7 @@ extern "C" void BattingOrderMenu_PasteOrder(u8 *self) {
     s32 j;
     s32 k;
     if (((int (*)(u8 *))KeptOrder_IsUsed)(gKeptBattingOrder) != 0) {
-        if (gKeptBattingOrder[1] == self[0x2F00]) {
+        if (gKeptBattingOrder[1] == ((BattingOrderMenu *)self)->unk2F00) {
             for (i = 0; i < 9; i++) {
                 OrderEntry_Copy(&p->entries[i], (u8 *)&((Entry1E5B0 *)(gKeptBattingOrder + 2))[i]);
             }
@@ -2663,7 +2684,7 @@ extern "C" void BattingOrderMenu_PasteOrder(u8 *self) {
             }
             BattingOrderMenu_DrawOrder(self);
         }
-        self[0x48E7] = 1;
+        ((BattingOrderMenu *)self)->unk48E7 = 1;
         ((List1E5B0 *)(self + 0x2DD4))->vf14(0)->vf10(0);
     }
 }
@@ -2677,7 +2698,7 @@ u8 BattingOrderMenu_FindBestBenchBat(void *arg0) {
     u32 best = 0;
     u8 result = 0;
     s32 i;
-    for (i = 0; i < *(u8 *)((char *)arg0 + 0x4800); i++) {
+    for (i = 0; i < ((BattingOrderMenu *)arg0)->unk4800; i++) {
         u8 id = *((u8 *)arg0 + i + 0x4801);
         void *obj = Arrange_GetEditedPlayer(id);
         if ((u8)best < (u8)Player_GetPower(obj)) {

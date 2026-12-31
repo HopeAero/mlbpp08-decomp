@@ -28,6 +28,19 @@
 #include "game/roster/player_pack.h"
 #include "game/edit/looks_editor.h"
 #include "game/life/life_career.h"
+
+/* Life Ability History Menu: 0x3720 bytes. */
+typedef struct LifeAbilityHistoryMenu {
+    u8 pad0[0x2B98];
+    /* 2B98 */ s32 unk2B98;
+    u8 pad2B9C[0x58];
+    /* 2BF4 */ u32 unk2BF4;
+    u8 pad2BF8[0x10];
+    /* 2C08 */ void *unk2C08;
+    u8 pad2C0C[0xB04];
+    /* 3710 */ u8 unk3710;
+    u8 pad3711[0xF];
+} LifeAbilityHistoryMenu;
 /* The background. */
 u32 titleText_133F90 = 0x400002AC;
 /* The three tabs. */
@@ -235,9 +248,9 @@ extern "C" void LifeAbilityHistoryMenu_BuildStep(u8 *arg0) {
     SeasonScreen_Build(arg0);
     Screen_AddTitle(arg0, 0xF7D, titleText_133F90);
     if (*(bool *)(arg0 + 0x3710) = (Scene_GetCurrent(Scene_GetManager()) == 0x18C)) {
-        *(u32 *)(arg0 + 0x2BF4) = LifeRetirement_GetYearIndex(Life_GetRetirementData()) + 1;
+        ((LifeAbilityHistoryMenu *)arg0)->unk2BF4 = LifeRetirement_GetYearIndex(Life_GetRetirementData()) + 1;
     } else {
-        *(u32 *)(arg0 + 0x2BF4) = Season_GetYearIndex() + 1;
+        ((LifeAbilityHistoryMenu *)arg0)->unk2BF4 = Season_GetYearIndex() + 1;
     }
     for (i = 0, p = arg0; i < *(u32 *)(arg0 + 0x2BF4); p += 4, i++) {
         *(s32 *)(p + 0x2B9C) = (s32)Life_GetYearRecord((u32)i);
@@ -308,7 +321,7 @@ s32 Input_IsCancelPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftP
 }
 extern "C" void LifeAbilityHistoryMenu_Update(u8 *self) {
     Screen_Update(self);
-    if (self[0x3710]) {
+    if (((LifeAbilityHistoryMenu *)self)->unk3710) {
         if (Input_IsCancelPressed(0)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
             ((V41142C *)self)->vC0(0x186, 0);
@@ -318,18 +331,18 @@ extern "C" void LifeAbilityHistoryMenu_Update(u8 *self) {
         if (Input_IsRightPressed(0)) {
             Vec41142C pos;
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            if (++*(s32 *)(self + 0x2b98) == 3) *(s32 *)(self + 0x2b98) = 0;
-            SeasonLayout_GetPicturePosition(&pos, 0xf7d, tabPlace[*(s32 *)(self + 0x2b98)]);
-            Pane_SetPos(*(void **)(self + 0x2c08), &pos);
+            if (++((LifeAbilityHistoryMenu *)self)->unk2B98 == 3) ((LifeAbilityHistoryMenu *)self)->unk2B98 = 0;
+            SeasonLayout_GetPicturePosition(&pos, 0xf7d, tabPlace[((LifeAbilityHistoryMenu *)self)->unk2B98]);
+            Pane_SetPos(((LifeAbilityHistoryMenu *)self)->unk2C08, &pos);
         } else if (Input_IsLeftPressed(0)) {
             Vec41142C pos2;
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            if (--*(s32 *)(self + 0x2b98) < 0) *(s32 *)(self + 0x2b98) = 2;
-            SeasonLayout_GetPicturePosition(&pos2, 0xf7d, tabPlace[*(s32 *)(self + 0x2b98)]);
-            Pane_SetPos(*(void **)(self + 0x2c08), &pos2);
+            if (--((LifeAbilityHistoryMenu *)self)->unk2B98 < 0) ((LifeAbilityHistoryMenu *)self)->unk2B98 = 2;
+            SeasonLayout_GetPicturePosition(&pos2, 0xf7d, tabPlace[((LifeAbilityHistoryMenu *)self)->unk2B98]);
+            Pane_SetPos(((LifeAbilityHistoryMenu *)self)->unk2C08, &pos2);
         }
         if (Input_IsAcceptPressed(0)) {
-            switch (*(s32 *)(self + 0x2b98)) {
+            switch (((LifeAbilityHistoryMenu *)self)->unk2B98) {
             case 0:
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
                 ((V41142C *)self)->vC0(0x181, 0);

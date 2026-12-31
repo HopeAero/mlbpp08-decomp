@@ -21,6 +21,26 @@
 #include "game/ui/batter_grade_row.h"
 #include "engine/file/file_data.h"
 
+/* Effect: 0x118 bytes. */
+typedef struct Effect {
+    u8 pad0[0x38];
+    /* 038 */ s32 archive;
+    /* 03C */ u8 pooled;
+    u8 pad3D[0x33];
+    /* 070 */ s32 unk70;
+    u8 pad74[0x54];
+    /* 0C8 */ s32 sparkNext;
+    u8 padCC[0x10];
+    /* 0DC */ s32 burstNext;
+    u8 padE0[0x10];
+    /* 0F0 */ s32 unkF0;
+    /* 0F4 */ s32 unkF4;
+    /* 0F8 */ s32 unkF8;
+    /* 0FC */ s32 unkFC;
+    u8 pad100[0x14];
+    /* 114 */ s32 unk114;
+} Effect;
+
 static inline void Copy302304(Dst302304 *dst, const Src302304 *src) {
     dst->a = src->a;
     dst->b = src->b;
@@ -1099,15 +1119,15 @@ void Effect_StartDust(u8 *p, s32 flag, f32 a, f32 b, f32 c, f32 d, f32 e, f32 g)
     extern void FlipSprite_Restart(void *);
     extern void FlipSprite_SetSpeed(void *, f32);
     void *q;
-    if (p[0x3c] == 0) {
+    if (((Effect *)p)->pooled == 0) {
         ((s32 (*)())Effect_StartDustAt)(p, flag, a, b, c, d, e, g);
     } else if (Effect_AreEnabled()) {
-        if (((void **)(p + 0x40))[*(s32 *)(p + 0x70)] != 0) {
-            FlipSprite_Restart(((void **)(p + 0x40))[*(s32 *)(p + 0x70)]);
-            FlipSprite_SetLoops(((void **)(p + 0x40))[*(s32 *)(p + 0x70)], 1);
-            FlipSprite_Show(((void **)(p + 0x40))[*(s32 *)(p + 0x70)], 1);
-            FlipSprite_SetSpeed(((void **)(p + 0x40))[*(s32 *)(p + 0x70)], g);
-            q = FlipSprite_GetModelNode(((void **)(p + 0x40))[*(s32 *)(p + 0x70)]);
+        if (((void **)(p + 0x40))[((Effect *)p)->unk70] != 0) {
+            FlipSprite_Restart(((void **)(p + 0x40))[((Effect *)p)->unk70]);
+            FlipSprite_SetLoops(((void **)(p + 0x40))[((Effect *)p)->unk70], 1);
+            FlipSprite_Show(((void **)(p + 0x40))[((Effect *)p)->unk70], 1);
+            FlipSprite_SetSpeed(((void **)(p + 0x40))[((Effect *)p)->unk70], g);
+            q = FlipSprite_GetModelNode(((void **)(p + 0x40))[((Effect *)p)->unk70]);
             if (q != 0) {
                 Node_SetAlpha(q, e);
                 if (flag) Effect_SetPlace((s32)p, (f32 *)((u8 *)q + 0x40), a, b, c);
@@ -1115,7 +1135,7 @@ void Effect_StartDust(u8 *p, s32 flag, f32 a, f32 b, f32 c, f32 d, f32 e, f32 g)
                 ((s32 (*)())Node3D_SetUniformScale)(q, d);
             }
         }
-        if (++*(s32 *)(p + 0x70) >= 0xc) *(s32 *)(p + 0x70) = 0;
+        if (++((Effect *)p)->unk70 >= 0xc) ((Effect *)p)->unk70 = 0;
     }
 }
 /* Pools of reusable particle emitters: when `pooled` is off every effect creates a new one. */
@@ -1192,9 +1212,9 @@ extern "C" void Effect_StartDustAt(void *arg0, s32 fieldPos, f32 x, f32 y, f32 z
         emitter = FlipSprite_Create(arg0);
         if (emitter != NULL) {
             if (((MatchState *)gMatch)->rain == 0) {
-                FlipSprite_Load(emitter, ((Effects_31A76C *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[0], ((Effects_31A76C *)arg0)->res[1]);
+                FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[0], ((Effects_31A76C *)arg0)->res[1]);
             } else {
-                FlipSprite_Load(emitter, ((Effects_31A76C *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
+                FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
             }
             FlipSprite_Show(emitter, 1);
             FlipSprite_SetLoops(emitter, 1);
@@ -1294,9 +1314,9 @@ extern "C" void Effect_CreateSlideDust(void *arg0, s32 index) {
         emitter = FlipSprite_Create(arg0);
         if (emitter != NULL) {
             if (((MatchState *)gMatch)->rain == 0) {
-                FlipSprite_Load(emitter, ((Effects_31A76C *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[0], ((Effects_31A76C *)arg0)->res[1]);
+                FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[0], ((Effects_31A76C *)arg0)->res[1]);
             } else {
-                FlipSprite_Load(emitter, ((Effects_31A76C *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
+                FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
             }
             FlipSprite_Show(emitter, 1);
             FlipSprite_SetLoops(emitter, 1);
@@ -1445,9 +1465,9 @@ extern "C" void Effect_CreateHeadSlideDust(void *arg0, s32 index) {
                 break;
             }
             if (((MatchState *)gMatch)->rain == 0) {
-                FlipSprite_Load(emitter, ((Effects_31A76C *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[0], ((Effects_31A76C *)arg0)->res[1]);
+                FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[0], ((Effects_31A76C *)arg0)->res[1]);
             } else {
-                FlipSprite_Load(emitter, ((Effects_31A76C *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
+                FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
                 Vec4_Set(&dir, 0.0f, 0.0f, 0.0f, 1.0f);
             }
             FlipSprite_Show(emitter, 1);
@@ -1510,11 +1530,11 @@ void Effect_RaiseHeadSlideDust(void *arg0, s32 index) {
     void *model;
     f32 size;
     f32 t;
-    if (((Effects_31A76C *)arg0)->pooled == 0) {
+    if (((Effect *)arg0)->pooled == 0) {
         Effect_CreateHeadSlideDust(arg0, index);
     } else if (Effect_AreEnabled() != 0) {
         Math_ClearVec4((f32 *)&dir);
-        if (((Effects_31A76C *)arg0)->burst[((Effects_31A76C *)arg0)->burstNext] != 0) {
+        if (((Effects_31A76C *)arg0)->burst[((Effect *)arg0)->burstNext] != 0) {
             Vec4_Set(&dir, ((FieldPlay *)gField)->runner[index].vx,
                         ((FieldPlay *)gField)->runner[index].vz, 0.0f, 1.0f);
             Vec_NormalizeSelf(&dir);
@@ -1536,12 +1556,12 @@ void Effect_RaiseHeadSlideDust(void *arg0, s32 index) {
             if (((MatchState *)gMatch)->rain != 0) {
                 Vec4_Set(&dir, 0.0f, 0.0f, 0.0f, 1.0f);
             }
-            FlipSprite_Restart(((Effects_31A76C *)arg0)->burst[((Effects_31A76C *)arg0)->burstNext]);
-            FlipSprite_SetLoops(((Effects_31A76C *)arg0)->burst[((Effects_31A76C *)arg0)->burstNext], 1);
-            FlipSprite_Show(((Effects_31A76C *)arg0)->burst[((Effects_31A76C *)arg0)->burstNext], 1);
-            FlipSprite_SetSpeed(((Effects_31A76C *)arg0)->burst[((Effects_31A76C *)arg0)->burstNext], 0.3f + Random_GetFloatAroundZero(0.1f));
-            Effect_SetHeadSlideDustDrift(((Effects_31A76C *)arg0)->burst[((Effects_31A76C *)arg0)->burstNext], dir.x, dir.y);
-            model = FlipSprite_GetModelNode(((Effects_31A76C *)arg0)->burst[((Effects_31A76C *)arg0)->burstNext]);
+            FlipSprite_Restart(((Effects_31A76C *)arg0)->burst[((Effect *)arg0)->burstNext]);
+            FlipSprite_SetLoops(((Effects_31A76C *)arg0)->burst[((Effect *)arg0)->burstNext], 1);
+            FlipSprite_Show(((Effects_31A76C *)arg0)->burst[((Effect *)arg0)->burstNext], 1);
+            FlipSprite_SetSpeed(((Effects_31A76C *)arg0)->burst[((Effect *)arg0)->burstNext], 0.3f + Random_GetFloatAroundZero(0.1f));
+            Effect_SetHeadSlideDustDrift(((Effects_31A76C *)arg0)->burst[((Effect *)arg0)->burstNext], dir.x, dir.y);
+            model = FlipSprite_GetModelNode(((Effects_31A76C *)arg0)->burst[((Effect *)arg0)->burstNext]);
             if (model) {
                 Effect_SetPlace((s32)arg0, (f32 *)((u8 *)model + 0x40),
                             0.5f * dir.x + (((FieldPlay *)gField)->runner[index].x + Random_GetFloatAroundZero(0.25f)),
@@ -1576,7 +1596,7 @@ void Effect_RaiseHeadSlideDust(void *arg0, s32 index) {
                 }
             }
         }
-        if (++((Effects_31A76C *)arg0)->burstNext >= 4) ((Effects_31A76C *)arg0)->burstNext = 0;
+        if (++((Effect *)arg0)->burstNext >= 4) ((Effect *)arg0)->burstNext = 0;
     }
 }
 #pragma fp_contract reset
@@ -1627,7 +1647,7 @@ extern "C" void Effect_CreateFootDust(void *arg0, f32 x, f32 y, f32 z) {
         } else {
             emitter = FlipSprite_Create(arg0);
             if (emitter != NULL) {
-                FlipSprite_Load(emitter, ((Effects_31A76C *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[2], ((Effects_31A76C *)arg0)->res[1]);
+                FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[2], ((Effects_31A76C *)arg0)->res[1]);
                 FlipSprite_Show(emitter, 1);
                 FlipSprite_SetLoops(emitter, 100);
                 FlipSprite_SetBillboard(emitter, 1);
@@ -1655,15 +1675,15 @@ void Effect_RaiseSlideDust(void *arg0, s32 index) {
     extern f32 Random_GetFloat_8005F7B8(f32);
     u8 *model;
     f32 size;
-    if (((Effects_31A76C *)arg0)->pooled == 0) {
+    if (((Effect *)arg0)->pooled == 0) {
         Effect_CreateSlideDust(arg0, index);
     } else if (Effect_AreEnabled() != 0) {
-        if (((Effects_31A76C *)arg0)->spark[((Effects_31A76C *)arg0)->sparkNext] != 0) {
-            FlipSprite_Restart(((Effects_31A76C *)arg0)->spark[((Effects_31A76C *)arg0)->sparkNext]);
-            FlipSprite_SetSpeed(((Effects_31A76C *)arg0)->spark[((Effects_31A76C *)arg0)->sparkNext], 0.4f + Random_GetFloatAroundZero(0.1f));
-            FlipSprite_SetLoops(((Effects_31A76C *)arg0)->spark[((Effects_31A76C *)arg0)->sparkNext], 1);
-            FlipSprite_Show(((Effects_31A76C *)arg0)->spark[((Effects_31A76C *)arg0)->sparkNext], 1);
-            model = (u8 *)FlipSprite_GetModelNode(((Effects_31A76C *)arg0)->spark[((Effects_31A76C *)arg0)->sparkNext]);
+        if (((Effects_31A76C *)arg0)->spark[((Effect *)arg0)->sparkNext] != 0) {
+            FlipSprite_Restart(((Effects_31A76C *)arg0)->spark[((Effect *)arg0)->sparkNext]);
+            FlipSprite_SetSpeed(((Effects_31A76C *)arg0)->spark[((Effect *)arg0)->sparkNext], 0.4f + Random_GetFloatAroundZero(0.1f));
+            FlipSprite_SetLoops(((Effects_31A76C *)arg0)->spark[((Effect *)arg0)->sparkNext], 1);
+            FlipSprite_Show(((Effects_31A76C *)arg0)->spark[((Effect *)arg0)->sparkNext], 1);
+            model = (u8 *)FlipSprite_GetModelNode(((Effects_31A76C *)arg0)->spark[((Effect *)arg0)->sparkNext]);
             if (model != NULL) {
                 Effect_SetPlace((s32)arg0, (f32 *)(model + 0x40),
                             ((FieldPlay *)gField)->runner[index].x + Random_GetFloatAroundZero(0.5f),
@@ -1698,7 +1718,7 @@ void Effect_RaiseSlideDust(void *arg0, s32 index) {
                 }
             }
         }
-        if (++((Effects_31A76C *)arg0)->sparkNext >= 4) ((Effects_31A76C *)arg0)->sparkNext = 0;
+        if (++((Effect *)arg0)->sparkNext >= 4) ((Effect *)arg0)->sparkNext = 0;
     }
 }
 
@@ -1713,7 +1733,7 @@ extern "C" void Effect_ShowOverFielder(void *arg0, s32 arg1) {
     *((u8 *)gField + 0x2FE4) = arg1 + 1;
     p = FlipSprite_Create(arg0);
     if (p != NULL) {
-        FlipSprite_Load(p, M2C_FIELD(arg0, s32 *, 0x38), 0x461, 0x4001CEE0, 0, M2C_FIELD(arg0, s32 *, 0x114));
+        FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001CEE0, 0, ((Effect *)arg0)->unk114);
         FlipSprite_Show(p, 1);
         FlipSprite_SetLifetime(p, 40);
         FlipSprite_SetBillboard(p, 1);
@@ -1747,7 +1767,7 @@ extern "C" void Effect_ShowFielderHurt(void *arg0, s32 arg1) {
         ((FieldPlay *)gField)->unk2FE4 = arg1 + 1;
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
-            FlipSprite_Load(p, M2C_FIELD(arg0, s32 *, 0x38), 0x461, 0x4001CEE0, 0, 0);
+            FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001CEE0, 0, 0);
             FlipSprite_Show(p, 1);
             FlipSprite_SetLifetime(p, 40);
             FlipSprite_SetBillboard(p, 1);
@@ -1781,7 +1801,7 @@ extern "C" void Effect_ShowRunnerTrouble(void *arg0, s32 arg1) {
     if (Effect_AreEnabled() != 0) {
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
-            FlipSprite_Load(p, M2C_FIELD(arg0, s32 *, 0x38), 0x461, 0x4001CEE0, 0, M2C_FIELD(arg0, s32 *, 0x114));
+            FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001CEE0, 0, ((Effect *)arg0)->unk114);
             FlipSprite_Show(p, 1);
             FlipSprite_SetLifetime(p, 60);
             FlipSprite_SetBillboard(p, 1);
@@ -1815,7 +1835,7 @@ extern "C" void Effect_ShowRunnerHurt(void *arg0, s32 arg1) {
     if (Effect_AreEnabled() != 0) {
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
-            FlipSprite_Load(p, M2C_FIELD(arg0, s32 *, 0x38), 0x461, 0x4001CEE0, 0, 0);
+            FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001CEE0, 0, 0);
             FlipSprite_Show(p, 1);
             FlipSprite_SetLifetime(p, 60);
             FlipSprite_SetBillboard(p, 1);
@@ -1849,7 +1869,7 @@ void Effect_StartSplash(void *arg0, f32 x, f32 y, f32 z) {
     if (Effect_AreEnabled() != 0) {
         emitter = FlipSprite_Create(arg0);
         if (emitter) {
-            FlipSprite_Load(emitter, ((Effects_31A76C *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
+            FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
             FlipSprite_SetLoops(emitter, 1);
             FlipSprite_Show(emitter, 1);
             FlipSprite_SetLifetime(emitter, 60);
@@ -1865,7 +1885,7 @@ void Effect_StartSplash(void *arg0, f32 x, f32 y, f32 z) {
         }
         emitter = FlipSprite_Create(arg0);
         if (emitter) {
-            FlipSprite_Load(emitter, ((Effects_31A76C *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
+            FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
             FlipSprite_SetLoops(emitter, 1);
             FlipSprite_Show(emitter, 1);
             FlipSprite_SetLifetime(emitter, 60);
@@ -1922,7 +1942,7 @@ void Effect_ShowFielderRegret(void *arg0, s32 arg1) {
         lbl_1_bss_11FF8[0] = ((FieldPlay *)gField)->unk2FE4;
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
-            FlipSprite_Load(p, M2C_FIELD(arg0, s32 *, 0x38), 0x461, 0x4001DB00, 0, 0);
+            FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001DB00, 0, 0);
             FlipSprite_Show(p, 1);
             FlipSprite_SetLifetime(p, 100);
             Effect_SetRegretSpin(p);
@@ -1949,9 +1969,9 @@ void Effect_RaiseBounceDust(u8 *p, f32 x, f32 y, f32 z, f32 s) {
     void *q;
     if (Effect_AreEnabled() && Match_IsHomeRunMode() == 0 && (m = FlipSprite_Create(p)) != 0) {
         if (((MatchState *)gMatch)->rain == 0)
-            FlipSprite_Load(m, *(s32 *)(p + 0x38), 0x461, 0x4001CC40, *(s32 *)(p + 0xf8), *(s32 *)(p + 0xfc));
+            FlipSprite_Load(m, ((Effect *)p)->archive, 0x461, 0x4001CC40, ((Effect *)p)->unkF8, ((Effect *)p)->unkFC);
         else
-            FlipSprite_Load(m, *(s32 *)(p + 0x38), 0x461, 0x4001CC40, *(s32 *)(p + 0xf0), *(s32 *)(p + 0xf4));
+            FlipSprite_Load(m, ((Effect *)p)->archive, 0x461, 0x4001CC40, ((Effect *)p)->unkF0, ((Effect *)p)->unkF4);
         FlipSprite_Show(m, 1);
         FlipSprite_SetLoops(m, 1);
         FlipSprite_SetBillboard(m, 1);
@@ -2077,7 +2097,7 @@ void Effect_ShowPressureMedium(void *arg0, f32 x, f32 y) {
     if (Effect_AreEnabled() != 0 && lbl_1_bss_11FE9[0] != 1) {
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
-            FlipSprite_Load(p, M2C_FIELD(arg0, s32 *, 0x38), 0x461, 0x4001DB00, 0, 0);
+            FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001DB00, 0, 0);
             FlipSprite_Show(p, 1);
             Effect_SetPressureSwing(p);
             FlipSprite_SetEndFunc(p, (s32)Effect_ForgetPressure);
@@ -2100,7 +2120,7 @@ void Effect_ShowPressureLight(void *arg0, s32 arg1, f32 x, f32 y) {
     if (Effect_AreEnabled() != 0) {
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
-            FlipSprite_Load(p, M2C_FIELD(arg0, s32 *, 0x38), 0x461, 0x4001DB00, 0, 0);
+            FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001DB00, 0, 0);
             FlipSprite_Show(p, 1);
             FlipSprite_SetLifetime(p, arg1);
             Effect_SetPressureSwing(p);
@@ -2123,7 +2143,7 @@ void Effect_ShowPressureHeavy(void *arg0, f32 x, f32 y) {
     if (Effect_AreEnabled() != 0 && lbl_1_bss_11FEA[0] != 1) {
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
-            FlipSprite_Load(p, M2C_FIELD(arg0, s32 *, 0x38), 0x461, 0x4001B3C0, 0, 0);
+            FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001B3C0, 0, 0);
             FlipSprite_Show(p, 1);
             Effect_SetHeavyPressureSwing(p);
             FlipSprite_SetEndFunc(p, (s32)Effect_ForgetHeavyPressure);
@@ -2145,10 +2165,10 @@ extern "C" void Effect_ShowAlertAt(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32
     void *p;
     f32 *b;
     Vt31D254 *obj;
-    if (M2C_FIELD(arg0, s32 *, 0x38) != 0 && Effect_AreEnabled() != 0) {
+    if (((Effect *)arg0)->archive != 0 && Effect_AreEnabled() != 0) {
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
-            FlipSprite_Load(p, M2C_FIELD(arg0, s32 *, 0x38), 0x461, 0x4001CEE0, 0, M2C_FIELD(arg0, s32 *, 0x114));
+            FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001CEE0, 0, ((Effect *)arg0)->unk114);
             FlipSprite_Show(p, 1);
             FlipSprite_SetLifetime(p, 60);
             FlipSprite_SetBillboard(p, 1);
@@ -2188,7 +2208,7 @@ extern "C" void Effect_ShowPitcherPuffs(void *arg0, f32 x, f32 y) {
     if (Effect_AreEnabled() != 0 && lbl_1_bss_11FEB[0] != 1) {
         emitter = FlipSprite_Create(arg0);
         if (emitter) {
-            FlipSprite_Load(emitter, ((Effects_31A76C *)arg0)->archive, 0x461, 0x4001C9A0, ((Effects_31A76C *)arg0)->res[10], ((Effects_31A76C *)arg0)->res[11]);
+            FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001C9A0, ((Effects_31A76C *)arg0)->res[10], ((Effects_31A76C *)arg0)->res[11]);
             FlipSprite_Show(emitter, 1);
             FlipSprite_SetLoops(emitter, 1);
             FlipSprite_SetSpeed(emitter, 1.0f);
@@ -2208,7 +2228,7 @@ extern "C" void Effect_ShowPitcherPuffs(void *arg0, f32 x, f32 y) {
         }
         emitter = FlipSprite_Create(arg0);
         if (emitter) {
-            FlipSprite_Load(emitter, ((Effects_31A76C *)arg0)->archive, 0x461, 0x4001C9A0, ((Effects_31A76C *)arg0)->res[10], ((Effects_31A76C *)arg0)->res[11]);
+            FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001C9A0, ((Effects_31A76C *)arg0)->res[10], ((Effects_31A76C *)arg0)->res[11]);
             FlipSprite_Show(emitter, 0);
             FlipSprite_SetLoops(emitter, 1);
             FlipSprite_SetSpeed(emitter, 1.0f);
@@ -2237,10 +2257,10 @@ extern "C" void Effect_ShowInjuryAt(void *arg0, f32 arg1, f32 arg2, f32 arg3, f3
     void *p;
     f32 *b;
     Vt31D254 *obj;
-    if (M2C_FIELD(arg0, s32 *, 0x38) != 0 && Effect_AreEnabled() != 0) {
+    if (((Effect *)arg0)->archive != 0 && Effect_AreEnabled() != 0) {
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
-            FlipSprite_Load(p, M2C_FIELD(arg0, s32 *, 0x38), 0x461, 0x4001CEE0, 0, 0);
+            FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001CEE0, 0, 0);
             FlipSprite_Show(p, 1);
             FlipSprite_SetLifetime(p, 60);
             FlipSprite_SetBillboard(p, 1);
@@ -2270,7 +2290,7 @@ extern "C" void Effect_ShowOverPitcher(void *arg0, f32 arg1, f32 arg2, f32 arg3,
     if (lbl_1_bss_11FE8[0] != 1 && Effect_AreEnabled() != 0) {
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
-            FlipSprite_Load(p, M2C_FIELD(arg0, s32 *, 0x38), 0x461, 0x4001AA40, 0, 0);
+            FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001AA40, 0, 0);
             FlipSprite_Show(p, 1);
             FlipSprite_SetLifetime(p, 60);
             FlipSprite_SetBillboard(p, 1);

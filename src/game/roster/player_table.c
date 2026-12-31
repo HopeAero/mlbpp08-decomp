@@ -10,6 +10,12 @@
 #include "engine/gfx/render_state.h"
 #include "game/menu/display_style_menu.h"
 #include "game/save/team_move_menu.h"
+
+/* Intro Models: 0x8 bytes. */
+typedef struct IntroModels {
+    u8 pad0[0x4];
+    /* 04 */ s32 unk4;
+} IntroModels;
 void *IntroModels_Destroy(void *arg0, s32 arg1);
 
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
@@ -474,7 +480,7 @@ void IntroModels_Load(S2E8DCC *self, s32 arg1) {
 
 s32 IntroModels_Update(void *arg0) {
     s32 i;
-    for (i = 0; i < *(s32 *)((u8 *)arg0 + 4); i++) {
+    for (i = 0; i < ((IntroModels *)arg0)->unk4; i++) {
         RecordedModel_Advance((*(void ***)arg0)[i]);
     }
     return 1;

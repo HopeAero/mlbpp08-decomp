@@ -30,6 +30,7 @@
 #include "game/season/ui/search_filter_view.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/edit/looks_editor.h"
+#include "game/season/menu/player_search_range_list_data.h"
 #pragma cplusplus on
 extern "C" void Screen_Update();
 #pragma cplusplus reset
@@ -735,7 +736,7 @@ void SeasonPlayerSearchMenu_HandleFilterChoices(struct Obj55BE7C *self) {
 extern s32 PlayerSearch_GetGroupSize(void);
 extern void ArrangeSearchMenu_RefreshSearchCursor(void *, s32);
 s32 PlayerSearchRangeList_GetResult(u8 *self) {
-    return *(s32 *)(self + 0x8C8);
+    return ((PlayerSearchRangeList *)self)->unk8C8;
 }
 
 /* Checks whether the selected search filter row has an available choice. */

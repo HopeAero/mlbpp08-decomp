@@ -8,6 +8,12 @@
 #include "engine/gfx/gfx.h"
 #include "engine/gfx/render_state.h"
 #include "engine/system/engine.h"
+
+/* Mesh Pane: 0xF0 bytes. */
+typedef struct MeshPane {
+    /* 00 */ void *vtable;
+    u8 pad4[0xEC];
+} MeshPane;
 extern void *lbl_801469D0[];
 extern s32 gMeshPaneCount;
 
@@ -87,7 +93,7 @@ extern "C" void *MeshPane_Create(void *arg0) {
 #pragma cplusplus on
 extern "C" void *MeshPane_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_801469D0);
+        ((MeshPane *)arg0)->vtable = ((u8 *)lbl_801469D0);
         if (M2C_FIELD(arg0, Unk8001CA24Ref **, 0xE8) != 0) {
             M2C_FIELD(arg0, Unk8001CA24Ref **, 0xE8)->vf08();
             M2C_FIELD(arg0, Unk8001CA24Ref **, 0xE8) = 0;

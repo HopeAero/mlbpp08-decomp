@@ -18,6 +18,13 @@
 #include "game/season/ui/trade_panel.h"
 #include "game/season/ui/unsigned_players_panel.h"
 #include "game/ui/panel.h"
+
+/* Speech Windows: 0x70 bytes. */
+typedef struct SpeechWindows {
+    u8 pad0[0x35];
+    /* 35 */ u8 unk35;
+    u8 pad36[0x3A];
+} SpeechWindows;
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 #pragma cplusplus on
 #define OBJ62B680_DEFINED
@@ -668,7 +675,7 @@ void SpeechWindows_Update(u8 *arg0) {
             ((void (*)(void *, s32, s32, s32))SpeechWindows_Open)(arg0, n, SpeechWindow_GetKind(*(void **)SpeechWindowListIter_Get(&it)), 0);
             SpeechWindowList_PushBack(arg0 + 0x58, SpeechWindowListIter_Get(&it));
         } else if (type == 4) {
-            arg0[0x35] = 1;
+            ((SpeechWindows *)arg0)->unk35 = 1;
         }
     }
     SpeechWindowList_Destroy(list, -1);

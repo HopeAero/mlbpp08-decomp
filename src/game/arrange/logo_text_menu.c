@@ -26,6 +26,28 @@
 #include "game/edit/pitch_name_keyboard.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/ui/text_field_data.h"
+
+/* Logo Text Menu: 0x3130 bytes. */
+typedef struct LogoTextMenu {
+    /* 0000 */ void *vtable;
+    u8 pad4[0x2B4C];
+    /* 2B50 */ void *unk2B50;
+    /* 2B54 */ s32 unk2B54;
+    /* 2B58 */ s32 unk2B58;
+    u8 pad2B5C[0x6C];
+    /* 2BC8 */ s32 unk2BC8;
+    /* 2BCC */ void *unk2BCC;
+    u8 pad2BD0[0x130];
+    /* 2D00 */ void *unk2D00;
+    u8 pad2D04[0x30C];
+    /* 3010 */ void *surfBuilder;
+    u8 pad3014[0x10C];
+    /* 3120 */ void *unk3120;
+    /* 3124 */ s32 unk3124;
+    /* 3128 */ s32 unk3128;
+    u8 pad312C[0x4];
+} LogoTextMenu;
 
 typedef struct { s32 a[4]; } Tbl2D50;
 void *Picture_AddFromFile(s32, s32, s32, s32);
@@ -138,7 +160,7 @@ void *LogoTextMenu_Create(void *arg0) {
     u8 *src;
 
     KeyboardScreen_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_3E48);
+    ((LogoTextMenu *)arg0)->vtable = ((u8 *)lbl_1_data_3E48);
     ListCursor_Create((u8 *)arg0 + 0x2B5C);
     PictureList_Create((u8 *)arg0 + 0x2BD0);
     Picture_Create((u8 *)arg0 + 0x2BF0);
@@ -147,9 +169,9 @@ void *LogoTextMenu_Create(void *arg0) {
     Picture_Create((u8 *)arg0 + 0x3020);
     M2C_FIELD(arg0, s32 *, 0x2BCC) = 0;
     M2C_FIELD(arg0, s32 *, 0x2B50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2B54) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2B58) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC8) = 0;
+    ((LogoTextMenu *)arg0)->unk2B54 = 0;
+    ((LogoTextMenu *)arg0)->unk2B58 = 0;
+    ((LogoTextMenu *)arg0)->unk2BC8 = 0;
     M2C_FIELD(arg0, s32 *, 0x2D00) = 0;
     src = Arrange_GetEditedSlot();
     text[0] = 0;
@@ -263,7 +285,7 @@ extern "C" void LogoTextMenu_Refresh(VObj41298 *arg0) {
 /* One frame of the Logo Text screen: keyboard, side buttons, moving in the text, delete and underline. */
 extern "C" void LogoTextMenu_Update(void *arg0) {
     KeyboardScreen_Update(arg0);
-    switch (*(s32 *)((u8 *)arg0 + 0x2BC8)) {
+    switch (((LogoTextMenu *)arg0)->unk2BC8) {
     case 0:
         LogoTextMenu_UpdateButtons(arg0);
         break;
@@ -452,7 +474,7 @@ extern "C" void LogoTextMenu_TypeLetter(VObj41298 *arg0, s32 arg1) {
         arg0->vF0();
         LogoTextMenu_SetOnKeyboard(arg0, 0);
     }
-    LogoLetters_SetText(M2C_FIELD(arg0, void **, 0x2BCC), (u16 *)TextField_GetChars(fn_1_CA6FC(arg0)));
+    LogoLetters_SetText(((LogoTextMenu *)arg0)->unk2BCC, (u16 *)TextField_GetChars(fn_1_CA6FC(arg0)));
     if (KeyboardScreen_CompareText((u16 *)((u8 *)arg0 + 0x2CF0), (u16 *)TextField_GetChars(fn_1_CA6FC(arg0)), 7) != 0) {
         ((VObj41F54 *)((u8 *)arg0 + 0x2BF0))->v10(0);
     } else {
@@ -480,7 +502,7 @@ extern "C" void LogoTextMenu_DeleteLetter(void *arg0) {
     } else if (n == 0 && v != 0xFFFF && v != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1005);
     }
-    LogoLetters_SetText(M2C_FIELD(arg0, void **, 0x2BCC), (u16 *)TextField_GetChars(fn_1_CA6FC(arg0)));
+    LogoLetters_SetText(((LogoTextMenu *)arg0)->unk2BCC, (u16 *)TextField_GetChars(fn_1_CA6FC(arg0)));
     if (KeyboardScreen_CompareText((u16 *)((u8 *)arg0 + 0x2CF0), (u16 *)TextField_GetChars(fn_1_CA6FC(arg0)), 7) != 0) {
         ((VObj41F54 *)((u8 *)arg0 + 0x2BF0))->v10(0);
     } else {
@@ -496,7 +518,7 @@ void fn_1_E4000(void *, void *);
 void *memset(void *, int, unsigned long);
 /* Tells which letter of the text being written the cursor is on. */
 s32 TextField_GetCursor(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1F0);
+    return ((TextField *)arg0)->unk1F0;
 }
 
 /* Changes the underline of the team's logo: there are three choices. */
@@ -506,9 +528,9 @@ void LogoTextMenu_ChangeUnderline(void *arg0, u32 arg1) {
         Arrange_GetEditedSlot()[0x56]++;
     }
     Arrange_GetEditedSlot()[0x56] %= 3;
-    PageCounter_SetPage((u8 *)M2C_FIELD(arg0, void **, 0x3120), Arrange_GetEditedSlot()[0x56] + 1);
-    LogoLetters_ShowRecord(M2C_FIELD(arg0, void **, 0x2BCC), Arrange_GetEditedSlot() + 0x42);
-    LogoLetters_SetText(M2C_FIELD(arg0, void **, 0x2BCC), (u16 *)TextField_GetChars(fn_1_CA6FC(arg0)));
+    PageCounter_SetPage((u8 *)((LogoTextMenu *)arg0)->unk3120, Arrange_GetEditedSlot()[0x56] + 1);
+    LogoLetters_ShowRecord(((LogoTextMenu *)arg0)->unk2BCC, Arrange_GetEditedSlot() + 0x42);
+    LogoLetters_SetText(((LogoTextMenu *)arg0)->unk2BCC, (u16 *)TextField_GetChars(fn_1_CA6FC(arg0)));
     Picture_Load((u8 *)arg0 + 0x2D10, 0x94A, leftTex42[Arrange_GetEditedSlot()[0x56]]);
     Picture_Load((u8 *)arg0 + 0x2E10, 0x94A, rightTex42[Arrange_GetEditedSlot()[0x56]]);
 }
@@ -552,30 +574,30 @@ void LogoTextMenu_Build(u8 *p) {
     Screen_AddPictureGroup(p, 0x94a, 0x40000f40, 0xc);
     Layout_LoadPoint(&v, 0x94a, 0x400000f4);
     o = LogoLetters_Create((void *)Screen_GetLayer(p, 0xc));
-    *(void **)(p + 0x2bcc) = o;
+    ((LogoTextMenu *)p)->unk2BCC = o;
     Pane_SetRoot(o, 0);
     LogoLetters_SetMode(OB(0x2bcc), 1);
     Pane_SetPosXY(OB(0x2bcc), v.x, v.y);
     KeyboardScreen_BuildParts(p, (void *)Screen_GetLayer(p, 0xb), 7, 1, 0);
     LogoTextMenu_BuildButtons(p);
     o = CursorFrame_New((void *)Screen_GetLayer(p, 0xb), 6);
-    *(void **)(p + 0x2b50) = o;
+    ((LogoTextMenu *)p)->unk2B50 = o;
     Pane_SetRoot(o, 0);
     CursorFrame_SetSize(OB(0x2b50), 95.0f, 27.0f);
     OB(0x2b50)->m2(0);
     Layout_LoadPoint(&v, 0x94a, 0x400000f0);
     o = Screen_CreatePanel((void *)Screen_GetLayer(p, 5), 1);
-    *(void **)(p + 0x2d00) = o;
+    ((LogoTextMenu *)p)->unk2D00 = o;
     Panel_SetPalette(o, 0);
     OB(0x2d00)->m13(156.0f, 80.0f);
     Pane_SetRoot(OB(0x2d00), 0);
     Pane_SetPosXY(OB(0x2d00), v.x, v.y);
     OB(0x2d00)->m2(1);
-    *(void **)(p + 0x3010) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(p + 0x3010), 0x94a, 0x40001414);
+    ((LogoTextMenu *)p)->surfBuilder = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((LogoTextMenu *)p)->surfBuilder, 0x94a, 0x40001414);
     Screen_AttachNode(p + 0x3020, (void *)Screen_GetLayer(p, 5));
     Pane_SetRoot(p + 0x3020, 0);
-    Picture_SetData(p + 0x3020, SurfBuilder_Build(*(void **)(p + 0x3010), 1));
+    Picture_SetData(p + 0x3020, SurfBuilder_Build(((LogoTextMenu *)p)->surfBuilder, 1));
     ((C431E4 *)(p + 0x3020))->m2(1);
     Pane_SetPosXY(p + 0x3020, v.x, v.y);
     Screen_AttachNode(p + 0x2d10, p + 0x3020);
@@ -591,18 +613,18 @@ void LogoTextMenu_Build(u8 *p) {
     Screen_AttachNode(p + 0x2e10, p + 0x2f10);
     Pane_SetRoot(p + 0x2e10, 0);
     Picture_Load(p + 0x2e10, 0x94a, rightTex42[Arrange_GetEditedSlot()[0x56]]);
-    o = PageCounter_New(*(void **)(p + 0x2d00), 1);
-    *(void **)(p + 0x3120) = o;
+    o = PageCounter_New(((LogoTextMenu *)p)->unk2D00, 1);
+    ((LogoTextMenu *)p)->unk3120 = o;
     Pane_SetRoot(o, 0);
-    PageCounter_SetColor(*(void **)(p + 0x3120), 0);
-    Pane_SetPosXY(*(void **)(p + 0x3120), 124.0f, 64.0f);
+    PageCounter_SetColor(((LogoTextMenu *)p)->unk3120, 0);
+    Pane_SetPosXY(((LogoTextMenu *)p)->unk3120, 124.0f, 64.0f);
     for (i = 0; i < 3; i++) {
-        PageCounter_SetPartPos(*(void **)(p + 0x3120), i, i * 10, 0.0f);
+        PageCounter_SetPartPos(((LogoTextMenu *)p)->unk3120, i, i * 10, 0.0f);
     }
-    *(s32 *)(p + 0x3124) = Arrange_GetEditedSlot()[0x56] + 1;
-    *(s32 *)(p + 0x3128) = 3;
-    PageCounter_SetPage((u8 *)(*(void **)(p + 0x3120)), *(s32 *)(p + 0x3124));
-    PageCounter_SetTotal(*(void **)(p + 0x3120), *(s32 *)(p + 0x3128));
+    ((LogoTextMenu *)p)->unk3124 = Arrange_GetEditedSlot()[0x56] + 1;
+    ((LogoTextMenu *)p)->unk3128 = 3;
+    PageCounter_SetPage((u8 *)(((LogoTextMenu *)p)->unk3120), ((LogoTextMenu *)p)->unk3124);
+    PageCounter_SetTotal(((LogoTextMenu *)p)->unk3120, ((LogoTextMenu *)p)->unk3128);
     LogoTextMenu_ChangeUnderline(p, 0);
 }
 }
@@ -612,9 +634,9 @@ void LogoTextMenu_Build(u8 *p) {
 /* Puts the logo the team has now in the Logo Text screen. */
 void LogoTextMenu_Start(void *arg0) {
     u8 *p = Arrange_GetEditedSlot();
-    LogoLetters_ShowRecord(M2C_FIELD(arg0, void **, 0x2BCC), Arrange_GetEditedSlot() + 0x42);
-    LogoLetters_SetLetters(M2C_FIELD(arg0, void **, 0x2BCC), p + 0x72);
-    LogoLetters_SetColor(M2C_FIELD(arg0, void **, 0x2BCC), p[0x5B]);
+    LogoLetters_ShowRecord(((LogoTextMenu *)arg0)->unk2BCC, Arrange_GetEditedSlot() + 0x42);
+    LogoLetters_SetLetters(((LogoTextMenu *)arg0)->unk2BCC, p + 0x72);
+    LogoLetters_SetColor(((LogoTextMenu *)arg0)->unk2BCC, p[0x5B]);
     fn_1_E4000(fn_1_CA6FC(arg0), (u8 *)arg0 + 0x2CF0);
     LogoTextMenu_SetOnKeyboard(arg0, 0);
     fn_1_CC690(fn_1_CA6F4(arg0), 0);
@@ -648,7 +670,7 @@ extern "C" void LogoTextMenu_MoveHighlight(void *arg0) {
     M2C_FIELD(arg0, VObj41F54 **, 0x2B50)->v10(1);
     n = ListCursor_GetIndex((u8 *)arg0 + 0x2B5C);
     Pane_GetWorldPos(v, ((VObj41F54 *)((u8 *)arg0 + 0x2BD0))->v14(n));
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x2B50), v[0], v[1]);
+    Pane_SetPosXY(((LogoTextMenu *)arg0)->unk2B50, v[0], v[1]);
     switch (n) {
     case 0:
         Keyboard_ShowCursors(fn_1_CA6F4(arg0), 1);
@@ -664,13 +686,13 @@ extern "C" void LogoTextMenu_MoveHighlight(void *arg0) {
 
 /* Passes the control to the keyboard or to the side buttons of Logo Text. */
 void LogoTextMenu_SetOnKeyboard(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x2BC8) = arg1;
+    ((LogoTextMenu *)arg0)->unk2BC8 = arg1;
     if (arg1 == 1) {
         Keyboard_ShowFrame(fn_1_CA6F4(arg0), 1);
-        CursorFrame_SetStill(M2C_FIELD(arg0, void **, 0x2B50), 1);
+        CursorFrame_SetStill(((LogoTextMenu *)arg0)->unk2B50, 1);
     } else if (arg1 == 0) {
         Keyboard_ShowFrame(fn_1_CA6F4(arg0), 0);
-        CursorFrame_SetStill(M2C_FIELD(arg0, void **, 0x2B50), 0);
+        CursorFrame_SetStill(((LogoTextMenu *)arg0)->unk2B50, 0);
     }
 }
 

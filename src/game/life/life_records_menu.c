@@ -24,6 +24,16 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/edit/looks_editor.h"
 
+/* Life Records Menu: 0x2CA0 bytes. */
+typedef struct LifeRecordsMenu {
+    u8 pad0[0x2B98];
+    /* 2B98 */ s32 unk2B98;
+    u8 pad2B9C[0xF8];
+    /* 2C94 */ void *unk2C94;
+    /* 2C98 */ void *unk2C98;
+    u8 pad2C9C[0x4];
+} LifeRecordsMenu;
+
 extern void SeasonScreen_Init(void *);
 /* An entry of the list at +0x2C28: when it was made (years count from 1900) and its text. */
 
@@ -396,7 +406,7 @@ extern "C" void LifeRecordsMenu_Update(u8 *arg0) {
         for (i = 0; i < 2; i++) {
             gLifeRecordsCursors[(u8)i] = ListCursor_GetIndex(arg0 + (u8)i * 0x6C + 0x2BA8);
         }
-        gLifeRecordsTab[0] = PageArrows_GetIndex((void *)(*(s32 *)(arg0 + 0x2B98)));
+        gLifeRecordsTab[0] = PageArrows_GetIndex((void *)(((LifeRecordsMenu *)arg0)->unk2B98));
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         LifeRecordsMenu_OpenChosen(arg0);
     } else {
@@ -447,8 +457,8 @@ void LifeRecordsMenu_ShowYears(u8 *arg0) {
     if (year < 0x7D8) {
         year = 0x7D8;
     }
-    NumberText_SetValue(*(void **)(arg0 + 0x2C94), year, 1, 0);
-    NumberText_SetValue(*(void **)(arg0 + 0x2C98), year, 1, 0);
+    NumberText_SetValue(((LifeRecordsMenu *)arg0)->unk2C94, year, 1, 0);
+    NumberText_SetValue(((LifeRecordsMenu *)arg0)->unk2C98, year, 1, 0);
 }
 
 #pragma cplusplus on

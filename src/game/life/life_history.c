@@ -19,6 +19,21 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+
+/* Life Hobby Panel: 0xBD0 bytes. */
+typedef struct LifeHobbyPanel {
+    u8 pad0[0x134];
+    /* 134 */ void *unk134;
+    u8 pad138[0xA08];
+    /* B40 */ void *unkB40;
+    u8 padB44[0x6C];
+    /* BB0 */ f32 unkBB0;
+    /* BB4 */ f32 unkBB4;
+    u8 padBB8[0x8];
+    /* BC0 */ u32 unkBC0;
+    /* BC4 */ u32 unkBC4;
+    u8 padBC8[0x8];
+} LifeHobbyPanel;
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -771,12 +786,12 @@ extern "C" void LifeHobbyPanel_Release(void *arg0) {
     Obj482E8C *p = *(Obj482E8C **)((u8 *)arg0 + 0x134);
     if (p != 0) {
         delete p;
-        *(void **)((u8 *)arg0 + 0x134) = 0;
+        ((LifeHobbyPanel *)arg0)->unk134 = 0;
     }
     p = *(Obj482E8C **)((u8 *)arg0 + 0xB40);
     if (p != 0) {
         delete p;
-        *(void **)((u8 *)arg0 + 0xB40) = 0;
+        ((LifeHobbyPanel *)arg0)->unkB40 = 0;
     }
     LifeInputPanel_Release(arg0);
 }
@@ -949,9 +964,9 @@ void LifeHobbyPanel_KeepChoice(char *arg0) {
 
 /* Moves the frame over the chosen hobby. */
 void LifeHobbyPanel_PlaceCursor(u8 *arg0) {
-    f32 x = *(f32 *)(arg0 + 0xBB4) + (f32)(*(u32 *)(arg0 + 0xBC4) * ListCursor_GetRow(arg0 + 0xB44));
-    f32 y = *(f32 *)(arg0 + 0xBB0) + (f32)(*(u32 *)(arg0 + 0xBC0) * ListCursor_GetColumn(arg0 + 0xB44));
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(arg0 + 0xB40), y, x);
+    f32 x = ((LifeHobbyPanel *)arg0)->unkBB4 + (f32)(((LifeHobbyPanel *)arg0)->unkBC4 * ListCursor_GetRow(arg0 + 0xB44));
+    f32 y = ((LifeHobbyPanel *)arg0)->unkBB0 + (f32)(((LifeHobbyPanel *)arg0)->unkBC0 * ListCursor_GetColumn(arg0 + 0xB44));
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeHobbyPanel *)arg0)->unkB40, y, x);
 }
 
 void * lbl_1_data_13BFE4[15] = {

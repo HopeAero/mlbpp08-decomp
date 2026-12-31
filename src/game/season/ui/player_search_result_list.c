@@ -13,6 +13,7 @@
 #include "game/season/season_dates.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/stats_row_list.h"
+#include "game/season/ui/stats_list_attachment_data.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
 extern void *ScrollList_BuildVisibleRange(void *);
@@ -421,12 +422,12 @@ int StatsListAttachment_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((StatsListAttachment *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((StatsListAttachment *)arg0)->unk18 + 4) = node;
+    ((StatsListAttachment *)arg0)->unk18 = node;
+    ((StatsListAttachment *)arg0)->unk8 += 1;
+    ((StatsListAttachment *)arg0)->unkC = 0;
     return 1;
 }
 

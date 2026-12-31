@@ -24,6 +24,13 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "engine/gfx/file_loader.h"
 #include "game/roster/player_code.h"
+
+/* Home Run State: 0x3AE0 bytes. */
+typedef struct HomeRunState {
+    u8 pad0[0x4C];
+    /* 004C */ s32 unk4C;
+    u8 pad50[0x3A90];
+} HomeRunState;
 #pragma dont_reuse_strings on
 s32 lbl_1_data_1218A0 = -1; /* the lane of the last frame */
 void MatchState_ReleaseClubData(void);
@@ -1197,7 +1204,7 @@ void HomeRunState_UpdateAtBat(u8 *self) {
     }
     if (((MatchState *)gMatch)->unk22 != 0) {
         ((MatchState *)gMatch)->unk21 = 0;
-        *(s32 *)(self + 0x4C) = 6;
+        ((HomeRunState *)self)->unk4C = 6;
         HomeRunState_SetLevelStep((s32 *)(self + 0x3AA8), 1, 4);
         return;
     }

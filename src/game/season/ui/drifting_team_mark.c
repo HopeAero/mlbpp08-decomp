@@ -14,6 +14,19 @@
 #include "game/season/ui/season_team_logo.h"
 #include "game/ui/credits_items.h"
 #include "game/ui/label_and_slides.h"
+
+/* Drifting Team Mark: 0x110 bytes. */
+typedef struct DriftingTeamMark {
+    u8 pad0[0xE8];
+    /* 0E8 */ void *childE8;
+    /* 0EC */ void *seasonTeamLogo;
+    /* 0F0 */ void *childF0;
+    /* 0F4 */ void *seasonTeamWordmark;
+    /* 0F8 */ void *unkF8;
+    /* 0FC */ void *timedValue;
+    /* 100 */ void *unk100;
+    u8 pad104[0xC];
+} DriftingTeamMark;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -43,27 +56,27 @@ extern "C" void *SeasonTeamWordmark_New(void *, void *, void *);
 
 extern "C" void DriftingTeamMark_Build(void *arg0) {
     void *p;
-    M2C_FIELD(arg0, void **, 0xF0) = Node_AddChild(arg0);
-    M2C_FIELD(arg0, void **, 0xE8) = Node_AddChild(arg0);
-    M2C_FIELD(arg0, void **, 0xF4) = SeasonTeamWordmark_New(M2C_FIELD(arg0, void **, 0xF0), 0, 0);
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0xF4), 0);
-    Node_SetAlphaTree(M2C_FIELD(arg0, void **, 0xF4), 0.3f);
+    ((DriftingTeamMark *)arg0)->childF0 = Node_AddChild(arg0);
+    ((DriftingTeamMark *)arg0)->childE8 = Node_AddChild(arg0);
+    ((DriftingTeamMark *)arg0)->seasonTeamWordmark = SeasonTeamWordmark_New(((DriftingTeamMark *)arg0)->childF0, 0, 0);
+    Pane_SetRoot(((DriftingTeamMark *)arg0)->seasonTeamWordmark, 0);
+    Node_SetAlphaTree(((DriftingTeamMark *)arg0)->seasonTeamWordmark, 0.3f);
     M2C_FIELD(arg0, Obj5B8BCC **, 0xF4)->vf10(0);
-    M2C_FIELD(arg0, void **, 0xEC) = SeasonTeamLogo_New(M2C_FIELD(arg0, void **, 0xE8), 2);
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0xEC), 0);
-    Node_SetAlphaTree(M2C_FIELD(arg0, void **, 0xEC), 0.3f);
+    ((DriftingTeamMark *)arg0)->seasonTeamLogo = SeasonTeamLogo_New(((DriftingTeamMark *)arg0)->childE8, 2);
+    Pane_SetRoot(((DriftingTeamMark *)arg0)->seasonTeamLogo, 0);
+    Node_SetAlphaTree(((DriftingTeamMark *)arg0)->seasonTeamLogo, 0.3f);
     M2C_FIELD(arg0, Obj5B8BCC **, 0xEC)->vf10(0);
     p = Memory_New(0x58);
     if (p != 0) {
         p = Fader_Create(p);
     }
-    M2C_FIELD(arg0, void **, 0xF8) = p;
+    ((DriftingTeamMark *)arg0)->unkF8 = p;
     p = Memory_New(0x80);
     if (p != 0) {
         p = Slide_Create(p);
     }
-    M2C_FIELD(arg0, void **, 0x100) = p;
-    M2C_FIELD(arg0, void **, 0xFC) = TimedValue_New();
+    ((DriftingTeamMark *)arg0)->unk100 = p;
+    ((DriftingTeamMark *)arg0)->timedValue = TimedValue_New();
 }
 
 extern "C" void DriftingTeamMark_Draw(void *arg0) {
@@ -157,14 +170,14 @@ void DriftingTeamMark_PlaceMarks(void *arg0, s32 arg1, s32 *arg2) {
     u8 a[16] __attribute__((aligned(16)));
     u8 b[16] __attribute__((aligned(16)));
     SeasonLayout_GetPicturePosition(a, arg1, arg2[0]);
-    Pane_SetPos(M2C_FIELD(arg0, void **, 0xE8), a);
+    Pane_SetPos(((DriftingTeamMark *)arg0)->childE8, a);
     SeasonLayout_GetPicturePosition(b, arg1, arg2[1]);
-    Pane_SetPos(M2C_FIELD(arg0, void **, 0xF0), b);
+    Pane_SetPos(((DriftingTeamMark *)arg0)->childF0, b);
 }
 
 void DriftingTeamMark_SetTeam(void *arg0, s32 arg1) {
-    SeasonTeamWordmark_SetTeam(M2C_FIELD(arg0, void **, 0xF4), arg1, 0);
-    SeasonTeamLogo_SetTeam(M2C_FIELD(arg0, void **, 0xEC), arg1, 0);
+    SeasonTeamWordmark_SetTeam(((DriftingTeamMark *)arg0)->seasonTeamWordmark, arg1, 0);
+    SeasonTeamLogo_SetTeam(((DriftingTeamMark *)arg0)->seasonTeamLogo, arg1, 0);
 }
 
 extern void Pane_Update(void *);

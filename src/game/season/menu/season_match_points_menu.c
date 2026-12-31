@@ -23,6 +23,15 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/edit/looks_editor.h"
 
+/* Season Match Points Menu: 0x2BC0 bytes. */
+typedef struct SeasonMatchPointsMenu {
+    u8 pad0[0x2B98];
+    /* 2B98 */ void *matchBonusList;
+    u8 pad2B9C[0x14];
+    /* 2BB0 */ s32 unk2BB0;
+    u8 pad2BB4[0xC];
+} SeasonMatchPointsMenu;
+
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
@@ -678,7 +687,7 @@ void SeasonMatchPointsMenu_BuildReportTitle(void *arg0) {
 
 void SeasonMatchPointsMenu_Refresh(char *arg0) {
     SeasonTabbedReportMenu_Refresh(arg0);
-    MatchBonusList_StartBars(*(void **)(arg0 + 0x2B98));
+    MatchBonusList_StartBars(((SeasonMatchPointsMenu *)arg0)->matchBonusList);
 }
 
 void SeasonMatchPointsMenu_UpdateSceneAudio(void *arg0) {
@@ -716,7 +725,7 @@ void SeasonMatchPointsMenu_BuildReportList(u8 *arg0) {
 }
 
 void SeasonMatchPointsMenu_HandleHeaderButtons(u8 *arg0) {
-    if (TabbedScrollList_IsHeaderActive(*(void **)(arg0 + 0x2B98)) != 0 && Input_IsAcceptPressed(0) != 0) {
+    if (TabbedScrollList_IsHeaderActive(((SeasonMatchPointsMenu *)arg0)->matchBonusList) != 0 && Input_IsAcceptPressed(0) != 0) {
         SeasonMatchBonusManager_Get();
         SeasonMatchBonusManager_ResetDailyResults();
         SeasonScreen_FinishWithSound(arg0, 2, 1);
@@ -746,7 +755,7 @@ void SeasonMatchPointsMenu_AddLevelRows(void *self) {
         if (p->b0) {
             f32 a = 0.0f;
             f32 b = 0.0f;
-            *(s32 *)((u8 *)self + 0x2BB0) += p->x14;
+            ((SeasonMatchPointsMenu *)self)->unk2BB0 += p->x14;
             if (p->x4 == 0 && p->xC != 0) {
                 obj = (s32)MatchBonusRow_New((void *)obj, 4);
                 SeasonMatchBonusManager_CopyLevelBonusText(SeasonMatchBonusManager_Get(), i, 1, buf, 100);
@@ -776,7 +785,7 @@ void SeasonMatchPointsMenu_AddLevelRows(void *self) {
             if (b < 0.0f) b = 0.0f;
             MatchBonusRow_SetBar(obj, a, b);
             Pane_SetRoot((void *)obj, 0);
-            MatchBonusList_AddRow(*(void **)((u8 *)self + 0x2B98), (void *)obj);
+            MatchBonusList_AddRow(((SeasonMatchPointsMenu *)self)->matchBonusList, (void *)obj);
         }
     }
 }

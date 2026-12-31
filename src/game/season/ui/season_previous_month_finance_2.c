@@ -29,6 +29,15 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/season/menu/season_awards_menu.h"
 
+/* Confetti Panel: 0x18C bytes. */
+typedef struct ConfettiPanel {
+    u8 pad0[0x17C];
+    /* 17C */ void *unk17C;
+    /* 180 */ void *unk180;
+    /* 184 */ void *unk184;
+    /* 188 */ s32 unk188;
+} ConfettiPanel;
+
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
@@ -1208,17 +1217,17 @@ void ConfettiPanel_Build(u8 *arg0) {
     if (p != 0) {
         p = ((void *(*)(void *))Scene_Init)(p);
     }
-    *(void **)(arg0 + 0x17C) = p;
-    Screen_AttachNode(*(void **)(arg0 + 0x17C), ((void *(*)(u8 *))InsertPanel_GetParent)(arg0));
+    ((ConfettiPanel *)arg0)->unk17C = p;
+    Screen_AttachNode(((ConfettiPanel *)arg0)->unk17C, ((void *(*)(u8 *))InsertPanel_GetParent)(arg0));
     q = Memory_New(0x2C0);
     if (q != 0) {
         q = ((void *(*)(void *))Camera_Create)(q);
     }
-    *(void **)(arg0 + 0x180) = q;
-    Screen_AttachNode(q, *(void **)(arg0 + 0x17C));
-    Camera_SetMode(*(void **)(arg0 + 0x180), 3);
-    q = Confetti_New(arg0, *(void **)(arg0 + 0x17C), 0x32, rect);
-    *(void **)(arg0 + 0x184) = q;
+    ((ConfettiPanel *)arg0)->unk180 = q;
+    Screen_AttachNode(q, ((ConfettiPanel *)arg0)->unk17C);
+    Camera_SetMode(((ConfettiPanel *)arg0)->unk180, 3);
+    q = Confetti_New(arg0, ((ConfettiPanel *)arg0)->unk17C, 0x32, rect);
+    ((ConfettiPanel *)arg0)->unk184 = q;
     PaperEffect_SetSettles(q, 0);
 }
 
@@ -1258,8 +1267,8 @@ void ConfettiPanel_StepEnter(s32 *arg0) {
 }
 
 void ConfettiPanel_StartEnter(u8 *arg0) {
-    *(s32 *)(arg0 + 0x188) = 0x3C;
-    PaperEffect_ClearOnce(*(void **)(arg0 + 0x184));
+    ((ConfettiPanel *)arg0)->unk188 = 0x3C;
+    PaperEffect_ClearOnce(((ConfettiPanel *)arg0)->unk184);
     *(Unk67F310_vec *)(arg0 + 0x170) = (*(Unk67F310_vec *)lbl_1_data_15DE44);
 }
 
@@ -1268,7 +1277,7 @@ void PaperEffect_ClearOnce(void *arg0) {
 }
 
 void ConfettiPanel_StartLeave(void *arg0) {
-    PaperEffect_Stop(*(void **)((char *)arg0 + 0x184));
+    PaperEffect_Stop(((ConfettiPanel *)arg0)->unk184);
     InsertPanel_SetStepDone(arg0, 1);
 }
 

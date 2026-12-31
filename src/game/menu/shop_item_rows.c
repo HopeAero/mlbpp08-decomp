@@ -24,6 +24,19 @@
 #include "game/menu/team_picker.h"
 #include "game/screen.h"
 #include "game/season/condition_and_rotation.h"
+
+/* Shop Card List: 0x5070 bytes. */
+typedef struct ShopCardList {
+    u8 pad0[0xDC];
+    /* 00DC */ u8 unkDC;
+    u8 padDD[0x4BE3];
+    /* 4CC0 */ s32 unk4CC0;
+    u8 pad4CC4[0x1CC];
+    /* 4E90 */ s32 unk4E90;
+    u8 pad4E94[0x4];
+    /* 4E98 */ s16 unk4E98;
+    u8 pad4E9A[0x1D6];
+} ShopCardList;
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -457,19 +470,19 @@ void ShopCardList_AddCard(s32 arg0, s32 arg1, s32 arg2) {
 
 #pragma cplusplus on
 extern "C" void ShopCardList_Draw(u8 *p) {
-    if (*(u8 *)(p + 0xDC) != 0) {
+    if (((ShopCardList *)p)->unkDC != 0) {
         if (((D9134Obj *)(p + 0x4FF0))->vf1C() != 0) {
-            *(u8 *)(p + 0xDC) = 0;
+            ((ShopCardList *)p)->unkDC = 0;
         } else {
             u8 *q = p;
             s32 i = 0;
-            for (; i < *(s16 *)(p + 0x4E98); i++) {
+            for (; i < ((ShopCardList *)p)->unk4E98; i++) {
                 Pane_ShowIfOnScreen(*(void **)(q + 0x4EA0), lbl_1_rodata_44CE0[0]);
                 q += 4;
             }
         }
-    } else if (TeamPicker_IsMoving((void *)(*(s32 *)(p + 0x4E90))) == 0) {
-        if (*(s32 *)(p + 0x4CC0) != TeamPicker_GetTeam((void *)(*(s32 *)(p + 0x4E90)))) {
+    } else if (TeamPicker_IsMoving((void *)(((ShopCardList *)p)->unk4E90)) == 0) {
+        if (((ShopCardList *)p)->unk4CC0 != TeamPicker_GetTeam((void *)(((ShopCardList *)p)->unk4E90))) {
             ShopCardList_ShowTeam((struct S6D8E18 *)p);
         }
     }
@@ -536,20 +549,20 @@ void ShopCardList_ScrollUp(void *arg0) {
 }
 
 s32 ShopCardList_IsScrolling(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0xDC);
+    return ((ShopCardList *)arg0)->unkDC;
 }
 
 s32 ShopCardList_ShowNextTeam(void *arg0) {
-    return TeamPicker_StartForward(M2C_FIELD(arg0, s32 *, 0x4E90));
+    return TeamPicker_StartForward(((ShopCardList *)arg0)->unk4E90);
 }
 
 s32 TeamPicker_StartBack(s32);
 s32 ShopCardList_ShowPreviousTeam(void *arg0) {
-    return TeamPicker_StartBack(M2C_FIELD(arg0, s32 *, 0x4E90));
+    return TeamPicker_StartBack(((ShopCardList *)arg0)->unk4E90);
 }
 
 s32 ShopCardList_IsTeamMoving(void *arg0) {
-    return TeamPicker_IsMoving((void *)M2C_FIELD(arg0, s32 *, 0x4E90));
+    return TeamPicker_IsMoving((void *)((ShopCardList *)arg0)->unk4E90);
 }
 
 #pragma function_align 4

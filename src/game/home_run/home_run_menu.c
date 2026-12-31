@@ -36,6 +36,26 @@
 #include "game/save/save_jobs.h"
 #include "game/save/saved_player_browser.h"
 #include "game/ui/blinker.h"
+
+/* Home Run Menu: 0x3DB0 bytes. */
+typedef struct HomeRunMenu {
+    u8 pad0[0x2938];
+    /* 2938 */ void *mainSavePort;
+    /* 293C */ s32 unk293C;
+    /* 2940 */ s32 unk2940;
+    /* 2944 */ u32 unk2944;
+    /* 2948 */ s32 unk2948;
+    u8 pad294C[0x304];
+    /* 2C50 */ void *unk2C50;
+    /* 2C54 */ void *unk2C54;
+    /* 2C58 */ void *unk2C58;
+    u8 pad2C5C[0x1118];
+    /* 3D74 */ s32 unk3D74;
+    u8 pad3D78[0x28];
+    /* 3DA0 */ void *unk3DA0;
+    /* 3DA4 */ void *unk3DA4;
+    u8 pad3DA8[0x8];
+} HomeRunMenu;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -1953,7 +1973,7 @@ void fn_1_32FB94(void *arg0) {
 /* Builds the first screen of Home Run mode. */
 extern "C" void HomeRunMenu_BuildStep(V32FBDC *arg0) {
     arg0->vC0(0x1A1, 0);
-    *(void **)((u8 *)arg0 + 0x2938) = MainSavePort_New(arg0, 0);
+    ((HomeRunMenu *)arg0)->mainSavePort = MainSavePort_New(arg0, 0);
     if (fn_1_DA32C(Scene_GetManager()) == 0) {
         Scene_ShowBackground(Scene_GetManager());
     }
@@ -1990,20 +2010,20 @@ void HomeRunMenu_Update(u8 *self) {
     }
     if (Input_IsLeftPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        if (--*(s32 *)(self + 0x2948) < 0) {
-            *(s32 *)(self + 0x2948) = 4;
+        if (--((HomeRunMenu *)self)->unk2948 < 0) {
+            ((HomeRunMenu *)self)->unk2948 = 4;
         }
-        p = Layout_GetPlace(0x33f, ((s32 *)(self + 0x3d74))[*(s32 *)(self + 0x2948)]);
+        p = Layout_GetPlace(0x33f, ((s32 *)(self + 0x3d74))[((HomeRunMenu *)self)->unk2948]);
         Pane_SetPosXY(self + 0x3c60, p[0], p[1]);
     } else if (Input_IsRightPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        if (++*(s32 *)(self + 0x2948) >= 5) {
-            *(s32 *)(self + 0x2948) = 0;
+        if (++((HomeRunMenu *)self)->unk2948 >= 5) {
+            ((HomeRunMenu *)self)->unk2948 = 0;
         }
-        p = Layout_GetPlace(0x33f, ((s32 *)(self + 0x3d74))[*(s32 *)(self + 0x2948)]);
+        p = Layout_GetPlace(0x33f, ((s32 *)(self + 0x3d74))[((HomeRunMenu *)self)->unk2948]);
         Pane_SetPosXY(self + 0x3c60, p[0], p[1]);
     } else if (Input_IsAcceptPressed(0) != 0) {
-        switch (*(s32 *)(self + 0x2948)) {
+        switch (((HomeRunMenu *)self)->unk2948) {
         case 0:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             vA32FC74(self + 0x3c60, 0);
@@ -2018,8 +2038,8 @@ void HomeRunMenu_Update(u8 *self) {
             break;
         case 2:
             if (Node_IsVisible(self + 0x3860) == 0) {
-                *(s32 *)(self + 0x2940) = 1;
-                *(s32 *)(self + 0x293c) = 0;
+                ((HomeRunMenu *)self)->unk2940 = 1;
+                ((HomeRunMenu *)self)->unk293C = 0;
                 Screen_SetState(self, 0xf);
             } else {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
@@ -2027,8 +2047,8 @@ void HomeRunMenu_Update(u8 *self) {
             break;
         case 3:
             if (Node_IsVisible(self + 0x3960) == 0) {
-                *(s32 *)(self + 0x293c) = 3;
-                YesNoWindow_Open(*(void **)(self + 0x3da4), 1, 1);
+                ((HomeRunMenu *)self)->unk293C = 3;
+                YesNoWindow_Open(((HomeRunMenu *)self)->unk3DA4, 1, 1);
                 Screen_SetState(self, 0xf);
             } else {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
@@ -2048,9 +2068,9 @@ void HomeRunMenu_Update(u8 *self) {
     } else if (Input_IsCancelPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
         if (HomeRunMode_GetSettings()[0x14] != 0) {
-            *(s32 *)(self + 0x2940) = 2;
-            *(s32 *)(self + 0x293c) = 0;
-            YesNoWindow_Open(*(void **)(self + 0x3da0), 1, 1);
+            ((HomeRunMenu *)self)->unk2940 = 2;
+            ((HomeRunMenu *)self)->unk293C = 0;
+            YesNoWindow_Open(((HomeRunMenu *)self)->unk3DA0, 1, 1);
             Screen_SetState(self, 0xf);
         } else {
             vB32FC74(self, 0x1a1, 0);
@@ -2069,44 +2089,44 @@ void NumberText_SetValue(void *, s32, s32, s32);
 /* Asks, saves or erases the records of Home Run mode. */
 void HomeRunMenu_UpdateSave(u8 *self) {
     s16 *p;
-    switch (*(s32 *)(self + 0x293c)) {
+    switch (((HomeRunMenu *)self)->unk293C) {
     case 0:
-        if (YesNoWindow_IsWaiting(*(void **)(self + 0x3da0)) == 0) {
-            if (YesNoWindow_ReadAnswer(*(void **)(self + 0x3da0)) != 0) {
-                *(s32 *)(self + 0x293c) = 1;
+        if (YesNoWindow_IsWaiting(((HomeRunMenu *)self)->unk3DA0) == 0) {
+            if (YesNoWindow_ReadAnswer(((HomeRunMenu *)self)->unk3DA0) != 0) {
+                ((HomeRunMenu *)self)->unk293C = 1;
             } else {
-                if (*(s32 *)(self + 0x2940) == 2) {
+                if (((HomeRunMenu *)self)->unk2940 == 2) {
                     Screen_SetState(self, 7);
                 } else {
                     Screen_SetState(self, 6);
                 }
-                *(s32 *)(self + 0x2940) = 0;
+                ((HomeRunMenu *)self)->unk2940 = 0;
             }
         }
         break;
     case 1:
-        *(s32 *)(self + 0x293c) = 2;
+        ((HomeRunMenu *)self)->unk293C = 2;
         HomeRunSave_Pack();
-        MainSavePort_StartWrite(*(void **)(self + 0x2938), 7, (void *)HomeRunSave_GetBuffer(), 0x149a);
+        MainSavePort_StartWrite(((HomeRunMenu *)self)->mainSavePort, 7, (void *)HomeRunSave_GetBuffer(), 0x149a);
         break;
     case 2:
-        if (SavePort_IsBusy(*(void **)(self + 0x2938)) == 0) {
-            if (((s32 (*)(void *))fn_1_3303DC)(*(void **)(self + 0x2938)) == 0) {
+        if (SavePort_IsBusy(((HomeRunMenu *)self)->mainSavePort) == 0) {
+            if (((s32 (*)(void *))fn_1_3303DC)(((HomeRunMenu *)self)->mainSavePort) == 0) {
                 HomeRunMode_GetSettings()[0x14] = 0;
                 HomeRunMenu_ShadeOptions(self);
             }
-            if (*(s32 *)(self + 0x2940) == 2) {
+            if (((HomeRunMenu *)self)->unk2940 == 2) {
                 Screen_SetState(self, 7);
             } else {
                 Screen_SetState(self, 6);
             }
-            *(s32 *)(self + 0x2940) = 0;
+            ((HomeRunMenu *)self)->unk2940 = 0;
         }
         break;
     case 3:
-        if (YesNoWindow_IsWaiting(*(void **)(self + 0x3da4)) == 0) {
-            if (YesNoWindow_ReadAnswer(*(void **)(self + 0x3da4)) != 0) {
-                *(s32 *)(self + 0x293c) = 4;
+        if (YesNoWindow_IsWaiting(((HomeRunMenu *)self)->unk3DA4) == 0) {
+            if (YesNoWindow_ReadAnswer(((HomeRunMenu *)self)->unk3DA4) != 0) {
+                ((HomeRunMenu *)self)->unk293C = 4;
             } else {
                 Screen_SetState(self, 6);
             }
@@ -2128,13 +2148,13 @@ void HomeRunMenu_UpdateSave(u8 *self) {
         fn_1_32EDD4();
         *(s16 *)(gAtBat + 0x37c0a) = 0;
         gAtBat[0x37c0c] = 0;
-        *(u32 *)(self + 0x2944) |= 3;
-        *(s32 *)(self + 0x293c) = 5;
-        NumberText_SetValue(*(void **)(self + 0x2c50), *(u16 *)(HomeRunMode_GetRankingEntry(0) + 0x18), 1, 0);
-        NumberText_SetValue(*(void **)(self + 0x2c54), (s32)(3.2808f * (f32)HomeRunMode_GetRanking()[0x1a]), 1, 0);
-        NumberText_SetValue(*(void **)(self + 0x2c58), *(s32 *)(HomeRunMode_GetPointsRow(0) + 0x20), 1, 0);
-        *(s32 *)(self + 0x2948) = 0;
-        p = Layout_GetPlace(0x33f, *(s32 *)(self + 0x3d74));
+        ((HomeRunMenu *)self)->unk2944 |= 3;
+        ((HomeRunMenu *)self)->unk293C = 5;
+        NumberText_SetValue(((HomeRunMenu *)self)->unk2C50, *(u16 *)(HomeRunMode_GetRankingEntry(0) + 0x18), 1, 0);
+        NumberText_SetValue(((HomeRunMenu *)self)->unk2C54, (s32)(3.2808f * (f32)HomeRunMode_GetRanking()[0x1a]), 1, 0);
+        NumberText_SetValue(((HomeRunMenu *)self)->unk2C58, *(s32 *)(HomeRunMode_GetPointsRow(0) + 0x20), 1, 0);
+        ((HomeRunMenu *)self)->unk2948 = 0;
+        p = Layout_GetPlace(0x33f, ((HomeRunMenu *)self)->unk3D74);
         Pane_SetPosXY(self + 0x3c60, p[0], p[1]);
         HomeRunMode_GetSettings()[0x14] = 1;
         HomeRunMenu_ShadeOptions(self);

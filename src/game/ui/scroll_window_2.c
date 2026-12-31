@@ -30,6 +30,13 @@
 #include "engine/file/surf_builder.h"
 #include "game/season/menu/season_team_voice_menu.h"
 #include "game/season/ui/season_character.h"
+#include "game/ui/tabbed_scroll_list_data.h"
+
+/* Scroll Page Counter: 0xF0 bytes. */
+typedef struct ScrollPageCounter {
+    /* 00 */ void *vtable;
+    u8 pad4[0xEC];
+} ScrollPageCounter;
 
 #define HAVE_S549738
 int ScrollList_DidPlayMoveSound(u8 *arg0);
@@ -750,7 +757,7 @@ extern void NumberText_SetSymbol(void *, s32);
 /* Sets up a page number indicator that shows current and total pages. */
 void *ScrollPageCounter_Create(void *arg0) {
     Pane_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_146420);
+    ((ScrollPageCounter *)arg0)->vtable = ((u8 *)lbl_1_data_146420);
     __construct_array((u8 *)arg0 + 0xDC, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 3);
     return arg0;
 }
@@ -1073,11 +1080,11 @@ void fn_1_5449E4(void *arg0) {
 /* Updates both the scrolling list and focus switching with its tab bar each frame. */
 extern "C" void TabbedScrollList_Update(void *self) {
     VtObj_1_5449E8 *obj = (VtObj_1_5449E8 *)self;
-    M2C_FIELD(self, s32 *, 0x8B4) = M2C_FIELD(self, s32 *, 0x8B0);
+    ((TabbedScrollList *)self)->unk8B4 = ((TabbedScrollList *)self)->unk8B0;
     ScrollList_Update(self);
-    if (obj->vf3C() == 0 && M2C_FIELD(self, u8 *, 0x953) != 0) {
-        (obj->*((PMF_1_5449E8 *)lbl_1_data_146488)[M2C_FIELD(self, s32 *, 0x8B0)])();
-        if (ScrollList_NeedsRefresh(self) != 0 || M2C_FIELD(self, s32 *, 0x8B0) == 4) {
+    if (obj->vf3C() == 0 && ((TabbedScrollList *)self)->unk953 != 0) {
+        (obj->*((PMF_1_5449E8 *)lbl_1_data_146488)[((TabbedScrollList *)self)->unk8B0])();
+        if (ScrollList_NeedsRefresh(self) != 0 || ((TabbedScrollList *)self)->unk8B0 == 4) {
             obj->vf58();
         }
     }
@@ -1113,7 +1120,7 @@ extern "C" s32 ScrollList_ResetToTop(void *, s32);
 extern "C" void TabbedScrollList_EnterHeader(void *arg0) {
     Vt544F70 *self = (Vt544F70 *)arg0;
     if (TabbedScrollList_HasHeader(arg0) == 0) {
-        *(s32 *)((u8 *)arg0 + 0x8B0) = 0;
+        ((TabbedScrollList *)arg0)->unk8B0 = 0;
         ScrollList_ResetToTop(arg0, 1);
         self->vf50(0, 1);
     } else {
@@ -1128,7 +1135,7 @@ extern "C" void TabbedScrollList_EnterHeader(void *arg0) {
         self->vf50(0, 1);
         *((u8 *)arg0 + 0x951) = 1;
         *((u8 *)arg0 + 0x952) = 0;
-        *(s32 *)((u8 *)arg0 + 0x8B0) = 4;
+        ((TabbedScrollList *)arg0)->unk8B0 = 4;
     }
 }
 #pragma cplusplus reset
@@ -1148,7 +1155,7 @@ extern "C" void TabbedScrollList_WaitEnterHeader(void *self) {
 /* Shows the tab bar cursor and lets the player move between tabs. */
 extern "C" void TabbedScrollList_ShowHeaderCursor(u8 *arg0) {
     (*(Vt544F70Dev **)(arg0 + 0x94C))->vf10(1);
-    *(s32 *)(arg0 + 0x8B0) = 2;
+    ((TabbedScrollList *)arg0)->unk8B0 = 2;
 }
 #pragma cplusplus reset
 
@@ -1165,7 +1172,7 @@ extern "C" void TabbedScrollList_CheckHeaderInput(u8 *arg0, s32 arg1, s32 arg2) 
 #pragma cplusplus reset
 /* Remaps a direction index when the tab bar runs vertically instead of horizontally. */
 s32 TabbedScrollList_MapHeaderDir(u8 *arg0, s32 arg1) {
-    if (*(s32 *)(arg0 + 0x8B8) == 0) {
+    if (((TabbedScrollList *)arg0)->unk8B8 == 0) {
         return arg1;
     }
     return lbl_1_data_1464C8[arg1];
@@ -1180,7 +1187,7 @@ struct V544DBC { virtual void v0(); virtual void v1(); virtual void m(s32); };
 extern "C" void TabbedScrollList_UpdateHeaderInput(u8 *self) {
     s32 n;
     s32 moved;
-    *(u8 *)(self + 0x950) = 0;
+    ((TabbedScrollList *)self)->unk950 = 0;
     moved = 0;
     n = ListCursor_GetIndex(self + 0x8e0);
     if (TabbedScrollList_IsHeaderActive(self)) {
@@ -1190,11 +1197,11 @@ extern "C" void TabbedScrollList_UpdateHeaderInput(u8 *self) {
             ListCursor_MoveRight(self + 0x8e0);
         } else if (((s32 (*)(void *, s32, s32))TabbedScrollList_CheckHeaderInput)(self, 1, 1)) {
             (*(V544DBC **)(self + 0x94c))->m(0);
-            *(s32 *)(self + 0x8b0) = 3;
-        } else if (Node_IsVisible(*(void **)(self + 0x94c)) && ((s32 (*)(void *, s32, s32))TabbedScrollList_CheckHeaderInput)(self, 0, 1) && *(s32 *)(self + 0x8b8) == 0) {
+            ((TabbedScrollList *)self)->unk8B0 = 3;
+        } else if (Node_IsVisible(((TabbedScrollList *)self)->unk94C) && ((s32 (*)(void *, s32, s32))TabbedScrollList_CheckHeaderInput)(self, 0, 1) && ((TabbedScrollList *)self)->unk8B8 == 0) {
             (*(V544DBC **)(self + 0x94c))->m(0);
             ScrollList_SelectLast(self);
-            *(s32 *)(self + 0x8b0) = 3;
+            ((TabbedScrollList *)self)->unk8B0 = 3;
         } else if (Input_IsCancelPressed(0)) {
             if (ListCursor_GetIndex(self + 0x8e0)) {
                 ListCursor_SetIndex(self + 0x8e0, 0);
@@ -1203,7 +1210,7 @@ extern "C" void TabbedScrollList_UpdateHeaderInput(u8 *self) {
             }
         }
     if (n != ListCursor_GetIndex(self + 0x8e0)) {
-        *(u8 *)(self + 0x950) = 1;
+        ((TabbedScrollList *)self)->unk950 = 1;
         TabbedScrollList_UpdateHeaderPos(self);
         if (!moved) Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
@@ -1222,7 +1229,7 @@ extern "C" void TabbedScrollList_EnterList(void *arg0) {
     if (*((u8 *)arg0 + 0x951) != 0 && self->vf64() == 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
-    *(s32 *)((u8 *)arg0 + 0x8B0) = 0;
+    ((TabbedScrollList *)arg0)->unk8B0 = 0;
 }
 #pragma cplusplus reset
 

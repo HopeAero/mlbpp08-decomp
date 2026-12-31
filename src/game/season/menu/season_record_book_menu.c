@@ -31,6 +31,13 @@
 #include "game/season/season_dates.h"
 #include "game/season/ui/award_display.h"
 #include "game/ui/batter_grade_row.h"
+
+/* Season Record Book Menu: 0x2F10 bytes. */
+typedef struct SeasonRecordBookMenu {
+    u8 pad0[0x2BBC];
+    /* 2BBC */ s32 unk2BBC;
+    u8 pad2BC0[0x350];
+} SeasonRecordBookMenu;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -392,9 +399,9 @@ extern "C" void SeasonRecordBookMenu_UpdateHide(void *arg0) {
 extern "C" void SeasonRecordBookMenu_ShowHiddenPage(void *arg0) {
     fn_1_230DD0(arg0);
     (*(Unk56093C **)((u8 *)arg0 + 0x2C60))->vf10(0);
-    if (*(s32 *)((u8 *)arg0 + 0x2BBC) == 2) {
+    if (((SeasonRecordBookMenu *)arg0)->unk2BBC == 2) {
         SeasonRecordBookMenu_FillRecordCategory(arg0);
-    } else if (*(s32 *)((u8 *)arg0 + 0x2BBC) == 0) {
+    } else if (((SeasonRecordBookMenu *)arg0)->unk2BBC == 0) {
         SeasonRecordBookMenu_ShowCategoryList(arg0);
     }
 }
@@ -411,7 +418,7 @@ __declspec(section ".rodata") static Unk5609EC lbl_1_rodata_37D70 = { { { 0, -1,
 void SeasonRecordBookMenu_SetStep(void *arg0, s32 arg1) {
     Unk5609EC tbl;
     Unk55CDA8 sel;
-    M2C_FIELD(arg0, s32 *, 0x2BBC) = arg1;
+    ((SeasonRecordBookMenu *)arg0)->unk2BBC = arg1;
     tbl = lbl_1_rodata_37D70;
     sel = tbl.e[arg1];
     SeasonRecordBookMenu_InstallStepMethod(arg0, &sel);

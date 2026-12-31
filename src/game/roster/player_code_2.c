@@ -28,6 +28,23 @@
 #include "game/season/ui/season_change_gauge.h"
 #include "game/edit/looks_editor.h"
 #include "game/match/match_task.h"
+
+/* Number Tree: 0x14 bytes. */
+typedef struct NumberTree {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    u8 pad8[0xC];
+} NumberTree;
+
+/* Player List Mark: 0x110 bytes. */
+typedef struct PlayerListMark {
+    u8 pad0[0xF4];
+    /* 0F4 */ s32 unkF4;
+    /* 0F8 */ s32 unkF8;
+    /* 0FC */ void *numberTextFC;
+    /* 100 */ void *numberText100;
+    u8 pad104[0xC];
+} PlayerListMark;
 typedef struct Ent4F58 { u16 *str; s32 val; } Ent4F58;
 typedef struct Rec860C4 { u8 pad0[4]; u8 a[0x14]; u8 b[0x1C]; s32 v; } Rec860C4;
 extern u8 *gAtBat;
@@ -3815,8 +3832,8 @@ void NumberMapIter_Set(int* arg0, int arg1) { *arg0 = arg1; }
 
 /* Leaves a tree of small numbers empty. */
 void NumberTree_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((NumberTree *)arg0)->unk0 = 0;
+    ((NumberTree *)arg0)->unk4 = 0;
 }
 
 /* Puts away a tree of small numbers. */
@@ -4069,11 +4086,11 @@ extern "C" void *PlayerListMark_Destroy(void *arg0, s32 arg1) {
 void PlayerListMark_DrawPicture(void *arg0) {
     s32 a;
     Picture_SetAutoPos(arg0, 0);
-    a = *(s32 *)((char *)arg0 + 0xF4);
+    a = ((PlayerListMark *)arg0)->unkF4;
     if (a == 0) {
-        Picture_Load(arg0, 0xBDD, ((s32 (*)[4])lbl_1_data_8F00)[a][*(s32 *)((char *)arg0 + 0xF8)]);
+        Picture_Load(arg0, 0xBDD, ((s32 (*)[4])lbl_1_data_8F00)[a][((PlayerListMark *)arg0)->unkF8]);
     } else {
-        Picture_Load(arg0, 0x687, ((s32 (*)[4])lbl_1_data_8F00)[a][*(s32 *)((char *)arg0 + 0xF8)]);
+        Picture_Load(arg0, 0x687, ((s32 (*)[4])lbl_1_data_8F00)[a][((PlayerListMark *)arg0)->unkF8]);
     }
 }
 
@@ -4087,16 +4104,16 @@ public:
 /* Creates the two numbers of the mark, one for each size. */
 extern "C" void PlayerListMark_Build(void *arg0) {
     f32 *k = (f32 *)((u8 *)lbl_1_rodata_4810);
-    M2C_FIELD(arg0, void **, 0xFC) = NumberText_Create(arg0, 1, 0x10);
-    NumberText_SetAlign(M2C_FIELD(arg0, void **, 0xFC), 0);
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0xFC), 0);
+    ((PlayerListMark *)arg0)->numberTextFC = NumberText_Create(arg0, 1, 0x10);
+    NumberText_SetAlign(((PlayerListMark *)arg0)->numberTextFC, 0);
+    Pane_SetRoot(((PlayerListMark *)arg0)->numberTextFC, 0);
     M2C_FIELD(arg0, Virt85688 **, 0xFC)->vf10(0);
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0xFC), k[0], k[0]);
-    M2C_FIELD(arg0, void **, 0x100) = NumberText_Create(arg0, 0, 0x10);
-    NumberText_SetAlign(M2C_FIELD(arg0, void **, 0x100), 0);
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0x100), 0);
+    Pane_SetPosXY(((PlayerListMark *)arg0)->numberTextFC, k[0], k[0]);
+    ((PlayerListMark *)arg0)->numberText100 = NumberText_Create(arg0, 0, 0x10);
+    NumberText_SetAlign(((PlayerListMark *)arg0)->numberText100, 0);
+    Pane_SetRoot(((PlayerListMark *)arg0)->numberText100, 0);
     M2C_FIELD(arg0, Virt85688 **, 0x100)->vf10(0);
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x100), k[1], k[2]);
+    Pane_SetPosXY(((PlayerListMark *)arg0)->numberText100, k[1], k[2]);
     PlayerListMark_DrawPicture(arg0);
 }
 
@@ -4179,39 +4196,39 @@ const f32 lbl_1_rodata_4810[3] = { 16.0f, 37.0f, 27.0f };
 
 /* Writes the page number on the mark of a list of players. */
 extern "C" void PlayerListMark_SetPage(void *arg0, s32 arg1) {
-    s32 state = M2C_FIELD(arg0, s32 *, 0xF8);
+    s32 state = ((PlayerListMark *)arg0)->unkF8;
     if (state == 0) {
-        if (M2C_FIELD(arg0, s32 *, 0xF4) == 0) {
+        if (((PlayerListMark *)arg0)->unkF4 == 0) {
             M2C_FIELD(arg0, V8587C **, 0xFC)->vf10(1);
-            NumberText_SetValue(M2C_FIELD(arg0, void **, 0xFC), arg1, 1, 0);
-            NumberText_SetColor(M2C_FIELD(arg0, void **, 0xFC), 2);
-            Pane_SetPosXY(M2C_FIELD(arg0, void **, 0xFC), *(f32 *)((u8 *)lbl_1_rodata_4810), *(f32 *)((u8 *)lbl_1_rodata_4810));
+            NumberText_SetValue(((PlayerListMark *)arg0)->numberTextFC, arg1, 1, 0);
+            NumberText_SetColor(((PlayerListMark *)arg0)->numberTextFC, 2);
+            Pane_SetPosXY(((PlayerListMark *)arg0)->numberTextFC, *(f32 *)((u8 *)lbl_1_rodata_4810), *(f32 *)((u8 *)lbl_1_rodata_4810));
         } else {
             M2C_FIELD(arg0, V8587C **, 0x100)->vf10(1);
-            NumberText_SetValue(M2C_FIELD(arg0, void **, 0x100), arg1, 1, 0);
-            NumberText_SetColor(M2C_FIELD(arg0, void **, 0x100), 2);
+            NumberText_SetValue(((PlayerListMark *)arg0)->numberText100, arg1, 1, 0);
+            NumberText_SetColor(((PlayerListMark *)arg0)->numberText100, 2);
         }
     } else if (state == 2) {
-        if (M2C_FIELD(arg0, s32 *, 0xF4) == 0) {
+        if (((PlayerListMark *)arg0)->unkF4 == 0) {
             M2C_FIELD(arg0, V8587C **, 0xFC)->vf10(1);
-            NumberText_SetValue(M2C_FIELD(arg0, void **, 0xFC), arg1, 1, 0);
-            NumberText_SetColor(M2C_FIELD(arg0, void **, 0xFC), 6);
-            Pane_SetPosXY(M2C_FIELD(arg0, void **, 0xFC), 10.0f, *(f32 *)((u8 *)lbl_1_rodata_4810));
+            NumberText_SetValue(((PlayerListMark *)arg0)->numberTextFC, arg1, 1, 0);
+            NumberText_SetColor(((PlayerListMark *)arg0)->numberTextFC, 6);
+            Pane_SetPosXY(((PlayerListMark *)arg0)->numberTextFC, 10.0f, *(f32 *)((u8 *)lbl_1_rodata_4810));
         } else {
             M2C_FIELD(arg0, V8587C **, 0x100)->vf10(1);
-            NumberText_SetValue(M2C_FIELD(arg0, void **, 0x100), arg1, 1, 0);
-            NumberText_SetColor(M2C_FIELD(arg0, void **, 0x100), 6);
+            NumberText_SetValue(((PlayerListMark *)arg0)->numberText100, arg1, 1, 0);
+            NumberText_SetColor(((PlayerListMark *)arg0)->numberText100, 6);
         }
     } else if (state == 3) {
-        if (M2C_FIELD(arg0, s32 *, 0xF4) == 0) {
+        if (((PlayerListMark *)arg0)->unkF4 == 0) {
             M2C_FIELD(arg0, V8587C **, 0xFC)->vf10(1);
-            NumberText_SetValue(M2C_FIELD(arg0, void **, 0xFC), arg1, 1, 0);
-            NumberText_SetColor(M2C_FIELD(arg0, void **, 0xFC), 4);
-            Pane_SetPosXY(M2C_FIELD(arg0, void **, 0xFC), 10.0f, *(f32 *)((u8 *)lbl_1_rodata_4810));
+            NumberText_SetValue(((PlayerListMark *)arg0)->numberTextFC, arg1, 1, 0);
+            NumberText_SetColor(((PlayerListMark *)arg0)->numberTextFC, 4);
+            Pane_SetPosXY(((PlayerListMark *)arg0)->numberTextFC, 10.0f, *(f32 *)((u8 *)lbl_1_rodata_4810));
         } else {
             M2C_FIELD(arg0, V8587C **, 0x100)->vf10(1);
-            NumberText_SetValue(M2C_FIELD(arg0, void **, 0x100), arg1, 1, 0);
-            NumberText_SetColor(M2C_FIELD(arg0, void **, 0x100), 4);
+            NumberText_SetValue(((PlayerListMark *)arg0)->numberText100, arg1, 1, 0);
+            NumberText_SetColor(((PlayerListMark *)arg0)->numberText100, 4);
         }
     }
 }

@@ -26,6 +26,13 @@
 #include "game/life/life_debut_scene.h"
 #include "game/season/season_dates.h"
 #include "game/ui/page_scroll_list.h"
+
+/* Skip Target: 0xC bytes. */
+typedef struct SkipTarget {
+    /* 00 */ void *vtable;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+} SkipTarget;
 extern void Player_KeepLastTitles(void *);
 extern void Player_SetTitlePlace(void *, s32, s32);
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
@@ -3564,9 +3571,9 @@ int AllStar_IsMvp(u32 arg0) {
 
 extern void *lbl_1_data_155F98[];
 void SkipTarget_Init(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_155F98);
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((SkipTarget *)arg0)->vtable = ((u8 *)lbl_1_data_155F98);
+    ((SkipTarget *)arg0)->unk4 = 0;
+    ((SkipTarget *)arg0)->unk8 = 0;
 }
 
 int SkipTarget_Destroy(int arg0, int arg1) {

@@ -44,6 +44,13 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/season/season_dates.h"
 
+/* Day Advance Fade: 0x18C bytes. */
+typedef struct DayAdvanceFade {
+    u8 pad0[0x184];
+    /* 184 */ s32 unk184;
+    u8 pad188[0x4];
+} DayAdvanceFade;
+
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
@@ -1852,7 +1859,7 @@ void DayAdvanceFade_Build(u8 *arg0) {
     ((void (*)(void *))InsertPanel_GetParent)(arg0);
     WindowHolder_Set(arg0 + 0x180, Window_New());
     Pane_SetRoot(WindowHolder_Access(arg0 + 0x180), 0);
-    Window_AddText(WindowHolder_Access(arg0 + 0x180), 0xDAD, ((u32 *)&s)[*(int *)(arg0 + 0x184)], 0, 0);
+    Window_AddText(WindowHolder_Access(arg0 + 0x180), 0xDAD, ((u32 *)&s)[((DayAdvanceFade *)arg0)->unk184], 0, 0);
     p = Memory_New(0x58);
     if (p != 0) {
         p = Fader_Create(p);

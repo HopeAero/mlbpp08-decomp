@@ -21,6 +21,25 @@
 #include "game/menu/keyboard.h"
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/text_picture.h"
+
+/* Roster Id List: 0x64 bytes. */
+typedef struct RosterIdList {
+    /* 00 */ void *vtable;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    /* 0C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 14 */ void *unk14;
+    /* 18 */ void *unk18;
+    u8 pad1C[0x48];
+} RosterIdList;
+
+/* Season Team Picker: 0x7E0 bytes. */
+typedef struct SeasonTeamPicker {
+    u8 pad0[0x684];
+    /* 684 */ void *unk684;
+    u8 pad688[0x158];
+} SeasonTeamPicker;
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
 extern void TeamPicker_Add(void *, s32, s32, s32, s32, s32, void *);
@@ -512,11 +531,11 @@ extern "C" int RosterIdList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((RosterIdList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((RosterIdList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((RosterIdList *)arg0)->unk4 = 0;
+    ((RosterIdList *)arg0)->unk8 = 1;
+    ((RosterIdList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -529,12 +548,12 @@ int RosterIdList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((RosterIdList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((RosterIdList *)arg0)->unk18 + 4) = node;
+    ((RosterIdList *)arg0)->unk18 = node;
+    ((RosterIdList *)arg0)->unk8 += 1;
+    ((RosterIdList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -578,9 +597,9 @@ extern "C" void PlayerRowHolder_Set(int *arg0, void *arg1) {
 
 extern void *lbl_1_data_14F7FC[];
 void *RosterIdList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_14F7FC);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((RosterIdList *)arg0)->vtable = ((u32 *)lbl_1_data_14F7FC);
+    ((RosterIdList *)arg0)->unk8 = (s32)arg0;
+    ((RosterIdList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -764,7 +783,7 @@ void SeasonTeamPicker_BuildLogos(u8 *arg0) {
 
 #pragma dont_inline on
 void *SeasonTeamPicker_GetLogoPane(void *arg0) {
-    return *(void **)((u8 *)arg0 + 0x684);
+    return ((SeasonTeamPicker *)arg0)->unk684;
 }
 
 extern void TeamPicker_DrawLogos(void *);

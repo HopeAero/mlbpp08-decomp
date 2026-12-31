@@ -19,6 +19,7 @@
 #include "game/roster/player_sheet.h"
 #include "game/screen.h"
 #include "game/season/injuries_and_player_worth.h"
+#include "game/roster/player_card_data.h"
 
 extern void Memory_Delete();
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -390,7 +391,7 @@ BOOL LineupMenuFlags_IsPitcherCard(u8 *arg0) {
 
 /* Sets which controller port can switch pages on a player card. */
 void PlayerCard_SetController(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
+    ((PlayerCard *)arg0)->unk3C = arg1;
 }
 
 /* Gets the upper or lower player card widget of a lineup screen. */
@@ -509,7 +510,7 @@ extern s8 *Match_GetLineupGroups(s32);
 extern void *Memory_New(u32);
 /* Gets the currently displayed page index of a player card. */
 s32 PlayerCard_GetPage(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x48);
+    return ((PlayerCard *)arg0)->unk48;
 }
 
 #pragma cplusplus on

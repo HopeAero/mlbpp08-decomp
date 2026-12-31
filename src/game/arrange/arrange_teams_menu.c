@@ -34,6 +34,34 @@
 #include "game/menu/name_keyboard.h"
 #include "game/season/ui/award_display.h"
 
+/* Arrange Teams Menu: 0x39F0 bytes. */
+typedef struct ArrangeTeamsMenu {
+    u8 pad0[0x2938];
+    /* 2938 */ s32 unk2938;
+    u8 pad293C[0x7C];
+    /* 29B8 */ void *unk29B8;
+    /* 29BC */ void *unk29BC;
+    u8 pad29C0[0x100];
+    /* 2AC0 */ u8 unk2AC0;
+    u8 pad2AC1[0xFF];
+    /* 2BC0 */ void *unk2BC0;
+    u8 pad2BC4[0x93C];
+    /* 3500 */ s32 unk3500;
+    u8 pad3504[0x2EC];
+    /* 37F0 */ void *unk37F0;
+    /* 37F4 */ u8 unk37F4;
+    u8 pad37F5[0x1FB];
+} ArrangeTeamsMenu;
+
+/* Delete Team Menu: 0x3320 bytes. */
+typedef struct DeleteTeamMenu {
+    u8 pad0[0x3308];
+    /* 3308 */ void *panel;
+    /* 330C */ void *buttonIcon;
+    /* 3310 */ u8 unk3310;
+    u8 pad3311[0xF];
+} DeleteTeamMenu;
+
 #pragma cplusplus on
 struct VObj5A2C0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -349,9 +377,9 @@ void ArrangeTeamsMenu_Refresh(u8 *arg0) {
     MenuScreen_Refresh(arg0);
     id = Scene_GetCurrent(Scene_GetManager());
     if (Scene_HasCursor(Scene_GetManager(), id) != 0) {
-        TeamGrid_SetTeam(*(void **)(arg0 + 0x29B8), (void *)Scene_LoadCursor(Scene_GetManager(), id, 1), 0);
+        TeamGrid_SetTeam(((ArrangeTeamsMenu *)arg0)->unk29B8, (void *)Scene_LoadCursor(Scene_GetManager(), id, 1), 0);
     }
-    fn_1_244AE8(*(void **)(arg0 + 0x29B8), 1);
+    fn_1_244AE8(((ArrangeTeamsMenu *)arg0)->unk29B8, 1);
     ArrangeTeamsMenu_DrawTabs(arg0);
 }
 
@@ -365,7 +393,7 @@ void ArrangeTeamsMenu_WaitSave(void *);
 /* One frame of the screen of the Arrange teams, by its step. */
 void ArrangeTeamsMenu_Update(void *arg0) {
     Screen_Update(arg0);
-    switch (*(s32 *)((char *)arg0 + 0x2938)) {
+    switch (((ArrangeTeamsMenu *)arg0)->unk2938) {
     case 0:
         ArrangeTeamsMenu_UpdateChoice(arg0);
         break;
@@ -439,7 +467,7 @@ void ArrangeTeamsMenu_UpdateChoice(void *arg0) {
 #pragma cplusplus on
 /* Edits, creates, deletes or copies the team under the cursor, by the tab that is open. */
 extern "C" void ArrangeTeamsMenu_Accept(void *arg0) {
-    s32 v = TeamGrid_GetTeam(*(void **)((u8 *)arg0 + 0x29B8), 0);
+    s32 v = TeamGrid_GetTeam(((ArrangeTeamsMenu *)arg0)->unk29B8, 0);
     s32 sel = ArrangeTeamsMenu_GetTab(arg0);
     switch (sel) {
     case 0:
@@ -510,7 +538,7 @@ extern "C" void ArrangeTeamsMenu_Leave(void *arg0) {
 extern "C" void ArrangeTeamsMenu_OpenStrength(void *arg0) {
     s32 v;
     s32 id;
-    v = TeamGrid_GetTeam(*(void **)((char *)arg0 + 0x29B8), 0);
+    v = TeamGrid_GetTeam(((ArrangeTeamsMenu *)arg0)->unk29B8, 0);
     if (Arrange_IsTeamUsed(v) == 0) {
         return;
     }
@@ -526,10 +554,10 @@ extern "C" void *ArrangeSave_Get(void);
 extern "C" void fn_1_2E9E0(void *);
 /* Lets the user choose the club a new team starts from, and creates it. */
 extern "C" void ArrangeTeamsMenu_UpdateBaseClub(void *arg0) {
-    if (TeamGrid_IsScrolling(*(void **)((u8 *)arg0 + 0x29BC)) == 0) {
+    if (TeamGrid_IsScrolling(((ArrangeTeamsMenu *)arg0)->unk29BC) == 0) {
         if (Input_IsAcceptPressed(0) != 0) {
-            s32 a = TeamGrid_GetTeam(*(void **)((u8 *)arg0 + 0x29B8), 0);
-            Arrange_CreateTeam(a, TeamGrid_GetTeam(*(void **)((u8 *)arg0 + 0x29BC), 0));
+            s32 a = TeamGrid_GetTeam(((ArrangeTeamsMenu *)arg0)->unk29B8, 0);
+            Arrange_CreateTeam(a, TeamGrid_GetTeam(((ArrangeTeamsMenu *)arg0)->unk29BC, 0));
             if (((V5813C *)arg0)->vfB8(ArrangeTeamsMenu_GetTab(arg0)) != 0) {
                 fn_1_2E9E0(ArrangeSave_Get());
                 Screen_SetState(arg0, 7);
@@ -539,16 +567,16 @@ extern "C" void ArrangeTeamsMenu_UpdateBaseClub(void *arg0) {
             ArrangeTeamsMenu_SetStep(arg0, 0);
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
         } else if (Input_IsLeftPressed(0) != 0) {
-            TeamGrid_MoveLeft(*(void **)((u8 *)arg0 + 0x29BC));
+            TeamGrid_MoveLeft(((ArrangeTeamsMenu *)arg0)->unk29BC);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         } else if (Input_IsRightPressed(0) != 0) {
-            TeamGrid_MoveRight(*(void **)((u8 *)arg0 + 0x29BC));
+            TeamGrid_MoveRight(((ArrangeTeamsMenu *)arg0)->unk29BC);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         } else if (Input_IsUpPressed(0) != 0) {
-            TeamGrid_MoveUp(*(void **)((u8 *)arg0 + 0x29BC));
+            TeamGrid_MoveUp(((ArrangeTeamsMenu *)arg0)->unk29BC);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         } else if (Input_IsDownPressed(0) != 0) {
-            TeamGrid_MoveDown(*(void **)((u8 *)arg0 + 0x29BC));
+            TeamGrid_MoveDown(((ArrangeTeamsMenu *)arg0)->unk29BC);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     }
@@ -603,11 +631,11 @@ void ArrangeTeamsMenu_UpdateCopyTarget(void * self_) {
 /* Waits for yes or no and copies the team to the place chosen. */
 extern "C" void ArrangeTeamsMenu_UpdateCopyConfirm(void *arg0) {
     if (Input_IsAcceptPressed(0) != 0) {
-        if (((u8 *)arg0)[0x37F4] != 0) {
-            s32 a = TeamGrid_GetTeam(*(void **)((u8 *)arg0 + 0x29B8), 0);
-            Arrange_CopyTeam(a, TeamGrid_GetTeam(*(void **)((u8 *)arg0 + 0x29B8), 1));
+        if (((ArrangeTeamsMenu *)arg0)->unk37F4 != 0) {
+            s32 a = TeamGrid_GetTeam(((ArrangeTeamsMenu *)arg0)->unk29B8, 0);
+            Arrange_CopyTeam(a, TeamGrid_GetTeam(((ArrangeTeamsMenu *)arg0)->unk29B8, 1));
             Arrange_MarkChanged();
-            TeamGrid_RefreshArrangeTeams(*(void **)((u8 *)arg0 + 0x29B8));
+            TeamGrid_RefreshArrangeTeams(((ArrangeTeamsMenu *)arg0)->unk29B8);
             ArrangeTeamsMenu_SetStep(arg0, 0);
         } else {
             ArrangeTeamsMenu_SetStep(arg0, 2);
@@ -617,14 +645,14 @@ extern "C" void ArrangeTeamsMenu_UpdateCopyConfirm(void *arg0) {
         ArrangeTeamsMenu_SetStep(arg0, 2);
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     } else if (Input_IsLeftPressed(0) != 0) {
-        if (((u8 *)arg0)[0x37F4] == 0) {
-            ((u8 *)arg0)[0x37F4] = 1;
+        if (((ArrangeTeamsMenu *)arg0)->unk37F4 == 0) {
+            ((ArrangeTeamsMenu *)arg0)->unk37F4 = 1;
             ArrangeTeamsMenu_DrawAnswerCursor(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0) != 0) {
-        if (((u8 *)arg0)[0x37F4] != 0) {
-            ((u8 *)arg0)[0x37F4] = 0;
+        if (((ArrangeTeamsMenu *)arg0)->unk37F4 != 0) {
+            ((ArrangeTeamsMenu *)arg0)->unk37F4 = 0;
             ArrangeTeamsMenu_DrawAnswerCursor(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
@@ -639,7 +667,7 @@ extern "C" void ArrangeTeamsMenu_DrawAnswerCursor(void *);
 /* Waits for yes or no to save the teams before leaving. */
 extern "C" void ArrangeTeamsMenu_UpdateSaveQuestion(void *arg0) {
     if (Input_IsAcceptPressed(0) != 0) {
-        if (((u8 *)arg0)[0x37F4] != 0) {
+        if (((ArrangeTeamsMenu *)arg0)->unk37F4 != 0) {
             ArrangeTeamsMenu_SetStep(arg0, 5);
             ((V5829C *)ArrangeSave_Get())->vf78();
         } else {
@@ -650,14 +678,14 @@ extern "C" void ArrangeTeamsMenu_UpdateSaveQuestion(void *arg0) {
         ArrangeTeamsMenu_SetStep(arg0, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     } else if (Input_IsLeftPressed(0) != 0) {
-        if (((u8 *)arg0)[0x37F4] == 0) {
-            ((u8 *)arg0)[0x37F4] = 1;
+        if (((ArrangeTeamsMenu *)arg0)->unk37F4 == 0) {
+            ((ArrangeTeamsMenu *)arg0)->unk37F4 = 1;
             ArrangeTeamsMenu_DrawAnswerCursor(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0) != 0) {
-        if (((u8 *)arg0)[0x37F4] != 0) {
-            ((u8 *)arg0)[0x37F4] = 0;
+        if (((ArrangeTeamsMenu *)arg0)->unk37F4 != 0) {
+            ((ArrangeTeamsMenu *)arg0)->unk37F4 = 0;
             ArrangeTeamsMenu_DrawAnswerCursor(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
@@ -815,21 +843,21 @@ void ArrangeTeamsMenu_DrawAnswerCursor(void *arg0) {
     f32 a[4] __attribute__((aligned(16)));
     s32 mode;
     Math_ClearVec4(a);
-    mode = *(s32 *)((u8 *)arg0 + 0x2938);
+    mode = ((ArrangeTeamsMenu *)arg0)->unk2938;
     if (mode == 3) {
-        if (*(u8 *)((u8 *)arg0 + 0x37F4) != 0) {
+        if (((ArrangeTeamsMenu *)arg0)->unk37F4 != 0) {
             Layout_LoadPoint(a, 0xA88, 0x400001C0);
         } else {
             Layout_LoadPoint(a, 0xA88, 0x400001C4);
         }
     } else if (mode == 4) {
-        if (*(u8 *)((u8 *)arg0 + 0x37F4) != 0) {
+        if (((ArrangeTeamsMenu *)arg0)->unk37F4 != 0) {
             Layout_LoadPoint(a, 0xA88, 0x400001C8);
         } else {
             Layout_LoadPoint(a, 0xA88, 0x400001CC);
         }
     }
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x37F0), a[0], a[1]);
+    Pane_SetPosXY(((ArrangeTeamsMenu *)arg0)->unk37F0, a[0], a[1]);
 }
 
 extern u8 *Arrange_GetTeam(u32);
@@ -838,7 +866,7 @@ extern u8 *Arrange_GetTeam(u32);
 extern "C" s32 ArrangeTeamsMenu_SelectOption(V5829C *self, s32 mode) {
     s32 value;
     s32 id;
-    value = TeamGrid_GetTeam(*(void **)((u8 *)self + 0x29B8), 0);
+    value = TeamGrid_GetTeam(((ArrangeTeamsMenu *)self)->unk29B8, 0);
     switch (mode) {
     case 0:
         Arrange_SetEditedSlot((u32)Arrange_GetTeam(value));
@@ -1080,10 +1108,10 @@ void ArrangeTeamsMenu_DrawTabs(u8 *arg0) {
 /* Changes the notice at the foot of the screen of the Arrange teams. */
 void ArrangeTeamsMenu_SetNotice(void *arg0, s32 arg1) {
     L597EC_Tbl t = *(L597EC_Tbl *)lbl_1_rodata_38E0;
-    SurfBuilder_Clear(*(void **)((char *)arg0 + 0x2BC0));
-    SurfBuilder_AddGroup(*(void **)((char *)arg0 + 0x2BC0), 0xA88, t.v[arg1]);
-    Picture_SetData((char *)arg0 + 0x29C0, SurfBuilder_Build(*(void **)((char *)arg0 + 0x2BC0), 1));
-    *(s32 *)((char *)arg0 + 0x3500) = arg1;
+    SurfBuilder_Clear(((ArrangeTeamsMenu *)arg0)->unk2BC0);
+    SurfBuilder_AddGroup(((ArrangeTeamsMenu *)arg0)->unk2BC0, 0xA88, t.v[arg1]);
+    Picture_SetData((char *)arg0 + 0x29C0, SurfBuilder_Build(((ArrangeTeamsMenu *)arg0)->unk2BC0, 1));
+    ((ArrangeTeamsMenu *)arg0)->unk3500 = arg1;
 }
 
 #pragma cplusplus on
@@ -1091,7 +1119,7 @@ void ArrangeTeamsMenu_SetNotice(void *arg0, s32 arg1) {
 extern "C" void ArrangeTeamsMenu_DrawTitle(void *arg0, s32 arg1) {
     L598A0_Tbl t = *(L598A0_Tbl *)lbl_1_rodata_3900;
     ((L59A28_VObj *)((char *)arg0 + 0x2AC0))->vf10(1);
-    Picture_Load(&((u8 *)arg0)[0x2AC0], 0xA88, t.v[arg1]);
+    Picture_Load(&((ArrangeTeamsMenu *)arg0)->unk2AC0, 0xA88, t.v[arg1]);
 }
 #pragma cplusplus reset
 
@@ -1189,12 +1217,12 @@ extern "C" void DeleteTeamMenu_Release(void *arg0) {
     Obj59BB0 *p = *(Obj59BB0 **)((u8 *)arg0 + 0x3308);
     if (p != 0) {
         delete p;
-        *(void **)((u8 *)arg0 + 0x3308) = 0;
+        ((DeleteTeamMenu *)arg0)->panel = 0;
     }
     p = *(Obj59BB0 **)((u8 *)arg0 + 0x330C);
     if (p != 0) {
         delete p;
-        *(void **)((u8 *)arg0 + 0x330C) = 0;
+        ((DeleteTeamMenu *)arg0)->buttonIcon = 0;
     }
     TeamListsMenu_Release(arg0);
 }
@@ -1247,7 +1275,7 @@ extern "C" void DeleteTeamMenu_Update(void *arg0) {
     fn_1_16660(arg0);
     if (TeamListsMenu_UpdateTabs(arg0) == 0) {
         if (Input_IsAcceptPressed(0) != 0) {
-            if (((u8 *)arg0)[0x3310] != 0) {
+            if (((DeleteTeamMenu *)arg0)->unk3310 != 0) {
                 Arrange_DeleteTeam(Arrange_GetEditedSlot());
                 Arrange_MarkChanged();
             }
@@ -1261,14 +1289,14 @@ extern "C" void DeleteTeamMenu_Update(void *arg0) {
                 Screen_SetState(arg0, 7);
             }
         } else if (Input_IsLeftPressed(0) != 0) {
-            if (((u8 *)arg0)[0x3310] == 0) {
-                ((u8 *)arg0)[0x3310] = 1;
+            if (((DeleteTeamMenu *)arg0)->unk3310 == 0) {
+                ((DeleteTeamMenu *)arg0)->unk3310 = 1;
                 ((V59CEC *)arg0)->vfDC();
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         } else if (Input_IsRightPressed(0) != 0) {
-            if (((u8 *)arg0)[0x3310] != 0) {
-                ((u8 *)arg0)[0x3310] = 0;
+            if (((DeleteTeamMenu *)arg0)->unk3310 != 0) {
+                ((DeleteTeamMenu *)arg0)->unk3310 = 0;
                 ((V59CEC *)arg0)->vfDC();
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
@@ -1288,14 +1316,14 @@ extern "C" void DeleteTeamMenu_BuildParts(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     Math_ClearVec4(v);
     Layout_LoadPoint(v, 0xA99, 0x40023AF0U);
-    M2C_FIELD(arg0, void **, 0x3308) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0x3308), 0);
-    ((fn_1_59E98_Obj *)M2C_FIELD(arg0, void **, 0x3308))->vf3C(lbl_1_rodata_3910, lbl_1_rodata_3914);
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x3308), v[0], v[1]);
+    ((DeleteTeamMenu *)arg0)->panel = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
+    Pane_SetRoot(((DeleteTeamMenu *)arg0)->panel, 0);
+    ((fn_1_59E98_Obj *)((DeleteTeamMenu *)arg0)->panel)->vf3C(lbl_1_rodata_3910, lbl_1_rodata_3914);
+    Pane_SetPosXY(((DeleteTeamMenu *)arg0)->panel, v[0], v[1]);
     Screen_AddPictureGroup(arg0, 0xA99, 0x40023F54, 0xC);
     Screen_AddPictureGroup(arg0, 0xA99, 0x40023EE8, 0xC);
-    M2C_FIELD(arg0, void **, 0x330C) = Screen_CreateButtonIcon((void *)Screen_GetLayer(arg0, 5), 3);
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0x330C), 0);
+    ((DeleteTeamMenu *)arg0)->buttonIcon = Screen_CreateButtonIcon((void *)Screen_GetLayer(arg0, 5), 3);
+    Pane_SetRoot(((DeleteTeamMenu *)arg0)->buttonIcon, 0);
 }
 #pragma cplusplus reset
 
@@ -1305,12 +1333,12 @@ extern "C" void DeleteTeamMenu_BuildParts(void *arg0) {
 void DeleteTeamMenu_DrawCursor(void *arg0) {
     f32 a[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
-    if (*(u8 *)((u8 *)arg0 + 0x3310) != 0) {
+    if (((DeleteTeamMenu *)arg0)->unk3310 != 0) {
         Layout_LoadPoint(a, 0xA99, 0x40023AF4);
     } else {
         Layout_LoadPoint(a, 0xA99, 0x40023AF8);
     }
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x330C), a[0], a[1]);
+    Pane_SetPosXY(((DeleteTeamMenu *)arg0)->buttonIcon, a[0], a[1]);
 }
 
 #pragma scheduling reset

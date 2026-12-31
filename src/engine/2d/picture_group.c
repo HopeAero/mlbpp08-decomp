@@ -10,6 +10,15 @@
 #include "engine/memory.h"
 #include "engine/system/task.h"
 
+/* Palette Anim: 0x60 bytes. */
+typedef struct PaletteAnim {
+    u8 pad0[0x38];
+    /* 38 */ u8 *unk38;
+    u8 pad3C[0x18];
+    /* 54 */ u8 unk54;
+    u8 pad55[0xB];
+} PaletteAnim;
+
 typedef struct Unk80021D5C {
     u8 unk0[0x54];
     u8 unk54_0 : 2;
@@ -585,11 +594,11 @@ void PaletteAnim_Load(u8 *arg0, s32 arg1, void *arg2) {
             off += 4;
         }
     }
-    *(u8 **)(arg0 + 0x38) = obj;
+    ((PaletteAnim *)arg0)->unk38 = obj;
     if (obj != NULL) {
-        arg0[0x54] |= 0x80;
+        ((PaletteAnim *)arg0)->unk54 |= 0x80;
         PaletteAnim_Step(arg0);
-        arg0[0x54] |= 0x80;
+        ((PaletteAnim *)arg0)->unk54 |= 0x80;
     }
 }
 #pragma use_lmw_stmw reset

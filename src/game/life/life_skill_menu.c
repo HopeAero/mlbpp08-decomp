@@ -28,6 +28,22 @@
 #include "game/edit/looks_editor.h"
 #include "game/roster/pitch_chart.h"
 #include "game/ui/panel.h"
+
+/* Life Skill Menu: 0x3BC0 bytes. */
+typedef struct LifeSkillMenu {
+    u8 pad0[0x2B98];
+    /* 2B98 */ void *frame2B98;
+    /* 2B9C */ void *frame2B9C;
+    /* 2BA0 */ void *name;
+    /* 2BA4 */ void *position;
+    /* 2BA8 */ void *unk2BA8;
+    u8 pad2BAC[0xB14];
+    /* 36C0 */ u8 unk36C0;
+    u8 pad36C1[0x4EF];
+    /* 3BB0 */ void *unk3BB0;
+    /* 3BB4 */ s32 unk3BB4;
+    u8 pad3BB8[0x8];
+} LifeSkillMenu;
 #pragma cplusplus on
 extern "C" void SeasonScreen_Refresh(void *);
 struct VObj4129D4 {
@@ -226,21 +242,21 @@ void LifeSkillMenu_BuildStep(u8 *arg0) {
 
     SeasonScreen_Build(arg0);
     if (Scene_GetCurrent(Scene_GetManager()) == 0x182) {
-        *(s32 *)(arg0 + 0x3BB4) = 0;
+        ((LifeSkillMenu *)arg0)->unk3BB4 = 0;
     } else {
-        *(s32 *)(arg0 + 0x3BB4) = 1;
+        ((LifeSkillMenu *)arg0)->unk3BB4 = 1;
     }
     LifeSkillMenu_BuildButtons(arg0);
     LifeSkillMenu_BuildRoot(arg0);
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
     Math_ClearVec4(&c);
-    *(void **)(arg0 + 0x2B98) = LifeSkillMenu_AddFrame(arg0, arg0 + 0x2CB0, (void *)0, 0xF7A, 0x40000140, 0x40000144);
-    *(void **)(arg0 + 0x2B9C) = LifeSkillMenu_AddFrame(arg0, arg0 + 0x2CB0, (void *)1, 0xF7A, 0x40000194, 0x40000198);
+    ((LifeSkillMenu *)arg0)->frame2B98 = LifeSkillMenu_AddFrame(arg0, arg0 + 0x2CB0, (void *)0, 0xF7A, 0x40000140, 0x40000144);
+    ((LifeSkillMenu *)arg0)->frame2B9C = LifeSkillMenu_AddFrame(arg0, arg0 + 0x2CB0, (void *)1, 0xF7A, 0x40000194, 0x40000198);
     p = Life_GetPlayerRecord();
-    *(void **)(arg0 + 0x2BA0) = LifeSkillMenu_AddName(arg0, p, arg0 + 0x2CB0, 0xF7A, 0x40000148);
-    *(void **)(arg0 + 0x2BA4) = LifeSkillMenu_AddPosition(arg0, p, arg0 + 0x2CB0, 0xF7A, 0x4000014C);
-    *(void **)(arg0 + 0x2BA8) = LifeSkillMenu_DrawSheet(arg0, arg0 + 0x2CB0);
+    ((LifeSkillMenu *)arg0)->name = LifeSkillMenu_AddName(arg0, p, arg0 + 0x2CB0, 0xF7A, 0x40000148);
+    ((LifeSkillMenu *)arg0)->position = LifeSkillMenu_AddPosition(arg0, p, arg0 + 0x2CB0, 0xF7A, 0x4000014C);
+    ((LifeSkillMenu *)arg0)->unk2BA8 = LifeSkillMenu_DrawSheet(arg0, arg0 + 0x2CB0);
     LifeSkillMenu_BuildSkillBars(arg0, arg0 + 0x2CB0);
     if (*(s32 *)(arg0 + 0x3BB4) == 0) {
         LifeSkillMenu_BuildHobbies(arg0, arg0 + 0x2CB0);
@@ -261,14 +277,14 @@ void *LifeSkillMenu_New(void *arg0) {
 /* Handles the screen of hobbies: its three buttons and going back. */
 void LifeSkillMenu_Update(u8 *arg0) {
     Screen_Update(arg0);
-    if (*(s32 *)(arg0 + 0x3BB4) == 0 && (Input_IsRightPressed(0) != 0 || Input_IsLeftPressed(0) != 0)) {
+    if (((LifeSkillMenu *)arg0)->unk3BB4 == 0 && (Input_IsRightPressed(0) != 0 || Input_IsLeftPressed(0) != 0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
         LifeSkillMenu_MoveCursor(arg0);
-    } else if (*(s32 *)(arg0 + 0x3BB4) == 0 && Input_IsAcceptPressed(0) != 0) {
+    } else if (((LifeSkillMenu *)arg0)->unk3BB4 == 0 && Input_IsAcceptPressed(0) != 0) {
         LifeSkillMenu_Accept(arg0);
     } else if (Input_IsCancelPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        if (*(s32 *)(arg0 + 0x3BB4) == 0) {
+        if (((LifeSkillMenu *)arg0)->unk3BB4 == 0) {
             ((struct VObjC0 *)arg0)->vfC0(0x14F, 0);
         } else {
             ((struct VObjC0 *)arg0)->vfC0(0x186, 0);
@@ -480,7 +496,7 @@ void *LifeSkillMenu_DrawSheet(u8 *arg0, void *arg1) {
     extern void LifeSkillMenu_DrawRank(void *, void *);
     void *p = SurfBuilder_Create(0x40);
     LifeSkillMenu_DrawNickname(arg0, p);
-    if (*(s32 *)(arg0 + 0x3BB4) == 0) {
+    if (((LifeSkillMenu *)arg0)->unk3BB4 == 0) {
         LifeSkillMenu_DrawHobbyTitle(arg0, p);
     }
     LifeSkillMenu_DrawSkills(arg0, p);
@@ -497,7 +513,7 @@ void LifeSkillMenu_BuildButtons(u8 *arg0) {
     extern void LifeSkillMenu_AddPresentMark(u8 *);
     extern void LifeSkillMenu_AddCursor(u8 *);
     Screen_AddTitle(arg0, 0xF7D, 0x40000264);
-    if (*(s32 *)(arg0 + 0x3BB4) != 1) {
+    if (((LifeSkillMenu *)arg0)->unk3BB4 != 1) {
         LifeSkillMenu_AddButtonPictures(arg0);
         LifeSkillMenu_AddPresentMark(arg0);
         LifeSkillMenu_AddCursor(arg0);
@@ -541,12 +557,12 @@ void LifeSkillMenu_AddPresentMark(u8 *arg0) {
 /* Adds the cursor of the three buttons, on the second one. */
 void LifeSkillMenu_AddCursor(u8 *arg0) {
     void *p = CursorFrame_New(arg0 + 0x36D0, 0);
-    *(void **)(arg0 + 0x3BB0) = p;
+    ((LifeSkillMenu *)arg0)->unk3BB0 = p;
     Pane_SetRoot(p, 0);
-    CursorFrame_FitPictureFromFile(*(void **)(arg0 + 0x3BB0), 0xF7D, 0x40000368, 1);
-    ((struct Obj2C44 *)*(void **)(arg0 + 0x3BB0))->vf10(1);
-    Pane_SetPos(*(void **)(arg0 + 0x3BB0), Pane_GetPos(arg0 + 0x3AB0));
-    arg0[0x36C0] = 1;
+    CursorFrame_FitPictureFromFile(((LifeSkillMenu *)arg0)->unk3BB0, 0xF7D, 0x40000368, 1);
+    ((struct Obj2C44 *)((LifeSkillMenu *)arg0)->unk3BB0)->vf10(1);
+    Pane_SetPos(((LifeSkillMenu *)arg0)->unk3BB0, Pane_GetPos(arg0 + 0x3AB0));
+    ((LifeSkillMenu *)arg0)->unk36C0 = 1;
 }
 
 /* Moves among the three buttons and goes round at the ends. */
@@ -568,7 +584,7 @@ void LifeSkillMenu_MoveCursor(u8 *arg0) {
     }
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0xF7D, buttons412324[*idx].unk4);
-    Pane_SetPos(*(void **)(arg0 + 0x3BB0), Math_SetPoint(v, pos[0], pos[1]));
+    Pane_SetPos(((LifeSkillMenu *)arg0)->unk3BB0, Math_SetPoint(v, pos[0], pos[1]));
 }
 
 /* Opens the sheet of the chosen button, unless it is the one being seen. */

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/2d/pane.h"
 #include "game/success/success_ability_list.h"
+#include "game/success/success_ability_list_data.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -114,8 +115,8 @@ extern const s16 lbl_1_rodata_188F0[][2];
 /* Places the cursor on the batting page. */
 void SuccessAbilityList_PlaceBattingCursor(u8 *arg0) {
     s8 i;
-    CursorFrame_SetSize(*(void **)(arg0 + 0x1E0), (f32)((s8)arg0[0x3C] < 6 ? 122 : 98), 28.0f);
-    i = arg0[0x3C];
+    CursorFrame_SetSize(((SuccessAbilityList *)arg0)->unk1E0, (f32)((s8)((SuccessAbilityList *)arg0)->unk3C < 6 ? 122 : 98), 28.0f);
+    i = ((SuccessAbilityList *)arg0)->unk3C;
     Pane_SetPosXY(*(void **)(arg0 + 0x1E0), (f32)lbl_1_rodata_188F0[i][0], (f32)lbl_1_rodata_188F0[i][1]);
     SuccessAbilityList_PickDescription(arg0);
 }

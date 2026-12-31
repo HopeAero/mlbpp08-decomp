@@ -22,6 +22,20 @@
 #include "engine/2d/picture.h"
 #include "game/edit/looks_editor.h"
 
+/* Life Pitcher Stats Menu: 0x3120 bytes. */
+typedef struct LifePitcherStatsMenu {
+    u8 pad0[0x3084];
+    /* 3084 */ void *cursorFrame;
+    u8 pad3088[0x8];
+    /* 3090 */ f32 unk3090;
+    /* 3094 */ f32 unk3094;
+    u8 pad3098[0x8];
+    /* 30A0 */ f32 unk30A0;
+    u8 pad30A4[0xC];
+    /* 30B0 */ u8 unk30B0;
+    u8 pad30B1[0x6F];
+} LifePitcherStatsMenu;
+
 extern void SeasonScreen_Init(void *);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -290,15 +304,15 @@ virtual void vf2c(s32);
 extern "C" void LifePitcherStatsMenu_Update(u8 *self) {
     Screen_Update(self);
     if (((s32 (*)(s32))Input_IsAcceptPressed)(0)) {
-        if (self[0x30B0]) {
+        if (((LifePitcherStatsMenu *)self)->unk30B0) {
             if (((s32 (*)(void *))ListCursor_GetIndex)(self + 0x30B4) == 0) {
                 (*(A43D240 **)(self + 0x3084))->vf10(0);
                 ((Self43D240 *)self)->vfc0(0x15F, 0);
                 Screen_SetState(self, 7);
             } else if (((s32 (*)(void *))ListCursor_GetIndex)(self + 0x30B4) == 1) {
-                CursorFrame_SetStill(*(void **)(self + 0x3084), 1);
+                CursorFrame_SetStill(((LifePitcherStatsMenu *)self)->cursorFrame, 1);
                 ((A43D240 *)(self + 0x2F80))->vf10(1);
-                self[0x30B0] = 0;
+                ((LifePitcherStatsMenu *)self)->unk30B0 = 0;
             } else {
                 (*(A43D240 **)(self + 0x3084))->vf10(0);
                 ((Self43D240 *)self)->vfc0(0x15D, 0);
@@ -308,24 +322,24 @@ extern "C" void LifePitcherStatsMenu_Update(u8 *self) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
         }
     } else if (((s32 (*)(s32))Input_IsCancelPressed)(0)) {
-        if (self[0x30B0]) {
+        if (((LifePitcherStatsMenu *)self)->unk30B0) {
             ((Self43D240 *)self)->vfc0((s32)LifePitchingStatsMenu_GetReturnScene(), 0);
             Screen_SetState(self, 7);
         } else {
             (*(B43D240 **)(self + 0x3080))->vf2c(1);
-            CursorFrame_SetStill(*(void **)(self + 0x3084), 0);
+            CursorFrame_SetStill(((LifePitcherStatsMenu *)self)->cursorFrame, 0);
             ((A43D240 *)(self + 0x2F80))->vf10(0);
-            self[0x30B0] = 1;
+            ((LifePitcherStatsMenu *)self)->unk30B0 = 1;
         }
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     } else if (((s32 (*)(s32))Input_IsLeftPressed)(0)) {
-        if (self[0x30B0]) {
+        if (((LifePitcherStatsMenu *)self)->unk30B0) {
             if (((s32 (*)(void *))ListCursor_MoveLeft)(self + 0x30B4)) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         }
     } else if (((s32 (*)(s32))Input_IsRightPressed)(0)) {
-        if (self[0x30B0]) {
+        if (((LifePitcherStatsMenu *)self)->unk30B0) {
             if (((s32 (*)(void *))ListCursor_MoveRight)(self + 0x30B4)) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
@@ -402,11 +416,11 @@ extern "C" void LifePitcherStatsMenu_Build(u8 *self)
     *(O43D4A0 **)(self + 0x3080) = ((O43D4A0 *(*)(void *, void *, V43D4A0 *))LifeStatsList_New)(self, (void *)Screen_GetLayer(self, 0xB), &f);
     (*(O43D4A0 **)(self + 0x3080))->v1C(0);
     (*(O43D4A0 **)(self + 0x3080))->v28(g.x, g.y);
-    *(void **)(self + 0x3084) = CursorFrame_New(self + 0x2BA0, 0);
-    Pane_SetRoot(*(void **)(self + 0x3084), 0);
-    ((void (*)(void *, s32, s32, s32))CursorFrame_FitPictureFromFile)(*(void **)(self + 0x3084), 0xF67, lbl_1_data_136D68[0], 1);
+    ((LifePitcherStatsMenu *)self)->cursorFrame = CursorFrame_New(self + 0x2BA0, 0);
+    Pane_SetRoot(((LifePitcherStatsMenu *)self)->cursorFrame, 0);
+    ((void (*)(void *, s32, s32, s32))CursorFrame_FitPictureFromFile)(((LifePitcherStatsMenu *)self)->cursorFrame, 0xF67, lbl_1_data_136D68[0], 1);
     (*(O43D4A0 **)(self + 0x3084))->v10(0);
-    CursorFrame_SetStill(*(void **)(self + 0x3084), 1);
+    CursorFrame_SetStill(((LifePitcherStatsMenu *)self)->cursorFrame, 1);
     LifePitcherStatsMenu_PlaceCursor(self);
 }
 #pragma opt_common_subs reset
@@ -415,8 +429,8 @@ extern "C" void LifePitcherStatsMenu_Build(u8 *self)
 
 /* Puts the cursor of the second page of a pitcher's statistics on the chosen option. */
 void LifePitcherStatsMenu_PlaceCursor(u8 *arg0) {
-    f32 ofs = *(f32 *)(arg0 + 0x30A0) * (f32)ListCursor_GetIndex(arg0 + 0x30B4);
-    Pane_SetPosXY(*(void **)(arg0 + 0x3084), *(f32 *)(arg0 + 0x3090) + ofs, *(f32 *)(arg0 + 0x3094));
+    f32 ofs = ((LifePitcherStatsMenu *)arg0)->unk30A0 * (f32)ListCursor_GetIndex(arg0 + 0x30B4);
+    Pane_SetPosXY(((LifePitcherStatsMenu *)arg0)->cursorFrame, ((LifePitcherStatsMenu *)arg0)->unk3090 + ofs, ((LifePitcherStatsMenu *)arg0)->unk3094);
 }
 
 /* Creates the screen of pitching statistics. */

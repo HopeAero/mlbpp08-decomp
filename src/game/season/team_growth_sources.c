@@ -24,6 +24,39 @@
 #include "game/season/condition_and_rotation.h"
 #include "game/season/injuries_and_player_worth.h"
 #include "game/season/season_practice_data.h"
+
+/* Old Player Tree: 0xC4 bytes. */
+typedef struct OldPlayerTree {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    u8 pad8[0xBC];
+} OldPlayerTree;
+
+/* Season Save Card: 0x130 bytes. */
+typedef struct SeasonSaveCard {
+    u8 pad0[0xDC];
+    /* 0DC */ void *unkDC;
+    /* 0E0 */ void *unkE0;
+    /* 0E4 */ void *unkE4;
+    /* 0E8 */ void *unkE8;
+    /* 0EC */ void *unkEC;
+    /* 0F0 */ void *unkF0;
+    /* 0F4 */ void *unkF4;
+    /* 0F8 */ void *unkF8;
+    /* 0FC */ void *unkFC;
+    /* 100 */ void *unk100;
+    /* 104 */ void *unk104;
+    /* 108 */ void *unk108;
+    /* 10C */ void *unk10C;
+    /* 110 */ void *unk110;
+    /* 114 */ void *unk114;
+    /* 118 */ void *unk118;
+    /* 11C */ void *unk11C;
+    /* 120 */ void *unk120;
+    /* 124 */ void *unk124;
+    /* 128 */ void *unk128;
+    /* 12C */ void *unk12C;
+} SeasonSaveCard;
 extern void *lbl_1_data_15E320[];
 #pragma cplusplus on
 class Unk687B38 {
@@ -482,59 +515,59 @@ extern "C" void SeasonSaveCard_Show(void *arg0, E687 *arg1, s32 arg2) {
         b = 1;
         c = 0;
     } else {
-        E5AA(((O687 *)arg0)->pec, arg1->xc.year);
-        E5AA(((O687 *)arg0)->pf0, arg1->xc.month);
+        E5AA(((SeasonSaveCard *)arg0)->unkEC, arg1->xc.year);
+        E5AA(((SeasonSaveCard *)arg0)->unkF0, arg1->xc.month);
         wide = ((s32 (*)(void *, s32))SeasonSaveCard_HasTwoDigits)(arg0, arg1->xc.month); ((void (*)(V687 *, s32, s32))SeasonLayout_GetPicturePosition)(&v0, 0x848, monthRects6871FC[wide]);
-        ((void (*)(void *, V687 *))Pane_SetPos)(((O687 *)arg0)->pf0, &v0);
-        E5AA(((O687 *)arg0)->pf4, arg1->xc.day);
+        ((void (*)(void *, V687 *))Pane_SetPos)(((SeasonSaveCard *)arg0)->unkF0, &v0);
+        E5AA(((SeasonSaveCard *)arg0)->unkF4, arg1->xc.day);
         wide = ((s32 (*)(void *, s32))SeasonSaveCard_HasTwoDigits)(arg0, arg1->xc.day); ((void (*)(V687 *, s32, s32))SeasonLayout_GetPicturePosition)(&v1, 0x848, dayRects6871FC[wide]);
-        ((void (*)(void *, V687 *))Pane_SetPos)(((O687 *)arg0)->pf4, &v1);
+        ((void (*)(void *, V687 *))Pane_SetPos)(((SeasonSaveCard *)arg0)->unkF4, &v1);
         {
             void *t = ((void *(*)(void))Season_GetCalendar)();
             void *r = ((void *(*)(void *, s32, s32, s32))Season_CalcWeekday)(t, arg1->xc.year, arg1->xc.month, arg1->xc.day);
-            ((void (*)(void *, void *))WeekdayPicture_ShowDay)(((O687 *)arg0)->pf8, r);
+            ((void (*)(void *, void *))WeekdayPicture_ShowDay)(((SeasonSaveCard *)arg0)->unkF8, r);
         }
-        E5AA(((O687 *)arg0)->pfc, arg1->x10);
-        E5AA(((O687 *)arg0)->p100, arg1->x14);
+        E5AA(((SeasonSaveCard *)arg0)->unkFC, arg1->x10);
+        E5AA(((SeasonSaveCard *)arg0)->unk100, arg1->x14);
         {
             s32 n = arg1->x18;
             if (n >= 0) {
-                ((void (*)(void *, s32))NumberText_SetColor)(((O687 *)arg0)->p104, 4);
+                ((void (*)(void *, s32))NumberText_SetColor)(((SeasonSaveCard *)arg0)->unk104, 4);
             } else {
-                ((void (*)(void *, s32))NumberText_SetColor)(((O687 *)arg0)->p104, 1);
+                ((void (*)(void *, s32))NumberText_SetColor)(((SeasonSaveCard *)arg0)->unk104, 1);
             }
-            E5AA(((O687 *)arg0)->p104, n);
+            E5AA(((SeasonSaveCard *)arg0)->unk104, n);
         }
-        E5AA(((O687 *)arg0)->p108, arg1->x1c);
-        E5AA(((O687 *)arg0)->p10c, arg1->x20.top);
-        E5AA(((O687 *)arg0)->p110, arg1->x20.v15);
+        E5AA(((SeasonSaveCard *)arg0)->unk108, arg1->x1c);
+        E5AA(((SeasonSaveCard *)arg0)->unk10C, arg1->x20.top);
+        E5AA(((SeasonSaveCard *)arg0)->unk110, arg1->x20.v15);
         wide = ((s32 (*)(void *, s32))SeasonSaveCard_HasTwoDigits)(arg0, arg1->x20.v15); ((void (*)(V687 *, s32, s32))SeasonLayout_GetPicturePosition)(&v2, 0x848, hourRects6871FC[wide]);
-        ((void (*)(void *, V687 *))Pane_SetPos)(((O687 *)arg0)->p110, &v2);
-        E5AA(((O687 *)arg0)->p114, arg1->x20.v22);
+        ((void (*)(void *, V687 *))Pane_SetPos)(((SeasonSaveCard *)arg0)->unk110, &v2);
+        E5AA(((SeasonSaveCard *)arg0)->unk114, arg1->x20.v22);
         wide = ((s32 (*)(void *, s32))SeasonSaveCard_HasTwoDigits)(arg0, arg1->x20.v22); ((void (*)(V687 *, s32, s32))SeasonLayout_GetPicturePosition)(&v3, 0x848, minuteRects6871FC[wide]);
-        ((void (*)(void *, V687 *))Pane_SetPos)(((O687 *)arg0)->p114, &v3);
-        ((void (*)(void *))Window_ClearDrawLists)(((O687 *)arg0)->pe8);
-        ((void (*)(void *, s32))Window_SetImmediateDraw)(((O687 *)arg0)->pe8, 0);
-        ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(((O687 *)arg0)->pe8, 0x848, halfDayMsgs686C3C[arg1->x24.h / 12], 0, 0);
-        ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(((O687 *)arg0)->pe8, 0x848, ampmMsg686C3C[0], 0, 0);
-        ((void (*)(void *))Window_FlushBatch)(((O687 *)arg0)->pe8);
+        ((void (*)(void *, V687 *))Pane_SetPos)(((SeasonSaveCard *)arg0)->unk114, &v3);
+        ((void (*)(void *))Window_ClearDrawLists)(((SeasonSaveCard *)arg0)->unkE8);
+        ((void (*)(void *, s32))Window_SetImmediateDraw)(((SeasonSaveCard *)arg0)->unkE8, 0);
+        ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(((SeasonSaveCard *)arg0)->unkE8, 0x848, halfDayMsgs686C3C[arg1->x24.h / 12], 0, 0);
+        ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(((SeasonSaveCard *)arg0)->unkE8, 0x848, ampmMsg686C3C[0], 0, 0);
+        ((void (*)(void *))Window_FlushBatch)(((SeasonSaveCard *)arg0)->unkE8);
         if (arg1->x24.h % 12 == 0) {
-            E5AA(((O687 *)arg0)->p118, 12);
+            E5AA(((SeasonSaveCard *)arg0)->unk118, 12);
         } else {
-            E5AA(((O687 *)arg0)->p118, arg1->x24.h % 12);
+            E5AA(((SeasonSaveCard *)arg0)->unk118, arg1->x24.h % 12);
         }
-        ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(((O687 *)arg0)->p11c, arg1->x24.v7, 2, 0);
-        ((void (*)(void *, s32, s32, void *, s32))SeasonTeamCell_ShowTeamWithNumber)(((O687 *)arg0)->p120, arg1->x8, arg1->x0, arg1->x28, 0);
-        ((void (*)(void *, s32, s32, void *))TeamName_Show)(((O687 *)arg0)->p124, arg1->x8, arg1->x0, arg1->x28);
-        ((void (*)(void *))Window_Clear)(((O687 *)arg0)->p128);
-        ((void (*)(void *, s32))Window_SetImmediateDraw)(((O687 *)arg0)->p128, 0);
+        ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(((SeasonSaveCard *)arg0)->unk11C, arg1->x24.v7, 2, 0);
+        ((void (*)(void *, s32, s32, void *, s32))SeasonTeamCell_ShowTeamWithNumber)(((SeasonSaveCard *)arg0)->unk120, arg1->x8, arg1->x0, arg1->x28, 0);
+        ((void (*)(void *, s32, s32, void *))TeamName_Show)(((SeasonSaveCard *)arg0)->unk124, arg1->x8, arg1->x0, arg1->x28);
+        ((void (*)(void *))Window_Clear)(((SeasonSaveCard *)arg0)->unk128);
+        ((void (*)(void *, s32))Window_SetImmediateDraw)(((SeasonSaveCard *)arg0)->unk128, 0);
         {
             ((void (*)(V687 *, s32, s32))SeasonLayout_GetPicturePosition)(&v4, 0x848, placeRect686C3C[0]);
             x = v4.x;
             ((void (*)(V687 *, s32, s32))SeasonLayout_GetPicturePosition)(&v5, 0x848, placeRect686C3C[0]);
-            ((void (*)(void *, s32, s32, s16, s16))Window_AddPictureAtXY)(((O687 *)arg0)->p128, 0x848, placeMsgs686C3C[arg1->x0][arg1->x4], x, v5.y);
+            ((void (*)(void *, s32, s32, s16, s16))Window_AddPictureAtXY)(((SeasonSaveCard *)arg0)->unk128, 0x848, placeMsgs686C3C[arg1->x0][arg1->x4], x, v5.y);
         }
-        ((void (*)(void *))Window_FlushBatch)(((O687 *)arg0)->p128);
+        ((void (*)(void *))Window_FlushBatch)(((SeasonSaveCard *)arg0)->unk128);
         a = 1;
         b = 0;
         c = 0;
@@ -561,7 +594,7 @@ s32 SeasonSaveCard_HasTwoDigits(s32 arg0, s32 arg1) {
 
 s32 SeasonSaveCard_HasData(void *arg0) {
     extern s32 Node_IsVisible(void *);
-    return Node_IsVisible(M2C_FIELD(arg0, void **, 0xE4));
+    return Node_IsVisible(((SeasonSaveCard *)arg0)->unkE4);
 }
 
 #pragma dont_inline on
@@ -1189,8 +1222,8 @@ extern "C" void *GrowthIndexList_DestroyBlock(void *arg0, s32 arg1) {
 void OldPlayerMap_SetPosition(int* arg0, int arg1) { *arg0 = arg1; }
 
 void OldPlayerTree_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((OldPlayerTree *)arg0)->unk0 = 0;
+    ((OldPlayerTree *)arg0)->unk4 = 0;
 }
 
 extern void OldPlayerTree_Clear(void *);

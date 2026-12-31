@@ -16,6 +16,23 @@
 #include "game/ui/number_text.h"
 #include "game/season/season_dates.h"
 #include "game/ui/batter_grade_row.h"
+
+/* Weekly Award Row: 0x120 bytes. */
+typedef struct WeeklyAwardRow {
+    u8 pad0[0xDC];
+    /* 0DC */ void *unkDC;
+    /* 0E0 */ void *unkE0;
+    u8 padE4[0x14];
+    /* 0F8 */ void *unkF8;
+    u8 padFC[0x4];
+    /* 100 */ void *unk100;
+    u8 pad104[0x4];
+    /* 108 */ void *unk108;
+    u8 pad10C[0x4];
+    /* 110 */ f32 unk110;
+    /* 114 */ f32 unk114;
+    u8 pad118[0x8];
+} WeeklyAwardRow;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -617,33 +634,33 @@ extern "C" void WeeklyAwardRow_ShowWeek(u8 *self, s32 arg1) {
     WeekRange_Clear(out);
     ((void (*)(s32, s32 *))WeeklyAward_GetWeek)(arg1, out);
     n = arg1 + 1;
-    NumberText_SetValue(*(void **)(self + 0xf8), n, 1, 0);
+    NumberText_SetValue(((WeeklyAwardRow *)self)->unkF8, n, 1, 0);
     a = ((s32 (*)(s32, s32))Season_GetDayOfMonthAt)(((s32 (*)(void))Season_GetCalendar)(), out[0]);
     b = ((s32 (*)(s32, s32))Season_GetDayOfMonthAt)(((s32 (*)(void))Season_GetCalendar)(), out[1]);
-    NumberText_SetValue(*(void **)(self + 0x100), a, 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x108), b, 1, 0);
+    NumberText_SetValue(((WeeklyAwardRow *)self)->unk100, a, 1, 0);
+    NumberText_SetValue(((WeeklyAwardRow *)self)->unk108, b, 1, 0);
     c = ((s32 (*)(s32, s32))Season_GetMonthAt)(((s32 (*)(void))Season_GetCalendar)(), out[0]);
     d = ((s32 (*)(s32, s32))Season_GetMonthAt)(((s32 (*)(void))Season_GetCalendar)(), out[1]);
     (*(C5C1C04 **)(self + 0xfc))->v10(0);
     (*(C5C1C04 **)(self + 0x104))->v10(0);
-    MonthIcon_SetMonth(*(void **)(self + 0xdc), c);
-    MonthIcon_SetMonth(*(void **)(self + 0xe0), d);
+    MonthIcon_SetMonth(((WeeklyAwardRow *)self)->unkDC, c);
+    MonthIcon_SetMonth(((WeeklyAwardRow *)self)->unkE0, d);
     (*(C5C1C04 **)(self + 0xdc))->v10(1);
     (*(C5C1C04 **)(self + 0xe0))->v10(1);
     if (a >= 10) {
         f32 v[4] __attribute__((aligned(16)));
         SeasonLayout_GetPicturePosition(v, 0x93c, widePlaces[2]);
-        ((void (*)(void *, f32 *))Pane_SetPos)(*(void **)(self + 0x100), v);
+        ((void (*)(void *, f32 *))Pane_SetPos)(((WeeklyAwardRow *)self)->unk100, v);
     }
     if (b >= 10) {
         f32 v[4] __attribute__((aligned(16)));
         SeasonLayout_GetPicturePosition(v, 0x93c, widePlaces[4]);
-        ((void (*)(void *, f32 *))Pane_SetPos)(*(void **)(self + 0x108), v);
+        ((void (*)(void *, f32 *))Pane_SetPos)(((WeeklyAwardRow *)self)->unk108, v);
     }
     if (n >= 10) {
         f32 v[4] __attribute__((aligned(16)));
         SeasonLayout_GetPicturePosition(v, 0x93c, widePlaces[0]);
-        ((void (*)(void *, f32 *))Pane_SetPos)(*(void **)(self + 0xf8), v);
+        ((void (*)(void *, f32 *))Pane_SetPos)(((WeeklyAwardRow *)self)->unkF8, v);
     }
     p = self;
     for (j = 0; j < 2; j++, p += 8) {
@@ -666,9 +683,9 @@ void WeekRange_Clear(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void WeeklyAwardRow_SetTwoLines(void *arg0, int arg1) {
-    *(f32 *)((u8 *)arg0 + 0x110) = 0.0f;
+    ((WeeklyAwardRow *)arg0)->unk110 = 0.0f;
     static s32 tbl[2] = { oneLinePlace, twoLinesPlace };
-    *(f32 *)((u8 *)arg0 + 0x114) = SeasonLayout_GetMarkerHeight(0x93C, menuPlace_14FCB8, tbl[arg1]);
+    ((WeeklyAwardRow *)arg0)->unk114 = SeasonLayout_GetMarkerHeight(0x93C, menuPlace_14FCB8, tbl[arg1]);
 }
 #pragma cplusplus reset
 

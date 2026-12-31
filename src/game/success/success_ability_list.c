@@ -20,6 +20,8 @@
 #include "engine/file/file_data.h"
 #include "engine/file/surf_builder.h"
 #include "game/success/success_window.h"
+#include "game/success/success_ability_list_data.h"
+#include "game/success/success_status_panel_data.h"
 
 /* a picture and the place where it is drawn */
 
@@ -253,9 +255,9 @@ extern "C" void SuccessStatusPanel_DrawPositions(u8 *arg0) {
     s32 i;
     s32 count;
 
-    arg0[0x1AC] = Player_GetMainPosition(lbl_1_bss_BA58);
-    arg0[0x1AD] = SuccessStatusPanel_FindOtherPosition(arg0, arg0[0x1AC], 0);
-    arg0[0x1AE] = SuccessStatusPanel_FindOtherPosition(arg0, arg0[0x1AC], arg0[0x1AD]);
+    ((SuccessStatusPanel *)arg0)->unk1AC = Player_GetMainPosition(lbl_1_bss_BA58);
+    ((SuccessStatusPanel *)arg0)->unk1AD = SuccessStatusPanel_FindOtherPosition(arg0, ((SuccessStatusPanel *)arg0)->unk1AC, 0);
+    ((SuccessStatusPanel *)arg0)->unk1AE = SuccessStatusPanel_FindOtherPosition(arg0, ((SuccessStatusPanel *)arg0)->unk1AC, ((SuccessStatusPanel *)arg0)->unk1AD);
     count = 0;
     for (i = 0; i < 3; i++) {
         if (arg0[i + 0x1AC] != 0) {
@@ -326,24 +328,24 @@ void SuccessStatusPanel_DrawNumber(void *arg0, s32 a, s32 v, s32 w, s32 x, s32 y
     if (v < 10) {
         st = 0;
         x += 0xD;
-        if (w != 0 && ((u8 *)arg0)[0x14D] == 0) {
+        if (w != 0 && ((SuccessStatusPanel *)arg0)->unk14D == 0) {
             x += 1;
         }
     } else if (v < 100) {
         st = 0x10;
         x += 0x13;
-        if (w != 0 && ((u8 *)arg0)[0x14D] == 0) {
+        if (w != 0 && ((SuccessStatusPanel *)arg0)->unk14D == 0) {
             x += 2;
         }
     } else {
-        if (((u8 *)arg0)[0x14D] == 0) {
+        if (((SuccessStatusPanel *)arg0)->unk14D == 0) {
             st = 0xD;
             x += 0x1A;
         } else {
             st = 0xA;
             x += 0x14;
         }
-        if (((u8 *)arg0)[0x14D] == 0) {
+        if (((SuccessStatusPanel *)arg0)->unk14D == 0) {
             x -= 1;
         }
     }
@@ -556,8 +558,8 @@ void SuccessStatusPanel_DrawPitching(void * self_) {
 
 /* Draws one picture of the breaking ball chart. */
 extern "C" void SuccessStatusPanel_DrawPitchPicture(u8 *arg0, s32 arg1) {
-    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0xB0)), 0x109B, arg1, 0x148, *(s16 *)(arg0 + 0x150));
-    *(u16 *)(arg0 + 0x14E) |= 0x20;
+    SurfBuilder_AddFromFileAt((void *)(((SuccessStatusPanel *)arg0)->unkB0), 0x109B, arg1, 0x148, ((SuccessStatusPanel *)arg0)->unk150);
+    ((SuccessStatusPanel *)arg0)->unk14E |= 0x20;
 }
 
 #pragma use_lmw_stmw on
@@ -589,8 +591,8 @@ extern "C" void SuccessStatusPanel_DrawPitchName(u8 *arg0, s32 arg1, s32 arg2, s
     if (arg3 >= 28) {
         arg3 = 27;
     }
-    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x9C)), 0x109B, lbl_1_data_53FE8[arg3], pos[0] + 0x149, *(s16 *)(arg0 + 0x150) + pos[1]);
-    *(u16 *)(arg0 + 0x14E) |= 1 << arg1;
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x9C)), 0x109B, lbl_1_data_53FE8[arg3], pos[0] + 0x149, ((SuccessStatusPanel *)arg0)->unk150 + pos[1]);
+    ((SuccessStatusPanel *)arg0)->unk14E |= 1 << arg1;
 }
 
 /* Fills the arrow of a breaking ball by its level. */
@@ -642,7 +644,7 @@ void SuccessStatusPanel_UpdatePitchColors(void *self) {
     u8 *p;
 //END
     S = (struct S1FDC20 *)self;
-    if (((u8 *)self)[0x14D] != 1) {
+    if (((SuccessStatusPanel *)self)->unk14D != 1) {
         for (i = 0; i < 7; i++) {
             t = S->t[i] - 0.05f;
             if (t < 0.0f) {
@@ -886,9 +888,9 @@ extern "C" u32 SuccessAbilityList_Slide(void *arg0, int arg1) {
         }
     }
     r = ((VObj_1FE2B0 *)arg0)->vf34();
-    p = *(void **)((u8 *)arg0 + 0xFC);
+    p = ((SuccessAbilityList *)arg0)->unkFC;
     if (p != 0) {
-        Pane_SetPosXY(p, *(s16 *)((u8 *)arg0 + 0x52), 0.0f);
+        Pane_SetPosXY(p, ((SuccessAbilityList *)arg0)->unk52, 0.0f);
     }
     return r != 0;
 }
@@ -1192,15 +1194,15 @@ extern "C" void SuccessAbilityList_UpdateDescription(void *self) {
 
 /* Draws the batting page: hitting zone and batting abilities. */
 void SuccessAbilityList_DrawBattingPage(u8 *arg0) {
-    *(s8 *)(arg0 + 0x249) = Player_GetBattingSide(lbl_1_bss_BA58);
-    if (*(s8 *)(arg0 + 0x249) >= 2) {
+    ((SuccessAbilityList *)arg0)->unk249 = Player_GetBattingSide(lbl_1_bss_BA58);
+    if (((SuccessAbilityList *)arg0)->unk249 >= 2) {
         arg0[0x249] = 0;
-        arg0[0x248] = 1;
-        arg0[0x24A] = 0;
+        ((SuccessAbilityList *)arg0)->unk248 = 1;
+        ((SuccessAbilityList *)arg0)->unk24A = 0;
     } else {
-        arg0[0x248] = 0;
+        ((SuccessAbilityList *)arg0)->unk248 = 0;
     }
-    SuccessAbilityList_DrawHittingZone(arg0, *(s8 *)(arg0 + 0x249));
+    SuccessAbilityList_DrawHittingZone(arg0, ((SuccessAbilityList *)arg0)->unk249);
     SuccessAbilityList_DrawBattingPlates(arg0);
 }
 
@@ -1508,24 +1510,24 @@ void SuccessAbilityList_AddBattingPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, 
         arg0[arg4 * 2 + 0x1E9] = arg3;
     } else {
         SuccessAbilityList_DrawFramePicture(arg0, 5, 4, lbl_1_rodata_188F0[arg4][0], lbl_1_rodata_188F0[arg4][1]);
-        arg0[0x239]++;
+        ((SuccessAbilityList *)arg0)->unk239++;
     }
-    arg0[0x238]++;
+    ((SuccessAbilityList *)arg0)->unk238++;
 }
 
 /* Moves the cursor on the batting page. */
 s32 SuccessAbilityList_MoveOnBatting(s8 *arg0, s32 arg1) {
     switch (arg1) {
     case 1:
-        arg0[0x3C]++;
+        ((SuccessAbilityList *)arg0)->unk3C++;
         if (arg0[0x3C] >= 26) {
-            arg0[0x3C] = 0;
+            ((SuccessAbilityList *)arg0)->unk3C = 0;
         }
         break;
     case 2:
-        arg0[0x3C]--;
+        ((SuccessAbilityList *)arg0)->unk3C--;
         if (arg0[0x3C] < 0) {
-            arg0[0x3C] = 25;
+            ((SuccessAbilityList *)arg0)->unk3C = 25;
         }
         break;
     case 3:
@@ -1539,17 +1541,17 @@ s32 SuccessAbilityList_MoveOnBatting(s8 *arg0, s32 arg1) {
         case 5:
         case 6:
         case 7:
-            arg0[0x3C] -= 2;
+            ((SuccessAbilityList *)arg0)->unk3C -= 2;
             break;
         case 8:
-            arg0[0x3C] -= 3;
+            ((SuccessAbilityList *)arg0)->unk3C -= 3;
             break;
         case 9:
         case 10:
-            arg0[0x3C] += 15;
+            ((SuccessAbilityList *)arg0)->unk3C += 15;
             break;
         default:
-            arg0[0x3C] -= 5;
+            ((SuccessAbilityList *)arg0)->unk3C -= 5;
             break;
         }
         break;
@@ -1561,7 +1563,7 @@ s32 SuccessAbilityList_MoveOnBatting(s8 *arg0, s32 arg1) {
         case 3:
         case 4:
         case 5:
-            arg0[0x3C] += 2;
+            ((SuccessAbilityList *)arg0)->unk3C += 2;
             break;
         case 21:
         case 22:
@@ -1570,7 +1572,7 @@ s32 SuccessAbilityList_MoveOnBatting(s8 *arg0, s32 arg1) {
         case 25:
             return 0;
         default:
-            arg0[0x3C] += 5;
+            ((SuccessAbilityList *)arg0)->unk3C += 5;
             break;
         }
         break;

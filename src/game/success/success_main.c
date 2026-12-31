@@ -25,6 +25,7 @@
 #include "game/ui/label_and_slides.h"
 #include "engine/2d/picture_group.h"
 #include "engine/file/file_data.h"
+#include "game/success/success_main_data.h"
 extern const f32 lbl_1_rodata_17840;
 extern void SuccessMain_UpdateFigure(void *);
 extern void SuccessMain_UpdateWaitingSign(void *);
@@ -638,14 +639,14 @@ s32 SuccessMain_GetCommandPlace(u8 *arg0, s32 idx) {
 /* Takes the map and the date away before opening a screen. */
 void SuccessMain_HideParts(u8 *arg0) {
     lbl_1_bss_BA58[0x138] |= 0x40;
-    SuccessMap_Hide(*(void **)(arg0 + 0x5C), 0);
-    SuccessDate_Hide(*(u8 **)(arg0 + 0x5C));
+    SuccessMap_Hide(((SuccessMain *)arg0)->unk5C, 0);
+    SuccessDate_Hide((u8 *)((SuccessMain *)arg0)->unk5C);
 }
 
 /* Brings the map and the date back after a screen. */
 void SuccessMain_ShowParts(u8 *arg0) {
-    SuccessMap_Show(*(void **)(arg0 + 0x5C), 0);
-    SuccessDate_Show(*(u8 **)(arg0 + 0x5C));
+    SuccessMap_Show(((SuccessMain *)arg0)->unk5C, 0);
+    SuccessDate_Show((u8 *)((SuccessMain *)arg0)->unk5C);
     ((struct Flags1BC *)&lbl_1_bss_BA58[0x138])->b1 = 0;
 }
 
@@ -721,21 +722,21 @@ extern u8 lbl_1_bss_BA58[];
 void SuccessMain_CheckEnding(u8 *p) {
     if (lbl_1_bss_BA58[0x2C48] >= 2 && lbl_1_bss_BA58[0x2C49] >= 9 && lbl_1_bss_BA58[0x2C4A] >= 3) {
         if (*(s16 *)(lbl_1_bss_BA58 + 0x2A32) >= 0x50) {
-            p[0x318] = 1;
+            ((SuccessMain *)p)->unk318 = 1;
         } else {
-            p[0x318] = 2;
+            ((SuccessMain *)p)->unk318 = 2;
         }
     } else if (lbl_1_bss_BA58[0x2C48] >= 2 && lbl_1_bss_BA58[0x2C49] == 8 && lbl_1_bss_BA58[0x2C4A] == 2 && (((s32 (*)(s32))SuccessEvent_IsFlagSet)(0xC) == 0 || lbl_1_bss_BA58[0xFE] != 2)) {
         if (*(s16 *)(lbl_1_bss_BA58 + 0x2A32) >= 0x50) {
-            p[0x318] = 1;
+            ((SuccessMain *)p)->unk318 = 1;
         } else {
-            p[0x318] = 2;
+            ((SuccessMain *)p)->unk318 = 2;
         }
     } else if (lbl_1_bss_BA58[0x2C48] == 1 && lbl_1_bss_BA58[0x2C49] == 0xC && lbl_1_bss_BA58[0x2C4A] == 1 && *(s16 *)(lbl_1_bss_BA58 + 0x2A32) < 0x28) {
-        p[0x318] = 2;
+        ((SuccessMain *)p)->unk318 = 2;
     }
-    if ((s8)p[0x318] != 0) {
-        lbl_1_bss_BA58[0x13B] = p[0x318];
+    if ((s8)((SuccessMain *)p)->unk318 != 0) {
+        lbl_1_bss_BA58[0x13B] = ((SuccessMain *)p)->unk318;
     }
 }
 
@@ -1199,13 +1200,13 @@ s32 SuccessMain_UpdateParts(void * p_) {
 /* Darkens what is behind the second menu. */
 extern "C" void SuccessMain_DarkenForSubmenu(u8 *arg0) {
     s32 show = 0;
-    if ((s8)arg0[0x31D] != 0 && SuccessWipe_GetStep(*(s8 **)(arg0 + 0x5C)) != -1) {
-        s16 a = *(s16 *)(arg0 + 0x320);
-        if (*(s16 *)(arg0 + 0x322) != a) {
-            *(s16 *)(arg0 + 0x322) = a;
-            Node_SetAlpha(*(void **)(arg0 + 0x12C), (f32)a / 255.0f);
+    if ((s8)((SuccessMain *)arg0)->unk31D != 0 && SuccessWipe_GetStep(*(s8 **)(arg0 + 0x5C)) != -1) {
+        s16 a = ((SuccessMain *)arg0)->unk320;
+        if (((SuccessMain *)arg0)->unk322 != a) {
+            ((SuccessMain *)arg0)->unk322 = a;
+            Node_SetAlpha(((SuccessMain *)arg0)->unk12C, (f32)a / 255.0f);
         }
-        if (*(s16 *)(arg0 + 0x322) != 0) {
+        if (((SuccessMain *)arg0)->unk322 != 0) {
             show = 1;
         }
     }
@@ -1482,7 +1483,7 @@ s32 SuccessMain_GetWaitingPicture(s32 arg0, u32 arg1) {
 /* Writes what the marked command does. */
 void SuccessMain_ShowCommandName(u8 *arg0) {
     s32 idx = SuccessMain_GetMarkedCommand(arg0) - 1;
-    SuccessWindow_ShowText(*(void **)(arg0 + 0x154), gSuccessCommandTable[idx].unkC, 0x2E, 0x5C);
+    SuccessWindow_ShowText(((SuccessMain *)arg0)->unk154, gSuccessCommandTable[idx].unkC, 0x2E, 0x5C);
     (*(struct fn_1_1C50C8_child **)(arg0 + 0x154))->vf10(1);
 }
 
@@ -1541,21 +1542,21 @@ extern "C" void SuccessMain_UpdateNameBanner(void *arg0) {
 extern "C" void SuccessMain_BlinkCursor(u8 *arg0) {
     int i;
     u8 *p = arg0;
-    if (*(s8 *)(arg0 + 0x340) != 0 ||
+    if ((s8)((SuccessMain *)arg0)->unk340 != 0 ||
         !((struct Flags31B_80 *)(arg0 + 0x31B))->f ||
-        arg0[0x305] != 0 ||
-        (*(s8 *)(arg0 + 0x306) | *(s8 *)(arg0 + 0x307)) != 0) {
-        arg0[0x41] = 9;
+        ((SuccessMain *)arg0)->unk305 != 0 ||
+        (((SuccessMain *)arg0)->unk306 | ((SuccessMain *)arg0)->unk307) != 0) {
+        ((SuccessMain *)arg0)->unk41 = 9;
         (*(V1B2C8C **)(arg0 + 0x3C))->vf10(0);
         for (i = 0; i < 15; i++) {
             (*(V1B2C8C **)(p + 0xDC))->vf10(0);
             p += 4;
         }
     } else {
-        arg0[0x41] = arg0[0x41] + 1;
-        if ((s8)arg0[0x41] >= 9) {
-            arg0[0x41] = 0;
-            arg0[0x42] ^= 1;
+        ((SuccessMain *)arg0)->unk41 = ((SuccessMain *)arg0)->unk41 + 1;
+        if ((s8)((SuccessMain *)arg0)->unk41 >= 9) {
+            ((SuccessMain *)arg0)->unk41 = 0;
+            ((SuccessMain *)arg0)->unk42 ^= 1;
             ((V1BF694 *)arg0)->vf24();
         }
     }
@@ -1572,18 +1573,18 @@ extern "C" void SuccessMain_DrawCursor(u8 *arg0) {
     s32 i;
     if (obj != 0) {
         delete obj;
-        *(void **)(arg0 + 0x38) = 0;
+        ((SuccessMain *)arg0)->surfBuilder38 = 0;
     }
-    *(void **)(arg0 + 0x38) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(arg0 + 0x38), 0x103D, lbl_1_data_463C8[(s8)arg0[0x42]]);
-    Picture_SetData(*(void **)(arg0 + 0x3C), SurfBuilder_Build(*(void **)(arg0 + 0x38), 1));
-    sel = (s8)arg0[0x40];
-    if (*(s8 *)(arg0 + 0x300) == 1) {
+    ((SuccessMain *)arg0)->surfBuilder38 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((SuccessMain *)arg0)->surfBuilder38, 0x103D, lbl_1_data_463C8[(s8)((SuccessMain *)arg0)->unk42]);
+    Picture_SetData(((SuccessMain *)arg0)->child, SurfBuilder_Build(((SuccessMain *)arg0)->surfBuilder38, 1));
+    sel = (s8)((SuccessMain *)arg0)->unk40;
+    if (((SuccessMain *)arg0)->unk300 == 1) {
         sel += 1;
     }
-    Pane_SetPosXY(*(void **)(arg0 + 0x3C), (f32)(sel * 0x3C + 0x12), 21.0f);
+    Pane_SetPosXY(((SuccessMain *)arg0)->child, (f32)(sel * 0x3C + 0x12), 21.0f);
     (*(fn_1_1C50C8_child **)(arg0 + 0x3C))->vf10(1);
-    if (*(s32 *)(arg0 + 0xDC) != 0) {
+    if (((SuccessMain *)arg0)->unkDC != 0) {
         idx = SuccessMain_GetMarkedCommand(arg0);
         p = arg0;
         for (i = 0; i < 15; i++) {
@@ -1754,11 +1755,11 @@ extern "C" void SuccessMain_DrawIcon(void *arg0, s32 kind, s32 slot, s32 idx) {
 /* Starts sliding the icons of both menus to their new places. */
 void SuccessMain_SlideIcons(u8 *arg0, s32 arg1) {
     s32 i;
-    arg0[0x305] = arg1;
-    for (i = 0; i < *(s8 *)(arg0 + 0x303); i++) {
+    ((SuccessMain *)arg0)->unk305 = arg1;
+    for (i = 0; i < (s8)((SuccessMain *)arg0)->unk303; i++) {
         SuccessMain_SetIconGoal(arg0, 0, i);
     }
-    for (i = 0; i < *(s8 *)(arg0 + 0x304); i++) {
+    for (i = 0; i < (s8)((SuccessMain *)arg0)->unk304; i++) {
         SuccessMain_SetIconGoal(arg0, 1, i);
     }
 }
@@ -1776,9 +1777,9 @@ void SuccessMain_SetIconGoal(u8 *arg0, s32 arg1, s32 arg2) {
         entry = (s16 *)(arg0 + arg2 * 12 + 0x1F8);
     }
 
-    if (arg0[0x305] == 6) {
+    if (((SuccessMain *)arg0)->unk305 == 6) {
         entry[3] = -60;
-    } else if (arg0[0x305] != 3) {
+    } else if (((SuccessMain *)arg0)->unk305 != 3) {
         if (arg1 == 0) {
             entry[3] = arg2 * 60 + 18;
         } else {
@@ -1813,10 +1814,10 @@ s32 SuccessMain_MoveIcon(u8 *arg0, s32 arg1, s16 *arg2) {
     s32 ret;
     s16 target;
     s16 cur;
-    if (arg1 == 0 && arg0[0x305] == 5) {
+    if (arg1 == 0 && ((SuccessMain *)arg0)->unk305 == 5) {
         return 1;
     }
-    if (arg1 == 1 && arg0[0x305] == 3) {
+    if (arg1 == 1 && ((SuccessMain *)arg0)->unk305 == 3) {
         return 1;
     }
     if (arg2[5] > 0) {
@@ -1847,14 +1848,14 @@ s32 SuccessMain_MoveIcon(u8 *arg0, s32 arg1, s16 *arg2) {
 extern "C" void SuccessMain_BuildCommandGauge(u8 *arg0) {
     s32 i;
     s16 *position;
-    void *tmp = (void *)SuccessStage_GetCommandLayer(*(void **)(arg0 + 0x5C));
+    void *tmp = (void *)SuccessStage_GetCommandLayer(((SuccessMain *)arg0)->unk5C);
     for (i = 0; i < 3; i++) {
         *(void **)(arg0 + i * 4 + 0x15C) = Picture_AddEmpty(tmp);
         Pane_SetRoot(*(void **)(arg0 + i * 4 + 0x15C), 1);
     }
     position = Layout_GetPlace(0x103D, 0x4000EA30);
-    Picture_SetClipSides(*(void **)(arg0 + 0x160), position[0] + 2, -1, -1, -1);
-    *(u16 *)(arg0 + 0x32A) = 0;
+    Picture_SetClipSides(((SuccessMain *)arg0)->unk160, position[0] + 2, -1, -1, -1);
+    ((SuccessMain *)arg0)->unk32A = 0;
     SuccessMain_RefreshCommandGauge(arg0, 0);
     for (i = 0; i < 3; i++) {
         ((V1B2C8C *)*(void **)(arg0 + i * 4 + 0x15C))->vf10(0);
@@ -1875,7 +1876,7 @@ extern "C" void SuccessMain_RefreshCommandGauge(void *arg0, s32 mode) {
     s32 k;
     s32 i;
     s32 hp;
-    ((u8 *)arg0)[0x331] = 0;
+    ((SuccessMain *)arg0)->unk331 = 0;
     ((u8 *)arg0)[0x332] = 0;
     ((s32 (*)(s32, s32, s32))SuccessMain_SetGaugePicture)((s32)(arg0), (s32)(0), (s32)(0));
     ((S *)arg0)->now = (s8)lbl_1_bss_BA58[0x2C4B] * 6;
@@ -1906,7 +1907,7 @@ extern "C" void SuccessMain_RefreshCommandGauge(void *arg0, s32 mode) {
     ((S *)arg0)->win->v10(1);
     ((s32 (*)(s32))SuccessMain_PlaceCommandGauge)((s32)(arg0));
     if (mode == 0) {
-        ((u8 *)arg0)[0x330] = 0;
+        ((SuccessMain *)arg0)->unk330 = 0;
         ((S *)arg0)->shown = ((S *)arg0)->now;
         ((s32 (*)(s32, s32, s32))SuccessMain_SetGaugePicture)((s32)(arg0), (s32)(1), (s32)(2));
     } else if (((S *)arg0)->shown < ((S *)arg0)->now) {
@@ -1949,9 +1950,9 @@ extern "C" void SuccessMain_PlaceCommandGauge(u8 *arg0) {
         s32 y = position[1] - 3;
         if (i == 1) {
             y += 4;
-            x = x + *(s16 *)(arg0 + 0x32E) - 0xB2;
+            x = x + ((SuccessMain *)arg0)->unk32E - 0xB2;
         } else if (i == 0) {
-            if (*(s8 *)(arg0 + 0x332) != 0) {
+            if (((SuccessMain *)arg0)->unk332 != 0) {
                 x -= 6;
                 y -= 3;
             }
@@ -2049,7 +2050,7 @@ void SuccessMain_SetMiniMapPicture(u8 *arg0, s32 arg1, s32 arg2) {
 
 /* Adds a picture to the small map. */
 void SuccessMain_AddMiniMapPicture(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    SurfBuilder_AddFromFileAt(*(void **)(arg0 + 0x168), 0x103D, lbl_1_data_46880[arg1], (s16)arg2, (s16)arg3);
+    SurfBuilder_AddFromFileAt(((SuccessMain *)arg0)->surfBuilder168, 0x103D, lbl_1_data_46880[arg1], (s16)arg2, (s16)arg3);
 }
 
 #pragma cplusplus on
@@ -2211,9 +2212,9 @@ void SuccessMain_MarkMiniMapPlace(u8 *arg0) {
         val = 6;
         break;
     }
-    arg0[0x338] = val;
-    arg0[0x334] = 100;
-    arg0[0x335] = 0;
+    ((SuccessMain *)arg0)->unk338 = val;
+    ((SuccessMain *)arg0)->unk334 = 100;
+    ((SuccessMain *)arg0)->unk335 = 0;
 }
 
 /* Tells whether a point of the small map can be visited this week. */
@@ -2260,7 +2261,7 @@ s32 SuccessMain_IsPlaceOffered(u8 *arg0, u32 arg1) {
     case 13:
         return 1;
     }
-    for (i = 0; i < (s8)arg0[0x304]; i++) {
+    for (i = 0; i < (s8)((SuccessMain *)arg0)->unk304; i++) {
         if (target == SuccessMain_GetCommandPlace(arg0, *(s8 *)(arg0 + i * 0xC + 0x1F8))) {
             return 1;
         }
@@ -2336,7 +2337,7 @@ s32 SuccessMain_HasPlaceEvent(u8 *arg0, s32 arg1) {
 #pragma inline_depth(smart)
 /* Tells whether something will happen at a place that can be visited. */
 s32 SuccessMain_IsEventWaiting(void *arg0, s32 arg1) {
-    if ((*(u32 *)((u8 *)arg0 + 0x30C) & (1 << arg1)) && lbl_1_bss_BA58[0x112 + arg1] != 0) {
+    if ((((SuccessMain *)arg0)->unk30C & (1 << arg1)) && lbl_1_bss_BA58[0x112 + arg1] != 0) {
         return 1;
     }
     return 0;
@@ -2392,7 +2393,7 @@ extern "C" void SuccessMain_DrawMiniMap(u8 *arg0) {
         delete obj;
         *(VObjDel44E4D4 **)(arg0 + 0x168) = 0;
     }
-    *(void **)(arg0 + 0x168) = SurfBuilder_Create(0x40);
+    ((SuccessMain *)arg0)->surfBuilder168 = SurfBuilder_Create(0x40);
     SuccessMain_AddMiniMapPicture(arg0, 0, 0, 0);
     for (i = 0; i < 13; i++) {
         if (SuccessMain_IsPlaceOffered(arg0, i)) {
@@ -2414,18 +2415,18 @@ extern "C" void SuccessMain_DrawMiniMap(u8 *arg0) {
             SuccessMain_AddMiniMapPicture(arg0, kind, pos[0], pos[1]);
         }
     }
-    Picture_SetData(*(void **)(arg0 + 0x16C), SurfBuilder_Build(*(void **)(arg0 + 0x168), 1));
-    Pane_SetPosXY(*(void **)(arg0 + 0x16C), 0.0f, -54.0f);
+    Picture_SetData(((SuccessMain *)arg0)->unk16C, SurfBuilder_Build(((SuccessMain *)arg0)->surfBuilder168, 1));
+    Pane_SetPosXY(((SuccessMain *)arg0)->unk16C, 0.0f, -54.0f);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
 
 /* Creates the panel with the training level and the injury rate. */
 extern "C" void SuccessMain_BuildInjuryPanel(u8 *arg0) {
-    V1B2C8C *p = (V1B2C8C *)Picture_AddEmpty((void *)SuccessStage_GetCommandLayer(*(void **)(arg0 + 0x5C)));
+    V1B2C8C *p = (V1B2C8C *)Picture_AddEmpty((void *)SuccessStage_GetCommandLayer(((SuccessMain *)arg0)->unk5C));
     *(V1B2C8C **)(arg0 + 0x178) = p;
     p->vf10(1);
-    arg0[0x339] = 0;
+    ((SuccessMain *)arg0)->unk339 = 0;
     *(u16 *)(arg0 + 0x33A) = 0;
 }
 
@@ -2523,26 +2524,26 @@ extern "C" void SuccessMain_AddInjuryPicture(u8 *arg0, s32 arg1, s32 arg2, s32 a
 extern "C" void SuccessMain_UpdateInjuryPanel(u8 *arg0) {
     s32 show;
 
-    if ((s8)arg0[0x31D] == 0 && (s8)arg0[0x339] == 0) {
+    if ((s8)((SuccessMain *)arg0)->unk31D == 0 && (s8)((SuccessMain *)arg0)->unk339 == 0) {
         return;
     }
 
     show = 0;
-    if ((s8)arg0[0x31D] == 0) {
-        arg0[0x339] = 0;
+    if ((s8)((SuccessMain *)arg0)->unk31D == 0) {
+        ((SuccessMain *)arg0)->unk339 = 0;
     } else {
         s32 r = SuccessMain_GetMarkedCommand(arg0);
-        if ((s8)arg0[0x31D] == 2 && (s8)arg0[0x339] == 0 && r >= 12 && r <= 21) {
-            arg0[0x339] = 1;
+        if ((s8)((SuccessMain *)arg0)->unk31D == 2 && (s8)((SuccessMain *)arg0)->unk339 == 0 && r >= 12 && r <= 21) {
+            ((SuccessMain *)arg0)->unk339 = 1;
             SuccessMain_DrawInjuryPanel(arg0);
         }
-        if ((s8)arg0[0x339] != 0) {
-            s16 v = *(s16 *)(arg0 + 0x320);
-            if (*(s16 *)(arg0 + 0x33A) != v) {
-                *(s16 *)(arg0 + 0x33A) = v;
-                Picture_SetAlpha(*(void **)(arg0 + 0x178), v);
+        if ((s8)((SuccessMain *)arg0)->unk339 != 0) {
+            s16 v = ((SuccessMain *)arg0)->unk320;
+            if (((SuccessMain *)arg0)->unk33A != v) {
+                ((SuccessMain *)arg0)->unk33A = v;
+                Picture_SetAlpha(((SuccessMain *)arg0)->unk178, v);
             }
-            if (*(s16 *)(arg0 + 0x33A) != 0) {
+            if (((SuccessMain *)arg0)->unk33A != 0) {
                 show = 1;
             }
         }

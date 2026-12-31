@@ -18,6 +18,13 @@
 #include "game/match/hud/edge_marks.h"
 #include "engine/system/task.h"
 #include "game/profile/profile_table.h"
+
+/* Success Match Task: 0x78 bytes. */
+typedef struct SuccessMatchTask {
+    u8 pad0[0x38];
+    /* 38 */ s32 unk38;
+    u8 pad3C[0x3C];
+} SuccessMatchTask;
 #pragma dont_reuse_strings on
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
 #include "FCE6CWidget.h"
@@ -634,7 +641,7 @@ void fn_1_773CF8(void) {}
 
 s32 SuccessMatchTask_Init(void *arg0, s32 arg1) {
     if (gGameState[0xD] != 4) gGameState[0xD] = 4;
-    *(s32 *)((u8 *)arg0 + 0x38) = arg1;
+    ((SuccessMatchTask *)arg0)->unk38 = arg1;
     return 1;
 }
 
@@ -682,10 +689,10 @@ void SuccessMatchTask_StepChoose(u8 *arg0) {
     extern s32 fn_1_1CBA58(void);
     extern void SuccessMatchTask_RunNextStep(void *);
     void SuccessMatchTask_SetStep(s32 *p, s32 val);
-    switch (*(s32 *)(arg0 + 0x38)) {
+    switch (((SuccessMatchTask *)arg0)->unk38) {
     case 0:
         *(s16 *)(gGameState + 0x138) = 8;
-        if (fn_1_1CBA60() != 0 || fn_1_1CBA58() != 0 || *(s32 *)(arg0 + 0x38) == 1) {
+        if (fn_1_1CBA60() != 0 || fn_1_1CBA58() != 0 || ((SuccessMatchTask *)arg0)->unk38 == 1) {
             SuccessMatchTask_RunNextStep(arg0 + 0x40);
         } else {
             SuccessMatchTask_SetStep((s32 *)(arg0 + 0x40), 2);

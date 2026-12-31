@@ -24,6 +24,26 @@
 #include "game/edit/looks_editor.h"
 #include "game/profile/profile_record.h"
 #include "game/success/success_game_over.h"
+
+/* Profile Fielder Record Menu: 0x8240 bytes. */
+typedef struct ProfileFielderRecordMenu {
+    u8 pad0[0x3304];
+    /* 3304 */ u8 unk3304;
+    u8 pad3305[0x1];
+    /* 3306 */ s16 unk3306;
+    /* 3308 */ s16 unk3308;
+    /* 330A */ s16 unk330A;
+    /* 330C */ s16 unk330C;
+    u8 pad330E[0xCD6];
+    /* 3FE4 */ s16 unk3FE4;
+    /* 3FE6 */ s16 unk3FE6;
+    /* 3FE8 */ f32 unk3FE8;
+    /* 3FEC */ f32 unk3FEC;
+    u8 pad3FF0[0x4240];
+    /* 8230 */ void *unk8230;
+    /* 8234 */ void *unk8234;
+    u8 pad8238[0x8];
+} ProfileFielderRecordMenu;
 static u32 lbl_1_data_144B80[9] = { 0x4010C4AC, 0x4010C4F4, 0x4010C53C, 0x4010C65C, 0x4010C5CC, 0x4010C614, 0x4010C77C, 0x4010C6EC, 0x4010C734 };
 u32 cellFrames_144BA4[3] = { 0x400C200C, 0x400C2110, 0x400C2214 };
 u32 titleText_144BB0 = 0x400005F8;
@@ -524,19 +544,19 @@ class V51D628 { public:
 };
 extern "C" void ProfileFielderRecordMenu_Update(u8 *self) {
     ((void (*)(void))Screen_Update)();
-    if (self[0x3304] != 0) {
+    if (((ProfileFielderRecordMenu *)self)->unk3304 != 0) {
         s32 a = !((s32 (*)(void *))TableSlide_Update)(self + 0x3310);
         s32 b = ((O51D628 *)(self + 0x3f30))->v1C();
         s32 c = ((O51D628 *)(self + 0x3f88))->v1C();
         if (a != 0 && b != 0 && c != 0) {
-            self[0x3304] = 0;
-            if (*(s16 *)(self + 0x330a) != 0) {
-                *(s16 *)(self + 0x3306) += *(s16 *)(self + 0x330a);
-                *(s16 *)(self + 0x330a) = 0;
+            ((ProfileFielderRecordMenu *)self)->unk3304 = 0;
+            if (((ProfileFielderRecordMenu *)self)->unk330A != 0) {
+                ((ProfileFielderRecordMenu *)self)->unk3306 += ((ProfileFielderRecordMenu *)self)->unk330A;
+                ((ProfileFielderRecordMenu *)self)->unk330A = 0;
             }
-            if (*(s16 *)(self + 0x330c) != 0) {
-                *(s16 *)(self + 0x3308) += *(s16 *)(self + 0x330c);
-                *(s16 *)(self + 0x330c) = 0;
+            if (((ProfileFielderRecordMenu *)self)->unk330C != 0) {
+                ((ProfileFielderRecordMenu *)self)->unk3308 += ((ProfileFielderRecordMenu *)self)->unk330C;
+                ((ProfileFielderRecordMenu *)self)->unk330C = 0;
             }
         }
             ProfileFielderRecordMenu_ShowVisibleRows(self);
@@ -568,8 +588,8 @@ extern "C" void ProfileFielderRecordMenu_Update(u8 *self) {
         if (changed != 0) {
             ProfileFielderRecordMenu_ShowNumbers(self);
         }
-        ((void (*)(void *, s32, s32))ScrollBar_SetPosition)(*(void **)(self + 0x8230), *(s16 *)(self + 0x3308) + *(s16 *)(self + 0x330c) + 8, 0);
-        ((void (*)(void *, s32, s32))ScrollBar_SetPosition)(*(void **)(self + 0x8234), *(s16 *)(self + 0x3306) + *(s16 *)(self + 0x330a) + 4, 0);
+        ((void (*)(void *, s32, s32))ScrollBar_SetPosition)(((ProfileFielderRecordMenu *)self)->unk8230, ((ProfileFielderRecordMenu *)self)->unk3308 + ((ProfileFielderRecordMenu *)self)->unk330C + 8, 0);
+        ((void (*)(void *, s32, s32))ScrollBar_SetPosition)(((ProfileFielderRecordMenu *)self)->unk8234, ((ProfileFielderRecordMenu *)self)->unk3306 + ((ProfileFielderRecordMenu *)self)->unk330A + 4, 0);
     }
 }
 #pragma cplusplus reset
@@ -827,7 +847,7 @@ extern "C" void ProfileFielderRecordMenu_ShowVisibleRows(u8 *arg0) {
     V522EF0 *b = (V522EF0 *)(arg0 + 0x4000);
     s32 i;
     for (i = 0; i < 0x20; i++) {
-        if (i >= *(s16 *)(arg0 + 0x3308) && i <= *(s16 *)(arg0 + 0x3308) + 10) {
+        if (i >= ((ProfileFielderRecordMenu *)arg0)->unk3308 && i <= ((ProfileFielderRecordMenu *)arg0)->unk3308 + 10) {
             a->vf10(1);
             b->vf10(1);
         } else {
@@ -862,15 +882,15 @@ extern "C" void ProfileFielderRecordMenu_ShowNumbers(u8 *self) {
     f32 h;
 
     for (i = 0; i < 11; i++) {
-        h = Node_GetAlpha(self + ((i + *(s16 *)(self + 0x3308)) << 8) + 0x5F20);
+        h = Node_GetAlpha(self + ((i + ((ProfileFielderRecordMenu *)self)->unk3308) << 8) + 0x5F20);
         for (j = 0; j < 7; j++) {
             Pane_SetPosXY(((G51EA14 *)self)->obj[i][j],
-                        *(s16 *)(self + 0x3FE4) + *(f32 *)(self + 0x3FE8) * (f32)(j + *(s16 *)(self + 0x3306)),
-                        *(s16 *)(self + 0x3FE6) + *(f32 *)(self + 0x3FEC) * (f32)(i + *(s16 *)(self + 0x3308)));
-            if (i + *(s16 *)(self + 0x3308) < 0x20 && j + *(s16 *)(self + 0x3306) < 0x13) {
+                        ((ProfileFielderRecordMenu *)self)->unk3FE4 + ((ProfileFielderRecordMenu *)self)->unk3FE8 * (f32)(j + ((ProfileFielderRecordMenu *)self)->unk3306),
+                        ((ProfileFielderRecordMenu *)self)->unk3FE6 + ((ProfileFielderRecordMenu *)self)->unk3FEC * (f32)(i + ((ProfileFielderRecordMenu *)self)->unk3308));
+            if (i + ((ProfileFielderRecordMenu *)self)->unk3308 < 0x20 && j + ((ProfileFielderRecordMenu *)self)->unk3306 < 0x13) {
                 ProfileFielderRecordMenu_ShowStat(self, ((G51EA14 *)self)->obj[i][j],
-                            ((G51EA14 *)self)->tbl[i + *(s16 *)(self + 0x3308)][j + *(s16 *)(self + 0x3306)],
-                            j + *(s16 *)(self + 0x3306));
+                            ((G51EA14 *)self)->tbl[i + ((ProfileFielderRecordMenu *)self)->unk3308][j + ((ProfileFielderRecordMenu *)self)->unk3306],
+                            j + ((ProfileFielderRecordMenu *)self)->unk3306);
                 Node_SetAlpha(((G51EA14 *)self)->obj[i][j], h);
                 ((G51EA14 *)self)->obj[i][j]->f10(1);
             } else {

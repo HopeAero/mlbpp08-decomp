@@ -23,6 +23,19 @@
 #include "engine/2d/picture_group.h"
 #include "engine/file/surf_builder.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "game/success/success_assessment_page_data.h"
+
+/* Success Prologue: 0x1C0 bytes. */
+typedef struct SuccessPrologue {
+    u8 pad0[0x1A0];
+    /* 1A0 */ s32 unk1A0;
+    u8 pad1A4[0x8];
+    /* 1AC */ f32 unk1AC;
+    /* 1B0 */ f32 unk1B0;
+    u8 pad1B4[0x4];
+    /* 1B8 */ u32 unk1B8;
+    u8 pad1BC[0x4];
+} SuccessPrologue;
 
 extern int Input_IsCancelPressed(int);
 #pragma cplusplus on
@@ -324,12 +337,12 @@ extern void *lbl_1_data_5A30C[];
 
 /* Sets the fade in back to its start. */
 void SuccessPrologue_ResetFadeIn(void *arg0) {
-    *(f32 *)((u8 *)arg0 + 0x1AC) = 0.0f;
+    ((SuccessPrologue *)arg0)->unk1AC = 0.0f;
 }
 
 /* Sets the fade out back to its start. */
 void SuccessPrologue_ResetFadeOut(void *arg0) {
-    *(f32 *)((u8 *)arg0 + 0x1B0) = 1.0f;
+    ((SuccessPrologue *)arg0)->unk1B0 = 1.0f;
 }
 
 extern void SuccessPrologue_Build(void *);
@@ -362,7 +375,7 @@ void fn_1_212458(void *arg0, void *arg1) {
 
 /* Runs the opening scene through its steps. */
 void SuccessPrologue_Update(void *arg0) {
-    switch (*(s32 *)((u8 *)arg0 + 0x1A0)) {
+    switch (((SuccessPrologue *)arg0)->unk1A0) {
     case 0:
         if (SuccessPrologue_LoadFiles(arg0)) {
             SuccessPrologue_SetState(arg0, 1);
@@ -398,7 +411,7 @@ void SuccessPrologue_Update(void *arg0) {
 
 /* Sets the step of the opening scene. */
 void SuccessPrologue_SetState(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1A0) = arg1;
+    ((SuccessPrologue *)arg0)->unk1A0 = arg1;
 }
 
 /* Asks for the files of the opening scene. */
@@ -879,10 +892,10 @@ extern "C" void SuccessPrologue_DestroyParts(void *arg0) {
 /* Makes the picture appear a little more and tells when it is complete. */
 s32 SuccessPrologue_UpdateFadeIn(u8 *arg0) {
     s32 ret = 0;
-    if (*(f32 *)(arg0 + 0x1AC) < 1.0f) {
-        *(f32 *)(arg0 + 0x1AC) += 0.02f;
-        if (*(f32 *)(arg0 + 0x1AC) > 1.0f) {
-            *(f32 *)(arg0 + 0x1AC) = 1.0f;
+    if (((SuccessPrologue *)arg0)->unk1AC < 1.0f) {
+        ((SuccessPrologue *)arg0)->unk1AC += 0.02f;
+        if (((SuccessPrologue *)arg0)->unk1AC > 1.0f) {
+            ((SuccessPrologue *)arg0)->unk1AC = 1.0f;
             ret = 1;
         }
     } else {
@@ -895,12 +908,12 @@ s32 SuccessPrologue_UpdateFadeIn(u8 *arg0) {
 s32 SuccessPrologue_UpdateFadeOut(u8 *arg0) {
     s32 ret = 0;
     f32 lim = 0.0f;
-    f32 v = *(f32 *)(arg0 + 0x1B0);
+    f32 v = ((SuccessPrologue *)arg0)->unk1B0;
     if (v > lim) {
         f32 n = v - 0.02f;
-        *(f32 *)(arg0 + 0x1B0) = n;
+        ((SuccessPrologue *)arg0)->unk1B0 = n;
         if (n < lim) {
-            *(f32 *)(arg0 + 0x1B0) = lim;
+            ((SuccessPrologue *)arg0)->unk1B0 = lim;
             ret = 1;
         }
     } else {
@@ -922,14 +935,14 @@ s32 SuccessPrologue_OpenCurtain(u8 *arg0) {
 /* Counts a pause, which a button can end. */
 s32 SuccessPrologue_UpdateWait(u8 *arg0, u32 arg1) {
     if (Input_IsAcceptPressed(0) != 0) {
-        *(u32 *)(arg0 + 0x1B8) = 0;
+        ((SuccessPrologue *)arg0)->unk1B8 = 0;
         return 1;
     }
-    *(u32 *)(arg0 + 0x1B8) += 1;
-    if (*(u32 *)(arg0 + 0x1B8) < arg1) {
+    ((SuccessPrologue *)arg0)->unk1B8 += 1;
+    if (((SuccessPrologue *)arg0)->unk1B8 < arg1) {
         return 0;
     }
-    *(u32 *)(arg0 + 0x1B8) = 0;
+    ((SuccessPrologue *)arg0)->unk1B8 = 0;
     return 1;
 }
 
@@ -998,7 +1011,7 @@ extern "C" void SuccessAssessmentPage_Update(void *arg0) {
     extern s32 SuccessAssessmentPage_UpdateUse(u8 *);
     extern int SuccessAssessmentPage_WaitExit(void *);
     extern int SuccessAssessmentPage_Finish(void *);
-    switch (*(s8 *)((u8 *)arg0 + 0x35)) {
+    switch (((SuccessAssessmentPage *)arg0)->unk35) {
     case 1:
         if ((u32)SuccessAssessmentPage_StartEntry(arg0) == 1) ((V1FA7A0 *)arg0)->vf1C(2);
         break;
@@ -1049,7 +1062,7 @@ struct VObj_213DB8 {
 };
 /* Waits on the assessment page until it is told to close. */
 extern "C" s32 SuccessAssessmentPage_UpdateUse(u8 *arg0) {
-    if (arg0[0x122] != 0) {
+    if (((SuccessAssessmentPage *)arg0)->unk122 != 0) {
         SuccessAssessmentPage_Slide(arg0, -1);
         return 1;
     }
@@ -1079,24 +1092,24 @@ void SuccessAssessmentPage_Release(void) {
 
 /* Asks the assessment page to close. */
 s32 SuccessAssessmentPage_Close(u8 *arg0) {
-    arg0[0x122] = 1;
+    ((SuccessAssessmentPage *)arg0)->unk122 = 1;
     return 1;
 }
 
 /* Clears the parts of the assessment page. */
 void SuccessAssessmentPage_Init(u8 *arg0) {
     *(s32 *)(arg0 + 0xF0) = 0;
-    *(s32 *)(arg0 + 0xF4) = 0;
-    *(s32 *)(arg0 + 0xF8) = 0;
-    *(s32 *)(arg0 + 0xFC) = 0;
-    *(s32 *)(arg0 + 0x100) = 0;
-    *(s32 *)(arg0 + 0x104) = 0;
-    *(s32 *)(arg0 + 0x108) = 0;
-    *(s32 *)(arg0 + 0x10C) = 0;
-    *(s32 *)(arg0 + 0x114) = 0;
-    *(s32 *)(arg0 + 0x110) = 0;
-    *(s32 *)(arg0 + 0x118) = 0;
-    arg0[0x122] = 0;
+    ((SuccessAssessmentPage *)arg0)->unkF4 = 0;
+    ((SuccessAssessmentPage *)arg0)->unkF8 = 0;
+    ((SuccessAssessmentPage *)arg0)->unkFC = 0;
+    ((SuccessAssessmentPage *)arg0)->unk100 = 0;
+    ((SuccessAssessmentPage *)arg0)->unk104 = 0;
+    ((SuccessAssessmentPage *)arg0)->unk108 = 0;
+    ((SuccessAssessmentPage *)arg0)->unk10C = 0;
+    ((SuccessAssessmentPage *)arg0)->unk114 = 0;
+    ((SuccessAssessmentPage *)arg0)->unk110 = 0;
+    ((SuccessAssessmentPage *)arg0)->unk118 = 0;
+    ((SuccessAssessmentPage *)arg0)->unk122 = 0;
 }
 
 #pragma cplusplus on
@@ -1141,7 +1154,7 @@ extern "C" void SuccessAssessmentPage_DestroyParts(char *arg0) {
         d = *(VDel213ECC **)(arg0 + 0xF0);
         if (d != 0) {
             if (d != 0) d->v08(1);
-            *(void **)(arg0 + 0xF0) = 0;
+            ((SuccessAssessmentPage *)arg0)->unkF0 = 0;
         }
     }
 }

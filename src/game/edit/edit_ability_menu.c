@@ -32,6 +32,41 @@
 #include "game/roster/player_code.h"
 #include "game/ui/panel.h"
 
+/* Edit Grade Panel: 0x670 bytes. */
+typedef struct EditGradePanel {
+    u8 pad0[0x48];
+    /* 048 */ void *unk48;
+    /* 04C */ void *unk4C;
+    /* 050 */ void *unk50;
+    u8 pad54[0x60C];
+    /* 660 */ s32 unk660;
+    /* 664 */ s32 unk664;
+    /* 668 */ s32 unk668;
+    u8 pad66C[0x4];
+} EditGradePanel;
+
+/* Edit List Panel: 0x2460 bytes. */
+typedef struct EditListPanel {
+    /* 0000 */ void *vtable;
+    u8 pad4[0x40];
+    /* 0044 */ void *unk44;
+    u8 pad48[0x2408];
+    /* 2450 */ s32 unk2450;
+    /* 2454 */ s32 chosen;
+    u8 pad2458[0x8];
+} EditListPanel;
+
+/* Edit Zone Panel: 0x1AA0 bytes. */
+typedef struct EditZonePanel {
+    u8 pad0[0x1A86];
+    /* 1A86 */ s16 unk1A86;
+    /* 1A88 */ s16 unk1A88;
+    u8 pad1A8A[0x2];
+    /* 1A8C */ s32 unk1A8C;
+    /* 1A90 */ s32 unk1A90;
+    u8 pad1A94[0xC];
+} EditZonePanel;
+
 #pragma cplusplus on
 extern "C" {
 void SlideGroup_StartAll(void *, s32, s32, s32, s32);
@@ -3437,11 +3472,11 @@ extern void EditPanel_SetPlace(void *, s32, s32, s32, s32, s32, s32);
 /* the panel of a list */
 void *EditListPanel_Create(void *self, void *window, s32 page, s16 x, s16 y) {
     EditPanel_Create(self, window, page, x, y);
-    ((ListPanel_4F14F8 *)self)->vtable = lbl_1_data_142C38;
+    ((EditListPanel *)self)->vtable = lbl_1_data_142C38;
     __construct_array(((ListPanel_4F14F8 *)self)->boxes, Picture_Create, Picture_Destroy, 0x100, 27);
     __construct_array(((ListPanel_4F14F8 *)self)->texts, Picture_Create, Picture_Destroy, 0x100, 9);
     EditPanel_SetPlace(self, x, y, 0x126, 0x13A, 25, 27);
-    ((ListPanel_4F14F8 *)self)->chosen = 0;
+    ((EditListPanel *)self)->chosen = 0;
     return self;
 }
 #pragma opt_lifetimes off
@@ -3469,16 +3504,16 @@ extern "C" void *EditListPanel_Destroy(void *arg0, s32 arg1) {
 /* Moves through the list of a window with the buttons, going round at the ends. */
 extern "C" s32 EditListPanel_UpdateInput(u8 *arg0) {
     if (Input_IsUpPressed(0)) {
-        if (--*(s32 *)(arg0 + 0x2454) < 0) {
-            *(s32 *)(arg0 + 0x2454) = *(s32 *)(arg0 + 0x2450) - 1;
+        if (--((EditListPanel *)arg0)->chosen < 0) {
+            ((EditListPanel *)arg0)->chosen = ((EditListPanel *)arg0)->unk2450 - 1;
         }
-        EditListPanel_SetChoice(arg0, *(s32 *)(arg0 + 0x2454));
+        EditListPanel_SetChoice(arg0, ((EditListPanel *)arg0)->chosen);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0)) {
-        if (++*(s32 *)(arg0 + 0x2454) >= *(s32 *)(arg0 + 0x2450)) {
-            *(s32 *)(arg0 + 0x2454) = 0;
+        if (++((EditListPanel *)arg0)->chosen >= ((EditListPanel *)arg0)->unk2450) {
+            ((EditListPanel *)arg0)->chosen = 0;
         }
-        EditListPanel_SetChoice(arg0, *(s32 *)(arg0 + 0x2454));
+        EditListPanel_SetChoice(arg0, ((EditListPanel *)arg0)->chosen);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsAcceptPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -3550,9 +3585,9 @@ void EditListPanel_Fill(ListPanel_4F14F8 *self, s32 *pics, s32 count, s32 place,
 /* Chooses an entry of the list of a window and puts the cursor on it. */
 void EditListPanel_SetChoice(u8 *arg0, s32 arg1) {
     f32 y;
-    *(s32 *)(arg0 + 0x2454) = arg1;
+    ((EditListPanel *)arg0)->chosen = arg1;
     y = Pane_GetY(arg0 + arg1 * 0x300 + 0x50);
-    Pane_SetPosXY(*(void **)(arg0 + 0x44), Pane_GetX(arg0 + *(s32 *)(arg0 + 0x2454) * 0x300 + 0x50), y);
+    Pane_SetPosXY(((EditListPanel *)arg0)->unk44, Pane_GetX(arg0 + ((EditListPanel *)arg0)->chosen * 0x300 + 0x50), y);
 }
 #pragma cplusplus on
 extern "C" void *EditPanel_Create(void *, void *, s32, s16, s16);
@@ -4107,25 +4142,25 @@ extern "C" s32 EditGradePanel_UpdateInput(u8 *arg0) {
     s32 v;
     s32 lim;
     if (Input_IsDownPressed(0)) {
-        v = *(s32 *)(arg0 + 0x668) - 1;
-        lim = *(s32 *)(arg0 + 0x660);
-        *(s32 *)(arg0 + 0x668) = v;
+        v = ((EditGradePanel *)arg0)->unk668 - 1;
+        lim = ((EditGradePanel *)arg0)->unk660;
+        ((EditGradePanel *)arg0)->unk668 = v;
         if (v < lim) {
-            *(s32 *)(arg0 + 0x668) = lim;
+            ((EditGradePanel *)arg0)->unk668 = lim;
         } else {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
-        EditGradePanel_SetGrade(arg0, *(s32 *)(arg0 + 0x668));
+        EditGradePanel_SetGrade(arg0, ((EditGradePanel *)arg0)->unk668);
     } else if (Input_IsUpPressed(0)) {
-        v = *(s32 *)(arg0 + 0x668) + 1;
-        lim = *(s32 *)(arg0 + 0x664);
-        *(s32 *)(arg0 + 0x668) = v;
+        v = ((EditGradePanel *)arg0)->unk668 + 1;
+        lim = ((EditGradePanel *)arg0)->unk664;
+        ((EditGradePanel *)arg0)->unk668 = v;
         if (v > lim) {
-            *(s32 *)(arg0 + 0x668) = lim;
+            ((EditGradePanel *)arg0)->unk668 = lim;
         } else {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
-        EditGradePanel_SetGrade(arg0, *(s32 *)(arg0 + 0x668));
+        EditGradePanel_SetGrade(arg0, ((EditGradePanel *)arg0)->unk668);
     } else if (Input_IsAcceptPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         return 1;
@@ -4158,20 +4193,20 @@ extern "C" void EditGradePanel_SetRange(void *a0, s32 arg1, s32 arg2, s32 arg3, 
 /* Shows a grade as a letter in the window, with its arrows. */
 extern "C" void EditGradePanel_SetGrade(u8 *arg0, s32 arg1) {
     if (arg1 < 1) {
-        *(s32 *)(arg0 + 0x668) = 1;
+        ((EditGradePanel *)arg0)->unk668 = 1;
     } else {
-        *(s32 *)(arg0 + 0x668) = arg1;
+        ((EditGradePanel *)arg0)->unk668 = arg1;
     }
-    GradeIcon_SetPicture(*(void **)(arg0 + 0x48), gradeLetters[arg1]);
-    if (arg1 == *(s32 *)(arg0 + 0x664)) {
-        ButtonIcon_SetPressed(*(void **)(arg0 + 0x4C), 1);
+    GradeIcon_SetPicture(((EditGradePanel *)arg0)->unk48, gradeLetters[arg1]);
+    if (arg1 == ((EditGradePanel *)arg0)->unk664) {
+        ButtonIcon_SetPressed(((EditGradePanel *)arg0)->unk4C, 1);
     } else {
-        ButtonIcon_SetPressed(*(void **)(arg0 + 0x4C), 0);
+        ButtonIcon_SetPressed(((EditGradePanel *)arg0)->unk4C, 0);
     }
-    if (arg1 == *(s32 *)(arg0 + 0x660)) {
-        ButtonIcon_SetPressed(*(void **)(arg0 + 0x50), 1);
+    if (arg1 == ((EditGradePanel *)arg0)->unk660) {
+        ButtonIcon_SetPressed(((EditGradePanel *)arg0)->unk50, 1);
     } else {
-        ButtonIcon_SetPressed(*(void **)(arg0 + 0x50), 0);
+        ButtonIcon_SetPressed(((EditGradePanel *)arg0)->unk50, 0);
     }
 }
 #pragma cplusplus on
@@ -4375,53 +4410,53 @@ s32 EditZonePanel_UpdateInput(u8 *self) {
     s32 Input_IsRightPressed(s32);
     s32 Input_IsLeftPressed(s32);
     if (Input_IsDownPressed(0) != 0) {
-        if (*(s32 *)(self + 0x1A8C) < 9) {
-            if (++*(s16 *)(self + 0x1A88) >= 3) {
-                *(s16 *)(self + 0x1A88) = 0;
+        if (((EditZonePanel *)self)->unk1A8C < 9) {
+            if (++((EditZonePanel *)self)->unk1A88 >= 3) {
+                ((EditZonePanel *)self)->unk1A88 = 0;
             }
-            *(s32 *)(self + 0x1A8C) = *(s16 *)(self + 0x1A86) + *(s16 *)(self + 0x1A88) * 3;
+            ((EditZonePanel *)self)->unk1A8C = ((EditZonePanel *)self)->unk1A86 + ((EditZonePanel *)self)->unk1A88 * 3;
             Sound_PlayEffect(((void *(*)(void))Engine_GetSound)(), 0x1000);
         }
     } else if (Input_IsUpPressed(0) != 0) {
-        if (*(s32 *)(self + 0x1A8C) < 9) {
-            if (--*(s16 *)(self + 0x1A88) < 0) {
-                *(s16 *)(self + 0x1A88) = 2;
+        if (((EditZonePanel *)self)->unk1A8C < 9) {
+            if (--((EditZonePanel *)self)->unk1A88 < 0) {
+                ((EditZonePanel *)self)->unk1A88 = 2;
             }
-            *(s32 *)(self + 0x1A8C) = *(s16 *)(self + 0x1A86) + *(s16 *)(self + 0x1A88) * 3;
+            ((EditZonePanel *)self)->unk1A8C = ((EditZonePanel *)self)->unk1A86 + ((EditZonePanel *)self)->unk1A88 * 3;
             Sound_PlayEffect(((void *(*)(void))Engine_GetSound)(), 0x1000);
         }
     } else if (((s32 (*)())Input_IsLeftPressed)(0) != 0) {
-        if (*(s32 *)(self + 0x1A8C) < 9) {
-            if (--*(s16 *)(self + 0x1A86) < 0) {
-                *(s32 *)(self + 0x1A8C) = 9;
+        if (((EditZonePanel *)self)->unk1A8C < 9) {
+            if (--((EditZonePanel *)self)->unk1A86 < 0) {
+                ((EditZonePanel *)self)->unk1A8C = 9;
             } else {
-                *(s32 *)(self + 0x1A8C) = *(s16 *)(self + 0x1A86) + *(s16 *)(self + 0x1A88) * 3;
+                ((EditZonePanel *)self)->unk1A8C = ((EditZonePanel *)self)->unk1A86 + ((EditZonePanel *)self)->unk1A88 * 3;
             }
         } else {
-            *(s16 *)(self + 0x1A86) = 2;
-            *(s32 *)(self + 0x1A8C) = *(s16 *)(self + 0x1A88) * 3 + 2;
+            ((EditZonePanel *)self)->unk1A86 = 2;
+            ((EditZonePanel *)self)->unk1A8C = ((EditZonePanel *)self)->unk1A88 * 3 + 2;
         }
         Sound_PlayEffect(((void *(*)(void))Engine_GetSound)(), 0x1000);
     } else if (((s32 (*)())Input_IsRightPressed)(0) != 0) {
-        if (*(s32 *)(self + 0x1A8C) < 9) {
-            if (++*(s16 *)(self + 0x1A86) >= 3) {
-                *(s32 *)(self + 0x1A8C) = 9;
+        if (((EditZonePanel *)self)->unk1A8C < 9) {
+            if (++((EditZonePanel *)self)->unk1A86 >= 3) {
+                ((EditZonePanel *)self)->unk1A8C = 9;
             } else {
-                *(s32 *)(self + 0x1A8C) = *(s16 *)(self + 0x1A86) + *(s16 *)(self + 0x1A88) * 3;
+                ((EditZonePanel *)self)->unk1A8C = ((EditZonePanel *)self)->unk1A86 + ((EditZonePanel *)self)->unk1A88 * 3;
             }
         } else {
-            *(s16 *)(self + 0x1A86) = 0;
-            *(s32 *)(self + 0x1A8C) = *(s16 *)(self + 0x1A88) * 3;
+            ((EditZonePanel *)self)->unk1A86 = 0;
+            ((EditZonePanel *)self)->unk1A8C = ((EditZonePanel *)self)->unk1A88 * 3;
         }
         Sound_PlayEffect(((void *(*)(void))Engine_GetSound)(), 0x1000);
     } else if (Input_IsAcceptPressed(0) != 0) {
         Sound_PlayEffect(((void *(*)(void))Engine_GetSound)(), 0x1001);
-        if (*(s32 *)(self + 0x1A8C) < 9) {
-            s16 *c = &((s16 *)(self + 0x1A74))[*(s32 *)(self + 0x1A8C)];
+        if (((EditZonePanel *)self)->unk1A8C < 9) {
+            s16 *c = &((s16 *)(self + 0x1A74))[((EditZonePanel *)self)->unk1A8C];
             if (++*c > 1) {
                 *c = -1;
             }
-            *(s32 *)(self + 0x1A90) = -1;
+            ((EditZonePanel *)self)->unk1A90 = -1;
         } else {
             return 1;
         }
@@ -4429,8 +4464,8 @@ s32 EditZonePanel_UpdateInput(u8 *self) {
         Sound_PlayEffect(((void *(*)(void))Engine_GetSound)(), 0x1002);
         return -1;
     }
-    if (*(s32 *)(self + 0x1A8C) != *(s32 *)(self + 0x1A90)) {
-        *(s32 *)(self + 0x1A90) = *(s32 *)(self + 0x1A8C);
+    if (((EditZonePanel *)self)->unk1A8C != ((EditZonePanel *)self)->unk1A90) {
+        ((EditZonePanel *)self)->unk1A90 = ((EditZonePanel *)self)->unk1A8C;
         EditZonePanel_Draw((ZonePanel_4F14F8 *)self);
     }
     return 0;

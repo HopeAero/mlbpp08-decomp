@@ -32,6 +32,43 @@
 #include "engine/system/task.h"
 #include "game/edit/looks_editor.h"
 #include "game/screen.h"
+#include "game/success/success_end_menu_data.h"
+
+/* Success Model: 0x6540 bytes. */
+typedef struct SuccessModel {
+    u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ s32 unk3C;
+    /* 0040 */ u8 *unk40;
+    u8 pad44[0x6490];
+    /* 64D4 */ s32 unk64D4;
+    /* 64D8 */ s8 unk64D8;
+    /* 64D9 */ u8 unk64D9;
+    /* 64DA */ s8 unk64DA;
+    /* 64DB */ u8 unk64DB;
+    /* 64DC */ u8 unk64DC;
+    /* 64DD */ u8 unk64DD;
+    /* 64DE */ s8 unk64DE;
+    /* 64DF */ u8 unk64DF;
+    /* 64E0 */ u8 unk64E0;
+    /* 64E1 */ u8 unk64E1;
+    /* 64E2 */ u8 unk64E2;
+    /* 64E3 */ u8 unk64E3;
+    /* 64E4 */ u16 unk64E4;
+    /* 64E6 */ u16 unk64E6;
+    /* 64E8 */ u8 unk64E8;
+    /* 64E9 */ u8 unk64E9;
+    /* 64EA */ u8 unk64EA;
+    /* 64EB */ u8 unk64EB;
+    /* 64EC */ u8 unk64EC;
+    u8 pad64ED[0x7];
+    /* 64F4 */ s8 unk64F4;
+    u8 pad64F5[0x3];
+    /* 64F8 */ f32 unk64F8;
+    u8 pad64FC[0x10];
+    /* 650C */ s32 unk650C;
+    u8 pad6510[0x30];
+} SuccessModel;
 extern void SuccessModel_ReadLooks(u8 *);
 extern void SuccessModel_RunLoading(void *);
 extern void SuccessModel_Build(u8 *);
@@ -680,53 +717,53 @@ extern s32 MotionFiles_CreateMemory(void *, s32, s32, s32);
 /* Takes the looks of the player and corrects the ones out of range. */
 void SuccessModel_ReadLooks(u8 *arg0) {
     s32 i;
-    *(s32 *)(arg0 + 0x64D4) = *(s32 *)(*(u8 **)(arg0 + 0x40) + 0xE0);
-    if (*(s32 *)(arg0 + 0x64D4) >= 0xF7) {
-        *(s32 *)(arg0 + 0x64D4) = 0xF6;
+    ((SuccessModel *)arg0)->unk64D4 = *(s32 *)(((SuccessModel *)arg0)->unk40 + 0xE0);
+    if (((SuccessModel *)arg0)->unk64D4 >= 0xF7) {
+        ((SuccessModel *)arg0)->unk64D4 = 0xF6;
     }
-    *(s8 *)(arg0 + 0x64D8) = (*(u8 **)(arg0 + 0x40))[0xD6] - 1;
-    if ((u8)(arg0[0x64D8] + 1) > 0x15) {
-        *(s8 *)(arg0 + 0x64D8) = -1;
+    ((SuccessModel *)arg0)->unk64D8 = (((SuccessModel *)arg0)->unk40)[0xD6] - 1;
+    if ((u8)((u8)((SuccessModel *)arg0)->unk64D8 + 1) > 0x15) {
+        ((SuccessModel *)arg0)->unk64D8 = -1;
     }
-    arg0[0x64D9] = (*(u8 **)(arg0 + 0x40))[0xD7];
-    if (arg0[0x64D9] > 0xD) {
-        arg0[0x64D9] = 0;
+    ((SuccessModel *)arg0)->unk64D9 = (((SuccessModel *)arg0)->unk40)[0xD7];
+    if (((SuccessModel *)arg0)->unk64D9 > 0xD) {
+        ((SuccessModel *)arg0)->unk64D9 = 0;
     }
-    *(s8 *)(arg0 + 0x64DA) = (*(u8 **)(arg0 + 0x40))[0xD8] - 1;
-    if ((u8)(arg0[0x64DA] + 1) > 0x1C) {
-        *(s8 *)(arg0 + 0x64DA) = -1;
+    ((SuccessModel *)arg0)->unk64DA = (((SuccessModel *)arg0)->unk40)[0xD8] - 1;
+    if ((u8)((u8)((SuccessModel *)arg0)->unk64DA + 1) > 0x1C) {
+        ((SuccessModel *)arg0)->unk64DA = -1;
     }
-    arg0[0x64DB] = (*(u8 **)(arg0 + 0x40))[0xD9];
-    if (arg0[0x64DB] > 0xD) {
-        arg0[0x64DB] = 0;
+    ((SuccessModel *)arg0)->unk64DB = (((SuccessModel *)arg0)->unk40)[0xD9];
+    if (((SuccessModel *)arg0)->unk64DB > 0xD) {
+        ((SuccessModel *)arg0)->unk64DB = 0;
     }
-    *(s8 *)(arg0 + 0x64DE) = (*(u8 **)(arg0 + 0x40))[0xDC] - 1;
-    if ((u8)(arg0[0x64DE] + 1) > 0xE) {
-        *(s8 *)(arg0 + 0x64DE) = -1;
+    ((SuccessModel *)arg0)->unk64DE = (((SuccessModel *)arg0)->unk40)[0xDC] - 1;
+    if ((u8)((u8)((SuccessModel *)arg0)->unk64DE + 1) > 0xE) {
+        ((SuccessModel *)arg0)->unk64DE = -1;
     }
-    arg0[0x64DF] = (*(u8 **)(arg0 + 0x40))[0xDD];
-    if (arg0[0x64DF] > 0xE) {
-        arg0[0x64DF] = 0;
+    ((SuccessModel *)arg0)->unk64DF = (((SuccessModel *)arg0)->unk40)[0xDD];
+    if (((SuccessModel *)arg0)->unk64DF > 0xE) {
+        ((SuccessModel *)arg0)->unk64DF = 0;
     }
-    arg0[0x64DC] = (*(u8 **)(arg0 + 0x40))[0xDA];
-    if (arg0[0x64DC] > 3) {
-        arg0[0x64DC] = 0;
+    ((SuccessModel *)arg0)->unk64DC = (((SuccessModel *)arg0)->unk40)[0xDA];
+    if (((SuccessModel *)arg0)->unk64DC > 3) {
+        ((SuccessModel *)arg0)->unk64DC = 0;
     }
-    arg0[0x64DD] = (*(u8 **)(arg0 + 0x40))[0xDB];
-    if (arg0[0x64DD] > 9) {
-        arg0[0x64DD] = 0;
+    ((SuccessModel *)arg0)->unk64DD = (((SuccessModel *)arg0)->unk40)[0xDB];
+    if (((SuccessModel *)arg0)->unk64DD > 9) {
+        ((SuccessModel *)arg0)->unk64DD = 0;
     }
-    arg0[0x64E0] = (*(u8 **)(arg0 + 0x40))[0x56];
-    arg0[0x64E1] = (*(u8 **)(arg0 + 0x40))[0x70];
-    arg0[0x64E2] = (*(u8 **)(arg0 + 0x40))[0x6F];
-    arg0[0x64E3] = (*(u8 **)(arg0 + 0x40))[0x62];
-    *(u16 *)(arg0 + 0x64E4) = *(u16 *)(*(u8 **)(arg0 + 0x40) + 0x5E);
-    *(u16 *)(arg0 + 0x64E6) = *(u16 *)(*(u8 **)(arg0 + 0x40) + 0x5C);
-    arg0[0x64E8] = (*(u8 **)(arg0 + 0x40))[0x54];
+    ((SuccessModel *)arg0)->unk64E0 = (((SuccessModel *)arg0)->unk40)[0x56];
+    ((SuccessModel *)arg0)->unk64E1 = (((SuccessModel *)arg0)->unk40)[0x70];
+    ((SuccessModel *)arg0)->unk64E2 = (((SuccessModel *)arg0)->unk40)[0x6F];
+    ((SuccessModel *)arg0)->unk64E3 = (((SuccessModel *)arg0)->unk40)[0x62];
+    ((SuccessModel *)arg0)->unk64E4 = *(u16 *)(((SuccessModel *)arg0)->unk40 + 0x5E);
+    ((SuccessModel *)arg0)->unk64E6 = *(u16 *)(((SuccessModel *)arg0)->unk40 + 0x5C);
+    ((SuccessModel *)arg0)->unk64E8 = (((SuccessModel *)arg0)->unk40)[0x54];
     ModelFiles_CreateMemory(ModelFiles_Get(), 2, 4);
     MotionFiles_CreateMemory(MotionFiles_Get(), 0, 1, 4);
-    *(s32 *)(arg0 + *(s32 *)(arg0 + 0x650C) * 4 + 0x6500) += 1;
-    for (i = *(s32 *)(arg0 + 0x650C) + 1; i < 3; i += 1) {
+    *(s32 *)(arg0 + ((SuccessModel *)arg0)->unk650C * 4 + 0x6500) += 1;
+    for (i = ((SuccessModel *)arg0)->unk650C + 1; i < 3; i += 1) {
         *(s32 *)(arg0 + i * 4 + 0x6500) = 0;
     }
 }
@@ -768,8 +805,8 @@ extern void Model_LoadFiles(void *, s32);
 void SuccessModel_LoadFiles(u8 *arg0) {
     s32 i;
     Model_LoadFiles(ModelFiles_Get(), 3);
-    *(s32 *)(arg0 + *(s32 *)(arg0 + 0x650C) * 4 + 0x6500) += 1;
-    for (i = *(s32 *)(arg0 + 0x650C) + 1; i < 3; i += 1) {
+    *(s32 *)(arg0 + ((SuccessModel *)arg0)->unk650C * 4 + 0x6500) += 1;
+    for (i = ((SuccessModel *)arg0)->unk650C + 1; i < 3; i += 1) {
         *(s32 *)(arg0 + i * 4 + 0x6500) = 0;
     }
 }
@@ -779,8 +816,8 @@ extern s32 ModelFiles_IsListReady(void *, s32);
 void SuccessModel_WaitFiles(u8 *arg0) {
     s32 i;
     if (ModelFiles_IsListReady(ModelFiles_Get(), 3)) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x650C) * 4 + 0x6500) += 1;
-        for (i = *(s32 *)(arg0 + 0x650C) + 1; i < 3; i += 1) {
+        *(s32 *)(arg0 + ((SuccessModel *)arg0)->unk650C * 4 + 0x6500) += 1;
+        for (i = ((SuccessModel *)arg0)->unk650C + 1; i < 3; i += 1) {
             *(s32 *)(arg0 + i * 4 + 0x6500) = 0;
         }
     }
@@ -877,11 +914,11 @@ extern "C" void SuccessModel_Build(u8 *arg0) {
     s32 i;
     s32 n;
 
-    *(f32 *)(arg0 + 0x64F8) = 30.0f;
-    Screen_AttachNode(arg0 + 0x50, (void *)(*(s32 *)(arg0 + 0x38)));
+    ((SuccessModel *)arg0)->unk64F8 = 30.0f;
+    Screen_AttachNode(arg0 + 0x50, (void *)(((SuccessModel *)arg0)->unk38));
     Screen_AttachNode(arg0 + 0x150, (void *)((arg0 + 0x50)));
     Camera_SetMode(arg0 + 0x150, 1);
-    Camera_SetEye(arg0 + 0x150, setVec1D2390(eye, sPlace1D2390[*(s32 *)(arg0 + 0x3C)][0], 2.0f + sPlace1D2390[*(s32 *)(arg0 + 0x3C)][1], 120.0f, 1.0f));
+    Camera_SetEye(arg0 + 0x150, setVec1D2390(eye, sPlace1D2390[((SuccessModel *)arg0)->unk3C][0], 2.0f + sPlace1D2390[((SuccessModel *)arg0)->unk3C][1], 120.0f, 1.0f));
     Camera_SetTarget(arg0 + 0x150, setVec1D2390(at, 0.0f, 10.0f, 0.0f, 1.0f));
     Camera_SetUp(arg0 + 0x150, setVec1D2390(up, 0.0f, 1.0f, 0.0f, 1.0f));
     Camera_SetFov(arg0 + 0x150, 0.38397247f);
@@ -900,41 +937,41 @@ extern "C" void SuccessModel_Build(u8 *arg0) {
 
     ((Actor1D2390 *)(arg0 + 0x1EE0))->vf58(arg0 + 0x550);
     Model_SetLoadsOwnFiles(arg0 + 0x1EE0, 1);
-    Model_SetPosition(arg0 + 0x1EE0, setVec1D2390(pos0, *(f32 *)(arg0 + 0x64F8) + sPlace1D2390[*(s32 *)(arg0 + 0x3C)][0], sPlace1D2390[*(s32 *)(arg0 + 0x3C)][1], 0.0f, 1.0f));
+    Model_SetPosition(arg0 + 0x1EE0, setVec1D2390(pos0, ((SuccessModel *)arg0)->unk64F8 + sPlace1D2390[((SuccessModel *)arg0)->unk3C][0], sPlace1D2390[((SuccessModel *)arg0)->unk3C][1], 0.0f, 1.0f));
     Model_SetFieldRole(arg0 + 0x1EE0, 1);
-    Model_SetSkinColor(arg0 + 0x1EE0, arg0[0x64E0]);
-    Model_SetFace(arg0 + 0x1EE0, *(s32 *)(arg0 + 0x64D4));
+    Model_SetSkinColor(arg0 + 0x1EE0, ((SuccessModel *)arg0)->unk64E0);
+    Model_SetFace(arg0 + 0x1EE0, ((SuccessModel *)arg0)->unk64D4);
     Model_SetExpression(arg0 + 0x1EE0, 0);
-    Model_SetHairStyle(arg0 + 0x1EE0, *(s8 *)(arg0 + 0x64D8));
+    Model_SetHairStyle(arg0 + 0x1EE0, ((SuccessModel *)arg0)->unk64D8);
     Model_SetHairColor(arg0 + 0x1EE0, *(s8 *)(arg0 + 0x64D9));
-    Model_SetBeard(arg0 + 0x1EE0, *(s8 *)(arg0 + 0x64DA));
+    Model_SetBeard(arg0 + 0x1EE0, ((SuccessModel *)arg0)->unk64DA);
     Model_SetBeardColor(arg0 + 0x1EE0, *(s8 *)(arg0 + 0x64DB));
-    Model_SetGlasses(arg0 + 0x1EE0, *(s8 *)(arg0 + 0x64DE));
+    Model_SetGlasses(arg0 + 0x1EE0, ((SuccessModel *)arg0)->unk64DE);
     Model_SetGlassesColor(arg0 + 0x1EE0, *(s8 *)(arg0 + 0x64DF));
     Model_SetEarringSide(arg0 + 0x1EE0, *(s8 *)(arg0 + 0x64DC));
     Model_SetEarringColor(arg0 + 0x1EE0, *(s8 *)(arg0 + 0x64DD));
 
     ((Actor1D2390 *)(arg0 + 0x4170))->vf58(arg0 + 0x550);
     Model_SetLoadsOwnFiles(arg0 + 0x4170, 1);
-    Model_SetPosition(arg0 + 0x4170, setVec1D2390(pos1, *(f32 *)(arg0 + 0x64F8) + sPlace1D2390[*(s32 *)(arg0 + 0x3C)][0], sPlace1D2390[*(s32 *)(arg0 + 0x3C)][1], 0.0f, 1.0f));
+    Model_SetPosition(arg0 + 0x4170, setVec1D2390(pos1, ((SuccessModel *)arg0)->unk64F8 + sPlace1D2390[((SuccessModel *)arg0)->unk3C][0], sPlace1D2390[((SuccessModel *)arg0)->unk3C][1], 0.0f, 1.0f));
     Model_SetFieldRole(arg0 + 0x4170, 2);
-    Model_SetSkinColor(arg0 + 0x4170, arg0[0x64E0]);
-    Model_SetFace(arg0 + 0x4170, *(s32 *)(arg0 + 0x64D4));
+    Model_SetSkinColor(arg0 + 0x4170, ((SuccessModel *)arg0)->unk64E0);
+    Model_SetFace(arg0 + 0x4170, ((SuccessModel *)arg0)->unk64D4);
     Model_SetExpression(arg0 + 0x4170, 0);
-    Model_SetHairStyle(arg0 + 0x4170, *(s8 *)(arg0 + 0x64D8));
+    Model_SetHairStyle(arg0 + 0x4170, ((SuccessModel *)arg0)->unk64D8);
     Model_SetHairColor(arg0 + 0x4170, *(s8 *)(arg0 + 0x64D9));
-    Model_SetBeard(arg0 + 0x4170, *(s8 *)(arg0 + 0x64DA));
+    Model_SetBeard(arg0 + 0x4170, ((SuccessModel *)arg0)->unk64DA);
     Model_SetBeardColor(arg0 + 0x4170, *(s8 *)(arg0 + 0x64DB));
-    Model_SetGlasses(arg0 + 0x4170, *(s8 *)(arg0 + 0x64DE));
+    Model_SetGlasses(arg0 + 0x4170, ((SuccessModel *)arg0)->unk64DE);
     Model_SetGlassesColor(arg0 + 0x4170, *(s8 *)(arg0 + 0x64DF));
     Model_SetEarringSide(arg0 + 0x4170, *(s8 *)(arg0 + 0x64DC));
     Model_SetEarringColor(arg0 + 0x4170, *(s8 *)(arg0 + 0x64DD));
 
-    if (*(s32 *)(arg0 + 0x3C) == 0) {
+    if (((SuccessModel *)arg0)->unk3C == 0) {
         Model_SetUniform(arg0 + 0x1EE0, Uniform_GetSuccessUniform(5, 0));
         Model_SetUniform(arg0 + 0x4170, Uniform_GetSuccessUniform(5, 0));
     } else {
-        n = arg0[0x64E8] - 1;
+        n = ((SuccessModel *)arg0)->unk64E8 - 1;
         if (n < 0 || n >= 30) {
             n = 0;
         }
@@ -942,46 +979,46 @@ extern "C" void SuccessModel_Build(u8 *arg0) {
         Model_SetUniform(arg0 + 0x4170, Uniform_GetClubUniform(sNumber1D2390[n], 0));
     }
 
-    arg0[0x64E9] = (*(u8 **)(arg0 + 0x40))[0x5A];
-    if (arg0[0x64E9] >= 11) {
-        arg0[0x64E9] = 0;
+    ((SuccessModel *)arg0)->unk64E9 = (((SuccessModel *)arg0)->unk40)[0x5A];
+    if (((SuccessModel *)arg0)->unk64E9 >= 11) {
+        ((SuccessModel *)arg0)->unk64E9 = 0;
     }
-    Model_SetAccessory2(arg0 + 0x1EE0, arg0[0x64E9]);
-    Model_SetAccessory2(arg0 + 0x4170, arg0[0x64E9]);
-    arg0[0x64EA] = (*(u8 **)(arg0 + 0x40))[0x59];
-    if (arg0[0x64EA] >= 11) {
-        arg0[0x64EA] = 0;
+    Model_SetAccessory2(arg0 + 0x1EE0, ((SuccessModel *)arg0)->unk64E9);
+    Model_SetAccessory2(arg0 + 0x4170, ((SuccessModel *)arg0)->unk64E9);
+    ((SuccessModel *)arg0)->unk64EA = (((SuccessModel *)arg0)->unk40)[0x59];
+    if (((SuccessModel *)arg0)->unk64EA >= 11) {
+        ((SuccessModel *)arg0)->unk64EA = 0;
     }
-    Model_SetAccessory1(arg0 + 0x1EE0, arg0[0x64EA]);
-    Model_SetAccessory1(arg0 + 0x4170, arg0[0x64EA]);
-    arg0[0x64EB] = (*(u8 **)(arg0 + 0x40))[0x57];
-    if (arg0[0x64EB] >= 13) {
-        arg0[0x64EB] = 0;
+    Model_SetAccessory1(arg0 + 0x1EE0, ((SuccessModel *)arg0)->unk64EA);
+    Model_SetAccessory1(arg0 + 0x4170, ((SuccessModel *)arg0)->unk64EA);
+    ((SuccessModel *)arg0)->unk64EB = (((SuccessModel *)arg0)->unk40)[0x57];
+    if (((SuccessModel *)arg0)->unk64EB >= 13) {
+        ((SuccessModel *)arg0)->unk64EB = 0;
     }
-    MenuBatterModel_SetBatType(arg0 + 0x1EE0, arg0[0x64EB]);
-    arg0[0x64EC] = (*(u8 **)(arg0 + 0x40))[0x58];
-    if (arg0[0x64EC] >= 7) {
-        arg0[0x64EC] = 0;
+    MenuBatterModel_SetBatType(arg0 + 0x1EE0, ((SuccessModel *)arg0)->unk64EB);
+    ((SuccessModel *)arg0)->unk64EC = (((SuccessModel *)arg0)->unk40)[0x58];
+    if (((SuccessModel *)arg0)->unk64EC >= 7) {
+        ((SuccessModel *)arg0)->unk64EC = 0;
     }
-    Model_SetGloveColor(arg0 + 0x4170, arg0[0x64EC]);
+    Model_SetGloveColor(arg0 + 0x4170, ((SuccessModel *)arg0)->unk64EC);
     MenuBatterAnim_SetModel(arg0 + 0x6400, arg0 + 0x1EE0);
     MenuPitcherAnim_SetModel(arg0 + 0x6468, arg0 + 0x4170);
 
-    ((Actor1D2390 *)(arg0 + 0x1EE0))->vf44(sPlace1D2390[*(s32 *)(arg0 + 0x3C)][1] - 0.2f);
+    ((Actor1D2390 *)(arg0 + 0x1EE0))->vf44(sPlace1D2390[((SuccessModel *)arg0)->unk3C][1] - 0.2f);
     ((Actor1D2390 *)(arg0 + 0x1EE0))->vf4C(setVec1D2390(rot0, 0.0f, -0.01f, 0.013f, 1.0f));
-    if (!(arg0[0x64E1] & 1)) {
+    if (!(((SuccessModel *)arg0)->unk64E1 & 1)) {
         Anim_SetMoverMirrored(arg0 + 0x6400, 0);
         MenuBatterModel_SetSide(arg0 + 0x1EE0, 0);
     } else {
         Anim_SetMoverMirrored(arg0 + 0x6400, 1);
         MenuBatterModel_SetSide(arg0 + 0x1EE0, 1);
     }
-    if (*(u16 *)(arg0 + 0x64E6) >= 0x75) {
-        *(u16 *)(arg0 + 0x64E6) = 0;
+    if (((SuccessModel *)arg0)->unk64E6 >= 0x75) {
+        ((SuccessModel *)arg0)->unk64E6 = 0;
     }
-    MenuBatterAnim_SetForm(arg0 + 0x6400, *(u16 *)(arg0 + 0x64E6), 0);
+    MenuBatterAnim_SetForm(arg0 + 0x6400, ((SuccessModel *)arg0)->unk64E6, 0);
     MenuBatterAnim_StartDemo(arg0 + 0x6400);
-    if (arg0[0x64E3] == 1) {
+    if (((SuccessModel *)arg0)->unk64E3 == 1) {
         n = 0;
     } else {
         n = 1;
@@ -989,21 +1026,21 @@ extern "C" void SuccessModel_Build(u8 *arg0) {
     ((Actor1D2390 *)(arg0 + 0x1EE0))->vf10(n);
     ((Actor1D2390 *)(arg0 + 0x1EE0))->vf50(n);
 
-    ((Actor1D2390 *)(arg0 + 0x4170))->vf44(sPlace1D2390[*(s32 *)(arg0 + 0x3C)][1] - 0.2f);
+    ((Actor1D2390 *)(arg0 + 0x4170))->vf44(sPlace1D2390[((SuccessModel *)arg0)->unk3C][1] - 0.2f);
     ((Actor1D2390 *)(arg0 + 0x4170))->vf4C(setVec1D2390(rot1, 0.0f, -0.01f, 0.018f, 1.0f));
-    if (arg0[0x64E2] == 0) {
+    if (((SuccessModel *)arg0)->unk64E2 == 0) {
         Anim_SetMoverMirrored(arg0 + 0x6468, 0);
         MenuBatterModel_SetSide(arg0 + 0x4170, 0);
     } else {
         Anim_SetMoverMirrored(arg0 + 0x6468, 1);
         MenuBatterModel_SetSide(arg0 + 0x4170, 1);
     }
-    if (*(u16 *)(arg0 + 0x64E4) >= 0x7F) {
-        *(u16 *)(arg0 + 0x64E4) = 0;
+    if (((SuccessModel *)arg0)->unk64E4 >= 0x7F) {
+        ((SuccessModel *)arg0)->unk64E4 = 0;
     }
-    MenuPitcherAnim_SetForm(arg0 + 0x6468, *(u16 *)(arg0 + 0x64E4), 0);
+    MenuPitcherAnim_SetForm(arg0 + 0x6468, ((SuccessModel *)arg0)->unk64E4, 0);
     MenuPitcherAnim_StartDemo(arg0 + 0x6468);
-    if (arg0[0x64E3] == 1) {
+    if (((SuccessModel *)arg0)->unk64E3 == 1) {
         n = 1;
     } else {
         n = 0;
@@ -1011,8 +1048,8 @@ extern "C" void SuccessModel_Build(u8 *arg0) {
     ((Actor1D2390 *)(arg0 + 0x4170))->vf10(n);
     ((Actor1D2390 *)(arg0 + 0x4170))->vf50(n);
 
-    *(s32 *)(arg0 + *(s32 *)(arg0 + 0x650C) * 4 + 0x6500) += 1;
-    for (i = *(s32 *)(arg0 + 0x650C) + 1; i < 3; i += 1) {
+    *(s32 *)(arg0 + ((SuccessModel *)arg0)->unk650C * 4 + 0x6500) += 1;
+    for (i = ((SuccessModel *)arg0)->unk650C + 1; i < 3; i += 1) {
         *(s32 *)(arg0 + i * 4 + 0x6500) = 0;
     }
 }
@@ -1026,8 +1063,8 @@ void SuccessModel_WaitReady(u8 *arg0) {
     if (Model_IsFaceSet(arg0 + 0x1EE0) != 0 && Model_IsUniformSet(arg0 + 0x1EE0) != 0
         && Model_IsFaceSet(arg0 + 0x4170) != 0 && Model_IsUniformSet(arg0 + 0x4170) != 0
         && MenuBatterAnim_IsLoaded(arg0 + 0x6400) != 0 && MenuPitcherAnim_IsLoaded(arg0 + 0x6468) != 0) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x650C) * 4 + 0x6500) += 1;
-        for (i = *(s32 *)(arg0 + 0x650C) + 1; i < 3; i += 1) {
+        *(s32 *)(arg0 + ((SuccessModel *)arg0)->unk650C * 4 + 0x6500) += 1;
+        for (i = ((SuccessModel *)arg0)->unk650C + 1; i < 3; i += 1) {
             *(s32 *)(arg0 + i * 4 + 0x6500) = 0;
         }
     }
@@ -1049,10 +1086,10 @@ extern "C" void SuccessModel_Refresh(u8 *arg0) {
     u8 number;
     u8 color;
 
-    if (*(s8 *)(arg0 + 0x64F4) < 10) {
-        *(s8 *)(arg0 + 0x64F4) += 1;
+    if (((SuccessModel *)arg0)->unk64F4 < 10) {
+        ((SuccessModel *)arg0)->unk64F4 += 1;
     }
-    p = *(u8 **)(arg0 + 0x40);
+    p = ((SuccessModel *)arg0)->unk40;
     color = p[0x56];
     ball = *(u16 *)(p + 0x5E);
     bat = *(u16 *)(p + 0x5C);
@@ -1061,16 +1098,16 @@ extern "C" void SuccessModel_Refresh(u8 *arg0) {
     view = p[0x62];
     number = p[0x54];
 
-    if (arg0[0x64E0] != color) {
+    if (((SuccessModel *)arg0)->unk64E0 != color) {
         u8 c;
-        arg0[0x64E0] = color;
+        ((SuccessModel *)arg0)->unk64E0 = color;
         c = color % 6;
         Model_SetSkinColor(arg0 + 0x1EE0, c);
         Model_SetSkinColor(arg0 + 0x4170, c);
     }
-    if (arg0[0x64E8] != number) {
-        arg0[0x64E8] = number;
-        if (*(s32 *)(arg0 + 0x3C) == 0) {
+    if (((SuccessModel *)arg0)->unk64E8 != number) {
+        ((SuccessModel *)arg0)->unk64E8 = number;
+        if (((SuccessModel *)arg0)->unk3C == 0) {
             Model_SetUniform(arg0 + 0x1EE0, Uniform_GetSuccessUniform(5, 0));
             Model_SetUniform(arg0 + 0x4170, Uniform_GetSuccessUniform(5, 0));
         } else {
@@ -1083,24 +1120,24 @@ extern "C" void SuccessModel_Refresh(u8 *arg0) {
             Model_SetUniform(arg0 + 0x4170, Uniform_GetClubUniform(number, 0));
         }
     }
-    if (arg0[0x64E3] != view) {
+    if (((SuccessModel *)arg0)->unk64E3 != view) {
         if (view == 1) {
             MenuPitcherAnim_StartDemo(arg0 + 0x6468);
             ((Actor1D2390 *)(arg0 + 0x1EE0))->vf10(0);
             ((Actor1D2390 *)(arg0 + 0x1EE0))->vf50(0);
             ((Actor1D2390 *)(arg0 + 0x4170))->vf10(1);
             ((Actor1D2390 *)(arg0 + 0x4170))->vf50(1);
-        } else if (arg0[0x64E3] == 1) {
+        } else if (((SuccessModel *)arg0)->unk64E3 == 1) {
             MenuBatterAnim_StartDemo(arg0 + 0x6400);
             ((Actor1D2390 *)(arg0 + 0x1EE0))->vf10(1);
             ((Actor1D2390 *)(arg0 + 0x1EE0))->vf50(1);
             ((Actor1D2390 *)(arg0 + 0x4170))->vf10(0);
             ((Actor1D2390 *)(arg0 + 0x4170))->vf50(0);
         }
-        arg0[0x64E3] = view;
+        ((SuccessModel *)arg0)->unk64E3 = view;
     }
-    if (*(s32 *)(arg0 + 0x3C) == 1) {
-        u8 *q = *(u8 **)(arg0 + 0x40);
+    if (((SuccessModel *)arg0)->unk3C == 1) {
+        u8 *q = ((SuccessModel *)arg0)->unk40;
         s32 a;
         s32 b;
         s32 c;
@@ -1121,29 +1158,29 @@ extern "C" void SuccessModel_Refresh(u8 *arg0) {
         if (q[0x58] >= 7) {
             d = 0;
         }
-        if (arg0[0x64E9] != (u8)a) {
-            arg0[0x64E9] = a;
+        if (((SuccessModel *)arg0)->unk64E9 != (u8)a) {
+            ((SuccessModel *)arg0)->unk64E9 = a;
             Model_SetAccessory2(arg0 + 0x1EE0, (u8)a);
             Model_SetAccessory2(arg0 + 0x4170, (u8)a);
         }
-        if (arg0[0x64EA] != (u8)b) {
-            arg0[0x64EA] = b;
+        if (((SuccessModel *)arg0)->unk64EA != (u8)b) {
+            ((SuccessModel *)arg0)->unk64EA = b;
             Model_SetAccessory1(arg0 + 0x1EE0, (u8)b);
             Model_SetAccessory1(arg0 + 0x4170, (u8)b);
         }
-        if (arg0[0x64EB] != (u8)c) {
-            arg0[0x64EB] = c;
+        if (((SuccessModel *)arg0)->unk64EB != (u8)c) {
+            ((SuccessModel *)arg0)->unk64EB = c;
             MenuBatterModel_SetBatType(arg0 + 0x1EE0, (u8)c);
         }
-        if (arg0[0x64EC] != (u8)d) {
-            arg0[0x64EC] = d;
+        if (((SuccessModel *)arg0)->unk64EC != (u8)d) {
+            ((SuccessModel *)arg0)->unk64EC = d;
             Model_SetGloveColor(arg0 + 0x4170, (u8)d);
         }
     }
     if (view != 1) {
         MenuBatterAnim_Update(arg0 + 0x6400);
         if (MenuBatterAnim_IsDemoOver(arg0 + 0x6400) != 0) {
-            if (arg0[0x64E1] == 2) {
+            if (((SuccessModel *)arg0)->unk64E1 == 2) {
                 if (Anim_IsMoverMirrored(arg0 + 0x6400) == 0) {
                     Anim_SetMoverMirrored(arg0 + 0x6400, 1);
                     MenuBatterModel_SetSide(arg0 + 0x1EE0, 1);
@@ -1155,8 +1192,8 @@ extern "C" void SuccessModel_Refresh(u8 *arg0) {
             }
             MenuBatterAnim_RepeatFromStance(arg0 + 0x6400);
         }
-        if (arg0[0x64E1] != throws) {
-            arg0[0x64E1] = throws;
+        if (((SuccessModel *)arg0)->unk64E1 != throws) {
+            ((SuccessModel *)arg0)->unk64E1 = throws;
             if (throws != 2) {
                 if (throws == 0) {
                     Anim_SetMoverMirrored(arg0 + 0x6400, 0);
@@ -1168,8 +1205,8 @@ extern "C" void SuccessModel_Refresh(u8 *arg0) {
                 MenuBatterAnim_RepeatOtherSide(arg0 + 0x6400);
             }
         }
-        if (*(u16 *)(arg0 + 0x64E6) != bat) {
-            *(u16 *)(arg0 + 0x64E6) = bat;
+        if (((SuccessModel *)arg0)->unk64E6 != bat) {
+            ((SuccessModel *)arg0)->unk64E6 = bat;
             bat = checkNo1D2DD4(bat, 0x75);
             MenuBatterAnim_SetForm(arg0 + 0x6400, bat, 0);
             MenuBatterAnim_StartDemo(arg0 + 0x6400);
@@ -1179,8 +1216,8 @@ extern "C" void SuccessModel_Refresh(u8 *arg0) {
         if (MenuPitcherAnim_IsDemoOver(arg0 + 0x6468) != 0) {
             MenuPitcherAnim_StartDemo(arg0 + 0x6468);
         }
-        if (arg0[0x64E2] != bats) {
-            arg0[0x64E2] = bats;
+        if (((SuccessModel *)arg0)->unk64E2 != bats) {
+            ((SuccessModel *)arg0)->unk64E2 = bats;
             if (bats == 0) {
                 Anim_SetMoverMirrored(arg0 + 0x6468, 0);
                 MenuBatterModel_SetSide(arg0 + 0x4170, 0);
@@ -1190,8 +1227,8 @@ extern "C" void SuccessModel_Refresh(u8 *arg0) {
             }
             MenuPitcherAnim_StartDemo(arg0 + 0x6468);
         }
-        if (*(u16 *)(arg0 + 0x64E4) != ball) {
-            *(u16 *)(arg0 + 0x64E4) = ball;
+        if (((SuccessModel *)arg0)->unk64E4 != ball) {
+            ((SuccessModel *)arg0)->unk64E4 = ball;
             ball = checkNo1D2DD4(ball, 0x7F);
             MenuPitcherAnim_SetForm(arg0 + 0x6468, ball, 0);
             MenuPitcherAnim_StartDemo(arg0 + 0x6468);
@@ -1217,9 +1254,9 @@ extern "C" void SuccessModel_SetSlide(u8 *arg0, s32 arg1) {
     f32 pos0[4] __attribute__((aligned(16)));
     f32 pos1[4] __attribute__((aligned(16)));
 
-    *(f32 *)(arg0 + 0x64F8) = (30.0f * (f32)arg1) / 256.0f;
-    Model_SetPosition(arg0 + 0x1EE0, setVec1D2390(pos0, *(f32 *)(arg0 + 0x64F8) + sPlace1D2390[*(s32 *)(arg0 + 0x3C)][0], sPlace1D2390[*(s32 *)(arg0 + 0x3C)][1], 0.0f, 1.0f));
-    Model_SetPosition(arg0 + 0x4170, setVec1D2390(pos1, *(f32 *)(arg0 + 0x64F8) + sPlace1D2390[*(s32 *)(arg0 + 0x3C)][0], sPlace1D2390[*(s32 *)(arg0 + 0x3C)][1], 0.0f, 1.0f));
+    ((SuccessModel *)arg0)->unk64F8 = (30.0f * (f32)arg1) / 256.0f;
+    Model_SetPosition(arg0 + 0x1EE0, setVec1D2390(pos0, ((SuccessModel *)arg0)->unk64F8 + sPlace1D2390[((SuccessModel *)arg0)->unk3C][0], sPlace1D2390[((SuccessModel *)arg0)->unk3C][1], 0.0f, 1.0f));
+    Model_SetPosition(arg0 + 0x4170, setVec1D2390(pos1, ((SuccessModel *)arg0)->unk64F8 + sPlace1D2390[((SuccessModel *)arg0)->unk3C][0], sPlace1D2390[((SuccessModel *)arg0)->unk3C][1], 0.0f, 1.0f));
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -1460,26 +1497,26 @@ void SuccessEndMenu_ForgetChild(void *arg0, void *arg1) {
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
         p = Task_GetCaller();
-        if (p == *(void **)((u8 *)arg0 + 0x10C)) {
-            *(void **)((u8 *)arg0 + 0x10C) = 0;
+        if (p == ((SuccessEndMenu *)arg0)->unk10C) {
+            ((SuccessEndMenu *)arg0)->unk10C = 0;
         }
-        if (p == *(void **)((u8 *)arg0 + 0x110)) {
-            *(void **)((u8 *)arg0 + 0x110) = 0;
+        if (p == ((SuccessEndMenu *)arg0)->unk110) {
+            ((SuccessEndMenu *)arg0)->unk110 = 0;
         }
-        if (p == *(void **)((u8 *)arg0 + 0x114)) {
-            *(void **)((u8 *)arg0 + 0x114) = 0;
+        if (p == ((SuccessEndMenu *)arg0)->unk114) {
+            ((SuccessEndMenu *)arg0)->unk114 = 0;
         }
-        if (p == *(void **)((u8 *)arg0 + 0x118)) {
-            *(void **)((u8 *)arg0 + 0x118) = 0;
+        if (p == ((SuccessEndMenu *)arg0)->unk118) {
+            ((SuccessEndMenu *)arg0)->unk118 = 0;
         }
-        if (p == *(void **)((u8 *)arg0 + 0x11C)) {
-            *(void **)((u8 *)arg0 + 0x11C) = 0;
+        if (p == ((SuccessEndMenu *)arg0)->unk11C) {
+            ((SuccessEndMenu *)arg0)->unk11C = 0;
         }
-        if (p == *(void **)((u8 *)arg0 + 0x60)) {
-            *(void **)((u8 *)arg0 + 0x60) = 0;
+        if (p == ((SuccessEndMenu *)arg0)->unk60) {
+            ((SuccessEndMenu *)arg0)->unk60 = 0;
         }
-        if (p == *(void **)((u8 *)arg0 + 0x124)) {
-            *(void **)((u8 *)arg0 + 0x124) = 0;
+        if (p == ((SuccessEndMenu *)arg0)->unk124) {
+            ((SuccessEndMenu *)arg0)->unk124 = 0;
         }
     }
     UpdateTask_OnMessage(arg0, arg1);
@@ -1535,7 +1572,7 @@ s32 SuccessEndMenu_StartEntry(void *arg0) {
         return 0;
     }
     SuccessEndMenu_Build(arg0, 0);
-    M2C_FIELD(arg0, void **, 0x60) = SuccessModel_Open(arg0, M2C_FIELD(arg0, s32 *, 0x68), 1, lbl_1_bss_BA58);
+    ((SuccessEndMenu *)arg0)->unk60 = SuccessModel_Open(arg0, ((SuccessEndMenu *)arg0)->unk68, 1, lbl_1_bss_BA58);
     SuccessEndMenu_Slide(arg0, 1);
     Sound_Post(0x3C58);
     return 1;
@@ -1544,7 +1581,7 @@ s32 SuccessEndMenu_StartEntry(void *arg0) {
 /* Waits until the model is ready and the menu has come in. */
 s32 SuccessEndMenu_WaitEntry(void *arg0) {
     extern s32 SuccessModel_IsReady(void *);
-    if (M2C_FIELD(arg0, void **, 0x60) != 0 && SuccessModel_IsReady(M2C_FIELD(arg0, void **, 0x60)) == 0) {
+    if (((SuccessEndMenu *)arg0)->unk60 != 0 && SuccessModel_IsReady(((SuccessEndMenu *)arg0)->unk60) == 0) {
         return 0;
     }
     if (SuccessEndMenu_Slide(arg0, 0) == 0) {
@@ -1558,7 +1595,7 @@ extern void SuccessEndMenu_RunOption(void *);
 #pragma cplusplus on
 /* Runs the last menu or the option that is open. */
 extern "C" s32 SuccessEndMenu_UpdateUse(u8 *arg0) {
-    if ((s8)arg0[0x108] == 0) {
+    if ((s8)((SuccessEndMenu *)arg0)->unk108 == 0) {
         if (SuccessEndMenu_ReadButtons(arg0) != 0) {
             SuccessEndMenu_Slide(arg0, -1);
             return 1;
@@ -1566,7 +1603,7 @@ extern "C" s32 SuccessEndMenu_UpdateUse(u8 *arg0) {
         SuccessEndMenu_UpdateDigitCursor(arg0);
     } else {
         SuccessEndMenu_RunOption(arg0);
-        if ((s32)arg0[0x40] == 4) {
+        if ((s32)((SuccessEndMenu *)arg0)->unk40 == 4) {
             return 0;
         }
     }
@@ -1904,22 +1941,22 @@ void SuccessEndMenu_ChangeBirthday(s8 *arg0, s8 arg1) {
         s32 maxDay;
         arg0[0x147] += arg1;
         if (arg0[0x147] < 1) {
-            arg0[0x147] = 12;
+            ((SuccessEndMenu *)arg0)->unk147 = 12;
         } else if (arg0[0x147] > 12) {
-            arg0[0x147] = 1;
+            ((SuccessEndMenu *)arg0)->unk147 = 1;
         }
         maxDay = SuccessEndMenu_GetMonthDays(arg0);
         if (arg0[0x148] > maxDay) {
-            arg0[0x148] = maxDay;
+            ((SuccessEndMenu *)arg0)->unk148 = maxDay;
         }
     } else {
         s32 maxDay;
         arg0[0x148] += arg1;
         maxDay = SuccessEndMenu_GetMonthDays(arg0);
         if (arg0[0x148] < 1) {
-            arg0[0x148] = maxDay;
+            ((SuccessEndMenu *)arg0)->unk148 = maxDay;
         } else if (arg0[0x148] > maxDay) {
-            arg0[0x148] = 1;
+            ((SuccessEndMenu *)arg0)->unk148 = 1;
         }
     }
     SuccessEndMenu_DrawProfile(arg0);
@@ -1943,11 +1980,11 @@ void *lbl_1_data_48CC8[8] = {
 
 /* Tells how many days the month of the birthday has. */
 s32 SuccessEndMenu_GetMonthDays(void *arg0) {
-    switch (M2C_FIELD(arg0, s8 *, 0x147)) {
+    switch ((s8)((SuccessEndMenu *)arg0)->unk147) {
     case 1: case 3: case 5: case 7: case 8: case 10: case 12:
         return 0x1F;
     case 2:
-        if ((2007 - M2C_FIELD(arg0, s8 *, 0x146)) & 3) {
+        if ((2007 - ((SuccessEndMenu *)arg0)->unk146) & 3) {
             return 0x1C;
         }
         return 0x1D;
@@ -2077,8 +2114,8 @@ extern "C" s32 SuccessEndMenu_Select(void *arg0) {
 
 /* Goes back to the profile line before. */
 void SuccessEndMenu_GoBackField(void *arg0) {
-    if ((s32)M2C_FIELD(arg0, u8 *, 0x40) == 5 && M2C_FIELD(arg0, s8 *, 0x14C) != 0) {
-        M2C_FIELD(arg0, s8 *, 0x14C) -= 1;
+    if ((s32)((SuccessEndMenu *)arg0)->unk40 == 5 && ((SuccessEndMenu *)arg0)->unk14C != 0) {
+        ((SuccessEndMenu *)arg0)->unk14C -= 1;
         SuccessEndMenu_DrawProfile(arg0);
         Sound_Post(0x1002);
     }
@@ -2248,15 +2285,15 @@ s32 SuccessEndMenu_RunLooks(u8 *p) {
     void SuccessEndMenu_DestroyParts(void *);
     u8 buf[0xE4];
     s32 n;
-    switch (*(s8 *)(p + 0x109)) {
+    switch ((s8)((SuccessEndMenu *)p)->unk109) {
     case 0:
         SuccessEndMenu_Slide(p, -1);
-        p[0x109]++;
+        ((SuccessEndMenu *)p)->unk109++;
         break;
     case 1:
         if (SuccessEndMenu_Slide(p, 0) != 1u) {
-            if (*(void **)(p + 0x60) != 0) {
-                ((s32 (*)())Task_Kill)(*(void **)(p + 0x60));
+            if (((SuccessEndMenu *)p)->unk60 != 0) {
+                ((s32 (*)())Task_Kill)(((SuccessEndMenu *)p)->unk60);
                 *(s32 *)(p + 0x60) = 0;
             }
             ((s32 (*)())SuccessEndMenu_DestroyParts)(p);
@@ -2265,38 +2302,38 @@ s32 SuccessEndMenu_RunLooks(u8 *p) {
                 n = 0;
             }
             Player_SetFace(lbl_1_bss_BA58, n);
-            p[0x109]++;
+            ((SuccessEndMenu *)p)->unk109++;
         }
         break;
     case 2:
         *(s32 *)(p + 0x124) = ((s32 (*)())SuccessLooksEditor_Open)();
         ((s32 (*)())SuccessLooksEditor_LoadPlayer)(*(s32 *)(p + 0x124), lbl_1_bss_BA58);
-        p[0x109]++;
+        ((SuccessEndMenu *)p)->unk109++;
         break;
     case 3:
-        n = SuccessLooksEditor_GetResult(*(void **)(p + 0x124));
+        n = SuccessLooksEditor_GetResult(((SuccessEndMenu *)p)->unk124);
         if (n != 0) {
             if (n > 0) {
-                SuccessLooksEditor_CopyPlayer(buf, *(void **)(p + 0x124));
+                SuccessLooksEditor_CopyPlayer(buf, ((SuccessEndMenu *)p)->unk124);
                 memcpy(lbl_1_bss_BA58, buf, 0xE4);
                 ((s32 (*)())Player_Destroy)(buf, -1);
             }
-            if (*(void **)(p + 0x124) != 0) {
-                ((s32 (*)())Task_Kill)(*(void **)(p + 0x124));
+            if (((SuccessEndMenu *)p)->unk124 != 0) {
+                ((s32 (*)())Task_Kill)(((SuccessEndMenu *)p)->unk124);
                 *(s32 *)(p + 0x124) = 0;
             }
-            p[0x109]++;
+            ((SuccessEndMenu *)p)->unk109++;
         }
         break;
     case 4:
-        p[0x109]++;
+        ((SuccessEndMenu *)p)->unk109++;
         ((s32 (*)())SuccessEndMenu_Build)(p, 4);
-        *(s32 *)(p + 0x60) = ((s32 (*)())SuccessModel_Open)(p, *(s32 *)(p + 0x68), 1, lbl_1_bss_BA58);
+        *(s32 *)(p + 0x60) = ((s32 (*)())SuccessModel_Open)(p, ((SuccessEndMenu *)p)->unk68, 1, lbl_1_bss_BA58);
         SuccessEndMenu_Slide(p, 1);
-        p[0x109]++;
+        ((SuccessEndMenu *)p)->unk109++;
         break;
     case 6:
-        if (*(void **)(p + 0x60) != 0 && SuccessModel_IsReady(*(void **)(p + 0x60)) == 0) {
+        if (((SuccessEndMenu *)p)->unk60 != 0 && SuccessModel_IsReady(((SuccessEndMenu *)p)->unk60) == 0) {
             break;
         }
         return SuccessEndMenu_Slide(p, 0);

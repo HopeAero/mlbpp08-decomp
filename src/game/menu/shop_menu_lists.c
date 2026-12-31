@@ -12,6 +12,19 @@
 #include "engine/2d/palette_anim.h"
 #include "game/menu/shop_menu.h"
 #include "game/arrange/fielder_select_menu.h"
+#include "game/menu/card_list_data.h"
+
+/* Shop Row List: 0x10C bytes. */
+typedef struct ShopRowList {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    /* 00C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 014 */ void *unk14;
+    /* 018 */ void *unk18;
+    u8 pad1C[0xF0];
+} ShopRowList;
 
 void fn_1_6E0D08(void *, s32);
 extern void SaveJob_Write(void *);
@@ -297,11 +310,11 @@ extern "C" int ShopRowList_FreeBlocks(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((ShopRowList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((ShopRowList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((ShopRowList *)arg0)->unk4 = 0;
+    ((ShopRowList *)arg0)->unk8 = 1;
+    ((ShopRowList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -314,12 +327,12 @@ int ShopRowList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((ShopRowList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((ShopRowList *)arg0)->unk18 + 4) = node;
+    ((ShopRowList *)arg0)->unk18 = node;
+    ((ShopRowList *)arg0)->unk8 += 1;
+    ((ShopRowList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -360,11 +373,11 @@ extern "C" int CardList_FreeBlocks(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((CardList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((CardList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((CardList *)arg0)->unk4 = 0;
+    ((CardList *)arg0)->unk8 = 1;
+    ((CardList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -377,8 +390,8 @@ void *CardList_InitBlock(void *arg0) {
         CardEntry_Init(p);
         p += 8;
     } while (p < end);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((CardList *)arg0)->unk8 = (s32)arg0;
+    ((CardList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -414,9 +427,9 @@ public:
 };
 #pragma cplusplus reset
 void *ShopRowList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_164510);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((ShopRowList *)arg0)->vtable = ((u32 *)lbl_1_data_164510);
+    ((ShopRowList *)arg0)->unk8 = (s32)arg0;
+    ((ShopRowList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 

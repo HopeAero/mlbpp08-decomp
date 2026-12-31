@@ -23,6 +23,13 @@
 #include "game/menu/team_grid.h"
 #include "game/roster/packed_player.h"
 #include "game/ui/glyph_text.h"
+
+/* Standings Row: 0x120 bytes. */
+typedef struct StandingsRow {
+    u8 pad0[0xE8];
+    /* 0E8 */ void *unkE8;
+    u8 padEC[0x34];
+} StandingsRow;
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 /* Player record, word 0x5C: main fielding position (1 = pitcher). */
 static inline void SetPlayerPos(PlayerPos5C *player, u8 pos) {
@@ -794,9 +801,9 @@ extern "C" void StandingsRow_Build(S6068D8 *self, s32 a1, s32 a2) {
 extern "C" void Window_AddPictureArray(void *, s32, void *, s32, s32, s32);
 extern "C" void StandingsRow_BuildHeadings(u8 *arg0) {
     void *p = Window_New(arg0);
-    *(void **)(arg0 + 0xE8) = p;
+    ((StandingsRow *)arg0)->unkE8 = p;
     Pane_SetRoot(p, 0);
-    Window_AddPictureArray(*(void **)(arg0 + 0xE8), 0xD2F, titlePictures_154B10, 7, 0, 0);
+    Window_AddPictureArray(((StandingsRow *)arg0)->unkE8, 0xD2F, titlePictures_154B10, 7, 0, 0);
 }
 #pragma cplusplus on
 struct V606AEC { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };

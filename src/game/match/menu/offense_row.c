@@ -20,6 +20,14 @@
 #include "engine/2d/picture.h"
 #include "game/ui/batter_grade_row.h"
 
+/* Offense Row: 0x1F0 bytes. */
+typedef struct OffenseRow {
+    u8 pad0[0x1E0];
+    /* 1E0 */ void *playerRow;
+    /* 1E4 */ void *batterGradeRow;
+    u8 pad1E8[0x8];
+} OffenseRow;
+
 static inline s32 Lt251BD0(s32 a, s32 b) { return a < b + 8; }
 
 extern void *lbl_1_data_64738[];
@@ -184,11 +192,11 @@ extern "C" void OffenseRow_Build(u8 *arg0, s32 arg1) {
     if ((*(u32 *)Match_GetRules() >> 6) & 1) {
         kind = 5;
     }
-    *(void **)(arg0 + 0x1E0) = PlayerRow_New(arg0, arg1, kind, 1);
-    Pane_SetRoot(*(void **)(arg0 + 0x1E0), 0);
-    *(void **)(arg0 + 0x1E4) = BatterGradeRow_New(arg0, 0);
-    Pane_SetRoot(*(void **)(arg0 + 0x1E4), 0);
-    Pane_SetPosXY(*(void **)(arg0 + 0x1E4), x + dx, y);
+    ((OffenseRow *)arg0)->playerRow = PlayerRow_New(arg0, arg1, kind, 1);
+    Pane_SetRoot(((OffenseRow *)arg0)->playerRow, 0);
+    ((OffenseRow *)arg0)->batterGradeRow = BatterGradeRow_New(arg0, 0);
+    Pane_SetRoot(((OffenseRow *)arg0)->batterGradeRow, 0);
+    Pane_SetPosXY(((OffenseRow *)arg0)->batterGradeRow, x + dx, y);
 }
 #pragma cplusplus reset
 
@@ -230,9 +238,9 @@ struct Obj250538 {
 extern "C" Obj250538 *PlayerRow_GetPlate(void *);
 extern "C" void *PlayerRow_GetFormIcon(void *);
 extern "C" void OffenseRow_Fill(void *arg0, int arg1, int arg2, int arg3) {
-    PlayerRow_GetPlate(*(void **)((u8 *)arg0 + 0x1E0))->vf44(arg1);
-    FormIcon_SetPicture(PlayerRow_GetFormIcon(*(void **)((u8 *)arg0 + 0x1E0)), arg2);
-    BatterGradeRow_SetPlayer(*(void **)((u8 *)arg0 + 0x1E4), (void *)arg1, (void *)arg3);
+    PlayerRow_GetPlate(((OffenseRow *)arg0)->playerRow)->vf44(arg1);
+    FormIcon_SetPicture(PlayerRow_GetFormIcon(((OffenseRow *)arg0)->playerRow), arg2);
+    BatterGradeRow_SetPlayer(((OffenseRow *)arg0)->batterGradeRow, (void *)arg1, (void *)arg3);
 }
 #pragma cplusplus reset
 

@@ -14,6 +14,13 @@
 #include "engine/gfx/file_loader.h"
 #include "engine/gfx/render_state.h"
 #include "engine/system/engine.h"
+
+/* Loading Sign: 0xAC0 bytes. */
+typedef struct LoadingSign {
+    u8 pad0[0xA4];
+    /* 0A4 */ u8 unkA4;
+    u8 padA5[0xA1B];
+} LoadingSign;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -154,7 +161,7 @@ extern "C" void *LoadingSign_Destroy(u8 *arg0, s32 arg1) {
 
 void LoadingSign_Update(void *arg0) {
     void LoadingSign_Animate(void *);
-    if ((M2C_FIELD(arg0, u8 *, 0xA4) >> 6) & 1) {
+    if ((((LoadingSign *)arg0)->unkA4 >> 6) & 1) {
         LoadingSign_Animate(arg0);
     }
 }

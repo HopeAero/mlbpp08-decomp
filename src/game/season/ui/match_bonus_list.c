@@ -16,6 +16,18 @@
 #include "game/arrange/pitcher_role_menu.h"
 #include "game/life/life_stats_cells.h"
 #include "game/season/ui/season_change_gauge.h"
+
+/* Match Bonus List: 0xA90 bytes. */
+typedef struct MatchBonusList {
+    /* 000 */ void *vtable;
+    u8 pad4[0xA70];
+    /* A74 */ void *unkA74;
+    /* A78 */ void *unkA78;
+    /* A7C */ s32 unkA7C;
+    /* A80 */ s32 unkA80;
+    /* A84 */ s32 unkA84;
+    u8 padA88[0x8];
+} MatchBonusList;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -170,13 +182,13 @@ extern void *MatchBonusRowList_Create(void *);
 
 void *MatchBonusList_Create(void *arg0) {
     TabbedScrollList_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_160158);
+    ((MatchBonusList *)arg0)->vtable = ((u8 *)lbl_1_data_160158);
     MatchBonusRowList_Create((char *)arg0 + 0x954);
     M2C_FIELD(arg0, s32 *, 0xA74) = 0;
     M2C_FIELD(arg0, s32 *, 0xA78) = 0;
-    M2C_FIELD(arg0, s32 *, 0xA7C) = 0;
-    M2C_FIELD(arg0, s32 *, 0xA80) = 0;
-    M2C_FIELD(arg0, s32 *, 0xA84) = 0;
+    ((MatchBonusList *)arg0)->unkA7C = 0;
+    ((MatchBonusList *)arg0)->unkA80 = 0;
+    ((MatchBonusList *)arg0)->unkA84 = 0;
     return arg0;
 }
 
@@ -382,7 +394,7 @@ void MatchBonusList_ShowLevelChanges(u8 *arg0) {
             if (MatchBonusRow_IsLevelDown((u8 *)*MatchBonusRowIter_Get(it))) {
                 flag = 1;
             }
-            BonusMarkEffect_AddMark(*(void **)(arg0 + 0xA74), MatchBonusRow_GetVisibleMark((struct S6A5220 *)*MatchBonusRowIter_Get(it)), flag);
+            BonusMarkEffect_AddMark(((MatchBonusList *)arg0)->unkA74, MatchBonusRow_GetVisibleMark((struct S6A5220 *)*MatchBonusRowIter_Get(it)), flag);
             a = MatchBonusRow_GetLevelNumber((u8 *)*MatchBonusRowIter_Get(it), 0);
             b = MatchBonusRow_GetLevelNumber((u8 *)*MatchBonusRowIter_Get(it), 1);
             if (a) {
@@ -422,8 +434,8 @@ extern "C" void MatchBonusList_AttachRows(u8 *arg0) {
 #pragma cplusplus reset
 
 void MatchBonusList_StartEffects(void *arg0) {
-    BonusMarkEffect_Start(*(void **)((char *)arg0 + 0xA74));
-    BonusLevelFade_Start(*(void **)((char *)arg0 + 0xA78));
+    BonusMarkEffect_Start(((MatchBonusList *)arg0)->unkA74);
+    BonusLevelFade_Start(((MatchBonusList *)arg0)->unkA78);
 }
 
 extern void TabbedScrollList_Update(void *);
@@ -431,13 +443,13 @@ void MatchBonusList_Update(void *arg0) {
     if (MatchBonusRowList_GetSize((int *)((u8 *)arg0 + 0x954)) == 0) {
         return;
     }
-    if (((s32 (*)(void *))BonusMarkEffect_IsActive)(*(void **)((u8 *)arg0 + 0xA74)) != 0) {
-        BonusMarkEffect_Update(*(void **)((u8 *)arg0 + 0xA74));
+    if (((s32 (*)(void *))BonusMarkEffect_IsActive)(((MatchBonusList *)arg0)->unkA74) != 0) {
+        BonusMarkEffect_Update(((MatchBonusList *)arg0)->unkA74);
     }
-    if (BonusLevelFade_IsActive(*(void **)((u8 *)arg0 + 0xA78)) != 0) {
-        BonusLevelFade_Update(*(void **)((u8 *)arg0 + 0xA78));
-    } else if (((s32 (*)(void *))BonusMarkEffect_IsActive)(*(void **)((u8 *)arg0 + 0xA74)) == 0
-               || BonusMarkEffect_IsPulsing(*(void **)((u8 *)arg0 + 0xA74)) != 0) {
+    if (BonusLevelFade_IsActive(((MatchBonusList *)arg0)->unkA78) != 0) {
+        BonusLevelFade_Update(((MatchBonusList *)arg0)->unkA78);
+    } else if (((s32 (*)(void *))BonusMarkEffect_IsActive)(((MatchBonusList *)arg0)->unkA74) == 0
+               || BonusMarkEffect_IsPulsing(((MatchBonusList *)arg0)->unkA74) != 0) {
         TabbedScrollList_Update(arg0);
     }
 }

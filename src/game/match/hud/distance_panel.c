@@ -11,6 +11,20 @@
 #include "game/life/life_player.h"
 #include "game/roster/pitch_chart.h"
 #include "game/ui/number_text.h"
+
+/* Distance Panel: 0x400 bytes. */
+typedef struct DistancePanel {
+    /* 000 */ void *vtable;
+    u8 pad4[0xD8];
+    /* 0DC */ s16 unkDC;
+    u8 padDE[0x1E2];
+    /* 2C0 */ s32 unk2C0;
+    u8 pad2C4[0x128];
+    /* 3EC */ s32 unk3EC;
+    /* 3F0 */ s32 unk3F0;
+    /* 3F4 */ f32 unk3F4;
+    u8 pad3F8[0x8];
+} DistancePanel;
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -387,15 +401,15 @@ void *DistancePanel_New(void *arg0) {
 void *DistancePanel_Create(void *arg0) {
     extern void *lbl_1_data_AA80[];
     Pane_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_AA80);
-    M2C_FIELD(arg0, s16 *, 0xDC) = 0;
+    ((DistancePanel *)arg0)->vtable = ((u8 *)lbl_1_data_AA80);
+    ((DistancePanel *)arg0)->unkDC = 0;
     Pane_Create((u8 *)arg0 + 0xE0);
     Picture_Create((u8 *)arg0 + 0x1C0);
-    M2C_FIELD(arg0, s32 *, 0x2C0) = 0;
+    ((DistancePanel *)arg0)->unk2C0 = 0;
     Picture_Create((u8 *)arg0 + 0x2D0);
-    M2C_FIELD(arg0, s32 *, 0x3EC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3F0) = 0;
-    M2C_FIELD(arg0, f32 *, 0x3F4) = 0.0f;
+    ((DistancePanel *)arg0)->unk3EC = 0;
+    ((DistancePanel *)arg0)->unk3F0 = 0;
+    ((DistancePanel *)arg0)->unk3F4 = 0.0f;
     return arg0;
 }
 

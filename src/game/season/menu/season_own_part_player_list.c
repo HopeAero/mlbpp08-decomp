@@ -10,6 +10,15 @@
 #include "game/ui/stretch_frame.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/arrange/fielder_role_menu.h"
+
+/* Season Own Part Player List: 0x9E0 bytes. */
+typedef struct SeasonOwnPartPlayerList {
+    u8 pad0[0x8BC];
+    /* 8BC */ s32 unk8BC;
+    u8 pad8C0[0x110];
+    /* 9D0 */ void *unk9D0;
+    u8 pad9D4[0xC];
+} SeasonOwnPartPlayerList;
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 static inline void Call6D2448(Tbl6D2448 *t, s32 i) { t->fn[i](); }
 static inline void RunPlayer6D2448(s32 team, int *entry, Tbl6D2448 *t, s32 i) { if (entry[3] == team) Call6D2448(t, i); }
@@ -410,7 +419,7 @@ __declspec(section ".rodata") void *lbl_1_rodata_44A80[6] = {
 void SeasonOwnPartPlayerList_SetStep(void *arg0, int arg1) {
     TriTbl tbl;
     Tri32 v;
-    M2C_FIELD(arg0, s32 *, 0x8BC) = arg1;
+    ((SeasonOwnPartPlayerList *)arg0)->unk8BC = arg1;
     tbl = *(TriTbl *)lbl_1_rodata_44A80;
     v = tbl.e[arg1];
     SeasonOwnPartPlayerList_InstallStepMethod(arg0, (s32 *)&v);
@@ -442,7 +451,7 @@ void SeasonOwnPartPlayerList_UpdatePlayerCard(u8 *arg0) {
     }
     v = *(u16 *)(arg0 + (s32)ScrollListBase_GetIndex(arg0) * 2 + 0x8C0);
     if (v != 0) {
-        SeasonPlayerCard_ShowById(*(void **)(arg0 + 0x9D0), v);
+        SeasonPlayerCard_ShowById(((SeasonOwnPartPlayerList *)arg0)->unk9D0, v);
     }
 }
 
@@ -452,7 +461,7 @@ u16 SeasonOwnPartPlayerList_GetSelectedPlayer(u8 *arg0) {
 }
 
 void SeasonOwnPartPlayerList_SetCardLocked(u8 *arg0) {
-    PlayerCard_SetInputLocked(*(void **)(arg0 + 0x9D0));
+    PlayerCard_SetInputLocked(((SeasonOwnPartPlayerList *)arg0)->unk9D0);
 }
 
 void SeasonOwnPartPlayerList_SetPlayers(u8 *arg0, u16 *arg1, s32 arg2) {
@@ -470,7 +479,7 @@ void SeasonOwnPartPlayerList_SetPlayers(u8 *arg0, u16 *arg1, s32 arg2) {
         q += 2;
         p += 4;
     }
-    SeasonPlayerCard_ShowById(*(void **)(arg0 + 0x9D0), *(u16 *)(arg0 + (s32)ScrollListBase_GetIndex(arg0) * 2 + 0x8C0));
+    SeasonPlayerCard_ShowById(((SeasonOwnPartPlayerList *)arg0)->unk9D0, *(u16 *)(arg0 + (s32)ScrollListBase_GetIndex(arg0) * 2 + 0x8C0));
     ScrollList_SetCount(arg0, n, 3);
 }
 #pragma cplusplus on

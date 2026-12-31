@@ -11,6 +11,16 @@
 #include "game/season/condition_and_rotation.h"
 #include "game/ui/scroll_window.h"
 #include "engine/file/file_data.h"
+
+/* Life Zone Chart: 0x2A0 bytes. */
+typedef struct LifeZoneChart {
+    u8 pad0[0x38];
+    /* 038 */ u8 *unk38;
+    /* 03C */ u8 unk3C;
+    u8 pad3D[0x3];
+    /* 040 */ s32 unk40;
+    u8 pad44[0x25C];
+} LifeZoneChart;
 extern void Window_SetImmediateDraw(void *, s32);
 extern void Window_AddText(void *, s32, u32, s32, u32);
 extern void *lbl_1_data_132470[];
@@ -761,12 +771,12 @@ extern "C" void *LifeZoneChart_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void LifeZoneChart_Update(u8 *arg0) {
-    if (arg0[0x3C] != 1 && ((*(u32 *)(*(u8 **)(arg0 + 0x38) + 0x68) >> 16) & 3) == 2) {
-        if (*(s32 *)(arg0 + 0x40) >= 0x78) {
-            *(s32 *)(arg0 + 0x40) = 0;
+    if (((LifeZoneChart *)arg0)->unk3C != 1 && ((*(u32 *)(((LifeZoneChart *)arg0)->unk38 + 0x68) >> 16) & 3) == 2) {
+        if (((LifeZoneChart *)arg0)->unk40 >= 0x78) {
+            ((LifeZoneChart *)arg0)->unk40 = 0;
         }
-        LifeZoneChart_ShowSide(arg0, *(s32 *)(arg0 + 0x40) / 60);
-        *(s32 *)(arg0 + 0x40) += 1;
+        LifeZoneChart_ShowSide(arg0, ((LifeZoneChart *)arg0)->unk40 / 60);
+        ((LifeZoneChart *)arg0)->unk40 += 1;
     }
 }
 
@@ -833,7 +843,7 @@ void LifeZoneChart_Build(Panel400ED8 *self, void *arg1, void *arg2) {
 extern void LifeZoneChart_ShowSide(void *, s32);
 void LifeZoneChart_SetPlayer(u8 *arg0, u8 *arg1) {
     s32 v;
-    *(u8 **)(arg0 + 0x38) = arg1;
+    ((LifeZoneChart *)arg0)->unk38 = arg1;
     v = (*(u32 *)(arg1 + 0x68) >> 16) & 3;
     if (v == 2) {
         v = 0;

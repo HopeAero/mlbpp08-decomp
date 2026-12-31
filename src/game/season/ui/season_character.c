@@ -26,6 +26,19 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/menu/ability_plate.h"
 #include "game/menu/lineup_menu.h"
+
+/* Ability Choice List: 0x970 bytes. */
+typedef struct AbilityChoiceList {
+    /* 000 */ void *vtable;
+    u8 pad4[0x8B8];
+    /* 8BC */ s32 unk8BC;
+    u8 pad8C0[0x6C];
+    /* 92C */ s32 unk92C;
+    /* 930 */ s32 unk930;
+    u8 pad934[0x30];
+    /* 964 */ s32 unk964;
+    u8 pad968[0x8];
+} AbilityChoiceList;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -718,12 +731,12 @@ extern "C" void *AbilityChoiceList_New(void *arg0, s32 arg1, s32 arg2) {
 
 void *AbilityChoiceList_Create(void *arg0, s32 arg1) {
     ScrollList_Create(arg0, 0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_145A5C);
-    M2C_FIELD(arg0, s32 *, 0x8BC) = 1;
+    ((AbilityChoiceList *)arg0)->vtable = ((u8 *)lbl_1_data_145A5C);
+    ((AbilityChoiceList *)arg0)->unk8BC = 1;
     ListCursor_Create((u8 *)arg0 + 0x8C0);
-    M2C_FIELD(arg0, s32 *, 0x92C) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x930) = 0;
-    M2C_FIELD(arg0, s32 *, 0x964) = 0;
+    ((AbilityChoiceList *)arg0)->unk92C = arg1;
+    ((AbilityChoiceList *)arg0)->unk930 = 0;
+    ((AbilityChoiceList *)arg0)->unk964 = 0;
     memset((u8 *)arg0 + 0x934, 0, 0x30);
     return arg0;
 }
@@ -772,7 +785,7 @@ extern "C" void AbilityChoiceList_Update(Ptmf53C0A8 *arg0) {
 void AbilityChoiceList_SetStep(void *arg0, s32 arg1) {
     TriTbl tbl;
     Tri32 v;
-    M2C_FIELD(arg0, s32 *, 0x8BC) = arg1;
+    ((AbilityChoiceList *)arg0)->unk8BC = arg1;
     tbl = *(TriTbl *)((u8 *)lbl_1_rodata_36DC0);
     v = tbl.e[arg1];
     AbilityChoiceList_InstallStepMethod(arg0, (s32 *)&v);
@@ -797,7 +810,7 @@ s32 AbilityChoiceList_GetAbility(void *arg0) {
     extern const s32 lbl_1_rodata_36D94[];
     extern void *ScrollListBase_GetIndex(void *);
     s32 idx = (s32)ScrollListBase_GetIndex(arg0);
-    if (M2C_FIELD(arg0, s32 *, 0x92C) == 0) {
+    if (((AbilityChoiceList *)arg0)->unk92C == 0) {
         return lbl_1_rodata_36D70[idx];
     }
     return lbl_1_rodata_36D94[idx];

@@ -54,6 +54,42 @@
 #include "game/success/success_match.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/menu/boot_scene.h"
+
+/* League Formation Menu: 0x5CE0 bytes. */
+typedef struct LeagueFormationMenu {
+    u8 pad0[0x2954];
+    /* 2954 */ u8 unk2954;
+    /* 2955 */ u8 unk2955;
+    u8 pad2956[0x338A];
+} LeagueFormationMenu;
+
+/* League Options Menu: 0x2F40 bytes. */
+typedef struct LeagueOptionsMenu {
+    u8 pad0[0x2BAC];
+    /* 2BAC */ s32 unk2BAC;
+    /* 2BB0 */ s32 unk2BB0;
+    u8 pad2BB4[0x6C];
+    /* 2C20 */ u8 unk2C20;
+    u8 pad2C21[0xF];
+    /* 2C30 */ void *unk2C30;
+    u8 pad2C34[0x10];
+    /* 2C44 */ void *scrollBar;
+    u8 pad2C48[0x1E8];
+    /* 2E30 */ s32 unk2E30;
+    u8 pad2E34[0x2A];
+    /* 2E5E */ s16 unk2E5E;
+    u8 pad2E60[0xE];
+    /* 2E6E */ s16 unk2E6E;
+    u8 pad2E70[0xE];
+    /* 2E7E */ s16 unk2E7E;
+    u8 pad2E80[0xE];
+    /* 2E8E */ s16 unk2E8E;
+    u8 pad2E90[0xE];
+    /* 2E9E */ s16 unk2E9E;
+    u8 pad2EA0[0xE];
+    /* 2EAE */ s16 unk2EAE;
+    u8 pad2EB0[0x90];
+} LeagueOptionsMenu;
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
     StretchBar_LoadPictures(o, 0x945, p->a, p->b, p->c);
@@ -1027,7 +1063,7 @@ void LeagueOptionsMenu_LoadFixedOptions(u8 *arg0) {
     u8 *p;
     u8 *r29 = (u8 *)LeagueOptionsMenu_GetSettings(arg0);
     s32 i;
-    for (i = 0; i < *(s32 *)(arg0 + 0x2BB0); i++) {
+    for (i = 0; i < ((LeagueOptionsMenu *)arg0)->unk2BB0; i++) {
         p = arg0 + i;
         if (p[0x2C9C] != 0) {
             p[0x2CFC] = 0;
@@ -1128,7 +1164,7 @@ void LeagueOptionsMenu_StoreOptions(u8 *self) {
     void *h;
     s32 i;
     LeagueOptionsMenu_ApplyFixedOptions(self);
-    for (i = 0; i < *(s32 *)(self + 0x2BB0); i++) {
+    for (i = 0; i < ((LeagueOptionsMenu *)self)->unk2BB0; i++) {
         LeagueOptionsMenu_StoreControlChoice(self, i, self[i + 0x2CF0]);
         h = (void *)LeagueOptionsMenu_GetTeamOptions(self, i);
         ((void (*)(void *, s32))fn_1_39A4F0)(h, (s8)self[i + 0x2CF6] != 0);
@@ -1234,29 +1270,29 @@ void LeagueOptionsMenu_ApplyFixedOptions(u8 *arg0) {
     u8 *p;
     u8 *r29 = (u8 *)LeagueOptionsMenu_GetSettings(arg0);
     s32 i;
-    for (i = 0; i < *(s32 *)(arg0 + 0x2BB0); i++) {
+    for (i = 0; i < ((LeagueOptionsMenu *)arg0)->unk2BB0; i++) {
         p = arg0 + i;
         if (p[0x2C9C] != 0) {
-            p[0x2CFC] = *(s16 *)(arg0 + 0x2E5E);
+            p[0x2CFC] = ((LeagueOptionsMenu *)arg0)->unk2E5E;
         }
         if (p[0x2CA2] != 0) {
             p[0x2D62] = LeagueSettings_GetRunningLevel(r29);
-            p[0x2D02] = *(s16 *)(arg0 + 0x2E6E);
+            p[0x2D02] = ((LeagueOptionsMenu *)arg0)->unk2E6E;
         }
         if (p[0x2CA8] != 0) {
             p[0x2D68] = LeagueSettings_GetFieldingLevel(r29);
-            p[0x2D08] = *(s16 *)(arg0 + 0x2E7E);
+            p[0x2D08] = ((LeagueOptionsMenu *)arg0)->unk2E7E;
         }
         if (p[0x2CAE] != 0) {
             p[0x2D6E] = LeagueSettings_GetBattingLevel(r29);
-            p[0x2D0E] = *(s16 *)(arg0 + 0x2E8E);
+            p[0x2D0E] = ((LeagueOptionsMenu *)arg0)->unk2E8E;
         }
         if (p[0x2CB4] != 0) {
             p[0x2D74] = LeagueSettings_GetPitchingLevel(r29);
-            p[0x2D14] = *(s16 *)(arg0 + 0x2E9E);
+            p[0x2D14] = ((LeagueOptionsMenu *)arg0)->unk2E9E;
         }
         if (p[0x2CBA] != 0) {
-            p[0x2D1A] = *(s16 *)(arg0 + 0x2EAE);
+            p[0x2D1A] = ((LeagueOptionsMenu *)arg0)->unk2EAE;
         }
     }
 }
@@ -1480,19 +1516,19 @@ void LeagueOptionsMenu_RefreshHelp(void *);
 void LeagueOptionsMenu_StartEnter(u8 *arg0) {
     fn_1_14348(arg0);
     LeagueOptionsMenu_ShowCursor(arg0, 0);
-    Pane_SetRectTransformed(*(void **)(arg0 + 0x2C30), 1);
+    Pane_SetRectTransformed(((LeagueOptionsMenu *)arg0)->unk2C30, 1);
 }
 
 void LeagueOptionsMenu_Refresh(u8 *arg0) {
     SeasonScreen_Refresh(arg0);
     LeagueOptionsMenu_ShowCursor(arg0, 1);
-    Pane_SetRectTransformed(*(void **)(arg0 + 0x2C30), 0);
+    Pane_SetRectTransformed(((LeagueOptionsMenu *)arg0)->unk2C30, 0);
 }
 
 void LeagueOptionsMenu_StartLeave(u8 *arg0) {
     fn_1_17308(arg0);
     LeagueOptionsMenu_ShowCursor(arg0, 0);
-    Pane_SetRectTransformed(*(void **)(arg0 + 0x2C30), 1);
+    Pane_SetRectTransformed(((LeagueOptionsMenu *)arg0)->unk2C30, 1);
 }
 
 void LeagueOptionsMenu_RequestFiles(void *arg0) {
@@ -1506,8 +1542,8 @@ void LeagueOptionsMenu_Build(u8 *arg0) {
     ListCursor_SetOrientation(arg0 + 0x2BB4, 0);
     fn_1_8216C(arg0 + 0x2BB4, 1);
     ListCursor_SetColumns(arg0 + 0x2BB4, 0x10);
-    ListCursor_SetLinesPerPage(arg0 + 0x2BB4, *(s32 *)(arg0 + 0x2BB0) + 1);
-    ListCursor_SetCount(arg0 + 0x2BB4, (*(s32 *)(arg0 + 0x2BB0) + 1) << 4);
+    ListCursor_SetLinesPerPage(arg0 + 0x2BB4, ((LeagueOptionsMenu *)arg0)->unk2BB0 + 1);
+    ListCursor_SetCount(arg0 + 0x2BB4, (((LeagueOptionsMenu *)arg0)->unk2BB0 + 1) << 4);
     ListCursor_SetIndex(arg0 + 0x2BB4, 0);
     LeagueOptionsMenu_BuildParts(arg0);
     LeagueOptionsMenu_RefreshHelp(arg0);
@@ -1530,8 +1566,8 @@ void LeagueOptionsMenu_Update(u8 *arg0) {
         LeagueOptionsMenu_UpdateScroll(arg0);
         break;
     }
-    if (arg0[0x2C20] != Input_IsRumbleEnabled(0)) {
-        arg0[0x2C20] = Input_IsRumbleEnabled(0);
+    if (((LeagueOptionsMenu *)arg0)->unk2C20 != Input_IsRumbleEnabled(0)) {
+        ((LeagueOptionsMenu *)arg0)->unk2C20 = Input_IsRumbleEnabled(0);
         for (i = 0; i < 6; i++) {
             LeagueOptionsMenu_RefreshFixedRows(arg0, i);
         }
@@ -1637,7 +1673,7 @@ void LeagueOptionsMenu_UpdateInput(void *self) {
 s32 LeagueOptionsMenu_GetStep(void* arg0) { return *(s32*)((u8*)arg0 + 0x2BA4); }
 
 s32 LeagueOptionsMenu_GetFocus(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x2BAC);
+    return ((LeagueOptionsMenu *)arg0)->unk2BAC;
 }
 #pragma cplusplus on
 static inline void ChangeScreen39A(void *page, s32 screen, s32 mode) {
@@ -1783,7 +1819,7 @@ void LeagueOptionsMenu_GoToNextPage(void *arg0) {
 
 #pragma dont_inline on
 s32 LeagueOptionsMenu_GetPage(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x2E30);
+    return ((LeagueOptionsMenu *)arg0)->unk2E30;
 }
 
 s32 LeagueOptionsMenu_GetLastPage(void *arg0) {
@@ -2059,9 +2095,9 @@ extern "C" void LeagueOptionsMenu_BuildScrollBar(void *arg0) {
     Math_CopyVec4_F118(a, c);
     SeasonLayout_GetPicturePosition(d, 0x96C, scrollBottom39A);
     Math_CopyVec4_F118(b, d);
-    M2C_FIELD(arg0, void **, 0x2C44) = ScrollBar_Add(arg0, (s32)Screen_GetLayer((void *)arg0, 0xC), 0x10, 7, 6, (s32)(b[1] - a[1]), 0, 0, 0.125f);
-    Pane_SetRoot(fn_1_10D1C(M2C_FIELD(arg0, void **, 0x2C44)), 0);
-    ScrollBar_SetPos(M2C_FIELD(arg0, void **, 0x2C44), a[0], a[1]);
+    ((LeagueOptionsMenu *)arg0)->scrollBar = ScrollBar_Add(arg0, (s32)Screen_GetLayer((void *)arg0, 0xC), 0x10, 7, 6, (s32)(b[1] - a[1]), 0, 0, 0.125f);
+    Pane_SetRoot(fn_1_10D1C(((LeagueOptionsMenu *)arg0)->scrollBar), 0);
+    ScrollBar_SetPos(((LeagueOptionsMenu *)arg0)->scrollBar, a[0], a[1]);
 }
 
 extern "C" void LeagueOptionsMenu_ApplyControlChoice(u8 *arg0, s32 arg1) {
@@ -2411,26 +2447,26 @@ s32 LeagueFormationMenu_Destroy(s32 arg0, int arg1) {
 extern void Defense_SetCustomFormationStep(void *, u8, s32, s32, u8 *);
 void LeagueFormationMenu_UpdateSaving(u8 *arg0) {
     s32 i;
-    if (arg0[0x2954] != 0) {
+    if (((LeagueFormationMenu *)arg0)->unk2954 != 0) {
         for (i = 0; i < 7; i++) {
             u8 a[2];
             u8 b[2];
             a[0] = arg0[0x2938 + i * 2];
             a[1] = arg0[0x2939 + i * 2];
-            Defense_SetCustomFormationStep(gGameState + 0x176, arg0[0x2955], 0, i, a);
+            Defense_SetCustomFormationStep(gGameState + 0x176, ((LeagueFormationMenu *)arg0)->unk2955, 0, i, a);
             b[0] = arg0[0x2946 + i * 2];
             b[1] = arg0[0x2947 + i * 2];
-            Defense_SetCustomFormationStep(gGameState + 0x176, arg0[0x2955], 1, i, b);
+            Defense_SetCustomFormationStep(gGameState + 0x176, ((LeagueFormationMenu *)arg0)->unk2955, 1, i, b);
         }
         for (i = 0; i < 7; i++) {
             u8 a[2];
             u8 b[2];
             a[0] = arg0[0x2938 + i * 2];
             a[1] = arg0[0x2939 + i * 2];
-            Defense_SetCustomFormationStep(gGameState + 0x1ae, arg0[0x2955], 0, i, a);
+            Defense_SetCustomFormationStep(gGameState + 0x1ae, ((LeagueFormationMenu *)arg0)->unk2955, 0, i, a);
             b[0] = arg0[0x2946 + i * 2];
             b[1] = arg0[0x2947 + i * 2];
-            Defense_SetCustomFormationStep(gGameState + 0x1ae, arg0[0x2955], 1, i, b);
+            Defense_SetCustomFormationStep(gGameState + 0x1ae, ((LeagueFormationMenu *)arg0)->unk2955, 1, i, b);
         }
         ModeFormations_Store();
         Screen_SetState(arg0, 7);

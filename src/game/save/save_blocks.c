@@ -6,6 +6,13 @@
 #include "game/save/save_states.h"
 #include "game/save/season_save_layout.h"
 
+/* Main Save Layout: 0x208 bytes. */
+typedef struct MainSaveLayout {
+    u8 pad0[0x104];
+    /* 104 */ void *unk104;
+    u8 pad108[0x100];
+} MainSaveLayout;
+
 extern void *lbl_1_bss_7338[];
 extern void *lbl_1_data_6CA8[];
 extern void *FileSaveBlock_Create(void *);
@@ -658,7 +665,7 @@ extern void *FileSaveLayout_Create(void *);
 extern u8 lbl_1_data_6EE0[56];
 void *MainSaveLayout_Create(void *arg0) {
     FileSaveLayout_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x104) = lbl_1_data_6EE0;
+    ((MainSaveLayout *)arg0)->unk104 = lbl_1_data_6EE0;
     return arg0;
 }
 

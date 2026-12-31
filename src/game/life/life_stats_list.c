@@ -20,6 +20,29 @@
 #include "game/life/life_condition_gauge.h"
 #include "game/life/life_pitching_stats_menu.h"
 #include "game/screen.h"
+
+/* Life Stats List: 0x260 bytes. */
+typedef struct LifeStatsList {
+    /* 000 */ void *vtable;
+    u8 pad4[0x23C];
+    /* 240 */ s32 unk240;
+    /* 244 */ s32 unk244;
+    /* 248 */ s32 unk248;
+    /* 24C */ u8 unk24C;
+    u8 pad24D[0x13];
+} LifeStatsList;
+
+/* Life Stats Section List: 0x10C bytes. */
+typedef struct LifeStatsSectionList {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    /* 00C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 014 */ void *unk14;
+    /* 018 */ void *unk18;
+    u8 pad1C[0xF0];
+} LifeStatsSectionList;
 #pragma cplusplus on
 static inline void Unk4CE03C_vf24(void *p) { ((Unk4CE03C *)p)->vf24(); }
 static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
@@ -330,14 +353,14 @@ void *LifeStatsList_Create(void *arg0) {
     extern void *Pane_Create(void *);
     extern void *LifeStatsSectionList_Create(void *);
     UpdateTask_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_13F030);
+    ((LifeStatsList *)arg0)->vtable = ((u8 *)lbl_1_data_13F030);
     Pane_Create((u8 *)arg0 + 0x40);
     LifeStatsSectionList_Create((u8 *)arg0 + 0x120);
-    M2C_FIELD(arg0, s32 *, 0x248) = 0;
-    M2C_FIELD(arg0, u8 *, 0x24C) = 0;
+    ((LifeStatsList *)arg0)->unk248 = 0;
+    ((LifeStatsList *)arg0)->unk24C = 0;
     Vec2_InitZero((u8 *)arg0 + 0x250);
-    M2C_FIELD(arg0, s32 *, 0x240) = 0;
-    M2C_FIELD(arg0, s32 *, 0x244) = 0;
+    ((LifeStatsList *)arg0)->unk240 = 0;
+    ((LifeStatsList *)arg0)->unk244 = 0;
     return arg0;
 }
 
@@ -756,11 +779,11 @@ extern "C" int LifeStatsSectionList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((LifeStatsSectionList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((LifeStatsSectionList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((LifeStatsSectionList *)arg0)->unk4 = 0;
+    ((LifeStatsSectionList *)arg0)->unk8 = 1;
+    ((LifeStatsSectionList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -774,21 +797,21 @@ int LifeStatsSectionList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((LifeStatsSectionList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xC) = 0;
+    *(void **)((char *)((LifeStatsSectionList *)arg0)->unk18 + 4) = node;
+    ((LifeStatsSectionList *)arg0)->unk18 = node;
+    ((LifeStatsSectionList *)arg0)->unk8 += 1;
+    ((LifeStatsSectionList *)arg0)->unkC = 0;
     return 1;
 }
 
 extern void *lbl_1_data_13F07C[];
 /* Prepares a new part of the list of tables that are shown. */
 void *LifeStatsSectionList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_13F07C);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((LifeStatsSectionList *)arg0)->vtable = ((u32 *)lbl_1_data_13F07C);
+    ((LifeStatsSectionList *)arg0)->unk8 = (s32)arg0;
+    ((LifeStatsSectionList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 

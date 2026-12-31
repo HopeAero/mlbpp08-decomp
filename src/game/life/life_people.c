@@ -41,6 +41,12 @@
 #include "game/season/player_stat_records.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/season_screen.h"
+
+/* Life Match Setup: 0x2930 bytes. */
+typedef struct LifeMatchSetup {
+    u8 pad0[0x292C];
+    /* 292C */ void *lifeMatch;
+} LifeMatchSetup;
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -1105,7 +1111,7 @@ extern "C" void LifeMatchSetup_Release(void *arg0) {
 void LifeMatchSetup_Build(void *arg0) {
     Screen_Build();
     if (Life_HasMinorsMatchToday(1) != 0) {
-        *(void **)((u8 *)arg0 + 0x292C) = LifeMatch_New(arg0);
+        ((LifeMatchSetup *)arg0)->lifeMatch = LifeMatch_New(arg0);
     }
 }
 

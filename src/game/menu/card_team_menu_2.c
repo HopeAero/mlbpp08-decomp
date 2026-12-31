@@ -33,6 +33,38 @@
 #include "game/match/cpu_sub.h"
 #include "game/menu/team_grid.h"
 #include "game/ui/panel.h"
+
+/* Card Team Menu: 0x3510 bytes. */
+typedef struct CardTeamMenu {
+    u8 pad0[0x2938];
+    /* 2938 */ u8 unk2938;
+    /* 2939 */ u8 unk2939;
+    /* 293A */ u8 unk293A;
+    /* 293B */ u8 unk293B;
+    /* 293C */ u8 unk293C;
+    u8 pad293D[0x3];
+    /* 2940 */ s32 unk2940;
+    u8 pad2944[0x134];
+    /* 2A78 */ void *unk2A78;
+    u8 pad2A7C[0x35C];
+    /* 2DD8 */ void *unk2DD8;
+    u8 pad2DDC[0xF4];
+    /* 2ED0 */ u8 unk2ED0;
+    u8 pad2ED1[0x1DB];
+    /* 30AC */ void *unk30AC;
+    /* 30B0 */ s16 unk30B0;
+    /* 30B2 */ s16 unk30B2;
+    u8 pad30B4[0x4];
+    /* 30B8 */ void *unk30B8;
+    u8 pad30BC[0x1D0];
+    /* 328C */ void *unk328C;
+    /* 3290 */ s16 unk3290;
+    u8 pad3292[0x2];
+    /* 3294 */ void *unk3294;
+    u8 pad3298[0x1C8];
+    /* 3460 */ void *unk3460;
+    u8 pad3464[0xAC];
+} CardTeamMenu;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -447,7 +479,7 @@ void CardTeamMenu_RequestFiles(void *arg0) {
 void CardTeamMenu_Build(void *arg0) {
     MenuScreen_Build(arg0);
     if (Scene_LoadCursor(Scene_GetManager(), 0x40, 0) != 0) {
-        *(u8 *)((u8 *)arg0 + 0x2938) = 1;
+        ((CardTeamMenu *)arg0)->unk2938 = 1;
     }
     Screen_AddHelpItem(arg0, 0);
     Screen_AddHelpItem(arg0, 1);
@@ -488,52 +520,52 @@ extern "C" void CardTeamMenu_Update(u8 *self)
 
     ((s32 (*)(s32))Screen_Update)((s32)(self));
     moved = 0;
-    if (self[0x293B]) {
-        self[0x293B] = 0;
-        ((A4EF334 *)(self + 0x2DF0))->v10(self[0x293A]);
+    if (((CardTeamMenu *)self)->unk293B) {
+        ((CardTeamMenu *)self)->unk293B = 0;
+        ((A4EF334 *)(self + 0x2DF0))->v10(((CardTeamMenu *)self)->unk293A);
         return;
     }
-    if (self[0x293C]) {
+    if (((CardTeamMenu *)self)->unk293C) {
         ((s32 (*)(s32))SlideGroup_Update)((s32)(self + 0x29A0));
         ((s32 (*)(s32))SlideGroup_Update)((s32)(self + 0x29BC));
         if (((s32 (*)(void *))SlideGroup_IsOver)(self + 0x29A0) && ((s32 (*)(void *))SlideGroup_IsOver)(self + 0x29BC)) {
             u16 buf[0x400];
-            self[0x293C] = 0;
+            ((CardTeamMenu *)self)->unk293C = 0;
             SlideGroup_Reset(self + 0x29A0);
             SlideGroup_Reset(self + 0x29BC);
-            TeamWordmark_SetTeam(*(void **)(self + 0x30AC), (s32)((void *)TeamGrid_GetTeam(*(void **)(self + 0x2A78), 0)));
-            (*(B4EF334 **)(self + 0x30A8))->v44((void *)TeamGrid_GetTeam(*(void **)(self + 0x2A78), 0));
+            TeamWordmark_SetTeam(((CardTeamMenu *)self)->unk30AC, (s32)((void *)TeamGrid_GetTeam(((CardTeamMenu *)self)->unk2A78, 0)));
+            (*(B4EF334 **)(self + 0x30A8))->v44((void *)TeamGrid_GetTeam(((CardTeamMenu *)self)->unk2A78, 0));
             CardTeamMenu_LoadComment(self, buf);
             CardTeamMenu_ShowCommentLines(self, buf, 0);
             ((A4EF334 *)(self + 0x30C0))->v10(0);
             Pane_SetY(self + 0x32A0, 0.0f);
-            *(s16 *)(self + 0x30B0) = 0;
-            ScrollBar_SetCount(*(void **)(self + 0x30B8), *(s16 *)(self + 0x30B2));
-            if (*(s16 *)(self + 0x30B2) > 10) {
-                ScrollBar_SetPosition(*(void **)(self + 0x30B8), *(s16 *)(self + 0x30B0) + 9, 0);
+            ((CardTeamMenu *)self)->unk30B0 = 0;
+            ScrollBar_SetCount(((CardTeamMenu *)self)->unk30B8, ((CardTeamMenu *)self)->unk30B2);
+            if (((CardTeamMenu *)self)->unk30B2 > 10) {
+                ScrollBar_SetPosition(((CardTeamMenu *)self)->unk30B8, ((CardTeamMenu *)self)->unk30B0 + 9, 0);
             }
         }
         return;
     }
-    if (self[0x2ED0]) {
+    if (((CardTeamMenu *)self)->unk2ED0) {
         if (((C4EF334 *)(self + 0x29E0))->v1C()) {
-            self[0x2ED0] = 0;
+            ((CardTeamMenu *)self)->unk2ED0 = 0;
         } else {
             return;
         }
     }
-    if (!self[0x293A]) {
+    if (!((CardTeamMenu *)self)->unk293A) {
         ((s32 (*)(s32))Blinker_Update)((s32)(self + 0x2DB4));
     }
-    if (self[0x2939]) {
-        switch (*(s32 *)(self + 0x2940)) {
+    if (((CardTeamMenu *)self)->unk2939) {
+        switch (((CardTeamMenu *)self)->unk2940) {
         case 0:
             ((s32 (*)(s32))ExtrasSave_StartSave)((s32)(((void *(*)(void))ExtrasSave_Get)()));
-            *(s32 *)(self + 0x2940) = 1;
+            ((CardTeamMenu *)self)->unk2940 = 1;
             break;
         case 1:
             if (((D4EF334 *(*)(void))ExtrasSave_Get)()->v38()) {
-                *(s32 *)(self + 0x2940) = 2;
+                ((CardTeamMenu *)self)->unk2940 = 2;
             }
             break;
         case 2:
@@ -543,15 +575,15 @@ extern "C" void CardTeamMenu_Update(u8 *self)
         return;
     }
     if (Input_IsAcceptPressed(0)) {
-        if (!self[0x293A]) {
-            if (((S4EF334 *)self)->vB8((void *)TeamGrid_GetTeam(*(void **)(self + 0x2A78), 0))) {
+        if (!((CardTeamMenu *)self)->unk293A) {
+            if (((S4EF334 *)self)->vB8((void *)TeamGrid_GetTeam(((CardTeamMenu *)self)->unk2A78, 0))) {
                 Sound_PlayEffect((void *)Engine_GetSound(), 0x1001);
                 Screen_SetState(self, 7);
             }
         }
     } else if (Input_IsCancelPressed(0)) {
         Sound_PlayEffect((void *)Engine_GetSound(), 0x1002);
-        if (self[0x293A]) {
+        if (((CardTeamMenu *)self)->unk293A) {
             ((s32 (*)(s32))CardTeamMenu_ToggleComment)((s32)(self));
         } else if (((S4EF334 *)self)->vBC()) {
             Sound_PlayEffect((void *)Engine_GetSound(), 0x408);
@@ -563,40 +595,40 @@ extern "C" void CardTeamMenu_Update(u8 *self)
         return;
     } else if (((s32 (*)(s32))Input_IsLeftPressed)(0)) {
         Sound_PlayEffect((void *)Engine_GetSound(), 0x1000);
-        if (self[0x293A] && ((s32 (*)(void *))TeamGrid_IsAtLeft)(*(void **)(self + 0x2A78))) {
-            ((s32 (*)(s32))TeamGrid_MoveUp)((s32)(*(void **)(self + 0x2A78)));
+        if (((CardTeamMenu *)self)->unk293A && ((s32 (*)(void *))TeamGrid_IsAtLeft)(((CardTeamMenu *)self)->unk2A78)) {
+            ((s32 (*)(s32))TeamGrid_MoveUp)((s32)(((CardTeamMenu *)self)->unk2A78));
         }
-        ((s32 (*)(s32))TeamGrid_MoveLeft)((s32)(*(void **)(self + 0x2A78)));
-        if (self[0x293A]) {
+        ((s32 (*)(s32))TeamGrid_MoveLeft)((s32)(((CardTeamMenu *)self)->unk2A78));
+        if (((CardTeamMenu *)self)->unk293A) {
             CardTeamMenu_TurnComment(self, 1);
         }
         moved = 1;
     } else if (((s32 (*)(s32))Input_IsRightPressed)(0)) {
         Sound_PlayEffect((void *)Engine_GetSound(), 0x1000);
-        if (self[0x293A] && ((s32 (*)(void *))TeamGrid_IsAtRight)(*(void **)(self + 0x2A78))) {
-            ((s32 (*)(s32))TeamGrid_MoveDown)((s32)(*(void **)(self + 0x2A78)));
+        if (((CardTeamMenu *)self)->unk293A && ((s32 (*)(void *))TeamGrid_IsAtRight)(((CardTeamMenu *)self)->unk2A78)) {
+            ((s32 (*)(s32))TeamGrid_MoveDown)((s32)(((CardTeamMenu *)self)->unk2A78));
         }
-        ((s32 (*)(s32))TeamGrid_MoveRight)((s32)(*(void **)(self + 0x2A78)));
-        if (self[0x293A]) {
+        ((s32 (*)(s32))TeamGrid_MoveRight)((s32)(((CardTeamMenu *)self)->unk2A78));
+        if (((CardTeamMenu *)self)->unk293A) {
             CardTeamMenu_TurnComment(self, 0);
         }
         moved = 1;
     } else if (Input_IsUpPressed(0)) {
-        if (!self[0x293A]) {
+        if (!((CardTeamMenu *)self)->unk293A) {
             Sound_PlayEffect((void *)Engine_GetSound(), 0x1000);
-            ((s32 (*)(s32))TeamGrid_MoveUp)((s32)(*(void **)(self + 0x2A78)));
+            ((s32 (*)(s32))TeamGrid_MoveUp)((s32)(((CardTeamMenu *)self)->unk2A78));
             moved = 1;
-        } else if (*(s16 *)(self + 0x30B0) > 0) {
-            *(s16 *)(self + 0x30B0) -= 1;
+        } else if (((CardTeamMenu *)self)->unk30B0 > 0) {
+            ((CardTeamMenu *)self)->unk30B0 -= 1;
             CardTeamMenu_ScrollComment(self);
         }
     } else if (Input_IsDownPressed(0)) {
-        if (!self[0x293A]) {
+        if (!((CardTeamMenu *)self)->unk293A) {
             Sound_PlayEffect((void *)Engine_GetSound(), 0x1000);
-            ((s32 (*)(s32))TeamGrid_MoveDown)((s32)(*(void **)(self + 0x2A78)));
+            ((s32 (*)(s32))TeamGrid_MoveDown)((s32)(((CardTeamMenu *)self)->unk2A78));
             moved = 1;
-        } else if (*(s16 *)(self + 0x30B0) < *(s16 *)(self + 0x30B2) - 10) {
-            *(s16 *)(self + 0x30B0) += 1;
+        } else if (((CardTeamMenu *)self)->unk30B0 < ((CardTeamMenu *)self)->unk30B2 - 10) {
+            ((CardTeamMenu *)self)->unk30B0 += 1;
             CardTeamMenu_ScrollComment(self);
         }
     } else if (!((s32 (*)(s32))Input_IsPreviousTabPressed)(0)) {
@@ -605,8 +637,8 @@ extern "C" void CardTeamMenu_Update(u8 *self)
     if (moved) {
         ((s32 (*)(s32))CardTeamMenu_RefreshTeam)((s32)(self));
     }
-        if (self[0x293A] && *(s16 *)(self + 0x30B2) > 10) {
-            ScrollBar_SetPosition(*(void **)(self + 0x30B8), *(s16 *)(self + 0x30B0) + 9, 0);
+        if (((CardTeamMenu *)self)->unk293A && ((CardTeamMenu *)self)->unk30B2 > 10) {
+            ScrollBar_SetPosition(((CardTeamMenu *)self)->unk30B8, ((CardTeamMenu *)self)->unk30B0 + 9, 0);
         }
     CardTeamMenu_RefreshDivision(self);
 }
@@ -1037,7 +1069,7 @@ extern "C" void CardTeamMenu_RefreshTeam(void *self_) {
 
 void CardTeamMenu_RefreshDivision(u8 *arg0) {
     extern s32 gCardDivisionPictures[];
-    s32 n = (s32)TeamGrid_GetTeam(*(void **)(arg0 + 0x2A78), 0);
+    s32 n = (s32)TeamGrid_GetTeam(((CardTeamMenu *)arg0)->unk2A78, 0);
     if (n >= 1 && n <= 5) {
         Picture_Load(arg0 + 0x2AB0, 0x392, gCardDivisionPictures[0]);
     } else if (n >= 6 && n <= 10) {
@@ -1057,28 +1089,28 @@ struct A4F0DAC { virtual void v08(); virtual void v0C(); virtual void v10(); vir
 struct B4F0DAC { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 extern "C" void CardTeamMenu_ToggleComment(u8 *self) {
     u8 buf[0x800];
-    if (self[0x293A]) {
-        self[0x293A] = 0;
-        self[0x293B] = 1;
-        ScreenShade_Fade(*(void **)(self + 0x2DD8), 8, 0.5f, 0.0f);
+    if (((CardTeamMenu *)self)->unk293A) {
+        ((CardTeamMenu *)self)->unk293A = 0;
+        ((CardTeamMenu *)self)->unk293B = 1;
+        ScreenShade_Fade(((CardTeamMenu *)self)->unk2DD8, 8, 0.5f, 0.0f);
     } else {
-        TeamWordmark_SetTeam(*(void **)(self + 0x30AC), (s32)((void *)TeamGrid_GetTeam(*(void **)(self + 0x2A78), 0)));
-        void *p = (void *)TeamGrid_GetTeam(*(void **)(self + 0x2A78), 0);
+        TeamWordmark_SetTeam(((CardTeamMenu *)self)->unk30AC, (s32)((void *)TeamGrid_GetTeam(((CardTeamMenu *)self)->unk2A78, 0)));
+        void *p = (void *)TeamGrid_GetTeam(((CardTeamMenu *)self)->unk2A78, 0);
         (*(A4F0DAC **)(self + 0x30A8))->v44(p);
         CardTeamMenu_RefreshDivision(self);
         CardTeamMenu_LoadComment(self, buf);
         CardTeamMenu_ShowCommentLines(self, buf, 0);
-        self[0x293A] = 1;
-        self[0x293B] = 1;
+        ((CardTeamMenu *)self)->unk293A = 1;
+        ((CardTeamMenu *)self)->unk293B = 1;
         ((B4F0DAC *)(self + 0x2DF0))->v10(1);
-        ScreenShade_Fade(*(void **)(self + 0x2DD8), 8, 0.0f, 0.5f);
-        *(s16 *)(self + 0x30B0) = 0;
-        ScrollBar_SetCount(*(void **)(self + 0x30B8), *(s16 *)(self + 0x30B2));
-        if (*(s16 *)(self + 0x30B2) > 10) {
-            ScrollBar_SetPosition(*(void **)(self + 0x30B8), *(s16 *)(self + 0x30B0) + 9, 0);
+        ScreenShade_Fade(((CardTeamMenu *)self)->unk2DD8, 8, 0.0f, 0.5f);
+        ((CardTeamMenu *)self)->unk30B0 = 0;
+        ScrollBar_SetCount(((CardTeamMenu *)self)->unk30B8, ((CardTeamMenu *)self)->unk30B2);
+        if (((CardTeamMenu *)self)->unk30B2 > 10) {
+            ScrollBar_SetPosition(((CardTeamMenu *)self)->unk30B8, ((CardTeamMenu *)self)->unk30B0 + 9, 0);
         }
             f32 y = Pane_GetY(self + 0x32A0);
-            Pane_AddY(self + 0x32A0, -y - (f32)(*(s16 *)(self + 0x30B0) * Label_GetLetterHeight(*(void **)(self + 0x3460))));
+            Pane_AddY(self + 0x32A0, -y - (f32)(((CardTeamMenu *)self)->unk30B0 * Label_GetLetterHeight(((CardTeamMenu *)self)->unk3460)));
     }
 }
 #pragma cplusplus reset
@@ -1086,14 +1118,14 @@ extern "C" void CardTeamMenu_ToggleComment(u8 *self) {
 #pragma cplusplus on
 extern "C" void CardTeamMenu_TurnComment(u8 *arg0, s32 arg1) {
     u8 buf[0x800];
-    TeamWordmark_SetTeam(*(void **)(arg0 + 0x328C), (s32)((void *)TeamGrid_GetTeam(*(void **)(arg0 + 0x2A78), 0)));
-    (*(V4F0F40 **)(arg0 + 0x3288))->vf44((void *)TeamGrid_GetTeam(*(void **)(arg0 + 0x2A78), 0));
+    TeamWordmark_SetTeam(((CardTeamMenu *)arg0)->unk328C, (s32)((void *)TeamGrid_GetTeam(((CardTeamMenu *)arg0)->unk2A78, 0)));
+    (*(V4F0F40 **)(arg0 + 0x3288))->vf44((void *)TeamGrid_GetTeam(((CardTeamMenu *)arg0)->unk2A78, 0));
     CardTeamMenu_RefreshDivision(arg0);
     CardTeamMenu_LoadComment(arg0, buf);
     CardTeamMenu_ShowCommentLines(arg0, buf, 1);
-    ScrollBar_SetCount(*(void **)(arg0 + 0x3294), *(s16 *)(arg0 + 0x3290));
-    if (*(s16 *)(arg0 + 0x3290) > 10) {
-        ScrollBar_SetPosition(*(void **)(arg0 + 0x3294), 9, 0);
+    ScrollBar_SetCount(((CardTeamMenu *)arg0)->unk3294, ((CardTeamMenu *)arg0)->unk3290);
+    if (((CardTeamMenu *)arg0)->unk3290 > 10) {
+        ScrollBar_SetPosition(((CardTeamMenu *)arg0)->unk3294, 9, 0);
     }
     if (arg1 == 0) {
         SlideGroup_Add(arg0 + 0x29BC, arg0 + 0x2EE0);
@@ -1107,7 +1139,7 @@ extern "C" void CardTeamMenu_TurnComment(u8 *arg0, s32 arg1) {
         SlideGroup_StartAll(arg0 + 0x29A0, 1, 2, 0, 5);
     }
     ((V4F0F40 *)(arg0 + 0x30C0))->vf10(1);
-    arg0[0x293C] = 1;
+    ((CardTeamMenu *)arg0)->unk293C = 1;
 }
 #pragma cplusplus reset
 typedef struct { u8 magic[4]; f32 x4; u32 count; } H4F10B8;
@@ -1129,7 +1161,7 @@ void CardTeamMenu_LoadComment(u8 *obj, void *out) {
     h.count = *(u32 *)(file + 8);
     CardTeamFile_SwapFloat((u32 *)&h.x4);
     CardTeamFile_SwapInt(&h.count);
-    key = (s32)TeamGrid_GetTeam(*(void **)(obj + 0x2A78), 0);
+    key = (s32)TeamGrid_GetTeam(((CardTeamMenu *)obj)->unk2A78, 0);
     count = 0;
     for (i = 0; i < (s32)h.count; i++) {
         s32 id = *p;
@@ -1175,12 +1207,12 @@ public:
 };
 extern "C" void CardTeamMenu_ScrollComment(u8 *arg0) {
     f32 y = Pane_GetY(arg0 + 0x32A0);
-    f32 v = -y - (f32)(*(s16 *)(arg0 + 0x30B0) * Label_GetLetterHeight(*(void **)(arg0 + 0x3460)));
+    f32 v = -y - (f32)(((CardTeamMenu *)arg0)->unk30B0 * Label_GetLetterHeight(((CardTeamMenu *)arg0)->unk3460));
     if (v) {
         ((V4F121C *)(arg0 + 0x29E0))->vf28();
         ((V4F121C *)(arg0 + 0x29E0))->vf10(8, 0.0f, v);
         ((V4F121C *)(arg0 + 0x29E0))->vf18(arg0 + 0x32A0);
-        arg0[0x2ED0] = 1;
+        ((CardTeamMenu *)arg0)->unk2ED0 = 1;
     }
 }
 #pragma cplusplus reset

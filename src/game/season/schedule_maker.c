@@ -13,6 +13,14 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/season/ui/leader_snapshot.h"
 #include "game/season/ui/season_character.h"
+
+/* Standings Heading: 0x170 bytes. */
+typedef struct StandingsHeading {
+    u8 pad0[0x164];
+    /* 164 */ void *unk164;
+    /* 168 */ void *unk168;
+    u8 pad16C[0x4];
+} StandingsHeading;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -448,18 +456,18 @@ extern "C" void StandingsHeading_Build(u8 *arg0) {
     if (p != 0) {
         p = Picture_Create(p);
     }
-    *(void **)(arg0 + 0x164) = p;
+    ((StandingsHeading *)arg0)->unk164 = p;
     Screen_AttachNode(p, arg0);
-    Pane_SetRoot(*(void **)(arg0 + 0x164), 0);
-    Picture_SetAutoPos(*(void **)(arg0 + 0x164), 0);
+    Pane_SetRoot(((StandingsHeading *)arg0)->unk164, 0);
+    Picture_SetAutoPos(((StandingsHeading *)arg0)->unk164, 0);
     p = Memory_New(0x100);
     if (p != 0) {
         p = Picture_Create(p);
     }
-    *(void **)(arg0 + 0x168) = p;
+    ((StandingsHeading *)arg0)->unk168 = p;
     Screen_AttachNode(p, arg0);
-    Pane_SetRoot(*(void **)(arg0 + 0x168), 0);
-    Picture_SetAutoPos(*(void **)(arg0 + 0x168), 0);
+    Pane_SetRoot(((StandingsHeading *)arg0)->unk168, 0);
+    Picture_SetAutoPos(((StandingsHeading *)arg0)->unk168, 0);
     SeasonLayout_GetIntegerBounds(size, 0xD2F, lbl_1_data_154C60[0], lbl_1_data_154C60[1]);
     StandingsHelpPrompt_UpdatePrompt(arg0, Rect_GetWidth(size));
 }
@@ -476,9 +484,9 @@ extern "C" void StandingsHeading_SetDivision(u8 *arg0, s32 arg1, s32 arg2) {
     Math_ClearVec4((char *)pos);
     if (arg1 < 2 && arg2 < 3) {
         off = arg1 * 4;
-        Picture_Load(*(void **)(arg0 + 0x164), 0xD2F, *(u32 *)((u8 *)lbl_1_data_154C50 + off));
+        Picture_Load(((StandingsHeading *)arg0)->unk164, 0xD2F, *(u32 *)((u8 *)lbl_1_data_154C50 + off));
         Layout_LoadPoint((char *)pos, 0xD2F, *(u32 *)((u8 *)lbl_1_data_154C78 + off));
-        Pane_SetPos(*(void **)(arg0 + 0x164), pos);
+        Pane_SetPos(((StandingsHeading *)arg0)->unk164, pos);
         (*(VObj606088 **)(arg0 + 0x164))->vf10(1);
     } else {
         (*(VObj606088 **)(arg0 + 0x164))->vf10(0);
@@ -486,9 +494,9 @@ extern "C" void StandingsHeading_SetDivision(u8 *arg0, s32 arg1, s32 arg2) {
     off = arg2 * 4;
     cells = (u8 *)lbl_1_data_154C20;
     cell = off + arg1 * 0x10;
-    Picture_Load(*(void **)(arg0 + 0x168), 0xD2F, *(u32 *)(cells + cell));
+    Picture_Load(((StandingsHeading *)arg0)->unk168, 0xD2F, *(u32 *)(cells + cell));
     Layout_LoadPoint((char *)pos, 0xD2F, *(u32 *)((u8 *)lbl_1_data_154C68 + off));
-    Pane_SetPos(*(void **)(arg0 + 0x168), pos);
+    Pane_SetPos(((StandingsHeading *)arg0)->unk168, pos);
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset

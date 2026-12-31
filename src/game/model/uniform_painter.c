@@ -12,6 +12,31 @@
 #include "engine/model/skin_model.h"
 #include "game/screen.h"
 
+/* Uniform Canvas: 0x200 bytes. */
+typedef struct UniformCanvas {
+    u8 pad0[0x118];
+    /* 118 */ s32 unk118;
+    /* 11C */ s32 unk11C;
+    /* 120 */ s32 unk120;
+    /* 124 */ s32 unk124;
+    u8 pad128[0x9C];
+    /* 1C4 */ s32 unk1C4;
+    /* 1C8 */ s32 unk1C8;
+    /* 1CC */ s32 unk1CC;
+    /* 1D0 */ s32 unk1D0;
+    /* 1D4 */ s32 unk1D4;
+    /* 1D8 */ s32 unk1D8;
+    /* 1DC */ s32 unk1DC;
+    /* 1E0 */ s32 unk1E0;
+    /* 1E4 */ s32 unk1E4;
+    /* 1E8 */ s32 unk1E8;
+    /* 1EC */ s32 unk1EC;
+    /* 1F0 */ s32 unk1F0;
+    /* 1F4 */ s32 unk1F4;
+    /* 1F8 */ s32 unk1F8;
+    /* 1FC */ s32 unk1FC;
+} UniformCanvas;
+
 extern void *gMotionClips[];
 
 /* Header of a texture image as GXInitTexObj takes it: height, width, format, then the data. */
@@ -844,31 +869,31 @@ void UniformCanvas_Reset(void *arg0)
     for (i = 0; i < 64; i++) {
         *(s32 *)((u8 *)arg0 + i * 4 + 0x18) = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x118) = -1;
-    M2C_FIELD(arg0, s32 *, 0x11C) = -1;
-    M2C_FIELD(arg0, s32 *, 0x120) = -1;
-    M2C_FIELD(arg0, s32 *, 0x124) = -1;
+    ((UniformCanvas *)arg0)->unk118 = -1;
+    ((UniformCanvas *)arg0)->unk11C = -1;
+    ((UniformCanvas *)arg0)->unk120 = -1;
+    ((UniformCanvas *)arg0)->unk124 = -1;
     for (i = 0; i < 7; i++) {
         *(s32 *)((u8 *)arg0 + i * 4 + 0x128) = 0;
     }
     for (i = 0; i < 32; i++) {
         *(s32 *)((u8 *)arg0 + i * 4 + 0x144) = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x1C4) = -1;
-    M2C_FIELD(arg0, s32 *, 0x1C8) = -1;
-    M2C_FIELD(arg0, s32 *, 0x1CC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1D0) = -1;
-    M2C_FIELD(arg0, s32 *, 0x1D4) = -1;
-    M2C_FIELD(arg0, s32 *, 0x1D8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1DC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1E0) = -1;
-    M2C_FIELD(arg0, s32 *, 0x1E4) = -1;
-    M2C_FIELD(arg0, s32 *, 0x1E8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1EC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F0) = -1;
-    M2C_FIELD(arg0, s32 *, 0x1F4) = -1;
-    M2C_FIELD(arg0, s32 *, 0x1F8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1FC) = -1;
+    ((UniformCanvas *)arg0)->unk1C4 = -1;
+    ((UniformCanvas *)arg0)->unk1C8 = -1;
+    ((UniformCanvas *)arg0)->unk1CC = 0;
+    ((UniformCanvas *)arg0)->unk1D0 = -1;
+    ((UniformCanvas *)arg0)->unk1D4 = -1;
+    ((UniformCanvas *)arg0)->unk1D8 = 0;
+    ((UniformCanvas *)arg0)->unk1DC = 0;
+    ((UniformCanvas *)arg0)->unk1E0 = -1;
+    ((UniformCanvas *)arg0)->unk1E4 = -1;
+    ((UniformCanvas *)arg0)->unk1E8 = 0;
+    ((UniformCanvas *)arg0)->unk1EC = 0;
+    ((UniformCanvas *)arg0)->unk1F0 = -1;
+    ((UniformCanvas *)arg0)->unk1F4 = -1;
+    ((UniformCanvas *)arg0)->unk1F8 = 0;
+    ((UniformCanvas *)arg0)->unk1FC = -1;
 }
 
 extern void Node_Update(void *);

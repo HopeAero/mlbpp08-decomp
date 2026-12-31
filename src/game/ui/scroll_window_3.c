@@ -11,6 +11,7 @@
 #include "game/season/menu/season_team_voice_menu.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/stretch_frame.h"
+#include "game/ui/tabbed_scroll_list_data.h"
 
 #define HAVE_S549738
 #pragma cplusplus on
@@ -181,7 +182,7 @@ void TabbedScrollList_UpdateHeaderPos(void *arg0) {
     u8 a[0x10] __attribute__((aligned(16)));
     Vec_Scale2(a, (u8 *)arg0 + 0x8C0, (f32)TabbedScrollList_GetHeaderIndex(arg0));
     Vec_Add(b, (u8 *)arg0 + 0x8D0, a);
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0x94C), b);
+    Pane_SetPos(((TabbedScrollList *)arg0)->unk94C, b);
 }
 #pragma dont_inline reset
 
@@ -202,7 +203,7 @@ int TabbedScrollList_GetHeaderIndex(void *arg0) {
 /* Shows or hides the tab bar cursor and toggles its blinking. */
 extern "C" void TabbedScrollList_SetHeaderActive(void *arg0, s32 arg1) {
     (*(Unk546C10 **)((u8 *)arg0 + 0x94C))->vf10();
-    ((void (*)(void *, s32))CursorFrame_SetStill)(*(void **)((u8 *)arg0 + 0x94C), arg1 == 0);
+    ((void (*)(void *, s32))CursorFrame_SetStill)(((TabbedScrollList *)arg0)->unk94C, arg1 == 0);
 }
 #pragma cplusplus reset
 
@@ -219,7 +220,7 @@ s32 TabbedScrollList_IsHeaderActive(void *arg0) {
     if (TabbedScrollList_HasHeader(arg0) == 0) {
         return 0;
     }
-    if (Node_IsVisible(*(void **)((u8 *)arg0 + 0x94C)) == 0 || CursorFrame_IsBlinking(*(void **)((u8 *)arg0 + 0x94C)) == 0) {
+    if (Node_IsVisible(((TabbedScrollList *)arg0)->unk94C) == 0 || CursorFrame_IsBlinking(((TabbedScrollList *)arg0)->unk94C) == 0) {
         return 0;
     }
     return 1;
@@ -248,10 +249,10 @@ s32 TabbedScrollList_GetEvent(void *arg0) {
     if (TabbedScrollList_IsEnteringList(arg0) != 0) {
         return 1;
     }
-    if (*(s32 *)((u8 *)arg0 + 0x8B0) == 4) {
+    if (((TabbedScrollList *)arg0)->unk8B0 == 4) {
         return 0;
     }
-    if (*(s32 *)((u8 *)arg0 + 0x8B4) == 4 && *(s32 *)((u8 *)arg0 + 0x8B0) == 2) {
+    if (((TabbedScrollList *)arg0)->unk8B4 == 4 && ((TabbedScrollList *)arg0)->unk8B0 == 2) {
         return 4;
     }
     if (TabbedScrollList_DidHeaderMove(arg0) != 0) {
@@ -263,27 +264,27 @@ s32 TabbedScrollList_GetEvent(void *arg0) {
 int TabbedScrollList_GetHeaderIndex(void *arg0);
 /* Checks whether the tab bar selection moved on this frame. */
 s32 TabbedScrollList_DidHeaderMove(void *arg0) {
-    return *(u8 *)((u8 *)arg0 + 0x950);
+    return ((TabbedScrollList *)arg0)->unk950;
 }
 
 /* Checks whether focus is starting to move from the list to the tab bar. */
 s32 TabbedScrollList_IsEnteringHeader(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x8B0) == 1;
+    return ((TabbedScrollList *)arg0)->unk8B0 == 1;
 }
 
 /* Checks whether focus is moving from the tab bar into the list. */
 s32 TabbedScrollList_IsEnteringList(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x8B0) == 3;
+    return ((TabbedScrollList *)arg0)->unk8B0 == 3;
 }
 
 /* Checks whether focus is currently inside the scrolling list. */
 s32 TabbedScrollList_IsInList(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x8B0) == 0;
+    return ((TabbedScrollList *)arg0)->unk8B0 == 0;
 }
 
 /* Checks whether the tabbed list is currently sliding or switching focus. */
 s32 TabbedScrollList_IsBusy(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0x8B4) == 0 && *(s32 *)((u8 *)arg0 + 0x8B0) == 1) {
+    if (((TabbedScrollList *)arg0)->unk8B4 == 0 && ((TabbedScrollList *)arg0)->unk8B0 == 1) {
         return 1;
     }
     return ScrollList_IsBusy(arg0);

@@ -5,6 +5,19 @@
 #include "engine/file/disc_queue.h"
 #include "engine/gfx/gfx.h"
 
+/* Render State: 0x58 bytes. */
+typedef struct RenderState {
+    /* 00 */ u8 *vtable;
+    /* 04 */ u8 unk4;
+    u8 pad5[0x3];
+    /* 08 */ s32 unk8;
+    u8 padC[0x4];
+    /* 10 */ u8 unk10;
+    u8 pad11[0x7];
+    /* 18 */ f32 unk18;
+    u8 pad1C[0x3C];
+} RenderState;
+
 extern void *lbl_8031AB78;
 #pragma cplusplus on
 class Unk800196A0 {
@@ -468,8 +481,8 @@ void RenderState_SetAlphaCompare(void *arg0, s32 arg1) {
 }
 
 void RenderState_SetAlphaReference(void *arg0, f32 farg0) {
-    if (!(((u8) M2C_FIELD(arg0, u8 *, 0x10) >> 7U) & 1)) {
-        M2C_FIELD(arg0, f32 *, 0x18) = farg0;
+    if (!(((u8) ((RenderState *)arg0)->unk10 >> 7U) & 1)) {
+        ((RenderState *)arg0)->unk18 = farg0;
     }
 }
 
@@ -504,10 +517,10 @@ void fn_8001A004(void *arg0, s32 arg1) {
 }
 
 void *RenderState_Init(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((RenderState *)arg0)->unk4 = 0;
+    ((RenderState *)arg0)->unk8 = 0;
     M2C_FIELD(arg0, char **, 0xC) = "";
-    M2C_FIELD(arg0, u8 **, 0) = ((u8 *)lbl_80146934);
+    ((RenderState *)arg0)->vtable = ((u8 *)lbl_80146934);
     gRenderStateCount++;
     M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk0 = 0;
     M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk1 = 1;
@@ -521,7 +534,7 @@ void *RenderState_Init(void *arg0) {
     M2C_FIELD(arg0, Unk8001A004Flags *, 0x11).unk2 = 1;
     M2C_FIELD(arg0, Unk80019EDCFlags *, 0x10).unk17 = 2;
     M2C_FIELD(arg0, Unk80019F6CFlags *, 0x14).unk0 = 4;
-    M2C_FIELD(arg0, f32 *, 0x18) = 0.0f;
+    ((RenderState *)arg0)->unk18 = 0.0f;
     M2C_FIELD(arg0, Unk80019D20Flags *, 0x10).unk11 = 0;
     return arg0;
 }
@@ -529,7 +542,7 @@ void *RenderState_Init(void *arg0) {
 #pragma cplusplus on
 extern "C" void *RenderState_Destroy(void *arg0, s32 arg1) {
     if ((s32)arg0 != 0) {
-        M2C_FIELD(arg0, u8 **, 0) = ((u8 *)lbl_80146934);
+        ((RenderState *)arg0)->vtable = ((u8 *)lbl_80146934);
         if (lbl_8031AB5C == arg0) {
             lbl_8031AB5C = 0;
         } else if (lbl_8031AB60 == arg0) {

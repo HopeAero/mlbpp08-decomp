@@ -27,6 +27,23 @@
 #include "engine/gfx/file_loader.h"
 #include "game/roster/player_card.h"
 
+/* Edit Form Menu: 0xCF20 bytes. */
+typedef struct EditFormMenu {
+    /* 0000 */ u32 unk0;
+    u8 pad4[0x2AC4];
+    /* 2AC8 */ s32 unk2AC8;
+    u8 pad2ACC[0x4];
+    /* 2AD0 */ void *unk2AD0;
+    u8 pad2AD4[0xA44C];
+} EditFormMenu;
+
+/* Edit Looks Editor: 0x16A10 bytes. */
+typedef struct EditLooksEditor {
+    u8 pad0[0x2A20];
+    /* 02A20 */ s32 unk2A20;
+    u8 pad2A24[0x13FEC];
+} EditLooksEditor;
+
 #pragma cplusplus on
 extern "C" {
 }
@@ -510,7 +527,7 @@ void EditLooksEditor_Build(void *arg0) {
 extern "C" void EditLooksEditor_Update(void *arg0) {
     LooksEditor_Update(arg0);
     if (fn_1_1310C(arg0) == 7) {
-        if (*(s32 *)((u8 *)arg0 + 0x2A20) != 0) {
+        if (((EditLooksEditor *)arg0)->unk2A20 != 0) {
             Player_Copy((u8 *)EditSession_Get() + 0x24, (u8 *)arg0 + 0x293C);
         }
         ((V4FBBE4 *)arg0)->vfC0(0x1A1, 0);
@@ -536,7 +553,7 @@ extern void *lbl_1_data_142D40[];
 /* Prepares the screen that chooses a form. */
 void* EditFormMenu_Create(void* arg0) {
     FormMenu_Create(arg0);
-    M2C_FIELD(arg0, u32*, 0) = (u32)((u8 *)lbl_1_data_142D40);
+    ((EditFormMenu *)arg0)->unk0 = (u32)((u8 *)lbl_1_data_142D40);
     return arg0;
 }
 
@@ -840,12 +857,12 @@ extern "C" void EditFormMenu_Update(void *arg0) {
     u16 key;
     FormMenu_Update();
     if (fn_1_1310C(arg0) == 7) {
-        if (*(s32 *)((u8 *)arg0 + 0x2AC8) != 0) {
+        if (((EditFormMenu *)arg0)->unk2AC8 != 0) {
             if (*(s32 *)((u8 *)EditSession_Get() + 4) == 2) {
-                key = ShopItem_GetPitchingForm((s32)(*(void **)((u8 *)arg0 + 0x2AD0)));
+                key = ShopItem_GetPitchingForm((s32)(((EditFormMenu *)arg0)->unk2AD0));
                 Player_SetPitchingForm((u8 *)EditSession_Get() + 0x24, key);
             } else {
-                key = ShopItem_GetBattingForm(*(void **)((u8 *)arg0 + 0x2AD0));
+                key = ShopItem_GetBattingForm(((EditFormMenu *)arg0)->unk2AD0);
                 Player_SetBattingForm((u8 *)EditSession_Get() + 0x24, key);
             }
         }

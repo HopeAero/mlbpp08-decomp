@@ -23,6 +23,22 @@
 #include "game/match/announcer.h"
 #include "game/match/field_scene.h"
 
+/* Match End Scene: 0x1B80 bytes. */
+typedef struct MatchEndScene {
+    u8 pad0[0x48];
+    /* 0048 */ s32 unk48;
+    u8 pad4C[0x19B8];
+    /* 1A04 */ void *unk1A04;
+    u8 pad1A08[0x4];
+    /* 1A0C */ s32 unk1A0C;
+    /* 1A10 */ s32 unk1A10;
+    u8 pad1A14[0xDC];
+    /* 1AF0 */ void *unk1AF0;
+    u8 pad1AF4[0x80];
+    /* 1B74 */ u8 unk1B74;
+    u8 pad1B75[0xB];
+} MatchEndScene;
+
 static inline void Copy302304(Dst302304 *dst, const Src302304 *src) {
     dst->a = src->a;
     dst->b = src->b;
@@ -1071,9 +1087,9 @@ void MatchEndScene_Release(u8 *arg0) {
         }
         p += 4;
     }
-    if (*(void **)(arg0 + 0x1AF0) != 0) {
-        SceneParty_Destroy(*(void **)(arg0 + 0x1AF0), 1);
-        *(void **)(arg0 + 0x1AF0) = 0;
+    if (((MatchEndScene *)arg0)->unk1AF0 != 0) {
+        SceneParty_Destroy(((MatchEndScene *)arg0)->unk1AF0, 1);
+        ((MatchEndScene *)arg0)->unk1AF0 = 0;
     }
     if (gScoreCard[0] != 0) ScoreCard_FreeParts(gScoreCard[0]);
     FieldScene_Release(arg0);
@@ -1089,21 +1105,21 @@ void MatchEndScene_RequestFiles(void *arg0) {
         }
     }
     FieldScene_RequestFiles(arg0);
-    switch (*(s32 *)((u8 *)arg0 + 0x1A0C)) {
+    switch (((MatchEndScene *)arg0)->unk1A0C) {
     case 0:
     case 1:
-        FileList_AddFile(*(void **)((u8 *)arg0 + 0x1A04), 0xB6E);
-        *(u8 *)((u8 *)arg0 + 0x1B74) = 1;
+        FileList_AddFile(((MatchEndScene *)arg0)->unk1A04, 0xB6E);
+        ((MatchEndScene *)arg0)->unk1B74 = 1;
         break;
     case 2:
     case 4:
-        FileList_AddFile(*(void **)((u8 *)arg0 + 0x1A04), 0xB6F);
+        FileList_AddFile(((MatchEndScene *)arg0)->unk1A04, 0xB6F);
         break;
     case 3:
-        FileList_AddFile(*(void **)((u8 *)arg0 + 0x1A04), 0xB8E);
+        FileList_AddFile(((MatchEndScene *)arg0)->unk1A04, 0xB8E);
         break;
     }
-    FileList_SetLoading(*(void **)((u8 *)arg0 + 0x1A04), 1);
+    FileList_SetLoading(((MatchEndScene *)arg0)->unk1A04, 1);
 }
 
 extern s32 MatchLooks_IsSceneDone(void *);
@@ -1142,26 +1158,26 @@ void MatchEndScene_Build(u8 *p) {
     ((s32 (*)())Stadium_SetCrowdLevel)(Ballpark_GetStadium(), 0);
     Ballpark_SetFieldView(gStadium, 0);
     Stadium_ShowOutside(Ballpark_GetStadium());
-    ModelSet_Init(p + 0x70, (void *)(*(s32 *)(p + 0x48)), 0);
+    ModelSet_Init(p + 0x70, (void *)(((MatchEndScene *)p)->unk48), 0);
     Hud_StartRunsCard();
     if (Announcer_Get() != 0) Announcer_CallRunsCard(Announcer_Get());
-    if (*(s32 *)(p + 0x1a0c) == 5) {
+    if (((MatchEndScene *)p)->unk1A0C == 5) {
         MatchEndScene_PlaceMen((struct Scene31D *)p);
     } else {
         x = Memory_New(0x710);
         if (x != 0) x = (void *)SceneParty_Create(x);
-        *(void **)(p + 0x1af0) = x;
-        SceneParty_Setup(x, p + 0x70, *(s32 *)(p + 0x1a0c), *(s32 *)(gMatch + 0x19EF0), *(s32 *)(gMatch + 0x19EF4));
+        ((MatchEndScene *)p)->unk1AF0 = x;
+        SceneParty_Setup(x, p + 0x70, ((MatchEndScene *)p)->unk1A0C, *(s32 *)(gMatch + 0x19EF0), *(s32 *)(gMatch + 0x19EF4));
     }
-    MatchEndCamera_Setup(p + 0x1a20, *(s32 *)(p + 0x1a0c));
-    if (*(s32 *)(p + 0x1a0c) == 3) MatchEndScene_PlaceMeeting((struct Scene31D *)p);
-    x = *(void **)(p + 0x1af0);
-    *(s32 *)(p + 0x1a10) = 0;
+    MatchEndCamera_Setup(p + 0x1a20, ((MatchEndScene *)p)->unk1A0C);
+    if (((MatchEndScene *)p)->unk1A0C == 3) MatchEndScene_PlaceMeeting((struct Scene31D *)p);
+    x = ((MatchEndScene *)p)->unk1AF0;
+    ((MatchEndScene *)p)->unk1A10 = 0;
     if (x != 0) ((void (*)(void *, s32))SceneParty_StartPart)(x, 0);
-    MatchEndCamera_StartShot(p + 0x1a20, *(s32 *)(p + 0x1a10));
-    if (*(s32 *)(p + 0x1a0c) != 2 && *(s32 *)(p + 0x1a0c) != 4 && gScoreCard[0] != 0 && ScoreCard_IsLoaded(gScoreCard[0]) != 0)
+    MatchEndCamera_StartShot(p + 0x1a20, ((MatchEndScene *)p)->unk1A10);
+    if (((MatchEndScene *)p)->unk1A0C != 2 && ((MatchEndScene *)p)->unk1A0C != 4 && gScoreCard[0] != 0 && ScoreCard_IsLoaded(gScoreCard[0]) != 0)
         ScoreCard_Start(gScoreCard[0], 0, 0);
-    if (*(s32 *)(p + 0x1a0c) == 2) Stadium_ShowMoundAndLines(Ballpark_GetStadium());
+    if (((MatchEndScene *)p)->unk1A0C == 2) Stadium_ShowMoundAndLines(Ballpark_GetStadium());
 }
 #pragma cplusplus on
 #pragma dont_inline off

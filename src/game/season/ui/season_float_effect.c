@@ -10,6 +10,13 @@
 #include "game/season/ui/dream_draft_window.h"
 #include "game/season/ui/season_animated_picture.h"
 #include "game/ui/credits_items.h"
+
+/* Season Float Effect: 0x110 bytes. */
+typedef struct SeasonFloatEffect {
+    u8 pad0[0x108];
+    /* 108 */ void *timedValue;
+    u8 pad10C[0x4];
+} SeasonFloatEffect;
 #pragma cplusplus on
 typedef void (Obj5718C8::*Obj5718C8Fn)();
 extern "C" void SeasonAnimatedPicture_StartAnimation(void *);
@@ -403,7 +410,7 @@ extern "C" void *SeasonFloatEffect_New(void *arg0) {
 
 void SeasonFloatEffect_Build(void *arg0) {
     SeasonAnimatedPicture_BuildDefault(arg0);
-    *(void **)((u8 *)arg0 + 0x108) = TimedValue_New();
+    ((SeasonFloatEffect *)arg0)->timedValue = TimedValue_New();
 }
 
 void SeasonFloatEffect_UpdateIdle(void *arg0) {
@@ -466,7 +473,7 @@ extern "C" void SeasonFloatEffect_StepGrow(void *arg0) {
     Unk573A64 *o = *(Unk573A64 **)((u8 *)arg0 + 0x108);
     f32 f;
     o->vf10();
-    f = TimedValue_GetCurrentValue(*(void **)((u8 *)arg0 + 0x108));
+    f = TimedValue_GetCurrentValue(((SeasonFloatEffect *)arg0)->timedValue);
     SeasonAnimatedPicture_GetPicture(arg0);
     Pane_SetScaleXY(f, f);
     if ((*(Unk573A64 **)((u8 *)arg0 + 0x108))->vf14() == 0) {
@@ -507,7 +514,7 @@ extern "C" void SeasonFloatEffect_StartAnimation(void *arg0) {
     ((void (*)(void *, f32, f32))Pane_SetScaleXY)(SeasonAnimatedPicture_GetPicture(arg0), 0.0f, 0.0f);
     Pane_SetPosXY(SeasonAnimatedPicture_GetPicture(arg0), 0.0f, 0.0f);
     ((Unk573174A *)SeasonAnimatedPicture_GetTimer(arg0))->vf08(0.0f, 0.0f, lbl_1_data_14A900);
-    ((Unk573174A *)*(void **)((u8 *)arg0 + 0x108))->vf08(0.0f, lbl_1_rodata_3A4DC, lbl_1_data_14A904);
+    ((Unk573174A *)((SeasonFloatEffect *)arg0)->timedValue)->vf08(0.0f, lbl_1_rodata_3A4DC, lbl_1_data_14A904);
     ((Unk5732E4B *)SeasonAnimatedPicture_GetFader(arg0))->vf18(SeasonAnimatedPicture_GetPicture(arg0));
     ((Unk5732E4B *)SeasonAnimatedPicture_GetFader(arg0))->vf14(lbl_1_rodata_3A4DC);
     *(Pmf12 *)((u8 *)arg0 + 0xFC) = lbl_1_data_14A948;

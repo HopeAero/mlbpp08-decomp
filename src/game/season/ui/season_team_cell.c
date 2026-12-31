@@ -15,6 +15,16 @@
 #include "game/season/day_simulator.h"
 #include "game/season/season_setup_and_calendar.h"
 
+/* Season Team Cell: 0x110 bytes. */
+typedef struct SeasonTeamCell {
+    u8 pad0[0xF8];
+    /* 0F8 */ void *panel;
+    /* 0FC */ void *numberText;
+    /* 100 */ s32 unk100;
+    /* 104 */ u8 unk104;
+    u8 pad105[0xB];
+} SeasonTeamCell;
+
 #pragma cplusplus on
 class Obj5B94A4 {
 public:
@@ -121,23 +131,23 @@ extern "C" void SeasonTeamCell_SetPanelVisible(void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void SeasonTeamCell_Build(void *arg0) {
-    M2C_FIELD(arg0, void **, 0xF8) = Screen_CreatePanel(arg0, 4);
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0xF8), 0);
+    ((SeasonTeamCell *)arg0)->panel = Screen_CreatePanel(arg0, 4);
+    Pane_SetRoot(((SeasonTeamCell *)arg0)->panel, 0);
     M2C_FIELD(arg0, Obj5B928C **, 0xF8)->vf3C(lbl_1_bss_20430.v[0], lbl_1_bss_20430.v[1]);
     M2C_FIELD(arg0, Obj5B928C **, 0xF8)->vf10(0);
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0xF8), -lbl_1_bss_20440.v[0], -lbl_1_bss_20440.v[1]);
-    SeasonTeamCell_SetPanelVisible(arg0, M2C_FIELD(arg0, u8 *, 0x104));
+    Pane_SetPosXY(((SeasonTeamCell *)arg0)->panel, -lbl_1_bss_20440.v[0], -lbl_1_bss_20440.v[1]);
+    SeasonTeamCell_SetPanelVisible(arg0, ((SeasonTeamCell *)arg0)->unk104);
     TeamCell_Build(arg0);
-    M2C_FIELD(arg0, void **, 0xFC) = NumberText_Create(arg0, 1, 0x10);
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0xFC), 0);
+    ((SeasonTeamCell *)arg0)->numberText = NumberText_Create(arg0, 1, 0x10);
+    Pane_SetRoot(((SeasonTeamCell *)arg0)->numberText, 0);
     M2C_FIELD(arg0, Obj5B928C **, 0xFC)->vf10(0);
-    NumberText_SetAlign(M2C_FIELD(arg0, void **, 0xFC), 1);
-    if (M2C_FIELD(arg0, s32 *, 0x100) == 2) {
-        Pane_SetPos(M2C_FIELD(arg0, void **, 0xFC), &lbl_1_bss_20450);
-    } else if (M2C_FIELD(arg0, s32 *, 0x100) == 1) {
-        Pane_SetPos(M2C_FIELD(arg0, void **, 0xFC), &lbl_1_bss_20460);
-    } else if (M2C_FIELD(arg0, s32 *, 0x100) == 0) {
-        Pane_SetPos(M2C_FIELD(arg0, void **, 0xFC), &lbl_1_bss_20470);
+    NumberText_SetAlign(((SeasonTeamCell *)arg0)->numberText, 1);
+    if (((SeasonTeamCell *)arg0)->unk100 == 2) {
+        Pane_SetPos(((SeasonTeamCell *)arg0)->numberText, &lbl_1_bss_20450);
+    } else if (((SeasonTeamCell *)arg0)->unk100 == 1) {
+        Pane_SetPos(((SeasonTeamCell *)arg0)->numberText, &lbl_1_bss_20460);
+    } else if (((SeasonTeamCell *)arg0)->unk100 == 0) {
+        Pane_SetPos(((SeasonTeamCell *)arg0)->numberText, &lbl_1_bss_20470);
     }
 }
 

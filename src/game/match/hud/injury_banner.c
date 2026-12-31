@@ -24,6 +24,19 @@
 #include "game/roster/player_code.h"
 #include "game/screen.h"
 #include "game/season/ui/season_team_logo.h"
+
+/* Score Panel: 0x210 bytes. */
+typedef struct ScorePanel {
+    /* 000 */ void *vtable;
+    u8 pad4[0xEC];
+    /* 0F0 */ s32 unkF0;
+    /* 0F4 */ s32 unkF4;
+    /* 0F8 */ s32 unkF8;
+    /* 0FC */ s32 unkFC;
+    u8 pad100[0x100];
+    /* 200 */ s32 unk200;
+    u8 pad204[0xC];
+} ScorePanel;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -942,14 +955,14 @@ void *ScorePanel_New(void *arg0) {
 
 /* Prepares the empty panel of the score. */
 void *ScorePanel_Create(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_B650);
+    ((ScorePanel *)arg0)->vtable = ((u8 *)lbl_1_data_B650);
     Pane_Create((u8 *)arg0 + 0x10);
     Picture_Create((u8 *)arg0 + 0x100);
-    M2C_FIELD(arg0, s32 *, 0x200) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xFC) = 0;
+    ((ScorePanel *)arg0)->unk200 = 0;
+    ((ScorePanel *)arg0)->unkF0 = 0;
+    ((ScorePanel *)arg0)->unkF8 = 0;
+    ((ScorePanel *)arg0)->unkF4 = 0;
+    ((ScorePanel *)arg0)->unkFC = 0;
     return arg0;
 }
 

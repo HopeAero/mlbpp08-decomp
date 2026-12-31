@@ -51,6 +51,14 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/arrange/edit_team.h"
 #include "game/edit/looks_editor.h"
+#include "game/arrange/save_team_menu_data.h"
+
+/* Position Board: 0x210 bytes. */
+typedef struct PositionBoard {
+    u8 pad0[0xDC];
+    /* 0DC */ void *unkDC;
+    u8 padE0[0x130];
+} PositionBoard;
 s32 TeamCounts_GetAll(void *);
 s32 TeamCounts_GetMinors(void *);
 s32 TeamCounts_GetAllPitchers(s32 *);
@@ -1253,9 +1261,9 @@ void PositionBoard_Build(u8 *self) {
     struct Vec34CA0 a, b;
     f32 d;
     s32 i;
-    *(void **)(self + 0xDC) = ((void *(*)(void *, s32))Screen_CreatePanel)(self, 1);
-    Pane_SetRoot(*(void **)(self + 0xDC), 0);
-    v3C_34CA0(*(void **)(self + 0xDC), 71.0f, 124.0f);
+    ((PositionBoard *)self)->unkDC = ((void *(*)(void *, s32))Screen_CreatePanel)(self, 1);
+    Pane_SetRoot(((PositionBoard *)self)->unkDC, 0);
+    v3C_34CA0(((PositionBoard *)self)->unkDC, 71.0f, 124.0f);
     Screen_AttachNode(self + 0x110, self);
     Pane_SetRoot(self + 0x110, 0);
     Picture_Load(self + 0x110, 0xADE, 0x400000CC);
@@ -1325,19 +1333,19 @@ Unk8003E330* SaveTeamMenu_Create(Unk8003E330* arg0) {
     Pane_Create((u8 *)arg0 + 0x2AB0);
     Slide_Create((u8 *)arg0 + 0x2BA0);
     NodeGroup_Create((u8 *)arg0 + 0x2C20);
-    M2C_FIELD(arg0, s32 *, 0x29C8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x29C4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x29B0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x29B4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x29B8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x29BC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x29C0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x29CC) = 0;
-    M2C_FIELD(arg0, u8 *, 0x2C3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2B90) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2B94) = 0;
-    M2C_FIELD(arg0, f32 *, 0x2B98) = 0.0f;
-    M2C_FIELD(arg0, s32 *, 0x2C40) = 0;
+    ((SaveTeamMenu *)arg0)->unk29C8 = 0;
+    ((SaveTeamMenu *)arg0)->unk29C4 = 0;
+    ((SaveTeamMenu *)arg0)->unk29B0 = 0;
+    ((SaveTeamMenu *)arg0)->unk29B4 = 0;
+    ((SaveTeamMenu *)arg0)->unk29B8 = 0;
+    ((SaveTeamMenu *)arg0)->unk29BC = 0;
+    ((SaveTeamMenu *)arg0)->unk29C0 = 0;
+    ((SaveTeamMenu *)arg0)->unk29CC = 0;
+    ((SaveTeamMenu *)arg0)->unk2C3C = 0;
+    ((SaveTeamMenu *)arg0)->unk2B90 = 0;
+    ((SaveTeamMenu *)arg0)->unk2B94 = 0;
+    ((SaveTeamMenu *)arg0)->unk2B98 = 0.0f;
+    ((SaveTeamMenu *)arg0)->unk2C40 = 0;
     return arg0;
 }
 

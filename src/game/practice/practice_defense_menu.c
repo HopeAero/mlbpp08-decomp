@@ -31,6 +31,33 @@
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
 #include "game/edit/looks_editor.h"
+
+/* Practice Defense Menu: 0x3B70 bytes. */
+typedef struct PracticeDefenseMenu {
+    u8 pad0[0x3628];
+    /* 3628 */ void *unk3628;
+    /* 362C */ void *unk362C;
+    /* 3630 */ void *unk3630;
+    /* 3634 */ void *unk3634;
+    /* 3638 */ void *unk3638;
+    /* 363C */ void *unk363C;
+    /* 3640 */ void *unk3640;
+    /* 3644 */ void *unk3644;
+    u8 pad3648[0x8];
+    /* 3650 */ void *unk3650;
+    /* 3654 */ void *unk3654;
+    u8 pad3658[0x4];
+    /* 365C */ s32 unk365C;
+    /* 3660 */ s32 unk3660;
+    u8 pad3664[0x494];
+    /* 3AF8 */ s32 unk3AF8;
+    /* 3AFC */ s32 unk3AFC;
+    /* 3B00 */ s32 unk3B00;
+    /* 3B04 */ s32 unk3B04;
+    u8 pad3B08[0x64];
+    /* 3B6C */ u8 unk3B6C;
+    u8 pad3B6D[0x3];
+} PracticeDefenseMenu;
 /* Packs this screen loads (0 ends the list). */
 const u32 packs_2A1114[12] = { 0x1f, 0x647, 0x495, 0x69b, 0x689, 0x134, 0x687, 0xbdd, 0x219, 0x29f, 0x7bf, 0x0 };
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
@@ -671,14 +698,14 @@ void PracticeDefenseMenu_Update(u8 *p) {
     void *item;
     Screen_Update(p);
     changed = 0;
-    if ((u32)((*(s32 *)(p + 0x3B00)) - 3) <= 1) {
+    if ((u32)((((PracticeDefenseMenu *)p)->unk3B00) - 3) <= 1) {
         Pane_SetClipping(p + 0x2E80, 1);
-        Pane_SetX((*(void * *)(p + 0x3650)), ((f32 *)(p + 0x3B08))[*(s32 *)(p + 0x3B00)] + (f32)(((f32 *)(p + 0x3B30))[*(s32 *)(p + 0x3B00)] * ListCursor_GetColumn(p + (*(s32 *)(p + 0x3B00)) * 0x6C + 0x36C0)));
-        Pane_SetY((*(void * *)(p + 0x3650)), ((f32 *)(p + 0x3B1C))[*(s32 *)(p + 0x3B00)] + (f32)(((f32 *)(p + 0x3B44))[*(s32 *)(p + 0x3B00)] * ListCursor_GetRow(p + (*(s32 *)(p + 0x3B00)) * 0x6C + 0x36C0)));
-        if ((*(s32 *)(p + 0x3B00)) == 3) {
+        Pane_SetX((((PracticeDefenseMenu *)p)->unk3650), ((f32 *)(p + 0x3B08))[((PracticeDefenseMenu *)p)->unk3B00] + (f32)(((f32 *)(p + 0x3B30))[((PracticeDefenseMenu *)p)->unk3B00] * ListCursor_GetColumn(p + (((PracticeDefenseMenu *)p)->unk3B00) * 0x6C + 0x36C0)));
+        Pane_SetY((((PracticeDefenseMenu *)p)->unk3650), ((f32 *)(p + 0x3B1C))[((PracticeDefenseMenu *)p)->unk3B00] + (f32)(((f32 *)(p + 0x3B44))[((PracticeDefenseMenu *)p)->unk3B00] * ListCursor_GetRow(p + (((PracticeDefenseMenu *)p)->unk3B00) * 0x6C + 0x36C0)));
+        if ((((PracticeDefenseMenu *)p)->unk3B00) == 3) {
             Pane_SetX(p + 0x2F60, Pane_GetX(p + 0x2CC0));
             Pane_SetY(p + 0x2F60, Pane_GetY(p + 0x2CC0));
-        } else if ((*(s32 *)(p + 0x3B00)) == 4) {
+        } else if ((((PracticeDefenseMenu *)p)->unk3B00) == 4) {
             Pane_SetX(p + 0x2F60, Pane_GetX(p + 0x2DA0));
             Pane_SetY(p + 0x2F60, Pane_GetY(p + 0x2DA0));
         }
@@ -686,13 +713,13 @@ void PracticeDefenseMenu_Update(u8 *p) {
         Pane_SetPosXY(p + 0x2F60, 0.0f, 0.0f);
         Pane_SetClipping(p + 0x2E80, 0);
     }
-    if (p[(*(s32 *)(p + 0x3AF8)) + 0x3B58]) {
+    if (p[(((PracticeDefenseMenu *)p)->unk3AF8) + 0x3B58]) {
 {
 u8 * obj;
-        obj = (*(s32 *)(p + 0x3AF8)) == 0 ? p + 0x2CC0 : p + 0x2DA0;
-        if (((f32 *)(p + 0x3B64))[*(s32 *)(p + 0x3AF8)] != Pane_GetY(obj)) {
-            Pane_AddY(obj, ((f32 *)(p + 0x3B5C))[*(s32 *)(p + 0x3AF8)]);
-            i = (*(s32 *)(p + 0x3AF8));
+        obj = (((PracticeDefenseMenu *)p)->unk3AF8) == 0 ? p + 0x2CC0 : p + 0x2DA0;
+        if (((f32 *)(p + 0x3B64))[((PracticeDefenseMenu *)p)->unk3AF8] != Pane_GetY(obj)) {
+            Pane_AddY(obj, ((f32 *)(p + 0x3B5C))[((PracticeDefenseMenu *)p)->unk3AF8]);
+            i = (((PracticeDefenseMenu *)p)->unk3AF8);
             if (((f32 *)(p + 0x3B5C))[i] > 0.0f) {
                 if (Pane_GetY(obj) > ((f32 *)(p + 0x3B64))[i])
                     Pane_SetY(obj, ((f32 *)(p + 0x3B64))[i]);
@@ -701,287 +728,287 @@ u8 * obj;
                     Pane_SetY(obj, ((f32 *)(p + 0x3B64))[i]);
             }
         }
-        i = (*(s32 *)(p + 0x3AF8));
+        i = (((PracticeDefenseMenu *)p)->unk3AF8);
         if (((f32 *)(p + 0x3B64))[i] == Pane_GetY(obj))
             p[i + 0x3B58] = 0;
         return;
 }
     }
     if (Input_IsPreviousTabPressed(0)) {
-        if ((*(s32 *)(p + 0x365C)) && (*(s32 *)(p + 0x3660)) && (*(s32 *)(p + 0x3AF8)) != 0 && (*(s32 *)(p + 0x3B04)) != 1) {
+        if ((((PracticeDefenseMenu *)p)->unk365C) && (((PracticeDefenseMenu *)p)->unk3660) && (((PracticeDefenseMenu *)p)->unk3AF8) != 0 && (((PracticeDefenseMenu *)p)->unk3B04) != 1) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            (*(s32 *)(p + 0x3AF8)) = 0;
+            (((PracticeDefenseMenu *)p)->unk3AF8) = 0;
             ((struct VDelObj *)(p + 0x2B00))->vf10(1);
             ((struct VDelObj *)(p + 0x2BE0))->vf10(0);
-            if ((*(s32 *)(p + 0x3AFC)) == 4) (*(s32 *)(p + 0x3AFC)) = 3;
-            ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][3], 0);
-            ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][4], 0);
+            if ((((PracticeDefenseMenu *)p)->unk3AFC) == 4) (((PracticeDefenseMenu *)p)->unk3AFC) = 3;
+            ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][3], 0);
+            ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][4], 0);
             Pane_SetY(p + 0x2CC0, 0.0f);
 {
 u8 * obj;
-            obj = ((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][3];
+            obj = ((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][3];
             if (ListCursor_GetCount(obj) > 15)
-                ScrollBar_SetPosition((*(void * *)(p + 0x3628)), ListCursor_GetFirstRow(obj) + ListCursor_GetVisibleRows(obj) - 1, 0);
+                ScrollBar_SetPosition((((PracticeDefenseMenu *)p)->unk3628), ListCursor_GetFirstRow(obj) + ListCursor_GetVisibleRows(obj) - 1, 0);
             changed = 1;
-            PracticeDefenseMenu_StartScroll(p, (*(s32 *)(p + 0x3AF8)), 0.125f);
+            PracticeDefenseMenu_StartScroll(p, (((PracticeDefenseMenu *)p)->unk3AF8), 0.125f);
 }
         }
     }
     else if (Input_IsNextTabPressed(0)) {
-        if ((*(s32 *)(p + 0x365C)) && (*(s32 *)(p + 0x3660)) && (*(s32 *)(p + 0x3AF8)) != 1 && (*(s32 *)(p + 0x3B04)) != 1) {
+        if ((((PracticeDefenseMenu *)p)->unk365C) && (((PracticeDefenseMenu *)p)->unk3660) && (((PracticeDefenseMenu *)p)->unk3AF8) != 1 && (((PracticeDefenseMenu *)p)->unk3B04) != 1) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            (*(s32 *)(p + 0x3AF8)) = 1;
+            (((PracticeDefenseMenu *)p)->unk3AF8) = 1;
             ((struct VDelObj *)(p + 0x2B00))->vf10(0);
             ((struct VDelObj *)(p + 0x2BE0))->vf10(1);
-            if ((*(s32 *)(p + 0x3AFC)) == 3) (*(s32 *)(p + 0x3AFC)) = 4;
-            ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][3], 0);
-            ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][4], 0);
+            if ((((PracticeDefenseMenu *)p)->unk3AFC) == 3) (((PracticeDefenseMenu *)p)->unk3AFC) = 4;
+            ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][3], 0);
+            ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][4], 0);
             Pane_SetY(p + 0x2DA0, 0.0f);
 {
 u8 * obj;
-            obj = ((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][4];
+            obj = ((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][4];
             if (ListCursor_GetCount(obj) > 15)
-                ScrollBar_SetPosition((*(void * *)(p + 0x362C)), ListCursor_GetFirstRow(obj) + ListCursor_GetVisibleRows(obj) - 1, 0);
+                ScrollBar_SetPosition((((PracticeDefenseMenu *)p)->unk362C), ListCursor_GetFirstRow(obj) + ListCursor_GetVisibleRows(obj) - 1, 0);
             changed = 1;
-            PracticeDefenseMenu_StartScroll(p, (*(s32 *)(p + 0x3AF8)), 0.125f);
+            PracticeDefenseMenu_StartScroll(p, (((PracticeDefenseMenu *)p)->unk3AF8), 0.125f);
 }
         }
     }
     else if (Input_IsRightPressed(0)) {
-        if ((*(s32 *)(p + 0x3AFC)) == 1) {
+        if ((((PracticeDefenseMenu *)p)->unk3AFC) == 1) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            i = ListCursor_GetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))]);
-            if ((*(s32 *)(p + 0x3B00)) == 6) {
-                (*(s32 *)(p + 0x3AFC)) = 2;
-                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], i);
+            i = ListCursor_GetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)]);
+            if ((((PracticeDefenseMenu *)p)->unk3B00) == 6) {
+                (((PracticeDefenseMenu *)p)->unk3AFC) = 2;
+                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], i);
             } else {
 {
 u32 next;
-                next = (*(s32 *)(p + 0x3AF8)) == 0 ? ROW2A_LEFT : ROW2A_RIGHT;
-                i = ListCursor_GetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))]);
+                next = (((PracticeDefenseMenu *)p)->unk3AF8) == 0 ? ROW2A_LEFT : ROW2A_RIGHT;
+                i = ListCursor_GetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)]);
                 if (i - 4 < 0)
-                    i = ListCursor_GetFirstRow(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][next]) * 3;
+                    i = ListCursor_GetFirstRow(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][next]) * 3;
                 else
-                    i = (i - 4 + ListCursor_GetFirstRow(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][next])) * 3;
-                limit = ListCursor_GetColumnBottom(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][next], 0);
-                (*(s32 *)(p + 0x3AFC)) = next;
-                if (i <= limit) ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], i);
-                else ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], limit);
-                PracticeDefenseMenu_StartScroll(p, (*(s32 *)(p + 0x3AF8)), 0.125f);
+                    i = (i - 4 + ListCursor_GetFirstRow(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][next])) * 3;
+                limit = ListCursor_GetColumnBottom(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][next], 0);
+                (((PracticeDefenseMenu *)p)->unk3AFC) = next;
+                if (i <= limit) ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], i);
+                else ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], limit);
+                PracticeDefenseMenu_StartScroll(p, (((PracticeDefenseMenu *)p)->unk3AF8), 0.125f);
 }
             }
-        } else if ((*(s32 *)(p + 0x3AFC)) == 2) {
-            if ((*(s32 *)(p + 0x3B00)) != 2) {
+        } else if ((((PracticeDefenseMenu *)p)->unk3AFC) == 2) {
+            if ((((PracticeDefenseMenu *)p)->unk3B00) != 2) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
 {
 u32 next;
-                next = (*(s32 *)(p + 0x3AF8)) == 0 ? ROW2A_LEFT : ROW2A_RIGHT;
-                i = ListCursor_GetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))]);
+                next = (((PracticeDefenseMenu *)p)->unk3AF8) == 0 ? ROW2A_LEFT : ROW2A_RIGHT;
+                i = ListCursor_GetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)]);
                 if (i - 4 < 0)
-                    i = ListCursor_GetFirstRow(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][next]) * 3;
+                    i = ListCursor_GetFirstRow(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][next]) * 3;
                 else
-                    i = (i - 4 + ListCursor_GetFirstRow(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][next])) * 3;
-                limit = ListCursor_GetColumnBottom(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][next], 0);
-                (*(s32 *)(p + 0x3AFC)) = next;
-                if (i <= limit) ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], i);
-                else ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], limit);
-                PracticeDefenseMenu_StartScroll(p, (*(s32 *)(p + 0x3AF8)), 0.125f);
+                    i = (i - 4 + ListCursor_GetFirstRow(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][next])) * 3;
+                limit = ListCursor_GetColumnBottom(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][next], 0);
+                (((PracticeDefenseMenu *)p)->unk3AFC) = next;
+                if (i <= limit) ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], i);
+                else ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], limit);
+                PracticeDefenseMenu_StartScroll(p, (((PracticeDefenseMenu *)p)->unk3AF8), 0.125f);
 }
             }
-        } else if ((*(s32 *)(p + 0x3AFC)) == 3) {
+        } else if ((((PracticeDefenseMenu *)p)->unk3AFC) == 3) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            ListCursor_MoveRight(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))]);
-            if (ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))])) {
-                i = fn_1_83590(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))]);
+            ListCursor_MoveRight(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)]);
+            if (ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)])) {
+                i = fn_1_83590(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)]);
                 if (i > 4) i = 4;
-                (*(s32 *)(p + 0x3AFC)) = 1;
-                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], i + 4);
+                (((PracticeDefenseMenu *)p)->unk3AFC) = 1;
+                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], i + 4);
             }
-        } else if ((*(s32 *)(p + 0x3AFC)) == 4) {
+        } else if ((((PracticeDefenseMenu *)p)->unk3AFC) == 4) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            ListCursor_MoveRight(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))]);
-            if (ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))])) {
-                i = fn_1_83590(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))]);
+            ListCursor_MoveRight(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)]);
+            if (ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)])) {
+                i = fn_1_83590(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)]);
                 if (i > 4) i = 4;
-                (*(s32 *)(p + 0x3AFC)) = 1;
-                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], i + 4);
+                (((PracticeDefenseMenu *)p)->unk3AFC) = 1;
+                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], i + 4);
             }
-        } else if (ListCursor_GetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))])) {
+        } else if (ListCursor_GetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)])) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
         changed = 1;
     }
     else if (Input_IsLeftPressed(0)) {
-        i = ListCursor_GetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))]);
-        if ((*(s32 *)(p + 0x3AFC)) == 1) {
+        i = ListCursor_GetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)]);
+        if ((((PracticeDefenseMenu *)p)->unk3AFC) == 1) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            i = ListCursor_GetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))]);
+            i = ListCursor_GetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)]);
 {
 u32 next;
-            next = (*(s32 *)(p + 0x3AF8)) == 0 ? ROW2A_LEFT : ROW2A_RIGHT;
+            next = (((PracticeDefenseMenu *)p)->unk3AF8) == 0 ? ROW2A_LEFT : ROW2A_RIGHT;
             if (i - 4 < 0)
-                i = ListCursor_GetFirstRow(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][next]) * 3 + 2;
+                i = ListCursor_GetFirstRow(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][next]) * 3 + 2;
             else
-                i = (i - 4 + ListCursor_GetFirstRow(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][next])) * 3 + 2;
-            limit = ListCursor_GetCount(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][next]) - 1;
-            (*(s32 *)(p + 0x3AFC)) = next;
-            if (i <= limit) ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], i);
-            else if (limit <= 2) ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], limit);
-            else ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], ListCursor_GetColumnBottom(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], 2));
-            PracticeDefenseMenu_StartScroll(p, (*(s32 *)(p + 0x3AF8)), 0.125f);
+                i = (i - 4 + ListCursor_GetFirstRow(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][next])) * 3 + 2;
+            limit = ListCursor_GetCount(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][next]) - 1;
+            (((PracticeDefenseMenu *)p)->unk3AFC) = next;
+            if (i <= limit) ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], i);
+            else if (limit <= 2) ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], limit);
+            else ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], ListCursor_GetColumnBottom(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], 2));
+            PracticeDefenseMenu_StartScroll(p, (((PracticeDefenseMenu *)p)->unk3AF8), 0.125f);
 }
-        } else if ((*(s32 *)(p + 0x3AFC)) == 2) {
-            if ((*(s32 *)(p + 0x3B00)) != 2) {
+        } else if ((((PracticeDefenseMenu *)p)->unk3AFC) == 2) {
+            if ((((PracticeDefenseMenu *)p)->unk3B00) != 2) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
-                (*(s32 *)(p + 0x3AFC)) = 1;
-                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], i);
+                (((PracticeDefenseMenu *)p)->unk3AFC) = 1;
+                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], i);
             }
-        } else if ((*(s32 *)(p + 0x3AFC)) == 3) {
+        } else if ((((PracticeDefenseMenu *)p)->unk3AFC) == 3) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            ListCursor_MoveLeft(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))]);
-            if (ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))])) {
-                i = fn_1_83590(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))]);
+            ListCursor_MoveLeft(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)]);
+            if (ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)])) {
+                i = fn_1_83590(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)]);
                 if (i > 4) i = 4;
 {
 u32 next;
-                next = (*(s32 *)(p + 0x3B00)) == 6 ? ROW2A_TAB : ROW2A_LIST;
-                (*(s32 *)(p + 0x3AFC)) = next;
-                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], i + 4);
+                next = (((PracticeDefenseMenu *)p)->unk3B00) == 6 ? ROW2A_TAB : ROW2A_LIST;
+                (((PracticeDefenseMenu *)p)->unk3AFC) = next;
+                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], i + 4);
 }
             }
-        } else if ((*(s32 *)(p + 0x3AFC)) == 4) {
+        } else if ((((PracticeDefenseMenu *)p)->unk3AFC) == 4) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            ListCursor_MoveLeft(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))]);
-            if (ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))])) {
-                i = fn_1_83590(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))]);
+            ListCursor_MoveLeft(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)]);
+            if (ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)])) {
+                i = fn_1_83590(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)]);
                 if (i > 4) i = 4;
 {
 u32 next;
-                next = (*(s32 *)(p + 0x3B00)) == 6 ? ROW2A_TAB : ROW2A_LIST;
-                (*(s32 *)(p + 0x3AFC)) = next;
-                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], i + 4);
+                next = (((PracticeDefenseMenu *)p)->unk3B00) == 6 ? ROW2A_TAB : ROW2A_LIST;
+                (((PracticeDefenseMenu *)p)->unk3AFC) = next;
+                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], i + 4);
 }
             }
-        } else if (i != ListCursor_GetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))])) {
+        } else if (i != ListCursor_GetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)])) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
         changed = 1;
     }
     else if (Input_IsUpPressed(0)) {
-        ListCursor_MoveUp(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))]);
-        if ((*(s32 *)(p + 0x3AFC)) == 1) {
-            if ((*(s32 *)(p + 0x3B04)) == 0 && ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))])) {
-                (*(s32 *)(p + 0x3AFC)) = 0;
-                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], 0);
+        ListCursor_MoveUp(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)]);
+        if ((((PracticeDefenseMenu *)p)->unk3AFC) == 1) {
+            if ((((PracticeDefenseMenu *)p)->unk3B04) == 0 && ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)])) {
+                (((PracticeDefenseMenu *)p)->unk3AFC) = 0;
+                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], 0);
             }
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        } else if ((*(s32 *)(p + 0x3AFC)) == 2) {
-            if ((*(s32 *)(p + 0x3B04)) == 0 && ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))])) {
-                (*(s32 *)(p + 0x3AFC)) = 0;
-                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], 0);
+        } else if ((((PracticeDefenseMenu *)p)->unk3AFC) == 2) {
+            if ((((PracticeDefenseMenu *)p)->unk3B04) == 0 && ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)])) {
+                (((PracticeDefenseMenu *)p)->unk3AFC) = 0;
+                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], 0);
             }
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        } else if ((*(s32 *)(p + 0x3AFC)) == 3) {
-            if ((*(s32 *)(p + 0x3B04)) == 0 && ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))])) {
-                (*(s32 *)(p + 0x3AFC)) = 0;
-                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], 0);
+        } else if ((((PracticeDefenseMenu *)p)->unk3AFC) == 3) {
+            if ((((PracticeDefenseMenu *)p)->unk3B04) == 0 && ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)])) {
+                (((PracticeDefenseMenu *)p)->unk3AFC) = 0;
+                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], 0);
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             } else {
-                if ((*(s32 *)(p + 0x3B04)) != 1 || !ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))])) {
-                    PracticeDefenseMenu_StartScroll(p, (*(s32 *)(p + 0x3AF8)), 0.125f);
+                if ((((PracticeDefenseMenu *)p)->unk3B04) != 1 || !ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)])) {
+                    PracticeDefenseMenu_StartScroll(p, (((PracticeDefenseMenu *)p)->unk3AF8), 0.125f);
                     Sound_PlayEffect(Engine_GetSound(), 0x1000);
                 }
             }
-        } else if ((*(s32 *)(p + 0x3AFC)) == 4) {
-            if ((*(s32 *)(p + 0x3B04)) == 0 && ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))])) {
-                (*(s32 *)(p + 0x3AFC)) = 0;
-                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], 0);
+        } else if ((((PracticeDefenseMenu *)p)->unk3AFC) == 4) {
+            if ((((PracticeDefenseMenu *)p)->unk3B04) == 0 && ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)])) {
+                (((PracticeDefenseMenu *)p)->unk3AFC) = 0;
+                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], 0);
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             } else {
-                if ((*(s32 *)(p + 0x3B04)) != 1 || !ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))])) {
-                    PracticeDefenseMenu_StartScroll(p, (*(s32 *)(p + 0x3AF8)), 0.125f);
+                if ((((PracticeDefenseMenu *)p)->unk3B04) != 1 || !ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)])) {
+                    PracticeDefenseMenu_StartScroll(p, (((PracticeDefenseMenu *)p)->unk3AF8), 0.125f);
                     Sound_PlayEffect(Engine_GetSound(), 0x1000);
                 }
             }
         } else {
-            (*(s32 *)(p + 0x3AFC)) = 1;
-            ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], 8);
+            (((PracticeDefenseMenu *)p)->unk3AFC) = 1;
+            ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], 8);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
         changed = 1;
     }
     else if (Input_IsDownPressed(0)) {
-        ListCursor_MoveDown(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))]);
-        if ((*(s32 *)(p + 0x3AFC)) == 1) {
-            if ((*(s32 *)(p + 0x3B04)) == 0 && ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))])) {
-                (*(s32 *)(p + 0x3AFC)) = 0;
-                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], 0);
+        ListCursor_MoveDown(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)]);
+        if ((((PracticeDefenseMenu *)p)->unk3AFC) == 1) {
+            if ((((PracticeDefenseMenu *)p)->unk3B04) == 0 && ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)])) {
+                (((PracticeDefenseMenu *)p)->unk3AFC) = 0;
+                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], 0);
             }
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        } else if ((*(s32 *)(p + 0x3AFC)) == 2) {
-            if ((*(s32 *)(p + 0x3B04)) == 0 && ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))])) {
-                (*(s32 *)(p + 0x3AFC)) = 0;
-                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], 0);
+        } else if ((((PracticeDefenseMenu *)p)->unk3AFC) == 2) {
+            if ((((PracticeDefenseMenu *)p)->unk3B04) == 0 && ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)])) {
+                (((PracticeDefenseMenu *)p)->unk3AFC) = 0;
+                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], 0);
             }
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        } else if ((*(s32 *)(p + 0x3AFC)) == 3) {
-            if ((*(s32 *)(p + 0x3B04)) == 0 && ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))])) {
-                (*(s32 *)(p + 0x3AFC)) = 0;
-                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], 0);
+        } else if ((((PracticeDefenseMenu *)p)->unk3AFC) == 3) {
+            if ((((PracticeDefenseMenu *)p)->unk3B04) == 0 && ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)])) {
+                (((PracticeDefenseMenu *)p)->unk3AFC) = 0;
+                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], 0);
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             } else {
-                if ((*(s32 *)(p + 0x3B04)) != 1 || !ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))])) {
-                    PracticeDefenseMenu_StartScroll(p, (*(s32 *)(p + 0x3AF8)), 0.125f);
+                if ((((PracticeDefenseMenu *)p)->unk3B04) != 1 || !ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)])) {
+                    PracticeDefenseMenu_StartScroll(p, (((PracticeDefenseMenu *)p)->unk3AF8), 0.125f);
                     Sound_PlayEffect(Engine_GetSound(), 0x1000);
                 }
             }
-        } else if ((*(s32 *)(p + 0x3AFC)) == 4) {
-            if ((*(s32 *)(p + 0x3B04)) == 0 && ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))])) {
-                (*(s32 *)(p + 0x3AFC)) = 0;
-                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], 0);
+        } else if ((((PracticeDefenseMenu *)p)->unk3AFC) == 4) {
+            if ((((PracticeDefenseMenu *)p)->unk3B04) == 0 && ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)])) {
+                (((PracticeDefenseMenu *)p)->unk3AFC) = 0;
+                ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], 0);
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             } else {
-                if ((*(s32 *)(p + 0x3B04)) != 1 || !ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))])) {
-                    PracticeDefenseMenu_StartScroll(p, (*(s32 *)(p + 0x3AF8)), 0.125f);
+                if ((((PracticeDefenseMenu *)p)->unk3B04) != 1 || !ListCursor_DidMove(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)])) {
+                    PracticeDefenseMenu_StartScroll(p, (((PracticeDefenseMenu *)p)->unk3AF8), 0.125f);
                     Sound_PlayEffect(Engine_GetSound(), 0x1000);
                 }
             }
         } else {
-            (*(s32 *)(p + 0x3AFC)) = 1;
-            ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], 0);
+            (((PracticeDefenseMenu *)p)->unk3AFC) = 1;
+            ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], 0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
         changed = 1;
     }
     else if (Input_IsAcceptPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        if ((*(s32 *)(p + 0x3AFC)) == 0) {
+        if ((((PracticeDefenseMenu *)p)->unk3AFC) == 0) {
             ((struct VObj2A11C0 *)p)->vfC0(0x199, 0);
             Screen_SetState(p, 7);
-        } else if ((*(s32 *)(p + 0x3B04)) == 0) {
-            CursorFrame_SetStill(((void **)(p + 0x3650))[(*(s32 *)(p + 0x3B04))], 1);
+        } else if ((((PracticeDefenseMenu *)p)->unk3B04) == 0) {
+            CursorFrame_SetStill(((void **)(p + 0x3650))[(((PracticeDefenseMenu *)p)->unk3B04)], 1);
 {
 u8 * obj;
-            obj = ((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))];
-            i = PracticeDefenseMenu_GetLineupRow(p, (*(s32 *)(p + 0x3AFC)), ListCursor_GetIndex(obj));
-            PlayerCard_SetPlayer((*(void * *)(p + 0x3640)), (void *)PracticeDefenseMenu_GetPlayerData(p, i));
-            PlayerCard_SetSideByPosition((*(void * *)(p + 0x3640)));
-            (*(s32 *)(p + 0x3B04)) = 1;
-            ((struct VDelObj *)((void **)(p + 0x3650))[(*(s32 *)(p + 0x3B04))])->vf10(1);
-            ListCursor_CopyPlace(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], obj);
-            (*(s32 *)(p + 0x3B00)) = (*(s32 *)(p + 0x3AFC));
+            obj = ((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)];
+            i = PracticeDefenseMenu_GetLineupRow(p, (((PracticeDefenseMenu *)p)->unk3AFC), ListCursor_GetIndex(obj));
+            PlayerCard_SetPlayer((((PracticeDefenseMenu *)p)->unk3640), (void *)PracticeDefenseMenu_GetPlayerData(p, i));
+            PlayerCard_SetSideByPosition((((PracticeDefenseMenu *)p)->unk3640));
+            (((PracticeDefenseMenu *)p)->unk3B04) = 1;
+            ((struct VDelObj *)((void **)(p + 0x3650))[(((PracticeDefenseMenu *)p)->unk3B04)])->vf10(1);
+            ListCursor_CopyPlace(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], obj);
+            (((PracticeDefenseMenu *)p)->unk3B00) = (((PracticeDefenseMenu *)p)->unk3AFC);
             ListCursor_CopyPlace(p + 0x3A20, p + 0x3804);
             ListCursor_CopyPlace(p + 0x3A8C, p + 0x3870);
 }
-        } else if ((*(s32 *)(p + 0x3B04)) == 1) {
+        } else if ((((PracticeDefenseMenu *)p)->unk3B04) == 1) {
             i = ListCursor_GetIndex(p + (*(u32 *)(p + 0x3AFC)) * 0x6C + 0x38DC);
-            PracticeDefenseMenu_SwapSlots(p, (*(s32 *)(p + 0x3B00)), ListCursor_GetIndex(p + (*(s32 *)(p + 0x3B00)) * 0x6C + 0x36C0), (*(s32 *)(p + 0x3AFC)), i);
-            ((struct VDelObj *)((void **)(p + 0x3650))[(*(s32 *)(p + 0x3B04))])->vf10(0);
-            i = ListCursor_GetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))]);
-            (*(s32 *)(p + 0x3B04)) = 0;
-            CursorFrame_SetStill(((void **)(p + 0x3650))[*(s32 *)(p + 0x3B04)], 0);
-            ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], i);
-            (*(s32 *)(p + 0x3B00)) = 6;
+            PracticeDefenseMenu_SwapSlots(p, (((PracticeDefenseMenu *)p)->unk3B00), ListCursor_GetIndex(p + (((PracticeDefenseMenu *)p)->unk3B00) * 0x6C + 0x36C0), (((PracticeDefenseMenu *)p)->unk3AFC), i);
+            ((struct VDelObj *)((void **)(p + 0x3650))[(((PracticeDefenseMenu *)p)->unk3B04)])->vf10(0);
+            i = ListCursor_GetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)]);
+            (((PracticeDefenseMenu *)p)->unk3B04) = 0;
+            CursorFrame_SetStill(((void **)(p + 0x3650))[((PracticeDefenseMenu *)p)->unk3B04], 0);
+            ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], i);
+            (((PracticeDefenseMenu *)p)->unk3B00) = 6;
             ListCursor_CopyPlace(p + 0x3804, p + 0x3A20);
             ListCursor_CopyPlace(p + 0x3870, p + 0x3A8C);
         }
@@ -989,31 +1016,31 @@ u8 * obj;
     }
     else if (Input_IsCancelPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        if (!(*(s32 *)(p + 0x3AFC))) {
+        if (!(((PracticeDefenseMenu *)p)->unk3AFC)) {
             ((struct VObj2A11C0 *)p)->vfC0(0x1A1, 0);
             Screen_SetState(p, 7);
-        } else if ((*(s32 *)(p + 0x3B04)) == 0) {
-            (*(s32 *)(p + 0x3AFC)) = 0;
-            ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], 0);
-            (*(s32 *)(p + 0x3B00)) = 6;
-        } else if ((*(s32 *)(p + 0x3B04)) == 1) {
-            ((struct VDelObj *)((void **)(p + 0x3650))[(*(s32 *)(p + 0x3B04))])->vf10(0);
+        } else if ((((PracticeDefenseMenu *)p)->unk3B04) == 0) {
+            (((PracticeDefenseMenu *)p)->unk3AFC) = 0;
+            ListCursor_SetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], 0);
+            (((PracticeDefenseMenu *)p)->unk3B00) = 6;
+        } else if ((((PracticeDefenseMenu *)p)->unk3B04) == 1) {
+            ((struct VDelObj *)((void **)(p + 0x3650))[(((PracticeDefenseMenu *)p)->unk3B04)])->vf10(0);
 {
 u8 * obj;
-            obj = ((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))];
-            (*(s32 *)(p + 0x3B04)) = 0;
-            ListCursor_CopyPlace(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))], obj);
-            CursorFrame_SetStill(((void **)(p + 0x3650))[(*(s32 *)(p + 0x3B04))], 0);
-            (*(s32 *)(p + 0x3B00)) = 6;
+            obj = ((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)];
+            (((PracticeDefenseMenu *)p)->unk3B04) = 0;
+            ListCursor_CopyPlace(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)], obj);
+            CursorFrame_SetStill(((void **)(p + 0x3650))[(((PracticeDefenseMenu *)p)->unk3B04)], 0);
+            (((PracticeDefenseMenu *)p)->unk3B00) = 6;
             ListCursor_CopyPlace(p + 0x3804, p + 0x3A20);
             ListCursor_CopyPlace(p + 0x3870, p + 0x3A8C);
 }
         }
         changed = 1;
     }
-    else if (Input_IsDataPressed(0) && (*(u8 *)(p + 0x3B6C))) {
+    else if (Input_IsDataPressed(0) && (((PracticeDefenseMenu *)p)->unk3B6C)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        i = PracticeDefenseMenu_GetLineupRow(p, (*(s32 *)(p + 0x3AFC)), ListCursor_GetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))]));
+        i = PracticeDefenseMenu_GetLineupRow(p, (((PracticeDefenseMenu *)p)->unk3AFC), ListCursor_GetIndex(((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)]));
         item = (void *)PracticeDefenseMenu_GetPlayerData(p, i);
         if (item && Player_IsUsed(item)) {
             PlayerSheet_ShowPlayer(fn_1_E4E08(p), item);
@@ -1023,91 +1050,91 @@ u8 * obj;
     if (!changed) return;
 {
 u8 * obj;
-    obj = ((u8 (*)[5][0x6C])(p + 0x36C0))[(*(s32 *)(p + 0x3B04))][(*(s32 *)(p + 0x3AFC))];
-    if ((*(s32 *)(p + 0x3AFC)) == 1) {
-        Pane_SetX(((void **)(p + 0x3650))[(*(s32 *)(p + 0x3B04))], ((f32 *)(p + 0x3B08))[*(s32 *)(p + 0x3AFC)] + (f32)(((f32 *)(p + 0x3B30))[*(s32 *)(p + 0x3AFC)] * ListCursor_GetColumn(obj)));
-        Pane_SetY(((void **)(p + 0x3650))[(*(s32 *)(p + 0x3B04))], ((f32 *)(p + 0x3B1C))[*(s32 *)(p + 0x3AFC)] + (f32)(((f32 *)(p + 0x3B44))[*(s32 *)(p + 0x3AFC)] * ListCursor_GetRow(obj)));
-        CursorFrame_SetSizeKind(((void **)(p + 0x3650))[(*(s32 *)(p + 0x3B04))], 1);
-        i = PracticeDefenseMenu_GetLineupRow(p, (*(s32 *)(p + 0x3AFC)), ListCursor_GetIndex(obj));
-        PlayerCard_SetPlayer((*(void * *)(p + 0x3644)), (void *)PracticeDefenseMenu_GetPlayerData(p, i));
-        PlayerCard_SetSideByPosition((*(void * *)(p + 0x3644)));
-    } else if ((*(s32 *)(p + 0x3AFC)) == 2) {
+    obj = ((u8 (*)[5][0x6C])(p + 0x36C0))[(((PracticeDefenseMenu *)p)->unk3B04)][(((PracticeDefenseMenu *)p)->unk3AFC)];
+    if ((((PracticeDefenseMenu *)p)->unk3AFC) == 1) {
+        Pane_SetX(((void **)(p + 0x3650))[(((PracticeDefenseMenu *)p)->unk3B04)], ((f32 *)(p + 0x3B08))[((PracticeDefenseMenu *)p)->unk3AFC] + (f32)(((f32 *)(p + 0x3B30))[((PracticeDefenseMenu *)p)->unk3AFC] * ListCursor_GetColumn(obj)));
+        Pane_SetY(((void **)(p + 0x3650))[(((PracticeDefenseMenu *)p)->unk3B04)], ((f32 *)(p + 0x3B1C))[((PracticeDefenseMenu *)p)->unk3AFC] + (f32)(((f32 *)(p + 0x3B44))[((PracticeDefenseMenu *)p)->unk3AFC] * ListCursor_GetRow(obj)));
+        CursorFrame_SetSizeKind(((void **)(p + 0x3650))[(((PracticeDefenseMenu *)p)->unk3B04)], 1);
+        i = PracticeDefenseMenu_GetLineupRow(p, (((PracticeDefenseMenu *)p)->unk3AFC), ListCursor_GetIndex(obj));
+        PlayerCard_SetPlayer((((PracticeDefenseMenu *)p)->unk3644), (void *)PracticeDefenseMenu_GetPlayerData(p, i));
+        PlayerCard_SetSideByPosition((((PracticeDefenseMenu *)p)->unk3644));
+    } else if ((((PracticeDefenseMenu *)p)->unk3AFC) == 2) {
         pos = Layout_GetPlace(0x495, 0x400E5324);
-        Pane_SetX(((void **)(p + 0x3650))[(*(s32 *)(p + 0x3B04))], pos[0]);
-        Pane_SetY(((void **)(p + 0x3650))[(*(s32 *)(p + 0x3B04))], pos[1] + ListCursor_GetRow(obj) * (s16)PlayerPlate_GetHeight());
-        CursorFrame_SetSize(((void **)(p + 0x3650))[(*(s32 *)(p + 0x3B04))], 26.0f, 28.0f);
-        i = PracticeDefenseMenu_GetLineupRow(p, (*(s32 *)(p + 0x3AFC)), ListCursor_GetIndex(obj));
-        PlayerCard_SetPlayer((*(void * *)(p + 0x3644)), (void *)PracticeDefenseMenu_GetPlayerData(p, i));
-        PlayerCard_SetSideByPosition((*(void * *)(p + 0x3644)));
-    } else if ((*(s32 *)(p + 0x3AFC)) == 3) {
-        Pane_SetX(((void **)(p + 0x3650))[(*(s32 *)(p + 0x3B04))], ((f32 *)(p + 0x3B08))[*(s32 *)(p + 0x3AFC)] + (f32)(((f32 *)(p + 0x3B30))[*(s32 *)(p + 0x3AFC)] * ListCursor_GetVisibleColumn(obj)));
-        Pane_SetY(((void **)(p + 0x3650))[(*(s32 *)(p + 0x3B04))], ((f32 *)(p + 0x3B1C))[*(s32 *)(p + 0x3AFC)] + (f32)(((f32 *)(p + 0x3B44))[*(s32 *)(p + 0x3AFC)] * ListCursor_GetVisibleRow(obj)));
-        CursorFrame_SetSizeKind(((void **)(p + 0x3650))[(*(s32 *)(p + 0x3B04))], 1);
-        i = PracticeDefenseMenu_GetLineupRow(p, (*(s32 *)(p + 0x3AFC)), ListCursor_GetIndex(obj));
-        PlayerCard_SetPlayer((*(void * *)(p + 0x3644)), (void *)PracticeDefenseMenu_GetPlayerData(p, i));
-        PlayerCard_SetSideByPosition((*(void * *)(p + 0x3644)));
+        Pane_SetX(((void **)(p + 0x3650))[(((PracticeDefenseMenu *)p)->unk3B04)], pos[0]);
+        Pane_SetY(((void **)(p + 0x3650))[(((PracticeDefenseMenu *)p)->unk3B04)], pos[1] + ListCursor_GetRow(obj) * (s16)PlayerPlate_GetHeight());
+        CursorFrame_SetSize(((void **)(p + 0x3650))[(((PracticeDefenseMenu *)p)->unk3B04)], 26.0f, 28.0f);
+        i = PracticeDefenseMenu_GetLineupRow(p, (((PracticeDefenseMenu *)p)->unk3AFC), ListCursor_GetIndex(obj));
+        PlayerCard_SetPlayer((((PracticeDefenseMenu *)p)->unk3644), (void *)PracticeDefenseMenu_GetPlayerData(p, i));
+        PlayerCard_SetSideByPosition((((PracticeDefenseMenu *)p)->unk3644));
+    } else if ((((PracticeDefenseMenu *)p)->unk3AFC) == 3) {
+        Pane_SetX(((void **)(p + 0x3650))[(((PracticeDefenseMenu *)p)->unk3B04)], ((f32 *)(p + 0x3B08))[((PracticeDefenseMenu *)p)->unk3AFC] + (f32)(((f32 *)(p + 0x3B30))[((PracticeDefenseMenu *)p)->unk3AFC] * ListCursor_GetVisibleColumn(obj)));
+        Pane_SetY(((void **)(p + 0x3650))[(((PracticeDefenseMenu *)p)->unk3B04)], ((f32 *)(p + 0x3B1C))[((PracticeDefenseMenu *)p)->unk3AFC] + (f32)(((f32 *)(p + 0x3B44))[((PracticeDefenseMenu *)p)->unk3AFC] * ListCursor_GetVisibleRow(obj)));
+        CursorFrame_SetSizeKind(((void **)(p + 0x3650))[(((PracticeDefenseMenu *)p)->unk3B04)], 1);
+        i = PracticeDefenseMenu_GetLineupRow(p, (((PracticeDefenseMenu *)p)->unk3AFC), ListCursor_GetIndex(obj));
+        PlayerCard_SetPlayer((((PracticeDefenseMenu *)p)->unk3644), (void *)PracticeDefenseMenu_GetPlayerData(p, i));
+        PlayerCard_SetSideByPosition((((PracticeDefenseMenu *)p)->unk3644));
         if (ListCursor_GetCount(obj) > 15)
-            ScrollBar_SetPosition((*(void * *)(p + 0x3628)), ListCursor_GetFirstRow(obj) + ListCursor_GetVisibleRows(obj) - 1, 0);
-    } else if ((*(s32 *)(p + 0x3AFC)) == 4) {
-        Pane_SetX(((void **)(p + 0x3650))[(*(s32 *)(p + 0x3B04))], ((f32 *)(p + 0x3B08))[*(s32 *)(p + 0x3AFC)] + (f32)(((f32 *)(p + 0x3B30))[*(s32 *)(p + 0x3AFC)] * ListCursor_GetVisibleColumn(obj)));
-        Pane_SetY(((void **)(p + 0x3650))[(*(s32 *)(p + 0x3B04))], ((f32 *)(p + 0x3B1C))[*(s32 *)(p + 0x3AFC)] + (f32)(((f32 *)(p + 0x3B44))[*(s32 *)(p + 0x3AFC)] * ListCursor_GetVisibleRow(obj)));
-        CursorFrame_SetSizeKind(((void **)(p + 0x3650))[(*(s32 *)(p + 0x3B04))], 1);
-        i = PracticeDefenseMenu_GetLineupRow(p, (*(s32 *)(p + 0x3AFC)), ListCursor_GetIndex(obj));
-        PlayerCard_SetPlayer((*(void * *)(p + 0x3644)), (void *)PracticeDefenseMenu_GetPlayerData(p, i));
-        PlayerCard_SetSideByPosition((*(void * *)(p + 0x3644)));
+            ScrollBar_SetPosition((((PracticeDefenseMenu *)p)->unk3628), ListCursor_GetFirstRow(obj) + ListCursor_GetVisibleRows(obj) - 1, 0);
+    } else if ((((PracticeDefenseMenu *)p)->unk3AFC) == 4) {
+        Pane_SetX(((void **)(p + 0x3650))[(((PracticeDefenseMenu *)p)->unk3B04)], ((f32 *)(p + 0x3B08))[((PracticeDefenseMenu *)p)->unk3AFC] + (f32)(((f32 *)(p + 0x3B30))[((PracticeDefenseMenu *)p)->unk3AFC] * ListCursor_GetVisibleColumn(obj)));
+        Pane_SetY(((void **)(p + 0x3650))[(((PracticeDefenseMenu *)p)->unk3B04)], ((f32 *)(p + 0x3B1C))[((PracticeDefenseMenu *)p)->unk3AFC] + (f32)(((f32 *)(p + 0x3B44))[((PracticeDefenseMenu *)p)->unk3AFC] * ListCursor_GetVisibleRow(obj)));
+        CursorFrame_SetSizeKind(((void **)(p + 0x3650))[(((PracticeDefenseMenu *)p)->unk3B04)], 1);
+        i = PracticeDefenseMenu_GetLineupRow(p, (((PracticeDefenseMenu *)p)->unk3AFC), ListCursor_GetIndex(obj));
+        PlayerCard_SetPlayer((((PracticeDefenseMenu *)p)->unk3644), (void *)PracticeDefenseMenu_GetPlayerData(p, i));
+        PlayerCard_SetSideByPosition((((PracticeDefenseMenu *)p)->unk3644));
         if (ListCursor_GetCount(obj) > 15)
-            ScrollBar_SetPosition((*(void * *)(p + 0x362C)), ListCursor_GetFirstRow(obj) + ListCursor_GetVisibleRows(obj) - 1, 0);
+            ScrollBar_SetPosition((((PracticeDefenseMenu *)p)->unk362C), ListCursor_GetFirstRow(obj) + ListCursor_GetVisibleRows(obj) - 1, 0);
     } else {
-        Pane_SetX(((void **)(p + 0x3650))[(*(s32 *)(p + 0x3B04))], ((f32 *)(p + 0x3B08))[*(s32 *)(p + 0x3AFC)] + (f32)(((f32 *)(p + 0x3B30))[*(s32 *)(p + 0x3AFC)] * ListCursor_GetColumn(obj)));
-        Pane_SetY(((void **)(p + 0x3650))[(*(s32 *)(p + 0x3B04))], ((f32 *)(p + 0x3B1C))[*(s32 *)(p + 0x3AFC)] + (f32)(((f32 *)(p + 0x3B44))[*(s32 *)(p + 0x3AFC)] * ListCursor_GetRow(obj)));
-        CursorFrame_SetSizeKind(((void **)(p + 0x3650))[(*(s32 *)(p + 0x3B04))], 6);
-        PlayerCard_SetVisible((*(void * *)(p + 0x3640)), 0);
-        PlayerCard_SetVisible((*(void * *)(p + 0x3644)), 0);
+        Pane_SetX(((void **)(p + 0x3650))[(((PracticeDefenseMenu *)p)->unk3B04)], ((f32 *)(p + 0x3B08))[((PracticeDefenseMenu *)p)->unk3AFC] + (f32)(((f32 *)(p + 0x3B30))[((PracticeDefenseMenu *)p)->unk3AFC] * ListCursor_GetColumn(obj)));
+        Pane_SetY(((void **)(p + 0x3650))[(((PracticeDefenseMenu *)p)->unk3B04)], ((f32 *)(p + 0x3B1C))[((PracticeDefenseMenu *)p)->unk3AFC] + (f32)(((f32 *)(p + 0x3B44))[((PracticeDefenseMenu *)p)->unk3AFC] * ListCursor_GetRow(obj)));
+        CursorFrame_SetSizeKind(((void **)(p + 0x3650))[(((PracticeDefenseMenu *)p)->unk3B04)], 6);
+        PlayerCard_SetVisible((((PracticeDefenseMenu *)p)->unk3640), 0);
+        PlayerCard_SetVisible((((PracticeDefenseMenu *)p)->unk3644), 0);
     }
-    if ((*(s32 *)(p + 0x3B00)) == 6) {
-        if ((*(s32 *)(p + 0x3AFC)) == 1) {
-            CursorFrame_SetSize((*(void * *)(p + 0x3650)), 124.0f, 28.0f);
-            CursorFrame_SetSize((*(void * *)(p + 0x3654)), 124.0f, 28.0f);
+    if ((((PracticeDefenseMenu *)p)->unk3B00) == 6) {
+        if ((((PracticeDefenseMenu *)p)->unk3AFC) == 1) {
+            CursorFrame_SetSize((((PracticeDefenseMenu *)p)->unk3650), 124.0f, 28.0f);
+            CursorFrame_SetSize((((PracticeDefenseMenu *)p)->unk3654), 124.0f, 28.0f);
         }
-    } else if ((*(s32 *)(p + 0x3B00)) == 1) {
-        if ((*(s32 *)(p + 0x3AFC)) == 1) {
-            CursorFrame_SetSize((*(void * *)(p + 0x3650)), 124.0f, 28.0f);
-            CursorFrame_SetSize((*(void * *)(p + 0x3654)), 124.0f, 28.0f);
+    } else if ((((PracticeDefenseMenu *)p)->unk3B00) == 1) {
+        if ((((PracticeDefenseMenu *)p)->unk3AFC) == 1) {
+            CursorFrame_SetSize((((PracticeDefenseMenu *)p)->unk3650), 124.0f, 28.0f);
+            CursorFrame_SetSize((((PracticeDefenseMenu *)p)->unk3654), 124.0f, 28.0f);
         } else {
-            CursorFrame_SetSize((*(void * *)(p + 0x3650)), 96.0f, 28.0f);
-            CursorFrame_SetSize((*(void * *)(p + 0x3654)), 96.0f, 28.0f);
+            CursorFrame_SetSize((((PracticeDefenseMenu *)p)->unk3650), 96.0f, 28.0f);
+            CursorFrame_SetSize((((PracticeDefenseMenu *)p)->unk3654), 96.0f, 28.0f);
         }
-    } else if ((u32)((*(s32 *)(p + 0x3B00)) - 3) <= 1) {
-        CursorFrame_SetSize((*(void * *)(p + 0x3650)), 96.0f, 28.0f);
-        CursorFrame_SetSize((*(void * *)(p + 0x3654)), 96.0f, 28.0f);
+    } else if ((u32)((((PracticeDefenseMenu *)p)->unk3B00) - 3) <= 1) {
+        CursorFrame_SetSize((((PracticeDefenseMenu *)p)->unk3650), 96.0f, 28.0f);
+        CursorFrame_SetSize((((PracticeDefenseMenu *)p)->unk3654), 96.0f, 28.0f);
     }
-    if ((*(s32 *)(p + 0x3AFC))) {
-        if ((*(s32 *)(p + 0x3B00)) == 6) {
-            PlayerCard_SetVisible((*(void * *)(p + 0x3640)), 0);
+    if ((((PracticeDefenseMenu *)p)->unk3AFC)) {
+        if ((((PracticeDefenseMenu *)p)->unk3B00) == 6) {
+            PlayerCard_SetVisible((((PracticeDefenseMenu *)p)->unk3640), 0);
             PlayerCard_SetVisible((*(void * *)(p + 0x3644)), 1);
         } else {
-            PlayerCard_SetVisible((*(void * *)(p + 0x3640)), 1);
+            PlayerCard_SetVisible((((PracticeDefenseMenu *)p)->unk3640), 1);
             PlayerCard_SetVisible((*(void * *)(p + 0x3644)), 1);
         }
     } else {
-        PlayerCard_SetVisible((*(void * *)(p + 0x3640)), 0);
+        PlayerCard_SetVisible((((PracticeDefenseMenu *)p)->unk3640), 0);
         PlayerCard_SetVisible((*(void * *)(p + 0x3644)), 0);
     }
-    if ((*(s32 *)(p + 0x365C)) && (*(s32 *)(p + 0x3660))) {
-        if ((*(s32 *)(p + 0x3B00)) != 6) {
-            ((struct VDelObj *)(*(void * *)(p + 0x3630)))->vf10(0);
-            ((struct VDelObj *)(*(void * *)(p + 0x3634)))->vf10(0);
-            ((struct VDelObj *)(*(void * *)(p + 0x3638)))->vf10(0);
-            ((struct VDelObj *)(*(void * *)(p + 0x363C)))->vf10(0);
+    if ((((PracticeDefenseMenu *)p)->unk365C) && (((PracticeDefenseMenu *)p)->unk3660)) {
+        if ((((PracticeDefenseMenu *)p)->unk3B00) != 6) {
+            ((struct VDelObj *)(((PracticeDefenseMenu *)p)->unk3630))->vf10(0);
+            ((struct VDelObj *)(((PracticeDefenseMenu *)p)->unk3634))->vf10(0);
+            ((struct VDelObj *)(((PracticeDefenseMenu *)p)->unk3638))->vf10(0);
+            ((struct VDelObj *)(((PracticeDefenseMenu *)p)->unk363C))->vf10(0);
         } else {
-            ((struct VDelObj *)(*(void * *)(p + 0x3630)))->vf10(1);
-            ((struct VDelObj *)(*(void * *)(p + 0x3634)))->vf10(1);
-            ((struct VDelObj *)(*(void * *)(p + 0x3638)))->vf10(1);
-            ((struct VDelObj *)(*(void * *)(p + 0x363C)))->vf10(1);
+            ((struct VDelObj *)(((PracticeDefenseMenu *)p)->unk3630))->vf10(1);
+            ((struct VDelObj *)(((PracticeDefenseMenu *)p)->unk3634))->vf10(1);
+            ((struct VDelObj *)(((PracticeDefenseMenu *)p)->unk3638))->vf10(1);
+            ((struct VDelObj *)(((PracticeDefenseMenu *)p)->unk363C))->vf10(1);
         }
     }
-    if ((*(u8 *)(p + 0x3B6C)) != rowHasDetail_2A302C[(*(s32 *)(p + 0x3AFC))])
-        (*(u8 *)(p + 0x3B6C)) = rowHasDetail_2A302C[(*(s32 *)(p + 0x3AFC))];
+    if ((((PracticeDefenseMenu *)p)->unk3B6C) != rowHasDetail_2A302C[(((PracticeDefenseMenu *)p)->unk3AFC)])
+        (((PracticeDefenseMenu *)p)->unk3B6C) = rowHasDetail_2A302C[(((PracticeDefenseMenu *)p)->unk3AFC)];
 }
 }
 
@@ -1445,10 +1472,10 @@ extern "C" void PracticeDefenseMenu_StartScroll(u8 *arg0, s32 arg1, f32 arg2) {
     u8 *q;
     f32 f;
     if (arg1 == 0) {
-        p = ((u8 (*)[5][0x6C])(arg0 + 0x36C0))[*(s32 *)(arg0 + 0x3B04)][3];
+        p = ((u8 (*)[5][0x6C])(arg0 + 0x36C0))[((PracticeDefenseMenu *)arg0)->unk3B04][3];
         q = arg0 + 0x2CC0;
     } else {
-        p = ((u8 (*)[5][0x6C])(arg0 + 0x36C0))[*(s32 *)(arg0 + 0x3B04)][4];
+        p = ((u8 (*)[5][0x6C])(arg0 + 0x36C0))[((PracticeDefenseMenu *)arg0)->unk3B04][4];
         q = arg0 + 0x2DA0;
     }
     f = Pane_GetY(q);

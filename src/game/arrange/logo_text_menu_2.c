@@ -29,6 +29,36 @@
 #include "game/arrange/arrange_team.h"
 #include "game/ui/panel.h"
 
+/* Logo Color Menu: 0x3610 bytes. */
+typedef struct LogoColorMenu {
+    /* 0000 */ void *vtable;
+    u8 pad4[0x2934];
+    /* 2938 */ s32 unk2938;
+    u8 pad293C[0x6C];
+    /* 29A8 */ void *panel29A8;
+    /* 29AC */ void *panel29AC;
+    /* 29B0 */ void *panel29B0;
+    /* 29B4 */ void *helpBox;
+    /* 29B8 */ s32 unk29B8;
+    /* 29BC */ void *unk29BC;
+    /* 29C0 */ s32 unk29C0;
+    u8 pad29C4[0xC0C];
+    /* 35D0 */ s32 unk35D0;
+    /* 35D4 */ s32 unk35D4;
+    /* 35D8 */ s32 unk35D8;
+    /* 35DC */ s32 unk35DC;
+    /* 35E0 */ s32 unk35E0;
+    /* 35E4 */ s32 unk35E4;
+    /* 35E8 */ s32 unk35E8;
+    /* 35EC */ s32 unk35EC;
+    /* 35F0 */ s32 unk35F0;
+    /* 35F4 */ s32 unk35F4;
+    /* 35F8 */ s32 unk35F8;
+    /* 35FC */ s32 unk35FC;
+    /* 3600 */ s32 unk3600;
+    u8 pad3604[0xC];
+} LogoColorMenu;
+
 #pragma cplusplus on
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -136,30 +166,30 @@ extern void *lbl_1_data_3F40[];
 /* Prepares the logo colour screen, with twelve colours. */
 void *LogoColorMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_3F40);
+    ((LogoColorMenu *)arg0)->vtable = ((u8 *)lbl_1_data_3F40);
     ListCursor_Create((u8 *)arg0 + 0x293C);
     __construct_array((u8 *)arg0 + 0x29D0, Picture_Create, Picture_Destroy, 0x100, 0xC);
-    M2C_FIELD(arg0, s32 *, 0x2938) = 0;
+    ((LogoColorMenu *)arg0)->unk2938 = 0;
     M2C_FIELD(arg0, s32 *, 0x29BC) = 0;
     M2C_FIELD(arg0, s32 *, 0x29B4) = 0;
     M2C_FIELD(arg0, s32 *, 0x29A8) = 0;
     M2C_FIELD(arg0, s32 *, 0x29AC) = 0;
     M2C_FIELD(arg0, s32 *, 0x29B0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x29C0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x29B8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3600) = 0;
-    M2C_FIELD(arg0, s32 *, 0x35D0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x35D4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x35D8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x35DC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x35E0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x35E4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x35E8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x35EC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x35F0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x35F4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x35F8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x35FC) = 0;
+    ((LogoColorMenu *)arg0)->unk29C0 = 0;
+    ((LogoColorMenu *)arg0)->unk29B8 = 0;
+    ((LogoColorMenu *)arg0)->unk3600 = 0;
+    ((LogoColorMenu *)arg0)->unk35D0 = 0;
+    ((LogoColorMenu *)arg0)->unk35D4 = 0;
+    ((LogoColorMenu *)arg0)->unk35D8 = 0;
+    ((LogoColorMenu *)arg0)->unk35DC = 0;
+    ((LogoColorMenu *)arg0)->unk35E0 = 0;
+    ((LogoColorMenu *)arg0)->unk35E4 = 0;
+    ((LogoColorMenu *)arg0)->unk35E8 = 0;
+    ((LogoColorMenu *)arg0)->unk35EC = 0;
+    ((LogoColorMenu *)arg0)->unk35F0 = 0;
+    ((LogoColorMenu *)arg0)->unk35F4 = 0;
+    ((LogoColorMenu *)arg0)->unk35F8 = 0;
+    ((LogoColorMenu *)arg0)->unk35FC = 0;
     return arg0;
 }
 
@@ -484,9 +514,9 @@ extern "C" void LogoColorMenu_DrawCursor(void *arg0) {
 void LogoColorMenu_DrawPreview(void *arg0) {
     s32 idx = LogoColorMenu_GetColor(arg0);
     u8 *s = (u8 *)Arrange_GetEditedSlot();
-    LogoLetters_ShowRecord(M2C_FIELD(arg0, void **, 0x29BC), (u8 *)Arrange_GetEditedSlot() + 0x42);
-    LogoLetters_SetLetters(M2C_FIELD(arg0, void **, 0x29BC), s + 0x72);
-    LogoLetters_SetColor(M2C_FIELD(arg0, void **, 0x29BC), idx);
+    LogoLetters_ShowRecord(((LogoColorMenu *)arg0)->unk29BC, (u8 *)Arrange_GetEditedSlot() + 0x42);
+    LogoLetters_SetLetters(((LogoColorMenu *)arg0)->unk29BC, s + 0x72);
+    LogoLetters_SetColor(((LogoColorMenu *)arg0)->unk29BC, idx);
     ColorNumberLabel_SetNumber(M2C_FIELD(arg0, void **, 0x3600), idx + 1);
 }
 
@@ -505,20 +535,20 @@ extern "C" void LogoColorMenu_BuildPanels(u8 *arg0) {
     s32 base = Screen_GetLayer(arg0, 5);
     Math_ClearVec4(v);
     Layout_LoadPoint(v, 0x94B, 0x400000B0);
-    *(void **)(arg0 + 0x29A8) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
-    Pane_SetRoot(*(void **)(arg0 + 0x29A8), 0);
+    ((LogoColorMenu *)arg0)->panel29A8 = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
+    Pane_SetRoot(((LogoColorMenu *)arg0)->panel29A8, 0);
     (*(V46924 **)(arg0 + 0x29A8))->v3C(*(f32 *)(c + 0x40), *(f32 *)(c + 0x44));
-    Pane_SetPosXY(*(void **)(arg0 + 0x29A8), v[0], v[1]);
+    Pane_SetPosXY(((LogoColorMenu *)arg0)->panel29A8, v[0], v[1]);
     Layout_LoadPoint(v, 0x94B, 0x400000B4);
-    *(void **)(arg0 + 0x29AC) = Screen_CreatePanel((void *)base, 0);
-    Pane_SetRoot(*(void **)(arg0 + 0x29AC), 0);
+    ((LogoColorMenu *)arg0)->panel29AC = Screen_CreatePanel((void *)base, 0);
+    Pane_SetRoot(((LogoColorMenu *)arg0)->panel29AC, 0);
     (*(V46924 **)(arg0 + 0x29AC))->v3C(*(f32 *)(c + 0x48), *(f32 *)(c + 0x4C));
-    Pane_SetPosXY(*(void **)(arg0 + 0x29AC), v[0], v[1]);
+    Pane_SetPosXY(((LogoColorMenu *)arg0)->panel29AC, v[0], v[1]);
     Layout_LoadPoint(v, 0x94B, 0x400000B8);
-    *(void **)(arg0 + 0x29B0) = Screen_CreatePanel((void *)base, 1);
-    Pane_SetRoot(*(void **)(arg0 + 0x29B0), 0);
+    ((LogoColorMenu *)arg0)->panel29B0 = Screen_CreatePanel((void *)base, 1);
+    Pane_SetRoot(((LogoColorMenu *)arg0)->panel29B0, 0);
     (*(V46924 **)(arg0 + 0x29B0))->v3C(*(f32 *)(c + 0x50), *(f32 *)(c + 0x54));
-    Pane_SetPosXY(*(void **)(arg0 + 0x29B0), v[0], v[1]);
+    Pane_SetPosXY(((LogoColorMenu *)arg0)->panel29B0, v[0], v[1]);
 }
 #pragma cplusplus reset
 /* Creates the help line of the logo colour screen. */
@@ -526,11 +556,11 @@ void LogoColorMenu_BuildHelp(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0x94B, 0x400000F0);
-    M2C_FIELD(arg0, void **, 0x29B4) = HelpBox_New(Screen_GetLayer(arg0, 4), 0x100, 0x30);
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0x29B4), 0);
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x29B4), pos[0], pos[1]);
-    HelpBox_SetLines(M2C_FIELD(arg0, void **, 0x29B4), 1);
-    HelpBox_SetText(M2C_FIELD(arg0, void **, 0x29B4), Arrange_GetHelpText(0x14));
+    ((LogoColorMenu *)arg0)->helpBox = HelpBox_New(Screen_GetLayer(arg0, 4), 0x100, 0x30);
+    Pane_SetRoot(((LogoColorMenu *)arg0)->helpBox, 0);
+    Pane_SetPosXY(((LogoColorMenu *)arg0)->helpBox, pos[0], pos[1]);
+    HelpBox_SetLines(((LogoColorMenu *)arg0)->helpBox, 1);
+    HelpBox_SetText(((LogoColorMenu *)arg0)->helpBox, Arrange_GetHelpText(0x14));
 }
 
 #pragma cplusplus on

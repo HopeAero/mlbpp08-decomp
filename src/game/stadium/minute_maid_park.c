@@ -20,6 +20,27 @@
 #include "game/match/announcer.h"
 #include "game/stadium/particle_emitter.h"
 
+/* Minute Maid Park: 0x8C0 bytes. */
+typedef struct MinuteMaidPark {
+    /* 000 */ u8 *vtable;
+    u8 pad4[0x3C];
+    /* 040 */ u8 *unk40;
+    u8 pad44[0x753];
+    /* 797 */ u8 unk797;
+    u8 pad798[0x1D];
+    /* 7B5 */ u8 unk7B5;
+    u8 pad7B6[0x86];
+    /* 83C */ u8 unk83C;
+    /* 83D */ u8 unk83D;
+    u8 pad83E[0x2];
+    /* 840 */ s32 unk840;
+    /* 844 */ s32 unk844;
+    u8 pad848[0x68];
+    /* 8B0 */ s32 unk8B0;
+    /* 8B4 */ s32 unk8B4;
+    u8 pad8B8[0x8];
+} MinuteMaidPark;
+
 #pragma cplusplus on
 struct V6FD964 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -196,12 +217,12 @@ void *MinuteMaidPark_Create(void *arg0, s32 arg1) {
     u8 *vt;
     Stadium_Create(arg0, arg1);
     vt = ((u8 *)lbl_1_data_165A10);
-    M2C_FIELD(arg0, u8 **, 0) = vt;
-    M2C_FIELD(arg0, u8 **, 0x40) = vt + 0x1C;
-    M2C_FIELD(arg0, u8 *, 0x83C) = 0;
-    M2C_FIELD(arg0, u8 *, 0x83D) = 0;
-    M2C_FIELD(arg0, s32 *, 0x840) = 0;
-    M2C_FIELD(arg0, s32 *, 0x844) = 0;
+    ((MinuteMaidPark *)arg0)->vtable = vt;
+    ((MinuteMaidPark *)arg0)->unk40 = vt + 0x1C;
+    ((MinuteMaidPark *)arg0)->unk83C = 0;
+    ((MinuteMaidPark *)arg0)->unk83D = 0;
+    ((MinuteMaidPark *)arg0)->unk840 = 0;
+    ((MinuteMaidPark *)arg0)->unk844 = 0;
     q = (Q6FBA00 *)((u8 *)arg0 + 0x850);
     do {
         q->x = q->y = q->z = 0.0f;
@@ -211,9 +232,9 @@ void *MinuteMaidPark_Create(void *arg0, s32 arg1) {
     q = (Q6FBA00 *)((u8 *)arg0 + 0x8A0);
     q->x = q->y = q->z = 0.0f;
     q->w = 1.0f;
-    M2C_FIELD(arg0, s32 *, 0x8B0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x8B4) = 0;
-    M2C_FIELD(arg0, u8 *, 0x797) = 0;
+    ((MinuteMaidPark *)arg0)->unk8B0 = 0;
+    ((MinuteMaidPark *)arg0)->unk8B4 = 0;
+    ((MinuteMaidPark *)arg0)->unk797 = 0;
     return arg0;
 }
 #pragma optimize_for_size reset
@@ -349,7 +370,7 @@ extern "C" void MinuteMaidPark_Build(Stadium_6FD7D4 *self) {
 /* Moves Minute Maid Park (Houston) one frame, and its roof while it is closing. */
 extern "C" void MinuteMaidPark_Update(void *arg0) {
     Stadium_Update(arg0);
-    if (M2C_FIELD(arg0, s32 *, 0x840) == 4) {
+    if (((MinuteMaidPark *)arg0)->unk840 == 4) {
         ((V6FD964 *)arg0)->vfAC(1);
     }
 }
@@ -441,7 +462,7 @@ extern "C" void MinuteMaidPark_HideUnseenParts(u8 *arg0) {
     s32 i;
     s32 j;
     Stadium_HideUnseenParts(arg0);
-    if (arg0[0x83C] != 0) {
+    if (((MinuteMaidPark *)arg0)->unk83C != 0) {
         p = arg0;
         for (i = 0; i < 2; i++) {
             VObj10 *obj = (VObj10 *)(*(void ***)(arg0 + 0x5F0))[*(s32 *)(p + 0x848)];
@@ -450,7 +471,7 @@ extern "C" void MinuteMaidPark_HideUnseenParts(u8 *arg0) {
         }
     }
     on = 1;
-    if (arg0[0x7B5] != 0 && Camera_TestPlane(arg0 + 0x3E0, arg0 + 0x8A0) > 0) {
+    if (((MinuteMaidPark *)arg0)->unk7B5 != 0 && Camera_TestPlane(arg0 + 0x3E0, arg0 + 0x8A0) > 0) {
         on = 0;
     }
     p = arg0;
@@ -643,7 +664,7 @@ extern "C" void MinuteMaidPark_OpenRoof(u8 *arg0, s32 arg1) {
     s32 off;
     V6FD964 *obj;
     s32 i;
-    if (*(s32 *)(arg0 + 0x840) != 2 && arg1 == 0) {
+    if (((MinuteMaidPark *)arg0)->unk840 != 2 && arg1 == 0) {
         for (i = 0, off = 0; i < 6; i++, off += 8) {
             u8 *p = arg0 + off;
             obj = (V6FD964 *)(*(void ***)(arg0 + 0x5F0))[*(s32 *)(p + 0x874)];
@@ -652,7 +673,7 @@ extern "C" void MinuteMaidPark_OpenRoof(u8 *arg0, s32 arg1) {
             Node3D_SetChanged(obj, 1);
             obj->vf18();
         }
-        *(s32 *)(arg0 + 0x840) = 2;
+        ((MinuteMaidPark *)arg0)->unk840 = 2;
     }
 }
 #pragma cplusplus reset
@@ -751,14 +772,14 @@ extern "C" void MinuteMaidPark_SetRoofFrame(Stadium_6FD7D4 *self, s32 time) {
 
 /* Tells how far the roof of Minute Maid Park (Houston) has closed. */
 s32 MinuteMaidPark_GetRoofFrame(void *arg0) {
-    s32 state = *(s32 *)((u8 *)arg0 + 0x840);
+    s32 state = ((MinuteMaidPark *)arg0)->unk840;
     if (state == 2) {
         return -1;
     }
     if (state == 3) {
         return -2;
     }
-    return *(s32 *)((u8 *)arg0 + 0x844);
+    return ((MinuteMaidPark *)arg0)->unk844;
 }
 #pragma cplusplus on
 #pragma dont_inline off

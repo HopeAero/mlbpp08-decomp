@@ -27,6 +27,15 @@
 #include "game/life/life_career_card.h"
 #include "game/life/life_condition_gauge.h"
 
+/* Life Past Player Menu: 0x2CB0 bytes. */
+typedef struct LifePastPlayerMenu {
+    u8 pad0[0x2C90];
+    /* 2C90 */ void *unk2C90;
+    /* 2C94 */ void *unk2C94;
+    /* 2C98 */ void *unk2C98;
+    u8 pad2C9C[0x14];
+} LifePastPlayerMenu;
+
 #pragma cplusplus on
 class VObj417998 {
 public:
@@ -357,7 +366,7 @@ extern "C" VObj417998 *LifeCareerCardHolder_Get(void *);
 /* Adds the title of the menu of a finished career. */
 extern "C" void LifePastPlayerMenu_BuildTitle(void *arg0) {
     void *obj = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
-    *(void **)((u8 *)arg0 + 0x2C98) = obj;
+    ((LifePastPlayerMenu *)arg0)->unk2C98 = obj;
     Picture_Load(obj, lbl_1_data_134750[0], lbl_1_data_13479C);
     (*(VObj417998 **)((u8 *)arg0 + 0x2C98))->vf10(1);
 }
@@ -432,19 +441,19 @@ extern "C" void LifePastPlayerMenu_BuildHelpText(void *arg0) {
     Layout_LoadPoint(a, lbl_1_data_134750[0], lbl_1_data_1347B0[0]);
     Layout_LoadPoint(b, lbl_1_data_134750[0], lbl_1_data_1347B0[1]);
     obj = LifeTextFrame_New((void *)Screen_GetLayer(arg0, 0xB), 0, 0x100, 0x40);
-    M2C_FIELD(arg0, void **, 0x2C94) = obj;
+    ((LifePastPlayerMenu *)arg0)->unk2C94 = obj;
     Pane_SetRoot(obj, 0);
     M2C_FIELD(arg0, VObj418458 **, 0x2C94)->vf3C(b[0] - a[0], b[1] - a[1]);
-    Pane_SetPos(M2C_FIELD(arg0, void **, 0x2C94), a);
-    LifeTextFrame_SetLine(M2C_FIELD(arg0, void **, 0x2C94), LifeText_Get(0x22, 1), 0);
-    LifeTextFrame_SetLineCount(M2C_FIELD(arg0, void **, 0x2C94), 2);
+    Pane_SetPos(((LifePastPlayerMenu *)arg0)->unk2C94, a);
+    LifeTextFrame_SetLine(((LifePastPlayerMenu *)arg0)->unk2C94, LifeText_Get(0x22, 1), 0);
+    LifeTextFrame_SetLineCount(((LifePastPlayerMenu *)arg0)->unk2C94, 2);
     M2C_FIELD(arg0, VObj418458 **, 0x2C94)->vf10(1);
 }
 #pragma cplusplus reset
 
 /* Puts the cursor on the chosen option. */
 void LifePastPlayerMenu_PlaceCursor(u8 *arg0) {
-    Pane_SetPos(M2C_FIELD(arg0, void **, 0x2C90), arg0 + 0x2C10 + ListCursor_GetIndex(arg0 + 0x2B9C) * 16);
+    Pane_SetPos(((LifePastPlayerMenu *)arg0)->unk2C90, arg0 + 0x2C10 + ListCursor_GetIndex(arg0 + 0x2B9C) * 16);
 }
 
 /* Prepares the choice among eight options, four in each row. */
@@ -462,28 +471,28 @@ void LifePastPlayerMenu_InitCursor(u8 *arg0) {
 extern "C" void LifePastPlayerMenu_ShowHelp(u8 *arg0) {
     switch (ListCursor_GetIndex(arg0 + 0x2B9C)) {
     case 0:
-        LifeTextFrame_SetLine(M2C_FIELD(arg0, void **, 0x2C94), LifeText_Get(0x22, 1), 0);
+        LifeTextFrame_SetLine(((LifePastPlayerMenu *)arg0)->unk2C94, LifeText_Get(0x22, 1), 0);
         break;
     case 1:
-        LifeTextFrame_SetLine(M2C_FIELD(arg0, void **, 0x2C94), LifeText_Get(0x22, 3), 0);
+        LifeTextFrame_SetLine(((LifePastPlayerMenu *)arg0)->unk2C94, LifeText_Get(0x22, 3), 0);
         break;
     case 2:
-        LifeTextFrame_SetLine(M2C_FIELD(arg0, void **, 0x2C94), LifeText_Get(0x22, 5), 0);
+        LifeTextFrame_SetLine(((LifePastPlayerMenu *)arg0)->unk2C94, LifeText_Get(0x22, 5), 0);
         break;
     case 3:
-        LifeTextFrame_SetLine(M2C_FIELD(arg0, void **, 0x2C94), LifeText_Get(0x22, 0), 0);
+        LifeTextFrame_SetLine(((LifePastPlayerMenu *)arg0)->unk2C94, LifeText_Get(0x22, 0), 0);
         break;
     case 4:
-        LifeTextFrame_SetLine(M2C_FIELD(arg0, void **, 0x2C94), LifeText_Get(0x22, 2), 0);
+        LifeTextFrame_SetLine(((LifePastPlayerMenu *)arg0)->unk2C94, LifeText_Get(0x22, 2), 0);
         break;
     case 5:
-        LifeTextFrame_SetLine(M2C_FIELD(arg0, void **, 0x2C94), LifeText_Get(0x22, 7), 0);
+        LifeTextFrame_SetLine(((LifePastPlayerMenu *)arg0)->unk2C94, LifeText_Get(0x22, 7), 0);
         break;
     case 6:
-        LifeTextFrame_SetLine(M2C_FIELD(arg0, void **, 0x2C94), LifeText_Get(0x22, 6), 0);
+        LifeTextFrame_SetLine(((LifePastPlayerMenu *)arg0)->unk2C94, LifeText_Get(0x22, 6), 0);
         break;
     case 7:
-        LifeTextFrame_SetLine(M2C_FIELD(arg0, void **, 0x2C94), LifeText_Get(0x22, 4), 0);
+        LifeTextFrame_SetLine(((LifePastPlayerMenu *)arg0)->unk2C94, LifeText_Get(0x22, 4), 0);
         break;
     }
 }

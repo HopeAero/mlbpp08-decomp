@@ -29,6 +29,16 @@
 #include "game/menu/boot_scene.h"
 #include "game/ui/batter_grade_row.h"
 #include "engine/sound/sound_director.h"
+
+/* Lineup Column: 0x3C0 bytes. */
+typedef struct LineupColumn {
+    /* 000 */ void *vtable;
+    u8 pad4[0xD8];
+    /* 0DC */ s32 unkDC;
+    /* 0E0 */ s32 unkE0;
+    /* 0E4 */ s32 unkE4;
+    u8 padE8[0x2D8];
+} LineupColumn;
 typedef struct {
     void *number;
     void *name;
@@ -903,13 +913,13 @@ extern "C" void *LineupColumn_New(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 void *LineupColumn_Create(void *arg0) {
     Pane_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_612E0);
+    ((LineupColumn *)arg0)->vtable = ((u8 *)lbl_1_data_612E0);
     Picture_Create((u8 *)arg0 + 0xF0);
     Picture_Create((u8 *)arg0 + 0x1F0);
     __construct_array((u8 *)arg0 + 0x2F0, LineupColumnRow_Create, LineupColumnRow_Destroy, 0x14, 0xA);
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
+    ((LineupColumn *)arg0)->unkE0 = 0;
+    ((LineupColumn *)arg0)->unkE4 = 0;
+    ((LineupColumn *)arg0)->unkDC = 0;
     return arg0;
 }
 

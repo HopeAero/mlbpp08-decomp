@@ -14,6 +14,7 @@
 #include "engine/file/surf_builder.h"
 #include "game/screen.h"
 #include "game/success/success_window.h"
+#include "game/success/success_gamble_data.h"
 
 extern void Picture_SetAlpha(void *, s32);
 typedef void (*VF214AF8)(void *, int);
@@ -398,7 +399,7 @@ extern "C" void SuccessGamble_Build(Self20D748 *self) {
         Pane_SetRoot(self->fFC[i], 1);
     }
     Picture_SetClipSides((void *)self->f10C, -1, 0xAD, -1, 0x104);
-    self->f118 = Picture_AddEmpty(*(void **)((u8 *)self + 0xFC));
+    self->f118 = Picture_AddEmpty(((SuccessGamble *)self)->unkFC);
     Picture_Load(self->f118, 0x940, boardPictures_59AC0[0x25]);
     Pane_SetScaleXY(self->f118, 65.0f, 56.0f);
     Picture_SetAlpha(self->f118, 0x96);
@@ -407,20 +408,20 @@ extern "C" void SuccessGamble_Build(Self20D748 *self) {
     self->f120 = (s32)Picture_AddFromImage((void *)(*(s32 *)((u8 *)self + 0x100)), (void *)((s32)SurfBuilder_Build((void *)self->f11C, 1)), 0);
     SuccessGamble_BuildTopPicture(self);
     for (i = 0; i < 2; i++) {
-        self->f128[i] = Picture_AddEmpty(*(void **)((u8 *)self + 0x100));
+        self->f128[i] = Picture_AddEmpty(((SuccessGamble *)self)->unk100);
     }
     SuccessGamble_DrawAnswers(self);
-    self->f180 = AbilityPlate_New(*(void **)((u8 *)self + 0x100));
+    self->f180 = AbilityPlate_New(((SuccessGamble *)self)->unk100);
     Pane_SetRoot(self->f180, 0);
     for (i = 0; i < 0x14; i++) {
-        self->f130[i] = Picture_AddEmpty(*(void **)((u8 *)self + 0x100));
+        self->f130[i] = Picture_AddEmpty(((SuccessGamble *)self)->unk100);
     }
-    self->f200 = Picture_AddEmpty(*(void **)((u8 *)self + 0x100));
+    self->f200 = Picture_AddEmpty(((SuccessGamble *)self)->unk100);
     SuccessGamble_DrawStake(self);
-    self->f18C = Picture_AddEmpty(*(void **)((u8 *)self + 0x104));
+    self->f18C = Picture_AddEmpty(((SuccessGamble *)self)->unk104);
     SuccessGamble_SetLamp((u8 *)self, 0);
     SuccessGamble_BuildStripes((Obj20E510 *)self);
-    self->f1C0 = Picture_AddEmpty(*(void **)((u8 *)self + 0x104));
+    self->f1C0 = Picture_AddEmpty(((SuccessGamble *)self)->unk104);
     Picture_Load(self->f1C0, 0x940, boardPictures_59AC0[0x24]);
     SuccessGamble_BuildWheel(self);
     self->f184 = (void *)SurfBuilder_Create(0x40);
@@ -579,7 +580,7 @@ extern "C" void SuccessGamble_DrawPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, 
     if (arg3 <= 17) {
         flag = 1;
         if (arg1 != 0) {
-            *(s16 *)(arg0 + 0x208) = -12;
+            ((SuccessGamble *)arg0)->unk208 = -12;
             arg5 -= 12;
         }
     } else {
@@ -620,7 +621,7 @@ extern "C" void SuccessGamble_DrawPoints(u8 *p, s32 n, s32 x, s32 y, s32 side) {
     side %= 3;
     for (i = 0; i < 3; i++) {
         if (i == 0 || n != 0) {
-            ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddFromFileAt)((s32)(*(void **)(p + 0x1FC)), (s32)(0x943), (s32)(digitPictures[side * 10 + n % 10]), (s32)((s16)x), (s32)((s16)y));
+            ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddFromFileAt)((s32)(((SuccessGamble *)p)->unk1FC), (s32)(0x943), (s32)(digitPictures[side * 10 + n % 10]), (s32)((s16)x), (s32)((s16)y));
             x -= step;
             n /= 10;
         }
@@ -712,16 +713,16 @@ void SuccessGamble_DrawAnswers(void *arg0) {
 
 /* Draws the cursor on yes or no. */
 void SuccessGamble_DrawCursor(u8 *arg0) {
-    Picture_Load(*(void **)(arg0 + 0x38), 0x940, boardPictures_59AC0[(s8)arg0[0x3E] + 4]);
-    Pane_SetPosXY(*(void **)(arg0 + 0x38), (f32)((s8)arg0[0x3C] * 154 + 110), 279.0f);
+    Picture_Load(((SuccessGamble *)arg0)->unk38, 0x940, boardPictures_59AC0[(s8)((SuccessGamble *)arg0)->unk3E + 4]);
+    Pane_SetPosXY(((SuccessGamble *)arg0)->unk38, (f32)((s8)((SuccessGamble *)arg0)->unk3C * 154 + 110), 279.0f);
 }
 
 /* Lights the lamp of the board by the result. */
 void SuccessGamble_SetLamp(u8 *p, s32 value) {
     u32 *resources = boardPictures_59AC0;
 
-    Picture_Load(*(void **)(p + 0x18C), 0x940, resources[0x16]);
-    Picture_SetPaletteOffset(*(void **)(p + 0x18C), (u8)value);
+    Picture_Load(((SuccessGamble *)p)->unk18C, 0x940, resources[0x16]);
+    Picture_SetPaletteOffset(((SuccessGamble *)p)->unk18C, (u8)value);
 }
 
 #pragma cplusplus on
@@ -747,14 +748,14 @@ extern "C" void SuccessGamble_BuildStripes(Obj20E510 *obj) {
 /* Builds the sign that tells whether it was won. */
 void SuccessGamble_BuildSign(u8 *p) {
     u32 *resources = boardPictures_59AC0;
-    void *obj = Picture_AddEmpty(*(void **)(p + 0x108));
+    void *obj = Picture_AddEmpty(((SuccessGamble *)p)->unk108);
 
-    *(void **)(p + 0x1B8) = obj;
+    ((SuccessGamble *)p)->unk1B8 = obj;
     Picture_Load(obj, 0x940, resources[0x1F]);
-    *(u16 *)(p + 0x210) = 0;
-    *(void **)(p + 0x1BC) = Picture_AddEmpty(*(void **)(p + 0x110));
-    p[0x204] = 0;
-    *(s16 *)(p + 0x206) = -0x100;
+    ((SuccessGamble *)p)->unk210 = 0;
+    ((SuccessGamble *)p)->empty1BC = Picture_AddEmpty(((SuccessGamble *)p)->unk110);
+    ((SuccessGamble *)p)->unk204 = 0;
+    ((SuccessGamble *)p)->unk206 = -0x100;
 }
 
 #pragma push
@@ -1000,42 +1001,42 @@ extern "C" const s16 textLefts[];
 
 /* Shows what became of the ring or ticket and waits for a button. */
 extern "C" s32 SuccessGamble_UpdateMessage(u8 *arg0) {
-    switch (*(s8 *)(arg0 + 0x1EC)) {
+    switch (((SuccessGamble *)arg0)->unk1EC) {
     case 0: {
         S1FC120Obj *obj;
         void *mgr;
         u8 *name;
-        *(void **)(arg0 + 0x1F4) = Picture_AddEmpty(*(void **)(arg0 + 0x114));
+        ((SuccessGamble *)arg0)->empty1F4 = Picture_AddEmpty(((SuccessGamble *)arg0)->unk114);
         obj = *(S1FC120Obj **)(arg0 + 0x1F0);
         if (obj != 0) {
             delete obj;
             *(S1FC120Obj **)(arg0 + 0x1F0) = 0;
         }
-        *(s32 *)(arg0 + 0x1F0) = (s32)SurfBuilder_Create(0x40);
+        ((SuccessGamble *)arg0)->surfBuilder = (s32)SurfBuilder_Create(0x40);
         mgr = SuccessStage_Get();
         if (mgr != 0) {
-            SuccessWindow_SetHelpBox(mgr, *(void **)(arg0 + 0x1F4), *(void **)(arg0 + 0x1F0), 0, 0xE, 0x84);
+            SuccessWindow_SetHelpBox(mgr, ((SuccessGamble *)arg0)->empty1F4, *(void **)(arg0 + 0x1F0), 0, 0xE, 0x84);
         }
-        *(void **)(arg0 + 0x1F8) = SuccessWindow_CreateText(*(void **)(arg0 + 0x114), 0x14, 0x14, 0);
-        if (*(s8 *)(arg0 + 0x1ED) == 0) {
+        ((SuccessGamble *)arg0)->text = SuccessWindow_CreateText(((SuccessGamble *)arg0)->unk114, 0x14, 0x14, 0);
+        if (((SuccessGamble *)arg0)->unk1ED == 0) {
             name = (u8 *)changeText;
         } else {
             name = (u8 *)endText;
-            if (*(s8 *)(arg0 + 0x1ED) == 1) {
+            if (((SuccessGamble *)arg0)->unk1ED == 1) {
                 name = (u8 *)stretchText;
             }
         }
-        SuccessWindow_ShowText(*(void **)(arg0 + 0x1F8), (void *)name, textLefts[*(s8 *)(arg0 + 0x1ED)], 0x94);
-        *(s16 *)(arg0 + 0x1EE) = 1;
+        SuccessWindow_ShowText(((SuccessGamble *)arg0)->text, (void *)name, textLefts[((SuccessGamble *)arg0)->unk1ED], 0x94);
+        ((SuccessGamble *)arg0)->unk1EE = 1;
         SuccessGamble_FadeMessage(arg0);
-        (*(s8 *)(arg0 + 0x1EC))++;
+        (((SuccessGamble *)arg0)->unk1EC)++;
         break;
     }
     case 1:
-        *(s16 *)(arg0 + 0x1EE) += 0x20;
-        if (*(s16 *)(arg0 + 0x1EE) >= 0xFF) {
-            *(s16 *)(arg0 + 0x1EE) = 0xFF;
-            (*(s8 *)(arg0 + 0x1EC))++;
+        ((SuccessGamble *)arg0)->unk1EE += 0x20;
+        if (((SuccessGamble *)arg0)->unk1EE >= 0xFF) {
+            ((SuccessGamble *)arg0)->unk1EE = 0xFF;
+            (((SuccessGamble *)arg0)->unk1EC)++;
         }
         SuccessGamble_FadeMessage(arg0);
         break;
@@ -1046,7 +1047,7 @@ extern "C" s32 SuccessGamble_UpdateMessage(u8 *arg0) {
         }
         break;
     default:
-        (*(s8 *)(arg0 + 0x1EC))++;
+        (((SuccessGamble *)arg0)->unk1EC)++;
         break;
     }
     return 0;

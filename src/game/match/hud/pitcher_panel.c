@@ -18,6 +18,43 @@
 #include "game/ui/number_text.h"
 #include "game/life/life_trait_panel.h"
 #include "game/screen.h"
+
+/* Pitcher Panel: 0x790 bytes. */
+typedef struct PitcherPanel {
+    u8 pad0[0x3F4];
+    /* 3F4 */ void *unk3F4;
+    /* 3F8 */ void *unk3F8;
+    u8 pad3FC[0x104];
+    /* 500 */ void *unk500;
+    /* 504 */ void *unk504;
+    /* 508 */ u8 unk508;
+    /* 509 */ u8 unk509;
+    /* 50A */ u16 unk50A;
+    /* 50C */ u16 unk50C;
+    /* 50E */ u8 unk50E;
+    /* 50F */ u8 unk50F;
+    u8 pad510[0x14];
+    /* 524 */ u8 unk524;
+    u8 pad525[0x3];
+    /* 528 */ u32 unk528;
+    /* 52C */ f32 unk52C;
+    /* 530 */ f32 unk530;
+    /* 534 */ f32 unk534;
+    /* 538 */ f32 unk538;
+    /* 53C */ f32 unk53C;
+    /* 540 */ f32 unk540;
+    /* 544 */ f32 unk544;
+    /* 548 */ f32 unk548;
+    u8 pad54C[0xC];
+    /* 558 */ f32 unk558;
+    u8 pad55C[0x1C];
+    /* 578 */ s32 unk578;
+    /* 57C */ u32 unk57C;
+    u8 pad580[0x1FC];
+    /* 77C */ void *unk77C;
+    /* 780 */ u8 unk780;
+    u8 pad781[0xF];
+} PitcherPanel;
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -607,7 +644,7 @@ extern "C" {
 /* Runs the present step of the pitcher's panel and shows how many warm-up throws a new pitcher has left. */
 void PitcherPanel_Update(u8 *self) {
     s32 v = Input_GetControllerType(0);
-    if (self[0x780] != 0 && v != 0) {
+    if (((PitcherPanel *)self)->unk780 != 0 && v != 0) {
         u8 flag = ((MatchState *)gMatch)->leftBatter == 0;
         s16 *p;
         ((V9183CObj *)(self + 0x580))->vf10(1);
@@ -624,7 +661,7 @@ void PitcherPanel_Update(u8 *self) {
             p = Layout_GetPlace(0x78, 0x40006680);
         }
         Pane_SetPosXY(self + 0x660, p[0], p[1]);
-        NumberText_SetValue(*(void **)(self + 0x77C), *(s32 *)(gAtBat + 0x37720), 1, 0);
+        NumberText_SetValue(((PitcherPanel *)self)->unk77C, *(s32 *)(gAtBat + 0x37720), 1, 0);
         if (gAtBat[0x375D8] == 1) {
             p = Layout_GetPlace(0x78, 0x40006694);
         } else if (flag == 0) {
@@ -632,7 +669,7 @@ void PitcherPanel_Update(u8 *self) {
         } else {
             p = Layout_GetPlace(0x78, 0x40006684);
         }
-        Pane_SetPosXY(*(void **)(self + 0x77C), p[0], p[1]);
+        Pane_SetPosXY(((PitcherPanel *)self)->unk77C, p[0], p[1]);
     } else {
         ((V9183CObj *)(self + 0x580))->vf10(0);
     }
@@ -640,7 +677,7 @@ void PitcherPanel_Update(u8 *self) {
     if (Match_IsHomeRunMode()) return;
     MatchLoad_Get();
     if (MatchLoad_IsInQuickPlay()) return;
-    if (*(s32 *)(self + 0x578) == 0) return;
+    if (((PitcherPanel *)self)->unk578 == 0) return;
     switch (fn_1_8B374((int *)(self + 0x54C))) {
     case 0: PitcherPanel_UpdateHidden(self); break;
     case 1: PitcherPanel_UpdateSlideIn(self); break;
@@ -667,13 +704,13 @@ extern "C" void PitcherPanel_UpdateHidden(void *arg0) {
     if (flags->b) {
         s32 changed = 0;
         ((VCallObjA3C48 *)((char *)arg0 + 0x40))->vf10(0);
-        *(u32 *)((char *)arg0 + 0x57C) = *(u32 *)(gMatch + 0x19FA0);
-        if (lbl_1_bss_78E0 != *(u32 *)((char *)arg0 + 0x57C)) {
+        ((PitcherPanel *)arg0)->unk57C = *(u32 *)(gMatch + 0x19FA0);
+        if (lbl_1_bss_78E0 != ((PitcherPanel *)arg0)->unk57C) {
             changed = 1;
         }
         if (changed) {
-            *(f32 *)((char *)arg0 + 0x558) = 0.0f;
-            lbl_1_bss_78E0 = *(u32 *)((char *)arg0 + 0x57C);
+            ((PitcherPanel *)arg0)->unk558 = 0.0f;
+            lbl_1_bss_78E0 = ((PitcherPanel *)arg0)->unk57C;
             StepState_Set((char *)arg0 + 0x54C, 2);
         }
     }
@@ -694,7 +731,7 @@ extern "C" void PitcherPanel_UpdateSlideIn(void *arg0) {
         ((VCallObjA3C48 *)((char *)arg0 + 0x40))->vf10(1);
         SlideGroup_Reset((char *)arg0 + 0x55C);
         SlideGroup_Add((char *)arg0 + 0x55C, (char *)arg0 + 0x40);
-        if (*(s32 *)((char *)arg0 + 0x578) == 2) {
+        if (((PitcherPanel *)arg0)->unk578 == 2) {
             SlideGroup_StartAll((char *)arg0 + 0x55C, 1, 3, 0, 5);
         } else {
             SlideGroup_StartAll((char *)arg0 + 0x55C, 1, 2, 0, 5);
@@ -746,7 +783,7 @@ extern "C" void PitcherPanel_UpdateSlideOut(void *arg0) {
     case 0:
         SlideGroup_Reset((char *)arg0 + 0x55C);
         SlideGroup_Add((char *)arg0 + 0x55C, (char *)arg0 + 0x40);
-        if (*(s32 *)((char *)arg0 + 0x578) == 2) {
+        if (((PitcherPanel *)arg0)->unk578 == 2) {
             SlideGroup_StartAll((char *)arg0 + 0x55C, 2, 3, 0, 5);
         } else {
             SlideGroup_StartAll((char *)arg0 + 0x55C, 2, 2, 0, 5);
@@ -794,17 +831,17 @@ extern "C" void NumberText_SetEra(void *, u16, s32);
 extern "C" void PitcherPanel_SetData(u8 *self, s32 a, u16 *arr, s32 b, u16 c, u16 d, s32 e, s32 f) {
     s32 i;
     VA6578 *o;
-    self[0x508] = a;
+    ((PitcherPanel *)self)->unk508 = a;
     if (arr != 0) {
         for (i = 0; i < 10; i++) ((u16 *)(self + 0x510))[i] = arr[i];
     }
-    self[0x509] = b;
-    *(u16 *)(self + 0x50A) = c;
-    *(u16 *)(self + 0x50C) = d;
-    self[0x50E] = e;
-    self[0x50F] = f;
+    ((PitcherPanel *)self)->unk509 = b;
+    ((PitcherPanel *)self)->unk50A = c;
+    ((PitcherPanel *)self)->unk50C = d;
+    ((PitcherPanel *)self)->unk50E = e;
+    ((PitcherPanel *)self)->unk50F = f;
     if (Match_IsPracticeMode() != 0 && *(u16 *)(Match_GetPracticeSettings() + 6) == 2) goto end;
-    switch (self[0x524]) {
+    switch (((PitcherPanel *)self)->unk524) {
     case 0:
         break;
     default:
@@ -813,44 +850,44 @@ extern "C" void PitcherPanel_SetData(u8 *self, s32 a, u16 *arr, s32 b, u16 c, u1
     PitcherPanel_SetVisible(self, 1);
     o = *(VA6578 **)(self + 0x3F4);
     if (o != 0) {
-        if (arr == 0 && *(u32 *)(self + 0x528) != *(u32 *)(gMatch + 0x19FA0)) {
+        if (arr == 0 && ((PitcherPanel *)self)->unk528 != *(u32 *)(gMatch + 0x19FA0)) {
             u32 v = *(u32 *)(gMatch + 0x19FA0);
-            *(u32 *)(self + 0x528) = v;
+            ((PitcherPanel *)self)->unk528 = v;
             o->v44(v);
         } else if (arr != 0) {
-            o->v4C(self + 0x510, self[0x509], 6);
-        PlayerPlate_SetForm(*(void **)(self + 0x3F4), self[0x50F]);
+            o->v4C(self + 0x510, ((PitcherPanel *)self)->unk509, 6);
+        PlayerPlate_SetForm(((PitcherPanel *)self)->unk3F4, ((PitcherPanel *)self)->unk50F);
         }
-        if (*(void **)(self + 0x3F8) != 0 && (s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
-            FormIcon_SetPicture(*(void **)(self + 0x3F8), self[0x508]);
+        if (((PitcherPanel *)self)->unk3F8 != 0 && (s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
+            FormIcon_SetPicture(((PitcherPanel *)self)->unk3F8, ((PitcherPanel *)self)->unk508);
         }
     }
-    if (*(u16 *)(self + 0x50A) == 0xFFFF) {
-        *(u16 *)(self + 0x50A) = Match_GetPlayerEra((void *)((MatchState *)gMatch)->teams[1], ((MatchState *)gMatch)->fielder[0].player);
+    if (((PitcherPanel *)self)->unk50A == 0xFFFF) {
+        ((PitcherPanel *)self)->unk50A = Match_GetPlayerEra((void *)((MatchState *)gMatch)->teams[1], ((MatchState *)gMatch)->fielder[0].player);
     }
-    NumberText_SetEra(*(void **)(self + 0x500), *(u16 *)(self + 0x50A), 0);
-    if (*(u16 *)(self + 0x50C) == 0xFFFF) {
-        *(u16 *)(self + 0x50C) = (((MatchState *)gMatch)->fielder[0].record)[0x10];
+    NumberText_SetEra(((PitcherPanel *)self)->unk500, ((PitcherPanel *)self)->unk50A, 0);
+    if (((PitcherPanel *)self)->unk50C == 0xFFFF) {
+        ((PitcherPanel *)self)->unk50C = (((MatchState *)gMatch)->fielder[0].record)[0x10];
     }
-    NumberText_SetValue(*(void **)(self + 0x504), *(u16 *)(self + 0x50C), 1, 0);
+    NumberText_SetValue(((PitcherPanel *)self)->unk504, ((PitcherPanel *)self)->unk50C, 1, 0);
     if (((s32 (*)(u32))MatchLoad_IsInQuickPlay)(MatchLoad_Get()) != 0) {
-        Pane_SetPosXY(self + 0x200, *(f32 *)(self + 0x52C), *(f32 *)(self + 0x530));
-        Pane_SetPosXY(self + 0x120, *(f32 *)(self + 0x534), *(f32 *)(self + 0x538));
-        *(s32 *)(self + 0x578) = 2;
-    } else if (self[0x50E] == 2) {
-        Pane_SetPosXY(self + 0x200, *(f32 *)(self + 0x53C), *(f32 *)(self + 0x540));
-        Pane_SetPosXY(self + 0x120, *(f32 *)(self + 0x544), *(f32 *)(self + 0x548));
-        *(s32 *)(self + 0x578) = 1;
-    } else if (self[0x50E] == 1) {
-        Pane_SetPosXY(self + 0x200, *(f32 *)(self + 0x52C), *(f32 *)(self + 0x530));
-        Pane_SetPosXY(self + 0x120, *(f32 *)(self + 0x534), *(f32 *)(self + 0x538));
-        *(s32 *)(self + 0x578) = 1;
+        Pane_SetPosXY(self + 0x200, ((PitcherPanel *)self)->unk52C, ((PitcherPanel *)self)->unk530);
+        Pane_SetPosXY(self + 0x120, ((PitcherPanel *)self)->unk534, ((PitcherPanel *)self)->unk538);
+        ((PitcherPanel *)self)->unk578 = 2;
+    } else if (((PitcherPanel *)self)->unk50E == 2) {
+        Pane_SetPosXY(self + 0x200, ((PitcherPanel *)self)->unk53C, ((PitcherPanel *)self)->unk540);
+        Pane_SetPosXY(self + 0x120, ((PitcherPanel *)self)->unk544, ((PitcherPanel *)self)->unk548);
+        ((PitcherPanel *)self)->unk578 = 1;
+    } else if (((PitcherPanel *)self)->unk50E == 1) {
+        Pane_SetPosXY(self + 0x200, ((PitcherPanel *)self)->unk52C, ((PitcherPanel *)self)->unk530);
+        Pane_SetPosXY(self + 0x120, ((PitcherPanel *)self)->unk534, ((PitcherPanel *)self)->unk538);
+        ((PitcherPanel *)self)->unk578 = 1;
     } else {
-        Pane_SetPosXY(self + 0x200, *(f32 *)(self + 0x52C), *(f32 *)(self + 0x530));
-        Pane_SetPosXY(self + 0x120, *(f32 *)(self + 0x534), *(f32 *)(self + 0x538));
-        *(s32 *)(self + 0x578) = 2;
+        Pane_SetPosXY(self + 0x200, ((PitcherPanel *)self)->unk52C, ((PitcherPanel *)self)->unk530);
+        Pane_SetPosXY(self + 0x120, ((PitcherPanel *)self)->unk534, ((PitcherPanel *)self)->unk538);
+        ((PitcherPanel *)self)->unk578 = 2;
     }
-    self[0x50E] = gAtBat[0x375D8];
+    ((PitcherPanel *)self)->unk50E = gAtBat[0x375D8];
 end:
     return;
 }

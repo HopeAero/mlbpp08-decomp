@@ -31,6 +31,20 @@
 #include "game/season/ui/award_display.h"
 #include "game/season/postseason_and_records.h"
 #include "game/season/roster_and_period_stats.h"
+
+/* Career Record Book Menu: 0x3020 bytes. */
+typedef struct CareerRecordBookMenu {
+    u8 pad0[0x2BA8];
+    /* 2BA8 */ s32 unk2BA8;
+    /* 2BAC */ s32 unk2BAC;
+    /* 2BB0 */ s32 unk2BB0;
+    /* 2BB4 */ s32 unk2BB4;
+    u8 pad2BB8[0x4];
+    /* 2BBC */ s32 unk2BBC;
+    u8 pad2BC0[0x1F4];
+    /* 2DB4 */ void *unk2DB4;
+    u8 pad2DB8[0x268];
+} CareerRecordBookMenu;
 #pragma cplusplus on
 extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
@@ -414,9 +428,9 @@ extern "C" void CareerRecordBookMenu_UpdateHide(void *arg0) {
 extern "C" void CareerRecordBookMenu_ShowHiddenPage(void *arg0) {
     fn_1_230DD0(arg0);
     (*(VObj562D68 **)((u8 *)arg0 + 0x2C80))->vf10(0);
-    if (*(s32 *)((u8 *)arg0 + 0x2BBC) == 2) {
+    if (((CareerRecordBookMenu *)arg0)->unk2BBC == 2) {
         CareerRecordBookMenu_FillRecordCategory((Screen_563880 *)arg0);
-    } else if (*(s32 *)((u8 *)arg0 + 0x2BBC) == 0) {
+    } else if (((CareerRecordBookMenu *)arg0)->unk2BBC == 0) {
         CareerRecordBookMenu_ShowCategoryList(arg0);
     }
 }
@@ -440,7 +454,7 @@ __declspec(section ".rodata") static Unk5609EC lbl_1_rodata_37E8C = { { { 0, -1,
 void CareerRecordBookMenu_SetStep(void *arg0, s32 arg1) {
     Unk5609EC tbl;
     Unk55CDA8 sel;
-    M2C_FIELD(arg0, s32 *, 0x2BBC) = arg1;
+    ((CareerRecordBookMenu *)arg0)->unk2BBC = arg1;
     tbl = lbl_1_rodata_37E8C;
     sel = tbl.e[arg1];
     CareerRecordBookMenu_InstallStepMethod(arg0, &sel);
@@ -466,28 +480,28 @@ extern "C" void CareerRecordBookMenu_HandleCategories(void *arg0) {
     if (Input_IsPreviousTabPressed(0) != 0) {
         s32 sel;
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
-        sel = *(s32 *)((u8 *)arg0 + 0x2BA8);
+        sel = ((CareerRecordBookMenu *)arg0)->unk2BA8;
         sel = sel != 1;
-        *(s32 *)((u8 *)arg0 + 0x2BB0) = 0;
-        *(s32 *)((u8 *)arg0 + 0x2BB4) = 1;
-        *(s32 *)((u8 *)arg0 + 0x2BA8) = sel;
+        ((CareerRecordBookMenu *)arg0)->unk2BB0 = 0;
+        ((CareerRecordBookMenu *)arg0)->unk2BB4 = 1;
+        ((CareerRecordBookMenu *)arg0)->unk2BA8 = sel;
         *((u8 *)arg0 + 0x2BB8) = 0;
-        ScrollList_ResetToTop(*(void **)((u8 *)arg0 + 0x2DB4), 0);
+        ScrollList_ResetToTop(((CareerRecordBookMenu *)arg0)->unk2DB4, 0);
         CareerRecordBookMenu_SetStep(arg0, 1);
     } else if (Input_IsNextTabPressed(0) != 0) {
         s32 sel;
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
-        sel = *(s32 *)((u8 *)arg0 + 0x2BA8);
-        *(s32 *)((u8 *)arg0 + 0x2BB0) = 0;
+        sel = ((CareerRecordBookMenu *)arg0)->unk2BA8;
+        ((CareerRecordBookMenu *)arg0)->unk2BB0 = 0;
         sel = sel != 1;
-        *(s32 *)((u8 *)arg0 + 0x2BB4) = -1;
-        *(s32 *)((u8 *)arg0 + 0x2BA8) = sel;
+        ((CareerRecordBookMenu *)arg0)->unk2BB4 = -1;
+        ((CareerRecordBookMenu *)arg0)->unk2BA8 = sel;
         *((u8 *)arg0 + 0x2BB8) = 0;
-        ScrollList_ResetToTop(*(void **)((u8 *)arg0 + 0x2DB4), 0);
+        ScrollList_ResetToTop(((CareerRecordBookMenu *)arg0)->unk2DB4, 0);
         CareerRecordBookMenu_SetStep(arg0, 1);
     } else if (Input_IsAcceptPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        *(s32 *)((u8 *)arg0 + 0x2BAC) = ((s32 (*)(void *))ScrollListBase_GetIndex)(*(void **)((u8 *)arg0 + 0x2DB4));
+        ((CareerRecordBookMenu *)arg0)->unk2BAC = ((s32 (*)(void *))ScrollListBase_GetIndex)(((CareerRecordBookMenu *)arg0)->unk2DB4);
         CareerRecordBookMenu_SetStep(arg0, 2);
         Screen_SetState(arg0, 0xC);
     } else if (Input_IsCancelPressed(0) != 0) {

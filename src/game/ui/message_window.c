@@ -19,6 +19,41 @@
 #include "game/arrange/arrange_search_mode.h"
 #include "game/ui/glyph_text.h"
 #include "game/ui/screen_shade.h"
+
+/* Message Window: 0x470 bytes. */
+typedef struct MessageWindow {
+    u8 pad0[0xDC];
+    /* 0DC */ s32 unkDC;
+    u8 padE0[0x8];
+    /* 0E8 */ u8 *unkE8;
+    u8 padEC[0x8];
+    /* 0F4 */ f32 unkF4;
+    u8 padF8[0x8];
+    /* 100 */ void *unk100;
+    /* 104 */ void *unk104;
+    /* 108 */ void *surfBuilder;
+    u8 pad10C[0x4];
+    /* 110 */ s32 unk110;
+    /* 114 */ s32 unk114;
+    /* 118 */ s32 unk118;
+    u8 pad11C[0x8];
+    /* 124 */ u8 *unk124;
+    u8 pad128[0x104];
+    /* 22C */ s32 unk22C;
+    /* 230 */ s32 unk230;
+    /* 234 */ s32 unk234;
+    /* 238 */ s32 unk238;
+    /* 23C */ s32 unk23C;
+    /* 240 */ u8 unk240;
+    /* 241 */ u8 unk241;
+    /* 242 */ u8 unk242;
+    /* 243 */ u8 unk243;
+    /* 244 */ u8 unk244;
+    u8 pad245[0x3];
+    /* 248 */ void *unk248;
+    /* 24C */ u8 unk24C;
+    u8 pad24D[0x223];
+} MessageWindow;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -688,17 +723,17 @@ extern "C" void MessageWindow_Update(u8 *arg0) {
     s32 done;
 
     Pane_Draw(arg0);
-    if (arg0[0x240] == 0 && arg0[0x242] != 0) {
-        state = *(u8 **)(arg0 + 0xE8);
+    if (((MessageWindow *)arg0)->unk240 == 0 && ((MessageWindow *)arg0)->unk242 != 0) {
+        state = ((MessageWindow *)arg0)->unkE8;
         ready = 0;
         if (*(s32 *)(state + 0x158) == 2 && state[0x17D] == 0) {
             ready = 1;
         }
         if (ready != 0) {
-            if (*(s32 *)(arg0 + 0x23C) >= 1) {
+            if (((MessageWindow *)arg0)->unk23C >= 1) {
                 done = 1;
             } else {
-                *(s32 *)(arg0 + 0x23C) += 1;
+                ((MessageWindow *)arg0)->unk23C += 1;
                 done = 0;
             }
             if (done != 0) {
@@ -706,13 +741,13 @@ extern "C" void MessageWindow_Update(u8 *arg0) {
             }
         }
     }
-    if (arg0[0x24C] != 0 && arg0[0x240] != 0) {
-        item = *(u8 **)(arg0 + 0x248);
+    if (((MessageWindow *)arg0)->unk24C != 0 && ((MessageWindow *)arg0)->unk240 != 0) {
+        item = (u8 *)((MessageWindow *)arg0)->unk248;
         if (item[0x138] == 0 && ((item[0x24] >> 6) & 1) != 0) {
             ((VObj108C00 *)item)->vf10(0);
         }
     }
-    state = *(u8 **)(arg0 + 0xE8);
+    state = ((MessageWindow *)arg0)->unkE8;
     ready = 0;
     if (*(s32 *)(state + 0x158) == 2 && state[0x17D] == 0) {
         ready = 1;
@@ -985,7 +1020,7 @@ extern "C" void MessageWindow_SetPicture(Window_108A38 *self, s32 id) {
 extern "C" void MessageWindow_SetText(u8 *arg0, void *arg1, s32 arg2) {
     WindowBox_CloseNow(*(s32 *)(arg0 + 0xe8));
     MessageWindow_LayoutText((Window_108A38 *)arg0, (u16 *)arg1, arg2);
-    arg0[0x24c] = 0;
+    ((MessageWindow *)arg0)->unk24C = 0;
     (*(VObj108C00 **)(arg0 + 0x248))->vf10(0);
 }
 extern "C" void WindowBox_OpenNow(void *);
@@ -1041,8 +1076,8 @@ extern "C" void MessageWindow_OpenQuietly(u8 *arg0, s32 arg1, s32 arg2) {
 extern "C" void MessageWindow_Measure(u8 *arg0) {
     s32 a, b;
     Pane_MeasureTreeBox(arg0 + 0x22c, (void *)(*(s32 *)(arg0 + 0x100)));
-    b = *(s32 *)(arg0 + 0x230) - *(s32 *)(arg0 + 0x238);
-    a = *(s32 *)(arg0 + 0x234) - *(s32 *)(arg0 + 0x22c);
+    b = ((MessageWindow *)arg0)->unk230 - ((MessageWindow *)arg0)->unk238;
+    a = ((MessageWindow *)arg0)->unk234 - ((MessageWindow *)arg0)->unk22C;
     Vec4_Set(arg0 + 0xf0, (f32)(a < 0 ? -a : a), (f32)(b < 0 ? -b : b), 0.0f, 1.0f);
 }
 
@@ -1060,10 +1095,10 @@ extern "C" void MessageWindow_CenterContent(u8 *arg0) {
     rect[3] = 0;
     Pane_MeasureTreeBox(rect, (void *)(*(s32 *)(arg0 + 0x100)));
     width = rect[2] - rect[0];
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(arg0 + 0x100), -((width < 0 ? -width : width) / 2), -(*(f32 *)(arg0 + 0xF4) / 2.0f));
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(((MessageWindow *)arg0)->unk100, -((width < 0 ? -width : width) / 2), -(((MessageWindow *)arg0)->unkF4 / 2.0f));
     y = -(rect[1] - Pane_GetY(arg0));
     x = -(rect[0] - Pane_GetX(arg0));
-    Pane_AddPosXY(*(void **)(arg0 + 0x100), x, y);
+    Pane_AddPosXY(((MessageWindow *)arg0)->unk100, x, y);
 }
 #pragma cplusplus reset
 
@@ -1093,21 +1128,21 @@ extern "C" void MessageWindow_HandleInput(VObj109180 *arg0) {
 
 /* Closes a message window in response to accepting and plays the confirm sound. */
 extern "C" void MessageWindow_Accept(u8 *arg0) {
-    if (arg0[0x241] != 0) {
-        arg0[0x240] = 1;
-    } else if (arg0[0x243] != 0) {
+    if (((MessageWindow *)arg0)->unk241 != 0) {
+        ((MessageWindow *)arg0)->unk240 = 1;
+    } else if (((MessageWindow *)arg0)->unk243 != 0) {
         f32 v = 1.0f;
-        u8 *obj = *(u8 **)(arg0 + 0xe8);
+        u8 *obj = ((MessageWindow *)arg0)->unkE8;
         obj[0x17d] = 1;
         WindowBox_SetScale(obj, v, v);
         Sound_PlayEffect(Engine_GetSound(), 0x1008);
     } else {
         WindowBox_CloseNow(*(s32 *)(arg0 + 0xe8));
     }
-    if (arg0[0x24c] != 0) {
-        ScreenShade_Fade(*(void **)(arg0 + 0x248), 8, 0.5f, 0.0f);
+    if (((MessageWindow *)arg0)->unk24C != 0) {
+        ScreenShade_Fade(((MessageWindow *)arg0)->unk248, 8, 0.5f, 0.0f);
     }
-    if (arg0[0x244] == 0) {
+    if (((MessageWindow *)arg0)->unk244 == 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
     }
 }
@@ -1115,21 +1150,21 @@ extern "C" void MessageWindow_Accept(u8 *arg0) {
 #pragma cplusplus on
 /* Closes a message window in response to canceling and plays the cancel sound. */
 extern "C" void MessageWindow_Cancel(u8 *arg0) {
-    if (arg0[0x241] != 0) {
-        arg0[0x240] = 1;
-    } else if (arg0[0x243] != 0) {
+    if (((MessageWindow *)arg0)->unk241 != 0) {
+        ((MessageWindow *)arg0)->unk240 = 1;
+    } else if (((MessageWindow *)arg0)->unk243 != 0) {
         f32 v = 1.0f;
-        u8 *obj = *(u8 **)(arg0 + 0xe8);
+        u8 *obj = ((MessageWindow *)arg0)->unkE8;
         obj[0x17d] = 1;
         WindowBox_SetScale(obj, v, v);
         Sound_PlayEffect(Engine_GetSound(), 0x1008);
     } else {
         WindowBox_CloseNow(*(s32 *)(arg0 + 0xe8));
     }
-    if (arg0[0x24c] != 0) {
-        ScreenShade_Fade(*(void **)(arg0 + 0x248), 8, 0.5f, 0.0f);
+    if (((MessageWindow *)arg0)->unk24C != 0) {
+        ScreenShade_Fade(((MessageWindow *)arg0)->unk248, 8, 0.5f, 0.0f);
     }
-    if (arg0[0x244] == 0) {
+    if (((MessageWindow *)arg0)->unk244 == 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     }
 }
@@ -1139,20 +1174,20 @@ extern "C" void *Label_Add(void *, s32, s32);
 #pragma use_lmw_stmw on
 /* Creates either the picture sprite or the 12 text line labels inside a message window. */
 extern "C" void MessageWindow_BuildContent(u8 *arg0) {
-    void *parent = *(void **)(arg0 + 0x100);
+    void *parent = ((MessageWindow *)arg0)->unk100;
     s32 i;
     s32 j = 0;
-    switch (*(s32 *)(arg0 + 0xDC)) {
+    switch (((MessageWindow *)arg0)->unkDC) {
     case 0: {
         void *p;
-        *(void **)(arg0 + 0x108) = SurfBuilder_Create(0x40);
+        ((MessageWindow *)arg0)->surfBuilder = SurfBuilder_Create(0x40);
         p = Memory_NewInHeap(0x100, 1);
         if (p != 0) {
             p = Picture_Create(p);
         }
-        *(void **)(arg0 + 0x104) = p;
+        ((MessageWindow *)arg0)->unk104 = p;
         Screen_AttachNode(p, (void *)parent);
-        ((s32 (*)(void *, int))Pane_SetRoot)(*(void **)(arg0 + 0x104), 0);
+        ((s32 (*)(void *, int))Pane_SetRoot)(((MessageWindow *)arg0)->unk104, 0);
         break;
     }
     case 1:
@@ -1160,10 +1195,10 @@ extern "C" void MessageWindow_BuildContent(u8 *arg0) {
             void *w = Label_Add(parent, 0x2A, 0x28);
             s32 *n;
             ((s32 (*)(void *, int))Pane_SetRoot)(w, 0);
-            *(void **)(*(u8 **)(arg0 + 0x124) + *(s32 *)(arg0 + 0x118) * 4 + 0xC) = w;
-            *(s32 *)(arg0 + 0x110) += 1;
-            *(s32 *)(arg0 + 0x118) += 1;
-            if (*(s32 *)(arg0 + 0x118) >= 0x40) {
+            *(void **)(((MessageWindow *)arg0)->unk124 + ((MessageWindow *)arg0)->unk118 * 4 + 0xC) = w;
+            ((MessageWindow *)arg0)->unk110 += 1;
+            ((MessageWindow *)arg0)->unk118 += 1;
+            if (((MessageWindow *)arg0)->unk118 >= 0x40) {
                 n = (s32 *)Memory_NewInHeap(0x10C, 1);
                 if (n != 0) {
                     n[0] = (s32)((u32 *)lbl_1_data_19C90);
@@ -1173,10 +1208,10 @@ extern "C" void MessageWindow_BuildContent(u8 *arg0) {
                 if (n != 0) {
                     n[2] = *(s32 *)(arg0 + 0x124);
                     n[1] = (s32)(arg0 + 0x11C);
-                    ((s32 *)*(void **)(arg0 + 0x124))[1] = (s32)n;
+                    ((s32 *)(void *)((MessageWindow *)arg0)->unk124)[1] = (s32)n;
                     *(s32 **)(arg0 + 0x124) = n;
-                    *(s32 *)(arg0 + 0x114) += 1;
-                    *(s32 *)(arg0 + 0x118) = j;
+                    ((MessageWindow *)arg0)->unk114 += 1;
+                    ((MessageWindow *)arg0)->unk118 = j;
                 }
             }
         }

@@ -19,6 +19,13 @@
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/save/unlocked_extras.h"
+
+/* Life Profile Frame: 0x710 bytes. */
+typedef struct LifeProfileFrame {
+    u8 pad0[0xDC];
+    /* 0DC */ void *unkDC;
+    u8 padE0[0x630];
+} LifeProfileFrame;
 static inline s32 GetMode499BA8(void) { return ((s32 (*)(void))LifeSeason_GetStartKind)(); }
 static inline Flags4ADD94 *PlayerFlags(Fn4A2A60Obj *p) { return (Flags4ADD94 *)&p->pad60[1]; }
 static inline u32 GetFlag70_19(Fn4A2A60Obj *p) { return PlayerFlags(p)->a70_19; }
@@ -330,10 +337,10 @@ extern "C" void LifeProfileFrame_BuildPanel(void *arg0) {
     Layout_LoadPoint(a, layoutPack_49D90C, framePlace_49D90C[0]);
     Layout_LoadPoint(b, layoutPack_49D90C, framePlace_49D90C[1]);
     obj = Screen_CreatePanel(arg0, 0);
-    M2C_FIELD(arg0, void **, 0xDC) = obj;
+    ((LifeProfileFrame *)arg0)->unkDC = obj;
     Pane_SetRoot(obj, 0);
     M2C_FIELD(arg0, VObj49D7B0 **, 0xDC)->vf3C(b[0] - a[0], b[1] - a[1]);
-    Pane_SetPos(M2C_FIELD(arg0, void **, 0xDC), a);
+    Pane_SetPos(((LifeProfileFrame *)arg0)->unkDC, a);
     M2C_FIELD(arg0, VObj49D7B0 **, 0xDC)->vf10(1);
 }
 

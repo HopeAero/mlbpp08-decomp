@@ -30,6 +30,29 @@
 #include "game/screen.h"
 #include "game/sound/commentary_facts.h"
 #include "game/ui/panel.h"
+
+/* Game Summary: 0x2EA0 bytes. */
+typedef struct GameSummary {
+    u8 pad0[0x2B40];
+    /* 2B40 */ void *unk2B40;
+    u8 pad2B44[0x8];
+    /* 2B4C */ void *unk2B4C;
+    u8 pad2B50[0x1F0];
+    /* 2D40 */ void *unk2D40;
+    /* 2D44 */ void *unk2D44;
+    /* 2D48 */ s32 unk2D48;
+    u8 pad2D4C[0x154];
+} GameSummary;
+
+/* Home Run Row: 0xF0 bytes. */
+typedef struct HomeRunRow {
+    u8 pad0[0xDC];
+    /* DC */ void *unkDC;
+    /* E0 */ void *unkE0;
+    /* E4 */ void *unkE4;
+    /* E8 */ void *unkE8;
+    u8 padEC[0x4];
+} HomeRunRow;
 #pragma cplusplus on
 class Item1AFD38 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
 struct VObj1AE548 {
@@ -144,25 +167,25 @@ extern "C" void HomeRunRow_Build(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
     void *p;
 
     p = PlayerPlate_New(arg0, 1);
-    *(void **)(arg0 + 0xDC) = p;
+    ((HomeRunRow *)arg0)->unkDC = p;
     Pane_SetRoot(p, 0);
     (*(VName **)(arg0 + 0xDC))->vf44(arg2);
     p = (void *)TeamLogo_CreateForMatch((void *)arg0, arg3, 3, arg4, 107.0f, 0.0f);
-    *(void **)(arg0 + 0xE0) = p;
+    ((HomeRunRow *)arg0)->unkE0 = p;
     Pane_SetRoot(p, 0);
     if (arg1 == 1) {
         p = Screen_CreatePanel((void *)arg0, 1);
-        *(void **)(arg0 + 0xE4) = p;
+        ((HomeRunRow *)arg0)->unkE4 = p;
         Pane_SetRoot(p, 0);
         (*(VName **)(arg0 + 0xE4))->vf3C(92.0f, 34.0f);
-        Pane_SetPosXY(*(void **)(arg0 + 0xE4), 141.0f, -3.0f);
+        Pane_SetPosXY(((HomeRunRow *)arg0)->unkE4, 141.0f, -3.0f);
         p = NumberText_Create(arg0, 0, 0x10);
-        *(void **)(arg0 + 0xE8) = p;
+        ((HomeRunRow *)arg0)->unkE8 = p;
         NumberText_SetAlign(p, 1);
-        NumberText_SetColor(*(void **)(arg0 + 0xE8), 3);
-        NumberText_SetValue(*(void **)(arg0 + 0xE8), arg5, 1, 0);
-        Pane_SetPosXY(*(void **)(arg0 + 0xE8), 199.0f, 25.0f);
-        Pane_SetRoot(*(void **)(arg0 + 0xE8), 0);
+        NumberText_SetColor(((HomeRunRow *)arg0)->unkE8, 3);
+        NumberText_SetValue(((HomeRunRow *)arg0)->unkE8, arg5, 1, 0);
+        Pane_SetPosXY(((HomeRunRow *)arg0)->unkE8, 199.0f, 25.0f);
+        Pane_SetRoot(((HomeRunRow *)arg0)->unkE8, 0);
     }
 }
 #pragma cplusplus reset
@@ -425,12 +448,12 @@ extern "C" void GameSummary_Release(char *arg0) {
     p = *(Obj1AFACC **)(arg0 + 0x2B40);
     if (p != 0) {
         delete p;
-        *(void **)(arg0 + 0x2B40) = 0;
+        ((GameSummary *)arg0)->unk2B40 = 0;
     }
     p = *(Obj1AFACC **)(arg0 + 0x2B4C);
     if (p != 0) {
         delete p;
-        *(void **)(arg0 + 0x2B4C) = 0;
+        ((GameSummary *)arg0)->unk2B4C = 0;
     }
     q = arg0;
     for (i = 0; i < 2; i++) {
@@ -542,13 +565,13 @@ extern "C" void GameSummary_Update(void *arg0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
             }
         } else if (Input_IsPreviousTabPressed(0) != 0 || Input_IsPreviousTabPressed(1) != 0) {
-            if (LineScore_HasTwoPages(*(void **)((u8 *)arg0 + 0x2B4C)) != 0) {
-                LineScore_TurnPage(*(void **)((u8 *)arg0 + 0x2B4C));
+            if (LineScore_HasTwoPages(((GameSummary *)arg0)->unk2B4C) != 0) {
+                LineScore_TurnPage(((GameSummary *)arg0)->unk2B4C);
                 Sound_PlayEffect(Engine_GetSound(), 0x1004);
             }
         } else if (Input_IsNextTabPressed(0) != 0 || Input_IsNextTabPressed(1) != 0) {
-            if (LineScore_HasTwoPages(*(void **)((u8 *)arg0 + 0x2B4C)) != 0) {
-                LineScore_TurnPage(*(void **)((u8 *)arg0 + 0x2B4C));
+            if (LineScore_HasTwoPages(((GameSummary *)arg0)->unk2B4C) != 0) {
+                LineScore_TurnPage(((GameSummary *)arg0)->unk2B4C);
                 Sound_PlayEffect(Engine_GetSound(), 0x1004);
             }
         } else if (Input_IsUpPressed(0) != 0 || Input_IsUpPressed(1) != 0) {
@@ -657,10 +680,10 @@ extern "C" void GameSummary_BuildParts(u8 *arg0) {
     Math_ClearVec4(a);
     Layout_LoadPoint(a, 0xB6, 0x40000134);
     p = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
-    *(void **)(arg0 + 0x2B40) = p;
+    ((GameSummary *)arg0)->unk2B40 = p;
     Pane_SetRoot(p, 0);
     (*(VPos **)(arg0 + 0x2B40))->vf3C(495.0f, 86.0f);
-    Pane_SetPosXY(*(void **)(arg0 + 0x2B40), a[0], a[1]);
+    Pane_SetPosXY(((GameSummary *)arg0)->unk2B40, a[0], a[1]);
     Screen_AddPicture(arg0, 0xB6, title_1AE580, 0xC);
     Screen_AddPicture(arg0, 0xB6, frame_1AE580, 0xC);
     GameSummary_BuildHeadToHead(arg0);
@@ -670,7 +693,7 @@ extern "C" void GameSummary_BuildParts(u8 *arg0) {
     Math_ClearVec4(b);
     Layout_LoadPoint(b, 0xB6, 0x400000F4);
     p = LineScore_Add((void *)Screen_GetLayer(arg0, 8), 1, 0, b[0], b[1]);
-    *(void **)(arg0 + 0x2B4C) = p;
+    ((GameSummary *)arg0)->unk2B4C = p;
     Pane_SetRoot(p, 0);
     Math_ClearVec4(c);
     Math_ClearVec4(d);
@@ -678,10 +701,10 @@ extern "C" void GameSummary_BuildParts(u8 *arg0) {
     Layout_LoadPoint(d, 0xB6, 0x40000140);
     Layout_LoadPoint(a, 0xB6, 0x40000138);
     p = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 4), 0);
-    *(void **)(arg0 + 0x2D40) = p;
+    ((GameSummary *)arg0)->unk2D40 = p;
     Pane_SetRoot(p, 0);
     (*(VPos **)(arg0 + 0x2D40))->vf3C(495.0f, 165.0f);
-    Pane_SetPosXY(*(void **)(arg0 + 0x2D40), a[0], a[1]);
+    Pane_SetPosXY(((GameSummary *)arg0)->unk2D40, a[0], a[1]);
     Screen_AttachNode(arg0 + 0x2B80, (void *)Screen_GetLayer(arg0, 0xB));
     Pane_SetRoot(arg0 + 0x2B80, 0);
     Pane_SetRect(arg0 + 0x2B80, &lbl_1_bss_9350);
@@ -692,10 +715,10 @@ extern "C" void GameSummary_BuildParts(u8 *arg0) {
     p = ScrollBar_Add(arg0, Screen_GetLayer(arg0, 0xB), 0x44, 4, 3, (s32)(d[1] - c[1]), 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(p), 0);
     ScrollBar_SetPos(p, c[0], c[1]);
-    *(void **)(arg0 + 0x2D44) = p;
+    ((GameSummary *)arg0)->unk2D44 = p;
     GameSummary_BuildDecisionPitchers(arg0);
     GameSummary_BuildHomeRuns(arg0);
-    ScrollBar_SetCount(*(void **)(arg0 + 0x2D44), *(s32 *)(arg0 + 0x2D48));
+    ScrollBar_SetCount(((GameSummary *)arg0)->unk2D44, ((GameSummary *)arg0)->unk2D48);
 }
 #pragma cplusplus reset
 

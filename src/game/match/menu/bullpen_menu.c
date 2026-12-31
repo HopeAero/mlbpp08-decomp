@@ -37,6 +37,35 @@
 #include "game/roster/player_card.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/arrange/pitcher_role_menu.h"
+#include "game/match/menu/bullpen_stage_data.h"
+
+/* Bullpen Menu: 0x4BE0 bytes. */
+typedef struct BullpenMenu {
+    u8 pad0[0x3384];
+    /* 3384 */ s32 unk3384;
+    u8 pad3388[0x8];
+    /* 3390 */ u8 unk3390;
+    u8 pad3391[0xD9F];
+    /* 4130 */ void *unk4130;
+    u8 pad4134[0x47C];
+    /* 45B0 */ void *bullpenStage;
+    u8 pad45B4[0xEC];
+    /* 46A0 */ void *surfBuilder;
+    u8 pad46A4[0x1EC];
+    /* 4890 */ void *playerPlate;
+    /* 4894 */ void *numberText4894;
+    /* 4898 */ void *numberText4898;
+    /* 489C */ void *gradeIcon489C;
+    /* 48A0 */ void *gradeIcon48A0;
+    u8 pad48A4[0x10C];
+    /* 49B0 */ void *pitchChart;
+    u8 pad49B4[0xC];
+    /* 49C0 */ u8 unk49C0;
+    /* 49C1 */ u8 unk49C1;
+    u8 pad49C2[0x20E];
+    /* 4BD0 */ u8 *unk4BD0;
+    u8 pad4BD4[0xC];
+} BullpenMenu;
 
 #pragma cplusplus on
 struct S24A0B4 { u8 pad0[0x32AC]; u8 at32AC[0x3670 - 0x32AC]; u8 at3670[0x4130 - 0x3670]; void *at4130; u8 pad[0x4140 - 0x4134]; V24A0B4 at4140; };
@@ -668,12 +697,12 @@ extern "C" void BullpenMenu_StartBuild(void *arg0) {
     if (LoadingSign_IsMade() != 0) {
         LoadingSign_Show(0);
     }
-    *(void **)((u8 *)arg0 + 0x45B0) = BullpenStage_New(arg0);
+    ((BullpenMenu *)arg0)->bullpenStage = BullpenStage_New(arg0);
 }
 
 /* Finishes building the bullpen screen once the 3D stage models finish loading. */
 extern "C" void BullpenMenu_Build(V246FEC *arg0) {
-    if (BullpenStage_IsReady(*(void **)((u8 *)arg0 + 0x45B0)) != 0) {
+    if (BullpenStage_IsReady(((BullpenMenu *)arg0)->bullpenStage) != 0) {
         LineupMenu_Build(arg0);
         Screen_AddHelpItem(arg0, 1);
         Screen_AddHelpItem(arg0, 0);
@@ -686,7 +715,7 @@ extern "C" void BullpenMenu_Build(V246FEC *arg0) {
 
 /* Checks whether the 3D bullpen preview stage has finished loading its models. */
 extern "C" s32 BullpenStage_IsReady(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x1B6C) == 2;
+    return ((BullpenStage *)arg0)->unk1B6C == 2;
 }
 
 /* Refreshes the bullpen screen cursors, shows the 3D bullpen view, and plays Success music if applicable. */
@@ -702,7 +731,7 @@ extern "C" void BullpenMenu_Refresh(Unk248778 *arg0) {
 /* Updates one frame of the bullpen screen in top-buttons, reliever-list, or warm-up-slots focus. */
 extern "C" void BullpenMenu_Update(void *arg0) {
     LineupMenu_Update(arg0);
-    switch (*(s32 *)((u8 *)arg0 + 0x3384)) {
+    switch (((BullpenMenu *)arg0)->unk3384) {
     case 0:
         BullpenMenu_UpdateTopButtons(arg0);
         break;
@@ -1027,14 +1056,14 @@ extern "C" void BullpenMenu_UpdateWarmupSlots(u8 *self)
     a = Input_GetSidePort();
     sel = *(s32 *)(self + ListCursor_GetIndex(self + 0x32AC) * 8 + 0x49C4);
     if (Input_IsAcceptPressed(a)) {
-        if (self[0x49C0]) {
+        if (((BullpenMenu *)self)->unk49C0) {
             if (W(0x4BCC) == 0) {
                 ListCursor_SetVisiblePlace(self + 0x32AC, 0, 1);
                 if (ListCursor_GetIndex(self + 0x3318) == 0) W(0x4BCC) = 2;
                 else W(0x4BCC) = 3;
                 if (*(s32 *)(self + ListCursor_GetIndex(self + 0x32AC) * 8 + 0x49C8) == 1) ListCursor_MoveDown(self + 0x32AC);
                 W(0x3384) = 1;
-                self[0x3390] = 1;
+                ((BullpenMenu *)self)->unk3390 = 1;
                 BullpenMenu_FillStatsPanel(self);
                 SELF->vEC();
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -1045,7 +1074,7 @@ extern "C" void BullpenMenu_UpdateWarmupSlots(u8 *self)
                     (PB + n)[0x801] = a;
                 }
                 W(0x4BCC) = 0;
-                self[0x3390] = 0;
+                ((BullpenMenu *)self)->unk3390 = 0;
                 BullpenMenu_FillRelieverList(self);
                 BullpenMenu_FillWarmupSlots(self);
                 BullpenMenu_FillStatsPanel(self);
@@ -1061,12 +1090,12 @@ extern "C" void BullpenMenu_UpdateWarmupSlots(u8 *self)
         } else {
             W(0x4BCC) = 0;
         }
-        self[0x3390] = 0;
+        ((BullpenMenu *)self)->unk3390 = 0;
         BullpenMenu_FillStatsPanel(self);
         SELF->vEC();
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     } else if (Input_IsLeftPressed(a) && W(0x4BCC) == 0) {
-        if (self[0x49C0]) {
+        if (((BullpenMenu *)self)->unk49C0) {
             ListCursor_SetVisiblePlace(self + 0x32AC, 0, 1);
             if (*(s32 *)(self + ListCursor_GetIndex(self + 0x32AC) * 8 + 0x49C8) == 1) ListCursor_MoveDown(self + 0x32AC);
             W(0x3384) = 1;
@@ -1076,7 +1105,7 @@ extern "C" void BullpenMenu_UpdateWarmupSlots(u8 *self)
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(a) && W(0x4BCC) == 0) {
-        if (self[0x49C0]) {
+        if (((BullpenMenu *)self)->unk49C0) {
             ListCursor_SetVisiblePlace(self + 0x32AC, 0, 1);
             if (*(s32 *)(self + ListCursor_GetIndex(self + 0x32AC) * 8 + 0x49C8) == 1) ListCursor_MoveDown(self + 0x32AC);
             W(0x3384) = 1;
@@ -1114,7 +1143,7 @@ extern "C" void BullpenMenu_UpdateWarmupSlots(u8 *self)
                 (PB + n)[0x801] = a;
             }
             W(0x4BCC) = 0;
-            self[0x3390] = 0;
+            ((BullpenMenu *)self)->unk3390 = 0;
             BullpenMenu_FillRelieverList(self);
             BullpenMenu_FillWarmupSlots(self);
             BullpenMenu_FillStatsPanel(self);
@@ -1139,17 +1168,17 @@ void BullpenMenu_ResetChanges(u8 *arg0) {
     ((void (*)(void *))MatchSub_UndoBullpenAndSubs)(arg0);
     BullpenMenu_SetResetEnabled(arg0, 0);
     BullpenMenu_CollectRelievers(arg0);
-    ListCursor_InitLine(arg0 + 0x32AC, arg0[0x49C1] != 0 ? arg0[0x49C1] : 1, 0, 1);
+    ListCursor_InitLine(arg0 + 0x32AC, ((BullpenMenu *)arg0)->unk49C1 != 0 ? ((BullpenMenu *)arg0)->unk49C1 : 1, 0, 1);
     ListCursor_SetVisibleColumns(arg0 + 0x32AC, 1);
-    if (arg0[0x49C1] == 0 || arg0[0x49C1] >= 0xB) {
+    if (((BullpenMenu *)arg0)->unk49C1 == 0 || ((BullpenMenu *)arg0)->unk49C1 >= 0xB) {
         ListCursor_SetVisibleRows(arg0 + 0x32AC, 0xB);
     } else {
-        ListCursor_SetVisibleRows(arg0 + 0x32AC, arg0[0x49C1] + 1);
+        ListCursor_SetVisibleRows(arg0 + 0x32AC, ((BullpenMenu *)arg0)->unk49C1 + 1);
     }
     ListCursor_SetVerticalMode(arg0 + 0x32AC, 0);
     ListCursor_SetHorizontalMode(arg0 + 0x32AC, 0);
     ListCursor_SetScrollByLine(arg0 + 0x32AC, 1);
-    ScrollBar_SetCount(*(void **)(arg0 + 0x4130), arg0[0x49C0] == 0 ? 0xB : arg0[0x49C1]);
+    ScrollBar_SetCount(((BullpenMenu *)arg0)->unk4130, ((BullpenMenu *)arg0)->unk49C0 == 0 ? 0xB : ((BullpenMenu *)arg0)->unk49C1);
     BullpenMenu_ScrollRelieverList(arg0, 1);
     BullpenMenu_FillRelieverList(arg0);
     BullpenMenu_FillWarmupSlots(arg0);
@@ -1610,50 +1639,50 @@ extern "C" void BullpenMenu_BuildStatsPanel(u8 *self, void *parent) {
     s16 *v;
     Screen_AttachNode(self + 0x45C0, parent);
     Pane_SetRoot(self + 0x45C0, 0);
-    *(void **)(self + 0x46A0) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x46A0), 0xF82, 0x40001860);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x46A0), 0xF82, 0x4000189C);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x46A0), 0xF82, 0x4000192C);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x46A0), 0xF82, 0x40001974);
+    ((BullpenMenu *)self)->surfBuilder = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((BullpenMenu *)self)->surfBuilder, 0xF82, 0x40001860);
+    SurfBuilder_AddFromFile(((BullpenMenu *)self)->surfBuilder, 0xF82, 0x4000189C);
+    SurfBuilder_AddFromFile(((BullpenMenu *)self)->surfBuilder, 0xF82, 0x4000192C);
+    SurfBuilder_AddFromFile(((BullpenMenu *)self)->surfBuilder, 0xF82, 0x40001974);
     Text_GetLanguage();
-    SurfBuilder_AddFromFile(*(void **)(self + 0x46A0), 0xF82, 0x400018E4);
+    SurfBuilder_AddFromFile(((BullpenMenu *)self)->surfBuilder, 0xF82, 0x400018E4);
     Screen_AttachNode(self + 0x46B0, self + 0x45C0);
     Pane_SetRoot(self + 0x46B0, 0);
-    Picture_SetData(self + 0x46B0, SurfBuilder_Build(*(void **)(self + 0x46A0), 1));
+    Picture_SetData(self + 0x46B0, SurfBuilder_Build(((BullpenMenu *)self)->surfBuilder, 1));
     Screen_AttachNode(self + 0x47B0, self + 0x45C0);
     Pane_SetRoot(self + 0x47B0, 0);
-    *(void **)(self + 0x4890) = PlayerPlate_New(self + 0x47B0, 1);
-    Pane_SetRoot(*(void **)(self + 0x4890), 0);
+    ((BullpenMenu *)self)->playerPlate = PlayerPlate_New(self + 0x47B0, 1);
+    Pane_SetRoot(((BullpenMenu *)self)->playerPlate, 0);
     v = Layout_GetPlace(0xF82, 0x400000F0);
-    Pane_SetPosXY(*(void **)(self + 0x4890), v[0], v[1]);
-    *(void **)(self + 0x4894) = NumberText_Create(self + 0x47B0, 1, 5);
-    Pane_SetRoot(*(void **)(self + 0x4894), 0);
-    NumberText_SetAlign(*(void **)(self + 0x4894), 1);
-    NumberText_SetColor(*(void **)(self + 0x4894), 3);
+    Pane_SetPosXY(((BullpenMenu *)self)->playerPlate, v[0], v[1]);
+    ((BullpenMenu *)self)->numberText4894 = NumberText_Create(self + 0x47B0, 1, 5);
+    Pane_SetRoot(((BullpenMenu *)self)->numberText4894, 0);
+    NumberText_SetAlign(((BullpenMenu *)self)->numberText4894, 1);
+    NumberText_SetColor(((BullpenMenu *)self)->numberText4894, 3);
     v = Layout_GetPlace(0xF82, 0x400000F4);
-    Pane_SetPosXY(*(void **)(self + 0x4894), v[0], v[1]);
-    *(void **)(self + 0x4898) = NumberText_Create(self + 0x47B0, 1, 3);
-    Pane_SetRoot(*(void **)(self + 0x4898), 0);
-    NumberText_SetAlign(*(void **)(self + 0x4898), 1);
-    NumberText_SetColor(*(void **)(self + 0x4898), 3);
+    Pane_SetPosXY(((BullpenMenu *)self)->numberText4894, v[0], v[1]);
+    ((BullpenMenu *)self)->numberText4898 = NumberText_Create(self + 0x47B0, 1, 3);
+    Pane_SetRoot(((BullpenMenu *)self)->numberText4898, 0);
+    NumberText_SetAlign(((BullpenMenu *)self)->numberText4898, 1);
+    NumberText_SetColor(((BullpenMenu *)self)->numberText4898, 3);
     v = Layout_GetPlace(0xF82, 0x400000F8);
-    Pane_SetPosXY(*(void **)(self + 0x4898), v[0], v[1]);
-    *(void **)(self + 0x489C) = GradeIcon_CreateIn(self + 0x47B0);
-    Pane_SetRoot(*(void **)(self + 0x489C), 0);
+    Pane_SetPosXY(((BullpenMenu *)self)->numberText4898, v[0], v[1]);
+    ((BullpenMenu *)self)->gradeIcon489C = GradeIcon_CreateIn(self + 0x47B0);
+    Pane_SetRoot(((BullpenMenu *)self)->gradeIcon489C, 0);
     v = Layout_GetPlace(0xF82, 0x400000FC);
-    Pane_SetPosXY(*(void **)(self + 0x489C), v[0], v[1]);
-    *(void **)(self + 0x48A0) = GradeIcon_CreateIn(self + 0x47B0);
-    Pane_SetRoot(*(void **)(self + 0x48A0), 0);
+    Pane_SetPosXY(((BullpenMenu *)self)->gradeIcon489C, v[0], v[1]);
+    ((BullpenMenu *)self)->gradeIcon48A0 = GradeIcon_CreateIn(self + 0x47B0);
+    Pane_SetRoot(((BullpenMenu *)self)->gradeIcon48A0, 0);
     v = Layout_GetPlace(0xF82, 0x40000100);
-    Pane_SetPosXY(*(void **)(self + 0x48A0), v[0], v[1]);
+    Pane_SetPosXY(((BullpenMenu *)self)->gradeIcon48A0, v[0], v[1]);
     Screen_AttachNode(self + 0x48B0, self + 0x47B0);
     Pane_SetRoot(self + 0x48B0, 0);
     Picture_SetAutoPos(self + 0x48B0, 0);
     v = Layout_GetPlace(0xF82, 0x40000104);
     Pane_SetPosXY(self + 0x48B0, v[0], v[1]);
-    *(void **)(self + 0x49B0) = PitchChart_CreateIn(self, self + 0x47B0);
+    ((BullpenMenu *)self)->pitchChart = PitchChart_CreateIn(self, self + 0x47B0);
     v = Layout_GetPlace(0xF82, 0x40000108);
-    PitchChart_SetPos(*(void **)(self + 0x49B0), v[0], v[1]);
+    PitchChart_SetPos(((BullpenMenu *)self)->pitchChart, v[0], v[1]);
 }
 #pragma opt_propagation off
 #pragma opt_lifetimes off
@@ -1789,17 +1818,17 @@ extern "C" void BullpenMenu_FillStatsPanel(u8 *arg0) {
     if (p != 0) {
         ((Unk2472D4Sub *)(arg0 + 0x47B0))->unk10(1);
         (*(Unk24EC24Sub **)(arg0 + 0x4890))->vf44((void *)p);
-        NumberText_SetEra(*(void **)(arg0 + 0x4894), Player_GetEarnedRunAverage((void *)p), 0);
-        NumberText_SetValue(*(void **)(arg0 + 0x4898), Pitch_KmhToMph(Player_GetPitchSpeed((void *)p)), 1, 0);
-        GradeIcon_ShowPlayerValue(*(void **)(arg0 + 0x489C), (void *)p, 6);
-        GradeIcon_ShowPlayerValue(*(void **)(arg0 + 0x48A0), (void *)p, 7);
+        NumberText_SetEra(((BullpenMenu *)arg0)->numberText4894, Player_GetEarnedRunAverage((void *)p), 0);
+        NumberText_SetValue(((BullpenMenu *)arg0)->numberText4898, Pitch_KmhToMph(Player_GetPitchSpeed((void *)p)), 1, 0);
+        GradeIcon_ShowPlayerValue(((BullpenMenu *)arg0)->gradeIcon489C, (void *)p, 6);
+        GradeIcon_ShowPlayerValue(((BullpenMenu *)arg0)->gradeIcon48A0, (void *)p, 7);
         idx = PitchingForm_GetKind(Player_GetPitchingForm((void *)p));
         idx = idx * 2;
         if ((idx = idx + Player_GetThrowingHand((void *)p)) < 0 || idx > 11) {
             idx = 0;
         }
         Picture_Load(arg0 + 0x48B0, 0x134, handTexts_249F58[idx]);
-        PitchChart_SetPlayer(*(void **)(arg0 + 0x49B0), (void *)p);
+        PitchChart_SetPlayer(((BullpenMenu *)arg0)->pitchChart, (void *)p);
     } else {
         ((Unk2472D4Sub *)(arg0 + 0x47B0))->unk10(0);
     }
@@ -1915,7 +1944,7 @@ extern void BullpenMenu_SetResetEnabled(void *, s32);
 /* Updates the bullpen change flag by comparing the warm-up slots against their initial backup. */
 extern "C" void BullpenMenu_UpdateDirtyFlag(void *arg0) {
     u8 v;
-    if (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x4BD0) + 0x801) != Match_GetChangeState()[0xBE] || *(u8 *)(*(u8 **)((u8 *)arg0 + 0x4BD0) + 0x802) != Match_GetChangeState()[0xBF]) {
+    if (*(u8 *)(((BullpenMenu *)arg0)->unk4BD0 + 0x801) != Match_GetChangeState()[0xBE] || *(u8 *)(((BullpenMenu *)arg0)->unk4BD0 + 0x802) != Match_GetChangeState()[0xBF]) {
         v = 1;
         Match_GetChangeState()[0xA6] = v;
     } else {

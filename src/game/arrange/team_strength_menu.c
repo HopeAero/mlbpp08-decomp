@@ -20,6 +20,14 @@
 #include "game/ui/panel.h"
 #include "engine/system/task.h"
 #include "game/edit/looks_editor.h"
+#include "game/arrange/city_menu_data.h"
+
+/* Team Strength Menu: 0x45C0 bytes. */
+typedef struct TeamStrengthMenu {
+    u8 pad0[0x45B0];
+    /* 45B0 */ void *unk45B0;
+    u8 pad45B4[0xC];
+} TeamStrengthMenu;
 
 #pragma cplusplus on
 static inline u8 *ChunkList_70_Get(u8 *list, u32 i) {
@@ -219,7 +227,7 @@ void TeamStrengthMenu_Update(void *arg0) {
 
     Screen_Update(arg0);
     moved = 0;
-    if (TeamGrid_IsScrolling(*(void **)((u8 *)arg0 + 0x45B0)) == 0) {
+    if (TeamGrid_IsScrolling(((TeamStrengthMenu *)arg0)->unk45B0) == 0) {
         if (Input_IsAcceptPressed(0) != 0) {
             if (self->vfB8(0) != 0) {
                 Screen_SetState(arg0, 7);
@@ -231,20 +239,20 @@ void TeamStrengthMenu_Update(void *arg0) {
                 Screen_SetState(arg0, 7);
             }
         } else if (Input_IsLeftPressed(0) != 0) {
-            TeamGrid_MoveLeft(*(void **)((u8 *)arg0 + 0x45B0));
+            TeamGrid_MoveLeft(((TeamStrengthMenu *)arg0)->unk45B0);
             moved = 1;
         } else if (Input_IsRightPressed(0) != 0) {
-            TeamGrid_MoveRight(*(void **)((u8 *)arg0 + 0x45B0));
+            TeamGrid_MoveRight(((TeamStrengthMenu *)arg0)->unk45B0);
             moved = 1;
         } else if (Input_IsUpPressed(0) != 0) {
-            TeamGrid_MoveUp(*(void **)((u8 *)arg0 + 0x45B0));
+            TeamGrid_MoveUp(((TeamStrengthMenu *)arg0)->unk45B0);
             moved = 1;
         } else if (Input_IsDownPressed(0) != 0) {
-            TeamGrid_MoveDown(*(void **)((u8 *)arg0 + 0x45B0));
+            TeamGrid_MoveDown(((TeamStrengthMenu *)arg0)->unk45B0);
             moved = 1;
         }
         if (moved != 0) {
-            self->vfE0(TeamGrid_GetTeam(*(void **)((u8 *)arg0 + 0x45B0), 0));
+            self->vfE0(TeamGrid_GetTeam(((TeamStrengthMenu *)arg0)->unk45B0, 0));
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     }
@@ -496,22 +504,22 @@ extern "C" void CityMenu_Release(u8 *arg0) {
     p = *(VCls3D3DC **)(arg0 + 0x2938);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x2938) = 0;
+        ((CityMenu *)arg0)->unk2938 = 0;
     }
     p = *(VCls3D3DC **)(arg0 + 0x293C);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x293C) = 0;
+        ((CityMenu *)arg0)->unk293C = 0;
     }
     p = *(VCls3D3DC **)(arg0 + 0x2940);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x2940) = 0;
+        ((CityMenu *)arg0)->unk2940 = 0;
     }
     p = *(VCls3D3DC **)(arg0 + 0x2944);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x2944) = 0;
+        ((CityMenu *)arg0)->unk2944 = 0;
     }
     for (i = 0; i < 3; i++) {
         CityList_Release(arg0 + 0x2A50 + i * 0x520);

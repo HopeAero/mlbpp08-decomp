@@ -33,6 +33,13 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/season/ui/offer_dialog.h"
 
+/* Trade Team Menu: 0x2E20 bytes. */
+typedef struct TradeTeamMenu {
+    u8 pad0[0x2BA4];
+    /* 2BA4 */ s32 unk2BA4;
+    u8 pad2BA8[0x278];
+} TradeTeamMenu;
+
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
@@ -1270,7 +1277,7 @@ void TradeTeamMenu_InstallStepMethod(void *, Unk55CDA8);
 /* Selects the team picker’s input step. */
 void TradeTeamMenu_SetStep(void *arg0, s32 arg1) {
     Unk55CDA8 tbl[1];
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
+    ((TradeTeamMenu *)arg0)->unk2BA4 = arg1;
     tbl[0] = lbl_1_rodata_40BC8[0];
     TradeTeamMenu_InstallStepMethod(arg0, tbl[arg1]);
 }

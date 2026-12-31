@@ -46,6 +46,44 @@
 #include "game/ui/grid_scroll_list.h"
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/scroll_window.h"
+
+/* League Info Menu: 0x8E10 bytes. */
+typedef struct LeagueInfoMenu {
+    u8 pad0[0x2BA8];
+    /* 2BA8 */ s32 unk2BA8;
+    u8 pad2BAC[0x1B00];
+    /* 46AC */ s32 leagueTeamPicker;
+    /* 46B0 */ u32 unk46B0;
+    /* 46B4 */ u32 unk46B4;
+    /* 46B8 */ u32 unk46B8;
+    /* 46BC */ u32 unk46BC;
+    u8 pad46C0[0x4750];
+} LeagueInfoMenu;
+
+/* League Injury List: 0x140C bytes. */
+typedef struct LeagueInjuryList {
+    /* 0000 */ void *vtable;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    u8 pad1C[0x13F0];
+} LeagueInjuryList;
+
+/* League Injury Screen: 0x4120 bytes. */
+typedef struct LeagueInjuryScreen {
+    u8 pad0[0x2BB0];
+    /* 2BB0 */ s32 unk2BB0;
+    /* 2BB4 */ u32 unk2BB4;
+    u8 pad2BB8[0x4];
+    /* 2BBC */ u32 unk2BBC;
+    /* 2BC0 */ s32 unk2BC0;
+    u8 pad2BC4[0x150C];
+    /* 40D0 */ void *unk40D0;
+    u8 pad40D4[0x4C];
+} LeagueInjuryScreen;
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
@@ -699,7 +737,7 @@ void LeagueInjuryScreen_Build(u8 *arg0) {
     LeagueInjuryScreen_ShowTeam(arg0, 0);
     LeagueInjuryScreen_ShowHeading(arg0, 0);
     LeagueInjuryScreen_ShowText(arg0, 0);
-    SlideGroup_Add(arg0 + 0x40B4, *(void **)(arg0 + 0x40D0));
+    SlideGroup_Add(arg0 + 0x40B4, ((LeagueInjuryScreen *)arg0)->unk40D0);
     Sound_PlayEffect(Engine_GetSound(), 0x100F);
     if (League_IsSkipping() != 0) {
         LeagueAutoPress_Start(arg0 + 0x2BA4);
@@ -727,24 +765,24 @@ void LeagueInjuryScreen_Update(u8 *arg0) {
         break;
     case 2:
         SlideGroup_Update(arg0 + 0x40B4);
-        if (SlideGroup_IsPieceOver(arg0 + 0x40B4, *(void **)(arg0 + 0x40D0)) != 0) {
+        if (SlideGroup_IsPieceOver(arg0 + 0x40B4, ((LeagueInjuryScreen *)arg0)->unk40D0) != 0) {
             LeagueInjuryScreen_SetStep(arg0, 3);
         }
         break;
     case 3:
-        if (++*(u32 *)(arg0 + 0x2BB4) > 20) {
-            *(u32 *)(arg0 + 0x2BB4) = 0;
-            LeagueInjuryScreen_ShowTeam(arg0, *(s32 *)(arg0 + 0x2BC0));
-            LeagueInjuryScreen_ShowHeading(arg0, *(s32 *)(arg0 + 0x2BC0));
+        if (++((LeagueInjuryScreen *)arg0)->unk2BB4 > 20) {
+            ((LeagueInjuryScreen *)arg0)->unk2BB4 = 0;
+            LeagueInjuryScreen_ShowTeam(arg0, ((LeagueInjuryScreen *)arg0)->unk2BC0);
+            LeagueInjuryScreen_ShowHeading(arg0, ((LeagueInjuryScreen *)arg0)->unk2BC0);
             LeagueInjuryScreen_SetStep(arg0, 1);
-            SlideGroup_Start(arg0 + 0x40B4, *(void **)(arg0 + 0x40D0), 1, 2, 0, 8);
+            SlideGroup_Start(arg0 + 0x40B4, ((LeagueInjuryScreen *)arg0)->unk40D0, 1, 2, 0, 8);
             Sound_PlayEffect(Engine_GetSound(), 0x100F);
         }
         break;
     case 1:
         SlideGroup_Update(arg0 + 0x40B4);
-        if (SlideGroup_IsPieceOver(arg0 + 0x40B4, *(void **)(arg0 + 0x40D0)) != 0) {
-            LeagueInjuryScreen_ShowText(arg0, *(s32 *)(arg0 + 0x2BC0));
+        if (SlideGroup_IsPieceOver(arg0 + 0x40B4, ((LeagueInjuryScreen *)arg0)->unk40D0) != 0) {
+            LeagueInjuryScreen_ShowText(arg0, ((LeagueInjuryScreen *)arg0)->unk2BC0);
             LeagueInjuryScreen_SetStep(arg0, 0);
         }
         break;
@@ -760,17 +798,17 @@ void LeagueInjuryScreen_UpdateInput(u8 *arg0) {
     s32 v;
     s32 w;
     if (LeagueInput_IsPressed(0, 4) != 0) {
-        *(u32 *)(arg0 + 0x2BC0) = *(u32 *)(arg0 + 0x2BC0) + 1;
-        if (*(u32 *)(arg0 + 0x2BC0) < *(u32 *)(arg0 + 0x2BBC)) {
-            v = ((s32 *)((void *(*)(void *, s32))LeagueInjuryList_GetAt)(arg0 + 0x2C90, *(s32 *)(arg0 + 0x2BC0)))[1];
-            w = ((s32 *)((void *(*)(void *, s32))LeagueInjuryList_GetAt)(arg0 + 0x2C90, *(s32 *)(arg0 + 0x2BC0) - 1))[1];
+        *(u32 *)(arg0 + 0x2BC0) = (u32)((LeagueInjuryScreen *)arg0)->unk2BC0 + 1;
+        if ((u32)((LeagueInjuryScreen *)arg0)->unk2BC0 < ((LeagueInjuryScreen *)arg0)->unk2BBC) {
+            v = ((s32 *)((void *(*)(void *, s32))LeagueInjuryList_GetAt)(arg0 + 0x2C90, ((LeagueInjuryScreen *)arg0)->unk2BC0))[1];
+            w = ((s32 *)((void *(*)(void *, s32))LeagueInjuryList_GetAt)(arg0 + 0x2C90, ((LeagueInjuryScreen *)arg0)->unk2BC0 - 1))[1];
             if (w == v) {
-                LeagueInjuryScreen_ShowTeam(arg0, *(s32 *)(arg0 + 0x2BC0));
-                LeagueInjuryScreen_ShowHeading(arg0, *(s32 *)(arg0 + 0x2BC0));
-                LeagueInjuryScreen_ShowText(arg0, *(s32 *)(arg0 + 0x2BC0));
+                LeagueInjuryScreen_ShowTeam(arg0, ((LeagueInjuryScreen *)arg0)->unk2BC0);
+                LeagueInjuryScreen_ShowHeading(arg0, ((LeagueInjuryScreen *)arg0)->unk2BC0);
+                LeagueInjuryScreen_ShowText(arg0, ((LeagueInjuryScreen *)arg0)->unk2BC0);
             } else {
                 LeagueInjuryScreen_SetStep(arg0, 2);
-                SlideGroup_Start(arg0 + 0x40B4, *(void **)(arg0 + 0x40D0), 2, 2, 0, 8);
+                SlideGroup_Start(arg0 + 0x40B4, ((LeagueInjuryScreen *)arg0)->unk40D0, 2, 2, 0, 8);
                 Sound_PlayEffect(Engine_GetSound(), 0x1010);
             }
         } else {
@@ -1125,14 +1163,14 @@ int LeagueInjuryScreen_CompareEntries(int *arg0, int *arg1) {
 }
 
 void LeagueInjuryScreen_SetStep(u8 *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x2BB0) = arg1;
+    ((LeagueInjuryScreen *)arg0)->unk2BB0 = arg1;
     if (arg1 == 3) {
         M2C_FIELD(arg0, s32 *, 0x2BB4) = 0;
     }
 }
 
 s32 LeagueInjuryScreen_GetStep(u8 *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x2BB0);
+    return ((LeagueInjuryScreen *)arg0)->unk2BB0;
 }
 
 void MatchPlayerRecordList_GetRecord(void *arg0) {
@@ -1171,10 +1209,10 @@ void *LeagueInjuryList_DestroyBase(void *arg0, int arg1) {
 }
 
 s32 LeagueInjuryList_Append(void *arg0) {
-    ((void (*)(void *))LeagueInjuryList_CopyEntry)((char *)*(void **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 0x50 + 12);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    *(s32 *)((char *)arg0 + 0xc) += 1;
-    if (*(s32 *)((char *)arg0 + 0xc) >= 0x40) {
+    ((void (*)(void *))LeagueInjuryList_CopyEntry)((char *)((LeagueInjuryList *)arg0)->unk18 + ((LeagueInjuryList *)arg0)->unkC * 0x50 + 12);
+    ((LeagueInjuryList *)arg0)->unk4 += 1;
+    ((LeagueInjuryList *)arg0)->unkC += 1;
+    if (((LeagueInjuryList *)arg0)->unkC >= 0x40) {
         LeagueInjuryList_AddBlock(arg0);
     }
     return 1;
@@ -1197,11 +1235,11 @@ extern "C" int LeagueInjuryList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((LeagueInjuryList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((LeagueInjuryList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((LeagueInjuryList *)arg0)->unk4 = 0;
+    ((LeagueInjuryList *)arg0)->unk8 = 1;
+    ((LeagueInjuryList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1214,20 +1252,20 @@ s32 LeagueInjuryList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((LeagueInjuryList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((LeagueInjuryList *)arg0)->unk18 + 4) = node;
+    ((LeagueInjuryList *)arg0)->unk18 = node;
+    ((LeagueInjuryList *)arg0)->unk8 += 1;
+    ((LeagueInjuryList *)arg0)->unkC = 0;
     return 1;
 }
 
 extern void *lbl_1_data_129DF0[];
 void *LeagueInjuryList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_129DF0);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((LeagueInjuryList *)arg0)->vtable = ((u32 *)lbl_1_data_129DF0);
+    ((LeagueInjuryList *)arg0)->unk8 = (s32)arg0;
+    ((LeagueInjuryList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -1605,7 +1643,7 @@ extern "C" void LeagueInfoMenu_ShowTab(void *arg0, s32 unused) {
 #pragma cplusplus reset
 
 void LeagueInfoMenu_SetTab(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x2BA8) = arg1;
+    ((LeagueInfoMenu *)arg0)->unk2BA8 = arg1;
 }
 
 s32 TabbedRowList_GetCursor(u8 *arg0) {
@@ -1622,12 +1660,12 @@ void LeagueInfoMenu_SetCursorsStill(void *arg0, s32 arg1) {
     for (i = 0; i < 4; i++) {
         CursorFrame_SetStill(((void **)arg0)[0x11A4 + i], arg1);
     }
-    TeamPicker_SetInactive((void *)(((s32 *)arg0)[0x11AB]), arg1);
+    TeamPicker_SetInactive((void *)(((LeagueInfoMenu *)arg0)->leagueTeamPicker), arg1);
 }
 
 #pragma dont_inline on
 void LeagueInfoMenu_PreviousTeam(void *arg0) {
-    TeamPicker_StartBack((void *)(*(s32 *)((u8 *)arg0 + 0x46AC)));
+    TeamPicker_StartBack((void *)(((LeagueInfoMenu *)arg0)->leagueTeamPicker));
     LeagueInfoMenu_SetCursorsStill(arg0, 1);
     LeagueInfoMenu_SetStep(arg0, 1);
     Sound_PlayEffect(Engine_GetSound(), 0x1004);
@@ -1635,7 +1673,7 @@ void LeagueInfoMenu_PreviousTeam(void *arg0) {
 
 extern void TeamPicker_StartForward(void *);
 void LeagueInfoMenu_NextTeam(void *arg0) {
-    TeamPicker_StartForward((void *)(*(s32 *)((u8 *)arg0 + 0x46AC)));
+    TeamPicker_StartForward((void *)(((LeagueInfoMenu *)arg0)->leagueTeamPicker));
     LeagueInfoMenu_SetCursorsStill(arg0, 1);
     LeagueInfoMenu_SetStep(arg0, 1);
     Sound_PlayEffect(Engine_GetSound(), 0x1004);
@@ -1971,10 +2009,10 @@ extern "C" void LeagueInfoMenu_BuildLists(void *arg0) {
 extern void *LeagueMainMenu_Create(void *);
 u32 LeagueInfoMenu_GetList(u8 *arg0, s32 arg1) {
     u32 v[4];
-    v[0] = *(u32 *)(arg0 + 0x46B0);
-    v[1] = *(u32 *)(arg0 + 0x46B4);
-    v[2] = *(u32 *)(arg0 + 0x46B8);
-    v[3] = *(u32 *)(arg0 + 0x46BC);
+    v[0] = ((LeagueInfoMenu *)arg0)->unk46B0;
+    v[1] = ((LeagueInfoMenu *)arg0)->unk46B4;
+    v[2] = ((LeagueInfoMenu *)arg0)->unk46B8;
+    v[3] = ((LeagueInfoMenu *)arg0)->unk46BC;
     return v[arg1];
 }
 

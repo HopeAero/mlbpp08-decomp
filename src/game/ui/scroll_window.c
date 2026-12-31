@@ -19,6 +19,14 @@
 #include "game/life/life_trait_panel.h"
 #include "game/season/injuries_and_player_worth.h"
 #include "game/ui/page_scroll_list.h"
+
+/* Roster Scroll List: 0xC30 bytes. */
+typedef struct RosterScrollList {
+    u8 pad0[0x960];
+    /* 960 */ s32 unk960;
+    /* 964 */ u32 unk964;
+    u8 pad968[0x2C8];
+} RosterScrollList;
 extern void *PlayerTable_GetById(u16);
 
 #define HAVE_S549738
@@ -220,12 +228,12 @@ extern "C" void RosterScrollList_Build(u8 *self) {
     ((s32 (*)(s32, s32))WindowHolder_Set)((s32)(self + 0x968), (s32)(Window_New((void *)((s32 (*)(s32))ScrollListBase_GetBackNode)((s32)(self)))));
     Pane_SetRoot((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968)), 0);
     Window_SetImmediateDraw((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968)), 0);
-    if (*(s32 *)(self + 0x964) == 0 || *(s32 *)(self + 0x964) == 2) {
+    if ((s32)((RosterScrollList *)self)->unk964 == 0 || (s32)((RosterScrollList *)self)->unk964 == 2) {
         ((s32 (*)(s32, s32, s32, s32, s32))Window_AddPanelByPair)((s32)((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968))), (s32)(0xC5F), (s32)(lbl_1_data_146290), (s32)(0), (s32)(d3_5408DC[0]));
     } else {
         ((s32 (*)(s32, s32, s32, s32, s32))Window_AddPanelByPair)((s32)((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968))), (s32)(0xC5F), (s32)(lbl_1_data_146290), (s32)(0), (s32)(d3_5408DC[1]));
     }
-    Window_AddPicture((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968)), (void *)0xC5F, lbl_1_rodata_36F20[*(s32 *)(self + 0x964)], 0, 0);
+    Window_AddPicture((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968)), (void *)0xC5F, lbl_1_rodata_36F20[(s32)((RosterScrollList *)self)->unk964], 0, 0);
     Window_FlushBatch((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968)));
     step = ((s32 (*)(s32, s32, s32))SeasonLayout_GetMarkerHeight)((s32)(0xC5F), (s32)(d1_5408DC[0]), (s32)(d1_5408DC[1]));
     val = SeasonLayout_GetMarkerWidth(0xC5F, d1_5408DC[0], d2_5408DC[1]);
@@ -236,7 +244,7 @@ extern "C" void RosterScrollList_Build(u8 *self) {
         Pane_SetPos(NodeHolder_Access(a), &pos);
         PlayerRowCellHolder_Set((VObjDel44E4D4 **)b, (VObjDel44E4D4 *)((s32 (*)(s32, s32))SeasonRosterNameRow_New)((s32)(((s32 (*)(s32))NodeHolder_Get)((s32)(a))), (s32)(1)));
         Pane_SetRoot((void *)PlayerRowCellHolder_Access((int *)b), 0);
-        if (*(u32 *)(self + 0x964) <= 1) {
+        if (((RosterScrollList *)self)->unk964 <= 1) {
             ((s32 (*)(s32, s32))FormIconHolder_Set)((s32)(c), (s32)(((s32 (*)(s32, s32))FormIcon_New)((s32)(((s32 (*)(s32))NodeHolder_Get)((s32)(a))), (s32)(self))));
             Pane_SetRoot(FormIconHolder_Access(c), 0);
             Pane_AddX(FormIconHolder_Access(c), (f32)val);
@@ -251,7 +259,7 @@ extern "C" void RosterScrollList_Build(u8 *self) {
     CursorFrame_SetSizeKind((void *)CursorFrameHolder_Access(self + 0xC2C), 1);
     ScrollList_InitByIds(self, (s32)CursorFrameHolder_Get_38AA84(self + 0xC2C), (void *)0xC5F, d1_5408DC, 0xA, 0x19, 1);
     ScrollListBase_AddScrollBarByIds(self, 0xC5F, d4_5408DC, 1);
-    if (*(u32 *)(self + 0x964) <= 1) {
+    if (((RosterScrollList *)self)->unk964 <= 1) {
         ScrollListBase_ShowPageCounter(self, 0xC5F, d5_5408DC);
     } else {
         ScrollListBase_ShowPageCounter(self, 0xC5F, d6_5408DC);
@@ -319,16 +327,16 @@ extern "C" void RosterScrollList_RefreshRows(u8 *arg0, s32 arg1, u8 arg2) {
     for (int i = 0; i < 25; i++) {
         NodeHolder_Access(&cells[i])->vf10(0);
     }
-    if (*(s32 *)(arg0 + 0x960) != 0) {
+    if (((RosterScrollList *)arg0)->unk960 != 0) {
         s32 scale = SeasonLayout_GetMarkerWidth(0xC5F, lbl_1_data_1462A0[0], lbl_1_data_1462A8[1]);
-        for (u32 i = 0; i < *(u32 *)(arg0 + 0x960); i++) {
+        for (u32 i = 0; i < (u32)((RosterScrollList *)arg0)->unk960; i++) {
             S549738 *row = *(S549738 **)(arg0 + i * 4 + 0x8B0);
             NodeHolder_Access(&cells[i])->vf10(1);
             if (row->a != 0) {
                 void *rec = PlayerTable_GetById(row->a);
                 ((VCell540D94 *)PlayerRowCellHolder_Access(&((int *)(arg0 + 0xA1C))[i]))->vf48(rec);
                 PlayerPlate_SetNumberVisible((void *)PlayerRowCellHolder_Access(&((int *)(arg0 + 0xA1C))[i]), false);
-                if (*(u32 *)(arg0 + 0x964) <= 1) {
+                if (((RosterScrollList *)arg0)->unk964 <= 1) {
                     u32 locked = Condition_IsMoveLocked((UnkBits_1_328 *)Player_GetConditionData((u16)row->a));
                     PlayerPlate_SetMarkVisible((void *)PlayerRowCellHolder_Access(&((int *)(arg0 + 0xA1C))[i]), locked != 0);
                     FormIcon_SetForm(FormIconHolder_Access(&((void **)(arg0 + 0xACC))[i]), row->b);
@@ -347,7 +355,7 @@ extern "C" void RosterScrollList_RefreshRows(u8 *arg0, s32 arg1, u8 arg2) {
                 PlayerPlate_SetNumberVisible((void *)PlayerRowCellHolder_Access(&((int *)(arg0 + 0xA1C))[i]), arg1);
                 PlayerPlate_SetNumber((void *)PlayerRowCellHolder_Access(&((int *)(arg0 + 0xA1C))[i]), arg1);
                 PlayerPlate_SetMarkVisible((void *)PlayerRowCellHolder_Access(&((int *)(arg0 + 0xA1C))[i]), 0);
-                if (*(u32 *)(arg0 + 0x964) <= 1) {
+                if (((RosterScrollList *)arg0)->unk964 <= 1) {
                     FormIconHolder_Access(&((void **)(arg0 + 0xACC))[i])->vf10(0);
                 }
                 PictureHolder_Access(&((void **)(arg0 + 0xB7C))[i])->vf10(0);

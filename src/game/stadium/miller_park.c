@@ -21,6 +21,15 @@
 #include "engine/memory.h"
 #include "engine/system/task.h"
 
+/* Miller Park: 0x870 bytes. */
+typedef struct MillerPark {
+    u8 pad0[0x5C4];
+    /* 5C4 */ s32 unk5C4;
+    u8 pad5C8[0xEC];
+    /* 6B4 */ u8 *unk6B4;
+    u8 pad6B8[0x1B8];
+} MillerPark;
+
 extern void Node3D_SetChanged(void *, s32);
 
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
@@ -348,9 +357,9 @@ void MillerPark_Build(void *arg0) {
     s32 off;
     s32 i;
     Stadium_Build(arg0);
-    if (*(s32 *)((u8 *)arg0 + 0x5C4) != 7) {
+    if (((MillerPark *)arg0)->unk5C4 != 7) {
         for (i = 0, off = 0; i < **(s32 **)((u8 *)arg0 + 0x838); off += 0x54, i++) {
-            s32 t = (*(u8 **)((u8 *)arg0 + 0x6B4) + off)[0x53];
+            s32 t = (((MillerPark *)arg0)->unk6B4 + off)[0x53];
             if (t > 0 && (u32)(t - 1) <= 4) {
                 *(s32 *)((u8 *)arg0 + t * 4 + 0x840) = i;
             }

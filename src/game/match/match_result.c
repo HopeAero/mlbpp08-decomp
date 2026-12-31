@@ -24,6 +24,7 @@
 #include "game/screen.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/match/match_result_data.h"
 #pragma cplusplus on
 struct VObj1B12D4 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -157,14 +158,14 @@ extern "C" void MatchResult_PlaceCursor(u8 *arg0) {
     switch (i) {
     case 0:
     case 2:
-        CursorFrame_SetSize(*(void **)(arg0 + 0x2B44), 105.0f, 45.0f);
+        CursorFrame_SetSize(((MatchResult *)arg0)->cursorFrame, 105.0f, 45.0f);
         break;
     case 1:
-        CursorFrame_SetSize(*(void **)(arg0 + 0x2B44), 151.0f, 48.0f);
+        CursorFrame_SetSize(((MatchResult *)arg0)->cursorFrame, 151.0f, 48.0f);
         break;
     }
     Math_CopyVec4_F118(a, arg0 + i * 16 + 0x31A0);
-    Pane_SetPosXY(*(void **)(arg0 + 0x2B44), a[0], a[1]);
+    Pane_SetPosXY(((MatchResult *)arg0)->cursorFrame, a[0], a[1]);
 }
 #pragma cplusplus reset
 
@@ -234,10 +235,10 @@ extern "C" void MatchResult_BuildParts(u8 *arg0) {
     u8 flag;
     Math_ClearVec4(v);
     Layout_LoadPoint(v, 0xB6, 0x40063A3C);
-    *(void **)(arg0 + 0x2B40) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 1), 0);
-    Pane_SetRoot(*(void **)(arg0 + 0x2B40), 0);
+    ((MatchResult *)arg0)->panel = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 1), 0);
+    Pane_SetRoot(((MatchResult *)arg0)->panel, 0);
     (*(V1B1344Obj **)(arg0 + 0x2B40))->vf3C(503.0f, 316.0f);
-    Pane_SetPosXY(*(void **)(arg0 + 0x2B40), v[0], v[1]);
+    Pane_SetPosXY(((MatchResult *)arg0)->panel, v[0], v[1]);
     Screen_AddPicture(arg0, 0xB6, d[1], 8);
     Screen_AddPicture(arg0, 0xB6, 0x400649D8, 8);
     Screen_AddPictureGroup(arg0, 0xB6, 0x40065C34, 0xA);
@@ -248,7 +249,7 @@ extern "C" void MatchResult_BuildParts(u8 *arg0) {
     ((Obj1B0498 *)arg0)->vfEC();
     ((Obj1B0498 *)arg0)->vfF0();
     MatchResult_ShowScore(arg0);
-    flag = arg0[0x31D0];
+    flag = ((MatchResult *)arg0)->unk31D0;
     if (flag != 0) {
         MatchResult_DrawExtraNumber(arg0, flag);
     }
@@ -331,10 +332,10 @@ extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" void MatchResult_BuildCursor(u8 *arg0) {
     s32 i;
 
-    *(void **)(arg0 + 0x2B44) = CursorFrame_New((void *)Screen_GetLayer(arg0, 0xD), 6);
-    Pane_SetRoot(*(void **)(arg0 + 0x2B44), 0);
+    ((MatchResult *)arg0)->cursorFrame = CursorFrame_New((void *)Screen_GetLayer(arg0, 0xD), 6);
+    Pane_SetRoot(((MatchResult *)arg0)->cursorFrame, 0);
     (*(fn_1_1C50C8_child **)(arg0 + 0x2B44))->vf10(0);
-    CursorFrame_SetSize(*(void **)(arg0 + 0x2B44), 151.0f, 48.0f);
+    CursorFrame_SetSize(((MatchResult *)arg0)->cursorFrame, 151.0f, 48.0f);
     s32 ids[3] = { 0x40063A44, 0x40063A40, 0x40063A48 };
     for (i = 0; i < 3; i++) {
         Layout_LoadPoint(arg0 + 0x31A0 + i * 0x10, 0xB6, ids[i]);
@@ -351,8 +352,8 @@ extern "C" void MatchResult_DrawTeamScore(u8 *, s32, u8, s32);
 /* Shows the runs of both teams, with the winner and the loser in different colours. */
 extern "C" void MatchResult_ShowScore(u8 *arg0) {
     u32 a, b;
-    *(u32 *)(arg0 + 0x32D0) = (u32)FileData_LoadPalette(0xB6, 0x400A62C0);
-    *(u32 *)(arg0 + 0x32D4) = (u32)FileData_LoadPalette(0xB6, 0x40086060);
+    ((MatchResult *)arg0)->unk32D0 = (u32)FileData_LoadPalette(0xB6, 0x400A62C0);
+    ((MatchResult *)arg0)->unk32D4 = (u32)FileData_LoadPalette(0xB6, 0x40086060);
     a = Match_GetHomeTeam()[0x803];
     b = Match_GetAwayTeam()[0x803];
     if (a == b) {
@@ -476,7 +477,7 @@ extern "C" void MatchResult_DrawExtraNumber(u8 *arg0, u8 num) {
     Screen_AttachNode(arg0 + 0x31E0, (void *)Screen_GetLayer(arg0, 8));
     Pane_SetRoot(arg0 + 0x31E0, 0);
     s32 frames[2] = { lbl_1_data_40AD8, lbl_1_data_40ADC };
-    *(void **)(arg0 + 0x32C0) = Picture_AddFromFile(arg0 + 0x31E0, 0xB6, lbl_1_data_40AD4, frames[digits - 1]);
+    ((MatchResult *)arg0)->picture = Picture_AddFromFile(arg0 + 0x31E0, 0xB6, lbl_1_data_40AD4, frames[digits - 1]);
     Rod40_14700 numbers = lbl_1_rodata_14700;
     s32 places[2] = { lbl_1_data_40AE0, lbl_1_data_40AE4 };
     for (i = 0; i < digits; i++) {
