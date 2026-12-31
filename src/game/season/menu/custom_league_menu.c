@@ -1863,7 +1863,7 @@ extern "C" void SeasonScreen_Refresh(void *);
 #pragma cplusplus on
 #pragma dont_inline on
 
-extern void fn_1_17308(void *);
+extern "C" void fn_1_17308(void *);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -2074,8 +2074,9 @@ extern "C" void CustomLeagueMenu_Refresh(L6429_Obj *arg0) {
 }
 
 /* Starts leaving the custom league grid. */
+extern "C" void fn_1_17308(void *);
 extern "C" void CustomLeagueMenu_StartLeave(L6429_Obj *arg0) {
-    extern void fn_1_17308(void *);
+
     fn_1_17308(arg0);
     arg0->m3BC0->v2(0);
 }

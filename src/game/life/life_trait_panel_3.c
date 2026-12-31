@@ -116,10 +116,10 @@ extern void *LifeInputPanel_Destroy(void *, s32);
 
 #pragma cplusplus on
 
-extern void *LifeInputPanel_Create(void *);
-extern void *PanelPictureList_Create(void *);
-extern void *Slide_Create(void *);
-extern void *ListCursor_Create(void *);
+extern "C" void *LifeInputPanel_Create(void *);
+extern "C" void *PanelPictureList_Create(void *);
+extern "C" void *Slide_Create(void *);
+extern "C" void *ListCursor_Create(void *);
 extern void *lbl_1_data_1412D8[];
 /* Gives the panel that asks one more trait of the new player its starting values. */
 void *LifeTraitPanel_Create(void *arg0) {

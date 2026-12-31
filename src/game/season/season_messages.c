@@ -1377,7 +1377,7 @@ typedef struct EventMessageTable {
 } EventMessageTable;
 #pragma cplusplus on
 #pragma dont_inline on
-s32 Team_GetLeague(...);
+extern "C" s32 Team_GetLeague(...);
 struct Q67F580 { virtual u8 *vf08(s32, s32); };
 struct Pairs67F580 { struct { s32 a, b; } e[4]; };
 struct Tri67F580 { struct { s32 a, b, c; } e[10]; };
@@ -1712,8 +1712,8 @@ extern "C" void SeasonMessage_QueueWinLossMilestone(void) {
 }
 
 extern int Season_IsRegularSeason(void *);
-extern s32 TeamRecord_GetWinStreak(void *);
-extern s32 TeamRecord_GetLossStreak(void *);
+extern "C" s32 TeamRecord_GetWinStreak(void *);
+extern "C" s32 TeamRecord_GetLossStreak(void *);
 extern void Schedule_FindScheduledRival(u32, void *, s32 *, s32 *);
 #pragma cplusplus on
 /* Queues regular-season notices for five- or ten-game winning and losing streaks. */

@@ -1471,7 +1471,7 @@ extern "C" void TodayParksPanel_Build(void *arg0) {
     M2C_FIELD(arg0, Obj5C96F8 **, 0x304)->vf18(M2C_FIELD(arg0, void **, 0xE0));
 }
 
-extern void TodayParkPicture_ListToday(void *);
+extern "C" void TodayParkPicture_ListToday(void *);
 struct Obj5C9E40 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
 };

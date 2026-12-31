@@ -278,8 +278,8 @@ extern "C" void ScrollListBase_GetStepAt(u8 *, void *, void *);
 extern "C" int ScrollRangeList_Clear(void *arg0);
 #pragma inline_depth(8)
 #pragma dont_inline off
-extern f32 Pane_GetX(void *);
-extern f32 Pane_GetY(void *);
+extern "C" f32 Pane_GetX(void *);
+extern "C" f32 Pane_GetY(void *);
 static inline f32 abs545BF4(f32 x) { if (x >= 0.0f) return x; return -x; }
 
 /* Builds the list of data indices and visual slots currently visible in the scroll window. */

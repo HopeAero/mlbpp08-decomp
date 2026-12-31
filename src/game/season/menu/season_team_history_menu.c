@@ -650,7 +650,7 @@ void SeasonTeamHistoryMenu_FillHistorySummary(void * self_) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern void NumberText_SetFloat(void *, s32, s32, s32);
+extern "C" void NumberText_SetFloat(void *, s32, s32, s32);
 /* Shows the club's historical win rate and related totals. */
 void SeasonTeamHistoryMenu_FillHistoryWinRate(void *self) {
     u8 *arg0 = (u8 *)self;

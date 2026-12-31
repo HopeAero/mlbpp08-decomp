@@ -1484,7 +1484,7 @@ extern "C" void MatchLooks_LoadCrewFace(SeqHost153368 *arg0) {
     arg0->sm.call();
 }
 
-extern void *ModelFiles_IsCrewFaceReady(void *, s32);
+extern "C" void *ModelFiles_IsCrewFaceReady(void *, s32);
 /* Waits for the face of an umpire or coach and goes on to the next. */
 extern "C" void MatchLooks_WaitCrewFace(SeqHost *arg0) {
     s32 i;
@@ -1599,7 +1599,7 @@ extern "C" void MatchLooks_LoadCrewUniform(SeqHost153368 *arg0) {
     arg0->sm.call();
 }
 
-extern s32 ModelFiles_IsCrewUniformReady(void *, s32);
+extern "C" s32 ModelFiles_IsCrewUniformReady(void *, s32);
 /* Waits for the clothes of an umpire or coach and goes on to the next. */
 extern "C" void MatchLooks_WaitCrewUniform(SeqHost *arg0) {
     s32 i;

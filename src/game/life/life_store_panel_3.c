@@ -108,7 +108,7 @@ extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
 #pragma cplusplus on
-extern void PanelHolder_Destroy(void *, int);
+extern "C" void PanelHolder_Destroy(void *, int);
 
 #pragma cplusplus reset
 

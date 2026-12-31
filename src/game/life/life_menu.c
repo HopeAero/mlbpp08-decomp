@@ -951,19 +951,25 @@ public:
     virtual void v108();
 };
 /* Does what the option chosen on the daily menu of MLB Life says. */
+extern "C" u32 LifeCommandBar_GetChosen(void *);
+extern "C" void LifeTalk_CheckMedicineSickness(void);
+extern "C" void LifeTalk_ReviewPregame(void);
+extern "C" void LifeTalk_ReviewCampStart(void);
+extern "C" void LifeTalk_TellContractWeek(void);
+extern "C" void LifeTalk_TellFreeAgentWeek(void);
+extern "C" void LifeTalk_TellWedding(void);
+extern "C" void LifeTalk_Rest(void);
+extern "C" void LifeTalk_PracticeAlone(void);
+extern "C" s32 Life_PopNextScene(void *);
+extern "C" void Scene_SaveCursor(void *, s32, s32);
 void LifeMenu_Choose(u8 * arg0_) {
     void * arg0 = (void *)arg0_;
-    extern u32 LifeCommandBar_GetChosen(void *);
-    extern void LifeTalk_CheckMedicineSickness(void);
-    extern void LifeTalk_ReviewPregame(void);
-    extern void LifeTalk_ReviewCampStart(void);
-    extern void LifeTalk_TellContractWeek(void);
-    extern void LifeTalk_TellFreeAgentWeek(void);
-    extern void LifeTalk_TellWedding(void);
-    extern void LifeTalk_Rest(void);
-    extern void LifeTalk_PracticeAlone(void);
-    extern s32 Life_PopNextScene(void *);
-    extern void Scene_SaveCursor(void *, s32, s32);
+
+
+
+
+
+
     u32 sel;
     V4345F0 *self = (V4345F0 *)arg0;
     sel = LifeCommandBar_GetChosen(LifeCommandBarHolder_Get((u8 *)self + 0x2ba8));

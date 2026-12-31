@@ -242,7 +242,7 @@ extern "C" int fn_1_1821C8(void *);
 extern "C" s32 BattingForm_GetMotion(void *, s32);
 extern "C" s32 BattingForm_GetFile(void *);
 extern "C" s32 Anim_GetLength(void *, s32, s32);
-extern void Anim_FadeToLegsAndTrunk(void *, s32, s32, s32, s32, f32);
+extern "C" void Anim_FadeToLegsAndTrunk(void *, s32, s32, s32, s32, f32);
 #pragma cplusplus reset
 extern const f32 lbl_1_rodata_12BE8;
 extern u8 lbl_1_data_1C598[];

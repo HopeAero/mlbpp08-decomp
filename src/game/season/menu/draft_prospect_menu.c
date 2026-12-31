@@ -1384,7 +1384,7 @@ extern "C" void SeasonScreen_Refresh(void *);
 #pragma cplusplus on
 #pragma dont_inline on
 
-extern void fn_1_17308(void *);
+extern "C" void fn_1_17308(void *);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -1693,8 +1693,9 @@ public:
     ChartShape644 *shape(s32 side, s32 border) { return &shapes[side * 2 + border]; }
 };
 /* Starts closing the prospect picker and hides its controls. */
+extern "C" void fn_1_17308(void *);
 extern "C" void DraftProspectMenu_StartLeave(u8 *arg0) {
-    extern void fn_1_17308(void *);
+
     DraftScreen644 *self = (DraftScreen644 *)arg0;
     s32 i;
     fn_1_17308(arg0);

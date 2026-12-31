@@ -459,7 +459,7 @@ extern "C" void PinchRunnerMenu_FillBaseSlot(void *arg0, void *arg1, void *arg2)
 }
 
 extern const f32 lbl_1_rodata_2058C[6];
-void MatchSub_UndoPinchRunners(void *);
+extern "C" void MatchSub_UndoPinchRunners(void *);
 /* Undoes all pending pinch-runner substitutions and resets the bench scroll position. */
 extern "C" void PinchRunnerMenu_ResetChanges(VObj251F60 *arg0) {
     MatchSub_UndoPinchRunners(arg0);

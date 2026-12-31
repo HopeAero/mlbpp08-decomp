@@ -681,7 +681,7 @@ extern s32 Roster_CountPlayers(s32);
 #pragma optimization_level reset
 #pragma cplusplus on
 extern "C" void Season_CountLeagueTeams(void);
-extern s32 Postseason_GetQualifierNow(s32);
+extern "C" s32 Postseason_GetQualifierNow(s32);
 extern u8 *Standings_GetLeagueRow(void *, s32);
 extern u8 *Standings_GetDivisionRow(void *, s32, s32);
 #pragma dont_inline off
@@ -4490,8 +4490,8 @@ extern "C" s32 Retirement_CalcRoom(void *arg0) {
 }
 extern "C" void PlayerSearch_RemoveCandidate(void *, u16);
 #pragma peephole off
-extern s32 PlayerRanking_GetCount(void *);
-extern void PlayerRanking_FillFromTeam(void *, s32);
+extern "C" s32 PlayerRanking_GetCount(void *);
+extern "C" void PlayerRanking_FillFromTeam(void *, s32);
 #pragma cplusplus on
 struct V621D24 { virtual void vf08(); };
 /* When the season has no room for new players, retires those without a club: first the weak ones of 35 or more,

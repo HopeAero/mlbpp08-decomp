@@ -321,18 +321,18 @@ extern "C" void PerformanceScore_CalcPitcher(void *arg0, s32 arg1) {
     LeagueBests_CalcPitcherScore((u8 *)arg0 + idx * 0x60 + 4, arg1, 0);
 }
 
-void LeagueBests_CalcRawBatterScore(void *, s32, s32);
+extern "C" u32 LeagueBests_CalcRawBatterScore(s32 *, s32, s32);
 extern "C" void PerformanceScore_CalcRawBatter(void *arg0, u16 arg1) {
     VObj_58F6EC *o = (VObj_58F6EC *)Season_GetMode();
     s32 idx = o->vf30(arg1);
-    LeagueBests_CalcRawBatterScore((u8 *)arg0 + idx * 0x60 + 4, arg1, 0);
+    LeagueBests_CalcRawBatterScore((s32 *)((u8 *)arg0 + idx * 0x60 + 4), arg1, 0);
 }
 
-void LastSeason_CalcBatterScore(void *, s32, s32);
+extern "C" u32 LastSeason_CalcBatterScore(s32, s32, s32);
 extern "C" void PerformanceScore_CalcLastSeasonBatter(void *arg0, u16 arg1) {
     VObj_58F6EC *o = (VObj_58F6EC *)Season_GetMode();
     s32 idx = o->vf30(arg1);
-    LastSeason_CalcBatterScore((u8 *)arg0 + idx * 0x60 + 4, arg1, 0);
+    LastSeason_CalcBatterScore((s32)((u8 *)arg0 + idx * 0x60 + 4), arg1, 0);
 }
 
 extern "C" u32 LastSeason_CalcBatterScoreWithSteals(void *, s32, s32);
@@ -406,7 +406,7 @@ extern "C" u32 LastSeason_CalcBatterScoreWithSteals(void *arg0, s32 arg1, s32 ar
 }
 
 #pragma dont_inline on
-extern "C" u32 LastSeason_CalcBatterScore(s32 arg0, s32 arg1) {
+extern "C" u32 LastSeason_CalcBatterScore(s32 arg0, s32 arg1, s32 arg2) {
     u32 r = PerformanceScore_CalcPoints(300, 100, LastSeason_GetHits(arg1), 100);
     r += PerformanceScore_CalcPoints(100, 0, LastSeason_GetHomeRuns(arg1), 100);
     r += PerformanceScore_CalcPoints(200, 20, LastSeason_GetRunsBattedIn(arg1), 100);
@@ -420,7 +420,7 @@ extern "C" s32 Player_GetSeasonAverage(s32);
 extern "C" s32 LeagueBests_GetValue(s32 *, s32);
 extern "C" u32 Player_GetSeasonOps(void *);
 #pragma use_lmw_stmw on
-extern "C" u32 LeagueBests_CalcRawBatterScore(s32 *arg0, s32 arg1) {
+extern "C" u32 LeagueBests_CalcRawBatterScore(s32 *arg0, s32 arg1, s32 arg2) {
     u32 r = PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 0), 100, Player_GetSeasonHits(arg1), 100);
     u32 s;
     r += PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 1), 0, Player_GetSeasonHomeRuns(arg1), 100);

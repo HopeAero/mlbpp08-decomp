@@ -1859,7 +1859,7 @@ typedef struct S10A4 { u8 pad[0x134]; u8 rank[12]; } S10A4;
 typedef struct A10A4 { s32 v[5]; } A10A4;
 typedef struct B10A4 { s32 v[7]; } B10A4;
 extern "C" void *Player_Create(void *arg0);
-void *memset(void *, int, unsigned long);
+extern "C" void *memset(void *, int, unsigned long);
 extern "C" void Player_SetMainPosition(void *arg0, u32 arg1);
 extern "C" void Player_SetHomeRuns(void *, u16);
 extern "C" void Player_SetRunsBattedIn(void *, u16);

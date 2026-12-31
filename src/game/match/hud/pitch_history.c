@@ -505,7 +505,7 @@ typedef struct {
     f32 x72FC;
 } S9F604;
 
-extern void NumberText_SetAlign(void *arg0, u32 arg1);
+extern "C" void NumberText_SetAlign(void *arg0, u32 arg1);
 #pragma fp_contract off
 enum { Kind8 = 8, Kind9 = 9 };
 #pragma opt_common_subs off

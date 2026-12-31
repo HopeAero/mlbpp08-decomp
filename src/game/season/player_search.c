@@ -331,16 +331,21 @@ extern "C" void *PlayerSearch_CreateFiltered(void *arg0) {
     return arg0;
 }
 
+extern "C" void fn_1_2E088(void *);
+extern "C" void PositionFilter_Clear(void *);
+extern "C" void RangeFilter_Clear(void *);
+extern "C" void ShortNameFilter_Clear(void *);
+extern "C" void LongNameFilter_Clear(void *);
+extern "C" void GradeFilter_Clear(void *);
+extern "C" void fn_1_2E460(void *);
+extern "C" void fn_1_2E4EC(void *);
+extern "C" void AbilityFilter_Clear(void *);
 void *PlayerSearchFilters_Init(void *arg0) {
-    extern void fn_1_2E088(void *);
-    extern void PositionFilter_Clear(void *);
-    extern void RangeFilter_Clear(void *);
-    extern void ShortNameFilter_Clear(void *);
-    extern void LongNameFilter_Clear(void *);
-    extern void GradeFilter_Clear(void *);
-    extern void fn_1_2E460(void *);
-    extern void fn_1_2E4EC(void *);
-    extern void AbilityFilter_Clear(void *);
+
+
+
+
+
     u8 *p = (u8 *)arg0;
     u8 *q;
     u8 *r;

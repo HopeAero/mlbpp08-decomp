@@ -691,7 +691,7 @@ extern "C" s32 fn_1_465894(void) {
     return p == Match_GetGoAheadTeam();
 }
 
-void *Match_GetOvertakenTeam(void);
+extern "C" void *Match_GetOvertakenTeam(void);
 extern "C" s32 fn_1_4658E4(void) {
     void *p;
     Season_GetToday();

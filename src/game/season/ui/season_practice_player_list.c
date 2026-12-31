@@ -1402,7 +1402,7 @@ extern "C" void SeasonPracticePlayerRow_SetNumberVisible(u8 *arg0, void *arg1) {
     PlayerPlate_SetNumberVisible(PlayerPlateHolder_Access(arg0 + 0xF0), arg1);
 }
 
-extern void PlayerPlate_SetNumber(void *, void *);
+extern "C" void PlayerPlate_SetNumber(void *, void *);
 extern "C" void SeasonPracticePlayerRow_SetNumber(u8 *arg0, void *arg1) {
     PlayerPlate_SetNumber(PlayerPlateHolder_Access(arg0 + 0xF0), arg1);
 }

@@ -939,10 +939,12 @@ extern "C" void SimMatch_Clear(void *);
 extern "C" void SimMatch_RatePitchers(void *);
 extern "C" void SimMatch_NotePitcherUsed(void *, s32);
 /* Match worked out only with numbers: gets both teams, their batters, pitchers and line-ups ready. */
+extern "C" void Match_Start(void);
+extern "C" s32 Season_IsSpringTraining(void *);
 void SimMatch_Start(void *arg0) {
-    extern void Match_Start(void);
+
     extern void SimMatch_RateBatters(void *);
-    extern s32 Season_IsSpringTraining(void *);
+
     Match_Start();
     gMatch[0x88] = 2;
     *(s32 *)(gMatch + 0x78) = 0;

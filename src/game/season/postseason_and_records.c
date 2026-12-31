@@ -2465,9 +2465,9 @@ u8 Postseason_CalcMagicNumber(int a, int b, int c) {
 }
 #pragma cplusplus on
 typedef struct { s32 id; s32 b; u32 c; s32 d; } P6178FC;
-extern s32 Postseason_GetQualifierNow(s32);
+extern "C" s32 Postseason_GetQualifierNow(s32);
 extern u8 Postseason_CalcMagicNumber(int, int, int);
-extern void Postseason_SetQualifier(s32, s32);
+extern "C" void Postseason_SetQualifier(s32, s32);
 #pragma dont_inline off
 struct O6178FC { virtual void f8(); virtual void fC(); virtual void f10(s32); };
 static inline s32 Slot6178FC(s32 team) {

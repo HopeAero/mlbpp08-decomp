@@ -7304,14 +7304,14 @@ s32 SuccessResume_Accept(u8 *arg0) {
 #pragma pop
 
 #pragma cplusplus reset
-void SuccessResume_DrawQuestion(void *);
+extern "C" void SuccessResume_DrawQuestion(u8 *);
 /* Changes the question of the screen. */
 s32 SuccessResume_SetQuestion(void *arg0, s32 arg1) {
     if (*(s32 *)((u8 *)arg0 + 0x120) == arg1) {
         return 0;
     }
     *(s32 *)((u8 *)arg0 + 0x120) = arg1;
-    SuccessResume_DrawQuestion(arg0);
+    SuccessResume_DrawQuestion((u8 *)arg0);
     return 1;
 }
 

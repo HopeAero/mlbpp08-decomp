@@ -1895,7 +1895,7 @@ extern "C" BOOL MinorFielderMenu_IsOpenBenchRow(VObjI *arg0, s32 arg1) {
     return Match_GetBenchCount(arg0->v53()) <= arg1;
 }
 
-u8 Match_GetMinorFielderCount(int);
+extern "C" u8 Match_GetMinorFielderCount(int);
 /* Checks whether a minors row index points to the open minor-league slot entry. */
 extern "C" BOOL MinorFielderMenu_IsOpenMinorsRow(VObjI *arg0, s32 arg1) {
     return Match_GetMinorFielderCount(arg0->v53()) <= arg1;

@@ -701,7 +701,7 @@ s32 MatchBonusRow_ShowLevelChange(s32 s_) {
 }
 #pragma cplusplus reset
 
-extern void MatchDisplayCounter_StartCount(void *, s32, void *, s32);
+extern "C" void MatchDisplayCounter_StartCount(void *, s32, void *, s32);
 extern "C" void *MatchBonusRow_IsLevelDown(u8 *arg0) {
     void *p = *(void **)(arg0 + 0xF8);
     if (p != NULL) {
