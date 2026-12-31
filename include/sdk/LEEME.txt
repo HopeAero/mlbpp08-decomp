@@ -1,0 +1,2 @@
+Headers of the Nintendo Revolution SDK, NW4R, RVLFaceLib, MSL and the Metrowerks runtime as published in SMGCommunity/Petari (Super Mario Galaxy decompilation, CC0-1.0).
+The library sources under src/RVL_SDK, src/nw4r, src/RVLFaceLib, src/MSL_C, src/MetroTRK and src/Runtime come from the same project.

@@ -1,0 +1,2293 @@
+Sections:
+	.init       type:code align:4
+	extab       type:rodata align:32
+	extabindex  type:rodata align:32
+	.text       type:code align:32
+	.ctors      type:rodata align:32
+	.dtors      type:rodata align:32
+	.rodata     type:rodata align:32
+	.data       type:data align:4
+	.bss        type:bss align:64
+	.sdata      type:data align:32
+	.sbss       type:bss align:32
+	.sdata2     type:rodata align:16
+	.sbss2      type:bss align:4
+
+engine/file/disc_queue.c:
+	.text       start:0x80007360 end:0x8000A594
+	.data       start:0x8012DD60 end:0x80145ED8
+	.bss        start:0x80233B80 end:0x80236600
+	.sbss       start:0x8031AA40 end:0x8031AA70
+	.sdata2     start:0x8031B940 end:0x8031B958
+
+engine/file/surf.c:
+	.text       start:0x8000A594 end:0x8000AC60
+	.data       start:0x80145ED8 end:0x80145EE8
+	.sdata2     start:0x8031B958 end:0x8031B968
+
+engine/file/flip_sprite.c:
+	.text       start:0x8000AC60 end:0x8000AE4C
+	.data       start:0x80145EE8 end:0x80145F08
+	.sbss       start:0x8031AA70 end:0x8031AA78
+	.sdata2     start:0x8031B968 end:0x8031B970
+
+engine/file/flip_sprite_2.c:
+	.text       start:0x8000AE4C end:0x8000B4E0
+	.data       start:0x80145F08 end:0x80145F28
+	.sdata2     start:0x8031B970 end:0x8031B980
+
+engine/file/depth_clear.c:
+	.text       start:0x8000B4E0 end:0x8000BBFC
+	.data       start:0x80145F28 end:0x80145F60
+	.sdata2     start:0x8031B980 end:0x8031B998
+
+engine/file/file_data.c:
+	.text       start:0x8000BBFC end:0x8000DC78
+	.rodata     start:0x80129EE0 end:0x80129F50
+	.data       start:0x80145F60 end:0x80146058
+	.bss        start:0x80236600 end:0x80236620
+	.sbss       start:0x8031AA78 end:0x8031AA98
+	.sdata2     start:0x8031B998 end:0x8031B9C0
+
+engine/file/disc_queue_init.c:
+	.text       start:0x8000DC78 end:0x8000DCA0
+	.ctors      start:0x80129E04 end:0x80129E08
+
+engine/model/projected_shadow_shader.c:
+	.text       start:0x8000DCA0 end:0x8000E18C
+	.data       start:0x80146058 end:0x801462A0
+	.bss        start:0x80236620 end:0x80236660
+	.sdata2     start:0x8031B9C0 end:0x8031B9C8
+
+engine/model/projected_shadow_shader_init.c:
+	.text       start:0x8000E18C end:0x8000E198
+	.ctors      start:0x80129E08 end:0x80129E0C
+
+engine/unsorted/text_8000E198.c:
+	.text       start:0x8000E198 end:0x8000EA7C
+	.data       start:0x801462A0 end:0x80146308
+	.sdata      start:0x8031A060 end:0x8031A078
+	.sdata2     start:0x8031B9C8 end:0x8031B9D8
+
+engine/unsorted/text_8000EA7C.c:
+	.text       start:0x8000EA7C end:0x8000EA88
+	.ctors      start:0x80129E0C end:0x80129E10
+
+engine/model/shadow.c:
+	.text       start:0x8000EA88 end:0x8000F70C
+	.data       start:0x80146308 end:0x80146350
+	.sbss       start:0x8031AA98 end:0x8031AAB0
+	.sdata2     start:0x8031B9D8 end:0x8031B9E8
+
+engine/model/loading_sign.c:
+	.text       start:0x8000F70C end:0x80010C5C
+	.ctors      start:0x80129E10 end:0x80129E14
+	.rodata     start:0x80129F50 end:0x80129F68
+	.data       start:0x80146350 end:0x80146420
+	.bss        start:0x80236660 end:0x80236688
+	.sbss       start:0x8031AAB0 end:0x8031AAB8
+	.sdata2     start:0x8031B9E8 end:0x8031BA70
+
+engine/unsorted/text_80010C5C.c:
+	.text       start:0x80010C5C end:0x80010DEC
+	.ctors      start:0x80129E14 end:0x80129E18
+	.data       start:0x80146420 end:0x80146598
+	.sbss       start:0x8031AAB8 end:0x8031AAC0
+	.sdata2     start:0x8031BA70 end:0x8031BA78
+
+engine/model/skin_model.c:
+	.text       start:0x80010DEC end:0x80011CDC
+	.data       start:0x80146598 end:0x801465F8
+	.sbss       start:0x8031AAC0 end:0x8031AB18
+	.sdata2     start:0x8031BA78 end:0x8031BA80
+
+engine/model/skin_model_init.c:
+	.text       start:0x80011CDC end:0x80011CE8
+	.ctors      start:0x80129E18 end:0x80129E1C
+
+engine/scene/node.c:
+	.text       start:0x80011CE8 end:0x800123B0
+	.data       start:0x801465F8 end:0x80146658
+	.sdata2     start:0x8031BA80 end:0x8031BA90
+
+engine/scene/node_2.c:
+	.text       start:0x800123B0 end:0x80012488
+	.data       start:0x80146658 end:0x80146668
+	.sdata2     start:0x8031BA90 end:0x8031BA98
+
+engine/scene/node_3.c:
+	.text       start:0x80012488 end:0x8001258C
+	.data       start:0x80146668 end:0x80146678
+	.sdata2     start:0x8031BA98 end:0x8031BAA8
+
+engine/scene/node_4.c:
+	.text       start:0x8001258C end:0x80012660
+	.data       start:0x80146678 end:0x80146688
+	.sdata2     start:0x8031BAA8 end:0x8031BAB0
+
+engine/scene/node_5.c:
+	.text       start:0x80012660 end:0x800127D0
+	.data       start:0x80146688 end:0x80146698
+	.sdata2     start:0x8031BAB0 end:0x8031BAB8
+
+engine/scene/node_6.c:
+	.text       start:0x800127D0 end:0x80013318
+	.data       start:0x80146698 end:0x801466E0
+	.sbss       start:0x8031AB18 end:0x8031AB20
+	.sdata2     start:0x8031BAB8 end:0x8031BAC0
+
+engine/scene/node_init.c:
+	.text       start:0x80013318 end:0x80013324
+	.ctors      start:0x80129E1C end:0x80129E20
+
+engine/2d/fade_screen.c:
+	.text       start:0x80013324 end:0x80013940
+	.data       start:0x801466E0 end:0x80146738
+	.bss        start:0x80236688 end:0x802366B0
+	.sdata2     start:0x8031BAC0 end:0x8031BAE0
+
+engine/scene/node3d_2.c:
+	.text       start:0x80013940 end:0x800155DC
+	.data       start:0x80146738 end:0x80146798
+	.sbss       start:0x8031AB20 end:0x8031AB28
+	.sdata2     start:0x8031BAE0 end:0x8031BAE8
+
+engine/scene/node3d_init.c:
+	.text       start:0x800155DC end:0x800155E8
+	.ctors      start:0x80129E20 end:0x80129E24
+
+engine/model/model_node.c:
+	.text       start:0x800155E8 end:0x80015DBC
+	.data       start:0x80146798 end:0x801467D8
+	.sbss       start:0x8031AB28 end:0x8031AB40
+
+engine/model/model_node_init.c:
+	.text       start:0x80015DBC end:0x80015DC8
+	.ctors      start:0x80129E24 end:0x80129E28
+
+engine/model/texture_set.c:
+	.text       start:0x80015DC8 end:0x80016CDC
+	.data       start:0x801467D8 end:0x80146810
+
+engine/model/texture_set_link.c:
+	.text       start:0x80016CDC end:0x8001775C
+
+engine/model/texture_set_init.c:
+	.text       start:0x8001775C end:0x80017768
+	.ctors      start:0x80129E28 end:0x80129E2C
+
+engine/model/texture_table.c:
+	.text       start:0x80017768 end:0x80017C48
+	.data       start:0x80146810 end:0x80146848
+
+engine/model/texture_table_init.c:
+	.text       start:0x80017C48 end:0x80017C54
+	.ctors      start:0x80129E2C end:0x80129E30
+
+engine/gfx/render_state.c:
+	.text       start:0x80017C54 end:0x800181E4
+	.data       start:0x80146848 end:0x80146878
+	.sdata2     start:0x8031BAE8 end:0x8031BAF0
+
+engine/gfx/texture_scroll.c:
+	.text       start:0x800181E4 end:0x80018C28
+	.data       start:0x80146878 end:0x801468F0
+	.sdata2     start:0x8031BAF0 end:0x8031BB08
+
+engine/gfx/mesh_piece.c:
+	.text       start:0x80018C28 end:0x8001926C
+	.rodata     start:0x80129F68 end:0x80129F88
+	.data       start:0x801468F0 end:0x80146900
+	.sdata2     start:0x8031BB08 end:0x8031BB10
+
+engine/gfx/random.c:
+	.text       start:0x8001926C end:0x80019660
+	.sdata      start:0x8031A078 end:0x8031A080
+	.sbss       start:0x8031AB40 end:0x8031AB48
+	.sdata2     start:0x8031BB10 end:0x8031BB20
+
+engine/gfx/render_state_2.c:
+	.text       start:0x80019660 end:0x8001A730
+	.data       start:0x80146900 end:0x80146950
+	.sdata      start:0x8031A080 end:0x8031A088
+	.sbss       start:0x8031AB48 end:0x8031AB90
+	.sdata2     start:0x8031BB20 end:0x8031BB30
+
+engine/unsorted/text_8001A730.c:
+	.text       start:0x8001A730 end:0x8001A740
+	.ctors      start:0x80129E30 end:0x80129E34
+
+engine/2d/pane.c:
+	.text       start:0x8001A740 end:0x8001C1B4
+	.data       start:0x80146950 end:0x80146990
+	.bss        start:0x802366B0 end:0x802366C0
+	.sbss       start:0x8031AB90 end:0x8031ABA8
+	.sdata2     start:0x8031BB30 end:0x8031BB50
+
+engine/2d/pane_init.c:
+	.text       start:0x8001C1B4 end:0x8001C1E0
+	.ctors      start:0x80129E34 end:0x80129E38
+
+engine/2d/quad.c:
+	.text       start:0x8001C1E0 end:0x8001C918
+	.data       start:0x80146990 end:0x801469D0
+	.sdata2     start:0x8031BB50 end:0x8031BB60
+
+engine/2d/quad_init.c:
+	.text       start:0x8001C918 end:0x8001C924
+	.ctors      start:0x80129E38 end:0x80129E3C
+
+engine/2d/mesh_pane.c:
+	.text       start:0x8001C924 end:0x8001CE40
+	.data       start:0x801469D0 end:0x80146A10
+	.sbss       start:0x8031ABA8 end:0x8031ABB0
+
+engine/2d/mesh_pane_init.c:
+	.text       start:0x8001CE40 end:0x8001CE4C
+	.ctors      start:0x80129E3C end:0x80129E40
+
+engine/2d/origin_node.c:
+	.text       start:0x8001CE4C end:0x8001CFC4
+	.data       start:0x80146A10 end:0x80146A48
+	.sdata2     start:0x8031BB60 end:0x8031BB68
+
+engine/2d/sprite.c:
+	.text       start:0x8001CFC4 end:0x8001D974
+	.data       start:0x80146A48 end:0x80146A88
+	.sbss       start:0x8031ABB0 end:0x8031ABB8
+	.sdata2     start:0x8031BB68 end:0x8031BB90
+
+engine/2d/sprite_init.c:
+	.text       start:0x8001D974 end:0x8001D980
+	.ctors      start:0x80129E40 end:0x80129E44
+
+engine/2d/picture.c:
+	.text       start:0x8001D980 end:0x8001F670
+	.data       start:0x80146A88 end:0x80146AE0
+	.bss        start:0x802366C0 end:0x802366D0
+	.sbss       start:0x8031ABB8 end:0x8031ABC0
+	.sdata2     start:0x8031BB90 end:0x8031BBC8
+
+engine/2d/picture_init.c:
+	.text       start:0x8001F670 end:0x8001F67C
+	.ctors      start:0x80129E44 end:0x80129E48
+
+engine/2d/builtin_text.c:
+	.text       start:0x8001F67C end:0x8001FFC8
+	.data       start:0x80146AE0 end:0x8014EB20
+	.sbss       start:0x8031ABC0 end:0x8031ABC8
+	.sdata2     start:0x8031BBC8 end:0x8031BBF8
+
+engine/2d/builtin_text_init.c:
+	.text       start:0x8001FFC8 end:0x8001FFD4
+	.ctors      start:0x80129E48 end:0x80129E4C
+
+engine/2d/picture_anim.c:
+	.text       start:0x8001FFD4 end:0x80020654
+	.data       start:0x8014EB20 end:0x8014EB30
+	.sdata2     start:0x8031BBF8 end:0x8031BC08
+
+engine/2d/picture_anim_2.c:
+	.text       start:0x80020654 end:0x80020BF0
+	.data       start:0x8014EB30 end:0x8014EB50
+	.sdata2     start:0x8031BC08 end:0x8031BC18
+
+engine/2d/picture_group.c:
+	.text       start:0x80020BF0 end:0x80021D74
+	.data       start:0x8014EB50 end:0x8014EB70
+	.sdata2     start:0x8031BC18 end:0x8031BC30
+
+engine/2d/palette_anim.c:
+	.text       start:0x80021D74 end:0x80022500
+	.data       start:0x8014EB70 end:0x8014EBD0
+	.sbss       start:0x8031ABC8 end:0x8031ABD8
+	.sdata2     start:0x8031BC30 end:0x8031BC50
+
+engine/2d/update_task_init.c:
+	.text       start:0x80022500 end:0x8002250C
+	.ctors      start:0x80129E4C end:0x80129E50
+
+engine/sound/sound_director.c:
+	.text       start:0x8002250C end:0x8002755C
+	.rodata     start:0x80129F88 end:0x80129FC8
+	.data       start:0x8014EBD0 end:0x80153F38
+	.bss        start:0x802366D0 end:0x80236930
+	.sdata      start:0x8031A088 end:0x8031A1A8
+	.sbss       start:0x8031ABD8 end:0x8031AC98
+	.sdata2     start:0x8031BC50 end:0x8031BCB8
+
+engine/sound/sound_engine.c:
+	.text       start:0x8002755C end:0x8002B184
+	.data       start:0x80153F38 end:0x80154188
+	.bss        start:0x80236930 end:0x80244EC4
+	.sdata      start:0x8031A1A8 end:0x8031A1C0
+	.sbss       start:0x8031AC98 end:0x8031ACF8
+
+engine/sound/sound_work.c:
+	.text       start:0x8002B184 end:0x8002B2B4
+	.sbss       start:0x8031ACF8 end:0x8031AD18
+
+engine/sound/sound_heap.c:
+	.text       start:0x8002B2B4 end:0x8002BA38
+	.bss        start:0x80244EC4 end:0x80294F18
+	.sbss       start:0x8031AD18 end:0x8031AD20
+
+engine/sound/sound_heap_init.c:
+	.text       start:0x8002BA38 end:0x8002BB5C
+	.ctors      start:0x80129E50 end:0x80129E54
+	.data       start:0x80154188 end:0x80154198
+
+engine/sound/sound_voice.c:
+	.text       start:0x8002BB5C end:0x8002EFC0
+	.data       start:0x80154198 end:0x80154830
+	.bss        start:0x80294F18 end:0x8029B830
+	.sbss       start:0x8031AD20 end:0x8031AD48
+	.sdata2     start:0x8031BCB8 end:0x8031BD00
+
+engine/sound/sound_sequence.c:
+	.text       start:0x8002EFC0 end:0x800328CC
+	.rodata     start:0x80129FC8 end:0x8012A108
+	.data       start:0x80154830 end:0x801559E0
+	.bss        start:0x8029B830 end:0x8029BE00
+	.sbss       start:0x8031AD48 end:0x8031AD50
+	.sdata2     start:0x8031BD00 end:0x8031BD10
+
+engine/sound/sound_load.c:
+	.text       start:0x800328CC end:0x80034CDC
+	.bss        start:0x8029BE00 end:0x802A1A68
+	.sdata      start:0x8031A1C0 end:0x8031A1D8
+	.sbss       start:0x8031AD50 end:0x8031AD80
+
+engine/sound/phrase_stream.c:
+	.text       start:0x80034CDC end:0x8003755C
+	.bss        start:0x802A1A68 end:0x802A1A78
+	.sbss       start:0x8031AD80 end:0x8031AD88
+
+engine/sound/kss_stream.c:
+	.text       start:0x8003755C end:0x8003B724
+	.data       start:0x801559E0 end:0x80155A08
+	.bss        start:0x802A1A78 end:0x802A1A88
+	.sdata      start:0x8031A1D8 end:0x8031A1E0
+	.sbss       start:0x8031AD88 end:0x8031AD90
+	.sdata2     start:0x8031BD10 end:0x8031BD20
+
+libs/THP/THPAudioDecode.c:
+	.text       start:0x8003B724 end:0x8003C258
+	.bss        start:0x802A1A88 end:0x802A2E20
+	.sbss       start:0x8031AD90 end:0x8031AD98
+	.sdata2     start:0x8031BD20 end:0x8031BD48
+
+engine/movie/thp_player.c:
+	.text       start:0x8003C258 end:0x8003DBEC
+	.data       start:0x80155A08 end:0x80155B08
+	.bss        start:0x802A2E20 end:0x802A33C0
+	.sdata      start:0x8031A1E0 end:0x8031A1E8
+	.sbss       start:0x8031AD98 end:0x8031ADC8
+	.sdata2     start:0x8031BD48 end:0x8031BD50
+
+libs/THP/THPRead.c:
+	.text       start:0x8003DBEC end:0x8003DE64
+	.bss        start:0x802A33C0 end:0x802A47B0
+	.sbss       start:0x8031ADC8 end:0x8031ADD0
+
+libs/THP/THPVideoDecode.c:
+	.text       start:0x8003DE64 end:0x8003ECFC
+	.data       start:0x80155B08 end:0x80155B70
+	.bss        start:0x802A47B0 end:0x802A5B20
+	.sbss       start:0x8031ADD0 end:0x8031ADD8
+	.sdata2     start:0x8031BD50 end:0x8031BD60
+
+libs/THP/THPVideoDecode_2.c:
+	.text       start:0x8003ECFC end:0x80040268
+	.data       start:0x80155B70 end:0x80155C88
+	.sbss       start:0x8031ADD8 end:0x8031ADE0
+	.sdata2     start:0x8031BD60 end:0x8031BD78
+
+libs/THP/THPVideoDecode_3.c:
+	.text       start:0x80040268 end:0x80040B90
+	.data       start:0x80155C88 end:0x80155CF0
+	.sdata2     start:0x8031BD78 end:0x8031BDA0
+
+libs/THP/THPVideoDecode_4.c:
+	.text       start:0x80040B90 end:0x80041738
+	.sdata2     start:0x8031BDA0 end:0x8031BDC0
+
+engine/unsorted/text_80041738.c:
+	.text       start:0x80041738 end:0x80041780
+	.ctors      start:0x80129E54 end:0x80129E58
+	.bss        start:0x802A5B20 end:0x802A5B40
+
+engine/gfx/gfx.c:
+	.text       start:0x80041780 end:0x80042730
+	.data       start:0x80155CF0 end:0x80155DA0
+	.sdata2     start:0x8031BDC0 end:0x8031BDD8
+
+engine/gfx/file_loader.c:
+	.text       start:0x80042730 end:0x8004403C
+	.data       start:0x80155DA0 end:0x80155DF0
+	.sbss       start:0x8031ADE0 end:0x8031ADE8
+	.sdata2     start:0x8031BDD8 end:0x8031BDE8
+
+engine/gfx/gfx_2.c:
+	.text       start:0x8004403C end:0x8004C4EC
+	.data       start:0x80155DF0 end:0x80155E30
+	.sdata      start:0x8031A1E8 end:0x8031A1F0
+	.sbss       start:0x8031ADE8 end:0x8031AE08
+	.sdata2     start:0x8031BDE8 end:0x8031BE68
+
+engine/gfx/home_menu.c:
+	.text       start:0x8004C4EC end:0x8004E2C8
+	.data       start:0x80155E30 end:0x80155E88
+	.bss        start:0x802A5B40 end:0x802B54D0
+	.sbss       start:0x8031AE08 end:0x8031AE28
+	.sdata2     start:0x8031BE68 end:0x8031BED0
+
+engine/gfx/home_menu_files.c:
+	.text       start:0x8004E2C8 end:0x8004E934
+	.data       start:0x80155E88 end:0x80155F90
+	.sbss       start:0x8031AE28 end:0x8031AE30
+
+engine/gfx/nand_file.c:
+	.text       start:0x8004E934 end:0x80050D08
+	.data       start:0x80155F90 end:0x80156100
+	.sbss       start:0x8031AE30 end:0x8031AE38
+
+engine/gfx/movie.c:
+	.text       start:0x80050D08 end:0x80051474
+	.data       start:0x80156100 end:0x80156160
+	.sdata      start:0x8031A1F0 end:0x8031A1F8
+	.sbss       start:0x8031AE38 end:0x8031AE40
+	.sdata2     start:0x8031BED0 end:0x8031BED8
+
+engine/system/module.c:
+	.text       start:0x80051474 end:0x800529B0
+	.data       start:0x80156160 end:0x80156378
+	.sdata      start:0x8031A1F8 end:0x8031A200
+	.sbss       start:0x8031AE40 end:0x8031AE58
+
+engine/system/exit.c:
+	.text       start:0x800529B0 end:0x80052C44
+	.sdata      start:0x8031A200 end:0x8031A208
+	.sbss       start:0x8031AE58 end:0x8031AE68
+
+engine/system/boot_screen_task.c:
+	.text       start:0x80052C44 end:0x80052DB4
+	.data       start:0x80156378 end:0x80156398
+
+engine/system/tex_set.c:
+	.text       start:0x80052DB4 end:0x80053924
+	.data       start:0x80156398 end:0x80156768
+	.bss        start:0x802B54D0 end:0x802B5730
+	.sdata      start:0x8031A208 end:0x8031A210
+	.sbss       start:0x8031AE68 end:0x8031AE70
+	.sdata2     start:0x8031BED8 end:0x8031BEE8
+
+engine/system/module_5.c:
+	.text       start:0x80053924 end:0x80053CA4
+	.data       start:0x80156768 end:0x801567E8
+	.sbss       start:0x8031AE70 end:0x8031AE90
+	.sdata2     start:0x8031BEE8 end:0x8031BEF8
+
+engine/unsorted/text_80053CA4.c:
+	.text       start:0x80053CA4 end:0x80053CB0
+	.ctors      start:0x80129E58 end:0x80129E5C
+
+engine/gfx/polygon_list.c:
+	.text       start:0x80053CB0 end:0x80054344
+	.data       start:0x801567E8 end:0x801567F8
+	.sdata2     start:0x8031BEF8 end:0x8031BF08
+
+engine/gfx/polygon_list_init.c:
+	.text       start:0x80054344 end:0x80054350
+	.ctors      start:0x80129E5C end:0x80129E60
+
+engine/gfx/camera.c:
+	.text       start:0x80054350 end:0x80055614
+	.data       start:0x801567F8 end:0x801568AC
+	.sdata2     start:0x8031BF08 end:0x8031BF58
+
+engine/gfx/camera_init.c:
+	.text       start:0x80055614 end:0x80055620
+	.ctors      start:0x80129E60 end:0x80129E64
+
+engine/math/math.c:
+	.text       start:0x80055620 end:0x80056074
+	.data       start:0x801568AC end:0x801568E8
+	.sdata2     start:0x8031BF58 end:0x8031BF98
+
+engine/math/math_2.c:
+	.text       start:0x80056074 end:0x80056530
+	.data       start:0x801568E8 end:0x801568F8
+	.sbss       start:0x8031AE90 end:0x8031AE98
+	.sdata2     start:0x8031BF98 end:0x8031BFC0
+
+engine/math/buttons.c:
+	.text       start:0x80056530 end:0x80056D6C
+	.rodata     start:0x8012A108 end:0x8012B150
+	.data       start:0x801568F8 end:0x80156940
+	.bss        start:0x802B5730 end:0x802B5740
+	.sbss       start:0x8031AE98 end:0x8031AEA0
+
+engine/math/skin.c:
+	.text       start:0x80056D6C end:0x800580E8
+	.data       start:0x80156940 end:0x801569B8
+	.bss        start:0x802B5740 end:0x802B5770
+	.sbss       start:0x8031AEA0 end:0x8031AEB8
+	.sdata2     start:0x8031BFC0 end:0x8031BFE8
+
+engine/model/shape.c:
+	.text       start:0x800580E8 end:0x8005A588
+	.data       start:0x801569B8 end:0x80166F20
+	.bss        start:0x802B5770 end:0x802B5798
+	.sdata      start:0x8031A210 end:0x8031A218
+	.sbss       start:0x8031AEB8 end:0x8031AEF8
+	.sdata2     start:0x8031BFE8 end:0x8031BFF8
+
+engine/model/display.c:
+	.text       start:0x8005A588 end:0x8005A698
+	.data       start:0x80166F20 end:0x801687E0
+	.sdata      start:0x8031A218 end:0x8031A220
+	.sbss       start:0x8031AEF8 end:0x8031AF00
+
+engine/model/shape_3.c:
+	.text       start:0x8005A698 end:0x8005B294
+	.ctors      start:0x80129E64 end:0x80129E68
+	.bss        start:0x802B5798 end:0x802B57E8
+	.sdata      start:0x8031A220 end:0x8031A228
+	.sbss       start:0x8031AF00 end:0x8031AF08
+
+engine/anim/motion.c:
+	.text       start:0x8005B294 end:0x8005DD00
+	.data       start:0x801687E0 end:0x801687F0
+	.sdata      start:0x8031A228 end:0x8031A230
+	.sbss       start:0x8031AF08 end:0x8031AF48
+	.sdata2     start:0x8031BFF8 end:0x8031C020
+
+engine/anim/motion_init.c:
+	.text       start:0x8005DD00 end:0x8005DE5C
+	.ctors      start:0x80129E68 end:0x80129E6C
+	.data       start:0x801687F0 end:0x80168800
+	.bss        start:0x802B57E8 end:0x802B58F0
+	.sbss       start:0x8031AF48 end:0x8031AF58
+
+engine/system/main.c:
+	.text       start:0x8005DE5C end:0x8005E4C4
+	.data       start:0x80168800 end:0x801688F8
+	.sdata2     start:0x8031C020 end:0x8031C030
+
+engine/system/main_state.c:
+	.text       start:0x8005E4C4 end:0x8005EF40
+	.data       start:0x801688F8 end:0x80168928
+	.sdata      start:0x8031A230 end:0x8031A238
+	.sbss       start:0x8031AF58 end:0x8031AF80
+	.sdata2     start:0x8031C030 end:0x8031C038
+
+engine/system/model_textures.c:
+	.text       start:0x8005EF40 end:0x8005F370
+	.data       start:0x80168928 end:0x801689D0
+	.sbss       start:0x8031AF80 end:0x8031AF98
+
+engine/model/model_textures_init.c:
+	.text       start:0x8005F370 end:0x8005F37C
+	.ctors      start:0x80129E6C end:0x80129E70
+
+engine/model/texture_source.c:
+	.text       start:0x8005F37C end:0x8005F554
+	.data       start:0x801689D0 end:0x80168A08
+	.sbss       start:0x8031AF98 end:0x8031AFA8
+	.sdata2     start:0x8031C038 end:0x8031C040
+
+engine/model/texture_source_init.c:
+	.text       start:0x8005F554 end:0x8005F560
+	.ctors      start:0x80129E70 end:0x80129E74
+
+engine/math/mtx.c:
+	.text       start:0x8005F560 end:0x8005F984
+	.sdata      start:0x8031A238 end:0x8031A520
+	.sdata2     start:0x8031C040 end:0x8031C078
+
+engine/math/mtx_2.c:
+	.text       start:0x8005F984 end:0x80060A40
+	.bss        start:0x802B58F0 end:0x802B5920
+	.sbss       start:0x8031AFA8 end:0x8031AFB0
+	.sdata2     start:0x8031C078 end:0x8031C088
+
+engine/math/mtx_init.c:
+	.text       start:0x80060A40 end:0x80060ABC
+	.ctors      start:0x80129E74 end:0x80129E78
+
+engine/model/default_render.c:
+	.text       start:0x80060ABC end:0x80060C54
+	.data       start:0x80168A08 end:0x80168A48
+	.sbss       start:0x8031AFB0 end:0x8031AFC8
+
+engine/model/default_render_init.c:
+	.text       start:0x80060C54 end:0x80060C60
+	.ctors      start:0x80129E78 end:0x80129E7C
+
+engine/model/model_render.c:
+	.text       start:0x80060C60 end:0x80060E78
+	.data       start:0x80168A48 end:0x8020B970
+	.sbss       start:0x8031AFC8 end:0x8031AFE8
+
+engine/model/model_render_init.c:
+	.text       start:0x80060E78 end:0x80060EF8
+	.ctors      start:0x80129E7C end:0x80129E80
+	.bss        start:0x802B5920 end:0x802B5950
+	.sdata2     start:0x8031C088 end:0x8031C090
+
+engine/system/task.c:
+	.text       start:0x80060EF8 end:0x8006161C
+	.sdata2     start:0x8031C090 end:0x8031C0A0
+
+engine/system/sound.c:
+	.text       start:0x8006161C end:0x80061914
+	.data       start:0x8020B970 end:0x8020B980
+	.sbss       start:0x8031AFE8 end:0x8031AFF0
+	.sdata2     start:0x8031C0A0 end:0x8031C0B0
+
+engine/system/scene.c:
+	.text       start:0x80061914 end:0x80061D8C
+	.data       start:0x8020B980 end:0x8020FC30
+	.sbss       start:0x8031AFF0 end:0x8031B000
+
+engine/system/frame_heap.c:
+	.text       start:0x80061D8C end:0x800620FC
+	.sbss       start:0x8031B000 end:0x8031B008
+	.sdata2     start:0x8031C0B0 end:0x8031C0C0
+
+engine/system/task_5.c:
+	.text       start:0x800620FC end:0x8006280C
+	.sbss       start:0x8031B008 end:0x8031B020
+
+engine/system/task_init.c:
+	.text       start:0x8006280C end:0x800628BC
+	.ctors      start:0x80129E80 end:0x80129E84
+	.data       start:0x8020FC30 end:0x8020FC80
+	.bss        start:0x802B5950 end:0x802B5980
+
+engine/math/vec.c:
+	.text       start:0x800628BC end:0x800631F8
+	.data       start:0x8020FC80 end:0x8020FDD8
+	.sbss       start:0x8031B020 end:0x8031B040
+	.sdata2     start:0x8031C0C0 end:0x8031C0D8
+
+engine/math/vec_2.c:
+	.text       start:0x800631F8 end:0x80063ADC
+	.sdata2     start:0x8031C0D8 end:0x8031C0F0
+
+engine/math/colors.c:
+	.text       start:0x80063ADC end:0x80063B54
+	.ctors      start:0x80129E84 end:0x80129E88
+	.bss        start:0x802B5980 end:0x802B59F0
+
+libs/RVL_SDK/esp/esp.c:
+	.text       start:0x80063B54 end:0x80064248
+	.sdata      start:0x8031A520 end:0x8031A530
+
+libs/homebuttonMiniLib/HBMFrameController.cpp:
+	.text       start:0x80064248 end:0x800643F0
+	.rodata     start:0x8012B150 end:0x8012B158
+	.data       start:0x8020FDD8 end:0x8020FE00
+
+libs/homebuttonMiniLib/HBMAnmController.cpp:
+	.text       start:0x800643F0 end:0x800644FC
+	.data       start:0x8020FE00 end:0x8020FE48
+
+libs/from/cf/RVL_SDK/hbm/homebutton/HBMGUIManager.cpp:
+	.text       start:0x800644FC end:0x80065B90
+	.rodata     start:0x8012B158 end:0x8012B168
+	.data       start:0x8020FE48 end:0x802100B8
+	.bss        start:0x802B59F0 end:0x802B59F8
+
+libs/from/cf/RVL_SDK/hbm/homebutton/HBMController.cpp:
+	.text       start:0x80065B90 end:0x800666F4
+	.rodata     start:0x8012B168 end:0x8012B178
+	.bss        start:0x802B59F8 end:0x802B5B90
+
+libs/from/cf/RVL_SDK/hbm/homebutton/HBMRemoteSpk.cpp:
+	.text       start:0x800666F4 end:0x80066FC0
+	.data       start:0x802100B8 end:0x802100E8
+	.bss        start:0x802B5B90 end:0x802B5B98
+
+libs/from/cf/RVL_SDK/hbm/homebutton/HBMAxSound.cpp:
+	.text       start:0x80066FC0 end:0x80067AD4
+	.rodata     start:0x8012B178 end:0x8012B1B0
+	.data       start:0x802100E8 end:0x80210438
+	.bss        start:0x802B5B98 end:0x802B5BA0
+
+libs/from/cf/RVL_SDK/hbm/homebutton/HBMCommon.cpp:
+	.text       start:0x80067AD4 end:0x80067E14
+	.data       start:0x80210438 end:0x80210488
+	.bss        start:0x802B5BA0 end:0x802B5BB0
+
+libs/from/cf/RVL_SDK/hbm/homebutton/HBMBase.cpp:
+	.text       start:0x80067E14 end:0x8007013C
+	.rodata     start:0x8012B1B0 end:0x8012B518
+	.data       start:0x80210488 end:0x80211168
+	.bss        start:0x802B5BB0 end:0x802B5BD0
+
+libs/from/cf/RVL_SDK/hbm/nw4hbm/lyt/lyt_animation.cpp:
+	.text       start:0x8007013C end:0x80070CD8
+	.rodata     start:0x8012B518 end:0x8012B538
+	.data       start:0x80211168 end:0x802111E8
+
+libs/from/xeno/RVL_SDK/hbm/nw4hbm/lyt/lyt_arcResourceAccessor.cpp:
+	.text       start:0x80070CD8 end:0x80071064
+	.data       start:0x802111E8 end:0x80211268
+
+libs/from/cf/RVL_SDK/hbm/nw4hbm/lyt/lyt_bounding.cpp:
+	.text       start:0x80071064 end:0x800711C8
+	.ctors      start:0x80129E88 end:0x80129E8C
+	.data       start:0x80211268 end:0x80211350
+	.bss        start:0x802B5BD0 end:0x802B5BD8
+
+libs/from/cf/RVL_SDK/hbm/nw4hbm/lyt/lyt_common.cpp:
+	.text       start:0x800711C8 end:0x80071FDC
+	.rodata     start:0x8012B538 end:0x8012B548
+	.bss        start:0x802B5BD8 end:0x802B5C00
+
+libs/from/cf/RVL_SDK/hbm/nw4hbm/lyt/lyt_drawInfo.cpp:
+	.text       start:0x80071FDC end:0x80072098
+	.rodata     start:0x8012B548 end:0x8012B550
+	.data       start:0x80211350 end:0x80211380
+
+libs/from/cf/RVL_SDK/hbm/nw4hbm/lyt/lyt_group.cpp:
+	.text       start:0x80072098 end:0x800723C4
+	.data       start:0x80211380 end:0x802113A8
+
+libs/from/cf/RVL_SDK/hbm/nw4hbm/lyt/lyt_layout.cpp:
+	.text       start:0x800723C4 end:0x80073070
+	.rodata     start:0x8012B550 end:0x8012B558
+	.data       start:0x802113A8 end:0x802113F8
+	.bss        start:0x802B5C00 end:0x802B5C08
+
+libs/from/cf/RVL_SDK/hbm/nw4hbm/lyt/lyt_material.cpp:
+	.text       start:0x80073070 end:0x800764A4
+	.rodata     start:0x8012B558 end:0x8012B588
+	.data       start:0x802113F8 end:0x80211480
+
+libs/from/cf/RVL_SDK/hbm/nw4hbm/lyt/lyt_pane.cpp:
+	.text       start:0x800764A4 end:0x80077418
+	.ctors      start:0x80129E8C end:0x80129E90
+	.rodata     start:0x8012B588 end:0x8012B5A8
+	.data       start:0x80211480 end:0x802114E8
+	.bss        start:0x802B5C08 end:0x802B5C10
+
+libs/from/cf/RVL_SDK/hbm/nw4hbm/lyt/lyt_picture.cpp:
+	.text       start:0x80077418 end:0x80077950
+	.ctors      start:0x80129E90 end:0x80129E94
+	.rodata     start:0x8012B5A8 end:0x8012B5B0
+	.data       start:0x802114E8 end:0x80211588
+	.bss        start:0x802B5C10 end:0x802B5C18
+
+libs/from/cf/RVL_SDK/hbm/nw4hbm/lyt/lyt_resourceAccessor.cpp:
+	.text       start:0x80077950 end:0x800779A8
+	.data       start:0x80211588 end:0x802115A0
+
+libs/from/cf/RVL_SDK/hbm/nw4hbm/lyt/lyt_textBox.cpp:
+	.text       start:0x800779A8 end:0x8007903C
+	.ctors      start:0x80129E94 end:0x80129E98
+	.rodata     start:0x8012B5B0 end:0x8012B5C8
+	.data       start:0x802115A0 end:0x80211650
+	.bss        start:0x802B5C18 end:0x802B5C20
+
+libs/from/cf/RVL_SDK/hbm/nw4hbm/lyt/lyt_window.cpp:
+	.text       start:0x8007903C end:0x8007B4EC
+	.ctors      start:0x80129E98 end:0x80129E9C
+	.rodata     start:0x8012B5C8 end:0x8012B5E0
+	.data       start:0x80211650 end:0x80211738
+	.bss        start:0x802B5C20 end:0x802B5C28
+
+libs/from/cf/RVL_SDK/hbm/nw4hbm/math/math_triangular.cpp:
+	.text       start:0x8007B4EC end:0x8007B770
+	.rodata     start:0x8012B5E0 end:0x8012B608
+	.data       start:0x80211738 end:0x80212850
+
+libs/nw4r/ut/ut_binaryFileFormat.cpp:
+	.text       start:0x8007B770 end:0x8007B7E4
+
+libs/nw4r/ut/ut_CharStrmReader.cpp:
+	.text       start:0x8007B7E4 end:0x8007B8F4
+
+libs/from/cf/RVL_SDK/hbm/nw4hbm/ut/ut_CharWriter.cpp:
+	.text       start:0x8007B8F4 end:0x8007D3E4
+	.rodata     start:0x8012B608 end:0x8012B628
+	.bss        start:0x802B5C28 end:0x802B5C50
+
+libs/nw4r/ut/ut_Font.cpp:
+	.text       start:0x8007D3E4 end:0x8007D48C
+	.data       start:0x80212850 end:0x80212880
+
+libs/nw4r/ut/ut_LinkList.cpp:
+	.text       start:0x8007D48C end:0x8007D584
+
+libs/from/cf/lib/nw4r/ut/ut_list.cpp:
+	.text       start:0x8007D584 end:0x8007D6E4
+
+libs/nw4r/ut/ut_ResFont.cpp:
+	.text       start:0x8007D6E4 end:0x8007D9E8
+	.data       start:0x80212880 end:0x80212960
+
+libs/nw4r/ut/ut_ResFontBase.cpp:
+	.text       start:0x8007D9E8 end:0x8007DFB8
+	.data       start:0x80212960 end:0x80212A20
+
+libs/RVL_SDK/hbm/nw4hbm/ut/ut_TagProcessorBase.cpp:
+	.text       start:0x8007DFB8 end:0x8007E788
+	.rodata     start:0x8012B628 end:0x8012B630
+	.data       start:0x80212A20 end:0x80212AA8
+
+libs/from/cf/RVL_SDK/hbm/nw4hbm/ut/ut_TextWriterBase.cpp:
+	.text       start:0x8007E788 end:0x80080218
+	.ctors      start:0x80129E9C end:0x80129EA0
+	.rodata     start:0x8012B630 end:0x8012B648
+	.bss        start:0x802B5C50 end:0x802B5C78
+
+libs/from/cf/RVL_SDK/hbm/sound/mix.cpp:
+	.text       start:0x80080218 end:0x80081B38
+	.data       start:0x80212AA8 end:0x80213638
+	.bss        start:0x802B5C78 end:0x802B6338
+
+libs/from/cf/RVL_SDK/hbm/sound/syn.cpp:
+	.text       start:0x80081B38 end:0x80081FAC
+	.bss        start:0x802B6338 end:0x802B6808
+
+libs/from/cf/RVL_SDK/hbm/sound/synctrl.cpp:
+	.text       start:0x80081FAC end:0x80082444
+
+libs/from/cf/RVL_SDK/hbm/sound/synenv.cpp:
+	.text       start:0x80082444 end:0x80082828
+	.rodata     start:0x8012B648 end:0x8012B668
+	.data       start:0x80213638 end:0x80213838
+
+libs/from/cf/RVL_SDK/hbm/sound/synmix.cpp:
+	.text       start:0x80082828 end:0x80082940
+	.data       start:0x80213838 end:0x80213BC8
+
+libs/from/cf/RVL_SDK/hbm/sound/synpitch.cpp:
+	.text       start:0x80082940 end:0x80082BB0
+	.rodata     start:0x8012B668 end:0x8012B680
+	.data       start:0x80213BC8 end:0x80213FB8
+
+libs/from/cf/RVL_SDK/hbm/sound/synsample.cpp:
+	.text       start:0x80082BB0 end:0x80083020
+
+libs/from/cf/RVL_SDK/hbm/sound/synvoice.cpp:
+	.text       start:0x80083020 end:0x800831C0
+
+libs/from/cf/RVL_SDK/hbm/sound/seq.cpp:
+	.text       start:0x800831C0 end:0x80083A80
+	.rodata     start:0x8012B680 end:0x8012B6A8
+	.data       start:0x80213FB8 end:0x80214038
+	.bss        start:0x802B6808 end:0x802B6820
+
+libs/RVL_SDK/thp/THPDec.c:
+	.text       start:0x80083A80 end:0x80086E50
+	.rodata     start:0x8012B6A8 end:0x8012B738
+	.data       start:0x80214038 end:0x80214080
+	.bss        start:0x802B6820 end:0x802B6970
+	.sdata      start:0x8031A530 end:0x8031A538
+	.sbss       start:0x8031B040 end:0x8031B168
+	.sdata2     start:0x8031C0F0 end:0x8031C110
+
+libs/RVL_SDK/thp/THPAudio.c:
+	.text       start:0x80086E50 end:0x800872E4
+
+libs/RVLFaceLib/RFL_System.c:
+	extab       start:0x800066A0 end:0x800066D0
+	extabindex  start:0x80006BC0 end:0x80006C08
+	.text       start:0x800872E4 end:0x80087DF0
+	.rodata     start:0x8012B738 end:0x8012B748
+	.data       start:0x80214080 end:0x802140C8
+	.sdata      start:0x8031A538 end:0x8031A540
+	.sbss       start:0x8031B168 end:0x8031B178
+
+libs/unsorted/text_80087DF0.c:
+	.text       start:0x80087DF0 end:0x80087DFC
+	.data       start:0x802140C8 end:0x80214168
+
+libs/RVLFaceLib/RFL_NANDLoader.c:
+	extab       start:0x800066D0 end:0x80006750
+	extabindex  start:0x80006C08 end:0x80006CC8
+	.text       start:0x80087DFC end:0x80088E28
+	.rodata     start:0x8012B748 end:0x8012B7D8
+	.sdata      start:0x8031A540 end:0x8031A548
+
+libs/RVLFaceLib/RFL_NANDAccess.c:
+	extab       start:0x80006750 end:0x80006828
+	extabindex  start:0x80006CC8 end:0x80006E0C
+	.text       start:0x80088E28 end:0x8008C2BC
+	.sdata      start:0x8031A548 end:0x8031A558
+	.sdata2     start:0x8031C110 end:0x8031C118
+	.sbss2      start:0x8031CAC0 end:0x8031CAD0
+
+libs/RVLFaceLib/RFL_Model.c:
+	extab       start:0x80006828 end:0x80006888
+	extabindex  start:0x80006E0C end:0x80006E9C
+	.text       start:0x8008C2BC end:0x8008E1C4
+	.rodata     start:0x8012B7D8 end:0x8012B8E8
+	.data       start:0x80214168 end:0x80214178
+	.sdata2     start:0x8031C118 end:0x8031C158
+
+libs/RVLFaceLib/RFL_MakeTex.c:
+	extab       start:0x80006888 end:0x800068C8
+	extabindex  start:0x80006E9C end:0x80006EFC
+	.text       start:0x8008E1C4 end:0x80090A84
+	.rodata     start:0x8012B8E8 end:0x8012B9A8
+	.sdata2     start:0x8031C158 end:0x8031C218
+
+libs/RVLFaceLib/RFL_Icon.c:
+	extab       start:0x800068C8 end:0x800068E0
+	extabindex  start:0x80006EFC end:0x80006F20
+	.text       start:0x80090A84 end:0x80091068
+	.rodata     start:0x8012B9A8 end:0x8012B9E8
+	.sdata2     start:0x8031C218 end:0x8031C260
+
+libs/RVLFaceLib/RFL_HiddenDatabase.c:
+	extab       start:0x800068E0 end:0x80006970
+	extabindex  start:0x80006F20 end:0x80006FF8
+	.text       start:0x80091068 end:0x80091DE0
+
+libs/RVLFaceLib/RFL_Database.c:
+	extab       start:0x80006970 end:0x80006A48
+	extabindex  start:0x80006FF8 end:0x8000713C
+	.text       start:0x80091DE0 end:0x80093704
+
+libs/RVLFaceLib/RFL_Controller.c:
+	extab       start:0x80006A48 end:0x80006A80
+	extabindex  start:0x8000713C end:0x80007190
+	.text       start:0x80093704 end:0x8009405C
+
+libs/RVLFaceLib/RFL_MiddleDatabase.c:
+	extab       start:0x80006A80 end:0x80006AD0
+	extabindex  start:0x80007190 end:0x80007208
+	.text       start:0x8009405C end:0x80094EB8
+
+libs/RVLFaceLib/RFL_MakeRandomFace.c:
+	extab       start:0x80006AD0 end:0x80006AF0
+	extabindex  start:0x80007208 end:0x80007238
+	.text       start:0x80094EB8 end:0x80095C90
+	.rodata     start:0x8012B9E8 end:0x8012C440
+	.data       start:0x80214178 end:0x802147C8
+
+libs/RVLFaceLib/RFL_DefaultDatabase.c:
+	.text       start:0x80095C90 end:0x80095CA8
+	.rodata     start:0x8012C440 end:0x8012C600
+
+libs/RVLFaceLib/RFL_DataUtility.c:
+	extab       start:0x80006AF0 end:0x80006B18
+	extabindex  start:0x80007238 end:0x80007274
+	.text       start:0x80095CA8 end:0x8009656C
+	.rodata     start:0x8012C600 end:0x8012C610
+
+libs/RVLFaceLib/RFL_Format.c:
+	extab       start:0x80006B18 end:0x80006B68
+	extabindex  start:0x80007274 end:0x800072EC
+	.text       start:0x8009656C end:0x80096AAC
+
+libs/RVL_SDK/exi/EXIBios.c:
+	.text       start:0x80096AAC end:0x80098340
+	.data       start:0x802147C8 end:0x80214810
+	.bss        start:0x802B6970 end:0x802B6A30
+	.sdata      start:0x8031A558 end:0x8031A560
+	.sbss       start:0x8031B178 end:0x8031B180
+
+libs/RVL_SDK/exi/EXIUart.c:
+	.text       start:0x80098340 end:0x80098674
+	.sbss       start:0x8031B180 end:0x8031B190
+
+libs/RVL_SDK/exi/EXICommon.c:
+	.text       start:0x80098674 end:0x80098800
+
+libs/from/strikers/RVL_SDK/si/SIBios.c:
+	.text       start:0x80098800 end:0x80099D80
+	.data       start:0x80214810 end:0x80214880
+	.bss        start:0x802B6A30 end:0x802B6C60
+	.sdata      start:0x8031A560 end:0x8031A568
+	.sbss       start:0x8031B190 end:0x8031B1A0
+
+libs/RVL_SDK/si/SISamplingRate.c:
+	.text       start:0x80099D80 end:0x80099E60
+	.data       start:0x80214880 end:0x80214918
+	.sbss       start:0x8031B1A0 end:0x8031B1A8
+
+libs/RVL_SDK/base/PPCArch.c:
+	.text       start:0x80099E60 end:0x80099FD0
+	.data       start:0x80214918 end:0x80214950
+
+libs/from/ipl/RVL_SDK/os/OS.c:
+	.text       start:0x80099FD0 end:0x8009B3E0
+	.data       start:0x80214950 end:0x80214D50
+	.bss        start:0x802B6C60 end:0x802B6CD0
+	.sdata      start:0x8031A568 end:0x8031A598
+	.sbss       start:0x8031B1A8 end:0x8031B1F0
+
+libs/from/cf/RVL_SDK/os/OSAlarm.c:
+	.text       start:0x8009B3E0 end:0x8009BBC4
+	.sbss       start:0x8031B1F0 end:0x8031B1F8
+
+libs/RVL_SDK/os/OSAlloc.c:
+	.text       start:0x8009BBC4 end:0x8009BECC
+	.sdata      start:0x8031A598 end:0x8031A5A0
+	.sbss       start:0x8031B1F8 end:0x8031B208
+
+libs/from/strikers/RVL_SDK/os/OSArena.c:
+	.text       start:0x8009BECC end:0x8009BF94
+	.sdata      start:0x8031A5A0 end:0x8031A5A8
+	.sbss       start:0x8031B208 end:0x8031B210
+
+libs/RVL_SDK/os/OSAudioSystem.c:
+	.text       start:0x8009BF94 end:0x8009C448
+	.data       start:0x80214D50 end:0x80214DD0
+
+libs/RVL_SDK/os/OSCache.c:
+	.text       start:0x8009C448 end:0x8009CA1C
+	.data       start:0x80214DD0 end:0x80215008
+
+libs/RVL_SDK/os/OSContext.c:
+	.text       start:0x8009CA1C end:0x8009D2A4
+	.data       start:0x80215008 end:0x802151E8
+
+libs/RVL_SDK/os/OSError.c:
+	.text       start:0x8009D2A4 end:0x8009D9D4
+	.data       start:0x802151E8 end:0x80215508
+	.bss        start:0x802B6CD0 end:0x802B6D20
+	.sdata      start:0x8031A5A8 end:0x8031A5B0
+
+libs/RVL_SDK/os/OSExec.c:
+	.text       start:0x8009D9D4 end:0x8009F044
+	.data       start:0x80215508 end:0x80215578
+	.bss        start:0x802B6D20 end:0x802B6D40
+	.sdata      start:0x8031A5B0 end:0x8031A5C0
+	.sbss       start:0x8031B210 end:0x8031B228
+	.sdata2     start:0x8031C260 end:0x8031C268
+
+libs/RVL_SDK/os/OSFatal.c:
+	.text       start:0x8009F044 end:0x8009FC7C
+	.bss        start:0x802B6D40 end:0x802B7020
+	.sdata      start:0x8031A5C0 end:0x8031A5C8
+	.sdata2     start:0x8031C268 end:0x8031C2A8
+
+libs/RVL_SDK/os/OSFont.c:
+	.text       start:0x8009FC7C end:0x800A0944
+	.data       start:0x80215578 end:0x80216088
+	.sdata      start:0x8031A5C8 end:0x8031A5D0
+	.sbss       start:0x8031B228 end:0x8031B238
+	.sdata2     start:0x8031C2A8 end:0x8031C2B0
+
+libs/unsorted/text_800A0944.c:
+	.text       start:0x800A0944 end:0x800A0958
+
+libs/RVL_SDK/os/OSInterrupt.c:
+	.text       start:0x800A0958 end:0x800A10C8
+	.data       start:0x80216088 end:0x802160B8
+	.sbss       start:0x8031B238 end:0x8031B250
+
+libs/from/brawl/RVL_SDK/os/OSLink.c:
+	.text       start:0x800A10C8 end:0x800A1A8C
+	.data       start:0x802160B8 end:0x80216108
+
+libs/RVL_SDK/os/OSLink.c:
+	.text       start:0x800A1A8C end:0x800A1AA4
+
+libs/RVL_SDK/os/OSMessage.c:
+	.text       start:0x800A1AA4 end:0x800A1D78
+
+libs/RVL_SDK/os/OSMemory.c:
+	.text       start:0x800A1D78 end:0x800A258C
+	.data       start:0x80216108 end:0x80216118
+
+libs/RVL_SDK/os/OSMutex.c:
+	.text       start:0x800A258C end:0x800A27D4
+
+libs/RVL_SDK/os/OSReboot.c:
+	.text       start:0x800A27D4 end:0x800A2854
+	.sbss       start:0x8031B250 end:0x8031B258
+
+libs/from/cf/RVL_SDK/os/OSReset.c:
+	.text       start:0x800A2854 end:0x800A30FC
+	.data       start:0x80216118 end:0x802163A0
+	.sdata      start:0x8031A5D0 end:0x8031A5D8
+	.sbss       start:0x8031B258 end:0x8031B268
+
+libs/RVL_SDK/os/OSRtc.c:
+	.text       start:0x800A30FC end:0x800A3BA8
+	.bss        start:0x802B7020 end:0x802B7078
+
+libs/RVL_SDK/os/OSSync.c:
+	.text       start:0x800A3BA8 end:0x800A3C08
+
+libs/RVL_SDK/os/OSThread.c:
+	.text       start:0x800A3C08 end:0x800A5320
+	.bss        start:0x802B7078 end:0x802B7A80
+	.sdata      start:0x8031A5D8 end:0x8031A5E0
+	.sbss       start:0x8031B268 end:0x8031B278
+
+libs/unsorted/text_800A5320.c:
+	.text       start:0x800A5320 end:0x800A5338
+
+libs/RVL_SDK/os/OSTime.c:
+	.text       start:0x800A5338 end:0x800A5734
+	.data       start:0x802163A0 end:0x80216400
+
+libs/RVL_SDK/os/OSUtf.c:
+	.text       start:0x800A5734 end:0x800A596C
+	.data       start:0x80216400 end:0x80222240
+
+libs/RVL_SDK/os/OSIpc.c:
+	.text       start:0x800A596C end:0x800A5994
+	.sdata      start:0x8031A5E0 end:0x8031A5E8
+	.sbss       start:0x8031B278 end:0x8031B280
+
+libs/from/cf/RVL_SDK/os/OSStateTM.c:
+	.text       start:0x800A5994 end:0x800A6048
+	.data       start:0x80222240 end:0x80222308
+	.bss        start:0x802B7A80 end:0x802B7B40
+	.sbss       start:0x8031B280 end:0x8031B2A8
+
+libs/from/cf/RVL_SDK/os/OSPlayRecord.c:
+	.text       start:0x800A6048 end:0x800A6740
+	.data       start:0x80222308 end:0x80222350
+	.bss        start:0x802B7B40 end:0x802B7D40
+	.sdata      start:0x8031A5E8 end:0x8031A5F0
+	.sbss       start:0x8031B2A8 end:0x8031B2C8
+
+libs/RVL_SDK/os/OSStateFlags.c:
+	.text       start:0x800A6740 end:0x800A694C
+	.data       start:0x80222350 end:0x80222378
+	.bss        start:0x802B7D40 end:0x802B7D60
+
+libs/RVL_SDK/os/OSNet.c:
+	.text       start:0x800A694C end:0x800A6EB0
+	.data       start:0x80222378 end:0x802224E0
+	.bss        start:0x802B7D60 end:0x802B7E20
+	.sdata      start:0x8031A5F0 end:0x8031A5F8
+	.sbss       start:0x8031B2C8 end:0x8031B2D8
+
+libs/RVL_SDK/os/OSNandbootInfo.c:
+	.text       start:0x800A6EB0 end:0x800A70B8
+	.data       start:0x802224E0 end:0x80222500
+
+libs/RVL_SDK/os/OSPlayTime.c:
+	.text       start:0x800A70B8 end:0x800A7950
+	.data       start:0x80222500 end:0x80222540
+	.bss        start:0x802B7E20 end:0x802B7E80
+	.sdata      start:0x8031A5F8 end:0x8031A600
+	.sbss       start:0x8031B2D8 end:0x8031B2F0
+	.sdata2     start:0x8031C2B0 end:0x8031C2C0
+
+libs/RVL_SDK/os/OSLaunch.c:
+	.text       start:0x800A7950 end:0x800A8710
+	.data       start:0x80222540 end:0x80222730
+	.sdata      start:0x8031A600 end:0x8031A608
+	.sbss       start:0x8031B2F0 end:0x8031B2F8
+
+libs/unsorted/text_800A8710.c:
+	.text       start:0x800A8710 end:0x800A8730
+
+libs/from/cf/RVL_SDK/os/__start.c:
+	.init       start:0x80004000 end:0x800042E0
+
+libs/from/cf/RVL_SDK/os/__ppc_eabi_init.cpp:
+	.init       start:0x800042E0 end:0x80004338
+	.text       start:0x800A8730 end:0x800A87C4
+
+libs/RVL_SDK/db/db.c:
+	.text       start:0x800A87C4 end:0x800A88AC
+	.data       start:0x80222730 end:0x80222748
+	.sbss       start:0x8031B2F8 end:0x8031B300
+
+libs/from/cf/RVL_SDK/mtx/mtx.c:
+	.text       start:0x800A88AC end:0x800A8F38
+	.sdata      start:0x8031A608 end:0x8031A610
+	.sdata2     start:0x8031C2C0 end:0x8031C2C8
+
+libs/RVL_SDK/mtx/mtxvec.c:
+	.text       start:0x800A8F38 end:0x800A8FE0
+
+libs/unsorted/text_800A8FE0.c:
+	.text       start:0x800A8FE0 end:0x800A90A0
+
+libs/RVL_SDK/mtx/mtx44.c:
+	.text       start:0x800A90A0 end:0x800A92C0
+	.sdata2     start:0x8031C2C8 end:0x8031C2E0
+
+libs/RVL_SDK/mtx/vec.c:
+	.text       start:0x800A92C0 end:0x800A93C4
+	.sdata2     start:0x8031C2E0 end:0x8031C2E8
+
+libs/RVL_SDK/dvd/dvdfs.c:
+	.text       start:0x800A93C4 end:0x800A9E0C
+	.data       start:0x80222748 end:0x802228AC
+	.sdata      start:0x8031A610 end:0x8031A620
+	.sbss       start:0x8031B300 end:0x8031B320
+
+libs/from/pbr/RVL_SDK/dvd/dvdfs.c:
+	.text       start:0x800A9E0C end:0x800A9EC4
+	.data       start:0x802228AC end:0x802228D8
+
+libs/from/ipl/RVL_SDK/dvd/dvd.c:
+	.text       start:0x800A9EC4 end:0x800AEB58
+	.data       start:0x802228D8 end:0x80222C48
+	.bss        start:0x802B7E80 end:0x802BCB30
+	.sdata      start:0x8031A620 end:0x8031A638
+	.sbss       start:0x8031B320 end:0x8031B3B8
+
+libs/RVL_SDK/dvd/dvdqueue.c:
+	.text       start:0x800AEB58 end:0x800AEDB0
+	.bss        start:0x802BCB30 end:0x802BCB60
+
+libs/RVL_SDK/dvd/dvderror.c:
+	.text       start:0x800AEDB0 end:0x800AF6B4
+	.data       start:0x80222C48 end:0x80222C78
+	.bss        start:0x802BCB60 end:0x802BCDC0
+	.sbss       start:0x8031B3B8 end:0x8031B3C8
+
+libs/RVL_SDK/dvd/dvdidutils.c:
+	.text       start:0x800AF6B4 end:0x800AF7A4
+
+libs/from/cf/RVL_SDK/dvd/dvdFatal.c:
+	.text       start:0x800AF7A4 end:0x800AF8FC
+	.rodata     start:0x8012C610 end:0x8012C648
+	.data       start:0x80222C78 end:0x80223188
+	.sbss       start:0x8031B3C8 end:0x8031B3D0
+	.sdata2     start:0x8031C2E8 end:0x8031C2F0
+
+libs/RVL_SDK/dvd/dvdDeviceError.c:
+	.text       start:0x800AF8FC end:0x800AFB94
+	.rodata     start:0x8012C648 end:0x8012C668
+	.data       start:0x80223188 end:0x80223320
+	.bss        start:0x802BCDC0 end:0x802BCDE0
+	.sdata      start:0x8031A638 end:0x8031A640
+	.sbss       start:0x8031B3D0 end:0x8031B3D8
+
+libs/RVL_SDK/dvd/dvd_broadway.c:
+	.text       start:0x800AFB94 end:0x800B1FE0
+	.data       start:0x80223320 end:0x802241E0
+	.bss        start:0x802BCDE0 end:0x802BCF80
+	.sdata      start:0x8031A640 end:0x8031A650
+	.sbss       start:0x8031B3D8 end:0x8031B400
+
+libs/from/ipl/RVL_SDK/vi/vi.c:
+	.text       start:0x800B1FE0 end:0x800B4A30
+	.data       start:0x802241E0 end:0x80224738
+	.bss        start:0x802BCF80 end:0x802BD0F0
+	.sdata      start:0x8031A650 end:0x8031A670
+	.sbss       start:0x8031B400 end:0x8031B4B0
+
+libs/RVL_SDK/vi/i2c.c:
+	.text       start:0x800B4A30 end:0x800B544C
+	.sdata      start:0x8031A670 end:0x8031A678
+	.sbss       start:0x8031B4B0 end:0x8031B4B8
+
+libs/RVL_SDK/vi/vi3in1.c:
+	.text       start:0x800B544C end:0x800B6AF0
+	.data       start:0x80224738 end:0x80224CC8
+	.bss        start:0x802BD0F0 end:0x802BD110
+	.sdata      start:0x8031A678 end:0x8031A690
+	.sbss       start:0x8031B4B8 end:0x8031B4D0
+
+libs/RVL_SDK/pad/rvlPad.c:
+	.text       start:0x800B6AF0 end:0x800B8394
+	.data       start:0x80224CC8 end:0x80224D20
+	.bss        start:0x802BD110 end:0x802BD1C0
+	.sdata      start:0x8031A690 end:0x8031A6B0
+	.sbss       start:0x8031B4D0 end:0x8031B500
+
+libs/RVL_SDK/pad/Pad.c:
+	.text       start:0x800B8394 end:0x800B83F0
+
+libs/RVL_SDK/ai/ai.c:
+	.text       start:0x800B83F0 end:0x800B8954
+	.data       start:0x80224D20 end:0x80224D68
+	.sdata      start:0x8031A6B0 end:0x8031A6B8
+	.sbss       start:0x8031B500 end:0x8031B540
+
+libs/RVL_SDK/ax/AX.c:
+	.text       start:0x800B8954 end:0x800B89A8
+	.data       start:0x80224D68 end:0x80224DB0
+	.sdata      start:0x8031A6B8 end:0x8031A6C0
+	.sbss       start:0x8031B540 end:0x8031B548
+
+libs/unsorted/text_800B89A8.c:
+	.text       start:0x800B89A8 end:0x800B8A24
+
+libs/from/cf/RVL_SDK/ax/AXAlloc.c:
+	.text       start:0x800B8A24 end:0x800B8EDC
+	.bss        start:0x802BD1C0 end:0x802BD2C0
+	.sbss       start:0x8031B548 end:0x8031B550
+
+libs/from/wiiplay/RVL_SDK/ax/AXAux.c:
+	.text       start:0x800B8EDC end:0x800B95F0
+	.bss        start:0x802BD2C0 end:0x802C0440
+	.sbss       start:0x8031B550 end:0x8031B598
+
+libs/RVL_SDK/ax/AXAux.c:
+	.text       start:0x800B95F0 end:0x800B9668
+
+libs/RVL_SDK/ax/AXCL.c:
+	.text       start:0x800B9668 end:0x800BA0D4
+	.bss        start:0x802C0440 end:0x802C0540
+	.sbss       start:0x8031B598 end:0x8031B5B8
+
+libs/RVL_SDK/ax/AXOut.c:
+	.text       start:0x800BA0D4 end:0x800BA8A0
+	.bss        start:0x802C0540 end:0x802C1340
+	.sdata      start:0x8031A6C0 end:0x8031A6D0
+	.sbss       start:0x8031B5B8 end:0x8031B5F8
+
+libs/RVL_SDK/ax/AXSPB.c:
+	.text       start:0x800BA8A0 end:0x800BACC0
+	.bss        start:0x802C1340 end:0x802C13C0
+	.sbss       start:0x8031B5F8 end:0x8031B648
+
+libs/from/strikers/RVL_SDK/ax/AXVPB.c:
+	.text       start:0x800BACC0 end:0x800BBFB4
+	.data       start:0x80224DB0 end:0x80227E00
+	.bss        start:0x802C13C0 end:0x802D2AC0
+	.sbss       start:0x8031B648 end:0x8031B668
+	.sdata2     start:0x8031C2F0 end:0x8031C2F8
+
+libs/unsorted/text_800BBFB4.c:
+	.text       start:0x800BBFB4 end:0x800BBFBC
+
+libs/RVL_SDK/ax/AXProf.c:
+	.text       start:0x800BBFBC end:0x800BBFFC
+	.sbss       start:0x8031B668 end:0x8031B678
+
+libs/from/strikers/RVL_SDK/axfx/AXFXReverbHi.c:
+	.text       start:0x800BBFFC end:0x800BC0EC
+	.sdata2     start:0x8031C2F8 end:0x8031C300
+
+libs/RVL_SDK/axfx/AXFXReverbHiExp.c:
+	.text       start:0x800BC0EC end:0x800BCF98
+	.data       start:0x80227E00 end:0x802289A0
+	.sdata2     start:0x8031C300 end:0x8031C340
+
+libs/RVL_SDK/axfx/AXFXDelay.c:
+	.text       start:0x800BCF98 end:0x800BD580
+	.sdata2     start:0x8031C340 end:0x8031C350
+
+libs/RVL_SDK/axfx/AXFXChorus.c:
+	.text       start:0x800BD580 end:0x800BD640
+	.sdata2     start:0x8031C350 end:0x8031C368
+
+libs/unsorted/text_800BD640.c:
+	.text       start:0x800BD640 end:0x800BD644
+
+libs/RVL_SDK/axfx/AXFXChorusExp.c:
+	.text       start:0x800BD644 end:0x800BDF8C
+	.sdata2     start:0x8031C368 end:0x8031C398
+
+libs/RVL_SDK/mix/mix.c:
+	.text       start:0x800BDF8C end:0x800C16F8
+	.data       start:0x802289A0 end:0x80229530
+	.sbss       start:0x8031B678 end:0x8031B698
+
+libs/RVL_SDK/dsp/dsp.c:
+	.text       start:0x800C16F8 end:0x800C1800
+	.data       start:0x80229530 end:0x802295B0
+	.sdata      start:0x8031A6D0 end:0x8031A6D8
+
+libs/from/wiiplay/RVL_SDK/dsp/dsp.c:
+	.text       start:0x800C1800 end:0x800C1934
+
+libs/RVL_SDK/dsp/dsp_debug.c:
+	.text       start:0x800C1934 end:0x800C1984
+
+libs/from/cf/RVL_SDK/dsp/dsp_task.c:
+	.text       start:0x800C1984 end:0x800C2218
+	.data       start:0x802295B0 end:0x80229700
+	.sbss       start:0x8031B698 end:0x8031B6B0
+
+libs/RVL_SDK/gx/GXInit.c:
+	.text       start:0x800C2218 end:0x800C33E4
+	.data       start:0x80229700 end:0x80229940
+	.bss        start:0x802D2AC0 end:0x802D3140
+	.sdata      start:0x8031A6D8 end:0x8031A6E0
+	.sbss       start:0x8031B6B0 end:0x8031B6D8
+	.sdata2     start:0x8031C398 end:0x8031C3C0
+
+libs/RVL_SDK/gx/GXFifo.c:
+	.text       start:0x800C33E4 end:0x800C403C
+	.data       start:0x80229940 end:0x80229970
+	.bss        start:0x802D3140 end:0x802D3188
+	.sbss       start:0x8031B6D8 end:0x8031B6F8
+
+libs/RVL_SDK/gx/GXAttr.c:
+	.text       start:0x800C403C end:0x800C4B30
+	.data       start:0x80229970 end:0x80229C00
+	.sdata      start:0x8031A6E0 end:0x8031A6F0
+
+libs/RVL_SDK/gx/GXMisc.c:
+	.text       start:0x800C4B30 end:0x800C54A8
+	.sbss       start:0x8031B6F8 end:0x8031B710
+
+libs/from/strikers/RVL_SDK/gx/GXGeometry.c:
+	.text       start:0x800C54A8 end:0x800C5A84
+
+libs/RVL_SDK/gx/GXFrameBuf.c:
+	.text       start:0x800C5A84 end:0x800C64C4
+	.sdata2     start:0x8031C3C0 end:0x8031C3D0
+
+libs/RVL_SDK/gx/GXLight.c:
+	.text       start:0x800C64C4 end:0x800C67D4
+
+libs/from/mp8/dolphin/gx/GXTexture.c:
+	.text       start:0x800C67D4 end:0x800C77B0
+	.data       start:0x80229C00 end:0x80229E28
+	.sdata      start:0x8031A6F0 end:0x8031A730
+	.sdata2     start:0x8031C3D0 end:0x8031C3F8
+
+libs/RVL_SDK/gx/GXBump.c:
+	.text       start:0x800C77B0 end:0x800C7BFC
+	.sdata2     start:0x8031C3F8 end:0x8031C400
+
+libs/RVL_SDK/gx/GXTev.c:
+	.text       start:0x800C7BFC end:0x800C827C
+	.data       start:0x80229E28 end:0x80229EA0
+
+libs/RVL_SDK/gx/GXPixel.c:
+	.text       start:0x800C827C end:0x800C8880
+	.data       start:0x80229EA0 end:0x80229EC0
+	.sdata2     start:0x8031C400 end:0x8031C438
+
+libs/RVL_SDK/gx/GXDisplayList.c:
+	.text       start:0x800C8880 end:0x800C8A58
+	.bss        start:0x802D3188 end:0x802D3888
+
+libs/from/cf/RVL_SDK/gx/GXTransform.c:
+	.text       start:0x800C8A58 end:0x800C905C
+	.sdata2     start:0x8031C438 end:0x8031C450
+
+libs/RVL_SDK/gx/GXPerf.c:
+	.text       start:0x800C905C end:0x800C9898
+	.data       start:0x80229EC0 end:0x80229FB0
+
+libs/RVL_SDK/mem/mem_heapCommon.c:
+	.text       start:0x800C9898 end:0x800C9D04
+	.bss        start:0x802D3888 end:0x802D38C0
+	.sbss       start:0x8031B710 end:0x8031B718
+
+libs/RVL_SDK/mem/mem_expHeap.c:
+	.text       start:0x800C9D04 end:0x800CA548
+
+libs/RVL_SDK/mem/mem_allocator.c:
+	.text       start:0x800CA548 end:0x800CA59C
+	.sdata2     start:0x8031C450 end:0x8031C458
+
+libs/from/wiiplay/RVL_SDK/mem/mem_list.c:
+	.text       start:0x800CA59C end:0x800CA6B0
+
+libs/RVL_SDK/euart/euart.c:
+	.text       start:0x800CA6B0 end:0x800CAA20
+	.sbss       start:0x8031B718 end:0x8031B728
+
+libs/RVL_SDK/fs/fs.c:
+	.text       start:0x800CAA20 end:0x800CC038
+	.data       start:0x80229FB0 end:0x80229FD8
+	.sdata      start:0x8031A730 end:0x8031A740
+	.sbss       start:0x8031B728 end:0x8031B740
+
+libs/RVL_SDK/ipc/ipcMain.c:
+	.text       start:0x800CC038 end:0x800CC104
+	.sbss       start:0x8031B740 end:0x8031B758
+
+libs/RVL_SDK/ipc/ipcclt.c:
+	.text       start:0x800CC104 end:0x800CDA74
+	.bss        start:0x802D38C0 end:0x802D3960
+	.sdata      start:0x8031A740 end:0x8031A748
+	.sbss       start:0x8031B758 end:0x8031B768
+
+libs/RVL_SDK/ipc/memory.c:
+	.text       start:0x800CDA74 end:0x800CDF98
+	.bss        start:0x802D3960 end:0x802D39E0
+
+libs/RVL_SDK/ipc/ipcProfile.c:
+	.text       start:0x800CDF98 end:0x800CE15C
+	.bss        start:0x802D39E0 end:0x802D3AE0
+	.sbss       start:0x8031B768 end:0x8031B770
+
+libs/RVL_SDK/nand/nand.c:
+	.text       start:0x800CE15C end:0x800CF0FC
+
+libs/RVL_SDK/nand/NANDOpenClose.c:
+	.text       start:0x800CF0FC end:0x800CFF54
+	.data       start:0x80229FD8 end:0x8022A000
+	.sdata      start:0x8031A748 end:0x8031A758
+	.sbss       start:0x8031B770 end:0x8031B778
+
+libs/from/cf/RVL_SDK/nand/NANDCore.c:
+	.text       start:0x800CFF54 end:0x800D10A8
+	.rodata     start:0x8012C668 end:0x8012C7B0
+	.data       start:0x8022A000 end:0x8022A1D0
+	.bss        start:0x802D3AE0 end:0x802D3B40
+	.sdata      start:0x8031A758 end:0x8031A790
+	.sbss       start:0x8031B778 end:0x8031B780
+
+libs/RVL_SDK/nand/NANDSecret.c:
+	.text       start:0x800D10A8 end:0x800D1160
+
+libs/from/strikers/RVL_SDK/nand/NANDCheck.c:
+	.text       start:0x800D1160 end:0x800D1440
+	.data       start:0x8022A1D0 end:0x8022A238
+
+libs/RVL_SDK/nand/NANDLogging.c:
+	.text       start:0x800D1440 end:0x800D1A10
+	.data       start:0x8022A238 end:0x8022A280
+	.bss        start:0x802D3B40 end:0x802D3E40
+	.sdata      start:0x8031A790 end:0x8031A798
+	.sbss       start:0x8031B780 end:0x8031B788
+
+libs/RVL_SDK/sc/scsystem.c:
+	.text       start:0x800D1A10 end:0x800D3374
+	.rodata     start:0x8012C7B0 end:0x8012C808
+	.data       start:0x8022A280 end:0x8022A458
+	.bss        start:0x802D3E40 end:0x802DBFE0
+	.sdata      start:0x8031A798 end:0x8031A8A0
+	.sbss       start:0x8031B788 end:0x8031B7A0
+
+libs/RVL_SDK/sc/scapi.c:
+	.text       start:0x800D3374 end:0x800D37A4
+
+libs/RVL_SDK/sc/scapi_prdinfo.c:
+	.text       start:0x800D37A4 end:0x800D3A18
+	.data       start:0x8022A458 end:0x8022A4F8
+	.sdata      start:0x8031A8A0 end:0x8031A8B0
+
+libs/RVL_SDK/enc/encutility.c:
+	.text       start:0x800D3A18 end:0x800D3C54
+	.sdata      start:0x8031A8B0 end:0x8031A8B8
+	.sbss       start:0x8031B7A0 end:0x8031B7A8
+
+libs/unsorted/text_800D3C54.c:
+	.text       start:0x800D3C54 end:0x800D3C64
+
+libs/from/cf/RVL_SDK/enc/encunicode.c:
+	.text       start:0x800D3C64 end:0x800D3F68
+
+libs/RVL_SDK/enc/encunicode.c:
+	.text       start:0x800D3F68 end:0x800D4320
+
+libs/from/ipl/RVL_SDK/enc/encunicode.c:
+	.text       start:0x800D4320 end:0x800D457C
+
+libs/RVL_SDK/wenc/wenc.c:
+	.text       start:0x800D457C end:0x800D4854
+	.rodata     start:0x8012C808 end:0x8012C848
+	.sdata2     start:0x8031C458 end:0x8031C460
+
+libs/RVL_SDK/arc/arc.c:
+	.text       start:0x800D4854 end:0x800D51CC
+	.data       start:0x8022A4F8 end:0x8022A568
+	.sdata      start:0x8031A8B8 end:0x8031A8C0
+
+libs/RVL_SDK/bte/gki_buffer.c:
+	.text       start:0x800D51CC end:0x800D6610
+	.data       start:0x8022A568 end:0x8022A6B0
+
+libs/RVL_SDK/bte/gki_time.c:
+	.text       start:0x800D6610 end:0x800D6B68
+
+libs/RVL_SDK/bte/gki_ppc.c:
+	.text       start:0x800D6B68 end:0x800D6DF8
+	.bss        start:0x802DBFE0 end:0x80304AC0
+
+libs/RVL_SDK/bte/hcisu_h2.c:
+	.text       start:0x800D6DF8 end:0x800D7494
+	.rodata     start:0x8012C848 end:0x8012C860
+	.data       start:0x8022A6B0 end:0x8022A720
+	.bss        start:0x80304AC0 end:0x80304B00
+	.sdata2     start:0x8031C460 end:0x8031C470
+
+libs/RVL_SDK/bte/uusb_ppc.c:
+	.text       start:0x800D7494 end:0x800D808C
+	.bss        start:0x80304B00 end:0x80306B60
+	.sdata      start:0x8031A8C0 end:0x8031A900
+	.sbss       start:0x8031B7A8 end:0x8031B7C0
+	.sdata2     start:0x8031C470 end:0x8031C478
+
+libs/RVL_SDK/bte/bte_hcisu.c:
+	.text       start:0x800D808C end:0x800D8144
+	.sbss       start:0x8031B7C0 end:0x8031B7C8
+
+libs/RVL_SDK/bte/bte_init.c:
+	.text       start:0x800D8144 end:0x800D8170
+
+libs/RVL_SDK/bte/bte_logmsg.c:
+	.text       start:0x800D8170 end:0x800D82D4
+	.bss        start:0x80306B60 end:0x80307340
+	.sdata      start:0x8031A900 end:0x8031A908
+
+libs/RVL_SDK/bte/bte_main.c:
+	.text       start:0x800D82D4 end:0x800D842C
+	.rodata     start:0x8012C860 end:0x8012C900
+	.bss        start:0x80307340 end:0x80308370
+	.sdata      start:0x8031A908 end:0x8031A910
+	.sbss       start:0x8031B7C8 end:0x8031B7D0
+
+libs/RVL_SDK/bte/btu_task1.c:
+	.text       start:0x800D842C end:0x800D887C
+	.bss        start:0x80308370 end:0x803083F8
+	.sdata      start:0x8031A910 end:0x8031A918
+	.sbss       start:0x8031B7D0 end:0x8031B7D8
+
+libs/RVL_SDK/bte/bd.c:
+	.text       start:0x800D887C end:0x800D8950
+
+libs/RVL_SDK/bte/bta_sys_conn.c:
+	.text       start:0x800D8950 end:0x800D8BA4
+
+libs/RVL_SDK/bte/bta_sys_main.c:
+	.text       start:0x800D8BA4 end:0x800D8DE8
+	.data       start:0x8022A720 end:0x8022A758
+	.bss        start:0x803083F8 end:0x80308488
+	.sbss       start:0x8031B7D8 end:0x8031B7E0
+
+libs/RVL_SDK/bte/ptim.c:
+	.text       start:0x800D8DE8 end:0x800D8FC8
+
+libs/RVL_SDK/bte/utl.c:
+	.text       start:0x800D8FC8 end:0x800D900C
+
+libs/RVL_SDK/bte/bta_dm_act.c:
+	.text       start:0x800D900C end:0x800DB348
+	.rodata     start:0x8012C900 end:0x8012C9A8
+	.data       start:0x8022A758 end:0x8022A898
+	.bss        start:0x80308488 end:0x803084B8
+	.sdata2     start:0x8031C478 end:0x8031C480
+
+libs/RVL_SDK/bte/bta_dm_api.c:
+	.text       start:0x800DB348 end:0x800DB7B4
+	.sdata2     start:0x8031C480 end:0x8031C490
+
+libs/RVL_SDK/bte/bta_dm_main.c:
+	.text       start:0x800DB7B4 end:0x800DB914
+	.rodata     start:0x8012C9A8 end:0x8012CAD0
+	.bss        start:0x803084B8 end:0x80308638
+
+libs/RVL_SDK/bte/bta_dm_pm.c:
+	.text       start:0x800DB914 end:0x800DC330
+	.data       start:0x8022A898 end:0x8022A8E8
+	.bss        start:0x80308638 end:0x80308668
+
+libs/RVL_SDK/bte/bta_hh_act.c:
+	.text       start:0x800DC330 end:0x800DDA78
+	.data       start:0x8022A8E8 end:0x8022ADE0
+	.sdata      start:0x8031A918 end:0x8031A920
+
+libs/RVL_SDK/bte/bta_hh_api.c:
+	.text       start:0x800DDA78 end:0x800DDE48
+	.data       start:0x8022ADE0 end:0x8022AE10
+	.sdata2     start:0x8031C490 end:0x8031C498
+
+libs/RVL_SDK/bte/bta_hh_main.c:
+	.text       start:0x800DDE48 end:0x800DE39C
+	.rodata     start:0x8012CAD0 end:0x8012CB58
+	.data       start:0x8022AE10 end:0x8022B0F0
+	.bss        start:0x80308668 end:0x80308898
+
+libs/RVL_SDK/bte/bta_hh_utils.c:
+	.text       start:0x800DE39C end:0x800DE748
+	.data       start:0x8022B0F0 end:0x8022B3B0
+	.sbss2      start:0x8031CAD0 end:0x8031CAD8
+
+libs/RVL_SDK/bte/btm_acl.c:
+	.text       start:0x800DE748 end:0x800E048C
+	.data       start:0x8022B3B0 end:0x8022B7D0
+
+libs/RVL_SDK/bte/btm_dev.c:
+	.text       start:0x800E048C end:0x800E0B58
+
+libs/RVL_SDK/bte/btm_devctl.c:
+	.text       start:0x800E0B58 end:0x800E24E0
+	.data       start:0x8022B7D0 end:0x8022BA30
+	.sdata      start:0x8031A920 end:0x8031A938
+
+libs/RVL_SDK/bte/btm_discovery.c:
+	.text       start:0x800E24E0 end:0x800E2614
+
+libs/RVL_SDK/bte/btm_inq.c:
+	.text       start:0x800E2614 end:0x800E40AC
+	.data       start:0x8022BA30 end:0x8022BC40
+	.sdata2     start:0x8031C498 end:0x8031C4A0
+
+libs/RVL_SDK/bte/btm_main.c:
+	.text       start:0x800E40AC end:0x800E4108
+	.bss        start:0x80308898 end:0x8030B060
+
+libs/RVL_SDK/bte/btm_pm.c:
+	.text       start:0x800E4108 end:0x800E4D9C
+	.rodata     start:0x8012CB58 end:0x8012CB68
+	.data       start:0x8022BC40 end:0x8022BC80
+	.sdata2     start:0x8031C4A0 end:0x8031C4A8
+
+libs/RVL_SDK/bte/btm_sco.c:
+	.text       start:0x800E4D9C end:0x800E5BD4
+	.rodata     start:0x8012CB68 end:0x8012CB78
+	.data       start:0x8022BC80 end:0x8022BF80
+
+libs/RVL_SDK/bte/btm_sec.c:
+	.text       start:0x800E5BD4 end:0x800E8B98
+	.data       start:0x8022BF80 end:0x8022C990
+	.sdata2     start:0x8031C4A8 end:0x8031C4B8
+
+libs/RVL_SDK/bte/btu_hcif.c:
+	.text       start:0x800E8B98 end:0x800E9DF4
+	.data       start:0x8022C990 end:0x8022CA20
+
+libs/RVL_SDK/bte/btu_init.c:
+	.text       start:0x800E9DF4 end:0x800E9E6C
+
+libs/RVL_SDK/bte/wbt_ext.c:
+	.text       start:0x800E9E6C end:0x800E9F4C
+
+libs/RVL_SDK/bte/gap_api.c:
+	.text       start:0x800E9F4C end:0x800E9FAC
+
+libs/RVL_SDK/bte/gap_conn.c:
+	.text       start:0x800E9FAC end:0x800EAAE8
+	.data       start:0x8022CA20 end:0x8022CAF0
+	.sdata      start:0x8031A938 end:0x8031A940
+
+libs/RVL_SDK/bte/gap_utils.c:
+	.text       start:0x800EAAE8 end:0x800EB104
+	.data       start:0x8022CAF0 end:0x8022CDE0
+	.bss        start:0x8030B060 end:0x8030B410
+
+libs/RVL_SDK/bte/hcicmds.c:
+	.text       start:0x800EB104 end:0x800ED820
+	.rodata     start:0x8012CB78 end:0x8012CB88
+
+libs/RVL_SDK/bte/hidd_api.c:
+	.text       start:0x800ED820 end:0x800ED888
+
+libs/RVL_SDK/bte/hidd_conn.c:
+	.text       start:0x800ED888 end:0x800ED948
+	.data       start:0x8022CDE0 end:0x8022CE10
+
+libs/RVL_SDK/bte/hidd_mgmt.c:
+	.text       start:0x800ED948 end:0x800EDA10
+	.data       start:0x8022CE10 end:0x8022CE30
+	.bss        start:0x8030B410 end:0x8030B558
+
+libs/RVL_SDK/bte/hidd_pm.c:
+	.text       start:0x800EDA10 end:0x800EDD8C
+
+libs/RVL_SDK/bte/hidh_api.c:
+	.text       start:0x800EDD8C end:0x800EEB0C
+	.data       start:0x8022CE30 end:0x8022CF48
+	.bss        start:0x8030B558 end:0x8030B960
+
+libs/RVL_SDK/bte/hidh_conn.c:
+	.text       start:0x800EEB0C end:0x800F0B4C
+	.rodata     start:0x8012CB88 end:0x8012CBB0
+	.data       start:0x8022CF48 end:0x8022D330
+
+libs/RVL_SDK/bte/l2c_api.c:
+	.text       start:0x800F0B4C end:0x800F1714
+	.data       start:0x8022D330 end:0x8022DAC0
+
+libs/unsorted/text_800F1714.c:
+	.text       start:0x800F1714 end:0x800F1718
+
+libs/RVL_SDK/bte/l2c_csm.c:
+	.text       start:0x800F1718 end:0x800F2BF4
+	.data       start:0x8022DAC0 end:0x8022E2F8
+
+libs/RVL_SDK/bte/l2c_link.c:
+	.text       start:0x800F2BF4 end:0x800F3D80
+	.data       start:0x8022E2F8 end:0x8022E568
+
+libs/RVL_SDK/bte/l2c_main.c:
+	.text       start:0x800F3D80 end:0x800F4DB0
+	.data       start:0x8022E568 end:0x8022E868
+	.bss        start:0x8030B960 end:0x8030C560
+
+libs/RVL_SDK/bte/l2c_utils.c:
+	.text       start:0x800F4DB0 end:0x800F6C74
+	.data       start:0x8022E868 end:0x8022E950
+	.sdata      start:0x8031A940 end:0x8031A950
+
+libs/RVL_SDK/bte/port_api.c:
+	.text       start:0x800F6C74 end:0x800F6CC4
+
+libs/RVL_SDK/bte/port_rfc.c:
+	.text       start:0x800F6CC4 end:0x800F80C0
+	.data       start:0x8022E950 end:0x8022EC80
+
+libs/RVL_SDK/bte/port_utils.c:
+	.text       start:0x800F80C0 end:0x800F8698
+	.data       start:0x8022EC80 end:0x8022EDC8
+
+libs/RVL_SDK/bte/rfc_l2cap_if.c:
+	.text       start:0x800F8698 end:0x800F8FCC
+	.data       start:0x8022EDC8 end:0x8022EF08
+
+libs/RVL_SDK/bte/rfc_mx_fsm.c:
+	.text       start:0x800F8FCC end:0x800F9C10
+	.data       start:0x8022EF08 end:0x8022F1C0
+
+libs/RVL_SDK/bte/rfc_port_fsm.c:
+	.text       start:0x800F9C10 end:0x800FADB0
+	.data       start:0x8022F1C0 end:0x8022F4E8
+
+libs/RVL_SDK/bte/rfc_port_if.c:
+	.text       start:0x800FADB0 end:0x800FB2DC
+
+libs/RVL_SDK/bte/rfc_ts_frames.c:
+	.text       start:0x800FB2DC end:0x800FC924
+	.data       start:0x8022F4E8 end:0x8022F5C0
+	.sdata      start:0x8031A950 end:0x8031A960
+
+libs/RVL_SDK/bte/rfc_utils.c:
+	.text       start:0x800FC924 end:0x800FD104
+	.rodata     start:0x8012CBB0 end:0x8012CCB0
+	.data       start:0x8022F5C0 end:0x8022F650
+
+libs/RVL_SDK/bte/sdp_api.c:
+	.text       start:0x800FD104 end:0x800FDF6C
+	.data       start:0x8022F650 end:0x8022F6A0
+
+libs/RVL_SDK/bte/sdp_db.c:
+	.text       start:0x800FDF6C end:0x800FEC38
+	.data       start:0x8022F6A0 end:0x8022F738
+
+libs/RVL_SDK/bte/sdp_discovery.c:
+	.text       start:0x800FEC38 end:0x800FFEB0
+	.data       start:0x8022F738 end:0x8022F898
+
+libs/RVL_SDK/bte/sdp_main.c:
+	.text       start:0x800FFEB0 end:0x80100A1C
+	.data       start:0x8022F898 end:0x8022FBF8
+	.bss        start:0x8030C560 end:0x80310B98
+
+libs/RVL_SDK/bte/sdp_server.c:
+	.text       start:0x80100A1C end:0x8010172C
+	.data       start:0x8022FBF8 end:0x8022FC38
+
+libs/RVL_SDK/bte/sdp_utils.c:
+	.text       start:0x8010172C end:0x8010276C
+	.rodata     start:0x8012CCB0 end:0x8012CCC0
+	.data       start:0x8022FC38 end:0x8022FD30
+
+libs/RVL_SDK/tpl/TPL.c:
+	.text       start:0x8010276C end:0x801028A0
+	.data       start:0x8022FD30 end:0x8022FD60
+	.sdata      start:0x8031A960 end:0x8031A968
+
+libs/from/news/RVL_SDK/tpl/TPL.c:
+	.text       start:0x801028A0 end:0x80102980
+	.sdata2     start:0x8031C4B8 end:0x8031C4C0
+
+libs/from/cf/RVL_SDK/kpad/KPAD.c:
+	.text       start:0x80102980 end:0x801059F8
+	.data       start:0x8022FD60 end:0x8022FDB8
+	.bss        start:0x80310B98 end:0x803120C0
+	.sdata      start:0x8031A968 end:0x8031A9D8
+	.sbss       start:0x8031B7E0 end:0x8031B800
+	.sdata2     start:0x8031C4C0 end:0x8031C520
+
+libs/unsorted/text_801059F8.c:
+	.text       start:0x801059F8 end:0x80105AB8
+
+libs/RVL_SDK/usb/usb.c:
+	.text       start:0x80105AB8 end:0x80106BE4
+	.data       start:0x8022FDB8 end:0x80230448
+	.sdata      start:0x8031A9D8 end:0x8031A9E8
+	.sbss       start:0x8031B800 end:0x8031B810
+
+libs/RVL_SDK/wpad/WPAD.c:
+	.text       start:0x80106BE4 end:0x8010E4E4
+	.rodata     start:0x8012CCC0 end:0x8012CD00
+	.data       start:0x80230448 end:0x80230780
+	.bss        start:0x803120C0 end:0x803157E8
+	.sdata      start:0x8031A9E8 end:0x8031AA00
+	.sbss       start:0x8031B810 end:0x8031B848
+	.sdata2     start:0x8031C520 end:0x8031C528
+
+libs/RVL_SDK/wpad/WPADHIDParser.c:
+	.text       start:0x8010E4E4 end:0x80113984
+	.data       start:0x80230780 end:0x80230D20
+	.bss        start:0x803157E8 end:0x803158A0
+	.sbss       start:0x8031B848 end:0x8031B860
+	.sdata2     start:0x8031C528 end:0x8031C588
+
+libs/RVL_SDK/wpad/WPADEncrypt.c:
+	.text       start:0x80113984 end:0x80114A2C
+	.data       start:0x80230D20 end:0x80232048
+	.sbss       start:0x8031B860 end:0x8031B868
+
+libs/from/mp8/RVL_SDK/wpad/WPADMem.c:
+	.text       start:0x80114A2C end:0x80114A60
+
+libs/from/rumble/RVL_SDK/wpad/WPADMem.c:
+	.text       start:0x80114A60 end:0x80115284
+
+libs/RVL_SDK/wpad/WPADMem.c:
+	.text       start:0x80115284 end:0x80115434
+
+libs/from/rumble/RVL_SDK/wpad/WPADMem2.c:
+	.text       start:0x80115434 end:0x80115744
+
+libs/RVL_SDK/wud/WUD.c:
+	.text       start:0x80115744 end:0x8011A0F8
+	.data       start:0x80232048 end:0x80232F60
+	.bss        start:0x803158A0 end:0x80317848
+	.sdata      start:0x8031AA00 end:0x8031AA08
+	.sbss       start:0x8031B868 end:0x8031B890
+	.sdata2     start:0x8031C588 end:0x8031C590
+
+libs/RVL_SDK/wud/WUDHidHost.c:
+	.text       start:0x8011A0F8 end:0x8011A6F4
+	.data       start:0x80232F60 end:0x802331E0
+
+libs/unsorted/text_8011A6F4.c:
+	.text       start:0x8011A6F4 end:0x8011A744
+
+libs/RVL_SDK/NdevExi2AD/DebuggerDriver.c:
+	.text       start:0x8011A744 end:0x8011AA78
+	.sdata      start:0x8031AA08 end:0x8031AA18
+	.sbss       start:0x8031B890 end:0x8031B8A8
+
+libs/RVL_SDK/NdevExi2AD/exi2.c:
+	.text       start:0x8011AA78 end:0x8011B204
+
+libs/MetroTRK/custconn/CircleBuffer.c:
+	.text       start:0x8011B204 end:0x8011B440
+
+libs/MetroTRK/gamedev/cust_connection/utils/gc/MWCriticalSection_gc.c:
+	.text       start:0x8011B440 end:0x8011B47C
+
+libs/MetroTRK/custconn/cc_gdev.c:
+	.text       start:0x8011B47C end:0x8011B6F4
+	.bss        start:0x80317848 end:0x80317D68
+	.sbss       start:0x8031B8A8 end:0x8031B8B0
+
+libs/MetroTRK/dispatch.c:
+	.text       start:0x8011B6F4 end:0x8011B814
+	.data       start:0x802331E0 end:0x80233250
+
+libs/unsorted/text_8011B814.c:
+	.text       start:0x8011B814 end:0x8011B8AC
+
+libs/MetroTRK/dolphin_trk.c:
+	.text       start:0x8011B8AC end:0x8011BB38
+	.data       start:0x80233250 end:0x80233290
+	.sbss       start:0x8031B8B0 end:0x8031B8B8
+
+libs/MetroTRK/dolphin_trk_glue.c:
+	.text       start:0x8011BB38 end:0x8011BED4
+	.data       start:0x80233290 end:0x80233378
+	.bss        start:0x80317D68 end:0x80317D90
+	.sbss       start:0x8031B8B8 end:0x8031B8C0
+	.sdata2     start:0x8031C590 end:0x8031C598
+
+libs/MetroTRK/debugger/embedded/MetroTRK/Processor/ppc/Generic/flush_cache.c:
+	.text       start:0x8011BED4 end:0x8011BF0C
+
+libs/MetroTRK/main_TRK.c:
+	.text       start:0x8011BF0C end:0x8011BF48
+	.sbss       start:0x8031B8C0 end:0x8031B8C8
+
+libs/MetroTRK/mainloop.c:
+	.text       start:0x8011BF48 end:0x8011C034
+
+libs/MetroTRK/mem_TRK.c:
+	.text       start:0x8011C034 end:0x8011C298
+
+libs/MetroTRK/mpc_7xx_603e.c:
+	.text       start:0x8011C298 end:0x8011C5C0
+
+libs/MetroTRK/msg.c:
+	.text       start:0x8011C5C0 end:0x8011C624
+	.data       start:0x80233378 end:0x802333A0
+	.sbss       start:0x8031B8C8 end:0x8031B8D0
+
+libs/MetroTRK/msgbuf.c:
+	.text       start:0x8011C624 end:0x8011CE30
+	.data       start:0x802333A0 end:0x802333C8
+	.bss        start:0x80317D90 end:0x80319738
+
+libs/unsorted/text_8011CE30.c:
+	.text       start:0x8011CE30 end:0x8011CE38
+
+libs/MetroTRK/msghndlr.c:
+	.text       start:0x8011CE38 end:0x8011DDB4
+	.data       start:0x802333C8 end:0x80233430
+	.sbss       start:0x8031B8D0 end:0x8031B8D8
+
+libs/MetroTRK/mslsupp.c:
+	.text       start:0x8011DDB4 end:0x8011DFB4
+
+libs/MetroTRK/notify.c:
+	.text       start:0x8011DFB4 end:0x8011E044
+
+libs/MetroTRK/nubevent.c:
+	.text       start:0x8011E044 end:0x8011E1E0
+	.data       start:0x80233430 end:0x80233450
+	.bss        start:0x80319738 end:0x80319760
+
+libs/MetroTRK/nubinit.c:
+	.text       start:0x8011E1E0 end:0x8011E330
+	.data       start:0x80233450 end:0x80233470
+	.sbss       start:0x8031B8D8 end:0x8031B8E0
+
+libs/MetroTRK/serpoll.c:
+	.text       start:0x8011E330 end:0x8011E478
+	.sbss       start:0x8031B8E0 end:0x8031B8E8
+
+libs/unsorted/text_8011E478.c:
+	.text       start:0x8011E478 end:0x8011E494
+
+libs/MetroTRK/support.c:
+	.text       start:0x8011E494 end:0x8011EAB8
+	.data       start:0x80233470 end:0x802334B8
+
+libs/MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/targcont.c:
+	.text       start:0x8011EAB8 end:0x8011EAEC
+
+libs/unsorted/text_8011EAEC.c:
+	.text       start:0x8011EAEC end:0x8011EB0C
+	.sbss       start:0x8031B8E8 end:0x8031B8F0
+
+libs/MetroTRK/targimpl.c:
+	.text       start:0x8011EB0C end:0x8012023C
+	.rodata     start:0x8012CD00 end:0x8012CD88
+	.data       start:0x802334B8 end:0x802334C8
+	.bss        start:0x80319760 end:0x80319D00
+	.sbss       start:0x8031B8F0 end:0x8031B900
+
+libs/unsorted/text_8012023C.c:
+	.text       start:0x8012023C end:0x8012025C
+
+libs/MSL/MSL_C/MSL_Common/Src/FILE_POS.c:
+	.text       start:0x8012025C end:0x801204CC
+
+libs/from/xeno/MSL_C/MSL_Common/alloc.c:
+	.text       start:0x801204CC end:0x801209E0
+	.rodata     start:0x8012CD88 end:0x8012CDA0
+	.bss        start:0x80319D00 end:0x80319D38
+	.sbss       start:0x8031B900 end:0x8031B918
+
+libs/MSL/MSL_C/MSL_Common/Src/ansi_files.c:
+	.text       start:0x801209E0 end:0x80120AF0
+	.data       start:0x802334C8 end:0x80233608
+	.bss        start:0x80319D38 end:0x8031A038
+
+libs/MSL_C/MSL_Common_Embedded/ansi_fp.c:
+	.text       start:0x80120AF0 end:0x80121410
+	.rodata     start:0x8012CDA0 end:0x8012CE80
+	.data       start:0x80233608 end:0x80233730
+	.sdata2     start:0x8031C598 end:0x8031C5A0
+
+libs/MSL/MSL_C/MSL_Common/Src/locale.c:
+	.rodata     start:0x8012CE80 end:0x8012D388
+	.data       start:0x80233730 end:0x80233928
+	.sdata2     start:0x8031C5A0 end:0x8031C5B8
+
+libs/from/cf/MSL/src/ansi_fp.c:
+	.text       start:0x80121410 end:0x801215B0
+
+libs/unsorted/text_801215B0.c:
+	.text       start:0x801215B0 end:0x801215D0
+
+libs/MSL_C/buffer_io.c:
+	.text       start:0x801215D0 end:0x801216B0
+
+libs/MSL/MSL_C/MSL_Common/Src/direct_io.c:
+	.text       start:0x801216B0 end:0x801219B8
+
+libs/MSL_C/file_io.c:
+	.text       start:0x801219B8 end:0x80121BA8
+
+libs/MSL/MSL_C/MSL_Common/Src/math_api.c:
+	.text       start:0x80121BA8 end:0x80121C3C
+
+libs/MSL_C/mbstring.c:
+	.text       start:0x80121C3C end:0x80121D5C
+
+libs/MSL_C/mem.c:
+	.text       start:0x80121D5C end:0x80121ECC
+
+libs/MSL/MSL_C/MSL_Common/Src/mem_funcs.c:
+	.text       start:0x80121ECC end:0x8012219C
+
+libs/unsorted/text_801220F0.c:
+	.text       start:0x8012219C end:0x801221AC
+
+libs/MSL/MSL_C/MSL_Common/Src/printf.c:
+	.text       start:0x801221AC end:0x8012466C
+	.rodata     start:0x8012D388 end:0x8012D3B0
+	.data       start:0x80233928 end:0x80233B58
+	.sdata      start:0x8031AA18 end:0x8031AA20
+	.sdata2     start:0x8031C5B8 end:0x8031C5C0
+
+libs/MSL/MSL_C/MSL_Common/Src/wctype.c:
+	.rodata     start:0x8012D3B0 end:0x8012D9B0
+
+libs/MSL_C/rand.c:
+	.text       start:0x8012466C end:0x8012468C
+	.sdata      start:0x8031AA20 end:0x8031AA28
+
+libs/MSL/MSL_C/MSL_Common/Src/scanf.c:
+	.text       start:0x8012468C end:0x80124714
+
+libs/unsorted/text_80124714.c:
+	.text       start:0x80124714 end:0x8012472C
+
+libs/MSL/MSL_C/MSL_Common/Src/string.c:
+	.text       start:0x8012472C end:0x801249E8
+
+libs/MSL/MSL_C/MSL_Common/Src/strtoul.c:
+	.text       start:0x801249E8 end:0x80124EC0
+
+libs/MSL/MSL_C/PPC_EABI/Src/uart_console_io_gcn.c:
+	.text       start:0x80124EC0 end:0x80124F90
+	.sbss       start:0x8031B918 end:0x8031B920
+
+libs/MSL/MSL_C/MSL_Common/Src/wchar_io.c:
+	.text       start:0x80124F90 end:0x80125008
+
+libs/MSL/MSL_C/MSL_Common/Src/wstring.c:
+	.text       start:0x80125008 end:0x8012509C
+
+libs/MSL/MSL_C/MSL_Common_Embedded/Math/Double_precision/e_acos.c:
+	.text       start:0x8012509C end:0x80125368
+	.sdata2     start:0x8031C5C0 end:0x8031C648
+
+libs/MSL/MSL_C/MSL_Common_Embedded/Math/Double_precision/e_asin.c:
+	.text       start:0x80125368 end:0x80125600
+	.sdata2     start:0x8031C648 end:0x8031C6D0
+
+libs/MSL/MSL_C/MSL_Common_Embedded/Math/Double_precision/e_atan2.c:
+	.text       start:0x80125600 end:0x80125858
+	.sdata2     start:0x8031C6D0 end:0x8031C728
+
+libs/MSL/MSL_C/MSL_Common_Embedded/Math/Double_precision/e_fmod.c:
+	.text       start:0x80125858 end:0x80125B88
+	.rodata     start:0x8012D9B0 end:0x8012D9C0
+
+libs/MSL/MSL_C/MSL_Common_Embedded/Math/Double_precision/e_log.c:
+	.text       start:0x80125B88 end:0x80125E3C
+	.sbss       start:0x8031B920 end:0x8031B928
+	.sdata2     start:0x8031C728 end:0x8031C7A8
+
+libs/MSL/MSL_C/MSL_Common_Embedded/Math/Double_precision/e_log10.c:
+	.text       start:0x80125E3C end:0x80125F50
+	.sbss       start:0x8031B928 end:0x8031B930
+	.sdata2     start:0x8031C7A8 end:0x8031C7D8
+
+libs/MSL/MSL_C/MSL_Common_Embedded/Math/Double_precision/e_pow.c:
+	.text       start:0x80125F50 end:0x80126764
+	.rodata     start:0x8012D9C0 end:0x8012D9F0
+	.sdata2     start:0x8031C7D8 end:0x8031C8E8
+
+libs/MSL/MSL_C/MSL_Common_Embedded/Math/Double_precision/e_rem_pio2.c:
+	.text       start:0x80126764 end:0x80126AE8
+	.rodata     start:0x8012D9F0 end:0x8012DB78
+	.sdata2     start:0x8031C8E8 end:0x8031C940
+
+libs/MSL/MSL_C/MSL_Common_Embedded/Math/Double_precision/e_sqrt.c:
+	.text       start:0x80126AE8 end:0x80126D30
+	.sdata2     start:0x8031C940 end:0x8031C948
+
+libs/MSL_C/MSL_Common_Embedded/Math/Double_precision/k_cos.c:
+	.text       start:0x80126D30 end:0x80126E40
+	.sdata2     start:0x8031C948 end:0x8031C990
+
+libs/MSL/MSL_C/MSL_Common_Embedded/Math/Double_precision/k_rem_pio2.c:
+	.text       start:0x80126E40 end:0x801284F8
+	.rodata     start:0x8012DB78 end:0x8012DBC8
+	.sdata2     start:0x8031C990 end:0x8031C9D0
+
+libs/MSL_C/MSL_Common_Embedded/Math/Double_precision/k_sin.c:
+	.text       start:0x801284F8 end:0x801285B8
+	.sdata2     start:0x8031C9D0 end:0x8031CA08
+
+libs/MSL/MSL_C/MSL_Common_Embedded/Math/Double_precision/k_tan.c:
+	.text       start:0x801285B8 end:0x80128808
+	.rodata     start:0x8012DBC8 end:0x8012DC30
+	.sdata2     start:0x8031CA08 end:0x8031CA40
+
+libs/unsorted/text_80128808.c:
+	.text       start:0x80128808 end:0x8012880C
+
+libs/MSL/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_atan.c:
+	.text       start:0x8012880C end:0x80128A3C
+	.rodata     start:0x8012DC30 end:0x8012DCC8
+	.sdata2     start:0x8031CA40 end:0x8031CA68
+
+libs/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_copysign.c:
+	.text       start:0x80128A3C end:0x80128A68
+
+libs/MSL/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_cos.c:
+	.text       start:0x80128A68 end:0x80128B30
+	.sdata2     start:0x8031CA68 end:0x8031CA70
+
+libs/MSL/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_floor.c:
+	.text       start:0x80128B30 end:0x80128C80
+	.sdata2     start:0x8031CA70 end:0x8031CA80
+
+libs/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_frexp.c:
+	.text       start:0x80128C80 end:0x80128D08
+	.sdata2     start:0x8031CA80 end:0x8031CA88
+
+libs/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_ldexp.c:
+	.text       start:0x80128D08 end:0x80128E74
+	.sdata2     start:0x8031CA88 end:0x8031CAB0
+
+libs/MSL/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_sin.c:
+	.text       start:0x80128E74 end:0x80128F40
+	.sdata2     start:0x8031CAB0 end:0x8031CAB8
+
+libs/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_tan.c:
+	.text       start:0x80128F40 end:0x80128FB8
+	.sdata2     start:0x8031CAB8 end:0x8031CAC0
+
+libs/unsorted/text_80128FB8.c:
+	.text       start:0x80128FB8 end:0x80128FD4
+
+libs/MSL/MSL_C/MSL_Common/Src/extras.c:
+	.text       start:0x80128FD4 end:0x80129074
+
+libs/Runtime/GCN_mem_alloc.c:
+	.text       start:0x80129074 end:0x8012912C
+	.rodata     start:0x8012DCC8 end:0x8012DD38
+
+libs/Runtime/Src/Gecko_ExceptionPPC.cp:
+	.text       start:0x8012912C end:0x80129188
+	.bss        start:0x8031A038 end:0x8031A044
+
+libs/Runtime/NMWException.cpp:
+	extab       start:0x80006B68 end:0x80006BB0
+	extabindex  start:0x800072EC end:0x80007328
+	.text       start:0x80129188 end:0x80129538
+
+libs/from/cf/PowerPC_EABI_Support/src/Runtime/__init_cpp_exceptions.cpp:
+	.text       start:0x80129538 end:0x801295A8
+	.ctors      start:0x80129E00 end:0x80129E04
+	.dtors      start:0x80129EC0 end:0x80129EC8
+	.sdata      start:0x8031AA28 end:0x8031AA2C
+
+libs/unsorted/text_801295A8.c:
+	.text       start:0x801295A8 end:0x801295C4
+
+libs/Runtime/Src/__va_arg.c:
+	.text       start:0x801295C4 end:0x8012968C
+
+libs/unsorted/text_8012968C.c:
+	.text       start:0x8012968C end:0x801296EC
+	.sbss       start:0x8031B930 end:0x8031B934
+
+libs/Runtime/ptmf.c:
+	.text       start:0x801296EC end:0x80129780
+	.rodata     start:0x8012DD38 end:0x8012DD48
+
+libs/from/cf/PowerPC_EABI_Support/src/Runtime/runtime.c:
+	.text       start:0x80129780 end:0x80129DEC
+	.rodata     start:0x8012DD48 end:0x8012DD60
+
+libs/from/cf/Runtime/src/__mem.c:
+	.init       start:0x8000626C end:0x800065EC

@@ -1,0 +1,207 @@
+# Made by decompdecomp. See config.example.yml for every option.
+object_base: orig/RL8E54
+object: sys/main.dol
+hash: b759c1ae3aac79cf51b41f2e17cbe1841323670e
+symbols: config/RL8E54/symbols.txt
+splits: config/RL8E54/splits.txt
+mw_comment_version: 11
+detect_objects: true
+detect_strings: true
+write_asm: true
+block_relocations:
+- source: .data:0x80168AE0
+  end: .data:0x80168CE0
+- source: .data:0x801A8D20
+  end: .data:0x801A8F20
+- source: .data:0x801B8F60
+  end: .data:0x801B9160
+- source: .data:0x801C91A0
+  end: .data:0x801C93A0
+- source: .data:0x801D93E0
+  end: .data:0x801D95E0
+- source: .data:0x801E1620
+  end: .data:0x801E1820
+- source: .data:0x801E9860
+  end: .data:0x801E9A60
+- source: .data:0x801F1AA0
+  end: .data:0x801F1CA0
+- source: .data:0x801F9CE0
+  end: .data:0x801F9EE0
+- source: .data:0x80201F20
+  end: .data:0x80202120
+- source: .rodata:0x8012A90C
+- source: .rodata:0x8012AB78
+- source: .data:0x802248A8
+- source: .data:0x802325E0
+- source: .data:0x80230DF4
+- source: .data:0x8012DDC0
+  end: .data:0x80135DC0
+- source: .data:0x80135E20
+  end: .data:0x8013DE20
+- source: .data:0x8013DE80
+  end: .data:0x8013EB80
+- source: .data:0x8013EB80
+  end: .data:0x80145E80
+- source: .data:0x80146AE0
+  end: .data:0x8014EAE0
+- source: .data:0x80156A40
+  end: .data:0x8015E5F0
+- source: .data:0x8015E620
+  end: .data:0x80161F30
+- source: .data:0x80161F60
+  end: .data:0x80166EF0
+- source: .data:0x80166F20
+  end: .data:0x801687E0
+- source: .data:0x80168CE0
+  end: .data:0x801A8CE0
+- source: .data:0x801A8F20
+  end: .data:0x801B8F20
+- source: .data:0x801B9160
+  end: .data:0x801BEB80
+- source: .data:0x801BEB80
+  end: .data:0x801C9160
+- source: .data:0x801C93A0
+  end: .data:0x801D0EB0
+- source: .data:0x801D0EB0
+  end: .data:0x801D93A0
+- source: .data:0x801D95E0
+  end: .data:0x801E15E0
+- source: .data:0x801E1820
+  end: .data:0x801E9820
+- source: .data:0x801E9A60
+  end: .data:0x801F1A60
+- source: .data:0x801F1CA0
+  end: .data:0x801F9CA0
+- source: .data:0x801F9EE0
+  end: .data:0x80201EE0
+- source: .data:0x80202120
+  end: .data:0x8020A120
+- source: .data:0x8020A900
+  end: .data:0x8020B900
+- source: .text:0x8009AB8C
+- source: .text:0x8009AC04
+add_relocations:
+- source: .text:0x80077DBC
+  type: l
+  target: lbl_8012B5B8
+extract:
+- symbol: lbl_801460A0
+  header: assets/lbl_801460A0.inc
+  header_type: raw
+- symbol: lbl_80168AE0
+  header: assets/lbl_80168AE0.inc
+  header_type: raw
+- symbol: lbl_801A8D20
+  header: assets/lbl_801A8D20.inc
+  header_type: raw
+- symbol: lbl_801B8F60
+  header: assets/lbl_801B8F60.inc
+  header_type: raw
+- symbol: lbl_801C91A0
+  header: assets/lbl_801C91A0.inc
+  header_type: raw
+- symbol: lbl_801D93E0
+  header: assets/lbl_801D93E0.inc
+  header_type: raw
+- symbol: lbl_801E1620
+  header: assets/lbl_801E1620.inc
+  header_type: raw
+- symbol: lbl_801E9860
+  header: assets/lbl_801E9860.inc
+  header_type: raw
+- symbol: lbl_801F1AA0
+  header: assets/lbl_801F1AA0.inc
+  header_type: raw
+- symbol: lbl_801F9CE0
+  header: assets/lbl_801F9CE0.inc
+  header_type: raw
+- symbol: lbl_80201F20
+  header: assets/lbl_80201F20.inc
+  header_type: raw
+- symbol: lbl_8012DDC0
+  header: assets/lbl_8012DDC0.inc
+  header_type: raw
+- symbol: lbl_80135E20
+  header: assets/lbl_80135E20.inc
+  header_type: raw
+- symbol: lbl_8013DE80
+  header: assets/lbl_8013DE80.inc
+  header_type: raw
+- symbol: lbl_8013EB80
+  header: assets/lbl_8013EB80.inc
+  header_type: raw
+- symbol: gBuiltinFontImage
+  header: assets/gBuiltinFontImage.inc
+  header_type: raw
+- symbol: lbl_80156A40
+  header: assets/lbl_80156A40.inc
+  header_type: raw
+- symbol: lbl_8015E620
+  header: assets/lbl_8015E620.inc
+  header_type: raw
+- symbol: lbl_80161F60
+  header: assets/lbl_80161F60.inc
+  header_type: raw
+- symbol: lbl_80166F20
+  header: assets/lbl_80166F20.inc
+  header_type: raw
+- symbol: lbl_80168CE0
+  header: assets/lbl_80168CE0.inc
+  header_type: raw
+- symbol: lbl_801A8F20
+  header: assets/lbl_801A8F20.inc
+  header_type: raw
+- symbol: lbl_801B9160
+  header: assets/lbl_801B9160.inc
+  header_type: raw
+- symbol: lbl_801BEB80
+  header: assets/lbl_801BEB80.inc
+  header_type: raw
+- symbol: lbl_801C93A0
+  header: assets/lbl_801C93A0.inc
+  header_type: raw
+- symbol: lbl_801D0EB0
+  header: assets/lbl_801D0EB0.inc
+  header_type: raw
+- symbol: lbl_801D95E0
+  header: assets/lbl_801D95E0.inc
+  header_type: raw
+- symbol: lbl_801E1820
+  header: assets/lbl_801E1820.inc
+  header_type: raw
+- symbol: lbl_801E9A60
+  header: assets/lbl_801E9A60.inc
+  header_type: raw
+- symbol: lbl_801F1CA0
+  header: assets/lbl_801F1CA0.inc
+  header_type: raw
+- symbol: lbl_801F9EE0
+  header: assets/lbl_801F9EE0.inc
+  header_type: raw
+- symbol: lbl_80202120
+  header: assets/lbl_80202120.inc
+  header_type: raw
+- symbol: lbl_8020A900
+  header: assets/lbl_8020A900.inc
+  header_type: raw
+modules:
+- object: files/ovl_main.rel
+  hash: b64d63327297a1c08304930395b198e6732e982b
+  symbols: config/RL8E54/rels/ovl_main/symbols.txt
+  splits: config/RL8E54/rels/ovl_main/splits.txt
+  block_relocations:
+  - source: .text:0x0031D80C
+  - source: .text:0x0031D844
+  extract:
+  - symbol: lbl_1_data_41010
+    header: assets/lbl_1_data_41010.inc
+    header_type: raw
+  - symbol: lbl_1_data_44D14
+    header: assets/lbl_1_data_44D14.inc
+    header_type: raw
+  - symbol: lbl_1_data_742A0
+    header: assets/lbl_1_data_742A0.inc
+    header_type: raw
+  - symbol: lbl_1_data_790E0
+    header: assets/lbl_1_data_790E0.inc
+    header_type: raw

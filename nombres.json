@@ -1,0 +1,130 @@
+[
+  {
+    "addr": "fn_1_E4E00",
+    "name": "PlayerSheet_SetInputLocked",
+    "sure": "high",
+    "en": "Stops or lets the big player sheet react to the controller.",
+    "es": "Hace que la ficha grande del jugador deje de responder al mando o vuelva a hacerlo.",
+    "why": "Escribe el byte 0x3D de la ficha (PlayerSheet_Update no cambia de página ni mueve el cursor si vale 1). Quick play y las pantallas de contraseña lo ponen a 1 justo después de PlayerSheet_CreateIn y a 0 al mostrar un jugador. Es la pareja de PlayerCard_SetInputLocked (0x37 de la ficha pequeña)."
+  },
+  {
+    "addr": "fn_1_E4DF8",
+    "name": "PlayerSheet_GetNode",
+    "sure": "high",
+    "en": "Gives the picture node of the big player sheet, to move or hide it.",
+    "es": "Da el nodo de dibujo de la ficha grande del jugador, para moverla u ocultarla.",
+    "why": "Devuelve el puntero 0x4C de la ficha (el layout que PlayerSheet_SetVisible enciende y apaga). Quick play, las pantallas de contraseña y saved_player_browser se lo pasan a fn_8001A7DC / fn_8001AC60 con la ficha creada por PlayerSheet_CreateIn. Pareja de PlayerCard_GetNode (0x170 de la ficha pequeña)."
+  },
+  {
+    "addr": "lbl_1_data_126400",
+    "name": "gHitFlightRates",
+    "sure": "medium",
+    "en": "Gravity of a batted ball per frame (not read, after touching the ground or a low liner, going up, coming down) and the air drag of a hit going up.",
+    "es": "Gravedad por cuadro de la pelota bateada (sin uso, después de tocar el suelo o en un batazo bajo, subiendo, bajando) y el freno del aire de un batazo que sube.",
+    "why": "ball.c: Ball_SetGravityScale multiplica los cuatro primeros; fall() resta +4, +8 o +C a ballVy según groundTouches y el signo de ballVy; Ball_ApplyAirDrag multiplica por +10 (0.994). El objeto mide 0x14 en symbols.txt. Medium porque +0 no lo lee nadie que yo viera y +10 no es una gravedad."
+  },
+  {
+    "addr": "lbl_1_bss_8388",
+    "name": "gMatchLooks",
+    "sure": "high",
+    "en": "The loader of the faces, uniforms and forms of everybody in a match.",
+    "es": "El cargador de caras, uniformes y formas de todos en un partido.",
+    "why": "match_looks.c: MatchLooks_Get lo devuelve, MatchLooks_Create guarda allí el objeto nuevo (0x84 bytes) y MatchLooks_Destroy lo pone a 0."
+  },
+  {
+    "addr": "lbl_1_bss_83A0",
+    "name": "gModelDetail",
+    "sure": "high",
+    "en": "The one who chooses how detailed each character is drawn by its distance to the camera.",
+    "es": "El que elige el detalle de cada personaje según su distancia a la cámara.",
+    "why": "match_looks.c: ModelDetail_Create guarda allí el objeto nuevo (0x88 bytes) y ModelDetail_Destroy lo pone a 0."
+  },
+  {
+    "addr": "lbl_1_bss_8EF0",
+    "name": "gMotionFiles",
+    "sure": "high",
+    "en": "The keeper of the motion files: nine batting forms, four pitching forms and the shared ones.",
+    "es": "El que guarda los archivos de movimientos: nueve formas de bateo, cuatro de lanzar y las compartidas.",
+    "why": "model_set.c: MotionFiles_Get devuelve la palabra 0, MotionFiles_Create la pone y MotionFiles_Destroy la borra. El símbolo mide 8; solo se usa la primera palabra."
+  },
+  {
+    "addr": "lbl_1_bss_8EF8",
+    "name": "gCharacterViews",
+    "sure": "high",
+    "en": "The group of characters a menu shows.",
+    "es": "El grupo de personajes que muestra un menú.",
+    "why": "model_set.c: CharacterViews_Get devuelve la palabra 0, CharacterViews_Create la pone y CharacterViews_Destroy la borra. El símbolo mide 8; solo se usa la primera palabra."
+  },
+  {
+    "addr": "lbl_1_bss_8A30",
+    "name": "gShirtImage",
+    "sure": "medium",
+    "en": "Image header of the painted shirt: 128 x 128, RGB565.",
+    "es": "Cabecera de imagen de la camiseta pintada: 128 x 128, RGB565.",
+    "why": "uniform_painter.c: UniformCanvas_Create le pone alto 0x80, ancho 0x80 y formato 4; la nota 18 dice que la camiseta se pinta en 128 x 128. Medium: en este archivo no se ve quién la lee."
+  },
+  {
+    "addr": "lbl_1_bss_8A58",
+    "name": "gCapImage",
+    "sure": "medium",
+    "en": "Image header of the painted cap: 64 wide, 32 high, RGB565.",
+    "es": "Cabecera de imagen de la gorra pintada: 64 de ancho, 32 de alto, RGB565.",
+    "why": "uniform_painter.c: UniformCanvas_Create le pone alto 0x20, ancho 0x40 y formato 4; la nota 18 dice gorra de 64 x 32. Medium: en este archivo no se ve quién la lee."
+  },
+  {
+    "addr": "lbl_1_data_164F88",
+    "name": "gStadiumFrontLightColours",
+    "sure": "high",
+    "en": "34 colours (RGB) of the front light of the stadium, one per light set (weather, hour, inning).",
+    "es": "34 colores (RGB) de la luz delantera del estadio, uno por juego de luces (tiempo, hora, entrada).",
+    "why": "StadiumView_Create la copia en view+0x2CC (front[34]); StadiumView_SetLight(colour) da front[colour] a la luz colours[2]. 0x68 bytes = 34 x 3."
+  },
+  {
+    "addr": "lbl_1_data_164F20",
+    "name": "gStadiumBackLightColours",
+    "sure": "high",
+    "en": "34 colours (RGB) of the back light of the stadium, one per light set.",
+    "es": "34 colores (RGB) de la luz trasera del estadio, uno por juego de luces.",
+    "why": "StadiumView_Create la copia en view+0x332 (back[34]); StadiumView_SetLight(colour) da back[colour] a la luz colours[1]."
+  },
+  {
+    "addr": "lbl_1_data_166FC0",
+    "name": "gSkyGradientColours",
+    "sure": "high",
+    "en": "For each of the 34 sky colour sets, the three colours (RGB) of the sky bands.",
+    "es": "Para cada uno de los 34 juegos de color del cielo, los tres colores (RGB) de sus franjas.",
+    "why": "setColours_70EB34 (sky.c, Sky_SetColours) lee [kind][i*3..] para colours[0..2] del degradado. 0x138 bytes = 34 x 9."
+  },
+  {
+    "addr": "lbl_1_data_1670F8",
+    "name": "gSkyModelColours",
+    "sure": "medium",
+    "en": "For each of the 34 sky colour sets, the colour (RGBA) given to the two sky models.",
+    "es": "Para cada uno de los 34 juegos de color del cielo, el color (RGBA) de los dos modelos del cielo.",
+    "why": "Sky_SetColours lo lee con kind y lo pone en labels[0] y labels[1] del cielo (alfa 0 si kind > 12 sin grupo). 0x88 bytes = 34 x 4. Falta saber qué modelos son (nubes, estrellas)."
+  },
+  {
+    "addr": "lbl_1_data_167180",
+    "name": "gSkyOutsideTints",
+    "sure": "high",
+    "en": "For each of the 34 sky colour sets, the tint (RGB) of the scenery outside the stadium.",
+    "es": "Para cada uno de los 34 juegos de color del cielo, el tinte (RGB) del paisaje de fuera del estadio.",
+    "why": "Sky_GetOutsideTint lo lee con sky+0x64; Org04Stadium_TintBySky lo aplica a las piezas con la marca 0x2000 (teñidas por el cielo)."
+  },
+  {
+    "addr": "LooksEditor_ShowHelp",
+    "name": "LooksEditor_ShowPreview",
+    "sure": "high",
+    "en": "Shows the figure of the player in the appearance editor.",
+    "es": "Muestra la figura del jugador en el editor de aspecto.",
+    "why": "Llama a vf10(1) del objeto en +0xD6D0, que es un LookPreview (LookPreview_Create lo construye ahí, LooksEditor_Update llama a LookPreview_Update con él). No hay ninguna barra de ayuda."
+  },
+  {
+    "addr": "LooksEditor_HideHelp",
+    "name": "LooksEditor_HidePreview",
+    "sure": "high",
+    "en": "Hides the figure of the player in the appearance editor.",
+    "es": "Oculta la figura del jugador en el editor de aspecto.",
+    "why": "Pareja de LooksEditor_ShowHelp: vf10(0) del LookPreview en +0xD6D0."
+  }
+]

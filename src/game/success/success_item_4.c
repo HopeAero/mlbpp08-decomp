@@ -1,0 +1,1943 @@
+/* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
+#include "common.h"
+
+/* a picture and the place where it is drawn */
+
+typedef void (*MenuCallback)(void);
+
+#include "item_data.h"
+typedef struct { u8 pad[0xD8]; u8 items[4]; } Items1EE9F0;
+extern void SuccessItem_ShowIcon(void *, s32, s32, s32);
+extern u8 lbl_1_bss_BA58[];
+#pragma cplusplus on
+extern "C" void SuccessItemMenu_AskDiscard(u8 *);
+#pragma cplusplus reset
+extern ItemData5EB70 gSuccessItemTable[];
+#pragma cplusplus on
+class Obj1F01B0 {
+public:
+    virtual ~Obj1F01B0();
+};
+#pragma cplusplus reset
+extern void Sound_Post(s32);
+extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
+extern s32 SurfBuilder_Build(s32, s32);
+extern void Picture_SetData(void *, s32);
+
+
+extern void *SuccessBlinkWindow_Destroy(void *, int);
+extern MenuCallback lbl_1_data_52A58[];
+extern void UpdateTask_Create(void *);
+extern void *Picture_AddEmpty(void *);
+extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
+extern void SuccessItemMenu_PlaceMessage(void *);
+extern s32 SuccessStage_Get(void);
+#pragma cplusplus on
+class Obj1EF804 {
+public:
+    virtual void vf08(int); virtual void vf0C(); virtual void vf10(); virtual void vf14();
+    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
+    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
+    virtual void vf38();
+};
+class L1EFCA8_Obj {
+public:
+    virtual void vf08(); virtual void vf0C();
+    virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
+    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C();
+    virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C();
+    virtual void vf40(); virtual void vf44(s32, s32 = 0);
+};
+#pragma cplusplus reset
+extern void Memory_Delete(void *);
+extern void SurfBuilder_AddGroup(void *, s32, s32);
+extern void Pane_SetPosXY(void *, f32, f32);
+extern void SuccessWindow_ShowText(void *, void *, s32, s32);
+#pragma cplusplus on
+class Obj1EBD04 {
+public:
+    virtual void vf8();
+    virtual void vfC();
+    virtual void vf10(s32);
+};
+#pragma cplusplus reset
+extern void *SurfBuilder_Create(s32);
+#pragma cplusplus on
+class VObj1E9440 {
+public:
+    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
+    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
+    virtual void vf28(); virtual void vf2C(); virtual void vf30(s32, s32, s32, s32); virtual s32 vf34();
+};
+#pragma cplusplus reset
+
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+
+#pragma cplusplus on
+#pragma dont_inline on
+
+
+extern "C" s32 Pane_SetScaleXY(...);
+extern "C" s32 Math_SinFloat(...);
+#pragma fp_contract off
+
+#pragma fp_contract reset
+
+
+#pragma dont_inline off
+
+#pragma dont_inline reset
+#pragma cplusplus on
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma dont_inline on
+
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline reset
+#pragma cplusplus reset
+
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma cplusplus on
+extern "C" void UpdateTask_TryCast(void);
+
+
+#pragma cplusplus reset
+
+#pragma dont_inline reset
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+
+#pragma cplusplus on
+#pragma push
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus reset
+
+#pragma inline_depth(0)
+
+#pragma inline_depth reset
+
+#pragma cplusplus on
+extern "C" int Input_IsLeftPressed(int);
+extern "C" int Input_IsRightPressed(int);
+extern "C" int Input_IsCancelPressed(int);
+extern "C" int Input_IsAcceptPressed(int);
+
+#pragma cplusplus reset
+
+
+#pragma cplusplus on
+extern "C" void SuccessWindow_SetHelpBox(s32, void *, void *, s32, s32, s32);
+#pragma fp_contract off
+
+#pragma fp_contract reset
+#pragma cplusplus reset
+
+
+#pragma cplusplus on
+extern u8 lbl_1_bss_E850[];
+
+#pragma cplusplus reset
+
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma auto_inline off
+
+#pragma auto_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+
+#pragma cplusplus reset
+
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+
+extern void *SuccessBlinkWindow_Create(void *);
+
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+
+#pragma dont_inline reset
+
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+extern u8 lbl_1_bss_BA58[];
+extern u8 lbl_1_bss_E850[];
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+
+extern int Input_IsAcceptPressed(int);
+extern int Input_IsCancelPressed(int);
+extern int Input_IsRightPressed(int);
+extern int Input_IsLeftPressed(int);
+
+
+#pragma cplusplus reset
+
+
+extern void UpdateTask_Destroy(void*, int);
+extern void Memory_Delete(void*);
+
+
+#pragma dont_inline on
+#pragma dont_inline reset
+
+
+#pragma dont_inline on
+
+
+#pragma dont_inline reset
+
+
+#pragma cplusplus on
+struct Card1E6D1C { u8 id; u8 a[8]; };
+struct Left1E6D1C {
+    u8 z;
+    u8 flag0 : 1;
+    u8 flag1 : 1;
+    u8 flag2 : 1;
+    u8 flag3 : 1;
+    u8 rest : 4;
+    u32 a : 3;
+    u32 b : 3;
+    u32 c : 3;
+    u32 d : 3;
+    u32 e : 3;
+    u32 y : 1;
+    u32 f : 3;
+    u32 g : 3;
+    u32 h : 3;
+    u32 i : 3;
+    u32 j : 3;
+    u32 x : 17;
+    s16 used[9];
+    void clearSecond() { f = 0; g = 0; h = 0; i = 0; j = 0; }
+    void clearFlags() { flag0 = 0; flag1 = 0; flag2 = 0; flag3 = 0; }
+    void clearFirst() { a = 0; b = 0; c = 0; d = 0; e = 0; }
+};
+struct G1E6D1C {
+    u8 pad0[0x2A5B];
+    u8 unk2A5B;
+    Card1E6D1C cards[3][5];
+    u8 items[12];
+    u8 pad2AEF;
+    u32 unk2AF0[4];
+    u8 pad2B00[0x12C];
+    Left1E6D1C left;
+};
+namespace q1E6D1C { extern "C" struct G1E6D1C lbl_1_bss_BA58; }
+#pragma cplusplus reset
+
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+extern s32 SuccessItem_RemoveFromBag(void *, s32);
+#pragma dont_inline on
+
+#pragma function_align 4
+
+
+#pragma function_align reset
+
+
+/* Takes one item out of the bag. */
+s32 SuccessItem_RemoveFromBag(void *arg0, s32 arg1);
+
+
+#pragma dont_inline on
+
+
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+#pragma dont_inline reset
+
+
+extern int Input_IsAcceptPressed(int);
+extern int Input_IsCancelPressed(int);
+extern int Input_IsRightPressed(int);
+extern int Input_IsLeftPressed(int);
+#pragma cplusplus on
+
+extern "C" void SuccessItemMenu_DrawDescription(void *);
+
+
+#pragma cplusplus reset
+
+
+#pragma cplusplus on
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+#pragma cplusplus reset
+
+
+#pragma use_lmw_stmw on
+#pragma explicit_zero_data on
+#pragma explicit_zero_data reset
+
+#pragma use_lmw_stmw reset
+
+
+extern void Sound_Post(s32);
+
+
+#pragma cplusplus on
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+#ifdef __cplusplus
+}
+#endif
+
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma function_align 4
+#pragma function_align reset
+
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+
+#pragma opt_propagation on
+#pragma opt_common_subs on
+
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+#pragma cplusplus reset
+
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+extern "C" void SuccessWindow_SetHelpBox(s32, void *, void *, s32, s32, s32);
+extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+
+extern u32 SuccessItemMenu_Slide(void*, int);
+extern void SuccessItemMenu_UpdateIconJump(void *);
+extern void SuccessItemMenu_UpdateDiscard(void *);
+extern void SuccessItemMenu_UpdateMessage(void *);
+extern s32 SuccessItem_TestUse(void *, s32);
+extern s32 SuccessItem_IsPresent(void *, s32);
+extern void SuccessItemMenu_StartIconJump(void *);
+extern void SuccessItemMenu_ShowMessage(void *, s32);
+
+
+extern void SuccessItemMenu_AskDiscard(u8 *);
+
+
+/* Checks whether an item can be used now, without using it. */
+s32 SuccessItem_TestUse(void *arg0, s32 arg1);
+
+/* Tells whether an item can be given to a girl. */
+s32 SuccessItem_IsPresent(void *arg0, s32 arg1);
+
+
+#pragma cplusplus on
+extern "C" void SuccessItemMenu_BuildMessage(u8 *arg0);
+extern "C" void SuccessItemMenu_Refresh(void *p);
+extern "C" void SuccessItemMenu_BuildDiscardWindow(u8 *arg0);
+#pragma cplusplus reset
+
+#pragma cplusplus on
+const u16 lbl_1_rodata_18068[] = {
+    0x00E8, 0x0114, 0x0000, 0x00E0, 0x010C, 0x0110, 0x0104, 0x010B, 0x0000, 0x00E4, 0x010F, 0x0100, 0x0108, 0x0000,
+    0x00EB, 0x010A, 0x0112, 0x0100, 0x010D, 0x0000, 0x00EE, 0x0106, 0x0104, 0x0107, 0x0107, 0x0000, 0x0103, 0x00FC,
+    0x010E, 0x0000, 0x0102, 0x010A, 0x0109, 0x0100, 0x0000, 0x0110, 0x010B, 0x0009, 0xFFFF,
+};
+const u16 lbl_1_rodata_180B8[] = {
+    0x00E8, 0x0114, 0x0000, 0x00E0, 0x010C, 0x0110, 0x0104, 0x010B, 0x0000, 0x00E4, 0x010F, 0x0100, 0x0108, 0x0000,
+    0x00EF, 0x010A, 0x010B, 0x0000, 0x00EB, 0x0104, 0x010F, 0x00FE, 0x0103, 0x0000, 0x00EE, 0x010B, 0x0100, 0x0100,
+    0x00FF, 0x0000, 0x00EE, 0x0106, 0x0104, 0x0107, 0x0107, 0x0000, 0x0103, 0x00FC, 0x010E, 0x0000, 0x0104, 0x0109,
+    0x00FE, 0x010D, 0x0100, 0x00FC, 0x010E, 0x0100, 0x00FF, 0x0009, 0xFFFF,
+};
+const u16 lbl_1_rodata_18120[48] = {
+    0x00E8, 0x0114, 0x0000, 0x00E0, 0x010C, 0x0110, 0x0104, 0x010B, 0x0000, 0x00E4, 0x010F, 0x0100, 0x0108, 0x0000,
+    0x00E1, 0x0104, 0x0100, 0x0107, 0x00FF, 0x0104, 0x0109, 0x0102, 0x0000, 0x00EE, 0x0106, 0x0104, 0x0107, 0x0107,
+    0x0000, 0x0103, 0x00FC, 0x010E, 0x0000, 0x0102, 0x010A, 0x010F, 0x010F, 0x0100, 0x0109, 0x0000, 0x0103, 0x0104,
+    0x0102, 0x0103, 0x0100, 0x010D, 0x0009, 0xFFFF,
+};
+const u16 lbl_1_rodata_18180[] = {
+    0x00E8, 0x0114, 0x0000, 0x00E0, 0x010C, 0x0110, 0x0104, 0x010B, 0x0000, 0x00E4, 0x010F, 0x0100, 0x0108, 0x0000,
+    0x00EE, 0x010B, 0x0100, 0x0100, 0x00FF, 0x0000, 0x00EE, 0x0106, 0x0104, 0x0107, 0x0107, 0x0000, 0x0103, 0x00FC,
+    0x010E, 0x0000, 0x0102, 0x010A, 0x0109, 0x0100, 0x0000, 0x0110, 0x010B, 0x0009, 0xFFFF,
+};
+const u16 lbl_1_rodata_181D0[] = {
+    0x00E4, 0x0026, 0x0111, 0x0100, 0x0000, 0x0102, 0x010A, 0x010F, 0x0000, 0x0108, 0x010A, 0x010D, 0x0100, 0x0000,
+    0x00E0, 0x0109, 0x0100, 0x010D, 0x0102, 0x0114, 0x0000, 0x0109, 0x010A, 0x0112, 0x0009, 0xFFFF,
+};
+const u16 lbl_1_rodata_18208[100] = {
+    0x00E9, 0x010A, 0x0112, 0x0003, 0x0000, 0x0101, 0x010A, 0x010D, 0x0000, 0x00FC, 0x0000, 0x010B, 0x0100, 0x010D,
+    0x0104, 0x010A, 0x00FF, 0x0000, 0x010A, 0x0101, 0x0000, 0x010F, 0x0104, 0x0108, 0x0100, 0x0003, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0108, 0x0114, 0x0000, 0x00DE, 0x00FC, 0x010D, 0x010D, 0x0114, 0x010A, 0x0111, 0x0100, 0x010D, 0x0000,
+    0x00EB, 0x010A, 0x0104, 0x0109, 0x010F, 0x010E, 0x0000, 0x0112, 0x0104, 0x0107, 0x0107, 0x0000, 0x00FE, 0x010A,
+    0x0108, 0x0100, 0x0000, 0x00FD, 0x00FC, 0x00FE, 0x0106, 0x0000, 0x0101, 0x00FC, 0x010E, 0x010F, 0x0100, 0x010D,
+    0x0009, 0xFFFF,
+};
+const u16 lbl_1_rodata_182D0[] = {
+    0x00EA, 0x0103, 0x0003, 0x0000, 0x0104, 0x0109, 0x010E, 0x0104, 0x00FF, 0x0100, 0x0000, 0x010F, 0x0103, 0x0100,
+    0x010D, 0x0100, 0x0026, 0x010E, 0x0000, 0x00FC, 0x0000, 0x00DD, 0x00FC, 0x010F, 0x0000, 0x00F2, 0x00FC, 0x0113,
+    0x0009, 0xFFFF,
+};
+const u16 lbl_1_rodata_18310[32] = {
+    0x00EA, 0x0103, 0x0003, 0x0000, 0x0104, 0x0109, 0x010E, 0x0104, 0x00FF, 0x0100, 0x0000, 0x010F, 0x0103, 0x0100,
+    0x010D, 0x0100, 0x0026, 0x010E, 0x0000, 0x00FC, 0x0000, 0x00E2, 0x0107, 0x010A, 0x0111, 0x0100, 0x0000, 0x00F2,
+    0x00FC, 0x0113, 0x0009, 0xFFFF,
+};
+const u16 lbl_1_rodata_18350[] = {
+    0x00EA, 0x0103, 0x0003, 0x0000, 0x0104, 0x0109, 0x010E, 0x0104, 0x00FF, 0x0100, 0x0000, 0x010F, 0x0103, 0x0100,
+    0x010D, 0x0100, 0x0026, 0x010E, 0x0000, 0x00FC, 0x0000, 0x00EE, 0x010B, 0x0104, 0x0106, 0x0100, 0x010E, 0x0000,
+    0x00F2, 0x00FC, 0x0113, 0x0009, 0xFFFF,
+};
+const u16 lbl_1_rodata_18394[] = {
+    0x00EA, 0x0103, 0x0003, 0x0000, 0x0104, 0x0109, 0x010E, 0x0104, 0x00FF, 0x0100, 0x0000, 0x010F, 0x0103, 0x0100,
+    0x010D, 0x0100, 0x0026, 0x010E, 0x0000, 0x00FC, 0x0000, 0x00DC, 0x00FE, 0x010F, 0x0104, 0x0111, 0x0100, 0x0000,
+    0x00DF, 0x010D, 0x0104, 0x0109, 0x0106, 0x0009, 0xFFFF,
+};
+const u16 lbl_1_rodata_183DC[42] = {
+    0x00EA, 0x0103, 0x0003, 0x0000, 0x0104, 0x0109, 0x010E, 0x0104, 0x00FF, 0x0100, 0x0000, 0x010F, 0x0103, 0x0100,
+    0x010D, 0x0100, 0x0026, 0x010E, 0x0000, 0x00FC, 0x0000, 0x00DE, 0x00FC, 0x010D, 0x010D, 0x0114, 0x010A, 0x0111,
+    0x0100, 0x010D, 0x0000, 0x00DE, 0x0103, 0x010A, 0x00FE, 0x010A, 0x0107, 0x00FC, 0x010F, 0x0100, 0x0009, 0xFFFF,
+};
+/* Slides the bag screen in or out. */
+extern "C" u32 SuccessItemMenu_Slide(void *arg0, int arg1) {
+    s32 r;
+    if (arg1 != 0) {
+        if (arg1 == 1) {
+            ((VObj1E9440 *)arg0)->vf30(0, -0x168, 0, 0x28);
+        } else {
+            ((VObj1E9440 *)arg0)->vf30(0, 0, -0x168, 0x28);
+        }
+    }
+    r = ((VObj1E9440 *)arg0)->vf34();
+    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x84), 0.0f, *(s16 *)((u8 *)arg0 + 0x44));
+    return r != 0;
+}
+
+#pragma cplusplus on
+/* Fills the twelve places of the bag and draws them. */
+extern "C" void SuccessItemMenu_Refresh(void *p) {
+    extern u8 lbl_1_bss_BA58[];
+    extern s32 SuccessItemMenu_TakeNextSorted(u8 *);
+    extern void SuccessItemMenu_DrawPlace(u8 *, s32);
+    u8 *arg0 = (u8 *)p;
+    Obj1EBD04 *cursor;
+    s32 i;
+    s32 on;
+
+    *(s32 *)(arg0 + 0xD4) = 0;
+    for (i = 0; i < 12; i++) {
+        if (*(s8 *)(arg0 + 0x68) == 0) {
+            (arg0 + i)[0xD8] = lbl_1_bss_BA58[0x2AE3 + i];
+        } else if (*(s8 *)(arg0 + 0x68) == 1) {
+            (arg0 + i)[0xD8] = SuccessItemMenu_TakeNextSorted(arg0);
+        }
+    }
+    cursor = *(Obj1EBD04 **)(arg0 + 0xBC);
+    *(f32 *)(arg0 + 0xD0) = 0.0f;
+    if (cursor != 0) {
+        cursor->vf10(0);
+    }
+    for (i = 1; i <= 3; i++) {
+        if (*(Obj1F01B0 **)(arg0 + i * 4 + 0x6C) != 0) {
+            delete *(Obj1F01B0 **)(arg0 + i * 4 + 0x6C);
+            *(Obj1F01B0 **)(arg0 + i * 4 + 0x6C) = 0;
+        }
+        *(void **)(arg0 + i * 4 + 0x6C) = SurfBuilder_Create(0x40);
+    }
+    arg0[0xCC] = 0;
+    for (i = 0; i < 12; i++) {
+        SuccessItemMenu_DrawPlace(arg0, i);
+    }
+    for (i = 1; i <= 3; i++) {
+        if (arg0[0xCC] & (1 << i)) {
+            Picture_SetData(*(void **)(arg0 + i * 4 + 0x84), SurfBuilder_Build(*(s32 *)(arg0 + i * 4 + 0x6C), 1));
+            on = 1;
+        } else {
+            on = 0;
+        }
+        (*(Obj1EBD04 **)(arg0 + i * 4 + 0x84))->vf10(on);
+    }
+    SuccessItemMenu_DrawDescription(arg0);
+}
+#pragma cplusplus reset
+
+/* Gives the next item of the bag in order of its number. */
+extern "C" s32 SuccessItemMenu_TakeNextSorted(u8 *arg0) {
+    extern u8 lbl_1_bss_BA58[];
+    s32 min = 0x80;
+    s32 v;
+    s32 idx;
+    s32 i;
+    for (i = 0; i < 12; i++) {
+        v = lbl_1_bss_BA58[0x2AE3 + i];
+        if (!(*(u32 *)(arg0 + 0xD4) & (1 << i)) && v != 0 && v < min) {
+            min = v;
+            idx = i;
+        }
+    }
+    if (min != 0x80) {
+        *(u32 *)(arg0 + 0xD4) |= 1 << idx;
+        return min;
+    }
+    return 0;
+}
+
+#pragma cplusplus on
+/* Draws one place of the bag, darker if the item cannot be used now. */
+extern "C" void SuccessItemMenu_DrawPlace(u8 *arg0, s32 arg1) {
+    extern s16 lbl_1_data_505F8[];
+    extern void SuccessItemMenu_DrawPicture(u8 *, s32, s32, s32);
+    extern void SuccessItem_AddIcon(s32, void *, s32, s32);
+    extern s32 SuccessItem_TestUse(void *, s32);
+    extern s32 SuccessItem_IsPresent(void *, s32);
+    s32 item = (arg0 + arg1)[0xD8];
+    if (item != 0) {
+        s32 ok;
+        SuccessItemMenu_DrawPicture(arg0, 1, item < 0x50 ? 4 : 5, arg1);
+        SuccessItem_AddIcon(item, *(void **)(arg0 + 0x74), lbl_1_data_505F8[arg1 * 2] + 2, lbl_1_data_505F8[arg1 * 2 + 1] + 2);
+        ok = 1;
+        arg0[0xCC] |= 4;
+        if (*(s32 *)(arg0 + 0x64) == 3) {
+            if (SuccessItem_IsPresent(arg0, item) != 0) {
+                ok = 0;
+            }
+        } else if (*(s32 *)(arg0 + 0x64) == 2 || SuccessItem_TestUse(arg0, item) == 1) {
+            ok = 0;
+        }
+        if (ok) {
+            SuccessItemMenu_DrawPicture(arg0, 3, 6, arg1);
+        }
+    } else {
+        SuccessItemMenu_DrawPicture(arg0, 1, 7, arg1);
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+extern void SuccessItemMenu_BlinkDiscardChoice(u8 *);
+extern int Input_IsRightPressed(int);
+extern int Input_IsLeftPressed(int);
+
+/* Starts the jump of the icon of the item just used. */
+void SuccessItemMenu_StartIconJump(void *arg0)
+{
+    u8 *obj = (u8 *)arg0;
+    *(f32 *)(obj + 0xD0) = 0.2f;
+    SuccessItem_ShowIcon(*(void **)(obj + 0xBC), ((Items1EE9F0 *)obj)->items[*(s8 *)(obj + 0x40)], 0, 0);
+    SuccessItemMenu_UpdateIconJump(obj);
+}
+
+#pragma fp_contract off
+/* Makes the icon of the used item bounce, then refreshes the bag. */
+void SuccessItemMenu_UpdateIconJump(void *self) {
+    extern s16 lbl_1_data_505F8[];
+    extern void SuccessItemMenu_RefreshAfterRemoval(u8 *);
+    typedef struct {
+        u8 pad00[0x40];
+        s8 slot;
+        u8 pad41[0x7B];
+        void *cursor;
+        u8 padC0[0x10];
+        f32 angle;
+    } Obj;
+    Obj *obj = (Obj *)self;
+    if (obj->angle) {
+        f32 wave;
+        s32 idx;
+        obj->angle += 0.25f;
+        wave = ((f32 (*)(f32))Math_SinFloat)(obj->angle);
+        if (wave < 0.0f) {
+            wave = -wave;
+        }
+        idx = obj->slot * 2;
+        Pane_SetPosXY(obj->cursor, (f32)(lbl_1_data_505F8[idx] + 5) - 16.0f * wave,
+                    (f32)(lbl_1_data_505F8[idx + 1] + 5) - 16.0f * wave);
+        wave /= 1.5f;
+        wave += 1.0f;
+        ((void (*)(void *, f32, f32))Pane_SetScaleXY)(obj->cursor, wave, wave);
+        if (obj->angle >= 9.424778f) {
+            SuccessItemMenu_RefreshAfterRemoval((u8 *)obj);
+        }
+    }
+}
+#pragma fp_contract reset
+#pragma cplusplus on
+extern "C" void SuccessItemMenu_Refresh(void *);
+extern "C" void SuccessItemMenu_DrawDescription(void *);
+extern "C" void SuccessItemMenu_PlaceDiscardWindow(void *);
+extern s16 lbl_1_data_505F8[];
+extern s32 lbl_1_data_505D0[];
+extern u8 lbl_1_data_50648[];
+/* Draws the bag again after an item is gone and fixes the cursor. */
+extern "C" void SuccessItemMenu_RefreshAfterRemoval(u8 *arg0) {
+    Obj1EF804 *self = (Obj1EF804 *)arg0;
+    s32 idx;
+    SuccessItemMenu_Refresh(arg0);
+    idx = (s8)arg0[0x40];
+    if ((arg0 + idx)[0xD8] == 0) {
+        if (idx != 0) {
+            arg0[0x40] = arg0[0x40] - 1;
+        }
+        self->vf24();
+        SuccessItemMenu_DrawDescription(arg0);
+    }
+}
+
+#pragma cplusplus on
+extern u8 lbl_1_data_50628[];
+extern "C" s32 Text_CountLetters(const u16 *entries);
+/* Draws icon, name and description of the item being pointed at. */
+extern "C" void SuccessItemMenu_DrawDescription(void *arg0) {
+    class V {
+    public:
+        virtual void v08(s32) = 0; virtual void v0C() = 0; virtual void v10(s32) = 0;
+    };
+    typedef struct { s32 name, text; u8 a[8]; } Item;
+    u8 *p = (u8 *)arg0;
+    s32 id = (p + *(s8 *)(p + 0x40))[0xD8];
+    Item *it;
+    s32 off;
+    s32 k;
+    if (id != 0) {
+        it = (Item *)((u8 *)gSuccessItemTable + (id - 1) * 0x10);
+    }
+    off = 0;
+    if (id != 0) {
+        if (*(V **)(p + 0x80) != 0) {
+            V *o = *(V **)(p + 0x80);
+            if (o != 0) {
+                o->v08(1);
+            }
+            *(V **)(p + 0x80) = 0;
+        }
+        *(void **)(p + 0x80) = (void *)SurfBuilder_Create(0x40);
+        k = id < 0x50 ? 4 : 5;
+        ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddGroupAt)((s32)(*(V **)(p + 0x80)), (s32)(0xEF5), (s32)(((s32 *)lbl_1_data_505D0)[k]), (s32)(0x24), (s32)(0xC4));
+        k = ((s32 (*)(s32))Text_CountLetters)((s32)(it->name));
+        if (k < 0x18) {
+            k = 2;
+            off = 3;
+        } else if (k < 0x1A) {
+            k = 3;
+            off = 2;
+        } else {
+            k = 9;
+            off = 3;
+        }
+        ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddGroupAt)((s32)(*(V **)(p + 0x80)), (s32)(0xEF5), (s32)(((s32 *)lbl_1_data_505D0)[k]), (s32)(0x50), (s32)(0xC4));
+        Picture_SetData(*(V **)(p + 0x98), ((s32 (*)(s32, s32))SurfBuilder_Build)((s32)(*(V **)(p + 0x80)), (s32)(1)));
+        (*(V **)(p + 0x98))->v10(1);
+        SuccessItem_ShowIcon(*(V **)(p + 0xC0), id, 0x26, 0xC6);
+    } else {
+        (*(V **)(p + 0x98))->v10(0);
+        (*(V **)(p + 0xC0))->v10(0);
+    }
+    if (id != 0) {
+        ((s32 (*)(s32, s32, s32, s32))SuccessWindow_ShowText)((s32)(*(V **)(p + 0xB4)), (s32)(it->name), (s32)(off + 0x5A), (s32)(0xCC));
+    } else {
+        (*(V **)(p + 0xB4))->v10(0);
+    }
+    ((s32 (*)(s32, s32, s32, s32))SuccessWindow_ShowText)((s32)(*(V **)(p + 0xB8)), (s32)(id != 0 ? it->text : (s32)lbl_1_data_50628), (s32)(0x30), (s32)(0xF5));
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+/* Draws the cursor of the bag screen. */
+extern "C" void SuccessItemMenu_DrawCursor(u8 *arg0) {
+    s32 flag = 0;
+    if ((arg0 + (s8)arg0[0x40])[0xD8] != 0) {
+        Obj1F01B0 *obj;
+        s32 idx;
+        if (*(s8 *)(arg0 + 0xE4) != 0 || *(s8 *)(arg0 + 0xEC) != 0) {
+            arg0[0x42] = 1;
+        }
+        obj = *(Obj1F01B0 **)(arg0 + 0x38);
+        if (obj != 0) {
+            delete obj;
+            *(Obj1F01B0 **)(arg0 + 0x38) = 0;
+        }
+        *(void **)(arg0 + 0x38) = SurfBuilder_Create(0x40);
+        SurfBuilder_AddGroup(*(void **)(arg0 + 0x38), 0xEF5, lbl_1_data_505D0[(s8)arg0[0x42]]);
+        Picture_SetData(*(void **)(arg0 + 0x3C), SurfBuilder_Build(*(s32 *)(arg0 + 0x38), 1));
+        idx = (s8)arg0[0x40] * 2;
+        Pane_SetPosXY(*(void **)(arg0 + 0x3C), (f32)lbl_1_data_505F8[idx], (f32)lbl_1_data_505F8[idx + 1]);
+        flag = 1;
+    }
+    (*(Obj1EBD04 **)(arg0 + 0x3C))->vf10(flag);
+}
+
+#pragma cplusplus on
+/* Builds the hidden window that asks whether to discard. */
+extern "C" void SuccessItemMenu_BuildDiscardWindow(u8 *arg0) {
+    extern s32 SuccessStage_Get();
+    s32 mgr;
+
+    *(void **)(arg0 + 0xA0) = Picture_AddEmpty(*(void **)(arg0 + 0x84));
+    *(void **)(arg0 + 0x9C) = SurfBuilder_Create(0x40);
+    mgr = SuccessStage_Get();
+    if (mgr != 0) {
+        SuccessWindow_SetHelpBox(mgr, *(void **)(arg0 + 0xA0), *(void **)(arg0 + 0x9C), 0, 0xE, 5);
+    }
+    ((Obj1EBD04 *)*(void **)(arg0 + 0xA0))->vf10(0);
+    *(void **)(arg0 + 0xAC) = SuccessWindow_CreateText(*(void **)(arg0 + 0xA0), 0x1A, 0x1A, 0);
+    arg0[0xE8] = 0;
+    arg0[0xEB] = 0;
+    arg0[0xEA] = 0;
+    *(void **)(arg0 + 0xC4) = SurfBuilder_Create(0x40);
+    *(void **)(arg0 + 0xC8) = Picture_AddEmpty(*(void **)(arg0 + 0x84));
+    SurfBuilder_AddFromFile(*(void **)(arg0 + 0xC4), 0xEF5, 0x4000C704);
+    Picture_SetData(*(void **)(arg0 + 0xC8), SurfBuilder_Build(*(s32 *)(arg0 + 0xC4), 1));
+    ((Obj1EBD04 *)*(void **)(arg0 + 0xC8))->vf10(0);
+    arg0[0xE4] = 0;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+/* Draws one picture at a place of the bag. */
+extern "C" void SuccessItemMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    SurfBuilder_AddGroupAt(*(s32 *)(arg0 + 0x6C + arg1 * 4), 0xEF5, lbl_1_data_505D0[arg2], lbl_1_data_505F8[arg3 * 2], lbl_1_data_505F8[arg3 * 2 + 1]);
+    arg0[0xCC] = arg0[0xCC] | (1 << arg1);
+}
+
+/* Asks whether to throw away the item. */
+extern "C" void SuccessItemMenu_AskDiscard(u8 *arg0) {
+    arg0[0xE4] = 1;
+    ((Obj1EBD04 *)*(void **)(arg0 + 0xA0))->vf10(1);
+    SuccessWindow_ShowText(*(void **)(arg0 + 0xAC), lbl_1_data_50648, 0x2E, 0x16);
+    *(s16 *)(arg0 + 0xE6) = -0x50;
+    SuccessItemMenu_PlaceDiscardWindow(arg0);
+    arg0[0xE8] = 0;
+    arg0[0xE9] = 0;
+}
+
+#pragma cplusplus on
+extern "C" void SuccessItemMenu_BlinkDiscardChoice(u8 *arg0);
+extern "C" s32 SuccessItemMenu_AnswerDiscard(u8 *arg0);
+/* Moves the discard question in and out and waits for the answer. */
+extern "C" void SuccessItemMenu_UpdateDiscard(void *p) {
+    u8 *arg0 = (u8 *)p;
+    s8 state = arg0[0xE4];
+    if (state != 0) {
+        if (state == 1) {
+            *(s16 *)(arg0 + 0xE6) += 0x14;
+            if (*(s16 *)(arg0 + 0xE6) >= 0xF) {
+                *(s16 *)(arg0 + 0xE6) = 0xF;
+                arg0[0xE8] = 1;
+                arg0[0xEA] = 0xC;
+                arg0[0xEB] = 0;
+                arg0[0xE4]++;
+            }
+            SuccessItemMenu_PlaceDiscardWindow(arg0);
+        } else if (state < 0x5A) {
+            if (SuccessItemMenu_AnswerDiscard(arg0) != 0) {
+                arg0[0xE8] = 0;
+                SuccessItemMenu_BlinkDiscardChoice(arg0);
+                arg0[0xE4] = 0x5A;
+            }
+        } else if (state == 0x5A) {
+            *(s16 *)(arg0 + 0xE6) -= 0x14;
+            SuccessItemMenu_PlaceDiscardWindow(arg0);
+            if (*(s16 *)(arg0 + 0xE6) <= -0x50) {
+                ((Obj1EBD04 *)*(void **)(arg0 + 0xA0))->vf10(0);
+                ((Obj1EBD04 *)*(void **)(arg0 + 0xAC))->vf10(0);
+                arg0[0xE4] = 0;
+            }
+        } else {
+            arg0[0xE4]++;
+        }
+        if (*(s8 *)(arg0 + 0xE8) != 0) {
+            u8 count = arg0[0xEA] + 1;
+            arg0[0xEA] = count;
+            if ((s8)count >= 0xC) {
+                arg0[0xEA] = 0;
+                arg0[0xEB] ^= 1;
+                SuccessItemMenu_BlinkDiscardChoice(arg0);
+            }
+        }
+    }
+}
+#pragma cplusplus reset
+
+/* Takes the yes or no; with yes the item is thrown away. */
+extern "C" s32 SuccessItemMenu_AnswerDiscard(u8 *arg0) {
+    extern u8 lbl_1_bss_E850[];
+    s32 flip = 0;
+    if (Input_IsAcceptPressed(0) != 0) {
+        Sound_Post(0x1001);
+        if (((s8 *)arg0)[0xE9] == 0) {
+            SuccessItem_RemoveFromBag(lbl_1_bss_E850, (arg0 + ((s8 *)arg0)[0x40])[0xD8]);
+            SuccessItemMenu_RefreshAfterRemoval(arg0);
+            return 1;
+        }
+        return -1;
+    }
+    if (Input_IsCancelPressed(0) != 0) {
+        Sound_Post(0x1002);
+        return -1;
+    }
+    if (Input_IsRightPressed(0) != 0) {
+        if (((s8 *)arg0)[0xE9] == 0) {
+            flip = 1;
+        }
+    } else if (Input_IsLeftPressed(0) != 0) {
+        if (((s8 *)arg0)[0xE9] != 0) {
+            flip = 1;
+        }
+    }
+    if (flip != 0) {
+        arg0[0xE9] ^= 1;
+        arg0[0xEA] = 0;
+        arg0[0xEB] = 1;
+        SuccessItemMenu_BlinkDiscardChoice(arg0);
+        Sound_Post(0x1000);
+    }
+    return 0;
+}
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+/* Places the discard window at its current height. */
+extern "C" void SuccessItemMenu_PlaceDiscardWindow(void *p) {
+    u8 *arg0 = (u8 *)p;
+    Pane_SetPosXY(*(void **)(arg0 + 0xA0), 0.0f, (f32)*(s16 *)(arg0 + 0xE6));
+}
+
+#pragma cplusplus on
+extern "C" void SuccessItemMenu_Refresh(void *);
+extern "C" void SuccessItemMenu_DrawDescription(void *);
+extern "C" void SuccessItemMenu_PlaceDiscardWindow(void *);
+extern s16 lbl_1_data_505F8[];
+extern s32 lbl_1_data_505D0[];
+extern u8 lbl_1_data_50648[];
+/* Shows or hides the mark on yes or no in the discard question. */
+extern "C" void SuccessItemMenu_BlinkDiscardChoice(u8 *arg0) {
+    s32 on;
+    if (*(s8 *)(arg0 + 0xE8) != 0 && *(s8 *)(arg0 + 0xEB) != 0) {
+        Pane_SetPosXY(*(void **)(arg0 + 0xC8), (f32)(*(s8 *)(arg0 + 0xE9) * 0x47 + 0x116), 17.0f);
+        on = 1;
+    } else {
+        on = 0;
+    }
+    ((Obj1EBD04 *)*(void **)(arg0 + 0xC8))->vf10(on);
+}
+#pragma cplusplus reset
+
+/* Builds the hidden message that tells what an item did. */
+extern "C" void SuccessItemMenu_BuildMessage(u8 *arg0) {
+    *(void **)(arg0 + 0xA8) = Picture_AddEmpty(*(void **)(arg0 + 0x84));
+    *(void **)(arg0 + 0xB0) = SuccessWindow_CreateText(*(void **)(arg0 + 0x84), 0x2E, 0x17, 0);
+    arg0[0xEC] = 0;
+    *(s16 *)(arg0 + 0xEE) = 0x200;
+    SuccessItemMenu_PlaceMessage(arg0);
+}
+
+#pragma cplusplus on
+extern "C" s32 Text_CountLetters(const u16 *);
+#pragma opt_propagation off
+/* Shows what the item did, or that it cannot be used now. */
+extern "C" void SuccessItemMenu_ShowMessage(void *p, s32 result) {
+    extern s32 SuccessStage_Get();
+    u8 *arg0 = (u8 *)p;
+    u8 *data = (u8 *)lbl_1_data_505D0;
+    const u16 *text;
+    Obj1F01B0 *obj;
+    s32 wide;
+    s32 mgr;
+
+    if (result == 1) {
+        if (*(s16 *)(arg0 + 0xF6) != 0) {
+            const u16 **table = (const u16 **)(data + 0x2304);
+            text = table[*(s16 *)(arg0 + 0xF6) - 1];
+        } else {
+            const u16 **table = (const u16 **)(data + 0x2268);
+            s8 kind = *(s8 *)(arg0 + 0xF3);
+            s32 item = kind;
+            s32 index = item - 0x29;
+            text = table[index];
+        }
+    } else {
+        text = (const u16 *)(data + 0xF8);
+        if (result == 0) {
+            text = (const u16 *)(data + 0x124);
+        }
+    }
+    obj = *(Obj1F01B0 **)(arg0 + 0xA4);
+    if (obj != 0) {
+        delete obj;
+        *(Obj1F01B0 **)(arg0 + 0xA4) = 0;
+    }
+    *(void **)(arg0 + 0xA4) = SurfBuilder_Create(0x40);
+    if (Text_CountLetters(text) <= 0x39) {
+        *(s16 *)(arg0 + 0xF0) = 0xFF;
+        wide = 0;
+    } else {
+        *(s16 *)(arg0 + 0xF0) = 0xFD;
+        wide = 1;
+    }
+    mgr = SuccessStage_Get();
+    if (mgr != 0) {
+        SuccessWindow_SetHelpBox(mgr, *(void **)(arg0 + 0xA8), *(void **)(arg0 + 0xA4), wide, 0xE, 6);
+    }
+    SuccessWindow_ShowText(*(void **)(arg0 + 0xB0), (void *)text, *(s16 *)(arg0 + 0xEE) + 0x26, *(s16 *)(arg0 + 0xF0));
+    SuccessItemMenu_PlaceMessage(arg0);
+    arg0[0xEC] = 1;
+}
+#pragma opt_propagation reset
+#pragma cplusplus reset
+
+/* Places the message at its current position. */
+extern "C" void SuccessItemMenu_PlaceMessage(void *p) {
+    u8 *arg0 = (u8 *)p;
+    Pane_SetPosXY(*(void **)(arg0 + 0xA8), (f32)*(s16 *)(arg0 + 0xEE), 232.0f);
+    Pane_SetPosXY(*(void **)(arg0 + 0xB0), (f32)(*(s16 *)(arg0 + 0xEE) + 0x26), (f32)*(s16 *)(arg0 + 0xF0));
+}
+
+/* Slides the message in, waits for a button or a second and a half, and slides it out. */
+void SuccessItemMenu_UpdateMessage(void * p_) {
+    u8 * p = (u8 *)p_;
+    switch (*(s8 *)(p + 0xEC)) {
+    case 0:
+        break;
+    case 1:
+        p[0xED] = 0x5A;
+        p[0xEC]++;
+        break;
+    case 2:
+        *(s16 *)(p + 0xEE) -= 0x60;
+        if (*(s16 *)(p + 0xEE) <= 0) {
+            *(s16 *)(p + 0xEE) = 0;
+            if (*(s32 *)(p + 0xF8) != 0) {
+                Sound_Post(*(s32 *)(p + 0xF8));
+            }
+            p[0xEC]++;
+        }
+        SuccessItemMenu_PlaceMessage(p);
+        break;
+    case 3:
+        if (Input_IsAcceptPressed(0) != 0) {
+            Sound_Post(0x1002);
+            p[0xEC]++;
+        } else if (Input_IsCancelPressed(0) != 0) {
+            Sound_Post(0x1002);
+            p[0xEC]++;
+        } else if (*(s8 *)(p + 0xED) != 0) {
+            p[0xED]--;
+        } else {
+            p[0xEC]++;
+        }
+        break;
+    case 4:
+        *(s16 *)(p + 0xEE) += 0x60;
+        if (*(s16 *)(p + 0xEE) >= 0x200) {
+            *(s16 *)(p + 0xEE) = 0x200;
+            p[0xEC] = 0;
+        }
+        SuccessItemMenu_PlaceMessage(p);
+        break;
+    default:
+        p[0xEC] = 0;
+        break;
+    }
+}
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus on
+/* Prepares the base of a Success screen whose parts change colour. */
+extern "C" void *SuccessBlinkWindow_Create(void *arg0) {
+    class V {
+    public:
+        virtual void v08() = 0; virtual void v0C() = 0; virtual void v10() = 0; virtual void v14() = 0; virtual void v18() = 0; virtual void v1C() = 0; virtual void v20() = 0; virtual void v24() = 0; virtual void v28() = 0; virtual void v2C() = 0; virtual void v30() = 0; virtual void v34() = 0; virtual void v38() = 0;
+    };
+    typedef struct { void *vt; u8 a[0x34]; s32 x38; u8 b[8]; s16 x44; u8 c[4]; s16 x4A; u8 d[4]; s16 x50; u8 e[4]; s16 x56; } S;
+    S *p = (S *)arg0;
+    UpdateTask_Create(p);
+    p->vt = ((u8 *)lbl_1_data_52A58);
+    p->x44 = 0;
+    p->x4A = 0;
+    p->x50 = 0;
+    p->x56 = 0;
+    ((V *)p)->v38();
+    p->x38 = 0;
+    return p;
+}
+#pragma cplusplus reset
+#pragma cplusplus reset
+
+#pragma cplusplus on
+/* Destroys the base of a Success screen with blinking parts. */
+extern "C" void *SuccessBlinkWindow_Destroy(void *arg0, int arg1) {
+    if (arg0 != 0) {
+        Obj1EF804 *obj = *(Obj1EF804 **)((char *)arg0 + 0x38);
+        *(void **)arg0 = ((u8 *)lbl_1_data_52A58);
+        if (obj != 0) {
+            if (obj != 0) obj->vf08(1);
+            *(void **)((char *)arg0 + 0x38) = 0;
+        }
+        UpdateTask_Destroy(arg0, 0);
+        if (arg1 > 0) Memory_Delete(arg0);
+    }
+    return arg0;
+}
+#pragma cplusplus reset
+
+/* Sets the step a screen is in. */
+void SuccessBlinkWindow_SetState(void *arg0, u8 arg1) { *((u8 *)arg0 + 0x35) = arg1; }
+
+#pragma cplusplus on
+/* Creates the cursor of the screen at a choice. */
+extern "C" void SuccessBlinkWindow_CreateCursor(void *arg0, void *arg1, u8 arg2) {
+    *(u8 *)((char *)arg0 + 0x3C) = arg2;
+    *(u8 *)((char *)arg0 + 0x3E) = 0;
+    *(u8 *)((char *)arg0 + 0x3D) = 0;
+    *(void **)((char *)arg0 + 0x38) = Picture_AddEmpty(arg1);
+    ((Obj1EF804 *)arg0)->vf24();
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+/* Makes the cursor blink every nine frames. */
+extern "C" void SuccessBlinkWindow_BlinkCursor(void *arg0) {
+    u8 *p = (u8 *)arg0;
+    p[0x3D]++;
+    if ((s8)p[0x3D] < 9) return;
+    p[0x3D] = 0;
+    p[0x3E] ^= 1;
+    ((Obj1EF804 *)arg0)->vf24();
+}
+
+
+extern "C" void fn_1_1EF9B0(void) {
+}
+
+/* Deletes the cursor of the screen. */
+extern "C" void SuccessBlinkWindow_DestroyCursor(u8 *arg0) {
+    Obj1F01B0 *p = *(Obj1F01B0 **)(arg0 + 0x38);
+    if (p != 0) {
+        delete p;
+        *(Obj1F01B0 **)(arg0 + 0x38) = 0;
+    }
+}
+
+/* Starts moving one of the four slide values from a place to another. */
+extern "C" void SuccessBlinkWindow_StartSlide(u8 *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4) {
+    s16 *p = (s16 *)(arg0 + arg1 * 6);
+    p[0x20] = arg2;
+    p[0x21] = arg3;
+    p[0x22] = arg4;
+}
+
+#pragma push
+#pragma function_align 4
+/* Moves the slides one step and tells whether any still moves. */
+extern "C" s32 SuccessBlinkWindow_UpdateSlides(void *arg0) {
+    typedef struct { s16 cur, goal, spd; } M;
+    typedef struct { u8 a[0x40]; M m[4]; } S;
+    S *p = (S *)arg0;
+    s32 i;
+    s32 k;
+    for (i = 0; i < 4; i++) {
+        {
+            M *m = &p->m[i];
+            if (m->spd != 0) {
+                if (m->cur < m->goal) {
+                    m->cur += m->spd;
+                    if (m->cur >= m->goal) {
+                        m->cur = m->goal;
+                        m->spd = 0;
+                    }
+                } else {
+                    m->cur -= m->spd;
+                    if (m->cur <= m->goal) {
+                        m->cur = m->goal;
+                        m->spd = 0;
+                    }
+                }
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        {
+            if (p->m[i].spd != 0) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+#pragma pop
+
+/* Turns off all the colour blinks. */
+extern "C" void SuccessBlinkWindow_InitBlinks(L1EFCA8_Obj *arg0) {
+    s32 i;
+    for (i = 0; i < 12; i++) {
+        arg0->vf44(i, 0);
+    }
+    ((u8 *)arg0)[0xC3] = 0;
+    ((u8 *)arg0)[0xCF] = 0;
+    ((u8 *)arg0)[0xDB] = 0;
+    ((u8 *)arg0)[0xE7] = 0;
+}
+
+
+extern "C" void SuccessBlinkWindow_IsBlinkOn(void);
+extern "C" void SuccessBlinkWindow_SetBlinkGroup(void);
+extern "C" void SuccessBlinkWindow_SetBlinkOn(void);
+extern "C" void SuccessBlinkWindow_StartBlink(void);
+extern "C" void SuccessBlinkWindow_StopBlink(void);
+extern "C" void SuccessBlinkWindow_UpdateBlinks(void);
+extern "C" void fn_1_32EB0(void);
+extern "C" void UpdateTask_End_4B1C(void);
+extern "C" void UpdateTask_TryCast(void);
+extern "C" void UpdateTask_OnMessage(void *, void *);
+extern u8 lbl_1_data_506F4[52];
+extern u8 lbl_1_data_50728[64];
+extern u8 lbl_1_data_50768[40];
+extern u8 lbl_1_data_50790[72];
+extern u8 lbl_1_data_507D8[76];
+extern u8 lbl_1_data_50824[60];
+extern u8 lbl_1_data_50860[80];
+extern u8 lbl_1_data_508B0[68];
+extern u8 lbl_1_data_508F4[60];
+extern u8 lbl_1_data_50930[48];
+extern u8 lbl_1_data_50960[56];
+extern u8 lbl_1_data_50998[60];
+extern u8 lbl_1_data_509D4[100];
+extern u8 lbl_1_data_50A38[160];
+extern u8 lbl_1_data_50AD8[112];
+extern u8 lbl_1_data_50B48[160];
+extern u8 lbl_1_data_50BE8[144];
+extern u8 lbl_1_data_50C78[164];
+extern u8 lbl_1_data_50D1C[180];
+extern u8 lbl_1_data_50DD0[188];
+extern u8 lbl_1_data_50E8C[94];
+extern u8 lbl_1_data_50EEC[60];
+extern u8 lbl_1_data_50F28[56];
+extern u8 lbl_1_data_50F60[56];
+extern u8 lbl_1_data_50F98[52];
+extern u8 lbl_1_data_50FCC[44];
+extern u8 lbl_1_data_50FF8[56];
+extern u8 lbl_1_data_51030[36];
+extern u8 lbl_1_data_51054[44];
+extern u8 lbl_1_data_51080[40];
+extern u8 lbl_1_data_510A8[36];
+extern u8 lbl_1_data_510CC[36];
+extern u8 lbl_1_data_510F0[40];
+extern u8 lbl_1_data_51118[40];
+extern u8 lbl_1_data_51140[40];
+extern u8 lbl_1_data_51168[32];
+extern u8 lbl_1_data_51188[40];
+extern u8 lbl_1_data_511B0[60];
+extern u8 lbl_1_data_511EC[60];
+extern u8 lbl_1_data_51228[36];
+extern u8 lbl_1_data_5124C[60];
+extern u8 lbl_1_data_51288[60];
+extern u8 lbl_1_data_512C4[54];
+extern u8 lbl_1_data_512FC[38];
+extern u8 lbl_1_data_51324[60];
+extern u8 lbl_1_data_51360[48];
+extern u8 lbl_1_data_51390[40];
+extern u8 lbl_1_data_513B8[40];
+extern u8 lbl_1_data_513E0[40];
+extern u8 lbl_1_data_51408[40];
+extern u8 lbl_1_data_51430[40];
+extern u8 lbl_1_data_51458[40];
+extern u8 lbl_1_data_51480[44];
+extern u8 lbl_1_data_514AC[38];
+extern u8 lbl_1_data_514D4[38];
+extern u8 lbl_1_data_514FC[38];
+extern u8 lbl_1_data_51524[28];
+extern u8 lbl_1_data_51540[48];
+extern u8 lbl_1_data_51570[36];
+extern u8 lbl_1_data_51594[140];
+extern u8 lbl_1_data_51620[180];
+extern u8 lbl_1_data_516D4[60];
+extern u8 lbl_1_data_51710[68];
+extern u8 lbl_1_data_51754[76];
+extern u8 lbl_1_data_517A0[80];
+extern u8 lbl_1_data_517F0[88];
+extern u8 lbl_1_data_51848[88];
+extern u8 lbl_1_data_518A0[88];
+extern u8 lbl_1_data_518F8[76];
+extern u8 lbl_1_data_51944[84];
+extern u8 lbl_1_data_51998[92];
+extern u8 lbl_1_data_519F4[92];
+extern u8 lbl_1_data_51A50[92];
+extern u8 lbl_1_data_51AAC[76];
+extern u8 lbl_1_data_51AF8[72];
+extern u8 lbl_1_data_51B40[72];
+extern u8 lbl_1_data_51B88[68];
+extern u8 lbl_1_data_51BCC[70];
+extern u8 lbl_1_data_51C14[62];
+extern u8 lbl_1_data_51C54[68];
+extern u8 lbl_1_data_51C98[88];
+extern u8 lbl_1_data_51CF0[56];
+extern u8 lbl_1_data_51D28[76];
+extern u8 lbl_1_data_51D74[76];
+extern u8 lbl_1_data_51DC0[80];
+extern u8 lbl_1_data_51E10[72];
+extern u8 lbl_1_data_51E58[76];
+extern u8 lbl_1_data_51EA4[68];
+extern u8 lbl_1_data_51EE8[72];
+extern u8 lbl_1_data_51F30[92];
+extern u8 lbl_1_data_51F8C[100];
+extern u8 lbl_1_data_51FF0[88];
+extern u8 lbl_1_data_52048[92];
+extern u8 lbl_1_data_520A4[76];
+extern u8 lbl_1_data_520F0[96];
+extern u8 lbl_1_data_52150[80];
+extern u8 lbl_1_data_521A0[84];
+extern u8 lbl_1_data_521F4[92];
+extern u8 lbl_1_data_52250[80];
+extern u8 lbl_1_data_522A0[84];
+extern u8 lbl_1_data_522F4[76];
+extern u8 lbl_1_data_52340[80];
+extern u8 lbl_1_data_52390[156];
+extern u8 lbl_1_data_5242C[108];
+extern u8 lbl_1_data_52498[112];
+extern u8 lbl_1_data_52508[168];
+extern u8 lbl_1_data_525B0[204];
+extern u8 lbl_1_data_5267C[206];
+extern u8 lbl_1_data_5274C[52];
+extern u8 lbl_1_data_52780[52];
+extern u8 lbl_1_data_527B4[60];
+extern void *lbl_1_data_527F0[154];
+s32 lbl_1_data_505D0[10] = {
+    0x40042824, 0x40042aa4, 0x40042d70, 0x4004303c, 0x400422d8, 0x4004200c, 0x400425a4, 0x40041d40, 0x40041a74,
+    0x40043308
+};
+s16 lbl_1_data_505F8[24] = {
+    30, 86, 74, 86, 118, 86, 162, 86, 206, 86, 250, 86, 30, 131, 74, 131, 118, 131, 162, 131, 206, 131, 250, 131
+};
+u8 lbl_1_data_50628[32] = {
+    0, 233, 1, 10, 0, 0, 1, 4, 1, 15, 1, 0, 1, 8, 1, 14, 0, 0, 1, 10, 1, 18, 1, 9, 1, 0, 0, 255, 255, 255, 0, 0
+};
+u8 lbl_1_data_50648[172] = {
+    0, 223, 1, 4, 1, 14, 0, 254, 0, 252, 1, 13, 0, 255, 0, 0, 1, 15, 1, 3, 1, 4, 1, 14, 0, 0, 1, 4, 1, 15, 1, 0, 1,
+    8, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 244, 1, 0, 1, 14, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 233, 1, 10, 255, 255, 0, 0, 0, 222, 0, 252, 1, 9, 0, 38, 1, 15, 0,
+    0, 1, 16, 1, 14, 1, 0, 0, 0, 1, 15, 1, 3, 1, 4, 1, 14, 0, 0, 1, 4, 1, 15, 1, 0, 1, 8, 0, 4, 255, 255, 0, 0
+};
+u8 lbl_1_data_506F4[52] = {
+    0, 222, 0, 252, 1, 9, 0, 38, 1, 15, 0, 0, 1, 16, 1, 14, 1, 0, 0, 0, 1, 15, 1, 3, 1, 4, 1, 14, 0, 0, 1, 4, 1, 15,
+    1, 0, 1, 8, 0, 0, 1, 9, 1, 10, 1, 18, 0, 4, 255, 255, 0, 0
+};
+u8 lbl_1_data_50728[64] = {
+    0, 237, 1, 0, 0, 254, 1, 10, 1, 17, 1, 0, 1, 13, 1, 0, 0, 255, 0, 0, 0, 252, 0, 0, 1, 7, 1, 4, 1, 15, 1, 15, 1,
+    7, 1, 0, 0, 0, 1, 17, 1, 4, 1, 15, 0, 252, 1, 7, 1, 4, 1, 15, 1, 20, 0, 4, 255, 255, 0, 0, 0, 0, 0, 0
+};
+u8 lbl_1_data_50768[40] = {
+    0, 237, 1, 0, 0, 254, 1, 10, 1, 17, 1, 0, 1, 13, 1, 0, 0, 255, 0, 0, 1, 17, 1, 4, 1, 15, 0, 252, 1, 7, 1, 4, 1,
+    15, 1, 20, 0, 4, 255, 255
+};
+u8 lbl_1_data_50790[72] = {
+    0, 237, 1, 0, 0, 254, 1, 10, 1, 17, 1, 0, 1, 13, 1, 0, 0, 255, 0, 0, 1, 17, 1, 4, 1, 15, 0, 252, 1, 7, 1, 4, 1,
+    15, 1, 20, 0, 0, 0, 252, 1, 9, 0, 255, 0, 0, 1, 8, 1, 10, 1, 15, 1, 4, 1, 17, 0, 252, 1, 15, 1, 4, 1, 10, 1, 9,
+    0, 4, 255, 255, 0, 0
+};
+u8 lbl_1_data_507D8[76] = {
+    0, 244, 1, 10, 1, 16, 1, 13, 0, 0, 1, 8, 0, 252, 1, 19, 0, 0, 1, 17, 1, 4, 1, 15, 0, 252, 1, 7, 1, 4, 1, 15, 1,
+    20, 0, 0, 1, 4, 1, 9, 0, 254, 1, 13, 1, 0, 0, 252, 1, 14, 1, 0, 0, 255, 0, 0, 0, 252, 0, 0, 1, 7, 1, 4, 1, 15,
+    1, 15, 1, 7, 1, 0, 0, 4, 255, 255
+};
+u8 lbl_1_data_50824[60] = {
+    0, 232, 0, 252, 1, 19, 0, 0, 1, 17, 1, 4, 1, 15, 0, 252, 1, 7, 1, 4, 1, 15, 1, 20, 0, 0, 1, 4, 1, 9, 0, 254, 1,
+    13, 1, 0, 0, 252, 1, 14, 1, 0, 0, 255, 0, 0, 0, 252, 0, 0, 1, 7, 1, 10, 1, 15, 0, 4, 255, 255
+};
+u8 lbl_1_data_50860[80] = {
+    0, 242, 1, 10, 1, 10, 0, 255, 1, 0, 1, 9, 0, 0, 0, 253, 0, 252, 1, 15, 0, 0, 1, 4, 1, 14, 0, 0, 1, 9, 1, 10, 1,
+    18, 0, 0, 1, 7, 1, 0, 1, 14, 1, 14, 0, 0, 1, 7, 1, 4, 1, 6, 1, 0, 1, 7, 1, 20, 0, 0, 1, 15, 1, 10, 0, 0, 0, 253,
+    1, 13, 1, 0, 0, 252, 1, 6, 0, 4, 255, 255
+};
+u8 lbl_1_data_508B0[68] = {
+    0, 225, 0, 252, 1, 15, 1, 0, 0, 0, 0, 222, 0, 252, 1, 13, 0, 255, 1, 14, 0, 0, 1, 3, 0, 252, 1, 17, 1, 0, 0, 0,
+    0, 253, 1, 0, 1, 0, 1, 9, 0, 0, 1, 13, 1, 0, 1, 14, 1, 3, 1, 16, 1, 1, 1, 1, 1, 7, 1, 0, 0, 255, 0, 9, 255, 255,
+    0, 0
+};
+u8 lbl_1_data_508F4[60] = {
+    0, 225, 0, 252, 1, 14, 1, 15, 0, 253, 0, 252, 1, 7, 1, 7, 0, 0, 0, 231, 1, 4, 1, 1, 1, 0, 0, 0, 0, 252, 0, 253,
+    1, 4, 1, 7, 1, 4, 1, 15, 1, 20, 0, 0, 1, 2, 0, 252, 1, 4, 1, 9, 1, 0, 0, 255, 0, 9, 255, 255
+};
+u8 lbl_1_data_50930[48] = {
+    0, 238, 1, 11, 1, 4, 1, 9, 0, 0, 0, 252, 0, 253, 1, 4, 1, 7, 1, 4, 1, 15, 1, 20, 0, 0, 1, 2, 0, 252, 1, 4, 1, 9,
+    1, 0, 0, 255, 0, 9, 255, 255, 0, 0, 0, 0, 0, 0
+};
+u8 lbl_1_data_50960[56] = {
+    0, 227, 1, 4, 1, 15, 0, 0, 1, 1, 1, 10, 1, 13, 0, 0, 0, 220, 1, 17, 1, 2, 0, 0, 0, 252, 0, 253, 1, 4, 1, 7, 1,
+    4, 1, 15, 1, 20, 0, 0, 1, 2, 0, 252, 1, 4, 1, 9, 1, 0, 0, 255, 0, 9, 255, 255
+};
+u8 lbl_1_data_50998[60] = {
+    0, 235, 1, 10, 1, 18, 1, 0, 1, 13, 0, 0, 0, 227, 1, 4, 1, 15, 1, 15, 1, 0, 1, 13, 0, 0, 0, 252, 0, 253, 1, 4, 1,
+    7, 1, 4, 1, 15, 1, 20, 0, 0, 1, 2, 0, 252, 1, 4, 1, 9, 1, 0, 0, 255, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_509D4[100] = {
+    0, 232, 1, 10, 1, 13, 1, 0, 0, 0, 1, 0, 1, 19, 1, 11, 1, 0, 1, 13, 1, 4, 1, 0, 1, 9, 0, 254, 1, 0, 0, 0, 1, 18,
+    1, 4, 1, 7, 1, 7, 0, 0, 0, 253, 1, 0, 0, 0, 1, 2, 0, 252, 1, 4, 1, 9, 1, 0, 0, 255, 0, 0, 1, 4, 1, 9, 0, 0, 1,
+    9, 1, 0, 1, 19, 1, 15, 0, 0, 1, 11, 1, 13, 0, 252, 0, 254, 1, 15, 1, 4, 0, 254, 1, 0, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_50A38[160] = {
+    0, 232, 1, 10, 1, 13, 1, 0, 0, 0, 1, 0, 1, 19, 1, 11, 1, 0, 1, 13, 1, 4, 1, 0, 1, 9, 0, 254, 1, 0, 0, 0, 1, 18,
+    1, 4, 1, 7, 1, 7, 0, 0, 0, 253, 1, 0, 0, 0, 1, 2, 0, 252, 1, 4, 1, 9, 1, 0, 0, 255, 0, 0, 1, 4, 1, 9, 0, 0, 1,
+    9, 1, 0, 1, 19, 1, 15, 0, 0, 1, 11, 1, 13, 0, 252, 0, 254, 1, 15, 1, 4, 0, 254, 1, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 237, 1, 0, 0, 254, 1, 0, 1, 4, 1, 17, 1, 0, 0, 255, 0, 0, 0, 239, 1, 10, 1,
+    10, 1, 15, 1, 3, 0, 0, 0, 223, 1, 0, 0, 254, 0, 252, 1, 20, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_50AD8[112] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 1, 7, 1, 4, 1, 15, 1, 15, 1, 7, 1, 0, 0, 0, 0, 254, 1, 3, 0, 252, 1, 9, 0, 254, 1,
+    0, 0, 0, 1, 10, 1, 1, 0, 0, 1, 2, 1, 0, 1, 15, 1, 15, 1, 4, 1, 9, 1, 2, 0, 0, 1, 4, 1, 9, 1, 5, 1, 16, 1, 13, 1,
+    0, 0, 255, 0, 0, 1, 4, 1, 9, 0, 0, 1, 9, 1, 0, 1, 19, 1, 15, 0, 0, 1, 11, 1, 13, 0, 252, 0, 254, 1, 15, 1, 4, 0,
+    254, 1, 0, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_50B48[160] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 1, 7, 1, 4, 1, 15, 1, 15, 1, 7, 1, 0, 0, 0, 0, 254, 1, 3, 0, 252, 1, 9, 0, 254, 1,
+    0, 0, 0, 1, 10, 1, 1, 0, 0, 1, 2, 1, 0, 1, 15, 1, 15, 1, 4, 1, 9, 1, 2, 0, 0, 1, 4, 1, 9, 1, 5, 1, 16, 1, 13, 1,
+    0, 0, 255, 0, 0, 1, 4, 1, 9, 0, 0, 1, 9, 1, 0, 1, 19, 1, 15, 0, 0, 1, 11, 1, 13, 0, 252, 0, 254, 1, 15, 1, 4, 0,
+    254, 1, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 237, 1, 0, 0, 254, 1, 0, 1, 4, 1, 17, 1, 0, 0, 255, 0, 0, 0, 239, 1, 10,
+    1, 10, 1, 15, 1, 3, 0, 0, 0, 223, 1, 0, 0, 254, 0, 252, 1, 20, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_50BE8[144] = {
+    0, 233, 1, 10, 1, 18, 0, 3, 0, 0, 1, 1, 1, 10, 1, 13, 0, 0, 1, 14, 1, 10, 1, 8, 1, 0, 0, 0, 1, 15, 1, 4, 1, 8,
+    1, 0, 0, 3, 0, 0, 1, 4, 1, 15, 0, 38, 1, 14, 0, 0, 1, 0, 0, 252, 1, 14, 1, 4, 1, 0, 1, 13, 0, 0, 1, 15, 1, 10,
+    0, 0, 0, 255, 0, 252, 1, 21, 1, 21, 1, 7, 1, 0, 0, 0, 1, 14, 0, 254, 1, 10, 1, 16, 1, 15, 1, 14, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 252, 1, 9, 0, 255, 0, 0, 1, 8, 0, 252, 1, 9, 0, 252, 1, 2, 1, 0, 1,
+    13, 1, 14, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_50C78[164] = {
+    0, 233, 1, 10, 1, 18, 0, 3, 0, 0, 1, 1, 1, 10, 1, 13, 0, 0, 0, 252, 0, 0, 1, 11, 1, 0, 1, 13, 1, 4, 1, 10, 0,
+    255, 0, 0, 1, 10, 1, 1, 0, 0, 1, 15, 1, 4, 1, 8, 1, 0, 0, 3, 1, 17, 1, 4, 1, 15, 0, 252, 1, 7, 1, 4, 1, 15, 1,
+    20, 0, 0, 1, 18, 1, 4, 1, 7, 1, 7, 0, 0, 0, 255, 1, 0, 0, 254, 1, 13, 1, 0, 0, 252, 1, 14, 1, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 17, 1, 0, 1, 13, 1, 20, 0, 0, 1, 7, 1, 4, 1, 15, 1, 15, 1, 7, 1, 0, 0,
+    0, 1, 4, 1, 9, 0, 0, 1, 11, 1, 13, 0, 252, 0, 254, 1, 15, 1, 4, 0, 254, 1, 0, 0, 9, 255, 255
+};
+u8 lbl_1_data_50D1C[180] = {
+    0, 233, 1, 10, 1, 18, 0, 3, 0, 0, 1, 1, 1, 10, 1, 13, 0, 0, 0, 252, 0, 0, 1, 11, 1, 0, 1, 13, 1, 4, 1, 10, 0,
+    255, 0, 0, 1, 10, 1, 1, 0, 0, 1, 15, 1, 4, 1, 8, 1, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 227, 1, 20, 1, 11, 1, 0, 1, 13, 0, 0, 0, 237, 1, 0, 0, 254, 1, 10, 1, 17, 1, 0, 1,
+    13, 1, 20, 0, 0, 1, 4, 1, 14, 0, 0, 1, 0, 0, 252, 1, 14, 1, 4, 1, 0, 1, 13, 0, 0, 1, 15, 1, 10, 0, 0, 1, 16, 1,
+    14, 1, 0, 0, 9, 255, 255
+};
+u8 lbl_1_data_50DD0[188] = {
+    0, 233, 1, 10, 1, 18, 0, 3, 0, 0, 1, 1, 1, 10, 1, 13, 0, 0, 0, 252, 0, 0, 1, 11, 1, 0, 1, 13, 1, 4, 1, 10, 0,
+    255, 0, 0, 1, 10, 1, 1, 0, 0, 1, 15, 1, 4, 1, 8, 1, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 1, 15, 1, 3, 1, 0, 0, 0, 0, 227, 1, 20, 1, 11, 1, 0, 1, 13, 0, 0, 0, 237, 1, 0, 0, 254,
+    1, 10, 1, 17, 1, 0, 1, 13, 1, 20, 0, 0, 1, 2, 0, 252, 1, 16, 1, 2, 1, 0, 0, 0, 1, 4, 1, 14, 0, 0, 1, 17, 1, 4,
+    1, 14, 1, 4, 0, 253, 1, 7, 1, 0, 0, 9, 255, 255
+};
+u8 lbl_1_data_50E8C[94] = {
+    0, 237, 1, 0, 0, 254, 1, 10, 1, 17, 1, 0, 1, 13, 1, 20, 0, 0, 1, 13, 0, 252, 1, 15, 1, 0, 0, 0, 1, 18, 1, 3, 1,
+    4, 1, 7, 1, 0, 0, 0, 1, 4, 1, 9, 0, 0, 1, 3, 1, 10, 1, 14, 1, 11, 1, 4, 1, 15, 0, 252, 1, 7, 0, 0, 1, 3, 0, 252,
+    1, 14, 0, 0, 1, 4, 1, 9, 0, 254, 1, 13, 1, 0, 0, 252, 1, 14, 1, 0, 0, 255, 0, 9, 255, 255
+};
+u8 lbl_1_data_50EEC[60] = {
+    0, 238, 1, 11, 1, 13, 0, 252, 1, 20, 0, 0, 0, 227, 1, 4, 1, 15, 1, 15, 1, 0, 1, 13, 0, 0, 0, 252, 0, 253, 1, 4,
+    1, 7, 1, 4, 1, 15, 1, 20, 0, 0, 1, 2, 0, 252, 1, 4, 1, 9, 1, 0, 0, 255, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_50F28[56] = {
+    0, 235, 1, 16, 1, 14, 1, 3, 0, 0, 0, 227, 1, 4, 1, 15, 1, 15, 1, 0, 1, 13, 0, 0, 0, 252, 0, 253, 1, 4, 1, 7, 1,
+    4, 1, 15, 1, 20, 0, 0, 1, 2, 0, 252, 1, 4, 1, 9, 1, 0, 0, 255, 0, 9, 255, 255
+};
+u8 lbl_1_data_50F60[56] = {
+    0, 227, 1, 10, 1, 15, 0, 0, 0, 227, 1, 4, 1, 15, 1, 15, 1, 0, 1, 13, 0, 0, 0, 252, 0, 253, 1, 4, 1, 7, 1, 4, 1,
+    15, 1, 20, 0, 0, 1, 2, 0, 252, 1, 4, 1, 9, 1, 0, 0, 255, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_50F98[52] = {
+    0, 239, 1, 10, 1, 16, 1, 2, 1, 3, 0, 0, 1, 10, 1, 16, 1, 15, 0, 0, 0, 252, 0, 253, 1, 4, 1, 7, 1, 4, 1, 15, 1,
+    20, 0, 0, 1, 2, 0, 252, 1, 4, 1, 9, 1, 0, 0, 255, 0, 9, 255, 255
+};
+u8 lbl_1_data_50FCC[44] = {
+    0, 221, 1, 16, 1, 9, 1, 15, 0, 0, 0, 252, 0, 253, 1, 4, 1, 7, 1, 4, 1, 15, 1, 20, 0, 0, 1, 2, 0, 252, 1, 4, 1,
+    9, 1, 0, 0, 255, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_50FF8[56] = {
+    0, 226, 1, 10, 1, 10, 0, 255, 0, 0, 0, 228, 0, 225, 0, 0, 0, 227, 1, 15, 1, 13, 0, 0, 0, 252, 0, 253, 1, 4, 1,
+    7, 1, 4, 1, 15, 1, 20, 0, 0, 1, 2, 0, 252, 1, 4, 1, 9, 1, 0, 0, 255, 0, 9, 255, 255
+};
+u8 lbl_1_data_51030[36] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 226, 0, 255, 0, 0, 0, 221, 0, 205, 0, 221, 0, 0, 0, 227, 1, 15, 1,
+    13, 0, 9, 255, 255
+};
+u8 lbl_1_data_51054[44] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 225, 1, 4, 1, 13, 1, 14, 1, 15, 0, 253, 0, 252, 1, 7, 1, 7, 0, 0,
+    0, 227, 1, 15, 1, 13, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_51080[40] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 239, 0, 252, 0, 253, 1, 7, 1, 0, 0, 0, 0, 238, 1, 0, 1, 15, 1, 15,
+    1, 0, 1, 13, 0, 9, 255, 255
+};
+u8 lbl_1_data_510A8[36] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 237, 0, 221, 0, 228, 0, 0, 0, 227, 1, 4, 1, 15, 1, 15, 1, 0, 1, 13,
+    0, 9, 255, 255
+};
+u8 lbl_1_data_510CC[36] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 222, 1, 7, 1, 16, 1, 15, 0, 254, 1, 3, 0, 0, 0, 227, 1, 15, 1, 13,
+    0, 9, 255, 255
+};
+u8 lbl_1_data_510F0[40] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 237, 0, 252, 1, 7, 1, 7, 1, 20, 0, 0, 0, 227, 1, 4, 1, 15, 1, 15,
+    1, 0, 1, 13, 0, 9, 255, 255
+};
+u8 lbl_1_data_51118[40] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 235, 1, 4, 1, 9, 0, 254, 1, 3, 0, 0, 0, 227, 1, 4, 1, 15, 1, 15, 1,
+    0, 1, 13, 0, 9, 255, 255
+};
+u8 lbl_1_data_51140[40] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 235, 1, 16, 1, 7, 1, 7, 0, 0, 0, 227, 1, 4, 1, 15, 1, 15, 1, 0, 1,
+    13, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_51168[32] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 237, 1, 0, 1, 1, 1, 4, 1, 9, 1, 0, 0, 255, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_51188[40] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 226, 1, 10, 1, 7, 0, 255, 0, 0, 0, 226, 1, 7, 1, 10, 1, 17, 1, 0,
+    1, 13, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_511B0[60] = {
+    0, 221, 0, 252, 1, 13, 1, 0, 1, 3, 0, 252, 1, 9, 0, 255, 0, 0, 0, 222, 1, 15, 1, 3, 0, 0, 0, 252, 0, 253, 1, 4,
+    1, 7, 1, 4, 1, 15, 1, 20, 0, 0, 1, 2, 0, 252, 1, 4, 1, 9, 1, 0, 0, 255, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_511EC[60] = {
+    0, 238, 1, 11, 1, 4, 0, 255, 1, 0, 1, 13, 0, 0, 0, 222, 0, 252, 1, 15, 0, 254, 1, 3, 0, 0, 0, 252, 0, 253, 1, 4,
+    1, 7, 1, 4, 1, 15, 1, 20, 0, 0, 1, 2, 0, 252, 1, 4, 1, 9, 1, 0, 0, 255, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_51228[36] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 235, 1, 4, 1, 17, 1, 10, 1, 15, 0, 0, 0, 232, 0, 252, 1, 9, 0, 9,
+    255, 255, 0, 0
+};
+u8 lbl_1_data_5124C[60] = {
+    0, 227, 0, 255, 0, 0, 0, 204, 1, 14, 1, 15, 0, 0, 0, 238, 1, 7, 1, 4, 0, 255, 1, 0, 0, 0, 0, 252, 0, 253, 1, 4,
+    1, 7, 1, 4, 1, 15, 1, 20, 0, 0, 1, 2, 0, 252, 1, 4, 1, 9, 1, 0, 0, 255, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_51288[60] = {
+    0, 239, 0, 252, 0, 254, 1, 6, 1, 7, 1, 0, 0, 0, 0, 237, 1, 16, 1, 9, 1, 9, 1, 0, 1, 13, 0, 0, 0, 252, 0, 253, 1,
+    4, 1, 7, 1, 4, 1, 15, 1, 20, 0, 0, 1, 2, 0, 252, 1, 4, 1, 9, 1, 0, 0, 255, 0, 9, 255, 255
+};
+u8 lbl_1_data_512C4[54] = {
+    0, 221, 1, 13, 1, 0, 0, 252, 1, 6, 1, 16, 1, 11, 0, 0, 0, 223, 0, 235, 0, 0, 0, 252, 0, 253, 1, 4, 1, 7, 1, 4,
+    1, 15, 1, 20, 0, 0, 1, 2, 0, 252, 1, 4, 1, 9, 1, 0, 0, 255, 0, 9, 255, 255
+};
+u8 lbl_1_data_512FC[38] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 231, 0, 252, 1, 14, 1, 0, 1, 13, 0, 0, 0, 221, 1, 0, 0, 252, 1, 8,
+    0, 0, 0, 9, 255, 255
+};
+u8 lbl_1_data_51324[60] = {
+    0, 239, 1, 13, 0, 252, 1, 14, 1, 3, 0, 0, 0, 239, 0, 252, 1, 7, 1, 6, 0, 0, 0, 252, 0, 253, 1, 4, 1, 7, 1, 4, 1,
+    15, 1, 20, 0, 0, 1, 2, 0, 252, 1, 4, 1, 9, 1, 0, 0, 255, 0, 9, 255, 255, 0, 0, 0, 0, 0, 0
+};
+u8 lbl_1_data_51360[48] = {
+    0, 221, 1, 7, 1, 10, 0, 254, 1, 6, 1, 0, 1, 13, 0, 0, 0, 252, 0, 253, 1, 4, 1, 7, 1, 4, 1, 15, 1, 20, 0, 0, 1,
+    2, 0, 252, 1, 4, 1, 9, 1, 0, 0, 255, 0, 9, 255, 255
+};
+u8 lbl_1_data_51390[40] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 226, 1, 10, 1, 10, 0, 255, 0, 0, 0, 222, 0, 252, 1, 15, 0, 254, 1,
+    3, 1, 0, 1, 13, 0, 9, 255, 255
+};
+u8 lbl_1_data_513B8[40] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 226, 1, 13, 1, 15, 0, 0, 0, 222, 0, 252, 1, 15, 0, 254, 1, 3, 1, 0,
+    1, 13, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_513E0[40] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 226, 0, 255, 0, 0, 0, 231, 1, 10, 1, 18, 0, 0, 0, 235, 1, 4, 1, 15,
+    0, 254, 1, 3, 0, 9, 255, 255
+};
+u8 lbl_1_data_51408[40] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 226, 1, 13, 1, 10, 1, 16, 1, 9, 0, 255, 0, 253, 0, 252, 1, 7, 1, 7,
+    0, 0, 0, 235, 0, 9, 255, 255
+};
+u8 lbl_1_data_51430[40] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 238, 0, 252, 1, 1, 1, 0, 0, 0, 0, 235, 1, 4, 1, 15, 0, 254, 1, 3,
+    0, 9, 255, 255, 0, 0, 0, 0
+};
+u8 lbl_1_data_51458[40] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 238, 1, 15, 1, 13, 0, 0, 0, 225, 1, 4, 1, 9, 1, 4, 1, 14, 1, 3, 1,
+    0, 1, 13, 0, 9, 255, 255
+};
+u8 lbl_1_data_51480[44] = {
+    0, 223, 1, 13, 0, 4, 0, 230, 0, 0, 0, 252, 0, 253, 1, 4, 1, 7, 1, 4, 1, 15, 1, 20, 0, 0, 1, 2, 0, 252, 1, 4, 1,
+    9, 1, 0, 0, 255, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_514AC[38] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 226, 0, 255, 0, 0, 0, 235, 1, 4, 0, 254, 1, 6, 1, 10, 1, 1, 1, 1,
+    0, 0, 0, 9, 255, 255
+};
+u8 lbl_1_data_514D4[38] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 226, 0, 255, 0, 0, 0, 223, 1, 0, 1, 7, 1, 4, 1, 17, 1, 0, 1, 13, 1,
+    20, 0, 9, 255, 255
+};
+u8 lbl_1_data_514FC[38] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 226, 0, 255, 0, 0, 0, 237, 1, 0, 1, 1, 1, 7, 1, 0, 1, 19, 1, 0, 1,
+    14, 0, 9, 255, 255
+};
+u8 lbl_1_data_51524[28] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 231, 1, 16, 0, 254, 1, 6, 1, 20, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_51540[48] = {
+    0, 221, 0, 252, 1, 15, 1, 15, 1, 7, 1, 0, 1, 13, 0, 0, 0, 252, 0, 253, 1, 4, 1, 7, 1, 4, 1, 15, 1, 20, 0, 0, 1,
+    2, 0, 252, 1, 4, 1, 9, 1, 0, 0, 255, 0, 9, 255, 255
+};
+u8 lbl_1_data_51570[36] = {
+    0, 233, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 235, 1, 10, 1, 6, 1, 0, 1, 13, 0, 0, 0, 225, 0, 252, 0, 254, 1, 0,
+    0, 9, 255, 255
+};
+u8 lbl_1_data_51594[140] = {
+    0, 233, 1, 10, 1, 18, 0, 3, 0, 0, 0, 253, 1, 16, 1, 20, 0, 0, 1, 4, 1, 15, 1, 0, 1, 8, 1, 14, 0, 0, 1, 1, 1, 10,
+    1, 13, 0, 0, 0, 252, 0, 0, 1, 7, 1, 4, 1, 15, 1, 15, 1, 7, 1, 0, 0, 0, 1, 7, 1, 0, 1, 14, 1, 14, 0, 0, 0, 255,
+    1, 16, 1, 13, 1, 4, 1, 9, 1, 2, 0, 0, 1, 9, 1, 0, 1, 19, 1, 15, 0, 0, 1, 15, 1, 13, 1, 4, 1, 11, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 15, 1, 10, 0, 0, 1, 15, 1, 3, 1, 0, 0, 0, 0, 238, 1, 3, 1, 10, 1, 11, 0, 9,
+    255, 255
+};
+u8 lbl_1_data_51620[180] = {
+    0, 233, 1, 10, 1, 18, 0, 3, 0, 0, 1, 1, 1, 10, 1, 13, 0, 0, 0, 252, 0, 0, 1, 11, 1, 0, 1, 13, 1, 4, 1, 10, 0,
+    255, 0, 0, 1, 10, 1, 1, 0, 0, 1, 15, 1, 4, 1, 8, 1, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 1, 11, 1, 13, 1, 10, 1, 15, 1, 0, 0, 254, 1, 15, 1, 0, 0, 255, 0, 0, 0, 252, 1, 2, 0,
+    252, 1, 4, 1, 9, 1, 14, 1, 15, 0, 0, 0, 221, 1, 13, 1, 10, 1, 6, 1, 0, 1, 9, 0, 0, 0, 233, 0, 252, 1, 4, 1, 7,
+    1, 14, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_516D4[60] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 235, 0, 234, 0, 242, 0, 224, 0, 237, 0, 228, 0, 233, 0, 9, 255, 255
+};
+u8 lbl_1_data_51710[68] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 235, 0, 234, 0, 242, 0, 224, 0, 237, 0, 228, 0, 233, 0, 0, 0, 223, 0, 243, 0, 9, 255,
+    255, 0, 0
+};
+u8 lbl_1_data_51754[76] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 235, 0, 234, 0, 242, 0, 224, 0, 237, 0, 228, 0, 233, 0, 0, 0, 238, 1, 11, 1, 0, 0,
+    254, 1, 4, 0, 252, 1, 7, 0, 9, 255, 255
+};
+u8 lbl_1_data_517A0[80] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 221, 0, 252, 1, 15, 0, 60, 1, 14, 1, 3, 1, 4, 1, 9, 1, 4, 1, 9, 1, 2, 0, 0, 0, 239,
+    1, 10, 1, 18, 1, 0, 1, 7, 0, 9, 255, 255
+};
+u8 lbl_1_data_517F0[88] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 231, 1, 0, 1, 2, 1, 0, 1, 9, 0, 255, 1, 14, 0, 0, 1, 10, 1, 1, 0, 0, 0, 221, 0, 252,
+    1, 14, 1, 0, 0, 253, 0, 252, 1, 7, 1, 7, 0, 9, 255, 255, 0, 0, 0, 0
+};
+u8 lbl_1_data_51848[88] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 222, 1, 3, 1, 10, 0, 254, 1, 10, 1, 7, 0, 252, 1, 15, 1, 0, 0, 0, 0, 238, 1, 11, 1,
+    10, 1, 9, 1, 2, 1, 0, 0, 0, 0, 222, 0, 252, 1, 6, 1, 0, 0, 9, 255, 255
+};
+u8 lbl_1_data_518A0[88] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 228, 1, 9, 1, 17, 1, 4, 1, 9, 0, 254, 1, 4, 0, 253, 1, 7, 1, 0, 0, 0, 0, 222, 1, 3,
+    1, 10, 0, 254, 1, 10, 1, 7, 0, 252, 1, 15, 1, 0, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_518F8[76] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 225, 0, 252, 1, 9, 0, 254, 1, 20, 0, 0, 0, 225, 1, 13, 0, 252, 1, 2, 1, 13, 0, 252,
+    1, 9, 0, 254, 1, 0, 0, 9, 255, 255
+};
+u8 lbl_1_data_51944[84] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 221, 1, 10, 1, 10, 1, 14, 1, 15, 1, 0, 1, 13, 0, 0, 0, 238, 1, 16, 1, 11, 1, 11, 1,
+    7, 1, 0, 1, 8, 1, 0, 1, 9, 1, 15, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_51998[92] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 239, 1, 3, 1, 0, 0, 0, 0, 238, 1, 0, 0, 254, 1, 13, 1, 0, 1, 15, 1, 14, 0, 0, 1, 10,
+    1, 1, 0, 0, 0, 227, 1, 4, 1, 15, 1, 15, 1, 4, 1, 9, 1, 2, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_519F4[92] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 239, 1, 3, 1, 0, 0, 0, 0, 238, 1, 0, 0, 254, 1, 13, 1, 0, 1, 15, 1, 14, 0, 0, 1, 10,
+    1, 1, 0, 0, 0, 223, 1, 0, 1, 1, 1, 0, 1, 9, 1, 14, 1, 0, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_51A50[92] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 239, 1, 3, 1, 0, 0, 0, 0, 238, 1, 0, 0, 254, 1, 13, 1, 0, 1, 15, 1, 14, 0, 0, 1, 10,
+    1, 1, 0, 0, 0, 235, 1, 4, 1, 15, 0, 254, 1, 3, 1, 4, 1, 9, 1, 2, 0, 9, 255, 255
+};
+u8 lbl_1_data_51AAC[76] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 223, 1, 4, 1, 14, 0, 254, 1, 10, 1, 16, 1, 9, 1, 15, 0, 0, 0, 222, 1, 10, 1, 16, 1,
+    11, 1, 10, 1, 9, 0, 9, 255, 255
+};
+u8 lbl_1_data_51AF8[72] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 233, 0, 252, 1, 4, 1, 7, 0, 0, 0, 222, 0, 252, 1, 13, 1, 0, 0, 0, 0, 238, 1, 0, 1,
+    15, 0, 9, 255, 255
+};
+u8 lbl_1_data_51B40[72] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 227, 1, 0, 0, 252, 1, 13, 1, 15, 0, 0, 0, 235, 1, 0, 1, 9, 0, 255, 0, 252, 1, 9, 1,
+    15, 0, 9, 255, 255
+};
+u8 lbl_1_data_51B88[68] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 226, 1, 4, 0, 252, 1, 9, 1, 15, 0, 0, 0, 221, 1, 0, 0, 252, 1, 13, 0, 9, 255, 255, 0,
+    0
+};
+u8 lbl_1_data_51BCC[70] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 222, 1, 3, 1, 4, 0, 254, 0, 0, 0, 227, 0, 252, 1, 9, 0, 255, 0, 253, 0, 252, 1, 2, 0,
+    9, 255, 255
+};
+u8 lbl_1_data_51C14[62] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 222, 1, 10, 1, 8, 1, 11, 1, 13, 1, 0, 1, 14, 1, 14, 0, 9, 255, 255
+};
+u8 lbl_1_data_51C54[68] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 235, 0, 252, 1, 4, 1, 9, 1, 6, 1, 4, 1, 7, 1, 7, 1, 0, 1, 13, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_51C98[88] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 228, 1, 9, 1, 14, 1, 11, 1, 4, 1, 13, 0, 252, 1, 15, 1, 4, 1, 10, 1, 9, 0, 0, 0, 232,
+    1, 0, 0, 255, 1, 4, 0, 254, 1, 4, 1, 9, 1, 0, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_51CF0[56] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 222, 0, 252, 1, 9, 0, 255, 1, 20, 0, 9, 255, 255
+};
+u8 lbl_1_data_51D28[76] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 237, 1, 10, 1, 10, 1, 6, 1, 4, 1, 0, 0, 38, 1, 14, 0, 0, 0, 222, 1, 3, 0, 252, 1, 13,
+    1, 8, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_51D74[76] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 221, 0, 252, 1, 15, 1, 15, 1, 4, 1, 9, 1, 2, 0, 0, 0, 242, 1, 0, 1, 4, 1, 2, 1, 3, 1,
+    15, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_51DC0[80] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 221, 0, 252, 1, 15, 1, 15, 1, 4, 1, 9, 1, 2, 0, 0, 0, 242, 1, 0, 1, 4, 1, 2, 1, 3, 1,
+    15, 0, 0, 0, 205, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_51E10[72] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 220, 1, 9, 1, 6, 1, 7, 1, 0, 0, 0, 0, 242, 1, 0, 1, 4, 1, 2, 1, 3, 1, 15, 0, 9, 255,
+    255, 0, 0
+};
+u8 lbl_1_data_51E58[76] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 220, 1, 9, 1, 6, 1, 7, 1, 0, 0, 0, 0, 242, 1, 0, 1, 4, 1, 2, 1, 3, 1, 15, 0, 0, 0,
+    205, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_51EA4[68] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 225, 1, 10, 0, 254, 1, 16, 1, 14, 0, 0, 0, 238, 1, 15, 1, 10, 1, 9, 1, 0, 0, 9, 255,
+    255
+};
+u8 lbl_1_data_51EE8[72] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 225, 1, 10, 0, 254, 1, 16, 1, 14, 0, 0, 0, 238, 1, 15, 1, 10, 1, 9, 1, 0, 0, 0, 0,
+    205, 0, 9, 255, 255
+};
+u8 lbl_1_data_51F30[92] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 222, 1, 10, 1, 9, 0, 254, 1, 0, 1, 9, 1, 15, 1, 13, 0, 252, 1, 15, 1, 4, 1, 10, 1, 9,
+    0, 0, 0, 224, 0, 252, 1, 13, 1, 11, 1, 7, 1, 16, 1, 2, 1, 14, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_51F8C[100] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 222, 1, 10, 1, 9, 0, 254, 1, 0, 1, 9, 1, 15, 1, 13, 0, 252, 1, 15, 1, 4, 1, 10, 1, 9,
+    0, 0, 0, 224, 0, 252, 1, 13, 1, 11, 1, 7, 1, 16, 1, 2, 1, 14, 0, 0, 0, 205, 0, 9, 255, 255, 0, 0, 0, 0, 0, 0
+};
+u8 lbl_1_data_51FF0[88] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 232, 1, 16, 1, 7, 1, 15, 1, 4, 0, 60, 0, 254, 1, 10, 1, 7, 1, 10, 1, 13, 0, 0, 0,
+    238, 1, 11, 1, 4, 1, 9, 0, 0, 0, 221, 0, 252, 1, 7, 1, 7, 0, 9, 255, 255
+};
+u8 lbl_1_data_52048[92] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 232, 1, 16, 1, 7, 1, 15, 1, 4, 0, 60, 0, 254, 1, 10, 1, 7, 1, 10, 1, 13, 0, 0, 0,
+    238, 1, 11, 1, 4, 1, 9, 0, 0, 0, 221, 0, 252, 1, 7, 1, 7, 0, 0, 0, 205, 0, 9, 255, 255
+};
+u8 lbl_1_data_520A4[76] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 235, 1, 14, 1, 20, 0, 254, 1, 3, 1, 4, 0, 254, 0, 0, 0, 226, 1, 10, 1, 2, 1, 2, 1, 7,
+    1, 0, 1, 14, 0, 9, 255, 255
+};
+u8 lbl_1_data_520F0[96] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 238, 1, 16, 1, 11, 1, 0, 1, 13, 0, 0, 0, 237, 1, 10, 1, 8, 0, 252, 1, 9, 0, 254, 1,
+    0, 0, 0, 0, 233, 1, 0, 0, 254, 1, 6, 1, 7, 0, 252, 0, 254, 1, 0, 0, 9, 255, 255, 0, 0, 0, 0, 0, 0
+};
+u8 lbl_1_data_52150[80] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 237, 1, 0, 0, 254, 1, 10, 1, 17, 1, 0, 1, 13, 1, 20, 0, 0, 0, 233, 1, 0, 0, 254, 1,
+    6, 1, 7, 0, 252, 0, 254, 1, 0, 0, 9, 255, 255
+};
+u8 lbl_1_data_521A0[84] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 220, 1, 9, 1, 15, 1, 4, 0, 60, 1, 14, 1, 7, 1, 10, 1, 15, 1, 3, 0, 0, 0, 233, 1, 0,
+    0, 254, 1, 6, 1, 7, 0, 252, 0, 254, 1, 0, 0, 9, 255, 255
+};
+u8 lbl_1_data_521F4[92] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 220, 1, 9, 1, 15, 1, 4, 0, 60, 1, 4, 1, 9, 1, 5, 1, 16, 1, 13, 1, 20, 0, 0, 0, 233,
+    1, 0, 0, 254, 1, 6, 1, 7, 0, 252, 0, 254, 1, 0, 0, 9, 255, 255, 0, 0, 0, 0, 0, 0
+};
+u8 lbl_1_data_52250[80] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 235, 1, 13, 1, 4, 1, 9, 0, 254, 1, 0, 0, 38, 1, 14, 0, 0, 0, 233, 1, 0, 0, 254, 1, 6,
+    1, 7, 0, 252, 0, 254, 1, 0, 0, 9, 255, 255
+};
+u8 lbl_1_data_522A0[84] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 239, 1, 10, 1, 16, 1, 13, 1, 8, 0, 252, 1, 7, 1, 4, 1, 9, 1, 0, 0, 0, 0, 233, 1, 0,
+    0, 254, 1, 6, 1, 7, 0, 252, 0, 254, 1, 0, 0, 9, 255, 255
+};
+u8 lbl_1_data_522F4[76] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 226, 0, 252, 1, 8, 0, 253, 1, 7, 1, 0, 1, 13, 0, 38, 1, 14, 0, 0, 0, 237, 1, 4, 1, 9,
+    1, 2, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_52340[80] = {
+    0, 234, 1, 3, 0, 3, 0, 0, 1, 4, 1, 9, 1, 14, 1, 4, 0, 255, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 1, 13, 1, 0, 0, 38, 1,
+    14, 0, 0, 0, 252, 0, 0, 0, 226, 0, 252, 1, 8, 0, 253, 1, 7, 1, 0, 1, 13, 0, 38, 1, 14, 0, 0, 0, 239, 1, 4, 0,
+    254, 1, 6, 1, 0, 1, 15, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_52390[156] = {
+    0, 237, 1, 0, 0, 252, 0, 255, 0, 0, 0, 220, 1, 9, 1, 9, 1, 4, 1, 0, 0, 38, 1, 14, 0, 0, 1, 15, 1, 3, 1, 0, 1,
+    10, 1, 13, 1, 0, 1, 8, 0, 0, 0, 252, 1, 9, 0, 255, 0, 0, 1, 7, 1, 0, 0, 252, 1, 13, 1, 9, 1, 0, 0, 255, 0, 0, 1,
+    3, 1, 10, 1, 18, 0, 0, 1, 15, 1, 10, 0, 0, 1, 15, 1, 3, 1, 13, 1, 10, 1, 18, 0, 0, 0, 252, 0, 0, 0, 253, 0, 252,
+    1, 7, 1, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 18, 1, 4, 1, 15, 1, 3, 0, 0, 0, 252, 0, 0, 1, 7, 1, 10, 1, 15, 0,
+    0, 1, 10, 1, 1, 0, 0, 1, 14, 1, 11, 1, 4, 1, 9, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_5242C[108] = {
+    0, 231, 1, 10, 1, 10, 1, 6, 1, 0, 0, 255, 0, 0, 0, 252, 1, 15, 0, 0, 0, 238, 0, 252, 1, 13, 0, 252, 1, 3, 0, 38,
+    1, 14, 0, 0, 1, 11, 1, 3, 1, 10, 1, 15, 1, 10, 1, 14, 0, 0, 0, 252, 1, 9, 0, 255, 0, 0, 0, 253, 1, 0, 0, 254, 0,
+    252, 1, 8, 1, 0, 0, 0, 0, 252, 0, 0, 0, 222, 1, 10, 1, 9, 1, 14, 1, 4, 1, 14, 1, 15, 1, 0, 1, 9, 0, 254, 1, 20,
+    0, 0, 0, 207, 0, 0, 0, 9, 255, 255
+};
+u8 lbl_1_data_52498[112] = {
+    0, 231, 1, 10, 1, 10, 1, 6, 1, 0, 0, 255, 0, 0, 0, 252, 1, 15, 0, 0, 0, 238, 0, 252, 1, 13, 0, 252, 1, 3, 0, 38,
+    1, 14, 0, 0, 1, 11, 1, 3, 1, 10, 1, 15, 1, 10, 1, 14, 0, 0, 0, 252, 1, 9, 0, 255, 0, 0, 0, 253, 1, 0, 0, 254, 0,
+    252, 1, 8, 1, 0, 0, 0, 0, 252, 0, 0, 0, 222, 1, 10, 1, 9, 1, 14, 1, 4, 1, 14, 1, 15, 1, 0, 1, 9, 0, 254, 1, 20,
+    0, 0, 0, 207, 0, 0, 0, 9, 255, 255, 0, 0, 0, 0
+};
+u8 lbl_1_data_52508[168] = {
+    0, 231, 1, 10, 1, 10, 1, 6, 1, 0, 0, 255, 0, 0, 0, 252, 1, 15, 0, 0, 1, 15, 1, 3, 1, 0, 0, 0, 0, 254, 1, 10, 1,
+    8, 1, 8, 1, 0, 1, 8, 1, 10, 1, 13, 0, 252, 1, 15, 1, 4, 1, 17, 1, 0, 0, 0, 1, 3, 1, 10, 1, 8, 1, 0, 0, 0, 1, 13,
+    1, 16, 1, 9, 0, 0, 0, 253, 0, 252, 1, 7, 1, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 252, 1, 9, 0, 255, 0, 0, 0, 253, 1, 0, 0, 254, 0, 252, 1, 8, 1, 0, 0, 0, 0,
+    252, 1, 9, 0, 0, 0, 228, 1, 9, 1, 15, 1, 4, 1, 8, 1, 4, 0, 255, 0, 252, 1, 15, 1, 10, 1, 13, 0, 9, 255, 255
+};
+u8 lbl_1_data_525B0[204] = {
+    0, 233, 1, 10, 1, 18, 0, 3, 0, 0, 1, 1, 1, 10, 1, 13, 0, 0, 0, 252, 0, 0, 1, 11, 1, 0, 1, 13, 1, 4, 1, 10, 0,
+    255, 0, 0, 1, 10, 1, 1, 0, 0, 1, 15, 1, 4, 1, 8, 1, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 0, 252, 1, 8, 1, 8, 1, 0, 0, 255, 0, 0, 1, 1, 1, 4, 1, 9, 1, 2, 1, 0, 1, 13, 1,
+    14, 0, 0, 0, 252, 1, 9, 0, 255, 0, 0, 0, 253, 1, 13, 1, 16, 1, 4, 1, 14, 1, 0, 1, 14, 0, 0, 1, 18, 1, 4, 1, 7,
+    1, 7, 0, 0, 1, 3, 1, 0, 0, 252, 1, 7, 0, 0, 1, 1, 0, 252, 1, 14, 1, 15, 1, 0, 1, 13, 0, 9, 255, 255
+};
+u8 lbl_1_data_5267C[206] = {
+    0, 233, 1, 10, 1, 18, 0, 3, 0, 0, 1, 1, 1, 10, 1, 13, 0, 0, 0, 252, 0, 0, 1, 11, 1, 0, 1, 13, 1, 4, 1, 10, 0,
+    255, 0, 0, 1, 10, 1, 1, 0, 0, 1, 15, 1, 4, 1, 8, 1, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 7, 0, 0, 1, 9, 1, 10, 0, 0, 1, 11, 0, 252, 1, 4, 1, 9, 0, 0, 1, 1,
+    1, 13, 1, 10, 1, 8, 0, 0, 1, 5, 0, 252, 1, 8, 1, 8, 1, 0, 0, 255, 0, 0, 1, 1, 1, 4, 1, 9, 1, 2, 1, 0, 1, 13, 1,
+    14, 0, 0, 0, 252, 1, 9, 0, 255, 0, 0, 0, 253, 1, 13, 1, 16, 1, 4, 1, 14, 1, 0, 1, 14, 0, 9, 255, 255
+};
+u8 lbl_1_data_5274C[52] = {
+    0, 239, 1, 4, 1, 8, 1, 4, 0, 255, 1, 4, 1, 15, 1, 20, 0, 0, 1, 3, 0, 252, 1, 14, 0, 0, 0, 253, 1, 0, 1, 0, 1, 9,
+    0, 0, 0, 254, 1, 16, 1, 13, 1, 0, 0, 255, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_52780[52] = {
+    0, 231, 0, 252, 1, 21, 1, 4, 1, 9, 1, 0, 1, 14, 1, 14, 0, 0, 1, 3, 0, 252, 1, 14, 0, 0, 0, 253, 1, 0, 1, 0, 1,
+    9, 0, 0, 0, 254, 1, 16, 1, 13, 1, 0, 0, 255, 0, 9, 255, 255, 0, 0
+};
+u8 lbl_1_data_527B4[60] = {
+    0, 231, 1, 10, 1, 17, 1, 0, 1, 14, 1, 4, 0, 254, 1, 6, 1, 9, 1, 0, 1, 14, 1, 14, 0, 0, 1, 3, 0, 252, 1, 14, 0,
+    0, 0, 253, 1, 0, 1, 0, 1, 9, 0, 0, 0, 254, 1, 16, 1, 13, 1, 0, 0, 255, 0, 9, 255, 255, 0, 0
+};
+#pragma pool_data off
+void *lbl_1_data_527F0[154] = {
+    (void *)0xf4010a, (void *)0x1100026, (void *)0x1110100, (void *)0x10d, (void *)0x10000fe, (void *)0x10a0111,
+    (void *)0x100010d, (void *)0x10000ff, (void *)0xfc, (void *)0x107, (void *)0x104010f, (void *)0x10f0107,
+    (void *)0x1000000, (void *)0x1110104, (void *)0x10f00fc, (void *)0x1070104, (void *)0x10f0114, (void *)0x4ffff,
+    (void *)&lbl_1_data_50728, (void *)&lbl_1_data_50768, (void *)&lbl_1_data_50790, (void *)&lbl_1_data_507D8,
+    (void *)&lbl_1_data_50824, (void *)&lbl_1_data_50860, (void *)&lbl_1_data_508B0, (void *)&lbl_1_data_508F4,
+    (void *)&lbl_1_data_509D4, (void *)&lbl_1_data_50AD8, (void *)&lbl_1_data_50BE8, (void *)&lbl_1_data_50C78,
+    (void *)&lbl_1_data_50D1C, (void *)&lbl_1_data_50DD0, (void *)&lbl_1_data_50E8C, (void *)&lbl_1_data_50EEC,
+    (void *)&lbl_1_data_51188, (void *)&lbl_1_data_513E0, (void *)&lbl_1_data_51594, (void *)&lbl_1_data_51620,
+    (void *)&lbl_1_data_506F4, (void *)&lbl_1_data_506F4, (void *)&lbl_1_data_506F4, (void *)&lbl_1_data_506F4,
+    (void *)&lbl_1_data_506F4, (void *)&lbl_1_data_52390, (void *)&lbl_1_data_5242C, (void *)&lbl_1_data_52508,
+    (void *)&lbl_1_data_525B0, (void *)&lbl_1_data_5267C, (void *)&lbl_1_data_5274C, (void *)&lbl_1_data_52780,
+    (void *)&lbl_1_data_527B4, (void *)&lbl_1_data_527F0, (void *)&lbl_1_rodata_18068, (void *)&lbl_1_rodata_180B8,
+    (void *)&lbl_1_rodata_18180, (void *)&lbl_1_rodata_181D0, (void *)&lbl_1_rodata_18208,
+    (void *)&lbl_1_data_508F4, (void *)&lbl_1_data_50930, (void *)&lbl_1_data_50960, (void *)&lbl_1_data_50998,
+    (void *)&lbl_1_data_509D4, (void *)&lbl_1_data_50A38, (void *)&lbl_1_data_50AD8, (void *)&lbl_1_data_50B48,
+    (void *)&lbl_1_data_50EEC, (void *)&lbl_1_data_50F28, (void *)&lbl_1_data_50F60, (void *)&lbl_1_data_50F98,
+    (void *)&lbl_1_data_50FCC, (void *)&lbl_1_data_50FF8, (void *)&lbl_1_data_51030, (void *)&lbl_1_data_51054,
+    (void *)&lbl_1_data_51080, (void *)&lbl_1_data_510A8, (void *)&lbl_1_data_510CC, (void *)&lbl_1_data_510F0,
+    (void *)&lbl_1_data_51118, (void *)&lbl_1_data_51140, (void *)&lbl_1_data_51168, (void *)&lbl_1_data_51188,
+    (void *)&lbl_1_data_511B0, (void *)&lbl_1_data_511EC, (void *)&lbl_1_data_51228, (void *)&lbl_1_data_5124C,
+    (void *)&lbl_1_data_51288, (void *)&lbl_1_data_512C4, (void *)&lbl_1_data_512FC, (void *)&lbl_1_data_51324,
+    (void *)&lbl_1_data_51360, (void *)&lbl_1_data_51390, (void *)&lbl_1_data_513B8, (void *)&lbl_1_data_513E0,
+    (void *)&lbl_1_data_51408, (void *)&lbl_1_data_51430, (void *)&lbl_1_data_51458, (void *)&lbl_1_data_51480,
+    (void *)&lbl_1_data_514AC, (void *)&lbl_1_data_514D4, (void *)&lbl_1_data_514FC, (void *)&lbl_1_data_51524,
+    (void *)&lbl_1_data_51540, (void *)&lbl_1_data_51570, (void *)&lbl_1_data_51570, (void *)&lbl_1_data_5242C,
+    (void *)&lbl_1_data_52498, (void *)&lbl_1_rodata_180B8, (void *)&lbl_1_rodata_18120, (void *)&lbl_1_data_516D4,
+    (void *)&lbl_1_data_51710, (void *)&lbl_1_data_51754, (void *)&lbl_1_data_517A0, (void *)&lbl_1_data_517F0,
+    (void *)&lbl_1_data_51848, (void *)&lbl_1_data_518A0, (void *)&lbl_1_data_518F8, (void *)&lbl_1_data_51944,
+    (void *)&lbl_1_data_51998, (void *)&lbl_1_data_519F4, (void *)&lbl_1_data_51A50, (void *)&lbl_1_data_51AAC,
+    (void *)&lbl_1_data_51AF8, (void *)&lbl_1_data_51B40, (void *)&lbl_1_data_51B88, (void *)&lbl_1_data_51BCC,
+    (void *)&lbl_1_data_51C14, (void *)&lbl_1_data_51C54, (void *)&lbl_1_data_51C98, (void *)&lbl_1_data_51CF0,
+    (void *)&lbl_1_rodata_182D0, (void *)&lbl_1_rodata_18310, (void *)&lbl_1_rodata_18350,
+    (void *)&lbl_1_rodata_18394, (void *)&lbl_1_rodata_183DC, (void *)&lbl_1_data_51D28, (void *)&lbl_1_data_51D74,
+    (void *)&lbl_1_data_51DC0, (void *)&lbl_1_data_51E10, (void *)&lbl_1_data_51E58, (void *)&lbl_1_data_51EA4,
+    (void *)&lbl_1_data_51EE8, (void *)&lbl_1_data_51F30, (void *)&lbl_1_data_51F8C, (void *)&lbl_1_data_51FF0,
+    (void *)&lbl_1_data_52048, (void *)&lbl_1_data_520A4, (void *)&lbl_1_data_520F0, (void *)&lbl_1_data_52150,
+    (void *)&lbl_1_data_521A0, (void *)&lbl_1_data_521F4, (void *)&lbl_1_data_52250, (void *)&lbl_1_data_522A0,
+    (void *)&lbl_1_data_522F4, (void *)&lbl_1_data_52340
+};
+MenuCallback lbl_1_data_52A58[22] = {
+    0, 0, (MenuCallback)SuccessBlinkWindow_Destroy, (MenuCallback)UpdateTask_TryCast, (MenuCallback)UpdateTask_OnMessage,
+    (MenuCallback)fn_1_32EB0, (MenuCallback)UpdateTask_End_4B1C, (MenuCallback)SuccessBlinkWindow_SetState,
+    (MenuCallback)SuccessBlinkWindow_CreateCursor, (MenuCallback)fn_1_1EF9B0,
+    (MenuCallback)SuccessBlinkWindow_BlinkCursor, (MenuCallback)SuccessBlinkWindow_DestroyCursor,
+    (MenuCallback)SuccessBlinkWindow_StartSlide, (MenuCallback)SuccessBlinkWindow_UpdateSlides,
+    (MenuCallback)SuccessBlinkWindow_InitBlinks, (MenuCallback)SuccessBlinkWindow_SetBlinkGroup,
+    (MenuCallback)SuccessBlinkWindow_StopBlink, (MenuCallback)SuccessBlinkWindow_SetBlinkOn,
+    (MenuCallback)SuccessBlinkWindow_IsBlinkOn, (MenuCallback)SuccessBlinkWindow_StartBlink,
+    (MenuCallback)SuccessBlinkWindow_UpdateBlinks, 0,
+};
+#pragma pool_data reset
+
+

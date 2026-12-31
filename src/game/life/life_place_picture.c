@@ -1,0 +1,205 @@
+/* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
+#include "common.h"
+#include "pair.h"
+#pragma cplusplus on
+struct SeqOwner41D334 { u8 pad0; };
+typedef void (SeqOwner41D334::*SeqFn41D334)();
+#pragma cplusplus reset
+extern void Picture_Create(void *);
+extern s32 Pane_SetRoot();
+extern void Pane_Draw(void *);
+extern void Pane_Destroy(void *, s32);
+extern void Memory_Delete(void *);
+extern void Picture_Destroy(void *, s32);
+extern void *SurfBuilder_Create(s32);
+extern void SurfBuilder_AddGroup(void *, s32, s32);
+extern void *SurfBuilder_Build(void *, s32);
+extern void Picture_SetData(void *, void *);
+extern void SurfBuilder_Clear(void *);
+extern void* lbl_1_data_13C8F8[68];
+s32 Life_GetSpouse(void);
+
+
+extern void Screen_AttachNode(void *, void *);
+extern void *Memory_New(u32);
+
+
+extern void Memory_Delete(void *);
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+extern void* Memory_New(u32);
+extern void Pane_Create(void *);
+extern void Pane_Destroy(void *, s32);
+extern void Screen_AttachNode(void *, void *);
+#pragma cplusplus on
+struct V498FA8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(void *); };
+struct V499050 { virtual void vf08(s32 flag); };
+struct S499050 { u8 pad0[0xE0]; V499050 *obj; };
+#pragma cplusplus reset
+extern void *lbl_1_data_13CA60[];
+
+
+#pragma dont_inline reset
+
+
+#pragma dont_inline on
+#pragma dont_inline reset
+
+
+#pragma dont_inline on
+
+
+#pragma dont_inline reset
+
+
+#pragma dont_inline on
+
+#pragma cplusplus on
+
+/* Creates the picture of the place of a talk. */
+extern "C" void *LifePlacePicture_New(void *arg0, void *arg1) {
+    void *p = Memory_New(0x1F0);
+    if (p != 0) {
+        Pane_Create(p);
+        *(void **)p = ((u8 *)lbl_1_data_13CA60);
+        *(int *)((u8 *)p + 0xE0) = 0;
+        Picture_Create((u8 *)p + 0xF0);
+    }
+    if (p == 0) return 0;
+    Screen_AttachNode(p, arg0);
+    ((V498FA8 *)p)->vf3C(arg1);
+    return p;
+}
+
+/* Deletes the picture of the place of a talk and what it holds. */
+extern "C" void *LifePlacePicture_Destroy(S499050 *arg0, int arg1) {
+    if (arg0 != 0) {
+        V499050 *o;
+        Picture_Destroy((u8 *)arg0 + 0xF0, -1);
+        if (&arg0->obj != 0 && (o = arg0->obj) != 0 && o != 0) {
+            o->vf08(1);
+        }
+        Pane_Destroy(arg0, 0);
+        if (arg1 > 0) {
+            Memory_Delete(arg0);
+        }
+    }
+    return arg0;
+}
+
+static s32 s13C8F8_names[42] = {
+    0x10E6, 0x10DD, 0x10D6, 0x10C4, 0x10DE, 0x10D3, 0x10D8, 0x10D4,
+    0x10C1, 0x10DF, 0x10F8, 0x10C3, 0x10E0, 0x10C2, 0x10E2, 0x10D5,
+    0x10E3, 0x10DA, 0x10D7, 0x10DB, 0x10DC, 0x10E4, 0x10D9, 0x10C5,
+    0x10E1, 0x1100, 0x10C6, 0x10C7, 0x10C8, 0x10C9, 0x10CA, 0x10CB,
+    0x10CC, 0x10CD, 0x10CE, 0x10FD, 0x10FE, 0x10CF, 0x10FF, 0x10D0,
+    0x10D1, 0x10D2
+};
+static s32 s13C8F8_anims[42] = {
+    0x40000110, 0x400000F8, 0x40000104, 0x400000F8, 0x400000F8, 0x400000F8,
+    0x400000FC, 0x400000F4, 0x400000F0, 0x400000F4, 0x40000100, 0x400000F4,
+    0x400000F8, 0x400000F0, 0x400000F4, 0x400000F8, 0x400000E8, 0x40000104,
+    0x400000F4, 0x40000628, 0x40000104, 0x40000108, 0x4000010C, 0x4000010C,
+    0x400000FC, 0x400000FC, 0x40000108, 0x40000108, 0x40000108, 0x40000108,
+    0x40000108, 0x40000108, 0x40000108, 0x40000108, 0x40000108, 0x40000110,
+    0x40000110, 0x40000108, 0x40000110, 0x40000108, 0x40000108, 0x40000108
+};
+static s32 s13C8F8_modeAnims[6] = {
+    0x40000628, 0x4000072C, 0x40000830, 0x40000934, 0x40000A38, 0x40000B3C
+};
+extern "C" void Screen_AttachNode(void *, void *);
+extern "C" void LifePlacePicture_SetPlace(u8 *arg0, s32 arg1);
+class Obj4990E4 { public: virtual ~Obj4990E4(); };
+/* Prepares the picture of the place of a talk. */
+extern "C" void LifePlacePicture_Build(u8 *self, s32 arg1) {
+    Obj4990E4 *n;
+    Obj4990E4 *old;
+    ((void (*)(void *, s32))Pane_SetRoot)(self, 0);
+    Screen_AttachNode(self + 0xF0, self);
+    ((void (*)(void *, s32))Pane_SetRoot)(self + 0xF0, 0);
+    n = (Obj4990E4 *)SurfBuilder_Create(0x40);
+    old = *(Obj4990E4 **)(self + 0xE0);
+    if (old && old != n) {
+        delete old;
+    }
+    *(Obj4990E4 **)(self + 0xE0) = n;
+    LifePlacePicture_SetPlace(self, arg1);
+}
+
+
+/* Chooses the place shown behind a talk; one of them changes with the wife. */
+extern "C" void LifePlacePicture_SetPlace(u8 *arg0, s32 arg1) {
+    s32 anim;
+    s32 mode;
+    s32 kind;
+
+    M2C_FIELD(arg0, s32 *, 0xDC) = arg1;
+    if (arg1 == -1) {
+        return;
+    }
+    if (arg1 == 19) {
+        kind = Life_GetSpouse();
+        mode = 0;
+        switch (kind) {
+        case 6:
+            mode = 0;
+            break;
+        case 7:
+            mode = 5;
+            break;
+        case 8:
+            mode = 1;
+            break;
+        case 9:
+            mode = 2;
+            break;
+        case 10:
+            mode = 4;
+            break;
+        case 11:
+            mode = 0;
+            break;
+        }
+        anim = s13C8F8_modeAnims[mode];
+    } else {
+        anim = s13C8F8_anims[arg1];
+    }
+    SurfBuilder_Clear(M2C_FIELD(arg0, void **, 0xE0));
+    SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0xE0), s13C8F8_names[M2C_FIELD(arg0, s32 *, 0xDC)], anim);
+    Picture_SetData(arg0 + 0xF0, SurfBuilder_Build(M2C_FIELD(arg0, void **, 0xE0), 1));
+}
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma dont_inline reset
+
+extern void* lbl_1_data_13C8F8[68];
+/* Gives the file with the picture of one place. */
+void *LifePlacePicture_GetFile(s32 arg0) {
+    return lbl_1_data_13C8F8[arg0];
+}
+
+#pragma cplusplus on
+
+extern "C" void Screen_AttachNodeAt(void);
+extern "C" void Node_SetVisible(void);
+extern "C" void Node_DrawEntry(void);
+extern "C" void Node_DrawChildren(void);
+extern "C" void Pane_TryCast(void);
+extern "C" void Pane_GetLocalRect(void);
+extern "C" void Pane_Update(void);
+extern "C" void Pane_UpdateMatrix(void);
+extern "C" void Pane_ClearChanged(void);
+extern "C" void Pane_StartClip(void);
+extern "C" void Pane_EndClip(void);
+void *lbl_1_data_13CA60[16] = {
+    0, 0, (void *)LifePlacePicture_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
+    (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,
+    (void *)Pane_ClearChanged, (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect,
+    (void *)LifePlacePicture_Build
+};

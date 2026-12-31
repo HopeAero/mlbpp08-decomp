@@ -1,0 +1,3 @@
+* -text
+include/ext/** linguist-vendored
+include/sdk/** linguist-vendored

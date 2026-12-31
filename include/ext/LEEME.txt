@@ -1,0 +1,3 @@
+Headers of the Nintendo and Metrowerks libraries as published in other CC0-1.0 decompilations; each folder is one project:
+xeno = xbret/xenoblade, wiiplay = Nikman800/wiiplay, news = hotlandsoftware/wii-news-channel, ogws = doldecomp/ogws, pbr = St5sz2Jk/pbr-decomp, mkw = doldecomp/mkw, tp = zeldaret/tp, ss = zeldaret/ss, brawl = doldecomp/brawl.
+cf = ACreTeam/cf-decomp, strikers = yannicksuter/mscharged-decomp, ipl = koopthekoopa/wii-ipl, mp8 = benhazey/marioparty8-decomp.

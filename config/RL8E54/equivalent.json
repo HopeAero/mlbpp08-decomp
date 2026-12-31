@@ -1,0 +1,47 @@
+[
+ {
+  "function": "StatsRowList_Update",
+  "instructions": 129,
+  "best_score": 10,
+  "percent": 99.9,
+  "source": "src/game/season/player_stat_records.c",
+  "reason": "Systemic epilogue: the original has li r0,-X + psq_lx for the dynamically aligned frame; every installed CodeWarrior (Wii/1.0RC1..1.7, GC/2.6) folds it into psq_l. Instructions, registers and stack offsets otherwise match. C is believed correct; accepted as equivalent until a compiler that reproduces it is found.",
+  "date": "2026-11-26"
+ },
+ {
+  "function": "LifeDraftPanel_Build",
+  "instructions": 173,
+  "best_score": 220,
+  "percent": 98.7,
+  "source": "src/game/life/life_phone_menu.c",
+  "reason": "Systemic epilogue: the original has li r0,-X + psq_lx for the dynamically aligned frame; every installed CodeWarrior (Wii/1.0RC1..1.7, GC/2.6) folds it into psq_l. Instructions, registers and stack offsets otherwise match. C is believed correct; accepted as equivalent until a compiler that reproduces it is found.",
+  "date": "2026-11-26"
+ },
+ {
+  "function": "BattingBoxScore_BuildTable",
+  "instructions": 519,
+  "best_score": 1064,
+  "percent": 97.9,
+  "source": "src/game/ui/controller_prompt.c",
+  "reason": "Systemic epilogue: the original has li r0,-X + psq_lx for the dynamically aligned frame; every installed CodeWarrior (Wii/1.0RC1..1.7, GC/2.6) folds it into psq_l. Instructions, registers and stack offsets otherwise match. C is believed correct; accepted as equivalent until a compiler that reproduces it is found. Also needs split_file at BattingBoxScore_New (.rodata pool offsets).",
+  "date": "2026-11-26"
+ },
+ {
+  "function": "MatchIntroCamera_UpdateSecondView",
+  "instructions": 75,
+  "best_score": 160,
+  "percent": 97.9,
+  "source": "src/game/edit/stats_edit_select_menu.c",
+  "reason": "Systemic epilogue: the original has li r0,-X + psq_lx for the dynamically aligned frame; every installed CodeWarrior (Wii/1.0RC1..1.7, GC/2.6) folds it into psq_l. Instructions, registers and stack offsets otherwise match. C is believed correct; accepted as equivalent until a compiler that reproduces it is found.",
+  "date": "2026-11-26"
+ },
+ {
+  "function": "TravelMap_SetCamera",
+  "instructions": 47,
+  "best_score": 386,
+  "percent": 91.8,
+  "source": "src/game/season/ui/travel_map.c",
+  "reason": "Systemic epilogue: the original has li r0,-X + psq_lx for the dynamically aligned frame; every installed CodeWarrior (Wii/1.0RC1..1.7, GC/2.6) folds it into psq_l. Instructions, registers and stack offsets otherwise match. C is believed correct; accepted as equivalent until a compiler that reproduces it is found.",
+  "date": "2026-11-26"
+ }
+]
