@@ -6,6 +6,7 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pause_menu.h"
 
 #pragma cplusplus on
 class VObj417998 {
@@ -343,8 +344,6 @@ void Pane_SetPos(void *, void *);
 void CursorFrame_SetSize(void *, f32, f32);
 s32 ListCursor_GetIndex(void *);
 void ListCursor_SetOrientation(void *, s32);
-void fn_1_C7D34(void *, s32);
-void fn_1_C7D3C(void *, s32);
 void ListCursor_SetCount(void *, s32);
 void ListCursor_SetColumns(void *, s32);
 void ListCursor_SetIndex(void *, s32);

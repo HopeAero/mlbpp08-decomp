@@ -3,6 +3,8 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/match_load.h"
+#include "game/match/state/exhibition_match_state.h"
 #pragma cplusplus on
 struct Obj115034 { int unk0; };
 typedef void (Obj115034::*Fn115034)();
@@ -1191,12 +1193,6 @@ u8 *Look_GetSpecialUniform();
 s32 Uniform_GetSuccessUniform();
 s32 Uniform_FindRoadVariant();
 s32 Match_IsPracticeMode();
-s32 MatchLoad_Get();
-s32 MatchLoad_GetCrew();
-s32 MatchCrew_GetTeamFirstCoach();
-s32 MatchCrew_GetTeamThirdCoach();
-s32 MatchCrew_GetFirstCoachSource();
-s32 MatchCrew_GetThirdCoachSource();
 s32 Season_IsSpringTraining();
 s32 fn_1_76CBC();
 extern s32 lbl_1_data_1D9E0[];
@@ -1292,8 +1288,6 @@ typedef struct { u8 pad0[0xc]; u32 id; u8 pad1[0x18]; u16 x28; u16 pad2; } E14A9
 /* Dresses a person of the match: umpires with their suit, players with their team's uniform, and Miis with their
    Mii. */
 void Look_DressForMatch(void *self, u32 id, u8 *data) {
-    s32 MatchLoad_GetCrew();
-    s32 MatchLoad_Get();
     void Look_ApplyUniform(void *self, u32 id, u8 *data);
     u8 *Look_GetSpecialUniform(s32, s32);
     s32 g;
@@ -1700,12 +1694,6 @@ void Look_DressCameraman(void *arg0) {
 /* Puts on a character the uniform of his team, the painted one if the team has its own. */
 void Look_ApplyUniform(void *self, u32 id, u8 *data) {
     s32 Look_GetGuestTeam(u32 arg0, u8 *arg1);
-    s32 MatchCrew_GetThirdCoachSource();
-    s32 MatchCrew_GetTeamThirdCoach();
-    s32 MatchCrew_GetFirstCoachSource();
-    s32 MatchCrew_GetTeamFirstCoach();
-    s32 MatchLoad_Get();
-    s32 MatchLoad_GetCrew();
     s32 fn_1_76CBC();
     s32 flag;
     s32 v;

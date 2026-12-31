@@ -8,6 +8,7 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/match/hud/pause_stats.h"
 typedef struct V68BCEC { s32 x, y, z; } V68BCEC;
 #pragma cplusplus on
 class VObj68D8A4 {
@@ -781,7 +782,6 @@ extern s32 PlayerValue_IsOutOfRange(s32 arg0, s32 arg1);
 extern s32 Pitch_KmhToMph(u32 arg0);
 extern s32 Pitch_MphToKmh(u32 arg0);
 extern s32 PlayerValue_GetMax(s32 arg0);
-extern int Math_LimitTop(int a, int b);
 extern s32 PlayerValue_GetMin(s32 arg0);
 extern int Math_LimitBottom(int a, int b);
 extern void Player_SetValueByKey(s32 arg0, s32 arg1, s32 arg2);

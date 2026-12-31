@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/menu/batter_stats_panel.h"
 
 extern u8 *gAtBat;
 extern u8 *gMatch;
@@ -103,7 +104,6 @@ static s32 kindWeight_262C54(u32 side, u32 row, u32 column) {
 const f32 lbl_1_rodata_21448[5] = { 0.8f, 0.7333f, 0.6666f, 0.6666f, 0.6666f };
 const f32 lbl_1_rodata_2145C[5] = { 0.6f, 0.4666f, 0.3333f, 0.3333f, 0.3333f };
 typedef struct T262C54 { u8 pad[0x37836]; s16 v[16]; } T262C54;
-extern s32 Pitch_IsFastballVariant(u32);
 extern s8 Traits_GetPitchMix(void *);
 #pragma use_lmw_stmw off
 void CpuPitch_BalanceFastballs(void) {

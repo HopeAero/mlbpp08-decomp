@@ -9,6 +9,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/match/game_root.h"
 extern void Vec_Add(void *, void *, void *);
 #pragma cplusplus on
 class Obj3979C4 { public: virtual void v08(s32); };
@@ -1252,7 +1253,6 @@ extern "C" VCls39890C *LeagueMatchList_New(VCls39890C *owner) {
 
 void LeagueMatchList_BuildParts(void *);
 extern s32 lbl_1_data_12D268[4];
-extern void Screen_MoveNode(void *, void *, s32);
 extern int LeagueMatchCardList_GetCount(int *);
 extern void LeagueMatchCardList_Add(void *, void *);
 extern void NumberText_ClearBox(void *);

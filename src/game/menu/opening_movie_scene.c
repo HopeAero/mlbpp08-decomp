@@ -6,15 +6,14 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "FCE6CWidget.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/game_root.h"
+#include "game/match/recorded_camera.h"
 extern int Screen_SetState();
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -150,7 +149,6 @@ void OpeningMovieScene_LoadFiles(void *arg0) {
 struct Pad7173E4 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual s32 v18(s32); };
 extern "C" {
 void Fade_SetOpacity(f32);
-void *GameRoot_GetScreenLayer(void);
 void *Scene_GetManager(void);
 void Scene_RequestChange(void *, s32);
 void Scene_ShowBackground(void *);

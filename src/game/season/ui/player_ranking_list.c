@@ -5,6 +5,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/match/hud/pitching_practice_panel.h"
 #pragma cplusplus on
 extern "C" {
 extern void *Window_New(void *);
@@ -905,7 +906,6 @@ void PlayerRankingList_ClearPlayerRows(u8 *arg0) {
 void PlayerRankingList_SetRankedCount(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0xF5C) = arg1;
 }
-extern void Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern void Color_CopyFloats(void *, void *);
 /* Sets the colours of the numbers when the game starts. */
 /* from text_00587F4C */

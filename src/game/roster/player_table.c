@@ -4,6 +4,7 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/recorded_model.h"
 void *IntroModels_Destroy(void *arg0, s32 arg1);
 
 typedef struct { u32 v[2]; } Ids2E7F7C;
@@ -393,8 +394,6 @@ void IntroModels_Construct(s32 *arg0) {
     *arg0 = 0;
 }
 
-extern void *RecordedModel_Destroy(void *, s32);
-extern s32 RecordedModel_Advance(void *);
 #pragma use_lmw_stmw on
 void *IntroModels_Destroy(void *arg0, s32 arg1) {
     s32 i;

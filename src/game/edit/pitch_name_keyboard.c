@@ -6,6 +6,8 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/hud/inning_board.h"
+#include "game/match/hud/pitching_practice_panel.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -147,8 +149,6 @@ static inline void S115E10_call(S115E10 *p) {
 extern void *Pane_Create(void *);
 extern void* lbl_1_bss_82E8[];
 extern void* lbl_1_data_196C0[];
-extern void* StepTask_Destroy(void*, int);
-extern void* StepTask_Create(void*);
 extern void* PitchNameKeyboard_Create(void*, void*, s32);
 typedef struct Obj1FF760 { void* vt; u8 pad4[0x34]; s32 m38; u8 pad3C[8]; s32 m44; s32 m48; } Obj1FF760;
 #pragma cplusplus on
@@ -351,7 +351,6 @@ extern "C" void Screen_DetachNode(void *);
 typedef struct { f32 d[4]; } __attribute__((aligned(16))) VecFE250;
 extern "C" {
 extern const s32 lbl_1_rodata_14CE8;
-VecFE250 *Math_SetFourFloats(void *, f32, f32, f32, f32);
 void *Math_SetRect(void *, f32, f32, f32, f32);
 void Quad_SetRect(void *, void *);
 void Quad_SetCornerColor(void *, s32, void *);
@@ -1273,25 +1272,9 @@ void PaletteCycler_SetPalette(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 extern void Screen_AttachNodeAt(void);
-extern void StepTask_Restart(void);
 extern void StepTask_Resume(void);
 extern void StepTask_Suspend(void);
-extern void StepTask_WaitFade(void);
-extern void fn_1_1B3F0C(void);
-extern void fn_1_1B3F14(void);
-extern void fn_1_1B3F20(void);
-extern void fn_1_1B3F2C(void);
-extern void fn_1_1B3F38(void);
-extern void fn_1_1B3F80(void);
-extern void fn_1_1B3F84(void);
-extern void fn_1_1B3F90(void);
-extern void fn_1_1B3F9C(void);
-extern void fn_1_1B3FA0(void);
-extern void fn_1_1B3FF4(void);
 extern void fn_1_1B3FF8(void);
-extern void fn_1_1B40A0(void);
-extern void fn_1_1B40A4(void);
-extern void fn_1_1B40A8(void);
 extern void UpdateTask_End_4B1C(void);
 extern void Pane_TryCast(void);
 extern void Pane_GetLocalRect(void);

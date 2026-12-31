@@ -1,5 +1,9 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/batter_panel.h"
+#include "game/match/hud/formation_menu.h"
 
 extern s32 Team_GetLeague(s32);
 
@@ -1027,9 +1031,7 @@ int Team_GetVoiceNumber(unsigned char *p) {
 
 extern void *lbl_1_data_167930[];
 extern void ScreenBase_Create(void *);
-extern void StepState_Create(void *);
 extern void BootScene_ResetGame(void *);
-extern void StepState_Set(void *, s32);
 extern void StepState_Destroy(void *, s32);
 extern void ScreenBase_Destroy(void *, s32);
 s32 BootScene_Create(s32 arg0);
@@ -1096,7 +1098,6 @@ void BootScene_AreFilesLoaded(void) { Scene_AreFilesLoaded(Scene_GetManager()); 
 
 void fn_1_7148DC(void *);
 void HomeMenu_SetBlocked(s8);
-void LoadingSign_Show(s32);
 void Scene_RequestReplace(void *, s32);
 /* Gets the first scene ready to run. */
 void BootScene_Build(void *arg0) {
@@ -1108,8 +1109,6 @@ void BootScene_Build(void *arg0) {
 extern u8 gMem2Heap[];
 s32 fn_1_8B374();
 void *Popup_Get();
-s32 Screen_IsInUse();
-s32 fn_1_B8908();
 void *BootSavePort_New();
 s32 SavePort_IsBusy();
 void *Heap_AllocFromTail();
@@ -1125,7 +1124,6 @@ void *Save_ResetUnlockedExtras(void);
 void Arrange_UnpackTeams();
 void Arrange_ClearSlots(void);
 void fn_1_758334();
-void Defense_RestoreFormations();
 void SoundOptions_Load();
 void DisplayStyle_Restore();
 void *HomeRunSave_GetBuffer();
@@ -1143,7 +1141,6 @@ void BootScene_Update(u8 *self) {
     void SaveScreen_ResetMatchOptions(void);
     void PracticeOptions_Reset(void);
     void DisplayStyle_ResetSaved(void);
-    void Defense_ResetAllFormations(void);
     void fn_1_757E9C(s32);
     void SoundOptions_Reset(void);
     s32 *r;
@@ -1283,7 +1280,6 @@ extern void SoundOptions_Reset(void);
 extern void PracticeRulesMenu_ResetSettings(void);
 extern void MatchOptions_ResetAllCustom(void);
 extern void fn_1_757E9C(s32);
-extern void Defense_ResetAllFormations(void);
 extern void DisplayStyle_ResetSaved(void);
 extern void PracticeOptions_Reset(void);
 extern void SaveScreen_ResetMatchOptions(void);

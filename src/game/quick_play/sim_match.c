@@ -2,6 +2,9 @@
 #include "common.h"
 #include "game/screen.h"
 #include "engine/memory.h"
+#include "game/match/at_bat/bat.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/recorded_camera.h"
 /* Packs this screen loads (0 ends each list). */
 /* Uniform lists by team (-1 ends each), then the tables that point at them. */
 typedef struct F770 { u8 pad0; u8 a0 : 1; u8 a1 : 1; u8 f20 : 1; u8 f10 : 1; u8 f08 : 1; u8 a5 : 3; u8 c0 : 1; u8 c1 : 1; u8 c2 : 6; } F770;
@@ -145,10 +148,6 @@ extern s8 lbl_1_bss_25A18;
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
-#pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
     s32 b = CelebrationCast_Update(p + 0x1ab0);
@@ -215,7 +214,6 @@ public:
 };
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -317,7 +315,6 @@ extern void Stats_AddOne(void *);
 extern s32 Player_HasBarehandTrait(void *);
 
 #pragma cplusplus on
-extern "C" void Math_AddToCounter(u8 *arg0, s32 arg1);
 extern "C" void Stats_AddOne(void *);
 
 #pragma cplusplus reset

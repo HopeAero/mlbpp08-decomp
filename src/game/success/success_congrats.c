@@ -5,6 +5,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pitching_practice_panel.h"
 extern void *SuccessPage_CreateButton(void *, void *, void *, u32, s32);
 extern u8 lbl_1_bss_BA58[];
 #pragma cplusplus on
@@ -46,7 +47,6 @@ void fn_1_14348(void *);
 void Screen_AttachNode(void *, s32);
 extern s32 Input_IsAcceptPressed(s32);
 
-
 #pragma dont_inline on
 
 #pragma cplusplus on
@@ -67,7 +67,6 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -79,7 +78,6 @@ extern s32 Input_IsAcceptPressed(s32);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 
@@ -370,7 +368,6 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 
 #pragma opt_propagation reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -378,7 +375,6 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 extern void Sound_Post(s32);
 extern void SuccessPage_Destroy(void*, int);
@@ -771,11 +767,6 @@ namespace q1C7894 { extern "C" struct G1C7894 lbl_1_bss_BA58; }
 
 #pragma cplusplus reset
 #pragma opt_propagation reset
-
-#pragma cplusplus on
-extern "C" void *Math_SetFourFloats(void *, f32, f32, f32, f32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 

@@ -1,6 +1,7 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/2d/update_task.h"
+#include "game/match/play_camera.h"
 
 extern void Task_Kill(void *);
 
@@ -527,13 +528,6 @@ void *fn_1_6FFC34(void *arg0, s32 arg1) {
     return AngelStadium_Destroy((u8 *)arg0 - 0x40, arg1);
 }
 
-extern void PlayCamera_LimitBehindHome(void);
-extern void PlayCamera_StartBaserunningView(void);
-extern void PlayCamera_StartHighView(void);
-extern void PlayCamera_StartHomeRunMode(void);
-extern void PlayCamera_StartInjuryView(void);
-extern void PlayCamera_StartTelevisionView(void);
-extern void PlayCamera_StartTurningView(void);
 extern void Stadium_ChangeWind(void);
 extern void Stadium_CreateCrowd(void);
 extern void Stadium_CreateVideoBoard(void);

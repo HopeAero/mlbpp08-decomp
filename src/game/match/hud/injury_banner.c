@@ -7,7 +7,9 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-void fn_1_A4334(void *arg0, s16 arg1);
+#include "game/match/cpu_sub.h"
+#include "game/match/hud/injury_banner.h"
+#include "game/match/hud/inning_break_board.h"
 void fn_1_A433C(u8 *arg0, u16 arg1);
 #pragma cplusplus on
 struct VTitleA9D48 {
@@ -114,8 +116,6 @@ extern void Screen_AttachNode(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *lbl_1_data_B620[];
 extern void *lbl_1_data_B5C0[];
-extern void *InningBreakBoard_Create(void *, void *);
-extern void InningBreakBoard_Build(void *);
 void Screen_DetachNode(void *);
 void Screen_InsertNode(void *, void *, s32);
 void ScorePanel_Build(void *, void *);
@@ -1118,7 +1118,6 @@ extern "C" void ScorePanel_Hide(void *arg0) {
 #pragma cplusplus reset
 void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetAlign(void *, s32);
-int TeamLogo_CreateOtherIn();
 int TeamLogo_SetKind();
 int TeamLogo_SetTeam();
 int TeamLogo_ShowArrangeTeam();

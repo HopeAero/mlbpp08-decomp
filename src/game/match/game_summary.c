@@ -7,6 +7,10 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/game_root.h"
+#include "game/match/game_summary.h"
+#include "game/match/pitch_plot_result.h"
+#include "game/match/pitch_result.h"
 #pragma cplusplus on
 class Item1AFD38 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
 struct VObj1AE548 {
@@ -94,8 +98,6 @@ void HomeRunRowList_InitLink(void *);
 extern void *lbl_1_data_408D8[];
 void *HomeRunRowList_Create(void *);
 void *HomeRunRowList_CreateItems(void *);
-extern void *GameSummary_Create(void *);
-extern void ResultScreen_Create(void *);
 extern void *lbl_1_data_407E0[];
 extern void MatchLengthNumbers_Create(void *);
 void HeadToHeadNumbers_Create(s32 *);
@@ -396,7 +398,6 @@ void HomeRunRowList_CopyPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 void Slide_Destroy(void *, s32);
 void *HomeRunRowList_Destroy(void *, s32);
 void PictureList_Destroy(void *, s32);
-void ResultScreen_Destroy(void *, s32);
 void *GameSummary_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Slide_Destroy((u8 *)arg0 + 0x2D90, -1);
@@ -409,7 +410,6 @@ void *GameSummary_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void ResultScreen_Init(void *);
 void GameSummary_Init(void *arg0) {
     ResultScreen_Init(arg0);
 }
@@ -419,7 +419,6 @@ extern "C" void DecisionPitcherRow_Release(void *);
 extern "C" void SummaryTable_Release(void *);
 extern "C" void MatchLengthNumbers_Release(Obj1AFACC **);
 extern "C" void HeadToHeadNumbers_Release(Obj1AFACC **);
-extern "C" void ResultScreen_Release(void *);
 extern "C" void GameSummary_Release(char *arg0) {
     Obj1AFACC *p;
     char *q;
@@ -459,7 +458,6 @@ extern "C" void GameSummary_Release(char *arg0) {
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
 s32 Scene_GetPrevious(void *);
-void LoadingSign_Show(s32);
 void Screen_SetState(void *, s32);
 void GameSummary_LoadFiles(void *arg0) {
     s32 v;
@@ -508,7 +506,6 @@ s32 Match_GetStadium(void);
 void Screen_AddPictureAt(void *, s32, void *, s32, f32, f32);
 
 void Screen_StartBuild(void);
-s32 LoadingSign_IsMade(void);
 void GameSummary_StartBuild(void) {
     Screen_StartBuild();
     if (LoadingSign_IsMade() != 0) {
@@ -1544,7 +1541,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void ResultScreen_BuildParts(void);
 extern void fn_1_230DD0(void);
 extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateHelpOverlay(void);

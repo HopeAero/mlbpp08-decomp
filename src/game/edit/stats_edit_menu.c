@@ -9,6 +9,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pitching_practice_panel.h"
 
 /* Screen object of this file (0xB1D0 bytes, vtable lbl_1_data_73B34). */
 typedef struct Screen2DA73C {
@@ -971,7 +972,6 @@ void Player_SetBattingAverage(void *, u16);
 u8 Player_GetMainPosition(void *);
 void Player_SetEarnedRunAverage(void *, u16);
 void NumberText_SetColor(void *, s32);
-void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 void Node_SetColor(void *, void *);
 #pragma cplusplus on
 extern "C" void StatsEditMenu_Refresh(u8 *arg0) {

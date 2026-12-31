@@ -7,6 +7,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "item_data.h"
+#include "game/match/at_bat/pitch.h"
+#include "game/match/hud/pitching_practice_panel.h"
 extern void Picture_Load(void *, s32, s32);
 extern void SuccessWindow_DrawButton(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void *lbl_1_data_52AB0[];
@@ -797,7 +799,6 @@ void Math_CopyRect(f32 *__restrict arg0, f32 *__restrict arg1) {
     arg0[3] = arg1[3];
 }
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern const f32 lbl_1_rodata_18490;
 extern void Quad_SetRect(void *, void *);
 extern void Quad_SetCornerColor(void *, s32, void *);
@@ -899,11 +900,6 @@ void SuccessWindow_DrawButton(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void Player_SetOwnPitchType(void *, u32);
-extern "C" f32 Pitch_GetTypeBreakStepsX(s32);
-extern "C" f32 Pitch_GetTypeBreakStepsY(s32);
-extern "C" s32 Pitch_GetTypeSpeedKept(s32);
-extern "C" s32 Pitch_GetTypeBreakLateness(s32);
-extern "C" s32 Pitch_GetTypeSpeedCut(s32);
 extern "C" void Player_SetOwnPitchSideBreak(void *, s8);
 extern "C" void Player_SetOwnPitchDrop(void *, s8);
 extern "C" void Player_SetOwnPitchSpeedKept(void *, s8);

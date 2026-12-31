@@ -7,6 +7,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pause_menu.h"
 extern s32 datePoints44F1D8[2] ;
 extern s32 namePoints44F1D8[2] ;
 
@@ -2160,13 +2161,9 @@ extern "C" void LifeOptionsMenu_PlaceCursor(void *p) {
 
 extern "C" {
 void ListCursor_SetOrientation(void *, s32);
-void fn_1_C7D24(void *, s32);
-void fn_1_C7D2C(void *, s32);
 void ListCursor_SetCount(void *, s32);
 void ListCursor_SetColumns(void *, s32);
 void ListCursor_SetIndex(void *, s32);
-void fn_1_C7D34(void *, s32);
-void fn_1_C7D3C(void *, s32);
 }
 
 /* Prepares the choice of rows and of buttons. */

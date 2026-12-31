@@ -4,6 +4,8 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/milestone_panel.h"
+#include "game/match/hud/pause_stats.h"
 void *AwardEntry_CopyExtendedEntry_5A5700(u8 *dst, u8 *src);
 int PlayerPool_GetCount(u8 *arg0);
 void *IdList_Get_5A56B0(void *arg0, int arg1);
@@ -1820,7 +1822,6 @@ extern "C" void SeasonFeats_FindBatterLeaders(s32 arg0, void *arg1, u8 *arg2) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-void* Player_GetSeasonStatsById(void);
 unsigned int SeasonStats_GetLongestHittingStreak(unsigned int* arg0);
 unsigned int SeasonStats_GetOnBaseStreak(unsigned int* arg0);
 unsigned int Player_GetSeasonLongestHittingStreak(void) { return SeasonStats_GetLongestHittingStreak((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
@@ -2265,7 +2266,6 @@ void SeasonFeats_CheckBattingFeat(void *p, s32 kind, const Team5A4AAC *team, u8 
 }
 #pragma use_lmw_stmw reset
 
-int Math_LimitTop(int value, int max);
 void SeasonStats_AddHomeRunsInARow(unsigned int *arg0, int arg1);
 void SeasonStats_AddWinningHits(unsigned int *arg0, int arg1);
 
@@ -2314,7 +2314,6 @@ void Player_SetLastMatchDoublePlays(void *arg0, int arg1) { SeasonStats_SetLastM
 void SeasonStats_SetLastMatchDoublePlays(unsigned int *arg0, int arg1) { struct { unsigned int a:20; unsigned int b:10; unsigned int c:2; } *p = (void *)(arg0 + 12); p->b = Math_LimitTop(arg1, 999); }
 
 unsigned int Player_SetLastMatchErrors(void *arg0, int arg1) {
-    void* Player_GetSeasonStatsById(void);
     unsigned int SeasonFielding_SetLastMatchErrors(unsigned int* arg0, int arg1);
     return SeasonFielding_SetLastMatchErrors((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x84), arg1);
 }

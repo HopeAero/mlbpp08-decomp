@@ -1,7 +1,22 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "FCE6CWidget.h"
-u8 Match_IsLastPossibleInning(void);
+#include "game/match/at_bat/at_bat.h"
+#include "game/match/at_bat/at_bat_input.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/at_bat/bat.h"
+#include "game/match/at_bat/before_pitch.h"
+#include "game/match/at_bat/cpu_bat.h"
+#include "game/match/at_bat/cpu_bat_swing.h"
+#include "game/match/at_bat/pitch.h"
+#include "game/match/at_bat/pitch_delivery.h"
+#include "game/match/at_bat/pitch_flight.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/field/cpu_steal.h"
+#include "game/match/match_queries.h"
+#include "game/match/match_setup.h"
+#include "game/match/recorded_camera.h"
+#include "game/match/state/exhibition_match_state.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -11,13 +26,8 @@ typedef struct LineupPlayer { u8 pad0[0x14]; u8 *info; u8 pad18[0x14]; } LineupP
 typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad759C[0x144]; u8 zoneCount[13]; u8 pad76ED[0xF5D]; u8 atBat[2]; } BatterSlots;
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
-extern void CpuBat_InitPlaceWeights(void);
-extern void CpuBat_WeighPitcherPlaces(void);
-extern void CpuBat_PickExpectedPlace(void);
-extern void CpuBat_SetExpectedAim(void);
 extern u8 Player_GetFielding(void *);
 extern u8 Player_GetPitchType(void *, u8);
-extern void *AtBatScene_Get(void);
 extern s32 fn_1_18A72C(void);
 extern s32 Match_IsPracticeMode(void);
 extern s32 SuccessMatch_IsSpecialNow(void);
@@ -28,10 +38,6 @@ extern u8 Player_GetRunSpeed(void *);
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -99,36 +105,20 @@ static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 extern s32 Rand_Range(s32);
 extern s32 Match_IsSuccessMode(void);
-extern s32 Match_GetBattingDeficit(void);
 extern s8 Player_HasHitForAvgTrait(void *);
 extern s8 Player_HasOppositeFieldTrait(void *);
-extern s32 Bases_CountAtPitch(void);
 
 #pragma dont_inline on
 
-extern s32 Rand_TestChance(f32);
-extern void Bat_RefreshCursor(void *);
 extern s32 Match_GetFieldingLead(void);
-extern s32 Trait_IsGrandSlamActive(void);
-extern s32 Trait_IsWalkOffHomeRunActive(void);
 extern void Sound_PlayForBatter(s32);
 extern u8 Player_GetTrajectory(void *);
-void Bat_CalcCursorTilt(void);
-void Bat_RefreshAim(void);
-extern void CpuBat_Update(void);
-s32 CpuBat_SteerCursor(f32 x, f32 y);
 extern s32 Pitch_GetStrength(s32);
-extern u8 Pitcher_GetDeliveryStage(void);
-extern f32 Pitch_GetZoneLeft(void);
-extern f32 Pitch_GetZoneRight(void);
 extern s8 Player_GetBuntTrait(void *);
-extern f32 Math_Square(f32);
 extern f32 Math_CosDegrees(f32);
 extern f32 Math_SinDegrees(f32);
 extern f32 Rand_AroundZero(f32);
-extern s32 Trait_IsPullHitter(void);
 extern u8 Player_GetMainPosition(void *);
-s32 Pitch_GetInsideOutside(void);
 #pragma auto_inline off
 /* State of the at-bat and of the game, read by offset until their layouts are known. */
 /* The alignment belongs to the struct: on the typedef it turns the optimizer off. */
@@ -377,7 +367,6 @@ static inline s32 bat_input(void) {
 }
 #pragma fp_contract off
 
-extern void CpuBat_Update(void);
 /* How far the cursor may be from the pitch for the help to act, by its level. Not const: the copy is made after the registers are saved. */
 typedef struct { f32 v[5]; } CursorReach;
 
@@ -475,12 +464,9 @@ static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
 
 #pragma dont_inline reset
 
-extern void Match_RefreshFielders(void);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void Lineup_AddAppearance(u8, u8, u8);
 
 /* Announces the player now in a slot and gives them the slot's position. */
 static inline void applyLineupSlot(LineupPlayer *players, LineupSlot *slot, u32 index) {
@@ -522,8 +508,6 @@ static inline BOOL throwsStrike(s32 speed) {
 
 extern s32 Match_IsSuccessMode();
 extern s32 Rand_Range();
-
-s32 Bases_CountOccupied(void);
 
 #pragma dont_inline on
 
@@ -732,11 +716,6 @@ extern s8 Player_GetPatienceTrait(void *);
 extern s8 Player_HasAggressiveRunningTrait(void *);
 extern s8 Player_GetBuntTacticTrait(void *);
 extern s8 Player_HasSameDeliveryTrait(void *);
-extern s32 Rand_TestChance(f32);
-extern f32 Pitch_GetSlotBreakX(s32);
-extern f32 Pitch_GetSlotBreakY(s32);
-extern f32 Pitch_CalcSpeed(s32);
-extern void Bat_RefreshCursor(void *);
 extern s32 Player_HasGoodEyeTrait(u8 *);
 extern f32 Math_CosDegrees(f32);
 extern f32 Math_SinDegrees(f32);
@@ -748,14 +727,6 @@ extern s32 Rand_Percent(s32);
 extern s32 Match_GetFieldingLead(void);
 extern s32 Match_IsSuccessMode(void);
 extern s32 SuccessMatch_IsSpecialNow(void);
-extern s32 Trait_IsHotHitterActive(void);
-extern s32 Trait_IsBackToBackActive(void);
-extern s32 Trait_IsGrandSlamActive(void);
-extern s32 Trait_IsBasesLoadedActive(void);
-extern s32 Trait_IsWalkOffHomeRunActive(void);
-extern s32 Trait_IsWalkOffHitActive(void);
-extern s32 Trait_IsPullHitter(void);
-extern s32 Bases_CountAtPitch(void);
 extern u8 Player_GetTrajectory(void *);
 extern u8 Player_GetMainPosition(void *);
 extern u8 Player_GetContact(void *);
@@ -763,16 +734,8 @@ extern u8 Player_GetPower(void *);
 extern u8 Player_GetRunSpeed(void *);
 extern u8 Player_GetFielding(void *);
 extern u32 Engine_GetFrameCount(void);
-extern void Bat_CalcCursorTilt(void);
-extern void Bat_RefreshAim(void);
-extern s32 Pitch_GetInsideOutside(void);
 extern s32 Pitch_GetStrength(s32);
 extern s32 Pitcher_IsFielderPitching(void);
-extern s32 Bases_CountOccupied(void);
-extern s32 Match_GetBattingDeficit(void);
-extern f32 Pitch_GetZoneLeft(void);
-extern f32 Pitch_GetZoneRight(void);
-extern s32 CpuBat_SteerCursor(f32 x, f32 y);
 extern f32 CpuBat_RollPitchReadError(s32 type);
 extern s32 CpuBat_JudgesBall(void);
 extern s32 Bat_IsPowerBatter(void);
@@ -789,7 +752,6 @@ extern void CpuBat_PlanSwing(void);
 extern void CpuBat_SetSwingZone(void);
 extern u8 CpuBat_RollReaction(void);
 extern void CpuBat_RollAimError(void);
-extern void Bases_SendAllRunners(void);
 extern u8 CpuBat_ChooseBunt(void);
 extern u8 CpuBat_TrySacrificeBunt(void);
 extern s32 CpuBat_TryBuntForHit(void);
@@ -849,8 +811,6 @@ void CpuBat_PrepareForPitch(void) {
 }
 
 extern void CpuBat_RecognizeAtRelease(void);
-extern s32 CpuBat_ChooseSwingOrTake(void);
-extern s32 CpuBat_CalcSwingTimer(void);
 /* The computer batter holds the cursor where he expects the ball and, when it is thrown, decides to swing or not. */
 void CpuBat_WaitRelease(void) {
     switch (*(u8 *)(((s32 *)gAtBat)[0] + 0x37650)) {
@@ -1120,8 +1080,6 @@ extern s32 CpuBat_RollTimingShift(void);
 extern s32 CpuBat_RollHeightShift(void);
 extern void CpuBat_ApplyHitterStyle(void);
 extern void CpuBat_RollHitAndRun(void);
-extern f32 Pitch_GetZoneLeft(void);
-extern f32 Pitch_GetZoneRight(void);
 extern f32 CpuBat_BlurZoneEdge(f32);
 /* The computer batter plans his swing: power or normal, early or late, under or over the ball, hit and run. */
 void CpuBat_PlanSwing(void) {
@@ -1662,7 +1620,6 @@ s32 CpuBat_TrySqueeze(void) {
     extern s8 Player_GetBuntTrait(void *);
     extern s8 Player_GetBuntTacticTrait(void *);
     extern s32 Rand_Range(s32);
-    extern s32 Match_GetBattingDeficit(void);
     extern u8 Player_GetPower(void *);
     extern u8 Player_GetRunSpeed(void *);
     void *p = *(void **)(gMatch + 0x19F10);
@@ -1710,11 +1667,6 @@ s32 CpuBat_TrySqueeze(void) {
 }
 #pragma opt_optimizecontrolflow reset
 
-extern void CpuBat_InitPlaceWeights(void);
-extern void CpuBat_WeighPitcherPlaces(void);
-extern void CpuBat_PickExpectedPlace(void);
-extern void CpuBat_SetExpectedAim(void);
-extern f32 Math_Square(f32);
 extern s32 Bat_IsPointInReach(f32, f32, f32);
 /* At the last moment, with the infield charging for the bunt, the computer batter may push it hard past them. */
 s32 CpuBat_RollPushBunt(void) {
@@ -2585,7 +2537,6 @@ u8 CpuBat_CountSlowPitches(void) {
     return count;
 }
 
-extern f32 Pitch_CalcSpeed(s32);
 extern s32 Pitch_CalcFlightFrames(s32);
 extern u8 CpuBat_CountSlowPitches(void);
 #pragma dont_inline on

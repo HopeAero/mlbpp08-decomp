@@ -6,6 +6,7 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pitching_practice_panel.h"
 
 void LifeAmountInput_StepWait(void *);
 void LifeAmountInput_StepChange(void *);
@@ -182,7 +183,6 @@ void LifeAmountInput_StepWait(void *arg0) {
 
 #pragma dont_inline reset
 
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 f64 Math_SinOfFrame(s32 arg0);
 extern void Node_SetColor(void *, void *);
 extern int ListCursor_GetIndex(void *);

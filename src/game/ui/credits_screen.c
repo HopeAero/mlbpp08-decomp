@@ -7,6 +7,8 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/pitching_practice_panel.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -85,7 +87,6 @@ extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
 extern void CreditsScreen_RemoveItem(void *, void *);
 extern void *Scene_GetManager(void);
 extern s32 fn_1_DA32C(void *);
-extern void LoadingSign_Show(s32);
 extern void *ModelFiles_Get(void);
 extern void Sound_LoadGroup(void *, s32);
 extern s32 Scene_GetPrevious(void *);
@@ -298,7 +299,6 @@ void Screen_UpdateLeave(void);
 
 #pragma cplusplus on
 extern "C" void Math_ClearVec4(void *);
-extern "C" void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
 
 #pragma cplusplus reset
@@ -669,7 +669,6 @@ int CreditsDaylight_Destroy(int arg0, int arg1) {
 }
 
 extern void Quad_Create(void *);
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 s32 CreditsDaylight_GetPeriod(void *arg0, u32 arg1);
 extern void Color_CopyFloats(void *, void *);
 void *CreditsShade_Create(void *arg0) {

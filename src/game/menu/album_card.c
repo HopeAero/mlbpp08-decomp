@@ -5,6 +5,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/match/cpu_sub.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -542,10 +543,8 @@ struct PlayerCard_4E9EB8 {
     void *labelImage;       /* 0x720 */
     Part_4E9EB8 *textBoxes[2]; /* 0x724 */
 };
-extern "C" void *TeamLogo_CreateIn(void *);
 extern "C" void TeamLogo_SetKind(void *, s32);
 extern "C" void TeamLogo_SetTeam(void *, s32);
-extern "C" void *TeamCell_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetSymbol(void *, s32);

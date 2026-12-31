@@ -1,6 +1,7 @@
 /* Functions from 0x00704158 to 0x00704D18 of ovl_main. */
 #include "common.h"
 #include "engine/2d/update_task.h"
+#include "game/match/play_camera.h"
 
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 
@@ -239,13 +240,6 @@ s32 fn_1_704244(s32 arg0, int arg1) {
 #pragma dont_inline reset
 #pragma dont_inline on
 
-extern "C" void PlayCamera_LimitBehindHome(void);
-extern "C" void PlayCamera_StartBaserunningView(void);
-extern "C" void PlayCamera_StartHighView(void);
-extern "C" void PlayCamera_StartHomeRunMode(void);
-extern "C" void PlayCamera_StartInjuryView(void);
-extern "C" void PlayCamera_StartTelevisionView(void);
-extern "C" void PlayCamera_StartTurningView(void);
 extern "C" void Stadium_ChangeWind(void);
 extern "C" void Stadium_CreateCrowd(void);
 extern "C" void Stadium_CreateVideoBoard(void);
@@ -297,13 +291,6 @@ extern void PlayCamera_UpdateHomeRunTrot(void *);
 
 #pragma dont_inline on
 typedef struct { f32 r, g, b, a; } V704F10 __attribute__((aligned(16)));
-extern void PlayCamera_LimitBehindHome(void);
-extern void PlayCamera_StartBaserunningView(void);
-extern void PlayCamera_StartHighView(void);
-extern void PlayCamera_StartHomeRunMode(void);
-extern void PlayCamera_StartInjuryView(void);
-extern void PlayCamera_StartTelevisionView(void);
-extern void PlayCamera_StartTurningView(void);
 extern void Stadium_ChangeWind(void);
 extern void Stadium_CreateCrowd(void);
 extern void Stadium_CreateVideoBoard(void);

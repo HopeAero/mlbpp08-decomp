@@ -5,6 +5,8 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/game_root.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -114,7 +116,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
-extern void *AtBatScene_Get(void);
 extern __declspec(section ".data") u32 lbl_1_bss_11F30;
 
 extern __declspec(section ".data") u32 lbl_1_bss_11F14;
@@ -1062,7 +1063,6 @@ void Effect_SetFootDustDrift(void *arg0) {
     FlipSprite_SetUpdateFunc(arg0, (s32)Effect_GrowFootDust);
 }
 
-extern void *GameRoot_GetWorldLayer(void);
 typedef struct {
     void *a;
     void *b;
@@ -1134,7 +1134,6 @@ extern "C" void *Effect_DestroySet(void *arg0, int arg1) {
 #pragma cplusplus reset
 
 void *Effect_CreateSet(void *);
-void Screen_MoveNode(void *, void *, s32);
 /* Creates the effects of the field. */
 void *Effect_NewSet(void *arg0) {
     void *p = Memory_New(0x118);

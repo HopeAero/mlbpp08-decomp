@@ -6,6 +6,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/match/hud/inning_board.h"
 
 typedef struct { s32 a, b, c; } Unk51421C;
 
@@ -1275,7 +1276,6 @@ void NumberText_SetSymbol(void *, s32);
 u8 Match_GetRowForm(void *, s32);
 void FormIcon_SetPicture(void *, s32);
 s32 Match_GetRowPosition(void *, s32);
-void InningBoard_Refresh(void *);
 void CountPanel_SetStrikes(void *, s32);
 void CountPanel_SetBalls(void *, s32);
 void CountPanel_SetOuts(void *, s32);

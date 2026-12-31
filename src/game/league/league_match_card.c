@@ -8,11 +8,9 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/match/announcer.h"
+#include "game/match/pitch_result.h"
 extern u32 lbl_1_data_12A150[];
-extern void *StretchBar_New(void *);
-extern void StretchBar_SetAxis(void *, s32);
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
-extern void StretchBar_SetWidth(void *, f32);
 extern void *Window_New();
 extern void Window_SetImmediateDraw(void *, s32);
 extern void Window_FlushBatch(void *);
@@ -945,10 +943,6 @@ void LeagueScheduleMatchCard_Build(void *arg0) {
 }
 
 extern u32 lbl_1_data_12A150[];
-extern void *StretchBar_New(void *);
-extern void StretchBar_SetAxis(void *, s32);
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
-extern void StretchBar_SetWidth(void *, f32);
 extern void *Window_New();
 extern void Window_SetImmediateDraw(void *, s32);
 extern void Window_FlushBatch(void *);

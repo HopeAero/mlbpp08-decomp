@@ -9,6 +9,10 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub_team.h"
+#include "game/match/game_root.h"
+#include "game/match/match_setup.h"
+#include "game/match/menu/match_lineup_rows.h"
 
 /* How well each kind of pitcher (row) does each pitching job (column). */
 extern const u8 lbl_1_rodata_1EFA0[8][8];
@@ -38,7 +42,6 @@ class V2423Del { public: virtual ~V2423Del(); };
 extern u8 *gMatch;
 extern u8 *Match_GetChangeState(void);
 extern u8 fn_1_7DAA8(void *);
-extern void Match_RefreshFielders(void);
 extern void MatchSub_BuildBenchList(void *, s32);
 extern void FielderMenu_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -219,8 +222,6 @@ typedef struct Unk23B248Side {
 } Unk23B248Side;
 
 extern Unk2375Outer *gAtBat;
-extern s32 CpuSub_FindRunnerIndex();
-extern u8 *CpuSub_GetEntry(s32);
 
 typedef struct Unk24E004 {
     void* unk0;
@@ -425,7 +426,6 @@ static inline s32 pitcherRating(u8 *info, u32 job) {
 #pragma dont_inline reset
 
 extern u8 *gMatch;
-void *CpuSub_GetPlayerAtPosition(int arg0);
 
 /* When the computer changes a fielder. The limits work as in PinchHitRule. */
 typedef struct FielderChangeRule {
@@ -487,7 +487,6 @@ static inline s32 needsRealPitcher(void) {
 }
 
 /* CpuSub_HasPitchersLeft. */
-s32 CpuSub_CountPitchersLeft(void);
 static inline s32 hasPitchersLeft(void) {
     if (((u8 *)CpuSub_GetTeam())[0x885] != 0) {
         return 0;
@@ -1024,7 +1023,6 @@ typedef struct ReliefRule {
 } ReliefRule;
 
 /* Either of the two pitchers waiting to come in has been chosen. */
-u32 CpuSub_GetWarmingPitcher(s32 arg0);
 static inline s32 hasRelieverWaiting(void) {
     u32 first = CpuSub_GetWarmingPitcher(0);
     u32 second = CpuSub_GetWarmingPitcher(1);
@@ -1036,8 +1034,6 @@ static inline s32 hasRelieverWaiting(void) {
 }
 
 /* Drops a waiting pitcher who is too tired. */
-void *CpuSub_GetPlayer(s32 arg0);
-void CpuSub_SetWarmingPitcher(s32 arg0, u32 arg1);
 static inline s32 dropTiredReliever(u32 slot) {
     s32 tired = 0;
     u32 id = CpuSub_GetWarmingPitcher(slot);
@@ -1107,8 +1103,6 @@ extern "C" void *Scene_GetManager(void);
 extern "C" void Scene_SetFiles(void *, void *, s32);
 extern "C" void Screen_SetState(void *, s32);
 extern "C" void Screen_StartBuild(void);
-extern "C" s32 LoadingSign_IsMade(void);
-extern "C" void LoadingSign_Show(s32);
 extern "C" void *BullpenStage_New(void *);
 
 class Unk2472D4Sub {
@@ -1516,7 +1510,6 @@ extern "C" void BullpenStage_Build(Stage24A824 *self, s32 parent, s32 view) {
 #pragma cplusplus reset
 
 extern s32 ModelFiles_IsListReady(void *, s32);
-extern void fn_1_25B288(void *);
 /* Waits for bullpen model files to finish loading and then animates both 3D warming-up pitchers. */
 void BullpenStage_Update(u8 *arg0) {
     switch (*(s32 *)(arg0 + 0x1B6C)) {
@@ -2237,7 +2230,6 @@ typedef struct { u8 f; u8 p[0x17]; } G24C590;
 #define SW24C590(a, b) { u8 tmp = (a); (a) = (b); (b) = tmp; }
 /* Substitutes a bench player as pinch runner for the runner on a given base. */
 void MatchSub_ApplyPinchRunner(s32 a, s32 i) {
-    s32 Bases_RefreshRunners();
     T24C590 *t = *(T24C590 **)(gMatch + 0x20000 - 0x6110);
     u8 *h = Match_GetChangeState();
     u8 v = MatchSub_GetRunnerRow(a);
@@ -2354,7 +2346,6 @@ static inline u8 *Rec24C6E4(void) { return Match_GetChangeState(); }
 static inline O24C6E4 *Obj24C6E4(void) { return *(O24C6E4 **)(gMatch + 0x19EF0); }
 /* Reverts all pending pinch-runner substitutions made during the current pause session. */
 void MatchSub_UndoPinchRunners(void) {
-    s32 Bases_RefreshRunners();
     O24C6E4 *o = Obj24C6E4();
     u8 *p = Rec24C6E4();
     s32 i;
@@ -2437,7 +2428,6 @@ void MatchSub_ApplyPitchingChange(u32 a, s32 i) {
 }
 
 extern u8 *Match_GetTeamGroups(u8 *);
-extern void Match_RefreshFielders(void);
 /* Restores the fielding team lineup and flags from backup when undoing a pitching change. */
 void MatchSub_UndoPitchingChange(void) {
     u8 *p;
@@ -2563,7 +2553,6 @@ static inline void Save24D440(u8 *p) {
 }
 #pragma dont_inline off
 extern u8 *gMatch;
-extern s32 Bases_RefreshRunners();
 void MatchSub_BuildBenchList(void *a, s32 flag);
 static inline void load_24D0BC(u8 *p) {
     u8 i;
@@ -2800,8 +2789,6 @@ void DefenseSubMenu_LoadFiles(void *arg0) {
 }
 
 void Screen_StartBuild(void);
-s32 LoadingSign_IsMade(void);
-void LoadingSign_Show(s32);
 /* Starts building a defensive substitution screen and hides the loading icon. */
 void DefenseSubMenu_StartBuild(void) {
     Screen_StartBuild();

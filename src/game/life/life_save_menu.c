@@ -7,6 +7,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pause_menu.h"
 struct T555A84 { s32 a, b, c; };
 struct TT555A84 { struct T555A84 t[4]; };
 extern struct TT555A84 lbl_1_rodata_2AE28;
@@ -440,8 +441,6 @@ extern void Math_ClearVec4(void *);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" void LifeSaveMenu_SetState(void *, s32);
 extern "C" void ListCursor_SetOrientation(void *, s32);
-extern "C" void fn_1_C7D24(void *, s32);
-extern "C" void fn_1_C7D2C(void *, s32);
 extern "C" void ListCursor_SetCount(void *, s32);
 extern "C" void ListCursor_SetColumns(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
@@ -1466,8 +1465,6 @@ extern "C" void LifeSaveMenu_PlaceCursor(void *arg0) {
 }
 
 extern "C" void ListCursor_SetOrientation(void *, s32);
-extern "C" void fn_1_C7D24(void *, s32);
-extern "C" void fn_1_C7D2C(void *, s32);
 extern "C" void ListCursor_SetCount(void *, s32);
 extern "C" void ListCursor_SetColumns(void *, s32);
 /* Prepares the choice among the three places to save. */

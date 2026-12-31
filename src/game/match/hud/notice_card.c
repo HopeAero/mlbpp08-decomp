@@ -5,6 +5,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/match/cpu_sub.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -874,7 +875,6 @@ extern "C" void *NoticeCard_Destroy(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *TeamCell_CreateOtherIn(void *, s32, s32);
 extern "C" void *PlayerPlate_New(void *, void *);
 /* Creates the window, the emblem, two names, the arrow and the text of the card of the notices. */
 extern "C" void NoticeCard_Build(void *arg0) {

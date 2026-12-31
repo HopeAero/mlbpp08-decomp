@@ -2,6 +2,12 @@
 #include "common.h"
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
+#include "game/match/at_bat/at_bat_calls.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/at_bat/before_pitch.h"
+#include "game/match/at_bat/pitch.h"
+#include "game/match/hud/replay_wipe.h"
+#include "game/match/state/exhibition_match_state.h"
 struct PlayState;
 extern struct PlayState *gAtBat;
 extern u8 *gMatch;
@@ -14,22 +20,16 @@ extern s8 Player_GetOwnPitchSpeedCut(void *);
 extern s32 abs(s32);
 extern s8 Player_GetFastballLifeTrait(void *);
 extern s8 Player_GetBreakingSpinTrait(void *);
-extern s32 Trait_IsDrKActive(void);
-extern s32 Pitch_FindBestBreakingSlot(void);
-extern s32 Pitch_GetStrength(s32);
 extern u8 Player_GetPitchType(void *, u8);
 extern u32 __cvt_fp2unsigned(f32);
 extern u32 Random_Next(void);
-extern void Pitch_SetStartAtHand(void);
 extern u16 Player_GetPitchingForm(void *);
 extern s32 PitchingForm_GetKind(u16);
 extern f32 Math_Atan2(f32, f32);
 extern f32 Rand_Between(f32, f32);
-extern f32 Math_CosFloat(f32);
 extern f32 Math_SinFloat(f32);
 extern f32 Math_Sqrt(f32);
 extern void Math_GetDirVector(u16, f32 *, f32 *);
-extern void *AtBatScene_Get(void);
 extern void Pitch_UpdateArrivalMark(void *);
 extern void AtBatScene_ShowBounceDust(void *);
 f32 Pitch_GetTypeBreakX(s32 i);
@@ -41,7 +41,6 @@ f32 Pitch_CalcBreakY(u32 kind);
 u32 Pitch_GetBreakMultiplier(u32 level, u32 kind);
 f32 Pitch_CalcPlateSpeed(f32 speed);
 f32 Pitch_ScaleFlightTime(f32 time, f32 speed);
-s32 Rand_TestChance(f32 chance);
 void Pitch_UpdateFlight(void);
 void Pitch_BounceOnGround(void);
 

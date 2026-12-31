@@ -5,6 +5,13 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/at_bat/at_bat_calls.h"
+#include "game/match/field/play_result.h"
+#include "game/match/hud/edge_marks.h"
+#include "game/match/hud/formation_menu.h"
+#include "game/match/match_setup.h"
+#include "game/match/state/exhibition_match_state.h"
+#include "game/match/walked_in_run_scene.h"
 #pragma dont_reuse_strings on
 void MatchState_RequestBallpark(void);
 
@@ -137,7 +144,6 @@ extern void Fade_CoverWith(int, int, int, int);
 extern void PracticeState_SetStep(s32 *, s32);
 extern void PracticeState_SetLevelStep(s32 *, s32, s32);
 extern void PracticeState_NextStep(void *);
-extern void Match_RequestHudFiles();
 s32 Fade_IsRunning(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
@@ -155,9 +161,6 @@ extern "C" Vt327B3C *PadManager_GetRemote(void *, s32);
 extern u8 Player_GetBattingSide(void *);
 extern s32 Match_IsPracticeMode(void);
 extern void *AtBatScene_Get(void);
-void *Input_GetPad(s32);
-extern void PlayTask_Close(void);
-extern void AtBat_CloseScene(void);
 extern s32 lbl_1_bss_1E138[2];
 extern __declspec(section ".data") u32 lbl_1_bss_11F30;
 
@@ -336,7 +339,6 @@ extern void PauseMenu_Close(void *arg0);
 
 #pragma dont_inline reset
 
-extern void Match_KeepOnlyHudFiles(void);
 
 #pragma dont_inline on
 
@@ -480,7 +482,6 @@ void PracticeState_RunLevel(void *p, void *arg1, s32 arg2);
 Step16 lbl_1_data_120780[4] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }
 };
-void Match_Start(void);
 void fn_1_779E0(void *, s32);
 void fn_1_773C(void *, s32);
 void fn_1_7750(void *, s32);
@@ -622,7 +623,6 @@ void PracticeState_RunStates(void *self) {
 
 extern const f32 lbl_1_rodata_25F00;
 void Match_CopyTeamsToLineups(void);
-void MatchCrew_Generate(s32);
 u32 Player_GetId(void *);
 void SuccessMatch_ClearProgress(void *);
 void MatchState_ResetForStart(void *);
@@ -854,7 +854,6 @@ void PracticeState_RunField(void *self) {
 #pragma use_lmw_stmw reset
 
 void PracticeState_SetupRules(void *);
-void Defense_PrepareFormations(void);
 /* Sets the time of day, the view and the uniforms of a practice. */
 void PracticeState_PrepareMatch(u8 *arg0) {
     ((void (*)(void *))MatchState_SetBallparkTime)(arg0);
@@ -1097,7 +1096,6 @@ void PracticeState_StartPractice(u8 *arg0) {
     extern s32 Match_IsSuccessMode(void);
     extern s32 SuccessMatch_GetKind(void);
     extern u8 *gMatch;
-    extern void Match_RefreshPlace(void);
     extern void PracticeState_NextStep(void *);
     if (Match_IsSuccessMode() != 0) {
         if (SuccessMatch_GetKind() == 4) {
@@ -1174,7 +1172,6 @@ void PracticeState_ChooseKind(u8 *arg0) {
 /* Prepares baserunning practice, seen from the field. */
 void PracticeState_StartBaserunning(u8 *arg0) {
     extern void *gField;
-    extern void Match_RefreshPlace(void);
     extern void PracticeState_NextStep(void *);
     gMatch[0x2C] = 0;
     gMatch[0x2B] = 2;
@@ -1195,7 +1192,6 @@ void PracticeState_StartBaserunningPlay(u8 *arg0)
 /* One frame of baserunning practice; after a second the pause is allowed. */
 void PracticeState_UpdateBaserunning(u8 *arg0) {
     extern u8 *gAtBat;
-    extern void Match_ReadPauseButton(void);
     if (gMatch[0x3CA] < 2) {
         if (gAtBat[0x3756D] > 0x3C) {
             gMatch[0x21] = 0;
@@ -1214,7 +1210,6 @@ void PracticeState_UpdateBaserunning(u8 *arg0) {
 /* One frame of batting practice. */
 void PracticeState_UpdateBatting(u8 *self) {
     extern void BattingPractice_Update(void);
-    extern void Match_ReadPauseButton(void);
     extern s32 Match_IsSuccessMode(void);
     if (gMatch[0x22] == 0) {
         BattingPractice_Update();
@@ -1235,7 +1230,6 @@ void PracticeState_UpdateBatting(u8 *self) {
 /* One frame of pitching practice. */
 void PracticeState_UpdatePitching(u8 *self) {
     extern void PitchingPractice_Update(void);
-    extern void Match_ReadPauseButton(void);
     extern s32 Match_IsSuccessMode(void);
     if (gMatch[0x22] == 0) {
         PitchingPractice_Update();
@@ -1256,8 +1250,6 @@ void PracticeState_UpdatePitching(u8 *self) {
 /* One frame of fielding practice; when the ball is hit goes to the field. */
 void PracticeState_UpdateFielding(u8 *arg0) {
     extern void FieldingPractice_Update(void);
-    extern void Match_RefreshPlace(void);
-    extern void Match_ReadPauseButton(void);
     if (gMatch[0x22] == 0) {
         FieldingPractice_Update();
         if (gMatch[0x2C] != 0) {
@@ -1281,7 +1273,6 @@ void PracticeState_UpdateFielding(u8 *arg0) {
 /* Fielding practice: closes the view of the at-bat. */
 void PracticeState_CloseFieldingView(u8 *arg0)
 {
-    void AtBat_CloseScene(void);
     void PracticeState_NextStep(void *);
     AtBat_CloseScene();
     *(s32 *)(arg0 + 0x44) = 0;
@@ -1345,8 +1336,6 @@ extern u8 *gAtBat;
 void PracticeState_EndFieldingPlay(u8 *arg0)
 {
     void PracticeState_NextStep(void *);
-    void PlayTask_Close(void);
-    void Match_RefreshPlace(void);
     if (Fade_IsRunning() == 0) {
         lbl_1_bss_1E138[0] = 1;
         gMatch[0x2b] = 1;
@@ -1385,8 +1374,6 @@ void PracticeState_PrepareNextFielding(u8 *arg0)
 /* One frame of the practice with full at-bats; outs and innings never count. */
 void PracticeState_UpdateFullAtBat(u8 *arg0) {
     extern void AtBat_Update(void);
-    extern void Match_RefreshPlace(void);
-    extern void Match_ReadPauseButton(void);
     if (gMatch[0x22] == 0) {
         AtBat_Update();
         if (gMatch[0x2C] != 0) {
@@ -1420,7 +1407,6 @@ void PracticeState_UpdateFullAtBat(u8 *arg0) {
 /* Full practice: closes an at-bat without a ball in play. */
 void PracticeState_EndFullAtBat(u8 *arg0) {
     extern u8 *gMatch;
-    void Match_FinishPlay(void);
     void PracticeState_SetStep(s32 *, s32);
     Match_FinishPlay();
     gMatch[0x3CA] = 0;
@@ -1430,7 +1416,6 @@ void PracticeState_EndFullAtBat(u8 *arg0) {
 /* Full practice: closes the view of the at-bat. */
 void PracticeState_CloseFullAtBatView(u8 *arg0)
 {
-    void AtBat_CloseScene(void);
     void PracticeState_NextStep(void *);
     AtBat_CloseScene();
     *(s32 *)(arg0 + 0x44) = 0;
@@ -1493,9 +1478,6 @@ void PracticeState_FadeOutFullPlay(u8 *arg0)
 void PracticeState_EndFullPlay(u8 *arg0)
 {
     void PracticeState_NextStep(void *);
-    void PlayTask_Close(void);
-    void Match_RefreshPlace(void);
-    void Match_FinishPlay(void);
     if (Fade_IsRunning() == 0) {
         lbl_1_bss_1E138[0] = 1;
         gMatch[0x2b] = 1;
@@ -1619,8 +1601,6 @@ void PracticeState_WaitEnd(u8 *arg0)
 /* Closes the views and marks the practice as finished. */
 void PracticeState_Finish(u8 *arg0)
 {
-    void AtBat_CloseScene(void);
-    void PlayTask_Close(void);
     void MatchState_SetPhase(void *, s32);
     AtBat_CloseScene();
     PlayTask_Close();
@@ -1746,7 +1726,6 @@ void PracticeState_OpenPauseMenu(u8 *arg0)
 }
 
 #pragma cplusplus on
-extern "C" void Match_ResumeFromPause(void);
 extern "C" u8 Match_GetBattingPlayer(void);
 extern "C" s32 fn_1_18A72C(void);
 extern "C" void AtBatScene_HideBuntMark(void *);
@@ -1857,8 +1836,6 @@ void PracticeState_WaitPauseFade(u8 *arg0) {
 
 /* Closes the views to leave the field (practice). */
 void PracticeState_ClosePauseViews(u8 *arg0) {
-    extern void AtBat_CloseScene(void);
-    extern void PlayTask_Close(void);
     extern void Ballpark_Show(void *, s32);
     s32 v = *(s32 *)(arg0 + 0x44);
     if (v >= 0) {
@@ -1871,7 +1848,6 @@ void PracticeState_ClosePauseViews(u8 *arg0) {
     }
 }
 
-extern void Match_PrepareMenuData(void);
 /* Leaves if the player quit; otherwise goes to the chosen screen (practice). */
 void PracticeState_ChoosePauseExit(u8 *arg0) {
     if (gMatch[0x24] == 2) {
@@ -2007,7 +1983,6 @@ void PracticeState_ReturnFromPause(u8 *arg0) {
     extern u8 *gMatch;
     extern s8 *gGameState;
     extern u8 *gAtBat;
-    extern void Match_RefreshFielders(void);
     extern void LineupChange_Resolve(void *);
     extern void *Stadium_Get(void);
     extern void Ballpark_Show(void *, s32);

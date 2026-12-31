@@ -1,6 +1,7 @@
 /* Functions from 0x005C6D04 to 0x005E5DE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/match/hud/pause_stats.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -211,7 +212,6 @@ int Player_GetSeasonPitchingGames();
 u32 Player_GetSeasonGamesStarted(u16);
 s32 Player_GetSeasonWins(u16);
 u32 Player_GetSeasonLosses(u16);
-void *Player_GetSeasonEra(void *);
 u32 Player_GetSeasonSaves(u16);
 #define A(f) ((s32 (*)(void *))(f))
 #define D0 ((s16)lbl_1_data_150420)

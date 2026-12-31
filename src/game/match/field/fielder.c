@@ -2,17 +2,29 @@
 #include "common.h"
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
+#include "game/match/field/ball.h"
+#include "game/match/field/cpu_field.h"
+#include "game/match/field/fielder_after_catch.h"
+#include "game/match/field/fielder_catch.h"
+#include "game/match/field/fielder_chase.h"
+#include "game/match/field/fielder_motion.h"
+#include "game/match/field/fielder_plan.h"
+#include "game/match/field/fielder_ready.h"
+#include "game/match/field/fielder_throw.h"
+#include "game/match/field/play.h"
+#include "game/match/field/play_calls.h"
+#include "game/match/field/play_result.h"
+#include "game/match/field/play_scene.h"
+#include "game/match/field/runner.h"
+#include "game/match/hud/pause_menu.h"
+#include "game/match/hud/replay_wipe.h"
 s32 Fielder_TagRunnersMidMotion(void);
-extern void Play_RaiseDust(f32, f32);
 extern void Fielder_StartThrow(void);
 s8 Bases_FindClosePlayRunner(s8);
-s32 Fielder_IsBallOnGloveSide(s32 arg0);
-extern void Fielder_StartRunMotion(s32 arg0);
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern u8 Fielder_HasArrivedAtBase(u8, f32, f32);
 extern void Defense_SetBaseFielder(u8);
-extern void Umpire_CallRunnerOut(void);
 extern u8 Umpire_FindNearestToBall(void);
 extern void Announcer_CallSafe(void *);
 extern void CommentaryTask_CallSafe(void *);
@@ -35,8 +47,6 @@ extern const f32 lbl_1_rodata_271C4;
 extern f32 gFielderProbe[];
 extern u8 Math_GetEighthTo(f32, f32, f32, f32);
 extern u8 Anim_MirrorDir(u8);
-extern s32 Bases_HasRunnerInPlay(void);
-extern void Fielder_PlayGetUpFromSlide(u8);
 extern void Fielder_AimThrowToBase(u8);
 
 typedef struct { u32 w[12]; } Blk30_33BAD8;
@@ -45,8 +55,6 @@ typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 extern u8 *gGameState;
 
 extern u8 Math_GetEighth(u16);
-extern void Defense_SetCursorOnBase(void);
-extern void Defense_SetCursorFree(void);
 
 extern const f32 gFielderJumpSpeeds[16];
 extern void *gField;
@@ -58,7 +66,6 @@ extern void Umpire_CallSafe(u8 arg0);
 extern u8 **lbl_1_bss_12068;
 extern u8 lbl_1_data_126AB8[24];
 extern void *gCurrentFielder;
-extern void Fielder_PlayAimedCatchMotion(u8);
 extern void Play_NoteHitBases(void);
 extern void Defense_ClearThrowTarget(void);
 extern void Fielder_StartHoldingBall(void);
@@ -71,9 +78,7 @@ extern void Fielder_SetDir(u8, u16);
 extern void Fielder_ThrowAlongArrival(u8);
 extern void Defense_HideSecondCursor(void);
 extern void Fielder_InitForPlay(u8);
-extern void Fielder_UpdateVisibility(void);
 extern f32 Fielder_GetJumpSpeed(u32);
-extern u8 Play_IsFielderMotionDone(u8);
 extern int Fielder_IsThrowReleased(u8);
 extern void Fielder_LeaveBaseAfterThrow(void);
 extern void Fielder_UpdateBaseContact(void);
@@ -89,14 +94,9 @@ static inline s32 fn_1_339F08_noFlags(void) {
     return 0;
 }
 extern f32 Math_GetAbsolute(f32);
-extern void Fielder_Move(s32);
-extern void Fielder_UpdateSpeedLevel(u8);
 extern const f32 lbl_1_rodata_2717C[];
 extern void Fielder_SlideAtFullSpeed(void);
-extern void Fielder_MoveToModel(u8);
-extern void Fielder_PlayTagReachMotion(u8);
 extern void Input_StartRumble(s32, s32, s32, s32);
-void Fielder_WatchStanding(void);
 s32 Fielder_GetMotion(s32);
 extern void Fielder_SetStep(s32);
 extern void Fielder_StandWithBall(void);
@@ -113,7 +113,6 @@ static inline s32 fn_1_368984_check(void) {
     return 1;
 }
 void Rand_RangeFromMatch(s32);
-void Umpire_ShowCallText(s32);
 #pragma cplusplus on
 struct VObj3858A4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 static inline void releaseState3797F0(void *state) {
@@ -185,7 +184,6 @@ extern void *CommentaryTask_Get(void);
 
 s32 Rand_Get(void);
 
-extern void Ball_DropOffGlove(void);
 
 #pragma dont_inline on
 
@@ -197,7 +195,6 @@ extern void Defense_FindBaseCoverers(void);
 extern void Sound_Post(s32);
 
 extern void Fielder_ChangeState(s8);
-extern void Fielder_ShowTroubleMark(s32);
 #pragma dont_inline on
 
 /* Plays the sound of the ball in the glove, sharper when the ball comes hard, and shakes the controller. */
@@ -327,7 +324,6 @@ void Fielder_RampPadStick(void *arg0) {
 }
 
 extern f32 Math_SinFloat(f32);
-extern f32 Math_CosFloat(f32);
 
 /* Chooses how well the machine fields by the score: better when its team is far behind, worse when it is far
    ahead. */
@@ -690,16 +686,8 @@ f32 lbl_1_data_126A70[9][2] = {
 };
 u8 lbl_1_data_126AB8[24] = { 4, 4, 4, 4, 4, 4, 3, 3, 3, 2, 2, 2, 1, 1, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0 };
 u8 gHeadShakeDirs[32] = { 6, 6, 6, 6, 6, 6, 6, 6, 2, 2, 2, 2, 2, 2, 2, 2, 6, 6, 6, 6, 6, 6, 6, 6, 2, 2, 2, 2, 2, 2, 2, 2 };
-extern void Fielder_UpdateReadyState(void);
-extern void Fielder_UpdateChase(void);
-extern void Fielder_UpdateAfterCatch(void);
-extern void Fielder_UpdateAfterTag(void);
-extern void Fielder_UpdateMisplay(void);
 extern void Fielder_UpdateHoldBall(void);
 extern void Fielder_UpdateRunWithBall(void);
-extern void Fielder_PrepareThrow(void);
-extern void Fielder_UpdateThrow(void);
-extern void Fielder_UpdateGoToBase(void);
 extern void Fielder_UpdateKnockedDown(void);
 extern void Fielder_UpdateIdleState(void);
 extern void Fielder_UpdateThrowDelay(void);
@@ -741,7 +729,6 @@ void (*gHardHitResultFuncs[10])(void) = {
     Fielder_MissHardHit,
     Fielder_GetHitByBall,
 };
-extern void CpuField_Update(void);
 extern f32 Math_Atan2(f32, f32);
 extern u8 *gGameState;
 extern s32 CpuField_PickLevelByScore(void);
@@ -906,11 +893,9 @@ void Fielder_ClearSpeed(void) {
 
 /* The fielder stops and goes back to standing and watching. */
 void Fielder_StandStill(void) {
-    s32 Bases_HasRunnerInPlay(void);
     void Fielder_ClearSpeed(void);
     s32 Fielder_IsBackTurnedAtWall(s32);
     void Fielder_ChangeState(s8);
-    extern void Fielder_PlayStandMotion(s32);
     extern void Fielder_TurnAround(s32);
     s32 wasSet;
 
@@ -1143,11 +1128,7 @@ void Fielder_CheckBaseArrival(void) {
 #pragma dont_inline on
 /* A fielder knocked down by a runner falls until he hits the ground and lies there. */
 void Fielder_UpdateKnockedDown(void) {
-    extern void Fielder_ApplyGravity(void);
-    extern u8 Play_IsFielderMotionDone(u8);
-    extern void Fielder_MoveToModel(u8);
     extern void Fielder_PlayGetUpAfterCrash(u8);
-    extern void Play_RaiseDust(f32, f32);
     extern void Fielder_SetState(s32, s32);
     extern void Fielder_LeaveBase(void);
     extern void *gCurrentFielder;
@@ -1193,7 +1174,6 @@ void Fielder_PlayMissMotion(void) {
     extern void Fielder_PlayMidMissMotion(s32);
     extern void Fielder_PlayMidMissArmSideMotion(s32);
     extern void Fielder_PlayMidMissGloveSideMotion(s32);
-    extern void Fielder_PlayGloveUpMotion(s32);
     extern void Fielder_PlayHighMissArmSideMotion(s32);
     extern void Fielder_PlayHighMissGloveSideMotion(s32);
     u8 r = Fielder_GetCatchSide();
@@ -1265,13 +1245,9 @@ void Fielder_StartHardHitRecovery(void) {
 #pragma dont_inline reset
 
 extern void Fielder_PlayMissMotion(void);
-extern void Ball_DropOffGlove(void);
-extern void Ball_DeflectUpward(void);
 extern void Fielder_MissHardHit(void);
 extern void Fielder_DeflectBall(void);
-extern void Ball_DeflectDownward(void);
 extern void Fielder_RollInjury(u8, s32);
-extern void Fielder_ShowHurtMark(s32);
 extern void Fielder_WatchBall(void);
 extern void Fielder_PlayCatchSound(void);
 extern void CommentaryTask_CallBobbledBall(void);
@@ -1420,7 +1396,6 @@ void fn_1_353690(void) {
 void Fielder_LetBallThrough(void) {
     s32 Ball_GetBaseDistanceLevel(u8);
     extern f32 Defense_GetThrowRatioLimit();
-    void Play_SettleHitBases(void);
     void Play_RecordError(s32);
     extern void CommentaryTask_CallBallThroughLegs(void *);
     void *owner = CommentaryTask_Get();
@@ -1529,9 +1504,7 @@ void Fielder_DropFly(void) {
 
 /* The fielder at the base drops the throw. */
 void Fielder_DropThrow(void) {
-    s16 Bases_GetRunnerFlags(void);
     s8 Bases_FindClosePlayRunner(s8);
-    void Play_SettleHitBases(void);
     void Play_RecordError(s32);
     void Fielder_StartErrorRecovery(void);
     s32 started;
@@ -1613,7 +1586,6 @@ void Fielder_LoseGrounderRunning(void) {
 void Fielder_OverrunGrounder(void) {
     s32 Ball_GetBaseDistanceLevel(u8);
     extern f32 Defense_GetThrowRatioLimit();
-    void Play_SettleHitBases(void);
     void Play_RecordError(s32);
     extern void CommentaryTask_CallBallThroughLegs(void *);
     u8 *half = (u8 *)gField + M2C_FIELD(gField, u8 *, 0x31FC) * 0x150;
@@ -1844,8 +1816,6 @@ extern void Fielder_RecordCatch(u8);
 extern void Fielder_CatchThrow(void);
 extern void Play_JudgeFirstTouch(void);
 extern void Fielder_StopRunning(void);
-extern f32 Fielder_GetTurnFrames(s32);
-extern void Defense_ReleaseSpareFielders(void);
 /* The fielder has the ball in front of him: he catches it, drops it or lets it go through. */
 void Fielder_TryCatchBall(void) {
     s32 way;
@@ -1997,7 +1967,6 @@ void Fielder_TryCatchBall(void) {
     Fielder_StartHoldingBall();
 }
 
-extern void Fielder_PlayWallCatchMotion(u8);
 void Fielder_PlayHighCatch(void);
 /* Starts the last part of the catching movement. */
 void Fielder_FinishCatchMotion(void) {
@@ -2014,10 +1983,6 @@ void Fielder_FinishCatchMotion(void) {
 }
 
 extern u8 Fielder_GetCatchSide(void);
-extern void Fielder_PlayLowCatchMotion(u8);
-extern void Fielder_PlayHighCatchMotion(u8);
-extern void Fielder_PlayHighCatchGloveSideMotion(u8);
-extern void Fielder_PlayHighCatchArmSideMotion(u8);
 /* Movement of catching a ball that comes high. */
 void Fielder_PlayHighCatch(void) {
     if (M2C_FIELD(gCurrentFielder, u8 *, 0xC) == 0 && M2C_FIELD(gCurrentFielder, u8 *, 0xD) == 7) {
@@ -2053,9 +2018,6 @@ void Fielder_PlayHighCatch(void) {
     }
 }
 
-extern void Fielder_PlayChestCatchMotion(u8);
-extern void Fielder_PlayChestCatchGloveSideMotion(u8);
-extern void Fielder_PlayChestCatchArmSideMotion(u8);
 /* Movement of catching a ball that comes at middle height. */
 void Fielder_PlayChestCatch(void) {
     if (M2C_FIELD(gCurrentFielder, u8 *, 0xC) == 0 && M2C_FIELD(gCurrentFielder, u8 *, 0xD) == 7) {
@@ -2092,8 +2054,6 @@ void Fielder_PlayChestCatch(void) {
 }
 
 extern void CommentaryTask_CallFlyOut(void *);
-extern void Runner_SetBatterOut(void);
-extern void Bases_SendRunnersBack(void);
 /* A ball is caught in the air: the batter is out and the runners must go back. */
 void Play_CatchFlyOut(void) {
     if (M2C_FIELD(gField, u8 *, 0x8) != 0) {
@@ -2179,7 +2139,6 @@ void Defense_ClearThrowTarget(void) {
     ((s8 *)gField)[0x3205] = -1;
 }
 
-extern void Play_EstimateHitBases(void);
 extern const f32 gArmRatioFactors[];
 extern f32 Defense_GetThrowRatioLimit();
 /* Notes how many bases the hit was worth when the ball comes back from the outfield. */
@@ -2188,9 +2147,6 @@ void Play_NoteHitBases(void) {
 }
 
 #pragma dont_inline off
-extern s32 Fielder_IsBallOnGloveSide(s32);
-extern s32 Fielder_CheckNoRunnerLeft(s32);
-extern void Ball_GiveToFielder(void);
 extern void Fielder_SetState(s32, s32);
 extern s32 Traits_HasBarehand(void *);
 /* The fielder has caught the ball: how long he needs before he can throw it. */
@@ -2389,7 +2345,6 @@ void Defense_PickRundownRunner(void) {
 #pragma function_align reset
 
 #pragma pop
-s16 Bases_GetRunnerFlags(void);
 
 #pragma opt_strength_reduction off
 #pragma opt_unroll_loops on
@@ -2548,10 +2503,7 @@ void Fielder_CatchThrow(void) {
 }
 
 void Fielder_RecordCatch(u8);
-void Defense_ReleaseSpareFielders(void);
 void Play_CatchFlyOut(void);
-void Ball_GiveToFielder(void);
-s32 Fielder_CheckNoRunnerLeft(s32);
 /* The fielder gets the ball in a dive, a jump or at the wall. */
 void Fielder_TakeBall(void) {
     u8 flag = M2C_FIELD(gField, u8 *, 0x3202);
@@ -2580,7 +2532,6 @@ void Fielder_TakeBall(void) {
     }
 }
 
-extern void Fielder_NoteGreatPlayInning(s32);
 extern void CommentaryTask_CallDivingCatch(void);
 extern void CommentaryTask_CallWallLeapCatch(void);
 extern void CommentaryTask_CallSlidingCatch(void);
@@ -2623,7 +2574,6 @@ void Fielder_AnnounceGreatCatch(u32 arg0) {
 }
 
 extern void CommentaryTask_CallCatchOnWall(void);
-extern void Ball_DropWallCatch(void);
 void Play_JudgeFirstTouch(void);
 /* A fielder up on the wall catches the ball, or it slips off his glove. */
 void Fielder_CatchOnWall(void) {
@@ -2696,7 +2646,6 @@ void Fielder_CatchOffWallLeap(void) {
     }
 }
 
-void Ball_DropJumpCatch(void);
 void Fielder_NextStep(void);
 /* The ball bounces off the glove of a fielder who jumped. */
 void Fielder_FumbleJumpCatch(void) {
@@ -2851,12 +2800,9 @@ static inline s32 isAtBase_356424(Fielder_352254 *man) {
 }
 /* The fielder with the ball stops, takes the right pose and waits for an order. */
 void Fielder_StandWithBall(void) {
-    s16 Bases_GetRunnerFlags(void);
     s32 Fielder_IsInRelayMotion(s32);
     void Fielder_PlayTagPoseMotion(s32);
-    void Fielder_PlayStandMotion(s32);
     s32 Catcher_HasJustCaught(u8);
-    s32 Fielder_IsBaseCatch(u32);
     s16 flags;
     Fielder_352254 *man;
 
@@ -2910,7 +2856,6 @@ void Play_JudgeFirstTouch(void) {
 
 /* Decides whether a touched ball is fair or foul by the place where it is. */
 void Play_JudgeFairOrFoul(void) {
-    void Runner_SetBatterOut(void);
     void Play_CallFoul(void);
     u8 *p = (u8 *)gField;
 
@@ -2952,7 +2897,6 @@ void Play_JudgeFairOrFoul(void) {
     }
 }
 
-void Runner_SetBatterOut(void);
 /* Calls a foul ball: one more strike, or the batter is out if he bunted with two. */
 void Play_CallFoul(void) {
     u8 *p = gMatch;
@@ -3273,9 +3217,6 @@ extern s32 Match_IsLifeMode(void);
 extern void *ModeMatch_Get(void);
 extern u8 Injury_GetLoweredBatterAbilities(u32);
 extern s32 abs(s32);
-extern void Fielder_PlayHoldBallMotion(s32);
-extern void Pitcher_PlayFollowThrough(s32);
-extern void Fielder_PlayStandMotion(s32);
 extern void Fielder_PlaceForPlay(u32);
 extern void Fielder_UpdateModelPos(s32);
 extern u8 Player_GetMainPosition(void *);
@@ -3529,7 +3470,6 @@ void Fielder_PlaceForPlay(u32 i) {
 #pragma dont_inline reset
 
 extern const f32 lbl_1_rodata_271C4;
-extern void Defense_ResetHelperCursor(void);
 extern s32 Rand_Get(void);
 extern void Runner_StartFall(u8);
 extern void Fielder_SetState(s32, s32);
@@ -3667,7 +3607,6 @@ void Fielder_BlockHomePlate(void) {
 void Fielder_KnockDownByCollision(s32 arg0) {
     extern void Fielder_SetKnockDownSpeed(s32);
     extern void Fielder_PlayDiveCatchMotion(s32);
-    extern void Fielder_StartDiveMotion(s32);
     extern void fn_1_3581F0(s32);
 
     Sound_PlayEffect(Engine_GetSound(), 0x2016);
@@ -3713,7 +3652,6 @@ s32 Fielder_TagNearbyRunners(void) {
     extern u8 Fielder_TryTagRunner(u8);
     extern void Fielder_TagOutRunner(u8);
     extern void Runner_RollInjury(u8, s32);
-    extern void Runner_ShowHurtMark(s32);
     extern void Fielder_PutOutRunner(u8);
     u8 i;
     u8 result;
@@ -3897,7 +3835,6 @@ u8 Fielder_TryTagRunner(u8 idx) {
     extern u8 Fielder_CanTagRunner(u8);
     extern s32 Traits_HasTackle(void *);
     extern s32 Traits_HasBlocker(void *);
-    extern void *Replay_Get(void);
     extern void Replay_SetReason(void *, s32);
     extern void Fielder_TagSafeRunner(u8);
     extern void Fielder_TagOutRunner(u8);
@@ -4057,7 +3994,6 @@ void Umpire_CallSafeOnBase(u8 arg0) {
 }
 
 extern f32 Math_GetAbsoluteFloat(f32);
-extern void *Replay_Get(void);
 extern void Replay_SetReason(void *, s32);
 extern void Fielder_PutOutRunner(u8);
 extern void Umpire_TryCallRunnerSafe(u8);
@@ -4147,7 +4083,6 @@ void Fielder_PutOutRunner(u8 arg0) {
     ((void (*)(u8))Umpire_CallRunnerOut)(arg0);
 }
 #pragma ppc_iro_level reset
-extern void Umpire_CallRunnerOut(void);
 extern u8 Umpire_FindNearestToBall(void);
 extern void Announcer_CallSafe(void *);
 extern void CommentaryTask_CallSafe(void *);
@@ -4304,9 +4239,6 @@ void Fielder_StartSlidingCatch(void) {
 }
 void Fielder_PlayJumpMotion(u8);
 void Fielder_PlaySlidingCatchMotion(u8);
-void Fielder_HitWall(void);
-void Fielder_MoveAtPace(f32);
-void Play_RaiseJumpDust(f32, f32);
 /* Puts a fielder at full speed in a feet first slide. */
 void Fielder_SlideAtFullSpeed(void) {
     Play_RaiseJumpDust(*(f32 *)((u8 *)gCurrentFielder + 0x18), *(f32 *)((u8 *)gCurrentFielder + 0x1C));
@@ -4338,9 +4270,6 @@ void Fielder_SlideAtFullSpeed(void) {
         Fielder_SetState(1, 0xE);
     }
 }
-extern void Fielder_StartLungeMotion(s32);
-extern void Fielder_PlayRunningLeapMotion(s32);
-extern s32 Fielder_IsBallOverhead(s32);
 extern u32 Math_GetDirTo(f32, f32, f32, f32);
 extern void Fielder_LeaveBase(void);
 extern f32 Fielder_GetJumpSpeed(u32);
@@ -4520,7 +4449,6 @@ void Fielder_SlowSlidingCatch(void) {
 #pragma auto_inline off
 extern u8 Fielder_CheckReachForThrow(s32, f32, f32);
 extern u8 Fielder_CanReachPoint(s32, f32, f32, f32);
-extern s32 Fielder_IsOnWall(s32);
 extern f32 Math_GetDistanceSquared(f32, f32, f32, f32);
 static inline void meetAt_359E54(s32 i, u16 at) {
     PLAY_352254->fielder[i].catchX = PLAY_352254->pathX[at];

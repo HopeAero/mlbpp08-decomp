@@ -9,8 +9,9 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/match/announcer.h"
+#include "game/match/hud/match_title.h"
 extern u32 lbl_1_data_12A150[];
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -191,7 +192,6 @@ static inline void fn_38BA_v10(void *p, s32 a) { ((Obj38BA *)p)->vf10(a); }
 class Obj3FD0C4 { public: virtual void vf08(s32); };
 static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
 #pragma cplusplus reset
-extern int fn_1_C4044(void);
 extern u8 lbl_1_data_12C638[12];
 void *LeagueScheduleRowStore_Create(void *);
 int LeagueScheduleRowStore_Clear(void *);
@@ -731,7 +731,6 @@ class D397EEC { public: virtual ~D397EEC(); };
 #pragma cplusplus reset
 
 extern u32 lbl_1_data_12A150[];
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 
 #pragma use_lmw_stmw on

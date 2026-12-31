@@ -1,6 +1,14 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "FCE6CWidget.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/decision.h"
+#include "game/match/field/runner_before_pitch.h"
+#include "game/match/match_heroes_and_sides.h"
+#include "game/match/match_plate_appearance.h"
+#include "game/match/match_queries.h"
+#include "game/match/match_setup.h"
+#include "game/match/recorded_camera.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -10,17 +18,11 @@ typedef struct LineupPlayer { u8 pad0[0x14]; u8 *info; u8 pad18[0x14]; } LineupP
 typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad759C[0x144]; u8 zoneCount[13]; u8 pad76ED[0xF5D]; u8 atBat[2]; } BatterSlots;
 #define batterSlots ((BatterSlots *)((u8 *)(*(void **)&gAtBat) + 0x30000))
 #define pitchView ((PitchView *)((u8 *)(*(void **)&gAtBat) + 0x30000))
-extern void Decision_Finish(void);
 extern s32 fn_1_18A72C(void);
-extern void Bases_UpdateBeforePitch(void);
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -73,7 +75,6 @@ extern const u8 lbl_1_rodata_4739C[4]; /* percent chance by level (0x1B) */
 extern const u8 lbl_1_rodata_473A0[156];
 extern u8 **lbl_1_bss_12068;
 extern G73F324 *gAtBat;
-extern void Runner_OrderSteal(s32);
 
 typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
@@ -102,12 +103,10 @@ static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 extern s32 Rand_Range(s32);
 extern s32 Match_IsSuccessMode(void);
-extern s32 Match_GetBattingDeficit(void);
 
 #pragma dont_inline on
 
 extern void Sound_PlayForBatter(s32);
-extern void Decision_CheckStarterWin(void);
 #pragma auto_inline off
 /* State of the at-bat and of the game, read by offset until their layouts are known. */
 /* The alignment belongs to the struct: on the typedef it turns the optimizer off. */
@@ -478,21 +477,13 @@ static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
 
 #pragma pop
 
-extern void Decision_UpdateReliefWin(void);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void Match_RefreshFielders(void);
-extern void Decision_Finish(void);
-
-extern void Pitcher_CountOut(void);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void Lineup_AddAppearance(u8, u8, u8);
 
 /* Announces the player now in a slot and gives them the slot's position. */
 static inline void applyLineupSlot(LineupPlayer *players, LineupSlot *slot, u32 index) {
@@ -921,7 +912,6 @@ typedef struct { u8 b; u8 p[7]; } E73E918;
 typedef struct { u8 p0[8]; u8 x8; u8 p1[0x27]; } B73E918;
 typedef struct { u8 p0[0x3759a]; u8 tbl[2]; u8 c0, c1, c2, c3, p4[2], x375a2, x375a3; u8 p1[0x37cd0 - 0x375a4]; E73E918 e[2]; } H73E918;
 extern u8 lbl_1_data_125A98;
-u8 Match_IsBattingSideStarterIn(void);
 #define G ((G73E918 *)gMatch)
 #define H (*(H73E918 **)&gAtBat)
 
@@ -996,7 +986,6 @@ void Decision_ClearOnTie(void) {
 void Decision_CheckStarterWin(void) {
     extern u8 *gMatch;
     extern G73F324 *gAtBat;
-    extern u8 Match_IsBattingSideStarterIn(void);
 
     if (gMatch[0x3D4] == 0
         && *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759A + (gMatch[3] ^ gMatch[2])) != 0xFF
@@ -1016,7 +1005,6 @@ typedef struct { u8 p0[0x3759a]; u8 tbl[2]; u8 c0, c1, c2, c3, x375a0, x375a1, x
 #define G ((G73ECEC *)gMatch)
 #define H (*(H73ECEC **)&gAtBat)
 
-u8 Match_IsStarterPitching(void);
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline u8 valid73ECEC(s32 x) {
@@ -1141,9 +1129,7 @@ u8 Decision_GetWinner(s32 arg0) {
     return r;
 }
 extern void Decision_MarkCompleteGames(void);
-extern void Match_AddPlayersMerit(void);
 extern s32 SuccessMatch_IsAnyNow(void);
-extern int SuccessMatch_KeepOwnStats(...);
 typedef struct F73F324 { u8 f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1, f02 : 1, f01 : 1; } F73F324;
 typedef struct P73F324 { u8 x0; F73F324 b1, b2; u8 x3; u8 pad[0x2C]; } P73F324;
 extern u8 *gMatch;
@@ -1335,7 +1321,6 @@ void Decision_MarkCompleteGames(void) {
 #pragma opt_common_subs reset
 #pragma function_align reset
 
-void Runner_UpdateBeforePitch(u32 arg0);
 #pragma opt_strength_reduction off
 /* Moves the runners on base for one frame while the ball is not in play. */
 void Bases_UpdateBeforePitch(void) {

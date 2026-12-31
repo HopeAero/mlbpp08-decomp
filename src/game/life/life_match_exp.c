@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "game/match/match_setup.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -356,7 +357,6 @@ typedef struct Points_49F048 {
 extern "C" {
 extern s32 Life_IsPlayerInMajors(void);
 extern s32 LifeGrowth_GetPhase(u8, s32);
-extern u16 Stats_CalcAverage(u32, u32);
 extern s32 LifeSeason_IsSkipping(void);
 extern u8 *Life_GetDayPitching(void);
 extern u8 *Life_GetDayBatting(void);

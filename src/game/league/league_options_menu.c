@@ -9,7 +9,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
+#include "game/match/announcer.h"
+#include "game/match/hud/formation_menu.h"
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -840,7 +841,6 @@ extern void LeagueOptionsMenu_ShowCursor(void *, s32);
 #pragma pop
 #pragma cplusplus reset
 
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 
 #pragma use_lmw_stmw on
@@ -2527,14 +2527,12 @@ void *LeagueFormationMenu_New(void *arg0) {
 
 extern Unk8003E330 *LeagueFormationMenu_Create(Unk8003E330 *, s32);
 extern void *lbl_1_data_12A9B8[];
-extern void FormationMenu_Create(void *, s32);
 Unk8003E330 *LeagueFormationMenu_Create(Unk8003E330 *arg0, s32 arg1) {
     FormationMenu_Create(arg0, arg1 != 0);
     arg0->unk0 = ((u8 *)lbl_1_data_12A9B8);
     return arg0;
 }
 
-extern void FormationMenu_Destroy(void *, int);
 s32 LeagueFormationMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         FormationMenu_Destroy((void *)arg0, 0);
@@ -3514,11 +3512,6 @@ extern void FielderMenu_SetupMarks(void);
 extern void FielderMenu_Update(void);
 extern void FielderMenu_UpdateList(void);
 extern void FielderMenu_UpdateTopButtons(void);
-extern void FormationMenu_Build(void);
-extern void FormationMenu_HideCursor(void);
-extern void FormationMenu_LoadFiles(void);
-extern void FormationMenu_ShowCursor(void);
-extern void FormationMenu_Update(void);
 extern void LineupMenu_BuildParts(void);
 extern void LineupMenu_GetSide(void);
 extern void LineupMenu_GetTeam(void);
@@ -3636,7 +3629,6 @@ extern void GameMode_GetPlayerAge(void);
 extern void GameMode_GetStars(void);
 extern void GameMode_GetPlayerLeague(void);
 extern void GameMode_DressPlayer(void);
-extern void fn_1_981D4(void);
 extern void fn_1_CD8D8(void);
 extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateHelpOverlay(void);

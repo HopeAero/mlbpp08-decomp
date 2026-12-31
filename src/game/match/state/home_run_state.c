@@ -5,6 +5,12 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/at_bat/at_bat.h"
+#include "game/match/at_bat/at_bat_calls.h"
+#include "game/match/at_bat/at_bat_input.h"
+#include "game/match/field/play_result.h"
+#include "game/match/hud/edge_marks.h"
+#include "game/match/walked_in_run_scene.h"
 #pragma dont_reuse_strings on
 s32 lbl_1_data_1218A0 = -1; /* the lane of the last frame */
 void MatchState_ReleaseClubData(void);
@@ -132,7 +138,6 @@ extern void MatchState_ChooseAfterMatch(void *);
 extern void MatchState_ResetForReturn(void *);
 void *Stadium_Get(void);
 extern void Fade_CoverWith(int, int, int, int);
-extern void Match_RequestHudFiles();
 extern s32 HomeRunState_GetStep(void *);
 s32 Fade_IsRunning(void);
 #pragma cplusplus on
@@ -149,9 +154,6 @@ public:
 extern "C" Vt327B3C *PadManager_GetRemote(void *, s32);
 #pragma cplusplus reset
 extern u8 Player_GetBattingSide(void *);
-void *Input_GetPad(s32);
-extern void PlayTask_Close(void);
-extern void AtBat_CloseScene(void);
 extern s32 lbl_1_bss_1E138[2];
 extern __declspec(section ".data") u32 lbl_1_bss_11F30;
 
@@ -1204,7 +1206,6 @@ void HomeRunState_PrepareAtBat(u8 *arg0) {
         HomeRunState_NextStep(arg0 + 0x3AA8);
     }
 }
-void AtBat_Update();
 void Match_ReadPauseButton();
 void Match_RefreshPlace();
 s32 HomeRunState_IsRoundOver(void);
@@ -1259,7 +1260,6 @@ void HomeRunState_EndTurn(u8 *arg0) {
     extern u8 *gField;
     extern const f32 lbl_1_rodata_25F38;
     extern void Match_NextBatter(void);
-    extern void AtBat_SetState(s32);
     u8 next = (*(u8 **)(gMatch + 0x19EF0))[5] + 1;
     if (next == 1) {
         if (((s8 *)gField)[9] != 0) {
@@ -1286,7 +1286,6 @@ void HomeRunState_EndTurn(u8 *arg0) {
 /* The ball is hit: closes the view of the at-bat. */
 void HomeRunState_CloseAtBatView(u8 *arg0)
 {
-    void AtBat_CloseScene(void);
     void HomeRunState_NextStep(void *);
     AtBat_CloseScene();
     *(s32 *)(arg0 + 0x44) = 0;
@@ -1377,7 +1376,6 @@ typedef struct { u32 pad:11, f:2, rest:19; } Bits2FE368;
 #pragma dont_inline off
 #pragma inline_depth(8)
 void Ballpark_SetTimeOfDay(void *, unsigned long, unsigned long, void *);
-void AtBat_SetState(long);
 static inline u32 Room2FE368(u8 *p) { return *(u16 *)(p + 0x37C0E); }
 static inline u8 *Game2FE368(void) { return (u8 *)gAtBat; }
 /* Goes to the next pitch; whoever has hit only home runs gets an extra one after the tenth and the sky changes. */
@@ -1745,8 +1743,6 @@ void HomeRunState_WaitPauseFade(u8 *arg0) {
 
 /* Closes the views to leave the field (home runs). */
 void HomeRunState_ClosePauseViews(u8 *arg0) {
-    extern void AtBat_CloseScene(void);
-    extern void PlayTask_Close(void);
     extern void Ballpark_Show(void *, s32);
     s32 v = *(s32 *)(arg0 + 0x44);
     if (v >= 0) {

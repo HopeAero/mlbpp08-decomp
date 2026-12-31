@@ -1,6 +1,7 @@
 /* Functions from 0x00704D18 to 0x00705100 of ovl_main. */
 #include "common.h"
 #include "engine/2d/update_task.h"
+#include "game/match/play_camera.h"
 
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 
@@ -16,7 +17,6 @@ struct FieldVec {
 extern s32 Task_Start(s32, s32, s32);
 extern void Stadium_Create(void *, s32);
 extern f32 *PlayCamera_GetPlace(void *, f32 *, u8);
-extern void PlayCamera_SetPlace(void *, s32, f32 *);
 extern void Stadium_Build();
 extern void Stadium_Destroy(void *, int);
 extern void Memory_Delete(void *);
@@ -291,13 +291,6 @@ extern void Sky_GetOutsideTint();
 extern void Node_SetColor();
 extern s32 Org04Stadium_Destroy(s32 arg0, int arg1);
 extern void Org04Stadium_TintBySky(S704F10 *p, s32 a1, s32 a2, u8 *c);
-extern void PlayCamera_LimitBehindHome(void);
-extern void PlayCamera_StartBaserunningView(void);
-extern void PlayCamera_StartHighView(void);
-extern void PlayCamera_StartHomeRunMode(void);
-extern void PlayCamera_StartInjuryView(void);
-extern void PlayCamera_StartTelevisionView(void);
-extern void PlayCamera_StartTurningView(void);
 extern void Stadium_ChangeWind(void);
 extern void Stadium_CreateCrowd(void);
 extern void Stadium_CreateVideoBoard(void);

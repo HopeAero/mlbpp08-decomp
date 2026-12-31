@@ -4,6 +4,10 @@
 #include "engine/scene/node.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/pitching_practice_panel.h"
+#include "game/match/hud/replay_wipe.h"
+#include "game/match/hud/runner_boxes.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -53,7 +57,6 @@ extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
 extern void Node3D_SetPosition(void *, f32 *);
 extern void Node3D_SetRotation(void *, void *);
 extern void CreditsScreen_RemoveItem(void *, void *);
-extern void LoadingSign_Show(s32);
 #pragma cplusplus on
 extern "C" {
 }
@@ -80,8 +83,6 @@ typedef struct Unk28FA58 {
 
 f32 Math_SinFloat(f32);
 extern f32 Random_GetFloatRange_800195E4(f32, f32);
-extern f32 Math_CosFloat(f32);
-void *fn_1_B9BD0(void *);
 void Anim_SetMotion(void *, int, void *, int, int);
 void Anim_SetMirrored(void *, int);
 void Anim_UpdateBlend(void *, int);
@@ -243,7 +244,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
 
 #pragma cplusplus on
 extern "C" void Math_ClearVec4(void *);
-extern "C" void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 
 #pragma cplusplus reset
 
@@ -426,7 +426,6 @@ extern "C" void *Vec_NormalizeSelf(void *);
 
 #pragma cplusplus reset
 
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 
 extern void Math_ClearVec4(void *);
 

@@ -8,6 +8,9 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/game_root.h"
+#include "game/match/state/exhibition_match_state.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
@@ -100,13 +103,11 @@ static inline void ClearWork_29509C(void) {
     memset(gMiniMatch + 0xCA0, 0, 2);
 }
 #pragma pop
-extern u8 Lineup_GetFirstReliever(u8);
 extern void MenuScreen_Build(void *);
 extern void *PracticePitchingMenu_Create(void *);
 extern void *Scene_GetManager(void);
 extern s32 fn_1_DA32C(void *);
 extern void Scene_ShowBackground(void *);
-extern void LoadingSign_Show(s32);
 #pragma cplusplus on
 extern "C" {
 }
@@ -471,7 +472,6 @@ extern "C" void PlayerCard_SetVisible(void *arg0, s32 arg1);
 extern "C" s32 ListCursor_GetVisibleRow(void *);
 extern "C" s32 ListCursor_GetVisibleColumn(void *);
 extern "C" s32 Match_GetTeam(s32);
-extern "C" void *TeamCell_Create(void *, s32, s32);
 extern "C" s32 Team_IsArrange(s32);
 extern "C" s32 Arrange_GetTeam(s32);
 
@@ -531,15 +531,6 @@ s32 Team_IsArrange(s32);
 s32 Match_GetTeam(s32);
 void Match_BuildArrangeTeam(s32, s32, s32);
 void fn_1_3FE010(s32, u8, void *);
-u8 Lineup_GetStarterCount(s32 team);
-u8 Lineup_GetFirstStarter(s32 team);
-u8 Lineup_GetBenchCount(s32 team);
-u8 Lineup_GetFirstBench(s32 team);
-u8 Lineup_GetRelieverCount(s32 team);
-u8 Lineup_GetMinorFielderCount(s32 team);
-u8 Lineup_GetFirstMinorFielder(s32 team);
-u8 Lineup_GetMinorPitcherCount(s32 team);
-u8 Lineup_GetFirstMinorPitcher(s32 team);
 u8 Player_GetMainPosition(void *);
 void *Lineup_GetRow(s32, s16);
 void ListCursor_SetOrientation(void *, s32);
@@ -906,7 +897,6 @@ void Screen_AddTitle(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(void *, s32);
 s32 Match_GetTeam(s32);
-void *TeamCell_Create(void *, s32, s32);
 s32 Team_IsArrange(s32);
 s32 Arrange_GetTeam(s32);
 void Screen_AddHelpItem(void *, s32);

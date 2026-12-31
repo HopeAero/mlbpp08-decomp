@@ -4,6 +4,18 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "game/match/at_bat/broken_bat.h"
+#include "game/match/field/ball.h"
+#include "game/match/field/fielder.h"
+#include "game/match/field/fielder_plan.h"
+#include "game/match/field/fielder_speed_and_look.h"
+#include "game/match/field/play.h"
+#include "game/match/field/play_calls.h"
+#include "game/match/field/umpire.h"
+#include "game/match/match_heroes_and_sides.h"
+#include "game/match/match_plate_appearance.h"
+#include "game/match/match_setup.h"
+#include "game/match/state/exhibition_match_state.h"
 /* Speed grade (0-15) of a man to one of the five classes used below. */
 static u8 s_speedClass[16] = { 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4 };
 /* Factor of the seconds a fielder needs, by speed grade. */
@@ -110,15 +122,12 @@ static inline BOOL InRange1B1C(s32 v) {
 extern u8 *gAtBat;
 extern u8 *gField;
 extern float lbl_1_rodata_28958;
-extern u8 Play_IsGameEndingHomeRun(void);
 #pragma cplusplus on
 extern "C" {
 /* Message and texture ids of the two result windows (LeagueMatchCard_SetState to LeagueScheduleMatchCard_BuildParts): they start
  * their original file's .data, so they go first once this file is split at League_SetMatchIndex. */
 }
 #pragma cplusplus reset
-extern void Fielder_UpdateModelPos(s32);
-s32 Math_GetDirTo(f32 x1, f32 y1, f32 x2, f32 y2);
 extern u8 *lbl_1_bss_12068;
 extern u8 lbl_1_bss_13640;
 extern u8 lbl_1_bss_13641;
@@ -138,24 +147,16 @@ extern u8 *gCurrentRunner;
 extern s32 PlayScene_IsRunnerMotionDone(void *, s32);
 u8 Anim_MirrorDir(s32);
 extern f32 gBasePositions[][2];
-extern f32 Math_GetDistance(f32, f32, f32, f32);
 extern void Bases_ScoreRunner(u8);
-extern void Ball_LaunchFromBat(s32);
 extern void Ball_StartPlay(s32);
-extern void Defense_InitFielders(void);
 extern void Runner_InitBatterRun(void);
 extern void PlayCamera_Start(u8 *, u8);
-extern void Hud_StartFielderName(void);
-extern void Defense_PrepareForHit(void);
 extern void Defense_CalcMeetingPoints(void);
-extern void Defense_GiveBuntOrders(void);
-extern void Bat_StartLoose(void);
 extern void *CommentaryTask_Get(void);
 extern void CommentaryTask_CallBunt();
 extern void *Announcer_Get(void);
 extern void fn_1_23483C();
 extern void Runner_InitBatterOffPlate(void);
-extern void Umpire_GatherAtHome(void);
 extern void Runner_InitPracticeRunner(s32);
 /* Index of the first of the four records whose counter has run out, or -1. */
 #pragma push
@@ -194,15 +195,11 @@ static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(
 extern u8 gMem1Heap[];
 extern void Play_ClearMemory(void);
 extern s32 Play_TrySkipHomeRun(void);
-extern void Hud_ShowBatterName(s32, s32);
 extern void Hud_StartRunsCard(void);
 extern void Announcer_CallRunsCard(void *);
-extern void Ball_Update(void);
 extern u8 *Ballpark_GetStadium(void);
 extern void PlayCamera_Update(void *);
-extern void Defense_UpdateFielders(void);
 extern void Bases_Update(void);
-extern void Umpire_Update(void);
 extern void Play_UpdateCallText(void);
 #pragma cplusplus on
 struct Obj38DEEC {
@@ -242,9 +239,7 @@ typedef struct Unk3DD330 {
 } Unk3DD330;
 /* member-function state constants {0, -1, func} of PlayTask_Create */
 extern Unk3DD330 lbl_1_data_131CD4;
-void *Play_GetScene(void);
 extern float gArmThrowPace[];
-void Play_Reset();
 extern __declspec(section ".data") u32 gSeasonFeats;
 
 extern __declspec(section ".data") u32 gModeFormations;
@@ -1164,7 +1159,6 @@ extern float gArmThrowPace[16];
 #pragma opt_common_subs reset
 
 static inline void *fn_1_3D248C_Player(int i) {
-    void *Play_GetScene(void);
     return ((void **)((unsigned char *)Play_GetScene() + 0xf0))[i];
 }
 
@@ -1437,8 +1431,6 @@ void Play_Reset(void) {
 #pragma ppc_iro_level reset
 #pragma opt_unroll_loops reset
 
-extern void Input_KeepPads(void);
-extern void Input_ReadRunners(void *);
 extern void Input_ReadFielding(void *);
 
 /* Tells whether the match is over: ended, or the last inning finished with one team ahead. */
@@ -1474,7 +1466,6 @@ s32 Match_IsDecided(void) {
 #pragma dont_inline reset
 #pragma dont_inline off
 #pragma auto_inline off
-void Hud_HideFielderName(void);
 static inline void End_3D703C(void) {
     if ((s8)gField[9] == 0 && gField[0x54] == 0) {
         Hud_HideFielderName();
@@ -1482,10 +1473,8 @@ static inline void End_3D703C(void) {
     gField[0] = 2;
     gField[1] = 0;
 }
-extern void Hud_ClearPlaySigns(void);
 extern void Hud_UpdateFlightDistance(u16);
 extern void Ball_UpdateVisibility(void);
-extern void Fielder_UpdateVisibility(void);
 extern void Runner_UpdateVisibility(void);
 extern void HomeRun_StartPlay(void);
 extern void HomeRun_UpdateFlight(void);
@@ -1516,9 +1505,6 @@ void HomeRun_UpdatePlay(void) {
                                             : (s32)Math_GetDistance(0.0f, 0.0f, *(f32 *)(gField + 0x3210), *(f32 *)(gField + 0x3214)));
 }
 #pragma pop
-void Ball_SetWindAndCurve(void);
-void Umpire_InitForPlay(void);
-void Defense_GiveHitOrders(void);
 void Runner_InitBatterAtPlate(void);
 #pragma push
 #pragma dont_inline off
@@ -1599,7 +1585,6 @@ void fn_1_3D71F8(void) {
 
 /* In Home Run mode, waits a moment after a foul and ends the play. */
 void HomeRun_UpdateFoul(void) {
-    extern void Hud_HideFielderName(void);
     (*(u16 *)(gField + 2))++;
     Play_UpdateCallText();
     Ball_Update();
@@ -1650,7 +1635,6 @@ void HomeRun_StartOverFence(void) {
 
 /* In Home Run mode, waits after a home run and ends the play. */
 void HomeRun_WaitOverFence(void) {
-    extern void Hud_HideFielderName(void);
     (*(u16 *)(gField + 2))++;
     Ball_Update();
     PlayCamera_Update(Ballpark_GetStadium() + 0x40);
@@ -1682,8 +1666,6 @@ void Injury_UpdateScene(void) {
     steps[gField[0]]();
 }
 
-extern void Input_KeepPads(void);
-extern void Input_ReadRunners(void *);
 extern void Input_ReadFielding(void *);
 /* Starts the scene of the injured players. */
 void Injury_StartScene(void) {
@@ -1742,7 +1724,6 @@ typedef struct {
     Man3D75A4 men[40];
 } Team3D75A4;
 extern void Injury_RollRecovery(void *self, u8 arg1);
-extern s32 Injury_CanRunnerBeHurt(s32);
 extern s32 Injury_CanFielderBeHurt(s32);
 #pragma dont_inline off
 #pragma auto_inline on
@@ -1851,7 +1832,6 @@ void Injury_ShowNextInjured(void) {
 
 /* Waits until the notice about an injured player is closed. */
 void Injury_WaitNotice(void) {
-    s32 Screen_IsFadeOver();
     (*(u16 *)(gField + 2))++;
     if ((u8)((s32 (*)(void))Screen_IsFadeOver)()) {
         if (gInjuryScene != 0 && *(s32 *)((u8 *)gInjuryScene + 0x1B64) == 3) {
@@ -2022,7 +2002,6 @@ void Injury_ShowNextResult(void) {
 #pragma auto_inline reset
 #pragma dont_inline reset
 extern void fn_1_3868E4();
-extern s32 Screen_IsFadeOver();
 #pragma dont_inline off
 #pragma inline_depth(8)
 /* The next man of the list; after the last one, the other team. */
@@ -2079,8 +2058,6 @@ void Injury_EndScene(void) {
 }
 
 extern int lbl_1_bss_1E138;
-extern void Ball_SetWindAndCurve(void);
-extern void Play_Update(void);
 void fn_1_3D8404(void) {
 }
 extern f32 *Ballpark_GetBattingDugout(void *);
@@ -2201,8 +2178,6 @@ void Injury_NoteChangeNeeded(void) {
 extern void Hud_UpdatePlayPanels(void);
 extern int Match_IsPracticeMode(void);
 extern void Hud_HideHitSign(void);
-extern void Hud_KeepFielderName(void);
-extern void Hud_StartScorePanel(void);
 extern void Hud_StartHitSign(u8);
 extern void Umpire_UpdateVisibility(void);
 extern void Runner_UpdateOnDeckVisibility(void);
@@ -2762,8 +2737,6 @@ void Defense_CalcMeetingPoints(void) {
 #pragma fp_contract reset
 #pragma dont_inline reset
 extern void CommentaryTask_CallHit(void *);
-extern void Umpire_InitForPlay(void);
-extern void Defense_GiveHitOrders(void);
 extern void Play_StartOverFence(void);
 extern void Ballpark_SetHomeRunShow(void *p, s32 arg);
 /* A ball in play starts: works out who runs for it. */
@@ -2821,17 +2794,12 @@ void Play_StartHit(void) {
 /* Starts the play of a stolen base, with the ball in the catcher's hands. */
 void Play_StartSteal(void) {
     extern void Ball_StartPlay(s32);
-    extern void Ball_LaunchFromBat(s32);
-    extern void Defense_InitFielders(void);
-    extern void Hud_StartFielderName(void);
-    extern void Umpire_InitForPlay(void);
     extern void Defense_GiveStealOrders(void);
     extern void Runner_AwardNextBase(u8);
     extern void Runner_InitBatterRun(void);
     extern void Runner_InitBatterAtPlate(void);
     extern void PlayCamera_Start(u8 *, u8);
     extern u8 *Ballpark_GetStadium(void);
-    extern void Ball_GiveToFielder(void);
     extern void PlayCamera_Update(void *);
     u32 i;
     *(s8 *)(gField + 0x56) = -1;
@@ -2869,14 +2837,8 @@ void Play_StartSteal(void) {
 void Play_StartPickoff(void) {
     extern void Pitcher_PlayPickoffMotion(u8);
     extern void Ball_StartPlay(s32);
-    extern void Ball_Update(void);
-    extern void Ball_GiveToFielder(void);
-    extern void Ball_ThrowToBase(u8);
-    extern void Defense_InitFielders(void);
     extern void Fielder_ThrowToOrderedBase(void);
     extern void Fielder_LetBallGo(void);
-    extern void Hud_StartFielderName(void);
-    extern void Umpire_InitForPlay(void);
     extern void Defense_GivePickoffOrders(void);
     extern void Runner_InitBatterAtPlate(void);
     extern void PlayCamera_Start(u8 *, u8);
@@ -2918,15 +2880,9 @@ void Play_StartPickoff(void) {
         Ball_Update();
     }
 }
-void Defense_GiveWildPitchOrders(void);
 /* Starts the play of a wild pitch. */
 void Play_StartWildPitch(void) {
     extern void Ball_StartPlay(s32);
-    extern void Ball_LaunchFromBat(s32);
-    extern void Defense_InitFielders(void);
-    extern void Hud_StartFielderName(void);
-    extern void Umpire_InitForPlay(void);
-    extern void Defense_GiveWildPitchOrders(void);
     extern void Runner_AwardNextBase(u8);
     extern void Runner_InitBatterRun(void);
     extern void Runner_InitBatterAtPlate(void);
@@ -3107,17 +3063,9 @@ static inline s32 adj3DADBC(u8 c) {
 #pragma inline_depth(8)
 void Play_RecordResult(void);
 void Play_StartOverFence(void);
-extern void Hud_HideFielderName(void);
-extern void Hud_UpdateScorePanel(void);
-extern void Hud_UpdateFielderName(void);
-extern void Hud_BlinkHitSign(void);
 extern void Hud_HideRunnerMarkers(void);
 extern void Hud_HideWindPanel(void);
-extern void Defense_GoToDugout(void);
 extern void Play_RecordBatterBases(void);
-extern void Bat_UpdateLoose(void);
-extern void Bases_RemoveRunner(u8);
-extern void Bases_AdvanceRunner(u8, u8);
 extern u32 Buttons_Get(void);
 extern u32 Buttons_GetPressed(u32, s32, s32);
 extern u8 *gReplay;
@@ -3515,14 +3463,9 @@ void Play_UpdateOverFence(void) {
     extern void (*gOverFenceSteps[])(void);
     gOverFenceSteps[gField[1]]();
 }
-void Ball_Update(void);
-void Defense_UpdateFielders(void);
-void Umpire_Update(void);
 void Bases_Update(void);
 void Play_UpdateCallText(void);
-u8 Play_IsGameEndingHomeRun(void);
 void PlayCamera_Update(void *);
-void Hud_ShowBatterName(s32, s32);
 #pragma dont_inline off
 #pragma auto_inline on
 /* His number in the batting order: the one of the change if there is one, or the one of the list. */
@@ -3607,8 +3550,6 @@ void Play_ShowOverFence(void) {
 extern void Ballpark_SetCrowdLevel(void *, s32);
 extern void Ballpark_SetFieldView(void *, s32);
 void Play_ScoreGroundRuleDouble();
-void Ball_Hide(void);
-void Defense_ResetAfterHomeRun(void);
 /* Waits a moment after the ball leaves and goes on to the trot around the bases, or ends a ground-rule double. */
 void Play_WaitOverFence(void) {
     (*(u16 *)(gField + 2))++;
@@ -3890,8 +3831,6 @@ s32 Practice_GetLastRunnerStep(void) {
 }
 #pragma dont_inline off
 #pragma auto_inline on
-extern void Hud_UpdateRunnerName(void);
-extern void Match_NextBatter(void);
 /* The furthest base still to be run by the four runners, 0 when all of them are out. */
 static inline u8 nearest3DC218(void) {
     s32 nearest;
@@ -4139,7 +4078,6 @@ void Defense_SetCursorFree(void) {
 }
 #pragma pop
 
-void Defense_SetCursorOnBase(void);
 
 #pragma push
 #pragma opt_optimizecontrolflow off
@@ -4155,7 +4093,6 @@ void Defense_SetCursorOnBase(void) {
 }
 #pragma pop
 
-void Defense_SetCursorUnderFly(void);
 
 #pragma push
 #pragma opt_optimizecontrolflow off

@@ -1,8 +1,13 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-void Fielder_ThrowToOrderedBase(void);
-void Fielder_SetStartFrames(void);
-extern void Fielder_StartRunMotion(s32 arg0);
+#include "game/match/field/ball.h"
+#include "game/match/field/fielder.h"
+#include "game/match/field/fielder_chase.h"
+#include "game/match/field/fielder_motion.h"
+#include "game/match/field/fielder_ready.h"
+#include "game/match/field/fielder_speed_and_look.h"
+#include "game/match/field/fielder_with_ball.h"
+#include "game/match/field/play_scene.h"
 extern f32 gFielderProbe[];
 
 extern u16 Fielder_GetStickDir(u8);
@@ -11,11 +16,7 @@ extern u8 Math_GetEighth(u16);
 extern void *gField;
 extern void *gCurrentFielder;
 extern void Fielder_SetDir(u8, u16);
-extern void Fielder_UpdateBaseContact(void);
-extern void Fielder_StandStill(void);
 extern void *gMatch;
-extern void Fielder_Move(s32);
-extern void Fielder_SetStep(s32);
 extern void Fielder_SetSpeedAhead(u8);
 
 #pragma cplusplus on
@@ -73,7 +74,6 @@ extern void Fielder_SetSpeedAhead(u8);
 
 extern u8 *gAtBat;
 
-extern void Fielder_ShowTroubleMark(s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -94,8 +94,6 @@ extern void Fielder_ShowTroubleMark(s32);
 
 #pragma dont_inline reset
 
-extern void Fielder_PlayMissMotion(void);
-extern void Fielder_WatchBall(void);
 
 #pragma dont_inline reset
 
@@ -124,7 +122,6 @@ extern void Fielder_WatchBall(void);
 
 #pragma ppc_iro_level reset
 
-void Fielder_NextStep(void);
 
 #pragma ppc_iro_level 0
 #pragma optimization_level 3
@@ -345,16 +342,13 @@ typedef struct Mover_35AFDC {
 #define MAN_35AFDC ((Fielder_35AFDC *)gCurrentFielder)
 #define MATCH_35AFDC ((Match_35AFDC *)gMatch)
 #define MOVER_35AFDC ((Mover_35AFDC *)gFielderProbe)
-extern u8 Fielder_GetHeadShakeDir(u32);
 /* An outfielder starts to climb the wall. */
 #pragma auto_inline off
 /* An outfielder climbs the wall to reach a ball that is going over. */
-void Fielder_ClimbWall(void);
 #pragma auto_inline reset
 /* An outfielder jumps at the wall: good jumpers go higher. */
 #pragma auto_inline off
 /* An outfielder jumps against a high wall, higher if he is a great athlete. */
-void Fielder_JumpAtWall(void);
 #pragma auto_inline reset
 extern u16 Fielder_GetStickDir(u8);
 extern void Fielder_SetSpeedAhead(u8);
@@ -392,7 +386,6 @@ extern s32 Math_GetAngleDifference(u16, u16);
 
 #pragma fp_contract off
 /* Moves a fielder one step and stops him at the walls. */
-void Fielder_Move(s32 i);
 #pragma fp_contract reset
 
 #pragma auto_inline off
@@ -410,18 +403,9 @@ void Fielder_Move(s32 i);
 
 #pragma dont_inline reset
 
-extern void Fielder_PlayIdleMotion(u8);
-extern void Fielder_PlayStandMotion(s32);
-extern void Fielder_PlayRecoveredMotion(s32);
-extern void Fielder_UpdateRunPastMotion(s32);
-extern void Ball_DropBobbledGrounder(void);
-extern void Ball_DropBobbledFly(void);
-extern void Fielder_ShowRegretAfterMisplay(s32);
 extern void Fielder_SetDir(u8, u16);
-extern void Fielder_LowerHead(void);
 extern void Fielder_RunPastBall(void);
 extern void Fielder_BobbleOnTheRun(void);
-extern void Fielder_CountDownTimer(u8);
 /* The run back to the place of the fielder: the wall or the end of the time stops it. */
 static inline void runBack_35EB7C(void) {
     Fielder_UpdateBaseContact();
@@ -608,7 +592,6 @@ void Fielder_StartRunFromStand(void) {
 
 #pragma dont_inline reset
 #pragma fp_contract reset
-void Fielder_ThrowToOrderedBase(void);
 static inline u8 Pressed35F24C(void) {
     u32 b;
     if (gAtBat[0x37584] != 0) return 1;

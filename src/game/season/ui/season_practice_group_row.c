@@ -4,6 +4,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/match/announcer.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 class Ptr6AF074 {
@@ -407,7 +408,6 @@ struct Obj6A597C;
 #pragma cplusplus reset
 
 extern void StretchBar_SetPalette(void *, s32, u32);
-extern void StretchBar_SetHeight(void *, f32);
 extern void SeasonFriendshipFace_SetLevel(void *, s32);
 extern f32 lbl_1_bss_22B98;
 extern f32 lbl_1_bss_22B9C;
@@ -466,9 +466,6 @@ struct V6AF180 { s32 a[4]; } __attribute__((aligned(16)));
 class O6AF180 { public: virtual ~O6AF180(); virtual void v0C(); virtual void v10(int); u8 pad[0x14C]; s32 m150; };
 struct S6AF180 { u8 pad[0xDC]; O6AF180 *mDC; O6AF180 *mE0; O6AF180 *mE4; O6AF180 *mE8; };
 extern "C" void *Node_AddChild(void *);
-extern "C" void *StretchBar_New(void *);
-extern "C" void StretchBar_Layout(void *);
-extern "C" void StretchBar_LoadPictures(void *, s32, s32, s32, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern "C" s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
 extern "C" void *SeasonFriendshipFace_New(void *);

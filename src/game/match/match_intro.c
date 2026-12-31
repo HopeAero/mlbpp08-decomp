@@ -6,6 +6,18 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "game/match/field_scene.h"
+#include "game/match/hud/intro_card.h"
+#include "game/match/hud/match_title.h"
+#include "game/match/hud/pitching_practice_panel.h"
+#include "game/match/hud/runner_boxes.h"
+#include "game/match/match_intro.h"
+#include "game/match/match_intro_camera.h"
+#include "game/match/match_load.h"
+#include "game/match/match_setup.h"
+#include "game/match/recorded_model.h"
+#include "game/match/scene_man.h"
+#include "game/match/walked_in_run_scene.h"
 void *IntroModels_Destroy(void *arg0, s32 arg1);
 
 typedef struct { s32 a, b, c; } Src302304;
@@ -21,7 +33,6 @@ typedef void (Base302304::*BaseFn302304)();
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern s32 MatchLoad_Get();
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
 #pragma cplusplus on
@@ -43,7 +54,6 @@ extern s32 Life_IsPlayerInMinors(void);
 extern f32 Angle_Wrap(f32);
 extern void Vec_Subtract(f32 *, void *, void *);
 extern void *Ballpark_GetStadium(void);
-extern void FieldScene_RequestFiles(void *);
 extern void FileList_AddFile(void *, int);
 extern void FileList_SetLoading(void *, int);
 #pragma cplusplus on
@@ -127,8 +137,6 @@ extern void CommentaryTask_StopSpeech(void *);
 extern void Sound_Post(int);
 extern s32 FileList_IsLoading(void *);
 extern void *Announcer_Get(void);
-extern s32 MatchIntro_IsLoaded();
-extern s32 MatchTitle_AreFilesLoaded(void);
 extern void CommentaryTask_StartConditions(void *);
 extern void *FieldScene_Create(void *, s32);
 void *Stadium_Get(void);
@@ -137,8 +145,6 @@ s32 Fade_IsRunning(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
-void *Input_GetPad(s32);
-void Match_SetEndPlace(void);
 extern void fn_80044A08(void *, s32);
 typedef struct S322D3C {
     s32 a, b, c, d;
@@ -271,8 +277,6 @@ static inline s32 Digits2E15DC(s32 x) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *RecordedModel_Destroy(void *, s32);
-extern s32 RecordedModel_Advance(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -302,7 +306,6 @@ extern void* lbl_1_bss_12008[];
 
 #pragma dont_inline reset
 
-extern void MatchIntro_Cut();
 #pragma dont_inline on
 
 static V16E s_2F3554_dst[7];
@@ -361,7 +364,6 @@ inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 #pragma dont_inline on
 
 #pragma dont_inline reset
-void *MatchLoad_GetCrew(void *);
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -961,8 +963,6 @@ extern void *FileData_GetAddress(void *, void *);
 
 #pragma use_lmw_stmw reset
 
-extern void *SceneMan_Destroy(void *, s32);
-extern void FieldScene_Release(void *);
 
 #pragma cplusplus on
 
@@ -1085,11 +1085,8 @@ void fn_1_319FE8(u8 *arg0, s32 arg1);
 #pragma cplusplus reset
 
 extern void MatchIntro_StartWarmUp(void *);
-extern void MatchTitle_RequestFiles(void);
-extern void *MatchIntro_Create(void *, void *);
 
 extern void *lbl_1_data_1259F0[];
-void *MatchIntroCamera_Create(u8 *arg0);
 
 /* Prepares the scene that opens a match. */
 void *MatchIntro_Create(void *arg0, void *arg1) {
@@ -1118,7 +1115,6 @@ void *MatchIntro_Create(void *arg0, void *arg1) {
     return p;
 }
 
-extern void MatchTitle_FreeFiles(void);
 #pragma cplusplus on
 /* Removes the men, the ball and the panels of the opening scene. */
 extern "C" void MatchIntro_DestroyParts(void *self) {
@@ -1240,7 +1236,6 @@ struct Field_320978 {
 };
 extern "C" {
 void SceneObject_SetShape(void *, s32, s32);
-f32 *Math_SetFourFloats(f32 *, f32, f32, f32, f32);
 void *SceneMan_Create(void *);
 void SceneMan_CreateModel(void *, void *, s32);
 void *RecordedModel_Create(void *);
@@ -1256,13 +1251,9 @@ f32 fn_1_320DB4(u8 *);
 void MatchIntro_StartVoices(void *);
 void *Scene_GetCamera(void *, s32);
 void CameraDirector_UseCamera(void *, void *);
-s32 MatchIntroCamera_Update(void *, void *);
 void MatchIntro_PlaceMen(void *);
-void *MatchTitle_New(void *, void *);
-void *IntroCard_New(void *, void *);
 void *IntroModels_Construct(void *);
 void IntroModels_Load(void *, void *);
-void MatchIntroCamera_StartOpening(void *);
 void RenderState_SetLighting(void *, s32);
 void RenderState_SetBlend(void *, s32);
 void *MatchTeam_GetSeasonTeam(s32);
@@ -1356,7 +1347,6 @@ extern "C" void MatchIntro_Build(void *arg0) {
 #pragma cplusplus reset
 
 extern f32 Stadium_SetTurfDetail(f32);
-extern void Announcer_CallSituation(void);
 extern s32 CommentaryTask_GetFramesLeft(void *);
 extern void CommentaryTask_CallMatchIntro(void *);
 extern void Announcer_IntroduceTeams(void *, s32, s32);
@@ -1485,7 +1475,6 @@ extern "C" void MatchIntro_PlaceMen(void *arg0) {
 #pragma cplusplus reset
 
 extern s32 MatchIntro_ShouldEnd(u8 *);
-extern s32 MatchTitle_GetKind(void);
 extern s32 fn_1_2AB34C(void *);
 extern s32 fn_1_2AB354(void *);
 extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
@@ -1495,7 +1484,6 @@ extern s32 MatchIntro_IsShotOver(u8 *);
 extern void IntroBoard_CloseTitle(u8 *);
 extern void MatchIntro_StartSecondView(u8 *);
 extern void MatchIntro_Leave(u8 *);
-extern s32 MatchIntroCamera_Update(void *, void *);
 extern void MatchIntro_UpdateRunOut(u8 *);
 extern void MatchIntro_UpdateSecondView(u8 *);
 extern void MatchIntro_UpdateLineupView(u8 *);
@@ -1583,7 +1571,6 @@ s32 MatchIntro_IsShotOver(u8 *arg0) {
     return *(s32 *)(arg0 + 0xC8) >= *(s32 *)(arg0 + 0xCC);
 }
 
-extern void MatchIntroCamera_StartSecondView(void *);
 extern void *Scene_GetCamera(void *, s32);
 extern void CameraDirector_UseCamera(void *, void *);
 extern void Camera_SaveProjection(void *);
@@ -1633,7 +1620,6 @@ void IntroBoard_Close(u8 *arg0) {
     arg0[0x141] = 1;
 }
 
-extern void MatchIntroCamera_StartLineupView(void *);
 extern s32 fn_1_2AB80C(void *);
 extern void Stadium_SetCrowdLevel(void *, s32);
 extern void *fn_1_2AB800(void);
@@ -1792,7 +1778,6 @@ void fn_1_321E84(void *__restrict arg0, V16A *__restrict arg1) {
 
 void fn_1_2AEA24(void *, f32);
 void fn_1_2AACBC(void *, s32);
-void *MatchIntroCamera_StartMoundView(void *);
 void fn_1_321ED8(void *arg0, f32 angle) {
     fn_1_2AEA24(arg0, angle);
 }
@@ -1941,7 +1926,6 @@ s32 PitchingForm_GetWarmUpFinishClip(s32);
 s32 PitchingForm_GetWarmUpReturnClip(s32);
 f32 PitchingForm_GetReleaseFrame(s32);
 s32 PitchingForm_GetNumber(void *);
-void *fn_1_B9BD0(void *);
 f32 Anim_GetFrame(void *, s32, s32);
 void Math_CopyPoint(f32 *, f32 *);
 void Node3D_SetUniformScale(void *, f32);
@@ -2163,7 +2147,6 @@ extern "C" s32 Fade_IsPictureVisible(void);
 /* Tells whether the opening scene has to end: a button, or the talk is over. */
 s32 MatchIntro_ShouldEnd(u8 *arg0) {
     extern s8 *gGameState;
-    void *Input_GetPad(s32);
     s32 result;
 
     if (*(s32 *)(arg0 + 0x38) != 5) {
@@ -2243,9 +2226,6 @@ void *MatchIntro_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern void FieldScene_RunState(void);
-extern void FieldScene_CreateCamera(void);
-extern void FieldScene_CreateLights(void);
 const u8 lbl_1_rodata_26540[16] = { 63, 94, 184, 82, 63, 94, 184, 82, 0, 0, 1, 144, 0, 0, 0, 0 };
 void *lbl_1_data_1259F0[16] = {
     0, 0, (void *)MatchIntro_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState,

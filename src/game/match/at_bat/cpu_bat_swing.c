@@ -1,8 +1,12 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/at_bat/bat.h"
+#include "game/match/at_bat/batter_ability.h"
+#include "game/match/at_bat/pitch.h"
+#include "game/match/at_bat/pitch_delivery.h"
+#include "game/match/menu/batter_stats_panel.h"
 
 extern u8 *gAtBat;
-extern u16 Pitch_GetSlotStrength(s32);
 extern u8 *gMatch;
 extern u8 **lbl_1_bss_12068;
 
@@ -74,7 +78,6 @@ static inline s32 SelectedVariant(void) {
 
 #pragma dont_inline reset
 
-extern f32 Pitch_CalcSpeed(u8);
 
 #pragma use_lmw_stmw on
 
@@ -526,8 +529,6 @@ typedef struct Team265E0C {
 #define MATCH_265E0C(type, off) (*(type *)(gMatch + (off)))
 #define ADD_POWER_265E0C(n) (AT_BAT_265E0C->batPower = Math_ClampToU16(AT_BAT_265E0C->batPower + (n)))
 #define ADD_CONTACT_265E0C(n) (AT_BAT_265E0C->batContact = Math_ClampToU8(AT_BAT_265E0C->batContact + (n)))
-extern u8 Math_ClampToU8(s32);
-extern u16 Math_ClampToU16(s32);
 
 #pragma push
 /* the player who bats in that place of the batting order */
@@ -546,7 +547,6 @@ typedef struct Pitch2659DC {
 } Pitch2659DC;
 #define PITCH_2659DC ((Pitch2659DC *)gAtBat)
 extern s32 Pitch_CalcFlightFrames(f32, u8);
-extern s32 Pitch_GetInsideOutside(void);
 static const u8 sSpread[5] = { 6, 4, 2, 1, 0 };   /* luck, by level of the game */
 /* how hard the chosen pitch is to hit: from its speed, its level and a bit of luck */
 #pragma opt_lifetimes off
@@ -596,8 +596,6 @@ typedef struct Batter265B64 {
 } Batter265B64;
 #define PITCH_265B64 ((Pitch265B64 *)gAtBat)
 extern s32 Match_GetFieldingLead(void);
-extern f32 Pitch_GetSlotBreakX(s32);
-extern f32 Pitch_GetSlotBreakY(s32);
 extern f32 Math_GetPointDistance(f32, f32, f32, f32);
 extern s32 Traits_GetPatience(void *);
 extern u32 Traits_HasGoodEye(void *);

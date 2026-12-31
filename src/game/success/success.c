@@ -9,6 +9,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "item_data.h"
+#include "game/match/game_root.h"
 extern void Success_StepWaitSystem(u8 *);
 extern void Success_StepStart(void *);
 extern void Success_StepGoToStart(void *);
@@ -818,9 +819,7 @@ extern "C" s32 Engine_GetFrameCount();
 extern u8 gMem1Heap[];
 extern "C" void Scene_AddFile(void *, s32);
 extern "C" s32 NamePool_New(...);
-extern "C" void LoadingSign_Show();
 extern const f32 lbl_1_rodata_184AC[];
-extern "C" s32 GameRoot_GetScreenLayer(...);
 extern u8 lbl_1_data_52C58[];
 extern "C" s32 Camera_Create(...);
 extern "C" s32 Scene_Init(...);
@@ -1047,7 +1046,6 @@ void Success_StepBeginExit(u8 *arg0)
 void Success_StepFadeExit(u8 *arg0)
 {
     extern struct Unk12 lbl_1_data_52CA0;
-    extern void LoadingSign_Show();
     extern void Success_SetStep();
     extern void Sound_LoadGroup();
     struct Unk12 s;
@@ -1068,7 +1066,6 @@ void Success_StepExit(u8 *arg0)
     extern s32 Sound_IsLoading();
     extern void *Scene_GetManager();
     extern void Scene_RequestChange(void *, int);
-    extern void LoadingSign_Show();
     extern void fn_800224D4(void*, int);
     s32 v;
     Engine_GetSound();

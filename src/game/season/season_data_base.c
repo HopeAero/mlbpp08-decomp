@@ -5,6 +5,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pause_stats.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -115,7 +116,6 @@ extern u8 lbl_1_data_155190[];
 extern void *gGrowthTraits[];
 extern s32 GrowthTrait_CallHas(s32 (**arg0)(void *), s32 arg1, void *arg2);
 extern s32 GrowthTrait_CallSet(s32 (**arg0)(void *, s32), s32 arg1, void *arg2, s32 arg3);
-extern s32 Math_LimitTop(s32, s32);
 extern s32 PlayerTable_IsPitcher();
 extern void TeamList_CreateCopy(void *, void *);
 extern void TeamList_Destroy(void *, int);

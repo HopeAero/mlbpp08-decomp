@@ -3,6 +3,8 @@
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
 #include "engine/system/engine.h"
+#include "game/match/menu/match_lineup_rows.h"
+#include "game/match/menu/match_sub_menu.h"
 
 #pragma cplusplus on
 class Cls25AF94 {
@@ -158,7 +160,6 @@ extern void ModelFiles_IsCrewFaceReady();
 extern void ModelFiles_LoadCrewUniform();
 extern void ModelFiles_IsCrewUniformReady();
 extern void PitchingForm_GetKind();
-extern void fn_1_25B288();
 extern void Random_GetFloat();
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -302,7 +303,6 @@ void fn_1_25B288(u8 *self) {
 #pragma dont_inline reset
 #pragma inline_depth(smart)
 
-extern void BullpenPitcherModel_Destroy(void);
 extern void DressedModel_IsShadowOn(void);
 extern void MenuBatterModel_SetShadowDirection(void);
 extern void MenuBatterModel_SetShadowHeight(void);

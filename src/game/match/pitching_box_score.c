@@ -5,13 +5,16 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/box_score.h"
+#include "game/match/pitch_plot_result.h"
+#include "game/match/pitch_result.h"
+#include "game/match/pitching_box_score.h"
 #pragma cplusplus on
 struct V1AC60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 class Item1AC33C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
 #pragma cplusplus reset
 
 extern void BoxScoreTable_Update(void);
-extern void PitchMark_SetType();
 extern s32 Match_GetSide(s32);
 extern void BoxScoreTable_Release(void);
 #pragma cplusplus on
@@ -64,8 +67,6 @@ extern void Math_ClearVec4(void *);
 extern void BoxScore_Accept(void);
 extern void BoxScore_Build(void);
 extern void BoxScore_Cancel(void);
-extern void BoxScore_PlaceTableForExit(void);
-extern void BoxScore_Refresh(void);
 extern void LineupMenu_GetSide(void);
 extern void LineupMenu_GetTeam(void);
 extern void LineupMenu_UpdateSheet(void);
@@ -103,7 +104,6 @@ extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void BoxScore_OnNextTab(void);
 extern void BoxScore_OnPreviousTab(void);
-extern void ResultScreen_BuildParts(void);
 extern void* InningFractionList_DestroyEnd(void* arg0, int arg1);
 extern void *InningFractionList_DestroyItems(void *arg0, int arg1);
 extern void *InningFractionList_Destroy(void *arg0, int arg1);
@@ -275,8 +275,6 @@ static inline void HideItems_1A94E0(void *arg0) {
 #pragma cplusplus on
 struct VS1A965C { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void p15(); virtual void p16(); virtual void p17(); virtual void p18(); virtual void p19(); virtual void p20(); virtual void p21(); virtual void p22(); virtual void p23(); virtual void p24(); virtual void p25(); virtual void p26(); virtual void p27(); virtual void p28(); virtual void p29(); virtual void p30(); virtual void p31(); virtual void p32(); virtual void p33(); virtual void p34(); virtual void p35(); virtual void p36(); virtual void p37(); virtual void p38(); virtual void p39(); virtual void p40(); virtual void p41(); virtual void p42(); virtual void p43(); virtual void p44(); virtual void p45(); virtual void p46(); virtual void p47(); virtual void p48(); virtual void p49(); virtual void p50(); virtual void p51(); virtual void p52(); virtual s32 vDC(); };
 struct VM1A965C { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void v44(void *); };
-extern "C" void PitchReplayPanel_SetMark(void *arg0);
-extern "C" void PitchPlotResult_GetBreakStep(void *arg0, u8 arg1, s32 arg2, u8 *arg3, u8 *arg4);
 extern "C" s32 Match_GetSide(s32);
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -318,7 +316,6 @@ extern void Math_ClearVec4(void *);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" void PitchTypeRow_SetMark(void *arg0);
 extern "C" s32 Match_GetSide(s32);
 static inline void call368(void *w, s32 k, s32 r) {
     ((void (*)(void *, s32, s32))PitchTypeRow_SetMark)(w, (u8)k, (u8)r);
@@ -358,7 +355,6 @@ extern void *lbl_1_data_403A8[];
 extern void *BoxScoreTable_Create(void *);
 extern void PictureList_Create(void *);
 void *InningFractionList_Create(void *);
-void *PitchingBoxScore_Create(void *);
 
 void *PitchingBoxScore_Create(void *arg0) {
     BoxScoreTable_Create(arg0);
@@ -613,9 +609,7 @@ extern "C" void *BoxScore_GetClipPane(void *, s32);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void Layout_LoadPoint(void *, s32, void *);
 extern "C" void *BoxScore_GetSlidePane(void *, s32);
-extern "C" void *TableRow_New(void *);
 extern "C" s16 PlayerPlate_GetWidth(void);
-extern "C" void TableRow_AddCell(void *, s32, f32, f32, f32);
 extern "C" void TableRow_BuildPicture(void *);
 extern "C" u8 PlayerRowList_GetCount(void *);
 extern "C" u8 PlayerRowList_GetAt(void *, s32);

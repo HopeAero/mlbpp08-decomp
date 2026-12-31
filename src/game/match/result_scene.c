@@ -4,8 +4,14 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-extern s32 Replay_IsIdle(s32 arg0);
-extern void *FeatBanner_New(void *arg0);
+#include "game/match/field_scene.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/feat_banner.h"
+#include "game/match/hud/pause_menu.h"
+#include "game/match/match_setup.h"
+#include "game/match/scene_man.h"
+#include "game/match/side_change_scene.h"
+#include "game/match/state/match_state.h"
 extern void *InningBoard_Add(void *arg0, s32 arg1, f32 arg2, f32 arg3);
 
 typedef struct { s32 a, b, c; } Src302304;
@@ -41,7 +47,6 @@ typedef struct { u8 used; u8 idx; u8 pad[4]; } Rec3286AC;
 typedef struct { u8 pad[7]; Rec3286AC rec[1]; } Team3286AC;
 void DressedFieldModel_SetClip(u8 *arg0, s32 arg1, s32 arg2);
 extern void *Ballpark_GetStadium(void);
-extern void FieldScene_RequestFiles(void *);
 extern void FileList_AddFile(void *, int);
 extern void FileList_SetLoading(void *, int);
 #pragma cplusplus on
@@ -122,7 +127,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 }
 #pragma cplusplus reset
 void *Stadium_Get(void);
-extern void *Replay_Get(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
@@ -892,7 +896,6 @@ extern void Camera_SetChanged(void *, int);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void *GameRoot_GetScreenLayer(void);
 
 #pragma cplusplus reset
 
@@ -996,7 +999,6 @@ extern void Stadium_SetCrowdLevel(void *, s32);
 
 #pragma dont_inline reset
 
-extern void *FieldScene_Destroy(void *, int);
 
 extern void Ballpark_SetTimeOfDay(void *, u32, u32, void *);
 
@@ -1072,7 +1074,6 @@ static inline u8 *GetTableEntry328CA4(u8 *table, s32 index) {
 
 #pragma pop
 
-extern void Match_FillSlot(u8 *dst, u8 *src, u8 idx);
 
 /* Fills a slot from the team member at batting-order position `order`. */
 static inline void SetSlotFromOrder(u8 *dst, u8 *team, s32 order) {
@@ -1084,7 +1085,6 @@ static inline void SetSlotFromOrder(u8 *dst, u8 *team, s32 order) {
 #pragma inline_depth(8)
 
 #pragma pop
-extern void Match_FillSlot(u8 *dst, u8 *src, u8 idx);
 
 extern s32 Match_IsLeagueMode(void);
 extern void *Season_GetCalendar(void);
@@ -1483,7 +1483,6 @@ extern "C" void ResultScene_PlaceSingleHero(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void *DressedFieldModel_Create(void *);
 extern int DressedFieldModel_Init(void *, int, int);
 extern void Model_SetExpression(void *, int);
 extern void *lbl_1_data_125C70[];

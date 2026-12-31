@@ -4,12 +4,17 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "game/match/announcer.h"
+#include "game/match/field/fielder_speed_and_look.h"
+#include "game/match/field/play_calls.h"
+#include "game/match/field/play_scene.h"
+#include "game/match/match_heroes_and_sides.h"
+#include "game/match/match_setup.h"
 /* Speed grade (0-15) of a man to one of the five classes used below. */
 /* Factor of the seconds a fielder needs, by speed grade. */
 /* Factor by difficulty; 4 = played by hand. */
 /* Frames per metre, by speed class: an easy run, a safe one, a close one, the last chance, a cover run. */
 extern u32 lbl_1_data_12A150[];
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -132,7 +137,6 @@ static inline u8 conv_28DD8(u32 x) {
 extern u8 *gField;
 extern u8 *gMatch;
 extern u8 *gCurrentRunner;
-extern f32 Math_GetDistance(f32, f32, f32, f32);
 extern void Bases_ScoreRunner(u8);
 /* Index of the first of the four records whose counter has run out, or -1. */
 #pragma push
@@ -208,12 +212,8 @@ extern void *lbl_1_data_131D1C[];
 extern void *lbl_1_data_131D34[];
 extern void *lbl_1_data_131D40[];
 extern void *lbl_1_data_131D4C[];
-void *Play_GetScene(void);
 extern float gArmThrowPace[];
-s32 PlayScene_IsReady(void *);
 void Play_Reset();
-void Play_CreateMatchScene(void);
-void Screen_StartFadeIn(s32);
 extern __declspec(section ".data") u32 gSeasonFeats;
 
 extern __declspec(section ".data") u32 gModeFormations;
@@ -556,7 +556,6 @@ extern "C" { }
 #pragma cplusplus reset
 
 extern u32 lbl_1_data_12A150[];
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 
 #pragma use_lmw_stmw on
@@ -1126,7 +1125,6 @@ extern float gArmThrowPace[16];
 #pragma opt_common_subs reset
 
 static inline void *fn_1_3D248C_Player(int i) {
-    void *Play_GetScene(void);
     return ((void **)((unsigned char *)Play_GetScene() + 0xf0))[i];
 }
 
@@ -1304,7 +1302,6 @@ inline u32 fn_1_3D652C_GetSlotId(u8 slot) {
 #pragma dont_inline reset
 #pragma dont_inline off
 #pragma auto_inline off
-void Hud_HideFielderName(void);
 static inline void End_3D703C(void) {
     if ((s8)gField[9] == 0 && gField[0x54] == 0) {
         Hud_HideFielderName();
@@ -2015,7 +2012,6 @@ void Play_SetTripleResult(void) {
 }
 #pragma inline_depth(smart)
 #pragma dont_inline reset
-int Bases_CountScoringAtPitch(void);
 /* Scores the hit as a home run and notes if it was a walk-off, a grand slam or the first at-bat of his team. */
 void Play_SetHomeRunResult(void) {
     u8 *g;

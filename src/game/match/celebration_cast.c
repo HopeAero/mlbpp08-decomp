@@ -4,6 +4,8 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "FCE6CWidget.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/scene_man.h"
 #pragma cplusplus on
 struct VDelObj75CB {
     virtual void vf08(s32 arg);
@@ -45,16 +47,9 @@ extern "C" void CelebrationCast_Init(O75460C *);
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern void CelebrationCast_Create(void *, void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
-#pragma cplusplus reset
-extern void CelebrationCast_SetShot(void *, s32);
 
 extern void DressedFieldModel_Destroy(void *, s32);
-extern void DressedFieldModel_Create(void *);
 extern void CelebrationCast_AssignParts(void *, void *, s32, s32);
-extern void CelebrationActor_HideShadow(void *);
 extern u8 lbl_1_data_168760[];
 extern void *FileData_GetAddress(s32, s32);
 extern void *lbl_1_data_168998[];
@@ -85,8 +80,6 @@ extern void *RenderState_Create(void);
 extern void RenderState_SetLighting(void *, int);
 extern void *ModelNode_Init(void *);
 extern void ModelNode_SetRenderState(void *, void *);
-
-
 
 #pragma dont_inline on
 
@@ -146,8 +139,6 @@ extern void ModelNode_SetRenderState(void *, void *);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
-extern void CelebrationActor_HideShadow(void *);
 
 #pragma dont_inline reset
 
@@ -263,8 +254,6 @@ struct PtmfHolder714A14 {
 
 #pragma inline_depth(reset)
 
-extern void CelebrationCast_SetTeam(void *, s32);
-
 // x
 #pragma cplusplus on
 #pragma push
@@ -276,28 +265,16 @@ struct Vec7531F4 {
     void Set(f32 a, f32 b, f32 c, f32 d) { z = c; y = b; x = a; w = d; }
 } __attribute__((aligned(16)));
 extern "C" {
-void CelebrationCast_SetShot(void *, s32);
-s32 CelebrationCast_Update(void *);
 }
 
 #pragma pop
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void CelebrationCast_Free(void *);
-
-#pragma cplusplus reset
-
 extern void *FileData_LoadModel(s32, s32);
 #pragma push
 #pragma inline_depth(smart)
-#pragma cplusplus on
-extern "C" void Pennant_SetTitle(void *, s32, s32, s32);
 
-#pragma cplusplus reset
 #pragma pop
-
-extern void Pennant_Build(void *, void *);
 
 #pragma cplusplus on
 
@@ -902,7 +879,6 @@ extern "C" void ModelNode_SetModel(void *, void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
 extern "C" void *RenderState_Create(void);
 extern "C" void RenderState_SetLighting(void *, int);
-extern "C" void CelebrationActor_Update(void *arg0);
 extern "C" void DressedModel_IsShadowOn(void);
 extern "C" void DressedModel_SetVisible(void);
 extern "C" void FieldModel_Refresh(void);
@@ -931,10 +907,8 @@ extern "C" void CelebrationActor_SetPart(Model755400 *self, s32 mode, s32 loop, 
 #pragma cplusplus reset
 
 /* Moves an actor of the celebration and the piece he carries. */
-void CelebrationActor_Update(void *arg0);
 
 /* Takes the shadow off an actor of the celebration. */
-void CelebrationActor_HideShadow(void *arg0);
 
 #pragma opt_unroll_loops off
 

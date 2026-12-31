@@ -1,6 +1,13 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "FCE6CWidget.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/field/fielder_speed_and_look.h"
+#include "game/match/field/runner_before_pitch.h"
+#include "game/match/match_queries.h"
+#include "game/match/match_setup.h"
+#include "game/match/recorded_camera.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -10,28 +17,19 @@ typedef struct LineupPlayer { u8 pad0[0x14]; u8 *info; u8 pad18[0x14]; } LineupP
 typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad759C[0x144]; u8 zoneCount[13]; u8 pad76ED[0xF5D]; u8 atBat[2]; } BatterSlots;
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
-extern void Bases_PlaceRunnersBeforePitch(void);
 extern const f32 lbl_1_rodata_47C18[][3];
-int Runner_IsInReadyPose(u32 arg0);
-extern s32 Math_GetDirTo(f32, f32, f32, f32);
 extern f32 gBasePositions[];
 extern void (*lbl_1_data_1683AC[])(void);
 typedef struct Pt131EE0 { f32 x, y; } Pt131EE0;
 extern u8 gRunnerBeforePitch;
 extern void Runner_NextStepBeforePitch(void);
-void Runner_PlayMotionBeforePitch(s32 arg0, s32 arg1);
 typedef struct S740630 { u8 pad[0x18]; u8 f18; } S740630;
-extern void *AtBatScene_Get(void);
 extern s32 fn_1_18A72C(void);
 extern s8 Player_GetStealingTrait(void *);
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 extern void Runner_CountReaction(void);
 extern void Runner_EndLeadOff(void);
@@ -92,12 +90,10 @@ struct V17B4B4 : V17B4B0 {
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
-extern void AtBatScene_DressRunner(void *, int);
 extern u8 *gMatch;
 extern const u8 lbl_1_rodata_4739C[4]; /* percent chance by level (0x1B) */
 extern const u8 lbl_1_rodata_473A0[156];
 extern void *gAtBat[];
-extern void Runner_OrderSteal(s32);
 
 typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
@@ -464,8 +460,6 @@ static inline s32 count_foul(void) {
 
 #pragma dont_inline reset
 
-extern void Bases_RefreshRunnerMarks(void);
-
 static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
     return batters[side] * (s32)sizeof(Rec71F0FC);
 }
@@ -478,12 +472,9 @@ static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
 
 #pragma dont_inline reset
 
-extern void Match_RefreshFielders(void);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void Lineup_AddAppearance(u8, u8, u8);
 
 /* Announces the player now in a slot and gives them the slot's position. */
 static inline void applyLineupSlot(LineupPlayer *players, LineupSlot *slot, u32 index) {
@@ -688,7 +679,6 @@ typedef struct Hist735098 {
 #undef P
 #pragma pop
 
-extern s16 Math_WrapDegrees(s16);
 extern void Math_SubtractFromAngle(u16 *, s32);
 extern void Math_AddToAngle(u16 *, s32);
 
@@ -771,15 +761,10 @@ inline void Call738174(void *o) { ((V738174 *)o)->vf10(0); }
 #pragma opt_propagation off
 
 #pragma pop
-void Bases_RefreshRunnerMarks(void);
-void Bases_ReadStealOrders(void);
-void* AtBatScene_Get(void);
 
 #pragma inline_depth(0)
 
 #pragma inline_depth(smart)
-
-void Bases_ReadStealOrders(void);
 
 #pragma opt_lifetimes reset
 
@@ -853,10 +838,8 @@ extern void (*gRunnerBeforePitchStates[])(void);
 extern void (*lbl_1_data_168374[])(void);
 /* Time left of each of the three marks. */
 static const u16 markTimes[3] = { 0x13B, 0, 0x87 };
-extern u16 Runner_GetMotionBeforePitch(int);
 extern void Runner_MoveBeforePitch(u8);
 extern void Runner_MoveSlowBeforePitch(u8);
-void Runner_UpdateBeforePitch(u32 arg0);
 #pragma opt_strength_reduction off
 
 #pragma opt_strength_reduction reset
@@ -1154,7 +1137,6 @@ void Runner_TurnFacingHome(void) {
     }
 }
 
-extern s32 Math_GetDirTo(f32, f32, f32, f32);
 extern f32 gBasePositions[];
 extern void (*lbl_1_data_1683AC[])(void);
 void fn_1_740528(void) {
@@ -1165,7 +1147,6 @@ void Runner_UpdateBackToBase(void) {
     lbl_1_data_1683AC[*(u8 *)(((s32 *)gAtBat)[0] + 0x37B91 + gRunnerBeforePitch * 0x28)]();
 }
 
-void Runner_PlayMotionBeforePitch(s32 arg0, s32 arg1);
 /* The runner sets his direction towards the base he comes from. */
 void Runner_FaceOwnBase(void) {
     f32 x = ((Pt131EE0 *)gBasePositions)[gRunnerBeforePitch + 1].x;
@@ -1175,10 +1156,7 @@ void Runner_FaceOwnBase(void) {
     Runner_NextStepBeforePitch();
 }
 
-extern void Runner_PlayMotionBeforePitch(s32, s32);
 extern void Runner_PlaceBeforePitch(s32);
-extern void Runner_ClearBeforePitch(s32);
-extern void AtBatScene_RefreshSecondRunner(void *);
 /* The runner turns towards his base and starts to go back. */
 void Runner_TurnToOwnBase(void) {
     if (Runner_TurnBeforePitch()) {

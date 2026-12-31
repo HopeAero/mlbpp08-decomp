@@ -1,6 +1,8 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/match/field/fielder_speed_and_look.h"
+#include "game/match/hud/cut_in.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -81,7 +83,6 @@ struct Vec4A16 {
 #pragma cplusplus reset
 extern void *gStadium;
 
-extern void CutIn_SetKind(void *, s32);
 extern void *Ballpark_GetStadium(void);
 extern void Stadium_SetHomeRunShow(void *, s32);
 
@@ -344,7 +345,6 @@ u8 choosePitch_52B61C, lbl_1_bss_1E7A1;
 static u8 pitchChoice_52B61C, hitChoice_52B61C;
 static u8 holdPos_52B61C, holdTarget_52B61C, holdZoom_52B61C;
 extern "C" {
-f32 Math_GetDistance(f32, f32, f32, f32);
 void Replay_GetManPlace(const s16 *__restrict, f32 *__restrict);
 void Replay_GetObjectPlace(const s16 *__restrict, f32 *__restrict);
 f32 *PlayCamera_GetPlace(u8 *, f32 *, u8);
@@ -479,7 +479,6 @@ extern "C" void ReplayCamera_RunShots(ReplayCamera_52B240 *self, ReplayKey_52B61
 #pragma cplusplus reset
 
 extern "C" void Camera_SetFov(void *, f32);
-extern "C" s32 CutIn_IsAsked(void *);
 extern "C" void Replay_StartClosing(u8 *, u8);
 extern "C" void ReplayCamera_WaitCutIn(void *arg0) {
     void *p = M2C_FIELD(arg0, void **, 0x60);

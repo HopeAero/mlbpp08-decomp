@@ -5,10 +5,21 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/at_bat/at_bat_calls.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/field/play_result.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/edge_marks.h"
+#include "game/match/hud/pause_menu.h"
+#include "game/match/lineup_sort.h"
+#include "game/match/match_setup.h"
+#include "game/match/menu/match_sub_menu.h"
+#include "game/match/state/exhibition_match_state.h"
+#include "game/match/state/league_match_state.h"
+#include "game/match/state/life_match_state.h"
 #pragma dont_reuse_strings on
 void MatchState_ReleaseClubData(void);
 void MatchState_RequestBallpark(void);
-void Season_GetPlayStyle(void);
 s32 MatchState_GetPhase(void *arg0);
 
 typedef struct { s32 a, b, c; } Src302304;
@@ -128,7 +139,6 @@ void SeasonMatchState_SetStep(s32 *, s32);
 void SeasonMatchState_SetLevelStep(s32 *, s32, s32);
 void Uniform_BuildForMatch(void);
 void MatchState_SetBallparkTime(void);
-extern void LoadingSign_Show(s32);
 extern void Fade_SetOpacity(f32);
 extern void *fn_1_506554(s32, void *, void *, s32);
 extern const s32 lbl_1_rodata_25F90[];
@@ -136,9 +146,7 @@ void MatchState_SetPhase(void *, s32);
 void *SeasonMatchState_Create(void *);
 extern void MatchState_ChooseAfterMatch(void *);
 void SeasonMatchState_SetLevelStep(s32 *, s32, s32);
-extern u32 QuickPlay_GetAskedScreen(u8 *);
 extern void QuickPlayScreen_ReleaseFiles(void *);
-extern void MatchSub_SaveBackup(void);
 extern void Scene_RequestChange(void *, u32);
 extern void *CommentaryTask_Get(void);
 extern void Sound_Post(int);
@@ -147,18 +155,13 @@ extern void CommentaryTask_AskReset(void *);
 extern void CommentaryTask_StartConditions(void *);
 extern void MatchState_ResetForReturn(void *);
 void *Stadium_Get(void);
-extern void *Replay_Get(void);
 extern void Fade_CoverWith(int, int, int, int);
-extern void Match_RequestHudFiles();
 s32 Fade_IsRunning(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
-extern void *AtBatScene_Get(void);
 extern void QuickPlayScreen_StartLoading(void *);
 extern s32 fn_1_506668(void *);
-extern void PlayTask_Close(void);
-extern void AtBat_CloseScene(void);
 extern void CommentaryTask_CallMatchOver(void *);
 extern void Announcer_CallMatchEnd(void *);
 extern __declspec(section ".data") u32 lbl_1_bss_11F30;
@@ -332,7 +335,6 @@ extern s32 FieldScene_IsOver();
 
 #pragma dont_inline reset
 
-extern void Match_KeepOnlyHudFiles(void);
 
 #pragma dont_inline on
 
@@ -542,8 +544,6 @@ void MatchState_EnterPause(void *, s32);
 
 void MatchState_Destroy(void *, s32);
 void Match_CopyTeamsToLineups(void);
-void MatchCrew_Generate(s32);
-void MatchState_SetPlayedWhole(u8);
 void MatchState_CreateCommentary(void *);
 void MatchState_ResetForStart(void *);
 void ModeFormations_Load(void);
@@ -564,13 +564,8 @@ void ModeFormations_Load(void);
 
 extern void MatchState_EnterHandOver(void *, s32);
 
-extern s32 QuickPlay_IsScreenOver(void *);
-extern s32 QuickPlay_WantsField(void *);
-extern s32 QuickPlay_WantsScreen(u8 *);
 
 extern s32 Scene_IsMatchBack();
-extern void Match_RefreshFielders(void);
-extern void LineupChange_Resolve(void *);
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
@@ -654,7 +649,6 @@ extern "C" {
 
 extern void MatchState_CreateStadium(void *);
 extern void MatchState_CreateClubData(void *);
-extern void fn_1_304370(void);
 
 #pragma use_lmw_stmw on
 
@@ -676,8 +670,6 @@ void MatchState_ReleaseClubData();
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void *Celebration_Get(void);
-s32 Celebration_IsLoaded(u8 *arg0);
 
 #pragma use_lmw_stmw on
 
@@ -880,7 +872,6 @@ extern "C" void SeasonMatchState_RunField(void *self) {
 /* Creates the ballpark, the models and the comments of a Season match. */
 void SeasonMatchState_CreateField(void *arg0) {
     extern void MatchState_CreateClubData(void *);
-    extern void fn_1_304370(void);
     extern void SeasonMatchState_NextStep(void *);
     MatchState_CreateStadium(arg0);
     MatchState_CreateCommentary(arg0);
@@ -1646,8 +1637,6 @@ void fn_1_308578(void) {
 
 /* Watches quick play: the match may end, go to the field or open another screen (Season). */
 void SeasonMatchState_UpdateQuickPlay(u8 *arg0) {
-    extern s32 QuickPlay_IsScreenOver(void *);
-    extern s32 QuickPlay_WantsField(void *);
 
     if (QuickPlay_IsScreenOver(*(void **)(arg0 + 0x3AA8)) != 0) {
         QuickPlayScreen_ReleaseFiles(*(void **)(arg0 + 0x3AA8));
@@ -1816,9 +1805,6 @@ void SeasonMatchState_CloseMatchViews(u8 *arg0)
 {
     extern u8 *gMatch;
     extern void MatchState_ReleaseReplay(void);
-    extern void AtBat_CloseScene(void);
-    extern void PlayTask_Close(void);
-    extern void *AtBatScene_Get(void);
     extern void *Play_GetScene(void);
     extern void Ballpark_ShowFinalScore(void);
     if (Fade_IsRunning() == 0) {
@@ -1848,7 +1834,6 @@ void SeasonMatchState_OpenCelebration(u8 *arg0)
     SeasonMatchState_NextStep(arg0 + 0x3AAC);
 }
 
-s32 Celebration_IsLoaded(u8 *);
 /* Waits until the celebration is loaded (Season). */
 void SeasonMatchState_WaitCelebrationFiles(u8 *arg0)
 {
@@ -1862,12 +1847,9 @@ void SeasonMatchState_StartCelebration(u8 *self) {
     s32 Fade_UncoverFrom();
     s32 Celebration_Start();
     s32 Season_GetYearIndex();
-    s32 fn_1_306210();
     s32 Celebration_SetTeam();
     s32 Celebration_SetTitle();
     s32 Celebration_SetLastPitcher();
-    s32 fn_1_306208();
-    s32 fn_1_306200();
     s32 Ballpark_GetDugoutSpot();
     s32 kind;
     u8 *team;

@@ -2,19 +2,20 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
+#include "game/match/bench_players.h"
+#include "game/match/field/runner.h"
+#include "game/match/field_scene.h"
+#include "game/match/hud/injury_banner.h"
+#include "game/match/injury_scene.h"
+#include "game/match/recorded_camera.h"
+#include "game/match/scene_man.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void *gInjuryScene[];
-extern void FieldScene_RequestFiles(void *);
 extern void FileList_AddFile(void *, s32);
 extern void FileList_SetLoading(void *, s32);
-extern void FieldScene_Release(void *);
-extern void SceneMan_Destroy(void *, s32);
-extern void *InjuryScene_Create(void *, void *);
 
 typedef struct { u32 w[12]; } Blk30_33BAD8;
-extern void BenchPlayers_Destroy(void *, int);
-extern void RecordedCamera_Destroy(void *, int);
 extern void ModelSet_Destroy(void *, int);
 extern u8 *Ballpark_GetStadium(void *);
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
@@ -77,7 +78,6 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 extern void FieldScene_Create(void *, void *);
 extern void RecordedCamera_Create(void *);
-extern void BenchPlayers_Create(void *);
 extern void *lbl_1_data_126384[];
 #pragma cplusplus on
 struct Elem3399E4 {
@@ -308,9 +308,6 @@ extern void ModelSet_Init(void *, void *, s32);
 extern void *SceneMan_Create(void *);
 extern s32 SceneMan_CreateModel(void *, void *, s32);
 extern void SceneMan_SetVisible(void *, s32);
-extern void *InjuryBanner_New(void *);
-extern void Bases_PlaceRunners(void);
-extern void Runner_InitBatterAtPlate(void);
 
 void InjuryScene_Build(void *arg0) {
     Scene_339BD4 *self = (Scene_339BD4 *)arg0;
@@ -433,8 +430,6 @@ extern void Model_SetSide(void *, s32);
 extern void Model_SetCatcherGear(void *, s32);
 extern void SceneMan_StartClip(void *, s32, s32, s32);
 extern void SceneMan_Update(void *);
-extern s32 RecordedCamera_Start(void *, s32);
-extern s32 RecordedCamera_GetLength(void *);
 extern void *CommentaryTask_Get(void);
 extern void CommentaryTask_CallInjury(void *, void *);
 s32 InjuryScene_ChooseMotion(void *, u32, u8);
@@ -912,7 +907,6 @@ void InjuryScene_StartLeaving(u8 *arg0) {
     *(s32 *)(arg0 + 0x38) = 6;
 }
 extern void RecordedCamera_Apply(void *, void *);
-extern s32 RecordedCamera_Advance(void *);
 extern void Camera_SaveProjection(void *);
 extern void SceneMan_WalkTo(void *, Vec4_339BD4 *, s32, s32);
 #pragma cplusplus on
@@ -996,10 +990,6 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1) {
     *arg0 = *arg1;
 }
 
-extern void FieldScene_RunState(void);
-extern void FieldScene_CreateCamera(void);
-extern void FieldScene_CreateLights(void);
-extern void FieldScene_WaitFiles(void);
 extern void FieldScene_UpdateLeave(void);
 const f32 lbl_1_rodata_26B6C[3] = { 135.0f, 0.6f, 0.0f };
 void *lbl_1_data_126384[15] = {

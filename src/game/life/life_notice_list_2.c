@@ -7,6 +7,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/batting_box_score.h"
 
 #pragma cplusplus on
 struct L4BDE78_Del { virtual ~L4BDE78_Del(); };
@@ -40,7 +41,6 @@ extern "C" void *LifeNoticeList_New(void *arg0) {
 #pragma cplusplus reset
 
 extern void *lbl_1_data_13DE48[];
-extern void NumberPaneList_Create(void *);
 extern void ComposedPictureHolder_Init(void *, int);
 void *LifeNoticeEntryList_Create(void *);
 /* Gives the notices of the home screen its starting values. */
@@ -173,7 +173,6 @@ extern void ComposedPictureHolder_Set(void *, void *);
 struct V4BDFC8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 #pragma cplusplus reset
 extern void ComposedPictureHolder_Destroy(void *, int);
-extern void NumberPaneList_Destroy(void *, int);
 #pragma dont_inline on
 /* Deletes the notices of the home screen and what it holds. */
 void *LifeNoticeList_Destroy(void *arg0, int arg1) {

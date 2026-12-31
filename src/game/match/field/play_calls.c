@@ -2,6 +2,9 @@
 #include "common.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/field/fielder.h"
+#include "game/match/field/fielder_speed_and_look.h"
+#include "game/match/field/play_calls.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
@@ -23,10 +26,8 @@ extern void Announcer_CallHitSign(void *a);
 extern u8 **lbl_1_bss_12068;
 extern void Hud_DrawScorePanel(s32, s32, s32);
 
-extern void *Play_GetScene(void);
 extern s32 QuickPlay_IsActive(void);
 extern void *gCurrentFielder;
-extern u32 Math_GetDirTo(f32, f32, f32, f32);
 extern void *gMatch;
 extern f32 gBasePositions[];
 static inline s32 fn_1_368984_check(void) {
@@ -39,7 +40,6 @@ static inline s32 fn_1_368984_check(void) {
     }
     return 1;
 }
-void Umpire_ShowCallText(s32);
 #pragma cplusplus on
 struct VObj3858A4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 static inline void releaseState3797F0(void *state) {
@@ -214,7 +214,6 @@ static inline void Set1364C_B0(f32 x, f32 y) {
 
 extern void Math_GetStickForDir(u16, void *, void *);
 
-extern s32 Defense_GetBaseFielder(u8);
 typedef struct SteerPt { f32 x, y; } SteerPt;
 #define STEER_OR(a) \
     { \
@@ -335,7 +334,6 @@ s32 Match_HasPinchHitterBatted(void) {
     return ret;
 }
 #pragma opt_lifetimes off
-u8 Play_IsGameEndingHomeRun(void);
 
 /* what this play means for the score, one bit for each thing; 1, 2, 4, 8 say how far the hit goes */
 u8 Play_GetHomeRunKind(void) {
@@ -528,7 +526,6 @@ void Hud_ShowBatterName(s32 arg0, s32 arg1) {
     Hud_SetBatterName(arg0, arg1);
 }
 
-extern u8 Play_GetHomeRunKind(void);
 extern void PlayScene_SetHomeRunTitle(void *, u32);
 extern void CommentaryTask_CallHomeRun(void *);
 /* Shows the words of a home run, by its kind, and lets the commentators talk about it. */
@@ -656,7 +653,6 @@ void Hud_StartHitSign(u32 arg0) {
     }
 }
 
-void* Play_GetScene(void);
 extern void* gPlayScene[];
 #pragma dont_inline on
 /* Gives the scene of the field: the models of players, ball and marks and the panels seen during a play. */

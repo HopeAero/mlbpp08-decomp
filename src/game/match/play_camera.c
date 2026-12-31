@@ -3,6 +3,9 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "game/match/field/play.h"
+#include "game/match/field/play_calls.h"
+#include "game/match/field/runner.h"
 /* fields of the play (gField), of the match (gMatch) and of the camera itself */
 #define PLAY(type, off) (*(type *)(gField + (off)))
 #define RUNNER(type, i, off) (*(type *)(gField + (i) * 0xAC + (off)))
@@ -46,8 +49,6 @@ public:
 extern void Runner_StartHomeRunTrot(void *);
 extern void Runner_StartHomeRunThirdBase(void *);
 extern void PlayCamera_SetPathFrame(void *, s32, s32);
-extern u8 Play_IsGameEndingHomeRun(void);
-extern void fn_1_3EF0B8(void);
 extern void Screen_StartFadeOut(s32);
 extern s32 lbl_1_data_1652EC[];
 extern void *lbl_1_data_16531C[];
@@ -58,7 +59,6 @@ extern void *Ballpark_GetStadium();
 extern void Stadium_SetCrowdLevel(void *, s32);
 extern s32 __ptmf_test(void *);
 extern s32 __ptmf_cmpr(void *, void *);
-extern void *Play_GetScene(void);
 extern u8 PlayScene_IsRunnerMotionDone(void *, u8);
 #pragma cplusplus on
 struct PtmfOwner;
@@ -1202,7 +1202,6 @@ void PlayCamera_StartHighView(u8 *arg0) {
     Stadium_SetCrowdLevel(Ballpark_GetStadium(), 1);
 }
 extern void PlayCamera_AimTurningView(void *);
-extern s16 Bases_GetRunnerFlags(void);
 
 #pragma ppc_iro_level 0
 #pragma fp_contract off
@@ -1333,7 +1332,6 @@ extern void *lbl_1_data_165328[];
 extern void PlayCamera_TurnWithThrow(void *);
 extern void PlayCamera_TurnWithHit();
 extern void PlayCamera_ChangeShot(void *);
-extern void Runner_StartHomeArrival(void);
 /* Keeps the camera from going too far back behind home plate. */
 void PlayCamera_LimitBehindHome(u8 *arg0) {
     f32 f = 0.0f;
@@ -1793,7 +1791,6 @@ extern "C" void PlayCamera_UpdateBallShot(u8 *);
 extern "C" void PlayCamera_UpdateTelevisionView(u8 *);
 extern "C" void PlayCamera_UpdateStealShot(u8 *);
 extern "C" void PlayCamera_UpdateHitShot(u8 *);
-extern "C" s32 Bases_GetLeadRunner(void);
 #pragma cplusplus off
 #pragma fp_contract off
 /* tables of the original's shot helpers: each caller got its own copy, and these first ones are read by nobody */
@@ -2604,7 +2601,6 @@ void PlayCamera_UpdateHomeRunThirdBase(u8 *arg0) {
     }
 }
 
-extern s32 Runner_StartHomeWelcome(void);
 extern void *lbl_1_data_165334[];
 
 /* Moves the camera while the batter steps on home after a home run. */

@@ -6,6 +6,7 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/batter_panel.h"
 #pragma dont_reuse_strings on
 #pragma dont_reuse_strings reset
 extern u8 lbl_1_bss_BA58[];
@@ -646,7 +647,6 @@ extern void MenuScreen_Destroy(void *, int);
 class VDel1D704C { public: virtual void vf08(s32); };
 #pragma cplusplus reset
 extern void *MenuScreen_Create(void *);
-extern void *StepState_Create(void *);
 extern f32 Fade_GetOpacity(void);
 extern void Fade_SetFrames(s32);
 extern void Fade_StartTo(f32);
@@ -764,7 +764,6 @@ extern "C" s32 CursorFrame_FitPictureFromFile(...);
 extern u32 lbl_1_data_48F70[];
 extern "C" void Screen_FinishHelpBar(void *);
 extern "C" void Screen_ClearHelpBar(void *);
-extern "C" void StepState_Set(void *, s32);
 extern "C" s32 PlayerSaveList_StartSave(...);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" s32 Screen_Update(...);
@@ -844,7 +843,6 @@ extern "C" void SuccessSaveMenu_ReadButtons(void *arg0) {
 #pragma cplusplus reset
 
 extern void CursorFrame_SetStill(void *, s32);
-extern void StepState_Set(void *, s32);
 int PlayerSaveList_IsDone(void *arg0);
 int PlayerSaveList_WasSaved(void *arg0);
 /* Waits for the saving and remembers that the player was saved. */
@@ -897,14 +895,11 @@ extern "C" void SuccessSaveMenu_UpdatePassword(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_1_8B58C(void *);
-extern "C" void StepState_GoToNextPart(s32 *);
 extern "C" void YesNoWindow_Open(void *, s32, s32);
 extern "C" s32 YesNoWindow_IsWaiting(void *);
 extern "C" s32 YesNoWindow_ReadAnswer(void *);
 extern "C" void PlayerSheet_SetInputLocked(void *, int);
 extern "C" void CursorFrame_SetStill(void *, s32);
-extern "C" void StepState_Set(void *, s32);
 /* Asks if the player really wants to leave without saving. */
 extern "C" void SuccessSaveMenu_UpdateQuestion(void *arg0) {
     u8 *obj = (u8 *)arg0;

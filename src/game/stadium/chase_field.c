@@ -3,6 +3,8 @@
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
 #include "pair.h"
+#include "game/match/field/ball.h"
+#include "game/match/play_camera.h"
 /* Where each of the six panels starts, and how far it moves in a frame (3000 frames in all). */
 static const f32 slideTable[6][2] = {
     { -790.1264f, -0.26337546f },
@@ -24,7 +26,6 @@ extern void Memory_Delete(void *);
 extern void Stadium_Create(void *, s32);
 extern void *Stadium_Destroy(void *, s32);
 extern void Stadium_Build(void);
-extern void Ball_SetBounceScale(f32, f32);
 extern const f32 lbl_1_rodata_44F34;
 extern void *ChaseField_Destroy(void *, s32);
 extern void *lbl_1_data_1649A8[];
@@ -915,14 +916,7 @@ void Crowd_Update(void * arg0) {
 extern void CamdenYards_Build(void);
 extern void CamdenYards_ChangeWind(u8 *arg0, s32 arg1);
 extern s32 CamdenYards_Destroy(s32 arg0, int arg1);
-extern void PlayCamera_LimitBehindHome(void);
-extern void PlayCamera_StartBaserunningView(void);
-extern void PlayCamera_StartHighView(void);
-extern void PlayCamera_StartHomeRunMode(void);
 extern void PlayCamera_StartHomeRunTrot(void);
-extern void PlayCamera_StartInjuryView(void);
-extern void PlayCamera_StartTelevisionView(void);
-extern void PlayCamera_StartTurningView(void);
 extern void PlayCamera_UpdateHomeRunTrot(void);
 extern void Stadium_ChangeWind(void);
 extern void Stadium_CreateCrowd(void);

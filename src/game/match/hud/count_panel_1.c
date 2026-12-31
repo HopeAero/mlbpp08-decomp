@@ -3,13 +3,13 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/count_panel.h"
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 extern void *CountPanel_Create(void *, s32);
-extern void CountPanel_Build(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma cplusplus on

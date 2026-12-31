@@ -10,6 +10,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/runner_boxes.h"
 
 #pragma cplusplus on
 class VObjD0 {
@@ -1045,7 +1047,6 @@ void MainMenu_LoadFiles(MainMenu *self) {
     Screen_SetState(self, 2);
 }
 
-extern void LoadingSign_Show(s32);
 extern s32 fn_1_DA32C(void *);
 extern void Scene_ShowBackground(void *);
 extern void MainMenu_Build(MainMenu *);
@@ -1456,7 +1457,6 @@ MenuWidget *Screen_CreatePanel(void *, s32);
 void *FileData_LoadTexture(s32, s32);
 void *FileData_LoadPalette(s32, s32);
 void *Surf_Create(s32, void **, s32, void **, s32);
-void *fn_1_B9BC8(void *);
 MenuWidget *Label_Add(void *, s32, s32);
 u16 *MainMenu_GetHelpText(s32);
 Quad *TexQuad_New(void *, void *, void *, s32, Color *, Color *, Color *, Color *);

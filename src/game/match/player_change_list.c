@@ -3,6 +3,11 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/field_scene.h"
+#include "game/match/player_change_list.h"
+#include "game/match/player_change_scene.h"
+#include "game/match/recorded_model.h"
+#include "game/match/scene_man.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -51,7 +56,6 @@ struct VDelObj {
 #pragma cplusplus reset
 extern void *CommentaryTask_Get(void);
 extern void *Stadium_Get(void);
-extern void FieldScene_RequestFiles(void *);
 extern void FileList_AddFile(void *, s32);
 extern void FileList_SetLoading(void *, s32);
 
@@ -267,12 +271,6 @@ typedef struct Bits2A8078 {
 
 void FieldScene_Create(void *);
 
-#pragma cplusplus on
-extern "C" void SceneMan_Destroy(void *, s32);
-extern "C" void FieldScene_Release(void *);
-
-#pragma cplusplus reset
-
 extern void *Announcer_Get(void);
 
 #pragma dont_inline on
@@ -426,9 +424,7 @@ M2C_UNK PlayerChangeList_Clear(S2AD54C *s) {
 }
 #pragma pop
 #pragma cplusplus on
-extern "C" void RecordedModel_Destroy(void *, s32);
 extern "C" void *Ballpark_GetStadium(void);
-extern "C" void fn_1_2AD784(u8 *, s32);
 extern "C" void *lbl_1_bss_EB00[];
 /* Frees the men and objects of the scene of a change. */
 extern "C" void PlayerChangeScene_Release(void *arg0) {
@@ -489,7 +485,6 @@ extern "C" void PlayerChangeScene_Release(void *arg0) {
 
 #pragma cplusplus on
 class VCls2AD784 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
-extern "C" void fn_1_2AD784(u8 *arg0, s32 arg1);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -634,13 +629,7 @@ void PlayerChangeScene_Build(u8 *self) {
 }
 #pragma use_lmw_stmw reset
 
-extern void PlayerChangeScene_Destroy(void);
-extern void FieldScene_RunState(void);
 extern int FieldScene_CreateNodes();
-extern void FieldScene_CreateCamera(void);
-extern void FieldScene_CreateLights(void);
-extern void FieldScene_WaitFiles(void);
-extern void PlayerChangeScene_Update(void);
 extern void PlayerChangeScene_WaitFadeOut(void);
 void *lbl_1_data_6F3E0[16] = {
     0, 0, (void *)PlayerChangeScene_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState,

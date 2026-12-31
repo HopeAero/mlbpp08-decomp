@@ -6,6 +6,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
 
 #pragma cplusplus on
 extern "C" void Math_ClearVec4(void *);
@@ -127,8 +128,6 @@ extern "C" void* TeamFlag_CreateOtherIn(void* arg0) {
 
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *TeamInitial_CreateIn(void *, s32);
-extern "C" void *TeamLogo_CreateOtherIn(void *);
-extern "C" void *TeamLogo_CreateIn(void *);
 extern "C" void TeamLogo_SetKind(void *, s32);
 extern "C" void Pane_SetPos(void *, f32 *);
 /* Builds a team flag: cap, colours, initial and MLB logo. */

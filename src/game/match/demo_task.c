@@ -3,6 +3,8 @@
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/recorded_camera.h"
 #pragma dont_reuse_strings on
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
 typedef struct { s32 d, v; void (*fn)(); } Pmf12;
@@ -24,10 +26,6 @@ typedef struct SeqSm41D334 {
 #pragma cplusplus reset
 extern void DemoTask_RunLevel(void *, void *, s32);
 extern s8 lbl_1_bss_25A29;
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
-#pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
     s32 b = CelebrationCast_Update(p + 0x1ab0);
@@ -99,7 +97,6 @@ void DemoTask_CreateSteps(s32 *);
 void DemoTask_SetStepOwner(int *, int);
 int DemoTask_DestroySteps(int, int);
 extern void *lbl_1_data_16A958[];
-
 
 #pragma dont_inline on
 
@@ -199,7 +196,6 @@ s32 ProfileRecord_GetSlot(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 struct PtmfHolder714A14;

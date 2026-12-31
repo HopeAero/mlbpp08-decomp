@@ -3,11 +3,11 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/injury_scene.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void *gInjuryScene[];
 extern s32 lbl_1_bss_13428[];
-extern void *InjuryScene_Create(void *, void *);
 extern void PlayerTable_ClearTables(void);
 extern void Roster_ClearTables(void);
 extern void Lineup_ClearTables(void);

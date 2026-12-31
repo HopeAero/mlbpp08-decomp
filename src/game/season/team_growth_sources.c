@@ -3,6 +3,7 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pause_stats.h"
 extern void *lbl_1_data_15E320[];
 extern void *Season_GetUserTeam(void);
 #pragma cplusplus on
@@ -71,7 +72,6 @@ extern u8 Growth_GetValue(void *, s32);
 extern s32 Growth_MirrorPitchForLefty(u16, s32);
 extern void *Growth_GetValueKey(s32);
 extern s32 Player_GetValueByKey(void *, s32);
-extern int Math_LimitTop(int, int);
 extern void Growth_SetValue(void *, s32, s32);
 extern void *fn_1_6CC6CC(void);
 extern s32 PracticeGrowth_New(void);
@@ -857,7 +857,6 @@ extern u8 Growth_GetValue(void *, s32);
 extern s32 Growth_MirrorPitchForLefty(u16, s32);
 extern void *Growth_GetValueKey(s32);
 extern s32 Player_GetValueByKey(void *, s32);
-extern int Math_LimitTop(int, int);
 extern void Growth_SetValue(void *, s32, s32);
 extern void *fn_1_6CC6CC(void);
 extern s32 PracticeGrowth_New(void);

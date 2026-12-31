@@ -1,6 +1,9 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/match/match_load.h"
+#include "game/match/match_queries.h"
+#include "game/match/scene_man.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -15,7 +18,6 @@ typedef void (Base302304::*BaseFn302304)();
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern s32 MatchLoad_Get();
 extern s32 Match_IsSuccessMode(void);
 #pragma cplusplus on
 struct VObj2F4F00 {
@@ -110,7 +112,6 @@ static inline void *NewModel315FE8(void) {
     return p;
 }
 #pragma cplusplus reset
-extern void *DressedFieldModel_New(void *, s32);
 void Model_SetScale();
 #pragma cplusplus on
 inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
@@ -339,7 +340,6 @@ inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 #pragma dont_inline on
 
 #pragma dont_inline reset
-void *MatchLoad_GetCrew(void *);
 
 static V16E s_2F55D8_dst[5] = { {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1} };
 static V12D s_2F55D8_src0 = { 0, -1, 1 };
@@ -1061,7 +1061,6 @@ static inline u32 IsUsed314B64(const Slot314B64 *slot) {
 #pragma pop
 
 #pragma function_align 4
-void Lineup_AddAppearance(u8, u8, u8);
 #define H314F98 ((u8 *)gGameState)
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -1461,10 +1460,8 @@ s32 Stadium_GetBenchSeatCount(void *, s32);
 void *Player_Create(void *);
 void Player_Destroy(void);
 void *__construct_new_array(void *, void *, void *, u32, s32);
-void *MatchLoad_GetCrew(void *);
 EntrantSource *MatchCrew_GetBenchPlayer(void *, s32, s32);
 void *BenchPlayers_CopyLook(void *, EntrantLook *, EntrantSource *);
-void *DressedFieldModel_New(void *, s32);
 void Model_SetGloveShape(void *, s32);
 void Look_ApplyPlayer(void *, void *);
 EntrantVec *Vec4_SetFromVec3(EntrantVec *, const f32 *, f32);

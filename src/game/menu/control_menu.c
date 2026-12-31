@@ -9,6 +9,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pitching_practice_panel.h"
+#include "game/match/match_load.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -79,7 +81,6 @@ extern void ControlMenu_BuildPanels(void *);
 extern void ControlMenu_UpdateConnected(void *, int);
 extern void ControlMenu_ShowOptions(void *, int);
 extern s32 SuccessMatch_GetOccasion(void);
-extern s32 MatchLoad_Get();
 extern void *Scene_GetManager(void);
 extern u8 *gGameState;
 extern s32 Engine_GetPad(void);
@@ -315,7 +316,6 @@ extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void *Engine_GetRootNode(void);
 extern "C" void Quad_SetRect(void *, void *);
-extern "C" void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
 extern "C" void *ControllerPrompt_New(void *);
 extern "C" s32 Input_GetControllerType(s32);
@@ -1180,7 +1180,6 @@ void fn_1_2B22CC(void) {
 
 void fn_1_2B22D0(void) {
     M2C_UNK MatchSub_PlayConfirmChime();
-    s32 MatchLoad_Get();
     if (MatchLoad_Get() != 0) {
         MatchSub_PlayConfirmChime();
     }
@@ -1194,7 +1193,6 @@ extern void *Engine_GetRootNode(void);
 extern void Quad_SetRect(void *, void *);
 extern void Quad_SetCornerColor(void *, s32, void *);
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern void *ControllerPrompt_New(void *);
 }
 #pragma push

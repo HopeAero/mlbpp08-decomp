@@ -7,6 +7,9 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/at_bat/at_bat.h"
+#include "game/match/decision.h"
+#include "game/match/match_setup.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
@@ -129,11 +132,9 @@ void MiniMatch_ShowCall(int, int);
 void MiniMatch_AddFielderMark(int, int);
 void MiniMatch_SetBatterHurtPose(void);
 void MiniMatch_AnimateRunner(int);
-int Bases_CountOccupied(void);
 void Match_LogResult(int, int);
 void PitchLog_SetResult(int);
 void Bases_AdvanceForced(void);
-void Match_FinishPlay(void);
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
@@ -3072,7 +3073,6 @@ void MiniMatch_PreparePitch(void) {
     extern void MiniMatch_GoToInjuries(void);
     extern void QuickPlay_PreparePitch(void);
     extern void Match_RefreshBatter(void);
-    extern void Bases_RefreshRunners(void);
     extern void MiniMatch_LoadPlayers(void);
     extern void MiniMatch_BringBatter(void);
     extern void MiniMatch_PlaceRunners(void);
@@ -3240,8 +3240,6 @@ s32 Announcer_Get();
 void Announcer_CallOuts();
 int MiniMatch_GoToEnd();
 s32 MiniMatch_CheckRunnersGoing();
-void AtBat_TryStartSteal();
-void Pitcher_CountOut();
 void SuccessMatch_ChangeOwnOutCount();
 s32 Match_IsOver();
 #define G gMatch

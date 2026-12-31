@@ -11,6 +11,8 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/pitching_practice_panel.h"
 extern void MenuPitcherAnim_Update(void *);
 extern void MenuBatterAnim_Update(void *);
 extern void ShopMenu_BuildParts(void *menu);
@@ -2845,8 +2847,6 @@ void *Look_GetSpecialUniform(s32, s32);
 s32 Screen_GetPixelWidth(void *);
 s32 Screen_GetPixelHeight(void *);
 void *Math_SetVec4(void *, f32, f32, f32);
-void *Math_SetFourFloats(void *, f32, f32, f32, f32);
-void *GameRoot_GetScreenLayer(void);
 void Node_SetColor(void *, void *);
 void Camera_SetFov(void *, f32);
 void Camera_SetOffset(void *, f32, f32);

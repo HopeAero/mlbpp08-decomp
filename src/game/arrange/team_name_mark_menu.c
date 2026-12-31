@@ -6,6 +6,7 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
 
 extern s32 Arrange_GetHelpText(s32);
 extern void HelpBox_SetText(void *, s32);
@@ -73,7 +74,6 @@ extern "C" void Layout_LoadPoint(f32 *, s32, u32);
 
 extern s32 Pane_SetPos();
 
-extern void *TeamLogo_CreateIn(void *);
 extern void TeamLogo_SetKind(void *, s32);
 
 extern void *NumberText_Create(void *, s32, s32);

@@ -7,6 +7,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pause_stats.h"
 
 typedef void (*ScreenCallback)(void);
 
@@ -3213,7 +3214,6 @@ void LastSeason_StoreBatting(void *arg0, void *arg1, void *arg2) {
     LastSeason_SetPlateAppearances(arg2, SeasonStats_GetPlateAppearances(arg1));
 }
 
-int Math_LimitTop(int a, int b);
 void LastSeason_SetAtBats(void *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:10; unsigned int d:2; } *p = arg0; p->a = Math_LimitTop(arg1, 999); }
 
 void LastSeason_SetHits(void *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:10; unsigned int d:2; } *p = arg0; p->b = Math_LimitTop(arg1, 999); }
@@ -3226,8 +3226,6 @@ void LastSeason_SetSteals(void *arg0, int arg1) { struct { unsigned int a:10; un
 
 void LastSeason_SetPlateAppearances(void *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:10; unsigned int d:2; } *p = (void *)((char *)arg0 + 4); p->c = Math_LimitTop(arg1, 999); }
 
-extern u32 SeasonPitching_GetWins(void *);
-extern u32 SeasonPitching_GetLosses(void *);
 extern u32 SeasonPitching_GetGames(void *);
 extern u32 SeasonPitching_GetGamesStarted(void *);
 extern u32 SeasonPitching_GetSaves(void *);
@@ -3235,8 +3233,6 @@ extern u32 SeasonPitching_GetHits(void *);
 extern u32 SeasonPitching_GetHomeRuns(void *);
 extern u32 SeasonPitching_GetWalks(void *);
 extern u32 SeasonPitching_GetStrikeouts(void *);
-extern int SeasonPitching_GetOuts(void *);
-extern int SeasonPitching_CalcEra(void *);
 extern void LastSeason_SetWins(void *, int);
 extern void LastSeason_SetLosses(unsigned int *, int);
 extern void fn_1_5FA5F4(unsigned int *, int);
@@ -3265,7 +3261,6 @@ void LastSeason_StorePitching(void *arg0, void *arg1, void *arg2) {
 
 void LastSeason_SetWins(void *arg0, int arg1) { struct { unsigned int a:7; unsigned int b:25; } *p = arg0; p->a = Math_LimitTop(arg1, 99); }
 
-extern int Math_LimitTop(int, int);
 void LastSeason_SetLosses(unsigned int *arg0, int arg1) { struct { unsigned int pad:7; unsigned int a:7; unsigned int b:18; } *p = (void *)arg0; p->a = Math_LimitTop(arg1, 99); }
 
 void fn_1_5FA5F4(unsigned int *arg0, int arg1) { struct { unsigned int pad:14; unsigned int a:7; unsigned int b:11; } *p = (void *)arg0; p->a = Math_LimitTop(arg1, 999); }

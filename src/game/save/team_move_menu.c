@@ -9,6 +9,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
 
 typedef struct { u32 v[2]; } Ids2E7F7C;
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
@@ -875,7 +876,6 @@ struct S2E2480 { u8 pad[0x18194]; G2E2480 g[2]; u8 pad2[0x14]; P2E2480 pos[40]; 
 extern "C" void Math_ClearVec4(f32 *);
 extern "C" void Layout_LoadPoint(f32 *, s32, u32);
 extern "C" s32 TeamMoveMenu_GetBlankTeam(s32);
-extern "C" void *TeamCell_Create(void *, s32, s32);
 extern "C" void TeamMoveMenu_ShowTeams(void *);
 extern "C" void TeamMoveMenu_BuildCells(S2E2480 *self) {
     u8 *b;

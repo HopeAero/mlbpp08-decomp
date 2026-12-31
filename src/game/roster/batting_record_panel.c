@@ -5,6 +5,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/milestone_panel.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -73,8 +74,6 @@ extern void SlideGroup_Update(void *);
 extern s32 SlideGroup_IsOver(void *);
 extern void MilestonePanel_UpdatePlace(void *);
 extern void *RecordWatch_Get(void);
-extern void MilestonePanel_FindMilestone(void *, void *, void *, void *);
-extern void MilestonePanel_SetVisible(void *, u8);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -1086,7 +1085,6 @@ extern void MilestonePanel_UpdateSlideIn(void*);
 extern void MilestonePanel_UpdateShown(void*);
 extern void MilestonePanel_UpdateSlideOut(void*);
 extern void MilestonePanel_UpdatePaused(void*);
-extern void* fn_1_B3134(void);
 extern void* fn_1_B1990(void);
 extern s32 Match_IsSeasonMode(void);
 u32 Season_AreMilestonesOff(void);
@@ -1131,7 +1129,6 @@ void* fn_1_B1990(void) {
     return fn_1_B3134();
 }
 #pragma cplusplus on
-extern "C" void MilestonePanel_RefreshPicture(void *);
 class VB1994 {
 public:
     virtual void v08(); virtual void v0C(); virtual void f10(s32);
@@ -1268,7 +1265,6 @@ void MilestonePanel_UpdateSlideOut(void *p) {
     }
 }
 
-extern void MilestonePanel_RefreshPicture(void *);
 #pragma cplusplus on
 /* Keeps the panel of the milestones in sight during the pause. */
 extern "C" void MilestonePanel_UpdatePaused(void *p) {
@@ -1298,7 +1294,6 @@ struct VB1F78 { virtual void v08(); virtual void v0C(); virtual void v10(s32); }
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void MilestonePanel_Refresh(void *);
 extern "C" void MilestonePanel_UpdatePlace(void *);
-extern "C" void MilestonePanel_RefreshPicture(void *);
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void *PictureGroup_New(void *);

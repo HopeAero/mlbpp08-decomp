@@ -8,6 +8,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "FCE6CWidget.h"
+#include "game/match/hud/batter_panel.h"
+#include "game/match/hud/pitching_practice_panel.h"
 extern void *Match_GetCustomOptions(s32);
 extern void *Match_GetCpuCustomOptions(void);
 extern s32 Match_GetControlMode(void);
@@ -57,15 +59,12 @@ struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
 extern u8 *gGameState;
 
 void* Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
-extern void StepState_Create(void *);
-extern void StepState_Set(void *, s32);
 
 extern void *Picture_Create(void);
 extern void Picture_Load(void *, s32, void *);

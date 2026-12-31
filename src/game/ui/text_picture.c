@@ -1,6 +1,7 @@
 /* Functions from 0x00710038 to 0x007114D8 of ovl_main. */
 #include "common.h"
 #include "engine/2d/update_task.h"
+#include "game/match/play_camera.h"
 static const f32 slideGoal[2] = { 1104.885f, 513.9f };
 static const f32 slideStep = 0.368295f;
 
@@ -471,13 +472,6 @@ struct Strip7103B4 {
     s32 slide[2];
     s32 slideState[2];
 };
-extern "C" void PlayCamera_LimitBehindHome(void);
-extern "C" void PlayCamera_StartBaserunningView(void);
-extern "C" void PlayCamera_StartHighView(void);
-extern "C" void PlayCamera_StartHomeRunMode(void);
-extern "C" void PlayCamera_StartInjuryView(void);
-extern "C" void PlayCamera_StartTelevisionView(void);
-extern "C" void PlayCamera_StartTurningView(void);
 extern "C" void RfkStadium_Build(Obj710F20 *self);
 extern "C" s32 RfkStadium_Destroy(s32 arg0, int arg1);
 extern "C" void RfkStadium_HideUnseenParts(void *arg0);

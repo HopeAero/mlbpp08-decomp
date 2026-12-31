@@ -1,6 +1,7 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/2d/update_task.h"
+#include "game/match/play_camera.h"
 
 #pragma cplusplus on
 struct VObj10 {
@@ -623,13 +624,6 @@ extern "C" s32 MinuteMaidPark_GetRoofFrame(void *arg0);
 extern "C" void MinuteMaidPark_SetRoofFrame(Stadium_6FD7D4 *self, s32 time);
 extern "C" void MinuteMaidPark_StartHomeRunCamera(void *self, s32 arg1);
 extern "C" void MinuteMaidPark_UpdateHomeRunCamera(void *view, s32);
-extern "C" void PlayCamera_LimitBehindHome(void);
-extern "C" void PlayCamera_StartBaserunningView(void);
-extern "C" void PlayCamera_StartHighView(void);
-extern "C" void PlayCamera_StartHomeRunMode(void);
-extern "C" void PlayCamera_StartInjuryView(void);
-extern "C" void PlayCamera_StartTelevisionView(void);
-extern "C" void PlayCamera_StartTurningView(void);
 extern "C" void Stadium_ChangeWind(void);
 extern "C" void Stadium_CreateCrowd(void);
 extern "C" void Stadium_CreateVideoBoard(void);

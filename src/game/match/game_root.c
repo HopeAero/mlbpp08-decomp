@@ -8,7 +8,14 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-void *fn_1_ABE4C(void *arg0, int arg1);
+#include "game/match/at_bat/at_bat_input.h"
+#include "game/match/field/play.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/change_board.h"
+#include "game/match/hud/cheer_task.h"
+#include "game/match/hud/runner_boxes.h"
+#include "game/match/match_setup.h"
+#include "game/match/remote_shake.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -36,19 +43,13 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern u8 *gGameState;
-extern void GameRoot_New();
 extern void *GameRoot_Create(void *);
-extern void RemoteShake_Free(void);
 extern void GameData_DisconnectTables(void);
 extern void ProfileTable_Free(void);
 extern void ExtrasSave_Stop(void);
 extern void HomeRunMode_FreeMemory(void);
 extern void Match_FreeSeasonTotals(void);
-extern void Play_Destroy(void);
 extern void QuickPlay_FreeMemory(void);
-extern void AtBat_Free(void);
-extern void GameState_Free(void);
-extern void Match_Free(void);
 extern void *Popup_New(void);
 extern s32 lbl_1_bss_1205C;
 extern s32 lbl_1_bss_12060;
@@ -57,7 +58,6 @@ extern s32 lbl_1_bss_12068;
 extern s32 lbl_1_bss_2311C;
 extern u8 *gGameRoot[4];
 typedef struct { s32 a, b; void *c; } PmfB81F4;
-void GameRoot_RunStart(u8 *arg0, s32 arg1);
 static PmfB81F4 lbl_1_data_F628 = { 0, -1, (void *)GameRoot_RunStart };
 static PmfB81F4 lbl_1_data_F634 = { 0, -1, (void *)GameRoot_RunStart };
 static char lbl_1_data_F640[] = "StepInitialize";
@@ -560,7 +560,6 @@ void *GameRoot_GetFrontLayer(void) {
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void *fn_1_ABDCC(u8 *);
 extern "C" void ModelFiles_Create(void *);
 extern "C" void MotionFiles_Create(void *);
 struct B8310Obj;
@@ -616,7 +615,6 @@ typedef struct UnkB8DB0 {
 extern void *lbl_1_data_F688[];
 extern s32 GameRoot_AttachLayers(u8 *);
 extern s32 fn_1_B8AC8(u8 *);
-extern void LoadingSign_Show(s32);
 extern void *lbl_1_data_F650[];
 extern char lbl_1_data_F65C[];
 extern char lbl_1_data_F694[];
@@ -721,7 +719,6 @@ extern char gMem1Heap[];
 void Popup_Open(void *, s32, s32, s32, s32);
 void *Popup_Get(void);
 s32 GameRoot_AllocateGameData(u8 *arg0);
-void Screen_MoveNode(void *arg0, void *arg1, s32 arg2);
 extern void *memcpy(void *, const void *, u32);
 
 #pragma opt_optimizecontrolflow off
@@ -729,7 +726,6 @@ extern void *memcpy(void *, const void *, u32);
 void GameRoot_RunLoading(u8 *self, s32 msg) {
     s32 fn_1_DBB88();
     s32 fn_1_DBB80();
-    u8 fn_1_B8908(u8 *arg0);
     void *fn_1_B8D70(u8 *arg0);
     s32 PieceLoader_Create();
     s32 ModelFiles_Get();
@@ -833,8 +829,6 @@ void GameRoot_RunLoading(u8 *self, s32 msg) {
 
 extern int fn_800224F4(void *);
 extern void Input_UpdatePads(void);
-extern void fn_1_ABD7C(void *, void *);
-extern s32 fn_1_ABD08(void *);
 void fn_1_B8970(u8 *arg0, s32 arg1);
 u8 fn_1_B8908(u8 *arg0) {
     return arg0[0x774];
@@ -932,15 +926,10 @@ s32 LoadingSign_IsMade(void) {
 }
 
 extern void Input_InitPads(void);
-extern void Match_Allocate(void);
-extern void GameState_Allocate(void);
-extern void AtBat_Allocate(void);
 extern void QuickPlay_AllocateMemory(void);
-extern void Play_Create(void);
 extern void Match_AllocateSeasonTotals(void);
 extern void HomeRunMode_AllocateMemory(void);
 extern void GameData_ConnectTables(void);
-extern void RemoteShake_Allocate(void);
 extern void fn_1_B8CD0(void);
 extern void *fn_1_B8D70(u8 *);
 extern void ExtrasSave_Start(u8 *);
@@ -1027,7 +1016,6 @@ void fn_1_B8DB0(u8 *arg0, s32 arg1) {
 extern void *gGameData;
 extern u32 gGameDataSize;
 extern void *RunnerBoxes_Create(void *);
-extern void RunnerBoxes_Build(void *);
 #pragma use_lmw_stmw on
 /* Takes a part off where it hangs and hangs it from another one, at a given place among its brothers. */
 void Screen_MoveNode(void *arg0, void *arg1, s32 arg2) {

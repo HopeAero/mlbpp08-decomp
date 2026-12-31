@@ -3,6 +3,7 @@
 #include "engine/scene/node.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "game/match/scene_man.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -147,7 +148,6 @@ public:
     virtual void vf58();
 };
 #pragma cplusplus reset
-extern void *DressedFieldModel_New(void *, s32);
 void Model_SetScale();
 #pragma cplusplus on
 inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
@@ -897,7 +897,6 @@ static inline void CopySortEntry(SortEntry *dst, const SortEntry *src) {
 
 #pragma use_lmw_stmw reset
 
-extern void *SceneMan_Destroy(void *, s32);
 
 #pragma cplusplus on
 

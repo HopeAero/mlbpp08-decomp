@@ -2,6 +2,8 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
+#include "game/match/field/play_calls.h"
+#include "game/match/play_camera.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -44,7 +46,6 @@ extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
-extern void *Play_GetScene(void);
 extern void PlayScene_HideBall(void *);
 extern void PlayScene_HideBallShadow(void *);
 extern void PlayCamera_StartHomeRunTrot(void *);
@@ -614,7 +615,6 @@ extern "C" void SafecoField_StartSideChange(void *arg0) {
     }
 }
 
-extern "C" s32 PlayCamera_IsHighView(u8 *);
 #pragma function_align 4
 /* Prepares Safeco Field (Seattle) for the cameras of the play, taking the roof away when it would cover the view. */
 extern "C" void SafecoField_SetFieldView(u8 *arg0) {
@@ -1064,13 +1064,6 @@ void *fn_1_70E378(void *arg0, s32 arg1) {
     return (void *)AttPark_Destroy((s32)((u8 *)arg0 - 0x40), arg1);
 }
 
-extern void PlayCamera_LimitBehindHome(void);
-extern void PlayCamera_StartBaserunningView(void);
-extern void PlayCamera_StartHighView(void);
-extern void PlayCamera_StartHomeRunMode(void);
-extern void PlayCamera_StartInjuryView(void);
-extern void PlayCamera_StartTelevisionView(void);
-extern void PlayCamera_StartTurningView(void);
 extern void Stadium_ChangeWind(void);
 extern void Stadium_CreateCrowd(void);
 extern void Stadium_CreateVideoBoard(void);

@@ -3,14 +3,17 @@
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
-extern void AtBatScene_ScaleModel(void *, void *, f32);
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/at_bat/pitch_controls.h"
+#include "game/match/at_bat/pitch_flight.h"
+#include "game/match/at_bat/strike_zone.h"
+#include "game/match/hud/pitching_practice_panel.h"
+#include "game/match/match_heroes_and_sides.h"
 extern void Node_SetColor(void *, void *);
 
 extern u8 Player_GetOwnPitchType(void *);
 typedef struct { u32 w[12]; } Blk30_264C;
 extern u8 *gAtBat;
-extern void *fn_1_235EE4(void *);
 extern void Node3D_SetChanged(void *, s32);
 extern u8 *gGameState;
 extern u8 *gMatch;
@@ -88,8 +91,6 @@ static inline s32 SelectedVariant(void) {
 
 extern void SceneObject_SetShape(void *, s32, s32);
 extern void Bat_ShowCursor(void *);
-extern void AtBatScene_HideBuntMark(void *);
-void Bat_SetContactCursor(void *arg0);
 void Bat_SetPowerCursor(void *arg0);
 void Bat_SetCursorSize(u8 *arg0, f32 arg1);
 
@@ -222,9 +223,6 @@ extern "C" void fn_1_235AF8(void *, s32);
 extern "C" void Pitch_RedrawStrikeZoneFrame(u8 *);
 extern "C" void *ModelNode_Init(void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
-extern "C" void AtBatScene_PlaceModel(void *, void *, f32, f32, f32);
-extern "C" void AtBatScene_ScaleModel(void *, void *, f32);
-extern "C" u8 SuccessMatch_IsPractice(void);
 extern "C" s32 Match_IsPracticeMode(void);
 #pragma push
 #pragma dont_inline off
@@ -538,7 +536,6 @@ extern "C" void Mtx_Translate(const void *, f32 *);
 extern "C" void Mtx_ScaleColumns(const void *, f32 *);
 extern "C" void Node3D_SetLocalMatrix(void *, void *);
 extern "C" void *Math_DestroyQuat(void *arg0, s32 arg1);
-extern "C" void **Math_CreateQuat(void **arg0);
 /* a turn made here: the first kind only gets its table of methods, the second is the result of a product and is destroyed */
 struct Turn_263E24 { void *vt; u8 pad04[0xC]; f32 q[4]; Turn_263E24() { Math_CreateQuat((void **)this); } } __attribute__((aligned(16)));
 struct Product_263E24 { void *vt; u8 pad04[0xC]; f32 q[4]; Product_263E24() {} ~Product_263E24() { Math_DestroyQuat(this, -1); } } __attribute__((aligned(16)));
@@ -549,7 +546,6 @@ extern "C" Product_263E24 QuatObj_Multiply(const void *, const void *);
 /* moves the ball and gives it one frame of its pitch's spin */
 #pragma cplusplus on
 extern "C" void *Math_DestroyQuat(void *arg0, s32 arg1);
-extern "C" void **Math_CreateQuat(void **arg0);
 /* a turn made here: the first kind only gets its table of methods, the second is the result of a product and is destroyed */
 extern "C" Product_263E24 QuatObj_Multiply(const void *, const void *);
 #pragma push
@@ -617,8 +613,6 @@ void **Math_CreateQuat(void **arg0) {
     return arg0;
 }
 #pragma cplusplus on
-extern "C" f32 Math_ClampFloat(f32, f32, f32);
-extern "C" void AtBatScene_PlaceModelAt(void *, void *, f32 *);
 extern "C" void Node3D_SetUniformScale(void *, f32);
 extern "C" void Node3D_SetRotationZ(void *, f32);
 extern "C" void Math_CopyVec4_F118(void *, void *);
@@ -746,8 +740,6 @@ extern "C" void Pitch_UpdateAimRings(Ball_263084 *self) {
 #pragma pop
 #pragma cplusplus reset
 void *Pitch_GetStrikeZoneFrame(void *);
-void fn_1_235B18();
-void fn_1_235C4C();
 void *PlateGroup_GetBatter();
 void *Node3D_GetLocalMatrix();
 void Mtx_MakeFromDir();

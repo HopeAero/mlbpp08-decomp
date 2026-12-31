@@ -7,8 +7,9 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/match/announcer.h"
+#include "game/match/hud/match_title.h"
 extern u32 lbl_1_data_12A150[];
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void *Window_New();
 extern void Window_SetImmediateDraw(void *, s32);
 extern void Window_FlushBatch(void *);
@@ -224,7 +225,6 @@ public:
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
 #pragma cplusplus reset
-extern int fn_1_C4044(void);
 extern void SeasonScreen_Init(void *);
 #pragma cplusplus on
 extern "C" void Screen_SetState(void *, s32);
@@ -744,7 +744,6 @@ class D397EEC { public: virtual ~D397EEC(); };
 #pragma cplusplus reset
 
 extern u32 lbl_1_data_12A150[];
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void *Window_New();
 extern void Window_SetImmediateDraw(void *, s32);
 extern void Window_FlushBatch(void *);

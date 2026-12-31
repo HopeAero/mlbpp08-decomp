@@ -4,6 +4,7 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "game/match/hud/pitching_practice_panel.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -155,7 +156,6 @@ extern ScriptCommand gScriptCommands[];
 extern void Script_ReadCommand(void *);
 void Script_SkipCommand(void *arg0);
 extern void Script_Update(void);
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern void Fade_SetOpacity(f32);
 extern void fn_1_5E69E0(void *);
 #pragma cplusplus on

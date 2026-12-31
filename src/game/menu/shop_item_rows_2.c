@@ -8,6 +8,7 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/match/cpu_sub.h"
 
 extern void *lbl_1_data_1640F4[];
 extern void *ShopCardPool_Get(void);
@@ -240,7 +241,7 @@ static inline void Show6D9854(void *o, s32 x) { ((V6D9854 *)o)->v10(x); }
 #pragma cplusplus reset
 extern s32 lbl_1_data_164028;
 extern s32 lbl_1_data_16402C;
-void Screen_AttachNode(); void *TeamLogo_CreateIn(); void TeamLogo_SetKind(); 
+void Screen_AttachNode();  void TeamLogo_SetKind(); 
 void ShopItemRow_Build(u8 *self) {
     s16 *p;
     Screen_AttachNode(self + 0xF0, self);

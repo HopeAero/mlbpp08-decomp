@@ -8,6 +8,10 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/hud/pitching_practice_panel.h"
+#include "game/match/recorded_camera.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -179,10 +183,6 @@ static s32 numberPos76[2] = { 0x40151a58, 0x40151a5c };
 static s32 leftPos76[2] = { 0x40151a60, 0x40151a68 };
 static s32 rightPos76[2] = { 0x40151a64, 0x40151a6c };
 #include "FCE6CWidget.h"
-extern s32 Team_GetOverallRank(s32);
-extern s32 Team_GetBattingRank(s32);
-extern s32 Team_GetPitchingRank(s32);
-extern s32 Team_GetFieldingRank(s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *ModelFiles_Get(void);
 extern void *MotionFiles_Get(void);
@@ -397,10 +397,6 @@ struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern void ModelSet_Init(void *, void *, s32);
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
-#pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
     s32 b = CelebrationCast_Update(p + 0x1ab0);
@@ -436,7 +432,6 @@ struct V17B4B4 : V17B4B0 {
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern void Node_SetColor(void *, void *);
 extern void Model_SetPosition(void *, void *);
 extern s32 Input_GetControllerType(s32);
@@ -515,7 +510,6 @@ extern void Picture_Load(void *, s32, void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
@@ -1670,7 +1664,6 @@ f32 TeamSelectMenu_GetClubMapY(void *, s32);
 extern void TeamSelectMenu_DrawUniformName(u8 *p, s32 side, u32 id, u16 value);
 extern void *TeamGrid_New(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern void TeamGrid_SetPos(void *, f32, f32);
-extern void *TeamLogo_CreateIn(void *);
 extern void *TeamWordmark_CreateIn(void *, s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
 extern void *Screen_CreateButtonIcon(void *, s32);

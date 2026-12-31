@@ -3,6 +3,7 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/replay_wipe.h"
 
 typedef struct { s32 a, b, c; } Words3;
 
@@ -154,7 +155,6 @@ extern "C" void DriftingTeamMark_StepNextMark(S5B8D24 *self) {
 }
 #pragma cplusplus reset
 
-extern f32 Math_CosFloat(f32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 extern void SeasonTeamWordmark_SetTeam(void *, s32, s32);

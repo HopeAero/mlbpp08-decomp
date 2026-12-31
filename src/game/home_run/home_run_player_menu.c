@@ -8,6 +8,9 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/hud/replay_overlay.h"
+#include "game/match/state/exhibition_match_state.h"
 typedef struct Grid331E1C {
     u8 pad0[0x2940];
     s32 col;
@@ -357,7 +360,6 @@ void Match_LoadClubPlayers(s32, u8);
 s32 Team_IsFreePlayerPage(s32);
 s32 Team_IsCreatedPlayerPage(s32);
 void TeamLogo_SetTeam(void *, s32);
-s32 Lineup_GetFirstMinorFielder(s32);
 void HomeRunPlayerMenu_BuildParts(Scene_330FAC *);
 void HomeRunPlayerMenu_FillGrid(Scene_330FAC *);
 void HomeRunPlayerMenu_DrawMinorsLine(Scene_330FAC *, s32);
@@ -369,9 +371,6 @@ void Screen_AddTitle(void *, s32, s32);
 void TeamPicker_SetTeam(void *, s32);
 void TeamPicker_SetPos(void *, f32 *);
 void *Screen_CreatePanel(void *, s32);
-u8 *HomeRunMode_GetRankingEntry(s32);
-void *TeamCell_Create(void *, s32, s32);
-void *TeamLogo_CreateFor(void *, s32, s32);
 void *PlayerPlate_New(void *, s32);
 void *StretchFrame_New(void *, s32);
 void StretchFrame_SetInnerSize(void *, f32, f32);

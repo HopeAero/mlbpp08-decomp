@@ -8,6 +8,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pitching_practice_panel.h"
 void SeasonScreen_Create(void *);
 void LifePlayerSheetMenu_BuildFigures(u8 *);
 void LifePlayerSheetMenu_WaitFigures(u8 *);
@@ -1383,7 +1384,6 @@ extern int Math_CopyRect();
 extern int Screen_GetPixelHeight();
 extern int Camera_SetOffset();
 extern int Node_SetColor();
-extern int Math_SetFourFloats();
 extern int Vec4_Set();
 extern int Vec_NormalizeSelf();
 extern int ModelSet_Init();

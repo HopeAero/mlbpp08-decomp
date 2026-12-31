@@ -8,7 +8,19 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
-void *Input_GetPad(s32 arg0);
+#include "game/match/at_bat/at_bat.h"
+#include "game/match/field/play_calls.h"
+#include "game/match/field/play_scene.h"
+#include "game/match/hud/edge_marks.h"
+#include "game/match/hud/inning_board.h"
+#include "game/match/hud/notice_card.h"
+#include "game/match/hud/pitcher_panel.h"
+#include "game/match/hud/scoreboard.h"
+#include "game/match/hud/shift_panel.h"
+#include "game/match/hud/speed_panel.h"
+#include "game/match/match_setup.h"
+#include "game/match/menu/match_sub_menu.h"
+#include "game/match/walked_in_run_scene.h"
 
 #pragma cplusplus on
 struct V4F0F40 {
@@ -32,7 +44,6 @@ struct V4F0F40 {
 extern "C" {
 void SlideGroup_Add(void *, void *);
 void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
-void MatchSub_SaveBackup(void);
 void InningBoard_Show(void *, s32);
 void QuickPauseMenu_Open(void *);
 }
@@ -53,7 +64,6 @@ typedef struct { u8 pad[0x1BB]; u8 unk1BB; u8 unk1BC; u8 unk1BD; } Bss_EAD8b;
 extern void RunsFlip_SetVisible(void *, int);
 extern s32 Match_IsLifeMode(void);
 extern void MiniMan_ShowMark(void *, s32, s32);
-extern void BatterPanel_SetFromQuickPlay(void *);
 extern u8 MiniMatch_IsBallInPlay(void);
 extern void QuickPlayScreen_FillPitcherPanel(void *, s32);
 extern u8 gQuickPlaySpeed;
@@ -632,7 +642,6 @@ extern void QuickPlayScreen_RefreshResultByStep(void *);
 
 extern void *QuickPlayScreen_Create(void *, void *, void *);
 extern s32 __ptmf_cmpr(void *, void *);
-extern void Match_LoadTeamEmblems(void);
 void QuickPlayScreen_SetState(u8 *arg0, void *arg1);
 #pragma use_lmw_stmw on
 
@@ -751,8 +760,6 @@ void QuickPlayScreen_SetState(u8 *__restrict arg0, void *__restrict arg1) {
     dst[2] = src[2];
 }
 
-extern void Match_ReleaseHudFiles(void);
-extern void Scoreboard_FreeWindPanel(void *);
 extern s32 fn_1_B84E0(void *);
 u8 fn_1_506668(u8 *arg0) {
     return arg0[0x28c];
@@ -1010,17 +1017,12 @@ extern "C" void PictureAnim_SetPicture(void *, void *);
 extern "C" void *MiniMan_Create(void *, void *, s32, f32, f32);
 extern "C" void *BatterPanel_New(void *, void *);
 extern "C" void BatterPanel_SetVisible(void *, s32);
-extern "C" void BatterPanel_SetFromQuickPlay(void *);
-extern "C" void *PitcherPanel_New(void *, void *);
-extern "C" void PitcherPanel_SetVisible(void *, s32);
 extern "C" void QuickPlayScreen_FillPitcherPanel(void *, s32);
-extern "C" void *ShiftPanel_New(void *, void *);
 extern "C" void ShiftPanel_SetVisible(void *, s32);
 extern "C" void *SkillStrip_New(void *);
 extern "C" void SkillStrip_SetVisible(void *, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *Scoreboard_New(void *, void *, s32);
-extern "C" void *SpeedPanel_New(void *);
 extern "C" void SpeedPanel_SetVisible(void *, int);
 extern "C" void *PitchName_New(void *, s32);
 extern "C" void PitchName_SetVisible(void *, s32);
@@ -1289,7 +1291,6 @@ extern "C" void QuickPlayScreen_Build(Obj507160 *arg0) {
 #pragma dont_inline off
 extern "C" void CallText_Move(void *, f32, f32);
 extern "C" void CallText_AddOpacity(void *, f32);
-extern "C" void Bases_Clear(void);
 static inline void Pos508078(void *p, s32 y) { CallText_Move(p, 0.0f, y); }
 State_5065C8 state1438D0 = { 0, -1, (s32)QuickPlayScreen_StartPlaying };
 State_5065C8 state1438DC = { 0, -1, (s32)QuickPlayScreen_StartPlaying };
@@ -1385,11 +1386,9 @@ extern "C" void QuickPlayScreen_NoteRuns(void);
 extern "C" u8 QuickPlay_RunPlateAppearance(void);
 extern "C" void fn_1_50E938(void);
 extern "C" void InningBoard_Show(void *, s32);
-extern "C" void InningBoard_Refresh(void *);
 extern "C" void QuickPlayScreen_ShowRunnersAtOnce(void *);
 extern "C" u8 MiniMatch_GetNextNotice(void);
 extern "C" void MiniMatch_StopForNotice(void);
-extern "C" void NoticeCard_ShowNext(void *, s32);
 extern "C" void MiniMatch_Update(void);
 extern "C" void QuickPlayScreen_CountCall(void);
 extern "C" void fn_1_50B648(void);
@@ -2244,9 +2243,6 @@ extern "C" u8 Match_GetFieldingTeamNumber(void);
 extern "C" s8 Match_IsSideAutomatic(u8);
 extern "C" s32 QuickPlay_NeedsRealPitcher(void);
 extern "C" s32 QuickPlay_HasPitcherChanged(void);
-extern "C" void fn_1_73BEB4(void);
-extern "C" void fn_1_73BECC(void);
-extern "C" void AtBat_RegisterPitcher(void);
 /* Quick play screen: at the start of a half inning, opens the changes if a player who is no pitcher is on the
    mound, or registers a new pitcher. */
 extern "C" void QuickPlayScreen_CheckPitcher(u8 *arg0) {
@@ -2277,7 +2273,6 @@ void QuickPlayScreen_UpdateNotice(u8 *arg0) {
     extern void CallText_Show(void *, s32);
     extern u8 MiniMatch_GetNextNotice(void);
     extern void NoticeCard_SetVisible(void *, s32);
-    extern void NoticeCard_ShowNext(void *, s32);
     void QuickPlayScreen_SetState();
     State_5065C8 s;
     u8 *p;
@@ -2721,7 +2716,6 @@ void QuickPlayScreen_DrawMarks(void *arg0) {
 #pragma dont_inline reset
 #pragma ppc_iro_level reset
 
-extern void BatterPanel_SetFromQuickPlay(void *);
 extern void QuickPlayScreen_FillPitcherPanel(void *, s32);
 extern u8 gQuickPlaySpeed;
 #pragma cplusplus on
@@ -2805,7 +2799,6 @@ void QuickPlayScreen_CountCall(void) {
         gMiniMatch->unk44 = gMiniMatch->unk44 - 1;
     }
 }
-extern u8 Play_GetHomeRunKind(void);
 extern void CallText_SetCall(void *, s32);
 /* writes one of the calls (strike, ball, out...) in the middle of the screen */
 void QuickPlayScreen_SetCall(void *arg0, u8 call) {
@@ -2856,7 +2849,6 @@ extern "C" void CallText_SetX(u8 *, f32);
 extern "C" void CallText_SetHeight(void *, f32);
 extern "C" void QuickPlayScreen_SetCall(void *, u8);
 extern "C" s32 Season_IsAllStarDay(u8 *);
-extern "C" void Math_SplitTwoDigits(u8, u16 *, u16 *);
 /* Shows the word of the call and, with a home run of Season, which number it is. */
 extern "C" s32 QuickPlayScreen_DrawCall(void *arg0) {
     Hud_5065C8 *self = (Hud_5065C8 *)arg0;
@@ -3123,7 +3115,6 @@ extern "C" s32 fn_1_50BC38(void) {
     return 1;
 }
 
-extern "C" void *Input_GetPad(s32 arg0);
 /* In Season, notes that the pause was asked for. */
 extern "C" void QuickPlayScreen_CheckPauseButton(u8 *arg0) {
     if (Match_IsSeasonMode() != 0) {
@@ -3581,7 +3572,6 @@ void QuickPlayScreen_NoteRuns(void) {
     ((Bss_EAD8b *)gMiniMatch)->unk1BB = 0;
 }
 
-extern void ShiftPanel_RefreshNames(void *);
 #pragma cplusplus on
 struct VObjCBF4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 /* Refreshes and shows the panel of MLB Life on the quick play screen. */
@@ -3601,8 +3591,6 @@ u8 QuickPlayScreen_GetController(void) {
 }
 #pragma cplusplus on
 extern "C" s32 Engine_GetFrameCount(void);
-extern "C" s32 QuickPlay_GetButtonPicture(u8);
-extern "C" void *QuickPlay_GetButtonFile(void);
 extern "C" void *Picture_ResolveData(s32, void *);
 extern "C" u8 QuickPlayScreen_GetController(void);
 extern "C" void QuickPlayScreen_SetStopButton(u8 *, s32);

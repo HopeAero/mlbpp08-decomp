@@ -10,6 +10,10 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/field_scene.h"
+#include "game/match/game_root.h"
+#include "game/match/recorded_camera.h"
+#include "game/match/scene_man.h"
 void FieldScene_CreateNodes();
 #include "pair.h"
 typedef struct { u16 id; u8 pad[0xA]; s32 val; u8 pad2[0x1C]; } Ent4C;
@@ -57,7 +61,6 @@ struct EmptyPos { f32 v[4]; EmptyPos() {} } __attribute__((aligned(16)));
 #define newScrollPos(x, y) (((const ScrollPos &(*)(const EmptyPos &, f32, f32))Math_SetPoint)(EmptyPos(), x, y))
 extern "C" Pos4CD480 *Math_SetPoint(void *, f32, f32);
 #pragma cplusplus reset
-void LoadingSign_Show(s32);
 void Math_ClearVec4(void *);
 extern void *lbl_1_data_13EAC8[];
 extern u8 lbl_1_data_155658[32];
@@ -860,9 +863,6 @@ void *LifeDebutScene_Create(void *a, void *b) {
     return a;
 }
 
-extern void FieldScene_Release(void *);
-extern void SceneMan_Destroy(void *, s32);
-extern void FieldScene_RequestFiles(void *);
 extern void FileList_AddFile(void *, s32);
 extern void FileList_SetLoading(void *, s32);
 /* Deletes the scene of the first match in the Majors. */
@@ -989,9 +989,6 @@ void LifeDebutScene_Start(u8 *self) {
         Sound_PlayEffect(Engine_GetSound(), 0x3C2D);
         Sound_PlayEffect(Engine_GetSound(), 0x20D3);
 }
-void FieldScene_Update(void *);
-s32 RecordedCamera_Advance(void *);
-s32 RecordedCamera_Start(void *, s32);
 void RecordedCamera_Apply(void *, void *);
 void SceneMan_Update(void *);
 void CameraDirector_UseCamera(void *, void *);
@@ -1063,9 +1060,6 @@ void *lbl_1_data_13EAF4[3] = { 0, 0, (void *)fn_1_4C3670 };
 void *lbl_1_data_13EB00[4] = { 0, 0, (void *)fn_1_4C3784, 0 };
 
 extern void LifeDebutScene_Delete(void);
-extern void FieldScene_RunState(void);
-extern void FieldScene_CreateCamera(void);
-extern void FieldScene_CreateLights(void);
 extern void FieldScene_UpdateLeave(void);
 void *lbl_1_data_13EB10[16] = {
     0, 0, (void *)LifeDebutScene_Delete, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState,

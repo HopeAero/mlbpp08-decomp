@@ -7,6 +7,9 @@
 #include "engine/system/engine.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/match/camera_planes.h"
+#include "game/match/game_root.h"
+#include "game/match/play_camera.h"
 
 /* The camera code's constants (PlayCamera_LoadPaths on), in the original's order. */
 /* the original's int to float bias constants sit among its literals (0x180, 0x198) */
@@ -33,8 +36,6 @@ typedef struct {
 extern u8 lbl_1_data_165020[48];
 extern u8 gStadiumBackLightColours[17][6];
 extern u8 gStadiumFrontLightColours[17][6];
-extern void *PlayCamera_Create(void *);
-extern void *fn_1_7556B4(u8 *);
 
 extern s32 lbl_1_data_1646C0[][6];
 extern s32 Memory_New(s32);
@@ -974,7 +975,6 @@ extern "C" void Stadium_ShowMoundAndLines(void *arg0) {
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma function_align 4
-extern "C" s32 PlayCamera_IsHighView(u8 *);
 /* the model as it goes on the screen */
 #define IDX s32
 #pragma opt_strength_reduction off
@@ -1897,13 +1897,10 @@ void fn_1_6E962C(void *arg0) {
 #pragma function_align 4
 extern "C" void StadiumMesh_Load(void *, s32, void *);
 extern "C" void fn_80044A08(void *, s32);
-extern "C" void PlayCamera_LoadPaths(u8 *, s32);
-extern "C" void PlayCamera_SetPlace(u8 *, s32, f32 *);
 extern "C" void Stadium_BuildPieces(void *);
 extern "C" void *Sky_Open(void *, s32, s32, s32, s32);
 extern "C" void StadiumTree_Load(void *, s32, void *);
 extern "C" void *Scene_Init(void *);
-extern "C" void *GameRoot_GetWorldLayer(void);
 extern "C" void *Camera_Create(void *);
 extern "C" void Camera_SetClearsDepth(void *, s32);
 extern "C" void *LampGlare_Open(void *, s32, void *, s32, void *, s32);
@@ -3032,8 +3029,6 @@ void *StadiumView_Create(Obj6EBDFC *self)
   return self;
 }
 #pragma opt_common_subs reset
-extern void fn_1_755788(void *, s32);
-int PlayCamera_Destroy(int, int);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -3092,14 +3087,7 @@ void StadiumView_SetLayers(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0x29C) = M2C_FIELD(arg1, s32 *, 8);
 }
 
-extern void PlayCamera_LimitBehindHome(void);
-extern void PlayCamera_StartBaserunningView(void);
-extern void PlayCamera_StartHighView(void);
-extern void PlayCamera_StartHomeRunMode(void);
 extern void PlayCamera_StartHomeRunTrot(void);
-extern void PlayCamera_StartInjuryView(void);
-extern void PlayCamera_StartTelevisionView(void);
-extern void PlayCamera_StartTurningView(void);
 extern void PlayCamera_UpdateHomeRunTrot(void);
 extern void fn_1_537C5C(void);
 extern void fn_1_6E5AC4(void);

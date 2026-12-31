@@ -7,6 +7,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/match/hud/pitching_practice_panel.h"
 #pragma cplusplus on
 extern "C" {
 extern u32 lbl_1_data_12A170[2];
@@ -667,7 +668,6 @@ s32 LeagueMatchCard_GetState(void *arg0) {
 }
 
 extern void StandingsNumber_StyleEqualValue(void *);
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern void Node_SetColor(void *, void *);
 void LeagueMatchCard_SetScore(u8 *arg0, s32 arg1, s32 arg2) {
     NumberText_SetValue(((s32 *)(arg0 + 0xF4))[arg1], arg2, 1, 0);

@@ -1,6 +1,16 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "FCE6CWidget.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/at_bat/before_pitch.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/field/defense_formation.h"
+#include "game/match/field/fielder_speed_and_look.h"
+#include "game/match/field/runner_before_pitch.h"
+#include "game/match/match_queries.h"
+#include "game/match/match_setup.h"
+#include "game/match/recorded_camera.h"
+#include "game/match/side_change_scene.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -10,18 +20,11 @@ typedef struct LineupPlayer { u8 pad0[0x14]; u8 *info; u8 pad18[0x14]; } LineupP
 typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad759C[0x144]; u8 zoneCount[13]; u8 pad76ED[0xF5D]; u8 atBat[2]; } BatterSlots;
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
-extern void Umpire_PlaceBeforePitch(void);
-extern void *AtBatScene_Get(void);
 extern s32 fn_1_18A72C(void);
-extern void Defense_PlaceFielders(void);
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -61,7 +64,6 @@ extern const u8 lbl_1_rodata_4739C[4]; /* percent chance by level (0x1B) */
 extern const u8 lbl_1_rodata_473A0[156];
 extern u8 *gGameState;
 extern void *gAtBat[];
-extern void Runner_OrderSteal(s32);
 
 typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
@@ -442,12 +444,9 @@ static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
 
 #pragma dont_inline reset
 
-extern void Match_RefreshFielders(void);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void Lineup_AddAppearance(u8, u8, u8);
 
 /* Announces the player now in a slot and gives them the slot's position. */
 static inline void applyLineupSlot(LineupPlayer *players, LineupSlot *slot, u32 index) {
@@ -643,11 +642,6 @@ typedef struct Hist735098 {
 
 #pragma dont_inline reset
 
-extern void Fielder_SetStateBeforePitch(s32);
-extern s32 Fielder_HasFormationChanged(s32);
-extern void Fielder_SetStepBeforePitch(s32);
-extern void Fielder_NextStepBeforePitch(void);
-
 #pragma push
 #pragma opt_common_subs off
 #define P ((u8 *)gAtBat[0] + 0x30000)
@@ -677,10 +671,6 @@ typedef struct Fielder_736A98 {
 static const u8 s_infieldRows[6] = { 0, 0, 2, 0, 3, 1 };
 /* where each one looks when he is in his place, in degrees */
 const u16 s_facings[9] = { 0, 180, 320, 345, 40, 15, 25, 0, 335 };
-extern f32 Defense_GetFormationPlace(s32, s32, s32);
-extern u8 Defense_GetInfieldFormation(void);
-extern u8 Defense_GetOutfieldFormation(void);
-extern void Fielder_NextStepBeforePitch(void);
 extern u8 Defense_GetCornerRunners(u8);
 extern f32 Math_GetAbsoluteFloat(f32);
 extern f32 Math_GetStepTowards(f32, f32, f32);
@@ -738,14 +728,7 @@ void Fielder_RunToShiftPlace(void) {
 }
 
 extern void (*gFielderShiftSteps[])(void);
-extern u8 Fielder_TurnBeforePitch(void *);
 
-f32 Defense_GetFormationPlace(s32, s32, s32);
-u8 Defense_GetInfieldFormation(void);
-u8 Defense_GetOutfieldFormation(void);
-void Fielder_NextStepBeforePitch(void);
-
-extern s16 Math_WrapDegrees(s16);
 extern void Math_SubtractFromAngle(u16 *, s32);
 extern void Math_AddToAngle(u16 *, s32);
 
@@ -788,8 +771,6 @@ u8 Fielder_TurnBeforePitch(void *arg0) {
 
 /* Tells whether a fielder has to move because the formation is no longer the one he stands in. */
 s32 Fielder_HasFormationChanged(s32 arg0) {
-    extern u8 Defense_GetInfieldFormation(void);
-    extern u8 Defense_GetOutfieldFormation(void);
     if (arg0 < 6) {
         return Defense_GetInfieldFormation() != *(u8 *)(((s32 *)gAtBat)[0] + 0x30000 + arg0 * 0x24 + 0x79BE);
     }
@@ -881,7 +862,6 @@ static inline void SetSlotStep(s32 step) {
 }
 /* the buttons that change the formation; says whether it changed */
 s32 Defense_ReadFormationButtons(u32 pressed, u32 held) {
-    extern void AtBatScene_RefreshFormation(void *);
     u32 infield = gMatch[0x55];
     u32 outfield = gMatch[0x56];
     u32 newInfield = infield;
@@ -1043,7 +1023,6 @@ typedef struct Vec_737638 {
     f32 x, y, z, w;
 } Vec_737638 __attribute__((aligned(16)));
 extern "C" {
-void *StadiumMesh_Get(void);
 u8 *Defense_GetPresetFormation(void *, s32);
 u8 *Defense_GetCustomFormation(void *, s32, s32);
 s32 Defense_FindPresetPlace(void *, s32, u8 *);
@@ -1166,9 +1145,6 @@ extern "C" void Defense_LoadCustomFormations(void) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-extern void Fielder_StartShiftMove(void);
-extern void Fielder_StartShiftRun(void);
-extern void Fielder_TurnToShiftPlace(void);
 const u8 lbl_1_rodata_47AE0[16] = { 0, 0, 0, 10, 0, 0, 0, 180, 62, 13, 79, 223, 62, 13, 79, 223 };
 void (*gFielderShiftSteps[5])(void) = {
     (void (*)(void))Fielder_StartShiftMove, (void (*)(void))Fielder_TurnToShiftPlace,

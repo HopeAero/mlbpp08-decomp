@@ -3,6 +3,7 @@
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
+#include "game/match/play_camera.h"
 
 #pragma cplusplus on
 struct VObj08 {
@@ -615,13 +616,6 @@ extern "C" void LensFlare_Place(Self7004E8 *self, const V7004E8 *pos) {
 #pragma function_align reset
 #pragma fp_contract reset
 
-extern "C" void PlayCamera_LimitBehindHome(void);
-extern "C" void PlayCamera_StartBaserunningView(void);
-extern "C" void PlayCamera_StartHighView(void);
-extern "C" void PlayCamera_StartHomeRunMode(void);
-extern "C" void PlayCamera_StartInjuryView(void);
-extern "C" void PlayCamera_StartTelevisionView(void);
-extern "C" void PlayCamera_StartTurningView(void);
 extern "C" void Stadium_ChangeWind(void);
 extern "C" void Stadium_CreateCrowd(void);
 extern "C" void Stadium_CreateVideoBoard(void);

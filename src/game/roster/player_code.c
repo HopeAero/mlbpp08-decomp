@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
+#include "game/match/match_load.h"
 extern u8 *gAtBat;
 extern void Player_Copy(void *, void *);
 
@@ -9,7 +10,6 @@ extern u8 lbl_1_data_8B50[];
 extern u8 lbl_1_data_8B80[];
 extern u8 lbl_1_data_8B90[];
 extern u8 *gMatch;
-extern u32 MatchLoad_Get(void);
 extern u8 *Lineup_GetRow(u8, u16);
 extern u16 *Lineup_GetPlayer(u8, s32);
 extern void Screen_SetState(void *, s32);

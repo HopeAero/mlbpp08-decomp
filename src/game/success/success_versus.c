@@ -4,6 +4,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/batter_panel.h"
+#include "game/match/match_load.h"
 
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
@@ -11,7 +13,6 @@ extern int Input_IsLeftPressed(int);
 extern void Picture_SetAlpha(void *, s32);
 extern int Input_IsCancelPressed(int);
 extern void *SkillStrip_Refresh(void *, s32);
-extern s32 fn_1_8D1DC(s32);
 extern void SuccessVersus_DrawSituation(void *);
 extern void SuccessVersus_FadeSituation(void *);
 extern s32 SuccessShop_FindGearToEquip(void *);
@@ -606,10 +607,7 @@ extern "C" void SuccessVersus_BuildSituation(u8 *arg0) {
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 SkillStrip_SetVisible(...);
 extern "C" void fn_1_21D0B8(void *arg0, s32 arg1);
-extern "C" s32 SkillStrip_New(...);
-extern "C" s32 MatchLoad_Get(...);
 extern "C" void SurfBuilder_AddFromFileAtPlace(s32, s32, u32, s32, u32);
 /* Draws the inning with its ending, the half, the outs and the runners. */
 extern "C" void SuccessVersus_DrawSituation(void *arg0) {

@@ -1,5 +1,6 @@
 /* Fielders and runners during a play: where they look, turn and move, and distance checks. */
 #include "common.h"
+#include "game/match/field/play.h"
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma function_align 4
@@ -267,11 +268,7 @@ void CommentaryTask_CallHitToOutfield(void *);
 void CommentaryTask_CallBallReached(void *);
 u8 Defense_PickFielderByButton(void);
 void Defense_SwitchToNearest(void);
-void Defense_HideCursor(void);
 void Defense_ShowCursor(s32);
-void Defense_SetCursorOnBase(void);
-void Defense_SetCursorFree(void);
-void Defense_HideHelperCursor(void);
 void Defense_ShowHelperCursor(s32);
 void Defense_PickControlledFielder(void);
 void Defense_SwapRundownHelper(void);

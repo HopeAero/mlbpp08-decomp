@@ -10,6 +10,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/formation_menu.h"
+#include "game/match/hud/pitching_practice_panel.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -286,7 +288,6 @@ extern "C" {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void *FormationMenu_Create(void *, s32);
 void FormationMenu_LoadFormations(void *);
 #pragma cplusplus on
 struct FieldScreen974AC;
@@ -296,7 +297,6 @@ void FormationMenu_FindFielders(void *);
 int FormationMenu_RefreshNames(u8 *);
 int FormationMenu_DrawInfield(u8 *, s32);
 int FormationMenu_DrawOutfield(u8 *, s32);
-void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 /* Creates the screen of the own formations of the fielders that also saves them. */
 void *FormationMenu_New(void *arg0) {
     void *p = (void *)Memory_New(0x5CE0);

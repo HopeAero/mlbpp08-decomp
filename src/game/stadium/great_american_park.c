@@ -1,6 +1,7 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/2d/update_task.h"
+#include "game/match/play_camera.h"
 
 extern void Task_Kill(void *);
 extern void GreatAmericanPark_StartSmoke(void *);
@@ -219,13 +220,6 @@ extern "C" s32 FileData_LoadPalette(s32, s32);
 extern "C" void *SmokeEmitter_New(void *self, void *a, void *p, s32 d);
 extern "C" void ParticleEmitter_SetVisible(s32, s32);
 extern "C" s32 GreatAmericanPark_Destroy(s32 arg0, int arg1);
-extern "C" void PlayCamera_LimitBehindHome(void);
-extern "C" void PlayCamera_StartBaserunningView(void);
-extern "C" void PlayCamera_StartHighView(void);
-extern "C" void PlayCamera_StartHomeRunMode(void);
-extern "C" void PlayCamera_StartInjuryView(void);
-extern "C" void PlayCamera_StartTelevisionView(void);
-extern "C" void PlayCamera_StartTurningView(void);
 extern "C" void Stadium_ChangeWind(void);
 extern "C" void Stadium_CreateCrowd(void);
 extern "C" void Stadium_CreateVideoBoard(void);

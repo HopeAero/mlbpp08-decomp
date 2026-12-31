@@ -2,6 +2,10 @@
 #include "common.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/match_intro.h"
+#include "game/match/match_load.h"
+#include "game/match/scene_man.h"
+#include "game/match/scene_party.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -16,7 +20,6 @@ typedef void (Base302304::*BaseFn302304)();
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern s32 MatchLoad_Get();
 #pragma cplusplus on
 struct VObj2F4F00 {
     virtual void v08();
@@ -137,7 +140,6 @@ static inline void *NewModel315FE8(void) {
     return p;
 }
 #pragma cplusplus reset
-extern void *DressedFieldModel_New(void *, s32);
 #pragma cplusplus on
 inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[0] = a;
@@ -289,14 +291,12 @@ static inline s32 Digits2E15DC(s32 x) {
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-extern void *MatchIntro_New(void *, void *);
 
 extern void* lbl_1_bss_12008[];
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void MatchIntro_Delete(void);
 #pragma dont_inline on
 
 #pragma use_lmw_stmw on
@@ -339,7 +339,6 @@ inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 #pragma dont_inline on
 
 #pragma dont_inline reset
-void *MatchLoad_GetCrew(void *);
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -891,7 +890,6 @@ static inline void CopySortEntry(SortEntry *dst, const SortEntry *src) {
 
 #pragma use_lmw_stmw reset
 
-extern void *SceneParty_Destroy(void *, s32);
 
 #pragma cplusplus on
 
@@ -1034,7 +1032,6 @@ void *SceneParty_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 #pragma cplusplus on
-extern "C" void *DressedFieldModel_New(void *, s32);
 typedef struct { s32 v[4]; } T4_31F1CC;
 typedef struct { s32 v[5]; } T5_31F1CC;
 typedef struct { s32 v[6]; } T6_31F1CC;
@@ -1631,7 +1628,6 @@ extern "C" void SceneParty_ShowPitcherAlone(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void *MatchIntro_Create(void *, void *);
 /* Creates the opening scene of a match, the only one there can be. */
 void *MatchIntro_New(void *arg0, void *arg1) {
     void *p;

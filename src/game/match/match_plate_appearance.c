@@ -3,7 +3,19 @@
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "FCE6CWidget.h"
-u8 Match_IsLastPossibleInning(void);
+#include "game/match/at_bat/at_bat_calls.h"
+#include "game/match/at_bat/at_bat_input.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/at_bat/bat.h"
+#include "game/match/at_bat/cpu_bat.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/field/ball.h"
+#include "game/match/field/fielder_speed_and_look.h"
+#include "game/match/field/runner_before_pitch.h"
+#include "game/match/match_queries.h"
+#include "game/match/match_setup.h"
+#include "game/match/recorded_camera.h"
+#include "game/match/state/exhibition_match_state.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -30,14 +42,12 @@ extern u8 HitForecast_IsCatchable(void);
 extern u8 Player_GetFielding(void *);
 extern void HitForecast_SetOutfieldSingle(void);
 extern void (*lbl_1_data_168408[])(void);
-void Runner_PlayMotionBeforePitch(s32 arg0, s32 arg1);
 extern u8 Player_GetPitchType(void *, u8);
 extern u8 Match_IsOver(void);
 extern void Stats_AddOne(void *);
 extern void Math_CountUp(void *);
 typedef u16 Arg743014;
 extern void PitchLog_SetResult(Arg743014);
-extern void *AtBatScene_Get(void);
 extern s32 fn_1_18A72C(void);
 extern s32 Match_IsPracticeMode(void);
 extern u8 Player_GetRunSpeed(void *);
@@ -48,10 +58,6 @@ extern u8 *lbl_1_bss_12064;
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -86,7 +92,6 @@ struct V17B4B4 : V17B4B0 {
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
-extern void AtBatScene_DressRunner(void *, int);
 extern s32 Match_IsLifeMode(void);
 extern s32 Match_IsExhibitionMode(void);
 extern u8 *gMatch;
@@ -95,7 +100,6 @@ extern const u8 lbl_1_rodata_473A0[156];
 extern u8 *gGameState;
 extern u8 **lbl_1_bss_12068;
 extern void *gAtBat[];
-extern void Runner_OrderSteal(s32);
 extern void HitForecast_RollError(s32);
 extern u8 Math_ClampInt(s32, s32, s32);
 
@@ -126,24 +130,15 @@ static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 extern s32 Rand_Range(s32);
 extern s32 Match_IsSuccessMode(void);
-extern s32 Match_GetBattingDeficit(void);
-extern s32 Bases_CountAtPitch(void);
 
 #pragma dont_inline on
 
 extern s32 Match_GetBattingPlayer(void);
 extern void Sound_PlayForBatter(s32);
 extern f32 Math_GetAbsoluteFloat(f32);
-extern f32 Math_GetDistance(f32, f32, f32, f32);
-extern s32 Pitch_GetStrength(s32);
 extern s32 Match_CountsForStats(void);
 int Bat_CanBreak(s32 kind);
-extern f32 Pitch_GetZoneLeft(void);
-extern f32 Pitch_GetZoneRight(void);
-void SuccessMatch_MarkOwnCharge(u8 *arg0, s32 arg1);
-extern s32 Trait_IsLostWinActive(void);
 extern u8 Player_GetMainPosition(void *);
-void Math_AddToCounter(u8 *, s32);
 void OwnPlayer_NoteBrokenBat(void);
 void HitForecast_Resolve(void);
 extern void HitForecast_PredictLanding(void);
@@ -499,15 +494,12 @@ static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
 
 #pragma dont_inline reset
 
-extern void Match_RefreshFielders(void);
-
 extern void SuccessMatch_ChangeOwnOutCount(s32, s32);
 extern void SuccessMatch_CountOwnOut(void);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void Lineup_AddAppearance(u8, u8, u8);
 
 /* Announces the player now in a slot and gives them the slot's position. */
 static inline void applyLineupSlot(LineupPlayer *players, LineupSlot *slot, u32 index) {
@@ -596,7 +588,6 @@ extern s32 Match_IsLeagueMode(void);
 
 #pragma pop
 
-
 #pragma ppc_iro_level 0
 #pragma opt_common_subs off
 
@@ -636,9 +627,6 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 #pragma opt_lifetimes off
 
 #pragma opt_lifetimes reset
-
-extern f32 Pitch_GetZoneLeft(void);
-extern f32 Pitch_GetZoneRight(void);
 
 #pragma opt_optimizecontrolflow off
 
@@ -814,7 +802,6 @@ extern s32 Match_IsRealMatch(void);
 #pragma opt_propagation off
 
 #pragma pop
-void* AtBatScene_Get(void);
 
 #pragma inline_depth(0)
 
@@ -823,7 +810,6 @@ void* AtBatScene_Get(void);
 extern void *gField;
 extern void *Math_SetVec4(f32 *, f32, f32, f32);
 extern f32 Math_Atan2(f32, f32);
-extern f32 Math_GetDistance(f32, f32, f32, f32);
 
 #pragma opt_lifetimes reset
 
@@ -873,11 +859,6 @@ typedef struct {
 #define G (*(G7402B8 **)gAtBat)
 
 #undef G
-
-void Runner_PlayMotionBeforePitch(s32 arg0, s32 arg1);
-
-extern void Runner_PlayMotionBeforePitch(s32, s32);
-extern void Runner_ClearBeforePitch(s32);
 
 typedef struct {
     u8 pad0[0x37584]; u8 mode; u8 pad1[0x37770 - 0x37585]; u8 state[9]; u8 seen; u8 pad2[0x37782 - 0x3777A]; s8 count[1];
@@ -958,7 +939,6 @@ void Match_CountHit(void) {
     void SuccessMatch_CountOwnHit(void);
     void SuccessMatch_CountFirstStrikeHit(void);
     u8 Match_HasPinchHitterBatted(void);
-    s32 Bases_CountScoringAtPitch(void);
     Stats_AddOne(gMatch + 0x1d);
     Stats_AddOne(lbl_1_bss_12068[0] + 0x804);
     Stats_AddOne(*(u8 **)(G2 - 0x60e8) + 7);
@@ -994,8 +974,6 @@ void Match_CountHit(void) {
 void Match_CountAtBat(void) {
     extern u8 *gMatch;
     extern void Stats_AddOne(void *);
-    extern s32 Bases_CountScoringAtPitch(void);
-    extern s32 Bases_CountAtPitch(void);
     extern u8 Match_HasPinchHitterBatted(void);
     extern void SuccessMatch_CountOwnAtBat(void);
 
@@ -1244,7 +1222,6 @@ void Match_ResetHomeRunRun(void);
 void Match_ResetStrikeoutRun(void);
 void Match_CountStrikeout(void);
 s32 Match_IsWinningHit(s32 arg0);
-s32 Bases_CountScoringAtPitch(void);
 static inline void MoveBack741D48(u8 *list, s32 i) { list[i] = list[i - 1]; }
 #pragma use_lmw_stmw on
 /* Writes the result of a plate appearance in all the records: batter, pitcher, teams, history and totals. */
@@ -1911,7 +1888,6 @@ void Bases_AdvanceOneBase(u8 arg0) {
 /* With a walk or a hit by pitch, moves the batter to first and only the runners he pushes. */
 void Bases_AdvanceForced(void) {
     void SuccessMatch_AddOwnWalkRuns(s32 n);
-    s32 Bases_CountScoringAtPitch(void);
     u8 Player_GetThrowingHand(s32);
     void Bases_ScoreRunner(s32 i);
     u8 *g = G2;
@@ -1949,8 +1925,6 @@ void Bases_AdvanceForced(void) {
 void Bases_AdvanceEverybody(void) {
     extern u8 *gMatch;
     extern void Stats_AddOne(void *);
-    extern s32 Bases_CountScoringAtPitch(void);
-    extern s32 Bases_CountAtPitch(void);
     extern u8 Match_IsPinchHitterAtBat(void);
     extern u8 Player_GetThrowingHand(s32);
     extern void Bases_ScoreRunner(s32);
@@ -1981,8 +1955,6 @@ void Bases_AdvanceEverybody(void) {
 void Bases_AdvanceRunners(void) {
     extern u8 *gMatch;
     extern void Stats_AddOne(void *);
-    extern s32 Bases_CountScoringAtPitch(void);
-    extern s32 Bases_CountAtPitch(void);
     extern u8 Match_IsPinchHitterAtBat(void);
     extern u8 Player_GetThrowingHand(s32);
     extern void Bases_ScoreRunner(s32);
@@ -3651,7 +3623,6 @@ void HitForecast_ResolveToPitcher(void) {
     }
 }
 
-extern void Ball_PredictHit(u8);
 /* Works out where the ball will fall and keeps it for the forecast. */
 void HitForecast_PredictLanding(void) {
     if (playState->x375C7 != 0) {

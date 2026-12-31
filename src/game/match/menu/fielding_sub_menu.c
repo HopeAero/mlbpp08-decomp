@@ -7,12 +7,12 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/menu/match_sub_menu.h"
 
 #pragma cplusplus on
 extern "C" s16 PlayerPlate_GetHeight(void);
 #pragma cplusplus reset
 extern u8 *Match_GetChangeState(void);
-extern void MatchSub_BuildBenchList(void *, s32);
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, s32);
 
@@ -40,7 +40,6 @@ extern Unk24DEB0Sub *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
 
 extern void *lbl_1_data_645E4[];
-extern void *DefenseSubMenu_Create(void*);
 
 void *TeamPicker_GetEntry();
 extern void Pane_SetPos(void *);
@@ -349,7 +348,6 @@ extern "C" {
 #pragma cplusplus on
 extern "C" void *fn_1_1B450(void *);
 
-
 class Unk2472D4Sub {
 public:
     virtual void vf08(); virtual void vf0C();
@@ -385,8 +383,6 @@ public:
     u8 pad43C4[0xFC];
     Unk2472D4Sub unk44C0;
 };
-
-extern "C" void MatchSub_FadeIfLeaving(void *);
 
 #pragma cplusplus reset
 
@@ -438,8 +434,6 @@ public:
     virtual void vf44(void *);
 };
 
-extern "C" void MatchSub_UndoFieldingChanges(void *);
-extern "C" void MatchSub_UndoBullpenAndSubs(void);
 extern "C" void *Match_GetFieldingTeam(void);
 extern "C" void *Match_MakeRowDisplayPlayer(void *, void *);
 extern "C" u8 Match_GetRowForm(void *, void *);
@@ -541,7 +535,6 @@ extern u8 Match_GetRowPlayerIndex(void *, u8);
 
 #define SW24CBE8(a, b) { u8 tmp = (a); (a) = (b); (b) = tmp; }
 
-void MatchSub_BuildBenchList(void *, s32);
 #pragma opt_propagation off
 #pragma dont_inline off
 #pragma auto_inline on
@@ -569,11 +562,6 @@ extern void fn_1_1B460(void *, s32);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" s32 DefenseSubMenu_CanLeave(void);
-
-#pragma cplusplus reset
-
 Unk24E004 *FieldingSubMenu_Create(Unk24E004 *);
 
 /* Initializes the in-match fielding substitution screen object. */
@@ -583,7 +571,6 @@ Unk24E004* FieldingSubMenu_Create(Unk24E004* arg0) {
     return arg0;
 }
 
-extern void *DefenseSubMenu_Destroy(void *, int);
 /* Destroys the in-match fielding substitution screen. */
 s32 FieldingSubMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -595,13 +582,11 @@ s32 FieldingSubMenu_Destroy(s32 arg0, int arg1) {
 
 /* Initializes the in-match fielding substitution screen. */
 void FieldingSubMenu_Init(void *arg0) {
-    void DefenseSubMenu_Init(void *);
     DefenseSubMenu_Init(arg0);
 }
 
 /* Configures shared lineup flags and sets the player cards to batter mode on the fielding sub screen. */
 void FieldingSubMenu_SetupFlags(void *arg0) {
-    void DefenseSubMenu_SetupFlags(void *);
     void *fn_1_1B450(void *);
     void fn_1_1B460(void *, s32);
     DefenseSubMenu_SetupFlags(arg0);
@@ -610,7 +595,6 @@ void FieldingSubMenu_SetupFlags(void *arg0) {
 
 /* Releases resources owned by the in-match fielding substitution screen. */
 void FieldingSubMenu_Release(void *arg0) {
-    void DefenseSubMenu_Release(void *);
     DefenseSubMenu_Release(arg0);
 }
 
@@ -986,15 +970,12 @@ public:
     s32 pad31B4;
     s32 n31B8;
 };
-extern "C" void MatchSub_BuildBenchList(void *, s32);
 extern "C" void *Match_GetRowPlayer(void *, u8);
 extern "C" u8 Match_GetRowPosition(void *, u8);
 extern "C" void LineupColumn_GetPositionBadge();
 extern "C" void *LineupColumn_GetFormIcon(void *, s32);
 extern "C" void *LineupColumn_GetWarmUpGauge(void *, s32);
 extern "C" void PositionBadge_SetPosition(void *, u8);
-extern "C" u8 MatchSub_GetBenchCount(void);
-extern "C" u8 MatchSub_GetBenchRow(u8);
 extern "C" void FieldingSubMenu_FillBenchRow(void *, Unk2472D4Sub *, void *);
 extern "C" void ScrollBar_SetCount(void *, s32);
 /* Populates the starting fielders board and the available bench player list. */
@@ -1414,7 +1395,6 @@ extern "C" void FieldingSubMenu_PressAccept(u8 *obj) {
 extern "C" int LineupPick_GetIndex(void *);
 extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" u8 Match_GetRowPlayerIndex(void *, u8);
-extern "C" u8 MatchSub_GetBenchRow(u8);
 #pragma opt_common_subs off
 /* Drops the currently picked player or returns cursor focus to the top tabs. */
 extern "C" void FieldingSubMenu_PressCancel(Unk24E0DC *arg0) {
@@ -1430,8 +1410,6 @@ extern "C" void FieldingSubMenu_PressCancel(Unk24E0DC *arg0) {
 }
 
 extern "C" s32 Match_FindRowOfPlayer(void *, u8);
-extern "C" void MatchSub_ApplyFieldingSub(int, int);
-extern "C" void MatchSub_SwapFieldingPositions(int, int);
 #pragma cplusplus on
 #pragma dont_inline on
 /* Executes either a defensive position swap or a starter-bench substitution if allowed by match rules. */
@@ -1551,13 +1529,6 @@ extern "C" void FieldingSubMenu_ClampBenchCursor(Unk24E0DC *arg0) {
 
 #pragma opt_common_subs reset
 
-extern "C" void DefenseSubMenu_Build(void);
-extern "C" void DefenseSubMenu_LoadFiles(void);
-extern "C" void DefenseSubMenu_Refresh(void);
-extern "C" void DefenseSubMenu_ScrollDown(void);
-extern "C" void DefenseSubMenu_ScrollUp(void);
-extern "C" void DefenseSubMenu_StartBuild(void);
-extern "C" void DefenseSubMenu_Update(void);
 extern "C" void DefenseSubMenu_UpdateTopButtons(void);
 extern "C" void FielderMenu_CanScrollDown(void);
 extern "C" void FielderMenu_CanScrollUp(void);
@@ -1595,7 +1566,6 @@ extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
 extern "C" void fn_1_230DD0(void);
-extern "C" void fn_1_24DD28(void);
 extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_UpdateExtraState(void);

@@ -4,6 +4,7 @@
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pitching_practice_panel.h"
 
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
@@ -81,7 +82,6 @@ void MenuScreen_InitMarks(u8 *arg0);
 
 #pragma dont_inline reset
 
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 
 extern void Screen_AttachNode(void *, s32);
 

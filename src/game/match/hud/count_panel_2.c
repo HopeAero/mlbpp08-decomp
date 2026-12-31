@@ -6,10 +6,11 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/count_panel.h"
+#include "game/match/hud/inning_board.h"
 extern void *SurfBuilder_Create(s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern u8 lbl_1_data_40EF8[];
-extern void InningBoard_Build(void *);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
@@ -25,7 +26,6 @@ extern u8 *gGameState;
 extern void Picture_SetData(void *, void *);
 
 extern u8 *gMatch;
-extern void CountPanel_Build(void *);
 extern void Picture_Destroy(void *, int);
 
 
@@ -308,7 +308,6 @@ extern "C" void InningBoard_Update(u8 *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void CountPanel_Destroy(void);
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);

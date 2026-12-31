@@ -6,6 +6,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/match/hud/pause_stats.h"
 extern s32 Season_IsWinter(void *arg0);
 extern u32 Roster_GetSlotPitcherRole(void *p);
 extern s32 StatKind_GetSeasonValue(s32 arg0, void *arg1);
@@ -650,7 +651,6 @@ void *Life_RollStart(void) {
     return (void *)(r > (u32)Random_GetBelow(100));
 }
 
-int Math_LimitTop(int a, int b);
 int Math_LimitBottom(int a, int b);
 /* Keeps a number between two limits. */
 int Math_LimitRange(int lo, int hi, int v) {

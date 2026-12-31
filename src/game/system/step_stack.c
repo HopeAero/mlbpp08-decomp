@@ -1,6 +1,8 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/scoreboard.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -27,7 +29,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         (dst) = cur_ / len_;                            \
     }
 typedef struct { s32 a, b; void *c; } PmfB81F4;
-void GameRoot_RunStart(u8 *arg0, s32 arg1);
 static PmfB81F4 lbl_1_data_F628 = { 0, -1, (void *)GameRoot_RunStart };
 static PmfB81F4 lbl_1_data_F634 = { 0, -1, (void *)GameRoot_RunStart };
 static char lbl_1_data_F640[] = "StepInitialize";
@@ -462,8 +463,6 @@ extern "C" void StepStack_Run(void *p, AC738_Entry *e, int arg2) {
 }
 #pragma cplusplus reset
 
-extern void *Scoreboard_Create(void *, void *, void *, void *);
-extern void Scoreboard_Build(void *);
 /* Creates the small scoreboard of the match. */
 void *Scoreboard_New(void *arg0, void *arg1, void *arg2) {
     void *p = Memory_New(0x1140);

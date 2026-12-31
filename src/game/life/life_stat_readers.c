@@ -1,6 +1,7 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "pair.h"
+#include "game/match/match_setup.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -338,7 +339,6 @@ static inline void Del49D4FC(fn_1_49E8A0_child **p) {
 extern s32 Life_IsPitcher(void);
 
 u8 *Life_GetDayBatting(void);
-extern u16 Stats_CalcAverage(u32, u32);
 
 #pragma dont_inline on
 

@@ -8,6 +8,7 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/match_load.h"
 
 typedef struct { u32 v[2]; } Ids2E7F7C;
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
@@ -26,7 +27,6 @@ typedef void (Base302304::*BaseFn302304)();
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern s32 MatchLoad_Get();
 #pragma cplusplus on
 struct VObj2F4F00 {
     virtual void v08();
@@ -790,7 +790,6 @@ extern "C" void DisplayStyleMenu_StartLeave(u8 *arg0) {
 
 void DisplayStyleMenu_PlayLeaveChime(void) {
     M2C_UNK MatchSub_PlayConfirmChime();
-    s32 MatchLoad_Get();
     if (MatchLoad_Get() != 0) {
         MatchSub_PlayConfirmChime();
     }

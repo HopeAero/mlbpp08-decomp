@@ -5,6 +5,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
 void LogoTextMenu_SetOnKeyboard(void *, s32);
 
 #pragma cplusplus on
@@ -244,7 +245,6 @@ void LogoLetters_SetLetters(void *arg0, const u8 *arg1)
     LogoLetters_Arrange(arg0);
 }
 
-void LogoText_SetColor(void *, s32);
 /* Shows the logo of a team from its look: underline, letters and colour. */
 void LogoLetters_ShowRecord(void *arg0, const u8 *arg1) {
     s32 length;

@@ -1,6 +1,11 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "FCE6CWidget.h"
+#include "game/match/at_bat/cpu_pitch.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/match_queries.h"
+#include "game/match/match_setup.h"
+#include "game/match/recorded_camera.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -15,10 +20,6 @@ extern s32 fn_1_18A72C(void);
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -464,12 +465,9 @@ static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
 
 #pragma dont_inline reset
 
-extern void Match_RefreshFielders(void);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void Lineup_AddAppearance(u8, u8, u8);
 
 /* Announces the player now in a slot and gives them the slot's position. */
 static inline void applyLineupSlot(LineupPlayer *players, LineupSlot *slot, u32 index) {
@@ -628,14 +626,6 @@ void CpuPitch_Run(void) {
     }
 }
 
-extern void CpuPitch_ChooseEasyPitch(void);
-extern void CpuPitch_ChoosePitch(void);
-extern void CpuPitch_PrepareEasy(void);
-extern void CpuPitch_PrepareQuickPlay(void);
-extern void CpuPitch_PressButtons(void);
-extern void CpuPitch_UpdateAim(void);
-extern void CpuPitch_WaitToThrow(void);
-extern void fn_1_72EFB4(void);
 void (*gCpuPitchSteps[6])(void) = {
     (void (*)(void))CpuPitch_PrepareQuickPlay, (void (*)(void))CpuPitch_WaitToThrow,
     (void (*)(void))CpuPitch_PressButtons, (void (*)(void))CpuPitch_ChoosePitch, (void (*)(void))CpuPitch_UpdateAim,

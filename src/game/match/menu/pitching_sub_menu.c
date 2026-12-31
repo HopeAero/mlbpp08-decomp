@@ -6,6 +6,9 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
 #include "engine/2d/pane.h"
+#include "game/match/menu/match_sub_menu.h"
+#include "game/match/menu/pinch_runner_menu.h"
+#include "game/match/menu/pitching_sub_menu.h"
 
 #pragma cplusplus on
 class VObj255F8Cv {
@@ -97,7 +100,6 @@ static const Area2579D0 lbl_1_bss_E9E0(197.0f, 111.0f, 344.0f, 390.0f);
 static const Area2579D0 lbl_1_bss_E9F0(197.0f, 195.0f, 344.0f, 390.0f);
 static const f32 lbl_1_bss_EA00 = (f32)PlayerPlate_GetHeight();
 #pragma cplusplus reset
-s32 ScrollBar_GetCount(void *);
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -112,7 +114,6 @@ static inline void fn_1_254354_set(void *arg0, s32 arg1) {
     Picture_SetAutoPos(arg0, 0);
     Picture_SetData(arg0, arg1);
 }
-
 
 #pragma cplusplus on
 
@@ -227,11 +228,6 @@ void Picture_SetData(void *, s32);
 #pragma opt_common_subs reset
 
 void *Match_GetFieldingTeam();
-
-#pragma cplusplus on
-extern "C" s32 PitchingSubMenu_CountVisibleRelievers(void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" s32 Match_IsDhUsed(void);
@@ -426,7 +422,6 @@ extern "C" void PitchingSubMenu_BuildParts(u8 *self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 PitchingSubMenu_IsForcedChange(void *);
 
 #pragma cplusplus on
 
@@ -524,7 +519,6 @@ void PitchingSubMenu_FillRelieverRow(u8 *arg0, VObj255F8Cv *arg1, u8 arg2, f32 f
 struct X25580C { u8 pad[0x3c70]; S25580C e[2]; };
 #define EL(i) (&((X25580C *)self)->e[i])
 #define H ((O25580C *)(self + 0x2e40))
-extern "C" void MatchSub_BuildRelieverLists(void *team);
 extern "C" u8 Lineup_CountStarters(void *arg0);
 extern "C" u8 Match_GetRowPosition(void *, u8);
 extern "C" s32 Match_GetRowForm(void *, void *);
@@ -537,8 +531,6 @@ extern "C" void WarmUpGauge_SetValue(s32, s32);
 extern "C" u8 Match_CountTeamRelievers(void *arg0);
 extern "C" u8 Match_GetRelieverRow(void *arg0, u8 arg1);
 extern "C" u8 Match_GetRowMark(void *arg0, u16 arg1);
-extern "C" u8 MatchSub_GetRelieverGroupACount(void);
-extern "C" u8 MatchSub_GetRelieverGroupBCount(void);
 extern "C" u8 Player_GetThrowingHand(void *arg0);
 struct Player25580C { u8 pad0[0xC]; void *face; u16 *form; };
 struct Screen25580C {
@@ -1074,7 +1066,6 @@ s32 PitchingSubMenu_CanSub(void *arg0, u8 arg1, u8 arg2) {
 
 extern const f32 lbl_1_rodata_205E0[2];
 void MatchSub_UndoPitchingChange(void *);
-void MatchSub_UndoBullpenAndSubs(void);
 void DefenseSubMenu_SetResetEnabled(void *, int);
 #pragma cplusplus on
 /* Undoes pending pitching and bullpen changes and resets the reliever list scroll position. */
@@ -1223,7 +1214,6 @@ s32 PitchingSubMenu_CountVisibleRelievers(void *arg0) {
 #pragma dont_inline reset
 
 extern void PitchingSubMenu_BuildRowMap(void *arg0, u8 *buf);
-extern s32 PitchingSubMenu_CountVisibleRelievers(void *arg0);
 /* Counts total visible lines (both headers and reliever rows) inside the visible scroll window. */
 s32 PitchingSubMenu_CountVisibleLines(void *arg0) {
     u8 buf[42] = {0};
@@ -1362,9 +1352,6 @@ extern "C" void PitchingSubMenu_ApplyGaugeMode(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 extern void DefenseSubMenu_GoBack(void);
-extern void DefenseSubMenu_LoadFiles(void);
-extern void DefenseSubMenu_Refresh(void);
-extern void DefenseSubMenu_StartBuild(void);
 extern void DefenseSubMenu_UpdateTopButtons(void);
 extern void FielderMenu_CanScrollUp(void);
 extern void FielderMenu_CanSwapPlayers(void);
@@ -1383,15 +1370,10 @@ extern void MenuScreen_OpenSheet(void);
 extern void MenuScreen_ShowSheet(void);
 extern void PitchingSubMenu_AfterEnter(void);
 extern void PitchingSubMenu_Build(void);
-extern void PitchingSubMenu_Destroy(void);
 extern void PitchingSubMenu_EnterFromBottom(void);
 extern void PitchingSubMenu_EnterFromTop(void);
-extern void PitchingSubMenu_Init(void);
 extern void PitchingSubMenu_OnLeave(void);
-extern void PitchingSubMenu_Release(void);
 extern void PitchingSubMenu_SelectOption(void);
-extern void PitchingSubMenu_SetupFlags(void);
-extern void PitchingSubMenu_Update(void);
 extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);

@@ -6,6 +6,8 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/at_bat/bat.h"
+#include "game/match/hud/batting_practice_panel.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -77,12 +79,10 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 }
 #pragma cplusplus reset
 extern u8 *gAtBat;
-extern s32 Pitch_GetInsideOutside(void);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *lbl_1_data_99E8[];
 void BattingPracticePanel_FreeParts(void *);
 void BattingPracticePanel_Build(void *);
-void *BattingPracticePanel_Create(void *, s32, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on

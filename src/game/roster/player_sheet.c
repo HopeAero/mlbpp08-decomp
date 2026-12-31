@@ -6,6 +6,7 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/match_load.h"
 
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void Picture_Destroy(void *, s32);
@@ -1207,7 +1208,6 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Match_IsSuccessMode(void);
 s32 SuccessMatch_IsStarted(void);
-s32 MatchLoad_Get(void);
 s32 ListCursor_GetIndex(void *);
 s32 ListCursor_GetColumn(void *);
 s32 ListCursor_GetColumnBottom(void *, s32);

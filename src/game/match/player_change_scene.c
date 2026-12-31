@@ -3,6 +3,12 @@
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
+#include "game/match/bench_players.h"
+#include "game/match/hud/pitching_practice_panel.h"
+#include "game/match/hud/runner_boxes.h"
+#include "game/match/player_change_scene.h"
+#include "game/match/recorded_camera.h"
+#include "game/match/recorded_model.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -85,7 +91,6 @@ typedef struct Unk28FA58 {
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
-void *fn_1_B9BD0(void *);
 extern u8 Player_GetThrowingHand(void *);
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
@@ -244,7 +249,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
 
 #pragma cplusplus on
 extern "C" void Math_ClearVec4(void *);
-extern "C" void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 
 #pragma cplusplus reset
 
@@ -304,7 +308,6 @@ extern int fn_1_2AB354(int *);
 extern void SceneMan_Update(void *);
 
 extern void *Announcer_Get(void);
-extern void *RecordedCamera_Destroy(void *, s32);
 
 extern s32 Fade_IsRunning(void);
 extern void *FieldScene_Destroy(void *, s32);
@@ -345,7 +348,6 @@ static inline void Fn2AD32CSet(f32 *d, f32 x, f32 y, f32 z, f32 w) {
 #pragma opt_unroll_loops on
 
 #pragma pop
-extern void BenchPlayers_Destroy(void *, s32);
 #pragma cplusplus on
 extern "C" void *Ballpark_GetStadium(void);
 extern "C" void *lbl_1_bss_EB00[];
@@ -435,9 +437,6 @@ extern int fn_1_2AA894(void *);
 extern void fn_1_2AACAC(void *, u8);
 extern void fn_1_2AACB4(void *, Vec4_2ADBE4);
 extern void fn_1_2AACBC(u8 *, u8);
-void fn_1_2AE26C(void *);
-void fn_1_2AE274(void *, f32);
-void fn_1_2AE27C(void *, u8);
 extern void RecordedCamera_Load(void *, s32, s32);
 extern void *Ballpark_GetStadium(void);
 extern void *MotionFiles_Get(void);
@@ -450,7 +449,6 @@ extern void RecordedModel_Load(void *, s32, s32, s32, s32, s32);
 extern void RecordedModel_AttachTo(void *, void *);
 extern void RecordedModel_SetVisible(void *, s32);
 extern void RecordedModel_Start(void *, s32);
-extern void RecordedCamera_SetFrame(void *, s32, s32);
 extern void *SceneMan_Create(void *);
 extern void SceneMan_CreateModel(void *, void *, s32);
 extern Vec4_2ADBE4 *FieldScene_GetSpot(s32);
@@ -629,7 +627,6 @@ extern void Node3D_SetUniformScale(void *, f32);
 extern void Mtx_ScaleColumnsXYZ(void *, f32, f32, f32);
 extern void Node3D_SetLocalMatrix(void *, void *);
 extern unsigned int Node_IsVisible(void *);
-extern void RecordedModel_Advance(void *);
 }
 
 /* The pitcher's warm-up throws: picks the next motion and moves the ball and its shadow with his hand. */
@@ -742,7 +739,6 @@ extern void BatModel_Attach(void *, void *, void *, s32);
 extern u8 Player_GetBatType(void *);
 extern void BatModel_SetType(void *, s32);
 extern void BenchPlayers_Build(void *, void *, void *, s32, s32);
-void fn_1_2AEA24(void *, f32);
 }
 
 /* The new batter walks from his place towards the plate. */
@@ -1086,7 +1082,6 @@ void PlayerChangeScene_ShowFieldView(u8 *arg0) {
 #pragma fp_contract off
 extern "C" {
 extern s32 ChangeBoard_New(void *, void *, Changes_2ADBE4, s32);
-extern s32 RecordedCamera_Advance(void *);
 extern s32 DressedFieldModel_AdvanceMotion(void *, s32, f32);
 }
 

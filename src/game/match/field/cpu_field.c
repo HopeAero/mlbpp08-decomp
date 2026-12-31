@@ -1,5 +1,8 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/field/fielder.h"
+#include "game/match/field/fielder_catch.h"
+#include "game/match/field/fielder_with_ball.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void Vec_NormalizeSelf(void *);
@@ -90,7 +93,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 
 /* split prep (CpuField_Reset): */
 void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
-u8 Bases_IsRundown(void);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -256,7 +258,6 @@ const u8 fieldLimits372358[1][8] = {
     {32, 19, 9, 5, 1, 1, 0, 0}
 };
 const u8 fieldLimitsLate372358[8] = {65, 45, 20, 11, 2, 2, 0, 0};
-extern s32 Defense_GetBaseFielder(u8);
 typedef struct SteerPt { f32 x, y; } SteerPt;
 #define STEER_OR(a) \
     { \
@@ -1664,7 +1665,6 @@ void CpuField_UpdateJustCaught(void) {
 
 #pragma fp_contract reset
 #pragma cplusplus reset
-extern s32 Ball_GetBaseDistanceLevel(u8);
 extern f32 Fielder_GetThrowRatioLimit(u8);
 // Base of the 0xAC-byte record of runner `i` in the field state (fields at +0x2230).
 static inline u8 *runnerAt375224(u8 *field, s32 i) {
@@ -1700,7 +1700,6 @@ typedef struct Field374C74 {
 extern f32 throwTime374C74[6] ;
 extern f32 lbl_1_data_1275C8[];
 
-extern s32 Bases_AreEmpty(void);
 
 /* base to throw to: the runner ahead who can still be put out there, 0 when nobody can */
 u8 CpuField_PickThrowBase(void) {
@@ -1964,7 +1963,6 @@ typedef struct Field375544 {
     Player375544 player[9];
 } Field375544;
 
-extern s8 Defense_FindTrappedRunner(void);
 extern u8 Runner_GetIndex(void *);
 
 void CpuField_DecideInfieldPlay(void);
@@ -2560,9 +2558,7 @@ void fn_1_37713C(void) {
 
 void fn_1_377140(void) {
 }
-extern s32 Fielder_IsBallOverhead(s32);
 extern s32 Defense_IsOutfielder(s32);
-extern s32 Fielder_CanSlideForBall(s32);
 
 /* whether that player should jump or dive for a ball that passes this far from him */
 s32 CpuField_ShouldDive(s32 player, f32 distance) {

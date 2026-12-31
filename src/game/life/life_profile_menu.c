@@ -6,6 +6,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pause_menu.h"
 #pragma cplusplus on
 class VDel437404 {
 public:
@@ -259,8 +260,6 @@ extern "C" void LifeProfileMenu_OnLeave(u8 *arg0) {
 #pragma cplusplus reset
 
 extern void ListCursor_SetOrientation(void *, s32);
-extern void fn_1_C7D34(void *, s32);
-extern void fn_1_C7D3C(void *, s32);
 extern void ListCursor_SetCount(void *, s32);
 extern void ListCursor_SetColumns(void *, s32);
 extern void ListCursor_SetIndex(void *, s32);

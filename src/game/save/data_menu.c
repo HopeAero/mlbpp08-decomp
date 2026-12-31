@@ -7,6 +7,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/game_root.h"
 extern s32 MenuSavePort_StartWrite(void *, s32, void *, s32);
 typedef struct { u8 pad[0x38]; u16 v[16]; } S2C7204;
 typedef struct { u8 pad[0xC]; s32 unkC; s32 unk10; u32 count; u16 v[16]; } S2C712C;
@@ -471,7 +472,6 @@ struct Scene2C5F18 {
 };
 extern "C" void DataMenu_Build(Scene2C5F18 *);
 extern "C" void DataMenu_RefreshCursor(void *);
-extern "C" void LoadingSign_Show(s32);
 extern "C" s32 Scene_GetPrevious(void *);
 extern "C" void *Scene_GetManager(void);
 /* Builds the My Data menu screen and chooses the starting page based on the previous screen. */

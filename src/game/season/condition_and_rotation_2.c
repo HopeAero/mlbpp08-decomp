@@ -6,6 +6,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/match/hud/pause_stats.h"
 /* Which of the numbers of a player go in the columns. */
 static const u8 pitcherColumns[11] = { 2, 8, 3, 9, 7, 4, 10, 5, 11, 6, 12 };
 static const u8 batterColumns[11] = { 6, 12, 5, 11, 7, 4, 10, 3, 9, 2, 8 };
@@ -226,7 +227,6 @@ void StarterScore_Init(void *);
 void *AbilitySet_Destroy(void *, int);
 void ConditionMap_Clear(void *);
 s32 ConditionMap_DestroyTree(s32, int);
-extern s32 Math_LimitTop(s32, s32);
 void ConditionList_PushBack(int, const Unk57E45CEntry *);
 void *ConditionListNode_Create(void *, const Unk57E45CEntry);
 extern s32 Season_CountTeams();

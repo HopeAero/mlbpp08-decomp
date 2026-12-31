@@ -6,6 +6,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/game_root.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -530,7 +531,6 @@ u32 s_place1_A9074 = 0x40000054;
 u32 s_image2_A9074 = 0x400001B0;
 u32 s_place2_A9074 = 0x40000058;
 u32 s_place3_A9074 = 0x4000005C;
-extern void *GameRoot_GetFrontLayer(void);
 typedef struct { u8 body[0x100]; } A9074_Sprite;
 typedef struct {
     void *vtable;

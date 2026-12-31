@@ -6,6 +6,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/score_card.h"
+#include "game/match/match_load.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -30,7 +32,6 @@ struct VObjB8094Cls {
 extern u32 lbl_1_data_9548[];
 extern void *lbl_1_data_9538[];
 extern s32 Match_IsHomeRunMode(void);
-extern u32 MatchLoad_Get(void);
 extern void Button_SetPicture(void *, s32, u32);
 typedef struct { u8 pad0[4]; void *sign; } S8D56C;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -57,7 +58,6 @@ public:
 extern u8 *gAtBat;
 extern u8 *gMatch;
 extern void *Button_Create(void *, void *);
-extern void *ScoreCard_Create(void *);
 extern void *lbl_1_data_9570[];
 extern void *gScoreCard[2];
 void *SkillStrip_Create(void *);

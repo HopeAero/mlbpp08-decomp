@@ -5,6 +5,8 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/hud/inning_break_board.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -89,8 +91,6 @@ extern "C" void FormIcon_SetPicture(void *, u8);
 extern void Screen_AttachNode(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern u8 *gMatch;
-extern void *InningBreakBoard_Create(void *, void *);
-extern void InningBreakBoard_Build(void *);
 extern void InningBreakBoard_SetVisible(void *, s32);
 extern void InningBreakBoard_RefreshTeam(void *);
 extern void InningBreakBoard_RefreshBatters(void *);
@@ -665,8 +665,6 @@ s32 fn_1_A4BE0(s32 arg0) {
     return arg0 + 0x50;
 }
 
-extern void *InningBreakBoard_Create(void *, void *);
-extern void InningBreakBoard_Build(void *);
 extern void InningBreakBoard_SetVisible(void *, s32);
 extern void InningBreakBoard_RefreshTeam(void *);
 extern void InningBreakBoard_RefreshBatters(void *);
@@ -771,10 +769,8 @@ typedef struct {
     f32 x658[3];
     f32 x664;
 } SA4E7C;
-void fn_1_A52D0(u8 *, u8);
 void InningBoard_Show(void *, s32);
 void *InningBoard_Add(void *, void *, f32, f32);
-void *TeamCell_CreateOtherIn(void *, s32, s32);
 void *FormIcon_New(void *, void *);
 
 #pragma inline_depth(8)

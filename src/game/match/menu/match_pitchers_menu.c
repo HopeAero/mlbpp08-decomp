@@ -9,6 +9,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "FCE6CWidget.h"
+#include "game/match/game_root.h"
+#include "game/match/menu/match_sub_menu.h"
 
 extern u8 *gGameState;
 
@@ -265,8 +267,6 @@ void MatchPitchersMenu_LoadFiles(void *arg0) {
 }
 
 void Screen_StartBuild(void);
-s32 LoadingSign_IsMade(void);
-void LoadingSign_Show(s32);
 /* Starts building the pitchers overview screen and hides the loading icon. */
 void MatchPitchersMenu_StartBuild(void) {
     Screen_StartBuild();
@@ -360,7 +360,6 @@ extern "C" s32 Input_IsLeftPressed(void *);
 extern "C" s32 Input_IsRightPressed(void *);
 extern "C" s32 Input_IsUpPressed(void *);
 extern "C" s32 Input_IsDownPressed(void *);
-extern "C" void MatchSub_FadeIfLeaving(void *);
 /* Starts a screen fade when exiting the pitchers overview screen back to the match. */
 extern "C" void MatchPitchersMenu_OnLeave(Unk2593B8 *arg0) {
     MatchSub_FadeIfLeaving(arg0->vfC4());
@@ -896,7 +895,6 @@ s32 MatchPitchersMenu_GetActiveSide(void *arg0) {
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" s32 MatchSub_IsFielding(void);
 /* Routes a top tab choice on the pitchers overview screen to the match or another pause screen. */
 extern "C" s32 MatchPitchersMenu_SelectOption(Unk2593B8 *arg0, s32 arg1) {
     switch (arg1) {
@@ -1069,7 +1067,6 @@ extern "C" void MatchPitchersMenu_BuildParts(Unk2593B8 *arg0) {
 /* which of the two forms the screen has */
 struct ScreenFlags_259548 { u32 pad : 25; u32 wide : 1; u32 pad2 : 6; };
 extern "C" {
-s32 MatchSub_IsFielding(void);
 void *PauseLineup_GetButtonPicture(s32);
 void ListCursor_InitLine(void *, s32, s32, s32);
 void fn_1_82174(void *, s32);
@@ -1686,13 +1683,6 @@ void MatchPitchersMenu_ClampCursor(void *arg0) {
 #pragma dont_inline reset
 /* Validates all match substitutions and commits the active pitcher before leaving the pitchers overview. */
 s32 MatchPitchersMenu_CanLeave(void) {
-    extern s32 MatchSub_ValidateBatter(void);
-    extern s32 MatchSub_ValidateRunners(void);
-    extern s32 MatchSub_ValidatePitcher(void);
-    extern s32 MatchSub_ValidateFielders(void);
-    extern s32 MatchSub_IsFielding(void);
-    extern void MatchSub_ApplyFieldingPitcher(void);
-    extern void MatchSub_ApplyBattingPitcher(void);
     if (MatchSub_ValidateBatter() && MatchSub_ValidateRunners() && MatchSub_ValidatePitcher() && MatchSub_ValidateFielders()) {
         if (MatchSub_IsFielding()) {
             MatchSub_ApplyFieldingPitcher();

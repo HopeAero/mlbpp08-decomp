@@ -1,13 +1,16 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub_fielders.h"
+#include "game/match/cpu_sub_pinch_hitter.h"
+#include "game/match/cpu_sub_team.h"
+#include "game/match/lineup_rating.h"
 
 extern u32 Traits_HasDefensiveSubRole(u32 *);
 /* How well each kind of pitcher (row) does each pitching job (column). */
 extern const u8 lbl_1_rodata_1EFA0[8][8];
 extern const u8 lbl_1_rodata_1EF90[];
 extern u32 Traits_GetPitcherRole(void *);
-extern s32 CpuSub_HasBackupForPosition(u32, u32);
 extern u8 *gMatch;
 extern void *lbl_1_bss_E970[12];
 
@@ -157,25 +160,7 @@ typedef struct Unk236EEntry {
 /* Tests of the substitution rules, and the helpers that read the two teams' lists. */
 typedef int (*ReliefCondition)(void);
 typedef s32 (*SubstituteCondition)(void);
-void *CpuSub_GetTeam(void);
-s32 CpuSub_FindIndexAtPosition(u32 arg0);
-u8 *CpuSub_GetEntry(s32 arg0);
-u8 *CpuSub_GetEntryAtPosition(s32 arg0);
-void *CpuSub_GetPlayerAtPosition(int arg0);
-void *CpuSub_GetPlayer(s32 arg0);
 void *CpuSub_GetEntryPlayer(Unk236EEntry *arg0);
-u32 CpuSub_GetWarmingPitcher(s32 arg0);
-void CpuSub_SetWarmingPitcher(s32 arg0, u32 arg1);
-void CpuSub_ReplacePlayer(s32 arg0, s32 arg1, s32 arg2);
-void CpuSub_SwapPositions(s32 arg0, s32 arg1);
-s32 CpuSub_CountFieldersLeft(void);
-s32 CpuSub_CountPitchersLeft(void);
-u32 CpuSub_GetStarterCount(void);
-u32 CpuSub_GetStarterStart(void);
-u32 CpuSub_GetBenchCount(void);
-u32 CpuSub_GetBenchStart(void);
-s32 CpuSub_GetReserveCount(void);
-u32 CpuSub_GetReserveStart(void);
 
 typedef struct Unk2375Outer {
     u8 pad0[0x3864C];
@@ -202,7 +187,6 @@ typedef struct Unk23B248Side {
 } Unk23B248Side;
 
 extern Unk2375Outer *gAtBat;
-extern u8 *CpuSub_GetEntry(s32);
 
 #pragma auto_inline off
 
@@ -358,7 +342,6 @@ typedef struct ReliefRule {
 s32 Match_GetBattingLead(void);
 
 /* Either of the two pitchers waiting to come in has been chosen. */
-u32 CpuSub_GetWarmingPitcher(s32 arg0);
 static inline s32 hasRelieverWaiting(void) {
     u32 first = CpuSub_GetWarmingPitcher(0);
     u32 second = CpuSub_GetWarmingPitcher(1);
@@ -370,8 +353,6 @@ static inline s32 hasRelieverWaiting(void) {
 }
 
 /* Drops a waiting pitcher who is too tired. */
-void *CpuSub_GetPlayer(s32 arg0);
-void CpuSub_SetWarmingPitcher(s32 arg0, u32 arg1);
 static inline s32 dropTiredReliever(u32 slot) {
     s32 tired = 0;
     u32 id = CpuSub_GetWarmingPitcher(slot);
@@ -455,11 +436,7 @@ static inline s32 pitcherRating(u8 *info, u32 job) {
 #pragma pop
 
 extern u8 *gMatch;
-void *CpuSub_GetPlayerAtPosition(int arg0);
 extern s8 Traits_HasDefensiveLiability(void *);
-extern s32 CpuSub_FindIndexAtPosition(u32);
-extern s32 CpuSub_WillBatAgain(s32);
-extern s32 Lineup_CalcPositionRating(u8 *, s32);
 extern const u8 lbl_1_rodata_1F578[8];
 extern const u8 lbl_1_rodata_1F580[];
 
@@ -545,7 +522,6 @@ static inline s32 needsRealPitcher(void) {
 }
 
 /* CpuSub_HasPitchersLeft. */
-s32 CpuSub_CountPitchersLeft(void);
 static inline s32 hasPitchersLeft(void) {
     if (((u8 *)CpuSub_GetTeam())[0x885] != 0) {
         return 0;
@@ -1026,7 +1002,6 @@ s32 CpuSub_IsWeakFielderBattingAgain(void *arg0) {
 
 #pragma push
 #pragma inline_depth(0)
-extern u8 *CpuSub_GetEntryAtPosition(s32);
 s32 CpuSub_IsFielderSubstitute(s32 arg0) {
     return (*CpuSub_GetEntryAtPosition(arg0) >> 1) & 1;
 }

@@ -3,7 +3,13 @@
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "pair.h"
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
+#include "game/match/announcer.h"
+#include "game/match/field/fielder.h"
+#include "game/match/field/fielder_motion.h"
+#include "game/match/field/fielder_ready.h"
+#include "game/match/field/fielder_speed_and_look.h"
+#include "game/match/field/umpire.h"
+#include "game/match/hud/match_title.h"
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -105,9 +111,7 @@ extern "C" {
  * their original file's .data, so they go first once this file is split at League_SetMatchIndex. */
 }
 #pragma cplusplus reset
-extern void Fielder_UpdateModelPos(s32);
 void Runner_SetDir(u32 arg0, u32 arg1);
-s32 Math_GetDirTo(f32 x1, f32 y1, f32 x2, f32 y2);
 extern void LeagueInjuryList_CopyEntry();
 
 extern f32 lbl_1_rodata_28DD8[];
@@ -118,8 +122,6 @@ static inline u8 conv_28DD8(u32 x) {
 extern u8 *gCurrentFielder;
 extern u8 *gMatch;
 extern void Coach_PlayIdleMotion(u8);
-extern f32 Math_GetDistance(f32, f32, f32, f32);
-extern void Umpire_GatherAtHome(void);
 /* Index of the first of the four records whose counter has run out, or -1. */
 #pragma push
 #pragma dont_inline off
@@ -156,8 +158,6 @@ static inline void fn_38BA_v10(void *p, s32 a) { ((Obj38BA *)p)->vf10(a); }
 class Obj3FD0C4 { public: virtual void vf08(s32); };
 static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
 #pragma cplusplus reset
-extern int fn_1_C4044(void);
-extern void Umpire_Update(void);
 #pragma cplusplus on
 struct Obj38DEEC {
     char pad[0x2ba4];
@@ -597,7 +597,6 @@ class D397EEC { public: virtual ~D397EEC(); };
 #pragma pop
 #pragma cplusplus reset
 
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 
 #pragma use_lmw_stmw on
@@ -1179,13 +1178,11 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 
 extern void *gStadium;
 extern const f32 lbl_1_rodata_28834;
-void Umpire_SendToBases(void);
 void Runner_InitOnDeckBatter(void);
 void Coach_Init(u8);
 void Umpire_InitPosition(u8);
 void Umpire_PlanMove(u8);
 
-extern void Fielder_UpdateHead(void);
 extern u8 Math_GetEighth();
 
 /* the four umpires (home, first, second and third base) are actors 9 to 12, right after the nine fielders */
@@ -1297,7 +1294,6 @@ typedef struct {
 } Coach;
 typedef struct { u8 pad0[0xC7]; u8 call[2]; u8 padC9[0x2230 - 0xC9]; Coach actor[8]; } CoachWorld;
 #define CW ((CoachWorld *)gField)
-extern void Runner_SetHeadDir(s32, u16);
 #pragma optimization_level 2
 static inline int coachSlot(int side) { return side + 5; }
 /* Puts a base coach in his box beside first or third. */
@@ -1349,7 +1345,6 @@ void Umpire_StartSign(void) {
     extern void Umpire_PlayFairBallSign(u8);
     extern void fn_1_347DF0(u8);
     extern void Umpire_PlayCrouchMotion(u8);
-    extern void Fielder_ChangeState(s8);
     s32 n;
 
     UW->lookX = UW->ballX;
@@ -1381,14 +1376,8 @@ void Umpire_StartSign(void) {
     Fielder_ChangeState(2);
 }
 
-extern void Umpire_LookAtHomePlate(void);
-extern void Fielder_WatchBall(void);
 extern void Umpire_StartSign(void);
-extern void Fielder_SetStartFrames(void);
-extern void Fielder_WatchStanding(void);
 extern void Fielder_SetSpeedAhead(u8);
-extern void Umpire_PlayRunMotion(u32);
-extern void Fielder_ChangeState(s8);
 /* An umpire standing: watches the ball, and starts a sign or a run when there is one to do. */
 void Umpire_UpdateStand(void) {
     if (*(s8 *)(gField + 9) != 0) {
@@ -1433,17 +1422,12 @@ typedef struct { u8 pad0[0x2B0]; E3B6 e[1]; } W3B6;
 #define WW ((W3B6 *)gField)
 /* An umpire runs to where he can see the play and stops when he arrives. */
 void Umpire_UpdateRun(void) {
-    extern void Fielder_WatchBall(void);
-    extern s32 Math_GetDirTo(f32, f32, f32, f32);
-    extern void Fielder_TurnWhileRunning(void);
     extern void Fielder_SetSpeedAhead(u8);
     extern void Umpire_PlayStandMotion(u8);
-    extern void Fielder_ChangeState(s8);
     extern u8 Umpire_IsNearLanding(u8);
     extern u8 Fielder_IsAtGoal(u8);
     extern u8 Fielder_IsMotionDone(u8);
     extern s32 Umpire_IsStanding(u8);
-    extern void Umpire_PlayRunMotion(u32);
     extern void Fielder_Move(u8);
     s32 n;
     s32 m;
@@ -1562,11 +1546,9 @@ static inline void stopUmpire(void) {
 static inline u8 currentActor(const UmpireWorld *world) { return world->current; }
 /* An umpire making a sign, until it ends. */
 void Umpire_UpdateSign(void) {
-    extern void Fielder_TurnWhileRunning(void);
     extern u8 Fielder_IsMotionDone(u8);
     extern void fn_1_347DF0(u8);
     extern void Umpire_PlayStandMotion(u8);
-    extern void Fielder_ChangeState(s8);
     s32 n;
     s32 m;
     u8 call;
@@ -1609,7 +1591,6 @@ void Umpire_UpdateSign(void) {
 #pragma optimization_level 2
 /* Puts an umpire in his place at the start of a play. */
 void Umpire_InitPosition(u8 arg0) {
-    extern void Fielder_UpdateModelPos(s32);
     extern void Fielder_SetDir(s32, u16);
     extern void Fielder_SetHeadDir(s32, u16);
     extern void Umpire_PlayStandMotion(u8);
@@ -1806,7 +1787,6 @@ typedef struct V3B791C { f32 x, y; } V3B791C;
 void Runner_InitOnDeckBatter(void) {
     extern V3B791C *Ballpark_GetOnDeckSpot(void *, s32);
     extern void Runner_PlayOnDeckMotion(void);
-    extern void Runner_SetHeadDir(s32, u16);
     V3B791C v;
     V3B791C *p;
     if (gMatch[2] != 0 || Match_IsPracticeMode() != 0) {

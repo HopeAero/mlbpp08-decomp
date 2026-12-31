@@ -6,6 +6,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/game_root.h"
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
@@ -652,7 +653,6 @@ s32 Screen_GetPixelWidth(void *);
 s32 Screen_GetPixelHeight(void *);
 void Math_SetRect(R64BCF8 *, f32, f32, f32, f32);
 void UniformPainter_Load(void *, s32);
-void *GameRoot_GetScreenLayer(void);
 void *UniformView_Create(void *);
 void *Math_SetVec4(V64BCF8 *, f32, f32, f32);
 void *UniformView_GetModel(void *);

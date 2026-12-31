@@ -7,11 +7,11 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/match/announcer.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/match_title.h"
+#include "game/match/pitch_result.h"
 u32 *LeaguePlayerFilter_Create(u32 *);
-extern void *StretchBar_New(void *);
-extern void StretchBar_SetAxis(void *, s32);
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
-extern void StretchBar_SetWidth(void *, f32);
 extern void *Window_New();
 extern void Window_SetImmediateDraw(void *, s32);
 extern void Window_FlushBatch(void *);
@@ -252,7 +252,6 @@ extern void fn_1_E4D14(void *, s32);
 extern void fn_1_16070(void *, s32);
 extern void fn_1_CC7C8(void *, s32);
 extern void fn_1_10C98(void *, s32);
-extern int fn_1_C4044(void);
 extern void SeasonScreen_Init(void *);
 int ModeMatch_HasWinner(void *arg0);
 extern void *lbl_1_data_129A54[];
@@ -402,7 +401,6 @@ s32 LeagueAutoPress_IsCancelled(void *);
 s32 LeagueAutoPress_Stop(void *);
 void League_StopSkip(s32);
 void LeagueAutoPress_Update(void *);
-void LoadingSign_Show(s32);
 void fn_1_CD8D4(void *);
 void Screen_SetState(void *, s32);
 s32 League_IsSkipping(void);
@@ -2865,7 +2863,6 @@ struct V391360 {
     virtual void vfB0(); virtual void vfB4(); virtual void vfB8(); virtual void vfBC();
     virtual void vfC0(s32, s32);
 };
-extern "C" void LoadingSign_Show(s32);
 extern "C" s32 League_IsChampionDecided(void);
 extern "C" s32 LeagueChampionCheck_FindChampion(void);
 extern "C" void League_SetChampion(s32);

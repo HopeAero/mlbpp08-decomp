@@ -8,6 +8,7 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/replay_overlay.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -84,15 +85,12 @@ extern void *lbl_1_data_AA14[];
 extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void *ReplayOverlay_Create(void *, s32, s32);
 extern void ReplayOverlay_UpdateTitle(void *);
 extern void *HomeRunPanel_Create(void *);
 extern void HomeRunPanel_Build(void *);
 extern s32 Input_GetControllerType(s32);
 extern u8 *gHomeRunMode;
 extern void *lbl_1_data_AA44[];
-extern u8 *HomeRunMode_GetRankingEntry(s32);
-extern u8 *HomeRunMode_GetRanking(void);
 extern u8 *gMatch;
 extern void __destroy_arr(void *, void *, s32, s32);
 

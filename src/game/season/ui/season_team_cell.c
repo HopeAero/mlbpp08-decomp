@@ -4,6 +4,7 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
 
 #pragma cplusplus on
 class Obj5B94A4 {
@@ -76,7 +77,6 @@ void *SeasonTeamCell_Create(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
 }
 
 #pragma cplusplus on
-extern "C" void TeamCell_Destroy(void *, s32);
 extern "C" void *SeasonTeamCell_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Obj5B912C *obj = *(Obj5B912C **)((char *)arg0 + 0xF8);
@@ -134,7 +134,6 @@ static Size5B9710 lbl_1_bss_20460(40.0f, 40.0f);
 static Size5B9710 lbl_1_bss_20470(26.0f, 26.0f);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void SeasonTeamCell_SetPanelVisible(void *, s32);
-extern "C" void TeamCell_Build(void *);
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
@@ -263,16 +262,8 @@ extern "C" void SeasonTeamCell_ShowTeamWithNumber(Obj5B962C *arg0, s32 arg1, s32
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 extern void Screen_AttachNodeAt(void);
-extern void TeamCell_IsMarked(void);
-extern void TeamCell_SetColor(void);
 extern void TeamCell_SetTeam(void);
-extern void TeamCell_SetTeamAndColor(void);
 extern void TeamCell_ShowBackground(void);
-extern void TeamCell_ShowMark(void);
-extern void fn_1_23C444(void);
-extern void fn_1_23C44C(void);
-extern void fn_1_23C5D0(void);
-extern void fn_1_23C5D8(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_14F698[26] = {

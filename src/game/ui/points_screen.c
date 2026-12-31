@@ -7,6 +7,8 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/pitching_practice_panel.h"
 #pragma cplusplus on
 extern "C" void fn_1_E4D1C(void *);
 #pragma cplusplus reset
@@ -46,7 +48,6 @@ struct VObjD9998 {
 extern void FileLoader_ReleaseList(void *, s32);
 const u32 lbl_1_rodata_E3D0[] = { 31, 1607, 1636, 0 };
 void *PointsScreen_Create(void *);
-void LoadingSign_Show(s32);
 s32 Match_IsExhibitionMode(void);
 extern void Screen_SetState(void *, int);
 typedef struct E3564_Entry {
@@ -100,7 +101,6 @@ void* Scene_GetManager(void);
 
 #pragma dont_inline reset
 
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 
 
 #pragma cplusplus reset
@@ -669,7 +669,6 @@ struct VObjE13D8 {
 };
 /* Before building the screen, asks how many points were won and how fast the paper must fall. */
 extern "C" void PointsScreen_StartBuild(u8 *arg0) {
-    extern s32 LoadingSign_IsMade(void);
     s32 v;
     if (LoadingSign_IsMade() != 0) {
         LoadingSign_Show(0);
@@ -950,7 +949,6 @@ void fn_1_E5030(void *, s32, s32);
 void Screen_AddHelpItem(void *, s32);
 void *Screen_GetLayer(void *, s32);
 Colour_E1C98 *Math_SetRect(Colour_E1C98 *, f32, f32, f32, f32);
-void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetValue(u8 *, u32, u32, s32);
 void NumberText_SetAlign(void *, s32);

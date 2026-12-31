@@ -3,6 +3,7 @@
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
 #include "engine/2d/pane.h"
+#include "game/match/match_queries.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -639,9 +640,6 @@ void MilestonePanel_FindMilestone(void *a, void *out_, void *o2_, void *o3_) {
 }
 #pragma use_lmw_stmw reset
 extern int RecordWatch_GetValueToBeat();
-extern int Match_IsNoHitter();
-extern int Match_IsPerfectGame();
-extern int Match_GetBattingDeficit();
 void Player_GetCareerStrikeouts(void);
 extern int LifeStats_GetStrikeoutsUpTo();
 void Player_GetSeasonStrikeouts(void);

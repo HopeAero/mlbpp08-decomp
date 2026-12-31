@@ -7,6 +7,13 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/edge_marks.h"
+#include "game/match/hud/formation_menu.h"
+#include "game/match/lineup_sort.h"
+#include "game/match/match_setup.h"
+#include "game/match/state/exhibition_match_state.h"
+#include "game/match/state/league_match_state.h"
 void MatchState_RequestBallpark(void);
 s32 MatchState_GetPhase(void *arg0);
 
@@ -81,7 +88,6 @@ static inline void V16D_set(V16D *d, const V12D *s) {
     d->b = s->b;
     d->c = s->c;
 }
-extern void *ExhibitionMatchState_Create(s32);
 #pragma cplusplus on
 struct Cls302040 {
     void f0(); void f1(); void f2(); void f3();
@@ -125,12 +131,10 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 #pragma cplusplus reset
 void Uniform_BuildForMatch(void);
 void MatchState_SetBallparkTime(void);
-extern void LoadingSign_Show(s32);
 extern void Fade_SetOpacity(f32);
 extern void *fn_1_506554(s32, void *, void *, s32);
 void MatchState_SetPhase(void *, s32);
 extern void MatchState_ChooseAfterMatch(void *);
-extern u32 QuickPlay_GetAskedScreen(u8 *);
 extern void QuickPlayScreen_ReleaseFiles(void *);
 extern void Scene_RequestChange(void *, u32);
 extern void *CommentaryTask_Get(void);
@@ -140,7 +144,6 @@ extern void MatchState_ResetForReturn(void *);
 void *Stadium_Get(void);
 extern void Fade_CoverWith(int, int, int, int);
 extern void SuccessMatchState_SetLevelStep(s32 *, s32, s32);
-extern void Match_RequestHudFiles();
 s32 Fade_IsRunning(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
@@ -447,7 +450,6 @@ void MatchState_SetFileLists(void *, const void *, const void *);
 #pragma optimization_level reset
 #pragma use_lmw_stmw reset
 
-void Defense_PrepareFormations(void);
 
 #pragma pool_data on
 
@@ -616,7 +618,6 @@ void MatchState_EnterPause(void *, s32);
 
 void MatchState_Destroy(void *, s32);
 void Match_CopyTeamsToLineups(void);
-void MatchCrew_Generate(s32);
 void MatchState_CreateCommentary(void *);
 void MatchState_ResetForStart(void *);
 
@@ -656,13 +657,8 @@ extern void MatchState_EnterHandOver(void *, s32);
 
 #pragma pool_data reset
 
-extern s32 QuickPlay_IsScreenOver(void *);
-extern s32 QuickPlay_WantsField(void *);
-extern s32 QuickPlay_WantsScreen(u8 *);
 
 extern s32 Scene_IsMatchBack();
-extern void Match_RefreshFielders(void);
-extern void LineupChange_Resolve(void *);
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
@@ -1150,7 +1146,6 @@ const s32 lbl_1_rodata_25FA0[2] = { 1707, 0 };
 /* Creates the ballpark, the models and the comments of a Success match. */
 void SuccessMatchState_CreateField(void *arg0) {
     extern void MatchState_CreateCommentary(void *);
-    extern void Match_RefreshPlace(void);
     extern const f32 lbl_1_rodata_25FA8;
     Fade_SetOpacity(1.0f);
     Match_RefreshPlace();
@@ -2013,7 +2008,6 @@ void SuccessMatchState_OpenVersus(u8 *arg0) {
 /* Waits until that screen is still; after playing in the field it goes straight to quick play. */
 void SuccessMatchState_WaitVersus(u8 *arg0) {
     extern s32 SuccessVersus_IsBusy(void *);
-    extern void LoadingSign_Show(s32);
     extern void SuccessMatchState_SetStep(void *, s32);
     extern void SuccessMatchState_NextStep(void *);
     if (SuccessVersus_IsBusy(*(void **)(arg0 + 0x3AAC)) == 0) {

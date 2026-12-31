@@ -6,6 +6,9 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/edge_marks.h"
+#include "game/match/hud/pitch_history.h"
+#include "game/match/hud/replay_overlay.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -76,8 +79,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void PitchHistory_Build(void *);
-extern void *ReplayOverlay_Create(void *, s32, s32);
 extern u8 *gMatch;
 
 #pragma cplusplus on
@@ -444,9 +445,6 @@ extern "C" {
 s32 PitchHistory_GetBallPicture(s32, s32, u8, u8);
 void PitchHistory_CalcPlace(void *, f32 *, f32 *, f32, f32);
 }
-extern "C" void PitchHistory_Collect(u8 *);
-extern "C" void PitchHistory_ShowTurn(u8 *, s32);
-extern "C" void PitchHistory_RefreshZones(u8 *);
 extern u8 *gMatch;
 #pragma push
 #pragma opt_optimizecontrolflow off
@@ -719,8 +717,6 @@ extern "C" void PitchHistory_ShowTurn(u8 *self, s32 idx) {
 #pragma cplusplus reset
 
 #pragma function_align 4
-extern void PitchHistory_Destroy(void);
-extern void PitchHistory_Update(void);
 extern void UpdateTask_End_4B1C(void);
 const f32 lbl_1_rodata_9740[2] = { 5.0f, 0.0f };
 

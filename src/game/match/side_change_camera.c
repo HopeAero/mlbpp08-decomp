@@ -1,6 +1,8 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/match/recorded_camera.h"
+#include "game/match/side_change_camera.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -41,7 +43,6 @@ extern "C" {
 }
 #pragma cplusplus reset
 typedef struct Unk6F388 { s32 a, b, c; } Unk6F388;
-extern void SideChangeCamera_Apply(void *, void *);
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -264,16 +265,13 @@ typedef struct Bits2A8078 {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void SideChangeCamera_Create(u8 *arg0);
 
 extern u8 *gField;
 
 extern void SideChangeCamera_LookAt(u8 *, f32 *);
 
-extern void *RecordedCamera_Destroy(void *, s32);
 extern Unk6F388 __ptmf_null;
 
-extern void *SideChangeCamera_Destroy(void *, s32);
 
 #pragma dont_inline on
 
@@ -804,7 +802,6 @@ void SideChangeCamera_UpdateOrbit(u8 *arg0)
 }
 
 void fn_1_2AD194(void **arg0) {
-    extern void RecordedCamera_Advance(void *);
     RecordedCamera_Advance(*arg0);
 }
 

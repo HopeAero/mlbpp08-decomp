@@ -9,11 +9,13 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/batter_panel.h"
+#include "game/match/hud/pause_menu.h"
+#include "game/match/hud/replay_overlay.h"
+#include "game/match/hud/wind_panel.h"
 
 extern s32 ListCursor_GetIndex(void *);
 
-void *WindPanel_Create(u8 *arg0, s32 arg1);
-extern void WindPanel_Build(void *);
 extern void NumberText_SetValue(s32, s32, s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
 extern void* PauseMenu_Create(void*, int);
@@ -33,7 +35,6 @@ extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 
 extern void *Scene_GetManager(void);
 extern void Scene_RequestChange(void *, s32);
-extern void StepState_Set(void *, s32);
 extern s32 fn_1_20F14(void *);
 extern void CursorFrame_SetStill(void *, s32);
 extern s32 Input_GetControllerType(s32);
@@ -88,7 +89,6 @@ extern s32 fn_1_8B374(void *);
 
 #pragma dont_inline reset
 
-void* Replay_Get(void);
 extern void* gReplay[];
 void fn_800224D4(void *, s32);
 void PauseMenu_Finish(void *arg0);
@@ -182,7 +182,6 @@ void ListCursor_Create(void *);
 void PauseMenu_BuildRemote(void *); void PauseMenu_BuildWatched(void *); void PauseMenu_BuildStamina(void *); void PauseMenu_BuildExhibition(void *);
 void PauseMenu_BuildSeason(u8 *); void PauseMenu_BuildWatchedLeague(u8 *); void PauseMenu_BuildLeague(u8 *); void PauseMenu_BuildPractice(void *); void PauseMenu_BuildHomeRun(void *); void PauseMenu_BuildSuccess(u8 *); void PauseMenu_BuildLife(u8 *);
 extern u8 *gGameState;
-void StepState_Create(void *);
 /* Prepares the menu of the pause with the list of options of the mode. */
 void* PauseMenu_Create(void* self_, int arg1_) {
     s32 MatchSub_SaveBackup();
@@ -439,7 +438,6 @@ extern "C" void PauseMenu_WaitHidden(u8 *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" s32 ListCursor_GetColumn(void *);
-extern "C" s32 HomeRunMode_Restart(...);
 extern "C" s32 Replay_HasRecording(...);
 extern "C" void Window_StartOpening(void *arg0);
 extern "C" u8 PauseMenu_IsFieldingSide(void *);
@@ -651,7 +649,6 @@ void Window_StartOpening(void *arg0) {
 void* Replay_Get(void) { return gReplay[0]; }
 
 #pragma cplusplus on
-extern "C" s32 Window_IsOpen(void *);
 extern "C" void ListCursor_SetIndex(void *, s32);
 /* Waits until the window that asks whether to leave is open, with the cursor on no. */
 extern "C" void PauseMenu_WaitQuestionOpen(void *self) {
@@ -681,7 +678,6 @@ s32 Window_IsOpen(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Window_StartClosing(void *);
 #pragma dont_inline on
 /* Reads the answer to whether to leave the match. */
 extern "C" void PauseMenu_UpdateQuestion(void *self) {
@@ -872,11 +868,6 @@ struct ChoiceScreenC7968 {
 };
 
 extern "C" WidgetC7968 *WindowBox_New(void *, s32);
-extern "C" void Window_SetStyle(void *, s32);
-extern "C" void fn_1_C7D24(void *, s32);
-extern "C" void fn_1_C7D2C(void *, s32);
-extern "C" void fn_1_C7D34(void *, s32);
-extern "C" void fn_1_C7D3C(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void ListCursor_SetOrientation(void *, s32);
 extern "C" void ListCursor_SetCount(void *, s32);

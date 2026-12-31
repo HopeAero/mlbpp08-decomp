@@ -7,6 +7,8 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/hud/batter_panel.h"
 void *fn_1_ABE4C(void *arg0, int arg1);
 #pragma cplusplus on
 struct VTitleA9D48 {
@@ -90,7 +92,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 void Screen_InsertNode(void *, void *, s32);
 typedef struct { u8 b[0xA4]; } A92A4Arg;
 void PitchChart_AttachTo(void *, void *);
-extern void StepState_Set(void *, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -149,8 +150,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-extern s32 fn_1_8B58C(void *);
-extern void StepState_GoToNextPart(s32 *);
 #pragma dont_inline on
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -824,7 +823,6 @@ void ChangeBoard_Update(void *arg0) {
 void fn_1_A9D44(void) {
 }
 
-extern void *TeamCell_CreateOtherIn(void *, s32, s32);
 extern void NumberText_SetAverage(void *, s32, s32);
 extern void NumberText_SetColor(void *, s32);
 extern s32 Player_GetBattingAverage(s32);

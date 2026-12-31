@@ -6,6 +6,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/match/hud/match_title.h"
 #pragma cplusplus on
 class Obj4620C4 { public: virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
 #pragma cplusplus reset
@@ -54,7 +55,6 @@ s32 TeamList_DestroyEnd(s32, int);
 #pragma cplusplus on
 class Obj38BA { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
-extern int fn_1_C4044(void);
 extern void SeasonScreen_Init(void *);
 typedef struct P3ABADC { u32 a:8; u8 b; u16 c; } P3ABADC;
 extern void StandingsEntry_Set(void *, s32, u8);

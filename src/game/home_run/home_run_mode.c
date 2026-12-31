@@ -9,6 +9,9 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/hud/replay_overlay.h"
+#include "game/match/result_scene.h"
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern u32 Node_IsVisible(void *);
@@ -233,8 +236,6 @@ void fn_1_337EC4(void *arg0)
     Sound_PlayMusic(Engine_GetSound(), 0x3C01, 0);
     Screen_SetState(arg0, 5);
 }
-u8 *HomeRunMode_GetRanking(void);
-void *HomeRunMode_GetRankingEntry(s32);
 void Screen_Update();
 u32 Engine_GetFrameCount();
 void Scene_ForgetAfter();
@@ -346,9 +347,7 @@ void fn_1_337F38(u8 *self) {
 extern "C" {
 void Screen_GetLayer(void);
 void Screen_CreatePanel(void);
-void TeamCell_Create(void);
 void NumberText_SetAlign(void);
-void HomeRunMode_GetTeamPicture(void);
 void PlayerPlate_New(void);
 void PlayerPlate_SetBack(void);
 void PlayerPlate_SetName(void);
@@ -356,7 +355,6 @@ void PlayerPlate_SetForm(void);
 void StretchFrame_New(void);
 void StretchFrame_SetPos(void *obj, f32 x, f32 y);
 void StretchFrame_SetInnerSize(void);
-void *HomeRunMode_GetRankingEntry(s32);
 void fn_1_CC724(void);
 void fn_1_E5030(void);
 void Screen_AddHelpButton(void);
@@ -677,8 +675,6 @@ void *fn_1_3392F8(void *__restrict arg0, void *__restrict arg1) {
 #pragma opt_strength_reduction off
 /* Writes this try in a table of records, moving the worse ones down. */
 void HomeRunMode_PlaceRecord(void *arg0, s32 index, s32 type) {
-    extern void *HomeRunMode_GetRankingEntry(s32);
-    extern u8 *HomeRunMode_GetRanking(void);
     u8 *list = 0;
     u8 *p;
     s32 i;
@@ -710,7 +706,6 @@ void HomeRunMode_PlaceRecord(void *arg0, s32 index, s32 type) {
 void HomeRunMode_StoreTry(void)
 {
     extern u8 *gAtBat;
-    extern void *HomeRunMode_GetRankingEntry(s32);
     *(u16 *)((u8 *)HomeRunMode_GetRankingEntry(10) + 0x18) = *(u16 *)(gAtBat + 0x37C0E);
     *((u8 *)HomeRunMode_GetRankingEntry(10) + 0x1A) = *(gAtBat + 0x37C10);
     *(u32 *)((u8 *)HomeRunMode_GetRankingEntry(10) + 0x20) = *HomeRunMode_GetCurrentResult();

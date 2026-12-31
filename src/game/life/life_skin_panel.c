@@ -8,6 +8,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "game/match/hud/pitching_practice_panel.h"
+#include "game/match/hud/runner_boxes.h"
 extern void DayGames_Create(void *);
 extern void *lbl_1_data_13ED28[];
 extern void *Life_GetNewPlayer(void);
@@ -861,7 +863,6 @@ static inline s32 b_4CD708(u8 v) { if (!v) return 0; return 1; }
 
 extern void Camera_SetMode(void *, int);
 extern void *Math_SetVec4(void *, f32, f32, f32);
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern void Camera_SetEye(void *, void *);
 extern void Camera_SetTarget(void *, void *);
 extern void Camera_SetUp(void *, void *);
@@ -891,7 +892,6 @@ extern void Model_SetAccessory2(void *, s32);
 extern void MenuBatterModel_SetBatType(void *, s32);
 extern s32 PackedPlayer_GetBattingSide(void *);
 extern void MenuBatterModel_SetSide(void *, s32);
-extern void *fn_1_B9BD0(void *);
 extern void Anim_StartMotion(void *, s32, s32, s32, s32);
 extern void Anim_UpdateBlend(void *, s32);
 

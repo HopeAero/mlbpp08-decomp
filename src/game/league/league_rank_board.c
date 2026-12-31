@@ -7,11 +7,9 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/match/announcer.h"
+#include "game/match/pitch_result.h"
 extern u32 lbl_1_data_12A150[];
-extern void *StretchBar_New(void *);
-extern void StretchBar_SetAxis(void *, s32);
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
-extern void StretchBar_SetWidth(void *, f32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -604,10 +602,6 @@ class D397EEC { public: virtual ~D397EEC(); };
 #pragma cplusplus reset
 
 extern u32 lbl_1_data_12A150[];
-extern void *StretchBar_New(void *);
-extern void StretchBar_SetAxis(void *, s32);
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
-extern void StretchBar_SetWidth(void *, f32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 
 #pragma use_lmw_stmw on
@@ -975,16 +969,13 @@ extern "C" void *LeagueRankRow_New(s32 arg0) {
 }
 #pragma dont_inline on
 extern "C" {
-void StretchBar_SetAxis(void *, s32); 
-void *StretchBar_New(void *); void StretchBar_LoadPictures(void *, s32, u32, u32, u32); void StretchBar_SetWidth(void *, f32);
 void NumberText_SetAlign(void *, s32); void LeagueRankRow_LoadPalettes(u8 *); 
 void *NumberText_Create(void *, s32, s32); void NumberText_SetSpacing(void *, s32);
 }
 #define P(o) (*(void **)(self + (o)))
 #pragma dont_inline on
 extern "C" {
-void StretchBar_SetAxis(void *, s32); void *Picture_AddFromFile(void *, s32, u32, s32); void *Picture_AddEmpty(void);
-void *StretchBar_New(void *); void StretchBar_LoadPictures(void *, s32, u32, u32, u32); void StretchBar_SetWidth(void *, f32);
+ void *Picture_AddFromFile(void *, s32, u32, s32); void *Picture_AddEmpty(void);
 void NumberText_SetAlign(void *, s32); void LeagueRankRow_LoadPalettes(u8 *); void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void *SeasonTeamCell_New(void *, s32, u8); void *NumberText_Create(void *, s32, s32); void NumberText_SetSpacing(void *, s32);
 }

@@ -4,6 +4,9 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/at_bat/at_bat_input.h"
+#include "game/match/at_bat/cpu_pitch.h"
+#include "game/match/at_bat/pitch.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -817,10 +820,6 @@ void BattingPractice_WaitBeforePitch(void) {
         gAtBat[0x37858]--;
     }
 }
-extern f32 Pitch_GetZoneLeft(void);
-extern f32 Pitch_GetZoneRight(void);
-extern f32 Pitch_GetSlotBreakX(s32);
-extern f32 Pitch_GetSlotBreakY(s32);
 #pragma push
 #pragma fp_contract off
 /* Picks a pitch target inside the selected strike-zone squares using the standard practice box. */
@@ -931,8 +930,6 @@ void fn_1_10C978(void) {
 
 #pragma cplusplus on
 
-extern "C" void CpuPitch_PressButtons(void);
-extern "C" void CpuPitch_UpdateAim(void);
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);

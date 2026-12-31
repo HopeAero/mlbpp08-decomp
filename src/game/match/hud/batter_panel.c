@@ -6,6 +6,7 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/batter_panel.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -62,10 +63,7 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void PositionBadge_SetPosition(void *, void *);
 extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
-void *SkillStrip_Create(void *);
-void SkillStrip_Build(void *, void *);
 void PitchChart_AttachTo(void *, void *);
-extern void StepState_Set(void *, s32);
 extern void SlideGroup_Reset(void *);
 extern void SlideGroup_Add(void *, void *);
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
@@ -116,7 +114,6 @@ extern void *NumberText_Create(void *, s32, s32);
 
 void *BatterPanel_Create(void *, void *, void *);
 void BatterPanel_Build(void *);
-void BatterPanel_SetVisible(void *, void *);
 /* column and row of each digit in its image */
 /* writes the speed of the pitch, without zeros in front, and its unit */
 
@@ -196,7 +193,6 @@ struct Options_8AD48 { u32 pad0 : 13; u32 hideMark : 1; u32 pad14 : 10; u32 anim
 extern "C" void *lbl_1_data_9510[];
 extern "C" u32 lbl_1_bss_78A0;
 extern "C" void *SlideGroup_Create(void *);
-extern "C" void *StepState_Create(void *);
 /* constructor of the board */
 extern "C" void *BatterPanel_Create(void *arg0, void *owner, void *parent) {
     Board_8AD48 *self = (Board_8AD48 *)arg0;
@@ -387,8 +383,6 @@ extern "C" void BatterPanel_UpdateHidden(void *arg0) {
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-extern s32 fn_1_8B58C(void *);
-extern void StepState_GoToNextPart(s32 *);
 #pragma dont_inline on
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -856,7 +850,6 @@ void *SkillStrip_New(void *arg0) {
 }
 
 /* Prepares the empty strip of abilities. */
-void *SkillStrip_Create(void *arg0);
 
 #pragma function_align 4
 #pragma cplusplus on
@@ -874,12 +867,9 @@ extern "C" void UpdateTask_End_4B1C(void);
 #pragma cplusplus reset
 #pragma function_align reset
 
-void *SkillStrip_Create(void *);
-void SkillStrip_Build(void *, void *);
 
 #pragma cplusplus on
 /* hangs the strip from its parent and loads its image */
-extern "C" void SkillStrip_Build(void *arg0, void *parent);
 #pragma cplusplus reset
 
 void *lbl_1_data_9510[7] = {

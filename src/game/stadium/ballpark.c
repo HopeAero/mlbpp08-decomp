@@ -1,6 +1,8 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/system/task.h"
+#include "game/match/field/ball.h"
+#include "game/match/hud/batter_panel.h"
 
 #pragma cplusplus on
 struct VC702330 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual s32 v6C(); };
@@ -67,7 +69,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[2] = a;
     p[3] = b;
 }
-extern void Ball_SetBounceScale(f32, f32);
 extern void Stadium_GetDugoutSpot(void *, int);
 extern void Stadium_Show(void *);
 extern void Stadium_SetVideoBoardParent(void *);
@@ -361,7 +362,6 @@ void Ballpark_Release(void) {
 #pragma cplusplus on
 extern "C" s32 Ballpark_IsReady(void *arg0, void *arg1);
 extern "C" void Stadium_FreeSecondLoad(void *);
-extern "C" void *ScoreCard_New(void *);
 extern "C" s32 ScoreCard_IsLoaded(void *);
 /* Loads the stadium step by step, and removes it when another one is needed. */
 extern "C" void Stadium_UpdateLoader(void *arg0) {
@@ -435,7 +435,6 @@ struct V7020A0Obj {
     virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
     virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54(s32);
 };
-extern "C" void Ball_SetGravityScale(f32);
 extern u8 gGameState[];
 #pragma dont_inline on
 typedef struct { u8 pad[0x3c]; void *x3c; s32 x40; s32 x44; s32 x48; u8 pad4c[4]; u8 x50; } S701FB4;

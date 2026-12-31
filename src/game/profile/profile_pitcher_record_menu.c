@@ -8,6 +8,9 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/announcer.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/pitch_result.h"
 static u32 cellTexts[9] = { 0x4010BF8C, 0x4010BFD4, 0x4010C01C, 0x4010C37C, 0x4010C2EC, 0x4010C334, 0x4010C49C, 0x4010C40C, 0x4010C454 };
 u32 cellFrames_144E1C[3] = { 0x400C1D7C, 0x400C1E80, 0x400C1F84 };
 u32 titleText_144E28 = 0x400005B0;
@@ -45,9 +48,6 @@ struct V518CCC {
     s32 m4370;
 };
 #pragma cplusplus reset
-extern void StretchBar_SetAxis(void *, s32);
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
-extern void StretchBar_SetWidth(void *, f32);
 extern void NumberText_SetValue(void *, u32, s32, s32);
 void MenuScreen_Init(void *);
 void fn_1_E4D1C(void *);
@@ -573,10 +573,8 @@ extern "C" {
 void *Screen_GetLayer(void *, s32);
 void fn_1_71920(void *, void *);
 void TableSlide_SetPart(void *, void *, s32);
-void *StretchBar_New(void *);
 void ProfilePitcherRecordMenu_SetBar(void *, void *, s32, f32);
 void Math_ClearRect(void *);
-void *TeamCell_Create(void *, s32, s32);
 void Picture_Load(void *, s32, u32);
 void Picture_SetData(void *, void *);
 void *NumberText_Create(void *, s32, s32);

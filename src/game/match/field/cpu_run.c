@@ -1,7 +1,10 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "pair.h"
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
+#include "game/match/announcer.h"
+#include "game/match/field/fielder_speed_and_look.h"
+#include "game/match/field/play_calls.h"
+#include "game/match/field/runner.h"
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -110,9 +113,7 @@ extern u8 *gField;
 extern u8 *gMatch;
 extern u8 *gCurrentRunner;
 extern s32 PlayScene_IsRunnerMotionDone(void *, s32);
-extern void Runner_StartCoachGreeting(void);
 extern void PlayScene_IsHomeArrivalDone(void *);
-extern f32 Math_GetDistance(f32, f32, f32, f32);
 /* Index of the first of the four records whose counter has run out, or -1. */
 #pragma push
 #pragma dont_inline off
@@ -183,7 +184,6 @@ typedef struct Unk3DD330 {
 } Unk3DD330;
 /* member-function state constants {0, -1, func} of PlayTask_Create */
 extern Unk3DD330 lbl_1_data_131CD4;
-void *Play_GetScene(void);
 extern float gArmThrowPace[];
 extern __declspec(section ".data") u32 gSeasonFeats;
 
@@ -516,7 +516,6 @@ void* League_GetSaveData(void);
 #pragma pop
 #pragma cplusplus reset
 
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 
 #pragma use_lmw_stmw on
@@ -1046,7 +1045,6 @@ extern float gArmThrowPace[16];
 #pragma opt_common_subs reset
 
 static inline void *fn_1_3D248C_Player(int i) {
-    void *Play_GetScene(void);
     return ((void **)((unsigned char *)Play_GetScene() + 0xf0))[i];
 }
 
@@ -1469,10 +1467,6 @@ typedef struct Rules3EF434 {
 #define ballPlay3EF434 (*(const Play3EF434 *const *)&gField)
 #define ballRunner3EF434 ((Runner3EF434 *)gCurrentRunner)
 u32 Rand_Get(void);
-u8 Math_GetEighthTo(f32, f32, f32, f32);
-f32 Math_GetDistance(f32, f32, f32, f32);
-s32 Runner_IsNextBaseTaken(void);
-s32 Play_IsWithinFrames(s32);
 #pragma dont_inline off
 #pragma inline_depth(8)
 /* every other frame: the buttons that send the runner on */

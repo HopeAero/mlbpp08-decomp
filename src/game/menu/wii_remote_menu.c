@@ -6,6 +6,7 @@
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pitching_practice_panel.h"
 extern void Node3D_Destroy();
 
 extern void Math_ClearVec4(void *);
@@ -731,7 +732,6 @@ void Node3D_SetX(void *, f32);
 void Node3D_SetY(void *, f32);
 void Node3D_SetZ(void *, f32);
 void Node3D_SetIgnoreParent(void *, s32);
-void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 void TexQuad_SetIgnoreParent(void *, s32);
 void TexQuad_SetSize(void *, f32, f32);
 void TexQuad_SetTexelRect(void *, s32, s32, s32, s32);

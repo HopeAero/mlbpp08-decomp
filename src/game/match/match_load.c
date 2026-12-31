@@ -6,8 +6,11 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/game_root.h"
+#include "game/match/match_load.h"
+#include "game/match/state/exhibition_match_state.h"
+#include "game/match/state/match_state.h"
 #pragma dont_reuse_strings on   /* every empty name of the step tables is its own object */
-s32 MatchState_GetPhase(void *arg0);
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -31,9 +34,7 @@ typedef struct SeqSm41D334 {
     s32 mode[3];
 } SeqSm41D334;
 #pragma cplusplus reset
-extern s32 MatchLoad_Get();
 extern s32 Match_IsSuccessMode(void);
-extern u8 *MatchLoad_GetHudFiles(void);
 extern s32 FileLoader_IsLoaded(void *, s32);
 extern s32 FileLoader_AreLoaded(void *, s32);
 extern void FileLoader_RequestList(void *, s32);
@@ -115,7 +116,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 }
 #pragma cplusplus reset
 extern void *gMatchLoad[];
-extern void LoadingSign_Show(s32);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
@@ -165,12 +165,9 @@ struct Outer2ED15C {
 };
 #pragma always_inline reset
 #pragma cplusplus reset
-extern void *MatchCrew_Create(void *);
-extern void *fn_1_2F0A34(void *);
 extern void *lbl_1_data_122EB0[];
 extern void MatchLoad_CreateSteps(s32 *);
 extern void fn_1_3034DC(int *, int);
-extern void MatchFiles_Create(s32 *);
 extern u8 *gMatch;
 extern s32 Match_IsHomeRunMode(void);
 extern s8 Traits_HasSprayHitter(u8 *);
@@ -302,7 +299,6 @@ static inline s32 Digits2E15DC(s32 x) {
 
 #pragma dont_inline reset
 
-extern u8 *MatchLoad_GetHudFiles(void);
 
 #pragma dont_inline on
 
@@ -316,7 +312,6 @@ inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 #pragma dont_inline on
 
 #pragma dont_inline reset
-void *MatchLoad_GetCrew(void *);
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -595,8 +590,6 @@ s32 MatchLoad_GetEnd(void *arg0) {
 }
 
 extern int MatchLoad_DestroySteps(int, int);
-extern void *MatchCrew_Destroy(void *, s32);
-extern void *MatchFiles_Destroy(void *, s32);
 extern void MatchLoad_RunStates(u8 *);
 /* Gives the coaches, umpires and bench players made up for the match. */
 void *MatchLoad_GetCrew(void *arg0) {
@@ -612,7 +605,6 @@ void *MatchLoad_IsOnField(s32 *arg0) {
     return NULL;
 }
 
-extern void *fn_1_2F0A3C(void *);
 /* Tells whether the match is in the quick play screen. */
 void *MatchLoad_IsInQuickPlay(s32 *arg0) {
     void *p = (void *)arg0[0xF];
@@ -669,7 +661,6 @@ extern s32 fn_80020208(void *);
 extern void Sound_LoadGroup(void *, s32);
 extern void fn_1_DA874(void);
 extern BOOL MatchFiles_IsRequested(s32 *);
-extern void MatchFiles_Release(s32 *);
 extern void ModelFiles_ReleaseList(void *, s32);
 extern void MotionFiles_ReleaseForMatchLoad(void *);
 /* One frame of the match loader. */
@@ -713,7 +704,6 @@ extern "C" void MatchLoad_Release(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-void *MatchLoad_CreateNode(void *);
 /* Notes the mode of the match and makes the nodes it hangs from. */
 s32 MatchLoad_Init(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0x38) = arg1;
@@ -803,7 +793,6 @@ void MatchLoad_RunStates(u8 *arg0) {
 void MatchLoad_StartLoading(u8 *arg0) {
     extern void *Scene_GetManager(void);
     extern void fn_1_DA874(void);
-    extern void LoadingSign_Show(s32);
     extern void MatchLoad_NextStep(void *);
     Scene_GetManager();
     fn_1_DA874();
@@ -1189,7 +1178,6 @@ void MatchLoad_CreateMatch(u8 *self) {
     s32 LeagueMatchState_Open();
     s32 SeasonMatchState_Open();
     s32 ExhibitionMatchState_Open();
-    s32 GameRoot_GetWorldLayer();
     s32 i;
     for (i = 0; i < 5; i++) {
         if (*(void **)(self + i * 4 + 0x8a8) == 0) {

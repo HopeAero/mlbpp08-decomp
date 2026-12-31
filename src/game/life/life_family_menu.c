@@ -7,6 +7,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pause_menu.h"
 extern void fn_1_E4D1C(void *);
 #pragma cplusplus on
 class VObjDel41DCBC { public: virtual void v08(s32); };
@@ -623,12 +624,8 @@ extern "C" void LifeFamilyMenu_CalcPlaces(u8 *self)
 void PackedDate_Copy(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 
 extern void ListCursor_SetOrientation(void *, s32);
-extern void fn_1_C7D34(void *, s32);
-extern void fn_1_C7D3C(void *, s32);
 extern void ListCursor_SetCount(void *, s32);
 extern void ListCursor_SetColumns(void *, s32);
-extern void fn_1_C7D24(void *, s32);
-extern void fn_1_C7D2C(void *, s32);
 #pragma scheduling on
 /* Prepares the four choices: the wife's row, the faces, the children's rows and the digits of a date. */
 void LifeFamilyMenu_InitCursors(void *arg0) {

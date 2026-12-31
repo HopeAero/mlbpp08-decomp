@@ -4,6 +4,12 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/demo_task.h"
+#include "game/match/home_run_task.h"
+#include "game/match/hud/pitching_practice_panel.h"
+#include "game/match/match_load.h"
+#include "game/match/match_task.h"
+#include "game/match/practice_task.h"
 
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
@@ -202,7 +208,6 @@ extern void Scene_Destroy(void *, int);
 extern s32 GameRoot_GetScreenLayer(void);
 extern void Camera_SetClearsColor(void *, int);
 extern void Camera_SetClearColor(void *, void *);
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern const f32 lbl_1_rodata_CF50;
 extern const f32 lbl_1_rodata_CF54;
 /* Puts away the scene manager. */
@@ -256,18 +261,11 @@ void LeagueMode_ApplySceneAudio();
 void LeagueMode_Open();
 void LifeMode_Open();
 void SeasonModeTask_Open();
-s32 MatchLoad_Get();
-void DemoTask_New();
 s32 Match_GetGameMode();
 void MatchTask_NewExhibition();
-void MatchTask_NewSeason();
-void MatchTask_NewLife();
-void MatchTask_NewLeague();
 s32 SuccessMatchTask_Get();
 s32 SuccessMatchTask_IsInPreMatchMenu();
 void SuccessMatchTask_StartMatch();
-void PracticeTask_New();
-void HomeRunTask_New();
 void FileList_FreeAll();
 #define I(o) (*(s32 *)(self + (o)))
 static inline void *Call_D9B8C(u8 *self, s32 id) {

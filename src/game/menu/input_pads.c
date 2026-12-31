@@ -5,6 +5,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/match/walked_in_run_scene.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -229,10 +230,6 @@ static inline u8 G4E2A48(u8 *p) { return p[0x57]; }
 #pragma cplusplus on
 class VOwn4E36C8 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14(s32); virtual s32 vf18(s32); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual f32 vf30(s32); };
 extern "C" {
-s32 fn_1_4E3468(u32);
-s32 fn_1_4E3500(u32);
-s32 fn_1_4E3598(u32);
-s32 fn_1_4E3630(u32);
 }
 typedef s32 (*Fn4E36C8)(u32);
 extern Fn4E36C8 lbl_1_data_141758[4] ;

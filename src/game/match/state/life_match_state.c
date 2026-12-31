@@ -5,6 +5,20 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/at_bat/at_bat_calls.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/celebration.h"
+#include "game/match/field/play.h"
+#include "game/match/field/play_result.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/edge_marks.h"
+#include "game/match/hud/pause_menu.h"
+#include "game/match/lineup_sort.h"
+#include "game/match/match_setup.h"
+#include "game/match/menu/match_sub_menu.h"
+#include "game/match/state/exhibition_match_state.h"
+#include "game/match/state/league_match_state.h"
+#include "game/match/state/life_match_state.h"
 #pragma dont_reuse_strings on
 u8 lbl_1_data_122ED0[36] = {
     0x0, 0x0, 0x0, 0x84, 0x0, 0x0, 0x2, 0x19, 0x0, 0x0, 0x8, 0x4f,
@@ -13,7 +27,6 @@ u8 lbl_1_data_122ED0[36] = {
 };
 void MatchState_ReleaseClubData(void);
 void MatchState_RequestBallpark(void);
-void Season_GetPlayStyle(void);
 s32 MatchState_GetPhase(void *arg0);
 
 typedef struct { s32 a, b, c; } Src302304;
@@ -143,20 +156,14 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 void Uniform_BuildForMatch(void);
 void MatchState_SetBallparkTime(void);
 void LifeMatchState_SetLevelStep(s32 *, s32, s32);
-extern void LoadingSign_Show(s32);
 extern const s32 lbl_1_rodata_25F78[];
 extern void Fade_SetOpacity(f32);
 extern void *fn_1_506554(s32, void *, void *, s32);
 void LifeMatchState_SetStep(s32 *p, s32 val);
 void MatchState_SetPhase(void *, s32);
 extern int Life_IsDebutDay(void);
-extern int Injury_HasPending(void);
-extern void Injury_MarkAllPending(void);
-extern void Injury_ResolvePending(void);
 extern void MatchState_ChooseAfterMatch(void *);
-extern u32 QuickPlay_GetAskedScreen(u8 *);
 extern void QuickPlayScreen_ReleaseFiles(void *);
-extern void MatchSub_SaveBackup(void);
 extern void Scene_RequestChange(void *, u32);
 extern void *CommentaryTask_Get(void);
 extern void Sound_Post(int);
@@ -165,18 +172,13 @@ extern void CommentaryTask_AskReset(void *);
 extern void CommentaryTask_StartConditions(void *);
 extern void MatchState_ResetForReturn(void *);
 void *Stadium_Get(void);
-extern void *Replay_Get(void);
 extern void Fade_CoverWith(int, int, int, int);
-extern void Match_RequestHudFiles();
 s32 Fade_IsRunning(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
-extern void *AtBatScene_Get(void);
 extern void QuickPlayScreen_StartLoading(void *);
 extern s32 fn_1_506668(void *);
-extern void PlayTask_Close(void);
-extern void AtBat_CloseScene(void);
 extern void CommentaryTask_CallMatchOver(void *);
 extern void Announcer_CallMatchEnd(void *);
 extern __declspec(section ".data") u32 lbl_1_bss_11F30;
@@ -565,8 +567,6 @@ void MatchState_EnterPause(void *, s32);
 
 void MatchState_Destroy(void *, s32);
 void Match_CopyTeamsToLineups(void);
-void MatchCrew_Generate(s32);
-void MatchState_SetPlayedWhole(u8);
 void MatchState_CreateCommentary(void *);
 void MatchState_ResetForStart(void *);
 
@@ -586,13 +586,8 @@ void MatchState_ResetForStart(void *);
 
 extern void MatchState_EnterHandOver(void *, s32);
 
-extern s32 QuickPlay_IsScreenOver(void *);
-extern s32 QuickPlay_WantsField(void *);
-extern s32 QuickPlay_WantsScreen(u8 *);
 
 extern s32 Scene_IsMatchBack();
-extern void Match_RefreshFielders(void);
-extern void LineupChange_Resolve(void *);
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
@@ -915,7 +910,6 @@ extern "C" void LifeMatchState_ChooseStart(u8 *arg0) {
     }
 }
 #pragma cplusplus reset
-void* fn_1_3041EC(void);
 extern u32 fn_1_3041E0(void*);
 /* Tells how the user chose to play his matches: in the field or in quick play. */
 void Season_GetPlayStyle(void) { fn_1_3041E0(fn_1_3041EC()); }
@@ -926,7 +920,6 @@ extern void *fn_1_B1990(void);
 extern void MatchState_CreateStadium(void *);
 extern void MatchState_CreateClubData(void *);
 extern void LifeMatchState_NextStep(void *);
-extern void fn_1_304370(void);
 extern u8 *gMiniMatch;
 extern u32 lbl_1_bss_7900;
 extern u32 lbl_1_bss_7904;
@@ -1936,9 +1929,6 @@ void LifeMatchState_CloseMatchViews(u8 *arg0)
 {
     extern u8 *gMatch;
     extern void MatchState_ReleaseReplay(void);
-    extern void AtBat_CloseScene(void);
-    extern void PlayTask_Close(void);
-    extern void *AtBatScene_Get(void);
     extern void *Play_GetScene(void);
     extern void Ballpark_ShowFinalScore(void);
     if (Fade_IsRunning() == 0) {
@@ -1960,8 +1950,6 @@ void LifeMatchState_CloseMatchViews(u8 *arg0)
     }
 }
 
-void *Celebration_Get(void);
-s32 Celebration_IsLoaded(u8 *arg0);
 /* Opens the celebration of the title (MLB Life). */
 void LifeMatchState_OpenCelebration(u8 *arg0)
 {
@@ -1983,18 +1971,10 @@ s32 Celebration_IsLoaded(u8 *arg0)
 {
     return *(s32 *)(arg0 + 0x1A10) >= 1;
 }
-void* Celebration_Get(void);
-void fn_1_306200(u8 *arg0, s32 arg1);
-void fn_1_306208(u8 *arg0, s32 arg1);
-void fn_1_306210(u8 *arg0, s32 arg1);
 void LifeMatchState_NextStep(void *arg0);
 s32 Season_GetYearIndex();
 typedef struct { f32 x; f32 y; } V306014;
 V306014 Ballpark_GetDugoutSpot();
-void Celebration_SetTeam();
-void Celebration_SetTitle();
-void Celebration_SetLastPitcher();
-void Celebration_Start();
 void Fade_UncoverFrom();
 #pragma opt_optimizecontrolflow off
 /* Tells the celebration who won, which title and which year, and starts it (MLB Life). */
@@ -2056,7 +2036,6 @@ done:
 }
 #pragma opt_optimizecontrolflow reset
 
-void* Celebration_Get(void);
 extern void* lbl_1_bss_259B8[];
 /* Gives the celebration of a title. */
 void* Celebration_Get(void) { return lbl_1_bss_259B8[0]; }

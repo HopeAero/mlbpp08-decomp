@@ -8,6 +8,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/match/state/life_match_state.h"
 
 extern void *TeamNews_Init(u8 *);
 extern void *SeasonFeats_Init(u8 *);
@@ -1023,7 +1024,6 @@ void SeasonOptions_WriteReplayAmountField(void *arg0, int arg1) {
     ((Bits4E0234 *)arg0)->unk0_7 = arg1;
 }
 
-void* fn_1_3041EC(void);
 extern void Season_WritePlayStyleField(void*, int);
 void Season_SetPlayStyle(int arg0) { Season_WritePlayStyleField(fn_1_3041EC(), arg0); }
 

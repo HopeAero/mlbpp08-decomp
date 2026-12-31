@@ -6,6 +6,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/match/cpu_sub.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -894,7 +895,6 @@ void Pane_SetPos(void *, void *);
 void QuickLifePanel_BuildStadium(u8 *);
 void Math_ClearVec4(void *);
 s32 Match_IsFirstTeamHome(void);
-void *TeamLogo_CreateOtherIn(void *);
 void TeamLogo_SetKind(void *, s32);
 void SeasonTeamLogo_SetMatchTeam(void *, void *);
 void *PlayerPlate_New(void *, s32);

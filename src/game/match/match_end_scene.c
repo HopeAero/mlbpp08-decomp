@@ -3,6 +3,13 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/field/runner.h"
+#include "game/match/hud/score_card.h"
+#include "game/match/match_end_camera.h"
+#include "game/match/match_end_scene.h"
+#include "game/match/match_load.h"
+#include "game/match/scene_man.h"
+#include "game/match/scene_party.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -17,7 +24,6 @@ typedef void (Base302304::*BaseFn302304)();
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern s32 MatchLoad_Get();
 #pragma cplusplus on
 struct VObj2F4F00 {
     virtual void v08();
@@ -34,7 +40,6 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
 extern double atan2(double, double);
 
 extern void *Ballpark_GetStadium(void);
-extern void *MatchEndCamera_Destroy(void *, s32);
 extern void ModelSet_Destroy(void *, s32);
 extern void FieldScene_RequestFiles(void *);
 extern void FileList_AddFile(void *, int);
@@ -282,11 +287,9 @@ extern void* gCutIn[];
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-extern void *MatchEndScene_New(void *, s32);
 
 #pragma dont_inline reset
 
-void MatchEndScene_Delete(void);
 
 extern void* gMatchEndScene[];
 
@@ -314,7 +317,6 @@ inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 #pragma dont_inline on
 
 #pragma dont_inline reset
-void *MatchLoad_GetCrew(void *);
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -873,9 +875,6 @@ static inline void CopySortEntry(SortEntry *dst, const SortEntry *src) {
 #pragma use_lmw_stmw reset
 
 extern void *gScoreCard[];
-extern void *SceneMan_Destroy(void *, s32);
-extern void *SceneParty_Destroy(void *, s32);
-extern void ScoreCard_FreeParts(void *);
 extern void FieldScene_Release(void *);
 
 #pragma cplusplus on
@@ -1060,7 +1059,6 @@ void MatchEndScene_Delete(void) {
 }
 extern void *lbl_1_data_1256C8[16];
 #pragma cplusplus on
-extern "C" void *MatchEndCamera_Create(void *);
 #pragma ppc_iro_level 1
 #pragma opt_optimizecontrolflow off
 /* chooses the scene from what has just happened */
@@ -1191,7 +1189,6 @@ void MatchEndScene_WaitFiles(u8 *arg0) {
 void MatchEndScene_Build(u8 *p) {
     void Stadium_SetCrowdLevel(void *, s32);
     void *SceneParty_Create(void *arg0);
-    s32 MatchEndCamera_StartShot(u8 *self, s32 idx);
     extern void ModelSet_Init(void *, s32, s32);
     extern void Hud_StartRunsCard(void);
     extern void Announcer_CallRunsCard(void *);
@@ -1243,9 +1240,6 @@ extern "C" void Camera_SaveProjection(void *);
 extern "C" Spot31D Ballpark_GetDugoutSpot(void *, s32);
 extern "C" void CameraDirector_UseCamera(void *, void *);
 extern "C" void *Scene_GetCamera(void *, s32);
-extern "C" s32 MatchEndCamera_IsPlaying(u8 *);
-extern "C" s32 SceneParty_Update(u8 *);
-extern "C" s32 MatchEndCamera_StartShot(u8 *, s32);
 extern "C" void MatchEndCamera_Apply(f32 *, f32 *);
 extern "C" s32 ScoreCard_IsLoaded(void *);
 extern "C" void ScoreCard_Start(void *, s32, s32);
@@ -1403,7 +1397,6 @@ extern "C" void MatchEndScene_PlaceMeeting(Scene31D *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void Bases_PlaceRunners(void);
 extern "C" Actor31D *SceneMan_Create(void *);
 extern "C" void SceneMan_CreateModel(Actor31D *, void *, s32);
 extern "C" s32 SceneMan_SetupMember(Actor31D *, s32, void *, s32);

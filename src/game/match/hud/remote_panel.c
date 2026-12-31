@@ -6,6 +6,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/at_bat/bat.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -58,7 +59,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 }
 #pragma cplusplus reset
 extern u8 *gAtBat;
-extern s32 Pitch_GetInsideOutside(void);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern u8 *gMatch;
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -889,7 +889,6 @@ extern "C" void RemotePanel_Build(void *arg0, void *parent) {
 extern u8 *gMatch;
 extern u8 *gGameState;
 extern u8 *gAtBat;
-extern "C" s32 Pitch_GetInsideOutside(void);
 /* Tells for a second whether the swing with the Remote was early or late, in six words. */
 extern "C" void RemotePanel_ShowSwingTiming(u8 *self) {
     s16 *p;

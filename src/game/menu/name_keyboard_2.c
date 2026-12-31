@@ -6,6 +6,7 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/game_root.h"
 
 #pragma cplusplus on
 class VObjC0_22 {
@@ -421,7 +422,6 @@ void Screen_Update(void) {
 }
 
 #pragma cplusplus on
-extern "C" void *GameRoot_GetScreenLayer(void);
 extern "C" void *Math_SetVec4(void *, f32, f32, f32);
 extern "C" void Camera_SetLookAt(void *, void *, void *, void *);
 extern "C" void Camera_SetFov(void *, f32);

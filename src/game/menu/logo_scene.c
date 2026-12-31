@@ -6,6 +6,9 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "FCE6CWidget.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/hud/batter_panel.h"
+#include "game/match/recorded_camera.h"
 extern int Screen_SetState();
 #pragma cplusplus on
 struct VDelObj75CB {
@@ -18,10 +21,6 @@ struct VDelObj75CB {
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -88,8 +87,6 @@ extern const s32 lbl_1_rodata_46488[];
 void Scene_SetFiles(void *, void *, s32);
 extern void *LogoScene_Create(void *);
 extern void BootScene_Destroy(void *);
-extern void StepState_Create(void *);
-extern void StepState_Set(void *, s32);
 extern void *lbl_1_data_1679E0[];
 void BootScene_DestroyThunk(void *arg0) {
     BootScene_Destroy((u8 *)arg0 - 0x48);
@@ -109,8 +106,6 @@ void *LogoScene_New(void *arg0) {
 
 void *LogoScene_Create(void *arg0) {
     extern void *ScreenBase_Create(void *);
-    extern void StepState_Create(void *);
-    extern void StepState_Set(void *, s32);
     extern void *lbl_1_data_1679E0[];
     u8 *p = arg0;
     ScreenBase_Create(p);

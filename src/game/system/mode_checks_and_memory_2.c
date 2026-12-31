@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/field/fielder_speed_and_look.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState lbl_1_bss_EAE0;
 #define MS_I (lbl_1_bss_EAE0.i)
@@ -82,7 +83,6 @@ typedef struct Unk28FA58 {
 int Match_IsSeasonMode(void);
 int Match_IsLeagueMode(void);
 int QuickPlay_IsShown(void);
-extern f32 Math_GetDistance(f32, f32, f32, f32);
 extern u8 *gMiniMatch;
 extern u8 *gMatch;
 
@@ -421,7 +421,6 @@ extern void ReplayCamera_RunShots(void *);
 extern void Replay_GetManPlace(void *, void *);
 extern void Replay_GetObjectPlace(void *, void *);
 extern s32 fn_1_295210(f32 *, s8);
-extern f32 Math_GetDistance(f32, f32, f32, f32);
 extern void Camera_SetFov(void *, f32);
 extern void Camera_SetEye(void *, void *);
 extern void Camera_SetTarget(void *, void *);

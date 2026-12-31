@@ -7,6 +7,8 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/game_root.h"
+#include "game/match/menu/match_sub_menu.h"
 
 extern void *OffenseRowList_Destroy(void *, s32);
 extern void Slide_Destroy(void *, s32);
@@ -415,8 +417,6 @@ extern "C" void OffenseSubMenu_LoadFiles(void *arg0) {
 #pragma cplusplus reset
 
 void Screen_StartBuild(void);
-s32 LoadingSign_IsMade(void);
-void LoadingSign_Show(s32);
 /* Starts building a batting substitution screen and hides the loading icon. */
 void OffenseSubMenu_StartBuild(void) {
     Screen_StartBuild();
@@ -753,7 +753,6 @@ struct Obj2514C4 {
     virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void *vfC4();
 };
-extern "C" void MatchSub_FadeIfLeaving(void *);
 /* Starts a screen fade when exiting a batting substitution screen back to the match. */
 extern "C" void OffenseSubMenu_OnLeave(Obj2514C4 *arg0) {
     MatchSub_FadeIfLeaving(arg0->vfC4());
@@ -905,9 +904,6 @@ s32 fn_1_25192C(void) { return 0; }
 
 /* Validates batter and runner eligibility and commits the batting team's pitcher flag before leaving. */
 s32 OffenseSubMenu_CanLeave(void) {
-    s32 MatchSub_ValidateBatter(void);
-    s32 MatchSub_ValidateRunners(void);
-    void MatchSub_ApplyBattingPitcher(void);
     if (MatchSub_ValidateBatter() != 0 && MatchSub_ValidateRunners() != 0 && MatchSub_CheckExtraValid() != 0) {
         MatchSub_ApplyBattingPitcher();
         return 1;

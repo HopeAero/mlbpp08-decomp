@@ -3,6 +3,8 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/match/hud/milestone_panel.h"
+#include "game/match/hud/pause_stats.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -2096,7 +2098,6 @@ void Record_CalcSeasonPitching(s32 arg0, void *arg1, void *arg2) {
 }
 
 #pragma opt_common_subs reset
-void* Player_GetCareerStats(void);
 unsigned int fn_1_61CDB4(void* arg0);
 unsigned int fn_1_61CD8C(void) {
     return fn_1_61CDB4((char*)Player_GetCareerStats() + 0x1c);
@@ -4720,7 +4721,6 @@ extern void fn_1_590500(void);
 extern void Player_GetSeasonWins(void);
 extern void Player_GetSeasonLosses(void);
 extern void Player_CalcSeasonWinRate(void);
-extern void Player_GetSeasonEra(void);
 extern void Player_GetSeasonStrikeouts(void);
 extern void Player_GetSeasonSaves(void);
 extern void Player_GetSeasonHitsAllowed(void);
@@ -4766,7 +4766,6 @@ extern void Player_GetCareerWins(void);
 extern void Player_GetCareerLosses(void);
 extern void Player_CalcCareerWinRate(void);
 extern void Player_CalcCareerEra(void);
-extern void Player_GetCareerStrikeouts(void);
 extern void Player_GetCareerSaves(void);
 extern void Player_GetCareerHitsAllowed(void);
 extern void Player_GetCareerHomeRunsAllowed(void);

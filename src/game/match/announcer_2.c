@@ -5,6 +5,7 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/announcer.h"
 extern void *memset(void *, int, u32);
 extern void StretchBar_SetPictures(void *, void *, void *, void *);
 typedef struct {
@@ -399,7 +400,6 @@ extern "C" s32 StretchBar_Init(u8 *arg0) {
 }
 
 #pragma cplusplus reset
-void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 #pragma use_lmw_stmw on
 void StretchBar_LoadPictures(void *arg0, s32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     void *a = Picture_ResolveData(arg1, arg2);
@@ -408,7 +408,6 @@ void StretchBar_LoadPictures(void *arg0, s32 arg1, u32 arg2, u32 arg3, u32 arg4)
     StretchBar_SetPictures(arg0, a, b, c);
 }
 
-void StretchBar_Layout(void *);
 void StretchBar_SetPictures(void *arg0, void *arg1, void *arg2, void *arg3) {
     Surf2354D4Obj *obj = (Surf2354D4Obj *)arg0;
     Surf2354D4Res *src = (Surf2354D4Res *)arg1;
@@ -469,7 +468,6 @@ void StretchBar_SetPalette(u8 *arg0, s32 arg1, s32 arg2) {
     *(void **)(arg0 + 0x134) = arg0 + 0x13C;
 }
 
-extern void StretchBar_Layout(void *);
 void StretchBar_SetWidth(void *arg0, f32 arg1) {
     f32 t = M2C_FIELD(arg0, f32 *, 0x140);
     t += M2C_FIELD(arg0, f32 *, 0x148);

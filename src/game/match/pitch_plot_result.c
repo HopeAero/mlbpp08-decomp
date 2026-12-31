@@ -10,6 +10,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/pitch_zone_result.h"
+#include "game/match/pitching_box_score.h"
 #pragma cplusplus on
 class Item1AC33C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
 #pragma cplusplus reset
@@ -146,7 +148,6 @@ extern s32 Scene_GetPrevious(void);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void NumberText_SetColor(void *, s32);
 extern "C" void *NumberText_Create(void *, s32, s32);
-extern "C" void *PitchResult_GetPartsPane(void *arg0);
 #pragma ppc_iro_level 1
 struct Vec1A6BBC { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" void PitchResult_BuildParts(void *);
@@ -1132,7 +1133,6 @@ struct S1A9D58 { u8 pad0[0x3240]; O1A9D58 obj[2]; u8 gfx[0x100]; void *h; };
 struct D1A9D58 { u32 v[2]; };
 extern "C" void Screen_AddHelpButtonPicture(void *, s32, s32);
 extern "C" void Screen_AddHelpLabel(void *, s32, s32, s32);
-extern "C" void *PitchResult_GetPartsPane(void *);
 extern "C" void PitchPlotResult_BuildTypeTable(void *);
 extern "C" void PitchPlotResult_BuildReplayPanel(void *);
 extern "C" void PitchPlotResult_BuildMarks(u8 *);
@@ -1227,7 +1227,6 @@ void PitchPlotResult_FillTeamTypes(void * arg0_) {
 #pragma dont_inline reset
 
 extern void Layout_LoadPoint(void *, s32, void *);
-extern void *PitchResult_GetPartsPane(void *);
 extern void *PitchTypeTable_New();
 extern void Math_ClearVec4(void *);
 void PitchTypeRow_ShowType(void *arg0, int arg1) {
@@ -1327,7 +1326,6 @@ extern void PitchPlotResult_CalcMarkPlace(void *arg0, f32 *outX, f32 *outY, f32 
 #pragma cplusplus on
 struct VS1AA4AC { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void p15(); virtual void p16(); virtual void p17(); virtual void p18(); virtual void p19(); virtual void p20(); virtual void p21(); virtual void p22(); virtual void p23(); virtual void p24(); virtual void p25(); virtual void p26(); virtual void p27(); virtual void p28(); virtual void p29(); virtual void p30(); virtual void p31(); virtual void p32(); virtual void p33(); virtual void p34(); virtual void p35(); virtual void p36(); virtual void p37(); virtual void p38(); virtual void p39(); virtual void p40(); virtual void p41(); virtual void p42(); virtual void p43(); virtual void p44(); virtual void p45(); virtual void p46(); virtual void p47(); virtual void p48(); virtual void p49(); virtual void p50(); virtual void p51(); virtual void p52(); virtual s32 vDC(); };
 struct VW1AA4AC { virtual void p0(); virtual void p1(); virtual void v10(s32); };
-extern "C" void *PitchResult_GetPartsPane(void *arg0);
 extern "C" void *PitchMark_New(void *arg0, s32 arg1, s32 arg2);
 extern "C" void PitchMark_KeepPlace(void *arg0, f32 arg1, f32 arg2);
 extern "C" s32 Match_GetSide(s32);
@@ -1583,7 +1581,6 @@ extern "C" void ResultScreen_BuildTeamCell(void *arg0) {
 }
 #pragma cplusplus reset
 
-void *PitchingBoxScore_Create(void *);
 void *PitchingBoxScore_New(void *arg0) {
     void *obj = Memory_New(0x43C0);
     if (obj != 0) {

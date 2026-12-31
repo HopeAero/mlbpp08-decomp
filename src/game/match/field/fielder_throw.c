@@ -2,11 +2,16 @@
 #include "common.h"
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
-s32 Fielder_TagRunnersMidMotion(void);
+#include "game/match/field/ball.h"
+#include "game/match/field/fielder.h"
+#include "game/match/field/fielder_catch.h"
+#include "game/match/field/fielder_chase.h"
+#include "game/match/field/fielder_motion.h"
+#include "game/match/field/fielder_ready.h"
+#include "game/match/field/fielder_speed_and_look.h"
+#include "game/match/field/play.h"
+#include "game/match/field/play_scene.h"
 extern void PlayCamera_RequestShot(void *, s32);
-s32 Fielder_FallWhileMoving(void);
-extern void fn_1_348228(u8 arg0);
-extern void Fielder_StartRunMotion(s32 arg0);
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
@@ -19,29 +24,12 @@ static inline s32 fn_1_368894_chk(s32 i) {
     return M2C_FIELD((u8 *)gField + i * 0xAC, s16 *, 0x2262) & 0x8000;
 }
 extern void *gCurrentFielder;
-extern u32 Math_GetDirTo(f32, f32, f32, f32);
-extern void Fielder_PlayEarlyMediumThrowMotion(u8);
 extern void Fielder_SetHeadDir(u8, u16);
 extern void Fielder_SetDir(u8, u16);
-extern void Fielder_ThrowAlongArrival(u8);
-extern void Fielder_PlayDoublePlayThrowMotion(u8);
-extern void Fielder_PlayJumpThrowArmSideMotion(u8);
-extern void Fielder_PlayLongThrowMotion(u8);
-extern void Fielder_PlayGroundTossAheadMotion(u8);
-extern void Fielder_PlayGroundTossArmSideMotion(u8);
 extern const f32 gLegSpeeds[];
 extern void (*gThrowEndFuncs[])(void);
 extern s16 Math_WrapWholeDegrees(s16);
-extern u8 Play_IsFielderMotionDone(u8);
-extern int Fielder_IsThrowReleased(u8);
-extern void Fielder_LeaveBaseAfterThrow(void);
-extern void Fielder_UpdateBaseContact(void);
-extern void Fielder_StandStill(void);
-extern void Fielder_TurnAfterThrowMotion(s32);
 extern s32 Rand_Range(s32);
-extern void Fielder_StartReceiveThrow(void);
-extern f32 Math_GetDistance(f32, f32, f32, f32);
-extern void Ball_Hide(void);
 extern void *gMatch;
 static inline s32 fn_1_339F08_noFlags(void) {
     u8 *p = (u8 *)gMatch;
@@ -50,16 +38,9 @@ static inline s32 fn_1_339F08_noFlags(void) {
     }
     return 0;
 }
-extern void Fielder_Move(u8);
 extern void (*gThrowMotionFuncs[])(void);
 extern void *gThrowStepDust[];
-extern void Fielder_UpdateSpeedLevel(u8);
-extern void Ball_ThrowToBase(u8);
-extern void Ball_ThrowIntoStands(u8);
-extern u8 Fielder_StepStandsThrowPose(s32);
 extern void Input_StartRumble(s32, s32, s32, s32);
-extern void Fielder_SetStep(s32);
-extern void Fielder_StandWithBall(void);
 extern f32 gBasePositions[];
 extern void Fielder_SetSpeedAhead(u8);
 typedef struct { f32 x, y; } V2_36C4FC;
@@ -171,7 +152,6 @@ extern u8 *gAtBat;
 
 #pragma dont_inline reset
 
-extern void Fielder_WatchBall(void);
 extern void CommentaryTask_CallBobbledBall(void);
 
 #pragma dont_inline reset
@@ -184,7 +164,6 @@ extern void CommentaryTask_CallBobbledBall(void);
 
 static inline void tryStart353834(void *owner) {
     s32 Ball_GetBaseDistanceLevel(u8);
-    extern f32 Defense_GetThrowRatioLimit();
     extern void CommentaryTask_CallMisplay(void *);
     u8 *p;
     s32 r;
@@ -232,7 +211,6 @@ static inline void setWait(WaitTable waits) {
     M2C_FIELD(gCurrentFielder, u16 *, 0x48) = waits.frames[M2C_FIELD(gCurrentFielder, u8 *, 0x58)];
 }
 
-extern f32 Defense_GetThrowRatioLimit();
 
 #pragma dont_inline off
 
@@ -250,7 +228,6 @@ extern f32 Defense_GetThrowRatioLimit();
 
 #pragma ppc_iro_level reset
 
-void Fielder_NextStep(void);
 
 #pragma ppc_iro_level 0
 #pragma optimization_level 3
@@ -266,7 +243,6 @@ static inline s16 allRunnerFlags(void) {
 
 /* Fielder_HasTagPlay for the current side and its base field. */
 static inline s32 checkCurrentSide(void) {
-    s32 Fielder_HasTagPlay(s32, s8);
     u8 *p = (u8 *)gField;
     return Fielder_HasTagPlay(p[0x31FC], M2C_FIELD(p + p[0x31FC] * 0x150, s8 *, 0x2F3));
 }
@@ -299,7 +275,6 @@ static inline s32 checkCurrentSide(void) {
 
 #pragma opt_propagation reset
 
-extern void Fielder_SetState(s32, s32);
 
 #pragma opt_propagation off
 
@@ -684,7 +659,6 @@ void (*gThrowPrepareFuncs[37])(void) = {
 /* The frame before a throw: prepares it by its kind and sets where he faces. */
 void Fielder_PrepareThrow(void) {
     void *control;
-    extern void Fielder_NextState(void);
     extern void Fielder_ResetThrowStepDust(u8);
 
     Fielder_FallWhileMoving();
@@ -749,7 +723,6 @@ void Fielder_PrepareThrow(void) {
     }
 }
 
-extern void Fielder_StopToThrow();
 
 void fn_1_36B2E0(void) {
 }
@@ -891,9 +864,7 @@ void fn_1_36B56C(void) {
 void fn_1_36B570(void) {
 }
 
-extern s32 Fielder_FallWhileMoving(void);
 extern void (*gThrowStepFuncs[])(void);
-extern void Fielder_PlayBaseSlideMotion(s32 arg0);
 void fn_1_36B574(void) {
 }
 
@@ -979,7 +950,6 @@ void Fielder_StartCarryBall(void) {
 }
 #pragma dont_inline reset
 
-extern void *Fielder_PlayShortTossMotion(u8);
 /* The fielder starts a short toss. */
 void Fielder_StartShortToss(void) {
     Fielder_StopToThrow(Fielder_PlayShortTossMotion(M2C_FIELD(gField, u8 *, 0x31FC)));
@@ -990,8 +960,6 @@ void Fielder_StartShortThrow(void) {
     Fielder_PlayShortThrowMotion(M2C_FIELD(gField, u8 *, 0x31FC));
     Fielder_StopToThrow();
 }
-void Fielder_PlayMediumThrowMotion(u8);
-void Catcher_PlaySignatureThrow(u8);
 static inline s32 Is36B78C(void) {
     u8 *t = *(u8 **)((u8 *)gCurrentFielder + 4);
     s32 r = 0;
@@ -1027,7 +995,6 @@ void Fielder_StartLongThrow(void) {
     Fielder_StopToThrow();
 }
 
-extern void Fielder_PlayDeepThrowMotion(u8);
 /* The fielder starts the longest throw. */
 void Fielder_StartDeepThrow(void) {
     M2C_FIELD(gCurrentFielder, u16 *, 0x46) = 10;
@@ -1040,9 +1007,7 @@ void Fielder_StartDeepThrow(void) {
 }
 
 extern void Fielder_PlayGroundThrowMotion(u8, s32);
-extern void Fielder_ThrowAlongRun(u8);
 extern void Fielder_PlayRunningFlipMotion(u8);
-extern void Fielder_PlayChargingThrowMotion(u8);
 static inline void Set1364C_B0(f32 x, f32 y) {
     M2C_FIELD(gCurrentFielder, f32 *, 0xB0) = x;
     M2C_FIELD(gCurrentFielder, f32 *, 0xB4) = y;
@@ -1090,7 +1055,6 @@ void Fielder_StartJumpThrowArmSide(void) {
     Fielder_PlayJumpThrowArmSideMotion(M2C_FIELD(gField, u8 *, 0x31FC));
 }
 
-extern void Fielder_PlayJumpThrowGloveSideMotion(u8);
 /* The fielder starts a jump throw to the side of his glove. */
 void Fielder_StartJumpThrowGloveSide(void) {
     Fielder_ThrowAlongRun(M2C_FIELD(gField, u8 *, 0x31FC));
@@ -1114,7 +1078,6 @@ void Fielder_StartThrowOverRunner(void) {
     Fielder_PlayThrowOverRunnerMotion(M2C_FIELD(gField, u8 *, 0x31FC));
 }
 
-extern void Fielder_PlaySpinThrowMotion(u8);
 /* The fielder starts a throw to first after turning round on the run. */
 void Fielder_StartSpinThrow(void) {
     Fielder_ThrowAlongRun(M2C_FIELD(gField, u8 *, 0x31FC));
@@ -1176,7 +1139,6 @@ void Fielder_StartTurningThrow(void) {
     Fielder_StopToThrow();
 }
 
-extern void Fielder_NextStep(void);
 extern void CommentaryTask_CallThrow(void *);
 extern s32 Fielder_IsInQuickThrowStep(u8);
 extern void *fn_1_348348(u8);
@@ -1252,7 +1214,6 @@ void Fielder_StartGoldGloveTakeoutThrow(void) {
 
 /* The fielder starts the throw of a man at second while a runner slides hard at him. */
 void Fielder_StartTakeoutThrow(void) {
-    extern void Fielder_ThrowAlongRun(u8);
     extern void Fielder_PlayTakeoutThrowMotion(u8);
     if (M2C_FIELD(gField, u8 *, 0x31FC) == 3) {
         M2C_FIELD(gCurrentFielder, f32 *, 0xB0) = -0.05f;
@@ -1389,8 +1350,6 @@ void Fielder_SlideAtThrowTarget(void) {
 #pragma opt_common_subs reset
 /* The fielder runs with the ball to the base, or to the relay man, and stops there. */
 void Fielder_UpdateCarryBall(void) {
-    void Fielder_MoveThroughWalls(s32 arg0);
-    extern int Fielder_UpdateRunMotion();
     u8 *g;
     Fielder_RunAtThrowTarget();
     Fielder_UpdateBaseContact();
@@ -1495,7 +1454,6 @@ void Fielder_UpdateStandsThrow(void) {
     }
 }
 
-extern void Ball_TossAfterLastOut(u8);
 /* One frame of the toss of the last ball to the first base coach: the ball leaves the hand at its moment. */
 void Fielder_UpdateCoachToss(void) {
     if (M2C_FIELD(gCurrentFielder, f32 *, 0x8C) >= 20.0f) {
@@ -2069,7 +2027,6 @@ void Fielder_UpdateThrowAfterLunge(void) {
 }
 /* One frame of the slide to the base with the ball: tags runners on the way and gets up at its end. */
 void Fielder_UpdateBaseSlide(void) {
-    void Fielder_MoveThroughWalls(s32 arg0);
     extern int Fielder_PlayGetUpFromBaseSlide();
     u8 *g;
     Fielder_TagRunnersMidMotion();
@@ -2348,7 +2305,6 @@ void Fielder_EndChargingThrow(void) {
 }
 
 extern void Fielder_SetHeadDir(u8, u16);
-extern s32 Fielder_TagRunnersMidMotion(void);
 /* The fielder ends a jump throw to the side of his throwing hand, or behind him and stands. */
 void Fielder_EndJumpThrowArmSide(void) {
     if (Play_IsFielderMotionDone(M2C_FIELD(gField, u8 *, 0x31FC))) {

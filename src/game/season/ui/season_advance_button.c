@@ -9,6 +9,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/hud/pitching_practice_panel.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -290,7 +291,6 @@ extern void *SeasonGrowthMenu_Destroy(void *, int);
 extern "C" void Math_SetRect(f32 *, f32, f32, f32, f32);
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void *Quad_Create(void *);
-extern "C" void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern "C" void Color_Copy(void *, void *);
 extern "C" void Quad_SetCornerColor(void *, int, void *);
 extern "C" void Quad_SetRect(void *, void *);

@@ -5,6 +5,8 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/pause_menu.h"
 
 extern u8 lbl_1_data_134918[68];
 extern u8 lbl_1_data_134958[240];
@@ -61,7 +63,6 @@ typedef struct PtmfTable {
     Ptmf entries[4];
 } PtmfTable;
 extern PtmfTable lbl_1_rodata_29F78;
-void LoadingSign_Show(s32);
 void SeasonScreen_Build(void *);
 void LifeKeepCareerMenu_BuildParts(void *);
 void LifePastFile_Open(void *, s32);
@@ -69,8 +70,6 @@ void LifeKeepCareerMenu_SetState(void *, s32);
 void LifeKeepCareerMenu_SetHandler(void *, Ptmf);
 void Screen_Update(void *);
 void ListCursor_SetOrientation(void *, s32);
-void fn_1_C7D24(void *, s32);
-void fn_1_C7D2C(void *, s32);
 void ListCursor_SetCount(void *, s32);
 void ListCursor_SetColumns(void *, s32);
 void ListCursor_SetIndex(void *, s32);

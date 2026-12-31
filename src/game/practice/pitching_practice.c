@@ -3,7 +3,17 @@
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "FCE6CWidget.h"
-void AtBat_NotifyPitcher(void *arg0);
+#include "game/match/at_bat/at_bat.h"
+#include "game/match/at_bat/at_bat_calls.h"
+#include "game/match/at_bat/at_bat_scene.h"
+#include "game/match/at_bat/before_pitch.h"
+#include "game/match/at_bat/pitch.h"
+#include "game/match/at_bat/pitch_controls.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/match_heroes_and_sides.h"
+#include "game/match/match_queries.h"
+#include "game/match/match_setup.h"
+#include "game/match/recorded_camera.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -14,22 +24,13 @@ typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad75
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
 void AtBat_LeaveForState(u8 arg0);
-extern void *AtBatScene_Get(void);
-extern void AtBatScene_RefreshPitcherPanel(void *);
 extern s32 fn_1_18A72C(void);
 extern s32 Match_IsPracticeMode(void);
 extern void Input_ReadAtBat(void);
-extern void AtBatScene_HidePitchList(void *);
-extern void AtBatScene_HidePitchName(void *);
-extern void AtBatScene_ClearPitchHint(void *);
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-extern s32 RecordedCamera_Advance(void *);
-#pragma cplusplus on
-extern "C" s32 CelebrationCast_Update(void *);
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -65,7 +66,6 @@ static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
 extern void PlateGroup_PlacePitcher(void);
-extern void *AtBatScene_HidePitchSpeed(void *);
 extern u8 *gMatch;
 extern const u8 lbl_1_rodata_4739C[4]; /* percent chance by level (0x1B) */
 extern const u8 lbl_1_rodata_473A0[156];
@@ -106,9 +106,6 @@ extern s32 Match_IsSuccessMode(void);
 #pragma dont_inline on
 
 extern void Sound_PlayForBatter(s32);
-extern s8 Pitch_IsTakenStrike(void);
-extern void AtBat_ResetPitcherSide(void);
-void *fn_1_73BEB4(void);
 #pragma auto_inline off
 /* State of the at-bat and of the game, read by offset until their layouts are known. */
 /* The alignment belongs to the struct: on the typedef it turns the optimizer off. */
@@ -442,8 +439,6 @@ static inline s32 count_foul(void) {
 
 #pragma dont_inline reset
 
-extern void AtBat_RefreshForPitch(void);
-
 static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
     return batters[side] * (s32)sizeof(Rec71F0FC);
 }
@@ -456,12 +451,9 @@ static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
 
 #pragma dont_inline reset
 
-extern void Match_RefreshFielders(void);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void Lineup_AddAppearance(u8, u8, u8);
 
 /* Announces the player now in a slot and gives them the slot's position. */
 static inline void applyLineupSlot(LineupPlayer *players, LineupSlot *slot, u32 index) {
@@ -544,7 +536,6 @@ extern s32 Rand_Range();
 
 #define P725844 (*(u8 **)gAtBat + 0x30000)
 
-
 #pragma ppc_iro_level 0
 #pragma opt_common_subs off
 
@@ -565,12 +556,10 @@ extern s32 Rand_Range();
 
 #pragma dont_inline reset
 
-extern u8 Screen_IsFadeOver(void);
 extern void AtBat_NextState(void);
 
 static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
-extern void Pitch_UpdateAfterPlate(void);
 extern void AtBatScene_HideBall(void *);
 #pragma optimize_for_size on
 
@@ -591,16 +580,7 @@ extern u8 lbl_1_bss_BA58[];
 
 extern void (*gPitchingPracticeStates[])(void);
 extern void AtBat_RestoreCamera(void);
-extern void AtBat_ResetCounters(void);
-extern void AtBat_ResetPitcherSide(void);
-void *fn_1_73BEB4(void);
-extern void Pitch_UpdateWindupControls(void);
 extern void PitchingPractice_MoveTarget(void);
-u8 Pitcher_GetReleaseStage(void);
-void AtBat_NotifyCatcher(void *arg0);
-extern void AtBat_ReleasePitch(void);
-extern int AtBat_IsStepOffDone(void);
-extern void Pitch_SelectHeldSlot(void);
 
 /* Runs one frame of pitching practice. */
 void PitchingPractice_Update(void) {
@@ -632,15 +612,9 @@ void PitchingPractice_Start(void) {
 /* Pitching practice: gets the next throw ready and puts the target in a place by chance. */
 void PitchingPractice_PrepareThrow(void) {
     s32 PitchingPractice_SetTargetSize(void);
-    extern void AtBat_RefreshForPitch(void);
-    extern void AtBatScene_GetPlateGroup(void *);
     extern void PlateGroup_PlacePitcher(void);
-    extern void AtBatScene_RefreshPitcherPanel(void *);
-    extern void AtBatScene_RefreshFormation(void *);
-    extern void AtBatScene_HideCall(void *);
     extern void CpuPitch_PickDecoySpot(void);
     extern s32 Player_GetPitchingForm(s32);
-    extern void Pitch_SelectHeldSlot(void);
 
     ((void (*)(void))AtBat_RestoreCamera)();
     AtBat_RefreshForPitch();
@@ -677,19 +651,13 @@ void PitchingPractice_PrepareThrow(void) {
 /* Pitching practice: the player aims and chooses the pitch while the target moves. */
 void PitchingPractice_UpdateReady(void) {
     extern f32 Fade_GetOpacity(void);
-    extern void Screen_StartFadeIn(s32);
-    extern u8 Screen_IsFadeOver(void);
     extern void Pitch_UpdateSelection(void);
-    extern void Pitch_SelectFastball(void);
     extern void Bases_MoveRunner(s32, s32);
     extern void Bases_RemoveRunner(s32);
     extern void AtBat_LeaveForState(u8);
     extern void Hud_ShowPitchList(f32 a, f32 b);
     extern void Hud_ShowPitchName(f32 a, f32 b);
     extern void Hud_ShowPitchHint(void);
-    extern void AtBatScene_HidePitchName(void *);
-    extern void AtBatScene_HidePitchList(void *);
-    extern void AtBatScene_ClearPitchHint(void *);
     s8 side;
     u32 f;
 
@@ -756,7 +724,6 @@ void PitchingPractice_UpdateWindup(void) {
 void PitchingPractice_UpdateFlight(void) {
     extern void Pitch_UpdateFlightControls(void);
     extern void Pitch_UpdateFlight(void);
-    extern void Pitch_UpdateAfterPlate(void);
     playState->x37640--;
     Pitch_UpdateFlightControls();
     if (playState->x37644 >= 0) {
@@ -786,8 +753,6 @@ void PitchingPractice_UpdateAfterThrow(void) {
     extern void PitchingPractice_ScoreThrow(void);
     extern void Hud_ShowPitchName(f32 a, f32 b);
     extern void Hud_ShowPitchHint(void);
-    extern void AtBatScene_HidePitchName(void *);
-    extern void AtBatScene_ClearPitchHint(void *);
     P7281D8[0x756A]++;
     if (P7281D8[0x756A] == 2) {
         PitchingPractice_ScoreThrow();
@@ -890,7 +855,6 @@ const Rc7284FC lbl_1_rodata_471E8[2] = { { -2.7f, 2.7f, -2.7f, 2.7f }, { -2.0f, 
 /* Pitching practice: gives points for hitting the target, more for the middle, a good release or a breaking pitch. */
 void PitchingPractice_ScoreThrow(void) {
     extern u8 lbl_1_bss_BA58[];
-    extern s8 Pitch_IsTakenStrike(void);
     s32 PitchingPractice_SetTargetSize(void);
     f32 px, py; /* where the pitch crosses the plate */
     f32 cx, cy; /* batting cursor */

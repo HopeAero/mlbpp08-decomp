@@ -9,6 +9,10 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/match/cpu_sub.h"
+#include "game/match/game_root.h"
+#include "game/match/hud/pause_menu.h"
+#include "game/match/state/exhibition_match_state.h"
 /* Packs this screen loads (0 ends the list). */
 const u32 packs_2A1114[12] = { 0x1f, 0x647, 0x495, 0x69b, 0x689, 0x134, 0x687, 0xbdd, 0x219, 0x29f, 0x7bf, 0x0 };
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
@@ -72,12 +76,10 @@ extern s32 ListCursor_GetFirstRow(void *);
 extern s32 PlayerPlate_GetHeight(void);
 typedef struct S2A4444 { u8 pad0[0x3B58]; u8 flag[4]; f32 x[2]; f32 y[2]; } S2A4444;
 extern u8 *gMiniMatch;
-extern u8 Lineup_GetFirstReliever(u8);
 extern void MenuScreen_Build(void *);
 extern void *Scene_GetManager(void);
 extern s32 fn_1_DA32C(void *);
 extern void Scene_ShowBackground(void *);
-extern void LoadingSign_Show(s32);
 #pragma cplusplus on
 extern "C" {
 }
@@ -315,7 +317,6 @@ extern "C" void PlayerCard_SetVisible(void *arg0, s32 arg1);
 extern "C" s32 ListCursor_GetVisibleRow(void *);
 extern "C" s32 ListCursor_GetVisibleColumn(void *);
 extern "C" s32 Match_GetTeam(s32);
-extern "C" void *TeamCell_Create(void *, s32, s32);
 extern "C" s32 Team_IsArrange(s32);
 extern "C" s32 Arrange_GetTeam(s32);
 
@@ -358,15 +359,6 @@ extern void ListCursor_Destroy(void *, s32);
 extern void ListCursor_Create(void *);
 extern void *lbl_1_data_6ECF0[];
 void Match_UseLoadedTeams(void);
-u8 Lineup_GetStarterCount(s32 team);
-u8 Lineup_GetFirstStarter(s32 team);
-u8 Lineup_GetBenchCount(s32 team);
-u8 Lineup_GetFirstBench(s32 team);
-u8 Lineup_GetRelieverCount(s32 team);
-u8 Lineup_GetMinorFielderCount(s32 team);
-u8 Lineup_GetFirstMinorFielder(s32 team);
-u8 Lineup_GetMinorPitcherCount(s32 team);
-u8 Lineup_GetFirstMinorPitcher(s32 team);
 void ListCursor_SetVerticalMode(void *, s32);
 void ListCursor_SetHorizontalMode(void *, s32);
 void fn_1_8215C(void *, s32);
@@ -375,10 +367,6 @@ void fn_1_8216C(void *, s32);
 void ListCursor_SetColumns(void *, s32);
 void ListCursor_SetVisibleRows(void *, s32);
 void ListCursor_SetVisibleColumns(void *, s32);
-void fn_1_C7D24(void *, s32);
-void fn_1_C7D2C(void *, s32);
-void fn_1_C7D34(void *, s32);
-void fn_1_C7D3C(void *, s32);
 void ListCursor_SetScrollByLine(void *, s32);
 }
 #pragma push
@@ -1217,7 +1205,6 @@ void Screen_AddTitle(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(void *, s32);
 s32 Match_GetTeam(s32);
-void *TeamCell_Create(void *, s32, s32);
 s32 Team_IsArrange(s32);
 s32 Arrange_GetTeam(s32);
 void Screen_AddHelpItem(void *, s32);
