@@ -639,25 +639,25 @@ extern "C" void MatchPitchersMenu_Refresh(Unk2593B8 *arg0) {
 extern "C" void MatchPitchersMenu_ClampCursor(void *);
 /* Moves cursor focus from the away team's pitcher column to the home team's pitcher column. */
 extern "C" void MatchPitchersMenu_MoveRight(Unk2593B8 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x35B8) == 0) {
-        M2C_FIELD(arg0, s32 *, 0x35B8) = 1;
-        if (M2C_FIELD(arg0, s32 *, 0x3F38) == 0) {
-            s32 v = M2C_FIELD(arg0, s32 *, 0x3C10);
+    if (((Unk2593B8 *)arg0)->unk35B8 == 0) {
+        ((Unk2593B8 *)arg0)->unk35B8 = 1;
+        if (((Unk2593B8 *)arg0)->unk3950[1].unk2B8 == 0) {
+            s32 v = ((Unk2593B8 *)arg0)->unk3950[0].unk2C0;
             if (v == 0) {
-                M2C_FIELD(arg0, s32 *, 0x3F40) = 0;
-            } else if (M2C_FIELD(arg0, u8 *, 0x3FB0) != 0) {
+                ((Unk2593B8 *)arg0)->unk3950[1].unk2C0 = 0;
+            } else if (((Unk2593B8 *)arg0)->unk3FB0 != 0) {
                 if (v == 1) {
-                    M2C_FIELD(arg0, s32 *, 0x3F40) = v;
+                    ((Unk2593B8 *)arg0)->unk3950[1].unk2C0 = v;
                 } else {
-                    M2C_FIELD(arg0, s32 *, 0x3FB8) = 1;
-                    M2C_FIELD(arg0, s32 *, 0x3F40) = 1;
+                    ((Unk2593B8 *)arg0)->unk3FB8 = 1;
+                    ((Unk2593B8 *)arg0)->unk3950[1].unk2C0 = 1;
                 }
             } else {
-                M2C_FIELD(arg0, s32 *, 0x3F40) = 0;
+                ((Unk2593B8 *)arg0)->unk3950[1].unk2C0 = 0;
             }
             MatchPitchersMenu_ClampCursor(arg0);
         } else {
-            M2C_FIELD(arg0, s32 *, 0x3F40) = M2C_FIELD(arg0, s32 *, 0x3C10);
+            ((Unk2593B8 *)arg0)->unk3950[1].unk2C0 = ((Unk2593B8 *)arg0)->unk3950[0].unk2C0;
             MatchPitchersMenu_ClampCursor(arg0);
         }
         arg0->unkF0();
@@ -666,25 +666,25 @@ extern "C" void MatchPitchersMenu_MoveRight(Unk2593B8 *arg0) {
 }
 /* Moves cursor focus from the home team's pitcher column to the away team's pitcher column. */
 extern "C" void MatchPitchersMenu_MoveLeft(Unk2593B8 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x35B8) == 1) {
-        M2C_FIELD(arg0, s32 *, 0x35B8) = 0;
-        if (M2C_FIELD(arg0, s32 *, 0x3C08) == 0) {
-            s32 v = M2C_FIELD(arg0, s32 *, 0x3F40);
+    if (((Unk2593B8 *)arg0)->unk35B8 == 1) {
+        ((Unk2593B8 *)arg0)->unk35B8 = 0;
+        if (((Unk2593B8 *)arg0)->unk3950[0].unk2B8 == 0) {
+            s32 v = ((Unk2593B8 *)arg0)->unk3950[1].unk2C0;
             if (v == 0) {
-                M2C_FIELD(arg0, s32 *, 0x3C10) = 0;
-            } else if (M2C_FIELD(arg0, u8 *, 0x3FB0) != 0) {
+                ((Unk2593B8 *)arg0)->unk3950[0].unk2C0 = 0;
+            } else if (((Unk2593B8 *)arg0)->unk3FB0 != 0) {
                 if (v == 1) {
-                    M2C_FIELD(arg0, s32 *, 0x3C10) = v;
+                    ((Unk2593B8 *)arg0)->unk3950[0].unk2C0 = v;
                 } else {
-                    M2C_FIELD(arg0, s32 *, 0x3FB8) = 1;
-                    M2C_FIELD(arg0, s32 *, 0x3C10) = 1;
+                    ((Unk2593B8 *)arg0)->unk3FB8 = 1;
+                    ((Unk2593B8 *)arg0)->unk3950[0].unk2C0 = 1;
                 }
             } else {
-                M2C_FIELD(arg0, s32 *, 0x3C10) = 0;
+                ((Unk2593B8 *)arg0)->unk3950[0].unk2C0 = 0;
             }
             MatchPitchersMenu_ClampCursor(arg0);
         } else {
-            M2C_FIELD(arg0, s32 *, 0x3C10) = M2C_FIELD(arg0, s32 *, 0x3F40);
+            ((Unk2593B8 *)arg0)->unk3950[0].unk2C0 = ((Unk2593B8 *)arg0)->unk3950[1].unk2C0;
             MatchPitchersMenu_ClampCursor(arg0);
         }
         arg0->unkF0();

@@ -875,10 +875,10 @@ s32 Fielder_HandleCatchButtons(void) {
 u8 Fielder_IsThrowClose(u8);
 /* A fielder who was not going for the ball takes a throw at his base or a hit that passes by him. */
 s32 Fielder_TryReceiveBall(void) {
-    if (M2C_FIELD(gCurrentFielder, s8 *, 0x43) >= 0) {
-        if ((M2C_FIELD(gCurrentFielder, s8 *, 0x43) == 0 ||
-             Fielder_IsThrowClose(M2C_FIELD(gField, u8 *, 0x31FC)) != 0) &&
-            M2C_FIELD(gField, s8 *, 0x3205) == M2C_FIELD(gCurrentFielder, s8 *, 0x43) &&
+    if (((Fielder_35AFDC *)gCurrentFielder)->base >= 0) {
+        if ((((Fielder_35AFDC *)gCurrentFielder)->base == 0 ||
+             Fielder_IsThrowClose(((Play_35AFDC *)gField)->now) != 0) &&
+            ((Play_35AFDC *)gField)->unk3205 == ((Fielder_35AFDC *)gCurrentFielder)->base &&
             Defense_IsThrowOnWay() != 0) {
             M2C_FIELD(gCurrentFielder, s16 *, 0x4A) = 0;
             Fielder_StartReceiveThrow();
@@ -886,8 +886,8 @@ s32 Fielder_TryReceiveBall(void) {
         }
     } else {
         Fielder_CheckBaseArrival();
-        if (M2C_FIELD(gField, u8 *, 0x3202) == 0 &&
-            Fielder_CanReachBall(M2C_FIELD(gField, u8 *, 0x31FC)) != 0) {
+        if (((Play_35AFDC *)gField)->thrown == 0 &&
+            Fielder_CanReachBall(((Play_35AFDC *)gField)->now) != 0) {
             M2C_FIELD(gCurrentFielder, s16 *, 0x4A) = 0;
             Fielder_TryCatchBall();
             return 1;
@@ -1142,10 +1142,10 @@ void Fielder_WaitAtWall(void) {
 
 /* Remembers the base the player asked for before the fielder can throw. */
 void Fielder_QueueThrow(void) {
-    if (M2C_FIELD(gCurrentFielder, u8 *, 0xE) == M2C_FIELD(gField, u8 *, 0x3208)
-        && M2C_FIELD(gField, s8 *, 0x3207) < 0 && (u8)Fielder_IsThrowOrdered()) {
+    if (((Fielder_35AFDC *)gCurrentFielder)->number == ((Play_35AFDC *)gField)->holder
+        && ((Play_35AFDC *)gField)->throwTo < 0 && (u8)Fielder_IsThrowOrdered()) {
         u8 r = Fielder_GetOrderedBase();
-        if (r != 0 || M2C_FIELD(gCurrentFielder, u8 *, 0xE) >= 7) {
+        if (r != 0 || ((Fielder_35AFDC *)gCurrentFielder)->number >= 7) {
             M2C_FIELD(gField, u8 *, 0x3207) = r;
         }
     }

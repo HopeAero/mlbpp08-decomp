@@ -1346,8 +1346,8 @@ void MiniMatch_RollContactPoint(void) {
     s32 n;
     s32 m;
     s32 i;
-    toX = M2C_FIELD(gAtBat, f32 *, 0x37750) / 10.26739f;
-    toY = M2C_FIELD(gAtBat, f32 *, 0x37754) / 10.26739f;
+    toX = ((Opt288C9C *)gAtBat)->unk37750 / 10.26739f;
+    toY = ((Opt288C9C *)gAtBat)->unk37754 / 10.26739f;
     x = M2C_FIELD(gAtBat, f32 *, 0x37668) / 10.26739f;
     y = M2C_FIELD(gAtBat, f32 *, 0x3766C) / 10.26739f;
     dx = 0.0f;
@@ -4886,45 +4886,45 @@ void MiniMatch_ReadButtons(void) {
     if (QuickPlay_GetSpeed() == 1) {
         return;
     }
-    was = M2C_FIELD(gMiniMatch, u16 *, 0x1CA);
+    was = ((State287938 *)gMiniMatch)->unk1CA;
     if (gGameState[0x2B8] == 1) {
         if (PAD292780(one, 0x1C) & 0x800) {
-            M2C_FIELD(gMiniMatch, u16 *, 0x1CA) = 0;
+            ((State287938 *)gMiniMatch)->unk1CA = 0;
         } else if (PAD292780(one, 0x1C) & 0x1000) {
-            M2C_FIELD(gMiniMatch, u16 *, 0x1CA) = 15;
+            ((State287938 *)gMiniMatch)->unk1CA = 15;
         } else if (PAD292780(one, 0x1C) & 0x2000) {
-            M2C_FIELD(gMiniMatch, u16 *, 0x1CA) = 16;
+            ((State287938 *)gMiniMatch)->unk1CA = 16;
         } else if (PAD292780(one, 0x1C) & 0x400) {
-            M2C_FIELD(gMiniMatch, u16 *, 0x1CA) = 14;
+            ((State287938 *)gMiniMatch)->unk1CA = 14;
         } else if (PAD292780(one, 0x28) & 0x80) {
-            M2C_FIELD(gMiniMatch, u16 *, 0x1CA) = 20;
+            ((State287938 *)gMiniMatch)->unk1CA = 20;
         } else if (PAD292780(one, 0x28) & 0x200) {
-            M2C_FIELD(gMiniMatch, u16 *, 0x1CA) = 19;
+            ((State287938 *)gMiniMatch)->unk1CA = 19;
         } else if (PAD292780(one, 0x28) & 0x100) {
-            M2C_FIELD(gMiniMatch, u16 *, 0x1CA) = 17;
+            ((State287938 *)gMiniMatch)->unk1CA = 17;
         } else if (PAD292780(one, 0x28) & 0x40) {
-            M2C_FIELD(gMiniMatch, u16 *, 0x1CA) = 18;
+            ((State287938 *)gMiniMatch)->unk1CA = 18;
         }
     } else {
         if (PAD292780(one, 0x28) & 0x800) {
-            M2C_FIELD(gMiniMatch, u16 *, 0x1CA) = 0;
+            ((State287938 *)gMiniMatch)->unk1CA = 0;
         } else if (PAD292780(one, 0x28) & 0x1000) {
-            M2C_FIELD(gMiniMatch, u16 *, 0x1CA) = 15;
+            ((State287938 *)gMiniMatch)->unk1CA = 15;
         } else if (PAD292780(one, 0x28) & 0x2000) {
-            M2C_FIELD(gMiniMatch, u16 *, 0x1CA) = 16;
+            ((State287938 *)gMiniMatch)->unk1CA = 16;
         } else if (PAD292780(one, 0x28) & 0x400) {
-            M2C_FIELD(gMiniMatch, u16 *, 0x1CA) = 14;
+            ((State287938 *)gMiniMatch)->unk1CA = 14;
         } else if (PAD292780(one, 0x28) & 0x80) {
-            M2C_FIELD(gMiniMatch, u16 *, 0x1CA) = 20;
+            ((State287938 *)gMiniMatch)->unk1CA = 20;
         } else if (PAD292780(one, 0x28) & 0x200) {
-            M2C_FIELD(gMiniMatch, u16 *, 0x1CA) = 19;
+            ((State287938 *)gMiniMatch)->unk1CA = 19;
         } else if (PAD292780(one, 0x28) & 0x100) {
-            M2C_FIELD(gMiniMatch, u16 *, 0x1CA) = 17;
+            ((State287938 *)gMiniMatch)->unk1CA = 17;
         } else if (PAD292780(one, 0x28) & 0x40) {
-            M2C_FIELD(gMiniMatch, u16 *, 0x1CA) = 18;
+            ((State287938 *)gMiniMatch)->unk1CA = 18;
         }
     }
-    if (M2C_FIELD(gMiniMatch, u16 *, 0x1CA) != was) {
+    if (((State287938 *)gMiniMatch)->unk1CA != was) {
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
     }
     run = M2C_FIELD(gMiniMatch, u16 *, 0x1D0);

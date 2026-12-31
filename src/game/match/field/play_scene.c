@@ -7237,7 +7237,7 @@ void PlayScene_StartRunsCard(void *arg0) {
     if (Hud_GetScoreCard() != 0 && ScoreCard_IsLoaded(Hud_GetScoreCard()) != 0) {
         n = 1;
         for (i = 1; i < 4; i++) {
-            if (M2C_FIELD((u8 *)gMatch + i * 0x18, u8 *, 0x19F38) != 0xFF) {
+            if (((Team37F118 *)gMatch)->entry[i].id != 0xFF) {
                 n++;
             }
         }
