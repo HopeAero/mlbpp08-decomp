@@ -12,7 +12,6 @@ void fn_1_328C0(void) {
     __register_global_object(((u8 *)gKeptArrangeTeam), KeptTeam_Destroy, ((u8 *)lbl_1_bss_4B40));
 }
 
-u32 lbl_1_bss_6F58[4];
 u32 gKeptArrangeTeam[2306];
 u32 lbl_1_bss_4B40[4];
 __declspec(section ".ctors") static void (*const fn_1_328C0_ctor)(void) = fn_1_328C0;

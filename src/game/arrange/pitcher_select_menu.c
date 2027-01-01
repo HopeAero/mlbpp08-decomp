@@ -189,10 +189,6 @@ struct Obj33D9C {
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-class VObj {
-public:
-    virtual ~VObj();
-};
 struct VCallObj32CC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
 };
@@ -922,7 +918,6 @@ public:
 };
 // vtable slot at +0x3C is virtual #13 (header is 8 bytes)
 #pragma cplusplus reset
-Unk8003E330* SaveTeamMenu_Create(Unk8003E330* arg0);
 extern void *lbl_1_data_3568[];
 extern void SearchSession_SetMode(void *, s32);
 void *Season_GetMode(void);
@@ -1311,116 +1306,6 @@ extern "C" void *PositionBoard_CreateIn(void *arg0) {
     return p;
 }
 #pragma cplusplus reset
-/* Creates the Arrange screen that shows the whole team and asks whether to save it. */
-void *SaveTeamMenu_New(void *arg0) {
-    Unk8003E330 *p = Memory_New(0x2C50);
-    if (p != NULL) {
-        p = SaveTeamMenu_Create(p);
-    }
-    Task_Start(p, arg0, -1);
-    return p;
-}
-
-extern u8 lbl_1_data_3890[224];
-void SaveTeamRow_Create(void *arg0);
-Unk8003E330* SaveTeamMenu_Create(Unk8003E330* arg0);
-s32 SaveTeamRow_Destroy(s32 arg0, int arg1);
-/* Prepares the screen that saves an Arrange team. */
-Unk8003E330* SaveTeamMenu_Create(Unk8003E330* arg0) {
-    extern const f32 kSaveTeamLayout[];
-    MenuScreen_Create(arg0);
-    arg0->unk0 = lbl_1_data_3890;
-    __construct_array((u8 *)arg0 + 0x2938, SaveTeamRow_Create, SaveTeamRow_Destroy, 0xC, 0xA);
-    Pane_Create((u8 *)arg0 + 0x29D0);
-    Pane_Create((u8 *)arg0 + 0x2AB0);
-    Slide_Create((u8 *)arg0 + 0x2BA0);
-    NodeGroup_Create((u8 *)arg0 + 0x2C20);
-    ((SaveTeamMenu *)arg0)->unk29C8 = 0;
-    ((SaveTeamMenu *)arg0)->unk29C4 = 0;
-    ((SaveTeamMenu *)arg0)->unk29B0 = 0;
-    ((SaveTeamMenu *)arg0)->unk29B4 = 0;
-    ((SaveTeamMenu *)arg0)->unk29B8 = 0;
-    ((SaveTeamMenu *)arg0)->unk29BC = 0;
-    ((SaveTeamMenu *)arg0)->unk29C0 = 0;
-    ((SaveTeamMenu *)arg0)->unk29CC = 0;
-    ((SaveTeamMenu *)arg0)->unk2C3C = 0;
-    ((SaveTeamMenu *)arg0)->unk2B90 = 0;
-    ((SaveTeamMenu *)arg0)->unk2B94 = 0;
-    ((SaveTeamMenu *)arg0)->unk2B98 = kSaveTeamLayout[0];
-    ((SaveTeamMenu *)arg0)->unk2C40 = 0;
-    return arg0;
-}
-
-/* Prepares an empty row of that screen. */
-void SaveTeamRow_Create(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-}
-
-/* Frees a row of that screen. */
-s32 SaveTeamRow_Destroy(s32 arg0, int arg1) {
-    if (arg0 != 0) {
-        SaveTeamRow_Release((void *)arg0);
-        if (arg1 > 0) Memory_Delete((void *)arg0);
-    }
-    return arg0;
-}
-
-/* Frees the screen that saves an Arrange team. */
-s32 SaveTeamMenu_Destroy(s32 arg0, int arg1) {
-    if (arg0 != 0) {
-        NodeGroup_Destroy((u8 *)arg0 + 0x2C20, -1);
-        Slide_Destroy((u8 *)arg0 + 0x2BA0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2AB0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x29D0, -1);
-        __destroy_arr((u8 *)arg0 + 0x2938, SaveTeamRow_Destroy, 0xC, 0xA);
-        MenuScreen_Destroy((void *)arg0, 0);
-        if (arg1 > 0) Memory_Delete((void *)arg0);
-    }
-    return arg0;
-}
-
-/* Base step before the files of that screen load. */
-void SaveTeamMenu_Init(void *arg0) {
-    MenuScreen_Init(arg0);
-}
-
-#pragma cplusplus on
-/* Frees the parts of that screen when it closes. */
-extern "C" void SaveTeamMenu_Release(void *arg0) {
-    if (*(VObj **)((char *)arg0 + 0x29C8) != 0) {
-        delete *(VObj **)((char *)arg0 + 0x29C8);
-        *(VObj **)((char *)arg0 + 0x29C8) = 0;
-    }
-    if (*(VObj **)((char *)arg0 + 0x29C4) != 0) {
-        delete *(VObj **)((char *)arg0 + 0x29C4);
-        *(VObj **)((char *)arg0 + 0x29C4) = 0;
-    }
-    if (*(VObj **)((char *)arg0 + 0x29B0) != 0) {
-        delete *(VObj **)((char *)arg0 + 0x29B0);
-        *(VObj **)((char *)arg0 + 0x29B0) = 0;
-    }
-    if (*(VObj **)((char *)arg0 + 0x29B4) != 0) {
-        delete *(VObj **)((char *)arg0 + 0x29B4);
-        *(VObj **)((char *)arg0 + 0x29B4) = 0;
-    }
-    if (*(VObj **)((char *)arg0 + 0x29B8) != 0) {
-        delete *(VObj **)((char *)arg0 + 0x29B8);
-        *(VObj **)((char *)arg0 + 0x29B8) = 0;
-    }
-    if (*(VObj **)((char *)arg0 + 0x29BC) != 0) {
-        delete *(VObj **)((char *)arg0 + 0x29BC);
-        *(VObj **)((char *)arg0 + 0x29BC) = 0;
-    }
-    if (*(VObj **)((char *)arg0 + 0x29C0) != 0) {
-        delete *(VObj **)((char *)arg0 + 0x29C0);
-        *(VObj **)((char *)arg0 + 0x29C0) = 0;
-    }
-    fn_1_E4D1C(arg0);
-}
-#pragma cplusplus reset
-
 extern void AbilitySearchMenu_Update(void *);
 extern void ArrangeRosterMenu_AddPlayer(u8 *, u32, void *);
 extern void ArrangeRosterMenu_ChangeLevel(void *, s32, u32);

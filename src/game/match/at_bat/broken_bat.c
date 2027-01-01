@@ -95,7 +95,6 @@ static inline BOOL InRange1B1C(s32 v) {
 extern u8 *gAtBat;
 extern u8 *gField;
 extern void (*gBrokenBatFuncs[])(void);
-extern const f32 lbl_1_rodata_28F40[];
 typedef struct Ent3FB { u8 a : 5; u8 b : 3; } Ent3FB;
 typedef struct Obj3FB { u8 pad0[0x90]; u8 f90; u8 pad91[0x17]; Ent3FB ent[1]; } Obj3FB;
 
@@ -1178,42 +1177,43 @@ void fn_1_3FBE28(void) {}
 
 /* Slides the piece of a broken bat over the ground until it stops. */
 void Bat_SlideBrokenPiece(void) {
-    const f32 *k = lbl_1_rodata_28F40;
-    ((FieldPlay *)gField)->unk303C = ((FieldPlay *)gField)->unk303C * k[0x58 / 4];
-    ((FieldPlay *)gField)->unk3040 = ((FieldPlay *)gField)->unk3040 * k[0x58 / 4];
+    ((FieldPlay *)gField)->unk303C *= 0.96f;
+    ((FieldPlay *)gField)->unk3040 *= 0.96f;
     ((FieldPlay *)gField)->unk3030 = ((FieldPlay *)gField)->unk3030 + ((FieldPlay *)gField)->unk303C;
     ((FieldPlay *)gField)->unk3034 = ((FieldPlay *)gField)->unk3034 + ((FieldPlay *)gField)->unk3040;
     ((FieldPlay *)gField)->unk3038 = ((FieldPlay *)gField)->unk3038 + ((FieldPlay *)gField)->unk3044;
-    ((FieldPlay *)gField)->unk3044 = ((FieldPlay *)gField)->unk3044 - k[0x3C / 4];
-    if (((FieldPlay *)gField)->unk3038 < k[0x40 / 4]) {
-        ((FieldPlay *)gField)->unk3038 = k[0x40 / 4];
+    ((FieldPlay *)gField)->unk3044 -= 0.0046f;
+    if (((FieldPlay *)gField)->unk3038 < 0.08f) {
+        ((FieldPlay *)gField)->unk3038 = 0.08f;
     }
-    if (Math_GetDistance(((FieldPlay *)gField)->unk303C, ((FieldPlay *)gField)->unk3040, k[8 / 4], k[8 / 4]) < k[0x5C / 4]) {
-        ((FieldPlay *)gField)->unk3054 = k[8 / 4];
-        ((FieldPlay *)gField)->unk303C = k[8 / 4];
-        ((FieldPlay *)gField)->unk3040 = k[8 / 4];
-        ((FieldPlay *)gField)->unk3038 = k[8 / 4];
+    if (Math_GetDistance(((FieldPlay *)gField)->unk303C, ((FieldPlay *)gField)->unk3040, 0.0f, 0.0f) < 0.02f) {
+        ((FieldPlay *)gField)->unk3054 = 0.0f;
+        ((FieldPlay *)gField)->unk303C = 0.0f;
+        ((FieldPlay *)gField)->unk3040 = 0.0f;
+        ((FieldPlay *)gField)->unk3038 = 0.0f;
         ((FieldPlay *)gField)->unk3058 = 1;
     }
 }
 
 /* Moves the bat the batter let go and its broken piece, if there is one. */
 void Bat_UpdateLoose(void) {
-    const f32 *k = lbl_1_rodata_28F40;
     gBrokenBatFuncs[((FieldPlay *)gField)->unk3058]();
-    ((FieldPlay *)gField)->unk3020 = ((FieldPlay *)gField)->unk3020 * k[0x44 / 4];
-    ((FieldPlay *)gField)->unk3024 = ((FieldPlay *)gField)->unk3024 * k[0x44 / 4];
-    if ((f32)__fabs(((FieldPlay *)gField)->unk3020) < k[0x60 / 4]) {
-        ((FieldPlay *)gField)->unk3020 = k[8 / 4];
+    ((FieldPlay *)gField)->unk3020 *= 0.9f;
+    ((FieldPlay *)gField)->unk3024 *= 0.9f;
+    if ((f32)__fabs(((FieldPlay *)gField)->unk3020) < 0.0005f) {
+        ((FieldPlay *)gField)->unk3020 = 0.0f;
     }
-    if ((f32)__fabs(((FieldPlay *)gField)->unk3024) < k[0x60 / 4]) {
-        ((FieldPlay *)gField)->unk3024 = k[8 / 4];
+    if ((f32)__fabs(((FieldPlay *)gField)->unk3024) < 0.0005f) {
+        ((FieldPlay *)gField)->unk3024 = 0.0f;
     }
     ((FieldPlay *)gField)->unk3014 = ((FieldPlay *)gField)->unk3014 + ((FieldPlay *)gField)->unk3020;
     ((FieldPlay *)gField)->unk3018 = ((FieldPlay *)gField)->unk3018 + ((FieldPlay *)gField)->unk3024;
 }
 
-const f32 lbl_1_rodata_28F98[10] = { 0.96f, 0.02f, 0.0005f, 0.96f, 0.96f, 0.02f, 0.995f, 0.99f, 0.25f, 0.0f };
+/* seven numbers that no code left in the file reads */
+#pragma force_active on
+const f32 lbl_1_rodata_28FA4[7] = { 0.96f, 0.96f, 0.02f, 0.995f, 0.99f, 0.25f, 0.0f };
+#pragma force_active reset
 void (*gBrokenBatFuncs[4])(void) = {
     (void (*)(void))Bat_MoveBrokenPiece, (void (*)(void))fn_1_3FBE28, (void (*)(void))Bat_SlideBrokenPiece, 0
 };

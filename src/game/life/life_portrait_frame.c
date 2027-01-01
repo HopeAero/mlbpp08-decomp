@@ -1,0 +1,296 @@
+/* Functions from 0x0040942C to 0x00409C40 of ovl_main. */
+#include "common.h"
+#include "engine/file/files.h"
+#include "game/types.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
+#include "engine/2d/pane.h"
+#include "engine/file/file_data.h"
+#include "game/life/life_condition_gauge.h"
+#include "game/roster/pitch_chart.h"
+#include "engine/2d/picture.h"
+#include "engine/file/surf_builder.h"
+
+extern s32 lbl_1_data_133318[14];
+
+#pragma cplusplus on
+class VObj408E18 {
+public:
+    virtual void v08(int);
+};
+
+class VObj4094E4 {
+public:
+    virtual void v08(int);
+    virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
+    virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28();
+    virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38();
+    virtual void v3C(s32, s32);
+};
+
+struct Sub40999C {
+    char pad[0x100];
+};
+
+class Obj40999C {
+public:
+    char pad[0xF0];
+    Sub40999C unkF0;
+    VObj408E18 *unk1F0;
+};
+
+class VObj4094E4Hold {
+public:
+    char pad[0x1E0];
+    VObj4094E4 *obj;
+};
+#pragma cplusplus reset
+extern void *lbl_1_data_1332D8[];
+
+void *LifeText_GetName(s32, s32);
+extern void *lbl_1_data_133350[];
+extern void PitchChart_AttachTo(void *, void *);
+
+#pragma cplusplus on
+class VObj408C88 {
+public:
+    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
+    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
+    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
+    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
+    virtual void v48(); virtual void v4C(); virtual void v50(void *);
+};
+extern "C" void *LifeCutIn_Destroy(Obj40999C *arg0, s32 arg1);
+extern "C" void LifeCutIn_Init(Obj40999C *arg0);
+extern "C" void LifePortraitFrame_Build(u8 *arg0, s32 arg1, s32 arg2);
+extern "C" void *LifePortraitFrame_Destroy(VObj4094E4Hold *arg0, s32 arg1);
+extern "C" void Pane_Update(void *);
+extern "C" void Pane_Draw(void *);
+extern "C" void Pane_UpdateMatrix(void *);
+
+/* Creates the frame where the portrait of a person is shown. */
+extern "C" void *LifePortraitFrame_New(void *arg0, s32 arg1, s32 arg2) {
+    void *p = Memory_New(0x200);
+    if (p != 0) {
+        Pane_Create(p);
+        *(void **)p = ((u8 *)lbl_1_data_1332D8);
+        Picture_Create((u8 *)p + 0xE0);
+        *(s32 *)((u8 *)p + 0x1E0) = 0;
+    }
+    if (p == 0) return 0;
+    Screen_AttachNode(p, (void *)arg0);
+    ((VObj4094E4 *)p)->v3C(arg1, arg2);
+    return p;
+}
+
+/* Deletes the frame of a portrait. */
+extern "C" void *LifePortraitFrame_Destroy(VObj4094E4Hold *arg0, s32 arg1) {
+    if (arg0 != 0) {
+        VObj4094E4 *o;
+        if (&arg0->obj != 0 && (o = arg0->obj) != 0 && o != 0) {
+            o->v08(1);
+        }
+        Picture_Destroy((u8 *)arg0 + 0xE0, -1);
+        Pane_Destroy(arg0, 0);
+        if (arg1 > 0) Memory_Delete(arg0);
+    }
+    return arg0;
+}
+
+extern s32 lbl_1_data_1332B8[2];
+extern s32 lbl_1_data_1332C0[6];
+extern "C" void Picture_SetPalettes(void *, void *);
+
+/* Builds the frame of a portrait in its colour, with or without the name strip. */
+extern "C" void LifePortraitFrame_Build(u8 *arg0, s32 arg1, s32 arg2) {
+    D6A40_Del *p;
+    D6A40_Del *old;
+    Pane_SetRoot(arg0, 0);
+    *(s32 *)(arg0 + 0x1F4) = arg1;
+    p = (D6A40_Del *)SurfBuilder_Create(0x40);
+    old = *(D6A40_Del **)(arg0 + 0x1E0);
+    if (old != 0 && old != p) {
+        delete old;
+    }
+    *(D6A40_Del **)(arg0 + 0x1E0) = p;
+    Screen_AttachNode(arg0 + 0xE0, (void *)arg0);
+    Pane_SetRoot(arg0 + 0xE0, 0);
+    SurfBuilder_Clear(*(void **)(arg0 + 0x1E0));
+    SurfBuilder_AddFromFile(*(void **)(arg0 + 0x1E0), FILE_mylife_chara_win, lbl_1_data_1332B8[0]);
+    if (arg2 != 0) {
+        SurfBuilder_AddFromFile(*(void **)(arg0 + 0x1E0), FILE_mylife_chara_win, lbl_1_data_1332B8[1]);
+    }
+    Picture_SetData(arg0 + 0xE0, SurfBuilder_Build(*(void **)(arg0 + 0x1E0), 1));
+    *(u8 *)(arg0 + 0x1E4) = arg2;
+    *(void **)(arg0 + 0x1E8) = FileData_LoadPalette(FILE_mylife_chara_win, lbl_1_data_1332C0[arg1]);
+    *(s32 *)(arg0 + 0x1EC) = 1;
+    *(void **)(arg0 + 0x1F0) = arg0 + 0x1E8;
+    Picture_SetPalettes(arg0 + 0xE0, (s32 *)(arg0 + 0x1EC));
+}
+#pragma cplusplus reset
+
+/* Tells where the name goes in the frame of a portrait. */
+s32 LifePortraitFrame_GetNamePlace(void *arg0) {
+    u16 pos[2];
+    u16 *p = (u16 *)Layout_GetPlace(FILE_mylife_chara_win, 0x40000040);
+    pos[0] = p[0];
+    pos[1] = p[1];
+    pos[0] = (s16)pos[0] + Pane_GetWorldX(arg0);
+    pos[1] = (s16)pos[1] + Pane_GetWorldY(arg0);
+    return *(s32 *)pos;
+}
+
+/* Tells where the face goes in the frame of a portrait. */
+s32 LifePortraitFrame_GetFacePlace(void *arg0) {
+    u16 pos[2];
+    u16 *p = (u16 *)Layout_GetPlace(FILE_mylife_chara_win, 0x4000004C);
+    pos[0] = p[0];
+    pos[1] = p[1];
+    pos[0] = (s16)pos[0] + Pane_GetWorldX(arg0);
+    pos[1] = (s16)pos[1] + Pane_GetWorldY(arg0);
+    return *(s32 *)pos;
+}
+
+#pragma cplusplus on
+/* Creates the short animated picture of a talk, of 14 drawings. */
+extern "C" void *LifeCutIn_New(void *arg0) {
+    void *p = Memory_New(0x200);
+    if (p != 0) {
+        Pane_Create(p);
+        *(void **)p = ((u8 *)lbl_1_data_133350);
+        Picture_Create((u8 *)p + 0xF0);
+        *(s32 *)((u8 *)p + 0x1F0) = 0;
+        *(u8 *)((u8 *)p + 0xDD) = 0;
+        *(u8 *)((u8 *)p + 0xDC) = 0;
+        *(u8 *)((u8 *)p + 0xDE) = 0;
+        *(s32 *)((u8 *)p + 0xE0) = 0;
+        *(s32 *)((u8 *)p + 0xE4) = 1;
+    }
+    if (p == 0) return 0;
+    Screen_AttachNode(p, (void *)arg0);
+    ((VObj408C88 *)p)->v3C();
+    return p;
+}
+
+/* Deletes the short animated picture of a talk. */
+extern "C" void *LifeCutIn_Destroy(Obj40999C *arg0, s32 arg1) {
+    if (arg0 != 0) {
+        VObj408E18 *o;
+        if (&arg0->unk1F0 != 0 && (o = arg0->unk1F0) != 0 && o != 0) {
+            o->v08(1);
+        }
+        Picture_Destroy(&arg0->unkF0, -1);
+        Pane_Destroy(arg0, 0);
+        if (arg1 > 0) Memory_Delete(arg0);
+    }
+    return arg0;
+}
+
+/* Prepares the short animated picture of a talk. */
+extern "C" void LifeCutIn_Init(Obj40999C *arg0) {
+    VObj408E18 *obj;
+    VObj408E18 *old;
+    Pane_SetRoot(arg0, 0);
+    Screen_AttachNode(&arg0->unkF0, (void *)arg0);
+    Pane_SetRoot(&arg0->unkF0, 0);
+    obj = (VObj408E18 *)SurfBuilder_Create(0x40);
+    old = arg0->unk1F0;
+    if (old != 0 && old != obj) {
+        if (old != 0) {
+            old->v08(1);
+        }
+    }
+    arg0->unk1F0 = obj;
+}
+
+/* Starts the short animated picture. */
+extern "C" void LifeCutIn_Start(void *arg0) {
+    M2C_FIELD(arg0, u8 *, 0xDE) = 1;
+}
+
+/* Adds the drawings of the animated picture one by one. */
+extern "C" void LifeCutIn_Update(u8 *p) {
+    s32 i;
+    s32 n;
+    s32 *q;
+    if (p[0xDE] != 0) {
+        p[0xDC] = 0;
+        *(s32 *)(p + 0xE0) = *(s32 *)(p + 0xE0) + 1;
+        if (*(s32 *)(p + 0xE0) >= *(s32 *)(p + 0xE4) * 14) {
+            p[0xDC] = 1;
+            if (p[0xDD] != 0) {
+                *(s32 *)(p + 0xE0) = 0;
+            } else {
+                *(s32 *)(p + 0xE0) = *(s32 *)(p + 0xE4) * 14 - 1;
+                p[0xDE] = 0;
+            }
+        }
+        n = *(s32 *)(p + 0xE0) / *(s32 *)(p + 0xE4);
+        SurfBuilder_Clear(*(void **)(p + 0x1F0));
+        q = lbl_1_data_133318;
+        for (i = 0; i <= n; q++, i++) {
+            SurfBuilder_AddFromFile(*(void **)(p + 0x1F0), FILE_mylife_common_circle, *q);
+        }
+        Picture_SetData(p + 0xF0, SurfBuilder_Build(*(void **)(p + 0x1F0), 1));
+    }
+}
+#pragma cplusplus reset
+
+/* Tells whether the animated picture has shown all its drawings. */
+u8 LifeCutIn_IsOver(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0xDC);
+}
+
+/* Says how many frames each drawing of the animated picture lasts. */
+void LifeCutIn_SetSpeed(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE4) = arg1;
+}
+
+/* Gives a name of MLB Life by its group and number: persons, cars, articles. */
+void *LifeText_GetName(s32 arg0, s32 arg1) {
+    s32 *p = (s32 *)FileData_GetAddress(FILE_mylife_common_pawa_code, 0x40004F64);
+    p = (s32 *)FileData_GetAddress(FILE_mylife_common_pawa_code, p[arg0]);
+    return FileData_GetAddress(FILE_mylife_common_pawa_code, p[arg1]);
+}
+
+/* Creates the gauge of the player's form on the practice card. */
+void *LifeConditionGauge_New(void *arg0, void *arg1) {
+    void *p;
+    if (arg1 == 0) {
+        return 0;
+    }
+    p = Memory_NewInHeap(0x360, 1);
+    if (p != 0) {
+        p = LifeConditionGauge_Create(p);
+    }
+    if (p == 0) {
+        return 0;
+    }
+    PitchChart_AttachTo(p, arg0);
+    LifeConditionGauge_Build(p, arg1);
+    return p;
+}
+
+s32 lbl_1_data_1332B8[2] = { 0x400000fc, 0x40000144 };
+
+s32 lbl_1_data_1332C0[6] = { 0x400083e0, 0x40008600, 0x40008820, 0x40008a40, 0x40008c60, 0 };
+
+void *lbl_1_data_1332D8[16] = {
+    0, 0, (void *)LifePortraitFrame_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
+    (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,
+    (void *)Pane_ClearChanged, (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect,
+    (void *)LifePortraitFrame_Build
+};
+
+s32 lbl_1_data_133318[14] = {
+    0x400002f8, 0x40000340, 0x40000388, 0x400003d0, 0x40000418, 0x40000460, 0x400004a8, 0x400004f0, 0x40000538,
+    0x40000580, 0x400005c8, 0x40000610, 0x40000658, 0x400006a0
+};
+
+void *lbl_1_data_133350[16] = {
+    0, 0, (void *)LifeCutIn_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
+    (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,
+    (void *)Pane_ClearChanged, (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)LifeCutIn_Init
+};

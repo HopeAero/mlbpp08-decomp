@@ -129,6 +129,7 @@ extern "C" void Pane_SetPos(void *, void *);
 struct VecBase_5A7490 {
     f32 x, y, z, w;
     VecBase_5A7490() { x = y = z = 0.0f; w = 1.0f; }
+    VecBase_5A7490(f32 width, f32 height) { x = width; y = height; z = 0.0f; w = 1.0f; }
     VecBase_5A7490 &operator=(const VecBase_5A7490 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
 typedef VecBase_5A7490 Vec_5A7490 __attribute__((aligned(16)));
@@ -142,7 +143,7 @@ public:
 };
 extern "C" {
 extern VecBase_5A7490 lbl_1_bss_1ED40;
-extern Vec_5A7490 lbl_1_bss_1ED50[3];
+extern VecBase_5A7490 lbl_1_bss_1ED50[3];
 extern void *lbl_1_data_14E000[];
 extern void *lbl_1_data_14DFB8[];
 }
@@ -674,7 +675,6 @@ extern "C" void *OfficeBalloonZoomList_DestroyBlock(void *arg0, s32 arg1) {
 
 extern void Pane_Update(void *);
 extern void Pane_UpdateMatrix(void *);
-const f32 lbl_1_rodata_3C5D0[8] = { 0.3f, 0.05f, 4.0f, 2.0f, 6.0f, 2.5f, 8.0f, 3.0f };
 void *lbl_1_data_14DF94[9] = {
     0, (void *)0xffffffff, (void *)OfficeBalloon_StepRest, 0, (void *)0xffffffff, (void *)OfficeBalloon_StepZoom, 0, (void *)0xffffffff,
     (void *)OfficeBalloon_StepWait
@@ -688,3 +688,11 @@ void *lbl_1_data_14DFB8[18] = {
 void *lbl_1_data_14E000[3] = { 0, 0, (void *)OfficeBalloonZoomList_Destroy };
 void *lbl_1_data_14E00C[3] = { 0, 0, (void *)OfficeBalloonZoomList_DestroyBase };
 void *lbl_1_data_14E018[4] = { 0, 0, (void *)OfficeBalloonZoomList_DestroyBlock, 0 };
+
+/* How fast the shadows of the cards move, and how far each one goes. */
+#pragma cplusplus on
+extern "C" {
+VecBase_5A7490 lbl_1_bss_1ED40(0.3f, 0.05f);
+VecBase_5A7490 lbl_1_bss_1ED50[3] = { VecBase_5A7490(4.0f, 2.0f), VecBase_5A7490(6.0f, 2.5f), VecBase_5A7490(8.0f, 3.0f) };
+}
+#pragma cplusplus reset

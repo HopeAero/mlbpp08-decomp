@@ -25,7 +25,5 @@ void LifePracticePanel_InitStatics(void) {
 #pragma cplusplus reset
 __declspec(section ".ctors") static void (*const fn_1_408BA8_ctor)(void) = LifePracticePanel_InitStatics;
 
-u32 lbl_1_bss_1D540[2];
-u32 lbl_1_bss_13708[10126];
 u32 lbl_1_bss_13700[2];
 u32 pitchSkills2B_40D8E8[20];

@@ -60,7 +60,6 @@ const f32 gFielderJumpSpeeds[16] = {
     0.12f, 0.122f, 0.125f, 0.127f, 0.13f, 0.132f, 0.135f, 0.138f,
 };
 extern u8 gHeadShakeDirs[];
-extern const f32 lbl_1_rodata_271C4;
 extern f32 gFielderProbe[];
 extern u8 Math_GetEighthTo(f32, f32, f32, f32);
 extern u8 Anim_MirrorDir(u8);
@@ -2951,18 +2950,6 @@ void Fielder_ApplyPositionPenalty(s32 arg0) {
     }
 }
 #pragma opt_propagation reset
-void fn_1_357BFC(arg0)
-s32 arg0;
-{
-    u8 *p;
-
-    p = (u8 *)gField;
-    p += arg0 * 0x150;
-    M2C_FIELD(p, f32 *, 0x2C8) = M2C_FIELD(p, f32 *, 0x2C0) / lbl_1_rodata_271C4;
-    p = (u8 *)gField;
-    p += arg0 * 0x150;
-    M2C_FIELD(p, f32 *, 0x2CC) = M2C_FIELD(p, f32 *, 0x2C4) / lbl_1_rodata_271C4;
-}
 #pragma dont_inline off
 #pragma auto_inline off
 extern void Fielder_UpdateModelPos(s32);
@@ -3239,10 +3226,22 @@ void Fielder_PlaceForPlay(u32 i) {
 #pragma auto_inline reset
 #pragma dont_inline reset
 
-extern const f32 lbl_1_rodata_271C4;
 extern s32 Rand_Get(void);
 extern void Fielder_SetState(s32, s32);
 void Fielder_StartTagPause(void);
+void fn_1_357BFC(arg0)
+s32 arg0;
+{
+    u8 *p;
+
+    p = (u8 *)gField;
+    p += arg0 * 0x150;
+    M2C_FIELD(p, f32 *, 0x2C8) = M2C_FIELD(p, f32 *, 0x2C0) / 10.26739f;
+    p = (u8 *)gField;
+    p += arg0 * 0x150;
+    M2C_FIELD(p, f32 *, 0x2CC) = M2C_FIELD(p, f32 *, 0x2C4) / 10.26739f;
+}
+
 /* Works out where to draw the fielder from his place on the field. */
 void Fielder_UpdateModelPos(s32 arg0)
 {

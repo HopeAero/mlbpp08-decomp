@@ -1,98 +1,21 @@
-/* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
+/* Functions from 0x006FBB60 to 0x006FC2AC of ovl_main. */
 #include "common.h"
+#include "game/match/match_state.h"
+#include "game/match/field/field_play.h"
 #include "game/stadium/types.h"
+#include "engine/2d/update_task.h"
+#include "game/match/field/ball.h"
+#include "game/match/play_camera.h"
 #include "engine/gfx/texture_scroll.h"
+#include "engine/model/model_node.h"
+#include "engine/model/texture_set.h"
+#include "game/replay/replay_mix.h"
+#include "game/stadium/chase_field.h"
 #include "game/stadium/comerica_park.h"
+#include "engine/memory.h"
+#include "engine/system/task.h"
 #include "game/stadium/fountains.h"
 
-extern void Node3D_SetChanged(void *, s32);
-
-/* raise a part's height (+0x44) by step, and report once it reaches limit */
-#pragma cplusplus on
-static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
-    step = *(f32 *)(part + 0x44) + step;
-    *(f32 *)(part + 0x44) = step;
-    if (step >= limit) {
-        *(f32 *)(part + 0x44) = limit;
-        Node3D_SetChanged(part, 1);
-    }
-}
-#pragma cplusplus reset
-
-extern u8 *gMatch;
-extern u32 Random_GetBelow_8005F600(s32);
-#pragma cplusplus on
-struct FieldVec {
-    f32 x, y, z, w;
-    FieldVec(f32 x_, f32 y_, f32 z_, f32 w_) { x = x_; y = y_; z = z_; w = w_; }
-    FieldVec(const FieldVec &v) { x = v.x; y = v.y; z = v.z; w = v.w; }
-} __attribute__((aligned(16)));
-#pragma cplusplus reset
-static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
-    p[0] = a;
-    p[1] = a;
-    p[2] = a;
-    p[3] = b;
-}
-extern void Node3D_SetChanged(void *, s32);
-static inline void fn_1_6FBB60_release(s32 *slot) {
-    if (*slot != 0) {
-        Fountains_Destroy(*slot, 1);
-        *slot = 0;
-    }
-}
-
-#pragma function_align 4
-
-#pragma function_align reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline off
-
-#pragma dont_inline reset
-
-#pragma fp_contract off
-
-#pragma fp_contract reset
-
-#define G6F (*(G_6FAD94 **)&gMatch)
-
-#pragma dont_inline on
-
-#pragma dont_inline off
-
-#pragma cplusplus reset
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-#pragma cplusplus on
-#pragma dont_inline off
-#pragma inline_depth(8)
-static inline void F08_6FBC80(O6FBC80 *o) { o->f08(); }
-static inline void F18_6FBC80(O6FBC80 *o) { o->f18(); }
-#pragma cplusplus reset
-typedef struct O6FBC80 O6FBC80;
-
-#pragma dont_inline reset
-#pragma cplusplus on
-#pragma dont_inline off
-#pragma inline_depth(8)
-extern "C" void Node3D_SetChanged(void *, s32);
-extern "C" u32 Random_GetBelow_8005F600(s32);
 const f32 fadeSteps_6FBED0[15][2] = {
     { 1.5f, 0.0f },
     { 1.375f, 0.071429f },
@@ -110,7 +33,146 @@ const f32 fadeSteps_6FBED0[15][2] = {
     { 1.0f, 0.928571f },
     { 1.0f, 1.0f }
 };
+
+extern void Node3D_SetChanged(void *, s32);
+
+extern u8 *gMatch;
+extern u32 Random_GetBelow_8005F600(s32);
+
+extern void __destroy_arr(void *, void *, s32, s32);
+extern void __construct_array(void *, void *, void *, s32, s32);
+extern void Fountains_Build(void *, void *, void *, void *, void *);
+
+#define G6F (*(G_6FAD94 **)&gMatch)
+
+#pragma dont_inline on
+/* Removes the fountains of a stadium. */
+s32 Fountains_Destroy(s32 arg0, s32 arg1) {
+    if (arg0 != 0) {
+        if (*(void **)arg0 != 0) {
+            if (*(void **)arg0 != 0) {
+                Memory_DeleteArray(*(void **)arg0);
+                *(s32 *)arg0 = 0;
+            }
+        }
+        __destroy_arr((u8 *)arg0 + 0x10, TextureScroll_Destroy, 0x40, 2);
+        if (arg1 > 0) Memory_Delete((void *)arg0);
+    }
+    return arg0;
+}
+
+#pragma use_lmw_stmw on
+/* Creates the fountains of a stadium from its pieces of type 18. */
+void *Fountains_Open(void *arg0, void *arg1, void *arg2, void *arg3) {
+    s32 *p = (s32 *)Memory_New(0xA0);
+    if (p != 0) {
+        p[0] = 0;
+        p[1] = 0;
+        __construct_array(p + 4, TextureScroll_Init, TextureScroll_Destroy, 0x40, 2);
+        p[0x24] = 0;
+    }
+    if (p != 0) {
+        Fountains_Build(p, arg0, arg1, arg2, arg3);
+    }
+    return p;
+}
+#pragma cplusplus on
+extern "C" void ModelNode_SetTextureSet(void *, void *);
+extern "C" void TextureSet_AddHook(void *, void *);
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline reset
+#pragma dont_inline off
+#pragma inline_depth(8)
+static inline void F08_6FBC80(O6FBC80 *o) { o->f08(); }
+
+static inline void F18_6FBC80(O6FBC80 *o) { o->f18(); }
+#pragma cplusplus reset
+typedef struct O6FBC80 O6FBC80;
+typedef struct V6FBC80 { f32 x, y, z, w; } V6FBC80;
+typedef struct Ent6FBC80 { O6FBC80 *obj; s8 t; u8 pad[3]; } Ent6FBC80;
+typedef struct Src6FBC80 { u8 pad[0x52]; u8 kind; u8 pad2; } Src6FBC80;
+typedef struct Self6FBC80 { Ent6FBC80 *list; s32 count; u8 pad8[8]; u8 work[2][0x40]; s32 done; } Self6FBC80;
+extern f32 lbl_1_data_1658E8[];
+
+/* Finds the fountain pieces, flattens them and gives them the picture of the water that runs. */
+void Fountains_Build(void * self_, void * n_, void * src_, void * objs_, void * unused4) {
+    Self6FBC80 * self = (Self6FBC80 *)self_;
+    s32 n = (s32)n_;
+    Src6FBC80 * src = (Src6FBC80 *)src_;
+    O6FBC80 ** objs = (O6FBC80 **)objs_;
+    s32 i;
+    s32 k;
+    s32 j;
+    O6FBC80 *first;
+    O6FBC80 *m;
+
+    for (i = 0; i < n; i++) {
+        if (src[i].kind == 0x18) {
+            self->count++;
+        }
+    }
+    if (self->count == 0) {
+        return;
+    }
+    self->list = Memory_NewArray(self->count * 8);
+    k = 0;
+    for (i = 0; i < n; i++) {
+        if (src[i].kind == 0x18) {
+            V6FBC80 v __attribute__((aligned(16)));
+            self->list[k].obj = objs[i];
+            v.x = 0.0f;
+            v.y = 0.0f;
+            v.z = 0.0f;
+            v.w = 1.0f;
+            {
+                V6FBC80 *c = (V6FBC80 *)((u8 *)self->list[k].obj + 0x60);
+                c->x = v.x;
+                c->y = v.y;
+                c->z = v.z;
+                c->w = v.w;
+            }
+            Node3D_SetChanged(self->list[k].obj, 1);
+            F18_6FBC80(self->list[k].obj);
+            self->list[k].t = -Random_GetBelow_8005F600(10);
+            k++;
+        }
+    }
+    first = self->list[0].obj;
+    m = (O6FBC80 *)((void *(*)(void))TextureSet_Create)();
+    for (i = 0; i < 2; i++) {
+        ((void (*)(void *, void *))TextureScroll_SetTexture)(self->work[i], (*(void ***)(*(u8 **)(((u8 *(*)(void *))ModelNode_GetModel)(first) + 0xC) + 8))[i * 2]);
+        ((void (*)(void *, void *))TextureSet_AddHook)(m, self->work[i]);
+        ((s32 (*)(s32, f32, f32))TextureScroll_SetSpeed)((s32)(self->work[i]), 0.0f, (*(f32 *)lbl_1_data_1658E8));
+    }
+    for (j = 0; j < self->count; j++) {
+        ((void (*)(void *, void *))ModelNode_SetTextureSet)(self->list[j].obj, m);
+    }
+    if (m != 0) {
+        F08_6FBC80(m);
+    }
+    self->done = 1;
+}
+
+#pragma dont_inline reset
+#pragma dont_inline on
+f32 lbl_1_data_1658E8[2] = { 5.33333f, 0.0f };
+
+extern void Node3D_SetChanged(void *, s32);
+
+extern u8 *gMatch;
+extern u32 Random_GetBelow_8005F600(s32);
+extern void Node3D_SetChanged(void *, s32);
+
+#define G6F (*(G_6FAD94 **)&gMatch)
+#pragma cplusplus on
+extern "C" void Node3D_SetChanged(void *, s32);
+extern "C" u32 Random_GetBelow_8005F600(s32);
+
+#pragma dont_inline reset
+#pragma dont_inline off
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec6FBED0;
+
 struct Obj6FBED0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(); virtual void vf18();
     u8 pad[0x60 - 4];
@@ -118,6 +180,7 @@ struct Obj6FBED0 {
 };
 typedef struct { Obj6FBED0 *obj; s8 phase; } E6FBED0;
 typedef struct { E6FBED0 *list; s32 count; u8 pad8[0x88]; s32 state; } S6FBED0;
+
 static inline void setScale_6FBED0(Obj6FBED0 *o, f32 x, f32 y, f32 z, f32 w) {
     f32 v[4] __attribute__((aligned(16)));
     o->x = v[0] = x;
@@ -127,6 +190,7 @@ static inline void setScale_6FBED0(Obj6FBED0 *o, f32 x, f32 y, f32 z, f32 w) {
     Node3D_SetChanged(o, 1);
     o->vf18();
 }
+
 /* Lets the fountains die down one frame. */
 extern "C" void Fountains_UpdateStop(void *self_) {
     S6FBED0 *self = (S6FBED0 *)self_;
@@ -156,12 +220,7 @@ extern "C" void Fountains_UpdateStop(void *self_) {
         }
     }
 }
-#pragma inline_depth(smart)
-#pragma dont_inline reset
-#pragma cplusplus reset
-#pragma cplusplus on
-#pragma dont_inline off
-#pragma inline_depth(8)
+
 /* Makes the fountains rise, and then tremble, one frame. */
 extern "C" void Fountains_UpdateRun(s32 self_) {
 #define self ((S6FBED0 *)self_)
@@ -197,7 +256,6 @@ extern "C" void Fountains_UpdateRun(s32 self_) {
     }
 }
 #undef self
-#pragma inline_depth(smart)
-#pragma dont_inline reset
 #pragma cplusplus reset
-
+#pragma dont_inline reset
+#pragma inline_depth(smart)

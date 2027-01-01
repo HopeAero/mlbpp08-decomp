@@ -154,7 +154,10 @@ static s32 helpFile41D = 4053;
 s32 frameFile41D = FILE_env_fast;
 static s32 faceFile41D = 3994;
 static s32 commonFile41D = 1110;
-s32 screenFiles41D[11] = { FILE_env_common, FILE_env_menu_common };
+#pragma cplusplus on
+s32 screenFiles41D[11] = { FILE_env_common, FILE_env_menu_common, commonFile41D, mainFile41D, itemFile41D, tabFile41D, digitFile41D,
+    helpFile41D, frameFile41D, faceFile41D };
+#pragma cplusplus reset
 u32 backTex41D = 0x40000448;
 u32 frameTex41D = 0x4004A35C;
 static u32 rowPos41D[3] = { 0x400000A4, 0x400000A8, 0x400000AC };

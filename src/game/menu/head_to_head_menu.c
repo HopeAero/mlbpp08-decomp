@@ -673,7 +673,7 @@ void HeadToHeadMenu_StartLeave(void) {
     fn_1_17308();
 }
 
-extern const s32 lbl_1_rodata_37198[];
+const s32 lbl_1_rodata_37198[3] = { FILE_season_team_stats, FILE_env_teamname, 0 };
 /* Loads the pictures for the head-to-head standings. */
 void HeadToHeadMenu_RequestFiles(void *arg0) {
     fn_1_230268(arg0);
@@ -833,7 +833,7 @@ void HeadToHeadMenu_FillResults(void *arg0) {
     void Pane_SetPos(void *, void *);
     u8 *HeadToHead_Get();
     void NumberText_SetValue(void *, s32, s32, s32);
-    void StandingsNumber_StyleEqualValue();
+    void StandingsNumber_StyleEqualValue(void *);
     s32 Team_ListInterleagueRivals();
     void TeamName_ShowTeam(void *, s32);
     s32 buf[7];
@@ -962,21 +962,35 @@ void HeadToHeadMenu_FillResults(void *arg0) {
     }
 }
 
+#pragma cplusplus on
+extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
+    f32 *v = (f32 *)arg;
+    v[0] = v[1] = v[2] = 0.0f;
+    v[3] = 1.0f;
+}
+#pragma cplusplus reset
+
 /* Applies the standings style for the lower of two numbers. */
 void StandingsNumber_StyleLowerValue(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
-    f32 *k = (f32 *)((u8 *)lbl_1_rodata_37198);
     NumberText_SetColor(arg0, 1);
-    Node_SetColor(arg0, Math_SetFourFloats(v, k[5], k[6], k[5], k[4]));
+    Node_SetColor(arg0, Math_SetFourFloats(v, 238.0f / 255.0f, 130.0f / 255.0f, 238.0f / 255.0f, 1.0f));
 }
 
 /* Applies the standings style for the higher of two numbers. */
 void StandingsNumber_StyleHigherValue(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
-    f32 *k = (f32 *)((u8 *)lbl_1_rodata_37198);
     NumberText_SetColor(arg0, 3);
-    Node_SetColor(arg0, Math_SetFourFloats(v, k[7], k[8], k[9], k[4]));
+    Node_SetColor(arg0, Math_SetFourFloats(v, 135.0f / 255.0f, 206.0f / 255.0f, 250.0f / 255.0f, 1.0f));
 }
+/* Grey numbers: as many wins as losses. */
+#pragma cplusplus on
+extern "C" __attribute__((never_inline)) inline void StandingsNumber_StyleEqualValue(void *arg0) {
+    f32 v[4] __attribute__((aligned(16)));
+    NumberText_SetColor(arg0, 0);
+    Node_SetColor(arg0, Math_SetFourFloats(v, 211.0f / 255.0f, 211.0f / 255.0f, 211.0f / 255.0f, 1.0f));
+}
+#pragma cplusplus reset
 #pragma cplusplus on
 s32 lbl_1_data_146AB0 = 0x4013C814;
 static s32 blockTex54E[2] = { 0x40144C48, 0x40144C90 };
@@ -998,7 +1012,13 @@ static s32 otherPos54E[2] = { 0x40144AEC, 0x40144B70 };
 static s32 smallPos54E[2] = { 0x40144B04, 0x40144B50 };
 static s32 cursorPos54E[2] = { 0x4013C788, 0x4013C78C };
 typedef struct Point54E { f32 x, y, z, w; } Point54E __attribute__((aligned(16)));
-extern Point54E lbl_1_bss_1E9F0;
+#pragma cplusplus on
+extern "C" void *Math_SetPoint(void *, f32, f32);
+struct ScreenSize54E : Point54E {
+    ScreenSize54E(f32 width, f32 height) { Math_SetPoint(this, width, height); }
+};
+#pragma cplusplus reset
+extern struct ScreenSize54E lbl_1_bss_1E9F0;
 extern "C" {
 void *Picture_AddFromFile(void *, s32, u32, s32);
 void *Math_SetPoint(void *, f32, f32);
@@ -1018,12 +1038,6 @@ void TeamName_ShowTeam(void *, s32);
 void Vec_Scale(void *, void *, f32);
 void Vec_Add(void *, void *, void *);
 void Vec_AddSelf(void *, void *);
-}
-/* Grey numbers: as many wins as losses. */
-static inline void h397CA8_54F(void *arg0) {
-    Point54E color;
-    NumberText_SetColor(arg0, 0);
-    Node_SetColor(arg0, Math_SetFourFloats(&color.x, 0.827451f, 0.827451f, 0.827451f, 1.0f));
 }
 class Widget54FA {
 public:
@@ -1085,10 +1099,6 @@ extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 
-const s32 lbl_1_rodata_37198[3] = { FILE_season_team_stats, FILE_env_teamname, 0 };
-__declspec(section ".rodata") f32 lbl_1_rodata_371A4 = 0.0f;
-/* parts of colours that no code left in the file reads */
-extern "C" const f32 lbl_1_rodata_371A8[8] = { 1.0f, 238.0f / 255.0f, 130.0f / 255.0f, 135.0f / 255.0f, 206.0f / 255.0f, 250.0f / 255.0f, 211.0f / 255.0f, 0.0f };
 /* Builds the head-to-head table: a scrolling grid per league, up to 7 rows of teams against every team of the
    league plus six columns for the other one, each cell with its wins, a dash and its losses. */
 extern "C" void HeadToHeadMenu_BuildResultsGrid(void *arg0) {
@@ -1125,10 +1135,10 @@ extern "C" void HeadToHeadMenu_BuildResultsGrid(void *arg0) {
     SeasonLayout_GetPictureSpanByPair(&markPos, (void *)FILE_season_team_stats, markPos54E);
     Math_CopyVec4_F118(&self->markPos, &markPos);
     Math_CopyVec4_F118(&self->gridStart, Math_SetPoint(&gridStart, start.x + teamWidth, start.y));
-    Math_CopyVec4_F118(&self->columnStep, Math_SetPoint(&columnStep, columnWidth, lbl_1_rodata_371A4));
-    Math_CopyVec4_F118(&self->otherStep, Math_SetPoint(&otherStep, otherWidth, lbl_1_rodata_371A4));
-    Math_SetPoint(&rowOrigin, lbl_1_rodata_371A4, headHeight);
-    Math_SetPoint(&rowStep, lbl_1_rodata_371A4, rowHeight);
+    Math_CopyVec4_F118(&self->columnStep, Math_SetPoint(&columnStep, columnWidth, 0.0f));
+    Math_CopyVec4_F118(&self->otherStep, Math_SetPoint(&otherStep, otherWidth, 0.0f));
+    Math_SetPoint(&rowOrigin, 0.0f, headHeight);
+    Math_SetPoint(&rowStep, 0.0f, rowHeight);
     SeasonLayout_GetPictureSpan(&dashPos, FILE_season_team_stats, cell54E, dashPos54E);
     SeasonLayout_GetPictureSpan(&win1, FILE_season_team_stats, cell54E, scorePos54E[0]);
     Math_CopyVec4_F118(&self->winPos[0], &win1);
@@ -1287,4 +1297,7 @@ void *lbl_1_data_146B68[72] = {
     (void *)fn_1_34748, (void *)SeasonScreen_BuildSceneHelp, (void *)SeasonScreen_HasSceneHelpMode,
     (void *)SeasonScreen_GetSceneHelpMode, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
-Point54E lbl_1_bss_1E9F0;
+#pragma cplusplus on
+#pragma dont_inline off
+ScreenSize54E lbl_1_bss_1E9F0(640.0f, 480.0f);
+#pragma cplusplus reset

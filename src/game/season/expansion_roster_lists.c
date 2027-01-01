@@ -83,22 +83,14 @@ typedef struct Obj685244 {
 } Obj685244;
 extern s32 lbl_1_bss_22958[29];
 extern void *lbl_1_data_15E0B4[];
-extern s32 Input_IsAcceptPressed(s32);
-extern void ListCursor_SetIndex(void *, s32);
 /* lbl_1_data_15DF18 is six variables: start scale, end scale and frames of two animations */
 extern f32 lbl_1_data_15DF18_00;
 extern u32 PlayerTable_GetMainPosition(u16);
 extern u32 PlayerTable_GetBattingSide(u16);
 extern u32 PlayerTable_GetThrowingHand(u16);
 extern s32 *ExpansionGradeList_GetAt(void *, u32);
-extern s32 Input_IsCancelPressed(s32);
-extern s32 Input_IsHelpPressed(void);
-extern void SeasonScreen_OpenHelpOverlay(void *);
-extern s32 Input_IsUpPressed(s32);
-extern s32 Input_IsDownPressed(s32);
 extern void *lbl_1_data_15E094[];
 s32 Season_GetPlaceRecord(s32);
-extern void *Text_GetSeasonText(s32, s32);
 extern void *lbl_1_data_15E07C[];
 u8 *ExpansionPositionList_GetAt(void *, int);
 void ExpansionPositionList_SwapAt(void *, int, int);
@@ -110,7 +102,6 @@ typedef void (Obj6813::*Obj6813Fn)();
 typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 
 void *Season_GetUserTeam(void);
-extern void TalkLog_SetEnabled(void *, s32);
 /* What DraftScoutingText_EvaluatePlayer finds out about a player's abilities. */
 
 #define N_COLOR(n) (*(s32 *)((n) + 0x148))
@@ -162,8 +153,6 @@ typedef void (Obj64A8B8::*Obj64A8B8Fn)();
 
 #pragma cplusplus reset
 #pragma cplusplus reset
-
-s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
 
@@ -241,8 +230,6 @@ extern s32 lbl_1_data_158288[4][17];
 #pragma push
 #pragma dont_inline on
 
-void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-
 #pragma pop
 
 #pragma push
@@ -277,16 +264,10 @@ extern "C" void *Season_GetUserTeam(void);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" s32 Input_IsDeletePressed(s32);
-extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" s32 Input_IsCancelPressed(s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-extern unsigned int Node_IsVisible(void *);
-extern s32 Input_IsAcceptPressed(s32);
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -351,72 +332,7 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline on
 
-extern s32 Input_IsRightPressed(s32);
-extern s32 Input_IsLeftPressed(s32);
-extern s32 Input_IsAcceptPressed(s32);
-extern s32 Input_IsCancelPressed(s32);
-extern s32 Input_IsDeletePressed(s32);
-extern s32 Input_IsMinusPressed(s32);
-extern s32 Input_IsHelpPressed(void);
-extern void SeasonScreen_OpenHelpOverlay(void *);
-__declspec(weak) void (OfficeMenu_HandleOfficeInput)(u8 *p) {
-    extern int OfficeActions_MoveActionUp(void *);
-    extern int OfficeActions_MoveActionDown(void *);
-    extern int OfficeActions_MoveActionLeft(void *);
-    extern int OfficeActions_OpenActionSubmenu(void *);
-    extern int OfficeActions_CloseActionSubmenu(void *);
-    extern int OfficeActions_ChooseAction(void *);
-    extern int OfficeActions_SaveAdvanceChoices(void *);
-    if (Input_IsMinusPressed(0) != 0) {
-        OfficeMenu_ChangePanel(p);
-    } else if (Node_IsVisible(OfficeActions_GetRootNode(*(u8 **)(p + 0x2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(*(u8 **)(p + 0x2BC8)) == 0) {
-        if (Input_IsUpPressed(0) != 0) {
-            OfficeActions_MoveActionUp(*(void **)(p + 0x2BC8));
-        } else if (Input_IsDownPressed(0) != 0) {
-            OfficeActions_MoveActionDown(*(void **)(p + 0x2BC8));
-        } else if (Input_IsRightPressed(0) != 0) {
-            OfficeActions_OpenActionSubmenu(*(void **)(p + 0x2BC8));
-        } else if (Input_IsLeftPressed(0) != 0) {
-            OfficeActions_MoveActionLeft(*(void **)(p + 0x2BC8));
-        } else if (Input_IsCancelPressed(0) != 0) {
-            OfficeActions_CloseActionSubmenu(*(void **)(p + 0x2BC8));
-        } else if (Input_IsDeletePressed(0) != 0) {
-            if (OfficeActions_SaveAdvanceChoices(*(void **)(p + 0x2BC8)) != 0) {
-                if (TalkLog_Get() != 0) {
-                    TalkLog_SetEnabled(TalkLog_Get(), 0);
-                }
-                *(s32 *)(p + 0x2BB0) = 0xEF;
-                Screen_SetState(p, 7);
-            }
-        } else if (Input_IsAcceptPressed(0) != 0) {
-            s32 r = OfficeActions_ChooseAction(*(void **)(p + 0x2BC8));
-            if (r != 0) {
-                if (TalkLog_Get() != 0) {
-                    TalkLog_SetEnabled(TalkLog_Get(), 0);
-                }
-                *(s32 *)(p + 0x2BB0) = r;
-                if (r == 5) {
-                    YesNoWindow_SetText(*(void **)(p + 0x2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
-                    YesNoWindow_Open(*(void **)(p + 0x2BDC), 1, 1);
-                    OfficeMenu_SetStep(p, 6);
-                } else {
-                    Screen_SetState(p, 7);
-                }
-                Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            }
-        } else if (Input_IsHelpPressed() != 0) {
-            if (TalkLog_Get() != 0) {
-                TalkLog_SetEnabled(TalkLog_Get(), 0);
-            }
-            SeasonScreen_OpenHelpOverlay(p);
-        }
-    }
-    OfficeMenu_UpdateHelp(p);
-}
-
 #pragma dont_inline reset
-
-extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 
 #pragma dont_inline on
 
@@ -438,10 +354,6 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec657C18;
 
 #pragma cplusplus reset
 
-extern s32 Input_IsCancelPressed(s32);
-extern s32 Input_IsHelpPressed(void);
-extern void SeasonScreen_OpenHelpOverlay(void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline on
@@ -463,8 +375,6 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 Input_IsLeftPressed(s32);
-extern "C" s32 Input_IsRightPressed(s32);
 extern "C" void SeasonExpansionRoster_PickPresetClubs(void);
 
 #pragma cplusplus reset
@@ -539,10 +449,6 @@ struct S6595D0 { u8 b[16]; } __attribute__((aligned(16)));
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" s32 Input_IsHelpPressed(void);
-extern "C" void SeasonScreen_OpenHelpOverlay(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -709,7 +615,6 @@ struct Buf6621EC { u8 b[16]; } __attribute__((aligned(16)));
 #pragma dont_inline on
 
 #pragma dont_inline reset
-void SeasonScreen_OpenHelpOverlay(void *);
 #define O664888 (*(void **)(arg0 + 0x2B98))
 #pragma cplusplus on
 static inline s32 v3C664888(void *o) { return ((V664888 *)o)->v3C(); }
@@ -728,9 +633,6 @@ static inline s32 v4C664888(void *o) { return ((V664888 *)o)->v4C(); }
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern s32 Input_IsLeftPressed(s32);
-extern s32 Input_IsRightPressed(s32);
 
 #pragma dont_inline on
 
@@ -829,8 +731,6 @@ static inline s32 v3C667A08(void *p) { return ((V667A08 *)p)->v3C(); }
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" {
-s32 Input_IsCancelPressed(s32);
-void *Text_GetSeasonText(s32, s32);
 }
 
 #pragma cplusplus reset
@@ -864,7 +764,6 @@ void *Text_GetSeasonText(s32, s32);
 
 #pragma cplusplus reset
 
-extern u8 *Arrange_GetSlot(s32);
 #pragma dont_inline on
 
 #pragma cplusplus on
@@ -874,61 +773,6 @@ extern u8 *Arrange_GetSlot(s32);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
-extern void TeamGrid_SetCursorInUse(void *, s32);
-__declspec(weak) void (fn_1_66B5F4)(u8 *p) {
-    extern int TeamGrid_IsAtTop(void *);
-    extern void *TeamGrid_MoveUp(void *);
-    extern int TeamGrid_IsAtBottom(void *);
-    extern void *TeamGrid_MoveDown(void *);
-    extern void *TeamGrid_MoveLeft(void *);
-    extern void *TeamGrid_MoveRight(void *);
-    extern int TeamGrid_GetTeam(void *, int);
-    extern int Arrange_IsSlotUsed(int);
-    if (Input_IsUpPressed(0) != 0) {
-        if (TeamGrid_IsAtTop(*(void **)(p + 0x3228)) != 0) {
-            TeamEntryMenu_PlaceSelectionCursor(p, 1);
-            Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        } else if (TeamGrid_MoveUp(*(void **)(p + 0x3228)) != 0) {
-            Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        }
-    } else if (Input_IsDownPressed(0) != 0) {
-        if (TeamGrid_IsAtBottom(*(void **)(p + 0x3228)) != 0) {
-            TeamEntryMenu_PlaceSelectionCursor(p, 1);
-            Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        } else if (TeamGrid_MoveDown(*(void **)(p + 0x3228)) != 0) {
-            Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        }
-    } else if (Input_IsLeftPressed(0) != 0) {
-        if (TeamGrid_MoveLeft(*(void **)(p + 0x3228)) != 0) {
-            Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        }
-    } else if (Input_IsRightPressed(0) != 0) {
-        if (TeamGrid_MoveRight(*(void **)(p + 0x3228)) != 0) {
-            Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        }
-    } else if (Input_IsAcceptPressed(0) != 0) {
-        s32 id = TeamGrid_GetTeam(*(void **)(p + 0x3228), 0);
-        if (Arrange_IsSlotUsed(id - 0x21) != 0) {
-            s32 k = id - 0x21;
-            *(s32 *)(p + 0x2D80) = k;
-            if ((u32)(Arrange_GetSlot(k)[2] - 0x1F) <= 1) {
-                Sound_PlayEffect(Engine_GetSound(), 0x1003);
-            } else {
-                TeamGrid_SetCursorInUse(*(void **)(p + 0x3228), 2);
-                ListCursor_SetIndex(p + 0x2BA8, 0);
-                TeamEntryMenu_PlaceSelectionCursor(p, 0);
-                TeamEntryMenu_SetStep(p, 2);
-                Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            }
-        }
-    } else if (Input_IsCancelPressed(0) != 0) {
-        TeamEntryMenu_PlaceSelectionCursor(p, 1);
-        Sound_PlayEffect(Engine_GetSound(), 0x1002);
-    } else if (Input_IsHelpPressed() != 0) {
-        SeasonScreen_OpenHelpOverlay(p);
-    }
-}
 
 #pragma cplusplus on
 #pragma dont_inline on

@@ -52,35 +52,19 @@ typedef struct {
     u8 pad0[0x24];
     void *unk24;
 } Sub83A8;
-typedef struct {
-    f32 quad83A8[4];
-    f32 quad83B8[4];
-    f32 quad83C8[4];
-    f32 quad83D8[4];
-    f32 quad83E8[8][4];
-    f32 quad8468[8][4];
-    f32 quad84E8[8][4];
-    f32 quad8568[8][4];
-    f32 quad85E8[8][4];
-    f32 quad8668[8][4];
-    f32 quad86E8[4];
-    f32 quad86F8[4];
-    f32 quad8708[4];
-    f32 quad8718[4];
-    f32 quad8728[4];
-    f32 quad8738[4];
-    f32 quad8748[10][4];
-    f32 quad87E8[10][4];
-    f32 quad8888[10][4];
-    f32 quad8928[10][4];
-    f32 quad89C8[4][4];
-    f32 quad8A08[4];
-    f32 quad8A18[4];
-    s32 count;
-    void *unk684;
-    Sub83A8 sub[2];
-} Bss83A8;
-extern Bss83A8 lbl_1_bss_83A8;
+#pragma cplusplus on
+struct Place {
+    f32 v[4];
+    Place(f32 left, f32 top, f32 right, f32 bottom) {
+        v[0] = left;
+        v[1] = top;
+        v[2] = right;
+        v[3] = bottom;
+    }
+};
+#pragma cplusplus reset
+extern struct Place sQuad83C8[1];
+extern struct Place sQuad83D8[1];
 static inline void Release83A8(Sub83A8 *p) {
     if (p->unk24 != 0) {
         DeferredFree_Add(p->unk24);
@@ -89,20 +73,36 @@ static inline void Release83A8(Sub83A8 *p) {
 }
 extern void *lbl_1_data_25858[];
 extern void *lbl_1_data_25890[];
-extern Bss156A0C gShirtImage;
+#pragma cplusplus on
+extern "C" void *memset(void *, int, unsigned long);
+extern "C" {
+void DCFlushRange(void *, u32);
+extern u8 gMem1Heap[];
+}
+/* A picture to paint on, with its own memory. */
+struct Target156C98 {
+    u16 high, wide;
+    s32 format;
+    void *data;
+    u8 padC[0x18];
+    void *memory;
+    void *get() { return memory = Heap_Alloc(gMem1Heap, 0x10000, 0x20); }
+    void clear() { memset(memory, 0, 0x10000); DCFlushRange(memory, 0x10000); data = memory; }
+    void release() { if (memory != 0) { DeferredFree_Add(memory); memory = 0; } }
+};
+#pragma cplusplus reset
+extern struct Target156C98 sShirtPicture;
 
 typedef struct {
     Bss156A0C *tex;
     s32 unk4;
 } Entry157A5C;
-extern Bss156A0C gCapImage;
+extern struct Target156C98 sCapPicture;
 
 void UniformCanvas_Reset(void *);
 extern s32 gGraphics;
-extern s32 lbl_1_bss_8A2C;
+extern void *sCanvas;
 extern const f32 lbl_8031BDE8;
-extern f32 lbl_1_bss_83C8[4];
-extern f32 lbl_1_bss_83D8[4];
 s32 Gfx_GetTextures(s32);
 void TexSet_LoadImage(void *, void *, s32);
 void TexSet_InvalidateImage(void *, void *);
@@ -140,7 +140,7 @@ static inline void Render158110(void *tex, void *pal)
     color[1] = 1.0f;
     color[2] = 1.0f;
     color[3] = 1.0f;
-    Gfx_DrawTexelRect(gGraphics, lbl_1_bss_83C8, lbl_8031BDE8, lbl_1_bss_83D8, pal, 0);
+    Gfx_DrawTexelRect(gGraphics, sQuad83C8[0].v, lbl_8031BDE8, sQuad83D8[0].v, pal, 0);
     Gfx_SetBlendType((void *)gGraphics, 1);
     Gfx_SetAlphaUpdate((void *)gGraphics, enable);
 }
@@ -208,12 +208,12 @@ void *UniformCanvas_Create(void *arg0) {
     fields[1] = 0;
     fields[2] = 0;
     fields[3] = 0;
-    gShirtImage.width = 0x80;
-    gShirtImage.height = 0x80;
-    gShirtImage.format = 4;
-    gCapImage.width = 0x40;
-    gCapImage.height = 0x20;
-    gCapImage.format = 4;
+    sShirtPicture.wide = 0x80;
+    sShirtPicture.high = 0x80;
+    sShirtPicture.format = 4;
+    sCapPicture.wide = 0x40;
+    sCapPicture.high = 0x20;
+    sCapPicture.format = 4;
     UniformCanvas_Reset(arg0);
     return arg0;
 }
@@ -264,33 +264,96 @@ void UniformCanvas_PaintShirtBase(void *);
 void UniformPainter_PaintNumber(void *);
 void UniformCanvas_PaintCapBase(void *);
 void UniformCanvas_RestoreScreen(void);
-void DCFlushRange(void *, u32);
 void *memcpy(void *, const void *, unsigned long);
-extern u8 gMem1Heap[];
-extern f32 lbl_1_bss_83B8[4];
 }
 static inline f32 *set4(f32 *v, f32 x, f32 y, f32 z, f32 w) { v[0] = x; v[1] = y; v[2] = z; v[3] = w; return v; }
 static inline Rect156C98 *setRect(Rect156C98 *r, s32 x, s32 y, s32 w, s32 h) { r->x = x; r->y = y; r->w = w; r->h = h; return r; }
-/* A picture to paint on, with its own memory. */
-struct Target156C98 {
-    u16 high, wide;
-    s32 format;
-    void *data;
-    u8 padC[0x18];
-    void *memory;
-    void *get() { return memory = Heap_Alloc(gMem1Heap, 0x10000, 0x20); }
-    void clear() { memset(memory, 0, 0x10000); DCFlushRange(memory, 0x10000); data = memory; }
-    void release() { if (memory != 0) { DeferredFree_Add(memory); memory = 0; } }
-};
 /* The file's own data, one object each and in this order. */
-static f32 sQuad83A8[1][4], sQuad83B8[1][4], sQuad83C8[1][4], sQuad83D8[1][4];
-static f32 sQuad83E8[8][4], sQuad8468[8][4], sQuad84E8[8][4], sQuad8568[8][4], sQuad85E8[8][4], sQuad8668[8][4];
-static f32 sQuad86E8[1][4], sQuad86F8[1][4], sQuad8708[1][4], sQuad8718[1][4], sQuad8728[1][4], sQuad8738[1][4];
-static f32 sQuad8748[10][4], sQuad87E8[10][4], sQuad8888[10][4], sQuad8928[10][4], sQuad89C8[4][4], sQuad8A08[1][4], sQuad8A18[1][4];
+/* A rectangle of a picture: left, top, right and bottom. */
+Place sQuad83A8[1] = { Place(0.0f, 0.0f, 128.0f, 128.0f) };
+Place sQuad83B8[1] = { Place(0.0f, 0.0f, 128.0f, 128.0f) };
+Place sQuad83C8[1] = { Place(0.0f, 0.0f, 64.0f, 32.0f) };
+Place sQuad83D8[1] = { Place(0.0f, 0.0f, 64.0f, 32.0f) };
+Place sQuad83E8[8] = {
+    Place(36.0f, 47.0f, 44.0f, 59.0f), Place(4.0f, 28.0f, 12.0f, 40.0f),
+    Place(4.0f, 37.0f, 12.0f, 49.0f), Place(4.0f, 42.0f, 12.0f, 54.0f),
+    Place(2.0f, 28.0f, 10.0f, 40.0f), Place(2.0f, 37.0f, 10.0f, 49.0f),
+    Place(2.0f, 42.0f, 10.0f, 54.0f), Place(38.0f, 47.0f, 46.0f, 59.0f),
+};
+Place sQuad8468[8] = {
+    Place(44.0f, 47.0f, 52.0f, 59.0f), Place(12.0f, 28.0f, 20.0f, 40.0f),
+    Place(12.0f, 37.0f, 20.0f, 49.0f), Place(12.0f, 42.0f, 20.0f, 54.0f),
+    Place(10.0f, 28.0f, 18.0f, 40.0f), Place(10.0f, 37.0f, 18.0f, 49.0f),
+    Place(10.0f, 42.0f, 18.0f, 54.0f), Place(46.0f, 47.0f, 54.0f, 59.0f),
+};
+Place sQuad84E8[8] = {
+    Place(52.0f, 47.0f, 60.0f, 59.0f), Place(20.0f, 28.0f, 28.0f, 40.0f),
+    Place(20.0f, 37.0f, 28.0f, 49.0f), Place(20.0f, 42.0f, 28.0f, 54.0f),
+    Place(18.0f, 28.0f, 26.0f, 40.0f), Place(18.0f, 37.0f, 26.0f, 49.0f),
+    Place(18.0f, 42.0f, 26.0f, 54.0f), Place(54.0f, 47.0f, 62.0f, 59.0f),
+};
+Place sQuad8568[8] = {
+    Place(36.0f, 47.0f, 48.0f, 59.0f), Place(4.0f, 28.0f, 16.0f, 40.0f),
+    Place(4.0f, 37.0f, 16.0f, 49.0f), Place(4.0f, 42.0f, 16.0f, 54.0f),
+    Place(2.0f, 28.0f, 14.0f, 40.0f), Place(2.0f, 37.0f, 14.0f, 49.0f),
+    Place(2.0f, 42.0f, 14.0f, 54.0f), Place(38.0f, 47.0f, 50.0f, 59.0f),
+};
+Place sQuad85E8[8] = {
+    Place(48.0f, 47.0f, 60.0f, 59.0f), Place(16.0f, 28.0f, 28.0f, 40.0f),
+    Place(16.0f, 37.0f, 28.0f, 49.0f), Place(16.0f, 42.0f, 28.0f, 54.0f),
+    Place(14.0f, 28.0f, 26.0f, 40.0f), Place(14.0f, 37.0f, 26.0f, 49.0f),
+    Place(14.0f, 42.0f, 26.0f, 54.0f), Place(50.0f, 47.0f, 62.0f, 59.0f),
+};
+Place sQuad8668[8] = {
+    Place(42.0f, 47.0f, 54.0f, 59.0f), Place(10.0f, 28.0f, 22.0f, 40.0f),
+    Place(10.0f, 37.0f, 22.0f, 49.0f), Place(10.0f, 42.0f, 22.0f, 54.0f),
+    Place(8.0f, 28.0f, 20.0f, 40.0f), Place(8.0f, 37.0f, 20.0f, 49.0f),
+    Place(8.0f, 42.0f, 20.0f, 54.0f), Place(44.0f, 47.0f, 56.0f, 59.0f),
+};
+Place sQuad86E8[1] = { Place(64.0f, 88.0f, 85.0f, 120.0f) };
+Place sQuad86F8[1] = { Place(85.0f, 88.0f, 106.0f, 120.0f) };
+Place sQuad8708[1] = { Place(106.0f, 88.0f, 127.0f, 120.0f) };
+Place sQuad8718[1] = { Place(64.0f, 88.0f, 96.0f, 120.0f) };
+Place sQuad8728[1] = { Place(96.0f, 88.0f, 128.0f, 120.0f) };
+Place sQuad8738[1] = { Place(80.0f, 88.0f, 112.0f, 120.0f) };
+Place sQuad8748[10] = {
+    Place(56.0f, 16.0f, 64.0f, 32.0f), Place(8.0f, 0.0f, 16.0f, 16.0f),
+    Place(16.0f, 0.0f, 24.0f, 16.0f), Place(24.0f, 0.0f, 32.0f, 16.0f),
+    Place(32.0f, 0.0f, 40.0f, 16.0f), Place(40.0f, 0.0f, 48.0f, 16.0f),
+    Place(48.0f, 0.0f, 56.0f, 16.0f), Place(56.0f, 0.0f, 64.0f, 16.0f),
+    Place(40.0f, 16.0f, 48.0f, 32.0f), Place(48.0f, 16.0f, 56.0f, 32.0f),
+};
+Place sQuad87E8[10] = {
+    Place(16.0f, 16.0f, 32.0f, 32.0f), Place(0.0f, 32.0f, 16.0f, 48.0f),
+    Place(16.0f, 32.0f, 32.0f, 48.0f), Place(32.0f, 32.0f, 48.0f, 48.0f),
+    Place(48.0f, 32.0f, 64.0f, 48.0f), Place(0.0f, 48.0f, 16.0f, 64.0f),
+    Place(16.0f, 48.0f, 32.0f, 64.0f), Place(32.0f, 48.0f, 48.0f, 64.0f),
+    Place(48.0f, 48.0f, 64.0f, 64.0f), Place(0.0f, 16.0f, 16.0f, 32.0f),
+};
+Place sQuad8888[10] = {
+    Place(112.0f, 32.0f, 128.0f, 64.0f), Place(16.0f, 0.0f, 32.0f, 32.0f),
+    Place(32.0f, 0.0f, 48.0f, 32.0f), Place(48.0f, 0.0f, 64.0f, 32.0f),
+    Place(64.0f, 0.0f, 80.0f, 32.0f), Place(80.0f, 0.0f, 96.0f, 32.0f),
+    Place(96.0f, 0.0f, 112.0f, 32.0f), Place(112.0f, 0.0f, 128.0f, 32.0f),
+    Place(80.0f, 32.0f, 96.0f, 64.0f), Place(96.0f, 32.0f, 112.0f, 64.0f),
+};
+Place sQuad8928[10] = {
+    Place(32.0f, 32.0f, 64.0f, 64.0f), Place(0.0f, 64.0f, 32.0f, 96.0f),
+    Place(32.0f, 64.0f, 64.0f, 96.0f), Place(64.0f, 64.0f, 96.0f, 96.0f),
+    Place(96.0f, 64.0f, 128.0f, 96.0f), Place(0.0f, 96.0f, 32.0f, 128.0f),
+    Place(32.0f, 96.0f, 64.0f, 128.0f), Place(64.0f, 96.0f, 96.0f, 128.0f),
+    Place(96.0f, 96.0f, 128.0f, 128.0f), Place(0.0f, 32.0f, 32.0f, 64.0f),
+};
+Place sQuad89C8[4] = {
+    Place(0.0f, 19.0f, 64.0f, 51.0f), Place(0.0f, 15.0f, 64.0f, 47.0f),
+    Place(0.0f, 0.0f, 64.0f, 64.0f), Place(16.0f, 19.0f, 80.0f, 51.0f),
+};
+Place sQuad8A08[1] = { Place(0.0f, 0.0f, 64.0f, 32.0f) };
+Place sQuad8A18[1] = { Place(0.0f, 0.0f, 64.0f, 32.0f) };
 static s32 sPainters;
-static void *sCanvas;
-static Target156C98 sShirtPicture;
-static Target156C98 sCapPicture;
+void *sCanvas;
+Target156C98 sShirtPicture;
+Target156C98 sCapPicture;
 /* What a look holds for the uniform painter: pictures and palettes, each with the index in use (-1 none). */
 struct Painter156C98 {
     void *vt;
@@ -497,7 +560,7 @@ extern "C" void UniformPainter_PaintShirt(Painter156C98 *p, Entry157A5C *picture
         TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
         TexSet_LoadPalette((void *)Gfx_GetTextures(gGraphics), palette, 0);
         TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), picture, 0);
-        Gfx_DrawTexelRect(gGraphics, sQuad89C8[*(s32 *)(p->who + 0x128)], lbl_8031BDE8, part, set4(color, 1.0f, 1.0f, 1.0f, 1.0f), 0);
+        Gfx_DrawTexelRect(gGraphics, sQuad89C8[*(s32 *)(p->who + 0x128)].v, lbl_8031BDE8, part, set4(color, 1.0f, 1.0f, 1.0f, 1.0f), 0);
     }
     GXFlush();
     GXSetTexCopySrc(0, 0, 128, 128);
@@ -629,7 +692,7 @@ extern "C" void UniformPainter_PaintCap(Painter156C98 *p, Entry157A5C *pictures,
             TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
             TexSet_LoadPalette((void *)Gfx_GetTextures(gGraphics), palette, 0);
             TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), picture, 0);
-            Gfx_DrawTexelRect(gGraphics, sQuad8A08[0], lbl_8031BDE8, sQuad8A18[0], set4(color, 1.0f, 1.0f, 1.0f, 1.0f), 0);
+            Gfx_DrawTexelRect(gGraphics, sQuad8A08[0].v, lbl_8031BDE8, sQuad8A18[0].v, set4(color, 1.0f, 1.0f, 1.0f, 1.0f), 0);
         }
         GXFlush();
         GXSetTexCopySrc(0, 0, 64, 32);
@@ -707,7 +770,7 @@ extern "C" void UniformCanvas_PaintShirtBase(void *arg0) {
     TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), picture, 0);
     enable = Gfx_GetAlphaUpdate((void *)gGraphics) != 0;
     Gfx_SetAlphaUpdate((void *)gGraphics, 1);
-    Gfx_DrawTexelRect(gGraphics, lbl_1_bss_83A8.quad83A8, lbl_8031BDE8, lbl_1_bss_83B8, set4(color, 1.0f, 1.0f, 1.0f, 1.0f), 0);
+    Gfx_DrawTexelRect(gGraphics, sQuad83A8[0].v, lbl_8031BDE8, sQuad83B8[0].v, set4(color, 1.0f, 1.0f, 1.0f, 1.0f), 0);
     Gfx_SetBlendType((void *)gGraphics, 1);
     Gfx_SetAlphaUpdate((void *)gGraphics, enable);
 }
@@ -716,7 +779,7 @@ extern "C" void UniformCanvas_PaintShirtBase(void *arg0) {
 #define DRAW_DIGIT(at, digit) \
     { \
         f32 color[4] __attribute__((aligned(16))); \
-        Gfx_DrawTexelRect(gGraphics, at, lbl_8031BDE8, digit, set4(color, 1.0f, 1.0f, 1.0f, 1.0f), 0); \
+        Gfx_DrawTexelRect(gGraphics, at.v, lbl_8031BDE8, digit.v, set4(color, 1.0f, 1.0f, 1.0f, 1.0f), 0); \
     }
 /* Paints the number: on the chest where the uniform says, and on the back; each has places for one, two or three digits. */
 extern "C" void UniformPainter_PaintNumber(void *arg0) {
@@ -816,16 +879,15 @@ extern "C" void UniformCanvas_PaintCapBase(void *arg0) {
     enable = Gfx_GetAlphaUpdate((void *)gGraphics) != 0;
     Gfx_SetAlphaUpdate((void *)gGraphics, 1);
     Gfx_SetBlendType((void *)gGraphics, 0);
-    Gfx_DrawTexelRect(gGraphics, lbl_1_bss_83C8, lbl_8031BDE8, lbl_1_bss_83D8, set4(color, 1.0f, 1.0f, 1.0f, 1.0f), 0);
+    Gfx_DrawTexelRect(gGraphics, sQuad83C8[0].v, lbl_8031BDE8, sQuad83D8[0].v, set4(color, 1.0f, 1.0f, 1.0f, 1.0f), 0);
     Gfx_SetBlendType((void *)gGraphics, 1);
     Gfx_SetAlphaUpdate((void *)gGraphics, enable);
 }
 #pragma cplusplus reset
 
-extern f32 lbl_1_bss_83B8[4];
 s32 Gfx_GetLinearFilter(void *);
 void Gfx_SetLinearFilter(void *, s32);
-static void InitRect158284(f32 *rect, u32 width, u32 height)
+static inline void InitRect158284(f32 *rect, u32 width, u32 height)
 {
     rect[0] = 0.0f;
     rect[1] = 0.0f;
@@ -847,7 +909,7 @@ void UniformCanvas_RestoreScreen(void)
     desc.width = 0x80;
     desc.height = 0x80;
     desc.format = 6;
-    *(s32 *)desc.pad8 = lbl_1_bss_8A2C;
+    *(s32 *)desc.pad8 = (s32)sCanvas;
     TexSet_InvalidateImage((void *)Gfx_GetTextures(gGraphics), &desc);
     TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
     TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), &desc, 0);
@@ -898,11 +960,6 @@ void UniformCanvas_Reset(void *arg0)
 }
 
 extern void Node_Update(void *);
-const f32 lbl_1_rodata_12D0C[43] = {
-    64.0f, 32.0f, 36.0f, 47.0f, 44.0f, 59.0f, 4.0f, 28.0f, 12.0f, 40.0f, 37.0f, 49.0f, 42.0f, 54.0f, 2.0f, 10.0f,
-    38.0f, 46.0f, 52.0f, 20.0f, 18.0f, 60.0f, 26.0f, 62.0f, 48.0f, 16.0f, 14.0f, 50.0f, 22.0f, 8.0f, 56.0f, 88.0f,
-    85.0f, 120.0f, 106.0f, 127.0f, 96.0f, 80.0f, 112.0f, 24.0f, 19.0f, 51.0f, 15.0f
-};
 void * gMotionClips[820] = {
     0, 0, (void *)0x40000024, (void *)0x40001084, (void *)0x40002724, (void *)0x40004064, (void *)0x40005564,
     (void *)0x40006b44, (void *)0x40008284, (void *)0x400098a4, (void *)0x4000ab44, (void *)0x4000c1e4,

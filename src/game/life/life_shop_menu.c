@@ -119,7 +119,7 @@ typedef struct NumberTextChunk {
 typedef struct { u16 code[11]; } Digits_446370;
 typedef struct { u16 code[2]; } Sign_446370;
 typedef struct { u16 code[3]; } Unit_446370;
-__declspec(section ".rodata") static Sign_446370 lbl_1_rodata_2AE98 = { { 0x4F, 0xFFFF } };
+__declspec(section ".rodata") Sign_446370 lbl_1_rodata_2AE98 = { { 0x4F, 0xFFFF } };
 __declspec(section ".rodata") static Unit_446370 lbl_1_rodata_2AE9C = { { 0x1A0, 0x1C2, 0xFFFF } };
 __declspec(section ".rodata") static Sign_446370 lbl_1_rodata_2AEA4 = { { 3, 0xFFFF } };
 __declspec(section ".rodata") static Sign_446370 lbl_1_rodata_2AEA8 = { { 0, 0xFFFF } };
@@ -340,7 +340,8 @@ void * LifeShop_Create(void * self_) {
 }
 
 /* the vector's constructor from the shared header; the linker keeps the copy at Math_ClearVec4 */
-static void initVec4_4463D0(f32 *v) {
+__declspec(weak) void Math_ClearVec4(void *arg) {
+    f32 *v = (f32 *)arg;
     v[0] = v[1] = v[2] = 0.0f;
     v[3] = 1.0f;
 }
@@ -867,7 +868,14 @@ struct V4474F4 { virtual void p0(); virtual void p1(); virtual void v10(s32); };
 static inline void show_4474F4(void *p, s32 on) { ((V4474F4 *)p)->v10(on); }
 #pragma cplusplus reset
 typedef f32 Vec4_4474F4[4] __attribute__((aligned(16)));
-extern u8 lbl_1_bss_1D618[16];
+/* The part of the screen where the goods are seen: left, top, width and height. */
+#pragma cplusplus on
+struct ShopWindow {
+    f32 v[4];
+    ShopWindow(f32 left, f32 top, f32 width, f32 height) { Math_SetRect(v, left, top, width, height); }
+};
+#pragma cplusplus reset
+extern struct ShopWindow lbl_1_bss_1D618;
 extern void Pane_SetRect(void *, void *);
 /* builds everything the menu shows */
 void LifeShop_Build(void *self) {
@@ -904,7 +912,7 @@ void LifeShop_Build(void *self) {
     show_4474F4(((LifeShop *)self)->panel2BCC, 0);
     Screen_AttachNode((u8 *)self + 0x2C40, (void *)Screen_GetLayer(self, 11));
     Pane_SetRoot((u8 *)self + 0x2C40, 0);
-    Pane_SetRect((u8 *)self + 0x2C40, lbl_1_bss_1D618);
+    Pane_SetRect((u8 *)self + 0x2C40, &lbl_1_bss_1D618);
     Pane_SetRectTransformed((u8 *)self + 0x2C40, 1);
     Pane_SetClipping((u8 *)self + 0x2C40, 1);
     Screen_AttachNode((u8 *)self + 0x2D20, (u8 *)self + 0x2C40);
@@ -3623,7 +3631,6 @@ extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-const f32 lbl_1_rodata_2AFF8[4] = { 34.0f, 512.0f, 306.0f, 0.0f };
 char lbl_1_data_138484[3] = "%d";
 #pragma explicit_zero_data on
 s32 lbl_1_data_138488[1] = { 0 };
@@ -3671,3 +3678,8 @@ char lbl_1_data_138624[3] = "%d";
 u16 lbl_1_bss_1D6A8[32];
 u16 lbl_1_bss_1D668[32];
 u16 lbl_1_bss_1D628[32];
+
+#pragma cplusplus on
+#pragma dont_inline off
+ShopWindow lbl_1_bss_1D618(34.0f, 112.0f, 512.0f, 306.0f);
+#pragma cplusplus reset

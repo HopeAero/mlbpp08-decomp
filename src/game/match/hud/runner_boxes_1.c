@@ -1132,12 +1132,19 @@ struct ObjBA958 {
 #pragma cplusplus on
 #pragma fp_contract off
 typedef struct { f32 x, y, z, w; } V_BA67C __attribute__((aligned(16)));
-static V_BA67C lightFrom_BA67C[3];
-static V_BA67C lightTo_BA67C[3];
-static f32 cardSize_BA67C[2];
 extern "C" s32 Screen_GetPixelWidth(void *);
 extern "C" s32 Screen_GetPixelHeight(void *);
 extern "C" void *Math_SetVec4(void *, f32, f32, f32);
+struct Spot_BA67C : V_BA67C {
+    Spot_BA67C(f32 x, f32 y, f32 z) { Math_SetVec4(this, x, y, z); }
+};
+/* Where the cameras of the little windows stand and look, and the size of a card and of its window. */
+static Spot_BA67C lightFrom_BA67C[3] = { Spot_BA67C(114.753685f, 34.07157f, -78.57531f), Spot_BA67C(0.0f, 34.07157f, -262.0f),
+    Spot_BA67C(-114.753685f, 34.07157f, -78.57531f) };
+static Spot_BA67C lightTo_BA67C[3] = { Spot_BA67C(184.74706f, 0.20556f, -204.32664f), Spot_BA67C(0.0f, 0.20556f, -408.0f),
+    Spot_BA67C(-184.74706f, 0.20556f, -204.32664f) };
+static Spot_BA67C cardSize_BA67C(94.0f, 64.0f, 0.0f);
+static Spot_BA67C windowSize_BA67C(79.0f, 50.0f, 0.0f);
 extern "C" void Camera_SetFov(void *, f32);
 extern "C" void Camera_SetEye(void *, void *);
 extern "C" void Camera_SetTarget(void *, f32 *);
@@ -1161,8 +1168,8 @@ extern "C" void RunnerBoxes_PlaceCameras(u8 *self) {
         if (p != 0) {
             V_BA67C q;
             V_BA67C v;
-            f32 y = (f32)p[1] + cardSize_BA67C[1] / 2.0f - (f32)(Layout_GetHeight() / 2);
-            f32 x = (f32)p[0] + cardSize_BA67C[0] / 2.0f - (f32)(Layout_GetWidth() / 2);
+            f32 y = (f32)p[1] + cardSize_BA67C.y / 2.0f - (f32)(Layout_GetHeight() / 2);
+            f32 x = (f32)p[0] + cardSize_BA67C.x / 2.0f - (f32)(Layout_GetWidth() / 2);
             f32 w;
             Vec4_Set(&pos, x, y, 0.0f, 1.0f);
             w = (f32)Screen_GetPixelWidth(gGraphics);
@@ -1185,8 +1192,6 @@ extern "C" void RunnerBoxes_PlaceCameras(u8 *self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" f32 lbl_1_bss_79D0[];
-#pragma cplusplus on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 /* Works out the rectangle of the screen of each little window. */
@@ -1205,8 +1210,8 @@ extern "C" void RunnerBoxes_PlaceWindows(ObjBA958 *arg0) {
         if (xy != 0) {
             rect[0] = 7.0f + xy[0];
             rect[1] = 7.0f + xy[1];
-            rect[2] = rect[0] + lbl_1_bss_79D0[0];
-            rect[3] = rect[1] + lbl_1_bss_79D0[1];
+            rect[2] = rect[0] + windowSize_BA67C.x;
+            rect[3] = rect[1] + windowSize_BA67C.y;
             Pane_SetClipping(&arg0->items[i], 1);
             Pane_SetRect(&arg0->items[i], rect);
         }
@@ -1221,12 +1226,7 @@ extern "C" void RunnerBoxes_PlaceWindows(ObjBA958 *arg0) {
 
 #pragma cplusplus reset
 
-const f32 lbl_1_rodata_9B48[14] = {
-    114.753685f, 34.07157f, -78.57531f, -262.0f, -114.753685f, 184.74706f, 0.20556f, -204.32664f, -408.0f,
-    -184.74706f, 94.0f, 64.0f, 79.0f, 50.0f
-};
 void *lbl_1_data_100AC[7] = {
     0, 0, (void *)RunnerBoxes_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)RunnerBoxes_Update,
     (void *)UpdateTask_End_4B1C
 };
-f32 lbl_1_bss_79D0[4];

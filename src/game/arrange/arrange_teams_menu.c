@@ -125,8 +125,6 @@ struct V5813C {
     virtual s32 vfB8(s32);
 };
 #pragma cplusplus reset
-extern const f32 lbl_1_rodata_3910;
-extern const f32 lbl_1_rodata_3914;
 extern u8 lbl_1_data_5558[];
 extern void *Picture_GetData(void *);
 
@@ -140,7 +138,6 @@ extern void MenuScreen_Build(void *);
 extern void Screen_AddHelpItem(void *, s32);
 extern void ArrangeTeamsMenu_BuildParts(void *);
 extern void Picture_SetPalettes(void *, void *);
-extern const f32 lbl_1_rodata_3918;
 #pragma cplusplus on
 class Item5A580 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(void *); };
 struct Rec5A580 { u8 data[0xE4]; };
@@ -148,8 +145,6 @@ struct Rec5A580 { u8 data[0xE4]; };
 extern void *ArrangeTeamsMenu_Create(void *);
 extern void MenuScreen_Init(void);
 extern void *lbl_1_data_5320[];
-extern __declspec(section ".rodata") s32 lbl_1_rodata_3900[];
-extern __declspec(section ".rodata") s32 lbl_1_rodata_38E0[];
 #pragma cplusplus on
 struct Fn5A778Base {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -707,7 +702,6 @@ s32 ArrangeTeamsMenu_GetTab(void *arg0);
 void ArrangeTeamsTab_SetOpen(void *arg0, s32 arg1);
 void ArrangeTeamsMenu_DrawTitle(void *arg0, s32 arg1);
 void ArrangeTeamsMenu_SetNotice(void *arg0, s32 arg1);
-extern const s32 lbl_1_rodata_38D0[];
 typedef struct L5973C_Tbl { s32 v[3]; } L5973C_Tbl;
 #pragma cplusplus on
 class VObj {
@@ -1088,6 +1082,12 @@ void ArrangeTeamsMenu_BuildTabs(u8 *self) {
         Picture_SetData(o->sub[2], SurfBuilder_Build(o->res[2], 1));
     }
 }
+
+const s32 lbl_1_rodata_38D0[4] = { 0, 2, 3, 0 };
+__declspec(section ".rodata") s32 lbl_1_rodata_38E0[8] = {
+    0x40055a74, 0x40055ae0, 0x40055b4c, 0x40055bb8, 0x40055c70, 0x40055cdc, 0x40055d94, 0x40055e00
+};
+__declspec(section ".rodata") s32 lbl_1_rodata_3900[4] = { 0x40055900, 0x4005596c, 0x400559d8, 0 };
 #pragma use_lmw_stmw reset
 
 /* Lights up the open tab and changes its title and notice. */
@@ -1320,7 +1320,7 @@ extern "C" void DeleteTeamMenu_BuildParts(void *arg0) {
     Layout_LoadPoint(v, FILE_env_arrange_main, 0x40023AF0U);
     ((DeleteTeamMenu *)arg0)->panel = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
     Pane_SetRoot(((DeleteTeamMenu *)arg0)->panel, 0);
-    ((fn_1_59E98_Obj *)((DeleteTeamMenu *)arg0)->panel)->vf3C(lbl_1_rodata_3910, lbl_1_rodata_3914);
+    ((fn_1_59E98_Obj *)((DeleteTeamMenu *)arg0)->panel)->vf3C(498.0f, 80.0f);
     Pane_SetPosXY(((DeleteTeamMenu *)arg0)->panel, v[0], v[1]);
     Screen_AddPictureGroup(arg0, FILE_env_arrange_main, 0x40023F54, 0xC);
     Screen_AddPictureGroup(arg0, FILE_env_arrange_main, 0x40023EE8, 0xC);
@@ -1638,7 +1638,7 @@ extern "C" void ButtonIcon_Build(u8 *arg0) {
             }
         }
         arg0[0x1ED] = 1;
-        Pane_SetPosXY(arg0, lbl_1_rodata_3918, lbl_1_rodata_3918);
+        Pane_SetPosXY(arg0, 0.0f, 0.0f);
     }
 }
 
@@ -1664,13 +1664,6 @@ void ButtonIcon_SetGrey(void *arg0) {
         *(s32 *)((u8 *)arg0 + 0x1F8) = (s32)FileData_LoadPalette(p[0], p[7]);
     }
 }
-const s32 lbl_1_rodata_38D0[4] = { 0, 2, 3, 0 };
-__declspec(section ".rodata") s32 lbl_1_rodata_38E0[8] = {
-    0x40055a74, 0x40055ae0, 0x40055b4c, 0x40055bb8, 0x40055c70, 0x40055cdc, 0x40055d94, 0x40055e00
-};
-__declspec(section ".rodata") s32 lbl_1_rodata_3900[4] = { 0x40055900, 0x4005596c, 0x400559d8, 0 };
-const f32 lbl_1_rodata_3910 = 498.0f;
-const f32 lbl_1_rodata_3914 = 80.0f;
 
 /* Tells how wide and tall a button picture is. */
 void ButtonIcon_GetSize(u8 *arg0, void *arg1) {

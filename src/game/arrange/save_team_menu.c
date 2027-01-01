@@ -6,6 +6,8 @@
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/arrange/arrange_teams_menu.h"
 #include "game/arrange/fielder_select_menu.h"
@@ -17,6 +19,7 @@
 #include "game/season/ui/travel_map.h"
 #include "game/success/success_game_over.h"
 #include "game/ui/number_text.h"
+#include "game/ui/label_and_slides.h"
 #include "game/ui/panel.h"
 #include "game/ui/text_picture.h"
 #include "engine/2d/picture_group.h"
@@ -57,7 +60,6 @@ struct Obj36170 {
     Obj36170Sub sub;
 };
 #pragma cplusplus reset
-extern f32 kSaveTeamLayout[];
 
 #pragma dont_inline on
 
@@ -165,11 +167,123 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma fp_contract reset
 #pragma opt_common_subs reset
 
-extern void *lbl_1_data_3890[];
-extern f32 kSaveTeamLayout[18];
+const s32 lbl_1_rodata_2998[6] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_save,
+    FILE_env_arrange_teamflag, 0 };
+/* the text that the place of the pitcher shows when the league uses the designated hitter */
+const u16 lbl_1_rodata_29B0[8] = { 0x20EB, 0x20E4, 0x20EF, 0x20DE, 0x20E3, 0x20E0, 0x20ED, 0xFFFF };
 
-const s32 lbl_1_rodata_2998[11] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_save,
-    FILE_env_arrange_teamflag, 0, 0x20EB20E4, 0x20EF20DE, 0x20E320E0, 0x20EDFFFF, 0 };
+void __construct_array(void *, void *, void *, s32, s32);
+void __destroy_arr(void *, void *, s32, s32);
+SaveTeamMenu *SaveTeamMenu_Create(SaveTeamMenu *);
+/* Creates the Arrange screen that shows the whole team and asks whether to save it. */
+void *SaveTeamMenu_New(void *arg0) {
+    SaveTeamMenu *p = Memory_New(0x2C50);
+    if (p != NULL) {
+        p = SaveTeamMenu_Create(p);
+    }
+    Task_Start(p, arg0, -1);
+    return p;
+}
+
+extern void *lbl_1_data_3890[56];
+void SaveTeamRow_Create(void *arg0);
+s32 SaveTeamRow_Destroy(s32 arg0, s32 arg1);
+/* Prepares the screen that saves an Arrange team. */
+SaveTeamMenu* SaveTeamMenu_Create(SaveTeamMenu* arg0) {
+    MenuScreen_Create(arg0);
+    *(void **)arg0 = lbl_1_data_3890;
+    __construct_array((u8 *)arg0 + 0x2938, SaveTeamRow_Create, SaveTeamRow_Destroy, 0xC, 0xA);
+    Pane_Create((u8 *)arg0 + 0x29D0);
+    Pane_Create((u8 *)arg0 + 0x2AB0);
+    Slide_Create((u8 *)arg0 + 0x2BA0);
+    NodeGroup_Create((u8 *)arg0 + 0x2C20);
+    arg0->unk29C8 = 0;
+    arg0->unk29C4 = 0;
+    arg0->unk29B0 = 0;
+    arg0->unk29B4 = 0;
+    arg0->unk29B8 = 0;
+    arg0->unk29BC = 0;
+    arg0->unk29C0 = 0;
+    arg0->unk29CC = 0;
+    arg0->unk2C3C = 0;
+    arg0->unk2B90 = 0;
+    arg0->unk2B94 = 0;
+    arg0->unk2B98 = 0.0f;
+    arg0->unk2C40 = 0;
+    return arg0;
+}
+
+/* Prepares an empty row of that screen. */
+void SaveTeamRow_Create(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+}
+
+/* Frees a row of that screen. */
+s32 SaveTeamRow_Destroy(s32 arg0, s32 arg1) {
+    if (arg0 != 0) {
+        SaveTeamRow_Release((void *)arg0);
+        if (arg1 > 0) Memory_Delete((void *)arg0);
+    }
+    return arg0;
+}
+
+/* Frees the screen that saves an Arrange team. */
+s32 SaveTeamMenu_Destroy(s32 arg0, s32 arg1) {
+    if (arg0 != 0) {
+        NodeGroup_Destroy((u8 *)arg0 + 0x2C20, -1);
+        Slide_Destroy((u8 *)arg0 + 0x2BA0, -1);
+        Pane_Destroy((u8 *)arg0 + 0x2AB0, -1);
+        Pane_Destroy((u8 *)arg0 + 0x29D0, -1);
+        __destroy_arr((u8 *)arg0 + 0x2938, SaveTeamRow_Destroy, 0xC, 0xA);
+        MenuScreen_Destroy((void *)arg0, 0);
+        if (arg1 > 0) Memory_Delete((void *)arg0);
+    }
+    return arg0;
+}
+
+/* Base step before the files of that screen load. */
+void SaveTeamMenu_Init(void *arg0) {
+    MenuScreen_Init(arg0);
+}
+
+#pragma cplusplus on
+/* Frees the parts of that screen when it closes. */
+extern "C" void SaveTeamMenu_Release(void *arg0) {
+    if (*(VObj **)((char *)arg0 + 0x29C8) != 0) {
+        delete *(VObj **)((char *)arg0 + 0x29C8);
+        *(VObj **)((char *)arg0 + 0x29C8) = 0;
+    }
+    if (*(VObj **)((char *)arg0 + 0x29C4) != 0) {
+        delete *(VObj **)((char *)arg0 + 0x29C4);
+        *(VObj **)((char *)arg0 + 0x29C4) = 0;
+    }
+    if (*(VObj **)((char *)arg0 + 0x29B0) != 0) {
+        delete *(VObj **)((char *)arg0 + 0x29B0);
+        *(VObj **)((char *)arg0 + 0x29B0) = 0;
+    }
+    if (*(VObj **)((char *)arg0 + 0x29B4) != 0) {
+        delete *(VObj **)((char *)arg0 + 0x29B4);
+        *(VObj **)((char *)arg0 + 0x29B4) = 0;
+    }
+    if (*(VObj **)((char *)arg0 + 0x29B8) != 0) {
+        delete *(VObj **)((char *)arg0 + 0x29B8);
+        *(VObj **)((char *)arg0 + 0x29B8) = 0;
+    }
+    if (*(VObj **)((char *)arg0 + 0x29BC) != 0) {
+        delete *(VObj **)((char *)arg0 + 0x29BC);
+        *(VObj **)((char *)arg0 + 0x29BC) = 0;
+    }
+    if (*(VObj **)((char *)arg0 + 0x29C0) != 0) {
+        delete *(VObj **)((char *)arg0 + 0x29C0);
+        *(VObj **)((char *)arg0 + 0x29C0) = 0;
+    }
+    fn_1_E4D1C(arg0);
+}
+#pragma cplusplus reset
+
+
 
 /* Asks for the files of the screen that saves an Arrange team. */
 void SaveTeamMenu_LoadFiles(void *arg0) {
@@ -330,7 +444,14 @@ u8 *Arrange_GetEditedSlot(void);
 void *TeamCell_CreateForMatch(void *, s32, s32, s32, f32, f32);
 extern s32 lbl_1_data_3888;
 extern s32 lbl_1_data_388C;
-extern u8 lbl_1_bss_6F58[];
+#pragma cplusplus on
+extern "C" void Math_SetRect(void *, f32, f32, f32, f32);
+struct SaveTeamWindow {
+    f32 v[4];
+    SaveTeamWindow(f32 left, f32 top, f32 width, f32 height) { Math_SetRect(v, left, top, width, height); }
+};
+#pragma cplusplus reset
+extern struct SaveTeamWindow lbl_1_bss_6F58;
 }
 static inline V35614 *rowPos35614(V35614 *a, V35614 *b) { if (SaveTeamMenu_IsDhLeague()) return a; return b; }
 /* Creates the lists, the buttons, the scroll bar and the logo of that screen. */
@@ -396,7 +517,7 @@ extern "C" void SaveTeamMenu_BuildParts(void *self_) {
     }
     Screen_AttachNode(self + 0x29d0, (Screen_GetLayer)(self, 9));
     Pane_SetRoot(self + 0x29d0, 0);
-    Pane_SetRect(self + 0x29d0, lbl_1_bss_6F58);
+    Pane_SetRect(self + 0x29d0, &lbl_1_bss_6F58);
     Pane_SetRectTransformed(self + 0x29d0, 1);
     Pane_SetClipping(self + 0x29d0, 1);
     Screen_AttachNode(self + 0x2ab0, self + 0x29d0);
@@ -459,7 +580,6 @@ struct I35D70 { W35D70 *a; W35D70 *b; W35D70 *c; };
 struct S35D70 { u8 p0[0x2938]; I35D70 it[9]; W35D70 *x29a4; W35D70 *x29a8; W35D70 *x29ac; u8 p1[0x2c20 - 0x29b0]; V35D70 list; };
 extern "C" {
 void PositionBadge_SetPosition(void *, u8);  u8 *Arrange_GetEditedPlayer(s32); u8 Arrange_CountPlayers(void); s32 SaveTeamMenu_IsDhLeague(void);
-extern u8 lbl_1_rodata_29B0[];
 }
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
@@ -482,7 +602,7 @@ void SaveTeamMenu_FillTeam(void * self_) {
         it->c->v10(1);
         it->a->v10(1);
         if (q[1] == 1) {
-            it->b->v4C(lbl_1_rodata_29B0, 0, 6);
+            it->b->v4C((void *)lbl_1_rodata_29B0, 0, 6);
             PositionBadge_SetPosition(it->c, 1);
         } else {
             it->b->v44(Arrange_GetEditedPlayer(q[0]));
@@ -491,7 +611,7 @@ void SaveTeamMenu_FillTeam(void * self_) {
     }
     if (SaveTeamMenu_IsDhLeague()) {
         self->x29a8->v10(1);
-        self->x29a8->v4C(lbl_1_rodata_29B0, 0, 6);
+        self->x29a8->v4C((void *)lbl_1_rodata_29B0, 0, 6);
         self->x29ac->v10(1);
         PositionBadge_SetPosition(self->x29ac, 1);
         self->x29a4->v10(1);
@@ -539,7 +659,7 @@ extern "C" s32 SaveTeamMenu_IsScrolling(Obj36170 *o) {
 /* Slides the list of players one line up. */
 extern "C" void SaveTeamMenu_ScrollUp(Obj36170 *o) {
     o->sub.vf28();
-    o->sub.vf10(8, kSaveTeamLayout[0], o->rowHeight);
+    o->sub.vf10(8, 0.0f, o->rowHeight);
     o->sub.vf18(o->buf);
     o->topRow--;
     ScrollBar_SetPosition((void *)o->scrollBar, o->topRow + 9, 0);
@@ -547,7 +667,7 @@ extern "C" void SaveTeamMenu_ScrollUp(Obj36170 *o) {
 /* Slides the list of players one line down. */
 extern "C" void SaveTeamMenu_ScrollDown(Obj36170 *o) {
     o->sub.vf28();
-    o->sub.vf10(8, kSaveTeamLayout[0], -o->rowHeight);
+    o->sub.vf10(8, 0.0f, -o->rowHeight);
     o->sub.vf18(o->buf);
     o->topRow++;
     ScrollBar_SetPosition((void *)o->scrollBar, o->topRow + 9, 0);
@@ -590,7 +710,6 @@ extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
 extern "C" void fn_1_17308(void *);
-const f32 lbl_1_rodata_29F0[6] = { 1.0f, 182.0f, 110.0f, 480.0f, 399.0f, 0.0f };
 s32 lbl_1_data_3888 = 0x400004ac;
 s32 lbl_1_data_388C = 0x400005b0;
 void *lbl_1_data_3890[56] = {
@@ -609,3 +728,16 @@ void *lbl_1_data_3890[56] = {
     (void *)fn_1_14320, (void *)Screen_GoToNextScene, (void *)fn_1_1431C, (void *)fn_1_10CA0,
     (void *)MenuScreen_BuildBackground, (void *)MenuScreen_BuildParts, 0
 };
+
+/* A point at the origin. Every file that used the vector's header has its copy. */
+__declspec(weak) void Math_ClearVec4(void *arg) {
+    f32 *v = (f32 *)arg;
+    v[0] = v[1] = v[2] = 0.0f;
+    v[3] = 1.0f;
+}
+
+/* The part of the screen where the players are seen: left, top, width and height. */
+#pragma cplusplus on
+#pragma dont_inline off
+SaveTeamWindow lbl_1_bss_6F58(182.0f, 110.0f, 480.0f, 399.0f);
+#pragma cplusplus reset

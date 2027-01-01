@@ -14,7 +14,7 @@ extern __declspec(section ".data") s32 gGameModeParts;
 extern int lbl_1_data_14DE60[];
 extern int lbl_1_data_14DE78[];
 extern int lbl_1_data_14DE90[];
-static const struct { int *p; int n; } lbl_1_rodata_3C578[4] = { { lbl_1_data_14DE60, 5 }, { lbl_1_data_14DE60, 5 }, { lbl_1_data_14DE78, 6 }, { lbl_1_data_14DE90, 3 } };
+const struct { int *p; int n; } lbl_1_rodata_3C578[4] = { { lbl_1_data_14DE60, 5 }, { lbl_1_data_14DE60, 5 }, { lbl_1_data_14DE78, 6 }, { lbl_1_data_14DE90, 3 } };
 #pragma cplusplus on
 typedef void (Obj5A7008::*Obj5A7008Fn)();
 extern void *lbl_1_data_14DEC8[];
@@ -196,7 +196,3 @@ void *lbl_1_data_14DEE0[18] = {
     (void *)SpeechBalloon_IsBusy
 };
 u32 lbl_1_bss_1ED30[4];
-u32 lbl_1_bss_1ED40[4];
-u32 lbl_1_bss_1ED50[12];
-u32 lbl_1_bss_1ED80[4];
-u32 lbl_1_bss_1ED90[4];

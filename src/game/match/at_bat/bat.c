@@ -72,7 +72,6 @@ extern const u8 lbl_1_rodata_4739C[4]; /* percent chance by level (0x1B) */
 extern const u8 lbl_1_rodata_473A0[156];
 extern s32 Pitch_GetZoneRow(f32);
 extern s32 Pitch_GetZoneColumn(s32, f32);
-extern f32 lbl_1_rodata_466F4;
 extern u8 *gGameState;
 extern void Batter_PickSwingFinish(void);
 extern void *gAtBat[];
@@ -1839,10 +1838,9 @@ s32 Bat_GetHitSector(void) {
     s16 raw;
     raw = *(s16 *)((u8 *)gAtBat[0] + 0x37680);
     if (((MatchState *)gMatch)->leftBatter != 0) {
-        v = (s16)(raw * lbl_1_rodata_466F4);
-    } else {
-        v = raw;
+        raw *= -1.0f;
     }
+    v = raw;
     if (v < -30) return 0;
     if (v < -10) return 1;
     if (v < 10) return 2;
