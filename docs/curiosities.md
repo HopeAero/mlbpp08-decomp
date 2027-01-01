@@ -82,9 +82,39 @@ No accessible debug mode has been located. Leftovers identified:
 | Replay camera | Switches to choose each shot by hand and to freeze the place, the target and the zoom ([`replay_camera.c`](https://github.com/HopeAero/mlbpp08-decomp/blob/0307d7af3558/src/game/replay/replay_camera.c#L324)). Complete code; no function turns them on |
 | Change of pitcher | A switch that treats the one who comes in as left-handed; no function turns it on ([`player_change_scene.c`](https://github.com/HopeAero/mlbpp08-decomp/blob/0307d7af3558/src/game/match/player_change_scene.c#L558)) |
 | Disabled scene | Checked after each play; it would open the stadium with no players. Disabled: [`MatchState_WantsSpareScene`](https://github.com/HopeAero/mlbpp08-decomp/blob/0307d7af3558/src/game/match/state/match_state.c#L974) is a `return 0` |
-| Test events | Two whole files, `mylife_event5.pack` and `mylife_event6.pack`, with 23: `EV_TRADE_DEBUG`, `EV_TEXT_COLOR_TEST`, `EV_TEST_FACE`... The game loads both each time that somebody talks in MLB Life, and no reference to them has been found ([`life_event_ids.h`](../include/game/life/life_event_ids.h)) |
+| Test events | Two files of MLB Life, 23 events: [see below](#test-events-of-mlb-life) |
 | Test files | `debug_model` (a sphere, a cube, a cylinder, an arrow, the axes), `test_system`, `stadium_debug`, `mm_test` and `ae_test`. No references in the code |
 | Names of the steps | The tables of steps have a name field for each function, empty in all of them |
+
+### Test events of MLB Life
+
+`mylife_event5.pack` and `mylife_event6.pack` only have test events: 23 in all. The dialogue screen loads both ([`LifeTalkScreen_RequestFiles`](https://github.com/HopeAero/mlbpp08-decomp/blob/c74b660f415d/src/game/life/life_talk_screen.c#L260)), and the functions that queue them exist ([`LifeMessageQueue_AddFifthPack`](https://github.com/HopeAero/mlbpp08-decomp/blob/c74b660f415d/src/game/life/life_choice_panel.c#L253) and [`LifeMessageQueue_AddSixthPack`](https://github.com/HopeAero/mlbpp08-decomp/blob/c74b660f415d/src/game/life/life_choice_panel.c#L258)), but no call to them has been found. Most of their texts are empty.
+
+| `mylife_event5.pack` | Contents |
+| --- | --- |
+| `EV_TEST_ICON_SELECT` | Icons of the subjects: HOBBY, EAT, PRESENTING, AGENT, GOLF, DARTS, FISHING, CAR, MUSIC, TVGAME, BOOK |
+| `EV_TEST_BG` | Sequence of background pictures |
+| `EV_TEST_FACE` | Sequence of the characters who talk |
+| `EV_TEST_PARTS` | Signs of the titles and of the All-Star |
+| `EV_TEST_BIG_BG` | Change of place with a fade |
+| `EV_TEST_TUTORIAL`, `EV_TEST_TUTORIAL_PRACTICE` | Pages of the tutorial |
+| `EV_GROW_UP_REPORT_START_TEST`, `EV_GROW_UP_REPORT_END_TEST` | Opening and closing of the growth report |
+| `EV_SELF_CAMP_ITEM_TEST` | Pictures of free training and of rest |
+
+| `mylife_event6.pack` | Contents |
+| --- | --- |
+| `EV_TEST_00` | Random branches |
+| `EV_TRADE_DEBUG`, `EV_TRADE_DEBUG2` | Messages; only the text "division" is left |
+| `EV_TEXT_COLOR_TEST`, `EV_TEXT_TEST` | Lines of text, empty |
+| `EV_EXECUTE_TEST` | Call to a function |
+| `EV_SET_BG_TEST` | Change of place |
+| `EV_ORDINAL_TEST`, `EV_WORD_TEST`, `EV_INNING_TEST`, `EV_MONTH_TEST` | Codes that the game replaces with ordinals, words, innings and months |
+| `EV_SE_TEST` | Sequence of sound effects |
+| `EV_TEST_FUNC` | Three lines of text, empty |
+
+```
+python tools/disc_events.py project.bin EV_TEST_FACE
+```
 
 ## Unused content and other data
 

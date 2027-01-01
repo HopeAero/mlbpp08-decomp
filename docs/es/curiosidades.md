@@ -82,9 +82,39 @@ No se ha localizado ningún modo de depuración accesible. Restos identificados:
 | Cámara de las repeticiones | Interruptores para elegir cada plano a mano y para congelar el sitio, el punto al que mira y el zoom ([`replay_camera.c`](https://github.com/HopeAero/mlbpp08-decomp/blob/0307d7af3558/src/game/replay/replay_camera.c#L324)). Código completo; ninguna función los activa |
 | Cambio de lanzador | Un interruptor que trata a quien entra como si lanzara con la izquierda; ninguna función lo activa ([`player_change_scene.c`](https://github.com/HopeAero/mlbpp08-decomp/blob/0307d7af3558/src/game/match/player_change_scene.c#L558)) |
 | Escena desactivada | Se consulta después de cada jugada y abriría el estadio sin jugadores. Desactivada: [`MatchState_WantsSpareScene`](https://github.com/HopeAero/mlbpp08-decomp/blob/0307d7af3558/src/game/match/state/match_state.c#L974) es un `return 0` |
-| Eventos de prueba | Dos archivos enteros, `mylife_event5.pack` y `mylife_event6.pack`, con 23: `EV_TRADE_DEBUG`, `EV_TEXT_COLOR_TEST`, `EV_TEST_FACE`... El juego carga los dos cada vez que alguien habla en MLB Life, y no se ha encontrado ninguna referencia a ellos ([`life_event_ids.h`](../../include/game/life/life_event_ids.h)) |
+| Eventos de prueba | Dos archivos de MLB Life, 23 eventos: [ver abajo](#eventos-de-prueba-de-mlb-life) |
 | Archivos de prueba | `debug_model` (una esfera, un cubo, un cilindro, una flecha, los ejes), `test_system`, `stadium_debug`, `mm_test` y `ae_test`. Sin referencias en el código |
 | Nombres de los pasos | Las tablas de pasos tienen un campo de nombre por función, vacío en todas |
+
+### Eventos de prueba de MLB Life
+
+`mylife_event5.pack` y `mylife_event6.pack` contienen solo eventos de prueba: 23 en total. La pantalla de diálogos carga los dos ([`LifeTalkScreen_RequestFiles`](https://github.com/HopeAero/mlbpp08-decomp/blob/c74b660f415d/src/game/life/life_talk_screen.c#L260)), y existen las funciones para ponerlos en cola ([`LifeMessageQueue_AddFifthPack`](https://github.com/HopeAero/mlbpp08-decomp/blob/c74b660f415d/src/game/life/life_choice_panel.c#L253) y [`LifeMessageQueue_AddSixthPack`](https://github.com/HopeAero/mlbpp08-decomp/blob/c74b660f415d/src/game/life/life_choice_panel.c#L258)), pero no se ha encontrado ninguna llamada a ellas. La mayoría de sus textos están vacíos.
+
+| `mylife_event5.pack` | Contenido |
+| --- | --- |
+| `EV_TEST_ICON_SELECT` | Iconos de los temas: HOBBY, EAT, PRESENTING, AGENT, GOLF, DARTS, FISHING, CAR, MUSIC, TVGAME, BOOK |
+| `EV_TEST_BG` | Secuencia de imágenes de fondo |
+| `EV_TEST_FACE` | Secuencia de personajes que hablan |
+| `EV_TEST_PARTS` | Carteles de títulos y del All-Star |
+| `EV_TEST_BIG_BG` | Cambio de escenario con fundido |
+| `EV_TEST_TUTORIAL`, `EV_TEST_TUTORIAL_PRACTICE` | Láminas del tutorial |
+| `EV_GROW_UP_REPORT_START_TEST`, `EV_GROW_UP_REPORT_END_TEST` | Apertura y cierre del informe de progreso |
+| `EV_SELF_CAMP_ITEM_TEST` | Imágenes de entrenamiento libre y de descanso |
+
+| `mylife_event6.pack` | Contenido |
+| --- | --- |
+| `EV_TEST_00` | Ramas al azar |
+| `EV_TRADE_DEBUG`, `EV_TRADE_DEBUG2` | Mensajes; solo queda el texto «division» |
+| `EV_TEXT_COLOR_TEST`, `EV_TEXT_TEST` | Líneas de texto, vacías |
+| `EV_EXECUTE_TEST` | Llamada a una función |
+| `EV_SET_BG_TEST` | Cambio de escenario |
+| `EV_ORDINAL_TEST`, `EV_WORD_TEST`, `EV_INNING_TEST`, `EV_MONTH_TEST` | Códigos que el juego sustituye por ordinales, palabras, entradas y meses |
+| `EV_SE_TEST` | Secuencia de efectos de sonido |
+| `EV_TEST_FUNC` | Tres líneas de texto, vacías |
+
+```
+python tools/disc_events.py project.bin EV_TEST_FACE
+```
 
 ## Contenido sin usar y otros datos
 
