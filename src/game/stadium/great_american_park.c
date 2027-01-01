@@ -122,9 +122,9 @@ void GreatAmericanPark_StartHomeRunCamera(void *arg0, s32 arg1) {
         v[2] = -1320.0f;
         v[3] = 1.0f;
         M2C_FIELD(arg0, s32 *, 0x2C4) = 0x122;
-        ((FieldPlay *)gField)->unk60 = v[0] / 10.26739f;
-        ((FieldPlay *)gField)->unk64 = v[2] / 10.26739f;
-        ((FieldPlay *)gField)->unk68 = v[1] / 10.26739f;
+        ((FieldPlay *)gField)->cameraToX = v[0] / 10.26739f;
+        ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
+        ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
         { f32 size[1];
         size[0] = 15.5f;
         ((FieldPlay *)gField)->unk6C = 165.811f * size[0] / PlayCamera_GetDistance((u8 *)arg0 + 0x40); }
@@ -150,9 +150,9 @@ void GreatAmericanPark_UpdateHomeRunCamera(void *arg0, s32 arg1) {
             v[1] = 265.0f;
             v[2] = -1320.0f;
             v[3] = 1.0f;
-            ((FieldPlay *)gField)->unk60 = v[0] / 10.26739f;
-            ((FieldPlay *)gField)->unk64 = v[2] / 10.26739f;
-            ((FieldPlay *)gField)->unk68 = v[1] / 10.26739f;
+            ((FieldPlay *)gField)->cameraToX = v[0] / 10.26739f;
+            ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
+            ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
             size = 15.5f;
             far = PlayCamera_GetDistance((u8 *)arg0 + 0x40);
             ((FieldPlay *)gField)->unk6C = 165.811f * size / far;

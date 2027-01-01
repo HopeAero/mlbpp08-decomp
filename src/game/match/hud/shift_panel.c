@@ -356,7 +356,7 @@ extern "C" void ShiftPanel_RefreshNames(void *arg0) {
             break;
         }
     } else {
-        switch (gMatch->unk55) {
+        switch (gMatch->infieldFormation) {
         case 2:
             self->name[0].vf10(1);
             Picture_Load(&self->name[0], 0x78, infield296530);
@@ -381,7 +381,7 @@ extern "C" void ShiftPanel_RefreshNames(void *arg0) {
             self->name[0].vf10(0);
             break;
         }
-        switch (gMatch->unk56) {
+        switch (gMatch->outfieldFormation) {
         case 1:
             self->name[1].vf10(1);
             Picture_Load(&self->name[1], 0x78, outfield196530);
@@ -446,7 +446,7 @@ extern "C" void ShiftPanel_UpdateHelp(void *arg0) {
         Pane_SetX(&self->field, self->fieldX[gMatch->leftBatter]);
         Pane_SetY(&self->field, self->fieldY[gMatch->leftBatter]);
         home = (gMatch->unk3 ^ gMatch->bottom) == 0;
-        switch (gMatch->unk55) {
+        switch (gMatch->infieldFormation) {
         case 2: spot = Defense_GetPresetFormation(gGameState + 0x176, 2); break;
         case 1: spot = Defense_GetPresetFormation(gGameState + 0x176, 1); break;
         case 3: spot = Defense_GetPresetFormation(gGameState + 0x176, 3); break;
@@ -458,7 +458,7 @@ extern "C" void ShiftPanel_UpdateHelp(void *arg0) {
             Pane_SetX(&self->fielder[i], self->originX + self->stepX * (f32)spot[i * 2]);
             Pane_SetY(&self->fielder[i], self->originY + self->stepY * (f32)spot[i * 2 + 1]);
         }
-        switch (gMatch->unk56) {
+        switch (gMatch->outfieldFormation) {
         case 1: spot = Defense_GetPresetFormation(gGameState + 0x176, 1); break;
         case 2: spot = Defense_GetPresetFormation(gGameState + 0x176, 3); break;
         case 3: spot = Defense_GetCustomFormation(gGameState + 0x176, home, 0); break;
@@ -470,18 +470,18 @@ extern "C" void ShiftPanel_UpdateHelp(void *arg0) {
             Pane_SetY(&self->fielder[i], self->originY + self->stepY * (f32)spot[i * 2 + 1]);
         }
     }
-    if (gMatch->unk3D2 == 0 && gMatch->unk21 == 0 && gMatch->unk3D4 == 0 &&
+    if (gMatch->isDemo == 0 && gMatch->unk21 == 0 && gMatch->isReplay == 0 &&
         gMatch->unk3D8 == 0 && shown) {
         u32 keys = *(u32 *)(gAtBat + 0x377F8);
         if ((keys & 0xF800) && (keys & 0x100000)) {
             gMatch->unk22 = 3;
             gMatch->unk3B4 = 1;
-            gMatch->unk3CA = 2;
+            gMatch->step = 2;
             *(u16 *)(gGameState + 0x2AC) = 0;
             gGameState[0x2AE] = 0;
             gMatch->unk23 = 0;
             *(u32 *)(gAtBat + 0x377F8) = 0;
-            gMatch->unk24 = 5;
+            gMatch->pauseChoice = 5;
         }
     }
 }

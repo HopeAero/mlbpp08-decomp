@@ -1112,7 +1112,7 @@ static const f32 s_zoneHeight[2][2] = { { 16.21739f, 4.3173904f }, { 16.21739f, 
 
 /* Keeps in the at-bat's list whether each pitch was a strike or a ball. */
 void AtBat_LogPitch(u8 arg0) {
-    if (gMatch->unk3D4 != 0) {
+    if (gMatch->isReplay != 0) {
         return;
     }
     (*(Hist735098 **)gAtBat)->last = arg0;

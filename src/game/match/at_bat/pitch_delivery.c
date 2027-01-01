@@ -200,7 +200,7 @@ void Pitch_ScatterTarget(f32 control) {
     spread += 0.1f * Math_Sqrt(Math_Square(dx) + Math_Square(dy) / (Math_Square(10.5f) + Math_Square(11.9f)));
     tired = (255.0f - PITCH_F32(0x376F8)) / 255.0f;
     if (gMatch->unk6C8 != 0) {
-        spread += tired * (0.8f * (u32)(4 - (gMatch->unk6CF <= 4 ? gMatch->unk6CF : 4)));
+        spread += tired * (0.8f * (u32)(4 - (gMatch->cpuPitchLevel <= 4 ? gMatch->cpuPitchLevel : 4)));
     } else {
         spread += 3.0f * tired;
     }

@@ -506,11 +506,11 @@ extern void (*gCpuBatterStates[])(void);
 
 /* Runs one frame of the computer batter; if the infield moves before the pitch, he thinks again. */
 void CpuBat_Update(void) {
-    if (lbl_1_bss_25988 != gMatch->unk55 && *((u8 *)gAtBat[0] + 0x37650) == 0) {
+    if (lbl_1_bss_25988 != gMatch->infieldFormation && *((u8 *)gAtBat[0] + 0x37650) == 0) {
         *(s32 *)((u8 *)gAtBat[0] + 0x37900) = 0;
     }
     gCpuBatterStates[*(s32 *)((u8 *)gAtBat[0] + 0x37900)]();
-    lbl_1_bss_25988 = gMatch->unk55;
+    lbl_1_bss_25988 = gMatch->infieldFormation;
 }
 /* play state as the computer batter sees it */
 typedef struct CpuBat728B94 {
@@ -1576,7 +1576,7 @@ extern s32 Bat_IsPointInReach(f32, f32, f32);
 /* At the last moment, with the infield charging for the bunt, the computer batter may push it hard past them. */
 s32 CpuBat_RollPushBunt(void) {
     u8 *p = gAtBat[0];
-    if (*(s32 *)(p + 0x37644) == 6 && gMatch->unk55 == 2 && *(u8 *)(p + 0x37686) == 1 && Rand_Range(0x14) == 0) {
+    if (*(s32 *)(p + 0x37644) == 6 && gMatch->infieldFormation == 2 && *(u8 *)(p + 0x37686) == 1 && Rand_Range(0x14) == 0) {
         return 1;
     }
     return 0;
@@ -1593,7 +1593,7 @@ s32 CpuBat_ChooseBluffBunt(void) {
     if (g[0x37857] != 0 || (g[0x37711] == 1 && (*(f32 *)(g + 0x37750) > 9.224999f || *(f32 *)(g + 0x37750) < -9.224999f))) {
         return 0;
     }
-    if (gMatch->unk6D0 == 0 || gMatch->unk55 == 3) {
+    if (gMatch->unk6D0 == 0 || gMatch->infieldFormation == 3) {
         return 0;
     }
     if (gMatch->strikes == 0 && gMatch->balls > 1) {
@@ -1632,9 +1632,9 @@ u8 CpuBat_RollBluffBunt(void) {
         return 0;
     }
     odds = 25 - Player_GetContact((void *)gMatch->batter.who) / 2;
-    if (gMatch->unk55 == 2) {
+    if (gMatch->infieldFormation == 2) {
         odds -= 5;
-    } else if (gMatch->unk55 == 1) {
+    } else if (gMatch->infieldFormation == 1) {
         odds -= 2;
     }
     if (Player_GetMainPosition((void *)gMatch->batter.who) == 1

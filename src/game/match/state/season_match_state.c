@@ -724,8 +724,8 @@ s32 SeasonMatchState_Init(void *arg0) {
 /* Tells whether the user's team has just won a title. */
 s32 SeasonMatchState_HasWonTitle(u8 *arg0) {
     ((SeasonMatchState *)arg0)->unk3AE4 = 0;
-    if ((u8 *)((MatchState *)gMatch)->unk78 == gMatch + 0x6d8) {
-        ((SeasonMatchState *)arg0)->unk3AE4 = ((u8 *)((MatchState *)gMatch)->unk78)[0x884];
+    if ((u8 *)((MatchState *)gMatch)->winner == gMatch + 0x6d8) {
+        ((SeasonMatchState *)arg0)->unk3AE4 = ((u8 *)((MatchState *)gMatch)->winner)[0x884];
     }
     if (((SeasonMatchState *)arg0)->unk3AE4 == 0) {
         return 0;
@@ -1828,7 +1828,7 @@ void SeasonMatchState_StartCelebration(u8 *self) {
         team = gMatch + 0x6d8;
     }
     t.v = ((u64 (*)(void *, s32))Ballpark_GetDugoutSpot)(Stadium_Get(), 0);
-    if ((u8 *)((MatchState *)gMatch)->unk78 == team) {
+    if ((u8 *)((MatchState *)gMatch)->winner == team) {
         ((void (*)(void *, s32))fn_1_306200)(Celebration_Get(), 1);
         if (t.f[0] > (*(const f32 *)lbl_1_rodata_25F90)) {
             ((void (*)(void *, s32))fn_1_306208)(Celebration_Get(), 1);
@@ -1849,7 +1849,7 @@ void SeasonMatchState_StartCelebration(u8 *self) {
         }
     }
     ((void (*)(void *, s32))Celebration_SetTitle)(Celebration_Get(), kind);
-    ((void (*)(void *, void *))Celebration_SetTeam)(Celebration_Get(), ((MatchState *)gMatch)->unk78);
+    ((void (*)(void *, void *))Celebration_SetTeam)(Celebration_Get(), ((MatchState *)gMatch)->winner);
     ((void (*)(void *, void *))fn_1_306210)(Celebration_Get(), ((u8 *(*)(void))Season_GetYearIndex)() + 0x7d8);
     ((void (*)(void *))Celebration_Start)(Celebration_Get());
     ((void (*)(s32, s32, s32, s32))Fade_UncoverFrom)(0xc, 0, 0, 0);

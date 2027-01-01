@@ -2199,7 +2199,7 @@ extern "C" void QuickPlayScreen_CheckPitcher(u8 *arg0) {
         NEXT_STEP(self, state143A98);
         return;
     }
-    if (gMatch->unk29 == 0 && Match_GetFieldingTeamNumber() == 0 && gQuickPlaySpeed != 1 && ((u8 (*)(void *))QuickPlay_HasPitcherChanged)(self) != 0) {
+    if (gMatch->hasDesignatedHitter == 0 && Match_GetFieldingTeamNumber() == 0 && gQuickPlaySpeed != 1 && ((u8 (*)(void *))QuickPlay_HasPitcherChanged)(self) != 0) {
         if ((gMatch->fielder[0].record)[0x19] == 0) {
             fn_1_73BEB4();
         } else {
@@ -3958,7 +3958,7 @@ s32 QuickPlay_NeedsRealPitcher(void) {
     s32 found = 0;
     u32 i;
     u32 j;
-    if (gMatch->unk29 == 0) {
+    if (gMatch->hasDesignatedHitter == 0) {
         for (i = 0; i < 9; i++) {
             if (P50E6CC[(u8)i * 6 + 9] == 1 && (u8)Player_GetMainPosition(*(void **)(P50E6CC + P50E6CC[(u8)i * 6 + 8] * 0x2c + 0x104)) != 1) {
                 if (gGameState[((s32 (*)())fn_1_18A72C)() * 0x17 + 0x108] - gGameState[((s32 (*)())fn_1_18A72C)() * 0x17 + 0x105] > 0) {

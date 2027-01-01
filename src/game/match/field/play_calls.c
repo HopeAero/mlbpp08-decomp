@@ -412,10 +412,10 @@ u8 Play_IsGameEndingHomeRun(void) {
         batting = (u16)(batting + 1);
         break;
     }
-    if (gMatch->inning >= gMatch->unk1 && gMatch->bottom && fielding < batting) {
+    if (gMatch->inning >= gMatch->innings && gMatch->bottom && fielding < batting) {
         return 1;
     }
-    if (gMatch->inning < gMatch->unk1 && gMatch->bottom &&
+    if (gMatch->inning < gMatch->innings && gMatch->bottom &&
         gMatch->unk27 && batting - fielding >= gMatch->unk27) {
         ends = 1;
     }

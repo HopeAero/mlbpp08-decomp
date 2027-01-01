@@ -211,9 +211,9 @@ extern s32 lbl_1_data_165774[];
 #pragma cplusplus on
 #pragma dont_inline off
 static inline void aim6FB730(V6FB730 *v) {
-        ((FieldPlay *)gField)->unk60 = v->x / 10.26739f;
-        ((FieldPlay *)gField)->unk64 = v->z / 10.26739f;
-        ((FieldPlay *)gField)->unk68 = v->y / 10.26739f;
+        ((FieldPlay *)gField)->cameraToX = v->x / 10.26739f;
+        ((FieldPlay *)gField)->cameraToZ = v->z / 10.26739f;
+        ((FieldPlay *)gField)->cameraToY = v->y / 10.26739f;
 }
 /* After a home run in Comerica Park (Detroit), points the camera at its show before following the batter. */
 extern "C" void ComericaPark_StartHomeRunCamera(void *self_, s32 kind) {
@@ -251,9 +251,9 @@ void ComericaPark_UpdateHomeRunCamera(void *arg0, s32 arg1) {
             v[1] = 214.4639f;
             v[2] = -1429.2024f;
             v[3] = 1.0f;
-            ((FieldPlay *)gField)->unk60 = v[0] / 10.26739f;
-            ((FieldPlay *)gField)->unk64 = v[2] / 10.26739f;
-            ((FieldPlay *)gField)->unk68 = v[1] / 10.26739f;
+            ((FieldPlay *)gField)->cameraToX = v[0] / 10.26739f;
+            ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
+            ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
             size = 15.5f;
             far = PlayCamera_GetDistance((u8 *)arg0 + 0x40);
             ((FieldPlay *)gField)->unk6C = 165.811f * size / far;

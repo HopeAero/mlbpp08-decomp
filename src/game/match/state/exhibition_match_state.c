@@ -1715,7 +1715,7 @@ int Trait_IsWalkOffHomeRunActive(void) {
     if ((Traits_GetWalkOff(gMatch->batter.who + 0x7C) & 2) && gMatch->batter.unk3 < 4) {
         a = 1;
     }
-    if (a != 0 && gMatch->inning >= gMatch->unk1) {
+    if (a != 0 && gMatch->inning >= gMatch->innings) {
         b = 1;
     }
     if ((unsigned short)b != 0 && gMatch->bottom != 0) {
@@ -1731,7 +1731,7 @@ int Trait_IsWalkOffHomeRunActive(void) {
 /* A hit would end the match and the batter is good at that. */
 s32 Trait_IsWalkOffHitActive(void) {
     if ((Traits_GetWalkOff(gMatch->batter.who + 0x7C) & 1) && gMatch->batter.unk3 < 4) {
-        if (gMatch->inning >= gMatch->unk1 && gMatch->bottom != 0) {
+        if (gMatch->inning >= gMatch->innings && gMatch->bottom != 0) {
             switch (Bases_CountScoringAtPitch()) {
             case 1:
                 if (Match_GetBattingDeficit() == 0) {

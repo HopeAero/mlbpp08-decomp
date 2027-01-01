@@ -1275,7 +1275,7 @@ updateModels:
     if (mode == 3) goto checkSpecial;
     goto updateScene;
 checkButtons:
-    if (settings[0xE] == 2 && !gMatch->unk3D2 && !((u8 *)gAtBat[0])[0x37650]) {
+    if (settings[0xE] == 2 && !gMatch->isDemo && !((u8 *)gAtBat[0])[0x37650]) {
         if (buttons & 0x100) AtBatScene_SetView(arg0, 2);
         else if (buttons & 0x80) AtBatScene_SetView(arg0, 0);
         AtBatScene_RefreshScoreboard(arg0);
@@ -1285,7 +1285,7 @@ checkButtons:
     }
     goto updateScene;
 checkSpecial:
-    if (*(u16 *)(settings + 0x138) == 1 && !gMatch->unk3D2 && !((u8 *)gAtBat[0])[0x37650]) {
+    if (*(u16 *)(settings + 0x138) == 1 && !gMatch->isDemo && !((u8 *)gAtBat[0])[0x37650]) {
         AtBatScene_RefreshScoreboard(arg0);
         AtBatScene_RefreshPitcherPanel(arg0);
         AtBatScene_RefreshBatterPanel(arg0);
@@ -1365,7 +1365,7 @@ finish:
     for (i = 0; i < 4; i++) AtBatScene_UpdateUmpire(arg0, i);
     AtBatScene_PlaceRosinBag(arg0);
     AtBatScene_UpdateBallTrail(arg0);
-    if (gMatch->unk3D4 && gGameState[0xA] == 2) {
+    if (gMatch->isReplay && gGameState[0xA] == 2) {
         Call17B4B0_v10(*(void **)(arg0 + 0x144), 0);
     }
     AtBatScene_UpdateScoreboardView(arg0);
@@ -1895,7 +1895,7 @@ extern "C" void AtBatScene_HideBall(u8 *arg0) {
 
 /* Shows the mark of the bat for a bunt. */
 extern "C" void AtBatScene_ShowBuntMark(u8 *arg0) {
-    if (*((u8 *)gAtBat[0] + 0x375D8) == 2 || (gMatch->unk3D4 != 0 && gGameState[0xA] == 2)) {
+    if (*((u8 *)gAtBat[0] + 0x375D8) == 2 || (gMatch->isReplay != 0 && gGameState[0xA] == 2)) {
         (*(VDelObj75CB **)(arg0 + 0xEC))->vf10(0);
     } else {
         (*(VDelObj75CB **)(arg0 + 0xEC))->vf10(1);
@@ -3053,7 +3053,7 @@ void AtBatScene_SetView(void *arg0, s32 arg1) {
             break;
         }
     }
-    Ballpark_SetAtBatView(Stadium_Get(), gMatch->unk8);
+    Ballpark_SetAtBatView(Stadium_Get(), gMatch->atBatView);
     if (keep == 0) {
         fn_1_2AD784((u8 *)Ballpark_GetStadium(), 0);
     }
@@ -3192,23 +3192,23 @@ void Camera_SetMoundView(u8 *arg0) {
 }
 
 void fn_1_750C94(void *arg0) {
-    gMatch->unk8 = 0;
+    gMatch->atBatView = 0;
     if (gGameState[0x12] != 0) {
-        gMatch->unk8 = 1;
+        gMatch->atBatView = 1;
     }
 }
 
 void fn_1_750CC8(void *arg0) {
-    gMatch->unk8 = 4;
+    gMatch->atBatView = 4;
     if (gGameState[0x12] != 0) {
-        gMatch->unk8 = 5;
+        gMatch->atBatView = 5;
     }
 }
 
 void fn_1_750CFC(void *arg0) {
-    gMatch->unk8 = 8;
+    gMatch->atBatView = 8;
     if (gGameState[0x12] != 0) {
-        gMatch->unk8 = 9;
+        gMatch->atBatView = 9;
     }
 }
 

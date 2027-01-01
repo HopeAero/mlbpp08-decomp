@@ -818,7 +818,7 @@ static inline s32 C744C98(s32 y) {
 #define T(k) (lbl_1_bss_12068[k])
 #pragma opt_unroll_loops off
 #pragma function_align 4
-static inline s32 Count_74843C(void) { return (gMatch->unk29 != 0) + 9; }
+static inline s32 Count_74843C(void) { return (gMatch->hasDesignatedHitter != 0) + 9; }
 static inline s32 Attack_74843C(void) { return gMatch->unk3 ^ gMatch->bottom; }
 static inline s32 Other_74843C(s32 side) { return side ^ 1; }
 

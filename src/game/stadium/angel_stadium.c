@@ -421,9 +421,9 @@ extern "C" void AngelStadium_StartHomeRunCamera(void *arg0, s32 arg1) {
             guard6FF95C = 1;
         }
         f32 k;
-        ((FieldPlay *)gField)->unk60 = lbl_1_bss_25740[0] / 10.26739f;
-        ((FieldPlay *)gField)->unk64 = lbl_1_bss_25740[2] / 10.26739f;
-        ((FieldPlay *)gField)->unk68 = lbl_1_bss_25740[1] / 10.26739f;
+        ((FieldPlay *)gField)->cameraToX = lbl_1_bss_25740[0] / 10.26739f;
+        ((FieldPlay *)gField)->cameraToZ = lbl_1_bss_25740[2] / 10.26739f;
+        ((FieldPlay *)gField)->cameraToY = lbl_1_bss_25740[1] / 10.26739f;
         k = 15.5f;
         ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance((u8 *)self + 0x40);
         self->state = &V6FF95C::v9;
@@ -449,9 +449,9 @@ void AngelStadium_UpdateHomeRunCamera(void *arg0, s32 arg1) {
             v[1] = 242.77f;
             v[2] = -970.914f;
             v[3] = 1.0f;
-            ((FieldPlay *)gField)->unk60 = v[0] / 10.26739f;
-            ((FieldPlay *)gField)->unk64 = v[2] / 10.26739f;
-            ((FieldPlay *)gField)->unk68 = v[1] / 10.26739f;
+            ((FieldPlay *)gField)->cameraToX = v[0] / 10.26739f;
+            ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
+            ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
             k = 15.5f;
             ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance((u8 *)arg0 + 0x40);
         } else if (M2C_FIELD(arg0, s32 *, 0x2C4) == 0) {

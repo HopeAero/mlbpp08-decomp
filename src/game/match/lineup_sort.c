@@ -1241,7 +1241,7 @@ static inline u8 SlotOf3152F8(s32 off) {
     u8 v = ((u8 *)gMatch)[off];
 
     found = 0xFF;
-    n = gMatch->unk29;
+    n = gMatch->hasDesignatedHitter;
     n += 9;
     for (i = 0; i < n; i++) {
         if (v == (gMatch->teams[0])[i * 6 + 8]) {

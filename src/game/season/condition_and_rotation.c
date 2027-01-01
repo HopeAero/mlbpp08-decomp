@@ -416,7 +416,7 @@ void ModeMatch_StoreMatchResult(u8 *arg0) {
     u8 *base;
 
     ModeMatch_GetTeamsBySide(ModeMatch_Get(), &a, &b);
-    p = (u8 *)gMatch->unk78;
+    p = (u8 *)gMatch->winner;
     if (Q57CC68_IsSpecial(arg0, p)) {
         ModeMatch_StoreResult(arg0, (void *)lbl_1_bss_12060, (void *)lbl_1_bss_12064, 2);
     } else {
@@ -568,7 +568,7 @@ extern "C" void ModeMatch_SetupTeams(VObj57D1D8 *self, void *arg1, void *arg2) {
 #pragma cplusplus reset
 
 s32 Match_IsExtraInnings(void) {
-    return gMatch->unk1 < gMatch->inning;
+    return gMatch->innings < gMatch->inning;
 }
 
 s32 Match_IsWalkOff(void) {

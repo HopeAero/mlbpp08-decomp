@@ -897,7 +897,7 @@ void Decision_SetLeadChange(void) {
 
 /* When the match is tied, forgets who would win it, lose it or save it. */
 void Decision_ClearOnTie(void) {
-    if (((MatchState *)gMatch)->unk3D4 != 0) return;
+    if (((MatchState *)gMatch)->isReplay != 0) return;
     *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759D) = 0xFF;
     *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759C) = 0xFF;
     *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759F) = 0;
@@ -915,7 +915,7 @@ void Decision_CheckStarterWin(void) {
     extern u8 *gMatch;
     extern G73F324 *gAtBat;
 
-    if (((MatchState *)gMatch)->unk3D4 == 0
+    if (((MatchState *)gMatch)->isReplay == 0
         && *(u8 *)(((s32 *)&gAtBat)[0] + 0x3759A + (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom)) != 0xFF
         && ((MatchState *)gMatch)->inning + ((MatchState *)gMatch)->bottom == 6
         && Match_GetBattingDeficit() < 0
@@ -999,7 +999,7 @@ void Decision_AddReliever(void) {
 
 /* At the end of a half inning, notes the outs of the relievers who may get the win. */
 void Decision_UpdateReliefWin(void) {
-    if (((MatchState *)gMatch)->unk3D4 == 0) {
+    if (((MatchState *)gMatch)->isReplay == 0) {
         if (Match_GetBattingDeficit() > 0 && Match_IsStarterPitching() == 0) {
             if (*(((u8 **)&gAtBat)[0] + 0x3759C) == ((MatchState *)gMatch)->fielder[0].player) {
                 *(((u8 **)&gAtBat)[0] + 0x3759E) = (((MatchState *)gMatch)->fielder[0].record)[8];
@@ -1013,10 +1013,10 @@ void Decision_UpdateReliefWin(void) {
 }
 /* Writes in each fielder's record the position he plays now. */
 void Lineup_KeepPositions(void) {
-    if (((MatchState *)gMatch)->unk3D4 == 0) {
+    if (((MatchState *)gMatch)->isReplay == 0) {
         s32 n;
         s32 off = 0;
-        n = (((MatchState *)gMatch)->unk29 != 0) + 9;
+        n = (((MatchState *)gMatch)->hasDesignatedHitter != 0) + 9;
         while (n-- > 0) {
             u8 *q = lbl_1_bss_12068[1];
             u8 *s = q + off;
@@ -1144,19 +1144,19 @@ void Decision_Finish(void) {
     ((MatchState *)gMatch)->unk54 = vb;
     if (n != 0) {
         if (c < 0x28) {
-            p = *(P73F324 **)((u8 *)((MatchState *)gMatch)->unk78 + c * 0x2C + 0x110);
+            p = *(P73F324 **)((u8 *)((MatchState *)gMatch)->winner + c * 0x2C + 0x110);
             p->b1.f08 = p->x3 = 1;
             p->b2.f40 = 0;
             p->b1.f20 = 0;
         }
         if (va < 0x28) {
-            p = *(P73F324 **)(0x2C * va + (u8 *)((MatchState *)gMatch)->unk7C + 0x110);
+            p = *(P73F324 **)(0x2C * va + (u8 *)((MatchState *)gMatch)->loser + 0x110);
             p->x3 = 2;
             p->b1.f04 = 1;
             p->b2.f40 = 0;
         }
         if (vb < 0x28) {
-            p = *(P73F324 **)((u8 *)((MatchState *)gMatch)->unk78 + vb * 0x2C + 0x110);
+            p = *(P73F324 **)((u8 *)((MatchState *)gMatch)->winner + vb * 0x2C + 0x110);
             p->x3 = 3;
             p->b2.f80 = 1;
             p->b2.f40 = 0;

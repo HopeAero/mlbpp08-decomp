@@ -1284,7 +1284,7 @@ extern "C" void MatchLooks_LoadPitchingForm(SeqHost153368 *arg0) {
     s32 i;
     u8 *tbl = ((MatchState *)gMatch)->teams[1];
     u8 *p = tbl;
-    s32 n = ((MatchState *)gMatch)->unk29 + 9;
+    s32 n = ((MatchState *)gMatch)->hasDesignatedHitter + 9;
     s32 r;
     for (i = 0; i < n; i++) {
         if (p[9] == 1) {
@@ -1360,7 +1360,7 @@ extern "C" void MatchLooks_LoadAwayFace(SeqHost153368 *arg0) {
     s32 idx = arg0->slot;
     u8 *base = ((MatchState *)gMatch)->away;
     void *p = *(void **)(base + *(u8 *)(base + idx * 6 + 8) * 0x2C + 0x104);
-    if (idx < ((MatchState *)gMatch)->unk29 + 9) {
+    if (idx < ((MatchState *)gMatch)->hasDesignatedHitter + 9) {
         ModelFiles_LoadPlayerFace(ModelFiles_Get(), (s32 *)Look_GetFaceModel(p), 0, idx);
     } else {
         arg0->slot = 0;
@@ -1395,7 +1395,7 @@ extern "C" void MatchLooks_LoadHomeFace(SeqHost153368 *arg0) {
     s32 idx = arg0->slot;
     u8 *tbl = ((MatchState *)gMatch)->home;
     void *p = *(void **)(tbl + *(u8 *)(tbl + idx * 6 + 8) * 0x2C + 0x104);
-    if (idx < ((MatchState *)gMatch)->unk29 + 9) {
+    if (idx < ((MatchState *)gMatch)->hasDesignatedHitter + 9) {
         ModelFiles_LoadPlayerFace(ModelFiles_Get(), (s32 *)Look_GetFaceModel(p), 1, idx);
     } else {
         arg0->slot = 0;
@@ -1481,7 +1481,7 @@ extern "C" void MatchLooks_LoadAwayUniform(SeqHost1517E0 *arg0) {
     s32 idx = arg0->slot;
     u8 *tbl = ((MatchState *)gMatch)->away;
     s32 v = *(s32 *)(tbl + *(u8 *)(tbl + idx * 6 + 8) * 0x2C + 0x104);
-    if (idx < ((MatchState *)gMatch)->unk29 + 9) {
+    if (idx < ((MatchState *)gMatch)->hasDesignatedHitter + 9) {
         ModelFiles_LoadPlayerUniform(ModelFiles_Get(), ((void *(*)(s32, void *))Look_GetTeamUniform)(v, tbl), 0, idx);
     } else {
         arg0->slot = 0;
@@ -1516,7 +1516,7 @@ extern "C" void MatchLooks_LoadHomeUniform(SeqHost1517E0 *arg0) {
     s32 idx = arg0->slot;
     u8 *tbl = ((MatchState *)gMatch)->home;
     s32 v = *(s32 *)(tbl + *(u8 *)(tbl + idx * 6 + 8) * 0x2C + 0x104);
-    if (idx < ((MatchState *)gMatch)->unk29 + 9) {
+    if (idx < ((MatchState *)gMatch)->hasDesignatedHitter + 9) {
         ModelFiles_LoadPlayerUniform(ModelFiles_Get(), ((void *(*)(s32, void *))Look_GetTeamUniform)(v, tbl), 1, idx);
     } else {
         arg0->slot = 0;

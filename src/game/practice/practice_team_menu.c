@@ -466,7 +466,7 @@ extern "C" void PracticeTeamMenu_Update(TeamChoice_2A90D0 *self) {
         } else {
             Match_SetStadium(Team_GetHomeStadium(TeamGrid_GetTeam(self->grid, 0)));
         }
-        gMatch->unk29 = 0;
+        gMatch->hasDesignatedHitter = 0;
         Match_SetControlMode(0);
         Match_SetDhUsed(0);
         match->f3 = 0;

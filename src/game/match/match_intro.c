@@ -1192,7 +1192,7 @@ extern "C" void MatchIntro_Build(void *arg0) {
     s32 kind;
     u32 special;
 
-    ((MatchState *)gMatch)->unk3C8 = 0;
+    ((MatchState *)gMatch)->phase = 0;
     ((Field_320978 *)Ballpark_GetStadium())->reset(0);
     Stadium_SetHighView(Ballpark_GetStadium(), 0);
     Stadium_SetCrowdLevel(Ballpark_GetStadium(), 0);

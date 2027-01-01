@@ -540,7 +540,7 @@ extern s32 CpuSub_PickPinchHitter(u32, u32, s32);
 
 void CpuSub_ConsiderPinchHitter(void) {
     if (hasFieldersLeft()) {
-        u32 level = (u32)gMatch->unk1 / 3;
+        u32 level = (u32)gMatch->innings / 3;
         u8 *entry = CpuSub_GetBatterEntry();
         s32 inning;
         s32 lead;
@@ -786,7 +786,7 @@ s32 CpuSub_WillBatAgain(s32 arg0) {
         return 0;
     }
     start = ((u8 *)CpuSub_GetTeam())[5];
-    end = start + 3 * (gMatch->unk1 - gMatch->inning);
+    end = start + 3 * (gMatch->innings - gMatch->inning);
     end += 3 - gMatch->outs;
     if (start <= idx && idx < end) {
         return 1;

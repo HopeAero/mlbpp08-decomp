@@ -556,7 +556,7 @@ void CpuPitch_PickEasyTarget(void) {
     *((u8 *)gAtBat[0] + 0x37859) = 0;
     *(f32 *)((u8 *)gAtBat[0] + 0x378B8) = 0.0f;
     *(f32 *)((u8 *)gAtBat[0] + 0x378BC) = 10.26739f;
-    gMatch->unk6CF = 0;
+    gMatch->cpuPitchLevel = 0;
     v = *(u16 *)((u8 *)gAtBat[0] + 0x37C0E);
     if (v < 4) {
         n = 2;
@@ -595,7 +595,7 @@ void CpuPitch_PrepareWait(void) {
             n = 25;
         } else {
             on = runnerInScoring_72E328(p);
-            level = (u8)gMatch->unk6CF;
+            level = (u8)gMatch->cpuPitchLevel;
             if (level >= 2 && on) {
                 n = Rand_GetUpTo(156) + 25;
             } else if (level >= 4) {
@@ -697,7 +697,7 @@ s32 CpuPitch_PickPickoffBase(void) {
     s32 outs, strikes, balls;
     void *r;
     s32 sum;
-    if (Rand_TestChance(pickoffSkip_47510[gMatch->unk6CF])) {
+    if (Rand_TestChance(pickoffSkip_47510[gMatch->cpuPitchLevel])) {
         return 0;
     }
     if (*(gGameState + (gMatch->bottom ^ gMatch->unk3) + 0x2B8) == 0) {
@@ -844,15 +844,15 @@ void CpuPitch_UpdateAim(void) {
         CpuPitch_MoveAimTo(*(f32 *)((u8 *)gAtBat[0] + 0x378B8), *(f32 *)((u8 *)gAtBat[0] + 0x378BC));
         return;
     }
-    if (gMatch->unk6CF >= 1 && ((u8 *)gAtBat[0])[0x37857] == 0) {
+    if (gMatch->cpuPitchLevel >= 1 && ((u8 *)gAtBat[0])[0x37857] == 0) {
         r = Pitcher_GetMotionState();
         if (r == 0 || r == 1 || (u32)(r - 0x17) <= 1) {
-            if (gMatch->unk6CF == 4) {
+            if (gMatch->cpuPitchLevel == 4) {
                 if (CpuPitch_MoveAimTo(*(f32 *)((u8 *)gAtBat[0] + 0x378B8), *(f32 *)((u8 *)gAtBat[0] + 0x378BC)) == 0) {
                     CpuPitch_PickDecoySpot();
                 }
             }
-        } else if (r == 2 && Pitcher_IsNearRelease() == 0 && gMatch->unk6CF == 4) {
+        } else if (r == 2 && Pitcher_IsNearRelease() == 0 && gMatch->cpuPitchLevel == 4) {
             CpuPitch_MoveAimTo(*(f32 *)((u8 *)gAtBat[0] + 0x378C0), *(f32 *)((u8 *)gAtBat[0] + 0x378C4));
         } else {
             CpuPitch_MoveAimTo(*(f32 *)((u8 *)gAtBat[0] + 0x378B8), *(f32 *)((u8 *)gAtBat[0] + 0x378BC));
@@ -869,7 +869,7 @@ void fn_1_72EFB4(void) {
 void CpuField_UpdateInfieldShift(void) {
     s32 n;
     if (*((u8 *)gAtBat[0] + 0x37857) == 0) {
-        n = 28 - gMatch->unk6CF * 2;
+        n = 28 - gMatch->cpuPitchLevel * 2;
         if (*((u8 *)gAtBat[0] + 0x37772) != 0 && gMatch->outs < 2) {
             if (Match_GetBattingDeficit() <= 1 && Match_GetBattingDeficit() > -1) {
                 n -= 6;
@@ -883,21 +883,21 @@ void CpuField_UpdateInfieldShift(void) {
             }
         }
         if (Rand_Range(n) == 0) {
-            if (*(s32 *)((u8 *)gAtBat[0] + 0x37654) == 8 && gMatch->unk55 != 2) {
-                if (*((u8 *)gAtBat[0] + 0x3767C) != 0 && Rand_Range(4 - gMatch->unk6CF) == 0) {
-                    gMatch->unk55 = 1;
+            if (*(s32 *)((u8 *)gAtBat[0] + 0x37654) == 8 && gMatch->infieldFormation != 2) {
+                if (*((u8 *)gAtBat[0] + 0x3767C) != 0 && Rand_Range(4 - gMatch->cpuPitchLevel) == 0) {
+                    gMatch->infieldFormation = 1;
                 } else {
-                    gMatch->unk55 = 2;
+                    gMatch->infieldFormation = 2;
                 }
                 if (AtBatScene_Get()) {
                     AtBatScene_RefreshFormation(AtBatScene_Get());
                 }
             } else {
-                if (gMatch->unk55 == 2 && *((u8 *)gAtBat[0] + 0x37689) == 1 && Rand_Range((gMatch->unk6CF + 1) * 3) == 0) {
+                if (gMatch->infieldFormation == 2 && *((u8 *)gAtBat[0] + 0x37689) == 1 && Rand_Range((gMatch->cpuPitchLevel + 1) * 3) == 0) {
                     goto end;
                 }
-                if (*(s32 *)((u8 *)gAtBat[0] + 0x37654) != 8 && gMatch->unk55 == 2) {
-                    gMatch->unk55 = *((u8 *)gAtBat[0] + 0x3785D);
+                if (*(s32 *)((u8 *)gAtBat[0] + 0x37654) != 8 && gMatch->infieldFormation == 2) {
+                    gMatch->infieldFormation = *((u8 *)gAtBat[0] + 0x3785D);
                     if (AtBatScene_Get()) {
                         AtBatScene_RefreshFormation(AtBatScene_Get());
                     }
@@ -906,8 +906,8 @@ void CpuField_UpdateInfieldShift(void) {
         }
     }
 end:
-    if (*((u8 *)gAtBat[0] + 0x3785E) != gMatch->unk56) {
-        gMatch->unk56 = *((u8 *)gAtBat[0] + 0x3785E);
+    if (*((u8 *)gAtBat[0] + 0x3785E) != gMatch->outfieldFormation) {
+        gMatch->outfieldFormation = *((u8 *)gAtBat[0] + 0x3785E);
         if (AtBatScene_Get()) {
             AtBatScene_RefreshFormation(AtBatScene_Get());
         }
@@ -1934,7 +1934,7 @@ void fn_1_731940(void) {
     extern const u8 lbl_1_rodata_20A30[][13];
     Rgba8 e[14];
     s32 i, j;
-    if (gMatch->unk6CF <= 1) {
+    if (gMatch->cpuPitchLevel <= 1) {
         return;
     }
     for (i = 0; i < 14; i++) {
@@ -1953,7 +1953,7 @@ void fn_1_731940(void) {
         }
     }
     {
-        s32 hard = gMatch->unk6CF == 2;
+        s32 hard = gMatch->cpuPitchLevel == 2;
         for (i = 0; i < 3; i++) {
             s32 zone = e[i].r;
             if (Player_GetPitchLevel((void *)gMatch->fielder[0].who, zone)) {
@@ -1986,7 +1986,7 @@ void fn_1_731B58(Rgba8 *__restrict dst, const Rgba8 *__restrict src) {
 
 /* After a fastball makes a second one less likely, and more likely after a breaking pitch. */
 void CpuPitch_VaryFastball(void) {
-    if (gMatch->unk6CF > 1) {
+    if (gMatch->cpuPitchLevel > 1) {
         s32 delta;
         s32 n;
         s16 *p;
@@ -2007,7 +2007,7 @@ void CpuPitch_VaryFastball(void) {
 void CpuPitch_PickReleaseQuality(void) {
     s32 known;
     *(f32 *)((u8 *)gAtBat[0] + 0x37850) = 1.0f;
-    if (gMatch->unk6CF <= 1) {
+    if (gMatch->cpuPitchLevel <= 1) {
         return;
     }
     known = *((u8 *)gAtBat[0] + 0x37711);
@@ -2103,7 +2103,7 @@ void CpuPitch_AvoidRecentPitches(void) {
     s32 count;
     PitchRecord *rec;
     s32 i;
-    if (gMatch->unk6CF <= 1) {
+    if (gMatch->cpuPitchLevel <= 1) {
         return;
     }
     count = (*(PlayView731DB8 **)gAtBat)->log[fn_1_18A72C()].count;
@@ -2306,7 +2306,7 @@ u8 CpuPitch_PickDifferentPitch(void) {
 }
 #pragma dont_inline off
 static inline s32 specialAim_73264C(void) {
-    u8 level = gMatch->unk6CF;
+    u8 level = gMatch->cpuPitchLevel;
     /* guess: the jump into the switch only reproduces the block order */
     if (level <= 1) goto none;
     switch (level) {
@@ -2521,13 +2521,13 @@ u8 CpuPitch_TryIntentionalWalk(void) {
         return 0;
     }
     bases = Bases_GetOccupiedMask();
-    if (!Match_IsSuccessMode() && bases == 2 && diff < 2 && CpuPitch_IsWalkWorthIt() && gMatch->outs != 0 && (gMatch->inning + 5 > gMatch->unk1 || Player_GetPower(gMatch->unk19F28) < 50)) {
+    if (!Match_IsSuccessMode() && bases == 2 && diff < 2 && CpuPitch_IsWalkWorthIt() && gMatch->outs != 0 && (gMatch->inning + 5 > gMatch->innings || Player_GetPower(gMatch->unk19F28) < 50)) {
         ret = 1;
-    } else if (bases == 4 && diff < 2 && CpuPitch_IsWalkWorthIt() && gMatch->inning + 2 > gMatch->unk1) {
+    } else if (bases == 4 && diff < 2 && CpuPitch_IsWalkWorthIt() && gMatch->inning + 2 > gMatch->innings) {
         ret = 1;
-    } else if (bases == 6 && diff < 3 && CpuPitch_IsWalkWorthIt() && (gMatch->inning + 5 > gMatch->unk1 || Player_GetPower(gMatch->unk19F28) < 70)) {
+    } else if (bases == 6 && diff < 3 && CpuPitch_IsWalkWorthIt() && (gMatch->inning + 5 > gMatch->innings || Player_GetPower(gMatch->unk19F28) < 70)) {
         ret = 1;
-    } else if (!(bases & 1) && (bases & 6) && diff < 2 && CpuPitch_IsWalkWorthIt() && gMatch->inning >= gMatch->unk1) {
+    } else if (!(bases & 1) && (bases & 6) && diff < 2 && CpuPitch_IsWalkWorthIt() && gMatch->inning >= gMatch->innings) {
         ret = 1;
     }
     if (ret) {
@@ -2571,7 +2571,7 @@ void CpuPitch_PlanPitch(void) {
 
 /* Gets the machine's pitch ready at the easiest level. */
 void CpuPitch_PrepareEasy(void) {
-    gMatch->unk6CF = 0;
+    gMatch->cpuPitchLevel = 0;
     CpuPitch_PickEasyTarget();
     CpuPitch_PrepareWait();
     *(s32 *)((u8 *)gAtBat[0] + 0x37800) = 1;
@@ -2593,7 +2593,7 @@ const f32 lbl_1_rodata_478D0[6][2] = {
 };
 /* Gives a random error for the machine's aim, by its level. */
 f32 CpuPitch_GetAimError(u8 arg0) {
-    s32 v = aimSpread_478C4[arg0][gMatch->unk6CF];
+    s32 v = aimSpread_478C4[arg0][gMatch->cpuPitchLevel];
     return (f32)(Rand_Range(v * 2) - v) / 10.0f;
 }
 

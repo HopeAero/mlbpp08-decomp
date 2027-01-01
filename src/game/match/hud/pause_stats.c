@@ -366,7 +366,7 @@ extern "C" void NumberText_SetSymbol(void *, s32);
 void PauseStats_UpdateHidden(void * self_) {
     u8 * self = (u8 *)self_;
     s32 v;
-    if (gMatch->unk22 == 1 && (*(u8 **)gGameState)[0xE] != 2 && gMatch->unk4E == 0) {
+    if (gMatch->unk22 == 1 && (*(u8 **)gGameState)[0xE] != 2 && gMatch->cpuSubKind == 0) {
         ((ABD28C *)(self + 0xB80))->v2(1);
         PauseStats_UpdatePlace(self);
         if (gMatch->unk25 == 1) {

@@ -977,7 +977,7 @@ s32 Match_CountsForStats(void) {
     if (IsA296448(gMatch)) {
         return 0;
     }
-    return ((MatchState *)gMatch)->unk3D4 == 0;
+    return ((MatchState *)gMatch)->isReplay == 0;
 }
 #pragma pop
 #pragma opt_propagation reset

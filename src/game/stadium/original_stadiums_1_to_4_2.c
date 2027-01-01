@@ -445,9 +445,9 @@ extern "C" void Org02Stadium_StartHomeRunCamera(u8 *arg0) {
             FieldVec low = Vec4_SetFromVec3((f32 *)(box + 0x28), 1.0f);
             FieldVec high = Vec4_SetFromVec3((f32 *)(box + 0x34), 1.0f);
             FieldVec center = Vec_Divide(Vec_Add(low, high), 2.0f);
-            ((FieldPlay *)gField)->unk60 = center.x / 10.26739f;
-            ((FieldPlay *)gField)->unk64 = center.z / 10.26739f;
-            ((FieldPlay *)gField)->unk68 = center.y / 10.26739f;
+            ((FieldPlay *)gField)->cameraToX = center.x / 10.26739f;
+            ((FieldPlay *)gField)->cameraToZ = center.z / 10.26739f;
+            ((FieldPlay *)gField)->cameraToY = center.y / 10.26739f;
             ((Org02Stadium *)arg0)->unk2C4 = 60;
             Stadium_SetCrowdLevel(arg0, 1);
             Stadium_SetHighView(arg0, 0);

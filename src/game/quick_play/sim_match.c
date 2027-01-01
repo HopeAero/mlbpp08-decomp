@@ -1140,14 +1140,14 @@ void SimMatch_StoreScore(void *arg0) {
 /* Match worked out only with numbers: writes who won and who lost. */
 void SimMatch_StoreWinner(void *arg0) {
     if (((MatchState *)gMatch)->teamData[0].runs == ((MatchState *)gMatch)->teamData[1].runs) {
-        ((MatchState *)gMatch)->unk7C = 0;
-        ((MatchState *)gMatch)->unk78 = 0;
+        ((MatchState *)gMatch)->loser = 0;
+        ((MatchState *)gMatch)->winner = 0;
     } else if (((MatchState *)gMatch)->teamData[0].runs > ((MatchState *)gMatch)->teamData[1].runs) {
-        ((MatchState *)gMatch)->unk78 = gMatch + 0x6D8;
-        ((MatchState *)gMatch)->unk7C = gMatch + 0xF74;
+        ((MatchState *)gMatch)->winner = gMatch + 0x6D8;
+        ((MatchState *)gMatch)->loser = gMatch + 0xF74;
     } else {
-        ((MatchState *)gMatch)->unk78 = gMatch + 0xF74;
-        ((MatchState *)gMatch)->unk7C = gMatch + 0x6D8;
+        ((MatchState *)gMatch)->winner = gMatch + 0xF74;
+        ((MatchState *)gMatch)->loser = gMatch + 0x6D8;
     }
 }
 
@@ -1997,7 +1997,7 @@ void SimMatch_BuildLineups(void *self_) {
             if (o[4] != 0) {
                 u8 a = o[5] - 1;
                 u8 b = o[2] - 1;
-                if (((MatchState *)gMatch)->unk29 == 0 || b != 0) {
+                if (((MatchState *)gMatch)->hasDesignatedHitter == 0 || b != 0) {
                     *(u8 **)((u8 *)self_ + 0x10000 + side * 0x24 + a * 4 - 0x63f8) = (u8 *)self_ + 0x10000 + side * 0x820 + i * 0x34 - 0x7438;
                 }
                 *(u8 **)((u8 *)self_ + 0x10000 + side * 0x24 + b * 4 - 0x63b0) = (u8 *)self_ + 0x10000 + side * 0x820 + i * 0x34 - 0x7438;
@@ -2254,7 +2254,7 @@ void SimMatch_BringInPitcher(u8 *arg0, s32 idx) {
     SimMatch_SetPosition(arg0, *(s32 *)(arg0 + 0xAEB4), p->unk0, 1);
     SimMatch_MarkPitcherUsed(arg0, old);
     g->chosen[*(s32 *)(arg0 + 0xAEB0)][0] = &g->items[*(s32 *)(arg0 + 0xAEB4)][id];
-    if (((MatchState *)gMatch)->unk29 == 0) {
+    if (((MatchState *)gMatch)->hasDesignatedHitter == 0) {
         g->byPosition[*(s32 *)(arg0 + 0xAEB4)][n - 1] = &g->items[*(s32 *)(arg0 + 0xAEB4)][id];
     }
     arg0[0xAEBD] = 0x8D;

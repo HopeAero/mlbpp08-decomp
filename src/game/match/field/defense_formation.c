@@ -631,7 +631,7 @@ void Fielder_RunToShiftPlace(void) {
                 step *= 1.5f;
             }
         }
-        if (gMatch->unk55 == 2) {
+        if (gMatch->infieldFormation == 2) {
             if (who == 2 || who == 4) {
                 if (FIELD_736A98[0x7568] == 13 && fielder->z < -13.0f) {
                     step *= 3.0f;
@@ -712,8 +712,8 @@ s32 Fielder_HasFormationChanged(s32 arg0) {
 
 /* Puts infield and outfield back in the normal formation at once. */
 void Defense_ResetFormation(void) {
-    gMatch->unk55 = 0;
-    gMatch->unk56 = 0;
+    gMatch->infieldFormation = 0;
+    gMatch->outfieldFormation = 0;
     Defense_PlaceFielders();
 }
 /* puts the nine fielders in their places at once */
@@ -760,7 +760,7 @@ void Defense_PlaceFielders(void) {
 static const u8 s_infieldFormations[6] = { 0, 1, 4, 2, 7, 8 };
 /* Tells the formation of the infield, which changes when the batter bunts. */
 u8 Defense_GetInfieldFormation(void) {
-    u8 v = s_infieldFormations[gMatch->unk55];
+    u8 v = s_infieldFormations[gMatch->infieldFormation];
     if (gMatch->play == 4 && v != 0) {
         return 4;
     }
@@ -769,7 +769,7 @@ u8 Defense_GetInfieldFormation(void) {
 
 /* Tells the formation of the outfield. */
 u8 Defense_GetOutfieldFormation(void) {
-    u8 v = gMatch->unk56;
+    u8 v = gMatch->outfieldFormation;
     return v > 5 ? 0 : v;
 }
 
@@ -795,8 +795,8 @@ static inline void SetSlotStep(s32 step) {
 }
 /* the buttons that change the formation; says whether it changed */
 s32 Defense_ReadFormationButtons(u32 pressed, u32 held) {
-    u32 infield = gMatch->unk55;
-    u32 outfield = gMatch->unk56;
+    u32 infield = gMatch->infieldFormation;
+    u32 outfield = gMatch->outfieldFormation;
     u32 newInfield = infield;
     u32 newOutfield = outfield;
     if (pressed & 0x10000) {
@@ -827,8 +827,8 @@ s32 Defense_ReadFormationButtons(u32 pressed, u32 held) {
         }
     }
     if (newInfield != infield || newOutfield != outfield) {
-        gMatch->unk55 = newInfield;
-        gMatch->unk56 = newOutfield;
+        gMatch->infieldFormation = newInfield;
+        gMatch->outfieldFormation = newOutfield;
         if (AtBatScene_Get() != 0) {
             AtBatScene_RefreshFormation(AtBatScene_Get());
         }

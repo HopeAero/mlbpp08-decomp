@@ -495,7 +495,7 @@ void CpuSub_PickFielders(void) {
         CpuSub_RearrangeFielders();
     }
     if (hasFieldersLeft()) {
-        level = (u32)gMatch->unk1 / 3;
+        level = (u32)gMatch->innings / 3;
         misplaced = CpuSub_HasMovedFielder();
         {
             u32 positions[8] = { 0 };

@@ -552,9 +552,9 @@ void MiniMatch_UpdatePlay(void) {
         ST287938->unk8++;
     }
     if (ST287938->unk8 > 1200) {
-        ((MatchState *)gMatch)->unk2C = 1;
+        ((MatchState *)gMatch)->isStepDone = 1;
     }
-    if (((MatchState *)gMatch)->unk2C != 0 || ((MatchState *)gMatch)->outs >= 3) {
+    if (((MatchState *)gMatch)->isStepDone != 0 || ((MatchState *)gMatch)->outs >= 3) {
         how = Match_CheckEndState();
         if (how == 1) {
             ST287938->unk1 = 11;
@@ -766,7 +766,7 @@ void MiniMatch_ReplaceInjured(void) {
             QuickPlay_MakeSubstitutions();
             MiniMatch_NoticeChanges();
         } else {
-            if (((MatchState *)gMatch)->unk89 == 4) {
+            if (((MatchState *)gMatch)->subKind == 4) {
                 ST287938->unk2A = 1;
             } else {
                 ST287938->unk2A = 2;
@@ -805,13 +805,13 @@ void MiniMatch_ReplaceInjured(void) {
     default:
         ST287938->unk1 = ST287938->unk1B9;
         ST287938->unk2 = 0;
-        ((MatchState *)gMatch)->unk89 = 0;
+        ((MatchState *)gMatch)->subKind = 0;
         break;
     }
     if (ST287938->unk1BA > 100) {
         ST287938->unk1 = ST287938->unk1B9;
         ST287938->unk2 = 0;
-        ((MatchState *)gMatch)->unk89 = 0;
+        ((MatchState *)gMatch)->subKind = 0;
     }
 }
 
@@ -1965,7 +1965,7 @@ s32 Match_CheckEndState(void) {
         Match_SetEndKind(0);
         return 2;
     }
-    if (((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->unk1) {
+    if (((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->innings) {
         if (((MatchState *)gMatch)->bottom == 0) {
             u16 x;
             u16 y;
@@ -5061,7 +5061,7 @@ void MiniMatch_SetMachineControl(void) {
     ((MatchState *)gMatch)->unk6C5 = 1;
     (((MatchState *)gMatch)->teams[0])[4] = 1;
     (((MatchState *)gMatch)->teams[1])[4] = 1;
-    ((MatchState *)gMatch)->unk6CF = 4;
+    ((MatchState *)gMatch)->cpuPitchLevel = 4;
     ((MatchState *)gMatch)->unk6D0 = 4;
     ((MatchState *)gMatch)->level = 4;
     ((MatchState *)gMatch)->runLevel = 4;
@@ -5226,14 +5226,14 @@ u8 Injury_HasMarkedFielder(int arg0, int arg1) {
     if ((u8)Injury_AreChecksOff()) {
         return 0;
     }
-    n = (((MatchState *)gMatch)->unk29 != 0) + 9;
+    n = (((MatchState *)gMatch)->hasDesignatedHitter != 0) + 9;
     for (i = 0; i < (u8)n; i++) {
         if ((arg0 & ((Hand29387C *)((u8 **)lbl_1_bss_12068)[1])->slot[i].f7) && !(arg1 & ((Hand29387C *)((u8 **)lbl_1_bss_12068)[1])->slot[i].f7)) {
             ret = 1;
             if (((Hand29387C *)((u8 **)lbl_1_bss_12068)[1])->slot[i].f9 == 1) {
-                ((MatchState *)gMatch)->unk89 = 4;
+                ((MatchState *)gMatch)->subKind = 4;
             } else {
-                ((MatchState *)gMatch)->unk89 = 3;
+                ((MatchState *)gMatch)->subKind = 3;
             }
             break;
         }
@@ -5256,7 +5256,7 @@ u8 Injury_HasMarkedRunner(int a_, int b_) {
             u8 *e = *lbl_1_bss_12068 + i * 6;
             u8 v = gMatch[(u8)k * 0x18 + 0x19F38];
             if (v == e[8] && (a & e[7]) && !(b & e[7])) {
-                ((MatchState *)gMatch)->unk89 = 2;
+                ((MatchState *)gMatch)->subKind = 2;
                 ret = 1;
                 break;
             }
@@ -5292,7 +5292,7 @@ u8 Injury_GetMarkedRole(int arg0) {
     if ((u8)Injury_AreChecksOff()) {
         return 0;
     }
-    if (((MatchState *)gMatch)->unk3D4 == 1) {
+    if (((MatchState *)gMatch)->isReplay == 1) {
         return 0;
     }
     r = Injury_FindFielderByMark(arg0);
@@ -5307,7 +5307,7 @@ u8 Injury_GetMarkedRole(int arg0) {
         if (!r) {
             r = Injury_BatterHasMark(arg0);
             if (r) {
-                ((MatchState *)gMatch)->unk89 = 1;
+                ((MatchState *)gMatch)->subKind = 1;
                 r = 3;
             }
         }
@@ -5337,10 +5337,10 @@ u8 Injury_GetNewRole(void) {
     if ((u8)Injury_AreChecksOff()) {
         return 0;
     }
-    if (((MatchState *)gMatch)->unk3D4 == 1) {
+    if (((MatchState *)gMatch)->isReplay == 1) {
         return 0;
     }
-    n = (((MatchState *)gMatch)->unk29 != 0) + 9;
+    n = (((MatchState *)gMatch)->hasDesignatedHitter != 0) + 9;
     for (i = 0; i < n; i++) {
         Entry *a = &((List **)lbl_1_bss_12068)[1]->entries[i];
         Entry *b;
@@ -5382,7 +5382,7 @@ u8 Injury_GetPostponedRole(void) {
     if ((u8)Injury_AreChecksOff()) {
         return 0;
     }
-    if (((MatchState *)gMatch)->unk3D4 == 1) {
+    if (((MatchState *)gMatch)->isReplay == 1) {
         return 0;
     }
     r = Injury_HasMarkedFielder(4, 0x10);
@@ -5397,7 +5397,7 @@ u8 Injury_GetPostponedRole(void) {
         if (!r) {
             r = Injury_HasMarkedBatter(4, 0x10);
             if (r) {
-                ((MatchState *)gMatch)->unk89 = 1;
+                ((MatchState *)gMatch)->subKind = 1;
                 r = 3;
             }
         }
@@ -5408,7 +5408,7 @@ u8 Injury_GetPostponedRole(void) {
 #pragma use_lmw_stmw on
 /* Finds the player of a team with an injury mark: batter first, then runners, then the rest. */
 void Injury_FindMarkedPlayer(s32 side, u32 *id, u32 *mask, u8 *at, s32 flags) {
-    s32 n = (((MatchState *)gMatch)->unk29 != 0) + 9;
+    s32 n = (((MatchState *)gMatch)->hasDesignatedHitter != 0) + 9;
     s32 found = 0;
     u8 i;
     u8 k;
@@ -5465,7 +5465,7 @@ void Injury_FindUntreatedPlayer(s32 side, u32 *id, u32 *mask, u8 *at, s32 flags,
     u8 k;
     s32 found;
     found = 0;
-    n = (((MatchState *)gMatch)->unk29 != 0) + 9;
+    n = (((MatchState *)gMatch)->hasDesignatedHitter != 0) + 9;
     if (side != 0) {
         for (i = 0; i < 40; i++) {
             if (((MatchState *)gMatch)->batter.player == (((u8 **)lbl_1_bss_12068)[0] + i * 6)[8] && (flags & (((u8 **)lbl_1_bss_12068)[0] + i * 6)[7]) && !(without & (((u8 **)lbl_1_bss_12068)[0] + i * 6)[7])) {

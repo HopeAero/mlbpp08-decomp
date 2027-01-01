@@ -603,9 +603,9 @@ extern "C" void MinuteMaidPark_StartHomeRunCamera(void *self, s32 arg1) {
         for (i = 0; i < 2; i++) {
             u8 *obj = (u8 *)arg0->parts[arg0->trainParts[i]];
             ((VObj10 *)obj)->vf10(1);
-            ((FieldPlay *)gField)->unk60 = *(f32 *)(obj + 0x40) / 10.26739f;
-            ((FieldPlay *)gField)->unk64 = *(f32 *)(obj + 0x48) / 10.26739f;
-            ((FieldPlay *)gField)->unk68 = *(f32 *)(obj + 0x44) / 10.26739f;
+            ((FieldPlay *)gField)->cameraToX = *(f32 *)(obj + 0x40) / 10.26739f;
+            ((FieldPlay *)gField)->cameraToZ = *(f32 *)(obj + 0x48) / 10.26739f;
+            ((FieldPlay *)gField)->cameraToY = *(f32 *)(obj + 0x44) / 10.26739f;
         }
         M2C_FIELD(arg0, s32 *, 0x2C4) = 0xC8;
         ((FieldPlay *)gField)->unk6C = 1492.2991f / PlayCamera_GetDistance((u8 *)arg0 + 0x40);
