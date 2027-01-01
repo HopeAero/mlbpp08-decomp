@@ -19,7 +19,7 @@ que no se puede comprobar. Cada una lleva un comentario `FAKEMATCH` que separa l
 | `SeasonNumberSpinner_PlaceDigitCursor` | 101 | Casi nada: la copia suelta de una función interna no está en el juego. |
 | `fn_1_63B7A0` | 4 | Sale exacta sola; su vecina lleva una asignación sin uso. |
 | `fn_1_63B7B0` | 5 | Una asignación `percent = 0.0f` sin uso en su vecina. |
-| `SeasonTextRoll_UpdateTextScroll` | 118 | Una comprobación que siempre se cumple. |
+| `SeasonEnding_UpdateTextScroll` | 118 | Una comprobación que siempre se cumple. |
 | `PitchingPractice_SetTargetSize` | 51 | El cuerpo de una función descartada (`luck_728A34`); sus seis números son del juego. |
 | `TeamSelectMenu_Build` | 288 | Cuatro direcciones con nombre que nadie lee. |
 | `SkinModel_CalcPose` | 117 | Que un puntero sea `volatile`. |

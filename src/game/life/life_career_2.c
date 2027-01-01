@@ -106,7 +106,7 @@ extern s32 Season_GetToday(void);
 typedef struct Unk4A6F4C {
     u32 unk0_0 : 29;
     u32 unk0_29 : 1;
-    u32 debut : 1;
+    u32 retirement : 1;
     u32 unk0_31 : 1;
 } Unk4A6F4C;
 extern s32 Life_IsBabyExpected(void);
@@ -114,8 +114,8 @@ extern s32 Life_TryBaby(void);
 extern void Life_MarkBabyExpected(void);
 extern s32 Life_IsBabyDueToday(void);
 extern void Life_MarkBirth(void);
-extern s32 Life_IsDebutToday(void);
-extern void Life_MarkDebut(void);
+extern s32 Life_IsRetirementToday(void);
+extern void Life_MarkRetirement(void);
 extern s32 fn_1_4A704C(void);
 extern void Life_MarkWeddingDay(void);
 extern s32 fn_1_4A70A8(void);
@@ -322,7 +322,7 @@ void Life_AddPracticeBonusDays(s32 arg0, s8 arg1);
 
 
 
-/* Tells the special day of the September debut, 0 if there is none. */
+/* Tells the day of the last match before retiring, 0 if there is none. */
 
 /* Counts one more day of marriage of the MLB Life player. */
 
@@ -1076,7 +1076,7 @@ s32 Life_UpdateMoveRules(void) {
     LifeMoveRules_SetCanBeHurt(p, 1);
     if ((LifeSeason_GetStartKind() == 1 || LifeSeason_GetStartKind() == 2) && Season_GetYearIndex() == 0)
         LifeMoveRules_SetCanBeTraded(p, 0);
-    if (Life_IsDebutPlanned()) {
+    if (Life_IsRetirementPlanned()) {
         LifeMoveRules_SetCanBeTraded(p, 0);
         LifeMoveRules_SetCanBeHurt(p, 0);
     }
@@ -1205,8 +1205,8 @@ void Life_CheckDayEvents(void) {
     if (Life_IsBabyDueToday() != 0) {
         Life_MarkBirth();
     }
-    if (Life_IsDebutToday() != 0) {
-        Life_MarkDebut();
+    if (Life_IsRetirementToday() != 0) {
+        Life_MarkRetirement();
     }
     if (fn_1_4A704C() != 0) {
         Life_MarkWeddingDay();
@@ -1225,8 +1225,8 @@ void Life_CheckDayEvents(void) {
 }
 
 void Life_RecheckDayEvents(void) {
-    if (Life_IsDebutToday() != 0) {
-        Life_MarkDebut();
+    if (Life_IsRetirementToday() != 0) {
+        Life_MarkRetirement();
     }
     if (fn_1_4A704C() != 0) {
         Life_MarkWeddingDay();
@@ -1268,19 +1268,19 @@ void LifeDayFlags_SetWeddingDay(Unk4A6F4C *arg0, s32 arg1) {
     arg0->unk0_29 = arg1;
 }
 
-void LifeDayFlags_SetDebut(s32, s32);
-void Life_MarkDebut(void) {
-    void LifeDayFlags_SetDebut(s32, s32);
-    LifeDayFlags_SetDebut((s32)LifeDay_GetFlags(), 1);
+void LifeDayFlags_SetRetirement(s32, s32);
+void Life_MarkRetirement(void) {
+    void LifeDayFlags_SetRetirement(s32, s32);
+    LifeDayFlags_SetRetirement((s32)LifeDay_GetFlags(), 1);
 }
 
-void LifeDayFlags_SetDebut(s32 arg0, s32 arg1) {
-    ((Unk4A6F4C *)arg0)->debut = arg1;
+void LifeDayFlags_SetRetirement(s32 arg0, s32 arg1) {
+    ((Unk4A6F4C *)arg0)->retirement = arg1;
 }
 
-/* Tells if today is the special debut day of the MLB Life player. */
-s32 Life_IsDebutToday(void) {
-    if (Life_GetDebutDay() != 0 && Season_GetToday() == Life_GetDebutDay()) {
+/* Tells if today is the day of the last match of the MLB Life player. */
+s32 Life_IsRetirementToday(void) {
+    if (Life_GetRetirementDay() != 0 && Season_GetToday() == Life_GetRetirementDay()) {
         return 1;
     }
     return 0;
@@ -1290,7 +1290,7 @@ s32 Life_IsBabyDueToday(void) {
     s32 var_r31;
     if (Life_IsBabyExpected() != 0) {
         var_r31 = Season_GetToday();
-        if (var_r31 == Life_GetDebutDay()) {
+        if (var_r31 == Life_GetRetirementDay()) {
             return 0;
         }
         if (var_r31 == Life_GetBabyDueDay()) {

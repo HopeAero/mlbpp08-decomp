@@ -455,9 +455,9 @@ void DraftRosterSummaryMenu_BuildSummaryControls(void *self_) {
 #pragma use_lmw_stmw reset
 
 /* Opens the Dream Draft results screen. */
-void SeasonTextRoll_New(void *arg0) {
+void SeasonEnding_New(void *arg0) {
     void *p = Memory_New(0x2E00);
-    void *q = p ? SeasonTextRoll_Create(p) : p;
+    void *q = p ? SeasonEnding_Create(p) : p;
     if (q != 0) {
         Task_Start(q, arg0, -1);
     }

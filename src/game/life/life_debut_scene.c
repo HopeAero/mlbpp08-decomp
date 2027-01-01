@@ -38,8 +38,8 @@
 #include "game/stadium/ballpark.h"
 #include "game/life/life_item_list_data.h"
 
-/* Life Debut Scene: 0x1BC0 bytes. */
-typedef struct LifeDebutScene {
+/* Life Retirement Scene: 0x1BC0 bytes. */
+typedef struct LifeRetirementScene {
     u8 pad0[0x38];
     /* 0038 */ s32 unk38;
     u8 pad3C[0xC];
@@ -61,7 +61,7 @@ typedef struct LifeDebutScene {
     u8 pad1BA8[0x8];
     /* 1BB0 */ u8 unk1BB0;
     u8 pad1BB1[0xF];
-} LifeDebutScene;
+} LifeRetirementScene;
 s32 FieldScene_CreateNodes(void *, s32);
 #include "pair.h"
 typedef struct { u16 id; u8 pad[0xA]; s32 val; u8 pad2[0x1C]; } Ent4C;
@@ -104,8 +104,8 @@ struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a;
 #pragma cplusplus reset
 
 extern s32 *LifeItemList_GetSlot(void *, u32);
-extern void *LifeDebutScene_Create(void *, void *);
-extern void *gLifeDebutScene[];
+extern void *LifeRetirementScene_Create(void *, void *);
+extern void *gLifeRetirementScene[];
 extern void LifeItemList_PopBack(void *);
 extern void LifeItemList_GetEnd(void *, void *);
 
@@ -757,7 +757,7 @@ void LifeItemList_PopBack(void *arg0) { LifeItemList_RemoveLast(arg0); }
 #pragma dont_inline on
 extern void LifeItemList_PopBack(void *);
 extern void LifeItemList_GetEnd(void *, void *);
-extern void *LifeDebutScene_Create(void *, void *);
+extern void *LifeRetirementScene_Create(void *, void *);
 void LifeItemList_GetEnd(void *arg0, void *arg1) {
     LifeItemListIter_Set(arg0, fn_1_469FD0(arg1), (s32)arg1);
 }
@@ -804,25 +804,25 @@ extern "C" int LifeItemList_DropBlock(LifeItemList *self) {
 #pragma cplusplus reset
 
 #pragma dont_inline on
-/* Creates the scene of the first match in the Majors. */
-void *LifeDebutScene_Open(void *arg0, void *arg1) {
+/* Creates the retirement scene. */
+void *LifeRetirementScene_Open(void *arg0, void *arg1) {
     void *p;
-    if (gLifeDebutScene[0] != 0) {
-        return gLifeDebutScene[0];
+    if (gLifeRetirementScene[0] != 0) {
+        return gLifeRetirementScene[0];
     }
     p = Memory_New(0x1BC0);
     if (p != 0) {
-        p = LifeDebutScene_Create(p, arg1);
+        p = LifeRetirementScene_Create(p, arg1);
     }
     if (p != 0) {
         p = Task_Start(p, arg0, -1);
     }
-    gLifeDebutScene[0] = p;
+    gLifeRetirementScene[0] = p;
     return p;
 }
 
-/* Starts the scene of the first match in the Majors. */
-void *LifeDebutScene_Create(void *a, void *b) {
+/* Starts the retirement scene. */
+void *LifeRetirementScene_Create(void *a, void *b) {
     u8 *arg0 = (u8 *)a;
     FieldScene_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13EB10);
@@ -841,18 +841,18 @@ void *LifeDebutScene_Create(void *a, void *b) {
 }
 
 extern void FileList_AddFile(void *, s32);
-/* Deletes the scene of the first match in the Majors. */
-void LifeDebutScene_Destroy(LifeDebutScene *self) {
+/* Deletes the retirement scene. */
+void LifeRetirementScene_Destroy(LifeRetirementScene *self) {
     FieldScene_Release((u8 *)self);
     if (self->sceneMan != 0) {
         SceneMan_Destroy(self->sceneMan, 1);
         *(s32 *)((u8 *)self + 0x1A90) = 0;
     }
-    gLifeDebutScene[0] = 0;
+    gLifeRetirementScene[0] = 0;
 }
 
-/* Asks for the files of the scene of the debut. */
-void LifeDebutScene_RequestFiles(u8 *arg0) {
+/* Asks for the files of the retirement scene. */
+void LifeRetirementScene_RequestFiles(u8 *arg0) {
     FieldScene_RequestFiles(arg0);
     FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_demo_myliferetire);
     FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_env_paper_effect);
@@ -865,8 +865,8 @@ extern int MatchLooks_IsAllDone();
 extern s32 MatchLooks_IsSceneDone(void *);
 extern void MatchLooks_StartForScene();
 extern int Match_IsLifeMode(void);
-/* Waits for the files and the look of the player in the scene of the debut. */
-void LifeDebutScene_WaitFiles(LifeDebutScene *self) {
+/* Waits for the files and the look of the player in the retirement scene. */
+void LifeRetirementScene_WaitFiles(LifeRetirementScene *self) {
     Tbl4C4188 *s;
     Ent4C *e;
     int id;
@@ -928,8 +928,8 @@ const CondEntry condTable[20] = {
     { 10, 4, 50, 0, 142 }
 };
 
-/* Sets up the stadium and the player and starts the scene of the debut. */
-void LifeDebutScene_Start(u8 *self) {
+/* Sets up the stadium and the player and starts the retirement scene. */
+void LifeRetirementScene_Start(u8 *self) {
     u8 *team;
     void *p;
     R4C429C r;
@@ -942,22 +942,22 @@ void LifeDebutScene_Start(u8 *self) {
     Ballpark_SetFieldView(gStadium, 0);
     Stadium_ShowOutside(Ballpark_GetStadium());
     RecordedCamera_Load(self + 0x1A10, FILE_demo_myliferetire, 0x40011324);
-    ModelSet_Init(self + 0x70, ((LifeDebutScene *)self)->unk48, 0);
+    ModelSet_Init(self + 0x70, ((LifeRetirementScene *)self)->unk48, 0);
     p = Memory_New(0x70);
     if (p != 0) p = SceneMan_Create(p);
-    ((LifeDebutScene *)self)->sceneMan = p;
-    SceneMan_CreateModel(((LifeDebutScene *)self)->sceneMan, self + 0x70, 1);
-    SceneMan_SetVisible(((LifeDebutScene *)self)->sceneMan, 1);
-    SceneMan_Dress(((LifeDebutScene *)self)->sceneMan, 5, team, ((LifeDebutScene *)self)->unk1A94);
-    Model_SetGloveShape(*(void **)((u8 *)((LifeDebutScene *)self)->sceneMan + 0x18), 0);
-    *(u8 *)((u8 *)((LifeDebutScene *)self)->sceneMan + 0x60) = 0;
-    SceneMan_StartClip(((LifeDebutScene *)self)->sceneMan, FILE_demo_myliferetire, 0x40000024, 0);
-    ((LifeDebutScene *)self)->unk1BA4 = 0;
+    ((LifeRetirementScene *)self)->sceneMan = p;
+    SceneMan_CreateModel(((LifeRetirementScene *)self)->sceneMan, self + 0x70, 1);
+    SceneMan_SetVisible(((LifeRetirementScene *)self)->sceneMan, 1);
+    SceneMan_Dress(((LifeRetirementScene *)self)->sceneMan, 5, team, ((LifeRetirementScene *)self)->unk1A94);
+    Model_SetGloveShape(*(void **)((u8 *)((LifeRetirementScene *)self)->sceneMan + 0x18), 0);
+    *(u8 *)((u8 *)((LifeRetirementScene *)self)->sceneMan + 0x60) = 0;
+    SceneMan_StartClip(((LifeRetirementScene *)self)->sceneMan, FILE_demo_myliferetire, 0x40000024, 0);
+    ((LifeRetirementScene *)self)->unk1BA4 = 0;
     r = Ballpark_GetDugoutSpot(gStadium, 0);
     if (r.v < 0.0f) {
-        ((LifeDebutScene *)self)->unk1BB0 = 1;
-        ((LifeDebutScene *)self)->unk1A4C = 1;
-        fn_1_319FE8(*(void **)((u8 *)((LifeDebutScene *)self)->sceneMan + 0x18), 1);
+        ((LifeRetirementScene *)self)->unk1BB0 = 1;
+        ((LifeRetirementScene *)self)->unk1A4C = 1;
+        fn_1_319FE8(*(void **)((u8 *)((LifeRetirementScene *)self)->sceneMan + 0x18), 1);
     }
         Fade_UncoverFrom(0x1E, 0, 0, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x3C2D);
@@ -983,38 +983,38 @@ static inline void setSequenceTex4C4438(u8 *self, u32 n)
         }
     }
 }
-/* Moves the scene of the debut from shot to shot until it ends. */
-void LifeDebutScene_Update(u8 *self)
+/* Moves the retirement scene from shot to shot until it ends. */
+void LifeRetirementScene_Update(u8 *self)
 {
     s32 done;
     void *player;
 
-    if (((LifeDebutScene *)self)->unk38 != 5) {
+    if (((LifeRetirementScene *)self)->unk38 != 5) {
         return;
     }
     done = 0;
     FieldScene_Update(self);
     if (RecordedCamera_Advance(self + 0x1A10) == 0) {
-        if (((LifeDebutScene *)self)->unk1BA0 >= 6) {
+        if (((LifeRetirementScene *)self)->unk1BA0 >= 6) {
             done = 1;
         } else {
-            RecordedCamera_Start(self + 0x1A10, ++((LifeDebutScene *)self)->unk1BA0);
-            setSequenceTex4C4438(self, ++((LifeDebutScene *)self)->unk1BA4);
-            fn_1_319FE8(*(void **)((u8 *)((LifeDebutScene *)self)->sceneMan + 0x18), ((LifeDebutScene *)self)->unk1BB0);
+            RecordedCamera_Start(self + 0x1A10, ++((LifeRetirementScene *)self)->unk1BA0);
+            setSequenceTex4C4438(self, ++((LifeRetirementScene *)self)->unk1BA4);
+            fn_1_319FE8(*(void **)((u8 *)((LifeRetirementScene *)self)->sceneMan + 0x18), ((LifeRetirementScene *)self)->unk1BB0);
         }
     }
-    RecordedCamera_Apply(self + 0x1A10, Scene_GetCamera(((LifeDebutScene *)self)->scene, 0));
-    SceneMan_Update(((LifeDebutScene *)self)->sceneMan);
+    RecordedCamera_Apply(self + 0x1A10, Scene_GetCamera(((LifeRetirementScene *)self)->scene, 0));
+    SceneMan_Update(((LifeRetirementScene *)self)->sceneMan);
     player = gStadium;
     if (player != 0) {
-        CameraDirector_UseCamera(player, Scene_GetCamera(((LifeDebutScene *)self)->scene, 0));
+        CameraDirector_UseCamera(player, Scene_GetCamera(((LifeRetirementScene *)self)->scene, 0));
     }
     if (done) {
         Fade_CoverWith(0xA, 0, 0, 0);
-        ((LifeDebutScene *)self)->unk38 = 6;
+        ((LifeRetirementScene *)self)->unk38 = 6;
         Sound_PlayEffect(Engine_GetSound(), 0x40F);
     }
-    ((LifeDebutScene *)self)->unk1A9C = ((LifeDebutScene *)self)->unk1A9C + 1;
+    ((LifeRetirementScene *)self)->unk1A9C = ((LifeRetirementScene *)self)->unk1A9C + 1;
 }
 #pragma dont_inline reset
 
@@ -1032,8 +1032,8 @@ void *lbl_1_data_13EAF4[3] = { 0, 0, (void *)fn_1_4C3670 };
 void *lbl_1_data_13EB00[4] = { 0, 0, (void *)fn_1_4C3784, 0 };
 
 void *lbl_1_data_13EB10[16] = {
-    0, 0, (void *)LifeDebutScene_Delete, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState,
-    (void *)LifeDebutScene_Destroy, (void *)FieldScene_CreateNodes, (void *)FieldScene_CreateCamera, (void *)FieldScene_CreateLights,
-    (void *)LifeDebutScene_Start, (void *)LifeDebutScene_RequestFiles, (void *)LifeDebutScene_WaitFiles,
-    (void *)LifeDebutScene_Update, (void *)FieldScene_UpdateLeave, 0
+    0, 0, (void *)LifeRetirementScene_Delete, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState,
+    (void *)LifeRetirementScene_Destroy, (void *)FieldScene_CreateNodes, (void *)FieldScene_CreateCamera, (void *)FieldScene_CreateLights,
+    (void *)LifeRetirementScene_Start, (void *)LifeRetirementScene_RequestFiles, (void *)LifeRetirementScene_WaitFiles,
+    (void *)LifeRetirementScene_Update, (void *)FieldScene_UpdateLeave, 0
 };

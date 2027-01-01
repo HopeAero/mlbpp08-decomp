@@ -393,7 +393,7 @@ extern u32 Season_GetToday(void);
 extern s32 Season_GetYearIndex(void);
 extern s32 Schedule_HasTeamGame(void *, s32);
 extern u8 Life_GetEnergy(void);
-extern s32 Life_IsDebutPlanned(void);
+extern s32 Life_IsRetirementPlanned(void);
 extern void Life_StartDating(s32);
 extern u32 Random_GetRange(s32, s32);
 extern void Life_AddEnergy(s32);
@@ -446,7 +446,7 @@ void LifeTalk_ShowFreeDayCall(void) {
         mood = Life_GetEnergy();
         if (type == 2 && (id == 12 || id == 14)) {
             LifeTalk_QueueGirlTalk(0xE3, 0);
-            if (Life_IsDebutPlanned() == 0 && day >= 1 && today <= Season_GetMonthEnd((void *)Season_GetCalendar(), 7)) {
+            if (Life_IsRetirementPlanned() == 0 && day >= 1 && today <= Season_GetMonthEnd((void *)Season_GetCalendar(), 7)) {
                 LifeTalk_QueueGirlTalk(0xF9, 0);
             } else {
                 LifeTalk_QueueGirlTalk(0xFA, 0);

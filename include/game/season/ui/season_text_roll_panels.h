@@ -8,14 +8,14 @@
 extern "C" {
 #endif
 
-void *SeasonTextRollAwardsPanel_Create(void *);
-void SeasonTextRollAwardsPanel_Fill(u8 *, s32);
-void *SeasonTextRollLeadersPanel_Destroy(void *, s32);
-void SeasonTextRollLeadersPanel_Fill(void *, s32);
-void *SeasonTextRollPostseasonPanel_Create(void *);
-void SeasonTextRollPostseasonPanel_FillRound(void *, s32);
-void *SeasonDivisionPanel_New(void *);
-void *SeasonDivisionPanel_Destroy(void *, s32);
+void *SeasonEndingAwardsPanel_Create(void *);
+void SeasonEndingAwardsPanel_Fill(u8 *, s32);
+void *SeasonEndingLeadersPanel_Destroy(void *, s32);
+void SeasonEndingLeadersPanel_Fill(void *, s32);
+void *SeasonEndingPostseasonPanel_Create(void *);
+void SeasonEndingPostseasonPanel_FillRound(void *, s32);
+void *SeasonEndingDivisionPanel_New(void *);
+void *SeasonEndingDivisionPanel_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

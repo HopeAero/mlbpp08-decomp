@@ -22,7 +22,7 @@
 #include "game/ui/batter_grade_row.h"
 #include "engine/system/task.h"
 
-/* Season Item Counts Menu: 0x2C70 bytes. */
+/* Season Commemoration Room Menu: 0x2C70 bytes. */
 typedef struct SeasonItemCountsMenu {
     u8 pad0[0x2BA4];
     /* 2BA4 */ s32 state;
@@ -46,7 +46,7 @@ extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 #pragma cplusplus reset
 extern void *lbl_1_data_146F50[];
-void *SeasonItemCountsMenu_Create(void *);
+void *SeasonCommemorationRoomMenu_Create(void *);
 typedef struct Unk435214 {
     s32 unk0;
     s32 unk4;
@@ -56,8 +56,8 @@ typedef struct Unk435214Tbl {
     Unk435214 e[2];
 } Unk435214Tbl;
 
-void *SeasonItemCountsMenu_Create(void *);
-void SeasonItemCountsMenu_SetStep(void *, s32);
+void *SeasonCommemorationRoomMenu_Create(void *);
+void SeasonCommemorationRoomMenu_SetStep(void *, s32);
 
 void SeasonScreen_Build(void *);
 
@@ -134,10 +134,10 @@ typedef struct Screen550 {
     void *number[5];
     void *dots;
 } Screen550;
-void SeasonItemCountsMenu_HandlePageInput(u8 *);
-void SeasonItemCountsMenu_UpdatePageFade(Screen550 *);
-void SeasonItemCountsMenu_DrawItemCounts(Screen550 *, s32, f32);
-void SeasonItemCountsMenu_BuildPageControls(Screen550 *);
+void SeasonCommemorationRoomMenu_HandlePageInput(u8 *);
+void SeasonCommemorationRoomMenu_UpdatePageFade(Screen550 *);
+void SeasonCommemorationRoomMenu_DrawItemCounts(Screen550 *, s32, f32);
+void SeasonCommemorationRoomMenu_BuildPageControls(Screen550 *);
 #pragma cplusplus on
 /* Sets a point to zero. */
 extern "C" inline void Math_ClearVec4(void *arg) {
@@ -147,18 +147,18 @@ extern "C" inline void Math_ClearVec4(void *arg) {
 }
 #pragma cplusplus reset
 
-/* Opens the Season item counts screen. */
-void SeasonItemCountsMenu_New(void *arg0) {
+/* Opens the commemoration room of the Season, with what has been won. */
+void SeasonCommemorationRoomMenu_New(void *arg0) {
     void *p = Memory_New(0x2C70);
-    void *q = p ? SeasonItemCountsMenu_Create(p) : p;
+    void *q = p ? SeasonCommemorationRoomMenu_Create(p) : p;
     if (q != 0) {
         Task_Start(q, (void *)arg0, -1);
     }
 }
 
 #pragma dont_inline on
-/* Prepares the Season count display. */
-void *SeasonItemCountsMenu_Create(void *arg0) {
+/* Prepares the commemoration room. */
+void *SeasonCommemorationRoomMenu_Create(void *arg0) {
     s32 *p = (s32 *)arg0;
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((char *)lbl_1_data_146F50);
@@ -185,8 +185,8 @@ void *SeasonItemCountsMenu_Create(void *arg0) {
 }
 
 #pragma dont_inline reset
-/* Cleans up the Season count display. */
-s32 SeasonItemCountsMenu_Destroy(s32 arg0, int arg1) {
+/* Cleans up the commemoration room. */
+s32 SeasonCommemorationRoomMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         SeasonScreen_Destroy((void *)arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
@@ -194,8 +194,8 @@ s32 SeasonItemCountsMenu_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 #pragma cplusplus on
-/* Clears the controls from the Season count display. */
-extern "C" void SeasonItemCountsMenu_Release(u8 *self) {
+/* Clears the controls from the commemoration room. */
+extern "C" void SeasonCommemorationRoomMenu_Release(u8 *self) {
     Del55AC9C *p;
     s32 i;
     s32 j;
@@ -217,62 +217,62 @@ extern "C" void SeasonItemCountsMenu_Release(u8 *self) {
 #pragma cplusplus reset
 
 void fn_1_14348(void *);
-/* Starts the entrance to the Season count display. */
-void SeasonItemCountsMenu_StartEnter(void *arg0) {
+/* Starts the entrance to the commemoration room. */
+void SeasonCommemorationRoomMenu_StartEnter(void *arg0) {
     fn_1_14348(arg0);
 }
 
 void SeasonScreen_Refresh(void *);
-/* Refreshes the Season count display. */
-void SeasonItemCountsMenu_Refresh(void *arg0) {
+/* Refreshes the commemoration room. */
+void SeasonCommemorationRoomMenu_Refresh(void *arg0) {
     SeasonScreen_Refresh(arg0);
 }
 
 void fn_1_17308(void *);
-/* Starts leaving the Season count display. */
-void SeasonItemCountsMenu_StartLeave(void *arg0) {
+/* Starts leaving the commemoration room. */
+void SeasonCommemorationRoomMenu_StartLeave(void *arg0) {
     fn_1_17308(arg0);
 }
 
 void SeasonScreen_RequestCommonFiles(void *);
 void SeasonScreen_RequestExtraFile(void *, s32);
-/* Loads the resources for the Season count display. */
-void SeasonItemCountsMenu_RequestFiles(void *arg0) {
+/* Loads the resources for the commemoration room. */
+void SeasonCommemorationRoomMenu_RequestFiles(void *arg0) {
     fn_1_230268(arg0);
     Scene_SetFiles(Scene_GetManager(), (void *)resources550, 1);
     SeasonScreen_RequestCommonFiles(arg0);
     SeasonScreen_RequestExtraFile(arg0, 3);
 }
 
-/* Builds the Season count display. */
-void SeasonItemCountsMenu_Build(void *arg0) {
+/* Builds the commemoration room. */
+void SeasonCommemorationRoomMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
     Screen_AddTitle(arg0, FILE_season_commemoration_room, headerId550);
-    SeasonItemCountsMenu_BuildPageControls(arg0);
-    SeasonItemCountsMenu_DrawItemCounts(arg0, ((SeasonItemCountsMenu *)arg0)->unk2BA8, 1.0f);
-    SeasonItemCountsMenu_SetStep(arg0, 0);
+    SeasonCommemorationRoomMenu_BuildPageControls(arg0);
+    SeasonCommemorationRoomMenu_DrawItemCounts(arg0, ((SeasonItemCountsMenu *)arg0)->unk2BA8, 1.0f);
+    SeasonCommemorationRoomMenu_SetStep(arg0, 0);
 }
 
 #pragma cplusplus on
-/* Updates the Season count display. */
-extern "C" void SeasonItemCountsMenu_Update(Ptmf550B68 *arg0) {
+/* Updates the commemoration room. */
+extern "C" void SeasonCommemorationRoomMenu_Update(Ptmf550B68 *arg0) {
     ((void (*)(Ptmf550B68 *))Screen_Update)(arg0);
     (arg0->*(arg0->pmf))();
 }
 #pragma cplusplus reset
 
-void SeasonItemCountsMenu_InstallStepMethod(void *, void *);
-__declspec(section ".rodata") static Unk435214Tbl screenSteps550 = { { { 0, -1, (s32)SeasonItemCountsMenu_HandlePageInput }, { 0, -1, (s32)SeasonItemCountsMenu_UpdatePageFade } } };
-/* Selects the active step for the Season count display. */
-void SeasonItemCountsMenu_SetStep(void *arg0, s32 arg1) {
+void SeasonCommemorationRoomMenu_InstallStepMethod(void *, void *);
+__declspec(section ".rodata") static Unk435214Tbl screenSteps550 = { { { 0, -1, (s32)SeasonCommemorationRoomMenu_HandlePageInput }, { 0, -1, (s32)SeasonCommemorationRoomMenu_UpdatePageFade } } };
+/* Selects the active step for the commemoration room. */
+void SeasonCommemorationRoomMenu_SetStep(void *arg0, s32 arg1) {
     Unk435214Tbl steps;
     ((SeasonItemCountsMenu *)arg0)->state = arg1;
     steps = screenSteps550;
-    ((void (*)(void *, Unk435214))SeasonItemCountsMenu_InstallStepMethod)(arg0, steps.e[arg1]);
+    ((void (*)(void *, Unk435214))SeasonCommemorationRoomMenu_InstallStepMethod)(arg0, steps.e[arg1]);
 }
 
-/* Installs the behavior for the active step of the Season count display. */
-void SeasonItemCountsMenu_InstallStepMethod(void *__restrict arg0, void *__restrict arg1) {
+/* Installs the behavior for the active step of the commemoration room. */
+void SeasonCommemorationRoomMenu_InstallStepMethod(void *__restrict arg0, void *__restrict arg1) {
     ((s32 *)((u8 *)arg0 + 0x2B98))[0] = ((s32 *)arg1)[0];
     ((s32 *)((u8 *)arg0 + 0x2B98))[1] = ((s32 *)arg1)[1];
     ((s32 *)((u8 *)arg0 + 0x2B98))[2] = ((s32 *)arg1)[2];
@@ -280,7 +280,7 @@ void SeasonItemCountsMenu_InstallStepMethod(void *__restrict arg0, void *__restr
 #pragma dont_inline on
 #pragma opt_optimizecontrolflow off
 typedef struct { f32 v[4]; } V550C40 __attribute__((aligned(16)));
-void SeasonItemCountsMenu_SetStep(void *arg0, s32 arg1);
+void SeasonCommemorationRoomMenu_SetStep(void *arg0, s32 arg1);
 void *SeasonMessagePanel_SetMessageText(void *, void *);
 void *Text_GetSeasonText(s32, s32);
 s32 Input_IsUpPressed(s32);
@@ -292,15 +292,15 @@ s32 Input_IsCancelPressed(s32);
 s32 Input_IsNextTabPressed(s32);
 s32 Input_IsPreviousTabPressed(s32);
 void Pane_SetPos(void *, void *);
-/* Moves the highlight or turns the count page. */
-void SeasonItemCountsMenu_HandlePageInput(u8 *self) {
+/* Moves the highlight or turns the page. */
+void SeasonCommemorationRoomMenu_HandlePageInput(u8 *self) {
     void Pane_SetPos(void *, void *);
-    void SeasonItemCountsMenu_GetItemCursorPosition(void *arg0, char *arg1);
+    void SeasonCommemorationRoomMenu_GetItemCursorPosition(void *arg0, char *arg1);
     V550C40 v;
     s32 m;
     s32 n = ((SeasonItemCountsMenu *)self)->unk2BB4;
 
-    ((void (*)(void *, void *))SeasonItemCountsMenu_GetItemCursorPosition)(&v, self);
+    ((void (*)(void *, void *))SeasonCommemorationRoomMenu_GetItemCursorPosition)(&v, self);
     ((s32 (*)())Pane_SetPos)(((SeasonItemCountsMenu *)self)->unk2C18, &v);
     if (((SeasonItemCountsMenu *)self)->unk2BB0 == 3) goto c3;
     if (((SeasonItemCountsMenu *)self)->unk2BB0 == 4) goto c4;
@@ -376,7 +376,7 @@ void SeasonItemCountsMenu_HandlePageInput(u8 *self) {
         if (m < 0) {
             ((SeasonItemCountsMenu *)self)->unk2BA8 = 5;
         }
-        SeasonItemCountsMenu_SetStep(self, 1);
+        SeasonCommemorationRoomMenu_SetStep(self, 1);
     } else if (Input_IsNextTabPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
         m = ((SeasonItemCountsMenu *)self)->unk2BA8;
@@ -387,7 +387,7 @@ void SeasonItemCountsMenu_HandlePageInput(u8 *self) {
         if (m == 6) {
             ((SeasonItemCountsMenu *)self)->unk2BA8 = 0;
         }
-        SeasonItemCountsMenu_SetStep(self, 1);
+        SeasonCommemorationRoomMenu_SetStep(self, 1);
     } else if (Input_IsAcceptPressed(0) != 0) {
         SeasonScreen_FinishWithSound(self, 1, 1);
     } else if (Input_IsCancelPressed(0) != 0) {
@@ -402,43 +402,43 @@ public:
     virtual void release(); virtual void v0C(); virtual void show(s32);
 };
 extern "C" void ScrollPageCounter_SetCurrent(void *, u8 *);
-extern "C" void SeasonItemCountsMenu_HidePreviousPage(u8 *, s32);
-extern "C" void SeasonItemCountsMenu_GetItemCursorPosition(void *, char *);
+extern "C" void SeasonCommemorationRoomMenu_HidePreviousPage(u8 *, s32);
+extern "C" void SeasonCommemorationRoomMenu_GetItemCursorPosition(void *, char *);
 #define PANEL550(p) ((Panel550 *)(p))
 typedef struct { f32 v[4]; } Point550 __attribute__((aligned(16)));
 
 #pragma dont_inline on
 /* Changes the displayed page and refreshes the title, page counter and help. */
-extern "C" void SeasonItemCountsMenu_UpdatePageFade(Screen550 *self) {
+extern "C" void SeasonCommemorationRoomMenu_UpdatePageFade(Screen550 *self) {
     s32 i;
     f32 r = 0.0f;
     Point550 v;
 
     for (i = 0; i < 6; i++) {
-        SeasonItemCountsMenu_HidePreviousPage((u8 *)self, i);
+        SeasonCommemorationRoomMenu_HidePreviousPage((u8 *)self, i);
     }
     if ((f32)self->timer <= 15.0f) {
         f32 w = 1.0f - (f32)self->timer / 15.0f;
         if (w < 0.0f) {
             w = 0.0f;
         }
-        SeasonItemCountsMenu_DrawItemCounts(self, self->lastPage, w);
+        SeasonCommemorationRoomMenu_DrawItemCounts(self, self->lastPage, w);
     } else {
         r = ((f32)self->timer - 15.0f) / 15.0f;
         if (r > 1.0f) {
             r = 1.0f;
         }
-        SeasonItemCountsMenu_DrawItemCounts(self, self->page, r);
+        SeasonCommemorationRoomMenu_DrawItemCounts(self, self->page, r);
     }
     self->timer++;
     Picture_Load(self->title, FILE_season_commemoration_room, pageTitleTex550[self->page]);
     ScrollPageCounter_SetCurrent(self->dots, (u8 *)(self->page + 1));
     if (r >= 1.0f) {
         self->item = 0;
-        ((void (*)(void *, void *))SeasonItemCountsMenu_GetItemCursorPosition)(&v, self);
+        ((void (*)(void *, void *))SeasonCommemorationRoomMenu_GetItemCursorPosition)(&v, self);
         Pane_SetPos(self->cursor, &v);
         PANEL550(self->cursor)->show(1);
-        SeasonItemCountsMenu_SetStep(self, 0);
+        SeasonCommemorationRoomMenu_SetStep(self, 0);
         SeasonMessagePanel_SetMessageText((u8 *)self->help, Text_GetSeasonText(0x23, helpText550[self->page][self->item]));
     } else {
         PANEL550(self->cursor)->show(0);
@@ -453,7 +453,7 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 /* Shows the icons and quantities on the current page. */
-extern "C" void SeasonItemCountsMenu_DrawItemCounts(Screen550 *self, s32 page, f32 alpha) {
+extern "C" void SeasonCommemorationRoomMenu_DrawItemCounts(Screen550 *self, s32 page, f32 alpha) {
     PANEL550(self->pageBox[page])->show(1);
     Node_SetAlphaTree(self->pageBox[page], alpha);
     PANEL550(self->pageCover[page])->show(1);
@@ -519,7 +519,7 @@ extern "C" void SeasonItemCountsMenu_DrawItemCounts(Screen550 *self, s32 page, f
 
 #pragma cplusplus on
 /* Hides the previous page and its item indicators. */
-extern "C" void SeasonItemCountsMenu_HidePreviousPage(u8 *self, s32 arg1) {
+extern "C" void SeasonCommemorationRoomMenu_HidePreviousPage(u8 *self, s32 arg1) {
     s32 i;
     ((VObj55AE30 **)(self + 0x2BDC))[arg1]->vf10(0);
     ((VObj55AE30 **)(self + 0x2BF4))[arg1]->vf10(0);
@@ -533,13 +533,13 @@ extern "C" void SeasonItemCountsMenu_HidePreviousPage(u8 *self, s32 arg1) {
 }
 #pragma cplusplus reset
 
-void *SeasonItemCountsMenu_Create(void *);
+void *SeasonCommemorationRoomMenu_Create(void *);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
-void SeasonItemCountsMenu_SetStep(void *, s32);
+void SeasonCommemorationRoomMenu_SetStep(void *, s32);
 /* Finds the highlight position for the item on the active page. */
 #pragma pool_data off
 #pragma pool_data off
-void SeasonItemCountsMenu_GetItemCursorPosition(void *arg0, char *arg1) {
+void SeasonCommemorationRoomMenu_GetItemCursorPosition(void *arg0, char *arg1) {
     s32 v = itemCount550[*(s32 *)(arg1 + 0x2BA8)];
     u8 *t;
     *(s32 *)(arg1 + 0x2BB0) = v;
@@ -568,7 +568,7 @@ void *Picture_AddFromFile(void *, s32, s32, s32);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 /* Creates the six pages, page counter and selection controls. */
-extern "C" void SeasonItemCountsMenu_BuildPageControls(Screen550 *self) {
+extern "C" void SeasonCommemorationRoomMenu_BuildPageControls(Screen550 *self) {
     self->frame = Window_New((void *)Screen_GetLayer(self, 0xC));
     Pane_SetRoot(self->frame, 0);
     Window_AddText(self->frame, FILE_season_commemoration_room, frameLayout550, 0, 0);
@@ -672,18 +672,18 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 void *lbl_1_data_146F50[78] = {
-    0, 0, (void *)SeasonItemCountsMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
-    (void *)Screen_RunState, (void *)SeasonItemCountsMenu_Release, (void *)SeasonScreen_Init,
-    (void *)SeasonScreen_AreFilesReady, (void *)SeasonItemCountsMenu_RequestFiles, (void *)Screen_WaitFiles,
-    (void *)Screen_StartBuild, (void *)SeasonItemCountsMenu_Build, (void *)Screen_UpdateEnter,
-    (void *)SeasonItemCountsMenu_Update, (void *)SeasonScreen_UpdateLeave, (void *)ScreenBase_UpdateDone, (void *)ScreenBase_UpdateExtraState,
+    0, 0, (void *)SeasonCommemorationRoomMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
+    (void *)Screen_RunState, (void *)SeasonCommemorationRoomMenu_Release, (void *)SeasonScreen_Init,
+    (void *)SeasonScreen_AreFilesReady, (void *)SeasonCommemorationRoomMenu_RequestFiles, (void *)Screen_WaitFiles,
+    (void *)Screen_StartBuild, (void *)SeasonCommemorationRoomMenu_Build, (void *)Screen_UpdateEnter,
+    (void *)SeasonCommemorationRoomMenu_Update, (void *)SeasonScreen_UpdateLeave, (void *)ScreenBase_UpdateDone, (void *)ScreenBase_UpdateExtraState,
     (void *)Screen_UpdateSheet, (void *)Screen_EndSheet, (void *)SeasonScreen_UpdateHelpOverlay,
     (void *)Screen_UpdateHide, (void *)fn_1_230DD0, (void *)Screen_UpdateReturn,
     (void *)SeasonScreen_FinishPictureBuild, (void *)MenuScreen_OpenSheet, (void *)MenuScreen_ShowSheet,
     (void *)MenuScreen_HideSheet, (void *)Screen_ShowMainLayers, (void *)Screen_Suspend, (void *)Screen_Resume,
-    (void *)ScreenBase_OnSuspend, (void *)ScreenBase_OnResume, (void *)SeasonItemCountsMenu_StartEnter, (void *)fn_1_14344,
-    (void *)SeasonItemCountsMenu_Refresh, (void *)Screen_StartSlideIn, (void *)fn_1_14340, (void *)fn_1_1433C,
-    (void *)Screen_IsEnterOver, (void *)SeasonItemCountsMenu_StartLeave, (void *)fn_1_14338, (void *)fn_1_14334,
+    (void *)ScreenBase_OnSuspend, (void *)ScreenBase_OnResume, (void *)SeasonCommemorationRoomMenu_StartEnter, (void *)fn_1_14344,
+    (void *)SeasonCommemorationRoomMenu_Refresh, (void *)Screen_StartSlideIn, (void *)fn_1_14340, (void *)fn_1_1433C,
+    (void *)Screen_IsEnterOver, (void *)SeasonCommemorationRoomMenu_StartLeave, (void *)fn_1_14338, (void *)fn_1_14334,
     (void *)Screen_StartSlideOut, (void *)fn_1_14330, (void *)Screen_IsLeaveOver, (void *)fn_1_14328,
     (void *)Screen_GoBack, (void *)Screen_SetNextScene, (void *)fn_1_14320, (void *)Screen_GoToNextScene,
     (void *)fn_1_1431C, (void *)fn_1_10CA0, (void *)MenuScreen_BuildBackground, (void *)MenuScreen_BuildParts,

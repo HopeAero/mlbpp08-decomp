@@ -1092,7 +1092,7 @@ extern "C" void CalendarMenu_SetStep(Obj5DECAC *arg0, Obj5DECAC_PMF arg1) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-s32 CalendarMenu_IsDebutDay(void) { return 0; }
+s32 CalendarMenu_IsRetirementDay(void) { return 0; }
 
 int CalendarMenu_CanSkipFrom(void) { return 1; }
 
@@ -1294,6 +1294,6 @@ void *lbl_1_data_151A18[86] = {
     (void *)fn_1_14320, (void *)Screen_GoToNextScene, (void *)fn_1_1431C, (void *)fn_1_10CA0,
     (void *)MenuScreen_BuildBackground, (void *)MenuScreen_BuildParts, (void *)SeasonScreen_UpdateSceneAudio, (void *)fn_1_34748,
     (void *)SeasonScreen_BuildSceneHelp, (void *)SeasonScreen_HasSceneHelpMode, (void *)SeasonScreen_GetSceneHelpMode,
-    (void *)CalendarMenu_BuildHelpBar, 0, 0, 0, 0, 0, (void *)CalendarMenu_IsDebutDay, (void *)CalendarMenu_CanSkipFrom, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    (void *)CalendarMenu_BuildHelpBar, 0, 0, 0, 0, 0, (void *)CalendarMenu_IsRetirementDay, (void *)CalendarMenu_CanSkipFrom, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0
 };

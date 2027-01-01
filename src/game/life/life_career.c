@@ -77,7 +77,7 @@ typedef struct { u8 pad[0x68BC]; u32 a : 17; u32 b : 1; u32 c : 1; u32 d : 1; u3
 
 extern void *memset(void *, int, u32);
 
-extern u16 Life_GetDebutDay(void);
+extern u16 Life_GetRetirementDay(void);
 extern s32 Life_GetBabyDueDay(void);
 
 extern u16 Life_GetTitleCount(void);
@@ -1140,11 +1140,11 @@ void Life_SetLastPitchDay(s16 arg0) { *(s16 *)((u8 *)gLifePlayer + 0x3c) = arg0;
 
 u16 Life_GetLastPitchDay(void) { return *(u16 *)(gLifePlayer + 0x3C); }
 
-/* Sets the day of the first home match after the September call-up. */
-void Life_SetDebutDay(u16 arg0) { *(u16 *)(gLifePlayer + 0x3A) = arg0; }
+/* Sets the day of the last match: the first one at home in September. */
+void Life_SetRetirementDay(u16 arg0) { *(u16 *)(gLifePlayer + 0x3A) = arg0; }
 
-/* Tells the special day of the September debut, 0 if there is none. */
-u16 Life_GetDebutDay(void) { return *(u16 *)(gLifePlayer + 0x3A); }
+/* Tells the day of the last match before retiring, 0 if there is none. */
+u16 Life_GetRetirementDay(void) { return *(u16 *)(gLifePlayer + 0x3A); }
 
 /* Counts one more day of marriage of the MLB Life player. */
 void Life_AddMarriedDays(u16 arg0) { *(u16 *)(gLifePlayer + 0x30) += arg0; }
@@ -1828,9 +1828,9 @@ void Life_SetPasswordItemUsed(s32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 1; 
 
 u32 Life_IsPasswordItemUsed(void) { return ((struct { u8 pad[0x68BC]; u32 a : 1; u32 b : 1; u32 c : 1; } *)gLifePlayer)->c; }
 
-void Life_SetDebutPlanned(s32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 3; u32 f : 1; u32 g : 1; u32 b : 27; } *)gLifePlayer)->f = arg0; }
+void Life_SetRetirementPlanned(s32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 3; u32 f : 1; u32 g : 1; u32 b : 27; } *)gLifePlayer)->f = arg0; }
 
-s32 Life_IsDebutPlanned(void) { return ((struct { u8 pad[0x68BC]; u32 a : 3; u32 f : 1; u32 g : 1; u32 b : 27; } *)gLifePlayer)->f; }
+s32 Life_IsRetirementPlanned(void) { return ((struct { u8 pad[0x68BC]; u32 a : 3; u32 f : 1; u32 g : 1; u32 b : 27; } *)gLifePlayer)->f; }
 
 void fn_1_4A3948(u32 arg0) { ((struct { u8 pad[0x68BC]; u32 a : 3; u32 f : 1; u32 g : 1; u32 b : 27; } *)gLifePlayer)->g = arg0; }
 

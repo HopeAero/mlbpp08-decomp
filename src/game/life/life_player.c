@@ -40,7 +40,7 @@ s32 Life_CanAffordHouse(s32, s32);
 s32 Life_CanPayOffHouse(void);
 s32 Life_ChooseNickname(void);
 u8 Life_CountChildren(void);
-void Life_FindDebutDay(void);
+void Life_FindRetirementDay(void);
 s32 Life_GetAbility(u32);
 u8 *Life_GetDayBatting(void);
 u8 *Life_GetDayPitching(void);
@@ -60,7 +60,7 @@ s32 Life_HasItem(s32, s32, s32);
 s32 Life_HasTrait(s32);
 s32 Life_IsAbilityAtLimit(s32);
 s32 Life_IsAtHome(void);
-s32 Life_IsDebutDay(void);
+s32 Life_IsRetirementDay(void);
 s32 Life_IsFielder(void);
 s32 Life_IsPitcher(void);
 s32 Life_IsPlayerInMajors(void);
@@ -105,7 +105,7 @@ s32 Life_GetHouse(void);
 void *Season_GetCalendar(void);
 s32 Schedule_GetGame(s32, s32);
 s32 Schedule_GetGameTeam(void *, s32);
-void Life_SetDebutDay(u16);
+void Life_SetRetirementDay(u16);
 void LifeGrowth_RaisePitchLimit(void);
 extern u8 PackedPlayer_SumPitchLevels(void*);
 u8 PackedPlayer_GetPitchType(void *arg0, u8 arg1);
@@ -483,7 +483,7 @@ u8 Life_GetYearsWithTeam(void) {
 }
 
 s32 Season_GetToday(void);
-u16 Life_GetDebutDay(void);
+u16 Life_GetRetirementDay(void);
 s32 Season_GetTeamStadium(s32);
 s32 Travel_GetPlace(void);
 u8 LifeRetirement_GetYearsWithTeam(u8 *arg0) {
@@ -646,10 +646,10 @@ u8 *fn_1_4BA8B0(void) {
     return ((u8 *)lbl_1_bss_1DCA0);
 }
 
-/* Tells if today is the special debut day. */
-s32 Life_IsDebutDay(void) {
+/* Tells if today is the day of the last match. */
+s32 Life_IsRetirementDay(void) {
     s32 a = Season_GetToday();
-    u16 b = Life_GetDebutDay();
+    u16 b = Life_GetRetirementDay();
     return b == a;
 }
 
@@ -1514,8 +1514,8 @@ s32 Math_GetSmallerU8_4BC620(s32 a, s32 b) {
     return a < b ? a : (u8)b;
 }
 
-/* Looks for the first home match of September and keeps it as the debut day. */
-void Life_FindDebutDay(void) {
+/* Looks for the first home match of September and keeps it as the last match before retiring. */
+void Life_FindRetirementDay(void) {
     s32 i;
     s32 id;
     s32 j;
@@ -1524,7 +1524,7 @@ void Life_FindDebutDay(void) {
         for (j = 0; j < 0x10; j++) {
             s32 v = Schedule_GetGameTeam((void *)Schedule_GetGame(id, j), 0);
             if (v == Life_GetPlayerTeam()) {
-                Life_SetDebutDay(id);
+                Life_SetRetirementDay(id);
                 return;
             }
         }

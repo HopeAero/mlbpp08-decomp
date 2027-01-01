@@ -720,7 +720,7 @@ void LifeMatchState_RunSetup(void *arg0);
 void LifeMatchState_RunField(void *arg0);
 void LifeMatchState_RunQuickPlay(u8 *arg0);
 void LifeMatchState_RunCelebration(u8 *arg0);
-void LifeMatchState_RunDebut(void *arg0);
+void LifeMatchState_RunRetirement(void *arg0);
 void fn_1_3064EC(void);
 void LifeMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 Step16 lbl_1_data_122F10[6] = {
@@ -731,7 +731,7 @@ Pmf12 lbl_1_data_122F70 = { 0, -1, (void (*)())LifeMatchState_RunSetup };
 Pmf12 lbl_1_data_122F7C = { 0, -1, (void (*)())LifeMatchState_RunField };
 Pmf12 lbl_1_data_122F88 = { 0, -1, (void (*)())LifeMatchState_RunQuickPlay };
 Pmf12 lbl_1_data_122F94 = { 0, -1, (void (*)())LifeMatchState_RunCelebration };
-Pmf12 lbl_1_data_122FA0 = { 0, -1, (void (*)())LifeMatchState_RunDebut };
+Pmf12 lbl_1_data_122FA0 = { 0, -1, (void (*)())LifeMatchState_RunRetirement };
 Pmf12 lbl_1_data_122FAC = { 0, -1, (void (*)())fn_1_3064EC };
 #pragma use_lmw_stmw on
 /* Runs the own states of an MLB Life match. */
@@ -1437,9 +1437,9 @@ void LifeMatchState_WaitMatchEnd(u8 *arg0) {
     }
 }
 
-/* After the last scene of an MLB Life match goes to the debut scene, or on as usual. */
+/* After the last scene of an MLB Life match goes to the retirement scene, or on as usual. */
 void LifeMatchState_ChooseAfterMatch(u8 *arg0) {
-    if (Life_IsDebutDay() != 0) {
+    if (Life_IsRetirementDay() != 0) {
         if (Injury_HasPending() != 0) {
             Injury_MarkAllPending();
         }
@@ -1717,7 +1717,7 @@ void LifeMatchState_UpdateQuickPlay(u8 *self) {
     if (QuickPlay_IsScreenOver(((LifeMatchState *)self)->unk3AA8) != 0) {
         QuickPlayScreen_ReleaseFiles(((LifeMatchState *)self)->unk3AA8);
         Task_Kill(((LifeMatchState *)self)->unk3AA8);
-        r = Life_IsDebutDay();
+        r = Life_IsRetirementDay();
         if (LifeMatchState_HasWonTitle(self) != 0) {
             if (CommentaryTask_Get() != 0) {
                 CommentaryTask_CallMatchOver(CommentaryTask_Get());
@@ -2020,14 +2020,14 @@ void LifeMatchState_WaitCelebration(u8 *arg0)
     }
 }
 
-/* Closes the celebration of the title; on the debut day goes on to its scene. */
+/* Closes the celebration of the title; on the day of the retirement goes on to its scene. */
 void LifeMatchState_CloseCelebration(u8 *arg0) {
     if (Fade_IsRunning() == 0) {
         void *p = Celebration_Get();
         if (p != 0) {
             Task_Kill(p);
         }
-        if (Life_IsDebutDay() != 0) {
+        if (Life_IsRetirementDay() != 0) {
             LifeMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 0, 4);
             LifeMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 1, 3);
         } else {
@@ -2044,9 +2044,9 @@ void LifeMatchState_CloseCelebration(u8 *arg0) {
 void LifeMatchState_CreateSceneField(u8 *arg0);
 void LifeMatchState_PrepareSceneField(u8 *arg0);
 void LifeMatchState_CloseMatchViews(u8 *arg0);
-void LifeMatchState_OpenDebutScene(u8 *arg0);
-void LifeMatchState_WaitDebutScene(u8 *arg0);
-void LifeMatchState_CloseDebutScene(u8 *arg0);
+void LifeMatchState_OpenRetirementScene(u8 *arg0);
+void LifeMatchState_WaitRetirementScene(u8 *arg0);
+void LifeMatchState_CloseRetirementScene(u8 *arg0);
 void LifeMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 
 s32 lbl_1_data_123850[1] = { 0 };
@@ -2061,12 +2061,12 @@ Step16 lbl_1_data_123868[6] = {
 Pmf12 lbl_1_data_1238C8 = { 0, -1, (void (*)())LifeMatchState_CreateSceneField };
 Pmf12 lbl_1_data_1238D4 = { 0, -1, (void (*)())LifeMatchState_PrepareSceneField };
 Pmf12 lbl_1_data_1238E0 = { 0, -1, (void (*)())LifeMatchState_CloseMatchViews };
-Pmf12 lbl_1_data_1238EC = { 0, -1, (void (*)())LifeMatchState_OpenDebutScene };
-Pmf12 lbl_1_data_1238F8 = { 0, -1, (void (*)())LifeMatchState_WaitDebutScene };
-Pmf12 lbl_1_data_123904 = { 0, -1, (void (*)())LifeMatchState_CloseDebutScene };
+Pmf12 lbl_1_data_1238EC = { 0, -1, (void (*)())LifeMatchState_OpenRetirementScene };
+Pmf12 lbl_1_data_1238F8 = { 0, -1, (void (*)())LifeMatchState_WaitRetirementScene };
+Pmf12 lbl_1_data_123904 = { 0, -1, (void (*)())LifeMatchState_CloseRetirementScene };
 #pragma use_lmw_stmw on
 /* Runs the scene after your player's first match in the majors. */
-void LifeMatchState_RunDebut(void *self) {
+void LifeMatchState_RunRetirement(void *self) {
     u8 *arg0 = (u8 *)self;
     if (lbl_1_bss_11FA2 == 0) {
         lbl_1_data_123868[0].v = lbl_1_data_1238C8;
@@ -2082,28 +2082,28 @@ void LifeMatchState_RunDebut(void *self) {
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 
-/* Opens the scene of the debut. */
-void LifeMatchState_OpenDebutScene(u8 *arg0) {
-    extern void LifeDebutScene_Open(void *, s32);
+/* Opens the retirement scene. */
+void LifeMatchState_OpenRetirementScene(u8 *arg0) {
+    extern void LifeRetirementScene_Open(void *, s32);
     extern s32 Ballpark_Show(void *, s32);
-    LifeDebutScene_Open(arg0, 0);
+    LifeRetirementScene_Open(arg0, 0);
     Ballpark_Show(Stadium_Get(), 1);
     LifeMatchState_NextStep(arg0 + 0x3AAC);
 }
 
-/* Waits until the scene of the debut ends. */
-void LifeMatchState_WaitDebutScene(u8 *arg0)
+/* Waits until the retirement scene ends. */
+void LifeMatchState_WaitRetirementScene(u8 *arg0)
 {
-    LifeDebutScene_Get();
+    LifeRetirementScene_Get();
     if (FieldScene_IsOver() != 0) {
         LifeMatchState_NextStep(arg0 + 0x3AAC);
     }
 }
 
-/* Closes the scene of the debut and the match. */
-void LifeMatchState_CloseDebutScene(u8 *arg0) {
+/* Closes the retirement scene and the match. */
+void LifeMatchState_CloseRetirementScene(u8 *arg0) {
     if (Fade_IsRunning() == 0) {
-        void *p = LifeDebutScene_Get();
+        void *p = LifeRetirementScene_Get();
         if (p != 0) {
             Task_Kill(p);
         }

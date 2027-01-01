@@ -39,7 +39,7 @@ struct VObjC0 {
 };
 #pragma cplusplus reset
 extern void *memset(void *, int, unsigned long);
-extern int LifeDayFlags_IsDebut(void);
+extern int LifeDayFlags_IsRetirement(void);
 extern s32 Season_GetToday(void);
 extern void *CalendarMenu_Create(void *);
 extern void *lbl_1_data_138208[];
@@ -113,12 +113,12 @@ s32 LifeCalendarMenu_CanSkipFrom(void) {
     return LifeSeason_GetDayPart() != 1;
 }
 
-/* Tells if today is the special day, such as the September debut, that cannot be skipped. */
-int LifeCalendarMenu_IsDebutDay(void) {
+/* Tells if today is the special day, such as the last match before retiring, that cannot be skipped. */
+int LifeCalendarMenu_IsRetirementDay(void) {
     int ret = 0;
     LifeDay_GetFlags();
-    if (LifeDayFlags_IsDebut() != 0) {
-        if (Life_GetDebutDay() == Season_GetToday()) {
+    if (LifeDayFlags_IsRetirement() != 0) {
+        if (Life_GetRetirementDay() == Season_GetToday()) {
             ret = 1;
         }
     }
@@ -339,7 +339,7 @@ void *lbl_1_data_138208[68] = {
     (void *)MenuScreen_BuildBackground, (void *)MenuScreen_BuildParts, (void *)SeasonScreen_UpdateSceneAudio, (void *)fn_1_34748,
     (void *)SeasonScreen_BuildSceneHelp, (void *)SeasonScreen_HasSceneHelpMode, (void *)SeasonScreen_GetSceneHelpMode,
     (void *)CalendarMenu_BuildHelpBar, (void *)LifeCalendarMenu_NewDayAdvance, (void *)LifeCalendarMenu_GetFirstMonth, (void *)LifeCalendarMenu_GetLastMonth, (void *)LifeCalendarMenu_GetSkipScene,
-    (void *)LifeCalendarMenu_GetPlayoffSkipScene, (void *)LifeCalendarMenu_IsDebutDay, (void *)LifeCalendarMenu_CanSkipFrom
+    (void *)LifeCalendarMenu_GetPlayoffSkipScene, (void *)LifeCalendarMenu_IsRetirementDay, (void *)LifeCalendarMenu_CanSkipFrom
 };
 void *lbl_1_data_138318[62] = {
     0, 0, (void *)LifePlayerNameMenu_Destroy, (void *)UpdateTask_TryCast, (void *)KeyboardScreen_ReceiveKey, (void *)Screen_RunState,

@@ -543,7 +543,7 @@ extern "C" void LifeTalk_ReviewPregame(void) {
     s32 season = Life_IsPlayerInMajors();
     s32 mode = Season_GetYearIndex();
     if (!Season_IsAllStarDay(Season_GetCalendar())) {
-        if (LifeDayFlags_IsDebut(LifeDay_GetFlags())) {
+        if (LifeDayFlags_IsRetirement(LifeDay_GetFlags())) {
             LifeTalk_QueueLine(0xA6, 0);
             LifeTalk_QueueGirlTalk(0x9F, 0);
             s32 messages[7] = { 0x272, 0x273, 0x274, 0x275, 0x276, 0x277, 0x278 };

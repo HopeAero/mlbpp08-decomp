@@ -16,7 +16,7 @@ void *SeasonMatchEntryBaseMenu_New(void *);
 void *SeasonMatchEntryMenu_New(void *);
 void *SeasonGrowthReviewMenu_New(void *);
 void GrowthReviewMap_SetDisplayPosition(s32 *, s32);
-void *SeasonOfficeReportMenu_New(void *);
+void *SeasonHelpMenu_New(void *);
 s32 SeasonNoticeCodeList_Clear(void *);
 void SeasonNoticeCodeList_InitBlock(void *);
 void *SeasonContinueMenu_New(void *);

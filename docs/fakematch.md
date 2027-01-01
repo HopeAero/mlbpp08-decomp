@@ -19,7 +19,7 @@ checked. Each one carries a `FAKEMATCH` comment that tells what is proved from w
 | `SeasonNumberSpinner_PlaceDigitCursor` | 101 | Almost nothing: the loose copy of an internal function is not in the game. |
 | `fn_1_63B7A0` | 4 | Matches on its own; its neighbour has an assignment that is not used. |
 | `fn_1_63B7B0` | 5 | An assignment `percent = 0.0f` in its neighbour that is not used. |
-| `SeasonTextRoll_UpdateTextScroll` | 118 | A test that is always true. |
+| `SeasonEnding_UpdateTextScroll` | 118 | A test that is always true. |
 | `PitchingPractice_SetTargetSize` | 51 | The body of a dropped function (`luck_728A34`); its six numbers are the game's. |
 | `TeamSelectMenu_Build` | 288 | Four addresses with a name that nobody reads. |
 | `SkinModel_CalcPose` | 117 | That a pointer is `volatile`. |

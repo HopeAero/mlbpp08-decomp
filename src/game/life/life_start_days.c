@@ -252,7 +252,7 @@ s32 LifePlan_GetDetail(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" s32 Season_GetNextDay(void *, s32);
-extern "C" int Life_IsDebutWithinWeek(void);
+extern "C" int Life_IsRetirementWithinWeek(void);
 extern "C" s32 Season_IsInPeriod(void *, s32, s32);
 #pragma opt_lifetimes off
 #pragma dont_inline on
@@ -294,7 +294,7 @@ extern "C" void Life_PlanDay(u8 *self_, s32 id) {
             if (!r) d = 2;
         }
     }
-    if (Life_IsDebutWithinWeek()) {
+    if (Life_IsRetirementWithinWeek()) {
         d = 3;
     }
     if (Life_IsPitcher()) {
@@ -304,7 +304,7 @@ extern "C" void Life_PlanDay(u8 *self_, s32 id) {
     } else if ((u8)Roster_CountFitFielders((void *)b) <= 9) {
         d = 2;
     }
-    if (id == (u16)Life_GetDebutDay()) {
+    if (id == (u16)Life_GetRetirementDay()) {
         d = 2;
     }
     if (c == 1) {
@@ -417,18 +417,18 @@ extern "C" s32 Life_GetDaysToStart(s32 checkExtra) {
 #pragma pop
 #pragma cplusplus reset
 
-int Life_IsDebutWithinWeek(void) {
+int Life_IsRetirementWithinWeek(void) {
     s32 a;
-    if (Life_IsDebutPlanned() == 0) {
+    if (Life_IsRetirementPlanned() == 0) {
         return 0;
     }
     a = (s32)Season_GetToday();
-    return a + 7 >= Life_GetDebutDay();
+    return a + 7 >= Life_GetRetirementDay();
 }
 
 #pragma cplusplus on
 extern "C" void *Season_GetCalendar(void);
-extern "C" int Life_IsDebutWithinWeek(void);
+extern "C" int Life_IsRetirementWithinWeek(void);
 extern "C" s32 Life_HasNextStart(void) {
     u16 id = Life_GetPlayerId();
     s32 n;
@@ -439,10 +439,10 @@ extern "C" s32 Life_HasNextStart(void) {
     if (Player_GetCondition(Life_GetPlayerId()) == 6) {
         return 0;
     }
-    if (LifeDayFlags_IsDebut(LifeDay_GetFlags()) != 0) {
+    if (LifeDayFlags_IsRetirement(LifeDay_GetFlags()) != 0) {
         return 0;
     }
-    if (Life_IsDebutWithinWeek() != 0) {
+    if (Life_IsRetirementWithinWeek() != 0) {
         return 0;
     }
     if (Season_IsRuleDay((s32)Season_GetCalendar(), 1, (u32)Season_GetToday()) != 0 && AllStar_IsPlayerSelected(id) != 0) {

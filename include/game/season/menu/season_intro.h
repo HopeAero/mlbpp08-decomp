@@ -8,8 +8,8 @@
 extern "C" {
 #endif
 
-void *SeasonTextRoll_Create(void *);
-void *SeasonTextRollDivisionHolder_Get(void *);
+void *SeasonEnding_Create(void *);
+void *SeasonEndingDivisionHolder_Get(void *);
 void *SeasonAlternateSystemMenu_New(void *);
 void SeasonExportSlotMenu_New(void *);
 void *SeasonArrangeExportMenu_New(void *);

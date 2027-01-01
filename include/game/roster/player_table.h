@@ -12,7 +12,7 @@ void *MyDataSession_Create(void);
 void MyDataSession_Destroy(void);
 void *MyDataSession_Get(void);
 void *IntroModels_Destroy(void *, s32);
-void *LifeDebutScene_Get(void);
+void *LifeRetirementScene_Get(void);
 s32 PlayerTable_GetRecordTeam(void *);
 void PlayerTable_SetMainPosition(void *, u32);
 void PlayerTable_GetRoleAptitude(s32, s32);

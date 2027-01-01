@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-void SeasonItemCountsMenu_New(void *);
+void SeasonCommemorationRoomMenu_New(void *);
 
 #ifdef __cplusplus
 }

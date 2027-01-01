@@ -34,8 +34,8 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/screen_shade.h"
 
-/* Season Text Roll: 0x2E00 bytes. */
-typedef struct SeasonTextRoll {
+/* Season Ending: 0x2E00 bytes. */
+typedef struct SeasonEnding {
     u8 pad0[0x2BA4];
     /* 2BA4 */ s32 unk2BA4;
     u8 pad2BA8[0x120];
@@ -43,7 +43,7 @@ typedef struct SeasonTextRoll {
     /* 2CCC */ s32 unk2CCC;
     /* 2CD0 */ s32 unk2CD0;
     u8 pad2CD4[0x12C];
-} SeasonTextRoll;
+} SeasonEnding;
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
@@ -67,10 +67,10 @@ extern void __construct_array(void *, void *, void *, int, int);
 extern void *NodeHolder_Access(void *);
 extern void *NodeHolder_Get(void *);
 #pragma cplusplus on
-extern "C" void SeasonTextRollShadeHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
-extern "C" void SeasonTextRollDivisionHolder_Replace(void *, void *);
+extern "C" void SeasonEndingShadeHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
+extern "C" void SeasonEndingDivisionHolder_Replace(void *, void *);
 #pragma cplusplus reset
-extern s32 SeasonDivisionPanel_GetHeight(void *);
+extern s32 SeasonEndingDivisionPanel_GetHeight(void *);
 extern void *Picture_AddFromFile(void *, s32, s32, s32);
 extern void PictureHolder_Set(void *, void *);
 extern void WindowHolder_Set(void *, void *);
@@ -151,16 +151,16 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) B647ED4;
 extern void *lbl_1_data_1574D0[];
 extern void NodeHolder_Init(void *, int);
 
-void * SeasonTextRoll_Create(void * self_) {
-    void SeasonTextRollShadeHolder_Init(int* arg0, int arg1);
-    void *SeasonTextRollPostseasonHolder_Destroy(void *arg0, int arg1);
-    void SeasonTextRollPostseasonHolder_InitNull(void *arg0);
-    void *SeasonTextRollAwardsHolder_Destroy(void *arg0, int arg1);
-    void SeasonTextRollAwardsHolder_InitNull(void *arg0);
-    void *SeasonTextRollLeadersHolder_Destroy(void *arg0, int arg1);
-    void SeasonTextRollLeadersHolder_InitNull(void *arg0);
-    void *SeasonTextRollDivisionHolder_Destroy(void *arg0, int arg1);
-    void SeasonTextRollDivisionHolder_InitNull(void *arg0);
+void * SeasonEnding_Create(void * self_) {
+    void SeasonEndingShadeHolder_Init(int* arg0, int arg1);
+    void *SeasonEndingPostseasonHolder_Destroy(void *arg0, int arg1);
+    void SeasonEndingPostseasonHolder_InitNull(void *arg0);
+    void *SeasonEndingAwardsHolder_Destroy(void *arg0, int arg1);
+    void SeasonEndingAwardsHolder_InitNull(void *arg0);
+    void *SeasonEndingLeadersHolder_Destroy(void *arg0, int arg1);
+    void SeasonEndingLeadersHolder_InitNull(void *arg0);
+    void *SeasonEndingDivisionHolder_Destroy(void *arg0, int arg1);
+    void SeasonEndingDivisionHolder_InitNull(void *arg0);
     u8 * self = (u8 *)self_;
     u8 *p;
 
@@ -180,58 +180,58 @@ void * SeasonTextRoll_Create(void * self_) {
     __construct_array(self + 0x2D6C, (void *)PictureHolder_InitNull, (void *)PictureHolder_Destroy, 4, 2);
     __construct_array(self + 0x2D74, (void *)PictureHolder_InitNull, (void *)PictureHolder_Destroy, 4, 7);
     __construct_array(self + 0x2D90, (void *)PaletteWindowHolder_InitNull, (void *)PaletteWindowHolder_Destroy, 4, 6);
-    __construct_array(self + 0x2DA8, (void *)SeasonTextRollDivisionHolder_InitNull, (void *)SeasonTextRollDivisionHolder_Destroy, 4, 6);
+    __construct_array(self + 0x2DA8, (void *)SeasonEndingDivisionHolder_InitNull, (void *)SeasonEndingDivisionHolder_Destroy, 4, 6);
     __construct_array(self + 0x2DC0, (void *)PaletteWindowHolder_InitNull, (void *)PaletteWindowHolder_Destroy, 4, 2);
-    __construct_array(self + 0x2DC8, (void *)SeasonTextRollLeadersHolder_InitNull, (void *)SeasonTextRollLeadersHolder_Destroy, 4, 2);
+    __construct_array(self + 0x2DC8, (void *)SeasonEndingLeadersHolder_InitNull, (void *)SeasonEndingLeadersHolder_Destroy, 4, 2);
     __construct_array(self + 0x2DD0, (void *)PaletteWindowHolder_InitNull, (void *)PaletteWindowHolder_Destroy, 4, 2);
-    __construct_array(self + 0x2DD8, (void *)SeasonTextRollAwardsHolder_InitNull, (void *)SeasonTextRollAwardsHolder_Destroy, 4, 2);
+    __construct_array(self + 0x2DD8, (void *)SeasonEndingAwardsHolder_InitNull, (void *)SeasonEndingAwardsHolder_Destroy, 4, 2);
     __construct_array(self + 0x2DE0, (void *)WindowHolder_InitNull, (void *)WindowHolder_Destroy, 4, 2);
     __construct_array(self + 0x2DE8, (void *)PlayerRowHolder_InitNull, (void *)PlayerRowHolder_Destroy, 4, 2);
-    __construct_array(self + 0x2DF0, (void *)SeasonTextRollPostseasonHolder_InitNull, (void *)SeasonTextRollPostseasonHolder_Destroy, 4, 3);
-    SeasonTextRollShadeHolder_Init((int *)(self + 0x2DFC), 0);
+    __construct_array(self + 0x2DF0, (void *)SeasonEndingPostseasonHolder_InitNull, (void *)SeasonEndingPostseasonHolder_Destroy, 4, 3);
+    SeasonEndingShadeHolder_Init((int *)(self + 0x2DFC), 0);
     return self;
 }
 #pragma dont_inline reset
 
-void SeasonTextRollPostseasonHolder_Init(int* arg0, int arg1);
-void SeasonTextRollAwardsHolder_Init(int* arg0, int arg1);
-void SeasonTextRollLeadersHolder_Init(int* arg0, int arg1);
-void SeasonTextRollDivisionHolder_Init(int* arg0, int arg1);
+void SeasonEndingPostseasonHolder_Init(int* arg0, int arg1);
+void SeasonEndingAwardsHolder_Init(int* arg0, int arg1);
+void SeasonEndingLeadersHolder_Init(int* arg0, int arg1);
+void SeasonEndingDivisionHolder_Init(int* arg0, int arg1);
 
-void SeasonTextRollPostseasonHolder_InitNull(void *arg0) {
-    SeasonTextRollPostseasonHolder_Init(arg0, 0);
+void SeasonEndingPostseasonHolder_InitNull(void *arg0) {
+    SeasonEndingPostseasonHolder_Init(arg0, 0);
 }
 
-void SeasonTextRollAwardsHolder_InitNull(void *arg0) {
-    SeasonTextRollAwardsHolder_Init(arg0, 0);
+void SeasonEndingAwardsHolder_InitNull(void *arg0) {
+    SeasonEndingAwardsHolder_Init(arg0, 0);
 }
 
-void SeasonTextRollLeadersHolder_InitNull(void *arg0) {
-    SeasonTextRollLeadersHolder_Init(arg0, 0);
+void SeasonEndingLeadersHolder_InitNull(void *arg0) {
+    SeasonEndingLeadersHolder_Init(arg0, 0);
 }
 
-void SeasonTextRollDivisionHolder_InitNull(void *arg0) {
-    SeasonTextRollDivisionHolder_Init(arg0, 0);
+void SeasonEndingDivisionHolder_InitNull(void *arg0) {
+    SeasonEndingDivisionHolder_Init(arg0, 0);
 }
 
 #pragma dont_inline on
 extern void *IntList_Destroy(void *, s32);
-void *SeasonTextRoll_Destroy(u8 *self, s32 flag) {
-    void *SeasonTextRollShadeHolder_Destroy(void *arg0, int arg1);
-    void *SeasonTextRollDivisionHolder_Destroy(void *arg0, int arg1);
-    void *SeasonTextRollLeadersHolder_Destroy(void *arg0, int arg1);
-    void *SeasonTextRollAwardsHolder_Destroy(void *arg0, int arg1);
-    void *SeasonTextRollPostseasonHolder_Destroy(void *arg0, int arg1);
+void *SeasonEnding_Destroy(u8 *self, s32 flag) {
+    void *SeasonEndingShadeHolder_Destroy(void *arg0, int arg1);
+    void *SeasonEndingDivisionHolder_Destroy(void *arg0, int arg1);
+    void *SeasonEndingLeadersHolder_Destroy(void *arg0, int arg1);
+    void *SeasonEndingAwardsHolder_Destroy(void *arg0, int arg1);
+    void *SeasonEndingPostseasonHolder_Destroy(void *arg0, int arg1);
     if (self != 0) {
-        SeasonTextRollShadeHolder_Destroy(self + 0x2DFC, -1);
-        __destroy_arr(self + 0x2DF0, (void *)SeasonTextRollPostseasonHolder_Destroy, 4, 3);
+        SeasonEndingShadeHolder_Destroy(self + 0x2DFC, -1);
+        __destroy_arr(self + 0x2DF0, (void *)SeasonEndingPostseasonHolder_Destroy, 4, 3);
         __destroy_arr(self + 0x2DE8, (void *)PlayerRowHolder_Destroy, 4, 2);
         __destroy_arr(self + 0x2DE0, (void *)WindowHolder_Destroy, 4, 2);
-        __destroy_arr(self + 0x2DD8, (void *)SeasonTextRollAwardsHolder_Destroy, 4, 2);
+        __destroy_arr(self + 0x2DD8, (void *)SeasonEndingAwardsHolder_Destroy, 4, 2);
         __destroy_arr(self + 0x2DD0, (void *)PaletteWindowHolder_Destroy, 4, 2);
-        __destroy_arr(self + 0x2DC8, (void *)SeasonTextRollLeadersHolder_Destroy, 4, 2);
+        __destroy_arr(self + 0x2DC8, (void *)SeasonEndingLeadersHolder_Destroy, 4, 2);
         __destroy_arr(self + 0x2DC0, (void *)PaletteWindowHolder_Destroy, 4, 2);
-        __destroy_arr(self + 0x2DA8, (void *)SeasonTextRollDivisionHolder_Destroy, 4, 6);
+        __destroy_arr(self + 0x2DA8, (void *)SeasonEndingDivisionHolder_Destroy, 4, 6);
         __destroy_arr(self + 0x2D90, (void *)PaletteWindowHolder_Destroy, 4, 6);
         __destroy_arr(self + 0x2D74, (void *)PictureHolder_Destroy, 4, 7);
         __destroy_arr(self + 0x2D6C, (void *)PictureHolder_Destroy, 4, 2);
@@ -249,17 +249,17 @@ void *SeasonTextRoll_Destroy(u8 *self, s32 flag) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void SeasonTextRoll_Init(Obj661704 *arg0) {
+extern "C" void SeasonEnding_Init(Obj661704 *arg0) {
     SeasonScreen_Init(arg0);
     fn_1_16070(arg0->vfD0(), 0);
     fn_1_CC7C8(arg0->vfD0(), 0);
 }
 #pragma cplusplus reset
 
-void SeasonTextRoll_Release(void *arg0) { fn_1_E4D1C(arg0); }
+void SeasonEnding_Release(void *arg0) { fn_1_E4D1C(arg0); }
 
 const s32 files648784[] = { FILE_season_ending, FILE_season_team_name, 0, 0 };
-void SeasonTextRoll_RequestFiles(void *arg0) {
+void SeasonEnding_RequestFiles(void *arg0) {
     fn_1_230268(arg0);
     Scene_SetFiles(Scene_GetManager(), (u8 *)files648784, 1);
     SeasonScreen_RequestCommonFiles(arg0);
@@ -268,24 +268,24 @@ void SeasonTextRoll_RequestFiles(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void ParkPicture_Load(void *, void *, int);
-extern "C" VT64AAFC *SeasonTextRollShadeHolder_Get(void *);
+extern "C" VT64AAFC *SeasonEndingShadeHolder_Get(void *);
 extern "C" void NodeHolder_Set(void *, void *);
 extern "C" s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
 extern "C" void Window_SetImmediateDraw(void *, int);
 extern "C" void Window_AddPictureAtXY(void *, s32, s32, s16, s16);
 extern "C" void PaletteWindow_SetPalette(void *, s32, s32);
-extern "C" void *SeasonTextRollLeadersPanel_New(void *);
-extern "C" void *SeasonTextRollPostseasonPanel_New(void *);
-extern "C" void SeasonTextRollLeadersHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
-extern "C" void SeasonTextRollAwardsHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
-extern "C" void SeasonTextRollPostseasonHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
-extern "C" void *SeasonTextRollLeadersHolder_Get(void *);
-extern "C" void *SeasonTextRollAwardsHolder_Get(void *);
-extern "C" void *SeasonTextRollPostseasonHolder_Get(void *);
-extern "C" s32 SeasonTextRollLeadersPanel_GetHeight(void *);
-extern "C" s32 SeasonTextRollAwardsPanel_GetHeight(void *);
-extern "C" s32 SeasonTextRollPostseasonPanel_GetHeight(void *);
-extern "C" void SeasonTextRoll_SetStep(void *, int);
+extern "C" void *SeasonEndingLeadersPanel_New(void *);
+extern "C" void *SeasonEndingPostseasonPanel_New(void *);
+extern "C" void SeasonEndingLeadersHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
+extern "C" void SeasonEndingAwardsHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
+extern "C" void SeasonEndingPostseasonHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
+extern "C" void *SeasonEndingLeadersHolder_Get(void *);
+extern "C" void *SeasonEndingAwardsHolder_Get(void *);
+extern "C" void *SeasonEndingPostseasonHolder_Get(void *);
+extern "C" s32 SeasonEndingLeadersPanel_GetHeight(void *);
+extern "C" s32 SeasonEndingAwardsPanel_GetHeight(void *);
+extern "C" s32 SeasonEndingPostseasonPanel_GetHeight(void *);
+extern "C" void SeasonEnding_SetStep(void *, int);
 extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 extern "C" s32 Rect_GetHeight(void *);
 extern "C" void Window_AddTextAtXY(void *, s32, s32, s16, s16);
@@ -311,7 +311,7 @@ struct S64 { u8 p0[0x2CD8]; struct { s32 v[4]; } r2CD8[7]; u8 p2D4C[0x4]; s32 a2
 __declspec(section ".rodata") static f32 origin6487D8 = 0.0f;
 struct Flags6487D8 { u8 items[3]; };
 __declspec(section ".rodata") static Flags6487D8 initial6487D8 = { { 1, 1, 0 } };
-extern "C" void SeasonTextRoll_Build(u8 *arg0) {
+extern "C" void SeasonEnding_Build(u8 *arg0) {
     f32 points[3][4] __attribute__((aligned(16)));
     f32 rect[4] __attribute__((aligned(16)));
     f32 pos[4] __attribute__((aligned(16)));
@@ -322,16 +322,16 @@ extern "C" void SeasonTextRoll_Build(u8 *arg0) {
     s32 bounds[4] __attribute__((aligned(8)));
     s32 year, step;
     S64 *self = (S64 *)arg0;
-    s32 &y = ((SeasonTextRoll *)arg0)->unk2CCC;
+    s32 &y = ((SeasonEnding *)arg0)->unk2CCC;
 
     SeasonScreen_Build(arg0);
     PictureHolder_Set(arg0 + 0x2D6C, Picture_AddEmpty((void *)Screen_GetLayer(arg0, 1)));
     PictureHolder_Set(arg0 + 0x2D70, Picture_AddEmpty((void *)Screen_GetLayer(arg0, 1)));
     ParkPicture_Load((void *)PictureHolder_Get((s32 *)(arg0 + 0x2D6C)), Season_GetTeamStadium(Season_GetUserTeam()), 1);
     ParkPicture_Load((void *)PictureHolder_Get((s32 *)(arg0 + 0x2D70)), Season_GetTeamStadium(Season_GetUserTeam()), 0);
-    SeasonTextRollShadeHolder_Replace((VObjDel649A74 **)(arg0 + 0x2DFC), (VObjDel649A74 *)ScreenShade_Add((void *)Screen_GetLayer(arg0, 1)));
-    Pane_SetRoot(SeasonTextRollShadeHolder_Get(arg0 + 0x2DFC), 0);
-    SeasonTextRollShadeHolder_Get(arg0 + 0x2DFC)->v10(1);
+    SeasonEndingShadeHolder_Replace((VObjDel649A74 **)(arg0 + 0x2DFC), (VObjDel649A74 *)ScreenShade_Add((void *)Screen_GetLayer(arg0, 1)));
+    Pane_SetRoot(SeasonEndingShadeHolder_Get(arg0 + 0x2DFC), 0);
+    SeasonEndingShadeHolder_Get(arg0 + 0x2DFC)->v10(1);
     NodeHolder_Set(arg0 + 0x2D48, Node_AddChild((void *)Screen_GetLayer(arg0, 1)));
     Math_ClearRect(rect);
     rect[0] = origin6487D8;
@@ -378,11 +378,11 @@ extern "C" void SeasonTextRoll_Build(u8 *arg0) {
         Window_FlushBatch(PaletteWindowHolder_Access((u8 *)&self->a2D90[i]));
         PaletteWindow_SetPalette(PaletteWindowHolder_Access((u8 *)&self->a2D90[i]), FILE_season_ending, dIcon_1574C8[pairs[i][0]]);
         y += 50;
-        SeasonTextRollDivisionHolder_Replace((VObjDel649A74 **)((u8 *)&self->a2DA8[i]), (VObjDel649A74 *)SeasonDivisionPanel_New(NodeHolder_Get(arg0 + 0x2D50)));
-        Pane_SetRoot(SeasonTextRollDivisionHolder_Get((u8 *)&self->a2DA8[i]), 0);
-        Pane_AddY(SeasonTextRollDivisionHolder_Get((u8 *)&self->a2DA8[i]), y);
-        SeasonDivisionPanel_FillDivisionStandings(SeasonTextRollDivisionHolder_Get((u8 *)&self->a2DA8[i]), pairs[i][0], pairs[i][1]);
-        y = y + SeasonDivisionPanel_GetHeight(SeasonTextRollDivisionHolder_Get((u8 *)&self->a2DA8[i])) + 50;
+        SeasonEndingDivisionHolder_Replace((VObjDel649A74 **)((u8 *)&self->a2DA8[i]), (VObjDel649A74 *)SeasonEndingDivisionPanel_New(NodeHolder_Get(arg0 + 0x2D50)));
+        Pane_SetRoot(SeasonEndingDivisionHolder_Get((u8 *)&self->a2DA8[i]), 0);
+        Pane_AddY(SeasonEndingDivisionHolder_Get((u8 *)&self->a2DA8[i]), y);
+        SeasonEndingDivisionPanel_FillDivisionStandings(SeasonEndingDivisionHolder_Get((u8 *)&self->a2DA8[i]), pairs[i][0], pairs[i][1]);
+        y = y + SeasonEndingDivisionPanel_GetHeight(SeasonEndingDivisionHolder_Get((u8 *)&self->a2DA8[i])) + 50;
     }
     y += 400;
     PictureHolder_Set(arg0 + 0x2D7C, Picture_AddFromFile(NodeHolder_Get(arg0 + 0x2D54), FILE_season_ending, dIds_157468[2], 0));
@@ -396,11 +396,11 @@ extern "C" void SeasonTextRoll_Build(u8 *arg0) {
         Window_FlushBatch(PaletteWindowHolder_Access((u8 *)&self->a2DC0[i]));
         PaletteWindow_SetPalette(PaletteWindowHolder_Access((u8 *)&self->a2DC0[i]), FILE_season_ending, dIcon_1574C8[i]);
         y += 50;
-        SeasonTextRollLeadersHolder_Replace((VObjDel649A74 **)((u8 *)&self->a2DC8[i]), (VObjDel649A74 *)SeasonTextRollLeadersPanel_New(NodeHolder_Get(arg0 + 0x2D54)));
-        Pane_SetRoot(SeasonTextRollLeadersHolder_Get((u8 *)&self->a2DC8[i]), 0);
-        Pane_AddY(SeasonTextRollLeadersHolder_Get((u8 *)&self->a2DC8[i]), y);
-        SeasonTextRollLeadersPanel_Fill(SeasonTextRollLeadersHolder_Get((u8 *)&self->a2DC8[i]), i);
-        y = y + SeasonTextRollLeadersPanel_GetHeight(SeasonTextRollLeadersHolder_Get((u8 *)&self->a2DC8[i])) + 50;
+        SeasonEndingLeadersHolder_Replace((VObjDel649A74 **)((u8 *)&self->a2DC8[i]), (VObjDel649A74 *)SeasonEndingLeadersPanel_New(NodeHolder_Get(arg0 + 0x2D54)));
+        Pane_SetRoot(SeasonEndingLeadersHolder_Get((u8 *)&self->a2DC8[i]), 0);
+        Pane_AddY(SeasonEndingLeadersHolder_Get((u8 *)&self->a2DC8[i]), y);
+        SeasonEndingLeadersPanel_Fill(SeasonEndingLeadersHolder_Get((u8 *)&self->a2DC8[i]), i);
+        y = y + SeasonEndingLeadersPanel_GetHeight(SeasonEndingLeadersHolder_Get((u8 *)&self->a2DC8[i])) + 50;
     }
     y += 400;
 
@@ -443,11 +443,11 @@ extern "C" void SeasonTextRoll_Build(u8 *arg0) {
         Window_FlushBatch(PaletteWindowHolder_Access((u8 *)&self->a2DD0[i]));
         PaletteWindow_SetPalette(PaletteWindowHolder_Access((u8 *)&self->a2DD0[i]), FILE_season_ending, dIcon_1574C8[i]);
         y += 50;
-        SeasonTextRollAwardsHolder_Replace((VObjDel649A74 **)((u8 *)&self->a2DD8[i]), (VObjDel649A74 *)SeasonTextRollAwardsPanel_New(NodeHolder_Get(arg0 + 0x2D58)));
-        Pane_SetRoot(SeasonTextRollAwardsHolder_Get((u8 *)&self->a2DD8[i]), 0);
-        Pane_AddY(SeasonTextRollAwardsHolder_Get((u8 *)&self->a2DD8[i]), y);
-        SeasonTextRollAwardsPanel_Fill((u8 *)SeasonTextRollAwardsHolder_Get((u8 *)&self->a2DD8[i]), i);
-        y = y + SeasonTextRollAwardsPanel_GetHeight(SeasonTextRollAwardsHolder_Get((u8 *)&self->a2DD8[i])) + 50;
+        SeasonEndingAwardsHolder_Replace((VObjDel649A74 **)((u8 *)&self->a2DD8[i]), (VObjDel649A74 *)SeasonEndingAwardsPanel_New(NodeHolder_Get(arg0 + 0x2D58)));
+        Pane_SetRoot(SeasonEndingAwardsHolder_Get((u8 *)&self->a2DD8[i]), 0);
+        Pane_AddY(SeasonEndingAwardsHolder_Get((u8 *)&self->a2DD8[i]), y);
+        SeasonEndingAwardsPanel_Fill((u8 *)SeasonEndingAwardsHolder_Get((u8 *)&self->a2DD8[i]), i);
+        y = y + SeasonEndingAwardsPanel_GetHeight(SeasonEndingAwardsHolder_Get((u8 *)&self->a2DD8[i])) + 50;
     }
     y += 400;
 
@@ -456,18 +456,18 @@ extern "C" void SeasonTextRoll_Build(u8 *arg0) {
                     Picture_AddFromFile(NodeHolder_Get(arg0 + 0x2D5C), FILE_season_ending, dIds_157468[i + 4], 0));
         Pane_SetY(PictureHolder_Access((u8 *)&self->a2D74[i + 4]), y);
         y += 50;
-        SeasonTextRollPostseasonHolder_Replace((VObjDel649A74 **)((u8 *)&self->a2DF0[i]), (VObjDel649A74 *)SeasonTextRollPostseasonPanel_New(NodeHolder_Get(arg0 + 0x2D5C)));
-        Pane_SetRoot(SeasonTextRollPostseasonHolder_Get((u8 *)&self->a2DF0[i]), 0);
-        Pane_AddY(SeasonTextRollPostseasonHolder_Get((u8 *)&self->a2DF0[i]), y);
-        SeasonTextRollPostseasonPanel_FillRound(SeasonTextRollPostseasonHolder_Get((u8 *)&self->a2DF0[i]), i);
-        y = y + SeasonTextRollPostseasonPanel_GetHeight(SeasonTextRollPostseasonHolder_Get((u8 *)&self->a2DF0[i])) + 50;
+        SeasonEndingPostseasonHolder_Replace((VObjDel649A74 **)((u8 *)&self->a2DF0[i]), (VObjDel649A74 *)SeasonEndingPostseasonPanel_New(NodeHolder_Get(arg0 + 0x2D5C)));
+        Pane_SetRoot(SeasonEndingPostseasonHolder_Get((u8 *)&self->a2DF0[i]), 0);
+        Pane_AddY(SeasonEndingPostseasonHolder_Get((u8 *)&self->a2DF0[i]), y);
+        SeasonEndingPostseasonPanel_FillRound(SeasonEndingPostseasonHolder_Get((u8 *)&self->a2DF0[i]), i);
+        y = y + SeasonEndingPostseasonPanel_GetHeight(SeasonEndingPostseasonHolder_Get((u8 *)&self->a2DF0[i])) + 50;
     }
 
     for (s32 i = 0; i < 7; i++) {
         Pane_CalcTreeScreenRect(bounds, NodeHolder_Access((u8 *)&self->a2D4C[i]));
         Math_CopyVec4((u8 *)&self->r2CD8[i], bounds);
     }
-    SeasonTextRoll_SetStep(arg0, 0);
+    SeasonEnding_SetStep(arg0, 0);
 }
 
 #pragma legacy_struct_alignment reset
@@ -495,9 +495,9 @@ extern "C" void Screen_Update(void *);
 
 extern void *NodeHolder_Access(void *);
 #pragma cplusplus on
-extern "C" void SeasonTextRollShadeHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
+extern "C" void SeasonEndingShadeHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
 #pragma cplusplus reset
-extern s32 SeasonDivisionPanel_GetHeight(void *);
+extern s32 SeasonEndingDivisionPanel_GetHeight(void *);
 void *PictureHolder_Access(void *);
 
 /* a pointer to a member function */
@@ -531,63 +531,63 @@ extern void Screen_Update(void *);
 
 #pragma cplusplus reset
 
-void SeasonTextRollPostseasonHolder_Init(int* arg0, int arg1);
-void SeasonTextRollAwardsHolder_Init(int* arg0, int arg1);
-void SeasonTextRollLeadersHolder_Init(int* arg0, int arg1);
-void SeasonTextRollDivisionHolder_Init(int* arg0, int arg1);
+void SeasonEndingPostseasonHolder_Init(int* arg0, int arg1);
+void SeasonEndingAwardsHolder_Init(int* arg0, int arg1);
+void SeasonEndingLeadersHolder_Init(int* arg0, int arg1);
+void SeasonEndingDivisionHolder_Init(int* arg0, int arg1);
 
 #pragma cplusplus on
-extern "C" VT64AAFC *SeasonTextRollShadeHolder_Get(void *);
-extern "C" void SeasonTextRollLeadersHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
-extern "C" void SeasonTextRollAwardsHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
-extern "C" void SeasonTextRollPostseasonHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
-extern "C" void *SeasonTextRollLeadersHolder_Get(void *);
-extern "C" void *SeasonTextRollAwardsHolder_Get(void *);
-extern "C" void *SeasonTextRollPostseasonHolder_Get(void *);
-extern "C" s32 SeasonTextRollLeadersPanel_GetHeight(void *);
-extern "C" s32 SeasonTextRollAwardsPanel_GetHeight(void *);
-extern "C" s32 SeasonTextRollPostseasonPanel_GetHeight(void *);
-extern "C" void SeasonTextRoll_SetStep(void *, int);
+extern "C" VT64AAFC *SeasonEndingShadeHolder_Get(void *);
+extern "C" void SeasonEndingLeadersHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
+extern "C" void SeasonEndingAwardsHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
+extern "C" void SeasonEndingPostseasonHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
+extern "C" void *SeasonEndingLeadersHolder_Get(void *);
+extern "C" void *SeasonEndingAwardsHolder_Get(void *);
+extern "C" void *SeasonEndingPostseasonHolder_Get(void *);
+extern "C" s32 SeasonEndingLeadersPanel_GetHeight(void *);
+extern "C" s32 SeasonEndingAwardsPanel_GetHeight(void *);
+extern "C" s32 SeasonEndingPostseasonPanel_GetHeight(void *);
+extern "C" void SeasonEnding_SetStep(void *, int);
 
 #pragma cplusplus reset
 
-s32 SeasonDivisionPanel_GetHeight(void *arg0) {
+s32 SeasonEndingDivisionPanel_GetHeight(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xDC);
 }
 
-s32 SeasonTextRollLeadersPanel_GetHeight(void *arg0) {
+s32 SeasonEndingLeadersPanel_GetHeight(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xDC);
 }
 
-s32 SeasonTextRollAwardsPanel_GetHeight(void *arg0) {
+s32 SeasonEndingAwardsPanel_GetHeight(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xDC);
 }
 
-s32 SeasonTextRollPostseasonPanel_GetHeight(void *arg0) {
+s32 SeasonEndingPostseasonPanel_GetHeight(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xDC);
 }
 
 #pragma cplusplus on
-/* Runs the current step of the scrolling Season display. */
-extern "C" void SeasonTextRoll_Update(Ptmf646A48 *arg0) {
+/* Runs the current step of the ending of the Season. */
+extern "C" void SeasonEnding_Update(Ptmf646A48 *arg0) {
     Screen_Update(arg0);
     (arg0->*(arg0->pmf))();
 }
 #pragma cplusplus reset
 
 extern Unk54CB10Tbl lbl_1_rodata_3FCEC;
-void SeasonTextRoll_InstallStepMethod(void *, Unk54CB10);
+void SeasonEnding_InstallStepMethod(void *, Unk54CB10);
 #pragma dont_inline on
-/* Selects the next step of the scrolling display. */
-void SeasonTextRoll_SetStep(void *arg0, int arg1) {
+/* Selects the next step of the ending. */
+void SeasonEnding_SetStep(void *arg0, int arg1) {
     Unk54CB10Tbl tbl;
-    ((SeasonTextRoll *)arg0)->unk2BA4 = arg1;
+    ((SeasonEnding *)arg0)->unk2BA4 = arg1;
     tbl = lbl_1_rodata_3FCEC;
-    SeasonTextRoll_InstallStepMethod(arg0, tbl.e[arg1]);
+    SeasonEnding_InstallStepMethod(arg0, tbl.e[arg1]);
 }
 
-/* Installs the active step of the scrolling display. */
-void SeasonTextRoll_InstallStepMethod(void *__restrict arg0, Unk54CB10 arg1) {
+/* Installs the active step of the ending. */
+void SeasonEnding_InstallStepMethod(void *__restrict arg0, Unk54CB10 arg1) {
     Unk54CB10 *__restrict dst = (Unk54CB10 *)((u8 *)arg0 + 0x2B98);
     Unk54CB10 *__restrict src = &arg1;
     dst->delta = src->delta;
@@ -598,11 +598,11 @@ void SeasonTextRoll_InstallStepMethod(void *__restrict arg0, Unk54CB10 arg1) {
 #pragma dont_inline reset
 
 /* Waits briefly before the text begins scrolling. */
-void SeasonTextRoll_WaitBeforeScroll(SeasonTextRoll *self) {
+void SeasonEnding_WaitBeforeScroll(SeasonEnding *self) {
     if (self->unk2CD0 >= 30) {
         self->unk2CD0 = 0;
         self->unk2CC8 = 0;
-        SeasonTextRoll_SetStep(self, 1);
+        SeasonEnding_SetStep(self, 1);
     }
     self->unk2CD0 += 1;
 }
@@ -629,13 +629,13 @@ struct Roll649794 {
 };
 extern "C" void *NodeHolder_Access(void *);
 extern "C" void *PictureHolder_Access(void *);
-extern "C" void SeasonTextRoll_SetStep(void *, int);
+extern "C" void SeasonEnding_SetStep(void *, int);
 extern "C" const f32 lbl_1_rodata_3FCE8;
 #pragma dont_inline off
 #pragma fp_contract off
 #pragma opt_propagation off
 /* Scrolls the names, updates which name is shown and fades the bar. */
-extern "C" void SeasonTextRoll_UpdateTextScroll(const void *self_) {
+extern "C" void SeasonEnding_UpdateTextScroll(const void *self_) {
     Roll649794 *self = (Roll649794 *)self_;
     self->time = 0;
     Pane_AddY(NodeHolder_Access(self->roll), (f32)self->speed);
@@ -647,7 +647,7 @@ extern "C" void SeasonTextRoll_UpdateTextScroll(const void *self_) {
     }
     if (-self->pos >= self->length) {
         self->time = 0;
-        ((void (*)(void *, int))SeasonTextRoll_SetStep)(self, 2);
+        ((void (*)(void *, int))SeasonEnding_SetStep)(self, 2);
     }
     for (int i = 0; i < 7; i++) {
         s32 pos = -self->pos;
@@ -669,7 +669,7 @@ extern "C" void SeasonTextRoll_UpdateTextScroll(const void *self_) {
 
 #pragma cplusplus on
 /* Continues to the next Season screen when the scroll ends or the player confirms. */
-extern "C" void SeasonTextRoll_FinishTextRoll(void *self) {
+extern "C" void SeasonEnding_FinishTextRoll(void *self) {
     u8 *arg0 = (u8 *)self;
     if (Input_IsAcceptPressed(0) != 0 || *(s32 *)(arg0 + 0x2CD0) >= 30) {
         ((Obj64996C *)arg0)->vC0(0x131, 0);
@@ -681,11 +681,11 @@ extern "C" void SeasonTextRoll_FinishTextRoll(void *self) {
 }
 #pragma cplusplus reset
 
-void SeasonTextRollShadeHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
+void SeasonEndingShadeHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
 
 #pragma cplusplus on
 /* Releases the owned shade overlay when the draft summary closes. */
-extern "C" void *SeasonTextRollShadeHolder_Destroy(void *arg0, int arg1) {
+extern "C" void *SeasonEndingShadeHolder_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         D6A40_Del *p = *(D6A40_Del **)arg0;
         if (p != 0) {
@@ -696,9 +696,9 @@ extern "C" void *SeasonTextRollShadeHolder_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-extern "C" VT64AAFC * SeasonTextRollShadeHolder_Access(void *p);
-extern "C" VT64AAFC * SeasonTextRollShadeHolder_Get(void *p) { return SeasonTextRollShadeHolder_Access(p); }
-extern "C" VT64AAFC *SeasonTextRollShadeHolder_Access(void *p) {
+extern "C" VT64AAFC * SeasonEndingShadeHolder_Access(void *p);
+extern "C" VT64AAFC * SeasonEndingShadeHolder_Get(void *p) { return SeasonEndingShadeHolder_Access(p); }
+extern "C" VT64AAFC *SeasonEndingShadeHolder_Access(void *p) {
     return *(VT64AAFC **)p;
 }
 
@@ -706,7 +706,7 @@ extern "C" VT64AAFC *SeasonTextRollShadeHolder_Access(void *p) {
 
 #pragma cplusplus on
 /* Replaces the owned shade overlay in the draft summary. */
-extern "C" void SeasonTextRollShadeHolder_Replace(VObjDel649A74 **arg0, VObjDel649A74 *arg1) {
+extern "C" void SeasonEndingShadeHolder_Replace(VObjDel649A74 **arg0, VObjDel649A74 *arg1) {
     VObjDel649A74 *p = *arg0;
     if (p != 0 && p != arg1) {
         delete p;
@@ -715,11 +715,11 @@ extern "C" void SeasonTextRollShadeHolder_Replace(VObjDel649A74 **arg0, VObjDel6
 }
 #pragma cplusplus reset
 
-void SeasonTextRollPostseasonHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
+void SeasonEndingPostseasonHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
 
 #pragma cplusplus on
 /* Releases the owned summary display when the draft summary closes. */
-extern "C" void *SeasonTextRollPostseasonHolder_Destroy(void *arg0, int arg1) {
+extern "C" void *SeasonEndingPostseasonHolder_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         D6A40_Del *p = *(D6A40_Del **)arg0;
         if (p != 0) {
@@ -730,9 +730,9 @@ extern "C" void *SeasonTextRollPostseasonHolder_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-extern "C" void * SeasonTextRollPostseasonHolder_Access(void *arg0);
-extern "C" void * SeasonTextRollPostseasonHolder_Get(void *arg0) { return SeasonTextRollPostseasonHolder_Access(arg0); }
-extern "C" void *SeasonTextRollPostseasonHolder_Access(void *arg0) {
+extern "C" void * SeasonEndingPostseasonHolder_Access(void *arg0);
+extern "C" void * SeasonEndingPostseasonHolder_Get(void *arg0) { return SeasonEndingPostseasonHolder_Access(arg0); }
+extern "C" void *SeasonEndingPostseasonHolder_Access(void *arg0) {
     return *(void **)arg0;
 }
 
@@ -740,7 +740,7 @@ extern "C" void *SeasonTextRollPostseasonHolder_Access(void *arg0) {
 
 #pragma cplusplus on
 /* Replaces the owned summary display in the draft summary. */
-extern "C" void SeasonTextRollPostseasonHolder_Replace(VObjDel649A74 **arg0, VObjDel649A74 *arg1) {
+extern "C" void SeasonEndingPostseasonHolder_Replace(VObjDel649A74 **arg0, VObjDel649A74 *arg1) {
     VObjDel649A74 *p = *arg0;
     if (p != 0 && p != arg1) {
         delete p;
@@ -749,11 +749,11 @@ extern "C" void SeasonTextRollPostseasonHolder_Replace(VObjDel649A74 **arg0, VOb
 }
 #pragma cplusplus reset
 
-void SeasonTextRollAwardsHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
+void SeasonEndingAwardsHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
 
 #pragma cplusplus on
 /* Releases the owned help display when the draft summary closes. */
-extern "C" void *SeasonTextRollAwardsHolder_Destroy(void *arg0, int arg1) {
+extern "C" void *SeasonEndingAwardsHolder_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         D6A40_Del *p = *(D6A40_Del **)arg0;
         if (p != 0) {
@@ -765,9 +765,9 @@ extern "C" void *SeasonTextRollAwardsHolder_Destroy(void *arg0, int arg1) {
 }
 
 #pragma peephole off
-extern "C" void * SeasonTextRollAwardsHolder_Access(void *arg0);
-extern "C" void * SeasonTextRollAwardsHolder_Get(void *arg0) { return SeasonTextRollAwardsHolder_Access(arg0); }
-extern "C" void *SeasonTextRollAwardsHolder_Access(void *arg0) {
+extern "C" void * SeasonEndingAwardsHolder_Access(void *arg0);
+extern "C" void * SeasonEndingAwardsHolder_Get(void *arg0) { return SeasonEndingAwardsHolder_Access(arg0); }
+extern "C" void *SeasonEndingAwardsHolder_Access(void *arg0) {
     while (0) {
     }
     return *(void **)arg0;
@@ -778,7 +778,7 @@ extern "C" void *SeasonTextRollAwardsHolder_Access(void *arg0) {
 
 #pragma cplusplus on
 /* Replaces the owned help display in the draft summary. */
-extern "C" void SeasonTextRollAwardsHolder_Replace(VObjDel649A74 **arg0, VObjDel649A74 *arg1) {
+extern "C" void SeasonEndingAwardsHolder_Replace(VObjDel649A74 **arg0, VObjDel649A74 *arg1) {
     VObjDel649A74 *p = *arg0;
     if (p != 0 && p != arg1) {
         delete p;
@@ -787,11 +787,11 @@ extern "C" void SeasonTextRollAwardsHolder_Replace(VObjDel649A74 **arg0, VObjDel
 }
 #pragma cplusplus reset
 
-void SeasonTextRollLeadersHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
+void SeasonEndingLeadersHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
 
 #pragma cplusplus on
 /* Releases the owned display panel when the draft summary closes. */
-extern "C" void *SeasonTextRollLeadersHolder_Destroy(void *arg0, int arg1) {
+extern "C" void *SeasonEndingLeadersHolder_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         VObjDel649A74 *p = *(VObjDel649A74 **)arg0;
         if (p != 0) {
@@ -802,9 +802,9 @@ extern "C" void *SeasonTextRollLeadersHolder_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-extern "C" void * SeasonTextRollLeadersHolder_Access(void *p);
-extern "C" void * SeasonTextRollLeadersHolder_Get(void *p) { return SeasonTextRollLeadersHolder_Access(p); }
-extern "C" void *SeasonTextRollLeadersHolder_Access(void *p) {
+extern "C" void * SeasonEndingLeadersHolder_Access(void *p);
+extern "C" void * SeasonEndingLeadersHolder_Get(void *p) { return SeasonEndingLeadersHolder_Access(p); }
+extern "C" void *SeasonEndingLeadersHolder_Access(void *p) {
     switch (0) {
     default:
         return *(void **)p;
@@ -815,7 +815,7 @@ extern "C" void *SeasonTextRollLeadersHolder_Access(void *p) {
 
 #pragma cplusplus on
 /* Replaces the owned display panel in the draft summary. */
-extern "C" void SeasonTextRollLeadersHolder_Replace(VObjDel649A74 **arg0, VObjDel649A74 *arg1) {
+extern "C" void SeasonEndingLeadersHolder_Replace(VObjDel649A74 **arg0, VObjDel649A74 *arg1) {
     VObjDel649A74 *p = *arg0;
     if (p != 0 && p != arg1) {
         delete p;
@@ -824,25 +824,25 @@ extern "C" void SeasonTextRollLeadersHolder_Replace(VObjDel649A74 **arg0, VObjDe
 }
 #pragma cplusplus reset
 
-void SeasonTextRollDivisionHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
+void SeasonEndingDivisionHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
 
 #pragma cplusplus on
 typedef void (Obj64A8B8::*Obj64A8B8Fn)();
 #pragma cplusplus reset
 
 const f32 lbl_1_rodata_3FCE8 = 1.0f;
-/* the steps of the scrolling display */
+/* the steps of the ending */
 __declspec(section ".rodata") Unk54CB10Tbl lbl_1_rodata_3FCEC = { {
-    { 0, -1, (void *)SeasonTextRoll_WaitBeforeScroll },
-    { 0, -1, (void *)SeasonTextRoll_UpdateTextScroll },
-    { 0, -1, (void *)SeasonTextRoll_FinishTextRoll }
+    { 0, -1, (void *)SeasonEnding_WaitBeforeScroll },
+    { 0, -1, (void *)SeasonEnding_UpdateTextScroll },
+    { 0, -1, (void *)SeasonEnding_FinishTextRoll }
 } };
 
 void *lbl_1_data_1574D0[88] = {
-    0, 0, (void *)SeasonTextRoll_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
-    (void *)SeasonTextRoll_Release, (void *)SeasonTextRoll_Init, (void *)SeasonScreen_AreFilesReady, (void *)SeasonTextRoll_RequestFiles,
-    (void *)Screen_WaitFiles, (void *)Screen_StartBuild, (void *)SeasonTextRoll_Build, (void *)Screen_UpdateEnter,
-    (void *)SeasonTextRoll_Update, (void *)SeasonScreen_UpdateLeave, (void *)ScreenBase_UpdateDone, (void *)ScreenBase_UpdateExtraState,
+    0, 0, (void *)SeasonEnding_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
+    (void *)SeasonEnding_Release, (void *)SeasonEnding_Init, (void *)SeasonScreen_AreFilesReady, (void *)SeasonEnding_RequestFiles,
+    (void *)Screen_WaitFiles, (void *)Screen_StartBuild, (void *)SeasonEnding_Build, (void *)Screen_UpdateEnter,
+    (void *)SeasonEnding_Update, (void *)SeasonScreen_UpdateLeave, (void *)ScreenBase_UpdateDone, (void *)ScreenBase_UpdateExtraState,
     (void *)Screen_UpdateSheet, (void *)Screen_EndSheet, (void *)SeasonScreen_UpdateHelpOverlay,
     (void *)Screen_UpdateHide, (void *)fn_1_230DD0, (void *)Screen_UpdateReturn,
     (void *)SeasonScreen_FinishPictureBuild, (void *)MenuScreen_OpenSheet, (void *)MenuScreen_ShowSheet,

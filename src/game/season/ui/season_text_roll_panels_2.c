@@ -111,8 +111,8 @@ _1_649724(void *, Unk54CB10);
 #pragma cplusplus on
 extern "C" void Window_SetImmediateDraw(void *, int);
 extern "C" void Window_AddPictureAtXY(void *, s32, s32, s16, s16);
-extern "C" Obj661704Base *SeasonTextRollPostseasonPanel_New(void *);
-extern "C" void SeasonTextRollLeadersPanel_Fill(void *, int);
+extern "C" Obj661704Base *SeasonEndingPostseasonPanel_New(void *);
+extern "C" void SeasonEndingLeadersPanel_Fill(void *, int);
 extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 extern "C" s32 Rect_GetHeight(void *);
 extern "C" void Window_AddTextAtXY(void *, s32, s32, s16, s16);
@@ -1217,7 +1217,7 @@ s32 lbl_1_data_15D6A0 = 0x40001550;
 s32 lbl_1_data_15D6A4[5] = { 0x40000140, 0x40000144, 0x40000148, 0x4000014C, 0x40000150 };
 s32 lbl_1_data_15D6B8[2] = { 0x400001C4, 0x400001C8 };
 extern "C" void NumberTextHolder_Set(void *, void *);
-extern "C" void SeasonTextRollLeadersPanel_Build(void *self_) {
+extern "C" void SeasonEndingLeadersPanel_Build(void *self_) {
     s32 i;
     S67B240 *self = (S67B240 *)self_;
     B67B240 by = { 1, 1, 0 };
@@ -1283,7 +1283,7 @@ typedef struct S67B5AC { u8 p0[0xE0]; void *a[8]; u8 p100[0x20]; void *b[8]; } S
 typedef struct T67B5AC { s32 v[8]; } T67B5AC;
 __declspec(section ".rodata") static T67B5AC lbl_1_rodata_40D10 = { { 0, 1, 2, 3, 5, 4, 6, 7 } };
 
-void SeasonTextRollLeadersPanel_Fill(void * self, int a) {
+void SeasonEndingLeadersPanel_Fill(void * self, int a) {
     extern void Leaders_GetPlayer(void *, s32, void *, s32);
     extern void NumberText_SetEra(void *, u16, s32);
     T67B5AC t = lbl_1_rodata_40D10;
@@ -1304,12 +1304,12 @@ void SeasonTextRollLeadersPanel_Fill(void * self, int a) {
 }
 #pragma use_lmw_stmw reset
 
-extern void *SeasonTextRollPostseasonPanel_Create(void *);
+extern void *SeasonEndingPostseasonPanel_Create(void *);
 #pragma cplusplus on
-extern "C" Obj661704Base *SeasonTextRollPostseasonPanel_New(void *arg0) {
+extern "C" Obj661704Base *SeasonEndingPostseasonPanel_New(void *arg0) {
     Obj661704Base *p = (Obj661704Base *)Memory_New(0x140);
     if (p != 0) {
-        p = (Obj661704Base *)SeasonTextRollPostseasonPanel_Create(p);
+        p = (Obj661704Base *)SeasonEndingPostseasonPanel_Create(p);
     }
     if (p != 0) {
         Screen_AttachNode(p, arg0);
@@ -1319,12 +1319,12 @@ extern "C" Obj661704Base *SeasonTextRollPostseasonPanel_New(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void *SeasonTextRollLeadersPanel_Destroy(void *, s32);
+extern void *SeasonEndingLeadersPanel_Destroy(void *, s32);
 extern void Pane_Update(void *);
 extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_15D6C0[34] = {
-    0, 0, (void *)SeasonTextRollLeadersPanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
+    0, 0, (void *)SeasonEndingLeadersPanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,
-    (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)SeasonTextRollLeadersPanel_Build, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)SeasonEndingLeadersPanel_Build, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0
 };

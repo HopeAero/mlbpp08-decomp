@@ -1830,7 +1830,7 @@ extern "C" void SeasonStartMenu_UpdateTurnBack(SeasonStartMenu *);
 extern "C" void CalendarMenu_RequestFiles(void *);
 extern "C" void CalendarMenu_Build(void *);
 extern "C" void CalendarMenu_Update(void *);
-extern "C" s32 CalendarMenu_IsDebutDay(void);
+extern "C" s32 CalendarMenu_IsRetirementDay(void);
 extern "C" s32 CalendarMenu_CanSkipFrom(void);
 extern "C" void CalendarMenu_BuildHelpBar(void *);
 extern "C" void SkipDaysMenu_RequestFiles(void *);
@@ -2148,7 +2148,7 @@ void * lbl_1_data_15AC90[68] = {
     (void *)MenuScreen_BuildBackground, (void *)MenuScreen_BuildParts, (void *)SeasonScreen_UpdateSceneAudio, (void *)fn_1_34748,
     (void *)SeasonScreen_BuildSceneHelp, (void *)SeasonScreen_HasSceneHelpMode, (void *)SeasonScreen_GetSceneHelpMode,
     (void *)CalendarMenu_BuildHelpBar, (void *)SeasonCalendarMenu_CreateTravelDayAdvance, (void *)SeasonCalendarMenu_GetFirstMonth, (void *)SeasonCalendarMenu_GetLastMonth, (void *)fn_1_663D68,
-    (void *)fn_1_663D70, (void *)CalendarMenu_IsDebutDay, (void *)CalendarMenu_CanSkipFrom
+    (void *)fn_1_663D70, (void *)CalendarMenu_IsRetirementDay, (void *)CalendarMenu_CanSkipFrom
 };
 f32 lbl_1_data_15ADA0[2] = { 2.0010157f, 0.0f };
 s32 lbl_1_data_15ADA8[4] = { 0x40001110, 0x40001158, 0x400011a0, 0x400011a0 };

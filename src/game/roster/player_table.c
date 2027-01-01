@@ -487,9 +487,9 @@ s32 IntroModels_Update(IntroModels *self) {
     return 1;
 }
 
-void* LifeDebutScene_Get(void);
-extern void* gLifeDebutScene[];
-void* LifeDebutScene_Get(void) { return gLifeDebutScene[0]; }
+void* LifeRetirementScene_Get(void);
+extern void* gLifeRetirementScene[];
+void* LifeRetirementScene_Get(void) { return gLifeRetirementScene[0]; }
 
 extern void *PlayerTable_GetById();
 s32 PlayerTable_GetId(u16 arg0) { return *(u16 *)PlayerTable_GetById(); }

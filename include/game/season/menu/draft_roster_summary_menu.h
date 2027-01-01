@@ -9,7 +9,7 @@ extern "C" {
 #endif
 
 void *DraftRosterSummaryMenu_Create(void *);
-void SeasonTextRoll_New(void *);
+void SeasonEnding_New(void *);
 
 #ifdef __cplusplus
 }

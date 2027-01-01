@@ -52,7 +52,7 @@ const Msg47C534 lbl_1_rodata_2C0C8 = { { 2, 0xb, 0, 0, 0, 0, 0 } };
 
 /* Shows the part of the home screen the talk is explaining: the plan of the day, the row of options, a button or
    the player's numbers. */
-void LifeTourPanel_Build(u8 *self) {
+void LifeTutorialPanel_Build(u8 *self) {
     extern void LifeDayPlanHolder_Set(void *, void *);
     extern s32 LifeDayPlan_GetCityPicture(void);
     extern void *LifeDayPlanHolder_Get(void *);
@@ -100,7 +100,7 @@ void LifeTourPanel_Build(u8 *self) {
 }
 
 /* Asks for the files the panel that shows a part of the home screen while the game explains it needs. */
-void LifeTourPanel_RequestFiles(void *arg0) {
+void LifeTutorialPanel_RequestFiles(void *arg0) {
     Unk16_47C82C s = lbl_1_rodata_2C0F8;
     InsertPanel_LoadFiles(arg0, &s);
 }
