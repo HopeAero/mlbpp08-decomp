@@ -17,16 +17,6 @@
 extern void Node3D_SetChanged(void *, s32);
 
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
-#pragma cplusplus on
-static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
-    step = *(f32 *)(part + 0x44) + step;
-    *(f32 *)(part + 0x44) = step;
-    if (step >= limit) {
-        *(f32 *)(part + 0x44) = limit;
-        Node3D_SetChanged(part, 1);
-    }
-}
-#pragma cplusplus reset
 
 extern void Stadium_HideUnseenParts(void *);
 extern u8 *gMatch;
@@ -40,12 +30,7 @@ struct FieldVec {
     FieldVec(const FieldVec &v) { x = v.x; y = v.y; z = v.z; w = v.w; }
 } __attribute__((aligned(16)));
 #pragma cplusplus reset
-static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
-    p[0] = a;
-    p[1] = a;
-    p[2] = a;
-    p[3] = b;
-}
+
 extern void *Stadium_Create(void *, s32);
 extern void *lbl_1_data_166240[];
 extern void Stadium_Build();
@@ -55,12 +40,6 @@ extern Unk13648 *gField;
 extern f32 PlayCamera_GetDistance(void *);
 extern void PlayCamera_Approach(void *, f32);
 extern void Stadium_Release(void *);
-static inline void fn_1_6FBB60_release(s32 *slot) {
-    if (*slot != 0) {
-        Fountains_Destroy(*slot, 1);
-        *slot = 0;
-    }
-}
 
 #pragma function_align 4
 
@@ -71,97 +50,26 @@ extern void Stadium_SetFieldView(void *);
 extern void Stadium_Update(void *);
 extern void Stadium_EndSideChange(void *);
 extern void Stadium_StartSideChange(void *);
-#pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline off
-
-#pragma dont_inline reset
-
-#pragma fp_contract off
-
-#pragma fp_contract reset
 
 extern void Stadium_RequestFiles(void *);
 
-#pragma dont_inline on
-
-#pragma dont_inline off
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline void F08_6FBC80(O6FBC80 *o) { o->f08(); }
-static inline void F18_6FBC80(O6FBC80 *o) { o->f18(); }
+
 #pragma cplusplus reset
-typedef struct O6FBC80 O6FBC80;
 
 #pragma dont_inline reset
-
-#pragma use_lmw_stmw on
-#pragma opt_strength_reduction off
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-#pragma opt_strength_reduction reset
-#pragma use_lmw_stmw reset
 
 extern void *ModelNode_Init(void *);
-
-static inline s32 fn_1_6FCECC_init(u8 *p) {
-    s32 i;
-    s32 j = 4;
-    *(s32 *)(p + 0x40) = FireworkBurst_Open(*(s32 *)(p + 0x38), 0);
-    for (i = 1; i < 25; i++) {
-        s32 t = FireworkBurst_Open(*(s32 *)(p + 0x38), fn_1_6FC8C0(*(u8 **)(p + 0x40)));
-        *(s32 *)(p + 0x40 + j) = t;
-        if (t == 0) {
-            return 0;
-        }
-        j += 4;
-    }
-    return 1;
-}
-
-#pragma cplusplus on
-#pragma dont_inline off
-static inline void Set6FC8C8(C6FC8C8 *s, f64 x, f64 y, f64 z, f64 w) {
-    s->x = x;
-    s->y = y;
-    s->z = z;
-    s->w = w;
-}
-
-#pragma dont_inline reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma cplusplus reset
-
-#pragma optimize_for_size on
-
-#pragma optimize_for_size reset
-#pragma optimize_for_size on
-
-#pragma optimize_for_size reset
 
 #pragma cplusplus on
 
@@ -171,13 +79,6 @@ extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 
 #pragma pop
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma optimize_for_size on
-
-#pragma optimize_for_size reset
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -189,28 +90,7 @@ extern "C" f32 PlayCamera_GetDistance(void *);
 #pragma pop
 #pragma cplusplus reset
 
-#pragma cplusplus on
-#pragma ppc_iro_level 1
-
-#pragma ppc_iro_level reset
-#pragma cplusplus reset
-
-#pragma dont_inline off
-
-#pragma dont_inline reset
-
-#pragma function_align 4
-
-#pragma function_align reset
-
-#pragma dont_inline off
-
-#pragma dont_inline reset
-
 #pragma push
-#pragma optimize_for_size on
-
-#pragma optimize_for_size reset
 
 #pragma cplusplus on
 
@@ -254,20 +134,8 @@ struct T6FFDDC {
 #pragma dont_inline reset
 
 #pragma cplusplus reset
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-#pragma optimize_for_size reset
 
 #pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-#pragma dont_inline on
-
-#pragma dont_inline reset
 
 #pragma cplusplus reset
 
@@ -279,14 +147,6 @@ extern "C" void Stadium_HideUnseenParts(void *);
 extern "C" void Stadium_Update(void *);
 
 #pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
 
 /* Creates Shea Stadium (New York) when that stadium is chosen. */
 s32 SheaStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
@@ -457,21 +317,7 @@ void *fn_1_703EB8(void *arg0, s32 arg1) {
     return (void *)SheaStadium_Destroy((s32)((u8 *)arg0 - 0x40), arg1);
 }
 #pragma dont_inline reset
-extern void *lbl_1_data_1662F8[];
-/* Creates Yankee Stadium (New York) when that stadium is chosen. */
-s32 YankeeStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = (s32)Memory_New(0x840);
-    if (result != 0) {
-        Stadium_Create((void *)result, arg1);
-        M2C_FIELD((void *)result, u32 *, 0) = (u32)((u8 *)lbl_1_data_1662F8);
-        M2C_FIELD((void *)result, u32 *, 0x40) = (u32)((u8 *)lbl_1_data_1662F8) + 0x1C;
-    }
-    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
-    return result;
-}
 
-extern const f32 lbl_1_rodata_45B5C;
-extern void Stadium_ChangeWind(u8 *, s32);
 extern void Stadium_CreateCrowd(u8 *);
 extern void Stadium_CreateVideoBoard(u8 *);
 extern s32 Stadium_RunStep(void *, s32 *);
@@ -483,34 +329,8 @@ extern void Stadium_SetShadowsByTime(void *, s32, s32, s32);
 extern void Stadium_TintBySky(u8 *, s32, s32, u8 *);
 extern void Stadium_UpdateScoreboard(void *, s32, s32);
 extern void Stadium_WaitFiles(void *);
-extern void YankeeStadium_Build(void);
-extern s32 YankeeStadium_Destroy(s32 arg0, int arg1);
-extern void fn_1_6E82F4(void);
-extern void *fn_1_703FE0(void *arg0, s32 arg1);
 const u8 lbl_1_rodata_45B50[8] = { 0, 3, 0, 0, 0, 0, 0, 0 };
 
-/* Prepares Yankee Stadium (New York) once its files are loaded: the ball bounces a little less. */
-void YankeeStadium_Build(void) {
-    Stadium_Build();
-    Ball_SetBounceScale(0.95f, 1.0f);
-}
-
-/* Removes Yankee Stadium (New York) from memory. */
-s32 YankeeStadium_Destroy(s32 arg0, int arg1) {
-    if (arg0 != 0) {
-        Stadium_Destroy((void *)arg0, 0);
-        if (arg1 > 0) Memory_Delete((void *)arg0);
-    }
-    return arg0;
-}
-
-#pragma dont_inline on
-void *fn_1_703FE0(void *arg0, s32 arg1) {
-    return (void *)YankeeStadium_Destroy((s32)((u8 *)arg0 - 0x40), arg1);
-}
-#pragma dont_inline reset
-
-const f32 lbl_1_rodata_45B5C = 1.0f;
 W6F6068 lbl_1_data_166228 = { 0, 36, 0 };
 u32 lbl_1_data_166234[3] = { 0, 44, 0 };
 void *lbl_1_data_166240[46] = {
@@ -528,19 +348,4 @@ void *lbl_1_data_166240[46] = {
     (void *)Stadium_CreateCrowd, (void *)SheaStadium_RunHomeRunShow, (void *)Stadium_TintBySky,
     (void *)Stadium_SetClosedRoofLights, (void *)fn_1_6E5CE8, (void *)SheaStadium_StartHomeRunCamera,
     (void *)SheaStadium_UpdateHomeRunCamera
-};
-void *lbl_1_data_1662F8[44] = {
-    0, 0, (void *)YankeeStadium_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,
-    (void *)Stadium_Release, 0, 0, (void *)fn_1_703FE0, (void *)PlayCamera_StartInjuryView,
-    (void *)PlayCamera_StartBaserunningView, (void *)PlayCamera_StartHomeRunMode, (void *)PlayCamera_StartHighView,
-    (void *)PlayCamera_StartTurningView, (void *)PlayCamera_StartTelevisionView,
-    (void *)PlayCamera_StartHomeRunTrot, (void *)PlayCamera_LimitBehindHome, (void *)PlayCamera_UpdateHomeRunTrot,
-    (void *)YankeeStadium_Build, (void *)Stadium_RequestFiles, (void *)Stadium_SetAtBatView,
-    (void *)Stadium_SetFieldView, (void *)Stadium_StartSideChange, (void *)Stadium_EndSideChange,
-    (void *)Stadium_UpdateScoreboard, (void *)fn_1_6E5ACC, (void *)fn_1_6E5AC4, (void *)Stadium_ChangeWind,
-    (void *)Stadium_HideUnseenParts, (void *)Stadium_Update, (void *)Stadium_SetTimeOfDay,
-    (void *)Stadium_SetShadowsByTime, (void *)Stadium_SetLampGlowByTime, (void *)Stadium_SetFloodlightsByTime,
-    (void *)fn_1_6E5CEC, (void *)fn_1_537C5C, (void *)Stadium_SetPieceDrawMode, (void *)Stadium_CreateVideoBoard,
-    (void *)Stadium_CreateCrowd, (void *)fn_1_6E82F4, (void *)Stadium_TintBySky,
-    (void *)Stadium_SetClosedRoofLights, (void *)fn_1_6E5CE8
 };

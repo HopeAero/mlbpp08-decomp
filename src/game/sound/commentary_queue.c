@@ -14,7 +14,6 @@
 #include "game/roster/player_sheet.h"
 #include "game/sound/commentary_data.h"
 extern u8 fn_1_2B8E28(void);
-extern const f32 lbl_1_rodata_13290[];
 f32 CommentaryFacts_GetRightFieldMetres(void *, void *);
 f32 CommentaryFacts_GetLeftFieldMetres(void *, void *);
 f32 Commentary_GetLandingX(void);
@@ -395,16 +394,20 @@ f32 Commentary_GetHitSpeed(void) {
     return *(f32 *)(gAtBat + 0x375A4);
 }
 
+/* two numbers that no code left in the file reads */
+#pragma force_active on
+const f32 lbl_1_rodata_13290[2] = { 10.0f, 8.765616f };
+#pragma force_active reset
+
 int Commentary_LandsNearFence(u8 *arg0, f32 arg1) {
-    const f32 *k = lbl_1_rodata_13290;
     int r = 0;
     f32 v;
-    if (Commentary_GetLandingX() > k[2]) {
+    if (Commentary_GetLandingX() > 0.0f) {
         v = CommentaryFacts_GetRightFieldMetres(Commentary_GetFacts(arg0), (void *)Commentary_GetStadium());
     } else {
         v = CommentaryFacts_GetLeftFieldMetres(Commentary_GetFacts(arg0), (void *)Commentary_GetStadium());
     }
-    if (v - k[3] > arg1 && v - k[4] < arg1) {
+    if (v - 5.0f > arg1 && v - 15.0f < arg1) {
         r = 1;
     }
     return r;
@@ -415,7 +418,6 @@ f32 Commentary_GetLandingX(void) {
     return ((MatchState *)gMatch)->fallX;
 }
 
-extern f32 lbl_1_rodata_13298;
 f32 Commentary_GetLandingX(void);
 int Commentary_GetStadium(void);
 void *Commentary_GetFacts(u8 *arg0) {
@@ -431,7 +433,7 @@ int Commentary_GetStadium(void) {
 int Commentary_LandsPastFence(u8 *arg0, f32 arg1) {
     int r = 0;
     f32 v;
-    if (Commentary_GetLandingX() > lbl_1_rodata_13298) {
+    if (Commentary_GetLandingX() > 0.0f) {
         v = CommentaryFacts_GetRightFieldMetres(Commentary_GetFacts(arg0), (void *)Commentary_GetStadium());
     } else {
         v = CommentaryFacts_GetLeftFieldMetres(Commentary_GetFacts(arg0), (void *)Commentary_GetStadium());
@@ -527,7 +529,6 @@ extern void *Memory_New(u32);
 extern s32 CommentaryFacts_Create(void *);
 extern s32 Commentary_HandleMessage(void *arg0, void *arg1);
 extern void *Commentary_Destroy(void *arg0, s32 arg1);
-const f32 lbl_1_rodata_13290[2] = { 10.0f, 8.765616f };
 
 s32 Commentary_IsAtBat(void) { return ((MatchState *)gMatch)->unk2B == 1; }
 
@@ -711,8 +712,6 @@ void Commentary_ResetPlay(u8 *arg0) {
     ((Commentary *)arg0)->unk1C6 = 0;
     ((Commentary *)arg0)->unk1F9 = 0;
 }
-const f32 lbl_1_rodata_1329C = 5.0f;
-const f32 lbl_1_rodata_132A0 = 15.0f;
 
 s16 Commentary_GetPhraseFrames(void *arg0, void *arg1) {
     s32 r;
@@ -2019,16 +2018,16 @@ s32 Commentary_IsInfieldNormal(void) { return ((MatchState *)gMatch)->infieldFor
 
 s32 Commentary_HasInfieldMoved(void) {
     s32 ret = 0;
-    if (*(f32 *)(gAtBat + 0x37A1C) != lbl_1_rodata_13298 || *(f32 *)(gAtBat + 0x37A24) != lbl_1_rodata_13298) {
+    if (*(f32 *)(gAtBat + 0x37A1C) || *(f32 *)(gAtBat + 0x37A24)) {
         ret = 1;
     }
-    if (*(f32 *)(gAtBat + 0x37A40) != lbl_1_rodata_13298 || *(f32 *)(gAtBat + 0x37A48) != lbl_1_rodata_13298) {
+    if (*(f32 *)(gAtBat + 0x37A40) || *(f32 *)(gAtBat + 0x37A48)) {
         ret = 1;
     }
-    if (*(f32 *)(gAtBat + 0x37A64) != lbl_1_rodata_13298 || *(f32 *)(gAtBat + 0x37A6C) != lbl_1_rodata_13298) {
+    if (*(f32 *)(gAtBat + 0x37A64) || *(f32 *)(gAtBat + 0x37A6C)) {
         ret = 1;
     }
-    if (*(f32 *)(gAtBat + 0x37A88) != lbl_1_rodata_13298 || *(f32 *)(gAtBat + 0x37A90) != lbl_1_rodata_13298) {
+    if (*(f32 *)(gAtBat + 0x37A88) || *(f32 *)(gAtBat + 0x37A90)) {
         ret = 1;
     }
     return ret;
@@ -2040,20 +2039,20 @@ s32 Commentary_IsOutfieldDeep(void) { return ((MatchState *)gMatch)->outfieldFor
 
 s32 Commentary_HasOutfieldMoved(void) {
     s32 ret = 0;
-    if (*(f32 *)(gAtBat + 0x37AAC) != lbl_1_rodata_13298 || *(f32 *)(gAtBat + 0x37AB4) != lbl_1_rodata_13298) {
+    if (*(f32 *)(gAtBat + 0x37AAC) || *(f32 *)(gAtBat + 0x37AB4)) {
         ret = 1;
     }
-    if (*(f32 *)(gAtBat + 0x37AD0) != lbl_1_rodata_13298 || *(f32 *)(gAtBat + 0x37AD8) != lbl_1_rodata_13298) {
+    if (*(f32 *)(gAtBat + 0x37AD0) || *(f32 *)(gAtBat + 0x37AD8)) {
         ret = 1;
     }
-    if (*(f32 *)(gAtBat + 0x37AF4) != lbl_1_rodata_13298 || *(f32 *)(gAtBat + 0x37AFC) != lbl_1_rodata_13298) {
+    if (*(f32 *)(gAtBat + 0x37AF4) || *(f32 *)(gAtBat + 0x37AFC)) {
         ret = 1;
     }
     return ret;
 }
 
 void Commentary_NoteHomeRunDistance(void *arg0) {
-    s32 idx = Commentary_GetFirstTeam() != (s32)Commentary_GetBattingTeam();
+    s32 idx = (s32)Commentary_GetBattingTeam() != Commentary_GetFirstTeam();
     f32 f = Commentary_GetHitDistance();
     f32 *p = (f32 *)((u8 *)arg0 + idx * 0xA0);
     p[Commentary_GetBatterSlot() + 0xF] = f;
@@ -2119,6 +2118,7 @@ u8 lbl_1_data_3D848[20] = { 0, 0, 64, 107, 0, 0, 64, 108, 0, 1, 255, 255, 0, 0, 
 u32 lbl_1_data_3D85C[] = {
     0x0000406D, 0x0000406E, 0x0001FFFF, 0x0000C857, 0x0001FFFF
 };
+#pragma force_active on
 u32 lbl_1_data_3D870[] = {
     0x0290614B, 0x02906153, 0x0290615B, 0x0001FFFF, 0x0290E85E, 0x0290E866,
     0x0001FFFF, 0x0290614C, 0x02906154, 0x0290615C, 0x0001FFFF, 0x0290E85F,
@@ -2197,6 +2197,7 @@ u32 lbl_1_data_3D870[] = {
     0x00006FC7, 0x00006FC8, 0x00006FC9, 0x00006FCA, 0x0001FFFF, 0x00000000,
     0x0001FFFF
 };
+#pragma force_active reset
 
 void Commentary_SayStartingFielder(void *arg0, s32 arg1_, s32 arg2) {
     u8 *data = (u8 *)&(*(Entry3AFD0 *)lbl_1_data_3D7E8);

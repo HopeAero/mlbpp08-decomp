@@ -701,7 +701,9 @@ void *LifeFamilyNameMenu_Create(void *arg0);
 s32 lbl_1_data_135138 = FILE_mylife_opening_family;
 static s32 d1 = FILE_mylife_opening_family_name;
 static s32 d2 = 0x456;
-s32 lbl_1_data_135144[7] = { FILE_env_common, FILE_env_keyboard, FILE_env_nameentry, 0, 0, 0, 0 };
+#pragma cplusplus on
+s32 lbl_1_data_135144[7] = { FILE_env_common, FILE_env_keyboard, FILE_env_nameentry, lbl_1_data_135138, d1, d2 };
+#pragma cplusplus reset
 s32 lbl_1_data_135160 = 0x40000448;
 static s32 q1 = 0x40000304;
 static s32 p30[2] = { 0x40000080, 0x40000084 };

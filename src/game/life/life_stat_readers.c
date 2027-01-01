@@ -3669,7 +3669,7 @@ u32 LifeStats_GetVersusPlayerHomeRuns(void) {
     return (((u32 *)LifeStats_GetVersusPlayer())[0] >> 2) & 0x3FF;
 }
 
-extern u8 gLifeOldTeamState[36];
+extern u8 gLifeOldTeamState[24];
 extern void *PlayerNumberList_Create(void *);
 extern s32 PlayerNumberList_GetAt(void *, s32);
 extern void *PlayerNumberList_Destroy(void *, s32);
@@ -4066,7 +4066,7 @@ int Life_GetOldTeamMood(void) {
 }
 
 u8 *Life_GetOldTeamState(void) {
-    extern u8 gLifeOldTeamState[36];
+    extern u8 gLifeOldTeamState[24];
     return gLifeOldTeamState;
 }
 #pragma function_align 4
@@ -4411,5 +4411,5 @@ extern "C" int PlayerNumberList_DropLastBlock(void *arg0) {
 #pragma cplusplus reset
 
 const Tbl4AF540 gLifeDraftStartFans = { { 50000, 30000, 10000, 5000, 2000, 500 } };
-u8 gLifeOldTeamState[36];
+u8 gLifeOldTeamState[24];
 u8 gLifeOldTeamMood[8];

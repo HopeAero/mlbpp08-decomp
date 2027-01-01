@@ -116,7 +116,9 @@ extern "C" void *LifeChildrenBox_Destroy(u8 *arg0, s32 arg1) {
 }
 typedef f32 V47E5F8[4] __attribute__((aligned(16)));
 s32 sBase47E5F8 = FILE_mylife_opening_family_sub;
-s32 lbl_1_data_13B1EC[5] = { 0x0, 0x1F, 0x647, 0x0, 0x0 };
+#pragma cplusplus on
+s32 lbl_1_data_13B1F0[4] = { FILE_env_common, FILE_env_menu_common, sBase47E5F8 };
+#pragma cplusplus reset
 s32 sName47E5F8[20] = { 0x400009D8, 0x40000A20, 0x40000900, 0x40000948, 0x40000990, 0x400007E0, 0x40000828, 0x40000870, 0x400008B8, 0x40000678, 0x400006C0, 0x40000708, 0x40000750, 0x40000798, 0x400004C8, 0x40000510, 0x40000558, 0x400005A0, 0x400005E8, 0x40000630 };
 /* corners of the two pictures of 47E7F4 */
 s32 sPos0_47E7F4[2] = { 0x40000040, 0x40000044 };

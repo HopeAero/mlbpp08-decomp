@@ -277,24 +277,7 @@ extern void *PlayerRanking_Create();
 
 #pragma dont_inline reset
 
-extern u8 lbl_1_data_154F2C[12];
 extern s32 Season_GetDayOfMonth(void *);
-
-#pragma cplusplus on
-static void fn_1_610A34_old(void *arg0, s32 arg1) {
-    if (arg0 != 0) {
-        VObj624D54 *obj = *(VObj624D54 **)((char *)arg0 + 4);
-        *(void **)arg0 = lbl_1_data_154F2C;
-        if (obj != 0) {
-            if (obj != 0) {
-                obj->vf08();
-            }
-            *(VObj624D54 **)((char *)arg0 + 4) = 0;
-        }
-        if (arg1 > 0) Memory_Delete(arg0);
-    }
-}
-#pragma cplusplus reset
 
 #pragma use_lmw_stmw on
 
@@ -686,131 +669,7 @@ void TieList_End(void *arg0, void *arg1);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-void PostseasonSeed_Copy(void *arg0, void *arg1);
-
 #pragma dont_inline on
-void (Postseason_SetupDivisionSeries)(s32 side)
-{
-    Cand619260 cand[4];
-    Cand619260 out[4];
-    List619260 list;
-    u32 n;
-    s32 a;
-    s32 b;
-
-    if (Postseason_IsDivisionSeriesSetUp(side) != 0) return;
-    {
-        u8 x = Postseason_GetFilledPlaces();
-        if (side == 0) n = x & 0xF;
-        else if (side == 1) n = x >> 4;
-        else return;
-    }
-    if ((u8)n < 15) return;
-    a = 8;
-    b = 8;
-    if (side == 0) {
-        cand[0].id = 0; cand[0].val = Postseason_GetQualifierNow(0);
-        cand[1].id = 1; cand[1].val = Postseason_GetQualifierNow(1);
-        cand[2].id = 2; cand[2].val = Postseason_GetQualifierNow(2);
-        cand[3].id = 3; cand[3].val = Postseason_GetQualifierNow(3);
-        a = 0;
-        b = 1;
-    } else if (side == 1) {
-        cand[0].id = 4; cand[0].val = Postseason_GetQualifierNow(4);
-        cand[1].id = 5; cand[1].val = Postseason_GetQualifierNow(5);
-        cand[2].id = 6; cand[2].val = Postseason_GetQualifierNow(6);
-        cand[3].id = 7; cand[3].val = Postseason_GetQualifierNow(7);
-        a = 2;
-        b = 3;
-    }
-    TeamList_Create(&list);
-    TeamList_Add(&list, &cand[0]);
-    TeamList_Add(&list, &cand[1]);
-    TeamList_Add(&list, &cand[2]);
-    {
-        List619260 t;
-        s32 r;
-        TeamList_CreateCopy(&t, &list);
-        r = (s32)Postseason_BreakTie(&t);
-        TeamList_Destroy(&t, -1);
-        if (r == cand[0].val) {
-            s32 same;
-            PostseasonSeed_Copy(&out[0], &cand[0]);
-            PostseasonSeed_Copy(&out[1], &cand[3]);
-            TeamList_Clear(&list);
-            TeamList_Add(&list, &cand[1]);
-            TeamList_Add(&list, &cand[2]);
-            {
-                List619260 u;
-                TeamList_CreateCopy(&u, &list);
-                same = (s32)Postseason_BreakTie(&u) == cand[1].val;
-                TeamList_Destroy(&u, -1);
-            }
-            if (same) {
-                PostseasonSeed_Copy(&out[2], &cand[1]);
-                PostseasonSeed_Copy(&out[3], &cand[2]);
-            } else {
-                PostseasonSeed_Copy(&out[2], &cand[2]);
-                PostseasonSeed_Copy(&out[3], &cand[1]);
-            }
-        } else if (r == cand[1].val) {
-            s32 same;
-            PostseasonSeed_Copy(&out[0], &cand[1]);
-            PostseasonSeed_Copy(&out[1], &cand[3]);
-            TeamList_Clear(&list);
-            TeamList_Add(&list, &cand[0]);
-            TeamList_Add(&list, &cand[2]);
-            {
-                List619260 u;
-                TeamList_CreateCopy(&u, &list);
-                same = (s32)Postseason_BreakTie(&u) == cand[0].val;
-                TeamList_Destroy(&u, -1);
-            }
-            if (same) {
-                PostseasonSeed_Copy(&out[2], &cand[0]);
-                PostseasonSeed_Copy(&out[3], &cand[2]);
-            } else {
-                PostseasonSeed_Copy(&out[2], &cand[2]);
-                PostseasonSeed_Copy(&out[3], &cand[0]);
-            }
-        } else if (r == cand[2].val) {
-            s32 same;
-            PostseasonSeed_Copy(&out[0], &cand[2]);
-            PostseasonSeed_Copy(&out[1], &cand[3]);
-            TeamList_Clear(&list);
-            TeamList_Add(&list, &cand[0]);
-            TeamList_Add(&list, &cand[1]);
-            {
-                List619260 u;
-                TeamList_CreateCopy(&u, &list);
-                same = (s32)Postseason_BreakTie(&u) == cand[0].val;
-                TeamList_Destroy(&u, -1);
-            }
-            if (same) {
-                PostseasonSeed_Copy(&out[2], &cand[0]);
-                PostseasonSeed_Copy(&out[3], &cand[1]);
-            } else {
-                PostseasonSeed_Copy(&out[2], &cand[1]);
-                PostseasonSeed_Copy(&out[3], &cand[0]);
-            }
-        }
-    }
-    TeamList_Clear(&list);
-    {
-        if (Team_GetDivision((void *)out[0].val) == Team_GetDivision((void *)out[1].val)) {
-            Cand619260 tmp = out[1];
-            PostseasonSeed_Copy(&out[1], &out[3]);
-            PostseasonSeed_Copy(&out[3], &tmp);
-        }
-    }
-    Postseason_SetSeriesSide(a, 0, out[0].val, out[0].id);
-    Postseason_SetSeriesSide(a, 1, out[1].val, out[1].id);
-    Postseason_SetSeriesSide(b, 0, out[2].val, out[2].id);
-    Postseason_SetSeriesSide(b, 1, out[3].val, out[3].id);
-    Postseason_MarkDivisionSeriesSetUp(side, 1);
-    Schedule_PlaceDivisionSeries();
-    TeamList_Destroy(&list, -1);
-}
 #pragma dont_inline reset
 
 #pragma scheduling off
@@ -840,7 +699,6 @@ extern void SeasonPlayerRecord_SetPlayerId(void *, void *);
 
 #pragma cplusplus on
 #pragma dont_inline off
-extern "C" void Postseason_SetupDivisionSeries(s32 side);
 extern "C" void* LastSeason_GetManager(void);
 #pragma dont_inline on
 #pragma dont_inline reset

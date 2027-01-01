@@ -147,7 +147,7 @@ extern "C" void LifePastPlayerMenu_OnLeave(void *arg0) {
 
 #pragma cplusplus reset
 
-u32 lbl_1_data_134750[1] = { FILE_mylife_directory_main };
+u32 lbl_1_data_134750 = FILE_mylife_directory_main;
 u32 lbl_1_data_134754 = FILE_mylife_directory_menu;
 u32 lbl_1_data_134758 = FILE_mylife_directory_file;
 u32 lbl_1_data_13475C = FILE_mylife_com_profile;
@@ -155,7 +155,10 @@ u32 lbl_1_data_134760 = FILE_env_team_logo;
 u32 lbl_1_data_134764 = FILE_env_team_logo_bg;
 u32 lbl_1_data_134768 = FILE_mylife_common_text_frame;
 u32 lbl_1_data_13476C = FILE_mylife_pawa_code;
-u32 lbl_1_data_134770[11] = { FILE_env_common, FILE_env_menu_common };
+#pragma cplusplus on
+u32 lbl_1_data_134770[11] = { FILE_env_common, FILE_env_menu_common, lbl_1_data_134750, lbl_1_data_134754, lbl_1_data_134758, lbl_1_data_13475C, lbl_1_data_134760,
+    lbl_1_data_134764, lbl_1_data_134768, lbl_1_data_13476C };
+#pragma cplusplus reset
 u32 lbl_1_data_13479C = 0x400000D8;
 u32 lbl_1_data_1347A0 = 0x40000040;
 u32 lbl_1_data_1347A4 = 0x40000044;
@@ -311,7 +314,7 @@ void LifePastPlayerMenu_CalcPlaces(void *arg0) {
     Layout_LoadPoint(start, lbl_1_data_134754, lbl_1_data_1347B8[0]);
     Layout_LoadPoint(right, lbl_1_data_134754, lbl_1_data_1347B8[1]);
     Layout_LoadPoint(below, lbl_1_data_134754, lbl_1_data_1347B8[2]);
-    Layout_LoadPoint(offset, lbl_1_data_134750[0], lbl_1_data_1347A8[0]);
+    Layout_LoadPoint(offset, lbl_1_data_134750, lbl_1_data_1347A8[0]);
     step[0] = right[0] - start[0];
     step[1] = below[1] - start[1];
     Vec_Add(first, start, offset);
@@ -368,7 +371,7 @@ extern "C" VObj417998 *LifeCareerCardHolder_Get(void *);
 extern "C" void LifePastPlayerMenu_BuildTitle(LifePastPlayerMenu *self) {
     void *obj = Picture_AddEmpty((void *)Screen_GetLayer(self, 0xC));
     self->unk2C98 = obj;
-    Picture_Load(obj, lbl_1_data_134750[0], lbl_1_data_13479C);
+    Picture_Load(obj, lbl_1_data_134750, lbl_1_data_13479C);
     (*(VObj417998 **)((u8 *)self + 0x2C98))->vf10(1);
 }
 
@@ -381,7 +384,7 @@ extern "C" void LifePastPlayerMenu_BuildCard(void *arg0) {
     u32 c;
     void *r30;
     Math_ClearVec4(buf);
-    Layout_LoadPoint(buf, lbl_1_data_134750[0], lbl_1_data_1347A0);
+    Layout_LoadPoint(buf, lbl_1_data_134750, lbl_1_data_1347A0);
     a = LifeAlbumMenu_GetChosen();
     r30 = LifeData_GetPastPlayer(LifeData_Get(), a);
     b = (u16)LifeAlbumMenu_GetChosen();
@@ -396,7 +399,7 @@ extern "C" void LifePastPlayerMenu_BuildCard(void *arg0) {
 extern "C" void LifePastPlayerMenu_BuildOptions(void *arg0) {
     u8 buf[16] __attribute__((aligned(16)));
     Math_ClearVec4(buf);
-    Layout_LoadPoint(buf, lbl_1_data_134750[0], lbl_1_data_1347A8[0]);
+    Layout_LoadPoint(buf, lbl_1_data_134750, lbl_1_data_1347A8[0]);
     LifeCareerFrameHolder_Set((u8 *)arg0 + 0x2CA0, LifePastPlayerOptions_New((void *)Screen_GetLayer(arg0, 8)));
     Pane_SetPos(LifeCareerFrameHolder_Get((u8 *)arg0 + 0x2CA0), buf);
     LifeCareerFrameHolder_Get((u8 *)arg0 + 0x2CA0)->vf10(1);
@@ -429,8 +432,8 @@ extern "C" void LifePastPlayerMenu_BuildHelpText(LifePastPlayerMenu *self) {
     void *obj;
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, lbl_1_data_134750[0], lbl_1_data_1347B0[0]);
-    Layout_LoadPoint(b, lbl_1_data_134750[0], lbl_1_data_1347B0[1]);
+    Layout_LoadPoint(a, lbl_1_data_134750, lbl_1_data_1347B0[0]);
+    Layout_LoadPoint(b, lbl_1_data_134750, lbl_1_data_1347B0[1]);
     obj = LifeTextFrame_New((void *)Screen_GetLayer(self, 0xB), 0, 0x100, 0x40);
     self->lifeTextFrame = obj;
     Pane_SetRoot(obj, 0);

@@ -68,7 +68,6 @@ void *OfficeStandingsWidgetList_Destroy(void *, int);
 void *OfficeStandingsValueList_Init(void *);
 void *OfficeStandingsValueList_Destroy(void *, int);
 extern void *lbl_1_data_15F3E0[];
-extern const f32 lbl_1_rodata_41CDC;
 void OfficeDivisionStandings_GetFrameOrigin(void *);
 void OfficeDivisionStandings_GetFrameMargin(void *);
 int OfficeStandingsWidgetList_AddBlock(void *);
@@ -689,7 +688,7 @@ void OfficeDivisionStandings_GetFrameSize(f32 *arg0, s32 arg1) {
     s = b[1];
     t = (f32)arg1 * s;
     arg0[1] = arg0[1] + t;
-    arg0[1] = arg0[1] + lbl_1_rodata_41CDC;
+    arg0[1] += 10.0f;
 }
 
 #pragma dont_inline reset

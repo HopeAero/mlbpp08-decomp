@@ -89,8 +89,12 @@ extern void fn_1_14344(void);
 extern void fn_1_14348(void *);
 extern void fn_1_17308(void *);
 /* file of the page's pictures, files it loads, ids of the pictures and points */
-s32 textFile44F1D8[4] = { FILE_mylife_system_option, FILE_mylife_pawa_code, FILE_mylife_common_text_frame, 0x0, };
-s32 packs44F1D8[6] = { FILE_env_common, FILE_env_menu_common, 0x0, 0x0, 0x0, 0x0, };
+s32 textFile44F1D8 = FILE_mylife_system_option;
+static s32 codeFile44F1D8 = FILE_mylife_pawa_code;
+static s32 frameFile44F1D8 = FILE_mylife_common_text_frame;
+#pragma cplusplus on
+s32 packs44F1D8[6] = { FILE_env_common, FILE_env_menu_common, textFile44F1D8, codeFile44F1D8, frameFile44F1D8 };
+#pragma cplusplus reset
 s32 backPic44F1D8 = 0x40000FC8;
 s32 framePic44F1D8 = 0x40001184;
 static s32 markPic44F1D8 = 0x400023B4;
@@ -540,16 +544,16 @@ void LifeOptionsMenu_CalcPlaces(void *self_) {
     Math_ClearVec4(&c);
     Math_ClearVec4(&d);
     Math_ClearVec4(&e);
-    Layout_LoadPoint(&a, textFile44F1D8[0], facePoints44F1D8[0]);
-    Layout_LoadPoint(&b, textFile44F1D8[0], facePoints44F1D8[1]);
-    Layout_LoadPoint(&c, textFile44F1D8[0], facePoints44F1D8[2]);
+    Layout_LoadPoint(&a, textFile44F1D8, facePoints44F1D8[0]);
+    Layout_LoadPoint(&b, textFile44F1D8, facePoints44F1D8[1]);
+    Layout_LoadPoint(&c, textFile44F1D8, facePoints44F1D8[2]);
     Math_CopyVec4_F118((f32 *)(self + 0x2c90), (f32 *)&a);
     Math_CopyVec4_F118((f32 *)(self + 0x2ca0), (f32 *)&b);
     Math_CopyVec4_F118((f32 *)(self + 0x2cb0), (f32 *)&c);
     Math_CopyVec4_F118((f32 *)(self + 0x2cc0), (f32 *)&c);
-    Layout_LoadPoint(&a, textFile44F1D8[0], widePoints44F1D8[0]);
-    Layout_LoadPoint(&b, textFile44F1D8[0], widePoints44F1D8[1]);
-    Layout_LoadPoint(&c, textFile44F1D8[0], widePoints44F1D8[2]);
+    Layout_LoadPoint(&a, textFile44F1D8, widePoints44F1D8[0]);
+    Layout_LoadPoint(&b, textFile44F1D8, widePoints44F1D8[1]);
+    Layout_LoadPoint(&c, textFile44F1D8, widePoints44F1D8[2]);
     d.x = b.x - a.x;
     d.y = c.y - a.y;
     Math_CopyVec4_F118((f32 *)&e, (f32 *)&a);
@@ -570,9 +574,9 @@ void LifeOptionsMenu_CalcPlaces(void *self_) {
             e.y = a.y;
         }
     }
-    Layout_LoadPoint(&a, textFile44F1D8[0], narrowPoints44F1D8[0]);
-    Layout_LoadPoint(&b, textFile44F1D8[0], narrowPoints44F1D8[1]);
-    Layout_LoadPoint(&c, textFile44F1D8[0], narrowPoints44F1D8[2]);
+    Layout_LoadPoint(&a, textFile44F1D8, narrowPoints44F1D8[0]);
+    Layout_LoadPoint(&b, textFile44F1D8, narrowPoints44F1D8[1]);
+    Layout_LoadPoint(&c, textFile44F1D8, narrowPoints44F1D8[2]);
     d.x = b.x - a.x;
     d.y = c.y - a.y;
     Math_CopyVec4_F118((f32 *)&e, (f32 *)&a);
@@ -676,56 +680,56 @@ void LifeOptionsMenu_Build(void *arg0) {
 extern "C" void LifeOptionsMenu_BuildTitle(void *arg0) {
     void *obj = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
     *(void **)((u8 *)arg0 + 0x351C) = obj;
-    Picture_Load(obj, textFile44F1D8[0], backPic44F1D8);
+    Picture_Load(obj, textFile44F1D8, backPic44F1D8);
     (*(V44F108 **)((u8 *)arg0 + 0x351C))->v10(1);
 }
 /* Takes the colours in which each value of the options is written. */
 void LifeOptionsMenu_LoadColors(void * self_) {
     u8 * self = (u8 *)self_;
-    *(void **)(self + 0x32d0) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[2]);
-    *(void **)(self + 0x32d4) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x32d8) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[1]);
-    *(void **)(self + 0x32dc) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x32e0) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x32e8) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x32e4) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x32f0) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x32ec) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x32f8) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x32f4) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x3300) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x32fc) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x3304) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x3308) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[1]);
-    *(void **)(self + 0x330c) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x3310) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[3]);
-    *(void **)(self + 0x3314) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[2]);
-    *(void **)(self + 0x3318) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x331c) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[1]);
-    *(void **)(self + 0x3320) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[3]);
-    *(void **)(self + 0x3324) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[3]);
-    *(void **)(self + 0x3328) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[1]);
-    *(void **)(self + 0x332c) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[3]);
-    *(void **)(self + 0x3330) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x3334) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x3338) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x333c) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x3340) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x3344) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x3348) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[3]);
-    *(void **)(self + 0x334c) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[1]);
-    *(void **)(self + 0x3350) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[1]);
-    *(void **)(self + 0x3354) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x3358) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[3]);
-    *(void **)(self + 0x335c) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x3360) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[1]);
-    *(void **)(self + 0x3364) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x3368) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[1]);
-    *(void **)(self + 0x336c) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x3370) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[1]);
-    *(void **)(self + 0x3374) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[0]);
-    *(void **)(self + 0x3378) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[3]);
-    *(void **)(self + 0x337c) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[1]);
+    *(void **)(self + 0x32d0) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[2]);
+    *(void **)(self + 0x32d4) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x32d8) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
+    *(void **)(self + 0x32dc) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x32e0) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x32e8) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x32e4) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x32f0) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x32ec) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x32f8) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x32f4) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x3300) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x32fc) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x3304) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x3308) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
+    *(void **)(self + 0x330c) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x3310) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
+    *(void **)(self + 0x3314) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[2]);
+    *(void **)(self + 0x3318) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x331c) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
+    *(void **)(self + 0x3320) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
+    *(void **)(self + 0x3324) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
+    *(void **)(self + 0x3328) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
+    *(void **)(self + 0x332c) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
+    *(void **)(self + 0x3330) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x3334) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x3338) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x333c) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x3340) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x3344) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x3348) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
+    *(void **)(self + 0x334c) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
+    *(void **)(self + 0x3350) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
+    *(void **)(self + 0x3354) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x3358) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
+    *(void **)(self + 0x335c) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x3360) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
+    *(void **)(self + 0x3364) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x3368) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
+    *(void **)(self + 0x336c) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x3370) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
+    *(void **)(self + 0x3374) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    *(void **)(self + 0x3378) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
+    *(void **)(self + 0x337c) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
 }
 
 #pragma use_lmw_stmw on
@@ -737,7 +741,7 @@ extern "C" void LifeOptionsMenu_BuildButtons(void *arg0) {
         p = (u8 *)arg0 + i * 4;
         void *obj = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
         *(void **)(p + 0x3528) = obj;
-        Picture_Load(obj, textFile44F1D8[0], *(s32 *)((u8 *)tabPics44F1D8 + i * 4));
+        Picture_Load(obj, textFile44F1D8, *(s32 *)((u8 *)tabPics44F1D8 + i * 4));
         Pane_SetPos(*(void **)(p + 0x3528), (u8 *)arg0 + i * 16 + 0x2C90);
         (*(V44F108 **)(p + 0x3528))->v10(0);
     }
@@ -747,7 +751,7 @@ extern "C" void LifeOptionsMenu_BuildButtons(void *arg0) {
 extern "C" void LifeOptionsMenu_BuildOkShade(void *arg0) {
     void *obj = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
     *(void **)((u8 *)arg0 + 0x3524) = obj;
-    Picture_Load(obj, textFile44F1D8[0], framePic44F1D8);
+    Picture_Load(obj, textFile44F1D8, framePic44F1D8);
     Pane_SetPos(*(void **)((u8 *)arg0 + 0x3524), (u8 *)arg0 + 0x2C90);
     (*(V44F108 **)((u8 *)arg0 + 0x3524))->v10(0);
 }
@@ -786,34 +790,34 @@ struct Page450594 {
 extern "C" void LifeOptionsMenu_BuildShades(void *arg0) {
     Page450594 *page = (Page450594 *)arg0;
     for (u32 i = 0; i < 2; i++) {
-        page->fontsA[(u16)i] = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[3]);
+        page->fontsA[(u16)i] = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
         page->textsA[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slotsA[(u16)i].fonts = &page->fontsA[(u16)i];
         page->slotsA[(u16)i].count = 1;
-        Picture_Load(page->textsA[(u16)i], textFile44F1D8[0], bigTextPic44F1D8);
-        Picture_LoadPalettes(page->textsA[(u16)i], textFile44F1D8[0], &page->slotsA[(u16)i]);
+        Picture_Load(page->textsA[(u16)i], textFile44F1D8, bigTextPic44F1D8);
+        Picture_LoadPalettes(page->textsA[(u16)i], textFile44F1D8, &page->slotsA[(u16)i]);
         Pane_SetPos(page->textsA[(u16)i], page->bigA[(u16)i]);
         page->textsA[(u16)i]->v10(0);
     }
     for (u32 i = 0; i < 2; i++) {
-        page->fontsB[(u16)i] = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[3]);
+        page->fontsB[(u16)i] = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
         page->textsB[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slotsB[(u16)i].fonts = &page->fontsB[(u16)i];
         page->slotsB[(u16)i].count = 1;
-        Picture_Load(page->textsB[(u16)i], textFile44F1D8[0], bigTextPic44F1D8);
-        Picture_LoadPalettes(page->textsB[(u16)i], textFile44F1D8[0], &page->slotsB[(u16)i]);
+        Picture_Load(page->textsB[(u16)i], textFile44F1D8, bigTextPic44F1D8);
+        Picture_LoadPalettes(page->textsB[(u16)i], textFile44F1D8, &page->slotsB[(u16)i]);
         Pane_SetPos(page->textsB[(u16)i], page->bigB[(u16)i]);
         page->textsB[(u16)i]->v10(0);
     }
     for (u32 i = 0; i < 7; i++) {
         page->picsA[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
-        Picture_Load(page->picsA[(u16)i], textFile44F1D8[0], markPic44F1D8);
+        Picture_Load(page->picsA[(u16)i], textFile44F1D8, markPic44F1D8);
         Pane_SetPos(page->picsA[(u16)i], page->marksA[(u16)i]);
         page->picsA[(u16)i]->v10(0);
     }
     for (u32 i = 0; i < 5; i++) {
         page->picsB[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
-        Picture_Load(page->picsB[(u16)i], textFile44F1D8[0], markPic44F1D8);
+        Picture_Load(page->picsB[(u16)i], textFile44F1D8, markPic44F1D8);
         Pane_SetPos(page->picsB[(u16)i], page->marksB[(u16)i]);
         page->picsB[(u16)i]->v10(0);
     }
@@ -861,8 +865,8 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
         page->names[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
-        Picture_Load(page->names[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
-        Picture_LoadPalettes(page->names[(u16)i], textFile44F1D8[0], &page->slots[(u16)k]);
+        Picture_Load(page->names[(u16)i], textFile44F1D8, textPics44F1D8[(u16)k]);
+        Picture_LoadPalettes(page->names[(u16)i], textFile44F1D8, &page->slots[(u16)k]);
         if (page->hasFace != 0) {
             Pane_SetPos(page->names[(u16)i], page->wide[0]);
         } else {
@@ -875,8 +879,8 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
         page->teams[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
-        Picture_Load(page->teams[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
-        Picture_LoadPalettes(page->teams[(u16)i], textFile44F1D8[0], &page->slots[(u16)k]);
+        Picture_Load(page->teams[(u16)i], textFile44F1D8, textPics44F1D8[(u16)k]);
+        Picture_LoadPalettes(page->teams[(u16)i], textFile44F1D8, &page->slots[(u16)k]);
         if (page->hasFace != 0) {
             Pane_SetPos(page->teams[(u16)i], page->wide[8]);
         } else {
@@ -889,8 +893,8 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
         page->grades[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
-        Picture_Load(page->grades[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
-        Picture_LoadPalettes(page->grades[(u16)i], textFile44F1D8[0], &page->slots[(u16)k]);
+        Picture_Load(page->grades[(u16)i], textFile44F1D8, textPics44F1D8[(u16)k]);
+        Picture_LoadPalettes(page->grades[(u16)i], textFile44F1D8, &page->slots[(u16)k]);
         if (page->hasFace != 0) {
             Pane_SetPos(page->grades[(u16)i], page->wide[8]);
         } else {
@@ -903,8 +907,8 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
         page->gradesB[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
-        Picture_Load(page->gradesB[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
-        Picture_LoadPalettes(page->gradesB[(u16)i], textFile44F1D8[0], &page->slots[(u16)k]);
+        Picture_Load(page->gradesB[(u16)i], textFile44F1D8, textPics44F1D8[(u16)k]);
+        Picture_LoadPalettes(page->gradesB[(u16)i], textFile44F1D8, &page->slots[(u16)k]);
         if (page->hasFace != 0) {
             Pane_SetPos(page->gradesB[(u16)i], page->wide[8]);
         } else {
@@ -917,8 +921,8 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
         page->years[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
-        Picture_Load(page->years[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
-        Picture_LoadPalettes(page->years[(u16)i], textFile44F1D8[0], &page->slots[(u16)k]);
+        Picture_Load(page->years[(u16)i], textFile44F1D8, textPics44F1D8[(u16)k]);
+        Picture_LoadPalettes(page->years[(u16)i], textFile44F1D8, &page->slots[(u16)k]);
         if (page->hasFace != 0) {
             Pane_SetPos(page->years[(u16)i], page->wide[1]);
         } else {
@@ -931,8 +935,8 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
         page->ages[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
-        Picture_Load(page->ages[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
-        Picture_LoadPalettes(page->ages[(u16)i], textFile44F1D8[0], &page->slots[(u16)k]);
+        Picture_Load(page->ages[(u16)i], textFile44F1D8, textPics44F1D8[(u16)k]);
+        Picture_LoadPalettes(page->ages[(u16)i], textFile44F1D8, &page->slots[(u16)k]);
         Pane_SetPos(page->ages[(u16)i], page->wide[2]);
         page->ages[(u16)i]->v10(0);
     }
@@ -941,8 +945,8 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
         page->agesB[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
-        Picture_Load(page->agesB[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
-        Picture_LoadPalettes(page->agesB[(u16)i], textFile44F1D8[0], &page->slots[(u16)k]);
+        Picture_Load(page->agesB[(u16)i], textFile44F1D8, textPics44F1D8[(u16)k]);
+        Picture_LoadPalettes(page->agesB[(u16)i], textFile44F1D8, &page->slots[(u16)k]);
         if (page->hasFace != 0) {
             Pane_SetPos(page->agesB[(u16)i], page->wide[10]);
         } else {
@@ -956,9 +960,9 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
         ((Page4507DC *)row)->costs[0] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
-        Picture_Load(((Page4507DC *)row)->costs[0], textFile44F1D8[0], textPics44F1D8[(u16)k]);
+        Picture_Load(((Page4507DC *)row)->costs[0], textFile44F1D8, textPics44F1D8[(u16)k]);
         if ((u16)i != 4) {
-            Picture_LoadPalettes(((Page4507DC *)row)->costs[0], textFile44F1D8[0], &page->slots[(u16)k]);
+            Picture_LoadPalettes(((Page4507DC *)row)->costs[0], textFile44F1D8, &page->slots[(u16)k]);
         }
         Pane_SetPos(((Page4507DC *)row)->costs[0], page->wide[11]);
         ((Page4507DC *)row)->costs[0]->v10(0);
@@ -969,9 +973,9 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
         ((Page4507DC *)row)->costsB[0] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
-        Picture_Load(((Page4507DC *)row)->costsB[0], textFile44F1D8[0], textPics44F1D8[(u16)k]);
+        Picture_Load(((Page4507DC *)row)->costsB[0], textFile44F1D8, textPics44F1D8[(u16)k]);
         if ((u16)i != 4) {
-            Picture_LoadPalettes(((Page4507DC *)row)->costsB[0], textFile44F1D8[0], &page->slots[(u16)k]);
+            Picture_LoadPalettes(((Page4507DC *)row)->costsB[0], textFile44F1D8, &page->slots[(u16)k]);
         }
         Pane_SetPos(((Page4507DC *)row)->costsB[0], page->narrow[2]);
         ((Page4507DC *)row)->costsB[0]->v10(0);
@@ -982,9 +986,9 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
         ((Page4507DC *)row)->costsC[0] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
-        Picture_Load(((Page4507DC *)row)->costsC[0], textFile44F1D8[0], textPics44F1D8[(u16)k]);
+        Picture_Load(((Page4507DC *)row)->costsC[0], textFile44F1D8, textPics44F1D8[(u16)k]);
         if ((u16)i != 4) {
-            Picture_LoadPalettes(((Page4507DC *)row)->costsC[0], textFile44F1D8[0], &page->slots[(u16)k]);
+            Picture_LoadPalettes(((Page4507DC *)row)->costsC[0], textFile44F1D8, &page->slots[(u16)k]);
         }
         Pane_SetPos(((Page4507DC *)row)->costsC[0], page->wide[3]);
         ((Page4507DC *)row)->costsC[0]->v10(0);
@@ -995,9 +999,9 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
         ((Page4507DC *)row)->costsD[0] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
-        Picture_Load(((Page4507DC *)row)->costsD[0], textFile44F1D8[0], textPics44F1D8[(u16)k]);
+        Picture_Load(((Page4507DC *)row)->costsD[0], textFile44F1D8, textPics44F1D8[(u16)k]);
         if ((u16)i != 4) {
-            Picture_LoadPalettes(((Page4507DC *)row)->costsD[0], textFile44F1D8[0], &page->slots[(u16)k]);
+            Picture_LoadPalettes(((Page4507DC *)row)->costsD[0], textFile44F1D8, &page->slots[(u16)k]);
         }
         Pane_SetPos(((Page4507DC *)row)->costsD[0], page->narrow[8]);
         ((Page4507DC *)row)->costsD[0]->v10(0);
@@ -1007,8 +1011,8 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
         page->marks[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
-        Picture_Load(page->marks[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
-        Picture_LoadPalettes(page->marks[(u16)i], textFile44F1D8[0], &page->slots[(u16)k]);
+        Picture_Load(page->marks[(u16)i], textFile44F1D8, textPics44F1D8[(u16)k]);
+        Picture_LoadPalettes(page->marks[(u16)i], textFile44F1D8, &page->slots[(u16)k]);
         if (page->hasFace != 0) {
             Pane_SetPos(page->marks[(u16)i], page->wide[12]);
         } else {
@@ -1021,8 +1025,8 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
         page->ranks[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
-        Picture_Load(page->ranks[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
-        Picture_LoadPalettes(page->ranks[(u16)i], textFile44F1D8[0], &page->slots[(u16)k]);
+        Picture_Load(page->ranks[(u16)i], textFile44F1D8, textPics44F1D8[(u16)k]);
+        Picture_LoadPalettes(page->ranks[(u16)i], textFile44F1D8, &page->slots[(u16)k]);
         Pane_SetPos(page->ranks[(u16)i], page->wide[13]);
         page->ranks[(u16)i]->v10(0);
     }
@@ -1031,8 +1035,8 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
         page->ranksB[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
-        Picture_Load(page->ranksB[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
-        Picture_LoadPalettes(page->ranksB[(u16)i], textFile44F1D8[0], &page->slots[(u16)k]);
+        Picture_Load(page->ranksB[(u16)i], textFile44F1D8, textPics44F1D8[(u16)k]);
+        Picture_LoadPalettes(page->ranksB[(u16)i], textFile44F1D8, &page->slots[(u16)k]);
         if (page->hasFace != 0) {
             Pane_SetPos(page->ranksB[(u16)i], page->wide[9]);
         } else {
@@ -1045,8 +1049,8 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
         page->signs[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
-        Picture_Load(page->signs[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
-        Picture_LoadPalettes(page->signs[(u16)i], textFile44F1D8[0], &page->slots[(u16)k]);
+        Picture_Load(page->signs[(u16)i], textFile44F1D8, textPics44F1D8[(u16)k]);
+        Picture_LoadPalettes(page->signs[(u16)i], textFile44F1D8, &page->slots[(u16)k]);
         if (page->hasFace != 0) {
             Pane_SetPos(page->signs[(u16)i], page->wide[5]);
         } else {
@@ -1059,8 +1063,8 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
         page->signsB[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
-        Picture_Load(page->signsB[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
-        Picture_LoadPalettes(page->signsB[(u16)i], textFile44F1D8[0], &page->slots[(u16)k]);
+        Picture_Load(page->signsB[(u16)i], textFile44F1D8, textPics44F1D8[(u16)k]);
+        Picture_LoadPalettes(page->signsB[(u16)i], textFile44F1D8, &page->slots[(u16)k]);
         if (page->hasFace != 0) {
             Pane_SetPos(page->signsB[(u16)i], page->wide[4]);
         } else {
@@ -1073,8 +1077,8 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
         page->signsC[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
-        Picture_Load(page->signsC[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
-        Picture_LoadPalettes(page->signsC[(u16)i], textFile44F1D8[0], &page->slots[(u16)k]);
+        Picture_Load(page->signsC[(u16)i], textFile44F1D8, textPics44F1D8[(u16)k]);
+        Picture_LoadPalettes(page->signsC[(u16)i], textFile44F1D8, &page->slots[(u16)k]);
         Pane_SetPos(page->signsC[(u16)i], page->wide[7]);
         page->signsC[(u16)i]->v10(0);
     }
@@ -1083,8 +1087,8 @@ extern "C" void LifeOptionsMenu_BuildValues(void *arg0) {
         page->ranksC[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 10));
         page->slots[(u16)k].fonts = &page->fonts[(u16)k];
         page->slots[(u16)k].count = 1;
-        Picture_Load(page->ranksC[(u16)i], textFile44F1D8[0], textPics44F1D8[(u16)k]);
-        Picture_LoadPalettes(page->ranksC[(u16)i], textFile44F1D8[0], &page->slots[(u16)k]);
+        Picture_Load(page->ranksC[(u16)i], textFile44F1D8, textPics44F1D8[(u16)k]);
+        Picture_LoadPalettes(page->ranksC[(u16)i], textFile44F1D8, &page->slots[(u16)k]);
         Pane_SetPos(page->ranksC[(u16)i], page->wide[6]);
         page->ranksC[(u16)i]->v10(0);
     }
@@ -1112,9 +1116,9 @@ extern "C" void LifeOptionsMenu_BuildRows(void *arg0) {
         for (i = 0; i < 14; i++) {
             page->picsA[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 9));
             if ((u16)i == 1) {
-                Picture_Load(page->picsA[(u16)i], textFile44F1D8[0], widePics44F1D8[15]);
+                Picture_Load(page->picsA[(u16)i], textFile44F1D8, widePics44F1D8[15]);
             } else {
-                Picture_Load(page->picsA[(u16)i], textFile44F1D8[0], widePics44F1D8[(u16)i]);
+                Picture_Load(page->picsA[(u16)i], textFile44F1D8, widePics44F1D8[(u16)i]);
             }
             page->picsA[(u16)i]->v10(1);
             Pane_SetPos(page->picsA[(u16)i], page->placesA[(u16)i]);
@@ -1123,9 +1127,9 @@ extern "C" void LifeOptionsMenu_BuildRows(void *arg0) {
         for (i = 0; i < 10; i++) {
             page->picsB[(u16)i] = (V44F108 *)Picture_AddEmpty((void *)Screen_GetLayer(page, 9));
             if ((u16)i == 1) {
-                Picture_Load(page->picsB[(u16)i], textFile44F1D8[0], narrowPics44F1D8[10]);
+                Picture_Load(page->picsB[(u16)i], textFile44F1D8, narrowPics44F1D8[10]);
             } else {
-                Picture_Load(page->picsB[(u16)i], textFile44F1D8[0], narrowPics44F1D8[(u16)i]);
+                Picture_Load(page->picsB[(u16)i], textFile44F1D8, narrowPics44F1D8[(u16)i]);
             }
             page->picsB[(u16)i]->v10(1);
             Pane_SetPos(page->picsB[(u16)i], page->placesB[(u16)i]);
@@ -1146,9 +1150,9 @@ void LifeOptionsMenu_BuildCursor(void *arg0) {
     Math_ClearVec4(a);
     Math_ClearVec4(b);
     Math_ClearVec4(c);
-    Layout_LoadPoint(a, textFile44F1D8[0], widePoints44F1D8[0]);
-    Layout_LoadPoint(c, textFile44F1D8[0], widePoints44F1D8[1]);
-    Layout_LoadPoint(b, textFile44F1D8[0], widePoints44F1D8[2]);
+    Layout_LoadPoint(a, textFile44F1D8, widePoints44F1D8[0]);
+    Layout_LoadPoint(c, textFile44F1D8, widePoints44F1D8[1]);
+    Layout_LoadPoint(b, textFile44F1D8, widePoints44F1D8[2]);
     obj = CursorFrame_New((void *)Screen_GetLayer(arg0, 10), 0);
     *(void **)((u8 *)arg0 + 0x3514) = obj;
     Pane_SetRoot(obj, 0);
@@ -1165,8 +1169,8 @@ extern "C" void LifeOptionsMenu_BuildFrame(void *arg0) {
 
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, textFile44F1D8[0], datePoints44F1D8[0]);
-    Layout_LoadPoint(b, textFile44F1D8[0], datePoints44F1D8[1]);
+    Layout_LoadPoint(a, textFile44F1D8, datePoints44F1D8[0]);
+    Layout_LoadPoint(b, textFile44F1D8, datePoints44F1D8[1]);
     obj = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 8), 0);
     *(void **)((u8 *)arg0 + 0x3510) = obj;
     Pane_SetRoot(obj, 0);
@@ -1182,8 +1186,8 @@ extern "C" void LifeOptionsMenu_BuildTextBox(void *p) {
     void *obj;
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, textFile44F1D8[0], namePoints44F1D8[0]);
-    Layout_LoadPoint(b, textFile44F1D8[0], namePoints44F1D8[1]);
+    Layout_LoadPoint(a, textFile44F1D8, namePoints44F1D8[0]);
+    Layout_LoadPoint(b, textFile44F1D8, namePoints44F1D8[1]);
     obj = LifeTextFrame_New((void *)Screen_GetLayer(arg0, 0xB), 0, 0x100, 0x40);
     *(void **)(arg0 + 0x3518) = obj;
     Pane_SetRoot(obj, 0);

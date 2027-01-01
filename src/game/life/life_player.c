@@ -125,7 +125,6 @@ typedef struct Blk4B9C50A { s32 w[16]; } Blk4B9C50A;
 typedef struct Blk4B9C50B { s32 w[17]; } Blk4B9C50B;
 typedef struct Blk4B9C50C { s32 w[7]; } Blk4B9C50C;
 typedef struct Blk4B9C50 { Blk4B9C50A a; Blk4B9C50B b; Blk4B9C50C c; } Blk4B9C50;
-extern u8 gLifeDayStats[36];
 void *LifeTeamState_Create(void *arg0) {
     u8 *end = (u8 *)arg0 + 0x10;
     u8 *p = arg0;
@@ -621,29 +620,39 @@ s32 Life_IsAtHome(void) {
 }
 #pragma dont_inline reset
 
+#pragma cplusplus on
+extern "C" s32 fn_1_4BC808(void *);
+extern "C" s32 LifeStreaks_Create(s32);
+struct LifeDayStats {
+    u8 data[0xE0];
+    LifeDayStats() { fn_1_4BC808(this); }
+};
+struct LifeStreaks {
+    u32 data[9];
+    LifeStreaks() { LifeStreaks_Create((s32)this); }
+};
+LifeDayStats gLifeDayStats;
+LifeStreaks lbl_1_bss_1DCA0;
+#pragma cplusplus reset
 /* Gives what the MLB Life player did at bat today. */
 u8 *Life_GetDayBatting(void) {
-    extern u8 gLifeDayStats[36];
-    return gLifeDayStats;
+    return (u8 *)&gLifeDayStats;
 }
 
 /* Gives what the MLB Life player did on the mound today. */
 u8 *Life_GetDayPitching(void) {
-    return gLifeDayStats + 0x5c;
+    return (u8 *)&gLifeDayStats + 0x5c;
 }
 
 #pragma dont_inline on
 /* Gives everything the MLB Life player did in today's match. */
 u8 *Life_GetDayStats(void) {
-    extern u8 gLifeDayStats[36];
-    return gLifeDayStats;
+    return (u8 *)&gLifeDayStats;
 }
 #pragma dont_inline reset
 
-extern u32 lbl_1_bss_1DCA0[];
 u8 *fn_1_4BA8B0(void) {
-    extern u32 lbl_1_bss_1DCA0[];
-    return ((u8 *)lbl_1_bss_1DCA0);
+    return (u8 *)&lbl_1_bss_1DCA0;
 }
 
 /* Tells if today is the special debut day. */
@@ -1559,4 +1568,3 @@ const BonusTable4BC4FC lbl_1_rodata_2E218 = {
     { { 146, 1 }, { 147, 2 }, { 148, 3 }, { 149, 1 }, { 150, 3 }, { 151, 2 }, { 152, 1 }, { 153, 3 }, { 154, 1 }, { 155, 2 }, { 156, 3 }, { 157, 1 }, { 158, 2 }, { 159, 1 }, { 160, 1 }, { 161, 1 }, { 162, 1 }, { 163, 2 }, { 164, 2 }, { 165, 2 }, { 166, 2 }, { 167, 3 }, { 168, 3 }, { 169, 3 }, { 170, 3 }, { 171, 2 } }
 };
 u8 lbl_1_bss_1DCC4[1];
-u32 lbl_1_bss_1DCA0[9];

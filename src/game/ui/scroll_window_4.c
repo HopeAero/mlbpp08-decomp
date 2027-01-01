@@ -36,7 +36,6 @@ extern void CursorFrame_SetStill(void *);
 extern int ListCursor_GetIndex(void *);
 extern void Pane_SetPos(void *, void *);
 extern void Vec_Add(void *, void *, void *);
-extern const f32 lbl_1_rodata_36F68;
 #pragma cplusplus on
 extern "C" int ScrollList_IsScrollingFlagSet(void *);
 extern "C" int ScrollList_JustFinishedScroll(void *);
@@ -705,7 +704,7 @@ extern "C" int ScrollList_IsSliding(void *arg0) {
 
 /* Checks whether a scroll bar thumb is still moving toward its target. */
 int ScrollBar_IsAnimating(void *arg0) {
-    return *(f32 *)((u8 *)arg0 + 0x5C) != lbl_1_rodata_36F68;
+    return *(f32 *)((u8 *)arg0 + 0x5C) ? 1 : 0;
 }
 
 #pragma cplusplus on

@@ -359,4 +359,3 @@ void *lbl_1_data_138318[62] = {
     (void *)NameKeyboard_TypeLetter, (void *)NameKeyboard_LeaveLetters, (void *)LifePlayerNameMenu_LoadTexts, (void *)LifePlayerNameMenu_StoreTexts,
     (void *)NameKeyboard_AddTitle, 0
 };
-u32 lbl_1_bss_1D618[4];

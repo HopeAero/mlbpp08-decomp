@@ -22,7 +22,6 @@ typedef struct Unk1326CC {
 
 
 extern void PoseChange_Create(void *);
-extern const f32 lbl_1_rodata_12F60;
 extern void Vec_AddSelf(void *, void *);
 extern void Model_TurnLimbs(void *);
 typedef f32 Vec177C88[4] __attribute__((aligned(16)));
@@ -35,7 +34,7 @@ extern void Vec_NormalizeSelf(void *);
 extern void Vec_Cross(void *, void *, void *);
 extern f64 acos(f64);
 
-static inline void initVec177C88(f32 *v, const f32 *k) {
+static inline void initVec177C88(f32 *v) {
     v[0] = v[1] = v[2] = 0.0f;
     v[3] = 1.0f;
 }
@@ -47,7 +46,7 @@ static inline void copyVec177C88(f32 *dst, const f32 *src) {
     dst[3] = src[3];
 }
 
-static inline f32 *point177C88(f32 *v, f32 x, f32 y, f32 z, const f32 *k) {
+static inline f32 *point177C88(f32 *v, f32 x, f32 y, f32 z) {
     v[0] = x;
     v[1] = y;
     v[2] = z;
@@ -56,7 +55,7 @@ static inline f32 *point177C88(f32 *v, f32 x, f32 y, f32 z, const f32 *k) {
 }
 
 static inline void rotateJoint177C88(u8 *joint, f32 *pivot, f32 *position, f32 *shift,
-                                    f32 *rot, f32 *inv, f32 *dir, const f32 *k) {
+                                    f32 *rot, f32 *inv, f32 *dir) {
     Vec177C88 point, delta, result, tmp, relative, product;
 
     copyVec177C88(position, (f32 *)(joint + 0xD0));
@@ -71,7 +70,7 @@ static inline void rotateJoint177C88(u8 *joint, f32 *pivot, f32 *position, f32 *
     copyVec177C88(dir, result);
     Quat_Destroy(result, -1);
     Quat_Destroy(tmp, -1);
-    Vec_Subtract(delta, point177C88(point, dir[0], dir[1], dir[2], k), shift);
+    Vec_Subtract(delta, point177C88(point, dir[0], dir[1], dir[2]), shift);
     Vec_AddSelf(joint + 0xD0, delta);
 }
 
@@ -84,7 +83,18 @@ static inline void rotateRoot177C88(u8 *joint, f32 *rot) {
 
 extern void SwingReach_BendLegs(void *);
 extern void SwingReach_PlaceNextBone(void *, void *, void *, void *);
-extern u32 lbl_1_bss_8F00[];
+#pragma cplusplus on
+struct BonePlace {
+    f32 v[4];
+    BonePlace(f32 x, f32 y, f32 z) {
+        v[0] = x;
+        v[1] = y;
+        v[2] = z;
+        v[3] = 1.0f;
+    }
+};
+#pragma cplusplus reset
+extern struct BonePlace lbl_1_bss_8F00[19];
 extern void *lbl_1_data_26D80[];
 
 
@@ -816,7 +826,6 @@ f32 SwingReach_GetBackShare(Unk1326CC *arg0) {
 /* Turns two chains of five bones of a character towards a direction. */
 void Model_TurnLimbs(void *arg0) {
     u8 *base, *joints;
-    const f32 *k = &lbl_1_rodata_12F60;
     f32 dot, angle;
     Vec177C88 rot, inv, dir, axis, oldDir, direction, origin;
     Vec177C88 oldA, oldB, newA, newB, shift;
@@ -833,10 +842,10 @@ void Model_TurnLimbs(void *arg0) {
     Quat_Create(rot);
     Quat_Create(inv);
     Quat_Create(dir);
-    initVec177C88(axis, k);
+    initVec177C88(axis);
     Quat_Create(oldDir);
-    initVec177C88(direction, k);
-    initVec177C88(origin, k);
+    initVec177C88(direction);
+    initVec177C88(origin);
     base = M2C_FIELD(arg0, u8 **, 8);
     Quat_Set(dir, 1.0f, 0.0f, 0.0f, 1.0f);
     copyVec177C88(inv, (f32 *)(base + 0x1050));
@@ -862,7 +871,7 @@ void Model_TurnLimbs(void *arg0) {
         copyVec177C88(dir, result);
         Quat_Destroy(result, -1);
         Quat_Destroy(tmp, -1);
-        Vec_Subtract(delta, point177C88(point, dir[0], dir[1], dir[2], k), direction);
+        Vec_Subtract(delta, point177C88(point, dir[0], dir[1], dir[2]), direction);
         Vec_Scale(offset, delta, 1.39f);
         Vec_AddSelf(base + 0x1090, offset);
     } else if (M2C_FIELD(arg0, f32 *, 0x14) < -0.001f) {
@@ -877,7 +886,7 @@ void Model_TurnLimbs(void *arg0) {
         copyVec177C88(dir, resultB);
         Quat_Destroy(resultB, -1);
         Quat_Destroy(tmpB, -1);
-        Vec_Subtract(deltaB, point177C88(pointB, dir[0], dir[1], dir[2], k), direction);
+        Vec_Subtract(deltaB, point177C88(pointB, dir[0], dir[1], dir[2]), direction);
         Vec_Scale(offsetB, deltaB, 0.4f);
         Vec_AddSelf(base + 0x1090, offsetB);
     } else {
@@ -888,11 +897,11 @@ void Model_TurnLimbs(void *arg0) {
         return;
     }
 
-    initVec177C88(oldA, k);
-    initVec177C88(oldB, k);
-    initVec177C88(newA, k);
-    initVec177C88(newB, k);
-    initVec177C88(shift, k);
+    initVec177C88(oldA);
+    initVec177C88(oldB);
+    initVec177C88(newA);
+    initVec177C88(newB);
+    initVec177C88(shift);
     if (M2C_FIELD(arg0, u8 *, 0xC)) {
         Vec_Scale(scaled0, direction, 0.5f);
         Vec_Add(sum0, origin, scaled0);
@@ -943,10 +952,10 @@ void Model_TurnLimbs(void *arg0) {
         copyVec177C88(inv, rot);
         Quat_Invert(inv);
         rotateRoot177C88(M2C_FIELD(arg0, u8 **, 8) + 0x620, rot);
-        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0x700, jointA, positionA, shift, rot, inv, dir, k);
-        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0x7E0, jointA, positionA, shift, rot, inv, dir, k);
-        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0x8C0, jointA, positionA, shift, rot, inv, dir, k);
-        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0x9A0, jointA, positionA, shift, rot, inv, dir, k);
+        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0x700, jointA, positionA, shift, rot, inv, dir);
+        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0x7E0, jointA, positionA, shift, rot, inv, dir);
+        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0x8C0, jointA, positionA, shift, rot, inv, dir);
+        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0x9A0, jointA, positionA, shift, rot, inv, dir);
     }
 
     dot = Vec_Dot2(beforeB, afterB);
@@ -957,10 +966,10 @@ void Model_TurnLimbs(void *arg0) {
         copyVec177C88(inv, rot);
         Quat_Invert(inv);
         rotateRoot177C88(M2C_FIELD(arg0, u8 **, 8) + 0xA80, rot);
-        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0xB60, jointB, positionB, shift, rot, inv, dir, k);
-        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0xC40, jointB, positionB, shift, rot, inv, dir, k);
-        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0xD20, jointB, positionB, shift, rot, inv, dir, k);
-        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0xE00, jointB, positionB, shift, rot, inv, dir, k);
+        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0xB60, jointB, positionB, shift, rot, inv, dir);
+        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0xC40, jointB, positionB, shift, rot, inv, dir);
+        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0xD20, jointB, positionB, shift, rot, inv, dir);
+        rotateJoint177C88(M2C_FIELD(arg0, u8 **, 8) + 0xE00, jointB, positionB, shift, rot, inv, dir);
     }
     Quat_Destroy(oldDir, -1);
     Quat_Destroy(dir, -1);
@@ -970,7 +979,6 @@ void Model_TurnLimbs(void *arg0) {
 
 /* Moves and turns both legs of the batter so that they follow his body. */
 void SwingReach_BendLegs(void *arg0) {
-    const f32 *k = &lbl_1_rodata_12F60;
     u8 *child, *parent;
     f32 weightA, weightB;
     Vec177C88 rot;
@@ -981,45 +989,45 @@ void SwingReach_BendLegs(void *arg0) {
     weightA = 1.0f - M2C_FIELD(arg0, f32 *, 0x18);
     weightB = 1.0f - M2C_FIELD(arg0, f32 *, 0x1C);
     if (M2C_FIELD(arg0, u8 *, 0xC)) {
-        Quat_FromAxisAngle(rot, point177C88(axisA, 0.0f, 1.0f, 0.0f, k), 0.08f * M2C_FIELD(arg0, f32 *, 0x10) * weightA);
+        Quat_FromAxisAngle(rot, point177C88(axisA, 0.0f, 1.0f, 0.0f), 0.08f * M2C_FIELD(arg0, f32 *, 0x10) * weightA);
         parent = M2C_FIELD(arg0, u8 **, 8) + 0xE0;
-        Vec_AddSelf(parent + 0xD0, point177C88(shiftA, -M2C_FIELD(arg0, f32 *, 0x10) * M2C_FIELD(arg0, f32 *, 0x18), 0.0f, 0.0f, k));
-        Vec_AddSelf(parent + 0xD0, point177C88(deltaA, 1.2f * -M2C_FIELD(arg0, f32 *, 0x10) * weightA, 0.0f, 0.0f, k));
+        Vec_AddSelf(parent + 0xD0, point177C88(shiftA, -M2C_FIELD(arg0, f32 *, 0x10) * M2C_FIELD(arg0, f32 *, 0x18), 0.0f, 0.0f));
+        Vec_AddSelf(parent + 0xD0, point177C88(deltaA, 1.2f * -M2C_FIELD(arg0, f32 *, 0x10) * weightA, 0.0f, 0.0f));
         Quat_MultiplyBy(parent + 0x90, rot);
         parent = M2C_FIELD(arg0, u8 **, 8) + 0xE0;
         child = M2C_FIELD(arg0, u8 **, 8) + 0x1C0;
         Quat_MultiplyBy(child + 0x90, rot);
-        SwingReach_PlaceNextBone(arg0, parent, child, ((u8 *)lbl_1_bss_8F00) + 0x20);
+        SwingReach_PlaceNextBone(arg0, parent, child, lbl_1_bss_8F00[2].v);
 
-        Quat_FromAxisAngle(rot, point177C88(axisB, 0.0f, 1.0f, 0.0f, k), 0.03f * -M2C_FIELD(arg0, f32 *, 0x10) * weightB);
+        Quat_FromAxisAngle(rot, point177C88(axisB, 0.0f, 1.0f, 0.0f), 0.03f * -M2C_FIELD(arg0, f32 *, 0x10) * weightB);
         parent = M2C_FIELD(arg0, u8 **, 8) + 0x2A0;
-        Vec_AddSelf(parent + 0xD0, point177C88(shiftB, -M2C_FIELD(arg0, f32 *, 0x10) * M2C_FIELD(arg0, f32 *, 0x1C), 0.0f, 0.0f, k));
-        Vec_AddSelf(parent + 0xD0, point177C88(deltaB, 0.3f * -M2C_FIELD(arg0, f32 *, 0x10) * weightB, 0.0f, 0.0f, k));
+        Vec_AddSelf(parent + 0xD0, point177C88(shiftB, -M2C_FIELD(arg0, f32 *, 0x10) * M2C_FIELD(arg0, f32 *, 0x1C), 0.0f, 0.0f));
+        Vec_AddSelf(parent + 0xD0, point177C88(deltaB, 0.3f * -M2C_FIELD(arg0, f32 *, 0x10) * weightB, 0.0f, 0.0f));
         Quat_MultiplyBy(parent + 0x90, rot);
         parent = M2C_FIELD(arg0, u8 **, 8) + 0x2A0;
         child = M2C_FIELD(arg0, u8 **, 8) + 0x380;
         Quat_MultiplyBy(child + 0x90, rot);
-        SwingReach_PlaceNextBone(arg0, parent, child, ((u8 *)lbl_1_bss_8F00) + 0x40);
+        SwingReach_PlaceNextBone(arg0, parent, child, lbl_1_bss_8F00[4].v);
     } else {
-        Quat_FromAxisAngle(rot, point177C88(axisC, 0.0f, 1.0f, 0.0f, k), 0.08f * M2C_FIELD(arg0, f32 *, 0x10) * weightA);
+        Quat_FromAxisAngle(rot, point177C88(axisC, 0.0f, 1.0f, 0.0f), 0.08f * M2C_FIELD(arg0, f32 *, 0x10) * weightA);
         parent = M2C_FIELD(arg0, u8 **, 8) + 0x2A0;
-        Vec_AddSelf(parent + 0xD0, point177C88(shiftC, -M2C_FIELD(arg0, f32 *, 0x10) * M2C_FIELD(arg0, f32 *, 0x18), 0.0f, 0.0f, k));
-        Vec_AddSelf(parent + 0xD0, point177C88(deltaC, 1.2f * -M2C_FIELD(arg0, f32 *, 0x10) * weightA, 0.0f, 0.0f, k));
+        Vec_AddSelf(parent + 0xD0, point177C88(shiftC, -M2C_FIELD(arg0, f32 *, 0x10) * M2C_FIELD(arg0, f32 *, 0x18), 0.0f, 0.0f));
+        Vec_AddSelf(parent + 0xD0, point177C88(deltaC, 1.2f * -M2C_FIELD(arg0, f32 *, 0x10) * weightA, 0.0f, 0.0f));
         Quat_MultiplyBy(parent + 0x90, rot);
         parent = M2C_FIELD(arg0, u8 **, 8) + 0x2A0;
         child = M2C_FIELD(arg0, u8 **, 8) + 0x380;
         Quat_MultiplyBy(child + 0x90, rot);
-        SwingReach_PlaceNextBone(arg0, parent, child, ((u8 *)lbl_1_bss_8F00) + 0x40);
+        SwingReach_PlaceNextBone(arg0, parent, child, lbl_1_bss_8F00[4].v);
 
-        Quat_FromAxisAngle(rot, point177C88(axisD, 0.0f, 1.0f, 0.0f, k), 0.03f * -M2C_FIELD(arg0, f32 *, 0x10) * weightB);
+        Quat_FromAxisAngle(rot, point177C88(axisD, 0.0f, 1.0f, 0.0f), 0.03f * -M2C_FIELD(arg0, f32 *, 0x10) * weightB);
         parent = M2C_FIELD(arg0, u8 **, 8) + 0xE0;
-        Vec_AddSelf(parent + 0xD0, point177C88(shiftD, -M2C_FIELD(arg0, f32 *, 0x10) * M2C_FIELD(arg0, f32 *, 0x1C), 0.0f, 0.0f, k));
-        Vec_AddSelf(parent + 0xD0, point177C88(deltaD, 0.3f * -M2C_FIELD(arg0, f32 *, 0x10) * weightB, 0.0f, 0.0f, k));
+        Vec_AddSelf(parent + 0xD0, point177C88(shiftD, -M2C_FIELD(arg0, f32 *, 0x10) * M2C_FIELD(arg0, f32 *, 0x1C), 0.0f, 0.0f));
+        Vec_AddSelf(parent + 0xD0, point177C88(deltaD, 0.3f * -M2C_FIELD(arg0, f32 *, 0x10) * weightB, 0.0f, 0.0f));
         Quat_MultiplyBy(parent + 0x90, rot);
         parent = M2C_FIELD(arg0, u8 **, 8) + 0xE0;
         child = M2C_FIELD(arg0, u8 **, 8) + 0x1C0;
         Quat_MultiplyBy(child + 0x90, rot);
-        SwingReach_PlaceNextBone(arg0, parent, child, ((u8 *)lbl_1_bss_8F00) + 0x20);
+        SwingReach_PlaceNextBone(arg0, parent, child, lbl_1_bss_8F00[2].v);
     }
     Quat_Destroy(rot, -1);
 }
@@ -1055,8 +1063,16 @@ void *lbl_1_data_26D38[14] = {
 };
 void * lbl_1_data_26D70[4] = { 0, 0, (void *)PoseChange_Destroy, (void *)PoseChange_SetSkeleton };
 void *lbl_1_data_26D80[4] = { 0, 0, (void *)SwingReach_Destroy, (void *)SwingReach_Apply };
-u32 lbl_1_bss_8F00[76];
-/* twelve numbers that no code left in the file reads */
-const f32 lbl_1_rodata_12FA0[12] = {
-    -3.248f, -1.9f, 2.102f, 1.9f, 2.992f, 1.708f, 2.3f, 0.7f, 1.311f, 1.212f, 1.531f, 4.4f
+
+/* The resting place of the 19 bones, from the one that each one hangs from. */
+#pragma cplusplus on
+BonePlace lbl_1_bss_8F00[19] = {
+    BonePlace(0.0f, 0.0f, 0.0f), BonePlace(-3.248f, 0.0f, -1.9f), BonePlace(2.102f, 0.0f, 0.0f),
+    BonePlace(-3.248f, 0.0f, 1.9f), BonePlace(2.102f, 0.0f, 0.0f), BonePlace(2.992f, 0.0f, 0.0f),
+    BonePlace(1.708f, 0.0f, 0.0f), BonePlace(2.3f, 0.0f, -1.9f), BonePlace(0.7f, 0.0f, 0.0f),
+    BonePlace(1.311f, 0.0f, 0.0f), BonePlace(1.212f, 0.0f, 0.0f), BonePlace(1.531f, 0.0f, 0.0f),
+    BonePlace(2.3f, 0.0f, 1.9f), BonePlace(0.7f, 0.0f, 0.0f), BonePlace(1.311f, 0.0f, 0.0f),
+    BonePlace(1.212f, 0.0f, 0.0f), BonePlace(1.531f, 0.0f, 0.0f), BonePlace(4.4f, 0.0f, 0.0f),
+    BonePlace(0.0f, 0.0f, 0.0f),
 };
+#pragma cplusplus reset

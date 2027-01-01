@@ -1,4 +1,4 @@
-/* Functions from 0x001EFBD0 to 0x001F170C of ovl_main. */
+/* Functions from 0x001EFFEC to 0x001F170C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"
@@ -32,63 +32,18 @@ extern s32 SuccessWindow_GetButtonPicture();
 extern u8 *gGameState;
 extern s32 lbl_1_data_52AE8[][6];
 extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
-#pragma cplusplus on
-struct L1EFCA8_Ent { u8 pad[0x14]; u8 r; u8 g; u8 b; u8 pad2[0x1C - 0x17]; };
-struct L1EFCA8_List { u8 pad[0x16]; u16 count; L1EFCA8_Ent *ents; };
-#pragma cplusplus reset
 typedef struct LayoutEntry { s32 id; f32 x; f32 y; } LayoutEntry;
 extern void *Label_Add(void *, s32, u16);
 extern s32 SuccessWindow_FadeShade(s32, void *, s32, s32, f32);
 extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 
 #pragma cplusplus on
-
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 #pragma dont_inline on
 
 extern "C" void Picture_SetAlpha(void *, s32);
-#pragma fp_contract off
-
-#pragma fp_contract reset
-
-#pragma dont_inline off
-
-#pragma dont_inline reset
-#pragma cplusplus on
-#pragma dont_inline on
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-#pragma dont_inline reset
-#pragma cplusplus reset
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-#pragma cplusplus on
-#pragma dont_inline on
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline reset
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -100,108 +55,18 @@ extern "C" void Picture_SetAlpha(void *, s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-#pragma use_lmw_stmw on
-
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw on
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
 
-#pragma inline_depth(0)
-
-#pragma inline_depth reset
-
-#pragma cplusplus on
-#pragma fp_contract off
-
-#pragma fp_contract reset
 #pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma auto_inline off
-
-#pragma auto_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma cplusplus reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
 
 #pragma dont_inline reset
 
 s32 SuccessMate_IsUsed(u8 *arg0);
 
-#pragma dont_inline on
-
-#pragma dont_inline reset
 extern u8 lbl_1_bss_BA58[];
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
 
 extern void FileList_Load(void*);
 
@@ -233,10 +98,6 @@ extern "C" void *ShortBag_Create(void *arg0);
 
 #pragma cplusplus reset
 
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 void ShortBag_GetEnd(void *, void *);
 void ShortBag_GetFirst(void *, void *);
 
@@ -256,37 +117,7 @@ namespace q1E6D1C { extern "C" struct G1E6D1C lbl_1_bss_BA58; }
 
 #pragma dont_inline on
 
-#pragma dont_inline off
-
-#pragma dont_inline on
-
-#pragma function_align 4
-
-#pragma function_align reset
-
-#pragma dont_inline on
-
-#pragma opt_lifetimes off
-
-#pragma opt_lifetimes reset
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 extern void *SuccessWindow_Destroy(void*, int);
-
-#pragma cplusplus on
-#pragma opt_lifetimes off
-
-#pragma opt_lifetimes reset
-#pragma cplusplus reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
 
 #pragma cplusplus on
 
@@ -301,42 +132,18 @@ extern "C" {
 
 #pragma cplusplus on
 
-#pragma function_align 4
-
-#pragma function_align reset
-
 extern "C" void SuccessWindow_SetupShade(void *, void *, s32, s32);
-
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-#pragma opt_lifetimes off
-
-#pragma opt_lifetimes reset
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
 
 #pragma opt_propagation on
 #pragma opt_common_subs on
 
 #pragma cplusplus reset
-#pragma cplusplus on
-#pragma opt_lifetimes off
-
-#pragma opt_lifetimes reset
-#pragma cplusplus reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
 
 #pragma cplusplus on
 extern "C" void SuccessWindow_DrawButton(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 #pragma cplusplus reset
 
-#pragma fp_contract off
-
-#pragma fp_contract reset
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -350,122 +157,11 @@ extern "C" s32 Text_CountLetters(const u16 *entries);
 
 #pragma cplusplus on
 extern "C" s32 Text_CountLetters(const u16 *);
-#pragma opt_propagation off
-
-#pragma opt_propagation reset
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-
-const u8 sBlinkColor[4][3] = { { 0x80, 0, 0 }, { 0, 0x80, 0 }, { 0, 0, 0x80 }, { 0, 0, 0 } };
-
-/* Sets the starting colour and the speed of a group of blinking parts, taking the colour from a picture. */
-extern "C" void SuccessBlinkWindow_SetBlinkGroup(u8 *arg0, s32 file, s32 arg2, void *arg3, s32 offset, s32 arg5, u8 arg6) {
-    if (arg2 < 4) {
-        Obj1F01B0 *p = (Obj1F01B0 *)Picture_AddEmpty(arg3);
-        L1EFCA8_List *list;
-        u8 *dst;
-        Picture_Load(p, file, offset);
-        Picture_SetPaletteOffset(p, arg5);
-        list = (L1EFCA8_List *)Picture_GetData(p);
-        dst = arg0 + arg2 * 12;
-        *(f32 *)(dst + 0xB8) = 3.1415927f;
-        dst[0xC0] = list->ents[0].r;
-        dst[0xC1] = list->ents[0].g;
-        dst[0xC2] = list->ents[0].b;
-        dst[0xC3] = arg6;
-        if (p != 0) {
-            delete p;
-        }
-    }
-}
-
-#pragma cplusplus on
-/* Stops the colour change of a part and gives it back its own colour. */
-extern "C" void SuccessBlinkWindow_StopBlink(L1EFCA8_Obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg2 < 4) {
-        L1EFCA8_List *list;
-                struct Row { u8 r, g, b, a[9]; } *src;
-        s32 i;
-        arg0->vf44(arg1, 0);
-        list = (L1EFCA8_List *)Picture_GetData((void *)arg3);
-        src = (Row *)((u8 *)arg0 + 0xC0) + arg2;
-        for (i = 0; i < list->count; i++) {
-            list->ents[i].r = src->r;
-            list->ents[i].g = src->g;
-            list->ents[i].b = src->b;
-        }
-    }
-}
-#pragma cplusplus reset
-/* Turns the colour change of a part on or off. */
-extern "C" void SuccessBlinkWindow_SetBlinkOn(u8 *arg0, int idx, u8 val) {
-    *(u8 *)(arg0 + (idx << 3) + 0x5E) = val;
-}
-
-/* Tells whether a part is changing colour. */
-extern "C" u8 SuccessBlinkWindow_IsBlinkOn(u8 *arg0, int idx) {
-    return *(u8 *)(arg0 + (idx << 3) + 0x5E);
-}
-
-/* Makes a part of the screen change colour with a group. */
-extern "C" void SuccessBlinkWindow_StartBlink(u8 *arg0, int idx, s32 a, u8 b, u8 c) {
-    u8 *p;
-    if (idx >= 12) {
-        return;
-    }
-    p = arg0 + (idx << 3);
-    p[0x5E] = 1;
-    *(s32 *)(p + 0x58) = a;
-    p[0x5C] = b;
-    p[0x5D] = c;
-}
-
-#pragma cplusplus on
-#pragma fp_contract off
-/* Moves the colour of the blinking parts between their own colour and the highlight, like a wave. */
-extern "C" void SuccessBlinkWindow_UpdateBlinks(void *arg0) {
-    typedef struct { void *sprite; u8 group; u8 color; u8 on; u8 pad; } Slot;
-    typedef struct { f32 phase; f32 wave; u8 r, g, b, speed; } Group;
-    typedef struct { u8 pad00[0x58]; Slot slots[12]; Group groups[4]; u8 timer; } Obj;
-    Obj *p = (Obj *)arg0;
-    s32 i;
-
-    p->timer++;
-    if (p->timer & 3) {
-        return;
-    }
-    for (i = 0; i < 4; i++) {
-        Group *group = &p->groups[i];
-        if (group->speed != 0) {
-            group->phase -= 3.1415927f / group->speed;
-            if (group->phase <= 0.0f) {
-                group->phase = 3.1415927f;
-            }
-            group->wave = ((f32 (*)(f32))Math_SinFloat)(group->phase);
-        }
-    }
-    for (i = 0; i < 12; i++) {
-        Slot *slot = &p->slots[i];
-        if (slot->on != 0) {
-            Group *group = &p->groups[slot->group];
-            s32 r = group->r + group->wave * (sBlinkColor[slot->color][0] - group->r);
-            s32 g = group->g + group->wave * (sBlinkColor[slot->color][1] - group->g);
-            s32 b = group->b + group->wave * (sBlinkColor[slot->color][2] - group->b);
-            L1EFCA8_List *list = (L1EFCA8_List *)Picture_GetData(slot->sprite);
-            s32 j;
-            for (j = 0; j < list->count; j++) {
-                list->ents[j].r = r;
-                list->ents[j].g = g;
-                list->ents[j].b = b;
-            }
-        }
-    }
-}
-#pragma fp_contract reset
-#pragma cplusplus reset
 
 /* Prepares the base of a Success window: cursor and four slides. */
 void *SuccessWindow_Create(void *arg0) {
@@ -683,7 +379,6 @@ extern int fn_1_1F1700(void);
 extern void fn_1_1F1708(void);
 extern void fn_1_32EB0(void *);
 
-const f32 lbl_1_rodata_18480[2] = { 176.0f, -0.0f };
 
 /* Changes some sides of the area where a picture is visible. */
 void Picture_SetClipSides(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -713,13 +408,11 @@ void Math_CopyRect(f32 *__restrict arg0, f32 *__restrict arg1) {
     arg0[3] = arg1[3];
 }
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
-extern const f32 lbl_1_rodata_18490;
 extern void Quad_SetRect(void *, void *);
 extern void Quad_SetCornerColor(void *, s32, void *);
 extern void Color_Copy(f32 *, f32 *);
 extern void *Color_SetAlpha(void *, f32);
 
-const f32 lbl_1_rodata_18490 = 0.0f;
 
 /* Prepares a black sheet of a given size, invisible at first, to darken what is behind. */
 void SuccessWindow_SetupShade(void *arg0, void *arg1, s32 w, s32 h) {
