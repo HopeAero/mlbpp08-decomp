@@ -85,7 +85,7 @@ extern s32 Scene_AreFilesLoaded(void*);
 extern void Scene_AddFile(void *, s32);
 extern s32 Scene_IsFileLoaded(void *, u32);
 extern void StadiumPicture_Show(void *, s32, s32);
-extern u32 lbl_1_data_169358[];
+extern u32 lbl_1_data_169358[38];
 void Scene_SetFiles(void *, void *, s32);
 
 #pragma dont_inline on
@@ -771,9 +771,8 @@ extern "C" void *Scene_GetManager(void);
 extern "C" void Scene_AddFile(void *, s32);
 extern "C" s32 Scene_AreFilesLoaded(void *);
 extern "C" s32 Scene_IsFileLoaded(void *, u32);
-extern "C" u32 lbl_1_data_169358[];
 
-static u32 s_ids75[38] = {0x0, 0x8E3, 0x8E4, 0x8E5, 0x8E6, 0x8E7, 0x8E8, 0x8E9, 0x8EA, 0x8EB, 0x8EC, 0x8ED, 0x8EE, 0x8EF, 0x8F0, 0x8F1, 0x8F2, 0x8F3, 0x904, 0x8F4, 0x8F5, 0x8F6, 0x8F7, 0x8F8, 0x8F9, 0x8FA, 0x8FB, 0x8FC, 0x8FD, 0x8FE, 0x8FF, 0x900, 0x901, 0x902, 0x903, 0xF6B, 0xF6C, 0xFA6};
+u32 lbl_1_data_169358[38] = {0x0, 0x8E3, 0x8E4, 0x8E5, 0x8E6, 0x8E7, 0x8E8, 0x8E9, 0x8EA, 0x8EB, 0x8EC, 0x8ED, 0x8EE, 0x8EF, 0x8F0, 0x8F1, 0x8F2, 0x8F3, 0x904, 0x8F4, 0x8F5, 0x8F6, 0x8F7, 0x8F8, 0x8F9, 0x8FA, 0x8FB, 0x8FC, 0x8FD, 0x8FE, 0x8FF, 0x900, 0x901, 0x902, 0x903, 0xF6B, 0xF6C, 0xFA6};
 u32 lbl_1_data_1693F0[6] = {0x400000D4, 0x400000DC, 0x400000E8, 0x400000D8, 0x400000E0, 0x0};
 u32 s_frm75[2] = {0x40001580, 0x400015C8};
 u32 lbl_1_data_169410[38] = {0x0, 0x40017460, 0x4001F6C0, 0x40027920, 0x4002FB80, 0x40037DE0, 0x40040040, 0x400482A0, 0x40050500, 0x40058760, 0x400609C0, 0x40068C20, 0x40070E80, 0x400790E0, 0x40081340, 0x400895A0, 0x40091800, 0x40099A60, 0x400A1CC0, 0x400A9F20, 0x400B2180, 0x400BA3E0, 0x400C2640, 0x400CA8A0, 0x400D2B00, 0x400DAD60, 0x400E2FC0, 0x400EB220, 0x400F3480, 0x400FB6E0, 0x40103940, 0x4010BBA0, 0x40113E00, 0x4011C060, 0x401242C0, 0x4012C520, 0x40134780, 0x4013C9E0};
@@ -887,12 +886,12 @@ extern "C" void StadiumSelectMenu_Update(void *arg0) {
         if (Scene_AreFilesLoaded(Scene_GetManager()) != 0) {
             s32 i;
             for (i = o->n2a04; i < 0x24; i++) {
-                if (Scene_IsFileLoaded(Scene_GetManager(), s_ids75[o->n2a04 + 1]) != 0) {
+                if (Scene_IsFileLoaded(Scene_GetManager(), lbl_1_data_169358[o->n2a04 + 1]) != 0) {
                     o->n2a04++;
                 } else {
                     void *m = Scene_GetManager();
                     s32 k = o->n2a04 + 1;
-                    Scene_AddFile(m, s_ids75[k]);
+                    Scene_AddFile(m, lbl_1_data_169358[k]);
                     ((bool *)self)[o->n2a04 + 0x2942] = true;
                     break;
                 }
@@ -934,7 +933,6 @@ extern "C" void *Scene_GetManager(void);
 extern "C" void Scene_AddFile(void *, s32);
 extern "C" s32 Scene_AreFilesLoaded(void *);
 extern "C" s32 Scene_IsFileLoaded(void *, u32);
-extern "C" u32 lbl_1_data_169358[];
 
 extern "C" void Screen_AddHelpButton(void *, s32, s32);
 extern "C" s32 Screen_GetLayer(void *, s32);
@@ -1058,6 +1056,7 @@ extern "C" void StadiumSelectMenu_BuildParts(void *arg0) {
 
 #pragma cplusplus on
 /* Shows the pictures of the stadium under the cursor before a match. */
+#pragma pool_data off
 extern "C" void StadiumSelectMenu_ShowStadium(void *arg0, s32 arg1, s32 arg2) {
     u8 *self = (u8 *)arg0;
     if ((*(bool *)(self + 0x2940) = (Scene_AreFilesLoaded(Scene_GetManager()) == 0)) && arg2 == 0) {
@@ -1074,6 +1073,7 @@ extern "C" void StadiumSelectMenu_ShowStadium(void *arg0, s32 arg1, s32 arg2) {
         }
     }
 }
+#pragma pool_data reset
 #pragma cplusplus reset
 
 void * lbl_1_data_169668[56] = {

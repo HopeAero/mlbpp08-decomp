@@ -463,7 +463,7 @@ extern "C" {        void LeagueMainMenu_SetStep(void *, s32);    void Scene_Save
 s32 lbl_1_data_129F70[5] = { 1073743064, 1073743136, 1073743208, 1073743280, 1073743352 };
 s32 lbl_1_data_129F84[5] = { 1073746088, 1073746092, 1073746096, 1073746100, 1073746104 };
 s32 lbl_1_data_129F98[3] = { 1073884220, 1073746064, 1073746072 };
-static s32 rightPos_396D2C = 1073746076;
+s32 lbl_1_data_129FA4 = 1073746076;
 s32 lbl_1_data_129FA8 = 1073746080;
 s32 rowPos_396D2C[3] = { 1073746168, 1073746172, 1073746176 };
 s32 shadePos_396D2C = 1073746388;
@@ -1029,6 +1029,7 @@ void LeagueMainMenu_SetDayNumber(u8 *arg0, s32 arg1) {
     NumberText_SetValue((void *)(*(s32 *)(arg0 + 0x2BE4)), arg1, 1, 0);
 }
 
+#pragma pool_data off
 void LeagueMainMenu_BuildMatchList(u8 *arg0) {
     extern void *LeagueMatchList_New(void);
     extern void Pane_SetPos(void *, void *);
@@ -1039,6 +1040,7 @@ void LeagueMainMenu_BuildMatchList(u8 *arg0) {
     SeasonLayout_GetPicturePosition(v, 0x93E, lbl_1_data_129FA4);
     Pane_SetPos(((LeagueMainMenu *)arg0)->leagueMatchList, v);
 }
+#pragma pool_data reset
 
 #pragma cplusplus on
 extern "C" void LeagueMainMenu_BuildMatchCards(void *arg) {
@@ -1071,7 +1073,7 @@ extern "C" void LeagueMainMenu_GetMatchPosition(void *arg0, s32 arg1, void *arg2
     if (arg1 < LeagueMainMenu_GetFirstItem(arg0, 1) || arg1 > LeagueMainMenu_GetLastItem(arg0, 1)) return;
     SeasonLayout_GetPicturePosition(a, 0x93e, shadePos_396D2C);
     SeasonLayout_GetPicturePosition(b, 0x93e, rowPos_396D2C[arg1]);
-    SeasonLayout_GetPicturePosition(c, 0x93e, rightPos_396D2C);
+    SeasonLayout_GetPicturePosition(c, 0x93e, lbl_1_data_129FA4);
     Vec_Add(d, c, b);
     Vec_Add(e, d, a);
     Math_CopyVec4_F118(arg2, e);

@@ -110,7 +110,6 @@ extern void Stadium_Show(void *);
 extern void Stadium_SetVideoBoardParent(void *);
 extern void Stadium_GetOnDeckSpot(s32);
 typedef struct { f32 x, y; } Vec2f702290;
-extern f32 lbl_1_rodata_45AD0;
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -561,8 +560,8 @@ Vec2f702290 Ballpark_GetDugoutSpot(void *arg0) {
         p = ((Vec2f702290 *(*)(void *))Stadium_GetDugoutSpot)(p);
         return *p;
     }
-    r.y = lbl_1_rodata_45AD0;
-    r.x = lbl_1_rodata_45AD0;
+    r.y = 0.0f;
+    r.x = 0.0f;
     return r;
 }
 

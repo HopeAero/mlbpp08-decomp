@@ -302,7 +302,6 @@ extern void SlideGroup_AddFullScreen(void *, void *);
 extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 typedef struct { f32 x, y; } Pair766;
 extern Pair766 lbl_1_data_16A2A8[];
-extern const f32 lbl_1_rodata_4D5F8;
 
 #pragma cplusplus on
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -3381,13 +3380,13 @@ f32 fn_1_7664D4(u8 *arg0) {
 /* Tells how far to the right the city of a club is on the map of the team choice. */
 f32 TeamSelectMenu_GetClubMapX(void *arg0, s32 arg1) {
     s32 i = arg1 - 1;
-    return lbl_1_data_16A2A8[i].x - lbl_1_rodata_4D5F8;
+    return lbl_1_data_16A2A8[i].x - 256.0f;
 }
 
 /* Tells how high the city of a club is on the map of the team choice. */
 f32 TeamSelectMenu_GetClubMapY(void *arg0, s32 arg1) {
     s32 i = arg1 - 1;
-    return -(lbl_1_data_16A2A8[i].y - lbl_1_rodata_4D5F8);
+    return -(lbl_1_data_16A2A8[i].y - 256.0f);
 }
 
 void *TeamSelectMenu_Destroy(Screen7606 *self, s32 kind);

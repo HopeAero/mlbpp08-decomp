@@ -61,7 +61,7 @@ extern void League_SetStandingsEntry(s32, s32, s32);
 
 /* Index of the first of the four records whose counter has run out, or -1. */
 
-extern u8 lbl_1_data_12C420[8];
+extern s32 lbl_1_data_12C420[8];
 extern u8 lbl_1_data_12C428[48];
 extern void LeagueScheduleMenu_ShowDay(void *, s32);
 extern void LeagueScheduleMenu_RefreshArrows(void *);
@@ -803,10 +803,11 @@ extern "C" void LeagueScheduleMenu_ShowMessage(void *);
 extern "C" void *AnimatedSprite_New(void *, void *);
 extern "C" void fn_1_21CC4(void *, f32);
 
+#pragma pool_data off
 void LeagueScheduleMenu_BuildCursor(void *arg0) {
     u8 *self = (u8 *)arg0;
     f32 *c = (f32 *)((u8 *)lbl_1_rodata_284D8);
-    s32 *d = (s32 *)lbl_1_data_12C420;
+    s32 *d = (s32 *)((u8 *)lbl_1_data_12C420);
     void *h = (void *)Screen_GetLayer((void *)arg0, 0xC);
     *(void **)(self + 0x2BBC) = CursorFrame_New(h, 0);
     Pane_SetRoot(*(void **)(self + 0x2BBC), 0);
@@ -819,6 +820,7 @@ void LeagueScheduleMenu_BuildCursor(void *arg0) {
     *(void **)(self + 0x2BC4) = Picture_AddFromFile(h, 0xA98, d[0x11C / 4], 0);
     Pane_SetRoot(*(void **)(self + 0x2BC4), 0);
 }
+#pragma pool_data reset
 
 #pragma cplusplus on
 extern "C" void LeagueScheduleMenu_PlaceCursor(void *p) {
@@ -897,9 +899,10 @@ s32 LeagueScheduleMenu_GetCursorSlot(u8 *arg0, s32 arg1) {
 
 u8 League_GetDayCount(void *);
 #pragma use_lmw_stmw on
+#pragma pool_data off
 void LeagueScheduleMenu_BuildButtons(void *arg0) {
     u8 buf[0x10] __attribute__((aligned(16)));
-    s32 *a = (s32 *)lbl_1_data_12C420;
+    s32 *a = (s32 *)((u8 *)lbl_1_data_12C420);
     u8 *p = arg0;
     s32 *b = (s32 *)lbl_1_data_12C428;
     s32 i;
@@ -914,9 +917,11 @@ void LeagueScheduleMenu_BuildButtons(void *arg0) {
         b++;
     }
 }
+#pragma pool_data reset
 
+#pragma pool_data off
 void LeagueScheduleMenu_BuildHeading(void *p) {
-    s32 *t = (s32 *)lbl_1_data_12C420;
+    s32 *t = (s32 *)((u8 *)lbl_1_data_12C420);
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     void *h = (void *)Screen_GetLayer((void *)p, 0xC);
@@ -936,6 +941,7 @@ void LeagueScheduleMenu_BuildHeading(void *p) {
         NumberText_SetValue((void *)(*(s32 *)(arg0 + 0x2C14)), League_GetDay() + 1, 1, 0);
     }
 }
+#pragma pool_data reset
 
 #pragma cplusplus on
 class Obj3AA194 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(f32, f32, s32); virtual void vf14(); virtual void vf18(s32); };
@@ -949,14 +955,14 @@ s32 LeagueScheduleMenu_IsSliding(void *);
 #pragma dont_inline on
 #pragma ppc_iro_level 1
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec3A9984;
-static s32 h_3A9984[8] = { 0x40022c84, 0x40000640, 0x40000924, 0x40000928, 0x40022c3c, 0x40022bf4, 0x40000920, 0x4000092c };
+s32 lbl_1_data_12C420[8] = { 0x40022c84, 0x40000640, 0x40000924, 0x40000928, 0x40022c3c, 0x40022bf4, 0x40000920, 0x4000092c };
 static s32 p20 = 0x40000954;
 static s32 p24 = 0x40000958;
 static s32 p28 = 0x40000490;
 static s32 p2c = 0x40000930;
 static s32 p30 = 0x40000b00;
 static s32 p34 = 0x40000b48;
-static s32 t38_3A9984[2][8] = { { 0x0, 0x0, 0x0, 0x1, 0x1, 0x1, 0x4, 0x5 }, { 0x8, 0x8, 0x8, 0x9, 0x9, 0x9, 0x4, 0x5 } };
+s32 lbl_1_data_12C458[2][8] = { { 0x0, 0x0, 0x0, 0x1, 0x1, 0x1, 0x4, 0x5 }, { 0x8, 0x8, 0x8, 0x9, 0x9, 0x9, 0x4, 0x5 } };
 static s32 t78_3A9984[2][8] = { { 0x40000934, 0x40000938, 0x4000093c, 0x40000948, 0x4000094c, 0x40000950, 0x40000940, 0x40000944 }, { 0x4000099c, 0x400009a0, 0x400009a4, 0x400009a8, 0x400009ac, 0x400009b0, 0x40000940, 0x40000944 } };
 static s32 tB8_3A9984[4] = { 0x6, 0x8, 0x7, 0x9 };
 static s32 tC8_3A9984[4] = { 0x40000b98, 0x40000b50, 0x40000be0, 0x40000c28 };
@@ -1047,7 +1053,7 @@ extern "C" void LeagueScheduleMenu_BuildRows(void *self_) {
     }
     for (i = 0; i < 8; i++) {
         Vec3A9984 v;
-        void *h = Screen_CreateButtonIcon(res, t38_3A9984[((Self3A9984 *)self)->sel][i]);
+        void *h = Screen_CreateButtonIcon(res, lbl_1_data_12C458[((Self3A9984 *)self)->sel][i]);
             ((Self3A9984 *)self)->a[i] = h;
         Pane_SetRoot(h, 0);
         SeasonLayout_GetPicturePosition(&v, 0xA98, t78_3A9984[((Self3A9984 *)self)->sel][i]);
@@ -1109,9 +1115,9 @@ void LeagueScheduleMenu_SetStep(void* arg0, int arg1) { *(s32*)((u8*)arg0 + 0x2B
 
 #pragma cplusplus on
 #pragma opt_propagation off
+#pragma pool_data off
 void LeagueScheduleMenu_RefreshArrows(void * self_) {
     u8 * self = (u8 *)self_;
-    extern u8 lbl_1_data_12C458[];
     s32 a;
     s32 b;
 
@@ -1119,7 +1125,7 @@ void LeagueScheduleMenu_RefreshArrows(void * self_) {
     b = (a > ((s32 (*)(void *, s32))LeagueScheduleMenu_GetFirstItem)(self, 1));
     SH3A9D4C(0x2D40, b);
     for (s32 i = 0; i < 8; i++) {
-        s32 k = ((s32 (*)[8])lbl_1_data_12C458)[*(s32 *)(self + 0x2BA8)][i];
+        s32 k = ((s32 (*)[8])((u8 *)lbl_1_data_12C458))[*(s32 *)(self + 0x2BA8)][i];
         if (k == 0 || k == 8) {
             ((S3A9D4C *)self)->arr[i]->show(b);
         }
@@ -1134,7 +1140,7 @@ void LeagueScheduleMenu_RefreshArrows(void * self_) {
     b = (((s32 (*)(void *, s32))LeagueScheduleMenu_GetLastItem)(self, 1) > a);
     SH3A9D4C(0x2D44, b);
     for (s32 i = 0; i < 8; i++) {
-        s32 k = ((s32 (*)[8])lbl_1_data_12C458)[*(s32 *)(self + 0x2BA8)][i];
+        s32 k = ((s32 (*)[8])((u8 *)lbl_1_data_12C458))[*(s32 *)(self + 0x2BA8)][i];
         if (k == 1 || k == 9) {
             ((S3A9D4C *)self)->arr[i]->show(b);
         }
@@ -1147,6 +1153,7 @@ void LeagueScheduleMenu_RefreshArrows(void * self_) {
         SH3A9D4C(0x2C04, b);
     }
 }
+#pragma pool_data reset
 #pragma opt_propagation reset
 #pragma cplusplus reset
 

@@ -635,7 +635,6 @@ extern void Fade_SetFrames(s32);
 extern s32 Fade_StartTo(f32);
 extern s32 Fade_StartUncover(void);
 extern void *lbl_1_data_49010[];
-extern const f32 lbl_1_rodata_17D98;
 
 extern void *SuccessSaveMenu_Create(void *, s32);
 
@@ -658,9 +657,9 @@ void *SuccessSaveMenu_Create(void *arg, s32 side) {
     *(s32 *)(obj + 0x2CA8) = 0;
     *(s32 *)(obj + 0x2CAC) = 0;
     *(s32 *)(obj + 0x2CB0) = 0;
-    if (lbl_1_rodata_17D98 != Fade_GetOpacity()) {
+    if (0.0f != Fade_GetOpacity()) {
         Fade_SetFrames(30);
-        Fade_StartTo(lbl_1_rodata_17D98);
+        Fade_StartTo(0.0f);
         Fade_StartUncover();
     }
     ListCursor_InitLine(obj + 0x2948, 3, 1, 0);

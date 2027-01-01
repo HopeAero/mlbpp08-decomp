@@ -22,7 +22,6 @@ public:
 };
 extern "C" void *Label_Add(void *, s32, s32);
 extern "C" u32 lbl_1_rodata_14CE8;
-extern "C" f32 lbl_1_rodata_2FB58[4];
 #pragma cplusplus reset
 static inline int Q4E4CFC_AtEnd(const Q4E4CFC_It *it, u8 *cont, u32 size) {
     return it->cont == cont && it->idx == size;
@@ -197,7 +196,7 @@ extern "C" V4E2230 *PlayerPlateName_New(void *arg0, s32 arg1) {
     if (obj != 0) {
         Pane_Create(obj);
         *(u32 **)obj = ((u32 *)lbl_1_data_141540);
-        f32 z = lbl_1_rodata_2FB58[0];
+        f32 z = 0.0f;
         obj->unkDC = arg1;
         obj->child = 0;
         obj->unkE4 = z;

@@ -163,7 +163,7 @@ extern s32 Season_GetYear();
 extern s32 Season_GetYearIndex(void);
 extern s32 Schedule_HasGame(void *);
 extern void *Schedule_GetSlot(void *, s32);
-extern const u32 lbl_1_rodata_3EF20[];
+extern const u32 lbl_1_rodata_3EF20[3];
 extern s32 StandingsRow_GetTeam(void *);
 extern s32 Season_CountDivisionTeams(void *, s32);
 typedef struct L5D0D0_Node L5D0D0_Node;
@@ -983,8 +983,8 @@ class S614BFC { public: virtual void v0(); virtual void v1(); virtual void v2();
     u8 m7FC;
 };
 struct Id614BFC { u32 a[4]; } __attribute__((aligned(16)));
-static const u32 counts614BFC[3] = { 4, 2, 1 };
-static const u32 starts614BFC[3] = { 0, 4, 6 };
+const u32 lbl_1_rodata_3EF20[3] = { 4, 2, 1 };
+const u32 lbl_1_rodata_3EF2C[3] = { 0, 4, 6 };
 class L615Obj;
 extern "C" {
 extern void *Bracket_Create(void *);
@@ -996,7 +996,6 @@ extern void BracketScreen_PlaceTeams(void *);
 extern void BracketScreen_ShowSeries(u8 *);
 extern void BracketScreen_SetDate(L615Obj *);
 extern u32 lbl_1_data_1553E8[];
-extern const u32 lbl_1_rodata_3EF20[];
 extern s32 lbl_1_data_1553F0[3][4];
 }
 #pragma dont_inline on
@@ -1031,7 +1030,7 @@ extern "C" void BracketScreen_Build(S614BFC *self, void *arg1) {
         Node_SetChildrenDrawPass(self->m7F0, 8);
         BracketDatePanel_ShowValue(self->m7F0, self->v8());
     for (i = 0; i < 3; i++) {
-        for (j = 0; j < counts614BFC[i]; j++) {
+        for (j = 0; j < lbl_1_rodata_3EF20[i]; j++) {
             Id614BFC id;
             q = (V614BFC *)GameScoreLine_New(arg1);
             self->m7BC[i][j] = q;
@@ -1301,6 +1300,7 @@ void BracketScreen_WaitSimulation(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 /* Shows at once on the bracket the results of today's matches. */
+#pragma pool_data off
 void BracketScreen_ShowTodayResults(u8 *arg0) {
     u32 id;
     u32 i;
@@ -1318,16 +1318,17 @@ void BracketScreen_ShowTodayResults(u8 *arg0) {
         }
     }
 }
+#pragma pool_data reset
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 #pragma push
 #pragma use_lmw_stmw on
 struct R6156D4 { s32 a; s32 b; s32 c; s32 d; s32 e; s32 f; s32 g; };
 /* Shows on the bracket the result of one of today's matches and, if the series is over, who goes on. */
+#pragma pool_data off
 int BracketScreen_ShowGameResult(void *self_, s32 team) {
     void TeamSeriesMap_Find(void *arg0, void *arg1, void *arg2);
     int BracketMoveList_Push(void *arg0);
-    extern const u32 lbl_1_rodata_3EF2C[];
     s32 h;
     u8 *self = (u8 *)self_;
     s32 it;
@@ -1364,6 +1365,7 @@ int BracketScreen_ShowGameResult(void *self_, s32 team) {
     BracketLines_BlinkWinner(self, Schedule_GetLoserTeam(h));
     }
 }
+#pragma pool_data reset
 #pragma pop
 
 int BracketMoveList_Push(void *arg0) {
@@ -1523,6 +1525,7 @@ void BracketScreen_BeginDay(u8 *arg0) {
 
 extern void BracketScreen_FillBoxes(void *);
 /* Shows the boxes of today's games of the round. */
+#pragma pool_data off
 void BracketScreen_ShowBoxes(void *arg0) {
     u32 i;
     struct {
@@ -1536,6 +1539,7 @@ void BracketScreen_ShowBoxes(void *arg0) {
         GameScoreLine_Reset(s->arr[s->idx][i], 0);
     }
 }
+#pragma pool_data reset
 
 extern void BracketScreen_RefreshSeries(u8 *arg0);
 extern void BracketScreen_ShowWins(u8 *arg0);
@@ -1737,10 +1741,10 @@ void BracketScreen_FillBoxes(void * self_) {
     u32 id = Season_GetToday();
     u32 i;
     self->finished = 1;
-    for (i = 0; i < counts614BFC[self->round]; i++) {
+    for (i = 0; i < lbl_1_rodata_3EF20[self->round]; i++) {
         void *p = Schedule_GetSlot((void *)id, i);
         void *q = self->boxes[self->round][i];
-        s32 n = i + starts614BFC[self->round];
+        s32 n = i + lbl_1_rodata_3EF2C[self->round];
         if (Schedule_HasGame(p) != 0) {
             if (((s32 (*)(u8 *, s32, s32))Bracket_IsTeamOnTop)((u8 *)self->marks, n, Schedule_GetGameTeam(p, 0)) == 0) {
                 ((void (*)(void *, int, int))Bracket_SetSwapped)(self->marks, n, 1);
@@ -1789,11 +1793,12 @@ void BracketScreen_RefreshSeries(u8 *arg0) {
     }
 }
 
-extern const u32 lbl_1_rodata_3EF2C[];
 void TeamSeriesMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 /* Puts in the bracket the teams of the series of the present round. */
+#pragma pool_data off
+#pragma pool_data off
 void BracketScreen_PlaceTeams(void *self) {
     u8 *arg0 = self;
     u32 i;
@@ -1827,6 +1832,8 @@ void BracketScreen_PlaceTeams(void *self) {
         TeamSeriesMap_Insert(&out2, arg0 + 0x784, &v2, &key);
     }
 }
+#pragma pool_data reset
+#pragma pool_data reset
 
 /* Hides in the bracket the series still open and shows those already decided. */
 void BracketScreen_ShowOpenSeries(u8 *arg0) {

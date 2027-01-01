@@ -91,7 +91,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 #pragma cplusplus reset
 extern f32 lbl_1_rodata_261A8[3];
 extern s32 RecordedCamera_SetFrame(void *, s32, s32);
-extern f32 lbl_1_rodata_261AC;
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
@@ -1163,7 +1162,7 @@ s32 RecordedCamera_Start(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, s32 *, 0x44) = 0;
         RecordedCamera_SetFrame(arg0, arg1, 0);
         a = lbl_1_rodata_261A8[0];
-        b = lbl_1_rodata_261AC;
+        b = 1.0f;
         v[0] = a;
         v[1] = a;
         v[2] = a;

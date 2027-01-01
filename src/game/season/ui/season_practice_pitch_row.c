@@ -193,7 +193,7 @@ extern u32 lbl_1_data_1605B0;
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
-static s32 a6A8430 = 0x400ECEA0;
+s32 lbl_1_data_1604F8 = 0x400ECEA0;
 s32 lbl_1_data_1604FC[29] = { 0x0, 0x0, 0x400ED7B0, 0x400ED768, 0x400ED690, 0x400ED720, 0x400ED378, 0x400ED330, 0x400ED2E8, 0x400ED2A0, 0x400ED138, 0x400ED0F0, 0x400ED5B8, 0x400ED570, 0x400ED498, 0x400ED450, 0x400ED4E0, 0x400ED408, 0x400ED528, 0x400ED3C0, 0x400ED210, 0x400ED180, 0x400ED1C8, 0x400ED6D8, 0x400ED648, 0x400ED600, 0x400ED0A8, 0x400ED0A8, 0x400ED0A8 };
 s32 lbl_1_data_160570[13] = { 0x0, 0x400EDCEC, 0x400EDC14, 0x400EDBCC, 0x400EDB84, 0x400EDB3C, 0x400EDAF4, 0x400EDCEC, 0x400EDDC4, 0x400EDD7C, 0x400EDD34, 0x400EDCA4, 0x400EDC5C };
 s32 lbl_1_data_1605A4 = 0x400EC1D8;
@@ -204,7 +204,7 @@ void SeasonPracticePitchRow_ShowPitch(u8 *self, s32 b, void *c) {
     s32 y; s32 x;
     ((void (*)(void *))Window_ClearDrawLists)(WindowHolder_Access(self + 0xDC));
     self[0xE8] = ((u32 (*)(void *, u8))Player_GetPitchType)(c, b);
-    ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(WindowHolder_Access(self + 0xDC), 0x13A, a6A8430, 0, 0);
+    ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(WindowHolder_Access(self + 0xDC), 0x13A, lbl_1_data_1604F8, 0, 0);
     ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(WindowHolder_Access(self + 0xDC), 0x13A, lbl_1_data_1604FC[self[0xE8]], 0x13A, lbl_1_data_1605A4);
     if (((u8 (*)(void *))Player_GetThrowingHand)(c) == 1) {
         x = ((u8 (*)(u8))PitchSlot_Mirror)(b);
@@ -229,13 +229,14 @@ void SeasonPracticePitchRow_GetFirstPlace(void *arg0) {
     Math_CopyVec4_F118(arg0, buf);
 }
 
-extern s32 lbl_1_data_1604F8[45];
 extern s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
 extern s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
+#pragma pool_data off
 void SeasonPracticePitchRow_GetSpacing(f32 *arg0) {
-    arg0[0] = SeasonLayout_GetMarkerWidth(0x13A, lbl_1_data_1604F8[47], lbl_1_data_1604F8[49]);
-    arg0[1] = SeasonLayout_GetMarkerHeight(0x13A, lbl_1_data_1604F8[47], lbl_1_data_1604F8[48]);
+    arg0[0] = SeasonLayout_GetMarkerWidth(0x13A, ((s32 *)&lbl_1_data_1604F8)[47], ((s32 *)&lbl_1_data_1604F8)[49]);
+    arg0[1] = SeasonLayout_GetMarkerHeight(0x13A, ((s32 *)&lbl_1_data_1604F8)[47], ((s32 *)&lbl_1_data_1604F8)[48]);
 }
+#pragma pool_data reset
 
 u8 SeasonPracticePitchRow_GetPitchType(u8 *arg0) {
     return arg0[0xe8];

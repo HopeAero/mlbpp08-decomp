@@ -185,7 +185,7 @@ static inline void cp_6FC48C(T6FC48C *d, const T6FC48C *s) { *d = *s; }
 #pragma cplusplus reset
 __declspec(section ".rodata") static T6FC48C lbl_1_rodata_45660 = { { -120.0f, 120.0f, 0.10000000149011612f, 0.0f, -120.0f, -120.0f, 0.10000000149011612f, 1.0f, 0.0f, -120.0f, 1.0f, 1.0f, 0.0f, 120.0f, 1.0f, 0.0f, 0.0f, 120.0f, 1.0f, 0.0f, 0.0f, -120.0f, 1.0f, 1.0f, 120.0f, -120.0f, 0.10000000149011612f, 1.0f, 120.0f, 120.0f, 0.10000000149011612f, 0.0f } };
 __declspec(section ".rodata") static T6FC48C lbl_1_rodata_456E0 = { { -60.0f, 60.0f, 0.10000000149011612f, 0.0f, -60.0f, -60.0f, 0.10000000149011612f, 1.0f, 0.0f, -60.0f, 1.0f, 1.0f, 0.0f, 60.0f, 1.0f, 0.0f, 0.0f, 60.0f, 1.0f, 0.0f, 0.0f, -60.0f, 1.0f, 1.0f, 60.0f, -60.0f, 0.10000000149011612f, 1.0f, 60.0f, 60.0f, 0.10000000149011612f, 0.0f } };
-static s32 d_6FC48C = 0x40000060;
+s32 lbl_1_data_1658F0 = 0x40000060;
 extern "C" void Node3D_SetPosition(void *, void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
 extern "C" void ModelNode_SetShader(void *, void *);
@@ -236,7 +236,7 @@ extern "C" s32 FireworkBurst_Build(u8 *self, s32 arg1, s32 arg2) {
         memset(&((Card6FC48C *)self)->back[i], 0, sizeof(Slot6FC48C));
     }
     for (j = 0; j < 2; j++) {
-        *(void **)(self + j * 8 + 0x134) = FileData_LoadTexture(0x198, d_6FC48C);
+        *(void **)(self + j * 8 + 0x134) = FileData_LoadTexture(0x198, lbl_1_data_1658F0);
         *(void **)(self + j * 8 + 0x14C) = FileData_LoadPalette(0x198, 0x40000040);
     }
     PieceMesh_SetPieceCount(self + 4, 2);
@@ -378,7 +378,6 @@ extern "C" void FireworkBurst_Start(u8 *arg0, f32 *__restrict arg1, f32 arg2, u8
 #pragma inline_max_size(3000)
 extern "C" s32 rand(void);
 extern "C" void DCFlushRange(void *, u32);
-extern "C" s32 lbl_1_data_1658F0[];
 struct Col6FC97C { u8 r0, g0, b0, r1, g1, b1; };
 extern "C" u8 lbl_1_data_165990[];
 struct V6FC97C { virtual void v08(); virtual void v0C(); virtual void v10(int); };
@@ -399,6 +398,7 @@ struct S6FC97C {
 };
 static inline u16 rgb5_6FC97C(s32 r, s32 g, s32 b) { return 0x8000 | ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3); }
 static inline u16 rgb4_6FC97C(s32 r, s32 g, s32 b, s32 a) { return ((a >> 5) << 12) | ((r >> 4) << 8) | (g & 0xF0) | (b >> 4); }
+#pragma pool_data off
 static inline void pal_6FC97C(S6FC97C *s, s32 j, u32 r_, u32 g_, u32 b_, u8 n) {
     u8 g, b, r;
     u16 *pal;
@@ -406,7 +406,7 @@ static inline void pal_6FC97C(S6FC97C *s, s32 j, u32 r_, u32 g_, u32 b_, u8 n) {
     r = r_;
     g = g_;
     b = b_;
-    s->img[j].p = FileData_LoadTexture(0x198, lbl_1_data_1658F0[n]);
+    s->img[j].p = FileData_LoadTexture(0x198, ((s32 *)&lbl_1_data_1658F0)[n]);
     pal = s->tex[j]->data;
     for (i = 0; i < 16; i++) {
         s32 a = i * 255 / 15 * 2;
@@ -419,6 +419,7 @@ static inline void pal_6FC97C(S6FC97C *s, s32 j, u32 r_, u32 g_, u32 b_, u8 n) {
     DCFlushRange(s->flush[j], 0x20);
     s->shown[j].p = s->tex[j];
 }
+#pragma pool_data reset
 /* Moves a burst one frame: next picture, and its two colours fading. */
 extern "C" void FireworkBurst_Update(u8 *self) {
     u8 n;

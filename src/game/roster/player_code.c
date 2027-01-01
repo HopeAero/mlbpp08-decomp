@@ -20,9 +20,9 @@
 extern u8 *gAtBat;
 extern void *Player_Copy(void *, void *);
 
-extern u8 lbl_1_data_8B50[];
-extern u8 lbl_1_data_8B80[];
-extern u8 lbl_1_data_8B90[];
+extern u8 lbl_1_data_8B50[0x10];
+extern u8 lbl_1_data_8B80[0x10];
+extern u8 lbl_1_data_8B90[0x10];
 extern u8 *gMatch;
 extern u8 *Lineup_GetRow(u8, u16);
 extern u16 *Lineup_GetPlayer(u8, s32);
@@ -132,8 +132,6 @@ extern void Traits_SetPopularBatter(void *, s32);
 extern void Traits_SetSwing(void *, s8);
 extern void Defense_ResetCustomInfield(u8 *, u8 *, s32);
 extern void Defense_ResetCustomOutfield(u8 *, u8 *, s32);
-extern u8 lbl_1_data_8B80[];
-extern u8 lbl_1_data_8B90[];
 /* Puts the four formations made by the players back to the ones the game brings. */
 void Defense_ResetCustomFormations(u8 *arg0) {
     u8 *first;
@@ -161,6 +159,8 @@ void Defense_SetCustomFormationStep(void *arg0, u8 arg1, s32 arg2, s32 arg3, u8 
 }
 
 /* Puts the four infielders of a custom formation back to their first places. */
+#pragma pool_data off
+#pragma pool_data off
 void Defense_ResetCustomInfield(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 i;
 
@@ -174,8 +174,12 @@ void Defense_ResetCustomInfield(u8 *arg0, u8 *arg1, s32 arg2) {
         }
     }
 }
+#pragma pool_data reset
+#pragma pool_data reset
 
 /* Puts the three outfielders of a custom formation back to their first places. */
+#pragma pool_data off
+#pragma pool_data off
 void Defense_ResetCustomOutfield(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 i;
     if (arg2 == 0) {
@@ -188,12 +192,14 @@ void Defense_ResetCustomOutfield(u8 *arg0, u8 *arg1, s32 arg2) {
         }
     }
 }
+#pragma pool_data reset
+#pragma pool_data reset
 
-static u8 a7483C[0x10] = { 13, 10, 11, 8, 5, 10, 7, 8, 3, 5, 9, 2, 15, 5, 0, 0 };
+u8 lbl_1_data_8B50[0x10] = { 13, 10, 11, 8, 5, 10, 7, 8, 3, 5, 9, 2, 15, 5, 0, 0 };
 u8 lbl_1_data_8B60[0x10] = { 12, 11, 11, 9, 6, 11, 7, 9, 4, 6, 9, 3, 14, 6, 0, 0 };
 u8 lbl_1_data_8B70[0x10] = { 14, 10, 11, 7, 4, 10, 7, 7, 2, 4, 9, 1, 16, 4, 0, 0 };
-static u8 d7483C[0x10] = { 12, 10, 10, 8, 4, 10, 6, 8, 2, 6, 8, 3, 15, 6, 0, 0 };
-static u8 e7483C[0x10] = { 14, 10, 12, 8, 6, 10, 8, 8, 3, 6, 10, 3, 16, 6, 0, 0 };
+u8 lbl_1_data_8B80[0x10] = { 12, 10, 10, 8, 4, 10, 6, 8, 2, 6, 8, 3, 15, 6, 0, 0 };
+u8 lbl_1_data_8B90[0x10] = { 14, 10, 12, 8, 6, 10, 8, 8, 3, 6, 10, 3, 16, 6, 0, 0 };
 u8 lbl_1_data_8BA0[0x10] = { 11, 13, 12, 9, 7, 13, 6, 9, 3, 5, 9, 2, 15, 5, 0, 0 };
 /* Gives one of the six formations the game brings: where the seven fielders stand. */
 u8 *Defense_GetPresetFormation(void *arg0, s32 arg1) {
@@ -205,11 +211,11 @@ u8 *Defense_GetPresetFormation(void *arg0, s32 arg1) {
     case 3:
         return lbl_1_data_8B70;
     case 4:
-        return d7483C;
+        return lbl_1_data_8B80;
     case 5:
-        return e7483C;
+        return lbl_1_data_8B90;
     }
-    return a7483C;
+    return lbl_1_data_8B50;
 }
 
 /* Gives one of the two formations a team made itself. */
@@ -222,6 +228,7 @@ u8 *Defense_GetCustomFormation(u8 *arg0, s32 arg1, s32 arg2) {
 
 /* Tells whether an infielder of a custom formation stands exactly as in one of the game's: in, back or to the
    side. */
+#pragma pool_data off
 s32 Defense_FindPresetPlace(void *arg0, s32 arg1, u8 *arg2) {
     u8 *tbl = lbl_1_data_8B50;
     s32 idx = arg1 * 2;
@@ -241,6 +248,7 @@ s32 Defense_FindPresetPlace(void *arg0, s32 arg1, u8 *arg2) {
     }
     return -1;
 }
+#pragma pool_data reset
 
 s32 Traits_HasPopularBatter(void *);
 s32 Traits_GetSwing(void *);

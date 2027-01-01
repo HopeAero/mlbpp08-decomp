@@ -50,7 +50,7 @@ extern void fn_80010CB8(void *, s32);
 extern void *PadManager_GetMergedPad(void *, s32);
 extern struct Unk12 lbl_1_data_5F834;
 extern struct Unk12 lbl_1_data_5F81C;
-extern struct Unk12 lbl_1_data_5F810;
+extern u32 lbl_1_data_5F810[12];
 extern void BlinkPicture_Hide(void *);
 extern void *BlinkPicture_New(void *, void *, s32, s32, s32, s32, s32, f32, f32);
 extern struct Unk12 lbl_1_data_5F7D0;
@@ -771,6 +771,7 @@ extern "C" void SuccessStart_StepDrawFreePlaces(u8 *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 /* Reads the choice: play the story, type a player's password, or leave. */
+#pragma pool_data off
 extern "C" void SuccessStart_StepMenu(u8 *arg0) {
     class V {
     public:
@@ -816,7 +817,7 @@ extern "C" void SuccessStart_StepMenu(u8 *arg0) {
                 struct Unk12 s;
                 Sound_Post(0x1001);
                 SuccessSavePort_StartQuietRead(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x9F8), 8, *(void **)(((MatchState *)gMatch)->unk1A0AC + 0x160), 0x2D68);
-                s = lbl_1_data_5F810;
+                s = (*(struct Unk12 *)lbl_1_data_5F810);
                 SuccessStart_SetStep((u8 *)p, &s);
             } else {
                 struct Unk12 s;
@@ -861,6 +862,7 @@ extern "C" void SuccessStart_StepMenu(u8 *arg0) {
         Pane_SetPosXY(&p->x790, 0.0f, 0.0f);
     }
 }
+#pragma pool_data reset
 #pragma cplusplus reset
 
 /* Waits for the notice that there is no room to be closed. */
@@ -930,7 +932,7 @@ void SuccessStart_StepAnswerResume(u8 *arg0);
 void SuccessStart_StepResume(void *arg0);
 void SuccessStart_StepEraseSave(u8 *arg0);
 }
-static u32 sStates5F810[12] = {
+u32 lbl_1_data_5F810[12] = {
     0x0, 0xFFFFFFFF, (u32)SuccessStart_StepCheckSave, 0x0, 0xFFFFFFFF, (u32)SuccessStart_StepWaitNotice,
     0x0, 0xFFFFFFFF, (u32)SuccessStart_StepDrawFreePlaces, 0x0, 0xFFFFFFFF, (u32)SuccessStart_StepAnswerResume,
 };

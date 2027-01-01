@@ -141,7 +141,7 @@ extern void SuccessTalk_HideBox(void *, s32);
 extern void SuccessTalk_SetColor(void *, s32);
 extern s32 SuccessTalk_AddLetter(void *, s32);
 extern const u16 lbl_1_rodata_14CF4;
-extern const f32 lbl_1_rodata_17DF8;
+extern const f32 lbl_1_rodata_17DF8[2];
 extern const f32 lbl_1_rodata_17DFC;
 extern s32 lbl_1_data_495A8[6];
 typedef struct { u8 a : 3; u8 f27 : 1; u8 f28 : 1; u8 f29 : 1; u8 b : 2; } Flags13A;
@@ -737,6 +737,7 @@ extern "C" void SuccessTalk_AddAllSpeakers(u8 *arg0) {
 #pragma opt_loop_invariants off
 
 /* Draws the box of the conversation with its tails. */
+#pragma pool_data off
 extern "C" void SuccessTalk_DrawBox(void *arg0) {
     s32 bit;
     s32 state;
@@ -761,7 +762,7 @@ extern "C" void SuccessTalk_DrawBox(void *arg0) {
         *(void **)(obj + 0xF8) = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(*(void **)(obj + 0xF8), 0xEF5, lbl_1_data_495A8[obj[0x8A6] % 5]);
         Picture_SetData(*(void **)(obj + 0xFC), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(obj + 0xF8)), 1)));
-        Node_SetAlpha(*(void **)(obj + 0xFC), lbl_1_rodata_17DF8);
+        Node_SetAlpha(*(void **)(obj + 0xFC), (*(const f32 *)lbl_1_rodata_17DF8));
         Pane_SetY(*(void **)(obj + 0xFC), lbl_1_rodata_17DFC);
     }
     (*(Obj1F0AD8 **)(obj + 0xFC))->vf10(1);
@@ -798,6 +799,7 @@ extern "C" void SuccessTalk_DrawBox(void *arg0) {
         }
     }
 }
+#pragma pool_data reset
 
 #pragma opt_loop_invariants reset
 #pragma dont_inline reset
@@ -838,6 +840,7 @@ extern "C" void SuccessTalk_ResetTails(void *arg0) {
 #pragma cplusplus on
 extern s32 lbl_1_data_495C0[5][6];
 /* Draws the tail of the box toward one place, pointing or plain. */
+#pragma pool_data off
 extern "C" void SuccessTalk_DrawTail(void *arg0, s32 index, s32 state) {
     typedef struct { u8 a[0x10C]; Obj1F01B0 *text[6]; Obj1F0AD8 *icon[6]; u8 b[0x76A]; u8 mode; u8 shown; } S;
     S *p = (S *)arg0;
@@ -868,7 +871,7 @@ extern "C" void SuccessTalk_DrawTail(void *arg0, s32 index, s32 state) {
     p->text[index] = (Obj1F01B0 *)SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(p->text[index], 0xEF5, lbl_1_data_495C0[state][index]);
     Picture_SetData(p->icon[index], (void *)((s32)SurfBuilder_Build((void *)p->text[index], 1)));
-    Node_SetAlpha(p->icon[index], lbl_1_rodata_17DF8);
+    Node_SetAlpha(p->icon[index], (*(const f32 *)lbl_1_rodata_17DF8));
     x = 0;
     if (state != 0) {
         if (index == 0) {
@@ -879,6 +882,7 @@ extern "C" void SuccessTalk_DrawTail(void *arg0, s32 index, s32 state) {
     }
     Pane_SetPosXY(p->icon[index], (f32)x, lbl_1_rodata_17DFC);
 }
+#pragma pool_data reset
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw reset
@@ -1343,7 +1347,7 @@ void SuccessTalk_ClearTouched(u8 *arg0) {
 }
 
 #pragma cplusplus on
-static const f32 sPad1D8F24[2] = { 0.75f, -5.0f };
+const f32 lbl_1_rodata_17DF8[2] = { 0.75f, -5.0f };
 /* Draws the lines that changed and places the four. */
 extern "C" void SuccessTalk_DrawLines(u8 *arg0) {
     {

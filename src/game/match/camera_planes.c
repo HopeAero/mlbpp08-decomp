@@ -272,7 +272,6 @@ static inline void set7541D4(D7541D4 *d, void *a, void *x) { d->magic = 0x4D4154
 
 #pragma cplusplus reset
 
-extern const f32 lbl_1_rodata_48284;
 #pragma opt_unroll_loops off
 
 void *fn_1_7556B4(u8 *arg0) {
@@ -413,15 +412,15 @@ void fn_1_755A7C(void *arg0) {
     }
     if (self->flag5 != 0) {
         self->plane[1].x = 0.0f;
-        self->plane[1].y = lbl_1_rodata_48284;
+        self->plane[1].y = 1.0f;
         self->plane[1].z = 0.0f;
         self->plane[1].w = 0.0f;
         a.x = 0.0f;
-        a.y = lbl_1_rodata_48284;
+        a.y = 1.0f;
         a.z = 0.0f;
         a.w = 0.0f;
         b.x = b.y = b.z = 0.0f;
-        b.w = lbl_1_rodata_48284;
+        b.w = 1.0f;
         for (i = 0; i < 4; i++) {
             Plane_CrossSegment(&b, &self->pt[i], &self->pt[i + 4], &self->plane[1]);
             b.y = 0.0f;

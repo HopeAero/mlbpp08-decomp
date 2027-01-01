@@ -158,7 +158,6 @@ class V280C88 { public: virtual void vf08(); virtual void vf0C(); virtual void v
 extern "C" void TextWindowLine_Clear(u8 *);
 extern "C" void TextWindow_ResetPlace(u8 *);
 #pragma cplusplus reset
-extern f32 lbl_1_rodata_230FC[1];
 #pragma cplusplus on
 class Del27FBFC {
 public:
@@ -875,7 +874,7 @@ void TextWindow_UpdateClipping(void *arg0) {
         s32 margin;
         width = *(s32 *)(obj + 0x1A824);
         margin = width - Label_GetLetterHeight(item);
-        Math_SetRect(rect, lbl_1_rodata_230FC[0], -margin, height * *(u8 *)(obj + 0x1A83D),
+        Math_SetRect(rect, 0.0f, -margin, height * *(u8 *)(obj + 0x1A83D),
                    width * *(u8 *)(obj + 0x1A83C) - margin);
         Pane_SetRectTransformed(*(void **)(obj + 0xB8), 1);
         Pane_SetRect(*(void **)(obj + 0xB8), rect);
@@ -1066,7 +1065,7 @@ void TextWindow_SetChoiceRow(u8 *arg0, s32 arg1) {
     f32 rect[4];
 
     TextWindow_ShowChoiceBar((struct Hold280B3C *)arg0, 1);
-    Math_SetRect(rect, Label_GetLetterWidth(***(u8 ****)(arg0 + 0x1E4)), lbl_1_rodata_230FC[0],
+    Math_SetRect(rect, Label_GetLetterWidth(***(u8 ****)(arg0 + 0x1E4)), 0.0f,
                Label_GetLetterWidth(***(u8 ****)(arg0 + 0x1E4)) * 0x2F, Label_GetLetterHeight(***(u8 ****)(arg0 + 0x1E4)));
     fn_1_22B944(((TextWindow *)arg0)->unkCC, rect);
     Pane_SetY(((TextWindow *)arg0)->unkCC, arg1 * ((TextWindow *)arg0)->unk1A824);

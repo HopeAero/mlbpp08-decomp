@@ -396,7 +396,7 @@ s32 TeamMarkMenu_MoveUp(void *arg0) {
     return ret;
 }
 
-extern u8 lbl_1_rodata_2F74[];
+extern const u8 lbl_1_rodata_2F74[0x26];
 /* Moves one row down in the list of team marks. */
 s32 TeamMarkMenu_MoveDown(void *arg0) {
     s32 a = ((TeamMarkMenu *)arg0)->unk2A14;
@@ -436,7 +436,7 @@ void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 static const s32 list0_47CAC[6] = { 0x1F, 0x687, 0xBDD, 0x929, 0x93B, 0x219 };
 const s32 lbl_1_rodata_2ED8[24] = { 0x158, 0x159, 0x15A, 0x15B, 0x15C, 0x15D, 0x15E, 0x15F, 0x160, 0x161, 0x162, 0x163, 0x164, 0x165, 0x166, 0x167, 0x168, 0x169, 0x16A, 0x16B, 0x16C, 0x16D, 0x16E, 0x16F };
 const s32 lbl_1_rodata_2F38[15] = { 0xF05, 0xF06, 0xF07, 0xF08, 0xF09, 0xF0A, 0xF0B, 0xF0C, 0xF0D, 0xF0E, 0xF0F, 0xF10, 0xF11, 0xF12, 0 };
-static const u8 tbl[0x26] = {
+const u8 lbl_1_rodata_2F74[0x26] = {
     0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F,
     0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x1B, 0x1C, 0x1D, 0x1F, 0x20, 0x22, 0x23, 0x18,
     0x19, 0x1A, 0x21, 0x24, 0x25, 0x1E };
@@ -460,7 +460,7 @@ extern "C" void TeamMarkMenu_Build(void *self) {
     n = 0;
     want = info->x17;
     for (s32 i = 0; i < 0x26; i++) {
-        if (tbl[i] == want) {
+        if (lbl_1_rodata_2F74[i] == want) {
             n = i / 2;
             s->x2A18 = i % 2;
         }
@@ -563,7 +563,7 @@ extern "C" void TeamMarkMenu_Build(void *self) {
         }
         x += v11[0];
         y += v11[1];
-        s->o[i] = (O47CAC *)MarkNameLabel_Create((u8 *)self + 0x2E50, tbl[i]);
+        s->o[i] = (O47CAC *)MarkNameLabel_Create((u8 *)self + 0x2E50, lbl_1_rodata_2F74[i]);
         Pane_SetRoot(s->o[i], 0);
         Pane_SetPosXY(s->o[i], x, y);
         if (i >= 0x18) {
@@ -709,15 +709,19 @@ u8 TeamMarkMenu_GetMark(void *arg0) {
 }
 
 /* Tells which colour, A to D, is chosen for the mark. */
+#pragma pool_data off
 u8 TeamMarkMenu_GetColor(void *arg0) {
     TeamMarkMenu_GetMarkAtCursor(arg0);
     return lbl_1_rodata_2F74[ListCursor_GetIndex((u8 *)arg0 + 0x29A8)];
 }
+#pragma pool_data reset
 
 /* Works out which mark is in the place of the list where the cursor is. */
+#pragma pool_data off
 u8 TeamMarkMenu_GetMarkAtCursor(void *arg0) {
     return lbl_1_rodata_2F74[((TeamMarkMenu *)arg0)->unk2A1C * 2 + ((TeamMarkMenu *)arg0)->unk2A14 * 2 + ((TeamMarkMenu *)arg0)->unk2A18];
 }
+#pragma pool_data reset
 
 #pragma cplusplus on
 /* Creates the three panels of the Team Mark screen. */

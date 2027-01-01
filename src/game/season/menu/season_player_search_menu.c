@@ -294,7 +294,7 @@ extern "C" void Window_AddText(void *, s32, s32, s32, s32);
 #pragma cplusplus reset
 
 const s32 lbl_1_rodata_37988[2] = {0xAFC,0};
-static const s32 T_55C128[27] = {0x0, 0x0, 0x1, 0x0, 0x1, 0x1, 0x1, 0x0, 0x1, 0x1, 0x1, 0x0, 0x0, 0x0, 0x0, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x2, 0x2, 0x0, 0x0, 0x0};
+const s32 lbl_1_rodata_37990[27] = {0x0, 0x0, 0x1, 0x0, 0x1, 0x1, 0x1, 0x0, 0x1, 0x1, 0x1, 0x0, 0x0, 0x0, 0x0, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x2, 0x2, 0x0, 0x0, 0x0};
 struct Obj55BE7C;
 void SeasonPlayerSearchMenu_HandleSearchHeader(u8 *);
 void SeasonPlayerSearchMenu_HandleFilterRows(struct Obj55BE7C *);
@@ -466,7 +466,6 @@ extern "C" void SeasonPlayerSearchMenu_HandleSearchHeader(u8 *self) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" s32 SeasonPlayerSearchMenu_GetSelectedFilterIndex(u8 *self);
-extern "C" s32 lbl_1_rodata_37990[];
 extern "C" void SeasonPlayerSearchMenu_RefreshEmptyFilterIndicator(u8 *arg0);
 struct V55B4A8 {
     virtual void v8();
@@ -539,6 +538,7 @@ static inline void D55B4A8(void *p) { ((V55B4A8 *)p)->vF4(); }
 #pragma inline_depth(8)
 #pragma opt_common_subs off
 /* Lets the player browse and edit the selected search filters. */
+#pragma pool_data off
 void SeasonPlayerSearchMenu_HandleFilterRows(struct Obj55BE7C *self) {
     s32 kind;
     kind = SeasonPlayerSearchMenu_GetSelectedFilterIndex((u8 *)self);
@@ -596,6 +596,7 @@ void SeasonPlayerSearchMenu_HandleFilterRows(struct Obj55BE7C *self) {
         ((void (*)(void *))SeasonScreen_OpenHelpOverlay)(self);
     }
 }
+#pragma pool_data reset
 #pragma dont_inline reset
 #pragma opt_common_subs reset
 
@@ -624,6 +625,7 @@ extern "C" void SeasonPlayerSearchMenu_StartFilterChoiceSlide(void *arg0) {
 
 extern "C" void ScrollListBase_SetSoundEnabled(u8 *, u8);
 /* Finishes opening the list of values and prepares it for input. */
+#pragma pool_data off
 extern "C" void SeasonPlayerSearchMenu_FinishFilterChoiceSlide(u8 *arg0) {
     s32 idx = SeasonPlayerSearchMenu_GetSelectedFilterIndex(arg0);
     void **slot;
@@ -651,6 +653,7 @@ extern "C" void SeasonPlayerSearchMenu_FinishFilterChoiceSlide(u8 *arg0) {
         }
     }
 }
+#pragma pool_data reset
 
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -681,6 +684,7 @@ static inline s32 A55B9CC(void *p) { return ((V55B9CC *)p)->v3C(); }
 #pragma use_lmw_stmw on
 #define P2DEC ((void **)((u8 *)self + 0x2dec))
 /* Handles the choice list for the currently selected search filter. */
+#pragma pool_data off
 void SeasonPlayerSearchMenu_HandleFilterChoices(struct Obj55BE7C *self) {
     s32 kind;
     kind = SeasonPlayerSearchMenu_GetSelectedFilterIndex((u8 *)self);
@@ -734,6 +738,7 @@ void SeasonPlayerSearchMenu_HandleFilterChoices(struct Obj55BE7C *self) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     }
 }
+#pragma pool_data reset
 #undef P2DEC
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
@@ -967,10 +972,10 @@ void ArrangeSearchMenu_BuildSearchControls(void *arg0) {
         pair = self->pr[i];
         SearchFilterView_ShowChoice(self->x2d80[i], &pair);
         SearchFilterView_SetBlocked(self->x2d80[i], flag);
-        if (T_55C128[i] != 2) {
-            if (T_55C128[i] == 1) {
+        if (lbl_1_rodata_37990[i] != 2) {
+            if (lbl_1_rodata_37990[i] == 1) {
                 self->x2dec[i] = PlayerSearchRangeList_New(self, (void *)Screen_GetLayer(self, 0xc), i);
-            } else if (T_55C128[i] == 0) {
+            } else if (lbl_1_rodata_37990[i] == 0) {
                 self->x2dec[i] = PlayerSearchChoiceList_New(self, (void *)Screen_GetLayer(self, 0xc), i);
             }
             b10_55C128(ScrollListBase_GetLayerNode(self->x2dec[i], 0), 0);

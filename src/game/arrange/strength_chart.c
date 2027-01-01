@@ -453,7 +453,6 @@ f32 Math_GetRectWidth(f32 *arg0) {
     return Math_GetAbsoluteFloat(arg0[2] - arg0[0]);
 }
 
-extern const f32 lbl_1_rodata_2B2C;
 extern const f32 lbl_1_rodata_2B3C[];
 void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetFloat(void *, f32, s32, s32, s32);
@@ -474,11 +473,11 @@ void StrengthChart_SetBar(u8 *arg0, u32 arg1, f32 arg2) {
     if (arg1 <= 19) {
         if (arg2 < 0.0f) {
             arg2 = 0.0f;
-        } else if (arg2 > lbl_1_rodata_2B2C) {
-            arg2 = lbl_1_rodata_2B2C;
+        } else if (arg2 > 100.0f) {
+            arg2 = 100.0f;
         }
         *(f32 *)(arg0 + 0x1A94 + arg1 * 4) = arg2;
-        Pane_SetScaleX(arg0 + arg1 * 0x100 + 0x680, *(f32 *)(arg0 + 0x1A8C) * *(f32 *)(arg0 + 0x1A94 + arg1 * 4) / lbl_1_rodata_2B2C / *(f32 *)(arg0 + 0x1A90));
+        Pane_SetScaleX(arg0 + arg1 * 0x100 + 0x680, *(f32 *)(arg0 + 0x1A8C) * *(f32 *)(arg0 + 0x1A94 + arg1 * 4) / 100.0f / *(f32 *)(arg0 + 0x1A90));
     }
 }
 /* Writes the place of the team beside a value, or dashes. */

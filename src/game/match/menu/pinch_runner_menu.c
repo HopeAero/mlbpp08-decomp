@@ -422,14 +422,13 @@ extern "C" void PinchRunnerMenu_FillBaseSlot(void *arg0, void *arg1, void *arg2)
     PinchRunnerBaseSlot_SetPlayer(arg1, Match_MakeRowDisplayPlayer(p, arg2));
 }
 
-extern const f32 lbl_1_rodata_2058C[6];
 extern "C" void MatchSub_UndoPinchRunners(void *);
 /* Undoes all pending pinch-runner substitutions and resets the bench scroll position. */
 extern "C" void PinchRunnerMenu_ResetChanges(VObj251F60 *arg0) {
     MatchSub_UndoPinchRunners(arg0);
     if (M2C_FIELD(arg0, s32 *, 0x3528) > 0) {
         M2C_FIELD(arg0, s32 *, 0x3528) = 0;
-        Pane_SetY((u8 *)arg0 + 0x3440, lbl_1_rodata_2058C[0]);
+        Pane_SetY((u8 *)arg0 + 0x3440, 0.0f);
     }
     OffenseSubMenu_SetResetEnabled(arg0, 0);
     arg0->vEC();

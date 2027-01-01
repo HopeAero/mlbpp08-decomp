@@ -1312,8 +1312,8 @@ extern "C" void *DraftBoard_Destroy(u8 *self, s32 flag) {
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-extern u32 lbl_1_data_15D400[];
-extern u8 lbl_1_data_15D40C[];
+extern s32 lbl_1_data_15D400[2];
+extern s32 lbl_1_data_15D40C[3];
 extern "C" void SeasonLayout_GetColumnFirstCellPosition(void *, s32, void *, s32, s32);
 extern "C" void Picture_LoadPalettes(void *, s32, void *);
 #pragma cplusplus on
@@ -1322,9 +1322,9 @@ struct O679C74 { virtual void v08(); virtual void v0C(); virtual void v10(s32); 
 struct P679C74 { s32 n; void **p; };
 struct S679C74 { u8 pad0[0xE0]; void *e0; O679C74 *e4; O679C74 *e8; O679C74 *ec[32]; void *m16c[32]; void *m1ec[32]; void *m26c[32]; void *m2ec[32]; P679C74 a36c; P679C74 a374; void *m37c; void *m380; };
 s32 lbl_1_data_15D3F8[2] = { 0x40000690, 0x400006D8 };
-static s32 x8_679C74[2] = { 0x4000056C, 0x400005B4 };
+s32 lbl_1_data_15D400[2] = { 0x4000056C, 0x400005B4 };
 s32 lbl_1_data_15D408 = 0x40000624;
-static s32 c14_679C74[3] = { 0x400000A8, 0x400000B0, 0x400000AC };
+s32 lbl_1_data_15D40C[3] = { 0x400000A8, 0x400000B0, 0x400000AC };
 s32 lbl_1_data_15D418[3] = { 0x40000088, 0x40000090, 0x4000008C };
 s32 lbl_1_data_15D424[3] = { 0x40000098, 0x400000A0, 0x4000009C };
 s32 lbl_1_data_15D430[3] = { 0x400000B8, 0x400000C0, 0x400000BC };
@@ -1333,6 +1333,8 @@ s32 lbl_1_data_15D440[2] = { 0x40040980, 0x40041940 };
 #pragma inline_depth(8)
 static inline void *At679AF0(u8 *base, s32 offset) { return *(void **)(base + offset + 0x1EC); }
 /* Writes on the draft board the player taken in a pick, or that the team passed. */
+#pragma pool_data off
+#pragma pool_data off
 extern "C" void DraftBoard_ShowPick(u8 *arg0, s32 idx, void *arg2_) {
     s32 arg2 = (s32)arg2_;
     char buf[0x10] __attribute__((aligned(16)));
@@ -1347,15 +1349,17 @@ extern "C" void DraftBoard_ShowPick(u8 *arg0, s32 idx, void *arg2_) {
     } else {
         off = idx * 4;
         p = arg0 + off;
-        Picture_Load(*(void **)(p + 0x16C), 0x369, lbl_1_data_15D400[1]);
+        Picture_Load(*(void **)(p + 0x16C), 0x369, ((u32 *)lbl_1_data_15D400)[1]);
         (*(VObj679AF0 **)(p + 0x16C))->vf10(1);
-        SeasonLayout_GetColumnFirstCellPosition(buf, 0x369, lbl_1_data_15D40C, idx, 0xB);
+        SeasonLayout_GetColumnFirstCellPosition(buf, 0x369, ((u8 *)lbl_1_data_15D40C), idx, 0xB);
         Pane_SetPos(*(void **)(p + 0x16C), buf);
         (*(VObj679AF0 **)(p + 0xEC))->vf10(0);
     }
     Picture_LoadPalettes(At679AF0(arg0, off), 0x369, arg0 + 0x36C);
 
 }
+#pragma pool_data reset
+#pragma pool_data reset
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -1401,15 +1405,15 @@ extern "C" void DraftBoard_BuildPage(S679C74 *self, s32 n, s32 *ids, s32 sel) {
     Math_ClearVec4(&v80);
     for (i = 0; i < n; i++) {
         V679C74 v50, v40, v30, v20, v10;
-        SeasonLayout_GetColumnFirstCellPosition(&v50, 0x369, c14_679C74, i, 0xB);
+        SeasonLayout_GetColumnFirstCellPosition(&v50, 0x369, lbl_1_data_15D40C, i, 0xB);
         Math_CopyVec4_F118(&v80, &v50);
         self->ec[i] = (O679C74 *)((void *(*)(void *, s32))SeasonRosterNameRow_New)(self, 1);
         Pane_SetRoot(self->ec[i], 0);
         self->ec[i]->v10(0);
         Pane_SetPos(self->ec[i], &v80);
-        SeasonLayout_GetColumnFirstCellPosition(&v40, 0x369, c14_679C74, i, 0xB);
+        SeasonLayout_GetColumnFirstCellPosition(&v40, 0x369, lbl_1_data_15D40C, i, 0xB);
         Math_CopyVec4_F118(&v80, &v40);
-        self->m16c[i] = Picture_AddFromFile(self, 0x369, x8_679C74[0], 0);
+        self->m16c[i] = Picture_AddFromFile(self, 0x369, lbl_1_data_15D400[0], 0);
         Pane_SetRoot(self->m16c[i], 0);
         Pane_SetPos(self->m16c[i], &v80);
         SeasonLayout_GetColumnFirstCellPosition(&v30, 0x369, lbl_1_data_15D430, i, 0xB);

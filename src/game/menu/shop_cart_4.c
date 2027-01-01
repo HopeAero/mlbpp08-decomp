@@ -85,7 +85,7 @@ static s32 choiceTexts[3] = { 0x40002488, 0x400024D0, 0x40002518 };
 /* Where each row goes. */
 static s32 rowPlaces[6] = { 0x40000170, 0x40000174, 0x40000178, 0x4000017C, 0x40000180, 0 };
 /* Text of every row for each value. */
-static s32 valueTexts[6][6] = {
+s32 lbl_1_data_1646C0[6][6] = {
     { 0x40002790, 0x40002748, 0, 0, 0, 0 },
     { 0x40001EA4, 0x40001E5C, 0x40001E14, 0x40001DCC, 0, 0 },
     { 0x40001EA4, 0x40001E5C, 0x40001E14, 0x40001DCC, 0, 0 },
@@ -429,7 +429,7 @@ extern "C" void SoundMenu_Update(Page6E3620 *self) {
         case 1:
             Pane_AddX(&self->slot[self->row], 30.0f);
             if (Pane_GetX(&self->slot[self->row]) > 256.0f) {
-                Picture_Load(&self->text[self->row], 0x946, valueTexts[self->row][self->value[self->row]]);
+                Picture_Load(&self->text[self->row], 0x946, lbl_1_data_1646C0[self->row][self->value[self->row]]);
                 Pane_SetX(&self->slot[self->row], -256.0f);
                 self->slide = 2;
             }
@@ -444,7 +444,7 @@ extern "C" void SoundMenu_Update(Page6E3620 *self) {
         case 3:
             Pane_AddX(&self->slot[self->row], -30.0f);
             if (Pane_GetX(&self->slot[self->row]) < -256.0f) {
-                Picture_Load(&self->text[self->row], 0x946, valueTexts[self->row][self->value[self->row]]);
+                Picture_Load(&self->text[self->row], 0x946, lbl_1_data_1646C0[self->row][self->value[self->row]]);
                 Pane_SetX(&self->slot[self->row], 256.0f);
                 self->slide = 4;
             }
@@ -786,7 +786,7 @@ extern "C" void SoundMenu_BuildParts(void *arg0) {
         Pane_SetPosXY(&self->place[i], t->x, t->y);
         Screen_AttachNode(&self->text[i], &self->place[i]);
         Pane_SetRoot(&self->text[i], 0);
-        Picture_Load(&self->text[i], 0x946, valueTexts[i][self->value[i]]);
+        Picture_Load(&self->text[i], 0x946, lbl_1_data_1646C0[i][self->value[i]]);
     }
     t = (Place6E4194 *)Layout_GetPlace(0x946, 0x40000168);
     self->cursorX = t->x;
@@ -870,7 +870,7 @@ typedef struct {
     R6E4C74 text[6];
 } S6E4C74;
 /* Changes the five quality rows to their usual values, or back to what the player had, and writes them again. */
-extern s32 lbl_1_data_1646C0[][6];
+#pragma pool_data off
 void SoundMenu_SwitchMode(u8 *arg0) {
     S6E4C74 *s = (S6E4C74 *)arg0;
     s32 i;
@@ -896,6 +896,7 @@ void SoundMenu_SwitchMode(u8 *arg0) {
         Picture_Load(&s->text[i], 0x946, lbl_1_data_1646C0[i][s->x293c[i]]);
     }
 }
+#pragma pool_data reset
 #pragma opt_propagation reset
 #pragma opt_propagation reset
 #pragma dont_inline reset

@@ -681,6 +681,7 @@ void HeadToHeadMenu_RequestFiles(void *arg0) {
 }
 extern s32 lbl_1_data_146AB0;
 /* Opens the head-to-head table on the user's division. */
+#pragma pool_data off
 void HeadToHeadMenu_Build(u8 *self) {
     void HeadToHeadMenu_FillResults(void *);
     void HeadToHeadMenu_SetTableStep(void *arg0, s32 arg1);
@@ -719,6 +720,7 @@ void HeadToHeadMenu_Build(u8 *self) {
     ((s32 (*)())HeadToHeadMenu_FillResults)(self);
     HeadToHeadMenu_SetTableStep(self, 0);
 }
+#pragma pool_data reset
 
 #pragma cplusplus on
 /* Updates the standings display and handles its current step. */
@@ -975,7 +977,7 @@ void StandingsNumber_StyleHigherValue(void *arg0) {
     Node_SetColor(arg0, Math_SetFourFloats(v, k[7], k[8], k[9], k[4]));
 }
 #pragma cplusplus on
-static s32 textLayout54E = 0x4013C814;
+s32 lbl_1_data_146AB0 = 0x4013C814;
 static s32 blockTex54E[2] = { 0x40144C48, 0x40144C90 };
 static s32 markTex54E = 0x40144EB0;
 static s32 menuPos54E = 0x4013C780;

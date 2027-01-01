@@ -150,7 +150,6 @@ extern void *PanelHolder_Destroy(void *, s32);
 extern void CursorFrameHolder_Init(void *, s32);
 extern void *LabelHolder_Destroy(void *, s32);
 extern MenuCallback lbl_1_data_13C280[];
-extern f32 lbl_1_rodata_2CC60;
 extern void *Pane_Destroy(void *, s32);
 extern void *ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -1321,13 +1320,13 @@ s32 LifeChoiceList_UpdateScroll(char *arg0) {
         if (Pane_GetY(arg0 + 0x1F0) != ((LifeChoiceList *)arg0)->unkE0) {
             Pane_AddY(arg0 + 0x1F0, ((LifeChoiceList *)arg0)->unkE4);
             speed = ((LifeChoiceList *)arg0)->unkE4;
-            if (speed > lbl_1_rodata_2CC60) {
+            if (speed > 0.0f) {
                 cur = Pane_GetY(arg0 + 0x1F0);
                 if (cur >= ((LifeChoiceList *)arg0)->unkE0) {
                     Pane_SetY(arg0 + 0x1F0, ((LifeChoiceList *)arg0)->unkE0);
                     ((LifeChoiceList *)arg0)->unkDC = 0;
                 }
-            } else if (speed < lbl_1_rodata_2CC60) {
+            } else if (speed < 0.0f) {
                 cur = Pane_GetY(arg0 + 0x1F0);
                 if (cur <= ((LifeChoiceList *)arg0)->unkE0) {
                     Pane_SetY(arg0 + 0x1F0, ((LifeChoiceList *)arg0)->unkE0);

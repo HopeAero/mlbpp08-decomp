@@ -402,7 +402,7 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 
 /* Pictures and places (bank 0x9D2) of the box with a player's ability; the second row of each pair of
    tables is for the short form of the box. */
-static s32 nameText = 0x40081E1C;
+s32 lbl_1_data_150040 = 0x40081E1C;
 static s32 valueText = 0x40082024;
 static s32 arrowPicture = 0x40082090;
 static s32 boxPlace = 0x4008108C;
@@ -537,15 +537,15 @@ typedef struct { f32 x, y, z, w; } V5C47E8 __attribute__((aligned(16)));
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern s32 lbl_1_data_150040[];
 s32 PlaceNumberHolder_Access(s32 *);
 void AllStarRow_HasCandidate(void);
 void Window_AddPicture(void *, s32, s32, s32, s32);
 void *NodeHolder_Access(void *);
+#pragma pool_data off
 int AllStarRow_ShowCandidate(s32 self_, void *a, s32 b, s32 c, s32 d) {
     u8 *self = (u8 *)self_;
     u8 *info;
-    s32 *tb = lbl_1_data_150040;
+    s32 *tb = ((s32 *)&lbl_1_data_150040);
     if (((int (*)(s32, s32, s32))AllStarRow_HasCandidate)((s32)a, b, c) == 0) {
         A5C47E8((int)NodeHolder_Access(self + 0xdc), 0);
         return 0;
@@ -581,6 +581,7 @@ int AllStarRow_ShowCandidate(s32 self_, void *a, s32 b, s32 c, s32 d) {
     }
     return 1;
 }
+#pragma pool_data reset
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 #pragma dont_inline off
@@ -593,7 +594,7 @@ int AllStarRow_ShowPlayer(void *self_, int unused, int info_) {
     u8 *info = (u8 *)info_;
     Place5C47E8 d;
     Window_Clear(WindowHolder_Access(self + 0xf8));
-    Window_AddPicture(WindowHolder_Access(self + 0xf8), 0x9d2, nameText, 0x9d2, namePlace_150050);
+    Window_AddPicture(WindowHolder_Access(self + 0xf8), 0x9d2, lbl_1_data_150040, 0x9d2, namePlace_150050);
     Window_FlushBatch(WindowHolder_Access(self + 0xf8));
     show5C47E8(NodeHolder_Access(self + 0xdc), 1);
     PlayerNameCard_PlaceParts((void *)((void *(*)(void *))PlayerRowHolder_Get)(self + 0xf4), 0x9d2, (s32 *)iconPlaces_150060[1]);

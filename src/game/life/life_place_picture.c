@@ -15,7 +15,7 @@
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern void Pane_Draw(void *);
-extern void* lbl_1_data_13C8F8[68];
+extern s32 lbl_1_data_13C8F8[42];
 
 
 #pragma use_lmw_stmw on
@@ -71,7 +71,7 @@ extern "C" void *LifePlacePicture_Destroy(S499050 *arg0, int arg1) {
     return arg0;
 }
 
-static s32 s13C8F8_names[42] = {
+s32 lbl_1_data_13C8F8[42] = {
     0x10E6, 0x10DD, 0x10D6, 0x10C4, 0x10DE, 0x10D3, 0x10D8, 0x10D4,
     0x10C1, 0x10DF, 0x10F8, 0x10C3, 0x10E0, 0x10C2, 0x10E2, 0x10D5,
     0x10E3, 0x10DA, 0x10D7, 0x10DB, 0x10DC, 0x10E4, 0x10D9, 0x10C5,
@@ -147,7 +147,7 @@ extern "C" void LifePlacePicture_SetPlace(u8 *arg0, s32 arg1) {
         anim = s13C8F8_anims[arg1];
     }
     SurfBuilder_Clear(M2C_FIELD(arg0, void **, 0xE0));
-    SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0xE0), s13C8F8_names[M2C_FIELD(arg0, s32 *, 0xDC)], anim);
+    SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0xE0), lbl_1_data_13C8F8[M2C_FIELD(arg0, s32 *, 0xDC)], anim);
     Picture_SetData(arg0 + 0xF0, SurfBuilder_Build(M2C_FIELD(arg0, void **, 0xE0), 1));
 }
 
@@ -158,9 +158,11 @@ extern "C" void LifePlacePicture_SetPlace(u8 *arg0, s32 arg1) {
 #pragma dont_inline reset
 
 /* Gives the file with the picture of one place. */
+#pragma pool_data off
 void *LifePlacePicture_GetFile(s32 arg0) {
-    return lbl_1_data_13C8F8[arg0];
+    return ((void* *)lbl_1_data_13C8F8)[arg0];
 }
+#pragma pool_data reset
 
 #pragma cplusplus on
 

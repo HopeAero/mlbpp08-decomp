@@ -51,7 +51,7 @@ extern s32 Team_GetLeague();
 extern s32 Season_IsSpringTraining(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void* gLeaderBoard[];
-extern s32 lbl_1_rodata_3EB68[];
+extern const s32 lbl_1_rodata_3EB68[18];
 extern void *GameList_Copy(void *, void *);
 extern void fn_1_46AA00(void *, s32 *);
 extern u32 lbl_1_bss_20778;
@@ -915,7 +915,7 @@ void ScheduleMaker_DrawSeries(void *p) {
 }
 
 #pragma pool_data on
-static const s32 s_6083A0_t0[18] = { 0, 0, 1, 1, 2, 2, 14, 14, 16, 16, 23, 23, 24, 24, 25, 25, 11, 12 };
+const s32 lbl_1_rodata_3EB68[18] = { 0, 0, 1, 1, 2, 2, 14, 14, 16, 16, 23, 23, 24, 24, 25, 25, 11, 12 };
 static const s32 s_6083A0_t1[18] = { 4, 3, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 3, 4 };
 static const s32 s_6083A0_t2[18] = { 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1 };
 static const s32 s_6084B8_t0[28] = { 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 13, 13, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 0, 0 };
@@ -931,7 +931,7 @@ void ScheduleMaker_PlaceDivision(u8 *arg0, s32 *arg1) {
     for (i = 0; i < 18; i++) {
         s32 b;
         u32 base;
-        idx = ((ScheduleMaker *)arg0)->unk60B8 + s_6083A0_t0[i];
+        idx = ((ScheduleMaker *)arg0)->unk60B8 + lbl_1_rodata_3EB68[i];
         n = s_6083A0_t1[i];
         b = s_6083A0_t2[i];
         base = ScheduleMaker_CalcDay(idx, arg1[idx], 1);
@@ -990,6 +990,7 @@ void ScheduleMaker_PlaceLeague(u8 *arg0, s32 *arg1) {
 
 extern void *GameList_Copy(void *, void *);
 /* Places the rounds between leagues in their weeks. */
+#pragma pool_data off
 void ScheduleMaker_PlaceInterleague(u8 *arg0, s32 *arg1) {
     s32 cnt[4];
     u32 n, i, j;
@@ -1010,8 +1011,10 @@ void ScheduleMaker_PlaceInterleague(u8 *arg0, s32 *arg1) {
         cnt[k]++;
     }
 }
+#pragma pool_data reset
 
 /* Places the two rounds of the natural rivals of the other league. */
+#pragma pool_data off
 void ScheduleMaker_PlaceRivals(u8 *arg0, s32 *arg1) {
     s32 tmp[2];
     u32 n, i, j;
@@ -1032,6 +1035,7 @@ void ScheduleMaker_PlaceRivals(u8 *arg0, s32 *arg1) {
         tmp[b]++;
     }
 }
+#pragma pool_data reset
 
 extern void ScheduleMaker_PlaceLeague(u8 *, s32 *);
 /* Places all the rounds drawn in the weeks of the year. */

@@ -236,21 +236,23 @@ void PitcherMenu_LoadFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-extern s32 lbl_1_data_18D30[4];
+extern s32 lbl_1_data_18D30;
 #pragma dont_inline on
 #pragma cplusplus on
 /* Builds the pitcher lineup screen, title, help bar, and pitcher lists. */
+#pragma pool_data off
 extern "C" void PitcherMenu_Build(F77F4Obj *arg0) {
     LineupMenu_Build(arg0);
     Screen_AddHelpItem(arg0, 0);
     Screen_AddHelpItem(arg0, 1);
     Screen_AddHelpItem(arg0, 3);
     Screen_AddHelpItem(arg0, 4);
-    Screen_AddTitle(arg0, 0x33, lbl_1_data_18D30[0]);
+    Screen_AddTitle(arg0, 0x33, ((s32 *)&lbl_1_data_18D30)[0]);
     arg0->vfDC();
     arg0->vfE0();
     Screen_SetState(arg0, 5);
 }
+#pragma pool_data reset
 
 struct ListF8100 {
     virtual void vf08();
@@ -290,7 +292,7 @@ extern "C" void PitcherMenu_Update(F77F4Obj *arg0) {
     }
 }
 #pragma cplusplus on
-static s32 dA_F7E34 = 0x40049258;
+s32 lbl_1_data_18D30 = 0x40049258;
 s32 lbl_1_data_18D34 = 0x4004921C;
 s32 lbl_1_data_18D38 = 0x40049080;
 s32 lbl_1_data_18D3C = 0x40049080;

@@ -453,7 +453,7 @@ typedef struct Need_48EB94 {
     u16 bonus;
 } Need_48EB94;
 /* points by skill level */
-static const u16 s_points_48EB94[7] = { 35, 25, 18, 13, 8, 5, 3 };
+const u16 gLifeHobbies[7] = { 35, 25, 18, 13, 8, 5, 3 };
 /* motivation lost by outcome */
 static const u8 s_efforts_48EB94[6] = { 20, 18, 16, 14, 12, 10 };
 /* what each book needs, by kind of book */
@@ -470,7 +470,7 @@ static const Need_48EB94 s_needsB_48EB94[4] = {
     { 3, 8 },
     { 5, 10 },
 };
-static const Need_48EB94 s_needsC_48EB94[5] = {
+const Need_48EB94 lbl_1_rodata_2C818[5] = {
     { 0, 0 },
     { 1, 0 },
     { 1, 0 },
@@ -620,7 +620,6 @@ u8 *LifeHobby_PlayDartsTogether(void *arg0, s32 arg1) {
 }
 #pragma pop
 typedef struct { u16 x0; u8 x2; u8 x3; } P48F8AC;
-extern s32 lbl_1_rodata_2C818[][2];
 void *Life_GetPlayerRecord(void);
 int Life_RemoveThisItem();
 
@@ -665,10 +664,10 @@ s32 LifeHobby_PlayGolf(Item_48EB94 *item, s32 times) {
     if (spendUses_48EB94(item, uses, &outcome)) {
         s32 luck = Random_GetBelow(10);
         outcome = s_outcomesA_48EB94[book][luck];
-        points = s_points_48EB94[level];
+        points = gLifeHobbies[level];
         points += need->bonus;
     } else {
-        points = (u16)((u32)s_points_48EB94[level] >> 1);
+        points = (u16)((u32)gLifeHobbies[level] >> 1);
     }
     points = points * times & 0xFFFF;
     experience = EXPERIENCE_48EB94;
@@ -729,10 +728,10 @@ s32 LifeHobby_GoFishing(Item_48EB94 *item, s32 times) {
     if (spendUses_48EB94(item, uses, &outcome)) {
         s32 luck = Random_GetBelow(10);
         outcome = s_outcomesB_48EB94[book][luck];
-        points = s_points_48EB94[level];
+        points = gLifeHobbies[level];
         points += need->bonus;
     } else {
-        points = (u16)((u32)s_points_48EB94[level] >> 1);
+        points = (u16)((u32)gLifeHobbies[level] >> 1);
     }
     points = points * times & 0xFFFF;
     experience = EXPERIENCE_48EB94;
@@ -846,7 +845,7 @@ s32 LifeHobby_ListenToMusic(Item_48EB94 *item, s32 times) {
         experience[0x18] += (s16)(times * -100);
         break;
     }
-    points = (u16)((u32)s_points_48EB94[level] >> 2);
+    points = (u16)((u32)gLifeHobbies[level] >> 2);
     Life_AddSkillExp(2, points * times & 0xFFFF);
     return outcome;
 }
@@ -896,7 +895,7 @@ s32 LifeHobby_ReadBook(Item_48EB94 *item, s32 times) {
     if (level >= toolLevel_48F25C(id)) uses = usesFor_48F25C(level - toolLevel_48F25C(id));
     spent = uses;
     if (spent == 0) {
-        points = (u16)((u32)s_points_48EB94[level] >> 1);
+        points = (u16)((u32)gLifeHobbies[level] >> 1);
         Life_AddSkillExp(2, points * times & 0xFFFF);
         return 0;
     }
@@ -1007,9 +1006,9 @@ s32 LifeHobby_ReadBook(Item_48EB94 *item, s32 times) {
             }
         }
         if (outcome == 15) {
-            points = s_points_48EB94[level];
+            points = gLifeHobbies[level];
         } else {
-            points = (u16)(s_points_48EB94[level] * 7 / 10);
+            points = (u16)(gLifeHobbies[level] * 7 / 10);
         }
         points += extra;
         if (Life_AddSkillExp(2, points * times & 0xFFFF)) Life_GetSkillLevel(2);
@@ -1022,10 +1021,11 @@ s32 LifeHobby_ReadBook(Item_48EB94 *item, s32 times) {
 #pragma inline_depth(8)
 static inline int lo48F8AC(s32 k) { return k < 0x3c; }
 static inline int hi48F8AC(s32 k) { return k > 0x40; }
-extern u16 gLifeHobbies[];
 #pragma optimization_level 3
 #pragma opt_common_subs off
 /* Plays a video game: experience by its kind, more video game skill, 10 energy less. */
+#pragma pool_data off
+#pragma pool_data off
 u32 LifeHobby_PlayVideoGame(P48F8AC *p, s32 m) {
     void Life_AddEnergy(s32);
     s32 Life_AddSkillExp(s32, s16);
@@ -1043,7 +1043,7 @@ u32 LifeHobby_PlayVideoGame(P48F8AC *p, s32 m) {
     }
     lv = Life_GetSkillLevel(3);
     d = kind - 0x3c;
-    t = lbl_1_rodata_2C818[d][0];
+    t = ((const s32 (*)[2])lbl_1_rodata_2C818)[d][0];
     if (lv >= t) {
         d = lv - t;
         if (d == 0) {
@@ -1123,6 +1123,8 @@ u32 LifeHobby_PlayVideoGame(P48F8AC *p, s32 m) {
     ((s32 (*)())Life_AddEnergy)(-10);
     return n;
 }
+#pragma pool_data reset
+#pragma pool_data reset
 #pragma opt_common_subs reset
 #pragma optimization_level reset
 #pragma inline_depth(smart)
@@ -1153,10 +1155,10 @@ s32 LifeHobby_PlayDarts(Item_48EB94 *item, s32 times) {
     if (spendUses_48EB94(item, uses, &outcome)) {
         s32 luck = Random_GetBelow(10);
         outcome = s_outcomesD_48EB94[book][luck];
-        points = s_points_48EB94[level];
+        points = gLifeHobbies[level];
         points += need->bonus;
     } else {
-        points = (u16)((u32)s_points_48EB94[level] >> 1);
+        points = (u16)((u32)gLifeHobbies[level] >> 1);
     }
     points = points * times & 0xFFFF;
     experience = EXPERIENCE_48EB94;
@@ -1186,7 +1188,6 @@ extern u8 Life_GetPracticeBonusDays(s32);
 extern void Life_AddPracticeBonusDays(s32, s32);
 extern s32 Life_AddSkillExp(s32, s16);
 extern void Life_AddEnergy(s32);
-extern u16 gLifeHobbies[];
 #pragma opt_lifetimes off
 /* Plays chess: chance to win by his level, chess experience and 10 or 20 energy less. */
 s32 LifeHobby_PlayChess(s32 arg0) {
@@ -1195,13 +1196,13 @@ s32 LifeHobby_PlayChess(s32 arg0) {
     u16 val;
     if (Random_GetBelow(100) < s_chances_48EB94[idx]) {
         ret = 1;
-        val = s_points_48EB94[idx];
+        val = gLifeHobbies[idx];
         if (Life_GetPracticeBonusDays(1) < 6) {
             Life_AddPracticeBonusDays(1, 1);
         }
     } else {
         ret = 0;
-        val = (u32)s_points_48EB94[idx] >> 1;
+        val = (u32)gLifeHobbies[idx] >> 1;
     }
     val = val * arg0;
     if (Life_AddSkillExp(5, val) != 0) {

@@ -37,8 +37,8 @@ void *CursorFrame_SetStill(void *);
 unsigned int Node_IsVisible(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern void Pane_SetPos(void *, void *);
-extern void *lbl_1_data_162078[];
-extern void *lbl_1_data_1620A8[];
+extern s32 lbl_1_data_162078[2];
+extern s32 lbl_1_data_1620A8[3];
 /* list screen refreshed by ReleaseList_DrawVisibleRows: ten visible rows over up to 44 records */
 
 #pragma cplusplus on
@@ -106,11 +106,11 @@ extern "C" void *Picture_AddFromFile(void *, s32, void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void SeasonRegisterHeader_PlaceCursor(void *);
-static s32 t0[2] = { 0x400002B8, 0x40000300 };
+s32 lbl_1_data_162078[2] = { 0x400002B8, 0x40000300 };
 s32 lbl_1_data_162080[3] = { 0x40000448, 0x400003DC, 0x40000370 };
 s32 lbl_1_data_16208C = 0x4000904C;
 s32 lbl_1_data_162090[3][2] = { { 0x400000AC, 0x400000B0 }, { 0x400000B4, 0x400000B8 }, { 0x400000BC, 0x400000C0 } };
-static s32 t30[3] = { 0x40000070, 0x40000074, 0x40000078 };
+s32 lbl_1_data_1620A8[3] = { 0x40000070, 0x40000074, 0x40000078 };
 s32 lbl_1_data_1620B8[12] = { 0x40000094, 0x40000098, 0x4000009C, 0x400000A0, 0x400000A4, 0x400000A8, 0x4000007C, 0x40000080, 0x40000084, 0x40000088, 0x4000008C, 0x40000090 };
 struct S6C2D50 { u8 pad0[0x2938]; void *m2938; u8 pad1[4]; s32 m2940; u8 m2944[0x29B4 - 0x2944]; void *m29B4; void *m29B8[3]; void *m29C4[3]; u8 pad2[4]; void *m29D4; u8 pad3[8]; void *m29E0; u8 pad4[4]; void *m29E8; u8 pad5[8]; O6C2D50 *m29F4; u8 pad6[8]; void *m2A00[12]; };
 extern "C" void SeasonRegisterHeader_Build(void *self_, void *arg) {
@@ -132,12 +132,12 @@ extern "C" void SeasonRegisterHeader_Build(void *self_, void *arg) {
     self->m29E0 = SeasonButton_New(self->m29C4[0], 0);
     Pane_SetRoot(self->m29E0, 0);
     V6C2D50 a;
-    SeasonLayout_GetPicturePosition(&a, 0xd2e, (void *)t30[0]);
+    SeasonLayout_GetPicturePosition(&a, 0xd2e, (void *)lbl_1_data_1620A8[0]);
     Pane_SetPos(self->m29E0, &a);
-    self->m29D4 = Picture_AddFromFile(self->m29C4[0], 0xd2e, (void *)t0[self->m2940], 0);
+    self->m29D4 = Picture_AddFromFile(self->m29C4[0], 0xd2e, (void *)lbl_1_data_162078[self->m2940], 0);
     Pane_SetRoot(self->m29D4, 0);
     V6C2D50 b;
-    SeasonLayout_GetPicturePosition(&b, 0xd2e, (void *)t30[1]);
+    SeasonLayout_GetPicturePosition(&b, 0xd2e, (void *)lbl_1_data_1620A8[1]);
     Pane_SetPos(self->m29D4, &b);
     Picture_SetAutoPos(self->m29D4, 0);
     self->m29F4 = (O6C2D50 *)Picture_AddFromFile(self->m29D4, 0x29, (void *)lbl_1_data_16208C, 0);
@@ -146,7 +146,7 @@ extern "C" void SeasonRegisterHeader_Build(void *self_, void *arg) {
     self->m29E8 = SeasonButton_New(self->m29C4[0], 1);
     Pane_SetRoot(self->m29E8, 0);
     V6C2D50 c;
-    SeasonLayout_GetPicturePosition(&c, 0xd2e, (void *)t30[2]);
+    SeasonLayout_GetPicturePosition(&c, 0xd2e, (void *)lbl_1_data_1620A8[2]);
     Pane_SetPos(self->m29E8, &c);
     for (i = 0; i < 3; i++) {
         self->m29B8[i] = Picture_AddFromFile(self->m29C4[i], 0xd2e, (void *)lbl_1_data_162080[i], 0);
@@ -196,13 +196,17 @@ extern "C" void SeasonRegisterHeader_Build(void *self_, void *arg) {
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
+#pragma pool_data off
+#pragma pool_data off
 void SeasonRegisterHeader_PlaceCursor(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     s32 i = ListCursor_GetIndex((u8 *)arg0 + 0x2944);
-    CursorFrame_FitPictureFromFile(((SeasonRegisterHeader *)arg0)->unk29B4, 0xd2e, (s32)lbl_1_data_162078[((SeasonRegisterHeader *)arg0)->unk2940], 1);
-    SeasonLayout_GetPicturePosition(v, 0xd2e, lbl_1_data_1620A8[i]);
+    CursorFrame_FitPictureFromFile(((SeasonRegisterHeader *)arg0)->unk29B4, 0xd2e, (s32)((void * *)lbl_1_data_162078)[((SeasonRegisterHeader *)arg0)->unk2940], 1);
+    SeasonLayout_GetPicturePosition(v, 0xd2e, ((void * *)lbl_1_data_1620A8)[i]);
     Pane_SetPos(((SeasonRegisterHeader *)arg0)->unk29B4, v);
 }
+#pragma pool_data reset
+#pragma pool_data reset
 #pragma dont_inline reset
 
 #pragma cplusplus on

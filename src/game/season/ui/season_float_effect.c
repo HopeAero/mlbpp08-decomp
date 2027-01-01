@@ -27,7 +27,6 @@ extern s32 SeasonAnimatedPicture_GetPlaceIndex(void *);
 
 
 extern f32 lbl_1_bss_1EA30;
-extern f32 lbl_1_rodata_3A4DC;
 
 extern void Pane_SetPosXY(void *, f32, f32);
 extern f32 TimedValue_GetElapsed(void *);
@@ -359,16 +358,18 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec573404;
 
 extern void *SeasonFloatEffect_Create(void *);
 
+#pragma pool_data off
 void *SeasonFloatEffect_Create(void *arg0) {
     typedef struct { s32 a, b, c; } Words3;
     extern void *lbl_1_data_14A954[];
-    extern Words3 lbl_1_data_14A918;
+    extern Pmf12 lbl_1_data_14A918;
     SeasonAnimatedPicture_Init(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_14A954);
-    *(Words3 *)((u8 *)arg0 + 0xFC) = lbl_1_data_14A918;
+    *(Words3 *)((u8 *)arg0 + 0xFC) = (*(Words3 *)&lbl_1_data_14A918);
     *(s32 *)((u8 *)arg0 + 0x108) = 0;
     return arg0;
 }
+#pragma pool_data reset
 
 extern void *lbl_1_data_14A954[];
 #pragma cplusplus on
@@ -441,7 +442,7 @@ f32 lbl_1_data_14A908 = 32.0f;
 f32 lbl_1_data_14A90C = 0.25f;
 f32 lbl_1_data_14A910[2] = { 1.0f, -1.0f };
 extern "C" void SeasonFloatEffect_StepIdle(void);
-static Pmf12 s_57377C_init = { 0, -1, (void (*)())SeasonFloatEffect_StepIdle };
+Pmf12 lbl_1_data_14A918 = { 0, -1, (void (*)())SeasonFloatEffect_StepIdle };
 extern "C" void SeasonFloatEffect_StepRise(void *arg0);
 Pmf12 lbl_1_data_14A924 = { 0, -1, (void (*)())SeasonFloatEffect_StepRise };
 extern "C" void SeasonFloatEffect_StepFadeOut(u8 *arg0);
@@ -520,9 +521,9 @@ extern "C" void SeasonFloatEffect_StartAnimation(void *arg0) {
     ((void (*)(void *, f32, f32))Pane_SetScaleXY)(SeasonAnimatedPicture_GetPicture(arg0), 0.0f, 0.0f);
     Pane_SetPosXY(SeasonAnimatedPicture_GetPicture(arg0), 0.0f, 0.0f);
     ((Unk573174A *)SeasonAnimatedPicture_GetTimer(arg0))->vf08(0.0f, 0.0f, lbl_1_data_14A900);
-    ((Unk573174A *)((SeasonFloatEffect *)arg0)->timedValue)->vf08(0.0f, lbl_1_rodata_3A4DC, lbl_1_data_14A904);
+    ((Unk573174A *)((SeasonFloatEffect *)arg0)->timedValue)->vf08(0.0f, 1.0f, lbl_1_data_14A904);
     ((Unk5732E4B *)SeasonAnimatedPicture_GetFader(arg0))->vf18(SeasonAnimatedPicture_GetPicture(arg0));
-    ((Unk5732E4B *)SeasonAnimatedPicture_GetFader(arg0))->vf14(lbl_1_rodata_3A4DC);
+    ((Unk5732E4B *)SeasonAnimatedPicture_GetFader(arg0))->vf14(1.0f);
     *(Pmf12 *)((u8 *)arg0 + 0xFC) = lbl_1_data_14A948;
 }
 #pragma cplusplus reset

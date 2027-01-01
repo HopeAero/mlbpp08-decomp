@@ -196,7 +196,7 @@ extern s32 ListCursor_GetRow(void *);
 extern s32 Rect_GetWidth(void *);
 extern s32 Rect_GetHeight(void *);
 extern void SeasonLayout_GetIntegerBounds(void *, s32, u32, u32);
-extern u32 lbl_1_data_155A88[];
+extern s32 lbl_1_data_155A88[4];
 #pragma cplusplus on
 extern "C" void (L62EB20_Obj::*lbl_1_data_1560E0[])();
 #pragma cplusplus reset
@@ -1611,7 +1611,7 @@ void *lbl_1_data_155A48[16] = {
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,
     (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)CalendarDay_Build
 };
-static s32 d62620C[4] = { 0x4007445C, 0x40051DD0, 0x40051DD4, 0x40051DD8 };
+s32 lbl_1_data_155A88[4] = { 0x4007445C, 0x40051DD0, 0x40051DD4, 0x40051DD8 };
 static inline void *Make62620C(void *q) { if (q != 0) { q = ((void *(*)(void *))Pane_Create)(q); } return q; }
 static inline void *Make62620Cb(void *q) { if (q != 0) { q = ListCursor_Create(q); } return q; }
 extern "C" void CalendarMonth_CreateParts(void *arg0, void *arg1) {
@@ -1620,7 +1620,7 @@ extern "C" void CalendarMonth_CreateParts(void *arg0, void *arg1) {
     s32 *d;
     void *a1;
     a1 = arg1;
-    d = d62620C;
+    d = lbl_1_data_155A88;
     Vec62620C v;
     Math_ClearVec4(&v);
     self->h3c = ((void *(*)(void *))CalendarTitle_New)(a1);
@@ -1790,12 +1790,13 @@ const s32 lbl_1_rodata_3F100[38] = {
     6, 18, 7
 };
 
+#pragma pool_data off
 void CalendarMonth_PlaceCursorFrame(void *arg0)
 {
     f32 v[4] __attribute__((aligned(16)));
     s32 a[4] __attribute__((aligned(16)));
     s32 b[4] __attribute__((aligned(16)));
-    u32 *d = lbl_1_data_155A88;
+    u32 *d = ((u32 *)lbl_1_data_155A88);
     s32 sx, sy;
 
     Math_ClearVec4(v);
@@ -1810,6 +1811,7 @@ void CalendarMonth_PlaceCursorFrame(void *arg0)
         Pane_SetPosXY(((CalendarMonth *)arg0)->unk48, x, y);
     }
 }
+#pragma pool_data reset
 #pragma dont_inline reset
 
 void CalendarMonth_SetCursorIndex(void *arg0) {

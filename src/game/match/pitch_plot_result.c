@@ -84,7 +84,6 @@ extern void ResultScreen_BuildTeamCell(void *);
 extern u8 gPitchBreakSteps[];
 extern u32 gPitchMarkBlinkCount;
 extern s32 gPitchMarkDirections[];
-extern f32 lbl_1_rodata_141FC;
 extern f32 lbl_1_rodata_14368;
 extern void PitchPlotResult_ShowMarks(void *, f32);
 extern void PitchResult_ShowTeam(void *);
@@ -128,7 +127,6 @@ extern s32 PitchResult_GetTypePicture(s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *lbl_1_data_40050[];
 extern void *lbl_1_data_400C8[];
-extern const float lbl_1_rodata_141F8;
 extern void *PitchTypeRow_New(void *);
 extern void *PitchTypeTable_Create(void *);
 extern void PitchTypeTable_Build(void *);
@@ -420,7 +418,7 @@ void PitchTypeTable_Build(void *arg0) {
     for (i = 0, v = 0; i < 12; i++, p += 4, v += 21) {
         *(void **)(p + 0xDC) = PitchTypeRow_New(arg0);
         Pane_SetRoot(*(void **)(p + 0xDC), 0);
-        Pane_SetPosXY(*(void **)(p + 0xDC), lbl_1_rodata_141F8, v);
+        Pane_SetPosXY(*(void **)(p + 0xDC), 0.0f, v);
     }
 }
 
@@ -687,7 +685,7 @@ s32 PitchPath_Create(s32 arg0) {
 }
 
 M2C_UNK PitchPath_Clear(float *arg0) {
-    float v = lbl_1_rodata_141F8;
+    float v = 0.0f;
     arg0[1] = v;
     arg0[0] = v;
     *(u16 *)((char *)arg0 + 0xC) = 0;
@@ -849,7 +847,7 @@ extern "C" void PitchPlotResult_MovePitch(S1A9218 *self) {
     }
     Pane_SetPosXY(self->spr[self->cur], x, y);
     self->spr[self->cur]->vf10(1);
-    Node_SetAlpha(self->spr[self->cur], lbl_1_rodata_141FC);
+    Node_SetAlpha(self->spr[self->cur], 1.0f);
 }
 #pragma cplusplus reset
 
@@ -1170,7 +1168,7 @@ extern "C" void PitchPlotResult_BuildParts(S1A9D58 *self) {
 
 void PitchPlotResult_ShowTeam(void *arg0) {
     PitchResult_ShowTeam(arg0);
-    PitchPlotResult_ShowMarks(arg0, lbl_1_rodata_141FC);
+    PitchPlotResult_ShowMarks(arg0, 1.0f);
     PitchPlotResult_FillTeamTypes(arg0);
 }
 
@@ -1179,7 +1177,7 @@ extern void PitchPlotResult_ShowMarks(void *, f32);
 extern void PitchPlotResult_FillPitcherTypes(u8 *);
 void PitchPlotResult_ShowPitcher(void *arg0, s32 arg1) {
     PitchResult_ShowPitcher(arg0);
-    PitchPlotResult_ShowMarks(arg0, lbl_1_rodata_141FC);
+    PitchPlotResult_ShowMarks(arg0, 1.0f);
     ((void (*)(void *, s32))PitchPlotResult_FillPitcherTypes)(arg0, arg1);
 }
 #pragma use_lmw_stmw on
@@ -1380,7 +1378,7 @@ extern "C" void PitchPlotResult_SetReplay(void *arg0, int arg1) {
     (*(V1A9454 **)((u8 *)arg0 + 0x3548))->vf10(0);
     if (arg1 == 0) {
         (*(V1A9454 **)((u8 *)arg0 + 0x3548))->vf10(1);
-        PitchPlotResult_ShowMarks(arg0, lbl_1_rodata_141FC);
+        PitchPlotResult_ShowMarks(arg0, 1.0f);
     } else if (arg1 == 1) {
         (*(V1A9454 **)((u8 *)arg0 + 0x3544))->vf10(1);
         PitchPlotResult_HideMarks(arg0);

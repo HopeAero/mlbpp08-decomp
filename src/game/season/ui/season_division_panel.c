@@ -1418,7 +1418,7 @@ struct S67BFFC { u8 pad0[0xDC]; s32 dc; void *e0; void *e4[7]; void *m100[7]; vo
 s32 headIcon_67BFFC = 0x4000197C;
 s32 headMsg_67BFFC = 0x40001A44;
 s32 lbl_1_data_15D820 = 0x40001550;
-static s32 rowRect_67BFFC[2] = { 0x400001C4, 0x400001C8 };
+s32 lbl_1_data_15D828[2] = { 0x400001C4, 0x400001C8 };
 s32 cardPos_67BFFC[2] = { 0x40000130, 0x4000012C };
 s32 iconPos_67BFFC[4] = { 0x40000134, 0x40000138, 0x4000013C, 0x40000128 };
 typedef V67BFFC (*Pos67BFFC)(s32, s32);
@@ -1472,9 +1472,9 @@ extern "C" void TeamName_ShowTeam(void *, s32);
 struct O67C390 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 struct S67C390 { u8 pad0[0xDC]; s32 dc; void *e0; void *e4[7]; void *m100[7]; void *m11c[7]; void *m138[7][3]; void *m18c[7]; };
 
-extern s32 lbl_1_data_15D828[2] ;
 
 /* Shows the clubs and results for the chosen division. */
+#pragma pool_data off
 #pragma pool_data off
 void SeasonDivisionPanel_FillDivisionStandings(void * self_, s32 a, s32 b) {
     S67C390 * self = (S67C390 *)self_;
@@ -1513,6 +1513,7 @@ void SeasonDivisionPanel_FillDivisionStandings(void * self_, s32 a, s32 b) {
         self->dc += Rect_GetHeight(v8);
     }
 }
+#pragma pool_data reset
 #pragma pool_data reset
 #pragma cplusplus reset
 

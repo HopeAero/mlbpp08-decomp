@@ -24,7 +24,7 @@ void *WindPanel_Create(u8 *, s32);
 struct VObjC9C88 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 #pragma cplusplus reset
 
-extern s32 lbl_1_data_13F00[];
+extern s32 lbl_1_data_13F00[8];
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern s32 AnimatedSprite_New(s32, void *);
 extern void fn_1_21CC4(s32, f32);
@@ -62,7 +62,7 @@ extern void NumberText_SetAlign(void *, s32);
 
 extern void *lbl_1_data_13F68[];
 extern void *lbl_1_data_13F28[];
-extern s32 lbl_1_data_13F20[];
+extern s32 lbl_1_data_13F20;
 extern void PictureGroup_Load(s32);
 extern s32 PictureGroup_New(s32);
 extern void PictureGroup_SetParent(void *, void *);
@@ -173,8 +173,8 @@ extern "C" void *WindPanel_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 #pragma cplusplus on
-static s32 tblC9B6C[8] = { 0x40009BEC, 0x40009CC4, 0x40009D54, 0x40009C34, 0x40009BA4, 0x40009C7C, 0x40009D9C, 0x40009D0C };
-static s32 idC9B6C = 0x40006320;
+s32 lbl_1_data_13F00[8] = { 0x40009BEC, 0x40009CC4, 0x40009D54, 0x40009C34, 0x40009BA4, 0x40009C7C, 0x40009D9C, 0x40009D0C };
+s32 lbl_1_data_13F20 = 0x40006320;
 s32 lbl_1_data_13F24 = 0x400065E4;
 void WindPanel_Build(void *arg0) {
     u8 *p = (u8 *)arg0;
@@ -183,7 +183,7 @@ void WindPanel_Build(void *arg0) {
     Pane_SetRoot(p + 0xE0, 0);
     *(s32 *)(p + 0x1C0) = AnimatedSprite_New(*(s32 *)(p + 0xDC), p + 0xE0);
     Pane_SetRoot((void *)*(s32 *)(p + 0x1C0), 0);
-    AnimatedSprite_SetData((u8 *)(*(s32 *)(p + 0x1C0)), 0x78, tblC9B6C[0], 0x78, idC9B6C);
+    AnimatedSprite_SetData((u8 *)(*(s32 *)(p + 0x1C0)), 0x78, lbl_1_data_13F00[0], 0x78, lbl_1_data_13F20);
     fn_1_21CC4(*(s32 *)(p + 0x1C0), 0.5f);
     *(void **)(p + 0x1C4) = NumberText_Create(p + 0xE0, 1, 1);
     Pane_SetRoot(*(void **)(p + 0x1C4), 0);
@@ -196,14 +196,16 @@ void WindPanel_Build(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
+#pragma pool_data off
+#pragma pool_data off
 extern "C" void WindPanel_SetWind(u8 *arg0, s32 arg1, u8 arg2) {
-    extern s32 lbl_1_data_13F00[];
-    extern s32 lbl_1_data_13F20[];
     extern void NumberText_SetValue(void *, s32, s32, s32);
     ((VObjC9C88 *)(arg0 + 0xe0))->v10(arg1 != 0);
-    AnimatedSprite_SetData((u8 *)(*(s32 *)(arg0 + 0x1c0)), 0x78, lbl_1_data_13F00[arg2], 0x78, lbl_1_data_13F20[0]);
+    AnimatedSprite_SetData((u8 *)(*(s32 *)(arg0 + 0x1c0)), 0x78, lbl_1_data_13F00[arg2], 0x78, ((s32 *)&lbl_1_data_13F20)[0]);
     NumberText_SetValue((void *)(*(s32 *)(arg0 + 0x1c4)), arg1, 1, 0);
 }
+#pragma pool_data reset
+#pragma pool_data reset
 #pragma cplusplus reset
 
 void* Button_Destroy(void* arg0, int arg1) {

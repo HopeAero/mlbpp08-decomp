@@ -600,7 +600,7 @@ void SeasonNumberSpinner_SetValueRange(void *, int, int);
 void SeasonNumberSpinner_SetDigitSpacing(u8 *, s32);
 void Pane_SetPos(void *, void *);
 }
-static s32 d14B628_57C14C = 0x40034894;
+s32 lbl_1_data_14B628 = 0x40034894;
 #pragma dont_inline on
 // x
 #pragma cplusplus on
@@ -609,7 +609,6 @@ extern "C" {
 void SeasonNumberSpinner_SetValueRange(void *, int, int);
 void SeasonNumberSpinner_SetDigitSpacing(u8 *, s32);
 }
-extern s32 lbl_1_data_14B628;
 /* Creates the number, digit highlight and optional grade icon. */
 extern "C" void SeasonNumberSpinner_BuildNumberDisplay(void *self_, void *arg1) {
     s32 i;

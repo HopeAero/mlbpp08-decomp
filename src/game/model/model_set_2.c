@@ -22,7 +22,6 @@ typedef struct Unk1326CC {
 
 extern void PoseChange_Create(void *);
 extern const f32 lbl_1_rodata_12F60;
-extern f32 lbl_1_rodata_12F64;
 extern void Vec_AddSelf(void *, void *);
 extern void Model_TurnLimbs(void *);
 typedef f32 Vec177C88[4] __attribute__((aligned(16)));
@@ -769,7 +768,7 @@ void SwingReach_Apply(void *arg0, s32 arg1) {
         Model_TurnLimbs(arg0);
         p = M2C_FIELD(arg0, u8 **, 0x8) + 0x460;
         zero = 0.0f;
-        one = lbl_1_rodata_12F64;
+        one = 1.0f;
         for (i = 5; i < 0x13; i++) {
             v[0] = -M2C_FIELD(arg0, f32 *, 0x10);
             v[1] = zero;
@@ -1033,13 +1032,13 @@ void SwingReach_PlaceNextBone(void *arg0, void *arg1, void *arg2, void *arg3) {
     Quat_Create(a);
     Quat_Create(b);
     Quat_Create(c);
-    Quat_Set(c, pivot[0], pivot[1], pivot[2], lbl_1_rodata_12F64);
+    Quat_Set(c, pivot[0], pivot[1], pivot[2], 1.0f);
     copyVec177C88(b, (f32 *)(joint + 0x90));
     copyVec177C88(a, b);
     Quat_Invert(b);
     Quat_MultiplyBy(a, c);
     Quat_MultiplyBy(a, b);
-    Vec4_Set(node + 0xD0, a[0], a[1], a[2], lbl_1_rodata_12F64);
+    Vec4_Set(node + 0xD0, a[0], a[1], a[2], 1.0f);
     Vec_AddSelf(node + 0xD0, joint + 0xD0);
     Quat_Destroy(c, -1);
     Quat_Destroy(b, -1);
