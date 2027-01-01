@@ -76,7 +76,7 @@ typedef struct Obj685244 {
     u16 unk3C;
     u8 unk3E;
 } Obj685244;
-extern s32 lbl_1_bss_22958[29];
+extern s32 lbl_1_bss_22958[28];
 extern void *lbl_1_data_15E0B4[];
 extern u32 PlayerTable_GetMainPosition(u16);
 extern u32 PlayerTable_GetBattingSide(u16);
@@ -1947,3 +1947,5 @@ void *lbl_1_data_15E094[3] = { 0, 0, (void *)ExpansionCountryList_Free };
 void *lbl_1_data_15E0A0[4] = { 0, 0, (void *)ExpansionCountryList_DestroyBlock, 0 };
 s32 lbl_1_data_15E0B0[1] = { 127 };
 void *lbl_1_data_15E0B4[3] = { 0, 0, (void *)Growth_DestroyRecord };
+
+s32 lbl_1_bss_22958[28];

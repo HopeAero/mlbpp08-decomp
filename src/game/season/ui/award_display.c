@@ -314,7 +314,7 @@ static inline void c_578864(void *o, int a) { ((C578864 *)o)->v3C(a); }
 
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void *Node_AddChild(void *);
-extern "C" void Pane_SetScaleXY(f32, f32);
+extern "C" void Pane_SetScaleXY(void *, f32, f32);
 #pragma fp_contract off
 #pragma opt_common_subs off
 
@@ -985,15 +985,13 @@ extern "C" void SeasonAnimatedBanner_StartAnimation(void *arg0) {
 
 #pragma cplusplus reset
 
-extern f32 TimedValue_GetCurrentValue();
-extern void Pane_SetScaleXY(f32, f32);
+extern f32 TimedValue_GetCurrentValue(void *);
+extern void Pane_SetScaleXY(void *, f32, f32);
 /* Applies the current animation scale to both axes of the banner picture. */
 void SeasonAnimatedBanner_ApplyAnimatedScale(void *arg0) {
     f32 f;
-    SeasonAnimatedPicture_GetTimer(arg0);
-    f = TimedValue_GetCurrentValue();
-    SeasonAnimatedPicture_GetPicture(arg0);
-    Pane_SetScaleXY(f, f);
+    f = TimedValue_GetCurrentValue((void *)SeasonAnimatedPicture_GetTimer(arg0));
+    Pane_SetScaleXY((void *)SeasonAnimatedPicture_GetPicture(arg0), f, f);
 }
 
 extern s32 SeasonAnimatedPicture_GetPlaceIndex(void *);

@@ -49,7 +49,6 @@ extern const s32 lbl_1_rodata_3DFF8[2];
 extern s32 Team_GetLeague();
 extern u8 lbl_1_data_15498C[12], lbl_1_data_154998[12], lbl_1_data_1549A4[12], lbl_1_data_154980[12], lbl_1_data_1549B0[12];
 extern u8 lbl_1_data_15495C[12], lbl_1_data_154968[12];
-extern f32 lbl_1_rodata_3EB40;
 extern void *lbl_1_data_154B98[];
 /* Object with 32 numbered child icons on a layout. */
 void *StandingsRow_Create(void *arg0);
@@ -637,6 +636,55 @@ static inline u8 pair605088(s8 t, u8 n) { u8 r; if (t == 0) r = 0; else { r = n 
 
 #pragma cplusplus on
 
+#pragma cplusplus off
+/* What a row of the standings shows. */
+typedef struct Rec606440 { s32 a, b, c, d, e, f, g; f32 h; s32 i; u8 j, k, l, m; s32 n; } Rec606440;
+void StandingsRow_CopyData(Rec606440 *, Rec606440 *);
+
+/* Puts in blank what a row of the standings shows. */
+Rec606440 *StandingsRow_InitData(Rec606440 *arg0) {
+    arg0->a = 0;
+    arg0->b = 0x2C;
+    arg0->c = 2;
+    arg0->d = 3;
+    arg0->e = 0;
+    arg0->f = 0;
+    arg0->g = 0;
+    arg0->h = 0.0f;
+    arg0->i = 0;
+    arg0->j = 0;
+    arg0->k = 0;
+    arg0->l = 0;
+    arg0->m = 0;
+    arg0->n = 0;
+    return arg0;
+}
+
+/* Empties a row of the standings. */
+void StandingsRow_ClearData(Rec606440 *arg0) {
+    Rec606440 tmp;
+    StandingsRow_CopyData(arg0, StandingsRow_InitData(&tmp));
+}
+
+/* Copies what a row of the standings shows. */
+void StandingsRow_CopyData(Rec606440 *arg0, Rec606440 *__restrict arg1) {
+    arg0->a = arg1->a;
+    arg0->b = arg1->b;
+    arg0->c = arg1->c;
+    arg0->d = arg1->d;
+    arg0->e = arg1->e;
+    arg0->f = arg1->f;
+    arg0->g = arg1->g;
+    arg0->h = arg1->h;
+    arg0->i = arg1->i;
+    arg0->j = arg1->j;
+    arg0->k = arg1->k;
+    arg0->l = arg1->l;
+    arg0->m = arg1->m;
+    arg0->n = arg1->n;
+}
+#pragma cplusplus reset
+
 void *StandingsRow_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_154B98);
@@ -935,7 +983,7 @@ extern "C" void StandingsRow_SetTeam(u8 *arg0, u8 *arg1) {
     NumberText_SetValue(*(void **)(arg0 + 0xFC), *(s32 *)(arg1 + 0x14), 1, 0);
     NumberText_SetPercentage(*(void **)(arg0 + 0x100), *(s32 *)(arg1 + 0x18), 0);
     (*(V5EF1D4 **)(arg0 + 0x104))->vf10(1);
-    if (lbl_1_rodata_3EB40 == *(f32 *)(arg1 + 0x1C) && *(s32 *)(arg1 + 0x28) > 0) {
+    if (0.0f == *(f32 *)(arg1 + 0x1C) && *(s32 *)(arg1 + 0x28) > 0) {
         NumberText_SetFloat(*(void **)(arg0 + 0x104), 1, *(f32 *)(arg1 + 0x1C), 1, 0);
     } else {
         NumberText_SetDecimalOrBlank(*(void **)(arg0 + 0x104), 1, *(f32 *)(arg1 + 0x1C));

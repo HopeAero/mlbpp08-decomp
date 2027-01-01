@@ -171,6 +171,7 @@ game/home_run/home_run_points_screen.c
 game/home_run/home_run_record_menu.c
 game/home_run/home_run_stadium_menu.c
 game/league/league_flow.c
+game/league/league_info_menu.c
 game/league/league_injury_screen.c
 game/league/league_main_menu.c
 game/league/league_main_menu_2.c
@@ -668,6 +669,7 @@ game/season/all_star_data.c
 game/season/all_star_votes_panel.c
 game/season/arrange_export_task.c
 game/season/awards.c
+game/season/club_setup.c
 game/season/condition_and_rotation.c
 game/season/condition_and_rotation_2.c
 game/season/condition_pool.c
@@ -678,6 +680,7 @@ game/season/day_work.c
 game/season/decline.c
 game/season/draft_prospects.c
 game/season/draft_prospects_3.c
+game/season/draft_scouting_text.c
 game/season/expansion_roster_lists.c
 game/season/finance_display.c
 game/season/finance_display_2.c
@@ -686,6 +689,7 @@ game/season/game_mode_parts.c
 game/season/growth_defaults_init.c
 game/season/injuries_and_player_worth.c
 game/season/majors_picker.c
+game/season/match_roster.c
 game/season/menu/ability_search_menu.c
 game/season/menu/calendar_menu.c
 game/season/menu/career_record_book_menu.c
@@ -720,6 +724,7 @@ game/season/menu/season_help_panel.c
 game/season/menu/season_intro_2.c
 game/season/menu/season_intro_movie_menu.c
 game/season/menu/season_leaders_menu.c
+game/season/menu/season_lineup_menus.c
 game/season/menu/season_map_menu.c
 game/season/menu/season_match_entry_menu.c
 game/season/menu/season_match_points_menu.c
@@ -761,9 +766,13 @@ game/season/menu/year_stats_menu.c
 game/season/message_queue.c
 game/season/options_row.c
 game/season/performance_score.c
+game/season/player_generator.c
 game/season/player_pool_shared.c
 game/season/player_search.c
+game/season/player_stat_records.c
 game/season/postseason_and_records.c
+game/season/postseason_and_records_2.c
+game/season/retirement.c
 game/season/roster_and_period_stats.c
 game/season/roster_plan.c
 game/season/roster_work.c
@@ -775,9 +784,13 @@ game/season/schedule_maker.c
 game/season/schedule_maker_2.c
 game/season/script.c
 game/season/search_session_and_feats.c
+game/season/season_cheer.c
+game/season/season_controls.c
+game/season/season_data_base.c
 game/season/season_dates.c
 game/season/season_feats.c
 game/season/season_match_bonus.c
+game/season/season_match_bonus_2.c
 game/season/season_match_bonus_init.c
 game/season/season_messages.c
 game/season/season_mode_data.c
@@ -793,6 +806,7 @@ game/season/season_practice_views.c
 game/season/season_save.c
 game/season/season_scenes.c
 game/season/season_setup_and_calendar.c
+game/season/season_team_setup.c
 game/season/season_work_data.c
 game/season/team_growth.c
 game/season/team_growth_sources.c
@@ -847,6 +861,7 @@ game/season/ui/player_ranking_list.c
 game/season/ui/player_rating_display.c
 game/season/ui/player_search_choice_list.c
 game/season/ui/player_search_result_list.c
+game/season/ui/rating_display_base.c
 game/season/ui/retired_players_panel.c
 game/season/ui/roster_panel.c
 game/season/ui/row_widgets.c
@@ -858,6 +873,7 @@ game/season/ui/season_animated_picture.c
 game/season/ui/season_animated_picture_2.c
 game/season/ui/season_change_gauge.c
 game/season/ui/season_character.c
+game/season/ui/season_character_2.c
 game/season/ui/season_character_3.c
 game/season/ui/season_character_4.c
 game/season/ui/season_division_panel.c
@@ -975,6 +991,7 @@ game/stadium/stadium_view.c
 game/stadium/tropicana_field.c
 game/stadium/wrigley_field.c
 game/stadium/yankee_stadium.c
+game/success/success.c
 game/success/success_ability_learn.c
 game/success/success_ability_learn_2.c
 game/success/success_ability_learn_3.c
