@@ -5,6 +5,7 @@ engine/2d/mesh_pane.c
 engine/2d/mesh_pane_init.c
 engine/2d/origin_node.c
 engine/2d/palette_anim.c
+engine/2d/pane_init.c
 engine/2d/picture.c
 engine/2d/picture_anim.c
 engine/2d/picture_init.c
@@ -30,6 +31,7 @@ engine/gfx/texture_scroll.c
 engine/math/buttons.c
 engine/math/math_2.c
 engine/math/mtx.c
+engine/math/mtx_init.c
 engine/math/skin.c
 engine/model/default_render.c
 engine/model/default_render_init.c
@@ -175,6 +177,7 @@ game/life/life_growth_extra.c
 game/life/life_history_menu.c
 game/life/life_item.c
 game/life/life_items_menu_init.c
+game/life/life_keep_career_menu.c
 game/life/life_marriage_menu.c
 game/life/life_match_exp.c
 game/life/life_match_panel.c
@@ -420,6 +423,7 @@ game/quick_play/quick_life_panel.c
 game/quick_play/quick_life_turn.c
 game/quick_play/quick_pause_detail.c
 game/quick_play/quick_pause_detail_init.c
+game/quick_play/quick_pause_menu.c
 game/quick_play/quick_play.c
 game/quick_play/quick_play_screen.c
 game/quick_play/quick_turn_menu.c
@@ -483,6 +487,7 @@ game/season/menu/season_intro_2.c
 game/season/menu/season_leaders_menu.c
 game/season/menu/season_match_points_menu.c
 game/season/menu/season_own_part_player_list.c
+game/season/menu/season_player_edit.c
 game/season/menu/season_player_edit_select_menu.c
 game/season/menu/season_roster_move_menu.c
 game/season/menu/season_roster_news_menu.c
@@ -565,6 +570,7 @@ game/season/ui/search_choice_list_constants.c
 game/season/ui/search_filter_view.c
 game/season/ui/search_range_list_constants.c
 game/season/ui/season_advance_button.c
+game/season/ui/season_animated_picture.c
 game/season/ui/season_animated_picture_2.c
 game/season/ui/season_character.c
 game/season/ui/season_character_3.c
@@ -577,6 +583,7 @@ game/season/ui/season_picture.c
 game/season/ui/season_picture_2.c
 game/season/ui/season_picture_2_2.c
 game/season/ui/season_picture_3.c
+game/season/ui/season_picture_5.c
 game/season/ui/season_picture_6.c
 game/season/ui/season_picture_7.c
 game/season/ui/season_picture_init.c
@@ -667,6 +674,7 @@ game/success/success_place_menu_2.c
 game/success/success_place_steps.c
 game/success/success_place_steps_2.c
 game/success/success_settings.c
+game/success/success_shop.c
 game/success/success_stage.c
 game/success/success_state_init.c
 game/success/training_cards.c
@@ -709,6 +717,7 @@ game/unsorted/text_000328C0.c
 game/unsorted/text_000362B8.c
 game/unsorted/text_0003ABC8.c
 game/unsorted/text_00041234.c
+game/unsorted/text_00048D90.c
 game/unsorted/text_000578B8.c
 game/unsorted/text_000D967C.c
 game/unsorted/text_000EBA14.c
