@@ -475,7 +475,7 @@ u32 pageTexture_2A6BC0[2][15] = {
     { 0x400E62D4, 0x400E631C, 0x400E6364, 0x400E63AC, 0x400E63F4, 0x400E643C, 0x400E6484, 0x400E64CC,
       0x400E6514, 0x400E655C, 0x400E65EC, 0x400E61D0, 0x400E6218, 0x400E6260, 0x400E667C },
 };
-static u8 rowHasDetail_2A6BC0[4] = { 0, 1, 1, 1 };
+u8 lbl_1_data_6EE60[4] = { 0, 1, 1, 1 };
 inline Screen_2A45AC::Screen_2A45AC(List_2A45AC *&cur) : title(0), logo(0), header(0), benchBar(0), pitcherBar(0), starters(0), benchers(0), pitchers(0) {
     s32 i;
     s16 first;
@@ -707,8 +707,8 @@ extern void PracticeOrderMenu_StartScroll(u8 *, s32, f32);
 extern s32 PracticeOrderMenu_GetLineupRow(u8 *, int, int);
 extern s32 PracticeOrderMenu_GetPlayerData(void *, s16);
 extern void PracticeOrderMenu_SwapSlots(u8 *, int, int, int, int);
-extern u8 lbl_1_data_6EE60[];
 /* Handles switching reserve pages, swapping players in the batting order, and starting practice. */
+#pragma pool_data off
 void PracticeOrderMenu_Update(u8 *p) {
     s32 next, i, limit;
     u8 *obj;
@@ -1052,6 +1052,7 @@ void PracticeOrderMenu_Update(u8 *p) {
     if ((((PracticeOrderMenu *)p)->unk3A80) != lbl_1_data_6EE60[(((PracticeOrderMenu *)p)->unk3A20)])
         (((PracticeOrderMenu *)p)->unk3A80) = lbl_1_data_6EE60[(((PracticeOrderMenu *)p)->unk3A20)];
 }
+#pragma pool_data reset
 
 /* Plays the screen open sound and shows the primary selection cursor. */
 void PracticeOrderMenu_OnOpen(u8 *arg0) {
@@ -1321,7 +1322,7 @@ extern "C" void PracticeOrderMenu_Build(void *arg0) {
     Pane_SetX(self->cursor[self->picking], self->x[self->row] + self->stepX[self->row] * ListCursor_GetColumn(list));
     Pane_SetY(self->cursor[self->picking], self->y[self->row] + self->stepY[self->row] * ListCursor_GetRow(list));
     CursorFrame_SetSizeKind(self->cursor[self->picking], 6);
-    self->hasDetail = rowHasDetail_2A6BC0[self->row];
+    self->hasDetail = lbl_1_data_6EE60[self->row];
 }
 #pragma fp_contract reset
 #pragma cplusplus reset

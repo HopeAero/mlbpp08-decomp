@@ -166,11 +166,12 @@ void LifeGoalsMenu_BuildStep(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *lbl_1_data_1364B0[];
-extern "C" void *lbl_1_data_136518[];
+extern s32 lbl_1_data_1364B0[20];
+extern s32 lbl_1_data_136518[2];
 extern "C" void LifeGoalsMenu_SlideYear(void *, s32, s32);
 extern "C" void LifeGoalsMenu_ShowText(void *, s32);
 /* Handles the screen of goals: change year and move along the list. */
+#pragma pool_data off
 extern "C" void LifeGoalsMenu_Update(u8 *self) {
     if (((LifeGoalsMenu *)self)->unk334C != 0) {
         s32 index = PageArrows_GetIndex((void *)(((LifeGoalsMenu *)self)->unk2BC4));
@@ -179,7 +180,7 @@ extern "C" void LifeGoalsMenu_Update(u8 *self) {
         LifeCareerSheetMenu_Update();
         if (Input_IsNextTabPressed(0) != 0) {
             if ((*(Obj43B55C **)(self + 0x2BC4))->vf48() != 0) {
-                Picture_Load(((LifeGoalsMenu *)self)->unk2BC0, 0x10BD, (s32)lbl_1_data_1364B0[PageArrows_GetIndex((void *)(((LifeGoalsMenu *)self)->unk2BC4))]);
+                Picture_Load(((LifeGoalsMenu *)self)->unk2BC0, 0x10BD, (s32)((void * *)lbl_1_data_1364B0)[PageArrows_GetIndex((void *)(((LifeGoalsMenu *)self)->unk2BC4))]);
                 Pane_SetPos(((LifeGoalsMenu *)self)->unk2BC0, self + 0x2FA0);
                 ((LifeGoalsMenu *)self)->unk2BB8 = 0;
                 ((LifeGoalsMenu *)self)->unk334C = 1;
@@ -187,7 +188,7 @@ extern "C" void LifeGoalsMenu_Update(u8 *self) {
             }
         } else if (Input_IsPreviousTabPressed(0) != 0) {
             if ((*(Obj43B55C **)(self + 0x2BC4))->vf44() != 0) {
-                Picture_Load(((LifeGoalsMenu *)self)->unk2BC0, 0x10BD, (s32)lbl_1_data_1364B0[PageArrows_GetIndex((void *)(((LifeGoalsMenu *)self)->unk2BC4))]);
+                Picture_Load(((LifeGoalsMenu *)self)->unk2BC0, 0x10BD, (s32)((void * *)lbl_1_data_1364B0)[PageArrows_GetIndex((void *)(((LifeGoalsMenu *)self)->unk2BC4))]);
                 Pane_SetPos(((LifeGoalsMenu *)self)->unk2BC0, self + 0x2FA0);
                 ((LifeGoalsMenu *)self)->unk2BB8 = 1;
                 ((LifeGoalsMenu *)self)->unk334C = 1;
@@ -197,8 +198,10 @@ extern "C" void LifeGoalsMenu_Update(u8 *self) {
         LifeGoalsMenu_ShowText(self, PageArrows_GetIndex((void *)(((LifeGoalsMenu *)self)->unk2BC4)));
     }
 }
+#pragma pool_data reset
 
 /* Slides out the goals of a year and brings in those of the next. */
+#pragma pool_data off
 extern "C" void LifeGoalsMenu_SlideYear(void *arg0, s32 from, s32 to) {
     typedef struct {
         u8 pad0[0x2BB8]; s32 forward; u8 pad2BBC[0x14]; V43A200 *lists[20]; void *items[200]; VObj445428 *icons[20];
@@ -207,7 +210,7 @@ extern "C" void LifeGoalsMenu_SlideYear(void *arg0, s32 from, s32 to) {
     Menu *menu = (Menu *)arg0;
     s32 fromX;
     s32 toX;
-    s32 width = SeasonLayout_GetMarkerWidthByPair(0x10BD, lbl_1_data_136518);
+    s32 width = SeasonLayout_GetMarkerWidthByPair(0x10BD, ((void * *)lbl_1_data_136518));
 
     menu->lists[from]->v2C(1);
     if (menu->counts[from] != 0) {
@@ -240,6 +243,7 @@ extern "C" void LifeGoalsMenu_SlideYear(void *arg0, s32 from, s32 to) {
         menu->sliding = 0;
     }
 }
+#pragma pool_data reset
 
 #pragma cplusplus reset
 
@@ -267,11 +271,11 @@ extern "C" s32 PageArrows_GetIndex(void *);
 #pragma cplusplus on
 s32 basePos43A200 = 0x40000078;
 s32 windowTex43A200 = 0x400005D4;
-static s32 nameTex43A200[20] = { 0x40000658, 0x400006A0, 0x400006E8, 0x40000730, 0x40000778, 0x400007C0, 0x40000808, 0x40000850, 0x40000898, 0x400008E0, 0x40000928, 0x40000970, 0x400009B8, 0x40000A00, 0x40000A48, 0x40000A90, 0x40000AD8, 0x40000B20, 0x40000B68, 0x40000BB0 };
+s32 lbl_1_data_1364B0[20] = { 0x40000658, 0x400006A0, 0x400006E8, 0x40000730, 0x40000778, 0x400007C0, 0x40000808, 0x40000850, 0x40000898, 0x400008E0, 0x40000928, 0x40000970, 0x400009B8, 0x40000A00, 0x40000A48, 0x40000A90, 0x40000AD8, 0x40000B20, 0x40000B68, 0x40000BB0 };
 s32 lbl_1_data_136500[2] = {0x40000050, 0x00000000};
 s32 lbl_1_data_136508[2] = {0x40000064, 0x40000068};
 s32 lbl_1_data_136510[2] = {0x4000006C, 0x40000070};
-static s32 d70_43A200[2] = {0x40000054, 0x40000058};
+s32 lbl_1_data_136518[2] = {0x40000054, 0x40000058};
 s32 lbl_1_data_136520[2] = {0x4000005C, 0x40000060};
 s32 lbl_1_data_136528[2] = {0x40000084, 0x40000088};
 s32 lbl_1_data_136530[2] = {0x4000007C, 0x40000080};
@@ -330,12 +334,12 @@ extern "C" void LifeGoalsMenu_Build(u8 *arg0) {
     SeasonLayout_GetPicturePosition(v90, 0x10BD, lbl_1_data_136500[0]);
     Vec_Add(a0, v90, base);
     Math_CopyVec4_F118(arg0 + 0x2FA0, a0);
-    p = Picture_AddFromFile((void *)Screen_GetLayer(arg0, 0xC), 0x10BD, nameTex43A200[0], 0);
+    p = Picture_AddFromFile((void *)Screen_GetLayer(arg0, 0xC), 0x10BD, lbl_1_data_1364B0[0], 0);
     ((LifeGoalsMenu *)arg0)->unk2BC0 = p;
     Pane_SetRoot(p, 0);
     Pane_SetPos(((LifeGoalsMenu *)arg0)->unk2BC0, arg0 + 0x2FA0);
 
-    SeasonLayout_GetIntegerBoundsByPair(size, 0x10BD, &d70_43A200[0]);
+    SeasonLayout_GetIntegerBoundsByPair(size, 0x10BD, &lbl_1_data_136518[0]);
     obj = (V43A200 *)Screen_CreatePanel((void *)Screen_GetLayer(arg0, 0xB), 0);
     *(V43A200 **)(arg0 + 0x2BC8) = obj;
     Pane_SetRoot(obj, 0);

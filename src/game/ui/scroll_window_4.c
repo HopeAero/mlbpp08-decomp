@@ -206,7 +206,7 @@ extern "C" void ScrollList_UpdateVisibleNodes(void *arg0, s32 arg1);
 
 extern void *ScrollNodeList_GetSlot(void *, void *);
 
-int fn_1_54592C(arg0)
+__declspec(weak) int fn_1_54592C(arg0)
 int *arg0;
 {
     return ScrollNodeList_GetSize(arg0);

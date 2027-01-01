@@ -776,7 +776,9 @@ extern "C" void GradeIconHolder_Set(void *a0, void *a1) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
+#pragma force_active on
 const f32 lbl_1_rodata_292B4[3] = { 2.0f, 4.0f, 0.0f };
+#pragma force_active reset
 void *lbl_1_data_1331F8[16] = {
     0, 0, (void *)LifePracticePanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

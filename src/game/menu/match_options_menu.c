@@ -379,7 +379,7 @@ void *MatchOptionsMenu_GetHelpPicture(s32 arg0) {
 typedef struct { void *a; s32 b; s32 c; } T_E7460;
 extern s32 lbl_1_data_16580;
 extern T_E7460 lbl_1_bss_81F8;
-static const u32 screenFilesE74[6] = { 0x1F, 0x687, 0xBDD, 0x219, 0xA9, 0 };
+const u32 screenFilesE74[6] = { 0x1F, 0x687, 0xBDD, 0x219, 0xA9, 0 };
 /* the pictures of each option: table, how many, first text */
 extern s32 lbl_1_data_166BC[];
 extern s32 lbl_1_data_166C0[];

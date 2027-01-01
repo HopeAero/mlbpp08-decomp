@@ -425,7 +425,7 @@ void Shop_FreeCardPool(void) {
 
 void *ShopItem_Get(u32 arg0);
 s32 ShopItem_GetKind(s8 *arg0);
-static const char sid44C10[4] = "SID";
+const char lbl_1_rodata_44C10[4] = "SID";
 s32 ShopItem_GetSubgroup(u32 arg0) {
     s8 *item = (s8 *)ShopItem_Get(arg0);
     s32 index;
@@ -668,6 +668,7 @@ void Save_PackUnlockedExtras(u8 *arg0) {
 }
 
 #pragma cplusplus on
+#pragma pool_data off
 extern "C" void ShopItem_LoadTable(void) {
     extern void *FileLoader_GetBuffer(void *, s32);
     extern void ShopItemFile_SwapWord(u32 *);
@@ -676,7 +677,6 @@ extern "C" void ShopItem_LoadTable(void) {
     extern s32 strcmp(void *, const char *);
     extern Ent6D548C gShopItemTable[0x16F];
     extern u32 gShopItems;
-    extern const char lbl_1_rodata_44C10[];
     File6D548C *file = (File6D548C *)FileLoader_GetBuffer(Engine_GetFiles(), 0xD5A);
     Ent6D548C *src = file->entries;
     Hdr6D548C hdr;
@@ -708,6 +708,7 @@ extern "C" void ShopItem_LoadTable(void) {
     }
     gShopItems = (u32)gShopItemTable;
 }
+#pragma pool_data reset
 #pragma cplusplus reset
 
 #pragma dont_inline reset

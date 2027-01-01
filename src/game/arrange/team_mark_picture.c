@@ -20,11 +20,11 @@ typedef struct {
     u32 *material;
 } TexturePaletteState49010;
 
-extern void *lbl_1_data_4510[68];
+extern s32 lbl_1_data_4510[38];
 
 #pragma cplusplus on
 extern void *lbl_1_data_48A0[16];
-static s32 ids48[38] = {
+s32 lbl_1_data_4510[38] = {
 344,
 345,
 346,
@@ -164,11 +164,11 @@ extern void Surf_SetAllQuads(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 #pragma opt_common_subs on
 #pragma optimization_level 4
 static inline void Load48DB4(Obj48DB4b *obj, s32 e0, s32 i) {
-        obj->texture = FileData_LoadTexture(ids48[i], lbl_1_data_45A8[i]);
-        obj->palettes[0] = (s32)FileData_LoadPalette(ids48[i], lbl_1_data_4640[i][0]);
-        obj->palettes[1] = (s32)FileData_LoadPalette(ids48[i], lbl_1_data_4640[i][1]);
-        obj->palettes[2] = (s32)FileData_LoadPalette(ids48[i], lbl_1_data_4640[i][2]);
-        obj->palettes[3] = (s32)FileData_LoadPalette(ids48[i], lbl_1_data_4640[i][3]);
+        obj->texture = FileData_LoadTexture(lbl_1_data_4510[i], lbl_1_data_45A8[i]);
+        obj->palettes[0] = (s32)FileData_LoadPalette(lbl_1_data_4510[i], lbl_1_data_4640[i][0]);
+        obj->palettes[1] = (s32)FileData_LoadPalette(lbl_1_data_4510[i], lbl_1_data_4640[i][1]);
+        obj->palettes[2] = (s32)FileData_LoadPalette(lbl_1_data_4510[i], lbl_1_data_4640[i][2]);
+        obj->palettes[3] = (s32)FileData_LoadPalette(lbl_1_data_4510[i], lbl_1_data_4640[i][3]);
         obj->material = Surf_Create(1, &obj->texture, 4, obj->palettes, 1);
         Surf_SetAllQuads(obj->material, 0, e0, 0, 0, 0, 0, 0x9e, 0xbe, 0);
 }
@@ -231,11 +231,11 @@ extern "C" void *TeamMarkPicture_Destroy(void *arg0, s32 arg1) {
 /* Changes the mark shown in the big picture. */
 void TeamMarkPicture_SetMark(TexturePaletteState49010 *state, s32 index) {
     state->resourceIndex = index;
-    state->texture = FileData_LoadTexture(ids48[index], lbl_1_data_45A8[index]);
-    state->palettes[0] = (s32)FileData_LoadPalette(ids48[index], lbl_1_data_4640[index][0]);
-    state->palettes[1] = (s32)FileData_LoadPalette(ids48[index], lbl_1_data_4640[index][1]);
-    state->palettes[2] = (s32)FileData_LoadPalette(ids48[index], lbl_1_data_4640[index][2]);
-    state->palettes[3] = (s32)FileData_LoadPalette(ids48[index], lbl_1_data_4640[index][3]);
+    state->texture = FileData_LoadTexture(lbl_1_data_4510[index], lbl_1_data_45A8[index]);
+    state->palettes[0] = (s32)FileData_LoadPalette(lbl_1_data_4510[index], lbl_1_data_4640[index][0]);
+    state->palettes[1] = (s32)FileData_LoadPalette(lbl_1_data_4510[index], lbl_1_data_4640[index][1]);
+    state->palettes[2] = (s32)FileData_LoadPalette(lbl_1_data_4510[index], lbl_1_data_4640[index][2]);
+    state->palettes[3] = (s32)FileData_LoadPalette(lbl_1_data_4510[index], lbl_1_data_4640[index][3]);
     Surf_SetTextures(state->material, 1, (u32)&state->texture);
     Surf_SetPalettes(state->material, 4, (u32)state->palettes);
 }
@@ -253,9 +253,11 @@ void TeamMarkPicture_SetColor(void *arg0, s32 arg1) {
 }
 
 /* Tells which file has the pictures of a team mark. */
+#pragma pool_data off
 void *TeamMarkPicture_GetFile(s32 arg0) {
-    return lbl_1_data_4510[arg0];
+    return ((void * *)lbl_1_data_4510)[arg0];
 }
+#pragma pool_data reset
 
 /* Prepares the small icon of a team, empty. */
 void *TeamMark_Create(u8 *arg0, s32 arg1, u8 arg2) {

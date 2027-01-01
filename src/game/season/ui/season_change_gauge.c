@@ -229,8 +229,6 @@ void* SeasonChangeGauge_Destroy(void* arg0, int arg1) {
 #pragma inline_depth(8)
 #pragma cplusplus on
 extern "C" void *lbl_1_data_14CB40[];
-extern "C" const f32 lbl_1_rodata_3BF38;
-extern "C" const f32 lbl_1_rodata_3BF3C;
 struct Row591DC4 {
     s32 a;
     u8 b, c;
@@ -239,10 +237,10 @@ struct Row591DC4 {
         a = 0;
         b = 0;
         c = 0;
-        d = lbl_1_rodata_3BF38;
-        e = lbl_1_rodata_3BF38;
-        f = lbl_1_rodata_3BF38;
-        g = lbl_1_rodata_3BF3C;
+        d = 0.0f;
+        e = 0.0f;
+        f = 0.0f;
+        g = 0.01f;
     }
 };
 /* Only the virtual table of the object, to call its method 0x3C. */
@@ -277,7 +275,7 @@ struct Screen591DC4 {
             p->Reset();
             p++;
         } while (p < rows + 3);
-        value = lbl_1_rodata_3BF38;
+        value = 0.0f;
         a = 0;
         b = 0;
         c = 1;

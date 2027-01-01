@@ -44,7 +44,6 @@
 extern void *lbl_1_data_13ED28[];
 extern void PackedPlayer_SetSkinColor(void *, u8);
 extern u8 PackedPlayer_GetSkinColor(void);
-extern const f32 lbl_1_rodata_2F5F8;
 extern void LifeSkinPanel_StepCreateModels(void *);
 extern void LifeSkinPanel_StartAtChoice(u8 *);
 extern void LifeSkinPanel_ShowModels(void *);
@@ -670,7 +669,7 @@ void LifeSkinPanel_StartAtChoice(u8 *arg0) {
     v = PackedPlayer_GetSkinColor();
     ListCursor_SetIndex(arg0 + 0xA8C, v);
     n = -ListCursor_GetRow(arg0 + 0xA8C);
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(arg0 + 0x920, lbl_1_rodata_2F5F8, (f32)(n * *(s32 *)(arg0 + 0xB14)));
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(arg0 + 0x920, 0.0f, (f32)(n * *(s32 *)(arg0 + 0xB14)));
 }
 
 #pragma cplusplus on
@@ -682,7 +681,7 @@ extern "C" void LifeSkinPanel_StartScroll(u8 *arg0) {
     s32 diff = row * *(s32 *)(arg0 + 0xB14) - (s32)((f32 (*)(void *))Pane_GetY)(arg0 + 0x920);
     if (diff != 0) {
         ((ScrollMove *)(arg0 + 0xA00))->vf28();
-        ((ScrollMove *)(arg0 + 0xA00))->vf0C(newScrollPos(lbl_1_rodata_2F5F8, (f32)diff), 8);
+        ((ScrollMove *)(arg0 + 0xA00))->vf0C(newScrollPos(0.0f, (f32)diff), 8);
         ((ScrollMove *)(arg0 + 0xA00))->vf18(arg0 + 0x920);
         arg0[0xA80] = 1;
     }

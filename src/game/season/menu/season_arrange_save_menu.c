@@ -289,7 +289,7 @@ static inline u32 get60FB_rec28(s32 arg0) {
 extern u8 lbl_1_data_154F2C[12];
 
 #pragma cplusplus on
-extern "C" void fn_1_610A34_old(void *arg0, s32 arg1) {
+static void fn_1_610A34_old(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj624D54 *obj = *(VObj624D54 **)((char *)arg0 + 4);
         *(void **)arg0 = lbl_1_data_154F2C;

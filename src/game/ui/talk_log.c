@@ -533,7 +533,6 @@ static inline s32 len27BF88(const u16 *s) {
 #pragma inline_depth(smart)
 
 extern void *lbl_1_data_6DBC0[];
-extern const f32 lbl_1_rodata_23090[];
 void *TalkLogList_Create(void *);
 void *WindowLineList_Create(void *);
 
@@ -552,7 +551,7 @@ void *TalkLog_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     *(s32 *)(p + 0x1EC) = 0;
     *(s32 *)(p + 0x290) = 0;
     *(s32 *)(p + 0x294) = 0;
-    *(f32 *)(p + 0x298) = lbl_1_rodata_23090[0];
+    *(f32 *)(p + 0x298) = 0.0f;
     *(u8 *)(p + 0x29C) = (*(u8 *)(p + 0x29C) | 0xC0) & ~0x30;
     TalkLogList_ClearLinks(p + 0x40);
     for (i = 0; i < 40; i++) {
@@ -817,7 +816,7 @@ void TalkLog_UpdateInput(void * self_) {
             if (Input_IsLogUpHeld()) {
                 if (TalkLog_CanScrollUp(self)) {
                     self->index++;
-                    self->obj->vf10(5, lbl_1_rodata_23090[0], self->step);
+                    self->obj->vf10(5, 0.0f, self->step);
                     self->obj->vf18(self->x38);
                     self->obj->vf1C();
                     TalkLog_HideOutsideLines(self);
@@ -825,7 +824,7 @@ void TalkLog_UpdateInput(void * self_) {
             } else if (Input_IsLogDownHeld()) {
                 if (TalkLog_CanScrollDown(self)) {
                     self->index--;
-                    self->obj->vf10(5, lbl_1_rodata_23090[0], -self->step);
+                    self->obj->vf10(5, 0.0f, -self->step);
                     self->obj->vf18(self->x38);
                     self->obj->vf1C();
                     TalkLog_HideOutsideLines(self);

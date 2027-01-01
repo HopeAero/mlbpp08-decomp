@@ -359,7 +359,6 @@ extern "C" void SeasonMessagePanel_Build(void *arg0, void *arg1) {
 #pragma opt_common_subs reset
 
 extern void *TextWindow_SetText(void *, void *, s32, s32, s32);
-extern const f32 lbl_1_rodata_3A860;
 #pragma cplusplus on
 /* Updates the sliding message panel. */
 extern "C" void SeasonMessagePanel_Update(C578P *arg0) {
@@ -407,7 +406,7 @@ extern "C" void SeasonMessagePanel_StartOpen(u8 *arg0) {
 extern "C" void SeasonMessagePanel_StartClose(u8 *arg0) {
     S578Rect r;
     NodeHolder_Access(arg0 + 0xe8)->vf10(1);
-    Pane_SetPosXY(NodeHolder_Access(arg0 + 0xe8), lbl_1_rodata_3A860, lbl_1_rodata_3A860);
+    Pane_SetPosXY(NodeHolder_Access(arg0 + 0xe8), 0.0f, 0.0f);
     fn_1_D8A78(arg0 + 0xec)->vf28();
     void *v = NodeHolder_Get(arg0 + 0xe8);
     fn_1_D8A78(arg0 + 0xec)->vf18(v);
@@ -442,7 +441,7 @@ extern "C" void *SeasonMessagePanel_SetMessageText(u8 *arg0, void *arg1) {
 extern "C" void SeasonMessagePanel_SetChildVisibilityMode(u8 *arg0, int arg1) {
     if (arg1 == 0) {
         NodeHolder_Access(arg0 + 0xE8)->vf10(1);
-        Pane_SetPosXY(NodeHolder_Access(arg0 + 0xE8), lbl_1_rodata_3A860, lbl_1_rodata_3A860);
+        Pane_SetPosXY(NodeHolder_Access(arg0 + 0xE8), 0.0f, 0.0f);
     } else if (arg1 == 1) {
         NodeHolder_Access(arg0 + 0xE8)->vf10(0);
     }

@@ -695,9 +695,9 @@ typedef V4a Vec4EF980 __attribute__((aligned(16)));
 s32 lbl_1_data_141FC8 = 1073984500;
 s32 lbl_1_data_141FCC = 1073984560;
 s32 lbl_1_data_141FD0[8] = { 1073983408, 1073983412, 1073983416, 1073983392, 1073983396, 1073983400, 1073983404, 0 };
-static s32 d2[4] = { 1073985264, 1073985336, 1073985408, 1073985480 };
+s32 gCardRankPictures[4] = { 1073985264, 1073985336, 1073985408, 1073985480 };
 s32 lbl_1_data_142000[2] = { 1073983420, 0 };
-static s32 d4[6] = { 1073984884, 1073984956, 1073985028, 1073984668, 1073984740, 1073984812 };
+s32 gCardDivisionPictures[6] = { 1073984884, 1073984956, 1073985028, 1073984668, 1073984740, 1073984812 };
 s32 lbl_1_data_142020[2] = { 1073983424, 0 };
 
 static inline void put4EF980(void *o, f32 x, f32 y) { Pane_SetPosXY(o, x, y); }
@@ -774,7 +774,7 @@ void CardTeamMenu_BuildParts(void *self_) {
     Picture_SetAutoPos(self + 0x2ab0, 0);
     show4EF980(self + 0x2ab0, 1);
     Screen_AttachNode(self + 0x2cb0, (void *)Screen_GetLayer(self, 8));
-    Picture_Load(self + 0x2cb0, 0x392, d2[0]);
+    Picture_Load(self + 0x2cb0, 0x392, gCardRankPictures[0]);
     Pane_SetRoot(self + 0x2cb0, 0);
     *(void **)(self + 0x2db0) = SurfBuilder_Create(0x40);
     {
@@ -1032,7 +1032,6 @@ void CardTeamFile_SwapInt(u32 *arg0) {
     CardTeamFile_SwapWord(arg0);
 }
 typedef struct { u8 b[8]; f32 f; } Out4F0ADC;
-extern s32 gCardRankPictures[];
 #pragma cplusplus on
 #pragma push
 class C4F0ADC { public:
@@ -1041,6 +1040,7 @@ class C4F0ADC { public:
     virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
     virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(void *p);
 };
+#pragma pool_data off
 extern "C" void CardTeamMenu_RefreshTeam(void *self_) {
     u8 *self = (u8 *)self_;
     Out4F0ADC o;
@@ -1064,11 +1064,12 @@ extern "C" void CardTeamMenu_RefreshTeam(void *self_) {
     s16 *p = Layout_GetPlace(0x392, 0x4003AFC4);
     Pane_SetPosXY(self + 0x2cb0, p[0], p[1]);
 }
+#pragma pool_data reset
 #pragma pop
 #pragma cplusplus reset
 
+#pragma pool_data off
 void CardTeamMenu_RefreshDivision(u8 *arg0) {
-    extern s32 gCardDivisionPictures[];
     s32 n = (s32)TeamGrid_GetTeam(((CardTeamMenu *)arg0)->unk2A78, 0);
     if (n >= 1 && n <= 5) {
         Picture_Load(arg0 + 0x2AB0, 0x392, gCardDivisionPictures[0]);
@@ -1084,6 +1085,7 @@ void CardTeamMenu_RefreshDivision(u8 *arg0) {
         Picture_Load(arg0 + 0x2AB0, 0x392, gCardDivisionPictures[5]);
     }
 }
+#pragma pool_data reset
 #pragma cplusplus on
 struct A4F0DAC { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(void *); };
 struct B4F0DAC { virtual void v08(); virtual void v0C(); virtual void v10(s32); };

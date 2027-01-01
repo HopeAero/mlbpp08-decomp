@@ -1124,13 +1124,14 @@ extern void *DigitList_MoveNext(void *);
 extern void NumberText_SplitDigits(void *, void *, u32, u32, s32);
 extern void NumberText_SetPiece(void *, s32, s32);
 extern void NumberText_PlaceDigits(void *);
-extern u8 lbl_1_data_162D0[];
+extern s32 lbl_1_data_162D0;
 #pragma use_lmw_stmw on
 #pragma function_align 4
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
 #pragma dont_inline on
 /* Writes a number with its decimals and point. */
+#pragma pool_data off
 void NumberText_SetDecimal(void *self, s16 a, s32 b, s32 n, s32 c, s32 d) {
     u16 m;
     u16 p;
@@ -1192,7 +1193,7 @@ void NumberText_SetDecimal(void *self, s16 a, s32 b, s32 n, s32 c, s32 d) {
             for (j = 0; j < n; j++) {
                 DigitList_MovePrevious(&it1);
             }
-            DigitList_InsertBefore((int *)&t1c, (u8 *)self + 0x144, (struct L5D0D0_Node **)((void *(*)(s32 *, s32 *))DigitList_CopyPlace)(&t18, &it1), lbl_1_data_162D0);
+            DigitList_InsertBefore((int *)&t1c, (u8 *)self + 0x144, (struct L5D0D0_Node **)((void *(*)(s32 *, s32 *))DigitList_CopyPlace)(&t18, &it1), ((u8 *)&lbl_1_data_162D0));
             DigitList_SetPlace(&it2, &t1c);
             if (c == 0 && a == 0) {
                 DigitList_SetPlace(&it1, &it2);
@@ -1214,6 +1215,7 @@ void NumberText_SetDecimal(void *self, s16 a, s32 b, s32 n, s32 c, s32 d) {
         }
     }
 }
+#pragma pool_data reset
 #pragma dont_inline reset
 #pragma opt_loop_invariants reset
 #pragma opt_common_subs reset
@@ -1284,9 +1286,10 @@ extern "C" void DigitList_RemoveAt(int *arg0, void *arg1, L5D0D0_Node **arg2) {
 #pragma cplusplus reset
 #pragma scheduling reset
 #pragma dont_inline reset
-extern u8 lbl_1_data_162D4[];
+extern s32 lbl_1_data_162D4;
 #pragma dont_inline on
 /* Writes a big number with a comma every three digits. */
+#pragma pool_data off
 void NumberText_SetWithCommas(u8 *arg0, s32 n, s32 a) {
     void DigitList_AddLast(void *arg0, void *arg1);
     u32 list[6];
@@ -1311,7 +1314,7 @@ void NumberText_SetWithCommas(u8 *arg0, s32 n, s32 a) {
             DigitList_AddLast(arg0 + 0x144, DigitList_GetEntry(&it));
             if (k <= i && (u32)(fn_1_E5B94(list) - 1) > i && (i - k) % 3 == 0) {
                 if (n >= 0 || i != 0) {
-                    DigitList_AddLast(arg0 + 0x144, lbl_1_data_162D4);
+                    DigitList_AddLast(arg0 + 0x144, ((u8 *)&lbl_1_data_162D4));
                 }
             }
             i++;
@@ -1328,6 +1331,7 @@ void NumberText_SetWithCommas(u8 *arg0, s32 n, s32 a) {
         DigitList_Destroy(list, -1);
     }
 }
+#pragma pool_data reset
 #pragma dont_inline reset
 
 void DigitList_AddLast(void *, void *);
@@ -1347,9 +1351,10 @@ void DigitList_AddLast(void *arg0, void *arg1) {
 
 extern void NumberText_SetPiece(void *, s32, s32);
 extern void NumberText_PlaceDigits(void *);
-extern u8 lbl_1_data_162D8[];
+extern s32 lbl_1_data_162D8;
 #pragma dont_inline on
 /* Writes two numbers with a bar between them, such as page 2/5. */
+#pragma pool_data off
 void NumberText_SetPageOf(u8 *arg0, void *a1, void *a2, s32 a3, s32 a4, s32 a5) {
     u32 list[6];
     s32 it;
@@ -1370,7 +1375,7 @@ void NumberText_SetPageOf(u8 *arg0, void *a1, void *a2, s32 a3, s32 a4, s32 a5) 
         DigitList_AddLast(arg0 + 0x144, DigitList_GetEntry(&it));
         DigitList_MoveNext(&it);
     }
-    DigitList_AddLast(arg0 + 0x144, lbl_1_data_162D8);
+    DigitList_AddLast(arg0 + 0x144, ((u8 *)&lbl_1_data_162D8));
     NumberText_SplitDigits(arg0, list, (u32)a2, a4, a5);
     fn_1_E5514(&b2, list);
     DigitList_SetPlace(&it, &b2);
@@ -1388,6 +1393,7 @@ void NumberText_SetPageOf(u8 *arg0, void *a1, void *a2, s32 a3, s32 a4, s32 a5) 
     NumberText_PlaceDigits(arg0);
     DigitList_Destroy(list, -1);
 }
+#pragma pool_data reset
 #pragma dont_inline reset
 
 /* Writes a uniform number with the digits it is worn with, such as 07. */
@@ -1483,9 +1489,9 @@ void NumberText_ClearBox(s32 *arg0) {
 }
 #pragma explicit_zero_data on
 typedef struct { u8 pad[0xF4]; u8 plus : 1; } SE6CF8;
-static s32 a0_E6CF8 = 10;
-static s32 a1_E6CF8 = 14;
-static s32 a2_E6CF8 = 13;
+s32 lbl_1_data_162D0 = 10;
+s32 lbl_1_data_162D4 = 14;
+s32 lbl_1_data_162D8 = 13;
 static s32 a3_E6CF8 = 12;
 static s32 a4_E6CF8 = 0;
 static s32 a5_E6CF8 = 12;

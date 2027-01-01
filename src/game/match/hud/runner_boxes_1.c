@@ -504,7 +504,6 @@ struct B8310Obj {
 #pragma cplusplus reset
 
 extern void RunnerBoxes_SetVisible(void *, s32);
-extern const f32 lbl_1_rodata_9B1C;
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -1083,7 +1082,7 @@ extern "C" void RunnerBoxes_SetVisible(void *arg0, s32 arg1) {
 /* Shows one little window or hides it; from behind the pitcher it stays faint. */
 extern "C" void RunnerBoxes_SetBoxVisible(ObjBA5D0 *arg0, s32 arg1, s32 arg2) {
     if (gAtBat[0x375D8] == 1) {
-        f32 f = (arg2 != 0) ? lbl_1_rodata_9B1C : 0.5f;
+        f32 f = (arg2 != 0) ? 1.0f : 0.5f;
         Node_SetAlpha(&arg0->items[arg1], f);
         arg0->items[arg1].vf10(1);
     } else if (arg1 != 1) {

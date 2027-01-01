@@ -1990,5 +1990,7 @@ void *lbl_1_data_73870[70] = {
 };
 void * lbl_1_bss_F96C;
 S2D2208 lbl_1_bss_F868;
+#pragma force_active on
 u32 lbl_1_bss_F864;
+#pragma force_active reset
 f32 lbl_1_bss_F860;

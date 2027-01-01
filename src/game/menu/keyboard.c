@@ -41,7 +41,6 @@
 
 typedef struct { s32 v[9]; } TblC594;
 extern TblC594 lbl_1_rodata_C594;
-extern const f32 lbl_1_rodata_BFD4;
 typedef struct { u8 pad[0xF4]; SlotCC4D0 slots[1]; } ObjCC4D0;
 
 extern void Keyboard_ShowPage(void *, void *);
@@ -501,7 +500,7 @@ static inline void setModeCBA74(u8 *self, s32 mode) {
     Keyboard_ShowPage(self, slot);
     *(s32 *)(self + 0xDC) = 0;
     *(s32 *)(self + 0xE0) = 0;
-    Pane_SetPosXY(*(void **)(self + 0x1C8), lbl_1_rodata_BFD4, lbl_1_rodata_BFD4);
+    Pane_SetPosXY(*(void **)(self + 0x1C8), 0.0f, 0.0f);
     if (*(s32 *)(self + 0xEC) == 3) {
         *(s32 *)(self + 0xDC) = *(s32 *)(self + 0xE4);
         *(s32 *)(self + 0xE0) = *(s32 *)(self + 0xE8);

@@ -362,10 +362,10 @@ void SeasonEchoEffect_StepIdle(void);
 void SeasonEchoEffect_StepGrowEcho(void *);
 void SeasonEchoEffect_StepStartEcho(void *);
 void SeasonEchoEffect_StepFadeOut(u8 *);
-static s32 s_572DA8_ids[2] = { 0x4000055C, 0x40000514 };
+s32 lbl_1_data_14A7F8[2] = { 0x4000055C, 0x40000514 };
 s32 lbl_1_data_14A800[2] = { 0x40000044, 0x40000054 };
 s32 lbl_1_data_14A808 = 15;
-static s32 s_572DA8_wait = 25;
+s32 lbl_1_data_14A80C = 25;
 s32 lbl_1_data_14A810 = 1;
 f32 lbl_1_data_14A814 = 6.0f;
 f32 lbl_1_data_14A818 = 1.0f;
@@ -458,11 +458,11 @@ extern "C" void SeasonEchoEffect_StepGrowEcho(void *arg0) {
             ((Unk573B00 *)SeasonAnimatedPicture_GetFader(arg0))->vf0C(frames, 0.0f);
             *(Pmf12 *)((u8 *)arg0 + 0xFC) = lbl_1_data_14A82C;
         } else {
-            ((Unk5732E4A *)SeasonAnimatedPicture_GetTimer(arg0))->vf0C((f32)s_572DA8_wait);
+            ((Unk5732E4A *)SeasonAnimatedPicture_GetTimer(arg0))->vf0C((f32)lbl_1_data_14A80C);
             *(Pmf12 *)((u8 *)arg0 + 0xFC) = lbl_1_data_14A838;
         }
         ((Unk573174B *)((SeasonEchoEffect *)arg0)->unk108)->vf10(0);
-        Picture_Load(SeasonAnimatedPicture_GetPicture(arg0), 0xD43, s_572DA8_ids[0]);
+        Picture_Load(SeasonAnimatedPicture_GetPicture(arg0), 0xD43, lbl_1_data_14A7F8[0]);
     }
 }
 
@@ -470,7 +470,7 @@ extern "C" void SeasonEchoEffect_StepStartEcho(void *arg0) {
     ((SeasonEchoEffect *)arg0)->unk10C += 1;
     ((Unk573174A *)SeasonAnimatedPicture_GetTimer(arg0))->vf08(lbl_1_data_14A818, lbl_1_data_14A81C, (f32)lbl_1_data_14A808);
     *(Pmf12 *)((u8 *)arg0 + 0xFC) = lbl_1_data_14A844;
-    Picture_Load(SeasonAnimatedPicture_GetPicture(arg0), 0xD43, s_572DA8_ids[1]);
+    Picture_Load(SeasonAnimatedPicture_GetPicture(arg0), 0xD43, lbl_1_data_14A7F8[1]);
     ((void (*)(void *, f32, f32))Pane_SetScaleXY)(((SeasonEchoEffect *)arg0)->unk108, lbl_1_data_14A818, lbl_1_data_14A818);
     Node_SetAlpha(((SeasonEchoEffect *)arg0)->unk108, 1.0f);
     ((Unk573174B *)((SeasonEchoEffect *)arg0)->unk108)->vf10(1);
@@ -485,6 +485,7 @@ extern "C" void SeasonEchoEffect_StepFadeOut(u8 *arg0) {
 }
 
 #pragma cplusplus on
+#pragma pool_data off
 extern "C" void SeasonEchoEffect_StartAnimation(void *arg0) {
     ((void (*)(void *))SeasonAnimatedPicture_StartAnimation)(arg0);
     ((Unk573174B *)SeasonAnimatedPicture_GetPicture(arg0))->vf10(1);
@@ -499,10 +500,12 @@ extern "C" void SeasonEchoEffect_StartAnimation(void *arg0) {
     ((SeasonEchoEffect *)arg0)->unk10C = 0;
     *(Words3_5739 *)((u8 *)arg0 + 0xFC) = (*(Words3_5739 *)lbl_1_data_14A85C);
 }
+#pragma pool_data reset
 #pragma cplusplus reset
 
 #pragma cplusplus on
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec573404;
+#pragma pool_data off
 #pragma pool_data off
 extern "C" void SeasonEchoEffect_PlaceSelectedArtwork(void *arg0) {
     SeasonAnimatedPicture_PlacePicture(arg0, 0xD43, lbl_1_data_14A7F8[0], ((s32 *)lbl_1_data_14A800)[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
@@ -511,6 +514,7 @@ extern "C" void SeasonEchoEffect_PlaceSelectedArtwork(void *arg0) {
     SeasonLayout_GetPicturePosition(&buf, SeasonAnimatedPicture_GetLayoutId(arg0), ((s32 *)lbl_1_data_14A800)[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
     Pane_SetPos(((SeasonEchoEffect *)arg0)->unk108, &buf);
 }
+#pragma pool_data reset
 #pragma pool_data reset
 #pragma cplusplus reset
 

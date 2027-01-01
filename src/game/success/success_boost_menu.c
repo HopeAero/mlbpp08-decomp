@@ -461,10 +461,10 @@ extern int Input_IsCancelPressed(int);
 extern void SuccessBoostMenu_BuildLeaveQuestion(u8 *arg0);
 extern void SuccessBoostMenu_DrawPitchingRow(u8 *, s32);
 
-extern s32 lbl_1_data_59800[];
+extern s32 lbl_1_data_59800[54];
 extern u8 lbl_1_data_599BC[];
-extern s32 lbl_1_data_598D8[];
-extern s32 lbl_1_data_59990[];
+extern s32 lbl_1_data_598D8[46];
+extern s32 lbl_1_data_59990[11];
 extern void SuccessBoostMenu_DrawPlate(void *, s32, s32, s32, s32, s32);
 extern void SuccessBoostMenu_DrawNamePicture(void *, s32, s32, void *, s32, s32, s32);
 extern int Input_IsAcceptPressed(int);
@@ -1029,18 +1029,23 @@ extern "C" void SuccessBoostMenu_DrawGridCell(void *arg0, s32 id, s32 st, s32 x,
 #pragma cplusplus reset
 
 /* Draws one picture on a layer of the boost screen. */
+#pragma pool_data off
 void SuccessBoostMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     u16 *flags = (u16 *)(arg0 + 0xC8);
     SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x7C + arg1 * 4)), 0x943, lbl_1_data_59800[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
+#pragma pool_data reset
 
 /* Draws a digit or small sign on a layer of the boost screen. */
+#pragma pool_data off
 void SuccessBoostMenu_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x7C)), 0x943, lbl_1_data_598D8[arg2], arg3, arg4);
 }
+#pragma pool_data reset
 
 /* Draws the letter grade of an ability, shifted for longer numbers. */
+#pragma pool_data off
 void SuccessBoostMenu_DrawLetter(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     if (arg5 >= 100) {
         arg3 -= 4;
@@ -1049,6 +1054,7 @@ void SuccessBoostMenu_DrawLetter(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
     }
     SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x7C)), 0x109B, lbl_1_data_59990[arg2], arg3, arg4);
 }
+#pragma pool_data reset
 
 /* Draws an amount of points up to 999. */
 void SuccessBoostMenu_DrawPoints(int a, int b, int n, int base, int x, int y) {
@@ -1137,6 +1143,7 @@ void SuccessBoostMenu_DrawValue(int a, int b, int n, int base, int x, int y)
 
 void SuccessBoostMenu_UpdateScrollBar(void *);
 /* Builds the arrows and the scroll bar of the list. */
+#pragma pool_data off
 void SuccessBoostMenu_BuildScrollBar(u8 *arg0) {
     u8 *p = arg0;
     s32 i;
@@ -1157,6 +1164,7 @@ void SuccessBoostMenu_BuildScrollBar(u8 *arg0) {
     SuccessBoostMenu_DrawArrows(arg0);
     SuccessBoostMenu_UpdateScrollBar(arg0);
 }
+#pragma pool_data reset
 
 /* Makes the arrows of the list blink. */
 void SuccessBoostMenu_BlinkArrows(u8 *obj) {
@@ -1172,6 +1180,7 @@ void SuccessBoostMenu_BlinkArrows(u8 *obj) {
 
 #pragma cplusplus on
 /* Draws the arrows of the list, only on list pages. */
+#pragma pool_data off
 extern "C" void SuccessBoostMenu_DrawArrows(void *obj) {
     u8 *arg0 = (u8 *)obj;
     u8 *p = arg0;
@@ -1192,6 +1201,7 @@ extern "C" void SuccessBoostMenu_DrawArrows(void *obj) {
         }
     }
 }
+#pragma pool_data reset
 
 #pragma cplusplus on
 #pragma fp_contract off
@@ -2649,7 +2659,7 @@ static Part20A95C faceParts20A95C[6][13] = {
         { 0x0, 0.0f, 0.0f },
     },
 };
-static s32 pictureNodes20A95C[54] = {
+s32 lbl_1_data_59800[54] = {
     0x40025F38, 0x40025FA4, 0x400262BC, 0x40026328,
     0x4002642C, 0x400266AC, 0x40026978, 0x40026C2C,
     0x40026B54, 0x40026BC0, 0x400235FC, 0x40023B48,
@@ -2665,7 +2675,7 @@ static s32 pictureNodes20A95C[54] = {
     0x40039FD0, 0x40008A00, 0x40026C98, 0x40026FB8,
     0x40027024, 0x00000000,
 };
-static s32 positionNodes20A95C[46] = {
+s32 lbl_1_data_598D8[46] = {
     0x4009BD7C, 0x4009BDC4, 0x4009BE0C, 0x4009BE54,
     0x4009BE9C, 0x4009BEE4, 0x4009BF2C, 0x4009BF74,
     0x4009BFBC, 0x4009C004, 0x4009C3AC, 0x4009C3F4,
@@ -2679,7 +2689,7 @@ static s32 positionNodes20A95C[46] = {
     0x40044CD4, 0x40044C68, 0x400451C0, 0x40045208,
     0x40044DD0, 0x40045058,
 };
-static s32 mapNodes20A95C[11] = {
+s32 lbl_1_data_59990[11] = {
     0x4002DFCC, 0x4002E038, 0x4002E0A4, 0x4002E110,
     0x4002E17C, 0x4002E1E8, 0x4002E254, 0x4002DE1C,
     0x4002DE88, 0x4002DEF4, 0x4002DF60,
@@ -2708,7 +2718,7 @@ extern "C" void SuccessBoostMenu_DrawCursor(S20A95C *self) {
                 id = 0x400399C4;
             }
             pos = Layout_GetPlace(0x943, id);
-            Picture_Load(self->x3c, 0x943, positionNodes20A95C[self->x42 + 0x21]);
+            Picture_Load(self->x3c, 0x943, lbl_1_data_598D8[self->x42 + 0x21]);
             Pane_SetPosXY(self->x3c, pos[0] + 12, pos[1] - 4);
             vis = 1;
         }
@@ -2729,7 +2739,7 @@ extern "C" void SuccessBoostMenu_DrawCursor(S20A95C *self) {
                 self->x38 = 0;
             }
             self->x38 = (V20A95C *)SurfBuilder_Create(0x40);
-            SurfBuilder_AddGroup((void *)((int)self->x38), 0x943, pictureNodes20A95C[self->x42 + 5]);
+            SurfBuilder_AddGroup((void *)((int)self->x38), 0x943, lbl_1_data_59800[self->x42 + 5]);
             Picture_SetData((void *)self->x3c, (void *)((s32)SurfBuilder_Build((void *)self->x38, 1)));
             Pane_SetPosXY(self->x3c, markPos20A95C[self->x40][0], markPos20A95C[self->x40][1]);
             vis = 1;
@@ -2802,6 +2812,7 @@ extern "C" void SuccessBoostMenu_ShowHighlight(Obj20ABB0 *obj) {
 }
 
 /* Draws one of the two pictures of the light at its place. */
+#pragma pool_data off
 extern "C" void SuccessBoostMenu_DrawHighlight(void *obj, s32 arg1) {
     typedef struct {
         u8 pad[0x1C8];
@@ -2825,6 +2836,7 @@ extern "C" void SuccessBoostMenu_DrawHighlight(void *obj, s32 arg1) {
     Pane_SetPosXY((void *)self->spr[arg1], (f32)self->x, 68.0f);
     Node_SetAlpha((void *)self->spr[arg1], arg1 ? self->alpha : 0.5f);
 }
+#pragma pool_data reset
 
 extern "C" s32 SuccessBoost_GetPitchSlot(u32 arg0);
 /* Chooses the text that explains the ability pointed at. */
@@ -2899,6 +2911,8 @@ extern "C" void SuccessBoostMenu_UpdateDescription(u8 *arg0) {
 
 #pragma optimization_level reset
 /* Draws the window with the three choices for leaving. */
+#pragma pool_data off
+#pragma pool_data off
 extern "C" void SuccessBoostMenu_BuildLeaveQuestion(u8 *arg0) {
     S1FC120Obj *obj = *(S1FC120Obj **)(arg0 + 0x15C);
     s32 i;
@@ -2924,6 +2938,8 @@ extern "C" void SuccessBoostMenu_BuildLeaveQuestion(u8 *arg0) {
     Picture_SetData((void *)(((SuccessBoostMenu *)arg0)->unk160), (void *)((s32)SurfBuilder_Build((void *)(((SuccessBoostMenu *)arg0)->surfBuilder15C), 1)));
     (*(Unk1FEB54 **)(arg0 + 0x160))->vf10(1);
 }
+#pragma pool_data reset
+#pragma pool_data reset
 #pragma cplusplus reset
 
 #pragma cplusplus reset

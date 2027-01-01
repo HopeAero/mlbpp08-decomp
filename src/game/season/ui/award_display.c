@@ -122,7 +122,7 @@ extern void MonthlyAwardDisplay_DrawPitchingFigures(void *, void *);
 extern void MonthlyAwardDisplay_DrawBattingFigures(void *, void *);
 extern void MonthlyAwardDisplay_ShowWinnerPlate(void *);
 extern void Window_AddText(void *, s32, u32, s32, s32);
-extern u32 lbl_1_data_14B2F0[];
+extern s32 lbl_1_data_14B2F0[2];
 extern void MonthlyAwardDisplay_SetAwardHeading(u8 *, s32, s32);
 extern void MonthlyAwardDisplay_SetWinnerVisible(u8 *, int);
 extern void *MonthlyAward_GetReliever(void *);
@@ -452,9 +452,10 @@ extern "C" void *MonthlyAwardDisplay_New(void *arg0) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 /* Builds the match panel artwork, text window and four aligned numbers. */
+#pragma pool_data off
 extern "C" void MonthlyAwardDisplay_Build(O3A *arg0) {
     u8 pos[16] __attribute__((aligned(16)));
-    u32 *ids = lbl_1_data_14B2F0;
+    u32 *ids = ((u32 *)lbl_1_data_14B2F0);
     void **p;
     s32 i;
     void *obj;
@@ -482,6 +483,7 @@ extern "C" void MonthlyAwardDisplay_Build(O3A *arg0) {
     SeasonLayout_GetPictureSpanByPair(pos, 0x93C, &ids[20]);
     Pane_SetPos(arg0->f_e0, pos);
 }
+#pragma pool_data reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
@@ -633,14 +635,14 @@ void MonthlyAwardDisplay_ShowWinnerPlate(void* arg0) {
     PlayerNameCard_ShowRecordWithPosition(*(void**)((u8*)arg0 + 0xE8));
 }
 
-static s32 openIds_14B2F0[2] = { 0x40000EB8, 0x40000E70 };
+s32 lbl_1_data_14B2F0[2] = { 0x40000EB8, 0x40000E70 };
 s32 closeIds_14B2F8_14B2F8[4] = { 0x400018E0, 0x40001790, 0x4000194C, 0 };
 s32 textIds_14B308_14B308[6] = {
     0x40092D40, 0x40041BC0, 0x400000EC, 0x400000F0, 0x400000F4, 0,
 };
 /* Changes the heading for the award’s league and category. */
 void MonthlyAwardDisplay_SetAwardHeading(u8 *arg0, s32 arg1, s32 arg2) {
-    Window_AddPicture(((MonthlyAwardDisplay *)arg0)->unkE4, 0x93C, openIds_14B2F0[arg1], 0, 0);
+    Window_AddPicture(((MonthlyAwardDisplay *)arg0)->unkE4, 0x93C, lbl_1_data_14B2F0[arg1], 0, 0);
     PaletteWindow_SetPalette(((MonthlyAwardDisplay *)arg0)->unkE4, 0x93C, textIds_14B308_14B308[arg2]);
     Window_AddText(((MonthlyAwardDisplay *)arg0)->unkE4, 0x93C, closeIds_14B2F8_14B2F8[arg1], 0, 0);
 }

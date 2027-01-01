@@ -417,12 +417,11 @@ extern "C" void BoxScoreTable_ScrollDown(Obj1ACAC8 *arg0) {
 
 #pragma cplusplus reset
 
-extern const f32 lbl_1_rodata_144C0[6];
 #pragma cplusplus on
 extern "C" void BoxScoreTable_ScrollRight(Obj1ACAC8 *arg0) {
     if (arg0->vf11C()) {
         Item1AD3C4 *item = arg0->vf110(M2C_FIELD(arg0, s32 *, 0x2CF0));
-        TableSlide_ScrollAcross((u8 *)arg0 + 0x2C30, -item->unk4, lbl_1_rodata_144C0[0]);
+        TableSlide_ScrollAcross((u8 *)arg0 + 0x2C30, -item->unk4, 8.0f);
         M2C_FIELD(arg0, s32 *, 0x2CF0)++;
         ScrollBar_SetPosition(M2C_FIELD(arg0, void **, 0x2C24), M2C_FIELD(arg0, s32 *, 0x2CF0) + arg0->vf114() - 1, 0);
     }
@@ -441,7 +440,7 @@ void NumberText_SetSymbol(void *, s32);
 #pragma cplusplus on
 extern "C" void BoxScoreTable_ScrollLeft(Obj1ACAC8 *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x2CF0) > 0) {
-        TableSlide_ScrollAcross((u8 *)arg0 + 0x2C30, arg0->vf110(M2C_FIELD(arg0, s32 *, 0x2CF0) - 1)->unk4, lbl_1_rodata_144C0[0]);
+        TableSlide_ScrollAcross((u8 *)arg0 + 0x2C30, arg0->vf110(M2C_FIELD(arg0, s32 *, 0x2CF0) - 1)->unk4, 8.0f);
         M2C_FIELD(arg0, s32 *, 0x2CF0)--;
         ScrollBar_SetPosition(M2C_FIELD(arg0, void **, 0x2C24), M2C_FIELD(arg0, s32 *, 0x2CF0) + arg0->vf114() - 1, 0);
     }

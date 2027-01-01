@@ -418,7 +418,7 @@ extern "C" {
 
 #pragma optimize_for_size on
 #pragma peephole off
-void LeagueInjuryList_CopyEntry(arg0, arg1)
+__declspec(weak) void LeagueInjuryList_CopyEntry(arg0, arg1)
 void *__restrict arg0;
 void *__restrict arg1;
 {
@@ -968,7 +968,7 @@ static inline s32 Next3A8C80(void) {
 
 
 #pragma use_lmw_stmw on
-s32 *LeagueTeam_Get(arg0)
+__declspec(weak) s32 *LeagueTeam_Get(arg0)
     s32 arg0;
 {
     return (s32 *)LeagueTeam_GetEntry(arg0);

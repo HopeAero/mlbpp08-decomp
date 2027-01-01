@@ -108,10 +108,10 @@ u32 lbl_1_data_53248[32] = {
     0x36, 0x38, 0x39, 0x3A, 0x42, 0x43,
     0x3C, 0x0,
 };
-static u32 *s532C8[2] = {
+u32 *lbl_1_data_532C8[2] = {
     lbl_1_data_53248, lbl_1_data_531A8,
 };
-static u32 s532D0[26] = {
+u32 lbl_1_data_532D0[26] = {
     0x4A, 0x4B, 0x4C, 0x4D, 0x4E, 0x4F,
     0x50, 0x51, 0x52, 0x53, 0x54, 0x55,
     0x56, 0x57, 0x58, 0x2E, 0x2F, 0x30,
@@ -164,10 +164,10 @@ extern "C" void SuccessMateRow_ShowPlayer(void *arg0, void *src, s32 kind);
 
 #pragma cplusplus on
 
-extern s32 *lbl_1_data_532C8[];
-extern s32 lbl_1_data_532D0[];
 #pragma use_lmw_stmw on
 /* Collects the special abilities that stand out in a team mate. */
+#pragma pool_data off
+#pragma pool_data off
 extern "C" s32 SuccessMateRow_ListAbilities(void *arg0, void *obj, s32 *out1, s32 *out2, s32 max, s32 flag) {
     s32 kind;
     s32 i;
@@ -180,7 +180,7 @@ extern "C" s32 SuccessMateRow_ListAbilities(void *arg0, void *obj, s32 *out1, s3
     count = 0;
 next:
     {
-        s32 *const *list = &lbl_1_data_532C8[kind];
+        s32 *const *list = &((s32 * *)lbl_1_data_532C8)[kind];
         s32 n = count;
 
         while ((*list)[i] != 0) {
@@ -208,10 +208,10 @@ next:
         count = n;
     }
     if (flag != 0 && count < max) {
-        for (i = 0; lbl_1_data_532D0[i] != 0; i++) {
-            r = Player_GetAbilityLevel((u8 *)obj, lbl_1_data_532D0[i]);
+        for (i = 0; ((s32 *)lbl_1_data_532D0)[i] != 0; i++) {
+            r = Player_GetAbilityLevel((u8 *)obj, ((s32 *)lbl_1_data_532D0)[i]);
             if (r != 3) {
-                out1[count] = lbl_1_data_532D0[i];
+                out1[count] = ((s32 *)lbl_1_data_532D0)[i];
                 out2[count] = r;
                 count++;
             }
@@ -222,6 +222,8 @@ next:
     }
     return count;
 }
+#pragma pool_data reset
+#pragma pool_data reset
 #pragma use_lmw_stmw reset
 
 #pragma opt_common_subs off

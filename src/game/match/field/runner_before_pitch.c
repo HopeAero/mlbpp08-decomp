@@ -1106,7 +1106,7 @@ typedef struct G7406D8 {
     E7406D8 e[3];
 } G7406D8;
 const f32 markPlaces_47BD0[3][2] = { { 19.4f, -19.4f }, { 0.0f, -38.8f }, { -19.4f, -19.4f } };
-static const f32 markSpeeds[3][3] = { { -0.018f, -0.018f, 0.0f }, { -0.018f, 0.018f, 0.0f }, { 0.018f, 0.018f, 0.0f } };
+const f32 markSpeeds[3][3] = { { -0.018f, -0.018f, 0.0f }, { -0.018f, 0.018f, 0.0f }, { 0.018f, 0.018f, 0.0f } };
 #define G7406D8P (*(G7406D8 **)gAtBat)
 /* Puts a runner beside his base, ready to take his lead. */
 void Runner_PlaceBeforePitch(s32 i) {

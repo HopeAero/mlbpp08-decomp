@@ -117,8 +117,6 @@ extern u8 MiniMatch_IsRunnerCalledBack(void);
 extern void MiniMatch_SendRunnerBack(void);
 extern u8 **lbl_1_bss_12068;
 extern u8 *gAtBat;
-extern const f32 lbl_1_rodata_233A0[];
-extern const f32 lbl_1_rodata_23490[];
 extern f32 lbl_1_data_6E438[];
 extern void Math_GetDirVector(u16, f32 *, f32 *);
 extern u8 MiniMatch_GetFacingPicture(u16, u8);
@@ -2305,7 +2303,6 @@ void MiniMatch_CalcBreakFrame(void) {
     extern u8 *gAtBat;
     extern u8 *gMatch;
     extern u8 *gMiniMatch;
-    
     s8 val;
     if (gAtBat[0x37711] >= 0x1c) {
         val = Player_GetOwnPitchLateness((u8 *)(*(s32 *)(gMatch + 0x19FA0))) + 3;
@@ -3376,7 +3373,6 @@ s8 MiniMatch_ChooseThrow(u16 *arg0, f32 *arg1) {
     }
     ST287938->unk25 = r;
     p = SPOT287938;
-    
     *arg0 = Math_GetDirTo(man->x, man->y, SPOT287938[(u8)r].x, p[(u8)r].y);
     *arg1 = Math_GetDistance(man->x, man->y, SPOT287938[(u8)r].x, SPOT287938[(u8)r].y);
     return (s8)ST287938->unk25;
@@ -4418,7 +4414,7 @@ u8 MiniMatch_GetFacingPicture(u16 arg0, u8 arg1) {
 
 #pragma dont_inline on
 u8 fn_1_291B40(arg0) u32 arg0; {
-    return ((s32)((lbl_1_rodata_23490[0] + (f32)arg0) / lbl_1_rodata_233A0[0])) & 7;
+    return ((s32)((22.5f + (f32)arg0) / 45.0f)) & 7;
 }
 
 #pragma dont_inline off

@@ -66,8 +66,8 @@ static char *sExt[2] = { sMovieExt, 0 };
 static char sDevice[] = "pm3usma";
 static char *sDev = sDevice;
 static s32 sCard[9] = { 0xD0400, 0xD0000, 0xD0000, 0xD4000, 0x8051001, 4, 0, 0, 0 };
-static s32 sFilesTitle[6] = { 0x689, 0x29F, 0x7BF, 0x60E, 0x5E2, 0 };
-static s32 sFilesGame[6] = { 0x1F, 0x689, 0x29F, 0x7BF, 0x60E, 0 };
+s32 lbl_1_data_52BE8[6] = { 0x689, 0x29F, 0x7BF, 0x60E, 0x5E2, 0 };
+s32 lbl_1_data_52C00[6] = { 0x1F, 0x689, 0x29F, 0x7BF, 0x60E, 0 };
 extern void *lbl_1_bss_94E4;
 extern void *lbl_1_bss_94E8[6];
 extern void *lbl_1_bss_BA38[2];
@@ -81,7 +81,7 @@ extern void *lbl_1_data_52FAC[];
 extern void Fade_CoverWith(s32, s32, s32, s32);
 extern s32 SuccessSavePort_New(void *, s32);
 s32 gSuccessPhase;
-extern struct Unk12 lbl_1_data_52CB8;
+extern SceneMethod lbl_1_data_52CB8;
 extern void *lbl_1_data_52E50[];
 extern void *lbl_1_data_52E68[];
 extern void *lbl_1_data_52E5C[];
@@ -716,15 +716,15 @@ s32 Success_GetTeamFaceSet(void) {
     }
     return 1;
 }
-static SceneMethod sStep0 = { 0, -1, (void (*)(void *))Success_StepWaitSystem };
-static SceneMethod sStep1 = { 0, -1, (void (*)(void *))Success_StepStart };
+SceneMethod lbl_1_data_52C58 = { 0, -1, (void (*)(void *))Success_StepWaitSystem };
+SceneMethod lbl_1_data_52C64 = { 0, -1, (void (*)(void *))Success_StepStart };
 static SceneMethod sStep2 = { 0, -1, (void (*)(void *))Success_StepGoToStart };
 static SceneMethod sStep3 = { 0, -1, (void (*)(void *))SuccessMatch_StepShowResult };
 static SceneMethod sStep4 = { 0, -1, (void (*)(void *))Success_StepOpenMain };
-static SceneMethod sStep5 = { 0, -1, (void (*)(void *))Success_StepFadeExit };
-static SceneMethod sStep6 = { 0, -1, (void (*)(void *))Success_StepExit };
-static SceneMethod sStep7 = { 0, -1, (void (*)(void *))Success_StepWaitPhase };
-static SceneMethod sStep8 = { 0, -1, (void (*)(void *))Success_StepChoosePhase };
+SceneMethod lbl_1_data_52C94 = { 0, -1, (void (*)(void *))Success_StepFadeExit };
+SceneMethod lbl_1_data_52CA0 = { 0, -1, (void (*)(void *))Success_StepExit };
+SceneMethod lbl_1_data_52CAC = { 0, -1, (void (*)(void *))Success_StepWaitPhase };
+SceneMethod lbl_1_data_52CB8 = { 0, -1, (void (*)(void *))Success_StepChoosePhase };
 static SceneMethod sStep9 = { 0, -1, (void (*)(void *))Success_StepOpenStart };
 static SceneMethod sStep10 = { 0, -1, (void (*)(void *))Success_StepReopenStart };
 static SceneMethod sStep11 = { 0, -1, (void (*)(void *))Success_StepBeginExit };
@@ -755,10 +755,10 @@ extern "C" void MatchResult_Copy(Record1F2030 *, const Record1F2030 *);
 extern u8 gMem1Heap[];
 extern "C" void *NamePool_New(void *);
 extern const f32 lbl_1_rodata_184AC[];
-extern u8 lbl_1_data_52C58[];
 extern void *lbl_1_data_52FD0[];
 extern "C" void *PadManager_GetMergedPad(void *, s32);
 /* Prepares the Success game: layers, camera and memory; coming back from a match it also takes the result. */
+#pragma pool_data off
 extern "C" void * Success_Create(void * arg0, void * mode_) {
     s32 mode = (s32)mode_;
     class V {
@@ -785,7 +785,7 @@ extern "C" void * Success_Create(void * arg0, void * mode_) {
     ((s32 (*)(s32))Pane_Create)((s32)(p + 0x540));
     ((s32 (*)(s32))Scene_Init)((s32)(p + 0x630));
     ((s32 (*)(s32))Camera_Create)((s32)(p + 0x730));
-    *(PMF *)(p + 0xA08) = *(PMF *)lbl_1_data_52C58;
+    *(PMF *)(p + 0xA08) = *(PMF *)((u8 *)&lbl_1_data_52C58);
     p[0x150] = 0;
     g[0x19] = 0;
     ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(p + 0x630), (s32)(((s32 (*)(void))GameRoot_GetScreenLayer)()));
@@ -834,6 +834,7 @@ extern "C" void * Success_Create(void * arg0, void * mode_) {
     *(s32 *)(p + 0x40) = 0;
     return arg0;
 }
+#pragma pool_data reset
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma global_optimizer off
@@ -913,12 +914,12 @@ extern "C" void FileLoader_ReleaseList(void *, void *);
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" u8 lbl_1_data_52C00[];
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma dont_inline on
 /* Frees what the Success game holds. */
+#pragma pool_data off
 extern "C" void Success_Release(u8 *arg0) {
     Obj1F01B0 *obj;
 
@@ -948,17 +949,18 @@ extern "C" void Success_Release(u8 *arg0) {
     Scene_AddFile(Scene_GetManager(), 0x1F);
     Scene_AddFile(Scene_GetManager(), 0x647);
     if (gSuccessPhase == 0xB) {
-        FileLoader_ReleaseList(Engine_GetFiles(), lbl_1_data_52C00);
+        FileLoader_ReleaseList(Engine_GetFiles(), ((u8 *)lbl_1_data_52C00));
     }
 }
+#pragma pool_data reset
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern struct Unk12 lbl_1_data_52C64;
 void Success_SetStep(void *arg0, struct Unk12 *arg1);
 
 #pragma dont_inline reset
 /* Waits for the memory card task and the first files, then goes on. */
+#pragma pool_data off
 void Success_StepWaitSystem(u8 *arg0) {
     extern void Sound_LoadGroup(void *, s32);
     struct Unk12 s;
@@ -971,10 +973,11 @@ void Success_StepWaitSystem(u8 *arg0) {
         }
         *(s32 *)(arg0 + 0x158) = 0;
         Sound_LoadGroup(Engine_GetSound(), 2);
-        s = lbl_1_data_52C64;
+        s = (*(struct Unk12 *)&lbl_1_data_52C64);
         Success_SetStep(arg0, &s);
     }
 }
+#pragma pool_data reset
 
 #pragma dont_inline on
 /* Sets the function that runs every frame from now on. */
@@ -1021,22 +1024,23 @@ void Success_StepStart(void *arg0) {
 }
 
 /* Begins to leave the Success mode. */
+#pragma pool_data off
 void Success_StepBeginExit(u8 *arg0)
 {
-    extern struct Unk12 lbl_1_data_52C94;
     extern void Success_SetStep();
     struct Unk12 s;
     Sound_Post(0x40A);
     Screen_DetachNode(arg0 + 0x50);
     *(s32 *)(arg0 + 0xA04) = 10;
-    s = lbl_1_data_52C94;
+    s = (*(struct Unk12 *)&lbl_1_data_52C94);
     Success_SetStep(arg0, &s);
 }
+#pragma pool_data reset
 
 /* Waits a moment and fades out before leaving. */
+#pragma pool_data off
 void Success_StepFadeExit(u8 *arg0)
 {
-    extern struct Unk12 lbl_1_data_52CA0;
     extern void Success_SetStep();
     extern void Sound_LoadGroup(void *, s32);
     struct Unk12 s;
@@ -1046,10 +1050,11 @@ void Success_StepFadeExit(u8 *arg0)
         Sound_Post(0x400);
         LoadingSign_Show(1);
         Sound_LoadGroup(Engine_GetSound(), 1);
-        s = lbl_1_data_52CA0;
+        s = (*(struct Unk12 *)&lbl_1_data_52CA0);
         Success_SetStep(arg0, &s);
     }
 }
+#pragma pool_data reset
 
 /* Leaves Success: to the main menu, or to the points screen when the story was finished. */
 void Success_StepExit(u8 *arg0)
@@ -1077,28 +1082,31 @@ void Success_StepExit(u8 *arg0)
 struct Q9520 { s32 state; s32 prev; s32 prev2; u32 id; };
 namespace q9520 { extern "C" struct Q9520 gSuccessPhase; }
 /* Opens the screen asked for and remembers the last phases. */
+#pragma pool_data off
 extern "C" void Success_StepOpenScreen(u8 *arg0)
 {
-    extern struct Unk12 lbl_1_data_52CAC;
     struct Unk12 s;
     struct Q9520 *q = &q9520::gSuccessPhase;
     q->prev2 = q->prev;
     q->prev = q->state;
     q->state = 0;
     Success_OpenScreen(q->id);
-    s = lbl_1_data_52CAC;
+    s = (*(struct Unk12 *)&lbl_1_data_52CAC);
     Success_SetStep(arg0, &s);
 }
+#pragma pool_data reset
 #pragma cplusplus reset
 #pragma opt_propagation reset
 /* Waits until a screen says which part of the story comes next. */
+#pragma pool_data off
 void Success_StepWaitPhase(void *arg0) {
     struct Unk12 s;
     if (gSuccessPhase != 0) {
-        s = lbl_1_data_52CB8;
+        s = (*(struct Unk12 *)&lbl_1_data_52CB8);
         Success_SetStep(arg0, &s);
     }
 }
+#pragma pool_data reset
 /* Chooses what comes next: start screen, new game, week, match, ending or leaving. */
 void Success_StepChoosePhase(void *arg0) {
     extern u8 lbl_1_bss_E7B0[];
@@ -1592,10 +1600,10 @@ void Success_StepOpenEnding(void *arg0) {
 }
 
 /* Keeps the finished player among the created ones, clears the story and saves. */
+#pragma pool_data off
 void Success_StepRegisterPlayer(void *arg0) {
     extern u8 lbl_1_bss_BA58[];
     extern u32 lbl_1_bss_9558;
-    extern u8 lbl_1_data_52BE8[];
     extern u8 *gMatch;
     extern u8 lbl_1_bss_E7B0[];
     extern void *lbl_1_data_52F40[];
@@ -1609,7 +1617,7 @@ void Success_StepRegisterPlayer(void *arg0) {
 
     Player_SetRecordTeam(lbl_1_bss_BA58, lbl_1_bss_BA58[0x2A2D]);
     lbl_1_bss_9558 = Success_StoreCreatedPlayer(lbl_1_bss_BA58);
-    FileLoader_RequestList(Engine_GetFiles(), lbl_1_data_52BE8);
+    FileLoader_RequestList(Engine_GetFiles(), ((u8 *)lbl_1_data_52BE8));
     Memory_Clear(lbl_1_bss_BA58, 0x2D58);
     memcpy(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x160), lbl_1_bss_E7B0, 0x10);
     memcpy(*(u8 **)(((MatchState *)gMatch)->unk1A0AC + 0x160) + 0x10, lbl_1_bss_BA58, 0x2D58);
@@ -1618,6 +1626,7 @@ void Success_StepRegisterPlayer(void *arg0) {
     s = (*(struct Unk12 *)lbl_1_data_52F40);
     Success_SetStep(arg0, &s);
 }
+#pragma pool_data reset
 
 /* Waits for the save and opens the screen that keeps the finished player. */
 void Success_StepOpenSaveMenu(u8 *arg0) {
@@ -1648,9 +1657,9 @@ void Success_StepOpenSaveMenu(u8 *arg0) {
 }
 
 /* Waits for the screen of the finished player to close. */
+#pragma pool_data off
 void Success_StepCloseSaveMenu(void* arg0) {
     extern void* lbl_1_bss_9554;
-    extern u8 lbl_1_data_52BE8[];
     extern void *lbl_1_data_52F58[];
     s32 fn_1_CC7D0(void*);
     void FileLoader_ReleaseList(void*, void*);
@@ -1661,11 +1670,12 @@ void Success_StepCloseSaveMenu(void* arg0) {
             Task_Kill(lbl_1_bss_9554);
             lbl_1_bss_9554 = 0;
         }
-        FileLoader_ReleaseList(Engine_GetFiles(), lbl_1_data_52BE8);
+        FileLoader_ReleaseList(Engine_GetFiles(), ((u8 *)lbl_1_data_52BE8));
         s = (*(struct Unk12 *)lbl_1_data_52F58);
         Success_SetStep(arg0, &s);
     }
 }
+#pragma pool_data reset
 
 /* Goes to leave Success after the player is registered. */
 void Success_StepAfterRegister(void* arg0) {
@@ -1677,19 +1687,20 @@ void Success_StepAfterRegister(void* arg0) {
 }
 
 /* Loads the files of the screen where a player's password is typed. */
+#pragma pool_data off
 void Success_StepLoadPasswordInput(void* arg0) {
     struct Unk12 { s32 a; s32 b; s32 c; };
-    extern u8 lbl_1_data_52C00[];
     extern void *lbl_1_data_52F70[];
     void FileLoader_RequestList(void*, void*);
     void fn_1_226210(void);
     void Success_SetStep();
     struct Unk12 s;
-    FileLoader_RequestList(Engine_GetFiles(), lbl_1_data_52C00);
+    FileLoader_RequestList(Engine_GetFiles(), ((u8 *)lbl_1_data_52C00));
     fn_1_226210();
     s = (*(struct Unk12 *)lbl_1_data_52F70);
     Success_SetStep(arg0, &s);
 }
+#pragma pool_data reset
 
 /* Opens the screen where a player's password is typed. */
 void Success_StepOpenPasswordInput(u8* arg0) {
@@ -1740,20 +1751,21 @@ void Success_StepRestartSaveTask(void *arg0)
 }
 
 /* Goes back to the start screen after the password screen. */
+#pragma pool_data off
 void Success_StepReturnToStart(void *arg0) {
-    extern u8 lbl_1_data_52C00[];
     extern void *lbl_1_data_52FA0[];
     extern s32 gSuccessPhase;
     void FileLoader_ReleaseList(void *, void *);
     void Success_SetStep(void *, struct Unk12 *);
     struct Unk12 s;
     if (SavePort_IsBusy(*(void **)((u8 *)arg0 + 0x9F8)) == 0) {
-        FileLoader_ReleaseList(Engine_GetFiles(), lbl_1_data_52C00);
+        FileLoader_ReleaseList(Engine_GetFiles(), ((u8 *)lbl_1_data_52C00));
         gSuccessPhase = 2;
         s = (*(struct Unk12 *)lbl_1_data_52FA0);
         Success_SetStep(arg0, &s);
     }
 }
+#pragma pool_data reset
 
 #pragma dont_inline on
 /* Fades out before the Game Over scene. */

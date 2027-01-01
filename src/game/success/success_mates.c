@@ -657,8 +657,10 @@ void SuccessMates_RollConditions(void) {
 
 #pragma cplusplus on
 
+#pragma force_active on
 u8 lbl_1_data_5FA1C[76] = {
     0, 2, 0, 1, 0, 3, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0
 };
+#pragma force_active reset

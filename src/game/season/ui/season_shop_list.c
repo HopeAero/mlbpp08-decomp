@@ -1765,10 +1765,12 @@ extern void fn_1_5449E4(void *);
 extern void DayGames_Update(void *);
 extern void fn_1_62FABC(void *);
 extern void *FieldCameraList_DestroyBlock(void *, s32);
+#pragma force_active on
 const u32 lbl_1_rodata_44758[16] = {
     0x40005044, 0x40005C98, 0x40002D14, 0x40002B2C, 0x40005148, 0x40005FB0, 0x40002D5C, 0x40002B74,
     0x4000524C, 0x400062C8, 0x40002DA4, 0x40002BBC, 0x40005350, 0x400065E0, 0x40002DEC, 0x40002C04
 };
+#pragma force_active reset
 const s32 gSeasonShopTabs[18] = { 0, 44, 45, 0, 11, 12, 12, 17, 6, 18, 20, 3, 21, 29, 9, 30, 44, 15 };
 
 void *FieldViews_NewCamera(void *arg0, void *arg1, void *arg2) {

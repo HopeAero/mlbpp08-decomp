@@ -3518,7 +3518,6 @@ void Play_UpdateHomeRunTrot(void) {
 /* After the batter touches home, waits for the camera and sends him to the dugout. */
 void Play_FinishHomeRunTrot(void) {
     extern void *gStadium;
-    extern const f32 lbl_1_rodata_289FC;
     extern s32 Play_TrySkipHomeRun(void);
     extern void Ballpark_SetHomeRunShow(void *, s32);
     extern void Runner_StartWalkOff(s32);
@@ -3538,7 +3537,7 @@ void Play_FinishHomeRunTrot(void) {
     }
     Ballpark_SetHomeRunShow(gStadium, 0);
     Runner_StartWalkOff(0);
-    ((FieldPlay *)gField)->runner[0].y = lbl_1_rodata_289FC;
+    ((FieldPlay *)gField)->runner[0].y = 100.0f;
     ((MatchState *)gMatch)->unk3D7 = 1;
     if (((FieldPlay *)gField)->groundRuleDouble != 0) {
         Play_ScoreGroundRuleDouble();
@@ -3639,7 +3638,6 @@ void Injury_MarkAllPending(void) {
         } else {
             man = *(u8 **)(lbl_1_bss_12068 + 0xC);
         }
-        
         for (i = lbl_1_bss_13641, state = &((List3DC048 *)man)->men[i].state; i < n; state += 6, i++) {
             u8 flags = *state;
             if (!(flags & 4) && (flags & 2)) {

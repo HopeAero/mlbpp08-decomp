@@ -383,7 +383,7 @@ extern void *memset(void *, int, unsigned long);
 extern u8 lbl_1_data_154F2C[12];
 
 #pragma cplusplus on
-extern "C" void fn_1_610A34_old(void *arg0, s32 arg1) {
+static void fn_1_610A34_old(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj624D54 *obj = *(VObj624D54 **)((char *)arg0 + 4);
         *(void **)arg0 = lbl_1_data_154F2C;
@@ -1880,7 +1880,7 @@ static inline void add638704(void *a, const u16 &v, void *x) { Renewal_ReleasePl
 #pragma pop
 
 typedef struct { s32 a, b, c; } Words3_63AB;
-extern Words3_63AB lbl_1_data_156468;
+extern s32 lbl_1_data_156468[21];
 
 #pragma peephole off
 #pragma opt_propagation off
@@ -1888,15 +1888,17 @@ extern Words3_63AB lbl_1_data_156468;
 #pragma opt_propagation reset
 #pragma peephole reset
 
+#pragma pool_data off
 void *SeasonDataBase_Create(u8 *arg0) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1565F8);
-    *(Words3_63AB *)(arg0 + 0x38) = lbl_1_data_156468;
+    *(Words3_63AB *)(arg0 + 0x38) = (*(Words3_63AB *)lbl_1_data_156468);
     *(s32 *)(arg0 + 0x44) = 0;
     *(s32 *)(arg0 + 0x48) = 0;
     *(s32 *)(arg0 + 0x4C) = 0;
     return arg0;
 }
+#pragma pool_data reset
 
 void *SeasonDataBase_Destroy(void **arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -2008,7 +2010,7 @@ extern "C" void SeasonDataBase_StepWaitReady(L63AD_Obj *arg0) {
 
 void fn_1_63AF20(void) {
 }
-static s32 ptmf156468[21] = { 0, 44, 0, 0, 48, 0, 0, 52, 0, 0, 56, 0, 0, 60, 0, 0, 40, 0, 0, 36, 0 };
+s32 lbl_1_data_156468[21] = { 0, 44, 0, 0, 48, 0, 0, 52, 0, 0, 56, 0, 0, 60, 0, 0, 40, 0, 0, 36, 0 };
 #pragma dont_inline on
 #pragma cplusplus on
 struct Cls63AF24 {

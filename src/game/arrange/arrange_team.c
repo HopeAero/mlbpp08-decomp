@@ -235,7 +235,7 @@ struct Team {
 struct StaticTeam : Team {} __attribute__((aligned(8)));
 /* This file's own data: the team being edited, a copy of it, a work team, and the settings of
    two teams. Before each team goes the record of its destructor (see fn_1_2CE88). */
-static Team *gEditedArrangeSlot;
+Team *gEditedArrangeSlot;
 static u32 lbl_1_bss_20C[3];
 static StaticTeam gArrangeBackupTeam;
 static u32 lbl_1_bss_2660[3];

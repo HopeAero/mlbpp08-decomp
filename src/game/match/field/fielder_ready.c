@@ -36,7 +36,6 @@ extern u8 Anim_MirrorDir(u8);
 extern void Fielder_TurnBodyToHead(s32);
 extern u16 Fielder_GetStickDir(u8);
 extern u8 Math_GetEighth(u16);
-extern const f32 lbl_1_rodata_27478;
 
 extern void *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
@@ -2114,12 +2113,12 @@ void Fielder_WaitOnWall(void) {
 }
 static inline s32 Mv366B90(void) {
     u8 *s = (u8 *)gCurrentFielder;
-    if (lbl_1_rodata_27478 == *(f32 *)(s + 0x20) && lbl_1_rodata_27478 == *(f32 *)(s + 0x2C)) return 0;
+    if (0.0f == *(f32 *)(s + 0x20) && 0.0f == *(f32 *)(s + 0x2C)) return 0;
     *(f32 *)(s + 0x20) += *(f32 *)(s + 0x2C);
-    if (((FieldFielder *)gCurrentFielder)->y > lbl_1_rodata_27478 ||
-        ((FieldFielder *)gCurrentFielder)->vy > lbl_1_rodata_27478) return 1;
-    ((FieldFielder *)gCurrentFielder)->vy = lbl_1_rodata_27478;
-    ((FieldFielder *)gCurrentFielder)->y = lbl_1_rodata_27478;
+    if (((FieldFielder *)gCurrentFielder)->y > 0.0f ||
+        ((FieldFielder *)gCurrentFielder)->vy > 0.0f) return 1;
+    ((FieldFielder *)gCurrentFielder)->vy = 0.0f;
+    ((FieldFielder *)gCurrentFielder)->y = 0.0f;
     return 0;
 }
 /* A fielder comes down from the wall. */

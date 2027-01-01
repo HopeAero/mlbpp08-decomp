@@ -17,7 +17,7 @@ extern void CursorFrame_SetSize(void *, f32, f32);
 
 #include "item_data.h"
 extern void SuccessAbilityList_DrawTacticPlates(void *arg0);
-static const s16 sPos18968[30][2] = {
+const s16 lbl_1_rodata_18968[30][2] = {
     { 10, 109 }, { 108, 109 }, { 206, 109 }, { 304, 109 }, { 402, 109 },
     { 10, 139 }, { 108, 139 }, { 206, 139 }, { 304, 139 }, { 402, 139 },
     { 10, 169 }, { 108, 169 }, { 206, 169 }, { 304, 169 }, { 402, 169 },
@@ -27,7 +27,6 @@ static const s16 sPos18968[30][2] = {
 };
 extern u8 lbl_1_bss_BA58[];
 extern u8 Player_GetMainPosition(void *);
-extern s16 lbl_1_rodata_18968[][2];
 
 static u8 s_217968_0[0x1C];
 static u8 s_217968_1[0x1C];
@@ -187,6 +186,7 @@ extern "C" void SuccessAbilityList_DrawOtherPage(void *arg0) {
 #pragma cplusplus reset
 
 /* Adds an illness or growth plate, or an empty place, to the page. */
+#pragma pool_data off
 void SuccessAbilityList_AddStatePlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg2 != 0) {
         SuccessAbilityList_DrawStatePlate(arg0, 3, arg2, lbl_1_rodata_18968[arg3][0], lbl_1_rodata_18968[arg3][1]);
@@ -197,6 +197,7 @@ void SuccessAbilityList_AddStatePlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     ((SuccessAbilityList *)arg0)->unk238++;
 }
+#pragma pool_data reset
 /* Draws the role and the tactics of the player. */
 void SuccessAbilityList_DrawTacticPlates(void *arg0) {
     void SuccessAbilityList_AddTacticPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -356,9 +357,9 @@ s8 Player_GetBuntTacticTrait(void *arg0) {
     return Traits_GetBuntTactic((u8 *)arg0 + 0x7C);
 }
 
-extern s16 lbl_1_rodata_18968[][2];
 extern const s16 sPos18968_189F8[][2];
 /* Adds one ability, or an empty place, to the last page. */
+#pragma pool_data off
 void SuccessAbilityList_AddTacticPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (arg3 != 0) {
         SuccessAbilityList_PlacePlate(arg0, arg1, arg2, arg3, lbl_1_rodata_18968[arg4][0], lbl_1_rodata_18968[arg4][1]);
@@ -369,6 +370,7 @@ void SuccessAbilityList_AddTacticPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s
     }
     ((SuccessAbilityList *)arg0)->unk238++;
 }
+#pragma pool_data reset
 
 /* Moves the cursor on the last page. */
 s32 SuccessAbilityList_MoveOnOther(s8 *arg0, s32 arg1) {
@@ -407,7 +409,7 @@ void SuccessAbilityList_PlaceOtherCursor(u8 *arg0) {
     s8 i;
     CursorFrame_SetSize(((SuccessAbilityList *)arg0)->unk1E0, 98.0f, 28.0f);
     i = ((SuccessAbilityList *)arg0)->unk3C;
-    Pane_SetPosXY(((SuccessAbilityList *)arg0)->unk1E0, (f32)sPos18968[i][0], (f32)sPos18968[i][1]);
+    Pane_SetPosXY(((SuccessAbilityList *)arg0)->unk1E0, (f32)lbl_1_rodata_18968[i][0], (f32)lbl_1_rodata_18968[i][1]);
     SuccessAbilityList_PickDescription(arg0);
 }
 /* Draws the pitching abilities of the player. */

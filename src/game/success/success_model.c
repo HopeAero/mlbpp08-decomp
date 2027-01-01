@@ -823,7 +823,7 @@ void SuccessModel_WaitFiles(u8 *arg0) {
     }
 }
 
-extern const f32 lbl_1_rodata_17AC0[];
+extern const u8 lbl_1_rodata_17AC0[30];
 #pragma cplusplus on
 /* The player model (drawn at a place, lit, shown or hidden) as the uniform screen uses it. */
 #pragma cplusplus reset
@@ -850,7 +850,7 @@ static inline s32 checkNo1D2DD4(s32 no, u32 count) {
 }
 #pragma pop
 /* Uniform number (1-30) to the picture that shows it. */
-static const u8 sNumber1D2390[30] = {
+const u8 lbl_1_rodata_17AC0[30] = {
     0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
     15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29,
 };
@@ -975,8 +975,8 @@ extern "C" void SuccessModel_Build(u8 *arg0) {
         if (n < 0 || n >= 30) {
             n = 0;
         }
-        Model_SetUniform(arg0 + 0x1EE0, Uniform_GetClubUniform(sNumber1D2390[n], 0));
-        Model_SetUniform(arg0 + 0x4170, Uniform_GetClubUniform(sNumber1D2390[n], 0));
+        Model_SetUniform(arg0 + 0x1EE0, Uniform_GetClubUniform(lbl_1_rodata_17AC0[n], 0));
+        Model_SetUniform(arg0 + 0x4170, Uniform_GetClubUniform(lbl_1_rodata_17AC0[n], 0));
     }
 
     ((SuccessModel *)arg0)->unk64E9 = (((SuccessModel *)arg0)->unk40)[0x5A];
@@ -1076,6 +1076,7 @@ extern "C" void MenuBatterAnim_RepeatOtherSide(void *);
 extern "C" void MenuBatterAnim_RepeatFromStance(void *);
 extern "C" s32 MenuPitcherAnim_IsDemoOver(void *);
 /* Keeps the model the same as the player: skin, uniform, gear, hand and form. */
+#pragma pool_data off
 extern "C" void SuccessModel_Refresh(u8 *arg0) {
     u8 *p;
     u8 view;
@@ -1115,7 +1116,7 @@ extern "C" void SuccessModel_Refresh(u8 *arg0) {
             if (n > 29) {
                 n = 0;
             }
-            number = ((const u8 *)lbl_1_rodata_17AC0)[n];
+            number = ((const u8 *)((const f32 *)lbl_1_rodata_17AC0))[n];
             Model_SetUniform(arg0 + 0x1EE0, Uniform_GetClubUniform(number, 0));
             Model_SetUniform(arg0 + 0x4170, Uniform_GetClubUniform(number, 0));
         }
@@ -1235,6 +1236,7 @@ extern "C" void SuccessModel_Refresh(u8 *arg0) {
         }
     }
 }
+#pragma pool_data reset
 #pragma cplusplus reset
 
 void fn_1_1D32A0(void) {

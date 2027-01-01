@@ -218,7 +218,7 @@ extern "C" void MinorPitcherMenu_Init(VObj *arg0) {
 #pragma cplusplus reset
 
 void MinorPitcherMenu_UpdateScroll(void *);
-extern s32 lbl_1_data_18ED0[5];
+extern s32 lbl_1_data_18ED0;
 #pragma cplusplus on
 /* Frees the panels and starting-pitcher row of the minor-league pitcher screen. */
 extern "C" void MinorPitcherMenu_Release(char *arg0) {
@@ -256,9 +256,10 @@ void MinorPitcherMenu_LoadFiles(void *arg0) {
 
 #pragma cplusplus on
 /* Builds the minor-league pitcher screen, title, help bar, and pitcher lists. */
+#pragma pool_data off
 extern "C" void MinorPitcherMenu_Build(VObj *arg0) {
     LineupMenu_Build(arg0);
-    Screen_AddTitle(arg0, 0x33, lbl_1_data_18ED0[0]);
+    Screen_AddTitle(arg0, 0x33, ((s32 *)&lbl_1_data_18ED0)[0]);
     Screen_AddHelpItem(arg0, 0);
     Screen_AddHelpItem(arg0, 1);
     Screen_AddHelpItem(arg0, 3);
@@ -267,6 +268,7 @@ extern "C" void MinorPitcherMenu_Build(VObj *arg0) {
     arg0->v56();
     Screen_SetState(arg0, 5);
 }
+#pragma pool_data reset
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -517,7 +519,7 @@ public:
     virtual void pEC();
     virtual void vF0();
 };
-static s32 d0 = 0x40049258, d1 = 0x4004A65C, d2 = 0x4004A7F8, d3 = 0x4004A4C0, d4 = 0x4004A4C0;
+s32 lbl_1_data_18ED0 = 0x40049258, d1 = 0x4004A65C, d2 = 0x4004A7F8, d3 = 0x4004A4C0, d4 = 0x4004A4C0;
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) VecFA30C;
 extern "C" {
 extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);

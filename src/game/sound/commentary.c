@@ -35,7 +35,6 @@ s32 fn_1_18CE00(void);
 s32 fn_1_18CE90();
 s32 fn_1_18CF04();
 f32 Commentary_GetBaseDistance();
-extern const f32 lbl_1_rodata_132C0;
 s32 fn_1_189D7C(u32);
 u32 fn_1_189DE4(s32);
 extern s32 CommentaryFacts_GetRankedHomeRuns(void *, s32, s32);
@@ -2024,13 +2023,13 @@ s32 fn_1_18B680(u8 *arg0) {
         ret = 0;
     } else if (fn_1_1953DC(arg0, 0xB2) != 0 && fn_1_1953DC(arg0, 0xBD) == 0 && fn_1_18A038() == 0
                && (u32)Commentary_GetChaserNumber() > 6 && ret == 0) {
-        t = lbl_1_rodata_132C0 * (fn_1_189A8C(9) + fn_1_189AF0(9));
+        t = 0.5f * (fn_1_189A8C(9) + fn_1_189AF0(9));
         x1 = fn_1_189A8C(9) - t;
-        t = lbl_1_rodata_132C0 * (fn_1_189A8C(9) + fn_1_189AF0(9));
+        t = 0.5f * (fn_1_189A8C(9) + fn_1_189AF0(9));
         y1 = fn_1_189AF0(9) - t;
-        t = lbl_1_rodata_132C0 * (fn_1_189A8C(7) - fn_1_189AF0(7));
+        t = 0.5f * (fn_1_189A8C(7) - fn_1_189AF0(7));
         x2 = fn_1_189A8C(7) - t;
-        t = lbl_1_rodata_132C0 * (-fn_1_189A8C(7) + fn_1_189AF0(7));
+        t = 0.5f * (-fn_1_189A8C(7) + fn_1_189AF0(7));
         y2 = fn_1_189AF0(7) - t;
         if (fn_1_18B538(arg0, fn_1_189A8C(9), fn_1_189AF0(9), x1, y1) != 0) {
             ret = 1;
@@ -6736,7 +6735,6 @@ u16 fn_1_195B6C(s32 arg0, u8 *arg1) {
 u16 fn_1_195C5C(s32 arg0, u8 *arg1) {
     u16 sum = 0;
     u8 *e; s32 i;
-    
     for (i = 0; i < 40; i++) {
         if (arg1 != NULL && (arg1 + 0xF8) != NULL && (e = *(u8 **)(arg1 + i * 0x2C + 0x10C)) != NULL) {
             sum += e[9];

@@ -167,7 +167,7 @@ extern "C" void Model_SetRoleAndGear(void *, int);
 
 #pragma cplusplus reset
 
-void BatModel_SetType();
+__declspec(weak) void BatModel_SetType();
 void BatModel_SetShadow(void *arg0, s32 arg1);
 void Model_SetShadowVisible(void *arg0, s32 arg1);
 void BatModel_SetShadowHeight(void *, f32);
@@ -251,7 +251,7 @@ int arg1;
 }
 
 /* Gets which of the 13 bats it is. */
-s32 BatModel_GetType(void *arg0) {
+__declspec(weak) s32 BatModel_GetType(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x28C);
 }
 

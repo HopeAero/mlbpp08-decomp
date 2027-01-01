@@ -50,7 +50,6 @@ extern "C" {
     int ScrollNodeListIter_NotEqual(void *, void *);
 }
 #pragma cplusplus reset
-extern const f32 lbl_1_rodata_3C620;
 void *ScrollNodeList_GetSlot(void *);
 extern void StatsListDisplay_Destroy(void *, int);
 extern void GridScrollList_Destroy(void *, int);
@@ -367,7 +366,7 @@ extern "C" void TabbedRowList_BuildRows(S5AF294 *self, void *arg1_) {
 void *CellSpec_Init(void *arg0) {
     ((s32 *)arg0)[0] = 0;
     ((s32 *)arg0)[1] = 0;
-    ((f32 *)arg0)[2] = lbl_1_rodata_3C620;
+    ((f32 *)arg0)[2] = 0.0f;
     Math_ClearVec4((char *)arg0 + 0x10);
     return arg0;
 }

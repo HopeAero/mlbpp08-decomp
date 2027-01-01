@@ -1204,10 +1204,12 @@ D8008_Node *FileTree_GetPrevious(D8008_Node *node)
 
 void fn_1_D87DC(int* arg0, int arg1) { *arg0 = arg1; }
 
+#pragma force_active on
 s32 *fn_1_D87E4(s32 *arg0, s32 *arg1) {
     *arg0 = fn_1_D88F8(arg1);
     return arg0;
 }
+#pragma force_active reset
 
 #pragma cplusplus on
 extern "C" void *fn_1_D881C(void *arg0, int arg1) {
@@ -1221,6 +1223,7 @@ extern "C" void *fn_1_D881C(void *arg0, int arg1) {
     return arg0;
 }
 #pragma cplusplus reset
+#pragma force_active on
 D890C_Holder *fn_1_D8890(D890C_Holder *arg0, s32 *arg1) {
     fn_1_D890C(arg0, (D890C_Object *)fn_1_D88F8(arg1));
     return arg0;
@@ -1229,14 +1232,17 @@ D890C_Holder *fn_1_D8890(D890C_Holder *arg0, s32 *arg1) {
 int fn_1_D88D0(int* arg0) { return *arg0; }
 
 int fn_1_D88D8(int* arg0) { return *arg0; }
+#pragma force_active reset
 
 int fn_1_D88E0(int* arg0) { return fn_1_D88E8(arg0); }
 
 int fn_1_D88F0(int *arg0);
+#pragma force_active on
 int fn_1_D88E4(int *arg0) {
     int (*callee)(int *) = fn_1_D88F0;
     return callee(arg0);
 }
+#pragma force_active reset
 
 int fn_1_D88E8(int* arg0) { return *arg0; }
 
@@ -1263,11 +1269,13 @@ extern "C" void fn_1_D890C(D890C_Holder *arg0, D890C_Object *arg1) {
 
 void fn_1_D8974(int* arg0, int arg1) { *arg0 = arg1; }
 
+#pragma force_active on
 s32 *fn_1_D897C(s32 *arg0, s32 *arg1) {
     s32 fn_1_D8A90(s32 *);
     *arg0 = fn_1_D8A90(arg1);
     return arg0;
 }
+#pragma force_active reset
 
 #pragma cplusplus on
 extern "C" void *fn_1_D89B4(void *arg0, int arg1) {
@@ -1281,6 +1289,7 @@ extern "C" void *fn_1_D89B4(void *arg0, int arg1) {
     return arg0;
 }
 #pragma cplusplus reset
+#pragma force_active on
 D890C_Holder *fn_1_D8A28(D890C_Holder *arg0, s32 *arg1) {
     s32 fn_1_D8A90(s32 *);
     void fn_1_D8AA4(D890C_Holder *, D890C_Object *);
@@ -1291,6 +1300,7 @@ D890C_Holder *fn_1_D8A28(D890C_Holder *arg0, s32 *arg1) {
 int fn_1_D8A68(int* arg0) { return *arg0; }
 
 int fn_1_D8A70(int* arg0) { return *arg0; }
+#pragma force_active reset
 
 int fn_1_D8A78(int *arg0) { return fn_1_D8A80(arg0); }
 
@@ -1380,6 +1390,7 @@ void *fn_1_D8C84(register void *arg0, s32 arg1) {
 }
 
 void *fn_1_D9220(void *, int);
+#pragma force_active on
 void *fn_1_D8CDC(register void *arg0, register int arg1) {
     if (arg0 != 0) {
         fn_1_D9220(arg0, -1);
@@ -1389,6 +1400,7 @@ void *fn_1_D8CDC(register void *arg0, register int arg1) {
     }
     return arg0;
 }
+#pragma force_active reset
 
 extern u8 lbl_1_data_15A78[12];
 int fn_1_D8DB0(void *);

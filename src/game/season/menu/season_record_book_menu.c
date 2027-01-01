@@ -231,7 +231,7 @@ extern "C" void SeasonRecordBookMenu_FillCategoryChoices(u8 *);
 
 #pragma cplusplus off
 const s32 lbl_1_rodata_37CC8[6] = { 0xBDE, 0xD4A, 0xFA4, 0x1039, 0, 0 };
-static const s32 rc_561274[2] = { 0x10, 0x10 };
+const s32 lbl_1_rodata_37CE0[2] = { 0x10, 0x10 };
 const s32 lbl_1_rodata_37CE8[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
 const s32 lbl_1_rodata_37D28[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
 /* a point at the origin: the weak copy of the header constructor */
@@ -536,7 +536,6 @@ extern "C" void SeasonRecordBookMenu_FillCategoryChoices(u8 *arg0) {
         Obj55EFBC *rowPictures[20];
         Obj55EFBC *categoryLabels[20];
     };
-    extern const s32 lbl_1_rodata_37CE0[];
     Self560EE4 *self = (Self560EE4 *)arg0;
     s32 i;
     Picture_Load(self->pageLabel, 0xBDE, lbl_1_data_1484E8[self->idx]);
@@ -581,7 +580,6 @@ struct S56102C {
 extern "C" void *ScrollListBase_GetContentNode(void *);
 extern "C" void *ScrollListBase_GetScrollBarNode(void *);
 extern "C" void PageScrollList_ResetToTop(void *, s32);
-extern "C" const s32 lbl_1_rodata_37CE0[];
 /* Shows the list of categories again and hides the records table. */
 extern "C" void SeasonRecordBookMenu_ShowCategoryList(void *self_) {
     s32 i;
@@ -679,7 +677,7 @@ extern "C" void SeasonRecordBookMenu_FillRecordCategory(void *self_) {
     self->x2d98->v10(0);
     self->pageLabel->v10(0);
     self->x2c64->v10(0);
-    for (k = 0; k < rc_561274[self->mode]; k++) {
+    for (k = 0; k < lbl_1_rodata_37CE0[self->mode]; k++) {
         self->rowPictures[k]->v10(0);
         self->categoryLabels[k]->v10(0);
     }
@@ -857,7 +855,6 @@ void Vec_Add(void *, void *, void *);
 void Vec_Subtract(void *, void *, void *);
 }
 #pragma explicit_zero_data on
-extern const s32 lbl_1_rodata_37CE0[];
 typedef s32 A561 __attribute__((aligned(4)));
 #pragma opt_propagation off
 #pragma opt_strength_reduction off

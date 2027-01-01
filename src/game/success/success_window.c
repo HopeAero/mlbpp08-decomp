@@ -359,7 +359,6 @@ extern "C" s32 Text_CountLetters(const u16 *);
 #pragma cplusplus on
 
 const u8 sBlinkColor[4][3] = { { 0x80, 0, 0 }, { 0, 0x80, 0 }, { 0, 0, 0x80 }, { 0, 0, 0 } };
-extern "C" const f32 lbl_1_rodata_1846C;
 
 /* Sets the starting colour and the speed of a group of blinking parts, taking the colour from a picture. */
 extern "C" void SuccessBlinkWindow_SetBlinkGroup(u8 *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4, s32 arg5, u8 arg6) {
@@ -371,7 +370,7 @@ extern "C" void SuccessBlinkWindow_SetBlinkGroup(u8 *arg0, s32 arg1, s32 arg2, v
         Picture_SetPaletteOffset(p, arg5);
         list = (L1EFCA8_List *)Picture_GetData(p);
         dst = arg0 + arg2 * 12;
-        *(f32 *)(dst + 0xB8) = lbl_1_rodata_1846C;
+        *(f32 *)(dst + 0xB8) = 3.1415927f;
         dst[0xC0] = list->ents[0].r;
         dst[0xC1] = list->ents[0].g;
         dst[0xC2] = list->ents[0].b;

@@ -79,8 +79,8 @@ static s32 arrowPos550[2] = { 0x4000007C, 0x40000080 };
 static s32 listPos550 = 0x40000074;
 static s32 helpPos550 = 0x40000078;
 static s32 dotTex550[3] = { 0x400000A0, 0x4000009C, 0x400000A4 };
-static s32 cellPos550[4][6] = { { 0x40020920, 0x40020910, 0x400208F0, 0x400208F4, 0x40020940, 0x40020930 }, { 0x40020924, 0x40020914, 0x400208F8, 0x400208FC, 0x40020944, 0x40020934 }, { 0x40020928, 0x40020918, 0x40020900, 0x40020904, 0x40020948, 0x40020938 }, { 0x4002092C, 0x4002091C, 0x40020908, 0x4002090C, 0x4002094C, 0x4002093C } };
-static s32 smallCellPos550[5][6] = { { 0x40065E2C, 0x40065E18, 0x40065DF0, 0x40065DF4, 0x40065E54, 0x40065E40 }, { 0x40065E30, 0x40065E1C, 0x40065DF8, 0x40065DFC, 0x40065E58, 0x40065E44 }, { 0x40065E34, 0x40065E20, 0x40065E00, 0x40065E04, 0x40065E5C, 0x40065E48 }, { 0x40065E38, 0x40065E24, 0x40065E08, 0x40065E0C, 0x40065E60, 0x40065E4C }, { 0x40065E3C, 0x40065E28, 0x40065E10, 0x40065E14, 0x40065E64, 0x40065E50 } };
+s32 lbl_1_data_146E00[4][6] = { { 0x40020920, 0x40020910, 0x400208F0, 0x400208F4, 0x40020940, 0x40020930 }, { 0x40020924, 0x40020914, 0x400208F8, 0x400208FC, 0x40020944, 0x40020934 }, { 0x40020928, 0x40020918, 0x40020900, 0x40020904, 0x40020948, 0x40020938 }, { 0x4002092C, 0x4002091C, 0x40020908, 0x4002090C, 0x4002094C, 0x4002093C } };
+s32 lbl_1_data_146E60[5][6] = { { 0x40065E2C, 0x40065E18, 0x40065DF0, 0x40065DF4, 0x40065E54, 0x40065E40 }, { 0x40065E30, 0x40065E1C, 0x40065DF8, 0x40065DFC, 0x40065E58, 0x40065E44 }, { 0x40065E34, 0x40065E20, 0x40065E00, 0x40065E04, 0x40065E5C, 0x40065E48 }, { 0x40065E38, 0x40065E24, 0x40065E08, 0x40065E0C, 0x40065E60, 0x40065E4C }, { 0x40065E3C, 0x40065E28, 0x40065E10, 0x40065E14, 0x40065E64, 0x40065E50 } };
 extern u16 SeasonTrophies_GetAllStarMvps(void);
 extern u16 SeasonTrophies_GetPostseasonMvps(void);
 extern u16 SeasonTrophies_GetLeagueMvps(void);
@@ -462,10 +462,10 @@ extern "C" void SeasonItemCountsMenu_DrawItemCounts(Screen550 *self, s32 page, f
     for (s32 i = 0; i < 5; i++) {
         if (i < count) {
             if (count == 4) {
-                pos = cellPos550[i];
+                pos = lbl_1_data_146E00[i];
             }
             if (count == 5) {
-                pos = smallCellPos550[i];
+                pos = lbl_1_data_146E60[i];
             }
             PANEL550(self->name[i])->show(1);
             Node_SetAlpha(self->name[i], alpha);
@@ -534,22 +534,24 @@ extern "C" void SeasonItemCountsMenu_HidePreviousPage(u8 *self, s32 arg1) {
 
 void *SeasonItemCountsMenu_Create(void *);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern u8 lbl_1_data_146E00[];
-extern u8 lbl_1_data_146E60[];
 void SeasonItemCountsMenu_SetStep(void *, s32);
 /* Finds the highlight position for the item on the active page. */
+#pragma pool_data off
+#pragma pool_data off
 void SeasonItemCountsMenu_GetItemCursorPosition(void *arg0, char *arg1) {
     s32 v = itemCount550[*(s32 *)(arg1 + 0x2BA8)];
     u8 *t;
     *(s32 *)(arg1 + 0x2BB0) = v;
     if (v == 4) {
-        t = lbl_1_data_146E00 + *(s32 *)(arg1 + 0x2BB4) * 0x18;
+        t = ((u8 *)lbl_1_data_146E00) + *(s32 *)(arg1 + 0x2BB4) * 0x18;
     }
     if (v == 5) {
-        t = lbl_1_data_146E60 + *(s32 *)(arg1 + 0x2BB4) * 0x18;
+        t = ((u8 *)lbl_1_data_146E60) + *(s32 *)(arg1 + 0x2BB4) * 0x18;
     }
     SeasonLayout_GetPicturePosition(arg0, 0xC12, *(s32 *)(t + 0x14));
 }
+#pragma pool_data reset
+#pragma pool_data reset
 #pragma cplusplus on
 extern "C" {
 s32 Screen_GetLayer(void *, s32);
@@ -591,7 +593,7 @@ extern "C" void SeasonItemCountsMenu_BuildPageControls(Screen550 *self) {
     self->cursor = Picture_AddFromFile(self->list, 0xC12, cursorTex550, 0);
     Pane_SetRoot(self->cursor, 0);
     Pos550 cursorPos;
-    SeasonLayout_GetPicturePosition(&cursorPos, 0xC12, cellPos550[0][5]);
+    SeasonLayout_GetPicturePosition(&cursorPos, 0xC12, lbl_1_data_146E00[0][5]);
     Pane_SetPos(self->cursor, &cursorPos);
     Panel550 *anim = (Panel550 *)RenderState_GetAdditiveOverlay();
     if (anim != 0) {

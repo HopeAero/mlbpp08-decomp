@@ -541,6 +541,7 @@ u8 *RecordScene_Destroy(u8 *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma force_active on
 void fn_1_52B06C(void) {
     void *heap = gRootTask;
     void *p = Memory_New(0x1840);
@@ -552,6 +553,7 @@ void fn_1_52B06C(void) {
     }
     fn_1_A3CB4();
 }
+#pragma force_active reset
 
 void _prolog(void) {
     void (**f)(void) = _ctors;

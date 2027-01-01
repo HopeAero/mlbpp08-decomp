@@ -1007,7 +1007,6 @@ s32 PitchingSubMenu_CanSub(void *arg0, u8 arg1, u8 arg2) {
     return ret;
 }
 
-extern const f32 lbl_1_rodata_205E0[2];
 #pragma cplusplus on
 /* Undoes pending pitching and bullpen changes and resets the reliever list scroll position. */
 extern "C" void PitchingSubMenu_ResetChanges(VObj251F60 *arg0) {
@@ -1015,7 +1014,7 @@ extern "C" void PitchingSubMenu_ResetChanges(VObj251F60 *arg0) {
     MatchSub_UndoBullpenAndSubs();
     if (((PitchingSubMenu *)arg0)->unk3198 > 0) {
         ((PitchingSubMenu *)arg0)->unk3198 = 0;
-        Pane_SetY((u8 *)arg0 + 0x30B0, lbl_1_rodata_205E0[0]);
+        Pane_SetY((u8 *)arg0 + 0x30B0, 0.0f);
     }
     DefenseSubMenu_SetResetEnabled(arg0, 0);
     arg0->vEC();
@@ -1063,7 +1062,7 @@ extern s16 PlayerPlate_GetHeight(void);
 extern "C" void PitchingSubMenu_ScrollUp(Obj256F9C *self) {
     f32 v = (f32)PlayerPlate_GetHeight();
     self->sub.vf28();
-    self->sub.vf10(8, lbl_1_rodata_205E0[0], v);
+    self->sub.vf10(8, 0.0f, v);
     self->sub.vf18(self->unk30B0);
     self->unk3198--;
     ScrollBar_SetPosition((void *)self->unk3194, self->unk3198 + self->unk3B84 - 1, 0);
@@ -1074,7 +1073,7 @@ extern "C" void PitchingSubMenu_ScrollUp(Obj256F9C *self) {
 extern "C" void PitchingSubMenu_ScrollDown(Obj256F9C *self) {
     f32 v = (f32)(-PlayerPlate_GetHeight());
     self->sub.vf28();
-    self->sub.vf10(8, lbl_1_rodata_205E0[0], v);
+    self->sub.vf10(8, 0.0f, v);
     self->sub.vf18(self->unk30B0);
     self->unk3198++;
     ScrollBar_SetPosition((void *)self->unk3194, self->unk3198 + self->unk3B84 - 1, 0);
@@ -1211,7 +1210,7 @@ extern "C" void PitchingSubMenu_ScrollDownExtra(Obj256F9C *self, s32 arg1) {
         v -= lbl_1_bss_EA00;
     }
     self->sub.vf28();
-    self->sub.vf10(8, lbl_1_rodata_205E0[0], v);
+    self->sub.vf10(8, 0.0f, v);
     self->sub.vf18(self->unk30B0);
     n = ++self->unk3198 + self->unk3B84;
     if (n <= ScrollBar_GetCount((void *)self->unk3194) - 1) {

@@ -73,7 +73,7 @@ u32 lbl_1_data_5ACF0[6] = {
 u32 lbl_1_data_5AD08[6] = {
     0x4000182C, 0x400018E4, 0x40001A54, 0x40001AC0, 0x40001BC4, 0x40001C30,
 };
-static u32 s5AD20[2] = {
+u32 lbl_1_data_5AD20[2] = {
     0x40000248, 0x4000024C,
 };
 u32 lbl_1_data_5AD28[2] = {
@@ -525,8 +525,8 @@ extern "C" void SuccessVersus_Build(void *a0) {
 #pragma pool_data reset
 
 
-extern "C" u32 lbl_1_data_5AD20[];
 /* Builds the panel with inning, outs and bases. */
+#pragma pool_data off
 #pragma pool_data off
 extern "C" void SuccessVersus_BuildSituation(u8 *arg0) {
     typedef struct { u8 a[0xFC]; s32 xFC; u8 b[0x1C]; s32 x11C; V21DA9C *x120; u8 c[4]; void *x128; void *x12C[2]; void *x134[3]; u8 d[0x62]; u16 x1A2; } S;
@@ -557,6 +557,7 @@ extern "C" void SuccessVersus_BuildSituation(u8 *arg0) {
     }
     p->x1A2 = 0;
 }
+#pragma pool_data reset
 #pragma pool_data reset
 
 #pragma cplusplus reset
@@ -617,7 +618,7 @@ extern "C" void SuccessVersus_DrawSituation(void *arg0) {
         for (i = 0; i < 2; i++) {
             if (i < p->x1DE) {
                 Picture_Load(p->x12C[i], 0x1099, lbl_1_data_5ADF8[0]);
-                Layout_LoadPoint(a, 0x1099, (s32)s5AD20[0]);
+                Layout_LoadPoint(a, 0x1099, (s32)lbl_1_data_5AD20[0]);
                 Layout_LoadPoint(b, 0x1099, (s32)lbl_1_data_5AE00[i]);
                 Vec_AddSelf(a, b);
                 Pane_SetPos(p->x12C[i], a);
@@ -636,7 +637,7 @@ extern "C" void SuccessVersus_DrawSituation(void *arg0) {
         }
         if (p->x1DF == 1 || p->x1DF == 4 || p->x1DF == 5 || p->x1DF == 7) {
             Picture_Load(p->x134[0], 0x1099, lbl_1_data_5AE08[0]);
-            Layout_LoadPoint(a, 0x1099, (s32)s5AD20[1]);
+            Layout_LoadPoint(a, 0x1099, (s32)lbl_1_data_5AD20[1]);
             Layout_LoadPoint(b, 0x1099, (s32)lbl_1_data_5AE0C[0]);
             Vec_AddSelf(a, b);
             Pane_SetPos(p->x134[0], a);
@@ -644,7 +645,7 @@ extern "C" void SuccessVersus_DrawSituation(void *arg0) {
         }
         if (p->x1DF == 2 || p->x1DF == 4 || p->x1DF == 6 || p->x1DF == 7) {
             Picture_Load(p->x134[1], 0x1099, lbl_1_data_5AE08[0]);
-            Layout_LoadPoint(a, 0x1099, (s32)s5AD20[1]);
+            Layout_LoadPoint(a, 0x1099, (s32)lbl_1_data_5AD20[1]);
             Layout_LoadPoint(b, 0x1099, (s32)lbl_1_data_5AE0C[1]);
             Vec_AddSelf(a, b);
             Pane_SetPos(p->x134[1], a);
@@ -652,7 +653,7 @@ extern "C" void SuccessVersus_DrawSituation(void *arg0) {
         }
         if (p->x1DF == 3 || p->x1DF == 5 || p->x1DF == 6 || p->x1DF == 7) {
             Picture_Load(p->x134[2], 0x1099, lbl_1_data_5AE08[0]);
-            Layout_LoadPoint(a, 0x1099, (s32)s5AD20[1]);
+            Layout_LoadPoint(a, 0x1099, (s32)lbl_1_data_5AD20[1]);
             Layout_LoadPoint(b, 0x1099, (s32)lbl_1_data_5AE0C[2]);
             Vec_AddSelf(a, b);
             Pane_SetPos(p->x134[2], a);

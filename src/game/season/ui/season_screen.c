@@ -125,7 +125,7 @@ void *SeasonTuning_GetValue(s32 arg0, s32 arg1) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_1_5779A8(arg0, arg1, arg2)
+__declspec(weak) void fn_1_5779A8(arg0, arg1, arg2)
 void *arg0;
 s32 arg1;
 s32 arg2;

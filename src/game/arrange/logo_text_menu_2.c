@@ -582,4 +582,6 @@ void *lbl_1_data_3F40[56] = {
     (void *)Screen_GoToNextScene, (void *)fn_1_1431C, (void *)fn_1_10CA0, (void *)MenuScreen_BuildBackground,
     (void *)MenuScreen_BuildParts, (void *)Arrange_ConfirmLogoColor
 };
+#pragma force_active on
 const f32 lbl_1_rodata_2DA0[8] = { 486.0f, 287.0f, 466.0f, 48.0f, 198.0f, 256.0f, 3.0f, 2.0f };
+#pragma force_active reset

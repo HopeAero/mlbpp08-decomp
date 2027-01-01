@@ -25,7 +25,7 @@ extern void *SeasonLayout_CreateNumberAtMarker(void *, s32, void *, s32);
 extern void NumberTextHolder_Set(void *, void *);
 extern void WindowHolder_Set(void *, void *);
 extern void Window_SetImmediateDraw(void *, s32);
-extern void *lbl_1_data_1627BC[];
+extern void *lbl_1_data_1627BC;
 extern void *lbl_1_data_1627CC[];
 extern const f32 lbl_1_rodata_44730[];
 extern void *NumberTextHolder_Destroy(void *, s32);
@@ -145,23 +145,25 @@ extern "C" void *SeasonShopRow_New(void *arg0) {
     return p;
 }
 
+#pragma pool_data off
 extern "C" void SeasonShopRow_Build(u8 *arg0) {
     u8 vec[16] __attribute__((aligned(16)));
     u8 buf[16] __attribute__((aligned(16)));
     Pane_SetRoot(arg0, 0);
     NodeHolder_Set(arg0 + 0xDC, Node_AddChild(arg0));
-    SeasonLayout_GetPicturePosition(buf, 0x9D8, lbl_1_data_1627BC[0]);
+    SeasonLayout_GetPicturePosition(buf, 0x9D8, ((void * *)&lbl_1_data_1627BC)[0]);
     Vec_Scale(vec, buf, (*(f32 *)lbl_1_rodata_44730));
     Pane_AddPos(NodeHolder_Access(arg0 + 0xDC), vec);
     NumberTextHolder_Set(arg0 + 0xE4, SeasonLayout_CreateNumberAtMarker(NodeHolder_Get(arg0 + 0xDC), 0x9D8, lbl_1_data_1627CC[0], 0));
     WindowHolder_Set(arg0 + 0xE0, Window_New(NodeHolder_Get(arg0 + 0xDC)));
     Window_SetImmediateDraw(WindowHolder_Access(arg0 + 0xE0), 0);
 }
+#pragma pool_data reset
 
 void *lbl_1_data_1627A8 = (void *)0x400030F0;
 static void *s_6C5CAC_titles[2] = { (void *)0x400066D0, (void *)0x40006688 };
 static void *s_6C5CAC_titlePos = (void *)0x400001C0;
-static void *s_6C5CAC_pos0 = (void *)0x40000190;
+void *lbl_1_data_1627BC = (void *)0x40000190;
 static void *s_6C5CAC_pos1 = (void *)0x40000198;
 static void *s_6C5CAC_message = (void *)0x4000661C;
 static void *s_6C5CAC_messagePos = (void *)0x400001B8;
@@ -175,10 +177,10 @@ extern "C" void Window_AddText(void *arg0, s32 arg1, void *arg2, s32 arg3, void 
 extern "C" void SeasonShopRow_ShowItem(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     NumberText_SetValue(NumberTextHolder_Access(arg0 + 0xE4), arg2, 1, 0);
     Window_ClearDrawLists(WindowHolder_Access(arg0 + 0xE0));
-    Window_AddPicture(WindowHolder_Access(arg0 + 0xE0), 0x9D8, (void *)gSeasonShopItemPictures[arg1].unk_0x0, 0x9D8, s_6C5CAC_pos0);
+    Window_AddPicture(WindowHolder_Access(arg0 + 0xE0), 0x9D8, (void *)gSeasonShopItemPictures[arg1].unk_0x0, 0x9D8, lbl_1_data_1627BC);
     Window_AddPicture(WindowHolder_Access(arg0 + 0xE0), 0x9D8, (void *)gSeasonShopItemPictures[arg1].unk_0x4, 0x9D8, s_6C5CAC_pos1);
     if (arg3 < 2) {
-        Window_AddText(WindowHolder_Access(arg0 + 0xE0), 0x9D8, lbl_1_data_1627A8, 0x9D8, s_6C5CAC_pos0);
+        Window_AddText(WindowHolder_Access(arg0 + 0xE0), 0x9D8, lbl_1_data_1627A8, 0x9D8, lbl_1_data_1627BC);
         Window_AddPicture(WindowHolder_Access(arg0 + 0xE0), 0x9D8, s_6C5CAC_titles[arg3], 0x9D8, s_6C5CAC_titlePos);
         ((VObj6C *)NumberTextHolder_Access(arg0 + 0xE4))->vf10(0);
     } else {

@@ -31,7 +31,7 @@
 #include "game/season/ui/season_practice_icon_slide_data.h"
 #include "game/season/ui/season_practice_menu_data.h"
 /* the twelve lists of the page: column, rows, items of each row */
-static const s32 grids6BCF14[12][3] = { { 0, 1, 4 }, { 0, 1, 1 }, { 2, 1, 2 }, { 3, 3, 8 }, { 4, 1, 2 }, { 5, 4, 9 }, { 0, 1, 5 }, { 1, 1, 9 }, { 2, 1, 4 }, { 3, 3, 8 }, { 4, 1, 2 }, { 5, 1, 6 } };
+const s32 lbl_1_rodata_443C0[12][3] = { { 0, 1, 4 }, { 0, 1, 1 }, { 2, 1, 2 }, { 3, 3, 8 }, { 4, 1, 2 }, { 5, 4, 9 }, { 0, 1, 5 }, { 1, 1, 9 }, { 2, 1, 4 }, { 3, 3, 8 }, { 4, 1, 2 }, { 5, 1, 6 } };
 /* ids of the points where the page puts its boxes */
 s32 firstBox6BCF14 = 0x40031680;
 s32 nextRow6BCF14 = 0x40031690;
@@ -548,11 +548,11 @@ extern "C" void SeasonPracticeMenu_Build(u8 *self) {
         Pane_SetRectTransformed(NodeHolder_Access(&((Self6BCF14 *)self)->spr[i]), 1);
         Pane_SetClipping(NodeHolder_Access(&((Self6BCF14 *)self)->spr[i]), 1);
         if (i >= 6) {
-            Vec4_Set(((Self6BCF14 *)self)->box[i], F6BCF14(0x330) + F6BCF14(0x340) * (f32)grids6BCF14[i][0],
+            Vec4_Set(((Self6BCF14 *)self)->box[i], F6BCF14(0x330) + F6BCF14(0x340) * (f32)lbl_1_rodata_443C0[i][0],
                         F6BCF14(0x334) - F6BCF14(0x344), 0.0f, 1.0f);
             Pane_SetRect(NodeHolder_Access(&((Self6BCF14 *)self)->spr[i]), &b);
         } else {
-            Vec4_Set(((Self6BCF14 *)self)->box[i], F6BCF14(0x320) + F6BCF14(0x340) * (f32)grids6BCF14[i][0],
+            Vec4_Set(((Self6BCF14 *)self)->box[i], F6BCF14(0x320) + F6BCF14(0x340) * (f32)lbl_1_rodata_443C0[i][0],
                         F6BCF14(0x324) - F6BCF14(0x344), 0.0f, 1.0f);
             Pane_SetRect(NodeHolder_Access(&((Self6BCF14 *)self)->spr[i]), &a);
         }
@@ -598,8 +598,8 @@ void *SeasonPracticeIconCell_Create(int *arg0) {
 
 #pragma fp_contract off
 #pragma global_optimizer off
+#pragma pool_data off
 void SeasonPracticeMenu_BuildKindIcons(void *arg0, s32 arg1) {
-    extern const s32 lbl_1_rodata_443C0[][3];
     u8 *self = (u8 *)arg0;
     u32 first;
     s32 rows;
@@ -624,6 +624,7 @@ void SeasonPracticeMenu_BuildKindIcons(void *arg0, s32 arg1) {
         }
     }
 }
+#pragma pool_data reset
 #pragma global_optimizer reset
 #pragma fp_contract reset
 
@@ -642,7 +643,7 @@ void SeasonPracticeMenu_PlaceCursor(void *arg0) {
 
     row = ListCursor_GetColumn((u8 *)arg0 + 0x364);
     col = ListCursor_GetRow((u8 *)arg0 + 0x364);
-    info = *(GridInfo *)grids6BCF14[(s32)SeasonPracticeKindGrid_GetKind(arg0)];
+    info = *(GridInfo *)lbl_1_rodata_443C0[(s32)SeasonPracticeKindGrid_GetKind(arg0)];
     if ((s32)SeasonPracticeKindGrid_GetKind(arg0) >= 6) {
         side = 1;
     } else {
@@ -794,7 +795,7 @@ extern "C" s32 SeasonPracticeMenu_SlideKind(void *arg0, s32 arg1) {
     NodeHolder_Access(&menu->obj1F0[i])->f10(1);
     SeasonPracticeKindGrid_FreezeCursor(menu);
     ListCursor_SetOrientation(menu->list364, 0);
-    ListCursor_SetColumns(menu->list364, grids6BCF14[i][2]);
+    ListCursor_SetColumns(menu->list364, lbl_1_rodata_443C0[i][2]);
     ListCursor_SetCount(menu->list364, n);
     ListCursor_SetIndex(menu->list364, 0);
     ListCursor_SetHorizontalMode(menu->list364, 1);
