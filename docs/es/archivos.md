@@ -912,7 +912,7 @@ Los archivos que todavía no se entienden bien siguen en `src/game/unsorted`, co
 | [`season_feats.c`](../../src/game/season/season_feats.c) | `0x5A3FF4` | `Player`, `SeasonStats`, `SeasonFeats`, `SeasonPitching`, `EarnedPoints` |
 | [`player_pool_shared.c`](../../src/game/season/player_pool_shared.c) | `0x5A6148` | `PlayerPool` |
 | [`team_news.c`](../../src/game/season/team_news.c) | `0x5A6190` | `CleanupList`, `TeamNews`, `SpeechBalloon`, `ModeFormations` |
-| [`player_stat_records.c`](../../src/game/season/player_stat_records.c) | `0x5A8C00` | `Player`, `SeasonStats`, `SeasonPitching`, `RowWidgetList`, `SeasonFielding` |
+| [`player_stat_records.c`](../../src/game/season/player_stat_records.c) | `0x5A8C00` | `Player`, `SeasonStats`, `SeasonPitching`, `SeasonFielding`, `StatKind` |
 | [`roster_plan.c`](../../src/game/season/roster_plan.c) | `0x5B1840` | `RosterPlan`, `CandidateList`, `TabList`, `ConditionPool`, `TabPanel` |
 | [`condition_pool_init.c`](../../src/game/season/condition_pool_init.c) | `0x5B8634` | `ConditionMap` |
 | [`condition_pool.c`](../../src/game/season/condition_pool.c) | `0x5B8698` | `ConditionPool`, `DriftingTeamMark`, `ConditionMap` |

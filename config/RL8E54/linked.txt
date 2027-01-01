@@ -171,6 +171,7 @@ game/home_run/home_run_points_screen.c
 game/home_run/home_run_record_menu.c
 game/home_run/home_run_stadium_menu.c
 game/league/league_flow.c
+game/league/league_info_menu.c
 game/league/league_injury_screen.c
 game/league/league_main_menu.c
 game/league/league_main_menu_2.c
@@ -767,6 +768,7 @@ game/season/performance_score.c
 game/season/player_generator.c
 game/season/player_pool_shared.c
 game/season/player_search.c
+game/season/player_stat_records.c
 game/season/postseason_and_records.c
 game/season/postseason_and_records_2.c
 game/season/retirement.c
@@ -870,6 +872,7 @@ game/season/ui/season_animated_picture.c
 game/season/ui/season_animated_picture_2.c
 game/season/ui/season_change_gauge.c
 game/season/ui/season_character.c
+game/season/ui/season_character_2.c
 game/season/ui/season_character_3.c
 game/season/ui/season_character_4.c
 game/season/ui/season_division_panel.c

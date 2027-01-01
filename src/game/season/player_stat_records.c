@@ -62,7 +62,6 @@ int RowWidgetListIter_NotEqual(void *, void *);
 struct V5AECAC {
     virtual ~V5AECAC();
 };
-struct VObj5AFD30;
 extern "C" {
     void ScrollNodeList_Begin(void *, void *);
     void *ScrollNodeListIter_Deref(void *);
@@ -113,14 +112,8 @@ unsigned int fn_1_59031C(u16);
 unsigned int Player_GetSeasonOutRun(u16);
 unsigned int Player_GetSeasonLongestOutRun(u16);
 void MatchTeam_LoadRunStreaks(u8 *);
-extern const f32 lbl_1_rodata_3C620;
 extern s32 MatchTeam_GetSeasonTeam(u8 *);
 extern void SeasonStats_StorePlayer(void *, void *);
-void *ScrollNodeList_GetSlot(void *);
-extern void StatsListDisplay_Destroy(void *, int);
-extern void GridScrollList_Destroy(void *, int);
-s32 RowWidgetList_Append();
-s32 *StatsListAttachment_At(void *, u32);
 s32 ColumnWidthList_CopyFrom(s32, s32);
 s32 StatsListAttachment_CopyFrom(s32, s32);
 extern u8 *gMatch;
@@ -133,10 +126,6 @@ u32 TeamMonth_GetWins(s32, u8);
 s32 TeamWeek_GetLosses(void);
 s32 TeamWeek_GetWins(void *);
 
-extern u8 lbl_1_data_14F33C[12];
-extern u8 lbl_1_data_14F2C0[124];
-void *CellStripList_Create(void *);
-void *memset(void *, int, unsigned long);
 extern u8 lbl_1_data_140858[12];
 extern ScreenCallback lbl_1_data_14F240[];
 extern StatEntry gStatKinds[];
@@ -144,7 +133,6 @@ void *RowWidgetList_Init(void *);
 void *RowWidgetList_Create(void *);
 void *TabbedScrollList_Create(void *);
 void RowWidgetListIter_Set(void *, s32, s32);
-void CellStripListIter_Init(void *, s32, s32);
 extern u16 gPlayerSeasonStatsFirstId;
 extern s32 gPlayerSeasonStatsSize;
 extern u8 *gPlayerSeasonStats;
@@ -1025,6 +1013,9 @@ extern void TeamRecord_AddExtraInningLoss(s32);
 #define V(f) ((void (*)(s32))f)
 #define G(f) ((s32 (*)(s32))f)
 #define M() ((s32 (*)(void))ModeMatch_Get)()
+
+unsigned int SeasonFielding_AddPassedBalls(unsigned int *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:22; } *p = (void *)(arg0 + 2); p->a = Math_LimitTop(p->a + arg1, 999); }
+
 #pragma use_lmw_stmw on
 void TeamRecord_StoreMatch(u8 *arg0, u8 *arg1, void *arg2) {
     void TeamRecord_AddHomeRoadResult(int arg0, void *arg1, void *arg2);
@@ -1063,12 +1054,10 @@ void TeamRecord_StoreMatch(u8 *arg0, u8 *arg1, void *arg2) {
     V(TeamRecord_LogWin)(a);
     V(TeamRecord_LogLoss)(b);
 }
-#pragma use_lmw_stmw reset
 #undef V
 #undef G
 #undef M
-
-unsigned int SeasonFielding_AddPassedBalls(unsigned int *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:22; } *p = (void *)(arg0 + 2); p->a = Math_LimitTop(p->a + arg1, 999); }
+#pragma use_lmw_stmw reset
 
 void TeamRecord_AddHomeRoadResult(int arg0, void *arg1, void *arg2) {
     if (arg0 == 0) {
@@ -1397,7 +1386,6 @@ int Player_IsSeasonPitchingQualified(void *arg0) {
     }
     return 0;
 }
-
 
 int Player_IsMonthPitchingQualified(void *arg0) {
     u8 v = Player_GetTeamMonthGames(arg0);
@@ -2625,293 +2613,26 @@ s32 StatsListAttachment_CopyFrom(s32 arg0, s32 arg1) {
 }
 
 #pragma dont_inline on
-void *CellSpec_Init(void *arg0) {
-    ((s32 *)arg0)[0] = 0;
-    ((s32 *)arg0)[1] = 0;
-    ((f32 *)arg0)[2] = lbl_1_rodata_3C620;
-    Math_ClearVec4((char *)arg0 + 0x10);
-    return arg0;
-}
-
-void *ScrollNodeList_Get(void *arg0) {
-    return ScrollNodeList_GetSlot(arg0);
-}
-
-s32 *StatsListAttachment_Get(void *arg0, u32 arg1) {
-    return StatsListAttachment_At(arg0, arg1);
-}
-
-void *RowWidgetList_Push(void *arg0) {
-    return (void *)RowWidgetList_Append(arg0);
-}
 #pragma dont_inline reset
-
-extern u8 lbl_1_data_140870[12];
-void *RowWidgetList_Init(void *);
-void *RowWidgetList_InitBlock(void *);
-void *RowWidgetList_Init(void *arg0) {
-    u32 *fields = (u32 *)arg0;
-    fields[0] = (u32)lbl_1_data_140870;
-    fields[1] = 0;
-    fields[2] = 1;
-    fields[3] = 0;
-    RowWidgetList_InitBlock((char *)arg0 + 0x10);
-    return arg0;
-}
-
-s32 RowWidgetList_Append(s32 *__restrict arg0, s32 *__restrict arg1) {
-    s32 n;
-    s32 t;
-    ((s32 *)arg0[6])[arg0[3] + 3] = *arg1;
-    n = arg0[3];
-    t = arg0[1];
-    arg0[3] = n + 1;
-    arg0[1] = t + 1;
-    if (arg0[3] >= 0x40) {
-        RowWidgetList_AddBlock(arg0);
-    }
-    return 1;
-}
-
-s32 *RowWidgetList_At(void *, u32);
-s32 *RowWidgetList_At(void *arg0, u32 arg1) {
-    u32 n = arg1 >> 6;
-    u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
-    u32 i;
-    for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
-    }
-    return (s32 *)(node + off * 4 + 0xc);
-}
 
 s32 *RowWidgetList_At_5AF8E8(void *, u32);
-s32 *RowWidgetList_At_5AF8E8(void *arg0, u32 arg1) {
-    u32 n = arg1 >> 6;
-    u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
-    u32 i;
-    for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
-    }
-    return (s32 *)(node + off * 4 + 0xc);
-}
-
-int RowWidgetList_ReadCount(int* arg0) { return arg0[1]; }
-
-int RowWidgetList_AddBlock(void *arg0) {
-    void *node = (void *)Memory_NewInHeap(0x10c, 1);
-    if (node != 0) {
-        node = RowWidgetList_InitBlock(node);
-    }
-    if (node == 0) {
-        return 0;
-    }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
-    return 1;
-}
-
-s32 *StatsListAttachment_At(void *, u32);
-s32 *StatsListAttachment_At(void *arg0, u32 arg1) {
-    u32 n = arg1 >> 6;
-    u32 off = arg1 & 0x3F;
-    char *node = (char *)arg0 + 0x10;
-    u32 i;
-    for (i = 0; i < n; i++) {
-        node = *(char **)(node + 4);
-    }
-    return (s32 *)(node + off * 4 + 0xc);
-}
-
-s32 *StatsListAttachment_GetAt(void *, u32);
-M2C_UNK StatsListAttachment_Assign(arg0, arg1)
-void *arg0;
-void *arg1;
-{
-    u32 i;
-    StatsListAttachment_ClearAttachment(arg0);
-    for (i = 0; i < StatsListAttachment_ReadCount(arg1); i++) {
-        StatsListAttachment_Append(arg0, StatsListAttachment_GetAt(arg1, i));
-    }
-    return (M2C_UNK)arg0;
-}
-
-int StatsListAttachment_ReadCount(int* arg0) { return arg0[1]; }
-
-s32 *ColumnWidthList_GetEntry(void *, u32);
-M2C_UNK ColumnWidthList_Assign(arg0, arg1)
-void *arg0;
-void *arg1;
-{
-    u32 i;
-    ColumnWidthList_Clear(arg0);
-    for (i = 0; i < ColumnWidthList_ReadCount(arg1); i++) {
-        ColumnWidthList_Append(arg0, ColumnWidthList_GetEntry(arg1, i));
-    }
-    return (M2C_UNK)arg0;
-}
-
-int ColumnWidthList_ReadCount(int* arg0) { return arg0[1]; }
-
-extern u32 lbl_1_data_14087C[3];
-void *RowWidgetList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = lbl_1_data_14087C;
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
-    return arg0;
-}
 
 #pragma dont_inline on
-s32 *StatsListAttachment_GetAt(void *arg0, u32 arg1) {
-    return StatsListAttachment_At(arg0, arg1);
-}
 #pragma dont_inline reset
-s32 *ColumnWidthList_GetEntry(void *arg0, u32 arg1) {
-    return ColumnWidthList_FindEntry(arg0, arg1);
-}
-
 #pragma dont_inline on
-void *StatsRowList_Create(void *arg0) {
-    GridScrollList_Create(arg0);
-    *(void **)arg0 = lbl_1_data_14F2C0;
-    StatsListDisplay_CreatePositionedList((char *)arg0 + 0x960);
-    ScrollNodeList_Init((char *)arg0 + 0xbf0);
-    RowWidgetList_Create((char *)arg0 + 0xd10);
-    CellStripList_Create((char *)arg0 + 0xe30);
-    memset((char *)arg0 + 0xf50, 0, 8);
-    return arg0;
-}
 #pragma dont_inline reset
-void *CellStripList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)lbl_1_data_14F33C;
-    CellStripList_CreateBase(arg0);
-    return arg0;
-}
-
 #pragma dont_inline on
-void *CellStripList_Destroy(register void *arg0, register int arg1) {
-    if (arg0 != 0) {
-        CellStripList_DestroyBase(arg0, -1);
-        if (arg1 > 0) {
-            Memory_Delete(arg0);
-        }
-    }
-    return arg0;
-}
 #pragma dont_inline reset
-
-void *StatsRowList_Destroy(void *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        CellStripList_Destroy((u8 *)arg0 + 0xE30, -1);
-        LifeStatsCells_DestroyTextList((u8 *)arg0 + 0xD10, -1);
-        LifeStatsCells_DestroyRowList((u8 *)arg0 + 0xBF0, -1);
-        StatsListDisplay_Destroy((u8 *)arg0 + 0x960, -1);
-        GridScrollList_Destroy(arg0, 0);
-        if (arg1 > 0) Memory_Delete(arg0);
-    }
-    return arg0;
-}
 
 #pragma cplusplus on
 extern "C" {
-    void CellStripList_Begin(void *, u32);
-    s32 *CellStripListIter_Deref(void *);
-    void CellStripListIter_Next(s32 *);
-    void CellStripList_End(void *, void *);
-    int CellStripListIter_NotEqual(void *, void *);
-}
+                    }
 #pragma dont_inline on
-extern "C" void StatsRowList_Release(Obj5AFD30 *arg0) {
-    Pair8 it1, it2, it3;
-    Pair8 end1, end2, end3;
-
-    GridScrollList_Release(arg0);
-
-    ScrollNodeList_Begin(&it1, arg0->mBF0);
-    while (ScrollNodeList_End(&end1, arg0->mBF0), ScrollNodeListIter_NotEqual(&it1, &end1)) {
-        if (*(VObj5AFD30 * *)ScrollNodeListIter_Deref(&it1) != 0) {
-            delete *(VObj5AFD30 * *)ScrollNodeListIter_Deref(&it1);
-            *(VObj5AFD30 * *)ScrollNodeListIter_Deref(&it1) = 0;
-        }
-        ScrollNodeListIter_Next(&it1);
-    }
-
-    RowWidgetList_Begin(&it2, (s32)arg0->mD10);
-    while (RowWidgetList_End(&end2, arg0->mD10), RowWidgetListIter_NotEqual(&it2, &end2)) {
-        if (*(VObj5AFD30 **)RowWidgetListIter_Deref((s32 *)&it2) != 0) {
-            delete *(VObj5AFD30 **)RowWidgetListIter_Deref((s32 *)&it2);
-            *(VObj5AFD30 **)RowWidgetListIter_Deref((s32 *)&it2) = 0;
-        }
-        RowWidgetListIter_Next((s32 *)&it2);
-    }
-
-    CellStripList_Begin(&it3, (u32)arg0->mE30);
-    while (CellStripList_End(&end3, arg0->mE30), CellStripListIter_NotEqual(&it3, &end3)) {
-        if (*(VObj5AFD30 **)CellStripListIter_Deref(&it3) != 0) {
-            delete *(VObj5AFD30 **)CellStripListIter_Deref(&it3);
-            *(VObj5AFD30 **)CellStripListIter_Deref(&it3) = 0;
-        }
-        CellStripListIter_Next((s32 *)&it3);
-    }
-
-    for (s32 i = 0; i < 2; i++) {
-        if (arg0->mF50[i] != 0) {
-            delete arg0->mF50[i];
-            arg0->mF50[i] = 0;
-        }
-    }
-}
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-int CellStripListIter_Equal(void *, void *);
-int CellStripListIter_NotEqual(void *arg0, void *arg1) {
-    return !CellStripListIter_Equal(arg0, arg1);
-}
-
-int CellStripListIter_Equal(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
-    int result = 0;
-    if (first == *(u32 *)((u8 *)arg1 + 4) &&
-        *(u32 *)arg0 == *(u32 *)arg1) {
-        result = 1;
-    }
-    return result;
-}
-
-void CellStripList_Begin(void *arg0, u32 arg1) {
-    CellStripListIter_Init(arg0, 0, arg1);
-}
-
 #pragma dont_inline on
-void CellStripListIter_Init(void *arg0, s32 arg1, s32 arg2);
-void CellStripListIter_Init(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
-}
-
-s32 *CellStripListIter_Deref(void *arg0) {
-    return CellStripList_FindEntry(((void **)arg0)[1], ((u32 *)arg0)[0]);
-}
-
 #pragma dont_inline reset
-
-void CellStripListIter_Next(s32 *arg0) {
-    *arg0 += 1;
-}
-
-void CellStripList_End(void *arg0, void *arg1) {
-    CellStripListIter_Init(arg0, CellStripList_GetCount(arg1), (s32)arg1);
-}
-
-int CellStripList_GetCount(int *arg0) {
-    return CellStripList_ReadCount(arg0);
-}
 
 #pragma cplusplus on
 

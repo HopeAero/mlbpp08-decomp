@@ -1030,3 +1030,8 @@ u32 lbl_1_bss_13604;
 #pragma cplusplus reset
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
+
+/* The last number of this file; no function that is left in the game reads it. */
+#pragma force_active on
+const f32 lbl_1_rodata_28014 = 1.0f;
+#pragma force_active reset
