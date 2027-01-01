@@ -1,4 +1,4 @@
-/* Functions from 0x005C94B0 to 0x005C9C80 of ovl_main. */
+/* TodayParksPanel, TodayParkStore and TodayParkList. Code from 0x5C94B0 to 0x5C9C80 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/season/types.h"

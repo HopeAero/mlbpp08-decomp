@@ -1,4 +1,4 @@
-/* Functions from 0x006BE1F0 to 0x006BE8C0 of ovl_main. */
+/* SeasonPracticeArrow, SeasonPractice and GrowthIndexList. Code from 0x6BE1F0 to 0x6BE8C0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

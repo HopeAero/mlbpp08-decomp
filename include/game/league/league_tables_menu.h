@@ -1,4 +1,4 @@
-/* Functions of src/game/league/league_tables_menu.c and src/game/league/league_tables_menu_2.c that other files use. */
+/* Functions of src/game/league/league_head_to_head_menu.c and src/game/league/league_mode_standings_menu.c that other files use. */
 #ifndef GAME_LEAGUE_LEAGUE_TABLES_MENU_H
 #define GAME_LEAGUE_LEAGUE_TABLES_MENU_H
 

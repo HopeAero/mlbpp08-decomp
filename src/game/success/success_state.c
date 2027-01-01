@@ -1,4 +1,4 @@
-/* Functions from 0x00224BD0 to 0x0022B43C of ovl_main, found by decomp-toolkit. */
+/* Success. Code from 0x22B3A8 to 0x22B43C of ovl_main. */
 #include "common.h"
 #include "game/success/types.h"
 #include "game/system/mode_checks_and_memory.h"

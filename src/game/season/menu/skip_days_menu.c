@@ -1,4 +1,4 @@
-/* Functions from 0x005C6D04 to 0x005E5DE0 of ovl_main, found by decomp-toolkit. */
+/* SkipDaysMenu, Draft and SeasonCelebrationScreen. Code from 0x5DF5A0 to 0x5E10F4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

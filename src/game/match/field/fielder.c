@@ -1,4 +1,4 @@
-/* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
+/* Fielder, Defense and Play. Code from 0x351E4C to 0x35A750 of ovl_main. */
 #include "common.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"

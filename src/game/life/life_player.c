@@ -1,4 +1,4 @@
-/* Functions from 0x004B98FC to 0x004BC7D4 of ovl_main, found by decomp-toolkit. */
+/* Life, LifeStats and LifeGrowth. Code from 0x4B98FC to 0x4BC808 of ovl_main. */
 #include "common.h"
 #include "game/arrange/pitcher_select_menu.h"
 #include "game/life/life_growth_extra.h"

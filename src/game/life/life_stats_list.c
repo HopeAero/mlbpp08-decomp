@@ -1,4 +1,4 @@
-/* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
+/* LifeStatsSectionList, LifeStatsList and IdList. Code from 0x4CEDF8 to 0x4CFD88 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"

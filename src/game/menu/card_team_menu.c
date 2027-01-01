@@ -1,4 +1,4 @@
-/* Functions from 0x004EEAC8 to 0x004F14F8 of ovl_main. */
+/* CardTeamMenu, CardTeamFile and CardCollection. Code from 0x4EEAC8 to 0x4F14F8 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/screen.h"

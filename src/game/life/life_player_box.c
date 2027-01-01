@@ -1,4 +1,4 @@
-/* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
+/* LifeGaugeHolder, FormIconHolder and PlayerPlateHolder. Code from 0x4958E4 to 0x4966E8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

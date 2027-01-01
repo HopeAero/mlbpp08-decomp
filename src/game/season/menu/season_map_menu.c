@@ -1,4 +1,4 @@
-/* Functions from 0x00658024 to 0x00658474 of ovl_main. */
+/* SeasonMapMenu and TravelMap. Code from 0x658024 to 0x658474 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

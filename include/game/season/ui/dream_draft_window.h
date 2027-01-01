@@ -1,4 +1,4 @@
-/* Functions of src/game/season/ui/dream_draft_window.c and src/game/season/ui/dream_draft_window_2.c that other files use. */
+/* Functions of src/game/season/ui/dream_draft_window.c and src/game/season/ui/season_animated_picture_2.c that other files use. */
 #ifndef GAME_SEASON_UI_DREAM_DRAFT_WINDOW_H
 #define GAME_SEASON_UI_DREAM_DRAFT_WINDOW_H
 

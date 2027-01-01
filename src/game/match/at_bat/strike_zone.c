@@ -1,4 +1,4 @@
-/* Functions from 0x0022B4A8 to 0x00236BB4 of ovl_main, found by decomp-toolkit. */
+/* StrikeZone. Code from 0x2359B4 to 0x236D68 of ovl_main. */
 #include "common.h"
 #include "game/match/match_state.h"
 #include "game/types.h"

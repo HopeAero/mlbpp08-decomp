@@ -1,4 +1,4 @@
-/* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
+/* RunnerMarkers. Code from 0x8A290 to 0x8ACB4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

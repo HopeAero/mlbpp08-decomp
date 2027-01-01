@@ -1,4 +1,4 @@
-/* Functions from 0x0058801C to 0x00594014 of ovl_main, found by decomp-toolkit. */
+/* PlayerSearch, SeasonFeats and SearchConditionList. Code from 0x58801C to 0x58A7FC of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "engine/memory.h"

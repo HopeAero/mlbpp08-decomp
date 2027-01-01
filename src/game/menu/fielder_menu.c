@@ -1,4 +1,4 @@
-/* Functions from 0x000EBA78 to 0x000EF62C of ovl_main, found by decomp-toolkit. */
+/* FielderMenu, LinkedList and LinkedListNode. Code from 0xEBA78 to 0xEF62C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

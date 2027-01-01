@@ -1,4 +1,4 @@
-/* Functions from 0x000EF6B0 to 0x000F2FC4 of ovl_main. */
+/* MinorFielderMenu, PlayerNumberList and MinorFielderTab. Code from 0xEF6B0 to 0xF2FC4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/screen.h"

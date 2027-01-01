@@ -1,4 +1,4 @@
-/* Functions from 0x0003A868 to 0x0003ABC8 of ovl_main. */
+/* SearchedPlayers. Code from 0x3A868 to 0x3ABC8 of ovl_main. */
 #include "common.h"
 #include "game/roster/player_card.h"
 

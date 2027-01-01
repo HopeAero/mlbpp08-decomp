@@ -1,4 +1,4 @@
-/* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
+/* TradeTeamMenu, DEL and SeasonFielderRoleMenu. Code from 0x6712CC to 0x67219C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

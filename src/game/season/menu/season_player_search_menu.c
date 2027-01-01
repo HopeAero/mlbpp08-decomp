@@ -1,4 +1,4 @@
-/* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
+/* SeasonPlayerSearchMenu, ArrangeSearchMenu and PlayerSearchRangeList. Code from 0x55AEFC to 0x55C88C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

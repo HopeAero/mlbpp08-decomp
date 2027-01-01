@@ -1,4 +1,4 @@
-/* Functions from 0x005ED1A8 to 0x005ED5CC of ovl_main. */
+/* SeasonPictureLogo and DRAW. Code from 0x5ED1A8 to 0x5ED5CC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x0053B0EC to 0x0053C9DC of ovl_main. */
+/* SeasonMovingCharacter, AbilityChoiceList and BattedBallTab. Code from 0x53B0EC to 0x53C8FC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

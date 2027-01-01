@@ -1,4 +1,4 @@
-/* Functions from 0x001E3B50 to 0x001E51E8 of ovl_main. */
+/* SuccessResume. Code from 0x1E3B50 to 0x1E51E8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

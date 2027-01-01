@@ -1,4 +1,4 @@
-/* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
+/* MatchIntro, IntroBoard and EmptyVec. Code from 0x3206AC to 0x3230F0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x003AC104 to 0x003AC2F4 of ovl_main. */
+/* League. Code from 0x3AC104 to 0x3AC2F4 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/league/types.h"

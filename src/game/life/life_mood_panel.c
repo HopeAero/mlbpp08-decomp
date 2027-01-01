@@ -1,4 +1,4 @@
-/* Functions from 0x00462A08 to 0x004633E8 of ovl_main. */
+/* LifeMoodPanel, LifeItemIconHolder and LifeEmptyPanel. Code from 0x462A08 to 0x4633E8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

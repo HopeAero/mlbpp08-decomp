@@ -1,4 +1,4 @@
-/* Functions of src/game/mii/mii.c and src/game/mii/mii_2.c and src/game/mii/mii_3.c that other files use. */
+/* Functions of src/game/mii/mii.c and src/game/ui/scene.c and src/game/mii/mii_3.c that other files use. */
 #ifndef GAME_MII_MII_H
 #define GAME_MII_MII_H
 

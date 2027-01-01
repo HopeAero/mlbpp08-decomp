@@ -1,4 +1,4 @@
-/* Functions from 0x00477F8C to 0x0047E348 of ovl_main, found by decomp-toolkit. */
+/* LifeFamilyCard and LifeFamilyDate. Code from 0x47D4FC to 0x47E368 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"

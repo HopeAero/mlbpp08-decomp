@@ -1,4 +1,4 @@
-/* Functions from 0x0053C9DC to 0x0053FD44 of ovl_main. */
+/* TeamRoles, PageArrows and SeasonPulseEffect. Code from 0x53C9DC to 0x53FD44 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

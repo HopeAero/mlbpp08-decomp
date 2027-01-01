@@ -1,4 +1,4 @@
-/* Functions from 0x002DA73C to 0x002DE9EC of ovl_main, found by decomp-toolkit. */
+/* StatsEditMenu, DELETE and NumberText. Code from 0x2DA73C to 0x2DE9EC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/screen.h"

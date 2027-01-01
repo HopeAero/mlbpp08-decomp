@@ -1,4 +1,4 @@
-/* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
+/* MiiTeam. Code from 0xDD218 to 0xE0D88 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/mii/types.h"

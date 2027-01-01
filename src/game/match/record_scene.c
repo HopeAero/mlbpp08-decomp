@@ -1,4 +1,4 @@
-/* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
+/* RecordScene. Code from 0x52A67C to 0x52B18C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

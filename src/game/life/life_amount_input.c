@@ -1,4 +1,4 @@
-/* Functions from 0x004BD37C to 0x004BF770 of ovl_main, found by decomp-toolkit. */
+/* LifeAmountInput. Code from 0x4BE6FC to 0x4BF7EC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

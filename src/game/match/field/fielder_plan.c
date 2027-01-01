@@ -1,4 +1,4 @@
-/* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
+/* Fielder, Defense and CpuField. Code from 0x3B7A7C to 0x3BBAC0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

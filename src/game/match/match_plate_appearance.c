@@ -1,4 +1,4 @@
-/* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
+/* HitForecast, SuccessMatch and Match. Code from 0x7412B0 to 0x747DDC of ovl_main. */
 #include "common.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"

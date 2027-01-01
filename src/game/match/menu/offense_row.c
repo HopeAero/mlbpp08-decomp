@@ -1,4 +1,4 @@
-/* Functions from 0x0024FF9C to 0x00251EDC of ovl_main, found by decomp-toolkit. */
+/* OffenseRow and MatchSubReturn. Code from 0x24FF9C to 0x2505C0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/screen.h"

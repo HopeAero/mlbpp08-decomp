@@ -1,4 +1,4 @@
-/* Functions from 0x00081F68 to 0x000854E0 of ovl_main. */
+/* ListCursor, NumberTree and NumberMap. Code from 0x81F68 to 0x854E0 of ovl_main. */
 #include "common.h"
 #include "game/roster/types.h"
 #include "game/arrange/home_stadium_menu.h"

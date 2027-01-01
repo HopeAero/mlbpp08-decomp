@@ -1,4 +1,4 @@
-/* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
+/* CitizensBankPark and PncPark. Code from 0x705924 to 0x70640C of ovl_main. */
 #include "common.h"
 #include "game/match/field/field_play.h"
 #include "game/match/match_state.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x00159878 to 0x00162D90 of ovl_main. */
+/* MiiTeams. Code from 0x159878 to 0x162D90 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

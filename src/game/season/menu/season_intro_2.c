@@ -1,4 +1,4 @@
-/* Functions from 0x00649DB4 to 0x0064AF68 of ovl_main. */
+/* SeasonIntro, SeasonArrangeExportMenu and SeasonAlternateSystemMenu. Code from 0x649DB4 to 0x64AF68 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

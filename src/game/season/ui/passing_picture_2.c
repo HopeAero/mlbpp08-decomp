@@ -1,4 +1,4 @@
-/* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
+/* PassingPicture and TradeReportList. Code from 0x5BF7AC to 0x5BFF08 of ovl_main. */
 #include "common.h"
 #include "game/season/types.h"
 #include "game/screen.h"

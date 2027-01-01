@@ -1,4 +1,4 @@
-/* Functions from 0x00086460 to 0x0008843C of ovl_main. */
+/* FormMenu and IdList. Code from 0x86460 to 0x8843C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

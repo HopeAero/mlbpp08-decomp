@@ -1,4 +1,4 @@
-/* Functions from 0x00459894 to 0x0045FD04 of ovl_main, found by decomp-toolkit. */
+/* LifeTalkFriendCall and LifeTalkCall. Code from 0x459894 to 0x45B7E0 of ovl_main. */
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"

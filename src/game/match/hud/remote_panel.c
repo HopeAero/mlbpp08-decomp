@@ -1,4 +1,4 @@
-/* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
+/* RemotePanel. Code from 0xB46EC to 0xB5F88 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

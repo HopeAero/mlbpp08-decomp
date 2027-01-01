@@ -1,4 +1,4 @@
-/* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
+/* CoorsField and JacobsField. Code from 0x6F699C to 0x6F6F04 of ovl_main. */
 #include "common.h"
 #include "game/match/match_state.h"
 #include "game/stadium/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x0043D86C to 0x0043E4E8 of ovl_main. */
+/* LifePitchingStatsMenu and LifeLooksEditor. Code from 0x43D86C to 0x43E4E8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"

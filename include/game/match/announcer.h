@@ -1,4 +1,4 @@
-/* Functions of src/game/match/announcer.c and src/game/match/announcer_2.c that other files use. */
+/* Functions of src/game/match/announcer.c and src/game/match/stretch_bar.c that other files use. */
 #ifndef GAME_MATCH_ANNOUNCER_H
 #define GAME_MATCH_ANNOUNCER_H
 

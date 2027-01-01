@@ -1,4 +1,4 @@
-/* Functions from 0x004DC3B8 to 0x004DD838 of ovl_main. */
+/* LifeTrade, LifeTextFrame and LifeInjury. Code from 0x4DC3B8 to 0x4DD838 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

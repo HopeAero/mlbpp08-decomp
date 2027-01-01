@@ -1,4 +1,4 @@
-/* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
+/* ParticleEmitter, RecordWatch and Particle. Code from 0x52798C to 0x52A67C of ovl_main. */
 #include "common.h"
 #include "game/match/field/field_play.h"
 #include "game/match/match_state.h"

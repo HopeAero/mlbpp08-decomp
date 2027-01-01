@@ -1,4 +1,4 @@
-/* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
+/* LifePracticePanel, PitchBarHolder and GradeIconHolder. Code from 0x4073FC to 0x408BA8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

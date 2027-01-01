@@ -1,4 +1,4 @@
-/* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
+/* StadiumView and Stadium. Code from 0x6EBFAC to 0x6ED57C of ovl_main. */
 #pragma ipa file
 #include "common.h"
 #include "engine/file/files.h"

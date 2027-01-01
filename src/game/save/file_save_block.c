@@ -1,4 +1,4 @@
-/* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
+/* FileSaveBlock, NandFile and SaveLayout. Code from 0x63630 to 0x63E10 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/save/types.h"

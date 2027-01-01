@@ -1,4 +1,4 @@
-/* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
+/* ArrangeTeamsMenu, UniformNumberMenu and DeleteTeamMenu. Code from 0x5791C to 0x5AD18 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

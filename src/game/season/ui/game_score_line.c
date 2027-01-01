@@ -1,4 +1,4 @@
-/* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
+/* GameScoreLine. Code from 0x5F4B5C to 0x5F5424 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

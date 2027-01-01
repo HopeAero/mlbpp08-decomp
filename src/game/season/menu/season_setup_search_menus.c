@@ -1,4 +1,4 @@
-/* Functions from 0x0065AAA4 to 0x0065AF4C of ovl_main. */
+/* SeasonSetupPlayerSearchMenu, SeasonSetupSearchResultsMenu and SeasonSetupAbilitySearchMenu. Code from 0x65AAA4 to 0x65AF4C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

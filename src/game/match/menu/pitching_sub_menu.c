@@ -1,4 +1,4 @@
-/* Functions from 0x00251F60 to 0x002579D0 of ovl_main, found by decomp-toolkit. */
+/* PitchingSubMenu, Match and ScrollBar. Code from 0x254D1C to 0x257A64 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/menu/types.h"

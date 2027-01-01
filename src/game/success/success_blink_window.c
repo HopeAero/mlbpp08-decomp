@@ -1,4 +1,4 @@
-/* Functions from 0x001EFBD0 to 0x001F170C of ovl_main. */
+/* SuccessBlinkWindow. Code from 0x1EFBD0 to 0x1EFFEC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"

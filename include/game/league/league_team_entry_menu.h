@@ -1,4 +1,4 @@
-/* Functions of src/game/league/league_team_entry_menu.c and src/game/league/league_team_entry_menu_2.c and src/game/league/league_team_entry_menu_3.c and src/game/league/league_team_entry_menu_4.c and src/game/league/league_team_entry_menu_5.c and src/game/league/league_team_entry_menu_6.c that other files use. */
+/* Functions of src/game/league/league_team_entry_menu.c and src/game/league/league_team_entry_menu_2.c and src/game/league/league_team_name_menu.c and src/game/league/league_team_cards.c and src/game/league/league_team_entry_menu_5.c and src/game/league/league_start_window.c that other files use. */
 #ifndef GAME_LEAGUE_LEAGUE_TEAM_ENTRY_MENU_H
 #define GAME_LEAGUE_LEAGUE_TEAM_ENTRY_MENU_H
 

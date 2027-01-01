@@ -1,4 +1,4 @@
-/* Functions from 0x005ED614 to 0x005EE9B4 of ovl_main. */
+/* SeasonPicture, SeasonPictureFigure and PaletteWindowHolder. Code from 0x5ED614 to 0x5EE9B4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

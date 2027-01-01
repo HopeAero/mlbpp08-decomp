@@ -1,4 +1,4 @@
-/* Functions from 0x0041893C to 0x00419B04 of ovl_main, found by decomp-toolkit. */
+/* LifeKeepCareerMenu. Code from 0x41893C to 0x419B5C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "engine/sound/sound.h"

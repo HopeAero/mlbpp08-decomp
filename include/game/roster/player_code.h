@@ -1,4 +1,4 @@
-/* Functions of src/game/roster/player_code.c and src/game/roster/player_code_2.c that other files use. */
+/* Functions of src/game/roster/player_code.c and src/game/roster/roster_sort.c that other files use. */
 #ifndef GAME_ROSTER_PLAYER_CODE_H
 #define GAME_ROSTER_PLAYER_CODE_H
 

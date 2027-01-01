@@ -1,4 +1,4 @@
-/* Functions of src/game/season/ui/season_picture.c and src/game/season/ui/season_picture_2.c and src/game/season/ui/season_picture_3.c and src/game/season/ui/season_picture_4.c and src/game/season/ui/season_picture_5.c and src/game/season/ui/season_picture_6.c and src/game/season/ui/season_picture_7.c that other files use. */
+/* Functions of src/game/season/ui/title_leaders_panel.c and src/game/season/ui/season_picture_2.c and src/game/season/ui/season_picture_3.c and src/game/season/ui/season_picture_4.c and src/game/season/ui/season_picture_5.c and src/game/season/ui/season_picture_6.c and src/game/season/ui/season_picture_7.c that other files use. */
 #ifndef GAME_SEASON_UI_SEASON_PICTURE_H
 #define GAME_SEASON_UI_SEASON_PICTURE_H
 

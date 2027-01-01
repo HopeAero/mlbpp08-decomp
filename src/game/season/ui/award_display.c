@@ -1,4 +1,4 @@
-/* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
+/* MonthlyAwardDisplay, SeasonAnimatedBanner and AwardEntry. Code from 0x579C54 to 0x57B474 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

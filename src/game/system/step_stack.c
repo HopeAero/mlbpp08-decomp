@@ -1,4 +1,4 @@
-/* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
+/* StepStack and Scoreboard. Code from 0xAE0CC to 0xAE214 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/system/types.h"

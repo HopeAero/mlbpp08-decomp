@@ -1,4 +1,4 @@
-/* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
+/* MessageWindow, WindowLineList and DELETE. Code from 0x107F88 to 0x109F88 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

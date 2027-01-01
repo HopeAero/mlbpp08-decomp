@@ -1,4 +1,4 @@
-/* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
+/* PlayerTable, IntroModels and MyDataSession. Code from 0x2E8C38 to 0x2EB5EC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

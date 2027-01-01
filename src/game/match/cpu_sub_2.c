@@ -1,4 +1,4 @@
-/* Functions from 0x0023A6FC to 0x0023BFB4 of ovl_main. */
+/* CpuSub, Team and Screen. Code from 0x23A6FC to 0x23BFB4 of ovl_main. */
 #include "common.h"
 #include "game/match/match_state.h"
 #include "game/types.h"

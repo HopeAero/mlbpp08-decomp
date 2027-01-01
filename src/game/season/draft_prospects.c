@@ -1,4 +1,4 @@
-/* Functions from 0x005E10F4 to 0x005E3664 of ovl_main. */
+/* InsertPanel, Draft and InsertHost. Code from 0x5E10F4 to 0x5E3664 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/season/types.h"

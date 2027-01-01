@@ -1,4 +1,4 @@
-/* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
+/* SeasonAnimatedPicture and SeasonHelpSet. Code from 0x5718C8 to 0x571AE8 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"

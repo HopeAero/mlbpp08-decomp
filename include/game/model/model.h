@@ -1,4 +1,4 @@
-/* Functions of src/game/model/model.c and src/game/model/model_2.c and src/game/model/model_3.c that other files use. */
+/* Functions of src/game/model/menu_ball.c and src/game/model/model_2.c and src/game/model/model_3.c that other files use. */
 #ifndef GAME_MODEL_MODEL_H
 #define GAME_MODEL_MODEL_H
 

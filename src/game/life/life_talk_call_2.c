@@ -1,4 +1,4 @@
-/* Functions from 0x00459894 to 0x0045FD04 of ovl_main, found by decomp-toolkit. */
+/* LifeItemList, LifeContact and LifeTalkGirlCall. Code from 0x45B7E0 to 0x45DF60 of ovl_main. */
 #include "common.h"
 #include "game/life/types.h"
 #include "engine/2d/update_task.h"

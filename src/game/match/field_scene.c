@@ -1,4 +1,4 @@
-/* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
+/* FieldScene. Code from 0x316494 to 0x316DE0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_team.h"

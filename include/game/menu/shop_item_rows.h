@@ -1,4 +1,4 @@
-/* Functions of src/game/menu/shop_item_rows.c and src/game/menu/shop_item_rows_2.c that other files use. */
+/* Functions of src/game/menu/shop_card_list.c and src/game/menu/shop_item_rows_2.c that other files use. */
 #ifndef GAME_MENU_SHOP_ITEM_ROWS_H
 #define GAME_MENU_SHOP_ITEM_ROWS_H
 

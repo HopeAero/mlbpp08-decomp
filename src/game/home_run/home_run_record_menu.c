@@ -1,4 +1,4 @@
-/* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
+/* HomeRunRecordMenu and IS. Code from 0x33353C to 0x337994 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/field/field_play.h"

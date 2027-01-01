@@ -1,4 +1,4 @@
-/* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
+/* TeamEntryMenu, DEL and TeamGrid. Code from 0x66AD6C to 0x66C540 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

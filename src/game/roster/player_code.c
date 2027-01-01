@@ -1,4 +1,4 @@
-/* Functions from 0x0007462C to 0x0007D8B0 of ovl_main. */
+/* Player, Match and Input. Code from 0x7462C to 0x7D8B0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/roster/player.h"

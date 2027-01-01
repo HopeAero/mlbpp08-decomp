@@ -1,4 +1,4 @@
-/* Functions of src/game/arrange/arrange_teams_menu.c and src/game/arrange/arrange_teams_menu_2.c that other files use. */
+/* Functions of src/game/arrange/arrange_teams_menu.c and src/game/arrange/quick_play_result.c that other files use. */
 #ifndef GAME_ARRANGE_ARRANGE_TEAMS_MENU_H
 #define GAME_ARRANGE_ARRANGE_TEAMS_MENU_H
 

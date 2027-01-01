@@ -1,4 +1,4 @@
-/* Functions from 0x003B31E8 to 0x003B4724 of ovl_main. */
+/* LeagueTeam, LeagueTeamBests and LeagueMatchList. Code from 0x3B31E8 to 0x3B4724 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x00458590 to 0x00459888 of ovl_main. */
+/* LifeOfferPanel, LifeDraftNews and LifeTalkContractCall. Code from 0x458590 to 0x459888 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/life/life_talk_stage.h"

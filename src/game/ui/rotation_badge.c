@@ -1,4 +1,4 @@
-/* Functions from 0x00105600 to 0x00105EE4 of ovl_main. */
+/* RotationBadge, SkipMessageWindow and WindowBox. Code from 0x105600 to 0x105EE4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

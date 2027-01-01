@@ -1,4 +1,4 @@
-/* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
+/* Pitch, RemoteShake and CpuPitch. Code from 0x261C58 to 0x262C54 of ovl_main. */
 #include "common.h"
 #include "game/match/match_state.h"
 #include "game/types.h"

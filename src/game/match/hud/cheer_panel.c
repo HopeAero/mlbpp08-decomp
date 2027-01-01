@@ -1,4 +1,4 @@
-/* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
+/* CheerPanel. Code from 0x95570 to 0x96388 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

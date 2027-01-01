@@ -1,4 +1,4 @@
-/* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
+/* ProfileFielderRecordMenu and PLACE. Code from 0x51C928 to 0x51EFF0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/profile/types.h"

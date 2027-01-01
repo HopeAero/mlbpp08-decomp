@@ -1,4 +1,4 @@
-/* Functions from 0x004633E8 to 0x0046474C of ovl_main. */
+/* LifeNewTeammatesPanel, LifeTeammateList and LifeTeammateListNode. Code from 0x4633E8 to 0x46474C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

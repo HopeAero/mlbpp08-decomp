@@ -1,4 +1,4 @@
-/* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
+/* LeagueInjuryScreen, LeagueInjuryList and MatchPlayerRecordList. Code from 0x392800 to 0x393EA4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/field/field_play.h"

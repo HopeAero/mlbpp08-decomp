@@ -1,4 +1,4 @@
-/* Functions from 0x00224BD0 to 0x0022B43C of ovl_main, found by decomp-toolkit. */
+/* TrainingCard. Code from 0x226668 to 0x2273C0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"

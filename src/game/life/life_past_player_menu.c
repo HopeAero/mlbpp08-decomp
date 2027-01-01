@@ -1,4 +1,4 @@
-/* Functions from 0x00417998 to 0x004188EC of ovl_main, found by decomp-toolkit. */
+/* LifePastPlayerMenu, LifeCareerFrameHolder and LifeAlbumMenu. Code from 0x417998 to 0x41893C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

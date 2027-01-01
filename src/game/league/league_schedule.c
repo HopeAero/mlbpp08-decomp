@@ -1,4 +1,4 @@
-/* Functions from 0x003A94E0 to 0x003AC104 of ovl_main. */
+/* League, LeaguePairList and LeagueScheduleMenu. Code from 0x3A94E0 to 0x3AC104 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

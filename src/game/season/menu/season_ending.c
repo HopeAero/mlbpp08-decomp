@@ -1,4 +1,4 @@
-/* Functions from 0x00648348 to 0x00649DB4 of ovl_main. */
+/* SeasonEnding, SeasonEndingPostseasonHolder and SeasonEndingAwardsHolder. Code from 0x648348 to 0x649DB4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
+/* RulesMenu. Code from 0x755F3C to 0x75834C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

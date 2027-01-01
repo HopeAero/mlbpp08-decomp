@@ -1,4 +1,4 @@
-/* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
+/* PracticeOrderMenu, FREE and AT. Code from 0x2A4538 to 0x2A8004 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

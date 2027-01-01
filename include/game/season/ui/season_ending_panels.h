@@ -1,4 +1,4 @@
-/* Functions of src/game/season/ui/season_ending_panels.c and src/game/season/ui/season_ending_panels_2.c and src/game/season/ui/season_ending_panels_3.c that other files use. */
+/* Functions of src/game/season/ui/season_ending_awards_panel.c and src/game/season/ui/season_ending_leaders_panel.c and src/game/season/ui/season_ending_postseason_panel.c that other files use. */
 #ifndef GAME_SEASON_UI_SEASON_ENDING_PANELS_H
 #define GAME_SEASON_UI_SEASON_ENDING_PANELS_H
 

@@ -1,4 +1,4 @@
-/* Functions of src/game/season/ui/season_practice_pitcher_page.c and src/game/season/ui/season_practice_pitcher_page_2.c that other files use. */
+/* Functions of src/game/season/ui/season_friendship_face.c and src/game/season/ui/season_practice_pitcher_page_2.c that other files use. */
 #ifndef GAME_SEASON_UI_SEASON_PRACTICE_PITCHER_PAGE_H
 #define GAME_SEASON_UI_SEASON_PRACTICE_PITCHER_PAGE_H
 

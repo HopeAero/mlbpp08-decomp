@@ -1,4 +1,4 @@
-/* Functions from 0x005BB9C8 to 0x005BE6D0 of ovl_main. */
+/* TeamRecord, TeamRanking and TeamScoreList. Code from 0x5BB9C8 to 0x5BE358 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

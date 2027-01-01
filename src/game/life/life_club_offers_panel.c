@@ -1,4 +1,4 @@
-/* Functions from 0x0045DF60 to 0x0045FD04 of ovl_main. */
+/* LifeClubOfferRowList, LifeClubOffersPanel and LifeClubOfferRowIter. Code from 0x45DF60 to 0x45FD04 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x005B1840 to 0x005B8634 of ovl_main, found by decomp-toolkit. */
+/* RosterPlan, CandidateList and TabList. Code from 0x5B1840 to 0x5B8634 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

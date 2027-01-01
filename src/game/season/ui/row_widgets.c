@@ -1,4 +1,4 @@
-/* Functions from 0x00594060 to 0x00595D08 of ovl_main, found by decomp-toolkit. */
+/* CellBoxList, StandingsCalc and CellStrip. Code from 0x594060 to 0x595D08 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/screen.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
+/* LifePracticeList, DrillList and ComposedPictureHolder. Code from 0x405DF8 to 0x4073FC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

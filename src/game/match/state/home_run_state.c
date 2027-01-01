@@ -1,4 +1,4 @@
-/* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
+/* HomeRunState and HomeRunMode. Code from 0x2FC734 to 0x2FF99C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_team.h"

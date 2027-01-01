@@ -1,4 +1,4 @@
-/* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
+/* CpuBat, Bat and Bases. Code from 0x728B00 to 0x72E11C of ovl_main. */
 #include "common.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"

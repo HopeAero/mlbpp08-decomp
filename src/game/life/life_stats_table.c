@@ -1,4 +1,4 @@
-/* Functions from 0x0040B230 to 0x0040B9B0 of ovl_main. */
+/* LifeStatsTable, LifeStatsKind and LifeStatsGrid. Code from 0x40B230 to 0x40B9B0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"

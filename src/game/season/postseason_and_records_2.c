@@ -1,4 +1,4 @@
-/* Functions from 0x0061A9A0 to 0x0062227C of ovl_main. */
+/* Record, Roster and Standings. Code from 0x61A9A0 to 0x621490 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/season/types.h"

@@ -32,7 +32,7 @@ The check number of a part is the sum of its bytes, and then each of the 4 bytes
 
 | Part | Place | Size | What it has | Read by |
 | --- | --- | --- | --- | --- |
-| 0 | `0x88` | `0x21828` | League mode | `league_team_entry_menu_6.c` |
+| 0 | `0x88` | `0x21828` | League mode | `league_start_window.c` |
 | 1 | `0x218B0` | `0x16A` | what the shop has sold, and the cards: 2 bits for each one | `Save_UnpackUnlockedExtras`, `CardCollection_Unpack` |
 | 2 | `0x21A1A` | `0x36B00` | Arrange: 32 teams of 7,000 bytes, with 40 players each | `Arrange_UnpackTeams` |
 | 3 | `0x5851A` | 4 | rules | `rules_menu.c` |

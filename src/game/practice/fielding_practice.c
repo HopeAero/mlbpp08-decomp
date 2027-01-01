@@ -1,4 +1,4 @@
-/* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
+/* FieldingPractice. Code from 0x726DB8 to 0x727C5C of ovl_main. */
 #include "common.h"
 #include "game/match/match_state.h"
 #include "game/types.h"

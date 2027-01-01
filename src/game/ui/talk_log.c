@@ -1,4 +1,4 @@
-/* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
+/* TalkLog, TalkLogList and WindowLineList. Code from 0x27D9A4 to 0x27F338 of ovl_main. */
 #include "common.h"
 #include "game/match/match_state.h"
 #include "game/types.h"

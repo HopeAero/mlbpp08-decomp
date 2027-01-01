@@ -1,4 +1,4 @@
-/* Functions from 0x000652B4 to 0x0006539C of ovl_main, found by decomp-toolkit. */
+/* LifeSaveLayout and Save. Code from 0x652B4 to 0x6539C of ovl_main. */
 #include "common.h"
 #include "engine/memory.h"
 #include "game/save/save_jobs.h"

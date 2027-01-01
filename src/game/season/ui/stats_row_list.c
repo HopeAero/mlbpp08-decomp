@@ -1,4 +1,4 @@
-/* Functions from 0x005A8C00 to 0x005B1810 of ovl_main, found by decomp-toolkit. */
+/* RowWidgetList, CellStripList and CellStripListIter. Code from 0x5AF294 to 0x5B0018 of ovl_main. */
 #include "common.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x00515A6C to 0x0051891C of ovl_main, found by decomp-toolkit. */
+/* QuickTurnMenu and SeasonOwnPartPanel. Code from 0x515A6C to 0x516448 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x0022CF0C to 0x002316B8 of ovl_main. */
+/* NameKeyboard, CallText and NameList. Code from 0x22CF0C to 0x22FF1C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x00327D84 to 0x0032CC68 of ovl_main. */
+/* Match, Injury and Lineup. Code from 0x327D84 to 0x32CC68 of ovl_main. */
 #include "common.h"
 #include "game/roster/player.h"
 #include "game/match/match_state.h"

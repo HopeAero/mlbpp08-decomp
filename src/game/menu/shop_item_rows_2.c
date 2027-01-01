@@ -1,4 +1,4 @@
-/* Functions from 0x006D95C8 to 0x006DAA8C of ovl_main. */
+/* ShopItemRow, ShopSubitemRow and ShopCart. Code from 0x6D95C8 to 0x6DAA8C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x005FC0EC to 0x0060656C of ovl_main. */
+/* Season, Schedule and DeclineTrait. Code from 0x5FC0EC to 0x5FF6E0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

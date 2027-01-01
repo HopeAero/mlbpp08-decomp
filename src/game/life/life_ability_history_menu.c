@@ -1,4 +1,4 @@
-/* Functions from 0x0040D888 to 0x00417960 of ovl_main, found by decomp-toolkit. */
+/* LifeAbilityHistoryMenu and LifeRetirement. Code from 0x410E10 to 0x412324 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "engine/sound/sound.h"

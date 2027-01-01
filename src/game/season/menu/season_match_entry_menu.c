@@ -1,4 +1,4 @@
-/* Functions from 0x006528C4 to 0x00652E20 of ovl_main. */
+/* SeasonMatchEntryMenu and SeasonMatchEntryBaseMenu. Code from 0x6528C4 to 0x652E20 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

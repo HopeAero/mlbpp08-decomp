@@ -1,4 +1,4 @@
-/* Functions from 0x00689648 to 0x006912CC of ovl_main, found by decomp-toolkit. */
+/* SeasonModeTools, SeasonHelpRow and ExpansionTeams. Code from 0x690194 to 0x690F64 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

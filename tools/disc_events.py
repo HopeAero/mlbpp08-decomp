@@ -17,7 +17,7 @@ REF = 0x40000000
 ROOT = Path(__file__).resolve().parent.parent / "include/game"
 HEADERS = {"season": ROOT / "season/season_event_ids.h", "life": ROOT / "life/life_event_ids.h"}
 FILES = ["season_event", "mylife_event1", "mylife_event2", "mylife_event3", "mylife_event4", "mylife_event5", "mylife_event6"]
-# gScriptCommands in src/game/season/draft_prospects_3.c: name and how many numbers follow it
+# gScriptCommands in src/game/season/script_commands.c: name and how many numbers follow it
 COMMANDS = [
     ("ShowSpeaker", 2), ("1", 1), ("2", 2), ("SetSpeaker", 2), ("4", 1), ("LoadPlace", 1), ("6", 2), ("7", 1), ("8", 0), ("9", 0),
     ("PlaySound", 1), ("PlayMusic", 1), ("PushInsert", 1), ("CloseInsert", 0), ("14", 2), ("15", 1), ("16", 1), ("17", 2), ("18", 2),

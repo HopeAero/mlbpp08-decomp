@@ -1,4 +1,4 @@
-/* Functions from 0x000854E0 to 0x00085B84 of ovl_main. */
+/* PlayerListMark and Team. Code from 0x854E0 to 0x85B84 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/roster/types.h"

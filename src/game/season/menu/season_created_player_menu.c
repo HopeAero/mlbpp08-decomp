@@ -1,4 +1,4 @@
-/* Functions from 0x0065AF4C to 0x0065C15C of ovl_main. */
+/* SeasonCreatedPlayerMenu, SeasonRegisterPanel and SeasonSetupCreatedPlayerMenu. Code from 0x65AF4C to 0x65C15C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

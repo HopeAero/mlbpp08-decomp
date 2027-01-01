@@ -1,4 +1,4 @@
-/* Functions from 0x0063D7F4 to 0x0063E528 of ovl_main. */
+/* SeasonCheer and RenewalPlayerList. Code from 0x63D7F4 to 0x63E528 of ovl_main. */
 #include "common.h"
 #include "game/match/match_state.h"
 #include "game/types.h"

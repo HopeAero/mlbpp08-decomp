@@ -1,4 +1,4 @@
-/* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
+/* ProfileRecord. Code from 0x10CC28 to 0x10D6BC of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "engine/memory.h"

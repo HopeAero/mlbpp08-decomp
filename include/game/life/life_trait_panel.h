@@ -1,4 +1,4 @@
-/* Functions of src/game/life/life_trait_panel.c and src/game/life/life_trait_panel_2.c and src/game/life/life_trait_panel_3.c and src/game/life/life_trait_panel_4.c that other files use. */
+/* Functions of src/game/life/life_trait_panel.c and src/game/life/life_trait_panel_2.c and src/game/life/life_trait_panel_3.c and src/game/life/player_plate.c that other files use. */
 #ifndef GAME_LIFE_LIFE_TRAIT_PANEL_H
 #define GAME_LIFE_LIFE_TRAIT_PANEL_H
 

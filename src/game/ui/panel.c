@@ -1,4 +1,4 @@
-/* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
+/* Panel, PictureModel and Screen. Code from 0x19D0B4 to 0x19E2DC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x00652E20 to 0x00654EA8 of ovl_main. */
+/* GrowthReviewMap, SeasonGrowthReviewMenu and GrowthResultList. Code from 0x652E20 to 0x654EA8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

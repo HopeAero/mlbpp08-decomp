@@ -1,4 +1,4 @@
-/* Functions from 0x0003ABF8 to 0x00041234 of ovl_main, found by decomp-toolkit. */
+/* StrengthTable, TeamStrength and SearchedPlayers. Code from 0x3ABF8 to 0x3D4F8 of ovl_main. */
 #include "common.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"

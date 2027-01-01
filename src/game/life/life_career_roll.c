@@ -1,4 +1,4 @@
-/* Functions from 0x00419B5C to 0x00421114 of ovl_main, found by decomp-toolkit. */
+/* LifeCareerRoll and LifeHistoryLine. Code from 0x419B5C to 0x41AB04 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

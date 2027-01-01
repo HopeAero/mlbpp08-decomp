@@ -1,4 +1,4 @@
-/* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
+/* SoundMenu. Code from 0x6E2FF0 to 0x6E4ECC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

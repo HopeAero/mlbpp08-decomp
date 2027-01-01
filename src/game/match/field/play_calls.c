@@ -1,4 +1,4 @@
-/* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
+/* Hud, Play and Match. Code from 0x377284 to 0x377C64 of ovl_main. */
 #include "common.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"

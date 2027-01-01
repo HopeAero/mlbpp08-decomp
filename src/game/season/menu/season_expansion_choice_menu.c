@@ -1,4 +1,4 @@
-/* Functions from 0x006587C8 to 0x00659188 of ovl_main. */
+/* SeasonExpansionChoiceMenu. Code from 0x6587C8 to 0x659188 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

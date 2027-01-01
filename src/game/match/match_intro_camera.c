@@ -1,4 +1,4 @@
-/* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
+/* MatchIntroCamera. Code from 0x3230F0 to 0x323D7C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

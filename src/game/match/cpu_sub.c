@@ -1,4 +1,4 @@
-/* Functions from 0x00239B10 to 0x0023A6FC of ovl_main. */
+/* CpuSub. Code from 0x239B10 to 0x23A6FC of ovl_main. */
 #include "common.h"
 #include "game/match/match_state.h"
 #include "game/types.h"

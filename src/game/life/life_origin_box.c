@@ -1,4 +1,4 @@
-/* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
+/* LifeOriginBox. Code from 0x49E7C0 to 0x49EBE0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x005E5E4C to 0x005ED5CC of ovl_main, found by decomp-toolkit. */
+/* MessageQueue, SpeechFileList and SeasonMessageList. Code from 0x5E792C to 0x5E9564 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

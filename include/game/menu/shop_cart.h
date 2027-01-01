@@ -1,4 +1,4 @@
-/* Functions of src/game/menu/shop_cart.c and src/game/menu/shop_cart_2.c and src/game/menu/shop_cart_3.c and src/game/menu/sound_menu.c that other files use. */
+/* Functions of src/game/menu/shop_wallet.c and src/game/menu/shop_card_pool.c and src/game/menu/shop_cart_3.c and src/game/menu/sound_menu.c that other files use. */
 #ifndef GAME_MENU_SHOP_CART_H
 #define GAME_MENU_SHOP_CART_H
 

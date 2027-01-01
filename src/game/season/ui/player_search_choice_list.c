@@ -1,4 +1,4 @@
-/* Functions from 0x0059F97C to 0x005A06C4 of ovl_main, found by decomp-toolkit. */
+/* SearchChoiceNodeList, PlayerSearchChoiceList and SearchChoiceNodeListIter. Code from 0x59F97C to 0x5A06C4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "engine/2d/update_task.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x00432278 to 0x00433024 of ovl_main. */
+/* LifeLoadMenu, LifeSaveCardHolder and SeasonSaveReader. Code from 0x432278 to 0x433024 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

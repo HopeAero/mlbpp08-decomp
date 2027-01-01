@@ -1,4 +1,4 @@
-/* Functions of src/game/match/state/demo_match.c that other files use. */
+/* Functions of src/game/menu/title_screen.c that other files use. */
 #ifndef GAME_MATCH_STATE_DEMO_MATCH_H
 #define GAME_MATCH_STATE_DEMO_MATCH_H
 

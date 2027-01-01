@@ -1,4 +1,4 @@
-/* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
+/* SeasonEchoEffect, MatchTeam and MatchRosterBase. Code from 0x572DA8 to 0x57377C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_team.h"

@@ -1,4 +1,4 @@
-/* Functions of src/game/life/life_notice_list.c and src/game/life/life_notice_list_2.c that other files use. */
+/* Functions of src/game/life/life_day_advance.c and src/game/life/life_notice_list_2.c that other files use. */
 #ifndef GAME_LIFE_LIFE_NOTICE_LIST_H
 #define GAME_LIFE_LIFE_NOTICE_LIST_H
 

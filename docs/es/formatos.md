@@ -261,7 +261,7 @@ La segunda orden enseña lo que hacen los eventos, con sus textos:
      9 WaitAccept
 ```
 
-Cada archivo tiene una tabla con la referencia de cada guion, y otra con los textos, los títulos y los nombres, unos detrás de otros. Un guion es una lista de `u32`: una orden, y los números que lleva. `gScriptCommands` tiene las 45 órdenes, en [`draft_prospects_3.c`](../../src/game/season/draft_prospects_3.c), y las ejecuta `Script_StepRun`:
+Cada archivo tiene una tabla con la referencia de cada guion, y otra con los textos, los títulos y los nombres, unos detrás de otros. Un guion es una lista de `u32`: una orden, y los números que lleva. `gScriptCommands` tiene las 45 órdenes, en [`script_commands.c`](../../src/game/season/script_commands.c), y las ejecuta `Script_StepRun`:
 
 | Orden | Números | Qué hace |
 | --- | --- | --- |

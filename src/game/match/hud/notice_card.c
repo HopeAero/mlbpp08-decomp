@@ -1,4 +1,4 @@
-/* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
+/* NoticeCard, PLAYER and BatterPanel. Code from 0x50F420 to 0x51048C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/roster/player.h"

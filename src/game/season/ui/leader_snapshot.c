@@ -1,4 +1,4 @@
-/* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
+/* LeaderSnapshot, SeasonHelpArrows and SeasonHelp. Code from 0x575228 to 0x5762D4 of ovl_main. */
 #include "common.h"
 #include "game/season/ui/types.h"
 #include "game/screen.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x00699E74 to 0x0069FDB8 of ovl_main, found by decomp-toolkit. */
+/* SeasonMatchBonus, SeasonTravelDayAdvance and SeasonMatchBonusMap. Code from 0x69B08C to 0x69D844 of ovl_main. */
 #include "common.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"

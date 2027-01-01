@@ -1,4 +1,4 @@
-/* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
+/* SuccessMateRow, SuccessMate and SuccessPlayer. Code from 0x1F58C0 to 0x1F6D48 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"

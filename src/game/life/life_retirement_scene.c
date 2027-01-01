@@ -1,4 +1,4 @@
-/* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
+/* LifeItemList, LifeRetirementScene and LifeRest. Code from 0x4C2C58 to 0x4C4620 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

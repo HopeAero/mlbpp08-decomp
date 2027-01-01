@@ -1,4 +1,4 @@
-/* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
+/* RenewalMenu, RenewalRowStorage and RenewalContractList. Code from 0x640C70 to 0x642514 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

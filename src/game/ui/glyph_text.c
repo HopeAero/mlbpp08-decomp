@@ -1,4 +1,4 @@
-/* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
+/* GlyphText, PackedPlayer and GlyphList. Code from 0x4E3EE0 to 0x4E56A8 of ovl_main. */
 #pragma ipa file
 #include "common.h"
 #include "game/types.h"

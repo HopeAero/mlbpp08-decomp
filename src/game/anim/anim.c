@@ -1,4 +1,4 @@
-/* Functions from 0x00166758 to 0x001756E0 of ovl_main, found by decomp-toolkit. */
+/* Anim and GEAR. Code from 0x170878 to 0x1756E0 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "engine/memory.h"

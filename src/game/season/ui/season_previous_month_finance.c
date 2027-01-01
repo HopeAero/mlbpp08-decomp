@@ -1,4 +1,4 @@
-/* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
+/* SeasonPreviousMonthFinance, FinanceDisplayHolder and SeasonNoticeRule. Code from 0x67E884 to 0x67EF94 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

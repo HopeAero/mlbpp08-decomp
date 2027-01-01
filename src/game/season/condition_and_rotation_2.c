@@ -1,4 +1,4 @@
-/* Functions from 0x0057C428 to 0x00587F4C of ovl_main, found by decomp-toolkit. */
+/* PlayerValue, StarterScoreList and AbilityScoreList. Code from 0x57D69C to 0x583B5C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

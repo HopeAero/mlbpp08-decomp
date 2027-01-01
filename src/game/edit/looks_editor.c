@@ -1,4 +1,4 @@
-/* Functions from 0x0000F7B8 to 0x000159D0 of ovl_main. */
+/* Player, LooksEditor and Screen. Code from 0xF7B8 to 0x143C8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/roster/player.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
+/* CpuPitch, CpuRun and CpuField. Code from 0x72E1A0 to 0x733390 of ovl_main. */
 #include "common.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"

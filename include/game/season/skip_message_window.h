@@ -1,4 +1,4 @@
-/* Functions of src/game/season/skip_message_window.c that other files use. */
+/* Functions of src/game/ui/rotation_badge.c that other files use. */
 #ifndef GAME_SEASON_SKIP_MESSAGE_WINDOW_H
 #define GAME_SEASON_SKIP_MESSAGE_WINDOW_H
 

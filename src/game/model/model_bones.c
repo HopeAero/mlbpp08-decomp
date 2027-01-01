@@ -1,4 +1,4 @@
-/* Functions from 0x00162D90 to 0x00166758 of ovl_main. */
+/* Model, BODY and SHOW. Code from 0x162D90 to 0x166758 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

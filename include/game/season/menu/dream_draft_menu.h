@@ -1,4 +1,4 @@
-/* Functions of src/game/season/menu/dream_draft_menu.c and src/game/season/menu/dream_draft_menu_2.c that other files use. */
+/* Functions of src/game/season/menu/season_start_menu.c and src/game/season/menu/dream_draft_menu_2.c that other files use. */
 #ifndef GAME_SEASON_MENU_DREAM_DRAFT_MENU_H
 #define GAME_SEASON_MENU_DREAM_DRAFT_MENU_H
 

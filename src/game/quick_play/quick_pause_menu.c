@@ -1,4 +1,4 @@
-/* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
+/* QuickPauseMenu. Code from 0x513D44 to 0x515178 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

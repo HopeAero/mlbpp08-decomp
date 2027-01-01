@@ -1,4 +1,4 @@
-/* Functions from 0x0068546C to 0x006895DC of ovl_main, found by decomp-toolkit. */
+/* DreamDraftPool and PlayerMoveList. Code from 0x68546C to 0x6867B0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

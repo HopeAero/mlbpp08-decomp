@@ -1,4 +1,4 @@
-/* Functions from 0x00699E74 to 0x0069FDB8 of ovl_main, found by decomp-toolkit. */
+/* OptionsRow, OptionRow and OptionsMenu. Code from 0x69F64C to 0x69FDB8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

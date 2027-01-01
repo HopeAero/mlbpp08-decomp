@@ -1,4 +1,4 @@
-/* Functions from 0x006912E8 to 0x006996F8 of ovl_main, found by decomp-toolkit. */
+/* Finance. Code from 0x698C6C to 0x6993A8 of ovl_main. */
 #include "common.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"

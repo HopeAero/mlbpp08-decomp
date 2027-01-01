@@ -1,4 +1,4 @@
-/* Functions from 0x005EC5C8 to 0x005ECD84 of ovl_main. */
+/* SeasonPictureBack, SeasonPictureTimes and SeasonPictureKind. Code from 0x5EC5C8 to 0x5ECD84 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

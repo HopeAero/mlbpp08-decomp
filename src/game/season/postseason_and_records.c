@@ -1,4 +1,4 @@
-/* Functions from 0x00613AC0 to 0x0061A9A0 of ovl_main. */
+/* BracketScreen, Postseason and Bracket. Code from 0x613AC0 to 0x61A9A0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

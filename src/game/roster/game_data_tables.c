@@ -1,4 +1,4 @@
-/* Functions from 0x003397A4 to 0x00339924 of ovl_main. */
+/* GameData. Code from 0x3397A4 to 0x339924 of ovl_main. */
 #include "common.h"
 #include "engine/file/file_data.h"
 #include "engine/file/files.h"

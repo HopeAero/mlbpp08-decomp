@@ -1,4 +1,4 @@
-/* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
+/* PlayerScoreList, Life and LifeSaveCard. Code from 0x4C4620 to 0x4C6068 of ovl_main. */
 #include "common.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -13,7 +13,7 @@
 #include "game/life/life_career_card.h"
 #include "game/life/life_contact_panel.h"
 #include "game/life/life_day_plan.h"
-#include "game/life/life_match_panel.h"
+#include "game/life/life_save_card.h"
 #include "game/life/life_position_panel.h"
 #include "game/life/life_talk_stage.h"
 #include "game/life/life_trait_panel.h"

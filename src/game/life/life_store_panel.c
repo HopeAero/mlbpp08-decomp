@@ -1,4 +1,4 @@
-/* Functions from 0x00460B18 to 0x00462A08 of ovl_main. */
+/* LifeStorePanel, LifeStoreItemList and LifeStoreItemListNode. Code from 0x460B18 to 0x462A08 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

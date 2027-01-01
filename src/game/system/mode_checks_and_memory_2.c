@@ -1,4 +1,4 @@
-/* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
+/* Match, Practice and Rand. Code from 0x294F2C to 0x296E7C of ovl_main. */
 #include "common.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"

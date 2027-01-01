@@ -1,4 +1,4 @@
-/* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
+/* PlayerPlateName. Code from 0x4E2230 to 0x4E24BC of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/screen.h"

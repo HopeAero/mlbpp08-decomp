@@ -1,4 +1,4 @@
-/* Functions from 0x002088F0 to 0x0020D50C of ovl_main. */
+/* SuccessBoostMenu, SuccessGamble and SuccessBoost. Code from 0x2088F0 to 0x20D50C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"

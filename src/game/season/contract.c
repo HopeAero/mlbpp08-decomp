@@ -1,4 +1,4 @@
-/* Functions from 0x005C6D04 to 0x005C9C80 of ovl_main. */
+/* Contract, ContractRenewalTask and AskingSalary. Code from 0x5C6D04 to 0x5C94B0 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/season/types.h"

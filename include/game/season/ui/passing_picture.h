@@ -1,4 +1,4 @@
-/* Functions of src/game/season/ui/passing_picture.c and src/game/season/ui/passing_picture_2.c that other files use. */
+/* Functions of src/game/season/tiredness_rules.c and src/game/season/ui/passing_picture_2.c that other files use. */
 #ifndef GAME_SEASON_UI_PASSING_PICTURE_H
 #define GAME_SEASON_UI_PASSING_PICTURE_H
 

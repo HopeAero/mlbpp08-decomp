@@ -1,4 +1,4 @@
-/* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
+/* Life, LifeHobbyPanel and LifeHistoryLine. Code from 0x48C878 to 0x48E4A8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

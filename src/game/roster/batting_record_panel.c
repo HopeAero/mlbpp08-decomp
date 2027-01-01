@@ -1,4 +1,4 @@
-/* Functions from 0x000B0708 to 0x000B31A0 of ovl_main. */
+/* BattingRecord, PitchingRecord and MatchStat. Code from 0xB0708 to 0xB1630 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

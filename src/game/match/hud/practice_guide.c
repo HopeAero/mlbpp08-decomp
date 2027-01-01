@@ -1,4 +1,4 @@
-/* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
+/* PracticeGuide and BattingPracticePanel. Code from 0x91BE4 to 0x92194 of ovl_main. */
 #include "common.h"
 #include "game/match/hud/types.h"
 #include "engine/memory.h"

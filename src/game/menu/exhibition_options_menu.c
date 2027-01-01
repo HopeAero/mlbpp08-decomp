@@ -1,4 +1,4 @@
-/* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
+/* ExhibitionOptionsMenu, Text and VersusMenu. Code from 0x75834C to 0x758954 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/menu/types.h"

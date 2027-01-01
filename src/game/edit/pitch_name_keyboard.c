@@ -1,4 +1,4 @@
-/* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
+/* PitchNameKeyboard, PageCounter and PitchNameTask. Code from 0xFDFC8 to 0x1000CC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

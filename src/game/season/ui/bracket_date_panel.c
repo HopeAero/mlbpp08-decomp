@@ -1,4 +1,4 @@
-/* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
+/* BracketDatePanel. Code from 0x613658 to 0x613AC0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

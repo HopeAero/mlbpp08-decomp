@@ -1,4 +1,4 @@
-/* Functions from 0x00699E74 to 0x0069FDB8 of ovl_main, found by decomp-toolkit. */
+/* SeasonMatchBonusManager, PostMatchIncome and Finance. Code from 0x699E74 to 0x69B08C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

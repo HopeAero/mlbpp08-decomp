@@ -1,4 +1,4 @@
-/* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
+/* CreditsDaylight, CreditsScreen and CreditsShade. Code from 0x2BB170 to 0x2BF1E4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

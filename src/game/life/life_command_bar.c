@@ -1,4 +1,4 @@
-/* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
+/* LifeCommandBar, PaletteCycler and LifePlayerBox. Code from 0x494C68 to 0x4958E4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

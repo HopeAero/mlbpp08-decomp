@@ -1,4 +1,4 @@
-/* Functions from 0x00166D88 to 0x0016FAE0 of ovl_main. */
+/* Look, Model and PieceSet. Code from 0x166D88 to 0x16FAE0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

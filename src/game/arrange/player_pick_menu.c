@@ -1,4 +1,4 @@
-/* Functions from 0x00048DB4 to 0x00050F38 of ovl_main, found by decomp-toolkit. */
+/* PlayerPickMenu, PickPage and PickSide. Code from 0x4D368 to 0x50FD8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/roster/player.h"

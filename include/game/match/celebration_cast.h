@@ -1,4 +1,4 @@
-/* Functions of src/game/match/celebration_cast.c and src/game/match/celebration_cast_2.c that other files use. */
+/* Functions of src/game/match/celebration_cast.c and src/game/match/celebration_actor.c that other files use. */
 #ifndef GAME_MATCH_CELEBRATION_CAST_H
 #define GAME_MATCH_CELEBRATION_CAST_H
 

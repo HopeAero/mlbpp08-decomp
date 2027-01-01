@@ -1,4 +1,4 @@
-/* Functions from 0x00425B94 to 0x00432FD4 of ovl_main, found by decomp-toolkit. */
+/* LifePropertyMenu, LifePropertyFocus and LifeText. Code from 0x427F04 to 0x42B4B4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

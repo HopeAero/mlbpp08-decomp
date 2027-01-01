@@ -1,4 +1,4 @@
-/* Functions from 0x00458414 to 0x00458590 of ovl_main. */
+/* LifeSpeechWindow and SpeechWindow. Code from 0x458414 to 0x458590 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"

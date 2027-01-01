@@ -1,4 +1,4 @@
-/* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
+/* SeasonArrangeSaveMenu, SeasonAwardEntry and YesNoWindowHolder. Code from 0x63FD30 to 0x640C70 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

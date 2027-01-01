@@ -1,4 +1,4 @@
-/* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
+/* PlayerList. Code from 0x2EF2B8 to 0x2F0A24 of ovl_main. */
 #include "common.h"
 #include "game/roster/player.h"
 #include "game/match/match_state.h"

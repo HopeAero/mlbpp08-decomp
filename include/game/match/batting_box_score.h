@@ -1,4 +1,4 @@
-/* Functions of src/game/match/batting_box_score.c and src/game/match/batting_box_score_2.c that other files use. */
+/* Functions of src/game/match/batting_box_score.c that other files use. */
 #ifndef GAME_MATCH_BATTING_BOX_SCORE_H
 #define GAME_MATCH_BATTING_BOX_SCORE_H
 

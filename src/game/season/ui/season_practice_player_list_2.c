@@ -1,4 +1,4 @@
-/* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
+/* SeasonPracticeScrollList, SeasonPracticeHeaderIter and SeasonPracticeIconSlide. Code from 0x6BC058 to 0x6BCAE4 of ovl_main. */
 #include "common.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"

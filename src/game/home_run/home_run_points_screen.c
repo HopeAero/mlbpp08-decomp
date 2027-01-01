@@ -1,4 +1,4 @@
-/* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
+/* HomeRunPointsScreen. Code from 0x333360 to 0x33353C of ovl_main. */
 #include "common.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"

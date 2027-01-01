@@ -1,4 +1,4 @@
-/* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
+/* LifeProfileSheet, LifeTraitRowHolder and LifeYearRowHolder. Code from 0x49BCB4 to 0x49D3B8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

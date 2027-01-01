@@ -1,4 +1,4 @@
-/* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
+/* SeasonShopRule, SeasonShopItem and SeasonPracticeScene. Code from 0x6AF614 to 0x6B1C8C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

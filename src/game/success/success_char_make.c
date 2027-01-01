@@ -1,4 +1,4 @@
-/* Functions from 0x001BDC48 to 0x001C0FEC of ovl_main. */
+/* SuccessCharMake and SuccessDataMenu. Code from 0x1BDC48 to 0x1C0FEC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

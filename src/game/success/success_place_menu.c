@@ -1,4 +1,4 @@
-/* Functions from 0x00216144 to 0x002181C0 of ovl_main. */
+/* SuccessPlaceMenu and NameScreen. Code from 0x216144 to 0x2181C0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

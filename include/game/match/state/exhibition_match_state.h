@@ -1,4 +1,4 @@
-/* Functions of src/game/match/state/exhibition_match_state.c and src/game/match/state/exhibition_match_state_2.c that other files use. */
+/* Functions of src/game/match/state/exhibition_match_state.c and src/game/match/lineup.c that other files use. */
 #ifndef GAME_MATCH_STATE_EXHIBITION_MATCH_STATE_H
 #define GAME_MATCH_STATE_EXHIBITION_MATCH_STATE_H
 

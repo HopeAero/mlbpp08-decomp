@@ -1,4 +1,4 @@
-/* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
+/* LifeModeTools, LifeChoiceList and LifeHouse. Code from 0x490FB4 to 0x493A1C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

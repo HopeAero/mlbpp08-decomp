@@ -1,4 +1,4 @@
-/* Functions from 0x00654EA8 to 0x0065564C of ovl_main. */
+/* SeasonNoticeCodeList, SeasonHelpMenu and SeasonNoticeMenu. Code from 0x654EA8 to 0x65564C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

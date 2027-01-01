@@ -1,4 +1,4 @@
-/* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
+/* PlayCamera. Code from 0x6ED57C to 0x6F5510 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x0014BF54 to 0x0014DE9C of ovl_main. */
+/* CharacterView and Look. Code from 0x14BF54 to 0x14DE9C of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/screen.h"

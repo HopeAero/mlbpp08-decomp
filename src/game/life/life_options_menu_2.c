@@ -1,4 +1,4 @@
-/* Functions from 0x0044E770 to 0x004542C4 of ovl_main, found by decomp-toolkit. */
+/* LifeOptionsMenu, LifeSeason and SND. Code from 0x44E980 to 0x4542EC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"

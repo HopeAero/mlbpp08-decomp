@@ -1,4 +1,4 @@
-/* Functions from 0x006D589C to 0x006E0FD0 of ovl_main, found by decomp-toolkit. */
+/* NoticeQueue, NoticeMap and ShopCardOffer. Code from 0x6D589C to 0x6D8484 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

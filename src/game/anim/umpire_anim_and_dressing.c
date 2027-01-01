@@ -1,4 +1,4 @@
-/* Functions from 0x001449EC to 0x001495FC of ovl_main. */
+/* UmpireAnim and UniformPainter. Code from 0x1449EC to 0x1495FC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

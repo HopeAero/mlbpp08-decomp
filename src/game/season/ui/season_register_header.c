@@ -1,4 +1,4 @@
-/* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
+/* SeasonRegisterHeader. Code from 0x6C2B9C to 0x6C3748 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

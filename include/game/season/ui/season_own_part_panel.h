@@ -1,4 +1,4 @@
-/* Functions of src/game/season/ui/season_own_part_panel.c and src/game/season/ui/season_own_part_panel_2.c that other files use. */
+/* Functions of src/game/season/ui/season_own_part_panel.c and src/game/season/ui/season_trophies.c that other files use. */
 #ifndef GAME_SEASON_UI_SEASON_OWN_PART_PANEL_H
 #define GAME_SEASON_UI_SEASON_OWN_PART_PANEL_H
 

@@ -1,4 +1,4 @@
-/* Functions from 0x0003ABF8 to 0x00041234 of ovl_main, found by decomp-toolkit. */
+/* TeamStrengthMenu, CityMenu and TeamGrid. Code from 0x3E650 to 0x3F000 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"

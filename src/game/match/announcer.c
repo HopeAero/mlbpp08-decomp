@@ -1,4 +1,4 @@
-/* Functions from 0x00233AFC to 0x002351D8 of ovl_main. */
+/* Announcer, LineupColumn and LineupColumnRow. Code from 0x233AFC to 0x2351D8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/field/field_play.h"

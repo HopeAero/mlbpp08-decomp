@@ -1,4 +1,4 @@
-/* Functions from 0x0004B6E0 to 0x0004D368 of ovl_main. */
+/* TeamNameMarkMenu and TeamNameText. Code from 0x4B6E0 to 0x4D368 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"

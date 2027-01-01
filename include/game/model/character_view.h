@@ -1,4 +1,4 @@
-/* Functions of src/game/model/character_view_2.c that other files use. */
+/* Functions of src/game/model/character_view.c that other files use. */
 #ifndef GAME_MODEL_CHARACTER_VIEW_H
 #define GAME_MODEL_CHARACTER_VIEW_H
 

@@ -1,4 +1,4 @@
-/* Functions from 0x000F6750 to 0x000F97C4 of ovl_main, found by decomp-toolkit. */
+/* LineupMenu, LineupMenuFlags and LineupBackup. Code from 0xF6750 to 0xF7918 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/menu/types.h"

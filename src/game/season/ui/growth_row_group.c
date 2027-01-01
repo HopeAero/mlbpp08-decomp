@@ -1,4 +1,4 @@
-/* Functions from 0x00689648 to 0x006912CC of ovl_main, found by decomp-toolkit. */
+/* GrowthRowGroup, GrowthRowList and GrowthRow. Code from 0x68D55C to 0x68E9E8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

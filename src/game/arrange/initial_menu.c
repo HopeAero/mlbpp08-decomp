@@ -1,4 +1,4 @@
-/* Functions from 0x00041298 to 0x00048D90 of ovl_main, found by decomp-toolkit. */
+/* InitialMenu, TeamInitial and LogoText. Code from 0x41298 to 0x42524 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"

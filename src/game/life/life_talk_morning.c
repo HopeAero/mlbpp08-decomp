@@ -1,4 +1,4 @@
-/* Functions from 0x00477F8C to 0x0047E348 of ovl_main, found by decomp-toolkit. */
+/* LifeAwardLineList, LifeDayFlags and LifeTalk. Code from 0x47B354 to 0x47BB60 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/life/types.h"

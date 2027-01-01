@@ -1,4 +1,4 @@
-/* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
+/* MiiSlot and Match. Code from 0xDB484 to 0xDBAA4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

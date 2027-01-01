@@ -1,4 +1,4 @@
-/* Functions from 0x00327B3C to 0x00327D84 of ovl_main. */
+/* Input. Code from 0x327B3C to 0x327D84 of ovl_main. */
 #include "common.h"
 #include "game/match/match_state.h"
 #include "game/match/types.h"

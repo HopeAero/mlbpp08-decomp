@@ -1,4 +1,4 @@
-/* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
+/* PictureModel and WiiRemoteMenu. Code from 0x19E2DC to 0x19F254 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/ui/types.h"

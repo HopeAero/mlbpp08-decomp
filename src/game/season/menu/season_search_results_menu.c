@@ -1,4 +1,4 @@
-/* Functions from 0x0065D2F4 to 0x0065D50C of ovl_main. */
+/* SeasonSearchResultsMenu and TradePlayer. Code from 0x65D2F4 to 0x65D50C of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/season/types.h"

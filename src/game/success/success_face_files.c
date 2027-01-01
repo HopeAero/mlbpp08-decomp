@@ -1,4 +1,4 @@
-/* Functions from 0x001E51E8 to 0x001E6370 of ovl_main. */
+/* SuccessFaceFiles and Success. Code from 0x1E51E8 to 0x1E6370 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

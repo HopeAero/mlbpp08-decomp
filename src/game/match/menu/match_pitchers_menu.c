@@ -1,4 +1,4 @@
-/* Functions from 0x00257A64 to 0x0025AF30 of ovl_main, found by decomp-toolkit. */
+/* MatchPitchersMenu, MatchPitchersSide and PitcherStatsPanel. Code from 0x257A64 to 0x25AF30 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/screen.h"

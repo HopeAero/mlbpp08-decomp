@@ -1,4 +1,4 @@
-/* Functions from 0x00515178 to 0x00515A50 of ovl_main, found by decomp-toolkit. */
+/* QuickPauseDetail. Code from 0x515178 to 0x515A50 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

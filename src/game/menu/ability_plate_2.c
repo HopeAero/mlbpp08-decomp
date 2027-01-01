@@ -1,4 +1,4 @@
-/* Functions from 0x0022B4A8 to 0x00236BB4 of ovl_main, found by decomp-toolkit. */
+/* ClippedParts, Text and SlidePieces. Code from 0x232828 to 0x232AAC of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "engine/memory.h"

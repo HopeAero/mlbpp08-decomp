@@ -1,4 +1,4 @@
-/* Functions from 0x005D3C20 to 0x005D4B68 of ovl_main. */
+/* RosterWork, TeamIdList and Roster. Code from 0x5D3C20 to 0x5D4B68 of ovl_main. */
 #include "common.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"

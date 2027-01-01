@@ -1,4 +1,4 @@
-/* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
+/* Player, FieldViews and SeasonShopList. Code from 0x6C5E1C to 0x6CB59C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

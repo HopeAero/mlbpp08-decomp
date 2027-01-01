@@ -1,4 +1,4 @@
-/* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
+/* Life, LifeDayFlags and LifeGrowth. Code from 0x4A5508 to 0x4A974C of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/life/types.h"

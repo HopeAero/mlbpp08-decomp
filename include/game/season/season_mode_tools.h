@@ -1,4 +1,4 @@
-/* Functions of src/game/season/season_mode_tools.c and src/game/season/season_mode_tools_2.c that other files use. */
+/* Functions of src/game/season/season_mode_tools.c and src/game/season/ui/office_stadium_picture.c that other files use. */
 #ifndef GAME_SEASON_SEASON_MODE_TOOLS_H
 #define GAME_SEASON_SEASON_MODE_TOOLS_H
 

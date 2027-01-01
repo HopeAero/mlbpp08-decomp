@@ -1,4 +1,4 @@
-/* Functions of src/game/success/success_window.c and src/game/success/success_window_2.c that other files use. */
+/* Functions of src/game/success/success_window.c and src/game/success/success_page.c that other files use. */
 #ifndef GAME_SUCCESS_SUCCESS_WINDOW_H
 #define GAME_SUCCESS_SUCCESS_WINDOW_H
 

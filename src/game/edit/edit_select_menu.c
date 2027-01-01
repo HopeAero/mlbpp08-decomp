@@ -1,4 +1,4 @@
-/* Functions from 0x00502238 to 0x0050498C of ovl_main. */
+/* EditTraitMenu, EditSelectMenu and EditSession. Code from 0x502238 to 0x50498C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

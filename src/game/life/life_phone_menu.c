@@ -1,4 +1,4 @@
-/* Functions from 0x004542EC to 0x00459888 of ovl_main, found by decomp-toolkit. */
+/* LifePhoneMenu and LifeTeamSelectMenu. Code from 0x4542EC to 0x454B68 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/screen.h"

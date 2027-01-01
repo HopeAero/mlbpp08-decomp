@@ -1,4 +1,4 @@
-/* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
+/* SeasonPracticeView, PLACE and SeasonPracticeMotion. Code from 0x6B1C8C to 0x6B29A0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

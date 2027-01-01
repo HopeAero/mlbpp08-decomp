@@ -1,4 +1,4 @@
-/* Functions from 0x001FFB94 to 0x001FFC70 of ovl_main. */
+/* SuccessAbilityList. Code from 0x1FFB94 to 0x1FFC70 of ovl_main. */
 #include "common.h"
 #include "engine/2d/pane.h"
 #include "game/success/success_ability_list.h"

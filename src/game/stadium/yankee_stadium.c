@@ -1,4 +1,4 @@
-/* Functions from 0x00703EC0 to 0x00703FE8 of ovl_main. */
+/* YankeeStadium. Code from 0x703EC0 to 0x703FE8 of ovl_main. */
 #include "common.h"
 #include "game/match/field/field_play.h"
 #include "game/match/match_state.h"

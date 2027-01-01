@@ -1,4 +1,4 @@
-/* Functions from 0x00677A30 to 0x006797B0 of ovl_main. */
+/* DraftScoutingText and PlayerSkillReport. Code from 0x677A30 to 0x6797B0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

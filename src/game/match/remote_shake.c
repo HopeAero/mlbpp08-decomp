@@ -1,4 +1,4 @@
-/* Functions from 0x001A1B84 to 0x001A3DA4 of ovl_main, found by decomp-toolkit. */
+/* RemoteShake. Code from 0x1A1F60 to 0x1A217C of ovl_main. */
 #include "common.h"
 #include "engine/memory.h"
 

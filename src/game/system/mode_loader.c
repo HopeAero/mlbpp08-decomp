@@ -1,4 +1,4 @@
-/* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
+/* ModeLoader and StepStack. Code from 0xABF20 to 0xAE0CC of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/system/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x0005EC88 to 0x000622AC of ovl_main. */
+/* SaveBlock, SaveStep and SaveFile. Code from 0x5F5A0 to 0x622AC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

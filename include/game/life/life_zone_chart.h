@@ -1,4 +1,4 @@
-/* Functions of src/game/life/life_zone_chart.c and src/game/life/life_zone_chart_2.c that other files use. */
+/* Functions of src/game/life/life_zone_chart.c and src/game/life/life_contract_offers.c that other files use. */
 #ifndef GAME_LIFE_LIFE_ZONE_CHART_H
 #define GAME_LIFE_LIFE_ZONE_CHART_H
 

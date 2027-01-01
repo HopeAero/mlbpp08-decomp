@@ -1,4 +1,4 @@
-/* Functions from 0x00224BD0 to 0x0022B43C of ovl_main, found by decomp-toolkit. */
+/* SuccessMates, Success and SuccessMate. Code from 0x224BD0 to 0x226668 of ovl_main. */
 #include "common.h"
 #include "game/roster/packed_player_data.h"
 #include "game/match/match_state.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x00339924 to 0x0033BB5C of ovl_main. */
+/* InjuryScene and CAMERA. Code from 0x339924 to 0x33BB5C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/field/field_play.h"

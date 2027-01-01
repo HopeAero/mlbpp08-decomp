@@ -1,4 +1,4 @@
-/* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
+/* LifeZoneChart and LifeAgent. Code from 0x400B98 to 0x4012FC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

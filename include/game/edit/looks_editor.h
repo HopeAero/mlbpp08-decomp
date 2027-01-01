@@ -1,4 +1,4 @@
-/* Functions of src/game/edit/looks_editor.c and src/game/edit/looks_editor_2.c and src/game/edit/looks_editor_3.c and src/game/edit/looks_editor_4.c that other files use. */
+/* Functions of src/game/edit/looks_editor.c and src/game/edit/faders.c and src/game/edit/math_mix.c and src/game/edit/team_lists_menu.c that other files use. */
 #ifndef GAME_EDIT_LOOKS_EDITOR_H
 #define GAME_EDIT_LOOKS_EDITOR_H
 

@@ -1,4 +1,4 @@
-/* Functions from 0x004542EC to 0x00459888 of ovl_main, found by decomp-toolkit. */
+/* LifeDraftPanel, LifeTalkStage and LifePreMatchMenu. Code from 0x45568C to 0x457650 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"

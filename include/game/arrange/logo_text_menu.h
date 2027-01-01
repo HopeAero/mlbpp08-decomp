@@ -1,4 +1,4 @@
-/* Functions of src/game/arrange/logo_text_menu.c and src/game/arrange/logo_text_menu_2.c that other files use. */
+/* Functions of src/game/arrange/logo_text_menu.c and src/game/arrange/logo_color_menu.c that other files use. */
 #ifndef GAME_ARRANGE_LOGO_TEXT_MENU_H
 #define GAME_ARRANGE_LOGO_TEXT_MENU_H
 

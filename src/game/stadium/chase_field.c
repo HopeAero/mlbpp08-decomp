@@ -1,4 +1,4 @@
-/* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
+/* ChaseField, Crowd and TurnerField. Code from 0x6E4ECC to 0x6E65A8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

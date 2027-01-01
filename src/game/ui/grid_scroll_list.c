@@ -1,4 +1,4 @@
-/* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
+/* GridScrollList, Task and Screen. Code from 0x570780 to 0x570D4C of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"

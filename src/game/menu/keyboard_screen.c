@@ -1,4 +1,4 @@
-/* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
+/* KeyboardScreen and Keyboard. Code from 0xCA154 to 0xCAFB0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

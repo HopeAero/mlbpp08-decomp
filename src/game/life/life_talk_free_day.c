@@ -1,4 +1,4 @@
-/* Functions from 0x00477F8C to 0x0047E348 of ovl_main, found by decomp-toolkit. */
+/* LifeTalk, LifePerson and LifeContact. Code from 0x478254 to 0x47B354 of ovl_main. */
 #include "common.h"
 #include "game/life/life_club_offers_panel.h"
 #include "game/life/life_contact_panel.h"

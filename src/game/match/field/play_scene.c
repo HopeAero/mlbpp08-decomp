@@ -1,4 +1,4 @@
-/* Functions from 0x00377C64 to 0x003880E8 of ovl_main. */
+/* PlayScene, Play and Fielder. Code from 0x377C64 to 0x3880E8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_team.h"

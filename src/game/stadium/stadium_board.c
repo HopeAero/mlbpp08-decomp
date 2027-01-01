@@ -1,4 +1,4 @@
-/* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
+/* StadiumBoard. Code from 0x707248 to 0x70CDE4 of ovl_main. */
 #pragma ipa file
 #include "common.h"
 #include "game/types.h"

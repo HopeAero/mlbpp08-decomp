@@ -1,4 +1,4 @@
-/* Functions from 0x00433024 to 0x00437210 of ovl_main, found by decomp-toolkit. */
+/* LifeCareerSheetMenu and LifeRumorsMenu. Code from 0x436204 to 0x4367F8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

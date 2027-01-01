@@ -1,4 +1,4 @@
-/* Functions from 0x004DD938 to 0x004E2230 of ovl_main. */
+/* LifeTraitPanel. Code from 0x4DD938 to 0x4DEF20 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

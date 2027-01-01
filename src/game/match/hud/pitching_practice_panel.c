@@ -1,4 +1,4 @@
-/* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
+/* PitchingPracticePanel, SceneObject and Hud. Code from 0x94198 to 0x95570 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

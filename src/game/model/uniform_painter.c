@@ -1,4 +1,4 @@
-/* Functions from 0x001568C0 to 0x00158540 of ovl_main, found by decomp-toolkit. */
+/* UniformCanvas, UniformPaintNode and UniformPainter. Code from 0x1568C0 to 0x158E04 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "engine/scene/node.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x0000F7B8 to 0x0001F828 of ovl_main, found by decomp-toolkit. */
+/* FielderRoleMenu, RoleMenu and ListCursor. Code from 0x17D5C to 0x1A6E8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

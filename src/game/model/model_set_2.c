@@ -1,4 +1,4 @@
-/* Functions from 0x0017585C to 0x0017946C of ovl_main, found by decomp-toolkit. */
+/* ModelSet, SwingReach and PoseChange. Code from 0x176130 to 0x1795E8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/screen.h"

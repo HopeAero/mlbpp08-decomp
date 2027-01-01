@@ -1,4 +1,4 @@
-/* Functions of src/game/arrange/home_stadium_menu.c and src/game/arrange/home_stadium_menu_2.c that other files use. */
+/* Functions of src/game/arrange/team_flag.c and src/game/arrange/home_stadium_menu_2.c that other files use. */
 #ifndef GAME_ARRANGE_HOME_STADIUM_MENU_H
 #define GAME_ARRANGE_HOME_STADIUM_MENU_H
 

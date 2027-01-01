@@ -1,4 +1,4 @@
-/* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
+/* ProfileRecordsMenu and ProfilePitcherRecordMenu. Code from 0x51EFF0 to 0x51FA18 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/profile/types.h"

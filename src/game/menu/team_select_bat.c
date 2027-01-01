@@ -1,4 +1,4 @@
-/* Functions from 0x0022B4A8 to 0x00236BB4 of ovl_main, found by decomp-toolkit. */
+/* TeamSelectBat. Code from 0x22BE8C to 0x22CF0C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

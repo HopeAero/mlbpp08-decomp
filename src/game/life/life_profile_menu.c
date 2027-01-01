@@ -1,4 +1,4 @@
-/* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
+/* LifeProfileMenu, LifeGoalsMenu and LifeProfileSheetHolder. Code from 0x438388 to 0x439CE4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

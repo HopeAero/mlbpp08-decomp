@@ -1,4 +1,4 @@
-/* Functions of src/game/league/league_info_menus.c that other files use. */
+/* Functions of src/game/league/league_info_menu.c and src/game/league/league_injury_screen.c that other files use. */
 #ifndef GAME_LEAGUE_LEAGUE_INFO_MENUS_H
 #define GAME_LEAGUE_LEAGUE_INFO_MENUS_H
 

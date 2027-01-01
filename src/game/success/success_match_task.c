@@ -1,4 +1,4 @@
-/* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
+/* SuccessMatchTask and MatchTask. Code from 0x773B00 to 0x77499C of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/screen.h"

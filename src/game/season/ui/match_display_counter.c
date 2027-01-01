@@ -1,4 +1,4 @@
-/* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
+/* MatchDisplayCounter and NumberSpinner. Code from 0x57B474 to 0x57B64C of ovl_main. */
 #include "common.h"
 #include "game/season/ui/types.h"
 #include "engine/memory.h"

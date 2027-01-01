@@ -1,4 +1,4 @@
-/* Functions from 0x003DC5C8 to 0x003DD024 of ovl_main. */
+/* Defense, Ball and Runner. Code from 0x3DC5C8 to 0x3DD024 of ovl_main. */
 #include "common.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
+/* BatterGradeRow. Code from 0xED90 to 0xF0F4 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "engine/file/surf_builder.h"
