@@ -146,10 +146,10 @@ void LifeTalkCall_SetContact(void *arg0_) {
 #pragma cplusplus on
 #pragma opt_lifetimes off
 #pragma function_align 4
-static const u16 itemText1[5] = { 0xE5, 0x10A, 0x103, 0x109, 0xFFFF };
-static const u16 itemText2[5] = { 0xE5, 0x10A, 0x103, 0x109, 0xFFFF };
-static const u16 itemText3[5] = { 0xE5, 0x10A, 0x103, 0x109, 0xFFFF };
-static const u16 itemText4[5] = { 0xE5, 0x10A, 0x103, 0x109, 0xFFFF };
+static const u16 itemText1[5] = { 0xE5, 0x10A, 0x103, 0x109, 0xFFFF }; /* John */
+static const u16 itemText2[5] = { 0xE5, 0x10A, 0x103, 0x109, 0xFFFF }; /* John */
+static const u16 itemText3[5] = { 0xE5, 0x10A, 0x103, 0x109, 0xFFFF }; /* John */
+static const u16 itemText4[5] = { 0xE5, 0x10A, 0x103, 0x109, 0xFFFF }; /* John */
 /* Does what the lines of a talk ask: sponsor gear, roles with the coach, massages, donations of time and friends'
    teaching. */
 extern "C" void LifeTalkCall_RunFriends(void *arg0) {

@@ -921,7 +921,7 @@ static const s32 s_6083A0_t1[18] = { 4, 3, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
 static const s32 s_6083A0_t2[18] = { 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1 };
 static const s32 s_6084B8_t0[28] = { 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 13, 13, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 0, 0 };
 static const s32 s_6084B8_t1[28] = { 4, 3, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 3, 4, 0, 0 };
-static const s32 s_6084B8_t2[28] = { 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0 };
+static const s32 s_6084B8_t2[28] = { 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0 }; /*  ef f ef f ef */
 /* Places the rounds between teams of the same division in their weeks. */
 void ScheduleMaker_PlaceDivision(u8 *arg0, s32 *arg1) {
     s32 tmp[2];

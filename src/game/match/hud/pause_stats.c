@@ -492,7 +492,7 @@ extern "C" void FormIcon_SetPlaying(void *, s32);
 extern "C" void *Match_GetRules(void);
 extern "C" void ButtonPicture_SetButton(void *, s32, s32);
 struct Colors_BD804 { u16 v[6]; };
-__declspec(section ".rodata") static Colors_BD804 nameColors_BD804 = { { 0xDF, 0xF0, 0xE8, 0xE8, 0xF4, 0xFFFF } };
+__declspec(section ".rodata") static Colors_BD804 nameColors_BD804 = { { /* DUMMY */ 0xDF, 0xF0, 0xE8, 0xE8, 0xF4, 0xFFFF } };
 #pragma push
 #pragma legacy_struct_alignment on
 #pragma opt_propagation off

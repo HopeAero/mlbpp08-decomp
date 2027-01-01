@@ -266,7 +266,7 @@ const f32 lbl_1_rodata_230B0[4] = { 100.0f, 400.0f, 10.0f, 200.0f };
 /* the digits 0 to 9 and the minus sign of the game's font */
 __declspec(section ".rodata") static Digits281F68 digitCodes_230C0 = { { 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 0xFFFF } };
 __declspec(section ".rodata") static Sign281F68 minusCodes_230D8 = { { 27, 0xFFFF } };
-const u8 lbl_1_rodata_230DC[28] = {
+const u8 lbl_1_rodata_230DC[28] = { /* It is not set */
     0, 228, 1, 15, 0, 0, 1, 4, 1, 14, 0, 0, 1, 9, 1, 10, 1, 15, 0, 0, 1, 14, 1, 0, 1, 15, 255, 255
 };
 const u8 lbl_1_rodata_230F8[4] = { 255, 255, 0, 0 };

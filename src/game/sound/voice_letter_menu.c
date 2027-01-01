@@ -336,9 +336,9 @@ extern "C" void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 
 #pragma optimize_for_size reset
 
-const u16 letterRow0[10] = { 0xDC, 0xDD, 0xDE, 0xDF, 0xE0, 0xE1, 0xE2, 0xE3, 0xE4, 0xFFFF };
-static const u16 letterRow1[10] = { 0xE5, 0xE6, 0xE7, 0xE8, 0xE9, 0xEA, 0xEB, 0xEC, 0xED, 0xFFFF };
-static const u16 letterRow2[10] = { 0xEE, 0xEF, 0xF0, 0xF1, 0xF2, 0xF3, 0xF4, 0xF5, 0, 0xFFFF };
+const u16 letterRow0[10] = { 0xDC, 0xDD, 0xDE, 0xDF, 0xE0, 0xE1, 0xE2, 0xE3, 0xE4, 0xFFFF }; /* ABCDEFGHI */
+static const u16 letterRow1[10] = { 0xE5, 0xE6, 0xE7, 0xE8, 0xE9, 0xEA, 0xEB, 0xEC, 0xED, 0xFFFF }; /* JKLMNOPQR */
+static const u16 letterRow2[10] = { 0xEE, 0xEF, 0xF0, 0xF1, 0xF2, 0xF3, 0xF4, 0xF5, 0, 0xFFFF }; /* STUVWXYZ */
 const s8 keyIndex2722[3][9] = { { 0, 1, 2, 3, 4, 5, 6, 7, 8 }, { 9, 10, 11, 12, 13, 14, 15, 16, 17 }, { 18, 19, 20, 21, 22, 23, 24, 25, -1 } };
 const u16 noText2722[2] = { 0, 0xFFFF };
 s32 sheetTexA = 0x40027A14;
@@ -939,7 +939,7 @@ typedef struct { f32 x, y, z, w; } V273C38 __attribute__((aligned(16)));
 typedef struct { u16 v[8]; } T273C38;
 struct S273C38 { u8 pad[0x2ee0]; O273C38 *o[5]; };
 extern "C" const s32 lbl_1_rodata_14CE8;
-__declspec(section ".rodata") static T273C38 lbl_1_rodata_22088 = { { 0xE9, 0xEA, 0, 0xDF, 0xDC, 0xEF, 0xDC, 0xFFFF } };
+__declspec(section ".rodata") static T273C38 lbl_1_rodata_22088 = { { /* NO DATA */ 0xE9, 0xEA, 0, 0xDF, 0xDC, 0xEF, 0xDC, 0xFFFF } };
 #pragma legacy_struct_alignment on
 #pragma push
 #pragma dont_inline off

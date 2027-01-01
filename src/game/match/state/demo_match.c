@@ -357,7 +357,7 @@ extern "C" void Screen_WaitFiles(void *);
 extern "C" void fn_1_715698(Title_7150A0 *self);
 extern "C" void fn_1_715C84(Title_7150A0 *self);
 extern "C" void fn_1_715D44(u8 *arg0);
-u16 titleMessage_715DE0[130] = {
+u16 titleMessage_715DE0[130] = { /* If you prefer using the Nintendo GameCube Controller,\nplease connect it to the Wii console while this screen\nis being displayed. */
     228, 257, 0, 276, 266, 272, 0, 267, 269, 256, 257, 256, 269, 0, 272, 270, 260, 265, 258, 0, 271, 259, 256, 0,
     233, 260, 265, 271, 256, 265, 255, 266, 0, 226, 252, 264, 256, 222, 272, 253, 256, 0, 222, 266, 265, 271, 269,
     266, 263, 263, 256, 269, 3, 8190, 267, 263, 256, 252, 270, 256, 0, 254, 266, 265, 265, 256, 254, 271, 0, 260,

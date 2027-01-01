@@ -448,7 +448,7 @@ extern "C" void *ScreenBase_Create(void *);
 extern "C" void __construct_array(void *, void *, void *, s32, s32);
 extern "C" void *lbl_1_data_6DB10[];
 /* a line of the window that asks for a number */
-const u16 numberText_27A51C[17] = { 0xF4, 0xE0, 0xEE, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xE9, 0xEA, 0xFFFF };
+const u16 numberText_27A51C[17] = { 0xF4, 0xE0, 0xEE, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xE9, 0xEA, 0xFFFF }; /* YES  NO */
 /* the picture file of the window edges */
 const s32 edgeFile_27A51C[2] = { FILE_env_common, 0 };
 extern s32 marginY_27A51C;
@@ -1306,8 +1306,8 @@ extern "C" void Popup_DrawProgress(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma opt_propagation reset
-__declspec(section ".rodata") static Tab27BD58 from_27BD58_22FF4 = { { 0xDC, 0, 0xDD, 0x110, 0x10F, 0x10F, 0x10A, 0x109, 0xFFFF } };
-__declspec(section ".rodata") static Tab27BD58 lbl_1_rodata_23008 = { { 0xFC, 0, 0xDD, 0x110, 0x10F, 0x10F, 0x10A, 0x109, 0xFFFF } };
+__declspec(section ".rodata") static Tab27BD58 from_27BD58_22FF4 = { { /* A Button */ 0xDC, 0, 0xDD, 0x110, 0x10F, 0x10F, 0x10A, 0x109, 0xFFFF } };
+__declspec(section ".rodata") static Tab27BD58 lbl_1_rodata_23008 = { { /* a Button */ 0xFC, 0, 0xDD, 0x110, 0x10F, 0x10F, 0x10A, 0x109, 0xFFFF } };
 #pragma legacy_struct_alignment on
 #pragma dont_inline off
 static inline s32 ncmp27BD58(u16 *a, u16 *b, s32 n) {
@@ -1364,8 +1364,8 @@ static inline s32 len27BF88(const u16 *s) {
     }
     return n;
 }
-__declspec(section ".rodata") static Table27BF88_1 lbl_1_rodata_2301C = { { 0x00f2,0x0104,0x0104,0x0000,0x00ed,0x0100,0x0108,0x010a,0x010f,0x0100,0x0000,0x00cc,0x00eb,0xffff } };
-__declspec(section ".rodata") static Table27BF88_2 lbl_1_rodata_23038 = { { 0x00f2,0x0104,0x0104,0x0000,0x00ed,0x0100,0x0108,0x010a,0x010f,0x0100,0x0000,0x00cd,0x00eb,0xffff } };
+__declspec(section ".rodata") static Table27BF88_1 lbl_1_rodata_2301C = { { /* Wii Remote 1P */ 0x00f2,0x0104,0x0104,0x0000,0x00ed,0x0100,0x0108,0x010a,0x010f,0x0100,0x0000,0x00cc,0x00eb,0xffff } };
+__declspec(section ".rodata") static Table27BF88_2 lbl_1_rodata_23038 = { { /* Wii Remote 2P */ 0x00f2,0x0104,0x0104,0x0000,0x00ed,0x0100,0x0108,0x010a,0x010f,0x0100,0x0000,0x00cd,0x00eb,0xffff } };
 /* seven numbers that no function of the file reads */
 const f32 lbl_1_rodata_23054[7] = { -26.0f, 56.0f, 0.5f, 0.5f, 210.0f, 32.0f, 0.0f };
 #pragma legacy_struct_alignment on

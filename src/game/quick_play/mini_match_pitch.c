@@ -589,8 +589,8 @@ typedef struct { s32 at; } P282FD8;
 __declspec(section ".rodata") static P282FD8 firstPicture282FD8 = { 0x40099034 };
 __declspec(section ".rodata") static P282FD8 secondPicture282FD8 = { 0x4009907C };
 typedef struct { u16 v[3]; } X282FD8;
-__declspec(section ".rodata") static W282FD8 lbl_1_rodata_23138 = { { 0xF4, 0xE0, 0xEE, 0xFFFF } };
-__declspec(section ".rodata") static X282FD8 lbl_1_rodata_23140 = { { 0xE9, 0xEA, 0xFFFF } };
+__declspec(section ".rodata") static W282FD8 lbl_1_rodata_23138 = { { /* YES */ 0xF4, 0xE0, 0xEE, 0xFFFF } };
+__declspec(section ".rodata") static X282FD8 lbl_1_rodata_23140 = { { /* NO */ 0xE9, 0xEA, 0xFFFF } };
 struct WB282FD8 { W282FD8 w; WB282FD8(const W282FD8 &o) : w(o) {} } __attribute__((aligned(8)));
 struct XB282FD8 { X282FD8 w; XB282FD8(const X282FD8 &o) : w(o) {} } __attribute__((aligned(8)));
 #pragma dont_inline off

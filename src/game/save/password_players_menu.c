@@ -591,7 +591,7 @@ extern "C" void PasswordPlayersMenu_Build(void *self_) {
     *(f32 *)(self + 0x1A064) = (f32)p[1] - *(f32 *)(self + 0x1A05C);
     Pane_SetY(self + 0x5350, -*(f32 *)(self + 0x1A064));
     {
-        T2CE080 t = { 0x00DF, 0x0110, 0x0108, 0x0108, 0x0114, 0xFFFF };
+        T2CE080 t = { 0x00DF, 0x0110, 0x0108, 0x0108, 0x0114, 0xFFFF }; /* Dummy */
         for (i = 0; i < 32; i++) {
             Pane_SetRoot(((W2CE080 *)self)->items[i] = PlayerPlate_New(self + 0x5350, 1), 0);
             Pane_SetX(((W2CE080 *)self)->items[i], *(f32 *)(self + 0x1A058) + (f32)(i % 4) * *(f32 *)(self + 0x1A060));

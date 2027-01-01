@@ -1567,12 +1567,12 @@ extern void Model_SetShadowDirection(void *, void *);
 extern void Node_Update(void *);
 extern const u8 lbl_1_rodata_26660[68];
 extern const u8 lbl_1_rodata_266A4[60];
-const u8 lbl_1_rodata_26660[68] = {
+const u8 lbl_1_rodata_26660[68] = { /* Do you want to delete the record? */
     0, 223, 1, 10, 0, 0, 1, 20, 1, 10, 1, 16, 0, 0, 1, 18, 0, 252, 1, 9, 1, 15, 0, 0, 1, 15, 1, 10, 0, 0, 0, 255, 1,
     0, 1, 7, 1, 0, 1, 15, 1, 0, 0, 0, 1, 15, 1, 3, 1, 0, 0, 0, 1, 13, 1, 0, 0, 254, 1, 10, 1, 13, 0, 255, 0, 8, 255,
     255
 };
-const u8 lbl_1_rodata_266A4[60] = {
+const u8 lbl_1_rodata_266A4[60] = { /* Save changes to Main Data? */
     0, 238, 0, 252, 1, 17, 1, 0, 0, 0, 0, 254, 1, 3, 0, 252, 1, 9, 1, 2, 1, 0, 1, 14, 0, 0, 1, 15, 1, 10, 0, 0, 0,
     232, 0, 252, 1, 4, 1, 9, 0, 0, 0, 223, 0, 252, 1, 15, 0, 252, 0, 8, 255, 255, 0, 0, 0, 0, 0, 0
 };

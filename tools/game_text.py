@@ -59,11 +59,15 @@ def encode(text):
 
 def find(source):
     """the lists of numbers of a source file that are texts"""
+    source = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m[0]), source, flags=re.S)  # without the comments
     for m in re.finditer(r"\{([\s0-9A-Fa-fxX,]{5,})\}", source):
         words = m[1].replace(",", " ").split()
         if len(words) < 2 or not all(re.fullmatch(r"0[xX][0-9A-Fa-f]+|\d+", x) for x in words):
             continue
         numbers = [int(x, 0) if x[:1] != "0" or x[1:2] in ("x", "X") else 0 for x in words]
+        high = numbers[::2]
+        if len(numbers) % 2 == 0 and any(high) and max(numbers) < 256 and set(high) <= {0, 1, 0x1F, 0x20, 0x21, 0xD0, 0xFF}:
+            numbers = [a * 256 + b for a, b in zip(high, numbers[1::2])]  # a list of bytes: two for each letter
         letters = [n & 0x1FFF for n in numbers if n not in (0, NEW_LINE, END)]
         latin = [n for n in letters if 0xCB <= n <= 0x115]
         signs = [n for n in letters if n < 0x5E]

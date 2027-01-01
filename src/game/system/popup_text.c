@@ -1185,7 +1185,7 @@ void* Popup_GetLineSource(s32 arg0) {
 }
 #pragma function_align 4
 #pragma dont_inline off
-__declspec(section ".rodata") static Word27903C lbl_1_rodata_22E30 = { { 238, 231, 234, 239, 0xFFFF } };
+__declspec(section ".rodata") static Word27903C lbl_1_rodata_22E30 = { { /* SLOT */ 238, 231, 234, 239, 0xFFFF } };
 __declspec(section ".rodata") static Forms27903C forms27903C_22E3C = { { 220, 221 } };
 /* compares n codes of two 16-bit texts */
 static inline s32 textCompare27903C(const u16 *a, const u16 *b, s32 n) {

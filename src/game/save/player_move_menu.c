@@ -778,7 +778,7 @@ void PlayerMoveMenu_Build(void *arg0) {
 }
 typedef struct { u16 text[75]; } Message2D2E90;
 /* Message shown when the other list has nobody to move. */
-__declspec(section ".rodata") static Message2D2E90 lbl_1_rodata_25288 = { {
+__declspec(section ".rodata") static Message2D2E90 lbl_1_rodata_25288 = { { /* No players registered on \nSending/Receiving List.\nPlayer cannot be sent. */
     0x00E9, 0x010A, 0x0000, 0x010B, 0x0107, 0x00FC, 0x0114, 0x0100, 0x010D, 0x010E,
     0x0000, 0x010D, 0x0100, 0x0102, 0x0104, 0x010E, 0x010F, 0x0100, 0x010D, 0x0100,
     0x00FF, 0x0000, 0x010A, 0x0109, 0x0000, 0x1FFE, 0x00EE, 0x0100, 0x0109, 0x00FF,

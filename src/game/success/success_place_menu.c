@@ -46,40 +46,40 @@ extern void *Picture_AddFromImage(void *, void *, s16 *);
 
 #include "item_data.h"
 /* the texts of the places */
-const u16 lbl_1_rodata_1A188[20] = {
+const u16 lbl_1_rodata_1A188[20] = { /* Visit Bison's shop. */
     241, 260, 270, 260, 271, 0, 221, 260, 270, 266, 265, 38, 270, 0, 270, 259, 266, 267, 4, 65535
 };
-const u16 lbl_1_rodata_1A1B0[20] = {
+const u16 lbl_1_rodata_1A1B0[20] = { /* Go to the Hospital. */
     226, 266, 0, 271, 266, 0, 271, 259, 256, 0, 227, 266, 270, 267, 260, 271, 252, 263, 4, 65535
 };
-const u16 lbl_1_rodata_1A1D8[24] = {
+const u16 lbl_1_rodata_1A1D8[24] = { /* Stop by the steakhouse. */
     238, 271, 266, 267, 0, 253, 276, 0, 271, 259, 256, 0, 270, 271, 256, 252, 262, 259, 266, 272, 270, 256, 4, 65535
 };
-const u16 lbl_1_rodata_1A208[28] = {
+const u16 lbl_1_rodata_1A208[28] = { /* Drop by the hotdog shop. */
     223, 269, 266, 267, 0, 253, 276, 0, 271, 259, 256, 0, 259, 266, 271, 255, 266, 258, 0, 270, 259, 266, 267, 4,
     65535, 0, 0, 0
 };
-const u16 lbl_1_rodata_1A240[28] = {
+const u16 lbl_1_rodata_1A240[28] = { /* Head out to the restaurant. */
     227, 256, 252, 255, 0, 266, 272, 271, 0, 271, 266, 0, 271, 259, 256, 0, 269, 256, 270, 271, 252, 272, 269, 252,
     265, 271, 4, 65535
 };
-const u16 lbl_1_rodata_1A278[16] = { 227, 260, 271, 0, 271, 259, 256, 0, 267, 252, 269, 262, 4, 65535, 0, 0 };
-const u16 lbl_1_rodata_1A298[20] = {
+const u16 lbl_1_rodata_1A278[16] = { 227, 260, 271, 0, 271, 259, 256, 0, 267, 252, 269, 262, 4, 65535, 0, 0 }; /* Hit the park. */
+const u16 lbl_1_rodata_1A298[20] = { /* Check out the lake. */
     222, 259, 256, 254, 262, 0, 266, 272, 271, 0, 271, 259, 256, 0, 263, 252, 262, 256, 4, 65535
 };
-const u16 lbl_1_rodata_1A2C0[22] = {
+const u16 lbl_1_rodata_1A2C0[22] = { /* Visit the mountains. */
     241, 260, 270, 260, 271, 0, 271, 259, 256, 0, 264, 266, 272, 265, 271, 252, 260, 265, 270, 4, 65535, 0
 };
-const u16 lbl_1_rodata_1A2EC[22] = {
+const u16 lbl_1_rodata_1A2EC[22] = { /* Go to a Lookout area. */
     226, 266, 0, 271, 266, 0, 252, 0, 231, 266, 266, 262, 266, 272, 271, 0, 252, 269, 256, 252, 4, 65535
 };
-const u16 lbl_1_rodata_1A318[20] = {
+const u16 lbl_1_rodata_1A318[20] = { /* Stroll into town. */
     238, 271, 269, 266, 263, 263, 0, 260, 265, 271, 266, 0, 271, 266, 274, 265, 4, 65535, 0, 0
 };
-const u16 lbl_1_rodata_1A340[20] = {
+const u16 lbl_1_rodata_1A340[20] = { /* Check out vicinage. */
     222, 259, 256, 254, 262, 0, 266, 272, 271, 0, 273, 260, 254, 260, 265, 252, 258, 256, 4, 65535
 };
-const u16 lbl_1_rodata_1A368[28] = {
+const u16 lbl_1_rodata_1A368[28] = { /* Pop into the shopping mall. */
     235, 266, 267, 0, 260, 265, 271, 266, 0, 271, 259, 256, 0, 270, 259, 266, 267, 267, 260, 265, 258, 0, 264, 252,
     263, 263, 4, 65535
 };

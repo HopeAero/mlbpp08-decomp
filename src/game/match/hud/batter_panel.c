@@ -803,7 +803,7 @@ extern "C" void BatterPanel_Build(void *arg0) {
     pos = Layout_GetPlace(FILE_env_game, 0x40006580);
     Pane_SetPosXY(self->order, pos[0], pos[1]);
     NumberText_SetValue(self->order, 1, 1, 0);
-    u16 letters[6] = { 0xDF, 0xF0, 0xE8, 0xE8, 0xF4, 0xFFFF };
+    u16 letters[6] = { 0xDF, 0xF0, 0xE8, 0xE8, 0xF4, 0xFFFF }; /* DUMMY */
     self->name = (Part_8AD48 *)PlayerPlate_New(&self->nameNode, 1);
     Pane_SetRoot(self->name, 0);
     self->name->setText(letters, 7, 6);
