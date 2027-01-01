@@ -40,6 +40,7 @@ engine/gfx/texture_scroll.c
 engine/math/buttons.c
 engine/math/math_2.c
 engine/math/mtx.c
+engine/math/mtx_init.c
 engine/math/skin.c
 engine/math/vec.c
 engine/model/default_render.c
@@ -106,6 +107,7 @@ game/anim/motion.c
 game/anim/pitcher_anim.c
 game/anim/skeleton.c
 game/anim/umpire_anim_and_dressing.c
+game/anim/umpire_anim_and_dressing_2.c
 game/arrange/arrange_roster.c
 game/arrange/arrange_search_mode.c
 game/arrange/arrange_teams_menu_2.c
@@ -194,6 +196,7 @@ game/life/life_growth_extra.c
 game/life/life_history_menu.c
 game/life/life_item.c
 game/life/life_items_menu_init.c
+game/life/life_keep_career_menu.c
 game/life/life_marriage_menu.c
 game/life/life_match_exp.c
 game/life/life_match_panel.c
@@ -250,6 +253,7 @@ game/life/life_stats_panel.c
 game/life/life_store_panel.c
 game/life/life_store_panel_2.c
 game/life/life_store_panel_3.c
+game/life/life_talk_call_1.c
 game/life/life_talk_call_2.c
 game/life/life_talk_day.c
 game/life/life_talk_free_day.c
@@ -289,6 +293,7 @@ game/match/at_bat/strike_zone.c
 game/match/batting_box_score_2.c
 game/match/celebration.c
 game/match/celebration_cast.c
+game/match/celebration_cast_2.c
 game/match/cpu_sub.c
 game/match/cpu_sub_2.c
 game/match/cpu_sub_fielders.c
@@ -374,6 +379,7 @@ game/match/scene_party.c
 game/match/side_change_camera.c
 game/match/side_change_scene.c
 game/match/state/demo_match.c
+game/match/state/exhibition_match_state.c
 game/match/walked_in_run_scene.c
 game/menu/ability_plate.c
 game/menu/ability_plate_2.c
@@ -401,6 +407,8 @@ game/menu/shop_cart_3.c
 game/menu/shop_item_rows.c
 game/menu/team_grid.c
 game/menu/team_select_figure.c
+game/mii/mii.c
+game/mii/mii_2.c
 game/mii/mii_team.c
 game/model/field_model.c
 game/model/model.c
@@ -435,7 +443,6 @@ game/quick_play/quick_life_turn.c
 game/quick_play/quick_pause_detail.c
 game/quick_play/quick_pause_detail_init.c
 game/quick_play/quick_pause_menu.c
-game/quick_play/quick_pause_menu_init.c
 game/quick_play/quick_play.c
 game/quick_play/quick_play_screen.c
 game/quick_play/quick_turn_menu.c
@@ -499,6 +506,7 @@ game/season/menu/season_intro_2.c
 game/season/menu/season_leaders_menu.c
 game/season/menu/season_match_points_menu.c
 game/season/menu/season_own_part_player_list.c
+game/season/menu/season_player_edit.c
 game/season/menu/season_player_edit_select_menu.c
 game/season/menu/season_roster_move_menu.c
 game/season/menu/season_roster_news_menu.c
@@ -520,6 +528,7 @@ game/season/menu/trade_proposal_menu.c
 game/season/menu/trade_team_menu.c
 game/season/menu/weekly_awards_menu.c
 game/season/menu/year_stats_menu.c
+game/season/message_queue.c
 game/season/performance_score.c
 game/season/player_pool_shared.c
 game/season/player_search.c
@@ -531,6 +540,8 @@ game/season/schedule_maker.c
 game/season/script.c
 game/season/search_session_and_feats.c
 game/season/season_dates.c
+game/season/season_match_bonus.c
+game/season/season_match_bonus_3.c
 game/season/season_match_bonus_init.c
 game/season/season_mode_task.c
 game/season/season_mode_tools.c
@@ -578,6 +589,7 @@ game/season/ui/search_choice_list_constants.c
 game/season/ui/search_filter_view.c
 game/season/ui/search_range_list_constants.c
 game/season/ui/season_advance_button.c
+game/season/ui/season_animated_picture.c
 game/season/ui/season_animated_picture_2.c
 game/season/ui/season_character.c
 game/season/ui/season_character_3.c
@@ -590,6 +602,7 @@ game/season/ui/season_picture.c
 game/season/ui/season_picture_2.c
 game/season/ui/season_picture_2_2.c
 game/season/ui/season_picture_3.c
+game/season/ui/season_picture_5.c
 game/season/ui/season_picture_6.c
 game/season/ui/season_picture_7.c
 game/season/ui/season_picture_init.c
@@ -681,6 +694,7 @@ game/success/success_place_menu_2.c
 game/success/success_place_steps.c
 game/success/success_place_steps_2.c
 game/success/success_settings.c
+game/success/success_shop.c
 game/success/success_stage.c
 game/success/success_state_init.c
 game/success/training_cards.c
@@ -723,6 +737,7 @@ game/unsorted/text_000328C0.c
 game/unsorted/text_000362B8.c
 game/unsorted/text_0003ABC8.c
 game/unsorted/text_00041234.c
+game/unsorted/text_00048D90.c
 game/unsorted/text_000578B8.c
 game/unsorted/text_000D967C.c
 game/unsorted/text_000EBA14.c
@@ -732,7 +747,6 @@ game/unsorted/text_000F672C.c
 game/unsorted/text_000F97C4.c
 game/unsorted/text_000FC944.c
 game/unsorted/text_001A1B5C.c
-game/unsorted/text_001A674C.c
 game/unsorted/text_001D7B94.c
 game/unsorted/text_0024FF18.c
 game/unsorted/text_00251EDC.c

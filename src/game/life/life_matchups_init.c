@@ -13,6 +13,7 @@ static u8 reg3[0x10], obj3[0xA0];
 struct R4BD2E4 { u8 d[0x10]; };
 struct O4BD2E4 { O4BD2E4(){} u8 d[0xA0]; };
 R4BD2E4 lbl_1_bss_1DCC8;
+
 static O4BD2E4 o0;
 static R4BD2E4 r1;
 static O4BD2E4 o1;
@@ -28,7 +29,7 @@ extern "C" void LifeMatchups_InitStatics(void) {
 }
 #pragma cplusplus reset
 
-u32 lbl_1_bss_1DCD8[44];
-u32 lbl_1_bss_1DD88[44];
-u32 lbl_1_bss_1DE38[44];
 u32 lbl_1_bss_1DEE8[42];
+u32 lbl_1_bss_1DE38[44];
+u32 lbl_1_bss_1DD88[44];
+u32 lbl_1_bss_1DCD8[44];

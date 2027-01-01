@@ -1210,7 +1210,7 @@ enum Batting514D30 { WAITS_514D30, BATS_514D30 };
 #define BOARD_514D30 ((Board51474C *)self)
 #pragma fp_contract off
 /* fills the board with the state of the match */
-extern "C" const f32 lbl_1_rodata_35F18;
+extern const f32 lbl_1_rodata_35F18[1];
 extern "C" void QuickPauseMenu_Open(void *self) {
     Vec51474C first, second;
     s32 i, side;
@@ -1238,7 +1238,7 @@ extern "C" void QuickPauseMenu_Open(void *self) {
     }
     Season_GetCalendar();
     if (Season_IsAllStarDay() != 0) {
-        SurfBuilder_AddGroupAt(BOARD_514D30->text, 0x344, sExtraText, first.x, first.y + lbl_1_rodata_35F18 * (second.y - first.y));
+        SurfBuilder_AddGroupAt(BOARD_514D30->text, 0x344, sExtraText, first.x, first.y + (*(f32 *)lbl_1_rodata_35F18) * (second.y - first.y));
     }
     Picture_SetData(BOARD_514D30->image, (void *)SurfBuilder_Build(BOARD_514D30->text, 1));
     if (Match_GetBattingSide()) {
@@ -1283,3 +1283,17 @@ void *lbl_1_data_144300[8] = {
     0, 0, (void *)QuickPauseMenu_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)QuickPauseMenu_Update, (void *)QuickPauseMenu_Release,
     (void *)QuickPauseMenu_Build
 };
+
+// Code of ovl_main that had no source file yet: decompdecomp gave it this one.
+// split_file divides it into the game's real files (file_status shows its range).
+
+extern const f32 lbl_1_rodata_35F20[2];
+void Math_SetPoint(void *, f32, f32);
+const f32 lbl_1_rodata_35F18[1] = { 6.0f };
+
+void QuickPauseMenu_InitStatics(void) {
+    Math_SetPoint(((u8 *)&lbl_1_bss_1E750), 76.0f, lbl_1_rodata_35F20[0]);
+}
+__declspec(section ".ctors") static void (*const fn_1_51515C_ctor)(void) = QuickPauseMenu_InitStatics;
+
+const f32 lbl_1_rodata_35F20[2] = { 26.0f, 0.0f };

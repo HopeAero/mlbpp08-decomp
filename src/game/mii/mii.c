@@ -849,11 +849,11 @@ void MiiSlot_MakeColors(void *p);
 const f32 lbl_1_rodata_E370 = 0.0f;
 const f32 lbl_1_rodata_E374 = 1.0f;
 
-void *gMiiManager[1];
-s8 lbl_1_bss_81D4;
-s8 lbl_1_bss_81D5;
-u32 lbl_1_bss_81D8[4];
-u32 lbl_1_bss_81E8[4];
+extern void *gMiiManager[1];
+extern s8 lbl_1_bss_81D4;
+extern s8 lbl_1_bss_81D5;
+extern u32 lbl_1_bss_81D8[4];
+extern u32 lbl_1_bss_81E8[4];
 
 extern void Node3D_Draw(void *);
 extern void Node3D_Update(void *);
@@ -873,3 +873,10 @@ void *lbl_1_data_15CB0[16] = {
     0
 };
 
+/* The compiler places these in the opposite order. */
+
+u32 lbl_1_bss_81E8[4];
+u32 lbl_1_bss_81D8[4];
+s8 lbl_1_bss_81D5;
+s8 lbl_1_bss_81D4;
+void *gMiiManager[1];

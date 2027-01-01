@@ -670,6 +670,7 @@ static PmfEF s2_30C108 = { 0, -1, (void (*)())fn_1_30D464 };
 extern s8 lbl_1_bss_11FC8;
 #pragma push
 #pragma use_lmw_stmw on
+s8 lbl_1_bss_11FC8;
 /* Runs the steps around a match: loading, playing and leaving. */
 void ExhibitionMatchState_RunScreen(void *p) {
     u8 *arg0 = (u8 *)p;
@@ -722,6 +723,7 @@ static PmfEF s5_30C208 = { 0, -1, (void (*)())ExhibitionMatchState_RunPlay };
 extern s8 lbl_1_bss_11FC9;
 #pragma push
 #pragma use_lmw_stmw on
+s8 lbl_1_bss_11FC9;
 /* Runs an exhibition match while it is seen in the field. */
 extern "C" void ExhibitionMatchState_RunField(u8 *arg0) {
     if (lbl_1_bss_11FC9 == 0) {
@@ -776,6 +778,7 @@ static PmfEF s10_30C358 = { 0, -1, (void (*)())ExhibitionMatchState_RunSpareLoad
 extern s8 lbl_1_bss_11FCA;
 #pragma push
 #pragma use_lmw_stmw on
+s8 lbl_1_bss_11FCA;
 /* Loads what the field of an exhibition match needs, step by step. */
 extern "C" void ExhibitionMatchState_RunLoad(u8 *arg0) {
     if (lbl_1_bss_11FCA == 0) {
@@ -913,6 +916,7 @@ static PmfEF s6_30C7E8 = { 0, -1, (void (*)())ExhibitionMatchState_RunSpareLoad 
 extern s8 lbl_1_bss_11FCB;
 #pragma push
 #pragma use_lmw_stmw on
+s8 lbl_1_bss_11FCB;
 /* A second loading table for exhibitions; only its first step gets to run. */
 extern "C" void ExhibitionMatchState_RunSpareLoad(u8 *arg0) {
     if (lbl_1_bss_11FCB == 0) {
@@ -961,6 +965,7 @@ static PmfEF s1_30C964 = { 0, -1, (void (*)())ExhibitionMatchState_WaitFaces };
 static PmfEF s2_30C964 = { 0, -1, (void (*)())fn_1_30CACC };
 #pragma push
 #pragma use_lmw_stmw on
+s8 lbl_1_bss_11FCC;
 /* Loads the heads of everybody in an exhibition match and marks it as being played. */
 void ExhibitionMatchState_RunFaces(u8 *arg0) {
     if (lbl_1_bss_11FCC == 0) {
@@ -1019,6 +1024,7 @@ static Step16 s_30CAD0_dst[3] = {
 static Pmf12 s_30CAD0_src0 = { 0, -1, (void (*)())ExhibitionMatchState_StartIntro };
 static Pmf12 s_30CAD0_src1 = { 0, -1, (void (*)())ExhibitionMatchState_WaitIntro };
 static Pmf12 s_30CAD0_src2 = { 0, -1, (void (*)())fn_1_30CC24 };
+s8 lbl_1_bss_11FCD;
 /* Runs the scene that opens an exhibition match. */
 extern "C" void ExhibitionMatchState_RunIntro(u8 *arg0) {
     extern s8 lbl_1_bss_11FCD;
@@ -1120,6 +1126,7 @@ static V12D s_30CC28_src13 = { 0, -1, (s32)ExhibitionMatchState_StartPause };
 static V12D s_30CC28_src14 = { 0, -1, (s32)ExhibitionMatchState_WaitPause };
 static V12D s_30CC28_src15 = { 0, -1, (s32)ExhibitionMatchState_StartReplay };
 static V12D s_30CC28_src16 = { 0, -1, (s32)ExhibitionMatchState_WaitReplay };
+s8 lbl_1_bss_11FCE;
 /* Runs the game of an exhibition match: at-bats, change of sides, pause and end. */
 extern "C" void ExhibitionMatchState_RunPlay(u8 *arg0) {
     void *self = arg0;
@@ -2792,10 +2799,19 @@ u8 Lineup_GetFirstReliever(s32 i);
 const s32 lbl_1_rodata_25FB0[2] = { 0, 0 };
 const s32 lbl_1_rodata_25FB8[2] = { 1707, 0 };
 const f32 lbl_1_rodata_25FC0[2] = { 2.0f, 0.0f };
-s8 lbl_1_bss_11FC8;
-s8 lbl_1_bss_11FC9;
-s8 lbl_1_bss_11FCA;
-s8 lbl_1_bss_11FCB;
-s8 lbl_1_bss_11FCC;
-s8 lbl_1_bss_11FCD;
-s8 lbl_1_bss_11FCE;
+extern s8 lbl_1_bss_11FC8;
+extern s8 lbl_1_bss_11FC9;
+extern s8 lbl_1_bss_11FCA;
+extern s8 lbl_1_bss_11FCB;
+extern s8 lbl_1_bss_11FCC;
+extern s8 lbl_1_bss_11FCD;
+extern s8 lbl_1_bss_11FCE;
+
+/* The compiler places these in the opposite order. */
+
+
+
+
+
+
+

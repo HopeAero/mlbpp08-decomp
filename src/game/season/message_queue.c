@@ -559,6 +559,7 @@ s32 SpeechFileList_GetCount(void *arg0) {
 
 extern s32 lbl_1_bss_206E0[];
 #pragma cplusplus on
+s32 lbl_1_bss_206E0[2];
 extern "C" s32 *SpeechFileList_GetFront(void *arg0) {
     V5E8ED4 *node = *(V5E8ED4 **)((char *)arg0 + 0xC);
     if (node != (V5E8ED4 *)((char *)arg0 + 4)) {
@@ -1124,6 +1125,7 @@ void *SeasonMessageExtraList_InitBlock(void *arg0) {
 extern void *TalkLog_New(void *, void *, int, int);
 extern void *gTalkLog[];
 int QueuedMessage_GetKind(int *arg0);
+void * gTalkLog[2];
 void *TalkLog_GetOrCreate(void *arg0, void *arg1) {
     if (gTalkLog[0] != 0) {
         return gTalkLog[0];
@@ -1177,5 +1179,9 @@ s32 lbl_1_data_152B78[6] = { 0, 0, 0, 0, 0, 0 };
 #pragma explicit_zero_data reset
 void *lbl_1_data_152B90[3] = { 0, 0, (void *)SeasonMessage_DestroyDetails };
 void *lbl_1_data_152B9C[3] = { 0, 0, (void *)SeasonMessageExtraList_Destroy };
-s32 lbl_1_bss_206E0[2];
-void * gTalkLog[2];
+extern s32 lbl_1_bss_206E0[2];
+extern void * gTalkLog[2];
+
+/* The compiler places these in the opposite order. */
+
+

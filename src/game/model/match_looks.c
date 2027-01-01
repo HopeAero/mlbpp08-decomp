@@ -2402,14 +2402,27 @@ void *lbl_1_data_24AD8[8] = {
     0, 0, (void *)MatchLooks_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)MatchLooks_RunJob,
     (void *)fn_1_14E224, 0
 };
-void * gMatchLooks[1];
-s8 lbl_1_bss_838C;
-s8 lbl_1_bss_838D;
-s8 lbl_1_bss_838E;
-s8 lbl_1_bss_838F;
-s8 lbl_1_bss_8390;
-f32 lbl_1_bss_8398;
-f32 lbl_1_bss_839C;
-s32 gModelDetail;
-s8 lbl_1_bss_83A4;
+extern void * gMatchLooks[1];
+extern s8 lbl_1_bss_838C;
+extern s8 lbl_1_bss_838D;
+extern s8 lbl_1_bss_838E;
+extern s8 lbl_1_bss_838F;
+extern s8 lbl_1_bss_8390;
+extern f32 lbl_1_bss_8398;
+extern f32 lbl_1_bss_839C;
+extern s32 gModelDetail;
+extern s8 lbl_1_bss_83A4;
 u32 sQuad83A8[4];
+
+/* The compiler places these in the opposite order. */
+
+s8 lbl_1_bss_83A4;
+s32 gModelDetail;
+f32 lbl_1_bss_839C;
+f32 lbl_1_bss_8398;
+s8 lbl_1_bss_8390;
+s8 lbl_1_bss_838F;
+s8 lbl_1_bss_838E;
+s8 lbl_1_bss_838D;
+s8 lbl_1_bss_838C;
+void * gMatchLooks[1];
