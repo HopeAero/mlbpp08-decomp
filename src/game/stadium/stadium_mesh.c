@@ -45,7 +45,7 @@ struct FieldMesh {
     f32 wallHeight;       /* A0: metres; StadiumMesh_GetWallHeight */
     f32 upperFenceHeight; /* A4: top of surface 17 (upper part of the fence) */
     f32 lowerWallHeight;  /* A8: top of the other wall surfaces (3, 9) */
-    u8 specialHit;        /* AC: the ball touched surface 22 (only Texas adds it) */
+    u8 specialHit;        /* AC: the ball touched surface 22: the left wall of Fenway Park, but only the code of Texas asks for it */
 };
 struct FieldBall { f32 x, y, z, vx, vy, vz; u32 hits; };
 struct FieldFile { u8 pad0[0x10]; s32 nodes, order, points, faces; };

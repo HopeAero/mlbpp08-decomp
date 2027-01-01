@@ -467,10 +467,10 @@ void TurnerField_ChangeWind(u8 *arg0, s32 arg1) {
         ((MatchState *)gMatch)->wind = 0;
         ((MatchState *)gMatch)->windSpeed = 0;
         ((MatchState *)gMatch)->windFrom = 0;
-        ((MatchState *)gMatch)->unk13 = 0;
+        ((MatchState *)gMatch)->windStart = 0;
     } else {
         ((MatchState *)gMatch)->windFrom = 0;
-        ((MatchState *)gMatch)->unk13 = 0;
+        ((MatchState *)gMatch)->windStart = 0;
         if (arg1 != 0) {
             ((MatchState *)gMatch)->windSpeed = Random_GetBelow_8005F600(3) + 1;
         }

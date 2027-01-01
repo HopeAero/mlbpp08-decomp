@@ -657,7 +657,7 @@ void *StadiumTree_FindVisible(u32 *arg0, void *arg1_) {
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma function_align 4
-/* a tree of boxes: marks the entries of the leaves that the view touches */
+/* a tree of planes (StadiumNode): marks the entries of the leaves that the view touches */
 typedef struct { f32 v[4]; } Box71091C __attribute__((aligned(16)));
 void Stadium_MarkVisibleParts(void *, s32, s32);
 static inline void setBox71091C(Box71091C *b, f32 x, f32 y, f32 z, f32 w) {

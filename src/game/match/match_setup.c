@@ -963,18 +963,18 @@ void Match_RefreshPlace(void) {
     }
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
         if (*(u8 **)(p + 0x894) != 0) {
-            ((MatchState *)gMatch)->unkF = (*(u8 **)(p + 0x894))[0x1A];
+            ((MatchState *)gMatch)->homePark = (*(u8 **)(p + 0x894))[0x1A];
         } else {
-            ((MatchState *)gMatch)->unkF = Team_GetHomeStadium(((MatchState *)gMatch)->unkD);
+            ((MatchState *)gMatch)->homePark = Team_GetHomeStadium(((MatchState *)gMatch)->unkD);
         }
     } else if ((u8)(p[0] + 0xDF) <= 0x1F) {
         if (*(u8 **)(p + 0x894) != 0) {
-            ((MatchState *)gMatch)->unkF = (*(u8 **)(p + 0x894))[0x1A];
+            ((MatchState *)gMatch)->homePark = (*(u8 **)(p + 0x894))[0x1A];
         } else {
-            ((MatchState *)gMatch)->unkF = Team_GetHomeStadium(((MatchState *)gMatch)->unkD);
+            ((MatchState *)gMatch)->homePark = Team_GetHomeStadium(((MatchState *)gMatch)->unkD);
         }
     } else {
-        ((MatchState *)gMatch)->unkF = Team_GetHomeStadium(((MatchState *)gMatch)->unkD);
+        ((MatchState *)gMatch)->homePark = Team_GetHomeStadium(((MatchState *)gMatch)->unkD);
     }
 }
 

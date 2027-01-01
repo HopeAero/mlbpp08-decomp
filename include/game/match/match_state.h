@@ -35,11 +35,11 @@ typedef struct MatchState {
     u8 padC[0x1];
     /* 0000D */ u8 unkD;
     /* 0000E */ u8 unkE;
-    /* 0000F */ u8 unkF;
+    /* 0000F */ u8 homePark; /* stadium of the home team, which may not be the one of this match */
     u8 pad10[0x1];
     /* 00011 */ u8 wind;
     /* 00012 */ u8 windSpeed;
-    /* 00013 */ u8 unk13;
+    /* 00013 */ u8 windStart; /* where the wind came from when the match began */
     /* 00014 */ u8 windFrom;
     /* 00015 */ u8 unk15;
     /* 00016 */ u8 rain;

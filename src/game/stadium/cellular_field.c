@@ -196,7 +196,7 @@ extern "C" void CellularField_RunHomeRunShow(VC702330 *self, s32 arg1) {
    field. */
 s32 CellularField_GetHomeRunShow(void *arg0) {
     void *p;
-    if (Stadium_IsHomeTeamBatting(arg0) != 0 && gMatch->unkF == 6) {
+    if (Stadium_IsHomeTeamBatting(arg0) != 0 && gMatch->homePark == 6) {
         p = M2C_FIELD(arg0, void **, 0x6AC);
         if (p == 0 || M2C_FIELD(p, u8 *, 0x3CC) == 0) {
             return 7;

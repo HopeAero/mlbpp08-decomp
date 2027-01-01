@@ -66,10 +66,10 @@ void JacobsField_ChangeWind(u8 *arg0, s32 arg1) {
         gMatch->wind = 0;
         gMatch->windSpeed = 0;
         gMatch->windFrom = 0;
-        gMatch->unk13 = 0;
+        gMatch->windStart = 0;
     } else {
         gMatch->windFrom = 3;
-        gMatch->unk13 = 3;
+        gMatch->windStart = 3;
         if (arg1 != 0) {
             gMatch->windSpeed = Random_GetBelow_8005F600(3) + 1;
         }

@@ -343,10 +343,10 @@ void PetcoPark_ChangeWind(u8 *arg0, s32 arg1) {
         gMatch->wind = 0;
         gMatch->windSpeed = 0;
         gMatch->windFrom = 0;
-        gMatch->unk13 = 0;
+        gMatch->windStart = 0;
     } else {
         gMatch->windFrom = 2;
-        gMatch->unk13 = 2;
+        gMatch->windStart = 2;
         if (arg1 != 0) {
             gMatch->windSpeed = Random_GetBelow_8005F600(3) + 1;
         }
@@ -498,14 +498,14 @@ void SafecoField_ChangeWind(u8 *arg0, s32 arg1) {
         gMatch->wind = 0;
         gMatch->windSpeed = 0;
         gMatch->windFrom = 0;
-        gMatch->unk13 = 0;
+        gMatch->windStart = 0;
     } else {
         if (Random_GetBelow_8005F600(4) == 0) {
             gMatch->windFrom = 3;
-            gMatch->unk13 = 3;
+            gMatch->windStart = 3;
         } else {
             gMatch->windFrom = 2;
-            gMatch->unk13 = 2;
+            gMatch->windStart = 2;
         }
         if (arg1 != 0) {
             gMatch->windSpeed = Random_GetBelow_8005F600(3) + 1;
@@ -967,10 +967,10 @@ void AttPark_ChangeWind(u8 *arg0, s32 arg1) {
         gMatch->wind = 0;
         gMatch->windSpeed = 0;
         gMatch->windFrom = 0;
-        gMatch->unk13 = 0;
+        gMatch->windStart = 0;
     } else {
         gMatch->windFrom = 7;
-        gMatch->unk13 = 7;
+        gMatch->windStart = 7;
         if (arg1 != 0) {
             gMatch->windSpeed = Random_GetBelow_8005F600(3) + 2;
         }
