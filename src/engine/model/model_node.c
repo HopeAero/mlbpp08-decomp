@@ -10,44 +10,7 @@
 #include "engine/gfx/gfx.h"
 #include "engine/gfx/render_state.h"
 
-/* Model Node: 0x110 bytes. */
-typedef struct ModelNode {
-    /* 000 */ void *vtable;
-    u8 pad4[0xEC];
-    /* 0F0 */ s32 shape;
-    /* 0F4 */ s32 renderState;
-    /* 0F8 */ s32 render;
-    /* 0FC */ s32 textures;
-    /* 100 */ s32 surfaceLighting;
-    u8 pad104[0xC];
-} ModelNode;
-#pragma cplusplus on
-struct VObj800156C4 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-};
-class Unk800157E0Ref {
-public:
-    virtual void vf08();
-    int unk4;
-    int refs;
-};
-struct Unk800157E0Owner { char pad[0xF4]; Unk800157E0Ref *slot; };
-struct Owner800156E0 { char pad[0xF8]; Unk800157E0Ref *obj; char padFC[4]; s32 mode; };
-#pragma cplusplus reset
-#include "draw_passes.h"
+#include "engine/model/types.h"
 
 extern s32 gModelNodeType;
 int Node3D_QueryType(int, void *, int *);
@@ -74,111 +37,111 @@ int ModelNode_QueryType(int arg0, void *arg1, int *arg2) {
 }
 
 #pragma cplusplus on
-extern "C" void ModelNode_SetModel(VObj800156C4 *arg0, void *arg1_) {
-    s32 arg1 = (s32)arg1_;
-    ((ModelNode *)arg0)->shape = arg1;
-    arg0->vf3C();
+extern "C" void ModelNode_SetModel(ModelNode *arg0, void *arg1_) {
+    ModelData *arg1 = (ModelData *)arg1_;
+    arg0->model = arg1;
+    ((Node3DMethods *)arg0)->fillDefaults();
 }
 #pragma cplusplus reset
 s32 ModelNode_GetModel(void *arg0) {
-    return ((ModelNode *)arg0)->shape;
+    return (s32)((ModelNode *)arg0)->model;
 }
 
 #pragma cplusplus on
-extern "C" void ModelNode_SetShaderMode(Owner800156E0 *arg0, s32 arg1) {
+extern "C" void ModelNode_SetShaderMode(ModelNode *arg0, s32 arg1) {
     void **ToonShader_Create();
-    Unk800157E0Ref *value;
-    arg0->mode = arg1;
+    ModelShader *value;
+    arg0->shaderMode = arg1;
     if (arg1 == 2) {
-        value = (Unk800157E0Ref *)ToonShader_Create();
+        value = (ModelShader *)ToonShader_Create();
         if (value != 0) {
-            value->refs += 1;
+            value->refCount += 1;
         }
-        if (arg0->obj != 0) {
-            arg0->obj->vf08();
-            arg0->obj = 0;
+        if (arg0->shader != 0) {
+            arg0->shader->release();
+            arg0->shader = 0;
         }
-        arg0->obj = value;
+        arg0->shader = value;
         if (value != 0) {
-            value->vf08();
+            value->release();
         }
     } else {
-        value = (Unk800157E0Ref *)DefaultRender_Get();
+        value = (ModelShader *)DefaultRender_Get();
         if (value != 0) {
-            value->refs += 1;
+            value->refCount += 1;
         }
-        if (arg0->obj != 0) {
-            arg0->obj->vf08();
-            arg0->obj = 0;
+        if (arg0->shader != 0) {
+            arg0->shader->release();
+            arg0->shader = 0;
         }
-        arg0->obj = value;
+        arg0->shader = value;
         if (value != 0) {
-            value->vf08();
+            value->release();
         }
     }
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void ModelNode_SetRenderState(Unk800157E0Owner *arg0, Unk800157E0Ref *arg1) {
+extern "C" void ModelNode_SetRenderState(ModelNode *arg0, RefCounted *arg1) {
     if (arg1 != 0) {
-        arg1->refs += 1;
+        arg1->refCount += 1;
     }
-    if (arg0->slot != 0) {
-        arg0->slot->vf08();
-        arg0->slot = 0;
+    if (arg0->renderState != 0) {
+        arg0->renderState->release();
+        arg0->renderState = 0;
     }
-    arg0->slot = arg1;
+    arg0->renderState = arg1;
 }
 #pragma cplusplus reset
 s32 ModelNode_GetRenderState(void *arg0) {
-    return ((ModelNode *)arg0)->renderState;
+    return (s32)((ModelNode *)arg0)->renderState;
 }
 
 #pragma cplusplus on
-extern "C" void ModelNode_SetShader(void *arg0, VObj800156C4 *arg1) {
-    VObj800156C4 *old;
+extern "C" void ModelNode_SetShader(void *arg0, ModelShader *arg1) {
+    ModelShader *old;
     if (arg1 != 0) {
-        *(s32 *)((u8 *)arg1 + 8) += 1;
+        arg1->refCount += 1;
     }
-    old = *(VObj800156C4 **)((u8 *)arg0 + 0xF8);
+    old = ((ModelNode *)arg0)->shader;
     if (old != 0) {
-        old->vf08();
-        *(VObj800156C4 **)((u8 *)arg0 + 0xF8) = 0;
+        old->release();
+        ((ModelNode *)arg0)->shader = 0;
     }
-    *(VObj800156C4 **)((u8 *)arg0 + 0xF8) = arg1;
+    ((ModelNode *)arg0)->shader = arg1;
 }
-extern "C" void ModelNode_SetTextureSet(void *arg0, VObj800156C4 *arg1) {
-    VObj800156C4 *old;
+extern "C" void ModelNode_SetTextureSet(void *arg0, TextureSourceObject *arg1) {
+    TextureSourceObject *old;
     if (arg1 != 0) {
-        *(s32 *)((u8 *)arg1 + 8) += 1;
+        arg1->refCount += 1;
     }
-    old = *(VObj800156C4 **)((u8 *)arg0 + 0xFC);
+    old = ((ModelNode *)arg0)->textures;
     if (old != 0) {
-        old->vf08();
-        *(VObj800156C4 **)((u8 *)arg0 + 0xFC) = 0;
+        old->release();
+        ((ModelNode *)arg0)->textures = 0;
     }
-    *(VObj800156C4 **)((u8 *)arg0 + 0xFC) = arg1;
+    ((ModelNode *)arg0)->textures = arg1;
 }
 #pragma cplusplus reset
 s32 ModelNode_GetTextureSet(void *arg0) {
-    return ((ModelNode *)arg0)->textures;
+    return (s32)((ModelNode *)arg0)->textures;
 }
 
 extern void *Node3D_Init(void *);
-extern void *lbl_80146798[];
+extern void *gModelNodeVtable[];
 extern s32 gModelNodeCount;
 #pragma cplusplus on
-extern "C" void *ModelNode_Init(VObj800156C4 *arg0) {
+extern "C" void *ModelNode_Init(void *arg0) {
     Node3D_Init(arg0);
-    ((ModelNode *)arg0)->vtable = ((u8 *)lbl_80146798);
+    ((ModelNode *)arg0)->node.node.vtbl = gModelNodeVtable;
     gModelNodeCount++;
-    ((ModelNode *)arg0)->shape = 0;
-    ((ModelNode *)arg0)->surfaceLighting = 0;
+    ((ModelNode *)arg0)->model = 0;
+    ((ModelNode *)arg0)->shaderMode = 0;
     ((ModelNode *)arg0)->renderState = 0;
     ((ModelNode *)arg0)->textures = 0;
-    ((ModelNode *)arg0)->render = 0;
-    arg0->vf3C();
+    ((ModelNode *)arg0)->shader = 0;
+    ((Node3DMethods *)arg0)->fillDefaults();
     return arg0;
 }
 #pragma cplusplus reset
@@ -186,22 +149,22 @@ extern "C" void *ModelNode_Init(VObj800156C4 *arg0) {
 #pragma cplusplus on
 extern "C" void *Node3D_Destroy(void *, s32);
 extern "C" void *ModelNode_Destroy(void *arg0, s32 arg1) {
-    VObj800156C4 *p;
+    RefCounted *p;
     if (arg0 != 0) {
-        p = ((VObj800156C4 *)((ModelNode *)arg0)->textures);
-        ((ModelNode *)arg0)->vtable = ((u8 *)lbl_80146798);
+        p = ((ModelNode *)arg0)->textures;
+        ((ModelNode *)arg0)->node.node.vtbl = gModelNodeVtable;
         if (p != 0) {
-            p->vf08();
+            p->release();
             ((ModelNode *)arg0)->textures = 0;
         }
-        p = ((VObj800156C4 *)((ModelNode *)arg0)->render);
+        p = ((ModelNode *)arg0)->shader;
         if (p != 0) {
-            p->vf08();
-            ((ModelNode *)arg0)->render = 0;
+            p->release();
+            ((ModelNode *)arg0)->shader = 0;
         }
-        p = ((VObj800156C4 *)((ModelNode *)arg0)->renderState);
+        p = ((ModelNode *)arg0)->renderState;
         if (p != 0) {
-            p->vf08();
+            p->release();
             ((ModelNode *)arg0)->renderState = 0;
         }
         --gModelNodeCount;
@@ -213,51 +176,51 @@ extern "C" void *ModelNode_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 ModelNode_FillDefaults(Unk800157E0Owner *arg0) {
+extern "C" s32 ModelNode_FillDefaults(ModelNode *arg0) {
     void **RenderState_GetLit();
     void **DefaultTextures_Get();
-    Unk800157E0Ref *value;
+    RefCounted *value;
 
-    if (arg0->slot == 0) {
-        value = (Unk800157E0Ref *)RenderState_GetLit();
+    if (arg0->renderState == 0) {
+        value = (RefCounted *)RenderState_GetLit();
         if (value != 0) {
-            value->refs += 1;
+            value->refCount += 1;
         }
-        if (arg0->slot != 0) {
-            arg0->slot->vf08();
-            arg0->slot = 0;
+        if (arg0->renderState != 0) {
+            arg0->renderState->release();
+            arg0->renderState = 0;
         }
-        arg0->slot = value;
+        arg0->renderState = value;
         if (value != 0) {
-            value->vf08();
+            value->release();
         }
     }
-    if (((Owner800156E0 *)arg0)->obj == 0) {
-        value = (Unk800157E0Ref *)DefaultRender_Get();
+    if (arg0->shader == 0) {
+        value = (RefCounted *)DefaultRender_Get();
         if (value != 0) {
-            value->refs += 1;
+            value->refCount += 1;
         }
-        if (((Owner800156E0 *)arg0)->obj != 0) {
-            ((Owner800156E0 *)arg0)->obj->vf08();
-            ((Owner800156E0 *)arg0)->obj = 0;
+        if (arg0->shader != 0) {
+            arg0->shader->release();
+            arg0->shader = 0;
         }
-        ((Owner800156E0 *)arg0)->obj = value;
+        arg0->shader = (ModelShader *)value;
         if (value != 0) {
-            value->vf08();
+            value->release();
         }
     }
-    if (*(Unk800157E0Ref **)((u8 *)arg0 + 0xFC) == 0) {
-        value = (Unk800157E0Ref *)DefaultTextures_Get();
+    if (arg0->textures == 0) {
+        value = (RefCounted *)DefaultTextures_Get();
         if (value != 0) {
-            value->refs += 1;
+            value->refCount += 1;
         }
-        if (*(Unk800157E0Ref **)((u8 *)arg0 + 0xFC) != 0) {
-            (*(Unk800157E0Ref **)((u8 *)arg0 + 0xFC))->vf08();
-            *(Unk800157E0Ref **)((u8 *)arg0 + 0xFC) = 0;
+        if (arg0->textures != 0) {
+            arg0->textures->release();
+            arg0->textures = 0;
         }
-        *(Unk800157E0Ref **)((u8 *)arg0 + 0xFC) = value;
+        arg0->textures = (TextureSourceObject *)value;
         if (value != 0) {
-            value->vf08();
+            value->release();
         }
     }
     return 1;
@@ -267,29 +230,29 @@ extern "C" s32 Node_GetColor(void *);
 extern "C" s32 Node3D_GetWorldMatrix(void *);
 extern "C" void ModelNode_Draw(void *arg0) {
     s32 arg = 0;
-    void *info = ((void *)((ModelNode *)arg0)->shape);
+    ModelData *info = ((ModelNode *)arg0)->model;
     u32 i;
     u32 count;
 
     if (info != 0) {
-        arg = (s32)((ModelData *)info)->shape;
+        arg = (s32)info->shape;
     }
     Node3D_TurnToCamera(arg0);
     Gfx_SetTevColor(gGraphics, (f32 *)Node_GetColor(arg0));
     RenderState_Use((void * *)((ModelNode *)arg0)->renderState);
-    ((Unk80015C10Target *)((ModelNode *)arg0)->textures)->vf14(arg);
-    ((Unk80015C10Target *)((ModelNode *)arg0)->textures)->vf34(Node3D_GetWorldMatrix(arg0));
-    if (((ModelNode *)arg0)->surfaceLighting == 1) {
+    ((ModelNode *)arg0)->textures->apply(arg);
+    ((ModelNode *)arg0)->textures->setMatrix(Node3D_GetWorldMatrix(arg0));
+    if (((ModelNode *)arg0)->shaderMode == 1) {
         ModelRender_SetSurfaceLighting(1);
     }
-    count = ((Unk80015C10Passes *)((ModelNode *)arg0)->render)->vf14();
+    count = ((ModelNode *)arg0)->shader->getPassCount();
     for (i = 0; i < count; i++) {
-        ((Unk80015C10Passes *)((ModelNode *)arg0)->render)->vf18(i);
-        ((Unk80015C10Passes *)((ModelNode *)arg0)->render)->vf20(arg);
-        ((Unk80015C10Passes *)((ModelNode *)arg0)->render)->vf1C();
+        ((ModelNode *)arg0)->shader->beginPass(i);
+        ((ModelNode *)arg0)->shader->drawPass(arg);
+        ((ModelNode *)arg0)->shader->endPass();
     }
     ModelRender_SetSurfaceLighting(0);
-    ((Unk80015C10Target *)((ModelNode *)arg0)->textures)->vf18();
+    ((ModelNode *)arg0)->textures->afterDraw();
 }
 #pragma cplusplus reset
 
@@ -297,14 +260,14 @@ void ModelNode_LoadMatrix(void *arg0) {
     s32 Model_GetMatrixCount(s32);
     void Node3D_LoadMatrix(void *);
     s32 var_r5;
-    void *temp_r3;
+    ModelData *model;
     s32 value;
 
     Node3D_LoadMatrix(arg0);
-    temp_r3 = ((void *)((ModelNode *)arg0)->shape);
+    model = ((ModelNode *)arg0)->model;
     var_r5 = 0;
-    if ((s32)temp_r3 != 0) {
-        value = (s32)((ModelData *)temp_r3)->shape;
+    if ((s32)model != 0) {
+        value = (s32)model->shape;
         if (value != 0) {
             var_r5 = Model_GetMatrixCount(value);
         }
@@ -317,7 +280,7 @@ extern void Node3D_Update(void *);
 extern void Node3D_Draw(void *);
 extern void Node3D_CalcMatrix(void *);
 extern void Node3D_ClearChanged(void *);
-void *lbl_80146798[16] = {
+void *gModelNodeVtable[16] = {
     0, 0, (void *)ModelNode_Destroy, (void *)ModelNode_QueryType, (void *)Node_SetVisible, (void *)Node3D_Draw, (void *)Node3D_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node3D_CalcMatrix, (void *)Node3D_ClearChanged,
     (void *)ModelNode_Draw, (void *)Node_EndDraw, (void *)ModelNode_LoadMatrix, (void *)ModelNode_FillDefaults

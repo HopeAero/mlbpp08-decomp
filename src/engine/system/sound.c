@@ -12,15 +12,13 @@ extern f64 cos(f64);
 
 
 /* quaternion object: vtable at 0, components at 0x10 */
+typedef struct QuatPart { f32 x, y, z, w; } QuatPart;
 typedef struct QuatObj {
     /* 0x00 */ void *vtbl;
     /* 0x04 */ u8 pad4[0xC];
-    /* 0x10 */ f32 x;
-    /* 0x14 */ f32 y;
-    /* 0x18 */ f32 z;
-    /* 0x1C */ f32 w;
+    /* 0x10 */ QuatPart rotation;
 } QuatObj;
-extern void *lbl_8020B970[];
+extern void *gQuatObjVtable[];
 
 
 #pragma cplusplus on
@@ -41,17 +39,17 @@ extern void *lbl_8020B970[];
 #pragma cplusplus reset
 
 extern const f32 lbl_8031C0A8, lbl_8031C0AC;
-void QuatObj_SetAxisAngle(f32 *arg0, f32 *arg1, f32 arg2) {
+void QuatObj_SetAxisAngle(QuatObj *arg0, f32 *arg1, f32 arg2) {
     f32 scale;
     f32 angle = lbl_8031C0A8 * arg2;
     scale = Vec_GetLength(arg1);
     if (0.0f != scale) {
         scale = (f32)sin(angle) / scale;
     }
-    arg0[7] = cos(angle);
-    arg0[4] = arg1[0] * scale;
-    arg0[5] = arg1[1] * scale;
-    arg0[6] = arg1[2] * scale;
+    arg0->rotation.w = cos(angle);
+    arg0->rotation.x = arg1[0] * scale;
+    arg0->rotation.y = arg1[1] * scale;
+    arg0->rotation.z = arg1[2] * scale;
 }
 
 int QuatObj_Destroy(int arg0, int arg1) {
@@ -62,12 +60,10 @@ int QuatObj_Destroy(int arg0, int arg1) {
     }
     return arg0;
 }
-typedef struct { f32 x, y, z, w; } Quat_80061714;
-typedef struct { u8 pad0[0x10]; Quat_80061714 rotation; } Object_80061714;
 #pragma push
 #pragma fp_contract off
 
-void QuatObj_GetMatrix(f32 (*m)[4], const Object_80061714 *self) { const Quat_80061714 *q = &self->rotation; m[0][0] = 1.0f - lbl_8031C0AC * (q->y * q->y + q->z * q->z); m[0][1] = lbl_8031C0AC * (q->x * q->y - q->w * q->z); m[0][2] = lbl_8031C0AC * (q->x * q->z + q->w * q->y); m[0][3] = 0.0f; m[1][0] = lbl_8031C0AC * (q->x * q->y + q->w * q->z); m[1][1] = 1.0f - lbl_8031C0AC * (q->x * q->x + q->z * q->z); m[1][2] = lbl_8031C0AC * (q->y * q->z - q->w * q->x); m[1][3] = 0.0f; m[2][0] = lbl_8031C0AC * (q->x * q->z - q->w * q->y); m[2][1] = lbl_8031C0AC * (q->y * q->z + q->w * q->x); m[2][2] = 1.0f - lbl_8031C0AC * (q->x * q->x + q->y * q->y); m[2][3] = 0.0f; }
+void QuatObj_GetMatrix(f32 (*m)[4], const QuatObj *self) { const QuatPart *q = &self->rotation; m[0][0] = 1.0f - lbl_8031C0AC * (q->y * q->y + q->z * q->z); m[0][1] = lbl_8031C0AC * (q->x * q->y - q->w * q->z); m[0][2] = lbl_8031C0AC * (q->x * q->z + q->w * q->y); m[0][3] = 0.0f; m[1][0] = lbl_8031C0AC * (q->x * q->y + q->w * q->z); m[1][1] = 1.0f - lbl_8031C0AC * (q->x * q->x + q->z * q->z); m[1][2] = lbl_8031C0AC * (q->y * q->z - q->w * q->x); m[1][3] = 0.0f; m[2][0] = lbl_8031C0AC * (q->x * q->z - q->w * q->y); m[2][1] = lbl_8031C0AC * (q->y * q->z + q->w * q->x); m[2][2] = 1.0f - lbl_8031C0AC * (q->x * q->x + q->y * q->y); m[2][3] = 0.0f; }
 
 const f32 lbl_8031C0A8 = 0.5f;
 const f32 lbl_8031C0AC = 2.0f;
@@ -77,11 +73,11 @@ const f32 lbl_8031C0AC = 2.0f;
 
 #pragma fp_contract off
 void QuatObj_Multiply(QuatObj *out, const QuatObj *a, const QuatObj *b) {
-    out->vtbl = ((u8 *)lbl_8020B970);
-    out->w = a->w * b->w - a->x * b->x - a->y * b->y - a->z * b->z;
-    out->x = a->w * b->x + a->x * b->w + a->y * b->z - a->z * b->y;
-    out->y = a->w * b->y - a->x * b->z + a->y * b->w + a->z * b->x;
-    out->z = a->w * b->z + a->x * b->y - a->y * b->x + a->z * b->w;
+    out->vtbl = gQuatObjVtable;
+    out->rotation.w = a->rotation.w * b->rotation.w - a->rotation.x * b->rotation.x - a->rotation.y * b->rotation.y - a->rotation.z * b->rotation.z;
+    out->rotation.x = a->rotation.w * b->rotation.x + a->rotation.x * b->rotation.w + a->rotation.y * b->rotation.z - a->rotation.z * b->rotation.y;
+    out->rotation.y = a->rotation.w * b->rotation.y - a->rotation.x * b->rotation.z + a->rotation.y * b->rotation.w + a->rotation.z * b->rotation.x;
+    out->rotation.z = a->rotation.w * b->rotation.z + a->rotation.x * b->rotation.y - a->rotation.y * b->rotation.x + a->rotation.z * b->rotation.w;
 }
 #pragma fp_contract reset
 s32 Sound_Init(void) {
@@ -155,6 +151,6 @@ void fn_80061910(s32 arg0) {
 #pragma function_align reset
 
 
-void *lbl_8020B970[4] = { 0, 0, (void *)QuatObj_Destroy, 0 };
+void *gQuatObjVtable[4] = { 0, 0, (void *)QuatObj_Destroy, 0 };
 
 s32 lbl_8031AFE8;

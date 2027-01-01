@@ -9,7 +9,8 @@
 
 /* The keys of the Blowfish cipher. */
 typedef struct Blowfish {
-    /* 0000 */ u8 keys[0x1048];
+    /* 0000 */ u32 P[18];
+    /* 0048 */ u32 S[4][256];
     /* 1048 */ s32 unk1048;
     /* 104C */ s32 littleEndian;  /* worked out by Blowfish_Create */
 } Blowfish;
@@ -17,31 +18,18 @@ typedef struct Blowfish {
 
 #pragma cplusplus on
 
-struct Obj80040E14 {
+/* a pad (PadManager_GetMergedPad) */
+struct PadMethods {
     virtual void vf08();
     virtual void vf0C();
     virtual void vf10();
-    virtual s32 vf14(s32 key);
-    virtual s32 vf18(s32 key);
+    virtual s32 isHeld(s32 button);
+    virtual s32 isPressed(s32 button);
 };
 
 extern "C" void **PadManager_GetMergedPad(s32, s32);
 extern "C" s32 Buttons_GetPadButton(u32);
 #pragma cplusplus reset
-
-#pragma push
-#pragma cplusplus on
-#pragma opt_optimizecontrolflow off
-
-
-extern "C" {
-}
-
-static inline s32 Full_80055928(const u8 *r) { s32 full = 1; if (*(s32 *)(r + 0x1E40) != 1 && *(s32 *)(r + 0x1E2C) != 2) full = 0; return full; }
-#define IsFullHeight_80055928() Full_80055928(gGraphics)
-
-#pragma cplusplus off
-#pragma pop
 
 #pragma fp_contract off
 #pragma fp_contract reset
@@ -88,15 +76,15 @@ s32 Buttons_GetPadButton(u32 arg0) {
 
 s32 Buttons_Destroy(s32, int);
 void **Buttons_Get(void) {
-    extern void *lbl_80156930[];
+    extern void *gButtonsVtable[];
     extern u32 lbl_802B5730[];
-    extern s8 lbl_8031AE98;
+    extern s8 gButtonsReady;
     extern void *gButtons;
-    if (lbl_8031AE98 == 0) {
+    if (gButtonsReady == 0) {
         Buttons_CreateBase(&gButtons);
-        gButtons = ((u8 *)lbl_80156930);
+        gButtons = ((u8 *)gButtonsVtable);
         __register_global_object(&gButtons, Buttons_Destroy, ((u8 *)lbl_802B5730));
-        lbl_8031AE98 = 1;
+        gButtonsReady = 1;
     }
     return &gButtons;
 }
@@ -114,24 +102,24 @@ s32 Buttons_Destroy(s32 arg0, int arg1) {
 #pragma cplusplus on
 extern "C" s32 Buttons_GetHeld(void *arg0, s32 arg1, s32 arg2) {
     s32 result = 0;
-    Obj80040E14 *object;
+    PadMethods *object;
     s32 index;
-    object = (Obj80040E14 *)PadManager_GetMergedPad((s32)Engine_GetPad(), arg1);
+    object = (PadMethods *)PadManager_GetMergedPad((s32)Engine_GetPad(), arg1);
     for (index = 0; (u32)index < 14U; ++index) {
         s32 key = Buttons_GetPadButton(index);
-        s32 value = object->vf14(key);
+        s32 value = object->isHeld(key);
         result = result | (value << index);
     }
     return result;
 }
 extern "C" u32 Buttons_GetPressed(void *arg0, s32 arg1, s32 arg2) {
     s32 result = 0;
-    Obj80040E14 *object;
+    PadMethods *object;
     s32 index;
-    object = (Obj80040E14 *)PadManager_GetMergedPad((s32)Engine_GetPad(), arg1);
+    object = (PadMethods *)PadManager_GetMergedPad((s32)Engine_GetPad(), arg1);
     for (index = 0; (u32)index < 14U; ++index) {
         s32 key = Buttons_GetPadButton(index);
-        s32 value = object->vf18(key);
+        s32 value = object->isPressed(key);
         result = result | (value << index);
     }
     return result;
@@ -156,8 +144,7 @@ s32 Blowfish_Destroy(void *arg0_, s32 arg1) {
 }
 #pragma push
 #pragma opt_unroll_loops off
-typedef struct { u32 P[18]; u32 S[4][256]; } Bf80056808;
-static inline u32 F80056808(Bf80056808 *c, u32 x) {
+static inline u32 Blowfish_Mix(Blowfish *c, u32 x) {
     u32 y;
     y = c->S[0][x >> 24] + c->S[1][(x >> 16) & 0xFF];
     y ^= c->S[2][(x >> 8) & 0xFF];
@@ -165,33 +152,28 @@ static inline u32 F80056808(Bf80056808 *c, u32 x) {
     return y;
 }
 void Blowfish_EncryptBlock(void *self, void *ctx, u32 *xl, u32 *xr) {
-    Bf80056808 *c = (Bf80056808 *)ctx;
+    Blowfish *c = (Blowfish *)ctx;
     u32 L, R, t;
     s32 i;
 
     L = *xl;
     R = *xr;
     for (i = 0; i < 16; ++i) {
-        L ^= c->P[i]; R = F80056808(c, L) ^ R; t = L; L = R; R = t;
+        L ^= c->P[i]; R = Blowfish_Mix(c, L) ^ R; t = L; L = R; R = t;
     }
     { u32 a = L ^ c->P[16]; u32 b2 = R ^ c->P[17]; *xl = b2; *xr = a; }
 }
 #pragma pop
 /* Blowfish key schedule: tables of the digits of pi, mixed with the key and then encrypted with themselves */
-typedef struct Blowfish_800568F8 {
-    u32 P[18];
-    u32 S[4][256];
-} Blowfish_800568F8;
-
-extern const u32 lbl_8012A108[18];
-extern const u32 lbl_8012A150[4][256];
+extern const u32 gBlowfishInitialP[18];
+extern const u32 gBlowfishInitialS[4][256];
 
 #pragma push
 #pragma use_lmw_stmw on
 #pragma function_align 4
 void Blowfish_SetKey(void *self, const u8 *key, s32 keyLength) {
     void Blowfish_EncryptBlock(void *, void *, u32 *, u32 *);
-    Blowfish_800568F8 *cipher = (Blowfish_800568F8 *)self;
+    Blowfish *cipher = (Blowfish *)self;
     s32 i;
     s32 j;
     s32 k;
@@ -201,7 +183,7 @@ void Blowfish_SetKey(void *self, const u8 *key, s32 keyLength) {
 
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 256; j++) {
-            cipher->S[i][j] = lbl_8012A150[i][j];
+            cipher->S[i][j] = gBlowfishInitialS[i][j];
         }
     }
     j = 0;
@@ -214,7 +196,7 @@ void Blowfish_SetKey(void *self, const u8 *key, s32 keyLength) {
                 j = 0;
             }
         }
-        cipher->P[i] = lbl_8012A108[i] ^ data;
+        cipher->P[i] = gBlowfishInitialP[i] ^ data;
     }
     left = 0;
     right = 0;
@@ -339,11 +321,11 @@ void AnimKeys_ReadShorts(s32 arg0, s32 arg1, s32 arg2, s16 *arg3, s16 *arg4) {
 #pragma use_lmw_stmw on
 /* matrices of a bone and its children: world matrix times the rest matrix (bones marked as fixed keep the parent's) */
 
-const u32 lbl_8012A108[18] = {
+const u32 gBlowfishInitialP[18] = {
     0x243f6a88, 0x85a308d3, 0x13198a2e, 0x3707344, 0xa4093822, 0x299f31d0, 0x82efa98, 0xec4e6c89, 0x452821e6,
     0x38d01377, 0xbe5466cf, 0x34e90c6c, 0xc0ac29b7, 0xc97c50dd, 0x3f84d5b5, 0xb5470917, 0x9216d5d9, 0x8979fb1b
 };
-const u32 lbl_8012A150[4][256] = {
+const u32 gBlowfishInitialS[4][256] = {
     {
         0xD1310BA6, 0x98DFB5AC, 0x2FFD72DB, 0xD01ADFB7, 0xB8E1AFED, 0x6A267E96, 0xBA7C9045, 0xF12C7F99,
         0x24A19947, 0xB3916CF7, 0x0801F2E2, 0x858EFC16, 0x636920D8, 0x71574E69, 0xA458FEA3, 0xF4933D7E,
@@ -481,7 +463,7 @@ const u32 lbl_8012A150[4][256] = {
         0x90D4F869, 0xA65CDEA0, 0x3F09252D, 0xC208E69F, 0xB74E6132, 0xCE77E25B, 0x578FDFE3, 0x3AC372E6,
     },
 };
-void *lbl_80156930[4] = { 0, 0, (void *)Buttons_Destroy, 0 };
+void *gButtonsVtable[4] = { 0, 0, (void *)Buttons_Destroy, 0 };
 u32 lbl_802B5730[4];
 void * gButtons;
-s8 lbl_8031AE98;
+s8 gButtonsReady;

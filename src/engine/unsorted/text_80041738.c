@@ -4,18 +4,18 @@
 #include "game/match/match_task.h"
 
 /* builds the object at 0x802A5B30 when the program starts and leaves its destructor registered */
-extern u32 lbl_802A5B30[];
-extern u32 lbl_802A5B20[];
+extern u32 gNullPad[];
+extern u32 gNullPadDestructor[];
 void NullPad_Create(void *self);
 void NullPad_Destroy(void *self, s32 mode);
 
 void NullPad_InitGlobal(void) {
-    NullPad_Create(((u8 *)lbl_802A5B30));
-    __register_global_object(((u8 *)lbl_802A5B30), NullPad_Destroy, ((u8 *)lbl_802A5B20));
+    NullPad_Create(((u8 *)gNullPad));
+    __register_global_object(((u8 *)gNullPad), NullPad_Destroy, ((u8 *)gNullPadDestructor));
 }
 
-u32 lbl_802A5B30[4];
-u32 lbl_802A5B20[4];
+u32 gNullPad[4];
+u32 gNullPadDestructor[4];
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const NullPad_InitGlobal_ctor)(void) = NullPad_InitGlobal;

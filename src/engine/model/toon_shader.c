@@ -1,8 +1,10 @@
 /* Functions from 0x8000E198 to 0x8000EA7C, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/file/file_format.h"
+#include "engine/gfx/types.h"
+#include "engine/scene/types.h"
 #include "engine/memory.h"
-#include "VObj80060B68.h"
+#include "engine/model/types.h"
 #include "engine/math/mtx.h"
 #include "engine/model/model_render.h"
 #include "engine/model/projected_shadow_shader.h"
@@ -14,18 +16,25 @@
 #include "engine/system/tex_set.h"
 
 extern void** gCurrentModelRender;
-extern void* gModelRenderPassArgs;
+extern void* gModelRenderShape;
 extern s32 gToonTevMode;
-typedef struct {
-    u16 unk0;
-    u16 unk2;
-    s32 unk4;
-    void* unk8;
-    u8 unkC[28];
-} Unk8000E2B4Texture;
-extern Unk8000E2B4Texture gToonRampTexture[1];
+/* Shades a model in two tones: the turn of each vertex to the light picks a column of gToonRampTexture. */
+typedef struct ToonShader {
+    /* 00 */ RefObject ref;
+    /* 0C */ u8 unkC[4];
+    /* 10 */ s32 unk10;
+    /* 14 */ s32 unk14;
+    /* 18 */ u8 pad18[8];
+    /* 20 */ NodeVec lightDir;
+    /* 30 */ u8 pad30[0x10];
+    /* 40 */ f32 unk40[4];
+    /* 50 */ u8 pad50[0x10];
+} ToonShader;
+
+typedef struct ToonRamp { TextureImage image; u8 pad24[4]; } ToonRamp;
+extern ToonRamp gToonRampTexture[1];
 extern GeometryData* gModelRenderModel;
-extern s32 lbl_8031A064;
+extern s32 gToonTexMtxId;
 
 extern void *DefaultRender_Destroy(void *, s32);
 void ToonShader_LoadLightMatrices(void**);
@@ -35,35 +44,35 @@ extern u8 gToonShaderTypeTag[8];
 int DefaultRender_QueryType(int, void*, int*);
 extern void *DefaultRender_Init(void *);
 extern f32 *Vec_NegateSelf(f32 *);
-extern void *lbl_801462C8[];
-extern f32 lbl_802B59B0[4];
+extern void *gToonShaderVtable[];
+extern f32 gColorGreen[4];
 /* Shader with shadows of a single step: the angle between each normal and the light picks a column of gToonRampTexture, which is
    either 0 or a fixed amount, and that amount is taken from the colour. ModelNode_SetShaderMode(2) chooses it. */
 void *ToonShader_Create(void) {
-    u8 *obj = Memory_New(0x60);
+    ToonShader *obj = Memory_New(sizeof(ToonShader));
     if (obj != 0) {
         f32 v[4] __attribute__((aligned(16)));
         f32 *r;
         DefaultRender_Init(obj);
-        *(u8 **)obj = ((u8 *)lbl_801462C8);
-        ((f32 *)(obj + 0x20))[0] = ((f32 *)(obj + 0x20))[1] = ((f32 *)(obj + 0x20))[2] = 0.0f;
-        ((f32 *)(obj + 0x20))[3] = 1.0f;
-        ((f32 *)(obj + 0x40))[0] = ((f32 *)(obj + 0x40))[1] = ((f32 *)(obj + 0x40))[2] = ((f32 *)(obj + 0x40))[3] = 1.0f;
-        *(s32 *)(obj + 0x10) = 0;
-        *(s32 *)(obj + 0x14) = 0;
-        v[0] = lbl_802B59B0[0];
-        v[1] = lbl_802B59B0[1];
-        v[2] = lbl_802B59B0[2];
-        v[3] = lbl_802B59B0[3];
+        obj->ref.vtbl = gToonShaderVtable;
+        obj->lightDir.x = obj->lightDir.y = obj->lightDir.z = 0.0f;
+        obj->lightDir.w = 1.0f;
+        obj->unk40[0] = obj->unk40[1] = obj->unk40[2] = obj->unk40[3] = 1.0f;
+        obj->unk10 = 0;
+        obj->unk14 = 0;
+        v[0] = gColorGreen[0];
+        v[1] = gColorGreen[1];
+        v[2] = gColorGreen[2];
+        v[3] = gColorGreen[3];
         r = Vec_NegateSelf(v);
-        ((f32 *)(obj + 0x20))[0] = r[0];
-        ((f32 *)(obj + 0x20))[1] = r[1];
-        ((f32 *)(obj + 0x20))[2] = r[2];
-        ((f32 *)(obj + 0x20))[3] = r[3];
+        obj->lightDir.x = r[0];
+        obj->lightDir.y = r[1];
+        obj->lightDir.z = r[2];
+        obj->lightDir.w = r[3];
     }
     if (obj != 0) {
-        obj[4] = 1;
-        *(s32 *)(obj + 8) += 1;
+        obj->ref.counted = 1;
+        obj->ref.refCount += 1;
     }
     return obj;
 }
@@ -77,22 +86,21 @@ int ToonShader_QueryType(int arg0, void *arg1, int *arg2) {
 }
 
 #pragma cplusplus on
-typedef struct { s32 a; s32 b; } Arg8000E2B4;
 #pragma cplusplus on
-extern "C" void ToonShader_DrawPass(VObj80060B68 *arg0, const Arg8000E2B4 &arg1) {
+extern "C" void ToonShader_DrawPass(ModelShader *arg0, const ShapeData &arg1) {
     u8 texObj[32];
     s32 previous;
 
     gCurrentModelRender = (void **)arg0;
-    gModelRenderPassArgs = (void *)&arg1;
+    gModelRenderShape = (void *)&arg1;
     previous = Gfx_IsLightingOn(gGraphics);
     Gfx_SetLighting(gGraphics, 0);
-    GXInitTexObj(texObj, gToonRampTexture[0].unk8, gToonRampTexture[0].unk2, gToonRampTexture[0].unk0, gToonRampTexture[0].unk4, 0, 0, 0);
+    GXInitTexObj(texObj, gToonRampTexture[0].image.data, gToonRampTexture[0].image.width, gToonRampTexture[0].image.height, gToonRampTexture[0].image.format, 0, 0, 0);
     Texture_SetCacheRegion(1, texObj);
     GXLoadTexObj(texObj, 1);
     ToonShader_LoadLightMatrices((void **)arg0);
     gToonTevMode = -1;
-    arg0->vf24(arg1.b);
+    arg0->drawModel((s32)arg1.geometry);
     Gfx_SetLighting(gGraphics, previous);
     gCurrentModelRender = 0;
 }
@@ -133,7 +141,7 @@ extern "C" void ToonShader_SetSurface(void* self, const MaterialData *material) 
             Gfx_ClearTevMode(gGraphics);
             Gfx_ResetTevStages(gGraphics);
             Gfx_AddTextureStage(gGraphics);
-            GXSetTexCoordGen2(Gfx_AddTexCoord(gGraphics), 1, 1, lbl_8031A064, 0, 0x7D);
+            GXSetTexCoordGen2(Gfx_AddTexCoord(gGraphics), 1, 1, gToonTexMtxId, 0, 0x7D);
             stage = Gfx_AddTevStage(gGraphics);
             GXSetTevOrder(stage, 1, 1, 0xFF);
             GXSetTevColorOp(stage, 1, 0, 0, 1, 0);
@@ -151,7 +159,7 @@ extern "C" void ToonShader_SetSurface(void* self, const MaterialData *material) 
             Gfx_ClearTevMode(gGraphics);
             Gfx_ResetTevStages(gGraphics);
             Gfx_AddVertexColorStage(gGraphics);
-            GXSetTexCoordGen2(Gfx_AddTexCoord(gGraphics), 1, 1, lbl_8031A064, 0, 0x7D);
+            GXSetTexCoordGen2(Gfx_AddTexCoord(gGraphics), 1, 1, gToonTexMtxId, 0, 0x7D);
             stage = Gfx_AddTevStage(gGraphics);
             GXSetTevOrder(stage, 1, 1, 0xFF);
             GXSetTevColorOp(stage, 1, 0, 0, 1, 0);
@@ -164,27 +172,20 @@ extern "C" void ToonShader_SetSurface(void* self, const MaterialData *material) 
     }
 }
 #pragma cplusplus reset
-typedef struct Vec4_8000E650 { f32 x, y, z, w; } Vec4_8000E650;
-typedef struct Mtx24_8000E650 { f32 m[2][4]; } Mtx24_8000E650;
-/* handler that shades a model with a light ramp texture looked up by the angle to the light */
-typedef struct ToonHandler_8000E650 {
-    void *vtbl;
-    u8 pad4[0x1C];
-    Vec4_8000E650 lightDir;
-} ToonHandler_8000E650;
-extern Vec4_8000E650 gColorBlack;
+typedef struct TexMtx24 { f32 m[2][4]; } TexMtx24;
+extern NodeVec gColorBlack;
 extern void Mtx_Concat3(GfxMtx34 *, GfxMtx34 *, GfxMtx34 *);
 extern void Mtx_Invert(GfxMtx34 *, GfxMtx34 *);
 extern void *Mtx_MakeRotationY(void *, f32);
 extern void Vec_Scale(void *, void *, f32);
 extern void Vec_Subtract(void *, void *, void *);
 extern void GXSetArray(s32, void *, s32);
-extern void GXLoadTexMtxImm(Mtx24_8000E650 *, s32, s32);
+extern void GXLoadTexMtxImm(TexMtx24 *, s32, s32);
 extern void DCFlushRange(void *, u32);
 
 /* One texture matrix for each bone: it turns a normal into a column of the ramp (how much it faces light 0). */
 void ToonShader_LoadLightMatrices(void **arg0) {
-    ToonHandler_8000E650 *self = (ToonHandler_8000E650 *)arg0;
+    ToonShader *self = (ToonShader *)arg0;
     GfxMtx34 texture __attribute__((aligned(16)));
     GfxMtx34 bone __attribute__((aligned(16)));
     GfxMtx34 view __attribute__((aligned(16)));
@@ -195,10 +196,10 @@ void ToonShader_LoadLightMatrices(void **arg0) {
     GfxMtx34 product __attribute__((aligned(16)));
     GfxMtx34 turned __attribute__((aligned(16)));
     GfxMtx34 boneProduct __attribute__((aligned(16)));
-    Mtx24_8000E650 single __attribute__((aligned(16)));
-    Vec4_8000E650 dir __attribute__((aligned(16)));
-    Vec4_8000E650 unit __attribute__((aligned(16)));
-    Vec4_8000E650 back __attribute__((aligned(16)));
+    TexMtx24 single __attribute__((aligned(16)));
+    NodeVec dir __attribute__((aligned(16)));
+    NodeVec unit __attribute__((aligned(16)));
+    NodeVec back __attribute__((aligned(16)));
     GfxMtx34 *palette;
     s32 bones;
     s32 i;
@@ -238,8 +239,8 @@ void ToonShader_LoadLightMatrices(void **arg0) {
             GXLoadTexMtxImm(&single, i * 3 + 30, 1);
         }
     } else {
-        Mtx24_8000E650 *out;
-        Mtx24_8000E650 *matrices = (Mtx24_8000E650 *)FrameHeap_Alloc(bones * sizeof(Mtx24_8000E650));
+        TexMtx24 *out;
+        TexMtx24 *matrices = (TexMtx24 *)FrameHeap_Alloc(bones * sizeof(TexMtx24));
         for (i = 0; i < bones; i++) {
             out = &matrices[i];
             Mtx_Concat3(&boneProduct, &texture, &palette[i]);
@@ -253,8 +254,8 @@ void ToonShader_LoadLightMatrices(void **arg0) {
             out->m[1][2] = 0.0f;
             out->m[1][3] = 0.0f;
         }
-        GXSetArray(0x17, matrices, sizeof(Mtx24_8000E650));
-        DCFlushRange(matrices, bones * sizeof(Mtx24_8000E650));
+        GXSetArray(0x17, matrices, sizeof(TexMtx24));
+        DCFlushRange(matrices, bones * sizeof(TexMtx24));
     }
 }
 
@@ -263,16 +264,16 @@ void ToonShader_SetTexture(void) {
 }
 
 extern u8 gToonRampPixels[];
-Unk8000E2B4Texture gToonRampTexture[1] = {
-    { 4, 128, 0, (void *)&gToonRampPixels, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } }
+ToonRamp gToonRampTexture[1] = {
+    { { 4, 128, 0, (void *)&gToonRampPixels, 0, 0, 1, 1, 0.0f, 0, 0, 0, 0 } } /* light: 128 x 4, I4 */
 };
-void *lbl_801462C8[16] = {
+void *gToonShaderVtable[16] = {
     0, 0, (void *)RefObject_Release, (void *)ToonShader_QueryType, (void *)ToonShader_Destroy, (void *)ModelRender_GetPassCount, (void *)ModelRender_BeginPass,
     (void *)ModelRender_EndPass, (void *)ToonShader_DrawPass, (void *)ModelRender_DrawModel, (void *)ModelRender_BeginModel, (void *)ModelRender_SetVertexFormat,
     (void *)ToonShader_SetSurface, (void *)ToonShader_SetTexture, (void *)ModelRender_EndModel, (void *)ModelRender_LoadMatrixList
 };
 s32 gToonTevMode = -1;
-s32 lbl_8031A064 = 33;
-s32 lbl_8031A068[1] = { 20 };
-s32 lbl_8031A06C[1] = { 8 };
-f32 lbl_8031A070[2] = { 0.546875f, 0.0f };
+s32 gToonTexMtxId = 33;
+s32 gPadRepeatDelay[1] = { 20 };
+s32 gPadRepeatInterval[1] = { 8 };
+f32 gPadStickThreshold[2] = { 0.546875f, 0.0f };

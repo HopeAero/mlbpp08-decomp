@@ -61,9 +61,9 @@ struct ControlPad {
     s32 rumbleWait;         /* 0x84 */
 };
 extern "C" {
-extern u32 lbl_8031A068;    /* frames before a held button repeats */
-extern u32 lbl_8031A06C;    /* frames between repeats */
-extern f32 lbl_8031A070;    /* how far a stick or trigger counts as pressed */
+extern u32 gPadRepeatDelay;    /* frames before a held button repeats */
+extern u32 gPadRepeatInterval;    /* frames between repeats */
+extern f32 gPadStickThreshold;    /* how far a stick or trigger counts as pressed */
 s32 Pad_GetState(void *pad);
 }
 
@@ -71,24 +71,24 @@ s32 Pad_GetState(void *pad);
 static inline s32 PadDirection(ControlPad *pad, u32 direction) {
     s32 held = 0;
     switch (direction) {
-    case 0: held = pad->axisWithDeadZone(1) <= -lbl_8031A070; break;
-    case 1: held = pad->axisWithDeadZone(1) >= lbl_8031A070; break;
-    case 2: held = pad->axisWithDeadZone(0) <= -lbl_8031A070; break;
-    case 3: held = pad->axisWithDeadZone(0) >= lbl_8031A070; break;
+    case 0: held = pad->axisWithDeadZone(1) <= -gPadStickThreshold; break;
+    case 1: held = pad->axisWithDeadZone(1) >= gPadStickThreshold; break;
+    case 2: held = pad->axisWithDeadZone(0) <= -gPadStickThreshold; break;
+    case 3: held = pad->axisWithDeadZone(0) >= gPadStickThreshold; break;
     }
     return held;
 }
 
 static inline void PadCountHeld(PadHold *hold, s32 held) {
     if (held) {
-        if (hold->frames > lbl_8031A068) {
+        if (hold->frames > gPadRepeatDelay) {
             if (hold->repeatFrames == 0) {
                 hold->repeat = 1;
             } else {
                 hold->repeat = 0;
             }
             hold->repeatFrames++;
-            hold->repeatFrames %= lbl_8031A06C;
+            hold->repeatFrames %= gPadRepeatInterval;
         } else {
             if (hold->frames == 0) {
                 hold->repeat = 1;
@@ -164,7 +164,7 @@ struct V14V18 {
 };
 #pragma cplusplus reset
 extern void* RumblePattern_Get(int);
-extern f32 lbl_8031A070;
+extern f32 gPadStickThreshold;
 extern void* Memory_NewArray(u32);
 extern void* memset(void*, int, u32);
 extern u8* Pad_GetManager(void*);
@@ -686,7 +686,7 @@ void Remote_StartRumble_8003E5CC(void* arg0, s32 arg1) {
 }
 
 extern void* RumblePattern_Get(int);
-extern f32 lbl_8031A070;
+extern f32 gPadStickThreshold;
 #pragma cplusplus on
 extern "C" void Remote_StartRumblePattern_8003E610(VBase5C* arg0, s32 arg1) {
     if (arg1 == 0) {

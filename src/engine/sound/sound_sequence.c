@@ -12,20 +12,14 @@ extern void *memset(void *, int, u32);
 
 extern u8 gSoundVoiceOrders[];
 extern s32 gSoundStopFlags;
-/* Addresses of a wave as the voice wants them: in nibbles, high half first. */
-/* How a wave is to be played: its addresses, its ADPCM coefficients and the state of its loop. */
-/* Volume envelope of a channel: the levels go from 0 to 255 and count turns of the sound thread. */
-/* The voice of the console that a channel uses; only what the envelopes read. */
 extern SndEnvelope gSoundEnvelopes[55];
-extern SndChannel lbl_80236930[55];
+extern SndChannel gSoundChannels[55];
 extern s32 gSoundEnvelopeTimes[];
 extern s16 gSoundEnvelopeDb[256];
-/* A bank of waves: how many it has and where they are described. */
-extern WaveBank lbl_8023EC20[180];
-extern WaveBank lbl_8023EC10[1];
-extern volatile s32 lbl_8023E940[180];
-/* Voice bank pieces: start pointer and byte size. */
-extern VoicePiece lbl_802418B8[16];
+extern WaveBank gWaveBanks[180];
+extern WaveBank gDrumSet[1];
+extern volatile s32 gWaveBankAddresses[180];
+extern SndBank gSoundBanks[16];
 extern s32 WPADControlSpeaker(u32, s32, void*);
 extern void RemoteSpeaker_StartPlay(u32, s32);
 extern void RemoteSpeaker_ResetStream(u32, s32);
@@ -35,39 +29,37 @@ extern void OSCancelAlarm(void*);
 extern u8 gRemoteSpeakerAlarm[];
 extern s32 gRemoteSpeakerOn;
 extern u8 gRemoteSpeakerSamples[];
-typedef struct Unk8029BBE0Slot {
+/* Speaker of one of the four pads. */
+typedef struct RemoteSpeaker {
     u8 pad0[0x5C];
     s32 active;
     u8 encodeState[0x20];
     s32 firstPacket;
     s32 unk84;
-} Unk8029BBE0Slot;
-extern Unk8029BBE0Slot gRemoteSpeakers[4];
+} RemoteSpeaker;
+extern RemoteSpeaker gRemoteSpeakers[4];
 
-extern u16 lbl_80154830[74];
-extern s16 lbl_80154948[256];
-extern u16 lbl_80154B48[258];
-extern u16 lbl_80154D4C[258];
-extern u8 lbl_80154F50[132];
+extern u16 gSoundPitchRatios[74];
+extern s16 gSoundSine[256];
+extern u16 gSoundGlideCurve[258];
+extern u16 gSoundBendCurve[258];
+extern u8 gSoundNoiseBytes[132];
 s32 SoundSeq_IsCodeValid(void *);
-/* code is where the channel reads its sequence; it moves while the sound plays. */
 extern u8 gSoundHeapBuffer[];
 extern s16 gSoundVolumeDb[];
 
 extern s32 gSoundPaused;
 extern s32 gSoundTempoBoost;
 extern s32 gSoundTempoStep;
-extern u32 lbl_8031ACB4;
-extern s32 lbl_8031ACB8;
+extern u32 gSoundFadeAll;
+extern s32 gSoundFadeAllStep;
 extern s32 gSoundPhraseLevel;
 extern s32 gSoundPhraseLevelStep;
-/* Order for other sounds that a sequence gives; the sound thread carries it out on its next turn. */
-extern SndChange lbl_80240B68[48];
-/* Lowers the sounds of a range of numbers while another one plays. */
-extern SndDuck lbl_80242748[8];
-extern u16 lbl_80154FD4[258];
+extern SndChange gSoundSeqOrders[48];
+extern SndDuck gSoundDucks[8];
+extern u16 gSoundFadeCurve[258];
 
-static inline s32 Abs8002FFF8(s32 value) {
+static inline s32 Abs(s32 value) {
     return value < 0 ? -value : value;
 }
 
@@ -96,11 +88,7 @@ static inline s32 Abs8002FFF8(s32 value) {
 
 #pragma dont_inline reset
 #pragma optimization_level reset
-/* Order for the voices of the console: what to change, on which channel and the value. */
-#define channels8002C860 ((SndChannel8002C860 *)lbl_80236930)
-#define orders8002C860 ((VoiceOrder8002C860 *)gSoundVoiceOrders)
 #pragma push
-/* Leaves the order that gives a channel its wave, and marks the channel as busy. */
 
 #pragma pop
 
@@ -124,7 +112,6 @@ M2C_UNK SoundChannel_SetPitch(s32 arg0, u32 arg1);
 
 extern s16 gSoundVolumeDb[];
 
-/* Empty hook: SoundChannel_HandleVoice calls it with (channel, &priority) before clamping the AX voice priority. */
 
 typedef struct {
     s32 unk0;
@@ -135,7 +122,7 @@ typedef struct {
     u8 unk14[0x34];
 } Unk8002F15CEntry;
 
-/* defined here so fn_8002F15C reaches the three from one base */
+/* defined here so RemoteSpeaker_Init reaches the three from one base */
 u8 gRemoteSpeakerAlarm[0x30] = {0};
 u8 gRemoteSpeakerSamples[0x140] = {0};
 Unk8002F15CEntry lbl_8029B9A0[8] = {0};
@@ -180,7 +167,7 @@ void RemoteSpeaker_Pause(void) {
 }
 #pragma pop
 
-void fn_8002F15C(void) {
+void RemoteSpeaker_Init(void) {
     s32 i;
 
     if (gRemoteSpeakerOn != 0) {
@@ -246,7 +233,7 @@ void RemoteSpeaker_SendSamples(void) {
     void WPADSendStreamData(s32, void *, s32);
     u8 output[20];
     u8 *var_r30;
-    u8 *var_r29;
+    RemoteSpeaker *speaker;
     u8 *var_r28;
     s32 var_r27;
     s32 var_r26;
@@ -258,19 +245,19 @@ void RemoteSpeaker_SendSamples(void) {
     var_r30 = gRemoteSpeakerSamples;
     var_r27 = 0;
     var_r28 = gRemoteSpeakerSamples;
-    var_r29 = ((u8 *)gRemoteSpeakers);
+    speaker = gRemoteSpeakers;
     do {
         if (AXRmtGetSamples(var_r27, var_r30, 0x28) == 0x28) {
             var_r26 = 1;
-            if (((Unk8029BBE0Slot *)var_r29)->active != 0) {
+            if (speaker->active != 0) {
                 temp_r25 = OSDisableInterrupts();
                 if (WPADCanSendStreamData(var_r27) != 0) {
-                    temp_r0 = ((Unk8029BBE0Slot *)var_r29)->firstPacket;
+                    temp_r0 = speaker->firstPacket;
                     reset = temp_r0 == 0;
                     if (temp_r0 != 0) {
-                        ((Unk8029BBE0Slot *)var_r29)->firstPacket = 0;
+                        speaker->firstPacket = 0;
                     }
-                    WENCGetEncodeData(var_r29 + 0x60, reset, var_r28, 0x28, output);
+                    WENCGetEncodeData(speaker->encodeState, reset, var_r28, 0x28, output);
                     WPADSendStreamData(var_r27, output, 0x14);
                 }
                 OSRestoreInterrupts(temp_r25);
@@ -278,7 +265,7 @@ void RemoteSpeaker_SendSamples(void) {
         }
         var_r27 += 1;
         var_r30 += 0x50;
-        var_r29 += 0x88;
+        speaker++;
         var_r28 += 0x50;
     } while (var_r27 < 4);
     if (var_r26 != 0) {
@@ -300,21 +287,21 @@ void RemoteSpeaker_StartPlay(u32 arg0, s32 arg1) {
 void RemoteSpeaker_ResetStream(u32 arg0, s32 arg1) {
     if (arg0 >= 4) return;
     if (arg1 != 0) return;
-    (gRemoteSpeakers)[arg0].active = 0;
-    (gRemoteSpeakers)[arg0].firstPacket = 1;
-    (gRemoteSpeakers)[arg0].unk84 = 0;
-    memset((gRemoteSpeakers)[arg0].encodeState, 0, 0x20);
+    gRemoteSpeakers[arg0].active = 0;
+    gRemoteSpeakers[arg0].firstPacket = 1;
+    gRemoteSpeakers[arg0].unk84 = 0;
+    memset(gRemoteSpeakers[arg0].encodeState, 0, 0x20);
 }
 
 void RemoteSpeaker_ClearActive(u32 arg0, s32 arg1) {
     if (arg0 >= 4) return;
     if (arg1 != 0) return;
-    *(s32 *)(((u8 *)gRemoteSpeakers) + arg0 * 0x88 + 0x5C) = 0;
+    gRemoteSpeakers[arg0].active = 0;
 }
 
 void RemoteSpeaker_SetActive(s32 arg0, s32 arg1) {
     if ((u32)arg0 >= 4) return;
-    *(s32 *)(((u8 *)gRemoteSpeakers) + arg0 * 0x88 + 0x5C) = arg1;
+    gRemoteSpeakers[arg0].active = arg1;
 }
 
 /* Maps the HOME menu fade (up to 960) to the master volume offset; 0 or less is silence. */
@@ -336,7 +323,7 @@ void Sound_UpdateTick(void) {
     void SoundSeq_UpdateChannels(void);
     void SoundDirector_Update(void);
     u16 sample;
-    u8 *record;
+    SndDuck *record;
     s32 count;
     s32 value;
     s32 phase;
@@ -367,57 +354,56 @@ void Sound_UpdateTick(void) {
             gSoundPhraseLevel = 0xC000;
         }
     }
-    lbl_8031ACB4 += lbl_8031ACB8;
-    if (lbl_8031ACB4 > 0xFFFF) {
-        lbl_8031ACB4 = 0;
-        lbl_8031ACB8 = 0;
+    gSoundFadeAll += gSoundFadeAllStep;
+    if (gSoundFadeAll > 0xFFFF) {
+        gSoundFadeAll = 0;
+        gSoundFadeAllStep = 0;
     }
     SoundSeq_UpdateChannels();
-    record = (u8 *)lbl_80242748;
+    record = gSoundDucks;
     for (count = 0; count < 8; count++) {
-        if (((SndDuck *)record)->first != 0) {
-            if (((SndDuck *)record)->on == 0) {
-                value = ((SndDuck *)record)->volume + ((SndDuck *)record)->upStep;
-                ((SndDuck *)record)->volume = value;
-                if (value > 0x10000) ((SndDuck *)record)->volume = 0x10000;
+        if (record->first != 0) {
+            if (record->on == 0) {
+                value = record->volume + record->upStep;
+                record->volume = value;
+                if (value > 0x10000) record->volume = 0x10000;
             } else {
-                phase = ((SndDuck *)record)->volume;
+                phase = record->volume;
                 fraction = (u8)phase;
                 index = phase >> 8;
-                entry = &lbl_80154FD4[index];
+                entry = &gSoundFadeCurve[index];
                 sample = entry[0];
                 difference = entry[1] - sample;
                 interpolated = sample + ((difference * fraction) >> 8);
-                if ((interpolated * ((SndDuck *)record)->loudest >> 16) < ((SndDuck *)record)->limit) {
-                    value = phase + ((SndDuck *)record)->upStep;
-                    ((SndDuck *)record)->volume = value;
-                    if (value > 0x10000) ((SndDuck *)record)->volume = 0x10000;
+                if ((interpolated * record->loudest >> 16) < record->limit) {
+                    value = phase + record->upStep;
+                    record->volume = value;
+                    if (value > 0x10000) record->volume = 0x10000;
                 } else {
-                    value = phase - ((SndDuck *)record)->downStep;
-                    ((SndDuck *)record)->volume = value;
-                    if (value < 0) ((SndDuck *)record)->volume = 0;
+                    value = phase - record->downStep;
+                    record->volume = value;
+                    if (value < 0) record->volume = 0;
                 }
             }
-            ((SndDuck *)record)->loudest = 0;
+            record->loudest = 0;
         }
-        record += 0x24;
+        record++;
     }
     SoundDirector_Update();
 }
 
-extern s32 lbl_8031ACA8;
+extern s32 gSoundMono;
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-/* What a sequence needs of its channel on every turn. */
 void SoundSeq_UpdateChannel(SndChannel *);
 /* Lets every channel with a sequence go on one step. */
 void SoundSeq_UpdateChannels(void) {
     s32 i;
 
     for (i = 0; i < 55; i++) {
-        SndChannel *p = &((SndChannel *)lbl_80236930)[i];
+        SndChannel *p = &((SndChannel *)gSoundChannels)[i];
         if (p->code != 0 && p->magic == 0x5A5A5A5A && p->magicEnd == 0x8A8A8A8A) {
             if (p->locked != 0) {
                 p->locked--;
@@ -442,13 +428,12 @@ void SoundSeq_UpdateChannels(void) {
         }
     }
 }
-/* A value that goes to its target by equal steps. */
-extern u16 lbl_8015462C[];
-extern u16 lbl_80154FD4[258];
+extern u16 gSoundVolumeCurve[];
+extern u16 gSoundFadeCurve[258];
 void SoundSeq_UpdateSequence(void *);
 void SoundSeq_SetVoiceMix(SndChannel *, s32 *, s32 *, s32, s32, s32);
 /* Value of a table between two of its entries. */
-static inline s32 between8002F928(const u16 *table, s32 at) {
+static inline s32 readCurve(const u16 *table, s32 at) {
     s32 part = at & 0xFF;
     s32 index = at >> 8;
     s32 next = index + 1;
@@ -457,20 +442,20 @@ static inline s32 between8002F928(const u16 *table, s32 at) {
     s32 rest = b - a;
     return a + ((rest * part) >> 8);
 }
-static inline s32 wave8002F928(u32 at) {
+static inline s32 readSine(u32 at) {
     s32 part = at & 0xFF;
-    s32 a = lbl_80154948[(at >> 8) & 0xFF];
-    s32 b = lbl_80154948[((at >> 8) + 1) & 0xFF];
+    s32 a = gSoundSine[(at >> 8) & 0xFF];
+    s32 b = gSoundSine[((at >> 8) + 1) & 0xFF];
     s32 rest = b - a;
     return a + ((rest * part) >> 8);
 }
-static inline s32 bend8002F928(SndChannel *p, const u16 *table) {
+static inline s32 calcBend(SndChannel *p, const u16 *table) {
     if (p->bendAt >= 0x10000) {
         return p->bendStart;
     }
-    return p->bendEnd + (((p->bendStart - p->bendEnd) * between8002F928(table, p->bendAt)) >> 16);
+    return p->bendEnd + (((p->bendStart - p->bendEnd) * readCurve(table, p->bendAt)) >> 16);
 }
-static inline s32 noise8002F928(SndChannel *p) {
+static inline s32 nextNoise(SndChannel *p) {
     s32 index;
     s32 sample;
     s32 next;
@@ -487,34 +472,34 @@ static inline s32 noise8002F928(SndChannel *p) {
     p->noiseAt = (u8)phase;
     index = (p->noiseIndex + 1) & 0x7F;
     p->noiseIndex = index;
-    sample = lbl_80154F50[index];
-    next = lbl_80154F50[(u8)index + 1];
+    sample = gSoundNoiseBytes[index];
+    next = gSoundNoiseBytes[(u8)index + 1];
     sample = (u8)sample | ((u8)next << 8);
     return p->noiseMask & sample;
 }
-static inline s32 rate8002F928(s32 pitch) {
+static inline s32 calcPitchRate(s32 pitch) {
     if (pitch < 0) {
         pitch = 0;
     }
     if (pitch > 0x4800) {
         pitch = 0x4800;
     }
-    return between8002F928(lbl_80154830, pitch);
+    return readCurve(gSoundPitchRatios, pitch);
 }
-static inline void setPitch8002F928(SndChannel *p, s32 pitch) {
+static inline void setPitch(SndChannel *p, s32 pitch) {
     s32 total = pitch + p->tuneWave * 4;
 
     total += p->transposeWave << 8;
-    SoundChannel_SetPitch(p->index, rate8002F928(total) << 4);
+    SoundChannel_SetPitch(p->index, calcPitchRate(total) << 4);
 }
 /* Sounds that make others quieter: notes the loudest of each one, and lowers the volume of this channel when one of them asks for it. */
-static inline void duckAll8002F928(SndChannel *p, s32 *volume) {
+static inline void applyDucks(SndChannel *p, s32 *volume) {
     s32 first;
     s32 kind;
     s32 i;
     s32 id;
     s32 last;
-    SndDuck *duck = lbl_80242748;
+    SndDuck *duck = gSoundDucks;
 
     for (i = 0; i < 8; duck++, i++) {
         id = p->id;
@@ -542,10 +527,10 @@ static inline void duckAll8002F928(SndChannel *p, s32 *volume) {
                 kind = 2;
             }
             if (kind != 0) {
-                if (lbl_80242748[i].loudest < *volume && kind == 2) {
-                    lbl_80242748[i].loudest = *volume;
+                if (gSoundDucks[i].loudest < *volume && kind == 2) {
+                    gSoundDucks[i].loudest = *volume;
                 }
-                *volume = (*volume * between8002F928(lbl_80154FD4, lbl_80242748[i].volume)) >> 16;
+                *volume = (*volume * readCurve(gSoundFadeCurve, gSoundDucks[i].volume)) >> 16;
                 break;
             }
         }
@@ -609,14 +594,14 @@ void SoundSeq_UpdateChannel(SndChannel *p) {
         if (p->bendTime != 0 && p->bendWait == 0) {
             p->bendAt += p->bendStep;
             if (p->glide != 0) {
-                p->pitchNow = bend8002F928(p, lbl_80154B48);
+                p->pitchNow = calcBend(p, gSoundGlideCurve);
             } else {
-                p->pitchNow = bend8002F928(p, lbl_80154D4C);
+                p->pitchNow = calcBend(p, gSoundBendCurve);
             }
         }
         if (p->vibrato != 0 && p->vibratoWait == 0) {
             p->vibratoPhase += p->vibratoSpeed;
-            wave = wave8002F928(p->vibratoPhase);
+            wave = readSine(p->vibratoPhase);
             if (p->vibratoDepth < 0x8000) {
                 vibrato = (p->vibratoDepth * wave) >> 15;
             } else {
@@ -628,8 +613,8 @@ void SoundSeq_UpdateChannel(SndChannel *p) {
         pitch += p->fades[0].value;
         pitch += p->pitchOffset;
         pitch += vibrato;
-        pitch += noise8002F928(p);
-        setPitch8002F928(p, pitch);
+        pitch += nextNoise(p);
+        setPitch(p, pitch);
     }
     strength = p->strength + p->loopVolume;
     strength += p->loopVolume2;
@@ -651,8 +636,8 @@ void SoundSeq_UpdateChannel(SndChannel *p) {
     index = product >> 15;
     part = (product >> 8) & 0xFF;
     next = index + 1;
-    a = lbl_8015462C[index];
-    b = lbl_8015462C[next];
+    a = gSoundVolumeCurve[index];
+    b = gSoundVolumeCurve[next];
     rest = b - a;
     volume = a + ((rest * part) >> 8);
     if (p->fades[1].value != 0) {
@@ -667,9 +652,9 @@ void SoundSeq_UpdateChannel(SndChannel *p) {
             volume = 0x1FFF;
         }
     }
-    duckAll8002F928(p, &volume);
+    applyDucks(p, &volume);
     if (gSoundPhraseLevel != 0 && !(p->flags & 0x20)) {
-        volume = (volume * between8002F928(lbl_80154FD4, gSoundPhraseLevel)) >> 16;
+        volume = (volume * readCurve(gSoundFadeCurve, gSoundPhraseLevel)) >> 16;
     }
     if (p->distance != 0) {
         volume = (volume * (0xFFFF - p->distance)) >> 16;
@@ -687,7 +672,7 @@ void SoundSeq_UpdateChannel(SndChannel *p) {
             p->fade = 0;
             p->fadeStep = 0;
         } else {
-            volume = (volume * between8002F928(lbl_80154FD4, p->fade)) >> 16;
+            volume = (volume * readCurve(gSoundFadeCurve, p->fade)) >> 16;
         }
     }
     ((void (*)(void *, s32 *, s32 *, s32 *, s32 *, s32))SoundSeq_SetVoiceMix)(p, &left, &right, &c, &d, volume);
@@ -723,7 +708,7 @@ void SoundSeq_SetVoiceMix(SndChannel *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 
             backward = current - target;
             distance = backward;
             if (forward < backward) distance = forward;
-            magnitude = Abs8002FFF8(distance);
+            magnitude = Abs(distance);
             if (magnitude < (u32)step) step = magnitude;
             if (forward < backward) {
                 arg0->angle += step;
@@ -733,7 +718,7 @@ void SoundSeq_SetVoiceMix(SndChannel *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 
             arg0->angle = (u16)arg0->angle;
         }
     }
-    if (lbl_8031ACA8 != 0) {
+    if (gSoundMono != 0) {
         pitch = 0x1400;
     } else {
         pitch = arg0->pan;
@@ -742,7 +727,7 @@ void SoundSeq_SetVoiceMix(SndChannel *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 
         pitch += arg0->panOffset >> 1;
         pitch += arg0->panShift;
     }
-    if (lbl_8031ACA8 == 0) {
+    if (gSoundMono == 0) {
         current = arg0->angle;
         fraction = (f32)(s32)(current & 0x3FFF) / 16384.0f;
         offset = current & 0xFFFF;
@@ -789,7 +774,6 @@ void SoundSeq_SetVoiceMix(SndChannel *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 
     else if (volume < 0) volume = 0;
     SoundChannel_SetLowPass(arg0->index, arg0->lowPassOn & 1, volume);
 }
-/* The values of a channel that a sequence moves little by little. */
 void SoundSeq_PlayNextNote(void *);
 void SoundSeq_UpdatePitch(SndChannel *);
 /* One turn of a sequence: its commands, and one step of the tempo, the level, the pan and the surround. */
@@ -836,7 +820,7 @@ void SoundSeq_UpdateSequence(void *arg0) {
 }
 
 s32 SoundSeq_IsCodeValid(void *arg0) {
-    Obj80030470 *obj = (Obj80030470 *)arg0;
+    SndChannel *obj = arg0;
     u8 *start;
     u8 *end;
 
@@ -847,10 +831,10 @@ s32 SoundSeq_IsCodeValid(void *arg0) {
     default:
         return 0;
     case 2:
-        if (lbl_802418B8[0].ptr == 0) {
+        if (gSoundBanks[0].sounds == NULL) {
             return 0;
         }
-        start = *(u8 **)(lbl_802418B8[0].ptr + 0xC);
+        start = (u8 *)gSoundBanks[0].sounds->tracks;
         if (start == 0) {
             return 0;
         }
@@ -871,9 +855,8 @@ s32 SoundSeq_IsCodeValid(void *arg0) {
 }
 s32 SoundSeq_RunCommand(u32, SndChannel *, void *);
 void SoundSeq_SetWave(void *, u8, s32);
-/* What a note needs of its channel. */
-extern u16 lbl_80154830[74];
-static inline u8 peekCommand80030570(const SndChannel *p) {
+extern u16 gSoundPitchRatios[74];
+static inline u8 peekCommand(const SndChannel *p) {
     return *p->code;
 }
 /* Reads the sequence of a channel up to its next note and starts it. */
@@ -1005,8 +988,8 @@ void SoundSeq_PlayNextNote(void *arg0) {
     key = pitch >> 8;
     next = key + 1;
     fraction = pitch & 0xFF;
-    sample = lbl_80154830[key];
-    nextSample = lbl_80154830[next];
+    sample = gSoundPitchRatios[key];
+    nextSample = gSoundPitchRatios[next];
     delta = nextSample - sample;
     SoundChannel_SetPitch(p->index, (sample + ((delta * fraction) >> 8)) * 16);
     if (fresh) {
@@ -1016,7 +999,7 @@ void SoundSeq_PlayNextNote(void *arg0) {
         }
         SoundChannel_Restart(p->index);
     }
-    if (peekCommand80030570(p) == 0xE4 && p->bendTime == 0) {
+    if (peekCommand(p) == 0xE4 && p->bendTime == 0) {
         p->code++;
         p->bendWait = *p->code++;
         p->bendTime = *p->code++;
@@ -1080,8 +1063,8 @@ void SoundSeq_UpdatePitch(SndChannel *arg0) {
                 } else {
                     nextIndex = (phase >> 8) + 1;
                     fraction = phase & 0xFF;
-                    sample = lbl_80154B48[phase >> 8];
-                    nextSample = lbl_80154B48[nextIndex];
+                    sample = gSoundGlideCurve[phase >> 8];
+                    nextSample = gSoundGlideCurve[nextIndex];
                     delta = nextSample - sample;
                     base = arg0->bendEnd;
                     value = base + (((arg0->bendStart - base) *
@@ -1098,8 +1081,8 @@ void SoundSeq_UpdatePitch(SndChannel *arg0) {
                 } else {
                     nextIndex = (phase >> 8) + 1;
                     fraction = phase & 0xFF;
-                    sample = lbl_80154D4C[phase >> 8];
-                    nextSample = lbl_80154D4C[nextIndex];
+                    sample = gSoundBendCurve[phase >> 8];
+                    nextSample = gSoundBendCurve[nextIndex];
                     delta = nextSample - sample;
                     base = arg0->bendEnd;
                     value = base + (((arg0->bendStart - base) *
@@ -1126,8 +1109,8 @@ void SoundSeq_UpdatePitch(SndChannel *arg0) {
             arg0->vibratoPhase += arg0->vibratoSpeed;
             angle = arg0->vibratoPhase;
             index = angle >> 8;
-            nextSample = lbl_80154948[(index + 1) & 0xFF];
-            base = lbl_80154948[index & 0xFF];
+            nextSample = gSoundSine[(index + 1) & 0xFF];
+            base = gSoundSine[index & 0xFF];
             wave = nextSample - base;
             wave *= (u8)angle;
             wave = base + (wave >> 8);
@@ -1155,8 +1138,8 @@ void SoundSeq_UpdatePitch(SndChannel *arg0) {
             arg0->noiseAt = (u8)phase;
             index = (arg0->noiseIndex + 1) & 0x7F;
             arg0->noiseIndex = index;
-            sample = lbl_80154F50[index];
-            nextSample = lbl_80154F50[(u8)index + 1];
+            sample = gSoundNoiseBytes[index];
+            nextSample = gSoundNoiseBytes[(u8)index + 1];
             sample = (u8)sample | ((u8)nextSample << 8);
             noise = arg0->noiseMask & sample;
         }
@@ -1170,8 +1153,8 @@ void SoundSeq_UpdatePitch(SndChannel *arg0) {
     tableIndex = volume >> 8;
     nextIndex = tableIndex + 1;
     fraction = volume & 0xFF;
-    sample = lbl_80154830[tableIndex];
-    nextSample = lbl_80154830[nextIndex];
+    sample = gSoundPitchRatios[tableIndex];
+    nextSample = gSoundPitchRatios[nextIndex];
     delta = nextSample - sample;
     SoundChannel_SetPitch(arg0->index,
         (sample + ((delta * fraction) >> 8)) * 16);
@@ -1179,19 +1162,19 @@ void SoundSeq_UpdatePitch(SndChannel *arg0) {
 
 #pragma use_lmw_stmw on
 void SoundSeq_StopAllExcept(s32 arg0) {
-    u8 *p = ((u8 *)lbl_80236930);
+    SndChannel *p = gSoundChannels;
     s32 i = 0;
     do {
-        if (((SndChannel *)p)->owner == 0 && !(((SndChannel *)p)->flags & arg0) && ((SndChannel *)p)->id != 0) {
-            SoundChannel_SetVolume(*(u16 *)(p + 4), 0);
-            SoundChannel_Release(*(u16 *)(p + 4));
-            ((SndChannel *)p)->id = 0;
-            ((SndChannel *)p)->level = 0;
-            ((SndChannel *)p)->priority = 0;
-            ((SndChannel *)p)->releaseWait = 3;
+        if (p->owner == 0 && !(p->flags & arg0) && p->id != 0) {
+            SoundChannel_SetVolume(p->index, 0);
+            SoundChannel_Release(p->index);
+            p->id = 0;
+            p->level = 0;
+            p->priority = 0;
+            p->releaseWait = 3;
         }
         i++;
-        p += 0x254;
+        p++;
     } while (i < 0x37);
 }
 #pragma use_lmw_stmw reset
@@ -1203,11 +1186,11 @@ s32 Sound_GetChannelOwner(void *arg0) {
 }
 
 void Sound_SetChannelOwner(s32 arg0, s32 arg1) {
-    u8 *p;
+    SndChannel *p;
     if (arg0 < 0x37) {
-        p = ((u8 *)lbl_80236930) + arg0 * 0x254;
-        if (p != NULL && *(u32 *)p == 0x5A5A5A5A && ((SndChannel *)p)->magicEnd == 0x8A8A8A8A) {
-            ((SndChannel *)p)->owner = arg1;
+        p = &gSoundChannels[arg0];
+        if (p != NULL && p->magic == 0x5A5A5A5A && p->magicEnd == 0x8A8A8A8A) {
+            p->owner = arg1;
         }
     }
 }
@@ -1218,40 +1201,27 @@ s32 Sound_CalcLerp(s32 arg0, s32 arg1, s32 arg2) {
     return arg0 + ((arg1 * (u8)arg2) >> 8);
 }
 #pragma dont_inline reset
-/* One key of the drum set: its wave, pitch, envelope and place. */
-typedef struct DrumKey80030E3C {
-    u8 wave;
-    s8 transpose;
-    s8 tune;
-    u8 attack;
-    u8 decay;
-    u8 hold;
-    u8 sustain;
-    u8 release;
-    u8 pan;
-    u8 unk9[3];
-} DrumKey80030E3C;
 void SoundSeq_SetInstrumentWave(SndChannel *, s32, s32, s32);
 void SoundSeq_SetPlainWave(SndChannel *, s32, s32);
-static inline s32 key80030E3C(s32 note) {
+static inline s32 drumKeyOf(s32 note) {
     return note - 72;
 }
 /* Chooses the wave of a channel: directly or through a key of the drum set. */
 void SoundSeq_SetWave(void *arg0, u8 wave, s32 note) {
     SndChannel *p = arg0;
     s32 number;
-    DrumKey80030E3C *keys = NULL;
+    DrumKey *keys = NULL;
     s32 bank;
 
     if (note != 0) {
-        keys = lbl_8023EC10->waves;
+        keys = gDrumSet->waves;
         if (keys == NULL) {
             return;
         }
-        if (lbl_8023EC10->count <= key80030E3C(note)) {
+        if (gDrumSet->count <= drumKeyOf(note)) {
             return;
         }
-        wave = keys[key80030E3C(note)].wave;
+        wave = keys[drumKeyOf(note)].wave;
     }
     p->wave = wave;
     number = wave;
@@ -1261,24 +1231,24 @@ void SoundSeq_SetWave(void *arg0, u8 wave, s32 note) {
         ((void (*)(void *))fn_80027170)(p);
         bank = p->bank;
     }
-    if (lbl_8023EC20[bank].kind == 0) {
+    if (gWaveBanks[bank].kind == 0) {
         return;
     }
-    if (lbl_8023EC20[bank].kind == 1) {
+    if (gWaveBanks[bank].kind == 1) {
         SoundSeq_SetInstrumentWave((SndChannel *)p, bank, number, note);
     } else {
         SoundSeq_SetPlainWave((SndChannel *)p, bank, number);
     }
     if (p->requestPan == 0 && p->fixedPan == 0) {
         if (keys != NULL) {
-            p->pan = keys[ key80030E3C(note) ].pan << 8;
+            p->pan = keys[ drumKeyOf(note) ].pan << 8;
         } else {
             p->pan = 0x1400;
         }
     }
 }
 /* The envelope and the pitch of a wave, as the engine wants them. */
-typedef struct WaveSetup80030F68 {
+typedef struct WaveSetup {
     s32 unk0;
     s32 address;
     s32 transpose;
@@ -1288,47 +1258,22 @@ typedef struct WaveSetup80030F68 {
     s32 sustain;
     s32 hold;
     s32 release;
-} WaveSetup80030F68;
-/* A wave with its pitch and its envelope. */
-typedef struct WaveRecord80030F68 {
-    s32 address;
-    s8 transpose;
-    s8 tune;
-    u8 attack;
-    u8 decay;
-    u8 hold;
-    u8 sustain;
-    u8 release;
-    u8 unkB;
-} WaveRecord80030F68;
-/* One key of the drum set: its wave, pitch, envelope and place. */
-typedef struct DrumKey80030F68 {
-    u8 wave;
-    s8 transpose;
-    s8 tune;
-    u8 attack;
-    u8 decay;
-    u8 hold;
-    u8 sustain;
-    u8 release;
-    u8 pan;
-    u8 unk9[3];
-} DrumKey80030F68;
+} WaveSetup;
 /* Gives a channel a wave of a bank with envelopes; a drum key brings its own. */
 void SoundSeq_SetInstrumentWave(SndChannel *p, s32 bank, s32 wave, s32 note) {
-    WaveSetup80030F68 setup;
+    WaveSetup setup;
     s32 mode;
 
-    if (lbl_8023EC20[bank].count <= wave) {
+    if (gWaveBanks[bank].count <= wave) {
         return;
     }
-    if (lbl_8023E940[bank] == 0) {
+    if (gWaveBankAddresses[bank] == 0) {
         return;
     }
-    setup.address = ((WaveRecord80030F68 *)lbl_8023EC20[bank].waves)[wave].address;
-    setup.address += lbl_8023E940[bank];
+    setup.address = ((InstrumentWave *)gWaveBanks[bank].waves)[wave].address;
+    setup.address += gWaveBankAddresses[bank];
     if (note != 0) {
-        DrumKey80030F68 *key = &((DrumKey80030F68 *)lbl_8023EC10->waves)[note - 72];
+        DrumKey *key = &((DrumKey *)gDrumSet->waves)[note - 72];
         setup.transpose = key->transpose;
         setup.tune = key->tune;
         setup.attack = key->attack;
@@ -1338,7 +1283,7 @@ void SoundSeq_SetInstrumentWave(SndChannel *p, s32 bank, s32 wave, s32 note) {
         setup.release = key->release;
         mode = 0;
     } else {
-        WaveRecord80030F68 *record = &((WaveRecord80030F68 *)lbl_8023EC20[bank].waves)[wave];
+        InstrumentWave *record = &((InstrumentWave *)gWaveBanks[bank].waves)[wave];
         setup.transpose = record->transpose;
         setup.tune = record->tune;
         setup.attack = record->attack;
@@ -1348,7 +1293,7 @@ void SoundSeq_SetInstrumentWave(SndChannel *p, s32 bank, s32 wave, s32 note) {
         setup.release = record->release;
         mode = 1;
     }
-    ((void (*)(void *, s32, WaveSetup80030F68 *))SoundDirector_AdjustWaveSetup)(p, mode, &setup);
+    ((void (*)(void *, s32, WaveSetup *))SoundDirector_AdjustWaveSetup)(p, mode, &setup);
     p->transposeWave = setup.transpose;
     p->tuneWave = setup.tune;
     p->release = setup.release;
@@ -1357,30 +1302,18 @@ void SoundSeq_SetInstrumentWave(SndChannel *p, s32 bank, s32 wave, s32 note) {
     SoundEnvelope_SetAttackDecaySustain(p->index, setup.attack, setup.decay, setup.sustain);
     SoundEnvelope_SetHoldRelease(p->index, setup.hold, setup.release);
 }
-/* The envelope and the pitch of a wave, as the engine wants them. */
-typedef struct WaveSetup80031104 {
-    s32 unk0;
-    s32 address;
-    s32 transpose;
-    s32 tune;
-    s32 attack;
-    s32 decay;
-    s32 sustain;
-    s32 hold;
-    s32 release;
-} WaveSetup80031104;
 /* Gives a channel a wave of a plain bank, with the usual envelope. */
 void SoundSeq_SetPlainWave(SndChannel *p, s32 bank, s32 wave) {
-    WaveSetup80031104 setup;
+    WaveSetup setup;
 
-    if (lbl_8023EC20[bank].count <= wave) {
+    if (gWaveBanks[bank].count <= wave) {
         return;
     }
-    if (lbl_8023E940[bank] == 0) {
+    if (gWaveBankAddresses[bank] == 0) {
         return;
     }
-    setup.address = ((s32 *)lbl_8023EC20[bank].waves)[wave];
-    setup.address += lbl_8023E940[bank];
+    setup.address = ((s32 *)gWaveBanks[bank].waves)[wave];
+    setup.address += gWaveBankAddresses[bank];
     setup.transpose = 0;
     setup.tune = 0;
     setup.attack = 127;
@@ -1388,7 +1321,7 @@ void SoundSeq_SetPlainWave(SndChannel *p, s32 bank, s32 wave) {
     setup.sustain = 0;
     setup.hold = 0;
     setup.release = 31;
-    ((void (*)(void *, s32, WaveSetup80031104 *))SoundDirector_AdjustWaveSetup)(p, 2, &setup);
+    ((void (*)(void *, s32, WaveSetup *))SoundDirector_AdjustWaveSetup)(p, 2, &setup);
     p->transposeWave = setup.transpose;
     p->tuneWave = setup.tune;
     p->release = setup.release;
@@ -1434,15 +1367,15 @@ s32 SoundSeq_CmdRest(SndChannel *arg0, u8 *volatile *arg1) {
     return 1;
 }
 
-s32 SoundSeq_CmdSetLengthAndGate(u8* arg0, u8 *volatile *arg1) {
-    ((SndChannel *)arg0)->wait = *(*arg1)++;
-    ((SndChannel *)arg0)->gate = *(*arg1)++;
-    if (((SndChannel *)arg0)->gate == 0) {
-        ((SndChannel *)arg0)->gatePart = 0;
+s32 SoundSeq_CmdSetLengthAndGate(SndChannel *arg0, u8 *volatile *arg1) {
+    arg0->wait = *(*arg1)++;
+    arg0->gate = *(*arg1)++;
+    if (arg0->gate == 0) {
+        arg0->gatePart = 0;
     } else {
-        ((SndChannel *)arg0)->gatePart = (((SndChannel *)arg0)->gate * ((SndChannel *)arg0)->wait) >> 7;
-        if (((SndChannel *)arg0)->gatePart == 0) {
-            ((SndChannel *)arg0)->gatePart = 1;
+        arg0->gatePart = (arg0->gate * arg0->wait) >> 7;
+        if (arg0->gatePart == 0) {
+            arg0->gatePart = 1;
         }
     }
     return 1;
@@ -1857,15 +1790,15 @@ s32 SoundSeq_CmdPlayRandom(SndChannel *arg0, u8 *volatile *arg1) {
     u8 c;
     u8 b = *(*arg1)++;
     sp8 = b;
-    sp8 = b + (((SndChannel *)arg0)->soundBank << 8);
+    sp8 = b + (arg0->soundBank << 8);
     SoundDirector_AdjustSeqRandomSound(arg0, &sp8);
     c = *(*arg1)++;
     SoundSeq_PlayFromGroup(arg0, sp8, 0xFF - c);
     return 0;
 }
-extern u16 lbl_80154018[];
-extern u16 lbl_8031A1B0;
-extern s32 lbl_8031AC94;
+extern u16 gSoundSeqSoundIds[];
+extern u16 gSoundSeqSoundCount;
+extern s32 gSoundSeqOrderCount;
 #pragma push
 /* Command 250: starts another sound. */
 s32 SoundSeq_CmdPlaySound(SndChannel *p, u8 *volatile *code) {
@@ -1877,32 +1810,32 @@ s32 SoundSeq_CmdPlaySound(SndChannel *p, u8 *volatile *code) {
 
     sound = *(*code)++;
     sound += p->soundBank << 8;
-    count = lbl_8031A1B0;
-    table = lbl_80154018;
-    owned = fn_80027190(p, &table, &count, &sound, 250);
-    if (lbl_8031AC94 >= 48) {
+    count = gSoundSeqSoundCount;
+    table = gSoundSeqSoundIds;
+    owned = SoundDirector_AdjustSeqSoundTable(p, &table, &count, &sound, 250);
+    if (gSoundSeqOrderCount >= 48) {
         return 0;
     }
     if (sound >= count) {
         return 0;
     }
-    lbl_80240B68[lbl_8031AC94].kind = 0;
-    lbl_80240B68[lbl_8031AC94].id = table[sound];
-    lbl_80240B68[lbl_8031AC94].a = 0;
-    lbl_80240B68[lbl_8031AC94].b = 0;
-    lbl_80240B68[lbl_8031AC94].c = 0;
+    gSoundSeqOrders[gSoundSeqOrderCount].kind = 0;
+    gSoundSeqOrders[gSoundSeqOrderCount].id = table[sound];
+    gSoundSeqOrders[gSoundSeqOrderCount].a = 0;
+    gSoundSeqOrders[gSoundSeqOrderCount].b = 0;
+    gSoundSeqOrders[gSoundSeqOrderCount].c = 0;
     if (owned != 0) {
-        lbl_80240B68[lbl_8031AC94].owner = p->id;
+        gSoundSeqOrders[gSoundSeqOrderCount].owner = p->id;
     } else {
-        lbl_80240B68[lbl_8031AC94].owner = 0;
+        gSoundSeqOrders[gSoundSeqOrderCount].owner = 0;
     }
-    lbl_8031AC94++;
+    gSoundSeqOrderCount++;
     return 0;
 }
 #pragma pop
-extern u16 lbl_80154018[];
-extern u16 lbl_8031A1B0;
-extern s32 lbl_8031AC94;
+extern u16 gSoundSeqSoundIds[];
+extern u16 gSoundSeqSoundCount;
+extern s32 gSoundSeqOrderCount;
 #pragma push
 /* Command 251: stops another sound, fading it out. */
 s32 SoundSeq_CmdStopSound(SndChannel *p, u8 *volatile *code) {
@@ -1916,36 +1849,36 @@ s32 SoundSeq_CmdStopSound(SndChannel *p, u8 *volatile *code) {
     sound = *(*code)++;
     sound += p->soundBank << 8;
     time = *(*code)++;
-    count = lbl_8031A1B0;
-    table = lbl_80154018;
-    owned = fn_80027190(p, &table, &count, &sound, 251);
-    if (lbl_8031AC94 >= 48) {
+    count = gSoundSeqSoundCount;
+    table = gSoundSeqSoundIds;
+    owned = SoundDirector_AdjustSeqSoundTable(p, &table, &count, &sound, 251);
+    if (gSoundSeqOrderCount >= 48) {
         return 0;
     }
     if (sound >= count) {
         return 0;
     }
-    lbl_80240B68[lbl_8031AC94].kind = 1;
-    lbl_80240B68[lbl_8031AC94].id = table[sound];
+    gSoundSeqOrders[gSoundSeqOrderCount].kind = 1;
+    gSoundSeqOrders[gSoundSeqOrderCount].id = table[sound];
     if (time == 0) {
-        lbl_80240B68[lbl_8031AC94].a = 4000;
+        gSoundSeqOrders[gSoundSeqOrderCount].a = 4000;
     } else {
-        lbl_80240B68[lbl_8031AC94].a = time * 10;
+        gSoundSeqOrders[gSoundSeqOrderCount].a = time * 10;
     }
-    lbl_80240B68[lbl_8031AC94].b = 0;
-    lbl_80240B68[lbl_8031AC94].c = 0;
+    gSoundSeqOrders[gSoundSeqOrderCount].b = 0;
+    gSoundSeqOrders[gSoundSeqOrderCount].c = 0;
     if (owned != 0) {
-        lbl_80240B68[lbl_8031AC94].owner = p->id;
+        gSoundSeqOrders[gSoundSeqOrderCount].owner = p->id;
     } else {
-        lbl_80240B68[lbl_8031AC94].owner = 0;
+        gSoundSeqOrders[gSoundSeqOrderCount].owner = 0;
     }
-    lbl_8031AC94++;
+    gSoundSeqOrderCount++;
     return 0;
 }
 #pragma pop
-extern u16 lbl_80154018[];
-extern u16 lbl_8031A1B0;
-extern s32 lbl_8031AC94;
+extern u16 gSoundSeqSoundIds[];
+extern u16 gSoundSeqSoundCount;
+extern s32 gSoundSeqOrderCount;
 #pragma push
 /* Command 252: slides the pitch of another sound. */
 s32 SoundSeq_CmdSlideSoundPitch(SndChannel *p, u8 *volatile *code) {
@@ -1957,32 +1890,32 @@ s32 SoundSeq_CmdSlideSoundPitch(SndChannel *p, u8 *volatile *code) {
 
     sound = *(*code)++;
     sound += p->soundBank << 8;
-    count = lbl_8031A1B0;
-    table = lbl_80154018;
-    owned = fn_80027190(p, &table, &count, &sound, 252);
-    if (lbl_8031AC94 >= 48) {
+    count = gSoundSeqSoundCount;
+    table = gSoundSeqSoundIds;
+    owned = SoundDirector_AdjustSeqSoundTable(p, &table, &count, &sound, 252);
+    if (gSoundSeqOrderCount >= 48) {
         return 0;
     }
     if (sound >= count) {
         return 0;
     }
-    lbl_80240B68[lbl_8031AC94].kind = 2;
-    lbl_80240B68[lbl_8031AC94].id = table[sound];
-    lbl_80240B68[lbl_8031AC94].a = *(*code)++;
-    lbl_80240B68[lbl_8031AC94].b = (s8)*(*code)++ << 8;
-    lbl_80240B68[lbl_8031AC94].c = 0;
+    gSoundSeqOrders[gSoundSeqOrderCount].kind = 2;
+    gSoundSeqOrders[gSoundSeqOrderCount].id = table[sound];
+    gSoundSeqOrders[gSoundSeqOrderCount].a = *(*code)++;
+    gSoundSeqOrders[gSoundSeqOrderCount].b = (s8)*(*code)++ << 8;
+    gSoundSeqOrders[gSoundSeqOrderCount].c = 0;
     if (owned != 0) {
-        lbl_80240B68[lbl_8031AC94].owner = p->id;
+        gSoundSeqOrders[gSoundSeqOrderCount].owner = p->id;
     } else {
-        lbl_80240B68[lbl_8031AC94].owner = 0;
+        gSoundSeqOrders[gSoundSeqOrderCount].owner = 0;
     }
-    lbl_8031AC94++;
+    gSoundSeqOrderCount++;
     return 0;
 }
 #pragma pop
-extern u16 lbl_80154018[];
-extern u16 lbl_8031A1B0;
-extern s32 lbl_8031AC94;
+extern u16 gSoundSeqSoundIds[];
+extern u16 gSoundSeqSoundCount;
+extern s32 gSoundSeqOrderCount;
 #pragma push
 /* Command 253: slides the volume of another sound. */
 s32 SoundSeq_CmdSlideSoundVolume(SndChannel *p, u8 *volatile *code) {
@@ -1994,32 +1927,32 @@ s32 SoundSeq_CmdSlideSoundVolume(SndChannel *p, u8 *volatile *code) {
 
     sound = *(*code)++;
     sound += p->soundBank << 8;
-    count = lbl_8031A1B0;
-    table = lbl_80154018;
-    owned = fn_80027190(p, &table, &count, &sound, 253);
-    if (lbl_8031AC94 >= 48) {
+    count = gSoundSeqSoundCount;
+    table = gSoundSeqSoundIds;
+    owned = SoundDirector_AdjustSeqSoundTable(p, &table, &count, &sound, 253);
+    if (gSoundSeqOrderCount >= 48) {
         return 0;
     }
     if (sound >= count) {
         return 0;
     }
-    lbl_80240B68[lbl_8031AC94].kind = 3;
-    lbl_80240B68[lbl_8031AC94].id = table[sound];
-    lbl_80240B68[lbl_8031AC94].a = *(*code)++;
-    lbl_80240B68[lbl_8031AC94].b = (s8)*(*code)++ << 8;
-    lbl_80240B68[lbl_8031AC94].c = 0;
+    gSoundSeqOrders[gSoundSeqOrderCount].kind = 3;
+    gSoundSeqOrders[gSoundSeqOrderCount].id = table[sound];
+    gSoundSeqOrders[gSoundSeqOrderCount].a = *(*code)++;
+    gSoundSeqOrders[gSoundSeqOrderCount].b = (s8)*(*code)++ << 8;
+    gSoundSeqOrders[gSoundSeqOrderCount].c = 0;
     if (owned != 0) {
-        lbl_80240B68[lbl_8031AC94].owner = p->id;
+        gSoundSeqOrders[gSoundSeqOrderCount].owner = p->id;
     } else {
-        lbl_80240B68[lbl_8031AC94].owner = 0;
+        gSoundSeqOrders[gSoundSeqOrderCount].owner = 0;
     }
-    lbl_8031AC94++;
+    gSoundSeqOrderCount++;
     return 0;
 }
 #pragma pop
-extern u16 lbl_80154018[];
-extern u16 lbl_8031A1B0;
-extern s32 lbl_8031AC94;
+extern u16 gSoundSeqSoundIds[];
+extern u16 gSoundSeqSoundCount;
+extern s32 gSoundSeqOrderCount;
 #pragma push
 /* Command 254: slides the pan of another sound. */
 s32 SoundSeq_CmdSlideSoundPan(SndChannel *p, u8 *volatile *code) {
@@ -2031,34 +1964,34 @@ s32 SoundSeq_CmdSlideSoundPan(SndChannel *p, u8 *volatile *code) {
 
     sound = *(*code)++;
     sound += p->soundBank << 8;
-    count = lbl_8031A1B0;
-    table = lbl_80154018;
-    owned = fn_80027190(p, &table, &count, &sound, 254);
-    if (lbl_8031AC94 >= 48) {
+    count = gSoundSeqSoundCount;
+    table = gSoundSeqSoundIds;
+    owned = SoundDirector_AdjustSeqSoundTable(p, &table, &count, &sound, 254);
+    if (gSoundSeqOrderCount >= 48) {
         return 0;
     }
     if (sound >= count) {
         return 0;
     }
-    lbl_80240B68[lbl_8031AC94].kind = 4;
-    lbl_80240B68[lbl_8031AC94].id = table[sound];
-    lbl_80240B68[lbl_8031AC94].a = *(*code)++;
-    lbl_80240B68[lbl_8031AC94].b = (s8)*(*code)++ << 7;
-    lbl_80240B68[lbl_8031AC94].c = 0;
+    gSoundSeqOrders[gSoundSeqOrderCount].kind = 4;
+    gSoundSeqOrders[gSoundSeqOrderCount].id = table[sound];
+    gSoundSeqOrders[gSoundSeqOrderCount].a = *(*code)++;
+    gSoundSeqOrders[gSoundSeqOrderCount].b = (s8)*(*code)++ << 7;
+    gSoundSeqOrders[gSoundSeqOrderCount].c = 0;
     if (owned != 0) {
-        lbl_80240B68[lbl_8031AC94].owner = p->id;
+        gSoundSeqOrders[gSoundSeqOrderCount].owner = p->id;
     } else {
-        lbl_80240B68[lbl_8031AC94].owner = 0;
+        gSoundSeqOrders[gSoundSeqOrderCount].owner = 0;
     }
-    lbl_8031AC94++;
+    gSoundSeqOrderCount++;
     return 0;
 }
 #pragma pop
-extern u8 lbl_801548C4[];
-extern s32 lbl_8031AC90;
-extern s32 lbl_8031ACA0;
-static inline s32 frame80032710(void) { return lbl_8031ACA0; }
-static inline s32 around80032710(s32 value, s32 range) {
+extern u8 gSoundRandomBytes[];
+extern s32 gSoundRandomSeed;
+extern s32 gSoundFrameCount;
+static inline s32 getFrameCount(void) { return gSoundFrameCount; }
+static inline s32 around(s32 value, s32 range) {
     while (value > range) {
         value >>= 1;
     }
@@ -2077,26 +2010,26 @@ s32 SoundSeq_CmdRandomize(SndChannel *p, u8 *volatile *code) {
 
     kind = *(*code)++;
     range = *(*code)++;
-    seed = lbl_8031AC90;
+    seed = gSoundRandomSeed;
     i = seed & 0x7F;
     seed++;
-    lbl_8031AC90 = seed;
-    value = lbl_801548C4[i] << 8;
-    value += lbl_801548C4[(i + 1) & 0x7F] << 8;
-    value = ((value + ((u32)frame80032710() >> 1)) + (lbl_801548C4[(i + 1) & 0x7F] + (seed >> 7)));
+    gSoundRandomSeed = seed;
+    value = gSoundRandomBytes[i] << 8;
+    value += gSoundRandomBytes[(i + 1) & 0x7F] << 8;
+    value = ((value + ((u32)getFrameCount() >> 1)) + (gSoundRandomBytes[(i + 1) & 0x7F] + (seed >> 7)));
 
     switch (kind) {
     case 1:
         range *= 2;
-        p->volumeShift = around80032710(value & 0xFF, range);
+        p->volumeShift = around(value & 0xFF, range);
         break;
     case 0:
         range <<= 8;
-        p->pitchShift = around80032710((value >> 3) & 0x3FFF, range);
+        p->pitchShift = around((value >> 3) & 0x3FFF, range);
         break;
     case 2:
         range *= 80;
-        p->panShift = around80032710(value & 0x27FF, range);
+        p->panShift = around(value & 0x27FF, range);
         break;
     }
     return 0;
@@ -2109,14 +2042,14 @@ s32 SoundSeq_CmdAddPriority(SndChannel *arg0, u8 *volatile *arg1) {
     if (v > 0x80) {
         v -= 0x100;
     }
-    v += (u16)((SndChannel *)arg0)->priority;
+    v += arg0->priority;
     if (v > 0xFF) {
         v = 0xFF;
     }
     if (v < 0) {
         v = 0;
     }
-    ((SndChannel *)arg0)->priority = (u8)v;
+    arg0->priority = (u8)v;
     return 0;
 }
 
@@ -2131,7 +2064,7 @@ s32 SoundSeq_CmdRequestFxChange_8003285C(SndChannel *arg0, u8 *volatile *arg1) {
 
 s32 fn_800328B0(SndChannel *arg0, u8 *volatile *arg1) {
     u8 *p = *arg1;
-    arg0->unk20C = *p;
+    arg0->kept[2] = *p;
     *arg1 = p + 2;
     return 0;
 }
@@ -2146,12 +2079,7 @@ s32 fn_800328B0(SndChannel *arg0, u8 *volatile *arg1) {
 
 #pragma auto_inline reset
 
-/* Voice bank descriptor: docs ingenieria-inversa.md, stride 0x14. */
 
-extern struct VoiceSlot {
-    void *ptr;
-    s32 count;
-} lbl_8029BF80[4];
 
 #pragma auto_inline off
 
@@ -2166,7 +2094,6 @@ extern struct VoiceSlot {
 
 #pragma auto_inline reset
 
-/* Voice work area at gSoundDir: two base directories, then bank slots and tables. */
 
 #pragma auto_inline off
 
@@ -2194,46 +2121,6 @@ extern struct VoiceSlot {
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-/* Stream of the second kind (index 0x800 base layout): fields used while starting a bank phrase. */
-typedef struct PhraseStream {
-    s32 f0;
-    u8 pad4[0x810 - 4];
-    s32 phrase;
-    s32 volume;
-    u8 pad818[4];
-    s32 playRate;
-    s32 ratio;
-    u8 pad824[0x830 - 0x824];
-    s32 f830;
-    u8 pad834[0x840 - 0x834];
-    s32 voiceL;
-    s32 voiceR;
-    u8 pad848[0x878 - 0x848];
-    s32 pending;
-    u8 pad87c[0x8AC - 0x87C];
-    s32 f8ac;
-    s32 f8b0;
-    s32 f8b4;
-    s32 f8b8;
-    s32 f8bc;
-    u8 pad8c0[4];
-    s32 hRight;
-    s32 hLeft;
-    u8 pad8cc[0x8D8 - 0x8CC];
-    s32 f8d8;
-    u8 pad8dc[4];
-    s32 f8e0;
-    s32 f8e4;
-    s32 f8e8;
-    s32 f8ec;
-    s32 f8f0;
-    s32 f8f4;
-    s32 f8f8;
-    s32 f8fc;
-    s8 *bufL[2];
-    s8 *bufR[2];
-    void *dst[4];
-} PhraseStream;
 
 extern s32 gSoundPaused;
 M2C_UNK SoundChannel_SetPitch(s32, u32);
@@ -2260,12 +2147,7 @@ M2C_UNK SoundChannel_SetPitch(s32, u32);
 #pragma function_align 4
 
 #pragma pop
-/* Statics of the original audio-thread file (thread, its stack, two queues and their messages),
-   still merged into this one. */
 
-/* Pending index-sector read of a stream (0x8CC): 1 while the DVD request is still busy; once done, frees it,
-   stores the sector into the bank's index table and hands the data on. Inlined into KssStream_StartPhrase. */
-typedef struct KssIndexEntry { s32 a; s32 b; } KssIndexEntry;
 #pragma auto_inline off
 
 #pragma dont_inline on
@@ -2290,7 +2172,6 @@ typedef struct KssIndexEntry { s32 a; s32 b; } KssIndexEntry;
 
 #pragma dont_inline reset
 
-/* Per voice bank (voiceN.bin): its phrase sector table once loaded (u16 per phrase) and how many phrases. */
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -2298,13 +2179,13 @@ typedef struct KssIndexEntry { s32 a; s32 b; } KssIndexEntry;
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-u16 lbl_80154830[74] = {
+u16 gSoundPitchRatios[74] = {
     256, 271, 287, 304, 323, 342, 362, 384, 406, 431, 456, 483, 512, 542, 575, 609, 645, 683, 724, 767, 813, 861,
     912, 967, 1024, 1085, 1149, 1218, 1290, 1367, 1448, 1534, 1625, 1722, 1825, 1933, 2048, 2170, 2299, 2435, 2580,
     2734, 2896, 3069, 3251, 3444, 3649, 3866, 4096, 4340, 4598, 4870, 5161, 5468, 5793, 6137, 6502, 6889, 7299,
     7732, 8192, 8679, 9195, 9742, 10321, 10935, 11585, 12274, 13004, 13777, 14596, 15464, 16383, 0
 };
-u8 lbl_801548C4[132] = {
+u8 gSoundRandomBytes[132] = {
     159, 60, 178, 82, 175, 69, 199, 137, 16, 127, 224, 157, 220, 31, 97, 22, 57, 201, 156, 235, 87, 8, 102, 248, 90,
     36, 191, 14, 62, 21, 75, 219, 171, 245, 49, 12, 67, 2, 85, 222, 65, 218, 189, 174, 25, 176, 72, 87, 186, 163,
     54, 11, 249, 223, 23, 168, 4, 12, 224, 145, 24, 93, 221, 211, 40, 138, 242, 17, 89, 111, 6, 10, 52, 42, 121,
@@ -2312,7 +2193,7 @@ u8 lbl_801548C4[132] = {
     63, 214, 108, 183, 73, 34, 188, 101, 250, 207, 2, 177, 70, 240, 154, 215, 226, 15, 17, 197, 116, 246, 122, 44,
     143, 251, 25, 106, 229, 0, 0, 0
 };
-s16 lbl_80154948[256] = {
+s16 gSoundSine[256] = {
     0, 6, 13, 19, 25, 31, 38, 44, 50, 56, 62, 68, 74, 80, 86, 92, 98, 104, 109, 115, 121, 126, 132, 137, 142, 147,
     152, 157, 162, 167, 172, 177, 181, 185, 190, 194, 198, 202, 206, 209, 213, 216, 220, 223, 226, 229, 231, 234,
     237, 239, 241, 243, 245, 247, 248, 250, 251, 252, 253, 254, 255, 255, 256, 256, 256, 256, 256, 255, 255, 254,
@@ -2327,7 +2208,7 @@ s16 lbl_80154948[256] = {
     -142, -137, -132, -126, -121, -115, -109, -104, -98, -92, -86, -80, -74, -68, -62, -56, -50, -44, -38, -31, -25,
     -19, -13, -6
 };
-u16 lbl_80154B48[258] = {
+u16 gSoundGlideCurve[258] = {
     0, 402, 804, 1206, 1608, 2010, 2412, 2814, 3216, 3617, 4019, 4420, 4821, 5222, 5623, 6023, 6424, 6824, 7224,
     7623, 8022, 8421, 8820, 9218, 9616, 10014, 10411, 10808, 11204, 11600, 11996, 12391, 12785, 13180, 13573, 13966,
     14359, 14751, 15143, 15534, 15924, 16314, 16703, 17091, 17479, 17867, 18253, 18639, 19024, 19409, 19792, 20175,
@@ -2345,7 +2226,7 @@ u16 lbl_80154B48[258] = {
     64571, 64639, 64704, 64766, 64827, 64884, 64940, 64993, 65043, 65091, 65137, 65180, 65220, 65259, 65294, 65328,
     65358, 65387, 65413, 65436, 65457, 65476, 65492, 65505, 65516, 65525, 65531, 65535, 65535, 0
 };
-u16 lbl_80154D4C[258] = {
+u16 gSoundBendCurve[258] = {
     0, 402, 804, 1206, 1608, 2010, 2412, 2814, 3216, 3617, 4019, 4420, 4821, 5222, 5623, 6023, 6424, 6824, 7224,
     7623, 8022, 8421, 8820, 9218, 9616, 10014, 10411, 10808, 11204, 11600, 11996, 12391, 12785, 13180, 13573, 13966,
     14359, 14751, 15143, 15534, 15924, 16314, 16703, 17091, 17479, 17867, 18253, 18639, 19024, 19409, 19792, 20175,
@@ -2363,7 +2244,7 @@ u16 lbl_80154D4C[258] = {
     64571, 64639, 64704, 64766, 64827, 64884, 64940, 64993, 65043, 65091, 65137, 65180, 65220, 65259, 65294, 65328,
     65358, 65387, 65413, 65436, 65457, 65476, 65492, 65505, 65516, 65525, 65531, 65535, 65535, 0
 };
-u8 lbl_80154F50[132] = {
+u8 gSoundNoiseBytes[132] = {
     159, 60, 178, 82, 175, 69, 199, 137, 16, 127, 224, 157, 220, 31, 97, 22, 57, 201, 156, 235, 87, 8, 102, 248, 90,
     36, 191, 14, 62, 21, 75, 219, 171, 245, 49, 12, 67, 2, 85, 222, 65, 218, 189, 174, 25, 176, 72, 87, 186, 163,
     54, 11, 249, 223, 23, 168, 4, 12, 224, 145, 24, 93, 221, 211, 40, 138, 242, 17, 89, 111, 6, 10, 52, 42, 121,
@@ -2371,7 +2252,7 @@ u8 lbl_80154F50[132] = {
     63, 214, 108, 183, 73, 34, 188, 101, 250, 207, 2, 177, 70, 240, 154, 215, 226, 15, 17, 197, 116, 246, 122, 44,
     143, 251, 25, 106, 229, 0, 0, 0
 };
-u16 lbl_80154FD4[258] = {
+u16 gSoundFadeCurve[258] = {
     5, 30, 68, 107, 142, 176, 209, 242, 276, 311, 347, 383, 420, 456, 492, 527, 561, 596, 631, 665, 700, 736, 772,
     808, 845, 882, 920, 957, 995, 1032, 1070, 1107, 1144, 1181, 1219, 1256, 1293, 1331, 1370, 1408, 1447, 1487,
     1526, 1567, 1607, 1648, 1690, 1731, 1773, 1815, 1857, 1900, 1942, 1985, 2028, 2071, 2114, 2157, 2201, 2246,
@@ -2445,7 +2326,7 @@ u16 gSoundLowPassCoefs[256] = {
     32601, 154, 32613, 147, 32620, 141, 32626, 128, 32639, 122, 32645, 115, 32652, 109, 32658, 102, 32665, 102,
     32665, 96, 32671, 89, 32678, 83, 32684, 77, 32690, 70, 32697, 70, 32697, 6, 32761
 };
-Unk8029BBE0Slot gRemoteSpeakers[4];
+RemoteSpeaker gRemoteSpeakers[4];
 s32 gRemoteSpeakerOn;
 s32 gSoundStopFlags;
 

@@ -37,8 +37,8 @@ void TextureSource_AfterDraw(void *arg0) {
 }
 
 extern s32 gTextureSourceCount;
-extern void *lbl_801689D0[];
-extern u8 lbl_8031A080[8];
+extern void *gTextureSourceVtable[];
+extern u8 gEmptyName[8];
 s32 TextureSource_GetCount(void *arg0) {
     s32 PairList_Count(s32);
     s32 object = (s32)((TextureSource *)arg0)->shape;
@@ -59,8 +59,7 @@ s32 TextureSource_GetPalette(void *arg0, s32 arg1) {
 }
 
 void TextureSource_SetLinearFilter(void *arg0, s32 arg1) {
-    struct { u8 pad[0x10]; u8 linearFilter : 1; u8 b6 : 1; u8 rest : 6; } *p = arg0;
-    p->linearFilter = arg1;
+    ((TextureSource *)arg0)->linearFilter = arg1;
 }
 
 void fn_8005F444(void *arg0, s32 arg1) {
@@ -93,8 +92,8 @@ void TextureSource_Init(void *arg0) {
     } *p = arg0;
     p->heapAllocated = 0;
     p->refs = 0;
-    p->unkC = lbl_8031A080;
-    p->vtbl = (void *)lbl_801689D0;
+    p->unkC = gEmptyName;
+    p->vtbl = (void *)gTextureSourceVtable;
     gTextureSourceCount++;
     p->unk14 = -7.0f;
     p->linearFilter = 1;
@@ -111,10 +110,10 @@ void *TextureSource_Destroy(void *arg0, s32 arg1) {
 }
 
 
-void *lbl_801689D0[14] = {
+void *gTextureSourceVtable[14] = {
     0, 0, (void *)RefObject_Release, (void *)TextureSource_QueryType, (void *)TextureSource_Destroy, (void *)TextureSource_Apply, (void *)TextureSource_AfterDraw,
     (void *)TextureSource_GetCount, (void *)TextureSource_GetTexture, (void *)TextureSource_GetPalette, (void *)TextureSource_SetLinearFilter, (void *)fn_8005F444,
-    (void *)fn_8005F454, (void *)fn_8000F570
+    (void *)fn_8005F454, (void *)TextureSource_SetMatrix
 };
 u32 gap_10_8031AFA4_sbss;
 s32 gCurrentTextureSource;

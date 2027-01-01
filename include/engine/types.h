@@ -7,6 +7,10 @@
 
 #pragma cplusplus on
 
+/* Objects that start with a method table, to call its first method. */
+class Deletable { public: virtual void Delete(s32); };   /* 1: free the memory too */
+class Releasable { public: virtual void Release(); };    /* RefObject_Release */
+
 struct Mtx34_80055928 {
     f32 m[3][4];
 };
@@ -19,22 +23,6 @@ struct PtmfHolder {
     char pad48[0x60 - 0x48];
     void (PtmfHolder::*pmf60)();
 };
-
-#pragma cplusplus reset
-
-typedef struct { s32 a, b, c; } Rec12_E2C8;
-
-typedef struct Unk8004E52C {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Unk8004E52C;
-
-#pragma cplusplus on
-
-typedef struct Vec4_80055928 {
-    f32 x, y, z, w;
-} Vec4_80055928;
 
 #pragma cplusplus reset
 

@@ -6,40 +6,27 @@
 
 extern void *__construct_new_array(void *, void (*)(void *), void *(*)(void *, s32), u32, u32);
 
-typedef struct {
-    f32 x, y, z, w;
-} UnkVec4f53CB0;
-
-typedef struct {
-    s32 corners;
-    u8 pad4[0xC];
-    UnkVec4f53CB0 position[4];
-    UnkVec4f53CB0 normal[4];
-    UnkVec4f53CB0 color[4];
-    void *vtable;
-} Unk80053CB0;
-
 #pragma cplusplus on
-class Unk80053FE8Element {
+class PolygonMethods {
 public:
-    u8 data[sizeof(Unk80053CB0) - sizeof(void *)];
+    u8 data[0xD0];
     virtual void destroy(s32);
 };
 #pragma cplusplus reset
 
 extern u8 gPolygonListTypeTag[8];
-extern u8 lbl_801567A8[64];
+extern u8 gPolygonListVtable[64];
 int PolygonRender_QueryType(int, void *, int *);
 void *PolygonRender_Destroy(void *, s32);
 void __destroy_new_array(void *, void *);
 void *Polygon_Destroy(void *, s32);
-extern void *lbl_801567E8[];
+extern void *gPolygonVtable[];
 #pragma optimize_for_size on
-void Polygon_Create(Unk80053CB0 *arg0) {
-    UnkVec4f53CB0 *p;
-    UnkVec4f53CB0 *end;
+void Polygon_Create(Polygon *arg0) {
+    Vec4f *p;
+    Vec4f *end;
 
-    arg0->vtable = ((u8 *)lbl_801567E8);
+    arg0->vtbl = gPolygonVtable;
     p = arg0->position;
     end = arg0->normal;
     do {
@@ -55,7 +42,7 @@ void Polygon_Create(Unk80053CB0 *arg0) {
         p++;
     } while (p < end);
     p = end;
-    end = (UnkVec4f53CB0 *)&arg0->vtable;
+    end = (Vec4f *)&arg0->vtbl;
     do {
         p->x = p->y = p->z = p->w = 1.0f;
         p++;
@@ -76,7 +63,7 @@ void *Polygon_Destroy(void *arg0, s32 arg1) {
 void Polygon_SetCorners(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4) {
     f32 d3, d2, d1, d0, c3, c2, c1, c0, b3, b2, b1, b0, a3, a2, a1, a0;
     s32 type;
-    f32 *m = (f32 *)((u8 *)arg0 + 0x10);
+    f32 *m = &((Polygon *)arg0)->position[0].x;
 
     a0 = arg1[0];
     type = 4;
@@ -95,7 +82,7 @@ void Polygon_SetCorners(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4) 
     d1 = arg4[1];
     d2 = arg4[2];
     d3 = arg4[3];
-    *(s32 *)arg0 = type;
+    ((Polygon *)arg0)->corners = type;
     m[0] = a0;
     m[1] = a1;
     m[2] = a2;
@@ -118,14 +105,14 @@ void Polygon_SetCorners(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4) 
 extern void Vec_Subtract(void *, void *, void *);
 extern void Vec_NormalizeSelf(f32 *);
 #pragma fp_contract off
-void Polygon_CalcNormal(f32 *arg0) {
+void Polygon_CalcNormal(Polygon *arg0) {
     f32 b[4] __attribute__((aligned(16)));
     f32 a[4] __attribute__((aligned(16)));
     f32 r[4] __attribute__((aligned(16)));
     f32 x, y, z;
 
-    Vec_Subtract(b, arg0 + 4, arg0 + 8);
-    Vec_Subtract(a, arg0 + 8, arg0 + 12);
+    Vec_Subtract(b, &arg0->position[0], &arg0->position[1]);
+    Vec_Subtract(a, &arg0->position[1], &arg0->position[2]);
     z = b[0] * a[1] - b[1] * a[0];
     y = b[2] * a[0] - b[0] * a[2];
     x = b[1] * a[2] - b[2] * a[1];
@@ -134,29 +121,29 @@ void Polygon_CalcNormal(f32 *arg0) {
     r[2] = z;
     r[3] = 0.0f;
     Vec_NormalizeSelf(r);
-    arg0[32] = r[0];
-    arg0[33] = r[1];
-    arg0[34] = r[2];
-    arg0[28] = arg0[32];
-    arg0[29] = arg0[33];
-    arg0[30] = arg0[34];
-    arg0[24] = arg0[32];
-    arg0[25] = arg0[33];
-    arg0[26] = arg0[34];
-    arg0[20] = arg0[32];
-    arg0[21] = arg0[33];
-    arg0[22] = arg0[34];
-    arg0[23] = 0.0f;
-    arg0[27] = 0.0f;
-    arg0[31] = -1.0f;
-    arg0[35] = 1.0f;
+    arg0->normal[3].x = r[0];
+    arg0->normal[3].y = r[1];
+    arg0->normal[3].z = r[2];
+    arg0->normal[2].x = arg0->normal[3].x;
+    arg0->normal[2].y = arg0->normal[3].y;
+    arg0->normal[2].z = arg0->normal[3].z;
+    arg0->normal[1].x = arg0->normal[3].x;
+    arg0->normal[1].y = arg0->normal[3].y;
+    arg0->normal[1].z = arg0->normal[3].z;
+    arg0->normal[0].x = arg0->normal[3].x;
+    arg0->normal[0].y = arg0->normal[3].y;
+    arg0->normal[0].z = arg0->normal[3].z;
+    arg0->normal[0].w = 0.0f;
+    arg0->normal[1].w = 0.0f;
+    arg0->normal[2].w = -1.0f;
+    arg0->normal[3].w = 1.0f;
 }
 #pragma fp_contract on
 #pragma push
 #pragma scheduling off
 void Polygon_SetColors(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4) {
     f32 d3, d2, d1, d0, c3, c2, c1, c0, b3, b2, b1, b0, a3, a2, a1, a0;
-    f32 *m = (f32 *)((u8 *)arg0 + 0x90);
+    f32 *m = &((Polygon *)arg0)->color[0].x;
 
     a0 = arg1[0];
     a1 = arg1[1];
@@ -201,7 +188,7 @@ extern "C" void *PolygonList_New(s32 arg0, s32 arg1) {
     PolygonList *obj;
     if (arg0 > 0) count = arg0;
     size = count + 1;
-    array = __construct_new_array(Memory_NewArray(size * 0xE0 + 0x10), (void (*)(void *))Polygon_Create, Polygon_Destroy, 0xE0, size);
+    array = __construct_new_array(Memory_NewArray(size * sizeof(Polygon) + 0x10), (void (*)(void *))Polygon_Create, Polygon_Destroy, sizeof(Polygon), size);
     if (array == NULL) return NULL;
     obj = (PolygonList *)Memory_New(sizeof(PolygonList));
     if (obj != NULL) obj = (PolygonList *)PolygonList_Create(obj);
@@ -210,10 +197,10 @@ extern "C" void *PolygonList_New(s32 arg0, s32 arg1) {
         obj->counted = 1;
         obj->refCount += 1;
         obj->capacity = count;
-        obj->polygons = array;
+        obj->polygons = (Polygon *)array;
         obj->count = 0;
     } else if (array != NULL) {
-        if (array != NULL) ((Unk80053FE8Element *)array)->destroy(1);
+        if (array != NULL) ((PolygonMethods *)array)->destroy(1);
     }
     return obj;
 }
@@ -228,7 +215,7 @@ int PolygonList_TryCast(int arg0, void *arg1, int *arg2) {
 
 void *PolygonList_Destroy(PolygonList *arg0, s32 arg1) {
     if (arg0 != 0) {
-        arg0->vtbl = lbl_801567A8;
+        arg0->vtbl = gPolygonListVtable;
         if (arg0->polygons != 0) {
             __destroy_new_array(arg0->polygons, Polygon_Destroy);
             arg0->polygons = 0;
@@ -238,63 +225,40 @@ void *PolygonList_Destroy(PolygonList *arg0, s32 arg1) {
     }
     return arg0;
 }
-typedef struct Vec4_800541A4 {
-    f32 x, y, z, w;
-} Vec4_800541A4;
-
-typedef struct Item800541A4 {
-    s32 corners;
-    s32 unk4[3];
-    Vec4_800541A4 position[4];
-    Vec4_800541A4 normal[4];
-    Vec4_800541A4 color[4];
-    s32 unkD0[4];
-} Item800541A4;
-
-typedef struct List800541A4 {
-    u8 unk0[0x14];
-    s32 count;
-    s32 max;
-    Item800541A4 *items;
-    u8 dirty : 1;
-    u8 unk1 : 1;
-    u8 locked : 1;
-} List800541A4;
-
-static inline void copy800541A4(Vec4_800541A4 *d, const Vec4_800541A4 *s) {
+static inline void Vec4f_Copy(Vec4f *d, const Vec4f *s) {
     d->x = s->x;
     d->y = s->y;
     d->z = s->z;
     d->w = s->w;
 }
 
-s32 PolygonList_AddPolygon(List800541A4 *list, const Item800541A4 *src) {
-    Item800541A4 *item;
+s32 PolygonList_AddPolygon(PolygonList *list, const Polygon *src) {
+    Polygon *item;
     s32 i;
 
     if (list->locked) {
         return -1;
     }
-    if (list->count + 1 > list->max) {
+    if (list->count + 1 > list->capacity) {
         return -1;
     }
-    if (list->items == NULL) {
+    if (list->polygons == NULL) {
         return -1;
     }
-    item = &list->items[list->count];
+    item = &list->polygons[list->count];
     item->corners = src->corners;
     for (i = 0; i < 4; i++) {
-        copy800541A4(&item->position[i], &src->position[i]);
-        copy800541A4(&item->normal[i], &src->normal[i]);
-        copy800541A4(&item->color[i], &src->color[i]);
+        Vec4f_Copy(&item->position[i], &src->position[i]);
+        Vec4f_Copy(&item->normal[i], &src->normal[i]);
+        Vec4f_Copy(&item->color[i], &src->color[i]);
     }
-    list->items[list->count].normal[0].w = 0.0f;
-    list->items[list->count].normal[1].w = 0.0f;
-    list->items[list->count].normal[2].w = -1.0f;
-    list->items[list->count].normal[3].w = 1.0f;
+    list->polygons[list->count].normal[0].w = 0.0f;
+    list->polygons[list->count].normal[1].w = 0.0f;
+    list->polygons[list->count].normal[2].w = -1.0f;
+    list->polygons[list->count].normal[3].w = 1.0f;
     list->count++;
-    list->dirty = 1;
+    list->changed = 1;
     return list->count;
 }
 
-void *lbl_801567E8[4] = { 0, 0, (void *)Polygon_Destroy, 0 };
+void *gPolygonVtable[4] = { 0, 0, (void *)Polygon_Destroy, 0 };

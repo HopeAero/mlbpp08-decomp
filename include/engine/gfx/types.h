@@ -15,27 +15,29 @@ typedef struct MethodData {
 
 #pragma cplusplus reset
 
-typedef struct Unk80019E60Flags {
-    u8 unk0 : 1;
-    u8 unk1 : 1;
-    u8 unk2 : 1;
-    u8 unk3 : 1;
-    u8 unk4 : 1;
-    u8 unk5 : 1;
-    u8 unk6 : 1;
-    u8 unk7 : 1;
-    u8 unk8 : 1;
-    u8 unk9 : 1;
-    u8 unk10 : 6;
-} Unk80019E60Flags;
+/* A file of the HOME menu: references to its data and to its size. */
+typedef struct HomeMenuFileRef {
+    s32 file;
+    s32 data;
+    s32 size;
+} HomeMenuFileRef;
 
-typedef struct Unk8004E52CObject {
-    u8 unk0[0x38];
-    s32 state;
-    Unk8004E52C handler;
-    s32 ids[4];
-    Unk8004E52C entries[5];
-} Unk8004E52CObject;
+/* The same file, once it is loaded (HomeMenuFiles_GetFile). */
+typedef struct HomeMenuFileData {
+    s32 address;
+    s32 size;
+    s32 paddedSize; /* multiple of 32 */
+} HomeMenuFileData;
+
+/* The task that loads the files of the HOME menu. */
+typedef struct HomeMenuFiles {
+    /* 00 */ void **vtbl;
+    /* 04 */ u8 unk4[0x34];          /* UpdateTask */
+    /* 38 */ s32 state;              /* 0 ask for the files, 1 wait, 2 loaded */
+    /* 3C */ MethodData update;      /* gHomeMenuFilesStates */
+    /* 48 */ s32 ids[4];             /* list of files, ended by 0 */
+    /* 58 */ HomeMenuFileRef files[5]; /* layout of the language, message table, sounds, configuration, effects */
+} HomeMenuFiles;
 
 /* Something that changes the textures of a set each time they are loaded (TextureSet_AddHook). Its methods: destroy, edit the
    lists of images and palettes, after they are loaded, after the model is drawn. */
@@ -106,6 +108,19 @@ typedef struct TextureScroll {
     /* 34 */ f32 speedV;
 } TextureScroll;
 
+typedef struct Vec4f { f32 x, y, z, w; } Vec4f;
+
+/* One polygon of a PolygonList. */
+typedef struct Polygon {
+    /* 00 */ s32 corners;        /* 3 or 4 */
+    /* 04 */ u8 pad4[0xC];
+    /* 10 */ Vec4f position[4];
+    /* 50 */ Vec4f normal[4];
+    /* 90 */ Vec4f color[4];
+    /* D0 */ void **vtbl;
+    /* D4 */ u8 padD4[0xC];
+} Polygon;
+
 /* Loose polygons of three or four corners, drawn with a colour for each corner and no texture (PolygonList_New). */
 typedef struct PolygonList {
     /* 00 */ void *vtbl;
@@ -114,14 +129,89 @@ typedef struct PolygonList {
     /* 0C */ u8 padC[8];
     /* 14 */ s32 count;
     /* 18 */ s32 capacity;
-    /* 1C */ void *polygons;     /* 0xE0 bytes each; there is one more than capacity */
-    /* 20 */ u8 unk20 : 1;
+    /* 1C */ Polygon *polygons;  /* there is one more than capacity */
+    /* 20 */ u8 changed : 1;
     u8 enabled : 1;
-    u8 unk20_2 : 1;
+    u8 locked : 1;   /* nothing can be added */
     u8 unk20_3 : 5;
 } PolygonList;
 
-typedef struct Vec4f { f32 x, y, z, w; } Vec4f;
+typedef struct MeshVertex {
+    /* 00 */ Vec4f position;
+    /* 10 */ Vec4f normal;
+    /* 20 */ Vec4f color;
+    /* 30 */ f32 u;
+    /* 34 */ f32 v;
+    /* 38 */ u8 pad38[8];
+} MeshVertex;
+
+/* Memory for display lists: one is written while the GPU reads another. */
+typedef struct DisplayListEntry {
+    /* 0 */ u8 ready;            /* it is complete */
+    /* 1 */ u8 used;             /* it was given to the GPU: the next writing goes to another one */
+    /* 4 */ void *data;
+    /* 8 */ s32 length;
+} DisplayListEntry;
+
+typedef struct DisplayListBuffer {
+    /* 00 */ void **vtbl;
+    /* 04 */ u32 count;
+    /* 08 */ u32 index;          /* the one in use */
+    /* 0C */ u32 size;           /* of each list */
+    /* 10 */ DisplayListEntry *entries;
+    /* 14 */ void *cursor;
+} DisplayListBuffer;
+
+/* One piece of a mesh, still as separate vertices, and the display list it is written to. */
+typedef struct MeshPiece {
+    /* 00 */ void **vtbl;
+    /* 04 */ s32 kind;           /* 0 quads, 1 triangles */
+    /* 08 */ s32 vertexCount;
+    /* 0C */ s32 vertexMax;
+    /* 10 */ MeshVertex *vertices;
+    /* 14 */ s32 texture;        /* number in the current texture source; -1 none */
+    /* 18 */ DisplayListBuffer list;
+} MeshPiece;
+
+/* A model made in the game out of pieces. */
+typedef struct PieceMesh {
+    /* 00 */ void **vtbl;
+    /* 04 */ u8 pad4[0xC];
+    /* 10 */ s32 count;
+    /* 14 */ MeshPiece *pieces;
+} PieceMesh;
+
+/* One sample of a remote (KPADStatus). */
+typedef struct KpadVec2 { f32 x, y; } KpadVec2;
+typedef struct KpadVec3 { f32 x, y, z; } KpadVec3;
+typedef struct KpadStatus {
+    /* 00 */ u32 hold, trig, release;
+    /* 0C */ KpadVec3 acc;
+    /* 18 */ f32 accValue, accSpeed;
+    /* 20 */ KpadVec2 pos, vec;
+    /* 30 */ f32 speed;
+    /* 34 */ KpadVec2 horizon, horiVec;
+    /* 44 */ f32 horiSpeed, dist, distVec, distSpeed;
+    /* 54 */ KpadVec2 accVertical;
+    /* 5C */ u8 deviceType;       /* 0 alone, 1 with nunchuk, 2 with classic controller */
+    /* 5D */ s8 error;
+    /* 5E */ s8 pointerValid;
+    /* 5F */ u8 dataFormat;
+    /* 60 */ union {
+        struct { KpadVec2 stick; } nunchuk;
+        struct { u32 hold, trig, release; KpadVec2 lstick, rstick; f32 ltrigger, rtrigger; } classic;
+    } ext;
+} KpadStatus;
+
+/* A rumble pattern: levels and how long each one lasts. */
+typedef struct RumbleStep {
+    s32 wait;  /* frames; 0 ends the list */
+    f32 level; /* more than 0: the motor is on */
+} RumbleStep;
+typedef struct RumblePattern {
+    u32 flags; /* 1: starts again at the end */
+    RumbleStep *steps;
+} RumblePattern;
 
 /* A camera. Camera_SetMode chooses how it is computed. */
 typedef struct Camera {

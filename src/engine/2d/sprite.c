@@ -12,12 +12,8 @@
 #include "engine/gfx/render_state.h"
 
 #pragma cplusplus on
-struct Res8001D25C : VObj8001CF04 {
-    s32 unk4;
-    s32 refCount;
-};
-struct Rect4_D25C {
-    f32 x0, y0, x1, y1;
+struct SpriteBox {
+    f32 left, top, right, bottom;
 };
 #pragma cplusplus reset
 
@@ -25,39 +21,12 @@ typedef struct ViewRect {
     f32 x, y, w, h;
 } ViewRect __attribute__((aligned(16)));
 
-typedef struct ScrRect {
-    u8 pad0[0x10];
-    s16 x0, y0;
-    u8 pad14[4];
-    s16 x1, y1;
-} ScrRect;
-
-
-typedef struct RectOwner {
-    u8 pad0[0xE8];
-    ScrRect *rect;
-} RectOwner;
-
 extern u8 gSpriteTypeId[4];
 extern s32 gSpriteCount;
-extern void *lbl_80146A48[];
+extern void *gSpriteVtable[];
 
 
 void *memset(void *, int, u32);
-
-/* A pane with one image (SPRD). */
-typedef struct Sprite {
-    /* 000 */ u8 pane[0xDC];
-    /* 0DC */ u8 unkDC[4];
-    /* 0E0 */ f32 unkE0;
-    /* 0E4 */ s32 unkE4;
-    /* 0E8 */ void *image;
-    /* 0EC */ f32 u0;            /* part of the texture */
-    /* 0F0 */ f32 v0;
-    /* 0F4 */ f32 u1;
-    /* 0F8 */ f32 v1;
-    /* 0FC */ f32 unkFC[4];          /* its corners in the layout */
-} Sprite;
 
 int Sprite_TryCast(int arg0, void *arg1, int *arg2) {
     if (arg1 == gSpriteTypeId) {
@@ -67,47 +36,42 @@ int Sprite_TryCast(int arg0, void *arg1, int *arg2) {
     return Pane_TryCast(arg0, arg1, (s32 *)arg2);
 }
 
-void Sprite_GetLocalRect(f32 *out, const RectOwner *owner) {
-    ScrRect *r = owner->rect;
+void Sprite_GetLocalRect(f32 *out, const Sprite *owner) {
+    SpriteData *r = owner->data;
     
     out[0] = 0.0f; out[1] = 0.0f; out[2] = 0.0f; out[3] = 0.0f;
-    if (r != NULL) { out[0] = -r->x0; out[1] = -r->y0; out[2] = r->x1 - r->x0; out[3] = r->y1 - r->y0; }
+    if (r != NULL) { out[0] = -r->pivotX; out[1] = -r->pivotY; out[2] = r->width - r->pivotX; out[3] = r->height - r->pivotY; }
 }
 
 void *Sprite_Create(void *arg0) {
-    u8 *p = arg0;
+    Sprite *p = arg0;
     Pane_Create(p);
-    *(void **)p = ((u8 *)lbl_80146A48);
-    ((Sprite *)p)->u0 = 0.0f;
-    ((Sprite *)p)->v0 = 0.0f;
-    ((Sprite *)p)->u1 = 0.0f;
-    ((Sprite *)p)->v1 = 0.0f;
-    ((Sprite *)p)->unkFC[0] = 0.0f;
-    ((Sprite *)p)->unkFC[1] = 0.0f;
-    ((Sprite *)p)->unkFC[2] = 0.0f;
-    ((Sprite *)p)->unkFC[3] = 0.0f;
+    p->pane.node.vtbl = gSpriteVtable;
+    p->uv.left = 0.0f;
+    p->uv.top = 0.0f;
+    p->uv.right = 0.0f;
+    p->uv.bottom = 0.0f;
+    p->rect.left = 0.0f;
+    p->rect.top = 0.0f;
+    p->rect.right = 0.0f;
+    p->rect.bottom = 0.0f;
     gSpriteCount++;
-    ((Sprite *)p)->unkE0 = 0.0f;
-    ((Flags8 *)(p + 0xDC))->b7 = 0;
-    ((Sprite *)p)->unkE4 = 0;
-    ((Sprite *)p)->image = (void *)0;
-    memset(p + 0xEC, 0, 0x10);
-    memset(p + 0xFC, 0, 0x10);
+    p->inset = 0.0f;
+    p->unkDC_0 = 0;
+    p->renderState = 0;
+    p->data = 0;
+    memset(&p->uv, 0, sizeof(p->uv));
+    memset(&p->rect, 0, sizeof(p->rect));
     return p;
 }
 
 #pragma cplusplus on
-struct Owner8001D140 {
-    u8 pad0[0xE4];
-    VObj8001CF04 *slot;
-};
-
-extern "C" void *Sprite_Destroy(Owner8001D140 *arg0, s32 arg1) {
+extern "C" void *Sprite_Destroy(Sprite *arg0, s32 arg1) {
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_80146A48);
-        if (arg0->slot != 0) {
-            arg0->slot->vf08();
-            arg0->slot = 0;
+        arg0->pane.node.vtbl = gSpriteVtable;
+        if (arg0->renderState != 0) {
+            arg0->renderState->release();
+            arg0->renderState = 0;
         }
         gSpriteCount--;
         Pane_Destroy(arg0, 0);
@@ -119,16 +83,16 @@ extern "C" void *Sprite_Destroy(Owner8001D140 *arg0, s32 arg1) {
 
 /* Takes picture number arg2 of a loaded file, fixes its image and palette pointers and shows it. */
 void Sprite_LoadImage(s32 arg0, s32 file, s32 offset) {
-    void Sprite_SetImage(s32, s32 *);
-    s32 *entry;
+    void Sprite_SetImage(s32, SpriteData *);
+    SpriteData *data;
     s32 present;
-    entry = FileData_GetAddress(file, offset);
-    present = entry != NULL;
+    data = FileData_GetAddress(file, offset);
+    present = data != NULL;
     if (present) {
-        entry[2] = (s32)FileData_LoadTexture(file, entry[2]);
-        entry[3] = (s32)FileData_LoadPalette(file, entry[3]);
+        data->texture = FileData_LoadTexture(file, (s32)data->texture);
+        data->palette = FileData_LoadPalette(file, (s32)data->palette);
     }
-    Sprite_SetImage(arg0, entry);
+    Sprite_SetImage(arg0, data);
 }
 
 #pragma cplusplus on
@@ -137,22 +101,23 @@ extern "C" u32 __cvt_fp2unsigned(f32);
 #pragma optimize_for_size on
 /* The rectangle comes from the picture size and pivot; the UVs are divided by the texture size rounded up to a power of two. */
 extern "C" s32 Sprite_SetImage(u8 *arg0, u8 *arg1) {
-    ((Sprite *)arg0)->image = (void *)arg1;
+    SpriteData *data = (SpriteData *)arg1;
+    ((Sprite *)arg0)->data = data;
     if (arg1 != 0) {
-        s16 x0 = *(s16 *)(arg1 + 0x10);
-        s16 y0 = *(s16 *)(arg1 + 0x12);
+        s16 x0 = data->pivotX;
+        s16 y0 = data->pivotY;
         f32 fx0 = (f32)(-x0);
         f32 fy0 = (f32)(-y0);
-        f32 fx1 = (f32)(*(s16 *)(arg1 + 0x18) - x0);
-        f32 fy1 = (f32)(*(s16 *)(arg1 + 0x1A) - y0);
-        Rect4_D25C rect;
-        u16 *tex;
-        rect.x0 = fx0;
-        rect.y0 = fy0;
-        rect.x1 = fx1;
-        rect.y1 = fy1;
-        *(Rect4_D25C *)((Sprite *)arg0)->unkFC = rect;
-        tex = *(u16 **)(arg1 + 8);
+        f32 fx1 = (f32)(data->width - x0);
+        f32 fy1 = (f32)(data->height - y0);
+        SpriteBox rect;
+        TextureData *tex;
+        rect.left = fx0;
+        rect.top = fy0;
+        rect.right = fx1;
+        rect.bottom = fy1;
+        *(SpriteBox *)&((Sprite *)arg0)->rect = rect;
+        tex = data->texture;
         if (tex != 0) {
             s32 u1;
             s32 v1;
@@ -164,43 +129,43 @@ extern "C" s32 Sprite_SetImage(u8 *arg0, u8 *arg1) {
             u32 expH;
             u32 powH;
             u32 texH;
-            u0 = *(s16 *)(arg1 + 0x14);
-            v0 = *(s16 *)(arg1 + 0x16);
-            v1 = v0 + *(s16 *)(arg1 + 0x1A);
-            u1 = u0 + *(s16 *)(arg1 + 0x18);
+            u0 = data->u;
+            v0 = data->v;
+            v1 = v0 + data->height;
+            u1 = u0 + data->width;
             expW = 0;
             powW = 1;
-            while (tex[1] > powW) {
+            while (tex->width > powW) {
                 powW <<= 1;
                 expW++;
             }
             texW = __cvt_fp2unsigned((f32)pow(2.0, (f32)expW));
             expH = 0;
             powH = 1;
-            while (tex[0] > powH) {
+            while (tex->height > powH) {
                 powH <<= 1;
                 expH++;
             }
             texH = __cvt_fp2unsigned((f32)pow(2.0, (f32)expH));
-            ((Sprite *)arg0)->u0 = (f32)u0 / (f32)texW;
-            ((Sprite *)arg0)->v0 = (f32)v0 / (f32)texH;
-            ((Sprite *)arg0)->u1 = (f32)u1 / (f32)texW;
-            ((Sprite *)arg0)->v1 = (f32)v1 / (f32)texH;
+            ((Sprite *)arg0)->uv.left = (f32)u0 / (f32)texW;
+            ((Sprite *)arg0)->uv.top = (f32)v0 / (f32)texH;
+            ((Sprite *)arg0)->uv.right = (f32)u1 / (f32)texW;
+            ((Sprite *)arg0)->uv.bottom = (f32)v1 / (f32)texH;
         }
         {
-            Res8001D25C **slot = (Res8001D25C **)(arg0 + 0xE4);
-            Res8001D25C *res;
+            RefCounted **slot = &((Sprite *)arg0)->renderState;
+            RefCounted *res;
             if (*slot != 0) {
-                (*slot)->vf08();
+                (*slot)->release();
                 *slot = 0;
             }
-            res = (Res8001D25C *)RenderState_GetOverlay();
+            res = (RefCounted *)RenderState_GetOverlay();
             if (res != 0) {
                 res->refCount++;
                 *slot = res;
             }
             if (res != 0) {
-                res->vf08();
+                res->release();
             }
         }
     }
@@ -210,66 +175,47 @@ extern "C" s32 Sprite_SetImage(u8 *arg0, u8 *arg1) {
 #pragma cplusplus reset
 
 s32 Sprite_GetRect(s32 arg0) {
-    return arg0 + 0xFC;
+    return (s32)&((Sprite *)arg0)->rect;
 }
-typedef struct Vec4_8001D4CC { f32 x, y, z, w; } Vec4_8001D4CC;
-typedef struct Rect_8001D4CC { f32 left, top, right, bottom; } Rect_8001D4CC;
-typedef struct Image_8001D4CC { u16 height, width; } Image_8001D4CC;
-typedef struct Picture_8001D4CC { u8 pad0[8]; Image_8001D4CC *image; void *palette; } Picture_8001D4CC;
-/* a picture drawn on a rectangle that a matrix places on the screen */
-typedef struct PictureRect_8001D4CC {
-    u8 pad0[0x30];
-    f32 tint[4];
-    u8 pad40[0x64];
-    f32 depth;
-    u8 padA8[4];
-    GfxMtx34 placement;
-    u8 padDC[4];
-    f32 inset;              /* texels left out at each edge */
-    void *renderState;
-    Picture_8001D4CC *picture;
-    Rect_8001D4CC uv;
-    Rect_8001D4CC rect;
-} PictureRect_8001D4CC;
-static inline void SetVec4_8001D4CC(Vec4_8001D4CC *v, f32 x, f32 y, f32 z, f32 w) {
+static inline void PaneVec_Set(PaneVec *v, f32 x, f32 y, f32 z, f32 w) {
     v->x = x;
     v->y = y;
     v->z = z;
     v->w = w;
 }
-static inline GfxMtx44 *Projection_8001D4CC(void *r) { return &((GfxState *)r)->projection; }
+static inline GfxMtx44 *GetProjection(void *r) { return &((GfxState *)r)->projection; }
 #pragma push
 #pragma fp_contract off
 void Sprite_Draw(void *arg0) {
     extern void TexSet_LoadImage(void *, void *, s32);
     extern void Mtx_MultVec4(f32 *, void *, void *);
     extern void *memcpy(void *, const void *, u32);
-    PictureRect_8001D4CC *self = arg0;
+    Sprite *self = arg0;
     GfxMtx44 projection;
     GfxMtx34 modelView;
     GfxMtx34 view;
     GfxViewport viewport;
-    Vec4_8001D4CC corners __attribute__((aligned(16)));
-    Vec4_8001D4CC unused __attribute__((aligned(16)));
-    Vec4_8001D4CC first __attribute__((aligned(16)));
-    Vec4_8001D4CC second __attribute__((aligned(16)));
-    Vec4_8001D4CC uv __attribute__((aligned(16)));
-    Vec4_8001D4CC firstPlaced __attribute__((aligned(16)));
-    Vec4_8001D4CC secondPlaced __attribute__((aligned(16)));
+    PaneVec corners __attribute__((aligned(16)));
+    PaneVec unused __attribute__((aligned(16)));
+    PaneVec first __attribute__((aligned(16)));
+    PaneVec second __attribute__((aligned(16)));
+    PaneVec uv __attribute__((aligned(16)));
+    PaneVec firstPlaced __attribute__((aligned(16)));
+    PaneVec secondPlaced __attribute__((aligned(16)));
     f32 z;
-    const Image_8001D4CC *image;
+    const TextureData *texture;
 
-    if (self->picture == 0) {
+    if (self->data == 0) {
         return;
     }
-    RenderState_Use(self->renderState);
+    RenderState_Use((void **)self->renderState);
     TexSet_Reset(Gfx_GetTextures(gGraphics));
-    if (self->picture->image != 0) {
-        TexSet_LoadImage(Gfx_GetTextures(gGraphics), self->picture->image, 0);
-        if (self->picture->palette != 0) {
+    if (self->data->texture != 0) {
+        TexSet_LoadImage(Gfx_GetTextures(gGraphics), self->data->texture, 0);
+        if (self->data->palette != 0) {
             Gfx_GetTextures(gGraphics);
-            if (((s32 (*)(void *))(u32)Texture_IsBadPalette)(self->picture->palette) == 0) {
-                TexSet_LoadPalette(Gfx_GetTextures(gGraphics), self->picture->palette, 0);
+            if (((s32 (*)(void *))(u32)Texture_IsBadPalette)(self->data->palette) == 0) {
+                TexSet_LoadPalette(Gfx_GetTextures(gGraphics), self->data->palette, 0);
             }
         }
         Gfx_SetTextured(gGraphics, 1);
@@ -277,16 +223,16 @@ void Sprite_Draw(void *arg0) {
         Gfx_SetTextured(gGraphics, 0);
     }
     Pane_SetScissor(self);
-    SetVec4_8001D4CC(&corners, 0.0f, 0.0f, 0.0f, 0.0f);
-    SetVec4_8001D4CC(&first, self->rect.left, self->rect.top, 0.0f, 1.0f);
-    SetVec4_8001D4CC(&unused, 0.0f, 0.0f, 0.0f, 0.0f);
-    SetVec4_8001D4CC(&second, self->rect.right, self->rect.bottom, 0.0f, 1.0f);
-    Mtx_MultVec4((f32 *)&firstPlaced, &self->placement, &first);
+    PaneVec_Set(&corners, 0.0f, 0.0f, 0.0f, 0.0f);
+    PaneVec_Set(&first, self->rect.left, self->rect.top, 0.0f, 1.0f);
+    PaneVec_Set(&unused, 0.0f, 0.0f, 0.0f, 0.0f);
+    PaneVec_Set(&second, self->rect.right, self->rect.bottom, 0.0f, 1.0f);
+    Mtx_MultVec4((f32 *)&firstPlaced, &self->pane.matrix, &first);
     first.x = firstPlaced.x;
     first.y = firstPlaced.y;
     first.z = firstPlaced.z;
     first.w = firstPlaced.w;
-    Mtx_MultVec4((f32 *)&secondPlaced, &self->placement, &second);
+    Mtx_MultVec4((f32 *)&secondPlaced, &self->pane.matrix, &second);
     second.x = secondPlaced.x;
     second.y = secondPlaced.y;
     second.z = secondPlaced.z;
@@ -295,8 +241,8 @@ void Sprite_Draw(void *arg0) {
     corners.y = first.y;
     corners.z = second.x;
     corners.w = second.y;
-    z = -(self->depth + Layout_GetDepthOffset());
-    memcpy(&projection, Projection_8001D4CC(gGraphics), 0x40);
+    z = -(self->pane.depth + Layout_GetDepthOffset());
+    memcpy(&projection, GetProjection(gGraphics), 0x40);
     modelView = gGraphics->viewMatrix;
     view = gGraphics->modelMatrix;
     viewport = *(GfxViewport *)Gfx_GetViewport(gGraphics);
@@ -308,21 +254,21 @@ void Sprite_Draw(void *arg0) {
     if (0.0f != self->inset) {
         f32 texelHeight = 1.0f;
         f32 texelWidth = 1.0f;
-        if (0.0f != (f32)self->picture->image->width) {
-            texelWidth = 1.0f / (f32)self->picture->image->width;
+        if (0.0f != (f32)self->data->texture->width) {
+            texelWidth = 1.0f / (f32)self->data->texture->width;
         }
-        if (0.0f != (f32)self->picture->image->height) {
-            texelHeight = 1.0f / (f32)self->picture->image->height;
+        if (0.0f != (f32)self->data->texture->height) {
+            texelHeight = 1.0f / (f32)self->data->texture->height;
         }
-        image = self->picture->image;
-        uv.x = texelWidth * (self->inset + uv.x * (f32)image->width);
-        image = self->picture->image;
-        uv.y = texelHeight * (self->inset + uv.y * (f32)image->height);
-        image = self->picture->image;
-        uv.z = texelWidth * (uv.z * (f32)image->width - self->inset);
-        uv.w = texelHeight * (uv.w * (f32)self->picture->image->height - self->inset);
+        texture = self->data->texture;
+        uv.x = texelWidth * (self->inset + uv.x * (f32)texture->width);
+        texture = self->data->texture;
+        uv.y = texelHeight * (self->inset + uv.y * (f32)texture->height);
+        texture = self->data->texture;
+        uv.z = texelWidth * (uv.z * (f32)texture->width - self->inset);
+        uv.w = texelHeight * (uv.w * (f32)self->data->texture->height - self->inset);
     }
-    Gfx_DrawTexturedRect(gGraphics, (f32 *)&corners, (f32 *)&uv, self->tint, 1, z);
+    Gfx_DrawTexturedRect(gGraphics, (f32 *)&corners, (f32 *)&uv, (f32 *)&self->pane.node.color, 1, z);
     Gfx_SetProjection(gGraphics, &projection);
     Gfx_SetViewMatrix(gGraphics, &modelView);
     Gfx_SetModelMatrix(gGraphics, &view);
@@ -333,7 +279,7 @@ void Sprite_Draw(void *arg0) {
 extern void Pane_Update(void *);
 extern void Pane_Draw(void *);
 extern void Pane_UpdateMatrix(void *);
-void *lbl_80146A48[16] = {
+void *gSpriteVtable[16] = {
     0, 0, (void *)Sprite_Destroy, (void *)Sprite_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,
     (void *)Sprite_Draw, (void *)Pane_EndClip, (void *)Sprite_GetLocalRect, 0

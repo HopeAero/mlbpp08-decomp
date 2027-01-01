@@ -3,6 +3,7 @@
 #include "engine/gfx/types.h"
 #include "engine/types.h"
 #include "engine/scene/node.h"
+#include "engine/scene/types.h"
 #include "engine/2d/pane.h"
 #include "engine/file/depth_clear.h"
 #include "engine/gfx/camera.h"
@@ -15,28 +16,27 @@ extern void Math_CalcLookAt(void *, void *, void *, void *);
 extern void Vec_Subtract(void *, void *, void *);
 extern f64 sin(f64);
 extern f64 cos(f64);
-static inline f32 sinf_55B84(f32 x) {
+static inline f32 SinF(f32 x) {
     return sin(x);
 }
-static inline f32 cosf_55B84(f32 x) {
+static inline f32 CosF(f32 x) {
     return cos(x);
 }
 
-typedef struct { f32 x, y, z; } V55620;
-static inline void Sub55620(const V55620 *a, const V55620 *b, V55620 *o) {
+static inline void SubtractVec(const GfxVec *a, const GfxVec *b, GfxVec *o) {
     f32 x, y, z;
     x = a->x - b->x;
     y = a->y - b->y;
     z = a->z - b->z;
     o->x = x; o->y = y; o->z = z;
 }
-static inline void LookAt55620(f32 (*m)[4], const V55620 *eye, const void *up, const V55620 *target) {
-    void Vec_Normalize(V55620 *, V55620 *);
-    void PSVECCrossProduct(const void *, V55620 *, V55620 *);
-    V55620 u, s, f;
+static inline void MakeLookAt(f32 (*m)[4], const GfxVec *eye, const void *up, const GfxVec *target) {
+    void Vec_Normalize(GfxVec *, GfxVec *);
+    void PSVECCrossProduct(const void *, GfxVec *, GfxVec *);
+    GfxVec u, s, f;
     f32 ez, ex, ey;
 
-    Sub55620(eye, target, &f);
+    SubtractVec(eye, target, &f);
     Vec_Normalize(&f, &f);
     PSVECCrossProduct(up, &f, &s);
     Vec_Normalize(&s, &s);
@@ -61,7 +61,7 @@ static inline void LookAt55620(f32 (*m)[4], const V55620 *eye, const void *up, c
 #pragma fp_contract off
 #pragma auto_inline off
 void Math_CalcLookAt(void *arg0, void *__restrict arg1, void *arg2, void *__restrict arg3) {
-    LookAt55620((f32 (*)[4])arg0, (const V55620 *)arg1, arg2, (const V55620 *)arg3);
+    MakeLookAt((f32 (*)[4])arg0, (const GfxVec *)arg1, arg2, (const GfxVec *)arg3);
 }
 #pragma auto_inline reset
 #pragma pop
@@ -69,7 +69,7 @@ void Math_CalcLookAt(void *arg0, void *__restrict arg1, void *arg2, void *__rest
 void *Camera_Create(void *camera) {
     void Camera_Init(void *);
     void Camera_SetScissor(void *, void *);
-    extern void *lbl_801568AC[];
+    extern void *gCameraVtable[];
     extern const f32 lbl_8031BF60;
     extern const f32 lbl_8031BF64;
     extern const f32 lbl_8031BF68;
@@ -82,7 +82,7 @@ void *Camera_Create(void *camera) {
     Node_Init(camera);
     zero = 0.0f;
     one = 1.0f;
-    ((Camera *)camera)->vtable = lbl_801568AC;
+    ((Camera *)camera)->vtable = gCameraVtable;
     ((Camera *)camera)->eye.z = zero;
     ((Camera *)camera)->eye.y = zero;
     ((Camera *)camera)->eye.x = zero;
@@ -162,8 +162,8 @@ void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
 void C_MTXFrustum(f32 (*)[4], f32, f32, f32, f32, f32, f32);
 }
 
-static inline s32 Full_80055928(const GfxState *gfx) { s32 full = 1; if ((s32)gfx->renderMode.xFBmode != 1 && (s32)gfx->renderMode.viTVmode != 2) full = 0; return full; }
-#define IsFullHeight_80055928() Full_80055928(gGraphics)
+static inline s32 RendersFullHeight(const GfxState *gfx) { s32 full = 1; if ((s32)gfx->renderMode.xFBmode != 1 && (s32)gfx->renderMode.viTVmode != 2) full = 0; return full; }
+#define IsFullHeight() RendersFullHeight(gGraphics)
 
 /* recomputes the matrices of a camera that changed: view, its inverse and projection */
 extern "C" void Camera_UpdateMatrices(Camera *camera) {
@@ -196,7 +196,7 @@ extern "C" void Camera_UpdateMatrices(Camera *camera) {
             if (camera->wideAspect != 0 && SCGetAspectRatio() == 1) {
                 width = 854.0f * height / 480.0f;
             }
-            scale = IsFullHeight_80055928() ? 1.0f : 2.0f;
+            scale = IsFullHeight() ? 1.0f : 2.0f;
             height /= camera->height * scale;
             width /= camera->width * scale;
             C_MTXFrustum(camera->projection, height, -height, -width, width, camera->nearPlane, camera->farPlane);
@@ -223,12 +223,12 @@ void Camera_UpdateByRotation(Camera *arg0) {
     f32 cy;
     f32 cz;
 
-    sx = sinf_55B84(arg0->rotation.x);
-    sy = sinf_55B84(arg0->rotation.y);
-    sz = sinf_55B84(arg0->rotation.z);
-    cx = cosf_55B84(arg0->rotation.x);
-    cy = cosf_55B84(arg0->rotation.y);
-    cz = cosf_55B84(arg0->rotation.z);
+    sx = SinF(arg0->rotation.x);
+    sy = SinF(arg0->rotation.y);
+    sz = SinF(arg0->rotation.z);
+    cx = CosF(arg0->rotation.x);
+    cy = CosF(arg0->rotation.y);
+    cz = CosF(arg0->rotation.z);
 
     v2[0] = cx * sy;
     v2[1] = -sx;
@@ -267,49 +267,16 @@ void Camera_UpdateNone(void) {
 #pragma push
 #pragma cplusplus on
 
-class Camera_80055DF0 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    u8 unk4[0x7C];
-    u8 mode : 4;
-    u8 clearsDepth : 1;
-    u8 clearsColor : 1;
-    u8 changed : 1;
-    u8 unk80_7 : 1;
-    u8 unk81[0x13];
-    f32 projection[16];
-    u8 unkD4[0x80];
-    f32 view[12];
-    u8 unk184[0x30];
-    f32 scissor[4];
-    u8 unk1C4[0x2C];
-    f32 clearColor[4];
-    f32 unk200;
-    u8 unk204[0x5C];
-    f32 offsetX;
-    f32 offsetY;
-    u8 unk268[0x38];
-    u8 viewport[0x18];
-};
-
 extern "C" {
 extern void *gCurrentCamera;
 }
 
+struct CameraMethods : NodeMethods {
+    /* 38 */ virtual void afterApply();
+};
+
 /* Sets the renderer up for this camera (scissor, projection, offset, viewport, view matrix) and clears what the camera asks. */
-extern "C" void Camera_Apply(Camera_80055DF0 *camera) {
+extern "C" void Camera_Apply(Camera *camera) {
     GfxRect rect;
     f32 scale;
     s32 w;
@@ -319,10 +286,10 @@ extern "C" void Camera_Apply(Camera_80055DF0 *camera) {
     rect.y0 = 0;
     rect.x1 = 0;
     rect.y1 = 0;
-    rect.x0 = Gfx_LayoutToScreenX((s32)camera->scissor[0]);
-    rect.y0 = Gfx_LayoutToScreenY((s32)camera->scissor[1]);
-    rect.x1 = Gfx_LayoutToScreenX((s32)camera->scissor[2]);
-    rect.y1 = Gfx_LayoutToScreenY((s32)camera->scissor[3]);
+    rect.x0 = Gfx_LayoutToScreenX((s32)camera->scissor.x);
+    rect.y0 = Gfx_LayoutToScreenY((s32)camera->scissor.y);
+    rect.x1 = Gfx_LayoutToScreenX((s32)camera->scissor.z);
+    rect.y1 = Gfx_LayoutToScreenY((s32)camera->scissor.w);
     Gfx_SetScissor(gGraphics, &rect);
     Gfx_SetProjection(gGraphics, (GfxMtx44 *)camera->projection);
     w = gGraphics->width;
@@ -332,8 +299,8 @@ extern "C" void Camera_Apply(Camera_80055DF0 *camera) {
                 camera->offsetY * ((f32)w / (f32)Layout_GetHeight()));
     Gfx_SetViewport(gGraphics, (GfxViewport *)camera->viewport);
     Gfx_SetViewMatrix(gGraphics, (GfxMtx34 *)camera->view);
-    Gfx_ClearBuffers(gGraphics, camera->clearsColor, camera->clearsColor, camera->clearColor, camera->clearsDepth, 1.0f - camera->unk200);
-    camera->vf38();
+    Gfx_ClearBuffers(gGraphics, camera->clearsColor, camera->clearsColor, (f32 *)&camera->clearColor, camera->clearsDepth, 1.0f - camera->unk200);
+    ((CameraMethods *)camera)->afterApply();
 }
 #pragma pop
 

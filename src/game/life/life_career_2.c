@@ -1555,7 +1555,7 @@ void LifeRetirement_SetYearIndex(u8* arg0, u8 arg1) {
 extern "C" s32 LifeGrowth_AddPitchExp(u8, s16);
 extern "C" int LifeGrowth_HasDayExp(void);
 extern "C" s32 LifeGrowth_AddSpecialExp(s32, s32);
-extern "C" s32 LifeGrowth_AddPositionExp(s32, s32);
+extern "C" s32 LifeGrowth_AddZoneExp(s32, s32);
 extern "C" s32 LifeGrowth_AddAbilityExp(s32 idx, s32 delta);
 #pragma inline_max_size(2000)
 #pragma dont_inline off
@@ -1654,7 +1654,7 @@ extern "C" void LifeGrowth_ApplyDayExp(void) {
     }
     for (i = 0; i < 9; i++) {
         T2_4A7744 *q = (T2_4A7744 *)Life_GetDayExp();
-        LifeGrowth_AddPositionExp(i, q->c[i]);
+        LifeGrowth_AddZoneExp(i, q->c[i]);
     }
     LifeGrowth_HasDayExp();
 }
@@ -2545,7 +2545,7 @@ static inline s8 Get8_4A91D4(Marks4A91D4 *p) { return p->a68_12; }
     rec->field = w
 /* Adds experience to one of the marks; it goes up or down a step for every 9999 points. With six good (or bad) marks no other
    one can get there. Says whether the mark has changed. */
-s32 LifeGrowth_AddPositionExp(s32 idx, s32 delta) {
+s32 LifeGrowth_AddZoneExp(s32 idx, s32 delta) {
     Marks4A91D4 *rec;
     Exp4A91D4 *exp;
     s32 old;

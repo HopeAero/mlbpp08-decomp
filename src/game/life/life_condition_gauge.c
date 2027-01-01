@@ -632,7 +632,7 @@ void* fn_1_40ABC8(void* arg0, void* arg1) {
     return LifeCalendar_GetWinterStopEntry(arg1);
 }
 
-void fn_1_40ABD0(void *arg0) {
+void LifeCalendar_SetStartDay(void *arg0) {
     Season_GetEventDate(arg0, 0x1f);
     Season_SetDate();
 }
@@ -888,7 +888,7 @@ void *lbl_1_data_133420[10] = {
 };
 void *lbl_1_data_133448[16] = {
     0, 0, (void *)Season_AdvanceDay, (void *)Calendar_SetToday, (void *)fn_1_40AC34, (void *)Season_IsFinalDay,
-    (void *)fn_1_40AC2C, (void *)fn_1_40ABD0, (void *)fn_1_40ABF8, (void *)LifeCalendar_Destroy, (void *)fn_1_40ABA8,
+    (void *)fn_1_40AC2C, (void *)LifeCalendar_SetStartDay, (void *)fn_1_40ABF8, (void *)LifeCalendar_Destroy, (void *)fn_1_40ABA8,
     (void *)fn_1_40ABB0, (void *)fn_1_40ABB8, (void *)fn_1_40ABC0, (void *)fn_1_40ABC8, 0
 };
 void *lbl_1_data_133488[18] = {

@@ -2,6 +2,14 @@
 #include "common.h"
 #include "engine/memory.h"
 
+/* A screen effect. The method that applies it is empty in the game: what it did is not known. */
+typedef struct RemovedEffect {
+    /* 00 */ void *vtbl;
+    /* 04 */ f32 unk4;
+    /* 08 */ u8 unk8[8];
+    /* 10 */ f32 color[4];
+} RemovedEffect;
+
 void *ScreenEffect_Destroy(void *, int);
 
 
@@ -34,18 +42,18 @@ extern void fn_8001265C(void);
 
 void *fn_8001258C(void *arg0) {
     extern void *lbl_80146678[];
-    f32 *d;
+    RemovedEffect *d;
     f32 k;
 
     ScreenEffect_Init((void **)arg0);
-    *(u8 **)arg0 = ((u8 *)lbl_80146678);
-    d = (f32 *)arg0;
+    ((RemovedEffect *)arg0)->vtbl = lbl_80146678;
+    d = (RemovedEffect *)arg0;
     k = 1.0f;
-    d[1] = 0.01f;
-    d[4] = k;
-    d[5] = k;
-    d[6] = k;
-    d[7] = k;
+    d->unk4 = 0.01f;
+    d->color[0] = k;
+    d->color[1] = k;
+    d->color[2] = k;
+    d->color[3] = k;
     {
         f32 v[4] __attribute__((aligned(16)));
         v[0] = k;

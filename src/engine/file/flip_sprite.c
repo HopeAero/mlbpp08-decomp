@@ -9,53 +9,13 @@
 #include "engine/gfx/render_state.h"
 #include "engine/model/texture_set.h"
 
-/* A model that shows one picture after another (FlipSprite_Load). Each list ends in a null picture. */
-typedef struct FlipSprite {
-    /* 000 */ void *vtbl;
-    /* 004 */ u8 pad4[0x3C];
-    /* 040 */ u8 model[0x110];    /* ModelNode */
-    /* 150 */ s32 (*images)[2];   /* the picture, and the frame it ends */
-    /* 154 */ s32 (*palettes)[2];
-    /* 158 */ u8 textures[0x20];  /* TextureSwap */
-    /* 178 */ s32 image;
-    /* 17C */ f32 imageTime;
-    /* 180 */ s32 palette;
-    /* 184 */ f32 paletteTime;
-    /* 188 */ f32 speed;
-    /* 18C */ s32 age;
-    /* 190 */ s32 delay;
-    /* 194 */ s32 lifetime;
-    /* 198 */ s32 imageLoops;
-    /* 19C */ s32 paletteLoops;
-    /* 1A0 */ s32 maxImageLoops;  /* -1: without end */
-    /* 1A4 */ s32 maxPaletteLoops;
-    /* 1A8 */ u8 unk1A8[0x20];
-    /* 1C8 */ s32 updateFunc;
-    /* 1CC */ s32 endFunc;
-    /* 1D0 */ u8 keepWhenDone;
-} FlipSprite;
-
-
-extern void *lbl_80145EE8[];
-extern s32 lbl_8031AA70;
-
-#pragma cplusplus on
-class VObj8000AD2C {
-public:
-    virtual void vf08();
-};
-struct Obj8000AD2C {
-    u8 pad0[0x40];
-    u8 unk40[0x118];
-    u8 unk158[0x88];
-};
-#pragma cplusplus reset
+extern void *gFlipSpriteBaseVtable[];
+extern s32 gFlipSpriteCount;
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-/* sprite: a queue of offsets, a queue of images and two tables of ids */
 #pragma push
 #pragma cplusplus on
 #pragma always_inline on
@@ -74,14 +34,14 @@ void UpdateTask_End(void) {}
 
 void* FlipSpriteBase_Create(void** arg0) {
  UpdateTask_Create(arg0);
- *arg0 = lbl_80145EE8;
- lbl_8031AA70++;
+ *arg0 = gFlipSpriteBaseVtable;
+ gFlipSpriteCount++;
  return arg0;
 }
 
 void* FlipSpriteBase_Destroy(void* arg0, s32 arg1) {
     if (arg0 != 0) {
-        lbl_8031AA70--;
+        gFlipSpriteCount--;
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -105,39 +65,33 @@ extern "C" void TextureSet_AddHook(void *, void *);
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" void *FlipSprite_Create(void *arg0) {
-    VObj8000AD2C *o;
-    Obj8000AD2C *obj = (Obj8000AD2C *)Memory_New(0x1E0);
+    Releasable *o;
+    FlipSprite *obj = (FlipSprite *)Memory_New(sizeof(FlipSprite));
     if (obj != 0) {
-        obj = (Obj8000AD2C *)FlipSprite_Init(obj);
+        obj = (FlipSprite *)FlipSprite_Init(obj);
     }
     if (obj != 0) {
-        Node_Detach(obj->unk40);
-        o = (VObj8000AD2C *)RenderState_GetBlended();
-        ModelNode_SetRenderState(obj->unk40, o);
+        Node_Detach(obj->model);
+        o = (Releasable *)RenderState_GetBlended();
+        ModelNode_SetRenderState(obj->model, o);
         if (o != 0) {
-            o->vf08();
+            o->Release();
         }
-        o = (VObj8000AD2C *)TextureSet_Create();
-        ModelNode_SetTextureSet(obj->unk40, o);
-        TextureSet_AddHook(o, obj->unk158);
+        o = (Releasable *)TextureSet_Create();
+        ModelNode_SetTextureSet(obj->model, o);
+        TextureSet_AddHook(o, obj->textures);
         if (o != 0) {
-            o->vf08();
+            o->Release();
         }
-        obj = (Obj8000AD2C *)Task_Start(obj, arg0, -1);
+        obj = (FlipSprite *)Task_Start(obj, arg0, -1);
     }
     return obj;
 }
 #pragma pop
 
 #pragma cplusplus on
-class VObj8000AE14 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-};
 extern "C" void FlipSprite_Show(void *arg0, s32 arg1) {
-    ((VObj8000AE14 *)((u8 *)arg0 + 0x40))->vf10();
+    ((NodeMethods *)((FlipSprite *)arg0)->model)->setVisible(arg1);
 }
 #pragma cplusplus reset
 
@@ -166,9 +120,5 @@ s32 FlipSprite_GetAge(void *arg0) {
 #pragma pop
 
 /* {key, value} lookup tables for KeyTable_Find, ended by a key of -1 */
-void *lbl_80145EE8[8] = { 0, 0, (void *)FlipSpriteBase_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)UpdateTask_Update, (void *)UpdateTask_End, 0 };
-/* fixes the file offsets and coded constants of a material block just after loading it */
-
-/* reads the display list of a mesh and notes, for every vertex number, which bone matrix it uses */
-
-s32 lbl_8031AA70;
+void *gFlipSpriteBaseVtable[8] = { 0, 0, (void *)FlipSpriteBase_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)UpdateTask_Update, (void *)UpdateTask_End, 0 };
+s32 gFlipSpriteCount;

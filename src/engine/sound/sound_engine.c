@@ -30,76 +30,65 @@ s32 Sound_IsSurroundMode(void);
 #ifdef __cplusplus
 }
 #endif
-extern void *lbl_801540F0[];
-extern s32 lbl_8031AC9C;
+extern void *gSoundAngleRanges[];
+extern s32 gSoundQueuedSoundCount;
 M2C_UNK fn_800379E4(M2C_UNK, M2C_UNK);
-extern s32 lbl_8031A1B8[2];
-extern s32 lbl_8031AC98;
-extern s32 lbl_8031ACA0;
-extern u32 lbl_8031ACF0[2];
-extern u32 lbl_8031ACE8[2];
+extern s32 gSoundThreadsRunning[2];
+extern s32 gSoundEventCount;
+extern s32 gSoundFrameCount;
+extern u32 gSoundTickCount[2];
+extern u32 gSoundThreadQueue[2];
 s32 *DiscQueue_Get(void);
 void DiscQueue_Update(void);
 void OSSleepThread(void *);
-void fn_8002809C(void);
-/* Header of a heap block; the user's memory starts 0x40 bytes after it. */
+void SoundEngine_RunSeqOrders(void);
 void SoundEngine_RunOrders(void);
 void SoundEngine_RunQueuedSounds(void);
 void SoundEngine_RunEvents(void);
 
 M2C_UNK SoundEngine_QueueEvent(s32, s32, s32, s32);
 
-extern s32 lbl_8031AC94;
+extern s32 gSoundSeqOrderCount;
 void *memset(void *, int, unsigned long);
 void SoundEngine_RunRequest(s32, SndRequest *);
 void KssStream_StartFadeOut(s32, s32, s32, s32);
 void SoundEngine_FadeOutSound(u16, s16, s32);
 void SoundEngine_RampChannelParam(s32, s32, s32, s32);
 
-extern s32 lbl_8031ACA8;
+extern s32 gSoundMono;
 
-typedef struct Unk802418A8 {
-    s32 unk0;
-    u16 unk4;
-    s16 unk6;
-    s16 unk8;
-    u16 unkA;
-} Unk802418A8;
-extern s32 lbl_8031ACD8;
-extern s32 lbl_8031ACDC;
+extern s32 gSoundFadeOrderWrite;
+extern s32 gSoundFadeOrderRead;
 
 s32 PhraseStream_GetPhraseAt(s32);
 
 #pragma cplusplus on
 extern "C" {
-Unk80236930 lbl_80236930[55];
-u8 lbl_8023E940[720];
-u8 lbl_8023EC10[16];
-u8 lbl_8023EC20[2880];
-u8 lbl_8023F760[1440];
-s32 lbl_8023FD00[26];
-Unk8023FD68 lbl_8023FD68[48];
-Unk802407E8 lbl_802407E8[16];
-Unk80240B68 lbl_80240B68[48];
-u8 lbl_80240F28[2432];
-u8 lbl_802418A8[12];
-Bank8002873C lbl_802418B8[16];
-Set8002A3B0 lbl_80241938[180];
-u8 lbl_80242748[288];
-u8 lbl_80242868[16];
-u8 lbl_80242878[16];
-u8 lbl_80242888[792];
-u8 lbl_80242BA0[792];
-u8 lbl_80242EB8[4096];
-u8 lbl_80243EB8[4096];
+SndChannel gSoundChannels[55];
+u8 gWaveBankAddresses[720];
+u8 gDrumSet[16];
+u8 gWaveBanks[2880];
+u8 gWaveHeaders[1440];
+SndRequest gSoundPendingMusic;
+SndOrder gSoundOrders[48];
+SndOrder gSoundEvents[16];
+SndChange gSoundSeqOrders[48];
+QueuedSound gSoundQueuedSounds[32];
+u8 gSoundFadeOrders[12];
+SndBank gSoundBanks[16];
+SndGroup gSoundGroups[180];
+u8 gSoundDucks[288];
+SndSpeech gCommentaryLastSpeech;
+SndSpeech gCommentaryRefusedSpeech;
+u8 gSoundWorkerThread[792];
+u8 gSoundTimerThread[792];
+u8 gSoundWorkerStack[4096];
+u8 gSoundTimerStack[4096];
 }
 #pragma cplusplus reset
-extern s32 lbl_8031ACB4;
-extern s32 lbl_8031ACB8;
+extern s32 gSoundFadeAll;
+extern s32 gSoundFadeAllStep;
 
-typedef struct Vec4A8002 {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec4A8002;
 
 #pragma push
 #pragma inline_depth(4)
@@ -163,7 +152,6 @@ extern "C" {
 
 #pragma cplusplus reset
 
-/* A textured quad: one vertex per corner. */
 
 #pragma push
 #pragma opt_propagation off
@@ -183,7 +171,7 @@ extern "C" {
 #pragma inline_depth(4)
 #pragma pop
 
-static inline s32 getFrameCounter(void) { return lbl_8031ACA0; }
+static inline s32 getFrameCounter(void) { return gSoundFrameCount; }
 #pragma push
 #pragma use_lmw_stmw on
 
@@ -208,27 +196,28 @@ void SoundEngine_Setup(void) {
 }
 
 #pragma use_lmw_stmw on
-static inline s32 findChannel80027A54(void) {
+/* The piece of music that plays on the channels, or 0. */
+static inline s32 findMusicChannel(void) {
     s32 i;
 
     for (i = 0; i < 55; i++) {
-        Unk80236930 *p = &lbl_80236930[i];
-        if (Sound_GetChannelOwner(p) == 0 && p->unk8 != 0 && (p->unk2C & 4)) {
-            return p->unk8;
+        SndChannel *p = &gSoundChannels[i];
+        if (Sound_GetChannelOwner(p) == 0 && p->id != 0 && (p->flags & 4)) {
+            return p->id;
         }
     }
     return 0;
 }
-static inline void push80027A54(s32 id, s32 a, s32 b, s32 c) {
+static inline void pushEvent(s32 id, s32 a, s32 b, s32 c) {
     s32 queueCount;
-    queueCount = lbl_8031AC98;
+    queueCount = gSoundEventCount;
     if (queueCount < 16) {
-        lbl_8031AC98 = queueCount + 1;
-        ((Unk802407E8 *)lbl_802407E8)[queueCount].unk0 = id & 0xFFFFFF;
-        ((Unk802407E8 *)lbl_802407E8)[queueCount].unk4 = a;
-        ((Unk802407E8 *)lbl_802407E8)[queueCount].unk6 = b;
-        ((Unk802407E8 *)lbl_802407E8)[queueCount].unk8 = c;
-        ((Unk802407E8 *)lbl_802407E8)[queueCount].unkC = id & 0xFF000000;
+        gSoundEventCount = queueCount + 1;
+        gSoundEvents[queueCount].id = id & 0xFFFFFF;
+        gSoundEvents[queueCount].pan = a;
+        gSoundEvents[queueCount].volume = b;
+        gSoundEvents[queueCount].flags = c;
+        gSoundEvents[queueCount].options = id & 0xFF000000;
     }
 }
 #pragma cplusplus on
@@ -240,109 +229,80 @@ void AXRegisterCallback(void *);
 s32 SoundEngine_WorkerMain(void);
 s32 SoundEngine_TimerMain(void);
 void SoundEngine_AxCallback(void);
-extern volatile s32 lbl_8031ACC8;
-extern volatile s32 lbl_8031ACC4;
+extern volatile s32 gSoundOrderRead;
+extern volatile s32 gSoundOrderWrite;
 extern s32 gSoundPaused;
 extern s32 gSoundTempoBoost;
 extern s32 gSoundTempoStep;
 extern s32 gSoundPhraseLevel;
 extern s32 gSoundPhraseLevelStep;
-/* One of the 55 channels; only what is prepared here. */
-typedef struct SndFade80027588 {
-    s32 id;
-    u16 kind;
-    u8 unk6[6];
-} SndFade80027588;
 /* Clears every table of the sound engine and starts its two threads: the worker and the 5 ms timer. */
 void SoundEngine_Init(void) {
     s32 i;
 
-    memset(lbl_8023FD68, 0, sizeof(lbl_8023FD68));
-    memset(lbl_80240B68, 0, sizeof(lbl_80240B68));
-    memset(lbl_802407E8, 0, sizeof(lbl_802407E8));
-    memset(lbl_80240F28, 0, sizeof(lbl_80240F28));
-    memset(lbl_802418A8, 0, sizeof(lbl_802418A8));
-    memset(lbl_80236930, 0, sizeof(lbl_80236930));
-    memset(lbl_8023EC10, 0, sizeof(lbl_8023EC10));
-    memset(lbl_8023EC20, 0, sizeof(lbl_8023EC20));
-    memset(lbl_802418B8, 0, sizeof(lbl_802418B8));
-    memset(lbl_80241938, 0, sizeof(lbl_80241938));
-    memset(lbl_80242748, 0, sizeof(lbl_80242748));
-    memset(lbl_8023E940, 0, sizeof(lbl_8023E940));
+    memset(gSoundOrders, 0, sizeof(gSoundOrders));
+    memset(gSoundSeqOrders, 0, sizeof(gSoundSeqOrders));
+    memset(gSoundEvents, 0, sizeof(gSoundEvents));
+    memset(gSoundQueuedSounds, 0, sizeof(gSoundQueuedSounds));
+    memset(gSoundFadeOrders, 0, sizeof(gSoundFadeOrders));
+    memset(gSoundChannels, 0, sizeof(gSoundChannels));
+    memset(gDrumSet, 0, sizeof(gDrumSet));
+    memset(gWaveBanks, 0, sizeof(gWaveBanks));
+    memset(gSoundBanks, 0, sizeof(gSoundBanks));
+    memset(gSoundGroups, 0, sizeof(gSoundGroups));
+    memset(gSoundDucks, 0, sizeof(gSoundDucks));
+    memset(gWaveBankAddresses, 0, sizeof(gWaveBankAddresses));
     for (i = 0; i < 55; i++) {
-        ((SndChannel80027588 *)lbl_80236930)[i].index = i;
-        ((SndChannel80027588 *)lbl_80236930)[i].magic = 0x5A5A5A5A;
-        ((SndChannel80027588 *)lbl_80236930)[i].magicEnd = 0x8A8A8A8A;
+        gSoundChannels[i].index = i;
+        gSoundChannels[i].magic = 0x5A5A5A5A;
+        gSoundChannels[i].magicEnd = 0x8A8A8A8A;
     }
-    lbl_8031ACC4 = 0;
-    lbl_8031AC94 = 0;
-    lbl_8031AC98 = 0;
-    lbl_8031AC9C = 0;
+    gSoundOrderWrite = 0;
+    gSoundSeqOrderCount = 0;
+    gSoundEventCount = 0;
+    gSoundQueuedSoundCount = 0;
     gSoundPaused = 0;
-    lbl_8031ACA8 = 0;
-    lbl_8031ACA0 = 0;
+    gSoundMono = 0;
+    gSoundFrameCount = 0;
     gSoundTempoBoost = 0;
     gSoundTempoStep = 0;
-    lbl_8031ACB4 = 0;
-    lbl_8031ACB8 = 0;
+    gSoundFadeAll = 0;
+    gSoundFadeAllStep = 0;
     gSoundPhraseLevel = 0;
     gSoundPhraseLevelStep = 0;
-    lbl_8031ACC8 = 0;
-    ((SndFade80027588 *)lbl_802418A8)->kind = 0x5A5A;
-    fn_8002F15C();
-    if (OSCreateThread(lbl_80242888, SoundEngine_WorkerMain, NULL, lbl_80242EB8 + sizeof(lbl_80242EB8), sizeof(lbl_80242EB8), 4, 0) != 0) {
-        if (OSCreateThread(lbl_80242BA0, SoundEngine_TimerMain, NULL, lbl_80243EB8 + sizeof(lbl_80243EB8), sizeof(lbl_80243EB8), 3, 0) != 0) {
-            OSInitThreadQueue(lbl_8031ACE8);
-            OSResumeThread(lbl_80242888);
-            OSResumeThread(lbl_80242BA0);
+    gSoundOrderRead = 0;
+    ((SndFadeOrder *)gSoundFadeOrders)->kind = 0x5A5A;
+    RemoteSpeaker_Init();
+    if (OSCreateThread(gSoundWorkerThread, SoundEngine_WorkerMain, NULL, gSoundWorkerStack + sizeof(gSoundWorkerStack), sizeof(gSoundWorkerStack), 4, 0) != 0) {
+        if (OSCreateThread(gSoundTimerThread, SoundEngine_TimerMain, NULL, gSoundTimerStack + sizeof(gSoundTimerStack), sizeof(gSoundTimerStack), 3, 0) != 0) {
+            OSInitThreadQueue(gSoundThreadQueue);
+            OSResumeThread(gSoundWorkerThread);
+            OSResumeThread(gSoundTimerThread);
             AXRegisterCallback(SoundEngine_AxCallback);
         }
     }
 }
 }
 #pragma cplusplus reset
-static inline s32 findChannel8002790C(void) {
-    s32 i;
-
-    for (i = 0; i < 55; i++) {
-        Unk80236930 *p = &lbl_80236930[i];
-        if (Sound_GetChannelOwner(p) == 0 && p->unk8 != 0 && (p->unk2C & 4)) {
-            return p->unk8;
-        }
-    }
-    return 0;
-}
-static inline void push8002790C(s32 id, s32 a, s32 b, s32 c) {
-    s32 queueCount;
-    queueCount = lbl_8031AC98;
-    if (queueCount < 16) {
-        lbl_8031AC98 = queueCount + 1;
-        lbl_802407E8[queueCount].unk0 = id & 0xFFFFFF;
-        lbl_802407E8[queueCount].unk4 = a;
-        lbl_802407E8[queueCount].unk6 = b;
-        lbl_802407E8[queueCount].unk8 = c;
-        lbl_802407E8[queueCount].unkC = id & 0xFF000000;
-    }
-}
 /* Starts the jingle that waits, once no other sound of its class plays. */
-static inline void startPending8002790C(void) {
-    if (lbl_8023FD00[0] == 0) {
+static inline void startPendingMusic(void) {
+    if (gSoundPendingMusic.id == 0) {
         return;
     }
-    if ((u32)(SoundEngine_GetSoundType(lbl_8023FD00[0]) - 4) <= 1) {
-        if (findChannel8002790C() != 0) {
+    if ((u32)(SoundEngine_GetSoundType(gSoundPendingMusic.id) - 4) <= 1) {
+        if (findMusicChannel() != 0) {
             return;
         }
         if (PhraseStream_IsAnyPlaying() != 0) {
             s32 id = PhraseStream_FindCurrentPhrase();
             if (PhraseStream_IsPhraseFadingOut((u16)id) == 0) {
-                push8002790C(id | 0x80000000, 0, 0, 0);
+                pushEvent(id | 0x80000000, 0, 0, 0);
             }
             return;
         }
     }
-    SoundEngine_RunRequest(5, (SndRequest *)lbl_8023FD00);
-    memset(lbl_8023FD00, 0, 0x64);
+    SoundEngine_RunRequest(5, &gSoundPendingMusic);
+    memset(&gSoundPendingMusic, 0, sizeof(gSoundPendingMusic));
 }
 #pragma push
 #pragma inline_depth(4)
@@ -351,9 +311,9 @@ void SoundEngine_RunFrame(void) {
     SoundEngine_RunOrders();
     SoundEngine_RunChanges();
     SoundEngine_RunQueuedSounds();
-    fn_8002809C();
+    SoundEngine_RunSeqOrders();
     SoundEngine_RunEvents();
-    startPending8002790C();
+    startPendingMusic();
     Sound_UpdateTick();
 }
 #pragma pop
@@ -366,41 +326,41 @@ s32 SoundEngine_WorkerMain(void) {
     Sound_InitLibrary();
     ((void (*)(void))SoundEngine_CreateStreams)();
     ((void (*)(void))SoundLevels_Reset)();
-    while (lbl_8031A1B8[0] != 0) {
-        SoundLoad_Update(lbl_8031ACA0++);
+    while (gSoundThreadsRunning[0] != 0) {
+        SoundLoad_Update(gSoundFrameCount++);
         SoundEngine_RunOrders();
         SoundEngine_RunChanges();
         SoundEngine_RunQueuedSounds();
-        fn_8002809C();
+        SoundEngine_RunSeqOrders();
         SoundEngine_RunEvents();
-        if (lbl_8023FD00[0] != 0) {
-            if ((u32)(SoundEngine_GetSoundType(lbl_8023FD00[0]) - 4) <= 1) {
-                if (findChannel80027A54() != 0) {
+        if (gSoundPendingMusic.id != 0) {
+            if ((u32)(SoundEngine_GetSoundType(gSoundPendingMusic.id) - 4) <= 1) {
+                if (findMusicChannel() != 0) {
                     goto work;
                 }
                 if (PhraseStream_IsAnyPlaying() != 0) {
                     s32 id = PhraseStream_FindCurrentPhrase();
                     if (PhraseStream_IsPhraseFadingOut((u16)id) == 0) {
-                        push80027A54(id | 0x80000000, 0, 0, 0);
+                        pushEvent(id | 0x80000000, 0, 0, 0);
                     }
                     goto work;
                 }
             }
-            SoundEngine_RunRequest(5, (SndRequest *)lbl_8023FD00);
-            memset(lbl_8023FD00, 0, 0x64);
+            SoundEngine_RunRequest(5, &gSoundPendingMusic);
+            memset(&gSoundPendingMusic, 0, sizeof(gSoundPendingMusic));
         }
     work:
         Sound_UpdateTick();
         KssStream_UpdateAll();
         PhraseStream_UpdateAll();
         SoundVoice_UpdateFrame();
-        if ((++lbl_8031ACF0[0] & 3) == 0) {
+        if ((++gSoundTickCount[0] & 3) == 0) {
             DiscQueue_Get();
             DiscQueue_Update();
         }
-        OSSleepThread(lbl_8031ACE8);
+        OSSleepThread(gSoundThreadQueue);
     }
-    lbl_8031A1B8[0] = -1;
+    gSoundThreadsRunning[0] = -1;
     return 0;
 }
 #pragma use_lmw_stmw reset
@@ -412,170 +372,148 @@ void SoundEngine_AxCallback(void) {
 }
 
 s32 SoundEngine_TimerMain(void) {
-    while (lbl_8031A1B8[0] != 0) {
+    while (gSoundThreadsRunning[0] != 0) {
         fn_8002F65C();
         OSSleepTicks((s64)5 * ((*(u32 *)0x800000F8 / 4) / 1000));
-        OSWakeupThread(lbl_8031ACE8);
+        OSWakeupThread(gSoundThreadQueue);
     }
-    OSWakeupThread(lbl_8031ACE8);
+    OSWakeupThread(gSoundThreadQueue);
     return 0;
 }
 
-extern u32 lbl_8031ACF0[2];
-extern u32 lbl_8031ACE8[2];
+extern u32 gSoundTickCount[2];
+extern u32 gSoundThreadQueue[2];
 extern s32 *DiscQueue_Get(void);
 extern void DiscQueue_Update(void);
 extern void OSSleepThread(void *);
 void SoundEngine_WaitTick(void) {
-    if (++lbl_8031ACF0[0] % 4 == 0) {
+    if (++gSoundTickCount[0] % 4 == 0) {
         DiscQueue_Get();
         DiscQueue_Update();
     }
-    OSSleepThread(lbl_8031ACE8);
+    OSSleepThread(gSoundThreadQueue);
 }
 
 void SoundEngine_RunOrders(void) {
-    typedef struct SndCmd {
-        s32 id;
-        s16 a;
-        s16 b;
-        s16 c;
-        s16 pad;
-        s32 magic;
-        s32 f10;
-        s32 f14;
-        s32 f18;
-        s32 f1c;
-        s32 f20;
-        s32 f24;
-        s32 f28;
-        f32 f2c;
-        f32 f30;
-        s32 f34;
-    } SndCmd;
-    typedef struct SndReq {
-        SndCmd c;
-        u8 pad[0x64 - 0x38];
-    } SndReq;
-    extern volatile s32 lbl_8031ACC8;
-    extern volatile s32 lbl_8031ACC4;
-    SndReq req;
-    SndCmd *e;
+    extern volatile s32 gSoundOrderRead;
+    extern volatile s32 gSoundOrderWrite;
+    SndRequest req;
+    SndOrder *e;
 
-    while (lbl_8031ACC8 != lbl_8031ACC4) {
+    while (gSoundOrderRead != gSoundOrderWrite) {
         memset(&req, 0, sizeof(req));
-        req.c.id = ((SndCmd *)lbl_8023FD68)[lbl_8031ACC8].id;
-        req.c.magic = ((SndCmd *)lbl_8023FD68)[lbl_8031ACC8].magic;
-        if (req.c.magic == 0x5A5A) return;
-        if ((SoundLoad_IsBusy() & 4) && (u32)(SoundEngine_GetSoundType(req.c.id) - 3) <= 1) return;
-        if (req.c.id != 0) {
-            req.c.a = ((SndCmd *)lbl_8023FD68)[lbl_8031ACC8].a;
-            req.c.b = ((SndCmd *)lbl_8023FD68)[lbl_8031ACC8].b;
-            req.c.c = ((SndCmd *)lbl_8023FD68)[lbl_8031ACC8].c;
-            req.c.magic = ((SndCmd *)lbl_8023FD68)[lbl_8031ACC8].magic;
-            e = &((SndCmd *)lbl_8023FD68)[lbl_8031ACC8];
-            req.c.f18 = e->f18;
-            req.c.f1c = e->f1c;
-            req.c.f20 = e->f20;
-            req.c.f24 = e->f24;
-            req.c.f28 = e->f28;
-            req.c.f2c = e->f2c;
-            req.c.f30 = e->f30;
-            req.c.f34 = e->f34;
-            req.c.f10 = ((SndCmd *)lbl_8023FD68)[lbl_8031ACC8].f10;
-            req.c.f14 = ((SndCmd *)lbl_8023FD68)[lbl_8031ACC8].f14;
-            SoundEngine_RunRequest(0, (SndRequest *)&req);
-            ((SndCmd *)lbl_8023FD68)[lbl_8031ACC8].id = 0;
+        req.id = gSoundOrders[gSoundOrderRead].id;
+        req.options = gSoundOrders[gSoundOrderRead].options;
+        if ((s32)req.options == 0x5A5A) return;
+        if ((SoundLoad_IsBusy() & 4) && (u32)(SoundEngine_GetSoundType(req.id) - 3) <= 1) return;
+        if (req.id != 0) {
+            req.pan = gSoundOrders[gSoundOrderRead].pan;
+            req.volume = gSoundOrders[gSoundOrderRead].volume;
+            req.flags = gSoundOrders[gSoundOrderRead].flags;
+            req.options = gSoundOrders[gSoundOrderRead].options;
+            e = &gSoundOrders[gSoundOrderRead];
+            req.angle = e->angle;
+            req.distance = e->distance;
+            req.angleTarget = e->angleTarget;
+            req.angleStep = e->angleStep;
+            req.unk28 = e->unk28;
+            req.unk2C = e->unk2C;
+            req.unk30 = e->unk30;
+            req.tag = e->tag;
+            req.unk10 = gSoundOrders[gSoundOrderRead].unk10;
+            req.unk14 = gSoundOrders[gSoundOrderRead].unk14;
+            SoundEngine_RunRequest(0, &req);
+            gSoundOrders[gSoundOrderRead].id = 0;
         }
-        e = &((SndCmd *)lbl_8023FD68)[lbl_8031ACC8];
-        lbl_8031ACC8++;
-        e->magic = 0x5A5A;
-        if (lbl_8031ACC8 >= 0x30) lbl_8031ACC8 -= 0x30;
+        e = &gSoundOrders[gSoundOrderRead];
+        gSoundOrderRead++;
+        e->options = 0x5A5A;
+        if (gSoundOrderRead >= 0x30) gSoundOrderRead -= 0x30;
     }
 }
 
 void SoundEngine_RunEvents(void) {
     SndRequest packet;
-    Unk802407E8 *entry;
+    SndOrder *entry;
     s32 i;
-    if (lbl_8031AC98 != 0) {
+    if (gSoundEventCount != 0) {
         memset(&packet, 0, sizeof(packet));
-        for (i = 0, entry = (Unk802407E8 *)lbl_802407E8; i < lbl_8031AC98; entry++, i++) {
-            packet.id = entry->unk0;
-            packet.pan = entry->unk4;
-            packet.volume = entry->unk6;
-            packet.flags = entry->unk8;
-            packet.unkC = entry->unkC;
-            if (lbl_8031ACB4 == 0) {
+        for (i = 0, entry = gSoundEvents; i < gSoundEventCount; entry++, i++) {
+            packet.id = entry->id;
+            packet.pan = entry->pan;
+            packet.volume = entry->volume;
+            packet.flags = entry->flags;
+            packet.options = entry->options;
+            if (gSoundFadeAll == 0) {
                 SoundEngine_RunRequest(3, &packet);
             }
         }
-        lbl_8031AC98 = 0;
+        gSoundEventCount = 0;
     }
 }
 
 void SoundEngine_RunQueuedSounds(void) {
-    u8 work[0x64];
+    SndRequest packet;
     QueuedSound *entry;
     s32 i;
-    if (lbl_8031AC9C != 0) {
-        entry = (QueuedSound *)lbl_80240F28;
-        for (i = 0; i < lbl_8031AC9C; entry++, i++) {
-            ((SndRequest *)work)->id = entry->id;
-            ((SndRequest *)work)->pan = entry->pan;
-            ((SndRequest *)work)->volume = entry->volume;
-            ((SndRequest *)work)->flags = entry->flags;
-            ((SndRequest *)work)->unkC = 0;
-            ((SndRequest *)work)->unk40 = entry->unk0;
-            ((SndRequest *)work)->pitchShift = entry->pitchShift;
-            ((SndRequest *)work)->volumeShift = entry->volumeShift;
-            ((SndRequest *)work)->panShift = entry->panShift;
-            ((SndRequest *)work)->unk48 = entry->unk10;
-            ((SndRequest *)work)->parent = entry->parent;
-            ((SndRequest *)work)->unk50 = entry->unk18;
-            ((SndRequest *)work)->unk54 = entry->unk1C;
-            ((SndRequest *)work)->unk58 = entry->unk20;
-            ((SndRequest *)work)->fade = entry->fade;
-            ((SndRequest *)work)->fadeStep = entry->fadeStep;
-            ((SndRequest *)work)->angle = entry->angle;
-            ((SndRequest *)work)->distance = entry->distance;
-            ((SndRequest *)work)->angleTarget = entry->angleTarget;
-            ((SndRequest *)work)->angleStep = entry->angleStep;
-            ((SndRequest *)work)->unk28 = entry->unk3C;
-            ((SndRequest *)work)->unk2C = entry->unk40;
-            ((SndRequest *)work)->unk30 = entry->unk44;
-            ((SndRequest *)work)->unk34 = entry->unk48;
-            if (lbl_8031ACB4 == 0) SoundEngine_RunRequest(1, (SndRequest *)work);
+    if (gSoundQueuedSoundCount != 0) {
+        entry = gSoundQueuedSounds;
+        for (i = 0; i < gSoundQueuedSoundCount; entry++, i++) {
+            packet.id = entry->id;
+            packet.pan = entry->pan;
+            packet.volume = entry->volume;
+            packet.flags = entry->flags;
+            packet.options = 0;
+            packet.group = entry->group;
+            packet.pitchShift = entry->pitchShift;
+            packet.volumeShift = entry->volumeShift;
+            packet.panShift = entry->panShift;
+            packet.surroundShift = entry->surroundShift;
+            packet.parent = entry->parent;
+            packet.caller = entry->caller;
+            packet.caller2 = entry->caller2;
+            packet.caller3 = entry->caller3;
+            packet.fade = entry->fade;
+            packet.fadeStep = entry->fadeStep;
+            packet.angle = entry->angle;
+            packet.distance = entry->distance;
+            packet.angleTarget = entry->angleTarget;
+            packet.angleStep = entry->angleStep;
+            packet.unk28 = entry->unk3C;
+            packet.unk2C = entry->unk40;
+            packet.unk30 = entry->unk44;
+            packet.tag = entry->tag;
+            if (gSoundFadeAll == 0) SoundEngine_RunRequest(1, &packet);
         }
-        lbl_8031AC9C = 0;
+        gSoundQueuedSoundCount = 0;
     }
 }
 
 #pragma use_lmw_stmw on
 #pragma inline_depth(0)
-void fn_8002809C(void) {
+void SoundEngine_RunSeqOrders(void) {
     SndRequest packet;
-    Unk80240B68 *entry;
-    Unk80240B68 *channel;
+    SndChange *entry;
+    SndChange *channel;
     s32 handle;
     s32 id;
     s32 index;
     s32 channel_index;
     s32 type;
-    if (lbl_8031AC94 != 0) {
+    if (gSoundSeqOrderCount != 0) {
         memset(&packet, 0, sizeof(packet));
-        for (index = 0, entry = lbl_80240B68; index < lbl_8031AC94; entry++, index++) {
-            id = entry->unk4;
+        for (index = 0, entry = gSoundSeqOrders; index < gSoundSeqOrderCount; entry++, index++) {
+            id = entry->id;
             type = SoundEngine_GetSoundType((u16)id);
-            switch (entry->unk0) {
+            switch (entry->kind) {
             case 0:
-                if (lbl_8031ACB4 == 0) {
-                    packet.id = entry->unk4;
-                    packet.pan = entry->unk8;
-                    packet.volume = entry->unkA;
-                    packet.flags = entry->unkC;
-                    packet.parent = entry->unk10;
-                    packet.unkC = 0;
+                if (gSoundFadeAll == 0) {
+                    packet.id = entry->id;
+                    packet.pan = entry->a;
+                    packet.volume = entry->b;
+                    packet.flags = entry->c;
+                    packet.parent = entry->owner;
+                    packet.options = 0;
                     SoundEngine_RunRequest(2, &packet);
                 }
                 break;
@@ -585,58 +523,46 @@ void fn_8002809C(void) {
                     packet.id = (u16)id;
                     handle = SoundDirector_GetKssStream(&packet.id);
                     if (id == (s32)KssStream_GetPlayingPhrase(handle)) {
-                        KssStream_StartFadeOut(handle, entry->unk8, entry->unkA, 0);
+                        KssStream_StartFadeOut(handle, entry->a, entry->b, 0);
                     }
                     break;
                 case 5:
-                    for (channel_index = 0, channel = lbl_80240B68; channel_index < 4; channel_index++, channel++) {
+                    for (channel_index = 0, channel = gSoundSeqOrders; channel_index < 4; channel_index++, channel++) {
                         if (id == PhraseStream_GetPhraseAt(channel_index)) {
-                            PhraseStream_StartFadeOut(channel_index, channel->unk8, 7);
+                            PhraseStream_StartFadeOut(channel_index, channel->a, 7);
                         }
                     }
                     break;
                 default:
-                    SoundEngine_FadeOutSound((u16)id, entry->unk8, -1);
+                    SoundEngine_FadeOutSound((u16)id, entry->a, -1);
                     break;
                 }
                 break;
             case 2:
-                SoundEngine_RampChannelParam(0, entry->unk4, entry->unk8, entry->unkA);
+                SoundEngine_RampChannelParam(0, entry->id, entry->a, entry->b);
                 break;
             case 3:
-                SoundEngine_RampChannelParam(1, entry->unk4, entry->unk8, entry->unkA);
+                SoundEngine_RampChannelParam(1, entry->id, entry->a, entry->b);
                 break;
             case 4:
-                SoundEngine_RampChannelParam(2, entry->unk4, entry->unk8, entry->unkA);
+                SoundEngine_RampChannelParam(2, entry->id, entry->a, entry->b);
                 break;
             case 5:
-                SoundEngine_RampChannelParam(3, entry->unk4, entry->unk8, entry->unkA);
+                SoundEngine_RampChannelParam(3, entry->id, entry->a, entry->b);
                 break;
             }
         }
-        lbl_8031AC94 = 0;
+        gSoundSeqOrderCount = 0;
     }
 }
 
-typedef struct SndFade80028290 {
-    s32 value;
-    s32 target;
-    s32 step;
-} SndFade80028290;
-typedef struct SndChannel80028290 {
-    u8 unk0[8];
-    s32 id;
-    u8 unkC[0x174];
-    SndFade80028290 fades[5];
-    u8 unk1BC[0x98];
-} SndChannel80028290;
 u16 abs(u16);
-#define orders80028290 ((SndFadeOrder80028290 *)lbl_802418A8)
-static inline s32 next80028290(void) {
-    s32 index = ++lbl_8031ACDC;
+#define fadeOrders ((SndFadeOrder *)gSoundFadeOrders)
+static inline s32 nextFadeOrder(void) {
+    s32 index = ++gSoundFadeOrderRead;
     if (index >= 1) {
         index -= 1;
-        lbl_8031ACDC = index;
+        gSoundFadeOrderRead = index;
     }
     return index;
 }
@@ -649,16 +575,16 @@ void SoundEngine_RunChanges(void) {
     s32 down;
     s32 id;
     s32 step;
-    SndChannel80028290 *p;
+    SndChannel *p;
     u16 time;
-    SndFadeOrder80028290 *order;
+    SndFadeOrder *order;
     u16 kind;
     u16 usual = 0;
     s32 index;
     s32 target;
 
-    for (index = lbl_8031ACDC; index != lbl_8031ACD8; index = next80028290()) {
-        order = &orders80028290[(u32)index];
+    for (index = gSoundFadeOrderRead; index != gSoundFadeOrderWrite; index = nextFadeOrder()) {
+        order = &fadeOrders[(u32)index];
         kind = order->kind;
         if (kind == 0x5A5A) {
             break;
@@ -682,10 +608,10 @@ void SoundEngine_RunChanges(void) {
                 time = usual;
             }
             step = abs(time);
-            target = orders80028290[index].target;
+            target = fadeOrders[index].target;
             down = -step;
             for (index = 0; index < 55; index++) {
-                p = &((SndChannel80028290 *)lbl_80236930)[index];
+                p = &gSoundChannels[index];
                 if (Sound_GetChannelOwner(p) == 0 && p->id != 0 && p->id == id) {
                     if (target != p->fades[kind].value) {
                         p->fades[kind].target = target;
@@ -697,8 +623,8 @@ void SoundEngine_RunChanges(void) {
                     }
                 }
             }
-            orders80028290[lbl_8031ACDC].id = 0;
-            order = &orders80028290[lbl_8031ACDC];
+            fadeOrders[gSoundFadeOrderRead].id = 0;
+            order = &fadeOrders[gSoundFadeOrderRead];
         }
         order->kind = 0x5A5A;
     }
@@ -713,71 +639,29 @@ void SoundEngine_RunChanges(void) {
 #pragma auto_inline off
 M2C_UNK memcpy(u8 *, s32, M2C_UNK);
 #pragma cplusplus on
-struct SndRequest80028DAC;
-struct SndRecord80028DAC;
-extern "C" void SoundEngine_FillChannels(SndRequest80028DAC *, SndRecord80028DAC *, s32);
+extern "C" void SoundEngine_FillChannels(SndRequest *, SndSound *, s32);
 #pragma cplusplus reset
-static inline s32 findChannel8002873C(void) {
-    s32 i;
-
-    for (i = 0; i < 55; i++) {
-        Unk80236930 *p = &lbl_80236930[i];
-        if (Sound_GetChannelOwner(p) == 0 && p->unk8 != 0 && (p->unk2C & 4)) {
-            return p->unk8;
-        }
-    }
-    return 0;
-}
-static inline s32 stream8002873C(Req8002873C *req, u32 flags) {
-//D{
-    u32 kind;
+/* Music waits while another piece plays: the request is kept and the piece begins to fade out. 1: it can start now. */
+static inline s32 holdMusic(SndRequest *req, u32 flags) {
     s32 found;
     s32 playing;
-//D}
-    found = findChannel8002873C();
+
+    found = findMusicChannel();
     playing = PhraseStream_IsAnyPlaying();
     if ((found == 0 && playing == 0) || (flags & 3) == 0) {
         return 1;
     }
-    if (((s32 (*)(Req8002873C *, s32))fn_80026238)(req, found) == 0) {
+    if (((s32 (*)(SndRequest *, s32))SoundDirector_MustHoldMusic)(req, found) == 0) {
         return 1;
     }
-    memcpy((u8 *)lbl_8023FD00, (s32)req, 100);
+    memcpy((u8 *)&gSoundPendingMusic, (s32)req, sizeof(gSoundPendingMusic));
     ((void (*)(u16, s32, u16))SoundEngine_RunCommand)((flags & 3) + 0x406, 0, 0x8000);
     return 0;
 }
 s32 Commentary_PickPhrase(void *);
-struct Req8002873C;
-s32 SoundEngine_StartBankSound(struct Req8002873C *);
+s32 SoundEngine_StartBankSound(SndRequest *);
 s32 SoundEngine_ChangeSound(void *);
-static inline s32 findChannel800283FC(void) {
-    s32 i;
-
-    for (i = 0; i < 55; i++) {
-        Unk80236930 *p = &lbl_80236930[i];
-        if (Sound_GetChannelOwner(p) == 0 && p->unk8 != 0 && (p->unk2C & 4)) {
-            return p->unk8;
-        }
-    }
-    return 0;
-}
-static inline s32 hold800283FC(SndRequest *req, u32 flags) {
-    s32 found;
-    s32 playing;
-
-    found = findChannel800283FC();
-    playing = PhraseStream_IsAnyPlaying();
-    if ((found == 0 && playing == 0) || (flags & 3) == 0) {
-        return 1;
-    }
-    if (((s32 (*)(SndRequest *, s32))fn_80026238)(req, found) == 0) {
-        return 1;
-    }
-    memcpy((u8 *)lbl_8023FD00, (s32)req, 100);
-    ((void (*)(u16, s32, u16))SoundEngine_RunCommand)((flags & 3) + 0x406, 0, 0x8000);
-    return 0;
-}
-static inline s32 fadeTime800283FC(SndRequest *req) {
+static inline s32 fadeTimeOf(SndRequest *req) {
     s32 time = 800;
     if (req->pan != 0) {
         time = req->pan;
@@ -815,40 +699,40 @@ void SoundEngine_RunRequest(s32 source, SndRequest *req) {
         result = 0;
         break;
     case 2:
-        if (req->unkC & 0x80000000) {
-            if (!(req->unkC & 0x40000000) || req->unk34 == 0) {
-                ((void (*)(s32, s32, s32))SoundEngine_FadeOutSound)(req->id, fadeTime800283FC(req), -1);
+        if (req->options & 0x80000000) {
+            if (!(req->options & 0x40000000) || req->tag == 0) {
+                ((void (*)(s32, s32, s32))SoundEngine_FadeOutSound)(req->id, fadeTimeOf(req), -1);
             } else {
                 SoundEngine_ChangeSound(req);
             }
             result = 2;
-        } else if (req->unk34 == 0 || SoundEngine_ChangeSound(req) != 0) {
-            result = SoundEngine_StartBankSound((struct Req8002873C *)req);
+        } else if (req->tag == 0 || SoundEngine_ChangeSound(req) != 0) {
+            result = SoundEngine_StartBankSound(req);
         }
         break;
     case 3:
     case 4:
-        if (req->unkC & 0x80000000) {
-            if (!(req->unkC & 0x40000000) || req->unk34 == 0) {
-                ((void (*)(s32, s32, s32))SoundEngine_FadeOutSound)(req->id, fadeTime800283FC(req), -1);
+        if (req->options & 0x80000000) {
+            if (!(req->options & 0x40000000) || req->tag == 0) {
+                ((void (*)(s32, s32, s32))SoundEngine_FadeOutSound)(req->id, fadeTimeOf(req), -1);
                 result = 2;
             } else {
                 SoundEngine_ChangeSound(req);
             }
-        } else if (req->unk34 == 0 || SoundEngine_ChangeSound(req) != 0) {
+        } else if (req->tag == 0 || SoundEngine_ChangeSound(req) != 0) {
             result = SoundEngine_StartGroupSound(req);
         }
         break;
     case 5:
-        if (req->unkC & 0x80000000) {
-            PhraseStream_StartFadeOutPhrase(req->id, fadeTime800283FC(req));
+        if (req->options & 0x80000000) {
+            PhraseStream_StartFadeOutPhrase(req->id, fadeTimeOf(req));
         } else {
             loop = SoundDirector_GetPhraseStream(&req->id);
-            mode = fn_8003511C(loop);
+            mode = PhraseStream_GetDefaultFadeMode(loop);
             if ((req->flags & 7) != 0) {
                 mode = req->flags & 7;
             }
-            if (hold800283FC(req, mode - 1)) {
+            if (holdMusic(req, mode - 1)) {
                 PhraseStream_RequestPhrase(loop, req);
             }
         }
@@ -864,81 +748,54 @@ void SoundEngine_RunRequest(s32 source, SndRequest *req) {
 }
 #pragma pop
 
-s32 SoundEngine_StartBankSound(Req8002873C *req) {
+s32 SoundEngine_StartBankSound(SndRequest *req) {
     s32 voice;
-    Snd8002873C *sound;
+    SndSound *sound;
     s32 index;
     s32 bank;
     u32 flags;
-    Snd8002873C *sounds;
+    SndSound *sounds;
 
     bank = (req->id >> 8) & 0xF;
     index = req->id & 0xFF;
-    sounds = lbl_802418B8[bank].sounds;
+    sounds = gSoundBanks[bank].sounds;
     if (sounds == NULL) {
         return 1;
     }
-    if (lbl_802418B8[bank].count <= index) {
+    if (gSoundBanks[bank].count <= index) {
         return 1;
     }
     flags = sounds[index].flags;
-    if (!stream8002873C(req, flags) && (flags & 4)) {
+    if (!holdMusic(req, flags) && (flags & 4)) {
         return 3;
     }
 
-    voice = ((s32 (*)(Req8002873C *, Snd8002873C *, u32))fn_8002712C)(req, &sounds[index], flags);
+    voice = ((s32 (*)(SndRequest *, SndSound *, u32))SoundDirector_PickEffectChannel)(req, &sounds[index], flags);
     if (voice == 0) {
-        voice = ((s32 (*)(s32, s32, s32, u32, s32, s32))SoundEngine_PickChannels)(req->id, sounds[index].unk2, sounds[index].unk3, flags, sounds[index].unk0, sounds[index].unk4);
+        voice = ((s32 (*)(s32, s32, s32, u32, s32, s32))SoundEngine_PickChannels)(req->id, sounds[index].firstChannel, sounds[index].lastChannel, flags, sounds[index].priority, sounds[index].trackCount);
     }
     if (voice < 0) {
         return 1;
     }
-    req->voice = voice;
-    req->flags = flags;
-    if (sounds[index].unkC == 0) {
+    req->channel = voice;
+    req->soundFlags = flags;
+    if (sounds[index].tracks == 0) {
         return 1;
     }
-    ((void (*)(Req8002873C *, Snd8002873C *, s32))fn_80027128)(req, sounds, index);
-    ((void (*)(Req8002873C *, Snd8002873C *, s32))SoundEngine_FillChannels)(req, sounds, index);
+    ((void (*)(SndRequest *, SndSound *, s32))SoundDirector_BeforeFillChannels)(req, sounds, index);
+    ((void (*)(SndRequest *, SndSound *, s32))SoundEngine_FillChannels)(req, sounds, index);
     return 0;
 }
 #pragma pop
 extern u32 gSoundHeapBuffer[];
-static inline s32 findChannel80028914(void) {
-    s32 i;
-
-    for (i = 0; i < 55; i++) {
-        Unk80236930 *p = &lbl_80236930[i];
-        if (Sound_GetChannelOwner(p) == 0 && p->unk8 != 0 && (p->unk2C & 4)) {
-            return p->unk8;
-        }
-    }
-    return 0;
-}
-static inline s32 hold80028914(SndRequest80028914 *req, u32 flags) {
-    s32 found;
-    s32 playing;
-
-    found = findChannel80028914();
-    playing = PhraseStream_IsAnyPlaying();
-    if ((found == 0 && playing == 0) || (flags & 3) == 0) {
-        return 1;
-    }
-    if (((s32 (*)(SndRequest80028914 *, s32))fn_80026238)(req, found) == 0) {
-        return 1;
-    }
-    memcpy((u8 *)lbl_8023FD00, (s32)req, 100);
-    ((void (*)(u16, s32, u16))SoundEngine_RunCommand)((flags & 3) + 0x406, 0, 0x8000);
-    return 0;
-}
 /* The first of a run of channels that play the sound, or -1. */
-static inline s32 findPlaying80028914(s32 id, s32 count) {
+static inline s32 findPlaying(s32 id, s32 count) {
     s32 i;
     s32 found = 0;
 
     for (i = 0; i < 47; i++) {
-        Unk80236930 *p = &lbl_80236930[i];
-        if (Sound_GetChannelOwner(p) != 0 || p->unk8 != id) {
+        SndChannel *p = &gSoundChannels[i];
+        if (Sound_GetChannelOwner(p) != 0 || p->id != id) {
             found = 0;
         } else {
             found++;
@@ -958,21 +815,21 @@ s32 SoundEngine_StartGroupSound(void *arg0) {
     s32 index;
     u32 number;
     u32 start;
-    Unk80236930 *p;
+    SndChannel *p;
     u32 flags;
     s32 id;
-    Rec8002A3B0 *records;
+    SndSound *records;
     s32 priority;
     u32 end;
     s32 found;
     s32 channel;
     s32 i;
-    SndRequest80028914 *req = (SndRequest80028914 *)arg0;
+    SndRequest *req = (SndRequest *)arg0;
 
     number = req->id & 0x3FFF;
     found = 0;
     for (i = 0; i < 180; i++) {
-        if (lbl_80241938[i].first <= number && lbl_80241938[i].last >= number) {
+        if (gSoundGroups[i].first <= number && gSoundGroups[i].last >= number) {
             found = i;
             break;
         }
@@ -984,74 +841,74 @@ s32 SoundEngine_StartGroupSound(void *arg0) {
         return 1;
     }
 
-    index = number - lbl_80241938[found].first;
+    index = number - gSoundGroups[found].first;
     if (index < 0) {
         return 1;
     }
-    records = lbl_80241938[found].records;
+    records = gSoundGroups[found].sounds;
     if (records == NULL) {
         return 1;
     }
     start = (u32)((u8 *)gSoundHeapBuffer);
     end = start + 0x50040;
-    if (start > (u32)records->unkC || end < (u32)records->unkC) {
+    if (start > (u32)records->tracks || end < (u32)records->tracks) {
         return 1;
     }
-    if (lbl_80241938[found].count <= index) {
+    if (gSoundGroups[found].count <= index) {
         return 1;
     }
-    if (records[index].unk4 >= 55) {
+    if (records[index].trackCount >= 55) {
         return 1;
     }
-    flags = records[index].unk8;
+    flags = records[index].flags;
     if (flags & 4) {
         if (flags & 0x200) {
-            if (findPlaying80028914(req->id, 1) >= 0) {
+            if (findPlaying(req->id, 1) >= 0) {
                 return 1;
             }
         }
-        if (!hold80028914(req, flags)) {
+        if (!holdMusic(req, flags)) {
             return 3;
         }
-        priority = *(u8 *)&records[index];
-        if (records[index].unk8 & 0x10) {
+        priority = records[index].priority;
+        if (records[index].flags & 0x10) {
             priority--;
         }
-        channel = ((s32 (*)(SndRequest80028914 *, Rec8002A3B0 *, u32, s32))fn_80027134)(req, &records[index], flags, priority);
+        channel = ((s32 (*)(SndRequest *, SndSound *, u32, s32))SoundDirector_PickMusicChannel)(req, &records[index], flags, priority);
         if (channel < 0) {
             return 1;
         }
-        for (i = channel; i < channel + records[index].unk4; i++) {
-            p = &lbl_80236930[i];
+        for (i = channel; i < channel + records[index].trackCount; i++) {
+            p = &gSoundChannels[i];
             if (Sound_GetChannelOwner(p) != 0) {
                 return 1;
             }
-            if (p->unk8 != 0 && (u16)p->unk12 > priority) {
+            if (p->id != 0 && p->priority > priority) {
                 return 1;
             }
         }
         req->channel = channel;
-        req->flags = flags;
-        if (records[index].unkC == NULL) {
+        req->soundFlags = flags;
+        if (records[index].tracks == NULL) {
             return 1;
         }
-        ((void (*)(SndRequest80028914 *, Rec8002A3B0 *, s32))fn_80027128)(req, records, index);
-        ((void (*)(SndRequest80028914 *, Rec8002A3B0 *, s32))SoundEngine_FillChannels)(req, records, index);
+        ((void (*)(SndRequest *, SndSound *, s32))SoundDirector_BeforeFillChannels)(req, records, index);
+        ((void (*)(SndRequest *, SndSound *, s32))SoundEngine_FillChannels)(req, records, index);
     } else {
-        channel = ((s32 (*)(SndRequest80028914 *, Rec8002A3B0 *, u32))fn_8002712C)(req, &records[index], flags);
+        channel = ((s32 (*)(SndRequest *, SndSound *, u32))SoundDirector_PickEffectChannel)(req, &records[index], flags);
         if (channel == 0) {
-            channel = ((s32 (*)(s32, s32, s32, u32, s32, s32))SoundEngine_PickChannels)(req->id, records[index].unk2, records[index].unk3, flags, records[index].unk0, records[index].unk4);
+            channel = ((s32 (*)(s32, s32, s32, u32, s32, s32))SoundEngine_PickChannels)(req->id, records[index].firstChannel, records[index].lastChannel, flags, records[index].priority, records[index].trackCount);
         }
         if (channel < 0) {
             return 1;
         }
         req->channel = channel;
-        req->flags = flags;
-        if (records[index].unkC == NULL) {
+        req->soundFlags = flags;
+        if (records[index].tracks == NULL) {
             return 1;
         }
-        ((void (*)(SndRequest80028914 *, Rec8002A3B0 *, s32))fn_80027128)(req, records, index);
-        ((void (*)(SndRequest80028914 *, Rec8002A3B0 *, s32))SoundEngine_FillChannels)(req, records, index);
+        ((void (*)(SndRequest *, SndSound *, s32))SoundDirector_BeforeFillChannels)(req, records, index);
+        ((void (*)(SndRequest *, SndSound *, s32))SoundEngine_FillChannels)(req, records, index);
     }
     return 0;
 }
@@ -1060,116 +917,28 @@ s32 SoundEngine_StartGroupSound(void *arg0) {
 extern "C" {
 extern u32 gSoundHeapBuffer[];
 /* A distance or a speed; copied as a number. */
-class SndReal80028DAC {
+class SndReal {
 public:
     f32 value;
-    SndReal80028DAC() {}
-    SndReal80028DAC &operator=(const SndReal80028DAC &o) { value = o.value; return *this; }
+    SndReal() {}
+    SndReal &operator=(const SndReal &o) { value = o.value; return *this; }
 };
-/* Movement of a sound in space, as the game asks for it. */
-struct SndMotion80028DAC {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
+/* A SndMotion whose two real numbers are copied as numbers. */
+struct SndMotionCopy {
+    s32 angle;
+    s32 distance;
+    s32 angleTarget;
+    s32 angleStep;
     s32 unk10;
-    SndReal80028DAC unk14;
-    SndReal80028DAC unk18;
-    s32 unk1C;
+    SndReal unk14;
+    SndReal unk18;
+    s32 tag;
 };
-struct SndVoice80028DAC {
+/* What a channel keeps when another sound starts on it. */
+struct SndKept {
     s32 unk0[3];
 };
-struct SndChannel80028DAC {
-    s32 magic;
-    u16 index;
-    u8 unk6[2];
-    s32 id;
-    s16 volume;
-    s16 pan;
-    u8 unk10[2];
-    s16 priority;
-    u8 unk14[2];
-    s16 state;
-    s16 unk18;
-    u8 unk1A[6];
-    s16 unk20;
-    u8 unk22[2];
-    s32 track;
-    u8 unk28[4];
-    u32 flags;
-    s32 unk30;
-    s32 unk34;
-    u8 unk38[0xC];
-    s16 unk44;
-    s16 unk46;
-    u8 unk48[2];
-    s16 unk4A;
-    s16 unk4C;
-    u8 unk4E[0x12];
-    s32 unk60;
-    u8 unk64[0xC4];
-    s32 fade;
-    s32 fadeStep;
-    u8 unk130[0x8C];
-    s32 parent;
-    s32 unk1C0;
-    s32 unk1C4;
-    s32 unk1C8;
-    s32 unk1CC;
-    u8 unk1D0[8];
-    s32 unk1D8;
-    u8 unk1DC[8];
-    SndMotion80028DAC motion;
-    SndVoice80028DAC voice;
-    s32 unk210;
-    s32 unk214;
-    s32 unk218;
-    s32 unk21C;
-    u8 unk220[4];
-    s32 pitch;
-    u8 unk228[4];
-    u32 options;
-    u8 unk230[4];
-    s32 unk234;
-    u8 unk238[0x18];
-    u32 magicEnd;
-};
-struct SndRequest80028DAC {
-    s32 id;
-    s16 volume;
-    s16 pan;
-    s16 pitch;
-    s16 unkA;
-    u32 options;
-    u8 unk10[8];
-    SndMotion80028DAC motion;
-    s32 fade;
-    s32 fadeStep;
-    u16 unk40;
-    s16 unk42;
-    s16 unk44;
-    s16 unk46;
-    s16 unk48;
-    s16 unk4A;
-    s32 parent;
-    s32 unk50;
-    s32 unk54;
-    s32 unk58;
-    s32 channel;
-    u32 flags;
-};
-struct SndRecord80028DAC {
-    u8 priority;
-    u8 unk1;
-    u8 first;
-    u8 last;
-    u8 count;
-    u8 unk5[3];
-    u32 flags;
-    s32 *tracks;
-};
-static inline s32 isWrong80028DAC(s32 *data) {
+static inline s32 isOutsideSoundMemory(s32 *data) {
     u32 start;
     u32 end;
 
@@ -1187,68 +956,68 @@ static inline s32 isWrong80028DAC(s32 *data) {
     }
     return 0;
 }
-static inline u32 flags80028DAC(SndRequest80028DAC *req) {
-    return req->flags;
+static inline u32 soundFlagsOf(SndRequest *req) {
+    return req->soundFlags;
 }
 #pragma push
 #pragma inline_depth(4)
 #pragma function_align 4
 /* Fills in the channels of a sound that starts, one for each of its tracks. */
-void SoundEngine_FillChannels(SndRequest80028DAC *req, SndRecord80028DAC *records, s32 index) {
+void SoundEngine_FillChannels(SndRequest *req, SndSound *records, s32 index) {
     u32 flags;
-    SndChannel80028DAC *p;
+    SndChannel *p;
     s32 *data;
     s32 i;
-    SndVoice80028DAC voice;
+    SndKept kept;
     s32 track;
 
     data = records[index].tracks;
-    if (isWrong80028DAC(data)) {
+    if (isOutsideSoundMemory(data)) {
         return;
     }
-    for (i = 0; i < records[index].count; i++) {
-        p = &((SndChannel80028DAC *)lbl_80236930)[i + req->channel];
+    for (i = 0; i < records[index].trackCount; i++) {
+        p = &gSoundChannels[i + req->channel];
         track = data[i];
-        voice = p->voice;
+        kept = *(SndKept *)p->kept;
         SoundChannel_HandleVoice(i + req->channel, 2);
         memset(p, 0, sizeof(*p));
         p->magic = 0x5A5A5A5A;
         p->magicEnd = 0x8A8A8A8A;
         p->index = i + req->channel;
         p->id = req->id;
-        p->pan = req->pan;
-        p->volume = req->volume;
-        p->pitch = req->pitch;
-        p->unk1CC = 0x1400;
-        p->unk1D8 = 0x1400;
-        p->motion = req->motion;
-        p->unk30 = 0x8000;
-        p->unk34 = 0x8000;
-        p->unk44 = 1;
-        p->unk46 = 1;
-        p->unk4A = 1;
-        p->unk4C = 1;
-        p->unk60 = 1;
-        p->state = 1;
-        p->unk18 = 3;
+        p->requestVolume = req->volume;
+        p->requestPan = req->pan;
+        p->requestFlags = req->flags;
+        p->surround = 0x1400;
+        p->surroundTarget = 0x1400;
+        *(SndMotionCopy *)&p->angle = *(SndMotionCopy *)&req->angle;
+        p->clock = 0x8000;
+        p->tempo = 0x8000;
+        p->wait = 1;
+        p->length = 1;
+        p->gate = 1;
+        p->velocity = 1;
+        p->strength = 1;
+        p->releaseWait = 1;
+        p->startWait = 3;
         p->priority = records[index].priority;
-        p->flags = flags = flags80028DAC(req);
-        p->unk20 = records[index].unk1;
-        p->unk210 = req->unk42;
-        p->unk214 = req->unk44;
-        p->unk218 = req->unk46;
-        p->unk21C = req->unk48;
+        p->flags = flags = soundFlagsOf(req);
+        p->bank = records[index].waveBank;
+        p->pitchOffset = req->pitchShift;
+        p->volumeOffset = req->volumeShift;
+        p->panOffset = req->panShift;
+        p->surroundOffset = req->surroundShift;
         p->parent = req->parent;
-        p->unk1C0 = req->unk50;
-        p->unk1C4 = req->unk54;
-        p->unk1C8 = req->unk58;
-        p->motion.unk10 = 0x5A8AAB;
-        p->unk234 = 10;
+        p->caller = req->caller;
+        p->caller2 = req->caller2;
+        p->caller3 = req->caller3;
+        p->unk1F4 = 0x5A8AAB;
+        p->locked = 10;
         p->options = req->options & 0x3FFFFFFF;
-        p->voice = voice;
-        if (lbl_8031ACB4 != 0 && !(flags & 0x80)) {
-            p->fade = lbl_8031ACB4;
-            p->fadeStep = lbl_8031ACB8;
+        *(SndKept *)p->kept = kept;
+        if (gSoundFadeAll != 0 && !(flags & 0x80)) {
+            p->fade = gSoundFadeAll;
+            p->fadeStep = gSoundFadeAllStep;
         } else {
             p->fade = req->fade;
             p->fadeStep = req->fadeStep;
@@ -1265,7 +1034,7 @@ void SoundEngine_FillChannels(SndRequest80028DAC *req, SndRecord80028DAC *record
         SoundChannel_SetType(p->index, 0);
         SoundChannel_Mute(p->index);
         SoundChannel_SetItd(p->index, 0, 0);
-        p->track = (s32)data + track;
+        p->code = (u8 *)data + track;
     }
 }
 #pragma pop
@@ -1276,29 +1045,26 @@ void SoundEngine_FillChannels(SndRequest80028DAC *req, SndRecord80028DAC *record
 #pragma use_lmw_stmw off
 #pragma inline_depth(4)
 #pragma cplusplus on
-class F800290C8 { public: f32 v; F800290C8() {} F800290C8 &operator=(const F800290C8 &o) { v = o.v; return *this; } };
-class P800290C8 { public: s32 a; s32 b; s32 c; s32 d; s32 e; F800290C8 f; F800290C8 g; u32 id; };
-class R800290C8 { public: s32 u0; s16 time; s16 u6; s32 u8; u32 flags; s32 u10; s32 u14; P800290C8 p; };
 extern "C" s32 SoundEngine_ChangeSound(void *arg0);
 extern "C" s32 SoundEngine_ChangeSound(void *arg0) {
-    R800290C8 *req = (R800290C8 *)arg0;
-    Unk80236930 *channel;
+    SndRequest *req = (SndRequest *)arg0;
+    SndChannel *channel;
     s32 count = 0;
     s32 i;
     s32 duration;
     s32 frames;
-    if (req->p.id == 0) return 1;
-    for (i = 0, channel = lbl_80236930; i < 55; i++, channel++) {
-        if (Sound_GetChannelOwner(channel) == 0 && channel->unk8 != 0 && channel->unk200 == req->p.id) {
-            if (!(req->flags & 0x80000000)) {
-                *(P800290C8 *)&channel->unk1E4 = req->p;
+    if (req->tag == 0) return 1;
+    for (i = 0, channel = gSoundChannels; i < 55; i++, channel++) {
+        if (Sound_GetChannelOwner(channel) == 0 && channel->id != 0 && channel->tag == req->tag) {
+            if (!(req->options & 0x80000000)) {
+                *(SndMotionCopy *)&channel->angle = *(SndMotionCopy *)&req->angle;
             } else {
                 duration = 800;
-                if (req->time != 0) duration = req->time;
+                if (req->pan != 0) duration = req->pan;
                 frames = duration / 5;
-                channel->unk12C = -0x10000 / (frames > 0 ? frames : 1);
-                if (channel->unk128 != 0) continue;
-                channel->unk128 = 0x10000;
+                channel->fadeStep = -0x10000 / (frames > 0 ? frames : 1);
+                if (channel->fade != 0) continue;
+                channel->fade = 0x10000;
             }
             count++;
         }
@@ -1307,16 +1073,15 @@ extern "C" s32 SoundEngine_ChangeSound(void *arg0) {
 }
 #pragma cplusplus reset
 #pragma pop
-/* One of the 55 channels: what matters here is what it plays and how important it is. */
 /* First channel of a run of `count` that already plays the sound, or -1. */
-static inline s32 findRun8002920C(s32 id, s32 first, s32 size, s32 count) {
-    SndChannel8002920C *p;
+static inline s32 findRun(s32 id, s32 first, s32 size, s32 count) {
+    SndChannel *p;
     s32 i;
     s32 channel;
     s32 run = 0;
 
     for (i = 0; i < size; i++) {
-        p = &((SndChannel8002920C *)lbl_80236930)[ first + i ];
+        p = &gSoundChannels[ first + i ];
         if (Sound_GetChannelOwner(p) != 0 || p->id != id) {
             run = 0;
         } else {
@@ -1342,20 +1107,20 @@ s32 SoundEngine_PickChannels(s32 id, s32 first, s32 last, u32 flags, s32 priorit
     s32 free;
     s32 lowest;
     s32 best;
-    SndChannel8002920C *p;
+    SndChannel *p;
     s32 i;
     s32 wanted;
 
     if ((u32)last > 54) {
         return -1;
     }
-    ((void (*)(s32 *, s32 *, s32 *, u32 *, s32 *, s32 *))fn_80027124)(&id, &first, &last, &flags, &priority, &count);
+    ((void (*)(s32 *, s32 *, s32 *, u32 *, s32 *, s32 *))SoundDirector_AdjustChannelPick)(&id, &first, &last, &flags, &priority, &count);
     if (flags & 0x10) {
         priority--;
     }
     if (first == 255) {
         for (i = 0; i < count; i++) {
-            p = &((SndChannel8002920C *)lbl_80236930)[last + i];
+            p = &gSoundChannels[last + i];
             if (Sound_GetChannelOwner(p) != 0) {
                 return -1;
             }
@@ -1375,14 +1140,14 @@ s32 SoundEngine_PickChannels(s32 id, s32 first, s32 last, u32 flags, s32 priorit
     if (flags & 0x400) {
         wanted = id;
         for (i = 0; i < 55; i++) {
-            p = &((SndChannel8002920C *)lbl_80236930)[i];
-            if (p->id == id && p->unk234 != 0) {
+            p = &gSoundChannels[i];
+            if (p->id == id && p->locked != 0) {
                 return -1;
             }
         }
     }
     if (!(flags & 8) || (flags & 0x200)) {
-        result = findRun8002920C(id, first, size, count);
+        result = findRun(id, first, size, count);
         if (result >= 0) {
             return (flags & 0x200) ? -1 : result;
         }
@@ -1405,7 +1170,7 @@ s32 SoundEngine_PickChannels(s32 id, s32 first, s32 last, u32 flags, s32 priorit
     }
     result = -1;
     for (; at != end; at += step) {
-        p = &((SndChannel8002920C *)lbl_80236930)[at];
+        p = &gSoundChannels[at];
         if (Sound_GetChannelOwner(p) != 0 || (p->id != 0 && p->priority > priority)) {
             free = 0;
             busy = 0;
@@ -1441,11 +1206,11 @@ s32 SoundEngine_PickChannels(s32 id, s32 first, s32 last, u32 flags, s32 priorit
 }
 #pragma pop
 /* Written by the thread of the game and read by the thread of the sound. */
-extern volatile s32 lbl_8031ACC4;
-extern volatile s32 lbl_8031ACC8;
-static inline s32 reserve800295CC(Unk8023FD68 *q, s32 at) {
-    s32 n = lbl_8031ACC4++;
-    q[at].unkC = 0x5A5A;
+extern volatile s32 gSoundOrderWrite;
+extern volatile s32 gSoundOrderRead;
+static inline s32 reserveOrder(SndOrder *q, s32 at) {
+    s32 n = gSoundOrderWrite++;
+    q[at].options = 0x5A5A;
     return n;
 }
 #pragma push
@@ -1453,29 +1218,29 @@ static inline s32 reserve800295CC(Unk8023FD68 *q, s32 at) {
 #pragma opt_common_subs off
 /* Leaves an order in the queue of the sound thread; with bit 30 set, one that moves or changes a sound. */
 void SoundEngine_PostOrder(s32 id, s32 a, s32 b, s32 c) {
-    Unk8023FD68 order;
+    SndOrder order;
     s32 next;
     s32 type;
     s32 n;
-    Unk8023FD68 *e;
+    SndOrder *e;
 
     if (id == 0) {
         return;
     }
-    next = lbl_8031ACC4 + 1;
+    next = gSoundOrderWrite + 1;
     if (next >= 48) {
         next -= 48;
     }
-    if (next == lbl_8031ACC8) {
+    if (next == gSoundOrderRead) {
         return;
     }
     memset(&order, 0, sizeof(order));
-    order.unkC = id & 0xFF000000;
-    order.unk0 = id & 0xFFFFFF;
+    order.options = id & 0xFF000000;
+    order.id = id & 0xFFFFFF;
     if (!(id & 0x40000000)) {
-        order.unk4 = a;
-        order.unk6 = b;
-        order.unk8 = c;
+        order.pan = a;
+        order.volume = b;
+        order.flags = c;
     } else {
         if (!(id & 0x80000000)) {
             if ((u32)a > 0xFFFF) {
@@ -1488,61 +1253,61 @@ void SoundEngine_PostOrder(s32 id, s32 a, s32 b, s32 c) {
                 c = 0x3FFFF;
             }
             a = (0 - a) & 0xFFFF;
-            order.unk18 = a;
-            order.unk1C = b;
+            order.angle = a;
+            order.distance = b;
         }
-        order.unk34 = c;
+        order.tag = c;
     }
-    type = SoundEngine_GetSoundType(order.unk0);
+    type = SoundEngine_GetSoundType(order.id);
     if (type == 8) {
         return;
     }
-    SoundDirector_FilterOrder(type, (u32 *)&order.unk0);
-    if (order.unk0 == 0) {
+    SoundDirector_FilterOrder(type, (u32 *)&order.id);
+    if (order.id == 0) {
         return;
     }
-    n = reserve800295CC(lbl_8023FD68, lbl_8031ACC4);
-    if (lbl_8031ACC4 >= 48) {
-        lbl_8031ACC4 -= 48;
+    n = reserveOrder(gSoundOrders, gSoundOrderWrite);
+    if (gSoundOrderWrite >= 48) {
+        gSoundOrderWrite -= 48;
     }
     if (n >= 48) {
         n -= 48;
     }
-    e = &lbl_8023FD68[n];
-    lbl_8023FD68[n].unk0 = order.unk0;
-    e->unk4 = order.unk4;
-    e->unk6 = order.unk6;
-    e->unk8 = order.unk8;
-    e->unkC = order.unkC;
+    e = &gSoundOrders[n];
+    gSoundOrders[n].id = order.id;
+    e->pan = order.pan;
+    e->volume = order.volume;
+    e->flags = order.flags;
+    e->options = order.options;
     e->unk10 = order.unk10;
     e->unk14 = order.unk14;
-    e->unk18 = order.unk18;
-    e->unk1C = order.unk1C;
-    e->unk20 = order.unk20;
-    e->unk24 = order.unk24;
+    e->angle = order.angle;
+    e->distance = order.distance;
+    e->angleTarget = order.angleTarget;
+    e->angleStep = order.angleStep;
     e->unk28 = order.unk28;
-    e->unk2C = order.unk2C;
-    e->unk30 = order.unk30;
-    e->unk34 = order.unk34;
+    *(s32 *)&e->unk2C = *(s32 *)&order.unk2C;
+    *(s32 *)&e->unk30 = *(s32 *)&order.unk30;
+    e->tag = order.tag;
 }
 #pragma pop
 
 void SoundEngine_PostChange(s32 arg0, s32 arg1, s16 arg2, s32 arg3) {
     s32 next;
     s32 index;
-    Unk802418A8 *entry;
+    SndFadeOrder *entry;
     if (arg0 != 0 && arg1 < 5U) {
-        index = lbl_8031ACD8;
+        index = gSoundFadeOrderWrite;
         next = index + 1;
-        if (next != lbl_8031ACDC) {
-            lbl_8031ACD8 = next;
-            if (next >= 1) lbl_8031ACD8 = next - 1;
+        if (next != gSoundFadeOrderRead) {
+            gSoundFadeOrderWrite = next;
+            if (next >= 1) gSoundFadeOrderWrite = next - 1;
             if (index >= 1) index--;
-            ((Unk802418A8 *)lbl_802418A8)[index].unk0 = arg0;
-            entry = &((Unk802418A8 *)lbl_802418A8)[index];
-            entry->unk4 = arg1;
-            entry->unk6 = arg2;
-            entry->unk8 = arg3;
+            ((SndFadeOrder *)gSoundFadeOrders)[index].id = arg0;
+            entry = &((SndFadeOrder *)gSoundFadeOrders)[index];
+            entry->kind = arg1;
+            entry->target = arg2;
+            entry->time = arg3;
         }
     }
 }
@@ -1552,60 +1317,50 @@ extern s32 lbl_8031ACD0;
 extern s32 lbl_8031ACD4;
 M2C_UNK SoundEngine_QueueEvent(s32 id, s32 a, s32 b, s32 c) {
     s32 queueCount;
-    queueCount = lbl_8031AC98;
+    queueCount = gSoundEventCount;
     if (queueCount < 16) {
-        lbl_8031AC98 = queueCount + 1;
-        ((Unk802407E8 *)lbl_802407E8)[queueCount].unk0 = id & 0xFFFFFF;
-        ((Unk802407E8 *)lbl_802407E8)[queueCount].unk4 = a;
-        ((Unk802407E8 *)lbl_802407E8)[queueCount].unk6 = b;
-        ((Unk802407E8 *)lbl_802407E8)[queueCount].unk8 = c;
-        ((Unk802407E8 *)lbl_802407E8)[queueCount].unkC = id & 0xFF000000;
+        gSoundEventCount = queueCount + 1;
+        gSoundEvents[queueCount].id = id & 0xFFFFFF;
+        gSoundEvents[queueCount].pan = a;
+        gSoundEvents[queueCount].volume = b;
+        gSoundEvents[queueCount].flags = c;
+        gSoundEvents[queueCount].options = id & 0xFF000000;
     }
 }
 #pragma push
 #pragma inline_depth(4)
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
-typedef struct Snd80029868 {
-    u16 id;
-    u8 unk2[4];
-} Snd80029868;
-typedef struct Group80029868 {
-    Snd80029868 *list;
-    u8 count;
-    u8 last;
-    u8 unk6[2];
-} Group80029868;
-extern Group80029868 lbl_80153F38[];
-extern const u8 lbl_801548C4[128];
-extern s32 lbl_8031AC90;
-extern u16 lbl_8031A1AE;
+extern SndRandomGroup gSoundRandomGroups[];
+extern const u8 gSoundRandomBytes[128];
+extern s32 gSoundRandomSeed;
+extern u16 gSoundRandomGroupCount;
 u16 SoundSeq_QueueGroupSound(void *, s16, void *, u32);
 u16 SoundSeq_PlayFromGroup(void *obj, s32 sound, s32 chance) {
 //D{
     u32 count;
     s32 last;
     s32 n;
-    Group80029868 *group;
-    Snd80029868 *list;
+    SndRandomGroup *group;
+    SndRandomSound *list;
     s32 index;
     s32 rnd;
     s32 i;
 //D}
 
-    Group80029868 *g = &lbl_80153F38[sound];
-    count = lbl_8031A1AE;
+    SndRandomGroup *g = &gSoundRandomGroups[sound];
+    count = gSoundRandomGroupCount;
     group = g;
-    ((void (*)(void *, s32, s32, u32 *, Group80029868 **))fn_80027188)(obj, sound, chance, &count, &group);
+    ((void (*)(void *, s32, s32, u32 *, SndRandomGroup **))SoundDirector_AdjustSeqRandomGroup)(obj, sound, chance, &count, &group);
     if ((s32)count <= sound) {
         return 0;
     }
     {
-    s32 seed = lbl_8031AC90;
+    s32 seed = gSoundRandomSeed;
     s32 i = seed & 0x7F;
-    lbl_8031AC90 = ++seed;
-    rnd = lbl_801548C4[i] << 8;
-    rnd += lbl_801548C4[(i + 1) & 0x7F];
+    gSoundRandomSeed = ++seed;
+    rnd = gSoundRandomBytes[i] << 8;
+    rnd += gSoundRandomBytes[(i + 1) & 0x7F];
     rnd = ((u32)getFrameCounter() >> 1) + (rnd + (seed >> 7));
     }
     if ((u8)rnd < chance) {
@@ -1615,7 +1370,7 @@ u16 SoundSeq_PlayFromGroup(void *obj, s32 sound, s32 chance) {
     list = group->list;
     last = group->last;
     if (n == 1) {
-        ((void (*)(void *, Snd80029868 *, Group80029868 *))fn_8002718C)(obj, list, group);
+        ((void (*)(void *, SndRandomSound *, SndRandomGroup *))fn_8002718C)(obj, list, group);
         ((void (*)(void *, s32, void *, u32))SoundSeq_QueueGroupSound)(obj, sound, list, rnd);
         return 0;
     }
@@ -1626,7 +1381,7 @@ u16 SoundSeq_PlayFromGroup(void *obj, s32 sound, s32 chance) {
         }
         if (last != list[index].id) {
             group->last = list[index].id;
-            ((void (*)(void *, Snd80029868 *, Group80029868 *))fn_8002718C)(obj, &list[index], group);
+            ((void (*)(void *, SndRandomSound *, SndRandomGroup *))fn_8002718C)(obj, &list[index], group);
             ((void (*)(void *, s32, void *, u32))SoundSeq_QueueGroupSound)(obj, sound, &list[index], rnd);
             return 0;
         }
@@ -1638,27 +1393,14 @@ u16 SoundSeq_PlayFromGroup(void *obj, s32 sound, s32 chance) {
 }
 #pragma pop
 
-/* What to say in one situation: a run of phrases and how to choose one. */
-typedef struct SndSpeech {
-    u16 first;
-    u16 count;
-    u16 mode;
-    u16 last;
-    u16 wait;
-    u16 volume;
-    u8 flags;
-    u8 spread;
-    u8 stream;
-    u8 waitStream;
-} SndSpeech;
-extern SndSpeech lbl_8020C388[];
+extern SndSpeech gCommentarySpeeches[];
 static inline void copySpeech(SndSpeech *to, const SndSpeech *from) {
     to->first = from->first;
     to->count = from->count;
     to->mode = from->mode;
     to->last = from->last;
     to->wait = from->wait;
-    to->volume = from->volume;
+    to->delay = from->delay;
     to->flags = from->flags;
     to->spread = from->spread;
     to->stream = from->stream;
@@ -1672,36 +1414,36 @@ u16 SoundSeq_QueueGroupSound(void *arg0, s16 arg1, void *arg2, u32 arg3) {
     u16 range; int seed;
     u8 mode;
     QueuedSound *entry, *queued;
-    if (lbl_8031AC9C >= 32) return 0;
+    if (gSoundQueuedSoundCount >= 32) return 0;
     y = (arg3 >> 6) & 255;
     x = (arg3 >> 3) & 0x3FFF;
     seed = arg3 & 0xFFFF;
     z = y >> 1;
     if (arg3 != 0) {
-        while (x > ((u8 *)arg2)[2] * 4) x >>= 1;
+        while (x > ((SndRandomSound *)arg2)->pitchSpread * 4) x >>= 1;
     } else x = 0;
-    if (((u8 *)arg2)[3] != 0) {
-        while (y > ((u8 *)arg2)[3]) y >>= 1;
+    if (((SndRandomSound *)arg2)->volumeSpread != 0) {
+        while (y > ((SndRandomSound *)arg2)->volumeSpread) y >>= 1;
     } else y = 0;
-    if (((u8 *)arg2)[4] != 0) {
-        while (z > ((u8 *)arg2)[4]) z >>= 1;
+    if (((SndRandomSound *)arg2)->panSpread != 0) {
+        while (z > ((SndRandomSound *)arg2)->panSpread) z >>= 1;
     } else z = 0;
-    mode = ((u8 *)arg2)[5];
+    mode = ((SndRandomSound *)arg2)->angleSpread;
     if (mode != 0) {
-        range = ((u16 *)lbl_801540F0)[mode * 2 + 1];
+        range = ((u16 *)gSoundAngleRanges)[mode * 2 + 1];
         seed &= range - 1;
-        offset = seed + (((u16 *)lbl_801540F0)[mode * 2] - ((u32)range >> 1));
+        offset = seed + (((u16 *)gSoundAngleRanges)[mode * 2] - ((u32)range >> 1));
     } else offset = 0;
     if (arg3 & 1) x = -x;
     if (arg3 & 2) y = -y;
     if (arg3 & 4) z = -z;
-    entry = (QueuedSound *)(lbl_80240F28 + lbl_8031AC9C * 0x4C);
-    entry->unk0 = arg1;
-    entry->id = *(u16 *)arg2;
+    entry = &gSoundQueuedSounds[gSoundQueuedSoundCount];
+    entry->group = arg1;
+    entry->id = ((SndRandomSound *)arg2)->id;
     entry->pitchShift = x;
     entry->volumeShift = y;
     entry->panShift = z * 0x50;
-    entry->unk10 = 0;
+    entry->surroundShift = 0;
     entry->pan = ((SndChannel *)arg0)->requestPan;
     entry->flags = ((SndChannel *)arg0)->requestFlags;
     entry->volume = ((SndChannel *)arg0)->requestVolume;
@@ -1710,12 +1452,12 @@ u16 SoundSeq_QueueGroupSound(void *arg0, s16 arg1, void *arg2, u32 arg3) {
     } else {
         entry->parent = ((SndChannel *)arg0)->id;
     }
-    ((QueuedSound *)lbl_80240F28)[lbl_8031AC9C].unk18 = ((SndChannel *)arg0)->id;
-    queued = (QueuedSound *)(lbl_80240F28 + lbl_8031AC9C * 0x4C);
-    ((QueuedSound *)lbl_80240F28)[lbl_8031AC9C].unk1C = ((SndChannel *)arg0)->unk1C0;
-    ((QueuedSound *)lbl_80240F28)[lbl_8031AC9C].unk20 = ((SndChannel *)arg0)->unk1C4;
-    ((QueuedSound *)lbl_80240F28)[lbl_8031AC9C].fade = ((SndChannel *)arg0)->fade;
-    ((QueuedSound *)lbl_80240F28)[lbl_8031AC9C].fadeStep = ((SndChannel *)arg0)->fadeStep;
+    gSoundQueuedSounds[gSoundQueuedSoundCount].caller = ((SndChannel *)arg0)->id;
+    queued = &gSoundQueuedSounds[gSoundQueuedSoundCount];
+    gSoundQueuedSounds[gSoundQueuedSoundCount].caller2 = ((SndChannel *)arg0)->caller;
+    gSoundQueuedSounds[gSoundQueuedSoundCount].caller3 = ((SndChannel *)arg0)->caller2;
+    gSoundQueuedSounds[gSoundQueuedSoundCount].fade = ((SndChannel *)arg0)->fade;
+    gSoundQueuedSounds[gSoundQueuedSoundCount].fadeStep = ((SndChannel *)arg0)->fadeStep;
     entry->angle = ((SndChannel *)arg0)->angle;
     entry->distance = ((SndChannel *)arg0)->distance;
     entry->angleTarget = ((SndChannel *)arg0)->angleTarget;
@@ -1723,43 +1465,33 @@ u16 SoundSeq_QueueGroupSound(void *arg0, s16 arg1, void *arg2, u32 arg3) {
     entry->unk3C = ((SndChannel *)arg0)->unk1F4;
     entry->unk40 = ((SndChannel *)arg0)->unk1F8;
     entry->unk44 = ((SndChannel *)arg0)->unk1FC;
-    entry->unk48 = ((SndChannel *)arg0)->unk200;
-    lbl_8031AC9C++;
+    entry->tag = ((SndChannel *)arg0)->tag;
+    gSoundQueuedSoundCount++;
     queued->angle += offset;
-    return *(u16 *)arg2;
+    return ((SndRandomSound *)arg2)->id;
 }
 #pragma optimize_for_size reset
 M2C_UNK KssStream_StartFadeOutAll(s32, M2C_UNK, M2C_UNK);
-#define speech80029E58 (*(SndSpeech *)lbl_80242878)
-static inline s32 mode80029E58(s32 id, s32 mode) {
+static inline s32 speechMode(s32 id, s32 mode) {
     if (mode == 0) {
-        mode = lbl_8020C388[id].mode;
+        mode = gCommentarySpeeches[id].mode;
     }
     return mode;
 }
-static inline s32 stream80029E58(s32 id, s32 stream) {
+static inline s32 speechStream(s32 id, s32 stream) {
     if (stream == 0) {
-        stream = lbl_8020C388[id].stream;
+        stream = gCommentarySpeeches[id].stream;
     }
     return stream;
 }
 /* What the request of a sound needs here. */
-typedef struct SndRequest80029C00 {
-    s32 id;
-    s16 volume;
-    s16 unk6;
-    s16 unk8;
-    u8 unkA[0xE];
-    u32 pitch;
-} SndRequest80029C00;
-extern u16 lbl_8020B980[];
-extern const u8 lbl_801548C4[128];
-extern s32 lbl_8031AC90;
-#define speech80029C00 (*(SndSpeech *)lbl_80242868)
+extern u16 gCommentaryPhraseIds[];
+extern const u8 gSoundRandomBytes[128];
+extern s32 gSoundRandomSeed;
 /* A small change around the middle of a range, taken from the random number. */
-static inline u16 spread80029C00(u8 mode, s32 rnd) {
-    u32 range = ((u16 *)lbl_801540F0)[mode * 2 + 1];
-    return (rnd & (range - 1)) + (((u16 *)lbl_801540F0)[mode * 2] - (range >> 1));
+static inline u16 spreadAngle(u8 mode, s32 rnd) {
+    u32 range = ((u16 *)gSoundAngleRanges)[mode * 2 + 1];
+    return (rnd & (range - 1)) + (((u16 *)gSoundAngleRanges)[mode * 2] - (range >> 1));
 }
 #pragma push
 #pragma use_lmw_stmw on
@@ -1767,7 +1499,7 @@ static inline u16 spread80029C00(u8 mode, s32 rnd) {
 #pragma opt_lifetimes off
 /* Turns the request of a situation into one of its phrases; 0 when nothing is to be said. */
 s32 Commentary_PickPhrase(void *arg0) {
-    SndRequest80029C00 *req = arg0;
+    SndRequest *req = arg0;
     s32 id = req->id;
     u16 k = id;
     s32 rnd; /* also decides which phrase */
@@ -1787,36 +1519,36 @@ s32 Commentary_PickPhrase(void *arg0) {
     }
     k = k - 0xC00;
     req->id = 0;
+    req->pan = 0;
     req->volume = 0;
-    req->unk6 = 0;
-    req->unk8 = 0;
+    req->flags = 0;
     if ((s16)k < 0) {
         return 0;
     }
-    speech = &lbl_8020C388[k];
-    copySpeech(&speech80029C00, &lbl_8020C388[k]);
+    speech = &gCommentarySpeeches[k];
+    copySpeech(&gCommentaryLastSpeech, &gCommentarySpeeches[k]);
     if (Commentary_CanSay(id, 0, 0, 0) == 0) {
         return 0;
     }
-    req->volume = lbl_8020C388[k].volume;
-    flags = lbl_8020C388[k].flags;
+    req->pan = gCommentarySpeeches[k].delay;
+    flags = gCommentarySpeeches[k].flags;
     {
-        s32 seed = lbl_8031AC90;
+        s32 seed = gSoundRandomSeed;
         s32 i = seed & 0x7F;
-        lbl_8031AC90 = seed + 1;
-        rnd = lbl_801548C4[i++] << 8;
-        rnd += lbl_801548C4[i & 0x7F];
-        rnd = ((u32)getFrameCounter() >> 1) + (rnd + (lbl_8031AC90 >> 7));
+        gSoundRandomSeed = seed + 1;
+        rnd = gSoundRandomBytes[i++] << 8;
+        rnd += gSoundRandomBytes[i & 0x7F];
+        rnd = ((u32)getFrameCounter() >> 1) + (rnd + (gSoundRandomSeed >> 7));
     }
     bank = (flags & 3) << 16;
     if (flags & 0x80) {
-        s32 amount = spread80029C00(lbl_8020C388[k].spread, rnd);
-        amount = req->pitch + amount;
-        req->pitch = amount;
+        s32 amount = spreadAngle(gCommentarySpeeches[k].spread, rnd);
+        amount = (u32)req->angle + amount;
+        req->angle = amount;
     }
-    ids = lbl_8020B980;
+    ids = gCommentaryPhraseIds;
     ids += speech->first;
-    entry = &lbl_8020C388[k];
+    entry = &gCommentarySpeeches[k];
     count = entry->count;
     if (count == 0) {
         return 0;
@@ -1841,7 +1573,6 @@ s32 Commentary_PickPhrase(void *arg0) {
     return 0;
 }
 #pragma pop
-#undef speech80029C00
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -1859,18 +1590,18 @@ s32 Commentary_CanSay(s32 id, s32 wanted, s32 arg2, s32 stream) {
         return 1;
     }
     if (type == 7) {
-        if (((s32 (*)(s32))fn_80026714)(id) == 0) {
+        if (((s32 (*)(s32))SoundDirector_CanSaySituation)(id) == 0) {
             return 0;
         }
         id -= 0xC00;
         if (mode == 0) {
-            mode = mode80029E58(id, mode);
-            stream = stream80029E58(id, stream);
+            mode = speechMode(id, mode);
+            stream = speechStream(id, stream);
         }
     }
-    if (mode != 1 && lbl_8020C388[id].waitStream != 0 && lbl_8020C388[id].wait != 0) {
-        wait = lbl_8020C388[id].wait;
-        left = KssStream_CalcTimeLeft(lbl_8020C388[id].waitStream - 1);
+    if (mode != 1 && gCommentarySpeeches[id].waitStream != 0 && gCommentarySpeeches[id].wait != 0) {
+        wait = gCommentarySpeeches[id].wait;
+        left = KssStream_CalcTimeLeft(gCommentarySpeeches[id].waitStream - 1);
         time = wait << 2;
         time = time + wait;
         if (left < 0) {
@@ -1880,7 +1611,7 @@ s32 Commentary_CanSay(s32 id, s32 wanted, s32 arg2, s32 stream) {
             time = 0;
         }
         if (time < left) {
-            copySpeech(&speech80029E58, &lbl_8020C388[id]);
+            copySpeech(&gCommentaryRefusedSpeech, &gCommentarySpeeches[id]);
             return 0;
         }
     }
@@ -1922,7 +1653,7 @@ s32 Commentary_CanSay(s32 id, s32 wanted, s32 arg2, s32 stream) {
         }
         return 1;
     }
-    copySpeech(&speech80029E58, &lbl_8020C388[id]);
+    copySpeech(&gCommentaryRefusedSpeech, &gCommentarySpeeches[id]);
     return 0;
 }
 #pragma pop
@@ -1946,17 +1677,17 @@ s32 SoundEngine_GetSoundType(s32 id) {
 /* 1 while the sound plays, -1 while it fades out, 0 when it does not play. */
 s32 SoundEngine_GetPlayState(s32 id) {
     s32 arg0 = id;
-    register Unk80236930 *record;
+    register SndChannel *record;
     s32 i;
     s32 result;
     if (id == 0) {
-        return -(u32)(lbl_8031ACB4 != 0);
+        return -(u32)(gSoundFadeAll != 0);
     }
     for (i = 0; i < 55; i++) {
-        record = &lbl_80236930[i];
-        if (Sound_GetChannelOwner(record) == 0 && record->unk8 != 0 && record->unk8 == arg0) {
+        record = &gSoundChannels[i];
+        if (Sound_GetChannelOwner(record) == 0 && record->id != 0 && record->id == arg0) {
             result = 1;
-            if (record->unk128 != 0) {
+            if (record->fade != 0) {
                 result = -1;
             }
             return result;
@@ -1965,17 +1696,6 @@ s32 SoundEngine_GetPlayState(s32 id) {
     return PhraseStream_GetPhraseState(arg0);
 }
 
-static inline s32 findActiveChannelId(void) {
-    s32 i;
-
-    for (i = 0; i < 55; i++) {
-        Unk80236930 *p = &lbl_80236930[i];
-        if (Sound_GetChannelOwner(p) == 0 && p->unk8 != 0 && (p->unk2C & 4)) {
-            return p->unk8;
-        }
-    }
-    return 0;
-}
 
 #pragma push
 #pragma inline_depth(4)
@@ -1984,11 +1704,11 @@ s32 SoundEngine_GetMusic(s32 arg0) {
 
     switch (arg0) {
     case 0:
-        return findActiveChannelId();
+        return findMusicChannel();
     case 1:
         return PhraseStream_FindCurrentPhrase();
     case 2:
-        result = findActiveChannelId();
+        result = findMusicChannel();
         if (result == 0) {
             result = PhraseStream_FindCurrentPhrase();
         }
@@ -2000,17 +1720,17 @@ s32 SoundEngine_GetMusic(s32 arg0) {
 #pragma push
 #pragma function_align 4
 s32 SoundEngine_GetGroupSoundType(s32 id) {
-    Rec8002A3B0 *records;
+    SndSound *records;
     s32 index;
     s32 i;
     s32 found = 0;
-    Set8002A3B0 *set;
+    SndGroup *set;
 
     if ((u32)(id - 0x3C00) <= 0x3FF) {
         return 5;
     }
     for (i = 0; i < 180; i++) {
-        if (lbl_80241938[i].first <= id && lbl_80241938[i].last >= id) {
+        if (gSoundGroups[i].first <= id && gSoundGroups[i].last >= id) {
             found = i;
             break;
         }
@@ -2018,8 +1738,8 @@ s32 SoundEngine_GetGroupSoundType(s32 id) {
     if (i == 180) {
         return -1;
     }
-    records = *(Rec8002A3B0 **)((u8 *)lbl_80241938 + found * 20);
-    set = &lbl_80241938[found];
+    records = *(SndSound **)((u8 *)gSoundGroups + found * 20);
+    set = &gSoundGroups[found];
     index = id - set->first;
     if (records == NULL) {
         return -1;
@@ -2027,22 +1747,22 @@ s32 SoundEngine_GetGroupSoundType(s32 id) {
     if (set->count <= index) {
         return -1;
     }
-    if (records[index].unk4 >= 55) {
+    if (records[index].trackCount >= 55) {
         return -1;
     }
-    return ((records[index].unk8 >> 2) & 1) + 3;
+    return ((records[index].flags >> 2) & 1) + 3;
 }
 #pragma pop
 
 s32 SoundEngine_GetMusicPiece(void) {
-    Unk80236930 *p;
+    SndChannel *p;
     s32 i;
 
     i = 0;
-    p = lbl_80236930;
+    p = gSoundChannels;
     do {
-        if (Sound_GetChannelOwner(p) == 0 && p->unk8 != 0 && (p->unk2C & 4)) {
-            return p->unk8;
+        if (Sound_GetChannelOwner(p) == 0 && p->id != 0 && (p->flags & 4)) {
+            return p->id;
         }
         i++;
         p++;
@@ -2051,11 +1771,11 @@ s32 SoundEngine_GetMusicPiece(void) {
 }
 
 s32 SoundEngine_FindOrder(s32 type) {
-    Unk8023FD68 *entry;
+    SndOrder *entry;
     s32 i;
-    for (i = lbl_8031ACD4, entry = &lbl_8023FD68[i]; i < lbl_8031ACD0 + 1; entry++, i++) {
-        if (type == SoundEngine_GetSoundType(entry->unk0)) {
-            return lbl_8023FD68[i].unk0;
+    for (i = lbl_8031ACD4, entry = &gSoundOrders[i]; i < lbl_8031ACD0 + 1; entry++, i++) {
+        if (type == SoundEngine_GetSoundType(entry->id)) {
+            return gSoundOrders[i].id;
         }
     }
     return 0;
@@ -2078,7 +1798,7 @@ s32 Ring_GetDistance(s32 *a, s32 *b, s32 size) {
 #pragma push
 #pragma use_lmw_stmw on
 void SoundEngine_FadeOutSound(u16 arg0, s16 arg1, s32 arg2) {
-    Unk80236930 *p;
+    SndChannel *p;
     s32 i;
     s32 value;
     s32 count;
@@ -2086,12 +1806,12 @@ void SoundEngine_FadeOutSound(u16 arg0, s16 arg1, s32 arg2) {
         count = arg1 / 5;
         value = -0x10000 / (count > 0 ? count : 1);
         i = 0;
-        p = lbl_80236930;
+        p = gSoundChannels;
         do {
-            if (Sound_GetChannelOwner(p) == 0 && p->unk8 != 0 && (p->unk1BC == arg0 || p->unk8 == arg0)) {
-                if (arg2 > 0) p->unk12 = arg2;
-                p->unk12C = value;
-                if (p->unk128 == 0) p->unk128 = 0x10000;
+            if (Sound_GetChannelOwner(p) == 0 && p->id != 0 && (p->parent == arg0 || p->id == arg0)) {
+                if (arg2 > 0) p->priority = arg2;
+                p->fadeStep = value;
+                if (p->fade == 0) p->fade = 0x10000;
             }
             i++;
             p++;
@@ -2102,7 +1822,7 @@ void SoundEngine_FadeOutSound(u16 arg0, s16 arg1, s32 arg2) {
 #pragma pop
 
 void SoundEngine_FadeOutMusic(s32 arg0) {
-    Unk80236930 *p;
+    SndChannel *p;
     s32 i;
     s32 value;
     s32 t;
@@ -2110,12 +1830,12 @@ void SoundEngine_FadeOutMusic(s32 arg0) {
     t = arg0 / 5;
     value = -0x10000 / (t > 0 ? t : 1);
     i = 0;
-    p = lbl_80236930;
+    p = gSoundChannels;
     do {
-        if (Sound_GetChannelOwner(p) == 0 && p->unk8 != 0 && (p->unk2C & 4)) {
-            p->unk12C = value;
-            if (p->unk128 == 0) {
-                p->unk128 = 0x10000;
+        if (Sound_GetChannelOwner(p) == 0 && p->id != 0 && (p->flags & 4)) {
+            p->fadeStep = value;
+            if (p->fade == 0) {
+                p->fade = 0x10000;
             }
         }
         i++;
@@ -2124,17 +1844,17 @@ void SoundEngine_FadeOutMusic(s32 arg0) {
 }
 
 void SoundEngine_StopMusic(void) {
-    Unk80236930 *p;
+    SndChannel *p;
     s32 i;
 
     i = 0;
-    p = lbl_80236930;
+    p = gSoundChannels;
     do {
-        if (Sound_GetChannelOwner(p) == 0 && p->unk8 != 0 && (p->unk2C & 4)) {
-            SoundChannel_SetVolume(p->unk4, 0);
-            p->unk8 = 0;
-            p->unk16 = 3;
-            p->unk12 = 0;
+        if (Sound_GetChannelOwner(p) == 0 && p->id != 0 && (p->flags & 4)) {
+            SoundChannel_SetVolume(p->index, 0);
+            p->id = 0;
+            p->releaseWait = 3;
+            p->priority = 0;
         }
         i++;
         p++;
@@ -2142,18 +1862,18 @@ void SoundEngine_StopMusic(void) {
 }
 
 void SoundEngine_StopGroupSounds(void) {
-    Unk80236930 *p;
+    SndChannel *p;
     s32 i;
     s32 t;
 
     i = 0;
-    p = lbl_80236930;
+    p = gSoundChannels;
     do {
-        if (Sound_GetChannelOwner(p) == 0 && p->unk8 != 0 && ((t = SoundEngine_GetSoundType(p->unk8)) == 3 || t == 4)) {
-            SoundChannel_SetVolume(p->unk4, 0);
-            p->unk8 = 0;
-            p->unk16 = 3;
-            p->unk12 = 0;
+        if (Sound_GetChannelOwner(p) == 0 && p->id != 0 && ((t = SoundEngine_GetSoundType(p->id)) == 3 || t == 4)) {
+            SoundChannel_SetVolume(p->index, 0);
+            p->id = 0;
+            p->releaseWait = 3;
+            p->priority = 0;
         }
         i++;
         p++;
@@ -2161,21 +1881,21 @@ void SoundEngine_StopGroupSounds(void) {
 }
 
 void SoundEngine_FadeOutAll(s32 arg0, s32 arg1) {
-    Unk80236930 *var_r30;
+    SndChannel *var_r30;
     s32 var_r29;
     s32 temp_r4;
 
-    if (lbl_8031ACB4 == 0) {
-        lbl_8031ACB4 = 0x10000;
+    if (gSoundFadeAll == 0) {
+        gSoundFadeAll = 0x10000;
         temp_r4 = arg0 / 5;
-        lbl_8031ACB8 = -0x10000 / (temp_r4 > 0 ? temp_r4 : 1);
+        gSoundFadeAllStep = -0x10000 / (temp_r4 > 0 ? temp_r4 : 1);
         var_r29 = 0;
-        var_r30 = lbl_80236930;
+        var_r30 = gSoundChannels;
         do {
-            if ((Sound_GetChannelOwner(var_r30) == 0) && (var_r30->unk8 != 0) && !(var_r30->unk2C & arg1)) {
-                var_r30->unk12C = lbl_8031ACB8;
-                if (var_r30->unk128 == 0) {
-                    var_r30->unk128 = lbl_8031ACB4;
+            if ((Sound_GetChannelOwner(var_r30) == 0) && (var_r30->id != 0) && !(var_r30->flags & arg1)) {
+                var_r30->fadeStep = gSoundFadeAllStep;
+                if (var_r30->fade == 0) {
+                    var_r30->fade = gSoundFadeAll;
                 }
             }
             var_r29 += 1;
@@ -2187,23 +1907,23 @@ void SoundEngine_FadeOutAll(s32 arg0, s32 arg1) {
 #pragma push
 #pragma use_lmw_stmw on
 void SoundEngine_RampChannelParam(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    Unk80236930 *record;
+    SndChannel *record;
     s32 offset;
     s32 i;
     s32 current;
-    s32 *values;
+    SndChannel *at;     /* record moved on, so that its first slide is the wanted one */
 
     if (arg1 != 0) {
         offset = arg0 << 4;
         for (i = 0; i < 55; i++) {
-            record = &lbl_80236930[i];
-            if (Sound_GetChannelOwner(record) == 0 && record->unk8 != 0 && record->unk8 == arg1) {
-                values = (s32 *)(offset + (s32)record);
-                current = values[76];
+            record = &gSoundChannels[i];
+            if (Sound_GetChannelOwner(record) == 0 && record->id != 0 && record->id == arg1) {
+                at = (SndChannel *)(offset + (s32)record);
+                current = at->slides[0].value;
                 if (arg3 != current) {
-                    values[78] = (arg3 - current) / arg2;
-                    values[79] = arg3;
-                    values[77] = arg2;
+                    at->slides[0].step = (arg3 - current) / arg2;
+                    at->slides[0].end = arg3;
+                    at->slides[0].time = arg2;
                 }
             }
         }
@@ -2221,12 +1941,12 @@ void Sound_SetSurroundMode(s32 arg0) {
 }
 
 s32 SoundEngine_RunCommand(s32 id, u16 a, s32 b) {
-    extern void (*lbl_80154108[32])(u16, s32);
+    extern void (*gSoundCommands[32])(u16, s32);
     u32 index;
     if (SoundEngine_GetSoundType(id) == 1) {
         index = id - 0x400;
         if (index < 0x20) {
-            lbl_80154108[index](a, b);
+            gSoundCommands[index](a, b);
         }
     }
 }
@@ -2243,11 +1963,11 @@ void SoundCmd_StopAll(void) {
     KssStream_EmptyAllSecondRings();
     PhraseStream_StartFadeOutAll(0x140, 7);
     gSoundPaused = 0;
-    lbl_8023FD00[0] = 0;
+    gSoundPendingMusic.id = 0;
     gSoundPhraseLevel = 0;
     gSoundPhraseLevelStep = 0;
-    lbl_8031ACB4 = 0;
-    lbl_8031ACB8 = 0;
+    gSoundFadeAll = 0;
+    gSoundFadeAllStep = 0;
 }
 
 void SoundEngine_StopMusic(void);
@@ -2256,15 +1976,15 @@ void SoundCmd_Stop(s32 arg0) {
     case 0:
         SoundEngine_StopMusic();
         PhraseStream_StartFadeOutAll(0x140, 7);
-        lbl_8023FD00[0] = 0;
+        gSoundPendingMusic.id = 0;
         break;
     case 1:
         SoundEngine_StopMusic();
-        lbl_8023FD00[0] = 0;
+        gSoundPendingMusic.id = 0;
         break;
     case 2:
         PhraseStream_StartFadeOutAll(0x140, 7);
-        lbl_8023FD00[0] = 0;
+        gSoundPendingMusic.id = 0;
         break;
     case 0x8000:
         SoundEngine_StopMusic();
@@ -2275,15 +1995,15 @@ void SoundCmd_Stop(s32 arg0) {
 
 void SoundCmd_Pause(void) {
     extern s32 gSoundPaused;
-    Unk80236930 *p;
+    SndChannel *p;
     s32 i;
 
     gSoundPaused = 1;
     i = 0;
-    p = lbl_80236930;
+    p = gSoundChannels;
     do {
-        if (Sound_GetChannelOwner(p) == 0 && p->unk8 != 0 && (p->unk2C & 4)) {
-            p->unk16 = 2;
+        if (Sound_GetChannelOwner(p) == 0 && p->id != 0 && (p->flags & 4)) {
+            p->releaseWait = 2;
         }
         i++;
         p++;
@@ -2301,8 +2021,8 @@ void SoundCmd_SetStereo(void) {
     void PhraseStream_SetAllStereo(void);
     void AXSetMode(s32);
     void MIXSetSoundMode(s32);
-    extern s32 lbl_8031ACA8;
-    lbl_8031ACA8 = 0;
+    extern s32 gSoundMono;
+    gSoundMono = 0;
     PhraseStream_SetAllStereo();
     Sound_SetSurroundMode(0);
     AXSetMode(0);
@@ -2315,8 +2035,8 @@ void SoundCmd_SetMono(void) {
     void PhraseStream_SetAllMono(void);
     void AXSetMode(s32);
     void MIXSetSoundMode(s32);
-    extern s32 lbl_8031ACA8;
-    lbl_8031ACA8 = 1;
+    extern s32 gSoundMono;
+    gSoundMono = 1;
     PhraseStream_SetAllMono();
     Sound_SetSurroundMode(0);
     AXSetMode(0);
@@ -2328,8 +2048,8 @@ void SoundCmd_SetSurround(void) {
     void PhraseStream_SetAllStereo(void);
     void AXSetMode(s32);
     void MIXSetSoundMode(s32);
-    extern s32 lbl_8031ACA8;
-    lbl_8031ACA8 = 0;
+    extern s32 gSoundMono;
+    gSoundMono = 0;
     PhraseStream_SetAllStereo();
     Sound_SetSurroundMode(1);
     AXSetMode(2);
@@ -2343,19 +2063,19 @@ void SoundCmd_FadeOutFast(s32 arg0, s32 arg1) {
     case 0:
         SoundEngine_FadeOutMusic(duration);
         PhraseStream_StartFadeOutAll(duration, 7);
-        lbl_8023FD00[0] = 0;
+        gSoundPendingMusic.id = 0;
         break;
     case 1:
         SoundEngine_FadeOutMusic(duration);
-        lbl_8023FD00[0] = 0;
+        gSoundPendingMusic.id = 0;
         break;
     case 2:
         PhraseStream_StartFadeOutAll(duration, 7);
-        lbl_8023FD00[0] = 0;
+        gSoundPendingMusic.id = 0;
         break;
     case 3:
         SoundEngine_FadeOutAll(duration, 0);
-        lbl_8023FD00[0] = 0;
+        gSoundPendingMusic.id = 0;
         break;
     case 0x8000:
         SoundEngine_FadeOutMusic(duration);
@@ -2607,7 +2327,6 @@ void SoundCmd_SetPhraseVolumeGroup(s32 arg0, s32 arg1) {
 #pragma inline_depth(4)
 #pragma push
 #pragma inline_depth(4)
-/* Takes the two work areas of the sound out of the big heap and begins to share out the first one. */
 
 #pragma pop
 #pragma pop
@@ -2636,84 +2355,83 @@ inline void *operator new(unsigned long, void *p) { return p; }
 #pragma push
 #pragma cplusplus on
 #pragma inline_depth(4)
-/* Puts a free block back in the list of the heap, which is kept in the order of the addresses. */
 
 #pragma cplusplus reset
 #pragma pop
 
 extern void __check_pad3(void);
-extern u8 lbl_80153B70[];
-extern u8 lbl_80153B84[];
-extern u8 lbl_80153B98[];
-extern u8 lbl_80153BB0[];
-extern u8 lbl_80153BF8[];
-extern u8 lbl_80153C18[];
-extern u8 lbl_80153C48[];
-extern u8 lbl_80153C6C[];
-extern u8 lbl_80153CC0[];
-extern u8 lbl_80153CF8[];
-extern u8 lbl_80153D60[];
-extern u8 lbl_80153DE0[];
-extern u8 lbl_80153E60[];
-extern u8 lbl_80153EC0[];
-extern u8 lbl_80153ED4[];
-extern u8 lbl_80153EE8[];
-extern u8 lbl_80153EFC[];
-extern u8 lbl_80153F10[];
-extern u8 lbl_80153F24[];
-extern u8 lbl_8031A1A0[];
-extern u8 lbl_8031AC58[];
-extern u8 lbl_8031AC60[];
-extern u8 lbl_8031AC68[];
-extern u8 lbl_8031AC70[];
-extern u8 lbl_8031AC78[];
-extern u8 lbl_8031AC80[];
-extern u8 lbl_8031AC88[];
-extern u8 lbl_8031A1A8[6];
-Group80029868 lbl_80153F38[28] = {
-    { (Snd80029868*)&lbl_80153B70, 3, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_80153B84, 3, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_80153B98, 3, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_80153BB0, 12, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_80153BF8, 5, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_80153C18, 8, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_80153C48, 6, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_80153C6C, 14, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_80153CC0, 9, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_80153CF8, 17, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_8031A1A0, 1, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_80153D60, 21, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_80153DE0, 21, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_80153E60, 16, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_8031A1A8, 1, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_8031AC58, 1, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_80153EC0, 3, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_80153ED4, 3, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_80153EE8, 3, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_80153EFC, 3, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_80153F10, 3, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_80153F24, 3, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_8031AC60, 1, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_8031AC68, 1, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_8031AC70, 1, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_8031AC78, 1, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_8031AC80, 1, 0, { 0, 0 } },
-    { (Snd80029868*)&lbl_8031AC88, 1, 0, { 0, 0 } }
+extern SndRandomSound gSoundRandomList00[];
+extern SndRandomSound gSoundRandomList01[];
+extern SndRandomSound gSoundRandomList02[];
+extern SndRandomSound gSoundRandomList03[];
+extern SndRandomSound gSoundRandomList04[];
+extern SndRandomSound gSoundRandomList05[];
+extern SndRandomSound gSoundRandomList06[];
+extern SndRandomSound gSoundRandomList07[];
+extern SndRandomSound gSoundRandomList08[];
+extern SndRandomSound gSoundRandomList09[];
+extern SndRandomSound gSoundRandomList11[];
+extern SndRandomSound gSoundRandomList12[];
+extern SndRandomSound gSoundRandomList13[];
+extern SndRandomSound gSoundRandomList16[];
+extern SndRandomSound gSoundRandomList17[];
+extern SndRandomSound gSoundRandomList18[];
+extern SndRandomSound gSoundRandomList19[];
+extern SndRandomSound gSoundRandomList20[];
+extern SndRandomSound gSoundRandomList21[];
+extern SndRandomSound gSoundRandomList10[];
+extern SndRandomSound gSoundRandomList15[];
+extern SndRandomSound gSoundRandomList22[];
+extern SndRandomSound gSoundRandomList23[];
+extern SndRandomSound gSoundRandomList24[];
+extern SndRandomSound gSoundRandomList25[];
+extern SndRandomSound gSoundRandomList26[];
+extern SndRandomSound gSoundRandomList27[];
+extern SndRandomSound gSoundRandomList14[];
+SndRandomGroup gSoundRandomGroups[28] = {
+    { gSoundRandomList00, 3, 0, { 0, 0 } },
+    { gSoundRandomList01, 3, 0, { 0, 0 } },
+    { gSoundRandomList02, 3, 0, { 0, 0 } },
+    { gSoundRandomList03, 12, 0, { 0, 0 } },
+    { gSoundRandomList04, 5, 0, { 0, 0 } },
+    { gSoundRandomList05, 8, 0, { 0, 0 } },
+    { gSoundRandomList06, 6, 0, { 0, 0 } },
+    { gSoundRandomList07, 14, 0, { 0, 0 } },
+    { gSoundRandomList08, 9, 0, { 0, 0 } },
+    { gSoundRandomList09, 17, 0, { 0, 0 } },
+    { gSoundRandomList10, 1, 0, { 0, 0 } },
+    { gSoundRandomList11, 21, 0, { 0, 0 } },
+    { gSoundRandomList12, 21, 0, { 0, 0 } },
+    { gSoundRandomList13, 16, 0, { 0, 0 } },
+    { gSoundRandomList14, 1, 0, { 0, 0 } },
+    { gSoundRandomList15, 1, 0, { 0, 0 } },
+    { gSoundRandomList16, 3, 0, { 0, 0 } },
+    { gSoundRandomList17, 3, 0, { 0, 0 } },
+    { gSoundRandomList18, 3, 0, { 0, 0 } },
+    { gSoundRandomList19, 3, 0, { 0, 0 } },
+    { gSoundRandomList20, 3, 0, { 0, 0 } },
+    { gSoundRandomList21, 3, 0, { 0, 0 } },
+    { gSoundRandomList22, 1, 0, { 0, 0 } },
+    { gSoundRandomList23, 1, 0, { 0, 0 } },
+    { gSoundRandomList24, 1, 0, { 0, 0 } },
+    { gSoundRandomList25, 1, 0, { 0, 0 } },
+    { gSoundRandomList26, 1, 0, { 0, 0 } },
+    { gSoundRandomList27, 1, 0, { 0, 0 } }
 };
-u8 lbl_80154018[216] = {
-    34, 91, 203, 33, 203, 34, 61, 191, 35, 134, 35, 133, 35, 85, 0, 0, 34, 110, 34, 113, 34, 111, 33, 234, 34, 10,
-    34, 16, 33, 137, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 34, 107, 34, 108, 33, 158, 34, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 30, 16, 29, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 32, 133, 32, 212, 32, 145, 32, 172, 32, 141, 32, 142, 32, 143, 32, 140, 32, 200, 4, 9, 4, 16, 32,
-    153, 32, 180, 32, 151, 32, 178, 32, 203, 60, 35, 60, 36, 0, 0, 0, 0, 0, 0, 32, 68, 32, 152, 32, 179, 32, 134,
-    32, 135, 32, 136, 32, 137, 32, 138, 32, 139, 32, 198, 32, 199, 32, 201, 60, 1, 0, 0, 60, 79, 60, 81, 32, 198,
-    32, 199, 0, 0, 4, 9, 32, 122, 32, 205, 32, 157, 32, 184, 32, 158, 32, 185, 60, 7, 0, 0, 0, 0, 0, 0, 35, 197, 35,
-    196, 35, 195, 35, 194, 0, 0, 0, 0, 0, 0
+u16 gSoundSeqSoundIds[108] = {
+    0x225B, 0xCB21, 0xCB22, 0x3DBF, 0x2386, 0x2385, 0x2355, 0, 0x226E, 0x2271, 0x226F, 0x21EA, 0x220A, 0x2210,
+    0x2189, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x226B, 0x226C, 0x219E, 0x2207, 0, 0, 0, 0, 0, 0,
+    0x101E, 0x101D, 0, 0, 0, 0, 0, 0x2085, 0x20D4, 0x2091, 0x20AC, 0x208D, 0x208E, 0x208F, 0x208C, 0x20C8, 0x0409,
+    0x0410, 0x2099, 0x20B4, 0x2097, 0x20B2, 0x20CB, 0x3C23, 0x3C24, 0, 0, 0, 0x2044, 0x2098, 0x20B3, 0x2086, 0x2087,
+    0x2088, 0x2089, 0x208A, 0x208B, 0x20C6, 0x20C7, 0x20C9, 0x3C01, 0, 0x3C4F, 0x3C51, 0x20C6, 0x20C7, 0, 0x0409,
+    0x207A, 0x20CD, 0x209D, 0x20B8, 0x209E, 0x20B9, 0x3C07, 0, 0, 0, 0x23C5, 0x23C4, 0x23C3, 0x23C2, 0, 0, 0
 };
-void *lbl_801540F0[6] = {
+/* Pairs of 16 bits: the middle and the width of each range of angles (0x10000 is a whole turn). The fourth one is the range
+   0x8000, 0x4000, which the linker took for the address of __check_pad3. */
+void *gSoundAngleRanges[6] = {
     0, (void *)0x4000, (void *)0x8000, (void *)__check_pad3, (void *)0xc0008000, (void *)0x6000
 };
-void (*lbl_80154108[32])(u16, s32) = {
+void (*gSoundCommands[32])(u16, s32) = {
     (void (*)(u16, s32))SoundCmd_StopAll, (void (*)(u16, s32))SoundCmd_Stop, (void (*)(u16, s32))SoundCmd_Pause,
     (void (*)(u16, s32))SoundCmd_Resume, (void (*)(u16, s32))SoundCmd_SetStereo, (void (*)(u16, s32))SoundCmd_SetMono,
     (void (*)(u16, s32))SoundCmd_SetSurround, (void (*)(u16, s32))SoundCmd_FadeOutFast, (void (*)(u16, s32))SoundCmd_FadeOut,
@@ -2726,30 +2444,30 @@ void (*lbl_80154108[32])(u16, s32) = {
     (void (*)(u16, s32))fn_8002B134, (void (*)(u16, s32))fn_8002B150, (void (*)(u16, s32))SoundCmd_SetPhraseVolumeGroup,
     (void (*)(u16, s32))fn_80027174, (void (*)(u16, s32))fn_80027178
 };
-u8 lbl_8031A1A8[6] = { 0, 0, 1, 10, 0, 3 };
-u16 lbl_8031A1AE = 28;
-u16 lbl_8031A1B0[4] = { 105, 0, 0, 0 };
+SndRandomSound gSoundRandomList14[1] = { { 0, 1, 10, 0, 3 } };
+u16 gSoundRandomGroupCount = 28;
+u16 gSoundSeqSoundCount[4] = { 105, 0, 0, 0 };
 
-u32 lbl_8031ACF0[2];
-u32 lbl_8031ACE8[2];
+u32 gSoundTickCount[2];
+u32 gSoundThreadQueue[2];
 s32 gSoundSurroundMode;
-s32 lbl_8031ACDC;
-s32 lbl_8031ACD8;
+s32 gSoundFadeOrderRead;
+s32 gSoundFadeOrderWrite;
 s32 lbl_8031ACD4;
 s32 lbl_8031ACD0;
 s32 lbl_8031ACCC;
-volatile s32 lbl_8031ACC8;
-volatile s32 lbl_8031ACC4;
+volatile s32 gSoundOrderRead;
+volatile s32 gSoundOrderWrite;
 s32 gSoundPhraseLevelStep;
 s32 gSoundPhraseLevel;
-s32 lbl_8031ACB8;
-s32 lbl_8031ACB4;
+s32 gSoundFadeAllStep;
+s32 gSoundFadeAll;
 s32 gSoundTempoStep;
 s32 gSoundTempoBoost;
-s32 lbl_8031ACA8;
+s32 gSoundMono;
 s32 gSoundPaused;
-s32 lbl_8031ACA0;
-s32 lbl_8031AC9C;
-s32 lbl_8031AC98;
+s32 gSoundFrameCount;
+s32 gSoundQueuedSoundCount;
+s32 gSoundEventCount;
 
-s32 lbl_8031A1B8[2] = { 1 };
+s32 gSoundThreadsRunning[2] = { 1 };

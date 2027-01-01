@@ -4,6 +4,7 @@
 #include "engine/file/disc_queue.h"
 #include "engine/system/task.h"
 #include "engine/gfx/gfx.h"
+#include "engine/model/types.h"
 #pragma cplusplus on
 static inline s32 ModelRender_MakeTypeTag(void) { return 0x23D; }
 /* A colour; it starts as opaque white. */
@@ -68,8 +69,8 @@ void ModelRender_BeginPass(s32 arg0, s32 arg1) {
 }
 
 extern s32 gModelRenderCount;
-extern void *lbl_80168A48[];
-extern u8 lbl_8031A080[8];
+extern void *gModelRenderVtable[];
+extern u8 gEmptyName[8];
 void ModelRender_EndPass(void *arg0) {
     extern s32 gCurrentModelRender;
     extern s32 gModelRenderPass;
@@ -88,8 +89,8 @@ void *ModelRender_Init(void *arg0) {
     } *p = arg0;
     p->heapAllocated = 0;
     p->refs = 0;
-    p->unkC = lbl_8031A080;
-    p->vtbl = ((u8 *)lbl_80168A48);
+    p->unkC = gEmptyName;
+    p->vtbl = ((u8 *)gModelRenderVtable);
     gModelRenderCount++;
     return arg0;
 }
@@ -193,7 +194,7 @@ extern u8 lbl_8020A880[32];
 extern u8 lbl_8020A900[4096];
 extern char lbl_8020B900[12];
 extern char lbl_8020B90C[20];
-void *lbl_80168A48[22] = {
+void *gModelRenderVtable[22] = {
     0, 0, (void *)RefObject_Release, (void *)ModelRender_QueryType, (void *)ModelRender_Destroy, (void *)ModelRender_GetPassCount, (void *)ModelRender_BeginPass,
     (void *)ModelRender_EndPass, 0, (void *)ModelRender_DrawModel, (void *)ModelRender_BeginModel, (void *)ModelRender_SetVertexFormat, (void *)ModelRender_SetSurface,
     (void *)ModelRender_SetTexture, (void *)ModelRender_EndModel, (void *)ModelRender_LoadMatrixList, 0, 0, 0, 0, 0, 0
@@ -484,8 +485,8 @@ u8 lbl_8020A880[32] = {
     9, 153, 15, 255, 63, 255, 74, 170, 95, 255, 111, 255, 120, 154, 124, 187, 127, 255, 132, 171, 152, 169, 192,
     200, 161, 112, 220, 231, 225, 140, 243, 123
 };
-void *lbl_8020A8A0[8] = { (void *)0x100000, (void *)0x81006000, (void *)&lbl_8020A880, 0, 0, 0, 0, 0 };
-void *lbl_8020A8C0[16] = {
+void *gLoadingSignPalette[8] = { (void *)0x100000, (void *)0x81006000, (void *)&lbl_8020A880, 0, 0, 0, 0, 0 };
+void *gLoadingSignTexture[16] = {
     (void *)0x200100, (void *)0x8, (void *)&lbl_8020A900, 0, 0, (void *)0x1, (void *)0x1, 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
 u8 lbl_8020A900[4096] = {
@@ -500,6 +501,6 @@ void *gModuleTable[20] = {
 u8 gModelRenderSurfaceLighting;
 s32 gModelRenderCount;
 u32 gModelRenderModel;
-void *gModelRenderPassArgs;
+void *gModelRenderShape;
 s32 gModelRenderPass;
 s32 gCurrentModelRender;

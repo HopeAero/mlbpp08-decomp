@@ -40,30 +40,27 @@ extern struct VoiceBankDesc *gVoiceFiles;
 extern struct VoiceBankDesc *gStreamFiles;
 extern char gDefaultVoiceFiles[];
 extern char gDefaultStreamFiles[];
-extern char *lbl_8031A1C0;
-extern char *lbl_8031A1C4;
+extern char *gSoundDirName;
+extern char *gSoundDirAltName;
 extern void *memset(void *, int, u32);
 extern volatile s32 gSoundLoadBusy;
 extern s32 gSoundModeRequests[8];
 extern s32 gSoundModeRequestArgs[8];
 
-extern WaveHeaders lbl_8023F760[180];
-typedef struct SndSeqEntry { s16 kind; s16 id; s32 ptr; s32 offset; s32 size; } SndSeqEntry;
-extern SndSeqEntry lbl_8023EC20[0xB4];
-extern u8 lbl_8023EC10[];
-extern void *lbl_8031AD5C;
-extern void *lbl_8031AD60;
-/* Voice bank pieces: start pointer and byte size. */
-extern VoicePiece lbl_802418B8[16];
-extern u8 lbl_8023E940[];
+extern WaveHeaders gWaveHeaders[180];
+extern WaveBank gWaveBanks[0xB4];
+extern WaveBank gDrumSet[1];
+extern void *gWaveTableData;
+extern void *gSoundBankData;
+extern SndBank gSoundBanks[16];
+extern s32 gWaveBankAddresses[180];
 extern u8 gRemoteSpeakerAlarm[];
 
-/* code is where the channel reads its sequence; it moves while the sound plays. */
 extern u8 gSoundHeapBuffer[];
 
 extern s32 gSoundPaused, gSoundTempoBoost, gSoundTempoStep;
-extern u32 lbl_8031ACB4;
-extern s32 lbl_8031ACB8, gSoundPhraseLevel, gSoundPhraseLevelStep;
+extern u32 gSoundFadeAll;
+extern s32 gSoundFadeAllStep, gSoundPhraseLevel, gSoundPhraseLevelStep;
 
 #pragma dont_inline on
 
@@ -106,9 +103,8 @@ void *memcpy(void *, const void *, u32);
 
 #pragma dont_inline reset
 
-/* Empty hook: SoundChannel_HandleVoice calls it with (channel, &priority) before clamping the AX voice priority. */
 
-/* defined here so fn_8002F15C reaches the three from one base */
+/* defined here so RemoteSpeaker_Init reaches the three from one base */
 extern u8 gRemoteSpeakerAlarm[0x30];
 
 #pragma dont_inline on
@@ -167,28 +163,17 @@ extern u8 gRemoteSpeakerAlarm[0x30];
 
 #pragma dont_inline reset
 
-/* Block of sound data loaded on request (180 of them): where it lies in the file and its samples. */
-typedef struct SndBank {
-    struct SndSample *samples;
-    volatile s32 offset;
-    volatile s32 count;
-    volatile s32 size;
-    volatile u16 first; /* numbers of its first and last sample, counting all the blocks */
-    volatile u16 last;
-} SndBank;
-typedef struct SndSample { s32 f0; s32 f4; s32 f8; s32 addr; } SndSample;
-/* Request to load one of those blocks. */
-typedef struct SndBankLoad {
+/* Request to load a group of sounds. */
+typedef struct SndGroupLoad {
     s32 folder; s32 index; s32 size; s32 offset; s32 handle; s32 state; s32 errors; s32 f1c;
     char path[0x100];
-} SndBankLoad;
-/* Request to load a sequence, in pieces. */
-typedef struct SndSeqLoad {
+} SndGroupLoad;
+/* Request to load the waves of a bank, in pieces. */
+typedef struct WaveBankLoad {
     s32 mode; s32 index; s32 left; s32 piece; s32 dest; s32 cursor; s32 wait; s32 offset;
     s32 handle; s32 f24; s32 errors; s32 state; s32 f30;
     char path[0x100];
-} SndSeqLoad;
-/* Entry of the sequence table. */
+} WaveBankLoad;
 struct VoiceSlot { void *ptr; s32 count; };
 typedef struct DurTable { s16 *ms; s32 count; } DurTable;
 
@@ -196,13 +181,13 @@ typedef struct DurTable { s16 *ms; s32 count; } DurTable;
 #pragma cplusplus on
 char gSoundDir[0xC0];
 char gSoundDirAlt[0xC0];
-struct VoiceSlot lbl_8029BF80[4];
-s32 lbl_8029BFA0[4][0x20];
+struct VoiceSlot gStreamIndexes[4];
+s32 gStreamSectorLimits[4][0x20];
 KssSecTable gKssSectorTables[26];
-s32 lbl_8029C2D8[24][0x20];
-DurTable lbl_8029CED8[26];
-SndSeqLoad lbl_8029CFA8[32];
-SndBankLoad lbl_8029F628[32];
+s32 gVoiceSectorLimits[24][0x20];
+DurTable gVoiceDurations[26];
+WaveBankLoad gWaveBankLoads[32];
+SndGroupLoad gSampleBankLoads[32];
 s32 gSoundModeRequests[8];
 s32 gSoundModeRequestArgs[8];
 #pragma cplusplus reset
@@ -210,14 +195,14 @@ extern s32 gWaveBankLoadHead, gWaveBankLoadTail, gSampleBankLoadHead, gSampleBan
 
 void SoundLoad_Init(void) {
     int i;
-    strcpy(gSoundDir, lbl_8031A1C0);
-    strcpy(gSoundDirAlt, lbl_8031A1C4);
+    strcpy(gSoundDir, gSoundDirName);
+    strcpy(gSoundDirAlt, gSoundDirAltName);
     gVoiceFiles = (struct VoiceBankDesc *)gDefaultVoiceFiles;
     gStreamFiles = (struct VoiceBankDesc *)gDefaultStreamFiles;
-    memset(lbl_8029CFA8, 0, sizeof(lbl_8029CFA8[0]));
-    memset(lbl_8029F628, 0, sizeof(lbl_8029F628[0]));
-    memset(lbl_8029BFA0, 0, sizeof(lbl_8029BFA0));
-    memset(lbl_8029C2D8, 0, 0x200);
+    memset(gWaveBankLoads, 0, sizeof(gWaveBankLoads[0]));
+    memset(gSampleBankLoads, 0, sizeof(gSampleBankLoads[0]));
+    memset(gStreamSectorLimits, 0, sizeof(gStreamSectorLimits));
+    memset(gVoiceSectorLimits, 0, 0x200);
     for (i = 0; i < 8; i++) {
         gSoundModeRequestArgs[i] = -1;
         gSoundModeRequests[i] = -1;
@@ -234,11 +219,11 @@ void SoundLoad_Update(s32 arg0) {
     extern s32 gSampleBankLoadHead;
     extern s32 gWaveBankLoadTail;
     extern s32 gWaveBankLoadHead;
-    extern s32 lbl_8031A1D0;
+    extern s32 gVoiceHeadersReady;
     void SoundLoad_LoadModeSet(s32, s32, s32);
     void SoundLoad_LoadVoiceHeaders(s32);
-    void SoundLoad_UpdateSampleBank(SndBankLoad *);
-    void SoundLoad_UpdateWaveBank(SndSeqLoad *);
+    void SoundLoad_UpdateSampleBank(SndGroupLoad *);
+    void SoundLoad_UpdateWaveBank(WaveBankLoad *);
     s32 *ids;
     s32 *args;
     s32 i;
@@ -246,7 +231,7 @@ void SoundLoad_Update(s32 arg0) {
     ids = gSoundModeRequests;
     args = gSoundModeRequestArgs;
     for (i = 0; i < 8; i++, ids++, args++) {
-        if (*ids != -1 && lbl_8031ACB4 == 0) {
+        if (*ids != -1 && gSoundFadeAll == 0) {
             SoundLoad_LoadModeSet(*ids, gSoundDirIndex, *args);
             *args = -1;
             *ids = -1;
@@ -254,17 +239,17 @@ void SoundLoad_Update(s32 arg0) {
     }
     if (gSampleBankLoadHead != gSampleBankLoadTail) {
         gSoundLoadBusy |= 4;
-        SoundLoad_UpdateSampleBank(&lbl_8029F628[gSampleBankLoadTail]);
+        SoundLoad_UpdateSampleBank(&gSampleBankLoads[gSampleBankLoadTail]);
     } else {
         gSoundLoadBusy &= ~4;
     }
     if (gWaveBankLoadHead != gWaveBankLoadTail) {
         gSoundLoadBusy |= 2;
-        if (!(gSoundLoadBusy & 4)) SoundLoad_UpdateWaveBank(&lbl_8029CFA8[gWaveBankLoadTail]);
+        if (!(gSoundLoadBusy & 4)) SoundLoad_UpdateWaveBank(&gWaveBankLoads[gWaveBankLoadTail]);
     } else {
         gSoundLoadBusy &= ~2;
     }
-    if (lbl_8031A1D0 == 0 && !(gSoundLoadBusy & 6)) SoundLoad_LoadVoiceHeaders(gSoundDirIndex);
+    if (gVoiceHeadersReady == 0 && !(gSoundLoadBusy & 6)) SoundLoad_LoadVoiceHeaders(gSoundDirIndex);
     if (gSoundLoadBusy == 8) {
         for (i = 0; i < 8; i++) {
             if (gSoundModeRequests[i] != -1) break;
@@ -319,7 +304,6 @@ void SoundFile_MakePath(char *arg0, char *arg1, s32 arg2) {
 }
 #pragma auto_inline reset
 
-/* Voice bank descriptor: docs ingenieria-inversa.md, stride 0x14. */
 
 static inline void VoicePath(char *buf, char *name, s32 alt) {
     s32 len;
@@ -433,7 +417,6 @@ static inline s32 VoiceBankOffset(VoiceBankDesc *table, s32 i) {
     return table != NULL ? table[i].offset : 0;
 }
 
-/* Voice work area at gSoundDir: two base directories, then bank slots and tables. */
 
 #pragma auto_inline off
 char* SoundFile_GetStreamName(s32 arg0) {
@@ -510,50 +493,50 @@ void SoundLoad_LoadResident(s32 mode) {
         s32 extOffset;
         s32 unk98;
     } VoiceBankHeader;
-    typedef struct VoiceSeqEntry {
-        u16 id;
-        s32 ptr;
-    } VoiceSeqEntry;
-    typedef struct VoiceSeqHeader {
+    typedef struct WaveHeaderEntry {
+        u16 count;
+        s32 waves;
+    } WaveHeaderEntry;
+    typedef struct WaveFileHeader {
         u8 pad0[0x24];
         s32 bodySize;
         s32 tableSize;
         s32 unk2C;
         s32 dataSize;
         u8 pad34[0x1048 - 0x34];
-        VoiceSeqEntry ents[0xB4];
-    } VoiceSeqHeader;
+        WaveHeaderEntry ents[0xB4];
+    } WaveFileHeader;
     void DiscQueue_CancelRequest(s32 *, s32);
     void SoundEngine_WaitTick(s32);
     void *SoundWork_GetTail(s32);
     void *SoundWork_GetReadBuffer(void);
     void SoundEngine_RunFrame(void);
     void Sound_SwapByteOrder(s32 *, s32, s32);
-    void fn_800271A4(void);
+    void SoundDirector_OnResidentLoaded(void);
     void SoundBank_ReadEffectTable(void *);
     void SoundBank_ReadWaveTable(void *);
     void SoundBank_ReadSampleIndex(void *);
-    extern s32 lbl_8031A1D0;
+    extern s32 gVoiceHeadersReady;
     extern s32 gSoundDirIndex;
-    extern void *lbl_8031AD5C;
-    extern void *lbl_8031AD60;
-    extern u8 *lbl_8031AD64;
+    extern void *gWaveTableData;
+    extern void *gSoundBankData;
+    extern u8 *gWaveHeaderData;
     char path[0xC0];
     VoiceBankHeader hdr;
-    s32 sequenceOffset;
-    char *sequenceName;
+    s32 waveOffset;
+    char *waveName;
     void *tableData;
     s32 tableSize;
     void *data;
     s32 dataSize;
     s32 dataPos;
-    VoiceSeqHeader *head;
+    WaveFileHeader *head;
     s32 indexOffset;
     char *indexName;
-    VoiceSeqHeader *indexHeader;
+    WaveFileHeader *indexHeader;
     s32 off;
     char *bodyName;
-    VoiceSeqHeader *bodyHeader;
+    WaveFileHeader *bodyHeader;
     void *body;
     s32 alloc;
     s32 bodySize;
@@ -567,7 +550,7 @@ void SoundLoad_LoadResident(s32 mode) {
 
     handle = 0;
     gSoundLoadBusy |= 1;
-    lbl_8031A1D0 = 0;
+    gVoiceHeadersReady = 0;
     switch (mode) {
     case 1:
         if (gSoundFilesFound == 0) {
@@ -604,7 +587,7 @@ void SoundLoad_LoadResident(s32 mode) {
                         bodySize = 0;
                     }
                     alloc = (bodySize + 0x7FF) & ~0x7FF;
-                    body = lbl_8031AD60 = (void *)SoundWork_Alloc(alloc);
+                    body = gSoundBankData = (void *)SoundWork_Alloc(alloc);
                     if (body != NULL && alloc != 0) {
                         if (DiscQueue_StartRead(DiscQueue_Get(), handle, off + 0x800, bodySize, body, path, 0x20000, gSoundDataFiles[2].entrynum, 0, 0)) {
                             while (DiscQueue_GetRequestState(DiscQueue_Get(), handle)) {
@@ -617,23 +600,23 @@ void SoundLoad_LoadResident(s32 mode) {
             }
         }
         if (gSoundDataFiles != NULL) {
-            sequenceOffset = gSoundDataFiles[0].offset;
+            waveOffset = gSoundDataFiles[0].offset;
         } else {
-            sequenceOffset = 0;
+            waveOffset = 0;
         }
-        if (sequenceOffset >= 0) {
+        if (waveOffset >= 0) {
             head = SoundWork_GetTail(0x2000);
             if (head != NULL) {
-                sequenceName = ((const VoiceBankDesc *)gSoundDataFiles)->name;
-                VoicePath(path, sequenceName, gSoundDirIndex);
-                if (DiscQueue_StartRead(DiscQueue_Get(), handle, sequenceOffset, 0x2000, head, path, 0x20000, gSoundDataFiles[0].entrynum, 0, 0)) {
+                waveName = ((const VoiceBankDesc *)gSoundDataFiles)->name;
+                VoicePath(path, waveName, gSoundDirIndex);
+                if (DiscQueue_StartRead(DiscQueue_Get(), handle, waveOffset, 0x2000, head, path, 0x20000, gSoundDataFiles[0].entrynum, 0, 0)) {
                     while (DiscQueue_GetRequestState(DiscQueue_Get(), handle)) {
                         SoundEngine_WaitTick(5);
                     }
                     tableSize = head->tableSize;
-                    tableData = lbl_8031AD5C = (void *)SoundWork_Alloc(tableSize);
+                    tableData = gWaveTableData = (void *)SoundWork_Alloc(tableSize);
                     if (tableData != NULL && tableSize != 0) {
-                        dataPos = sequenceOffset;
+                        dataPos = waveOffset;
                         dataPos += 0x2000;
                         if (DiscQueue_StartRead(DiscQueue_Get(), handle, dataPos, tableSize, tableData, path, 0x20000, gSoundDataFiles[0].entrynum, 0, 0)) {
                             while (DiscQueue_GetRequestState(DiscQueue_Get(), handle)) {
@@ -641,7 +624,7 @@ void SoundLoad_LoadResident(s32 mode) {
                             }
                             SoundBank_ReadWaveTable(head);
                             dataSize = head->dataSize;
-                            data = lbl_8031AD64 = (void *)SoundWork_Alloc(dataSize);
+                            data = gWaveHeaderData = (void *)SoundWork_Alloc(dataSize);
                             if (data != NULL) {
                                 dataPos += head->tableSize;
                                 DiscQueue_StartRead(DiscQueue_Get(), handle, dataPos, dataSize, data, path, 0x20000, gSoundDataFiles[0].entrynum, 0, 0);
@@ -649,9 +632,9 @@ void SoundLoad_LoadResident(s32 mode) {
                                     SoundEngine_WaitTick(5);
                                 }
                                 for (i = 0; i < 0xB4; i++) {
-                                    lbl_8023F760[i].count = ((const VoiceSeqHeader *)head)->ents[i].id;
-                                    lbl_8023F760[i].waves = (WaveHeader *)(lbl_8031AD64 +
-                                        ((const VoiceSeqHeader *)head)->ents[i].ptr -
+                                    gWaveHeaders[i].count = ((const WaveFileHeader *)head)->ents[i].count;
+                                    gWaveHeaders[i].waves = (WaveHeader *)(gWaveHeaderData +
+                                        ((const WaveFileHeader *)head)->ents[i].waves -
                                         (head->tableSize + 0x2000));
                                 }
                             }
@@ -679,7 +662,7 @@ void SoundLoad_LoadResident(s32 mode) {
             }
         }
     }
-    fn_800271A4();
+    SoundDirector_OnResidentLoaded();
     if (gSoundFilesFound == 0) {
         SoundFile_FindAll();
     }
@@ -700,19 +683,19 @@ void SoundLoad_LoadResident(s32 mode) {
                     }
                     memcpy(&hdr, head, sizeof(VoiceBankHeader));
                     if (hdr.magic == 0x5A8AAB) {
-                        memcpy(lbl_8029BFA0[bank], hdr.data, sizeof(hdr.data));
-                        if (lbl_8029BFA0[bank][0] == 0x80) {
-                            Sound_SwapByteOrder(lbl_8029BFA0[bank], 4, 0x20);
+                        memcpy(gStreamSectorLimits[bank], hdr.data, sizeof(hdr.data));
+                        if (gStreamSectorLimits[bank][0] == 0x80) {
+                            Sound_SwapByteOrder(gStreamSectorLimits[bank], 4, 0x20);
                         }
                         for (j = 0; j < 0x20; j++) {
-                            if (lbl_8029BFA0[bank][j] == 0) {
-                                lbl_8029BFA0[bank][j] = -1;
+                            if (gStreamSectorLimits[bank][j] == 0) {
+                                gStreamSectorLimits[bank][j] = -1;
                             }
                         }
                         gStreamFiles[bank].flags = 0;
                         if (hdr.extOffset != 0) {
                             gStreamFiles[bank].flags |= 1;
-                            lbl_8029BF80[bank].count = hdr.count;
+                            gStreamIndexes[bank].count = hdr.count;
                             size = hdr.count * 0x10;
                             p = (void *)SoundWork_Alloc((size + 0x7FF) & ~0x7FF);
                             if (p != NULL) {
@@ -723,14 +706,14 @@ void SoundLoad_LoadResident(s32 mode) {
                                         SoundVoice_UpdateFrame();
                                         SoundEngine_WaitTick(5);
                                     }
-                                    lbl_8029BF80[bank].ptr = p;
+                                    gStreamIndexes[bank].ptr = p;
                                 }
                             }
                         } else {
                             size = (hdr.size + 0x7FF) & ~0x7FF;
                             p = (void *)SoundWork_Alloc(size);
                             if (p != NULL) {
-                                lbl_8029BF80[bank].count = hdr.count;
+                                gStreamIndexes[bank].count = hdr.count;
                                 pos = off + hdr.sector;
                                 if (DiscQueue_StartRead(DiscQueue_Get(), handle, pos << 11, size, p, path, 0x20000, bankEntry80032F2C(bank), 0, 0)) {
                                     while (DiscQueue_GetRequestState(DiscQueue_Get(), handle)) {
@@ -738,7 +721,7 @@ void SoundLoad_LoadResident(s32 mode) {
                                         SoundVoice_UpdateFrame();
                                         SoundEngine_WaitTick(5);
                                     }
-                                    lbl_8029BF80[bank].ptr = p;
+                                    gStreamIndexes[bank].ptr = p;
                                 }
                             }
                         }
@@ -771,9 +754,9 @@ void SoundLoad_LoadVoiceHeaders(s32 folder) {
     void *SoundWork_GetReadBuffer(void);
     void SoundEngine_RunFrame(void);
     void Sound_SwapByteOrder(s32 *, s32, s32);
-    s32 fn_80026724(s32);
-    s32 fn_8002672C(s32);
-    extern s32 lbl_8031A1D0;
+    s32 SoundDirector_KeepsVoiceIndex(s32);
+    s32 SoundDirector_KeepsVoiceTimes(s32);
+    extern s32 gVoiceHeadersReady;
     char path[0xC0];
     VoiceBankHeader hdr;
     s32 pos;
@@ -804,21 +787,21 @@ void SoundLoad_LoadVoiceHeaders(s32 folder) {
                     memcpy(&hdr, head, sizeof(VoiceBankHeader));
                     gVoiceFiles[i].flags = 0;
                     if (hdr.magic == 0x5A8AAB) {
-                        memcpy(lbl_8029C2D8[i], hdr.data, sizeof(hdr.data));
-                        if (lbl_8029C2D8[i][0] == 0x80) {
-                            Sound_SwapByteOrder(lbl_8029C2D8[i], 4, 0x20);
+                        memcpy(gVoiceSectorLimits[i], hdr.data, sizeof(hdr.data));
+                        if (gVoiceSectorLimits[i][0] == 0x80) {
+                            Sound_SwapByteOrder(gVoiceSectorLimits[i], 4, 0x20);
                         }
                         for (j = 0; j < 0x20; j++) {
-                            if (lbl_8029C2D8[i][j] == 0) {
-                                lbl_8029C2D8[i][j] = -1;
+                            if (gVoiceSectorLimits[i][j] == 0) {
+                                gVoiceSectorLimits[i][j] = -1;
                             }
                         }
                         gKssSectorTables[i].count = hdr.count;
                         gKssSectorTables[i].pad = off + hdr.sector;
                         if (hdr.extOffset != 0) gVoiceFiles[i].flags |= 1;
-                        if (fn_80026724(i) != 0) {
+                        if (SoundDirector_KeepsVoiceIndex(i) != 0) {
                             size = hdr.size;
-                            if (hdr.hasTimes != 0 && fn_8002672C(i) == 0) size -= hdr.count * 2;
+                            if (hdr.hasTimes != 0 && SoundDirector_KeepsVoiceTimes(i) == 0) size -= hdr.count * 2;
                             alloc = (size + 0x7FF) & ~0x7FF;
                             p = (void *)SoundWork_Alloc(alloc);
                             if (p != NULL) {
@@ -830,58 +813,58 @@ void SoundLoad_LoadVoiceHeaders(s32 folder) {
                                         SoundEngine_WaitTick(5);
                                     }
                                     gKssSectorTables[i].sectors = p;
-                                    if (fn_8002672C(i) != 0 && hdr.hasTimes != 0) {
-                                        lbl_8029CED8[i].count = hdr.count;
-                                        lbl_8029CED8[i].ms = (s16 *)(gKssSectorTables[i].sectors + hdr.count);
+                                    if (SoundDirector_KeepsVoiceTimes(i) != 0 && hdr.hasTimes != 0) {
+                                        gVoiceDurations[i].count = hdr.count;
+                                        gVoiceDurations[i].ms = (s16 *)(gKssSectorTables[i].sectors + hdr.count);
                                     }
                                 }
                             }
                         }
                     } else {
-                        lbl_8029C2D8[i][1] = -1;
+                        gVoiceSectorLimits[i][1] = -1;
                     }
                 }
             }
         }
     }
     DiscQueue_CancelRequest(DiscQueue_Get(), handle);
-    lbl_8031A1D0++;
+    gVoiceHeadersReady++;
     gSoundLoadBusy &= ~1;
 }
 #pragma pop
 
 s32 SoundBank_GetWaveBankSize(s32 arg0) {
-    u8 *e;
+    WaveBank *e;
     if (arg0 >= 0xB4) {
         return 0;
     }
-    e = (u8 *)lbl_8023EC20 + arg0 * 0x10;
-    if (*(s16 *)(e + 2) != 0) {
-        return *(s32 *)(e + 0xC);
+    e = &gWaveBanks[arg0];
+    if (e->count != 0) {
+        return e->size;
     }
     return 0;
 }
 
 s32 SoundBank_GetWaveBankData(s32 arg0) {
-    u8 *e;
+    WaveBank *e;
     if (arg0 >= 0xB4) {
         return 0;
     }
-    e = (u8 *)lbl_8023EC20 + arg0 * 0x10;
-    if (*(s16 *)(e + 2) != 0) {
-        return *(s32 *)(lbl_8023E940 + arg0 * 4);
+    e = &gWaveBanks[arg0];
+    if (e->count != 0) {
+        return gWaveBankAddresses[arg0];
     }
     return 0;
 }
 
 s32 SoundBank_GetWaveAddress(s32 arg0, s32 arg1) {
-    u8 *e;
+    WaveBank *e;
     if (arg0 >= 0xB4) {
         return 0;
     }
-    e = (u8 *)lbl_8023EC20 + arg0 * 0x10;
-    if (*(s16 *)(e + 2) != 0) {
-        return *(s32 *)(*(u8 **)(e + 4) + arg1 * 0xC) + *(s32 *)(lbl_8023E940 + arg0 * 4);
+    e = &gWaveBanks[arg0];
+    if (e->count != 0) {
+        return ((InstrumentWave *)e->waves)[arg1].address + gWaveBankAddresses[arg0];
     }
     return 0;
 }
@@ -891,23 +874,23 @@ s32 SoundBank_GetWaveAddress(s32 arg0, s32 arg1) {
 void SoundBank_ForgetWaveBanks(void) {
     s32 i;
     for (i = 1; i < 0xB4; i++) {
-        u8 *e = (u8 *)lbl_8023EC20 + i * 0x10;
-        if (*(s16 *)(e + 2) != 0) {
-            *(s32 *)(lbl_8023E940 + i * 4) = 0;
+        WaveBank *e = &gWaveBanks[i];
+        if (e->count != 0) {
+            gWaveBankAddresses[i] = 0;
         }
     }
 }
 #pragma optimize_for_size reset
-extern SndSeqEntry lbl_8023EC20[0xB4];
-extern u8 lbl_8023E940[];
+extern WaveBank gWaveBanks[0xB4];
+extern s32 gWaveBankAddresses[180];
 #pragma push
-extern SndBank lbl_80241938[0xB4];
+extern SndGroup gSoundGroups[0xB4];
 
 static inline void SndBank_Free(s32 index) {
-    if (index < 0xB4 && lbl_80241938[index].count != 0) {
-        if (lbl_80241938[index].samples != NULL) {
-            void *samples = lbl_80241938[index].samples;
-            lbl_80241938[index].samples = NULL;
+    if (index < 0xB4 && gSoundGroups[index].count != 0) {
+        if (gSoundGroups[index].sounds != NULL) {
+            void *samples = gSoundGroups[index].sounds;
+            gSoundGroups[index].sounds = NULL;
             SoundHeap_Free(samples);
         }
     }
@@ -939,27 +922,27 @@ void SoundBank_FreeAllSamples(void) {
 #pragma push
 #pragma use_lmw_stmw on
 s32 SoundLoad_RequestSampleBank(s32 folder, s32 index) {
-    SndBankLoad *load;
+    SndGroupLoad *load;
     s32 slot;
     s32 size;
 
     if (index >= 0xB4) return 0;
-    if (lbl_80241938[index].count == 0) return 0;
-    if (lbl_80241938[index].samples != NULL) return 1;
-    if (lbl_80241938[index].size == 0) return 0;
-    size = lbl_80241938[index].size;
-    lbl_80241938[index].samples = SoundHeap_Alloc((size + 0x7FF) & ~0x7FF);
-    if (lbl_80241938[index].samples == NULL) return 0;
+    if (gSoundGroups[index].count == 0) return 0;
+    if (gSoundGroups[index].sounds != NULL) return 1;
+    if (gSoundGroups[index].size == 0) return 0;
+    size = gSoundGroups[index].size;
+    gSoundGroups[index].sounds = SoundHeap_Alloc((size + 0x7FF) & ~0x7FF);
+    if (gSoundGroups[index].sounds == NULL) return 0;
     slot = gSampleBankLoadHead++;
     if (gSampleBankLoadHead >= 32) gSampleBankLoadHead = 0;
     if (gSampleBankLoadHead == gSampleBankLoadTail) return 0;
-    load = &lbl_8029F628[slot];
-    load->offset = lbl_80241938[index].offset;
+    load = &gSampleBankLoads[slot];
+    load->offset = gSoundGroups[index].offset;
     SndPath(load->path, gSoundDataFiles[1].name, folder);
     load->state = 0;
     load->folder = folder;
     load->index = index;
-    load->size = (lbl_80241938[index].size + 0x7FF) & ~0x7FF;
+    load->size = (gSoundGroups[index].size + 0x7FF) & ~0x7FF;
     load->state = 1;
     load->errors = 0;
     return 1;
@@ -967,9 +950,9 @@ s32 SoundLoad_RequestSampleBank(s32 folder, s32 index) {
 #pragma pop
 extern u8 gSoundHeapBuffer[];
 #pragma push
-void SoundLoad_UpdateSampleBank(SndBankLoad *load) {
+void SoundLoad_UpdateSampleBank(SndGroupLoad *load) {
     extern u8 gSoundHeapBuffer[];
-    SndSample *samples;
+    SndSound *samples;
     s32 i;
     u8 *pool; u8 *end; u32 addr;
 
@@ -985,7 +968,7 @@ void SoundLoad_UpdateSampleBank(SndBankLoad *load) {
         }
         load->state++;
     case 2:
-        if (DiscQueue_StartRead(DiscQueue_Get(), load->handle, load->offset, load->size, lbl_80241938[load->index].samples, load->path, 0x20000, gSoundDataFiles[1].entrynum, 0, 0) != 0) {
+        if (DiscQueue_StartRead(DiscQueue_Get(), load->handle, load->offset, load->size, gSoundGroups[load->index].sounds, load->path, 0x20000, gSoundDataFiles[1].entrynum, 0, 0) != 0) {
             load->state++;
         } else {
             load->state = 4;
@@ -1004,19 +987,19 @@ void SoundLoad_UpdateSampleBank(SndBankLoad *load) {
         gSampleBankLoadTail++;
         if (gSampleBankLoadTail >= 32) gSampleBankLoadTail -= 32;
         if (load->errors == 0) {
-            samples = lbl_80241938[load->index].samples;
+            samples = gSoundGroups[load->index].sounds;
             if (samples != NULL) {
                 pool = gSoundHeapBuffer;
-                for (i = 0; i < lbl_80241938[load->index].count; i++) {
-                    samples[i].addr += (s32)samples;
-                    end = pool + 0x50040; if ((u32)pool > (u32)samples[i].addr || (u32)end < (u32)samples[i].addr) {
+                for (i = 0; i < gSoundGroups[load->index].count; i++) {
+                    *(s32 *)&samples[i].tracks += (s32)samples;
+                    end = pool + 0x50040; if ((u32)pool > (u32)samples[i].tracks || (u32)end < (u32)samples[i].tracks) {
                         SndBank_Free(load->index);
                         break;
                     }
                 }
             }
         }
-        fn_8002729C(load);
+        SoundDirector_OnSampleBankLoaded(load);
         load->state = 0;
         break;
     }
@@ -1025,16 +1008,16 @@ void SoundLoad_UpdateSampleBank(SndBankLoad *load) {
 #pragma push
 #pragma use_lmw_stmw on
 s32 SoundLoad_RequestWaveBank(s32 mode, s32 index, s32 dest) {
-    SndSeqLoad *load;
+    WaveBankLoad *load;
     s32 size;
     s32 slot;
     s32 full;
     s32 whole;
 
     if (index >= 0xB4) return 0;
-    if (lbl_8023EC20[index].id == 0) return 0;
+    if (gWaveBanks[index].count == 0) return 0;
     Sound_GetWaveMemory();
-    full = lbl_8023EC20[index].size;
+    full = gWaveBanks[index].size;
     if (full == 0) return 0;
     whole = mode & 0x80000000;
     if (whole == 0) full = SoundLoad_ClampToWaveMemory(dest, full);
@@ -1043,12 +1026,12 @@ s32 SoundLoad_RequestWaveBank(s32 mode, s32 index, s32 dest) {
     slot = gWaveBankLoadHead++;
     if (gWaveBankLoadHead >= 32) gWaveBankLoadHead = 0;
     if (gWaveBankLoadHead == gWaveBankLoadTail) return 0;
-    load = &lbl_8029CFA8[slot];
-    memset(load, 0, sizeof(SndSeqLoad));
+    load = &gWaveBankLoads[slot];
+    memset(load, 0, sizeof(WaveBankLoad));
     load->left = size;
     if (whole == 0) {
         load->piece = 0x20000;
-        load->piece = fn_800271A8(0x20000, load->piece);
+        load->piece = SoundDirector_GetWaveReadSize(0x20000, load->piece);
         if (load->left < load->piece) load->piece = load->left;
         load->dest = dest;
         load->cursor = dest;
@@ -1059,7 +1042,7 @@ s32 SoundLoad_RequestWaveBank(s32 mode, s32 index, s32 dest) {
         load->wait = dest;
         load->cursor = dest;
     }
-    load->offset = lbl_8023EC20[index].offset;
+    load->offset = gWaveBanks[index].offset;
     SndPath(load->path, gSoundDataFiles[0].name, mode);
     load->state = 0; /* as SoundLoad_RequestSampleBank does; the compiler drops this store here */
     load->mode = mode;
@@ -1071,7 +1054,7 @@ s32 SoundLoad_RequestWaveBank(s32 mode, s32 index, s32 dest) {
 }
 #pragma pop
 #pragma push
-void SoundLoad_UpdateWaveBank(SndSeqLoad *load) {
+void SoundLoad_UpdateWaveBank(WaveBankLoad *load) {
     s32 piece;
 
     if (load == NULL) return;
@@ -1110,7 +1093,7 @@ void SoundLoad_UpdateWaveBank(SndSeqLoad *load) {
         if (load->left > 0) {
             load->offset += load->piece;
             load->cursor += load->piece;
-            load->piece = piece = fn_800271A8(0x20000, load->piece);
+            load->piece = piece = SoundDirector_GetWaveReadSize(0x20000, load->piece);
             if (load->left <= piece) piece = load->left;
             load->piece = piece;
             load->state = 2;
@@ -1123,8 +1106,8 @@ void SoundLoad_UpdateWaveBank(SndSeqLoad *load) {
         gWaveBankLoadTail++;
         if (gWaveBankLoadTail >= 32) gWaveBankLoadTail -= 32;
         load->state = 0;
-        ((s32 *)lbl_8023E940)[load->index] = load->dest;
-        fn_8002724C(load);
+        gWaveBankAddresses[load->index] = load->dest;
+        SoundDirector_OnWaveBankLoaded(load);
         break;
     }
 }
@@ -1133,51 +1116,43 @@ void SoundLoad_UpdateWaveBank(SndSeqLoad *load) {
 void SoundBank_ReadWaveTable(void *arg0)
 {
   u8 *new_var;
-  typedef struct VoiceSeqSlot
+  typedef struct WaveBankEntry
   {
+    s16 count;
     s16 kind;
-    s16 id;
-    s32 ptr;
-    s32 unk8;
-    s32 unkC;
-  } VoiceSeqSlot;
-  typedef struct VoiceSeqSrc
-  {
-    s16 id;
-    s16 kind;
-    s32 ptr;
-    s32 unk8;
-    s32 unkC;
-  } VoiceSeqSrc;
-  typedef struct VoiceSeqHead
+    s32 waves;
+    s32 offset;
+    s32 size;
+  } WaveBankEntry;
+  typedef struct WaveTableHead
   {
     u8 pad0[0x40];
-    s16 id;
+    s16 drumCount;
     s16 pad42;
-    s32 ptr;
-    VoiceSeqSrc ents[0xB4];
-  } VoiceSeqHead;
-  VoiceSeqHead *head = arg0;
-  VoiceSeqSlot *dst;
+    s32 drumKeys;
+    WaveBankEntry ents[0xB4];
+  } WaveTableHead;
+  WaveTableHead *head = arg0;
+  WaveBank *dst;
   s32 i;
   if (head == NULL)
   {
     return;
   }
-  ((VoiceSeqSlot *) lbl_8023EC10)->id = head->id;
-  new_var = (u8 *) lbl_8031AD5C;
-  ((VoiceSeqSlot *) lbl_8023EC10)->kind = 3;
-  ((VoiceSeqSlot *) lbl_8023EC10)->unk8 = 0;
-  ((VoiceSeqSlot *) lbl_8023EC10)->unkC = 0;
-  ((VoiceSeqSlot *) lbl_8023EC10)->ptr = (s32) ((((u8 *) lbl_8031AD5C) + head->ptr) - 0x2000);
-  dst = (VoiceSeqSlot *) lbl_8023EC20;
+  gDrumSet->count = head->drumCount;
+  new_var = (u8 *) gWaveTableData;
+  gDrumSet->kind = 3;
+  gDrumSet->offset = 0;
+  gDrumSet->size = 0;
+  gDrumSet->waves = (void *) ((((u8 *) gWaveTableData) + head->drumKeys) - 0x2000);
+  dst = gWaveBanks;
   for (i = 0; i < 0xB4; i++)
   {
-    dst[i].id = head->ents[i].id;
+    dst[i].count = head->ents[i].count;
     dst[i].kind = head->ents[i].kind;
-    dst[i].unk8 = head->ents[i].unk8;
-    dst[i].unkC = head->ents[i].unkC;
-    dst[i].ptr = (s32) ((new_var + head->ents[i].ptr) - 0x2000);
+    dst[i].offset = head->ents[i].offset;
+    dst[i].size = head->ents[i].size;
+    dst[i].waves = (void *) ((new_var + head->ents[i].waves) - 0x2000);
   }
 
 }
@@ -1186,16 +1161,10 @@ void SoundBank_ReadEffectTable(void *arg0) {
     typedef struct VoiceBankHead {
         u8 pad0[0x28];
         struct {
-            s32 size;
+            s32 count;
             s32 offset;
         } pieces[16];
     } VoiceBankHead;
-    typedef struct VoiceBankEntry {
-        s32 unk0;
-        s32 unk4;
-        s32 unk8;
-        s32 offset;
-    } VoiceBankEntry;
     VoiceBankHead *head = arg0;
     s32 total = 0;
     s32 i;
@@ -1204,12 +1173,12 @@ void SoundBank_ReadEffectTable(void *arg0) {
         return;
     }
     for (i = 0; i < 16; i++) {
-        lbl_802418B8[i].ptr = (u8 *)lbl_8031AD60 + head->pieces[i].offset;
-        lbl_802418B8[i].size = head->pieces[i].size;
-        total += lbl_802418B8[i].size;
+        gSoundBanks[i].sounds = (SndSound *)((u8 *)gSoundBankData + head->pieces[i].offset);
+        gSoundBanks[i].count = head->pieces[i].count;
+        total += gSoundBanks[i].count;
     }
     for (i = 0; i < total; i++) {
-        ((VoiceBankEntry *)lbl_8031AD60)[i].offset = (s32)((u8 *)lbl_8031AD60 + ((VoiceBankEntry *)lbl_8031AD60)[i].offset);
+        ((SndSound *)gSoundBankData)[i].tracks = (s32 *)((u8 *)gSoundBankData + (s32)((SndSound *)gSoundBankData)[i].tracks);
     }
 }
 
@@ -1227,26 +1196,26 @@ void SoundBank_ReadSampleIndex(void *arg0) {
 
     if (head == NULL) return;
     for (i = 0; i < 0xB4; i++) {
-        lbl_80241938[i].samples = NULL;
-        lbl_80241938[i].offset = head->banks[i].offset;
-        lbl_80241938[i].count = head->banks[i].count;
-        lbl_80241938[i].size = head->banks[i].size;
-        if ((u32)lbl_80241938[i].size > most) most = lbl_80241938[i].size;
+        gSoundGroups[i].sounds = NULL;
+        gSoundGroups[i].offset = head->banks[i].offset;
+        gSoundGroups[i].count = head->banks[i].count;
+        gSoundGroups[i].size = head->banks[i].size;
+        if ((u32)gSoundGroups[i].size > most) most = gSoundGroups[i].size;
     }
-    if (lbl_80241938[0].count != 0) {
-        lbl_80241938[0].first = 0x2000;
-        lbl_80241938[0].last = lbl_80241938[0].count + 0x1FFF;
+    if (gSoundGroups[0].count != 0) {
+        gSoundGroups[0].first = 0x2000;
+        gSoundGroups[0].last = gSoundGroups[0].count + 0x1FFF;
     } else {
-        lbl_80241938[0].first = 0;
-        lbl_80241938[0].last = 0x1FFF;
+        gSoundGroups[0].first = 0;
+        gSoundGroups[0].last = 0x1FFF;
     }
     for (j = 1; j < 0xB4; j++) {
-        if (lbl_80241938[j].count != 0) {
-            lbl_80241938[j].first = lbl_80241938[(s32)(j - 1)].last + 1;
-            lbl_80241938[j].last = lbl_80241938[j].first + lbl_80241938[j].count - 1;
+        if (gSoundGroups[j].count != 0) {
+            gSoundGroups[j].first = gSoundGroups[(s32)(j - 1)].last + 1;
+            gSoundGroups[j].last = gSoundGroups[j].first + gSoundGroups[j].count - 1;
         } else {
-            lbl_80241938[j].first = 0;
-            lbl_80241938[j].last = lbl_80241938[(s32)(j - 1)].last;
+            gSoundGroups[j].first = 0;
+            gSoundGroups[j].last = gSoundGroups[(s32)(j - 1)].last;
         }
     }
 }
@@ -1258,46 +1227,6 @@ void SoundBank_ReadSampleIndex(void *arg0) {
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-/* Stream of the second kind (index 0x800 base layout): fields used while starting a bank phrase. */
-typedef struct PhraseStream {
-    s32 f0;
-    u8 pad4[0x810 - 4];
-    s32 phrase;
-    s32 volume;
-    u8 pad818[4];
-    s32 playRate;
-    s32 ratio;
-    u8 pad824[0x830 - 0x824];
-    s32 f830;
-    u8 pad834[0x840 - 0x834];
-    s32 voiceL;
-    s32 voiceR;
-    u8 pad848[0x878 - 0x848];
-    s32 pending;
-    u8 pad87c[0x8AC - 0x87C];
-    s32 f8ac;
-    s32 f8b0;
-    s32 f8b4;
-    s32 f8b8;
-    s32 f8bc;
-    u8 pad8c0[4];
-    s32 hRight;
-    s32 hLeft;
-    u8 pad8cc[0x8D8 - 0x8CC];
-    s32 f8d8;
-    u8 pad8dc[4];
-    s32 f8e0;
-    s32 f8e4;
-    s32 f8e8;
-    s32 f8ec;
-    s32 f8f0;
-    s32 f8f4;
-    s32 f8f8;
-    s32 f8fc;
-    s8 *bufL[2];
-    s8 *bufR[2];
-    void *dst[4];
-} PhraseStream;
 
 extern s32 gSoundPaused;
 
@@ -1321,12 +1250,7 @@ extern s32 gSoundPaused;
 #pragma function_align 4
 
 #pragma pop
-/* Statics of the original audio-thread file (thread, its stack, two queues and their messages),
-   still merged into this one. */
 
-/* Pending index-sector read of a stream (0x8CC): 1 while the DVD request is still busy; once done, frees it,
-   stores the sector into the bank's index table and hands the data on. Inlined into KssStream_StartPhrase. */
-typedef struct KssIndexEntry { s32 a; s32 b; } KssIndexEntry;
 #pragma auto_inline off
 
 #pragma dont_inline on
@@ -1351,7 +1275,6 @@ typedef struct KssIndexEntry { s32 a; s32 b; } KssIndexEntry;
 
 #pragma dont_inline reset
 
-/* Per voice bank (voiceN.bin): its phrase sector table once loaded (u16 per phrase) and how many phrases. */
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -1359,22 +1282,22 @@ typedef struct KssIndexEntry { s32 a; s32 b; } KssIndexEntry;
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-extern u8 lbl_80154200[];
-extern u8 lbl_8015420C[];
-char * lbl_8031A1C0 = (char *)&lbl_80154200;
-char * lbl_8031A1C4 = (char *)&lbl_8015420C;
+extern u8 gDefaultSoundDir[];
+extern u8 gDefaultSoundDirAlt[];
+char * gSoundDirName = (char *)&gDefaultSoundDir;
+char * gSoundDirAltName = (char *)&gDefaultSoundDirAlt;
 s32 gVoiceFileCount = 24;
 s32 gStreamFileCount = 4;
-s32 lbl_8031A1D0 = 0x5A5A;
+s32 gVoiceHeadersReady = 0x5A5A;
 s32 gSampleBankLoadTail;
 s32 gSampleBankLoadHead;
 s32 gWaveBankLoadTail;
 s32 gWaveBankLoadHead;
 struct VoiceBankDesc *gStreamFiles;
 struct VoiceBankDesc *gVoiceFiles;
-u8 * lbl_8031AD64;
-void * lbl_8031AD60;
-void * lbl_8031AD5C;
+u8 * gWaveHeaderData;
+void * gSoundBankData;
+void * gWaveTableData;
 s32 gSoundFilesFound;
 s32 gSoundDirIndex;
 volatile s32 gSoundLoadBusy;

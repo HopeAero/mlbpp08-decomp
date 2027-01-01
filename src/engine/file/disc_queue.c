@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/scene/types.h"
 #include "engine/file/types.h"
+#include "engine/gfx/types.h"
 #include "engine/2d/picture.h"
 #include "engine/2d/picture_group.h"
 #include "engine/file/surf.h"
@@ -19,20 +20,37 @@ void Node_InsertAt(void *, void *, s32);
 }
 #endif
 
-typedef struct Entry80233B80 {
-    volatile s32 state;
-    s32 id;
-    u8 pad8[0xC];
-    s32 nextCommand;
-    u8 pad18[0x13C];
-} Entry80233B80;
+/* one request of the disc read queue: there are 32 */
+typedef struct DiscRequest {
+    /* 00 */ volatile s32 state;      /* 1 being filled, 2 ready, 4 working, 5 done, 6 cancelled */
+    /* 04 */ volatile s32 id;
+    /* 08 */ volatile s32 command;    /* 1 read, 5 stop, 6 finished, 7 free it, 8 cancel */
+    /* 0C */ volatile s32 step;
+    /* 10 */ volatile s32 openResult;
+    /* 14 */ volatile s32 nextCommand;
+    /* 18 */ volatile s32 waits;
+    /* 1C */ volatile u32 offset;
+    /* 20 */ volatile u32 size;
+    /* 24 */ volatile u32 firstSize;
+    /* 28 */ volatile u32 remaining;
+    /* 2C */ volatile u32 chunkSize;
+    /* 30 */ u8 *destination;
+    /* 34 */ u8 pad34[8];
+    /* 3C */ s32 unk3C;
+    /* 40 */ s32 unk40;
+    /* 44 */ u8 pad44[8];
+    /* 4C */ s32 discEntry;           /* -1: open by path */
+    /* 50 */ u32 fileSize;            /* rounded up to whole sectors */
+    /* 54 */ DVDFileInfo fileInfo;
+    /* 90 */ char path[0xC4];
+} DiscRequest;
 
-extern Entry80233B80 gDiscRequests[0x20];
+extern DiscRequest gDiscRequests[0x20];
 extern s32 gDiscReadDone;
 extern s32 gDiscReadResult;
 
-static inline Entry80233B80 *FindEntry80233B80(s32 id) {
-    Entry80233B80 *p = gDiscRequests;
+static inline DiscRequest *DiscQueue_FindRequest(s32 id) {
+    DiscRequest *p = gDiscRequests;
     s32 i;
 
     for (i = 0; i < 0x20; p++, i++) {
@@ -44,130 +62,69 @@ static inline Entry80233B80 *FindEntry80233B80(s32 id) {
 }
 
 void *memset(void *, int, u32);
-extern void *lbl_80145EC8[];
+extern void *gSurfLayerBlockVtable[];
 
-extern void *lbl_80145EA4[];
-extern void *lbl_80145EB0[];
-
-typedef struct Link8000A240 { s32 unk0; s32 unk4; } Link8000A240;
+extern void *gSurfOffsetListVtable[];
+extern void *gSurfOffsetBlockVtable[];
 
 #pragma cplusplus on
-class VObj8000A240 {
-public:
-    virtual void vf08(s32);
-};
-struct Holder8000A240_Cpp {
-    void *vtbl;
-    VObj8000A240 *obj;
-};
-struct Obj8000A240_Cpp {
-    void *vtbl;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    Holder8000A240_Cpp holder;
-    Link8000A240 *link;
-};
-struct RefCounted80008134 {
-    virtual void vf08();
+struct CountedObject {
+    virtual void Release();
     virtual void vf0C();
-    virtual ~RefCounted80008134();
-    u8 unk4;
-    s32 unk8;
+    virtual ~CountedObject();
+    u8 counted;
+    s32 refCount;
 };
 #pragma cplusplus reset
 
-
-typedef struct IdList80009708 { u32 count; u32 *ids; } IdList80009708;
-typedef struct Part80009708 {
-    u32 unk0;
-    s16 x0, y0, x1, y1;
-    s16 unkC, unkE, unk10, unk12;
-    u8 unk14, unk15, unk16, unk17;
-    u8 idxA, idxB;
-    u8 pad1A[2];
-} Part80009708;
-typedef struct Layer80009708 {
-    u8 pad0[0xC];
-    s16 x, y;
-    s16 scaleX, scaleY;
-    u8 pad14[2];
-    u16 numParts;
-    Part80009708 *parts;
-    IdList80009708 *listA;
-    IdList80009708 *listB;
-} Layer80009708;
-typedef struct NodeA80009708 { void *vtbl; struct NodeA80009708 *next; struct NodeA80009708 *prev; Layer80009708 *data[64]; } NodeA80009708;
-typedef struct DequeA80009708 { void *unk0; u32 size; u32 nblocks; u32 used; NodeA80009708 head; } DequeA80009708;
-typedef struct Offset80009708 { u32 key; s16 x, y; } Offset80009708;
-typedef struct NodeB80009708 { void *vtbl; struct NodeB80009708 *next; struct NodeB80009708 *prev; Offset80009708 data[16]; } NodeB80009708;
-typedef struct DequeB80009708 { void *unk0; u32 size; u32 nblocks; u32 used; NodeB80009708 head; } DequeB80009708;
-typedef struct MeshItem80009708 { u32 unk0; s16 unk4[10]; u8 idxA; u8 idxB; u8 pad1A[2]; } MeshItem80009708;
-typedef struct Mesh80009708 { void **vtbl; u32 count; u32 pad8[4]; MeshItem80009708 *items; u8 body[4]; } Mesh80009708;
-typedef struct Sprite80009708 {
-    u32 unk0;
-    DequeA80009708 layers;
-    u32 unk120;
-    DequeB80009708 offsets;
-    u32 unk1C0;
-    u16 countA;
-    u16 countB;
-    u16 capacity;
-    u16 maxIds;
-    u8 mode;
-    u8 dirty;
-    u32 *idsA;
-    u32 *idsB;
-    Mesh80009708 *mesh;
-} Sprite80009708;
 s32 Surf_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-typedef u16 MeshCount80009708;
-void Surf_SetQuadCount(s16 *p, MeshCount80009708 value);
-void Surf_SetQuadRect(Container *p, u32 index, s16 a, s16 b, s16 c, s16 d);
+typedef u16 SurfQuadCount;
+void Surf_SetQuadCount(s16 *p, SurfQuadCount value);
+void Surf_SetQuadRect(Surf *p, u32 index, s16 a, s16 b, s16 c, s16 d);
 
 #pragma cplusplus on
-struct LayerIt80009708 {
+struct SurfLayerIterator {
     u32 i;
-    DequeA80009708 *d;
-    LayerIt80009708() {}
-    LayerIt80009708(DequeA80009708 *d_, u32 i_) : i(i_), d(d_) {}
-    bool operator==(const LayerIt80009708 &o) const { return d == o.d && i == o.i; }
-    bool operator!=(const LayerIt80009708 &o) const { return !(*this == o); }
+    SurfBlockList *d;
+    SurfLayerIterator() {}
+    SurfLayerIterator(SurfBlockList *d_, u32 i_) : i(i_), d(d_) {}
+    bool operator==(const SurfLayerIterator &o) const { return d == o.d && i == o.i; }
+    bool operator!=(const SurfLayerIterator &o) const { return !(*this == o); }
 };
-struct OffsetIt80009708 {
-    DequeB80009708 *d;
+struct SurfOffsetIterator {
+    SurfBlockList *d;
     u32 i;
-    bool operator==(const OffsetIt80009708 &o) const { return d == o.d && i == o.i; }
-    bool operator!=(const OffsetIt80009708 &o) const { return !(*this == o); }
+    bool operator==(const SurfOffsetIterator &o) const { return d == o.d && i == o.i; }
+    bool operator!=(const SurfOffsetIterator &o) const { return !(*this == o); }
 };
 #pragma cplusplus reset
 
-static inline Layer80009708 **LayerAt80009708(DequeA80009708 *d, u32 i) {
+static inline PictureData **SurfLayerList_At(SurfBlockList *d, u32 i) {
     u32 k;
-    NodeA80009708 *n;
+    SurfBlock *n;
     u32 pos;
     u32 blk;
     blk = i >> 6;
     pos = i & 0x3F;
-    n = &d->head;
+    n = &d->first;
     for (k = 0; k < blk; k++) {
         n = n->next;
     }
-    return &n->data[pos];
+    return &((SurfLayerBlock *)n)->items[pos];
 }
 
-static inline Offset80009708 *OffsetAt80009708(DequeB80009708 *d, u32 i) {
+static inline SurfOffset *SurfOffsetList_At(SurfBlockList *d, u32 i) {
     u32 k;
     u32 blk = i >> 4;
     u32 pos = i & 0xF;
-    NodeB80009708 *n = &d->head;
+    SurfBlock *n = &d->first;
     for (k = 0; k < blk; k++) {
         n = n->next;
     }
-    return &n->data[pos];
+    return &((SurfOffsetBlock *)n)->items[pos];
 }
 
-static inline s32 RoundF80009708(f32 v) {
+static inline s32 SurfBuilder_Round(f32 v) {
     f32 half = 0.5f * (f32)(v < 0.0f ? -1 : 1);
     return (s32)(v + half);
 }
@@ -176,7 +133,7 @@ static inline s32 RoundF80009708(f32 v) {
 
 #pragma dont_inline reset
 
-struct Sprite_800083DC; struct Sprite_800083DC *SurfBuilder_Init(struct Sprite_800083DC *, s32);
+SurfBuilder *SurfBuilder_Init(SurfBuilder *, s32);
 s32 *DiscQueue_Get(void) {
     void *memset(void *, int, u32);
     extern volatile s32 gDiscQueueFlags;
@@ -189,33 +146,10 @@ s32 *DiscQueue_Get(void) {
     }
     return &gDiscQueue;
 }
-/* one request of the disc read queue (0x154 bytes, 32 of them) */
-typedef struct ReadRequest_800073B0 {
-    volatile s32 state;      /* 1 being filled, 2 ready, 4 working, 5 done, 6 cancelled */
-    volatile s32 id;
-    volatile s32 command;    /* 1 read, 5 stop, 6 finished, 7 free it, 8 cancel */
-    volatile s32 step;
-    volatile s32 openResult;
-    volatile s32 nextCommand;
-    volatile s32 waits;
-    volatile u32 offset;
-    volatile u32 size;
-    volatile u32 firstSize;
-    volatile u32 remaining;
-    volatile u32 chunkSize;
-    u8 *destination;
-    u8 pad34[0x18];
-    s32 discEntry;           /* -1: open by path */
-    volatile u32 fileSize;
-    u8 fileInfo[0x34];
-    u32 fileLength;
-    u8 pad8C[4];
-    char path[0xC4];
-} ReadRequest_800073B0;
 extern volatile s32 gDiscQueueFlags;
 extern s32 (*gDiscReleaseHook)(void);
 extern volatile s32 gDiscQueueCurrent;
-static inline s32 ReleaseDisc_800073B0(void) {
+static inline s32 DiscQueue_ReleaseDisc(void) {
     if (gDiscQueueFlags & 2) {
         if (gDiscReleaseHook != 0 && gDiscReleaseHook() == 0) {
             return 1;
@@ -224,21 +158,21 @@ static inline s32 ReleaseDisc_800073B0(void) {
     }
     return 0;
 }
-static inline void NextRequest_800073B0(void) {
+static inline void DiscQueue_NextRequest(void) {
     gDiscQueueCurrent++;
     if (gDiscQueueCurrent >= 0x20) {
         gDiscQueueCurrent -= 0x20;
     }
 }
-static inline void ClearRequest_800073B0(ReadRequest_800073B0 *request) {
+static inline void DiscQueue_ClearRequest(DiscRequest *request) {
     if (request != 0) {
         memset(request, 0, 0x90);
     }
 }
-static inline void FinishRequest_800073B0(ReadRequest_800073B0 *request) {
-    NextRequest_800073B0();
+static inline void DiscQueue_FinishRequest(DiscRequest *request) {
+    DiscQueue_NextRequest();
     if (request->command == 7) {
-        ClearRequest_800073B0(request);
+        DiscQueue_ClearRequest(request);
     } else {
         request->step = 0;
         if (request->state == 2) {
@@ -253,30 +187,30 @@ static inline void FinishRequest_800073B0(ReadRequest_800073B0 *request) {
 
 s32 DiscQueue_Update(void *arg0) {
     extern s32 lbl_8031AA50;
-    extern s32 lbl_8031AA54;
+    extern s32 gDiscQueueUpdateResult;
     extern volatile s32 lbl_8031AA5C;
     void DiscQueue_RunRead(void *, void *);
     void DiscQueue_RunStop(void *, u8 *);
-    ReadRequest_800073B0 *request;
+    DiscRequest *request;
     s32 i;
 
-    lbl_8031AA54 = 0;
+    gDiscQueueUpdateResult = 0;
     for (i = 0; i < 0x20; i++) {
-        if (((ReadRequest_800073B0 *)gDiscRequests)[gDiscQueueCurrent].state >= 2) {
+        if (gDiscRequests[gDiscQueueCurrent].state >= 2) {
             break;
         }
-        NextRequest_800073B0();
+        DiscQueue_NextRequest();
     }
     if (i == 0x20) {
         if (gDiscQueueFlags == 2) {
-            ReleaseDisc_800073B0();
+            DiscQueue_ReleaseDisc();
         }
-        return lbl_8031AA54;
+        return gDiscQueueUpdateResult;
     }
     if ((u32)gDiscQueueCurrent > 0x1F) {
         gDiscQueueCurrent = 0;
     }
-    request = &((ReadRequest_800073B0 *)gDiscRequests)[gDiscQueueCurrent];
+    request = &gDiscRequests[gDiscQueueCurrent];
     if (request->state > 0 && request->state < 2) {
         return 0;
     }
@@ -292,10 +226,10 @@ s32 DiscQueue_Update(void *arg0) {
         DiscQueue_RunStop(arg0, (u8 *)request);
         break;
     default:
-        ClearRequest_800073B0(request);
+        DiscQueue_ClearRequest(request);
         break;
     case 6:
-        FinishRequest_800073B0(request);
+        DiscQueue_FinishRequest(request);
         break;
     case 8:
         if (request != 0) {
@@ -303,11 +237,11 @@ s32 DiscQueue_Update(void *arg0) {
                 request->state = 3;
                 request->command = 5;
                 request->step = 0;
-                lbl_8031AA54 = 1;
+                gDiscQueueUpdateResult = 1;
             } else {
                 request->state = 6;
                 request->command = 7;
-                FinishRequest_800073B0(request);
+                DiscQueue_FinishRequest(request);
             }
         }
         break;
@@ -316,7 +250,7 @@ s32 DiscQueue_Update(void *arg0) {
     if (lbl_8031AA5C != 0) {
         lbl_8031AA5C--;
     }
-    return lbl_8031AA54;
+    return gDiscQueueUpdateResult;
 }
 #pragma pop
 
@@ -327,7 +261,7 @@ s32 DiscQueue_CreateRequest(void *arg0) {
     s32 DiscQueue_AllocRequest(void);
     s32 i;
     s32 count;
-    Entry80233B80 *p;
+    DiscRequest *p;
 
     count = 0;
     for (p = gDiscRequests, i = 0; i < 0x20; p++, i++) {
@@ -342,24 +276,10 @@ s32 DiscQueue_CreateRequest(void *arg0) {
 }
 #pragma pop
 
-extern volatile s32 gDiscQueueFlags;
-extern s32 (*gDiscReleaseHook)(void);
-extern volatile s32 gDiscQueueCurrent;
-
-static inline s32 CheckFlag8031AA58(void) {
-    if (gDiscQueueFlags & 2) {
-        if (gDiscReleaseHook != 0 && gDiscReleaseHook() == 0) {
-            return 1;
-        }
-        gDiscQueueFlags &= ~2;
-    }
-    return 0;
-}
-
 #pragma push
 #pragma always_inline on
 s32 DiscQueue_CancelRequest(void *arg0, s32 id) {
-    Entry80233B80 *entry = FindEntry80233B80(id);
+    DiscRequest *entry = DiscQueue_FindRequest(id);
 
     if (entry == NULL) {
         return 0;
@@ -371,13 +291,12 @@ s32 DiscQueue_CancelRequest(void *arg0, s32 id) {
 void DiscQueue_CancelHandle(void *arg0, s32 *handle) {
     *handle = DiscQueue_CancelRequest(arg0, *handle);
 }
-typedef struct { s32 state; s32 id; u8 pad8[0xC]; s32 nextCommand; s32 waits; s32 offset; s32 size; s32 firstSize; s32 remaining; s32 chunkSize; s32 destination; u8 pad34[0x18]; s32 discEntry; u8 pad50[0x40]; u8 path[0xC0]; } E78D4;
 #pragma push
 #pragma always_inline on
 s32 DiscQueue_StartRead(void *a, s32 id, s32 c, s32 d, void *e_, void *f, s32 g, s32 h, s32 arg8, s32 arg9) {
     s32 e = (s32)e_;
     void *memcpy(void *, const void *, u32);
-    E78D4 *entry = (E78D4 *)FindEntry80233B80(id);
+    DiscRequest *entry = DiscQueue_FindRequest(id);
 
     if (entry == NULL) {
         return 0;
@@ -388,7 +307,7 @@ s32 DiscQueue_StartRead(void *a, s32 id, s32 c, s32 d, void *e_, void *f, s32 g,
     if (d == 0) {
         return 0;
     }
-    *(volatile u32 *)&entry->firstSize = d;
+    entry->firstSize = d;
     entry->remaining = entry->size = entry->firstSize;
     if (g != 0 && g < (u32)entry->size) {
         entry->size = g;
@@ -399,7 +318,7 @@ s32 DiscQueue_StartRead(void *a, s32 id, s32 c, s32 d, void *e_, void *f, s32 g,
     entry->nextCommand = 1;
     entry->offset = c;
     entry->chunkSize = g;
-    entry->destination = e;
+    entry->destination = (u8 *)e;
     entry->waits = 0;
     memcpy(entry->path, f, 0xC0);
     entry->discEntry = h;
@@ -410,7 +329,7 @@ s32 DiscQueue_StartRead(void *a, s32 id, s32 c, s32 d, void *e_, void *f, s32 g,
 
 /* 2 while the request waits, 4 while it is being read, 0 once it is done or cancelled. */
 s32 DiscQueue_GetRequestState(void *arg0, s32 id) {
-    Entry80233B80 *entry = FindEntry80233B80(id);
+    DiscRequest *entry = DiscQueue_FindRequest(id);
 
     if (entry == NULL) {
         return 0;
@@ -433,64 +352,7 @@ void DVDClose(void *);
 #pragma scheduling on
 #pragma always_inline on
 #pragma dont_inline off
-/* one request of the disc read queue (0x154 bytes, 32 of them) */
-typedef struct ReadRequest_80007A9C {
-    volatile s32 state;      /* 1 being filled, 2 ready, 4 working, 5 done, 6 cancelled */
-    volatile s32 id;
-    volatile s32 command;    /* 1 read, 5 stop, 6 finished, 7 free it, 8 cancel */
-    volatile s32 step;
-    volatile s32 openResult;
-    volatile s32 nextCommand;
-    volatile s32 waits;
-    volatile u32 offset;
-    volatile u32 size;
-    volatile u32 firstSize;
-    volatile u32 remaining;
-    volatile u32 chunkSize;
-    u8 *destination;
-    u8 pad34[0x18];
-    s32 discEntry;           /* -1: open by path */
-    u32 fileSize;
-    u8 fileInfo[0x34];
-    u32 fileLength;
-    u8 pad8C[4];
-    char path[0xC4];
-} ReadRequest_80007A9C;
-extern volatile s32 gDiscQueueFlags;
-extern s32 (*gDiscReleaseHook)(void);
-extern volatile s32 gDiscQueueCurrent;
-static inline s32 ReleaseDisc_80007A9C(void) {
-    if (gDiscQueueFlags & 2) {
-        if (gDiscReleaseHook != 0 && gDiscReleaseHook() == 0) {
-            return 1;
-        }
-        gDiscQueueFlags &= ~2;
-    }
-    return 0;
-}
-static inline void NextRequest_80007A9C(void) {
-    gDiscQueueCurrent++;
-    if (gDiscQueueCurrent >= 0x20) {
-        gDiscQueueCurrent -= 0x20;
-    }
-}
-static inline void ClearRequest_80007A9C(ReadRequest_80007A9C *request) {
-    if (request != 0) {
-        memset(request, 0, 0x90);
-    }
-}
-static inline void FinishRequest_80007A9C(ReadRequest_80007A9C *request) {
-    NextRequest_80007A9C();
-    if (request->command == 7) {
-        ClearRequest_80007A9C(request);
-    } else {
-        request->step = 0;
-        if (request->state == 2) {
-            request->state = 5;
-        }
-    }
-}
-static inline s32 TakeDisc_80007A9C(void) {
+static inline s32 DiscQueue_TakeDisc(void) {
     extern s32 (*gDiscTakeHook)(void);
     extern volatile s32 lbl_8031AA5C;
     if (!(gDiscQueueFlags & 2)) {
@@ -516,14 +378,14 @@ void DiscQueue_RunRead(void *arg0, void *arg1) {
     s32 DVDOpen(char *, void *);
     void DVDClose(void *);
     s32 DVDReadAsyncPrio(void *, void *, u32, u32, void (*)(s32), s32);
-    ReadRequest_80007A9C *request = arg1;
+    DiscRequest *request = arg1;
 
     if (request == 0) {
         return;
     }
     switch (request->step) {
     default:
-        if (TakeDisc_80007A9C()) {
+        if (DiscQueue_TakeDisc()) {
             return;
         }
         request->state = 4;
@@ -538,19 +400,19 @@ void DiscQueue_RunRead(void *arg0, void *arg1) {
         s32 entry = request->discEntry;
         request->state = 4;
         if (entry == -1) {
-            opened = DVDOpen(request->path, request->fileInfo);
+            opened = DVDOpen(request->path, &request->fileInfo);
         } else {
-            opened = DVDFastOpen(entry, request->fileInfo);
+            opened = DVDFastOpen(entry, &request->fileInfo);
         }
         if (opened == 0) {
             request->openResult = opened;
-            if (ReleaseDisc_80007A9C()) {
+            if (DiscQueue_ReleaseDisc()) {
                 return;
             }
-            FinishRequest_80007A9C(request);
+            DiscQueue_FinishRequest(request);
             return;
         }
-        request->fileSize = (request->fileLength + 0x7FF) & ~0x7FF;
+        request->fileSize = (request->fileInfo.length + 0x7FF) & ~0x7FF;
         size = request->size;
         if (request->firstSize < size) {
             size = request->firstSize;
@@ -569,7 +431,7 @@ void DiscQueue_RunRead(void *arg0, void *arg1) {
             }
         }
         gDiscReadDone = 0;
-        DVDReadAsyncPrio(request->fileInfo, request->destination, size, request->offset, DiscQueue_ReadCallback, 2);
+        DVDReadAsyncPrio(&request->fileInfo, request->destination, size, request->offset, DiscQueue_ReadCallback, 2);
         if (request != 0) {
             request->step++;
         }
@@ -578,17 +440,17 @@ void DiscQueue_RunRead(void *arg0, void *arg1) {
     case 2:
         request->state = 4;
         if (gDiscReadDone == 1) {
-            if (ReleaseDisc_80007A9C()) {
+            if (DiscQueue_ReleaseDisc()) {
                 return;
             }
             if (request->command != 8) {
-                DVDClose(request->fileInfo);
-                memset(request->fileInfo, 0, 0x3C);
+                DVDClose(&request->fileInfo);
+                memset(&request->fileInfo, 0, 0x3C);
                 if (gDiscReadResult < 0) {
-                    if (ReleaseDisc_80007A9C()) {
+                    if (DiscQueue_ReleaseDisc()) {
                         return;
                     }
-                    FinishRequest_80007A9C(request);
+                    DiscQueue_FinishRequest(request);
                     return;
                 }
                 request->remaining -= request->size;
@@ -605,7 +467,7 @@ void DiscQueue_RunRead(void *arg0, void *arg1) {
                     request->command = 6;
                 }
             }
-            FinishRequest_80007A9C(request);
+            DiscQueue_FinishRequest(request);
         } else {
             request->waits++;
         }
@@ -617,107 +479,59 @@ void DiscQueue_RunRead(void *arg0, void *arg1) {
 void DiscQueue_RunStop(void *arg0, u8 *entry) {
     void DVDClose(void *);
     void *memset(void *, int, u32);
-    if (entry != 0) {
-        *(volatile s32 *)entry = 4;
-        if (*(volatile s32 *)(entry + 0xC) == 0) {
-            if (entry != 0) {
-                *(volatile s32 *)(entry + 0xC) += 1;
+    DiscRequest *request = (DiscRequest *)entry;
+    if (request != 0) {
+        request->state = 4;
+        if (request->step == 0) {
+            if (request != 0) {
+                request->step++;
             }
         } else if (gDiscReadDone == 1) {
-            DVDClose(entry + 0x54);
-            if (entry != 0) {
-                memset(entry, 0, 0x90);
-            }
-            if (!CheckFlag8031AA58()) {
-                gDiscQueueCurrent++;
-                if (gDiscQueueCurrent >= 0x20) {
-                    gDiscQueueCurrent -= 0x20;
-                }
+            DVDClose(&request->fileInfo);
+            DiscQueue_ClearRequest(request);
+            if (!DiscQueue_ReleaseDisc()) {
+                DiscQueue_NextRequest();
             }
         }
     }
 }
 #pragma always_inline reset
 #pragma dont_inline reset
-s32 DiscQueue_AllocRequest(void)
-{
-  Entry80233B80 **new_var;
-  extern volatile s32 gDiscLastRequestId;
-  Entry80233B80 *p = gDiscRequests;
-  s32 i;
-  s32 result;
-  s32 n;
-  i = 0;
-  for (n = 0; n < 4; n++)
-  {
-    if ((*((s32 *) (((s8 *) p) + 0))) == 0)
-    {
-      break;
-    }
-    i++;
-    if ((*((s32 *) (((s8 *) p) + 340))) == 0)
-    {
-      break;
-    }
-    i++;
-    if ((*((s32 *) (((s8 *) p) + 680))) == 0)
-    {
-      break;
-    }
-    new_var = &p;
-    i++;
-    if ((*((s32 *) (((s8 *) (*new_var)) + 1020))) == 0)
-    {
-      break;
-    }
-    i++;
-    if ((*((s32 *) (((s8 *) (*new_var)) + 1360))) == 0)
-    {
-      break;
-    }
-    i++;
-    if ((*((s32 *) (((s8 *) (*new_var)) + 1700))) == 0)
-    {
-      break;
-    }
-    i++;
-    if ((*((s32 *) (((s8 *) (*new_var)) + 2040))) == 0)
-    {
-      break;
-    }
-    i++;
-    if ((*((s32 *) (((s8 *) (*new_var)) + 2380))) == 0)
-    {
-      break;
-    }
-    p += 8;
-    i++;
-  }
+#pragma push
+#pragma optimize_for_size off
+s32 DiscQueue_AllocRequest(void) {
+    extern volatile s32 gDiscLastRequestId;
+    DiscRequest *p = gDiscRequests;
+    s32 i;
+    s32 result;
 
-  if (i >= 32)
-  {
-    return 0;
-  }
-  *((volatile s32 *) (((s8 *) gDiscRequests) + (i * 0x154))) = 1;
-  gDiscLastRequestId++;
-  if (gDiscLastRequestId >= 0xFFFF)
-  {
-    gDiscLastRequestId = 1;
-  }
-  p = &gDiscRequests[i];
-  result = gDiscLastRequestId;
-  (*new_var)->id = result;
-  *((s32 *) (((s8 *) (*new_var)) + 0x3C)) = 0;
-  *((s32 *) (((s8 *) (*new_var)) + 0x40)) = 0;
-  *((s32 *) (((s8 *) (*new_var)) + 8)) = 6;
-  *((volatile s32 *) (((s8 *) gDiscRequests) + (i * 0x154))) = 2;
-  return result;
+    for (i = 0; i < 0x20; p++, i++) {
+        if (*(s32 *)&p->state == 0) {
+            break;
+        }
+    }
+    if (i >= 0x20) {
+        return 0;
+    }
+    gDiscRequests[i].state = 1;
+    gDiscLastRequestId++;
+    if (gDiscLastRequestId >= 0xFFFF) {
+        gDiscLastRequestId = 1;
+    }
+    result = gDiscLastRequestId;
+    gDiscRequests[i].id = result;
+    gDiscRequests[i].unk3C = 0;
+    gDiscRequests[i].unk40 = 0;
+    gDiscRequests[i].command = 6;
+    gDiscRequests[i].state = 2;
+    return result;
 }
+#pragma pop
 
 #pragma cplusplus on
-extern "C" void RefObject_Release(RefCounted80008134 *obj) {
-    if (--obj->unk8 > 0) return;
-    if (obj->unk4 == 0) return;
+extern "C" void RefObject_Release(CountedObject *obj) {
+    if (--obj->refCount > 0) return;
+    if (obj->counted == 0) return;
     delete obj;
 }
 #pragma cplusplus reset
@@ -846,283 +660,228 @@ void Node_InsertAt(void *arg0_, void *arg1_, s32 arg2) {
 
 void *SurfBuilder_Create(s32 arg0) {
     s32 result = (s32)Memory_NewInHeap(0x1DC, 1);
-    if (result != 0) result = (s32)SurfBuilder_Init((struct Sprite_800083DC *)result, arg0);
+    if (result != 0) result = (s32)SurfBuilder_Init((SurfBuilder *)result, arg0);
     if (result == 0) result = 0;
     return (void *)result;
 }
-struct Node_800083DC;
-/* sprite: a queue of offsets, a queue of images and two tables of ids */
 #pragma push
 #pragma cplusplus on
 #pragma always_inline on
 #pragma optimize_for_size off
 #pragma function_align 4
-class Block_800083DC { public: virtual void Delete(s32); };
-struct Link_800083DC { void *vtbl; Link_800083DC *next; };
-static inline void Init_800083DC(Queue_800083DC *q, void *vtbl, void *headVtbl) {
-    q->vtbl = vtbl; q->size = 0; q->blocks = 1; q->used = 0; q->head.vtbl = headVtbl; q->head.prev = (Node_800083DC *)&q->head; q->head.next = (Node_800083DC *)&q->head;
+static inline void SurfBlockList_Init(SurfBlockList *q, void *vtbl, void *blockVtbl) {
+    q->vtbl = (void **)vtbl; q->count = 0; q->blockCount = 1; q->used = 0; q->first.vtbl = (void **)blockVtbl; q->first.prev = &q->first; q->first.next = &q->first;
 }
-static inline void Clear_800083DC(Queue_800083DC *q) {
-    Block_800083DC *first;
-    ((Link_800083DC *)q->head.prev)->next = 0;
-    first = (Block_800083DC *)q->head.next;
-    q->head.prev = 0;
-    if (first != 0) {
-        first->Delete(1);
+static inline void SurfBlockList_Clear(SurfBlockList *q) {
+    Deletable *block;
+    q->first.prev->next = 0;
+    block = (Deletable *)q->first.next;
+    q->first.prev = 0;
+    if (block != 0) {
+        block->Delete(1);
     }
-    q->head.prev = (Node_800083DC *)&q->head; q->head.next = (Node_800083DC *)&q->head;
-    q->size = 0; q->blocks = 1; q->used = 0;
+    q->first.prev = &q->first; q->first.next = &q->first;
+    q->count = 0; q->blockCount = 1; q->used = 0;
 }
-extern "C" Sprite_800083DC *SurfBuilder_Init(Sprite_800083DC *self, s32 capacity) {
-    extern void *lbl_80145E80[];
-    extern void *lbl_80145E98[];
-    extern void *lbl_80145E8C[];
-    extern void *lbl_80145EBC[];
-    extern void *lbl_80145EC8[];
+/* the destructor of the two lists */
+static inline void SurfBlockList_Free(SurfBlockList *q, void **vtbl, void **blockVtbl) {
+    q->vtbl = vtbl;
+    q->first.prev->next = 0;
+    q->first.prev = 0;
+    if (q->first.next != 0) {
+        ((Deletable *)q->first.next)->Delete(1);
+    }
+    SurfBlock *first = &q->first;
+    q->count = 0;
+    q->blockCount = 1;
+    q->used = 0;
+    first->next = 0;
+    q->first.prev = 0;
+    if (first != 0) {
+        ((SurfBlock *)((u8 *)q + sizeof(SurfBlockList) - sizeof(SurfBlock)))->vtbl = blockVtbl;
+        if (q->first.next != 0) {
+            if (q->first.next != 0) {
+                ((Deletable *)q->first.next)->Delete(1);
+            }
+            q->first.next = 0;
+        }
+    }
+}
+extern "C" SurfBuilder *SurfBuilder_Init(SurfBuilder *self, s32 capacity) {
+    extern void *gSurfBuilderVtable[];
+    extern void *gSurfLayerQueueVtable[];
+    extern void *gSurfOffsetQueueVtable[];
+    extern void *gSurfLayerListVtable[];
+    extern void *gSurfLayerBlockVtable[];
     s32 i;
 
-    self->vtbl = lbl_80145E80;
-    self->capacity = capacity;
-    self->vtbl120 = lbl_80145E98;
-    Init_800083DC(&self->layers, lbl_80145EBC, lbl_80145EC8);
-    self->vtbl1C0 = lbl_80145E8C;
-    Init_800083DC(&self->offsets, lbl_80145EA4, lbl_80145EB0);
-    self->unk1C4 = 0;
-    self->unk1C6 = 0;
-    self->unk1C8 = 0;
-    self->unk1CC = 0;
-    self->unk1CD = 0;
-    self->idsA = 0;
-    self->idsB = 0;
-    self->unk1D8 = 0;
-    self->idsA = (u32 *)Memory_NewArrayInHeap((u16)capacity * 4, 1);
-    self->idsB = (u32 *)Memory_NewArrayInHeap((u16)capacity * 4, 1);
-    for (i = 0; i < self->capacity; i++) {
-        self->idsA[i] = 0;
-        self->idsB[i] = 0;
+    self->vtbl = gSurfBuilderVtable;
+    self->maxIds = capacity;
+    self->layersVtbl = gSurfLayerQueueVtable;
+    SurfBlockList_Init(&self->layers, gSurfLayerListVtable, gSurfLayerBlockVtable);
+    self->offsetsVtbl = gSurfOffsetQueueVtable;
+    SurfBlockList_Init(&self->offsets, gSurfOffsetListVtable, gSurfOffsetBlockVtable);
+    self->textureCount = 0;
+    self->paletteCount = 0;
+    self->partCapacity = 0;
+    self->onePalette = 0;
+    self->changed = 0;
+    self->textures = 0;
+    self->palettes = 0;
+    self->surf = 0;
+    self->textures = (void **)Memory_NewArrayInHeap((u16)capacity * 4, 1);
+    self->palettes = (void **)Memory_NewArrayInHeap((u16)capacity * 4, 1);
+    for (i = 0; i < self->maxIds; i++) {
+        self->textures[i] = 0;
+        self->palettes[i] = 0;
     }
-    Clear_800083DC(&self->layers);
-    Clear_800083DC(&self->offsets);
-    self->unk1CC = 0;
+    SurfBlockList_Clear(&self->layers);
+    SurfBlockList_Clear(&self->offsets);
+    self->onePalette = 0;
     return self;
 }
 #pragma cplusplus reset
 #pragma pop
 
-extern void *lbl_80145EBC[];
-extern void *lbl_80145EC8[];
+extern void *gSurfLayerListVtable[];
+extern void *gSurfLayerBlockVtable[];
 #pragma cplusplus on
-extern "C" Obj8000A240_Cpp *fn_800085BC(Obj8000A240_Cpp *arg0, s32 arg1) {
-    if (arg0 != 0) {
-        if (arg0 != 0) {
-            arg0->vtbl = lbl_80145EBC;
-            arg0->link->unk4 = 0;
-            arg0->link = 0;
-            if (arg0->holder.obj != 0) {
-                arg0->holder.obj->vf08(1);
-            }
-            Holder8000A240_Cpp *h = &arg0->holder;
-            arg0->unk4 = 0;
-            arg0->unk8 = 1;
-            arg0->unkC = 0;
-            h->obj = 0;
-            arg0->link = 0;
-            if (h != 0) {
-                arg0->holder.vtbl = lbl_80145EC8;
-                if (arg0->holder.obj != 0) {
-                    if (arg0->holder.obj != 0) {
-                        arg0->holder.obj->vf08(1);
-                    }
-                    arg0->holder.obj = 0;
-                }
-            }
+#pragma push
+#pragma always_inline on
+extern "C" SurfLayerQueue *SurfLayerQueue_Destroy(SurfLayerQueue *self, s32 flag) {
+    if (self != 0) {
+        if (self != 0) {
+            SurfBlockList_Free(&self->list, gSurfLayerListVtable, gSurfLayerBlockVtable);
         }
-        if (arg1 > 0) {
-            Memory_Delete(arg0);
+        if (flag > 0) {
+            Memory_Delete(self);
         }
     }
-    return arg0;
+    return self;
 }
 
-extern "C" Obj8000A240_Cpp *fn_800086AC(Obj8000A240_Cpp *arg0, s32 arg1) {
-    if (arg0 != 0) {
-        if (arg0 != 0) {
-            arg0->vtbl = lbl_80145EA4;
-            arg0->link->unk4 = 0;
-            arg0->link = 0;
-            if (arg0->holder.obj != 0) {
-                arg0->holder.obj->vf08(1);
-            }
-            Holder8000A240_Cpp *h = &arg0->holder;
-            arg0->unk4 = 0;
-            arg0->unk8 = 1;
-            arg0->unkC = 0;
-            h->obj = 0;
-            arg0->link = 0;
-            if (h != 0) {
-                arg0->holder.vtbl = lbl_80145EB0;
-                if (arg0->holder.obj != 0) {
-                    if (arg0->holder.obj != 0) {
-                        arg0->holder.obj->vf08(1);
-                    }
-                    arg0->holder.obj = 0;
-                }
-            }
+extern "C" SurfOffsetQueue *SurfOffsetQueue_Destroy(SurfOffsetQueue *self, s32 flag) {
+    if (self != 0) {
+        if (self != 0) {
+            SurfBlockList_Free(&self->list, gSurfOffsetListVtable, gSurfOffsetBlockVtable);
         }
-        if (arg1 > 0) {
-            Memory_Delete(arg0);
+        if (flag > 0) {
+            Memory_Delete(self);
         }
     }
-    return arg0;
+    return self;
 }
+#pragma pop
 #pragma push
 #pragma always_inline on
 #pragma optimize_for_size off
-#pragma cplusplus on
-static inline void Member879C(Obj8000A240_Cpp *m, void *vtbl, void *holderVtbl) {
-    if (m != 0) {
-        if (m != 0) {
-            m->vtbl = vtbl;
-            m->link->unk4 = 0;
-            m->link = 0;
-            if (m->holder.obj != 0) {
-                m->holder.obj->vf08(1);
+extern "C" void *SurfBuilder_Destroy(SurfBuilder *self, s32 arg1) {
+    extern void *gSurfBuilderVtable[];
+    if (self != 0) {
+        self->vtbl = gSurfBuilderVtable;
+        Deletable *surf = (Deletable *)self->surf;
+        if (surf != 0) {
+            if (surf != 0) {
+                surf->Delete(1);
             }
-            Holder8000A240_Cpp *h = &m->holder;
-            m->unk4 = 0;
-            m->unk8 = 1;
-            m->unkC = 0;
-            h->obj = 0;
-            m->link = 0;
-            if (h != 0) {
-                *(void **)((u8 *)m + 16) = holderVtbl;
-                if (m->holder.obj != 0) {
-                    if (m->holder.obj != 0) {
-                        m->holder.obj->vf08(1);
-                    }
-                    m->holder.obj = 0;
-                }
+            self->surf = 0;
+        }
+        if (self->textures != 0) {
+            Memory_DeleteArray(self->textures);
+            self->textures = 0;
+        }
+        if (self->palettes != 0) {
+            Memory_DeleteArray(self->palettes);
+            self->palettes = 0;
+        }
+        SurfBlockList *offsets = &self->offsets;
+        if (offsets != 0) {
+            if (offsets != 0) {
+                SurfBlockList_Free(offsets, gSurfOffsetListVtable, gSurfOffsetBlockVtable);
             }
         }
-    }
-}
-extern "C" void *SurfBuilder_Destroy(void *arg0, s32 arg1) {
-    extern void *lbl_80145E80[];
-    if (arg0 != 0) {
-        *(void **)arg0 = lbl_80145E80;
-        VObj8000A240 *o = *(VObj8000A240 **)((u8 *)arg0 + 0x1D8);
-        if (o != 0) {
-            if (o != 0) {
-                o->vf08(1);
+        SurfBlockList *layers = &self->layers;
+        if (layers != 0) {
+            if (layers != 0) {
+                SurfBlockList_Free(layers, gSurfLayerListVtable, gSurfLayerBlockVtable);
             }
-            *(VObj8000A240 **)((u8 *)arg0 + 0x1D8) = 0;
         }
-        if (*(void **)((u8 *)arg0 + 0x1D0) != 0) {
-            Memory_DeleteArray(*(void **)((u8 *)arg0 + 0x1D0));
-            *(void **)((u8 *)arg0 + 0x1D0) = 0;
-        }
-        if (*(void **)((u8 *)arg0 + 0x1D4) != 0) {
-            Memory_DeleteArray(*(void **)((u8 *)arg0 + 0x1D4));
-            *(void **)((u8 *)arg0 + 0x1D4) = 0;
-        }
-        Member879C((Obj8000A240_Cpp *)((u8 *)arg0 + 0x124), lbl_80145EA4, lbl_80145EB0);
-        Member879C((Obj8000A240_Cpp *)((u8 *)arg0 + 4), lbl_80145EBC, lbl_80145EC8);
         if (arg1 > 0) {
-            Memory_Delete(arg0);
+            Memory_Delete(self);
         }
     }
-    return arg0;
+    return self;
 }
-#pragma cplusplus reset
 #pragma pop
 
-extern "C" void SurfBuilder_AddSurf(s32 *arg0, s32 arg1) {
-    s32 *n;
-    if (arg1 != 0) {
-        if (arg0[2] == 0) {
-            ((u8 *)arg0)[0x1CC] = *(u16 *)(arg1 + 0x14) & 1;
+/* adds a picture to the layers; the next one goes in front */
+static inline void SurfBuilder_PushLayer(SurfBuilder *self, PictureData *picture) {
+    SurfBlock *block;
+    if (self->layers.count == 0) {
+        self->onePalette = picture->flags & 1;
+    }
+    ((SurfLayerBlock *)self->layers.first.prev)->items[self->layers.used] = picture;
+    self->layers.count = self->layers.count + 1;
+    self->layers.used = self->layers.used + 1;
+    if ((s32)self->layers.used >= 0x40) {
+        block = (SurfBlock *)Memory_NewInHeap(sizeof(SurfLayerBlock), 1);
+        if (block != NULL) {
+            block->vtbl = gSurfLayerBlockVtable;
+            block->prev = block;
+            block->next = block;
         }
-        ((s32 *)arg0[7])[arg0[4] + 3] = arg1;
-        arg0[2] = arg0[2] + 1;
-        arg0[4] = arg0[4] + 1;
-        if (arg0[4] >= 0x40) {
-            n = (s32 *)Memory_NewInHeap(0x10c, 1);
-            if (n != NULL) {
-                n[0] = (s32)lbl_80145EC8;
-                n[2] = (s32)n;
-                n[1] = (s32)n;
-            }
-            if (n != NULL) {
-                n[2] = arg0[7];
-                n[1] = (s32)(arg0 + 5);
-                ((s32 *)arg0[7])[1] = (s32)n;
-                arg0[7] = (s32)n;
-                arg0[3] = arg0[3] + 1;
-                arg0[4] = 0;
-            }
+        if (block != NULL) {
+            block->prev = self->layers.first.prev;
+            block->next = &self->layers.first;
+            self->layers.first.prev->next = block;
+            self->layers.first.prev = block;
+            self->layers.blockCount = self->layers.blockCount + 1;
+            self->layers.used = 0;
         }
-        ((u8 *)arg0)[0x1CD] = 1;
+    }
+    self->changed = 1;
+}
+/* moves the picture that is going to be added */
+static inline void SurfBuilder_PushOffset(SurfBuilder *self, s16 x, s16 y) {
+    SurfBlock *block;
+    SurfOffset *p = &((SurfOffsetBlock *)self->offsets.first.prev)->items[self->offsets.used];
+    p->layer = self->layers.count;
+    p->x = x;
+    p->y = y;
+    self->offsets.count++;
+    if ((s32)++self->offsets.used >= 0x10) {
+        block = (SurfBlock *)Memory_NewInHeap(sizeof(SurfOffsetBlock), 1);
+        if (block != NULL) {
+            block->vtbl = gSurfOffsetBlockVtable;
+            block->prev = block;
+            block->next = block;
+        }
+        if (block != NULL) {
+            block->prev = self->offsets.first.prev;
+            block->next = &self->offsets.first;
+            self->offsets.first.prev->next = block;
+            self->offsets.first.prev = block;
+            self->offsets.blockCount = self->offsets.blockCount + 1;
+            self->offsets.used = 0;
+        }
     }
 }
 #pragma push
 #pragma always_inline on
-static inline void PushLayer8A8C(s32 *arg0, s32 e) {
-    s32 *n;
-    if (arg0[2] == 0) {
-        ((u8 *)arg0)[0x1CC] = *(u16 *)(e + 0x14) & 1;
-    }
-    ((s32 *)arg0[7])[arg0[4] + 3] = e;
-    arg0[2] = arg0[2] + 1;
-    arg0[4] = arg0[4] + 1;
-    if (arg0[4] >= 0x40) {
-        n = (s32 *)Memory_NewInHeap(0x10c, 1);
-        if (n != NULL) {
-            n[0] = (s32)lbl_80145EC8;
-            n[2] = (s32)n;
-            n[1] = (s32)n;
-        }
-        if (n != NULL) {
-            n[2] = arg0[7];
-            n[1] = (s32)(arg0 + 5);
-            ((s32 *)arg0[7])[1] = (s32)n;
-            arg0[7] = (s32)n;
-            arg0[3] = arg0[3] + 1;
-            arg0[4] = 0;
-        }
-    }
-    ((u8 *)arg0)[0x1CD] = 1;
-}
-static inline void PushOffset8A8C(s32 *arg0, s16 x, s16 y) {
-    s32 *n;
-    Offset80009708 *p = &((NodeB80009708 *)arg0[79])->data[arg0[76]];
-    p->key = arg0[2];
-    p->x = x;
-    p->y = y;
-    arg0[74]++;
-    if (++arg0[76] >= 0x10) {
-        n = (s32 *)Memory_NewInHeap(0x8c, 1);
-        if (n != NULL) {
-            n[0] = (s32)lbl_80145EB0;
-            n[2] = (s32)n;
-            n[1] = (s32)n;
-        }
-        if (n != NULL) {
-            n[2] = arg0[79];
-            n[1] = (s32)(arg0 + 77);
-            ((s32 *)arg0[79])[1] = (s32)n;
-            arg0[79] = (s32)n;
-            arg0[75] = arg0[75] + 1;
-            arg0[76] = 0;
-        }
+extern "C" void SurfBuilder_AddSurf(SurfBuilder *self, PictureData *picture) {
+    if (picture != 0) {
+        SurfBuilder_PushLayer(self, picture);
     }
 }
-#pragma cplusplus on
-extern "C" void SurfBuilder_AddSurfAt(s32 *arg0, void *arg1_, s32 x, s32 y) {
-    s32 arg1 = (s32)arg1_;
-    if (arg1 != 0) {
-        PushOffset8A8C(arg0, x, y);
-        if (arg1 != 0) {
-            PushLayer8A8C(arg0, arg1);
+#pragma pop
+#pragma push
+#pragma always_inline on
+extern "C" void SurfBuilder_AddSurfAt(SurfBuilder *self, void *arg1, s32 x, s32 y) {
+    PictureData *picture = (PictureData *)arg1;
+    if (picture != 0) {
+        SurfBuilder_PushOffset(self, x, y);
+        if (picture != 0) {
+            SurfBuilder_PushLayer(self, picture);
         }
     }
 }
@@ -1130,72 +889,53 @@ extern "C" void SurfBuilder_AddSurfAt(s32 *arg0, void *arg1_, s32 x, s32 y) {
 #pragma pop
 #pragma push
 #pragma always_inline on
-static inline void PushAt8A8C(s32 *arg0, s32 e, s16 x, s16 y) {
-    if (e != 0) {
-        PushOffset8A8C(arg0, x, y);
-        if (e != 0) {
-            PushLayer8A8C(arg0, e);
+static inline void SurfBuilder_PushAt(SurfBuilder *self, PictureData *picture, s16 x, s16 y) {
+    if (picture != 0) {
+        SurfBuilder_PushOffset(self, x, y);
+        if (picture != 0) {
+            SurfBuilder_PushLayer(self, picture);
         }
     }
 }
 #pragma cplusplus on
-extern "C" void SurfBuilder_AddSurfAtPos(s32 *arg0, s32 arg1, s16 *__restrict pos) {
-    PushAt8A8C(arg0, arg1, pos[0], pos[1]);
+extern "C" void SurfBuilder_AddSurfAtPos(SurfBuilder *self, PictureData *picture, s16 *__restrict pos) {
+    SurfBuilder_PushAt(self, picture, pos[0], pos[1]);
 }
 #pragma cplusplus reset
 #pragma pop
 
 #pragma cplusplus on
 extern "C" void *Picture_ResolveData(s32, u32);
-extern "C" void SurfBuilder_AddFromFile(s32 *arg0, s32 file, s32 offset) {
-    s32 *n;
-    s32 e = (s32)Picture_ResolveData(file, (s32)offset);
-    if (e != 0) {
-        if (arg0[2] == 0) {
-            ((u8 *)arg0)[0x1CC] = *(u16 *)(e + 0x14) & 1;
-        }
-        ((s32 *)arg0[7])[arg0[4] + 3] = e;
-        arg0[2] = arg0[2] + 1;
-        if (++arg0[4] >= 0x40) {
-            n = (s32 *)Memory_NewInHeap(0x10c, 1);
-            if (n != NULL) {
-                n[0] = (s32)lbl_80145EC8;
-                n[2] = (s32)n;
-                n[1] = (s32)n;
-            }
-            if (n != NULL) {
-                n[2] = arg0[7];
-                n[1] = (s32)(arg0 + 5);
-                ((s32 *)arg0[7])[1] = (s32)n;
-                arg0[7] = (s32)n;
-                arg0[3] = arg0[3] + 1;
-                arg0[4] = 0;
-            }
-        }
-        ((u8 *)arg0)[0x1CD] = 1;
+#pragma push
+#pragma always_inline on
+extern "C" void SurfBuilder_AddFromFile(SurfBuilder *self, s32 file, s32 offset) {
+    PictureData *picture = (PictureData *)Picture_ResolveData(file, (s32)offset);
+    if (picture != 0) {
+        SurfBuilder_PushLayer(self, picture);
     }
 }
+#pragma pop
 #pragma push
 #pragma always_inline on
 #pragma optimize_for_size off
 #pragma cplusplus on
-extern "C" void SurfBuilder_AddFromFileAt(s32 *arg0, s32 a, s32 b, s16 x, s16 y) {
-    PushAt8A8C(arg0, (s32)Picture_ResolveData(a, (s32)b), x, y);
+extern "C" void SurfBuilder_AddFromFileAt(SurfBuilder *self, s32 file, s32 offset, s16 x, s16 y) {
+    SurfBuilder_PushAt(self, (PictureData *)Picture_ResolveData(file, (s32)offset), x, y);
 }
 #pragma cplusplus reset
 #pragma pop
 #pragma push
 #pragma always_inline on
 #pragma optimize_for_size off
-static inline void PushPosXY8A8C(s32 *arg0, s32 e, s16 *p) {
+static inline void SurfBuilder_PushAtPlace(SurfBuilder *self, PictureData *picture, s16 *place) {
     s16 x, y;
-    y = p[1];
-    x = p[0];
-    PushAt8A8C(arg0, e, x, y);
+    y = place[1];
+    x = place[0];
+    SurfBuilder_PushAt(self, picture, x, y);
 }
 #pragma cplusplus on
-extern "C" void SurfBuilder_AddFromFileAtPlace(s32 *arg0, s32 a, s32 b, s32 c, s32 dd) {
-    PushPosXY8A8C(arg0, (s32)Picture_ResolveData(a, (s32)b), Layout_GetPlace(c, dd));
+extern "C" void SurfBuilder_AddFromFileAtPlace(SurfBuilder *self, s32 file, s32 offset, s32 layoutFile, s32 layoutOffset) {
+    SurfBuilder_PushAtPlace(self, (PictureData *)Picture_ResolveData(file, (s32)offset), Layout_GetPlace(layoutFile, layoutOffset));
 }
 #pragma cplusplus reset
 #pragma pop
@@ -1203,39 +943,15 @@ extern "C" void SurfBuilder_AddFromFileAtPlace(s32 *arg0, s32 a, s32 b, s32 c, s
 #pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void SurfBuilder_AddGroup(s32 *arg0, s32 file, s32 arg2) {
-    s32 *n;
-    u8 *group = (u8 *)PictureGroup_ResolveData(file, arg2);
-    s32 i, offset;
+#pragma always_inline on
+extern "C" void SurfBuilder_AddGroup(SurfBuilder *self, s32 file, s32 offset) {
+    PictureGroupData *group = (PictureGroupData *)PictureGroup_ResolveData(file, offset);
+    s32 i, at;
 
-    for (i = 0, offset = 0; i < group[0xC]; offset += 4, ++i) {
-        s32 e = *(s32 *)(((u8 **)group)[4] + offset);
-        if (e != 0) {
-            if (arg0[2] == 0) {
-                ((u8 *)arg0)[0x1CC] = *(u16 *)(e + 0x14) & 1;
-            }
-            ((s32 *)arg0[7])[arg0[4] + 3] = e;
-            s32 count = arg0[2];
-            s32 used = arg0[4] + 1;
-            arg0[4] = used;
-            arg0[2] = count + 1;
-            if (used >= 0x40) {
-                n = (s32 *)Memory_NewInHeap(0x10C, 1);
-                if (n != NULL) {
-                    n[0] = (s32)lbl_80145EC8;
-                    n[2] = (s32)n;
-                    n[1] = (s32)n;
-                }
-                if (n != NULL) {
-                    n[2] = arg0[7];
-                    n[1] = (s32)(arg0 + 5);
-                    ((s32 *)arg0[7])[1] = (s32)n;
-                    arg0[7] = (s32)n;
-                    arg0[3] = arg0[3] + 1;
-                    arg0[4] = 0;
-                }
-            }
-            ((u8 *)arg0)[0x1CD] = 1;
+    for (i = 0, at = 0; i < group->count; at += sizeof(PictureData *), ++i) {
+        PictureData *picture = *(PictureData **)((u8 *)group->pictures + at);
+        if (picture != 0) {
+            SurfBuilder_PushLayer(self, picture);
         }
     }
 }
@@ -1243,15 +959,15 @@ extern "C" void SurfBuilder_AddGroup(s32 *arg0, s32 file, s32 arg2) {
 #pragma always_inline on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-static inline void PushGroup9360(s32 *arg0, u8 *group, s16 x, s16 y) {
-    s32 offset, i;
-    for (i = 0, offset = 0; i < group[0xC]; offset += 4, ++i) {
-        s32 e = *(s32 *)(((u8 **)group)[4] + offset);
-        PushAt8A8C(arg0, e, x, y);
+static inline void SurfBuilder_PushGroup(SurfBuilder *self, PictureGroupData *group, s16 x, s16 y) {
+    s32 at, i;
+    for (i = 0, at = 0; i < group->count; at += sizeof(PictureData *), ++i) {
+        PictureData *picture = *(PictureData **)((u8 *)group->pictures + at);
+        SurfBuilder_PushAt(self, picture, x, y);
     }
 }
-extern "C" void SurfBuilder_AddGroupAt(s32 *arg0, s32 a, s32 b, s16 x, s16 y) {
-    PushGroup9360(arg0, (u8 *)PictureGroup_ResolveData(a, b), x, y);
+extern "C" void SurfBuilder_AddGroupAt(SurfBuilder *self, s32 file, s32 offset, s16 x, s16 y) {
+    SurfBuilder_PushGroup(self, (PictureGroupData *)PictureGroup_ResolveData(file, offset), x, y);
 }
 #pragma cplusplus reset
 #pragma pop
@@ -1259,21 +975,21 @@ extern "C" void SurfBuilder_AddGroupAt(s32 *arg0, s32 a, s32 b, s16 x, s16 y) {
 #pragma always_inline on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" void SurfBuilder_AddGroupAtPlace(s32 *arg0, s32 a, s32 b, s32 c, s32 dd) {
-    s16 *pos;
+extern "C" void SurfBuilder_AddGroupAtPlace(SurfBuilder *self, s32 file, s32 offset, s32 layoutFile, s32 layoutOffset) {
+    s16 *place;
     s32 i;
-    s32 e;
+    PictureData *picture;
     s16 y;
     s16 x;
-    s32 offset;
-    u8 *group;
-    pos = Layout_GetPlace(c, dd);
-    group = (u8 *)PictureGroup_ResolveData(a, b);
-    y = pos[1];
-    x = pos[0];
-    for (i = 0, offset = 0; i < group[0xC]; offset += 4, ++i) {
-        e = *(s32 *)(((u8 **)group)[4] + offset);
-        PushAt8A8C(arg0, e, x, y);
+    s32 at;
+    PictureGroupData *group;
+    place = Layout_GetPlace(layoutFile, layoutOffset);
+    group = (PictureGroupData *)PictureGroup_ResolveData(file, offset);
+    y = place[1];
+    x = place[0];
+    for (i = 0, at = 0; i < group->count; at += sizeof(PictureData *), ++i) {
+        picture = *(PictureData **)((u8 *)group->pictures + at);
+        SurfBuilder_PushAt(self, picture, x, y);
     }
 }
 #pragma cplusplus reset
@@ -1284,10 +1000,10 @@ extern "C" void SurfBuilder_AddGroupAtPlace(s32 *arg0, s32 a, s32 b, s32 c, s32 
 #pragma optimize_for_size off
 #pragma push
 #pragma function_align 4
-extern "C" void *SurfBuilder_Build(Sprite80009708 *s, s32 useOffset) {
-    Layer80009708 *layer;
-    LayerIt80009708 it;
-    Part80009708 *part;
+extern "C" void *SurfBuilder_Build(SurfBuilder *self, s32 useOffset) {
+    PictureData *layer;
+    SurfLayerIterator it;
+    PicturePart *part;
     u16 total;
     u32 layerNo;
     u32 idx;
@@ -1295,102 +1011,102 @@ extern "C" void *SurfBuilder_Build(Sprite80009708 *s, s32 useOffset) {
     s16 offY;
     s32 k;
 
-    if (s->dirty == 0) {
-        return s->mesh->body;
+    if (self->changed == 0) {
+        return &self->surf->data;
     }
-    s->countA = 0;
-    s->countB = 0;
+    self->textureCount = 0;
+    self->paletteCount = 0;
     {
         s32 n;
-        for (n = 0; n < s->maxIds; n++) {
-            s->idsA[n] = 0;
-            s->idsB[n] = 0;
+        for (n = 0; n < self->maxIds; n++) {
+            self->textures[n] = 0;
+            self->palettes[n] = 0;
         }
     }
     total = 0;
     it.i = 0;
-    it.d = &s->layers;
-    for (; it != LayerIt80009708(&s->layers, s->layers.size); it.i++) {
+    it.d = &self->layers;
+    for (; it != SurfLayerIterator(&self->layers, self->layers.count); it.i++) {
         u32 j;
         s32 n;
-        layer = *LayerAt80009708(it.d, it.i);
-        for (j = 0; j < layer->listA->count; j++) {
+        layer = *SurfLayerList_At(it.d, it.i);
+        for (j = 0; j < layer->textures->count; j++) {
             s32 isNew = 1;
             u32 m;
-            for (m = 0; s->idsA[m] != 0; m++) {
-                if (s->idsA[m] == layer->listA->ids[j]) {
+            for (m = 0; self->textures[m] != 0; m++) {
+                if (self->textures[m] == layer->textures->items[j]) {
                     isNew = 0;
                     break;
                 }
             }
             if (isNew) {
-                s->idsA[s->countA] = layer->listA->ids[j];
-                s->countA++;
+                self->textures[self->textureCount] = layer->textures->items[j];
+                self->textureCount++;
             }
         }
-        for (j = 0; j < layer->listB->count; j++) {
+        for (j = 0; j < layer->palettes->count; j++) {
             s32 isNew = 1;
             u32 m;
-            for (m = 0; s->idsB[m] != 0; m++) {
-                if (s->idsB[m] == layer->listB->ids[j]) {
+            for (m = 0; self->palettes[m] != 0; m++) {
+                if (self->palettes[m] == layer->palettes->items[j]) {
                     isNew = 0;
                     break;
                 }
             }
             if (isNew) {
-                s->idsB[s->countB] = layer->listB->ids[j];
-                s->countB++;
+                self->palettes[self->paletteCount] = layer->palettes->items[j];
+                self->paletteCount++;
             }
         }
-        for (n = 0; n < layer->numParts; n++) {
+        for (n = 0; n < layer->partCount; n++) {
             total++;
         }
     }
-    if (s->mode == 1 && s->countB > 1) {
+    if (self->onePalette == 1 && self->paletteCount > 1) {
         return 0;
     }
     if (total == 0) {
         return 0;
     }
-    if (s->capacity < total) {
-        if (s->mesh != 0) {
-            if (s->mesh != 0) {
-                if (s->mesh != 0) {
-                    ((VObj8000A240 *)s->mesh)->vf08(1);
+    if (self->partCapacity < total) {
+        if (self->surf != 0) {
+            if (self->surf != 0) {
+                if (self->surf != 0) {
+                    ((Deletable *)self->surf)->Delete(1);
                 }
-                s->mesh = 0;
+                self->surf = 0;
             }
         }
-        s->mesh = (Mesh80009708 *)Surf_Create(s->countA, (s32)s->idsA, s->countB, (s32)s->idsB, total);
+        self->surf = (Surf *)Surf_Create(self->textureCount, (s32)self->textures, self->paletteCount, (s32)self->palettes, total);
     } else {
-        Surf_SetTextures((u32 *)s->mesh, s->countA, (u32)s->idsA);
-        Surf_SetPalettes((u32 *)s->mesh, s->countB, (u32)s->idsB);
-        Surf_SetQuadCount((s16 *)s->mesh, total);
+        Surf_SetTextures((u32 *)self->surf, self->textureCount, (u32)self->textures);
+        Surf_SetPalettes((u32 *)self->surf, self->paletteCount, (u32)self->palettes);
+        Surf_SetQuadCount((s16 *)self->surf, total);
     }
-    s->capacity = total;
-    if (s->mode == 1) {
-        Surf_SetFlags((s16 *)s->mesh, 1);
+    self->partCapacity = total;
+    if (self->onePalette == 1) {
+        Surf_SetFlags((s16 *)self->surf, 1);
     }
     it.i = 0;
     layerNo = 0;
     idx = 0;
-    it.d = &s->layers;
-    for (; it != LayerIt80009708(&s->layers, s->layers.size); it.i++, layerNo++) {
-        OffsetIt80009708 ot;
-        OffsetIt80009708 oend;
+    it.d = &self->layers;
+    for (; it != SurfLayerIterator(&self->layers, self->layers.count); it.i++, layerNo++) {
+        SurfOffsetIterator ot;
+        SurfOffsetIterator oend;
         offX = 0;
         offY = 0;
-        ot.d = &s->offsets;
+        ot.d = &self->offsets;
         ot.i = 0;
-        for (; oend.d = &s->offsets, oend.i = s->offsets.size, !(ot == oend); ot.i++) {
-            if (layerNo == OffsetAt80009708(ot.d, ot.i)->key) {
-                offX = OffsetAt80009708(ot.d, ot.i)->x;
-                offY = OffsetAt80009708(ot.d, ot.i)->y;
+        for (; oend.d = &self->offsets, oend.i = self->offsets.count, !(ot == oend); ot.i++) {
+            if (layerNo == SurfOffsetList_At(ot.d, ot.i)->layer) {
+                offX = SurfOffsetList_At(ot.d, ot.i)->x;
+                offY = SurfOffsetList_At(ot.d, ot.i)->y;
                 break;
             }
         }
-        layer = *LayerAt80009708(it.d, it.i);
-        for (k = 0; k < layer->numParts; k++) {
+        layer = *SurfLayerList_At(it.d, it.i);
+        for (k = 0; k < layer->partCount; k++) {
             s16 dx;
             s16 dy;
             s16 x0, y0, x1, y1;
@@ -1399,35 +1115,35 @@ extern "C" void *SurfBuilder_Build(Sprite80009708 *s, s32 useOffset) {
             part = &layer->parts[k];
             dx = useOffset ? (f32)layer->x : 0.0f;
             dy = useOffset ? (f32)layer->y : 0.0f;
-            s->mesh->items[idx].unk0 = part->unk0;
-            left = part->x0;
+            self->surf->parts[idx].flags = part->flags;
+            left = part->left;
             x0 = left + (offX + dx);
-            y0 = part->y0 + (offY + dy);
+            y0 = part->top + (offY + dy);
             if (layer->scaleX == 100) {
-                x1 = part->x1 + (offX + dx);
+                x1 = part->right + (offX + dx);
             } else {
-                x1 = x0 + RoundF80009708(0.01f * (layer->scaleX * (f32)(part->x1 - left)));
+                x1 = x0 + SurfBuilder_Round(0.01f * (layer->scaleX * (f32)(part->right - left)));
             }
             if (layer->scaleY == 100) {
-                y1 = part->y1 + (offY + dy);
+                y1 = part->bottom + (offY + dy);
             } else {
-                y1 = y0 + RoundF80009708(0.01f * (layer->scaleY * (f32)(part->y1 - part->y0)));
+                y1 = y0 + SurfBuilder_Round(0.01f * (layer->scaleY * (f32)(part->bottom - part->top)));
             }
-            Surf_SetQuadRect((Container *)s->mesh, idx, x0, y0, x1, y1);
-            Surf_SetQuadUv(s->mesh, idx, part->unkC, part->unkE, part->unk10, part->unk12);
-            Surf_SetQuadColor(s->mesh, idx, part->unk14, part->unk15, part->unk16, part->unk17);
-            for (m = 0; s->idsA[m] != 0; m++) {
-                if (s->idsA[m] == layer->listA->ids[part->idxA]) {
-                    s->mesh->items[idx].idxA = m;
+            Surf_SetQuadRect(self->surf, idx, x0, y0, x1, y1);
+            Surf_SetQuadUv(self->surf, idx, part->u0, part->v0, part->u1, part->v1);
+            Surf_SetQuadColor(self->surf, idx, part->r, part->g, part->b, part->a);
+            for (m = 0; self->textures[m] != 0; m++) {
+                if (self->textures[m] == layer->textures->items[part->texture]) {
+                    self->surf->parts[idx].texture = m;
                     break;
                 }
             }
-            if (s->mode == 1) {
-                s->mesh->items[idx].idxB = part->idxB;
+            if (self->onePalette == 1) {
+                self->surf->parts[idx].palette = part->palette;
             } else {
-                for (m = 0; s->idsB[m] != 0; m++) {
-                    if (s->idsB[m] == layer->listB->ids[part->idxB]) {
-                        s->mesh->items[idx].idxB = m;
+                for (m = 0; self->palettes[m] != 0; m++) {
+                    if (self->palettes[m] == layer->palettes->items[part->palette]) {
+                        self->surf->parts[idx].palette = m;
                         break;
                     }
                 }
@@ -1435,176 +1151,83 @@ extern "C" void *SurfBuilder_Build(Sprite80009708 *s, s32 useOffset) {
             idx++;
         }
     }
-    {
-        VObj8000A240 *o;
-        ((s32 *)s->layers.head.prev)[1] = 0;
-        o = (VObj8000A240 *)s->layers.head.next;
-        s->layers.head.prev = 0;
-        if (o != 0) {
-            o->vf08(1);
-        }
-        s->layers.head.prev = &s->layers.head;
-        s->layers.head.next = &s->layers.head;
-        s->layers.size = 0;
-        s->layers.nblocks = 1;
-        s->layers.used = 0;
-        ((s32 *)s->offsets.head.prev)[1] = 0;
-        o = (VObj8000A240 *)s->offsets.head.next;
-        s->offsets.head.prev = 0;
-        if (o != 0) {
-            o->vf08(1);
-        }
-        s->offsets.head.prev = &s->offsets.head;
-        s->offsets.head.next = &s->offsets.head;
-        s->offsets.size = 0;
-        s->offsets.nblocks = 1;
-        s->offsets.used = 0;
-        s->mode = 0;
-    }
-    s->dirty = 0;
-    return s->mesh->body;
+    SurfBlockList_Clear(&self->layers);
+    SurfBlockList_Clear(&self->offsets);
+    self->onePalette = 0;
+    self->changed = 0;
+    return &self->surf->data;
 }
 #pragma pop
 #pragma pop
 
 #pragma cplusplus on
+#pragma push
+#pragma always_inline on
 extern "C" void SurfBuilder_Clear(void *arg0) {
-    u8 *p = (u8 *)arg0;
-    VObj8000A240 *o;
-    s32 *q;
-    s32 *r;
-    ((s32 *)*(void **)(p + 0x1C))[1] = 0;
-    o = *(VObj8000A240 **)(p + 0x18);
-    *(void **)(p + 0x1C) = 0;
-    if (o != 0) {
-        o->vf08(1);
-    }
-    q = (s32 *)(p + 0x14);
-    *(s32 **)(p + 0x1C) = q;
-    *(s32 **)(p + 0x18) = q;
-    *(s32 *)(p + 0x8) = 0;
-    *(s32 *)(p + 0xC) = 1;
-    *(s32 *)(p + 0x10) = 0;
-    ((s32 *)*(void **)(p + 0x13C))[1] = 0;
-    o = *(VObj8000A240 **)(p + 0x138);
-    *(void **)(p + 0x13C) = 0;
-    if (o != 0) {
-        o->vf08(1);
-    }
-    r = (s32 *)(p + 0x134);
-    *(s32 **)(p + 0x13C) = r;
-    *(s32 **)(p + 0x138) = r;
-    *(s32 *)(p + 0x128) = 0;
-    *(s32 *)(p + 0x12C) = 1;
-    *(s32 *)(p + 0x130) = 0;
-    *(u8 *)(p + 0x1CC) = 0;
+    SurfBuilder *self = (SurfBuilder *)arg0;
+    SurfBlockList_Clear(&self->layers);
+    SurfBlockList_Clear(&self->offsets);
+    self->onePalette = 0;
 }
+#pragma pop
 #pragma cplusplus reset
 
 #pragma pop
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-extern "C" Obj8000A240_Cpp *fn_8000A240(Obj8000A240_Cpp *arg0, s32 arg1) {
-    if (arg0 != 0) {
-        arg0->vtbl = lbl_80145EA4;
-        arg0->link->unk4 = 0;
-        arg0->link = 0;
-        if (arg0->holder.obj != 0) {
-            arg0->holder.obj->vf08(1);
-        }
-        Holder8000A240_Cpp *h = &arg0->holder;
-        arg0->unk4 = 0;
-        arg0->unk8 = 1;
-        arg0->unkC = 0;
-        h->obj = 0;
-        arg0->link = 0;
-        if (h != 0) {
-            arg0->holder.vtbl = lbl_80145EB0;
-            if (arg0->holder.obj != 0) {
-                if (arg0->holder.obj != 0) {
-                    arg0->holder.obj->vf08(1);
-                }
-                arg0->holder.obj = 0;
-            }
-        }
-        if (arg1 > 0) {
-            Memory_Delete(arg0);
-        }
-    }
-    return arg0;
-}
-
-extern "C" Obj8000A240_Cpp *fn_8000A32C(Obj8000A240_Cpp *arg0, s32 arg1) {
-    if (arg0 != 0) {
-        arg0->vtbl = lbl_80145EBC;
-        arg0->link->unk4 = 0;
-        arg0->link = 0;
-        if (arg0->holder.obj != 0) {
-            arg0->holder.obj->vf08(1);
-        }
-        Holder8000A240_Cpp *h = &arg0->holder;
-        arg0->unk4 = 0;
-        arg0->unk8 = 1;
-        arg0->unkC = 0;
-        h->obj = 0;
-        arg0->link = 0;
-        if (h != 0) {
-            arg0->holder.vtbl = lbl_80145EC8;
-            if (arg0->holder.obj != 0) {
-                if (arg0->holder.obj != 0) {
-                    arg0->holder.obj->vf08(1);
-                }
-                arg0->holder.obj = 0;
-            }
-        }
-        if (arg1 > 0) {
-            Memory_Delete(arg0);
-        }
-    }
-    return arg0;
-}
-
-#pragma cplusplus reset
 #pragma cplusplus on
-class VObj8000A418 {
-public:
-    virtual void vf08(s32);
-};
-extern "C" void *fn_8000A418(void *arg0, s32 arg1) {
-    if (arg0 != 0) {
-        VObj8000A418 *obj = *(VObj8000A418 **)((char *)arg0 + 4);
-        *(void **)arg0 = lbl_80145EC8;
-        if (obj != 0) {
-            if (obj != 0) {
-                obj->vf08(1);
-            }
-            *(VObj8000A418 **)((char *)arg0 + 4) = 0;
+#pragma push
+#pragma always_inline on
+extern "C" SurfOffsetList *SurfOffsetList_Destroy(SurfOffsetList *self, s32 flag) {
+    if (self != 0) {
+        SurfBlockList_Free(&self->list, gSurfOffsetListVtable, gSurfOffsetBlockVtable);
+        if (flag > 0) {
+            Memory_Delete(self);
         }
-        if (arg1 > 0) Memory_Delete(arg0);
     }
-    return arg0;
+    return self;
 }
-#pragma cplusplus reset
 
-#pragma cplusplus on
-class VObj8000A4A4 {
-public:
-    virtual void vf08(s32);
-};
-extern "C" void *fn_8000A4A4(void *arg0, s32 arg1) {
-    if (arg0 != 0) {
-        VObj8000A4A4 *obj = *(VObj8000A4A4 **)((char *)arg0 + 4);
-        *(void **)arg0 = lbl_80145EB0;
-        if (obj != 0) {
-            if (obj != 0) {
-                obj->vf08(1);
-            }
-            *(VObj8000A4A4 **)((char *)arg0 + 4) = 0;
+extern "C" SurfLayerList *SurfLayerList_Destroy(SurfLayerList *self, s32 flag) {
+    if (self != 0) {
+        SurfBlockList_Free(&self->list, gSurfLayerListVtable, gSurfLayerBlockVtable);
+        if (flag > 0) {
+            Memory_Delete(self);
         }
-        if (arg1 > 0) Memory_Delete(arg0);
     }
-    return arg0;
+    return self;
+}
+#pragma pop
+
+extern "C" void *SurfLayerBlock_Destroy(SurfLayerBlock *self, s32 arg1) {
+    if (self != 0) {
+        Deletable *next = (Deletable *)self->block.next;
+        self->block.vtbl = gSurfLayerBlockVtable;
+        if (next != 0) {
+            if (next != 0) {
+                next->Delete(1);
+            }
+            self->block.next = 0;
+        }
+        if (arg1 > 0) Memory_Delete(self);
+    }
+    return self;
+}
+
+extern "C" void *SurfOffsetBlock_Destroy(SurfOffsetBlock *self, s32 arg1) {
+    if (self != 0) {
+        Deletable *next = (Deletable *)self->block.next;
+        self->block.vtbl = gSurfOffsetBlockVtable;
+        if (next != 0) {
+            if (next != 0) {
+                next->Delete(1);
+            }
+            self->block.next = 0;
+        }
+        if (arg1 > 0) Memory_Delete(self);
+    }
+    return self;
 }
 #pragma cplusplus reset
 
@@ -1612,7 +1235,7 @@ extern "C" void *fn_8000A4A4(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 s32 Surf_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 result = (s32)Memory_NewInHeap(0x58, 1);
-    if (result != 0) result = (s32)Surf_Init((Surf8000A594 *)result, arg0, arg1, arg2, arg3, arg4);
+    if (result != 0) result = (s32)Surf_Init((Surf *)result, arg0, arg1, arg2, arg3, arg4);
     return result;
 }
 #pragma pop
@@ -1622,10 +1245,6 @@ s32 Surf_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma opt_common_subs off
 #pragma dont_inline off
 #pragma pop
-
-void Surf_SetQuadCount(s16 *p, MeshCount80009708 value);
-void Surf_SetQuadRect(Container *p, u32 index, s16 a, s16 b, s16 c, s16 d);
-
 
 #pragma push
 #pragma ppc_iro_level 0
@@ -1640,43 +1259,47 @@ void *memcpy(void *, const void *, u32);
 #pragma cplusplus reset
 #pragma pop
 
-/* {key, value} lookup tables for KeyTable_Find, ended by a key of -1 */
-extern u8 lbl_8012DDA0[32];
-extern u8 lbl_8012DDC0[32768];
-void *lbl_8012DD60[10] = { (void *)0x00800200, (void *)8, lbl_8012DDC0, 0, 0, (void *)1, (void *)1, 0, 0, 0 };
-void *lbl_8012DD88[6] = { (void *)0x00100000, (void *)2, lbl_8012DDA0, 0, 0, 0 };
-u8 lbl_8012DDA0[32] = { 0xD4, 0x43, 0xDD, 0x29, 0xF7, 0x18, 0xFF, 0xFF };
-u8 lbl_8012DDC0[32768] = {
-#include "assets/lbl_8012DDC0.inc"
-};
-extern u8 lbl_80135E00[32];
-extern u8 lbl_80135E20[32768];
-void *lbl_80135DC0[10] = { (void *)0x00800200, (void *)8, lbl_80135E20, 0, 0, (void *)1, (void *)1, 0, 0, 0 };
-void *lbl_80135DE8[6] = { (void *)0x00100000, (void *)2, lbl_80135E00, 0, 0, 0 };
-u8 lbl_80135E00[32] = { 0xD4, 0x43, 0xDD, 0x29, 0xF7, 0x18, 0xFF, 0xFF };
-u8 lbl_80135E20[32768] = {
-#include "assets/lbl_80135E20.inc"
-};
-extern u8 lbl_8013DE60[32];
-extern u8 lbl_8013DE80[32768];
-void *lbl_8013DE20[10] = { (void *)0x00800200, (void *)8, lbl_8013DE80, 0, 0, (void *)1, (void *)1, 0, 0, 0 };
-void *lbl_8013DE48[6] = { (void *)0x00100000, (void *)2, lbl_8013DE60, 0, 0, 0 };
-u8 lbl_8013DE60[32] = { 0xD4, 0x43, 0xDD, 0x29, 0xF7, 0x18, 0xFF, 0xFF };
-u8 lbl_8013DE80[32768] = {
-#include "assets/lbl_8013DE80.inc"
-};
-void *lbl_80145E80[3] = { 0, 0, (void *)SurfBuilder_Destroy };
-void *lbl_80145E8C[3] = { 0, 0, (void *)fn_800086AC };
-void *lbl_80145E98[3] = { 0, 0, (void *)fn_800085BC };
-void *lbl_80145EA4[3] = { 0, 0, (void *)fn_8000A240 };
-void *lbl_80145EB0[3] = { 0, 0, (void *)fn_8000A4A4 };
-void *lbl_80145EBC[3] = { 0, 0, (void *)fn_8000A32C };
-void *lbl_80145EC8[4] = { 0, 0, (void *)fn_8000A418, 0 };
-/* fixes the file offsets and coded constants of a material block just after loading it */
+/* The pictures of DiscErrorScreen, one for each message: 512 x 128, in 16 colours. */
+typedef struct MessageTexture { TextureImage texture; u32 pad24; } MessageTexture;
+typedef struct MessagePalette { PaletteData palette; u32 pad10[2]; } MessagePalette;
 
-/* reads the display list of a mesh and notes, for every vertex number, which bone matrix it uses */
-
-Entry80233B80 gDiscRequests[0x20];
+/* fatal error */
+extern u8 gDiscFatalColors[32];
+extern u8 gDiscFatalPixels[32768];
+MessageTexture gDiscFatalTexture = { { 128, 512, 8, gDiscFatalPixels, 0, 0, 1, 1 } };
+MessagePalette gDiscFatalPalette = { { 16, 0, 2, gDiscFatalColors, 0 } };
+u8 gDiscFatalColors[32] = { 0xD4, 0x43, 0xDD, 0x29, 0xF7, 0x18, 0xFF, 0xFF };
+u8 gDiscFatalPixels[32768] = {
+#include "assets/gDiscFatalPixels.inc"
+};
+/* no disc, or not the one of the game */
+extern u8 gInsertDiscColors[32];
+extern u8 gInsertDiscPixels[32768];
+MessageTexture gInsertDiscTexture = { { 128, 512, 8, gInsertDiscPixels, 0, 0, 1, 1 } };
+MessagePalette gInsertDiscPalette = { { 16, 0, 2, gInsertDiscColors, 0 } };
+u8 gInsertDiscColors[32] = { 0xD4, 0x43, 0xDD, 0x29, 0xF7, 0x18, 0xFF, 0xFF };
+u8 gInsertDiscPixels[32768] = {
+#include "assets/gInsertDiscPixels.inc"
+};
+/* the disc could not be read */
+extern u8 gDiscRetryColors[32];
+extern u8 gDiscRetryPixels[32768];
+MessageTexture gDiscRetryTexture = { { 128, 512, 8, gDiscRetryPixels, 0, 0, 1, 1 } };
+MessagePalette gDiscRetryPalette = { { 16, 0, 2, gDiscRetryColors, 0 } };
+u8 gDiscRetryColors[32] = { 0xD4, 0x43, 0xDD, 0x29, 0xF7, 0x18, 0xFF, 0xFF };
+u8 gDiscRetryPixels[32768] = {
+#include "assets/gDiscRetryPixels.inc"
+};
+void *gSurfBuilderVtable[3] = { 0, 0, (void *)SurfBuilder_Destroy };
+void *gSurfOffsetQueueVtable[3] = { 0, 0, (void *)SurfOffsetQueue_Destroy };
+void *gSurfLayerQueueVtable[3] = { 0, 0, (void *)SurfLayerQueue_Destroy };
+void *gSurfOffsetListVtable[3] = { 0, 0, (void *)SurfOffsetList_Destroy };
+void *gSurfOffsetBlockVtable[3] = { 0, 0, (void *)SurfOffsetBlock_Destroy };
+void *gSurfLayerListVtable[3] = { 0, 0, (void *)SurfLayerList_Destroy };
+void *gSurfLayerBlockVtable[4] = { 0, 0, (void *)SurfLayerBlock_Destroy, 0 };
+/* the compiler lays these out in the opposite order in C++ mode */
+#pragma cplusplus off
+DiscRequest gDiscRequests[0x20];
 
 s32 gDiscReadResult;
 s32 gDiscReadDone;
@@ -1684,7 +1307,7 @@ s32 gDiscQueue;
 u8 gDiscQueueReady;
 volatile s32 lbl_8031AA5C;
 volatile s32 gDiscQueueFlags;
-s32 lbl_8031AA54;
+s32 gDiscQueueUpdateResult;
 s32 lbl_8031AA50;
 volatile s32 gDiscLastRequestId;
 volatile s32 gDiscQueueCurrent;

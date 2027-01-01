@@ -6,20 +6,19 @@
 
 void CaptureTexture_SetSize(CaptureTexture *, s32, s32);
 
-extern void *lbl_80146860[];
-extern void *lbl_80145FF0[];
-extern void *lbl_80146008[];
+extern void *gTextureReplaceVtable[];
+extern void *gTextureSetHookVtable[];
+extern void *gTextureHookVtable[];
 
 
-
-extern void *lbl_80146848[];
+extern void *gCaptureTextureVtable[];
 void *memset(void *, int, u32);
 
 void *CaptureTexture_Init(CaptureTexture *arg0) {
     arg0->hook.next = 0;
     arg0->hook.prevLink = 0;
     arg0->hook.set = 0;
-    arg0->hook.vtbl = lbl_80146848;
+    arg0->hook.vtbl = gCaptureTextureVtable;
     arg0->moment = 0;
     arg0->srcX = 0;
     arg0->srcY = 0;
@@ -41,7 +40,7 @@ void *CaptureTexture_Destroy(CaptureTexture *arg0, s32 arg1) {
     TextureSetHook **prev;
     if (arg0 != NULL) {
         value = arg0->pixels;
-        arg0->hook.vtbl = lbl_80146848;
+        arg0->hook.vtbl = gCaptureTextureVtable;
         if (value != 0) {
             Memory_Free(value);
             arg0->pixels = 0;
@@ -49,14 +48,14 @@ void *CaptureTexture_Destroy(CaptureTexture *arg0, s32 arg1) {
         arg0->pixelsSize = 0;
         if (arg0 != NULL) {
             value = arg0->hook.set;
-            arg0->hook.vtbl = lbl_80145FF0;
+            arg0->hook.vtbl = gTextureSetHookVtable;
             if (value != 0) {
                 TextureSet_RemoveHook(value, arg0);
             }
             if (arg0 != NULL) {
                 prev = arg0->hook.prevLink;
                 next = arg0->hook.next;
-                arg0->hook.vtbl = lbl_80146008;
+                arg0->hook.vtbl = gTextureHookVtable;
                 arg0->hook.prevLink = NULL;
                 arg0->hook.next = NULL;
                 if (prev != NULL) *prev = next;
@@ -165,7 +164,7 @@ void TextureReplace_Init(TextureReplace *arg0) {
     arg0->hook.next = 0;
     arg0->hook.prevLink = 0;
     arg0->hook.set = 0;
-    arg0->hook.vtbl = lbl_80146860;
+    arg0->hook.vtbl = gTextureReplaceVtable;
     arg0->source = 0;
     arg0->target = 0;
 }
@@ -178,12 +177,12 @@ void *TextureReplace_Destroy(TextureReplace *arg0, s32 arg1) {
     if (arg0 != NULL) {
         if (arg0 != NULL) {
             value = arg0->hook.set;
-            arg0->hook.vtbl = lbl_80145FF0;
+            arg0->hook.vtbl = gTextureSetHookVtable;
             if (value != 0) { TextureSet_RemoveHook(value, arg0); }
             if (arg0 != NULL) {
                 prev = arg0->hook.prevLink;
                 next = arg0->hook.next;
-                arg0->hook.vtbl = lbl_80146008;
+                arg0->hook.vtbl = gTextureHookVtable;
                 arg0->hook.prevLink = NULL;
                 arg0->hook.next = NULL;
                 if (prev != NULL) { *prev = next; }
@@ -233,12 +232,10 @@ void TextureReplace_Apply(TextureReplace *arg0, void **images, void **palettes) 
 #pragma pop
 
 
-
-
 #pragma push
 #pragma cplusplus on
-void *lbl_80146848[6] = { 0, 0, (void *)CaptureTexture_Destroy, (void *)CaptureTexture_EditLists, (void *)CaptureTexture_AfterLoad, (void *)CaptureTexture_AfterDraw };
-void *lbl_80146860[6] = { 0, 0, (void *)TextureReplace_Destroy, (void *)TextureReplace_Apply, (void *)TextureSetHook_AfterLoad, (void *)TextureSetHook_AfterDraw };
+void *gCaptureTextureVtable[6] = { 0, 0, (void *)CaptureTexture_Destroy, (void *)CaptureTexture_EditLists, (void *)CaptureTexture_AfterLoad, (void *)CaptureTexture_AfterDraw };
+void *gTextureReplaceVtable[6] = { 0, 0, (void *)TextureReplace_Destroy, (void *)TextureReplace_Apply, (void *)TextureSetHook_AfterLoad, (void *)TextureSetHook_AfterDraw };
 
 #pragma cplusplus reset
 #pragma pop

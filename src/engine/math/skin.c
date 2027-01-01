@@ -10,33 +10,6 @@
 #include "engine/memory.h"
 
 
-#pragma push
-#pragma cplusplus on
-#pragma opt_optimizecontrolflow off
-
-
-extern "C" {
-}
-
-static inline s32 Full_80055928(const u8 *r) { s32 full = 1; if (*(s32 *)(r + 0x1E40) != 1 && *(s32 *)(r + 0x1E2C) != 2) full = 0; return full; }
-#define IsFullHeight_80055928() Full_80055928(gGraphics)
-
-#pragma cplusplus off
-#pragma pop
-
-#pragma fp_contract off
-#pragma fp_contract reset
-
-#pragma fp_contract off
-#pragma fp_contract reset
-#pragma push
-#pragma cplusplus on
-
-extern "C" {
-}
-
-#pragma pop
-
 extern void AnimKeys_FindScaledPair(void *arg0, s32 *arg1, s32 user, f32 t);
 extern s32 AnimTrack2C_Destroy(s32 arg0, s32 arg1);
 extern s32 AnimTrack14_Destroy(s32 arg0, s32 arg1);
@@ -56,11 +29,11 @@ extern s32 Skin_Destroy(s32 arg0, s32 arg1);
 #pragma dont_inline reset
 
 void AnimKeys_ReadScaled(s32 arg0, s32 arg1, s32 arg2, f32 *arg3, f32 *arg4, f32 scale) {
-    extern void (*lbl_8031AEA0)(s32, s32, s32, s16 *, s16 *);
+    extern void (*gAnimKeysReadRaw)(s32, s32, s32, s16 *, s16 *);
     s16 x;
     s16 y;
 
-    lbl_8031AEA0(arg0, arg1, arg2, &x, &y);
+    gAnimKeysReadRaw(arg0, arg1, arg2, &x, &y);
     *arg3 = (f32)x * scale;
     *arg4 = (f32)y * scale;
 }
@@ -87,29 +60,16 @@ void AnimKeys_ReadColors(s32 data, s32 key0, s32 key1, u8 *color0, u8 *color1) {
     color1[2] = src1[2];
     color1[3] = src1[3];
 }
-typedef struct {
-    u32 flags;
-    s32 frames;
-    u32 perBlock;
-    s32 *blocks;
-} Anim80056E64;
-typedef struct {
-    s32 frame0;
-    s32 frame1;
-    void *data;
-    f32 rate;
-    s32 user;
-} Key80056E64;
 /* Picks the two keys around time t and how far t is between them; tracks with flag 0x100 are split in blocks. */
 void AnimKeys_FindPair(void *arg0, s32 *arg1, s32 user, f32 t) {
-    Key80056E64 *out = (Key80056E64 *)arg0;
-    Anim80056E64 *anim = (Anim80056E64 *)arg1;
+    AnimTrack *out = (AnimTrack *)arg0;
+    AnimTrackData *anim = (AnimTrackData *)arg1;
     s32 i;
 
     if (anim->flags & 0x100) {
-        s32 per = anim->perBlock;
+        s32 per = anim->blockFrames;
         s32 block = (s32)t / per;
-        out->data = (void *)anim->blocks[block];
+        out->data = ((void **)anim->items)[block];
         i = block * per;
         t -= (u32)i;
         out->user = user;
@@ -142,10 +102,10 @@ void AnimKeys_FindScaledPair(void *arg0, s32 *arg1, s32 user, f32 t) {
 }
 
 void AnimChannels_Create(AnimChannels *arg0) {
-    extern void *lbl_80156958[];
-    extern void *lbl_80156970[];
-    extern void *lbl_80156988[];
-    extern void *lbl_801569A0[];
+    extern void *gAnimTrack18Vtable[];
+    extern void *gAnimTrack30Vtable[];
+    extern void *gAnimTrack14Vtable[];
+    extern void *gAnimTrack2CVtable[];
     arg0->tracks[0].key.flags = 0;
     arg0->tracks[0].unk2C[2] = 0.0f;
     arg0->tracks[0].unk2C[1] = 0.0f;
@@ -153,7 +113,7 @@ void AnimChannels_Create(AnimChannels *arg0) {
     arg0->tracks[0].unk38[2] = 1.0f;
     arg0->tracks[0].unk38[1] = 1.0f;
     arg0->tracks[0].unk38[0] = 1.0f;
-    arg0->tracks[0].vtbl = lbl_801569A0;
+    arg0->tracks[0].vtbl = gAnimTrack2CVtable;
     arg0->tracks[1].key.flags = 0;
     arg0->tracks[1].unk2C[2] = 0.0f;
     arg0->tracks[1].unk2C[1] = 0.0f;
@@ -161,7 +121,7 @@ void AnimChannels_Create(AnimChannels *arg0) {
     arg0->tracks[1].unk38[2] = 1.0f;
     arg0->tracks[1].unk38[1] = 1.0f;
     arg0->tracks[1].unk38[0] = 1.0f;
-    arg0->tracks[1].vtbl = lbl_80156988;
+    arg0->tracks[1].vtbl = gAnimTrack14Vtable;
     arg0->tracks[2].key.flags = 0;
     arg0->tracks[2].unk2C[2] = 0.0f;
     arg0->tracks[2].unk2C[1] = 0.0f;
@@ -169,7 +129,7 @@ void AnimChannels_Create(AnimChannels *arg0) {
     arg0->tracks[2].unk38[2] = 1.0f;
     arg0->tracks[2].unk38[1] = 1.0f;
     arg0->tracks[2].unk38[0] = 1.0f;
-    arg0->tracks[2].vtbl = lbl_80156970;
+    arg0->tracks[2].vtbl = gAnimTrack30Vtable;
     arg0->tracks[3].key.flags = 0;
     arg0->tracks[3].unk2C[2] = 0.0f;
     arg0->tracks[3].unk2C[1] = 0.0f;
@@ -177,7 +137,7 @@ void AnimChannels_Create(AnimChannels *arg0) {
     arg0->tracks[3].unk38[2] = 1.0f;
     arg0->tracks[3].unk38[1] = 1.0f;
     arg0->tracks[3].unk38[0] = 1.0f;
-    arg0->tracks[3].vtbl = lbl_80156958;
+    arg0->tracks[3].vtbl = gAnimTrack18Vtable;
     arg0->unk144 = 0.0f;
     arg0->unk148 = 0;
     arg0->unk14C = 0;
@@ -214,7 +174,7 @@ s32 AnimTrack18_Destroy(s32 arg0, s32 arg1) {
 s32 AnimChannels_Destroy(s32 arg0, s32 arg1) {
     void fn_8005B294(s32, s32);
     if (arg0 != 0) {
-        s32 *p = (s32 *)(arg0 + 0x14C);
+        s32 *p = &((AnimChannels *)arg0)->unk14C;
         if (*p != 0) {
             fn_8005B294(*p, 1);
             *p = 0;
@@ -229,31 +189,31 @@ s32 AnimChannels_Destroy(s32 arg0, s32 arg1) {
 s32 SkinBase_Destroy(s32 arg0, s32 arg1) {
     void __destroy_arr(s32, s32 (*)(s32, s32), s32, s32);
     if (arg0 != 0) {
-        __destroy_arr(arg0 + 0x50, AnimChannels_Destroy, 0x150, 2);
+        __destroy_arr((s32)((Skin *)arg0)->channels, AnimChannels_Destroy, sizeof(AnimChannels), 2);
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
 }
 /* one influence of a vertex group: bone and weight in percent (negative in the last one) */
-typedef struct Influence_80057274 {
+typedef struct Influence {
     s8 bone;
     s8 weight;
-} Influence_80057274;
+} Influence;
 
 
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
 #pragma opt_lifetimes on
-static inline f64 Fabs_80057274(f64 v) { return __fabs(v); }
-static inline f32 Abs_80057274(f32 v) { return (f32)Fabs_80057274(v); }
-static inline void MtxScale_80057274(f32 *dst, const f32 *src, f32 scale) {
+static inline f64 Abs64(f64 v) { return __fabs(v); }
+static inline f32 Abs32(f32 v) { return (f32)Abs64(v); }
+static inline void Mtx_PutScaled(f32 *dst, const f32 *src, f32 scale) {
     s32 i;
     for (i = 0; i < 12; i++) {
         *dst++ = *src++ * scale;
     }
 }
-static inline void MtxAddScaled_80057274(f32 *dst, const f32 *src, f32 scale) {
+static inline void Mtx_AddScaled(f32 *dst, const f32 *src, f32 scale) {
     f32 *d = dst;
     s32 i = 12;
     while (i-- != 0) {
@@ -264,23 +224,23 @@ static inline void MtxAddScaled_80057274(f32 *dst, const f32 *src, f32 scale) {
 /* mixes the matrices of several bones into matrix `index`; returns the influences that follow */
 s32 Skin_BlendMatrix(void *self, s32 data, s32 index) {
     Skin *skin = (Skin *)self;
-    const Influence_80057274 *influence = (const Influence_80057274 *)data;
+    const Influence *influence = (const Influence *)data;
 f32 *out; f32 weight; f32 rest;
     out = skin->matrices[index][0];
     {
     const f32 *src = skin->matrices[influence->bone][0];
     weight = influence->weight;
     influence++;
-    rest = 100.0f; rest -= Abs_80057274(weight);
-    MtxScale_80057274(out, src, 0.01f * Abs_80057274(weight));
+    rest = 100.0f; rest -= Abs32(weight);
+    Mtx_PutScaled(out, src, 0.01f * Abs32(weight));
     }
     while (weight >= 0.0f) {
         f32 a; s32 bone = influence->bone;
         weight = influence->weight;
         influence++;
-        a = Abs_80057274(weight);
+        a = Abs32(weight);
         rest -= a;
-        MtxAddScaled_80057274(out, skin->matrices[bone][0], 0.01f * a);
+        Mtx_AddScaled(out, skin->matrices[bone][0], 0.01f * a);
     }
     rest *= 0.01f;
     out[0] += rest;
@@ -289,28 +249,13 @@ f32 *out; f32 weight; f32 rest;
     return (s32)influence;
 }
 #pragma pop
-/* one influence of a vertex group: bone and weight in percent (negative in the last one) */
-typedef struct Influence_80057468 {
-    s8 bone;
-    s8 weight;
-} Influence_80057468;
-
-
 void Mtx_Concat(f32 *, f32 (*)[4], f32 *);
 
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
 #pragma opt_lifetimes on
-static inline f64 Fabs_80057468(f64 v) { return __fabs(v); }
-static inline f32 Abs_80057468(f32 v) { return (f32)Fabs_80057468(v); }
-static inline void MtxScale_80057468(f32 *dst, const f32 *src, f32 scale) {
-    s32 i;
-    for (i = 0; i < 12; i++) {
-        *dst++ = *src++ * scale;
-    }
-}
-static inline void MtxAddScaled_80057468(f32 *dst, const f32 *src, f32 scale) {
+static inline void Mtx_AddScaledRest(f32 *dst, const f32 *src, f32 scale) {
     const f32 *s = src;
     f32 *d = dst;
     s32 i = 12;
@@ -326,22 +271,22 @@ s32 Skin_BlendRestMatrix(void *self, s32 data, s32 index) {
     
 { f32 a; s8 bone;
 out = &skin->matrices[index][0][0];
-bone = ((const Influence_80057468 *)data)->bone;
-weight = ((const Influence_80057468 *)data)->weight;
-data += sizeof(Influence_80057468);
-a = Abs_80057468(weight); rest = 100.0f; rest -= a;
+bone = ((const Influence *)data)->bone;
+weight = ((const Influence *)data)->weight;
+data += sizeof(Influence);
+a = Abs32(weight); rest = 100.0f; rest -= a;
 Mtx_Concat(&product[0][0], skin->matrices[bone], &skin->rest[bone][0][0]);
-MtxScale_80057468(out, &product[0][0], 0.01f * a);
+Mtx_PutScaled(out, &product[0][0], 0.01f * a);
 }
     while (weight >= 0.0f) {
                 f32 a;
-        s32 bone = ((const Influence_80057468 *)data)->bone;
-        weight = ((const Influence_80057468 *)data)->weight;
-        data += sizeof(Influence_80057468);
-        a = Abs_80057468(weight);
+        s32 bone = ((const Influence *)data)->bone;
+        weight = ((const Influence *)data)->weight;
+        data += sizeof(Influence);
+        a = Abs32(weight);
         rest -= a;
         Mtx_Concat(&product[0][0], skin->matrices[bone], &skin->rest[bone][0][0]);
-        MtxAddScaled_80057468(out, &product[0][0], 0.01f * a);
+        Mtx_AddScaledRest(out, &product[0][0], 0.01f * a);
     }
     rest *= 0.01f;
     out[0] += rest;
@@ -370,11 +315,11 @@ void Skin_BlendMatrices(Skin *arg0) {
     }
     arg0->flags &= 0x7FFFFFFF;
 }
-static inline void Ctor577B8(AnimChannels *p) {
-    extern void *lbl_80156958[];
-    extern void *lbl_80156970[];
-    extern void *lbl_80156988[];
-    extern void *lbl_801569A0[];
+static inline void AnimChannels_Construct(AnimChannels *p) {
+    extern void *gAnimTrack18Vtable[];
+    extern void *gAnimTrack30Vtable[];
+    extern void *gAnimTrack14Vtable[];
+    extern void *gAnimTrack2CVtable[];
     p->tracks[0].key.flags = 0;
     p->tracks[0].unk2C[2] = 0.0f;
     p->tracks[0].unk2C[1] = 0.0f;
@@ -382,7 +327,7 @@ static inline void Ctor577B8(AnimChannels *p) {
     p->tracks[0].unk38[2] = 1.0f;
     p->tracks[0].unk38[1] = 1.0f;
     p->tracks[0].unk38[0] = 1.0f;
-    p->tracks[0].vtbl = lbl_801569A0;
+    p->tracks[0].vtbl = gAnimTrack2CVtable;
     p->tracks[1].key.flags = 0;
     p->tracks[1].unk2C[2] = 0.0f;
     p->tracks[1].unk2C[1] = 0.0f;
@@ -390,7 +335,7 @@ static inline void Ctor577B8(AnimChannels *p) {
     p->tracks[1].unk38[2] = 1.0f;
     p->tracks[1].unk38[1] = 1.0f;
     p->tracks[1].unk38[0] = 1.0f;
-    p->tracks[1].vtbl = lbl_80156988;
+    p->tracks[1].vtbl = gAnimTrack14Vtable;
     p->tracks[2].key.flags = 0;
     p->tracks[2].unk2C[2] = 0.0f;
     p->tracks[2].unk2C[1] = 0.0f;
@@ -398,7 +343,7 @@ static inline void Ctor577B8(AnimChannels *p) {
     p->tracks[2].unk38[2] = 1.0f;
     p->tracks[2].unk38[1] = 1.0f;
     p->tracks[2].unk38[0] = 1.0f;
-    p->tracks[2].vtbl = lbl_80156970;
+    p->tracks[2].vtbl = gAnimTrack30Vtable;
     p->tracks[3].key.flags = 0;
     p->tracks[3].unk2C[2] = 0.0f;
     p->tracks[3].unk2C[1] = 0.0f;
@@ -406,7 +351,7 @@ static inline void Ctor577B8(AnimChannels *p) {
     p->tracks[3].unk38[2] = 1.0f;
     p->tracks[3].unk38[1] = 1.0f;
     p->tracks[3].unk38[0] = 1.0f;
-    p->tracks[3].vtbl = lbl_80156958;
+    p->tracks[3].vtbl = gAnimTrack18Vtable;
     p->unk144 = 0.0f;
     p->unk148 = 0;
     p->unk14C = 0;
@@ -415,26 +360,26 @@ void *gSkinSharedMatrix;
 void *gSkin;
 void *Skin_Get(void) {
     void __construct_array(void *, void (*)(AnimChannels *), s32 (*)(s32, s32), s32, s32);
-    extern void *lbl_8015694C[];
-    extern void *lbl_80156940[];
+    extern void *gSkinBaseVtable[];
+    extern void *gSkinVtable[];
     extern s8 lbl_8031AEAC;
-    extern u32 lbl_802B5740[];
+    extern u32 gSkinIdentityMatrix[];
     Skin *o;
 
     if (gSkin == NULL) {
         o = (Skin *)Memory_New(sizeof(Skin));
         if (o != NULL) {
-            o->vtbl = lbl_8015694C;
+            o->vtbl = gSkinBaseVtable;
             __construct_array(o->channels, AnimChannels_Create, AnimChannels_Destroy, sizeof(AnimChannels), 2);
             if (!lbl_8031AEAC) {
                 lbl_8031AEAC = 1;
             }
-            Mtx_SetIdentity(((u8 *)lbl_802B5740));
+            Mtx_SetIdentity(((u8 *)gSkinIdentityMatrix));
             o->unkC = 0;
-            o->unk8 = lbl_802B5740;
+            o->unk8 = gSkinIdentityMatrix;
             o->flags &= 0x7FFFFFFF;
-            o->vtbl = lbl_80156940;
-            Ctor577B8(&o->blend);
+            o->vtbl = gSkinVtable;
+            AnimChannels_Construct(&o->blend);
         }
         gSkin = o;
     }
@@ -447,7 +392,7 @@ s32 Skin_Destroy(s32 arg0, s32 arg1) {
     s32 sub;
 
     if (arg0 != 0) {
-        sub = arg0 + 0x304;
+        sub = (s32)&((Skin *)arg0)->blend;
         if (sub != 0) {
             if (((AnimChannels *)sub)->unk14C != 0) {
                 fn_8005B294(((AnimChannels *)sub)->unk14C, 1);
@@ -455,7 +400,7 @@ s32 Skin_Destroy(s32 arg0, s32 arg1) {
             }
         }
         if (arg0 != 0) {
-            __destroy_arr(arg0 + 0x50, AnimChannels_Destroy, 0x150, 2);
+            __destroy_arr((s32)((Skin *)arg0)->channels, AnimChannels_Destroy, sizeof(AnimChannels), 2);
         }
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
@@ -463,19 +408,17 @@ s32 Skin_Destroy(s32 arg0, s32 arg1) {
 }
 
 
-typedef struct Matrix_800579D0 { f32 m[3][4]; } Matrix_800579D0;
-
 #pragma push
 #pragma use_lmw_stmw on
 /* matrices of a bone and its children: world matrix times the rest matrix (bones marked as fixed keep the parent's) */
-void Skin_CalcBoneTree(Skin *skin, Matrix_800579D0 *src, s32 bone, Matrix_800579D0 *rest) {
+void Skin_CalcBoneTree(Skin *skin, GfxMtx34 *src, s32 bone, GfxMtx34 *rest) {
     void PSMTXConcat(void *, void *, void *);
-    Matrix_800579D0 *m;
+    GfxMtx34 *m;
 
     if (skin->boneFlags == NULL || !(skin->boneFlags[bone] & 0x1000)) {
-        rest = (Matrix_800579D0 *)skin->rest[bone];
+        rest = (GfxMtx34 *)skin->rest[bone];
     }
-    m = (Matrix_800579D0 *)skin->matrices[bone];
+    m = (GfxMtx34 *)skin->matrices[bone];
     PSMTXConcat(&gGraphics->modelView, &src[bone], m);
     Mtx_ConcatSelf2(m, rest);
     if (skin->links[bone].child != 0) {
@@ -487,9 +430,9 @@ void Skin_CalcBoneTree(Skin *skin, Matrix_800579D0 *src, s32 bone, Matrix_800579
 }
 
 /* the same with one common matrix (gSkinSharedMatrix) for every bone */
-void Skin_CalcBoneTreeShared(Skin *skin, Matrix_800579D0 *src, s32 bone) {
+void Skin_CalcBoneTreeShared(Skin *skin, GfxMtx34 *src, s32 bone) {
     void PSMTXConcat(void *, void *, void *);
-    Matrix_800579D0 *m = (Matrix_800579D0 *)skin->matrices[bone];
+    GfxMtx34 *m = (GfxMtx34 *)skin->matrices[bone];
 
     PSMTXConcat(&gGraphics->modelView, &src[bone], m);
     Mtx_ConcatSelf2(m, gSkinSharedMatrix);
@@ -501,28 +444,28 @@ void Skin_CalcBoneTreeShared(Skin *skin, Matrix_800579D0 *src, s32 bone) {
     }
 }
 
-void Skin_CalcBoneMatricesShared(Skin *skin, Matrix_800579D0 *src, void *common) {
+void Skin_CalcBoneMatricesShared(Skin *skin, GfxMtx34 *src, void *common) {
     if (skin->unk0 == 0) {
         gSkinSharedMatrix = common;
         Skin_CalcBoneTreeShared(skin, src, skin->shape->rootBone);
     }
 }
 
-void Skin_CalcBoneMatrices(Skin *skin, Matrix_800579D0 *src) {
+void Skin_CalcBoneMatrices(Skin *skin, GfxMtx34 *src) {
     if (skin->unk0 == 0) {
-        Skin_CalcBoneTree(skin, src, skin->shape->rootBone, (Matrix_800579D0 *)skin->rest[skin->shape->rootBone]);
+        Skin_CalcBoneTree(skin, src, skin->shape->rootBone, (GfxMtx34 *)skin->rest[skin->shape->rootBone]);
     }
 }
 #pragma pop
 
-void *lbl_80156940[3] = { 0, 0, (void *)Skin_Destroy };
-void *lbl_8015694C[3] = { 0, 0, (void *)SkinBase_Destroy };
-void *lbl_80156958[6] = { 0, 0, (void *)AnimTrack18_Destroy, (void *)AnimKeys_FindScaledPair, (void *)AnimTrack18_UseKey, (void *)AnimTrack18_GetKey };
-void *lbl_80156970[6] = { 0, 0, (void *)AnimTrack30_Destroy, (void *)AnimKeys_FindScaledPair, (void *)AnimTrack30_UseKey, (void *)AnimTrack30_GetKey };
-void *lbl_80156988[6] = { 0, 0, (void *)AnimTrack14_Destroy, (void *)AnimKeys_FindScaledPair, (void *)AnimTrack14_UseKey, (void *)AnimTrack14_GetKey };
-void *lbl_801569A0[6] = { 0, 0, (void *)AnimTrack2C_Destroy, (void *)AnimKeys_FindScaledPair, (void *)AnimTrack2C_UseKey, (void *)AnimTrack2C_GetKey };
-u32 lbl_802B5740[12];
+void *gSkinVtable[3] = { 0, 0, (void *)Skin_Destroy };
+void *gSkinBaseVtable[3] = { 0, 0, (void *)SkinBase_Destroy };
+void *gAnimTrack18Vtable[6] = { 0, 0, (void *)AnimTrack18_Destroy, (void *)AnimKeys_FindScaledPair, (void *)AnimTrack18_UseKey, (void *)AnimTrack18_GetKey };
+void *gAnimTrack30Vtable[6] = { 0, 0, (void *)AnimTrack30_Destroy, (void *)AnimKeys_FindScaledPair, (void *)AnimTrack30_UseKey, (void *)AnimTrack30_GetKey };
+void *gAnimTrack14Vtable[6] = { 0, 0, (void *)AnimTrack14_Destroy, (void *)AnimKeys_FindScaledPair, (void *)AnimTrack14_UseKey, (void *)AnimTrack14_GetKey };
+void *gAnimTrack2CVtable[6] = { 0, 0, (void *)AnimTrack2C_Destroy, (void *)AnimKeys_FindScaledPair, (void *)AnimTrack2C_UseKey, (void *)AnimTrack2C_GetKey };
+u32 gSkinIdentityMatrix[12];
 s8 lbl_8031AEAC;
-void * lbl_8031AEA8;
-void * lbl_8031AEA4;
-void (*lbl_8031AEA0)(s32, s32, s32, s16 *, s16 *);
+void * gAnimKeysTrack;
+void * gAnimKeysRead;
+void (*gAnimKeysReadRaw)(s32, s32, s32, s16 *, s16 *);

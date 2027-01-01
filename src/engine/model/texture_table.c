@@ -5,6 +5,7 @@
 #include "engine/gfx/gfx.h"
 #include "engine/memory.h"
 #include "engine/file/file_format.h"
+#include "engine/scene/types.h"
 
 /* A texture source whose lists can be changed: its own, empty at first, or the ones of somebody else. */
 typedef struct TextureTable {
@@ -22,13 +23,10 @@ typedef struct TextureTable {
 } TextureTable;
 
 #pragma cplusplus on
-struct Obj80017768 {
-    virtual void release();
-};
 extern "C" {
     s32 TextureTable_Alloc(TextureTable *, s32);
     void TextureSource_Init(void *);
-    extern void *lbl_80146810[];
+    extern void *gTextureTableVtable[];
 }
 extern "C" void *TextureTable_Create(s32 arg0) {
     TextureTable *obj;
@@ -36,7 +34,7 @@ extern "C" void *TextureTable_Create(s32 arg0) {
     obj = (TextureTable *)Memory_New(sizeof(TextureTable));
     if (obj != 0) {
         TextureSource_Init(obj);
-        obj->vtbl = lbl_80146810;
+        obj->vtbl = gTextureTableVtable;
         obj->textures = 0;
         obj->palettes = 0;
         obj->ownTextures = 0;
@@ -47,7 +45,7 @@ extern "C" void *TextureTable_Create(s32 arg0) {
     if (obj != 0) {
         if (TextureTable_Alloc(obj, arg0) == 0) {
             if (obj != 0) {
-                ((Obj80017768 *)obj)->release();
+                ((RefCounted *)obj)->release();
             }
             return 0;
         }
@@ -163,10 +161,10 @@ s32 TextureTable_SetPalettes(TextureTable *arg0, void *arg1_) {
 }
 
 void *TextureTable_Destroy(TextureTable *arg0, s32 arg1) {
-    extern void *lbl_80146810[];
+    extern void *gTextureTableVtable[];
     void TextureSource_Destroy(void *, s32);
     if (arg0 != 0) {
-        arg0->vtbl = lbl_80146810;
+        arg0->vtbl = gTextureTableVtable;
         if (arg0->ownTextures != 0) {
             Memory_DeleteArray(arg0->ownTextures);
             arg0->ownTextures = 0;
@@ -231,8 +229,8 @@ extern void TextureSource_AfterDraw(void *);
 extern void TextureSource_SetLinearFilter(void *, s32);
 extern void fn_8005F444(void *, s32);
 extern void fn_8005F454(void *, f32);
-void *lbl_80146810[14] = {
+void *gTextureTableVtable[14] = {
     0, 0, (void *)RefObject_Release, (void *)TextureTable_QueryType, (void *)TextureTable_Destroy, (void *)TextureTable_Apply, (void *)TextureSource_AfterDraw,
     (void *)TextureTable_GetCount, (void *)TextureTable_GetTexture, (void *)TextureTable_GetPalette, (void *)TextureSource_SetLinearFilter, (void *)fn_8005F444,
-    (void *)fn_8005F454, (void *)fn_8000F570
+    (void *)fn_8005F454, (void *)TextureSource_SetMatrix
 };

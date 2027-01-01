@@ -224,14 +224,14 @@ f32 Vec_GetDistance(void *arg0, void *arg1) {
 }
 
 #pragma fp_contract off
-static inline f32 len80063778(const f32 *v) { return sqrt(v[0]*v[0] + v[1]*v[1] + v[2]*v[2]); }
+static inline f32 GetLength(const f32 *v) { return sqrt(v[0]*v[0] + v[1]*v[1] + v[2]*v[2]); }
 /* Angle in radians between two vectors (0 if one is zero). */
 f32 Vec_GetAngle(f32 *arg0, f32 *arg1) {
     extern f64 acos(f64);
     f32 len0, len1, angle;
 
-    len0 = len80063778(arg0);
-    len1 = len80063778(arg1);
+    len0 = GetLength(arg0);
+    len1 = GetLength(arg1);
     if (kVecZero == len0 || kVecZero == len1) {
         return kVecZero;
     }

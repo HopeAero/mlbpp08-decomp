@@ -51,7 +51,7 @@ struct FieldBall { f32 x, y, z, vx, vy, vz; u32 hits; };
 struct FieldFile { u8 pad0[0x10]; s32 nodes, order, points, faces; };
 extern "C" {
 extern void *gStadiumMesh;
-extern const FieldVec lbl_802B59B0;
+extern const FieldVec gColorGreen;
 void *memset(void *, int, u32);
 FieldVec Vec_Divide(const FieldVec &, f32);
 FieldVec Vec_Scale2(f32, const FieldVec &);
@@ -240,7 +240,7 @@ extern "C" void StadiumMesh_MovePlayer(FieldMesh *mesh, FieldBall *ball) {
         f32 dist[3] = { 1000.0f, 0.0f, 0.0f };
         s32 found, k, best;
         Vec_NormalizeSelf(&way);
-        Vec_Cross(&side, &way, lbl_802B59B0);
+        Vec_Cross(&side, &way, gColorGreen);
         Vec_NormalizeSelf(&side);
         side = Vec_Scale(side, radius);
         FieldVec reach = Vec_Add(FieldVec(ball->vx, ball->vy, ball->vz, 1.0f), Vec_Scale(way, radius));

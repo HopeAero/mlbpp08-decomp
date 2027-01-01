@@ -8,11 +8,11 @@
 #include "engine/model/skin_model.h"
 #include "engine/gfx/render_state.h"
 #include "engine/system/tex_set.h"
+#include "engine/model/types.h"
 
 /* A model that uses the bones of another one. */
 typedef struct SharedSkin {
-    /* 000 */ void *vtbl;
-    /* 004 */ u8 pad4[0x144];
+    /* 000 */ SkinModel model;
     /* 148 */ s32 source;
 } SharedSkin;
 
@@ -26,9 +26,9 @@ void SharedSkin_SetSource(void *arg0, void *arg1_) {
 
 void *SharedSkin_Init(void *arg0) {
     M2C_UNK SkinModel_Init();
-    extern void *lbl_801465F8[];
+    extern void *gSharedSkinVtable[];
     SkinModel_Init();
-    ((SharedSkin *)arg0)->vtbl = (void *)lbl_801465F8;
+    ((SharedSkin *)arg0)->model.model.node.node.vtbl = gSharedSkinVtable;
     ((SharedSkin *)arg0)->source = 0;
     return arg0;
 }
@@ -42,7 +42,7 @@ s32 SharedSkin_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-void SharedSkin_DrawSelf(void *arg0) { int x=*(int *)((char *)arg0+0x148); if (x) goto L; return; L: ModelNode_Draw(); }
+void SharedSkin_DrawSelf(void *arg0) { int x=((SharedSkin *)arg0)->source; if (x) goto L; return; L: ModelNode_Draw(); }
 
 void SharedSkin_LoadMatrix(void *arg0) {
     M2C_UNK SkinModel_LoadBones(s32);
@@ -52,8 +52,8 @@ void SharedSkin_LoadMatrix(void *arg0) {
 }
 
 void **ScreenEffect_Init(void **arg0) {
-    extern void *lbl_80146638[];
-    *arg0 = ((unsigned char *)lbl_80146638);
+    extern void *gScreenEffectVtable[];
+    *arg0 = ((unsigned char *)gScreenEffectVtable);
     return arg0;
 }
 
@@ -69,26 +69,39 @@ void *ScreenEffect_Destroy(void *arg0, int arg1) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
+struct ScreenEffectMethods {
+    virtual void destroy();
+    virtual void apply();
+};
 extern "C" void ScreenEffect_Apply(void *arg0) {
-    ((VObj80012F2C *)arg0)->vf0C();
+    ((ScreenEffectMethods *)arg0)->apply();
 }
 #pragma cplusplus reset
+
+/* Draws the captured frame again over the whole screen. */
+typedef struct FrameEffect {
+    /* 00 */ void *vtbl;
+    /* 04 */ u8 pad4[0xC];
+    /* 10 */ f32 color[4];
+} FrameEffect;
+
+typedef struct ScreenRect { f32 left, top, right, bottom; } ScreenRect;
 
 #pragma dont_inline on
 #pragma dont_inline on
 void *FrameEffect_Init(void *arg0) {
-    extern void *lbl_80146648[];
+    extern void *gFrameEffectVtable[];
     extern const f32 lbl_8031BA80;
     extern const f32 lbl_8031BA84;
-    f32 *d;
+    FrameEffect *d;
 
     ScreenEffect_Init((void **)arg0);
-    *(u8 **)arg0 = ((u8 *)lbl_80146648);
-    d = (f32 *)arg0;
-    d[4] = 1.0f;
-    d[5] = 1.0f;
-    d[6] = 1.0f;
-    d[7] = 0.0f;
+    ((FrameEffect *)arg0)->vtbl = gFrameEffectVtable;
+    d = (FrameEffect *)arg0;
+    d->color[0] = 1.0f;
+    d->color[1] = 1.0f;
+    d->color[2] = 1.0f;
+    d->color[3] = 0.0f;
     {
         f32 v[4] __attribute__((aligned(16)));
         v[0] = 1.0f;
@@ -108,35 +121,29 @@ s32 FrameEffect_Destroy(s32 arg0, int arg1) {
     }
     return arg0;
 }
-typedef struct Rect_80011F00 { f32 left, top, right, bottom; } Rect_80011F00;
-typedef struct TexObj_80011F00 { u32 dummy[8]; } TexObj_80011F00;
-/* effect that draws the captured frame again over the whole screen */
-typedef struct ScreenEffect_80011F00 {
-    u8 pad0[0x10];
-    f32 color[4];
-} ScreenEffect_80011F00;
+typedef struct TexObj { u32 dummy[8]; } TexObj;
 
 void FrameEffect_Apply(void *arg0) {
-    extern void TexSet_SetTexObj(void *, s32, TexObj_80011F00 *, s32);
+    extern void TexSet_SetTexObj(void *, s32, TexObj *, s32);
     extern void TexSet_SetCurrent(void *, s32);
-    extern void GXInitTexObj(TexObj_80011F00 *, void *, u16, u16, s32, s32, s32, s32);
-    extern void GXInitTexObjLOD(TexObj_80011F00 *, s32, s32, f32, f32, f32, s32, s32, s32);
-    extern void GXLoadTexObj(TexObj_80011F00 *, s32);
+    extern void GXInitTexObj(TexObj *, void *, u16, u16, s32, s32, s32, s32);
+    extern void GXInitTexObjLOD(TexObj *, s32, s32, f32, f32, f32, s32, s32, s32);
+    extern void GXLoadTexObj(TexObj *, s32);
     extern void GXInvalidateTexAll(void);
     extern void GXSetTevKColorSel(s32, s32);
     extern void GXSetTevKAlphaSel(s32, s32);
     extern void GXSetTevSwapMode(s32, s32, s32);
     extern void GXSetTevSwapModeTable(s32, s32, s32, s32, s32);
     extern void *memcpy(void *, const void *, u32);
-    ScreenEffect_80011F00 *self = arg0;
+    FrameEffect *self = arg0;
     GfxMtx44 projection;
     GfxMtx34 modelView;
     GfxMtx34 view;
-    TexObj_80011F00 colorTexture;
-    TexObj_80011F00 lumaTexture;
+    TexObj colorTexture;
+    TexObj lumaTexture;
     GfxViewport viewport;
-    Rect_80011F00 screen;
-    Rect_80011F00 uv;
+    ScreenRect screen;
+    ScreenRect uv;
     f32 zero;
     s32 zEnable;
     s32 width;
@@ -258,10 +265,10 @@ extern void Node3D_Update(void *);
 extern void Node3D_Draw(void *);
 extern void Node3D_CalcMatrix(void *);
 extern void Node3D_ClearChanged(void *);
-void *lbl_801465F8[16] = {
+void *gSharedSkinVtable[16] = {
     0, 0, (void *)SharedSkin_Destroy, (void *)SkinModel_QueryType, (void *)Node_SetVisible, (void *)Node3D_Draw, (void *)Node3D_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node3D_CalcMatrix, (void *)Node3D_ClearChanged,
     (void *)SharedSkin_DrawSelf, (void *)Node_EndDraw, (void *)SharedSkin_LoadMatrix, (void *)SkinModel_FillDefaults
 };
-void *lbl_80146638[4] = { 0, 0, (void *)ScreenEffect_Destroy, 0 };
-void *lbl_80146648[4] = { 0, 0, (void *)FrameEffect_Destroy, (void *)FrameEffect_Apply };
+void *gScreenEffectVtable[4] = { 0, 0, (void *)ScreenEffect_Destroy, 0 };
+void *gFrameEffectVtable[4] = { 0, 0, (void *)FrameEffect_Destroy, (void *)FrameEffect_Apply };

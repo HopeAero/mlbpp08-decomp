@@ -5,6 +5,14 @@
 #include "common.h"
 #include "engine/file/file_format.h"
 
+/* The data of a track. A long one is split: it is a list of other AnimTrackData. */
+typedef struct AnimTrackData {
+    /* 00 */ u32 flags;          /* 4: shorts; 8: colours; 0x100: split; bits 4 to 7: how much the numbers are scaled, in powers of 2 */
+    /* 04 */ s32 frames;
+    /* 08 */ u32 blockFrames;    /* frames of each part, if it is split */
+    /* 0C */ s32 items;          /* address of the keys, or of the list of parts */
+} AnimTrackData;
+
 /* The key of a track that is in use. */
 typedef struct AnimKey {
     /* 00 */ s32 flags;          /* 4: shorts; 8: colours; bits 4 to 7: how much the numbers are scaled, in powers of 2 */

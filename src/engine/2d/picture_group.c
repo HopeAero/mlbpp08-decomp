@@ -12,72 +12,74 @@
 #include "engine/memory.h"
 #include "engine/system/task.h"
 
-/* One picture of a group, and the changes it is going through. */
+/* One picture of a group, and the changes it is going through: each one goes from 0 to 1 in so many frames. */
 typedef struct PictureElement {
-    /* 00 */ u8 unk0[0x10];
-    /* 10 */ Vec4f moveFrom;
-    /* 20 */ Vec4f moveTo;
-    /* 30 */ u8 unk30[0x50];
-    /* 80 */ Vec4f colorFrom;
-    /* 90 */ Vec4f colorTo;
-    /* A0 */ u8 unkA0[0x20];
+    /* 00 */ Picture *picture;
+    /* 04 */ u8 moves : 1;
+    u8 moveStarts : 1;
+    u8 scales : 1;
+    u8 scaleStarts : 1;
+    u8 unk4_4 : 1;
+    u8 recolors : 1;
+    u8 recolorStarts : 1;
+    u8 fades : 1;
+    /* 05 */ u8 fadeStarts : 1;
+    u8 unk5_1 : 7;
+    /* 06 */ u8 pad6[0xA];
+    /* 10 */ f32 moveFrom[4];
+    /* 20 */ f32 moveTo[4];
+    /* 30 */ f32 moveTime;
+    /* 34 */ u32 moveFrames;
+    /* 38 */ u8 pad38[8];
+    /* 40 */ f32 scaleFrom[4];
+    /* 50 */ f32 scaleTo[4];
+    /* 60 */ f32 scaleTime;
+    /* 64 */ u32 scaleFrames;
+    /* 68 */ u8 pad68[0x18];
+    /* 80 */ f32 colorFrom[4];
+    /* 90 */ f32 colorTo[4];
+    /* A0 */ f32 colorTime;
+    /* A4 */ u32 colorFrames;
+    /* A8 */ f32 alphaFrom;
+    /* AC */ f32 alphaTo;
+    /* B0 */ f32 alphaTime;
+    /* B4 */ u32 alphaFrames;
+    /* B8 */ u8 padB8[8];
 } PictureElement;
 
-
-/* Palette Anim: 0x60 bytes. */
-typedef struct PaletteAnim {
-    u8 pad0[0x38];
-    /* 38 */ u8 *unk38;
-    u8 pad3C[0x18];
-    /* 54 */ u8 unk54;
-    u8 pad55[0xB];
-} PaletteAnim;
-
-typedef struct Unk80021D5C {
-    u8 unk0[0x54];
-    u8 unk54_0 : 2;
-    u8 loop : 1;
-    u8 unk54_3 : 5;
-} Unk80021D5C;
-
+/* Several pictures that go together (PictureGroupData). */
 typedef struct PictureGroup {
-    u8 unk0[0x38];
-    u8 *data;
-    s32 parent;
-    u8 *elements;
-    u32 count;
-    u8 animating : 1;
+    /* 00 */ UpdateTask task;
+    /* 38 */ PictureGroupData *data;
+    /* 3C */ void *parent;
+    /* 40 */ PictureElement *elements; /* made with new[]: the 0x10 bytes before it are the header of the block */
+    /* 44 */ u32 count;
+    /* 48 */ u8 animating : 1;
     u8 isRoot : 1;
-    u8 unk48_2 : 1;
+    u8 linearFilter : 1;
     u8 unk48_3 : 5;
-    s32 unk4C;
+    /* 4C */ s32 drawPass;
 } PictureGroup;
 
+/* elements[i].picture, with off = i * sizeof(PictureElement): three functions keep their own offset */
+#define PICTURE_AT(elements, off) (*(Picture **)((u8 *)(elements) + (off)))
+
 u8 *Picture_GetPalettes(s32);
-static inline PictureGroup *Fn800211D8Find(PictureGroup *arg0, s32 id) {
+static inline Picture *FindPictureByData(PictureGroup *arg0, s32 id) {
     u32 Picture_GetData(s32);
-    s32 off;
     u32 i;
-    for (i = 0, off = 0; i < arg0->data[0xC]; off += 0xC0, i++) {
-        u32 cur = Picture_GetData(*(s32 *)(arg0->elements + off));
+    for (i = 0; i < arg0->data->count; i++) {
+        u32 cur = Picture_GetData((s32)arg0->elements[i].picture);
         if (cur == (u32)id) {
-            return *(PictureGroup **)(arg0->elements + i * 0xC0);
+            return arg0->elements[i].picture;
         }
     }
     return 0;
 }
 void Picture_SetPalettes(void *, void *);
-extern void *lbl_8014EB50[];
+extern void *gPictureGroupVtable[];
 
 void *UpdateTask_Create(void *);
-
-typedef struct Unk80021D4C {
-    u8 unk0[0x54];
-    u8 restart : 1;
-    u8 playing : 1;
-    u8 unk54_2 : 6;
-} Unk80021D4C;
-
 
 #pragma fp_contract off
 extern void *PictureGroup_Destroy(void *arg0, s32 arg1);
@@ -101,14 +103,13 @@ extern void *UpdateTask_Destroy(void*, int);
 void *PictureGroup_ResolveData(s32 file, s32 offset) {
     M2C_UNK FileData_GetAddress();
     void *Picture_ResolveData(s32, u32);
-    s32 off;
     u32 i;
     PictureGroupData *p = (PictureGroupData *)FileData_GetAddress(file, offset);
     if (p != NULL) {
         p->name = (void *)FileData_GetAddress(file, (s32)p->name);
         p->pictures = (void *)FileData_GetAddress(file, (s32)p->pictures);
-        for (i = 0, off = 0; i < p->count; i++, off += 4) {
-            *(s32 *)((s32)p->pictures + off) = (s32)Picture_ResolveData(file, (s32)(*(s32 *)((s32)p->pictures + off)));
+        for (i = 0; i < p->count; i++) {
+            p->pictures[i] = (PictureData *)Picture_ResolveData(file, (s32)p->pictures[i]);
         }
     }
     return p;
@@ -146,17 +147,19 @@ s32 Layout_CopyPoint(f32 *arg0, const s16 *arg1) {
 }
 
 s32 PictureGroup_New(s32 arg0) {
-    extern void *lbl_8014EB50[];
+    extern void *gPictureGroupVtable[];
     s32 p = (s32)Memory_New(0x50);
     if (p != 0) {
-        UpdateTask_Create((struct Unk80022380 *)p);
-        *(void ***)p = lbl_8014EB50;
+        UpdateTask_Create((void *)p);
+        ((PictureGroup *)p)->task.vtbl = gPictureGroupVtable;
         ((PictureGroup *)p)->data = 0;
         ((PictureGroup *)p)->parent = 0;
         ((PictureGroup *)p)->elements = 0;
         ((PictureGroup *)p)->count = 0;
-        *(u8 *)(p + 0x48) = (u8)((*(u8 *)(p + 0x48) | 0xC0) & ~0x20); /* animating, isRoot, not unk48_2 */
-        ((PictureGroup *)p)->unk4C = 5;
+        ((PictureGroup *)p)->animating = 1;
+        ((PictureGroup *)p)->isRoot = 1;
+        ((PictureGroup *)p)->linearFilter = 0;
+        ((PictureGroup *)p)->drawPass = 5;
     }
     if (p != 0) {
         p = (s32)Task_Start((void *)p, (void *)arg0, -1);
@@ -165,23 +168,23 @@ s32 PictureGroup_New(s32 arg0) {
 }
 #pragma push
 #pragma cplusplus on
-struct VObj_80020E5C { virtual void v8(int); };
-static inline void Clear_80020E5C(PictureGroup *arg0) {
+/* a picture, for delete */
+struct PictureObject { virtual void destroy(int); };
+static inline void PictureGroup_Clear(PictureGroup *arg0) {
     u32 i;
-    s32 off;
     if (arg0->elements != 0) {
-        for (i = 0, off = 0; i < arg0->count; off += 0xC0, i++) {
-            VObj_80020E5C *q = *(VObj_80020E5C **)(arg0->elements + off);
+        for (i = 0; i < arg0->count; i++) {
+            PictureObject *q = (PictureObject *)arg0->elements[i].picture;
             if (q != 0) {
                 if (q != 0) {
-                    q->v8(1);
+                    q->destroy(1);
                 }
-                *(VObj_80020E5C **)(arg0->elements + off) = 0;
+                arg0->elements[i].picture = 0;
             }
         }
         if (arg0->elements != 0) {
             if (arg0->elements != 0) {
-                Memory_DeleteArray((void *)((arg0->elements - 0x10)));
+                Memory_DeleteArray((void *)((u8 *)arg0->elements - 0x10));
             }
             arg0->elements = 0;
         }
@@ -191,12 +194,12 @@ static inline void Clear_80020E5C(PictureGroup *arg0) {
 #pragma use_lmw_stmw on
 extern "C" s32 PictureGroup_Load(PictureGroup *arg0, s32 file, u32 offset) {
     s32 PictureGroup_Build(PictureGroup *);
-    u8 *obj = (u8 *)PictureGroup_ResolveData(file, offset);
+    PictureGroupData *obj = (PictureGroupData *)PictureGroup_ResolveData(file, offset);
     arg0->data = obj;
     if (obj != 0) {
         return PictureGroup_Build(arg0);
     }
-    Clear_80020E5C(arg0);
+    PictureGroup_Clear(arg0);
     return 1;
 }
 #pragma pop
@@ -204,7 +207,7 @@ extern "C" s32 PictureGroup_Load(PictureGroup *arg0, s32 file, u32 offset) {
 
 void PictureGroup_SetParent(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    ((PictureGroup *)arg0)->parent = arg1;
+    ((PictureGroup *)arg0)->parent = (void *)arg1;
 }
 
 s32 PictureGroup_FindPicture(PictureGroup *arg0, s32 file, s32 offset) {
@@ -213,39 +216,37 @@ s32 PictureGroup_FindPicture(PictureGroup *arg0, s32 file, s32 offset) {
     u32 i;
     s32 off;
     u32 id = (s32)Picture_ResolveData(file, (s32)offset);
-    for (i = 0, off = 0; i < arg0->data[0xC]; off += 0xC0, i++) {
-        u32 cur = Picture_GetData(*(s32 *)(arg0->elements + off));
+    for (i = 0, off = 0; i < arg0->data->count; off += sizeof(PictureElement), i++) {
+        u32 cur = Picture_GetData((s32)PICTURE_AT(arg0->elements, off));
         if (cur == id) {
-            return *(s32 *)(arg0->elements + i * 0xC0);
+            return (s32)arg0->elements[i].picture;
         }
     }
     return 0;
 }
 
 void PictureGroup_SetRoot(PictureGroup *arg0, s32 arg1) {
-    s32 off;
     u32 i;
     arg0->isRoot = arg1;
-    for (i = 0, off = 0; i < arg0->count; off += 0xC0, i++) {
-        if (*(s32 *)(arg0->elements + off) != 0) {
-            Pane_SetRoot((void *)(*(s32 *)(arg0->elements + off)), arg1);
+    for (i = 0; i < arg0->count; i++) {
+        if (arg0->elements[i].picture != 0) {
+            Pane_SetRoot((void *)(arg0->elements[i].picture), arg1);
         }
     }
 }
 
 s32 PictureGroup_SetPosXY(PictureGroup *arg0, s32 arg1, f32 x, f32 y) {
     u32 i;
-    s32 off;
     if (arg1 != 0) {
-        void *q = Fn800211D8Find(arg0, arg1);
+        void *q = FindPictureByData(arg0, arg1);
         if (q != 0) {
             Pane_SetPosXY(q, x, y);
         } else {
             return 0;
         }
     } else {
-        for (i = 0, off = 0; i < arg0->count; off += 0xC0, i++) {
-            void *q = *(void **)(arg0->elements + off);
+        for (i = 0; i < arg0->count; i++) {
+            void *q = arg0->elements[i].picture;
             if (q != 0) {
                 Pane_SetPosXY(q, x, y);
             }
@@ -256,17 +257,16 @@ s32 PictureGroup_SetPosXY(PictureGroup *arg0, s32 arg1, f32 x, f32 y) {
 
 s32 PictureGroup_SetY(PictureGroup *arg0, s32 arg1, f32 arg2) {
     u32 i;
-    s32 off;
     if (arg1 != 0) {
-        void *q = Fn800211D8Find(arg0, arg1);
+        void *q = FindPictureByData(arg0, arg1);
         if (q != 0) {
             Pane_SetY(q, arg2);
         } else {
             return 0;
         }
     } else {
-        for (i = 0, off = 0; i < arg0->count; off += 0xC0, i++) {
-            void *q = *(void **)(arg0->elements + off);
+        for (i = 0; i < arg0->count; i++) {
+            void *q = arg0->elements[i].picture;
             if (q != 0) {
                 Pane_SetY(q, arg2);
             }
@@ -284,27 +284,21 @@ void PictureGroup_SetPosXYByData(s32 arg0, s32 file, s32 offset, f32 farg0, f32 
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct VObj80021334 {
-    virtual void v8(int);
-    virtual void vC(int);
-    virtual void v10(s32);
-};
 #pragma use_lmw_stmw on
 extern "C" s32 PictureGroup_Show(PictureGroup *arg0, s32 arg1, void *arg2_) {
     s32 arg2 = (s32)arg2_;
     u32 i;
-    s32 off;
     if (arg2 != 0) {
-        VObj80021334 *q = (VObj80021334 *)Fn800211D8Find(arg0, arg2);
+        PaneMethods *q = (PaneMethods *)FindPictureByData(arg0, arg2);
         if (q == 0) {
             return 0;
         }
-        q->v10(arg1);
+        q->setVisible(arg1);
     } else {
-        for (i = 0, off = 0; i < arg0->count; off += 0xC0, i++) {
-            VObj80021334 *q = *(VObj80021334 **)(arg0->elements + off);
+        for (i = 0; i < arg0->count; i++) {
+            PaneMethods *q = (PaneMethods *)arg0->elements[i].picture;
             if (q != 0) {
-                q->v10(arg1);
+                q->setVisible(arg1);
             }
         }
     }
@@ -314,30 +308,27 @@ extern "C" s32 PictureGroup_Show(PictureGroup *arg0, s32 arg1, void *arg2_) {
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-struct VObj80021428 {
-    virtual void v8(int);
-};
 #pragma use_lmw_stmw on
 extern "C" void *PictureGroup_Destroy(void *arg0, s32 arg1) {
     u32 i;
     s32 off;
     if (arg0 != 0) {
-        *(void **)arg0 = lbl_8014EB50;
+        *(void **)arg0 = gPictureGroupVtable;
         if (((PictureGroup *)arg0)->elements != 0) {
-            for (i = 0, off = 0; i < ((PictureGroup *)arg0)->count; off += 0xC0, i++) {
-                VObj80021428 *q = *(VObj80021428 **)(((PictureGroup *)arg0)->elements + off);
+            for (i = 0, off = 0; i < ((PictureGroup *)arg0)->count; off += sizeof(PictureElement), i++) {
+                PictureObject *q = (PictureObject *)PICTURE_AT(((PictureGroup *)arg0)->elements, off);
                 if (q != 0) {
                     if (q != 0) {
-                        q->v8(1);
+                        q->destroy(1);
                     }
-                    *(void **)(((PictureGroup *)arg0)->elements + off) = 0;
+                    PICTURE_AT(((PictureGroup *)arg0)->elements, off) = 0;
                 }
             }
             if (((PictureGroup *)arg0)->elements != 0) {
                 if (((PictureGroup *)arg0)->elements != 0) {
-                    Memory_DeleteArray((void *)((((PictureGroup *)arg0)->elements - 0x10)));
+                    Memory_DeleteArray((void *)((u8 *)((PictureGroup *)arg0)->elements - 0x10));
                 }
-                ((PictureGroup *)arg0)->elements = (u8 *)0;
+                ((PictureGroup *)arg0)->elements = 0;
             }
             ((PictureGroup *)arg0)->count = 0;
         }
@@ -359,18 +350,18 @@ extern "C" void PictureGroup_End(PictureGroup *arg0) {
     u32 i;
     s32 off;
     if (arg0->elements != 0) {
-        for (i = 0, off = 0; i < arg0->count; off += 0xC0, i++) {
-            VObj80021428 *q = *(VObj80021428 **)(arg0->elements + off);
+        for (i = 0, off = 0; i < arg0->count; off += sizeof(PictureElement), i++) {
+            PictureObject *q = (PictureObject *)PICTURE_AT(arg0->elements, off);
             if (q != 0) {
                 if (q != 0) {
-                    q->v8(1);
+                    q->destroy(1);
                 }
-                *(VObj80021428 **)(arg0->elements + off) = 0;
+                PICTURE_AT(arg0->elements, off) = 0;
             }
         }
         if (arg0->elements != 0) {
             if (arg0->elements != 0) {
-                Memory_DeleteArray((void *)((arg0->elements - 0x10)));
+                Memory_DeleteArray((void *)((u8 *)arg0->elements - 0x10));
             }
             arg0->elements = 0;
         }
@@ -387,29 +378,16 @@ void PictureGroup_Update(PictureGroup *arg0) {
 }
 #pragma push
 #pragma cplusplus on
-class Sprite_800215F0 { public: virtual void v8(int); };
-struct Element_800215F0 { Sprite_800215F0 *sprite; u8 pad[0xBC]; };
-struct Table_800215F0 { u8 pad0[0xC]; u8 count; u8 pad0D[3]; void **images; };
-struct Group_800215F0 {
-    u8 pad0[0x38];
-    Table_800215F0 *table;
-    void *parent;
-    Element_800215F0 *elements;
-    u32 count;
-    u8 animating : 1; u8 isRoot : 1; u8 flag20 : 1; u8 low : 5;
-    u8 pad49[3];
-    s32 priority;
-};
-static inline void Clear_800215F0(Group_800215F0 *self) {
+static inline void PictureGroup_ClearElements(PictureGroup *self) {
     u32 i;
     if (self->elements != 0) {
         for (i = 0; i < self->count; i++) {
-            Sprite_800215F0 *q = self->elements[i].sprite;
+            PictureObject *q = (PictureObject *)self->elements[i].picture;
             if (q != 0) {
                 if (q != 0) {
-                    q->v8(1);
+                    q->destroy(1);
                 }
-                self->elements[i].sprite = 0;
+                self->elements[i].picture = 0;
             }
         }
         if (self->elements != 0) {
@@ -423,35 +401,35 @@ static inline void Clear_800215F0(Group_800215F0 *self) {
 }
 extern "C" void PictureGroup_InitElement(void *);
 #pragma use_lmw_stmw off
-extern "C" s32 PictureGroup_Build(Group_800215F0 *self) {
+extern "C" s32 PictureGroup_Build(PictureGroup *self) {
     extern void *__construct_new_array(void *, void (*)(void *), void (*)(void *), u32, u32);
     extern void *memset(void *, int, u32);
-    if (self->count != self->table->count) {
-        Clear_800215F0(self);
-        u32 n = self->table->count;
-        self->elements = (Element_800215F0 *)__construct_new_array((void *)Memory_NewArray(n * sizeof(Element_800215F0) + 0x10), PictureGroup_InitElement, 0, sizeof(Element_800215F0), n);
+    if (self->count != self->data->count) {
+        PictureGroup_ClearElements(self);
+        u32 n = self->data->count;
+        self->elements = (PictureElement *)__construct_new_array((void *)Memory_NewArray(n * sizeof(PictureElement) + 0x10), PictureGroup_InitElement, 0, sizeof(PictureElement), n);
         if (self->elements == 0) {
             return 0;
         }
-        self->count = self->table->count;
-        memset(self->elements, 0, self->count * sizeof(Element_800215F0));
+        self->count = self->data->count;
+        memset(self->elements, 0, self->count * sizeof(PictureElement));
     }
-    for (u32 i = 0; i < self->table->count; i++) {
-        if (self->elements[i].sprite == 0) {
-            void *sprite = (void *)Memory_New(0x100);
-            if (sprite != 0) {
-                sprite = Picture_Create(sprite);
+    for (u32 i = 0; i < self->data->count; i++) {
+        if (self->elements[i].picture == 0) {
+            void *picture = (void *)Memory_New(0x100);
+            if (picture != 0) {
+                picture = Picture_Create(picture);
             }
-            self->elements[i].sprite = (Sprite_800215F0 *)sprite;
-            Node_Attach(self->elements[i].sprite, self->parent);
+            self->elements[i].picture = (Picture *)picture;
+            Node_Attach(self->elements[i].picture, self->parent);
         }
-        if (self->elements[i].sprite == 0) {
+        if (self->elements[i].picture == 0) {
             return 0;
         }
-        Node_SetDrawPass(self->elements[i].sprite, self->priority);
-        Picture_SetData(self->elements[i].sprite, self->table->images[i]);
-        Pane_SetRoot(self->elements[i].sprite, self->isRoot);
-        Picture_SetLinearFilter(self->elements[i].sprite, self->flag20);
+        Node_SetDrawPass(self->elements[i].picture, self->drawPass);
+        Picture_SetData(self->elements[i].picture, self->data->pictures[i]);
+        Pane_SetRoot(self->elements[i].picture, self->isRoot);
+        Picture_SetLinearFilter(self->elements[i].picture, self->linearFilter);
     }
     return 1;
 }
@@ -459,71 +437,47 @@ extern "C" s32 PictureGroup_Build(Group_800215F0 *self) {
 
 
 void PictureGroup_InitElement(void *arg0) {
-    ((PictureElement *)arg0)->moveFrom.z = 0.0f;
-    ((PictureElement *)arg0)->moveFrom.y = 0.0f;
-    ((PictureElement *)arg0)->moveFrom.x = 0.0f;
-    ((PictureElement *)arg0)->moveFrom.w = 1.0f;
-    ((PictureElement *)arg0)->moveTo.z = 0.0f;
-    ((PictureElement *)arg0)->moveTo.y = 0.0f;
-    ((PictureElement *)arg0)->moveTo.x = 0.0f;
-    ((PictureElement *)arg0)->moveTo.w = 1.0f;
-    ((PictureElement *)arg0)->colorFrom.w = 1.0f;
-    ((PictureElement *)arg0)->colorFrom.z = 1.0f;
-    ((PictureElement *)arg0)->colorFrom.y = 1.0f;
-    ((PictureElement *)arg0)->colorFrom.x = 1.0f;
-    ((PictureElement *)arg0)->colorTo.w = 1.0f;
-    ((PictureElement *)arg0)->colorTo.z = 1.0f;
-    ((PictureElement *)arg0)->colorTo.y = 1.0f;
-    ((PictureElement *)arg0)->colorTo.x = 1.0f;
+    ((PictureElement *)arg0)->moveFrom[2] = 0.0f;
+    ((PictureElement *)arg0)->moveFrom[1] = 0.0f;
+    ((PictureElement *)arg0)->moveFrom[0] = 0.0f;
+    ((PictureElement *)arg0)->moveFrom[3] = 1.0f;
+    ((PictureElement *)arg0)->moveTo[2] = 0.0f;
+    ((PictureElement *)arg0)->moveTo[1] = 0.0f;
+    ((PictureElement *)arg0)->moveTo[0] = 0.0f;
+    ((PictureElement *)arg0)->moveTo[3] = 1.0f;
+    ((PictureElement *)arg0)->colorFrom[3] = 1.0f;
+    ((PictureElement *)arg0)->colorFrom[2] = 1.0f;
+    ((PictureElement *)arg0)->colorFrom[1] = 1.0f;
+    ((PictureElement *)arg0)->colorFrom[0] = 1.0f;
+    ((PictureElement *)arg0)->colorTo[3] = 1.0f;
+    ((PictureElement *)arg0)->colorTo[2] = 1.0f;
+    ((PictureElement *)arg0)->colorTo[1] = 1.0f;
+    ((PictureElement *)arg0)->colorTo[0] = 1.0f;
 }
 #pragma push
 #pragma cplusplus on
-struct Vec_8002183C {
+struct PaneVecInit {
     f32 x, y, z, w;
-    Vec_8002183C() { x = y = z = 0.0f; w = 1.0f; }
+    PaneVecInit() { x = y = z = 0.0f; w = 1.0f; }
     void SetFlat(const f32 *from) { x = from[0]; y = from[1]; z = 0.0f; w = 1.0f; }
 } __attribute__((aligned(16)));
-struct Color_8002183C {
+struct NodeColorInit {
     f32 r, g, b, a;
-    Color_8002183C() { r = g = b = a = 1.0f; }
-    Color_8002183C &operator=(const Color_8002183C &o) { r = o.r; g = o.g; b = o.b; a = o.a; return *this; }
+    NodeColorInit() { r = g = b = a = 1.0f; }
+    NodeColorInit &operator=(const NodeColorInit &o) { r = o.r; g = o.g; b = o.b; a = o.a; return *this; }
 } __attribute__((aligned(16)));
-/* one picture of an animated group, with what is moving in it; every movement goes from 0 to 1 in so many frames */
-struct Element_8002183C {
-    void *sprite;
-    u8 moves : 1;
-    u8 moveStarts : 1;
-    u8 scales : 1;
-    u8 scaleStarts : 1;
-    u8 unkBit3 : 1;
-    u8 recolors : 1;
-    u8 recolorStarts : 1;
-    u8 fades : 1;
-    u8 fadeStarts : 1;
-    u8 unk5 : 7;
-    u8 pad6[0xA];
-    f32 moveFrom[4], moveTo[4];
-    f32 moveTime; u32 moveFrames; u8 pad38[8];
-    f32 scaleFrom[4], scaleTo[4];
-    f32 scaleTime; u32 scaleFrames; u8 pad68[0x18];
-    f32 colorFrom[4], colorTo[4];
-    f32 colorTime; u32 colorFrames;
-    f32 alphaFrom, alphaTo;
-    f32 alphaTime; u32 alphaFrames; u8 padB8[8];
-};
-struct Group_8002183C { u8 pad0[0x40]; Element_8002183C *elements; u32 count; };
 extern "C" {
 void Node_SetColor(void *, void *);
 void Pane_SetPos(void *, void *);
-Color_8002183C Math_LerpVec4(const f32 *, const f32 *, f32);
+NodeColorInit Math_LerpVec4(const f32 *, const f32 *, f32);
 }
 #pragma ppc_iro_level 1
 #pragma fp_contract off
 extern "C" void PictureGroup_Animate(void *arg0) {
-    Group_8002183C *self = (Group_8002183C *)arg0;
+    PictureGroup *self = (PictureGroup *)arg0;
     u32 i;
     for (i = 0; i < self->count; i++) {
-        Element_8002183C *e = &self->elements[i];
+        PictureElement *e = &self->elements[i];
         if (e->moves) {
             if (e->moveStarts) {
                 e->moveStarts = 0;
@@ -534,9 +488,9 @@ extern "C" void PictureGroup_Animate(void *arg0) {
                     e->moves = 0;
                 }
             }
-            Vec_8002183C position;
+            PaneVecInit position;
             Vec_Lerp(&position, e->moveFrom, e->moveTo, e->moveTime);
-            Pane_SetPos(e->sprite, &position);
+            Pane_SetPos(e->picture, &position);
         }
         if (e->scales) {
             if (e->scaleStarts) {
@@ -548,11 +502,11 @@ extern "C" void PictureGroup_Animate(void *arg0) {
                     e->scales = 0;
                 }
             }
-            Vec_8002183C from, to, scale;
+            PaneVecInit from, to, scale;
             from.SetFlat(e->scaleFrom);
             to.SetFlat(e->scaleTo);
             Vec_Lerp(&scale, (f32 *)&from, (f32 *)&to, e->scaleTime);
-            Pane_SetScale(e->sprite, &scale);
+            Pane_SetScale(e->picture, &scale);
         }
         if (e->recolors) {
             if (e->recolorStarts) {
@@ -564,9 +518,9 @@ extern "C" void PictureGroup_Animate(void *arg0) {
                     e->recolors = 0;
                 }
             }
-            Color_8002183C color;
+            NodeColorInit color;
             color = Math_LerpVec4(e->colorFrom, e->colorTo, e->colorTime);
-            Node_SetColor(e->sprite, &color);
+            Node_SetColor(e->picture, &color);
         }
         if (e->fades) {
             if (e->fadeStarts) {
@@ -578,7 +532,7 @@ extern "C" void PictureGroup_Animate(void *arg0) {
                     e->fades = 0;
                 }
             }
-            Node_SetAlpha(e->sprite, e->alphaFrom * (1.0f - e->alphaTime) + e->alphaTo * e->alphaTime);
+            Node_SetAlpha(e->picture, e->alphaFrom * (1.0f - e->alphaTime) + e->alphaTo * e->alphaTime);
         }
     }
 }
@@ -589,65 +543,65 @@ extern "C" void PictureGroup_Animate(void *arg0) {
 void PaletteAnim_New(void *arg0_) {
     s32 arg0 = (s32)arg0_;
     s32 result = (s32)Memory_New(0x60);
-    if (result != 0) result = (s32)PaletteAnim_Create((Unk80021FCC *)result);
+    if (result != 0) result = (s32)PaletteAnim_Create((PaletteAnim *)result);
     if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, -1);
 }
 
 #pragma use_lmw_stmw on
-void PaletteAnim_Load(u8 *arg0, s32 file, void *offset) {
+void PaletteAnim_Load(PaletteAnim *arg0, s32 file, void *offset) {
     extern M2C_UNK FileData_GetAddress();
     extern void *FileData_LoadPalette(s32, s32);
-    u8 *obj = (u8 *)FileData_GetAddress(file, offset);
+    PaletteAnimData *data = (PaletteAnimData *)FileData_GetAddress(file, offset);
     u32 i;
     s32 off;
-    if (obj != NULL) {
-        ((PaletteAnimData *)obj)->keys = (PaletteAnimKey *)FileData_GetAddress(file, (s32)((PaletteAnimData *)obj)->keys);
-        ((PaletteAnimData *)obj)->palettes = (PaletteData **)FileData_GetAddress(file, (s32)((PaletteAnimData *)obj)->palettes);
+    if (data != NULL) {
+        data->keys = (PaletteAnimKey *)FileData_GetAddress(file, (s32)data->keys);
+        data->palettes = (PaletteData **)FileData_GetAddress(file, (s32)data->palettes);
         i = 0;
-        off = 0;
-        for (; i < obj[0xB]; i++) {
-            *(s32 *)(*(u8 **)(obj + 0x10) + off) = (s32)FileData_LoadPalette(file, *(s32 *)(*(u8 **)(obj + 0x10) + off));
+        off = 0; /* i * 4 */
+        for (; i < data->paletteCount; i++) {
+            *(s32 *)((u8 *)data->palettes + off) = (s32)FileData_LoadPalette(file, *(s32 *)((u8 *)data->palettes + off));
             off += 4;
         }
     }
-    ((PaletteAnim *)arg0)->unk38 = obj;
-    if (obj != NULL) {
-        ((PaletteAnim *)arg0)->unk54 |= 0x80;
+    arg0->data = data;
+    if (data != NULL) {
+        arg0->restart = 1;
         PaletteAnim_Step(arg0);
-        ((PaletteAnim *)arg0)->unk54 |= 0x80;
+        arg0->restart = 1;
     }
 }
 #pragma use_lmw_stmw reset
-void PaletteAnim_SetPicture(Unk80021FCC *arg0, void *arg1_) {
+void PaletteAnim_SetPicture(PaletteAnim *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    if (arg0->picture != 0 && Picture_GetPalettes(arg0->picture) == arg0->palettes) {
-        Picture_SetPalettes((void *)arg0->picture, (void *)arg0->savedPalettes);
+    if (arg0->picture != 0 && Picture_GetPalettes((s32)arg0->picture) == (u8 *)&arg0->palettes) {
+        Picture_SetPalettes(arg0->picture, arg0->savedPalettes);
     }
     if (arg0->copyBuffer != 0) {
-        Memory_DeleteArray((void *)arg0->copyBuffer);
+        Memory_DeleteArray(arg0->copyBuffer);
         arg0->copyBuffer = 0;
     }
-    arg0->picture = arg1;
+    arg0->picture = (Picture *)arg1;
     if (arg1 != 0) {
         PaletteAnim_CopyPalettes(arg0);
     }
 }
 
-void PaletteAnim_SetPart(void *arg0, void *arg1_) {
+void PaletteAnim_SetTarget(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    ((Unk80021FCC *)arg0)->part = arg1;
+    ((PaletteAnim *)arg0)->target = (struct PaletteData *)arg1;
 }
 
-void PaletteAnim_SetPlaying(Unk80021D4C *arg0, s32 arg1) {
+void PaletteAnim_SetPlaying(PaletteAnim *arg0, s32 arg1) {
     arg0->playing = arg1;
 }
 
-void PaletteAnim_SetLoop(Unk80021D5C *arg0, s32 arg1) {
+void PaletteAnim_SetLoop(PaletteAnim *arg0, s32 arg1) {
     arg0->loop = arg1;
 }
 
 void PaletteAnim_SetSpeed(void *arg0, f32 farg0) {
-    ((Unk80021FCC *)arg0)->speed = farg0;
+    ((PaletteAnim *)arg0)->speed = farg0;
 }
 #pragma push
 
@@ -680,6 +634,6 @@ extern "C" s32 UpdateTask_OnMessage(void *arg0, void *arg1);
 #pragma scheduling reset
 
 
-void * lbl_8014EB50[8] = {
+void * gPictureGroupVtable[8] = {
     0, 0, (void *)PictureGroup_Destroy, (void *)UpdateTask_TryCast, (void *)PictureGroup_OnMessage, (void *)PictureGroup_Update, (void *)PictureGroup_End, 0
 };

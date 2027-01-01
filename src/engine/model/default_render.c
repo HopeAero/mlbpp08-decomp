@@ -2,16 +2,16 @@
 #include "common.h"
 #include "engine/file/file_format.h"
 #include "engine/gfx/types.h"
-#include "unk8003E330.h"
+#include "engine/model/types.h"
 #include "engine/model/projected_shadow_shader.h"
 #include "engine/file/disc_queue.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
 
 extern void **gCurrentModelRender;
-extern void *gModelRenderPassArgs;
+extern void *gModelRenderShape;
 extern void *ModelRender_Init(void *);
-extern void *lbl_80168A08[];
+extern void *gDefaultRenderVtable[];
 extern u8 gDefaultRenderTypeTag[4];
 int ModelRender_QueryType(int, void*, int*);
 void *DefaultRender_Get(void) {
@@ -25,7 +25,7 @@ void *DefaultRender_Get(void) {
     temp_r3 = (s32)Memory_New(0x10);
     if (temp_r3 != 0) {
         ModelRender_Init((void *)temp_r3);
-        ((RefObject *)temp_r3)->vtbl = (void *)lbl_80168A08;
+        ((RefObject *)temp_r3)->vtbl = (void *)gDefaultRenderVtable;
     }
     if (temp_r3 != 0) {
         ((RefObject *)temp_r3)->counted = 1;
@@ -43,22 +43,21 @@ int DefaultRender_QueryType(int arg0, void *arg1, int *arg2) {
     return ModelRender_QueryType(arg0, arg1, arg2);
 }
 
-#include "VObj80060B68.h"
 #pragma cplusplus on
-extern "C" void DefaultRender_DrawPass(VObj80060B68 *arg0, void *arg1) {
+extern "C" void DefaultRender_DrawPass(ModelShader *arg0, void *arg1) {
     s32 value;
-    gModelRenderPassArgs = arg1;
-    value = ((s32 *)arg1)[1];
+    gModelRenderShape = arg1;
+    value = (s32)((ShapeData *)arg1)->geometry;
     gCurrentModelRender = (void **)arg0;
-    arg0->vf24(value);
+    arg0->drawModel(value);
     gCurrentModelRender = 0;
 }
 #pragma cplusplus reset
 
-Unk8003E330* DefaultRender_Init(register Unk8003E330* arg0) {
-    void* table = ((u8 *)lbl_80168A08);
+RefObject* DefaultRender_Init(register RefObject* arg0) {
+    void* table = ((u8 *)gDefaultRenderVtable);
     ModelRender_Init(arg0);
-    arg0->unk0 = table;
+    arg0->vtbl = table;
     return arg0;
 }
 
@@ -82,7 +81,7 @@ void *DefaultRender_Destroy(void *arg0, s32 arg1) {
 extern void ModelRender_BeginPass(s32, s32);
 extern void ModelRender_EndPass(void *);
 extern void ModelRender_SetTexture(void);
-void *lbl_80168A08[16] = {
+void *gDefaultRenderVtable[16] = {
     0, 0, (void *)RefObject_Release, (void *)DefaultRender_QueryType, (void *)DefaultRender_Destroy, (void *)ModelRender_GetPassCount, (void *)ModelRender_BeginPass,
     (void *)ModelRender_EndPass, (void *)DefaultRender_DrawPass, (void *)ModelRender_DrawModel, (void *)ModelRender_BeginModel, (void *)ModelRender_SetVertexFormat,
     (void *)ModelRender_SetSurface, (void *)ModelRender_SetTexture, (void *)ModelRender_EndModel, (void *)ModelRender_LoadMatrixList

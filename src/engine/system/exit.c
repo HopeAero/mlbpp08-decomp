@@ -9,27 +9,9 @@
 #include "engine/system/exit.h"
 #include "engine/system/sound.h"
 
-#pragma cplusplus on
-struct Vec4_42730 {
-    f32 x, y, z, w;
-    Vec4_42730(f32 x_, f32 y_, f32 z_, f32 w_) : x(x_), y(y_), z(z_), w(w_) {}
-} __attribute__((aligned(16)));
-#pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*gHomeMenuStates[])();
-extern "C" void (PtmfHolder::*gHomeMenuDrawStates[])();
-extern "C" void (PtmfHolder::*lbl_80155FFC)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FF0)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FD8)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FE4)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FCC)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FC0)(s32);
 
-extern "C" void (PtmfHolder::*lbl_80155FB4)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FA8)(s32);
-extern "C" void (PtmfHolder::*lbl_80155F90)(s32);
-extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 
 #pragma cplusplus reset
 
@@ -71,8 +53,6 @@ extern "C" { void PADControlMotor(s32, s32); }
 #pragma push
 #pragma ppc_iro_level 1
 
-/* Starts the renderer: video mode, frame buffer, command buffer, copy buffer, default lights and a first clear. */
-
 #pragma pop
 
 #pragma dont_inline on
@@ -83,23 +63,10 @@ extern "C" { void PADControlMotor(s32, s32); }
 #pragma scheduling reset
 
 
-/* Loads the bone matrices of a model (or only the view when there are none) and their rotation part. */
-
-#define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
-#define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
-#define ABS_466D8(a) ((a) >= 0 ? (a) : -(a))
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-#define GFX_MAX(a, b) ((a) > (b) ? (a) : (b))
-#define GFX_MIN(a, b) ((a) > (b) ? (b) : (a))
-#define GFX_ABS(a) ((a) >= 0 ? (a) : -(a))
-
-/* 2D camera for a picture of Layout_GetWidth x Layout_GetHeight units, centred vertically on the screen. */
-
-/* 2D camera that covers the whole screen, one unit per pixel. */
 
 #pragma scheduling 603
 #pragma scheduling 750
@@ -110,32 +77,20 @@ extern "C" { void PADControlMotor(s32, s32); }
 
 #pragma push
 #pragma fp_contract off
-#define GX_FIFO_F32 (*(volatile f32 *)0xCC008000)
 
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
-#define GX_FIFO_F32_8004A0B0 (*(volatile f32 *)0xCC008000)
-
-/* Textured rectangle in one colour. rect and uv are {x0, y0, x1, y1}; snap rounds the corners to whole pixels. */
 
 #pragma pop
-
-/* Textured quadrilateral in one colour, as a strip of 4 free corners; uv is {u0, v0, u1, v1}. snap rounds the corners to whole pixels. */
 
 #pragma pop
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
-#define GX_FIFO_F32_8004ABA4 (*(volatile f32 *)0xCC008000)
-
-/* Rectangle of the loaded texture in one colour; uv is given in texels and divided by the size of the texture. */
 
 #pragma pop
 
-#define MAX_4C3E0(a, b) ((a) > (b) ? (a) : (b))
-#define MIN_4C3E0(a, b) ((a) > (b) ? (b) : (a))
-#define ABS_4C3E0(a) ((a) >= 0 ? (a) : -(a))
 
 #pragma use_lmw_stmw on
 
@@ -148,7 +103,6 @@ extern "C" { void PADControlMotor(s32, s32); }
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*gHomeMenuStates[])();
 
 #pragma opt_propagation off
 
@@ -165,12 +119,8 @@ M2C_UNK VIWaitForRetrace();
 #pragma opt_propagation off
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" {  }
-
 #pragma cplusplus reset
 #pragma pop
-
-/* Runs the HOME button menu for one frame: opens it, waits for the choice, fades the sound. */
 
 #pragma pop
 
@@ -184,12 +134,7 @@ extern "C" {  }
 #pragma dont_inline on
 #pragma opt_optimizecontrolflow off
 
-/* Draws the HOME button menu, or the fading "HOME is not available" icon. */
-
 #pragma pop
-
-#define GX_FIFO_S16_8004DD84 (*(volatile s16 *)0xCC008000)
-/* Draws the "HOME button not available" icon with the given opacity and puts the renderer state back. */
 
 #pragma opt_propagation off
 
@@ -222,38 +167,29 @@ extern "C" {  }
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-/* Callback-driven request setup. */
-
 #pragma use_lmw_stmw off
 
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-/* End request setup. */
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156050)(s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_8015605C)(s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156068)(s32);
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156074)(s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156080)(s32);
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_8015608C)(s32);
 
 #pragma cplusplus reset
 
@@ -261,8 +197,6 @@ extern "C" void (PtmfHolder::*lbl_8015608C)(s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156098)(s32);
-extern "C" void (PtmfHolder::*lbl_801560A4)(s32);
 #pragma cplusplus reset
 
 #pragma scheduling on

@@ -1,5 +1,6 @@
 /* Functions from 0x8001F67C to 0x8001FFC8, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -7,37 +8,25 @@
 #include "engine/system/tex_set.h"
 #include "engine/gfx/gfx.h"
 #include "engine/gfx/render_state.h"
-#pragma cplusplus on
-struct VObj8001F7DC {
-    virtual void vf08();
-};
-struct Ref8001F6C0 {
-    virtual void vf08();
-    u8 unk4;
-    s32 refs;
-};
-struct Obj8001F6C0 {
-    void *vtbl;
-    u8 pad4[0xD8];
-    Ref8001F6C0 *ref;
-    s32 unkE0;
-    s32 buffer;
-    s32 text;
-    s32 charWidth;
-    s32 lineHeight;
-    f32 rect[4];
-    s32 unk104;
-    u8 framed : 1;
-    u8 unk108_0 : 7;
-    f32 border;
-    f32 color[4];
-};
-extern "C" {
-}
-#pragma cplusplus reset
+/* A text drawn with the font of the engine: 16 x 16 cells, one byte for each character. */
+typedef struct BuiltinText {
+    /* 000 */ Pane pane;
+    /* 0DC */ struct RefCounted *renderState;
+    /* 0E0 */ s32 unkE0;
+    /* 0E4 */ void *buffer;         /* the memory of text */
+    /* 0E8 */ char *text;
+    /* 0EC */ s32 charWidth;
+    /* 0F0 */ s32 lineHeight;
+    /* 0F4 */ PaneRect rect;        /* the text starts at its left top corner */
+    /* 104 */ s32 unk104;
+    /* 108 */ u8 framed : 1;        /* draws each character again, larger and smaller, in frameColor */
+    u8 unk108_1 : 7;
+    /* 10C */ f32 border;
+    /* 110 */ f32 frameColor[4];
+} BuiltinText;
 
 extern s32 gBuiltinTextTypeId;
-extern void *lbl_8014EAE0[];
+extern void *gBuiltinTextVtable[];
 extern s32 gBuiltinTextCount;
 int BuiltinText_TryCast(int arg0, void *arg1, int *arg2) {
     if (arg1 == &gBuiltinTextTypeId) {
@@ -48,7 +37,7 @@ int BuiltinText_TryCast(int arg0, void *arg1, int *arg2) {
 }
 
 void BuiltinText_GetLocalRect(f32 *__restrict arg0, u8 *__restrict arg1) {
-    f32 *src = (f32 *)(arg1 + 0xF4);
+    f32 *src = (f32 *)&((BuiltinText *)arg1)->rect;
     arg0[0] = src[0];
     arg0[1] = src[1];
     arg0[2] = src[2];
@@ -56,18 +45,18 @@ void BuiltinText_GetLocalRect(f32 *__restrict arg0, u8 *__restrict arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void *BuiltinText_Create(Obj8001F6C0 *arg0) {
+extern "C" void *BuiltinText_Create(BuiltinText *arg0) {
     f32 color[4] __attribute__((aligned(16)));
-    Ref8001F6C0 *ref;
+    RefCounted *ref;
     Pane_Create(arg0);
-    arg0->vtbl = ((u8 *)lbl_8014EAE0);
-    arg0->rect[0] = 0.0f;
-    arg0->rect[1] = 0.0f;
-    arg0->rect[2] = 0.0f;
-    arg0->rect[3] = 0.0f;
-    arg0->color[0] = arg0->color[1] = arg0->color[2] = arg0->color[3] = 1.0f;
+    arg0->pane.node.vtbl = gBuiltinTextVtable;
+    arg0->rect.left = 0.0f;
+    arg0->rect.top = 0.0f;
+    arg0->rect.right = 0.0f;
+    arg0->rect.bottom = 0.0f;
+    arg0->frameColor[0] = arg0->frameColor[1] = arg0->frameColor[2] = arg0->frameColor[3] = 1.0f;
     gBuiltinTextCount++;
-    arg0->ref = 0;
+    arg0->renderState = 0;
     arg0->unkE0 = 0;
     arg0->buffer = 0;
     arg0->text = 0;
@@ -80,21 +69,21 @@ extern "C" void *BuiltinText_Create(Obj8001F6C0 *arg0) {
     color[1] = 0.0f;
     color[2] = 0.0f;
     color[3] = 1.0f;
-    arg0->color[0] = color[0];
-    arg0->color[1] = color[1];
-    arg0->color[2] = color[2];
-    arg0->color[3] = color[3];
-    if (arg0->ref != 0) {
-        arg0->ref->vf08();
-        arg0->ref = 0;
+    arg0->frameColor[0] = color[0];
+    arg0->frameColor[1] = color[1];
+    arg0->frameColor[2] = color[2];
+    arg0->frameColor[3] = color[3];
+    if (arg0->renderState != 0) {
+        arg0->renderState->release();
+        arg0->renderState = 0;
     }
-    ref = (Ref8001F6C0 *)RenderState_GetOverlay();
+    ref = (RefCounted *)RenderState_GetOverlay();
     if (ref != 0) {
-        ref->refs++;
-        arg0->ref = ref;
+        ref->refCount++;
+        arg0->renderState = ref;
     }
     if (ref != 0) {
-        ref->vf08();
+        ref->release();
     }
     return arg0;
 }
@@ -103,17 +92,17 @@ extern "C" void *BuiltinText_Create(Obj8001F6C0 *arg0) {
 #pragma cplusplus on
 extern "C" void *BuiltinText_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        VObj8001F7DC *obj;
-        *(void **)arg0 = ((u8 *)lbl_8014EAE0);
-        if (*(void **)((u8 *)arg0 + 0xE4) != 0) {
-            Memory_DeleteArray(*(void **)((u8 *)arg0 + 0xE4));
-            *(void **)((u8 *)arg0 + 0xE4) = 0;
+        RefCounted *obj;
+        ((BuiltinText *)arg0)->pane.node.vtbl = gBuiltinTextVtable;
+        if (((BuiltinText *)arg0)->buffer != 0) {
+            Memory_DeleteArray(((BuiltinText *)arg0)->buffer);
+            ((BuiltinText *)arg0)->buffer = 0;
         }
-        obj = *(VObj8001F7DC **)((u8 *)arg0 + 0xDC);
-        *(void **)((u8 *)arg0 + 0xE0) = 0;
+        obj = ((BuiltinText *)arg0)->renderState;
+        ((BuiltinText *)arg0)->unkE0 = 0;
         if (obj != 0) {
-            obj->vf08();
-            *(void **)((u8 *)arg0 + 0xDC) = 0;
+            obj->release();
+            ((BuiltinText *)arg0)->renderState = 0;
         }
         gBuiltinTextCount--;
         Pane_Destroy(arg0, 0);
@@ -122,22 +111,11 @@ extern "C" void *BuiltinText_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 #pragma cplusplus reset
-typedef struct TexObj_8001F89C { u32 dummy[8]; } TexObj_8001F89C;
-/* text drawn with the engine's built-in fixed-width font */
-typedef struct DebugText_8001F89C {
-    u8 pad0[0xDC];
-    void *renderState;
-    u8 padE0[8];
-    char *text;
-    s32 charWidth;
-    s32 lineHeight;
-    f32 x;
-    f32 y;
-} DebugText_8001F89C;
-static inline GfxMtx44 *Projection_8001F89C(void *renderer) {
+typedef struct TexObj { u32 dummy[8]; } TexObj;
+static inline GfxMtx44 *GetProjection(void *renderer) {
     return &((GfxState *)renderer)->projection;
 }
-static inline void GlyphP_8001F89C(DebugText_8001F89C *self, const u8 *c, f32 x, f32 y) {
+static inline void DrawCharacter(BuiltinText *self, const u8 *c, f32 x, f32 y) {
     extern void BuiltinText_DrawGlyph(void *, f32, f32, f32, f32);
     u32 cell = *c - ' ';
     BuiltinText_DrawGlyph(self, x, y, (cell & 0xF) * 16, cell & 0xF0);
@@ -150,8 +128,8 @@ void BuiltinText_Draw(void *arg0) {
     extern void BuiltinText_DrawGlyph(void *, f32, f32, f32, f32);
     extern void GXSetTexCoordGen2(s32, s32, s32, s32, s32, s32);
     extern void GXSetNumTexGens(s32);
-    extern void GXInitTexObj(TexObj_8001F89C *, void *, u16, u16, s32, s32, s32, s32);
-    extern void GXLoadTexObj(TexObj_8001F89C *, s32);
+    extern void GXInitTexObj(TexObj *, void *, u16, u16, s32, s32, s32, s32);
+    extern void GXLoadTexObj(TexObj *, s32);
     extern void GXSetTevColorIn(s32, s32, s32, s32, s32);
     extern void GXSetTevAlphaIn(s32, s32, s32, s32, s32);
     extern void GXSetTevColorOp(s32, s32, s32, s32, s32, s32);
@@ -161,14 +139,14 @@ void BuiltinText_Draw(void *arg0) {
     GfxMtx44 projection;
     GfxMtx34 view;
     GfxMtx34 modelView;
-    TexObj_8001F89C font;
+    TexObj font;
     GfxViewport viewport;
     u32 cell;   /* set for any other control character, never read: the original keeps that jump */
     s32 texMap;
     s32 texCoord;
     char *text;
     u32 column;
-    DebugText_8001F89C *self = arg0;
+    BuiltinText *self = arg0;
     s32 stage;
     f32 left;
     f32 x;
@@ -178,7 +156,7 @@ void BuiltinText_Draw(void *arg0) {
         return;
     }
     Pane_StartClip(self);
-    RenderState_Use(self->renderState);
+    RenderState_Use((void **)self->renderState);
     Gfx_ResetTexMaps(gGraphics);
     Gfx_ResetTexCoords(gGraphics);
     texMap = Gfx_AddTexMap(gGraphics);
@@ -197,14 +175,14 @@ void BuiltinText_Draw(void *arg0) {
     GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
     GXSetTevAlphaIn(stage, 7, 5, 4, 7);
     Gfx_AddTevColorStage(gGraphics);
-    memcpy(&projection, Projection_8001F89C(gGraphics), sizeof(projection));
+    memcpy(&projection, GetProjection(gGraphics), sizeof(projection));
     view = gGraphics->modelMatrix;
     modelView = gGraphics->viewMatrix;
     viewport = *(GfxViewport *)Gfx_GetViewport(gGraphics);
     Gfx_SetVirtualScreenCamera(gGraphics);
     Pane_SetScissor(self);
-    left = self->x;
-    y = self->y;
+    left = self->rect.left;
+    y = self->rect.top;
     x = left;
     column = 0;
     for (text = self->text; *text != 0; text++) {
@@ -230,7 +208,7 @@ void BuiltinText_Draw(void *arg0) {
                 break;
             }
         } else {
-            GlyphP_8001F89C(self, (u8 *)text, x, y);
+            DrawCharacter(self, (u8 *)text, x, y);
             column++;
             x += self->charWidth;
         }
@@ -244,17 +222,12 @@ void BuiltinText_Draw(void *arg0) {
 #pragma pop
 #pragma push
 #pragma cplusplus on
-struct Vec_8001FCF4 { f32 x, y, z, w; } __attribute__((aligned(16)));
-struct Window_8001FCF4 {
-    u8 pad0[0x30]; f32 tint[4]; u8 pad40[0x64]; f32 depth; u8 padA8[4]; f32 matrix[12];
-    u8 padDC[0x10]; s32 cellWidth; s32 cellHeight; u8 padF4[0x14];
-    u8 framed : 1; u8 flags : 7; u8 pad109[3]; f32 border; f32 color[4];
-};
+struct AlignedVec { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" void BuiltinText_DrawGlyph(void *arg0, f32 x, f32 y, f32 s, f32 t) {
     extern void Mtx_MultVec4(f32 *, void *, void *);
-    Window_8001FCF4 *self = (Window_8001FCF4 *)arg0;
-    f32 z = -(self->depth + Layout_GetDepthOffset());
-    Vec_8001FCF4 rect, uv, first, second, frame, placed, placed2;
+    BuiltinText *self = (BuiltinText *)arg0;
+    f32 z = -(self->pane.depth + Layout_GetDepthOffset());
+    AlignedVec rect, uv, first, second, frame, placed, placed2;
     rect.x = 0.0f;
     rect.y = 0.0f;
     rect.z = 0.0f;
@@ -269,17 +242,17 @@ extern "C" void BuiltinText_DrawGlyph(void *arg0, f32 x, f32 y, f32 s, f32 t) {
     second.w = 1.0f;
     first.x = x;
     first.y = y;
-    second.x = first.x + (f32)self->cellWidth;
-    second.y = first.y + (f32)self->cellHeight;
+    second.x = first.x + (f32)self->charWidth;
+    second.y = first.y + (f32)self->lineHeight;
     {
-        Mtx_MultVec4((f32 *)&placed, self->matrix, &first);
+        Mtx_MultVec4((f32 *)&placed, self->pane.matrix, &first);
         first.x = placed.x;
         first.y = placed.y;
         first.z = placed.z;
         first.w = placed.w;
     }
     {
-        Mtx_MultVec4((f32 *)&placed2, self->matrix, &second);
+        Mtx_MultVec4((f32 *)&placed2, self->pane.matrix, &second);
         second.x = placed2.x;
         second.y = placed2.y;
         second.z = placed2.z;
@@ -306,14 +279,14 @@ extern "C" void BuiltinText_DrawGlyph(void *arg0, f32 x, f32 y, f32 s, f32 t) {
         frame.y = first.y - self->border;
         frame.z = second.x + self->border;
         frame.w = second.y + self->border;
-        Gfx_DrawTexturedRect(gGraphics, (f32 *)&frame, (f32 *)&uv, self->color, 1, z);
+        Gfx_DrawTexturedRect(gGraphics, (f32 *)&frame, (f32 *)&uv, self->frameColor, 1, z);
         frame.x = rect.x + self->border;
         frame.y = rect.y + self->border;
         frame.z = rect.z - self->border;
         frame.w = rect.w - self->border;
-        Gfx_DrawTexturedRect(gGraphics, (f32 *)&frame, (f32 *)&uv, self->color, 1, z);
+        Gfx_DrawTexturedRect(gGraphics, (f32 *)&frame, (f32 *)&uv, self->frameColor, 1, z);
     }
-    Gfx_DrawTexturedRect(gGraphics, (f32 *)&rect, (f32 *)&uv, self->tint, 1, z);
+    Gfx_DrawTexturedRect(gGraphics, (f32 *)&rect, (f32 *)&uv, (f32 *)&self->pane.node.color, 1, z);
 }
 #pragma pop
 
@@ -323,7 +296,7 @@ extern void Pane_UpdateMatrix(void *);
 u8 gBuiltinFontImage[32768] = {
 #include "assets/gBuiltinFontImage.inc"
 };
-void *lbl_8014EAE0[16] = {
+void *gBuiltinTextVtable[16] = {
     0, 0, (void *)BuiltinText_Destroy, (void *)BuiltinText_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,
     (void *)BuiltinText_Draw, (void *)Pane_EndClip, (void *)BuiltinText_GetLocalRect, 0

@@ -80,7 +80,7 @@ Vec fn_1_702320(void *);
 Vec fn_1_702328(void *);
 Vec Vec_Scale(const Vec &, f32);
 void Vec_Cross(Vec *, const Vec *, const Vec *);
-extern Vec lbl_802B59B0;
+extern Vec gColorGreen;
 void Ball_LeaveField(u32);
 s32 abs(s32);
 u8 Pitch_GetFinalStep(s32);
@@ -2028,7 +2028,7 @@ void Ball_MoveInField(void) {
                 Vec way(field->ballVx, 0.0f, field->ballVz);
                 Vec side;
                 Vec_NormalizeSelf(&way);
-                Vec_Cross(&side, &way, &lbl_802B59B0);
+                Vec_Cross(&side, &way, &gColorGreen);
                 Vec_NormalizeSelf(&side);
                 if (field->ballX > 0.0f) {
                     side = Vec_Scale(side, 0.3f * -10.26739f);

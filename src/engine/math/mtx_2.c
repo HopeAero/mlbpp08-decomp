@@ -235,9 +235,9 @@ void Mtx_GetTranslation(f32 *__restrict arg0, Mtx34 *__restrict arg1) {
     arg0[3] = kMtxOne;
 }
 
-typedef struct Pos_8005FFD0 { f32 x, y, z; } Pos_8005FFD0;
+typedef struct Translation { f32 x, y, z; } Translation;
 #pragma scheduling off
-void Mtx_GetTranslation3(f32 (*mtx)[4], Pos_8005FFD0 *pos) {
+void Mtx_GetTranslation3(f32 (*mtx)[4], Translation *pos) {
     f32 z, y, x;
 
     x = mtx[0][3];

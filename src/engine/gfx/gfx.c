@@ -1,6 +1,8 @@
 /* Functions from 0x80041780 to 0x80042730. */
 #include "common.h"
 #include "engine/types.h"
+#include "engine/gfx/types.h"
+#include "engine/gfx/disc_error_screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/sprite.h"
 #include "engine/file/depth_clear.h"
@@ -20,58 +22,26 @@ s32 DisplayListBuffer_GetSize(void *);
 #ifdef __cplusplus
 }
 #endif
-extern void *lbl_80155D58[];
+extern void *gDisplayListBufferVtable[];
 #include "unk8003E330.h"
-extern void *lbl_80155D68[];
+extern void *gDiscErrorScreenVtable[];
 
 #pragma cplusplus on
-struct VBase5C {
+/* the last method is Remote_StartRumble */
+struct RumbleMethods {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
     virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
     virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v5C(s32);
+    virtual void v50(); virtual void StartRumble(s32);
 };
-struct Vec4_42730 {
-    f32 x, y, z, w;
-    Vec4_42730(f32 x_, f32 y_, f32 z_, f32 w_) : x(x_), y(y_), z(z_), w(w_) {}
-} __attribute__((aligned(16)));
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*gHomeMenuStates[])();
-extern "C" void (PtmfHolder::*gHomeMenuDrawStates[])();
-extern "C" void (PtmfHolder::*lbl_80155FFC)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FF0)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FD8)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FE4)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FCC)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FC0)(s32);
 
-extern "C" void (PtmfHolder::*lbl_80155FB4)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FA8)(s32);
-extern "C" void (PtmfHolder::*lbl_80155F90)(s32);
-extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 
 #pragma cplusplus reset
-
-typedef struct Unk800423CCEntry {
-    u8 ready;
-    u8 used;
-    u8 unk2[2];
-    s32 data;
-    s32 length;
-} Unk800423CCEntry;
-
-typedef struct Unk800423CC {
-    void *vtbl;
-    s32 count;
-    s32 index;
-    s32 size;
-    Unk800423CCEntry *entries;
-    s32 cursor;
-} Unk800423CC;
 
 void *memset(void *, int, unsigned long);
 
@@ -83,12 +53,24 @@ extern void KPADSetHoriParam(s32, f32, f32);
 extern void KPADSetDistParam(s32, f32, f32);
 extern void KPADSetAccParam(s32, f32, f32);
 extern void* memset(void*, int, u32);
-extern void *lbl_80155CF0[];
+extern void *gRemoteVtable[];
 extern Unk8003E330* Pad_Create(Unk8003E330*);
 
-/* A rumble pattern: levels and how long each one lasts. */
-typedef struct RumbleStep { s32 wait; f32 level; } RumbleStep;
-typedef struct RumblePattern { u32 flags; RumbleStep *steps; } RumblePattern;
+/* Repeat state of one button: how long it has been held and whether this frame counts as a press. */
+typedef struct ButtonRepeat {
+    u8 trigger : 1;
+    u16 held : 15;
+    u16 cycle;
+} ButtonRepeat;
+
+/* What Pad_GetState gives: one frame of a pad, the same for every controller. */
+typedef struct PadState {
+    /* 00 */ u32 buttons;
+    /* 04 */ s32 unk4;
+    /* 08 */ f32 stickX, stickY;
+    /* 10 */ f32 subX, subY;
+    /* 18 */ f32 triggerR, triggerL;
+} PadState;
 
 /* The remote of one player. */
 typedef struct Remote {
@@ -96,20 +78,27 @@ typedef struct Remote {
     /* 04 */ s32 chan;
     /* 08 */ u8 paused;          /* the rumble */
     /* 0C */ s32 rumbleKind;     /* number given to Remote_StartRumble; -1 when the pattern came from outside */
-    /* 10 */ u8 pad10[4];
+    /* 10 */ s32 index;          /* state of this frame in history */
     /* 14 */ s32 historySize;    /* pad states kept */
-    /* 18 */ u8 pad18[0x5C];
-    /* 74 */ void *history;
+    /* 18 */ ButtonRepeat buttons[19];
+    /* 64 */ ButtonRepeat stick[4]; /* up, down, left, right */
+    /* 74 */ PadState *history;
     /* 78 */ u8 pad78[4];
     /* 7C */ RumblePattern *script;
     /* 80 */ s32 pos;
     /* 84 */ s32 timer;
 } Remote;
 
+/* The part of PadManager with the last samples of the remotes. */
+typedef struct RemoteSamples {
+    /* 000 */ u8 pad0[0x6A0];
+    /* 6A0 */ KpadStatus samples[4][16];
+} RemoteSamples;
+
 void* Remote_Create(void* arg0) {
     void* result = arg0;
     Pad_Create(result);
-    *(void ***)result = lbl_80155CF0;
+    ((Remote *)result)->vtbl = gRemoteVtable;
     return result;
 }
 
@@ -145,12 +134,12 @@ s32 Remote_Init(Remote *arg0, s32 arg1) {
 }
 
 /* 1 = remote alone, 2 = with nunchuk, 3 = with classic controller, 4 = anything else or nothing. */
-s32 Remote_GetDeviceKind(Unk8003E330 *arg0)
+s32 Remote_GetDeviceKind(Remote *arg0)
 {
-  u8 *Pad_GetManager(Unk8003E330 *);
-  s32 index = arg0->unk4;
-  u8 *entry = Pad_GetManager(arg0) + (index * 0x840);
-  s32 value = entry[0x6FC];
+  RemoteSamples *Pad_GetManager(Remote *);
+  s32 index = arg0->chan;
+  KpadStatus *sample = Pad_GetManager(arg0)->samples[index];
+  s32 value = sample->deviceType;
   s32 result;
   if (value == 0)
   {
@@ -186,11 +175,11 @@ s32 Remote_GetDeviceKind(Unk8003E330 *arg0)
 
 }
 
-s32 Remote_IsKnownDevice(Unk8003E330 *arg0) {
-    u8 *Pad_GetManager(Unk8003E330 *);
-    s32 index = arg0->unk4;
-    u8 *entry = Pad_GetManager(arg0) + (index * 0x840);
-    s32 value = entry[0x6FC];
+s32 Remote_IsKnownDevice(Remote *arg0) {
+    RemoteSamples *Pad_GetManager(Remote *);
+    s32 index = arg0->chan;
+    KpadStatus *sample = Pad_GetManager(arg0)->samples[index];
+    s32 value = sample->deviceType;
     s32 result;
     if (value == 0) {
         goto case0;
@@ -227,9 +216,9 @@ void Remote_StartRumble(Remote *arg0, s32 arg1) {
 
 #pragma cplusplus on
 /* A null pattern stops the rumble. */
-extern "C" void Remote_StartRumblePattern(VBase5C* arg0, s32 arg1) {
+extern "C" void Remote_StartRumblePattern(RumbleMethods* arg0, s32 arg1) {
     if (arg1 == 0) {
-        arg0->v5C(0);
+        arg0->StartRumble(0);
         return;
     }
     ((Remote *)arg0)->rumbleKind = -1;
@@ -238,9 +227,9 @@ extern "C" void Remote_StartRumblePattern(VBase5C* arg0, s32 arg1) {
     ((Remote *)arg0)->timer = 0;
 }
 #pragma cplusplus on
-extern "C" { u8 *Pad_GetManager(Unk8003E330 *); s32 PadManager_IsMotorEnabled(void); void WPADControlMotor(s32, s32); }
-static inline s32 Mode_80041F7C(u8 *p, s32 chan) {
-    switch ((p + chan * 2112)[1788]) {
+extern "C" { RemoteSamples *Pad_GetManager(Remote *); s32 PadManager_IsMotorEnabled(void); void WPADControlMotor(s32, s32); }
+static inline s32 Remote_GetKindOf(RemoteSamples *p, s32 chan) {
+    switch (p->samples[chan][0].deviceType) {
     case 0:
         return 1;
     case 1:
@@ -251,36 +240,15 @@ static inline s32 Mode_80041F7C(u8 *p, s32 chan) {
         return 4;
     }
 }
-static inline void Stop_80041F7C(Remote *o) {
+static inline void Remote_StopRumble(Remote *o) {
     if (o->script != 0) {
         o->script = 0;
         WPADControlMotor(o->chan, 0);
     }
 }
 #pragma cplusplus on
-/* Repeat state of one button: how long it has been held and whether this frame counts as a press. */
-struct Repeat_80041A30 {
-    u8 trigger : 1;
-    u16 held : 15;
-    u16 cycle;
-};
-struct PadState_80041A30 { u32 buttons; s32 unk4; f32 stickX, stickY, subX, subY, triggerR, triggerL; };
-/* One sample of a remote (KPADStatus): buttons, kind of extension and the extension's own data. */
-struct PadSample_80041A30 {
-    u32 hold;
-    u8 pad4[0x5C - 4];
-    u8 extension;
-    u8 pad5D[3];
-    union {
-        struct { f32 x, y; } nunchuk;
-        struct { u32 hold; s32 unk4, unk8; f32 lx, ly, rx, ry, lt, rt; } classic;
-    } ext;
-};
-struct PadManager_80041A30 {
-    u8 pad0[0x6A0];
-    PadSample_80041A30 samples[4][16];
-};
-struct Pad_80041A30 {
+/* the methods of a pad that Remote_Update uses */
+struct RemoteMethods {
     virtual void v08();
     virtual void v0C();
     virtual void v10();
@@ -291,33 +259,27 @@ struct Pad_80041A30 {
     virtual void v24();
     virtual void v28();
     virtual void v2C();
-    virtual f32 Stick(s32 vertical);
-    s32 channel;
-    u8 pad8[8];
-    s32 index;
-    s32 count;
-    Repeat_80041A30 buttons[19];
-    Repeat_80041A30 stick[4];
+    virtual f32 GetAxis(s32 vertical);
 };
 extern "C" {
-    extern u32 lbl_8031A068;
-    extern u32 lbl_8031A06C;
-    extern f32 lbl_8031A070;
+    extern u32 gPadRepeatDelay;
+    extern u32 gPadRepeatInterval;
+    extern f32 gPadStickThreshold;
     s32 Pad_GetState(void *);
     u32 Remote_ConvertButtons(void *, u32);
     s32 Remote_ConvertClassicButtons(void *, u32);
     void Remote_UpdateRumble(void *);
 }
-static inline void Step_80041A30(Repeat_80041A30 *r, s32 down) {
+static inline void ButtonRepeat_Update(ButtonRepeat *r, s32 down) {
     if (down) {
-        if (r->held > lbl_8031A068) {
+        if (r->held > gPadRepeatDelay) {
             if (r->cycle == 0) {
                 r->trigger = 1;
             } else {
                 r->trigger = 0;
             }
             r->cycle++;
-            r->cycle %= lbl_8031A06C;
+            r->cycle %= gPadRepeatInterval;
         } else {
             if (r->held == 0) {
                 r->trigger = 1;
@@ -332,7 +294,7 @@ static inline void Step_80041A30(Repeat_80041A30 *r, s32 down) {
         r->cycle = 0;
     }
 }
-static inline void Clamp_80041A30(f32 *v, f32 lo, f32 hi) {
+static inline void Remote_Clamp(f32 *v, f32 lo, f32 hi) {
     if (*v < lo) {
         *v = lo;
     } else if (*v > hi) {
@@ -341,38 +303,38 @@ static inline void Clamp_80041A30(f32 *v, f32 lo, f32 hi) {
 }
 /* Per-frame update of one controller: button repeat, then buttons and sticks of the remote and its extension. */
 extern "C" void Remote_Update(void *arg0) {
-    Pad_80041A30 *p = (Pad_80041A30 *)arg0;
+    Remote *p = (Remote *)arg0;
     u32 i;
-    Repeat_80041A30 *r;
-    PadState_80041A30 *state;
+    ButtonRepeat *r;
+    PadState *state;
     s32 channel;
-    PadSample_80041A30 *sample;
+    KpadStatus *sample;
 
     r = p->buttons;
     for (i = 0; i < 19; i++, r++) {
-        Step_80041A30(r, p->IsDown(i));
+        ButtonRepeat_Update(r, ((RemoteMethods *)p)->IsDown(i));
     }
     r = p->stick;
     for (i = 0; i < 4; i++, r++) {
         bool down = false;
         switch (i) {
         case 0:
-            down = p->Stick(1) <= -lbl_8031A070;
+            down = ((RemoteMethods *)p)->GetAxis(1) <= -gPadStickThreshold;
             break;
         case 1:
-            down = p->Stick(1) >= lbl_8031A070;
+            down = ((RemoteMethods *)p)->GetAxis(1) >= gPadStickThreshold;
             break;
         case 2:
-            down = p->Stick(0) <= -lbl_8031A070;
+            down = ((RemoteMethods *)p)->GetAxis(0) <= -gPadStickThreshold;
             break;
         case 3:
-            down = p->Stick(0) >= lbl_8031A070;
+            down = ((RemoteMethods *)p)->GetAxis(0) >= gPadStickThreshold;
             break;
         }
-        Step_80041A30(r, down);
+        ButtonRepeat_Update(r, down);
     }
-    p->index = (p->index + 1) % p->count;
-    state = (PadState_80041A30 *)Pad_GetState(p);
+    p->index = (p->index + 1) % p->historySize;
+    state = (PadState *)Pad_GetState(p);
     state->buttons = 0;
     state->unk4 = 0;
     state->stickX = 0.0f;
@@ -381,32 +343,32 @@ extern "C" void Remote_Update(void *arg0) {
     state->subY = 0.0f;
     state->triggerR = 0.0f;
     state->triggerL = 0.0f;
-    channel = p->channel;
-    sample = ((PadManager_80041A30 *)Pad_GetManager((Unk8003E330 *)p))->samples[channel];
-    state = (PadState_80041A30 *)Pad_GetState(p);
+    channel = p->chan;
+    sample = Pad_GetManager(p)->samples[channel];
+    state = (PadState *)Pad_GetState(p);
     state->buttons |= Remote_ConvertButtons(p, sample->hold);
-    switch (sample->extension) {
+    switch (sample->deviceType) {
     case 1:
-        state->stickX += sample->ext.nunchuk.x;
-        state->stickY += -sample->ext.nunchuk.y;
+        state->stickX += sample->ext.nunchuk.stick.x;
+        state->stickY += -sample->ext.nunchuk.stick.y;
         break;
     case 2:
         state->buttons &= 0x2000;
         state->buttons |= Remote_ConvertClassicButtons(p, sample->ext.classic.hold);
-        state->stickX += sample->ext.classic.lx;
-        state->stickY += -sample->ext.classic.ly;
-        state->subX += sample->ext.classic.rx;
-        state->subY += -sample->ext.classic.ry;
-        state->triggerL += sample->ext.classic.lt;
-        state->triggerR += sample->ext.classic.rt;
+        state->stickX += sample->ext.classic.lstick.x;
+        state->stickY += -sample->ext.classic.lstick.y;
+        state->subX += sample->ext.classic.rstick.x;
+        state->subY += -sample->ext.classic.rstick.y;
+        state->triggerL += sample->ext.classic.ltrigger;
+        state->triggerR += sample->ext.classic.rtrigger;
         break;
     }
-    Clamp_80041A30(&state->stickX, -1.0f, 1.0f);
-    Clamp_80041A30(&state->stickY, -1.0f, 1.0f);
-    Clamp_80041A30(&state->subX, -1.0f, 1.0f);
-    Clamp_80041A30(&state->subY, -1.0f, 1.0f);
-    Clamp_80041A30(&state->triggerL, 0.0f, 1.0f);
-    Clamp_80041A30(&state->triggerR, 0.0f, 1.0f);
+    Remote_Clamp(&state->stickX, -1.0f, 1.0f);
+    Remote_Clamp(&state->stickY, -1.0f, 1.0f);
+    Remote_Clamp(&state->subX, -1.0f, 1.0f);
+    Remote_Clamp(&state->subY, -1.0f, 1.0f);
+    Remote_Clamp(&state->triggerL, 0.0f, 1.0f);
+    Remote_Clamp(&state->triggerR, 0.0f, 1.0f);
     Remote_UpdateRumble(p);
 }
 #pragma cplusplus reset
@@ -416,7 +378,7 @@ extern "C" void Remote_UpdateRumble(void *arg0) {
     RumbleStep *step;
 
     if (o->paused == 0) {
-        Stop_80041F7C(o);
+        Remote_StopRumble(o);
     }
     if (o->script != 0) {
         if (o->timer > 0) {
@@ -438,7 +400,7 @@ extern "C" void Remote_UpdateRumble(void *arg0) {
             o->timer = step->wait;
             o->pos++;
             if (step->level > 0.0f) {
-                if (Mode_80041F7C(Pad_GetManager((Unk8003E330 *)o), o->chan) != 3 && ((u32 (*)(u8 *))PadManager_IsMotorEnabled)(Pad_GetManager((Unk8003E330 *)o)) == 1) {
+                if (Remote_GetKindOf(Pad_GetManager(o), o->chan) != 3 && ((u32 (*)(RemoteSamples *))PadManager_IsMotorEnabled)(Pad_GetManager(o)) == 1) {
                     WPADControlMotor(o->chan, 1);
                 }
             } else {
@@ -449,26 +411,26 @@ extern "C" void Remote_UpdateRumble(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern "C" void DisplayListBuffer_Create(u32 *p) {
-    p[0] = (u32)((u8 *)lbl_80155D58);
-    p[1] = 0;
-    p[2] = 0;
-    p[3] = 0;
-    p[4] = 0;
-    p[5] = 0;
+extern "C" void DisplayListBuffer_Create(DisplayListBuffer *p) {
+    p->vtbl = gDisplayListBufferVtable;
+    p->count = 0;
+    p->index = 0;
+    p->size = 0;
+    p->entries = 0;
+    p->cursor = 0;
 }
 
 #pragma cplusplus reset
 
-Unk800423CC *DisplayListBuffer_Destroy(Unk800423CC *arg0, s32 arg1) {
+DisplayListBuffer *DisplayListBuffer_Destroy(DisplayListBuffer *arg0, s32 arg1) {
     u32 i;
     s32 offset;
     if (arg0 != NULL) {
-        arg0->vtbl = (void *)lbl_80155D58;
+        arg0->vtbl = (void *)gDisplayListBufferVtable;
         Gfx_WaitDrawDone(Engine_GetGraphics());
         if (arg0->entries != 0) {
             for (i = 0, offset = 0; i < (u32)arg0->count; offset += 12, i++) {
-                Memory_Free((void *)(((Unk800423CCEntry *)((u8 *)arg0->entries + offset))->data));
+                Memory_Free((void *)(((DisplayListEntry *)((u8 *)arg0->entries + offset))->data));
             }
             if (arg0->entries != 0) {
                 Memory_DeleteArray(arg0->entries);
@@ -485,52 +447,50 @@ Unk800423CC *DisplayListBuffer_Destroy(Unk800423CC *arg0, s32 arg1) {
 }
 #pragma push
 #pragma use_lmw_stmw on
-typedef struct Buf_80042204 { u8 b0; u8 b1; void *data; s32 unk8; } Buf_80042204;
-typedef struct Ring_80042204 { u8 pad0[4]; u32 count; u32 index; u32 size; Buf_80042204 *bufs; void *current; } Ring_80042204;
-static inline void Release_80042204(Ring_80042204 *p) {
+static inline void DisplayListBuffer_Free(DisplayListBuffer *p) {
     u32 i;
     Gfx_WaitDrawDone(Engine_GetGraphics());
-    if (p->bufs != 0) {
+    if (p->entries != 0) {
         for (i = 0; i < p->count; i++) {
-            Memory_Free((void *)p->bufs[i].data);
+            Memory_Free((void *)p->entries[i].data);
         }
-        if (p->bufs != 0) {
-            Memory_DeleteArray(p->bufs);
-            p->bufs = 0;
+        if (p->entries != 0) {
+            Memory_DeleteArray(p->entries);
+            p->entries = 0;
         }
         p->size = 0;
         p->count = 0;
         p->index = 0;
-        p->current = 0;
+        p->cursor = 0;
     }
 }
 s32 DisplayListBuffer_Init(void *arg0, u32 count, u32 size) {
     extern u8 gMem1Heap[];
-    Ring_80042204 *p = arg0;
+    DisplayListBuffer *p = arg0;
     u32 i;
 
-    Release_80042204(p);
+    DisplayListBuffer_Free(p);
     size = (size + 31) & ~31;
-    p->bufs = Memory_NewArray(count * 12);
+    p->entries = Memory_NewArray(count * sizeof(DisplayListEntry));
     for (i = 0; i < count; i++) {
-        p->bufs[i].b1 = 0;
-        p->bufs[i].b0 = 0;
-        p->bufs[i].data = (void *)Heap_Alloc(gMem1Heap, size, 32);
-        if (p->bufs[i].data == 0) {
-            Release_80042204(p);
+        p->entries[i].used = 0;
+        p->entries[i].ready = 0;
+        p->entries[i].data = (void *)Heap_Alloc(gMem1Heap, size, 32);
+        if (p->entries[i].data == 0) {
+            DisplayListBuffer_Free(p);
             return 0;
         }
-        memset(p->bufs[i].data, 0, size);
+        memset(p->entries[i].data, 0, size);
     }
     p->index = 0;
     p->size = size;
     p->count = count;
-    p->current = p->bufs[p->index].data;
+    p->cursor = p->entries[p->index].data;
     return 1;
 }
 #pragma pop
 
-void DisplayListBuffer_Release(Unk800423CC *arg0) {
+void DisplayListBuffer_Release(DisplayListBuffer *arg0) {
     u32 i;
     Gfx_WaitDrawDone(Engine_GetGraphics());
     if (arg0->entries != 0) {
@@ -549,40 +509,44 @@ void DisplayListBuffer_Release(Unk800423CC *arg0) {
 }
 
 s32 DisplayListBuffer_GetSize(void *arg0) {
-    return ((Unk800423CC *)arg0)->size;
+    return ((DisplayListBuffer *)arg0)->size;
 }
 
-s32 DisplayListBuffer_GetWriteCursor(Unk800423CC *arg0) {
+s32 DisplayListBuffer_GetWriteCursor(DisplayListBuffer *arg0) {
     s32 index = arg0->index;
-    Unk800423CCEntry *entries = arg0->entries;
+    DisplayListEntry *entries = arg0->entries;
     if (entries[index].used != 0) {
-        s32 next = (index + 1) % arg0->count;
+        s32 next = (index + 1) % (s32)arg0->count;
         arg0->index = next;
         arg0->cursor = entries[next].data;
         entries[next].ready = 0;
         arg0->entries[arg0->index].used = 0;
         arg0->entries[arg0->index].length = 0;
     }
-    return arg0->cursor;
+    return (s32)arg0->cursor;
 }
 
-void DisplayListBuffer_EndWrite(Unk800423CC *arg0, void *arg1_) {
+void DisplayListBuffer_EndWrite(DisplayListBuffer *arg0, void *arg1_) {
     u32 arg1 = (u32)arg1_;
-    Unk800423CCEntry *entry = &arg0->entries[arg0->index];
-    u32 start = entry->data;
-    if (start > arg1 || arg1 >= arg0->size + start) return; if (arg0->cursor == arg1) return; entry->length = arg1 - arg0->cursor; arg0->cursor = arg1; arg0->entries[arg0->index].ready = 1;
+    DisplayListEntry *entry = &arg0->entries[arg0->index];
+    u32 start = (u32)entry->data;
+    if (start > arg1 || arg1 >= arg0->size + start) return;
+    if ((u32)arg0->cursor == arg1) return;
+    entry->length = arg1 - (u32)arg0->cursor;
+    arg0->cursor = (void *)arg1;
+    arg0->entries[arg0->index].ready = 1;
 }
 
-void DisplayListBuffer_Flush(Unk800423CC *arg0) {
+void DisplayListBuffer_Flush(DisplayListBuffer *arg0) {
     void DCFlushRange(void *, u32);
     DCFlushRange((void *)arg0->entries[arg0->index].data, arg0->size);
 }
 
-void DisplayListBuffer_Reset(Unk800423CC *arg0) {
+void DisplayListBuffer_Reset(DisplayListBuffer *arg0) {
     s32 index = arg0->index;
-    Unk800423CCEntry *entries = arg0->entries;
+    DisplayListEntry *entries = arg0->entries;
     if (entries[index].used != 0) {
-        s32 next = (index + 1) % arg0->count;
+        s32 next = (index + 1) % (s32)arg0->count;
         arg0->index = next;
         arg0->cursor = entries[next].data;
         entries[next].ready = 0;
@@ -593,15 +557,15 @@ void DisplayListBuffer_Reset(Unk800423CC *arg0) {
     arg0->entries[arg0->index].ready = 0;
 }
 
-s32 DisplayListBuffer_GetReadyList(Unk800423CC *arg0) {
+s32 DisplayListBuffer_GetReadyList(DisplayListBuffer *arg0) {
     if (arg0->entries[arg0->index].ready != 0) {
         arg0->entries[arg0->index].used = 1;
-        return arg0->entries[arg0->index].data;
+        return (s32)arg0->entries[arg0->index].data;
     }
     return 0;
 }
 
-s32 DisplayListBuffer_GetReadySize(Unk800423CC *arg0) {
+s32 DisplayListBuffer_GetReadySize(DisplayListBuffer *arg0) {
     if (arg0->entries[arg0->index].ready != 0) {
         return arg0->entries[arg0->index].length;
     }
@@ -610,9 +574,9 @@ s32 DisplayListBuffer_GetReadySize(Unk800423CC *arg0) {
 
 void *DiscErrorScreen_Create(void *arg0) {
     Node_Init(arg0);
-    *(void **)arg0 = ((u8 *)lbl_80155D68);
-    Sprite_Create((u8 *)arg0 + 0x60);
-    *(s32 *)((u8 *)arg0 + 0x170) = -1;
+    ((DiscErrorScreen *)arg0)->node.vtbl = gDiscErrorScreenVtable;
+    Sprite_Create(&((DiscErrorScreen *)arg0)->sprite);
+    ((DiscErrorScreen *)arg0)->message = -1;
     return arg0;
 }
 
@@ -656,7 +620,6 @@ extern "C" void Pad_IsStickRepeating(void);
 #pragma pop
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" { }
 #pragma cplusplus reset
 
 #pragma push
@@ -666,15 +629,15 @@ extern "C" { }
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma function_align 4
-void *lbl_80155CF0[26] = {
+void *gRemoteVtable[26] = {
     0, 0, (void *)Remote_Destroy, (void *)Remote_IsKnownDevice, (void *)fn_8003EE7C, (void *)Pad_IsHeld, (void *)Pad_IsPressed,
     (void *)Pad_IsReleased, (void *)Pad_IsRepeating, (void *)Pad_IsAnyHeld, (void *)Pad_IsAnyPressed, (void *)Pad_IsAnyReleased,
     (void *)Pad_GetAxisWithDeadZone, (void *)Pad_GetAxis, (void *)Pad_GetPressure, (void *)Pad_IsButtonOrStickHeld, (void *)Pad_IsButtonOrStickPressed,
     (void *)Pad_IsButtonOrStickReleased, (void *)Pad_IsButtonOrStickRepeating, (void *)Pad_IsStickHeld, (void *)Pad_IsStickPressed, (void *)Pad_IsStickReleased,
     (void *)Pad_IsStickRepeating, (void *)Remote_StartRumble, (void *)Remote_StartRumblePattern, 0
 };
-void *lbl_80155D58[4] = { 0, 0, (void *)DisplayListBuffer_Destroy, 0 };
-void *lbl_80155D68[14] = {
+void *gDisplayListBufferVtable[4] = { 0, 0, (void *)DisplayListBuffer_Destroy, 0 };
+void *gDiscErrorScreenVtable[14] = {
     0, 0, (void *)DiscErrorScreen_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)Node_Draw, (void *)Node_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged,
     (void *)Node_DrawSelf, (void *)Node_EndDraw
@@ -698,18 +661,10 @@ void *lbl_80155D68[14] = {
 #pragma scheduling reset
 
 
-#define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
-#define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
-#define ABS_466D8(a) ((a) >= 0 ? (a) : -(a))
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
-#define GFX_MAX(a, b) ((a) > (b) ? (a) : (b))
-#define GFX_MIN(a, b) ((a) > (b) ? (b) : (a))
-#define GFX_ABS(a) ((a) >= 0 ? (a) : -(a))
 
 #pragma scheduling 603
 #pragma scheduling 750
@@ -719,12 +674,10 @@ void *lbl_80155D68[14] = {
 
 #pragma push
 #pragma fp_contract off
-#define GX_FIFO_F32 (*(volatile f32 *)0xCC008000)
 
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
-#define GX_FIFO_F32_8004A0B0 (*(volatile f32 *)0xCC008000)
 
 #pragma pop
 
@@ -732,13 +685,9 @@ void *lbl_80155D68[14] = {
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
-#define GX_FIFO_F32_8004ABA4 (*(volatile f32 *)0xCC008000)
 
 #pragma pop
 
-#define MAX_4C3E0(a, b) ((a) > (b) ? (a) : (b))
-#define MIN_4C3E0(a, b) ((a) > (b) ? (b) : (a))
-#define ABS_4C3E0(a) ((a) >= 0 ? (a) : -(a))
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -749,7 +698,6 @@ void *lbl_80155D68[14] = {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*gHomeMenuStates[])();
 
 #pragma opt_propagation off
 
@@ -775,9 +723,6 @@ extern "C" {  extern u8 gMem1Heap[]; }
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
 #pragma cplusplus reset
-
-#define GX_FIFO_S16_8004DD84 (*(volatile s16 *)0xCC008000)
-/* Draws the "HOME button not available" icon with the given opacity and puts the renderer state back. */
 
 #pragma opt_propagation off
 #pragma opt_propagation reset
@@ -810,45 +755,34 @@ extern "C" {  extern u8 gMem1Heap[]; }
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-/* End request setup. */
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156008)(s32);
 extern "C" void DCFlushRange(void *, u32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156014)(s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156050)(s32);
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_8015605C)(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156068)(s32);
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156074)(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156080)(s32);
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_8015608C)(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156098)(s32);
-extern "C" void (PtmfHolder::*lbl_801560A4)(s32);
 #pragma cplusplus reset
 
 #pragma scheduling on
@@ -872,10 +806,5 @@ extern "C" void (PtmfHolder::*lbl_801560A4)(s32);
 #pragma push
 #pragma dont_inline off
 #pragma cplusplus on
-extern "C" {
-
-#define WIDE_8004D994(screen) (*(s32 *)((u8 *)(screen) + 0xAC))
-
-}
 #pragma cplusplus reset
 #pragma pop

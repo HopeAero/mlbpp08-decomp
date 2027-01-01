@@ -13,7 +13,6 @@ typedef struct FrameHeap {
 } FrameHeap;
 
 
-
 extern s32 gFrameHeap;
 extern u8 gMem2Heap[];
 void *memset(void *, int, u32);

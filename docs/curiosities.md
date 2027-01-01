@@ -84,6 +84,13 @@ Details in [Stadiums](stadiums.md#wind).
 | The CPU teams never cut the players of little use after the renewals: the function asks for more than 12 batters or 4 pitchers about to leave, and three at most can | [`ContractRenewal_ReleaseTeam`](https://github.com/HopeAero/mlbpp08-decomp/blob/d6b6a9fc6ed3/src/game/season/contract_offers.c#L1024) |
 | In simulated matches, only the last of the eleven pitches of a pitcher counts for the value of the repertoire: each pass of the loop overwrites the one before | [`SimMatch_CalcPitcherRating`](https://github.com/HopeAero/mlbpp08-decomp/blob/d6b6a9fc6ed3/src/game/quick_play/sim_match.c#L1875) |
 | In simulated matches, a control of 81 to 100 is worth the same as one of 61 to 80 when the pitches are shared out (0.4): the limit is 800 and not 80 | [`SimMatch_CountPitches`](https://github.com/HopeAero/mlbpp08-decomp/blob/d6b6a9fc6ed3/src/game/quick_play/sim_match.c#L5191) |
+| In MLB Life, a pitcher who throws 124 pitches or more gains energy: the cost is the pitches plus 5, in an `s8` | [`LifeMatchExp_AddPitching`](https://github.com/HopeAero/mlbpp08-decomp/blob/92bfbb637d15/src/game/life/life_match_exp.c#L738) |
+| The yearly tax has two rates and not a slope: between 3,000 and 10,000 it should go from 30 % to 40 %, but the division is between integers and gives 0 | [`Life_CalcYearTax`](https://github.com/HopeAero/mlbpp08-decomp/blob/92bfbb637d15/src/game/life/life_player.c#L713) |
+| A bad mood in the team never lowers the form: `v / 50` with `v` under 50 is always 0. A good one only raises it at 100, for the same reason | [`LifeMood_GetFormFall`](https://github.com/HopeAero/mlbpp08-decomp/blob/92bfbb637d15/src/game/life/life_trait_panel.c#L518) |
+| Partners remember one place of the last dates and not two: both slots get the same one | [`LifeGirl_RateDate`](https://github.com/HopeAero/mlbpp08-decomp/blob/92bfbb637d15/src/game/life/life_people.c#L1756) |
+| The highest level of a drill reads the gains of another one: the level reaches 5 and each table has rows 0 to 4 | [`LifePractice_RunDrill`](https://github.com/HopeAero/mlbpp08-decomp/blob/92bfbb637d15/src/game/life/life_practice_list.c#L176) |
+| The months left of a loan stay after moving to a rented house or to one paid at once: only a new loan writes them | [`Life_MoveHouse`](https://github.com/HopeAero/mlbpp08-decomp/blob/92bfbb637d15/src/game/life/life_player.c#L550) |
+| The practice items hardly raise the pitches: their gain skips the scale that the other abilities get | [`LifePractice_UseItem`](https://github.com/HopeAero/mlbpp08-decomp/blob/92bfbb637d15/src/game/life/life_practice.c#L435) |
 
 ## Debug leftovers
 

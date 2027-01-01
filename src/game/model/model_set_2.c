@@ -25,7 +25,7 @@ extern void PoseChange_Create(void *);
 extern void Vec_AddSelf(void *, void *);
 extern void Model_TurnLimbs(void *);
 typedef f32 Vec177C88[4] __attribute__((aligned(16)));
-extern f32 lbl_802B59B0[];
+extern f32 gColorGreen[];
 extern void Vec_Scale(void *, void *, f32);
 extern f32 Vec_Dot2(void *, void *);
 extern void Vec_Add(void *, void *, void *);
@@ -857,7 +857,7 @@ void Model_TurnLimbs(void *arg0) {
     Quat_Destroy(second, -1);
     Quat_Destroy(first, -1);
     Vec4_Set(direction, oldDir[0], oldDir[1], oldDir[2], 1.0f);
-    Vec_Cross(axis, direction, lbl_802B59B0);
+    Vec_Cross(axis, direction, gColorGreen);
     copyVec177C88(origin, (f32 *)(base + 0x1090));
     if (M2C_FIELD(arg0, f32 *, 0x14) > 0.001f) {
         Quat_FromAxisAngle(rot, axis, 0.40840703f * M2C_FIELD(arg0, f32 *, 0x14));

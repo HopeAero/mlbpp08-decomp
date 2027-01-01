@@ -137,6 +137,7 @@ loads automatically. Select a file from the left sidebar to see its differences;
 - [The match: pitching, batting, ball, fielding and CPU, with their formulas](docs/match.md)
 - [Cameras](docs/cameras.md) and [stadiums](docs/stadiums.md)
 - [Season mode](docs/season.md)
+- [MLB Life mode](docs/life.md)
 - [The saved games](docs/saves.md)
 - [Curiosities and bugs of the original](docs/curiosities.md)
 - [Where each library comes from](docs/libraries.md)

@@ -7,22 +7,14 @@
 #include "engine/sound/sound_sequence.h"
 #include "engine/sound/sound_work.h"
 #include "engine/sound/kss_stream.h"
-M2C_UNK fn_800379E4(M2C_UNK, M2C_UNK);
-/* Header of a heap block; the user's memory starts 0x40 bytes after it. */
 void SoundHeap_InsertFree(MemBlock *);
 
 void *memset(void *, int, unsigned long);
 
 #pragma cplusplus on
 extern "C" {
-extern u8 lbl_802418A8[12];
-extern u8 lbl_80242878[16];
 }
 #pragma cplusplus reset
-
-typedef struct Vec4A8002 {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec4A8002;
 
 #pragma push
 #pragma inline_depth(4)
@@ -86,8 +78,6 @@ extern "C" {
 
 #pragma cplusplus reset
 
-/* A textured quad: one vertex per corner. */
-
 #pragma push
 #pragma opt_propagation off
 #pragma auto_inline off
@@ -124,9 +114,6 @@ extern "C" {
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" {
-extern volatile s32 lbl_8031ACC4;
-/* One of the 55 channels; only what is prepared here. */
-/* Clears every table of the sound engine and starts its two threads: the worker and the 5 ms timer. */
 
 }
 #pragma cplusplus reset
@@ -148,12 +135,10 @@ extern volatile s32 lbl_8031ACC4;
 #pragma use_lmw_stmw on
 #pragma inline_depth(0)
 
-#define orders80028290 ((SndFadeOrder80028290 *)lbl_802418A8)
 #pragma push
 #pragma use_lmw_stmw on
 #pragma inline_depth(4)
 #pragma opt_lifetimes off
-/* Takes the volume and pitch changes out of their queue and starts them on every channel that plays the sound. */
 
 #pragma pop
 
@@ -167,7 +152,6 @@ extern volatile s32 lbl_8031ACC4;
 #pragma use_lmw_stmw on
 #pragma inline_depth(4)
 #pragma auto_inline off
-/* Carries out one request, by the class of its sound: voice, command, effect, music piece or stream. */
 
 #pragma pop
 
@@ -177,34 +161,14 @@ extern u8 gSoundHeapBuffer[];
 #pragma use_lmw_stmw on
 #pragma function_align 4
 #pragma inline_depth(4)
-/* Starts a sound of one of the 180 groups: 0 when it starts, 1 when it cannot, 3 when it is left waiting. */
 
 #pragma pop
 #pragma cplusplus on
 extern "C" {
 extern u8 gSoundHeapBuffer[];
-/* A distance or a speed; copied as a number. */
-class SndReal80028DAC {
-public:
-    f32 value;
-    SndReal80028DAC() {}
-    SndReal80028DAC &operator=(const SndReal80028DAC &o) { value = o.value; return *this; }
-};
-/* Movement of a sound in space, as the game asks for it. */
-struct SndMotion80028DAC {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    SndReal80028DAC unk14;
-    SndReal80028DAC unk18;
-    s32 unk1C;
-};
 #pragma push
 #pragma inline_depth(4)
 #pragma function_align 4
-/* Fills in the channels of a sound that starts, one for each of its tracks. */
 
 #pragma pop
 }
@@ -214,23 +178,17 @@ struct SndMotion80028DAC {
 #pragma use_lmw_stmw off
 #pragma inline_depth(4)
 #pragma cplusplus on
-class F800290C8 { public: f32 v; F800290C8() {} F800290C8 &operator=(const F800290C8 &o) { v = o.v; return *this; } };
 
 #pragma cplusplus reset
 #pragma pop
-/* One of the 55 channels: what matters here is what it plays and how important it is. */
 #pragma push
 #pragma use_lmw_stmw on
 #pragma inline_depth(4)
-/* Chooses the channels for a sound between `first` and `last`: free ones or, if there are none, the least important. */
 
 #pragma pop
-/* Written by the thread of the game and read by the thread of the sound. */
-extern volatile s32 lbl_8031ACC4;
 #pragma push
 #pragma inline_depth(4)
 #pragma opt_common_subs off
-/* Leaves an order in the queue of the sound thread; with bit 30 set, one that moves or changes a sound. */
 
 #pragma pop
 
@@ -244,13 +202,9 @@ extern volatile s32 lbl_8031ACC4;
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-/* What to say in one situation: a run of phrases and how to choose one. */
-extern SndSpeech80029E58 lbl_8020C388[];
-#define speech80029E58 (*(SndSpeech80029E58 *)lbl_80242878)
 #pragma push
 #pragma use_lmw_stmw on
 #pragma inline_depth(4)
-/* Decides if a phrase may be said now: 1 when it may, 0 when the commentator is busy. */
 
 #pragma pop
 
@@ -293,7 +247,6 @@ extern SndSpeech80029E58 lbl_8020C388[];
 #pragma inline_depth(4)
 #pragma push
 #pragma inline_depth(4)
-/* Takes the two work areas of the sound out of the big heap and begins to share out the first one. */
 
 #pragma pop
 #pragma pop
@@ -312,23 +265,23 @@ void SoundHeap_Destroy(s32 arg0) {
 #pragma cplusplus on
 #pragma inline_depth(4)
 extern "C" {
-u32 lbl_80244EB8[3];         /* the heap in the list of objects to destroy */
+u32 gSoundHeapDestroyNode[3];         /* the heap in the list of objects to destroy */
 /* The memory of the sound: SoundHeap_Init clears it and shares it out in blocks. */
 u8 gSoundHeapBuffer[0x5003F];
 extern s32 gSoundHeapMemory;
 s32 gSoundHeapFirst;
 }
 inline void *operator new(unsigned long, void *p) { return p; }
-inline Blk8002B2C8 &head8002B2C8(void) {
-    static Blk8002B2C8 head((Blk8002B2C8 *)gSoundHeapFirst, (Blk8002B2C8 *)gSoundHeapFirst, 1, 20);
+inline SndHeapBlock &head8002B2C8(void) {
+    static SndHeapBlock head((SndHeapBlock *)gSoundHeapFirst, (SndHeapBlock *)gSoundHeapFirst, 1, 20);
     return head;
 }
 extern "C" void SoundHeap_Init(void) {
     gSoundHeapMemory = (s32)gSoundHeapBuffer;
     memset((void *)gSoundHeapMemory, 0, 0x5003F);
     gSoundHeapFirst = ((u32)gSoundHeapMemory + 0x3F) & ~0x3F;
-    new ((void *)gSoundHeapFirst) Blk8002B2C8(&head8002B2C8(), &head8002B2C8(), 0, 0x50000);
-    new (&head8002B2C8()) Blk8002B2C8((Blk8002B2C8 *)gSoundHeapFirst, (Blk8002B2C8 *)gSoundHeapFirst, 1, 20);
+    new ((void *)gSoundHeapFirst) SndHeapBlock(&head8002B2C8(), &head8002B2C8(), 0, 0x50000);
+    new (&head8002B2C8()) SndHeapBlock((SndHeapBlock *)gSoundHeapFirst, (SndHeapBlock *)gSoundHeapFirst, 1, 20);
 }
 #pragma cplusplus reset
 #pragma pop
@@ -337,8 +290,8 @@ extern "C" void SoundHeap_Init(void) {
 #pragma inline_depth(4)
 #pragma function_align 4
 extern "C" void *SoundHeap_Alloc(u32 size) {
-    Blk8002B2C8 &head = head8002B2C8();
-    Blk8002B2C8 *b;
+    SndHeapBlock &head = head8002B2C8();
+    SndHeapBlock *b;
     u32 need;
 
     size = (size + 0x3F) & ~0x3F;
@@ -356,7 +309,7 @@ extern "C" void *SoundHeap_Alloc(u32 size) {
                     b->unlink();
                     return (u8 *)b + 0x40;
                 } else {
-                    Blk8002B2C8 *n = new ((u8 *)b + need) Blk8002B2C8(b->next, b, 0, rest);
+                    SndHeapBlock *n = new ((u8 *)b + need) SndHeapBlock(b->next, b, 0, rest);
                     b->next->prev = n;
                     b->next = n;
                     b->used = 1;
@@ -401,8 +354,8 @@ void SoundHeap_Free(void *arg0) {
 #pragma inline_depth(4)
 /* Puts a free block back in the list of the heap, which is kept in the order of the addresses. */
 extern "C" void SoundHeap_InsertFree(MemBlock *block) {
-    Blk8002B2C8 *b = (Blk8002B2C8 *)block;
-    Blk8002B2C8 *p;
+    SndHeapBlock *b = (SndHeapBlock *)block;
+    SndHeapBlock *p;
 
     if (b < head8002B2C8().next) {
         b->next = head8002B2C8().next;

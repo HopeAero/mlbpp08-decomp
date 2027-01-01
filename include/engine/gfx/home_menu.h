@@ -10,7 +10,7 @@ extern "C" {
 
 void *HomeMenu_Destroy(void *, s32);
 s32 HomeMenu_Get(void);
-void fn_8004D91C(void *);
+void HomeMenu_DrawThunk(void *);
 s32 HomeMenu_IsOpen(void);
 void *HomeMenu_Create(void *);
 void HomeMenu_SetBlocked(s8);

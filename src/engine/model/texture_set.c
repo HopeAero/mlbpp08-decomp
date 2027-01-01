@@ -17,63 +17,65 @@
 typedef struct TextureSet {
     /* 00 */ TextureSource source;
     /* 1C */ TextureSetHook hooks;    /* start of the list */
-    /* 2C */ void *textures;
-    /* 30 */ void *palettes;
+    /* 2C */ TextureRef *textures;
+    /* 30 */ PaletteRef *palettes;
     /* 34 */ s16 textureCount;
     /* 36 */ s16 paletteCount;
-    /* 38 */ u8 own[0x40];            /* room for lists of up to three */
+    /* 38 */ TextureRef ownTextures[4]; /* room for lists of up to three */
+    /* 58 */ PaletteRef ownPalettes[4];
 } TextureSet;
 
 
-typedef union Unk8001614CColor {
+typedef union PaletteColor {
     u16 value;
     struct { u16 format : 1; u16 r : 5; u16 g : 5; u16 b : 5; } rgb;
     struct { u16 format : 1; u16 a : 3; u16 r : 4; u16 g : 4; u16 b : 4; } rgba;
-} Unk8001614CColor;
+} PaletteColor;
 
 static inline u8 clampPaletteComponent(u32 component) {
     return component > 0xFFU ? 0xFFU : component;
 }
 
 extern u8 gTextureSetType[8];
-extern void *lbl_801467D8[];
-extern u8 lbl_80145FF0[24];
+extern void *gTextureSetVtable[];
+extern u8 gTextureSetHookVtable[24];
 int ModelTextures_QueryType(int, void*, int*);
 void *ModelTextures_Init(void *);
 void DCFlushRange(void *, u32);
 void *memset(void *, int, u32);
 
+/* PaletteData as PaletteCopy_Load reads it */
 typedef struct PaletteCopyDesc {
     u16 count;
     u16 unk2;
-    u32 unk4;
+    u32 format;
     void *data;
-    u16 mul;
+    u16 mul;          /* not 0: there are this many times count colours */
     u16 unkE;
 } PaletteCopyDesc;
 
+/* A palette that can be changed, and the list with it that a picture uses. */
 typedef struct PaletteCopy {
-    s32 unk0;
-    void *unk4;
-    void *unk8;
-    s32 unkC;
-    PaletteCopyDesc desc;
-    void *buf;
-    u32 size;
+    /* 00 */ PictureList list;      /* of one */
+    /* 08 */ void *items[2];
+    /* 10 */ PaletteCopyDesc desc;
+    /* 20 */ void *buf;
+    /* 24 */ u32 size;
 } PaletteCopy;
 
 extern u8 gMem1Heap[32];
 
 #pragma cplusplus on
-struct Node80016780Base {
-    Node80016780Base *next;
-    int unk4;
+/* a TextureSetHook, with its methods */
+struct HookLink {
+    HookLink *next;
+    void *prevLink;
 };
-struct Node80016780 : Node80016780Base {
-    virtual void vf08();
-    virtual void vf0C(s32 first, s32 second);
-    virtual void vf10(s32 first, s32 second);
-    virtual void vf14();
+struct HookObject : HookLink {
+    virtual void destroy();
+    virtual void editLists(s32 textures, s32 palettes);
+    virtual void afterLoad(s32 textures, s32 palettes);
+    virtual void afterDraw();
 };
 #pragma cplusplus reset
 
@@ -84,38 +86,33 @@ static inline void releaseHandle(void **handle) {
     }
 }
 
-typedef struct { u8 r, g, b, a; } Color_80015DFC; struct Palette_80015DFC; extern Color_80015DFC Palette_GetColor(const struct Palette_80015DFC *, s32);
+typedef struct { u8 r, g, b, a; } PaletteRGBA; extern PaletteRGBA Palette_GetColor(const PaletteData *, s32);
 void Palette_GetFileColor(void* file, s32 offset, s32 arg2) {
-    Palette_GetColor((const struct Palette_80015DFC *)FileData_LoadPalette((s32)file, offset), arg2);
+    Palette_GetColor((const PaletteData *)FileData_LoadPalette((s32)file, offset), arg2);
 }
 /* one RGB5A3 palette entry, read back as an RGBA colour */
 #pragma push
 #pragma opt_lifetimes off
-typedef struct Palette_80015DFC {
-    u8 pad0[8];
-    const Unk8001614CColor *data;
-} Palette_80015DFC;
-
 /* widens a 5-bit component to 8 bits */
-static inline u32 expand5_80015DFC(u32 x) {
+static inline u32 Expand5(u32 x) {
     u32 y = x << 3;
     y += x >> 2;
     return y;
 }
 
-Color_80015DFC Palette_GetColor(const Palette_80015DFC *self, s32 index) {
-    const Unk8001614CColor *p = self->data;
+PaletteRGBA Palette_GetColor(const PaletteData *self, s32 index) {
+    const PaletteColor *p = (const PaletteColor *)self->colors;
     u32 b4, b8, r8, r4, g4, g8;
     u16 v;
-    Color_80015DFC c;
+    PaletteRGBA c;
     if (p != NULL) p += index;
     if (p != NULL) {
         v = p->value;
         if ((v >> 15) & 1) {
             c.a = 0xFF;
-            c.r = expand5_80015DFC((v >> 10) & 0x1F);
-            c.g = expand5_80015DFC((v >> 5) & 0x1F);
-            c.b = expand5_80015DFC(v & 0x1F);
+            c.r = Expand5((v >> 10) & 0x1F);
+            c.g = Expand5((v >> 5) & 0x1F);
+            c.b = Expand5(v & 0x1F);
         } else {
             c.a = (v >> 7) & 0xE0;
             r4 = (v >> 8) & 0xF;
@@ -140,7 +137,7 @@ Color_80015DFC Palette_GetColor(const Palette_80015DFC *self, s32 index) {
 
 void *PaletteCopy_Init(void *arg0) {
     memset(arg0, 0, 8);
-    memset(&((PaletteCopy *)arg0)->unk8, 0, 8);
+    memset(((PaletteCopy *)arg0)->items, 0, 8);
     memset(&((PaletteCopy *)arg0)->desc, 0, 0x10);
     ((PaletteCopy *)arg0)->buf = 0;
     ((PaletteCopy *)arg0)->size = 0;
@@ -156,7 +153,7 @@ void *PaletteCopy_Destroy(void *arg0, s32 arg1) {
             ((PaletteCopy *)arg0)->size = 0;
         }
         memset(arg0, 0, 8);
-        memset(&((PaletteCopy *)arg0)->unk8, 0, 8);
+        memset(((PaletteCopy *)arg0)->items, 0, 8);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -195,9 +192,9 @@ s32 PaletteCopy_Load(PaletteCopy *obj, const PaletteCopyDesc *desc)
   memcpy(&obj->desc, desc, 0x10);
   obj->desc.data = obj->buf;
   memcpy(obj->desc.data, desc->data, *new_var);
-  obj->unk0 = 1;
-  obj->unk4 = &obj->unk8;
-  obj->unk8 = &obj->desc;
+  obj->list.count = 1;
+  obj->list.items = obj->items;
+  obj->items[0] = &obj->desc;
   DCFlushRange(obj->buf, obj->size);
   TexSet_InvalidatePalette(Gfx_GetTextures(gGraphics), &obj->desc);
   return 1;
@@ -211,17 +208,17 @@ void PaletteCopy_Free(void *arg0) {
         ((PaletteCopy *)arg0)->size = 0;
     }
     memset(arg0, 0, 8);
-    memset(&((PaletteCopy *)arg0)->unk8, 0, 8);
+    memset(((PaletteCopy *)arg0)->items, 0, 8);
 }
 
-static inline Unk8001614CColor *get8001614C(void *o, s32 i) {
-    Unk8001614CColor *p = (Unk8001614CColor *)((PaletteCopy *)o)->desc.data;
+static inline PaletteColor *GetColorEntry(void *o, s32 i) {
+    PaletteColor *p = (PaletteColor *)((PaletteCopy *)o)->desc.data;
     if (p != NULL) p += i;
     return p;
 }
 void PaletteCopy_SetColor(void *arg0, s32 arg1, const u8 *arg2) {
     u32 alpha;
-    Unk8001614CColor *p = get8001614C(arg0, arg1);
+    PaletteColor *p = GetColorEntry(arg0, arg1);
     alpha = arg2[3];
     if (alpha == 0xFF) {
         p->rgb.format = 1;
@@ -239,32 +236,26 @@ void PaletteCopy_SetColor(void *arg0, s32 arg1, const u8 *arg2) {
 /* one RGB5A3 palette entry, read back as an RGBA colour */
 #pragma push
 #pragma opt_lifetimes off
-typedef struct Color_80016264 { u8 r, g, b, a; } Color_80016264;
-typedef struct Palette_80016264 {
-    u8 pad0[0x18];
-    const Unk8001614CColor *data;
-} Palette_80016264;
-
 /* widens a 5-bit component to 8 bits */
-static inline u32 expand5_80016264(u32 x) {
+static inline u32 Expand5Copy(u32 x) {
     u32 y = x << 3;
     y += x >> 2;
     return y;
 }
 
-Color_80016264 PaletteCopy_GetColor(const Palette_80016264 *self, s32 index) {
-    const Unk8001614CColor *p = self->data;
+PaletteRGBA PaletteCopy_GetColor(const PaletteCopy *self, s32 index) {
+    const PaletteColor *p = (const PaletteColor *)self->desc.data;
     u32 b4, b8, r8, r4, g4, g8;
     u16 v;
-    Color_80016264 c;
+    PaletteRGBA c;
     if (p != NULL) p += index;
     if (p != NULL) {
         v = p->value;
         if ((v >> 15) & 1) {
             c.a = 0xFF;
-            c.r = expand5_80016264((v >> 10) & 0x1F);
-            c.g = expand5_80016264((v >> 5) & 0x1F);
-            c.b = expand5_80016264(v & 0x1F);
+            c.r = Expand5Copy((v >> 10) & 0x1F);
+            c.g = Expand5Copy((v >> 5) & 0x1F);
+            c.b = Expand5Copy(v & 0x1F);
         } else {
             c.a = (v >> 7) & 0xE0;
             r4 = (v >> 8) & 0xF;
@@ -293,7 +284,7 @@ void PaletteCopy_Upload(void *arg0) {
 }
 
 s32 PaletteCopy_GetPalette(s32 arg0) {
-    return arg0 + 0x10;
+    return (s32)&((PaletteCopy *)arg0)->desc;
 }
 
 void fn_80016374(void *arg0) {
@@ -304,10 +295,10 @@ void* TextureSet_Create(void) {
     void* result = Memory_New(0x78);
     if ((s32)result != 0) {
         ModelTextures_Init(result);
-        ((TextureSet *)result)->source.ref.vtbl = ((u8 *)lbl_801467D8);
+        ((TextureSet *)result)->source.ref.vtbl = ((u8 *)gTextureSetVtable);
         ((TextureSet *)result)->hooks.next = 0;
         ((TextureSet *)result)->hooks.prevLink = 0;
-        ((TextureSet *)result)->hooks.vtbl = (void **)lbl_80145FF0;
+        ((TextureSet *)result)->hooks.vtbl = (void **)gTextureSetHookVtable;
         ((TextureSet *)result)->hooks.set = 0;
         ((TextureSet *)result)->textures = 0;
         ((TextureSet *)result)->palettes = 0;
@@ -345,54 +336,25 @@ void *TextureSet_GetPalette(void *arg0, s32 arg1) {
     return object + arg1 * 8;
 }
 
-__declspec(weak) inline void Link_DetachPrev(Link80016CDC *arg0) {
-    Link80016CDC *prev;
+__declspec(weak) inline void Link_DetachPrev(ListLink *arg0) {
+    ListLink *prev;
     prev = arg0->prev;
     if (prev != NULL) {
         prev->next = NULL;
         arg0->prev = NULL;
     }
 }
-/* copies a texture list into the material; short lists use the room inside the material itself */
-typedef struct Slot_800167E0 {
-    s32 texture;
-    s32 extra;
-} Slot_800167E0;
-typedef struct Material_800167E0 {
-    u8 pad0[0x2C];
-    Slot_800167E0 *slots;
-    Slot_800167E0 *otherSlots;
-    s16 slotCount;
-    s16 otherCount;
-    Slot_800167E0 ownSlots[4];
-    Slot_800167E0 ownOtherSlots[4];
-} Material_800167E0;
-
-/* copies the second texture list into the material; short lists use the room inside the material itself */
-typedef struct Slot_8001698C {
-    s32 texture;
-    s32 extra;
-} Slot_8001698C;
-typedef struct Material_8001698C {
-    u8 pad0[0x2C];
-    Slot_8001698C *slots;
-    Slot_8001698C *otherSlots;
-    s16 slotCount;
-    s16 otherCount;
-    Slot_8001698C ownSlots[4];
-    Slot_8001698C ownOtherSlots[4];
-} Material_8001698C;
-
 #pragma cplusplus on
-extern "C" u8 lbl_80146008[];
-struct Link_80016B38 {
-    Link_80016B38 *next;
-    Link_80016B38 *prev;
+extern "C" u8 gTextureHookVtable[];
+/* a TextureSetHook that takes itself out of the list */
+struct HookNode {
+    HookNode *next;
+    HookNode *prev;
     void *vtbl;
     void *owner;
     inline void unlink() {
-        Link_80016B38 *n;
-        Link_80016B38 *p;
+        HookNode *n;
+        HookNode *p;
         p = prev;
         n = next;
         prev = 0;
@@ -405,11 +367,11 @@ struct Link_80016B38 {
         }
     }
     inline void destroyBase() {
-        vtbl = lbl_80146008;
+        vtbl = gTextureHookVtable;
         unlink();
     }
     inline void destroy() {
-        vtbl = lbl_80145FF0;
+        vtbl = gTextureSetHookVtable;
         if (owner != 0) {
             unlink();
             owner = 0;
@@ -419,19 +381,8 @@ struct Link_80016B38 {
         }
     }
 };
-typedef struct Material_80016B38 {
-    void *vtbl;
-    u8 pad4[0x18];
-    Link_80016B38 list;
-    void *slots;
-    void *otherSlots;
-    s16 slotCount;
-    s16 otherCount;
-    u8 ownSlots[0x20];
-    u8 ownOtherSlots[0x20];
-} Material_80016B38;
 extern "C" {
-    extern u8 lbl_80146008[];
+    extern u8 gTextureHookVtable[];
     void *ModelTextures_Destroy(void *, s32);
 }
 
@@ -439,10 +390,10 @@ extern "C" {
 
 #pragma push
 #pragma inline_depth(0)
-__declspec(weak) inline void Link_SetNext(Link80016CDC *arg0, Link80016CDC *arg1) {
+__declspec(weak) inline void Link_SetNext(ListLink *arg0, ListLink *arg1) {
     if (arg0->next != arg1) {
         if (arg0->next != NULL) {
-            Link80016CDC *cur = arg0->next;
+            ListLink *cur = arg0->next;
             Link_DetachPrev(cur);
             Link_SetPrev(cur, arg1);
             Link_SetNext(arg1, cur);
@@ -452,13 +403,8 @@ __declspec(weak) inline void Link_SetNext(Link80016CDC *arg0, Link80016CDC *arg1
     }
 }
 #pragma pop
-/* adds a node at the end of a list; the list becomes its owner */
-typedef struct Node_80016474 {
-    Link80016CDC link;
-    void *vtbl;
-    void *owner;
-} Node_80016474;
-static inline Link80016CDC *Last_80016474(Link80016CDC *link) {
+/* adds a hook at the end of the list of a set */
+static inline ListLink *GetLastLink(ListLink *link) {
     while (link->next != NULL) {
         link = link->next;
     }
@@ -468,12 +414,12 @@ static inline Link80016CDC *Last_80016474(Link80016CDC *link) {
 #pragma use_lmw_stmw on
 #pragma always_inline on
 #pragma inline_depth(5)
-void TextureSet_AddHook(void *self, Node_80016474 *node) {
+void TextureSet_AddHook(void *self, TextureSetHook *node) {
     if (node == NULL) {
         return;
     }
-    node->owner = self;
-    Link_SetNext(Last_80016474((Link80016CDC *)((u8 *)self + 0x1C)), &node->link);
+    node->set = self;
+    Link_SetNext(GetLastLink((ListLink *)&((TextureSet *)self)->hooks), (ListLink *)node);
 }
 #pragma pop
 
@@ -512,13 +458,13 @@ extern "C" void TextureSet_Apply(void *arg0, void *arg1) {
         s32 second = (s32)((TextureSet *)arg0)->palettes;
         if (valid) {
             TexSet_Reset(Gfx_GetTextures(gGraphics));
-            for (Node80016780 *node = (Node80016780 *)((TextureSet *)arg0)->hooks.next; node != 0; node = (Node80016780 *)node->next) {
-                node->vf0C(first, second);
+            for (HookObject *node = (HookObject *)((TextureSet *)arg0)->hooks.next; node != 0; node = (HookObject *)node->next) {
+                node->editLists(first, second);
             }
             Gfx_SetLinearFilter(gGraphics, ((TextureSet *)arg0)->source.linearFilter);
             TexSet_AddImages(Gfx_GetTextures(gGraphics), (void *)first, (void *)second);
-            for (Node80016780 *node = (Node80016780 *)((TextureSet *)arg0)->hooks.next; node != 0; node = (Node80016780 *)node->next) {
-                node->vf10(first, second);
+            for (HookObject *node = (HookObject *)((TextureSet *)arg0)->hooks.next; node != 0; node = (HookObject *)node->next) {
+                node->afterLoad(first, second);
             }
         } else {
             TextureSource_AddImages(arg0, (s32)((ShapeData *)arg1)->textures, (s32)((ShapeData *)arg1)->palettes);
@@ -527,45 +473,46 @@ extern "C" void TextureSet_Apply(void *arg0, void *arg1) {
 }
 
 extern "C" void TextureSet_AfterDraw(void *arg0) {
-    Node80016780 *node;
-    for (node = *(Node80016780 **)((u8 *)arg0 + 0x1C); node != 0; node = (Node80016780 *)node->next) {
-        node->vf14();
+    HookObject *node;
+    for (node = (HookObject *)((TextureSet *)arg0)->hooks.next; node != 0; node = (HookObject *)node->next) {
+        node->afterDraw();
     }
     ModelTextures_AfterDraw(arg0);
 }
 
 #pragma cplusplus reset
+/* Copies a texture list into the set; short lists use the room inside the set itself. */
 s32 TextureSet_SetTextures(void *arg0, s32 arg1) {
     u32 PairList_Count(void *);
-    Material_800167E0 *self = arg0;
-    Slot_800167E0 *source = (Slot_800167E0 *)arg1;
+    TextureSet *self = arg0;
+    TextureRef *source = (TextureRef *)arg1;
     s32 i;
     u32 count = PairList_Count(source);
 
-    if (self->slots != 0 && count != PairList_Count(self->slots)) {
-        if (self->slots == self->ownSlots) {
-            self->slots = 0;
-        } else if (self->slots != 0) {
-            Memory_DeleteArray(self->slots);
-            self->slots = 0;
+    if (self->textures != 0 && count != PairList_Count(self->textures)) {
+        if (self->textures == self->ownTextures) {
+            self->textures = 0;
+        } else if (self->textures != 0) {
+            Memory_DeleteArray(self->textures);
+            self->textures = 0;
         }
-        self->slotCount = 0;
+        self->textureCount = 0;
     }
-    if (self->slots == 0) {
+    if (self->textures == 0) {
         if (count + 1 <= 4) {
-            self->slots = self->ownSlots;
+            self->textures = self->ownTextures;
         } else {
-            self->slots = Memory_NewArray((count + 1) * sizeof(Slot_800167E0));
+            self->textures = Memory_NewArray((count + 1) * sizeof(TextureRef));
         }
-        if (self->slots == 0) {
+        if (self->textures == 0) {
             return 0;
         }
-        memset(self->slots, 0, (count + 1) * sizeof(Slot_800167E0));
-        self->slotCount = count;
+        memset(self->textures, 0, (count + 1) * sizeof(TextureRef));
+        self->textureCount = count;
     }
     {
-    s32 n = self->slotCount;
-    Slot_800167E0 *slot = self->slots;
+    s32 n = self->textureCount;
+    TextureRef *slot = self->textures;
     for (; n > 0; n--) {
         slot->texture = source->texture;
         slot++;
@@ -577,37 +524,37 @@ s32 TextureSet_SetTextures(void *arg0, s32 arg1) {
 
 s32 TextureSet_SetPalettes(void *arg0, s32 arg1) {
     u32 PairList_Count2(void *);
-    Material_8001698C *self = arg0;
-    Slot_8001698C *source = (Slot_8001698C *)arg1;
+    TextureSet *self = arg0;
+    PaletteRef *source = (PaletteRef *)arg1;
     s32 i;
     u32 count = PairList_Count2(source);
 
-    if (self->otherSlots != 0 && count != PairList_Count2(self->otherSlots)) {
-        if (self->otherSlots == self->ownOtherSlots) {
-            self->otherSlots = 0;
-        } else if (self->otherSlots != 0) {
-            Memory_DeleteArray(self->otherSlots);
-            self->otherSlots = 0;
+    if (self->palettes != 0 && count != PairList_Count2(self->palettes)) {
+        if (self->palettes == self->ownPalettes) {
+            self->palettes = 0;
+        } else if (self->palettes != 0) {
+            Memory_DeleteArray(self->palettes);
+            self->palettes = 0;
         }
-        self->otherCount = 0;
+        self->paletteCount = 0;
     }
-    if (self->otherSlots == 0) {
+    if (self->palettes == 0) {
         if (count + 1 <= 4) {
-            self->otherSlots = self->ownOtherSlots;
+            self->palettes = self->ownPalettes;
         } else {
-            self->otherSlots = Memory_NewArray((count + 1) * sizeof(Slot_8001698C));
+            self->palettes = Memory_NewArray((count + 1) * sizeof(PaletteRef));
         }
-        if (self->otherSlots == 0) {
+        if (self->palettes == 0) {
             return 0;
         }
-        memset(self->otherSlots, 0, (count + 1) * sizeof(Slot_8001698C));
-        self->otherCount = count;
+        memset(self->palettes, 0, (count + 1) * sizeof(PaletteRef));
+        self->paletteCount = count;
     }
     {
-    s32 n = self->otherCount;
-    Slot_8001698C *slot = self->otherSlots;
+    s32 n = self->paletteCount;
+    PaletteRef *slot = self->palettes;
     for (; n > 0; n--) {
-        slot->texture = source->texture;
+        slot->palette = source->palette;
         slot++;
         source++;
     }
@@ -616,35 +563,35 @@ s32 TextureSet_SetPalettes(void *arg0, s32 arg1) {
 }
 #pragma cplusplus on
 
-extern "C" void *TextureSet_Destroy(Material_80016B38 *self, s32 arg1) {
+extern "C" void *TextureSet_Destroy(TextureSet *self, s32 arg1) {
     if (self != 0) {
-        self->vtbl = (void *)lbl_801467D8;
-        while (self->list.next != 0) {
-            Link_80016B38 *node = self->list.next;
+        self->source.ref.vtbl = (void *)gTextureSetVtable;
+        while (self->hooks.next != 0) {
+            HookNode *node = (HookNode *)self->hooks.next;
             node->owner = 0;
-            node = self->list.next;
+            node = (HookNode *)self->hooks.next;
             node->unlink();
         }
-        if (self->slots == self->ownSlots) {
-            self->slots = 0;
-        } else if (self->slots != 0) {
-            Memory_DeleteArray(self->slots);
-            self->slots = 0;
+        if (self->textures == self->ownTextures) {
+            self->textures = 0;
+        } else if (self->textures != 0) {
+            Memory_DeleteArray(self->textures);
+            self->textures = 0;
         }
-        if (self->otherSlots == self->ownOtherSlots) {
-            self->otherSlots = 0;
-        } else if (self->otherSlots != 0) {
-            Memory_DeleteArray(self->otherSlots);
-            self->otherSlots = 0;
+        if (self->palettes == self->ownPalettes) {
+            self->palettes = 0;
+        } else if (self->palettes != 0) {
+            Memory_DeleteArray(self->palettes);
+            self->palettes = 0;
         }
         {
-            Link_80016B38 *list = &self->list;
+            HookNode *list = (HookNode *)&self->hooks;
             if (list != 0) {
-                list->vtbl = lbl_80145FF0;
+                list->vtbl = gTextureSetHookVtable;
                 if (list->owner != 0) {
                     {
-                        Link_80016B38 *n;
-                        Link_80016B38 *p;
+                        HookNode *n;
+                        HookNode *p;
                         p = list->prev;
                         n = list->next;
                         list->prev = 0;
@@ -659,10 +606,10 @@ extern "C" void *TextureSet_Destroy(Material_80016B38 *self, s32 arg1) {
                     list->owner = 0;
                 }
                 if (list != 0) {
-                    list->vtbl = lbl_80146008;
+                    list->vtbl = gTextureHookVtable;
                     {
-                        Link_80016B38 *n;
-                        Link_80016B38 *p;
+                        HookNode *n;
+                        HookNode *p;
                         p = list->prev;
                         n = list->next;
                         list->prev = 0;
@@ -687,8 +634,8 @@ extern "C" void *TextureSet_Destroy(Material_80016B38 *self, s32 arg1) {
 
 #pragma cplusplus reset
 
-void *lbl_801467D8[14] = {
+void *gTextureSetVtable[14] = {
     0, 0, (void *)RefObject_Release, (void *)TextureSet_QueryType, (void *)TextureSet_Destroy, (void *)TextureSet_Apply, (void *)TextureSet_AfterDraw,
     (void *)TextureSet_GetTextureCount, (void *)TextureSet_GetTexture, (void *)TextureSet_GetPalette, (void *)TextureSource_SetLinearFilter, (void *)fn_8005F444,
-    (void *)fn_8005F454, (void *)fn_8000F570
+    (void *)fn_8005F454, (void *)TextureSource_SetMatrix
 };

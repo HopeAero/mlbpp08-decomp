@@ -11,6 +11,7 @@
 #include "engine/memory.h"
 #include "engine/model/skin_model.h"
 #include "engine/scene/node.h"
+#include "engine/model/types.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -32,72 +33,43 @@ s32 AnimTrack2C_GetKey(AnimTrack *, s32);
 #endif
 
 #pragma cplusplus on
-struct Unk8005833C {
+struct ShapeMethods {
     u8 unk0[0xC];
-    virtual void vf8(s32);
+    virtual void destroy(s32);
 };
 
 #pragma cplusplus reset
 
-typedef struct Unk800592CCEntry {
-    u8 unk0[8];
-    s32 unk8;
-    s32 unkC;
-    u8 unk10[12];
-} Unk800592CCEntry;
+/* One MeshPart of a shape that is being drawn, and where its lists were at first. */
+typedef struct ShapeMesh {
+    /* 00 */ MeshPart *part;
+    /* 04 */ u32 list;
+    /* 08 */ u32 positions;      /* 3 floats for each vertex */
+    /* 0C */ u32 normals;        /* they come just after the positions: the distance gives the number of vertices */
+    /* 10 */ u32 colors;
+    /* 14 */ u32 texCoords;
+    /* 18 */ u8 ownsList : 1;    /* the part has a copy of its own, that Shape_FreeMeshes frees */
+    u8 ownsPositions : 1;
+    u8 ownsNormals : 1;
+    u8 ownsColors : 1;
+    u8 ownsTexCoords : 1;
+    u8 unk18_5 : 3;
+    /* 19 */ u8 pad19[3];
+} ShapeMesh;
 
-
-/* A model with its meshes. A model whose vertices change has several copies of them (buffers), used in turns. */
+/* A copy of the geometry of a model. If its vertices change there are several copies, used in turns. */
 typedef struct Shape {
     /* 00 */ u8 unk0[0xC];       /* ListNode */
     /* 0C */ void *vtbl;
-    /* 10 */ s32 unk10;
-    /* 14 */ s32 unk14;
+    /* 10 */ GeometryData *geometry;
+    /* 14 */ s32 geometrySize;
     /* 18 */ s32 buffer;         /* the one in use */
     /* 1C */ s32 bufferCount;
-    /* 20 */ Unk800592CCEntry *meshes; /* meshCount for each buffer */
+    /* 20 */ ShapeMesh *meshes;  /* meshCount for each buffer */
     /* 24 */ s32 meshCount;
-    /* 28 */ s32 unk28;
+    /* 28 */ s32 totalMeshCount;
 } Shape;
 
-/* A display list and the entries that point at them. */
-typedef struct DispListInfo {
-    u8 unk0[0xC];
-    u8 *start;
-    u8 *end;
-    u8 unk14[4];
-    void *data;
-} DispListInfo;
-
-typedef struct DispListEntry {
-    DispListInfo *info;
-    u8 unk4[0x14];
-    u8 flags;
-    u8 unk19[3];
-} DispListEntry;
-
-typedef struct DispListSet {
-    u8 unk0[0x20];
-    DispListEntry *entries;
-    u8 unk24[4];
-    s32 count;
-} DispListSet;
-
-#pragma push
-#pragma cplusplus on
-#pragma opt_optimizecontrolflow off
-
-
-extern "C" {
-}
-
-static inline s32 Full_80055928(const u8 *r) { s32 full = 1; if (*(s32 *)(r + 0x1E40) != 1 && *(s32 *)(r + 0x1E2C) != 2) full = 0; return full; }
-#define IsFullHeight_80055928() Full_80055928(gGraphics)
-
-/* recomputes the matrices of a camera that changed: view, its inverse and projection */
-
-#pragma cplusplus off
-#pragma pop
 
 #pragma fp_contract off
 
@@ -164,16 +136,23 @@ void Skin_SetSkeleton(void *__restrict arg0, s32 *__restrict arg1) {
     ((Skin *)arg0)->rest = (f32 (*)[3][4])((ShapeData *)arg1)->restMatrices;
 }
 
+typedef struct AnimKey18 {
+    /* 00 */ AnimKey key;
+    /* 14 */ s16 unk14;
+    /* 16 */ u8 unk16;
+    /* 17 */ u8 unk17;
+} AnimKey18;
+
 s32 AnimTrack18_UseKey(AnimTrack *arg0, u8 *arg1) {
-    extern void (*lbl_8031AEA0)(s32, s32, s32, s16 *, s16 *);
-    extern void *lbl_8031AEA4;
-    extern void *lbl_8031AEA8;
+    extern void (*gAnimKeysReadRaw)(s32, s32, s32, s16 *, s16 *);
+    extern void *gAnimKeysRead;
+    extern void *gAnimKeysTrack;
     register s32 *flags;
 
-    arg0->unk44 = *(s16 *)(arg1 + 0x14);
+    arg0->unk44 = ((AnimKey18 *)arg1)->unk14;
     flags = arg0->data;
-    arg0->unk46 = arg1[0x16];
-    arg0->unk47 = arg1[0x17];
+    arg0->unk46 = ((AnimKey18 *)arg1)->unk16;
+    arg0->unk47 = ((AnimKey18 *)arg1)->unk17;
     arg0->key.flags = ((AnimKey *)arg1)->flags;
     arg0->key.unk4[0] = ((AnimKey *)arg1)->unk4[0];
     arg0->key.unk4[1] = ((AnimKey *)arg1)->unk4[1];
@@ -181,45 +160,45 @@ s32 AnimTrack18_UseKey(AnimTrack *arg0, u8 *arg1) {
     arg0->key.unk4[3] = ((AnimKey *)arg1)->unk4[3];
     arg0->current = (s32)&arg0->key;
     if (*flags & 8) {
-        lbl_8031AEA4 = (void *)AnimKeys_ReadColors;
+        gAnimKeysRead = (void *)AnimKeys_ReadColors;
     } else {
-        lbl_8031AEA4 = (void *)AnimKeys_ReadScaled;
-        lbl_8031AEA0 = (*flags & 4) ? AnimKeys_ReadShorts : AnimKeys_ReadPacked;
+        gAnimKeysRead = (void *)AnimKeys_ReadScaled;
+        gAnimKeysReadRaw = (*flags & 4) ? AnimKeys_ReadShorts : AnimKeys_ReadPacked;
     }
-    lbl_8031AEA8 = arg0;
+    gAnimKeysTrack = arg0;
     return arg0->current;
 }
 
 s32 AnimTrack18_GetKey(AnimTrack *arg0, s32 arg1) {
-    return ((s32 *)arg0->data)[3] + (arg1 * 0x18);
+    return ((AnimTrackData *)arg0->data)->items + (arg1 * 0x18);
 }
 
 s32 AnimTrack30_UseKey(AnimTrack *arg0, s32 arg1) {
-    extern void (*lbl_8031AEA0)(s32, s32, s32, s16 *, s16 *);
-    extern void *lbl_8031AEA4;
-    extern void *lbl_8031AEA8;
+    extern void (*gAnimKeysReadRaw)(s32, s32, s32, s16 *, s16 *);
+    extern void *gAnimKeysRead;
+    extern void *gAnimKeysTrack;
     s32 *flags;
 
     arg0->current = arg1;
     flags = arg0->data;
     if (*flags & 8) {
-        lbl_8031AEA4 = (void *)AnimKeys_ReadColors;
+        gAnimKeysRead = (void *)AnimKeys_ReadColors;
     } else {
-        lbl_8031AEA4 = (void *)AnimKeys_ReadScaled;
-        lbl_8031AEA0 = (*flags & 4) ? AnimKeys_ReadShorts : AnimKeys_ReadPacked;
+        gAnimKeysRead = (void *)AnimKeys_ReadScaled;
+        gAnimKeysReadRaw = (*flags & 4) ? AnimKeys_ReadShorts : AnimKeys_ReadPacked;
     }
-    lbl_8031AEA8 = arg0;
+    gAnimKeysTrack = arg0;
     return arg0->current;
 }
 
 s32 AnimTrack30_GetKey(AnimTrack *arg0, s32 arg1) {
-    return ((s32 *)arg0->data)[3] + (arg1 * 0x30);
+    return ((AnimTrackData *)arg0->data)->items + (arg1 * 0x30);
 }
 
 s32 AnimTrack14_UseKey(AnimTrack *arg0, s32 *arg1) {
-    extern void (*lbl_8031AEA0)(s32, s32, s32, s16 *, s16 *);
-    extern void *lbl_8031AEA4;
-    extern void *lbl_8031AEA8;
+    extern void (*gAnimKeysReadRaw)(s32, s32, s32, s16 *, s16 *);
+    extern void *gAnimKeysRead;
+    extern void *gAnimKeysTrack;
     s32 *flags;
 
     arg0->key.flags = arg1[0];
@@ -230,123 +209,108 @@ s32 AnimTrack14_UseKey(AnimTrack *arg0, s32 *arg1) {
     arg0->key.unk4[3] = ((f32 *)arg1)[4];
     arg0->current = (s32)&arg0->key;
     if (*flags & 8) {
-        lbl_8031AEA4 = (void *)AnimKeys_ReadColors;
+        gAnimKeysRead = (void *)AnimKeys_ReadColors;
     } else {
-        lbl_8031AEA4 = (void *)AnimKeys_ReadScaled;
-        lbl_8031AEA0 = (*flags & 4) ? AnimKeys_ReadShorts : AnimKeys_ReadPacked;
+        gAnimKeysRead = (void *)AnimKeys_ReadScaled;
+        gAnimKeysReadRaw = (*flags & 4) ? AnimKeys_ReadShorts : AnimKeys_ReadPacked;
     }
-    lbl_8031AEA8 = arg0;
+    gAnimKeysTrack = arg0;
     return arg0->current;
 }
 
 s32 AnimTrack14_GetKey(AnimTrack *arg0, s32 arg1) {
-    return ((s32 *)arg0->data)[3] + (arg1 * 0x14);
+    return ((AnimTrackData *)arg0->data)->items + (arg1 * 0x14);
 }
 
 s32 AnimTrack2C_UseKey(AnimTrack *arg0, s32 arg1) {
-    extern void (*lbl_8031AEA0)(s32, s32, s32, s16 *, s16 *);
-    extern void *lbl_8031AEA4;
-    extern void *lbl_8031AEA8;
+    extern void (*gAnimKeysReadRaw)(s32, s32, s32, s16 *, s16 *);
+    extern void *gAnimKeysRead;
+    extern void *gAnimKeysTrack;
     s32 *flags;
 
     arg0->current = arg1;
     flags = arg0->data;
     if (*flags & 8) {
-        lbl_8031AEA4 = (void *)AnimKeys_ReadColors;
+        gAnimKeysRead = (void *)AnimKeys_ReadColors;
     } else {
-        lbl_8031AEA4 = (void *)AnimKeys_ReadScaled;
-        lbl_8031AEA0 = (*flags & 4) ? AnimKeys_ReadShorts : AnimKeys_ReadPacked;
+        gAnimKeysRead = (void *)AnimKeys_ReadScaled;
+        gAnimKeysReadRaw = (*flags & 4) ? AnimKeys_ReadShorts : AnimKeys_ReadPacked;
     }
-    lbl_8031AEA8 = arg0;
+    gAnimKeysTrack = arg0;
     return arg0->current;
 }
 
-/* What a shape object (Shape_Create) owns: groups of parts, each part with its own list of buffers. */
-typedef struct ShapeBuffer { s16 unk0; s16 count; void *data; } ShapeBuffer;
-typedef struct ShapePart { s16 bufferCount; ShapeBuffer *buffers; s32 unk8; } ShapePart;
-typedef struct ShapeGroup { s32 partCount; ShapePart *parts; u8 unk8[0x1C]; } ShapeGroup;
-typedef struct ShapeObject {
-    u8 unk0[0xC];
-    void *vtable;
-    ShapeGroup *groups;
-    s32 unk14;
-    s32 unk18;
-    s32 groupCount;
-    void *unk20;
-    s32 unk24;
-    s32 unk28;
-} ShapeObject;
 void Shape_FreeMeshes(void *);
 
-static inline void FreeShapeGroups(ShapeObject *shape) {
+static inline void FreeShapeGroups(Shape *shape) {
     s32 i;
-    s32 partCount;
-    ShapePart *parts;
+    s32 groupCount;
+    MeshGroup *groups;
     s16 k;
-    ShapeBuffer *buffers;
-    s16 bufferCount;
+    MeshData *meshes;
+    s16 meshCount;
     s32 j;
-    if (shape->groups != NULL) {
-        for (i = 0; i < shape->groupCount; i++) {
-            partCount = shape->groups[i].partCount;
-            parts = shape->groups[i].parts;
-            if (parts != NULL) {
-                for (j = 0; j < partCount; j++) {
-                    buffers = parts[j].buffers;
-                    bufferCount = parts[j].bufferCount;
-                    if (buffers != NULL) {
-                        for (k = 0; k < bufferCount; k++) {
-                            if (buffers[k].data != NULL) {
-                                Memory_DeleteArray(buffers[k].data);
+    if (shape->geometry != NULL) {
+        for (i = 0; i < shape->bufferCount; i++) {
+            groupCount = shape->geometry[i].groupCount;
+            groups = shape->geometry[i].groups;
+            if (groups != NULL) {
+                for (j = 0; j < groupCount; j++) {
+                    meshes = groups[j].meshes;
+                    meshCount = groups[j].count;
+                    if (meshes != NULL) {
+                        for (k = 0; k < meshCount; k++) {
+                            if (meshes[k].parts != NULL) {
+                                Memory_DeleteArray(meshes[k].parts);
                             }
                         }
-                        if (buffers != NULL) {
-                            Memory_DeleteArray(buffers);
+                        if (meshes != NULL) {
+                            Memory_DeleteArray(meshes);
                         }
                     }
                 }
-                if (parts != NULL) {
-                    Memory_DeleteArray(parts);
+                if (groups != NULL) {
+                    Memory_DeleteArray(groups);
                 }
             }
         }
-        if (shape->groups != NULL) {
-            Memory_Free(shape->groups);
-            shape->groups = 0;
+        if (shape->geometry != NULL) {
+            Memory_Free(shape->geometry);
+            shape->geometry = 0;
         }
     }
 }
 
 s32 AnimTrack2C_GetKey(AnimTrack *arg0, s32 arg1) {
-    return ((s32 *)arg0->data)[3] + (arg1 * 0x2C);
+    return ((AnimTrackData *)arg0->data)->items + (arg1 * 0x2C);
 }
 
 #pragma cplusplus on
 extern "C" s32 Shape_CopyGroups(void *, s32, s32);
-extern "C" void *lbl_801569B8[];
+extern "C" void *gShapeVtable[];
 extern "C" void *Shape_Create(s32 arg0, s32 arg1) {
-    Unk8005833C *object;
+    ShapeMethods *object;
     s32 result;
 
-    object = (Unk8005833C *)Memory_New(0x2C);
+    object = (ShapeMethods *)Memory_New(0x2C);
     if (object != 0) {
         ListNode_Init(object);
-        ((Shape *)object)->vtbl = lbl_801569B8;
-        ((Shape *)object)->unk10 = 0;
-        ((Shape *)object)->unk14 = 0;
+        ((Shape *)object)->vtbl = gShapeVtable;
+        ((Shape *)object)->geometry = 0;
+        ((Shape *)object)->geometrySize = 0;
         ((Shape *)object)->buffer = 0;
         ((Shape *)object)->bufferCount = 0;
         ((Shape *)object)->meshes = 0;
         ((Shape *)object)->meshCount = 0;
-        ((Shape *)object)->unk28 = 0;
+        ((Shape *)object)->totalMeshCount = 0;
     }
     if (arg1 > 0) {
         result = Shape_CopyGroups(object, arg0, arg1);
-        ((Shape *)object)->unk10 = result;
+        ((Shape *)object)->geometry = (GeometryData *)result;
         if (result == 0) {
             if (object != 0) {
                 if (object != 0) {
-                    object->vf8(1);
+                    object->destroy(1);
                 }
             }
             return NULL;
@@ -356,12 +320,12 @@ extern "C" void *Shape_Create(s32 arg0, s32 arg1) {
 }
 
 #pragma use_lmw_stmw on
-extern "C" void *Shape_Destroy(ShapeObject *arg0, s32 arg1) {
+extern "C" void *Shape_Destroy(Shape *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        arg0->vtable = ((u8 *)lbl_801569B8);
+        arg0->vtbl = gShapeVtable;
         Shape_FreeMeshes(arg0);
         FreeShapeGroups(arg0);
-        arg0->groups = 0;
+        arg0->geometry = 0;
         ListNode_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);
@@ -371,145 +335,107 @@ extern "C" void *Shape_Destroy(ShapeObject *arg0, s32 arg1) {
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-/* one entry of the flat list made by Shape_CreateMeshes */
-typedef struct DrawFlags_80058554 {
-    u8 list : 1;
-    u8 positions : 1;
-    u8 normals : 1;
-    u8 unk3 : 1;
-    u8 uvs : 1;
-    u8 unk5 : 3;
-} DrawFlags_80058554;
-
-typedef struct DrawItem_80058554 {
-    s32 unk0;
-    u32 listSize;
-    void *list;
-    void *positions;
-    void *normals;
-    void *unk14;
-    void *uvs;
-} DrawItem_80058554;
-
-typedef struct DrawEntry_80058554 {
-    DrawItem_80058554 *item;
-    u32 values[5];
-    DrawFlags_80058554 flags;
-    u8 unk19[3];
-} DrawEntry_80058554;
-
-typedef struct Shape_80058554 {
-    u8 unk0[0x10];
-    ShapeGroup *groups;
-    s32 groupSize;
-    s32 current;
-    s32 groupCount;
-    DrawEntry_80058554 *entries;
-    s32 entriesPerGroup;
-    s32 entryCount;
-} Shape_80058554;
-
-void *Shape_CopyBuffers(ShapeObject *, s16, const ShapeBuffer *);
+void *Shape_CopyBuffers(Shape *, s16, const MeshData *);
 s32 Shape_CreateMeshes(void *);
 
 #pragma push
 #pragma use_lmw_stmw on
 #pragma opt_dead_assignments off
-static inline void Clear_80058554(ShapeObject *shape) {
+static inline void ClearShape(Shape *shape) {
     Shape_FreeMeshes(shape);
     FreeShapeGroups(shape);
-    shape->groups = NULL;
+    shape->geometry = NULL;
 }
 
-static inline ShapePart *CopyParts_80058554(void *self, s32 count, const ShapePart *source) {
+static inline MeshGroup *CopyGroups(void *self, s32 count, const MeshGroup *source) {
     extern void DCFlushRange(void *, u32);
     extern void *memcpy(void *, const void *, u32);
-    ShapePart *part; const ShapePart *next; ShapePart *parts; s32 i;
-    parts = Memory_NewArray(count * sizeof(ShapePart));
-    if (parts == NULL) {
+    MeshGroup *group; const MeshGroup *next; MeshGroup *groups; s32 i;
+    groups = Memory_NewArray(count * sizeof(MeshGroup));
+    if (groups == NULL) {
         return NULL;
     }
     next = source;
-    part = parts;
+    group = groups;
     for (i = 0; i < count; ++i) {
-        memcpy(part, next, sizeof(ShapePart));
-        DCFlushRange(part, sizeof(ShapePart));
-        part->buffers = Shape_CopyBuffers(self, part->bufferCount, part->buffers);
+        memcpy(group, next, sizeof(MeshGroup));
+        DCFlushRange(group, sizeof(MeshGroup));
+        group->meshes = Shape_CopyBuffers(self, group->count, group->meshes);
         next++;
-        part++;
+        group++;
     }
-    return parts;
+    return groups;
 }
 
-static inline u32 PositionCount_80058554(Shape_80058554 *shape, s32 i) {
-    DrawEntry_80058554 *entry = &shape->entries[i + shape->current * shape->entriesPerGroup];
-    return (entry->values[2] - entry->values[1]) / 12;
+static inline u32 PositionCount(Shape *shape, s32 i) {
+    ShapeMesh *mesh = &shape->meshes[i + shape->buffer * shape->meshCount];
+    return (mesh->normals - mesh->positions) / 12;
 }
-static inline u32 NormalCount_80058554(Shape_80058554 *shape, s32 i) {
-    DrawEntry_80058554 *entry = &shape->entries[i + shape->current * shape->entriesPerGroup];
-    return (entry->values[3] - entry->values[2]) / 12;
+static inline u32 NormalCount(Shape *shape, s32 i) {
+    ShapeMesh *mesh = &shape->meshes[i + shape->buffer * shape->meshCount];
+    return (mesh->colors - mesh->normals) / 12;
 }
 
 /* copies the groups of a shape into its own memory and writes everything it will draw back to main memory */
-s32 Shape_CopyGroups(void *self, s32 source, s32 groupCount) {
+s32 Shape_CopyGroups(void *self, s32 source, s32 bufferCount) {
     extern u8 gMem1Heap[32];
     extern void DCFlushRange(void *, u32);
     extern void *memcpy(void *, const void *, u32);
-    Shape_80058554 *shape = (Shape_80058554 *)self;
+    Shape *shape = (Shape *)self;
     s32 n; s32 i;
-    DrawEntry_80058554 *entry;
+    ShapeMesh *mesh;
     s32 count;
     s32 first;
 
     Shape_FreeMeshes(self);
     FreeShapeGroups(self);
-    shape->groups = NULL;
-    shape->groupCount = groupCount;
-    shape->groupSize = sizeof(ShapeGroup);
-    shape->groups = Heap_Alloc(gMem1Heap, shape->groupSize * groupCount, 32);
-    if (shape->groups == NULL) {
-        Clear_80058554(self);
+    shape->geometry = NULL;
+    shape->bufferCount = bufferCount;
+    shape->geometrySize = sizeof(GeometryData);
+    shape->geometry = Heap_Alloc(gMem1Heap, shape->geometrySize * bufferCount, 32);
+    if (shape->geometry == NULL) {
+        ClearShape(self);
         
         return 0;
     }
-    shape->entryCount = 0;
+    shape->totalMeshCount = 0;
     { s32 i;
-    for (i = 0; i < shape->groupCount; i++) {
-        memcpy(&shape->groups[i], (void *)source, shape->groupSize);
-        DCFlushRange(&shape->groups[i], shape->groupSize);
-        shape->groups[i].parts = CopyParts_80058554(self, shape->groups[i].partCount, shape->groups[i].parts);
-        if (shape->groups[i].parts == NULL) {
-            Clear_80058554(self);
+    for (i = 0; i < shape->bufferCount; i++) {
+        memcpy(&shape->geometry[i], (void *)source, shape->geometrySize);
+        DCFlushRange(&shape->geometry[i], shape->geometrySize);
+        shape->geometry[i].groups = CopyGroups(self, shape->geometry[i].groupCount, shape->geometry[i].groups);
+        if (shape->geometry[i].groups == NULL) {
+            ClearShape(self);
             
             return 0;
         }
     }
     }
     if (Shape_CreateMeshes(self) == 0) {
-        Clear_80058554(self);
+        ClearShape(self);
         
         return 0;
     }
-    count = shape->entriesPerGroup;
-    { u32 k = count * shape->current; entry = &shape->entries[k]; }
+    count = shape->meshCount;
+    { u32 k = count * shape->buffer; mesh = &shape->meshes[k]; }
     { 
     for (n = 0; n < count; n++) {
-        if (entry->flags.list) {
-            DCFlushRange(entry->item->list, entry->item->listSize);
+        if (mesh->ownsList) {
+            DCFlushRange(mesh->part->list, mesh->part->listSize);
         }
-        if (entry->flags.positions) {
-            DCFlushRange(entry->item->positions, PositionCount_80058554(shape, n) * 12);
+        if (mesh->ownsPositions) {
+            DCFlushRange(mesh->part->positions, PositionCount(shape, n) * 12);
         }
-        if (entry->flags.normals) {
-            DCFlushRange(entry->item->normals, NormalCount_80058554(shape, n) * 12);
+        if (mesh->ownsNormals) {
+            DCFlushRange(mesh->part->normals, NormalCount(shape, n) * 12);
         }
-        if (entry->flags.uvs) {
-            DCFlushRange(entry->item->uvs, PositionCount_80058554(shape, n) * 8);
+        if (mesh->ownsTexCoords) {
+            DCFlushRange(mesh->part->texCoords, PositionCount(shape, n) * 8);
         }
-        entry++;
+        mesh++;
     }
     }
-    return (s32)shape->groups;
+    return (s32)shape->geometry;
 }
 #pragma pop
 
@@ -526,42 +452,39 @@ s32 Shape_SelectNextBuffer(void *shape) {
 }
 #pragma push
 #pragma use_lmw_stmw on
-typedef struct Item_80058BC4 {
-    u8 data[0x1C];
-} Item_80058BC4;
-static inline Item_80058BC4 *copy80058BC4(s16 count, const Item_80058BC4 *source) {
+static inline MeshPart *CopyMeshParts(s16 count, const MeshPart *source) {
     extern void DCFlushRange(void *, u32);
     extern void *memcpy(void *, const void *, u32);
-    Item_80058BC4 *items;
+    MeshPart *items;
     s16 i;
-    items = Memory_NewArray(count * sizeof(Item_80058BC4));
+    items = Memory_NewArray(count * sizeof(MeshPart));
     if (items == NULL) {
         return NULL;
     }
     for (i = 0; i < count; i++) {
-        memcpy(&items[i], &source[i], sizeof(Item_80058BC4));
-        DCFlushRange(&items[i], sizeof(Item_80058BC4));
+        memcpy(&items[i], &source[i], sizeof(MeshPart));
+        DCFlushRange(&items[i], sizeof(MeshPart));
     }
     return items;
 }
-void *Shape_CopyBuffers(ShapeObject *self, s16 count, const ShapeBuffer *source) {
+void *Shape_CopyBuffers(Shape *self, s16 count, const MeshData *source) {
     extern void DCFlushRange(void *, u32);
     extern void *memcpy(void *, const void *, u32);
     s16 i;
-    ShapeBuffer *buffers;
-    buffers = Memory_NewArray(count * sizeof(ShapeBuffer));
-    if (buffers == NULL) {
+    MeshData *meshes;
+    meshes = Memory_NewArray(count * sizeof(MeshData));
+    if (meshes == NULL) {
         return NULL;
     }
     for (i = 0; i < count; i++) {
-        self->unk28 += source[i].count;
+        self->totalMeshCount += source[i].partCount;
     }
     for (i = 0; i < count; i++) {
-        memcpy(&buffers[i], &source[i], sizeof(ShapeBuffer));
-        DCFlushRange(&buffers[i], sizeof(ShapeBuffer));
-        buffers[i].data = copy80058BC4(buffers[i].count, buffers[i].data);
+        memcpy(&meshes[i], &source[i], sizeof(MeshData));
+        DCFlushRange(&meshes[i], sizeof(MeshData));
+        meshes[i].parts = CopyMeshParts(meshes[i].partCount, meshes[i].parts);
     }
-    return buffers;
+    return meshes;
 }
 #pragma pop
 
@@ -569,8 +492,8 @@ void *Shape_CopyBuffers(ShapeObject *self, s16 count, const ShapeBuffer *source)
 #pragma push
 #pragma use_lmw_stmw on
 #pragma optimization_level 3
-static inline BOOL Copied_80058D94(DispListEntry *e) { return (e->flags >> 3) & 1; }
-s32 Shape_CopyUVs(DispListSet *set) {
+static inline BOOL OwnsTexCoords(ShapeMesh *e) { return e->ownsTexCoords; }
+s32 Shape_CopyUVs(Shape *set) {
     extern u8 gMem1Heap[32];
     extern void DCFlushRange(void *, u32);
     extern void *memcpy(void *, const void *, u32);
@@ -578,114 +501,72 @@ s32 Shape_CopyUVs(DispListSet *set) {
     void *buffer;
     void *data;
     s32 i;
-    DispListInfo *info;
+    MeshPart *info;
 
-    if (set->entries == NULL) {
+    if (set->meshes == NULL) {
         return 0;
     }
-    for (i = 0; i < set->count; i++) {
-        s32 n = i;        info = set->entries[n].info; size = info->end - info->start; data = info->data;
+    for (i = 0; i < set->totalMeshCount; i++) {
+        s32 n = i;        info = set->meshes[n].part; size = (u8 *)info->normals - (u8 *)info->positions; data = info->texCoords;
         size /= 3; size *= 2;
-        if (!Copied_80058D94(&set->entries[n])) {
+        if (!OwnsTexCoords(&set->meshes[n])) {
             buffer = Heap_Alloc(gMem1Heap, size, 32);
             if (buffer == NULL) {
                 return 0;
             }
             memcpy(buffer, data, size);
             DCFlushRange(buffer, size);
-            set->entries[n].flags |= 8;
-            set->entries[n].info->data = buffer;
+            set->meshes[n].ownsTexCoords = 1;
+            set->meshes[n].part->texCoords = buffer;
         }
     }
     return 1;
 }
 #pragma pop
 #pragma use_lmw_stmw reset
-/* an entry of the flat list: the display list it came from and a copy of its five words */
-typedef struct DrawEntry_80058E8C {
-    void *source;
-    s32 values[5];
-    s32 unk18;
-} DrawEntry_80058E8C;
-
-typedef struct DrawItem_80058E8C {
-    s32 unk0;
-    s32 unk4;
-    s32 values[5];
-} DrawItem_80058E8C;
-
-typedef struct ItemList_80058E8C {
-    s16 unk0;
-    s16 count;
-    DrawItem_80058E8C *items;
-} ItemList_80058E8C;
-
-typedef struct Part_80058E8C {
-    s16 listCount;
-    ItemList_80058E8C *lists;
-    s32 unk8;
-} Part_80058E8C;
-
-typedef struct Group_80058E8C {
-    s32 partCount;
-    Part_80058E8C *parts;
-    u8 unk8[0x1C];
-} Group_80058E8C;
-
-typedef struct Shape_80058E8C {
-    u8 unk0[0x10];
-    Group_80058E8C *groups;
-    s32 unk14;
-    s32 unk18;
-    s32 groupCount;
-    DrawEntry_80058E8C *entries;
-    s32 entriesPerGroup;
-    s32 entryCount;
-} Shape_80058E8C;
-
 #pragma push
 #pragma function_align 4
 /* makes the flat list of everything a shape draws; does nothing if it is already made */
 s32 Shape_CreateMeshes(void *self) {
     extern void *memset(void *, int, u32);
-    Shape_80058E8C *shape = (Shape_80058E8C *)self;
+    Shape *shape = (Shape *)self;
     s32 i;
     s32 n;
+    s32 groupCount;
+    MeshGroup *group;
+    s32 meshCount;
+    MeshData *mesh;
     s32 partCount;
-    Part_80058E8C *part;
-    s32 listCount;
-    ItemList_80058E8C *list;
-    s32 itemCount;
-    DrawItem_80058E8C *item;
+    MeshPart *part;
 
-    if (shape->entries != NULL) {
+    if (shape->meshes != NULL) {
         return 0;
     }
-    shape->entries = Memory_NewArray(shape->entryCount * sizeof(DrawEntry_80058E8C));
-    if (shape->entries == NULL) {
+    shape->meshes = Memory_NewArray(shape->totalMeshCount * sizeof(ShapeMesh));
+    if (shape->meshes == NULL) {
         return 0;
     }
-    memset(shape->entries, 0, shape->entryCount * sizeof(DrawEntry_80058E8C));
+    memset(shape->meshes, 0, shape->totalMeshCount * sizeof(ShapeMesh));
     n = 0;
-    shape->entriesPerGroup = shape->entryCount / shape->groupCount;
-    for (i = 0; i < shape->groupCount; i++) {
-        partCount = shape->groups[i].partCount;
-        part = shape->groups[i].parts;
-        for (; partCount > 0; partCount--, part++) {
-            list = part->lists;
-            listCount = part->listCount;
-            for (; listCount > 0; listCount--, list++) {
-                itemCount = list->count;
-                item = list->items;
-                for (; itemCount > 0; itemCount--) {
-                    shape->entries[n].source = item;
-                    shape->entries[n].values[0] = item->values[0];
-                    shape->entries[n].values[1] = item->values[1];
-                    shape->entries[n].values[2] = item->values[2];
-                    shape->entries[n].values[3] = item->values[3];
-                    shape->entries[n].values[4] = item->values[4];
+    shape->meshCount = shape->totalMeshCount / shape->bufferCount;
+    for (i = 0; i < shape->bufferCount; i++) {
+        groupCount = shape->geometry[i].groupCount;
+        group = shape->geometry[i].groups;
+        for (; groupCount > 0; groupCount--, group++) {
+            mesh = group->meshes;
+            meshCount = group->count;
+            for (; meshCount > 0; meshCount--, mesh++) {
+                partCount = mesh->partCount;
+                part = mesh->parts;
+                for (; partCount > 0; partCount--) {
+                    shape->meshes[n].part = part;
+                    shape->meshes[n].list = (u32)part->list;
+                    shape->meshes[n].positions = (u32)part->positions;
+                    shape->meshes[n].normals = (u32)part->normals;
+                    shape->meshes[n].colors = (u32)part->colors;
+                    shape->meshes[n].texCoords = (u32)part->texCoords;
                     n++;
-                    item++;
+                    part++;
                 }
             }
         }
@@ -694,45 +575,45 @@ s32 Shape_CreateMeshes(void *self) {
 }
 #pragma pop
 void Shape_FreeMeshes(void *arg0) {
-    Shape_80058554 *shape = arg0;
+    Shape *shape = arg0;
     s32 i;
 
-    if (shape->entries != NULL) {
-        for (i = 0; i < shape->entryCount; i++) {
-            if (shape->entries[i].item != NULL) {
-                if (shape->entries[i].flags.list) {
-                    if (shape->entries[i].item->list != NULL) {
-                        DeferredFree_Add(shape->entries[i].item->list);
-                        shape->entries[i].item->list = NULL;
+    if (shape->meshes != NULL) {
+        for (i = 0; i < shape->totalMeshCount; i++) {
+            if (shape->meshes[i].part != NULL) {
+                if (shape->meshes[i].ownsList) {
+                    if (shape->meshes[i].part->list != NULL) {
+                        DeferredFree_Add(shape->meshes[i].part->list);
+                        shape->meshes[i].part->list = NULL;
                     }
-                    shape->entries[i].flags.list = 0;
+                    shape->meshes[i].ownsList = 0;
                 }
-                if (shape->entries[i].flags.positions) {
-                    if (shape->entries[i].item->positions != NULL) {
-                        DeferredFree_Add(shape->entries[i].item->positions);
-                        shape->entries[i].item->positions = NULL;
+                if (shape->meshes[i].ownsPositions) {
+                    if (shape->meshes[i].part->positions != NULL) {
+                        DeferredFree_Add(shape->meshes[i].part->positions);
+                        shape->meshes[i].part->positions = NULL;
                     }
-                    shape->entries[i].flags.positions = 0;
+                    shape->meshes[i].ownsPositions = 0;
                 }
-                if (shape->entries[i].flags.normals) {
-                    if (shape->entries[i].item->normals != NULL) {
-                        DeferredFree_Add(shape->entries[i].item->normals);
-                        shape->entries[i].item->normals = NULL;
+                if (shape->meshes[i].ownsNormals) {
+                    if (shape->meshes[i].part->normals != NULL) {
+                        DeferredFree_Add(shape->meshes[i].part->normals);
+                        shape->meshes[i].part->normals = NULL;
                     }
-                    shape->entries[i].flags.normals = 0;
+                    shape->meshes[i].ownsNormals = 0;
                 }
-                if (shape->entries[i].flags.uvs) {
-                    if (shape->entries[i].item->uvs != NULL) {
-                        DeferredFree_Add(shape->entries[i].item->uvs);
-                        shape->entries[i].item->uvs = NULL;
+                if (shape->meshes[i].ownsTexCoords) {
+                    if (shape->meshes[i].part->texCoords != NULL) {
+                        DeferredFree_Add(shape->meshes[i].part->texCoords);
+                        shape->meshes[i].part->texCoords = NULL;
                     }
-                    shape->entries[i].flags.uvs = 0;
+                    shape->meshes[i].ownsTexCoords = 0;
                 }
             }
         }
-        if (shape->entries != NULL) {
-            Memory_DeleteArray(shape->entries);
-            shape->entries = NULL;
+        if (shape->meshes != NULL) {
+            Memory_DeleteArray(shape->meshes);
+            shape->meshes = NULL;
         }
     }
 }
@@ -746,86 +627,55 @@ s32 Shape_GetMesh(void *arg0, s32 arg1) {
 }
 
 s32 Shape_GetUVs(void *arg0, s32 arg1) {
-    Unk800592CCEntry *entry = &((Shape *)arg0)->meshes[arg1 + ((Shape *)arg0)->buffer * ((Shape *)arg0)->meshCount];
-    if ((((Unk800592CCEntry *)entry)->unk10[8] >> 3) & 1) {
-        return (s32)((DispListEntry *)entry)->info->data;
+    ShapeMesh *mesh = &((Shape *)arg0)->meshes[arg1 + ((Shape *)arg0)->buffer * ((Shape *)arg0)->meshCount];
+    if (mesh->ownsTexCoords) {
+        return (s32)mesh->part->texCoords;
     }
     return 0;
 }
 
 s32 Shape_GetPositions(void *arg0, s32 arg1) {
-    return ((Shape *)arg0)->meshes[arg1 + ((Shape *)arg0)->buffer * ((Shape *)arg0)->meshCount].unk8;
+    return ((Shape *)arg0)->meshes[arg1 + ((Shape *)arg0)->buffer * ((Shape *)arg0)->meshCount].positions;
 }
 
 s32 Shape_GetNormals(void *arg0, s32 arg1) {
-    s32 (*records)[7];
+    ShapeMesh *meshes;
     s32 index;
     index = ((Shape *)arg0)->buffer * ((Shape *)arg0)->meshCount;
-    records = (s32 (*)[7])((Shape *)arg0)->meshes;
-    return records[arg1 + index][3];
+    meshes = ((Shape *)arg0)->meshes;
+    return meshes[arg1 + index].normals;
 }
 
 u32 Shape_GetVertexCount(void *arg0, s32 arg1) {
-    Unk800592CCEntry *entry = &((Shape *)arg0)->meshes[arg1 + ((Shape *)arg0)->buffer * ((Shape *)arg0)->meshCount];
-    return (u32)(entry->unkC - entry->unk8) / 12;
+    ShapeMesh *mesh = &((Shape *)arg0)->meshes[arg1 + ((Shape *)arg0)->buffer * ((Shape *)arg0)->meshCount];
+    return (u32)(mesh->normals - mesh->positions) / 12;
 }
 #pragma use_lmw_stmw on
-typedef struct {
-    s32 unk0;
-    u32 size;
-    void *data;
-    void *positions;
-    void *normals;
-    s32 unk14;
-    void *colors;
-} Info80059350;
-typedef struct {
-    Info80059350 *info;
-    s32 unk4;
-    u32 p0;
-    u32 p1;
-    u32 p2;
-    s32 unk14;
-    u8 f80 : 1;
-    u8 f40 : 1;
-    u8 f20 : 1;
-    u8 f10 : 1;
-    u8 f08 : 1;
-    u8 f07 : 3;
-    u8 pad19[3];
-} Entry80059350;
-typedef struct {
-    u8 pad0[0x18];
-    s32 frame;
-    s32 unk1C;
-    Entry80059350 *entries;
-    s32 count;
-} Set80059350;
 void Shape_FlushMeshes(void *arg0) {
     extern void DCFlushRange(void *, u32);
-    Set80059350 *set = (Set80059350 *)arg0;
-    Entry80059350 *e;
+    Shape *set = (Shape *)arg0;
+    ShapeMesh *e;
     s32 count;
     s32 i;
 
-    count = set->count;
-    e = &set->entries[(s32)(count * set->frame)];
+    count = set->meshCount;
+    e = &set->meshes[(s32)(count * set->buffer)];
 
     for (i = 0; i < count; e++, i++) {
-        if (e->f80) {
-            DCFlushRange(e->info->data, e->info->size);
+        if (e->ownsList) {
+            DCFlushRange(e->part->list, e->part->listSize);
         }
-        if (e->f40) {
-            Entry80059350 *c = &set->entries[set->frame * set->count + i];
-            DCFlushRange(e->info->positions, (c->p1 - c->p0) / 12 * 12);
+        if (e->ownsPositions) {
+            ShapeMesh *c = &set->meshes[set->buffer * set->meshCount + i];
+            DCFlushRange(e->part->positions, (c->normals - c->positions) / 12 * 12);
         }
-        if (e->f20) {
-            Entry80059350 *c = &set->entries[set->frame * set->count + i];
-            DCFlushRange(e->info->normals, (c->p2 - c->p1) / 12 * 12);
+        if (e->ownsNormals) {
+            ShapeMesh *c = &set->meshes[set->buffer * set->meshCount + i];
+            DCFlushRange(e->part->normals, (c->colors - c->normals) / 12 * 12);
         }
-        if (e->f08) {
-            Entry80059350 *c = &set->entries[set->frame * set->count + i];
-            DCFlushRange(e->info->colors, (c->p1 - c->p0) / 12 * 8);
+        if (e->ownsTexCoords) {
+            ShapeMesh *c = &set->meshes[set->buffer * set->meshCount + i];
+            DCFlushRange(e->part->texCoords, (c->normals - c->positions) / 12 * 8);
         }
     }
 }
@@ -872,22 +722,23 @@ static inline Project *GetArchiveManager(void) {
     }
     return gProject;
 }
-typedef struct Image_80059558 {
+/* A picture of the disc error screens, 2 bytes for each pixel. */
+typedef struct ErrorImage {
     s32 unk0;
     s32 unk4;
     s32 width;
     s32 height;
-} Image_80059558;
+} ErrorImage;
 
-typedef struct State_80059558 {
-    s32 gfx;
+typedef struct ErrorScreen {
+    s32 frameBuffer;
     s32 unk4;
     s32 unk8;
     s32 unkC;
-} State_80059558;
+} ErrorScreen;
 
-static inline s32 setup80059558(Image_80059558 **table) {
-    extern Image_80059558 *lbl_802B5780[];
+static inline s32 SetErrorImages(ErrorImage **table) {
+    extern ErrorImage *lbl_802B5780[];
     s32 i;
     s32 max = -1;
 
@@ -910,21 +761,21 @@ s32 DiscCheck_CreateThread(s32 handle) {
     void DiscCheck_RunThread(void);
     s32 OSCreateThread(void *, void (*)(void), void *, void *, u32, s32, s32);
     void OSResumeThread(void *);
-    extern Image_80059558 *lbl_80156A20[];
-    extern State_80059558 lbl_802B5770;
+    extern ErrorImage *lbl_80156A20[];
+    extern ErrorScreen lbl_802B5770;
     extern s32 lbl_8031AEC8;
     extern s32 lbl_8031AECC;
     extern u8 lbl_8031AED0;
 
     lbl_8031AEC8 = 1;
-    lbl_802B5770.gfx = (s32)Gfx_GetFrameBuffer(Engine_GetGraphics());
+    lbl_802B5770.frameBuffer = (s32)Gfx_GetFrameBuffer(Engine_GetGraphics());
     lbl_802B5770.unk4 = 0;
     lbl_802B5770.unk8 = 0;
     lbl_802B5770.unkC = 0;
     if (!OSCreateThread(thread, DiscCheck_RunThread, NULL, (u8 *)thread + 0x8318, 0x2000, 10, 0)) {
         return 0;
     }
-    if (!setup80059558(lbl_80156A20)) {
+    if (!SetErrorImages(lbl_80156A20)) {
         return 0;
     }
     lbl_8031AECC = 0;
@@ -984,7 +835,7 @@ loop:
     }
 }
 #pragma function_align 4
-typedef struct { s32 state; s32 code; } Map800597EC;
+typedef struct { s32 state; s32 code; } DriveStatusCode; /* DVDGetDriveStatus, and the code for gDiscErrorCallback */
 /* Turns a DVDGetDriveStatus change into an error kind, or hands it to the error callback if one is set. */
 void DiscCheck_ReportStatus(void) {
     extern s32 gDiscDriveStatus;
@@ -992,7 +843,7 @@ void DiscCheck_ReportStatus(void) {
     extern void (*gDiscErrorCallback)(s32);
     extern u8 gDiscErrorActive;
     extern s32 gDiscErrorKind;
-    extern Map800597EC lbl_801569C8[];
+    extern DriveStatusCode gDriveStatusCodes[];
     u32 state = gDiscDriveStatus;
     u32 force = 0;
     s32 result = -1;
@@ -1006,7 +857,7 @@ void DiscCheck_ReportStatus(void) {
     if (gDiscErrorCallback != 0) {
         s32 code = 11;
         s32 i;
-        if (force == 1) code = 10; else { for (i = 0; lbl_801569C8[i].code != 11; i++) { if ((s32)state == lbl_801569C8[i].state) { code = lbl_801569C8[i].code; break; } } }
+        if (force == 1) code = 10; else { for (i = 0; gDriveStatusCodes[i].code != 11; i++) { if ((s32)state == gDriveStatusCodes[i].state) { code = gDriveStatusCodes[i].code; break; } } }
         gDiscErrorCallback(code);
         return;
     }
@@ -1373,10 +1224,10 @@ s32 Project_Relocate(Project *p, void *data) {
 }
 
 s32 Display_Init(s32 arg0) {
-    extern void *lbl_80166F08[];
+    extern void *gDisplayVtable[];
     extern s32 gDisplay;
-    *(void **)arg0 = lbl_80166F08;
-    Node_Init((void *)(arg0 + 0x10));
+    ((Display *)arg0)->vtbl = gDisplayVtable;
+    Node_Init(&((Display *)arg0)->node);
     gDisplay = arg0;
     return arg0;
 }
@@ -1385,7 +1236,7 @@ s32 Display_Destroy(s32 arg0, s32 arg1) {
     extern s32 gDisplay;
     if (arg0 != 0) {
         gDisplay = 0;
-        Node_Destroy((void *)(arg0 + 0x10), -1);
+        Node_Destroy(&((Display *)arg0)->node, -1);
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
@@ -1401,7 +1252,7 @@ void Display_Update(s32 arg0) {
 
 s32 Display_GetNode(void) {
     extern s32 gDisplay;
-    return gDisplay + 0x10;
+    return (s32)&((Display *)gDisplay)->node;
 }
 
 s32 Display_DrawFrame(char *arg0);
@@ -1417,8 +1268,8 @@ extern u8 lbl_8015E620[14608];
 extern void *lbl_80161F30[12];
 extern u8 lbl_80161F60[20368];
 extern void *lbl_80166EF0[6];
-void *lbl_801569B8[4] = { 0, 0, (void *)Shape_Destroy, 0 };
-Map800597EC lbl_801569C8[11] = {
+void *gShapeVtable[4] = { 0, 0, (void *)Shape_Destroy, 0 };
+DriveStatusCode gDriveStatusCodes[11] = {
     { -1, 1 },
     { 0, 0 },
     { 1, 2 },
@@ -1431,9 +1282,9 @@ Map800597EC lbl_801569C8[11] = {
     { 11, 9 },
     { 0, 11 }
 };
-Image_80059558 * lbl_80156A20[8] = {
-    (Image_80059558 *)&lbl_80161F30, (Image_80059558 *)&lbl_80161F30, (Image_80059558 *)&lbl_80161F30,
-    (Image_80059558 *)&lbl_80166EF0, (Image_80059558 *)&lbl_8015E5F0, 0, 0, 0
+ErrorImage * lbl_80156A20[8] = {
+    (ErrorImage *)&lbl_80161F30, (ErrorImage *)&lbl_80161F30, (ErrorImage *)&lbl_80161F30,
+    (ErrorImage *)&lbl_80166EF0, (ErrorImage *)&lbl_8015E5F0, 0, 0, 0
 };
 u8 lbl_80156A40[31664] = {
 #include "assets/lbl_80156A40.inc"
@@ -1453,9 +1304,9 @@ u8 lbl_80161F60[20368] = {
 void *lbl_80166EF0[6] = {
     (void *)0xa0, (void *)0xae, (void *)0x140, (void *)0x64, (void *)0x1, (void *)&lbl_80161F60
 };
-void *lbl_80166F08[6] = { 0, 0, (void *)Display_Destroy, 0, 0, 0 };
-Image_80059558 * lbl_802B5780[6];
-State_80059558 lbl_802B5770;
+void *gDisplayVtable[6] = { 0, 0, (void *)Display_Destroy, 0, 0, 0 };
+ErrorImage * lbl_802B5780[6];
+ErrorScreen lbl_802B5770;
 s32 gDiscErrorKind = -1;
 
 s32 gDisplay;

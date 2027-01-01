@@ -11,7 +11,7 @@ extern "C" {
 void *MeshPane_Create(void *);
 void MeshPane_SetRenderState(void *, void *);
 void MeshPane_SetMesh(void *, void *);
-void MeshPane_SetMaterial(void *, void *);
+void MeshPane_SetTextureSet(void *, void *);
 
 #ifdef __cplusplus
 }

@@ -16,11 +16,11 @@
 #include "engine/gfx/gfx.h"
 #include "engine/memory.h"
 
-extern void *lbl_801468D0[];
+extern void *gTextSceneVtable[];
 extern void *Camera_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *(*)(void *, s32), s32, s32);
-extern void *lbl_80145FF0[];
-extern void *lbl_80146008[];
+extern void *gTextureSetHookVtable[];
+extern void *gTextureHookVtable[];
 
 
 #pragma opt_common_subs off
@@ -28,11 +28,11 @@ extern void *lbl_80146008[];
 
 
 void TextureScroll_Init(TextureScroll *arg0) {
-    extern void *lbl_80146878[];
+    extern void *gTextureScrollVtable[];
     arg0->hook.next = 0;
     arg0->hook.prevLink = 0;
     arg0->hook.set = 0;
-    arg0->hook.vtbl = lbl_80146878;
+    arg0->hook.vtbl = gTextureScrollVtable;
     arg0->texture = 0;
     arg0->u = 0.0f;
     arg0->v = 0.0f;
@@ -48,12 +48,12 @@ void *TextureScroll_Destroy(TextureScroll *arg0, s32 arg1) {
     if (arg0 != NULL) {
         if (arg0 != NULL) {
             value = arg0->hook.set;
-            arg0->hook.vtbl = lbl_80145FF0;
+            arg0->hook.vtbl = gTextureSetHookVtable;
             if (value != 0) { TextureSet_RemoveHook(value, arg0); }
             if (arg0 != NULL) {
                 prev = arg0->hook.prevLink;
                 next = arg0->hook.next;
-                arg0->hook.vtbl = lbl_80146008;
+                arg0->hook.vtbl = gTextureHookVtable;
                 arg0->hook.prevLink = NULL;
                 arg0->hook.next = NULL;
                 if (prev != NULL) { *prev = next; }
@@ -86,19 +86,18 @@ void TextureScroll_EditLists(void) {
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma function_align 4
-struct Header_80018310 { u16 height; u16 width; u32 W() const { return width; } u32 H() const { return height; } };
-struct Slot_80018310 { Header_80018310 *texture; s32 unk4; };
-struct Scroll_80018310 { u8 pad0[0x10]; Header_80018310 *texture; u8 pad14[0xC]; f32 u; f32 v; };
-struct Mtx_80018310 { f32 m[3][4]; };
+/* the size of a texture, read by methods: the numbers come out as u32 */
+struct TextureSize { u16 height; u16 width; u32 W() const { return width; } u32 H() const { return height; } };
+struct TextureSizeRef { TextureSize *texture; s32 unk4; }; /* a TextureRef */
 extern "C" void TextureScroll_Apply(void *arg0, void *arg1);
 
 extern "C" void TextureScroll_Apply(void *arg0, void *arg1) {
     extern void TexSet_SetMatrix(void *, s32, s32 *);
-    Scroll_80018310 *self = (Scroll_80018310 *)arg0;
+    TextureScroll *self = (TextureScroll *)arg0;
     s32 i = 0;
-    Slot_80018310 *slot = (Slot_80018310 *)arg1;
+    TextureSizeRef *slot = (TextureSizeRef *)arg1;
     for (; *(u32 *)slot != 0; slot++, i++) {
-        if (slot->texture == self->texture) {
+        if (slot->texture == (TextureSize *)self->texture) {
             u32 w = slot->texture->W();
             u32 h = slot->texture->H();
             f32 u = self->u / w;
@@ -115,7 +114,7 @@ extern "C" void TextureScroll_Apply(void *arg0, void *arg1) {
             while (v >= 1.0f) {
                 v -= 1.0f;
             }
-            Mtx_80018310 m;
+            GfxMtx34 m;
             Mtx_SetIdentity(&m);
             m.m[0][3] = u;
             m.m[1][3] = v;
@@ -126,25 +125,15 @@ extern "C" void TextureScroll_Apply(void *arg0, void *arg1) {
 
 extern const f32 lbl_8031BB00 = 1.6093f;
 
+
 #pragma pop
 
 
-/* one piece of a mesh: a display list and the texture it uses */
-typedef struct Piece { u8 data[0x30]; } Piece;
-
-/* A model made in the game out of pieces. */
-typedef struct PieceMesh {
-    /* 00 */ void **vtbl;
-    /* 04 */ u8 pad4[0xC];
-    /* 10 */ s32 count;
-    /* 14 */ Piece *pieces;
-} PieceMesh;
-
-extern void *lbl_80146890[];
+extern void *gPieceMeshVtable[];
 void *PieceMesh_Init(PieceMesh *arg0) {
     M2C_UNK ModelRender_Init();
     ModelRender_Init();
-    arg0->vtbl = lbl_80146890;
+    arg0->vtbl = gPieceMeshVtable;
     arg0->count = 0;
     arg0->pieces = 0;
     return arg0;
@@ -155,7 +144,7 @@ void *PieceMesh_Destroy(PieceMesh *arg0, s32 arg1) {
     void ModelRender_Destroy(void *, s32);
     extern u8 MeshPiece_Destroy[];
     if (arg0 != NULL) {
-        arg0->vtbl = lbl_80146890;
+        arg0->vtbl = gPieceMeshVtable;
         if (arg0->pieces != 0) {
             __destroy_new_array(arg0->pieces, MeshPiece_Destroy);
             arg0->pieces = 0;
@@ -174,8 +163,8 @@ s32 PieceMesh_SetPieceCount(PieceMesh *arg0, s32 arg1) {
     void __destroy_new_array(void *, void *);
     extern u8 MeshPiece_Init[];
     extern u8 MeshPiece_Destroy[];
-    Piece *old;
-    Piece *array;
+    MeshPiece *old;
+    MeshPiece *array;
 
     old = arg0->pieces;
     if (old != 0) {
@@ -183,21 +172,21 @@ s32 PieceMesh_SetPieceCount(PieceMesh *arg0, s32 arg1) {
         arg0->pieces = 0;
     }
     arg0->count = 0;
-    array = __construct_new_array(Memory_NewArray(arg1 * sizeof(Piece) + 0x10), MeshPiece_Init, MeshPiece_Destroy, sizeof(Piece), arg1);
+    array = __construct_new_array(Memory_NewArray(arg1 * sizeof(MeshPiece) + 0x10), MeshPiece_Init, MeshPiece_Destroy, sizeof(MeshPiece), arg1);
     arg0->pieces = array;
     if (array == 0) return 0;
     arg0->count = arg1;
     return 1;
 }
 
-Piece *PieceMesh_GetPiece(PieceMesh *arg0, s32 arg1) {
+MeshPiece *PieceMesh_GetPiece(PieceMesh *arg0, s32 arg1) {
     if (arg1 < arg0->count) {
         return &arg0->pieces[arg1];
     }
     return NULL;
 }
 #pragma cplusplus on
-class TextureList_80018628 {
+class TextureSourceMethods {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18();
@@ -206,18 +195,18 @@ public:
     virtual void **palette(u32);
 };
 extern "C" {
-TextureList_80018628 *TextureSource_GetCurrent(void);
-static inline u32 TextureCount_80018628(void) { return TextureSource_GetCurrent()->count(); }
-static inline void *Texture_80018628(u32 id) { return *TextureSource_GetCurrent()->texture(id); }
-static inline void *Palette_80018628(u32 id) { return *TextureSource_GetCurrent()->palette(id); }
+TextureSourceMethods *TextureSource_GetCurrent(void);
+static inline u32 TextureSource_GetCount(void) { return TextureSource_GetCurrent()->count(); }
+static inline void *TextureSource_GetTexture(u32 id) { return *TextureSource_GetCurrent()->texture(id); }
+static inline void *TextureSource_GetPalette(u32 id) { return *TextureSource_GetCurrent()->palette(id); }
 }
 #pragma cplusplus reset
 /* vertices written straight into the display list: position, normal, colour, one texture coordinate */
-static inline void SetVertexFormat_80018628(s32 flags) {
+static inline void PieceMesh_SetVertexFormat(s32 flags) {
     extern s32 gModelRenderTexCoordCount;
     extern s32 gModelRenderVertexFlags;
-    extern s32 lbl_8031AFE0;
-    extern u8 lbl_8031AFE4;
+    extern s32 gModelRenderNormalAttr;
+    extern u8 gModelRenderNormalStride;
     extern void GXSetVtxDesc(s32, s32);
     extern void GXClearVtxDesc(void);
     extern void GXSetVtxAttrFmt(s32, s32, s32, s32, s32);
@@ -227,8 +216,8 @@ static inline void SetVertexFormat_80018628(s32 flags) {
     GXSetVtxAttrFmt(0, 9, 1, 4, 0);
     GXSetVtxDesc(10, 1);
     GXSetVtxAttrFmt(0, 10, 0, 4, 0);
-    lbl_8031AFE0 = 10;
-    lbl_8031AFE4 = 12;
+    gModelRenderNormalAttr = 10;
+    gModelRenderNormalStride = 12;
     if (flags & 0x10) {
         GXSetVtxDesc(11, 1);
         GXSetVtxAttrFmt(0, 11, 1, 5, 0);
@@ -267,14 +256,14 @@ void PieceMesh_Draw(PieceMesh *self) {
                 if (hasTexture) {
                     flags |= 0x20;
                 }
-                SetVertexFormat_80018628(flags);
+                PieceMesh_SetVertexFormat(flags);
                 Gfx_SetTextured(gGraphics, (u8)hasTexture);
                 TexSet_Reset(Gfx_GetTextures(gGraphics));
                 if (hasTexture) {
                     u32 id = MeshPiece_GetTexture(&self->pieces[i]);
-                    if (TextureCount_80018628() > id) {
-                        void *texture = Texture_80018628(id);
-                        void *palette = Palette_80018628(id);
+                    if (TextureSource_GetCount() > id) {
+                        void *texture = TextureSource_GetTexture(id);
+                        void *palette = TextureSource_GetPalette(id);
                         if (palette != 0) {
                             Gfx_GetTextures(gGraphics);
                             if (Texture_IsBadPalette(palette) == 0) {
@@ -296,32 +285,47 @@ void PieceMesh_Draw(PieceMesh *self) {
 #pragma pop
 
 
+/* A scene with its camera, a rectangle and texts of the built-in font. */
+typedef struct TextScene {
+    /* 0000 */ void **vtbl;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ u8 unk8;
+    /* 000C */ s32 unkC[4];
+    /* 001C */ u8 pad1C[4];
+    /* 0020 */ u8 scene[0x100];          /* Scene */
+    /* 0120 */ u8 camera[0x2C0];         /* Camera */
+    /* 03E0 */ u8 quad[0x100];           /* Quad */
+    /* 04E0 */ u8 text[0x120];           /* BuiltinText */
+    /* 0600 */ u8 lines[16][0x120];      /* BuiltinText */
+} TextScene;
+
 void *TextScene_Create(void *arg0) {
     void *BuiltinText_Create(void *);
     void __construct_array(void *, void *(*)(void *), void *(*)(void *, s32), s32, s32);
-    *(void **)arg0 = ((u8 *)lbl_801468D0);
-    Scene_Init((u8 *)arg0 + 0x20);
-    Camera_Create((u8 *)arg0 + 0x120);
-    Quad_Create((u8 *)arg0 + 0x3E0);
-    BuiltinText_Create((u8 *)arg0 + 0x4E0);
-    __construct_array((u8 *)arg0 + 0x600, BuiltinText_Create, BuiltinText_Destroy, 0x120, 0x10);
-    ((s32 *)arg0)[1] = 0;
-    *((u8 *)arg0 + 8) = 0;
-    ((s32 *)arg0)[3] = 0;
-    ((s32 *)arg0)[4] = 0;
-    ((s32 *)arg0)[5] = 0;
-    ((s32 *)arg0)[6] = 0;
-    return arg0;
+    TextScene *self = (TextScene *)arg0;
+    self->vtbl = gTextSceneVtable;
+    Scene_Init(self->scene);
+    Camera_Create(self->camera);
+    Quad_Create(self->quad);
+    BuiltinText_Create(self->text);
+    __construct_array(self->lines, BuiltinText_Create, BuiltinText_Destroy, sizeof(self->lines[0]), 16);
+    self->unk4 = 0;
+    self->unk8 = 0;
+    self->unkC[0] = 0;
+    self->unkC[1] = 0;
+    self->unkC[2] = 0;
+    self->unkC[3] = 0;
+    return self;
 }
 
 void *TextScene_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        *(void **)arg0 = ((u8 *)lbl_801468D0);
-        __destroy_arr((u8 *)arg0 + 0x600, BuiltinText_Destroy, 0x120, 0x10);
-        BuiltinText_Destroy((u8 *)arg0 + 0x4E0, -1);
-        Quad_Destroy((u8 *)arg0 + 0x3E0, -1);
-        Camera_Destroy((u8 *)arg0 + 0x120, -1);
-        Scene_Destroy((u8 *)arg0 + 0x20, -1);
+        ((TextScene *)arg0)->vtbl = gTextSceneVtable;
+        __destroy_arr(((TextScene *)arg0)->lines, BuiltinText_Destroy, sizeof(((TextScene *)arg0)->lines[0]), 16);
+        BuiltinText_Destroy(((TextScene *)arg0)->text, -1);
+        Quad_Destroy(((TextScene *)arg0)->quad, -1);
+        Camera_Destroy(((TextScene *)arg0)->camera, -1);
+        Scene_Destroy(((TextScene *)arg0)->scene, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -405,9 +409,9 @@ typedef struct PackFile {
     /* 08 */ s32 id;
 } PackFile;
 
-extern void *lbl_801468E0[];
+extern void *gPackFileVtable[];
 void PackFile_Init(PackFile *arg0) {
-    arg0->vtbl = lbl_801468E0;
+    arg0->vtbl = gPackFileVtable;
     arg0->pack = 0;
     arg0->id = 0;
 }
@@ -473,14 +477,14 @@ extern void ModelRender_BeginPass(s32, s32);
 extern void ModelRender_EndPass(void *);
 extern void ModelRender_SetTexture(void);
 }
-void *lbl_80146878[6] = { 0, 0, (void *)TextureScroll_Destroy, (void *)TextureScroll_EditLists, (void *)TextureScroll_Apply, (void *)TextureSetHook_AfterDraw };
-void *lbl_80146890[16] = {
+void *gTextureScrollVtable[6] = { 0, 0, (void *)TextureScroll_Destroy, (void *)TextureScroll_EditLists, (void *)TextureScroll_Apply, (void *)TextureSetHook_AfterDraw };
+void *gPieceMeshVtable[16] = {
     0, 0, (void *)RefObject_Release, (void *)ModelRender_QueryType, (void *)PieceMesh_Destroy, (void *)ModelRender_GetPassCount, (void *)ModelRender_BeginPass,
     (void *)ModelRender_EndPass, (void *)PieceMesh_Draw, (void *)ModelRender_DrawModel, (void *)ModelRender_BeginModel, (void *)ModelRender_SetVertexFormat, (void *)ModelRender_SetSurface,
     (void *)ModelRender_SetTexture, (void *)ModelRender_EndModel, (void *)ModelRender_LoadMatrixList
 };
-void *lbl_801468D0[4] = { 0, 0, (void *)TextScene_Destroy, 0 };
-void *lbl_801468E0[4] = { 0, 0, (void *)PackFile_Destroy, 0 };
+void *gTextSceneVtable[4] = { 0, 0, (void *)TextScene_Destroy, 0 };
+void *gPackFileVtable[4] = { 0, 0, (void *)PackFile_Destroy, 0 };
 
 #pragma cplusplus reset
 #pragma pop

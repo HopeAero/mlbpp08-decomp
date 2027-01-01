@@ -25,55 +25,98 @@ void KssStream_UpdateAll(void);
 #endif
 extern void *memset(void *, int, u32);
 
-/* Voice bank pieces: start pointer and byte size. */
 extern u8 gRemoteSpeakerAlarm[];
 
-/* code is where the channel reads its sequence; it moves while the sound plays. */
 
 extern s32 gSoundPaused, gSoundTempoBoost, gSoundTempoStep;
-extern s32 lbl_8031ACB8, gSoundPhraseLevel, gSoundPhraseLevelStep;
-extern u16 lbl_80154FD4[258];
+extern s32 gSoundFadeAllStep, gSoundPhraseLevel, gSoundPhraseLevelStep;
+extern u16 gSoundFadeCurve[258];
 
-/* Sound parameters given with a phrase and handed on to the channel callbacks. */
 /* Index entry of a phrase: low 16 bits of its sector, sample rate, bytes of data (24 bits) and volume (8 bits). */
 typedef struct KssIndexEntry { u16 sector; u16 freq; u32 sizeRate; } KssIndexEntry;
 /* One queued phrase. */
 typedef struct KssCue {
     s32 delay; s32 id; s32 f08; s32 volume;
     s16 pitchAdjust; s16 volumeAdjust;
-    KssTone tone;
+    SndMotion motion;
     KssIndexEntry hint;
     s32 bankPage;
 } KssCue;
-/* Ring of 32 queued phrases: a = write index, b = read index. The game thread writes one and the sound thread the other. */
-typedef struct KssStreamBlk { KssCue cues[0x20]; volatile s32 a; volatile s32 b; } KssStreamBlk;
-/* One index sector kept in memory: which one (bank << 16 | sector, 0xFFFF = none) and how recently it was used. */
-/* Sizes a stream is created with: bytes of a block, blocks of the ring, blocks read at a time, whether the
-   next phrase is read ahead, and how many index sectors are kept. */
-/* First bytes of the block read before the sound data. */
+/* Ring of 32 queued phrases: write and read are the indexes. The game thread writes one and the sound thread the other. */
+typedef struct KssRing { KssCue cues[0x20]; volatile s32 write; volatile s32 read; } KssRing;
 typedef struct KssStream {
-    KssHeader head;
-    u8 pad14[0x820 - 0x14];
-    u32 index; u32 magic; u32 state; s32 f82c; s32 paused; s32 voice; s32 f838; s32 endReason;
-    u32 flags; s32 useSecondRing; s32 phrase; s32 nextPhrase; s32 volume; s32 sampleRate; s32 elapsed; s32 phraseDuration;
-    s32 startDelay; s32 nextDelay; s32 coef; s32 f86c; s32 f870; s32 duration; s8 *f878; s32 f87c; s32 f880; s32 f884;
-    s32 f888; s32 f88c; s32 f890;
-    s32 dataRead; s32 nextRead; s32 headerRead; s32 indexRead;
-    s32 dataSize; s32 f8a8; s32 f8ac; s32 f8b0;
-    s32 f8b4; s32 f8b8; s32 f8bc; s32 timeout;
-    s32 f8c4; s32 f8c8; s32 f8cc; s32 f8d0; s32 f8d4; s32 f8d8; s32 f8dc; s32 f8e0;
-    s32 f8e4; u8 *f8e8;
-    u16 f8ec; u16 f8ee; s32 f8f0; s32 f8f4;
-    s16 f8f8; s16 f8fa;
-    s32 f8fc; s32 blocks; s32 step; s32 readAhead; s32 indexSlots;
-    KssTone tone;
-    KssStreamBlk A;
-    KssStreamBlk B;
-    s32 f1940;
-    s32 mix[4];
-    s16 mixOn; s16 mixIndex;
-    s32 fade; s32 fadeStep;
-    u32 magic2;
+    /* 0000 */ KssHeader head;
+    /* 0014 */ u8 pad14[0x820 - 0x14];
+    /* 0820 */ u32 index;
+    /* 0824 */ u32 magic;               /* 0x5A5A5A5A */
+    /* 0828 */ u32 state;
+    /* 082C */ s32 active;
+    /* 0830 */ s32 paused;
+    /* 0834 */ s32 voice;
+    /* 0838 */ s32 unk838;              /* an option (0 or 1) that nothing reads */
+    /* 083C */ s32 endReason;           /* 0 it was all heard, 1 stopped, 2 error */
+    /* 0840 */ u32 flags;
+    /* 0844 */ s32 useSecondRing;
+    /* 0848 */ s32 phrase;
+    /* 084C */ s32 nextPhrase;
+    /* 0850 */ s32 volume;
+    /* 0854 */ s32 sampleRate;
+    /* 0858 */ s32 elapsed;
+    /* 085C */ s32 phraseDuration;
+    /* 0860 */ s32 startDelay;
+    /* 0864 */ s32 nextDelay;
+    /* 0868 */ s32 coef;
+    /* 086C */ s32 firstBuffer;         /* the two places that take turns: one plays and the other holds the phrase read ahead */
+    /* 0870 */ s32 secondBuffer;
+    /* 0874 */ s32 duration;
+    /* 0878 */ s8 *buffer;              /* the one that plays */
+    /* 087C */ s32 unk87C;
+    /* 0880 */ s32 unk880;
+    /* 0884 */ s32 playBlock;           /* block that the voice reaches next */
+    /* 0888 */ s32 loadBlock;           /* block that is read next */
+    /* 088C */ s32 unk88C;
+    /* 0890 */ s32 unk890;
+    /* 0894 */ s32 dataRead;            /* requests to the disc */
+    /* 0898 */ s32 nextRead;
+    /* 089C */ s32 headerRead;
+    /* 08A0 */ s32 indexRead;
+    /* 08A4 */ s32 dataSize;
+    /* 08A8 */ s32 dataLeft;
+    /* 08AC */ s32 readOffset;          /* places in the file */
+    /* 08B0 */ s32 dataOffset;
+    /* 08B4 */ s32 nextDataOffset;
+    /* 08B8 */ s32 unk8B8;
+    /* 08BC */ s32 cueDelay;
+    /* 08C0 */ s32 timeout;
+    /* 08C4 */ s32 unk8C4;
+    /* 08C8 */ s32 blockState;          /* 1 a block is due, 2 it is being read */
+    /* 08CC */ s32 indexPending;
+    /* 08D0 */ s32 indexPhrase;         /* phrase that the fields below belong to */
+    /* 08D4 */ s32 indexEntry;
+    /* 08D8 */ s32 indexKey;            /* bank << 16 | sector of its index */
+    /* 08DC */ s32 indexSector;         /* where the phrase starts */
+    /* 08E0 */ s32 indexSlot;
+    /* 08E4 */ s32 indexData;           /* a sector for each slot */
+    /* 08E8 */ KssIndexSlot *indexTable;
+    /* 08EC */ KssIndexEntry hint;      /* entry given with the cue; sector 0: none */
+    /* 08F4 */ s32 hintPage;
+    /* 08F8 */ s16 pitchAdjust;
+    /* 08FA */ s16 volumeAdjust;
+    /* 08FC */ s32 blockSize;           /* from here on, its KssConfig */
+    /* 0900 */ s32 blocks;
+    /* 0904 */ s32 step;
+    /* 0908 */ s32 readAhead;
+    /* 090C */ s32 indexSlots;
+    /* 0910 */ SndMotion motion;
+    /* 0930 */ KssRing firstRing;
+    /* 1138 */ KssRing secondRing;
+    /* 1940 */ s32 unk1940;
+    /* 1944 */ s32 mix[4];
+    /* 1954 */ s16 mixOn;
+    /* 1956 */ s16 mixIndex;
+    /* 1958 */ s32 fade;
+    /* 195C */ s32 fadeStep;
+    /* 1960 */ u32 magic2;              /* 0x8A8A8A8A */
 } KssStream;
 
 extern s32 Ring_GetDistance(volatile s32 *, volatile s32 *, s32);
@@ -82,12 +125,11 @@ static inline s32 KssStream_IsValid(const KssStream *s) {
     if (s->magic != 0x5A5A5A5AU) return 0;
     return s->magic2 == 0x8A8A8A8AU;
 }
-/* Request to play a phrase, as the callers fill it. */
 
-static inline void KssRing_Push(KssStreamBlk *q, KssCue *cue) {
+static inline void KssRing_Push(KssRing *q, KssCue *cue) {
     KssCue *slot;
-    s32 i = q->a;
-    if ((q->a = i + 1) >= 0x20) q->a -= 0x20;
+    s32 i = q->write;
+    if ((q->write = i + 1) >= 0x20) q->write -= 0x20;
     if (i >= 0x20) i -= 0x20;
     slot = &q->cues[i];
     slot->delay = cue->delay;
@@ -96,34 +138,25 @@ static inline void KssRing_Push(KssStreamBlk *q, KssCue *cue) {
     slot->volume = cue->volume;
     slot->pitchAdjust = cue->pitchAdjust;
     slot->volumeAdjust = cue->volumeAdjust;
-    slot->tone = cue->tone;
+    slot->motion = cue->motion;
     slot->hint = cue->hint;
     slot->bankPage = cue->bankPage;
 }
 
-/* Buffered amount of commentator stream `index`, 0 when it isn't valid (same body as KssStream_GetQueuedCount). */
-static inline s32 CommentStream_Buffered(s32 index) {
+/* Phrases queued in stream `index`, 0 when it isn't valid (same body as KssStream_GetQueuedCount). */
+static inline s32 countQueued(s32 index) {
     extern s32 Ring_GetDistance(volatile s32 *, volatile s32 *, s32);
     extern void* gKssStreams[4];
-    struct S {
-        u8 pad0[0x824];
-        u32 f824;
-        u8 pad1[0x1130 - 0x828];
-        s32 f1130;
-        s32 f1134;
-        u8 pad2[0x1960 - 0x1138];
-        u32 f1960;
-    };
     s32 valid;
-    struct S* object;
+    KssStream *object;
     if ((u32)index > 3) return 0;
-    object = (struct S*)gKssStreams[index];
+    object = (KssStream *)gKssStreams[index];
     if (object == NULL) valid = 0;
-    else if (object->f824 != 0x5A5A5A5AU) valid = 0;
-    else valid = object->f1960 == 0x8A8A8A8AU;
+    else if (object->magic != 0x5A5A5A5AU) valid = 0;
+    else valid = object->magic2 == 0x8A8A8A8AU;
     if (!valid) return 0;
-    if (object->f1130 == object->f1134) return 0;
-    return Ring_GetDistance(&object->f1130, &object->f1134, 0x20);
+    if (object->firstRing.write == object->firstRing.read) return 0;
+    return Ring_GetDistance(&object->firstRing.write, &object->firstRing.read, 0x20);
 }
 
 extern void *memcpy(void *, const void *, u32);
@@ -132,17 +165,17 @@ M2C_UNK SoundChannel_SetPitch(s32, u32);
 /* Drops the queued phrases of the chosen rings (1 = first, 2 = second) if the owner of the stream agrees. */
 static inline void KssStream_Clear(u32 index, s32 flags) {
     extern void *gKssStreams[4];
-    extern s32 fn_80026324(s32, s32, void *, s32 *);
+    extern s32 SoundDirector_CanClearKss(s32, s32, void *, s32 *);
     KssStream *s;
     s32 count;
     if (index > 3) return;
     s = gKssStreams[index];
     if (!KssStream_IsValid(s)) return;
     s->flags = flags;
-    count = CommentStream_Buffered(s->index);
-    if (fn_80026324(s->index, s->flags, &s->A, &count) != 0) {
-        if (s->flags & 1) s->A.b = s->A.a;
-        if (s->flags & 2) s->B.b = s->B.a;
+    count = countQueued(s->index);
+    if (SoundDirector_CanClearKss(s->index, s->flags, &s->firstRing, &count) != 0) {
+        if (s->flags & 1) s->firstRing.read = s->firstRing.write;
+        if (s->flags & 2) s->secondRing.read = s->secondRing.write;
     }
 }
 
@@ -157,9 +190,9 @@ static inline s32 KssStream_GetPaused(u32 index) {
 
 /* Sets the pitch of the voice (0 = stopped) unless the stream is paused. */
 static inline void KssStream_SetPitch(KssStream *s, s32 freq) {
-    void fn_8002670C(s32, s32, s32 *);
+    void SoundDirector_AdjustVoicePitch(s32, s32, s32 *);
     s32 pitch = freq;
-    fn_8002670C(s->phrase, s->voice, &pitch);
+    SoundDirector_AdjustVoicePitch(s->phrase, s->voice, &pitch);
     if (KssStream_GetPaused(s->index) == 0) {
         pitch = (pitch << 12) / 2000;
         if (pitch != 0) s->phraseDuration -= 1;
@@ -172,14 +205,14 @@ static inline void KssStream_EmptySecond(u32 index) {
     KssStream *s;
     if (index <= 3) {
         s = gKssStreams[index];
-        if (KssStream_IsValid(s)) memset(&s->B, 0, sizeof(s->B));
+        if (KssStream_IsValid(s)) memset(&s->secondRing, 0, sizeof(s->secondRing));
     }
 }
 
 /* When nothing holds it back, the second ring takes the place of the first. */
 static inline void KssStream_PromoteSecond(KssStream *s) {
-    if (s->useSecondRing == 0 && Ring_GetDistance(&s->B.a, &s->B.b, 0x20) != 0) {
-        memcpy(&s->A, &s->B, sizeof(s->A));
+    if (s->useSecondRing == 0 && Ring_GetDistance(&s->secondRing.write, &s->secondRing.read, 0x20) != 0) {
+        memcpy(&s->firstRing, &s->secondRing, sizeof(s->firstRing));
         KssStream_EmptySecond(s->index);
     }
 }
@@ -187,12 +220,12 @@ static inline void KssStream_PromoteSecond(KssStream *s) {
 /* Drops at once what the flags name (1 = first ring, 2 = second ring). */
 static inline void KssStream_DropQueued(KssStream *s) {
     if (s->flags != 0) {
-        if (s->flags & 1) s->A.b = s->A.a;
-        if (s->flags & 2) s->B.b = s->B.a;
+        if (s->flags & 1) s->firstRing.read = s->firstRing.write;
+        if (s->flags & 2) s->secondRing.read = s->secondRing.write;
     }
 }
 
-extern u8 lbl_80236930[];
+extern SndChannel gSoundChannels[55];
 
 #pragma dont_inline on
 
@@ -235,9 +268,8 @@ M2C_UNK SoundChannel_SetPitch(s32 arg0, u32 arg1);
 
 #pragma dont_inline reset
 
-/* Empty hook: SoundChannel_HandleVoice calls it with (channel, &priority) before clamping the AX voice priority. */
 
-/* defined here so fn_8002F15C reaches the three from one base */
+/* defined here so RemoteSpeaker_Init reaches the three from one base */
 extern u8 gRemoteSpeakerAlarm[0x30] ;
 
 #pragma dont_inline on
@@ -252,7 +284,7 @@ extern u8 gRemoteSpeakerAlarm[0x30] ;
 
 #pragma use_lmw_stmw reset
 
-extern s32 lbl_8031ACA8;
+extern s32 gSoundMono;
 
 #pragma dont_inline on
 
@@ -298,7 +330,7 @@ extern s32 lbl_8031ACA8;
 
 #pragma dont_inline reset
 
-extern u8 lbl_8029C2D8[0x200];
+extern u8 gVoiceSectorLimits[0x200];
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -310,12 +342,11 @@ extern u8 lbl_8029C2D8[0x200];
 
 #pragma auto_inline reset
 
-/* Voice bank descriptor: docs ingenieria-inversa.md, stride 0x14. */
 
 extern struct VoiceSlot {
     void *ptr;
     s32 count;
-} lbl_8029BF80[4];
+} gStreamIndexes[4];
 
 #pragma auto_inline off
 
@@ -330,7 +361,6 @@ extern struct VoiceSlot {
 
 #pragma auto_inline reset
 
-/* Voice work area at gSoundDir: two base directories, then bank slots and tables. */
 
 #pragma auto_inline off
 
@@ -358,68 +388,6 @@ extern struct VoiceSlot {
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-/* Music stream (four of them, table 0x802A1A68). It starts with the block read before the data. */
-typedef struct PhraseStream {
-    s32 f0;         /* bytes of data */
-    s32 rate;       /* samples per second */
-    u32 volumeIndex;
-    s32 fc;
-    s32 looped;
-    s32 loopStart;
-    s32 f18;
-    u8 pad1c[0x800 - 0x1C];
-    s32 index; u32 magic; s32 state; s32 f80c;
-    s32 phrase;
-    s32 volume;       /* volume */
-    u8 pad818[4];
-    s32 playRate;       /* pitch while it plays */
-    s32 ratio;       /* pitch in use */
-    s32 clock;
-    s32 startTick;
-    u8 pad82c[4];
-    s32 f830;       /* flags: 1 = no more blocks to play, 2 */
-    s32 f834;       /* looped */
-    s32 f838;       /* loop start */
-    u8 pad83c[4];
-    s32 voiceL;
-    s32 voiceR;
-    s32 endReason;
-    void *coefL;
-    void *coefR;
-    s32 timeLeft;
-    u8 pad858[0x878 - 0x858];
-    s32 pending;
-    s32 f87c;
-    u8 pad880[0x890 - 0x880];
-    s32 mix[4];
-    s16 mixOn; s16 mixIndex;
-    s32 fade; s32 fadeStep;
-    s32 f8ac;
-    s32 f8b0;
-    s32 f8b4;
-    s32 f8b8;
-    s32 f8bc;
-    u8 pad8c0[4];
-    s32 hRight;
-    s32 hLeft;
-    s32 f8cc;
-    s32 f8d0;
-    s32 f8d4;
-    s32 f8d8;
-    s32 f8dc;
-    s32 f8e0;
-    s32 f8e4;
-    s32 f8e8;
-    s32 f8ec;
-    s32 f8f0;
-    s32 f8f4;
-    s32 f8f8;
-    s32 f8fc;
-    s8 *bufL[2];
-    s8 *bufR[2];
-    s8 *dst[4];
-    u32 magic2;
-} PhraseStream;
 
 extern s32 gSoundPaused;
 M2C_UNK SoundChannel_SetPitch(s32, u32);
@@ -443,7 +411,7 @@ static inline s32 KssStream_GetStarted(u32 index) {
     KssStream *s;
     if (index > 3) return 0;
     s = gKssStreams[index];
-    if (KssStream_IsValid(gKssStreams[index])) return s->f82c;
+    if (KssStream_IsValid(gKssStreams[index])) return s->active;
     return 0;
 }
 
@@ -463,7 +431,7 @@ s32 KssStream_GetMostQueued(void) {
     s32 i;
     s32 most = 0;
     for (i = 0; i < 4; i++) {
-        size = CommentStream_Buffered(i);
+        size = countQueued(i);
         if (size > most) {
             most = size;
         }
@@ -510,7 +478,7 @@ static inline void KssStream_SetF838(u32 index, s32 value) {
     if (index > 3) return;
     if (value != 0 && value != 1) return;
     s = gKssStreams[index];
-    if (KssStream_IsValid(s)) s->f838 = value;
+    if (KssStream_IsValid(s)) s->unk838 = value;
 }
 
 void fn_800378F0(s32 value) {
@@ -531,7 +499,7 @@ void fn_800379E4(u32 arg0, s32 arg1) {
     else if (object->magic != 0x5A5A5A5AU) valid = 0;
     else valid = object->magic2 == 0x8A8A8A8AU;
     if (!valid) return;
-    object->f838 = arg1;
+    object->unk838 = arg1;
 }
 #pragma push
 #pragma function_align 4
@@ -543,9 +511,9 @@ s32 KssStream_FindQueuedPhrase(u32 index, s32 id) {
     if (index > 3) return 0;
     s = gKssStreams[index];
     if (!KssStream_IsValid(s)) return 0;
-    if (s->A.a == s->A.b) return 0;
+    if (s->firstRing.write == s->firstRing.read) return 0;
     for (i = 0; i < 0x20; i++) {
-        if (id == s->A.cues[i].id) return i + 1;
+        if (id == s->firstRing.cues[i].id) return i + 1;
     }
     return 0;
 }
@@ -575,7 +543,7 @@ s32 KssStream_IsActive(u32 arg0) {
     else if (object->magic != 0x5A5A5A5AU) valid = 0;
     else valid = object->magic2 == 0x8A8A8A8AU;
     if (valid) {
-        return object->f82c;
+        return object->active;
     }
     return 0;
 }
@@ -609,7 +577,7 @@ void KssStream_EmptyAllSecondRings(void) {
             else if (object->magic != 0x5A5A5A5AU) valid = 0;
             else valid = object->magic2 == 0x8A8A8A8AU;
             if (valid) {
-                memset(&object->B, 0, 0x808);
+                memset(&object->secondRing, 0, 0x808);
             }
         }
     }
@@ -618,60 +586,35 @@ void KssStream_EmptyAllSecondRings(void) {
 s32 Ring_GetDistance(volatile s32 *, volatile s32 *, s32);
 s32 KssStream_GetQueuedCount(u32 arg0) {
     extern void* gKssStreams[4];
-    struct S {
-        u8 pad0[0x824];
-        u32 f824;
-        u8 pad1[0x1130 - 0x828];
-        s32 f1130;
-        s32 f1134;
-        u8 pad2[0x1960 - 0x1138];
-        u32 f1960;
-    };
     s32 valid;
-    struct S* object;
+    KssStream *object;
     if (arg0 > 3U) return 0;
-    object = (struct S*)gKssStreams[arg0];
+    object = (KssStream *)gKssStreams[arg0];
     if (object == NULL) valid = 0;
-    else if (object->f824 != 0x5A5A5A5AU) valid = 0;
-    else valid = object->f1960 == 0x8A8A8A8AU;
+    else if (object->magic != 0x5A5A5A5AU) valid = 0;
+    else valid = object->magic2 == 0x8A8A8A8AU;
     if (!valid) return 0;
-    if (object->f1130 == object->f1134) return 0;
-    return Ring_GetDistance(&object->f1130, &object->f1134, 0x20);
+    if (object->firstRing.write == object->firstRing.read) return 0;
+    return Ring_GetDistance(&object->firstRing.write, &object->firstRing.read, 0x20);
 }
 
 void KssStream_ClearQueues(s32 arg0, s32 arg1) {
     extern void* gKssStreams[4];
-    extern s32 fn_80026324(s32, s32, void *, s32 *);
-    struct S {
-        u8 pad0[0x820];
-        s32 index;
-        u32 f824;
-        u8 pad1[0x840 - 0x828];
-        s32 flags;
-        u8 pad2[0x930 - 0x844];
-        u8 queueA[0x800];
-        s32 headA;
-        s32 tailA;
-        u8 queueB[0x800];
-        s32 headB;
-        s32 tailB;
-        u8 pad3[0x1960 - 0x1940];
-        u32 f1960;
-    };
+    extern s32 SoundDirector_CanClearKss(s32, s32, void *, s32 *);
     s32 valid;
-    struct S* object;
+    KssStream *object;
     s32 count;
     if (arg0 > 3U) return;
-    object = (struct S*)gKssStreams[arg0];
+    object = (KssStream *)gKssStreams[arg0];
     if (object == NULL) valid = 0;
-    else if (object->f824 != 0x5A5A5A5AU) valid = 0;
-    else valid = object->f1960 == 0x8A8A8A8AU;
+    else if (object->magic != 0x5A5A5A5AU) valid = 0;
+    else valid = object->magic2 == 0x8A8A8A8AU;
     if (!valid) return;
     object->flags = arg1;
-    count = CommentStream_Buffered(object->index);
-    if (fn_80026324(object->index, object->flags, object->queueA, &count) != 0) {
-        if (object->flags & 1) object->tailA = object->headA;
-        if (object->flags & 2) object->tailB = object->headB;
+    count = countQueued(object->index);
+    if (SoundDirector_CanClearKss(object->index, object->flags, &object->firstRing, &count) != 0) {
+        if (object->flags & 1) object->firstRing.read = object->firstRing.write;
+        if (object->flags & 2) object->secondRing.read = object->secondRing.write;
     }
 }
 
@@ -708,45 +651,32 @@ void KssStream_SetMixIndexAt(u32 arg0, s16 arg1) {
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 s32 KssStream_CalcTimeLeft(u32 arg0) {
-    struct Voice { s32 unk0; s32 id; u8 pad8[0x38]; };
-    struct S {
-        u8 pad0[0x824];
-        u32 f824;
-        u8 pad828[0x20];
-        s32 phrase;
-        u8 pad84C[0xE4];
-        struct Voice voices[0x20];
-        s32 f1130;
-        s32 f1134;
-        u8 pad1138[0x828];
-        u32 f1960;
-    };
     extern void* gKssStreams[4];
     extern s32 Ring_GetDistance(volatile s32 *, volatile s32 *, s32);
     extern s32 KssStream_CalcPhraseTimeLeft(u32);
     extern s32 KssStream_GetPhraseDuration(s32);
-    struct S* object;
+    KssStream *object;
     s32 valid;
     s32 count;
     s32 total;
     s32 i;
     s32 index;
     if (arg0 > 3) return 0;
-    object = (struct S*)gKssStreams[arg0];
+    object = (KssStream *)gKssStreams[arg0];
     if (object == NULL) valid = 0;
-    else if (object->f824 != 0x5A5A5A5AU) valid = 0;
-    else valid = object->f1960 == 0x8A8A8A8AU;
+    else if (object->magic != 0x5A5A5A5AU) valid = 0;
+    else valid = object->magic2 == 0x8A8A8A8AU;
     if (valid == 0) return 0;
-    count = Ring_GetDistance(&object->f1130, &object->f1134, 0x20);
+    count = Ring_GetDistance(&object->firstRing.write, &object->firstRing.read, 0x20);
     total = 0;
     if (SoundFile_GetVoiceFlags(KssPhrase_GetBank(object->phrase)) == 1) {
         if (count != 0) return 0x7FFF;
         return KssStream_CalcPhraseTimeLeft(arg0);
     }
     if (count != 0) {
-        index = object->f1134;
+        index = object->firstRing.read;
         for (i = 0; i < count; i++) {
-            total += KssStream_GetPhraseDuration(object->voices[index].id);
+            total += KssStream_GetPhraseDuration(object->firstRing.cues[index].id);
             index++;
             if (index >= 0x20) index -= 0x20;
         }
@@ -779,7 +709,7 @@ s32 KssStream_CalcPhraseTimeLeft(u32 arg0) {
 #pragma function_align 4
 s32 KssStream_GetPhraseDuration(s32 id) {
     typedef struct DurTable { s16 *ms; s32 count; } DurTable;
-    extern DurTable lbl_8029CED8[];
+    extern DurTable gVoiceDurations[];
     extern void* gKssStreams[4];
     s32 bank;
     s32 local;
@@ -790,11 +720,11 @@ s32 KssStream_GetPhraseDuration(s32 id) {
 
     if (id == 0) return 0;
     bank = KssPhrase_GetBank(id);
-    if (lbl_8029CED8[bank].ms != NULL) {
+    if (gVoiceDurations[bank].ms != NULL) {
         local = KssPhrase_GetLocalIndex(id);
         if (local < 0) return 0;
-        ms = lbl_8029CED8[bank].ms;
-        if (lbl_8029CED8[bank].count <= local) return 0;
+        ms = gVoiceDurations[bank].ms;
+        if (gVoiceDurations[bank].count <= local) return 0;
         return ms[local];
     }
     for (i = 0; i < 4; i++) {
@@ -808,8 +738,6 @@ s32 KssStream_GetPhraseDuration(s32 id) {
     return 0x7FFF;
 }
 #pragma pop
-/* Statics of the original audio-thread file (thread, its stack, two queues and their messages),
-   still merged into this one. */
 
 s32 KssStream_QueuePhraseWithEntry(u32, KssRequest *, s32, KssIndexEntry *);
 s32 KssStream_QueuePhrase(u32 arg0, KssRequest *arg1) {
@@ -824,15 +752,15 @@ s32 KssStream_QueuePhraseWithEntry(u32 index, KssRequest *req, s32 bankPage, Kss
     s = gKssStreams[index];
     if (s == NULL) return 1;
     if (!KssStream_IsValid(s)) return 1;
-    if (req->tone.f1c != 0 && s->tone.f1c == req->tone.f1c) {
-        s->tone.f00 = req->tone.f00;
-        s->tone.f04 = req->tone.f04;
-        s->tone.f08 = req->tone.f08;
-        s->tone.f0c = req->tone.f0c;
-        s->tone.f10 = req->tone.f10;
-        s->tone.f14 = req->tone.f14;
-        s->tone.f18 = req->tone.f18;
-        s->tone.f1c = req->tone.f1c;
+    if (req->motion.tag != 0 && s->motion.tag == req->motion.tag) {
+        s->motion.angle = req->motion.angle;
+        s->motion.distance = req->motion.distance;
+        s->motion.angleTarget = req->motion.angleTarget;
+        s->motion.angleStep = req->motion.angleStep;
+        s->motion.unk10 = req->motion.unk10;
+        s->motion.unk14 = req->motion.unk14;
+        s->motion.unk18 = req->motion.unk18;
+        s->motion.tag = req->motion.tag;
         return 1;
     }
     memset(&cue, 0, sizeof(cue));
@@ -842,27 +770,27 @@ s32 KssStream_QueuePhraseWithEntry(u32 index, KssRequest *req, s32 bankPage, Kss
     cue.volume = req->volume;
     cue.pitchAdjust = req->pitchAdjust;
     cue.volumeAdjust = req->volumeAdjust;
-    cue.tone.f00 = req->tone.f00;
-    cue.tone.f04 = req->tone.f04;
-    cue.tone.f08 = req->tone.f08;
-    cue.tone.f0c = req->tone.f0c;
-    cue.tone.f10 = req->tone.f10;
-    cue.tone.f14 = req->tone.f14;
-    cue.tone.f18 = req->tone.f18;
-    cue.tone.f1c = req->tone.f1c;
+    cue.motion.angle = req->motion.angle;
+    cue.motion.distance = req->motion.distance;
+    cue.motion.angleTarget = req->motion.angleTarget;
+    cue.motion.angleStep = req->motion.angleStep;
+    cue.motion.unk10 = req->motion.unk10;
+    cue.motion.unk14 = req->motion.unk14;
+    cue.motion.unk18 = req->motion.unk18;
+    cue.motion.tag = req->motion.tag;
     if (hint != NULL) {
         cue.hint.sector = hint->sector;
         cue.hint.freq = hint->freq;
         cue.hint.sizeRate = hint->sizeRate;
         cue.bankPage = bankPage;
     }
-    *(u32 *)(lbl_80236930 + s->voice * 0x254 + 0x22C) = req->channelFlags & 0x3E000000;
+    gSoundChannels[s->voice].options = req->options & 0x3E000000;
     if (s->useSecondRing == 0) {
-        if (Ring_GetDistance(&s->A.a, &s->A.b, 0x20) >= 0x1F) return 1;
-        KssRing_Push(&s->A, &cue);
+        if (Ring_GetDistance(&s->firstRing.write, &s->firstRing.read, 0x20) >= 0x1F) return 1;
+        KssRing_Push(&s->firstRing, &cue);
     } else {
-        if (Ring_GetDistance(&s->B.a, &s->B.b, 0x20) >= 0x1F) return 1;
-        KssRing_Push(&s->B, &cue);
+        if (Ring_GetDistance(&s->secondRing.write, &s->secondRing.read, 0x20) >= 0x1F) return 1;
+        KssRing_Push(&s->secondRing, &cue);
     }
     return 0;
 }
@@ -904,46 +832,46 @@ void *KssStream_Create(u32 index, s32 voice, s8 *buffer, const void *config) {
     if (s == NULL) return NULL;
     memset(s, 0, sizeof(KssStream));
     if (cfg == NULL) {
-        s->f8fc = 0x4000;
+        s->blockSize = 0x4000;
         s->blocks = 2;
         s->step = 1;
         s->readAhead = 1;
         s->indexSlots = 1;
     } else {
-        memcpy(&s->f8fc, cfg, sizeof(KssConfig));
+        memcpy(&s->blockSize, cfg, sizeof(KssConfig));
         if (s->indexSlots == 0) s->indexSlots = 1;
         s->blocks = 2;
         s->step = 1;
-        s->f8fc = 0x8000;
+        s->blockSize = 0x8000;
     }
     gKssStreams[index] = s;
     s->flags = 1;
     s->index = index;
     s->voice = voice;
-    s->f87c = (s32)buffer;
-    s->f880 = (s32)buffer + s->f8fc;
+    s->unk87C = (s32)buffer;
+    s->unk880 = (s32)buffer + s->blockSize;
     s->nextRead = 0;
     s->indexRead = 0;
     s->magic = 0x5A5A5A5A;
     s->magic2 = 0x8A8A8A8A;
-    s->f8e4 = (s32)SoundWork_Alloc(s->indexSlots << 11);
-    s->f8e8 = (void *)SoundWork_Alloc(s->indexSlots * 8);
-    if (s->f8e4 == 0 || s->f8e8 == NULL) return NULL;
+    s->indexData = (s32)SoundWork_Alloc(s->indexSlots << 11);
+    s->indexTable = (void *)SoundWork_Alloc(s->indexSlots * 8);
+    if (s->indexData == 0 || s->indexTable == NULL) return NULL;
     for (i = 0; i < s->indexSlots; i++) {
-        ((KssIndexSlot *)s->f8e8)[i].key = 0xFFFF;
-        ((KssIndexSlot *)s->f8e8)[i].age = 0;
+        s->indexTable[i].key = 0xFFFF;
+        s->indexTable[i].age = 0;
     }
-    size = s->f8fc * s->blocks;
-    if (s->readAhead != 0) size += s->f8fc * 2;
-    s->f878 = (void *)SoundWork_Alloc(size);
-    s->f87c = (s32)s->f878;
-    s->f880 = (s32)s->f878 + s->f8fc;
-    if (s->f878 == NULL) return NULL;
-    memset(s->f878, 0, size);
-    s->f86c = (s32)s->f878;
-    s->f870 = (s32)s->f878 + s->f8fc * 2;
+    size = s->blockSize * s->blocks;
+    if (s->readAhead != 0) size += s->blockSize * 2;
+    s->buffer = (void *)SoundWork_Alloc(size);
+    s->unk87C = (s32)s->buffer;
+    s->unk880 = (s32)s->buffer + s->blockSize;
+    if (s->buffer == NULL) return NULL;
+    memset(s->buffer, 0, size);
+    s->firstBuffer = (s32)s->buffer;
+    s->secondBuffer = (s32)s->buffer + s->blockSize * 2;
     Sound_SetChannelOwner(voice, 2);
-    return s->f878;
+    return s->buffer;
 }
 #pragma pop
 
@@ -967,30 +895,30 @@ void KssStream_UpdateAll(void) {
     }
 }
 
-/* Pending index-sector read of a stream (0x8CC): 1 while the DVD request is still busy; once done, frees it,
+/* Pending index-sector read of a stream: 1 while the DVD request is still busy; once done, frees it,
    stores the sector into the bank's index table and hands the data on. Inlined into KssStream_StartPhrase. */
 
 static inline s32 KssStream_IndexReadBusy(KssStream *s) {
     void KssStream_LoadIndexHeader(KssStream *, KssIndexEntry *);
-    if (s->f8cc != 0) {
+    if (s->indexPending != 0) {
         if (DiscQueue_GetRequestState(DiscQueue_Get(), s->indexRead) != 0) return 1;
         DiscQueue_CancelHandle(DiscQueue_Get(), &s->indexRead);
     }
-    s->f8cc = 0;
-    *(s32 *)(s->f8e8 + s->f8e0 * 8) = s->f8d8;
-    KssStream_LoadIndexHeader(s, (KssIndexEntry *)(s->f8e4 + (s->f8e0 << 11)) + s->f8d4);
+    s->indexPending = 0;
+    s->indexTable[s->indexSlot].key = s->indexKey;
+    KssStream_LoadIndexHeader(s, (KssIndexEntry *)(s->indexData + (s->indexSlot << 11)) + s->indexEntry);
     return 0;
 }
 
 /* Gives up the phrase read ahead and the index read, whatever their state. */
 static inline void KssStream_ForgetNext(KssStream *s) {
-    s->f8dc = 0;
-    s->f8d8 = 0;
-    s->f8d0 = 0;
-    s->f8d4 = 0;
-    s->f8cc = 0;
-    s->f8b4 = 0;
-    s->f8e0 = 0;
+    s->indexSector = 0;
+    s->indexKey = 0;
+    s->indexPhrase = 0;
+    s->indexEntry = 0;
+    s->indexPending = 0;
+    s->nextDataOffset = 0;
+    s->indexSlot = 0;
     s->nextPhrase = 0;
 }
 
@@ -1007,21 +935,21 @@ void KssStream_Update(KssStream *s) {
     if (s == NULL) return;
     switch (s->state) {
     case 0:
-        s->f82c = 0;
-        s->f1940 = 0;
+        s->active = 0;
+        s->unk1940 = 0;
         if (s->nextRead != 0) {
             DiscQueue_CancelHandle(DiscQueue_Get(), &s->nextRead);
             s->nextPhrase = 0;
-            s->f8b4 = 0;
+            s->nextDataOffset = 0;
         }
         if (s->indexRead > 0) {
             DiscQueue_CancelHandle(DiscQueue_Get(), &s->indexRead);
-            s->f8dc = 0;
-            s->f8d8 = 0;
-            s->f8d0 = 0;
-            s->f8e0 = 0;
-            s->f8d4 = 0;
-            s->f8cc = 0;
+            s->indexSector = 0;
+            s->indexKey = 0;
+            s->indexPhrase = 0;
+            s->indexSlot = 0;
+            s->indexEntry = 0;
+            s->indexPending = 0;
         }
         if (s->headerRead != 0) DiscQueue_CancelHandle(DiscQueue_Get(), &s->headerRead);
         if (s->dataRead != 0) DiscQueue_CancelHandle(DiscQueue_Get(), &s->dataRead);
@@ -1068,51 +996,51 @@ void KssStream_PickNextCue(KssStream *s) {
     s32 slot;
     s32 delay;
 
-    if (CommentStream_Buffered(s->index) == 0 || s->f82c != 0 || s->paused != 0) {
+    if (countQueued(s->index) == 0 || s->active != 0 || s->paused != 0) {
         s->nextDelay = 0;
         return;
     }
-    if (s->f878 == 0) return;
-    slot = s->A.b;
-    s->A.b++;
-    if (s->A.b >= 0x20) s->A.b -= 0x20;
-    s->phrase = s->A.cues[slot].id;
+    if (s->buffer == 0) return;
+    slot = s->firstRing.read;
+    s->firstRing.read++;
+    if (s->firstRing.read >= 0x20) s->firstRing.read -= 0x20;
+    s->phrase = s->firstRing.cues[slot].id;
     if (s->phrase == 0) return;
-    s->A.cues[slot].id = 0;
+    s->firstRing.cues[slot].id = 0;
     if (SoundFile_GetVoiceOffset(KssPhrase_GetBank(s->phrase)) == -1) {
         s->phrase = 0;
         return;
     }
-    cue = &s->A.cues[slot];
+    cue = &s->firstRing.cues[slot];
     s->volume = cue->volume;
-    s->f838 = cue->f08;
-    s->f8bc = cue->delay;
-    s->tone.f00 = cue->tone.f00;
-    s->tone.f04 = cue->tone.f04;
-    s->tone.f08 = cue->tone.f08;
-    s->tone.f0c = cue->tone.f0c;
-    s->tone.f10 = cue->tone.f10;
-    s->tone.f14 = cue->tone.f14;
-    s->tone.f18 = cue->tone.f18;
-    s->tone.f1c = cue->tone.f1c;
-    s->f8f8 = cue->pitchAdjust;
-    s->f8fa = cue->volumeAdjust;
-    s->f8ec = cue->hint.sector;
-    s->f8ee = cue->hint.freq;
-    s->f8f0 = cue->hint.sizeRate;
-    s->f8f4 = cue->bankPage;
-    s->f82c = 1;
+    s->unk838 = cue->f08;
+    s->cueDelay = cue->delay;
+    s->motion.angle = cue->motion.angle;
+    s->motion.distance = cue->motion.distance;
+    s->motion.angleTarget = cue->motion.angleTarget;
+    s->motion.angleStep = cue->motion.angleStep;
+    s->motion.unk10 = cue->motion.unk10;
+    s->motion.unk14 = cue->motion.unk14;
+    s->motion.unk18 = cue->motion.unk18;
+    s->motion.tag = cue->motion.tag;
+    s->pitchAdjust = cue->pitchAdjust;
+    s->volumeAdjust = cue->volumeAdjust;
+    s->hint.sector = cue->hint.sector;
+    s->hint.freq = cue->hint.freq;
+    s->hint.sizeRate = cue->hint.sizeRate;
+    s->hintPage = cue->bankPage;
+    s->active = 1;
     s->elapsed = 0;
-    s->f884 = 0;
-    s->f888 = 0;
-    s->f8ac = 0;
-    s->f8b8 = 0;
+    s->playBlock = 0;
+    s->loadBlock = 0;
+    s->readOffset = 0;
+    s->unk8B8 = 0;
     s->state = 1;
     s->endReason = 2;
     if (s->nextDelay != 0) {
         delay = s->nextDelay;
         s->nextDelay = 0;
-        s->f8bc = delay / 5;
+        s->cueDelay = delay / 5;
     }
     if (s->nextPhrase != 0 && s->phrase != s->nextPhrase) {
         if (s->headerRead != 0) DiscQueue_CancelHandle(DiscQueue_Get(), &s->headerRead);
@@ -1130,23 +1058,23 @@ void KssStream_PickNextCue(KssStream *s) {
     KssStream_StartIndexRead(s, s->phrase);
 }
 void KssStream_TryReadAhead(KssStream *s) {
-    s32 fn_8002671C(s32, s32);
+    s32 SoundDirector_CanReadAheadKss(s32, s32);
     s32 KssStream_StartPhraseRead(KssStream *, s32);
     void KssStream_StartIndexRead(KssStream *, s32);
     KssIndexEntry *hint;
     s32 id;
 
-    if (s->readAhead != 0 && s->nextRead == 0 && s->paused == 0 && (s32)s->state >= 4 && s->A.a != s->A.b) {
-        id = s->A.cues[s->A.b].id;
+    if (s->readAhead != 0 && s->nextRead == 0 && s->paused == 0 && (s32)s->state >= 4 && s->firstRing.write != s->firstRing.read) {
+        id = s->firstRing.cues[s->firstRing.read].id;
         if (id != 0) {
-            hint = &s->A.cues[s->A.b].hint;
-            s->f8ec = hint->sector;
-            s->f8ee = hint->freq;
-            s->f8f0 = hint->sizeRate;
-            s->f8f4 = s->A.cues[s->A.b].bankPage;
-            if (fn_8002671C(s->index, id) != 0 && SoundFile_GetVoiceOffset(KssPhrase_GetBank(id)) != -1) {
-                if (s->f8cc == 0) KssStream_StartIndexRead(s, id);
-                if (s->f8ec != 0) {
+            hint = &s->firstRing.cues[s->firstRing.read].hint;
+            s->hint.sector = hint->sector;
+            s->hint.freq = hint->freq;
+            s->hint.sizeRate = hint->sizeRate;
+            s->hintPage = s->firstRing.cues[s->firstRing.read].bankPage;
+            if (SoundDirector_CanReadAheadKss(s->index, id) != 0 && SoundFile_GetVoiceOffset(KssPhrase_GetBank(id)) != -1) {
+                if (s->indexPending == 0) KssStream_StartIndexRead(s, id);
+                if (s->hint.sector != 0) {
                     s->nextPhrase = id;
                     if (KssStream_StartPhraseRead(s, s->blocks) == 0) s->nextPhrase = 0;
                 } else if (!KssStream_IndexReadBusy(s)) {
@@ -1161,8 +1089,8 @@ void KssStream_TryReadAhead(KssStream *s) {
 #pragma auto_inline off
 u32 KssStream_StartPhrase(void *arg0) {
     extern void *gKssStreams[4];
-    s32 fn_80026254(s32, s32 *);
-    void fn_8002670C(s32, s32, s32 *);
+    s32 SoundDirector_CanStartKss(s32, s32 *);
+    void SoundDirector_AdjustVoicePitch(s32, s32, s32 *);
     s32 KssStream_StartPhraseRead(KssStream *, s32);
     KssStream *s = (KssStream *)arg0;
     KssStream *object;
@@ -1174,24 +1102,24 @@ u32 KssStream_StartPhrase(void *arg0) {
     if (SoundFile_GetVoiceOffset(KssPhrase_GetBank(s->phrase)) == -1) return 6;
     SoundChannel_HandleVoice(s->voice, 2);
     if (SoundChannel_HandleVoice(s->voice, 1) == 0 && SoundChannel_HandleVoice(s->voice, 1) == 0) return 6;
-    if (((KssStream *)s)->fade != 0) {
-        ((KssStream *)s)->fade = 0;
+    if (s->fade != 0) {
+        s->fade = 0;
         s->useSecondRing = 0;
         s->endReason = 1;
         return 5;
     }
-    result = fn_80026254(s->phrase, &s->f8bc);
+    result = SoundDirector_CanStartKss(s->phrase, &s->cueDelay);
     if (result == 0) return 1;
     if (result == -1) {
         s->endReason = 1;
         return 5;
     }
-    if (s->f8cc != 0 && KssStream_IndexReadBusy(s)) return 1;
+    if (s->indexPending != 0 && KssStream_IndexReadBusy(s)) return 1;
     if (s->nextPhrase != 0) {
         if (s->nextPhrase == s->phrase) {
             s->dataRead = s->nextRead;
             s->nextRead = 0;
-            s->f8b0 = s->f8b4;
+            s->dataOffset = s->nextDataOffset;
         } else {
             if (s->nextRead != 0) DiscQueue_CancelHandle(DiscQueue_Get(), &s->nextRead);
             s->nextPhrase = 0;
@@ -1202,7 +1130,7 @@ u32 KssStream_StartPhrase(void *arg0) {
     }
     s->sampleRate = 0;
     ms = 0;
-    fn_8002670C(s->phrase, s->voice, &ms);
+    SoundDirector_AdjustVoicePitch(s->phrase, s->voice, &ms);
     if (s->index > 3U) {
         paused = 0;
     } else {
@@ -1225,12 +1153,12 @@ u32 KssStream_StartPhrase(void *arg0) {
 #pragma dont_inline on
 /* Waits for the cue delay and the reads, then takes rate, size, volume and duration from the header block. */
 u32 KssStream_UpdateLoad(void *arg0) {
-    typedef struct Hdr { s32 size; s16 rate; u16 freq; s32 delay; s32 f0c; s32 duration; } Hdr;
-    typedef struct AltHdr { u8 pad[0x40]; s32 duration; s32 f44; s32 delay; u16 freq; s16 rate; s32 size; } AltHdr;
+    typedef struct Hdr { s32 size; s16 rate; u16 freq; s32 delay; s32 nextDelay; s32 duration; } Hdr;
+    typedef struct AltHdr { u8 pad[0x40]; s32 duration; s32 nextDelay; s32 delay; u16 freq; s16 rate; s32 size; } AltHdr;
     extern void *gKssStreams[4];
-    extern u16 lbl_8015462C[];
-    extern char lbl_8031A1D8[5];
-    void fn_8002670C(s32, s32, s32 *);
+    extern u16 gSoundVolumeCurve[];
+    extern char gKssReverseMark[5];
+    void SoundDirector_AdjustVoicePitch(s32, s32, s32 *);
     s32 KssStream_GetPhraseDuration(s32);
     s32 strcmp(void *, char *);
     KssStream *s = (KssStream *)arg0;
@@ -1244,7 +1172,7 @@ u32 KssStream_UpdateLoad(void *arg0) {
     s32 next;
 
     ms = 0;
-    fn_8002670C(s->phrase, s->voice, &ms);
+    SoundDirector_AdjustVoicePitch(s->phrase, s->voice, &ms);
     if (s->index > 3U) {
         paused = 0;
     } else {
@@ -1260,29 +1188,29 @@ u32 KssStream_UpdateLoad(void *arg0) {
         if (ms != 0) s->phraseDuration -= 1;
         SoundChannel_SetPitch(s->voice, ms);
     }
-    if (((KssStream *)s)->fade != 0) {
-        ((KssStream *)s)->fade = 0;
+    if (s->fade != 0) {
+        s->fade = 0;
         s->useSecondRing = 0;
         s->endReason = 1;
         return 5;
     }
-    if (s->f8bc > 0) {
-        if (s->f8bc > 0x2000) s->f8bc = 0x2000;
-        s->f8bc -= 1;
+    if (s->cueDelay > 0) {
+        if (s->cueDelay > 0x2000) s->cueDelay = 0x2000;
+        s->cueDelay -= 1;
         return 2;
     }
     if (s->timeout-- <= 0) {
         if (s->headerRead != 0) DiscQueue_CancelHandle(DiscQueue_Get(), &s->headerRead);
         return 6;
     }
-    if (s->f8d0 == 0) {
+    if (s->indexPhrase == 0) {
         if (DiscQueue_GetRequestState(DiscQueue_Get(), s->headerRead) != 0) return 2;
         DiscQueue_CancelHandle(DiscQueue_Get(), &s->headerRead);
     }
-    s->f8ac = s->f8b0;
+    s->readOffset = s->dataOffset;
     if (DiscQueue_GetRequestState(DiscQueue_Get(), s->dataRead) != 0) return 2;
-    s->f8ac += s->f8fc * 2;
-    if (strcmp((u8 *)s + 0x7FC, lbl_8031A1D8) == 0) {
+    s->readOffset += s->blockSize * 2;
+    if (strcmp((u8 *)s + 0x7FC, gKssReverseMark) == 0) {
         a = (AltHdr *)((u8 *)s + 0x7A8);
         rate = a->rate;
         if ((u16)rate > 365) return 6;
@@ -1292,9 +1220,9 @@ u32 KssStream_UpdateLoad(void *arg0) {
         if (s->volume == 0) s->volume = rate;
         s->sampleRate = a->freq;
         s->dataSize = a->size;
-        s->volume = lbl_8015462C[s->volume] * 2;
+        s->volume = gSoundVolumeCurve[s->volume] * 2;
         s->startDelay = a->delay;
-        s->nextDelay = a->f44;
+        s->nextDelay = a->nextDelay;
         s->elapsed = a->duration;
         s->coef = (s32)a;
     } else {
@@ -1307,40 +1235,40 @@ u32 KssStream_UpdateLoad(void *arg0) {
         if (s->volume == 0) s->volume = rate;
         s->sampleRate = h->freq;
         s->dataSize = h->size;
-        s->volume = lbl_8015462C[s->volume] * 2;
+        s->volume = gSoundVolumeCurve[s->volume] * 2;
         s->startDelay = h->delay;
-        s->nextDelay = h->f0c;
+        s->nextDelay = h->nextDelay;
         s->elapsed = h->duration;
         s->coef = (s32)((u8 *)s + 0x80);
-        if (s->f8d0 == 0) {
+        if (s->indexPhrase == 0) {
             h->freq = 0;
             h->size = 0;
         }
     }
-    if (s->f8fa != 0) s->volume = (s->volume * (s->f8fa + 0x100)) >> 8;
-    if (s->f8f8 != 0) s->sampleRate = (s->sampleRate * (s->f8f8 + 0x100)) >> 8;
+    if (s->volumeAdjust != 0) s->volume = (s->volume * (s->volumeAdjust + 0x100)) >> 8;
+    if (s->pitchAdjust != 0) s->sampleRate = (s->sampleRate * (s->pitchAdjust + 0x100)) >> 8;
     next = 0;
     if (s->nextPhrase != 0) next = s->blocks;
-    s->f8a8 = s->dataSize;
+    s->dataLeft = s->dataSize;
     if (s->elapsed <= 0) s->elapsed = KssStream_GetPhraseDuration(s->phrase);
     s->phraseDuration = s->duration = s->elapsed;
     if (next != 0) {
-        if ((s32)s->f878 == s->f86c) s->f878 = (s8 *)s->f870;
-        else s->f878 = (s8 *)s->f86c;
+        if ((s32)s->buffer == s->firstBuffer) s->buffer = (s8 *)s->secondBuffer;
+        else s->buffer = (s8 *)s->firstBuffer;
         s->nextPhrase = 0;
     }
-    s->f8d0 = 0;
-    s->f8a8 -= s->f8fc * 2;
-    if (s->f8a8 < 0) s->f8a8 = 0;
+    s->indexPhrase = 0;
+    s->dataLeft -= s->blockSize * 2;
+    if (s->dataLeft < 0) s->dataLeft = 0;
     s->timeout = 5000;
     s->elapsed = 0;
-    s->f884 = 1;
-    s->f888 = 2;
-    s->f88c = 2;
-    s->f82c = 1;
-    s->f8c4 = 0;
-    s->f8c8 = 0;
-    s->f8b8 = 2;
+    s->playBlock = 1;
+    s->loadBlock = 2;
+    s->unk88C = 2;
+    s->active = 1;
+    s->unk8C4 = 0;
+    s->blockState = 0;
+    s->unk8B8 = 2;
     return 3;
 }
 #pragma dont_inline reset
@@ -1348,8 +1276,8 @@ u32 KssStream_UpdateLoad(void *arg0) {
 #pragma dont_inline on
 u32 KssStream_StartVoice(void *arg0) {
     extern void *gKssStreams[4];
-    s32 fn_8002625C(s32, s32, s32, void *);
-    void fn_8002670C(s32, s32, s32 *);
+    s32 SoundDirector_CanStartKssVoice(s32, s32, s32, void *);
+    void SoundDirector_AdjustVoicePitch(s32, s32, s32 *);
     KssStream *s = (KssStream *)arg0;
     KssStream *object;
     s32 result;
@@ -1363,7 +1291,7 @@ u32 KssStream_StartVoice(void *arg0) {
         return 3;
     }
     s->startDelay = 0;
-    result = fn_8002625C(s->phrase, s->dataSize, s->f8a8, (u8 *)s + 0x910);
+    result = SoundDirector_CanStartKssVoice(s->phrase, s->dataSize, s->dataLeft, (u8 *)s + 0x910);
     if (result == 0) {
         s->timeout = 3200;
         return 3;
@@ -1372,11 +1300,11 @@ u32 KssStream_StartVoice(void *arg0) {
         s->endReason = 1;
         return 5;
     }
-    SoundChannel_SetAdpcmLoop(s->voice, *s->f878);
+    SoundChannel_SetAdpcmLoop(s->voice, *s->buffer);
     SoundChannel_SetType(s->voice, 1);
-    SoundChannel_SetStreamPiece(s->voice, s->coef, (u8 *)s->f878, s->f8fc * s->blocks);
+    SoundChannel_SetStreamPiece(s->voice, s->coef, (u8 *)s->buffer, s->blockSize * s->blocks);
     ms = s->sampleRate;
-    fn_8002670C(s->phrase, s->voice, &ms);
+    SoundDirector_AdjustVoicePitch(s->phrase, s->voice, &ms);
     if (s->index > 3U) {
         paused = 0;
     } else {
@@ -1415,29 +1343,29 @@ u32 KssStream_UpdatePlay(KssStream *s) {
         return 5;
     }
     pos = SoundChannel_GetPosition(s->voice);
-    start = (u32)s->f878 & 0x1FFFFFFF;
-    start += s->f8fc * (s->f884 & 1);
-    end = start + s->f8fc;
-    if (s->f8c4 == 0 && pos >= start && pos <= end) {
-        s->f884++;
-        if (s->f8a8 > 0) s->f8c8++;
+    start = (u32)s->buffer & 0x1FFFFFFF;
+    start += s->blockSize * (s->playBlock & 1);
+    end = start + s->blockSize;
+    if (s->unk8C4 == 0 && pos >= start && pos <= end) {
+        s->playBlock++;
+        if (s->dataLeft > 0) s->blockState++;
     }
-    switch (s->f8c8) {
+    switch (s->blockState) {
     case 1:
-        if (s->f8ac - s->f8b0 < s->dataSize) {
-            if (KssStream_StartBlockRead(s, s->phrase, 0, s->f8fc * s->step, 0) == 0) return 6;
-            s->f8c8 = 2;
+        if (s->readOffset - s->dataOffset < s->dataSize) {
+            if (KssStream_StartBlockRead(s, s->phrase, 0, s->blockSize * s->step, 0) == 0) return 6;
+            s->blockState = 2;
         }
         break;
     case 2:
         if (DiscQueue_GetRequestState(DiscQueue_Get(), s->dataRead) == 0) {
-            SoundChannel_SetAdpcmLoop(s->voice, s->f878[s->f8fc * (s->f888 & (s->blocks - 1))]);
-            s->f8a8 -= s->f8fc;
-            if (s->f8a8 < 0) s->f8a8 = 0;
-            s->f8ac += s->step * s->f8fc;
-            s->f888 += s->step;
-            s->f8b8 += s->step;
-            s->f8c8 = 0;
+            SoundChannel_SetAdpcmLoop(s->voice, s->buffer[s->blockSize * (s->loadBlock & (s->blocks - 1))]);
+            s->dataLeft -= s->blockSize;
+            if (s->dataLeft < 0) s->dataLeft = 0;
+            s->readOffset += s->step * s->blockSize;
+            s->loadBlock += s->step;
+            s->unk8B8 += s->step;
+            s->blockState = 0;
         }
         break;
     }
@@ -1451,7 +1379,7 @@ u32 KssStream_UpdatePlay(KssStream *s) {
 }
 void KssStream_EndPhrase(KssStream *s) {
     void SoundDirector_OnKssEnd(s32, s32);
-    void fn_8002670C(s32, s32, s32 *);
+    void SoundDirector_AdjustVoicePitch(s32, s32, s32 *);
     extern s32 gKssLastEndReason;
     s32 ms;
 
@@ -1459,27 +1387,27 @@ void KssStream_EndPhrase(KssStream *s) {
     SoundDirector_OnKssEnd(s->phrase, s->endReason);
     gKssLastEndReason = s->endReason;
     s->state = 0;
-    s->f82c = 0;
+    s->active = 0;
     s->phrase = 0;
     s->volume = 0;
     s->sampleRate = 0;
     s->elapsed = 0;
-    s->f890 = 0;
-    s->f8b8 = 0;
-    s->tone.f00 = 0;
-    s->tone.f04 = 0;
-    s->tone.f1c = 0;
+    s->unk890 = 0;
+    s->unk8B8 = 0;
+    s->motion.angle = 0;
+    s->motion.distance = 0;
+    s->motion.tag = 0;
     s->startDelay = 0;
     ms = 0;
-    fn_8002670C(s->phrase, s->voice, &ms);
+    SoundDirector_AdjustVoicePitch(s->phrase, s->voice, &ms);
     if (KssStream_GetPaused(s->index) == 0) {
         ms = (ms << 12) / 2000;
         if (ms != 0) s->phraseDuration -= 1;
         SoundChannel_SetPitch(s->voice, ms);
     }
     if (s->endReason == 1 && s->flags != 0) {
-        if (s->flags & 1) s->A.b = s->A.a;
-        if (s->flags & 2) s->B.b = s->B.a;
+        if (s->flags & 1) s->firstRing.read = s->firstRing.write;
+        if (s->flags & 2) s->secondRing.read = s->secondRing.write;
     }
     if (s->endReason == 1) {
         if (s->headerRead != 0) DiscQueue_CancelHandle(DiscQueue_Get(), &s->headerRead);
@@ -1508,8 +1436,8 @@ s32 KssStream_StartPhraseRead(KssStream *s, s32 second) {
     if (KssPhrase_GetLocalIndex(id) < 0) return 0;
     off = KssStream_GetPhraseSector(id) << 11;
     bank = KssPhrase_GetBank(id);
-    if (s->f8d0 != 0) {
-        off = s->f8dc;
+    if (s->indexPhrase != 0) {
+        off = s->indexSector;
         off += SoundFile_GetVoiceOffset(bank);
     } else {
         off += SoundFile_GetVoiceOffset(bank);
@@ -1521,9 +1449,9 @@ s32 KssStream_StartPhraseRead(KssStream *s, s32 second) {
         if (DiscQueue_StartRead(DiscQueue_Get(), s->headerRead, off, 0x800, s, path, 0x20000, entry, 0, 0) == 0) return 0;
     }
     if (second == 0) {
-        s->f8ac = s->f8b0 = off + 0x800;
+        s->readOffset = s->dataOffset = off + 0x800;
     } else {
-        s->f8b4 = off + 0x800;
+        s->nextDataOffset = off + 0x800;
     }
     if (second == 0) {
         if (s->dataRead != 0) DiscQueue_CancelHandle(DiscQueue_Get(), &s->dataRead);
@@ -1533,7 +1461,7 @@ s32 KssStream_StartPhraseRead(KssStream *s, s32 second) {
         handle = &s->nextRead;
     }
     if ((*handle = DiscQueue_CreateRequest(DiscQueue_Get())) == 0) return 0;
-    if (KssStream_StartBlockRead(s, id, second, s->f8fc * 2, 0) == 0) {
+    if (KssStream_StartBlockRead(s, id, second, s->blockSize * 2, 0) == 0) {
         if (s->headerRead != 0) DiscQueue_CancelHandle(DiscQueue_Get(), &s->headerRead);
         return 0;
     }
@@ -1550,17 +1478,17 @@ s32 KssStream_StartBlockRead(void *arg0, s32 id, s32 second, s32 size, s32 secto
     s32 base;
     s32 entry;
 
-    if (s->f878 == 0) return 0;
+    if (s->buffer == 0) return 0;
     entry = SoundFile_GetVoiceEntry(KssPhrase_GetBank(id));
     if (second == 0) {
         handle = &s->dataRead;
-        dest = (s32)s->f878 + s->f8fc * (s->f888 & (s->blocks - 1));
-        off = s->f8ac;
+        dest = (s32)s->buffer + s->blockSize * (s->loadBlock & (s->blocks - 1));
+        off = s->readOffset;
     } else {
-        dest = s->f86c;
+        dest = s->firstBuffer;
         handle = &s->nextRead;
-        off = s->f8b4;
-        if ((s32)s->f878 == dest) dest = s->f870;
+        off = s->nextDataOffset;
+        if ((s32)s->buffer == dest) dest = s->secondBuffer;
     }
     base = SoundFile_GetDir();
     SoundFile_MakePath(path, SoundFile_GetVoiceName(KssPhrase_GetBank(id)), base);
@@ -1581,10 +1509,10 @@ static inline s32 KssAbs(s32 value) {
 
 /* Returns 3 once the fade-out has ended. */
 s32 KssStream_UpdateVolume(KssStream *s) {
-    s32 fn_8002632C(s32);
+    s32 SoundDirector_UsesKssMix(s32);
     void SoundDirector_AdjustVoiceVolume(s32, s32, s32 *, s32 *);
     s32 KssStream_StepFade(KssStream *);
-    extern s32 lbl_8031ACA8;
+    extern s32 gSoundMono;
     s32 right = 0;
     s32 left = 0;
     s32 level;
@@ -1608,12 +1536,12 @@ s32 KssStream_UpdateVolume(KssStream *s) {
         } else {
             step = s->fade >> 8;
             next = step + 1;
-            volume = (s->volume * Sound_CalcLerp(lbl_80154FD4[step], lbl_80154FD4[next], s->fade)) >> 16;
+            volume = (s->volume * Sound_CalcLerp(gSoundFadeCurve[step], gSoundFadeCurve[next], s->fade)) >> 16;
         }
     }
-    scale = fn_8002632C(s->phrase);
+    scale = SoundDirector_UsesKssMix(s->phrase);
     if (s->mixOn != 0 && scale != 0) volume = (volume * s->mix[s->mixIndex]) >> 8;
-    if (s->tone.f04 != 0) volume = (volume * (0xFFFF - s->tone.f04)) >> 16;
+    if (s->motion.distance != 0) volume = (volume * (0xFFFF - s->motion.distance)) >> 16;
     left = right = volume;
     SoundDirector_AdjustVoiceVolume(s->phrase, s->voice, &left, &right);
     if (Sound_IsSurroundMode() == 0) {
@@ -1626,7 +1554,7 @@ s32 KssStream_UpdateVolume(KssStream *s) {
     if ((s32)s->state < 3) left = right = 0;
     level = (left + right) >> 1;
     pan = 0x1400;
-    if (lbl_8031ACA8 == 0 && left != right) {
+    if (gSoundMono == 0 && left != right) {
         f32 l = (f32)left / (f32)(left + right);
         f32 r = (f32)right / (f32)(left + right);
         if (l > r) {
@@ -1635,19 +1563,19 @@ s32 KssStream_UpdateVolume(KssStream *s) {
             pan = 0x1400 + KssPanOffset(r);
         }
     }
-    if (lbl_8031ACA8 == 0) {
+    if (gSoundMono == 0) {
         /* FAKEMATCH: the original keeps this switch with its four cases empty: what they worked out was not used and the compiler
            dropped it. The four bodies are a guess, taken from the finished twin SoundSeq_SetVoiceMix. */
         s32 offset;
-        switch ((s->tone.f00 & 0xFFFF) / 0x4000) {
-        case 0: offset = -KssPanOffset((f32)(s->tone.f00 & 0x3FFF)); break;
-        case 1: offset = KssPanOffset((f32)(s->tone.f00 & 0x3FFF)) - 0x1400; break;
-        case 2: offset = KssPanOffset((f32)(s->tone.f00 & 0x3FFF)); break;
-        case 3: offset = 0x1400 - KssPanOffset((f32)(s->tone.f00 & 0x3FFF)); break;
+        switch ((s->motion.angle & 0xFFFF) / 0x4000) {
+        case 0: offset = -KssPanOffset((f32)(s->motion.angle & 0x3FFF)); break;
+        case 1: offset = KssPanOffset((f32)(s->motion.angle & 0x3FFF)) - 0x1400; break;
+        case 2: offset = KssPanOffset((f32)(s->motion.angle & 0x3FFF)); break;
+        case 3: offset = 0x1400 - KssPanOffset((f32)(s->motion.angle & 0x3FFF)); break;
         }
     }
     if (Sound_IsSurroundMode() != 0) {
-        angle = s->tone.f00 & 0xFFFF;
+        angle = s->motion.angle & 0xFFFF;
         if (angle >= 0x8000) angle = 0x10000 - angle;
         volume = (u8)((0x8000 - angle) >> 8);
         if (volume > 0x7F) volume = 0x7F;
@@ -1711,15 +1639,15 @@ s32 KssStream_GetPhraseSector(s32 id) {
         if (gKssSectorTables[bank].count <= local) return 0;
         if (sectors == NULL) return 0;
         sector = sectors[local];
-        limits = (u32 *)(lbl_8029C2D8 + (bank << 7));
+        limits = (u32 *)(gVoiceSectorLimits + (bank << 7));
         for (k = 0; k < 32; k++) {
             if ((s32)(limits[k + 1] & 0xFFFFFF) > local) break;
         }
         return sector + (k << 16);
     }
     for (i = 0; i < 4; i++) {
-        if (gKssStreams[i] != NULL && id == ((KssStream *)gKssStreams[i])->f8d0) {
-            return ((KssStream *)gKssStreams[i])->f8dc;
+        if (gKssStreams[i] != NULL && id == ((KssStream *)gKssStreams[i])->indexPhrase) {
+            return ((KssStream *)gKssStreams[i])->indexSector;
         }
     }
     return 0;
@@ -1743,9 +1671,9 @@ static inline s32 KssIndex_EntryOf(s32 id) {
 static inline s32 KssStream_FindIndexSlot(KssStream *s, u32 key) {
     s32 i;
     for (i = 0; i < s->indexSlots; i++) {
-        if (key == ((KssIndexSlot *)s->f8e8)[i].key) {
-            ((KssIndexSlot *)s->f8e8)[i].age += 2;
-            if (((KssIndexSlot *)s->f8e8)[i].age > 0x7FFF) ((KssIndexSlot *)s->f8e8)[i].age = 0x7FFF;
+        if (key == s->indexTable[i].key) {
+            s->indexTable[i].age += 2;
+            if (s->indexTable[i].age > 0x7FFF) s->indexTable[i].age = 0x7FFF;
             return i;
         }
     }
@@ -1768,11 +1696,11 @@ void KssStream_StartIndexRead(KssStream *s, s32 id) {
     s32 best; s32 i; u32 min;
     u32 age;
 
-    if (id != 0 && s->f8cc == 0) {
-        if (s->f8ec != 0) {
-            s->f8d0 = id;
-            s->f8d8 = s->f8f4 << 16;
-            if ((s->f8d4 = KssPhrase_GetLocalIndex(id)) >= 0) KssStream_LoadIndexHeader(s, (KssIndexEntry *)&s->f8ec);
+    if (id != 0 && s->indexPending == 0) {
+        if (s->hint.sector != 0) {
+            s->indexPhrase = id;
+            s->indexKey = s->hintPage << 16;
+            if ((s->indexEntry = KssPhrase_GetLocalIndex(id)) >= 0) KssStream_LoadIndexHeader(s, &s->hint);
             return;
         }
         bank = KssPhrase_GetBank(id);
@@ -1780,36 +1708,36 @@ void KssStream_StartIndexRead(KssStream *s, s32 id) {
         if (SoundFile_GetVoiceOffset(bank) == -1) return;
         sector = KssIndex_SectorOf(id) + 1;
         entry = KssIndex_EntryOf(id);
-        s->f8d4 = entry;
-        s->f8d0 = id;
-        s->f8d8 = (bank << 16) + sector;
-        slot = KssStream_FindIndexSlot(s, s->f8d8);
-        s->f8e0 = slot;
+        s->indexEntry = entry;
+        s->indexPhrase = id;
+        s->indexKey = (bank << 16) + sector;
+        slot = KssStream_FindIndexSlot(s, s->indexKey);
+        s->indexSlot = slot;
         if (slot == -1) {
             /* the least used slot; the search also ages the others */
             best = 0;
             min = 0xFFFF;
             for (i = 0; i < s->indexSlots; i++) {
-                if (((KssIndexSlot *)s->f8e8)[i].key == 0xFFFF) {
+                if (s->indexTable[i].key == 0xFFFF) {
                     best = i;
                     break;
                 }
-                age = ((KssIndexSlot *)s->f8e8)[i].age;
+                age = s->indexTable[i].age;
                 if (age < min) {
                     best = i;
                     min = age;
                 }
-                if (age != 0) ((KssIndexSlot *)s->f8e8)[i].age--;
+                if (age != 0) s->indexTable[i].age--;
             }
-            ((KssIndexSlot *)s->f8e8)[best].key = 0xFFFF;
-            ((KssIndexSlot *)s->f8e8)[best].age = 20;
-            s->f8e0 = best;
+            s->indexTable[best].key = 0xFFFF;
+            s->indexTable[best].age = 20;
+            s->indexSlot = best;
         } else {
             KssStream_IndexReadBusy(s);
             return;
         }
-        s->f8cc++;
-        dest = s->f8e4 + (best << 11);
+        s->indexPending++;
+        dest = s->indexData + (best << 11);
         if (s->indexRead != 0) DiscQueue_CancelHandle(DiscQueue_Get(), &s->indexRead);
         if ((s->indexRead = DiscQueue_CreateRequest(DiscQueue_Get())) == 0) return;
         sector += SoundFile_GetVoiceOffset(bank);
@@ -1825,22 +1753,22 @@ void KssStream_LoadIndexHeader(KssStream *s, KssIndexEntry *entry) {
 
     memset(s, 0, 0x800);
     s->head.freq = entry->freq;
-    page = s->f8d8 >> 16;
+    page = s->indexKey >> 16;
     s->head.size = entry->sizeRate & 0xFFFFFF;
     s->head.volume = entry->sizeRate >> 24;
-    s->head.f0c = 0;
+    s->head.nextDelay = 0;
     s->head.delay = 0;
-    s->f8dc = entry->sector;
-    page = s->f8d8 >> 16;
-    local = KssPhrase_GetLocalIndex(s->f8d0);
+    s->indexSector = entry->sector;
+    page = s->indexKey >> 16;
+    local = KssPhrase_GetLocalIndex(s->indexPhrase);
     if (local >= 0) {
-        limits = (u32 *)(lbl_8029C2D8 + (page << 7));
+        limits = (u32 *)(gVoiceSectorLimits + (page << 7));
         for (i = 0; i < 32; i++) {
             if ((s32)(limits[i + 1] & 0xFFFFFF) > local) break;
         }
-        s->f8dc += i << 16;
+        s->indexSector += i << 16;
     } else {
-        s->f8dc = 0;
+        s->indexSector = 0;
     }
 }
 
@@ -1898,7 +1826,7 @@ s32 KssPhrase_GetLocalIndex(s32 phraseId) {
     return phraseId - bankBase;
 }
 
-char lbl_8031A1D8[5] = "REV ";
+char gKssReverseMark[5] = "REV ";
 void * gKssStreams[4];
 u32 gap_10_8031AD8C_sbss;
 s32 gKssLastEndReason;

@@ -119,7 +119,7 @@ extern "C" void fn_1_699454(Self699454 *self) {
         Screen_AttachNode(spr, self->dc);
         Pane_SetRoot(spr, 0);
         MeshPane_SetMesh(spr, tex);
-        MeshPane_SetMaterial(spr, a);
+        MeshPane_SetTextureSet(spr, a);
         MeshPane_SetRenderState(spr, b);
     }
     Pane_AddY(self->spr[0], v);

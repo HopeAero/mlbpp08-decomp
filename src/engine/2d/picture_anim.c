@@ -8,7 +8,7 @@
 #include "engine/sound/sound_engine.h"
 #include "engine/file/file_data.h"
 
-extern void *lbl_8014EB20[];
+extern void *gSoundVtable[];
 
 /* The sound of the game. Sound_UpdateMusic starts the music and tries again until it plays. */
 typedef struct Sound {
@@ -27,7 +27,7 @@ typedef struct Sound {
 
 extern void Sound_UpdateMusic();
 void Sound_Create(void *arg0) {
-    ((Sound *)arg0)->vtbl = lbl_8014EB20;
+    ((Sound *)arg0)->vtbl = gSoundVtable;
     ((Sound *)arg0)->outputMode = 1;
     ((Sound *)arg0)->muted = 0;
     ((Sound *)arg0)->music = 0;
@@ -40,7 +40,7 @@ void Sound_Create(void *arg0) {
 
 void *Sound_Destroy(Sound *arg0, s32 arg1) {
     if (arg0 != 0) {
-        arg0->vtbl = lbl_8014EB20;
+        arg0->vtbl = gSoundVtable;
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -242,22 +242,6 @@ void *PictureAnim_ResolveData(s32 file, u32 offset) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-#pragma push
-#pragma cplusplus on
-struct Vec_8002183C {
-    f32 x, y, z, w;
-    Vec_8002183C() { x = y = z = 0.0f; w = 1.0f; }
-    void SetFlat(const f32 *from) { x = from[0]; y = from[1]; z = 0.0f; w = 1.0f; }
-} __attribute__((aligned(16)));
-struct Color_8002183C {
-    f32 r, g, b, a;
-    Color_8002183C() { r = g = b = a = 1.0f; }
-    Color_8002183C &operator=(const Color_8002183C &o) { r = o.r; g = o.g; b = o.b; a = o.a; return *this; }
-} __attribute__((aligned(16)));
-#pragma ppc_iro_level 1
-#pragma fp_contract off
-#pragma cplusplus reset
-#pragma pop
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -269,4 +253,4 @@ struct Color_8002183C {
 #pragma scheduling on
 #pragma scheduling reset
 
-void * lbl_8014EB20[4] = { 0, 0, (void *)Sound_Destroy, 0 };
+void * gSoundVtable[4] = { 0, 0, (void *)Sound_Destroy, 0 };

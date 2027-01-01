@@ -3,13 +3,14 @@
 #include "engine/gfx/types.h"
 #include "engine/memory.h"
 
-typedef struct ScreenEffect_800123B0 {
+/* A screen effect. The method that applies it is empty in the game: what it did is not known. */
+typedef struct RemovedEffect {
     /* 00 */ void *vtbl;
     /* 04 */ u8 unk4[0xC];
     /* 10 */ Vec4f color;
     /* 20 */ s32 unk20;
     /* 24 */ s32 unk24;
-} ScreenEffect_800123B0;
+} RemovedEffect;
 
 
 void *ScreenEffect_Destroy(void *, int);
@@ -34,13 +35,13 @@ void *fn_800123B0(void *arg0) {
     extern void *lbl_80146658[];
     f32 v[4] __attribute__((aligned(16)));
     ScreenEffect_Init((void **)arg0);
-    ((ScreenEffect_800123B0 *)arg0)->color.x = 1.0f;
-    ((ScreenEffect_800123B0 *)arg0)->vtbl = (void *)lbl_80146658;
-    ((ScreenEffect_800123B0 *)arg0)->color.y = 1.0f;
-    ((ScreenEffect_800123B0 *)arg0)->color.z = 1.0f;
-    ((ScreenEffect_800123B0 *)arg0)->color.w = 1.0f;
-    ((ScreenEffect_800123B0 *)arg0)->unk20 = 0;
-    ((ScreenEffect_800123B0 *)arg0)->unk24 = 0;
+    ((RemovedEffect *)arg0)->color.x = 1.0f;
+    ((RemovedEffect *)arg0)->vtbl = (void *)lbl_80146658;
+    ((RemovedEffect *)arg0)->color.y = 1.0f;
+    ((RemovedEffect *)arg0)->color.z = 1.0f;
+    ((RemovedEffect *)arg0)->color.w = 1.0f;
+    ((RemovedEffect *)arg0)->unk20 = 0;
+    ((RemovedEffect *)arg0)->unk24 = 0;
     v[0] = 1.0f;
     v[1] = 1.0f;
     v[2] = 1.0f;

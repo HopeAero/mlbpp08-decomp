@@ -4,37 +4,66 @@
 
 #include "common.h"
 
+/* Addresses of a wave as the voice of the console wants them: in nibbles, high half first. */
 typedef struct Addr { u16 loopFlag; u16 format; u16 loopHi; u16 loopLo; u16 endHi; u16 endLo; u16 curHi; u16 curLo; } Addr;
 
-typedef struct Snd8002873C {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5[3];
-    u32 flags;
-    s32 unkC;
-} Snd8002873C;
+/* One sound of a bank or of a group. */
+typedef struct SndSound {
+    /* 00 */ u8 priority;
+    /* 01 */ u8 waveBank;
+    /* 02 */ u8 firstChannel;   /* 255: always from lastChannel on */
+    /* 03 */ u8 lastChannel;
+    /* 04 */ u8 trackCount;     /* each track takes one channel */
+    /* 05 */ u8 unk5[3];
+    /* 08 */ u32 flags;         /* 4 music, 8 may play twice, 0x10 does not replace sounds of its own priority, 0x200 not while it plays */
+    /* 0C */ s32 *tracks;       /* where the sequence of each one starts, from here */
+} SndSound;
 
-typedef struct Bank8002873C { struct Snd8002873C *sounds; s32 count; } Bank8002873C;
+/* The sounds 0x1000 to 0x1FFF: 16 banks. */
+typedef struct SndBank {
+    SndSound *sounds;
+    s32 count;
+} SndBank;
 
+/* The sounds 0x2000 to 0x3FFF: 180 groups that are loaded on request. */
+typedef struct SndGroup {
+    /* 00 */ SndSound *sounds;  /* NULL: not in memory */
+    /* 04 */ volatile s32 offset;        /* in the file */
+    /* 08 */ volatile s32 count;
+    /* 0C */ volatile s32 size;
+    /* 10 */ volatile u16 first;         /* numbers of its first and last sound, counting all the groups */
+    /* 12 */ volatile u16 last;
+} SndGroup;
+
+/* Where a sound comes from and how that place moves. */
+typedef struct SndMotion {
+    /* 00 */ s32 angle;         /* 0x10000 is a whole turn */
+    /* 04 */ s32 distance;
+    /* 08 */ s32 angleTarget;
+    /* 0C */ s32 angleStep;
+    /* 10 */ s32 unk10;
+    /* 14 */ f32 unk14;
+    /* 18 */ f32 unk18;
+    /* 1C */ u32 tag;           /* a second request with the same tag only moves the sound */
+} SndMotion;
+
+/* Header of a heap block; the user's memory starts 0x40 bytes after it. */
 #pragma cplusplus on
 
-struct Blk8002B2C8 {
-    Blk8002B2C8 *next;
-    Blk8002B2C8 *prev;
+struct SndHeapBlock {
+    SndHeapBlock *next;
+    SndHeapBlock *prev;
     s32 used;
     u32 size;
     u32 magic;
-    Blk8002B2C8(Blk8002B2C8 *n, Blk8002B2C8 *p, s32 u, u32 s) {
+    SndHeapBlock(SndHeapBlock *n, SndHeapBlock *p, s32 u, u32 s) {
         next = n;
         prev = p;
         used = u;
         size = s;
         magic = 0x50414548;
     }
-    void insert(Blk8002B2C8 *b) {
+    void insert(SndHeapBlock *b) {
         next->prev = b;
         next = b;
     }
@@ -48,30 +77,39 @@ struct Blk8002B2C8 {
 
 #pragma cplusplus reset
 
+/* Sizes that a KssStream is created with: bytes of a block, blocks of the ring, blocks read at a time, whether the
+   next phrase is read ahead, and how many index sectors are kept. */
 typedef struct KssConfig { s32 blockSize; s32 blocks; s32 step; s32 readAhead; s32 indexSlots; } KssConfig;
 
-typedef struct KssHeader { s32 size; s16 volume; u16 freq; s32 delay; s32 f0c; s32 duration; } KssHeader;
+/* First bytes of the block that comes before the sound data. */
+typedef struct KssHeader { s32 size; s16 volume; u16 freq; s32 delay; s32 nextDelay; s32 duration; } KssHeader;
 
+/* One index sector kept in memory: which one (bank << 16 | sector, 0xFFFF = none) and how recently it was used. */
 typedef struct KssIndexSlot { u32 key; u32 age; } KssIndexSlot;
 
-typedef struct KssTone {
-    s32 f00; s32 f04; s32 f08; s32 f0c; s32 f10;
-    f32 f14; f32 f18;
-    u32 f1c; /* owner tag: a second request with the same tag only updates the tone */
-} KssTone;
-
+/* Request to play a phrase, as the callers fill it: a SndRequest whose first values have another meaning. */
 typedef struct KssRequest {
     s32 id;
     s16 delay; s16 f06; s16 volume; s16 f0a;
-    u32 channelFlags;
+    u32 options;
     u8 pad10[8];
-    KssTone tone;
+    SndMotion motion;
     u8 pad38[0xA];
     s16 pitchAdjust; s16 volumeAdjust;
 } KssRequest;
 
+/* How a PhraseStream is read, in blocks of 0x10000 bytes. */
+typedef struct PhraseBuffers {
+    s32 firstBlocks;    /* blocks that are read before it starts */
+    s32 blocks;         /* blocks of its ring */
+    s32 firstChunk;     /* bytes of each step of that first read */
+    s32 readSize;       /* bytes of every later read */
+    s32 unk10;
+} PhraseBuffers;
+
 typedef struct KssSecTable { u16 *sectors; s32 count; s32 pad; } KssSecTable;
 
+/* The same block for the C functions, with its whole 0x40 bytes. */
 typedef struct MemBlock {
     struct MemBlock *next;
     struct MemBlock *prev;
@@ -81,52 +119,127 @@ typedef struct MemBlock {
     u8 pad14[0x2C];
 } MemBlock;
 
-typedef struct Obj80030470 { u8 pad0[8]; s32 id; u8 padC[0x18]; u8 *volatile code; } Obj80030470;
-
-typedef struct Quad80023C10 {
-    u8 pad0[0x20];
-    f32 vertices[4][16];
-} Quad80023C10;
-
-typedef struct Rec8002A3B0 {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5[3];
-    u32 unk8;
-    s32 *unkC;
-} Rec8002A3B0;
-
-typedef struct Req8002873C {
-    s32 id;
-    u8 unk4[0x58];
-    s32 voice;
-    u32 flags;
-} Req8002873C;
-
-typedef struct Set8002A3B0 {
-    Rec8002A3B0 *records;
-    u8 unk4[4];
-    s32 count;
-    u8 unkC[4];
-    u16 first;
-    u16 last;
-} Set8002A3B0;
-
+/* What a sequence orders about another sound: 0 starts it, 1 fades it out, 2 to 5 slide one of its values. */
 typedef struct SndChange {
     s16 kind;
     s32 id;
-    s16 a;
-    s16 b;
+    s16 a;              /* time of the fade or of the slide */
+    s16 b;              /* where the slide ends */
     s16 c;
     s32 owner;
 } SndChange;
 
+/* What the game orders and what the sound thread asks itself for; the start of a SndRequest. */
+typedef struct SndOrder {
+    /* 00 */ s32 id;
+    /* 04 */ s16 pan;
+    /* 06 */ s16 volume;
+    /* 08 */ s16 flags;
+    /* 0A */ s16 unkA;
+    /* 0C */ u32 options;    /* 0x5A5A: the place is free */
+    /* 10 */ s32 unk10;
+    /* 14 */ s32 unk14;
+    /* 18 */ s32 angle;
+    /* 1C */ s32 distance;
+    /* 20 */ s32 angleTarget;
+    /* 24 */ s32 angleStep;
+    /* 28 */ s32 unk28;
+    /* 2C */ f32 unk2C;
+    /* 30 */ f32 unk30;
+    /* 34 */ s32 tag;
+} SndOrder;
+
+/* Takes one of the fades of every channel that plays a sound to a new value. */
+typedef struct SndFadeOrder {
+    s32 id;
+    u16 kind;           /* which of SndChannel.fades; 0x5A5A: the place is free */
+    s16 target;
+    s16 time;
+    u16 unkA;
+} SndFadeOrder;
+
+/* Order for the voice of a channel, carried out by SoundChannel_ApplyOrders. */
+typedef struct VoiceOrder {
+    s16 kind;
+    u16 channel;
+    u32 value;
+    f32 ratio;
+    u8 data[16];
+} VoiceOrder;
+
+/* One sound of a random group; the spreads say how much its values change each time. */
+typedef struct SndRandomSound {
+    u16 id;
+    u8 pitchSpread;
+    u8 volumeSpread;
+    u8 panSpread;
+    u8 angleSpread;     /* index of a range of angles */
+} SndRandomSound;
+
+typedef struct SndRandomGroup {
+    SndRandomSound *list;
+    u8 count;
+    u8 last;
+    u8 unk6[2];
+} SndRandomGroup;
+
+/* What to say in one situation: a run of phrases and how to choose one. */
+typedef struct SndSpeech {
+    u16 first;
+    u16 count;
+    u16 mode;
+    u16 last;
+    u16 wait;
+    u16 delay;          /* before the phrase */
+    u8 flags;
+    u8 spread;
+    u8 stream;
+    u8 waitStream;
+} SndSpeech;
+
+/* What the match tells the sound: count, score, inning and runners. */
+typedef struct SoundSituation {
+    /* 00 */ s32 batterVoice;     /* voice key of the batter */
+    /* 04 */ u8 unk4[0x13];
+    /* 17 */ u8 strikes;
+    /* 18 */ u8 balls;
+    /* 19 */ u8 outs;
+    /* 1A */ u8 homeRuns;
+    /* 1B */ u8 awayRuns;
+    /* 1C */ s32 inning;
+    /* 20 */ s32 half;            /* bit 0: the home team bats */
+    /* 24 */ s32 runners[3];      /* 1 when the base is taken */
+    /* 30 */ u8 scene;
+    /* 31 */ u8 unk31[0x1F];
+} SoundSituation;
+
+/* What the sound needs to know of a match before it starts. */
+typedef struct SoundMatchSetup {
+    /* 00 */ s32 stadium;
+    /* 04 */ u32 homeTeam;
+    /* 08 */ s32 awayTeam;
+    /* 0C */ u8 unkC[0x10];
+    /* 1C */ s32 inMatch;         /* 1, or -1 outside a match */
+    /* 20 */ u8 unk20[4];
+} SoundMatchSetup;
+
+/* The voice of the console that a channel uses (AXVPB of the AX library). */
 typedef struct SndVoice {
-    u8 unk0[0x38];
-    u16 state;
+    /* 000 */ u8 unk0[0x14];
+    /* 014 */ s32 channel;          /* user value of the voice: the index of its channel */
+    /* 018 */ u8 unk18[4];
+    /* 01C */ u32 sync;             /* which parts go to the DSP */
+    /* 020 */ u8 unk20[0x10];
+    /* 030 */ u16 srcSelect;
+    /* 032 */ u16 coefSelect;
+    /* 034 */ u8 unk34[4];
+    /* 038 */ u16 state;            /* 0 stopped, 1 running */
+    /* 03A */ u8 unk3A[0x58];
+    /* 092 */ u16 envelopeVolume;
+    /* 094 */ s16 envelopeDelta;
+    /* 096 */ Addr address;
+    /* 0A6 */ u8 unkA6[0x3E];
+    /* 0E4 */ u16 lowPassHistory;
 } SndVoice;
 
 /* A value that goes to another one and stays there. */
@@ -153,7 +266,7 @@ typedef struct SndChannel {
     /* 00C */ s16 requestPan;        /* what the request asked for; 0: the sequence decides */
     /* 00E */ s16 requestVolume;
     /* 010 */ u16 wave;
-    /* 012 */ s16 priority;
+    /* 012 */ u16 priority;
     /* 014 */ u16 changed;
     /* 016 */ u16 releaseWait;       /* frames until the channel is let go; 0: it goes on */
     /* 018 */ u16 startWait;
@@ -236,10 +349,10 @@ typedef struct SndChannel {
     /* 12C */ s32 fadeStep;
     /* 130 */ SndSlide slides[5];    /* 2 pan, 4 low pass */
     /* 180 */ SndFade fades[5];      /* 2 pan, 3 surround, 4 low pass */
-    /* 1BC */ s32 parent;
-    /* 1C0 */ s32 unk1C0;
-    /* 1C4 */ s32 unk1C4;
-    /* 1C8 */ u8 unk1C8[4];
+    /* 1BC */ s32 parent;            /* first sound of that chain of requests */
+    /* 1C0 */ s32 caller;            /* sound that asked for this one */
+    /* 1C4 */ s32 caller2;           /* the one that asked for the caller */
+    /* 1C8 */ s32 caller3;
     /* 1CC */ s32 surround;
     /* 1D0 */ s32 surroundTime;
     /* 1D4 */ s32 surroundStep;
@@ -252,9 +365,8 @@ typedef struct SndChannel {
     /* 1F4 */ s32 unk1F4;
     /* 1F8 */ f32 unk1F8;
     /* 1FC */ f32 unk1FC;
-    /* 200 */ s32 unk200;
-    /* 204 */ u8 unk204[8];
-    /* 20C */ s32 unk20C;
+    /* 200 */ u32 tag;               /* end of the SndMotion that starts at angle */
+    /* 204 */ s32 kept[3];           /* stays when another sound starts here; the last one comes from a command of the sequence */
     /* 210 */ s32 pitchOffset;
     /* 214 */ s32 volumeOffset;
     /* 218 */ s32 panOffset;
@@ -272,35 +384,6 @@ typedef struct SndChannel {
     /* 24C */ s32 volume;
     /* 250 */ u32 magicEnd;          /* 0x8A8A8A8A */
 } SndChannel;
-
-#pragma cplusplus on
-
-typedef struct SndChannel80027588 {
-    s32 magic;
-    u16 index;
-    u8 unk6[0x24A];
-    u32 magicEnd;
-} SndChannel80027588;
-
-#pragma cplusplus reset
-
-typedef struct SndChannel8002920C {
-    u8 unk0[8];
-    s32 id;
-    u8 unkC[6];
-    u16 priority;
-    u8 unk14[0x220];
-    s32 unk234;
-    u8 unk238[0x1C];
-} SndChannel8002920C;
-
-typedef struct SndChannel8002C860 {
-    u8 unk0[0x10];
-    u16 wave;
-    u8 unk12[0xE];
-    u16 bank;
-    u8 unk22[0x232];
-} SndChannel8002C860;
 
 /* A group of sounds that goes down when it is too loud. */
 typedef struct SndDuck {
@@ -329,34 +412,6 @@ typedef struct SndEnvelope {
     u8 unk1C[4];
 } SndEnvelope;
 
-typedef struct SndFadeOrder80028290 {
-    s32 id;
-    u16 kind;
-    s16 target;
-    s16 time;
-    u16 unkA;
-} SndFadeOrder80028290;
-
-typedef struct SndRequest80028914 {
-    s32 id;
-    u8 unk4[0x58];
-    s32 channel;
-    u32 flags;
-} SndRequest80028914;
-
-typedef struct SndSpeech80029E58 {
-    u16 first;
-    u16 count;
-    u16 mode;
-    u16 last;
-    u16 wait;
-    u16 volume;
-    u8 flags;
-    u8 spread;
-    u8 stream;
-    u8 waitStream;
-} SndSpeech80029E58;
-
 /* Asks the sound engine for a sound (SoundEngine_RunRequest). */
 typedef struct SndRequest {
     /* 00 */ s32 id;
@@ -364,8 +419,9 @@ typedef struct SndRequest {
     /* 06 */ s16 volume;
     /* 08 */ s16 flags;
     /* 0A */ s16 unkA;
-    /* 0C */ s32 unkC;
-    /* 10 */ u8 unk10[8];
+    /* 0C */ u32 options;        /* bit 31: fades the sound out, bit 30: moves the one with the tag */
+    /* 10 */ s32 unk10;
+    /* 14 */ s32 unk14;
     /* 18 */ s32 angle;
     /* 1C */ s32 distance;
     /* 20 */ s32 angleTarget;
@@ -373,24 +429,25 @@ typedef struct SndRequest {
     /* 28 */ s32 unk28;
     /* 2C */ f32 unk2C;
     /* 30 */ f32 unk30;
-    /* 34 */ s32 unk34;
+    /* 34 */ s32 tag;
     /* 38 */ s32 fade;
     /* 3C */ s32 fadeStep;
-    /* 40 */ u16 unk40;
+    /* 40 */ u16 group;          /* SndRandomGroup that it was taken from */
     /* 42 */ s16 pitchShift;     /* at random */
     /* 44 */ s16 volumeShift;
     /* 46 */ s16 panShift;
-    /* 48 */ s16 unk48;
-    /* 4C */ s32 parent;         /* sound that asked for it */
-    /* 50 */ s32 unk50;
-    /* 54 */ s32 unk54;
-    /* 58 */ s32 unk58;
-    /* 5C */ u8 unk5C[8];
+    /* 48 */ s16 surroundShift;
+    /* 4C */ s32 parent;         /* first sound of the chain that asked for it */
+    /* 50 */ s32 caller;         /* sound that asked for it */
+    /* 54 */ s32 caller2;
+    /* 58 */ s32 caller3;
+    /* 5C */ s32 channel;        /* first channel that it takes */
+    /* 60 */ u32 soundFlags;     /* of its SndSound */
 } SndRequest;
 
 /* A request of a sequence that waits for the end of the frame (SoundSeq_QueueGroupSound). */
 typedef struct QueuedSound {
-    /* 00 */ s16 unk0;
+    /* 00 */ s16 group;
     /* 02 */ u16 id;
     /* 04 */ s16 pan;
     /* 06 */ s16 flags;
@@ -398,11 +455,11 @@ typedef struct QueuedSound {
     /* 0A */ s16 pitchShift;
     /* 0C */ s16 volumeShift;
     /* 0E */ s16 panShift;
-    /* 10 */ s16 unk10;
+    /* 10 */ s16 surroundShift;
     /* 14 */ s32 parent;
-    /* 18 */ s32 unk18;
-    /* 1C */ s32 unk1C;
-    /* 20 */ s32 unk20;
+    /* 18 */ s32 caller;
+    /* 1C */ s32 caller2;
+    /* 20 */ s32 caller3;
     /* 24 */ s32 fade;
     /* 28 */ s32 fadeStep;
     /* 2C */ s32 angle;
@@ -412,96 +469,8 @@ typedef struct QueuedSound {
     /* 3C */ s32 unk3C;
     /* 40 */ f32 unk40;
     /* 44 */ f32 unk44;
-    /* 48 */ s32 unk48;
+    /* 48 */ s32 tag;
 } QueuedSound;
-
-typedef struct Unk80236890 {
-    u8 unk0[0x17];
-    u8 strikes;
-    u8 balls;
-    u8 outs;
-    u8 unk1A;
-    u8 unk1B;
-    s32 inning;
-    s32 half;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 unk30[0x20];
-} Unk80236890;
-
-typedef struct Unk80236930 {
-    u8 unk0[4];
-    u16 unk4;
-    u8 unk6[2];
-    s32 unk8;
-    u8 unkC[6];
-    s16 unk12;
-    u8 unk14[2];
-    s16 unk16;
-    u8 unk18[0x14];
-    s32 unk2C;
-    u8 unk30[0xF8];
-    s32 unk128;
-    s32 unk12C;
-    u8 unk130[0x8C];
-    s32 unk1BC;
-    u8 unk1C0[0x24];
-    s32 unk1E4;
-    s32 unk1E8;
-    s32 unk1EC;
-    s32 unk1F0;
-    s32 unk1F4;
-    f32 unk1F8;
-    f32 unk1FC;
-    u32 unk200;
-    u8 unk204[0x50];
-} Unk80236930;
-
-typedef struct Unk8023FD68 {
-    s32 unk0;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-} Unk8023FD68;
-
-typedef struct Unk802407E8 {
-    u32 unk0;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    u8 unkA[2];
-    u32 unkC;
-    u8 unk10[0x28];
-} Unk802407E8;
-
-typedef struct Unk80240B68 {
-    s16 unk0;
-    s16 unk2;
-    s32 unk4;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s32 unk10;
-} Unk80240B68;
-
-typedef struct UnkListNode {
-    struct UnkListNode *next;
-    void *unk4;
-} UnkListNode;
 
 typedef struct VoiceBankDesc {
     char* name;
@@ -511,37 +480,43 @@ typedef struct VoiceBankDesc {
     s32 flags;
 } VoiceBankDesc;
 
-typedef struct VoiceOrder8002C860 {
-    s16 kind;
-    s16 channel;
-    u32 value;
-    f32 time;
-    u8 unkC[16];
-} VoiceOrder8002C860;
-
-typedef struct VoicePiece {
-    u8 *ptr;
-    s32 size;
-} VoicePiece;
-
-typedef struct VoiceWork {
-    char dir0[0xC0];
-    char dir1[0xC0];
-    struct {
-        void *ptr;
-        s32 count;
-    } slot[4];
-    s32 data[4][0x20];
-} VoiceWork;
-
+/* One of the 180 banks of waves (and the drum set). */
 typedef struct WaveBank {
-    s16 kind;
+    s16 kind;           /* 0 empty, 1 with envelopes (InstrumentWave), 2 plain, 3 drum set (DrumKey) */
     s16 count;
     void *waves;
-    s32 unk8;
-    s32 unkC;
+    s32 offset;         /* in the file */
+    s32 size;
 } WaveBank;
 
+/* A wave with its pitch and its envelope. */
+typedef struct InstrumentWave {
+    s32 address;
+    s8 transpose;
+    s8 tune;
+    u8 attack;
+    u8 decay;
+    u8 hold;
+    u8 sustain;
+    u8 release;
+    u8 unkB;
+} InstrumentWave;
+
+/* One key of the drum set: its wave, pitch, envelope and place. */
+typedef struct DrumKey {
+    u8 wave;
+    s8 transpose;
+    s8 tune;
+    u8 attack;
+    u8 decay;
+    u8 hold;
+    u8 sustain;
+    u8 release;
+    u8 pan;
+    u8 unk9[3];
+} DrumKey;
+
+/* How a wave is to be played: its addresses, its ADPCM coefficients and the state of its loop. */
 typedef struct WaveHeader {
     Addr address;
     u8 adpcm[0x28];

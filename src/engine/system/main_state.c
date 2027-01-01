@@ -20,38 +20,34 @@
 #include "engine/system/task.h"
 
 
-typedef s32 (*StateFunc8005E934)(s32, s32);
-typedef struct StateTable8005E934 {
-    StateFunc8005E934 states[6];
-} StateTable8005E934;
-extern StateTable8005E934 gMainStates;
-extern StateFunc8005E934 gMainState;
+typedef s32 (*MainStateFunc)(s32, s32);
+typedef struct MainStateTable {
+    MainStateFunc states[6];
+} MainStateTable;
+extern MainStateTable gMainStates;
+extern MainStateFunc gMainState;
 extern s32 gRootTask;
 extern s32 gMainDisplay;
-extern s32 lbl_8031AF60;
+extern s32 gDiscErrorScreen;
 extern s32 gDiscErrorKind;
 extern u8 gDiscErrorActive;
 void PadManager_Update(void);
 void FileLoader_Update(void);
-extern s32 lbl_8031AF6C;
-extern s32 lbl_8031AF64;
-extern s32 lbl_8031AF78;
-extern s32 lbl_8031A230;
-extern s32 lbl_8031A234;
+extern s32 gMainHomeMenuFiles;
+extern s32 gBootScreenTask;
+extern s32 gBootFrames;
+extern s32 gBootDiscErrorDelay;
+extern s32 gBootResetDelay;
 s32 DiscErrorScreen_Init(u8 *);
 void DiscErrorScreen_SetMessage(u8 *, s32);
 #pragma cplusplus on
-struct Obj8031AF68 {
-    virtual ~Obj8031AF68();
+/* the two threads of the start, and the screen of the disc errors: to delete them */
+struct MainObject {
+    virtual ~MainObject();
 };
-extern Obj8031AF68 *lbl_8031AF68;
-struct Obj8031AF70 {
-    virtual ~Obj8031AF70();
-};
-extern Obj8031AF70 *lbl_8031AF70;
+extern MainObject *gMainArchiveThread;
+extern MainObject *gMainModuleThread;
 #pragma cplusplus reset
-
-
 
 
 #pragma optimization_level 3
@@ -94,21 +90,16 @@ void *Task_Init(void *self);
 void *Display_Init(void *self);
 void fn_80040B8C(void *arg0);
 extern s32 lbl_8031BA78;
-extern char lbl_801688F8[];
-extern char lbl_80168904[];
+extern char gMainFileName[];
+extern char gEndOfGameText[];
 }
-typedef struct Vec2_8005E4C4 {
+typedef struct ScreenScale {
     f32 x, y;
-} __attribute__((aligned(16))) Vec2_8005E4C4;
-/* what the program shows; built and taken down by its own functions */
-struct Task_8005E4C4 {
-    virtual ~Task_8005E4C4();
-};
-
+} __attribute__((aligned(16))) ScreenScale;
 extern "C" void main(void) {
     volatile u8 running;
-    Vec2_8005E4C4 size;
-    Vec2_8005E4C4 scale;
+    ScreenScale size;
+    ScreenScale scale;
     u8 app[0x4340] __attribute__((aligned(16)));
     void *p;
 
@@ -146,7 +137,7 @@ extern "C" void main(void) {
     MotionCache_InitAll();
     Skin_Get();
     Task_Update((void *)gRootTask);
-    gMainState = (StateFunc8005E934)MainState_Boot;
+    gMainState = (MainStateFunc)MainState_Boot;
     gMainState(0, (s32)app);
     Exit_SetResetIgnored(1);
     running = 1;
@@ -158,11 +149,11 @@ extern "C" void main(void) {
             running = 0;
         }
     }
-    if (lbl_8031AF60 != 0) {
-        delete (Task_8005E4C4 *)lbl_8031AF60;
+    if (gDiscErrorScreen != 0) {
+        delete (MainObject *)gDiscErrorScreen;
     }
     fn_80040B8C(((void *(*)(void))Engine_GetPad)());
-    OSPanic(lbl_801688F8, 288, lbl_80168904);
+    OSPanic(gMainFileName, 288, gEndOfGameText);
     HomeMenu_Destroy(app, -1);
 }
 #pragma cplusplus reset
@@ -191,52 +182,52 @@ s32 MainState_Boot(s32 arg0, s32 arg1) {
         if (p != NULL) {
             p = DiscErrorScreen_Create(p);
         }
-        lbl_8031AF60 = (s32)p;
-        DiscErrorScreen_Init((u8 *)lbl_8031AF60);
-        lbl_8031AF64 = (s32)BootScreenTask_New((void *)gRootTask);
-        lbl_8031AF78 = 0;
+        gDiscErrorScreen = (s32)p;
+        DiscErrorScreen_Init((u8 *)gDiscErrorScreen);
+        gBootScreenTask = (s32)BootScreenTask_New((void *)gRootTask);
+        gBootFrames = 0;
         break;
     }
     case 1:
-        lbl_8031AF78++;
-        if (lbl_8031AF78 > lbl_8031A230) {
-            lbl_8031AF78 = lbl_8031A230;
+        gBootFrames++;
+        if (gBootFrames > gBootDiscErrorDelay) {
+            gBootFrames = gBootDiscErrorDelay;
         }
-        if (lbl_8031AF78 > lbl_8031A234) {
+        if (gBootFrames > gBootResetDelay) {
             Exit_SetResetIgnored(0);
         }
         if (gDiscErrorActive == 0) {
             Task_Update((void *)gRootTask);
             Engine_GetPad();
             PadManager_Update();
-            BootScreenTask_SetVisible((void *)lbl_8031AF64, 1);
-            DiscErrorScreen_SetMessage((u8 *)lbl_8031AF60, -1);
+            BootScreenTask_SetVisible((void *)gBootScreenTask, 1);
+            DiscErrorScreen_SetMessage((u8 *)gDiscErrorScreen, -1);
             Display_Update(gMainDisplay);
-            if (BootScreenTask_IsDone((void *)lbl_8031AF64) != 0) {
-                StateTable8005E934 table = gMainStates;
+            if (BootScreenTask_IsDone((void *)gBootScreenTask) != 0) {
+                MainStateTable table = gMainStates;
                 gMainState(2, arg1);
                 gMainState = table.states[1];
                 gMainState(0, arg1);
             }
         } else {
-            if (lbl_8031AF78 >= lbl_8031A230) {
+            if (gBootFrames >= gBootDiscErrorDelay) {
                 s32 mode;
-                BootScreenTask_SetVisible((void *)lbl_8031AF64, 0);
+                BootScreenTask_SetVisible((void *)gBootScreenTask, 0);
                 mode = gDiscErrorKind;
-                DiscErrorScreen_SetMessage((u8 *)lbl_8031AF60, mode);
+                DiscErrorScreen_SetMessage((u8 *)gDiscErrorScreen, mode);
             } else {
                 Task_Update((void *)gRootTask);
-                BootScreenTask_SetVisible((void *)lbl_8031AF64, 1);
-                DiscErrorScreen_SetMessage((u8 *)lbl_8031AF60, -1);
+                BootScreenTask_SetVisible((void *)gBootScreenTask, 1);
+                DiscErrorScreen_SetMessage((u8 *)gDiscErrorScreen, -1);
             }
             Display_Update(gMainDisplay);
         }
         break;
     case 2:
         Exit_SetResetIgnored(0);
-        if (lbl_8031AF64 != 0) {
-            Task_Kill((void *)lbl_8031AF64);
-            lbl_8031AF64 = 0;
+        if (gBootScreenTask != 0) {
+            Task_Kill((void *)gBootScreenTask);
+            gBootScreenTask = 0;
         }
         break;
     default:
@@ -251,7 +242,7 @@ s32 MainState_StartLoadingSign(s32 arg0, s32 arg1) {
         if (arg0 == 1) {
             LoadingSign_Start(LoadingSign_Create((void *)gRootTask, (s32)Engine_GetRootNode()));
             {
-                StateTable8005E934 table = gMainStates;
+                MainStateTable table = gMainStates;
                 gMainState(2, arg1);
                 gMainState = table.states[2];
                 gMainState(0, arg1);
@@ -272,8 +263,8 @@ extern "C" s32 MainState_LoadArchive(s32 arg0, s32 arg1) {
         if (p != 0) {
             p = ArchiveThread_Create(p);
         }
-        lbl_8031AF68 = (Obj8031AF68 *)p;
-        ArchiveThread_Start(lbl_8031AF68);
+        gMainArchiveThread = (MainObject *)p;
+        ArchiveThread_Start(gMainArchiveThread);
         break;
     }
     case 1:
@@ -283,24 +274,24 @@ extern "C" s32 MainState_LoadArchive(s32 arg0, s32 arg1) {
         HomeMenu_Update((void *)arg1);
         if (gDiscErrorActive == 0) {
             Task_Update((void *)gRootTask);
-            DiscErrorScreen_SetMessage((u8 *)lbl_8031AF60, -1);
+            DiscErrorScreen_SetMessage((u8 *)gDiscErrorScreen, -1);
             Display_Update(gMainDisplay);
         } else {
             s32 mode = gDiscErrorKind;
-            DiscErrorScreen_SetMessage((u8 *)lbl_8031AF60, mode);
+            DiscErrorScreen_SetMessage((u8 *)gDiscErrorScreen, mode);
             Display_Update(gMainDisplay);
         }
-        if (ArchiveThread_IsDone(lbl_8031AF68) != 0) {
-            StateTable8005E934 table = gMainStates;
+        if (ArchiveThread_IsDone(gMainArchiveThread) != 0) {
+            MainStateTable table = gMainStates;
             gMainState(2, arg1);
             gMainState = table.states[3];
             gMainState(0, arg1);
         }
         break;
     case 2:
-        if (lbl_8031AF68 != 0) {
-            delete lbl_8031AF68;
-            lbl_8031AF68 = 0;
+        if (gMainArchiveThread != 0) {
+            delete gMainArchiveThread;
+            gMainArchiveThread = 0;
         }
         break;
     default:
@@ -315,7 +306,7 @@ extern "C" s32 MainState_LoadArchive(s32 arg0, s32 arg1) {
 s32 MainState_LoadHomeMenu(s32 arg0, s32 arg1) {
     switch (arg0) {
     case 0:
-        lbl_8031AF6C = HomeMenuFiles_Start(gRootTask);
+        gMainHomeMenuFiles = HomeMenuFiles_Start(gRootTask);
         break;
     case 1:
         if (gDiscErrorActive == 0) {
@@ -328,13 +319,13 @@ s32 MainState_LoadHomeMenu(s32 arg0, s32 arg1) {
             Task_Update((void *)gRootTask);
             Engine_GetPad();
             PadManager_Update();
-            DiscErrorScreen_SetMessage((u8 *)lbl_8031AF60, -1);
+            DiscErrorScreen_SetMessage((u8 *)gDiscErrorScreen, -1);
             Display_Update(gMainDisplay);
-            if (HomeMenuFiles_IsLoaded((void *)lbl_8031AF6C) != 0) {
+            if (HomeMenuFiles_IsLoaded((void *)gMainHomeMenuFiles) != 0) {
                 HomeMenu_SetFilesReady((void *)arg1);
                 HomeMenu_SetBlocked(1);
                 {
-                    StateTable8005E934 table = gMainStates;
+                    MainStateTable table = gMainStates;
                     gMainState(2, arg1);
                     gMainState = table.states[4];
                     gMainState(0, arg1);
@@ -342,7 +333,7 @@ s32 MainState_LoadHomeMenu(s32 arg0, s32 arg1) {
             }
         } else {
             s32 mode = gDiscErrorKind;
-            DiscErrorScreen_SetMessage((u8 *)lbl_8031AF60, mode);
+            DiscErrorScreen_SetMessage((u8 *)gDiscErrorScreen, mode);
             Display_Update(gMainDisplay);
         }
         break;
@@ -367,8 +358,8 @@ extern "C" s32 MainState_LoadModule(s32 arg0, s32 arg1) {
         if (p != 0) {
             p = ModuleThread_Create(p);
         }
-        lbl_8031AF70 = (Obj8031AF70 *)p;
-        ModuleThread_Start(lbl_8031AF70);
+        gMainModuleThread = (MainObject *)p;
+        ModuleThread_Start(gMainModuleThread);
         break;
     }
     case 1:
@@ -377,25 +368,25 @@ extern "C" s32 MainState_LoadModule(s32 arg0, s32 arg1) {
             PadManager_Update();
             HomeMenu_UpdateBlocked((void *)arg1);
             HomeMenu_Update((void *)arg1);
-            DiscErrorScreen_SetMessage((u8 *)lbl_8031AF60, -1);
+            DiscErrorScreen_SetMessage((u8 *)gDiscErrorScreen, -1);
             Task_Update((void *)gRootTask);
             Display_Update(gMainDisplay);
         } else {
             s32 mode = gDiscErrorKind;
-            DiscErrorScreen_SetMessage((u8 *)lbl_8031AF60, mode);
+            DiscErrorScreen_SetMessage((u8 *)gDiscErrorScreen, mode);
             Display_Update(gMainDisplay);
         }
-        if (ModuleThread_IsDone(lbl_8031AF70) != 0) {
-            StateTable8005E934 table = gMainStates;
+        if (ModuleThread_IsDone(gMainModuleThread) != 0) {
+            MainStateTable table = gMainStates;
             gMainState(2, arg1);
             gMainState = table.states[5];
             gMainState(0, arg1);
         }
         break;
     case 2:
-        if (lbl_8031AF70 != 0) {
-            delete lbl_8031AF70;
-            lbl_8031AF70 = 0;
+        if (gMainModuleThread != 0) {
+            delete gMainModuleThread;
+            gMainModuleThread = 0;
         }
         break;
     default:
@@ -407,7 +398,7 @@ extern "C" s32 MainState_LoadModule(s32 arg0, s32 arg1) {
 #pragma opt_propagation reset
 
 extern s32 gMainDisplay;
-extern s32 lbl_8031AF60;
+extern s32 gDiscErrorScreen;
 void DiscErrorScreen_SetMessage(u8 *, s32);
 extern s32 gDiscErrorKind;
 extern u8 gDiscErrorActive;
@@ -423,7 +414,7 @@ s32 MainState_Run(s32 arg0, s32 arg1) {
     void Task_Resume(void *);
     extern s32 gFrameCount;
     extern s32 gRootTask;
-    extern s32 lbl_8031AF6C;
+    extern s32 gMainHomeMenuFiles;
     u32 var_r31;
 
     if (arg0 == 0) goto done;
@@ -442,7 +433,7 @@ initialize:
     HomeMenu_Update((void *)arg1);
     if ((s32)gDiscErrorActive != 0) {
         s32 mode = gDiscErrorKind;
-        DiscErrorScreen_SetMessage((u8 *)lbl_8031AF60, mode);
+        DiscErrorScreen_SetMessage((u8 *)gDiscErrorScreen, mode);
         Display_Update(gMainDisplay);
     } else {
         Engine_GetSound();
@@ -457,14 +448,14 @@ initialize:
         if (var_r31 == 1) {
             Task_Resume((void *)gRootTask);
         }
-        DiscErrorScreen_SetMessage((u8 *)lbl_8031AF60, -1);
+        DiscErrorScreen_SetMessage((u8 *)gDiscErrorScreen, -1);
         Display_Update(gMainDisplay);
     }
     goto done;
 cleanup:
-    if (lbl_8031AF6C != 0) {
-        Task_Kill((void *)lbl_8031AF6C);
-        lbl_8031AF6C = 0;
+    if (gMainHomeMenuFiles != 0) {
+        Task_Kill((void *)gMainHomeMenuFiles);
+        gMainHomeMenuFiles = 0;
     }
     goto done;
 invalid:
@@ -475,20 +466,20 @@ done:
 #pragma opt_propagation reset
 
 
-char lbl_801688F8[12] = "main.cpp";
-char lbl_80168904[12] = "End of Game";
-StateTable8005E934 gMainStates = {
+char gMainFileName[12] = "main.cpp";
+char gEndOfGameText[12] = "End of Game";
+MainStateTable gMainStates = {
     { (void *)MainState_Boot, (void *)MainState_StartLoadingSign, (void *)MainState_LoadArchive, (void *)MainState_LoadHomeMenu, (void *)MainState_LoadModule, (void *)MainState_Run }
 };
-s32 lbl_8031A230 = 120;
-s32 lbl_8031A234 = 90;
+s32 gBootDiscErrorDelay = 120;
+s32 gBootResetDelay = 90;
 
-s32 lbl_8031AF78;
-StateFunc8005E934 gMainState;
-struct Obj8031AF70 *lbl_8031AF70;
-s32 lbl_8031AF6C;
-struct Obj8031AF68 *lbl_8031AF68;
-s32 lbl_8031AF64;
-s32 lbl_8031AF60;
+s32 gBootFrames;
+MainStateFunc gMainState;
+struct MainObject *gMainModuleThread;
+s32 gMainHomeMenuFiles;
+struct MainObject *gMainArchiveThread;
+s32 gBootScreenTask;
+s32 gDiscErrorScreen;
 s32 gRootTask;
 s32 gMainDisplay;
