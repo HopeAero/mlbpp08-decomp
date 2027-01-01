@@ -112,7 +112,7 @@ The first one lists the 57 paths. The second one writes a `.csv` for each, with 
 
 Checked with the disc: every curve has exactly the keys that its frames need, and no other `.pack` has a table like these.
 
-To change a path, write other numbers in its keys: the size stays the same. For a longer one, put the new curves at the end of the file and change their references and `frames`. Nobody has tried it in the game yet.
+To change a path, write other numbers in its keys: the size stays the same. For a longer one, put the new curves at the end of the file and change their references and `frames`. Not verified at run time.
 
 ## Between innings
 

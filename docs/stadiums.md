@@ -105,7 +105,7 @@ The sky and the lights count the innings in two tables that differ in one: in th
 
 In a stadium of its own it always goes the same way. In the others it starts anywhere, and may turn by one with each batter, but never more than two from where it began (`windStart`). The strength is from 0 to 3, and from 1 to 4 in Chicago (both) and San Francisco.
 
-Two things are so in the original, and someone may want to correct them in a mod:
+Two bugs of the original:
 
 - `Stadium_ChangeWind` draws a strength with different chances... and then another one on top, with all equal. During the match it works out a new strength, but keeps it only if it is out of the limits, so it never changes.
 - In the stadiums with a wind of their own, calm less one is 255 (it is a `u8`), and the limit makes it 3: the wind can go from nothing to the strongest at once.
@@ -154,7 +154,7 @@ Other things that move: the fountains of Kansas City, Denver and Anaheim between
 
 ### The left wall of Fenway
 
-Surface 22 is a flat piece that is not seen, 12.8 m high, half a metre in front of the left wall of Fenway: it tells that the ball hit the wall, and the announcer has a line for it. But it only counts for the code of Rangers Ballpark (`RangersBallpark_Build`), whose mesh has none. So in the original that line is never heard. It looks like a mistake with the stadium. To try it, `FenwayPark_Build` would do the same as the one of Texas, and its `_GetHomeRunShow` would return 2. Nobody has tried it yet.
+Surface 22 is a flat piece that is not seen, 12.8 m high, half a metre in front of the left wall of Fenway: it tells that the ball hit the wall, and the announcer has a line for it. But it only counts for the code of Rangers Ballpark (`RangersBallpark_Build`), whose mesh has none. In the original, therefore, the line is not played. To try it, `FenwayPark_Build` would do the same as the one of Texas, and its `_GetHomeRunShow` would return 2. Not verified at run time.
 
 ## A new stadium
 
