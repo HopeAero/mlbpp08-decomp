@@ -11,12 +11,14 @@ from pathlib import Path
 
 NEW_LINE = 0x1FFE
 END = 0xFFFF
+# the kanji come right after the signs: the game leaves out the empty rows of the table
+KANJI, SKIPPED = 0x2C2, 704
 # the letters that the game uses for these signs
 SIGNS = {0xA: '"', 0x26: "'", 0x1D: "-"}
 
 
 def decode(numbers):
-    """each number is a place in the table JIS X 0208: (row - 1) * 94 + (column - 1)"""
+    """each number is a place in the table JIS X 0208: (row - 1) * 94 + (column - 1), and 704 less for the kanji"""
     text = ""
     for n in numbers:
         if n == END:
@@ -31,7 +33,7 @@ def decode(numbers):
         if n in SIGNS:
             text += SIGNS[n]
             continue
-        row, column = divmod(n, 94)
+        row, column = divmod(n + SKIPPED if n >= KANJI else n, 94)
         try:
             letter = bytes((0xA1 + row, 0xA1 + column)).decode("euc_jp")
         except (UnicodeDecodeError, ValueError):
@@ -53,7 +55,8 @@ def encode(text):
             row, column = wide.encode("euc_jp")
         except (UnicodeEncodeError, ValueError):
             sys.exit(f"the game does not have the letter {letter}")
-        numbers.append((row - 0xA1) * 94 + column - 0xA1)
+        n = (row - 0xA1) * 94 + column - 0xA1
+        numbers.append(n - SKIPPED if n >= KANJI + SKIPPED else n)
     return numbers
 
 

@@ -203,7 +203,7 @@ The ball and the players do not touch the models, but a mesh of triangles (`Stad
 
 ## Texts
 
-The game does not use ASCII. Each letter is a `u16`: its place in the Japanese table JIS X 0208, `(row - 1) * 94 + (column - 1)`. For the latin letters that is ASCII + 0x9B.
+The game does not use ASCII. Each letter is a `u16`: its place in the Japanese table JIS X 0208, `(row - 1) * 94 + (column - 1)`. For the latin letters that is ASCII + 0x9B. The kanji begin at 0x2C2, and there the number is 704 less than in the table: the game leaves out its empty rows. All of them are still in the font, although only a few hidden texts use them ([curiosities](curiosities.md)).
 
 | Number | Letter | | Number | Letter |
 | --- | --- | --- | --- | --- |
@@ -220,7 +220,7 @@ python tools/game_text.py src/game/menu
 python tools/game_text.py "Home Run"
 ```
 
-The first one finds about a thousand texts in the whole of `src`, and knows only the latin letters. In the code, each text has what it says next to its numbers.
+The first one finds about a thousand texts in the whole of `src`; it looks only for latin letters. In the code, each text has what it says next to its numbers.
 
 The `.dat` files are **little-endian**, not as the others. All start with `DatHeader`: three letters, a version and how many there are. A text there is an `s32` with its number of letters and then the letters, with one more if the number is odd.
 

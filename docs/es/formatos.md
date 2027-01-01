@@ -203,7 +203,7 @@ La pelota y los jugadores no tocan los modelos, sino una malla de triángulos (`
 
 ## Textos
 
-El juego no usa ASCII. Cada letra es un `u16`: su sitio en la tabla japonesa JIS X 0208, `(fila - 1) * 94 + (columna - 1)`. Para las letras latinas eso es ASCII + 0x9B.
+El juego no usa ASCII. Cada letra es un `u16`: su sitio en la tabla japonesa JIS X 0208, `(fila - 1) * 94 + (columna - 1)`. Para las letras latinas eso es ASCII + 0x9B. Los kanji empiezan en 0x2C2, y ahí el número es 704 menos que en la tabla: el juego se salta sus filas vacías. Siguen todos en la fuente, aunque solo los usan unos pocos textos ocultos ([curiosidades](curiosidades.md)).
 
 | Número | Letra | | Número | Letra |
 | --- | --- | --- | --- | --- |
@@ -220,7 +220,7 @@ python tools/game_text.py src/game/menu
 python tools/game_text.py "Home Run"
 ```
 
-La primera orden encuentra unos mil textos en todo `src`, y solo conoce las letras latinas. En el código, cada texto lleva al lado de sus números lo que dice.
+La primera orden encuentra unos mil textos en todo `src`, y solo busca letras latinas. En el código, cada texto lleva al lado de sus números lo que dice.
 
 Los archivos `.dat` son **little-endian**, al revés que los demás. Todos empiezan por `DatHeader`: tres letras, una versión y cuántos hay. Un texto es ahí un `s32` con su número de letras y después las letras, con una de más si el número es impar.
 
