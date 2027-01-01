@@ -8,9 +8,7 @@
 #include "game/menu/controller_notice.h"
 #include "game/roster/player_pack.h"
 /* Packs this screen loads (0 ends the list). */
-const u32 packs_2A1114[12] = { FILE_env_common, FILE_env_menu_common, FILE_env_camp, FILE_env_order_common,
-    FILE_env_ability_chr, FILE_env_ability_block, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag,
-    FILE_env_ability_plate, FILE_env_special_ability, 0x0 };
+extern const u32 packs_2A1114[12];
 extern MSortState I296;
 #define MS_I (I296.i)
 #define MS_J (I296.j)

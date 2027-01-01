@@ -425,15 +425,6 @@ static inline void Obj758954_SetupSide(Obj758954 *self, u32 i) {
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-static void *s_75AEF4_bg[3];
-static void *s_75AEF4_overlay[3];
-static void *s_75AEF4_tabs[3];
-static void *s_75AEF4_cols[4];
-static s32 s_75AEF4_colPos[2][4];
-static s32 s_75AEF4_header[2][6];
-static s32 s_75AEF4_listPos[2][2];
-static s32 s_75AEF4_sideCursor[2][4];
-static s32 s_75AEF4_rowPos[2][2];
 #pragma cplusplus on
 #pragma fp_contract off
 

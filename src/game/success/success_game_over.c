@@ -39,7 +39,6 @@ void TableSlide_SetPart(void *, s32, s32);
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 typedef struct E14D28 { s32 w[12]; } E14D28;
-extern E14D28 lbl_1_rodata_14D28[];
 #pragma cplusplus on
 struct CObj1BA8B4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
 #pragma cplusplus reset
@@ -285,7 +284,7 @@ void ScrollBar_Build(void *arg0);
 
 typedef struct { s32 x, y, w, h; } BarRect14D28;
 /* pieces of the scroll bar image: [vertical, horizontal][first end, middle, last end] */
-static const BarRect14D28 barRects14D28[2][3] = {
+const BarRect14D28 lbl_1_rodata_14D28[2][3] = {
     { { 114, 0, 14, 20 }, { 114, 20, 14, 2 }, { 114, 22, 14, 20 } },
     { { 0, 50, 20, 14 }, { 20, 50, 2, 14 }, { 22, 50, 20, 14 } },
 };
@@ -328,9 +327,9 @@ void *ScrollBar_Create(void *arg0, f32 k, void *font, void *n, void *page, void 
     p->pal[0] = 0;
     p->pal[1] = 0;
     if (dir == 0) {
-        p->h = len - (lbl_1_rodata_14D28[dir].w[3] + lbl_1_rodata_14D28[dir].w[11]);
+        p->h = len - (((const E14D28 *)lbl_1_rodata_14D28)[dir].w[3] + ((const E14D28 *)lbl_1_rodata_14D28)[dir].w[11]);
     } else {
-        p->h = len - (lbl_1_rodata_14D28[dir].w[2] + lbl_1_rodata_14D28[dir].w[10]);
+        p->h = len - (((const E14D28 *)lbl_1_rodata_14D28)[dir].w[2] + ((const E14D28 *)lbl_1_rodata_14D28)[dir].w[10]);
     }
     i = p->cur;
     if (p->n == 0) {
@@ -522,10 +521,10 @@ void ScrollBar_SetLength(u8 *arg0, s32 arg1) {
     }
     if (*(s32 *)(arg0 + 0x4C) == 0) {
         s32 i = *(s32 *)(arg0 + 0x4C);
-        *(s32 *)(arg0 + 0x48) = arg1 - (lbl_1_rodata_14D28[i].w[3] + lbl_1_rodata_14D28[i].w[11]);
+        *(s32 *)(arg0 + 0x48) = arg1 - (((const E14D28 *)lbl_1_rodata_14D28)[i].w[3] + ((const E14D28 *)lbl_1_rodata_14D28)[i].w[11]);
     } else {
         s32 i = *(s32 *)(arg0 + 0x4C);
-        *(s32 *)(arg0 + 0x48) = arg1 - (lbl_1_rodata_14D28[i].w[2] + lbl_1_rodata_14D28[i].w[10]);
+        *(s32 *)(arg0 + 0x48) = arg1 - (((const E14D28 *)lbl_1_rodata_14D28)[i].w[2] + ((const E14D28 *)lbl_1_rodata_14D28)[i].w[10]);
     }
     if (*(s32 *)(arg0 + 0x48) <= 0) {
         *(s32 *)(arg0 + 0x48) = 1;
@@ -654,34 +653,34 @@ s32 ScrollBar_Resize(void *arg0, s32 dir) {
 
     p->visible = p->count > p->page;
     for (i = 0; i < 3; i++) {
-        s16 x = barRects14D28[dir][i].x;
-        s16 y = barRects14D28[dir][i].y;
-        Surf_SetQuadUv(p->bar, i, x, y, x + barRects14D28[dir][i].w, y + barRects14D28[dir][i].h);
+        s16 x = lbl_1_rodata_14D28[dir][i].x;
+        s16 y = lbl_1_rodata_14D28[dir][i].y;
+        Surf_SetQuadUv(p->bar, i, x, y, x + lbl_1_rodata_14D28[dir][i].w, y + lbl_1_rodata_14D28[dir][i].h);
     }
     if (dir == 0) {
         s16 width;
         s16 end;
-        top = barRects14D28[dir][0].h;
-        Surf_SetQuadRect(p->bar, 0, 0, 0, barRects14D28[dir][0].w, top);
-        width = barRects14D28[dir][1].w;
+        top = lbl_1_rodata_14D28[dir][0].h;
+        Surf_SetQuadRect(p->bar, 0, 0, 0, lbl_1_rodata_14D28[dir][0].w, top);
+        width = lbl_1_rodata_14D28[dir][1].w;
         bottom = top + p->length;
         if (bottom <= 0) {
             bottom = 1;
         }
         Surf_SetQuadRect(p->bar, 1, 0, top, width, bottom);
-        end = bottom + barRects14D28[dir][2].h;
-        Surf_SetQuadRect(p->bar, 2, 0, bottom, barRects14D28[dir][2].w, end);
+        end = bottom + lbl_1_rodata_14D28[dir][2].h;
+        Surf_SetQuadRect(p->bar, 2, 0, bottom, lbl_1_rodata_14D28[dir][2].w, end);
     } else if (dir == 1) {
         s16 height;
-        left = barRects14D28[dir][0].w;
-        Surf_SetQuadRect(p->bar, 0, 0, 0, left, barRects14D28[dir][0].h);
+        left = lbl_1_rodata_14D28[dir][0].w;
+        Surf_SetQuadRect(p->bar, 0, 0, 0, left, lbl_1_rodata_14D28[dir][0].h);
         right = left + p->length;
-        height = barRects14D28[dir][1].h;
+        height = lbl_1_rodata_14D28[dir][1].h;
         if (right <= 0) {
             right = 1;
         }
         Surf_SetQuadRect(p->bar, 1, left, 0, right, height);
-        Surf_SetQuadRect(p->bar, 2, right, 0, right + barRects14D28[dir][2].w, barRects14D28[dir][2].h);
+        Surf_SetQuadRect(p->bar, 2, right, 0, right + lbl_1_rodata_14D28[dir][2].w, lbl_1_rodata_14D28[dir][2].h);
     }
 
     {
@@ -700,21 +699,21 @@ s32 ScrollBar_Resize(void *arg0, s32 dir) {
         ratio = 1.0f;
     }
     if (dir == 0) {
-        s16 y0 = barRects14D28[dir][0].h;
+        s16 y0 = lbl_1_rodata_14D28[dir][0].h;
         s16 x1 = lbl_1_rodata_14D88[dir].w + 5;
         s16 y1 = y0 + (s32)((f32)p->length * ratio);
         if (y1 - y0 <= 3) {
-            y1 = barRects14D28[dir][0].h + 3;
+            y1 = lbl_1_rodata_14D28[dir][0].h + 3;
         }
         Surf_SetQuadRect(p->knob, 0, 5, y0, x1, y1);
         ((void (*)(void *, f32))Pane_SetX)(p->knobWindow, 0.0f);
         ((void (*)(void *, f32))Pane_SetY)(p->knobWindow, p->visible != 0 ? p->pos : 0.0f);
     } else if (dir == 1) {
-        s16 x0 = barRects14D28[dir][0].w;
+        s16 x0 = lbl_1_rodata_14D28[dir][0].w;
         s16 x1 = x0 + (s32)((f32)p->length * ratio);
         s16 y1 = lbl_1_rodata_14D88[dir].h + 5;
         if (x1 - x0 <= 3) {
-            x1 = barRects14D28[dir][0].w + 3;
+            x1 = lbl_1_rodata_14D28[dir][0].w + 3;
         }
         Surf_SetQuadRect(p->knob, 0, x0, 5, x1, y1);
         ((void (*)(void *, f32))Pane_SetX)(p->knobWindow, p->visible != 0 ? p->pos : 0.0f);

@@ -223,6 +223,8 @@ extern "C" {
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec46A68;
 extern "C" {
 }
+
+const s32 lbl_1_rodata_2EC0[6] = { 0x1F, 0x687, 0xBDD, 0x929, 0x93B, 0x219 };
 #define VEC46 ((f32 *(*)(Vec46A68 *, f32, f32, f32))(Math_SetVec4))
 
 #pragma cplusplus reset
@@ -239,11 +241,10 @@ extern void *lbl_1_data_4430[];
 
 #pragma scheduling reset
 
-extern u8 lbl_1_rodata_2EC0[68];
 
 /* Asks for the files of the Team Mark screen. */
 void TeamMarkMenu_LoadFiles(void *arg0) {
-    Scene_SetFiles(Scene_GetManager(), lbl_1_rodata_2EC0, 1);
+    Scene_SetFiles(Scene_GetManager(), ((u8 *)lbl_1_rodata_2EC0), 1);
     Screen_SetState(arg0, 2);
 }
 
@@ -434,7 +435,6 @@ void TeamMarkMenu_BuildPanels(u8 *);
 void *Input_GetButtonPicture(s32, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 }
-static const s32 list0_47CAC[6] = { 0x1F, 0x687, 0xBDD, 0x929, 0x93B, 0x219 };
 const s32 lbl_1_rodata_2ED8[24] = { 0x158, 0x159, 0x15A, 0x15B, 0x15C, 0x15D, 0x15E, 0x15F, 0x160, 0x161, 0x162, 0x163, 0x164, 0x165, 0x166, 0x167, 0x168, 0x169, 0x16A, 0x16B, 0x16C, 0x16D, 0x16E, 0x16F };
 const s32 lbl_1_rodata_2F38[15] = { 0xF05, 0xF06, 0xF07, 0xF08, 0xF09, 0xF0A, 0xF0B, 0xF0C, 0xF0D, 0xF0E, 0xF0F, 0xF10, 0xF11, 0xF12, 0 };
 const u8 lbl_1_rodata_2F74[0x26] = {
@@ -728,7 +728,7 @@ u8 TeamMarkMenu_GetMarkAtCursor(void *arg0) {
 /* Creates the three panels of the Team Mark screen. */
 extern "C" void TeamMarkMenu_BuildPanels(u8 *arg0) {
     f32 v[2] __attribute__((aligned(16)));
-    u8 *c = lbl_1_rodata_2EC0;
+    u8 *c = ((u8 *)lbl_1_rodata_2EC0);
     s32 base = Screen_GetLayer(arg0, 5);
     Math_ClearVec4(v);
     Layout_LoadPoint(v, FILE_env_arrange_original_team, 0x40073680);

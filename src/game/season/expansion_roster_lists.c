@@ -60,11 +60,6 @@ typedef struct ExpansionPositionList {
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
 
-/* One tab of option values (2 columns x 9 rows), copied as a whole. */
-/* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
-extern s32 lbl_1_data_158288[4][17];
-/* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-#define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
 static inline int fn670C34_v3C(void *o) { return ((VObj670C34 *)o)->vf3C(); }
 static inline int fn670C34_v4C(void *o) { return ((VObj670C34 *)o)->vf4C(); }
@@ -83,8 +78,6 @@ typedef struct Obj685244 {
 } Obj685244;
 extern s32 lbl_1_bss_22958[29];
 extern void *lbl_1_data_15E0B4[];
-/* lbl_1_data_15DF18 is six variables: start scale, end scale and frames of two animations */
-extern f32 lbl_1_data_15DF18_00;
 extern u32 PlayerTable_GetMainPosition(u16);
 extern u32 PlayerTable_GetBattingSide(u16);
 extern u32 PlayerTable_GetThrowingHand(u16);
@@ -96,18 +89,10 @@ u8 *ExpansionPositionList_GetAt(void *, int);
 void ExpansionPositionList_SwapAt(void *, int, int);
 void ExpansionPositionList_CopyEntry(void *, void *);
 
-#pragma cplusplus on
-typedef void (Obj6813::*Obj6813Fn)();
-#pragma cplusplus reset
 typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 
 void *Season_GetUserTeam(void);
 /* What DraftScoutingText_EvaluatePlayer finds out about a player's abilities. */
-
-#define N_COLOR(n) (*(s32 *)((n) + 0x148))
-#define N_PAR(n) (*(u8 **)((n) + 0x14C))
-#define N_L(n) (*(u8 **)((n) + 0x150))
-#define N_R(n) (*(u8 **)((n) + 0x154))
 
 #pragma cplusplus on
 static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
@@ -141,11 +126,6 @@ _1_649724(void *, Unk54CB10);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-typedef void (Obj64A8B8::*Obj64A8B8Fn)();
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
@@ -224,8 +204,6 @@ typedef void (Obj64A8B8::*Obj64A8B8Fn)();
 #pragma function_align 4
 
 #pragma function_align reset
-
-extern s32 lbl_1_data_158288[4][17];
 
 #pragma push
 #pragma dont_inline on
@@ -531,11 +509,6 @@ struct S6595D0 { u8 b[16]; } __attribute__((aligned(16)));
 
 #pragma dont_inline on
 
-#pragma cplusplus on
-typedef void (Obj65FC00::*Obj65FC00Fn)();
-
-#pragma cplusplus reset
-
 #pragma inline_depth(8)
 #pragma cplusplus on
 static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
@@ -752,11 +725,6 @@ extern "C" {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-#define DEL_66AECC(p) if (p) { delete p; p = 0; }
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 
 #pragma cplusplus on
 
@@ -941,8 +909,6 @@ void* Season_GetUserTeam(void);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
-#define FN676860_ARG2 s32
 
 #pragma dont_inline on
 
@@ -1274,36 +1240,36 @@ extern "C" void SeasonExpansionRoster_FillCountries(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern u8 lbl_1_data_15E000[];
-void ExpansionGradeList_Add(void *arg0, void *arg1);
 void ExpansionCountryList_Add(void) {
     ExpansionCountryList_Append();
 }
 
-void SeasonExpansionRoster_FillGrades(void *arg0) {
-    u8 *p = lbl_1_data_15E000;
+#pragma cplusplus on
+extern "C" void ExpansionGradeList_Add(void);
+extern "C" void SeasonExpansionRoster_FillGrades(void *arg0) {
     s32 n;
     s32 j;
     s32 i;
     n = Random_GetBelow(2);
     i = 0;
     for (j = 0; j < n; j++) {
-        ExpansionGradeList_Add(arg0, p + 0x28);
+        ((AddKind)ExpansionGradeList_Add)(arg0, 4);
         i++;
     }
     {
         s32 k;
         n = Random_GetRange(0xD, 0x11);
         for (k = 0; k < n; k++) {
-            ExpansionGradeList_Add(arg0, p + 0x2C);
+            ((AddKind)ExpansionGradeList_Add)(arg0, 3);
             i++;
         }
     }
     while (i < 0x28) {
-        ExpansionGradeList_Add(arg0, p + 0x30);
+        ((AddKind)ExpansionGradeList_Add)(arg0, 2);
         i++;
     }
 }
+#pragma cplusplus reset
 
 void ExpansionGradeList_Add();
 void ExpansionGradeList_Add() {
@@ -1969,7 +1935,6 @@ u8 Growth_GetChosenTrait(u8 *arg0) { return *(u8 *)(arg0 + 0x3E); }
 
 int Growth_HasChosenTrait(u8 *arg0) { return arg0[0x3E] < 0x21; }
 
-s32 lbl_1_data_15E028[3] = { 4, 3, 2 };
 void *lbl_1_data_15E034[3] = { 0, 0, (void *)ExpansionPositionList_Destroy };
 void *lbl_1_data_15E040[3] = { 0, 0, (void *)ExpansionGradeList_Destroy };
 void *lbl_1_data_15E04C[3] = { 0, 0, (void *)ExpansionCountryList_Destroy };

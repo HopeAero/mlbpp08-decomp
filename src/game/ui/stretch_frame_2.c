@@ -710,7 +710,6 @@ typedef struct Bss73F0 {
 } Bss73F0;
 extern void *lbl_1_bss_73F0;
 extern s32 lbl_1_bss_73F8;
-extern u8 lbl_1_data_8998[][0x30];
 
 
 #pragma cplusplus on
@@ -826,24 +825,25 @@ void StretchFrame_RemoveUser(void) {
         }
     }
 }
-#pragma use_lmw_stmw on
-#pragma dont_inline off
-#pragma inline_depth(8)
-typedef struct E73A24 { s32 a; u16 b; u16 c; u32 ids[9]; s32 group; } E73A24;
-typedef struct P73A24 { s32 a; s32 b; } P73A24;
-typedef struct I73A24 { u8 count; s32 idx[4]; } I73A24;
-typedef struct G73A24 { u8 count; s32 idx[2]; } G73A24;
 
-static E73A24 entries73A24[4] = {
+typedef struct E73A24 { s32 a; u16 b; u16 c; u32 ids[9]; s32 group; } E73A24;
+E73A24 lbl_1_data_8998[4] = {
     { 0x1F, 5, 5, { 0x40086A1C, 0x40086A64, 0x40086AAC, 0x40086AF4, 0x40086B3C, 0x40086B84, 0x40086BCC, 0x40086C14, 0x40086C5C }, 0 },
     { 0x1F, 5, 5, { 0x40086CE8, 0x40086D30, 0x40086D78, 0x40086DC0, 0x40086E08, 0x40086E50, 0x40086E98, 0x40086EE0, 0x40086F28 }, 0 },
     { 0x1F, 5, 5, { 0x40086FB4, 0x40086FFC, 0x40087044, 0x4008708C, 0x400870D4, 0x4008711C, 0x40087164, 0x400871AC, 0x400871F4 }, 0 },
     { 0x1F, 5, 5, { 0x40087D38, 0x40087D80, 0x40087DC8, 0x40087E10, 0x40087E58, 0x40087EA0, 0x40087EE8, 0x40087F30, 0x40087F78 }, 0 },
 };
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma inline_depth(8)
+typedef struct P73A24 { s32 a; s32 b; } P73A24;
+typedef struct I73A24 { u8 count; s32 idx[4]; } I73A24;
+typedef struct G73A24 { u8 count; s32 idx[2]; } G73A24;
+
 static P73A24 pairs73A24[3] = { { FILE_env_common, 0x40087B40 }, { FILE_env_common, 0x40088860 }, { FILE_env_common, 0x400888A0 } };
 static I73A24 items73A24[2] = { { 2, { 1, 0, 0, 0 } }, { 2, { 2, 0, 0, 0 } } };
 static G73A24 groups73A24[1] = { { 2, { 0, 1 } } };
-static inline E73A24 *entry73A24(u32 id) { return id <= 3 ? &entries73A24[id] : 0; }
+static inline E73A24 *entry73A24(u32 id) { return id <= 3 ? &lbl_1_data_8998[id] : 0; }
 static inline P73A24 *pair73A24(u32 id) { P73A24 *p = 0; if (id <= 2) p = &pairs73A24[id]; return p; }
 static inline I73A24 *item73A24(u32 id) { return id <= 1 ? &items73A24[id] : 0; }
 static inline G73A24 *group73A24(s32 id) { return id == 0 ? &groups73A24[id] : 0; }
@@ -886,7 +886,7 @@ void StretchFrame_LoadColors(s32 id) {
 /* Gives the description of a kind of frame: its nine pieces and its margins. */
 u8 *StretchFrame_GetKindInfo(u32 arg0) {
     if (arg0 <= 3) {
-        return lbl_1_data_8998[arg0];
+        return ((u8 (*)[0x30])lbl_1_data_8998)[arg0];
     }
     return 0;
 }

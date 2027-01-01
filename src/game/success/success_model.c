@@ -2540,18 +2540,18 @@ extern "C" void SuccessEndMenu_DestroyParts(void *arg0) {
 #pragma cplusplus on
 #pragma opt_common_subs off
 
-const s32 lbl_1_rodata_17B50[2] = { 0, 0 };
-const s32 lbl_1_rodata_17B58[3] = { FILE_ScsEndMenu, FILE_env_team_logo, 0 };
-const u8 lbl_1_rodata_17B64[12] = { 0, 3, 2, 4, 2, 0, 0, 0, 0, 0, 0, 0 };
-const u8 lbl_1_rodata_17B70[44] = { /* View your abilities. */
+extern "C" const s32 lbl_1_rodata_17B50[2] = { 0, 0 };
+extern "C" const s32 lbl_1_rodata_17B58[3] = { FILE_ScsEndMenu, FILE_env_team_logo, 0 };
+extern "C" const u8 lbl_1_rodata_17B64[12] = { 0, 3, 2, 4, 2, 0, 0, 0, 0, 0, 0, 0 };
+extern "C" const u8 lbl_1_rodata_17B70[44] = { /* View your abilities. */
     0, 241, 1, 4, 1, 0, 1, 18, 0, 0, 1, 20, 1, 10, 1, 16, 1, 13, 0, 0, 0, 252, 0, 253, 1, 4, 1, 7, 1, 4, 1, 15, 1,
     4, 1, 0, 1, 14, 0, 4, 255, 255, 0, 0
 };
-const u8 lbl_1_rodata_17B9C[62] = { /* Use points to raise abilities. */
+extern "C" const u8 lbl_1_rodata_17B9C[62] = { /* Use points to raise abilities. */
     0, 240, 1, 14, 1, 0, 0, 0, 1, 11, 1, 10, 1, 4, 1, 9, 1, 15, 1, 14, 0, 0, 1, 15, 1, 10, 0, 0, 1, 13, 0, 252, 1,
     4, 1, 14, 1, 0, 0, 0, 0, 252, 0, 253, 1, 4, 1, 7, 1, 4, 1, 15, 1, 4, 1, 0, 1, 14, 0, 4, 255, 255
 };
-const u8 lbl_1_rodata_17BDC[46] = { /* Purchase useful items. */
+extern "C" const u8 lbl_1_rodata_17BDC[46] = { /* Purchase useful items. */
     0, 235, 1, 16, 1, 13, 0, 254, 1, 3, 0, 252, 1, 14, 1, 0, 0, 0, 1, 16, 1, 14, 1, 0, 1, 1, 1, 16, 1, 7, 0, 0, 1,
     4, 1, 15, 1, 0, 1, 8, 1, 14, 0, 4, 255, 255
 };

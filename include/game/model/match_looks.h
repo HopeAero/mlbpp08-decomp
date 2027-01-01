@@ -14,13 +14,6 @@ s32 MatchLooks_IsAllDone(void *);
 void MatchLooks_StartForScene(void *, s32, s32, s32, s32);
 s32 MatchLooks_IsSceneDone(void *);
 s32 MatchLooks_IsMatchEndDone(void *);
-void *ModelDetail_Create(void *);
-void ModelDetail_SetCamera(void *, s32);
-void fn_1_156788(void);
-void fn_1_15678C(void);
-void ModelDetail_UpdateAll(u8 *);
-void *ModelDetail_Destroy(void *, s32);
-void ModelDetail_RunStep(void *);
 
 #ifdef __cplusplus
 }

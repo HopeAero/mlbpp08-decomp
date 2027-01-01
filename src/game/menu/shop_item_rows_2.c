@@ -232,7 +232,7 @@ extern "C" void NumberText_SetAlign(void *, s32);
 #pragma dont_inline off
 static inline void Show6D9854(void *o, s32 x) { ((V6D9854 *)o)->v10(x); }
 #pragma cplusplus reset
-extern s32 lbl_1_data_164028[2];
+extern s32 lbl_1_data_164028;
 extern s32 lbl_1_data_16402C;
 void Screen_AttachNode();   
 #pragma pool_data off
@@ -257,7 +257,7 @@ void ShopItemRow_Build(u8 *self) {
     Pane_SetRoot(self + 0x300, 0);
     Screen_AttachNode(self + 0x3E0, self + 0x300);
     Pane_SetRoot(self + 0x3E0, 0);
-    Picture_Load(self + 0x3E0, FILE_env_shop, (*(s32 *)lbl_1_data_164028));
+    Picture_Load(self + 0x3E0, FILE_env_shop, lbl_1_data_164028);
     p = Layout_GetPlace(FILE_env_shop, 0x4011B2B0);
     ((s32 (*)(s32, f32, f32))Pane_SetPosXY)((s32)(self + 0x3E0), p[0], p[1]);
     ((ShopItemRow *)self)->unk4E0 = (NumberText_Create)(self + 0x300, 2, 0x10);
@@ -280,7 +280,8 @@ static inline void A6D9AD8(void *p, s32 a) { ((V6D9AD8 *)p)->v10(a); }
 #pragma cplusplus reset
 void *ShopItem_Get();
 s32 lbl_1_data_164008[8] = { 0x40001660, 0x400016F0, 0x400016A8, 0x40001780, 0x40001738, 0x40001858, 0x400017C8, 0x40001810 };
-s32 lbl_1_data_164028[2] = { 0x4011BCD8, 0x4011B2B8 };
+s32 lbl_1_data_164028 = 0x4011BCD8;
+s32 lbl_1_data_16402C = 0x4011B2B8;
 static s32 t28_6D9[10] = { 0x400851BC, 0x400851B4, 0x400851C4, 0x400851F4, 0x400851F4, 0x400851BC, 0x400851CC, 0x400851D4, 0x400851E4, 0x400851C4 };
 static s32 t50_6D9[10] = { 0x400851B8, 0x400851B0, 0x400851C0, 0x400851F0, 0x400851F0, 0x400851B8, 0x400851C8, 0x400851D0, 0x400851E0, 0x400851C0 };
 static s32 t78_6D9[10] = { 0x40089D14, 0x40089D5C, 0x40089DA4, 0x40089DEC, 0x40089E34, 0x40089E7C, 0x40089EC4, 0x40089F0C, 0x40089F54, 0x40089F9C };

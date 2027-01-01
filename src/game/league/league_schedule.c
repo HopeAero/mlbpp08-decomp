@@ -62,8 +62,8 @@ extern void League_SetStandingsEntry(s32, s32, s32);
 
 /* Index of the first of the four records whose counter has run out, or -1. */
 
-extern s32 lbl_1_data_12C420[8];
-extern u8 lbl_1_data_12C428[48];
+extern s32 lbl_1_data_12C420[2];
+extern s32 lbl_1_data_12C428[6];
 extern void LeagueScheduleMenu_ShowDay(void *, s32);
 extern void LeagueScheduleMenu_RefreshArrows(void *);
 extern void Pane_SetPos(void *, void *);
@@ -956,7 +956,8 @@ s32 LeagueScheduleMenu_IsSliding(void *);
 #pragma dont_inline on
 #pragma ppc_iro_level 1
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec3A9984;
-s32 lbl_1_data_12C420[8] = { 0x40022c84, 0x40000640, 0x40000924, 0x40000928, 0x40022c3c, 0x40022bf4, 0x40000920, 0x4000092c };
+s32 lbl_1_data_12C420[2] = { 0x40022c84, 0x40000640 };
+s32 lbl_1_data_12C428[6] = { 0x40000924, 0x40000928, 0x40022c3c, 0x40022bf4, 0x40000920, 0x4000092c };
 static s32 p20 = 0x40000954;
 static s32 p24 = 0x40000958;
 static s32 p28 = 0x40000490;

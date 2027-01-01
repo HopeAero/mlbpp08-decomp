@@ -22,11 +22,6 @@ s32 MatchLooks_IsMatchEndDone(void *);
 s32 MatchLooks_IsSceneDone(void *);
 void MatchLooks_StartAll(void *);
 void MatchLooks_StartForScene(void *, s32, s32, s32, s32);
-void *ModelDetail_Create(void *);
-void ModelDetail_SetCamera(void *, s32);
-void ModelDetail_UpdateAll(u8 *);
-void fn_1_156788(void);
-void fn_1_15678C(void);
 #ifdef __cplusplus
 }
 #endif
@@ -65,8 +60,6 @@ static inline void advance115034(S115034 *p) {
         p->count[i] = 0;
     }
 }
-extern u8 lbl_1_data_24B60[];
-extern s32 gModelDetail;
 extern void *ModelFiles_IsPlayerUniformReady(void *, s32, s32);
 
 typedef struct { u8 pad0[0x30]; s32 owner; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
@@ -77,11 +70,6 @@ typedef struct SeqStepSt { SeqOwnerStFn fn; s32 unkC; } SeqStepSt;
 static inline void SeqStepSt_call(void *owner, SeqStepSt *step) { (((SeqOwnerSt *)owner)->*(step->fn))(); }
 static inline void SeqStepSt_init(SeqStepSt *step, const SeqOwnerStFn &fn) { step->fn = fn; }
 #pragma cplusplus reset
-extern V3_11AA64 lbl_1_data_24B04;
-extern V3_11AA64 lbl_1_data_24B10;
-extern Pair_11AA64 lbl_1_data_24B28;
-extern s8 lbl_1_bss_83A4;
-typedef struct { u8 pad0[0x50]; s32 owner; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk15666C;
 static inline void Unk11AA64_run(Unk11AA64 *arg0, void *arg1, s32 arg2) {
     void *fn;
     s32 v;
@@ -189,79 +177,6 @@ void MatchLooks_WaitMatchEndUniform(SeqHost *);
 void fn_1_156454(void);
 }
 #pragma cplusplus reset
-#pragma dont_reuse_strings on
-V3_11AA64 lbl_1_data_23D38 = STEP(fn_1_14E228), s_14E0AC_step1 = STEP(MatchLooks_LoadAll), s_14E0AC_step2 = STEP(MatchLooks_LoadForScene);
-static V3_11AA64 s_14E0AC_step3 = STEP(MatchLooks_LoadCelebration), s_14E0AC_step4 = STEP(MatchLooks_LoadMatchEnd);
-static Step23D38 s_14E0AC_room[5] = {
-    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
-};
-static V3_11AA64 s_14E0AC_own0 = STEP(fn_1_14E228), s_14E0AC_own1 = STEP(MatchLooks_LoadAll), s_14E0AC_own2 = STEP(MatchLooks_LoadForScene);
-static V3_11AA64 s_14E0AC_own3 = STEP(MatchLooks_LoadCelebration), s_14E0AC_own4 = STEP(MatchLooks_LoadMatchEnd);
-static Step23D38 s_14E22C_steps[22] = {
-    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
-    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
-    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
-};
-static V3_11AA64 s_14E22C_step0 = STEP(MatchLooks_AllBegin), s_14E22C_step1 = STEP(MatchLooks_BeginForms), s_14E22C_step2 = STEP(MatchLooks_LoadBattingForm);
-static V3_11AA64 s_14E22C_step3 = STEP(MatchLooks_WaitBattingForm), s_14E22C_step4 = STEP(MatchLooks_LoadPitchingForm), s_14E22C_step5 = STEP(MatchLooks_WaitPitchingForm);
-static V3_11AA64 s_14E22C_step6 = STEP(MatchLooks_EndForms), s_14E22C_step7 = STEP(MatchLooks_BeginFaces), s_14E22C_step8 = STEP(MatchLooks_LoadAwayFace);
-static V3_11AA64 s_14E22C_step9 = STEP(MatchLooks_WaitAwayFace), s_14E22C_step10 = STEP(MatchLooks_LoadHomeFace), s_14E22C_step11 = STEP(MatchLooks_WaitHomeFace);
-static V3_11AA64 s_14E22C_step12 = STEP(MatchLooks_LoadCrewFace), s_14E22C_step13 = STEP(MatchLooks_WaitCrewFace), s_14E22C_step14 = STEP(MatchLooks_LoadAwayUniform);
-static V3_11AA64 s_14E22C_step15 = STEP(MatchLooks_WaitAwayUniform), s_14E22C_step16 = STEP(MatchLooks_LoadHomeUniform), s_14E22C_step17 = STEP(MatchLooks_WaitHomeUniform);
-static V3_11AA64 s_14E22C_step18 = STEP(MatchLooks_LoadCrewUniform), s_14E22C_step19 = STEP(MatchLooks_WaitCrewUniform), s_14E22C_step20 = STEP(MatchLooks_AllEnd);
-static V3_11AA64 s_14E22C_step21 = STEP(fn_1_15165C);
-
-extern void* MatchLooks_Destroy(void* arg0, int arg1);
-extern void MatchLooks_RunJob(Unk153C98 *arg0);
-extern void fn_1_14E224(void);
-static Step23D38 s_152B48_steps[30] = {
-    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
-    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
-    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
-    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
-};
-static V3_11AA64 s_152B48_step0 = STEP(MatchLooks_SceneBegin), s_152B48_step1 = STEP(MatchLooks_BeginFaces), s_152B48_step2 = STEP(MatchLooks_LoadAwayFace);
-static V3_11AA64 s_152B48_step3 = STEP(MatchLooks_WaitAwayFace), s_152B48_step4 = STEP(MatchLooks_LoadHomeFace), s_152B48_step5 = STEP(MatchLooks_WaitHomeFace);
-static V3_11AA64 s_152B48_step6 = STEP(MatchLooks_LoadCrewFace), s_152B48_step7 = STEP(MatchLooks_WaitCrewFace), s_152B48_step8 = STEP(MatchLooks_LoadAwayUniform);
-static V3_11AA64 s_152B48_step9 = STEP(MatchLooks_WaitAwayUniform), s_152B48_step10 = STEP(MatchLooks_LoadHomeUniform), s_152B48_step11 = STEP(MatchLooks_WaitHomeUniform);
-static V3_11AA64 s_152B48_step12 = STEP(MatchLooks_LoadCrewUniform), s_152B48_step13 = STEP(MatchLooks_WaitCrewUniform), s_152B48_step14 = STEP(MatchLooks_AllEnd);
-static V3_11AA64 s_152B48_step15 = STEP(MatchLooks_LoadSceneFace), s_152B48_step16 = STEP(MatchLooks_WaitSceneFace), s_152B48_step17 = STEP(MatchLooks_LoadSceneUniform);
-static V3_11AA64 s_152B48_step18 = STEP(MatchLooks_WaitSceneUniform), s_152B48_step19 = STEP(MatchLooks_ExtraBegin), s_152B48_step20 = STEP(MatchLooks_LoadExtraAwayFace);
-static V3_11AA64 s_152B48_step21 = STEP(MatchLooks_WaitExtraAwayFace), s_152B48_step22 = STEP(MatchLooks_LoadExtraHomeFace), s_152B48_step23 = STEP(MatchLooks_WaitExtraHomeFace);
-static V3_11AA64 s_152B48_step24 = STEP(MatchLooks_LoadExtraAwayUniform), s_152B48_step25 = STEP(MatchLooks_WaitExtraAwayUniform), s_152B48_step26 = STEP(MatchLooks_LoadExtraHomeUniform);
-static V3_11AA64 s_152B48_step27 = STEP(MatchLooks_WaitExtraHomeUniform), s_152B48_step28 = STEP(MatchLooks_ExtraEnd), s_152B48_step29 = STEP(fn_1_153C94);
-
-static Step23D38 s_153C98_steps[34] = {
-    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
-    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
-    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
-    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
-    STEP_ROOM, STEP_ROOM,
-};
-static V3_11AA64 s_153C98_step0 = STEP(MatchLooks_CelebrationBegin), s_153C98_step1 = STEP(MatchLooks_BeginFaces), s_153C98_step2 = STEP(MatchLooks_LoadAwayFace);
-static V3_11AA64 s_153C98_step3 = STEP(MatchLooks_WaitAwayFace), s_153C98_step4 = STEP(MatchLooks_LoadHomeFace), s_153C98_step5 = STEP(MatchLooks_WaitHomeFace);
-static V3_11AA64 s_153C98_step6 = STEP(MatchLooks_LoadCrewFace), s_153C98_step7 = STEP(MatchLooks_WaitCrewFace), s_153C98_step8 = STEP(MatchLooks_LoadAwayUniform);
-static V3_11AA64 s_153C98_step9 = STEP(MatchLooks_WaitAwayUniform), s_153C98_step10 = STEP(MatchLooks_LoadHomeUniform), s_153C98_step11 = STEP(MatchLooks_WaitHomeUniform);
-static V3_11AA64 s_153C98_step12 = STEP(MatchLooks_LoadCrewUniform), s_153C98_step13 = STEP(MatchLooks_WaitCrewUniform), s_153C98_step14 = STEP(MatchLooks_AllEnd);
-static V3_11AA64 s_153C98_step15 = STEP(MatchLooks_LoadCelebrationFace), s_153C98_step16 = STEP(MatchLooks_WaitCelebrationFace), s_153C98_step17 = STEP(MatchLooks_LoadCameramanFace);
-static V3_11AA64 s_153C98_step18 = STEP(MatchLooks_WaitCameramanFace), s_153C98_step19 = STEP(MatchLooks_LoadCelebrationUniform), s_153C98_step20 = STEP(MatchLooks_WaitCelebrationUniform);
-static V3_11AA64 s_153C98_step21 = STEP(MatchLooks_LoadCameramanUniform), s_153C98_step22 = STEP(MatchLooks_WaitCameramanUniform), s_153C98_step23 = STEP(MatchLooks_ExtraBegin);
-static V3_11AA64 s_153C98_step24 = STEP(MatchLooks_LoadExtraAwayFace), s_153C98_step25 = STEP(MatchLooks_WaitExtraAwayFace), s_153C98_step26 = STEP(MatchLooks_LoadExtraHomeFace);
-static V3_11AA64 s_153C98_step27 = STEP(MatchLooks_WaitExtraHomeFace), s_153C98_step28 = STEP(MatchLooks_LoadExtraAwayUniform), s_153C98_step29 = STEP(MatchLooks_WaitExtraAwayUniform);
-static V3_11AA64 s_153C98_step30 = STEP(MatchLooks_LoadExtraHomeUniform), s_153C98_step31 = STEP(MatchLooks_WaitExtraHomeUniform), s_153C98_step32 = STEP(MatchLooks_ExtraEnd);
-static V3_11AA64 s_153C98_step33 = STEP(fn_1_1554EC);
-
-static Step23D38 s_1554F0_steps[16] = {
-    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
-    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
-};
-static V3_11AA64 s_1554F0_step0 = STEP(MatchLooks_MatchEndBegin), s_1554F0_step1 = STEP(MatchLooks_LoadMatchEndFace), s_1554F0_step2 = STEP(MatchLooks_WaitMatchEndFace);
-static V3_11AA64 s_1554F0_step3 = STEP(MatchLooks_LoadMatchEndUniform), s_1554F0_step4 = STEP(MatchLooks_WaitMatchEndUniform), s_1554F0_step5 = STEP(MatchLooks_ExtraBegin);
-static V3_11AA64 s_1554F0_step6 = STEP(MatchLooks_LoadExtraAwayFace), s_1554F0_step7 = STEP(MatchLooks_WaitExtraAwayFace), s_1554F0_step8 = STEP(MatchLooks_LoadExtraHomeFace);
-static V3_11AA64 s_1554F0_step9 = STEP(MatchLooks_WaitExtraHomeFace), s_1554F0_step10 = STEP(MatchLooks_LoadExtraAwayUniform), s_1554F0_step11 = STEP(MatchLooks_WaitExtraAwayUniform);
-static V3_11AA64 s_1554F0_step12 = STEP(MatchLooks_LoadExtraHomeUniform), s_1554F0_step13 = STEP(MatchLooks_WaitExtraHomeUniform), s_1554F0_step14 = STEP(MatchLooks_ExtraEnd);
-static V3_11AA64 s_1554F0_step15 = STEP(fn_1_156454);
-#pragma dont_reuse_strings reset
 static inline int Unk153C98_changed(const Unk153C98 *a) {
     s32 i;
     if (a->index == -1) return 0;
@@ -303,7 +218,6 @@ static inline void S115E10_call(S115E10 *p) {
 
 extern __declspec(section ".data") u32 lbl_1_bss_8310;
 
-typedef struct Obj1565BC { u8 pad[0x40]; Link1565BC sub; } Obj1565BC;
 #pragma cplusplus on
 typedef void (SeqOwner::*SeqOwnerFn)();
 typedef struct SeqStep { SeqOwnerFn fn; s32 unkC; } SeqStep;
@@ -375,7 +289,6 @@ extern "C" s32 MotionFiles_IsPitchingFormReady(void *, s32);
 #pragma cplusplus reset
 
 extern u8 *gMatch;
-extern u8 lbl_1_data_1D95C[];
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -1124,18 +1037,26 @@ void* MatchLooks_Destroy(void* arg0, int arg1) {
 #pragma use_lmw_stmw on
 extern "C" {
 extern s8 lbl_1_bss_838C;
-extern Step23D38 lbl_1_data_23D88[5];
 }
+#pragma dont_reuse_strings on
+V3_11AA64 lbl_1_data_23D38 = STEP(fn_1_14E228);
+static V3_11AA64 sJobAll = STEP(MatchLooks_LoadAll);
+static V3_11AA64 sJobScene = STEP(MatchLooks_LoadForScene);
+static V3_11AA64 sJobCelebration = STEP(MatchLooks_LoadCelebration);
+static V3_11AA64 sJobMatchEnd = STEP(MatchLooks_LoadMatchEnd);
 /* Runs the job the loader of looks has asked: everybody, some players, a celebration or the end of the match. */
 extern "C" void MatchLooks_RunJob(Unk153C98 *arg0) {
+    static Step23D38 lbl_1_data_23D88[5] = {
+        STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
+    };
     SeqStepSt *fn;
     s32 v;
     if (!lbl_1_bss_838C) {
         lbl_1_data_23D88[0].v = lbl_1_data_23D38;
-        lbl_1_data_23D88[1].v = s_14E0AC_step1;
-        lbl_1_data_23D88[2].v = s_14E0AC_step2;
-        lbl_1_data_23D88[3].v = s_14E0AC_step3;
-        lbl_1_data_23D88[4].v = s_14E0AC_step4;
+        lbl_1_data_23D88[1].v = sJobAll;
+        lbl_1_data_23D88[2].v = sJobScene;
+        lbl_1_data_23D88[3].v = sJobCelebration;
+        lbl_1_data_23D88[4].v = sJobMatchEnd;
         lbl_1_bss_838C = 1;
     }
     arg0->index++;
@@ -1152,6 +1073,75 @@ extern "C" void MatchLooks_RunJob(Unk153C98 *arg0) {
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
+
+#pragma dont_reuse_strings on
+static V3_11AA64 s_14E0AC_own0 = STEP(fn_1_14E228), s_14E0AC_own1 = STEP(MatchLooks_LoadAll), s_14E0AC_own2 = STEP(MatchLooks_LoadForScene);
+static V3_11AA64 s_14E0AC_own3 = STEP(MatchLooks_LoadCelebration), s_14E0AC_own4 = STEP(MatchLooks_LoadMatchEnd);
+static Step23D38 s_14E22C_steps[22] = {
+    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
+    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
+    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
+};
+static V3_11AA64 s_14E22C_step0 = STEP(MatchLooks_AllBegin), s_14E22C_step1 = STEP(MatchLooks_BeginForms), s_14E22C_step2 = STEP(MatchLooks_LoadBattingForm);
+static V3_11AA64 s_14E22C_step3 = STEP(MatchLooks_WaitBattingForm), s_14E22C_step4 = STEP(MatchLooks_LoadPitchingForm), s_14E22C_step5 = STEP(MatchLooks_WaitPitchingForm);
+static V3_11AA64 s_14E22C_step6 = STEP(MatchLooks_EndForms), s_14E22C_step7 = STEP(MatchLooks_BeginFaces), s_14E22C_step8 = STEP(MatchLooks_LoadAwayFace);
+static V3_11AA64 s_14E22C_step9 = STEP(MatchLooks_WaitAwayFace), s_14E22C_step10 = STEP(MatchLooks_LoadHomeFace), s_14E22C_step11 = STEP(MatchLooks_WaitHomeFace);
+static V3_11AA64 s_14E22C_step12 = STEP(MatchLooks_LoadCrewFace), s_14E22C_step13 = STEP(MatchLooks_WaitCrewFace), s_14E22C_step14 = STEP(MatchLooks_LoadAwayUniform);
+static V3_11AA64 s_14E22C_step15 = STEP(MatchLooks_WaitAwayUniform), s_14E22C_step16 = STEP(MatchLooks_LoadHomeUniform), s_14E22C_step17 = STEP(MatchLooks_WaitHomeUniform);
+static V3_11AA64 s_14E22C_step18 = STEP(MatchLooks_LoadCrewUniform), s_14E22C_step19 = STEP(MatchLooks_WaitCrewUniform), s_14E22C_step20 = STEP(MatchLooks_AllEnd);
+static V3_11AA64 s_14E22C_step21 = STEP(fn_1_15165C);
+
+extern void* MatchLooks_Destroy(void* arg0, int arg1);
+extern void MatchLooks_RunJob(Unk153C98 *arg0);
+extern void fn_1_14E224(void);
+static Step23D38 s_152B48_steps[30] = {
+    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
+    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
+    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
+    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
+};
+static V3_11AA64 s_152B48_step0 = STEP(MatchLooks_SceneBegin), s_152B48_step1 = STEP(MatchLooks_BeginFaces), s_152B48_step2 = STEP(MatchLooks_LoadAwayFace);
+static V3_11AA64 s_152B48_step3 = STEP(MatchLooks_WaitAwayFace), s_152B48_step4 = STEP(MatchLooks_LoadHomeFace), s_152B48_step5 = STEP(MatchLooks_WaitHomeFace);
+static V3_11AA64 s_152B48_step6 = STEP(MatchLooks_LoadCrewFace), s_152B48_step7 = STEP(MatchLooks_WaitCrewFace), s_152B48_step8 = STEP(MatchLooks_LoadAwayUniform);
+static V3_11AA64 s_152B48_step9 = STEP(MatchLooks_WaitAwayUniform), s_152B48_step10 = STEP(MatchLooks_LoadHomeUniform), s_152B48_step11 = STEP(MatchLooks_WaitHomeUniform);
+static V3_11AA64 s_152B48_step12 = STEP(MatchLooks_LoadCrewUniform), s_152B48_step13 = STEP(MatchLooks_WaitCrewUniform), s_152B48_step14 = STEP(MatchLooks_AllEnd);
+static V3_11AA64 s_152B48_step15 = STEP(MatchLooks_LoadSceneFace), s_152B48_step16 = STEP(MatchLooks_WaitSceneFace), s_152B48_step17 = STEP(MatchLooks_LoadSceneUniform);
+static V3_11AA64 s_152B48_step18 = STEP(MatchLooks_WaitSceneUniform), s_152B48_step19 = STEP(MatchLooks_ExtraBegin), s_152B48_step20 = STEP(MatchLooks_LoadExtraAwayFace);
+static V3_11AA64 s_152B48_step21 = STEP(MatchLooks_WaitExtraAwayFace), s_152B48_step22 = STEP(MatchLooks_LoadExtraHomeFace), s_152B48_step23 = STEP(MatchLooks_WaitExtraHomeFace);
+static V3_11AA64 s_152B48_step24 = STEP(MatchLooks_LoadExtraAwayUniform), s_152B48_step25 = STEP(MatchLooks_WaitExtraAwayUniform), s_152B48_step26 = STEP(MatchLooks_LoadExtraHomeUniform);
+static V3_11AA64 s_152B48_step27 = STEP(MatchLooks_WaitExtraHomeUniform), s_152B48_step28 = STEP(MatchLooks_ExtraEnd), s_152B48_step29 = STEP(fn_1_153C94);
+
+static Step23D38 s_153C98_steps[34] = {
+    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
+    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
+    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
+    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
+    STEP_ROOM, STEP_ROOM,
+};
+static V3_11AA64 s_153C98_step0 = STEP(MatchLooks_CelebrationBegin), s_153C98_step1 = STEP(MatchLooks_BeginFaces), s_153C98_step2 = STEP(MatchLooks_LoadAwayFace);
+static V3_11AA64 s_153C98_step3 = STEP(MatchLooks_WaitAwayFace), s_153C98_step4 = STEP(MatchLooks_LoadHomeFace), s_153C98_step5 = STEP(MatchLooks_WaitHomeFace);
+static V3_11AA64 s_153C98_step6 = STEP(MatchLooks_LoadCrewFace), s_153C98_step7 = STEP(MatchLooks_WaitCrewFace), s_153C98_step8 = STEP(MatchLooks_LoadAwayUniform);
+static V3_11AA64 s_153C98_step9 = STEP(MatchLooks_WaitAwayUniform), s_153C98_step10 = STEP(MatchLooks_LoadHomeUniform), s_153C98_step11 = STEP(MatchLooks_WaitHomeUniform);
+static V3_11AA64 s_153C98_step12 = STEP(MatchLooks_LoadCrewUniform), s_153C98_step13 = STEP(MatchLooks_WaitCrewUniform), s_153C98_step14 = STEP(MatchLooks_AllEnd);
+static V3_11AA64 s_153C98_step15 = STEP(MatchLooks_LoadCelebrationFace), s_153C98_step16 = STEP(MatchLooks_WaitCelebrationFace), s_153C98_step17 = STEP(MatchLooks_LoadCameramanFace);
+static V3_11AA64 s_153C98_step18 = STEP(MatchLooks_WaitCameramanFace), s_153C98_step19 = STEP(MatchLooks_LoadCelebrationUniform), s_153C98_step20 = STEP(MatchLooks_WaitCelebrationUniform);
+static V3_11AA64 s_153C98_step21 = STEP(MatchLooks_LoadCameramanUniform), s_153C98_step22 = STEP(MatchLooks_WaitCameramanUniform), s_153C98_step23 = STEP(MatchLooks_ExtraBegin);
+static V3_11AA64 s_153C98_step24 = STEP(MatchLooks_LoadExtraAwayFace), s_153C98_step25 = STEP(MatchLooks_WaitExtraAwayFace), s_153C98_step26 = STEP(MatchLooks_LoadExtraHomeFace);
+static V3_11AA64 s_153C98_step27 = STEP(MatchLooks_WaitExtraHomeFace), s_153C98_step28 = STEP(MatchLooks_LoadExtraAwayUniform), s_153C98_step29 = STEP(MatchLooks_WaitExtraAwayUniform);
+static V3_11AA64 s_153C98_step30 = STEP(MatchLooks_LoadExtraHomeUniform), s_153C98_step31 = STEP(MatchLooks_WaitExtraHomeUniform), s_153C98_step32 = STEP(MatchLooks_ExtraEnd);
+static V3_11AA64 s_153C98_step33 = STEP(fn_1_1554EC);
+
+static Step23D38 s_1554F0_steps[16] = {
+    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
+    STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
+};
+static V3_11AA64 s_1554F0_step0 = STEP(MatchLooks_MatchEndBegin), s_1554F0_step1 = STEP(MatchLooks_LoadMatchEndFace), s_1554F0_step2 = STEP(MatchLooks_WaitMatchEndFace);
+static V3_11AA64 s_1554F0_step3 = STEP(MatchLooks_LoadMatchEndUniform), s_1554F0_step4 = STEP(MatchLooks_WaitMatchEndUniform), s_1554F0_step5 = STEP(MatchLooks_ExtraBegin);
+static V3_11AA64 s_1554F0_step6 = STEP(MatchLooks_LoadExtraAwayFace), s_1554F0_step7 = STEP(MatchLooks_WaitExtraAwayFace), s_1554F0_step8 = STEP(MatchLooks_LoadExtraHomeFace);
+static V3_11AA64 s_1554F0_step9 = STEP(MatchLooks_WaitExtraHomeFace), s_1554F0_step10 = STEP(MatchLooks_LoadExtraAwayUniform), s_1554F0_step11 = STEP(MatchLooks_WaitExtraAwayUniform);
+static V3_11AA64 s_1554F0_step12 = STEP(MatchLooks_LoadExtraHomeUniform), s_1554F0_step13 = STEP(MatchLooks_WaitExtraHomeUniform), s_1554F0_step14 = STEP(MatchLooks_ExtraEnd);
+static V3_11AA64 s_1554F0_step15 = STEP(fn_1_156454);
+#pragma dont_reuse_strings reset
 
 void fn_1_14E224(void) {
 }
@@ -2243,178 +2233,13 @@ extern "C" void MatchLooks_WaitMatchEndUniform(SeqHost *arg0) {
 extern "C" void fn_1_156454(void) {
 }
 
-/* Creates the one who chooses how detailed each character is drawn by how far the camera is. */
-extern "C" void *ModelDetail_Create(void *arg0) {
-    s32 *p = (s32 *)Memory_New(0x88);
-    if (p != 0) {
-        s32 i;
-        UpdateTask_Create(p);
-        p[0] = (s32)lbl_1_data_24B60;
-        p[0x38 / 4] = 0;
-        ((u8 *)p)[0x3C] = 0;
-        p[0x40 / 4] = (s32)lbl_1_data_1D95C;
-        p[0x44 / 4] = 0;
-        p[0x48 / 4] = 0;
-        p[0x4C / 4] = 0;
-        p[0x50 / 4] = 0;
-        p[0x60 / 4] = -1;
-        for (i = 0; i < 3; i++) {
-            p[0x54 / 4 + i] = 0;
-            p[0x64 / 4 + i] = -1;
-            p[0x70 / 4 + i] = 0;
-            p[0x7C / 4 + i] = -1;
-        }
-        gModelDetail = (s32)p;
-        p[0x50 / 4] = (s32)p;
-    }
-    if (p != 0) {
-        p[0x44 / 4] = 0;
-        Task_Start(p, arg0, -1);
-    }
-    return p;
-}
-
-/* Turns on or off the choice of detail by distance. */
-extern "C" void ModelDetail_SetOn(char *arg0, s32 arg1) {
-    arg0[0x3C] = arg1;
-    if ((u8)arg1 != 0) {
-        *(s32 *)(arg0 + 0x54) = 1;
-        *(s32 *)(arg0 + 0x58) = 0;
-        *(s32 *)(arg0 + 0x5C) = 0;
-    } else {
-        *(s32 *)(arg0 + 0x54) = 0;
-        *(s32 *)(arg0 + 0x58) = 0;
-        *(s32 *)(arg0 + 0x5C) = 0;
-    }
-}
-
-#pragma cplusplus reset
-
-/* Tells which camera the distances are measured from. */
-void ModelDetail_SetCamera(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
-}
-
-#pragma optimize_for_size on
-/* Adds a character to those whose detail depends on the distance. */
-void ModelDetail_AddModel(char *arg0, char *arg1) {
-    char *next;
-    char *node = arg0 + 0x40;
-    for (;;) {
-        next = *(char **)(node + 0xC);
-        if (next == 0) {
-            if (node != 0) {
-                *(char **)(arg1 + 0x1C14) = node;
-                *(char **)(node + 0xC) = arg1 + 0x1C0C;
-                *(char **)(arg1 + 0x1C18) = next;
-                if (next != 0) {
-                    *(char **)(next + 8) = arg1 + 0x1C0C;
-                }
-            }
-            return;
-        }
-        node = next;
-    }
-}
-#pragma optimize_for_size reset
-
-/* Puts away the one who chooses the detail of the characters. */
-void* ModelDetail_Destroy(Obj1565BC* arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        gModelDetail = 0;
-        if (&arg0->sub != NULL) {
-            arg0->sub.vt = lbl_1_data_1D95C;
-            if (arg0->sub.prev != NULL) {
-                arg0->sub.prev->next = arg0->sub.next;
-            }
-            if (arg0->sub.next != NULL) {
-                arg0->sub.next->prev = arg0->sub.prev;
-            }
-            arg0->sub.next = NULL;
-            arg0->sub.prev = NULL;
-        }
-        UpdateTask_Destroy(arg0, 0);
-        if (arg1 > 0) Memory_Delete(arg0);
-    }
-    return arg0;
-}
-
-/* Runs the choice of detail if it is on. */
-void ModelDetail_RunStep(Unk15666C *arg0) {
-    SeqStepSt *fn;
-    s32 v;
-    if (!lbl_1_bss_83A4) {
-        lbl_1_data_24B28.v = lbl_1_data_24B04;
-        lbl_1_data_24B28.w = lbl_1_data_24B10;
-        lbl_1_bss_83A4 = 1;
-    }
-    arg0->index++;
-    v = arg0->tbl[arg0->index];
-    arg0->cnt[arg0->index] = v;
-    fn = (SeqStepSt *)&lbl_1_data_24B28 + v;
-    arg0->ptr[arg0->index] = &lbl_1_data_24B28;
-    arg0->mode[arg0->index] = 2;
-    SeqStepSt_call((void *)arg0->owner, fn);
-    arg0->cnt[arg0->index] = -1;
-    arg0->ptr[arg0->index] = 0;
-    arg0->mode[arg0->index] = -1;
-    arg0->index--;
-}
-
-void fn_1_156788(void) {}
-
-void fn_1_15678C(void) {}
-
-extern f32 lbl_1_bss_8398;
-extern f32 lbl_1_bss_839C;
-extern f32 *Camera_GetEye();
-/* Gives each character less detail the farther it is from the camera, taking the zoom into account. */
-void ModelDetail_UpdateAll(u8 *arg0) {
-    s32 lvl;
-    void *item;
-    u8 *node;
-    for (node = *(u8 **)(arg0 + 0x4C); node != 0; node = *(u8 **)(node + 0xC)) {
-        f32 buf[4] __attribute__((aligned(16)));
-        f32 v[4] __attribute__((aligned(16)));
-        f32 *src;
-        f32 d;
-        f32 scale;
-        item = *(void **)(node + 4);
-        lvl = 1;
-        src = Camera_GetEye(*(void **)(arg0 + 0x38));
-        v[0] = src[0];
-        v[1] = src[1];
-        v[2] = src[2];
-        v[3] = src[3];
-        Model_GetBonePosition(buf, item, 6);
-        scale = *(f32 *)(*(u8 **)(arg0 + 0x38) + 0x1D8);
-        d = Vec_GetDistance(v, buf);
-        d *= scale;
-        if (d >= lbl_1_bss_8398) {
-            lvl = 3;
-        } else if (d >= lbl_1_bss_839C) {
-            lvl = 2;
-        }
-        Model_SetDetail(item, lvl);
-    }
-}
 void *lbl_1_data_24AD8[8] = {
     0, 0, (void *)MatchLooks_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)MatchLooks_RunJob,
     (void *)fn_1_14E224, 0
 };
-extern void * gMatchLooks[1];
-extern s8 lbl_1_bss_838C;
-u32 sQuad83A8[4];
-
-/* The compiler places these in the opposite order. */
-
-s8 lbl_1_bss_83A4;
-s32 gModelDetail;
-f32 lbl_1_bss_839C;
-f32 lbl_1_bss_8398;
-s8 lbl_1_bss_8390;
-s8 lbl_1_bss_838F;
-s8 lbl_1_bss_838E;
-s8 lbl_1_bss_838D;
+void *gMatchLooks[1];
 s8 lbl_1_bss_838C;
-void * gMatchLooks[1];
+s8 lbl_1_bss_838D;
+s8 lbl_1_bss_838E;
+s8 lbl_1_bss_838F;
+s8 lbl_1_bss_8390;

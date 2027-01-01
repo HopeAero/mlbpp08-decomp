@@ -27,7 +27,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern s32 lbl_1_data_53AF0[];
-extern const f32 lbl_1_rodata_18588[];
 extern void SuccessStatusPanel_DrawMoney(void *);
 extern void SuccessStatusPanel_DrawVitality(void *);
 
@@ -52,9 +51,6 @@ extern u8 lbl_1_bss_BA58[];
 extern u8 Player_GetMainPosition(void *);
 extern u8 *gMatch;
 
-static u8 s_217968_0[0x1C];
-static u8 s_217968_1[0x1C];
-static u8 s_217968_2[0x14];
 
 #pragma dont_inline on
 
@@ -623,8 +619,6 @@ extern "C" void SuccessStatusPanel_DrawLabels(u8 *arg0) {
 /* Draws the name of the player with the colour of his positions. */
 extern "C" u8 Player_GetAptitude(void *, s32);
 void SuccessStatusPanel_DrawName(void * p_) {
-    extern const u32 lbl_1_rodata_185A4[];
-    extern const f32 lbl_1_rodata_185A0[];
 
     u8 * p = (u8 *)p_;
     class V {
@@ -657,7 +651,7 @@ void SuccessStatusPanel_DrawName(void * p_) {
         v1 = ((s32 (*)(void *, s32))Player_GetAptitude)(lbl_1_bss_BA58, 1);
         sex = ((s32 (*)(void *))Player_GetMainPosition)(lbl_1_bss_BA58);
         (*(V **)(p + 0x80))->v4C(name, ((s32 (*)(u8, u8, u8, u8, u8, u8, u8, u8, u8, u8))PlayerPlate_ChooseBack)(sex, v1, v2, v3, v4, v5, v6, v7, v8, v9), 6);
-        Pane_SetPosXY(*(V **)(p + 0x80), *(f32 *)((u8 *)lbl_1_rodata_185A0), *(f32 *)((u8 *)lbl_1_rodata_185A4));
+        Pane_SetPosXY(*(V **)(p + 0x80), 10.0f, 322.0f);
     }
 }
 #pragma cplusplus reset
@@ -666,11 +660,9 @@ void SuccessStatusPanel_DrawName(void * p_) {
 
 /* Draws the face that shows the player's condition. */
 void SuccessStatusPanel_DrawCondition(void *arg0) {
-    const f32 *coords;
     s32 mode;
     void *first;
 
-    coords = lbl_1_rodata_18588;
     first = *(void **)((u8 *)arg0 + 0x84);
     if (first != 0) {
         switch (lbl_1_bss_BA58[0xe6]) {
@@ -691,9 +683,9 @@ void SuccessStatusPanel_DrawCondition(void *arg0) {
             break;
         }
         FormIcon_SetPicture(first, mode);
-        Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x84), coords[8], coords[9]);
+        Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x84), 20.0f, 400.0f);
         FormIcon_SetPicture(*(void **)((u8 *)arg0 + 0x88), mode);
-        Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x88), coords[10], coords[11]);
+        Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x88), 290.0f, 407.0f);
     }
 }
 
@@ -969,10 +961,13 @@ extern "C" void SuccessStatusPanel_LoadColors(u8 *arg0) {
 
 #pragma cplusplus on
 
-const f32 lbl_1_rodata_185A0[1] = { 10.0f };
-const u32 lbl_1_rodata_185A4[7] = { 0x43a10000, 0x41a00000, 0x43c80000, 0x43910000, 0x43cb8000, 0x12c0000, 0 };
 s32 lbl_1_data_53AF0[22] = {
     0x400309a8, 0x40030a14, 0x40030a80, 0x40030aec, 0x40030b58, 0x40030bc4, 0x40030c30, 0x40030c9c, 0x40030d08,
     0x40030d74, 0x4003093c, 0x400307f8, 0x40030864, 0x400308d0, 0x40025690, 0x400256d8, 0x40025720, 0x40025768,
     0x400257b0, 0x4002582c, 0x40025904, 0x40025898
 };
+
+/* numbers that no code left in the file reads */
+#pragma force_active on
+const u16 lbl_1_rodata_185B8[4] = { 300, 0, 0, 0 };
+#pragma force_active reset

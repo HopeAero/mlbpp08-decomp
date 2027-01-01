@@ -110,8 +110,8 @@ extern void *Season_GetCalendar(void);
 extern "C" void SeasonScreen_Init(void *);
 #pragma cplusplus reset
 extern void SeasonScreen_Build(void *);
-extern s32 lbl_1_data_157F6C;
-extern u32 lbl_1_data_157F68[2];
+extern u32 lbl_1_data_157F6C;
+extern u32 lbl_1_data_157F68;
 extern void FreeAgentMenu_BuildSigningControls(void *);
 extern void FreeAgentMenu_BuildRosterTabs(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -695,7 +695,7 @@ void FreeAgentMenu_Build(void *arg0) {
     u32 v;
     SeasonScreen_Build(arg0);
     SeasonLayout_GetPicturePosition(pos, FILE_season_fa, lbl_1_data_157F6C);
-    v = (*(s32 *)lbl_1_data_157F68);
+    v = lbl_1_data_157F68;
     Screen_AddTitleAt(arg0, pos[0], pos[1], FILE_season_fa, v);
     FreeAgentMenu_BuildSigningControls(arg0);
     FreeAgentMenu_BuildRosterTabs(arg0);
@@ -1407,7 +1407,8 @@ s32 FreeAgentMenu_SumNextSalaries(void *arg0, s32 n, u16 *ids) {
 #pragma cplusplus on
 struct R64E { f32 x, y, z, w; } __attribute__((aligned(16)));
 class A64E { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void setR(R64E *r); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void setW(f32 v); virtual void setH(f32 v); };
-u32 lbl_1_data_157F68[2] = {0x400003DC, 0x40000060};
+u32 lbl_1_data_157F68 = 0x400003DC;
+u32 lbl_1_data_157F6C = 0x40000060;
 u32 lbl_1_data_157F70[2] = {0x4000068C, 0x40000828};
 u32 lbl_1_data_157F78[3] = {0x40000094, 0x40000098, 0x4000009C};
 u32 lbl_1_data_157F88[2] = {0x40000094, 0x40000098};

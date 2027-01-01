@@ -17,17 +17,16 @@
 #include "engine/system/task.h"
 #include "game/season/ui/stats_row_list.h"
 #include "game/ui/page_scroll_list.h"
-#define L57B958_DEFINED
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void Pane_SetPos(void *, void *);
 /* list refreshed by RosterEventList_DrawVisibleEvents: eleven visible rows, picture ids in pack 0x6AA */
-s32 flaggedPics_14AE18_14AE18[3] = { 0x400217C8, 0x40021810, 0x40021984 };
-s32 plainPics_14AE24[3] = { 0x40021810, 0x400217C8, 0x40021984 };
-s32 mode0Pics_14AE30[2] = { 0x40021910, 0x400218C8 };
-s32 mode1Pics_14AE38[2] = { 0x400218C8, 0x40021880 };
-s32 places_14AE40[3] = { 0x400215F0, 0x400215F4, 0x400215EC };
-s32 mode0Places_14AE50[2] = { 0x400215E0, 0x400215E4 };
-s32 mode1Places_14AE58[2] = { 0x400215E4, 0x400215E8 };
+static s32 flaggedPics_14AE18_14AE18[3] = { 0x400217C8, 0x40021810, 0x40021984 };
+static s32 plainPics_14AE24[3] = { 0x40021810, 0x400217C8, 0x40021984 };
+static s32 mode0Pics_14AE30[2] = { 0x40021910, 0x400218C8 };
+static s32 mode1Pics_14AE38[2] = { 0x400218C8, 0x40021880 };
+static s32 places_14AE40[3] = { 0x400215F0, 0x400215F4, 0x400215EC };
+static s32 mode0Places_14AE50[2] = { 0x400215E0, 0x400215E4 };
+static s32 mode1Places_14AE58[2] = { 0x400215E4, 0x400215E8 };
 void MonthIcon_SetMonth(void *, s32);
 extern void TabbedRowList_DrawVisibleRows(void *);
 extern void *ScrollList_BuildVisibleRange(void *);

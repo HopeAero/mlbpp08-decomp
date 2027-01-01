@@ -119,7 +119,7 @@ extern "C" u32 Text_UseColor(u8 *arg0, s32 arg1);
 const u32 lbl_1_rodata_14CC8[8] = {
     0x40050100, 0x40050140, 0x40050180, 0x400501c0, 0x40050200, 0x40050240, 0x40050280, 0x400502c0
 };
-const s32 lbl_1_rodata_14CE8[1] = { 48 };
+extern "C" const s32 lbl_1_rodata_14CE8[1] = { 48 };
 const u16 lbl_1_rodata_14CEC = 4096;
 const u16 lbl_1_rodata_14CEE = 3840;
 const u16 lbl_1_rodata_14CF0 = 8189;
