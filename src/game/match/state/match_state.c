@@ -970,7 +970,8 @@ void MatchState_FinishMatch(void *arg0) {
     ((MatchState *)gMatch)->step = 0xB;
     MatchState_SetPhase(arg0, 3);
 }
-s32 fn_1_2F1848(u8 *arg0) { return 0; }
+/* Tells after a play whether to show the spare scene: switched off, it always says no. */
+s32 MatchState_WantsSpareScene(u8 *arg0) { return 0; }
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -1642,7 +1643,7 @@ void MatchState_EndAtBat(u8 *arg0) {
         MatchState_SetStep((s32 *)(arg0 + 0x3A70), 0xD);
         return;
     }
-    if (fn_1_2F1848(arg0) != 0) {
+    if (MatchState_WantsSpareScene(arg0) != 0) {
         MatchState_SetLevelStep((s32 *)(arg0 + 0x3A70), 0, 0xE);
         return;
     }
@@ -1783,7 +1784,7 @@ void MatchState_EndFieldPlay(u8 *self) {
         } else {
             switch (Match_CheckInningEnd()) {
             case 0:
-                if (fn_1_2F1848(self)) {
+                if (MatchState_WantsSpareScene(self)) {
                     MatchState_SetLevelStep((s32 *)(self + 0x3A70), 0, 0xE);
                 } else {
                     MatchState_SetStep((s32 *)(self + 0x3A70), 9);

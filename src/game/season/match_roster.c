@@ -3363,7 +3363,8 @@ extern s32 fn_1_3FFF40(void);
 extern s32 fn_1_3FFF48(void);
 const s32 lbl_1_rodata_3DFF8[2] = { 33, 37 };
 
-/* Picks the ability to raise for a player of a team that did not win (flag 1): the "highest" one. */
+/* Picks the ability to raise for a player of a team with a bad or an even month (flag 1): the "highest" one. By the bug
+   below it only finds one at its maximum, which cannot rise: docs/curiosities.md. */
 u32 Growth_PickBestAbility(void *self, CpuPlayerScore *entry) {
     u32 roll = Random_GetBelowSafe(100);
     f32 best = 0.0f;
@@ -3601,7 +3602,8 @@ void Growth_RaiseAbility(void *self, CpuPlayerScore *entry, u32 flag) {
     }
 }
 
-/* Picks the ability to raise for a player of a team that won (flag 0): the "lowest" one. */
+/* Picks the ability to raise for a player of a team with a good month (flag 0): the "lowest" one. By the bug below it is
+   always the first one that is not at its maximum. */
 u32 Growth_PickWorstAbility(void *self, CpuPlayerScore *entry) {
     u32 roll = Random_GetBelowSafe(100);
     f32 best = 10000.0f;

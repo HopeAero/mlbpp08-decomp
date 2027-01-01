@@ -377,7 +377,8 @@ extern "C" void PasswordPlayersMenu_Build(void *);
 #pragma dont_inline on
 #pragma legacy_struct_alignment on
 /* Builds the saved custom players screen, initializes its player store, and registers the hidden MLB-mode button
-   code. */
+   code: up, up, down, down, left, right, left, right, and the buttons 2 and 1 (1 and 2 with the Nunchuk, Y and X on
+   the other controllers). */
 extern "C" void PasswordPlayersMenu_BuildStep(void *arg0) {
     if (fn_1_DA32C(Scene_GetManager()) == 0) {
         Scene_ShowBackground(Scene_GetManager());

@@ -2455,8 +2455,9 @@ s32 PlayerGenerator_TryTwoStrikeWeakness(void *arg0, u8 *arg1) {
     return 1;
 }
 
-/* Should give a made-up player the ability of a poor closer, but by a slip it never does. */
+/* Should give a made-up player the ability of a poor closer, but never does. */
 s32 PlayerGenerator_TryPoorCloser(void *arg0, u8 *arg1) {
+    /* BUG (original): below 30 it is always below 30; the others ask for 100 */
     if ((s32)Random_GetBelow(30) < 30) {
         return 0;
     }

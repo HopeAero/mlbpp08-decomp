@@ -706,7 +706,7 @@ extern "C" void fn_1_23630C(void *arg0, void *arg1, f32 gap) {
             s32 cell = 2 - column + row * 3;
             s32 hot = Trait_IsHotZone(cell, 1);
             s32 cold = Trait_IsHotZone(cell, 0);
-            /* the original passes the width twice */
+            /* BUG (original): the width twice, in place of the height */
             if (hot) {
                 fn_1_2369A4(arg0, shape, Vec_235EE4(box[0].x - column * (width + gap), box[0].y - row * (height + gap), 0.0f), width, width, 1);
             } else if (cold) {

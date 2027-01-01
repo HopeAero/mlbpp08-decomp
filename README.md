@@ -136,6 +136,7 @@ loads automatically. Select a file from the left sidebar to see its differences;
 - [Files of the disc: models, textures, screens, animations, texts and sound](docs/formats.md)
 - [Cameras](docs/cameras.md) and [stadiums](docs/stadiums.md)
 - [The saved games](docs/saves.md)
+- [Curiosities and bugs of the original](docs/curiosities.md)
 - [Where each library comes from](docs/libraries.md)
 - [Functions marked FAKEMATCH](docs/fakematch.md)
 - [`symbols.txt`](docs/symbols.md)
