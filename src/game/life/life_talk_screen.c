@@ -24,7 +24,7 @@
 #include "game/season/menu/shared_screens.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/season_screen.h"
-#include "game/season/ui/talk_panel.h"
+#include "game/season/ui/retired_players_panel.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"

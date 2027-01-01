@@ -1,6 +1,6 @@
-/* Functions of src/game/season/menu/season_intro.c and src/game/season/menu/season_intro_2.c that other files use. */
-#ifndef GAME_SEASON_MENU_SEASON_INTRO_H
-#define GAME_SEASON_MENU_SEASON_INTRO_H
+/* Functions of src/game/season/menu/season_ending.c and src/game/season/menu/season_intro_2.c that other files use. */
+#ifndef GAME_SEASON_MENU_SEASON_ENDING_H
+#define GAME_SEASON_MENU_SEASON_ENDING_H
 
 #include "common.h"
 

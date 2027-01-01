@@ -19,7 +19,7 @@
 #include "game/life/life_talk_stage.h"
 #include "game/roster/player_card.h"
 #include "game/season/draft_prospects.h"
-#include "game/season/ui/talk_panel.h"
+#include "game/season/ui/retired_players_panel.h"
 #include "game/league/league_flow.h"
 #include "game/match/hud/zone_grid.h"
 #include "game/season/ui/season_team_cell.h"

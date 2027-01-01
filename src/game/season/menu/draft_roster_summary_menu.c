@@ -14,7 +14,7 @@
 #include "game/season/day_simulator.h"
 #include "game/season/menu/draft_roster_summary_menu.h"
 #include "game/season/menu/season_growth_menu.h"
-#include "game/season/menu/season_intro.h"
+#include "game/season/menu/season_ending.h"
 #include "game/season/ui/season_screen.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"

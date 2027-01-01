@@ -5,7 +5,7 @@
 #include "game/arrange/pitcher_select_menu.h"
 #include "game/life/life_career.h"
 #include "game/life/life_club_offers_panel.h"
-#include "game/life/life_debut_scene.h"
+#include "game/life/life_retirement_scene.h"
 #include "game/life/life_item.h"
 #include "game/life/life_matchups.h"
 #include "game/life/life_practice.h"

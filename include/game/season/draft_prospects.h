@@ -1,4 +1,4 @@
-/* Functions of src/game/season/draft_prospects.c and src/game/season/draft_prospects_2.c and src/game/season/draft_prospects_3.c that other files use. */
+/* Functions of src/game/season/draft_prospects.c and src/game/season/all_star_votes_panel.c and src/game/season/draft_prospects_3.c that other files use. */
 #ifndef GAME_SEASON_DRAFT_PROSPECTS_H
 #define GAME_SEASON_DRAFT_PROSPECTS_H
 

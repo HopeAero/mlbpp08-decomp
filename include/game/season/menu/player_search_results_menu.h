@@ -1,6 +1,6 @@
-/* Functions of src/game/season/menu/season_awards_menu.c and src/game/season/menu/season_awards_menu_2.c that other files use. */
-#ifndef GAME_SEASON_MENU_SEASON_AWARDS_MENU_H
-#define GAME_SEASON_MENU_SEASON_AWARDS_MENU_H
+/* Functions of src/game/season/menu/player_search_results_menu.c and src/game/season/menu/season_awards_menu_2.c that other files use. */
+#ifndef GAME_SEASON_MENU_PLAYER_SEARCH_RESULTS_MENU_H
+#define GAME_SEASON_MENU_PLAYER_SEARCH_RESULTS_MENU_H
 
 #include "common.h"
 

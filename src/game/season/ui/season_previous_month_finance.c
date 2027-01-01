@@ -19,7 +19,7 @@
 #include "game/season/message_queue.h"
 #include "game/season/player_generator.h"
 #include "game/season/season_setup_and_calendar.h"
-#include "game/season/ui/talk_panel.h"
+#include "game/season/ui/retired_players_panel.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
 #include "game/quick_play/mini_match_pitch.h"

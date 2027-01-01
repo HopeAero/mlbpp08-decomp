@@ -14,7 +14,7 @@
 #include "game/life/life_choice_panel.h"
 #include "game/life/life_condition_gauge.h"
 #include "game/life/life_contact_panel.h"
-#include "game/life/life_debut_scene.h"
+#include "game/life/life_retirement_scene.h"
 #include "game/life/life_item.h"
 #include "game/life/life_people.h"
 #include "game/life/life_player_data.h"

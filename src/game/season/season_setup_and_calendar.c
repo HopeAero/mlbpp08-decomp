@@ -24,7 +24,7 @@
 #include "game/season/ui/season_own_part_panel.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/league/league_options_menu.h"
-#include "game/life/life_debut_scene.h"
+#include "game/life/life_retirement_scene.h"
 #include "game/season/season_dates.h"
 #include "game/ui/page_scroll_list.h"
 

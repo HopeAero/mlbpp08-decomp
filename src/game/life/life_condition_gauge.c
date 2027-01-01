@@ -10,7 +10,7 @@
 #include "game/league/league_team_menus.h"
 #include "game/life/life_career_card.h"
 #include "game/life/life_day_plan.h"
-#include "game/life/life_debut_scene.h"
+#include "game/life/life_retirement_scene.h"
 #include "game/life/life_people.h"
 #include "game/life/life_player.h"
 #include "game/life/life_stats_grid.h"

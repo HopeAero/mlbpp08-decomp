@@ -1,6 +1,6 @@
-/* Functions of src/game/success/success_place_steps.c and src/game/success/success_place_steps_2.c that other files use. */
-#ifndef GAME_SUCCESS_SUCCESS_PLACE_STEPS_H
-#define GAME_SUCCESS_SUCCESS_PLACE_STEPS_H
+/* Functions of src/game/success/success_love_page_2.c and src/game/success/success_place_steps_2.c that other files use. */
+#ifndef GAME_SUCCESS_SUCCESS_LOVE_PAGE_2_H
+#define GAME_SUCCESS_SUCCESS_LOVE_PAGE_2_H
 
 #include "common.h"
 

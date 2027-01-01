@@ -1,6 +1,6 @@
-/* Functions of src/game/season/ui/talk_panel.c and src/game/season/ui/talk_panel_2.c that other files use. */
-#ifndef GAME_SEASON_UI_TALK_PANEL_H
-#define GAME_SEASON_UI_TALK_PANEL_H
+/* Functions of src/game/season/ui/retired_players_panel.c and src/game/season/ui/talk_panel_2.c that other files use. */
+#ifndef GAME_SEASON_UI_RETIRED_PLAYERS_PANEL_H
+#define GAME_SEASON_UI_RETIRED_PLAYERS_PANEL_H
 
 #include "common.h"
 

@@ -1,4 +1,4 @@
-/* Functions of src/game/season/contract.c and src/game/season/contract_2.c that other files use. */
+/* Functions of src/game/season/contract.c and src/game/season/free_agent_market.c that other files use. */
 #ifndef GAME_SEASON_CONTRACT_H
 #define GAME_SEASON_CONTRACT_H
 

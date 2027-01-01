@@ -2,7 +2,7 @@
 #include "common.h"
 #include "game/life/types.h"
 #include "pair.h"
-#include "game/life/life_debut_scene.h"
+#include "game/life/life_retirement_scene.h"
 #include "game/life/life_player.h"
 #include "game/life/life_position_panel.h"
 #include "game/season/player_generator.h"

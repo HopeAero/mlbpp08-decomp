@@ -23,7 +23,7 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "engine/gfx/file_loader.h"
-#include "game/success/success_place_steps.h"
+#include "game/success/success_love_page_2.h"
 #include "engine/2d/picture.h"
 #include "engine/file/surf_builder.h"
 #include "game/success/success_window.h"

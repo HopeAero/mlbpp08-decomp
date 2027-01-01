@@ -18,7 +18,7 @@
 #include "game/success/success_item.h"
 #include "game/success/success_log.h"
 #include "game/success/success_match_review.h"
-#include "game/success/success_place_steps.h"
+#include "game/success/success_love_page_2.h"
 #include "game/success/success_window.h"
 #include "game/success/training_cards.h"
 #include "game/system/mode_checks_and_memory.h"

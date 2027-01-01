@@ -1,4 +1,4 @@
-/* Functions of src/game/season/season_match_bonus.c and src/game/season/season_match_bonus_2.c and src/game/season/season_match_bonus_3.c that other files use. */
+/* Functions of src/game/season/season_match_bonus.c and src/game/season/season_match_bonus_2.c and src/game/season/options_row.c that other files use. */
 #ifndef GAME_SEASON_SEASON_MATCH_BONUS_H
 #define GAME_SEASON_SEASON_MATCH_BONUS_H
 

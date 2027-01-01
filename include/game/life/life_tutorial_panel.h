@@ -1,6 +1,6 @@
-/* Functions of src/game/life/life_club_offer_row.c and src/game/life/life_club_offer_row_2.c that other files use. */
-#ifndef GAME_LIFE_LIFE_CLUB_OFFER_ROW_H
-#define GAME_LIFE_LIFE_CLUB_OFFER_ROW_H
+/* Functions of src/game/life/life_tutorial_panel.c and src/game/life/life_club_offer_row_2.c that other files use. */
+#ifndef GAME_LIFE_LIFE_TUTORIAL_PANEL_H
+#define GAME_LIFE_LIFE_TUTORIAL_PANEL_H
 
 #include "common.h"
 

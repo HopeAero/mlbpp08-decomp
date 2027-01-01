@@ -14,7 +14,7 @@
 #include "game/league/league_schedule.h"
 #include "game/league/league_team_entry_menu.h"
 #include "game/season/menu/league_records_menu.h"
-#include "game/season/menu/season_awards_menu.h"
+#include "game/season/menu/player_search_results_menu.h"
 #include "game/season/player_search.h"
 #include "game/season/team_news.h"
 #include "game/league/league_options_menu.h"
