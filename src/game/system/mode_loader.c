@@ -580,7 +580,7 @@ void ModeLoader_RunPractice(u8 *arg0);
 void ModeLoader_RunSuccess(void *arg0);
 void ModeLoader_RunArrange(void *arg0);
 void ModeLoader_RunMyData(void *arg0);
-void fn_1_AD098(void *arg0);
+void ModeLoader_RunRemovedMode(void *arg0);
 void ModeLoader_RunWiiRemote(void *arg0);
 void ModeLoader_RunHomeRun(void *arg0);
 void ModeLoader_RunCards(void *arg0);
@@ -601,7 +601,7 @@ Pmf_AC3E0 lbl_1_data_C918 = { 0, -1, (void (*)())ModeLoader_RunPractice };
 Pmf_AC3E0 lbl_1_data_C924 = { 0, -1, (void (*)())ModeLoader_RunSuccess };
 Pmf_AC3E0 lbl_1_data_C930 = { 0, -1, (void (*)())ModeLoader_RunArrange };
 Pmf_AC3E0 lbl_1_data_C93C = { 0, -1, (void (*)())ModeLoader_RunMyData };
-Pmf_AC3E0 lbl_1_data_C948 = { 0, -1, (void (*)())fn_1_AD098 };
+Pmf_AC3E0 lbl_1_data_C948 = { 0, -1, (void (*)())ModeLoader_RunRemovedMode };
 Pmf_AC3E0 lbl_1_data_C954 = { 0, -1, (void (*)())ModeLoader_RunWiiRemote };
 Pmf_AC3E0 lbl_1_data_C960 = { 0, -1, (void (*)())ModeLoader_RunHomeRun };
 Pmf_AC3E0 lbl_1_data_C96C = { 0, -1, (void (*)())ModeLoader_RunCards };
@@ -1149,20 +1149,22 @@ void ModeLoader_LeaveMyData(void *arg0) {
 #pragma optimize_for_size reset
 extern s8 lbl_1_bss_78F8;
 #pragma cplusplus off
-void fn_1_AD154(void *arg0);
-void fn_1_AD164(void *arg0);
-void fn_1_AD17C(void *arg0);
+void ModeLoader_FinishRemovedMode(void *arg0);
+void ModeLoader_WaitRemovedMode(void *arg0);
+void ModeLoader_LeaveRemovedMode(void *arg0);
 typedef struct Pmf_AD098 { s32 delta; s32 index; void (*fn)(); } Pmf_AD098;
 typedef struct Step_AD098 { Pmf_AD098 v; const char *name; } Step_AD098;
 #pragma explicit_zero_data on
 Step_AD098 lbl_1_data_CE38[3] = { { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" } };
-Pmf_AD098 lbl_1_data_CE68 = { 0, -1, (void (*)())fn_1_AD154 };
-Pmf_AD098 lbl_1_data_CE74 = { 0, -1, (void (*)())fn_1_AD164 };
-Pmf_AD098 lbl_1_data_CE80 = { 0, -1, (void (*)())fn_1_AD17C };
+Pmf_AD098 lbl_1_data_CE68 = { 0, -1, (void (*)())ModeLoader_FinishRemovedMode };
+Pmf_AD098 lbl_1_data_CE74 = { 0, -1, (void (*)())ModeLoader_WaitRemovedMode };
+Pmf_AD098 lbl_1_data_CE80 = { 0, -1, (void (*)())ModeLoader_LeaveRemovedMode };
 #pragma explicit_zero_data reset
 #pragma use_lmw_stmw off
 #pragma pool_data on
-void fn_1_AD098(void * arg0_) {
+/* Loader of the parts of the program: a place without a mode. No number of ModeLoader_ChooseMode goes to it, and its steps
+   load nothing: docs/curiosities.md. */
+void ModeLoader_RunRemovedMode(void * arg0_) {
     u8 *arg0 = (u8 *)arg0_;
     if (!lbl_1_bss_78F8) {
         lbl_1_data_CE38[0].v = lbl_1_data_CE68;
@@ -1176,19 +1178,19 @@ void fn_1_AD098(void * arg0_) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 #pragma pop
-void fn_1_AD154(void *arg0) {
+void ModeLoader_FinishRemovedMode(void *arg0) {
     *(s32 *)((char *)arg0 + 0x40) = 0;
     StepStack_GoNext((char *)arg0 + 0x9c);
 }
 
-void fn_1_AD164(void *arg0) {
+void ModeLoader_WaitRemovedMode(void *arg0) {
     if (*(s32 *)((char *)arg0 + 0x40) != 2) {
         return;
     }
     StepStack_GoNext((char *)arg0 + 0x9c);
 }
 
-void fn_1_AD17C(void *arg0) {
+void ModeLoader_LeaveRemovedMode(void *arg0) {
     StepStack_SetOuterStep((char *)arg0 + 0x9c, 0xe);
 }
 

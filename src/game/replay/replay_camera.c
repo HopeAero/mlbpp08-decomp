@@ -320,7 +320,7 @@ struct ReplayTick_52B61C {
     u8 pad0[0x68];
     u8 holder;                  /* 0x68: fielder with the ball, from 1 */
 };
-/* switches to choose the shots by hand and to freeze the camera */
+/* switches to choose the shots by hand and to freeze the camera; nothing turns them on in the finished game */
 u8 choosePitch_52B61C, lbl_1_bss_1E7A1;
 static u8 pitchChoice_52B61C, hitChoice_52B61C;
 static u8 holdPos_52B61C, holdTarget_52B61C, holdZoom_52B61C;

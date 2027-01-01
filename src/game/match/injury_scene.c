@@ -597,20 +597,21 @@ extern "C" void InjuryScene_ShowInjuredMan(Scene_339BD4 *self, u8 *player, u32 r
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsLifeMode(void);
-/* Which of the four entrance motions is played: chosen with the buttons in the test modes, by reason otherwise. */
-s32 InjuryScene_ChooseMotion(void *arg0, u32 reason, u8 buttons) {
+/* Which of the four entrance motions is played: in Season, League and MLB Life by the injury that was rolled
+   (MatchInjury_RollAndApply), and if there is none, by how it happened. */
+s32 InjuryScene_ChooseMotion(void *arg0, u32 reason, u8 injury) {
     s32 motion = 4;
 
     if (Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0 || Match_IsLifeMode() != 0) {
-        if (buttons & 1) {
+        if (injury & 1) {
             motion = 3;
-        } else if (buttons & 2) {
+        } else if (injury & 2) {
             motion = 2;
-        } else if (buttons & 4) {
+        } else if (injury & 4) {
             motion = 1;
-        } else if (buttons & 8) {
+        } else if (injury & 8) {
             motion = 0;
-        } else if (buttons & 0x10) {
+        } else if (injury & 0x10) {
             motion = 0;
         }
     }
