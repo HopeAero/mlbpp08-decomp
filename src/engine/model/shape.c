@@ -6,6 +6,7 @@
 #include "engine/system/engine.h"
 #include "engine/math/buttons.h"
 #include "engine/math/skin.h"
+#include "engine/math/anim_track.h"
 #include "engine/system/main.h"
 #include "engine/memory.h"
 #include "engine/model/skin_model.h"
@@ -18,14 +19,14 @@ s32 DiscCheck_Start(void);
 s32 Display_GetNode(void);
 void *Heap_AllocFromTail(void *, u32, s32);
 s32 Shape_GetMeshCount(void *);
-s32 fn_8005810C(void *, u8 *);
-s32 fn_800581AC(void *, s32);
-s32 fn_800581C0(void *, s32);
-s32 fn_8005821C(void *, s32);
-s32 fn_80058230(void *, s32 *);
-s32 fn_800582B8(void *, s32);
-s32 fn_800582CC(void *, s32);
-s32 fn_80058328(void *, s32);
+s32 fn_8005810C(AnimTrack *, u8 *);
+s32 fn_800581AC(AnimTrack *, s32);
+s32 fn_800581C0(AnimTrack *, s32);
+s32 fn_8005821C(AnimTrack *, s32);
+s32 fn_80058230(AnimTrack *, s32 *);
+s32 fn_800582B8(AnimTrack *, s32);
+s32 fn_800582CC(AnimTrack *, s32);
+s32 fn_80058328(AnimTrack *, s32);
 #ifdef __cplusplus
 }
 #endif
@@ -45,6 +46,19 @@ typedef struct Unk800592CCEntry {
     u8 unk10[12];
 } Unk800592CCEntry;
 
+
+/* A model with its meshes. A model whose vertices change has several copies of them (buffers), used in turns. */
+typedef struct Shape {
+    /* 00 */ u8 unk0[0xC];       /* ListNode */
+    /* 0C */ void *vtbl;
+    /* 10 */ s32 unk10;
+    /* 14 */ s32 unk14;
+    /* 18 */ s32 buffer;         /* the one in use */
+    /* 1C */ s32 bufferCount;
+    /* 20 */ Unk800592CCEntry *meshes; /* meshCount for each buffer */
+    /* 24 */ s32 meshCount;
+    /* 28 */ s32 unk28;
+} Shape;
 
 /* A display list and the entries that point at them. */
 typedef struct DispListInfo {
@@ -144,28 +158,28 @@ extern "C" {
 #pragma pop
 
 void Skin_SetSkeleton(void *__restrict arg0, s32 *__restrict arg1) {
-    M2C_FIELD(arg0, s32 **, 0x10) = arg1;
-    M2C_FIELD(arg0, s32 *, 0) = arg1[0] & 0x10;
-    M2C_FIELD(arg0, s32 *, 0x44) = arg1[6];
-    M2C_FIELD(arg0, s32 *, 0x4C) = arg1[7];
+    ((Skin *)arg0)->shape = (ShapeData *)arg1;
+    ((Skin *)arg0)->unk0 = ((ShapeData *)arg1)->flags & 0x10;
+    ((Skin *)arg0)->links = ((ShapeData *)arg1)->boneLinks;
+    ((Skin *)arg0)->rest = (f32 (*)[3][4])((ShapeData *)arg1)->restMatrices;
 }
 
-s32 fn_8005810C(void *arg0, u8 *arg1) {
+s32 fn_8005810C(AnimTrack *arg0, u8 *arg1) {
     extern void (*lbl_8031AEA0)(s32, s32, s32, s16 *, s16 *);
     extern void *lbl_8031AEA4;
     extern void *lbl_8031AEA8;
     register s32 *flags;
 
-    M2C_FIELD(arg0, s16 *, 0x44) = M2C_FIELD(arg1, s16 *, 0x14);
-    flags = M2C_FIELD(arg0, s32 **, 8);
-    M2C_FIELD(arg0, u8 *, 0x46) = arg1[0x16];
-    M2C_FIELD(arg0, u8 *, 0x47) = arg1[0x17];
-    M2C_FIELD(arg0, s32 *, (unsigned)0x18) = M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, f32 *, 0x1C) = M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x20) = M2C_FIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0x24) = M2C_FIELD(arg1, f32 *, 0xC);
-    M2C_FIELD(arg0, f32 *, 0x28) = M2C_FIELD(arg1, f32 *, (u32)0x10);
-    M2C_FIELD(arg0, s32 *, 0x4C) = (s32)((u8 *)arg0 + 0x18);
+    arg0->unk44 = *(s16 *)(arg1 + 0x14);
+    flags = arg0->data;
+    arg0->unk46 = arg1[0x16];
+    arg0->unk47 = arg1[0x17];
+    arg0->key.flags = ((AnimKey *)arg1)->flags;
+    arg0->key.unk4[0] = ((AnimKey *)arg1)->unk4[0];
+    arg0->key.unk4[1] = ((AnimKey *)arg1)->unk4[1];
+    arg0->key.unk4[2] = ((AnimKey *)arg1)->unk4[2];
+    arg0->key.unk4[3] = ((AnimKey *)arg1)->unk4[3];
+    arg0->current = (s32)&arg0->key;
     if (*flags & 8) {
         lbl_8031AEA4 = (void *)AnimKeys_ReadColors;
     } else {
@@ -173,21 +187,21 @@ s32 fn_8005810C(void *arg0, u8 *arg1) {
         lbl_8031AEA0 = (*flags & 4) ? AnimKeys_ReadShorts : AnimKeys_ReadPacked;
     }
     lbl_8031AEA8 = arg0;
-    return M2C_FIELD(arg0, s32 *, 0x4C);
+    return arg0->current;
 }
 
-s32 fn_800581AC(void *arg0, s32 arg1) {
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 *, 0xC) + (arg1 * 0x18);
+s32 fn_800581AC(AnimTrack *arg0, s32 arg1) {
+    return ((s32 *)arg0->data)[3] + (arg1 * 0x18);
 }
 
-s32 fn_800581C0(void *arg0, s32 arg1) {
+s32 fn_800581C0(AnimTrack *arg0, s32 arg1) {
     extern void (*lbl_8031AEA0)(s32, s32, s32, s16 *, s16 *);
     extern void *lbl_8031AEA4;
     extern void *lbl_8031AEA8;
     s32 *flags;
 
-    M2C_FIELD(arg0, s32 *, 0x4C) = arg1;
-    flags = M2C_FIELD(arg0, s32 **, 8);
+    arg0->current = arg1;
+    flags = arg0->data;
     if (*flags & 8) {
         lbl_8031AEA4 = (void *)AnimKeys_ReadColors;
     } else {
@@ -195,26 +209,26 @@ s32 fn_800581C0(void *arg0, s32 arg1) {
         lbl_8031AEA0 = (*flags & 4) ? AnimKeys_ReadShorts : AnimKeys_ReadPacked;
     }
     lbl_8031AEA8 = arg0;
-    return M2C_FIELD(arg0, s32 *, 0x4C);
+    return arg0->current;
 }
 
-s32 fn_8005821C(void *arg0, s32 arg1) {
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 *, 0xC) + (arg1 * 0x30);
+s32 fn_8005821C(AnimTrack *arg0, s32 arg1) {
+    return ((s32 *)arg0->data)[3] + (arg1 * 0x30);
 }
 
-s32 fn_80058230(void *arg0, s32 *arg1) {
+s32 fn_80058230(AnimTrack *arg0, s32 *arg1) {
     extern void (*lbl_8031AEA0)(s32, s32, s32, s16 *, s16 *);
     extern void *lbl_8031AEA4;
     extern void *lbl_8031AEA8;
     s32 *flags;
 
-    M2C_FIELD(arg0, s32 *, (unsigned)0x18) = arg1[0];
-    flags = M2C_FIELD(arg0, s32 **, 8);
-    M2C_FIELD(arg0, f32 *, 0x1C) = ((f32 *)arg1)[1];
-    M2C_FIELD(arg0, f32 *, 0x20) = ((f32 *)arg1)[2];
-    M2C_FIELD(arg0, f32 *, 0x24) = ((f32 *)arg1)[3];
-    M2C_FIELD(arg0, f32 *, 0x28) = ((f32 *)arg1)[4];
-    M2C_FIELD(arg0, s32 *, 0x4C) = (s32)((u8 *)arg0 + 0x18);
+    arg0->key.flags = arg1[0];
+    flags = arg0->data;
+    arg0->key.unk4[0] = ((f32 *)arg1)[1];
+    arg0->key.unk4[1] = ((f32 *)arg1)[2];
+    arg0->key.unk4[2] = ((f32 *)arg1)[3];
+    arg0->key.unk4[3] = ((f32 *)arg1)[4];
+    arg0->current = (s32)&arg0->key;
     if (*flags & 8) {
         lbl_8031AEA4 = (void *)AnimKeys_ReadColors;
     } else {
@@ -222,21 +236,21 @@ s32 fn_80058230(void *arg0, s32 *arg1) {
         lbl_8031AEA0 = (*flags & 4) ? AnimKeys_ReadShorts : AnimKeys_ReadPacked;
     }
     lbl_8031AEA8 = arg0;
-    return M2C_FIELD(arg0, s32 *, 0x4C);
+    return arg0->current;
 }
 
-s32 fn_800582B8(void *arg0, s32 arg1) {
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 *, 0xC) + (arg1 * 0x14);
+s32 fn_800582B8(AnimTrack *arg0, s32 arg1) {
+    return ((s32 *)arg0->data)[3] + (arg1 * 0x14);
 }
 
-s32 fn_800582CC(void *arg0, s32 arg1) {
+s32 fn_800582CC(AnimTrack *arg0, s32 arg1) {
     extern void (*lbl_8031AEA0)(s32, s32, s32, s16 *, s16 *);
     extern void *lbl_8031AEA4;
     extern void *lbl_8031AEA8;
     s32 *flags;
 
-    M2C_FIELD(arg0, s32 *, 0x4C) = arg1;
-    flags = M2C_FIELD(arg0, s32 **, 8);
+    arg0->current = arg1;
+    flags = arg0->data;
     if (*flags & 8) {
         lbl_8031AEA4 = (void *)AnimKeys_ReadColors;
     } else {
@@ -244,7 +258,7 @@ s32 fn_800582CC(void *arg0, s32 arg1) {
         lbl_8031AEA0 = (*flags & 4) ? AnimKeys_ReadShorts : AnimKeys_ReadPacked;
     }
     lbl_8031AEA8 = arg0;
-    return M2C_FIELD(arg0, s32 *, 0x4C);
+    return arg0->current;
 }
 
 /* What a shape object (Shape_Create) owns: groups of parts, each part with its own list of buffers. */
@@ -303,8 +317,8 @@ static inline void FreeShapeGroups(ShapeObject *shape) {
     }
 }
 
-s32 fn_80058328(void *arg0, s32 arg1) {
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 *, 0xC) + (arg1 * 0x2C);
+s32 fn_80058328(AnimTrack *arg0, s32 arg1) {
+    return ((s32 *)arg0->data)[3] + (arg1 * 0x2C);
 }
 
 #pragma cplusplus on
@@ -317,18 +331,18 @@ extern "C" void *Shape_Create(s32 arg0, s32 arg1) {
     object = (Unk8005833C *)Memory_New(0x2C);
     if (object != 0) {
         ListNode_Init(object);
-        M2C_FIELD(object, void **, 0xC) = ((u8 *)lbl_801569B8);
-        M2C_FIELD(object, s32 *, 0x10) = 0;
-        M2C_FIELD(object, s32 *, 0x14) = 0;
-        M2C_FIELD(object, s32 *, 0x18) = 0;
-        M2C_FIELD(object, s32 *, 0x1C) = 0;
-        M2C_FIELD(object, s32 *, 0x20) = 0;
-        M2C_FIELD(object, s32 *, 0x24) = 0;
-        M2C_FIELD(object, s32 *, 0x28) = 0;
+        ((Shape *)object)->vtbl = lbl_801569B8;
+        ((Shape *)object)->unk10 = 0;
+        ((Shape *)object)->unk14 = 0;
+        ((Shape *)object)->buffer = 0;
+        ((Shape *)object)->bufferCount = 0;
+        ((Shape *)object)->meshes = 0;
+        ((Shape *)object)->meshCount = 0;
+        ((Shape *)object)->unk28 = 0;
     }
     if (arg1 > 0) {
         result = Shape_CopyGroups(object, arg0, arg1);
-        M2C_FIELD(object, s32 *, 0x10) = result;
+        ((Shape *)object)->unk10 = result;
         if (result == 0) {
             if (object != 0) {
                 if (object != 0) {
@@ -502,12 +516,12 @@ s32 Shape_CopyGroups(void *self, s32 source, s32 groupCount) {
 /* Moves on to the next copy of the mesh data (a shape keeps several to draw one while the next is written). */
 s32 Shape_SelectNextBuffer(void *shape) {
     s32 index;
-    if (++M2C_FIELD(shape, s32 *, 0x18) < M2C_FIELD(shape, s32 *, 0x1C)) {
-        index = M2C_FIELD(shape, s32 *, 0x18);
+    if (++((Shape *)shape)->buffer < ((Shape *)shape)->bufferCount) {
+        index = ((Shape *)shape)->buffer;
     } else {
         index = 0;
     }
-    M2C_FIELD(shape, s32 *, 0x18) = index;
+    ((Shape *)shape)->buffer = index;
     return index;
 }
 #pragma push
@@ -724,35 +738,35 @@ void Shape_FreeMeshes(void *arg0) {
 }
 
 s32 Shape_GetMeshCount(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x24);
+    return ((Shape *)arg0)->meshCount;
 }
 
 s32 Shape_GetMesh(void *arg0, s32 arg1) {
-    return M2C_FIELD(arg0, s32 *, 0x20) + (arg1 * 0x1C);
+    return (s32)&((Shape *)arg0)->meshes[arg1];
 }
 
 s32 Shape_GetUVs(void *arg0, s32 arg1) {
-    Unk800592CCEntry *entry = &M2C_FIELD(arg0, Unk800592CCEntry **, 0x20)[arg1 + M2C_FIELD(arg0, s32 *, 0x18) * M2C_FIELD(arg0, s32 *, 0x24)];
+    Unk800592CCEntry *entry = &((Shape *)arg0)->meshes[arg1 + ((Shape *)arg0)->buffer * ((Shape *)arg0)->meshCount];
     if ((((Unk800592CCEntry *)entry)->unk10[8] >> 3) & 1) {
-        return M2C_FIELD(M2C_FIELD(entry, void **, 0), s32 *, 0x18);
+        return (s32)((DispListEntry *)entry)->info->data;
     }
     return 0;
 }
 
 s32 Shape_GetPositions(void *arg0, s32 arg1) {
-    return M2C_FIELD(arg0, Unk800592CCEntry **, 0x20)[arg1 + M2C_FIELD(arg0, s32 *, 0x18) * M2C_FIELD(arg0, s32 *, 0x24)].unk8;
+    return ((Shape *)arg0)->meshes[arg1 + ((Shape *)arg0)->buffer * ((Shape *)arg0)->meshCount].unk8;
 }
 
 s32 Shape_GetNormals(void *arg0, s32 arg1) {
     s32 (*records)[7];
     s32 index;
-    index = M2C_FIELD(arg0, s32 *, 0x18) * M2C_FIELD(arg0, s32 *, 0x24);
-    records = M2C_FIELD(arg0, s32 (**)[7], 0x20);
+    index = ((Shape *)arg0)->buffer * ((Shape *)arg0)->meshCount;
+    records = (s32 (*)[7])((Shape *)arg0)->meshes;
     return records[arg1 + index][3];
 }
 
 u32 Shape_GetVertexCount(void *arg0, s32 arg1) {
-    Unk800592CCEntry *entry = &M2C_FIELD(arg0, Unk800592CCEntry **, 0x20)[arg1 + M2C_FIELD(arg0, s32 *, 0x18) * M2C_FIELD(arg0, s32 *, 0x24)];
+    Unk800592CCEntry *entry = &((Shape *)arg0)->meshes[arg1 + ((Shape *)arg0)->buffer * ((Shape *)arg0)->meshCount];
     return (u32)(entry->unkC - entry->unk8) / 12;
 }
 #pragma use_lmw_stmw on
