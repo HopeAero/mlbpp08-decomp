@@ -7,4 +7,6 @@ void ModelTextures_InitTypeTag(void) {
     gModelTexturesTypeTag = 0x23D;
 }
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_8005F370_ctor)(void) = ModelTextures_InitTypeTag;
+#pragma force_active reset

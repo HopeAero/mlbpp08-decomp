@@ -39,7 +39,7 @@
 BD_ADDR const bd_addr_any = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
 
 // .sbss2
-extern BD_ADDR const bd_addr_null;
+BD_ADDR const bd_addr_null;
 
 /*******************************************************************************
  * functions

@@ -13,4 +13,6 @@ void LifeNews_InitStatics(void) {
     LifeWildCardList_Create(lbl_1_bss_1D780 + 0x60);
     __register_global_object(lbl_1_bss_1D780 + 0x60, LifeWildCardList_Destroy, lbl_1_bss_1D780 + 0x50);
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_477F28_ctor)(void) = LifeNews_InitStatics;
+#pragma force_active reset

@@ -7,4 +7,6 @@ void fn_8000E18C(void) {
     gProjectedShadowShaderTypeTag = 0x23D;
 }
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_8000E18C_ctor)(void) = fn_8000E18C;
+#pragma force_active reset

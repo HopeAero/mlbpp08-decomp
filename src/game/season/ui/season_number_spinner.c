@@ -670,7 +670,9 @@ void fn_1_57C3AC(void) {
     ((void (*)(void *, f32, f32))Math_SetPoint)(&lbl_1_bss_1EA70, 0.0f, -21.0f);
     ((void (*)(void *, f32, f32))Math_SetPoint)(&lbl_1_bss_1EA80, 0.0f, 27.0f);
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_57C3AC_ctor)(void) = fn_1_57C3AC;
+#pragma force_active reset
 
 void *lbl_1_data_14B630[8] = {
     0, 0, (void *)SeasonNumberSpinner_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage,

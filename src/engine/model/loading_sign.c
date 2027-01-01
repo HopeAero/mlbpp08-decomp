@@ -614,7 +614,9 @@ void fn_80010B40(void) {
     lbl_80236660[9] = lbl_80146350[9].x + 28;
 }
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_80010B40_ctor)(void) = fn_80010B40;
+#pragma force_active reset
 
 f32 lbl_80236660[10];
 void *gLoadingSign;

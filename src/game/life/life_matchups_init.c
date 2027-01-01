@@ -29,5 +29,7 @@ extern "C" void LifeMatchups_InitStatics(void) {
     __register_global_object(&lbl_1_bss_1DEE8, IdList_Destroy, &fourthRegistration);
 }
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const LifeMatchups_ctor)(void) = LifeMatchups_InitStatics;
+#pragma force_active reset
 #pragma cplusplus reset

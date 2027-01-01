@@ -15,7 +15,9 @@ struct S164564 {
 };
 S164564 lbl_1_data_164564 = { 0x000d0400, 0x000d0000, 0x000d0000, 0x000d4000, 0x08051001, 0x00000004, 0, 0, 0 };
 extern "C" void fn_1_6E0FD0(void);
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_6E0FD0_ctor)(void) = fn_1_6E0FD0;
+#pragma force_active reset
 #pragma cplusplus reset
 
 #pragma cplusplus on

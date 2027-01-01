@@ -85,4 +85,6 @@ void Skeleton_InitRestPlaces(void) {
     s[18].z = c[34];
     s[18].w = c[35];
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const Skeleton_InitRestPlaces_ctor)(void) = Skeleton_InitRestPlaces;
+#pragma force_active reset

@@ -7,4 +7,6 @@ void BuiltinText_InitTypeId(void) {
     gBuiltinTextTypeId = 0x23D;
 }
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_8001FFC8_ctor)(void) = BuiltinText_InitTypeId;
+#pragma force_active reset

@@ -749,4 +749,6 @@ void Memory_InitStatics(void) {
 }
 #pragma pool_data reset
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_8005B210_ctor)(void) = Memory_InitStatics;
+#pragma force_active reset

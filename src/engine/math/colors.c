@@ -2,7 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 void Color_InitConstants(void);
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_80063ADC_ctor)(void) = Color_InitConstants;
+#pragma force_active reset
 
 static f32 *Vec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w) {
     v[0] = x;

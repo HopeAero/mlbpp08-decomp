@@ -17,4 +17,6 @@ void fn_80041738(void) {
 u32 lbl_802A5B30[4];
 u32 lbl_802A5B20[4];
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_80041738_ctor)(void) = fn_80041738;
+#pragma force_active reset

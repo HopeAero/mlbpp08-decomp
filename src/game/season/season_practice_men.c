@@ -1254,7 +1254,9 @@ extern "C" void SeasonPractice_InitBallPlaces(void) {
     Vec_Subtract(&throwStartA, throwEndA, Vec_Scale(Vec_Scale2(throwDirection, lbl_1_data_1617A0), lbl_1_data_1617A4));
     Vec_Subtract(&throwStartB, throwEndB, Vec_Scale(Vec_Scale2(throwDirection, lbl_1_data_1617A0), lbl_1_data_1617A4));
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const SeasonPractice_InitBallPlaces_ctor)(void) = SeasonPractice_InitBallPlaces;
+#pragma force_active reset
 #pragma cplusplus reset
 
 u32 lbl_1_data_161810[4] = { 0, 14, 33, 39 };

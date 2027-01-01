@@ -23,7 +23,9 @@ void LifePracticePanel_InitStatics(void) {
     lbl_1_bss_136A8 = pool[1] / lbl_1_data_1331BC;
 }
 #pragma cplusplus reset
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_408BA8_ctor)(void) = LifePracticePanel_InitStatics;
+#pragma force_active reset
 
 u32 lbl_1_bss_13700[2];
 u32 pitchSkills2B_40D8E8[20];

@@ -2267,7 +2267,9 @@ extern "C" void DraftProspectMenu_InitChartColors(void) {
     ((void (*)(void *, f32, f32, f32, f32))Math_SetFourFloats)(&borderColor644, 0.68235296f, 0.32156864f, 0.0f, 1.0f);
     ((void (*)(void *, f32, f32))Math_SetPoint)(&chartCentre644, 147.0f, -31.0f);
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const DraftProspectMenu_InitChartColors_ctor)(void) = DraftProspectMenu_InitChartColors;
+#pragma force_active reset
 #pragma cplusplus reset
 
 extern void Screen_EndSheet(void *);

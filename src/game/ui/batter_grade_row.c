@@ -341,7 +341,9 @@ void fn_1_F4C4(void) {
     Math_FillVec4(&lbl_1_bss_180[2], 144.0f, 21.0f, 0.0f, 1.0f);
     Math_FillVec4(&lbl_1_bss_180[3], 173.0f, 22.0f, 0.0f, 1.0f);
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_F4C4_ctor)(void) = fn_1_F4C4;
+#pragma force_active reset
 
 extern void *Screen_AttachNodeAt(void *, void *, s32);
 extern void BatterGradeRow_Build(void *, s32);

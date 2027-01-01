@@ -7,4 +7,6 @@ void DefaultRender_InitTypeTag(void) {
     gDefaultRenderTypeTag = 0x23D;
 }
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_80060C54_ctor)(void) = DefaultRender_InitTypeTag;
+#pragma force_active reset

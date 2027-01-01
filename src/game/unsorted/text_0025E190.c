@@ -8,4 +8,6 @@ extern u8 lbl_1_bss_EA28[16];
 void fn_1_25E190(void) {
     Math_SetRect(lbl_1_bss_EA28, ((const f32 *)gMatchLineupMenuFiles)[43], ((const f32 *)gMatchLineupMenuFiles)[44], ((const f32 *)gMatchLineupMenuFiles)[45], ((const f32 *)gMatchLineupMenuFiles)[46]);
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_25E190_ctor)(void) = fn_1_25E190;
+#pragma force_active reset

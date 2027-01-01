@@ -7,4 +7,6 @@ void Sprite_InitTypeId(void) {
     gSpriteTypeId = 0x23D;
 }
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_8001D974_ctor)(void) = Sprite_InitTypeId;
+#pragma force_active reset

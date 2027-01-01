@@ -1223,14 +1223,10 @@ libs/RVL_SDK/mtx/vec.c:
 	.sdata2     start:0x8031C2E0 end:0x8031C2E8
 
 libs/RVL_SDK/dvd/dvdfs.c:
-	.text       start:0x800A93C4 end:0x800A9E0C
-	.data       start:0x80222748 end:0x802228AC
+	.text       start:0x800A93C4 end:0x800A9EC4
+	.data       start:0x80222748 end:0x802228D8
 	.sdata      start:0x8031A610 end:0x8031A620
 	.sbss       start:0x8031B300 end:0x8031B320
-
-libs/from/pbr/RVL_SDK/dvd/dvdfs.c:
-	.text       start:0x800A9E0C end:0x800A9EC4
-	.data       start:0x802228AC end:0x802228D8
 
 libs/from/ipl/RVL_SDK/dvd/dvd.c:
 	.text       start:0x800A9EC4 end:0x800AEB58
@@ -1640,6 +1636,7 @@ libs/RVL_SDK/bte/btu_task1.c:
 
 libs/RVL_SDK/bte/bd.c:
 	.text       start:0x800D887C end:0x800D8950
+	.sbss2      start:0x8031CAD0 end:0x8031CAD8
 
 libs/RVL_SDK/bte/bta_sys_conn.c:
 	.text       start:0x800D8950 end:0x800D8BA4
@@ -1696,7 +1693,6 @@ libs/RVL_SDK/bte/bta_hh_main.c:
 libs/RVL_SDK/bte/bta_hh_utils.c:
 	.text       start:0x800DE39C end:0x800DE748
 	.data       start:0x8022B0F0 end:0x8022B3B0
-	.sbss2      start:0x8031CAD0 end:0x8031CAD8
 
 libs/RVL_SDK/bte/btm_acl.c:
 	.text       start:0x800DE748 end:0x800E048C

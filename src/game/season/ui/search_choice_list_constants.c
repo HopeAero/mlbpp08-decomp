@@ -12,4 +12,6 @@ void PlayerSearchChoiceList_InitCursorSize(void) {
 const f32 lbl_1_rodata_3C48C[1] = { 26.0f };
 
 /* the static objects of the file are set up by this function */
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_5A06C4_ctor)(void) = PlayerSearchChoiceList_InitCursorSize;
+#pragma force_active reset

@@ -63,4 +63,6 @@ void Contract_InitSalaryByValue(void) {
     t->scale = 5000;
 }
 #pragma pop
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_60C988_ctor)(void) = Contract_InitSalaryByValue;
+#pragma force_active reset

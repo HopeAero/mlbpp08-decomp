@@ -452,7 +452,9 @@ extern "C" void LifeFamilyCard_InitStatics(void) {
     s08_47D[2] = s00_47D[0];
     s08_47D[3] = s04_47D[0];
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_47E348_ctor)(void) = LifeFamilyCard_InitStatics;
+#pragma force_active reset
 #pragma cplusplus reset
 
 void *lbl_1_data_13B1A8[16] = {

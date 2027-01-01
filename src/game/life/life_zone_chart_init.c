@@ -18,4 +18,6 @@ void Contract_InitLifeOffer(void) {
     gLifeContractOffer.unkC = 0;
     gLifeContractOffer.unk10 = 0;
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_401750_ctor)(void) = Contract_InitLifeOffer;
+#pragma force_active reset

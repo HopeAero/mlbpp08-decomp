@@ -14,7 +14,9 @@ struct S6C1C {
 };
 S6C1C lbl_1_data_6C1C = { 0x000d0400, 0x000d0000, 0x000d0000, 0x000d4000, 0x08051001, 0x00000004, 0, 0, 0 };
 extern "C" void fn_1_63E10(void);
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_63E10_ctor)(void) = fn_1_63E10;
+#pragma force_active reset
 #pragma cplusplus reset
 
 

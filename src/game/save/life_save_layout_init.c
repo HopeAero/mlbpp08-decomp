@@ -22,7 +22,9 @@ extern "C" void fn_1_6539C(void) {
     lbl_1_data_6F54.b = s3_6F50;
     lbl_1_data_6F54.c = s2_6F40;
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_6539C_ctor)(void) = fn_1_6539C;
+#pragma force_active reset
 #pragma cplusplus reset
 
 void *lbl_1_data_6F78[14] = {

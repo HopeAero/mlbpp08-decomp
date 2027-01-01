@@ -34,7 +34,9 @@ void ProfileMainMenu_InitStatics(void) {
     sFile51891C.ext = ext;
     Math_SetRect(lbl_1_bss_1E778, values[0], values[1], values[2], values[3]);
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_51891C_ctor)(void) = ProfileMainMenu_InitStatics;
+#pragma force_active reset
 
 extern void Screen_EndSheet(void *);
 extern void Screen_ForgetChild(void *, void *);

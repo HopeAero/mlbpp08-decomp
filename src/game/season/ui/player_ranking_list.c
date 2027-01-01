@@ -847,4 +847,6 @@ void *lbl_1_data_14C608[96] = {
     (void *)PlayerRankingList_ClearPlayerRows, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_587F4C_ctor)(void) = PlayerRankingList_InitColors;
+#pragma force_active reset

@@ -16,4 +16,6 @@ void AskingSalary_InitPerformanceCurve(void) {
     SalaryCurve_SetStretch((s32 *)(gSalaryByPerformance + 0xC0), 0x190, 0x1C2, 0x3A98, 0x4E20);
 }
 /* This file's static initializer, run through the module's constructor list. */
+#pragma force_active on
 __declspec(section ".ctors") void (*const ctor_1_5C6C00)(void) = AskingSalary_InitPerformanceCurve;
+#pragma force_active reset

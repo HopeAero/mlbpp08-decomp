@@ -7,4 +7,6 @@ void Picture_InitTypeId(void) {
     gPictureTypeId = 0x23D;
 }
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_8001F670_ctor)(void) = Picture_InitTypeId;
+#pragma force_active reset

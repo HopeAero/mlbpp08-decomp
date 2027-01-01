@@ -14,4 +14,6 @@ void fn_1_328C0(void) {
 
 u32 gKeptArrangeTeam[2306];
 u32 lbl_1_bss_4B40[4];
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_328C0_ctor)(void) = fn_1_328C0;
+#pragma force_active reset

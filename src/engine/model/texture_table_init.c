@@ -7,4 +7,6 @@ void fn_80017C48(void) {
     gTextureTableType = 0x23D;
 }
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_80017C48_ctor)(void) = fn_80017C48;
+#pragma force_active reset
