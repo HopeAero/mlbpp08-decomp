@@ -112,7 +112,7 @@ La primera orden enumera los 57 recorridos. La segunda escribe un `.csv` de cada
 
 Comprobado con el disco: cada curva tiene justo las claves que necesitan sus fotogramas, y ningún otro `.pack` tiene una tabla como estas.
 
-Para cambiar un recorrido, se escriben otros números en sus claves: el tamaño no cambia. Para uno más largo, se ponen las curvas nuevas al final del archivo y se cambian sus referencias y `frames`. Nadie lo ha probado todavía en el juego.
+Para cambiar un recorrido, se escriben otros números en sus claves: el tamaño no cambia. Para uno más largo, se ponen las curvas nuevas al final del archivo y se cambian sus referencias y `frames`. Sin verificar en ejecución.
 
 ## Entre entradas
 

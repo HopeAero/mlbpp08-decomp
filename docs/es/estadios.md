@@ -105,7 +105,7 @@ El cielo y las luces cuentan las entradas de dos formas que se diferencian en un
 
 En un estadio con viento propio va siempre igual. En los demás empieza por cualquiera y puede girar una en cada turno al bate, pero nunca más de dos desde donde empezó (`windStart`). La fuerza es de 0 a 3, y de 1 a 4 en los dos de Chicago y en San Francisco.
 
-Dos cosas son así en el original, y a alguien le puede interesar corregirlas en un mod:
+Dos fallos del original:
 
 - `Stadium_ChangeWind` sortea una fuerza con distintas probabilidades... y luego otra encima, con todas iguales. Durante el partido calcula una fuerza nueva, pero solo la guarda si se sale de los límites, así que nunca cambia.
 - En los estadios con viento propio, la calma menos uno es 255 (es un `u8`), y el límite lo deja en 3: el viento puede pasar de nada a lo más fuerte de una vez.
@@ -154,7 +154,7 @@ Otras cosas que se mueven: las fuentes de Kansas City, Denver y Anaheim entre en
 
 ### El muro izquierdo de Fenway
 
-La superficie 22 es una pieza plana que no se ve, de 12,8 m de alto, medio metro por delante del muro izquierdo de Fenway: avisa de que la pelota dio en él, y el comentarista tiene una frase para eso. Pero solo cuenta para el código de Rangers Ballpark (`RangersBallpark_Build`), cuya malla no tiene ninguna. Así que en el original esa frase no se oye nunca. Parece una equivocación de estadio. Para probarla, `FenwayPark_Build` haría lo mismo que el de Texas, y su `_GetHomeRunShow` devolvería 2. Nadie lo ha probado todavía.
+La superficie 22 es una pieza plana que no se ve, de 12,8 m de alto, medio metro por delante del muro izquierdo de Fenway: avisa de que la pelota dio en él, y el comentarista tiene una frase para eso. Pero solo cuenta para el código de Rangers Ballpark (`RangersBallpark_Build`), cuya malla no tiene ninguna. En el original, por tanto, la frase no se reproduce. Para probarla, `FenwayPark_Build` haría lo mismo que el de Texas, y su `_GetHomeRunShow` devolvería 2. Sin verificar en ejecución.
 
 ## Un estadio nuevo
 
