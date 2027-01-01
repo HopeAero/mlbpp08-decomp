@@ -130,15 +130,9 @@ extern vu32 CommandInfoCounter;
 
 vu32 CommandInfoCounter = 0;
 
-
-
-
-
 extern vBOOL Canceling;
 
-
 static vBOOL PauseFlag = 0;
-
 
 extern vs32 NumInternalRetry;
 
@@ -146,15 +140,12 @@ static vBOOL PausingFlag = 0;
 static BOOL FatalErrorFlag = 0;
 extern BOOL Breaking;
 
-
-
 vBOOL Canceling = 0;
 static vu32 ResumeFromHere = 0;
 
 vs32 NumInternalRetry = 0;
 extern BOOL ChangedDisc;
 extern vBOOL PreparingCover;
-
 
 static BOOL FirstTimeInBootrom = 0;
 BOOL Breaking = 0;
@@ -169,17 +160,12 @@ extern DVDPartitionInfo* BootGameInfo;
 extern DVDPartitionInfo* PartInfo;
 extern DVDGameTOC* GameToc;
 
-
 static vBOOL WaitingForCoverOpen = 0;
 
 static vBOOL WaitingForCoverClose = 0;
 static BOOL MotorStopped = 0;
 
-static u32 __DVDNumTmdBytes ALIGN32 = 0;
-
 extern vs64 LastResetEnd;
-
-
 
 extern BOOL ResetRequired;
 extern u32 LastError;
@@ -189,12 +175,7 @@ BOOL ChangedDisc = 0;
 vBOOL PreparingCover = 0;
 extern DVDCommandCallback CancelCallback;
 
-
-
 vu32 __DVDLayoutFormat = 0;
-
-
-
 
 BOOL DVDInitialized = 0;
 vu32 __BS2DVDLowIntType = 0;
@@ -202,7 +183,8 @@ vBOOL Prepared_8031B364 = 0;
 DVDPartitionInfo * BootGameInfo = 0;
 DVDPartitionInfo * PartInfo = 0;
 DVDGameTOC * GameToc = 0;
-vs64 LastResetEnd = { 0 };
+static u32 __DVDNumTmdBytes ALIGN32 = 0;
+vs64 LastResetEnd = 0;
 static u32 MotorState = 0;
 BOOL ResetRequired = 0;
 u32 LastError = 0;
@@ -213,7 +195,6 @@ static OSBootInfo* bootInfo = 0;
 static DVDDiskID* IDShouldBe = 0;
 static DVDCommandBlock* executing = 0;
 extern DVDStateProc LastState;
-
 
 static DVDCommandBlock DummyCommandBlock;
 extern DVDCommandBlock __DVDStopMotorCommandBlock;
@@ -261,8 +242,6 @@ void StampIntType(u32 intType) {
 
     OSRestoreInterrupts(enabled);
 }
-
-
 
 static void stateDownRotation(DVDCommandBlock* block);
 static void stateGettingError();
@@ -2459,4 +2438,6 @@ BOOL DVDOpenPartitionWithParamsAsync(DVDCommandBlock* block, DVDPartitionParams*
 }
 
 DVDCommandBlock __DVDStopMotorCommandBlock;
+/* nothing uses it: the game has room for one more block here */
+DVDCommandBlock lbl_802BCB00;
 DVDStateProc LastState = 0;

@@ -2217,5 +2217,5 @@ char lbl_80214038[72] = "<< RVL_SDK - THP \trelease build: Aug  8 2007 01:31:54 
 void *lbl_8031A530[2] = { (void *)&lbl_80214038, 0 };
 THPCoeff * __THPMCUBuffer[6];
 u8 * __THPLCWork512[3];
-f32 __THPIDCTWorkspace[64];
+f32 __THPIDCTWorkspace[64] __attribute__((aligned(32)));
 u8 * __THPLCWork672[3];

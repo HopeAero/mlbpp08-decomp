@@ -39,6 +39,7 @@ engine/math/buttons.c
 engine/math/math_2.c
 engine/math/mtx.c
 engine/math/skin.c
+engine/math/vec.c
 engine/model/default_render.c
 engine/model/default_render_init.c
 engine/model/display.c
@@ -932,6 +933,7 @@ libs/RVL_SDK/os/OSMessage.c
 libs/RVL_SDK/os/OSMutex.c
 libs/RVL_SDK/os/OSNandbootInfo.c
 libs/RVL_SDK/os/OSNet.c
+libs/RVL_SDK/os/OSPlayTime.c
 libs/RVL_SDK/os/OSRtc.c
 libs/RVL_SDK/os/OSStateFlags.c
 libs/RVL_SDK/os/OSThread.c
@@ -941,6 +943,7 @@ libs/RVL_SDK/sc/scapi_prdinfo.c
 libs/RVL_SDK/sc/scsystem.c
 libs/RVL_SDK/si/SISamplingRate.c
 libs/RVL_SDK/thp/THPAudio.c
+libs/RVL_SDK/thp/THPDec.c
 libs/RVL_SDK/tpl/TPL.c
 libs/RVL_SDK/vi/i2c.c
 libs/RVL_SDK/vi/vi3in1.c
@@ -983,6 +986,7 @@ libs/from/cf/RVL_SDK/hbm/nw4hbm/math/math_triangular.cpp
 libs/from/cf/RVL_SDK/hbm/nw4hbm/ut/ut_CharWriter.cpp
 libs/from/cf/RVL_SDK/hbm/nw4hbm/ut/ut_TextWriterBase.cpp
 libs/from/cf/RVL_SDK/hbm/sound/mix.cpp
+libs/from/cf/RVL_SDK/hbm/sound/seq.cpp
 libs/from/cf/RVL_SDK/hbm/sound/syn.cpp
 libs/from/cf/RVL_SDK/hbm/sound/synenv.cpp
 libs/from/cf/RVL_SDK/hbm/sound/synmix.cpp
@@ -996,6 +1000,7 @@ libs/from/cf/RVL_SDK/os/OSStateTM.c
 libs/from/cf/RVL_SDK/os/__ppc_eabi_init.cpp
 libs/from/cf/Runtime/src/__mem.c
 libs/from/cf/lib/nw4r/ut/ut_list.cpp
+libs/from/ipl/RVL_SDK/dvd/dvd.c
 libs/from/ipl/RVL_SDK/os/OS.c
 libs/from/ipl/RVL_SDK/vi/vi.c
 libs/from/mp8/dolphin/gx/GXTexture.c
