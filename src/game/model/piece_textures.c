@@ -86,6 +86,7 @@ void *PieceTextures_Destroy(void *arg0, s32 arg1) {
 /* One texture slot of the tables PieceTextures_Apply fills in. */
 /* The look of a character (character + 0x44): the handle (+C) of each picture or palette slot, 0x10 bytes apart; 0 when
    it has none. */
+/* Texture handles of a model, 0x10 bytes apart; 0 when the model has none. */
 typedef struct TexSource158FB4 {
     u8 pad0[0xC4];
     s32 lifeBodyPalette;

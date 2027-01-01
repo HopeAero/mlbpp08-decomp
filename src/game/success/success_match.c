@@ -1,4 +1,4 @@
-/* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
+/* Functions from 0x001F7214 to 0x001FB230 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
@@ -46,19 +46,11 @@
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
 
-extern s32 gSuccessPhase;
-typedef void (*VF214AF8)(void *, int);
-typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
-typedef void (*VF214AF8_0)(void *);
-typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
-#define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
-#define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern u8 lbl_1_bss_E7B0[];
 extern void *lbl_1_data_53AD0[];
 extern void Player_Destroy(void *, int);
 extern void __destroy_arr(void *, void (*)(void *, int), u32, u32);
 extern int Input_IsAcceptPressed(int);
-extern void Fade_SetFrames(int);
 extern void *Player_Copy(void *, void *);
 
 extern void SuccessAbilityList_MoveCursor(void *, s32);
@@ -132,152 +124,8 @@ typedef struct Unk8003E330 {
 
 extern void *lbl_1_data_534D8[];
 
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma fp_contract off
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-#pragma dont_inline on
-
-#pragma dont_inline reset
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma fp_contract reset
-
-#pragma dont_inline on
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
 extern void* SuccessMate_Destroy(void* arg0, int arg1);
-
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-extern void *lbl_1_data_53398[];
-extern f32 lbl_1_rodata_18550[2];
-extern s32 Fade_StartUncover(void);
-
-/* Prepares the points screen shown when a story ends. */
-void *SuccessPoints_Create(void *arg0) {
-    PointsScreen_Create(arg0);
-    *(u8 **)arg0 = ((u8 *)lbl_1_data_53398);
-    if (Fade_GetOpacity() != lbl_1_rodata_18550[0]) {
-        Fade_SetFrames(0x1E);
-        Fade_StartTo(lbl_1_rodata_18550[0]);
-        Fade_StartUncover();
-    }
-    return arg0;
-}
-
-#pragma dont_inline reset
-
-extern void *PointsScreen_Destroy(void *, s32);
-/* Destroys the points screen of Success. */
-void* SuccessPoints_Destroy(register void* arg0, register int arg1) {
-    if (arg0 != 0) {
-        PointsScreen_Destroy(arg0, 0);
-        if (arg1 > 0) Memory_Delete(arg0);
-    }
-    return arg0;
-}
-
-/* Makes the points screen of Success. */
-void *SuccessPoints_New(void *arg0) {
-    extern void *SuccessPoints_Create(void *);
-    void *p = Memory_New(0x3C60);
-    if (p != 0) {
-        p = SuccessPoints_Create(p);
-    }
-    if (p != 0) {
-        Task_Start(p, arg0, -1);
-    }
-    return p;
-}
-
-extern void *SuccessPoints_Create(void *);
-extern void *lbl_1_data_534B8[];
-/* Gives the points won with the story. */
-u16 SuccessPoints_GetPoints(void) {
-    return *(u16 *)(lbl_1_bss_BA58 + 0x2CAE);
-}
-
-#pragma cplusplus on
-/* Goes to the main menu when the points screen ends. */
-extern "C" void SuccessPoints_GoToMainMenu(Obj1F73C8 *arg0) {
-    arg0->vfC0(5, 0);
-}
-#pragma cplusplus reset
-
-#pragma dont_inline on
-/* Prepares the step where the new player is given his names. */
-void *SuccessNameEntry_Create(void *arg0, s32 arg1) {
-    UpdateTask_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_534B8);
-    *(s32 *)((u8 *)arg0 + 0x3C) = arg1;
-    *(s32 *)((u8 *)arg0 + 0x38) = 1;
-    *(s32 *)((u8 *)arg0 + 0x44) = 0;
-    lbl_1_bss_BA58[0x138] |= 0x40;
-    return arg0;
-}
-#pragma dont_inline reset
-
-extern void *Player_GetFirstName(void *);
-extern void *Player_GetLastName(void *);
-extern s32 gSuccessNameEntry[2];
-/* Destroys the name entry step. */
-void* SuccessNameEntry_Destroy(void* arg0, int arg1) {
-    if (arg0 != 0) {
-        gSuccessNameEntry[0] = 0;
-        UpdateTask_Destroy(arg0, 0);
-        if (arg1 > 0) Memory_Delete(arg0);
-    }
-    return arg0;
-}
-
-/* Makes the name entry step of a new player. */
-void SuccessNameEntry_New(void *arg0, void *arg1) {
-    void *p = Memory_New(0x48);
-    if (p != 0) {
-        p = SuccessNameEntry_Create(p, (s32)arg1);
-    }
-    gSuccessNameEntry[0] = (s32)p;
-    if (p != 0) {
-        gSuccessNameEntry[0] = (s32)((void *(*)(void *, void *, s32))Task_Start)(p, arg0, -1);
-    }
-}
-
-/* Opens the name screen with the names the player has now. */
-void SuccessNameEntry_OpenKeyboard(void *arg0) {
-    *(void **)((u8 *)arg0 + 0x44) = NameScreen_New(arg0);
-    NameScreen_SetFirstName(*(void **)((u8 *)arg0 + 0x44), Player_GetFirstName(lbl_1_bss_BA58));
-    NameScreen_SetLastName(*(void **)((u8 *)arg0 + 0x44), Player_GetLastName(lbl_1_bss_BA58));
-    NameScreen_SetShownName(*(void **)((u8 *)arg0 + 0x44), Player_GetSavedName(lbl_1_bss_BA58));
-}
-#pragma dont_inline on
 extern void PasswordPlayersMenu_Init(void *);
-extern void PointsScreen_Update(void *);
 extern void Screen_EndSheet(void *);
 extern void Screen_ForgetChild(void *, void *);
 extern void Screen_GoToNextScene(void *);
@@ -298,7 +146,6 @@ extern void SuccessBlinkWindow_SetBlinkOn(u8 *, s32, u8);
 extern void SuccessBlinkWindow_StartBlink(u8 *, s32, s32, u8, u8);
 extern void SuccessBlinkWindow_StopBlink(void *, s32, s32, s32);
 extern void SuccessBlinkWindow_UpdateBlinks(void *);
-extern void SuccessNameEntry_Update(void *arg0);
 extern void* SuccessPasswordInput_Destroy(void* arg0, int arg1);
 extern void* SuccessStatusPanel_Destroy(void* arg0, int arg1);
 extern void SuccessStatusPanel_ForgetChild(void *arg0, void *arg1);
@@ -315,94 +162,9 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_1F71C8(void);
-extern void fn_1_1F71CC(void *arg0, void *arg1);
 extern void fn_1_1FA580(void *arg0);
 extern void fn_1_1FA588(void);
 extern void fn_1_1FA74C(void *arg0, void *arg1);
-void *lbl_1_data_53398[58] = {
-    0, 0, (void *)SuccessPoints_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
-    (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)PointsScreen_LoadFiles,
-    (void *)Screen_WaitFiles, (void *)PointsScreen_StartBuild, (void *)PointsScreen_Build,
-    (void *)Screen_UpdateEnter, (void *)PointsScreen_Update, (void *)Screen_UpdateLeave, (void *)ScreenBase_UpdateDone,
-    (void *)ScreenBase_UpdateExtraState, (void *)Screen_UpdateSheet, (void *)Screen_EndSheet, (void *)ScreenBase_UpdateHelpOverlay,
-    (void *)Screen_UpdateHide, (void *)fn_1_230DD0, (void *)Screen_UpdateReturn, (void *)MenuScreen_CompilePictures,
-    (void *)MenuScreen_OpenSheet, (void *)MenuScreen_ShowSheet, (void *)MenuScreen_HideSheet,
-    (void *)Screen_ShowMainLayers, (void *)Screen_Suspend, (void *)Screen_Resume, (void *)ScreenBase_OnSuspend,
-    (void *)ScreenBase_OnResume, (void *)fn_1_14348, (void *)fn_1_14344, (void *)PointsScreen_EndEnter,
-    (void *)Screen_StartSlideIn, (void *)fn_1_14340, (void *)fn_1_1433C, (void *)Screen_IsEnterOver,
-    (void *)fn_1_E1C94, (void *)fn_1_14338, (void *)fn_1_14334, (void *)Screen_StartSlideOut, (void *)fn_1_14330,
-    (void *)Screen_IsLeaveOver, (void *)fn_1_14328, (void *)Screen_GoBack, (void *)Screen_SetNextScene,
-    (void *)fn_1_14320, (void *)Screen_GoToNextScene, (void *)fn_1_1431C, (void *)fn_1_10CA0,
-    (void *)MenuScreen_BuildBackground, (void *)MenuScreen_BuildParts, (void *)SuccessPoints_GetPoints,
-    (void *)SuccessPoints_GoToMainMenu, 0
-};
-
-/* Opens the name screen, waits for it and keeps the names. */
-void SuccessNameEntry_Update(void *arg0) {
-    void *NameScreen_GetAnswer(void *arg0);
-    typedef struct { u8 a[0x38]; s32 st; u8 b[8]; void *x44; } S;
-    S *p = (S *)arg0;
-    switch (p->st) {
-    case 1:
-        SuccessNameEntry_OpenKeyboard(p);
-        p->st = 2;
-        break;
-    case 2:
-        p->st = 3;
-        break;
-    case 3:
-        p->st = 7;
-        break;
-    case 7:
-        p->st = 8;
-        break;
-    case 8:
-        if (((s32 (*)(void *))NameScreen_IsDone)(p->x44) != 0) {
-            NameScreen_GetFirstName(p->x44, Player_GetFirstName(lbl_1_bss_BA58));
-            NameScreen_GetLastName(p->x44, Player_GetLastName(lbl_1_bss_BA58));
-            NameScreen_GetShownName(p->x44, Player_GetSavedName(lbl_1_bss_BA58));
-            if ((s32)NameScreen_GetAnswer(p->x44) == 1) {
-                p->st = 12;
-            } else if ((s32)NameScreen_GetAnswer(p->x44) == 2) {
-                p->st = 10;
-            }
-            if (p->x44 != 0) {
-                ((s32 (*)(void *))Task_Kill)(p->x44);
-                p->x44 = 0;
-            }
-        }
-        break;
-    case 10:
-        p->st = 11;
-        break;
-    case 11:
-        p->st = 13;
-        break;
-    case 13:
-        gSuccessPhase = 2;
-        ((s32 (*)())fn_800224D4)(p, 1);
-        break;
-    case 12:
-        gSuccessPhase = 10;
-        ((s32 (*)())fn_800224D4)(p, 1);
-        break;
-    }
-}
-#pragma dont_inline reset
-
-/* Tells whether the names were accepted or cancelled. */
-void *NameScreen_GetAnswer(void *arg0) {
-    return *(void **)((u8 *)arg0 + 0x2F00);
-}
-
-void fn_1_1F71C8(void) {
-}
-
-void fn_1_1F71CC(void *arg0, void *arg1) {
-    fn_1_B84E0(arg1);
-    UpdateTask_OnMessage(arg0, arg1);
-}
 
 /* Makes the screen to change batters and fielders in a Success match. */
 void *SuccessFielderMenu_New(void *arg0) {
@@ -423,8 +185,8 @@ void* SuccessFielderMenu_Create(void* arg0) {
     return self;
 }
 
-#pragma dont_inline on
 /* Destroys the screen to change batters and fielders in a Success match. */
+#pragma dont_inline on
 void* SuccessFielderMenu_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
         FielderMenu_Destroy(arg0, 0);
@@ -435,6 +197,7 @@ void* SuccessFielderMenu_Destroy(void* arg0, int arg1) {
 
 void *SuccessFielderMenu_Create(void *);
 void fn_1_1F7344(u8 *, u8);
+
 void fn_1_1F7308(void *arg0) {
     void FielderMenu_Init(void *);
     void *FielderMenu_GetOptionFlags(void *);
@@ -460,7 +223,6 @@ extern "C" s32 SuccessFielderMenu_ChangePage(Obj1F73C8 *arg0, s32 arg1) {
     return 1;
 }
 
-#pragma cplusplus on
 /* Goes back to the order screen. */
 extern "C" s32 SuccessFielderMenu_GoBack(Obj1F73C8 *arg0) {
     arg0->vfC0(0x135, 2);
@@ -468,8 +230,9 @@ extern "C" s32 SuccessFielderMenu_GoBack(Obj1F73C8 *arg0) {
 }
 extern "C" u8 *gGameState[];
 extern "C" s32 SuccessState_Create(s32);
-#pragma use_lmw_stmw on
+
 /* sends the match the list of the players a scout can see, then the player himself, and keeps the line-up it answers */
+#pragma use_lmw_stmw on
 extern "C" void SuccessMatch_SetupTeams(void) {
     typedef struct { u8 a[0xE4]; u16 kind; u8 b[0x1E]; } Player1F7400;
     typedef struct { u8 a[0xFE]; u8 mode; u8 b[0x40]; u8 x13F; u8 team[0x27]; u8 x167[9]; u8 x170[12]; Player1F7400 list[40]; u8 d[0x33C]; } Career1F7400;
@@ -715,10 +478,11 @@ extern "C" void SuccessMatch_SetupTeams(void) {
     }
     SuccessState_Destroy(&tmp, -1);
 }
-#pragma use_lmw_stmw reset
 
 extern "C" void __construct_array(void *, s32 (*)(s32), void *(*)(void *, int), u32, u32);
+
 /* Prepares a whole Success game record: the player and his 40 mates. */
+#pragma use_lmw_stmw reset
 extern "C" s32 SuccessState_Create(s32 arg0) {
     SuccessPlayer_Create(arg0);
     __construct_array((u8 *)arg0 + 0x17C, SuccessMate_Create, SuccessMate_Destroy, 0x104, 0x28);
@@ -734,8 +498,8 @@ extern "C" void *SuccessState_Destroy(void *arg0, int arg1) {
     }
     return arg0;
 }
+#pragma cplusplus reset
 #pragma legacy_struct_alignment on
-#pragma cplusplus off
 typedef struct { u32 v[125]; } Words125_1F7CFC;
 typedef struct { u16 v[5]; } Halves5_1F7CFC;
 typedef struct { u16 v[9]; } Halves9_1F7CFC;
@@ -743,7 +507,8 @@ typedef struct { u32 v[16]; } Longs16_1F7CFC;
 typedef struct { u8 v[9]; } Bytes9_1F7CFC;
 typedef struct { u8 v[17]; } Bytes17_1F7CFC;
 typedef struct { u8 v[9]; u8 last; } Rec10_1F7CFC;
-#pragma cplusplus reset
+
+#pragma cplusplus on
 /* Copies a whole Success game: player, mates, items, dates and progress. */
 extern "C" void *SuccessState_Copy(void *dst, void *src) {
     u8 *s = (u8 *)src;
@@ -947,9 +712,7 @@ extern "C" void *SuccessState_Copy(void *dst, void *src) {
     *(u32 *)(d + 0x2d54) = *(u32 *)(s + 0x2d54);
     return d;
 }
-
 #pragma legacy_struct_alignment reset
-#pragma cplusplus on
 extern "C" void SuccessMatch_DestroyRivals(void);
 extern "C" void SuccessMatch_RollStats(u8 *);
 extern "C" void Player_SetSkinColor(void *, u32);
@@ -967,15 +730,18 @@ extern "C" void ShortBag_Remove(void *, void *, u16);
 extern "C" void Player_SetFace(void *, s32);
 extern "C" void Player_SetHairStyle(void *, u32);
 extern "C" void Player_SetRecordTeam(void *, u8);
-#pragma use_lmw_stmw on
 
-__declspec(section ".rodata") f32 lbl_1_rodata_18550[2] = { 0.0f, 0.0f };
 typedef struct { u8 b[0xE4]; } Player1F86A4;
+
 static u8 sSquadNode[12];
+
 static s8 sSquadInit;
+
 static Player1F86A4 sSquad[40];
+
 #pragma legacy_struct_alignment on
 /* Makes the rival team of the match from its data, filling the gaps with ordinary players. */
+#pragma use_lmw_stmw on
 extern "C" void SuccessMatch_SetupRivals(void) {
     typedef struct { u8 b[0xB0]; } Preset;
     typedef struct { s32 w[6]; } List;
@@ -1129,16 +895,15 @@ extern "C" void SuccessMatch_SetupRivals(void) {
     ShortBag_Destroy(&faces, -1);
 }
 #pragma legacy_struct_alignment reset
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
 
-#pragma cplusplus on
 /* Destroys the rival team when the game closes. */
+#pragma use_lmw_stmw reset
 extern "C" void SuccessMatch_DestroyRivals(void) {
     __destroy_arr(sSquad, Player_Destroy, 0xE4, 0x28);
 }
 
 extern u8 lbl_1_bss_E858[];
+
 /* Notes what part the player takes in the match: starter or not, on the mound or at bat. */
 extern "C" void SuccessMatch_SetPlayerControl(u8 *p) {
     typedef struct { u16 a : 3; u16 b : 1; u16 c : 1; u16 d : 2; u16 e : 2; u16 f : 1; u16 g : 1; u16 h : 5; u8 first; u8 last; } S;
@@ -1183,17 +948,10 @@ extern "C" void SuccessMatch_SetPlayerControl(u8 *p) {
 }
 extern "C" s32 SuccessMatch_IsAtHome(void);
 extern "C" s32 PadManager_IsMotorEnabled(s32);
-#pragma opt_propagation off
 typedef struct { u32 a : 15; u32 b15 : 1; u32 c : 3; u32 d : 5; u32 b24 : 1; u32 b25 : 1; u32 b26 : 1; u32 e : 5; } Flags1F8F20;
 #define P (gGameState[0])
 #define F (*(Flags1F8F20 *)(P + 0x14C))
 #define B lbl_1_bss_BA58
-#pragma use_lmw_stmw on
-#pragma opt_common_subs off
-void *lbl_1_data_534B8[8] = {
-    0, 0, (void *)SuccessNameEntry_Destroy, (void *)UpdateTask_TryCast, (void *)fn_1_1F71CC,
-    (void *)SuccessNameEntry_Update, (void *)fn_1_1F71C8, 0
-};
 
 extern "C" void FielderMenu_Release(void *);
 extern "C" void FielderMenu_Build(void *);
@@ -1253,6 +1011,9 @@ void *lbl_1_data_534D8[80] = {
 };
 
 /* Sets the match: the rival, the stadium, the innings and how strong the machine plays. */
+#pragma opt_propagation off
+#pragma use_lmw_stmw on
+#pragma opt_common_subs off
 extern "C" void SuccessMatch_SetupRules(void) {
     extern u8 *lbl_1_bss_1205C;
     extern u8 *lbl_1_bss_12060;
@@ -1396,15 +1157,14 @@ extern "C" void SuccessMatch_SetupRules(void) {
         state[0x299] = 0;
     }
 }
-#pragma use_lmw_stmw reset
-#pragma opt_common_subs reset
 #undef P
 #undef F
 #undef B
-#pragma opt_propagation reset
 
-#pragma cplusplus on
 /* Makes up a batting average and an earned run average for a rival. */
+#pragma opt_propagation reset
+#pragma use_lmw_stmw reset
+#pragma opt_common_subs reset
 extern "C" void SuccessMatch_RollStats(u8 *arg0) {
     if (lbl_1_bss_BA58[0x13E] == 1 && lbl_1_bss_BA58[0x2C49] == 4) {
         Player_SetBattingAverage(arg0, 0x3FF);
@@ -1434,13 +1194,10 @@ extern "C" void SuccessMatch_RollStats(u8 *arg0) {
     Player_SetRunsBattedIn(arg0, 0x3FF);
     Player_SetHomeRuns(arg0, 0x3FF);
 }
-#pragma cplusplus reset
 
-#pragma cplusplus reset
-#pragma push
+/* Prepares a practice on the field between the player and a team mate. */
 #pragma function_align 4
 #pragma use_lmw_stmw on
-/* Prepares a practice on the field between the player and a team mate. */
 extern "C" void SuccessMatch_SetupPractice(void) {
     extern u8 *gGameState[];
     typedef struct { u8 a[0xE4]; u16 kind; u8 xE6; u8 b[0x1D]; } P;
@@ -1524,11 +1281,7 @@ extern "C" void SuccessMatch_SetupPractice(void) {
     Player_Destroy(&other, -1);
     Player_Destroy(&tmp, -1);
 }
-#pragma use_lmw_stmw reset
-#pragma pop
-#pragma push
-#pragma function_align 4
-#pragma use_lmw_stmw on
+
 /* Prepares a one-inning challenge between the player and a team mate. */
 extern "C" void SuccessMatch_SetupChallenge(void) {
     extern u8 *gGameState[];
@@ -1611,10 +1364,10 @@ extern "C" void SuccessMatch_SetupChallenge(void) {
     Player_Destroy(&other, -1);
     Player_Destroy(&tmp, -1);
 }
-#pragma use_lmw_stmw reset
-#pragma pop
 
 /* Makes the menu shown before going to the field in a Success match. */
+#pragma function_align reset
+#pragma use_lmw_stmw reset
 extern "C" void *SuccessPreMatchMenu_New(void *arg0) {
     void *p = Memory_New(0x3180);
     if (p != 0) {
@@ -1633,15 +1386,12 @@ extern "C" void *SuccessPreMatchMenu_Create(void *arg0) {
     }
     return arg0;
 }
-
 #pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma dont_inline reset
 
 extern void *PreMatchMenu_Destroy(void *, s32);
+
 /* Destroys the menu before a Success match. */
+#pragma dont_inline reset
 void* SuccessPreMatchMenu_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
         PreMatchMenu_Destroy(arg0, 0);
@@ -1660,6 +1410,7 @@ void fn_1_1F9DE4(void *arg0) {
 }
 
 extern void MenuScreen_Refresh(void);
+
 void fn_1_1F9E48(void) {
     MenuScreen_Refresh();
     if (fn_1_1CBA60() != 0 || fn_1_1CBA58() != 0) {
@@ -1668,6 +1419,7 @@ void fn_1_1F9E48(void) {
 }
 
 extern void Fade_CoverWith(s32, s32, s32, s32);
+
 #pragma cplusplus on
 /* Does what was chosen: play, see the order or change the settings. */
 extern "C" s32 SuccessPreMatchMenu_SelectOption(Obj1F73C8 *arg0, s32 arg1) {
@@ -1697,12 +1449,14 @@ s32 fn_1_1F9F68(void) {
 }
 
 extern void Screen_AddHelpButton(void *, s32, s32);
+
 void fn_1_1F9F94(void *arg0) {
     Screen_AddHelpItem(arg0, 0);
     Screen_AddHelpButton(arg0, 0xF, 4);
 }
 
 Unk8003E330 *SuccessOrderMenu_Create(Unk8003E330 *);
+
 /* Makes the screen with the order of both teams in a Success match. */
 void *SuccessOrderMenu_New(void *arg0) {
     void *p = Memory_New(0x4040);
@@ -1714,6 +1468,7 @@ void *SuccessOrderMenu_New(void *arg0) {
 }
 
 extern void *lbl_1_data_53760[];
+
 /* Prepares the order screen of a Success match. */
 Unk8003E330* SuccessOrderMenu_Create(Unk8003E330* arg0) {
     register void* table;
@@ -1737,13 +1492,13 @@ void fn_1_1FA0C8(void *arg0) {
     OrderMenu_Init(arg0);
     OrderMenu_SetMinorsTabVisible(OrderMenu_GetFlags(arg0), 0);
 }
-
 #pragma cplusplus on
 extern "C" s32 Match_GetMenuSide(void);
 extern "C" void Match_SwitchMenuSide(void);
 extern "C" s32 Match_IsLifeMode(void);
 extern "C" u32 Input_GetControllerType(s32);
 extern "C" s32 Match_GetControlMode(void);
+
 /* Goes to the other side, the match, the fielders, the pitchers or the controls. */
 extern "C" s32 SuccessOrderMenu_SelectOption(Obj1F73C8 *arg0, s32 arg1) {
     switch (arg1) {
@@ -1775,9 +1530,7 @@ extern "C" s32 SuccessOrderMenu_SelectOption(Obj1F73C8 *arg0, s32 arg1) {
     }
     return 1;
 }
-#pragma cplusplus reset
 
-#pragma cplusplus on
 /* Goes back from the order screen. */
 extern "C" s32 SuccessOrderMenu_GoBack(Obj1F73C8 *arg0) {
     if (arg0->vfDC() == 0) {
@@ -1822,6 +1575,7 @@ void* SuccessPitcherMenu_Destroy(void* arg0, int arg1) {
 void fn_1_1FA404(u8 *arg0, u8 arg1);
 void PitcherMenu_Init(void *);
 u8 *PitcherMenu_GetOptionFlags(u8 *);
+
 #pragma dont_inline on
 void fn_1_1FA3C8(void *arg0) {
     PitcherMenu_Init(arg0);
@@ -1846,6 +1600,7 @@ extern "C" s32 SuccessPitcherMenu_ChangePage(Obj1F73C8 *arg0, s32 arg1) {
     }
     return 1;
 }
+
 /* Goes back to the order screen. */
 extern "C" s32 SuccessPitcherMenu_GoBack(Obj1F73C8 *arg0) {
     arg0->vfC0(0x135, 2);
@@ -1854,6 +1609,7 @@ extern "C" s32 SuccessPitcherMenu_GoBack(Obj1F73C8 *arg0) {
 #pragma cplusplus reset
 
 Unk8003E330 *SuccessPasswordInput_Create(Unk8003E330 *);
+
 /* Makes the screen to type a player's password inside Success. */
 u8 *SuccessPasswordInput_New(void *arg0) {
     u8 *p = Memory_NewInHeap(0x258E0, 1);
@@ -1869,6 +1625,7 @@ u8 *SuccessPasswordInput_New(void *arg0) {
 }
 
 extern void *lbl_1_data_53960[];
+
 /* Prepares the screen to type a player's password inside Success. */
 Unk8003E330* SuccessPasswordInput_Create(Unk8003E330* arg0) {
     PasswordPlayersMenu_Create(arg0);
@@ -1877,6 +1634,7 @@ Unk8003E330* SuccessPasswordInput_Create(Unk8003E330* arg0) {
 }
 
 extern void Screen_SetState(void *, int);
+
 void fn_1_1FA580(void *arg0) {
     Screen_SetState(arg0, 2);
 }
@@ -1885,8 +1643,9 @@ void fn_1_1FA588(void) {
 }
 
 extern void *PasswordPlayersMenu_Destroy(void *, s32);
-#pragma dont_inline on
+
 /* Destroys the password screen of Success. */
+#pragma dont_inline on
 void* SuccessPasswordInput_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
         PasswordPlayersMenu_Destroy(arg0, 0);
@@ -1914,6 +1673,7 @@ void *SuccessAbilityList_Open(void *arg0, void *arg1) {
 }
 
 void* SuccessAbilityList_Get(void);
+
 /* Gives the page of abilities if it is open. */
 void* SuccessAbilityList_Get(void) { return gSuccessAbilityList[0]; }
 
@@ -1954,6 +1714,7 @@ int SuccessAbilityList_WaitEntry(void *);
 s32 SuccessAbilityList_UpdateUse(void *);
 int SuccessAbilityList_WaitExit(void *);
 int SuccessAbilityList_Finish(void *);
+
 #pragma cplusplus on
 /* Runs the page of abilities through its steps. */
 extern "C" void SuccessAbilityList_Update(void *arg0) {
@@ -2022,13 +1783,13 @@ void SuccessAbilityList_Release(void *arg0) {
     SuccessAbilityList_DestroyParts(arg0);
     gSuccessAbilityList[0] = 0;
 }
-
 #pragma cplusplus on
 extern "C" int Input_IsDownPressed(int);
 extern "C" int Input_IsUpPressed(int);
 extern "C" int Input_IsPreviousTabPressed(int);
 extern "C" int Input_IsNextTabPressed(int);
 extern "C" s32 fn_1_1FAE04(void);
+
 /* Reads the buttons on the page of abilities. */
 extern "C" s32 SuccessAbilityList_ReadButtons(u8 *p) {
     class V {
@@ -2072,13 +1833,10 @@ extern "C" s32 SuccessAbilityList_ReadButtons(u8 *p) {
     }
     return 0;
 }
-#pragma cplusplus reset
-
-#pragma dont_inline reset
-#pragma cplusplus on
 extern "C" s32 SuccessDataMenu_SetActive(u8 *, s32);
-#pragma cplusplus on
+
 /* Moves the cursor over the ability plates, or gives it back to the tabs above. */
+#pragma dont_inline reset
 extern "C" void SuccessAbilityList_MoveCursor(void *arg0, s32 dir) {
     class V {
     public:
@@ -2154,7 +1912,6 @@ extern "C" void SuccessAbilityList_MoveCursor(void *arg0, s32 dir) {
     }
 }
 #pragma cplusplus reset
-#pragma cplusplus reset
 
 s32 fn_1_1FAE04(void) { return 0; }
 
@@ -2178,6 +1935,7 @@ extern "C" u32 SuccessAbilityList_SetFocus(V1FAE0C *arg0, s32 arg1) {
     return 1;
 }
 #pragma cplusplus reset
+
 /* Tells whether the page of abilities has finished coming in. */
 s32 SuccessAbilityList_IsReady(u8 *arg0) {
     return ((SuccessAbilityList *)arg0)->unk35 >= 3;
@@ -2205,8 +1963,9 @@ void *SuccessStatusPanel_Open(void *arg0) {
 
 void* SuccessStatusPanel_Get(void);
 extern void* gSuccessStatusPanel[];
-#pragma dont_inline on
+
 /* Gives the status panel if it is open. */
+#pragma dont_inline on
 void* SuccessStatusPanel_Get(void) { return gSuccessStatusPanel[0]; }
 
 /* Prepares the status panel. */
@@ -2219,9 +1978,8 @@ void *SuccessStatusPanel_Create(void *arg0) {
     return arg0;
 }
 
-#pragma dont_inline reset
-
 /* Destroys the status panel. */
+#pragma dont_inline reset
 void* SuccessStatusPanel_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
         gSuccessStatusPanel[0] = 0;
@@ -2304,7 +2062,6 @@ s32 SuccessStatusPanel_CanFlip(void *arg0) {
     }
     return 1;
 }
-
 #pragma cplusplus on
 extern "C" s32 SuccessState_Create(s32 arg0);
 
@@ -2423,6 +2180,7 @@ void *lbl_1_data_53960[70] = {
     (void *)PasswordPlayersMenu_UpdateDelete, (void *)PasswordPlayersMenu_UpdateLoad,
     (void *)PasswordPlayersMenu_UpdateExit
 };
+
 void *lbl_1_data_53A78[22] = {
     0, 0, (void *)SuccessAbilityList_Destroy, (void *)UpdateTask_TryCast, (void *)fn_1_1FA74C,
     (void *)SuccessAbilityList_Update, (void *)SuccessAbilityList_Release, (void *)SuccessBlinkWindow_SetState,
@@ -2434,11 +2192,13 @@ void *lbl_1_data_53A78[22] = {
     (void *)SuccessBlinkWindow_IsBlinkOn, (void *)SuccessBlinkWindow_StartBlink,
     (void *)SuccessBlinkWindow_UpdateBlinks, 0
 };
+
 void *lbl_1_data_53AD0[8] = {
     0, 0, (void *)SuccessStatusPanel_Destroy, (void *)UpdateTask_TryCast, (void *)SuccessStatusPanel_ForgetChild,
     (void *)SuccessStatusPanel_Update, (void *)SuccessStatusPanel_Release, 0
 };
-void * gSuccessAbilityList[2];
-void * gSuccessStatusPanel[2];
 
-s32 gSuccessNameEntry[2];
+void * gSuccessAbilityList[2];
+
+void * gSuccessStatusPanel[2];
+#pragma cplusplus reset

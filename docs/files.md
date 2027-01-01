@@ -6,18 +6,18 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 
 | Folder | What it is | Files |
 | --- | --- | ---: |
-| [`match`](#match) | The match: loading, set-up, scenes, result | 56 |
+| [`match`](#match) | The match: loading, set-up, scenes, result | 57 |
 | [`match/state`](#matchstate) | The match as each mode runs it | 11 |
 | [`match/at_bat`](#matchat_bat) | Batting and pitching: swing, contact, pitches, CPU decisions | 18 |
-| [`match/field`](#matchfield) | Ball physics, fielders, runners and plays | 23 |
+| [`match/field`](#matchfield) | Ball physics, fielders, runners and plays | 24 |
 | [`match/hud`](#matchhud) | What is drawn over the match | 52 |
 | [`match/menu`](#matchmenu) | Substitutions and line-up during the match | 13 |
 | [`anim`](#anim) | Movements of the players | 11 |
-| [`model`](#model) | Player models, looks and uniforms | 14 |
+| [`model`](#model) | Player models, looks and uniforms | 15 |
 | [`stadium`](#stadium) | Stadiums, crowd, sky, lights and fireworks | 39 |
-| [`arrange`](#arrange) | Arrange: own teams, names, logos, uniforms, line-ups | 32 |
+| [`arrange`](#arrange) | Arrange: own teams, names, logos, uniforms, line-ups | 33 |
 | [`edit`](#edit) | Player editor | 16 |
-| [`roster`](#roster) | Player data and player cards | 14 |
+| [`roster`](#roster) | Player data and player cards | 15 |
 | [`menu`](#menu) | Main menu and the menus before a match | 51 |
 | [`ui`](#ui) | Windows, lists, text and pictures that every screen uses | 50 |
 | [`system`](#system) | Mode loader, files, memory | 8 |
@@ -29,8 +29,13 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`quick_play`](#quick_play) | Quick play, small-field match and simulated match | 11 |
 | [`practice`](#practice) | Practice mode | 13 |
 | [`home_run`](#home_run) | Home run mode | 6 |
-| [`success`](#success) | Success mode | 58 |
+<<<<<<< HEAD
+| [`success`](#success) | Success mode | 59 |
 | [`life`](#life) | MLB Life mode | 152 |
+=======
+| [`success`](#success) | Success mode | 59 |
+| [`life`](#life) | MLB Life mode | 152 |
+>>>>>>> ded64079
 | [`league`](#league) | League mode: setup, schedule, tables, records and playoffs | 27 |
 | [`season`](#season) | Season mode: calendar, trades, contracts, growth | 81 |
 | [`season/menu`](#seasonmenu) | Season mode: screens | 73 |
@@ -78,9 +83,10 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`match_intro.c`](../src/game/match/match_intro.c) | `0x3206AC` | `MatchIntro`, `IntroBoard`, `EmptyVec` |
 | [`match_intro_camera.c`](../src/game/match/match_intro_camera.c) | `0x3230F0` | `MatchIntroCamera` |
 | [`match_heroes_and_sides.c`](../src/game/match/match_heroes_and_sides.c) | `0x323D7C` | `Match`, `SideChange`, `SuccessMatch`, `Screen`, `Bases` |
-| [`match_setup.c`](../src/game/match/match_setup.c) | `0x327B3C` | `Match`, `Injury`, `Lineup`, `Bases`, `ResultScene` |
+| [`rumble.c`](../src/game/match/rumble.c) | `0x327B3C` | `Input` |
+| [`match_setup.c`](../src/game/match/match_setup.c) | `0x327D84` | `Match`, `Injury`, `Lineup`, `Bases`, `ResultScene` |
 | [`result_scene.c`](../src/game/match/result_scene.c) | `0x32CC68` | `ResultScene`, `HeroModel`, `HomeRunMenu`, `HomeRunMode` |
-| [`injury_scene.c`](../src/game/match/injury_scene.c) | `0x3399E4` | `InjuryScene`, `CAMERA`, `Math` |
+| [`injury_scene.c`](../src/game/match/injury_scene.c) | `0x339924` | `InjuryScene`, `CAMERA`, `Math` |
 | [`walked_in_run_scene.c`](../src/game/match/walked_in_run_scene.c) | `0x4E24BC` | `SpareScene`, `WalkedInRunScene`, `Input`, `MenuBackgroundMotion`, `Match` |
 | [`record_scene.c`](../src/game/match/record_scene.c) | `0x52A67C` | `RecordScene` |
 | [`match_batted_ball_menu.c`](../src/game/match/match_batted_ball_menu.c) | `0x53899C` | `MatchBattedBallMenu`, `Replay` |
@@ -155,7 +161,8 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`play_scene.c`](../src/game/match/field/play_scene.c) | `0x377C64` | `PlayScene`, `Play`, `Fielder`, `Camera`, `Hud` |
 | [`umpire.c`](../src/game/match/field/umpire.c) | `0x3B636C` | `Umpire`, `Coach`, `Runner` |
 | [`fielder_plan.c`](../src/game/match/field/fielder_plan.c) | `0x3B7A7C` | `Fielder`, `Defense`, `CpuField` |
-| [`play.c`](../src/game/match/field/play.c) | `0x3D6688` | `Play`, `Injury`, `Defense`, `HomeRun`, `Runner` |
+| [`play.c`](../src/game/match/field/play.c) | `0x3D6688` | `Play`, `Injury`, `HomeRun`, `Practice`, `Bases` |
+| [`play_visibility.c`](../src/game/match/field/play_visibility.c) | `0x3DC5C8` | `Defense`, `Ball`, `Runner`, `Play`, `Fielder` |
 | [`play_result.c`](../src/game/match/field/play_result.c) | `0x3DD024` | `PlayTask`, `Play`, `Runner`, `Match`, `MAN` |
 | [`runner.c`](../src/game/match/field/runner.c) | `0x3DFC20` | `Runner`, `Bases`, `Play`, `Coach`, `Umpire` |
 | [`cpu_run.c`](../src/game/match/field/cpu_run.c) | `0x3EF10C` | `CpuRun` |
@@ -264,6 +271,7 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`model_detail.c`](../src/game/model/model_detail.c) | `0x156458` | `ModelDetail` |
 | [`uniform_painter.c`](../src/game/model/uniform_painter.c) | `0x1568C0` | `UniformCanvas`, `UniformPaintNode`, `UniformPainter`, `MotionClips` |
 | [`piece_textures.c`](../src/game/model/piece_textures.c) | `0x158E04` | `PieceTextures`, `TextureSwap`, `TextureHook` |
+| [`model_bones.c`](../src/game/model/model_bones.c) | `0x162D90` | `Model`, `BODY`, `SHOW`, `OPEN` |
 | [`model.c`](../src/game/model/model.c) | `0x166758` | `MenuBall`, `GEAR`, `Model`, `BatModel` |
 | [`model_2.c`](../src/game/model/model_2.c) | `0x166D88` | `Look`, `Model`, `PieceSet`, `BatModel`, `FieldBat` |
 | [`model_3.c`](../src/game/model/model_3.c) | `0x16FAE0` | `PlateBatterModel`, `PlateCatcherModel`, `BatModel`, `PlatePitcherModel`, `PlateUmpireModel` |
@@ -333,7 +341,8 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`fielder_select_menu.c`](../src/game/arrange/fielder_select_menu.c) | `0x2E088` | `FielderSelectMenu`, `ArrangeMenu`, `ArrangeRosterMenu`, `ArrangeSave`, `TeamCounts` |
 | [`pitcher_select_menu.c`](../src/game/arrange/pitcher_select_menu.c) | `0x32908` | `PitcherSelectMenu`, `ArrangeSearchMenu`, `ArrangeSearchFilterMenu`, `PositionBoard`, `ArrangeSearchNameMenu` |
 | [`save_team_menu.c`](../src/game/arrange/save_team_menu.c) | `0x34F04` | `SaveTeamMenu`, `SaveTeamRow`, `Math` |
-| [`edit_team.c`](../src/game/arrange/edit_team.c) | `0x362DC` | `EditTeam`, `SearchedPlayers` |
+| [`edit_team.c`](../src/game/arrange/edit_team.c) | `0x362DC` | `EditTeam` |
+| [`searched_players.c`](../src/game/arrange/searched_players.c) | `0x3A868` | `SearchedPlayers` |
 | [`team_strength.c`](../src/game/arrange/team_strength.c) | `0x3ABF8` | `StrengthTable`, `TeamStrength`, `SearchedPlayers`, `StrengthChart` |
 | [`strength_chart.c`](../src/game/arrange/strength_chart.c) | `0x3D4F8` | `StrengthChart`, `TeamStrengthMenu`, `Math`, `Layout` |
 | [`team_strength_menu.c`](../src/game/arrange/team_strength_menu.c) | `0x3E650` | `TeamStrengthMenu`, `CityMenu`, `TeamGrid`, `CityList` |
@@ -392,6 +401,7 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`player_pack.c`](../src/game/roster/player_pack.c) | `0x2B3758` | `PackedPlayer`, `ControlPanel`, `Player`, `CpuSub`, `ControllerNotice` |
 | [`player_table.c`](../src/game/roster/player_table.c) | `0x2E8C38` | `PlayerTable`, `IntroModels`, `MyDataSession`, `Roster`, `DisplayStyleMenu` |
 | [`player_list_sort.c`](../src/game/roster/player_list_sort.c) | `0x2EF2B8` | `PlayerList` |
+| [`game_data_tables.c`](../src/game/roster/game_data_tables.c) | `0x3397A4` | `GameData` |
 | [`packed_player.c`](../src/game/roster/packed_player.c) | `0x4E56A8` | `PackedPlayer`, `Player`, `CardAlbumMenu` |
 | [`player_ranking.c`](../src/game/roster/player_ranking.c) | `0x58A7FC` | `PlayerSearch`, `SearchCondition`, `PlayerRanking`, `ClubIdList`, `PlayerScoreEntry` |
 
@@ -577,7 +587,7 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`mii_3.c`](../src/game/mii/mii_3.c) | `0xDB484` | `MiiSlot`, `Match` |
 | [`mii.c`](../src/game/mii/mii.c) | `0xDBAA4` | `Mii`, `MiiHeadModel` |
 | [`mii_team.c`](../src/game/mii/mii_team.c) | `0xDD218` | `MiiTeam` |
-| [`mii_teams.c`](../src/game/mii/mii_teams.c) | `0x159878` | `MiiTeams`, `Model`, `BODY`, `SHOW`, `OPEN` |
+| [`mii_teams.c`](../src/game/mii/mii_teams.c) | `0x159878` | `MiiTeams` |
 
 ## replay
 
@@ -643,7 +653,7 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`home_run_points_screen.c`](../src/game/home_run/home_run_points_screen.c) | `0x333360` | `HomeRunPointsScreen` |
 | [`home_run_record_menu.c`](../src/game/home_run/home_run_record_menu.c) | `0x33353C` | `HomeRunRecordMenu`, `IS` |
 | [`home_run_mode.c`](../src/game/home_run/home_run_mode.c) | `0x337994` | `HomeRunMode`, `V10` |
-| [`home_run_stadium_menu.c`](../src/game/home_run/home_run_stadium_menu.c) | `0x339530` | `HomeRunStadiumMenu`, `HomeRunMode`, `GameData`, `InjuryScene` |
+| [`home_run_stadium_menu.c`](../src/game/home_run/home_run_stadium_menu.c) | `0x339530` | `HomeRunStadiumMenu`, `HomeRunMode` |
 
 ## success
 
@@ -678,7 +688,229 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`success.c`](../src/game/success/success.c) | `0x1F17E8` | `Success`, `SuccessMatch`, `MatchResult` |
 | [`success_mate_list.c`](../src/game/success/success_mate_list.c) | `0x1F43D4` | `SuccessMateList` |
 | [`success_mate_row.c`](../src/game/success/success_mate_row.c) | `0x1F58C0` | `SuccessMateRow`, `SuccessMate`, `SuccessPlayer` |
-| [`success_match.c`](../src/game/success/success_match.c) | `0x1F6D48` | `SuccessAbilityList`, `SuccessStatusPanel`, `SuccessMatch`, `SuccessPoints`, `SuccessNameEntry` |
+| [`success_name_entry.c`](../src/game/success/success_name_entry.c) | `0x1F6D48` | `SuccessPoints`, `SuccessNameEntry`, `NameScreen` |
+| [`success_match.c`](../src/game/success/success_match.c) | `0x1F7214` | `SuccessAbilityList`, `SuccessStatusPanel`, `SuccessMatch`, `SuccessFielderMenu`, `SuccessOrderMenu` |
+| [`success_status_panel.c`](../src/game/success/success_status_panel.c) | `0x1FB230` | `SuccessStatusPanel` |
+| [`success_ability_list.c`](../src/game/success/success_ability_list.c) | `0x1FCD38` | `SuccessAbilityList`, `Player`, `SuccessStatusPanel` |
+| [`success_ability_list_2.c`](../src/game/success/success_ability_list_2.c) | `0x1FFB94` | `SuccessAbilityList` |
+| [`success_ability_learn.c`](../src/game/success/success_ability_learn.c) | `0x1FFC70` | `Player`, `SuccessAbilityList` |
+| [`success_ability_learn_2.c`](../src/game/success/success_ability_learn_2.c) | `0x201500` | `Player`, `SuccessAbilityList` |
+| [`success_ability_learn_3.c`](../src/game/success/success_ability_learn_3.c) | `0x201C1C` | `SuccessAbilityList` |
+| [`success_auto_boost.c`](../src/game/success/success_auto_boost.c) | `0x201F30` | `SuccessAutoBoost`, `SuccessBoostMenu`, `SuccessParam`, `Player`, `SuccessGamble` |
+| [`success_boost_menu.c`](../src/game/success/success_boost_menu.c) | `0x2088F0` | `SuccessBoostMenu`, `SuccessGamble`, `SuccessBoost` |
+| [`success_gamble.c`](../src/game/success/success_gamble.c) | `0x20D50C` | `SuccessGamble`, `SuccessBoostMenu` |
+| [`success_gamble_2.c`](../src/game/success/success_gamble_2.c) | `0x20F2C4` | `SuccessBoostMenu`, `SuccessBoost` |
+| [`success_boost_steps.c`](../src/game/success/success_boost_steps.c) | `0x211CCC` | `SuccessBoostMenu`, `SuccessPrologue` |
+| [`success_prologue.c`](../src/game/success/success_prologue.c) | `0x2123C4` | `SuccessPrologue`, `SuccessAssessmentPage`, `Screen` |
+| [`success_love_page.c`](../src/game/success/success_love_page.c) | `0x214050` | `SuccessLovePage`, `SuccessAssessmentPage` |
+| [`success_love_page_2.c`](../src/game/success/success_love_page_2.c) | `0x214C60` | `SuccessLovePage` |
+| [`success_place_steps_2.c`](../src/game/success/success_place_steps_2.c) | `0x215104` | `SuccessPlaceMenu`, `Popup`, `SuccessSaveTask`, `SuccessQuitTask` |
+| [`success_place_menu.c`](../src/game/success/success_place_menu.c) | `0x216144` | `SuccessPlaceMenu`, `NameScreen` |
+| [`success_place_menu_2.c`](../src/game/success/success_place_menu_2.c) | `0x2181C0` | `SuccessOrderBoard`, `NameScreen` |
+| [`success_match_review.c`](../src/game/success/success_match_review.c) | `0x2188C0` | `SuccessMatchReview`, `SuccessOrderBoard`, `SuccessVersus` |
+| [`success_match_review_2.c`](../src/game/success/success_match_review_2.c) | `0x21B568` | `SuccessVersus` |
+| [`success_versus.c`](../src/game/success/success_versus.c) | `0x21C4F8` | `SuccessShop`, `SuccessVersus`, `Math` |
+| [`success_shop.c`](../src/game/success/success_shop.c) | `0x21FB4C` | `SuccessShop`, `SuccessStart`, `SuccessItem` |
+| [`success_start.c`](../src/game/success/success_start.c) | `0x223404` | `SuccessStart` |
+| [`success_mates.c`](../src/game/success/success_mates.c) | `0x224BD0` | `SuccessMates`, `Success`, `SuccessMate`, `PackedPlayer`, `Rand` |
+| [`training_card.c`](../src/game/success/training_card.c) | `0x226668` | `TrainingCard` |
+| [`training_cards.c`](../src/game/success/training_cards.c) | `0x2273C0` | `TrainingCards`, `SuccessBackground`, `Screen`, `Math` |
+| [`success_state.c`](../src/game/success/success_state.c) | `0x22B3A8` | `Success` |
+| [`success_state_init.c`](../src/game/success/success_state_init.c) | `0x22B43C` | - |
+| [`success_match_task.c`](../src/game/success/success_match_task.c) | `0x773B00` | `SuccessMatchTask`, `MatchTask` |
+
+## life
+
+| File | Address | Functions about |
+| --- | --- | --- |
+| [`life_match_teams.c`](../src/game/life/life_match_teams.c) | `0x3FCE7C` | `SeasonOptions`, `KeyboardText`, `OptionList`, `SeasonOptionBits`, `LifeTypePanel` |
+| [`life_zone_chart.c`](../src/game/life/life_zone_chart.c) | `0x400B98` | `LifeZoneChart`, `LifeAgent` |
+| [`life_zone_chart_2.c`](../src/game/life/life_zone_chart_2.c) | `0x4012FC` | `Contract`, `LifeOffer` |
+| [`life_zone_chart_init.c`](../src/game/life/life_zone_chart_init.c) | `0x401750` | `Contract` |
+| [`life_advantage_panel.c`](../src/game/life/life_advantage_panel.c) | `0x401774` | `LifeAdvantagePanel`, `PanelPictureList`, `LifeHandPanel`, `PanelPictureIter`, `PanelPictureChunk` |
+| [`life_birth_date_picker.c`](../src/game/life/life_birth_date_picker.c) | `0x4038EC` | `LifeBirthDatePicker`, `ChangeArrow`, `LifeBackdrop`, `LifeStoryPicture`, `NumberSpinner` |
+| [`life_pitch_chart.c`](../src/game/life/life_pitch_chart.c) | `0x404C78` | `LifePitchChart` |
+| [`life_practice_menu_list.c`](../src/game/life/life_practice_menu_list.c) | `0x405DF8` | `LifePracticeList`, `DrillList`, `ComposedPictureHolder`, `DrillChunk`, `LifeAbility` |
+| [`life_practice_panel.c`](../src/game/life/life_practice_panel.c) | `0x4073FC` | `LifePracticePanel`, `PitchBarHolder`, `GradeIconHolder`, `AbilityRow`, `AbilityExp` |
+| [`life_practice_panel_init.c`](../src/game/life/life_practice_panel_init.c) | `0x408BA8` | `LifePracticePanel` |
+| [`life_school_panel.c`](../src/game/life/life_school_panel.c) | `0x408BE8` | `LifeSchoolPanel`, `LifeCar` |
+| [`life_portrait_frame.c`](../src/game/life/life_portrait_frame.c) | `0x40942C` | `LifeCutIn`, `LifePortraitFrame`, `LifeText`, `LifeConditionGauge` |
+| [`life_condition_gauge.c`](../src/game/life/life_condition_gauge.c) | `0x409C40` | `LifeCalendar`, `LifeRosterWork`, `LifeMove`, `LifeConditionGauge`, `LifeDayWork` |
+| [`life_stats_table.c`](../src/game/life/life_stats_table.c) | `0x40B230` | `LifeStatsTable`, `LifeStatsKind`, `LifeStatsGrid`, `LifeCareerCard` |
+| [`life_career_card.c`](../src/game/life/life_career_card.c) | `0x40B9B0` | `LifeCareerCard`, `TeamCellHolder`, `Season` |
+| [`life_past_player_options.c`](../src/game/life/life_past_player_options.c) | `0x40D2AC` | `LifePastPlayerOptions` |
+| [`life_past_player_options_init.c`](../src/game/life/life_past_player_options_init.c) | `0x40D870` | `LifePastPlayerOptions` |
+| [`life_ability_menu.c`](../src/game/life/life_ability_menu.c) | `0x40D888` | `LifeAbilityMenu`, `AbilityPlate`, `AbilityExp`, `Player` |
+| [`life_ability_history_menu.c`](../src/game/life/life_ability_history_menu.c) | `0x410E10` | `LifeAbilityHistoryMenu`, `LifeRetirement` |
+| [`life_skill_menu.c`](../src/game/life/life_skill_menu.c) | `0x412324` | `LifeSkillMenu`, `LifeSkillGrid`, `Math` |
+| [`life_real_player_menu.c`](../src/game/life/life_real_player_menu.c) | `0x413ED8` | `LifeRealPlayerMenu`, `LifeBabyNameMenu`, `LifePracticeMenu` |
+| [`life_real_player_menu_2.c`](../src/game/life/life_real_player_menu_2.c) | `0x415F60` | `LifeAlbumMenu`, `LifeCareerCardHolder`, `LifePlayerBoxHolder`, `LifePracticeListHolder`, `LifePracticeMenu` |
+| [`life_real_player_menu_init.c`](../src/game/life/life_real_player_menu_init.c) | `0x417960` | `LifeRealPlayerMenu` |
+| [`life_past_player_menu.c`](../src/game/life/life_past_player_menu.c) | `0x417998` | `LifePastPlayerMenu`, `LifeCareerFrameHolder`, `LifeAlbumMenu` |
+| [`life_keep_career_menu.c`](../src/game/life/life_keep_career_menu.c) | `0x41893C` | `LifeKeepCareerMenu` |
+| [`life_career_roll.c`](../src/game/life/life_career_roll.c) | `0x419B5C` | `LifeCareerRoll`, `LifeHistoryLine` |
+| [`life_talk_screen.c`](../src/game/life/life_talk_screen.c) | `0x41AB04` | `LifeTalkScreen`, `LifeNamePlateHolder`, `LifeStepStack`, `LifeStoryPictureHolder`, `LifeBackdropHolder` |
+| [`life_family_menu.c`](../src/game/life/life_family_menu.c) | `0x41D990` | `LifeFamilyMenu`, `LifeFamilyCardHolder`, `LifeFacePickerHolder`, `LifeDateFrameHolder`, `PackedDate` |
+| [`life_marriage_menu.c`](../src/game/life/life_marriage_menu.c) | `0x421164` | `LifeMarriageMenu`, `LifeChildrenBoxHolder`, `LifeFamilyMember`, `Math` |
+| [`life_family_name_menu.c`](../src/game/life/life_family_name_menu.c) | `0x4231D8` | `LifeFamilyNameMenu`, `LifeFamilyNameList`, `Text`, `LifeFamilyMenu`, `Sound` |
+| [`life_batting_stats_menu.c`](../src/game/life/life_batting_stats_menu.c) | `0x425B94` | `LifeBatterStatsMenu`, `Vec2`, `LifeBattingStatsMenu` |
+| [`life_batting_stats_menu_2.c`](../src/game/life/life_batting_stats_menu_2.c) | `0x4265A0` | `LifeBattingStatsMenu`, `LifeDayGamesMenu`, `LifeOtherDayGamesMenu`, `LifeDay`, `LifeContactMenu` |
+| [`life_contact_menu.c`](../src/game/life/life_contact_menu.c) | `0x427708` | `LifeContactMenu` |
+| [`life_property_menu.c`](../src/game/life/life_property_menu.c) | `0x427F04` | `LifePropertyMenu`, `LifePropertyFocus`, `LifeText`, `LifePropertyButtons`, `LifeCarsView` |
+| [`life_items_menu.c`](../src/game/life/life_items_menu.c) | `0x42B4B4` | `LifeItemsMenu`, `LifeItemFocus`, `LifeHomeItems`, `LifeItemActions`, `LifeItemSlot` |
+| [`life_load_menu.c`](../src/game/life/life_load_menu.c) | `0x432278` | `LifeLoadMenu`, `LifeSaveCardHolder`, `SeasonSaveReader` |
+| [`life_menu.c`](../src/game/life/life_menu.c) | `0x433024` | `LifeMenu`, `LifeMenuSteps`, `LifeCareerSheetMenu`, `LifeChoiceListHolder`, `LifeNoticeListHolder` |
+| [`life_career_sheet_menu.c`](../src/game/life/life_career_sheet_menu.c) | `0x436204` | `LifeCareerSheetMenu`, `LifeRumorsMenu` |
+| [`life_rumors_menu.c`](../src/game/life/life_rumors_menu.c) | `0x4367F8` | `LifeRumorsMenu`, `Label` |
+| [`life_rumors_menu_init.c`](../src/game/life/life_rumors_menu_init.c) | `0x437210` | `LifeRumorsMenu` |
+| [`life_history_menu.c`](../src/game/life/life_history_menu.c) | `0x43722C` | `LifeHistoryMenu`, `LifeProfileMenu` |
+| [`life_profile_menu.c`](../src/game/life/life_profile_menu.c) | `0x438388` | `LifeProfileMenu`, `LifeGoalsMenu`, `LifeProfileSheetHolder`, `LifeProfileFrameHolder`, `LifeCareer` |
+| [`life_goals_menu.c`](../src/game/life/life_goals_menu.c) | `0x439CE4` | `LifeDayChangeScreen`, `LifeNightTalkScreen`, `LifeFadedTalkScreen`, `LifeGoalsMenu`, `LifeStatus` |
+| [`life_created_player_menu.c`](../src/game/life/life_created_player_menu.c) | `0x43B2F4` | `LifeCreatedPlayerMenu`, `LifePasswordMenu`, `PasswordGridHolder`, `Math`, `LifePitcherStatsMenu` |
+| [`life_pitching_stats_menu.c`](../src/game/life/life_pitching_stats_menu.c) | `0x43CF8C` | `LifePitcherStatsMenu`, `LifePitchingStatsMenu` |
+| [`life_pitching_stats_menu_2.c`](../src/game/life/life_pitching_stats_menu_2.c) | `0x43D86C` | `LifePitchingStatsMenu`, `LifeLooksEditor` |
+| [`life_player_sheet_menu.c`](../src/game/life/life_player_sheet_menu.c) | `0x43E4E8` | `LifePlayerSheetMenu`, `LifePanelList`, `LifePanelChunk`, `Math`, `ShopItem` |
+| [`life_playoff_menus.c`](../src/game/life/life_playoff_menus.c) | `0x441EA0` | `LifePlayoffOtherDayMenu`, `LifePlayoffSkipMenu`, `LifeTeamStatsMenu`, `LifeRankingsMenu`, `LifePlayoffDayMenu` |
+| [`life_records_menu.c`](../src/game/life/life_records_menu.c) | `0x442644` | `LifeRecordsMenu`, `Math` |
+| [`life_save_menu.c`](../src/game/life/life_save_menu.c) | `0x4435E0` | `LifeSaveMenu`, `LifeTitlesMenu`, `LifeRecordBookMenu`, `Text` |
+| [`life_save_menu_init.c`](../src/game/life/life_save_menu_init.c) | `0x445758` | `LifeSaveMenu` |
+| [`life_calendar_and_name_menus.c`](../src/game/life/life_calendar_and_name_menus.c) | `0x4457B0` | `LifeCalendarMenu`, `LifePlayerNameMenu` |
+| [`life_shop_menu.c`](../src/game/life/life_shop_menu.c) | `0x446370` | `LifeShop`, `LifeShopIconList`, `LifeShopItemList`, `NumberTextList`, `LifeShopCarList` |
+| [`life_options_menu.c`](../src/game/life/life_options_menu.c) | `0x44E770` | `LifeSkipDaysScreen`, `LifeDayFlags`, `LifeDay`, `LifeSeason` |
+| [`life_options_menu_2.c`](../src/game/life/life_options_menu_2.c) | `0x44E980` | `LifeOptionsMenu`, `LifeSeason`, `SND` |
+| [`life_phone_menu.c`](../src/game/life/life_phone_menu.c) | `0x4542EC` | `LifePhoneMenu`, `LifeTeamSelectMenu` |
+| [`life_team_select_menu.c`](../src/game/life/life_team_select_menu.c) | `0x454B68` | `LifeTeamSelectMenu`, `LifeVoiceMenu` |
+| [`life_talk_stage.c`](../src/game/life/life_talk_stage.c) | `0x45568C` | `LifeDraftPanel`, `LifeTalkStage`, `LifePreMatchMenu`, `LifeOrderMenu`, `LifeMatchResult` |
+| [`life_cut_in_panel.c`](../src/game/life/life_cut_in_panel.c) | `0x457650` | `LifeCutInPanel`, `LifeCutInHolder` |
+| [`life_talk_choice.c`](../src/game/life/life_talk_choice.c) | `0x457A1C` | `LifeTalkChoice`, `LifeContact`, `LifeOffer`, `LifeTalk`, `Life` |
+| [`life_speech_window.c`](../src/game/life/life_speech_window.c) | `0x458414` | `LifeSpeechWindow`, `SpeechWindow` |
+| [`life_offer_panel.c`](../src/game/life/life_offer_panel.c) | `0x458590` | `LifeOfferPanel`, `LifeDraftNews`, `LifeTalkContractCall`, `LifeOffer`, `LifeSeason` |
+| [`life_offer_init.c`](../src/game/life/life_offer_init.c) | `0x459888` | `LifeOffer` |
+| [`life_talk_call_1.c`](../src/game/life/life_talk_call_1.c) | `0x459894` | `LifeTalkFriendCall`, `LifeTalkCall` |
+| [`life_talk_call_2.c`](../src/game/life/life_talk_call_2.c) | `0x45B7E0` | `LifeItemList`, `LifeContact`, `LifeTalkGirlCall`, `LifeTalkOtherCall`, `LifeTalkComputerCall` |
+| [`life_club_offers_panel.c`](../src/game/life/life_club_offers_panel.c) | `0x45DF60` | `LifeClubOfferRowList`, `LifeClubOffersPanel`, `LifeClubOfferRowIter`, `SeasonMessage`, `LifeDay` |
+| [`life_day_flags_init.c`](../src/game/life/life_day_flags_init.c) | `0x45FD04` | `LifeDayFlags` |
+| [`life_choice_panel.c`](../src/game/life/life_choice_panel.c) | `0x45FD20` | `LifeMessageQueue`, `LifeChoicePanel`, `LifeGrowthPanel`, `SeasonMessageExtraList`, `LifeAbilityExp` |
+| [`life_store_panel.c`](../src/game/life/life_store_panel.c) | `0x460B18` | `LifeStorePanel`, `LifeStoreItemList`, `LifeStoreItemListNode`, `LifeStoreItemListIter`, `LabelHolder` |
+| [`life_mood_panel.c`](../src/game/life/life_mood_panel.c) | `0x462A08` | `LifeMoodPanel`, `LifeItemIconHolder`, `LifeEmptyPanel`, `LabelHolder`, `LifeSeason` |
+| [`life_new_teammates_panel.c`](../src/game/life/life_new_teammates_panel.c) | `0x4633E8` | `LifeNewTeammatesPanel`, `LifeTeammateList`, `LifeTeammateListNode`, `LifeTeammateListIter`, `TradeMove` |
+| [`life_talk_match.c`](../src/game/life/life_talk_match.c) | `0x46474C` | `LifeTalk`, `LifeDayFlags`, `LifeStats`, `LifeDifficulty` |
+| [`life_talk_day.c`](../src/game/life/life_talk_day.c) | `0x46A4A4` | `LifeTalk`, `Roster`, `LifeContact` |
+| [`life_talk_night.c`](../src/game/life/life_talk_night.c) | `0x46E694` | `LifeDayFlags`, `LifeTalk`, `LifeMatch` |
+| [`life_talk_hobby.c`](../src/game/life/life_talk_hobby.c) | `0x47271C` | `LifeTalk`, `LifeHobby` |
+| [`life_news.c`](../src/game/life/life_news.c) | `0x475B40` | `LifeNews`, `LifeWildCardBlocks`, `LifeDivisionWinnerBlocks`, `LifeDivisionWinnerList`, `LifeWildCardList` |
+| [`life_news_init.c`](../src/game/life/life_news_init.c) | `0x477F28` | `LifeNews` |
+| [`life_news_lists.c`](../src/game/life/life_news_lists.c) | `0x477F8C` | `LifeDivisionWinnerList`, `LifeWildCardList`, `LifeWildCardBlocks`, `LifeDivisionWinnerBlocks` |
+| [`life_talk_free_day.c`](../src/game/life/life_talk_free_day.c) | `0x478254` | `LifeTalk`, `LifePerson`, `LifeContact`, `Math` |
+| [`life_talk_morning.c`](../src/game/life/life_talk_morning.c) | `0x47B354` | `LifeAwardLineList`, `LifeDayFlags`, `LifeTalk` |
+| [`life_used_items_panel.c`](../src/game/life/life_used_items_panel.c) | `0x47BB60` | `LifeItemList`, `LifeUsedItemsPanel`, `LifeColorPanel`, `LifeTutorialPanel`, `Math` |
+| [`life_tutorial_panel.c`](../src/game/life/life_tutorial_panel.c) | `0x47C534` | `LifeBlankPanel`, `LifeTutorialPanel` |
+| [`life_club_offer_row_2.c`](../src/game/life/life_club_offer_row_2.c) | `0x47C9C0` | `LifeClubOfferRow`, `LifeFamilyPanel`, `LifeClubOffer`, `TeamLogo`, `LifeFamilyCard` |
+| [`life_family_card.c`](../src/game/life/life_family_card.c) | `0x47D4FC` | `LifeFamilyCard`, `LifeFamilyDate` |
+| [`life_children_box.c`](../src/game/life/life_children_box.c) | `0x47E368` | `LifeChildrenBox` |
+| [`life_baby.c`](../src/game/life/life_baby.c) | `0x47E98C` | `LifeFacePicker`, `Life` |
+| [`life_day_scenes.c`](../src/game/life/life_day_scenes.c) | `0x47F3C8` | `LifeCareerStart`, `LifeDayEnd`, `LifeDayStart` |
+| [`life_form_panel.c`](../src/game/life/life_form_panel.c) | `0x47F914` | `LifeFormPanel`, `LifeFormGroupList`, `LifeFormList`, `PanelPictureList`, `LifeForm` |
+| [`life_contact_panel_2.c`](../src/game/life/life_contact_panel_2.c) | `0x4825D8` | `LifeContactBook`, `LifeContactStore`, `PanelPictureList`, `LifeContactPanel` |
+| [`life_contact_panel.c`](../src/game/life/life_contact_panel.c) | `0x483F34` | `LifeContactPanel`, `LifeContactGroup`, `LifeContactTabList`, `LifeContactSteps`, `LifeContactTab` |
+| [`life_people.c`](../src/game/life/life_people.c) | `0x4866B0` | `LifeGirl`, `LifeMatchSetup`, `LifeRoster`, `LifeContact`, `LifeContactRow` |
+| [`life_growth_extra.c`](../src/game/life/life_growth_extra.c) | `0x489DF0` | `LifeGrowth`, `PanelPictureList` |
+| [`life_growth_chart.c`](../src/game/life/life_growth_chart.c) | `0x48A084` | `LifeGrowthChart`, `LifeDayExp`, `ROW`, `LifeGrowthArrow` |
+| [`life_history.c`](../src/game/life/life_history.c) | `0x48C878` | `Life`, `LifeHobbyPanel`, `LifeHistoryLine`, `LifeHelpText`, `LifeHistory` |
+| [`life_hobby.c`](../src/game/life/life_hobby.c) | `0x48E4A8` | `LifeHobby` |
+| [`life_choice_list.c`](../src/game/life/life_choice_list.c) | `0x490FB4` | `LifeModeTools`, `LifeChoiceList`, `LifeHouse`, `LifeChoiceEntryList`, `LifeChoiceEntryListNode` |
+| [`life_item.c`](../src/game/life/life_item.c) | `0x493A1C` | `LifeItemIcon`, `LifeItem`, `LifeEquipment`, `LifeHome`, `Math` |
+| [`life_command_bar.c`](../src/game/life/life_command_bar.c) | `0x494C68` | `LifeCommandBar`, `PaletteCycler`, `LifePlayerBox` |
+| [`life_player_box.c`](../src/game/life/life_player_box.c) | `0x4958E4` | `LifeGaugeHolder`, `FormIconHolder`, `PlayerPlateHolder`, `LifePlayerBox`, `LifeMode` |
+| [`life_player_data.c`](../src/game/life/life_player_data.c) | `0x4966E8` | `LifePastFile`, `LifePlayerData`, `LifeMode`, `LifeStats`, `LifeGameTime` |
+| [`life_save_names_init.c`](../src/game/life/life_save_names_init.c) | `0x498544` | - |
+| [`life_place_picture_2.c`](../src/game/life/life_place_picture_2.c) | `0x49856C` | `LifePastCheck`, `LifeCareerCheck`, `Life`, `SeasonSaveLoader`, `FileList` |
+| [`life_scene_queue.c`](../src/game/life/life_scene_queue.c) | `0x498B98` | `LifeSceneQueue`, `Life`, `SceneList`, `SceneInfo` |
+| [`life_place_picture.c`](../src/game/life/life_place_picture.c) | `0x498FA8` | `LifePlacePicture` |
+| [`life_day_plan.c`](../src/game/life/life_day_plan.c) | `0x4992B4` | `LifeSeason`, `LifeMoneyBox`, `NumberRollHolder`, `LifeDayPlan` |
+| [`life_prize_row.c`](../src/game/life/life_prize_row.c) | `0x49A564` | `LifePrizeRow` |
+| [`life_year_row.c`](../src/game/life/life_year_row.c) | `0x49AAC0` | `LifeYearRow`, `LifePortrait` |
+| [`life_portrait.c`](../src/game/life/life_portrait.c) | `0x49B120` | `LifePortrait`, `LifePortraitSteps`, `LifeProfileSheet` |
+| [`life_profile_sheet.c`](../src/game/life/life_profile_sheet.c) | `0x49BCB4` | `LifeProfileSheet`, `LifeTraitRowHolder`, `LifeYearRowHolder`, `LifePrizeRowHolder`, `LifeClubIconsHolder` |
+| [`life_profile_frame.c`](../src/game/life/life_profile_frame.c) | `0x49D3B8` | `LifeProfileFrame` |
+| [`life_trait_row.c`](../src/game/life/life_trait_row.c) | `0x49E20C` | `LifeTraitRow` |
+| [`life_origin_box.c`](../src/game/life/life_origin_box.c) | `0x49E7C0` | `LifeOriginBox` |
+| [`life_club_icons.c`](../src/game/life/life_club_icons.c) | `0x49EBE0` | `LifeClubIcons`, `LifeMatchExp` |
+| [`life_match_exp.c`](../src/game/life/life_match_exp.c) | `0x49EFB0` | `LifeMatchExp` |
+| [`life_career.c`](../src/game/life/life_career.c) | `0x4A0E54` | `Life`, `LifeShop`, `LifeStats` |
+| [`life_career_2.c`](../src/game/life/life_career_2.c) | `0x4A5508` | `Life`, `LifeDayFlags`, `LifeGrowth`, `LifeMoveRules`, `LifeMove` |
+| [`life_growth.c`](../src/game/life/life_growth.c) | `0x4A974C` | `LifeGrowth` |
+| [`life_rank.c`](../src/game/life/life_rank.c) | `0x4AAB44` | `LifeRank` |
+| [`life_creation.c`](../src/game/life/life_creation.c) | `0x4AB914` | `LifeCreation` |
+| [`life_stat_readers.c`](../src/game/life/life_stat_readers.c) | `0x4AF170` | `LifeStats`, `Life`, `PlayerNumberList`, `LifeDayFlags`, `Math` |
+| [`life_team_state_init.c`](../src/game/life/life_team_state_init.c) | `0x4B98F0` | `LifeTeamState` |
+| [`life_player.c`](../src/game/life/life_player.c) | `0x4B98FC` | `Life`, `LifeStats`, `LifeGrowth`, `LifeGrowthLimits`, `LifeTeamState` |
+| [`life_matchups.c`](../src/game/life/life_matchups.c) | `0x4BC808` | `LifeStats`, `IdList`, `LifeMatchup`, `Life`, `LifeStatsTable` |
+| [`life_matchups_init.c`](../src/game/life/life_matchups_init.c) | `0x4BD2E4` | `LifeMatchups` |
+| [`life_contact_plate.c`](../src/game/life/life_contact_plate.c) | `0x4BD37C` | `LifeContactPlate`, `LifeStatsGrid` |
+| [`life_notice_list.c`](../src/game/life/life_notice_list.c) | `0x4BD70C` | `LifeDayAdvance`, `LifeNightfall` |
+| [`life_notice_list_2.c`](../src/game/life/life_notice_list_2.c) | `0x4BDBC0` | `LifeNoticeEntryListNode`, `LifeNoticeEntryList`, `LifeNoticeEntryListIter`, `LifeNoticeList`, `LifeNotice` |
+| [`life_amount_input.c`](../src/game/life/life_amount_input.c) | `0x4BE6FC` | `LifeAmountInput`, `Math` |
+| [`life_position_panel.c`](../src/game/life/life_position_panel.c) | `0x4BF7EC` | `LifeRivalMaker`, `Life` |
+| [`life_position_panel_2.c`](../src/game/life/life_position_panel_2.c) | `0x4BFC14` | `LifeInputPanel`, `LifeFace`, `LifePositionPanel`, `LifeOpeningMovie`, `LifeItem` |
+| [`life_practice_gains.c`](../src/game/life/life_practice_gains.c) | `0x4C11A0` | `LifePractice` |
+| [`life_practice_list.c`](../src/game/life/life_practice_list.c) | `0x4C1238` | `LifePractice`, `LifePracticeList` |
+| [`life_retirement_scene.c`](../src/game/life/life_retirement_scene.c) | `0x4C2C58` | `LifeItemList`, `LifeRetirementScene`, `LifeRest`, `LifeStatsTitle`, `Life` |
+| [`life_team_role.c`](../src/game/life/life_team_role.c) | `0x4C4620` | `PlayerScoreList`, `Life`, `LifeSaveCard`, `LifeStatLine`, `Math` |
+| [`life_match_panel.c`](../src/game/life/life_match_panel.c) | `0x4C6068` | `LifeSaveCard` |
+| [`life_start_days.c`](../src/game/life/life_start_days.c) | `0x4C7964` | `LifePlan`, `Life` |
+| [`life_practice.c`](../src/game/life/life_practice.c) | `0x4C81E4` | `LifePractice`, `Math`, `LifeItem` |
+| [`life_shop.c`](../src/game/life/life_shop.c) | `0x4C9148` | `LifeShop`, `LifeShopItemList` |
+| [`life_shop_cars.c`](../src/game/life/life_shop_cars.c) | `0x4CC068` | `LifeShop`, `LifeDayGames` |
+| [`life_skin_panel.c`](../src/game/life/life_skin_panel.c) | `0x4CC544` | `LifeSkinPanel`, `LifeDaySimulator`, `LifeDayGames`, `DaySimulator`, `Math` |
+| [`life_ability_plate.c`](../src/game/life/life_ability_plate.c) | `0x4CE374` | `LifeAbilityPlate`, `Math` |
+| [`life_stats_list.c`](../src/game/life/life_stats_list.c) | `0x4CEDF8` | `LifeStatsSectionList`, `LifeStatsList`, `Math`, `IdList` |
+| [`life_stats_grid.c`](../src/game/life/life_stats_grid.c) | `0x4CFD88` | `LifeStatsGrid`, `LifeStatLine`, `LifeStatsIconList`, `LifeStatsClubList`, `ColumnWidthList` |
+| [`life_stats.c`](../src/game/life/life_stats.c) | `0x4D4AAC` | `LifeDifficulty`, `LifeStats`, `LifeStreaks`, `Life`, `Math` |
+| [`life_stats_cells.c`](../src/game/life/life_stats_cells.c) | `0x4D6674` | `LifeStatsCells`, `LifeStatsGrid`, `LifeStatsPanel` |
+| [`life_stats_panel.c`](../src/game/life/life_stats_panel.c) | `0x4D7CF8` | `LifeStatsPanel`, `LifeStatsGrid` |
+| [`life_goal.c`](../src/game/life/life_goal.c) | `0x4D846C` | `LifeSettings`, `LifeGoal`, `LifeTalkFace`, `LifeGoalLine`, `LifeGoalEntry` |
+| [`life_start_menu.c`](../src/game/life/life_start_menu.c) | `0x4DAFBC` | `LifeStartMenu`, `LifeStatsGrid`, `LifeGoalEntry`, `Sound` |
+| [`life_trait_panel.c`](../src/game/life/life_trait_panel.c) | `0x4DC3B8` | `LifeTrade`, `LifeTextFrame`, `LifeInjury`, `LifeMoveRules`, `LifeMood` |
+| [`life_trait_panel_2.c`](../src/game/life/life_trait_panel_2.c) | `0x4DD838` | `LifeGauge`, `LifeTraitPanel` |
+| [`life_trait_panel_3.c`](../src/game/life/life_trait_panel_3.c) | `0x4DD938` | `LifeTraitPanel` |
+| [`life_trait_panel_4.c`](../src/game/life/life_trait_panel_4.c) | `0x4DEF20` | `PlayerPlate`, `LifeData`, `PlayerPlateInfo`, `SeasonOptions`, `Player` |
+
+## success
+
+| File | Address | Functions about |
+| --- | --- | --- |
+| [`success_game_over.c`](../src/game/success/success_game_over.c) | `0x1BA0E0` | `ScrollBar`, `SuccessLooksEditor`, `TableSlide`, `Slide`, `SuccessGameOver` |
+| [`success_game_over_2.c`](../src/game/success/success_game_over_2.c) | `0x1BB800` | `SuccessCharMake`, `SuccessGameOver`, `SuccessPage` |
+| [`success_char_make.c`](../src/game/success/success_char_make.c) | `0x1BDC48` | `SuccessCharMake`, `SuccessDataMenu` |
+| [`success_char_make_2.c`](../src/game/success/success_char_make_2.c) | `0x1C0FEC` | `SuccessDataMenu`, `SuccessMain` |
+| [`success_char_make_3.c`](../src/game/success/success_char_make_3.c) | `0x1C1630` | `SuccessMain` |
+| [`success_main.c`](../src/game/success/success_main.c) | `0x1C33B8` | `SuccessMain`, `SuccessSettings` |
+| [`success_settings.c`](../src/game/success/success_settings.c) | `0x1C7328` | `SuccessSettings`, `SuccessTraining`, `SuccessCongrats`, `VoiceMenu`, `Player` |
+| [`success_congrats.c`](../src/game/success/success_congrats.c) | `0x1CB138` | `SuccessMatch`, `SuccessCongrats`, `SuccessControlMenu`, `SuccessMates`, `SuccessItem` |
+| [`success_stage.c`](../src/game/success/success_stage.c) | `0x1CBD34` | `SuccessStage`, `SuccessDate`, `SuccessWipe`, `SuccessMap`, `SuccessTabButtons` |
+| [`success_log.c`](../src/game/success/success_log.c) | `0x1CE27C` | `SuccessLog`, `SuccessStage`, `SuccessBackground`, `SuccessWindow`, `SuccessFace` |
+| [`success_faces.c`](../src/game/success/success_faces.c) | `0x1CF488` | `SuccessFaces`, `SuccessStreaks`, `SuccessMark`, `SuccessStage`, `SuccessBackground` |
+| [`success_model.c`](../src/game/success/success_model.c) | `0x1D17A8` | `SuccessModel` |
+| [`success_blink_picture.c`](../src/game/success/success_blink_picture.c) | `0x1D33B0` | `BlinkPicture` |
+| [`success_end_menu_screen.c`](../src/game/success/success_end_menu_screen.c) | `0x1D3B74` | `SuccessEndMenu` |
+| [`success_end_menu.c`](../src/game/success/success_end_menu.c) | `0x1D5A64` | `SuccessEndMenu`, `SuccessSaveMenu` |
+| [`success_save_menu.c`](../src/game/success/success_save_menu.c) | `0x1D6F5C` | `SuccessSaveMenu`, `PlayerSaveList` |
+| [`success_event.c`](../src/game/success/success_event.c) | `0x1D7BAC` | `SuccessTalk`, `SuccessEvent`, `SuccessScript`, `SuccessGift`, `Success` |
+| [`success_resume.c`](../src/game/success/success_resume.c) | `0x1E3B50` | `SuccessResume` |
+| [`success_face_files.c`](../src/game/success/success_face_files.c) | `0x1E51E8` | `SuccessFaceFiles`, `Success` |
+| [`success_item.c`](../src/game/success/success_item.c) | `0x1E6370` | `SuccessEquipMenu`, `SuccessItem`, `ShortBag`, `SuccessEquipList`, `SuccessMates` |
+| [`success_item_2.c`](../src/game/success/success_item_2.c) | `0x1EB024` | `SuccessEquipList`, `SuccessItemMenu` |
+| [`success_item_3.c`](../src/game/success/success_item_3.c) | `0x1EC2B8` | `SuccessItem`, `SuccessItemMenu`, `Success` |
+| [`success_item_4.c`](../src/game/success/success_item_4.c) | `0x1EE4BC` | `SuccessItemMenu`, `SuccessBlinkWindow` |
+| [`success_blink_window.c`](../src/game/success/success_blink_window.c) | `0x1EFBD0` | `SuccessBlinkWindow` |
+| [`success_window.c`](../src/game/success/success_window.c) | `0x1EFFEC` | `SuccessWindow`, `ShortBag`, `SuccessMates`, `SuccessPage`, `Picture` |
+| [`success_window_2.c`](../src/game/success/success_window_2.c) | `0x1F170C` | `SuccessPage` |
+| [`success.c`](../src/game/success/success.c) | `0x1F17E8` | `Success`, `SuccessMatch`, `MatchResult` |
+| [`success_mate_list.c`](../src/game/success/success_mate_list.c) | `0x1F43D4` | `SuccessMateList` |
+| [`success_mate_row.c`](../src/game/success/success_mate_row.c) | `0x1F58C0` | `SuccessMateRow`, `SuccessMate`, `SuccessPlayer` |
+| [`success_name_entry.c`](../src/game/success/success_name_entry.c) | `0x1F6D48` | `SuccessPoints`, `SuccessNameEntry`, `NameScreen` |
+| [`success_match.c`](../src/game/success/success_match.c) | `0x1F7214` | `SuccessAbilityList`, `SuccessStatusPanel`, `SuccessMatch`, `SuccessFielderMenu`, `SuccessOrderMenu` |
 | [`success_status_panel.c`](../src/game/success/success_status_panel.c) | `0x1FB230` | `SuccessStatusPanel` |
 | [`success_ability_list.c`](../src/game/success/success_ability_list.c) | `0x1FCD38` | `SuccessAbilityList`, `Player`, `SuccessStatusPanel` |
 | [`success_ability_list_2.c`](../src/game/success/success_ability_list_2.c) | `0x1FFB94` | `SuccessAbilityList` |
