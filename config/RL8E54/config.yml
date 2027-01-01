@@ -39,8 +39,6 @@ block_relocations:
 - source: .data:0x80135E20
   end: .data:0x8013DE20
 - source: .data:0x8013DE80
-  end: .data:0x8013EB80
-- source: .data:0x8013EB80
   end: .data:0x80145E80
 - source: .data:0x80146AE0
   end: .data:0x8014EAE0
@@ -57,12 +55,8 @@ block_relocations:
 - source: .data:0x801A8F20
   end: .data:0x801B8F20
 - source: .data:0x801B9160
-  end: .data:0x801BEB80
-- source: .data:0x801BEB80
   end: .data:0x801C9160
 - source: .data:0x801C93A0
-  end: .data:0x801D0EB0
-- source: .data:0x801D0EB0
   end: .data:0x801D93A0
 - source: .data:0x801D95E0
   end: .data:0x801E15E0
@@ -127,9 +121,6 @@ extract:
 - symbol: lbl_8013DE80
   header: assets/lbl_8013DE80.inc
   header_type: raw
-- symbol: lbl_8013EB80
-  header: assets/lbl_8013EB80.inc
-  header_type: raw
 - symbol: gBuiltinFontImage
   header: assets/gBuiltinFontImage.inc
   header_type: raw
@@ -154,14 +145,8 @@ extract:
 - symbol: lbl_801B9160
   header: assets/lbl_801B9160.inc
   header_type: raw
-- symbol: lbl_801BEB80
-  header: assets/lbl_801BEB80.inc
-  header_type: raw
 - symbol: lbl_801C93A0
   header: assets/lbl_801C93A0.inc
-  header_type: raw
-- symbol: lbl_801D0EB0
-  header: assets/lbl_801D0EB0.inc
   header_type: raw
 - symbol: lbl_801D95E0
   header: assets/lbl_801D95E0.inc

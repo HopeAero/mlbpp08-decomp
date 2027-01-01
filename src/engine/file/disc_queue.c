@@ -1654,15 +1654,12 @@ u8 lbl_80135E20[32768] = {
 #include "assets/lbl_80135E20.inc"
 };
 extern u8 lbl_8013DE60[32];
-extern u8 lbl_8013DE80[3328];
+extern u8 lbl_8013DE80[32768];
 void *lbl_8013DE20[10] = { (void *)0x00800200, (void *)8, lbl_8013DE80, 0, 0, (void *)1, (void *)1, 0, 0, 0 };
 void *lbl_8013DE48[6] = { (void *)0x00100000, (void *)2, lbl_8013DE60, 0, 0, 0 };
 u8 lbl_8013DE60[32] = { 0xD4, 0x43, 0xDD, 0x29, 0xF7, 0x18, 0xFF, 0xFF };
-u8 lbl_8013DE80[3328] = {
+u8 lbl_8013DE80[32768] = {
 #include "assets/lbl_8013DE80.inc"
-};
-u8 lbl_8013EB80[29440] = {
-#include "assets/lbl_8013EB80.inc"
 };
 void *lbl_80145E80[3] = { 0, 0, (void *)SurfBuilder_Destroy };
 void *lbl_80145E8C[3] = { 0, 0, (void *)fn_800086AC };

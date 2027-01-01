@@ -1,4 +1,4 @@
-/* Functions from 0x8001C1E0 to 0x8001C918, found by decomp-toolkit. */
+/* Functions from 0x8001C1E0 to 0x8001C918. */
 #include "common.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -23,10 +23,10 @@ typedef struct { u8 r, g, b, a; } Color8001C414;
 u32 Color_GetBytes(void *c);
 void Color_SetFromBytes(f32 *, u8, u8, u8, u8);
 
-extern u8 gQuadTypeId[8];
+s32 gQuadTypeId;
 extern void *lbl_80146990[];
 int Quad_TryCast(int arg0, void *arg1, int *arg2) {
-    if (arg1 == gQuadTypeId) {
+    if (arg1 == &gQuadTypeId) {
         *arg2 = arg0;
         return 1;
     }

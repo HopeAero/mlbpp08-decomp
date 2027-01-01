@@ -4,15 +4,31 @@
 #include "engine/file/disc_queue.h"
 #include "engine/system/task.h"
 #include "engine/gfx/gfx.h"
-typedef struct { f32 r, g, b, a; } Color80060C60;
-static Color80060C60 lbl_802B5910 = {0}; static Color80060C60 lbl_802B5920[2] = {0}; static Color80060C60 lbl_802B5940 = {0};
-extern u8 gModelRenderSurfaceLighting;
-static inline void copy80060C60(Color80060C60 *d, const Color80060C60 *s) {
+#pragma cplusplus on
+static inline s32 ModelRender_MakeTypeTag(void) { return 0x23D; }
+/* A colour; it starts as opaque white. */
+struct ModelColor {
+    f32 r, g, b, a;
+    ModelColor() { r = g = b = a = 1.0f; }
+} __attribute__((aligned(16)));
+typedef struct ModelColor ModelColor;
+
+static inline void ModelColor_Copy(ModelColor *d, const ModelColor *s) {
     d->r = s->r;
     d->g = s->g;
     d->b = s->b;
     d->a = s->a;
 }
+
+extern "C" {
+s32 gModelRenderTypeTag = ModelRender_MakeTypeTag();
+/* The light of the scene, kept here while the surfaces are drawn with none. */
+ModelColor lbl_802B5910;    /* ambient */
+ModelColor lbl_802B5920[2]; /* the two lights */
+ModelColor lbl_802B5940;    /* the main light */
+}
+#pragma cplusplus reset
+extern u8 gModelRenderSurfaceLighting;
 void ModelRender_SetSurfaceLighting(s32 arg0) {
     u32 i;
 
@@ -24,11 +40,11 @@ void ModelRender_SetSurfaceLighting(s32 arg0) {
         Gfx_SetKeyLightColor(gGraphics, (f32 *)&lbl_802B5940);
     }
     if (gModelRenderSurfaceLighting == 0 && arg0 != 0) {
-        copy80060C60(&lbl_802B5910, (Color80060C60 *)Gfx_GetAmbientColor(gGraphics));
+        ModelColor_Copy(&lbl_802B5910, (ModelColor *)Gfx_GetAmbientColor(gGraphics));
         for (i = 0; i < 2; i++) {
-            copy80060C60(&lbl_802B5920[i], (Color80060C60 *)Gfx_GetLightColor(gGraphics, i));
+            ModelColor_Copy(&lbl_802B5920[i], (ModelColor *)Gfx_GetLightColor(gGraphics, i));
         }
-        copy80060C60(&lbl_802B5940, (Color80060C60 *)Gfx_GetKeyLightColor(gGraphics));
+        ModelColor_Copy(&lbl_802B5940, (ModelColor *)Gfx_GetKeyLightColor(gGraphics));
     }
     gModelRenderSurfaceLighting = arg0;
 }
@@ -36,9 +52,8 @@ void ModelRender_SetSurfaceLighting(s32 arg0) {
 /* Functions from 0x80060C60 to 0x80060E78, found by decomp-toolkit. */
 #include "common.h"
 
-extern u8 gModelRenderTypeTag[4];
 s32 ModelRender_QueryType(s32 arg0, void *arg1, s32 *arg2) {
-    if (arg1 == gModelRenderTypeTag) {
+    if (arg1 == &gModelRenderTypeTag) {
         *arg2 = arg0;
         return 1;
     }
@@ -133,9 +148,9 @@ extern u8 lbl_80168CE0[262144];
 extern u8 lbl_801A8D20[512];
 extern u8 lbl_801A8F20[65536];
 extern u8 lbl_801B8F60[512];
-extern u8 lbl_801B9160[23072];
+extern u8 lbl_801B9160[65536];
 extern u8 lbl_801C91A0[512];
-extern u8 lbl_801C93A0[31504];
+extern u8 lbl_801C93A0[65536];
 extern u8 lbl_801D93E0[512];
 extern u8 lbl_801D95E0[32768];
 extern u8 lbl_801E1620[512];
@@ -210,11 +225,8 @@ void *lbl_801B8F48[6] = { (void *)0x1000000, (void *)0x2, (void *)&lbl_801B8F60,
 u8 lbl_801B8F60[512] = {
 #include "assets/lbl_801B8F60.inc"
 };
-u8 lbl_801B9160[23072] = {
+u8 lbl_801B9160[65536] = {
 #include "assets/lbl_801B9160.inc"
-};
-u8 lbl_801BEB80[42464] = {
-#include "assets/lbl_801BEB80.inc"
 };
 void *lbl_801C9160[10] = {
     (void *)0x800200, (void *)0x9, (void *)&lbl_801C93A0, 0, 0, (void *)0x1, (void *)0x1, 0, 0, 0
@@ -223,11 +235,8 @@ void *lbl_801C9188[6] = { (void *)0x1000000, (void *)0x2, (void *)&lbl_801C91A0,
 u8 lbl_801C91A0[512] = {
 #include "assets/lbl_801C91A0.inc"
 };
-u8 lbl_801C93A0[31504] = {
+u8 lbl_801C93A0[65536] = {
 #include "assets/lbl_801C93A0.inc"
-};
-u8 lbl_801D0EB0[34032] = {
-#include "assets/lbl_801D0EB0.inc"
 };
 void *lbl_801D93A0[10] = {
     (void *)0x800100, (void *)0x9, (void *)&lbl_801D95E0, 0, 0, (void *)0x1, (void *)0x1, 0, 0, 0
@@ -488,11 +497,9 @@ void *gModuleTable[20] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, (void *)0x1, (void *)&lbl_8020B900, (void *)0xaf, (void *)&lbl_8020B90C, 0, 0, 0,
     0, 0, 0
 };
-u8 lbl_8031AFE4;
-u32 lbl_8031AFE0;
-u32 gModelRenderVertexFlags;
-u32 gModelRenderTexCoordCount;
-u8 lbl_8031AFD1[7];
 u8 gModelRenderSurfaceLighting;
 s32 gModelRenderCount;
 u32 gModelRenderModel;
+void *gModelRenderPassArgs;
+s32 gModelRenderPass;
+s32 gCurrentModelRender;

@@ -1,9 +1,14 @@
-/* Functions from 0x8001926C to 0x8001A730. */
+/* Functions from 0x80019660 to 0x8001A730. */
 #include "common.h"
 #include "engine/gfx/types.h"
 #include "engine/memory.h"
 #include "engine/file/disc_queue.h"
 #include "engine/gfx/gfx.h"
+
+/* An empty name, shared by the kinds of render state, of texture and of model render. */
+#pragma explicit_zero_data on
+char lbl_8031A080[1] = "";
+#pragma explicit_zero_data reset
 
 /* Render State: 0x58 bytes. */
 typedef struct RenderState {
@@ -519,7 +524,7 @@ void fn_8001A004(void *arg0, s32 arg1) {
 void *RenderState_Init(void *arg0) {
     ((RenderState *)arg0)->unk4 = 0;
     ((RenderState *)arg0)->unk8 = 0;
-    M2C_FIELD(arg0, char **, 0xC) = "";
+    M2C_FIELD(arg0, char **, 0xC) = lbl_8031A080;
     ((RenderState *)arg0)->vtable = ((u8 *)lbl_80146934);
     gRenderStateCount++;
     M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk0 = 0;

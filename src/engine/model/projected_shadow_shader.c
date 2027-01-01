@@ -1,4 +1,4 @@
-/* Functions from 0x8000DCA0 to 0x8000E18C, found by decomp-toolkit. */
+/* Functions from 0x8000DCA0 to 0x8000E18C. */
 #include "common.h"
 #include "engine/file/file_format.h"
 #include "engine/memory.h"
@@ -45,7 +45,7 @@ extern "C" M2C_UNK GXSetTevColorIn(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 extern "C" M2C_UNK GXSetTevAlphaIn(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 extern "C" M2C_UNK GXSetTevColorOp(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 extern "C" M2C_UNK GXSetTevAlphaOp(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-extern "C" M2C_UNK gShadowDepthTexObj[8];
+extern "C" M2C_UNK gShadowDepthTexObj[8] __attribute__((aligned(32)));
 extern "C" M2C_UNK GXSetTevOrder(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 extern "C" M2C_UNK gShadowDepthPixels[8];
 extern "C" void **gCurrentModelRender;
@@ -168,4 +168,4 @@ u8 gToonRampPixels[512] = {
 #include "assets/gToonRampPixels.inc"
 };
 M2C_UNK gShadowDepthPixels[8];
-M2C_UNK gShadowDepthTexObj[8];
+M2C_UNK gShadowDepthTexObj[8] __attribute__((aligned(32)));

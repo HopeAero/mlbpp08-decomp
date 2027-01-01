@@ -1,4 +1,4 @@
-/* Functions from 0x80060ABC to 0x80060C54, found by decomp-toolkit. */
+/* Functions from 0x80060ABC to 0x80060C54. */
 #include "common.h"
 #include "unk8003E330.h"
 #include "engine/model/projected_shadow_shader.h"
@@ -85,9 +85,5 @@ void *lbl_80168A08[16] = {
     (void *)ModelRender_EndPass, (void *)DefaultRender_DrawPass, (void *)ModelRender_DrawModel, (void *)ModelRender_BeginModel, (void *)ModelRender_SetVertexFormat,
     (void *)ModelRender_SetSurface, (void *)ModelRender_SetTexture, (void *)ModelRender_EndModel, (void *)ModelRender_LoadMatrixList
 };
-void * gModelRenderPassArgs;
-u32 gModelRenderPass;
-void ** gCurrentModelRender;
-u32 gModelRenderTypeTag;
 void * gDefaultRender;
 u8 gDefaultRenderTypeTag[4];
