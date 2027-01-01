@@ -27,7 +27,7 @@
 typedef struct DraftRosterSummaryMenu {
     u8 pad0[0x2BA4];
     /* 2BA4 */ s32 unk2BA4;
-    /* 2BA8 */ void *unk2BA8;
+    /* 2BA8 */ void *userTeam;
     u8 pad2BAC[0xB4];
 } DraftRosterSummaryMenu;
 
@@ -232,7 +232,7 @@ void DraftRosterSummaryMenu_RequestFiles(void *arg0) {
 /* Builds the user’s draft roster summary and shows its totals. */
 void DraftRosterSummaryMenu_Build(DraftRosterSummaryMenu *self) {
     SeasonScreen_Build(self);
-    self->unk2BA8 = Season_GetUserTeam();
+    self->userTeam = Season_GetUserTeam();
     Screen_AddTitle(self, 0xD4B, background647[0]);
     DraftRosterSummaryMenu_BuildSummaryControls(self);
     DreamDraftResultsMenu_FillPickSummary(self);

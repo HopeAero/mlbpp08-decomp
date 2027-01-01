@@ -45,11 +45,11 @@ typedef struct SuccessSettings {
     /* 048 */ void *unk48;
     /* 04C */ void *unk4C;
     u8 pad50[0x20];
-    /* 070 */ void *unk70;
+    /* 070 */ void *button;
     u8 pad74[0x24];
-    /* 098 */ void *unk98;
+    /* 098 */ void *successWindow;
     u8 pad9C[0x104];
-    /* 1A0 */ s32 unk1A0;
+    /* 1A0 */ s32 step;
     /* 1A4 */ s32 unk1A4;
     /* 1A8 */ s32 unk1A8;
     /* 1AC */ u8 unk1AC;
@@ -62,7 +62,7 @@ typedef struct SuccessSettings {
     /* 1BE */ s16 unk1BE;
     /* 1C0 */ s8 unk1C0;
     u8 pad1C1[0x3];
-    /* 1C4 */ s32 unk1C4;
+    /* 1C4 */ s32 voice;
     u8 pad1C8[0x8];
 } SuccessSettings;
 
@@ -740,7 +740,7 @@ void *SuccessSettings_Create(void *arg0, void *arg1) {
 #pragma dont_inline on
 /* Sets the step of the settings screen. */
 void SuccessSettings_SetStep(void *arg0, s32 arg1) {
-    ((SuccessSettings *)arg0)->unk1A0 = arg1;
+    ((SuccessSettings *)arg0)->step = arg1;
 }
 #pragma dont_inline reset
 
@@ -793,7 +793,7 @@ void SuccessSettings_ForgetChild(SuccessSettings *self, void *arg1) {
 
 /* Takes the settings screen through its steps. */
 void SuccessSettings_Update(SuccessSettings *self) {
-    switch (self->unk1A0) {
+    switch (self->step) {
     case 0: SuccessSettings_LoadFiles(self); break;
     case 1: SuccessSettings_BuildWhenLoaded(self); break;
     case 2: SuccessSettings_WaitEntry(self); break;
@@ -1232,7 +1232,7 @@ s32 SuccessSettings_Slide(u8 *arg0) {
     SuccessSettings *self = (SuccessSettings *)arg0;
     s32 done = 1;
     s16 *p = (s16 *)((u8 *)self + 0x1bc);
-    if (self->unk1A0 <= 2) {
+    if (self->step <= 2) {
         *p += 0x30;
         if (*p >= 0) {
             *p = 0;
@@ -1372,12 +1372,12 @@ void SuccessSettings_DrawHelp(u8 *arg0) {
     }
     Math_ClearVec4(v);
     Layout_LoadPoint(v, 0x1088, helpPos47100[0]);
-    Button_SetPicture(self->unk70, 0xEF5, (void *)frames470A8[self->unk1AD]);
-    Pane_SetPos(self->unk70, v);
+    Button_SetPicture(self->button, 0xEF5, (void *)frames470A8[self->unk1AD]);
+    Pane_SetPos(self->button, v);
     v[0] += 24.0f;
     v[1] += 16.0f;
-    SuccessWindow_ShowText(self->unk98, (void *)entries, (s32)v[0], (s32)v[1]);
-    Pane_SetPos(self->unk98, v);
+    SuccessWindow_ShowText(self->successWindow, (void *)entries, (s32)v[0], (s32)v[1]);
+    Pane_SetPos(self->successWindow, v);
 }
 
 #pragma dont_inline reset
@@ -1738,15 +1738,15 @@ s32 SuccessSettings_RunVoice(SuccessSettings *self) {
             return 0;
         }
         self->voiceMenu = VoiceMenu_New((u8 *)self, self->unk38);
-        VoiceMenu_OpenWithDefault((void *)(self->voiceMenu), self->unk1C4, self->unk1C4);
+        VoiceMenu_OpenWithDefault((void *)(self->voiceMenu), self->voice, self->voice);
         self->unk1C0 = 1;
         self->unk1A8 += 1;
     } else if (self->unk1A8 == 2) {
         self->unk1A8 += 1;
     } else if (self->unk1A8 == 3) {
         if (((s32 (*)(s32))VoiceMenu_IsOpen)(self->voiceMenu) == 0) {
-            self->unk1C4 = VoiceMenu_GetVoice((void *)(self->voiceMenu));
-            Player_SetVoiceKey(lbl_1_bss_BA58, self->unk1C4);
+            self->voice = VoiceMenu_GetVoice((void *)(self->voiceMenu));
+            Player_SetVoiceKey(lbl_1_bss_BA58, self->voice);
             if (self->voiceMenu != 0) {
                 Task_Kill((void *)(self->voiceMenu));
                 self->voiceMenu = 0;
@@ -1765,7 +1765,7 @@ s32 SuccessSettings_RunVoice(SuccessSettings *self) {
 
 /* Tells whether the voice menu is still open. */
 u8 VoiceMenu_IsOpen(void *arg0) {
-    return ((VoiceMenu *)arg0)->unk50;
+    return ((VoiceMenu *)arg0)->isOpen;
 }
 
 /* Tells which controller picture to show. */

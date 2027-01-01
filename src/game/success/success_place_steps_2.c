@@ -392,7 +392,7 @@ extern "C" void *SuccessPlaceMenu_Create(void *arg0) {
     extern void SuccessPlaceMenu_Init(void *);
     SuccessWindow_Create(arg0);
     ((SuccessPlaceMenu *)arg0)->vtable = ((u8 *)lbl_1_data_5A4D0);
-    ((SuccessPlaceMenu *)arg0)->unk5C = SuccessStage_Get();
+    ((SuccessPlaceMenu *)arg0)->successMap = SuccessStage_Get();
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
     ((SuccessPlaceMenu *)arg0)->unk1CC = 0;
     ((SuccessPlaceMenu *)arg0)->unk1E4 = 0;
@@ -400,7 +400,7 @@ extern "C" void *SuccessPlaceMenu_Create(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x1BD) = 0;
     ((SuccessPlaceMenu *)arg0)->unk1BE = 1;
     SuccessPlaceMenu_Init(arg0);
-    SuccessMap_Show(((SuccessPlaceMenu *)arg0)->unk5C, 1);
+    SuccessMap_Show(((SuccessPlaceMenu *)arg0)->successMap, 1);
     ((V21558C *)arg0)->vf1C(1);
     return arg0;
 }
@@ -485,7 +485,7 @@ extern "C" s32 SuccessPlaceMenu_UpdateUse(void *arg0) {
             lbl_1_bss_93F0 = (s8)bytes[0x40];
             lbl_1_bss_93F2 = ((SuccessPlaceMenu *)arg0)->unk1CE;
             ((SuccessPlaceMenu *)arg0)->unk1D1 = -1;
-            SuccessMap_HideAtExit(((SuccessPlaceMenu *)arg0)->unk5C, 1);
+            SuccessMap_HideAtExit(((SuccessPlaceMenu *)arg0)->successMap, 1);
             return 1;
         }
     }

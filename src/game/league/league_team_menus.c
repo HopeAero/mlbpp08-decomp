@@ -94,7 +94,7 @@ typedef struct LeagueSaveScreen {
 typedef struct LeagueTeamMenu {
     u8 pad0[0x3308];
     /* 3308 */ s32 unk3308;
-    /* 330C */ s32 unk330C;
+    /* 330C */ s32 step;
     u8 pad3310[0x4];
     /* 3314 */ void *seasonTeamCell;
     /* 3318 */ void *seasonTeamWordmark;
@@ -102,8 +102,8 @@ typedef struct LeagueTeamMenu {
     /* 3320 */ void *unk3320;
     /* 3324 */ void *unk3324;
     /* 3328 */ void *leagueStartersPanel;
-    /* 332C */ void *unk332C;
-    /* 3330 */ void *unk3330;
+    /* 332C */ void *cursorFrame;
+    /* 3330 */ void *option;
     u8 pad3334[0x8C];
 } LeagueTeamMenu;
 
@@ -572,7 +572,7 @@ void LeagueSaveScreen_WaitSaving(void* arg0) {
 }
 
 s32 LeagueMode_IsBusy(LeagueMode *self) {
-    return self->unk38 != 0;
+    return self->isBusy != 0;
 }
 
 void *LeagueFielderRoleMenu_Create(char *arg0) {
@@ -1787,7 +1787,7 @@ void *LeagueLevelsMenu_New(void *arg0) {
 }
 
 void LevelsMenu_SetExporting(LevelsMenu *self, s32 arg1) {
-    self->unk2D48 = arg1;
+    self->exporting = arg1;
 }
 
 u32* LeagueLevelsMenu_Create(u32* arg0) {
@@ -2083,18 +2083,18 @@ void LeagueTeamMenu_Update(u8 *arg0) {
 
 #pragma dont_inline on
 s32 LeagueTeamMenu_GetStep(u8 *arg0) {
-    return ((LeagueTeamMenu *)arg0)->unk330C;
+    return ((LeagueTeamMenu *)arg0)->step;
 }
 #pragma dont_inline reset
 
 void LeagueTeamMenu_StartEnter(LeagueTeamMenu *self) {
     fn_1_14348((u8 *)self);
-    CursorFrame_SetStill(self->unk332C, 1);
+    CursorFrame_SetStill(self->cursorFrame, 1);
 }
 
 void LeagueTeamMenu_Refresh(LeagueTeamMenu *self) {
     TeamListsMenu_Refresh((u8 *)self);
-    CursorFrame_SetStill(self->unk332C, 0);
+    CursorFrame_SetStill(self->cursorFrame, 0);
 }
 
 extern s32 Scene_LoadCursor(void *, s32, s32);
@@ -2105,7 +2105,7 @@ extern void LeagueTeamMenu_SetOption(void *, s32);
 
 void LeagueTeamMenu_StartLeave(LeagueTeamMenu *self) {
     fn_1_17308((u8 *)self);
-    CursorFrame_SetStill(self->unk332C, 1);
+    CursorFrame_SetStill(self->cursorFrame, 1);
 }
 
 extern s32 Scene_HasCursor(void *, s32);
@@ -2125,7 +2125,7 @@ void LeagueTeamMenu_LoadCursor(void *arg0) {
 
 #pragma dont_inline on
 void LeagueTeamMenu_SetStep(void *arg0, s32 arg1) {
-    ((LeagueTeamMenu *)arg0)->unk330C = arg1;
+    ((LeagueTeamMenu *)arg0)->step = arg1;
 }
 #pragma dont_inline reset
 
@@ -2174,7 +2174,7 @@ void LeagueTeamMenu_MoveLeft(void *arg0) {
 
 extern s32 LeagueTeamMenu_GetLastOption(void *);
 void *LeagueTeamMenu_GetOption(void *arg0) {
-    return ((LeagueTeamMenu *)arg0)->unk3330;
+    return ((LeagueTeamMenu *)arg0)->option;
 }
 
 void LeagueTeamMenu_MoveRight(void *arg0) {
@@ -2197,7 +2197,7 @@ extern "C" void LeagueTeamMenu_Accept(void *arg0) {
         if (((s32 (*)(void *))LeagueTeamMenu_AreStartersOn)(arg0) != 0) {
             LeagueTeamMenu_StartPanelIn((Derived38BC5C *)arg0);
             LeagueTeamMenu_SetStep(arg0, 1);
-            CursorFrame_SetStill(((LeagueTeamMenu *)arg0)->unk332C, 1);
+            CursorFrame_SetStill(((LeagueTeamMenu *)arg0)->cursorFrame, 1);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
         } else {
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
@@ -2227,17 +2227,17 @@ const Tbl38B0C0 lbl_1_rodata_27C70 = { { 2373, 2366, 3028, 31, 1671, 3037, 537, 
 
 void LeagueTeamMenu_BuildCursor(LeagueTeamMenu *self) {
     void *p = CursorFrame_New((void *)Screen_GetLayer((void *)self, 0xC), 0);
-    self->unk332C = p;
+    self->cursorFrame = p;
     Pane_SetRoot(p, 0);
-    CursorFrame_SetSize(self->unk332C, 65.0f, 54.0f);
-    CursorFrame_SetKind(self->unk332C, 0);
+    CursorFrame_SetSize(self->cursorFrame, 65.0f, 54.0f);
+    CursorFrame_SetKind(self->cursorFrame, 0);
 }
 
 void LeagueTeamMenu_PlaceCursor(LeagueTeamMenu *self) {
     u8 buf[0x10] __attribute__((aligned(16)));
     Math_ClearVec4(buf);
     LeagueTeamMenu_GetOptionPosition(self, (u32)LeagueTeamMenu_GetOption(self), buf);
-    Pane_SetPos(self->unk332C, buf);
+    Pane_SetPos(self->cursorFrame, buf);
 }
 
 void LeagueTeamMenu_GetOptionPosition(void *arg0, u32 arg1, void *arg2) {

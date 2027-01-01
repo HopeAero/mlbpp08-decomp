@@ -40,10 +40,10 @@ typedef struct SeasonOwnPartPanel {
     /* 119 */ u8 unk119;
     /* 11A */ u8 unk11A;
     /* 11B */ u8 unk11B;
-    /* 11C */ u8 unk11C;
+    /* 11C */ u8 pitcherMoment;
     /* 11D */ u8 unk11D;
     /* 11E */ u8 unk11E;
-    /* 11F */ u8 unk11F;
+    /* 11F */ u8 batterMoment;
     /* 120 */ u8 unk120;
     /* 121 */ u8 unk121;
     /* 122 */ u8 unk122;
@@ -853,7 +853,7 @@ extern "C" s32 SeasonOwnPartPanel_IsUnchanged(SeasonOwnPartPanel *self) {
     if (self->unk11E != SeasonOwnPart_IsBatterOn()) {
         ret = 0;
     }
-    if (self->unk11F != SeasonOwnPart_GetBatterMoment()) {
+    if (self->batterMoment != SeasonOwnPart_GetBatterMoment()) {
         ret = 0;
     }
     if (self->unk120 != fn_1_6D0DA0()) {
@@ -862,7 +862,7 @@ extern "C" s32 SeasonOwnPartPanel_IsUnchanged(SeasonOwnPartPanel *self) {
     if (self->unk11B != SeasonOwnPart_IsPitcherOn()) {
         ret = 0;
     }
-    if (self->unk11C != SeasonOwnPart_GetPitcherMoment()) {
+    if (self->pitcherMoment != SeasonOwnPart_GetPitcherMoment()) {
         ret = 0;
     }
     if (self->unk11D != fn_1_6D0E30()) {
@@ -953,10 +953,10 @@ void SeasonOwnPartPanel_LoadOptions(u8 *arg0) {
     self->unk119 = SeasonOwnPart_IsChanceAtBat() != 0;
     self->unk11A = fn_1_6D0D10() != 0;
     self->unk11E = SeasonOwnPart_IsBatterOn() != 0;
-    self->unk11F = SeasonOwnPart_GetBatterMoment() != 0;
+    self->batterMoment = SeasonOwnPart_GetBatterMoment() != 0;
     self->unk120 = fn_1_6D0DA0() != 0;
     self->unk11B = SeasonOwnPart_IsPitcherOn() != 0;
-    self->unk11C = SeasonOwnPart_GetPitcherMoment() != 0;
+    self->pitcherMoment = SeasonOwnPart_GetPitcherMoment() != 0;
     self->unk11D = fn_1_6D0E30() != 0;
     *(s16 *)((u8 *)self + 0xB4) = Season_GetFollowedPitcher();
     *(s16 *)((u8 *)self + 0xB6) = Season_GetFollowedBatter();

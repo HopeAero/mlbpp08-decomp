@@ -1487,7 +1487,7 @@ s32 SuccessMain_GetWaitingPicture(s32 arg0, u32 arg1) {
 /* Writes what the marked command does. */
 void SuccessMain_ShowCommandName(u8 *arg0) {
     s32 idx = SuccessMain_GetMarkedCommand(arg0) - 1;
-    SuccessWindow_ShowText(((SuccessMain *)arg0)->unk154, gSuccessCommandTable[idx].unkC, 0x2E, 0x5C);
+    SuccessWindow_ShowText(((SuccessMain *)arg0)->successWindow, gSuccessCommandTable[idx].unkC, 0x2E, 0x5C);
     (*(struct fn_1_1C50C8_child **)(arg0 + 0x154))->vf10(1);
 }
 
@@ -2050,7 +2050,7 @@ extern "C" void SuccessMain_UpdateCommandGauge(void *arg0) {
 #pragma cplusplus reset
 typedef struct Obj1C5FEC {
     u8 pad00[0x5C];
-    void *unk5C;
+    void *successStage;
     u8 pad60[0x16C - 0x60];
     void *unk16C[2];
     u8 pad174[0x333 - 0x174];
@@ -2064,7 +2064,7 @@ typedef struct Obj1C5FEC {
 #pragma cplusplus on
 /* Creates the small map of the second menu. */
 extern "C" void SuccessMain_BuildMiniMap(Obj1C5FEC *arg0) {
-    void *tmp = (void *)SuccessStage_GetCommandLayer(arg0->unk5C);
+    void *tmp = (void *)SuccessStage_GetCommandLayer(arg0->successStage);
     for (s32 i = 0; i < 2; i++) {
         arg0->unk16C[i] = (void *)Picture_AddEmpty(tmp);
     }

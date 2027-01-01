@@ -43,7 +43,7 @@ typedef struct YesNoWindow {
     u8 padE0[0x388];
     /* 468 */ s32 unk468;
     u8 pad46C[0xE4];
-    /* 550 */ void *unk550;
+    /* 550 */ void *buttonIcon;
     /* 554 */ void *unk554;
     /* 558 */ void *unk558;
     /* 55C */ void *unk55C;
@@ -377,7 +377,7 @@ void YesNoWindow_Update(YesNoWindow *self) {
     v.w = 1.0f;
     o.x = o.y = o.z = 0.0f;
     o.w = 1.0f;
-    ButtonIcon_GetSize(self->unk550, &o);
+    ButtonIcon_GetSize(self->buttonIcon, &o);
     switch (self->unkDC) {
     case 0:
         if (self->unk582 != 0) src = Pane_GetPos(self->unk554);
@@ -401,7 +401,7 @@ void YesNoWindow_Update(YesNoWindow *self) {
     v.x += -o.x + self->unk570;
     v.y += self->unk574;
     Vec_AddSelf(&v, Pane_GetPos((u8 *)self + 0x470));
-    Pane_SetPos(self->unk550, &v);
+    Pane_SetPos(self->buttonIcon, &v);
 }
 #pragma opt_optimizecontrolflow reset
 
@@ -438,7 +438,7 @@ void YesNoWindow_Open(void *arg0, s32 arg1, s32 arg2) {
     void *p;
     MessageWindow_Open(self);
     self->unk582 = self->unk583;
-    p = self->unk550;
+    p = self->buttonIcon;
     M2C_FIELD(p, u8 *, 0x1EC) = 1;
     self->unk580 = 0;
 }
@@ -449,7 +449,7 @@ void YesNoWindow_OpenQuietly(YesNoWindow *self) {
     void *p;
     MessageWindow_OpenQuietly(self);
     self->unk582 = self->unk583;
-    p = self->unk550;
+    p = self->buttonIcon;
     M2C_FIELD(p, u8 *, 0x1EC) = 1;
     self->unk580 = 0;
 }
@@ -556,7 +556,7 @@ void YesNoWindow_Accept(YesNoWindow *self) {
     void *p;
     MessageWindow_Accept(self);
     *((u8 *)self + 0x581) = *((u8 *)self + 0x582);
-    p = self->unk550;
+    p = self->buttonIcon;
     *((u8 *)p + 0x1EC) = 0;
     ButtonIcon_SetFrame(p, 0);
 }
@@ -571,7 +571,7 @@ void YesNoWindow_Cancel(YesNoWindow *self) {
     } else {
         MessageWindow_Cancel(self);
         *((u8 *)self + 0x581) = *((u8 *)self + 0x582);
-        p = self->unk550;
+        p = self->buttonIcon;
         *((u8 *)p + 0x1EC) = 0;
         ButtonIcon_SetFrame(p, 0);
         *((u8 *)self + 0x580) = 1;

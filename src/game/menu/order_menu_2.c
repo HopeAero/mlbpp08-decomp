@@ -31,7 +31,7 @@
 /* Pre Match Menu: 0x3180 bytes. */
 typedef struct PreMatchMenu {
     /* 0000 */ u8 unk0;
-    /* 0001 */ u8 unk1;
+    /* 0001 */ u8 presetIconVisible;
     /* 0002 */ u8 unk2;
     u8 pad3[0x2E3D];
     /* 2E40 */ void *teamCell;
@@ -75,7 +75,7 @@ virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC(); 
 extern "C" u8 *Match_GetSide(s32);
 #pragma cplusplus reset
 typedef struct UnkF3980Slot {
-    void *unk0;
+    void *stretchFrame;
     u8 unk4[0x178];
     s32 unk17C;
     u8 pad180[0x10];
@@ -134,7 +134,7 @@ void *PreMatchMenu_Create(void *arg0) {
 void PreMatchMenu_InitFlags(u8 *arg0) {
     PreMatchMenu *self = (PreMatchMenu *)arg0;
     self->unk0 = 1;
-    self->unk1 = 1;
+    self->presetIconVisible = 1;
     self->unk2 = 1;
 }
 
@@ -238,7 +238,7 @@ void *PreMatchMenu_GetFlags(void *arg0) {
 }
 
 /* Sets whether the difficulty preset icon is shown on the pre-match screen. */
-void PreMatchMenu_SetPresetIconVisible(void *arg0, s32 arg1) { ((PreMatchMenu *)arg0)->unk1 = arg1; }
+void PreMatchMenu_SetPresetIconVisible(void *arg0, s32 arg1) { ((PreMatchMenu *)arg0)->presetIconVisible = arg1; }
 
 /* Sets whether the control style icon is shown on the pre-match screen. */
 void PreMatchMenu_SetControlIconVisible(u8* arg0, u8 arg1) {
@@ -450,7 +450,7 @@ extern "C" s32 PreMatchMenu_CheckAction(UnkF3860 *arg0) {
 void PreMatchMenu_ConfirmSide(UnkF3980 *arg0, s32 arg1) {
     UnkF3980Slot *slot = &arg0->unk2E58[arg1];
     if (ListCursor_GetIndex(slot->unk4) == 0) {
-        StretchFrame_SetStill(slot->unk0, 1);
+        StretchFrame_SetStill(slot->stretchFrame, 1);
     }
     slot->unk17C = 1;
 }
@@ -697,7 +697,7 @@ u8 PreMatchMenu_IsControlIconVisible(u8* arg0) {
 
 /* Checks whether the difficulty-preset badge is enabled on the pre-match screen. */
 u8 PreMatchMenu_IsPresetIconVisible(PreMatchMenu *self) {
-    return self->unk1;
+    return self->presetIconVisible;
 }
 
 /* Creates the day or night preview card for the selected stadium. */

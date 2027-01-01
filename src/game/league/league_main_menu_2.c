@@ -470,7 +470,7 @@ void League_ClearUnsaved(void *arg0) {
 }
 
 void LeagueMode_Update(LeagueMode *self) {
-    switch (self->unk38) {
+    switch (self->isBusy) {
     case 1:
         if (LeagueSave_IsIdle(LeagueSave_Get()) != 0) {
             Popup_Get();
@@ -518,7 +518,7 @@ void* LeagueMode_ApplySceneAudio(void* arg0, void* arg1) {
 
 void LeagueMode_StartSave(LeagueMode *self) {
     LeagueSave_StartSave(LeagueSave_Get());
-    self->unk38 = 1;
+    self->isBusy = 1;
 }
 
 void LeagueSave_StartSave(LeagueSave *self) {
@@ -529,17 +529,17 @@ void LeagueMode_WaitSave(LeagueMode *self) {
     if (LeagueSave_GetResult(LeagueSave_Get()) == 1) {
         ((void (*)(void))League_ClearUnsaved)();
     }
-    self->unk38 = 0;
+    self->isBusy = 0;
 }
 
 void LeagueSave_StartLoad(LeagueSave *);
 s32 LeagueSave_GetResult(LeagueSave *self) {
-    return self->unk21868;
+    return self->result;
 }
 
 void LeagueMode_StartLoad(LeagueMode *self) {
     LeagueSave_StartLoad(LeagueSave_Get());
-    self->unk38 = 2;
+    self->isBusy = 2;
 }
 
 void LeagueSave_StartLoad(LeagueSave *self)
@@ -555,7 +555,7 @@ void LeagueMode_WaitLoad(LeagueMode *self) {
         LeagueSave_Get();
         LeagueSave_ClearData();
     }
-    self->unk38 = 0;
+    self->isBusy = 0;
 }
 
 void *LeagueMatchCard_Create(void *arg0) {

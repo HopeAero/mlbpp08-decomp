@@ -41,10 +41,10 @@ typedef struct DraftMenu {
     /* 2BB0 */ s32 unk2BB0;
     /* 2BB4 */ u8 unk2BB4;
     u8 pad2BB5[0x3F];
-    /* 2BF4 */ void *unk2BF4;
-    /* 2BF8 */ void *unk2BF8;
+    /* 2BF4 */ void *draftBoard2BF4;
+    /* 2BF8 */ void *draftBoard2BF8;
     u8 pad2BFC[0x4];
-    /* 2C00 */ void *unk2C00;
+    /* 2C00 */ void *passingPicture;
     /* 2C04 */ void *unk2C04;
     /* 2C08 */ s32 unk2C08;
     u8 pad2C0C[0x4];
@@ -257,7 +257,7 @@ extern "C" void DraftMenu_StartEnter(u8 *arg0) {
 extern "C" void DraftMenu_Refresh(DraftMenu *self) {
     SeasonScreen_Refresh((u8 *)self);
     if (Draft_HasNotStarted((void *)(Draft_GetBoard((void *)Draft_Get())))) {
-        PassingPicture_Start(self->unk2C00);
+        PassingPicture_Start(self->passingPicture);
         (*(VObj64B **)((u8 *)self + 0x2C00))->vf10(1);
     }
 }
@@ -354,7 +354,7 @@ extern "C" void DraftMenu_InstallStepMethod(void *__restrict arg0, Unk556F1C_Ent
 
 /* Waits for the draft board introduction before starting picks. */
 extern "C" void DraftMenu_FinishDraftIntro(DraftMenu *self) {
-    if (PassingPicture_IsMoving(self->unk2C00) == 0) {
+    if (PassingPicture_IsMoving(self->passingPicture) == 0) {
         DraftMenu_SetStep((u8 *)self, 1);
     }
 }
@@ -430,7 +430,7 @@ extern "C" void DraftMenu_UpdateRoundSlide(u8 *arg0) {
         } else {
             DraftMenu_SetStep(arg0, 0);
             Window_AddPictureArray(((DraftMenu *)arg0)->unk2C04, 0x369, lbl_1_data_157048, 2, 0x369, lbl_1_data_157050);
-            PassingPicture_Start(((DraftMenu *)arg0)->unk2C00);
+            PassingPicture_Start(((DraftMenu *)arg0)->passingPicture);
         }
     }
 }
@@ -493,8 +493,8 @@ void DraftMenu_TurnPage(void * self_) {
 /* Updates the button prompts on both draft board pages. */
 extern "C" void DraftMenu_SetBoardPromptsPressed(void *arg0, s32 arg1) {
     DraftMenu *self = (DraftMenu *)arg0;
-    DraftBoard_SetPromptPressed(self->unk2BF4, arg1);
-    DraftBoard_SetPromptPressed(self->unk2BF8, arg1);
+    DraftBoard_SetPromptPressed(self->draftBoard2BF4, arg1);
+    DraftBoard_SetPromptPressed(self->draftBoard2BF8, arg1);
 }
 
 #pragma dont_inline on

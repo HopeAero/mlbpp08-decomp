@@ -850,7 +850,7 @@ extern "C" void CityMenu_PagePrevious(Obj40AD8 *arg0) {
     arg0->listSlide.vf28();
     arg0->listSlide.vf10(8, 0.0f, v);
     arg0->listSlide.vf18(p + 0x2B30);
-    ScrollBar_SetPosition(((CityMenu *)arg0)->unk2948, *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
+    ScrollBar_SetPosition(((CityMenu *)arg0)->scrollBar, *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
     (*(VCls40954 **)((u8 *)arg0 + 0x2938))->vf10(0);
 }
 
@@ -866,7 +866,7 @@ extern "C" void CityMenu_PageNext(Obj40AD8 *arg0) {
     arg0->listSlide.vf28();
     arg0->listSlide.vf10(8, 0.0f, v);
     arg0->listSlide.vf18(p + 0x2B30);
-    ScrollBar_SetPosition(((CityMenu *)arg0)->unk2948, *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
+    ScrollBar_SetPosition(((CityMenu *)arg0)->scrollBar, *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
     (*(VCls40954 **)((u8 *)arg0 + 0x2938))->vf10(0);
 }
 
@@ -883,7 +883,7 @@ extern "C" void CityMenu_SkipPages(Obj40AD8 *arg0, u16 arg1) {
     arg0->listSlide.vf28();
     arg0->listSlide.vf10(0, 0.0f, v);
     arg0->listSlide.vf18(p + 0x2B30);
-    ScrollBar_SetPosition(((CityMenu *)arg0)->unk2948, *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
+    ScrollBar_SetPosition(((CityMenu *)arg0)->scrollBar, *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
     (*(VCls40954 **)((u8 *)arg0 + 0x2938))->vf10(0);
 }
 
@@ -899,7 +899,7 @@ extern "C" void CityMenu_GoToLastPage(Obj40AD8 *arg0) {
     arg0->listSlide.vf28();
     arg0->listSlide.vf10(8, 0.0f, v);
     arg0->listSlide.vf18(p + 0x2B30);
-    ScrollBar_SetPosition(((CityMenu *)arg0)->unk2948, *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
+    ScrollBar_SetPosition(((CityMenu *)arg0)->scrollBar, *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
     (*(VCls40954 **)((u8 *)arg0 + 0x2938))->vf10(0);
 }
 
@@ -915,7 +915,7 @@ extern "C" void CityMenu_GoToFirstPage(Obj40AD8 *arg0) {
     arg0->listSlide.vf28();
     arg0->listSlide.vf10(8, 0.0f, v);
     arg0->listSlide.vf18(p + 0x2B30);
-    ScrollBar_SetPosition(((CityMenu *)arg0)->unk2948, *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
+    ScrollBar_SetPosition(((CityMenu *)arg0)->scrollBar, *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
     (*(VCls40954 **)((u8 *)arg0 + 0x2938))->vf10(0);
 }
 

@@ -49,7 +49,7 @@ extern void *MatchLineupSide_Destroy(void *, s32);
 typedef struct Unk25CC3CEntry {
     u8 pad0[0x1C0];
     u8 unk1C0[0xE4];
-    void *unk2A4;
+    void *scrollBar;
     s32 unk2A8;
     u8 pad2AC[0x24];
     u8 unk2D0[0x50][2];
@@ -718,7 +718,7 @@ extern "C" void MatchLineupMenu_MoveDown(Unk25C8AC *arg0) {
             arg0->unk35E0.vf10(8, 0.0f, v);
             arg0->unk35E0.vf18(entry->unk1C0);
             entry->unk2A8 = 0;
-            ScrollBar_SetPosition(entry->unk2A4, 9, 0);
+            ScrollBar_SetPosition(entry->scrollBar, 9, 0);
             arg0->unk35AC = 2;
         }
     }
@@ -1417,7 +1417,7 @@ extern "C" void MatchLineupMenu_ScrollUp(Unk25C8AC *arg0) {
     arg0->unk35E0.vf10(8, 0.0f, v);
     arg0->unk35E0.vf18((u8 *)entry + 0x1C0);
     n = --entry->unk2A8;
-    ScrollBar_SetPosition(((Unk25CC3CEntry *)entry)->unk2A4, n + 9, 0);
+    ScrollBar_SetPosition(((Unk25CC3CEntry *)entry)->scrollBar, n + 9, 0);
     arg0->unk35AC = 2;
 }
 
@@ -1430,7 +1430,7 @@ extern "C" void MatchLineupMenu_ScrollDown(Unk25C8AC *arg0) {
     arg0->unk35E0.vf10(8, 0.0f, v);
     arg0->unk35E0.vf18((u8 *)entry + 0x1C0);
     n = ++entry->unk2A8;
-    ScrollBar_SetPosition(((Unk25CC3CEntry *)entry)->unk2A4, n + 9, 0);
+    ScrollBar_SetPosition(((Unk25CC3CEntry *)entry)->scrollBar, n + 9, 0);
     arg0->unk35AC = 2;
 }
 

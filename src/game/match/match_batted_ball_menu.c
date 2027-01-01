@@ -41,7 +41,7 @@ typedef struct MatchBattedBallMenu {
     /* 2D30 */ s32 unk2D30;
     /* 2D34 */ s32 unk2D34;
     /* 2D38 */ s32 unk2D38;
-    /* 2D3C */ void *unk2D3C;
+    /* 2D3C */ void *cursorFrame;
     /* 2D40 */ s32 unk2D40;
     /* 2D44 */ s32 unk2D44;
     /* 2D48 */ s32 unk2D48;
@@ -930,8 +930,8 @@ extern "C" void MatchBattedBallMenu_BuildCursors(u8 *arg0) {
         dst++;
         src++;
     }
-    CursorFrame_SetKind(self->unk2D3C, 2);
-    ((void (*)(void *, f32, f32))CursorFrame_SetSize)(self->unk2D3C, 74.0f, 70.0f);
+    CursorFrame_SetKind(self->cursorFrame, 2);
+    ((void (*)(void *, f32, f32))CursorFrame_SetSize)(self->cursorFrame, 74.0f, 70.0f);
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset

@@ -1403,14 +1403,14 @@ void LeagueSave_StepOpenToSave(u8 *arg0) {
     if (LeagueSave_OpenPort((u8 *)self) != 0) {
         self->unk38 = 2;
     } else {
-        self->unk21868 = 2;
+        self->result = 2;
         self->unk38 = 0;
     }
 }
 
 void LeagueSave_StepWrite(u8 *arg0) {
     LeagueSave *self = (LeagueSave *)arg0;
-    if (SavePort_IsBusy(self->unk21864) == 0) {
+    if (SavePort_IsBusy(self->savePort) == 0) {
         MainSavePort_StartWrite(*(void **)((u8 *)self + 0x21864), 0, (u8 *)self + 0x3C, 0x21828);
         self->unk38 = 3;
     }
@@ -1418,14 +1418,14 @@ void LeagueSave_StepWrite(u8 *arg0) {
 
 void LeagueSave_StepWaitWrite(u8 *arg0) {
     LeagueSave *self = (LeagueSave *)arg0;
-    switch (SavePort_GetResult(self->unk21864)) {
+    switch (SavePort_GetResult(self->savePort)) {
     case 1:
-        self->unk21868 = 1;
+        self->result = 1;
         self->unk38 = 0;
         LeagueSave_ClosePort((u8 *)self);
         break;
     case 2:
-        self->unk21868 = 2;
+        self->result = 2;
         self->unk38 = 0;
         LeagueSave_ClosePort((u8 *)self);
         break;
@@ -1437,14 +1437,14 @@ void LeagueSave_StepOpenToLoad(u8 *arg0) {
     if (LeagueSave_OpenPort((u8 *)self) != 0) {
         self->unk38 = 5;
     } else {
-        self->unk21868 = 2;
+        self->result = 2;
         self->unk38 = 0;
     }
 }
 
 void LeagueSave_StepRead(u8 *arg0) {
     LeagueSave *self = (LeagueSave *)arg0;
-    if (SavePort_IsBusy(self->unk21864) == 0) {
+    if (SavePort_IsBusy(self->savePort) == 0) {
         MainSavePort_StartQuietRead(*(void **)((u8 *)self + 0x21864), 0, (u8 *)self + 0x3C, 0x21828);
         self->unk38 = 6;
     }
@@ -1452,14 +1452,14 @@ void LeagueSave_StepRead(u8 *arg0) {
 
 void LeagueSave_StepWaitRead(u8 *arg0) {
     LeagueSave *self = (LeagueSave *)arg0;
-    switch (SavePort_GetResult(self->unk21864)) {
+    switch (SavePort_GetResult(self->savePort)) {
     case 1:
-        self->unk21868 = 1;
+        self->result = 1;
         self->unk38 = 0;
         LeagueSave_ClosePort((u8 *)self);
         break;
     case 2:
-        self->unk21868 = 2;
+        self->result = 2;
         self->unk38 = 0;
         LeagueSave_ClosePort((u8 *)self);
         break;
@@ -1597,7 +1597,7 @@ void LeagueSave_ClosePort(const u8 *arg0) {
     if (*(void * const *)(arg0 + 0x21864) != 0) {
         Task_Kill(*(void * const *)(arg0 + 0x21864));
     }
-    ((LeagueSave *)arg0)->unk21864 = 0;
+    ((LeagueSave *)arg0)->savePort = 0;
 }
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;

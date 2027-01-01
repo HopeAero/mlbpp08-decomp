@@ -37,9 +37,9 @@ typedef struct TeamPlayerStatsMenu {
     u8 pad2C1D[0x1ADF];
     /* 46FC */ u8 unk46FC;
     u8 pad46FD[0x3];
-    /* 4700 */ s32 unk4700;
+    /* 4700 */ s32 tabMode;
     u8 pad4704[0x1408];
-    /* 5B0C */ void *unk5B0C;
+    /* 5B0C */ void *teamPicker;
     u8 pad5B10[0x30];
 } TeamPlayerStatsMenu;
 #pragma cplusplus on
@@ -476,7 +476,7 @@ void TeamPlayerStatsMenu_UpdateCategorySlide(TeamPlayerStatsMenu *self) {
 
 /* Waits for the new team selection before refreshing its statistics. */
 void TeamPlayerStatsMenu_FinishTeamChange(TeamPlayerStatsMenu *self) {
-    if (TeamPicker_IsMoving(self->unk5B0C) == 0) {
+    if (TeamPicker_IsMoving(self->teamPicker) == 0) {
         TeamPlayerStatsMenu_SetActiveListFocus(self, 0);
         TeamPlayerStatsMenu_SortAndFillPlayerRows(self);
         TeamPlayerStatsMenu_SetStep(self, 0);
@@ -509,7 +509,7 @@ void TeamPlayerStatsMenu_SetActiveListFocus(void *arg0, s32 arg1) {
         CursorFrame_SetStill(*(void **)(p + 0x5B28), arg1);
         p += 4;
     }
-    TeamPicker_SetInactive(((TeamPlayerStatsMenu *)arg0)->unk5B0C, arg1);
+    TeamPicker_SetInactive(((TeamPlayerStatsMenu *)arg0)->teamPicker, arg1);
 }
 #pragma cplusplus on
 extern "C" s32 TeamPlayerStatsMenu_IsRosterPlayerRookie(void);
@@ -676,12 +676,12 @@ void TeamPlayerStatsMenu_InitTabMode(void *arg0) {
 }
 
 void TeamPlayerStatsMenu_SetTabMode(TeamPlayerStatsMenu *self, int arg1) {
-    self->unk4700 = arg1;
+    self->tabMode = arg1;
 }
 
 int TeamPlayerStatsMenu_GetTabCategory(void *arg0, int arg1) {
     int ret;
-    if (((TeamPlayerStatsMenu *)arg0)->unk4700 == 1) {
+    if (((TeamPlayerStatsMenu *)arg0)->tabMode == 1) {
         return arg1;
     }
     if (arg1 == 0) {

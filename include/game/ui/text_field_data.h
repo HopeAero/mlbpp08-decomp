@@ -10,7 +10,7 @@ typedef struct TextField {
     /* 0DC */ s32 unkDC;
     /* 0E0 */ void *unkE0;
     u8 padE4[0x10C];
-    /* 1F0 */ s32 unk1F0;
+    /* 1F0 */ s32 cursor;
     /* 1F4 */ s32 unk1F4;
     u8 pad1F8[0x38];
 } TextField;

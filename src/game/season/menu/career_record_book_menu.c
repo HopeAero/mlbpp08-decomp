@@ -42,7 +42,7 @@ typedef struct CareerRecordBookMenu {
     u8 pad2BB8[0x4];
     /* 2BBC */ s32 unk2BBC;
     u8 pad2BC0[0x1F4];
-    /* 2DB4 */ void *unk2DB4;
+    /* 2DB4 */ void *scrollList;
     u8 pad2DB8[0x268];
 } CareerRecordBookMenu;
 #pragma cplusplus on
@@ -486,7 +486,7 @@ extern "C" void CareerRecordBookMenu_HandleCategories(CareerRecordBookMenu *self
         self->unk2BB4 = 1;
         self->unk2BA8 = sel;
         *((u8 *)self + 0x2BB8) = 0;
-        ScrollList_ResetToTop(self->unk2DB4, 0);
+        ScrollList_ResetToTop(self->scrollList, 0);
         CareerRecordBookMenu_SetStep(self, 1);
     } else if (Input_IsNextTabPressed(0) != 0) {
         s32 sel;
@@ -497,11 +497,11 @@ extern "C" void CareerRecordBookMenu_HandleCategories(CareerRecordBookMenu *self
         self->unk2BB4 = -1;
         self->unk2BA8 = sel;
         *((u8 *)self + 0x2BB8) = 0;
-        ScrollList_ResetToTop(self->unk2DB4, 0);
+        ScrollList_ResetToTop(self->scrollList, 0);
         CareerRecordBookMenu_SetStep(self, 1);
     } else if (Input_IsAcceptPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        self->unk2BAC = ((s32 (*)(void *))ScrollListBase_GetIndex)(self->unk2DB4);
+        self->unk2BAC = ((s32 (*)(void *))ScrollListBase_GetIndex)(self->scrollList);
         CareerRecordBookMenu_SetStep(self, 2);
         Screen_SetState(self, 0xC);
     } else if (Input_IsCancelPressed(0) != 0) {

@@ -668,7 +668,7 @@ extern "C" void VoiceLetterMenu_Confirm(u8 *arg0) {
         } else {
             Pair272E88 tmp;
             ((VoiceLetterMenu *)arg0)->unk2944 = 1;
-            StretchFrame_SetStill(((VoiceLetterMenu *)arg0)->unk2948, 0);
+            StretchFrame_SetStill(((VoiceLetterMenu *)arg0)->stretchFrame, 0);
             VoiceLetterMenu_RefreshStep(arg0);
             u16 *src = (u16 *)noText2722;
             tmp.a[0] = *src++;
@@ -701,7 +701,7 @@ extern "C" void VoiceLetterMenu_ChooseName(u8 *arg0) {
     YesNoWindow_Open(self->yesNoWindow, 0, 0);
     self->unk2944 = 2;
     VoiceLetterMenu_RefreshStep((u8 *)self);
-    StretchFrame_SetStill(self->unk2948, 1);
+    StretchFrame_SetStill(self->stretchFrame, 1);
     (*(VObj27386C **)((u8 *)self + 0x2AD8))->vf40(Voice_GetPlayerNameText((s32)VoiceLetterMenu_GetCursorIndex((u8 *)self)));
 }
 #pragma cplusplus reset

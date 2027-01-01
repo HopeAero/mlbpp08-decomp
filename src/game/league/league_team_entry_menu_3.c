@@ -33,9 +33,9 @@
 /* League Team Name Menu: 0x2C20 bytes. */
 typedef struct LeagueTeamNameMenu {
     u8 pad0[0x2BF8];
-    /* 2BF8 */ s32 unk2BF8;
+    /* 2BF8 */ s32 focus;
     /* 2BFC */ void *cursorFrame;
-    /* 2C00 */ s32 unk2C00;
+    /* 2C00 */ s32 button;
     /* 2C04 */ void *picture;
     /* 2C08 */ void *leagueTeamCards;
     u8 pad2C0C[0x14];
@@ -52,7 +52,7 @@ typedef struct LeagueTeamNamePlate {
 /* League Team Picker: 0x7E0 bytes. */
 typedef struct LeagueTeamPicker {
     u8 pad0[0x66C];
-    /* 66C */ void *unk66C;
+    /* 66C */ void *teamLogo;
     u8 pad670[0x2C];
     /* 69C */ void *unk69C;
     u8 pad6A0[0x140];
@@ -1015,11 +1015,11 @@ void LeagueTeamNameMenu_Update(void *arg0) {
 #pragma cplusplus reset
 
 s32 LeagueTeamNameMenu_GetFocus(void *arg0) {
-    return ((LeagueTeamNameMenu *)arg0)->unk2BF8;
+    return ((LeagueTeamNameMenu *)arg0)->focus;
 }
 
 void LeagueTeamNameMenu_SetFocus(void *arg0, int arg1) {
-    ((LeagueTeamNameMenu *)arg0)->unk2BF8 = arg1;
+    ((LeagueTeamNameMenu *)arg0)->focus = arg1;
     LeagueTeamNameMenu_RefreshCursor(arg0);
 }
 
@@ -1047,7 +1047,7 @@ extern "C" void LeagueTeamNameMenu_InitCursor(LeagueTeamNameMenu *self) {
 #pragma cplusplus reset
 
 void LeagueTeamNameMenu_SetButton(void *arg0, s32 arg1) {
-    ((LeagueTeamNameMenu *)arg0)->unk2C00 = arg1;
+    ((LeagueTeamNameMenu *)arg0)->button = arg1;
     LeagueTeamNameMenu_PlaceCursor(arg0);
 }
 
@@ -1096,7 +1096,7 @@ void LeagueTeamNameMenu_MoveUp(void *arg0) {
 }
 
 s32 LeagueTeamNameMenu_GetButton(void *arg0) {
-    return ((LeagueTeamNameMenu *)arg0)->unk2C00;
+    return ((LeagueTeamNameMenu *)arg0)->button;
 }
 
 void LeagueTeamNameMenu_MoveDown(void *arg0) {
@@ -1689,9 +1689,9 @@ void LeagueTeamPicker_DrawLogos(u8 *self) {
         Picture_Load(((LeagueTeamPicker *)self)->unk69C, 0xBDD, (s32)lbl_1_data_12D170[((s32 *(*)(void *))TeamPicker_GetEntry)(self + 0x658)[2]]);
     }
     if (*(u8 *)((u8 *)((s32 *(*)(void *))TeamPicker_GetEntry)(self + 0x658) + 0x11) != 0) {
-        TeamLogo_ShowLeagueTeam(((LeagueTeamPicker *)self)->unk66C, (void *)((s32 *(*)(void *))TeamPicker_GetEntry)(self + 0x658)[5]);
-    } else if (((LeagueTeamPicker *)self)->unk66C != 0) {
-        TeamLogo_SetTeam(((LeagueTeamPicker *)self)->unk66C, (s32)((void *)((s32 *(*)(void *))TeamPicker_GetEntry)(self + 0x658)[0]));
+        TeamLogo_ShowLeagueTeam(((LeagueTeamPicker *)self)->teamLogo, (void *)((s32 *(*)(void *))TeamPicker_GetEntry)(self + 0x658)[5]);
+    } else if (((LeagueTeamPicker *)self)->teamLogo != 0) {
+        TeamLogo_SetTeam(((LeagueTeamPicker *)self)->teamLogo, (s32)((void *)((s32 *(*)(void *))TeamPicker_GetEntry)(self + 0x658)[0]));
     }
     for (i = 1; i <= 3; i++) {
         u8 *p;

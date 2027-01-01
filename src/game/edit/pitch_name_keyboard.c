@@ -27,9 +27,9 @@
 /* Page Counter: 0xF0 bytes. */
 typedef struct PageCounter {
     u8 pad0[0xDC];
-    /* DC */ void *unkDC;
-    /* E0 */ void *unkE0;
-    /* E4 */ void *unkE4;
+    /* DC */ void *numberTextDC;
+    /* E0 */ void *numberTextE0;
+    /* E4 */ void *numberTextE4;
     u8 padE8[0x8];
 } PageCounter;
 
@@ -61,7 +61,7 @@ typedef struct PitchNameTask {
     u8 pad0[0x38];
     /* 38 */ s32 unk38;
     u8 pad3C[0xC];
-    /* 48 */ void *unk48;
+    /* 48 */ void *pitchNameKeyboard;
 } PitchNameTask;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
@@ -995,8 +995,8 @@ void PitchNameTask_Update(void *arg0) {
         ((PitchNameTask *)arg0)->unk38 = 3;
         break;
     case 3:
-        if (PitchNameKeyboard_IsReady(((PitchNameTask *)arg0)->unk48)) {
-            PitchNameKeyboard_StartInput(((PitchNameTask *)arg0)->unk48);
+        if (PitchNameKeyboard_IsReady(((PitchNameTask *)arg0)->pitchNameKeyboard)) {
+            PitchNameKeyboard_StartInput(((PitchNameTask *)arg0)->pitchNameKeyboard);
             ((PitchNameTask *)arg0)->unk38 = 5;
         }
         break;
@@ -1004,7 +1004,7 @@ void PitchNameTask_Update(void *arg0) {
         ((PitchNameTask *)arg0)->unk38 = 6;
         break;
     case 6:
-        if (PitchNameKeyboard_IsDone(((PitchNameTask *)arg0)->unk48)) {
+        if (PitchNameKeyboard_IsDone(((PitchNameTask *)arg0)->pitchNameKeyboard)) {
             for (len = 0; ((u16 *)PitchNameKeyboard_GetText(*(char **)((u8 *)arg0 + 0x48)))[len] != 0xFFFF; len++) {
                 PitchNameKeyboard_GetText(*(char **)((u8 *)arg0 + 0x48));
             }
@@ -1120,9 +1120,9 @@ extern "C" void PageCounter_Build(PageCounter *self, s32 arg1) {
         NumberText_SetAlign(*(void **)(p + 0xDC), 1);
         ((s32 (*)(void *, int))Pane_SetRoot)(*(void **)(p + 0xDC), 0);
     }
-    NumberText_SetValue(self->unkDC, 0, 1, 0);
-    NumberText_SetValue(self->unkE4, 0, 1, 0);
-    NumberText_SetSymbol(self->unkE0, 0xD);
+    NumberText_SetValue(self->numberTextDC, 0, 1, 0);
+    NumberText_SetValue(self->numberTextE4, 0, 1, 0);
+    NumberText_SetSymbol(self->numberTextE0, 0xD);
 }
 
 #pragma cplusplus reset
@@ -1138,12 +1138,12 @@ void PageCounter_SetPartPos(u8 *arg0, s32 arg1, f32 arg2, f32 arg3) {
 
 /* Updates the current page number shown by a page counter. */
 void PageCounter_SetPage(PageCounter *self, s32 arg1) {
-    NumberText_SetValue(self->unkDC, arg1, 1, 0);
+    NumberText_SetValue(self->numberTextDC, arg1, 1, 0);
 }
 
 /* Updates the total page count shown by a page counter. */
 void PageCounter_SetTotal(PageCounter *self, s32 arg1) {
-    NumberText_SetValue(self->unkE4, arg1, 1, 0);
+    NumberText_SetValue(self->numberTextE4, arg1, 1, 0);
 }
 
 #pragma scheduling on

@@ -11,7 +11,7 @@ typedef struct VoiceMenu {
     u8 pad3C[0xC];
     /* 48 */ s32 unk48;
     /* 4C */ s32 unk4C;
-    /* 50 */ u8 unk50;
+    /* 50 */ u8 isOpen;
     /* 51 */ u8 unk51;
     u8 pad52[0x6];
 } VoiceMenu;

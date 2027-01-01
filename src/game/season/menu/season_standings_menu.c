@@ -31,7 +31,7 @@
 /* Season Standings Menu: 0x7860 bytes. */
 typedef struct SeasonStandingsMenu {
     u8 pad0[0x2BAC];
-    /* 2BAC */ void *unk2BAC;
+    /* 2BAC */ void *userTeam;
     /* 2BB0 */ s32 unk2BB0;
     /* 2BB4 */ s32 unk2BB4;
     /* 2BB8 */ s32 unk2BB8;
@@ -448,8 +448,8 @@ void SeasonStandingsMenu_Build(u8 *self) {
     u32 j;
     SeasonScreen_Build(self);
     Screen_AddTitle(self, 0xbd2, title568384);
-    ((SeasonStandingsMenu *)self)->unk2BAC = Season_GetUserTeam();
-    ((void (*)(void *, void *, void *))Team_GetLeagueAndDivision)(((SeasonStandingsMenu *)self)->unk2BAC, self + 0x2bb4, self + 0x2bb8);
+    ((SeasonStandingsMenu *)self)->userTeam = Season_GetUserTeam();
+    ((void (*)(void *, void *, void *))Team_GetLeagueAndDivision)(((SeasonStandingsMenu *)self)->userTeam, self + 0x2bb4, self + 0x2bb8);
     if (((SeasonStandingsMenu *)self)->unk2BB4 == 0) {
         switch (((SeasonStandingsMenu *)self)->unk2BB8) {
         case 0:

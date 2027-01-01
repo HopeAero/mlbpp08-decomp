@@ -297,27 +297,27 @@ s32 TextField_TypeChar(u8 *self, u16 *str) {
     void *fn_1_E3F60(void *arg0);
     s32 flag = 0;
     if (KeyboardText_IsOverLimit(((TextField *)self)->unkE0)) {
-        KeyboardText_ReplaceChars(((TextField *)self)->unkE0, ((TextField *)self)->unk1F0, 1, str);
-        (((TextField *)self)->unk1F0)++;
-        if (((TextField *)self)->unk1F0 > (s32)fn_1_E3F60(((TextField *)self)->unkE0) - 1) {
-            ((TextField *)self)->unk1F0 = (s32)fn_1_E3F60(((TextField *)self)->unkE0) - 1;
+        KeyboardText_ReplaceChars(((TextField *)self)->unkE0, ((TextField *)self)->cursor, 1, str);
+        (((TextField *)self)->cursor)++;
+        if (((TextField *)self)->cursor > (s32)fn_1_E3F60(((TextField *)self)->unkE0) - 1) {
+            ((TextField *)self)->cursor = (s32)fn_1_E3F60(((TextField *)self)->unkE0) - 1;
             flag = 1;
         }
     } else {
         s32 n = ((s32 (*)())KeyboardText_CountChars)(((TextField *)self)->unkE0);
-        if (n == ((TextField *)self)->unk1F0) {
+        if (n == ((TextField *)self)->cursor) {
             KeyboardText_Append(((TextField *)self)->unkE0, str);
-            (((TextField *)self)->unk1F0)++;
-            if (((TextField *)self)->unk1F0 > (s32)fn_1_E3F60(((TextField *)self)->unkE0) - 1) {
-                ((TextField *)self)->unk1F0 = (s32)fn_1_E3F60(((TextField *)self)->unkE0) - 1;
+            (((TextField *)self)->cursor)++;
+            if (((TextField *)self)->cursor > (s32)fn_1_E3F60(((TextField *)self)->unkE0) - 1) {
+                ((TextField *)self)->cursor = (s32)fn_1_E3F60(((TextField *)self)->unkE0) - 1;
                 flag = 1;
             }
         } else {
-            if (n <= ((TextField *)self)->unk1F0) {
-                void *buf = Memory_NewArray((((TextField *)self)->unk1F0 + 1) * 2);
+            if (n <= ((TextField *)self)->cursor) {
+                void *buf = Memory_NewArray((((TextField *)self)->cursor + 1) * 2);
                 s32 i;
                 ((s32 (*)())Text_Copy)(buf, ((s32 (*)())KeyboardText_GetChars)(((TextField *)self)->unkE0));
-                n = ((TextField *)self)->unk1F0 - n;
+                n = ((TextField *)self)->cursor - n;
                 for (i = 0; i < n; i++) {
 
 extern void *DigitList_Destroy(void *arg0, int arg1);
@@ -334,11 +334,11 @@ extern void *fn_1_E73C4(void *arg0);
                     Memory_Delete(buf);
                 }
             } else {
-                KeyboardText_ReplaceChars(((TextField *)self)->unkE0, ((TextField *)self)->unk1F0, 1, str);
+                KeyboardText_ReplaceChars(((TextField *)self)->unkE0, ((TextField *)self)->cursor, 1, str);
             }
-            (((TextField *)self)->unk1F0)++;
-            if (((TextField *)self)->unk1F0 > (s32)fn_1_E3F60(((TextField *)self)->unkE0) - 1) {
-                ((TextField *)self)->unk1F0 = (s32)fn_1_E3F60(((TextField *)self)->unkE0) - 1;
+            (((TextField *)self)->cursor)++;
+            if (((TextField *)self)->cursor > (s32)fn_1_E3F60(((TextField *)self)->unkE0) - 1) {
+                ((TextField *)self)->cursor = (s32)fn_1_E3F60(((TextField *)self)->unkE0) - 1;
                 flag = 1;
             }
         }
@@ -424,9 +424,9 @@ void TextField_Clear(TextField *self) {
 /* Moves the cursor of the text box to the next cell, or to the first one after the last. */
 void TextField_CursorRight(TextField *self) {
     extern void TextField_PlaceCursor(void *);
-    self->unk1F0++;
-    if (self->unk1F0 > self->unkDC - 1) {
-        self->unk1F0 = 0;
+    self->cursor++;
+    if (self->cursor > self->unkDC - 1) {
+        self->cursor = 0;
     }
     TextField_PlaceCursor(self);
 }
@@ -434,9 +434,9 @@ void TextField_CursorRight(TextField *self) {
 /* Moves the cursor of the text box to the cell before, or to the last one from the first. */
 void TextField_CursorLeft(TextField *self) {
     extern void TextField_PlaceCursor(void *);
-    self->unk1F0--;
-    if (self->unk1F0 < 0) {
-        self->unk1F0 = self->unkDC - 1;
+    self->cursor--;
+    if (self->cursor < 0) {
+        self->cursor = self->unkDC - 1;
     }
     TextField_PlaceCursor(self);
 }
@@ -459,7 +459,7 @@ extern "C" void TextField_ShowCursor(u8 *arg0, s32 arg1) {
 void TextField_PlaceCursor(void *arg0) {
     TextField *self = (TextField *)arg0;
     s32 a = *(s32 *)TextField_GetSizeKind(self, self->unk1F4);
-    Pane_SetX((u8 *)self + 0xF0, (f32)(self->unk1F0 * a + 1));
+    Pane_SetX((u8 *)self + 0xF0, (f32)(self->cursor * a + 1));
 }
 
 extern void Math_CopyFourFloats(void *, void *);
@@ -539,8 +539,8 @@ void TextField_SetLimit(TextField *self, s32 arg1) {
     if (self->unkDC != arg1) {
         self->unkDC = arg1;
         KeyboardText_SetLimit(self->unkE0, arg1);
-        if (self->unk1F0 > self->unkDC - 1) {
-            self->unk1F0 = self->unkDC - 1;
+        if (self->cursor > self->unkDC - 1) {
+            self->cursor = self->unkDC - 1;
             TextField_PlaceCursor(self);
         }
     }

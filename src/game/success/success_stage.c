@@ -30,7 +30,7 @@
 typedef struct SuccessStage {
     u8 pad0[0x3C];
     /* 003C */ void *unk3C;
-    /* 0040 */ s8 unk40;
+    /* 0040 */ s8 isReady;
     u8 pad41[0xBB];
     /* 00FC */ s32 unkFC;
     /* 0100 */ s32 unk100;
@@ -975,7 +975,7 @@ extern "C" void SuccessTabButtons_Blink(u8 *, s32);
 /* Updates everything on the stage every frame. */
 extern "C" void SuccessStage_Update(SuccessStage *self) {
     s32 i;
-    if (self->unk40 == 0) {
+    if (self->isReady == 0) {
         if (FileList_IsLoaded((void *)scenes17900) == 0) {
             return;
         }
@@ -986,7 +986,7 @@ extern "C" void SuccessStage_Update(SuccessStage *self) {
             self->unk1C6 ^= 2;
         }
         LoadingSign_Show(0);
-        (self->unk40)++;
+        (self->isReady)++;
     }
     for (i = 0; i < 2; i++) {
         SuccessMap_Update((u8 *)self, i);
@@ -1272,7 +1272,7 @@ extern "C" void SuccessStage_DestroyParts(void *arg0) {
 
 /* Tells whether the stage has its files. */
 s32 SuccessStage_IsReady(SuccessStage *self) {
-    return self->unk40 != 0;
+    return self->isReady != 0;
 }
 
 /* Gives the layer where the main screen draws. */

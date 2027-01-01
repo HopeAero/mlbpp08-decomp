@@ -41,7 +41,7 @@ typedef struct HomeRunRecordMenu {
     /* 2968 */ s32 unk2968;
     /* 296C */ s32 unk296C;
     u8 pad2970[0x1B4];
-    /* 2B24 */ void *unk2B24;
+    /* 2B24 */ void *stretchFrame;
     u8 pad2B28[0x7028];
 } HomeRunRecordMenu;
 extern s32 Input_IsRightPressed(s32);
@@ -713,7 +713,7 @@ s32 HomeRunRecordMenu_MoveCursor(u8 *arg0) {
         }
         if (moved == 1) {
             pos = Layout_GetPlace(cursorPlaces_3335B4[self->unk2954].layout, cursorPlaces_3335B4[self->unk2954].item);
-            StretchFrame_SetPos(self->unk2B24, pos[0], pos[1]);
+            StretchFrame_SetPos(self->stretchFrame, pos[0], pos[1]);
             return 1;
         }
     }

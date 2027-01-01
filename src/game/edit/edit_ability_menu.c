@@ -39,9 +39,9 @@ inline void operator delete(void *p) { Memory_Delete(p); }
 /* Edit Grade Panel: 0x670 bytes. */
 typedef struct EditGradePanel {
     u8 pad0[0x48];
-    /* 048 */ void *unk48;
-    /* 04C */ void *unk4C;
-    /* 050 */ void *unk50;
+    /* 048 */ void *gradeIcon;
+    /* 04C */ void *buttonIcon4C;
+    /* 050 */ void *buttonIcon50;
     u8 pad54[0x60C];
     /* 660 */ s32 unk660;
     /* 664 */ s32 unk664;
@@ -4205,16 +4205,16 @@ extern "C" void EditGradePanel_SetGrade(u8 *arg0, s32 arg1) {
     } else {
         self->unk668 = arg1;
     }
-    GradeIcon_SetPicture(self->unk48, gradeLetters[arg1]);
+    GradeIcon_SetPicture(self->gradeIcon, gradeLetters[arg1]);
     if (arg1 == self->unk664) {
-        ButtonIcon_SetPressed(self->unk4C, 1);
+        ButtonIcon_SetPressed(self->buttonIcon4C, 1);
     } else {
-        ButtonIcon_SetPressed(self->unk4C, 0);
+        ButtonIcon_SetPressed(self->buttonIcon4C, 0);
     }
     if (arg1 == self->unk660) {
-        ButtonIcon_SetPressed(self->unk50, 1);
+        ButtonIcon_SetPressed(self->buttonIcon50, 1);
     } else {
-        ButtonIcon_SetPressed(self->unk50, 0);
+        ButtonIcon_SetPressed(self->buttonIcon50, 0);
     }
 }
 #pragma cplusplus on

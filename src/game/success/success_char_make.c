@@ -2024,9 +2024,9 @@ extern "C" void *SuccessDataMenu_Create(void *arg0, void *arg1) {
         ((SuccessDataMenu *)arg0)->unk120 = 0;
     }
     SuccessDataMenu_Init(arg0);
-    ((SuccessDataMenu *)arg0)->unkF0 = 0;
-    ((SuccessDataMenu *)arg0)->unkF4 = 0;
-    ((SuccessDataMenu *)arg0)->unkF8 = 0;
+    ((SuccessDataMenu *)arg0)->successAbilityList = 0;
+    ((SuccessDataMenu *)arg0)->successAssessmentPage = 0;
+    ((SuccessDataMenu *)arg0)->successLovePage = 0;
     ((SuccessDataMenu *)arg0)->unkFC = 0;
     ((SuccessDataMenu *)arg0)->unk122 = 0;
     ((SuccessDataMenu *)arg0)->unk11F = 1;
@@ -2053,14 +2053,14 @@ void SuccessDataMenu_ForgetChild(SuccessDataMenu *self, void *arg1) {
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
         p = Task_GetCaller();
-        if (p == self->unkF0) {
-            self->unkF0 = 0;
+        if (p == self->successAbilityList) {
+            self->successAbilityList = 0;
         }
-        if (p == self->unkF4) {
-            self->unkF4 = 0;
+        if (p == self->successAssessmentPage) {
+            self->successAssessmentPage = 0;
         }
-        if (p == self->unkF8) {
-            self->unkF8 = 0;
+        if (p == self->successLovePage) {
+            self->successLovePage = 0;
         }
         if (p == self->unkFC) {
             self->unkFC = 0;
@@ -2241,8 +2241,8 @@ extern "C" void SuccessDataMenu_MoveCursor(u8 *arg0, s32 arg1) {
         }
         break;
     case 4:
-        if (((SuccessDataMenu *)arg0)->unk11C == 0 && ((SuccessDataMenu *)arg0)->unkF0 != 0) {
-            if (SuccessAbilityList_SetFocus(((SuccessDataMenu *)arg0)->unkF0, 1) == 1) {
+        if (((SuccessDataMenu *)arg0)->unk11C == 0 && ((SuccessDataMenu *)arg0)->successAbilityList != 0) {
+            if (SuccessAbilityList_SetFocus(((SuccessDataMenu *)arg0)->successAbilityList, 1) == 1) {
                 ((SuccessDataMenu *)arg0)->unk11E = 0;
             }
         }
@@ -2320,15 +2320,15 @@ M2C_UNK SuccessStatusPanel_Close();
 void SuccessDataMenu_OpenPage(void *arg0) {
     SuccessDataMenu *self = (SuccessDataMenu *)arg0;
     if (self->unk11C == 0) {
-        self->unkF0 = SuccessAbilityList_Open(self, self->unkEC);
+        self->successAbilityList = SuccessAbilityList_Open(self, self->unkEC);
     } else if (self->unk11C == 1) {
         self->unk122 = 1;
         self->unk124 = 0x200;
         self->unkFC = SuccessMateList_Open(self, self->unkEC);
     } else if (self->unk11C == 2) {
-        self->unkF4 = SuccessAssessmentPage_Open(self, self->unkEC);
+        self->successAssessmentPage = SuccessAssessmentPage_Open(self, self->unkEC);
     } else if (self->unk11C == 3) {
-        self->unkF8 = SuccessLovePage_Open(self, self->unkEC);
+        self->successLovePage = SuccessLovePage_Open(self, self->unkEC);
     }
     if (self->unk11C == 1) {
         if ((s32)SuccessStatusPanel_Get() != 0) {
@@ -2344,17 +2344,17 @@ void SuccessDataMenu_ClosePage(void *arg0) {
     extern void SuccessLovePage_Close(void *, s32);
     extern void SuccessStatusPanel_Show(void);
     u8 state = self->unk11C;
-    if (state == 0 && self->unkF0 != 0) {
-        SuccessAbilityList_SetFocus(self->unkF0, 2);
-        self->unkF0 = 0;
+    if (state == 0 && self->successAbilityList != 0) {
+        SuccessAbilityList_SetFocus(self->successAbilityList, 2);
+        self->successAbilityList = 0;
     } else if (state == 1) {
         M2C_FIELD(self, s8 *, 0x122) = -1;
-    } else if (state == 2 && self->unkF4 != 0) {
-        SuccessAssessmentPage_Close(self->unkF4, 2);
-        self->unkF4 = 0;
-    } else if (state == 3 && self->unkF8 != 0) {
-        SuccessLovePage_Close(self->unkF8, 2);
-        self->unkF8 = 0;
+    } else if (state == 2 && self->successAssessmentPage != 0) {
+        SuccessAssessmentPage_Close(self->successAssessmentPage, 2);
+        self->successAssessmentPage = 0;
+    } else if (state == 3 && self->successLovePage != 0) {
+        SuccessLovePage_Close(self->successLovePage, 2);
+        self->successLovePage = 0;
     }
     if (self->unk11C == 1) {
         s32 result = (s32)SuccessStatusPanel_Get();

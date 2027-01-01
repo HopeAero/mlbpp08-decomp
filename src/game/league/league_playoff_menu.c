@@ -39,7 +39,7 @@
 /* League Playoff Menu: 0x2CB0 bytes. */
 typedef struct LeaguePlayoffMenu {
     u8 pad0[0x2BAC];
-    /* 2BAC */ s32 unk2BAC;
+    /* 2BAC */ s32 focus;
     /* 2BB0 */ s32 unk2BB0;
     /* 2BB4 */ s32 unk2BB4;
     u8 pad2BB8[0x4];
@@ -49,7 +49,7 @@ typedef struct LeaguePlayoffMenu {
     u8 pad2BFC[0x18];
     /* 2C14 */ void *unk2C14;
     u8 pad2C18[0x84];
-    /* 2C9C */ void *unk2C9C;
+    /* 2C9C */ void *yesNoWindow;
     /* 2CA0 */ void *leagueStartWindow;
     u8 pad2CA4[0xC];
 } LeaguePlayoffMenu;
@@ -1064,7 +1064,7 @@ void LeaguePlayoffMenu_MoveUp(LeaguePlayoffMenu *self) {
 }
 
 s32 LeaguePlayoffMenu_GetFocus(void *arg0) {
-    return ((LeaguePlayoffMenu *)arg0)->unk2BAC;
+    return ((LeaguePlayoffMenu *)arg0)->focus;
 }
 
 void LeaguePlayoffMenu_SetFocus(void *arg0, s32 arg1) { *(s32*)((u8*)arg0 + 0x2BAC) = arg1; }
@@ -1422,22 +1422,22 @@ void LeaguePlayoffMenu_AddWinLines(u8 *arg0) {
 void LeaguePlayoffMenu_AskQuit(LeaguePlayoffMenu *self) {
     extern void YesNoWindow_Open(void *, s32, s32);
     extern void LeaguePlayoffMenu_SetStep(void *, int);
-    YesNoWindow_Open(self->unk2C9C, 1, 1);
+    YesNoWindow_Open(self->yesNoWindow, 1, 1);
     LeaguePlayoffMenu_SetStep(self, 1);
 }
 
 void LeaguePlayoffMenu_BuildQuitWindow(void *arg0) {
     LeaguePlayoffMenu *self = (LeaguePlayoffMenu *)arg0;
     void *p = YesNoWindow_Add((void *)Screen_GetLayer((void *)self, 0xD), 1, 5, 0, 0);
-    self->unk2C9C = p;
-    YesNoWindow_SetText(self->unk2C9C, Text_GetSeasonText(0x28, 0), 1, 1, 0x19);
+    self->yesNoWindow = p;
+    YesNoWindow_SetText(self->yesNoWindow, Text_GetSeasonText(0x28, 0), 1, 1, 0x19);
 }
 
 void LeaguePlayoffMenu_UpdateQuitAnswer(u8 *arg0) {
     u8 *p;
     s32 i;
-    if (YesNoWindow_IsWaiting(((LeaguePlayoffMenu *)arg0)->unk2C9C) == 0) {
-        if (YesNoWindow_ReadAnswer(((LeaguePlayoffMenu *)arg0)->unk2C9C) != 0) {
+    if (YesNoWindow_IsWaiting(((LeaguePlayoffMenu *)arg0)->yesNoWindow) == 0) {
+        if (YesNoWindow_ReadAnswer(((LeaguePlayoffMenu *)arg0)->yesNoWindow) != 0) {
             if (League_IsUnsaved() != 0) {
                 LeaguePlayoffMenu_SetStep(arg0, 2);
             } else {

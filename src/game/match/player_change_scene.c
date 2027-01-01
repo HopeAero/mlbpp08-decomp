@@ -365,7 +365,7 @@ typedef struct Scene_2ADBE4 {
     s32 startFrames[10];        /* 0x1AB8 */
     u8 shown[12];               /* 0x1AE0 */
     Object_2ADBE4 *player;      /* 0x1AEC */
-    Object_2ADBE4 *unk1AF0;
+    Object_2ADBE4 *batModel;
     void *unk1AF4;
     s32 frame;                  /* 0x1AF8 */
     s32 step;                   /* 0x1AFC */
@@ -784,10 +784,10 @@ extern "C" void PlayerChangeScene_WalkNewBatter(void *arg0, void *batter) {
     if (object != 0) {
         object = BatModel_Create(object);
     }
-    self->unk1AF0 = (Object_2ADBE4 *)object;
-    BatModel_Attach(self->unk1AF0, (s32)ModelSet_GetScene(self->unk70), (s32)ModelSet_GetScene(self->unk70), 1);
-    BatModel_SetType(self->unk1AF0, Player_GetBatType(batter));
-    self->unk1AF0->setVisible(1);
+    self->batModel = (Object_2ADBE4 *)object;
+    BatModel_Attach(self->batModel, (s32)ModelSet_GetScene(self->unk70), (s32)ModelSet_GetScene(self->unk70), 1);
+    BatModel_SetType(self->batModel, Player_GetBatType(batter));
+    self->batModel->setVisible(1);
     player->play(1);
     self->player = player;
     BenchPlayers_Build(self->unk1B14, MATCH_2ADBE4->batting, self->unk70, 1, 7);
@@ -1032,7 +1032,7 @@ void PlayerChangeScene_ShowFieldView(PlayerChangeScene *self) {
     extern void *Ballpark_GetStadium(void);
     extern void PlayCamera_GetPlace(void *, void *, s32);
     extern void Camera_SetFov(void *, f32);
-    u8 *p = (u8 *)Scene_GetCamera(self->unk54, 0);
+    u8 *p = (u8 *)Scene_GetCamera(self->scene, 0);
     PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, p + 0x40, 1);
     PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, p + 0x60, 9);
     Camera_SetFov(p, 0.5f);
@@ -1080,12 +1080,12 @@ extern "C" void PlayerChangeScene_Update(void *arg0) {
                 Fade_CoverWith(10, 0, 0, 0);
                 self->unk38 = 6;
             }
-            if (self->unk1AF0 != 0 && BatModel_IsVisible(self->unk1AF0) != 0) {
+            if (self->batModel != 0 && BatModel_IsVisible(self->batModel) != 0) {
                 if (self->unk1AF4 != 0) {
                     RecordedModel_Advance(self->unk1AF4);
                 }
                 Model_GetBoneTransform(matrix, self->player, 0x12);
-                BatModel_SetTransform(self->unk1AF0, matrix);
+                BatModel_SetTransform(self->batModel, matrix);
             }
             RecordedCamera_Apply(self->view, Scene_GetCamera(self->cameras, 0));
         }

@@ -42,10 +42,10 @@ typedef struct PlayerRankingsMenu {
     /* 46FE */ u8 unk46FE;
     /* 46FF */ u8 unk46FF;
     u8 pad4700[0x4];
-    /* 4704 */ s32 unk4704;
+    /* 4704 */ s32 rankingMode;
     u8 pad4708[0x1C];
     /* 4724 */ void *unk4724;
-    /* 4728 */ void *unk4728;
+    /* 4728 */ void *seasonMessagePanel;
     /* 472C */ void *unk472C;
     u8 pad4730[0x20];
 } PlayerRankingsMenu;
@@ -348,7 +348,7 @@ extern "C" void PlayerRankingsMenu_Release(PlayerRankingsMenu *self) {
     p = *(VDel5557D4 **)((u8 *)self + 0x4728);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        self->unk4728 = 0;
+        self->seasonMessagePanel = 0;
     }
     p = *(VDel5557D4 **)((u8 *)self + 0x472C);
     if (p != 0) {
@@ -544,9 +544,9 @@ void PlayerRankingsMenu_SetStep(void *, s32);
 /* Opens or hides the ranking help panel. */
 extern "C" void PlayerRankingsMenu_ToggleRankingHelp(u8 *self) {
     if (((PlayerRankingsMenu *)self)->unk46FD != 0) {
-        SeasonMessagePanel_StartClose(((PlayerRankingsMenu *)self)->unk4728);
+        SeasonMessagePanel_StartClose(((PlayerRankingsMenu *)self)->seasonMessagePanel);
     } else {
-        SeasonMessagePanel_StartOpen(((PlayerRankingsMenu *)self)->unk4728);
+        SeasonMessagePanel_StartOpen(((PlayerRankingsMenu *)self)->seasonMessagePanel);
     }
     (*(VObj55AE30 **)(self + 0x4728))->vf10(1);
     *(bool *)(self + 0x46FD) = !*(bool *)(self + 0x46FD);
@@ -556,7 +556,7 @@ extern "C" void PlayerRankingsMenu_ToggleRankingHelp(u8 *self) {
 
 /* Restores control after the ranking help stops moving. */
 void PlayerRankingsMenu_FinishHelpTransition(PlayerRankingsMenu *self) {
-    if (SeasonMessagePanel_IsMoving(self->unk4728) == 0) {
+    if (SeasonMessagePanel_IsMoving(self->seasonMessagePanel) == 0) {
         PlayerRankingsMenu_SetRankingFocus((u8 *)self, 0);
         PlayerRankingsMenu_SetStep((u8 *)self, 0);
     }
@@ -851,7 +851,7 @@ int PlayerRankingsMenu_BuildRankingTabs(void *arg0) {
 }
 
 void PlayerRankingsMenu_SetRankingMode(PlayerRankingsMenu *self, s32 arg1) {
-    self->unk4704 = arg1;
+    self->rankingMode = arg1;
 }
 
 #pragma cplusplus on

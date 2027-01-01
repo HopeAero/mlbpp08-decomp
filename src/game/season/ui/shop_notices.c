@@ -34,7 +34,7 @@ typedef struct NoticeMap {
 /* Shop Card Offer: 0x210 bytes. */
 typedef struct ShopCardOffer {
     u8 pad0[0xE0];
-    /* 0E0 */ s32 unkE0;
+    /* 0E0 */ s32 step;
     u8 padE4[0x12C];
 } ShopCardOffer;
 
@@ -44,7 +44,7 @@ typedef struct ShopNewCards {
     /* 0E0 */ s32 unkE0;
     /* 0E4 */ u8 *unkE4;
     u8 padE8[0x1C];
-    /* 104 */ void *unk104;
+    /* 104 */ void *shopCardList;
     u8 pad108[0x8];
 } ShopNewCards;
 
@@ -291,7 +291,7 @@ s32 ShopCardOffer_IsBusy(void) {
 
 #pragma dont_inline on
 s32 ShopCardOffer_GetStep(ShopCardOffer *self) {
-    return self->unkE0;
+    return self->step;
 }
 
 u8 Shop_WasVisited(void);
@@ -313,7 +313,7 @@ u8 Shop_WasVisited(void) {
 }
 
 void ShopCardOffer_SetStep(void *arg0, s32 arg1) {
-    ((ShopCardOffer *)arg0)->unkE0 = arg1;
+    ((ShopCardOffer *)arg0)->step = arg1;
 }
 
 /* Goes on when the poster has finished coming in or going out. */
@@ -674,23 +674,23 @@ void ShopNewCards_CloseList(void *arg0);
 void ShopNewCards_UpdateInput(void *arg0) {
     ShopNewCards *self = (ShopNewCards *)arg0;
     if (SlideGroup_IsOver((u8 *)self + 0xE8) != 0 &&
-        ShopCardList_IsScrolling(self->unk104) == 0 &&
-        ShopCardList_IsTeamMoving(self->unk104) == 0) {
+        ShopCardList_IsScrolling(self->shopCardList) == 0 &&
+        ShopCardList_IsTeamMoving(self->shopCardList) == 0) {
         if (Input_IsUpPressed(0) != 0) {
-            ShopCardList_ScrollUp(self->unk104);
+            ShopCardList_ScrollUp(self->shopCardList);
         } else if (Input_IsDownPressed(0) != 0) {
-            ShopCardList_ScrollDown(self->unk104);
+            ShopCardList_ScrollDown(self->shopCardList);
         } else if (Input_IsNextTabPressed(0) != 0) {
             s32 view = M2C_FIELD(self, s32 *, 0x104);
             if (view != 0 && Node_IsVisible(view) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1004);
-                ShopCardList_ShowNextTeam(self->unk104);
+                ShopCardList_ShowNextTeam(self->shopCardList);
             }
         } else if (Input_IsPreviousTabPressed(0) != 0) {
             s32 view = M2C_FIELD(self, s32 *, 0x104);
             if (view != 0 && Node_IsVisible(view) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1004);
-                ShopCardList_ShowPreviousTeam(self->unk104);
+                ShopCardList_ShowPreviousTeam(self->shopCardList);
             }
         } else if (Input_IsAcceptPressed(0) != 0) {
             switch (self->unkE0) {

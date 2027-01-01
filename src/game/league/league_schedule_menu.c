@@ -32,11 +32,11 @@
 /* League Schedule Row: 0x130 bytes. */
 typedef struct LeagueScheduleRow {
     u8 pad0[0xDC];
-    /* 0DC */ s32 unkDC;
+    /* 0DC */ s32 matchesPerDay;
     /* 0E0 */ void *unkE0;
     u8 padE4[0x4];
     /* 0E8 */ void *unkE8;
-    /* 0EC */ void *unkEC;
+    /* 0EC */ void *numberText;
     u8 padF0[0x40];
 } LeagueScheduleRow;
 extern u32 lbl_1_data_12A150[];
@@ -1028,7 +1028,7 @@ extern "C" void *LeagueScheduleRow_New(s32 arg0) {
 #pragma cplusplus reset
 
 void LeagueScheduleRow_Build(LeagueScheduleRow *self) {
-    self->unkDC = League_GetMatchesPerDay();
+    self->matchesPerDay = League_GetMatchesPerDay();
     LeagueScheduleRow_LoadPalettes((u8 *)self);
     LeagueScheduleRow_BuildPlate((u8 *)self);
     LeagueScheduleRow_BuildMatches((u8 *)self);
@@ -1048,7 +1048,7 @@ void LeagueScheduleRow_SetToday(u8 *arg0, s32 arg1) {
     }
     Picture_SetPalettes(self->unkE0, (u8 *)self + 0xFC + idx * 8);
     Picture_SetPalettes(self->unkE8, (u8 *)self + 0x114 + idx * 8);
-    NumberText_SetColor(self->unkEC, mode);
+    NumberText_SetColor(self->numberText, mode);
 }
 
 void LeagueScheduleRow_SetDay(u8 *arg0, s32 arg1) {
@@ -1057,7 +1057,7 @@ void LeagueScheduleRow_SetDay(u8 *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void LeagueScheduleRow_SetMatch(LeagueScheduleRow *self, s32 arg1, const Unk3ABC14 &score) {
-    if (arg1 < 0 || arg1 >= self->unkDC) {
+    if (arg1 < 0 || arg1 >= self->matchesPerDay) {
         return;
     }
     ((VCls396C50P *)((void **)((u8 *)self + 0xF0))[arg1])->vf3C((Unk3ABC14 *)&score);
@@ -1107,7 +1107,7 @@ void LeagueScheduleRow_BuildMatches(u8 *arg0) {
     u8 *p = arg0;
     s32 *a = lbl_1_data_12C374;
     s32 i;
-    for (i = 0; i < ((LeagueScheduleRow *)arg0)->unkDC; i++) {
+    for (i = 0; i < ((LeagueScheduleRow *)arg0)->matchesPerDay; i++) {
         void *h = LeagueScheduleMatchCard_New((struct VCls39890C *)arg0);
         *(void **)(p + 0xF0) = h;
         Pane_SetRoot(h, 0);

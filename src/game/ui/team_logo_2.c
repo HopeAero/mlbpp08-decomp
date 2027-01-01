@@ -221,8 +221,8 @@ void *NameText_Create(NameText *self, s32 arg1) {
     M2C_FIELD(self, s32 *, 0x184) = 0;
     self->unk190 = 0;
     self->unk194 = 0;
-    self->unk198 = 0;
-    self->unk19C = 0;
+    self->width = 0;
+    self->height = 0;
     self->unk1A0 = 0;
     if (arg1 == 0) {
         Text_SetLetterSpacing(self, 0);

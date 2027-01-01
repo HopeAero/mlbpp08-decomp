@@ -45,9 +45,9 @@ typedef struct PlayerEditor {
     u8 pad0[0x5A00];
     /* 5A00 */ void *unk5A00;
     u8 pad5A04[0x14];
-    /* 5A18 */ void *unk5A18;
-    /* 5A1C */ void *unk5A1C;
-    /* 5A20 */ void *unk5A20;
+    /* 5A18 */ void *positionBadge;
+    /* 5A1C */ void *numberText;
+    /* 5A20 */ void *cursorFrame;
     u8 pad5A24[0x6ADC];
     /* C500 */ void *unkC500;
     u8 padC504[0x120];
@@ -1209,8 +1209,8 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                         LookPreview_SetHeldBat(arg0 + 0x5A40, Player_GetBatType(player));
                         Model_SetSkinColor(*(void **)(arg0 + 0xC500), Player_GetSkinColor(player));
                         (*(V4FDA4CPreview **)(arg0 + 0x5A14))->vf44(player);
-                        PositionBadge_SetPosition(((PlayerEditor *)arg0)->unk5A18, Player_GetMainPosition(player));
-                        NumberText_SetUniformNumber(((PlayerEditor *)arg0)->unk5A1C, Player_GetUniformNumber(player), 0);
+                        PositionBadge_SetPosition(((PlayerEditor *)arg0)->positionBadge, Player_GetMainPosition(player));
+                        NumberText_SetUniformNumber(((PlayerEditor *)arg0)->numberText, Player_GetUniformNumber(player), 0);
                         ((PlayerEditor *)arg0)->unkC650 = (s32)FileData_LoadPalette(0xBAE, batIds_4FC760[Player_GetBatType(player)]);
                         if (Player_GetMainPosition(((u8 *)EditSession_Get() + 0x24)) == 2) {
                             ((PlayerEditor *)arg0)->unkC654 = (s32)FileData_LoadPalette(0xBAE, mittIds_4FC760[Player_GetGloveColor(player)]);
@@ -1295,11 +1295,11 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                 ((V4FBBE4 *)arg0)->vf64();
             }
             if (*(s32 *)(arg0 + 0xC68C) == 0 && ((PlayerEditor *)arg0)->unkC680 >= 9) {
-                Screen_AttachNode(((PlayerEditor *)arg0)->unk5A20, (void *)Screen_GetLayer(arg0, 7));
-                CursorFrame_SetSize(((PlayerEditor *)arg0)->unk5A20, 65.0f, 45.0f);
+                Screen_AttachNode(((PlayerEditor *)arg0)->cursorFrame, (void *)Screen_GetLayer(arg0, 7));
+                CursorFrame_SetSize(((PlayerEditor *)arg0)->cursorFrame, 65.0f, 45.0f);
             } else {
-                Screen_AttachNode(((PlayerEditor *)arg0)->unk5A20, ((PlayerEditor *)arg0)->unk5A00);
-                CursorFrame_SetSize(((PlayerEditor *)arg0)->unk5A20, 132.0f, 31.0f);
+                Screen_AttachNode(((PlayerEditor *)arg0)->cursorFrame, ((PlayerEditor *)arg0)->unk5A00);
+                CursorFrame_SetSize(((PlayerEditor *)arg0)->cursorFrame, 132.0f, 31.0f);
             }
             s32 item = ((PlayerEditor *)arg0)->unkC680;
             if (*(s32 *)(arg0 + 0xC68C) == 2) {

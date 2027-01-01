@@ -55,7 +55,7 @@ typedef struct LifeCreatedPlayerMenu {
     /* 2D80 */ void *teamPicker;
     u8 pad2D84[0xA8];
     /* 2E2C */ void *unk2E2C;
-    /* 2E30 */ void *unk2E30;
+    /* 2E30 */ void *playerCard;
     /* 2E34 */ s32 unk2E34;
     u8 pad2E38[0x8];
 } LifeCreatedPlayerMenu;
@@ -401,8 +401,8 @@ extern "C" void LifeCreatedPlayerMenu_Update(u8 *arg0) {
 
     Screen_Update(arg0);
     if (LifeCreatedPlayerMenu_ReadTeamButtons(arg0) != 0) {
-        PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 1);
-        PlayerCard_SetVisible(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 0);
+        PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->playerCard, 1);
+        PlayerCard_SetVisible(((LifeCreatedPlayerMenu *)arg0)->playerCard, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x100E);
         ((LifeCreatedPlayerMenu *)arg0)->unk2BB4 = 0;
         Screen_SetState(arg0, 0xF);
@@ -513,8 +513,8 @@ extern "C" void LifeCreatedPlayerMenu_UpdateTeamSlide(u8 *arg0) {
             if (x < 0.0f) {
                 Pane_AddX(arg0 + 0x2CA0, speed);
             } else {
-                PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 0);
-                PlayerCard_SetVisible(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 1);
+                PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->playerCard, 0);
+                PlayerCard_SetVisible(((LifeCreatedPlayerMenu *)arg0)->playerCard, 1);
                 Pane_SetX(arg0 + 0x2CA0, 0.0f);
                 ((LifeCreatedPlayerMenu *)arg0)->unk2BB4 = 2;
                 Screen_SetState(arg0, 6);
@@ -525,8 +525,8 @@ extern "C" void LifeCreatedPlayerMenu_UpdateTeamSlide(u8 *arg0) {
             if (x > 0.0f) {
                 Pane_AddX(arg0 + 0x2CA0, -speed);
             } else {
-                PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 0);
-                PlayerCard_SetVisible(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 1);
+                PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->playerCard, 0);
+                PlayerCard_SetVisible(((LifeCreatedPlayerMenu *)arg0)->playerCard, 1);
                 Pane_SetX(arg0 + 0x2CA0, 0.0f);
                 ((LifeCreatedPlayerMenu *)arg0)->unk2BB4 = 2;
                 Screen_SetState(arg0, 6);
@@ -552,12 +552,12 @@ void LifeCreatedPlayerMenu_ShowPlayer(u8 *arg0) {
     off = (((LifeCreatedPlayerMenu *)arg0)->unk2B9C - 0xA6) * 0x28;
     Player_Copy(arg0 + 0x2BB8, (void *)((s32)Match_GetLoadedPlayer(((LifeCreatedPlayerMenu *)arg0)->unk2BA0 + off)));
     if (Match_IsLoadedPlayerUsed(((LifeCreatedPlayerMenu *)arg0)->unk2BA0 + off) == 0) {
-        PlayerCard_SetVisible(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 0);
-        PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 1);
+        PlayerCard_SetVisible(((LifeCreatedPlayerMenu *)arg0)->playerCard, 0);
+        PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->playerCard, 1);
     } else {
-        PlayerCard_SetPlayer(((LifeCreatedPlayerMenu *)arg0)->unk2E30, arg0 + 0x2BB8);
-        PlayerCard_SetVisible(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 1);
-        PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 0);
+        PlayerCard_SetPlayer(((LifeCreatedPlayerMenu *)arg0)->playerCard, arg0 + 0x2BB8);
+        PlayerCard_SetVisible(((LifeCreatedPlayerMenu *)arg0)->playerCard, 1);
+        PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->playerCard, 0);
         PlayerSheet_ShowPlayer(fn_1_E4E08(arg0), arg0 + 0x2BB8);
     }
     if (Player_IsUsed(arg0 + 0x2BB8) != 0) {
@@ -703,14 +703,14 @@ extern "C" void LifeCreatedPlayerMenu_EndEnter(LifeCreatedPlayerMenu *self) {
     Pane_SetPosXY(self->unk2E2C,
                 (f32)p[0] + 100.0f * (f32)self->unk2BA4 - 5.0f,
                 (f32)p[1] + 30.0f * (f32)self->unk2BA8 - 5.0f);
-    PlayerCard_SetInputLocked(self->unk2E30, 0);
+    PlayerCard_SetInputLocked(self->playerCard, 0);
 }
 #pragma fp_contract on
 #pragma cplusplus reset
 
 /* Stops the player's card when the screen of created players leaves. */
 void LifeCreatedPlayerMenu_OnLeave(LifeCreatedPlayerMenu *self) {
-    PlayerCard_SetInputLocked(self->unk2E30, 1);
+    PlayerCard_SetInputLocked(self->playerCard, 1);
 }
 
 #pragma cplusplus on

@@ -21,7 +21,7 @@ typedef struct PitchingPracticePanel {
     u8 pad0[0x38];
     /* 038 */ void *unk38;
     /* 03C */ void *unk3C;
-    /* 040 */ void *unk40;
+    /* 040 */ void *pitchName;
     /* 044 */ s32 unk44;
     /* 048 */ s32 unk48;
     /* 04C */ s32 unk4C;
@@ -627,8 +627,8 @@ int fn_1_952A4(int arg0) {
 /* Writes the name of the chosen pitch in the panel of pitching practice. */
 void PitchingPracticePanel_RefreshPitchName(void *arg0) {
     PitchingPracticePanel *self = (PitchingPracticePanel *)arg0;
-    PitchName_Refresh(self->unk40);
-    PitchName_SetVisible(self->unk40, 1);
+    PitchName_Refresh(self->pitchName);
+    PitchName_SetVisible(self->pitchName, 1);
 }
 #pragma cplusplus on
 #pragma scheduling once

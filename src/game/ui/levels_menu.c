@@ -786,7 +786,7 @@ extern "C" void LevelsMenu_BuildStep(void *arg0) {
 
 /* Puts the help of the buttons on the majors and minors screen. */
 extern "C" void LevelsMenu_BuildHelpBar(LevelsMenu *self) {
-    if (Match_IsSeasonMode() != 0 && self->unk2D48 == 0) {
+    if (Match_IsSeasonMode() != 0 && self->exporting == 0) {
         Season_GetCalendar();
         if (Season_IsSeptember() != 0) {
             Screen_ClearHelpBar((u8 *)self);
@@ -910,7 +910,7 @@ extern "C" void LevelsMenu_MoveCursor(u8 *arg0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
         }
     } else if (Input_IsDeletePressed(0) != 0) {
-        if (((LevelsMenu *)arg0)->unk2D48 == 0 && Match_IsSeasonMode() != 0) {
+        if (((LevelsMenu *)arg0)->exporting == 0 && Match_IsSeasonMode() != 0) {
             Season_GetCalendar();
             if (Season_IsSeptember() != 0) {
                 *(bool *)(arg0 + 0x2D4C) = !*(bool *)(arg0 + 0x2D4C);
@@ -978,11 +978,11 @@ extern "C" void LevelsMenu_UpdateListInput(u8 *arg0) {
         PlayerCard_ShowById(arg0, id);
     } else if (Input_IsDeletePressed(0) != 0) {
         u16 id = ((S549738 *)RosterScrollList_GetSelectedEntry(*(u8 **)(arg0 + col * 4 + 0x2E0C)))->a;
-        if (((LevelsMenu *)arg0)->unk2D48 == 1 && ((S549738 *)RosterScrollList_GetSelectedEntry(*(u8 **)(arg0 + col * 4 + 0x2E0C)))->d == 0 && id != 0) {
+        if (((LevelsMenu *)arg0)->exporting == 1 && ((S549738 *)RosterScrollList_GetSelectedEntry(*(u8 **)(arg0 + col * 4 + 0x2E0C)))->d == 0 && id != 0) {
             *(bool *)&((S549738 *)RosterScrollList_GetSelectedEntry(*(u8 **)(arg0 + col * 4 + 0x2E0C)))->c = !*(bool *)&((S549738 *)RosterScrollList_GetSelectedEntry(*(u8 **)(arg0 + col * 4 + 0x2E0C)))->c;
             LevelsMenu_RedrawColumn(arg0, col);
             Sound_PlayEffect(Engine_GetSound(), 0x1004);
-        } else if (((LevelsMenu *)arg0)->unk2D48 == 0 && Match_IsSeasonMode() != 0) {
+        } else if (((LevelsMenu *)arg0)->exporting == 0 && Match_IsSeasonMode() != 0) {
             Season_GetCalendar();
             if (Season_IsSeptember() != 0) {
                 *(bool *)(arg0 + 0x2D4C) = !*(bool *)(arg0 + 0x2D4C);

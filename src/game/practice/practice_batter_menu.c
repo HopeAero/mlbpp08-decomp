@@ -39,9 +39,9 @@ inline void operator delete(void *p) { Memory_Delete(p); }
 /* Practice Batter Menu: 0x56C0 bytes. */
 typedef struct PracticeBatterMenu {
     u8 pad0[0x31A8];
-    /* 31A8 */ void *unk31A8;
+    /* 31A8 */ void *playerCard;
     u8 pad31AC[0x4];
-    /* 31B0 */ void *unk31B0;
+    /* 31B0 */ void *scrollBar;
     u8 pad31B4[0x24E4];
     /* 5698 */ s32 unk5698;
     u8 pad569C[0x10];
@@ -1223,8 +1223,8 @@ void PracticeBatterMenu_ShowBatterList(void *a, s32 arg1) {
     u8 *p;
     s32 i;
     (*(struct VDelObj **)((u8 *)a + 0x31AC))->vf10(arg1);
-    ScrollBar_Show(((PracticeBatterMenu *)a)->unk31B0, arg1);
-    PlayerCard_SetVisible(((PracticeBatterMenu *)a)->unk31A8, arg1);
+    ScrollBar_Show(((PracticeBatterMenu *)a)->scrollBar, arg1);
+    PlayerCard_SetVisible(((PracticeBatterMenu *)a)->playerCard, arg1);
     for (p = a, i = 0; i < ((PracticeBatterMenu *)a)->unk5698; p += 4, i++) {
         (*(struct VDelObj **)(p + 0x31B4))->vf10(arg1);
     }

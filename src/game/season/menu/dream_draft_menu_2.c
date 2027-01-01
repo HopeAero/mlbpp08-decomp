@@ -60,7 +60,7 @@ typedef struct DreamDraftMenu {
     u8 pad0[0x2BA4];
     /* 2BA4 */ u8 unk2BA4;
     u8 pad2BA5[0x3];
-    /* 2BA8 */ s32 unk2BA8;
+    /* 2BA8 */ s32 pitcherCount;
     /* 2BAC */ s32 unk2BAC;
     /* 2BB0 */ s32 unk2BB0;
     u8 pad2BB4[0x4];
@@ -84,18 +84,18 @@ typedef struct DreamDraftMenu {
     /* 2D1C */ s32 unk2D1C;
     /* 2D20 */ s32 unk2D20;
     u8 pad2D24[0x258];
-    /* 2F7C */ void *unk2F7C;
-    /* 2F80 */ void *unk2F80;
-    /* 2F84 */ void *unk2F84;
-    /* 2F88 */ void *unk2F88;
+    /* 2F7C */ void *numberText2F7C;
+    /* 2F80 */ void *numberText2F80;
+    /* 2F84 */ void *numberText2F84;
+    /* 2F88 */ void *numberText2F88;
     /* 2F8C */ s32 unk2F8C;
-    /* 2F90 */ void *unk2F90;
+    /* 2F90 */ void *messageWindow;
     u8 pad2F94[0xC];
     /* 2FA0 */ void *unk2FA0;
     u8 pad2FA4[0x4B4];
     /* 3458 */ void *unk3458;
-    /* 345C */ void *unk345C;
-    /* 3460 */ void *unk3460;
+    /* 345C */ void *teamPicker345C;
+    /* 3460 */ void *teamPicker3460;
     u8 pad3464[0xBC0];
     /* 4024 */ void *unk4024;
     u8 pad4028[0x14];
@@ -1278,8 +1278,8 @@ void DreamDraftMenu_UpdateOptions(u8 *self) {
     u8 DreamDraftTeam_GetPitcherCount(void* arg0);
     s32 flag = 0;
     CursorFrame_SetStill((void *)(((DreamDraftMenu *)self)->unk2D1C), 1);
-    TeamPicker_SetInactive(((DreamDraftMenu *)self)->unk345C, 1);
-    TeamPicker_SetInactive(((DreamDraftMenu *)self)->unk3460, 1);
+    TeamPicker_SetInactive(((DreamDraftMenu *)self)->teamPicker345C, 1);
+    TeamPicker_SetInactive(((DreamDraftMenu *)self)->teamPicker3460, 1);
     CursorFrame_SetStill((void *)(((DreamDraftMenu *)self)->unk2D20), 0);
     ((s32 (*)())PlayerCard_SetVisible)(((DreamDraftMenu *)self)->unk3458, 0);
     ((s32 (*)())PlayerCard_SetInputLocked)(((DreamDraftMenu *)self)->unk3458, 1);
@@ -1440,15 +1440,15 @@ s32 DreamDraftMenu_CanPickPlayer(u8 *p) {
                 if (DreamDraftTeam_CanPickPitcher(draftTeams666FDC, (u8)draftRounds669520) != 0) {
                     ok = 1;
                 } else {
-                    MessageWindow_SetText(((DreamDraftMenu *)p)->unk2F90, Text_GetSeasonText(0x11, 4), 1);
-                    MessageWindow_Open(((DreamDraftMenu *)p)->unk2F90, 1, 1);
+                    MessageWindow_SetText(((DreamDraftMenu *)p)->messageWindow, Text_GetSeasonText(0x11, 4), 1);
+                    MessageWindow_Open(((DreamDraftMenu *)p)->messageWindow, 1, 1);
                 }
             } else {
                 if (DreamDraftTeam_CanPickFielder(draftTeams666FDC, (u8)draftRounds669520) != 0) {
                     ok = 1;
                 } else {
-                    MessageWindow_SetText(((DreamDraftMenu *)p)->unk2F90, Text_GetSeasonText(0x11, 5), 1);
-                    MessageWindow_Open(((DreamDraftMenu *)p)->unk2F90, 1, 1);
+                    MessageWindow_SetText(((DreamDraftMenu *)p)->messageWindow, Text_GetSeasonText(0x11, 5), 1);
+                    MessageWindow_Open(((DreamDraftMenu *)p)->messageWindow, 1, 1);
                 }
             }
         }
@@ -1464,7 +1464,7 @@ s32 DreamDraftMenu_CanPickPlayer(u8 *p) {
 extern void DreamDraftMenu_AssignPlayers(u8 *self);
 /* Waits for a notice to close; when the draft is over hands out the players and leaves. */
 void DreamDraftMenu_WaitNotice(DreamDraftMenu *self) {
-    if (Window_IsMoving(self->unk2F90) == 0) {
+    if (Window_IsMoving(self->messageWindow) == 0) {
         if (self->unk2BA4 != 0) {
             DreamDraftMenu_AssignPlayers((u8 *)self);
             DreamDraftMenu_FreeDraft();
@@ -1539,13 +1539,13 @@ void DreamDraftMenu_DrawTotals(u8 *arg0) {
     DreamDraftMenu *self = (DreamDraftMenu *)arg0;
     s32 r;
     DreamDraftMenu_DrawRound((u8 *)self);
-    self->unk2BA8 = DreamDraftTeam_GetPitcherCount(draftTeams666FDC);
-    NumberText_SetValue(self->unk2F84, self->unk2BA8, 1, 0);
+    self->pitcherCount = DreamDraftTeam_GetPitcherCount(draftTeams666FDC);
+    NumberText_SetValue(self->numberText2F84, self->pitcherCount, 1, 0);
     self->unk2BAC = DreamDraftTeam_GetFielderCount(draftTeams666FDC);
-    NumberText_SetValue(self->unk2F80, self->unk2BAC, 1, 0);
+    NumberText_SetValue(self->numberText2F80, self->unk2BAC, 1, 0);
     r = DreamDraftTeam_CalcPayroll(draftTeams666FDC);
     self->unk2BB0 = r;
-    NumberText_SetValue(self->unk2F88, r, 1, 0);
+    NumberText_SetValue(self->numberText2F88, r, 1, 0);
 }
 
 #pragma cplusplus on
@@ -1774,8 +1774,8 @@ extern "C" void DreamDraftMenu_RunRound(u8 *self)
             for (n = 0; n < 4; n++) { u8 *p = self + n * 4; (*(O6684B8 **)(p + 0x402C))->v10(0); }
             (*(O6684B8 **)(self + 0x2F94))->v10(0);
             (*(M6684B8 **)(self + 0x4040))->v60();
-        MessageWindow_SetText(((DreamDraftMenu *)self)->unk2F90, Text_GetSeasonText(0x11, 0), 1);
-        MessageWindow_Open(((DreamDraftMenu *)self)->unk2F90, 1, 1);
+        MessageWindow_SetText(((DreamDraftMenu *)self)->messageWindow, Text_GetSeasonText(0x11, 0), 1);
+        MessageWindow_Open(((DreamDraftMenu *)self)->messageWindow, 1, 1);
         ((DreamDraftMenu *)self)->unk2BE0 = 0;
         DreamDraftMenu_SetStep(self, 9);
     }
@@ -1852,7 +1852,7 @@ void DreamDraftMenu_DrawRound(void *arg0) {
     if (n > draftRounds669520) {
         n = draftRounds669520;
     }
-    NumberText_SetValue(self->unk2F7C, n, 1, 0);
+    NumberText_SetValue(self->numberText2F7C, n, 1, 0);
     switch (n % 10) {
     case 1:
         idx = 0;
@@ -2072,8 +2072,8 @@ void DreamDraftMenu_FillPlayers(u8 *self, s32 mode) {
     id = ((s32 *)(self + 0x2BD8))[((DreamDraftMenu *)self)->unk2D18];
     list = ((s32 *(*)(void *, s32))DreamDraftMenu_GetTeamTable)(self, id);
     nums = ((u16 *(*)(void *, s32))DreamDraftMenu_GetTeamPicks)(self, id);
-    TeamPicker_Show(((DreamDraftMenu *)self)->unk345C, ((DreamDraftMenu *)self)->unk2D18 == 0);
-    TeamPicker_Show(((DreamDraftMenu *)self)->unk3460, ((DreamDraftMenu *)self)->unk2D18 == 1);
+    TeamPicker_Show(((DreamDraftMenu *)self)->teamPicker345C, ((DreamDraftMenu *)self)->unk2D18 == 0);
+    TeamPicker_Show(((DreamDraftMenu *)self)->teamPicker3460, ((DreamDraftMenu *)self)->unk2D18 == 1);
     count = id == 0x20 ? ((DreamDraftMenu *)self)->unk2BC4 : 0x2C;
     if (((DreamDraftMenu *)self)->unk2D18 == 1) count = draftRounds669520;
     ((void (*)(void *, s32, s32))ScrollList_SetCount)(((DreamDraftMenu *)self)->unk2FA0, count, 2);

@@ -25,7 +25,7 @@
 /* Team Strength Menu: 0x45C0 bytes. */
 typedef struct TeamStrengthMenu {
     u8 pad0[0x45B0];
-    /* 45B0 */ void *unk45B0;
+    /* 45B0 */ void *teamGrid;
     u8 pad45B4[0xC];
 } TeamStrengthMenu;
 
@@ -227,7 +227,7 @@ void TeamStrengthMenu_Update(void *arg0) {
 
     Screen_Update(arg0);
     moved = 0;
-    if (TeamGrid_IsScrolling(((TeamStrengthMenu *)arg0)->unk45B0) == 0) {
+    if (TeamGrid_IsScrolling(((TeamStrengthMenu *)arg0)->teamGrid) == 0) {
         if (Input_IsAcceptPressed(0) != 0) {
             if (self->vfB8(0) != 0) {
                 Screen_SetState(arg0, 7);
@@ -239,20 +239,20 @@ void TeamStrengthMenu_Update(void *arg0) {
                 Screen_SetState(arg0, 7);
             }
         } else if (Input_IsLeftPressed(0) != 0) {
-            TeamGrid_MoveLeft(((TeamStrengthMenu *)arg0)->unk45B0);
+            TeamGrid_MoveLeft(((TeamStrengthMenu *)arg0)->teamGrid);
             moved = 1;
         } else if (Input_IsRightPressed(0) != 0) {
-            TeamGrid_MoveRight(((TeamStrengthMenu *)arg0)->unk45B0);
+            TeamGrid_MoveRight(((TeamStrengthMenu *)arg0)->teamGrid);
             moved = 1;
         } else if (Input_IsUpPressed(0) != 0) {
-            TeamGrid_MoveUp(((TeamStrengthMenu *)arg0)->unk45B0);
+            TeamGrid_MoveUp(((TeamStrengthMenu *)arg0)->teamGrid);
             moved = 1;
         } else if (Input_IsDownPressed(0) != 0) {
-            TeamGrid_MoveDown(((TeamStrengthMenu *)arg0)->unk45B0);
+            TeamGrid_MoveDown(((TeamStrengthMenu *)arg0)->teamGrid);
             moved = 1;
         }
         if (moved != 0) {
-            self->vfE0(TeamGrid_GetTeam(((TeamStrengthMenu *)arg0)->unk45B0, 0));
+            self->vfE0(TeamGrid_GetTeam(((TeamStrengthMenu *)arg0)->teamGrid, 0));
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     }

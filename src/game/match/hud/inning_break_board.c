@@ -22,7 +22,7 @@
 /* Inning Break Board: 0x670 bytes. */
 typedef struct InningBreakBoard {
     u8 pad0[0x314];
-    /* 314 */ void *unk314;
+    /* 314 */ void *seasonTeamCell;
     u8 pad318[0x330];
     /* 648 */ s32 unk648;
     /* 64C */ s32 unk64C;
@@ -824,7 +824,7 @@ extern "C" void InningBreakBoard_RefreshTeam(void *arg0) {
     u8 *p = gMatch->teams[1];
     u8 id;
     if (Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0 || Match_IsLifeMode() != 0) {
-        SeasonTeamCell_SetMatchTeam(((InningBreakBoard *)arg0)->unk314, p);
+        SeasonTeamCell_SetMatchTeam(((InningBreakBoard *)arg0)->seasonTeamCell, p);
         return;
     }
     id = *p;

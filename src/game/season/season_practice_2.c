@@ -797,9 +797,9 @@ void *SeasonRegisterList_CreateEnd(void *arg0) {
 void *SeasonRegisterEntry_Create(void *arg0) {
     SeasonRegisterEntry *self = (SeasonRegisterEntry *)arg0;
     Player_Create(self);
-    self->unkE4 = 0;
+    self->isNew = 0;
     self->unkE8 = 0;
-    self->unkEC = 0;
+    self->isMarked = 0;
     self->unkED = 0;
     return self;
 }
@@ -943,9 +943,9 @@ void *SeasonRegisterEntry_CreateFrom(u8 *arg0, void *arg1, u16 arg2, u8 arg3) {
     extern void *Player_Copy(void *, void *);
     Player_Create(arg0);
     Player_Copy(arg0, arg1);
-    ((SeasonRegisterEntry *)arg0)->unkE4 = arg2;
+    ((SeasonRegisterEntry *)arg0)->isNew = arg2;
     ((SeasonRegisterEntry *)arg0)->unkE8 = 0;
-    ((SeasonRegisterEntry *)arg0)->unkEC = 0;
+    ((SeasonRegisterEntry *)arg0)->isMarked = 0;
     ((SeasonRegisterEntry *)arg0)->unkED = arg3;
     return arg0;
 }
@@ -955,7 +955,7 @@ void SeasonRegisterEntry_SetMarked(u8 *arg0, u8 arg1) {
     if (*(void **)(arg0 + 0xE8) != 0) {
         PlayerPlate_SetMarkVisible(*(void **)(arg0 + 0xE8));
     }
-    ((SeasonRegisterEntry *)arg0)->unkEC = arg1;
+    ((SeasonRegisterEntry *)arg0)->isMarked = arg1;
 }
 
 void SeasonRegisterList_Add(void *list, void *arg) {
@@ -1049,7 +1049,7 @@ s32 SeasonRegisterRoster_RegisterPlayer(void *arg0, s32 arg1) {
 }
 
 s32 SeasonRegisterEntry_IsNew(u8 *arg0) {
-    return ((SeasonRegisterEntry *)arg0)->unkE4 == 0;
+    return ((SeasonRegisterEntry *)arg0)->isNew == 0;
 }
 
 void *SeasonRegisterEntry_Copy(void *, void *);

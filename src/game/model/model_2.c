@@ -25,8 +25,8 @@
 typedef struct FieldBat {
     u8 pad0[0x130];
     /* 130 */ void *unk130;
-    /* 134 */ s32 unk134;
-    /* 138 */ s32 unk138;
+    /* 134 */ s32 shape;
+    /* 138 */ s32 type;
     u8 pad13C[0x4];
 } FieldBat;
 s32 lbl_1_data_25FC8[] = {
@@ -3255,8 +3255,8 @@ int FieldModel_Init(void *arg0) {
 void *FieldBat_Create(FieldBat *self) {
     ModelNode_Init(self);
     TextureSwap_Create((u8 *)self + 0x110);
-    self->unk134 = 0;
-    self->unk138 = 0;
+    self->shape = 0;
+    self->type = 0;
     return self;
 }
 
@@ -3328,7 +3328,7 @@ unsigned int FieldBat_IsVisible(void *arg0) { return (*(unsigned char *)((char *
 
 /* Chooses the shape of the bat of the plays in the field: whole, one of the two broken halves or cracked. */
 void FieldBat_SetShape(FieldBat *self, s32 arg1) {
-    self->unk134 = arg1;
+    self->shape = arg1;
     switch (arg1) {
     case 0:
         ModelNode_SetModel((u8 *)self, (void *)FileData_LoadModel(0x6A1, 0x4002E7EC));
@@ -3347,20 +3347,20 @@ void FieldBat_SetShape(FieldBat *self, s32 arg1) {
 
 /* Gets the shape of the bat of the plays in the field. */
 s32 FieldBat_GetShape(FieldBat *self) {
-    return self->unk134;
+    return self->shape;
 }
 
 /* Gives the bat of the plays in the field the colours of one of the 13 bats. */
 void FieldBat_SetType(FieldBat *self, void *arg1_) {
     int arg1 = (int)arg1_;
-    self->unk138 = arg1;
+    self->type = arg1;
     self->unk130 = FileData_LoadPalette(0x6A1, lbl_1_data_26410[arg1]);
     TextureSwap_SetPalettes((u8 *)self + 0x110, (s32)((u8 *)self + 0x130), 1);
 }
 
 /* Gets which of the 13 bats the one of the plays in the field is. */
 int FieldBat_GetType(FieldBat *self) {
-    return self->unk138;
+    return self->type;
 }
 
 /* Puts the bat of the plays in the field in a hand, with its place and turn. */

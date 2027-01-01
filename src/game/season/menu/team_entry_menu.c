@@ -34,7 +34,7 @@
 /* Team Entry Menu: 0x32B0 bytes. */
 typedef struct TeamEntryMenu {
     u8 pad0[0x3214];
-    /* 3214 */ void *unk3214;
+    /* 3214 */ void *menu;
     u8 pad3218[0x10];
     /* 3228 */ void *unk3228;
     u8 pad322C[0x84];
@@ -1149,7 +1149,7 @@ extern "C" void TeamEntryMenu_HandleEntryButtons(u8 *arg0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             SeasonSetup_SaveWorkingTeamList(SeasonSetup_Get());
         } else if (r == 1) {
-            if (Menu_IsButtonDisabled(((TeamEntryMenu *)arg0)->unk3214) != 0) {
+            if (Menu_IsButtonDisabled(((TeamEntryMenu *)arg0)->menu) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             } else {
                 TeamEntryMenu_RestoreDefaultTeams(arg0);
@@ -1317,7 +1317,7 @@ void TeamEntryMenu_PlaceTeam(Screen66BA1C *self) {
 /* Shades the button that undoes the changes of the team entry screen when nothing has changed. */
 void TeamEntryMenu_RefreshButtons(void *arg0) {
     extern void *SeasonSetup_MatchesBaselineTeams(void *, void *);
-    Menu_SetButtonDisabled(((TeamEntryMenu *)arg0)->unk3214, (int)SeasonSetup_MatchesBaselineTeams(SeasonSetup_Get(), (u8 *)arg0 + 0x2D84));
+    Menu_SetButtonDisabled(((TeamEntryMenu *)arg0)->menu, (int)SeasonSetup_MatchesBaselineTeams(SeasonSetup_Get(), (u8 *)arg0 + 0x2D84));
 }
 
 extern void SeasonSetup_RestoreDefaultTeamList();
@@ -1338,7 +1338,7 @@ void TeamEntryMenu_RestoreDefaultTeams(u8 *arg0) {
         memcpy(arg0 + 0x2D84 + i * 0x24, ent, 0x24);
         *(s32 *)(arg0 + i * 4 + 0x2C80) = *(s32 *)(arg0 + i * 0x24 + 0x2D9C);
     }
-    Menu_SetButtonDisabled(((TeamEntryMenu *)arg0)->unk3214, 1);
+    Menu_SetButtonDisabled(((TeamEntryMenu *)arg0)->menu, 1);
 }
 #pragma opt_optimizecontrolflow off
 #pragma function_align 4

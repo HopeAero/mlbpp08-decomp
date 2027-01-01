@@ -524,7 +524,7 @@ extern "C" void SuccessPlaceMenu_HidePlayer(u8 *arg0) {
 /* Writes the text of the place pointed at. */
 extern "C" void SuccessPlaceMenu_DrawDescription(SuccessPlaceMenu *self) {
     s32 idx = SuccessPlaceMenu_GetSelected((Obj215A88 *)((u8 *)self)) - 7;
-    SuccessWindow_ShowText(self->unkEC, (void *)lbl_1_data_5A510[idx].unkC, 0x2E, 0x5C);
+    SuccessWindow_ShowText(self->successWindow, (void *)lbl_1_data_5A510[idx].unkC, 0x2E, 0x5C);
     (*(V1FC75C **)((u8 *)self + 0xEC))->vf10(1);
 }
 /* Opens and closes the box of the description. */

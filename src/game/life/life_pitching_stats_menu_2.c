@@ -37,8 +37,8 @@ typedef struct LifeLooksEditor {
 /* Life Pitching Stats Menu: 0x3120 bytes. */
 typedef struct LifePitchingStatsMenu {
     u8 pad0[0x3080];
-    /* 3080 */ void *unk3080;
-    /* 3084 */ void *unk3084;
+    /* 3080 */ void *lifeStatsGrid;
+    /* 3084 */ void *cursorFrame;
     u8 pad3088[0x8];
     /* 3090 */ f32 unk3090;
     /* 3094 */ f32 unk3094;
@@ -361,7 +361,7 @@ virtual void vf2c(s32);
 /* Handles the pitching statistics: change page or move along the table by years. */
 extern "C" void LifePitchingStatsMenu_Update(u8 *self) {
     Screen_Update(self);
-    if (LifeStatsGrid_IsMoving(((LifePitchingStatsMenu *)self)->unk3080)) {
+    if (LifeStatsGrid_IsMoving(((LifePitchingStatsMenu *)self)->lifeStatsGrid)) {
         return;
     }
     if (((s32 (*)(s32))Input_IsAcceptPressed)(0)) {
@@ -376,7 +376,7 @@ extern "C" void LifePitchingStatsMenu_Update(u8 *self) {
                 Screen_SetState(self, 7);
             } else {
                 F43DB54 = false;
-                CursorFrame_SetStill(((LifePitchingStatsMenu *)self)->unk3084, !F43DB54);
+                CursorFrame_SetStill(((LifePitchingStatsMenu *)self)->cursorFrame, !F43DB54);
                 (*(B43DB54 **)(self + 0x3080))->vf2c(F43DB54);
                 ((A43DB54 *)(self + 0x2F80))->vf10(!F43DB54);
             }
@@ -389,7 +389,7 @@ extern "C" void LifePitchingStatsMenu_Update(u8 *self) {
             Screen_SetState(self, 7);
         } else {
             F43DB54 = true;
-            CursorFrame_SetStill(((LifePitchingStatsMenu *)self)->unk3084, !F43DB54);
+            CursorFrame_SetStill(((LifePitchingStatsMenu *)self)->cursorFrame, !F43DB54);
             (*(B43DB54 **)(self + 0x3080))->vf2c(F43DB54);
             ((A43DB54 *)(self + 0x2F80))->vf10(!F43DB54);
         }
@@ -517,7 +517,7 @@ void LifePitchingStatsMenu_Build(void * self_) {
 void LifePitchingStatsMenu_PlaceCursor(u8 *arg0) {
     LifePitchingStatsMenu *self = (LifePitchingStatsMenu *)arg0;
     f32 ofs = self->unk30A0 * (f32)ListCursor_GetIndex((u8 *)self + 0x30B4);
-    Pane_SetPosXY(self->unk3084, self->unk3090 + ofs, self->unk3094);
+    Pane_SetPosXY(self->cursorFrame, self->unk3090 + ofs, self->unk3094);
 }
 
 /* Tells which screen the pitching statistics were opened from. */

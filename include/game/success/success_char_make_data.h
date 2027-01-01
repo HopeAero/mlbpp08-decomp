@@ -12,7 +12,7 @@ typedef struct SuccessCharMake {
     /* 041 */ u8 unk41;
     /* 042 */ u8 unk42;
     u8 pad43[0x1D];
-    /* 060 */ void *unk60;
+    /* 060 */ void *successModel;
     u8 pad64[0x8];
     /* 06C */ s32 unk6C;
     u8 pad70[0x10];

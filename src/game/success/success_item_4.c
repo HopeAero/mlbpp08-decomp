@@ -402,7 +402,7 @@ extern "C" u32 SuccessItemMenu_Slide(void *arg0, int arg1) {
         }
     }
     r = ((VObj1E9440 *)arg0)->vf34();
-    Pane_SetPosXY(((SuccessItemMenu *)arg0)->unk84, 0.0f, ((SuccessItemMenu *)arg0)->unk44);
+    Pane_SetPosXY(((SuccessItemMenu *)arg0)->successWindow, 0.0f, ((SuccessItemMenu *)arg0)->unk44);
     return r != 0;
 }
 
@@ -673,7 +673,7 @@ extern "C" void SuccessItemMenu_DrawCursor(SuccessItemMenu *self) {
 extern "C" void SuccessItemMenu_BuildDiscardWindow(SuccessItemMenu *self) {
     s32 mgr;
 
-    self->emptyA0 = Picture_AddEmpty(self->unk84);
+    self->emptyA0 = Picture_AddEmpty(self->successWindow);
     self->surfBuilder9C = SurfBuilder_Create(0x40);
     mgr = (s32)SuccessStage_Get();
     if (mgr != 0) {
@@ -685,7 +685,7 @@ extern "C" void SuccessItemMenu_BuildDiscardWindow(SuccessItemMenu *self) {
     self->unkEB = 0;
     self->unkEA = 0;
     self->surfBuilderC4 = SurfBuilder_Create(0x40);
-    self->emptyC8 = Picture_AddEmpty(self->unk84);
+    self->emptyC8 = Picture_AddEmpty(self->successWindow);
     SurfBuilder_AddFromFile(self->surfBuilderC4, 0xEF5, 0x4000C704);
     Picture_SetData(self->emptyC8, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)self + 0xC4)), 1)));
     ((Obj1EBD04 *)self->emptyC8)->vf10(0);
@@ -819,8 +819,8 @@ extern "C" void SuccessItemMenu_BlinkDiscardChoice(u8 *arg0) {
 
 /* Builds the hidden message that tells what an item did. */
 extern "C" void SuccessItemMenu_BuildMessage(SuccessItemMenu *self) {
-    self->emptyA8 = Picture_AddEmpty(self->unk84);
-    self->textB0 = SuccessWindow_CreateText(self->unk84, 0x2E, 0x17, 0);
+    self->emptyA8 = Picture_AddEmpty(self->successWindow);
+    self->textB0 = SuccessWindow_CreateText(self->successWindow, 0x2E, 0x17, 0);
     ((u8 *)self)[0xEC] = 0;
     self->unkEE = 0x200;
     SuccessItemMenu_PlaceMessage((u8 *)self);

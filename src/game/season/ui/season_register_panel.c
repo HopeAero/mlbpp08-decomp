@@ -561,13 +561,13 @@ extern "C" void SeasonRegisterPanel_Build(void *self, void *a1, s32 a2) {
     Pane_SetClipping(((SeasonRegisterPanel *)self)->child2CCC, 1);
     ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&cellAt, 0xd2e, firstCell6C10D4);
     ((void (*)(void *, void *))Math_CopyVec4_F118)(((S6C10D4 *)self)->x2d00, &cellAt);
-    ((SeasonRegisterPanel *)self)->unk2D10 = (f32)SeasonLayout_GetMarkerWidth(0xd2e, firstCell6C10D4, nextColumn6C10D4);
-    ((SeasonRegisterPanel *)self)->unk2D14 = (f32)SeasonLayout_GetMarkerHeight(0xd2e, firstCell6C10D4, nextRow6C10D4);
+    ((SeasonRegisterPanel *)self)->markerWidth = (f32)SeasonLayout_GetMarkerWidth(0xd2e, firstCell6C10D4, nextColumn6C10D4);
+    ((SeasonRegisterPanel *)self)->markerHeight = (f32)SeasonLayout_GetMarkerHeight(0xd2e, firstCell6C10D4, nextRow6C10D4);
     Math_ClearRect(&window);
     window.x = ((S6C10D4 *)self)->x2d00[0];
     window.y = ((S6C10D4 *)self)->x2d00[1];
-    window.z = window.x + 3.0f * ((SeasonRegisterPanel *)self)->unk2D10;
-    window.w = window.y + 6.0f * ((SeasonRegisterPanel *)self)->unk2D14;
+    window.z = window.x + 3.0f * ((SeasonRegisterPanel *)self)->markerWidth;
+    window.w = window.y + 6.0f * ((SeasonRegisterPanel *)self)->markerHeight;
     Pane_SetRect(((SeasonRegisterPanel *)self)->child2CCC, &window);
     ((void (*)(void *, void *))Math_CopyVec4_F118)(((S6C10D4 *)self)->x2d30, ((S6C10D4 *)self)->x2d00);
     ((SeasonRegisterPanel *)self)->unk2D20 = window.z - window.x;
@@ -620,8 +620,8 @@ void SeasonRegisterPanel_MoveCard(void *arg0, f32 a, f32 b) {
     SeasonRegisterPanel *self = (SeasonRegisterPanel *)arg0;
     PlayerCard_GetNode(self->seasonPlayerCard);
     Pane_AddPosXY(a, b);
-    SlideGroup_Clear(self->unk2CD4);
-    SlideGroup_Add(self->unk2CD4, (void *)PlayerCard_GetNode(self->seasonPlayerCard));
+    SlideGroup_Clear(self->slideGroup);
+    SlideGroup_Add(self->slideGroup, (void *)PlayerCard_GetNode(self->seasonPlayerCard));
 }
 
 void SeasonRegisterPanel_CountPosition(void *, u8, int);
@@ -670,7 +670,7 @@ s32 SeasonRegisterPanel_IsSelectedMarked(u8 *arg0) {
 }
 
 s32 SeasonRegisterEntry_IsMarked(u8 *arg0) {
-    return ((SeasonRegisterEntry *)arg0)->unkEC;
+    return ((SeasonRegisterEntry *)arg0)->isMarked;
 }
 
 u32 SeasonRegisterPanel_GetSelected(u8 *arg0) {
@@ -795,14 +795,14 @@ extern "C" void SeasonRegisterPanel_StartPreviousPage(u8 *arg0) {
 
 void SeasonRegisterPanel_ShowCard(u8 *arg0) {
     s32 r = SeasonRegisterPanel_IsOnFreePlace(arg0) == 0;
-    SlideGroup_Start(((SeasonRegisterPanel *)arg0)->unk2CD4, (void *)(PlayerCard_GetNode(((SeasonRegisterPanel *)arg0)->seasonPlayerCard)), 1, 2, 0, 5);
+    SlideGroup_Start(((SeasonRegisterPanel *)arg0)->slideGroup, (void *)(PlayerCard_GetNode(((SeasonRegisterPanel *)arg0)->seasonPlayerCard)), 1, 2, 0, 5);
     SeasonRegisterPanel_SetCardVisible(arg0, r);
     SeasonRegisterPanel_RefreshCard(arg0);
 }
 
 void SeasonRegisterPanel_HideCard(u8 *arg0) {
     SeasonRegisterPanel *self = (SeasonRegisterPanel *)arg0;
-    SlideGroup_Start(self->unk2CD4, (void *)(PlayerCard_GetNode(self->seasonPlayerCard)), 2, 2, 0, 5);
+    SlideGroup_Start(self->slideGroup, (void *)(PlayerCard_GetNode(self->seasonPlayerCard)), 2, 2, 0, 5);
     self->unk2D5E |= 0x20;
 }
 

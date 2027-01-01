@@ -51,7 +51,7 @@ typedef struct SeasonDayMenu {
 /* Season Shop: 0x2BB0 bytes. */
 typedef struct SeasonShop {
     u8 pad0[0x2B98];
-    /* 2B98 */ void *unk2B98;
+    /* 2B98 */ void *seasonShopList;
     u8 pad2B9C[0x14];
 } SeasonShop;
 
@@ -63,7 +63,7 @@ typedef struct SeasonStartMenu {
     /* 2C14 */ s32 unk2C14;
     /* 2C18 */ void *unk2C18;
     u8 pad2C1C[0x8];
-    /* 2C24 */ void *unk2C24;
+    /* 2C24 */ void *helpBox;
     /* 2C28 */ void *unk2C28;
     /* 2C2C */ void *unk2C2C;
     /* 2C30 */ void *unk2C30;
@@ -1169,7 +1169,7 @@ extern "C" void SeasonShop_Build(SeasonShop *self) {
     SeasonValueDisplay_SetLabelAndPosition(((void *(*)(void *))SeasonShop_GetMoneyPanel)((u8 *)self + 0x2BA0), 0x9D8, t + 4, t[6]);
     n = Finance_GetMoney();
     SeasonValueDisplay_SetTargetValue(((void *(*)(void *))SeasonShop_GetMoneyPanel)((u8 *)self + 0x2BA0), n);
-    SeasonScreen_RegisterDisplayPicture((u8 *)self, self->unk2B98, 0);
+    SeasonScreen_RegisterDisplayPicture((u8 *)self, self->seasonShopList, 0);
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -1272,8 +1272,8 @@ void SeasonShop_Leave(u8 *arg0, s32 arg1) {
         p = Finance_GetMoney();
         SeasonShop_GetMoneyPanel((u8 *)self + 0x2BA0);
         Finance_AddExpense(8, p - SeasonValueDisplay_GetTargetValue());
-        SeasonShopList_SavePurchases(self->unk2B98);
-        if (SeasonShopList_HasPurchases((u8 *)(self->unk2B98)) != 0) {
+        SeasonShopList_SavePurchases(self->seasonShopList);
+        if (SeasonShopList_HasPurchases((u8 *)(self->seasonShopList)) != 0) {
             SeasonShop_Say((u8 *)self, 3);
         } else {
             SeasonShop_Say((u8 *)self, 2);
@@ -1958,7 +1958,7 @@ void SeasonStartMenu_DrawChoice(u8 *arg0, s32 arg1) {
     s32 idx = ListCursor_GetIndex((u8 *)self + 0x2BA8);
     SeasonLayout_GetPicturePosition(buf, 0x7C0, lbl_1_data_15B368[idx][0]);
     Pane_SetPos(self->unk2C18, buf);
-    HelpBox_SetText(self->unk2C24, Text_GetSeasonText(10, idx + arg1 * 2));
+    HelpBox_SetText(self->helpBox, Text_GetSeasonText(10, idx + arg1 * 2));
 }
 #pragma cplusplus on
 extern "C" void CursorFrame_SetHeight(void *, f32);

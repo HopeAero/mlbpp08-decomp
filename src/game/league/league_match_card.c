@@ -1218,7 +1218,7 @@ extern "C" void LeagueNumberInput_Open(u8* arg0) {
 }
 #pragma cplusplus reset
 void LeagueNumberInput_SetAnswer(void *arg0, s32 arg1) {
-    ((LeagueNumberInput *)arg0)->unk48 = arg1;
+    ((LeagueNumberInput *)arg0)->answer = arg1;
 }
 
 #pragma cplusplus on
@@ -1240,7 +1240,7 @@ extern "C" void LeagueNumberInput_Close(void* arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 s32 LeagueNumberInput_GetAnswer(void *arg0) {
-    return ((LeagueNumberInput *)arg0)->unk48;
+    return ((LeagueNumberInput *)arg0)->answer;
 }
 
 void LeagueNumberInput_SetValue(void* arg0, s32 arg1) {
@@ -1295,21 +1295,21 @@ void LeagueNumberInput_Build(LeagueNumberInput *self, void *arg1) {
     s32 i;
     void *p;
 
-    self->unk60 = p = Node_AddChild(arg1);
-    self->unk64 = p = NumberText_Create(p, 0, 0x10);
+    self->pane = p = Node_AddChild(arg1);
+    self->numberText = p = NumberText_Create(p, 0, 0x10);
     Pane_SetRoot(p, 0);
-    NumberText_SetAlign(self->unk64, 2);
+    NumberText_SetAlign(self->numberText, 2);
     for (i = 0; i < 2; i++) {
-        p = Screen_CreateButtonIcon(self->unk60, lbl_1_rodata_28070[i]);
+        p = Screen_CreateButtonIcon(self->pane, lbl_1_rodata_28070[i]);
         *(void **)((u8 *)self + i * 4 + 0x68) = p;
         Pane_SetRoot(p, 0);
     }
     Math_ClearVec4(size);
-    NumberText_GetDigitSize(self->unk64, &w, &h);
-    ButtonIcon_GetSize(self->unk68, size);
-    Pane_SetPosXY(self->unk68, 0.5f * -size[0], 0.5f * (f32)-h - size[1]);
-    ButtonIcon_GetSize(self->unk6C, size);
-    Pane_SetPosXY(self->unk6C, 0.5f * -size[0], 0.5f * (f32)h);
+    NumberText_GetDigitSize(self->numberText, &w, &h);
+    ButtonIcon_GetSize(self->buttonIcon68, size);
+    Pane_SetPosXY(self->buttonIcon68, 0.5f * -size[0], 0.5f * (f32)-h - size[1]);
+    ButtonIcon_GetSize(self->buttonIcon6C, size);
+    Pane_SetPosXY(self->buttonIcon6C, 0.5f * -size[0], 0.5f * (f32)h);
 }
 #pragma fp_contract reset
 void *LeagueOptionsMenu_NewForSetup(void *arg0) {

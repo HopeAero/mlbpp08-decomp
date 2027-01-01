@@ -33,8 +33,8 @@
 typedef struct ConfettiPanel {
     u8 pad0[0x17C];
     /* 17C */ void *unk17C;
-    /* 180 */ void *unk180;
-    /* 184 */ void *unk184;
+    /* 180 */ void *camera;
+    /* 184 */ void *paperEffect;
     /* 188 */ s32 unk188;
 } ConfettiPanel;
 
@@ -1223,11 +1223,11 @@ void ConfettiPanel_Build(ConfettiPanel *self) {
     if (q != 0) {
         q = ((void *(*)(void *))Camera_Create)(q);
     }
-    self->unk180 = q;
+    self->camera = q;
     Screen_AttachNode(q, self->unk17C);
-    Camera_SetMode(self->unk180, 3);
+    Camera_SetMode(self->camera, 3);
     q = Confetti_New((u8 *)self, self->unk17C, 0x32, rect);
-    self->unk184 = q;
+    self->paperEffect = q;
     PaperEffect_SetSettles(q, 0);
 }
 
@@ -1268,7 +1268,7 @@ void ConfettiPanel_StepEnter(s32 *arg0) {
 
 void ConfettiPanel_StartEnter(ConfettiPanel *self) {
     self->unk188 = 0x3C;
-    PaperEffect_ClearOnce(self->unk184);
+    PaperEffect_ClearOnce(self->paperEffect);
     *(Unk67F310_vec *)((u8 *)self + 0x170) = (*(Unk67F310_vec *)lbl_1_data_15DE44);
 }
 
@@ -1277,7 +1277,7 @@ void PaperEffect_ClearOnce(void *arg0) {
 }
 
 void ConfettiPanel_StartLeave(ConfettiPanel *self) {
-    PaperEffect_Stop(self->unk184);
+    PaperEffect_Stop(self->paperEffect);
     InsertPanel_SetStepDone(self, 1);
 }
 

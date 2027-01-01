@@ -32,12 +32,12 @@
 typedef struct InitialMenu {
     /* 0000 */ void *vtable;
     u8 pad4[0x2B4C];
-    /* 2B50 */ void *unk2B50;
+    /* 2B50 */ void *cursorFrame;
     /* 2B54 */ s32 unk2B54;
     /* 2B58 */ s32 unk2B58;
     u8 pad2B5C[0x6C];
     /* 2BC8 */ s32 unk2BC8;
-    /* 2BCC */ void *unk2BCC;
+    /* 2BCC */ void *teamPanel;
     u8 pad2BD0[0x130];
 } InitialMenu;
 /* not from their header: this file has another function of it with other types */
@@ -339,7 +339,7 @@ extern "C" void InitialMenu_TypeLetter(InitialMenu *self, s32 arg1) {
         InitialMenu_SetOnKeyboard(((VObj41298 *)self), 0);
     }
     v = *(u16 *)TextField_GetChars(fn_1_CA6FC(((VObj41298 *)self)));
-    TeamPanel_ShowInitial(self->unk2BCC, v);
+    TeamPanel_ShowInitial(self->teamPanel, v);
     if (KeyboardScreen_CompareText((u16 *)((u8 *)((VObj41298 *)self) + 0x2CF0), (u16 *)TextField_GetChars(fn_1_CA6FC(((VObj41298 *)self))), 1) != 0) {
         ((VObj41298 *)((u8 *)((VObj41298 *)self) + 0x2BF0))->v10(0);
     } else {
@@ -420,10 +420,10 @@ void InitialMenu_BuildParts(u8 *p) {
 /* Shows the name, initial and city the team has now. */
 void InitialMenu_Start(InitialMenu *self) {
     u8 *p = (u8 *)Arrange_GetEditedSlot() + 0x42;
-    TeamPanel_SetName(self->unk2BCC, p);
-    TeamPanel_SetInitial(self->unk2BCC, p[0x15]);
-    TeamPanel_SetInitialColor(self->unk2BCC, p[0x1C]);
-    TeamPanel_SetCity(self->unk2BCC, p[0x16]);
+    TeamPanel_SetName(self->teamPanel, p);
+    TeamPanel_SetInitial(self->teamPanel, p[0x15]);
+    TeamPanel_SetInitialColor(self->teamPanel, p[0x1C]);
+    TeamPanel_SetCity(self->teamPanel, p[0x16]);
     fn_1_E4000(fn_1_CA6FC(self), (u8 *)self + 0x2CF0);
     InitialMenu_SetOnKeyboard(self, 0);
     Keyboard_SetLetterSet(fn_1_CA6F4(self), 6);
@@ -457,7 +457,7 @@ extern "C" void InitialMenu_MoveHighlight(InitialMenu *self) {
     M2C_FIELD(self, VObj41F54 **, 0x2B50)->v10(1);
     n = ListCursor_GetIndex((u8 *)self + 0x2B5C);
     Pane_GetWorldPos(v, ((VObj41F54 *)((u8 *)self + 0x2BD0))->v14(n));
-    Pane_SetPosXY(self->unk2B50, v[0], v[1]);
+    Pane_SetPosXY(self->cursorFrame, v[0], v[1]);
     switch (n) {
     case 0:
         Keyboard_ShowCursors(fn_1_CA6F4(self), 1);
@@ -481,10 +481,10 @@ void InitialMenu_SetOnKeyboard(void *arg0, s32 arg1) {
     self->unk2BC8 = arg1;
     if (arg1 == 1) {
         Keyboard_ShowFrame(fn_1_CA6F4(self), 1);
-        CursorFrame_SetStill(self->unk2B50, 1);
+        CursorFrame_SetStill(self->cursorFrame, 1);
     } else if (arg1 == 0) {
         Keyboard_ShowFrame(fn_1_CA6F4(self), 0);
-        CursorFrame_SetStill(self->unk2B50, 0);
+        CursorFrame_SetStill(self->cursorFrame, 0);
     }
 }
 /* header of a sprite picture in memory */

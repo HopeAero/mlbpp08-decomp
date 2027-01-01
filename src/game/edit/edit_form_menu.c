@@ -33,7 +33,7 @@ typedef struct EditFormMenu {
     u8 pad4[0x2AC4];
     /* 2AC8 */ s32 unk2AC8;
     u8 pad2ACC[0x4];
-    /* 2AD0 */ void *unk2AD0;
+    /* 2AD0 */ void *shopItem;
     u8 pad2AD4[0xA44C];
 } EditFormMenu;
 
@@ -859,10 +859,10 @@ extern "C" void EditFormMenu_Update(void *arg0) {
     if (fn_1_1310C(arg0) == 7) {
         if (((EditFormMenu *)arg0)->unk2AC8 != 0) {
             if (*(s32 *)((u8 *)EditSession_Get() + 4) == 2) {
-                key = ShopItem_GetPitchingForm((s32)(((EditFormMenu *)arg0)->unk2AD0));
+                key = ShopItem_GetPitchingForm((s32)(((EditFormMenu *)arg0)->shopItem));
                 Player_SetPitchingForm((u8 *)EditSession_Get() + 0x24, key);
             } else {
-                key = ShopItem_GetBattingForm(((EditFormMenu *)arg0)->unk2AD0);
+                key = ShopItem_GetBattingForm(((EditFormMenu *)arg0)->shopItem);
                 Player_SetBattingForm((u8 *)EditSession_Get() + 0x24, key);
             }
         }

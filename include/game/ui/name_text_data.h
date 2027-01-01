@@ -22,8 +22,8 @@ typedef struct NameText {
     /* 18E */ s16 unk18E;
     /* 190 */ s32 unk190;
     /* 194 */ s32 unk194;
-    /* 198 */ s32 unk198;
-    /* 19C */ s32 unk19C;
+    /* 198 */ s32 width;
+    /* 19C */ s32 height;
     /* 1A0 */ u8 unk1A0;
     u8 pad1A1[0xF];
 } NameText;
