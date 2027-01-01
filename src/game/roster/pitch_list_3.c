@@ -1,5 +1,6 @@
 /* Functions from 0x00089F2C to 0x0008A290 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
@@ -97,9 +98,9 @@ extern "C" void *PitchSpeed_New(s32 arg0) {
     if (obj == 0) {
         return 0;
     }
-    *(void **)(obj + 4) = FileData_LoadTexture(0x78, 0x40000020);
-    *(void **)(obj + 8) = FileData_LoadTexture(0x78, 0x40004060);
-    *(void **)(obj + 0xC) = FileData_LoadPalette(0x78, 0x400060C0);
+    *(void **)(obj + 4) = FileData_LoadTexture(FILE_env_game, 0x40000020);
+    *(void **)(obj + 8) = FileData_LoadTexture(FILE_env_game, 0x40004060);
+    *(void **)(obj + 0xC) = FileData_LoadPalette(FILE_env_game, 0x400060C0);
     *(u8 **)(obj + 0x10) = (u8 *)Surf_Create(2, obj + 4, 1, obj + 0xC, 4);
     Screen_AttachNode(obj + 0x20, (void *)arg0);
     Picture_SetAutoPos(obj + 0x20, 0);

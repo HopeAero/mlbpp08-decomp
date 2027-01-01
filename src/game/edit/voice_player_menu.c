@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -506,7 +507,7 @@ void VoicePlayerMenu_Build(VoicePlayerMenu *self) {
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpButton(self, 0xF, 4);
     Screen_AddHelpButtonPicture(self, 4, 0);
-    Screen_AddHelpLabel(self, 5, 0xBD1, lbl_1_data_65D90);
+    Screen_AddHelpLabel(self, 5, FILE_env_voice, lbl_1_data_65D90);
     VoicePlayerMenu_BuildPanels(self);
     VoicePlayerMenu_DrawVoice(self);
     VoicePlayerMenu_RefreshCursor(self);
@@ -665,23 +666,23 @@ extern "C" void VoicePlayerMenu_BuildPanels(void *selfv) {
     u8 *self = (u8 *)selfv;
     V2_277B90 pos;
     Math_ClearVec4(&pos);
-    Layout_LoadPoint(&pos, 0xBD1, 0x400000B4);
+    Layout_LoadPoint(&pos, FILE_env_voice, 0x400000B4);
     PX(0x2BB0) = Screen_CreatePanel((void *)Screen_GetLayer(self, 5), 0);
     Pane_SetRoot(PX(0x2BB0), 0);
     OBX(0x2BB0)->vf3C(320.0f, 89.0f);
     Pane_SetPosXY(PX(0x2BB0), pos.x, pos.y);
     Panel_SetPalette(PX(0x2BB0), 3);
-    Layout_LoadPoint(&pos, 0xBD1, 0x400000B8);
+    Layout_LoadPoint(&pos, FILE_env_voice, 0x400000B8);
     PX(0x2BB4) = Screen_CreatePanel((void *)Screen_GetLayer(self, 5), 0);
     Pane_SetRoot(PX(0x2BB4), 0);
     OBX(0x2BB4)->vf3C(484.0f, 157.0f);
     Pane_SetPosXY(PX(0x2BB4), pos.x, pos.y);
-    Screen_AddPictureGroup(self, 0xBD1, 0x40000BBC, 0xC);
+    Screen_AddPictureGroup(self, FILE_env_voice, 0x40000BBC, 0xC);
     s32 ids[2] = { 0x40006D34, 0x40006CEC };
     s32 i;
     for (i = 0; i < 2; i++) {
         Screen_AttachNode(&((S277B90 *)self)->e[i], (void *)Screen_GetLayer(self, 0xC));
-        Picture_Load(&((S277B90 *)self)->e[i], 0xBD1, ids[i]);
+        Picture_Load(&((S277B90 *)self)->e[i], FILE_env_voice, ids[i]);
         Pane_SetPosXY(&((S277B90 *)self)->e[i], (f32)(i * 0x46 + 0x140), 15.0f);
         Pane_SetRoot(&((S277B90 *)self)->e[i], 0);
     }
@@ -697,19 +698,19 @@ extern "C" void VoicePlayerMenu_BuildPanels(void *selfv) {
     Pane_GetWorldPos((f32 *)&v20, self + *(s32 *)(self + 0x3404) * 0x100 + 0x3200);
     Math_CopyVec4_F118(&v30, &v20);
     Pane_SetPosXY(PX(0x31F0), v30.x, v30.y);
-    Screen_AddTitle(self, 0xBD1, 0x40006DF0);
-    Screen_AddPicture(self, 0xBD1, 0x40006EF4, 0xC);
-    Screen_AddPicture(self, 0xBD1, 0x40007184, 0xC);
+    Screen_AddTitle(self, FILE_env_voice, 0x40006DF0);
+    Screen_AddPicture(self, FILE_env_voice, 0x40006EF4, 0xC);
+    Screen_AddPicture(self, FILE_env_voice, 0x40007184, 0xC);
     Screen_AttachNode(self + 0x29B0, (void *)Screen_GetLayer(self, 0xC));
     Pane_SetRoot(self + 0x29B0, 0);
     ((O277B90 *)(self + 0x29B0))->vf10(0);
-    Layout_LoadPoint(&pos, 0xBD1, 0x400000EC);
+    Layout_LoadPoint(&pos, FILE_env_voice, 0x400000EC);
     PX(0x2BBC) = Label_Add((void *)Screen_GetLayer(self, 0xC), (void *)0x20, (void *)(u32)(u16)lbl_1_rodata_14CE8);
     Pane_SetRoot(PX(0x2BBC), 0);
     Pane_SetPosXY(PX(0x2BBC), pos.x, pos.y);
     OBX(0x2BBC)->vf10(0);
     VoicePlayerMenu_BuildOptions(self);
-    Layout_LoadPoint(&pos, 0xBD1, 0x400000F8);
+    Layout_LoadPoint(&pos, FILE_env_voice, 0x400000F8);
     PX(0x2BB8) = HelpBox_New((void *)Screen_GetLayer(self, 4), 0x100, 0x30);
     Pane_SetRoot(PX(0x2BB8), 0);
     Pane_SetPosXY(PX(0x2BB8), pos.x, pos.y);
@@ -738,10 +739,10 @@ extern "C" void VoicePlayerMenu_BuildOptions(u8 *self) {
     for (i = 0; i < 4; i++) {
         Screen_AttachNode(&((S277FB8 *)self)->e[i], (void *)Screen_GetLayer(self, 0xC));
         Pane_SetRoot(&((S277FB8 *)self)->e[i], 0);
-        Picture_Load(&((S277FB8 *)self)->e[i], 0xBD1, ids[i]);
+        Picture_Load(&((S277FB8 *)self)->e[i], FILE_env_voice, ids[i]);
     }
     ((VoicePlayerMenu *)self)->surfBuilder = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(((VoicePlayerMenu *)self)->surfBuilder, 0xBD1, 0x40000D98);
+    SurfBuilder_AddGroup(((VoicePlayerMenu *)self)->surfBuilder, FILE_env_voice, 0x40000D98);
     Screen_AttachNode(self + 0x2BD0, (void *)Screen_GetLayer(self, 0xC));
     Pane_SetRoot(self + 0x2BD0, 0);
     Picture_SetData(self + 0x2BD0, SurfBuilder_Build(((VoicePlayerMenu *)self)->surfBuilder, 1));
@@ -778,10 +779,10 @@ extern "C" void VoicePlayerMenu_DrawVoice(void *arg0) {
     type = Voice_GetNameList(id);
     if (type == 1) {
         ((VObj2777 *)((u8 *)arg0 + 0x29B0))->vf10(1);
-        Picture_Load((u8 *)arg0 + 0x29B0, 0xBD1, lbl_1_data_65D88);
+        Picture_Load((u8 *)arg0 + 0x29B0, FILE_env_voice, lbl_1_data_65D88);
     } else if (type == 2) {
         ((VObj2777 *)((u8 *)arg0 + 0x29B0))->vf10(1);
-        Picture_Load((u8 *)arg0 + 0x29B0, 0xBD1, lbl_1_data_65D8C);
+        Picture_Load((u8 *)arg0 + 0x29B0, FILE_env_voice, lbl_1_data_65D8C);
     }
     p = Voice_GetNameText(id);
     if (p != 0) {
@@ -1030,15 +1031,21 @@ void * Voice_GetNameText(s32 id_) {
     if (id == 0) return 0;
     if (((s32 (*)())Voice_IsListB)(id) != 0) {
         for (i = 0; i < 0x3CA; i++) {
-            if (id == ((u32 *)((s32 (*)())FileData_GetAddress)(0xC09, 0x4000FEB4))[i]) return (u16 *)((s32 (*)())FileData_GetAddress)(0xC09, 0x40010ED0) + (i * 16 - i);
+            if (id == ((u32 *)((s32 (*)())FileData_GetAddress)(FILE_env_voice_data,
+                0x4000FEB4))[i]) return (u16 *)((s32 (*)())FileData_GetAddress)(FILE_env_voice_data,
+                0x40010ED0) + (i * 16 - i);
         }
     } else if (Voice_IsListC(id) != 0) {
         for (i = 0; i < 0x3D; i++) {
-            if (id == ((u32 *)((s32 (*)())FileData_GetAddress)(0xC09, 0x40010DDC))[i]) return (u16 *)((s32 (*)())FileData_GetAddress)(0xC09, 0x4001807C) + (i * 16 - i);
+            if (id == ((u32 *)((s32 (*)())FileData_GetAddress)(FILE_env_voice_data,
+                0x40010DDC))[i]) return (u16 *)((s32 (*)())FileData_GetAddress)(FILE_env_voice_data,
+                0x4001807C) + (i * 16 - i);
         }
     }
     for (i = 0; i < 0x77B; i++) {
-        if (id == ((u32 *)((s32 (*)())FileData_GetAddress)(0xC09, 0x40000020))[i]) return (u16 *)((s32 (*)())FileData_GetAddress)(0xC09, 0x40001E0C) + (i * 16 - i);
+        if (id == ((u32 *)((s32 (*)())FileData_GetAddress)(FILE_env_voice_data,
+            0x40000020))[i]) return (u16 *)((s32 (*)())FileData_GetAddress)(FILE_env_voice_data,
+            0x40001E0C) + (i * 16 - i);
     }
     return 0;
 }
@@ -1054,19 +1061,19 @@ s32 Voice_GetNameList(s32 arg0) {
     }
     if (Voice_IsListB(arg0)) {
         for (i = 0; i < 0x3CA; i++) {
-            if ((u32)arg0 == ((u32 *)FileData_GetAddress(0xc09, 0x4000feb4))[i]) {
+            if ((u32)arg0 == ((u32 *)FileData_GetAddress(FILE_env_voice_data, 0x4000feb4))[i]) {
                 return 1;
             }
         }
     } else if (Voice_IsListC(arg0)) {
         for (i = 0; i < 0x3D; i++) {
-            if ((u32)arg0 == ((u32 *)FileData_GetAddress(0xc09, 0x40010ddc))[i]) {
+            if ((u32)arg0 == ((u32 *)FileData_GetAddress(FILE_env_voice_data, 0x40010ddc))[i]) {
                 return 1;
             }
         }
     }
     for (i = 0; i < 0x77B; i++) {
-        if ((u32)arg0 == ((u32 *)FileData_GetAddress(0xc09, 0x40000020))[i]) {
+        if ((u32)arg0 == ((u32 *)FileData_GetAddress(FILE_env_voice_data, 0x40000020))[i]) {
             return 2;
         }
     }
@@ -1078,12 +1085,12 @@ s32 Voice_IsSet(s32 arg0) {
 }
 
 s16 Voice_GetLetterStart(s32 arg0) {
-    s16 *p = (s16 *)FileData_GetAddress(0xc09, 0x4000fe80);
+    s16 *p = (s16 *)FileData_GetAddress(FILE_env_voice_data, 0x4000fe80);
     return p[arg0];
 }
 
 s32 Voice_GetPlayerNameKey(void *arg0) {
-    s32 *p = (s32 *)FileData_GetAddress(0xc09, 0x4000feb4);
+    s32 *p = (s32 *)FileData_GetAddress(FILE_env_voice_data, 0x4000feb4);
     return p[(s32)arg0];
 }
 
@@ -1093,18 +1100,18 @@ u32 Voice_CountPlayerNames(void) {
 }
 
 s32 Voice_GetPlayerNameText(s32 arg0) {
-    u16 *p = (u16 *)FileData_GetAddress(0xc09, 0x40010ed0);
+    u16 *p = (u16 *)FileData_GetAddress(FILE_env_voice_data, 0x40010ed0);
     s32 n = arg0 * 15;
     return (s32)(p + n);
 }
 
 s32 Voice_GetGeneralNameKey(void *arg0) {
-    s32 *p = (s32 *)FileData_GetAddress(0xc09, 0x40000020);
+    s32 *p = (s32 *)FileData_GetAddress(FILE_env_voice_data, 0x40000020);
     return p[(s32)arg0];
 }
 
 void *Voice_GetGeneralNameText(s32 arg0) {
-    u16 *p = (u16 *)FileData_GetAddress(0xc09, 0x40001e0c);
+    u16 *p = (u16 *)FileData_GetAddress(FILE_env_voice_data, 0x40001e0c);
     s32 n = arg0 * 15;
     return p + n;
 }

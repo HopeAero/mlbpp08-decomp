@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -478,15 +479,15 @@ s32 CardText_Allocate(TextSprite_4EE554 *self, s32 maxLetters, u16 colour) {
         return 0;
     }
     memset(self->paletteData, 0, 0x20);
-    self->imageData[0] = (s32)FileData_LoadTexture(0xBEC, 0x40000020);
-    self->paletteData[0] = (s32)FileData_LoadPalette(0xBEC, 0x40010080);
-    self->paletteData[1] = (s32)FileData_LoadPalette(0xBEC, 0x400100C0);
-    self->paletteData[2] = (s32)FileData_LoadPalette(0xBEC, 0x40010100);
-    self->paletteData[3] = (s32)FileData_LoadPalette(0xBEC, 0x40010240);
-    self->paletteData[4] = (s32)FileData_LoadPalette(0xBEC, 0x40010140);
-    self->paletteData[5] = (s32)FileData_LoadPalette(0xBEC, 0x40010180);
-    self->paletteData[6] = (s32)FileData_LoadPalette(0xBEC, 0x400101C0);
-    self->paletteData[7] = (s32)FileData_LoadPalette(0xBEC, 0x40010200);
+    self->imageData[0] = (s32)FileData_LoadTexture(FILE_env_player_card_common, 0x40000020);
+    self->paletteData[0] = (s32)FileData_LoadPalette(FILE_env_player_card_common, 0x40010080);
+    self->paletteData[1] = (s32)FileData_LoadPalette(FILE_env_player_card_common, 0x400100C0);
+    self->paletteData[2] = (s32)FileData_LoadPalette(FILE_env_player_card_common, 0x40010100);
+    self->paletteData[3] = (s32)FileData_LoadPalette(FILE_env_player_card_common, 0x40010240);
+    self->paletteData[4] = (s32)FileData_LoadPalette(FILE_env_player_card_common, 0x40010140);
+    self->paletteData[5] = (s32)FileData_LoadPalette(FILE_env_player_card_common, 0x40010180);
+    self->paletteData[6] = (s32)FileData_LoadPalette(FILE_env_player_card_common, 0x400101C0);
+    self->paletteData[7] = (s32)FileData_LoadPalette(FILE_env_player_card_common, 0x40010200);
     Text_LoadCommonColors((u8 *)self);
     if (self->letters != 0) {
         Memory_DeleteArray(self->letters);

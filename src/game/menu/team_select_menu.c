@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -84,16 +85,20 @@ typedef void (*MenuCallback)(void);
 
 extern s32 lbl_1_bss_25A10[];
 /* Packs this screen loads (0 ends each list). */
-const u32 lbl_1_rodata_4D468[10] = { 0xd6, 0x687, 0xbdd, 0x84, 0x49e, 0x219, 0x21a, 0x164, 0xbff, 0x0 };
+const u32 lbl_1_rodata_4D468[10] = { FILE_env_vs, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_teamname,
+    FILE_env_teamname43, FILE_env_arrange_teamflag, FILE_env_arrange_teamlogo, FILE_env_arrange_logo13,
+    FILE_PWM_light_desc, 0x0 };
 const u32 lbl_1_rodata_4D490[80] = {
-    0x83, 0x85, 0x87, 0x88, 0x89, 0x8a, 0x8b, 0x8c, 0x8d, 0x8e,
-    0x8f, 0x90, 0x91, 0x92, 0x93, 0x94, 0x95, 0x96, 0x97, 0x98,
-    0x99, 0x9a, 0x9b, 0x9c, 0x9d, 0x9e, 0x9f, 0xa0, 0xa1, 0xa2,
-    0xa3, 0xa4, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
-    0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
-    0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
-    0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
-    0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xda0, 0xda1, 0xda2, 0xda3
+    FILE_env_teamname01, FILE_env_teamname02, FILE_env_teamname03, FILE_env_teamname04, FILE_env_teamname05,
+    FILE_env_teamname06, FILE_env_teamname07, FILE_env_teamname08, FILE_env_teamname09, FILE_env_teamname10,
+    FILE_env_teamname11, FILE_env_teamname12, FILE_env_teamname13, FILE_env_teamname14, FILE_env_teamname15,
+    FILE_env_teamname16, FILE_env_teamname17, FILE_env_teamname18, FILE_env_teamname19, FILE_env_teamname20,
+    FILE_env_teamname21, FILE_env_teamname22, FILE_env_teamname23, FILE_env_teamname24, FILE_env_teamname25,
+    FILE_env_teamname26, FILE_env_teamname27, FILE_env_teamname28, FILE_env_teamname29, FILE_env_teamname30,
+    FILE_env_teamname31, FILE_env_teamname32, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
+    0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
+    0x0, 0x0, 0x0, 0x0, 0x0, 0x0, FILE_env_mii_teamname01, FILE_env_mii_teamname02, FILE_env_mii_teamname03,
+    FILE_env_mii_teamname04
 };
 /* Uniform lists by team (-1 ends each), then the tables that point at them. */
 s32 lbl_1_data_169748[4] = { 297, 298, -1, 0 };
@@ -1280,7 +1285,7 @@ void TeamSelectMenu_Build(Screen7606 *self) {
     Screen_AttachNode(arg0 + 0x5E50, arg0 + 0x5D50);
     Camera_SetLookAt(arg0 + 0x5E50, Math_SetVec4(eye.v, 0.0f, 0.0f, 640.0f), targetA = Math_SetVec4(target.v, 0.0f, 0.0f, -1.0f), upA = Math_SetVec4(up.v, 0.0f, 1.0f, 0.0f));
     Camera_SetFov(arg0 + 0x5E50, 0.6733497f);
-    pos = (s16 *)Layout_GetArea(0xD6, 0x40151ACC);
+    pos = (s16 *)Layout_GetArea(FILE_env_vs, 0x40151ACC);
     Math_SetRect(area.v, pos[0], pos[1], pos[2], pos[3]);
     area.v[0] = 1.25f * (pos[0] - 256.0f);
     area.v[1] = pos[1] - 224.0f;
@@ -1293,7 +1298,7 @@ void TeamSelectMenu_Build(Screen7606 *self) {
     Screen_AttachNode(arg0 + 0x6210, arg0 + 0x6110);
     Camera_SetLookAt(arg0 + 0x6210, Math_SetVec4(eye2.v, 0.0f, 10.0f, 100.0f), targetB = Math_SetVec4(target2.v, 0.0f, 10.0f, 0.0f), upB = Math_SetVec4(up2.v, 0.0f, 1.0f, 0.0f));
     Camera_SetFov(arg0 + 0x6210, 0.38397247f);
-    light = (f32 *)((u8 *)FileData_GetAddress(0xBFF, 0x40000020) + lbl_1_data_16A268[0] * 60);
+    light = (f32 *)((u8 *)FileData_GetAddress(FILE_PWM_light_desc, 0x40000020) + lbl_1_data_16A268[0] * 60);
     Screen_AttachNode(arg0 + 0x64D0, arg0 + 0x6110);
     Node_SetColor(arg0 + 0x64D0, Math_SetFourFloats(&colA, light[1], light[2], light[3], 1.0f));
     Screen_AttachNode(arg0 + 0x6510, arg0 + 0x6110);
@@ -1585,21 +1590,21 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
     }
 
     M2C_FIELD(arg0, void **, 0x3EF0) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0x3EF0), 0xD6, 0x40153524);
+    SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0x3EF0), FILE_env_vs, 0x40153524);
     Screen_AttachNode(arg0 + 0x3F00, (void *)Screen_GetLayer(arg0, 5));
     Pane_SetRoot(arg0 + 0x3F00, 0);
     Picture_SetData(arg0 + 0x3F00, SurfBuilder_Build(M2C_FIELD(arg0, void **, 0x3EF0), 1));
 
     M2C_FIELD(arg0, void **, 0x4000) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0x4000), 0xD6, 0x40152504);
+    SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0x4000), FILE_env_vs, 0x40152504);
     Screen_AttachNode(arg0 + 0x4010, (void *)Screen_GetLayer(arg0, 4));
     Pane_SetRoot(arg0 + 0x4010, 0);
     Picture_SetData(arg0 + 0x4010, SurfBuilder_Build(M2C_FIELD(arg0, void **, 0x4000), 1));
 
     Screen_AttachNode(arg0 + 0x4110, arg0 + 0x5D50);
     Node3D_SetY(arg0 + 0x4110, -55.0f);
-    tex = FileData_LoadTexture(0xD6, 0x40236C60);
-    pal = FileData_LoadPalette(0xD6, 0x40276EA0);
+    tex = FileData_LoadTexture(FILE_env_vs, 0x40236C60);
+    pal = FileData_LoadPalette(FILE_env_vs, 0x40276EA0);
     cornerA = *(C7606_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
     cornerB = *(C7606_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
     cornerC = *(C7606_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -1615,8 +1620,8 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
         void *pal;
         s32 i;
             C7606_Color dD, d2, dC, c2, dB, b2, dA, a2;
-        tex = FileData_LoadTexture(0xD6, 0x40287120);
-        pal = FileData_LoadPalette(0xD6, 0x40287760);
+        tex = FileData_LoadTexture(FILE_env_vs, 0x40287120);
+        pal = FileData_LoadPalette(FILE_env_vs, 0x40287760);
         for (i = 0; i < 30; i++) {
             f32 x, y;
             s32 n;
@@ -1641,9 +1646,9 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
         void *pals[2];
         s32 i;
         void *tex;
-        tex = FileData_LoadTexture(0xD6, 0x40287120);
-        pals[0] = FileData_LoadPalette(0xD6, 0x40287760);
-        pals[1] = FileData_LoadPalette(0xD6, 0x40287980);
+        tex = FileData_LoadTexture(FILE_env_vs, 0x40287120);
+        pals[0] = FileData_LoadPalette(FILE_env_vs, 0x40287760);
+        pals[1] = FileData_LoadPalette(FILE_env_vs, 0x40287980);
         for (i = 0; i < 2; i++) {
             C7606_Color d3, c3, b3, a3;
             f32 x, y;
@@ -1664,20 +1669,20 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
     }
 
     M2C_FIELD(arg0, void **, 0x4204) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0x4204), 0xD6, 0x4015346C);
-    SurfBuilder_AddFromFile(M2C_FIELD(arg0, void **, 0x4204), 0xD6, 0x401531A8);
-    SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0x4204), 0xD6, 0x40153348);
+    SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0x4204), FILE_env_vs, 0x4015346C);
+    SurfBuilder_AddFromFile(M2C_FIELD(arg0, void **, 0x4204), FILE_env_vs, 0x401531A8);
+    SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0x4204), FILE_env_vs, 0x40153348);
     Screen_AttachNode(arg0 + 0x4210, arg0 + 0x6610);
     Picture_SetData(arg0 + 0x4210, SurfBuilder_Build(M2C_FIELD(arg0, void **, 0x4204), 1));
     Node_SetAlphaTree(arg0 + 0x4210, 0.0f);
     if (arg0[0x2945] == 0) {
         if (gGameState[0xE] != 1) {
             M2C_FIELD(arg0, void **, 0x34A4) = SurfBuilder_Create(0x40);
-            SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0x34A4), 0xD6, 0x4015285C);
+            SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0x34A4), FILE_env_vs, 0x4015285C);
             Screen_AttachNode(arg0 + 0x34B0, arg0 + 0x5AB0);
             Pane_SetRoot(arg0 + 0x34B0, 0);
             Picture_SetData(arg0 + 0x34B0, SurfBuilder_Build(M2C_FIELD(arg0, void **, 0x34A4), 1));
-            pos = Layout_GetPlace(0xD6, 0x40151A38);
+            pos = Layout_GetPlace(FILE_env_vs, 0x40151A38);
             ((void (*)(void *, f32, f32))Pane_SetPosXY)(arg0 + 0x34B0, pos[0], pos[1]);
             count = 3;
             if (Input_GetControllerType(0) == 0)
@@ -1691,16 +1696,16 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
                 TeamGrid_SetCursorTag(M2C_FIELD(arg0, void **, 0x36B0), 0, 0);
                 TeamGrid_SetCursorTag(M2C_FIELD(arg0, void **, 0x36B0), 2, 1);
             }
-            pos = Layout_GetPlace(0xD6, 0x40151A3C);
+            pos = Layout_GetPlace(FILE_env_vs, 0x40151A3C);
             TeamGrid_SetPos(M2C_FIELD(arg0, void **, 0x36B0), pos[0], pos[1]);
             TeamGrid_Show(M2C_FIELD(arg0, void **, 0x36B0), 0);
         } else {
             M2C_FIELD(arg0, void **, 0x34A4) = SurfBuilder_Create(0x40);
-            SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0x34A4), 0xD6, 0x40152960);
+            SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0x34A4), FILE_env_vs, 0x40152960);
             Screen_AttachNode(arg0 + 0x34B0, arg0 + 0x5AB0);
             Pane_SetRoot(arg0 + 0x34B0, 0);
             Picture_SetData(arg0 + 0x34B0, SurfBuilder_Build(M2C_FIELD(arg0, void **, 0x34A4), 1));
-            pos = Layout_GetPlace(0xD6, 0x40151A40);
+            pos = Layout_GetPlace(FILE_env_vs, 0x40151A40);
             ((void (*)(void *, f32, f32))Pane_SetPosXY)(arg0 + 0x34B0, pos[0], pos[1]);
             count = 3;
             if (Input_GetControllerType(0) == 0)
@@ -1708,13 +1713,13 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
             M2C_FIELD(arg0, void **, 0x36B0) = TeamGrid_New(arg0, arg0 + 0x5AB0, count, 5, 4, M2C_FIELD(arg0, s32 *, 0x2954), 1, 1, -2.0f);
             fn_1_3EAEC(M2C_FIELD(arg0, void **, 0x36B0), 0);
             TeamGrid_SetCursorTag(M2C_FIELD(arg0, void **, 0x36B0), 0, 0);
-            pos = Layout_GetPlace(0xD6, 0x40151A44);
+            pos = Layout_GetPlace(FILE_env_vs, 0x40151A44);
             TeamGrid_SetPos(M2C_FIELD(arg0, void **, 0x36B0), pos[0], pos[1]);
             TeamGrid_Show(M2C_FIELD(arg0, void **, 0x36B0), 0);
             Screen_AttachNode(arg0 + 0x35B0, arg0 + 0x5AB0);
             Pane_SetRoot(arg0 + 0x35B0, 0);
             Picture_SetData(arg0 + 0x35B0, SurfBuilder_Build(M2C_FIELD(arg0, void **, 0x34A4), 1));
-            pos = Layout_GetPlace(0xD6, 0x40151A48);
+            pos = Layout_GetPlace(FILE_env_vs, 0x40151A48);
             ((void (*)(void *, f32, f32))Pane_SetPosXY)(arg0 + 0x35B0, pos[0], pos[1]);
             count = 3;
             if (Input_GetControllerType(0) == 0)
@@ -1722,15 +1727,15 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
             M2C_FIELD(arg0, void **, 0x36B4) = TeamGrid_New(arg0, arg0 + 0x5AB0, count, 5, 4, M2C_FIELD(arg0, s32 *, 0x2958), 0, 1, -2.0f);
             fn_1_3EAEC(M2C_FIELD(arg0, void **, 0x36B4), 0);
             TeamGrid_SetCursorTag(M2C_FIELD(arg0, void **, 0x36B4), 1, 0);
-            pos = Layout_GetPlace(0xD6, 0x40151A4C);
+            pos = Layout_GetPlace(FILE_env_vs, 0x40151A4C);
             TeamGrid_SetPos(M2C_FIELD(arg0, void **, 0x36B4), pos[0], pos[1]);
             TeamGrid_Show(M2C_FIELD(arg0, void **, 0x36B4), 0);
         }
     }
     for (i = 0; i < 2; i++) {
         self->res36B8[i] = SurfBuilder_Create(64);
-        SurfBuilder_AddGroupAtPlace(self->res36B8[i], 214, 0x40152960, 214, signBack76[i]);
-        SurfBuilder_AddGroupAtPlace(self->res36B8[i], 214, 0x401532DC, 214, signText76[i]);
+        SurfBuilder_AddGroupAtPlace(self->res36B8[i], FILE_env_vs, 0x40152960, FILE_env_vs, signBack76[i]);
+        SurfBuilder_AddGroupAtPlace(self->res36B8[i], FILE_env_vs, 0x401532DC, FILE_env_vs, signText76[i]);
         Screen_AttachNode((u8 *)&self->signA[i], arg0 + 0x5AB0);
         Pane_SetRoot((u8 *)&self->signA[i], 0);
         Picture_SetData((u8 *)&self->signA[i], SurfBuilder_Build(self->res36B8[i], 1));
@@ -1738,7 +1743,7 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
         self->anim38C0[i] = TeamLogo_CreateIn((u8 *)&self->signA[i]);
         Pane_SetRoot(self->anim38C0[i], 0);
         TeamLogo_SetKind(self->anim38C0[i], 2);
-        pos = Layout_GetPlace(214, lbl_1_data_16A240[i]);
+        pos = Layout_GetPlace(FILE_env_vs, lbl_1_data_16A240[i]);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(self->anim38C0[i], pos[0], pos[1]);
     }
     for (i = 0; i < 2; i++) {
@@ -1748,12 +1753,12 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
     for (i = 0; i < 2; i++) {
         Screen_AttachNode((u8 *)&self->signC[i], arg0 + 0x5AB0);
         Pane_SetRoot((u8 *)&self->signC[i], 0);
-        Picture_Load((u8 *)&self->signC[i], 214, (s32)statRes76[i]);
+        Picture_Load((u8 *)&self->signC[i], FILE_env_vs, (s32)statRes76[i]);
         V7606Obj_show((u8 *)&self->signC[i], 0);
         if (i == 0)
-            self->pal3CD0[i] = FileData_LoadPalette(214, 0x40236A20);
+            self->pal3CD0[i] = FileData_LoadPalette(FILE_env_vs, 0x40236A20);
         else
-            self->pal3CD0[i] = FileData_LoadPalette(214, 0x40236C40);
+            self->pal3CD0[i] = FileData_LoadPalette(FILE_env_vs, 0x40236C40);
         self->swap[i].count = 1;
         self->swap[i].pal = &self->pal3CD0[i];
         Screen_AttachNode((u8 *)&self->signD[i], arg0 + 0x5AB0);
@@ -1771,7 +1776,7 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
         self->res4390[i] = SurfBuilder_Create(64);
         ids = nameRes76[i];
         while (*ids) {
-            SurfBuilder_AddFromFile(self->res4390[i], 214, *(u32 *)ids);
+            SurfBuilder_AddFromFile(self->res4390[i], FILE_env_vs, *(u32 *)ids);
             ids++;
         }
         if (types[i] == 0) {
@@ -1782,9 +1787,9 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
                 id = 0x400AF1A8;
         }
         if (i == 0)
-            SurfBuilder_AddFromFileAtPlace(self->res4390[i], 0x647, id, 214, 0x40151A30);
+            SurfBuilder_AddFromFileAtPlace(self->res4390[i], FILE_env_menu_common, id, FILE_env_vs, 0x40151A30);
         else
-            SurfBuilder_AddFromFileAtPlace(self->res4390[i], 0x647, id, 214, 0x40151A34);
+            SurfBuilder_AddFromFileAtPlace(self->res4390[i], FILE_env_menu_common, id, FILE_env_vs, 0x40151A34);
         Attach7606Child((u8 *)&self->base[i], arg0, i);
         Pane_SetRoot((u8 *)&self->base[i], 0);
         Picture_SetData((u8 *)&self->base[i], SurfBuilder_Build(self->res4390[i], 1));
@@ -1801,18 +1806,18 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
         } else {
             TeamWordmark_SetTeam(self->logo[i], team);
         }
-        pos = Layout_GetPlace(214, logoPos76[i]);
+        pos = Layout_GetPlace(FILE_env_vs, logoPos76[i]);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(self->logo[i], pos[0], pos[1]);
         Attach7606Child((u8 *)&self->panel[i], arg0, i);
         Pane_SetRoot((u8 *)&self->panel[i], 0);
-        Picture_Load((u8 *)&self->panel[i], 214, 0x4015300C);
-        pos = Layout_GetPlace(214, statPos76[i]);
+        Picture_Load((u8 *)&self->panel[i], FILE_env_vs, 0x4015300C);
+        pos = Layout_GetPlace(FILE_env_vs, statPos76[i]);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)((u8 *)&self->panel[i], pos[0], pos[1]);
         V7606Obj_show((u8 *)&self->panel[i], 0);
-        pos = Layout_GetPlace(214, 0x40151AA8);
+        pos = Layout_GetPlace(FILE_env_vs, 0x40151AA8);
         x = pos[0];
         y = pos[1];
-        step = Layout_GetPlace(214, 0x40151AAC)[1] - y;
+        step = Layout_GetPlace(FILE_env_vs, 0x40151AAC)[1] - y;
         for (j = 0; j < 4; j++) {
             self->digit[i][j] = NumberText_Create((u8 *)&self->panel[i], 0, 16);
             Pane_SetRoot(self->digit[i][j], 0);
@@ -1829,15 +1834,15 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
         NumberText_SetValue(self->digit[i][3], (u16)Team_GetFieldingRank(self->team[i]), 1, 0);
         {
             f32 istep, iy, ix;
-            pos = Layout_GetPlace(214, 0x40151AB0);
+            pos = Layout_GetPlace(FILE_env_vs, 0x40151AB0);
             ix = pos[0];
             iy = pos[1];
-            istep = Layout_GetPlace(214, 0x40151AB4)[1] - iy;
+            istep = Layout_GetPlace(FILE_env_vs, 0x40151AB4)[1] - iy;
             for (j = 0; j < 4; j++) {
                 Screen_AttachNode((u8 *)&self->icon[i][j], (u8 *)&self->panel[i]);
                 Pane_SetRoot((u8 *)&self->icon[i][j], 0);
                 Picture_SetAutoPos((u8 *)&self->icon[i][j], 0);
-                Picture_Load((u8 *)&self->icon[i][j], 214, 0x40153054);
+                Picture_Load((u8 *)&self->icon[i][j], FILE_env_vs, 0x40153054);
                 {
                     f32 offset = istep * j;
                     ((void (*)(void *, f32, f32))Pane_SetPosXY)((u8 *)&self->icon[i][j], ix, iy + offset);
@@ -1846,33 +1851,33 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
         }
         Attach7606Child((u8 *)&self->w4FD0[i], arg0, i);
         Pane_SetRoot((u8 *)&self->w4FD0[i], 0);
-        Picture_Load((u8 *)&self->w4FD0[i], 214, 0x4015299C);
-        pos = Layout_GetPlace(214, readyPos76[i]);
+        Picture_Load((u8 *)&self->w4FD0[i], FILE_env_vs, 0x4015299C);
+        pos = Layout_GetPlace(FILE_env_vs, readyPos76[i]);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)((u8 *)&self->w4FD0[i], pos[0], pos[1]);
         V7606Obj_show((u8 *)&self->w4FD0[i], 0);
         Attach7606Child((u8 *)&self->w51D0[i], arg0, i);
         Pane_SetRoot((u8 *)&self->w51D0[i], 0);
         Picture_SetAutoPos((u8 *)&self->w51D0[i], 0);
-        pos = Layout_GetPlace(214, numberPos76[i]);
+        pos = Layout_GetPlace(FILE_env_vs, numberPos76[i]);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)((u8 *)&self->w51D0[i], pos[0], pos[1]);
         V7606Obj_show((u8 *)&self->w51D0[i], 0);
         self->w53D0[i] = Screen_CreateButtonIcon(i == 0 ? arg0 + 0x5B90 : arg0 + 0x5C70, 4);
         Pane_SetRoot(self->w53D0[i], 0);
-        pos = Layout_GetPlace(214, leftPos76[i]);
+        pos = Layout_GetPlace(FILE_env_vs, leftPos76[i]);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(self->w53D0[i], pos[0], pos[1]);
         V7606Obj_show(self->w53D0[i], 0);
         self->w53D8[i] = Screen_CreateButtonIcon(i == 0 ? arg0 + 0x5B90 : arg0 + 0x5C70, 5);
         Pane_SetRoot(self->w53D8[i], 0);
-        pos = Layout_GetPlace(214, rightPos76[i]);
+        pos = Layout_GetPlace(FILE_env_vs, rightPos76[i]);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(self->w53D8[i], pos[0], pos[1]);
         V7606Obj_show(self->w53D8[i], 0);
         Attach7606Child((u8 *)&self->w53F0[i], arg0, i);
         Pane_SetRoot((u8 *)&self->w53F0[i], 0);
         Picture_SetAutoPos((u8 *)&self->w53F0[i], 0);
         if (i == 0)
-            pos = Layout_GetPlace(214, 0x40151AC4);
+            pos = Layout_GetPlace(FILE_env_vs, 0x40151AC4);
         else
-            pos = Layout_GetPlace(214, 0x40151AC8);
+            pos = Layout_GetPlace(FILE_env_vs, 0x40151AC8);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)((u8 *)&self->w53F0[i], pos[0], pos[1]);
         V7606Obj_show((u8 *)&self->w53F0[i], 0);
     }
@@ -2057,20 +2062,20 @@ static inline void refuse762424(Screen7606 *self, s32 i, s32 own, s32 column, s3
     ((VDelObj75CB *)&self->w53F0[i])->vf10(1);
     if (TeamGrid_GetTeam(self->menu[own], column) == 0x4D || TeamGrid_GetTeam(self->menu[own], column) == 0x50) {
         if (state == 4) {
-            Picture_Load(&self->w53F0[i], 0xD6, (s32)lbl_1_data_16A290[2]);
+            Picture_Load(&self->w53F0[i], FILE_env_vs, (s32)lbl_1_data_16A290[2]);
         } else {
-            Picture_Load(&self->w53F0[i], 0xD6, (s32)lbl_1_data_16A290[0]);
+            Picture_Load(&self->w53F0[i], FILE_env_vs, (s32)lbl_1_data_16A290[0]);
         }
     } else if (TeamGrid_GetTeam(self->menu[own], column) == 0x4E && state == 5) {
-        Picture_Load(&self->w53F0[i], 0xD6, (s32)lbl_1_data_16A290[4]);
+        Picture_Load(&self->w53F0[i], FILE_env_vs, (s32)lbl_1_data_16A290[4]);
     } else if (TeamGrid_GetTeam(self->menu[own], column) == 0x4F && state == 5) {
-        Picture_Load(&self->w53F0[i], 0xD6, (s32)lbl_1_data_16A290[5]);
+        Picture_Load(&self->w53F0[i], FILE_env_vs, (s32)lbl_1_data_16A290[5]);
     } else if (state == 5) {
-        Picture_Load(&self->w53F0[i], 0xD6, (s32)lbl_1_data_16A290[1]);
+        Picture_Load(&self->w53F0[i], FILE_env_vs, (s32)lbl_1_data_16A290[1]);
     } else if (state == 4) {
-        Picture_Load(&self->w53F0[i], 0xD6, (s32)lbl_1_data_16A290[3]);
+        Picture_Load(&self->w53F0[i], FILE_env_vs, (s32)lbl_1_data_16A290[3]);
     } else {
-        Picture_Load(&self->w53F0[i], 0xD6, (s32)lbl_1_data_16A290[0]);
+        Picture_Load(&self->w53F0[i], FILE_env_vs, (s32)lbl_1_data_16A290[0]);
     }
     MiiTeams_ResetSide(MiiTeams_GetBuilder(), i);
 }
@@ -2303,18 +2308,18 @@ extern "C" void TeamSelectMenu_Update(Screen7606 *self) {
                 switch (rank) {
                 case 1:
                 case 21:
-                    Picture_Load(&self->icon[side][j], 0xD6, 0x4015309C);
+                    Picture_Load(&self->icon[side][j], FILE_env_vs, 0x4015309C);
                     break;
                 case 2:
                 case 22:
-                    Picture_Load(&self->icon[side][j], 0xD6, 0x401530E4);
+                    Picture_Load(&self->icon[side][j], FILE_env_vs, 0x401530E4);
                     break;
                 case 3:
                 case 23:
-                    Picture_Load(&self->icon[side][j], 0xD6, 0x4015312C);
+                    Picture_Load(&self->icon[side][j], FILE_env_vs, 0x4015312C);
                     break;
                 default:
-                    Picture_Load(&self->icon[side][j], 0xD6, 0x40153054);
+                    Picture_Load(&self->icon[side][j], FILE_env_vs, 0x40153054);
                     break;
                 }
             }
@@ -2956,7 +2961,7 @@ void TeamSelectMenu_DrawUniformName(u8 *arg0, s32 side, u32 team, u16 number) {
     Screen7606 *self = (Screen7606 *)arg0;
     if (!(team >= 0x4D && team <= 0x50)) {
         u16 entry = self->rows[team][number];
-        Picture_Load(&self->w51D0[side], 0xD6, (s32)lbl_1_data_169D20[team][entry]);
+        Picture_Load(&self->w51D0[side], FILE_env_vs, (s32)lbl_1_data_169D20[team][entry]);
     }
 }
 #pragma pop
@@ -2967,34 +2972,34 @@ void TeamSelectMenu_DrawHomeSigns(Screen7606 *self, s32 visitor) {
     for (i = 0; i < 2; i++) {
         if (i == 0) {
             if (visitor == 0) {
-                Picture_Load(&self->signB[i], 0xD6, 0x40152DE4);
-                pos = Layout_GetPlace(0xD6, 0x40151A80);
+                Picture_Load(&self->signB[i], FILE_env_vs, 0x40152DE4);
+                pos = Layout_GetPlace(FILE_env_vs, 0x40151A80);
                 ((void (*)(void *, f32, f32))Pane_SetPosXY)(&self->signB[i], pos[0], pos[1]);
-                Picture_Load(&self->signD[i], 0xD6, 0x40152E9C);
-                pos = Layout_GetPlace(0xD6, 0x40151A84);
+                Picture_Load(&self->signD[i], FILE_env_vs, 0x40152E9C);
+                pos = Layout_GetPlace(FILE_env_vs, 0x40151A84);
                 ((void (*)(void *, f32, f32))Pane_SetPosXY)(&self->signD[i], pos[0], pos[1]);
             } else {
-                Picture_Load(&self->signB[i], 0xD6, 0x40152E2C);
-                pos = Layout_GetPlace(0xD6, 0x40151A88);
+                Picture_Load(&self->signB[i], FILE_env_vs, 0x40152E2C);
+                pos = Layout_GetPlace(FILE_env_vs, 0x40151A88);
                 ((void (*)(void *, f32, f32))Pane_SetPosXY)(&self->signB[i], pos[0], pos[1]);
-                Picture_Load(&self->signD[i], 0xD6, 0x40152EE4);
-                pos = Layout_GetPlace(0xD6, 0x40151A8C);
+                Picture_Load(&self->signD[i], FILE_env_vs, 0x40152EE4);
+                pos = Layout_GetPlace(FILE_env_vs, 0x40151A8C);
                 ((void (*)(void *, f32, f32))Pane_SetPosXY)(&self->signD[i], pos[0], pos[1]);
             }
         } else {
             if (visitor == 0) {
-                Picture_Load(&self->signB[i], 0xD6, 0x40152E2C);
-                pos = Layout_GetPlace(0xD6, 0x40151A98);
+                Picture_Load(&self->signB[i], FILE_env_vs, 0x40152E2C);
+                pos = Layout_GetPlace(FILE_env_vs, 0x40151A98);
                 ((void (*)(void *, f32, f32))Pane_SetPosXY)(&self->signB[i], pos[0], pos[1]);
-                Picture_Load(&self->signD[i], 0xD6, 0x40152EE4);
-                pos = Layout_GetPlace(0xD6, 0x40151A9C);
+                Picture_Load(&self->signD[i], FILE_env_vs, 0x40152EE4);
+                pos = Layout_GetPlace(FILE_env_vs, 0x40151A9C);
                 ((void (*)(void *, f32, f32))Pane_SetPosXY)(&self->signD[i], pos[0], pos[1]);
             } else {
-                Picture_Load(&self->signB[i], 0xD6, 0x40152DE4);
-                pos = Layout_GetPlace(0xD6, 0x40151A90);
+                Picture_Load(&self->signB[i], FILE_env_vs, 0x40152DE4);
+                pos = Layout_GetPlace(FILE_env_vs, 0x40151A90);
                 ((void (*)(void *, f32, f32))Pane_SetPosXY)(&self->signB[i], pos[0], pos[1]);
-                Picture_Load(&self->signD[i], 0xD6, 0x40152E9C);
-                pos = Layout_GetPlace(0xD6, 0x40151A94);
+                Picture_Load(&self->signD[i], FILE_env_vs, 0x40152E9C);
+                pos = Layout_GetPlace(FILE_env_vs, 0x40151A94);
                 ((void (*)(void *, f32, f32))Pane_SetPosXY)(&self->signD[i], pos[0], pos[1]);
             }
         }
@@ -3113,7 +3118,7 @@ extern "C" void TeamSelectMenu_ShowMatchup(Screen7606 *self) {
         ((VDelObj75CB *)self->logo[i])->vf10(1);
         ((VDelObj75CB *)&self->panel[i])->vf10(0);
         TeamSelectMenu_ShowUniformRow((char *)self, i, 0, 1);
-        pos = Layout_GetPlace(0xD6, lbl_1_data_16A240[i]);
+        pos = Layout_GetPlace(FILE_env_vs, lbl_1_data_16A240[i]);
         if (TeamLogo_HasBigMark(self->anim38C0[i]) != 0) {
             ((void (*)(void *, f32, f32))Pane_SetPosXY)(self->anim38C0[i], 5.0f + pos[0], pos[1]);
         } else {
@@ -3333,12 +3338,12 @@ void TeamSelectMenu_UpdateMap(Screen7606 *self) {
         }
     }
     if (((f32 (*)(void *))Quad_GetScaleX)(self->w4200) >= 1.0f) {
-        TexQuad_LoadImage(self->w4200, 0xD6, 0x40236C60);
-        TexQuad_LoadPalette(self->w4200, 0xD6, 0x40276EA0);
+        TexQuad_LoadImage(self->w4200, FILE_env_vs, 0x40236C60);
+        TexQuad_LoadPalette(self->w4200, FILE_env_vs, 0x40276EA0);
         TexQuad_SetTexelRect(self->w4200, 0, 0, 0x200, 0x200);
     } else {
-        TexQuad_LoadImage(self->w4200, 0xD6, 0x40276EC0);
-        TexQuad_LoadPalette(self->w4200, 0xD6, 0x40287100);
+        TexQuad_LoadImage(self->w4200, FILE_env_vs, 0x40276EC0);
+        TexQuad_LoadPalette(self->w4200, FILE_env_vs, 0x40287100);
         TexQuad_SetTexelRect(self->w4200, 0, 0, 0x100, 0x100);
     }
     scale = ((f32 (*)(void *))Quad_GetScaleX)(self->w4200) > 1.0f ? 1.0f : ((f32 (*)(void *))Quad_GetScaleX)(self->w4200);

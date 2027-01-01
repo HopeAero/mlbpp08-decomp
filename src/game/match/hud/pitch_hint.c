@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/hud/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -546,8 +547,8 @@ extern "C" void PitchHint_Build(void *arg0, void *arg1) {
 
     Screen_AttachNode(self + 0x50, (void *)arg1);
     Pane_SetPosXY(self + 0x50, 230.0f, 100.0f);
-    *(void **)(self + 0x13C) = FileData_LoadTexture(0xD01, 0x400045A0);
-    *(void **)(self + 0x140) = FileData_LoadPalette(0xD01, 0x40004E00);
+    *(void **)(self + 0x13C) = FileData_LoadTexture(FILE_env_thought_reading, 0x400045A0);
+    *(void **)(self + 0x140) = FileData_LoadPalette(FILE_env_thought_reading, 0x40004E00);
     *(void **)(self + 0x144) = Surf_Create(1, (void **)(self + 0x13C), 1, (void **)(self + 0x140), 3);
     for (i = 0; i < 3; i++) {
         Surf_SetQuad(*(void **)(self + 0x144), i, 0, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -564,19 +565,19 @@ extern "C" void PitchHint_Build(void *arg0, void *arg1) {
     Pane_SetRoot(self + 0x250, 0);
     Screen_AttachNode(self + 0x330, (void *)(self + 0x250));
     Pane_SetRoot(self + 0x330, 0);
-    Picture_Load(self + 0x330, 0xD01, 0x4000048C);
+    Picture_Load(self + 0x330, FILE_env_thought_reading, 0x4000048C);
     Pane_SetPosXY(self + 0x330, -12.0f, -12.0f);
     ((ObjC6084 *)self)->leftIcon.vf10(0);
     Screen_AttachNode(self + 0x430, (void *)(self + 0x50));
     Pane_SetRoot(self + 0x430, 0);
     Screen_AttachNode(self + 0x510, (void *)(self + 0x430));
     Pane_SetRoot(self + 0x510, 0);
-    Picture_Load(self + 0x510, 0xD01, 0x400004D4);
+    Picture_Load(self + 0x510, FILE_env_thought_reading, 0x400004D4);
     Pane_SetPosXY(self + 0x510, -12.0f, -12.0f);
     ((ObjC6084 *)self)->rightIcon.vf10(0);
-    *(void **)(self + 0x130) = FileData_LoadTexture(0xD01, 0x40004E60);
-    *(void **)(self + 0x134) = FileData_LoadTexture(0xD01, 0x40000540);
-    *(void **)(self + 0x138) = FileData_LoadPalette(0xD01, 0x40004E40);
+    *(void **)(self + 0x130) = FileData_LoadTexture(FILE_env_thought_reading, 0x40004E60);
+    *(void **)(self + 0x134) = FileData_LoadTexture(FILE_env_thought_reading, 0x40000540);
+    *(void **)(self + 0x138) = FileData_LoadPalette(FILE_env_thought_reading, 0x40004E40);
     *(void **)(self + 0x610) = Surf_Create(2, (void **)(self + 0x130), 1, (void **)(self + 0x138), 0x20);
     Screen_AttachNode(self + 0x620, (void *)(self + 0x50));
     Pane_SetRoot(self + 0x620, 0);

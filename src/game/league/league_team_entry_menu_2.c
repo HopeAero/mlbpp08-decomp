@@ -1,5 +1,6 @@
 /* Functions from 0x003AE400 to 0x003B31E8 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/league/types.h"
 #include "engine/sound/sound.h"
@@ -1091,7 +1092,8 @@ extern void Pane_Update(void *);
 extern void Pane_Draw(void *);
 extern void Pane_UpdateMatrix(void *);
 extern void Picture_GetLocalRect(void);
-const s32 lbl_1_rodata_28730[7] = { 31, 1671, 3037, 2373, 2381, 537, 0 };
+const s32 lbl_1_rodata_28730[7] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_league_com,
+    FILE_league_teamentry, FILE_env_arrange_teamflag, 0 };
 
 void LeagueTeamEntryMenu_BuildCursor(void *arg0) {
     void *p = CursorFrame_New((void *)Screen_GetLayer((void *)arg0, 0xC), 0);
@@ -1109,7 +1111,7 @@ extern "C" void LeagueTeamEntryMenu_PlaceCursor(void *arg0) {
     switch (LeagueTeamEntryMenu_GetFocus(arg0)) {
     case 0:
         flag = 1;
-        SeasonLayout_GetPicturePosition(&buf, 0x94D, lbl_1_data_12CE9C);
+        SeasonLayout_GetPicturePosition(&buf, FILE_league_teamentry, lbl_1_data_12CE9C);
         Pane_SetPos(((LeagueTeamEntryMenu *)arg0)->unk2BC0, &buf);
         break;
     case 1:
@@ -1148,12 +1150,12 @@ void LeagueTeamEntryMenu_BuildTitle(void *arg0) {
     u32 *d = &lbl_1_data_12CE88;
     f32 v[4] __attribute__((aligned(16)));
     void *b = (void *)Screen_GetLayer((void *)arg0, 0xC);
-    SeasonLayout_GetPicturePosition(v, 0x94D, d[5]);
-    Screen_AddTitle(arg0, 0x94D, d[2]);
-    ((LeagueTeamEntryMenu *)arg0)->picture2BC4 = Picture_AddFromFile(b, 0x945, d[3], 0);
+    SeasonLayout_GetPicturePosition(v, FILE_league_teamentry, d[5]);
+    Screen_AddTitle(arg0, FILE_league_teamentry, d[2]);
+    ((LeagueTeamEntryMenu *)arg0)->picture2BC4 = Picture_AddFromFile(b, FILE_league_com, d[3], 0);
     Pane_SetRoot(((LeagueTeamEntryMenu *)arg0)->picture2BC4, 0);
     Pane_SetPos(((LeagueTeamEntryMenu *)arg0)->picture2BC4, v);
-    ((LeagueTeamEntryMenu *)arg0)->picture2BC8 = Picture_AddFromFile(b, 0x945, d[4], 0);
+    ((LeagueTeamEntryMenu *)arg0)->picture2BC8 = Picture_AddFromFile(b, FILE_league_com, d[4], 0);
     Pane_SetRoot(((LeagueTeamEntryMenu *)arg0)->picture2BC8, 0);
     Pane_SetPos(((LeagueTeamEntryMenu *)arg0)->picture2BC8, v);
 }
@@ -1162,7 +1164,7 @@ void LeagueTeamEntryMenu_BuildCards(void *arg0) {
     u8 v[16] __attribute__((aligned(16)));
     ((LeagueTeamEntryMenu *)arg0)->leagueTeamCards = LeagueTeamCards_New((void *)Screen_GetLayer((void *)arg0, 0xC), 1);
     Pane_SetRoot(((LeagueTeamEntryMenu *)arg0)->leagueTeamCards, 0);
-    SeasonLayout_GetPicturePosition(v, 0x94D, lbl_1_data_12CE88);
+    SeasonLayout_GetPicturePosition(v, FILE_league_teamentry, lbl_1_data_12CE88);
     Pane_SetPos(((LeagueTeamEntryMenu *)arg0)->leagueTeamCards, v);
     LeagueTeamCards_ShowCursor(((LeagueTeamEntryMenu *)arg0)->leagueTeamCards, 0);
     LeagueTeamCards_SetCursorStill((u8 *)((LeagueTeamEntryMenu *)arg0)->leagueTeamCards, 1);
@@ -1242,7 +1244,7 @@ void LeagueTeamEntryMenu_BuildGrid(void *arg0) {
     ((LeagueTeamEntryMenu *)arg0)->unk2BD4 = p;
     fn_1_3EAEC(p, 0);
     TeamGrid_SetCursorTag(((LeagueTeamEntryMenu *)arg0)->unk2BD4, 3, 0);
-    SeasonLayout_GetPicturePosition(&v[0], 0x94D, lbl_1_data_12CE8C);
+    SeasonLayout_GetPicturePosition(&v[0], FILE_league_teamentry, lbl_1_data_12CE8C);
     v[1] = v[0];
     ((s32 (*)(void *, V3B0594 *))TeamGrid_SetPosition)(((LeagueTeamEntryMenu *)arg0)->unk2BD4, &v[1]);
 }
@@ -1401,7 +1403,7 @@ extern "C" void LeagueTeamCard_Build(void *arg0, s32 arg1) {
 extern u32 lbl_1_data_12CFC4;
 extern u32 lbl_1_data_12CFAC[3];
 void LeagueTeamCard_BuildNumber(u8 *arg0, s32 arg1) {
-    ((LeagueTeamCard *)arg0)->picture108 = Picture_AddFromFile(arg0, 0x945, lbl_1_data_12CF90[arg1], lbl_1_data_12CFA8);
+    ((LeagueTeamCard *)arg0)->picture108 = Picture_AddFromFile(arg0, FILE_league_com, lbl_1_data_12CF90[arg1], lbl_1_data_12CFA8);
     Pane_SetRoot(((LeagueTeamCard *)arg0)->picture108, 0);
 }
 
@@ -1412,11 +1414,11 @@ void LeagueTeamCard_BuildLogo(void *arg0, s32 arg1) {
     Math_ClearVec4(buf);
     ((LeagueTeamCard *)arg0)->seasonTeamCell = SeasonTeamCell_New(arg0, 2, 0);
     Pane_SetRoot(((LeagueTeamCard *)arg0)->seasonTeamCell, 0);
-    ((LeagueTeamCard *)arg0)->pictureFC = Picture_AddFromFile(arg0, 0x945, lbl_1_data_12CFC4, 0);
+    ((LeagueTeamCard *)arg0)->pictureFC = Picture_AddFromFile(arg0, FILE_league_com, lbl_1_data_12CFC4, 0);
     Pane_SetRoot(((LeagueTeamCard *)arg0)->pictureFC, 0);
     v = lbl_1_data_12CFAC[arg1];
     if (v != 0) {
-        Layout_LoadPoint(buf, 0x945, v);
+        Layout_LoadPoint(buf, FILE_league_com, v);
         Pane_SetPos(((LeagueTeamCard *)arg0)->seasonTeamCell, buf);
         Pane_SetPos(((LeagueTeamCard *)arg0)->pictureFC, buf);
     }
@@ -1430,11 +1432,11 @@ void LeagueTeamCard_BuildName(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 v;
     ((LeagueTeamCard *)arg0)->leagueTeamNamePlate = LeagueTeamNamePlate_New(arg0, arg1, arg2, 0);
     Pane_SetRoot(((LeagueTeamCard *)arg0)->leagueTeamNamePlate, 0);
-    ((LeagueTeamCard *)arg0)->picture104 = Picture_AddFromFile(arg0, 0x945, lbl_1_data_12CFC8, 0);
+    ((LeagueTeamCard *)arg0)->picture104 = Picture_AddFromFile(arg0, FILE_league_com, lbl_1_data_12CFC8, 0);
     Pane_SetRoot(((LeagueTeamCard *)arg0)->picture104, 0);
     v = lbl_1_data_12CFB8[arg3];
     if (v != 0) {
-        SeasonLayout_GetPicturePosition(buf, 0x945, v);
+        SeasonLayout_GetPicturePosition(buf, FILE_league_com, v);
         Pane_SetPos(((LeagueTeamCard *)arg0)->leagueTeamNamePlate, buf);
         Pane_SetPos(((LeagueTeamCard *)arg0)->picture104, buf);
     }

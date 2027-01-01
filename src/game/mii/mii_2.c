@@ -729,8 +729,8 @@ void fn_1_DA864(void *arg0, void *arg1) {
 }
 
 /* Asks for one more file for the present screen. */
-void Scene_AddFile(void *arg0, s32 arg1) {
-    FileSet_Add(M2C_FIELD(arg0, s32 *, 0x440), arg1);
+void Scene_AddFile(void *arg0, s32 file) {
+    FileSet_Add(M2C_FIELD(arg0, s32 *, 0x440), file);
 }
 
 void fn_1_DA874(void *arg0) {
@@ -738,7 +738,7 @@ void fn_1_DA874(void *arg0) {
 }
 
 extern void FileSet_Free(s32);
-void fn_1_DA87C(void *arg0, s32 arg1) {
+void fn_1_DA87C(void *arg0, s32 file) {
     FileSet_Free(M2C_FIELD(arg0, s32 *, 0x440));
 }
 
@@ -753,8 +753,8 @@ void Scene_AreFilesLoaded(void *arg0) {
 }
 
 /* Tells if a file is already in memory. */
-void Scene_IsFileLoaded(void *arg0, u32 arg1) {
-    FileLoader_IsLoaded(Engine_GetFiles(), arg1);
+void Scene_IsFileLoaded(void *arg0, u32 file) {
+    FileLoader_IsLoaded(Engine_GetFiles(), file);
 }
 
 void fn_1_DA8C8(void *arg0) {

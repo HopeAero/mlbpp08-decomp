@@ -1,5 +1,6 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -235,33 +236,33 @@ extern "C" void ReleaseList_Build(S6C3A14 *self, void *arg) {
     F6C3A14 pos;
     Math_ClearVec4(&pos);
     StatsListDisplay_Create(&o);
-    Layout_LoadPoint(&pos, 0xc1f, 0x400206D0);
+    Layout_LoadPoint(&pos, FILE_season_release, 0x400206D0);
     o.m0 = 3;
     o.m4 = 6;
     o.m8 = 0x2c;
     o.mC = 0xa;
     V6C3A14 a;
-    ((void (*)(void *, void *, s32, s32))SeasonLayout_GetIntegerBounds)(&a, (void *)0xc1f, 0x400206A0, 0x400206BC);
+    ((void (*)(void *, void *, s32, s32))SeasonLayout_GetIntegerBounds)(&a, (void *)FILE_season_release, 0x400206A0, 0x400206BC);
     o.m254 = Rect_GetHeight(&a);
     V6C3A14 b;
-    ((void (*)(void *, void *, s32, s32))SeasonLayout_GetIntegerBounds)(&b, (void *)0xc1f, 0x400206BC, 0x400206C0);
+    ((void (*)(void *, void *, s32, s32))SeasonLayout_GetIntegerBounds)(&b, (void *)FILE_season_release, 0x400206BC, 0x400206C0);
     o.m250 = Rect_GetHeight(&b);
     o.m25C = 2;
     for (i = 0; i < 6; i++) {
         V6C3A14 c;
-        ((void (*)(void *, void *, s32, s32))SeasonLayout_GetIntegerBounds)(&c, (void *)0xc1f, r_6C3A14[i], r_6C3A14[i + 1]);
+        ((void (*)(void *, void *, s32, s32))SeasonLayout_GetIntegerBounds)(&c, (void *)FILE_season_release, r_6C3A14[i], r_6C3A14[i + 1]);
         f32 x = (f32)Rect_GetWidth(&c);
         ColumnWidthList_Add(o.m10, &x);
     }
     V6C3A14 d;
-    ((void (*)(void *, void *, s32, s32))SeasonLayout_GetIntegerBounds)(&d, (void *)0xc1f, 0x400206D0, 0x400206D4);
+    ((void (*)(void *, void *, s32, s32))SeasonLayout_GetIntegerBounds)(&d, (void *)FILE_season_release, 0x400206D0, 0x400206D4);
     o.m258 = Rect_GetHeight(&d);
     Math_CopyVec4_F118(&o.m260, &pos);
     TabbedRowList_SetDisplay(self, &o);
     TabbedRowList_BuildRows(self, arg);
     self->mEC8 = Window_New(TabbedRowList_GetPanel(self));
     Pane_SetRoot(self->mEC8, 0);
-    Window_AddPictureArray(self->mEC8, 0xc1f, lbl_1_data_162210, 6, 0, 0);
+    Window_AddPictureArray(self->mEC8, FILE_season_release, lbl_1_data_162210, 6, 0, 0);
     for (n = 0; n < 10; n++) {
         R6C3A14 *row;
         p = TabbedRowList_GetRow(self, n);
@@ -269,39 +270,39 @@ extern "C" void ReleaseList_Build(S6C3A14 *self, void *arg) {
         self->mEF4[n] = SeasonRosterNameRow_New((void *)p, 1);
         Pane_SetRoot(self->mEF4[n], 0);
         V6C3A14 e;
-        SeasonLayout_GetPicturePosition(&e, 0xc1f, (void *)lbl_1_data_162228);
+        SeasonLayout_GetPicturePosition(&e, FILE_season_release, (void *)lbl_1_data_162228);
         Pane_SetPos(self->mEF4[n], &e);
         self->mF1C[n] = Window_New(self->mECC[n]);
         Pane_SetRoot(self->mF1C[n], 0);
-        Window_AddText(self->mF1C[n], 0xc1f, (void *)lbl_1_data_16222C, 0, 0);
+        Window_AddText(self->mF1C[n], FILE_season_release, (void *)lbl_1_data_16222C, 0, 0);
         self->mFE4[n] = Picture_AddEmpty(self->mECC[n]);
         row = (R6C3A14 *)((u32)self + (u32)n * 16);
         row->n[0] = NumberText_Create(self->mECC[n], 0, 0x10);
         Pane_SetRoot(row->n[0], 0);
         NumberText_SetAlign(row->n[0], 1);
         V6C3A14 f;
-        SeasonLayout_GetPicturePosition(&f, 0xc1f, (void *)lbl_1_data_162230[0]);
+        SeasonLayout_GetPicturePosition(&f, FILE_season_release, (void *)lbl_1_data_162230[0]);
         Pane_SetPos(row->n[0], &f);
         row->n[1] = NumberText_Create(self->mECC[n], 0, 0x10);
         Pane_SetRoot(row->n[1], 0);
         NumberText_SetAlign(row->n[1], 1);
         V6C3A14 g;
-        SeasonLayout_GetPicturePosition(&g, 0xc1f, (void *)lbl_1_data_162230[1]);
+        SeasonLayout_GetPicturePosition(&g, FILE_season_release, (void *)lbl_1_data_162230[1]);
         Pane_SetPos(row->n[1], &g);
         row->n[2] = NumberText_Create(self->mECC[n], 0, 0x10);
         Pane_SetRoot(row->n[2], 0);
         NumberText_SetAlign(row->n[2], 1);
         V6C3A14 h;
-        SeasonLayout_GetPicturePosition(&h, 0xc1f, (void *)lbl_1_data_162230[2]);
+        SeasonLayout_GetPicturePosition(&h, FILE_season_release, (void *)lbl_1_data_162230[2]);
         Pane_SetPos(row->n[2], &h);
         row->n[3] = NumberText_Create(self->mECC[n], 0, 0x10);
         Pane_SetRoot(row->n[3], 0);
         NumberText_SetAlign(row->n[3], 1);
         V6C3A14 j;
-        SeasonLayout_GetPicturePosition(&j, 0xc1f, (void *)lbl_1_data_162230[3]);
+        SeasonLayout_GetPicturePosition(&j, FILE_season_release, (void *)lbl_1_data_162230[3]);
         Pane_SetPos(row->n[3], &j);
     }
-    ScrollListBase_ShowPageCounter((u8 *)self, 0xc1f, lbl_1_data_16224C);
+    ScrollListBase_ShowPageCounter((u8 *)self, FILE_season_release, lbl_1_data_16224C);
     StatsListDisplay_ReleaseParts(&o, -1);
 }
 #pragma cplusplus reset
@@ -345,8 +346,8 @@ extern "C" void ReleaseList_DrawVisibleRows(Obj6C3E30 *arg0) {
                 s32 row = ScrollRangeListIter_Deref(it)[1];
                 Rec6C3E30 *rec = arg0->recs[ScrollRangeListIter_Deref(it)[0]];
                 arg0->rows[row]->vf10(1);
-                Picture_Load(arg0->icons[row], 0xC1F, ((s32 *)lbl_1_data_162240)[rec->kind]);
-                SeasonLayout_GetPicturePosition(&pos, 0xC1F, ((void * *)&lbl_1_data_162248)[0]);
+                Picture_Load(arg0->icons[row], FILE_season_release, ((s32 *)lbl_1_data_162240)[rec->kind]);
+                SeasonLayout_GetPicturePosition(&pos, FILE_season_release, ((void * *)&lbl_1_data_162248)[0]);
                 Pane_SetPos(arg0->icons[row], &pos);
                 arg0->names[row]->vf48(PlayerTable_GetById(rec->id));
                 NumberText_SetValue(arg0->numbers[row][0], rec->values[0], 1, 0);

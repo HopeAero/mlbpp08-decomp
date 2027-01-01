@@ -1,5 +1,6 @@
 /* Functions from 0x00477F8C to 0x0047E348 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -168,12 +169,12 @@ extern "C" void LifeClubOfferRow_Build(void *arg0) {
 
     *(void **)(self + 0xDC) = Screen_CreatePanel(self, 0);
     Pane_SetRoot(*(void **)(self + 0xDC), 0);
-    ((s32 (*)(s32, s32, s32))SeasonLayout_GetPicturePosition)((s32)(&v80), (s32)(0x1101), (s32)(0x40008710));
-    ((s32 (*)(s32, s32, s32))SeasonLayout_GetPicturePosition)((s32)(&v70), (s32)(0x1101), (s32)(0x40008714));
+    ((s32 (*)(s32, s32, s32))SeasonLayout_GetPicturePosition)((s32)(&v80), (s32)(FILE_mylife_event_fa), (s32)(0x40008710));
+    ((s32 (*)(s32, s32, s32))SeasonLayout_GetPicturePosition)((s32)(&v70), (s32)(FILE_mylife_event_fa), (s32)(0x40008714));
     c3C_47CC1C(*(void **)(self + 0xDC), v70.v, v80.v);
     *(void **)(self + 0x1E0) = (void *)SurfBuilder_Create(0x40);
     for (i = 0; i < 4; i++) {
-        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)(*(void **)(self + 0x1E0), 0x1101, lbl_1_data_13B078[(u8)i]);
+        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)(*(void **)(self + 0x1E0), FILE_mylife_event_fa, lbl_1_data_13B078[(u8)i]);
     }
     Screen_AttachNode(self + 0xE0, self);
     Pane_SetRoot(self + 0xE0, 0);
@@ -188,25 +189,25 @@ extern "C" void LifeClubOfferRow_Build(void *arg0) {
         }
         NumberText_SetColor(((void **)(self + 0x1E8))[(u8)i], k);
         NumberText_SetAlign(((void **)(self + 0x1E8))[(u8)i], 1);
-        ((s32 (*)(s32, s32, s32))SeasonLayout_GetPicturePosition)((s32)(&v60), (s32)(0x1101), (s32)(t1_47CC1C[(u8)i]));
+        ((s32 (*)(s32, s32, s32))SeasonLayout_GetPicturePosition)((s32)(&v60), (s32)(FILE_mylife_event_fa), (s32)(t1_47CC1C[(u8)i]));
         Pane_SetPosXY(((void **)(self + 0x1E8))[(u8)i], v60.v[0], v60.v[1]);
     }
     *(void **)(self + 0x1E4) = SeasonTeamCell_New(self, 2, 1);
     Pane_SetRoot(*(void **)(self + 0x1E4), 0);
-    ((s32 (*)(s32, s32, s32))SeasonLayout_GetPicturePosition)((s32)(&v50), (s32)(0x1101), (s32)(t2_47CC1C));
+    ((s32 (*)(s32, s32, s32))SeasonLayout_GetPicturePosition)((s32)(&v50), (s32)(FILE_mylife_event_fa), (s32)(t2_47CC1C));
     SeasonTeamCell_PlaceAt(*(void **)(self + 0x1E4), Math_SetPoint(&v40, v50.v[0], v50.v[1]));
     *(void **)(self + 0x248) = Label_Add(self, 0x32, lbl_1_rodata_14CE8);
     Pane_SetRoot(*(void **)(self + 0x248), 0);
-    ((s32 (*)(s32, s32, s32))SeasonLayout_GetPicturePosition)((s32)(&v30), (s32)(0x1101), (s32)(0x40008728));
+    ((s32 (*)(s32, s32, s32))SeasonLayout_GetPicturePosition)((s32)(&v30), (s32)(FILE_mylife_event_fa), (s32)(0x40008728));
     Math_CopyVec4_F118(&v50, &v30);
     Pane_SetPosXY(*(void **)(self + 0x248), v50.v[0], v50.v[1]);
     Screen_AttachNode(self + 0x250, self);
     Pane_SetRoot(self + 0x250, 0);
-    ((void (*)(void *, s32, s32))Picture_Load)(self + 0x250, 0x1101, 0x40008F88);
+    ((void (*)(void *, s32, s32))Picture_Load)(self + 0x250, FILE_mylife_event_fa, 0x40008F88);
     c10_47CC1C(self + 0x250, 0);
-    ((s32 (*)(s32, s32, s32))SeasonLayout_GetPicturePosition)((s32)(&v20), (s32)(0x1101), (s32)(0x40008730));
+    ((s32 (*)(s32, s32, s32))SeasonLayout_GetPicturePosition)((s32)(&v20), (s32)(FILE_mylife_event_fa), (s32)(0x40008730));
     Math_CopyVec4_F118(self + 0x350, &v20);
-    ((s32 (*)(s32, s32, s32))SeasonLayout_GetPicturePosition)((s32)(&v10), (s32)(0x1101), (s32)(0x40008734));
+    ((s32 (*)(s32, s32, s32))SeasonLayout_GetPicturePosition)((s32)(&v10), (s32)(FILE_mylife_event_fa), (s32)(0x40008734));
     *(s32 *)(self + 0x360) = sub_47CC1C((f32 *)(self + 0x350), v10.v);
 }
 #pragma opt_common_subs reset
@@ -431,7 +432,7 @@ void *lbl_1_data_13B098[16] = {
     (void *)Pane_ClearChanged, (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect,
     (void *)LifeClubOfferRow_Build
 };
-s32 lbl_1_data_13B0D8 = 4013;
+s32 lbl_1_data_13B0D8 = FILE_mylife_opening_family_birth;
 s32 lbl_1_data_13B0DC = 0x400001c0;
 s32 lbl_1_data_13B0E0[2] = { 0x400000d0, 0x400000d4 };
 void *lbl_1_data_13B0E8[16] = {

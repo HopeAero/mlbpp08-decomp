@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
@@ -152,11 +153,18 @@ typedef struct SC284C {
 s32 namePlates_C1758[2] = { 0x400042F4, 0x400042F8 };
 s32 emblemPlaces_C1758[2] = { 0x400042FC, 0x40004300 };
 s32 namePlaces_C1758[2] = { 0x40004304, 0x40004308 };
-const s32 commonFile_C1758[2] = { 0x6E1, 0 };
+const s32 commonFile_C1758[2] = { FILE_env_start_demo, 0 };
 /* file of every kind of game (see MatchTitle_GetKind) */
 const s32 kindFiles_C1758[25] = {
-    0, 0x6E0, 0x70F, 0x70E, 0x6DB, 0x6DF, 0x6DA, 0x70A, 0x9D6, 0x70D, 0x6D9, 0x713, 0x6DD,
-    0x6DC, 0x708, 0x707, 0x711, 0x710, 0x6DE, 0x70B, 0x70C, 0x709, 0x705, 0x706, 0,
+    0, FILE_env_start_demo_i70_seriese, FILE_env_start_demo_windy_city_classic, FILE_env_start_demo_subway_series,
+    FILE_env_start_demo_citrus_series, FILE_env_start_demo_free_way_series, FILE_env_start_demo_bay_bridge_series,
+    FILE_env_start_demo_lone_star_series, FILE_env_start_demo_beltway_series, FILE_env_start_demo_season_start,
+    FILE_env_start_demo_allster_match, FILE_env_start_demo_inter_league, FILE_env_start_demo_division_series_start,
+    FILE_env_start_demo_division_series_game, FILE_env_start_demo_league_series_start,
+    FILE_env_start_demo_league_series_game, FILE_env_start_demo_world_series_start,
+    FILE_env_start_demo_world_series_game, FILE_env_start_demo_exhibition, FILE_env_start_demo_one_match_playoff,
+    FILE_env_start_demo_play_off, FILE_env_start_demo_league_start, FILE_env_start_demo_league_game_x,
+    FILE_env_start_demo_league_game_xx, 0,
 };
 #pragma cplusplus on
 struct Part_C1758 { virtual void vf08(); virtual void vf0C(); virtual void show(s32 visible); };
@@ -642,47 +650,47 @@ extern u8 lbl_1_data_112C0[48];
 extern u8 lbl_1_data_112F0[48];
 s32 lbl_1_data_10B78[43][4] = {
     { 0, 0, 0, 0 },
-    { 1762, 0x40000020, 1761, 0x40039600 },
-    { 1763, 0x40000020, 1761, 0x40039600 },
-    { 1764, 0x40000020, 1761, 0x40039600 },
-    { 1810, 0x40000020, 1761, 0x40039600 },
-    { 1765, 0x40000020, 1761, 0x40039600 },
-    { 1766, 0x40000020, 1761, 0x40039600 },
-    { 1767, 0x40000020, 1761, 0x40039600 },
-    { 1768, 0x40000020, 1761, 0x40039600 },
-    { 1769, 0x40000020, 1761, 0x40039600 },
-    { 1770, 0x40000020, 1761, 0x40039600 },
-    { 1771, 0x40000020, 1761, 0x40039600 },
-    { 1772, 0x40000020, 1761, 0x40039600 },
-    { 1773, 0x40000020, 1761, 0x40039600 },
-    { 1774, 0x40000020, 1761, 0x40039600 },
-    { 1775, 0x40000020, 1761, 0x40039600 },
-    { 1776, 0x40000020, 1761, 0x40039600 },
-    { 1777, 0x40000020, 1761, 0x40039600 },
-    { 1778, 0x40000020, 1761, 0x40039600 },
-    { 1779, 0x40000020, 1761, 0x40039600 },
-    { 1780, 0x40000020, 1761, 0x40039600 },
-    { 1781, 0x40000020, 1761, 0x40039600 },
-    { 1782, 0x40000020, 1761, 0x40039600 },
-    { 1783, 0x40000020, 1761, 0x40039600 },
-    { 1784, 0x40000020, 1761, 0x40039600 },
-    { 1785, 0x40000020, 1761, 0x40039600 },
-    { 1786, 0x40000020, 1761, 0x40039600 },
-    { 1787, 0x40000020, 1761, 0x40039600 },
-    { 1788, 0x40000020, 1761, 0x40039600 },
-    { 1789, 0x40000020, 1761, 0x40039600 },
-    { 1790, 0x40000020, 1761, 0x40039600 },
-    { 1791, 0x40000020, 1761, 0x40039600 },
-    { 1792, 0x40000020, 1761, 0x40039600 },
-    { 1793, 0x40000020, 1761, 0x40039600 },
-    { 1794, 0x40000020, 1761, 0x40039600 },
-    { 1795, 0x40000020, 1761, 0x40039600 },
-    { 1796, 0x40000020, 1761, 0x40039600 },
-    { 4009, 0x40000020, 1761, 0x40039600 },
-    { 1795, 0x40000020, 1761, 0x40039600 },
-    { 1796, 0x40000020, 1761, 0x40039600 },
-    { 1762, 0x40000020, 1761, 0x40039600 },
-    { 1762, 0x40000020, 1761, 0x40039600 },
+    { FILE_env_start_demo_stadium01, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium02, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium03, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium04, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium05, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium06, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium07, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium08, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium09, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium10, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium11, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium12, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium13, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium14, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium15, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium16, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium17, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium18, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium19, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium20, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium21, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium22, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium23, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium24, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium25, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium26, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium27, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium28, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium29, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium30, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium31, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium32, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium33, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium34, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium35, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium36, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium100, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium35, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium36, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium01, 0x40000020, FILE_env_start_demo, 0x40039600 },
+    { FILE_env_start_demo_stadium01, 0x40000020, FILE_env_start_demo, 0x40039600 },
     { 0, 0, 0, 0 }
 };
 u8 lbl_1_data_10E28[48] = {
@@ -961,8 +969,8 @@ extern "C" void MatchTitle_BuildGameNumber(u8 *self) {
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0x560, self + 0x40);
     Pane_SetRoot(self + 0x560, 0);
     Node_SetAlphaTree(self + 0x560, 0.0f);
-    ((MatchTitle *)self)->unk640 = FileData_LoadTexture(0x6E1, 0x40019160);
-    ((MatchTitle *)self)->unk644 = FileData_LoadPalette(0x6E1, 0x400393E0);
+    ((MatchTitle *)self)->unk640 = FileData_LoadTexture(FILE_env_start_demo, 0x40019160);
+    ((MatchTitle *)self)->unk644 = FileData_LoadPalette(FILE_env_start_demo, 0x400393E0);
     c = ModeMatch_Get()->v4(MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(((u8 *)gMatch) + 0x20000 - 0x6104))), MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(((u8 *)gMatch) + 0x20000 - 0x6108))));
     n = ModeMatch_Get()->v5(c, MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(((u8 *)gMatch) + 0x20000 - 0x6104))), MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(((u8 *)gMatch) + 0x20000 - 0x6108))));
     if ((u32)(u8)n < 2) {
@@ -976,7 +984,7 @@ extern "C" void MatchTitle_BuildGameNumber(u8 *self) {
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0x650, self + 0x560);
     Pane_SetRoot(self + 0x650, 0);
     Picture_SetData(self + 0x650, fn_1_B9BC8(((MatchTitle *)self)->surf648));
-    pos = Layout_GetPlace(0x6E1, 0x400042D4);
+    pos = Layout_GetPlace(FILE_env_start_demo, 0x400042D4);
     Pane_SetPosXY(self + 0x650, (f32)pos[0], (f32)pos[1]);
 }
 #pragma cplusplus reset
@@ -992,8 +1000,8 @@ void MatchTitle_BuildDay(u8 *self) {
     Screen_AttachNode(self + 0x560, (void *)(self + 0x40));
     Pane_SetRoot(self + 0x560, 0);
     Node_SetAlphaTree(self + 0x560, 0.0f);
-    ((MatchTitle *)self)->unk640 = FileData_LoadTexture(0x6E1, 0x400291A0);
-    ((MatchTitle *)self)->unk644 = FileData_LoadPalette(0x6E1, 0x400393E0);
+    ((MatchTitle *)self)->unk640 = FileData_LoadTexture(FILE_env_start_demo, 0x400291A0);
+    ((MatchTitle *)self)->unk644 = FileData_LoadPalette(FILE_env_start_demo, 0x400393E0);
     n = League_GetHeadToHeadGameNumber();
     if (n > 9) {
         n = 9;
@@ -1003,7 +1011,7 @@ void MatchTitle_BuildDay(u8 *self) {
     Screen_AttachNode(self + 0x650, (void *)(self + 0x560));
     Pane_SetRoot(self + 0x650, 0);
     Picture_SetData(self + 0x650, fn_1_B9BC8(((MatchTitle *)self)->surf648));
-    pos = Layout_GetPlace(0x6E1, 0x400042E0);
+    pos = Layout_GetPlace(FILE_env_start_demo, 0x400042E0);
     Pane_SetPosXY(self + 0x650, (f32)pos[0], (f32)pos[1]);
 }
 #pragma dont_inline on
@@ -1015,8 +1023,8 @@ void MatchTitle_BuildLongDay(u8 *self) {
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0x560, self + 0x40);
     Pane_SetRoot(self + 0x560, 0);
     Node_SetAlphaTree(self + 0x560, 0.0f);
-    ((MatchTitle *)self)->unk640 = FileData_LoadTexture(0x6E1, 0x400291A0);
-    ((MatchTitle *)self)->unk644 = FileData_LoadPalette(0x6E1, 0x400393E0);
+    ((MatchTitle *)self)->unk640 = FileData_LoadTexture(FILE_env_start_demo, 0x400291A0);
+    ((MatchTitle *)self)->unk644 = FileData_LoadPalette(FILE_env_start_demo, 0x400393E0);
     n = ((s32 (*)())League_GetHeadToHeadGameNumber)();
     if ((u32)(u8)n < 10) {
         n = 10;
@@ -1030,7 +1038,7 @@ void MatchTitle_BuildLongDay(u8 *self) {
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0x650, self + 0x560);
     Pane_SetRoot(self + 0x650, 0);
     ((s32 (*)())Picture_SetData)(self + 0x650, ((s32 (*)())fn_1_B9BC8)(((MatchTitle *)self)->surf648));
-    pos = Layout_GetPlace(0x6E1, 0x400042E8);
+    pos = Layout_GetPlace(FILE_env_start_demo, 0x400042E8);
     Pane_SetPosXY(self + 0x650, (f32)pos[0], (f32)pos[1]);
 }
 #pragma dont_inline reset
@@ -1066,27 +1074,27 @@ extern "C" void MatchTitle_Build(u8 *arg0) {
     Screen_AttachNode(&self->camera, (void *)&self->view);
     Camera_SetMode(&self->camera, 3);
     self->camera.place();
-    self->rayImage = FileData_LoadTexture(0x6E1, 0x40000020);
-    self->rayPalette = FileData_LoadPalette(0x6E1, 0x40000044);
+    self->rayImage = FileData_LoadTexture(FILE_env_start_demo, 0x40000020);
+    self->rayPalette = FileData_LoadPalette(FILE_env_start_demo, 0x40000044);
     Screen_AttachNode(&self->versus, (void *)&self->group);
     Pane_SetRoot(&self->versus, 0);
-    Picture_Load(&self->versus, 0x6E1, 0x40004970);
+    Picture_Load(&self->versus, FILE_env_start_demo, 0x40004970);
     for (i = 0; i < 2; i++) {
         Screen_AttachNode(&self->sides[i], (void *)&self->group);
         Pane_SetRoot(&self->sides[i], 0);
         Pane_SetClipping(&self->sides[i], 1);
         self->sideImages[i] = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroupAtPlace(self->sideImages[i], 0x6E1, 0x40004C84, 0x6E1, namePlates_C1758[i]);
+        SurfBuilder_AddGroupAtPlace(self->sideImages[i], FILE_env_start_demo, 0x40004C84, FILE_env_start_demo, namePlates_C1758[i]);
         Screen_AttachNode(&self->sideSprites[i], (void *)&self->sides[i]);
         Pane_SetRoot(&self->sideSprites[i], 0);
         Picture_SetData(&self->sideSprites[i], SurfBuilder_Build(self->sideImages[i], 1));
         self->names[i] = TeamWordmark_CreateIn(&self->sides[i], 2, 0);
         Pane_SetRoot(self->names[i], 0);
-        place = Layout_GetPlace(0x6E1, namePlaces_C1758[i]);
+        place = Layout_GetPlace(FILE_env_start_demo, namePlaces_C1758[i]);
         Pane_SetPosXY(self->names[i], place[0], place[1]);
         Screen_AttachNode(&self->emblemGroups[i], (void *)&self->sides[i]);
         Pane_SetRoot(&self->emblemGroups[i], 0);
-        place = Layout_GetPlace(0x6E1, emblemPlaces_C1758[i]);
+        place = Layout_GetPlace(FILE_env_start_demo, emblemPlaces_C1758[i]);
         Pane_SetPosXY(&self->emblemGroups[i], place[0], place[1]);
         self->emblems[i] = TeamLogo_CreateOtherIn(&self->emblemGroups[i]);
         Pane_SetRoot(self->emblems[i], 0);
@@ -1104,8 +1112,8 @@ extern "C" void MatchTitle_Build(u8 *arg0) {
             RenderState_SetBlend(TexQuad_GetRenderState(self->rayQuads[i][j]), 1);
             RenderState_SetBlendMode(TexQuad_GetRenderState(self->rayQuads[i][j]), 1);
         }
-        image = FileData_LoadTexture(0x84F, 0x4000A480);
-        palette = FileData_LoadPalette(0x84F, 0x4000E6C0);
+        image = FileData_LoadTexture(FILE_env_replay_catchy, 0x4000A480);
+        palette = FileData_LoadPalette(FILE_env_replay_catchy, 0x4000E6C0);
         Screen_AttachNode(&self->halos[i], (void *)&self->camera);
         Node3D_SetX(&self->halos[i], i == 0 ? -124.0f : 128.0f);
         Node3D_SetY(&self->halos[i], 15.0f);
@@ -1122,8 +1130,8 @@ extern "C" void MatchTitle_Build(u8 *arg0) {
             Quad_SetAngle(self->haloQuads[i][j], Angle_WrapOnce(3.1415927f * (90.0f * j) / 180.0f));
             RenderState_SetBlendMode(TexQuad_GetRenderState(self->haloQuads[i][j]), 1);
         }
-        image = FileData_LoadTexture(0x84F, 0x40006220);
-        palette = FileData_LoadPalette(0x84F, 0x4000A460);
+        image = FileData_LoadTexture(FILE_env_replay_catchy, 0x40006220);
+        palette = FileData_LoadPalette(FILE_env_replay_catchy, 0x4000A460);
         Screen_AttachNode(&self->rings[i], (void *)&self->camera);
         Node3D_SetX(&self->rings[i], i == 0 ? -124.0f : 128.0f);
         Node3D_SetY(&self->rings[i], 15.0f);
@@ -1154,7 +1162,7 @@ extern "C" void MatchTitle_Build(u8 *arg0) {
             TeamLogo_SetTeam(self->emblems[i], self->teamIds[i]);
             TeamWordmark_SetTeam(self->names[i], self->teamIds[i]);
         }
-        place = Layout_GetPlace(0x6E1, emblemPlaces_C1758[i]);
+        place = Layout_GetPlace(FILE_env_start_demo, emblemPlaces_C1758[i]);
         if (TeamLogo_HasBigMark(self->emblems[i]) != 0) {
             Pane_SetPosXY(&self->emblemGroups[i], 5.0f + place[0], place[1]);
         } else {
@@ -1177,8 +1185,8 @@ void MatchTitle_BuildStadium(u8 *self) {
     s16 *pos;
 
     ((MatchTitle *)self)->surfBuilder750 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(((MatchTitle *)self)->surfBuilder750, 0x6E1, 0x400048EC);
-    SurfBuilder_AddGroup(((MatchTitle *)self)->surfBuilder750, 0x6E1, 0x40004A7C);
+    SurfBuilder_AddGroup(((MatchTitle *)self)->surfBuilder750, FILE_env_start_demo, 0x400048EC);
+    SurfBuilder_AddGroup(((MatchTitle *)self)->surfBuilder750, FILE_env_start_demo, 0x40004A7C);
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0x760, self + 0x40);
     Pane_SetRoot(self + 0x760, 0);
     ((s32 (*)())Picture_SetData)(self + 0x760, SurfBuilder_Build(((MatchTitle *)self)->surfBuilder750, 1));
@@ -1192,7 +1200,7 @@ void MatchTitle_BuildStadium(u8 *self) {
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0xF10, self + 0x760);
     Pane_SetRoot(self + 0xF10, 0);
     ((s32 (*)())Picture_SetData)(self + 0xF10, ((s32 (*)())fn_1_B9BC8)(((MatchTitle *)self)->surfF08));
-    pos = Layout_GetPlace(0x6E1, 0x40004324);
+    pos = Layout_GetPlace(FILE_env_start_demo, 0x40004324);
     Pane_SetPosXY(self + 0xF10, (f32)pos[0], (f32)pos[1]);
 }
 #pragma dont_inline reset
@@ -1207,8 +1215,8 @@ void MatchTitle_BuildBackground(u8 *arg0) {
     Screen_AttachNode(arg0 + 0x1010, (void *)(arg0 + 0x40));
     Pane_SetPosXY(arg0 + 0x1010, 256.0f, 224.0f);
     ((MatchTitle *)arg0)->surfBuilder10F0 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(((MatchTitle *)arg0)->surfBuilder10F0, 0x84F, 0x40000948);
-    SurfBuilder_AddGroup(((MatchTitle *)arg0)->surfBuilder10F0, 0x84F, 0x40000BC8);
+    SurfBuilder_AddGroup(((MatchTitle *)arg0)->surfBuilder10F0, FILE_env_replay_catchy, 0x40000948);
+    SurfBuilder_AddGroup(((MatchTitle *)arg0)->surfBuilder10F0, FILE_env_replay_catchy, 0x40000BC8);
     Screen_AttachNode(arg0 + 0x1100, (void *)(arg0 + 0x1010));
     Pane_SetRoot(arg0 + 0x1100, 0);
     Picture_SetData(arg0 + 0x1100, SurfBuilder_Build(((MatchTitle *)arg0)->surfBuilder10F0, 1));

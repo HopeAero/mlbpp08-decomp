@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -372,7 +373,7 @@ void KeyboardScreen_CreateKeyboard(void *arg0, void *arg1, s32 arg2) {
         Math_ClearVec4(pos);
         {
             CA648Tbl tbl = *(CA648Tbl *)lbl_1_rodata_BFA0;
-            Layout_LoadPoint(pos, 0x203, tbl.v[arg2]);
+            Layout_LoadPoint(pos, FILE_env_keyboard, tbl.v[arg2]);
         }
         Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x2938), pos[0], pos[1]);
     }
@@ -396,14 +397,14 @@ extern "C" void KeyboardScreen_CreatePanels(void *arg0, void *arg1, s32 arg2) {
     if (arg2 != 0) {
         Math_CopyVec4_F118(pos, (void *)arg2);
     } else {
-        Layout_LoadPoint(pos, 0x203, 0x40000110);
+        Layout_LoadPoint(pos, FILE_env_keyboard, 0x40000110);
     }
     M2C_FIELD(arg0, void **, 0x293C) = (void *)Screen_CreatePanel(arg1, 0);
     M2C_FIELD(arg0, VObjCA704 **, 0x293C)->v3C(466.0f, 231.0f);
     Pane_SetRoot(M2C_FIELD(arg0, void **, 0x293C), 0);
     Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x293C), pos[0], pos[1]);
     Math_ClearVec4(ofs);
-    Layout_LoadPoint(ofs, 0x203, 0x40000114);
+    Layout_LoadPoint(ofs, FILE_env_keyboard, 0x40000114);
     Vec_SubtractSelf(ofs, pos);
     M2C_FIELD(arg0, void **, 0x2940) = (void *)Screen_CreatePanel(M2C_FIELD(arg0, void **, 0x293C), 1);
     M2C_FIELD(arg0, VObjCA704 **, 0x2940)->v3C(352.0f, 217.0f);
@@ -478,7 +479,7 @@ void KeyboardScreen_PlaceCursorIcons(void * obj_, s32 n) {
 
     Math_ClearVec4(&v);
     for (i = 0; i < 2; i++) {
-        Layout_LoadPoint(&v, 0x203, ids[i]);
+        Layout_LoadPoint(&v, FILE_env_keyboard, ids[i]);
         Pane_SetPosXY(*(void **)(obj + i * 4 + 0x2948), v.x, v.y);
         ButtonIcon_SetKind(*(void **)(obj + i * 4 + 0x2948), t.a[i]);
     }
@@ -500,7 +501,7 @@ void KeyboardScreen_CreateButtonPictures(void *arg0, void *arg1, s32 arg2) {
     for (i = 0; i < 2; i++) {
         Screen_AttachNode(q, (void *)arg1);
         Pane_SetRoot(q, 0);
-        Picture_Load(q, 0x203, *p);
+        Picture_Load(q, FILE_env_keyboard, *p);
         q += 0x100;
         p++;
     }
@@ -548,7 +549,7 @@ void KeyboardScreen_PlaceButtonPictures(void * obj_, s32 n) {
 
     Math_ClearVec4(&v);
     for (i = 0; i < 2; i++) {
-        Layout_LoadPoint(&v, 0x203, ids[i]);
+        Layout_LoadPoint(&v, FILE_env_keyboard, ids[i]);
         Pane_SetPosXY(obj + 0x2950 + i * 0x100, v.x, v.y);
     }
 }
@@ -588,7 +589,7 @@ extern "C" s32 KeyboardScreen_CreateTextField(void *arg0, void *arg1, s32 arg2, 
     }
     Math_ClearVec4(pos);
     if (id != 0) {
-        Layout_LoadPoint(pos, 0x203, id);
+        Layout_LoadPoint(pos, FILE_env_keyboard, id);
     }
     obj = TextField_New((s32)arg1, arg2, arg3);
     Pane_SetRoot(obj, 0);

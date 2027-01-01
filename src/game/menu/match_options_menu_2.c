@@ -1,5 +1,6 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/menu/types.h"
 #include "game/menu/match_options_menu.h"
 #include "game/life/life_match_teams.h"
@@ -302,21 +303,21 @@ typedef struct NumberPreset {
     s32 file; s32 first; s16 place[4]; s32 picture; s32 palette; s32 *palettes;
 } NumberPreset;
 NumberPreset lbl_1_data_163D8[15] = {
-    { 0x1f, 0, { 14, 20, 0, -2 }, 0x40070980, 0, 0 },
-    { 0x1f, 20, { 11, 14, 0, -2 }, 0x40070980, 0, 0 },
-    { 0x1f, 34, { 11, 17, 0, -2 }, 0x40070980, 0, 0 },
-    { 0x1f, 0, { 10, 13, 0, 0 }, 0x40072bc0, 0, lbl_1_data_16398 },
-    { 0x647, 0, { 35, 47, 0, 0 }, 0x400b1560, 0x400b97a0, 0 },
-    { 0x1f, 11665428, { 26, 20, 0, 0 }, 0x40070980, 0, 0 },
-    { 0x1f, 0, { 20, 27, 0, -6 }, 0x400734c0, 0, lbl_1_data_163B0 },
-    { 0x78, 0, { 27, 30, 9, -2 }, 0x400132a0, 0, lbl_1_data_163A4 },
-    { 0x29, 0, { 20, 25, 0, -2 }, 0x40023a40, 0, lbl_1_data_163B8 },
-    { 0x29, 0, { 29, 29, 0, -2 }, 0x40025ec0, 0, lbl_1_data_163C0 },
-    { 0x29, 0, { 22, 25, 0, -2 }, 0x400325a0, 0x400347e0, 0 },
-    { 0x93b, 0, { 21, 25, 6, 0 }, 0x40000660, 0x400048a0, 0 },
-    { 0x104a, 0, { 15, 22, 0, -5 }, 0x40000020, 0x40002260, 0 },
-    { 0x104a, 0, { 20, 24, 0, -6 }, 0x40002280, 0, lbl_1_data_163D0 },
-    { 0x104a, 0, { 14, 16, 0, -5 }, 0x40004700, 0x40005940, 0 }
+    { FILE_env_common, 0, { 14, 20, 0, -2 }, 0x40070980, 0, 0 },
+    { FILE_env_common, 20, { 11, 14, 0, -2 }, 0x40070980, 0, 0 },
+    { FILE_env_common, 34, { 11, 17, 0, -2 }, 0x40070980, 0, 0 },
+    { FILE_env_common, 0, { 10, 13, 0, 0 }, 0x40072bc0, 0, lbl_1_data_16398 },
+    { FILE_env_menu_common, 0, { 35, 47, 0, 0 }, 0x400b1560, 0x400b97a0, 0 },
+    { FILE_env_common, 11665428, { 26, 20, 0, 0 }, 0x40070980, 0, 0 },
+    { FILE_env_common, 0, { 20, 27, 0, -6 }, 0x400734c0, 0, lbl_1_data_163B0 },
+    { FILE_env_game, 0, { 27, 30, 9, -2 }, 0x400132a0, 0, lbl_1_data_163A4 },
+    { FILE_season_common, 0, { 20, 25, 0, -2 }, 0x40023a40, 0, lbl_1_data_163B8 },
+    { FILE_season_common, 0, { 29, 29, 0, -2 }, 0x40025ec0, 0, lbl_1_data_163C0 },
+    { FILE_season_common, 0, { 22, 25, 0, -2 }, 0x400325a0, 0x400347e0, 0 },
+    { FILE_env_arrange_original_common, 0, { 21, 25, 6, 0 }, 0x40000660, 0x400048a0, 0 },
+    { FILE_mylife_common_number, 0, { 15, 22, 0, -5 }, 0x40000020, 0x40002260, 0 },
+    { FILE_mylife_common_number, 0, { 20, 24, 0, -6 }, 0x40002280, 0, lbl_1_data_163D0 },
+    { FILE_mylife_common_number, 0, { 14, 16, 0, -5 }, 0x40004700, 0x40005940, 0 }
 };
 #pragma dont_inline on
 

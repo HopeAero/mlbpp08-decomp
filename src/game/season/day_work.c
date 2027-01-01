@@ -1,5 +1,6 @@
 /* Functions from 0x005C6D04 to 0x005E5DE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
@@ -1368,7 +1369,7 @@ void ModeData_CopyToGame(void *arg0) {
 }
 
 void ModeData_GetFileRecordBook(void) {
-    FileData_GetAddress(0xBFA, 0x40000020);
+    FileData_GetAddress(FILE_season_stats_data, 0x40000020);
 }
 typedef struct { u8 b[0x30]; } B5D93F0;
 typedef struct { u8 pad0[0x3EA00]; B5D93F0 a[16][10]; B5D93F0 b[16][10]; } D5D93F0;
@@ -1393,7 +1394,7 @@ void Record_CopyBook(void *self) {
 
 #pragma dont_inline on
 u8 *ModeData_GetDefaultContracts(void) {
-    FileData_GetAddress(0xBFA, 0x40026C20);
+    FileData_GetAddress(FILE_season_stats_data, 0x40026C20);
 }
 #pragma dont_inline reset
 
@@ -1475,7 +1476,7 @@ void ModeData_CopyAllContracts(void* arg0) {
 }
 
 u8 *ModeData_GetFileLastSeasonStats(void *arg0) {
-    FileData_GetAddress(0xBFA, 0x4001DDC0);
+    FileData_GetAddress(FILE_season_stats_data, 0x4001DDC0);
 }
 
 void fn_1_5D9740(void* arg0) {
@@ -1486,7 +1487,7 @@ void fn_1_5D9740(void* arg0) {
 
 #pragma dont_inline on
 u8 *ModeData_GetFileCareerStats(void) {
-    FileData_GetAddress(0xBFA, 0x40009880);
+    FileData_GetAddress(FILE_season_stats_data, 0x40009880);
 }
 #pragma dont_inline reset
 

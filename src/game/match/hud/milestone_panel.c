@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
@@ -554,12 +555,12 @@ static BonusStepB25D8 bonusSteps[22] = {
 extern "C" void MilestonePanel_RefreshPicture(void *arg0) {
     OB2298 *self = (OB2298 *)arg0;
     if (self->x40 != 0x17) {
-        PictureGroup_Load(self->p330, 0x9DA, bonusPictures[self->x40]);
+        PictureGroup_Load(self->p330, FILE_env_record_count_down, bonusPictures[self->x40]);
         if (bonusPlaces[self->x40].a != 0) {
             s16 *p;
             NumberText_SetValue(self->p334, self->x44, 1, 0);
             self->p334->v10(self->x44 != 0);
-            p = Layout_GetPlace(0x9DA, bonusPlaces[self->x40].a);
+            p = Layout_GetPlace(FILE_env_record_count_down, bonusPlaces[self->x40].a);
             Pane_SetPosXY(self->p334, p[0], p[1]);
             self->p334->v10(1);
         } else {
@@ -569,7 +570,7 @@ extern "C" void MilestonePanel_RefreshPicture(void *arg0) {
             s16 *p;
             NumberText_SetValue(self->p338, self->x46, 1, 0);
             self->p338->v10(self->x46 != 0);
-            p = Layout_GetPlace(0x9DA, bonusPlaces[self->x40].b);
+            p = Layout_GetPlace(FILE_env_record_count_down, bonusPlaces[self->x40].b);
             Pane_SetPosXY(self->p338, p[0], p[1]);
             self->p338->v10(1);
         } else {

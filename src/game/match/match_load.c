@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/types.h"
@@ -534,7 +535,8 @@ extern void FileLoader_Release(void *, s32);
 #pragma optimize_for_size reset
 
 /* Files that the screen keeps loaded: the last two are the logos of both teams (the second one is 0 when they are the same). */
-s32 screenFiles301C[9] = { 120, 2030, 1673, 1120, 3037, 213, 0, 0, 0 };
+s32 screenFiles301C[9] = { FILE_env_game, FILE_env_game_batter_result, FILE_env_ability_chr, FILE_env_game_mlb,
+    FILE_env_team_logo_bg, FILE_env_scoreboard, 0, 0, 0 };
 /* Gives the list of files of the panels of a match. */
 u8 *MatchLoad_GetHudFiles(void) {
     return (u8 *)screenFiles301C;
@@ -1670,7 +1672,7 @@ s32 MatchLoad_HasStepChanged(void *arg0) {
 extern "C" {
 }
 
-const s32 lbl_1_rodata_25F58[4] = { 12, 1121, 0, 0 };
+const s32 lbl_1_rodata_25F58[4] = { FILE_model_game, FILE_game_effect, 0, 0 };
 void *lbl_1_data_122EB0[8] = {
     0, 0, (void *)MatchLoad_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)MatchLoad_Update,
     (void *)MatchLoad_Release, (void *)MatchLoad_Init

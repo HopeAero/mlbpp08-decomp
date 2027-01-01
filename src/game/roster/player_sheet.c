@@ -1,5 +1,6 @@
 /* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/roster/player.h"
 #include "game/roster/types.h"
 #include "game/screen.h"
@@ -373,7 +374,7 @@ typedef struct Screen_6B98 {
     void *position;         /* 0x4F14 */
     Item_6B98 *cursor;      /* 0x4F18 */
 } Screen_6B98;
-#define LAYOUT_6B98 0x29F
+#define LAYOUT_6B98 FILE_env_ability_plate
 /* this file declares these functions in other ways too */
 #define setPlace_6B98 ((void (*)(void *, f32, f32))Pane_SetPosXY)
 #define textureOf_6B98 ((void *(*)(void *, s32))SurfBuilder_Build)
@@ -1698,13 +1699,13 @@ void PlayerSheet_BuildPitchingFrames(void *arg0, void *arg1) {
     s16 *p;
 
     *(void **)(self + 0x3624) = SurfBuilder_Create(0x40);
-    p = Layout_GetPlace(0x29F, 0x400003DC);
+    p = Layout_GetPlace(FILE_env_ability_plate, 0x400003DC);
     x = p[0];
     y = p[1];
-    dx = Layout_GetPlace(0x29F, 0x400003E0)[0] - x;
-    dy = Layout_GetPlace(0x29F, 0x400003E4)[1] - y;
+    dx = Layout_GetPlace(FILE_env_ability_plate, 0x400003E0)[0] - x;
+    dy = Layout_GetPlace(FILE_env_ability_plate, 0x400003E4)[1] - y;
     for (i = 0; i < 15; i++) {
-        SurfBuilder_AddGroupAt(*(void **)(self + 0x3624), 0x29F, 0x40007B30, x + dx * (i % 5), y + dy * (i / 5));
+        SurfBuilder_AddGroupAt(*(void **)(self + 0x3624), FILE_env_ability_plate, 0x40007B30, x + dx * (i % 5), y + dy * (i / 5));
     }
     ((void (*)(void *, s32))Screen_AttachNode)(self + 0x3630, (s32)arg1);
     Pane_SetRoot(self + 0x3630, 0);
@@ -1724,13 +1725,13 @@ void PlayerSheet_BuildPitchingFrames2(void *arg0, void *arg1) {
     s32 dy;
 
     *(void **)(self + 0x3730) = SurfBuilder_Create(0x40);
-    p = Layout_GetPlace(0x29F, 0x400003E8);
+    p = Layout_GetPlace(FILE_env_ability_plate, 0x400003E8);
     x = p[0];
     y = p[1];
-    dx = Layout_GetPlace(0x29F, 0x400003EC)[0] - x;
-    dy = Layout_GetPlace(0x29F, 0x400003F0)[1] - y;
+    dx = Layout_GetPlace(FILE_env_ability_plate, 0x400003EC)[0] - x;
+    dy = Layout_GetPlace(FILE_env_ability_plate, 0x400003F0)[1] - y;
     for (i = 0; i < 20; i++) {
-        SurfBuilder_AddGroupAt(*(void **)(self + 0x3730), 0x29F, 0x40007B30, x + dx * (i % 5), y + dy * (i / 5));
+        SurfBuilder_AddGroupAt(*(void **)(self + 0x3730), FILE_env_ability_plate, 0x40007B30, x + dx * (i % 5), y + dy * (i / 5));
     }
 
     Screen_AttachNode(self + 0x3740, (void *)arg1);
@@ -1750,13 +1751,13 @@ void PlayerSheet_BuildBattingFrames(void *arg0, void *arg1) {
     s16 *p;
 
     *(void **)(self + 0x3840) = SurfBuilder_Create(0x40);
-    p = Layout_GetPlace(0x29F, 0x400003E8);
+    p = Layout_GetPlace(FILE_env_ability_plate, 0x400003E8);
     x = p[0];
     y = p[1];
-    dx = Layout_GetPlace(0x29F, 0x400003EC)[0] - x;
-    dy = Layout_GetPlace(0x29F, 0x400003F0)[1] - y;
+    dx = Layout_GetPlace(FILE_env_ability_plate, 0x400003EC)[0] - x;
+    dy = Layout_GetPlace(FILE_env_ability_plate, 0x400003F0)[1] - y;
     for (i = 0; i < 20; i++) {
-        SurfBuilder_AddGroupAt(*(void **)(self + 0x3840), 0x29F, 0x40007B30, x + dx * (i % 5), y + dy * (i / 5));
+        SurfBuilder_AddGroupAt(*(void **)(self + 0x3840), FILE_env_ability_plate, 0x40007B30, x + dx * (i % 5), y + dy * (i / 5));
     }
     ((void (*)(void *, s32))Screen_AttachNode)(self + 0x3850, (s32)arg1);
     Pane_SetRoot(self + 0x3850, 0);
@@ -1775,13 +1776,13 @@ void PlayerSheet_BuildFieldingFrames(void *arg0, void *arg1) {
     s16 *p;
 
     *(void **)(self + 0x3950) = SurfBuilder_Create(0x40);
-    p = Layout_GetPlace(0x29F, 0x400003DC);
+    p = Layout_GetPlace(FILE_env_ability_plate, 0x400003DC);
     x = p[0];
     y = p[1];
-    dx = Layout_GetPlace(0x29F, 0x400003E0)[0] - x;
-    dy = Layout_GetPlace(0x29F, 0x400003E4)[1] - y;
+    dx = Layout_GetPlace(FILE_env_ability_plate, 0x400003E0)[0] - x;
+    dy = Layout_GetPlace(FILE_env_ability_plate, 0x400003E4)[1] - y;
     for (i = 0; i < 15; i++) {
-        SurfBuilder_AddGroupAt(*(void **)(self + 0x3950), 0x29F, 0x40007B30, x + dx * (i % 5), y + dy * (i / 5));
+        SurfBuilder_AddGroupAt(*(void **)(self + 0x3950), FILE_env_ability_plate, 0x40007B30, x + dx * (i % 5), y + dy * (i / 5));
     }
     ((void (*)(void *, s32))Screen_AttachNode)(self + 0x3960, (s32)arg1);
     Pane_SetRoot(self + 0x3960, 0);
@@ -2312,11 +2313,11 @@ extern "C" void PlayerSheet_DrawPitchingAbilities(ScreenB53C *self) {
     s32 i; s32 x; s32 y; s32 w; s32 h; s32 id2; s32 j; s16 *v;
     PlayerSheet_ClearAbilities((u8 *)self);
     {
-        v = Layout_GetPlace(0x29F, 0x400003C8);
+        v = Layout_GetPlace(FILE_env_ability_plate, 0x400003C8);
         x = v[0];
         y = v[1];
-        w = Layout_GetPlace(0x29F, 0x400003CC)[0] - x;
-        h = Layout_GetPlace(0x29F, 0x400003D0)[1] - y;
+        w = Layout_GetPlace(FILE_env_ability_plate, 0x400003CC)[0] - x;
+        h = Layout_GetPlace(FILE_env_ability_plate, 0x400003D0)[1] - y;
         for (i = 0; i < 8; i++) {
             s32 id = lbl_1_data_1398[i];
             {u8 st = Ability_GetGrade(self->player, id); ((s32 (*)(s32, s32, s32, s32, s32))AbilityPlate_Show)((s32)((s32)self->mainAbilities[i]), (s32)(id), (s32)(st), (s32)(1), (s32)(0));}
@@ -2326,11 +2327,11 @@ extern "C" void PlayerSheet_DrawPitchingAbilities(ScreenB53C *self) {
         }
     }
     {
-        v = Layout_GetPlace(0x29F, 0x400003DC);
+        v = Layout_GetPlace(FILE_env_ability_plate, 0x400003DC);
         x = v[0];
         y = v[1];
-        w = Layout_GetPlace(0x29F, 0x400003E0)[0] - x;
-        h = Layout_GetPlace(0x29F, 0x400003E4)[1] - y;
+        w = Layout_GetPlace(FILE_env_ability_plate, 0x400003E0)[0] - x;
+        h = Layout_GetPlace(FILE_env_ability_plate, 0x400003E4)[1] - y;
         for (i = 0; i < 15; i++) {
 
             for (j = 0; j < 2; j++) {
@@ -2370,11 +2371,11 @@ extern "C" void PlayerSheet_DrawPitchingAbilities2(ScreenB7E8 *self) {
     s32 i; s32 x; s32 y; s32 w; s32 h; s32 id2; s32 j; s16 *v;
     PlayerSheet_ClearAbilities((u8 *)self);
     {
-        v = Layout_GetPlace(0x29F, 0x400003C8);
+        v = Layout_GetPlace(FILE_env_ability_plate, 0x400003C8);
         x = v[0];
         y = v[1];
-        w = Layout_GetPlace(0x29F, 0x400003CC)[0] - x;
-        h = Layout_GetPlace(0x29F, 0x400003D0)[1] - y;
+        w = Layout_GetPlace(FILE_env_ability_plate, 0x400003CC)[0] - x;
+        h = Layout_GetPlace(FILE_env_ability_plate, 0x400003D0)[1] - y;
         for (i = 0; i < 4; i++) {
             s32 id = lbl_1_data_1430[i];
             {u8 st = Ability_GetGrade(self->player, id); ((s32 (*)(s32, s32, s32, s32, s32))AbilityPlate_Show)((s32)((s32)self->mainAbilities[i]), (s32)(id), (s32)(st), (s32)(1), (s32)(0));}
@@ -2384,11 +2385,11 @@ extern "C" void PlayerSheet_DrawPitchingAbilities2(ScreenB7E8 *self) {
         }
     }
     {
-        v = Layout_GetPlace(0x29F, 0x400003E8);
+        v = Layout_GetPlace(FILE_env_ability_plate, 0x400003E8);
         x = v[0];
         y = v[1];
-        w = Layout_GetPlace(0x29F, 0x400003EC)[0] - x;
-        h = Layout_GetPlace(0x29F, 0x400003F0)[1] - y;
+        w = Layout_GetPlace(FILE_env_ability_plate, 0x400003EC)[0] - x;
+        h = Layout_GetPlace(FILE_env_ability_plate, 0x400003F0)[1] - y;
         for (i = 0; i < 3; i++) {
 
             for (j = 0; j < 2; j++) {
@@ -2428,11 +2429,11 @@ extern "C" void PlayerSheet_DrawBattingAbilities(ScreenBA94 *self) {
     s32 i; s32 x; s32 y; s32 w; s32 h; s32 id2; s32 j; s16 *v;
     PlayerSheet_ClearAbilities((u8 *)self);
     {
-        v = Layout_GetPlace(0x29F, 0x400003C8);
+        v = Layout_GetPlace(FILE_env_ability_plate, 0x400003C8);
         x = v[0];
         y = v[1];
-        w = Layout_GetPlace(0x29F, 0x400003CC)[0] - x;
-        h = Layout_GetPlace(0x29F, 0x400003D0)[1] - y;
+        w = Layout_GetPlace(FILE_env_ability_plate, 0x400003CC)[0] - x;
+        h = Layout_GetPlace(FILE_env_ability_plate, 0x400003D0)[1] - y;
         for (i = 0; i < 4; i++) {
             s32 id = lbl_1_data_1458[i];
             {u8 st = Ability_GetGrade(self->player, id); ((s32 (*)(s32, s32, s32, s32, s32))AbilityPlate_Show)((s32)((s32)self->mainAbilities[i]), (s32)(id), (s32)(st), (s32)(1), (s32)(0));}
@@ -2442,11 +2443,11 @@ extern "C" void PlayerSheet_DrawBattingAbilities(ScreenBA94 *self) {
         }
     }
     {
-        v = Layout_GetPlace(0x29F, 0x400003E8);
+        v = Layout_GetPlace(FILE_env_ability_plate, 0x400003E8);
         x = v[0];
         y = v[1];
-        w = Layout_GetPlace(0x29F, 0x400003EC)[0] - x;
-        h = Layout_GetPlace(0x29F, 0x400003F0)[1] - y;
+        w = Layout_GetPlace(FILE_env_ability_plate, 0x400003EC)[0] - x;
+        h = Layout_GetPlace(FILE_env_ability_plate, 0x400003F0)[1] - y;
         for (i = 0; i < 19; i++) {
 
             for (j = 0; j < 2; j++) {
@@ -2486,11 +2487,11 @@ extern "C" void PlayerSheet_DrawFieldingAbilities(ScreenBD40 *self) {
     s32 i; s32 x; s32 y; s32 w; s32 h; s32 id2; s32 j; s16 *v;
     PlayerSheet_ClearAbilities((u8 *)self);
     {
-        v = Layout_GetPlace(0x29F, 0x400003C8);
+        v = Layout_GetPlace(FILE_env_ability_plate, 0x400003C8);
         x = v[0];
         y = v[1];
-        w = Layout_GetPlace(0x29F, 0x400003CC)[0] - x;
-        h = Layout_GetPlace(0x29F, 0x400003D0)[1] - y;
+        w = Layout_GetPlace(FILE_env_ability_plate, 0x400003CC)[0] - x;
+        h = Layout_GetPlace(FILE_env_ability_plate, 0x400003D0)[1] - y;
         for (i = 0; i < 8; i++) {
             s32 id = lbl_1_data_1500[i];
             {u8 st = Ability_GetGrade(self->player, id); ((s32 (*)(s32, s32, s32, s32, s32))AbilityPlate_Show)((s32)((s32)self->mainAbilities[i]), (s32)(id), (s32)(st), (s32)(1), (s32)(0));}
@@ -2500,11 +2501,11 @@ extern "C" void PlayerSheet_DrawFieldingAbilities(ScreenBD40 *self) {
         }
     }
     {
-        v = Layout_GetPlace(0x29F, 0x400003DC);
+        v = Layout_GetPlace(FILE_env_ability_plate, 0x400003DC);
         x = v[0];
         y = v[1];
-        w = Layout_GetPlace(0x29F, 0x400003E0)[0] - x;
-        h = Layout_GetPlace(0x29F, 0x400003E4)[1] - y;
+        w = Layout_GetPlace(FILE_env_ability_plate, 0x400003E0)[0] - x;
+        h = Layout_GetPlace(FILE_env_ability_plate, 0x400003E4)[1] - y;
         for (i = 0; i < 12; i++) {
 
             for (j = 0; j < 2; j++) {
@@ -2885,9 +2886,9 @@ void PlayerSheet_SetController(UnkD268 *arg0, s32 arg1) {
     fn_1_DB74((u8 *)arg0, arg0->unk41);
     mode = Input_GetControllerType(arg0->controller);
     for (i = 0; i < 2; i++) {
-        pos = Layout_GetPlace(0x29F, arrowPlaces_6B98[i][mode]);
+        pos = Layout_GetPlace(FILE_env_ability_plate, arrowPlaces_6B98[i][mode]);
         ((SetPosFn)Pane_SetPosXY)(arg0->arrows[i], pos[0], pos[1]);
-        pos = Layout_GetPlace(0x29F, buttonPlaces_6B98[i][mode]);
+        pos = Layout_GetPlace(FILE_env_ability_plate, buttonPlaces_6B98[i][mode]);
         ((SetPosFn)Pane_SetPosXY)(arg0->buttons[i], pos[0], pos[1]);
     }
 }
@@ -3302,7 +3303,7 @@ extern "C" void PlayerSheet_DrawCursor(void *arg0, s32 page) {
 /* Changes the colour of the panel for the page being shown. */
 void PlayerSheet_SetPageColor(s32 arg0, void* arg1, s32 arg2) {
     u8* p = Picture_GetData(arg1);
-    s32 v = (s32)FileData_LoadPalette(0x29f, pageColors_6B98[arg2]);
+    s32 v = (s32)FileData_LoadPalette(FILE_env_ability_plate, pageColors_6B98[arg2]);
     **(s32**)(*(u8**)(p + 0x20) + 4) = v;
 }
 #pragma cplusplus on

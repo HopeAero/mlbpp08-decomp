@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -605,7 +606,7 @@ struct F662370 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
 void *SeasonSystemMenu_Create(void *arg0);
-const s32 lbl_1_rodata_40680[5] = { 2120, 1671, 3037, 4153, 0 };
+const s32 lbl_1_rodata_40680[5] = { FILE_season_saveload, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_season_team_name, 0 };
 static const s32 sOptionPictures[3] = { 0x40000058, 0x4000005C, 0x40000060 };
 /* Opens the Season system choices. */
 void *SeasonSystemMenu_New(void *arg0) {
@@ -722,9 +723,9 @@ void SeasonSystemMenu_Build(void *object) {
     int resource;
     SeasonScreen_Build(object);
     Math_ClearVec4(position);
-    Layout_LoadPoint(position, 0x848, (*(int *)lbl_1_data_15AAA8));
+    Layout_LoadPoint(position, FILE_season_saveload, (*(int *)lbl_1_data_15AAA8));
     resource = lbl_1_data_15AAA0;
-    Screen_AddTitleAt(object, position[0], position[1], 0x848, resource);
+    Screen_AddTitleAt(object, position[0], position[1], FILE_season_saveload, resource);
     ListCursor_InitLine((u8 *)object + 0x2BA8, 3, 0, 0);
     SeasonSystemMenu_BuildSystemOptions(object);
     SeasonSystemMenu_RefreshSystemCursor(object, 0);
@@ -912,7 +913,7 @@ extern "C" void SeasonSystemMenu_RefreshSystemCursor(void *self, int arg1) {
     u8 *p;
     u8 *arg0 = (u8 *)self;
     if (arg1 != 0) {
-        CursorFrame_FitPictureFromFile(*(void **)(arg0 + 0x2C18), 0x848, lbl_1_data_15AAA4, 1);
+        CursorFrame_FitPictureFromFile(*(void **)(arg0 + 0x2C18), FILE_season_saveload, lbl_1_data_15AAA4, 1);
         Pane_SetPos(*(void **)(arg0 + 0x2C18), ((void *(*)(void *))Pane_GetPos)(*(void **)(arg0 + 0x2C14)));
         SeasonSystemMenu_SetStep(arg0, 2);
     } else {
@@ -951,7 +952,7 @@ extern "C" void fn_1_14344(void);
 extern "C" void SeasonSystemMenu_BuildSystemOptions(void *self_) {
     s32 i;
     S6635A8 *self = (S6635A8 *)self_;
-    self->m2C14 = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0x848, lbl_1_data_15AAA4, 0);
+    self->m2C14 = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), FILE_season_saveload, lbl_1_data_15AAA4, 0);
     self->m2C18 = CursorFrame_New((void *)Screen_GetLayer(self, 9), 0);
     Pane_SetRoot(self->m2C18, 0);
     CursorFrame_SetStill((void *)self->m2C18, 1);
@@ -959,15 +960,15 @@ extern "C" void SeasonSystemMenu_BuildSystemOptions(void *self_) {
         V6635A8 a, b, c, d;
         self->m2C1C[i] = (O6635A8 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 9), 0);
         Pane_SetRoot(self->m2C1C[i], 0);
-        SeasonLayout_GetPicturePosition(&a, 0x848, sOptionPictures[i]);
+        SeasonLayout_GetPicturePosition(&a, FILE_season_saveload, sOptionPictures[i]);
         Pane_SetPos(self->m2C1C[i], &a);
-        SeasonLayout_GetIntegerBounds(&b, 0x848, 0x40040604, 0x40040608);
+        SeasonLayout_GetIntegerBounds(&b, FILE_season_saveload, 0x40040604, 0x40040608);
         self->m2C1C[i]->v40((f32)Rect_GetWidth(&b));
-        SeasonLayout_GetIntegerBounds(&c, 0x848, 0x40040604, 0x40040608);
+        SeasonLayout_GetIntegerBounds(&c, FILE_season_saveload, 0x40040604, 0x40040608);
         self->m2C1C[i]->v44((f32)Rect_GetHeight(&c));
         self->m2C28[i] = (O6635A8 *)((s32 (*)(s32, s32, s32))fn_1_686708)((s32)((void *)Screen_GetLayer(self, 9)), (s32)(i), (s32)(0));
         Pane_SetRoot(self->m2C28[i], 0);
-        SeasonLayout_GetPicturePosition(&d, 0x848, sOptionPictures[i]);
+        SeasonLayout_GetPicturePosition(&d, FILE_season_saveload, sOptionPictures[i]);
         Pane_SetPos(self->m2C28[i], &d);
     }
     self->m2C34 = YesNoWindow_Add((void *)Screen_GetLayer(self, 0xC), 1, 5, 0, 0);

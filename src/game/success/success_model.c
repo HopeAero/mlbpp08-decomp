@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/success/types.h"
@@ -1265,14 +1266,14 @@ extern "C" void SuccessModel_SetSlide(u8 *arg0, s32 arg1) {
 
 extern void *lbl_1_data_48CC8[];
 /* Makes a picture that changes between two pictures of a file. */
-void *BlinkPicture_CreateFromPictures(u8 *arg0, void *parent, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 x, f32 y, s32 arg8) {
+void *BlinkPicture_CreateFromPictures(u8 *arg0, void *parent, s32 file, s32 offset, s32 arg4, s32 arg5, f32 x, f32 y, s32 arg8) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_48CC8);
     Pane_Create(arg0 + 0x40);
-    *(s32 *)(arg0 + 0x120) = arg3;
+    *(s32 *)(arg0 + 0x120) = offset;
     *(s32 *)(arg0 + 0x124) = arg4;
     Picture_Create(arg0 + 0x130);
-    *(s32 *)(arg0 + 0x230) = arg2;
+    *(s32 *)(arg0 + 0x230) = file;
     *(s32 *)(arg0 + 0x234) = arg5;
     *(f32 *)(arg0 + 0x238) = x;
     *(f32 *)(arg0 + 0x23C) = y;
@@ -1285,7 +1286,7 @@ void *BlinkPicture_CreateFromPictures(u8 *arg0, void *parent, s32 arg2, s32 arg3
     Pane_SetRoot(arg0 + 0x40, 0);
     Screen_AttachNode(arg0 + 0x130, (void *)((arg0 + 0x40)));
     Pane_SetRoot(arg0 + 0x130, 0);
-    Picture_Load(arg0 + 0x130, arg2, arg3);
+    Picture_Load(arg0 + 0x130, file, offset);
     if (arg0[0x24C] != 0) {
         *(f32 *)(arg0 + 0x250) = Pane_GetWorldX(arg0 + 0x40);
         *(f32 *)(arg0 + 0x254) = Pane_GetWorldY(arg0 + 0x40);
@@ -1301,14 +1302,14 @@ void *BlinkPicture_CreateFromPictures(u8 *arg0, void *parent, s32 arg2, s32 arg3
 }
 
 /* Makes a picture that changes between two groups of pictures of a file. */
-void *BlinkPicture_CreateFromLayouts(u8 *arg0, void *parent, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 x, f32 y, s32 arg8) {
+void *BlinkPicture_CreateFromLayouts(u8 *arg0, void *parent, s32 file, s32 offset, s32 arg4, s32 arg5, f32 x, f32 y, s32 arg8) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_48CC8);
     Pane_Create(arg0 + 0x40);
-    *(s32 *)(arg0 + 0x128) = arg3;
+    *(s32 *)(arg0 + 0x128) = offset;
     *(s32 *)(arg0 + 0x12C) = arg4;
     Picture_Create(arg0 + 0x130);
-    *(s32 *)(arg0 + 0x230) = arg2;
+    *(s32 *)(arg0 + 0x230) = file;
     *(s32 *)(arg0 + 0x234) = arg5;
     *(f32 *)(arg0 + 0x238) = x;
     *(f32 *)(arg0 + 0x23C) = y;
@@ -1321,8 +1322,8 @@ void *BlinkPicture_CreateFromLayouts(u8 *arg0, void *parent, s32 arg2, s32 arg3,
     Pane_SetRoot(arg0 + 0x40, 0);
     Screen_AttachNode(arg0 + 0x130, (void *)((arg0 + 0x40)));
     *(void **)(arg0 + 0x25C) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(arg0 + 0x25C), arg2, arg3);
-    Picture_Load(arg0 + 0x130, arg2, (s32)SurfBuilder_Build(*(void **)(arg0 + 0x25C), 1));
+    SurfBuilder_AddGroup(*(void **)(arg0 + 0x25C), file, offset);
+    Picture_Load(arg0 + 0x130, file, (s32)SurfBuilder_Build(*(void **)(arg0 + 0x25C), 1));
     Pane_SetRoot(arg0 + 0x130, 0);
     if (arg0[0x24C] != 0) {
         *(f32 *)(arg0 + 0x250) = Pane_GetWorldX(arg0 + 0x40);
@@ -2540,7 +2541,7 @@ extern "C" void SuccessEndMenu_DestroyParts(void *arg0) {
 #pragma opt_common_subs off
 
 const s32 lbl_1_rodata_17B50[2] = { 0, 0 };
-const s32 lbl_1_rodata_17B58[3] = { 4354, 1671, 0 };
+const s32 lbl_1_rodata_17B58[3] = { FILE_ScsEndMenu, FILE_env_team_logo, 0 };
 const u8 lbl_1_rodata_17B64[12] = { 0, 3, 2, 4, 2, 0, 0, 0, 0, 0, 0, 0 };
 const u8 lbl_1_rodata_17B70[44] = {
     0, 241, 1, 4, 1, 0, 1, 18, 0, 0, 1, 20, 1, 10, 1, 16, 1, 13, 0, 0, 0, 252, 0, 253, 1, 4, 1, 7, 1, 4, 1, 15, 1,

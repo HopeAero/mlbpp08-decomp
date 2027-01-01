@@ -1,5 +1,6 @@
 /* Functions from 0x006D589C to 0x006E0FD0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -201,7 +202,7 @@ void ShopTalk_BuildWindow(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     *(void **)((u8 *)arg0 + 0xDC) = TextWindow_New(ShopNotices_GetScreen(ShopNotices_Get()), arg0, 2, 1, 0);
-    Layout_LoadPoint(pos, 0x680, 0x4012 * 0x10000 - 0x4D30);
+    Layout_LoadPoint(pos, FILE_env_shop, 0x4012 * 0x10000 - 0x4D30);
     TextWindow_SetPosXY(*(void **)((u8 *)arg0 + 0xDC), pos[0], pos[1]);
     fn_1_2809D8(*(void **)((u8 *)arg0 + 0xDC), 0xF);
     TextWindow_SetLetterSpacing(*(void **)((u8 *)arg0 + 0xDC), 0);
@@ -421,7 +422,7 @@ extern "C" void ShopCardOffer_SayOffer(void *arg0) {
 extern "C" void ShopCardOffer_BuildPoster(void *arg0) {
     u8 *p = (u8 *)arg0;
     *(void **)(p + 0x1F0) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(p + 0x1F0), 0x680, 0x4011B964);
+    SurfBuilder_AddGroup(*(void **)(p + 0x1F0), FILE_env_shop, 0x4011B964);
     Screen_AttachNode(p + 0xF0, (void *)arg0);
     Pane_SetRoot(p + 0xF0, 0);
     Picture_SetData(p + 0xF0, SurfBuilder_Build(*(void **)(p + 0x1F0), 1));

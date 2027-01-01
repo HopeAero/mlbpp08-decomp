@@ -16,7 +16,7 @@ Checked against the whole disc (RL8E54): the 2,423 files, 3,249 models and 20,57
 
 ## `project.bin`
 
-`Project_*` in [`shape.c`](../src/engine/model/shape.c). The first 0x3D800 bytes say what there is (`Project`, `ProjectEntry`, `ProjectPlaces`), and the files come after. The game asks for a file by its number (`FileLoader_Request(files, 0xB82)`), and the table also has its name: 0xB82 is `gamestartdemo.pack`.
+`Project_*` in [`shape.c`](../src/engine/model/shape.c). The first 0x3D800 bytes say what there is (`Project`, `ProjectEntry`, `ProjectPlaces`), and the files come after. The game asks for a file by its number (`FileLoader_Request(files, FILE_gamestartdemo)`), and the table also has its name: 0xB82 is `gamestartdemo.pack`. [`files.h`](../include/engine/file/files.h) has all the names; `python tools/disc_files.py project.bin --header` writes it again.
 
 To list them or take them out of your own copy:
 

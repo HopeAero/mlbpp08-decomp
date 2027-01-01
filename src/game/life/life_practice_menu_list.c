@@ -1,5 +1,6 @@
 /* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -361,10 +362,10 @@ extern "C" void LifePracticeList_Build(List4068 *self, void *parent) {
     PanelHolder_Set(&self->frame, Screen_CreatePanel(self, 0));
     Pane_SetRoot(PanelHolder_Access(&self->frame), 0);
     {
-        s16 *to = Layout_GetPlace(0x10B8, 0x400000B4);
+        s16 *to = Layout_GetPlace(FILE_mylife_camp, 0x400000B4);
         s32 width = to[0];
         s32 height = to[1];
-        s16 *from = Layout_GetPlace(0x10B8, 0x400000B0);
+        s16 *from = Layout_GetPlace(FILE_mylife_camp, 0x400000B0);
         width -= from[0];
         height -= from[1];
         ((Frame4068 *)PanelHolder_Access(&self->frame))->resize(width, height);
@@ -373,7 +374,7 @@ extern "C" void LifePracticeList_Build(List4068 *self, void *parent) {
     Screen_AttachNode(self->window, self);
     Pane_SetRoot(self->window, 0);
     {
-        s16 *area = Layout_GetArea(0x10B8, 0x400000D8);
+        s16 *area = Layout_GetArea(FILE_mylife_camp, 0x400000D8);
         f32 clip[4];
         Math_ClearRect(clip);
         clip[0] = area[0];
@@ -385,15 +386,15 @@ extern "C" void LifePracticeList_Build(List4068 *self, void *parent) {
         Pane_SetClipping(self->window, 1);
     }
     for (i = 0; i < 4; i++) {
-        self->color[i] = (s32)FileData_LoadPalette(0x10B8, groupTex4068[i]);
+        self->color[i] = (s32)FileData_LoadPalette(FILE_mylife_camp, groupTex4068[i]);
         self->colors[i].count = 1;
         self->colors[i].list = &self->color[i];
     }
     Screen_AttachNode(self->body, self->window);
     Pane_SetRoot(self->body, 0);
     {
-        step = Layout_GetPlace(0x10B8, 0x400000D4)[1];
-        s16 *at = Layout_GetPlace(0x10B8, 0x400000D0);
+        step = Layout_GetPlace(FILE_mylife_camp, 0x400000D4)[1];
+        s16 *at = Layout_GetPlace(FILE_mylife_camp, 0x400000D0);
         step -= at[1];
         self->rowHeight = step;
         for (j = 0, down = 0; j < 6; j++) {
@@ -414,8 +415,8 @@ extern "C" void LifePracticeList_Build(List4068 *self, void *parent) {
         }
     }
     {
-        s32 height = Layout_GetPlace(0x10B8, 0x400000C8)[1];
-        s16 *at = Layout_GetPlace(0x10B8, 0x400000C4);
+        s32 height = Layout_GetPlace(FILE_mylife_camp, 0x400000C8)[1];
+        s16 *at = Layout_GetPlace(FILE_mylife_camp, 0x400000C4);
         height -= at[1];
         self->scrollBar = ScrollBar_Add(parent, self, ListCursor_GetCount(self->cursor), 5, 0, height, 0, 1, 0.125f);
         Pane_SetRoot(fn_1_10D1C(self->scrollBar), 0);
@@ -425,7 +426,7 @@ extern "C" void LifePracticeList_Build(List4068 *self, void *parent) {
     Pane_SetRoot(((void *(*)(void *))CursorFrameHolder_Access)(&self->mark), 0);
     CursorFrame_SetSize(((void *(*)(void *))CursorFrameHolder_Access)(&self->mark), 214.0f, 30.0f);
     {
-        s16 *at = Layout_GetPlace(0x10B8, 0x400000BC);
+        s16 *at = Layout_GetPlace(FILE_mylife_camp, 0x400000BC);
         self->markX = at[0];
         self->markY = at[1];
         self->markX += self->x;
@@ -441,7 +442,8 @@ extern "C" void LifePracticeList_Build(List4068 *self, void *parent) {
         found = 0;
         for (k = 0; k < (u32)DrillList_GetSize((int *)self->items); k++) {
             if (LifePracticeList_IsTeamTheme(self, kind, *DrillList_At(self->items, k))) {
-                SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(&self->newsIcons), 0x10B8, newTex4068, self->x, (s16)(self->y + self->rowHeight * k));
+                SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(&self->newsIcons), FILE_mylife_camp, newTex4068,
+                    self->x, (s16)(self->y + self->rowHeight * k));
                 found++;
             }
         }
@@ -498,7 +500,7 @@ extern "C" void Picture_SetPalettes(void *, void *);
 __declspec(section ".rodata") static Groups4068 groups4068 = { { 1, 1, 1, 1, 3, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2 } };
 /* puts a word on a line, in its colours */
 static inline void write4068(Label4068 *level, s16 *at, s32 tex, Colors4068 *colors) {
-    Picture_Load(level, 0x10B8, tex);
+    Picture_Load(level, FILE_mylife_camp, tex);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(level, at[0], at[1]);
     Picture_SetPalettes(level, colors);
     level->show(1);
@@ -510,30 +512,32 @@ extern "C" void LifePracticeList_DrawRow(u8 *arg0, s32 line, s32 ability, s32 ra
     void **icons = &self->icons[line];
 
     SurfBuilder_Clear(ComposedPictureHolder_Get(icons));
-    SurfBuilder_AddGroup(ComposedPictureHolder_Get(icons), 0x10B8, lineTex4068);
+    SurfBuilder_AddGroup(ComposedPictureHolder_Get(icons), FILE_mylife_camp, lineTex4068);
     if ((u32)ability <= 8) {
-        SurfBuilder_AddFromFile(ComposedPictureHolder_Get(icons), 0x10B8, nameTex4068[ability]);
-        SurfBuilder_AddFromFile(ComposedPictureHolder_Get(icons), 0x10B8, backTex4068[(u8)rating]);
-        s16 *at = Layout_GetPlace(0x10B8, 0x400000BC);
+        SurfBuilder_AddFromFile(ComposedPictureHolder_Get(icons), FILE_mylife_camp, nameTex4068[ability]);
+        SurfBuilder_AddFromFile(ComposedPictureHolder_Get(icons), FILE_mylife_camp, backTex4068[(u8)rating]);
+        s16 *at = Layout_GetPlace(FILE_mylife_camp, 0x400000BC);
         write4068(&self->level[line], at, levelTex4068[ability][(u8)rating], &self->colors[groups.of[ability]]);
     } else if (ability >= 9 && ability <= 32) {
-        SurfBuilder_AddFromFile(ComposedPictureHolder_Get(icons), 0x10B8, signTex4068[(u8)rating]);
-        s16 *at = Layout_GetPlace(0x10B8, 0x400000BC);
-        SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(icons), 0x10B8, specialBackTex4068, at[0], at[1]);
+        SurfBuilder_AddFromFile(ComposedPictureHolder_Get(icons), FILE_mylife_camp, signTex4068[(u8)rating]);
+        s16 *at = Layout_GetPlace(FILE_mylife_camp, 0x400000BC);
+        SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(icons), FILE_mylife_camp, specialBackTex4068, at[0], at[1]);
         Rect4068 name;
         Rect4068 mark;
-        Picture_FindPartRect(&name, 0x10B8, specialTex4068[(u32)(ability - 9)], 0);
-        Picture_FindPartRect(&mark, 0x10B8, markTex4068[(u8)rating], 0);
+        Picture_FindPartRect(&name, FILE_mylife_camp, specialTex4068[(u32)(ability - 9)], 0);
+        Picture_FindPartRect(&mark, FILE_mylife_camp, markTex4068[(u8)rating], 0);
         s32 width = name.right - name.left;
         s32 half = width + (mark.right - mark.left);
-        at = Layout_GetPlace(0x10B8, 0x400000C0);
+        at = Layout_GetPlace(FILE_mylife_camp, 0x400000C0);
         half = (u32)half >> 1;
-        SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(icons), 0x10B8, specialTex4068[(u32)(ability - 9)], (s16)(at[0] - half), at[1]);
-        SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(icons), 0x10B8, markTex4068[(u8)rating], (s16)(at[0] - half + width), at[1]);
+        SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(icons), FILE_mylife_camp,
+            specialTex4068[(u32)(ability - 9)], (s16)(at[0] - half), at[1]);
+        SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(icons), FILE_mylife_camp, markTex4068[(u8)rating],
+            (s16)(at[0] - half + width), at[1]);
         self->level[line].show(0);
     } else {
-        SurfBuilder_AddFromFile(ComposedPictureHolder_Get(icons), 0x10B8, plainTex4068);
-        s16 *at = Layout_GetPlace(0x10B8, 0x400000BC);
+        SurfBuilder_AddFromFile(ComposedPictureHolder_Get(icons), FILE_mylife_camp, plainTex4068);
+        s16 *at = Layout_GetPlace(FILE_mylife_camp, 0x400000BC);
         write4068(&self->level[line], at, styleTex4068[(u32)(ability - 33)], &self->colors[groups.of[ability]]);
     }
     Picture_SetData(self->line[line], SurfBuilder_Build(ComposedPictureHolder_Get(icons), 1));

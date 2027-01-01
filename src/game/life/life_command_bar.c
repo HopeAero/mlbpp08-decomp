@@ -1,5 +1,6 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -669,18 +670,20 @@ void LifeCommandBar_Build(u8 *self, void *arg) {
     ((void (*)(void *, void *))ComposedPictureHolder_Set)(self + 0x440, SurfBuilder_Create(0x40));
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0x450, self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x450, 0);
-    Picture_Load(self + 0x450, 0x109A, 0x40001100);
+    Picture_Load(self + 0x450, FILE_mylife_main_icon, 0x40001100);
     ((LifeCommandBar *)self)->paletteCycler = ((void *(*)(void *, s32))PaletteCycler_New)(arg, 2);
-    ((void (*)(void *, s32, void *))PaletteCycler_SetPalette)(((LifeCommandBar *)self)->paletteCycler, 0, ((void *(*)(s32, u32))FileData_LoadPalette)(0x1F, 0x40087B40));
-    ((void (*)(void *, s32, void *))PaletteCycler_SetPalette)(((LifeCommandBar *)self)->paletteCycler, 1, ((void *(*)(s32, u32))FileData_LoadPalette)(0x1F, 0x40088860));
+    ((void (*)(void *, s32, void *))PaletteCycler_SetPalette)(((LifeCommandBar *)self)->paletteCycler, 0,
+        ((void *(*)(s32, u32))FileData_LoadPalette)(FILE_env_common, 0x40087B40));
+    ((void (*)(void *, s32, void *))PaletteCycler_SetPalette)(((LifeCommandBar *)self)->paletteCycler, 1,
+        ((void *(*)(s32, u32))FileData_LoadPalette)(FILE_env_common, 0x40088860));
     ((void (*)(void *, void *))PaletteCycler_BindPicture)(((LifeCommandBar *)self)->paletteCycler, self + 0x450);
     PaletteCycler_SetActive((u8 *)((LifeCommandBar *)self)->paletteCycler, 1);
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0x340, self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x340, 0);
     ((void (*)(void *, void *))ComposedPictureHolder_Set)(self + 0x444, SurfBuilder_Create(0x40));
-    ((void (*)(void *, void *))fn_1_71920)(self + 0x22C, Layout_GetPlace(0x1092, 0x4000003C));
+    ((void (*)(void *, void *))fn_1_71920)(self + 0x22C, Layout_GetPlace(FILE_mylife_main, 0x4000003C));
     {
-        Pt494DA4 *p = (Pt494DA4 *)Layout_GetPlace(0x1092, 0x40000040);
+        Pt494DA4 *p = (Pt494DA4 *)Layout_GetPlace(FILE_mylife_main, 0x40000040);
         ((Pt494DA4 *)(self + 0x230))->x = p->x - ((Pt494DA4 *)(self + 0x22C))->x;
         ((Pt494DA4 *)(self + 0x230))->y = p->y - ((Pt494DA4 *)(self + 0x22C))->y;
     }
@@ -825,24 +828,27 @@ void LifeCommandBar_Draw(u8 *self) {
     SurfBuilder_Clear(ComposedPictureHolder_Get(self + 0x444));
     SurfBuilder_Clear(ComposedPictureHolder_Get(self + 0x440));
     for (i = 0; i < LifeCommandBar_CountOptions(self, 0); i++) {
-        SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + 0x444), 0x109A, lbl_1_data_13C4D0[((Obj495238 *)self)->a[i].id],
+        SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + 0x444), FILE_mylife_main_icon,
+            lbl_1_data_13C4D0[((Obj495238 *)self)->a[i].id],
                     (s16)(((LifeCommandBar *)self)->unk22C + i * ((LifeCommandBar *)self)->unk230), ((LifeCommandBar *)self)->unk22E);
-        SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + 0x440), 0x109A, lbl_1_data_13C570[0],
+        SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + 0x440), FILE_mylife_main_icon, lbl_1_data_13C570[0],
                     (s16)(((LifeCommandBar *)self)->unk22C + i * ((LifeCommandBar *)self)->unk230), ((LifeCommandBar *)self)->unk22E);
         if (((LifeCommandBar *)self)->level == 1 && i != ListCursor_GetIndex(self + 0xE4)) {
-            SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + 0x444), 0x109A, lbl_1_data_13C520[((Obj495238 *)self)->a[i].id],
+            SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + 0x444), FILE_mylife_main_icon,
+                lbl_1_data_13C520[((Obj495238 *)self)->a[i].id],
                         (s16)(((LifeCommandBar *)self)->unk22C + i * ((LifeCommandBar *)self)->unk230), ((LifeCommandBar *)self)->unk22E);
         }
     }
     for (j = 0; j < LifeCommandBar_CountOptions(self, 1); j++) {
         i = ((LifeCommandBar *)self)->unk230;
         k = i * ListCursor_GetIndex(self + 0xE4); i = (s16)(j * i + (k + ((LifeCommandBar *)self)->unk22C));
-        SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + 0x444), 0x109A, lbl_1_data_13C4D0[((Obj495238 *)self)->b[j].id],
+        SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + 0x444), FILE_mylife_main_icon,
+            lbl_1_data_13C4D0[((Obj495238 *)self)->b[j].id],
                     i, (s16)(((LifeCommandBar *)self)->unk22E + ((LifeCommandBar *)self)->unk232));
         {
             i = ((LifeCommandBar *)self)->unk230;
             k = i * ListCursor_GetIndex(self + 0xE4); i = (s16)(j * i + (k + ((LifeCommandBar *)self)->unk22C));
-            SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + 0x440), 0x109A, lbl_1_data_13C570[0],
+            SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + 0x440), FILE_mylife_main_icon, lbl_1_data_13C570[0],
                         i, (s16)(((LifeCommandBar *)self)->unk22E + ((LifeCommandBar *)self)->unk232));
         }
     }

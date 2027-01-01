@@ -1,5 +1,6 @@
 /* Functions from 0x000159D0 to 0x00017D5C of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -462,7 +463,8 @@ extern "C" void TeamListsMenu_Release(void *arg0) {
 /* Asks for the files of the screen, with those of the name and logo of the team's base club. */
 extern "C" void TeamListsMenu_LoadFiles(void *arg0) {
     s32 out[20] = {0};
-    Tbl161D8 t = { { 31, 1671, 3037, 537, 2713, 538, 132, 2699, 0 } };
+    Tbl161D8 t = { { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag,
+        FILE_env_arrange_main, FILE_env_arrange_teamlogo, FILE_env_teamname, FILE_env_arrange_team_data_ranking, 0 } };
     s32 *src = t.v;
     s32 *dst = out;
     s32 n = 0;
@@ -499,8 +501,8 @@ extern "C" void TeamListsMenu_Build(u8 *self) {
     V162E8 a, b;
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
-    Layout_LoadPoint(&a, 0xa99, 0x400000e4);
-    Layout_LoadPoint(&b, 0xa99, 0x400000e8);
+    Layout_LoadPoint(&a, FILE_env_arrange_main, 0x400000e4);
+    Layout_LoadPoint(&b, FILE_env_arrange_main, 0x400000e8);
     *(O162E8 **)(self + 0x30f0) = (O162E8 *)(Screen_CreatePanel)((s32)(self + 0x2940), 0);
     Pane_SetRoot(*(O162E8 **)(self + 0x30f0), 0);
     (*(O162E8 **)(self + 0x30f0))->m3C(359.0f, 67.0f);
@@ -514,29 +516,29 @@ extern "C" void TeamListsMenu_Build(u8 *self) {
     Math_ClearVec4(&c);
     Math_ClearVec4(&d);
     if (((s32 (*)(s32))Input_IsWiiRemote)(0) == 1) {
-        Layout_LoadPoint(&c, 0xa99, 0x40000104);
-        Layout_LoadPoint(&d, 0xa99, 0x40000108);
+        Layout_LoadPoint(&c, FILE_env_arrange_main, 0x40000104);
+        Layout_LoadPoint(&d, FILE_env_arrange_main, 0x40000108);
     } else {
-        Layout_LoadPoint(&c, 0xa99, 0x400000ec);
-        Layout_LoadPoint(&d, 0xa99, 0x400000f0);
+        Layout_LoadPoint(&c, FILE_env_arrange_main, 0x400000ec);
+        Layout_LoadPoint(&d, FILE_env_arrange_main, 0x400000f0);
     }
     Screen_AttachNode(self + 0x3100, (void *)((self + 0x2940)));
     Pane_SetRoot(self + 0x3100, 0);
-    Picture_Load(self + 0x3100, 0x1f, (s32)((s32 (*)(s32, s32))Input_GetButtonPicture)(4, 0));
+    Picture_Load(self + 0x3100, FILE_env_common, (s32)((s32 (*)(s32, s32))Input_GetButtonPicture)(4, 0));
     Pane_SetPosXY(self + 0x3100, c.x, c.y);
     Screen_AttachNode(self + 0x3200, (void *)((self + 0x2940)));
     Pane_SetRoot(self + 0x3200, 0);
-    Picture_Load(self + 0x3200, 0x1f, (s32)((s32 (*)(s32, s32))Input_GetButtonPicture)(5, 0));
+    Picture_Load(self + 0x3200, FILE_env_common, (s32)((s32 (*)(s32, s32))Input_GetButtonPicture)(5, 0));
     Pane_SetPosXY(self + 0x3200, d.x, d.y);
     V162E8 e, f;
     Math_ClearVec4(&e);
     Math_ClearVec4(&f);
     if (((s32 (*)(s32))Input_IsWiiRemote)(0) == 1) {
-        Layout_LoadPoint(&e, 0xa99, 0x400000fc);
-        Layout_LoadPoint(&f, 0xa99, 0x40000100);
+        Layout_LoadPoint(&e, FILE_env_arrange_main, 0x400000fc);
+        Layout_LoadPoint(&f, FILE_env_arrange_main, 0x40000100);
     } else {
-        Layout_LoadPoint(&e, 0xa99, 0x400000f4);
-        Layout_LoadPoint(&f, 0xa99, 0x400000f8);
+        Layout_LoadPoint(&e, FILE_env_arrange_main, 0x400000f4);
+        Layout_LoadPoint(&f, FILE_env_arrange_main, 0x400000f8);
     }
     *(void **)(self + 0x30f8) = (void *)((void *(*)(void *, s32))Screen_CreateButtonIcon)(self + 0x2940, 0);
     *(void **)(self + 0x30fc) = (void *)((void *(*)(void *, s32))Screen_CreateButtonIcon)(self + 0x2940, 1);
@@ -596,13 +598,13 @@ void TeamListsMenu_BuildLogo(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     f32 pos2[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0xA99, 0x40000110);
+    Layout_LoadPoint(pos, FILE_env_arrange_main, 0x40000110);
     M2C_FIELD(arg0, void **, 0x3300) = TeamWordmark_CreateIn((u8 *)arg0 + 0x2940, 4, 0);
     Pane_SetRoot(M2C_FIELD(arg0, void **, 0x3300), 0);
     Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x3300), pos[0], pos[1]);
     TeamWordmark_RefreshArrangeTeam(M2C_FIELD(arg0, void **, 0x3300), Arrange_GetEditedSlot());
     Math_ClearVec4(pos2);
-    Layout_LoadPoint(pos2, 0xA99, 0x40000114);
+    Layout_LoadPoint(pos2, FILE_env_arrange_main, 0x40000114);
     M2C_FIELD(arg0, void **, 0x3304) = TeamCell_CreateForMatch((u8 *)arg0 + 0x2940, Arrange_GetEditedSlot()[1] + 0x21, 0, 2, pos2[0], pos2[1]);
 }
 #pragma cplusplus on
@@ -631,18 +633,18 @@ extern "C" void TeamListsMenu_BuildLists(u8 *self)
         s32 *row = t.v[i];
         E167E8 *e = &((W167E8 *)self)->e[i];
         e->p0 = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(e->p0, 0xA99, row[1]);
-        SurfBuilder_AddGroup(e->p0, 0xA99, row[3]);
+        SurfBuilder_AddGroup(e->p0, FILE_env_arrange_main, row[1]);
+        SurfBuilder_AddGroup(e->p0, FILE_env_arrange_main, row[3]);
         Screen_AttachNode(e->a, (void *)((self + 0x2940)));
         Pane_SetRoot(e->a, 0);
         Picture_SetData(e->a, SurfBuilder_Build(e->p0, 1));
         e->p1 = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(e->p1, 0xA99, row[2]);
+        SurfBuilder_AddGroup(e->p1, FILE_env_arrange_main, row[2]);
         Screen_AttachNode(e->b, (void *)((self + 0x2940)));
         Pane_SetRoot(e->b, 0);
         Picture_SetData(e->b, SurfBuilder_Build(e->p1, 1));
         e->p2 = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(e->p2, 0xA99, row[0]);
+        SurfBuilder_AddGroup(e->p2, FILE_env_arrange_main, row[0]);
         Screen_AttachNode(e->c, (void *)((self + 0x2940)));
         Pane_SetRoot(e->c, 0);
         Picture_SetData(e->c, SurfBuilder_Build(e->p2, 1));
@@ -661,9 +663,9 @@ extern "C" void TeamListsMenu_BuildLists(u8 *self)
         Math_ClearVec4(&p1);
         Math_ClearVec4(&p2);
         Math_ClearVec4(&p3);
-        Layout_LoadPoint(&p1, 0xA99, 0x40000118);
-        Layout_LoadPoint(&p2, 0xA99, 0x4000011C);
-        Layout_LoadPoint(&p3, 0xA99, 0x40000120);
+        Layout_LoadPoint(&p1, FILE_env_arrange_main, 0x40000118);
+        Layout_LoadPoint(&p2, FILE_env_arrange_main, 0x4000011C);
+        Layout_LoadPoint(&p3, FILE_env_arrange_main, 0x40000120);
         dx = p2.x - p1.x;
         dy = p3.y - p1.y;
         { void *o; s32 j;

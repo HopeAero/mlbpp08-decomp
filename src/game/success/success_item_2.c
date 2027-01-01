@@ -1,5 +1,6 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/success/types.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -525,20 +526,20 @@ extern "C" void SuccessEquipList_DrawDetails(void *arg0, s32 page) {
 
 /* Draws one picture of the common set on a layer of the list of gear. */
 void SuccessEquipList_DrawFramePicture(SuccessEquipList *self, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)((u8 *)self + 0x70 + arg1 * 4)), 0xEF5, lbl_1_data_50394[arg2], arg3, arg4);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)((u8 *)self + 0x70 + arg1 * 4)), FILE_ScsDispBase1, lbl_1_data_50394[arg2], arg3, arg4);
     self->unk90 = self->unk90 | (1 << arg1);
 }
 
 /* Draws one picture of its own set on a layer of the list of gear. */
 void SuccessEquipList_DrawPicture(SuccessEquipList *self, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)((u8 *)self + 0x70 + arg1 * 4)), 0x10F1, lbl_1_data_50370[arg2], arg3, arg4);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)((u8 *)self + 0x70 + arg1 * 4)), FILE_ScsItemEqp, lbl_1_data_50370[arg2], arg3, arg4);
     self->unk90 = self->unk90 | (1 << arg1);
 }
 
 /* Draws a number or a small sign on a layer of the list of gear. */
 void SuccessEquipList_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     u16 *flags = (u16 *)(arg0 + 0x90);
-    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x70 + arg1 * 4)), 0x10F1, lbl_1_data_503B8[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x70 + arg1 * 4)), FILE_ScsItemEqp, lbl_1_data_503B8[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 #pragma use_lmw_stmw on
@@ -644,7 +645,7 @@ extern "C" void SuccessEquipList_DrawCursor(SuccessEquipList *self) {
         *(Obj1F01B0 **)((u8 *)self + 0x38) = 0;
     }
     self->surfBuilder38 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->surfBuilder38, 0xEF5, lbl_1_data_50394[(s8)self->unk42]);
+    SurfBuilder_AddGroup(self->surfBuilder38, FILE_ScsDispBase1, lbl_1_data_50394[(s8)self->unk42]);
     Picture_SetData(self->unk3C, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)self + 0x38)), 1)));
     Pane_SetPosXY(self->unk3C, (f32)((s8)self->unk40 * 0x2C + 0x27), 168.0f);
     (*(Obj1EBD04 **)((u8 *)self + 0x3C))->vf10(1);
@@ -667,7 +668,7 @@ extern "C" void SuccessEquipList_BuildDiscardWindow(SuccessEquipList *self) {
     self->unkEA = 0;
     self->surfBuilderD8 = SurfBuilder_Create(0x40);
     self->emptyDC = Picture_AddEmpty(self->unk80);
-    SurfBuilder_AddFromFile(self->surfBuilderD8, 0xEF5, 0x4000C704);
+    SurfBuilder_AddFromFile(self->surfBuilderD8, FILE_ScsDispBase1, 0x4000C704);
     Picture_SetData(self->emptyDC, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)self + 0xD8)), 1)));
     (*(Obj1EBD04 **)((u8 *)self + 0xDC))->vf10(0);
     self->unkE4 = 0;

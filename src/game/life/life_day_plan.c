@@ -1,5 +1,6 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -187,8 +188,8 @@ extern "C" void LifeDayPlan_Build(void *arg0) {
     (*(VObj49D7B0 **)(p + 0x2E0))->vf10(0);
     Screen_AttachNode(p + 0x1E0, arg0);
     Pane_SetRoot(p + 0x1E0, 0);
-    pos = Layout_GetPlace(0x10E7, 0x400000E4);
-    Picture_Load(p + 0x1E0, 0x10E7, 0x40001FD8);
+    pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000E4);
+    Picture_Load(p + 0x1E0, FILE_mylife_mini_schedule, 0x40001FD8);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(p + 0x1E0, pos[0], pos[1]);
     ((VObj49D7B0 *)(p + 0x1E0))->vf10(0);
 }
@@ -210,44 +211,44 @@ extern "C" void LifeDayPlan_SetPlan(u8 *self, P4995C8 *p)
     if (p->x0 != p->x4) {
         flag = 1;
     }
-    SurfBuilder_AddGroup(*(void **)(self + 0xDC), 0x10E7, lbl_1_data_13CAA0[flag]);
-    pos = Layout_GetPlace(0x10E7, 0x400000DC);
-    SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), 0x10E7, lbl_1_data_13CAE0[p->x8], pos[0], pos[1]);
-    pos = Layout_GetPlace(0x10E7, 0x400000E0);
-    SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), 0x10E7, lbl_1_data_13CAEC[p->x18], pos[0], pos[1]);
+    SurfBuilder_AddGroup(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, lbl_1_data_13CAA0[flag]);
+    pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000DC);
+    SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, lbl_1_data_13CAE0[p->x8], pos[0], pos[1]);
+    pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000E0);
+    SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, lbl_1_data_13CAEC[p->x18], pos[0], pos[1]);
     if (flag == 0) {
-        pos = Layout_GetPlace(0x10E7, 0x400000C4);
-        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), 0x10E7, 0x40001EF8, pos[0], pos[1]);
-        pos = Layout_GetPlace(0x10E7, 0x400000D0);
-        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), 0x10E7, lbl_1_data_13CAA8[p->x0], pos[0], pos[1]);
-        pos = Layout_GetPlace(0x10E7, 0x400000B8);
-        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), 0x10E7, 0x40001F6C, pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000C4);
+        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, 0x40001EF8, pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000D0);
+        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, lbl_1_data_13CAA8[p->x0], pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000B8);
+        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, 0x40001F6C, pos[0], pos[1]);
     } else {
-        pos = Layout_GetPlace(0x10E7, 0x400000BC);
-        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), 0x10E7, 0x40001E68, pos[0], pos[1]);
-        pos = Layout_GetPlace(0x10E7, 0x400000C8);
-        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), 0x10E7, lbl_1_data_13CAA8[p->x0], pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000BC);
+        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, 0x40001E68, pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000C8);
+        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, lbl_1_data_13CAA8[p->x0], pos[0], pos[1]);
         if (*(u32 *)&p->x0 <= 1) {
             if (p->x14 == 0) {
                 SeasonTeamCell_SetTeam(*(void **)(self + 0x2E0), p->x10, 2, 0);
             } else {
                 SeasonTeamCell_SetTeam(*(void **)(self + 0x2E0), p->x10, 2, 1);
             }
-            pos = Layout_GetPlace(0x10E7, 0x400000D4);
+            pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000D4);
             ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(self + 0x2E0), (f32)pos[0], (f32)pos[1]);
             (*(O4995C8 **)(self + 0x2E0))->v10(1);
         }
-        pos = Layout_GetPlace(0x10E7, 0x400000C0);
-        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), 0x10E7, 0x40001EB0, pos[0], pos[1]);
-        pos = Layout_GetPlace(0x10E7, 0x400000CC);
-        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), 0x10E7, lbl_1_data_13CAA8[p->x4], pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000C0);
+        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, 0x40001EB0, pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000CC);
+        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, lbl_1_data_13CAA8[p->x4], pos[0], pos[1]);
         if (*(u32 *)&p->x4 <= 1) {
             if (p->x14 == 0) {
                 SeasonTeamCell_SetTeam(*(void **)(self + 0x2E0), p->x10, 2, 0);
             } else {
                 SeasonTeamCell_SetTeam(*(void **)(self + 0x2E0), p->x10, 2, 1);
             }
-            pos = Layout_GetPlace(0x10E7, 0x400000D8);
+            pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000D8);
             ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(self + 0x2E0), (f32)pos[0], (f32)pos[1]);
             (*(O4995C8 **)(self + 0x2E0))->v10(1);
         }
@@ -255,11 +256,11 @@ extern "C" void LifeDayPlan_SetPlan(u8 *self, P4995C8 *p)
             ((O4995C8 *)(self + 0x1E0))->v10(1);
         }
         if (p->xc == 0) {
-        pos = Layout_GetPlace(0x10E7, 0x400000B0);
-        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), 0x10E7, 0x40001F6C, pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000B0);
+        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, 0x40001F6C, pos[0], pos[1]);
         } else {
-        pos = Layout_GetPlace(0x10E7, 0x400000B4);
-        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), 0x10E7, 0x40001F6C, pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000B4);
+        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, 0x40001F6C, pos[0], pos[1]);
         }
     }
     Picture_SetData(self + 0xE0, SurfBuilder_Build(*(void **)(self + 0xDC), 1));
@@ -428,18 +429,18 @@ extern "C" void LifeMoneyBox_Build(void *arg0) {
 
 #pragma use_lmw_stmw on
 /* Gives the box of the money its pictures and the place of the number. */
-extern "C" void LifeMoneyBox_SetPictures(u8 *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
+extern "C" void LifeMoneyBox_SetPictures(u8 *arg0, s32 file, s32 *arg2, s32 *arg3) {
     u8 buf[16] __attribute__((aligned(16)));
     void *r;
     SurfBuilder_Clear(ComposedPictureHolder_Get(arg0 + 0xE0));
-    SurfBuilder_AddFromFile(ComposedPictureHolder_Get(arg0 + 0xE0), arg1, arg2[0]);
+    SurfBuilder_AddFromFile(ComposedPictureHolder_Get(arg0 + 0xE0), file, arg2[0]);
     r = SurfBuilder_Build(ComposedPictureHolder_Get(arg0 + 0xE0), 1);
     Picture_SetData(PictureHolder_Access(arg0 + 0xDC), r);
     SurfBuilder_Clear(ComposedPictureHolder_Get(arg0 + 0xF8));
-    SurfBuilder_AddFromFileAtPlace(ComposedPictureHolder_Get(arg0 + 0xF8), arg1, arg2[1], arg1, arg3[1]);
+    SurfBuilder_AddFromFileAtPlace(ComposedPictureHolder_Get(arg0 + 0xF8), file, arg2[1], file, arg3[1]);
     r = SurfBuilder_Build(ComposedPictureHolder_Get(arg0 + 0xF8), 1);
     Picture_SetData(PictureHolder_Access(arg0 + 0xF4), r);
-    SeasonLayout_GetPicturePosition(buf, arg1, arg3[0]);
+    SeasonLayout_GetPicturePosition(buf, file, arg3[0]);
     Pane_SetPos(NumberTextHolder_Access(arg0 + 0xE8), buf);
 }
 

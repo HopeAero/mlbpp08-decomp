@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/edit/types.h"
 #include "game/screen.h"
@@ -706,7 +707,8 @@ extern "C" void *EditNumberMenu_Destroy(NumberScreen_4FF6E8 *self, int flag) {
 #pragma use_lmw_stmw reset
 
 /* the files the uniform number screen needs, ended by 0 */
-const s32 fileIds_4FF6E8[9] = { 0x1F, 0x647, 0x29F, 0x7BF, 0x689, 0xBAD, 0x29, 0xADF, 0 };
+const s32 fileIds_4FF6E8[9] = { FILE_env_common, FILE_env_menu_common, FILE_env_ability_plate, FILE_env_special_ability,
+    FILE_env_ability_chr, FILE_season_uniform_number, FILE_season_common, FILE_season_pawa_code, 0 };
 /* Tells whether the files of the uniform number screen are loaded. */
 void EditNumberMenu_AreFilesReady(void) {
     FileLoader_AreLoaded(Engine_GetFiles(), (void *)fileIds_4FF6E8);
@@ -869,10 +871,10 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
     self->numberPanel = Screen_CreatePanel((void *)Screen_GetLayer(self, 7), 0);
     Pane_SetRoot(self->numberPanel, 0);
     Panel_SetPalette(self->numberPanel, 4);
-    pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[2]);
+    pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[2]);
     width = pos[0];
     height = pos[1];
-    pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[1]);
+    pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[1]);
     Pane_SetPosXY(self->numberPanel, pos[0], pos[1]);
     width -= pos[0];
     height -= pos[1];
@@ -880,77 +882,77 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
     self->teamPanel = Screen_CreatePanel((void *)Screen_GetLayer(self, 7), 0);
     Pane_SetRoot(self->teamPanel, 0);
     Panel_SetPalette(self->teamPanel, 4);
-    pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[4]);
+    pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[4]);
     width = pos[0];
     height = pos[1];
-    pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[3]);
+    pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[3]);
     Pane_SetPosXY(self->teamPanel, pos[0], pos[1]);
     width -= pos[0];
     height -= pos[1];
     ((Screen_4FF6E8 *)self->teamPanel)->vf3C(width, height);
     for (i3 = 0; i3 < 2; i3++) {
         Pane_SetRoot(self->buttons[i3], 0);
-        Picture_Load(self->buttons[i3], 0x29, buttonIds_4FF6E8[i3]);
+        Picture_Load(self->buttons[i3], FILE_season_common, buttonIds_4FF6E8[i3]);
         Screen_AttachNode(self->buttons[i3], (void *)Screen_GetLayer(self, 7));
     }
-    pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[7]);
+    pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[7]);
     Pane_SetPosXY(self->buttons[0], pos[0], pos[1]);
-    pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[8]);
+    pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[8]);
     Pane_SetPosXY(self->buttons[1], pos[0], pos[1]);
     for (i4 = 1; i4 < 6; i4++) {
         if (labelIds_4FF6E8[i4] != 0) {
             Pane_SetRoot(self->labels[i4], 0);
-            Picture_Load(self->labels[i4], 0xBAD, labelIds_4FF6E8[i4]);
+            Picture_Load(self->labels[i4], FILE_season_uniform_number, labelIds_4FF6E8[i4]);
             Screen_AttachNode(self->labels[i4], (void *)Screen_GetLayer(self, 7));
         }
     }
     self->cursor = CursorFrame_New((void *)Screen_GetLayer(self, 7), 0);
     Pane_SetRoot(self->cursor, 0);
     Pane_SetRoot(self->labels[0], 0);
-    Picture_Load(self->labels[0], 0xBAD, labelIds_4FF6E8[0]);
+    Picture_Load(self->labels[0], FILE_season_uniform_number, labelIds_4FF6E8[0]);
     Screen_AttachNode(self->labels[0], (void *)Screen_GetLayer(self, 7));
     self->numbers[0] = NumberText_Create((void *)Screen_GetLayer(self, 7), 0, 0x10);
     Pane_SetRoot(self->numbers[0], 0);
     NumberText_SetAlign(self->numbers[0], 1);
     fn_1_A433C(self->numbers[0], 0x14);
-    pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[20]);
+    pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[20]);
     Pane_SetPosXY(self->numbers[0], pos[0], pos[1]);
     NumberText_SetUniformNumber(self->numbers[0], Player_GetUniformNumber(self->player), 0);
     self->numbers[1] = NumberText_Create((void *)Screen_GetLayer(self, 7), 4, 0x10);
     Pane_SetRoot(self->numbers[1], 0);
     NumberText_SetAlign(self->numbers[1], 1);
-    pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[21]);
+    pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[21]);
     Pane_SetPosXY(self->numbers[1], pos[0], pos[1]);
     NumberText_SetUniformNumber(self->numbers[1], Player_GetUniformNumber(self->player), 0);
     Pane_SetRoot(self->digitMark, 0);
-    Picture_Load(self->digitMark, 0xBAD, labelIds_4FF6E8[8]);
+    Picture_Load(self->digitMark, FILE_season_uniform_number, labelIds_4FF6E8[8]);
     Screen_AttachNode(self->digitMark, (void *)Screen_GetLayer(self, 7));
     ((Screen_4FF6E8 *)self->digitMark)->vf10(0);
     self->picture = HelpBox_New((void *)Screen_GetLayer(self, 6), 0x100, 0x30);
     Pane_SetRoot(self->picture, 0);
-    pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[0]);
+    pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[0]);
     Pane_SetPosXY(self->picture, pos[0], pos[1]);
     HelpBox_SetLines(self->picture, 1);
     self->usedPanel = Screen_CreatePanel((void *)Screen_GetLayer(self, 2), 0);
     Pane_SetRoot(self->usedPanel, 0);
     Panel_SetPalette(self->usedPanel, 5);
-    pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[6]);
+    pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[6]);
     width = pos[0];
     height = pos[1];
-    pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[5]);
+    pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[5]);
     Pane_SetPosXY(self->usedPanel, pos[0], pos[1]);
     width -= pos[0];
     height -= pos[1];
     ((Screen_4FF6E8 *)self->usedPanel)->vf3C(width, height);
     Pane_SetRoot(self->labels[6], 0);
-    Picture_Load(self->labels[6], 0xBAD, labelIds_4FF6E8[6]);
+    Picture_Load(self->labels[6], FILE_season_uniform_number, labelIds_4FF6E8[6]);
     Screen_AttachNode(self->labels[6], (void *)Screen_GetLayer(self, 2));
-    pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[12]);
+    pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[12]);
     numberX5 = pos[0];
     numberY5 = pos[1];
-    stepX5 = Layout_GetPlace(0xBAD, placeIds_4FF6E8[11])[0];
-    stepY5 = Layout_GetPlace(0xBAD, placeIds_4FF6E8[9])[1];
-    pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[10]);
+    stepX5 = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[11])[0];
+    stepY5 = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[9])[1];
+    pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[10]);
     first = pos[0];
     y5 = pos[1];
     x5 = first;
@@ -961,7 +963,7 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
     col5 = 0;
     for (used = 0; used < self->usedCount; used++) {
         Pane_SetRoot(self->usedTexts[used], 0);
-        Picture_Load(self->usedTexts[used], 0xBAD, labelIds_4FF6E8[7]);
+        Picture_Load(self->usedTexts[used], FILE_season_uniform_number, labelIds_4FF6E8[7]);
         Pane_SetPosXY(self->usedTexts[used], x5, y5);
         Screen_AttachNode(self->usedTexts[used], (void *)Screen_GetLayer(self, 2));
         self->usedNumbers[used] = NumberText_Create(self->usedTexts[used], 2, 0x10);
@@ -997,46 +999,46 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
         Pane_SetRoot(self->title, 0);
         Screen_AttachNode(self->title, (void *)Screen_GetLayer(self, 3));
         if (Input_IsWiiRemote(0) == 1) {
-            pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[29]);
+            pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[29]);
         } else {
-            pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[25]);
+            pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[25]);
         }
         self->leftButton = ButtonPicture_New((void *)Screen_GetLayer(self, 3));
         Pane_SetRoot(self->leftButton, 0);
         Pane_SetPosXY(self->leftButton, pos[0], pos[1]);
         ButtonPicture_SetButton(self->leftButton, 4, 0);
         if (Input_IsWiiRemote(0) == 1) {
-            pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[30]);
+            pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[30]);
         } else {
-            pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[26]);
+            pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[26]);
         }
         self->rightButton = ButtonPicture_New((void *)Screen_GetLayer(self, 3));
         Pane_SetRoot(self->rightButton, 0);
         Pane_SetPosXY(self->rightButton, pos[0], pos[1]);
         ButtonPicture_SetButton(self->rightButton, 5, 0);
         if (Input_IsWiiRemote(0) == 1) {
-            pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[31]);
+            pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[31]);
         } else {
-            pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[27]);
+            pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[27]);
         }
         self->upArrow = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 3), 0);
         Pane_SetRoot(self->upArrow, 0);
         Pane_SetPosXY(self->upArrow, pos[0], pos[1]);
         if (Input_IsWiiRemote(0) == 1) {
-            pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[32]);
+            pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[32]);
         } else {
-            pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[28]);
+            pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[28]);
         }
         self->downArrow = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 3), 1);
         Pane_SetRoot(self->downArrow, 0);
         Pane_SetPosXY(self->downArrow, pos[0], pos[1]);
     }
-    pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[12]);
+    pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[12]);
     numberX7 = pos[0];
     numberY7 = pos[1];
-    stepX7 = Layout_GetPlace(0xBAD, placeIds_4FF6E8[14])[0];
-    stepY7 = Layout_GetPlace(0xBAD, placeIds_4FF6E8[17])[1];
-    pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[13]);
+    stepX7 = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[14])[0];
+    stepY7 = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[17])[1];
+    pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[13]);
     first = pos[0];
     y7 = pos[1];
     x7 = first;
@@ -1046,7 +1048,7 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
     texts = self->rowTexts;
     for (row = 0; row < 16; row++) {
         Pane_SetRoot(texts[row], 0);
-        Picture_Load(texts[row], 0xBAD, labelIds_4FF6E8[7]);
+        Picture_Load(texts[row], FILE_season_uniform_number, labelIds_4FF6E8[7]);
         Pane_SetPosXY(texts[row], x7, y7);
         Screen_AttachNode(texts[row], (void *)Screen_GetLayer(self, 3));
         self->rowNumbers[row] = NumberText_Create(texts[row], 2, 0x10);
@@ -1062,15 +1064,15 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
             x7 += stepX7;
         }
     }
-    width = Layout_GetPlace(0xBAD, placeIds_4FF6E8[15])[0];
-    width -= Layout_GetPlace(0xBAD, placeIds_4FF6E8[13])[0];
+    width = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[15])[0];
+    width -= Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[13])[0];
     for (i5 = 0; i5 < 16; i5++) {
         self->rowNames[i5] = PlayerPlate_New(texts[i5], 1);
         Pane_SetRoot(self->rowNames[i5], 0);
         Pane_SetPosXY(self->rowNames[i5], width, 0.0f);
     }
-    height = Layout_GetPlace(0xBAD, placeIds_4FF6E8[19])[1];
-    pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[18]);
+    height = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[19])[1];
+    pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[18]);
     height -= pos[1];
     self->bar = ScrollBar_Add(self, (void *)Screen_GetLayer(self, 3), 8, 8, 7, height, 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(self->bar), 0);
@@ -1175,7 +1177,7 @@ extern "C" void EditNumberMenu_Update(void *arg0) {
                 self->digit = 2;
             }
             place = self->digit + 22;
-            pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[place]);
+            pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[place]);
             Pane_SetPosXY(self->digitMark, pos[0], pos[1]);
         }
     } else if (Input_IsLeftPressed(0) != 0) {
@@ -1192,7 +1194,7 @@ extern "C" void EditNumberMenu_Update(void *arg0) {
                 self->digit = 0;
             }
             place = self->digit + 22;
-            pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[place]);
+            pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[place]);
             Pane_SetPosXY(self->digitMark, pos[0], pos[1]);
         }
     } else if (Input_IsDataPressed(0) != 0) {
@@ -1219,7 +1221,7 @@ extern "C" void EditNumberMenu_Update(void *arg0) {
             self->mode = 3;
             self->digit = 0;
             ((Screen_4FF6E8 *)self->digitMark)->vf10(1);
-            pos = Layout_GetPlace(0xBAD, placeIds_4FF6E8[22]);
+            pos = Layout_GetPlace(FILE_season_uniform_number, placeIds_4FF6E8[22]);
             Pane_SetPosXY(self->digitMark, pos[0], pos[1]);
             self->phase = 0;
             self->frame = 0;
@@ -1452,9 +1454,9 @@ extern "C" void EditNumberMenu_DrawList(u8 *self) {
 void EditNumberMenu_DrawPage(u8 *arg0) {
     s32 i;
     for (i = 0; i < 14; i++) {
-        Picture_Load(arg0 + 0x4100 + i * 0x100, 0xbad, headingIds_4FF6E8[((EditNumberMenu *)arg0)->unk5744][i]);
+        Picture_Load(arg0 + 0x4100 + i * 0x100, FILE_season_uniform_number, headingIds_4FF6E8[((EditNumberMenu *)arg0)->unk5744][i]);
     }
-    Picture_Load(arg0 + 0x4f00, 0xbad, titleIds_4FF6E8[((EditNumberMenu *)arg0)->unk5744 ^ 1]);
+    Picture_Load(arg0 + 0x4f00, FILE_season_uniform_number, titleIds_4FF6E8[((EditNumberMenu *)arg0)->unk5744 ^ 1]);
 }
 
 #pragma cplusplus on
@@ -1701,11 +1703,11 @@ struct VObj5024DC {
 /* Creates the picture of the reset option and finds the original data of the players. */
 void EditSelectMenu_BuildReset(u8 *arg0) {
     Pane_SetRoot(arg0 + 0x2cd0, 0);
-    Picture_Load(arg0 + 0x2cd0, 0xbac, lbl_1_data_143390);
+    Picture_Load(arg0 + 0x2cd0, FILE_env_player_edit_select, lbl_1_data_143390);
     Screen_AttachNode(arg0 + 0x2cd0, (void *)Screen_GetLayer(arg0, 7));
-    ((EditSelectMenu *)arg0)->unk2DE0 = FileData_GetAddress(0x609, 0x40000020);
-    ((EditSelectMenu *)arg0)->unk2DE4 = FileData_GetAddress(0x609, 0x400416A0);
-    ((EditSelectMenu *)arg0)->unk2DE8 = FileData_GetAddress(0x609, 0x40041060);
+    ((EditSelectMenu *)arg0)->unk2DE0 = FileData_GetAddress(FILE_game_data, 0x40000020);
+    ((EditSelectMenu *)arg0)->unk2DE4 = FileData_GetAddress(FILE_game_data, 0x400416A0);
+    ((EditSelectMenu *)arg0)->unk2DE8 = FileData_GetAddress(FILE_game_data, 0x40041060);
 }
 
 extern void EditSelectMenu_BuildReset(u8 *arg0);
@@ -1858,7 +1860,7 @@ extern "C" void EditSelectMenu_Update(S502830 *p) {
     if (p->x2ddc < 0) {
         HomeRunPlayerMenu_Update(p);
         if (p->x2dd0 != 0) {
-            s16 *r = Layout_GetPlace(0xbac, 0x40000064);
+            s16 *r = Layout_GetPlace(FILE_env_player_edit_select, 0x40000064);
             StretchFrame_SetPos(p->x2cb4, r[0], r[1]);
         }
         if (Input_IsAcceptPressed(0) != 0) {
@@ -3105,7 +3107,9 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-const s32 lbl_1_rodata_34A28[12] = { 1671, 3037, 832, 839, 308, 671, 1673, 1983, 2988, 1545, 0, 0 };
+const s32 lbl_1_rodata_34A28[12] = { FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_homerun_parts,
+    FILE_env_homerun_playerselect, FILE_env_ability_block, FILE_env_ability_plate, FILE_env_ability_chr,
+    FILE_env_special_ability, FILE_env_player_edit_select, FILE_game_data, 0, 0 };
 const f64 lbl_1_rodata_34A58[3] = { 4503601774854144.0, 43980473745408.0, 2473901704832.0 };
 void *lbl_1_data_14328C[55] = {
     0, 0, (void *)EditNumberMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

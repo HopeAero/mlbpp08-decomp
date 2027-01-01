@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/menu/types.h"
 #include "game/screen.h"
@@ -625,15 +626,19 @@ extern "C" void CardPlayerMenu_Release(void *arg0) {
 
 /* the picture file of each team */
 __declspec(section ".rodata") static struct T4EC000Table teamPictures_4EC000 = { {
-    0x83, 0x83, 0x85, 0x87, 0x88, 0x89, 0x8A, 0x8B, 0x8C, 0x8D,
-    0x8E, 0x8F, 0x90, 0x91, 0x92, 0x93, 0x94, 0x95, 0x96, 0x97,
-    0x98, 0x99, 0x9A, 0x9B, 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1,
-    0xA2,
+    FILE_env_teamname01, FILE_env_teamname01, FILE_env_teamname02, FILE_env_teamname03, FILE_env_teamname04,
+    FILE_env_teamname05, FILE_env_teamname06, FILE_env_teamname07, FILE_env_teamname08, FILE_env_teamname09,
+    FILE_env_teamname10, FILE_env_teamname11, FILE_env_teamname12, FILE_env_teamname13, FILE_env_teamname14,
+    FILE_env_teamname15, FILE_env_teamname16, FILE_env_teamname17, FILE_env_teamname18, FILE_env_teamname19,
+    FILE_env_teamname20, FILE_env_teamname21, FILE_env_teamname22, FILE_env_teamname23, FILE_env_teamname24,
+    FILE_env_teamname25, FILE_env_teamname26, FILE_env_teamname27, FILE_env_teamname28, FILE_env_teamname29,
+    FILE_env_teamname30,
 } };
 /* the files the screen loads; the last but one is the team's picture */
 __declspec(section ".rodata") static struct T4EC000Args screenFiles_4EC000 = { {
-    0x1F, 0x647, 0x3DF, 0x69B, 0x29F, 0x7BF, 0x689, 0x609, 0x687, 0xBDD,
-    0x84, 0, 0,
+    FILE_env_common, FILE_env_menu_common, FILE_env_player_card_player_select, FILE_env_order_common,
+    FILE_env_ability_plate, FILE_env_special_ability, FILE_env_ability_chr, FILE_game_data, FILE_env_team_logo,
+    FILE_env_team_logo_bg, FILE_env_teamname, 0, 0,
 } };
 #pragma use_lmw_stmw on
 #pragma optimize_for_size off
@@ -674,9 +679,9 @@ extern "C" void CardPlayerMenu_Build(RosterScreen_4EB6F4 *self) {
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 3);
     Screen_AddHelpItem(self, 4);
-    self->panelFile = FileData_GetAddress(0x609, 0x40000020);
-    self->panelLayout = FileData_GetAddress(0x609, 0x400416A0);
-    self->panelColors = FileData_GetAddress(0x609, 0x40041060);
+    self->panelFile = FileData_GetAddress(FILE_game_data, 0x40000020);
+    self->panelLayout = FileData_GetAddress(FILE_game_data, 0x400416A0);
+    self->panelColors = FileData_GetAddress(FILE_game_data, 0x40041060);
     PlayerTable_SetMainTable(self->panelFile, 0xB0, 0);
     Roster_SetTeamTable(self->panelLayout, 8, 0x28, 0);
     Roster_SetFreeAgentTable(self->panelColors, 0xC8);
@@ -952,17 +957,17 @@ extern s32 boardPiece_4ECCC8;
 extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
     s16 *pos;
 
-    Screen_AddPicture(self, 0x3DF, 0x40000AB0, 8);
+    Screen_AddPicture(self, FILE_env_player_card_player_select, 0x40000AB0, 8);
     self->background = (Node_4EB6F4 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 8), 4);
     Pane_SetRoot(self->background, 0);
     self->background->setScale(78.0f, 65.0f);
-    PLACE_4ECCC8(self->background, 0x3DF, 0x400000F0);
+    PLACE_4ECCC8(self->background, FILE_env_player_card_player_select, 0x400000F0);
     self->emblem = (Node_4EB6F4 *)TeamCell_Create(self->background, self->team, 2);
     Pane_SetRoot(self->emblem, 0);
-    PLACE_4ECCC8(self->emblem, 0x1F, 0x40091500);
+    PLACE_4ECCC8(self->emblem, FILE_env_common, 0x40091500);
     self->teamName = (Node_4EB6F4 *)TeamWordmark_CreateIn((void *)Screen_GetLayer(self, 8), 2, 0);
     Pane_SetRoot(self->teamName, 0);
-    PLACE_4ECCC8(self->teamName, 0x3DF, 0x400000F4);
+    PLACE_4ECCC8(self->teamName, FILE_env_player_card_player_select, 0x400000F4);
     TeamWordmark_SetTeam(self->teamName, (s32)self->team);
     self->board = (Node_4EB6F4 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 10), 0);
     Pane_SetRoot(self->board, 0);
@@ -971,19 +976,19 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
     } else {
         self->board->setScale(184.0f, 305.0f);
     }
-    PLACE_4ECCC8(self->board, 0x3DF, 0x400000F8);
+    PLACE_4ECCC8(self->board, FILE_env_player_card_player_select, 0x400000F8);
     self->starterImage = (Node_4EB6F4 *)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->starterImage, 0x3DF, boardPiece_4ECCC8);
+    SurfBuilder_AddGroup(self->starterImage, FILE_env_player_card_player_select, boardPiece_4ECCC8);
 
     {
         s16 x;
         s32 i;
         s16 y;
         s16 step;
-        pos = Layout_GetPlace(0x3DF, 0x4000011C);
+        pos = Layout_GetPlace(FILE_env_player_card_player_select, 0x4000011C);
         x = pos[0];
         y = pos[1];
-        step = Layout_GetPlace(0x3DF, 0x40000120)[1] - y;
+        step = Layout_GetPlace(FILE_env_player_card_player_select, 0x40000120)[1] - y;
         for (i = 0; i < self->starterCount; i++) {
             self->orderNumbers[i] = (Node_4EB6F4 *)NumberText_Create((void *)Screen_GetLayer(self, 10), 6, 0x10);
             Pane_SetRoot(self->orderNumbers[i], 0);
@@ -999,10 +1004,10 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
         s16 x;
         s16 y;
         s16 step;
-        pos = Layout_GetPlace(0x3DF, 0x40000124);
+        pos = Layout_GetPlace(FILE_env_player_card_player_select, 0x40000124);
         x = pos[0];
         y = pos[1];
-        step = Layout_GetPlace(0x3DF, 0x40000128)[1] - y;
+        step = Layout_GetPlace(FILE_env_player_card_player_select, 0x40000128)[1] - y;
         for (i = 0; i < self->starterCount; i++) {
             self->starterNames[i] = (Node_4EB6F4 *)PlayerPlate_New((void *)Screen_GetLayer(self, 10), 1);
             Pane_SetRoot(self->starterNames[i], 0);
@@ -1010,7 +1015,7 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
             self->starterNames[i]->setPlayer((void *)CardPlayerMenu_GetPlayer(self, self->starters[i]));
             if (self->starterSlots[i] < 0) {
                 self->starterNames[i]->show(0);
-                SurfBuilder_AddFromFileAt(self->starterImage, 0x3DF, 0x400018D4, x, y + step * i);
+                SurfBuilder_AddFromFileAt(self->starterImage, FILE_env_player_card_player_select, 0x400018D4, x, y + step * i);
             }
         }
     }
@@ -1021,10 +1026,10 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
         s32 i;
         s16 step;
         s16 y;
-        pos = Layout_GetPlace(0x3DF, 0x4000012C);
+        pos = Layout_GetPlace(FILE_env_player_card_player_select, 0x4000012C);
         x = pos[0];
         y = pos[1];
-        step = Layout_GetPlace(0x3DF, 0x40000130)[1] - y;
+        step = Layout_GetPlace(FILE_env_player_card_player_select, 0x40000130)[1] - y;
         for (i = 0; i < self->starterCount; i++) {
             self->starterMarks[i] = (Node_4EB6F4 *)PositionBadge_New((void *)Screen_GetLayer(self, 10));
             Pane_SetRoot(self->starterMarks[i], 0);
@@ -1046,13 +1051,13 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
                     Point_4ECCC8 at;
                     PlayerPlate_SetMarkVisible((u8 *)self->starterNames[i], 1);
                     Math_CopyPoint(&at, Pane_GetPos(self->starterMarks[i]));
-                    SurfBuilder_AddFromFileAt(self->starterShade, 0x3DF, 0x40001868, at.x, at.y);
+                    SurfBuilder_AddFromFileAt(self->starterShade, FILE_env_player_card_player_select, 0x40001868, at.x, at.y);
                     shades++;
                 } else if ((state & 2) == 0) {
                     Point_4ECCC8 at;
                     Math_CopyPoint(&at, Pane_GetPos(self->starterNames[i]));
                     starterFrames++;
-                    SurfBuilder_AddFromFileAt(self->starterFrames, 0x3DF, 0x400017FC, at.x, at.y);
+                    SurfBuilder_AddFromFileAt(self->starterFrames, FILE_env_player_card_player_select, 0x400017FC, at.x, at.y);
                 }
             }
         }
@@ -1066,27 +1071,27 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
     s32 i;
     ATTACH_4ECCC8(&self->benchGroup, (void *)Screen_GetLayer(self, 9));
     self->benchImage = (Node_4EB6F4 *)SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->benchImage, 0x3DF, 0x4000178C);
-    SurfBuilder_AddGroup(self->benchImage, 0x3DF, 0x4000154C);
-    SurfBuilder_AddFromFile(self->benchImage, 0x3DF, 0x400016D4);
-    SurfBuilder_AddGroup(self->benchImage, 0x3DF, 0x40001130);
+    SurfBuilder_AddFromFile(self->benchImage, FILE_env_player_card_player_select, 0x4000178C);
+    SurfBuilder_AddGroup(self->benchImage, FILE_env_player_card_player_select, 0x4000154C);
+    SurfBuilder_AddFromFile(self->benchImage, FILE_env_player_card_player_select, 0x400016D4);
+    SurfBuilder_AddGroup(self->benchImage, FILE_env_player_card_player_select, 0x40001130);
     ATTACH_4ECCC8(self->benchLayer, &self->benchGroup);
     PICTURE_4ECCC8(self->benchLayer, self->benchImage);
     self->benchTitle = (Node_4EB6F4 *)ButtonPicture_New(&self->benchGroup);
     Pane_SetRoot(self->benchTitle, 0);
     ButtonPicture_SetButton(self->benchTitle, 5, 0);
     if (Input_IsWiiRemote(0) == 0) {
-        pos = Layout_GetPlace(0x3DF, 0x40000110);
+        pos = Layout_GetPlace(FILE_env_player_card_player_select, 0x40000110);
     } else {
-        pos = Layout_GetPlace(0x3DF, 0x40000118);
+        pos = Layout_GetPlace(FILE_env_player_card_player_select, 0x40000118);
     }
     Pane_SetPosXY(self->benchTitle, pos[0], pos[1]);
     self->benchArrow = (Node_4EB6F4 *)Screen_CreateButtonIcon(&self->benchGroup, 1);
     Pane_SetRoot(self->benchArrow, 0);
     if (Input_IsWiiRemote(0) == 0) {
-        pos = Layout_GetPlace(0x3DF, 0x40000100);
+        pos = Layout_GetPlace(FILE_env_player_card_player_select, 0x40000100);
     } else {
-        pos = Layout_GetPlace(0x3DF, 0x40000108);
+        pos = Layout_GetPlace(FILE_env_player_card_player_select, 0x40000108);
     }
     Pane_SetPosXY(self->benchArrow, pos[0], pos[1]);
     {
@@ -1094,11 +1099,11 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
         s16 y;
         s16 stepX;
         s16 stepY;
-        pos = Layout_GetPlace(0x3DF, 0x40000134);
+        pos = Layout_GetPlace(FILE_env_player_card_player_select, 0x40000134);
         x = pos[0];
         y = pos[1];
-        stepX = Layout_GetPlace(0x3DF, 0x40000138)[0] - x;
-        stepY = Layout_GetPlace(0x3DF, 0x4000013C)[1] - y;
+        stepX = Layout_GetPlace(FILE_env_player_card_player_select, 0x40000138)[0] - x;
+        stepY = Layout_GetPlace(FILE_env_player_card_player_select, 0x4000013C)[1] - y;
         for (i = 0; i < self->benchCount; i++) {
             void *player = (void *)CardPlayerMenu_GetPlayer(self, self->bench[i]);
             self->benchNames[i] = (Node_4EB6F4 *)PlayerPlate_New(&self->benchGroup, 1);
@@ -1112,11 +1117,11 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
         s16 y;
         s16 stepX;
         s16 stepY;
-        pos = Layout_GetPlace(0x3DF, 0x40000140);
+        pos = Layout_GetPlace(FILE_env_player_card_player_select, 0x40000140);
         x = pos[0];
         y = pos[1];
-        stepX = Layout_GetPlace(0x3DF, 0x40000144)[0] - x;
-        stepY = Layout_GetPlace(0x3DF, 0x40000148)[1] - y;
+        stepX = Layout_GetPlace(FILE_env_player_card_player_select, 0x40000144)[0] - x;
+        stepY = Layout_GetPlace(FILE_env_player_card_player_select, 0x40000148)[1] - y;
         for (i = 0; i < self->benchCount; i++) {
             self->benchMarks[i] = (Node_4EB6F4 *)PositionBadge_New(&self->benchGroup);
             Pane_SetRoot(self->benchMarks[i], 0);
@@ -1137,13 +1142,13 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
                 Point_4ECCC8 at;
                 PlayerPlate_SetMarkVisible((u8 *)self->benchNames[i], 1);
                 Math_CopyPoint(&at, Pane_GetPos(self->benchMarks[i]));
-                SurfBuilder_AddFromFileAt(self->benchShade, 0x3DF, 0x40001868, at.x, at.y);
+                SurfBuilder_AddFromFileAt(self->benchShade, FILE_env_player_card_player_select, 0x40001868, at.x, at.y);
                 shades++;
             } else if ((state & 2) == 0) {
                 Point_4ECCC8 at;
                 Math_CopyPoint(&at, Pane_GetPos(self->benchNames[i]));
                 benchFrames++;
-                SurfBuilder_AddFromFileAt(self->benchFrames, 0x3DF, 0x400017FC, at.x, at.y);
+                SurfBuilder_AddFromFileAt(self->benchFrames, FILE_env_player_card_player_select, 0x400017FC, at.x, at.y);
             }
         }
         ATTACH_4ECCC8(self->benchShadeLayer, &self->benchGroup);
@@ -1156,27 +1161,27 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
 
     ATTACH_4ECCC8(&self->bullpenGroup, (void *)Screen_GetLayer(self, 9));
     self->bullpenImage = (Node_4EB6F4 *)SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->bullpenImage, 0x3DF, 0x40001744);
-    SurfBuilder_AddGroup(self->bullpenImage, 0x3DF, 0x40001650);
-    SurfBuilder_AddFromFile(self->bullpenImage, 0x3DF, 0x4000168C);
-    SurfBuilder_AddGroup(self->bullpenImage, 0x3DF, 0x40001448);
+    SurfBuilder_AddFromFile(self->bullpenImage, FILE_env_player_card_player_select, 0x40001744);
+    SurfBuilder_AddGroup(self->bullpenImage, FILE_env_player_card_player_select, 0x40001650);
+    SurfBuilder_AddFromFile(self->bullpenImage, FILE_env_player_card_player_select, 0x4000168C);
+    SurfBuilder_AddGroup(self->bullpenImage, FILE_env_player_card_player_select, 0x40001448);
     ATTACH_4ECCC8(self->bullpenLayer, &self->bullpenGroup);
     PICTURE_4ECCC8(self->bullpenLayer, self->bullpenImage);
     self->bullpenTitle = (Node_4EB6F4 *)ButtonPicture_New(&self->bullpenGroup);
     Pane_SetRoot(self->bullpenTitle, 0);
     ButtonPicture_SetButton(self->bullpenTitle, 4, 0);
     if (Input_IsWiiRemote(0) == 0) {
-        pos = Layout_GetPlace(0x3DF, 0x4000010C);
+        pos = Layout_GetPlace(FILE_env_player_card_player_select, 0x4000010C);
     } else {
-        pos = Layout_GetPlace(0x3DF, 0x40000114);
+        pos = Layout_GetPlace(FILE_env_player_card_player_select, 0x40000114);
     }
     Pane_SetPosXY(self->bullpenTitle, pos[0], pos[1]);
     self->bullpenArrow = (Node_4EB6F4 *)Screen_CreateButtonIcon(&self->bullpenGroup, 0);
     Pane_SetRoot(self->bullpenArrow, 0);
     if (Input_IsWiiRemote(0) == 0) {
-        pos = Layout_GetPlace(0x3DF, 0x400000FC);
+        pos = Layout_GetPlace(FILE_env_player_card_player_select, 0x400000FC);
     } else {
-        pos = Layout_GetPlace(0x3DF, 0x40000104);
+        pos = Layout_GetPlace(FILE_env_player_card_player_select, 0x40000104);
     }
     Pane_SetPosXY(self->bullpenArrow, pos[0], pos[1]);
     {
@@ -1184,11 +1189,11 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
         s16 y;
         s16 stepX;
         s16 stepY;
-        pos = Layout_GetPlace(0x3DF, 0x40000134);
+        pos = Layout_GetPlace(FILE_env_player_card_player_select, 0x40000134);
         x = pos[0];
         y = pos[1];
-        stepX = Layout_GetPlace(0x3DF, 0x40000138)[0] - x;
-        stepY = Layout_GetPlace(0x3DF, 0x4000013C)[1] - y;
+        stepX = Layout_GetPlace(FILE_env_player_card_player_select, 0x40000138)[0] - x;
+        stepY = Layout_GetPlace(FILE_env_player_card_player_select, 0x4000013C)[1] - y;
         for (i = 0; i < self->bullpenCount; i++) {
             void *player = (void *)CardPlayerMenu_GetPlayer(self, self->bullpen[i]);
             self->bullpenNames[i] = (Node_4EB6F4 *)PlayerPlate_New(&self->bullpenGroup, 1);
@@ -1203,11 +1208,11 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
         s16 y;
         s16 stepX;
         s16 stepY;
-        pos = Layout_GetPlace(0x3DF, 0x40000140);
+        pos = Layout_GetPlace(FILE_env_player_card_player_select, 0x40000140);
         x = pos[0];
         y = pos[1];
-        stepX = Layout_GetPlace(0x3DF, 0x40000144)[0] - x;
-        stepY = Layout_GetPlace(0x3DF, 0x40000148)[1] - y;
+        stepX = Layout_GetPlace(FILE_env_player_card_player_select, 0x40000144)[0] - x;
+        stepY = Layout_GetPlace(FILE_env_player_card_player_select, 0x40000148)[1] - y;
         for (i = 0; i < self->bullpenCount; i++) {
             self->bullpenMarks[i] = (Node_4EB6F4 *)PositionBadge_New(&self->bullpenGroup);
             Pane_SetRoot(self->bullpenMarks[i], 0);
@@ -1228,13 +1233,13 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
                 Point_4ECCC8 at;
                 PlayerPlate_SetMarkVisible((u8 *)self->bullpenNames[i], 1);
                 Math_CopyPoint(&at, Pane_GetPos(self->bullpenMarks[i]));
-                SurfBuilder_AddFromFileAt(self->bullpenShade, 0x3DF, 0x40001868, at.x, at.y);
+                SurfBuilder_AddFromFileAt(self->bullpenShade, FILE_env_player_card_player_select, 0x40001868, at.x, at.y);
                 shades++;
             } else if ((state & 2) == 0) {
                 Point_4ECCC8 at;
                 Math_CopyPoint(&at, Pane_GetPos(self->bullpenNames[i]));
                 bullpenFrames++;
-                SurfBuilder_AddFromFileAt(self->bullpenFrames, 0x3DF, 0x400017FC, at.x, at.y);
+                SurfBuilder_AddFromFileAt(self->bullpenFrames, FILE_env_player_card_player_select, 0x400017FC, at.x, at.y);
             }
         }
         ATTACH_4ECCC8(self->bullpenShadeLayer, &self->bullpenGroup);

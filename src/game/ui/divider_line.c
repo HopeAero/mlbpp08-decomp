@@ -1,5 +1,6 @@
 /* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/ui/types.h"
 #include "game/screen.h"
@@ -687,7 +688,7 @@ void DividerLine_Build(u8 *obj) {
         u32 id[10] = { 0x400703B4, 0x40070324, 0x4007036C, 0x400702DC, 0x400703FC,
                        0x40070444, 0x4007048C, 0x400704D4, 0x4007051C, 0x40070564 };
         for (i = 0; i < 10; i++) {
-            u8 *tex = (u8 *)Picture_ResolveData(0x647, (u32)((void *)id[i]));
+            u8 *tex = (u8 *)Picture_ResolveData(FILE_env_menu_common, (u32)((void *)id[i]));
             s16 *r;
             *(void **)(obj + i * 4 + 0xE4) = tex;
             r = *(s16 **)(tex + 0x18);

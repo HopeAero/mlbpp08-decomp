@@ -1,5 +1,6 @@
 /* Functions from 0x001795E8 to 0x00181CE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "engine/model/shape.h"
 #include "engine/file/file_data.h"
 #include "engine/gfx/file_loader.h"
@@ -37,15 +38,28 @@ u8 *Uniform_GetSuccessUniform(s32, s32);
 }
 #endif
 
-static const s32 sFileList0[] = { 0x6A1, 0x685, 0x686, 0x681, 0x684, 0xBF8, 0xBFF, 0xBFD, 0xBFE, 0xC19, 0xF7B, 0 };
-static const s32 sFileList1[] = { 0x6A1, 0x685, 0x686, 0x681, 0x684, 0xBFF, 0xBFD, 0xBFE, 0 };
-static const s32 sFileList2[] = { 0x6A1, 0x685, 0x686, 0x681, 0x684, 0xBFF, 0xBFD, 0xBFE, 0xC19, 0 };
-static const s32 sFileList3[] = { 0x6A1, 0x685, 0x686, 0x681, 0xBFF, 0xBFD, 0xBFE, 0 };
-static const s32 sFileList4[] = { 0x6A1, 0x685, 0x686, 0x681, 0xBFD, 0xBFE, 0xC04, 0 };
-static const s32 sFileList5[] = { 0x6A1, 0x685, 0x686, 0x681, 0xBFD, 0xBFE, 0xF7B, 0xFD7, 0xBFF, 0 };
-static const s32 sFileList6[] = { 0x6A1, 0x685, 0x686, 0x681, 0xBF8, 0xBFD, 0xBFE, 0xC01, 0xC00, 0xC02, 0x10F2, 0 };
-static const s32 sFileList7[] = { 0x6A1, 0x685, 0x686, 0x681, 0xBFF, 0xBFD, 0xBFE, 0 };
-static const s32 sFileList8[] = { 0x6A1, 0x685, 0x686, 0x681, 0 };
+static const s32 sFileList0[] = { FILE_PWM_mdl_main_Common, FILE_PWM_mdl_main_Middle, FILE_PWM_mdl_main_Parts,
+    FILE_PWM_mdl_main_Up, FILE_PWM_mdl_main_Long, FILE_PWM_mdl_main_Extra, FILE_PWM_light_desc,
+    FILE_PWM_arrange_uniform, FILE_PWM_arrange_color, FILE_PWM_success, FILE_PWM_mylife, 0 };
+static const s32 sFileList1[] = { FILE_PWM_mdl_main_Common, FILE_PWM_mdl_main_Middle, FILE_PWM_mdl_main_Parts,
+    FILE_PWM_mdl_main_Up, FILE_PWM_mdl_main_Long, FILE_PWM_light_desc, FILE_PWM_arrange_uniform, FILE_PWM_arrange_color,
+    0 };
+static const s32 sFileList2[] = { FILE_PWM_mdl_main_Common, FILE_PWM_mdl_main_Middle, FILE_PWM_mdl_main_Parts,
+    FILE_PWM_mdl_main_Up, FILE_PWM_mdl_main_Long, FILE_PWM_light_desc, FILE_PWM_arrange_uniform, FILE_PWM_arrange_color,
+    FILE_PWM_success, 0 };
+static const s32 sFileList3[] = { FILE_PWM_mdl_main_Common, FILE_PWM_mdl_main_Middle, FILE_PWM_mdl_main_Parts,
+    FILE_PWM_mdl_main_Up, FILE_PWM_light_desc, FILE_PWM_arrange_uniform, FILE_PWM_arrange_color, 0 };
+static const s32 sFileList4[] = { FILE_PWM_mdl_main_Common, FILE_PWM_mdl_main_Middle, FILE_PWM_mdl_main_Parts,
+    FILE_PWM_mdl_main_Up, FILE_PWM_arrange_uniform, FILE_PWM_arrange_color, FILE_PWM_season, 0 };
+static const s32 sFileList5[] = { FILE_PWM_mdl_main_Common, FILE_PWM_mdl_main_Middle, FILE_PWM_mdl_main_Parts,
+    FILE_PWM_mdl_main_Up, FILE_PWM_arrange_uniform, FILE_PWM_arrange_color, FILE_PWM_mylife, FILE_PWM_mylife_scene,
+    FILE_PWM_light_desc, 0 };
+static const s32 sFileList6[] = { FILE_PWM_mdl_main_Common, FILE_PWM_mdl_main_Middle, FILE_PWM_mdl_main_Parts,
+    FILE_PWM_mdl_main_Up, FILE_PWM_mdl_main_Extra, FILE_PWM_arrange_uniform, FILE_PWM_arrange_color, FILE_Select_Model,
+    FILE_Select_motion, FILE_Select_vs_pose_data, FILE_PWM_team_select, 0 };
+static const s32 sFileList7[] = { FILE_PWM_mdl_main_Common, FILE_PWM_mdl_main_Middle, FILE_PWM_mdl_main_Parts,
+    FILE_PWM_mdl_main_Up, FILE_PWM_light_desc, FILE_PWM_arrange_uniform, FILE_PWM_arrange_color, 0 };
+static const s32 sFileList8[] = { FILE_PWM_mdl_main_Common, FILE_PWM_mdl_main_Middle, FILE_PWM_mdl_main_Parts, FILE_PWM_mdl_main_Up, 0 };
 
 extern void Memory_Delete();
 extern void File_InitRequest(void *);
@@ -432,7 +446,7 @@ void *CharacterView_GetPoseRow(void *arg0_) {
 
 /* Gives the file with the objects the characters of the menus hold. */
 s32 CharacterView_GetObjectsFile(void) {
-    return 0xFD7;
+    return FILE_PWM_mylife_scene;
 }
 
 /* Finds the description of one of the fifteen special characters of Success mode. */
@@ -464,13 +478,13 @@ int PictureSlot_Destroy(int arg0, int arg1) {
 }
 
 /* Gives a piece of a character its picture. */
-void PieceSlot_SetPicture(void *arg0, void *arg1, s32 arg2) {
-    ((void **)arg0)[1] = arg1;
-    ((s32 *)arg0)[2] = arg2;
-    if (arg1 != 0) {
-        ((void **)arg0)[3] = FileData_LoadTexture((s32)arg1, arg2);
+void PieceSlot_SetPicture(void *arg0, void *file, s32 offset) {
+    ((void **)arg0)[1] = file;
+    ((s32 *)arg0)[2] = offset;
+    if (file != 0) {
+        ((void **)arg0)[3] = FileData_LoadTexture((s32)file, offset);
     } else {
-        ((s32 *)arg0)[3] = arg2;
+        ((s32 *)arg0)[3] = offset;
     }
 }
 

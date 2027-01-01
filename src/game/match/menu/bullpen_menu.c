@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/menu/types.h"
 #include "game/screen.h"
@@ -448,7 +449,9 @@ void *BullpenMenu_New(void *arg0) {
 }
 
 /* files this menu keeps loaded */
-const s32 menuFiles_24651C[12] = { 0x1F, 0x687, 0xBDD, 0x69B, 0x6B0, 0xF82, 0x134, 0x689, 0x29F, 0x7BF, 0x219, 0 };
+const s32 menuFiles_24651C[12] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_order_common,
+    FILE_env_time_parts, FILE_env_time_bullpen, FILE_env_ability_block, FILE_env_ability_chr, FILE_env_ability_plate,
+    FILE_env_special_ability, FILE_env_arrange_teamflag, 0 };
 extern void *lbl_1_data_64378[];
 void *ListCursor_Create(void *);
 void *BullpenListPane_Create(void *arg0);
@@ -707,7 +710,7 @@ extern "C" void BullpenMenu_Build(V246FEC *arg0) {
         Screen_AddHelpItem(arg0, 1);
         Screen_AddHelpItem(arg0, 0);
         Screen_AddHelpItem(arg0, 3);
-        Screen_AddHelpLabel(arg0, 2, 0xF82, 0x400019EC);
+        Screen_AddHelpLabel(arg0, 2, FILE_env_time_bullpen, 0x400019EC);
         arg0->vfE4();
         Screen_SetState(arg0, 5);
     }
@@ -1451,12 +1454,12 @@ extern "C" void BullpenMenu_BuildTopButtons(u8 *self) {
     Math_ClearVec4(v[3]);
     Math_ClearVec4(v[4]);
     Math_ClearVec4(v[5]);
-    Layout_LoadPoint(v[0], 0xF82, 0x400000A0);
-    Layout_LoadPoint(v[1], 0xF82, 0x400000A4);
-    Layout_LoadPoint(v[2], 0xF82, 0x400000A8);
-    Layout_LoadPoint(v[3], 0xF82, 0x400000AC);
-    Layout_LoadPoint(v[4], 0xF82, 0x400000B0);
-    Layout_LoadPoint(v[5], 0xF82, 0x400000B4);
+    Layout_LoadPoint(v[0], FILE_env_time_bullpen, 0x400000A0);
+    Layout_LoadPoint(v[1], FILE_env_time_bullpen, 0x400000A4);
+    Layout_LoadPoint(v[2], FILE_env_time_bullpen, 0x400000A8);
+    Layout_LoadPoint(v[3], FILE_env_time_bullpen, 0x400000AC);
+    Layout_LoadPoint(v[4], FILE_env_time_bullpen, 0x400000B0);
+    Layout_LoadPoint(v[5], FILE_env_time_bullpen, 0x400000B4);
     T248BAC a = lbl_1_rodata_203B8;
     T248BAC b = lbl_1_rodata_203D0;
     for (i = 0; i < 6; i++) {
@@ -1518,25 +1521,25 @@ extern "C" void BullpenMenu_BuildRelieverList(void *arg0) {
     self->window = Screen_CreatePanel(self->frame, 0);
     Pane_SetRoot(self->window, 0);
     ((Panel_248E28 *)self->window)->setSize(202.0f, 345.0f);
-    p = Layout_GetPlace(0xF82, 0x400000B8);
+    p = Layout_GetPlace(FILE_env_time_bullpen, 0x400000B8);
     Pane_SetPosXY(self->window, p[0], p[1]);
     self->textures = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->textures, 0xF82, 0x40000BC4);
-    SurfBuilder_AddFromFile(self->textures, 0xF82, 0x40000C0C);
-    SurfBuilder_AddFromFile(self->textures, 0xF82, 0x40000C54);
-    SurfBuilder_AddFromFile(self->textures, 0xF82, 0x40000C9C);
-    SurfBuilder_AddFromFile(self->textures, 0xF82, 0x40000CE4);
+    SurfBuilder_AddFromFile(self->textures, FILE_env_time_bullpen, 0x40000BC4);
+    SurfBuilder_AddFromFile(self->textures, FILE_env_time_bullpen, 0x40000C0C);
+    SurfBuilder_AddFromFile(self->textures, FILE_env_time_bullpen, 0x40000C54);
+    SurfBuilder_AddFromFile(self->textures, FILE_env_time_bullpen, 0x40000C9C);
+    SurfBuilder_AddFromFile(self->textures, FILE_env_time_bullpen, 0x40000CE4);
     Screen_AttachNode(self->header, self->frame);
     Pane_SetRoot(self->header, 0);
     Picture_SetData(self->header, SurfBuilder_Build(self->textures, 1));
-    p = Layout_GetPlace(0xF82, 0x400000D8);
+    p = Layout_GetPlace(FILE_env_time_bullpen, 0x400000D8);
     self->listX = p[0];
     self->listY = p[1];
     Screen_AttachNode(self->clip, self->frame);
     Pane_SetRoot(self->clip, 0);
     Pane_SetClipping(self->clip, 1);
     Pane_SetRectTransformed(self->clip, 1);
-    p = Layout_GetArea(0xF82, 0x4000012C);
+    p = Layout_GetArea(FILE_env_time_bullpen, 0x4000012C);
     Pane_SetRect(self->clip, Math_SetRect(area, p[0], p[1], p[0] + p[2], p[1] + p[3]));
     Screen_AttachNode(self->list, self->clip);
     Pane_SetRoot(self->list, 0);
@@ -1544,7 +1547,7 @@ extern "C" void BullpenMenu_BuildRelieverList(void *arg0) {
         Pane_248E28 *title = (Pane_248E28 *)self->titles[i];
         Screen_AttachNode(title, self->list);
         Pane_SetRoot(title, 0);
-        Picture_Load(title, 0xF82, groupTitles_248E28[i]);
+        Picture_Load(title, FILE_env_time_bullpen, groupTitles_248E28[i]);
         title->show(0);
     }
     for (i = 0; i < 40; i++) {
@@ -1556,10 +1559,10 @@ extern "C" void BullpenMenu_BuildRelieverList(void *arg0) {
         self->marks[i] = FormIcon_New(self->names[i], self);
         Pane_SetRoot(self->marks[i], 0);
     }
-    top = Layout_GetPlace(0xF82, 0x400000D0)[1];
-    height = (f32)Layout_GetPlace(0xF82, 0x400000D4)[1] - top;
+    top = Layout_GetPlace(FILE_env_time_bullpen, 0x400000D0)[1];
+    height = (f32)Layout_GetPlace(FILE_env_time_bullpen, 0x400000D4)[1] - top;
     self->scrollBar = ScrollBar_Add(self, self->frame, self->rowCount == 0 ? 0xB : self->rowCount, 0xB, 0, height, 0, 0, 0.125f);
-    p = Layout_GetPlace(0xF82, 0x400000D0);
+    p = Layout_GetPlace(FILE_env_time_bullpen, 0x400000D0);
     ScrollBar_SetPos(self->scrollBar, p[0], p[1]);
     ListCursor_InitLine(self->listCursor, self->rowCount != 0 ? self->rowCount : 1, 0, 0);
     ListCursor_SetVisibleColumns(self->listCursor, 1);
@@ -1589,26 +1592,26 @@ extern "C" void BullpenMenu_BuildWarmupPanel(void *arg0) {
     self->pickWindow = Screen_CreatePanel(self->pickFrame, 0);
     Pane_SetRoot(self->pickWindow, 0);
     ((Panel_248E28 *)self->pickWindow)->setSize(288.0f, 345.0f);
-    p = Layout_GetPlace(0xF82, 0x400000BC);
+    p = Layout_GetPlace(FILE_env_time_bullpen, 0x400000BC);
     Pane_SetPosXY(self->pickWindow, p[0], p[1]);
     self->pickTextures = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->pickTextures, 0xF82, 0x40000B88);
-    SurfBuilder_AddFromFile(self->pickTextures, 0xF82, 0x40000D2C);
-    SurfBuilder_AddFromFile(self->pickTextures, 0xF82, 0x40000D74);
-    SurfBuilder_AddFromFile(self->pickTextures, 0xF82, 0x40000DBC);
-    SurfBuilder_AddFromFile(self->pickTextures, 0xF82, 0x40000E04);
-    SurfBuilder_AddFromFile(self->pickTextures, 0xF82, 0x40000E4C);
-    SurfBuilder_AddGroup(self->pickTextures, 0xF82, 0x40000B1C);
+    SurfBuilder_AddGroup(self->pickTextures, FILE_env_time_bullpen, 0x40000B88);
+    SurfBuilder_AddFromFile(self->pickTextures, FILE_env_time_bullpen, 0x40000D2C);
+    SurfBuilder_AddFromFile(self->pickTextures, FILE_env_time_bullpen, 0x40000D74);
+    SurfBuilder_AddFromFile(self->pickTextures, FILE_env_time_bullpen, 0x40000DBC);
+    SurfBuilder_AddFromFile(self->pickTextures, FILE_env_time_bullpen, 0x40000E04);
+    SurfBuilder_AddFromFile(self->pickTextures, FILE_env_time_bullpen, 0x40000E4C);
+    SurfBuilder_AddGroup(self->pickTextures, FILE_env_time_bullpen, 0x40000B1C);
     Screen_AttachNode(self->pickHeader, self->pickFrame);
     Pane_SetRoot(self->pickHeader, 0);
     Picture_SetData(self->pickHeader, SurfBuilder_Build(self->pickTextures, 1));
     Screen_AttachNode(self->portraits, GameRoot_GetFrontLayer());
     ((Panel_248E28 *)self->portraits)->show(0);
     BullpenStage_Build(self->portraitView, self->portraits, Math_SetRect(area, -41.25f, -155.35714f, 295.0f, 48.214287f));
-    p = Layout_GetPlace(0xF82, 0x400000E8);
+    p = Layout_GetPlace(FILE_env_time_bullpen, 0x400000E8);
     x = p[0];
     y = p[1];
-    step = (f32)Layout_GetPlace(0xF82, 0x400000EC)[1] - y;
+    step = (f32)Layout_GetPlace(FILE_env_time_bullpen, 0x400000EC)[1] - y;
     Screen_AttachNode(self->pickList, GameRoot_GetFrontLayer());
     ((Panel_248E28 *)self->pickList)->show(0);
     for (i = 0; i < 2; i++) {
@@ -1618,12 +1621,12 @@ extern "C" void BullpenMenu_BuildWarmupPanel(void *arg0) {
         Pane_SetPosXY(self->pickNames[i], x, y + down);
         self->pickPositions[i] = WarmUpGauge_New(self->pickNames[i]);
         Pane_SetRoot(self->pickPositions[i], 0);
-        p = Layout_GetPlace(0xF82, 0x400000C4);
+        p = Layout_GetPlace(FILE_env_time_bullpen, 0x400000C4);
         Pane_SetPosXY(self->pickPositions[i], p[0], p[1]);
         self->pickMarks[i] = FormIcon_New(self->pickNames[i], self);
         Pane_SetRoot(self->pickMarks[i], 0);
         ((Panel_248E28 *)self->pickMarks[i])->show(0);
-        p = Layout_GetPlace(0xF82, 0x400000C0);
+        p = Layout_GetPlace(FILE_env_time_bullpen, 0x400000C0);
         Pane_SetPosXY(self->pickMarks[i], p[0], p[1]);
     }
     BullpenMenu_BuildStatsPanel((u8 *)self, self->pickFrame);
@@ -1640,12 +1643,12 @@ extern "C" void BullpenMenu_BuildStatsPanel(u8 *self, void *parent) {
     Screen_AttachNode(self + 0x45C0, parent);
     Pane_SetRoot(self + 0x45C0, 0);
     ((BullpenMenu *)self)->surfBuilder = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(((BullpenMenu *)self)->surfBuilder, 0xF82, 0x40001860);
-    SurfBuilder_AddFromFile(((BullpenMenu *)self)->surfBuilder, 0xF82, 0x4000189C);
-    SurfBuilder_AddFromFile(((BullpenMenu *)self)->surfBuilder, 0xF82, 0x4000192C);
-    SurfBuilder_AddFromFile(((BullpenMenu *)self)->surfBuilder, 0xF82, 0x40001974);
+    SurfBuilder_AddGroup(((BullpenMenu *)self)->surfBuilder, FILE_env_time_bullpen, 0x40001860);
+    SurfBuilder_AddFromFile(((BullpenMenu *)self)->surfBuilder, FILE_env_time_bullpen, 0x4000189C);
+    SurfBuilder_AddFromFile(((BullpenMenu *)self)->surfBuilder, FILE_env_time_bullpen, 0x4000192C);
+    SurfBuilder_AddFromFile(((BullpenMenu *)self)->surfBuilder, FILE_env_time_bullpen, 0x40001974);
     Text_GetLanguage();
-    SurfBuilder_AddFromFile(((BullpenMenu *)self)->surfBuilder, 0xF82, 0x400018E4);
+    SurfBuilder_AddFromFile(((BullpenMenu *)self)->surfBuilder, FILE_env_time_bullpen, 0x400018E4);
     Screen_AttachNode(self + 0x46B0, self + 0x45C0);
     Pane_SetRoot(self + 0x46B0, 0);
     Picture_SetData(self + 0x46B0, SurfBuilder_Build(((BullpenMenu *)self)->surfBuilder, 1));
@@ -1653,35 +1656,35 @@ extern "C" void BullpenMenu_BuildStatsPanel(u8 *self, void *parent) {
     Pane_SetRoot(self + 0x47B0, 0);
     ((BullpenMenu *)self)->playerPlate = PlayerPlate_New(self + 0x47B0, 1);
     Pane_SetRoot(((BullpenMenu *)self)->playerPlate, 0);
-    v = Layout_GetPlace(0xF82, 0x400000F0);
+    v = Layout_GetPlace(FILE_env_time_bullpen, 0x400000F0);
     Pane_SetPosXY(((BullpenMenu *)self)->playerPlate, v[0], v[1]);
     ((BullpenMenu *)self)->numberText4894 = NumberText_Create(self + 0x47B0, 1, 5);
     Pane_SetRoot(((BullpenMenu *)self)->numberText4894, 0);
     NumberText_SetAlign(((BullpenMenu *)self)->numberText4894, 1);
     NumberText_SetColor(((BullpenMenu *)self)->numberText4894, 3);
-    v = Layout_GetPlace(0xF82, 0x400000F4);
+    v = Layout_GetPlace(FILE_env_time_bullpen, 0x400000F4);
     Pane_SetPosXY(((BullpenMenu *)self)->numberText4894, v[0], v[1]);
     ((BullpenMenu *)self)->numberText4898 = NumberText_Create(self + 0x47B0, 1, 3);
     Pane_SetRoot(((BullpenMenu *)self)->numberText4898, 0);
     NumberText_SetAlign(((BullpenMenu *)self)->numberText4898, 1);
     NumberText_SetColor(((BullpenMenu *)self)->numberText4898, 3);
-    v = Layout_GetPlace(0xF82, 0x400000F8);
+    v = Layout_GetPlace(FILE_env_time_bullpen, 0x400000F8);
     Pane_SetPosXY(((BullpenMenu *)self)->numberText4898, v[0], v[1]);
     ((BullpenMenu *)self)->gradeIcon489C = GradeIcon_CreateIn(self + 0x47B0);
     Pane_SetRoot(((BullpenMenu *)self)->gradeIcon489C, 0);
-    v = Layout_GetPlace(0xF82, 0x400000FC);
+    v = Layout_GetPlace(FILE_env_time_bullpen, 0x400000FC);
     Pane_SetPosXY(((BullpenMenu *)self)->gradeIcon489C, v[0], v[1]);
     ((BullpenMenu *)self)->gradeIcon48A0 = GradeIcon_CreateIn(self + 0x47B0);
     Pane_SetRoot(((BullpenMenu *)self)->gradeIcon48A0, 0);
-    v = Layout_GetPlace(0xF82, 0x40000100);
+    v = Layout_GetPlace(FILE_env_time_bullpen, 0x40000100);
     Pane_SetPosXY(((BullpenMenu *)self)->gradeIcon48A0, v[0], v[1]);
     Screen_AttachNode(self + 0x48B0, self + 0x47B0);
     Pane_SetRoot(self + 0x48B0, 0);
     Picture_SetAutoPos(self + 0x48B0, 0);
-    v = Layout_GetPlace(0xF82, 0x40000104);
+    v = Layout_GetPlace(FILE_env_time_bullpen, 0x40000104);
     Pane_SetPosXY(self + 0x48B0, v[0], v[1]);
     ((BullpenMenu *)self)->pitchChart = PitchChart_CreateIn(self, self + 0x47B0);
-    v = Layout_GetPlace(0xF82, 0x40000108);
+    v = Layout_GetPlace(FILE_env_time_bullpen, 0x40000108);
     PitchChart_SetPos(((BullpenMenu *)self)->pitchChart, v[0], v[1]);
 }
 #pragma opt_propagation off
@@ -1725,9 +1728,9 @@ extern "C" void BullpenMenu_FillRelieverList(void * self_) {
                 Pane_SetPosXY(self->p[k], self->x, self->y + n);
             }
             {
-                s16 *v = Layout_GetPlace(0xF82, 0x400000C4);
+                s16 *v = Layout_GetPlace(FILE_env_time_bullpen, 0x400000C4);
                 Pane_SetPosXY(self->q[k], v[0], v[1]);
-                v = Layout_GetPlace(0xF82, 0x400000C0);
+                v = Layout_GetPlace(FILE_env_time_bullpen, 0x400000C0);
                 Pane_SetPosXY(self->r[k], v[0], v[1]);
             }
             if (i >= self->n0) self->p[k]->v10(0);
@@ -1827,7 +1830,7 @@ extern "C" void BullpenMenu_FillStatsPanel(u8 *arg0) {
         if ((idx = idx + Player_GetThrowingHand((void *)p)) < 0 || idx > 11) {
             idx = 0;
         }
-        Picture_Load(arg0 + 0x48B0, 0x134, handTexts_249F58[idx]);
+        Picture_Load(arg0 + 0x48B0, FILE_env_ability_block, handTexts_249F58[idx]);
         PitchChart_SetPlayer(((BullpenMenu *)arg0)->pitchChart, (void *)p);
     } else {
         ((Unk2472D4Sub *)(arg0 + 0x47B0))->unk10(0);

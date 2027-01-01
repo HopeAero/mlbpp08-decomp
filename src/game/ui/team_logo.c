@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -270,7 +271,7 @@ extern "C" s32 TeamLogo_Init(void *arg0) {
 /* Changes the kind of a team logo: icon, mark or big picture. */
 void TeamLogo_SetKind(TeamLogo *self, s32 arg1) {
     if (arg1 == 5) {
-        TeamLogo_SetPicture(self, 0x687, 0);
+        TeamLogo_SetPicture(self, FILE_env_team_logo, 0);
     } else {
         self->unk1F0 = arg1;
     }
@@ -285,12 +286,12 @@ void TeamLogo_SetKind(TeamLogo *self, s32 arg1) {
 #pragma dont_inline on
 #pragma cplusplus on
 /* Makes a team logo show a given picture. */
-extern "C" void TeamLogo_SetPicture(void *arg0, s32 arg1, s32 arg2) {
+extern "C" void TeamLogo_SetPicture(void *arg0, s32 file, s32 offset) {
     Fn23D1B4Cls *obj = (Fn23D1B4Cls *)arg0;
 
     ((TeamLogo *)arg0)->unk1F0 = 5;
     Picture_SetAutoPos(&obj->sub, 0);
-    Picture_Load(&obj->sub, arg1, arg2);
+    Picture_Load(&obj->sub, file, offset);
 }
 
 #pragma cplusplus on
@@ -388,75 +389,309 @@ s32 TeamLogo_HasBigMark(void *__restrict arg0) {
 #pragma opt_propagation off
 #pragma cplusplus on
 static PictureRef sLeaguePictures[6][10] = {
-    { {1073750632,1671}, {1073750776,1671}, {1073750704,1671}, {1073750416,1671}, {1073750560,1671}, {1073750488,1671}, {1073748400,1671}, {1073749768,1671}, {1073749912,1671}, {0,0} },
-    { {1073826064,1671}, {1073826208,1671}, {1073826136,1671}, {1073825848,1671}, {1073825992,1671}, {1073825920,1671}, {1073823780,1671}, {1073825344,1671}, {0,0}, {0,0} },
+    { {1073750632,FILE_env_team_logo}, {1073750776,FILE_env_team_logo}, {1073750704,FILE_env_team_logo},
+    {1073750416,FILE_env_team_logo}, {1073750560,FILE_env_team_logo}, {1073750488,FILE_env_team_logo},
+    {1073748400,FILE_env_team_logo}, {1073749768,FILE_env_team_logo}, {1073749912,FILE_env_team_logo}, {0,0} },
+    { {1073826064,FILE_env_team_logo}, {1073826208,FILE_env_team_logo}, {1073826136,FILE_env_team_logo},
+    {1073825848,FILE_env_team_logo}, {1073825992,FILE_env_team_logo}, {1073825920,FILE_env_team_logo},
+    {1073823780,FILE_env_team_logo}, {1073825344,FILE_env_team_logo}, {0,0}, {0,0} },
     { {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0} },
     { {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0} },
     { {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0} },
     { {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0} },
 };
 static PictureRef sTeamPictures[6][33] = {
-    { {1073749840,1671}, {1073746096,1671}, {1073746168,1671}, {1073746240,1671}, {1073746312,1671}, {1073746384,1671}, {1073746456,1671}, {1073746528,1671}, {1073746600,1671}, {1073746672,1671}, {1073746744,1671}, {1073746816,1671}, {1073746888,1671}, {1073746960,1671}, {1073747032,1671}, {1073747104,1671}, {1073747176,1671}, {1073747248,1671}, {1073747320,1671}, {1073747392,1671}, {1073747464,1671}, {1073747536,1671}, {1073747608,1671}, {1073747680,1671}, {1073747752,1671}, {1073747824,1671}, {1073747896,1671}, {1073747968,1671}, {1073748040,1671}, {1073748112,1671}, {1073748184,1671}, {1073748256,1671}, {1073748328,1671} },
-    { {1073825416,1671}, {1073821476,1671}, {1073821548,1671}, {1073821620,1671}, {1073821692,1671}, {1073821764,1671}, {1073821836,1671}, {1073821908,1671}, {1073821980,1671}, {1073822052,1671}, {1073822124,1671}, {1073822196,1671}, {1073822268,1671}, {1073822340,1671}, {1073822412,1671}, {1073822484,1671}, {1073822556,1671}, {1073822628,1671}, {1073822700,1671}, {1073822772,1671}, {1073822844,1671}, {1073822916,1671}, {1073822988,1671}, {1073823060,1671}, {1073823132,1671}, {1073823204,1671}, {1073823276,1671}, {1073823348,1671}, {1073823420,1671}, {1073823492,1671}, {1073823564,1671}, {1073823636,1671}, {1073823708,1671} },
-    { {0,0}, {1073742292,224}, {1073742292,228}, {1073742292,229}, {1073742288,230}, {1073742292,231}, {1073742292,232}, {1073742292,233}, {1073742292,234}, {1073742288,235}, {1073742292,236}, {1073742292,237}, {1073742292,238}, {1073742292,239}, {1073742292,240}, {1073742292,241}, {1073742292,242}, {1073742292,243}, {1073742292,244}, {1073742292,245}, {1073742292,246}, {1073742292,247}, {1073742292,248}, {1073742292,249}, {1073742292,250}, {1073742292,251}, {1073742292,252}, {1073742292,253}, {1073742292,254}, {1073742288,255}, {1073742288,256}, {1073742288,257}, {1073742288,258} },
-    { {0,0}, {1073961576,1671}, {1073961648,1671}, {1073961720,1671}, {1073961792,1671}, {1073961864,1671}, {1073961936,1671}, {1073962008,1671}, {1073962080,1671}, {1073962152,1671}, {1073962224,1671}, {1073962296,1671}, {1073962368,1671}, {1073962440,1671}, {1073962512,1671}, {1073962584,1671}, {1073962656,1671}, {1073962728,1671}, {1073962800,1671}, {1073962872,1671}, {1073962944,1671}, {1073963016,1671}, {1073963088,1671}, {1073963160,1671}, {1073963232,1671}, {1073963304,1671}, {1073963376,1671}, {1073963448,1671}, {1073963520,1671}, {1073963592,1671}, {1073963664,1671}, {1073963736,1671}, {1073963808,1671} },
-    { {0,0}, {1074034292,1671}, {1074034364,1671}, {1074034436,1671}, {1074034508,1671}, {1074034580,1671}, {1074034652,1671}, {1074034724,1671}, {1074034796,1671}, {1074034868,1671}, {1074034940,1671}, {1074035012,1671}, {1074035084,1671}, {1074035156,1671}, {1074035228,1671}, {1074035300,1671}, {1074035372,1671}, {1074035444,1671}, {1074035516,1671}, {1074035588,1671}, {1074035660,1671}, {1074035732,1671}, {1074035804,1671}, {1074035876,1671}, {1074035948,1671}, {1074036020,1671}, {1074036092,1671}, {1074036164,1671}, {1074036236,1671}, {1074036308,1671}, {1074036380,1671}, {1074036452,1671}, {1074036524,1671} },
+    { {1073749840,FILE_env_team_logo}, {1073746096,FILE_env_team_logo}, {1073746168,FILE_env_team_logo},
+    {1073746240,FILE_env_team_logo}, {1073746312,FILE_env_team_logo}, {1073746384,FILE_env_team_logo},
+    {1073746456,FILE_env_team_logo}, {1073746528,FILE_env_team_logo}, {1073746600,FILE_env_team_logo},
+    {1073746672,FILE_env_team_logo}, {1073746744,FILE_env_team_logo}, {1073746816,FILE_env_team_logo},
+    {1073746888,FILE_env_team_logo}, {1073746960,FILE_env_team_logo}, {1073747032,FILE_env_team_logo},
+    {1073747104,FILE_env_team_logo}, {1073747176,FILE_env_team_logo}, {1073747248,FILE_env_team_logo},
+    {1073747320,FILE_env_team_logo}, {1073747392,FILE_env_team_logo}, {1073747464,FILE_env_team_logo},
+    {1073747536,FILE_env_team_logo}, {1073747608,FILE_env_team_logo}, {1073747680,FILE_env_team_logo},
+    {1073747752,FILE_env_team_logo}, {1073747824,FILE_env_team_logo}, {1073747896,FILE_env_team_logo},
+    {1073747968,FILE_env_team_logo}, {1073748040,FILE_env_team_logo}, {1073748112,FILE_env_team_logo},
+    {1073748184,FILE_env_team_logo}, {1073748256,FILE_env_team_logo}, {1073748328,FILE_env_team_logo} },
+    { {1073825416,FILE_env_team_logo}, {1073821476,FILE_env_team_logo}, {1073821548,FILE_env_team_logo},
+    {1073821620,FILE_env_team_logo}, {1073821692,FILE_env_team_logo}, {1073821764,FILE_env_team_logo},
+    {1073821836,FILE_env_team_logo}, {1073821908,FILE_env_team_logo}, {1073821980,FILE_env_team_logo},
+    {1073822052,FILE_env_team_logo}, {1073822124,FILE_env_team_logo}, {1073822196,FILE_env_team_logo},
+    {1073822268,FILE_env_team_logo}, {1073822340,FILE_env_team_logo}, {1073822412,FILE_env_team_logo},
+    {1073822484,FILE_env_team_logo}, {1073822556,FILE_env_team_logo}, {1073822628,FILE_env_team_logo},
+    {1073822700,FILE_env_team_logo}, {1073822772,FILE_env_team_logo}, {1073822844,FILE_env_team_logo},
+    {1073822916,FILE_env_team_logo}, {1073822988,FILE_env_team_logo}, {1073823060,FILE_env_team_logo},
+    {1073823132,FILE_env_team_logo}, {1073823204,FILE_env_team_logo}, {1073823276,FILE_env_team_logo},
+    {1073823348,FILE_env_team_logo}, {1073823420,FILE_env_team_logo}, {1073823492,FILE_env_team_logo},
+    {1073823564,FILE_env_team_logo}, {1073823636,FILE_env_team_logo}, {1073823708,FILE_env_team_logo} },
+    { {0,0}, {1073742292,FILE_env_teamlogo01}, {1073742292,FILE_env_teamlogo02}, {1073742292,FILE_env_teamlogo03},
+    {1073742288,FILE_env_teamlogo04}, {1073742292,FILE_env_teamlogo05}, {1073742292,FILE_env_teamlogo06},
+    {1073742292,FILE_env_teamlogo07}, {1073742292,FILE_env_teamlogo08}, {1073742288,FILE_env_teamlogo09},
+    {1073742292,FILE_env_teamlogo10}, {1073742292,FILE_env_teamlogo11}, {1073742292,FILE_env_teamlogo12},
+    {1073742292,FILE_env_teamlogo13}, {1073742292,FILE_env_teamlogo14}, {1073742292,FILE_env_teamlogo15},
+    {1073742292,FILE_env_teamlogo16}, {1073742292,FILE_env_teamlogo17}, {1073742292,FILE_env_teamlogo18},
+    {1073742292,FILE_env_teamlogo19}, {1073742292,FILE_env_teamlogo20}, {1073742292,FILE_env_teamlogo21},
+    {1073742292,FILE_env_teamlogo22}, {1073742292,FILE_env_teamlogo23}, {1073742292,FILE_env_teamlogo24},
+    {1073742292,FILE_env_teamlogo25}, {1073742292,FILE_env_teamlogo26}, {1073742292,FILE_env_teamlogo27},
+    {1073742292,FILE_env_teamlogo28}, {1073742288,FILE_env_teamlogo29}, {1073742288,FILE_env_teamlogo30},
+    {1073742288,FILE_env_teamlogo31}, {1073742288,FILE_env_teamlogo32} },
+    { {0,0}, {1073961576,FILE_env_team_logo}, {1073961648,FILE_env_team_logo}, {1073961720,FILE_env_team_logo},
+    {1073961792,FILE_env_team_logo}, {1073961864,FILE_env_team_logo}, {1073961936,FILE_env_team_logo},
+    {1073962008,FILE_env_team_logo}, {1073962080,FILE_env_team_logo}, {1073962152,FILE_env_team_logo},
+    {1073962224,FILE_env_team_logo}, {1073962296,FILE_env_team_logo}, {1073962368,FILE_env_team_logo},
+    {1073962440,FILE_env_team_logo}, {1073962512,FILE_env_team_logo}, {1073962584,FILE_env_team_logo},
+    {1073962656,FILE_env_team_logo}, {1073962728,FILE_env_team_logo}, {1073962800,FILE_env_team_logo},
+    {1073962872,FILE_env_team_logo}, {1073962944,FILE_env_team_logo}, {1073963016,FILE_env_team_logo},
+    {1073963088,FILE_env_team_logo}, {1073963160,FILE_env_team_logo}, {1073963232,FILE_env_team_logo},
+    {1073963304,FILE_env_team_logo}, {1073963376,FILE_env_team_logo}, {1073963448,FILE_env_team_logo},
+    {1073963520,FILE_env_team_logo}, {1073963592,FILE_env_team_logo}, {1073963664,FILE_env_team_logo},
+    {1073963736,FILE_env_team_logo}, {1073963808,FILE_env_team_logo} },
+    { {0,0}, {1074034292,FILE_env_team_logo}, {1074034364,FILE_env_team_logo}, {1074034436,FILE_env_team_logo},
+    {1074034508,FILE_env_team_logo}, {1074034580,FILE_env_team_logo}, {1074034652,FILE_env_team_logo},
+    {1074034724,FILE_env_team_logo}, {1074034796,FILE_env_team_logo}, {1074034868,FILE_env_team_logo},
+    {1074034940,FILE_env_team_logo}, {1074035012,FILE_env_team_logo}, {1074035084,FILE_env_team_logo},
+    {1074035156,FILE_env_team_logo}, {1074035228,FILE_env_team_logo}, {1074035300,FILE_env_team_logo},
+    {1074035372,FILE_env_team_logo}, {1074035444,FILE_env_team_logo}, {1074035516,FILE_env_team_logo},
+    {1074035588,FILE_env_team_logo}, {1074035660,FILE_env_team_logo}, {1074035732,FILE_env_team_logo},
+    {1074035804,FILE_env_team_logo}, {1074035876,FILE_env_team_logo}, {1074035948,FILE_env_team_logo},
+    {1074036020,FILE_env_team_logo}, {1074036092,FILE_env_team_logo}, {1074036164,FILE_env_team_logo},
+    {1074036236,FILE_env_team_logo}, {1074036308,FILE_env_team_logo}, {1074036380,FILE_env_team_logo},
+    {1074036452,FILE_env_team_logo}, {1074036524,FILE_env_team_logo} },
     { {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0} },
 };
 static PictureRef sFarmPictures[6][30] = {
-    { {1073744032,4150}, {1073744104,4150}, {1073744176,4150}, {1073744248,4150}, {1073744320,4150}, {1073744392,4150}, {1073744464,4150}, {1073744536,4150}, {1073744608,4150}, {1073744680,4150}, {1073744752,4150}, {1073744824,4150}, {1073744896,4150}, {1073744968,4150}, {1073745040,4150}, {1073745112,4150}, {1073745184,4150}, {1073745256,4150}, {1073745328,4150}, {1073745400,4150}, {1073745472,4150}, {1073745544,4150}, {1073745616,4150}, {1073745688,4150}, {1073745760,4150}, {1073745832,4150}, {1073745904,4150}, {1073745976,4150}, {1073746048,4150}, {1073746120,4150} },
-    { {1073781888,4150}, {1073781960,4150}, {1073782032,4150}, {1073782104,4150}, {1073782176,4150}, {1073782248,4150}, {1073782320,4150}, {1073782392,4150}, {1073782464,4150}, {1073782536,4150}, {1073782608,4150}, {1073782680,4150}, {1073782752,4150}, {1073782824,4150}, {1073782896,4150}, {1073782968,4150}, {1073783040,4150}, {1073783112,4150}, {1073783184,4150}, {1073783256,4150}, {1073783328,4150}, {1073783400,4150}, {1073783472,4150}, {1073783544,4150}, {1073783616,4150}, {1073783688,4150}, {1073783760,4150}, {1073783832,4150}, {1073783904,4150}, {1073783976,4150} },
-    { {1073742380,4120}, {1073742380,4121}, {1073742380,4122}, {1073742364,4123}, {1073742380,4124}, {1073742380,4125}, {1073742380,4126}, {1073742380,4127}, {1073742364,4128}, {1073742380,4129}, {1073742380,4130}, {1073742380,4131}, {1073742380,4132}, {1073742380,4133}, {1073742380,4134}, {1073742380,4135}, {1073742380,4136}, {1073742380,4137}, {1073742380,4138}, {1073742380,4139}, {1073742380,4140}, {1073742380,4141}, {1073742380,4142}, {1073742380,4143}, {1073742380,4144}, {1073742380,4145}, {1073742380,4146}, {1073742380,4147}, {1073742364,4148}, {1073742364,4149} },
-    { {1073852496,4150}, {1073852568,4150}, {1073852640,4150}, {1073852712,4150}, {1073852784,4150}, {1073852856,4150}, {1073852928,4150}, {1073853000,4150}, {1073853072,4150}, {1073853144,4150}, {1073853216,4150}, {1073853288,4150}, {1073853360,4150}, {1073853432,4150}, {1073853504,4150}, {1073853576,4150}, {1073853648,4150}, {1073853720,4150}, {1073853792,4150}, {1073853864,4150}, {1073853936,4150}, {1073854008,4150}, {1073854080,4150}, {1073854152,4150}, {1073854224,4150}, {1073854296,4150}, {1073854368,4150}, {1073854440,4150}, {1073854512,4150}, {1073854584,4150} },
-    { {1073890320,4150}, {1073890392,4150}, {1073890464,4150}, {1073890536,4150}, {1073890608,4150}, {1073890680,4150}, {1073890752,4150}, {1073890824,4150}, {1073890896,4150}, {1073890968,4150}, {1073891040,4150}, {1073891112,4150}, {1073891184,4150}, {1073891256,4150}, {1073891328,4150}, {1073891400,4150}, {1073891472,4150}, {1073891544,4150}, {1073891616,4150}, {1073891688,4150}, {1073891760,4150}, {1073891832,4150}, {1073891904,4150}, {1073891976,4150}, {1073892048,4150}, {1073892120,4150}, {1073892192,4150}, {1073892264,4150}, {1073892336,4150}, {1073892408,4150} },
+    { {1073744032,FILE_env_team_logo_aaa}, {1073744104,FILE_env_team_logo_aaa}, {1073744176,FILE_env_team_logo_aaa},
+    {1073744248,FILE_env_team_logo_aaa}, {1073744320,FILE_env_team_logo_aaa}, {1073744392,FILE_env_team_logo_aaa},
+    {1073744464,FILE_env_team_logo_aaa}, {1073744536,FILE_env_team_logo_aaa}, {1073744608,FILE_env_team_logo_aaa},
+    {1073744680,FILE_env_team_logo_aaa}, {1073744752,FILE_env_team_logo_aaa}, {1073744824,FILE_env_team_logo_aaa},
+    {1073744896,FILE_env_team_logo_aaa}, {1073744968,FILE_env_team_logo_aaa}, {1073745040,FILE_env_team_logo_aaa},
+    {1073745112,FILE_env_team_logo_aaa}, {1073745184,FILE_env_team_logo_aaa}, {1073745256,FILE_env_team_logo_aaa},
+    {1073745328,FILE_env_team_logo_aaa}, {1073745400,FILE_env_team_logo_aaa}, {1073745472,FILE_env_team_logo_aaa},
+    {1073745544,FILE_env_team_logo_aaa}, {1073745616,FILE_env_team_logo_aaa}, {1073745688,FILE_env_team_logo_aaa},
+    {1073745760,FILE_env_team_logo_aaa}, {1073745832,FILE_env_team_logo_aaa}, {1073745904,FILE_env_team_logo_aaa},
+    {1073745976,FILE_env_team_logo_aaa}, {1073746048,FILE_env_team_logo_aaa}, {1073746120,FILE_env_team_logo_aaa} },
+    { {1073781888,FILE_env_team_logo_aaa}, {1073781960,FILE_env_team_logo_aaa}, {1073782032,FILE_env_team_logo_aaa},
+    {1073782104,FILE_env_team_logo_aaa}, {1073782176,FILE_env_team_logo_aaa}, {1073782248,FILE_env_team_logo_aaa},
+    {1073782320,FILE_env_team_logo_aaa}, {1073782392,FILE_env_team_logo_aaa}, {1073782464,FILE_env_team_logo_aaa},
+    {1073782536,FILE_env_team_logo_aaa}, {1073782608,FILE_env_team_logo_aaa}, {1073782680,FILE_env_team_logo_aaa},
+    {1073782752,FILE_env_team_logo_aaa}, {1073782824,FILE_env_team_logo_aaa}, {1073782896,FILE_env_team_logo_aaa},
+    {1073782968,FILE_env_team_logo_aaa}, {1073783040,FILE_env_team_logo_aaa}, {1073783112,FILE_env_team_logo_aaa},
+    {1073783184,FILE_env_team_logo_aaa}, {1073783256,FILE_env_team_logo_aaa}, {1073783328,FILE_env_team_logo_aaa},
+    {1073783400,FILE_env_team_logo_aaa}, {1073783472,FILE_env_team_logo_aaa}, {1073783544,FILE_env_team_logo_aaa},
+    {1073783616,FILE_env_team_logo_aaa}, {1073783688,FILE_env_team_logo_aaa}, {1073783760,FILE_env_team_logo_aaa},
+    {1073783832,FILE_env_team_logo_aaa}, {1073783904,FILE_env_team_logo_aaa}, {1073783976,FILE_env_team_logo_aaa} },
+    { {1073742380,FILE_env_teamlogo_aaa01}, {1073742380,FILE_env_teamlogo_aaa02}, {1073742380,FILE_env_teamlogo_aaa03},
+    {1073742364,FILE_env_teamlogo_aaa04}, {1073742380,FILE_env_teamlogo_aaa05}, {1073742380,FILE_env_teamlogo_aaa06},
+    {1073742380,FILE_env_teamlogo_aaa07}, {1073742380,FILE_env_teamlogo_aaa08}, {1073742364,FILE_env_teamlogo_aaa09},
+    {1073742380,FILE_env_teamlogo_aaa10}, {1073742380,FILE_env_teamlogo_aaa11}, {1073742380,FILE_env_teamlogo_aaa12},
+    {1073742380,FILE_env_teamlogo_aaa13}, {1073742380,FILE_env_teamlogo_aaa14}, {1073742380,FILE_env_teamlogo_aaa15},
+    {1073742380,FILE_env_teamlogo_aaa16}, {1073742380,FILE_env_teamlogo_aaa17}, {1073742380,FILE_env_teamlogo_aaa18},
+    {1073742380,FILE_env_teamlogo_aaa19}, {1073742380,FILE_env_teamlogo_aaa20}, {1073742380,FILE_env_teamlogo_aaa21},
+    {1073742380,FILE_env_teamlogo_aaa22}, {1073742380,FILE_env_teamlogo_aaa23}, {1073742380,FILE_env_teamlogo_aaa24},
+    {1073742380,FILE_env_teamlogo_aaa25}, {1073742380,FILE_env_teamlogo_aaa26}, {1073742380,FILE_env_teamlogo_aaa27},
+    {1073742380,FILE_env_teamlogo_aaa28}, {1073742364,FILE_env_teamlogo_aaa29}, {1073742364,FILE_env_teamlogo_aaa30} },
+    { {1073852496,FILE_env_team_logo_aaa}, {1073852568,FILE_env_team_logo_aaa}, {1073852640,FILE_env_team_logo_aaa},
+    {1073852712,FILE_env_team_logo_aaa}, {1073852784,FILE_env_team_logo_aaa}, {1073852856,FILE_env_team_logo_aaa},
+    {1073852928,FILE_env_team_logo_aaa}, {1073853000,FILE_env_team_logo_aaa}, {1073853072,FILE_env_team_logo_aaa},
+    {1073853144,FILE_env_team_logo_aaa}, {1073853216,FILE_env_team_logo_aaa}, {1073853288,FILE_env_team_logo_aaa},
+    {1073853360,FILE_env_team_logo_aaa}, {1073853432,FILE_env_team_logo_aaa}, {1073853504,FILE_env_team_logo_aaa},
+    {1073853576,FILE_env_team_logo_aaa}, {1073853648,FILE_env_team_logo_aaa}, {1073853720,FILE_env_team_logo_aaa},
+    {1073853792,FILE_env_team_logo_aaa}, {1073853864,FILE_env_team_logo_aaa}, {1073853936,FILE_env_team_logo_aaa},
+    {1073854008,FILE_env_team_logo_aaa}, {1073854080,FILE_env_team_logo_aaa}, {1073854152,FILE_env_team_logo_aaa},
+    {1073854224,FILE_env_team_logo_aaa}, {1073854296,FILE_env_team_logo_aaa}, {1073854368,FILE_env_team_logo_aaa},
+    {1073854440,FILE_env_team_logo_aaa}, {1073854512,FILE_env_team_logo_aaa}, {1073854584,FILE_env_team_logo_aaa} },
+    { {1073890320,FILE_env_team_logo_aaa}, {1073890392,FILE_env_team_logo_aaa}, {1073890464,FILE_env_team_logo_aaa},
+    {1073890536,FILE_env_team_logo_aaa}, {1073890608,FILE_env_team_logo_aaa}, {1073890680,FILE_env_team_logo_aaa},
+    {1073890752,FILE_env_team_logo_aaa}, {1073890824,FILE_env_team_logo_aaa}, {1073890896,FILE_env_team_logo_aaa},
+    {1073890968,FILE_env_team_logo_aaa}, {1073891040,FILE_env_team_logo_aaa}, {1073891112,FILE_env_team_logo_aaa},
+    {1073891184,FILE_env_team_logo_aaa}, {1073891256,FILE_env_team_logo_aaa}, {1073891328,FILE_env_team_logo_aaa},
+    {1073891400,FILE_env_team_logo_aaa}, {1073891472,FILE_env_team_logo_aaa}, {1073891544,FILE_env_team_logo_aaa},
+    {1073891616,FILE_env_team_logo_aaa}, {1073891688,FILE_env_team_logo_aaa}, {1073891760,FILE_env_team_logo_aaa},
+    {1073891832,FILE_env_team_logo_aaa}, {1073891904,FILE_env_team_logo_aaa}, {1073891976,FILE_env_team_logo_aaa},
+    {1073892048,FILE_env_team_logo_aaa}, {1073892120,FILE_env_team_logo_aaa}, {1073892192,FILE_env_team_logo_aaa},
+    {1073892264,FILE_env_team_logo_aaa}, {1073892336,FILE_env_team_logo_aaa}, {1073892408,FILE_env_team_logo_aaa} },
     { {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0} },
 };
 static PictureRef sPicturesDB0[6][11] = {
-    { {1073749048,1671}, {1073749120,1671}, {1073749192,1671}, {1073749264,1671}, {1073749336,1671}, {1073749408,1671}, {1073749480,1671}, {1073749552,1671}, {1073749624,1671}, {1073749696,1671}, {0,0} },
-    { {1073824624,1671}, {1073824696,1671}, {1073824768,1671}, {1073824840,1671}, {1073824912,1671}, {1073824984,1671}, {1073825056,1671}, {1073825128,1671}, {1073825200,1671}, {1073825272,1671}, {0,0} },
-    { {1073742340,1142}, {1073742340,1143}, {1073742340,1144}, {1073742340,1145}, {1073742340,1146}, {1073742340,1147}, {1073742340,1148}, {1073742340,1149}, {1073742340,1150}, {1073742340,3330}, {0,0} },
-    { {1073963952,1671}, {1073964024,1671}, {1073964096,1671}, {1073964168,1671}, {1073964240,1671}, {1073964312,1671}, {1073964384,1671}, {1073964456,1671}, {1073964528,1671}, {1073964600,1671}, {0,0} },
-    { {1074036832,1671}, {1074036904,1671}, {1074036976,1671}, {1074037048,1671}, {1074037120,1671}, {1074037192,1671}, {1074037264,1671}, {1074037336,1671}, {1074037408,1671}, {1074037480,1671}, {0,0} },
+    { {1073749048,FILE_env_team_logo}, {1073749120,FILE_env_team_logo}, {1073749192,FILE_env_team_logo},
+    {1073749264,FILE_env_team_logo}, {1073749336,FILE_env_team_logo}, {1073749408,FILE_env_team_logo},
+    {1073749480,FILE_env_team_logo}, {1073749552,FILE_env_team_logo}, {1073749624,FILE_env_team_logo},
+    {1073749696,FILE_env_team_logo}, {0,0} },
+    { {1073824624,FILE_env_team_logo}, {1073824696,FILE_env_team_logo}, {1073824768,FILE_env_team_logo},
+    {1073824840,FILE_env_team_logo}, {1073824912,FILE_env_team_logo}, {1073824984,FILE_env_team_logo},
+    {1073825056,FILE_env_team_logo}, {1073825128,FILE_env_team_logo}, {1073825200,FILE_env_team_logo},
+    {1073825272,FILE_env_team_logo}, {0,0} },
+    { {1073742340,FILE_env_scs_teamlogo01}, {1073742340,FILE_env_scs_teamlogo02}, {1073742340,FILE_env_scs_teamlogo03},
+    {1073742340,FILE_env_scs_teamlogo04}, {1073742340,FILE_env_scs_teamlogo05}, {1073742340,FILE_env_scs_teamlogo06},
+    {1073742340,FILE_env_scs_teamlogo07}, {1073742340,FILE_env_scs_teamlogo08}, {1073742340,FILE_env_scs_teamlogo09},
+    {1073742340,FILE_env_scs_teamlogo10}, {0,0} },
+    { {1073963952,FILE_env_team_logo}, {1073964024,FILE_env_team_logo}, {1073964096,FILE_env_team_logo},
+    {1073964168,FILE_env_team_logo}, {1073964240,FILE_env_team_logo}, {1073964312,FILE_env_team_logo},
+    {1073964384,FILE_env_team_logo}, {1073964456,FILE_env_team_logo}, {1073964528,FILE_env_team_logo},
+    {1073964600,FILE_env_team_logo}, {0,0} },
+    { {1074036832,FILE_env_team_logo}, {1074036904,FILE_env_team_logo}, {1074036976,FILE_env_team_logo},
+    {1074037048,FILE_env_team_logo}, {1074037120,FILE_env_team_logo}, {1074037192,FILE_env_team_logo},
+    {1074037264,FILE_env_team_logo}, {1074037336,FILE_env_team_logo}, {1074037408,FILE_env_team_logo},
+    {1074037480,FILE_env_team_logo}, {0,0} },
     { {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0} },
 };
 static PictureRef sPicturesFC0[6][5] = {
-    { {1073750272,1671}, {1073750056,1671}, {1073750128,1671}, {1073750344,1671}, {0,0} },
-    { {1073825488,1671}, {1073825560,1671}, {1073825632,1671}, {1073825776,1671}, {0,0} },
-    { {1073742364,3484}, {1073742412,3485}, {1073742412,3486}, {1073742364,3487}, {0,0} },
-    { {1073964672,1671}, {1073964744,1671}, {1073964816,1671}, {1073964888,1671}, {0,0} },
-    { {1074037552,1671}, {1074037624,1671}, {1074037696,1671}, {1074037768,1671}, {0,0} },
+    { {1073750272,FILE_env_team_logo}, {1073750056,FILE_env_team_logo}, {1073750128,FILE_env_team_logo},
+    {1073750344,FILE_env_team_logo}, {0,0} },
+    { {1073825488,FILE_env_team_logo}, {1073825560,FILE_env_team_logo}, {1073825632,FILE_env_team_logo},
+    {1073825776,FILE_env_team_logo}, {0,0} },
+    { {1073742364,FILE_env_mii_teamlogo01}, {1073742412,FILE_env_mii_teamlogo02}, {1073742412,FILE_env_mii_teamlogo03},
+    {1073742364,FILE_env_mii_teamlogo04}, {0,0} },
+    { {1073964672,FILE_env_team_logo}, {1073964744,FILE_env_team_logo}, {1073964816,FILE_env_team_logo},
+    {1073964888,FILE_env_team_logo}, {0,0} },
+    { {1074037552,FILE_env_team_logo}, {1074037624,FILE_env_team_logo}, {1074037696,FILE_env_team_logo},
+    {1074037768,FILE_env_team_logo}, {0,0} },
     { {0,0}, {0,0}, {0,0}, {0,0}, {0,0} },
 };
 static PictureRef sTeamPicturesAlt[6][33] = {
-    { {0,0}, {1073742436,224}, {1073742436,228}, {1073742436,229}, {1073742432,230}, {1073742436,231}, {1073742436,232}, {1073742436,233}, {1073742436,234}, {1073742432,235}, {1073742436,236}, {1073742436,237}, {1073742436,238}, {1073742436,239}, {1073742436,240}, {1073742436,241}, {1073742436,242}, {1073742436,243}, {1073742436,244}, {1073742436,245}, {1073742436,246}, {1073742436,247}, {1073742436,248}, {1073742436,249}, {1073742436,250}, {1073742436,251}, {1073742436,252}, {1073742436,253}, {1073742436,254}, {1073742432,255}, {1073742432,256}, {1073742432,257}, {1073742432,258} },
-    { {0,0}, {1073742364,224}, {1073742364,228}, {1073742364,229}, {1073742360,230}, {1073742364,231}, {1073742364,232}, {1073742364,233}, {1073742364,234}, {1073742360,235}, {1073742364,236}, {1073742364,237}, {1073742364,238}, {1073742364,239}, {1073742364,240}, {1073742364,241}, {1073742364,242}, {1073742364,243}, {1073742364,244}, {1073742364,245}, {1073742364,246}, {1073742364,247}, {1073742364,248}, {1073742364,249}, {1073742364,250}, {1073742364,251}, {1073742364,252}, {1073742364,253}, {1073742364,254}, {1073742360,255}, {1073742360,256}, {1073742360,257}, {1073742360,258} },
-    { {0,0}, {1073742292,224}, {1073742292,228}, {1073742292,229}, {1073742288,230}, {1073742292,231}, {1073742292,232}, {1073742292,233}, {1073742292,234}, {1073742288,235}, {1073742292,236}, {1073742292,237}, {1073742292,238}, {1073742292,239}, {1073742292,240}, {1073742292,241}, {1073742292,242}, {1073742292,243}, {1073742292,244}, {1073742292,245}, {1073742292,246}, {1073742292,247}, {1073742292,248}, {1073742292,249}, {1073742292,250}, {1073742292,251}, {1073742292,252}, {1073742292,253}, {1073742292,254}, {1073742288,255}, {1073742288,256}, {1073742288,257}, {1073742288,258} },
-    { {0,0}, {1073742580,224}, {1073742580,228}, {1073742580,229}, {1073742576,230}, {1073742580,231}, {1073742580,232}, {1073742580,233}, {1073742580,234}, {1073742576,235}, {1073742580,236}, {1073742580,237}, {1073742580,238}, {1073742580,239}, {1073742580,240}, {1073742580,241}, {1073742580,242}, {1073742580,243}, {1073742580,244}, {1073742580,245}, {1073742580,246}, {1073742580,247}, {1073742580,248}, {1073742580,249}, {1073742580,250}, {1073742580,251}, {1073742580,252}, {1073742580,253}, {1073742580,254}, {1073742576,255}, {1073742576,256}, {1073742576,257}, {1073742576,258} },
-    { {0,0}, {1073742508,224}, {1073742508,228}, {1073742508,229}, {1073742504,230}, {1073742508,231}, {1073742508,232}, {1073742508,233}, {1073742508,234}, {1073742504,235}, {1073742508,236}, {1073742508,237}, {1073742508,238}, {1073742508,239}, {1073742508,240}, {1073742508,241}, {1073742508,242}, {1073742508,243}, {1073742508,244}, {1073742508,245}, {1073742508,246}, {1073742508,247}, {1073742508,248}, {1073742508,249}, {1073742508,250}, {1073742508,251}, {1073742508,252}, {1073742508,253}, {1073742508,254}, {1073742504,255}, {1073742504,256}, {1073742504,257}, {1073742504,258} },
+    { {0,0}, {1073742436,FILE_env_teamlogo01}, {1073742436,FILE_env_teamlogo02}, {1073742436,FILE_env_teamlogo03},
+    {1073742432,FILE_env_teamlogo04}, {1073742436,FILE_env_teamlogo05}, {1073742436,FILE_env_teamlogo06},
+    {1073742436,FILE_env_teamlogo07}, {1073742436,FILE_env_teamlogo08}, {1073742432,FILE_env_teamlogo09},
+    {1073742436,FILE_env_teamlogo10}, {1073742436,FILE_env_teamlogo11}, {1073742436,FILE_env_teamlogo12},
+    {1073742436,FILE_env_teamlogo13}, {1073742436,FILE_env_teamlogo14}, {1073742436,FILE_env_teamlogo15},
+    {1073742436,FILE_env_teamlogo16}, {1073742436,FILE_env_teamlogo17}, {1073742436,FILE_env_teamlogo18},
+    {1073742436,FILE_env_teamlogo19}, {1073742436,FILE_env_teamlogo20}, {1073742436,FILE_env_teamlogo21},
+    {1073742436,FILE_env_teamlogo22}, {1073742436,FILE_env_teamlogo23}, {1073742436,FILE_env_teamlogo24},
+    {1073742436,FILE_env_teamlogo25}, {1073742436,FILE_env_teamlogo26}, {1073742436,FILE_env_teamlogo27},
+    {1073742436,FILE_env_teamlogo28}, {1073742432,FILE_env_teamlogo29}, {1073742432,FILE_env_teamlogo30},
+    {1073742432,FILE_env_teamlogo31}, {1073742432,FILE_env_teamlogo32} },
+    { {0,0}, {1073742364,FILE_env_teamlogo01}, {1073742364,FILE_env_teamlogo02}, {1073742364,FILE_env_teamlogo03},
+    {1073742360,FILE_env_teamlogo04}, {1073742364,FILE_env_teamlogo05}, {1073742364,FILE_env_teamlogo06},
+    {1073742364,FILE_env_teamlogo07}, {1073742364,FILE_env_teamlogo08}, {1073742360,FILE_env_teamlogo09},
+    {1073742364,FILE_env_teamlogo10}, {1073742364,FILE_env_teamlogo11}, {1073742364,FILE_env_teamlogo12},
+    {1073742364,FILE_env_teamlogo13}, {1073742364,FILE_env_teamlogo14}, {1073742364,FILE_env_teamlogo15},
+    {1073742364,FILE_env_teamlogo16}, {1073742364,FILE_env_teamlogo17}, {1073742364,FILE_env_teamlogo18},
+    {1073742364,FILE_env_teamlogo19}, {1073742364,FILE_env_teamlogo20}, {1073742364,FILE_env_teamlogo21},
+    {1073742364,FILE_env_teamlogo22}, {1073742364,FILE_env_teamlogo23}, {1073742364,FILE_env_teamlogo24},
+    {1073742364,FILE_env_teamlogo25}, {1073742364,FILE_env_teamlogo26}, {1073742364,FILE_env_teamlogo27},
+    {1073742364,FILE_env_teamlogo28}, {1073742360,FILE_env_teamlogo29}, {1073742360,FILE_env_teamlogo30},
+    {1073742360,FILE_env_teamlogo31}, {1073742360,FILE_env_teamlogo32} },
+    { {0,0}, {1073742292,FILE_env_teamlogo01}, {1073742292,FILE_env_teamlogo02}, {1073742292,FILE_env_teamlogo03},
+    {1073742288,FILE_env_teamlogo04}, {1073742292,FILE_env_teamlogo05}, {1073742292,FILE_env_teamlogo06},
+    {1073742292,FILE_env_teamlogo07}, {1073742292,FILE_env_teamlogo08}, {1073742288,FILE_env_teamlogo09},
+    {1073742292,FILE_env_teamlogo10}, {1073742292,FILE_env_teamlogo11}, {1073742292,FILE_env_teamlogo12},
+    {1073742292,FILE_env_teamlogo13}, {1073742292,FILE_env_teamlogo14}, {1073742292,FILE_env_teamlogo15},
+    {1073742292,FILE_env_teamlogo16}, {1073742292,FILE_env_teamlogo17}, {1073742292,FILE_env_teamlogo18},
+    {1073742292,FILE_env_teamlogo19}, {1073742292,FILE_env_teamlogo20}, {1073742292,FILE_env_teamlogo21},
+    {1073742292,FILE_env_teamlogo22}, {1073742292,FILE_env_teamlogo23}, {1073742292,FILE_env_teamlogo24},
+    {1073742292,FILE_env_teamlogo25}, {1073742292,FILE_env_teamlogo26}, {1073742292,FILE_env_teamlogo27},
+    {1073742292,FILE_env_teamlogo28}, {1073742288,FILE_env_teamlogo29}, {1073742288,FILE_env_teamlogo30},
+    {1073742288,FILE_env_teamlogo31}, {1073742288,FILE_env_teamlogo32} },
+    { {0,0}, {1073742580,FILE_env_teamlogo01}, {1073742580,FILE_env_teamlogo02}, {1073742580,FILE_env_teamlogo03},
+    {1073742576,FILE_env_teamlogo04}, {1073742580,FILE_env_teamlogo05}, {1073742580,FILE_env_teamlogo06},
+    {1073742580,FILE_env_teamlogo07}, {1073742580,FILE_env_teamlogo08}, {1073742576,FILE_env_teamlogo09},
+    {1073742580,FILE_env_teamlogo10}, {1073742580,FILE_env_teamlogo11}, {1073742580,FILE_env_teamlogo12},
+    {1073742580,FILE_env_teamlogo13}, {1073742580,FILE_env_teamlogo14}, {1073742580,FILE_env_teamlogo15},
+    {1073742580,FILE_env_teamlogo16}, {1073742580,FILE_env_teamlogo17}, {1073742580,FILE_env_teamlogo18},
+    {1073742580,FILE_env_teamlogo19}, {1073742580,FILE_env_teamlogo20}, {1073742580,FILE_env_teamlogo21},
+    {1073742580,FILE_env_teamlogo22}, {1073742580,FILE_env_teamlogo23}, {1073742580,FILE_env_teamlogo24},
+    {1073742580,FILE_env_teamlogo25}, {1073742580,FILE_env_teamlogo26}, {1073742580,FILE_env_teamlogo27},
+    {1073742580,FILE_env_teamlogo28}, {1073742576,FILE_env_teamlogo29}, {1073742576,FILE_env_teamlogo30},
+    {1073742576,FILE_env_teamlogo31}, {1073742576,FILE_env_teamlogo32} },
+    { {0,0}, {1073742508,FILE_env_teamlogo01}, {1073742508,FILE_env_teamlogo02}, {1073742508,FILE_env_teamlogo03},
+    {1073742504,FILE_env_teamlogo04}, {1073742508,FILE_env_teamlogo05}, {1073742508,FILE_env_teamlogo06},
+    {1073742508,FILE_env_teamlogo07}, {1073742508,FILE_env_teamlogo08}, {1073742504,FILE_env_teamlogo09},
+    {1073742508,FILE_env_teamlogo10}, {1073742508,FILE_env_teamlogo11}, {1073742508,FILE_env_teamlogo12},
+    {1073742508,FILE_env_teamlogo13}, {1073742508,FILE_env_teamlogo14}, {1073742508,FILE_env_teamlogo15},
+    {1073742508,FILE_env_teamlogo16}, {1073742508,FILE_env_teamlogo17}, {1073742508,FILE_env_teamlogo18},
+    {1073742508,FILE_env_teamlogo19}, {1073742508,FILE_env_teamlogo20}, {1073742508,FILE_env_teamlogo21},
+    {1073742508,FILE_env_teamlogo22}, {1073742508,FILE_env_teamlogo23}, {1073742508,FILE_env_teamlogo24},
+    {1073742508,FILE_env_teamlogo25}, {1073742508,FILE_env_teamlogo26}, {1073742508,FILE_env_teamlogo27},
+    {1073742508,FILE_env_teamlogo28}, {1073742504,FILE_env_teamlogo29}, {1073742504,FILE_env_teamlogo30},
+    {1073742504,FILE_env_teamlogo31}, {1073742504,FILE_env_teamlogo32} },
     { {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0} },
 };
 static PictureRef sFarmPicturesAlt[6][30] = {
-    { {1073742524,4120}, {1073742524,4121}, {1073742524,4122}, {1073742508,4123}, {1073742524,4124}, {1073742524,4125}, {1073742524,4126}, {1073742524,4127}, {1073742508,4128}, {1073742524,4129}, {1073742524,4130}, {1073742524,4131}, {1073742524,4132}, {1073742524,4133}, {1073742524,4134}, {1073742524,4135}, {1073742524,4136}, {1073742524,4137}, {1073742524,4138}, {1073742524,4139}, {1073742524,4140}, {1073742524,4141}, {1073742524,4142}, {1073742524,4143}, {1073742524,4144}, {1073742524,4145}, {1073742524,4146}, {1073742524,4147}, {1073742508,4148}, {1073742508,4149} },
-    { {1073742452,4120}, {1073742452,4121}, {1073742452,4122}, {1073742436,4123}, {1073742452,4124}, {1073742452,4125}, {1073742452,4126}, {1073742452,4127}, {1073742436,4128}, {1073742452,4129}, {1073742452,4130}, {1073742452,4131}, {1073742452,4132}, {1073742452,4133}, {1073742452,4134}, {1073742452,4135}, {1073742452,4136}, {1073742452,4137}, {1073742452,4138}, {1073742452,4139}, {1073742452,4140}, {1073742452,4141}, {1073742452,4142}, {1073742452,4143}, {1073742452,4144}, {1073742452,4145}, {1073742452,4146}, {1073742452,4147}, {1073742436,4148}, {1073742436,4149} },
-    { {1073742380,4120}, {1073742380,4121}, {1073742380,4122}, {1073742364,4123}, {1073742380,4124}, {1073742380,4125}, {1073742380,4126}, {1073742380,4127}, {1073742364,4128}, {1073742380,4129}, {1073742380,4130}, {1073742380,4131}, {1073742380,4132}, {1073742380,4133}, {1073742380,4134}, {1073742380,4135}, {1073742380,4136}, {1073742380,4137}, {1073742380,4138}, {1073742380,4139}, {1073742380,4140}, {1073742380,4141}, {1073742380,4142}, {1073742380,4143}, {1073742380,4144}, {1073742380,4145}, {1073742380,4146}, {1073742380,4147}, {1073742364,4148}, {1073742364,4149} },
-    { {1073742668,4120}, {1073742668,4121}, {1073742668,4122}, {1073742652,4123}, {1073742668,4124}, {1073742668,4125}, {1073742668,4126}, {1073742668,4127}, {1073742652,4128}, {1073742668,4129}, {1073742668,4130}, {1073742668,4131}, {1073742668,4132}, {1073742668,4133}, {1073742668,4134}, {1073742668,4135}, {1073742668,4136}, {1073742668,4137}, {1073742668,4138}, {1073742668,4139}, {1073742668,4140}, {1073742668,4141}, {1073742668,4142}, {1073742668,4143}, {1073742668,4144}, {1073742668,4145}, {1073742668,4146}, {1073742668,4147}, {1073742652,4148}, {1073742652,4149} },
-    { {1073742596,4120}, {1073742596,4121}, {1073742596,4122}, {1073742580,4123}, {1073742596,4124}, {1073742596,4125}, {1073742596,4126}, {1073742596,4127}, {1073742580,4128}, {1073742596,4129}, {1073742596,4130}, {1073742596,4131}, {1073742596,4132}, {1073742596,4133}, {1073742596,4134}, {1073742596,4135}, {1073742596,4136}, {1073742596,4137}, {1073742596,4138}, {1073742596,4139}, {1073742596,4140}, {1073742596,4141}, {1073742596,4142}, {1073742596,4143}, {1073742596,4144}, {1073742596,4145}, {1073742596,4146}, {1073742596,4147}, {1073742580,4148}, {1073742580,4149} },
+    { {1073742524,FILE_env_teamlogo_aaa01}, {1073742524,FILE_env_teamlogo_aaa02}, {1073742524,FILE_env_teamlogo_aaa03},
+    {1073742508,FILE_env_teamlogo_aaa04}, {1073742524,FILE_env_teamlogo_aaa05}, {1073742524,FILE_env_teamlogo_aaa06},
+    {1073742524,FILE_env_teamlogo_aaa07}, {1073742524,FILE_env_teamlogo_aaa08}, {1073742508,FILE_env_teamlogo_aaa09},
+    {1073742524,FILE_env_teamlogo_aaa10}, {1073742524,FILE_env_teamlogo_aaa11}, {1073742524,FILE_env_teamlogo_aaa12},
+    {1073742524,FILE_env_teamlogo_aaa13}, {1073742524,FILE_env_teamlogo_aaa14}, {1073742524,FILE_env_teamlogo_aaa15},
+    {1073742524,FILE_env_teamlogo_aaa16}, {1073742524,FILE_env_teamlogo_aaa17}, {1073742524,FILE_env_teamlogo_aaa18},
+    {1073742524,FILE_env_teamlogo_aaa19}, {1073742524,FILE_env_teamlogo_aaa20}, {1073742524,FILE_env_teamlogo_aaa21},
+    {1073742524,FILE_env_teamlogo_aaa22}, {1073742524,FILE_env_teamlogo_aaa23}, {1073742524,FILE_env_teamlogo_aaa24},
+    {1073742524,FILE_env_teamlogo_aaa25}, {1073742524,FILE_env_teamlogo_aaa26}, {1073742524,FILE_env_teamlogo_aaa27},
+    {1073742524,FILE_env_teamlogo_aaa28}, {1073742508,FILE_env_teamlogo_aaa29}, {1073742508,FILE_env_teamlogo_aaa30} },
+    { {1073742452,FILE_env_teamlogo_aaa01}, {1073742452,FILE_env_teamlogo_aaa02}, {1073742452,FILE_env_teamlogo_aaa03},
+    {1073742436,FILE_env_teamlogo_aaa04}, {1073742452,FILE_env_teamlogo_aaa05}, {1073742452,FILE_env_teamlogo_aaa06},
+    {1073742452,FILE_env_teamlogo_aaa07}, {1073742452,FILE_env_teamlogo_aaa08}, {1073742436,FILE_env_teamlogo_aaa09},
+    {1073742452,FILE_env_teamlogo_aaa10}, {1073742452,FILE_env_teamlogo_aaa11}, {1073742452,FILE_env_teamlogo_aaa12},
+    {1073742452,FILE_env_teamlogo_aaa13}, {1073742452,FILE_env_teamlogo_aaa14}, {1073742452,FILE_env_teamlogo_aaa15},
+    {1073742452,FILE_env_teamlogo_aaa16}, {1073742452,FILE_env_teamlogo_aaa17}, {1073742452,FILE_env_teamlogo_aaa18},
+    {1073742452,FILE_env_teamlogo_aaa19}, {1073742452,FILE_env_teamlogo_aaa20}, {1073742452,FILE_env_teamlogo_aaa21},
+    {1073742452,FILE_env_teamlogo_aaa22}, {1073742452,FILE_env_teamlogo_aaa23}, {1073742452,FILE_env_teamlogo_aaa24},
+    {1073742452,FILE_env_teamlogo_aaa25}, {1073742452,FILE_env_teamlogo_aaa26}, {1073742452,FILE_env_teamlogo_aaa27},
+    {1073742452,FILE_env_teamlogo_aaa28}, {1073742436,FILE_env_teamlogo_aaa29}, {1073742436,FILE_env_teamlogo_aaa30} },
+    { {1073742380,FILE_env_teamlogo_aaa01}, {1073742380,FILE_env_teamlogo_aaa02}, {1073742380,FILE_env_teamlogo_aaa03},
+    {1073742364,FILE_env_teamlogo_aaa04}, {1073742380,FILE_env_teamlogo_aaa05}, {1073742380,FILE_env_teamlogo_aaa06},
+    {1073742380,FILE_env_teamlogo_aaa07}, {1073742380,FILE_env_teamlogo_aaa08}, {1073742364,FILE_env_teamlogo_aaa09},
+    {1073742380,FILE_env_teamlogo_aaa10}, {1073742380,FILE_env_teamlogo_aaa11}, {1073742380,FILE_env_teamlogo_aaa12},
+    {1073742380,FILE_env_teamlogo_aaa13}, {1073742380,FILE_env_teamlogo_aaa14}, {1073742380,FILE_env_teamlogo_aaa15},
+    {1073742380,FILE_env_teamlogo_aaa16}, {1073742380,FILE_env_teamlogo_aaa17}, {1073742380,FILE_env_teamlogo_aaa18},
+    {1073742380,FILE_env_teamlogo_aaa19}, {1073742380,FILE_env_teamlogo_aaa20}, {1073742380,FILE_env_teamlogo_aaa21},
+    {1073742380,FILE_env_teamlogo_aaa22}, {1073742380,FILE_env_teamlogo_aaa23}, {1073742380,FILE_env_teamlogo_aaa24},
+    {1073742380,FILE_env_teamlogo_aaa25}, {1073742380,FILE_env_teamlogo_aaa26}, {1073742380,FILE_env_teamlogo_aaa27},
+    {1073742380,FILE_env_teamlogo_aaa28}, {1073742364,FILE_env_teamlogo_aaa29}, {1073742364,FILE_env_teamlogo_aaa30} },
+    { {1073742668,FILE_env_teamlogo_aaa01}, {1073742668,FILE_env_teamlogo_aaa02}, {1073742668,FILE_env_teamlogo_aaa03},
+    {1073742652,FILE_env_teamlogo_aaa04}, {1073742668,FILE_env_teamlogo_aaa05}, {1073742668,FILE_env_teamlogo_aaa06},
+    {1073742668,FILE_env_teamlogo_aaa07}, {1073742668,FILE_env_teamlogo_aaa08}, {1073742652,FILE_env_teamlogo_aaa09},
+    {1073742668,FILE_env_teamlogo_aaa10}, {1073742668,FILE_env_teamlogo_aaa11}, {1073742668,FILE_env_teamlogo_aaa12},
+    {1073742668,FILE_env_teamlogo_aaa13}, {1073742668,FILE_env_teamlogo_aaa14}, {1073742668,FILE_env_teamlogo_aaa15},
+    {1073742668,FILE_env_teamlogo_aaa16}, {1073742668,FILE_env_teamlogo_aaa17}, {1073742668,FILE_env_teamlogo_aaa18},
+    {1073742668,FILE_env_teamlogo_aaa19}, {1073742668,FILE_env_teamlogo_aaa20}, {1073742668,FILE_env_teamlogo_aaa21},
+    {1073742668,FILE_env_teamlogo_aaa22}, {1073742668,FILE_env_teamlogo_aaa23}, {1073742668,FILE_env_teamlogo_aaa24},
+    {1073742668,FILE_env_teamlogo_aaa25}, {1073742668,FILE_env_teamlogo_aaa26}, {1073742668,FILE_env_teamlogo_aaa27},
+    {1073742668,FILE_env_teamlogo_aaa28}, {1073742652,FILE_env_teamlogo_aaa29}, {1073742652,FILE_env_teamlogo_aaa30} },
+    { {1073742596,FILE_env_teamlogo_aaa01}, {1073742596,FILE_env_teamlogo_aaa02}, {1073742596,FILE_env_teamlogo_aaa03},
+    {1073742580,FILE_env_teamlogo_aaa04}, {1073742596,FILE_env_teamlogo_aaa05}, {1073742596,FILE_env_teamlogo_aaa06},
+    {1073742596,FILE_env_teamlogo_aaa07}, {1073742596,FILE_env_teamlogo_aaa08}, {1073742580,FILE_env_teamlogo_aaa09},
+    {1073742596,FILE_env_teamlogo_aaa10}, {1073742596,FILE_env_teamlogo_aaa11}, {1073742596,FILE_env_teamlogo_aaa12},
+    {1073742596,FILE_env_teamlogo_aaa13}, {1073742596,FILE_env_teamlogo_aaa14}, {1073742596,FILE_env_teamlogo_aaa15},
+    {1073742596,FILE_env_teamlogo_aaa16}, {1073742596,FILE_env_teamlogo_aaa17}, {1073742596,FILE_env_teamlogo_aaa18},
+    {1073742596,FILE_env_teamlogo_aaa19}, {1073742596,FILE_env_teamlogo_aaa20}, {1073742596,FILE_env_teamlogo_aaa21},
+    {1073742596,FILE_env_teamlogo_aaa22}, {1073742596,FILE_env_teamlogo_aaa23}, {1073742596,FILE_env_teamlogo_aaa24},
+    {1073742596,FILE_env_teamlogo_aaa25}, {1073742596,FILE_env_teamlogo_aaa26}, {1073742596,FILE_env_teamlogo_aaa27},
+    {1073742596,FILE_env_teamlogo_aaa28}, {1073742580,FILE_env_teamlogo_aaa29}, {1073742580,FILE_env_teamlogo_aaa30} },
     { {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0} },
 };
 static PictureRef sPicturesDB0Alt[6][11] = {
-    { {1073742484,1142}, {1073742484,1143}, {1073742484,1144}, {1073742484,1145}, {1073742484,1146}, {1073742484,1147}, {1073742484,1148}, {1073742484,1149}, {1073742484,1150}, {1073742484,3330}, {0,0} },
-    { {1073742412,1142}, {1073742412,1143}, {1073742412,1144}, {1073742412,1145}, {1073742412,1146}, {1073742412,1147}, {1073742412,1148}, {1073742412,1149}, {1073742412,1150}, {1073742412,3330}, {0,0} },
-    { {1073742340,1142}, {1073742340,1143}, {1073742340,1144}, {1073742340,1145}, {1073742340,1146}, {1073742340,1147}, {1073742340,1148}, {1073742340,1149}, {1073742340,1150}, {1073742340,3330}, {0,0} },
-    { {1073742628,1142}, {1073742628,1143}, {1073742628,1144}, {1073742628,1145}, {1073742628,1146}, {1073742628,1147}, {1073742628,1148}, {1073742628,1149}, {1073742628,1150}, {1073742628,3330}, {0,0} },
-    { {1073742556,1142}, {1073742556,1143}, {1073742556,1144}, {1073742556,1145}, {1073742556,1146}, {1073742556,1147}, {1073742556,1148}, {1073742556,1149}, {1073742556,1150}, {1073742556,3330}, {0,0} },
+    { {1073742484,FILE_env_scs_teamlogo01}, {1073742484,FILE_env_scs_teamlogo02}, {1073742484,FILE_env_scs_teamlogo03},
+    {1073742484,FILE_env_scs_teamlogo04}, {1073742484,FILE_env_scs_teamlogo05}, {1073742484,FILE_env_scs_teamlogo06},
+    {1073742484,FILE_env_scs_teamlogo07}, {1073742484,FILE_env_scs_teamlogo08}, {1073742484,FILE_env_scs_teamlogo09},
+    {1073742484,FILE_env_scs_teamlogo10}, {0,0} },
+    { {1073742412,FILE_env_scs_teamlogo01}, {1073742412,FILE_env_scs_teamlogo02}, {1073742412,FILE_env_scs_teamlogo03},
+    {1073742412,FILE_env_scs_teamlogo04}, {1073742412,FILE_env_scs_teamlogo05}, {1073742412,FILE_env_scs_teamlogo06},
+    {1073742412,FILE_env_scs_teamlogo07}, {1073742412,FILE_env_scs_teamlogo08}, {1073742412,FILE_env_scs_teamlogo09},
+    {1073742412,FILE_env_scs_teamlogo10}, {0,0} },
+    { {1073742340,FILE_env_scs_teamlogo01}, {1073742340,FILE_env_scs_teamlogo02}, {1073742340,FILE_env_scs_teamlogo03},
+    {1073742340,FILE_env_scs_teamlogo04}, {1073742340,FILE_env_scs_teamlogo05}, {1073742340,FILE_env_scs_teamlogo06},
+    {1073742340,FILE_env_scs_teamlogo07}, {1073742340,FILE_env_scs_teamlogo08}, {1073742340,FILE_env_scs_teamlogo09},
+    {1073742340,FILE_env_scs_teamlogo10}, {0,0} },
+    { {1073742628,FILE_env_scs_teamlogo01}, {1073742628,FILE_env_scs_teamlogo02}, {1073742628,FILE_env_scs_teamlogo03},
+    {1073742628,FILE_env_scs_teamlogo04}, {1073742628,FILE_env_scs_teamlogo05}, {1073742628,FILE_env_scs_teamlogo06},
+    {1073742628,FILE_env_scs_teamlogo07}, {1073742628,FILE_env_scs_teamlogo08}, {1073742628,FILE_env_scs_teamlogo09},
+    {1073742628,FILE_env_scs_teamlogo10}, {0,0} },
+    { {1073742556,FILE_env_scs_teamlogo01}, {1073742556,FILE_env_scs_teamlogo02}, {1073742556,FILE_env_scs_teamlogo03},
+    {1073742556,FILE_env_scs_teamlogo04}, {1073742556,FILE_env_scs_teamlogo05}, {1073742556,FILE_env_scs_teamlogo06},
+    {1073742556,FILE_env_scs_teamlogo07}, {1073742556,FILE_env_scs_teamlogo08}, {1073742556,FILE_env_scs_teamlogo09},
+    {1073742556,FILE_env_scs_teamlogo10}, {0,0} },
     { {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0}, {0,0} },
 };
 static PictureRef sPicturesFC0Alt[6][5] = {
-    { {1073742508,3484}, {1073742484,3485}, {1073742484,3486}, {1073742508,3487}, {0,0} },
-    { {1073742436,3484}, {1073742412,3485}, {1073742412,3486}, {1073742436,3487}, {0,0} },
-    { {1073742364,3484}, {1073742412,3485}, {1073742412,3486}, {1073742364,3487}, {0,0} },
-    { {1073742652,3484}, {1073742628,3485}, {1073742628,3486}, {1073742652,3487}, {0,0} },
-    { {1073742580,3484}, {1073742556,3485}, {1073742556,3486}, {1073742580,3487}, {0,0} },
+    { {1073742508,FILE_env_mii_teamlogo01}, {1073742484,FILE_env_mii_teamlogo02}, {1073742484,FILE_env_mii_teamlogo03},
+    {1073742508,FILE_env_mii_teamlogo04}, {0,0} },
+    { {1073742436,FILE_env_mii_teamlogo01}, {1073742412,FILE_env_mii_teamlogo02}, {1073742412,FILE_env_mii_teamlogo03},
+    {1073742436,FILE_env_mii_teamlogo04}, {0,0} },
+    { {1073742364,FILE_env_mii_teamlogo01}, {1073742412,FILE_env_mii_teamlogo02}, {1073742412,FILE_env_mii_teamlogo03},
+    {1073742364,FILE_env_mii_teamlogo04}, {0,0} },
+    { {1073742652,FILE_env_mii_teamlogo01}, {1073742628,FILE_env_mii_teamlogo02}, {1073742628,FILE_env_mii_teamlogo03},
+    {1073742652,FILE_env_mii_teamlogo04}, {0,0} },
+    { {1073742580,FILE_env_mii_teamlogo01}, {1073742556,FILE_env_mii_teamlogo02}, {1073742556,FILE_env_mii_teamlogo03},
+    {1073742580,FILE_env_mii_teamlogo04}, {0,0} },
     { {0,0}, {0,0}, {0,0}, {0,0}, {0,0} },
 };
 #pragma cplusplus on
@@ -485,7 +720,7 @@ extern "C" void TeamLogo_LoadPicture(void *arg0) {
 
     if (Team_IsNone(panel->id) || Team_IsMlb(panel->id)) {
         if (panel->mode == 5) {
-            TeamLogo_SetPicture(panel, 0x687, 0);
+            TeamLogo_SetPicture(panel, FILE_env_team_logo, 0);
         } else if (panel->useAlt) {
             panel->setPicture(sTeamPicturesAlt[panel->mode][panel->id].resource, sTeamPicturesAlt[panel->mode][panel->id].archive);
             panel->setSmooth(panel->mode == 2);
@@ -495,7 +730,7 @@ extern "C" void TeamLogo_LoadPicture(void *arg0) {
         }
     } else if (Team_IsMinorLeague(panel->id)) {
         if (panel->mode == 5) {
-            TeamLogo_SetPicture(panel, 0x687, 0);
+            TeamLogo_SetPicture(panel, FILE_env_team_logo, 0);
         } else if (panel->useAlt) {
             s32 index = panel->id - 0x5D;
             panel->setPicture(sFarmPicturesAlt[panel->mode][index].resource, sFarmPicturesAlt[panel->mode][index].archive);
@@ -507,7 +742,7 @@ extern "C" void TeamLogo_LoadPicture(void *arg0) {
         }
     } else if (Team_IsLeagueLogo(panel->id)) {
         if (panel->mode == 5) {
-            TeamLogo_SetPicture(panel, 0x687, 0);
+            TeamLogo_SetPicture(panel, FILE_env_team_logo, 0);
         } else if (!panel->useAlt) {
             s32 index = panel->id - 0x93;
             panel->setPicture(sLeaguePictures[panel->mode][index].resource, sLeaguePictures[panel->mode][index].archive);
@@ -634,7 +869,7 @@ s32 TeamLogo_ShowRecord(void *arg0, u8 *arg1) {
     ((TeamLogo *)arg0)->unk1FB = 0;
     ((TeamLogo *)arg0)->unk1FC = arg1;
     if (state == 5) {
-        TeamLogo_SetPicture(arg0, 0x687, 0);
+        TeamLogo_SetPicture(arg0, FILE_env_team_logo, 0);
     } else if (state == 1) {
         if (((TeamLogo *)arg0)->unk200 == 0) {
             TeamLogo_CreateArrangeDrawing(arg0, 1);
@@ -692,7 +927,7 @@ s32 TeamLogo_ShowArrangeTeam(void *arg0, void *arg1) {
     self->unk1FB = M2C_FIELD(arg1, u8 *, 0x2445);
     self->unk1FC = info;
     if (state == 5) {
-        TeamLogo_SetPicture(self, 0x687, 0);
+        TeamLogo_SetPicture(self, FILE_env_team_logo, 0);
     } else if (state == 1) {
         if (self->unk200 == 0) {
             TeamLogo_CreateArrangeDrawing(self, 1);

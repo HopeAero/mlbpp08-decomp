@@ -1,5 +1,6 @@
 /* Functions from 0x0053B0EC to 0x0053C9DC of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -339,10 +340,10 @@ void BattedBallTab_BuildPicture(void *self_) {
     struct R53AB10 *p;
     u8 *self = (u8 *)self_;
     *(void **)(self + 0x1E0) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x1E0), 0x906, 0x40081D80);
+    SurfBuilder_AddFromFile(*(void **)(self + 0x1E0), FILE_env_result_dakyu, 0x40081D80);
     {
         s32 t1[6] = { 0x40081A94, 0x40081ADC, 0x40081B24, 0x40081B6C, 0x40081BB4, 0x40081BFC };
-        p = Picture_ResolveData(0x906, t1[BattedBallTab_GetKind(self)]);
+        p = Picture_ResolveData(FILE_env_result_dakyu, t1[BattedBallTab_GetKind(self)]);
     }
     {
         s32 t2[6] = { 15, 16, 14, 7, 1, 3 };
@@ -391,7 +392,7 @@ extern "C" void BattedBallTab_BuildNumber(void *self) {
     u8 *arg0 = (u8 *)self;
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x906, 0x40081800);
+    Layout_LoadPoint(pos, FILE_env_result_dakyu, 0x40081800);
     *(void **)(arg0 + 0x1E4) = NumberText_Create(arg0, 0, 0x10);
     Pane_SetRoot(*(void **)(arg0 + 0x1E4), 0);
     Pane_SetPosXY(*(void **)(arg0 + 0x1E4), pos[0], pos[1]);
@@ -900,7 +901,7 @@ extern "C" void AbilityChoiceList_BuildRows(void *self_) {
     F53C224 a;
     self->m930 = Window_New(ScrollListBase_GetBackNode(self));
     Pane_SetRoot(self->m930, 0);
-    Window_AddPanelByPair(self->m930, 0xb6c, lbl_1_data_145A48, 0, 0);
+    Window_AddPanelByPair(self->m930, FILE_season_search_ability, lbl_1_data_145A48, 0, 0);
     self->m964 = CursorFrame_New(ScrollListBase_GetRootNode(self), 0);
     Pane_SetRoot(self->m964, 0);
     if (self->m92c == 0) {
@@ -910,7 +911,7 @@ extern "C" void AbilityChoiceList_BuildRows(void *self_) {
     }
     for (i = 0; i < n; i++) {
         V53C224 v;
-        SeasonLayout_GetGridCellPosition(&v, 0xb6c, lbl_1_data_145A50, i, 4);
+        SeasonLayout_GetGridCellPosition(&v, FILE_season_search_ability, lbl_1_data_145A50, i, 4);
         self->m934[i] = AbilityPlate_New(ScrollListBase_GetContentNode(self));
         Pane_SetRoot(self->m934[i], 0);
         Pane_SetPos(self->m934[i], &v);
@@ -925,13 +926,13 @@ extern "C" void AbilityChoiceList_BuildRows(void *self_) {
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
     V53C224 w;
-    SeasonLayout_GetPicturePosition(&w, 0xb6c, lbl_1_data_145A50[0]);
+    SeasonLayout_GetPicturePosition(&w, FILE_season_search_ability, lbl_1_data_145A50[0]);
     Math_CopyVec4_F118(&a, &w);
     V53C224 x;
-    SeasonLayout_GetIntegerBounds(&x, 0xb6c, lbl_1_data_145A50[0], lbl_1_data_145A50[1]);
+    SeasonLayout_GetIntegerBounds(&x, FILE_season_search_ability, lbl_1_data_145A50[0], lbl_1_data_145A50[1]);
     b.x = Rect_GetWidth(&x);
     V53C224 y;
-    SeasonLayout_GetIntegerBounds(&y, 0xb6c, lbl_1_data_145A50[0], lbl_1_data_145A50[2]);
+    SeasonLayout_GetIntegerBounds(&y, FILE_season_search_ability, lbl_1_data_145A50[0], lbl_1_data_145A50[2]);
     b.y = Rect_GetHeight(&y);
     ScrollList_Init(self, self->m964, &b, &a, n, n, 4);
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x004542EC to 0x00459888 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -957,11 +958,11 @@ extern "C" void TalkPanel_NeedsAccept(void);
 extern "C" void TradePanel_New(void *, void *, void *);
 extern "C" void *WeeklyAwardPanel_New(void *, void *, void *);
 extern char lbl_1_data_13A228[32];
-const s32 lbl_1_rodata_2B0E0[6] = { 31, 1607, 3025, 515, 0, 0 };
-const s32 lbl_1_rodata_2B0F8[2] = { 4150, 0 };
-const s32 lbl_1_rodata_2B100[2] = { 4150, 0 };
-const s32 lbl_1_rodata_2B108[2] = { 4150, 0 };
-const s32 lbl_1_rodata_2B110[2] = { 4150, 0 };
+const s32 lbl_1_rodata_2B0E0[6] = { FILE_env_common, FILE_env_menu_common, FILE_env_voice, FILE_env_keyboard, 0, 0 };
+const s32 lbl_1_rodata_2B0F8[2] = { FILE_env_team_logo_aaa, 0 };
+const s32 lbl_1_rodata_2B100[2] = { FILE_env_team_logo_aaa, 0 };
+const s32 lbl_1_rodata_2B108[2] = { FILE_env_team_logo_aaa, 0 };
+const s32 lbl_1_rodata_2B110[2] = { FILE_env_team_logo_aaa, 0 };
 
 /* Builds the panel of the draft round. */
 extern "C" void LifeDraftPanel_Build(Obj4563BC *self) {
@@ -978,24 +979,24 @@ extern "C" void LifeDraftPanel_Build(Obj4563BC *self) {
     o134 = (VObj4563BC_134 *)Screen_CreatePanel(LifeInputPanel_GetGroup(self), 1);
     self->unk134 = o134;
     Pane_SetRoot(o134, 0);
-    SeasonLayout_GetPicturePosition(v0, 0xFA3, 0x400721A4);
-    SeasonLayout_GetPicturePosition(v1, 0xFA3, 0x400721A8);
+    SeasonLayout_GetPicturePosition(v0, FILE_mylife_myplayer_info_input, 0x400721A4);
+    SeasonLayout_GetPicturePosition(v1, FILE_mylife_myplayer_info_input, 0x400721A8);
     self->unk134->vf3C(v1[0] - v0[0], v1[1] - v0[1]);
     Pane_SetPosXY(self->unk134, v0[0], v0[1]);
     Screen_AttachNode(self->unk140, LifeInputPanel_GetGroup(self));
     Pane_SetRoot(self->unk140, 0);
-    Picture_Load(self->unk140, 0xFA3, 0x400723C4);
-    SeasonLayout_GetPicturePosition(v2, 0xFA3, 0x40072190);
+    Picture_Load(self->unk140, FILE_mylife_myplayer_info_input, 0x400723C4);
+    SeasonLayout_GetPicturePosition(v2, FILE_mylife_myplayer_info_input, 0x40072190);
     Math_CopyVec4_F118(self->unk7B0, v2);
-    SeasonLayout_GetPicturePosition(v3, 0xFA3, 0x40072194);
+    SeasonLayout_GetPicturePosition(v3, FILE_mylife_myplayer_info_input, 0x40072194);
     self->unk7C0 = __cvt_fp2unsigned(v3[0] - self->unk7B0[0]);
-    SeasonLayout_GetPicturePosition(v4, 0xFA3, 0x40072198);
+    SeasonLayout_GetPicturePosition(v4, FILE_mylife_myplayer_info_input, 0x40072198);
     self->unk7C4 = __cvt_fp2unsigned(v4[1] - self->unk7B0[1]);
 
     for (i = 0; i < 5; i++) {
         Screen_AttachNode(self->unk240[i], LifeInputPanel_GetGroup(self));
         Pane_SetRoot(self->unk240[i], 0);
-        Picture_Load(self->unk240[i], 0xFA3, lbl_1_data_1391B0[i]);
+        Picture_Load(self->unk240[i], FILE_mylife_myplayer_info_input, lbl_1_data_1391B0[i]);
         Pane_SetPosXY(
             self->unk240[i],
             self->unk7B0[0] + (f32)(self->unk7C0 * (i % 3)),
@@ -1007,7 +1008,7 @@ extern "C" void LifeDraftPanel_Build(Obj4563BC *self) {
     o740 = (VObj4563BC_740 *)CursorFrame_New(LifeInputPanel_GetGroup(self), 0);
     self->unk740 = o740;
     Pane_SetRoot(o740, 0);
-    CursorFrame_FitPictureFromFile(self->unk740, 0xFA3, 0x40072430, 1);
+    CursorFrame_FitPictureFromFile(self->unk740, FILE_mylife_myplayer_info_input, 0x40072430, 1);
     self->unk740->vf10(0);
     LifeDraftPanel_PlaceCursor((char *)self);
 }
@@ -1287,10 +1288,10 @@ void LifeTalkStage_Build(u8 *arg0) {
 
     LifePlacePictureHolder_Set(arg0 + 0x19C, LifePlacePicture_New(TalkPanel_GetContent(arg0), (void *)id));
 
-    pos = (s16 *)Layout_GetPlace(0x10AD, 0x4000003C);
+    pos = (s16 *)Layout_GetPlace(FILE_mylife_disp_event, 0x4000003C);
     Pane_SetPosXY(LifePlacePictureHolder_Access(arg0 + 0x19C), (f32)pos[0], (f32)pos[1]);
 
-    fn_1_71920(arg0 + 0x1A8, (void *)Layout_GetPlace(0x10AD, 0x40000040));
+    fn_1_71920(arg0 + 0x1A8, (void *)Layout_GetPlace(FILE_mylife_disp_event, 0x40000040));
 
     if (CharacterViews_Get() != 0) {
         LifeTalkStage_ShowCharacter(arg0);
@@ -1317,7 +1318,7 @@ void LifeTalkStage_Build(u8 *arg0) {
 
     LifeStoryPictureHolder_Set(arg0 + 0x1A0, LifeStoryPicture_New(TalkPanel_GetContent(arg0), (void *)id));
 
-    pos = (s16 *)Layout_GetPlace(0x10AD, 0x40000040);
+    pos = (s16 *)Layout_GetPlace(FILE_mylife_disp_event, 0x40000040);
     Pane_SetPosXY(LifeStoryPictureHolder_Get(arg0 + 0x1A0), (f32)pos[0], (f32)pos[1]);
 }
 typedef struct { u8 b[0xe4]; } Obj456EDC;
@@ -1607,7 +1608,7 @@ void LifeCutInPanel_Build(Obj457798 *arg0) {
     LifeCutInHolder_Set(arg0->sub, LifeCutIn_New());
     LifeCutIn_Start(LifeCutInHolder_Access(arg0->sub));
     LifeCutIn_SetSpeed(LifeCutInHolder_Access(arg0->sub), 2);
-    p = (void *)Layout_GetPlace(0x10F9, (s32)lbl_1_data_139FA8[arg0->idx]);
+    p = (void *)Layout_GetPlace(FILE_mylife_event_tutorial, (s32)lbl_1_data_139FA8[arg0->idx]);
     Pane_SetPosXY(LifeCutInHolder_Access(arg0->sub), (f32)p[0], (f32)p[1]);
     InsertPanel_SetStepDone(arg0, 0);
 }
@@ -2143,9 +2144,9 @@ typedef struct { s32 a, b; u8 c; } Dig45880C;
 #pragma cplusplus on
 extern "C" u32 Life_GetSalary(void);
 #pragma cplusplus reset
-const struct Rod2B128 lbl_1_rodata_2B128 = { 4269, 0, 0, 0 };
+const struct Rod2B128 lbl_1_rodata_2B128 = { FILE_mylife_disp_event, 0, 0, 0 };
 const f64 lbl_1_rodata_2B138[1] = { 4503601774854144.0 };
-__declspec(section ".rodata") s32 lbl_1_rodata_2B140[4] = { 4345, 4340, 0, 0 };
+__declspec(section ".rodata") s32 lbl_1_rodata_2B140[4] = { FILE_mylife_event_tutorial, FILE_mylife_common_circle, 0, 0 };
 const f32 lbl_1_rodata_2B150 = 100.0f;
 const f32 lbl_1_rodata_2B154 = 120.0f;
 const f64 lbl_1_rodata_2B158[1] = { 4503599627370496.0 };
@@ -2170,11 +2171,12 @@ void LifeOfferPanel_Build(S45880C *self) {
     self->x280 = (void *)SurfBuilder_Create(0x40);
     for (i = 0; i < 4; i++) {
         if ((u8)i != 3) {
-            SurfBuilder_AddFromFile(self->x280, 0x1116, lbl_1_data_13A298[(u8)i]);
+            SurfBuilder_AddFromFile(self->x280, FILE_mylife_event_contract, lbl_1_data_13A298[(u8)i]);
         } else if (LifeOffer_GetYears((void *)LifeOffer_Get()) <= 1) {
-            SurfBuilder_AddFromFileAtPlace(self->x280, 0x1116, lbl_1_data_13A298[(u8)i], 0x1116, 0x400000C0);
+            SurfBuilder_AddFromFileAtPlace(self->x280, FILE_mylife_event_contract, lbl_1_data_13A298[(u8)i],
+                FILE_mylife_event_contract, 0x400000C0);
         } else {
-            SurfBuilder_AddFromFileAtPlace(self->x280, 0x1116, 0x400009B0, 0x1116, 0x400000C0);
+            SurfBuilder_AddFromFileAtPlace(self->x280, FILE_mylife_event_contract, 0x400009B0, FILE_mylife_event_contract, 0x400000C0);
         }
     }
     Screen_AttachNode(self->x180, ((void *(*)(void *))InsertPanel_GetParent)(self));
@@ -2185,25 +2187,25 @@ void LifeOfferPanel_Build(S45880C *self) {
     NumberText_SetAlign(self->x284, 1);
     NumberText_SetColor(self->x284, 4);
     NumberText_SetWithCommas(self->x284, Life_GetSalary() * 100, 0);
-    SeasonLayout_GetPicturePosition(&vD0, 0x1116, 0x400000B4);
+    SeasonLayout_GetPicturePosition(&vD0, FILE_mylife_event_contract, 0x400000B4);
     Pane_SetPosXY(self->x284, vD0.x, vD0.y);
     Screen_AttachNode(self->x5c0, ((void *(*)(void *))InsertPanel_GetParent)(self));
     Pane_SetRoot(self->x5c0, 0);
-    Picture_Load(self->x5c0, 0x1116, lbl_1_data_13A2A8[LifeOffer_GetYears((void *)LifeOffer_Get())]);
-    SeasonLayout_GetPicturePosition(&v90, 0x1116, 0x400000C8);
+    Picture_Load(self->x5c0, FILE_mylife_event_contract, lbl_1_data_13A2A8[LifeOffer_GetYears((void *)LifeOffer_Get())]);
+    SeasonLayout_GetPicturePosition(&v90, FILE_mylife_event_contract, 0x400000C8);
     Math_CopyVec4_F118(&vD0, &v90);
     Pane_SetPosXY(self->x5c0, vD0.x, vD0.y);
     a = LifeOffer_GetSalary((void *)LifeOffer_Get()) * 100;
-    SeasonLayout_GetPicturePosition(&v70, 0x1116, 0x40000098);
+    SeasonLayout_GetPicturePosition(&v70, FILE_mylife_event_contract, 0x40000098);
     {
         f32 f = v70.x;
-        SeasonLayout_GetPicturePosition(&v80, 0x1116, 0x40000094);
+        SeasonLayout_GetPicturePosition(&v80, FILE_mylife_event_contract, 0x40000094);
         w1 = v80.x - f;
     }
-    SeasonLayout_GetPicturePosition(&v50, 0x1116, 0x400000A0);
+    SeasonLayout_GetPicturePosition(&v50, FILE_mylife_event_contract, 0x400000A0);
     {
         f32 f = v50.x;
-        SeasonLayout_GetPicturePosition(&v60, 0x1116, 0x40000098);
+        SeasonLayout_GetPicturePosition(&v60, FILE_mylife_event_contract, 0x40000098);
         w2 = v60.x - f;
     }
     {
@@ -2222,14 +2224,14 @@ void LifeOfferPanel_Build(S45880C *self) {
         x = -(w1 * ((u8)n - 1) + w2 * (((u8)n - 1) / 3));
         for (m = n; (u8)m != 0; m--) {
             if ((u8)m % 3 == 1) {
-                SurfBuilder_AddFromFileAt(self->x390, 0x1116, lbl_1_data_13A2A8[((u8 *)&dg)[(u8)m - 1]], x, 0);
+                SurfBuilder_AddFromFileAt(self->x390, FILE_mylife_event_contract, lbl_1_data_13A2A8[((u8 *)&dg)[(u8)m - 1]], x, 0);
                 x += w1;
                 if ((u8)m != 1) {
-                    SurfBuilder_AddFromFileAt(self->x390, 0x1116, 0x400007B0, x, 0);
+                    SurfBuilder_AddFromFileAt(self->x390, FILE_mylife_event_contract, 0x400007B0, x, 0);
                     x += w2;
                 }
             } else {
-                SurfBuilder_AddFromFileAt(self->x390, 0x1116, lbl_1_data_13A2A8[((u8 *)&dg)[(u8)m - 1]], x, 0);
+                SurfBuilder_AddFromFileAt(self->x390, FILE_mylife_event_contract, lbl_1_data_13A2A8[((u8 *)&dg)[(u8)m - 1]], x, 0);
                 x += w1;
             }
         }
@@ -2237,18 +2239,18 @@ void LifeOfferPanel_Build(S45880C *self) {
     Screen_AttachNode(self->x290, ((void *(*)(void *))InsertPanel_GetParent)(self));
     Pane_SetRoot(self->x290, 0);
     Picture_SetData(self->x290, SurfBuilder_Build(self->x390, 1));
-    SeasonLayout_GetPicturePosition(&v40, 0x1116, 0x400000A4);
+    SeasonLayout_GetPicturePosition(&v40, FILE_mylife_event_contract, 0x400000A4);
     Math_CopyVec4_F118(&vD0, &v40);
-    SeasonLayout_GetPicturePosition(&v30, 0x1116, 0x400000AC);
+    SeasonLayout_GetPicturePosition(&v30, FILE_mylife_event_contract, 0x400000AC);
     {
         s32 k = v30.x - vD0.x;
         Pane_SetPosXY(self->x290, vD0.x + ((u8)n - 6) * k - (((u8)n - 6) / 3) * w2, vD0.y);
     }
     Screen_AttachNode(self->x3a0, ((void *(*)(void *))InsertPanel_GetParent)(self));
     Pane_SetRoot(self->x3a0, 0);
-    Picture_Load(self->x3a0, 0x1116, 0x400007F8);
-    SeasonLayout_GetPicturePosition(&vB0, 0x1116, 0x400000A8);
-    SeasonLayout_GetPicturePosition(&vA0, 0x1116, 0x400000B0);
+    Picture_Load(self->x3a0, FILE_mylife_event_contract, 0x400007F8);
+    SeasonLayout_GetPicturePosition(&vB0, FILE_mylife_event_contract, 0x400000A8);
+    SeasonLayout_GetPicturePosition(&vA0, FILE_mylife_event_contract, 0x400000B0);
     if ((u8)n > 6) {
         s32 e;
         s32 p;
@@ -2267,10 +2269,10 @@ void LifeOfferPanel_Build(S45880C *self) {
         for (c = 0; b != 0; c++) b /= 10;
         Screen_AttachNode(self->x4a0, ((void *(*)(void *))InsertPanel_GetParent)(self));
         Pane_SetRoot(self->x4a0, 0);
-        Picture_Load(self->x4a0, 0x1116, 0x400008FC);
-        SeasonLayout_GetPicturePosition(&v20, 0x1116, 0x400000B8);
+        Picture_Load(self->x4a0, FILE_mylife_event_contract, 0x400008FC);
+        SeasonLayout_GetPicturePosition(&v20, FILE_mylife_event_contract, 0x400000B8);
         Math_CopyVec4_F118(&self->x5a0, &v20);
-        SeasonLayout_GetPicturePosition(&v10, 0x1116, 0x400000BC);
+        SeasonLayout_GetPicturePosition(&v10, FILE_mylife_event_contract, 0x400000BC);
         { f32 w = v10.x; self->x5b0 = self->x5a0.x - w; }
         { s32 off = ((u8)c - 1) * self->x5b0; u8 q8 = (u8)c / 3;
         if ((u8)c == 6 || (u8)c == 9) q8--;
@@ -2291,7 +2293,7 @@ const f64 lbl_1_rodata_2B1F8[1] = { 4503601774854144.0 };
 
 /* Asks for the files the panel with a contract offer of MLB Life needs. */
 void LifeOfferPanel_RequestFiles(void *arg0) {
-    Unk2B200 s = {0x1116, 0};
+    Unk2B200 s = {FILE_mylife_event_contract, 0};
     InsertPanel_LoadFiles(arg0, &s);
 }
 

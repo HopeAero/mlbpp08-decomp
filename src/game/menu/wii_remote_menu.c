@@ -1,5 +1,6 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
@@ -377,7 +378,7 @@ __declspec(section ".data") static const u8 spinOnChoice_19F254[1] = { 1 };
 static f32 pulseStart_19F254 = 0.03f;
 static f32 pulseStep_19F254 = 0.05f;
 static s32 pulseWait_19F254 = 120;
-const u32 lbl_1_rodata_13E80[2] = { 0xB3, 0 };
+const u32 lbl_1_rodata_13E80[2] = { FILE_env_mainmenu, 0 };
 
 extern "C" {
 void __construct_array(void *, void *, void *, s32, s32);
@@ -584,7 +585,7 @@ extern "C" void WiiRemoteMenu_Update(ModeScreen_19F254 *self) {
     if (changed) {
         Spot_19F254 *spot;
         Screen_AttachNode(self->window, &self->fronts[self->chosen]);
-        spot = (Spot_19F254 *)Layout_GetPlace(0xB3, (u32)windowSpots_19F254[self->chosen]);
+        spot = (Spot_19F254 *)Layout_GetPlace(FILE_env_mainmenu, (u32)windowSpots_19F254[self->chosen]);
         Pane_SetPosXY(self->window, spot->x, spot->y);
         HelpBox_SetText(self->text, MainMenu_GetHelpText(messages_19F254[self->chosen]));
         WiiRemoteMenu_SortCards((u8 *)self);
@@ -729,25 +730,25 @@ extern "C" void WiiRemoteMenu_BuildParts(ModeScreen_19F254 *self) {
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpButton(self, 15, 4);
     self->titleFile = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->titleFile, 0xB3, 0x40000C64);
-    SurfBuilder_AddFromFile(self->titleFile, 0xB3, 0x40000D3C);
-    SurfBuilder_AddFromFile(self->titleFile, 0xB3, 0x40000CAC);
-    SurfBuilder_AddFromFile(self->titleFile, 0xB3, 0x40000D84);
-    SurfBuilder_AddFromFile(self->titleFile, 0xB3, 0x40000CF4);
-    SurfBuilder_AddFromFile(self->titleFile, 0xB3, 0x40000DCC);
+    SurfBuilder_AddFromFile(self->titleFile, FILE_env_mainmenu, 0x40000C64);
+    SurfBuilder_AddFromFile(self->titleFile, FILE_env_mainmenu, 0x40000D3C);
+    SurfBuilder_AddFromFile(self->titleFile, FILE_env_mainmenu, 0x40000CAC);
+    SurfBuilder_AddFromFile(self->titleFile, FILE_env_mainmenu, 0x40000D84);
+    SurfBuilder_AddFromFile(self->titleFile, FILE_env_mainmenu, 0x40000CF4);
+    SurfBuilder_AddFromFile(self->titleFile, FILE_env_mainmenu, 0x40000DCC);
     Screen_AttachNode(self->title, (void *)Screen_GetLayer(self, 1));
     Pane_SetRoot(self->title, 0);
     Picture_SetData(self->title, SurfBuilder_Build(self->titleFile, 1));
     self->text = HelpBox_New((void *)Screen_GetLayer(self, 4), 0x100, 0x30);
     Pane_SetRoot(self->text, 0);
     HelpBox_SetLines(self->text, 2);
-    spot = (Spot_19F254 *)Layout_GetPlace(0xB3, 0x40000090);
+    spot = (Spot_19F254 *)Layout_GetPlace(FILE_env_mainmenu, 0x40000090);
     Pane_SetPosXY(self->text, spot->x, spot->y);
     HelpBox_SetText(self->text, MainMenu_GetHelpText(messages_19F254[self->chosen]));
 
     self->leftFile = SurfBuilder_Create(0x40);
     for (picture = leftPictures_19F254; *(const s32 *)picture != 0; picture++) {
-        SurfBuilder_AddFromFile(self->leftFile, 0xB3, *picture);
+        SurfBuilder_AddFromFile(self->leftFile, FILE_env_mainmenu, *picture);
     }
     Screen_AttachNode(self->left, (void *)Screen_GetLayer(self, 10));
     Pane_SetRoot(self->left, 0);
@@ -755,7 +756,7 @@ extern "C" void WiiRemoteMenu_BuildParts(ModeScreen_19F254 *self) {
 
     self->rightFile = SurfBuilder_Create(0x40);
     for (picture = rightPictures_19F254; *(const s32 *)picture != 0; picture++) {
-        SurfBuilder_AddFromFile(self->rightFile, 0xB3, *picture);
+        SurfBuilder_AddFromFile(self->rightFile, FILE_env_mainmenu, *picture);
     }
     Screen_AttachNode(self->right, (void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->right, 0);
@@ -763,18 +764,18 @@ extern "C" void WiiRemoteMenu_BuildParts(ModeScreen_19F254 *self) {
 
     self->helpFile = SurfBuilder_Create(0x40);
     for (picture = helpPictures_19F254; *(const s32 *)picture != 0; picture++) {
-        SurfBuilder_AddFromFile(self->helpFile, 0xB3, *picture);
+        SurfBuilder_AddFromFile(self->helpFile, FILE_env_mainmenu, *picture);
     }
     Screen_AttachNode(self->help, (void *)Screen_GetLayer(self, 12));
     Pane_SetRoot(self->help, 0);
     Picture_SetData(self->help, SurfBuilder_Build(self->helpFile, 1));
 
-    self->plateTexture = (s32)FileData_LoadTexture(0xB3, 0x4006AB80);
-    self->platePalette = (s32)FileData_LoadPalette(0xB3, 0x4007ADC0);
-    self->glowTexture = (s32)FileData_LoadTexture(0xB3, 0x4008B040);
-    self->glowPalette = (s32)FileData_LoadPalette(0xB3, 0x4009B280);
-    self->frameTexture = (s32)FileData_LoadTexture(0xB3, 0x4007ADE0);
-    self->framePalette = (s32)FileData_LoadPalette(0xB3, 0x4008B020);
+    self->plateTexture = (s32)FileData_LoadTexture(FILE_env_mainmenu, 0x4006AB80);
+    self->platePalette = (s32)FileData_LoadPalette(FILE_env_mainmenu, 0x4007ADC0);
+    self->glowTexture = (s32)FileData_LoadTexture(FILE_env_mainmenu, 0x4008B040);
+    self->glowPalette = (s32)FileData_LoadPalette(FILE_env_mainmenu, 0x4009B280);
+    self->frameTexture = (s32)FileData_LoadTexture(FILE_env_mainmenu, 0x4007ADE0);
+    self->framePalette = (s32)FileData_LoadPalette(FILE_env_mainmenu, 0x4008B020);
 
     for (i = 0; i < 2; i++) {
         Screen_AttachNode(&self->cards[i], self->camera);
@@ -828,7 +829,7 @@ extern "C" void WiiRemoteMenu_BuildParts(ModeScreen_19F254 *self) {
     }
     WiiRemoteMenu_SortCards((u8 *)self);
 
-    self->windowLook.file = 0xB3;
+    self->windowLook.file = FILE_env_mainmenu;
     self->windowLook.pictures[0] = 0x40000FBC;
     self->windowLook.pictures[1] = 0x40001094;
     self->windowLook.pictures[2] = 0x4000116C;
@@ -845,14 +846,14 @@ extern "C" void WiiRemoteMenu_BuildParts(ModeScreen_19F254 *self) {
     self->window = (Window_19F254 *)CursorFrame_New(&self->fronts[self->chosen], 0);
     CursorFrame_SetSize(self->window, 96.0f, 112.0f);
     CursorFrame_SetOwnPicture(self->window, &self->windowLook);
-    spot = (Spot_19F254 *)Layout_GetPlace(0xB3, (u32)windowSpots_19F254[self->chosen]);
+    spot = (Spot_19F254 *)Layout_GetPlace(FILE_env_mainmenu, (u32)windowSpots_19F254[self->chosen]);
     Pane_SetPosXY(self->window, spot->x, spot->y);
     self->window->vf10(0);
 
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) {
-            s32 texture = (s32)FileData_LoadTexture(0xB3, cards_19F254[i].texture);
-            s32 palette = (s32)FileData_LoadPalette(0xB3, cards_19F254[i].palette);
+            s32 texture = (s32)FileData_LoadTexture(FILE_env_mainmenu, cards_19F254[i].texture);
+            s32 palette = (s32)FileData_LoadPalette(FILE_env_mainmenu, cards_19F254[i].palette);
             self->faces[i][j] = TexQuad_New(&self->cubes[i], texture, palette, 0x12);
             TexQuad_SetIgnoreParent(self->faces[i][j], 0);
             Node_SetDrawPass(TexQuad_GetModel(self->faces[i][j]), 8);

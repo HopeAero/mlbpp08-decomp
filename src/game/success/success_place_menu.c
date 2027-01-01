@@ -1,5 +1,6 @@
 /* Functions from 0x00216144 to 0x002181C0 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/success/types.h"
 #include "engine/scene/node.h"
@@ -297,12 +298,12 @@ extern "C" void SuccessPlaceMenu_Build(void *arg0) {
     s32 k;
     g = (void *)SuccessStage_GetWindowLayer(p->g);
     p->spr0 = (void *)SurfBuilder_Create(0x40);
-    ((s32 (*)(s32, s32, s32))SurfBuilder_AddGroup)((s32)(p->spr0), (s32)(0xEF5), (s32)(0x4002DE14));
+    ((s32 (*)(s32, s32, s32))SurfBuilder_AddGroup)((s32)(p->spr0), (s32)(FILE_ScsDispBase1), (s32)(0x4002DE14));
     p->xD0 = (V *)((s32 (*)(s32, s32, s32))Picture_AddFromImage)((s32)(g), (s32)((void *)((s32 (*)(s32, s32))SurfBuilder_Build)((s32)(p->spr0), (s32)(1))), (s32)(0));
     p->xD0->v10(0);
     p->x1D4 = 0;
     p->spr1 = (void *)SurfBuilder_Create(0x40);
-    ((s32 (*)(s32, s32, s32))fn_1_1F044C)((s32)(p->spr1), (s32)(0x1049), (s32)(((u8 *)lbl_1_data_5A5D0)));
+    ((s32 (*)(s32, s32, s32))fn_1_1F044C)((s32)(p->spr1), (s32)(FILE_ScsDispBase2), (s32)(((u8 *)lbl_1_data_5A5D0)));
     p->xD8 = (void *)((s32 (*)(s32, s32, s32))Picture_AddFromImage)((s32)(g), (s32)((void *)((s32 (*)(s32, s32))SurfBuilder_Build)((s32)(p->spr1), (s32)(1))), (s32)(0));
     for (i = 0; i < 2; i++) {
         p->xDC[i] = (void *)Picture_AddEmpty(g);
@@ -312,7 +313,7 @@ extern "C" void SuccessPlaceMenu_Build(void *arg0) {
     p->x1C4 = 0;
     p->x1C8 = 0.0f;
     p->sprE4 = (void *)SurfBuilder_Create(0x40);
-    ((s32 (*)(s32, s32, s32))SurfBuilder_AddGroup)((s32)(p->sprE4), (s32)(0xEF5), (s32)(0x4003F4A4));
+    ((s32 (*)(s32, s32, s32))SurfBuilder_AddGroup)((s32)(p->sprE4), (s32)(FILE_ScsDispBase1), (s32)(0x4003F4A4));
     p->xE8 = (V *)((s32 (*)(s32, s32, s32))Picture_AddFromImage)((s32)(g), (s32)((void *)((s32 (*)(s32, s32))SurfBuilder_Build)((s32)(p->sprE4), (s32)(1))), (s32)(0));
     p->xE8->v10(0);
     p->xEC = (void *)SuccessWindow_CreateText(g, 0x16, 0x16, 0);
@@ -475,7 +476,7 @@ extern "C" void Picture_SetAlpha(void *, s32);
 extern "C" void SuccessPlaceMenu_DrawPlayer(SuccessPlaceMenu *self, s32 arg1, s32 arg2, s32 arg3) {
     void *p = *(void **)((u8 *)self + arg2 * 4 + 0xDC);
     u8 v;
-    Picture_Load(p, 0x1049, arg1 != 0 ? lbl_1_data_5A6D0[arg3] : lbl_1_data_5A600[arg3]);
+    Picture_Load(p, FILE_ScsDispBase2, arg1 != 0 ? lbl_1_data_5A6D0[arg3] : lbl_1_data_5A600[arg3]);
     switch (Player_GetSkinColor(lbl_1_bss_BA58)) {
     default:
         v = 0;
@@ -608,7 +609,8 @@ extern "C" void SuccessPlaceMenu_DrawCursor(u8 *arg0) {
         *(S1FC120Obj **)(arg0 + 0x38) = 0;
     }
     ((SuccessPlaceMenu *)arg0)->surfBuilder38 = (s32)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup((void *)(((SuccessPlaceMenu *)arg0)->surfBuilder38), 0x103D, lbl_1_data_5A508[(s8)((SuccessPlaceMenu *)arg0)->unk42]);
+    SurfBuilder_AddGroup((void *)(((SuccessPlaceMenu *)arg0)->surfBuilder38), FILE_ScsComMain,
+        lbl_1_data_5A508[(s8)((SuccessPlaceMenu *)arg0)->unk42]);
     Picture_SetData((void *)(((SuccessPlaceMenu *)arg0)->unk3C), (void *)((s32)SurfBuilder_Build((void *)(((SuccessPlaceMenu *)arg0)->surfBuilder38), 1)));
     Pane_SetPosXY(*(void **)(arg0 + 0x3C), (f32)((s8)((SuccessPlaceMenu *)arg0)->unk40 * 0x3C + 0x12), 21.0f);
     (*(V1FC75C **)(arg0 + 0x3C))->vf10(1);
@@ -741,12 +743,12 @@ extern "C" void SuccessPlaceMenu_DrawIcon(void *arg0, s32 i, s32 k) {
             p->spr[i] = 0;
         }
         p->spr[i] = (V *)SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup((void *)((p->spr[i])), (s32)(0x103D), (s32)(t->a));
-        SurfBuilder_AddFromFile((void *)((p->spr[i])), (s32)(0x103D), (s32)(t->b));
-        SurfBuilder_AddFromFileAt((void *)((p->spr[i])), (s32)(0x103D), (s32)(t->c), (s32)(-1), (s32)(-2));
+        SurfBuilder_AddGroup((void *)((p->spr[i])), (s32)(FILE_ScsComMain), (s32)(t->a));
+        SurfBuilder_AddFromFile((void *)((p->spr[i])), (s32)(FILE_ScsComMain), (s32)(t->b));
+        SurfBuilder_AddFromFileAt((void *)((p->spr[i])), (s32)(FILE_ScsComMain), (s32)(t->c), (s32)(-1), (s32)(-2));
         Picture_SetData((void *)((p->w[i])), (void *)(((void *)SurfBuilder_Build((void *)((p->spr[i])), (s32)(1)))));
         c = t->c;
-        Picture_Load(p->m[i], 0x103D, c);
+        Picture_Load(p->m[i], FILE_ScsComMain, c);
         p->m[i]->v10(0);
         p->no[i] = s->no;
         s->y = -1;
@@ -882,7 +884,7 @@ extern "C" void SuccessPlaceMenu_DrawMap(u8 *arg0) {
             idx = 8;
         }
         kind = idx != 0 ? 1 : 4;
-        SuccessPlaceMenu_AddMapMark(arg0, kind, Layout_GetPlace(0x103D, lbl_1_data_5A7CC[idx]));
+        SuccessPlaceMenu_AddMapMark(arg0, kind, Layout_GetPlace(FILE_ScsComMain, lbl_1_data_5A7CC[idx]));
     }
     Picture_SetData((void *)(((SuccessPlaceMenu *)arg0)->unkF4), (void *)((s32)SurfBuilder_Build((void *)(((SuccessPlaceMenu *)arg0)->surfBuilderF0), 1)));
     Pane_SetPosXY(*(void **)(arg0 + 0xF4), 0.0f, -54.0f);
@@ -892,12 +894,13 @@ extern "C" void SuccessPlaceMenu_DrawMap(u8 *arg0) {
 #pragma cplusplus reset
 /* Changes one of the two pictures of the map. */
 void SuccessPlaceMenu_SetMapPicture(void *arg0, s32 arg1, s32 arg2) {
-    Picture_Load(*(void **)((u8 *)arg0 + arg1 * 4 + 0xF4), 0x103D, lbl_1_data_5A7A0[arg2]);
+    Picture_Load(*(void **)((u8 *)arg0 + arg1 * 4 + 0xF4), FILE_ScsComMain, lbl_1_data_5A7A0[arg2]);
 }
 
 /* Adds a mark to the map. */
 void SuccessPlaceMenu_AddMapMark(u8 *arg0, s32 arg1, s16 *arg2) {
-    SurfBuilder_AddFromFileAt((void *)(((SuccessPlaceMenu *)arg0)->surfBuilderF0), 0x103D, lbl_1_data_5A7A0[arg1], arg2[0], arg2[1]);
+    SurfBuilder_AddFromFileAt((void *)(((SuccessPlaceMenu *)arg0)->surfBuilderF0), FILE_ScsComMain,
+        lbl_1_data_5A7A0[arg1], arg2[0], arg2[1]);
 }
 
 #pragma cplusplus on
@@ -947,7 +950,7 @@ extern "C" void SuccessPlaceMenu_UpdateMap(void *arg0) {
                 p->timer = 0;
                 p->frame ^= 1;
                 SuccessPlaceMenu_SetMapPicture(p, 1, p->frame + 9);
-                pos = Layout_GetPlace(0x103D, lbl_1_data_5A7CC[p->pos]);
+                pos = Layout_GetPlace(FILE_ScsComMain, lbl_1_data_5A7CC[p->pos]);
                 x = pos[0] - 8;
                 y = pos[1] - 0x3E;
                 Pane_SetPosXY(p->w[1], (f32)x, (f32)y);
@@ -1261,7 +1264,7 @@ void fn_1_2181BC(void) {
 void NameScreen_Finish(u8 *arg0);
 
 const u8 lbl_1_rodata_1A3CC[4] = { 0, 10, 0, 0 };
-const s32 lbl_1_rodata_1A3D0[6] = { 31, 1607, 515, 875, 0, 0 };
+const s32 lbl_1_rodata_1A3D0[6] = { FILE_env_common, FILE_env_menu_common, FILE_env_keyboard, FILE_env_nameentry, 0, 0 };
 void *lbl_1_data_5A858[62] = {
     0, 0, (void *)NameScreen_Destroy, (void *)UpdateTask_TryCast, (void *)KeyboardScreen_ReceiveKey,
     (void *)Screen_RunState, (void *)NameScreen_Release, (void *)fn_1_217904, (void *)NameScreen_AreFilesLoaded,

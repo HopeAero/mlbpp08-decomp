@@ -1,5 +1,6 @@
 /* Functions from 0x006D8484 to 0x006D95C8 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/menu/types.h"
 #include "engine/sound/sound.h"
@@ -302,19 +303,19 @@ extern "C" void ShopCardList_Build(void *arg0) {
 
     Pane_SetRoot(self->arrowA = (Sprite6D8774 *)Screen_CreatePanel(self, 0), 0);
     self->arrowA->setSize(323.0f, 296.0f);
-    pos = Layout_GetPlace(0x680, 0x40000144);
+    pos = Layout_GetPlace(FILE_env_shop, 0x40000144);
     Pane_SetPosXY(self->arrowA, pos[0], pos[1]);
     Pane_SetRoot(self->arrowB = (Sprite6D8774 *)Screen_CreatePanel(self, 1), 0);
     self->arrowB->setSize(307.0f, 280.0f);
-    pos = Layout_GetPlace(0x680, 0x40000154);
+    pos = Layout_GetPlace(FILE_env_shop, 0x40000154);
     Pane_SetPosXY(self->arrowB, pos[0], pos[1]);
 
-    fn_1_71920(&self->left, Layout_GetPlace(0x680, 0x40000214));
-    pos = Layout_GetPlace(0x680, 0x4000021C);
+    fn_1_71920(&self->left, Layout_GetPlace(FILE_env_shop, 0x40000214));
+    pos = Layout_GetPlace(FILE_env_shop, 0x4000021C);
     self->columnWidth = pos[0] - self->left;
-    pos = Layout_GetPlace(0x680, 0x40000224);
+    pos = Layout_GetPlace(FILE_env_shop, 0x40000224);
     self->rowHeight = pos[1] - self->top;
-    pos = Layout_GetPlace(0x680, 0x40000218);
+    pos = Layout_GetPlace(FILE_env_shop, 0x40000218);
     self->iconX = pos[0] - self->left;
 
     Screen_AttachNode(self->window, (void *)self);
@@ -327,7 +328,7 @@ extern "C" void ShopCardList_Build(void *arg0) {
     Pane_SetRoot(self->rows, 0);
 
     self->teamTabs = TeamPicker_CreateIn(ShopNotices_GetScreen((int *)ShopNotices_Get()), self, 15);
-    pos = Layout_GetPlace(0x680, 0x40000234);
+    pos = Layout_GetPlace(FILE_env_shop, 0x40000234);
     TeamPicker_SetPos(self->teamTabs, Math_SetPoint(&tabsPos, pos[0], pos[1]));
     for (i = 1; i <= 14; i++) {
         if ((u32)(i - 1) <= 4) {
@@ -362,8 +363,8 @@ extern "C" void ShopCardList_Build(void *arg0) {
         self->icons[i]->setVisible(0);
     }
 
-    height = Layout_GetPlace(0x680, 0x400001B0)[1];
-    pos = Layout_GetPlace(0x680, 0x400001AC);
+    height = Layout_GetPlace(FILE_env_shop, 0x400001B0)[1];
+    pos = Layout_GetPlace(FILE_env_shop, 0x400001AC);
     height -= pos[1];
     Pane_SetRoot(fn_1_10D1C(self->scrollBar = ScrollBar_Add(ShopNotices_GetScreen((int *)ShopNotices_Get()), self, 0, 8, 0, height, 0, 0, 0.125f)), 0);
     ScrollBar_SetPos(self->scrollBar, pos[0], pos[1]);

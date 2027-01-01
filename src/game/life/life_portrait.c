@@ -1,5 +1,6 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -75,7 +76,7 @@ extern s32 Pane_SetPos();
 // The sequence data precedes five nonvirtual member-function descriptors.
 #pragma force_active on
 u32 lbl_1_data_13CDA0[12] = {
-    0x1052, 0x1053, 0x105E, 0,
+    FILE_mylife_mydata_menu, FILE_mylife_mydata_profile, FILE_mylife_chara_win, 0,
     0x400000FC, 0x40000144, 0x40000040, 0x4000004C,
     0x40000044, 0x40000048, 0x4000006C, 0x40000040
 };

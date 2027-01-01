@@ -742,18 +742,18 @@ void fn_1_230DD0(void *arg0) {
 }
 
 /* Adds a group of fixed pictures to a layer of the screen. */
-void Screen_AddPictureGroup(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    SurfBuilder_AddGroup(Screen_GetPictureList(arg0, arg3), arg1, arg2);
+void Screen_AddPictureGroup(void *arg0, s32 file, s32 offset, s32 arg3) {
+    SurfBuilder_AddGroup(Screen_GetPictureList(arg0, arg3), file, offset);
 }
 
 /* Puts a group of pictures of a file on a layer of a screen, at a given place. */
-void Screen_AddPictureGroupAt(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
-    SurfBuilder_AddGroupAt(Screen_GetPictureList(arg0, arg3), arg1, arg2, (s16)farg0, (s16)farg1);
+void Screen_AddPictureGroupAt(void *arg0, s32 file, s32 offset, s32 arg3, f32 farg0, f32 farg1) {
+    SurfBuilder_AddGroupAt(Screen_GetPictureList(arg0, arg3), file, offset, (s16)farg0, (s16)farg1);
 }
 
 /* Adds one fixed picture to a layer of the screen. */
-void Screen_AddPicture(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    SurfBuilder_AddFromFile(Screen_GetPictureList(arg0, arg3), arg1, arg2);
+void Screen_AddPicture(void *arg0, s32 file, s32 offset, s32 arg3) {
+    SurfBuilder_AddFromFile(Screen_GetPictureList(arg0, arg3), file, offset);
 }
 
 /* Puts a picture already found on a layer of a screen. */
@@ -768,8 +768,8 @@ void Screen_AddLoadedPictureAt(void *arg0, void *arg1_, s32 arg2, f32 farg0, f32
 }
 
 /* Adds one fixed picture to a layer of the screen at a given place. */
-void Screen_AddPictureAt(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
-    SurfBuilder_AddFromFileAt(Screen_GetPictureList(arg0, arg3), arg1, arg2, (s16)farg0, (s16)farg1);
+void Screen_AddPictureAt(void *arg0, s32 file, s32 offset, s32 arg3, f32 farg0, f32 farg1) {
+    SurfBuilder_AddFromFileAt(Screen_GetPictureList(arg0, arg3), file, offset, (s16)farg0, (s16)farg1);
 }
 
 /* Gives the list of fixed pictures of a layer, creating it if needed. */

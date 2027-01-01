@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/types.h"
@@ -175,7 +176,7 @@ extern "C" void InjuryScene_Release(u8 *arg0) {
 
 void InjuryScene_RequestFiles(u8 *arg0) {
     FieldScene_RequestFiles(arg0);
-    FileList_AddFile(*(void **)(arg0 + 0x1A04), 0xB8D);
+    FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_gameinjurydemo);
     FileList_SetLoading(*(void **)(arg0 + 0x1A04), 1);
 }
 
@@ -333,7 +334,7 @@ void InjuryScene_Build(void *arg0) {
     Ballpark_SetFieldView(gStadium, 0);
     Stadium_ShowOutside(((void *(*)(void))Ballpark_GetStadium)());
     self->unk1A00 = MatchLoad_GetCrew((void *)MatchLoad_Get());
-    RecordedCamera_Load(self->cameraMove, 0xB8D, 0x40003374);
+    RecordedCamera_Load(self->cameraMove, FILE_gameinjurydemo, 0x40003374);
     ModelSet_Init(self->unk70, self->unk48, 0);
     for (i = 0; i < 15; i++) {
         void *model = Memory_New(0x70);
@@ -539,11 +540,11 @@ extern "C" void InjuryScene_ShowInjuredMan(Scene_339BD4 *self, u8 *player, u32 r
             SceneMan_SetVisible(self->models[i], 1);
         }
     }
-    SceneMan_StartClip(self->models[0], 0xB8D, motions[motion], 0);
+    SceneMan_StartClip(self->models[0], FILE_gameinjurydemo, motions[motion], 0);
     SceneMan_Update(self->models[0]);
-    SceneMan_StartClip(self->models[1], 0xB8D, 0x400028A4, 0);
+    SceneMan_StartClip(self->models[1], FILE_gameinjurydemo, 0x400028A4, 0);
     SceneMan_Update(self->models[1]);
-    SceneMan_StartClip(self->models[2], 0xB8D, 0x40000A64, 0);
+    SceneMan_StartClip(self->models[2], FILE_gameinjurydemo, 0x40000A64, 0);
     SceneMan_Update(self->models[2]);
     s32 mirrored = 0; // the game works this out and never uses it
     if (player[0x6F] == 1 && (motion == 2 || motion == 0 || motion == 1)) {

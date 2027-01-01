@@ -1,5 +1,6 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -1523,7 +1524,7 @@ void LeagueStatsMenu_PlaceCursor(void *arg0) {
         Math_CopyVec4_F118(pos, a);
     } else {
         Vec4_Set(size, k[7], k[11], k[9], k[10]);
-        SeasonLayout_GetPicturePosition(b, 0xBF9, lbl_1_data_12B4B0[idx - 6]);
+        SeasonLayout_GetPicturePosition(b, FILE_league_record, lbl_1_data_12B4B0[idx - 6]);
         Math_CopyVec4_F118(pos, b);
     }
     CursorFrame_SetSize(((LeagueStatsMenu *)arg0)->cursorFrame, size[0], size[1]);
@@ -1552,11 +1553,11 @@ void LeagueStatsMenu_BuildButtons(void *arg0) {
     u32 j;
     Screen_GetLayer((void *)arg0, 0xC);
     h = (void *)Screen_GetLayer((void *)arg0, 0xB);
-    Screen_AddTitle(arg0, 0xBF9, a[0]);
+    Screen_AddTitle(arg0, FILE_league_record, a[0]);
     q = arg0;
     b = a + 2;
     for (j = 0; j < 6; j++) {
-        void *o = Picture_AddFromFile(h, 0xBF9, *b, 0);
+        void *o = Picture_AddFromFile(h, FILE_league_record, *b, 0);
         *(void **)(q + 0x2C18) = o;
         Pane_SetRoot(o, 0);
         b++;
@@ -1569,7 +1570,7 @@ void LeagueStatsMenu_BuildButtons(void *arg0) {
         *(void **)(p + 0x2C30) = r;
         Pane_SetRoot(r, 0);
         LeagueStatsTeamButton_SetTeam(*(void **)(p + 0x2C30), i);
-        SeasonLayout_GetPicturePosition(buf, 0xBF9, *c);
+        SeasonLayout_GetPicturePosition(buf, FILE_league_record, *c);
         Pane_SetPos(*(void **)(p + 0x2C30), buf);
         p += 4;
         c++;
@@ -1586,7 +1587,7 @@ void LeagueStatsMenu_BuildHelp(LeagueStatsMenu *self) {
     void *p = HelpBox_New((void *)Screen_GetLayer((void *)self, 0xB), 0x100, 0x30);
     self->helpBox = p;
     Pane_SetRoot(p, 0);
-    SeasonLayout_GetPicturePosition(v, 0xBF9, lbl_1_data_12B4C8[0]);
+    SeasonLayout_GetPicturePosition(v, FILE_league_record, lbl_1_data_12B4C8[0]);
     Pane_SetPos(self->helpBox, v);
     HelpBox_SetLines(self->helpBox, 2);
 }
@@ -1652,7 +1653,7 @@ void LeagueRankingsMenu_RequestFiles(void) {
 void LeagueRankingsMenu_Build(void *arg0) {
     void PlayerRankingsMenu_Build(void *);
     PlayerRankingsMenu_Build(arg0);
-    Screen_AddTitle(arg0, 0x7F, 0x40000360);
+    Screen_AddTitle(arg0, FILE_season_stats, 0x40000360);
 }
 
 #pragma cplusplus on
@@ -1680,9 +1681,10 @@ struct V3A3FDC { f32 v[4]; } __attribute__((aligned(16)));
 
 const s32 lbl_1_rodata_28360[2] = { 0, 0 };
 const u32 lbl_1_rodata_28368[12] = {
-    31, 2373, 3065, 1671, 3037, 537, 0, 0x430a0000, 0x42480000, 0, 0x3f800000, 0x42600000
+    FILE_env_common, FILE_league_com, FILE_league_record, FILE_env_team_logo, FILE_env_team_logo_bg,
+    FILE_env_arrange_teamflag, 0, 0x430a0000, 0x42480000, 0, 0x3f800000, 0x42600000
 };
-const s32 lbl_1_rodata_28398[4] = { 2124, 41, 0, 0 };
+const s32 lbl_1_rodata_28398[4] = { FILE_record_rect, FILE_season_common, 0, 0 };
 void *lbl_1_data_12B518[60] = {
     0, 0, (void *)LeagueStatsMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)LeagueStatsMenu_Release, (void *)SeasonScreen_Init, (void *)SeasonScreen_AreFilesReady, (void *)LeagueStatsMenu_RequestFiles,

@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/types.h"
@@ -2760,7 +2761,7 @@ extern "C" void MatchState_WaitPauseFiles(u8 *arg0) {
     ((s32 (*)(void))MatchLoad_Get)();
     v = MatchLoad_GetHudFiles();
     if (!(Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0 || Match_IsSuccessMode() != 0 || Match_IsLifeMode() != 0)) {
-        if (FileLoader_IsLoaded(Engine_GetFiles(), 0x460) == 0) return;
+        if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_env_game_mlb) == 0) return;
     } else if (FileLoader_AreLoaded(Engine_GetFiles(), (void *)v) == 0) return;
     {
         {
@@ -3437,7 +3438,7 @@ void MatchState_RequestHighlights(u8 *arg0) {
             CutIn_New(arg0, 1);
         }
     }
-    if (FileLoader_Request(Engine_GetFiles(), 0x64A) != 0) {
+    if (FileLoader_Request(Engine_GetFiles(), FILE_herodemo) != 0) {
         MatchState_NextStep(arg0 + 0x3A70);
     }
 }
@@ -3450,7 +3451,7 @@ void MatchState_StartHighlights(u8 *arg0) {
     if (MatchState_GetCutIns() != 0 && CutIn_IsLoaded(MatchState_GetCutIns()) == 0) {
         return;
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x64A) == 0) {
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_herodemo) == 0) {
         return;
     }
     if (Replay_Get() != 0) {
@@ -3473,7 +3474,7 @@ void MatchState_WaitHighlights(void *self) {
     }
     if (p == 0 || flag != 0) {
         lbl_1_bss_1E138[0] = 0;
-        FileLoader_Release(Engine_GetFiles(), 0x64A);
+        FileLoader_Release(Engine_GetFiles(), FILE_herodemo);
         if (*(u8 *)(*(s32 *)(gMatch + 0x20000 - 0x6110) + 0x803)
             != *(u8 *)(*(s32 *)(gMatch + 0x20000 - 0x610C) + 0x803)) {
             MatchState_SetLevelStep((s32 *)(arg0 + 0x3A70), 0, 0xD);

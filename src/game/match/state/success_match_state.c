@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/state/types.h"
@@ -865,7 +866,8 @@ void SuccessMatchState_Update(void *arg0) {
 
 #pragma cplusplus on
 /* files to load for this mode, zero at the end; entries 3 to 5 are filled in by SuccessMatchState_RequestEmblems */
-static s32 s_fileList[9] = { 0x84, 0x219, 0x84F, 0, 0, 0, 0xD01, 0x6AB, 0 };
+static s32 s_fileList[9] = { FILE_env_teamname, FILE_env_arrange_teamflag, FILE_env_replay_catchy, 0, 0, 0,
+    FILE_env_thought_reading, FILE_PWM_mot_long_Main, 0 };
 class Obj309568 { public: virtual ~Obj309568(); };
 /* Lets go of everything a Success match used. */
 extern "C" void SuccessMatchState_Release(u8 *arg0) {
@@ -1115,7 +1117,7 @@ void SuccessMatchState_RunField(u8 *arg0) {
 #pragma pop
 #pragma use_lmw_stmw reset
 const s32 lbl_1_rodata_25F98[2] = { 0, 0 };
-const s32 lbl_1_rodata_25FA0[2] = { 1707, 0 };
+const s32 lbl_1_rodata_25FA0[2] = { FILE_PWM_mot_long_Main, 0 };
 
 /* Creates the ballpark, the models and the comments of a Success match. */
 void SuccessMatchState_CreateField(void *arg0) {

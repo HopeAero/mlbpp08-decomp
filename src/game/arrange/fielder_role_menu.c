@@ -1,5 +1,6 @@
 /* Functions from 0x0000F7B8 to 0x0001F828 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/arrange/types.h"
 #include "engine/sound/sound.h"
@@ -292,7 +293,9 @@ typedef struct Pair8 Pair8;
 #pragma pop
 
 /* Archives of the screen's pictures, loaded together (0 = end). */
-const s32 searchArchives[9] = { 31, 0x687, 0xBDD, 0x9D4, 0x689, 0x134, 0x29F, 0x7BF, 0 };
+const s32 searchArchives[9] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg,
+    FILE_env_arrange_appoint_player, FILE_env_ability_chr, FILE_env_ability_block, FILE_env_ability_plate,
+    FILE_env_special_ability, 0 };
 /* Places and pictures of the archive 0x9D4. */
 static s32 emblemPlace = 0x40000388;
 static s32 titlePicture = 0x4006048C;
@@ -926,18 +929,18 @@ extern "C" void FielderRoleMenu_BuildParts(SearchScreen18CB8 *self) {
 
     Pane_SetRoot(self->emblem = (Sprite18CB8 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 3), 0), 0);
     self->emblem->setSize(144.0f, 144.0f);
-    pos = Layout_GetPlace(0x9D4, emblemPlace);
+    pos = Layout_GetPlace(FILE_env_arrange_appoint_player, emblemPlace);
     Pane_SetPosXY(self->emblem, pos[0], pos[1]);
     Screen_AttachNode(&self->title, (void *)Screen_GetLayer(self, 3));
     Pane_SetRoot(&self->title, 0);
-    Picture_Load(&self->title, 0x9D4, titlePicture);
+    Picture_Load(&self->title, FILE_env_arrange_appoint_player, titlePicture);
 
     Pane_SetRoot(self->sortPanel = (Sprite18CB8 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 5), 0), 0);
     self->sortPanel->setSize(161.0f, 64.0f);
-    pos = Layout_GetPlace(0x9D4, 0x40000384);
+    pos = Layout_GetPlace(FILE_env_arrange_appoint_player, 0x40000384);
     Pane_SetPosXY(self->sortPanel, pos[0], pos[1]);
     Pane_SetRoot(self->sort = Button_Create(self, (void *)Screen_GetLayer(self, 5)), 0);
-    Button_SetPicture(self->sort, 0x9D4, sortPicture);
+    Button_SetPicture(self->sort, FILE_env_arrange_appoint_player, sortPicture);
     CursorFrame_SetSize(self->cursors[0] = (Sprite18CB8 *)CursorFrame_New((void *)Screen_GetLayer(self, 5), 0), 65.0f, 45.0f);
     Pane_SetRoot(self->cursors[0], 0);
     self->cursors[0]->setVisible(0);
@@ -947,36 +950,36 @@ extern "C" void FielderRoleMenu_BuildParts(SearchScreen18CB8 *self) {
     self->cursorStepY[0] = 0.0f;
     Screen_AttachNode(&self->sortText, (void *)Screen_GetLayer(self, 5));
     Pane_SetRoot(&self->sortText, 0);
-    Picture_Load(&self->sortText, 0x9D4, 0x40005510);
+    Picture_Load(&self->sortText, FILE_env_arrange_appoint_player, 0x40005510);
     ((Sprite18CB8 *)&self->sortText)->setVisible(0);
 
-    pos = Layout_GetPlace(0x9D4, 0x4005E520);
+    pos = Layout_GetPlace(FILE_env_arrange_appoint_player, 0x4005E520);
     Pane_SetRoot(self->team = Button_Create(self, (void *)Screen_GetLayer(self, 8)), 0);
-    Button_SetPicture(self->team, 0x9D4, 0x40004454);
+    Button_SetPicture(self->team, FILE_env_arrange_appoint_player, 0x40004454);
     Screen_AttachNode(&self->teamText, (void *)Screen_GetLayer(self, 8));
     Pane_SetRoot(&self->teamText, 0);
-    Picture_Load(&self->teamText, 0x9D4, teamPicture);
+    Picture_Load(&self->teamText, FILE_env_arrange_appoint_player, teamPicture);
     Screen_AttachNode(&self->help, (void *)Screen_GetLayer(self, 8));
     Pane_SetRoot(&self->help, 0);
-    Picture_Load(&self->help, 0x9D4, helpPictures[0]);
+    Picture_Load(&self->help, FILE_env_arrange_appoint_player, helpPictures[0]);
     Pane_SetPosXY(&self->help, pos[0], pos[1]);
     Picture_SetAutoPos(&self->help, 0);
 
     Pane_SetRoot(self->panel = (Sprite18CB8 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 2), 0), 0);
     self->panel->setSize(320.0f, 410.0f);
-    pos = Layout_GetPlace(0x9D4, 0x4000038C);
+    pos = Layout_GetPlace(FILE_env_arrange_appoint_player, 0x4000038C);
     Pane_SetPosXY(self->panel, pos[0], pos[1]);
-    pos = Layout_GetPlace(0x9D4, 0x400003D0);
+    pos = Layout_GetPlace(FILE_env_arrange_appoint_player, 0x400003D0);
     left = pos[0];
     top = pos[1];
-    pos = Layout_GetPlace(0x9D4, 0x400003D4);
+    pos = Layout_GetPlace(FILE_env_arrange_appoint_player, 0x400003D4);
     stepX = pos[0] - left;
-    pos = Layout_GetPlace(0x9D4, 0x400003D8);
+    pos = Layout_GetPlace(FILE_env_arrange_appoint_player, 0x400003D8);
     stepY = pos[1] - top;
-    pos = Layout_GetPlace(0x9D4, 0x400003C8);
+    pos = Layout_GetPlace(FILE_env_arrange_appoint_player, 0x400003C8);
     nameLeft = pos[0];
     nameTop = pos[1];
-    pos = Layout_GetPlace(0x9D4, 0x400003CC);
+    pos = Layout_GetPlace(FILE_env_arrange_appoint_player, 0x400003CC);
     nameStep = pos[1] - nameTop;
     Screen_AttachNode(self->window, (void *)Screen_GetLayer(self, 2));
     Pane_SetRoot(self->window, 0);
@@ -991,16 +994,16 @@ extern "C" void FielderRoleMenu_BuildParts(SearchScreen18CB8 *self) {
 
     self->headerCanvas = SurfBuilder_Create(0x40);
     for (i = 0; i < 4; i++) {
-        SurfBuilder_AddFromFile(self->headerCanvas, 0x9D4, headerPictures[i]);
+        SurfBuilder_AddFromFile(self->headerCanvas, FILE_env_arrange_appoint_player, headerPictures[i]);
     }
     Screen_AttachNode(&self->header, (void *)Screen_GetLayer(self, 2));
     Pane_SetRoot(&self->header, 0);
     Picture_SetData(&self->header, SurfBuilder_Build(self->headerCanvas, 1));
     self->rowCanvas = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroupAt(self->rowCanvas, 0x9D4, 0x4013AB90, 0, 0);
-    SurfBuilder_AddGroupAt(self->rowCanvas, 0x9D4, 0x4013AB90, stepX, 0);
-    SurfBuilder_AddGroupAt(self->rowCanvas, 0x9D4, 0x4013AB90, 2.0f * stepX, 0);
-    SurfBuilder_AddGroupAt(self->rowCanvas, 0x9D4, 0x4013AB90, 3.0f * stepX, 0);
+    SurfBuilder_AddGroupAt(self->rowCanvas, FILE_env_arrange_appoint_player, 0x4013AB90, 0, 0);
+    SurfBuilder_AddGroupAt(self->rowCanvas, FILE_env_arrange_appoint_player, 0x4013AB90, stepX, 0);
+    SurfBuilder_AddGroupAt(self->rowCanvas, FILE_env_arrange_appoint_player, 0x4013AB90, 2.0f * stepX, 0);
+    SurfBuilder_AddGroupAt(self->rowCanvas, FILE_env_arrange_appoint_player, 0x4013AB90, 3.0f * stepX, 0);
     line = SurfBuilder_Build(self->rowCanvas, 1);
 
     for (i = 0; i < self->count; i++) {
@@ -1016,7 +1019,7 @@ extern "C" void FielderRoleMenu_BuildParts(SearchScreen18CB8 *self) {
         for (j = 0; j < 4; j++) {
             Screen_AttachNode(&self->marks[i].cells[j], (void *)self->rows);
             Pane_SetRoot(&self->marks[i].cells[j], 0);
-            Picture_Load(&self->marks[i].cells[j], 0x9D4, markPictures[j]);
+            Picture_Load(&self->marks[i].cells[j], FILE_env_arrange_appoint_player, markPictures[j]);
             Pane_SetPosXY(&self->marks[i].cells[j], left + stepX * (f32)j, top + stepY * (f32)i);
         }
     }
@@ -1030,7 +1033,7 @@ extern "C" void FielderRoleMenu_BuildParts(SearchScreen18CB8 *self) {
     self->cursorStepX[1] = stepX;
     self->cursorStepY[1] = stepY;
     Pane_SetRoot(fn_1_10D1C(self->scrollBar = ScrollBar_Add(self, (void *)Screen_GetLayer(self, 2), ListCursor_CountRows(self->list, 0), 12, 0, 12.0f * self->cursorStepY[1], 0, 0, 0.125f)), 0);
-    pos = Layout_GetPlace(0x9D4, 0x400003DC);
+    pos = Layout_GetPlace(FILE_env_arrange_appoint_player, 0x400003DC);
     ScrollBar_SetPosX(self->scrollBar, pos[0]);
     ScrollBar_SetPosY(self->scrollBar, pos[1]);
     if (ListCursor_GetCount(self->list) > 0x30) {
@@ -1043,7 +1046,7 @@ extern "C" void FielderRoleMenu_BuildParts(SearchScreen18CB8 *self) {
         self->playerCard = PlayerCard_CreateIn(self, (void *)Screen_GetLayer(self, 3), 0, 0, 0);
     }
     Pane_SetRoot((void *)PlayerCard_GetNode(self->playerCard), 0);
-    pos = Layout_GetPlace(0x9D4, 0x40000380);
+    pos = Layout_GetPlace(FILE_env_arrange_appoint_player, 0x40000380);
     PlayerCard_SetPos(self->playerCard, pos[0], pos[1]);
     PlayerCard_SetPlayer(self->playerCard, (void *)self->players[ListCursor_GetRow(self->list)]);
     PlayerCard_SetSide(self->playerCard, 1);
@@ -1150,10 +1153,10 @@ extern "C" void FielderRoleMenu_StartScroll(u8 *arg0) {
 void FielderRoleMenu_DrawHelp(FielderRoleMenu *self) {
     s32 idx;
     if (self->unk2938 == 0) {
-        Picture_Load((char *)self + 0x2C50, 0x9D4, helpPictures[ListCursor_GetIndex((char *)self + 0x2944)]);
+        Picture_Load((char *)self + 0x2C50, FILE_env_arrange_appoint_player, helpPictures[ListCursor_GetIndex((char *)self + 0x2944)]);
     } else {
         idx = ListCursor_GetColumn((char *)self + 0x29B0) + 2;
-        Picture_Load((char *)self + 0x2C50, 0x9D4, helpPictures[idx]);
+        Picture_Load((char *)self + 0x2C50, FILE_env_arrange_appoint_player, helpPictures[idx]);
     }
 }
 #pragma cplusplus on
@@ -1420,7 +1423,7 @@ extern "C" void Screen_Suspend(void *);
 extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
-const s32 lbl_1_rodata_4A0[3] = { 31, 2390, 0 };
+const s32 lbl_1_rodata_4A0[3] = { FILE_env_common, FILE_env_arrange_appoint_main, 0 };
 
 /* Creates the pictures, the three options and the cursor of the Role Setup menu. */
 extern "C" void RoleMenu_BuildParts(RoleMenu *self) {
@@ -1431,11 +1434,11 @@ extern "C" void RoleMenu_BuildParts(RoleMenu *self) {
     char *slot;
     s32 i;
     if (Scene_GetPrevious(Scene_GetManager()) >= 0x4E && Scene_GetPrevious(Scene_GetManager()) <= 0x69) {
-        fn_1_E5030(self, 0x956, res[0]);
+        fn_1_E5030(self, FILE_env_arrange_appoint_main, res[0]);
     } else {
-        Screen_AddTitle(self, 0x956, res[6]);
+        Screen_AddTitle(self, FILE_env_arrange_appoint_main, res[6]);
     }
-    Screen_AddPictureGroup(self, 0x956, res[1], 0xB);
+    Screen_AddPictureGroup(self, FILE_env_arrange_appoint_main, res[1], 0xB);
     RoleMenu_BuildHelp(self);
     self->cursorFrame = CursorFrame_New((void *)Screen_GetLayer(self, 0xB), 6);
     Pane_SetRoot(self->cursorFrame, 0);
@@ -1448,7 +1451,7 @@ extern "C" void RoleMenu_BuildParts(RoleMenu *self) {
     slot = (char *)self + 0x29B0;
     for (i = 0; i < 3; i++) {
         Math_ClearVec4(pos);
-        Layout_LoadPoint(slot, 0x956, *id);
+        Layout_LoadPoint(slot, FILE_env_arrange_appoint_main, *id);
         id++;
         slot += 16;
     }
@@ -1484,7 +1487,7 @@ void RoleMenu_BuildHelp(RoleMenu *self) {
     void *HelpBox_New(s32, s32, s32);
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x956, lbl_1_data_234C[0]);
+    Layout_LoadPoint(pos, FILE_env_arrange_appoint_main, lbl_1_data_234C[0]);
     self->helpBox = HelpBox_New(Screen_GetLayer(self, 4), 0x100, 0x30);
     Pane_SetRoot(self->helpBox, 0);
     Pane_SetPosXY(self->helpBox, pos[0], pos[1]);

@@ -1,5 +1,6 @@
 /* Functions from 0x001A679C to 0x001AC444 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/types.h"
 #include "game/screen.h"
@@ -228,7 +229,7 @@ void PitchMark_TickBlink(void) {
 
 void PitchMark_LoadPicture(void *arg0) {
     Picture_SetAutoPos(arg0, 0);
-    Picture_Load(arg0, 0x8DE, gPitchMarkPictures[*(s32 *)((char *)arg0 + 0xF4)][*(s32 *)((char *)arg0 + 0xF8)]);
+    Picture_Load(arg0, FILE_env_result_haikyu, gPitchMarkPictures[*(s32 *)((char *)arg0 + 0xF4)][*(s32 *)((char *)arg0 + 0xF8)]);
 }
 
 void PitchMark_Blink(void *arg0) {
@@ -332,16 +333,16 @@ void PitchTypeRow_Build(void *arg0) {
     u8 *p = (u8 *)arg0;
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    Picture_Load(arg0, 0x8DE, lbl_1_data_3FF84);
-    *(void **)(p + 0xF4) = Picture_AddFromFile(arg0, 0x8DE, PitchResult_GetTypePicture(1), lbl_1_data_3FF88[0]);
+    Picture_Load(arg0, FILE_env_result_haikyu, lbl_1_data_3FF84);
+    *(void **)(p + 0xF4) = Picture_AddFromFile(arg0, FILE_env_result_haikyu, PitchResult_GetTypePicture(1), lbl_1_data_3FF88[0]);
     *(void **)(p + 0xF8) = PitchMark_New(arg0, 0, 0);
-    Layout_LoadPoint(pos, 0x8DE, 0x4006CB30);
+    Layout_LoadPoint(pos, FILE_env_result_haikyu, 0x4006CB30);
     Pane_SetPosXY(*(void **)(p + 0xF8), pos[0], pos[1]);
     Pane_SetRoot(*(void **)(p + 0xF8), 0);
     *(void **)(p + 0xFC) = NumberText_Create(arg0, 1, 0x10);
     NumberText_SetColor(*(void **)(p + 0xFC), 0);
     NumberText_SetAlign(*(void **)(p + 0xFC), 1);
-    Layout_LoadPoint(pos, 0x8DE, 0x4006CB34);
+    Layout_LoadPoint(pos, FILE_env_result_haikyu, 0x4006CB34);
     Pane_SetPosXY(*(void **)(p + 0xFC), pos[0], pos[1]);
     Pane_SetRoot(*(void **)(p + 0xFC), 0);
     NumberText_SetValue(*(void **)(p + 0xFC), 0, 1, 0);
@@ -349,7 +350,7 @@ void PitchTypeRow_Build(void *arg0) {
 
 void PitchTypeRow_SetType(void *arg0, s32 arg1) {
     Picture_SetAutoPos(*(void **)((char *)arg0 + 0xF4), 0);
-    Picture_Load(*(void **)((char *)arg0 + 0xF4), 0x8DE, PitchResult_GetTypePicture(arg1));
+    Picture_Load(*(void **)((char *)arg0 + 0xF4), FILE_env_result_haikyu, PitchResult_GetTypePicture(arg1));
 }
 
 void PitchTypeRow_SetCount(void *arg0, s32 arg1) {
@@ -569,45 +570,45 @@ extern "C" void PitchReplayPanel_Build(void *self) {
     u32 *d = lbl_1_data_3FF80;
     V1A88E8 pos;
     Math_ClearVec4(&pos);
-    ((PitchReplayPanel *)self)->pictureDC = Picture_AddFromFile(self, 0x8de, d[7], 0);
-    Layout_LoadPoint(&pos, 0x8de, 0x4006CB58);
+    ((PitchReplayPanel *)self)->pictureDC = Picture_AddFromFile(self, FILE_env_result_haikyu, d[7], 0);
+    Layout_LoadPoint(&pos, FILE_env_result_haikyu, 0x4006CB58);
     ((S1A88E8 *)self)->mF4 = (O1A88E8 *)PlayerPlate_New(self, 1);
     Pane_SetRoot(((S1A88E8 *)self)->mF4, 0);
     Pane_SetPosXY(((S1A88E8 *)self)->mF4, pos.x, pos.y);
     ((S1A88E8 *)self)->mF4->v4C(0, 3, 6);
-    Layout_LoadPoint(&pos, 0x8de, 0x4006CB68);
+    Layout_LoadPoint(&pos, FILE_env_result_haikyu, 0x4006CB68);
     ((S1A88E8 *)self)->mF8 = (O1A88E8 *)PlayerPlate_New(self, 1);
     Pane_SetRoot(((S1A88E8 *)self)->mF8, 0);
     Pane_SetPosXY(((S1A88E8 *)self)->mF8, pos.x, pos.y);
     ((S1A88E8 *)self)->mF8->v4C(0, 0, 6);
-    Layout_LoadPoint(&pos, 0x8de, (s32)d[5]);
+    Layout_LoadPoint(&pos, FILE_env_result_haikyu, (s32)d[5]);
     ((PitchReplayPanel *)self)->label = Label_Add(self, 0x80, lbl_1_rodata_14CE8);
     Pane_SetRoot(((PitchReplayPanel *)self)->label, 0);
     Pane_SetX(((PitchReplayPanel *)self)->label, pos.x);
     Pane_SetY(((PitchReplayPanel *)self)->label, pos.y);
-    ((PitchReplayPanel *)self)->pictureE0 = Picture_AddFromFile(self, 0x8de, PitchResult_GetTypePicture(3), 0x4006CB5C);
+    ((PitchReplayPanel *)self)->pictureE0 = Picture_AddFromFile(self, FILE_env_result_haikyu, PitchResult_GetTypePicture(3), 0x4006CB5C);
     IconSet1A88E8 a = playerIcons_1A88E8;
     IconSet1A88E8 b = teamIcons_1A88E8;
     s32 k = Input_IsWiiRemote(0);
     s32 i;
     for (i = 0; i < 2; i++) {
-        Layout_LoadPoint(&pos, 0x8de, (s32)a.at[i][k].pos);
+        Layout_LoadPoint(&pos, FILE_env_result_haikyu, (s32)a.at[i][k].pos);
         ((S1A88E8 *)self)->mFC[i] = (O1A88E8 *)Screen_CreateButtonIcon(self, a.at[i][k].index);
         Pane_SetRoot(((S1A88E8 *)self)->mFC[i], 0);
         Pane_SetPosXY(((S1A88E8 *)self)->mFC[i], pos.x, pos.y);
         ((S1A88E8 *)self)->mFC[i]->v10(1);
         ButtonIcon_SetSynced(((S1A88E8 *)self)->mFC[i], 1);
-        Layout_LoadPoint(&pos, 0x8de, (s32)b.at[i][k].pos);
+        Layout_LoadPoint(&pos, FILE_env_result_haikyu, (s32)b.at[i][k].pos);
         s32 q = Input_GetButtonPicture(b.at[i][k].index, 0);
-        ((S1A88E8 *)self)->mE8[i] = Picture_AddFromFileAt(self, 0x1F, (void *)q, pos.x, pos.y);
+        ((S1A88E8 *)self)->mE8[i] = Picture_AddFromFileAt(self, FILE_env_common, (void *)q, pos.x, pos.y);
     }
-    Layout_LoadPoint(&pos, 0x8de, (s32)d[6]);
+    Layout_LoadPoint(&pos, FILE_env_result_haikyu, (s32)d[6]);
     ((PitchReplayPanel *)self)->numberText = NumberText_Create(self, 0, 0x10);
     Pane_SetPosXY(((PitchReplayPanel *)self)->numberText, pos.x, pos.y);
     Pane_SetRoot(((PitchReplayPanel *)self)->numberText, 0);
     NumberText_SetAlign(((PitchReplayPanel *)self)->numberText, 1);
     NumberText_SetValue(((PitchReplayPanel *)self)->numberText, 999, 1, 0);
-    Layout_LoadPoint(&pos, 0x8de, 0x4006CB60);
+    Layout_LoadPoint(&pos, FILE_env_result_haikyu, 0x4006CB60);
     ((PitchReplayPanel *)self)->pitchMark = PitchMark_New(self, 0, 0);
     Pane_SetRoot(((PitchReplayPanel *)self)->pitchMark, 0);
     Pane_SetPosXY(((PitchReplayPanel *)self)->pitchMark, pos.x, pos.y);
@@ -622,7 +623,7 @@ void ButtonIcon_SetSynced(void *arg0, u8 arg1) {
 
 void PitchReplayPanel_SetType(void *arg0, s32 arg1) {
     Picture_SetAutoPos(((PitchReplayPanel *)arg0)->pictureE0, 0);
-    Picture_Load(((PitchReplayPanel *)arg0)->pictureE0, 0x8DE, PitchResult_GetTypePicture(arg1));
+    Picture_Load(((PitchReplayPanel *)arg0)->pictureE0, FILE_env_result_haikyu, PitchResult_GetTypePicture(arg1));
 }
 
 void PitchReplayPanel_SetNumber(void *arg0, s32 arg1) {
@@ -1141,11 +1142,11 @@ extern "C" void PitchPlotResult_BuildParts(S1A9D58 *self) {
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 10);
     Screen_AddHelpButtonPicture(self, 4, 0);
-    Screen_AddHelpLabel(self, 5, 0x8de, d[8]);
-    Screen_AddPicture(self, 0x7cb, d[0], 0xc);
+    Screen_AddHelpLabel(self, 5, FILE_env_result_haikyu, d[8]);
+    Screen_AddPicture(self, FILE_env_result_common, d[0], 0xc);
     self->h = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->h, 0x8de, 0x4006E964);
-    SurfBuilder_AddGroup(self->h, 0x8de, 0x4006E39C);
+    SurfBuilder_AddFromFile(self->h, FILE_env_result_haikyu, 0x4006E964);
+    SurfBuilder_AddGroup(self->h, FILE_env_result_haikyu, 0x4006E39C);
     Screen_AttachNode(self->gfx, PitchResult_GetPartsPane(self));
     Pane_SetRoot(self->gfx, 0);
     Picture_SetData(self->gfx, SurfBuilder_Build(self->h, 1));
@@ -1154,7 +1155,7 @@ extern "C" void PitchPlotResult_BuildParts(S1A9D58 *self) {
     for (i = 0; i < 2; i++) {
         Screen_AttachNode(&self->obj[i], PitchResult_GetPartsPane(self));
         Pane_SetRoot(&self->obj[i], 0);
-        Picture_Load(&self->obj[i], 0x8de, ids.v[i]);
+        Picture_Load(&self->obj[i], FILE_env_result_haikyu, ids.v[i]);
         self->obj[i].v10(0);
     }
     PitchPlotResult_BuildTypeTable(self);
@@ -1306,7 +1307,7 @@ struct Abilities1AA370 PitchCounts_Copy(const struct Abilities1AA370 *src) {
 void PitchPlotResult_BuildTypeTable(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x8DE, 0x4006CAF0);
+    Layout_LoadPoint(pos, FILE_env_result_haikyu, 0x4006CAF0);
     PitchResult_GetPartsPane(arg0);
     ((PitchPlotResult *)arg0)->pitchTypeTable = PitchTypeTable_New();
     Pane_SetPosXY(((PitchPlotResult *)arg0)->pitchTypeTable, pos[0], pos[1]);
@@ -1555,9 +1556,9 @@ extern "C" void ResultScreen_BuildTeamCell(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     s32 b;
     s32 a;
-    Screen_AddPictureGroup(arg0, 0x7CB, lbl_1_data_40220, 5);
+    Screen_AddPictureGroup(arg0, FILE_env_result_common, lbl_1_data_40220, 5);
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x7CB, (s32)lbl_1_data_40224);
+    Layout_LoadPoint(pos, FILE_env_result_common, (s32)lbl_1_data_40224);
     a = ((ObjVtE0R *)arg0)->vfDC();
     b = ((ObjVtE0R *)arg0)->vfE0();
     *(s32 *)((char *)arg0 + 0x2B38) = TeamCell_CreateForMatch((void *)Screen_GetLayer(arg0, 5), b, a, 2, pos[0], pos[1]);

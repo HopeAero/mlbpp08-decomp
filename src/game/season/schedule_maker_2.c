@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -2055,7 +2056,7 @@ void *lbl_1_data_154D08[6] = {
 #pragma explicit_zero_data on
 s32 lbl_1_data_154D20[6] = { 0, 0, 0, 0, 0, 0 };
 #pragma explicit_zero_data reset
-s32 gSeasonFileIds[4] = { 3066, 3023, 0, 0 };
+s32 gSeasonFileIds[4] = { FILE_season_stats_data, FILE_season_official_schedule, 0, 0 };
 void *gSeasonFileLoaderSteps[12] = {
     0, (void *)0xffffffff, (void *)SeasonFileLoader_Idle, 0, (void *)0xffffffff, (void *)SeasonFileLoader_RequestFiles, 0, (void *)0xffffffff,
     (void *)SeasonFileLoader_WaitFiles, 0, (void *)0xffffffff, (void *)SeasonFileLoader_ReleaseFiles

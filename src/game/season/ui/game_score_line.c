@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -527,22 +528,22 @@ extern "C" void GameScoreLine_Build(void *self_) {
     ((V5F4E4C *)self->x108)->vf10(0);
     self->x110 = Window_New(self->x104);
     Pane_SetRoot(self->x110, 0);
-    Window_AddPictureArray(self->x110, 0x698, plainPictures, 3, 0, 0);
+    Window_AddPictureArray(self->x110, FILE_season_match, plainPictures, 3, 0, 0);
     Node_SetDrawPassTree(self->x110, 8);
     self->x114 = Window_New(self->x108);
     Pane_SetRoot(self->x114, 0);
-    Window_AddPictureArray(self->x114, 0x698, &framePicture, 1, 0, 0);
+    Window_AddPictureArray(self->x114, FILE_season_match, &framePicture, 1, 0, 0);
     Node_SetDrawPassTree(self->x114, 8);
     self->x10C = Picture_AddEmpty(self->x108);
     Node_SetDrawPassTree(self->x10C, 8);
-    Layout_LoadPoint(&v, 0x698, markCell);
+    Layout_LoadPoint(&v, FILE_season_match, markCell);
     for (i = 0; i < 2; i++) {
         p = mkB5F4E4C();
         self->x11C[i] = p;
         Screen_AttachNode(p, self->x108);
         Pane_SetRoot(p, 0);
         Picture_SetAutoPos(p, 0);
-        Picture_Load(p, 0x698, markPictures_153E90[i]);
+        Picture_Load(p, FILE_season_match, markPictures_153E90[i]);
         Pane_SetPos(p, &v);
         ((V5F4E4C *)p)->vf10(0);
         Node_SetDrawPassTree(p, 8);
@@ -551,14 +552,14 @@ extern "C" void GameScoreLine_Build(void *self_) {
     Screen_AttachNode(self->x118, self->x108);
     Pane_SetRoot(self->x118, 0);
     Picture_SetAutoPos(self->x118, 0);
-    Picture_Load(self->x118, 0x698, iconPicture);
-    self->x124 = Picture_AddFromFile(self, 0x698, barPicture_153E98, barCell);
+    Picture_Load(self->x118, FILE_season_match, iconPicture);
+    self->x124 = Picture_AddFromFile(self, FILE_season_match, barPicture_153E98, barCell);
     ((V5F4E4C *)self->x124)->vf10(0);
     self->x128 = NumberText_Create(self->x108, 2, 0x10);
     Pane_SetRoot(self->x128, 0);
     NumberText_SetAlign(self->x128, 1);
     NumberText_SetColor(self->x128, 3);
-    Layout_LoadPoint(&v, 0x698, numberCell);
+    Layout_LoadPoint(&v, FILE_season_match, numberCell);
     Pane_SetPos(self->x128, &v);
     Node_SetDrawPassTree(self->x128, 8);
     GameScoreLine_SetInning(self, 1, 0);
@@ -575,7 +576,7 @@ extern "C" void GameScoreLine_ShowInningSuffix(void *arg0, s32 arg1) {
     if (i < 0 || (u32)i >= 4) {
         i = 0;
     }
-    Picture_Load(*(void **)((u8 *)arg0 + 0x10C), 0x698, kindPictures_153E78[i]);
+    Picture_Load(*(void **)((u8 *)arg0 + 0x10C), FILE_season_match, kindPictures_153E78[i]);
 }
 
 extern "C" void fn_1_5F5194(void *arg0, int arg1) {
@@ -613,7 +614,7 @@ extern "C" void GameScoreLine_SetInning(void *arg0, s32 arg1, s32 arg2) {
     s32 off;
     Math_ClearVec4(buf);
     off = arg2 * 4;
-    Layout_LoadPoint(buf, 0x698, *(s32 *)((u8 *)iconCells + off));
+    Layout_LoadPoint(buf, FILE_season_match, *(s32 *)((u8 *)iconCells + off));
     Pane_SetPos(*(void **)((u8 *)arg0 + 0x118), buf);
     (*(VObj606088 **)((u8 *)arg0 + off + 0x11C))->vf10(1);
     (*(VObj606088 **)((u8 *)arg0 + (arg2 == 0) * 4 + 0x11C))->vf10(0);

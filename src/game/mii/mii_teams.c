@@ -1,5 +1,6 @@
 /* Functions from 0x00159878 to 0x00166758 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -2114,9 +2115,9 @@ extern "C" void Model_ShowRightHand(u8 *arg0, s32 arg1) {
             ((Obj163314Item *)(arg0 + 0x9B0))->SetVisible(1);
             ModelStates_Apply(*(u8 **)(arg0 + 0x40) + 0x1964, arg0 + 0x9B0, *(s32 *)(entry + 0x10));
             if (arg1 == 0 || arg1 == 6 || arg1 == 7 || arg1 == 11 || arg1 == 13) {
-                ((Obj163314Item *)(arg0 + 0x17D0))->v40(0x6A1, 0x400052D4);
+                ((Obj163314Item *)(arg0 + 0x17D0))->v40(FILE_PWM_mdl_main_Common, 0x400052D4);
             } else {
-                ((Obj163314Item *)(arg0 + 0x17D0))->v40(0x6A1, 0x40006514);
+                ((Obj163314Item *)(arg0 + 0x17D0))->v40(FILE_PWM_mdl_main_Common, 0x40006514);
             }
             ((Obj163314Item *)(arg0 + 0x17D0))->SetVisible(1);
         }
@@ -2138,9 +2139,9 @@ extern "C" void Model_ShowLeftHand(u8 *arg0, s32 arg1) {
             ((Obj163314Item *)(arg0 + 0xAD0))->SetVisible(1);
             ModelStates_Apply(*(u8 **)(arg0 + 0x40) + 0x1964, arg0 + 0xAD0, *(s32 *)(entry + 0x10));
             if (arg1 == 0 || arg1 == 6 || arg1 == 7 || arg1 == 11 || arg1 == 13) {
-                ((Obj163314Item *)(arg0 + 0x19A0))->v40(0x6A1, 0x40005BF4);
+                ((Obj163314Item *)(arg0 + 0x19A0))->v40(FILE_PWM_mdl_main_Common, 0x40005BF4);
             } else {
-                ((Obj163314Item *)(arg0 + 0x19A0))->v40(0x6A1, 0x40006ED4);
+                ((Obj163314Item *)(arg0 + 0x19A0))->v40(FILE_PWM_mdl_main_Common, 0x40006ED4);
             }
             ((Obj163314Item *)(arg0 + 0x19A0))->SetVisible(1);
         }
@@ -2521,7 +2522,7 @@ extern "C" void Model_SetShadowMode(u8 *p, s32 mode) {
     case 1: {
         u8 *owner = *(u8 **)(p + 0x40);
         Screen_AttachNode(p + 0x14F0, ModelSet_GetShadowLayer(owner));
-        ModelNode_SetModel(p + 0x14F0, (void *)FileData_LoadModel(0x6A1, 0x40000038));
+        ModelNode_SetModel(p + 0x14F0, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x40000038));
         ModelStates_Apply(owner + 0x1964, p + 0x14F0, 5);
         Node_SetAlpha(p + 0x14F0, lbl_1_data_25F70[0]);
         SHADOW(0x14F0)->show(p[0x3AC]);
@@ -2533,25 +2534,25 @@ extern "C" void Model_SetShadowMode(u8 *p, s32 mode) {
         s32 left = *(s32 *)(p + 0x64);
         s32 sharp = mode == 3;
         Screen_AttachNode(p + 0x1600, ModelSet_GetShadowLayer(*(u8 **)(p + 0x40)));
-        SHADOW(0x1600)->setModel(0x6A1, 0x400004E8);
+        SHADOW(0x1600)->setModel(FILE_PWM_mdl_main_Common, 0x400004E8);
         Shadow_SetModel(p + 0x1600, p + 0x3E0);
         Shadow_SetProjected(p + 0x1600, sharp);
         Node3D_SetChanged(p + 0x1600, 0);
         SHADOW(0x1600)->show(p[0x3AC]);
         Screen_AttachNode(p + 0x17D0, ModelSet_GetShadowLayer(*(u8 **)(p + 0x40)));
         if (OPEN_HAND(right)) {
-            SHADOW(0x17D0)->setModel(0x6A1, 0x400052D4);
+            SHADOW(0x17D0)->setModel(FILE_PWM_mdl_main_Common, 0x400052D4);
         } else {
-            SHADOW(0x17D0)->setModel(0x6A1, 0x40006514);
+            SHADOW(0x17D0)->setModel(FILE_PWM_mdl_main_Common, 0x40006514);
         }
         Shadow_SetProjected(p + 0x17D0, sharp);
         Node3D_SetChanged(p + 0x17D0, 0);
         SHADOW(0x17D0)->show(p[0x3AC]);
         Screen_AttachNode(p + 0x19A0, ModelSet_GetShadowLayer(*(u8 **)(p + 0x40)));
         if (OPEN_HAND(left)) {
-            SHADOW(0x19A0)->setModel(0x6A1, 0x40005BF4);
+            SHADOW(0x19A0)->setModel(FILE_PWM_mdl_main_Common, 0x40005BF4);
         } else {
-            SHADOW(0x19A0)->setModel(0x6A1, 0x40006ED4);
+            SHADOW(0x19A0)->setModel(FILE_PWM_mdl_main_Common, 0x40006ED4);
         }
         Shadow_SetProjected(p + 0x19A0, sharp);
         Node3D_SetChanged(p + 0x19A0, 0);
@@ -2742,8 +2743,8 @@ extern "C" void Model_BuildPieces(u8 *self)
         PieceModel_Init(self + 0x13D0, ModelSet_GetBodyLayer(owner), *(s32 *)(entry + 0xC), 14, *(s32 *)(owner + 0x1984), self + 0x44);
         ((Obj1630C4Item *)(self + 0x13D0))->SetVisible(0);
     }
-    PieceSlot_SetPicture(self + 0x8C, 0x6A1, 0x4000D800);
-    PieceSlot_SetPalette(self + 0x9C, 0x6A1, 0x4000D824);
+    PieceSlot_SetPicture(self + 0x8C, FILE_PWM_mdl_main_Common, 0x4000D800);
+    PieceSlot_SetPalette(self + 0x9C, FILE_PWM_mdl_main_Common, 0x4000D824);
     Model_ShowBody(self, 1);
     if (*(s32 *)(self + 0x50) != 6) {
         Look_SetHeadgear(self + 0x44, 6);
@@ -2991,8 +2992,8 @@ static inline DrawStyle *shinyStyle(void) {
     if (!style) {
         return 0;
     }
-    void *texture = FileData_LoadTexture(0x6A1, 0x4002D7A0);
-    void *palette = FileData_LoadPalette(0x6A1, 0x4002D7C4);
+    void *texture = FileData_LoadTexture(FILE_PWM_mdl_main_Common, 0x4002D7A0);
+    void *palette = FileData_LoadPalette(FILE_PWM_mdl_main_Common, 0x4002D7C4);
     AdditiveShader_SetTexture(style, texture);
     AdditiveShader_SetPalette(style, palette);
     return style;

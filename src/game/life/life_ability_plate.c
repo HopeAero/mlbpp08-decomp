@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -446,8 +447,9 @@ void LifeAbilityPlate_ShowSpecial(u8 *self, u32 kind, u32 team, u8 b, s32 c) {
         *(void **)(self + 0xcac) = SeasonChangeGauge_New(self, 2);
         ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(self + 0xcac), 0);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(self + 0xcac),
-            (f32)SeasonLayout_GetMarkerWidthByPair(0xf7c, markPlace), (f32)SeasonLayout_GetMarkerHeightByPair(0xf7c, markPlace));
-        SeasonGauge_SetWidthByPictures(*(void **)(self + 0xcac), 0xf7c, markPicture);
+            (f32)SeasonLayout_GetMarkerWidthByPair(FILE_mylife_ability_ability, markPlace),
+                (f32)SeasonLayout_GetMarkerHeightByPair(FILE_mylife_ability_ability, markPlace));
+        SeasonGauge_SetWidthByPictures(*(void **)(self + 0xcac), FILE_mylife_ability_ability, markPicture);
         ((void (*)(void *, f32))SeasonGauge_SetValue)(*(void **)(self + 0xcac), 0.0f);
         self[0xcb2] = 1;
     }
@@ -487,7 +489,7 @@ extern "C" void LifeAbilityPlate_ShowPitch(Skill4CE938 *self, u8 kind, u8 a, s32
         Screen_AttachNode(&self->back, (void *)self->iconStyle);
         ((void (*)(void *, s32))Pane_SetRoot)(&self->back, 0);
         Picture_SetAutoPos(&self->back, 0);
-        Picture_Load(&self->back, 0xf7c, backPicture);
+        Picture_Load(&self->back, FILE_mylife_ability_ability, backPicture);
         Screen_AttachNode(&self->rankMark, (void *)self->iconStyle);
         ((void (*)(void *, s32))Pane_SetRoot)(&self->rankMark, 0);
         Screen_AttachNode(&self->levelMark, (void *)self->iconStyle);
@@ -501,11 +503,11 @@ extern "C" void LifeAbilityPlate_ShowPitch(Skill4CE938 *self, u8 kind, u8 a, s32
         Picture_SetAutoPos(&self->name, 0);
         self->hasName = 1;
     }
-    Picture_Load(&self->name, 0xf7c, skillPicture[ kind ]);
+    Picture_Load(&self->name, FILE_mylife_ability_ability, skillPicture[ kind ]);
     if (kind == 0 || b == 0) {
         self->rankMark.show(0);
         self->levelMark.show(0);
-        self->layout = (s32)FileData_LoadPalette(0x7bf, lineLayout);
+        self->layout = (s32)FileData_LoadPalette(FILE_env_special_ability, lineLayout);
         self->layouts = &self->layout;
         self->layoutCount = 1;
         Picture_SetPalettes(&self->back, &self->layoutCount);
@@ -513,11 +515,11 @@ extern "C" void LifeAbilityPlate_ShowPitch(Skill4CE938 *self, u8 kind, u8 a, s32
     } else {
         Vec4CE938 v0;
         Vec4CE938 v1;
-        Picture_Load(&self->rankMark, 0xf7c, rankPicture[ (u8)b ]);
-        SeasonLayout_GetPicturePosition(&v0, 0xf7c, rankPlace);
+        Picture_Load(&self->rankMark, FILE_mylife_ability_ability, rankPicture[ (u8)b ]);
+        SeasonLayout_GetPicturePosition(&v0, FILE_mylife_ability_ability, rankPlace);
         ((void (*)(void *, void *))Pane_SetPos)(&self->rankMark, &v0);
-        Picture_Load(&self->levelMark, 0xf7c, levelPicture[a - 1]);
-        SeasonLayout_GetPicturePosition(&v1, 0xf7c, levelPlace);
+        Picture_Load(&self->levelMark, FILE_mylife_ability_ability, levelPicture[a - 1]);
+        SeasonLayout_GetPicturePosition(&v1, FILE_mylife_ability_ability, levelPlace);
         ((void (*)(void *, void *))Pane_SetPos)(&self->levelMark, &v1);
         self->rankMark.show(1);
         self->levelMark.show(1);
@@ -526,8 +528,9 @@ extern "C" void LifeAbilityPlate_ShowPitch(Skill4CE938 *self, u8 kind, u8 a, s32
         self->mark = SeasonChangeGauge_New(self, 2);
         ((void (*)(void *, s32))Pane_SetRoot)(self->mark, 0);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(self->mark,
-            (f32)SeasonLayout_GetMarkerWidthByPair(0xf7c, markPlace), (f32)SeasonLayout_GetMarkerHeightByPair(0xf7c, markPlace));
-        SeasonGauge_SetWidthByPictures(self->mark, 0xf7c, markPicture);
+            (f32)SeasonLayout_GetMarkerWidthByPair(FILE_mylife_ability_ability, markPlace),
+                (f32)SeasonLayout_GetMarkerHeightByPair(FILE_mylife_ability_ability, markPlace));
+        SeasonGauge_SetWidthByPictures(self->mark, FILE_mylife_ability_ability, markPicture);
         ((void (*)(void *, f32))SeasonGauge_SetValue)(self->mark, 0.0f);
         self->hasMark = 1;
     }

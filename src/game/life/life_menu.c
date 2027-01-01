@@ -1,5 +1,6 @@
 /* Functions from 0x00433024 to 0x00437210 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -299,7 +300,10 @@ extern void SeasonScreen_Build(void *);
 extern "C" void LifeDayPlan_SetPlan(void *, Info433320);
 extern "C" void LifeNoticeList_SetNotice(void *, Entry433320);
 const s32 lbl_1_rodata_2A770[20] = {
-    31, 1607, 1671, 3037, 4150, 4242, 4243, 4245, 4170, 4246, 4190, 4244, 4250, 4327, 3994, 4372, 0, 0, 0, 0
+    FILE_env_common, FILE_env_menu_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_team_logo_aaa,
+    FILE_mylife_main, FILE_mylife_maininfo, FILE_mylife_common_week, FILE_mylife_common_number,
+    FILE_mylife_common_vit_bar, FILE_mylife_chara_win, FILE_mylife_subinfo, FILE_mylife_main_icon,
+    FILE_mylife_mini_schedule, FILE_mylife_pawa_code, FILE_mylife_icon_select, 0, 0, 0, 0
 };
 
 /* Builds the main menu of MLB Life, with the data of the player. */
@@ -330,7 +334,7 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
             params[11] = Season_GetWeekday(Season_GetCalendar());
             LifePlayerBox_SetValues(LifePlayerBoxHolder_Get(arg0 + 0x2BAC), params);
         }
-        pos = Layout_GetPlace(0x1092, 0x40000030);
+        pos = Layout_GetPlace(FILE_mylife_main, 0x40000030);
         Pane_SetPosXY(LifePlayerBoxHolder_Get(arg0 + 0x2BAC), pos[0], pos[1]);
 
         if (PackedPlayer_GetMainPosition((void *)(PlayerTable_GetById(Life_GetPlayerId()))) == 1) {
@@ -379,7 +383,7 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
             }
         }
         ((Widget433320 *)LifeMenu_GetStatsPanel(arg0 + 0x2BB0))->vf10(1);
-        pos = Layout_GetPlace(0x1092, 0x40000034);
+        pos = Layout_GetPlace(FILE_mylife_main, 0x40000034);
         Pane_SetPosXY(LifeMenu_GetStatsPanel(arg0 + 0x2BB0), pos[0], pos[1]);
     }
 
@@ -484,11 +488,11 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
     info.flag = !Roster_IsPlayerInMajors(Life_GetPlayerId());
     info.unk18 = LifeDayPlan_GetCityPicture(Travel_GetPlace());
     LifeDayPlan_SetPlan(LifeDayPlanHolder_Get(arg0 + 0x2BB8), info);
-    pos = Layout_GetPlace(0x1092, 0x40000050);
+    pos = Layout_GetPlace(FILE_mylife_main, 0x40000050);
     Pane_SetPosXY(LifeDayPlanHolder_Get(arg0 + 0x2BB8), pos[0], pos[1]);
 
     LifeCommandBarHolder_Set(arg0 + 0x2BA8, LifeCommandBar_New((void *)Screen_GetLayer(arg0, 13), arg0));
-    pos = Layout_GetPlace(0x1092, 0x4000003C);
+    pos = Layout_GetPlace(FILE_mylife_main, 0x4000003C);
     Pane_SetRoot(LifeCommandBarHolder_Get(arg0 + 0x2BA8), 0);
     Pane_SetPosXY(LifeCommandBarHolder_Get(arg0 + 0x2BA8), pos[0], pos[1]);
     s32 mode = fn_1_62B6A4()->v08(-1);
@@ -542,12 +546,12 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
     LifeCommandBar_PlaceMark(LifeCommandBarHolder_Get(arg0 + 0x2BA8));
 
     LifeBackdropHolder_Set(arg0 + 0x2BB4, LifeBackdrop_New((void *)Screen_GetLayer(arg0, 8), (void *)LifeMenu_GetBackdrop()));
-    pos = Layout_GetPlace(0x1092, 0x40000038);
+    pos = Layout_GetPlace(FILE_mylife_main, 0x40000038);
     Pane_SetPosXY(LifeBackdropHolder_Get(arg0 + 0x2BB4), pos[0], pos[1]);
 
     s32 current = ((VObj434248 *)Season_GetMode())->vf28();
     LifeNoticeListHolder_Set(arg0 + 0x2BC0, LifeNoticeList_New((void *)Screen_GetLayer(arg0, 8)));
-    pos = Layout_GetPlace(0x1092, 0x40000048);
+    pos = Layout_GetPlace(FILE_mylife_main, 0x40000048);
     Pane_SetPosXY(LifeNoticeListHolder_Get(arg0 + 0x2BC0), pos[0], pos[1]);
 
     s32 state2[3];
@@ -606,7 +610,7 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
     LifeChoiceListHolder_Set(arg0 + 0x2CCC, LifeChoiceList_New(arg0 + 0x2BD0, arg0, 11));
     ((Widget433320 *)(arg0 + 0x2BD0))->vf10(0);
     SlideGroup_Add(arg0 + 0x2CB0, arg0 + 0x2BD0);
-    pos = Layout_GetPlace(0x1092, 0x40000044);
+    pos = Layout_GetPlace(FILE_mylife_main, 0x40000044);
     Pane_SetPosXY(LifeChoiceListHolder_Get(arg0 + 0x2CCC), pos[0], pos[1]);
     YesNoWindowHolder_Set(arg0 + 0x2BBC, YesNoWindow_Add((void *)Screen_GetLayer(arg0, 13), 1, 5, 0, 0));
     fn_1_4C488(YesNoWindowHolder_Get(arg0 + 0x2BBC), 0);

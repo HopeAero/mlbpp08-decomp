@@ -398,10 +398,10 @@ extern "C" s32 StretchBar_Init(u8 *arg0) {
 
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
-void StretchBar_LoadPictures(void *arg0, s32 arg1, u32 arg2, u32 arg3, u32 arg4) {
-    void *a = Picture_ResolveData(arg1, arg2);
-    void *b = Picture_ResolveData(arg1, arg3);
-    void *c = Picture_ResolveData(arg1, arg4);
+void StretchBar_LoadPictures(void *arg0, s32 file, u32 arg2, u32 arg3, u32 arg4) {
+    void *a = Picture_ResolveData(file, arg2);
+    void *b = Picture_ResolveData(file, arg3);
+    void *c = Picture_ResolveData(file, arg4);
     StretchBar_SetPictures(arg0, a, b, c);
 }
 
@@ -459,8 +459,8 @@ void StretchBar_SetPictures(void *arg0, void *arg1, void *arg2, void *arg3) {
 
 #pragma use_lmw_stmw reset
 
-void StretchBar_SetPalette(u8 *arg0, s32 arg1, u32 arg2) {
-    *(void **)(arg0 + 0x13C) = FileData_LoadPalette(arg1, arg2);
+void StretchBar_SetPalette(u8 *arg0, s32 file, u32 offset) {
+    *(void **)(arg0 + 0x13C) = FileData_LoadPalette(file, offset);
     *(s32 *)(arg0 + 0x130) = 1;
     *(void **)(arg0 + 0x134) = arg0 + 0x13C;
 }

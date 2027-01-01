@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -266,39 +267,39 @@ extern "C" void Pitch_CreateModels(Ball_263084 *self) {
     Pitch_RedrawStrikeZoneFrame((u8 *)self);
     self->shadow2 = newModel_263084();
     Screen_AttachNode(self->shadow2, self->node);
-    SceneObject_SetShape(self->shadow2, 0xC, 0x40012500);
+    SceneObject_SetShape(self->shadow2, FILE_model_game, 0x40012500);
     AtBatScene_PlaceModel(self, self->shadow2, 0.0f, 10.26739f, -10.909102f);
     ModelNode_SetRenderState(self->shadow2, look);
     self->flash = newModel_263084();
     Screen_AttachNode(self->flash, self->node);
-    SceneObject_SetShape(self->flash, 0xC, 0x40008560);
+    SceneObject_SetShape(self->flash, FILE_model_game, 0x40008560);
     AtBatScene_ScaleModel(self, self->flash, 0.5139f);
     ModelNode_SetRenderState(self->flash, look);
     self->flash->show(0);
     self->ring = newModel_263084();
     Screen_AttachNode(self->ring, self->node);
-    SceneObject_SetShape(self->ring, 0xC, 0x40008840);
+    SceneObject_SetShape(self->ring, FILE_model_game, 0x40008840);
     ModelNode_SetRenderState(self->ring, look);
     self->ring->show(0);
     self->ring2 = newModel_263084();
     Screen_AttachNode(self->ring2, self->node);
-    SceneObject_SetShape(self->ring2, 0xC, 0x40007DC8);
+    SceneObject_SetShape(self->ring2, FILE_model_game, 0x40007DC8);
     ModelNode_SetRenderState(self->ring2, look);
     self->ring2->show(0);
     self->shadow = newModel_263084();
     Screen_AttachNode(self->shadow, self->node);
-    SceneObject_SetShape(self->shadow, 0xC, 0x4000EAC0);
+    SceneObject_SetShape(self->shadow, FILE_model_game, 0x4000EAC0);
     Node_SetColor(self->shadow, Math_SetFourFloats(Temp_263084().v, 1.0f, 1.0f, 1.0f, 1.0f));
     AtBatScene_PlaceModel(self, self->shadow, 0.0f, 10.26739f, -10.909102f);
     ModelNode_SetRenderState(self->shadow, look);
     self->smoke = newModel_263084();
     Screen_AttachNode(self->smoke, self->node);
-    SceneObject_SetShape(self->smoke, 0xC, 0x4000B400);
+    SceneObject_SetShape(self->smoke, FILE_model_game, 0x4000B400);
     ModelNode_SetRenderState(self->smoke, look);
     self->smoke->show(0);
     self->wave = newModel_263084();
     Screen_AttachNode(self->wave, self->node);
-    SceneObject_SetShape(self->wave, 0xC, 0x4000BA70);
+    SceneObject_SetShape(self->wave, FILE_model_game, 0x4000BA70);
     ModelNode_SetRenderState(self->wave, look);
     self->wave->show(0);
     if (look) {
@@ -310,7 +311,7 @@ extern "C" void Pitch_CreateModels(Ball_263084 *self) {
     RenderState_SetBlend(ballLook, 1);
     self->ball = newModel_263084();
     Screen_AttachNode(self->ball, self->node);
-    SceneObject_SetShape(self->ball, 0xC, 0x400095C0);
+    SceneObject_SetShape(self->ball, FILE_model_game, 0x400095C0);
     AtBatScene_PlaceModel(self, self->ball, 0.0f, 10.26739f, -10.909102f);
     ModelNode_SetRenderState(self->ball, ballLook);
     self->ball->show(0);
@@ -364,13 +365,13 @@ void Bat_RefreshCursor(void *arg0) {
 
 /* Gives the batter the cursor of a normal swing. */
 void Bat_SetContactCursor(void *arg0) {
-    SceneObject_SetShape(*(void **)((u8 *)arg0 + 0xC8), 0xC, 0x4000EAC0);
+    SceneObject_SetShape(*(void **)((u8 *)arg0 + 0xC8), FILE_model_game, 0x4000EAC0);
     Bat_SetCursorSize((u8 *)arg0, *(f32 *)(gAtBat + 0x37660) / 2.5f);
 }
 
 /* Gives the batter the cursor of a power swing. */
 void Bat_SetPowerCursor(void *arg0) {
-    SceneObject_SetShape(*(void **)((u8 *)arg0 + 0xC8), 0xC, 0x40010A20);
+    SceneObject_SetShape(*(void **)((u8 *)arg0 + 0xC8), FILE_model_game, 0x40010A20);
     Bat_SetCursorSize((u8 *)arg0, *(f32 *)(gAtBat + 0x37664) / 2.5f);
 }
 
@@ -499,16 +500,16 @@ extern "C" void Pitch_InitArrivalMark(Ball_263084 *self) {
     Math_CopyQuat((f32 *)&self->turnBefore, (f32 *)&self->turn);
     if (MATCH_263084->options->option->bigBall) {
         if ((u32)(GAME_263084->mode - 1) <= 1) {
-            SceneObject_SetShape(ball, 0xC, 0x40007320);
+            SceneObject_SetShape(ball, FILE_model_game, 0x40007320);
             RenderState_SetCulling((void *)ModelNode_GetRenderState(ball), 0);
             AtBatScene_ScaleModel(self, ball, 1.15f);
         } else {
-            SceneObject_SetShape(ball, 0xC, 0x40007A20);
+            SceneObject_SetShape(ball, FILE_model_game, 0x40007A20);
             RenderState_SetCulling((void *)ModelNode_GetRenderState(ball), 0);
             AtBatScene_ScaleModel(self, ball, 0.85f);
         }
     } else {
-        SceneObject_SetShape(ball, 0xC, 0x400095C0);
+        SceneObject_SetShape(ball, FILE_model_game, 0x400095C0);
         RenderState_SetCulling((void *)ModelNode_GetRenderState(ball), 1);
         AtBatScene_ScaleModel(self, ball, 0.37129274f);
     }
@@ -561,15 +562,15 @@ extern "C" void Pitch_MoveArrivalMark(Ball_263084 *self) {
     if (option->bigBall) {
         if ((u32)(GAME_263084->mode - 1) <= 1) {
             if ((u32)Engine_GetFrameCount() & 2) {
-                SceneObject_SetShape(ball, 0xC, 0x40007320);
+                SceneObject_SetShape(ball, FILE_model_game, 0x40007320);
             } else {
-                SceneObject_SetShape(ball, 0xC, 0x40006FC0);
+                SceneObject_SetShape(ball, FILE_model_game, 0x40006FC0);
             }
         } else {
             if ((u32)Engine_GetFrameCount() & 2) {
-                SceneObject_SetShape(ball, 0xC, 0x40007A20);
+                SceneObject_SetShape(ball, FILE_model_game, 0x40007A20);
             } else {
-                SceneObject_SetShape(ball, 0xC, 0x40007680);
+                SceneObject_SetShape(ball, FILE_model_game, 0x40007680);
             }
         }
     } else {

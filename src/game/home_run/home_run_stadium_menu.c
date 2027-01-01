@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/home_run/types.h"
@@ -136,11 +137,11 @@ extern void Roster_SetFreeAgentTable(void *, s32);
 #pragma cplusplus on
 extern "C" void GameData_ConnectTables(void) {
     s32 (&slots)[8] = (s32 (&)[8])lbl_1_bss_13428;
-    slots[0] = gGameData + FileData_GetOffset(0x609, 0x40000020);
-    slots[2] = gGameData + FileData_GetOffset(0x609, 0x40037DE0);
-    slots[3] = gGameData + FileData_GetOffset(0x609, 0x400416A0);
-    slots[5] = gGameData + FileData_GetOffset(0x609, 0x40041060);
-    slots[6] = gGameData + FileData_GetOffset(0x609, 0x40040760);
+    slots[0] = gGameData + FileData_GetOffset(FILE_game_data, 0x40000020);
+    slots[2] = gGameData + FileData_GetOffset(FILE_game_data, 0x40037DE0);
+    slots[3] = gGameData + FileData_GetOffset(FILE_game_data, 0x400416A0);
+    slots[5] = gGameData + FileData_GetOffset(FILE_game_data, 0x40041060);
+    slots[6] = gGameData + FileData_GetOffset(FILE_game_data, 0x40040760);
     PlayerTable_SetMainTable((void *)slots[0], 0xB0, 0);
     PlayerTable_SetRecordsFrom5001((u32)((void *)slots[1]));
     PlayerTable_SetRecordsFrom5321((u32)((void *)slots[2]));

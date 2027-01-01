@@ -1,5 +1,6 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "engine/sound/sound.h"
@@ -81,11 +82,14 @@ extern void *LifeProfileFrameHolder_Destroy(void *, int);
 extern void LifeCareerSheetMenu_Destroy(void*, int);
 extern s32 Screen_GetLayer(void *, s32);
 /* The two layout files of the screen at 0x438748, the files it loads, and the ids of its items in them. */
-void *lbl_1_data_136300[1] = { (void *)0x1052 };
-void *lbl_1_data_136304 = (void *)0x1053;
+void *lbl_1_data_136300[1] = { (void *)FILE_mylife_mydata_menu };
+void *lbl_1_data_136304 = (void *)FILE_mylife_mydata_profile;
 void *lbl_1_data_136308[14] = {
-    (void *)0x1F, (void *)0x647, (void *)0x1052, (void *)0x1053, (void *)0x1054, (void *)0x1055, (void *)0xF95,
-    (void *)0x687, (void *)0xBDD, (void *)0x104E, (void *)0x105E, (void *)0x104A, (void *)0xD5A, 0
+    (void *)FILE_env_common, (void *)FILE_env_menu_common, (void *)FILE_mylife_mydata_menu,
+    (void *)FILE_mylife_mydata_profile, (void *)FILE_mylife_mydata_profile_cell,
+    (void *)FILE_mylife_mydata_profile_list, (void *)FILE_mylife_com_profile, (void *)FILE_env_team_logo,
+    (void *)FILE_env_team_logo_bg, (void *)FILE_env_shop_parts_form, (void *)FILE_mylife_chara_win,
+    (void *)FILE_mylife_common_number, (void *)FILE_ShopItem_EE, 0
 };
 void *lbl_1_data_136340 = (void *)0x400002B0;
 void *lbl_1_data_136348[4] = { (void *)0x40000400, (void *)0x40000490, (void *)0x40000448, (void *)0x400004D8 };

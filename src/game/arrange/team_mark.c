@@ -1,5 +1,6 @@
 /* Functions from 0x00048DB4 to 0x00050F38 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -153,11 +154,11 @@ extern "C" void TeamMark_Build(u8 *arg0) {
         Ids2 ids = lbl_1_rodata_3008;
         Screen_AttachNode((u8 *)self + 0xE0, (u8 *)self);
         Pane_SetRoot((u8 *)self + 0xE0, 0);
-        Picture_Load((u8 *)self + 0xE0, 0xBDD, ids.v[TeamMark_GetBackground((u8 *)self)]);
+        Picture_Load((u8 *)self + 0xE0, FILE_env_team_logo_bg, ids.v[TeamMark_GetBackground((u8 *)self)]);
     } else if (self->unk1E8 != 0) {
         Screen_AttachNode((u8 *)self + 0xE0, (u8 *)self);
         Pane_SetRoot((u8 *)self + 0xE0, 0);
-        Picture_Load((u8 *)self + 0xE0, 0xBDD, 0x40004748);
+        Picture_Load((u8 *)self + 0xE0, FILE_env_team_logo_bg, 0x40004748);
         ((VObj4B584 *)((u8 *)self + 0xE0))->v10(0);
     }
     Screen_AttachNode((u8 *)self + 0x1F0, (u8 *)self);
@@ -170,7 +171,7 @@ extern "C" void TeamMark_Build(u8 *arg0) {
     Math_ClearVec4(v);
     if (self->unkDC != -1) {
         Ids2 ids2 = lbl_1_rodata_3010;
-        Layout_LoadPoint(v, 0x219, ids2.v[TeamMark_GetBackground((u8 *)self)]);
+        Layout_LoadPoint(v, FILE_env_arrange_teamflag, ids2.v[TeamMark_GetBackground((u8 *)self)]);
         Pane_SetPos((u8 *)self + 0x1F0, v);
         TeamMark_ShowEmpty((u8 *)self, 0);
     }
@@ -196,7 +197,7 @@ void TeamMark_BuildMark(u8 *arg0) {
     Math_ClearVec4(v);
     Screen_AttachNode((u8 *)self + 0x3E0, (u8 *)self + 0x1F0);
     Pane_SetRoot((u8 *)self + 0x3E0, 0);
-    Layout_LoadPoint(v, 0x219, 0x4001737C);
+    Layout_LoadPoint(v, FILE_env_arrange_teamflag, 0x4001737C);
     Pane_SetPos((u8 *)self + 0x3E0, v);
     Picture_SetAutoPos((u8 *)self + 0x3E0, 0);
     self->unk4E0 = 1;
@@ -212,7 +213,7 @@ void TeamMark_BuildInitial(u8 *arg0) {
     p = TeamInitial_CreateIn((u8 *)self + 0x1F0, 0);
     self->unk4EC = p;
     Pane_SetRoot(p, 0);
-    Layout_LoadPoint(v, 0x219, 0x40017374);
+    Layout_LoadPoint(v, FILE_env_arrange_teamflag, 0x40017374);
     Pane_SetPos(self->unk4EC, v);
 }
 
@@ -229,7 +230,7 @@ void TeamMark_BuildLogo(u8 *arg0) {
     }
     Pane_SetRoot(self->unk4FC, 0);
     TeamLogo_SetKind(self->unk4FC, 0);
-    Layout_LoadPoint(v, 0x219, 0x40017380);
+    Layout_LoadPoint(v, FILE_env_arrange_teamflag, 0x40017380);
     Pane_SetPos(self->unk4FC, v);
 }
 
@@ -242,8 +243,8 @@ void TeamMark_BuildStateMark(u8 *arg0) {
     self->unk3D4 = (u8 *)self + 0x3D8;
     Screen_AttachNode((u8 *)self + 0x2D0, (u8 *)self + 0x1F0);
     Pane_SetRoot((u8 *)self + 0x2D0, 0);
-    Picture_Load((u8 *)self + 0x2D0, 0x219, 0x400169D8);
-    Layout_LoadPoint(v, 0x219, 0x40017378);
+    Picture_Load((u8 *)self + 0x2D0, FILE_env_arrange_teamflag, 0x400169D8);
+    Layout_LoadPoint(v, FILE_env_arrange_teamflag, 0x40017378);
     Pane_SetPos((u8 *)self + 0x2D0, v);
     Picture_SetPalettes((u8 *)self + 0x2D0, (u8 *)self + 0x3D0);
 }
@@ -261,7 +262,7 @@ void TeamMark_BuildNumber(u8 *arg0) {
     self->unk4F0 = p;
     Pane_SetRoot(p, 0);
     NumberText_SetAlign(self->unk4F0, 1);
-    Layout_LoadPoint(v, 0x219, 0x40017370);
+    Layout_LoadPoint(v, FILE_env_arrange_teamflag, 0x40017370);
     Pane_SetPos(self->unk4F0, v);
     NumberText_SetColor(self->unk4F0, 3);
 }
@@ -278,7 +279,7 @@ void TeamMark_SetState(TeamMark *self, u32 arg1) {
     }
     self->unk1E0 = arg1;
     ids = lbl_1_rodata_3020;
-    self->unk3D8 = (s32)FileData_LoadPalette(0x219, ids.v[TeamMark_GetState(self)]);
+    self->unk3D8 = (s32)FileData_LoadPalette(FILE_env_arrange_teamflag, ids.v[TeamMark_GetState(self)]);
 }
 #pragma opt_common_subs reset
 
@@ -337,7 +338,7 @@ void TeamMark_SetMark(void *arg0, u32 arg1) {
     if (arg1 <= 0x25) {
         ((TeamMark *)arg0)->unk4F4 = arg1;
         ids = lbl_1_rodata_3030;
-        Picture_Load((u8 *)arg0 + 0x3E0, 0x219, ids.v[arg1]);
+        Picture_Load((u8 *)arg0 + 0x3E0, FILE_env_arrange_teamflag, ids.v[arg1]);
         Picture_SetPalettes((u8 *)arg0 + 0x3E0, (u8 *)arg0 + 0x4E0);
         TeamMark_SetMode(arg0, 0);
     }
@@ -391,7 +392,7 @@ extern "C" void TeamMark_SetColor(void *a, s32 b) {
         s32 t37[4] = {0x40016900, 0x40016900, 0x40016900, 0x40016900};
         s32 *list[38] = {t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17, t18, t19, t20, t21, t22, t23, t24, t25, t26, t27, t28, t29, t30, t31, t32, t33, t34, t35, t36, t37};
         ((void (*)(void *, void *))Picture_SetPalettes)(p + 0x3E0, p + 0x4E0);
-        *(s32 *)(p + 0x4E8) = (s32)FileData_LoadPalette(0x219, list[*(s32 *)(p + 0x4F4)][*(s32 *)(p + 0x4F8)]);
+        *(s32 *)(p + 0x4E8) = (s32)FileData_LoadPalette(FILE_env_arrange_teamflag, list[*(s32 *)(p + 0x4F4)][*(s32 *)(p + 0x4F8)]);
     }
 }
 #pragma use_lmw_stmw reset
@@ -922,21 +923,21 @@ void TeamNameMenu_BuildParts(u8 *p) {
     C4B1F0 *o;
 
     Math_ClearVec4((f32 *)&v);
-    Layout_LoadPoint((f32 *)&v, 0x947, 0x40000070);
+    Layout_LoadPoint((f32 *)&v, FILE_env_arrange_team_name, 0x40000070);
     o = (C4B1F0 *)(Screen_CreatePanel)((Screen_GetLayer)(p, 5), 0);
     *(C4B1F0 **)(p + 0x2b54) = o;
     Pane_SetRoot(o, 0);
     (*(C4B1F0 **)(p + 0x2b54))->m13(F(0x20), F(0x24));
     Pane_SetPosXY(*(C4B1F0 **)(p + 0x2b54), v.x, v.y);
-    Layout_LoadPoint((f32 *)&v, 0x947, 0x40000074);
+    Layout_LoadPoint((f32 *)&v, FILE_env_arrange_team_name, 0x40000074);
     o = (C4B1F0 *)(Screen_CreatePanel)((Screen_GetLayer)(p, 5), 0);
     *(C4B1F0 **)(p + 0x2b58) = o;
     Pane_SetRoot(o, 0);
     (*(C4B1F0 **)(p + 0x2b58))->m13(F(0x28), F(0x2c));
     Pane_SetPosXY(*(C4B1F0 **)(p + 0x2b58), v.x, v.y);
     Panel_SetPalette(*(C4B1F0 **)(p + 0x2b58), 3);
-    Screen_AddPictureGroup(p, 0x947, 0x40000790, 0xc);
-    Layout_LoadPoint((f32 *)&v, 0x947, 0x40000080);
+    Screen_AddPictureGroup(p, FILE_env_arrange_team_name, 0x40000790, 0xc);
+    Layout_LoadPoint((f32 *)&v, FILE_env_arrange_team_name, 0x40000080);
     o = (C4B1F0 *)((s32 (*)(void *, s32, s32))TeamPanel_CreateIn)((Screen_GetLayer)(p, 0xc), 0, 0);
     *(C4B1F0 **)(p + 0x2bcc) = o;
     Pane_SetRoot(o, 0);
@@ -972,12 +973,12 @@ extern "C" void TeamNameMenu_BuildButtons(u8 *arg0) {
     Screen_GetLayer(arg0, 0xC);
     tbl = lbl_1_rodata_3368;
     for (i = 0; i < 4; i++) {
-        ((V4B470 *)(arg0 + 0x2BD0))->vf10(Picture_AddFromFile((s32)Screen_GetLayer(arg0, 0xB), 0x947, tbl.a[i], 0));
+        ((V4B470 *)(arg0 + 0x2BD0))->vf10(Picture_AddFromFile((s32)Screen_GetLayer(arg0, 0xB), FILE_env_arrange_team_name, tbl.a[i], 0));
     }
     ListCursor_InitLine(arg0 + 0x2B5C, 4, 0, 0);
     Screen_AttachNode(arg0 + 0x2BF0, Screen_GetLayer(arg0, 0xB));
     Pane_SetRoot(arg0 + 0x2BF0, 0);
-    Picture_Load(arg0 + 0x2BF0, 0x947, 0x40000548);
+    Picture_Load(arg0 + 0x2BF0, FILE_env_arrange_team_name, 0x40000548);
     ((V4B470 *)(arg0 + 0x2BF0))->vf10((void *)1);
 }
 #pragma cplusplus reset
@@ -1057,8 +1058,9 @@ extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void *);
 const u32 lbl_1_rodata_3328[16] = {
-    31, 1671, 3037, 515, 2363, 537, 2375, 0, 0x43e90000, 0x42400000, 0x43ae0000, 0x42fa0000, 0x42be0000, 0x41d80000,
-    0, 0x3f800000
+    FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_keyboard, FILE_env_arrange_original_common,
+    FILE_env_arrange_teamflag, FILE_env_arrange_team_name, 0, 0x43e90000, 0x42400000, 0x43ae0000, 0x42fa0000,
+    0x42be0000, 0x41d80000, 0, 0x3f800000
 };
 const Tbl3368 lbl_1_rodata_3368 = { { 0x400007cc, 0x4000085c, 0x40000814, 0x40000500 } };
 void * lbl_1_data_4920[62] = {

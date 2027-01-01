@@ -1,5 +1,6 @@
 /* Functions from 0x00251F60 to 0x002579D0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/menu/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -171,18 +172,18 @@ extern "C" void PinchHitterMenu_BuildParts(void *arg0) {
     f32 b[4] __attribute__((aligned(16)));
     OffenseSubMenu_BuildParts(arg0);
     Math_ClearVec4(a);
-    Layout_LoadPoint(a, 0x6D8, tbl[0]);
+    Layout_LoadPoint(a, FILE_env_time_offense, tbl[0]);
     *(void **)(self + 0x3548) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
     Pane_SetRoot(*(void **)(self + 0x3548), 0);
     ((VObj252274 *)*(void **)(self + 0x3548))->v3C(499.0f, 68.0f);
     Pane_SetPosXY(*(void **)(self + 0x3548), a[0], a[1]);
     Math_ClearVec4(b);
-    Layout_LoadPoint(b, 0x6D8, tbl[1]);
+    Layout_LoadPoint(b, FILE_env_time_offense, tbl[1]);
     *(void **)(self + 0x354C) = OffenseRow_New((void *)Screen_GetLayer(arg0, 0xC), arg0);
     Pane_SetRoot(*(void **)(self + 0x354C), 0);
     Pane_SetPosXY(*(void **)(self + 0x354C), b[0], b[1]);
-    Screen_AddPicture(arg0, 0x6D8, tbl[2], 0xC);
-    Screen_AddPicture(arg0, 0x6D8, tbl[3], 0xC);
+    Screen_AddPicture(arg0, FILE_env_time_offense, tbl[2], 0xC);
+    Screen_AddPicture(arg0, FILE_env_time_offense, tbl[3], 0xC);
 }
 
 #pragma cplusplus on
@@ -203,11 +204,11 @@ extern "C" void PinchHitterMenu_BuildTopButtons(void *arg0) {
     Math_ClearVec4(pos[4]);
     Math_ClearVec4(pos[5]);
     if (((*(u32 *)Match_GetRules() >> 6) & 1) == 0) {
-        Layout_LoadPoint(pos[0], 0x6D8, 0x40000150);
-        Layout_LoadPoint(pos[1], 0x6D8, 0x40000154);
-        Layout_LoadPoint(pos[2], 0x6D8, 0x40000158);
-        Layout_LoadPoint(pos[3], 0x6D8, 0x4000015C);
-        Layout_LoadPoint(pos[5], 0x6D8, 0x40000160);
+        Layout_LoadPoint(pos[0], FILE_env_time_offense, 0x40000150);
+        Layout_LoadPoint(pos[1], FILE_env_time_offense, 0x40000154);
+        Layout_LoadPoint(pos[2], FILE_env_time_offense, 0x40000158);
+        Layout_LoadPoint(pos[3], FILE_env_time_offense, 0x4000015C);
+        Layout_LoadPoint(pos[5], FILE_env_time_offense, 0x40000160);
         ids[0] = 6;
         ids[1] = 4;
         ids[2] = 7;
@@ -215,12 +216,12 @@ extern "C" void PinchHitterMenu_BuildTopButtons(void *arg0) {
         ids[4] = 0x14;
         ids[5] = 1;
     } else {
-        Layout_LoadPoint(pos[0], 0x6D8, 0x40000190);
-        Layout_LoadPoint(pos[1], 0x6D8, 0x40000194);
-        Layout_LoadPoint(pos[2], 0x6D8, 0x40000198);
-        Layout_LoadPoint(pos[3], 0x6D8, 0x4000019C);
-        Layout_LoadPoint(pos[4], 0x6D8, 0x400001A0);
-        Layout_LoadPoint(pos[5], 0x6D8, 0x400001A4);
+        Layout_LoadPoint(pos[0], FILE_env_time_offense, 0x40000190);
+        Layout_LoadPoint(pos[1], FILE_env_time_offense, 0x40000194);
+        Layout_LoadPoint(pos[2], FILE_env_time_offense, 0x40000198);
+        Layout_LoadPoint(pos[3], FILE_env_time_offense, 0x4000019C);
+        Layout_LoadPoint(pos[4], FILE_env_time_offense, 0x400001A0);
+        Layout_LoadPoint(pos[5], FILE_env_time_offense, 0x400001A4);
         ids[0] = 6;
         ids[1] = 4;
         ids[2] = 7;

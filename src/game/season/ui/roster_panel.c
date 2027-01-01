@@ -1,5 +1,6 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"
 #include "engine/sound/sound.h"
@@ -378,18 +379,18 @@ extern "C" void RosterPanel_Build(S6CB7AC *self) {
         WindowHolder_Set(&self->b[j], Window_New(NodeHolder_Get(&self->a[j])));
         Pane_SetRoot(WindowHolder_Access(&self->b[j]), 0);
         Window_SetImmediateDraw(WindowHolder_Access(&self->b[j]), 0);
-        Window_AddPanelByPair(WindowHolder_Access(&self->b[j]), 0xfb4, lbl_1_data_162AE0, 0, rc8_6CB7AC[j]);
-        Window_AddPanelByPair(WindowHolder_Access(&self->b[j]), 0xfb4, lbl_1_data_162AE0, 0, rc8_6CB7AC[j]);
-        Window_AddText(WindowHolder_Access(&self->b[j]), 0xfb4, (void *)lbl_1_data_162AC8[j], 0, 0);
+        Window_AddPanelByPair(WindowHolder_Access(&self->b[j]), FILE_season_sub_infomation, lbl_1_data_162AE0, 0, rc8_6CB7AC[j]);
+        Window_AddPanelByPair(WindowHolder_Access(&self->b[j]), FILE_season_sub_infomation, lbl_1_data_162AE0, 0, rc8_6CB7AC[j]);
+        Window_AddText(WindowHolder_Access(&self->b[j]), FILE_season_sub_infomation, (void *)lbl_1_data_162AC8[j], 0, 0);
         if (j >= 2) {
-            Window_AddText(WindowHolder_Access(&self->b[j]), 0xfb4, (void *)lbl_1_data_162AC8[j + 2], 0, 0);
+            Window_AddText(WindowHolder_Access(&self->b[j]), FILE_season_sub_infomation, (void *)lbl_1_data_162AC8[j + 2], 0, 0);
         }
         Window_FlushBatch(WindowHolder_Access(&self->b[j]));
         for (s32 i = 0; i < 9; i++) {
             V6CB7AC a;
             PositionBadgeHolder_Set((VObjDel44E4D4 **)&self->c[j][i], (VObjDel44E4D4 *)PositionBadge_New(NodeHolder_Get(&self->a[j])));
             Pane_SetRoot(PositionBadgeHolder_Get(&self->c[j][i]), 0);
-            SeasonLayout_GetPicturePosition(&a, 0xfb4, (void *)lbl_1_rodata_447E8[i]);
+            SeasonLayout_GetPicturePosition(&a, FILE_season_sub_infomation, (void *)lbl_1_rodata_447E8[i]);
             Pane_SetPos(PositionBadgeHolder_Get(&self->c[j][i]), &a);
             PositionBadge_SetPosition(PositionBadgeHolder_Get(&self->c[j][i]), i + 1);
             ((O6CB7AC *)PositionBadgeHolder_Get(&self->c[j][i]))->v10(j <= 1);
@@ -402,7 +403,7 @@ extern "C" void RosterPanel_Build(S6CB7AC *self) {
             s32 id = r28_6CB7AC[j][k];
             if (id != 0) {
                 V6CB7AC b;
-                SeasonLayout_GetPicturePosition(&b, 0xfb4, (void *)id);
+                SeasonLayout_GetPicturePosition(&b, FILE_season_sub_infomation, (void *)id);
                 Pane_SetPos(NumberTextHolder_Access(&self->d[j][k]), &b);
             } else {
                 ((O6CB7AC *)NumberTextHolder_Access(&self->d[j][k]))->v10(0);
@@ -412,7 +413,7 @@ extern "C" void RosterPanel_Build(S6CB7AC *self) {
     SeasonTeamCellHolder_Set(self->m238, SeasonTeamCell_New(NodeHolder_Get((u8 *)self + 0xe8), 2, 0));
     Pane_SetRoot(SeasonTeamCellHolder_Access(self->m238), 0);
     V6CB7AC c;
-    SeasonLayout_GetPicturePosition(&c, 0xfb4, (void *)lbl_1_data_162AE8);
+    SeasonLayout_GetPicturePosition(&c, FILE_season_sub_infomation, (void *)lbl_1_data_162AE8);
     Pane_SetPos(SeasonTeamCellHolder_Access(self->m238), &c);
     RosterPanel_ShowTotals((u8 *)self);
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x001A1B84 to 0x001A3DA4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -78,18 +79,18 @@ extern "C" void ControllerPrompt_Show(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s3
     }
     if (arg3 == 0 || arg3 == 1 || arg3 == 5) {
         ((VObj1A1D54 *)(arg0 + 0x1c0))->vf10(1);
-        Picture_Load(arg0 + 0x1c0, 0xd96, lbl_1_data_3F6C0[arg1]);
+        Picture_Load(arg0 + 0x1c0, FILE_env_remocon, lbl_1_data_3F6C0[arg1]);
         ((VObj1A1D54 *)(arg0 + 0x2c0))->vf10(1);
-        Picture_Load(arg0 + 0x2c0, 0xd96, lbl_1_data_3F6C8[arg3][arg2]);
+        Picture_Load(arg0 + 0x2c0, FILE_env_remocon, lbl_1_data_3F6C8[arg3][arg2]);
         ((VObj1A1D54 *)(arg0 + 0x3c0))->vf10(1);
-        Picture_Load(arg0 + 0x3c0, 0xd96, lbl_1_data_3F728[arg2]);
+        Picture_Load(arg0 + 0x3c0, FILE_env_remocon, lbl_1_data_3F728[arg2]);
     } else {
         ((VObj1A1D54 *)(arg0 + 0x1c0))->vf10(1);
-        Picture_Load(arg0 + 0x1c0, 0xd96, lbl_1_data_3F6C0[arg1]);
+        Picture_Load(arg0 + 0x1c0, FILE_env_remocon, lbl_1_data_3F6C0[arg1]);
         ((VObj1A1D54 *)(arg0 + 0x2c0))->vf10(1);
-        Picture_Load(arg0 + 0x2c0, 0xd96, lbl_1_data_3F6C8[arg3][arg2]);
+        Picture_Load(arg0 + 0x2c0, FILE_env_remocon, lbl_1_data_3F6C8[arg3][arg2]);
     }
-    pos = Layout_GetPlace(0xd96, lbl_1_data_3F738[arg4]);
+    pos = Layout_GetPlace(FILE_env_remocon, lbl_1_data_3F738[arg4]);
     Pane_SetPosXY(arg0 + 0xe0, (f32)pos[0], (f32)pos[1]);
 }
 #pragma cplusplus reset

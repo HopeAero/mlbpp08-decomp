@@ -1,5 +1,6 @@
 /* Functions from 0x0001F874 to 0x0002CE88 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/2d/picture.h"
@@ -96,7 +97,7 @@ extern "C" void NumberText_SetAlign(void *, s32);
 
 #pragma optimize_for_size reset
 
-const u32 lbl_1_rodata_610[3] = { 0x1F, 0x95A, 0 };
+const u32 lbl_1_rodata_610[3] = { FILE_env_common, FILE_env_arrange_appoint_teamplan, 0 };
 const u32 lbl_1_rodata_620[4] = { 0x28, 0x29, 0x2A, 0x2B };
 const u32 lbl_1_rodata_630[3] = { 0x2C, 0x2D, 0x2E };
 const u32 lbl_1_rodata_63C[3] = { 0x2F, 0x30, 0x31 };
@@ -177,9 +178,9 @@ extern "C" void ColorNumberLabel_SetNumber(void *arg0, s32 arg1) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     if (arg1 < 10) {
-        Layout_LoadPoint(pos, 0x93B, 0x4000004C);
+        Layout_LoadPoint(pos, FILE_env_arrange_original_common, 0x4000004C);
     } else {
-        Layout_LoadPoint(pos, 0x93B, 0x40000044);
+        Layout_LoadPoint(pos, FILE_env_arrange_original_common, 0x40000044);
     }
     NumberText_SetSpacing(((ColorNumberLabel *)arg0)->unk1E0, -7);
     Pane_SetPosXY(((ColorNumberLabel *)arg0)->unk1E0, pos[0], pos[1]);
@@ -191,7 +192,7 @@ extern "C" void ColorNumberLabel_SetNumber(void *arg0, s32 arg1) {
 extern "C" void ColorNumberLabel_SetNone(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x93B, 0x40000044);
+    Layout_LoadPoint(pos, FILE_env_arrange_original_common, 0x40000044);
     NumberText_SetValue(((ColorNumberLabel *)arg0)->unk1E0, 0, 2, 1);
     NumberText_SetSpacing(((ColorNumberLabel *)arg0)->unk1E0, -5);
     Pane_SetPosXY(((ColorNumberLabel *)arg0)->unk1E0, pos[0], pos[1]);
@@ -203,9 +204,9 @@ extern "C" void ColorNumberLabel_Build(void *arg0) {
     void *obj;
     Screen_AttachNode((char *)arg0 + 0xE0, arg0);
     Pane_SetRoot((char *)arg0 + 0xE0, 0);
-    Picture_Load((char *)arg0 + 0xE0, 0x93B, 0x40000588);
+    Picture_Load((char *)arg0 + 0xE0, FILE_env_arrange_original_common, 0x40000588);
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x93B, 0x4000004C);
+    Layout_LoadPoint(pos, FILE_env_arrange_original_common, 0x4000004C);
     obj = NumberText_Create(arg0, 0xB, 0x10);
     ((ColorNumberLabel *)arg0)->unk1E0 = obj;
     Pane_SetRoot(obj, 0);
@@ -258,7 +259,7 @@ extern "C" void *MarkNameLabel_Destroy(void *arg0, s32 arg1) {
 /* Shows the name of a team mark in its label. */
 extern "C" void MarkNameLabel_SetMark(void *arg0, s32 arg1) {
     Picture_SetAutoPos(arg0, 0);
-    Picture_Load(arg0, 0x93B, MarkNameLabel_GetPicture(arg0, arg1));
+    Picture_Load(arg0, FILE_env_arrange_original_common, MarkNameLabel_GetPicture(arg0, arg1));
     (*(VObj **)((char *)arg0 + 0xF4))->vf10(0);
 }
 extern "C" void MarkNameLabel_ShowNone(void *arg0);

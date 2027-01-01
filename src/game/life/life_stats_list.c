@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/life/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -567,8 +568,8 @@ extern "C" void LifeStatsList_Build(void *arg0, s32 arg1) {
             V4CF040 t40, t30, t20;
             PageScrollList_Init((&s->x240)[i], base, s->x248, ((void *(*)(void *))Math_ClearVec4)(&t40));
             ScrollListBase_SetExtraRows((&s->x240)[i], 1);
-            ScrollListBase_AddScrollBarByIds((&s->x240)[i], 0xF67, listPlace_4CF040, 1);
-            SeasonLayout_GetPicturePosition(&t20, 0xF67, listPlace_4CF040[0]);
+            ScrollListBase_AddScrollBarByIds((&s->x240)[i], FILE_mylife_myrecord, listPlace_4CF040, 1);
+            SeasonLayout_GetPicturePosition(&t20, FILE_mylife_myrecord, listPlace_4CF040[0]);
             Vec_Subtract(&t30, &t20, (u8 *)s + 0x250);
             ((void (*)(void *, void *))Pane_SetPos)(ScrollListBase_GetLayerNode((&s->x240)[i], 6), &t30);
             PageScrollList_SetWrapFade((&s->x240)[i], 0);

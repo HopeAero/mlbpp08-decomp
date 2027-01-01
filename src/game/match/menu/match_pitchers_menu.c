@@ -1,5 +1,6 @@
 /* Functions from 0x00257A64 to 0x0025AF30 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -268,7 +269,9 @@ extern "C" void MatchPitchersMenu_Release(u8 *self) {
 
 s32 Match_GetGameMode(void);
 /* the files the screen needs */
-const s32 s_files_2581B0[12] = { 0x1F, 0x687, 0xBDD, 0x69B, 0x6B0, 0x7C5, 0x134, 0x689, 0x29F, 0x7BF, 0x219, 0 };
+const s32 s_files_2581B0[12] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_order_common,
+    FILE_env_time_parts, FILE_env_time_pitcherdata, FILE_env_ability_block, FILE_env_ability_chr,
+    FILE_env_ability_plate, FILE_env_special_ability, FILE_env_arrange_teamflag, 0 };
 /* Requests the graphics archives needed by the in-match pitchers overview screen. */
 void MatchPitchersMenu_LoadFiles(void *arg0) {
     if (Match_GetGameMode() == 4 && fn_80020318(Engine_GetSound()) != 0) {
@@ -276,7 +279,7 @@ void MatchPitchersMenu_LoadFiles(void *arg0) {
     }
     Scene_SetFiles(Scene_GetManager(), (void *)s_files_2581B0, 1);
     if (Match_GetGameMode() == 11) {
-        Scene_AddFile(Scene_GetManager(), 0x1036);
+        Scene_AddFile(Scene_GetManager(), FILE_env_team_logo_aaa);
     }
     Screen_SetState(arg0, 2);
 }
@@ -1042,10 +1045,10 @@ extern "C" void MatchPitchersMenu_BuildParts(Unk2593B8 *arg0) {
     struct Flags { u32 a : 25; u32 b : 1; u32 c : 6; };
     f32 v[4] __attribute__((aligned(16)));
     if (!((struct Flags *)Match_GetRules())->b) {
-        Screen_AddPictureGroup(arg0, 0x7C5, L259414_namesB[0], 7);
+        Screen_AddPictureGroup(arg0, FILE_env_time_pitcherdata, L259414_namesB[0], 7);
     } else {
-        Screen_AddPictureGroup(arg0, 0x7C5, L259414_namesA[1], 7);
-        Screen_AddPictureGroup(arg0, 0x7C5, L259414_namesB[1], 7);
+        Screen_AddPictureGroup(arg0, FILE_env_time_pitcherdata, L259414_namesA[1], 7);
+        Screen_AddPictureGroup(arg0, FILE_env_time_pitcherdata, L259414_namesB[1], 7);
     }
     arg0->vfE8();
     MatchPitchersMenu_BuildTeamHeaders(arg0);
@@ -1055,7 +1058,7 @@ extern "C" void MatchPitchersMenu_BuildParts(Unk2593B8 *arg0) {
     Pane_SetRoot(*(Unk2593B8Sub **)((u8 *)arg0 + 0x35C0), 0);
     (*(Unk2593B8Sub **)((u8 *)arg0 + 0x35C0))->unk10(0);
     Math_ClearVec4(v);
-    Layout_LoadPoint(v, 0x7C5, L259414_cursorPlace);
+    Layout_LoadPoint(v, FILE_env_time_pitcherdata, L259414_cursorPlace);
     Pane_SetPosXY(LineupMenu_GetCardSlot(arg0, 0), v[0], v[1]);
 }
 #pragma dont_inline reset
@@ -1081,10 +1084,10 @@ extern "C" void MatchPitchersMenu_BuildTopButtons(void *arg0) {
     Math_ClearVec4((f32 *)&places[3]);
     Math_ClearVec4((f32 *)&places[4]);
     if (!((ScreenFlags_259548 *)Match_GetRules())->wide) {
-        Layout_LoadPoint((f32 *)&places[0], 0x7C5, L259414_icon0[0]);
-        Layout_LoadPoint((f32 *)&places[1], 0x7C5, L259414_icon1[0]);
-        Layout_LoadPoint((f32 *)&places[2], 0x7C5, L259414_icon2[0]);
-        Layout_LoadPoint((f32 *)&places[3], 0x7C5, L259414_icon3[0]);
+        Layout_LoadPoint((f32 *)&places[0], FILE_env_time_pitcherdata, L259414_icon0[0]);
+        Layout_LoadPoint((f32 *)&places[1], FILE_env_time_pitcherdata, L259414_icon1[0]);
+        Layout_LoadPoint((f32 *)&places[2], FILE_env_time_pitcherdata, L259414_icon2[0]);
+        Layout_LoadPoint((f32 *)&places[3], FILE_env_time_pitcherdata, L259414_icon3[0]);
         if (MatchSub_IsFielding()) {
             pictures[0] = 6;
             pictures[1] = 5;
@@ -1099,11 +1102,11 @@ extern "C" void MatchPitchersMenu_BuildTopButtons(void *arg0) {
             pictures[4] = 20;
         }
     } else {
-        Layout_LoadPoint((f32 *)&places[0], 0x7C5, L259414_icon0[1]);
-        Layout_LoadPoint((f32 *)&places[1], 0x7C5, L259414_icon1[1]);
-        Layout_LoadPoint((f32 *)&places[2], 0x7C5, L259414_icon2[1]);
-        Layout_LoadPoint((f32 *)&places[3], 0x7C5, L259414_icon3[1]);
-        Layout_LoadPoint((f32 *)&places[4], 0x7C5, L259414_icon4[1]);
+        Layout_LoadPoint((f32 *)&places[0], FILE_env_time_pitcherdata, L259414_icon0[1]);
+        Layout_LoadPoint((f32 *)&places[1], FILE_env_time_pitcherdata, L259414_icon1[1]);
+        Layout_LoadPoint((f32 *)&places[2], FILE_env_time_pitcherdata, L259414_icon2[1]);
+        Layout_LoadPoint((f32 *)&places[3], FILE_env_time_pitcherdata, L259414_icon3[1]);
+        Layout_LoadPoint((f32 *)&places[4], FILE_env_time_pitcherdata, L259414_icon4[1]);
         if (MatchSub_IsFielding()) {
             pictures[0] = 6;
             pictures[1] = 5;
@@ -1162,40 +1165,40 @@ extern "C" void MatchPitchersMenu_BuildTeamHeaders(void *arg0) {
     Point_258E44 away;
     Math_ClearVec4((f32 *)&away);
     if (!((ScreenFlags_259548 *)Match_GetRules())->wide) {
-        Layout_LoadPoint((f32 *)&away, 0x7C5, L259414_logo1);
+        Layout_LoadPoint((f32 *)&away, FILE_env_time_pitcherdata, L259414_logo1);
     } else {
-        Layout_LoadPoint((f32 *)&away, 0x7C5, L259414_logo1B);
+        Layout_LoadPoint((f32 *)&away, FILE_env_time_pitcherdata, L259414_logo1B);
     }
     self->logos[1] = TeamCell_CreateForMatch((void *)Screen_GetLayer(self, 12), *(u8 *)Match_GetSide(1), 1, 2, away.x, away.y);
     name = ControlTag_PickOwner(Match_GetGameMode(), Match_GetControlMode(), 1);
     if (!((ScreenFlags_259548 *)Match_GetRules())->wide) {
-        Layout_LoadPoint((f32 *)&away, 0x7C5, lbl_1_data_64F54);
+        Layout_LoadPoint((f32 *)&away, FILE_env_time_pitcherdata, lbl_1_data_64F54);
         Screen_AddLoadedPictureAt(self, ControlTag_GetPicture(name, 0), 12, away.x, away.y);
     } else {
-        Layout_LoadPoint((f32 *)&away, 0x7C5, L259414_name1B);
-        Screen_AddPictureAt(self, 0x7C5, L259414_teamNames[name], 7, away.x, away.y);
+        Layout_LoadPoint((f32 *)&away, FILE_env_time_pitcherdata, L259414_name1B);
+        Screen_AddPictureAt(self, FILE_env_time_pitcherdata, L259414_teamNames[name], 7, away.x, away.y);
     }
     Point_258E44 origin;
     Math_ClearVec4((f32 *)&origin);
     Point_258E44 home;
     Math_ClearVec4((f32 *)&home);
     if (!((ScreenFlags_259548 *)Match_GetRules())->wide) {
-        Layout_LoadPoint((f32 *)&origin, 0x69B, 0x40019664);
-        Layout_LoadPoint((f32 *)&home, 0x69B, 0x40019668);
+        Layout_LoadPoint((f32 *)&origin, FILE_env_order_common, 0x40019664);
+        Layout_LoadPoint((f32 *)&home, FILE_env_order_common, 0x40019668);
         Vec_AddSelf(&home, &origin);
     } else {
-        Layout_LoadPoint((f32 *)&home, 0x7C5, L259414_logo0);
+        Layout_LoadPoint((f32 *)&home, FILE_env_time_pitcherdata, L259414_logo0);
     }
     self->logos[0] = TeamCell_CreateForMatch((void *)Screen_GetLayer(self, 12), *(u8 *)Match_GetSide(0), 0, 2, home.x, home.y);
     name = ControlTag_PickOwner(Match_GetGameMode(), Match_GetControlMode(), 0);
     if (!((ScreenFlags_259548 *)Match_GetRules())->wide) {
-        Layout_LoadPoint((f32 *)&origin, 0x69B, 0x40019660);
-        Layout_LoadPoint((f32 *)&home, 0x69B, 0x40019668);
+        Layout_LoadPoint((f32 *)&origin, FILE_env_order_common, 0x40019660);
+        Layout_LoadPoint((f32 *)&home, FILE_env_order_common, 0x40019668);
         Vec_AddSelf(&home, &origin);
         Screen_AddLoadedPictureAt(self, ControlTag_GetPicture(name, 0), 7, home.x, home.y);
     } else {
-        Layout_LoadPoint((f32 *)&home, 0x7C5, lbl_1_data_64F4C);
-        Screen_AddPictureAt(self, 0x7C5, L259414_teamNames[name], 7, home.x, home.y);
+        Layout_LoadPoint((f32 *)&home, FILE_env_time_pitcherdata, lbl_1_data_64F4C);
+        Screen_AddPictureAt(self, FILE_env_time_pitcherdata, L259414_teamNames[name], 7, home.x, home.y);
     }
 }
 #pragma dont_inline reset
@@ -1213,7 +1216,7 @@ extern "C" void MatchPitchersMenu_BuildStatsPanel(void *arg0) {
     Pane_SetRoot(&self->panel, 0);
     Point_258E44 place;
     Math_ClearVec4((f32 *)&place);
-    Layout_LoadPoint((f32 *)&place, 0x7C5, L259414_panel);
+    Layout_LoadPoint((f32 *)&place, FILE_env_time_pitcherdata, L259414_panel);
     self->panelBack = (Sprite_258E44 *)Screen_CreatePanel(&self->panel, 0);
     Pane_SetRoot(self->panelBack, 0);
     self->panelBack->setSize(170.0f, 140.0f);
@@ -1228,7 +1231,7 @@ extern "C" void MatchPitchersMenu_BuildStatsPanel(void *arg0) {
     for (i = 0; i < 10; i++) {
         Point_258E44 numberPlace;
         Math_ClearVec4((f32 *)&numberPlace);
-        Layout_LoadPoint((f32 *)&numberPlace, 0x7C5, numberIds[i]);
+        Layout_LoadPoint((f32 *)&numberPlace, FILE_env_time_pitcherdata, numberIds[i]);
         void *number = NumberText_Create(&self->panelText, 2, 16);
         Pane_SetRoot(number, 0);
         NumberText_SetAlign(number, 1);
@@ -1238,12 +1241,12 @@ extern "C" void MatchPitchersMenu_BuildStatsPanel(void *arg0) {
     }
     Point_258E44 kindPlace;
     Math_ClearVec4((f32 *)&kindPlace);
-    Layout_LoadPoint((f32 *)&kindPlace, 0x7C5, L259414_panelText);
+    Layout_LoadPoint((f32 *)&kindPlace, FILE_env_time_pitcherdata, L259414_panelText);
     Screen_AttachNode(&self->kind, &self->panelText);
     Pane_SetRoot(&self->kind, 0);
     Pane_SetPosXY(&self->kind, kindPlace.x, kindPlace.y);
-    Screen_AddPictureGroup(self, 0x7C5, L259414_detail0, 8);
-    Screen_AddPictureGroup(self, 0x7C5, L259414_detail1, 8);
+    Screen_AddPictureGroup(self, FILE_env_time_pitcherdata, L259414_detail0, 8);
+    Screen_AddPictureGroup(self, FILE_env_time_pitcherdata, L259414_detail1, 8);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -1285,7 +1288,7 @@ extern "C" void MatchPitchersMenu_BuildSideLists(void *arg0) {
         side = &self->sides[i];
         ids = placeIds[self->hasClosers][i];
         Pane_SetRoot(&side->clip, 0);
-        Layout_LoadPoint((f32 *)&place, 0x7C5, ids[0]);
+        Layout_LoadPoint((f32 *)&place, FILE_env_time_pitcherdata, ids[0]);
         side->back = (Sprite_258E44 *)Screen_CreatePanel(&side->clip, 0);
         Pane_SetRoot(side->back, 0);
         side->back->setSize(161.0f, 336.0f);
@@ -1301,19 +1304,19 @@ extern "C" void MatchPitchersMenu_BuildSideLists(void *arg0) {
         Pane_SetClipping(&side->frame, 1);
         Screen_AttachNode(&side->scroller, &side->frame);
         Pane_SetRoot(&side->scroller, 0);
-        Layout_LoadPoint((f32 *)&place, 0x7C5, ids[3]);
+        Layout_LoadPoint((f32 *)&place, FILE_env_time_pitcherdata, ids[3]);
         side->starter = PlayerRow_New(&side->clip, self, 3, 1);
         Pane_SetRoot(side->starter, 0);
         Pane_SetPosXY(side->starter, place.x, place.y);
         if (self->hasClosers) {
-            Layout_LoadPoint((f32 *)&place, 0x7C5, ids[4]);
+            Layout_LoadPoint((f32 *)&place, FILE_env_time_pitcherdata, ids[4]);
             for (j = 0; j < 2; j++) {
                 side->closers[j] = PlayerRow_New(&side->clip, self, 3, 1);
                 Pane_SetRoot(side->closers[j], 0);
                 Pane_SetPosXY(side->closers[j], place.x, place.y + j * PlayerPlate_GetHeight());
             }
         }
-        Layout_LoadPoint((f32 *)&place, 0x7C5, ids[5]);
+        Layout_LoadPoint((f32 *)&place, FILE_env_time_pitcherdata, ids[5]);
         rowCount = 40;
         for (j = 0; j < rowCount; j++) {
             row = PlayerRow_New(&side->scroller, self, 3, 0);
@@ -1321,24 +1324,24 @@ extern "C" void MatchPitchersMenu_BuildSideLists(void *arg0) {
             Pane_SetPosXY(row, place.x, place.y + j * PlayerPlate_GetHeight());
             side->list.add(row);
         }
-        Layout_LoadPoint((f32 *)&barTop, 0x7C5, ids[1]);
-        Layout_LoadPoint((f32 *)&barBottom, 0x7C5, ids[2]);
+        Layout_LoadPoint((f32 *)&barTop, FILE_env_time_pitcherdata, ids[1]);
+        Layout_LoadPoint((f32 *)&barBottom, FILE_env_time_pitcherdata, ids[2]);
         side->scrollBar = ScrollBar_Add(self, &side->clip, 40, self->rows, self->rows - 1, barBottom.y - barTop.y, 0, 0, 0.125f);
         Pane_SetRoot(fn_1_10D1C(side->scrollBar), 0);
         ScrollBar_SetPos(side->scrollBar, barTop.x, barTop.y);
     }
     if (self->hasClosers) {
-        Screen_AddPictureGroup(self, 0x7C5, L259414_back, 10);
-        Screen_AddPictureGroup(self, 0x7C5, L259414_listBack1, 10);
-        Screen_AddPictureGroup(self, 0x7C5, L259414_listBack2, 10);
-        Screen_AddPictureGroup(self, 0x7C5, L259414_front, 9);
-        Screen_AddPictureGroup(self, 0x7C5, L259414_listFront1, 9);
-        Screen_AddPictureGroup(self, 0x7C5, L259414_listFront2, 9);
+        Screen_AddPictureGroup(self, FILE_env_time_pitcherdata, L259414_back, 10);
+        Screen_AddPictureGroup(self, FILE_env_time_pitcherdata, L259414_listBack1, 10);
+        Screen_AddPictureGroup(self, FILE_env_time_pitcherdata, L259414_listBack2, 10);
+        Screen_AddPictureGroup(self, FILE_env_time_pitcherdata, L259414_front, 9);
+        Screen_AddPictureGroup(self, FILE_env_time_pitcherdata, L259414_listFront1, 9);
+        Screen_AddPictureGroup(self, FILE_env_time_pitcherdata, L259414_listFront2, 9);
     } else {
-        Screen_AddPictureGroup(self, 0x7C5, L259414_back, 10);
-        Screen_AddPictureGroup(self, 0x7C5, L259414_listBack0, 10);
-        Screen_AddPictureGroup(self, 0x7C5, L259414_front, 9);
-        Screen_AddPictureGroup(self, 0x7C5, L259414_listFront0, 9);
+        Screen_AddPictureGroup(self, FILE_env_time_pitcherdata, L259414_back, 10);
+        Screen_AddPictureGroup(self, FILE_env_time_pitcherdata, L259414_listBack0, 10);
+        Screen_AddPictureGroup(self, FILE_env_time_pitcherdata, L259414_front, 9);
+        Screen_AddPictureGroup(self, FILE_env_time_pitcherdata, L259414_listFront0, 9);
     }
 }
 #pragma dont_inline reset
@@ -1709,11 +1712,11 @@ extern "C" void PitcherStatsPanel_Fill(Panel_25ACA0 *self, const Pitcher_25ACA0 
     Math_ClearVec4((f32 *)&place);
     if (pictures[hand] != 0) {
         self->hand.show(1);
-        Picture_SetData(&self->hand, Picture_ResolveData(0x7C5, pictures[hand]));
-        Layout_LoadPoint((f32 *)&place, 0x7C5, 0x4000019C);
+        Picture_SetData(&self->hand, Picture_ResolveData(FILE_env_time_pitcherdata, pictures[hand]));
+        Layout_LoadPoint((f32 *)&place, FILE_env_time_pitcherdata, 0x4000019C);
     } else {
         self->hand.show(0);
-        Layout_LoadPoint((f32 *)&place, 0x7C5, 0x400001A0);
+        Layout_LoadPoint((f32 *)&place, FILE_env_time_pitcherdata, 0x400001A0);
     }
     Pane_SetX(self->numbers[0], place.x);
     PitcherStatsPanel_SetValue((u8 *)self, 1, CAP_25ACA0(pitcher->stat19, 255));

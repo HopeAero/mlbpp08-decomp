@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -948,12 +949,12 @@ void SavedPlayerBrowser_Build(S2C3530 *self, void *arg1) {
     Pane_SetTreeRect(self->m3E0, Math_SetRect(&buf, 0.0f, 320.0f, 512.0f, 410.0f));
     Screen_AttachNode(self->m4C0, self->m3E0);
     Pane_SetRoot(self->m4C0, 0);
-    p = (s16 *)FileData_GetAddress(0x60e, 0x4001d0fc);
+    p = (s16 *)FileData_GetAddress(FILE_env_password, 0x4001d0fc);
     self->m2D0 = p[0];
     self->m2D4 = p[1];
-    p = (s16 *)FileData_GetAddress(0x60e, 0x4001d100);
+    p = (s16 *)FileData_GetAddress(FILE_env_password, 0x4001d100);
     self->m2D8 = p[0] - self->m2D0;
-    p = (s16 *)FileData_GetAddress(0x60e, 0x4001d104);
+    p = (s16 *)FileData_GetAddress(FILE_env_password, 0x4001d104);
     self->m2DC = p[1] - self->m2D4;
     {
         ids = tbl2C3530;
@@ -967,7 +968,7 @@ void SavedPlayerBrowser_Build(S2C3530 *self, void *arg1) {
         }
     }
     self->m1F4 = ScrollBar_Add(arg1, self->m3E0, 0, 0, 0, 0x58, 0, 0, 0.125f);
-    p = Layout_GetPlace(0x60e, 0x4001d108);
+    p = Layout_GetPlace(FILE_env_password, 0x4001d108);
     Pane_SetRoot(fn_1_10D1C(self->m1F4), 0);
     ScrollBar_Show(self->m1F4, 0);
     ScrollBar_SetPos(self->m1F4, p[0], p[1]);
@@ -976,7 +977,7 @@ void SavedPlayerBrowser_Build(S2C3530 *self, void *arg1) {
     Pane_SetRoot(self->m2E0, 0);
     V2_2C3530(self->m2E0, 0);
     CursorFrame_SetKind(self->m2E0, 0);
-    p = Layout_GetPlace(0x60e, 0x4001d0fc);
+    p = Layout_GetPlace(FILE_env_password, 0x4001d0fc);
     self->m284 = p[0];
     self->m294 = p[1];
     Pane_SetPosXY(self->m2E0, self->m284 + (f32)(ListCursor_GetColumn(self->m20C) * 0x62), self->m294 + self->m2DC * (f32)self->m208);

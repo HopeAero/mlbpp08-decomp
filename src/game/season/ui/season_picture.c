@@ -1,5 +1,6 @@
 /* Functions from 0x005E9A90 to 0x005EB2E4 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
 #include "game/screen.h"
@@ -194,7 +195,8 @@ extern "C" void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" s32 Season_GetMonth(void *);
-static inline void Set5E9BF4(void *o, s32 id) { V5E9BF4 v; SeasonLayout_GetPicturePosition(&v, 0xd58, id); Pane_SetPos(o, &v); }
+static inline void Set5E9BF4(void *o, s32 id) { V5E9BF4 v; SeasonLayout_GetPicturePosition(&v,
+    FILE_season_event_month_mvp, id); Pane_SetPos(o, &v); }
 extern "C" void MonthlyAwardPanel_Build(S5E9BF4 *self) {
     s32 i;
     P5E9BF4 a = lbl_1_rodata_3DA20;
@@ -208,10 +210,10 @@ extern "C" void MonthlyAwardPanel_Build(S5E9BF4 *self) {
     }
     self->m1a0 = p;
     for (i = 0; i < 4; i++) {
-        Window_AddPanelByIds(self->m1a0, 0xd58, c.x[i][0], c.x[i][1], 1, 0);
+        Window_AddPanelByIds(self->m1a0, FILE_season_event_month_mvp, c.x[i][0], c.x[i][1], 1, 0);
     }
-    Window_AddTextArray(self->m1a0, 0xd58, &a, 2, 0, 0);
-    Window_AddText(self->m1a0, 0xd58, b.a[self->m19c], 0, 0);
+    Window_AddTextArray(self->m1a0, FILE_season_event_month_mvp, &a, 2, 0, 0);
+    Window_AddText(self->m1a0, FILE_season_event_month_mvp, b.a[self->m19c], 0, 0);
     for (i = 0; i < 4; i++) {
         O5E9BF4 *q = (O5E9BF4 *)MonthlyAwardDisplay_New(TalkPanel_GetContent(self));
         if (self->m1a4[i] && self->m1a4[i] != q) {
@@ -243,7 +245,7 @@ void MonthlyAwardPanel_RequestFiles(void* arg0) {
     struct Unk12 s = lbl_1_rodata_3DA60;
     EventPanel_LoadFiles(arg0, &s);
 }
-__declspec(section ".rodata") struct Unk12 lbl_1_rodata_3DA60 = { 3416, 2364, 0 };
+__declspec(section ".rodata") struct Unk12 lbl_1_rodata_3DA60 = { FILE_season_event_month_mvp, FILE_season_player_stats, 0 };
 /* a file number that no code left in the file reads */
 const s32 lbl_1_rodata_3DA6C = 0xD58;
 
@@ -341,27 +343,27 @@ extern "C" void TitleLeadersPanel_Build(S5EA170 *self) {
     S5EA170 *c_0 = self;
     EventPanel_Build(c_0);
     void **w;
-    s16 *p = Layout_GetPlace(0x111F, 0x400000A8);
+    s16 *p = Layout_GetPlace(FILE_season_event_personal_title, 0x400000A8);
     s32 dx = p[0];
     s32 dy = p[1];
-    p = Layout_GetPlace(0x111F, 0x400000A4);
+    p = Layout_GetPlace(FILE_season_event_personal_title, 0x400000A4);
     dx -= p[0];
     dy -= p[1];
     PanelHolder_Set(&c_0->slot, Screen_CreatePanel(TalkPanel_GetContent(c_0), 0));
     Pane_SetRoot(PanelHolder_Access(&c_0->slot), 0);
     ((V5EA170 *)PanelHolder_Access(&c_0->slot))->vf3C(dx, dy);
-    p = Layout_GetPlace(0x111F, 0x40000094);
+    p = Layout_GetPlace(FILE_season_event_personal_title, 0x40000094);
     s32 a = p[0];
     s32 j = p[1];
-    p = Layout_GetPlace(0x111F, 0x40000090);
+    p = Layout_GetPlace(FILE_season_event_personal_title, 0x40000090);
     a -= p[0];
     j -= p[1];
-    p = Layout_GetPlace(0x111F, 0x40000098);
+    p = Layout_GetPlace(FILE_season_event_personal_title, 0x40000098);
     c_0->pos.x = p[0];
     c_0->pos.y = p[1];
-    p = Layout_GetPlace(0x111F, 0x400000A0);
+    p = Layout_GetPlace(FILE_season_event_personal_title, 0x400000A0);
     c_0->step.x = p[0];
-    c_0->step.y = Layout_GetPlace(0x111F, 0x4000009C)[1];
+    c_0->step.y = Layout_GetPlace(FILE_season_event_personal_title, 0x4000009C)[1];
     c_0->step.x -= c_0->pos.x;
     for (c_0->step.y -= c_0->pos.y, i = 0; i < 4; i++) {
         PanelHolder_Set(&c_0->slot4[i], Screen_CreatePanel((void *)PanelHolder_Get((s32 *)&c_0->slot), 1));
@@ -371,27 +373,28 @@ extern "C" void TitleLeadersPanel_Build(S5EA170 *self) {
     }
     for (i = 0; i < 4; i++) {
         ComposedPictureHolder_Set(&c_0->a210[i], SurfBuilder_Create(0x40));
-        SurfBuilder_AddGroup((void *)ComposedPictureHolder_Get(&c_0->a210[i]), 0x111F, 0x40000A38);
-        SurfBuilder_AddGroup((void *)ComposedPictureHolder_Get(&c_0->a210[i]), 0x111F, 0x40000DBC);
-        SurfBuilder_AddFromFile((void *)ComposedPictureHolder_Get(&c_0->a210[i]), 0x111F, lbl_1_data_152CA8[gTitleLeadersCategories[(s32)TalkPanel_GetKind(c_0)][i]]);
+        SurfBuilder_AddGroup((void *)ComposedPictureHolder_Get(&c_0->a210[i]), FILE_season_event_personal_title, 0x40000A38);
+        SurfBuilder_AddGroup((void *)ComposedPictureHolder_Get(&c_0->a210[i]), FILE_season_event_personal_title, 0x40000DBC);
+        SurfBuilder_AddFromFile((void *)ComposedPictureHolder_Get(&c_0->a210[i]), FILE_season_event_personal_title,
+            lbl_1_data_152CA8[gTitleLeadersCategories[(s32)TalkPanel_GetKind(c_0)][i]]);
         Screen_AttachNode(c_0->a250[i], (void *)PanelHolder_Get((s32 *)(c_0->slot4 + i)));
         Pane_SetRoot(c_0->a250[i], 0);
     }
     T5EA170 t = lbl_1_rodata_3DA70;
-    s32 h = Layout_GetPlace(0x111F, 0x40000074)[1];
-    p = Layout_GetPlace(0x111F, 0x40000070);
+    s32 h = Layout_GetPlace(FILE_season_event_personal_title, 0x40000074)[1];
+    p = Layout_GetPlace(FILE_season_event_personal_title, 0x40000070);
     for (h -= p[1], i_0 = 0; i_0 < 4; i_0++) {
         for (s32 j_0 = 0; j_0 < 3; j_0++) {
             w = &c_0->a19c[j_0 + i_0 * 3];
             PlayerRowHolder_Set(w, PlayerNameCard_New((void *)PanelHolder_Get((s32 *)&c_0->slot4[i_0])));
             Pane_SetRoot(PlayerRowHolder_Get(w), 0);
-            PlayerNameCard_PlaceParts(PlayerRowHolder_Get(w), 0x111F, (s32 *)&t);
+            PlayerNameCard_PlaceParts(PlayerRowHolder_Get(w), FILE_season_event_personal_title, (s32 *)&t);
             Pane_SetPosXY(PlayerRowHolder_Get(w), 0.0f, j_0 * h);
         }
     }
-    p = Layout_GetPlace(0x111F, 0x400000B0);
+    p = Layout_GetPlace(FILE_season_event_personal_title, 0x400000B0);
     s32 h2 = p[1];
-    p = Layout_GetPlace(0x111F, 0x400000AC);
+    p = Layout_GetPlace(FILE_season_event_personal_title, 0x400000AC);
     h2 -= p[1];
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 3; ++j) {
@@ -402,10 +405,10 @@ extern "C" void TitleLeadersPanel_Build(S5EA170 *self) {
             Pane_SetPosXY(NumberTextHolder_Access(&c_0->a1cc[n]), p[0], p[1] + j * h2);
         }
     }
-    p = Layout_GetPlace(0x111F, 0x4000008C);
+    p = Layout_GetPlace(FILE_season_event_personal_title, 0x4000008C);
     c_0->x668 = p[0];
     c_0->y664 = p[1];
-    p = Layout_GetPlace(0x111F, 0x40000080);
+    p = Layout_GetPlace(FILE_season_event_personal_title, 0x40000080);
     c_0->x668 -= p[0];
     c_0->y664 -= p[1];
     fn_1_71920(c_0->x66c, p);
@@ -435,7 +438,7 @@ extern "C" void TitleLeadersPanel_Build(S5EA170 *self) {
 #pragma cplusplus reset
 
 extern s32 lbl_1_data_152CD0[];
-#define DRAW_5EA834(X, D) do { void *spr = (void *)ComposedPictureHolder_Get(&self->h[a]); SurfBuilder_AddFromFileAt(spr, 0x111f, lbl_1_data_152CD0[D], (X), self->y + b * self->lh); } while (0)
+#define DRAW_5EA834(X, D) do { void *spr = (void *)ComposedPictureHolder_Get(&self->h[a]); SurfBuilder_AddFromFileAt(spr, FILE_season_event_personal_title, lbl_1_data_152CD0[D], (X), self->y + b * self->lh); } while (0)
 void TitleLeadersPanel_DrawFigure(void *arg0, s32 a, s32 b, s32 c) {
     S_5EA834 *self = (S_5EA834 *)arg0;
     void *ComposedPictureHolder_Get(void *);
@@ -577,7 +580,7 @@ void TitleLeadersPanel_RequestFiles(void *arg0) {
     struct Unk8 s = lbl_1_rodata_3DA88;
     EventPanel_LoadFiles(arg0, &s);
 }
-__declspec(section ".rodata") struct Unk8 lbl_1_rodata_3DA88 = { 4383, 0 };
+__declspec(section ".rodata") struct Unk8 lbl_1_rodata_3DA88 = { FILE_season_event_personal_title, 0 };
 
 void fn_1_5EB1D4(void) {
 }

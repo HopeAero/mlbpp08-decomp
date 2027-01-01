@@ -1,5 +1,6 @@
 /* Functions from 0x005ECD84 to 0x005ED1A8 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
 #include "game/screen.h"
@@ -166,7 +167,7 @@ void *ComposedPictureHolder_Get(void *);
 #pragma cplusplus reset
 
 extern s32 lbl_1_data_152CD0[];
-#define DRAW_5EA834(X, D) do { void *spr = (void *)ComposedPictureHolder_Get(&self->h[a]); SurfBuilder_AddFromFileAt(spr, 0x111f, lbl_1_data_152CD0[D], (X), self->y + b * self->lh); } while (0)
+#define DRAW_5EA834(X, D) do { void *spr = (void *)ComposedPictureHolder_Get(&self->h[a]); SurfBuilder_AddFromFileAt(spr, FILE_season_event_personal_title, lbl_1_data_152CD0[D], (X), self->y + b * self->lh); } while (0)
 #undef DRAW_5EA834
 #pragma use_lmw_stmw reset
 
@@ -243,7 +244,7 @@ extern "C" void SeasonPictureLights_Build(Obj5ECE70 *arg0) {
     }
     for (s32 i = 9; i >= 0; i--) {
         ResetSlot(arg0->labels[i], (Obj5ED3 *)Picture_AddEmpty(arg0->icons[i]));
-        Picture_Load(arg0->labels[i], 0xB80, lbl_1_data_1537D8[0]);
+        Picture_Load(arg0->labels[i], FILE_season_picture_text, lbl_1_data_1537D8[0]);
         arg0->labels[i]->vf10(0);
         Obj5E850C *ref = (Obj5E850C *)RenderState_GetAdditive();
         Picture_SetRenderState(arg0->labels[i], ref);
@@ -266,7 +267,7 @@ extern "C" void SeasonPictureLights_SetPlace(void *p, s32 arg1) {
     u8 *arg0 = (u8 *)p;
     f32 v[4] __attribute__((aligned(16)));
     *(s32 *)(arg0 + 0x130) = arg1;
-    SeasonLayout_GetPicturePosition(v, 0xB80, lbl_1_data_1537E0[arg1]);
+    SeasonLayout_GetPicturePosition(v, FILE_season_picture_text, lbl_1_data_1537E0[arg1]);
     Pane_SetPos(arg0, v);
     Pane_AddX(arg0, Scale5ECFE0(-SeasonLayout_MeasurePictureStripWidth(Picture_GetData(*(void **)(arg0 + 0x104))), 0.5f));
     Pane_AddY(arg0, 14.0f + Scale5ECFE0(-SeasonLayout_MeasureFirstPictureHeight(Picture_GetData(*(void **)(arg0 + 0x104))), 0.5f));

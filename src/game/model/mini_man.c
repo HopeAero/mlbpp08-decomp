@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/memory.h"
@@ -745,7 +746,7 @@ void MiniMan_Build(void *arg0, f32 a, f32 b) {
     S51060C *o = (S51060C *)arg0;
     o->count = 0;
     if (o->isRunner != 0) {
-        void *tex = Layout_ResolveRows(0x2A4, 0x4011F270);
+        void *tex = Layout_ResolveRows(FILE_season_speed_game_common, 0x4011F270);
         o->count = fn_1_233064(&o->items[o->count], 4, tex, o->x4);
         {
             void *q = Memory_New(0x100);
@@ -756,18 +757,18 @@ void MiniMan_Build(void *arg0, f32 a, f32 b) {
             Screen_AttachNode(q, o->x4);
         }
         Pane_SetRoot(o->runnerMark, 0);
-        Picture_Load(o->runnerMark, 0x2A4, 0x40000F68);
+        Picture_Load(o->runnerMark, FILE_season_speed_game_common, 0x40000F68);
         Call51060C(o->runnerMark);
         {
-            p = Picture_ResolveData(0x2A4, 0x400E4A88);
-            MiniMan_SetPictures((u8 *)o, Picture_ResolveData(0x2A4, 0x400D2F64), p);
+            p = Picture_ResolveData(FILE_season_speed_game_common, 0x400E4A88);
+            MiniMan_SetPictures((u8 *)o, Picture_ResolveData(FILE_season_speed_game_common, 0x400D2F64), p);
         }
     } else {
-        void *tex = Layout_ResolveRows(0x2A4, 0x4011F220);
+        void *tex = Layout_ResolveRows(FILE_season_speed_game_common, 0x4011F220);
         o->count = fn_1_233064(&o->items[o->count], 4, tex, o->x4);
         {
-            p = Picture_ResolveData(0x2A4, 0x400FD8D0);
-            MiniMan_SetPictures((u8 *)o, Picture_ResolveData(0x2A4, 0x400D2F64), p);
+            p = Picture_ResolveData(FILE_season_speed_game_common, 0x400FD8D0);
+            MiniMan_SetPictures((u8 *)o, Picture_ResolveData(FILE_season_speed_game_common, 0x400D2F64), p);
         }
     }
     Pane_SetPosXY(o->items[0], a, b);
@@ -993,8 +994,8 @@ extern "C" void Hud_ShowPlayerIcon(u8 *self, u8 *player, s32 batting, s32 left) 
         Picture_LoadPalettes(*(void **)(self + 0xC), MiniMan_GetUniformFile(club), (void *)picture);
     } else {
         if (self[0x1EC] == 0) {
-            PaletteCopy_Load(self + 0x1C4, (void *)FileData_LoadPalette(0x349, 0x40000820));
-            PaletteCopy_Load(self + 0x19C, (void *)FileData_LoadPalette(0x349, 0x40001040));
+            PaletteCopy_Load(self + 0x1C4, (void *)FileData_LoadPalette(FILE_season_speed_game_uniform_01, 0x40000820));
+            PaletteCopy_Load(self + 0x19C, (void *)FileData_LoadPalette(FILE_season_speed_game_uniform_01, 0x40001040));
             self[0x1EC] = 1;
         }
         MiniMan_SetUniformColors(self, player, batting, left, club, 0);
@@ -1070,7 +1071,7 @@ s32 Arrange_GetTeam(s32);
 s32 Season_IsAllStarDay(void);
 Looks_51048C *LineupPlayer_GetSeasonArrangeRecord(void *);
 }
-#define SHADE_51048C(part_, step) Color_51048C(Palette_GetFileColor(0x35A, 0x40000420, colors->part[part_] * 16 + (step)))
+#define SHADE_51048C(part_, step) Color_51048C(Palette_GetFileColor(FILE_season_speed_game_uniform_00, 0x40000420, colors->part[part_] * 16 + (step)))
 #pragma use_lmw_stmw on
 /* paints the two palettes of the icon with the colours of the club, one row of 16 for each of the six shades */
 #pragma legacy_struct_alignment on
@@ -1079,7 +1080,8 @@ typedef struct Rgba5111B0 { u8 r, g, b, a; } Rgba5111B0;
 typedef Rgba5111B0 (*GetShade5111B0)(s32, s32, s32);
 typedef void (*PutShade5111B0)(void *, s32, const Rgba5111B0 *);
 static inline void Put5111B0(u8 *palette, s32 index, const Look_51048C *colors, s32 part, s32 step) {
-    Rgba5111B0 color = ((GetShade5111B0)Palette_GetFileColor)(0x35A, 0x40000420, colors->part[part] * 16 + step);
+    Rgba5111B0 color = ((GetShade5111B0)Palette_GetFileColor)(FILE_season_speed_game_uniform_00, 0x40000420,
+        colors->part[part] * 16 + step);
     ((PutShade5111B0)PaletteCopy_SetColor)(palette, index, &color);
 }
 /* Paints a little man with the colours of his team, home or road. */

@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
@@ -1044,13 +1045,13 @@ void *Effect_CreateSet(void *arg0) {
     }
     self->obj38 = p;
     Screen_AttachNode(self->obj38, GameRoot_GetWorldLayer());
-    ids = (ResPair31A354 *)FileData_GetAddress(0x461, 0x4001A9F8);
+    ids = (ResPair31A354 *)FileData_GetAddress(FILE_game_effect, 0x4001A9F8);
     for (i = 0; i < 7; i++) {
         if (ids[i].a != 0) {
-            SetResA31A354(self, i, FileData_GetAddress(0x461, (s32)ids[i].a));
+            SetResA31A354(self, i, FileData_GetAddress(FILE_game_effect, (s32)ids[i].a));
         }
         if (ids[i].b != 0) {
-            SetResB31A354(self, i, FileData_GetAddress(0x461, (s32)ids[i].b));
+            SetResB31A354(self, i, FileData_GetAddress(FILE_game_effect, (s32)ids[i].b));
         }
     }
     return self;
@@ -1212,9 +1213,11 @@ extern "C" void Effect_StartDustAt(void *arg0, s32 fieldPos, f32 x, f32 y, f32 z
         emitter = FlipSprite_Create(arg0);
         if (emitter != NULL) {
             if (((MatchState *)gMatch)->rain == 0) {
-                FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[0], ((Effects_31A76C *)arg0)->res[1]);
+                FlipSprite_Load(emitter, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001CC40,
+                    ((Effects_31A76C *)arg0)->res[0], ((Effects_31A76C *)arg0)->res[1]);
             } else {
-                FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
+                FlipSprite_Load(emitter, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001CC40,
+                    ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
             }
             FlipSprite_Show(emitter, 1);
             FlipSprite_SetLoops(emitter, 1);
@@ -1314,9 +1317,11 @@ extern "C" void Effect_CreateSlideDust(void *arg0, s32 index) {
         emitter = FlipSprite_Create(arg0);
         if (emitter != NULL) {
             if (((MatchState *)gMatch)->rain == 0) {
-                FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[0], ((Effects_31A76C *)arg0)->res[1]);
+                FlipSprite_Load(emitter, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001CC40,
+                    ((Effects_31A76C *)arg0)->res[0], ((Effects_31A76C *)arg0)->res[1]);
             } else {
-                FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
+                FlipSprite_Load(emitter, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001CC40,
+                    ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
             }
             FlipSprite_Show(emitter, 1);
             FlipSprite_SetLoops(emitter, 1);
@@ -1465,9 +1470,11 @@ extern "C" void Effect_CreateHeadSlideDust(void *arg0, s32 index) {
                 break;
             }
             if (((MatchState *)gMatch)->rain == 0) {
-                FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[0], ((Effects_31A76C *)arg0)->res[1]);
+                FlipSprite_Load(emitter, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001CC40,
+                    ((Effects_31A76C *)arg0)->res[0], ((Effects_31A76C *)arg0)->res[1]);
             } else {
-                FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
+                FlipSprite_Load(emitter, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001CC40,
+                    ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
                 Vec4_Set(&dir, 0.0f, 0.0f, 0.0f, 1.0f);
             }
             FlipSprite_Show(emitter, 1);
@@ -1647,7 +1654,8 @@ extern "C" void Effect_CreateFootDust(void *arg0, f32 x, f32 y, f32 z) {
         } else {
             emitter = FlipSprite_Create(arg0);
             if (emitter != NULL) {
-                FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[2], ((Effects_31A76C *)arg0)->res[1]);
+                FlipSprite_Load(emitter, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001CC40,
+                    ((Effects_31A76C *)arg0)->res[2], ((Effects_31A76C *)arg0)->res[1]);
                 FlipSprite_Show(emitter, 1);
                 FlipSprite_SetLoops(emitter, 100);
                 FlipSprite_SetBillboard(emitter, 1);
@@ -1733,7 +1741,7 @@ extern "C" void Effect_ShowOverFielder(void *arg0, s32 arg1) {
     *((u8 *)gField + 0x2FE4) = arg1 + 1;
     p = FlipSprite_Create(arg0);
     if (p != NULL) {
-        FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001CEE0, 0, ((Effect *)arg0)->unk114);
+        FlipSprite_Load(p, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001CEE0, 0, ((Effect *)arg0)->unk114);
         FlipSprite_Show(p, 1);
         FlipSprite_SetLifetime(p, 40);
         FlipSprite_SetBillboard(p, 1);
@@ -1767,7 +1775,7 @@ extern "C" void Effect_ShowFielderHurt(void *arg0, s32 arg1) {
         ((FieldPlay *)gField)->unk2FE4 = arg1 + 1;
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
-            FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001CEE0, 0, 0);
+            FlipSprite_Load(p, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001CEE0, 0, 0);
             FlipSprite_Show(p, 1);
             FlipSprite_SetLifetime(p, 40);
             FlipSprite_SetBillboard(p, 1);
@@ -1801,7 +1809,7 @@ extern "C" void Effect_ShowRunnerTrouble(void *arg0, s32 arg1) {
     if (Effect_AreEnabled() != 0) {
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
-            FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001CEE0, 0, ((Effect *)arg0)->unk114);
+            FlipSprite_Load(p, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001CEE0, 0, ((Effect *)arg0)->unk114);
             FlipSprite_Show(p, 1);
             FlipSprite_SetLifetime(p, 60);
             FlipSprite_SetBillboard(p, 1);
@@ -1835,7 +1843,7 @@ extern "C" void Effect_ShowRunnerHurt(void *arg0, s32 arg1) {
     if (Effect_AreEnabled() != 0) {
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
-            FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001CEE0, 0, 0);
+            FlipSprite_Load(p, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001CEE0, 0, 0);
             FlipSprite_Show(p, 1);
             FlipSprite_SetLifetime(p, 60);
             FlipSprite_SetBillboard(p, 1);
@@ -1869,7 +1877,8 @@ void Effect_StartSplash(void *arg0, f32 x, f32 y, f32 z) {
     if (Effect_AreEnabled() != 0) {
         emitter = FlipSprite_Create(arg0);
         if (emitter) {
-            FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
+            FlipSprite_Load(emitter, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001CC40,
+                ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
             FlipSprite_SetLoops(emitter, 1);
             FlipSprite_Show(emitter, 1);
             FlipSprite_SetLifetime(emitter, 60);
@@ -1885,7 +1894,8 @@ void Effect_StartSplash(void *arg0, f32 x, f32 y, f32 z) {
         }
         emitter = FlipSprite_Create(arg0);
         if (emitter) {
-            FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001CC40, ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
+            FlipSprite_Load(emitter, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001CC40,
+                ((Effects_31A76C *)arg0)->res[4], ((Effects_31A76C *)arg0)->res[5]);
             FlipSprite_SetLoops(emitter, 1);
             FlipSprite_Show(emitter, 1);
             FlipSprite_SetLifetime(emitter, 60);
@@ -1942,7 +1952,7 @@ void Effect_ShowFielderRegret(void *arg0, s32 arg1) {
         lbl_1_bss_11FF8[0] = ((FieldPlay *)gField)->unk2FE4;
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
-            FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001DB00, 0, 0);
+            FlipSprite_Load(p, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001DB00, 0, 0);
             FlipSprite_Show(p, 1);
             FlipSprite_SetLifetime(p, 100);
             Effect_SetRegretSpin(p);
@@ -1969,9 +1979,9 @@ void Effect_RaiseBounceDust(u8 *p, f32 x, f32 y, f32 z, f32 s) {
     void *q;
     if (Effect_AreEnabled() && Match_IsHomeRunMode() == 0 && (m = FlipSprite_Create(p)) != 0) {
         if (((MatchState *)gMatch)->rain == 0)
-            FlipSprite_Load(m, ((Effect *)p)->archive, 0x461, 0x4001CC40, ((Effect *)p)->unkF8, ((Effect *)p)->unkFC);
+            FlipSprite_Load(m, ((Effect *)p)->archive, FILE_game_effect, 0x4001CC40, ((Effect *)p)->unkF8, ((Effect *)p)->unkFC);
         else
-            FlipSprite_Load(m, ((Effect *)p)->archive, 0x461, 0x4001CC40, ((Effect *)p)->unkF0, ((Effect *)p)->unkF4);
+            FlipSprite_Load(m, ((Effect *)p)->archive, FILE_game_effect, 0x4001CC40, ((Effect *)p)->unkF0, ((Effect *)p)->unkF4);
         FlipSprite_Show(m, 1);
         FlipSprite_SetLoops(m, 1);
         FlipSprite_SetBillboard(m, 1);
@@ -2097,7 +2107,7 @@ void Effect_ShowPressureMedium(void *arg0, f32 x, f32 y) {
     if (Effect_AreEnabled() != 0 && lbl_1_bss_11FE9 != 1) {
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
-            FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001DB00, 0, 0);
+            FlipSprite_Load(p, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001DB00, 0, 0);
             FlipSprite_Show(p, 1);
             Effect_SetPressureSwing(p);
             FlipSprite_SetEndFunc(p, (s32)Effect_ForgetPressure);
@@ -2120,7 +2130,7 @@ void Effect_ShowPressureLight(void *arg0, s32 arg1, f32 x, f32 y) {
     if (Effect_AreEnabled() != 0) {
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
-            FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001DB00, 0, 0);
+            FlipSprite_Load(p, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001DB00, 0, 0);
             FlipSprite_Show(p, 1);
             FlipSprite_SetLifetime(p, arg1);
             Effect_SetPressureSwing(p);
@@ -2143,7 +2153,7 @@ void Effect_ShowPressureHeavy(void *arg0, f32 x, f32 y) {
     if (Effect_AreEnabled() != 0 && lbl_1_bss_11FEA != 1) {
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
-            FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001B3C0, 0, 0);
+            FlipSprite_Load(p, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001B3C0, 0, 0);
             FlipSprite_Show(p, 1);
             Effect_SetHeavyPressureSwing(p);
             FlipSprite_SetEndFunc(p, (s32)Effect_ForgetHeavyPressure);
@@ -2168,7 +2178,7 @@ extern "C" void Effect_ShowAlertAt(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32
     if (((Effect *)arg0)->archive != 0 && Effect_AreEnabled() != 0) {
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
-            FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001CEE0, 0, ((Effect *)arg0)->unk114);
+            FlipSprite_Load(p, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001CEE0, 0, ((Effect *)arg0)->unk114);
             FlipSprite_Show(p, 1);
             FlipSprite_SetLifetime(p, 60);
             FlipSprite_SetBillboard(p, 1);
@@ -2208,7 +2218,8 @@ extern "C" void Effect_ShowPitcherPuffs(void *arg0, f32 x, f32 y) {
     if (Effect_AreEnabled() != 0 && lbl_1_bss_11FEB != 1) {
         emitter = FlipSprite_Create(arg0);
         if (emitter) {
-            FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001C9A0, ((Effects_31A76C *)arg0)->res[10], ((Effects_31A76C *)arg0)->res[11]);
+            FlipSprite_Load(emitter, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001C9A0,
+                ((Effects_31A76C *)arg0)->res[10], ((Effects_31A76C *)arg0)->res[11]);
             FlipSprite_Show(emitter, 1);
             FlipSprite_SetLoops(emitter, 1);
             FlipSprite_SetSpeed(emitter, 1.0f);
@@ -2228,7 +2239,8 @@ extern "C" void Effect_ShowPitcherPuffs(void *arg0, f32 x, f32 y) {
         }
         emitter = FlipSprite_Create(arg0);
         if (emitter) {
-            FlipSprite_Load(emitter, ((Effect *)arg0)->archive, 0x461, 0x4001C9A0, ((Effects_31A76C *)arg0)->res[10], ((Effects_31A76C *)arg0)->res[11]);
+            FlipSprite_Load(emitter, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001C9A0,
+                ((Effects_31A76C *)arg0)->res[10], ((Effects_31A76C *)arg0)->res[11]);
             FlipSprite_Show(emitter, 0);
             FlipSprite_SetLoops(emitter, 1);
             FlipSprite_SetSpeed(emitter, 1.0f);
@@ -2260,7 +2272,7 @@ extern "C" void Effect_ShowInjuryAt(void *arg0, f32 arg1, f32 arg2, f32 arg3, f3
     if (((Effect *)arg0)->archive != 0 && Effect_AreEnabled() != 0) {
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
-            FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001CEE0, 0, 0);
+            FlipSprite_Load(p, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001CEE0, 0, 0);
             FlipSprite_Show(p, 1);
             FlipSprite_SetLifetime(p, 60);
             FlipSprite_SetBillboard(p, 1);
@@ -2290,7 +2302,7 @@ extern "C" void Effect_ShowOverPitcher(void *arg0, f32 arg1, f32 arg2, f32 arg3,
     if (lbl_1_bss_11FE8 != 1 && Effect_AreEnabled() != 0) {
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
-            FlipSprite_Load(p, ((Effect *)arg0)->archive, 0x461, 0x4001AA40, 0, 0);
+            FlipSprite_Load(p, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001AA40, 0, 0);
             FlipSprite_Show(p, 1);
             FlipSprite_SetLifetime(p, 60);
             FlipSprite_SetBillboard(p, 1);

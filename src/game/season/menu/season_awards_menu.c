@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
@@ -108,7 +109,7 @@ extern "C" void PlayerSearchResultsMenu_StartLeave(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-__declspec(section ".rodata") static s32 lbl_1_rodata_37BF0[2] = { 633, 0 };
+__declspec(section ".rodata") static s32 lbl_1_rodata_37BF0[2] = { FILE_season_search_result, 0 };
 /* Loads the resources for the player search results. */
 void PlayerSearchResultsMenu_RequestFiles(void *arg0) {
     fn_1_230268(arg0);
@@ -119,7 +120,7 @@ void PlayerSearchResultsMenu_RequestFiles(void *arg0) {
 /* Builds the player search results. */
 void PlayerSearchResultsMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x279, (*(s32 *)lbl_1_data_147EE0));
+    Screen_AddTitle(arg0, FILE_season_search_result, (*(s32 *)lbl_1_data_147EE0));
     PlayerSearchResultsMenu_BuildResultList(arg0);
     fn_1_55D20C(arg0);
     PlayerSearchResultsMenu_SetStep(arg0, 0);
@@ -247,7 +248,7 @@ extern "C" void PlayerSearchResultsMenu_BuildResultList(void *arg0) {
     f32 pos[4] __attribute__((aligned(16)));
     TexId55D164 id = lbl_1_rodata_37C04;
     *(void **)((u8 *)arg0 + 0x2BAC) = PlayerSearchResultList_New(arg0, (void *)Screen_GetLayer(arg0, 9));
-    SeasonLayout_GetPicturePosition(pos, (void *)0x279, id.v);
+    SeasonLayout_GetPicturePosition(pos, (void *)FILE_season_search_result, id.v);
     (*(Unk55D030 **)((u8 *)arg0 + 0x2BAC))->vf70(pos);
     ((Unk55D030 *)StatsRowList_GetCursor(*(s32 *)((u8 *)arg0 + 0x2BAC), 0))->vf10(1);
 }

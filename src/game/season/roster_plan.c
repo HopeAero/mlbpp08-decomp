@@ -1,5 +1,6 @@
 /* Functions from 0x005B1840 to 0x005B8634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -1180,22 +1181,22 @@ extern "C" void CandidateList_BuildParts(void *self_) {
     Vec5B330C pos, size, start;
     self->list = TabPanel_New(ScrollListBase_GetBackNode(self), (void *)5, (void *)0);
     Pane_SetRoot(self->list, 0);
-    TabPanel_SetTabPictures((u8 *)self->list, 0x2A0, columns1, 15);
-    TabPanel_SetTabPictures((u8 *)self->list, 0x2A0, columns2, 15);
-    TabPanel_SetTabPictures((u8 *)self->list, 0x2A0, columns3, 15);
-    TabPanel_SetTabPictures((u8 *)self->list, 0x2A0, columns4, 15);
-    TabPanel_SetTabPictures((u8 *)self->list, 0x2A0, columns5, 15);
-    PageArrows_MoveIconsToLayout(self->list, 0x2A0, scrollPos);
-    SeasonHelpArrows_SetButtonPositions(self->list, 0x2A0, windowPos);
+    TabPanel_SetTabPictures((u8 *)self->list, FILE_season_fa, columns1, 15);
+    TabPanel_SetTabPictures((u8 *)self->list, FILE_season_fa, columns2, 15);
+    TabPanel_SetTabPictures((u8 *)self->list, FILE_season_fa, columns3, 15);
+    TabPanel_SetTabPictures((u8 *)self->list, FILE_season_fa, columns4, 15);
+    TabPanel_SetTabPictures((u8 *)self->list, FILE_season_fa, columns5, 15);
+    PageArrows_MoveIconsToLayout(self->list, FILE_season_fa, scrollPos);
+    SeasonHelpArrows_SetButtonPositions(self->list, FILE_season_fa, windowPos);
     Math_ClearVec4(&pos);
     for (s32 i = 0; i < 500; i++) {
         self->rows[i] = (void *)Node_AddChild(ScrollListBase_GetContentNode(self));
         Vec5B330C top;
-        SeasonLayout_GetPicturePosition(&top, 0x2A0, rowPos[0]);
+        SeasonLayout_GetPicturePosition(&top, FILE_season_fa, rowPos[0]);
         Math_CopyVec4_F118(&pos, &top);
         pos.x = 0.0f;
         Vec5B330C step;
-        SeasonLayout_GetIntegerBounds(&step, 0x2A0, rowPos[0], rowPos[1]);
+        SeasonLayout_GetIntegerBounds(&step, FILE_season_fa, rowPos[0], rowPos[1]);
         pos.y += (f32)(i * Rect_GetHeight(&step));
         Pane_SetPos(self->rows[i], &pos);
     }
@@ -1204,11 +1205,11 @@ extern "C" void CandidateList_BuildParts(void *self_) {
     Math_ClearVec4(&place[1]);
     Math_ClearVec4(&place[2]);
     Vec5B330C p1, p2, p3;
-    SeasonLayout_GetPicturePosition(&p1, 0x2A0, rowPos[0]);
+    SeasonLayout_GetPicturePosition(&p1, FILE_season_fa, rowPos[0]);
     Math_CopyVec4_F118(&place[1], &p1);
-    SeasonLayout_GetPicturePosition(&p2, 0x2A0, rowPos[2]);
+    SeasonLayout_GetPicturePosition(&p2, FILE_season_fa, rowPos[2]);
     Math_CopyVec4_F118(&place[0], &p2);
-    SeasonLayout_GetPicturePosition(&p3, 0x2A0, rowPos[4]);
+    SeasonLayout_GetPicturePosition(&p3, FILE_season_fa, rowPos[4]);
     Math_CopyVec4_F118(&place[2], &p3);
     place[1].y = 0.0f;
     place[0].y = 0.0f;
@@ -1217,41 +1218,41 @@ extern "C" void CandidateList_BuildParts(void *self_) {
         self->lineC[i] = PlayerNameCard_New(self->rows[i]);
         Pane_SetRoot(self->lineC[i], 0);
         PlayerNameCard_PlacePartsAt(self->lineC[i], color, &place[0]);
-        self->lineA[i] = Picture_AddFromFile(self->rows[i], 0x2A0, lineTexA, 0);
+        self->lineA[i] = Picture_AddFromFile(self->rows[i], FILE_season_fa, lineTexA, 0);
         Pane_SetRoot(self->lineA[i], 0);
         Pane_SetPos(self->lineA[i], &place[1]);
         Vec5B330C p4;
-        SeasonLayout_GetPicturePosition(&p4, 0x2A0, rowPos[6]);
+        SeasonLayout_GetPicturePosition(&p4, FILE_season_fa, rowPos[6]);
         Math_CopyVec4_F118(&pos, &p4);
         pos.y = 0.0f;
-        self->lineB[i] = Picture_AddFromFile(self->rows[i], 0x2A0, lineTexB, 0);
+        self->lineB[i] = Picture_AddFromFile(self->rows[i], FILE_season_fa, lineTexB, 0);
         Pane_SetRoot(self->lineB[i], 0);
         Pane_SetPos(self->lineB[i], &pos);
     }
     for (s32 i = 0; i < 3; i++) {
-        self->heads[i] = Picture_AddFromFile(ScrollListBase_GetBackNode(self), 0x2A0, headTex[i], 0);
+        self->heads[i] = Picture_AddFromFile(ScrollListBase_GetBackNode(self), FILE_season_fa, headTex[i], 0);
         place[i].y = Pane_GetY(self->rows[0]);
         Pane_SetPos(self->heads[i], &place[i]);
     }
     Math_ClearVec4(&size);
     Math_ClearVec4(&start);
     Vec5B330C d1, d2, d3;
-    SeasonLayout_GetIntegerBounds(&d1, 0x2A0, rowPos[2], rowPos[4]);
+    SeasonLayout_GetIntegerBounds(&d1, FILE_season_fa, rowPos[2], rowPos[4]);
     f32 width = Rect_GetWidth(&d1);
-    SeasonLayout_GetIntegerBounds(&d2, 0x2A0, rowPos[2], rowPos[3]);
+    SeasonLayout_GetIntegerBounds(&d2, FILE_season_fa, rowPos[2], rowPos[3]);
     f32 height = Rect_GetHeight(&d2);
     self->cursor = CursorFrame_New(ScrollListBase_GetRootNode(self), 0);
     Pane_SetRoot(self->cursor, 0);
     CursorFrame_SetSize(self->cursor, width, height);
     size.x = 0.0f;
     size.y = height;
-    SeasonLayout_GetPicturePosition(&d3, 0x2A0, rowPos[2]);
+    SeasonLayout_GetPicturePosition(&d3, FILE_season_fa, rowPos[2]);
     Math_CopyVec4_F118(&start, &d3);
     ScrollList_Init(self, self->cursor, &size, &start, 8, 500, 1);
     for (s32 i = 0; i < 500; i++) {
         ScrollListBase_AddRowNode(self, self->rows[i], 0);
     }
-    ScrollListBase_AddScrollBarByIds(self, 0x2A0, cursorPos, 1);
+    ScrollListBase_AddScrollBarByIds(self, FILE_season_fa, cursorPos, 1);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset

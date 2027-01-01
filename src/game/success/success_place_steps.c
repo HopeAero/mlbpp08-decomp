@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/success/types.h"
 #include "game/screen.h"
 #include "engine/2d/picture.h"
@@ -254,7 +255,7 @@ extern "C" void SuccessLovePage_Build(void *arg0) {
     Screen_AttachNode(p->xF0, (void *)p->xEC);
     Pane_SetRoot(p->xF0, 1);
     p->xF4 = ((void *(*)(void *, void *))Button_Create)(p, p->xF0);
-    ((void (*)(void *, s32, s32))Button_SetPicture)(p->xF4, 0x104B, s5A464[0]);
+    ((void (*)(void *, s32, s32))Button_SetPicture)(p->xF4, FILE_ScsLoveSense, s5A464[0]);
     Pane_SetRoot(p->xF4, 0);
     for (i = 0; i < 3; i++) {
         v = ((s8 *)lbl_1_bss_BA58)[0x2D01 + i];
@@ -269,19 +270,19 @@ extern "C" void SuccessLovePage_Build(void *arg0) {
             }
         }
         p->xF8[i] = ((void *(*)(void *, void *))Button_Create)(p, p->xF0);
-        Layout_LoadPoint(&a.x, 0x104B, (s32)s5A46C[i]);
+        Layout_LoadPoint(&a.x, FILE_ScsLoveSense, (s32)s5A46C[i]);
         if ((i == 0 && p->x121 != 0) || (i == 1 && p->x122 != 0) || (i == 2 && p->x123 != 0)) {
-            ((void (*)(void *, s32, s32))Button_SetPicture)(p->xF8[i], 0x104B, s5A454[i]);
+            ((void (*)(void *, s32, s32))Button_SetPicture)(p->xF8[i], FILE_ScsLoveSense, s5A454[i]);
         } else {
-            ((void (*)(void *, s32, s32))Button_SetPicture)(p->xF8[i], 0x104B, s5A460[0]);
+            ((void (*)(void *, s32, s32))Button_SetPicture)(p->xF8[i], FILE_ScsLoveSense, s5A460[0]);
         }
         Pane_SetPos(p->xF8[i], &a);
         Pane_SetRoot(p->xF8[i], 0);
         p->x110[i] = (V *)((void *(*)(void *, void *))Button_Create)(p, p->xF0);
         if (v != 0) {
         f32 r[4];
-        p->x11C = Layout_GetArea(0x104B, s5A484[0]);
-        ((void (*)(void *, s32, s32))Button_SetPicture)(p->x110[i], 0x104B, s5A468[0]);
+        p->x11C = Layout_GetArea(FILE_ScsLoveSense, s5A484[0]);
+        ((void (*)(void *, s32, s32))Button_SetPicture)(p->x110[i], FILE_ScsLoveSense, s5A468[0]);
         Pane_SetPos(p->x110[i], &a);
         Pane_SetRect(p->x110[i], Math_SetRect(r, (f32)(p->x11C[0] - 0xE), 0.0f, (f32)(p->x11C[0] - 0xE) + (f32)(p->x11C[2] * v) / 100.0f, 448.0f));
         Pane_SetRectTransformed(p->x110[i], 1);
@@ -291,11 +292,11 @@ extern "C" void SuccessLovePage_Build(void *arg0) {
             p->x110[i]->v10(0);
         }
         p->x104[i] = ((void *(*)(void *, void *))Button_Create)(p, p->xF0);
-        Layout_LoadPoint(&a.x, 0x104B, (s32)s5A478[i]);
+        Layout_LoadPoint(&a.x, FILE_ScsLoveSense, (s32)s5A478[i]);
         if ((i == 0 && p->x121 != 0) || (i == 1 && p->x122 != 0) || (i == 2 && p->x123 != 0)) {
-            ((void (*)(void *, s32, s32))Button_SetPicture)(p->x104[i], 0x104B, lbl_1_data_5A418[i][k]);
+            ((void (*)(void *, s32, s32))Button_SetPicture)(p->x104[i], FILE_ScsLoveSense, lbl_1_data_5A418[i][k]);
         } else {
-            ((void (*)(void *, s32, s32))Button_SetPicture)(p->x104[i], 0x104B, s5A448[i]);
+            ((void (*)(void *, s32, s32))Button_SetPicture)(p->x104[i], FILE_ScsLoveSense, s5A448[i]);
         }
         Pane_SetPos(p->x104[i], &a);
         Pane_SetRoot(p->x104[i], 0);

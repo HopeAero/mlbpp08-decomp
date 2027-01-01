@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -324,7 +325,7 @@ extern "C" void ExpansionMenu_Release(u8 *arg0) {
 #pragma cplusplus reset
 
 /* packs the page needs (0 ends the list) */
-const u32 packs64B39C[3] = { 0x845, 0x1039, 0 };
+const u32 packs64B39C[3] = { FILE_season_opening_expansionsetting, FILE_season_team_name, 0 };
 #pragma cplusplus on
 /* Hides the cursor while the screen of the expansion teams comes in. */
 extern "C" void ExpansionMenu_HideForEntry(u8 *arg0) {
@@ -379,7 +380,7 @@ s32 ExpansionMenu_AreFilesReady(void) {
 /* Builds the screen of the expansion teams with a cursor of three rows: go on, first team, second team. */
 void ExpansionMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x845, 0x400003B0);
+    Screen_AddTitle(arg0, FILE_season_opening_expansionsetting, 0x400003B0);
     ListCursor_InitLine((u8 *)arg0 + 0x2BA8, 3, 0, 0);
     ExpansionMenu_BuildParts(arg0);
     ExpansionMenu_DrawCursor(arg0, 1);
@@ -546,7 +547,7 @@ extern "C" void ExpansionMenu_BuildParts(void *selfv) {
     self->x2c28 = SeasonButton_New((void *)Screen_GetLayer(self, 0xC), 0);
     Pane_SetRoot(self->x2c28, 0);
     V64B9A0z v70;
-    SeasonLayout_GetPicturePosition(&v70, 0x845, 0x40000070);
+    SeasonLayout_GetPicturePosition(&v70, FILE_season_opening_expansionsetting, 0x40000070);
     Pane_SetPos(self->x2c28, &v70);
     for (i = 0; i < 4; i++) {
         self->x2c18[i] = Screen_CreatePanel((void *)Screen_GetLayer(self, 9), 0);
@@ -554,19 +555,19 @@ extern "C" void ExpansionMenu_BuildParts(void *selfv) {
         t = (T64B9A0z *)((u32)a + i * sizeof(T64B9A0z));
         from = t->a;
         V64B9A0z v60;
-        SeasonLayout_GetPicturePosition(&v60, 0x845, from);
+        SeasonLayout_GetPicturePosition(&v60, FILE_season_opening_expansionsetting, from);
         Pane_SetPos(self->x2c18[i], &v60);
         to = t->b;
         V64B9A0z v50;
-        SeasonLayout_GetIntegerBounds(&v50, 0x845, from, to);
+        SeasonLayout_GetIntegerBounds(&v50, FILE_season_opening_expansionsetting, from, to);
         ((O64B9A0s *)self->x2c18[i])->v40((f32)Rect_GetWidth(&v50));
         V64B9A0z v40;
-        SeasonLayout_GetIntegerBounds(&v40, 0x845, from, to);
+        SeasonLayout_GetIntegerBounds(&v40, FILE_season_opening_expansionsetting, from, to);
         ((O64B9A0s *)self->x2c18[i])->v44((f32)Rect_GetHeight(&v40));
     }
     self->x2c2c = ((void *(*)(void *))Window_New)((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->x2c2c, 0);
-    Window_AddTextArray(self->x2c2c, 0x845, b, 3, 0, 0);
+    Window_AddTextArray(self->x2c2c, FILE_season_opening_expansionsetting, b, 3, 0, 0);
     for (i = 0; i < 2; i++) {
         cell = i == 0 ? K41_64B9A0 : K42_64B9A0;
         e = SeasonSetup_FindTeamEntryByCode(SeasonSetup_Get(), cell);
@@ -574,7 +575,7 @@ extern "C" void ExpansionMenu_BuildParts(void *selfv) {
         self->x2c34[i] = TeamName_Create((void *)Screen_GetLayer(self, 9), 1, 1);
         Pane_SetRoot(self->x2c34[i], 0);
         V64B9A0z v30;
-        SeasonLayout_GetPicturePosition(&v30, 0x845, c[i]);
+        SeasonLayout_GetPicturePosition(&v30, FILE_season_opening_expansionsetting, c[i]);
         Pane_SetPos(self->x2c34[i], &v30);
         u8 *p = fn_1_2B9FAC(Season_GetPlaceRecord(i + 0x1E));
         TeamName_Show(self->x2c34[i], g, *(s32 *)((u8 *)e + 8), (s32)p);
@@ -582,7 +583,7 @@ extern "C" void ExpansionMenu_BuildParts(void *selfv) {
     self->x2c30 = HelpBox_New((void *)Screen_GetLayer(self, 0xB), 0x100, 0x30);
     Pane_SetRoot(self->x2c30, 0);
     V64B9A0z v20;
-    SeasonLayout_GetPicturePosition(&v20, 0x845, 0x40000094);
+    SeasonLayout_GetPicturePosition(&v20, FILE_season_opening_expansionsetting, 0x40000094);
     Pane_SetPos(self->x2c30, &v20);
     self->x2c14 = CursorFrame_New((void *)Screen_GetLayer(self, 9), 0);
     Pane_SetRoot(self->x2c14, 0);

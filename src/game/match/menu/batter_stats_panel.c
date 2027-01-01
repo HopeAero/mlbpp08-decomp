@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/menu/types.h"
 #include "game/screen.h"
@@ -133,26 +134,26 @@ extern "C" void BatterStatsPanel_Build(u8 *self) {
     f32 ofs = 0.0f;
     s32 i;
     ((BatterStatsPanel *)self)->surfBuilder = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(((BatterStatsPanel *)self)->surfBuilder, 0x64c, t[0]);
-    SurfBuilder_AddGroup(((BatterStatsPanel *)self)->surfBuilder, 0x64c, t[1]);
-    SurfBuilder_AddFromFile(((BatterStatsPanel *)self)->surfBuilder, 0x64c, t[2]);
+    SurfBuilder_AddGroup(((BatterStatsPanel *)self)->surfBuilder, FILE_env_time_score, t[0]);
+    SurfBuilder_AddGroup(((BatterStatsPanel *)self)->surfBuilder, FILE_env_time_score, t[1]);
+    SurfBuilder_AddFromFile(((BatterStatsPanel *)self)->surfBuilder, FILE_env_time_score, t[2]);
     Screen_AttachNode(self + 0xe0, self);
     Pane_SetRoot(self + 0xe0, 0);
     Picture_SetData(self + 0xe0, SurfBuilder_Build(((BatterStatsPanel *)self)->surfBuilder, 1));
     Math_ClearVec4(&v1);
-    Layout_LoadPoint(&v1, 0x64c, t[3]);
+    Layout_LoadPoint(&v1, FILE_env_time_score, t[3]);
     ((BatterStatsPanel *)self)->playerPlate = PlayerPlate_New(self, 1);
     Pane_SetRoot(((BatterStatsPanel *)self)->playerPlate, 0);
     Pane_SetPosXY(((BatterStatsPanel *)self)->playerPlate, v1.v[0], v1.v[1]);
     Math_ClearVec4(&v2);
-    Layout_LoadPoint(&v2, 0x64c, t[4]);
+    Layout_LoadPoint(&v2, FILE_env_time_score, t[4]);
     ((BatterStatsPanel *)self)->batterGradeRow = BatterGradeRow_New(self, 1);
     Pane_SetRoot(((BatterStatsPanel *)self)->batterGradeRow, 0);
     Pane_SetPosXY(((BatterStatsPanel *)self)->batterGradeRow, v2.v[0] + ofs, v2.v[1] + ofs);
     ids = *(Ids25E49C *)&t[5];
     for (i = 0; i < 4; i++) {
         Math_ClearVec4(&v3);
-        Layout_LoadPoint(&v3, 0x64c, ids.a[i]);
+        Layout_LoadPoint(&v3, FILE_env_time_score, ids.a[i]);
         o = NumberText_Create(self, 2, 0x10);
         Pane_SetRoot(o, 0);
         NumberText_SetAlign(o, 0);
@@ -161,7 +162,7 @@ extern "C" void BatterStatsPanel_Build(u8 *self) {
         ((void **)(self + 0x1ec))[i] = o;
     }
     Math_ClearVec4(&v4);
-    Layout_LoadPoint(&v4, 0x64c, 0x40000128);
+    Layout_LoadPoint(&v4, FILE_env_time_score, 0x40000128);
     ((BatterStatsPanel *)self)->label = Label_Add(self, (void *)0x80, (void *)0x80);
     Pane_SetRoot(((BatterStatsPanel *)self)->label, 0);
     Pane_SetPosXY(((BatterStatsPanel *)self)->label, v4.v[0], v4.v[1]);

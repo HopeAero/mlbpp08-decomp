@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -700,7 +701,7 @@ void GameRoot_Release(u8 *arg0) {
     GameRoot_FreeGameData(arg0);
     fn_1_B8B24(arg0);
     GameRoot_DetachLayers(arg0);
-    FileLoader_Release(Engine_GetFiles(), 0x202);
+    FileLoader_Release(Engine_GetFiles(), FILE_env_nowloading);
     if (arg0[0x4CC] != 0) {
         FileLoader_ReleaseList(Engine_GetFiles(), (s32)((char *)lbl_1_rodata_9B08));
         if (gGameData != 0) {
@@ -769,20 +770,22 @@ void GameRoot_RunLoading(u8 *self, s32 msg) {
         goto done;
     s0:
         if (self[0x4CC] == 0) {
-            gGameDataSize = (((s32 (*)(void *, s32))FileLoader_GetFileSize)(Engine_GetFiles(), 0x609) + 0x1F) & ~0x1F;
+            gGameDataSize = (((s32 (*)(void *, s32))FileLoader_GetFileSize)(Engine_GetFiles(), FILE_game_data) + 0x1F) & ~0x1F;
             gGameData = ((void *(*)(void *, u32, s32))Heap_AllocFromTail)(gMem1Heap, gGameDataSize, 0x20);
             FileLoader_RequestList(Engine_GetFiles(), (const s32 *)((char *)lbl_1_rodata_9B08));
-            ((void (*)(void *, s32))FileLoader_Request)(Engine_GetFiles(), 0x609);
+            ((void (*)(void *, s32))FileLoader_Request)(Engine_GetFiles(), FILE_game_data);
             self[0x4CC] = 1;
         }
         ((void (*)(s32))HomeMenu_SetBlocked)(1);
         *(s32 *)(self + 0x4E0) = 1;
         goto done;
     s1:
-        if (FileLoader_AreLoaded(Engine_GetFiles(), (const s32 *)((char *)lbl_1_rodata_9B08)) != 0 && FileLoader_IsLoaded(Engine_GetFiles(), 0x609) != 0) {
-            memcpy(gGameData, ((void *(*)(void *, s32))FileLoader_GetBuffer)(Engine_GetFiles(), 0x609), gGameDataSize);
-            FileLoader_Release(Engine_GetFiles(), 0x609);
-            ((void (*)(void *, s32))FileLoader_Request)(Engine_GetFiles(), 0x202);
+        if (FileLoader_AreLoaded(Engine_GetFiles(),
+            (const s32 *)((char *)lbl_1_rodata_9B08)) != 0 && FileLoader_IsLoaded(Engine_GetFiles(),
+            FILE_game_data) != 0) {
+            memcpy(gGameData, ((void *(*)(void *, s32))FileLoader_GetBuffer)(Engine_GetFiles(), FILE_game_data), gGameDataSize);
+            FileLoader_Release(Engine_GetFiles(), FILE_game_data);
+            ((void (*)(void *, s32))FileLoader_Request)(Engine_GetFiles(), FILE_env_nowloading);
             *(s32 *)(self + 0x4E0) = 2;
         }
         goto done;
@@ -1121,7 +1124,7 @@ extern "C" void *RunnerBoxes_Destroy(SB90F0 *self, s32 flag) {
 #pragma use_lmw_stmw reset
 #pragma ppc_iro_level reset
 
-const s32 lbl_1_rodata_9B08[4] = { 3411, 3081, 0, 0 };
+const s32 lbl_1_rodata_9B08[4] = { FILE_PWM_mii, FILE_env_voice_data, 0, 0 };
 void *lbl_1_data_F650[3] = { 0, (void *)0xffffffff, (void *)fn_1_B8DB0 };
 char lbl_1_data_F65C[14] = "StepSoundLoad";
 void *lbl_1_data_F66C[3] = { 0, (void *)0xffffffff, (void *)GameRoot_RunGame };

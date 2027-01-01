@@ -1,5 +1,6 @@
 /* Functions from 0x0024FF9C to 0x00251EDC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -392,7 +393,9 @@ extern "C" void OffenseSubMenu_Init(Obj250BB8 *arg0) {
 }
 
 /* packs the page needs (0 ends the list) */
-const u32 packs250CC0[11] = { 0x1F, 0x687, 0xBDD, 0x69B, 0x6B0, 0x6D8, 0x689, 0x219, 0x29F, 0x7BF, 0 };
+const u32 packs250CC0[11] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_order_common,
+    FILE_env_time_parts, FILE_env_time_offense, FILE_env_ability_chr, FILE_env_arrange_teamflag, FILE_env_ability_plate,
+    FILE_env_special_ability, 0 };
 /* Frees the main panel and base resources of a batting substitution screen. */
 extern "C" void OffenseSubMenu_Release(void *self) {
     u8 *arg0 = (u8 *)self;
@@ -796,13 +799,13 @@ extern "C" void OffenseSubMenu_BuildParts(O2514F4 *self) {
     u8 *o = (u8 *)self;
     V2514F4 a;
     Math_ClearVec4(&a);
-    Layout_LoadPoint(&a, 0x6d8, titlePos2514);
+    Layout_LoadPoint(&a, FILE_env_time_offense, titlePos2514);
     *(void **)(o + 0x3524) = Screen_CreatePanel((void *)Screen_GetLayer(o, 4), 0);
     Pane_SetRoot(*(void **)(o + 0x3524), 0);
     (*(P2514F4 **)(o + 0x3524))->vf3C(499.0f, 267.0f);
     Pane_SetPosXY(*(void **)(o + 0x3524), a.x, a.y);
-    Screen_AddPicture(o, 0x6d8, headerPic2514, 0xb);
-    Screen_AddPicture(o, 0x6d8, footerPic2514, 0xb);
+    Screen_AddPicture(o, FILE_env_time_offense, headerPic2514, 0xb);
+    Screen_AddPicture(o, FILE_env_time_offense, footerPic2514, 0xb);
     Screen_AttachNode(o + 0x3360, (void *)Screen_GetLayer(o, 0xb));
     Pane_SetRoot(o + 0x3360, 0);
     Pane_SetRect(o + 0x3360, lbl_1_bss_E9C0);
@@ -812,7 +815,7 @@ extern "C" void OffenseSubMenu_BuildParts(O2514F4 *self) {
     Pane_SetRoot(o + 0x3440, 0);
     V2514F4 b;
     Math_ClearVec4(&b);
-    Layout_LoadPoint(&b, 0x6d8, listPos2514);
+    Layout_LoadPoint(&b, FILE_env_time_offense, listPos2514);
     for (s32 i = 0; i < 0x27; i++) {
         void *p = OffenseRow_New(o + 0x3440, o);
         Pane_SetRoot(p, 0);
@@ -823,8 +826,8 @@ extern "C" void OffenseSubMenu_BuildParts(O2514F4 *self) {
     Math_ClearVec4(&c);
     V2514F4 d;
     Math_ClearVec4(&d);
-    Layout_LoadPoint(&c, 0x6d8, cursorTop2514);
-    Layout_LoadPoint(&d, 0x6d8, cursorNext2514);
+    Layout_LoadPoint(&c, FILE_env_time_offense, cursorTop2514);
+    Layout_LoadPoint(&d, FILE_env_time_offense, cursorNext2514);
     *(void **)(o + 0x3520) = ScrollBar_Add(o, 0.125f, (void *)Screen_GetLayer(o, 0xb), 0x28, 8, 7, (s32)(d.y - c.y), 0, 0);
     Pane_SetRoot(fn_1_10D1C(*(void **)(o + 0x3520)), 0);
     ScrollBar_SetPos(*(void **)(o + 0x3520), c.x, c.y);

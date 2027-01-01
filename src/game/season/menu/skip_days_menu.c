@@ -1,5 +1,6 @@
 /* Functions from 0x005C6D04 to 0x005E5DE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -1052,7 +1053,8 @@ void SkipDaysMenu_RequestFiles(void *arg0) {
 extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void fn_1_6063E4(void *, s32);
 extern "C" void SkipDaysMenu_FillStandings(void *);
-const s32 lbl_1_rodata_3D558[7] = { 4153, 3375, 1700, 1688, 1699, 2783, 0 };
+const s32 lbl_1_rodata_3D558[7] = { FILE_season_team_name, FILE_season_team_stats_order, FILE_season_mask,
+    FILE_season_match, FILE_season_simulation, FILE_season_pawa_code, 0 };
 
 extern "C" void SkipDaysMenu_Build(u8 *arg0) {
     s32 *t = layout5DF;
@@ -1061,10 +1063,10 @@ extern "C" void SkipDaysMenu_Build(u8 *arg0) {
     f32 c[4] __attribute__((aligned(16)));
     f32 d[4] __attribute__((aligned(16)));
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x6A3, t[0]);
+    Screen_AddTitle(arg0, FILE_season_simulation, t[0]);
     *(void **)(arg0 + 0x2BAC) = ((VObj5DF778 *)arg0)->vfF0((void *)Screen_GetLayer(arg0, 0xC));
     *(void **)(arg0 + 0x2BB4) = Node_AddChild((void *)Screen_GetLayer(arg0, 0));
-    SeasonLayout_GetPicturePosition(a, 0x6A3, t[1]);
+    SeasonLayout_GetPicturePosition(a, FILE_season_simulation, t[1]);
     Pane_SetPos(*(void **)(arg0 + 0x2BB4), a);
     Pane_SetRoot(*(void **)(arg0 + 0x2BB4), 0);
     *(void **)(arg0 + 0x2BB0) = StandingsTable_New(arg0, *(void **)(arg0 + 0x2BB4));
@@ -1073,9 +1075,9 @@ extern "C" void SkipDaysMenu_Build(u8 *arg0) {
     *(s32 *)(arg0 + 0x2BA8) = ((VObj5DF778 *)arg0)->vfF8();
     *(void **)(arg0 + 0x2BB8) = SkipMessageWindow_New(arg0, (void *)Screen_GetLayer(arg0, 0xD), 0, 0);
     Pane_SetRoot(*(void **)(arg0 + 0x2BB8), 0);
-    SeasonLayout_GetPicturePosition(b, 0x6A3, t[2]);
+    SeasonLayout_GetPicturePosition(b, FILE_season_simulation, t[2]);
     Pane_SetPos(*(void **)(arg0 + 0x2BB8), b);
-    SeasonLayout_GetPictureSpanByPair(d, 0x6A3, &t[2]);
+    SeasonLayout_GetPictureSpanByPair(d, FILE_season_simulation, &t[2]);
     Vec_Divide(c, d, 2.0f);
     Pane_AddPos(*(void **)(arg0 + 0x2BB8), c);
     Node_SetDrawPassTree(*(void **)(arg0 + 0x2BB8), 8);

@@ -1,5 +1,6 @@
 /* Functions from 0x0024FF9C to 0x00251EDC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -186,7 +187,7 @@ extern "C" void OffenseRow_Build(u8 *arg0, s32 arg1) {
     s32 kind;
     Screen_AttachNode(arg0 + 0xE0, arg0);
     Pane_SetRoot(arg0 + 0xE0, 0);
-    Picture_SetData(arg0 + 0xE0, (void *)((s32)Picture_ResolveData(0x6D8, (s32)lbl_1_data_64810)));
+    Picture_SetData(arg0 + 0xE0, (void *)((s32)Picture_ResolveData(FILE_env_time_offense, (s32)lbl_1_data_64810)));
     Pane_SetX(arg0 + 0xE0, x);
     kind = 0;
     if ((*(u32 *)Match_GetRules() >> 6) & 1) {
@@ -209,9 +210,9 @@ void OffenseRow_SetAlternateBack(u8 *arg0, s32 arg1) {
     s32 saved = Picture_IsAutoPos(arg0 + 0xE0);
     Picture_SetAutoPos(arg0 + 0xE0, 0);
     if (arg1 != 0) {
-        Picture_SetData(arg0 + 0xE0, (void *)((s32)Picture_ResolveData(0x6D8, (s32)lbl_1_data_64814)));
+        Picture_SetData(arg0 + 0xE0, (void *)((s32)Picture_ResolveData(FILE_env_time_offense, (s32)lbl_1_data_64814)));
     } else {
-        Picture_SetData(arg0 + 0xE0, (void *)((s32)Picture_ResolveData(0x6D8, (s32)lbl_1_data_64810)));
+        Picture_SetData(arg0 + 0xE0, (void *)((s32)Picture_ResolveData(FILE_env_time_offense, (s32)lbl_1_data_64810)));
     }
     Picture_SetAutoPos(arg0 + 0xE0, saved);
 }

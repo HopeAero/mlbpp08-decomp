@@ -838,7 +838,7 @@ void AnimPicture_Start(s32 arg0, void *arg1) {
     PictureAnim_SetPlaying((void *)(*(s32 *)(arg0 + 0x1E0)), 1);
 }
 
-void fn_1_159B8(void *arg0, s32 arg1, s32 arg2) {
+void fn_1_159B8(void *arg0, s32 file, s32 offset) {
     void PictureAnim_Load(s32);
     PictureAnim_Load(M2C_FIELD(arg0, s32 *, 0x1E0));
 }

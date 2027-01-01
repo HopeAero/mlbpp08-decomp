@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "game/screen.h"
@@ -685,15 +686,15 @@ extern "C" s32 CutIn_Build(CutIn_A1BA4 *self) {
     models = 0;
     curves = 0;
     if (self->set == 0) {
-        self->modelFile = 0x67C;
-        self->curveFile = 0x67D;
-        self->sources = (u8 (*)[2])(s32 *)FileData_GetAddress(0x67C, 0x4001F8D0);
+        self->modelFile = FILE_homerun_effect_jp_mdl;
+        self->curveFile = FILE_homerun_effect_jp_mot;
+        self->sources = (u8 (*)[2])(s32 *)FileData_GetAddress(FILE_homerun_effect_jp_mdl, 0x4001F8D0);
         models = (s32 *)FileData_GetAddress(self->modelFile, 0x4001F850);
         curves = (s32 *)FileData_GetAddress(self->curveFile, 0x40028780);
     } else if (self->set == 1) {
-        self->modelFile = 0x67E;
-        self->curveFile = 0x67F;
-        self->sources = (u8 (*)[2])(s32 *)FileData_GetAddress(0x67E, 0x400185C0);
+        self->modelFile = FILE_homerun_effect_us_mdl;
+        self->curveFile = FILE_homerun_effect_us_mot;
+        self->sources = (u8 (*)[2])(s32 *)FileData_GetAddress(FILE_homerun_effect_us_mdl, 0x400185C0);
         models = (s32 *)FileData_GetAddress(self->modelFile, 0x40018540);
         curves = (s32 *)FileData_GetAddress(self->curveFile, 0x400125A0);
         self->camera->y = 0.0f;

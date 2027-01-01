@@ -1,5 +1,6 @@
 /* Functions from 0x00699740 to 0x00699E58 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -223,19 +224,19 @@ void fn_1_699AF8(void *arg0) {
 
     s->xec = Window_New(s);
     Pane_SetRoot(s->xec, 0);
-    Window_AddPanelByPair(s->xec, 0x949, lbl_1_data_15F640, 0, 0);
-    Window_AddPanelByPair(s->xec, 0x949, lbl_1_data_15F648, 1, 0);
-    Window_AddTextArray(s->xec, 0x949, lbl_1_data_15F5D0, 2, 0, 0);
-    Window_AddText(s->xec, 0x949, lbl_1_data_15F5D8[s->x160], 0, 0);
+    Window_AddPanelByPair(s->xec, FILE_season_money, lbl_1_data_15F640, 0, 0);
+    Window_AddPanelByPair(s->xec, FILE_season_money, lbl_1_data_15F648, 1, 0);
+    Window_AddTextArray(s->xec, FILE_season_money, lbl_1_data_15F5D0, 2, 0, 0);
+    Window_AddText(s->xec, FILE_season_money, lbl_1_data_15F5D8[s->x160], 0, 0);
     if (s->x160 == 0) {
-        Window_AddPictureArray(s->xec, 0x949, lbl_1_data_15F5E0, 0xC, 0, 0);
+        Window_AddPictureArray(s->xec, FILE_season_money, lbl_1_data_15F5E0, 0xC, 0, 0);
     } else {
-        Window_AddPictureArray(s->xec, 0x949, lbl_1_data_15F610, 0xA, 0, 0);
+        Window_AddPictureArray(s->xec, FILE_season_money, lbl_1_data_15F610, 0xA, 0, 0);
     }
     s->xe8 = ((void *(*)(void))TimedValue_New)();
     s->xf4 = DriftingTeamMark_New(s);
     Pane_SetRoot(s->xf4, 0);
-    DriftingTeamMark_PlaceMarks(s->xf4, 0x949, lbl_1_data_15F670);
+    DriftingTeamMark_PlaceMarks(s->xf4, FILE_season_money, lbl_1_data_15F670);
     DriftingTeamMark_SetTeam(s->xf4, (s32)Season_GetUserTeam());
     for (i = 0; i < 3; i++) {
         o = NumberText_Create(s, 2, 0x10);
@@ -244,21 +245,21 @@ void fn_1_699AF8(void *arg0) {
         NumberText_SetAlign(o, 1);
         NumberText_SetColor(o, 4);
         if (lbl_1_data_15F650[i] != 0) {
-            SeasonLayout_GetPicturePosition(&v30, 0x949, lbl_1_data_15F650[i]);
+            SeasonLayout_GetPicturePosition(&v30, FILE_season_money, lbl_1_data_15F650[i]);
             Pane_SetPos(o, &v30);
         }
     }
     NumberText_SetValue(s->f8[2], 0, 1, 0);
     c_699AF8(s->f8[2], 0);
     for (j = 0; j < 4; j++) {
-        p4 = Picture_AddFromFile(s, 0x949, lbl_1_data_15F638, 0);
+        p4 = Picture_AddFromFile(s, FILE_season_money, lbl_1_data_15F638, 0);
         s->x134[j] = p4;
         Picture_SetAutoPos(p4, 0);
-        SeasonLayout_GetPicturePosition(&v20, 0x949, lbl_1_data_15F660[j]);
+        SeasonLayout_GetPicturePosition(&v20, FILE_season_money, lbl_1_data_15F660[j]);
         Pane_SetPos(p4, &v20);
     }
     s->xf0 = Node_AddChild(s);
-    SeasonLayout_GetPicturePosition(&v10, 0x949, lbl_1_data_15F678[0]);
+    SeasonLayout_GetPicturePosition(&v10, FILE_season_money, lbl_1_data_15F678[0]);
     Pane_SetPos(s->xf0, &v10);
     s->x164 = s->x160 == 0 ? 12 : 10;
     for (k = 0; k < s->x164; k++) {
@@ -269,9 +270,9 @@ void fn_1_699AF8(void *arg0) {
     }
     {
         s32 *p = lbl_1_data_15F688[s->x160];
-        s->x150 = SeasonLayout_GetMarkerWidth(0x949, p[0], p[1]);
+        s->x150 = SeasonLayout_GetMarkerWidth(FILE_season_money, p[0], p[1]);
     }
-    s->x154 = SeasonLayout_GetMarkerHeight(0x949, lbl_1_data_15F660[0], lbl_1_data_15F660[1]);
+    s->x154 = SeasonLayout_GetMarkerHeight(FILE_season_money, lbl_1_data_15F660[0], lbl_1_data_15F660[1]);
 }
 #pragma auto_inline reset
 #pragma dont_inline reset

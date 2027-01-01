@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -1779,7 +1780,7 @@ extern "C" void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 extern void *lbl_1_data_156D58[];
 extern void *ListCursor_Create(void *);
 
-static const s32 screenFiles642[2] = { 0x7EF, 0 };
+static const s32 screenFiles642[2] = { FILE_season_opening_customleague, 0 };
 #pragma cplusplus on
 /* Sets a point to zero. */
 extern "C" inline void Math_ClearVec4(void *arg) {
@@ -1935,7 +1936,7 @@ void CustomLeagueMenu_Build(L642A_Obj *arg0) {
     extern void CustomLeague_LoadTeams(void *);
     extern void CustomLeagueMenu_RefreshLayoutCursor(void *, s32);
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x7EF, 0x40000898);
+    Screen_AddTitle(arg0, FILE_season_opening_customleague, 0x40000898);
     ListCursor_InitLine(arg0->m2C14, 2, 1, 0);
     ListCursor_SetOrientation(arg0->m2BA8, 1);
     fn_1_8216C(arg0->m2BA8, 1);
@@ -2452,20 +2453,20 @@ extern "C" void CustomLeagueMenu_BuildLeagueGrid(S643BC4 *self) {
         Pane_SetRoot(self->x3bac[i], 0);
         if (i == 0) Panel_SetPalette(self->x3bac[i], 2);
         else if (i == 1) Panel_SetPalette(self->x3bac[i], 0);
-        SeasonLayout_GetPicturePosition(&v70, 0x7EF, pos[i * 2]);
+        SeasonLayout_GetPicturePosition(&v70, FILE_season_opening_customleague, pos[i * 2]);
         Pane_SetPos(self->x3bac[i], &v70);
-        SeasonLayout_GetIntegerBounds(&v60, 0x7EF, pos[i * 2], pos[i * 2 + 1]);
+        SeasonLayout_GetIntegerBounds(&v60, FILE_season_opening_customleague, pos[i * 2], pos[i * 2 + 1]);
         ((O643BC4 *)self->x3bac[i])->vf40(Rect_GetWidth(&v60));
-        SeasonLayout_GetIntegerBounds(&v50, 0x7EF, pos[i * 2], pos[i * 2 + 1]);
+        SeasonLayout_GetIntegerBounds(&v50, FILE_season_opening_customleague, pos[i * 2], pos[i * 2 + 1]);
         ((O643BC4 *)self->x3bac[i])->vf44(Rect_GetHeight(&v50));
     }
     self->x3ba8 = Window_New((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->x3ba8, 0);
-    Window_AddTextArray(self->x3ba8, 0x7EF, g, 6, 0, 0);
+    Window_AddTextArray(self->x3ba8, FILE_season_opening_customleague, g, 6, 0, 0);
     for (s32 button = 0; button < 2; button++) {
         self->x3bc4[button] = SeasonButton_New((void *)Screen_GetLayer(self, 0xC), button);
         Pane_SetRoot(self->x3bc4[button], 0);
-        SeasonLayout_GetPicturePosition(&v40, 0x7EF, h[button]);
+        SeasonLayout_GetPicturePosition(&v40, FILE_season_opening_customleague, h[button]);
         Pane_SetPos(self->x3bc4[button], &v40);
     }
     {
@@ -2475,7 +2476,7 @@ extern "C" void CustomLeagueMenu_BuildLeagueGrid(S643BC4 *self) {
         self->x2fd4 = t->x14;
         self->x3bcc = SeasonTeamCell_New((void *)Screen_GetLayer(self, 9), 2, 1);
         Pane_SetRoot(self->x3bcc, 0);
-        SeasonLayout_GetPicturePosition(&v30, 0x7EF, 0x400000F8);
+        SeasonLayout_GetPicturePosition(&v30, FILE_season_opening_customleague, 0x400000F8);
         SeasonTeamCell_PlaceAt(self->x3bcc, &v30);
         SeasonTeamCell_ShowTeamWithNumber(self->x3bcc, u, t->x8, t->x10, t->x14);
     }
@@ -2487,9 +2488,9 @@ extern "C" void CustomLeagueMenu_BuildLeagueGrid(S643BC4 *self) {
         Math_ClearVec4(&a);
         Math_ClearVec4(&b);
         Math_ClearVec4(&c);
-        Layout_LoadPoint(&a, 0x7EF, quad[(int)(n * 3)]);
-        Layout_LoadPoint(&c, 0x7EF, quad[(int)(n * 3 + 1)]);
-        Layout_LoadPoint(&b, 0x7EF, quad[(int)(n * 3 + 2)]);
+        Layout_LoadPoint(&a, FILE_season_opening_customleague, quad[(int)(n * 3)]);
+        Layout_LoadPoint(&c, FILE_season_opening_customleague, quad[(int)(n * 3 + 1)]);
+        Layout_LoadPoint(&b, FILE_season_opening_customleague, quad[(int)(n * 3 + 2)]);
         for (k = 0; k < 21; k++) {
             f32 dx, x0, x1;
             x1 = c.x;
@@ -2508,10 +2509,10 @@ extern "C" void CustomLeagueMenu_BuildLeagueGrid(S643BC4 *self) {
         Pane_SetRoot(self->x3c7c[div], 0);
         NumberText_SetAlign(self->x3c7c[div], 1);
         NumberText_SetColor(self->x3c7c[div], div / 3 ? 3 : 1);
-        SeasonLayout_GetPicturePosition(&v20, 0x7EF, ids[div]);
+        SeasonLayout_GetPicturePosition(&v20, FILE_season_opening_customleague, ids[div]);
         Pane_SetPos(self->x3c7c[div], &v20);
     }
-    self->x3c78 = Picture_AddFromFile((void *)Screen_GetLayer(self, 9), 0x7EF, x, 0);
+    self->x3c78 = Picture_AddFromFile((void *)Screen_GetLayer(self, 9), FILE_season_opening_customleague, x, 0);
     ((O643BC4 *)self->x3c78)->vf10(0);
     for (s32 page = 0; page < 2; page++) {
         self->x3bbc[page] = CursorFrame_New((void *)Screen_GetLayer(self, 0xC), 0);

@@ -1,5 +1,6 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/save/types.h"
 #include "engine/system/engine.h"
@@ -2391,9 +2392,9 @@ struct A68A70 { char pad[0x60c0]; char a[8][0x1200]; };
 static inline void *Load68A70(s32 sizeId, s32 dataId) {
     void *buf;
     u32 size;
-    size = *(u32 *)FileData_GetAddress(0x481, sizeId);
+    size = *(u32 *)FileData_GetAddress(FILE_mem_card, sizeId);
     buf = ((void *(*)(void *, u32, s32))Heap_Alloc)(gMem2Heap, size, 0x20);
-    memcpy(buf, FileData_GetAddress(0x481, dataId), size);
+    memcpy(buf, FileData_GetAddress(FILE_mem_card, dataId), size);
     ((void (*)(void *))TPLBind)(buf);
     return buf;
 }
@@ -6470,7 +6471,7 @@ __declspec(section ".rodata") T3 lbl_1_rodata_3DD0 = { { 14, 15, 16 } };
 __declspec(section ".rodata") T3 lbl_1_rodata_3DDC = { { 17, 18, 19 } };
 __declspec(section ".rodata") T3 lbl_1_rodata_3DE8 = { { 22, 23, 24 } };
 __declspec(section ".rodata") T3 lbl_1_rodata_3DF4 = { { 25, 26, 27 } };
-const s32 lbl_1_rodata_3E00[2] = { 1153, 0 };
+const s32 lbl_1_rodata_3E00[2] = { FILE_mem_card, 0 };
 
 extern "C" void SaveWindow_UpdateProgress(S6F7C8 *arg0_)
 {
@@ -6742,9 +6743,9 @@ void ButtonCodeTask_SetCode(void *arg0, s32 arg1, u8 *arg2) {
 }
 #pragma function_align reset
 void *PawaCode_GetText(s32 arg0, s32 arg1) {
-    s32 *p = (s32 *)FileData_GetAddress(0xD59, 0x40000594);
-    p = (s32 *)FileData_GetAddress(0xD59, p[arg0]);
-    return FileData_GetAddress(0xD59, p[arg1]);
+    s32 *p = (s32 *)FileData_GetAddress(FILE_common_pawa_code, 0x40000594);
+    p = (s32 *)FileData_GetAddress(FILE_common_pawa_code, p[arg0]);
+    return FileData_GetAddress(FILE_common_pawa_code, p[arg1]);
 }
 
 #pragma cplusplus on

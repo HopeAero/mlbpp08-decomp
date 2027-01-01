@@ -1,5 +1,6 @@
 /* Functions from 0x006925E0 to 0x00694114 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/sound/sound.h"
@@ -525,7 +526,7 @@ extern "C" void OfficeActions_BuildActionRows(void *arg0, s32 arg1, s32 arg2) {
     s32 offset;
     s32 j;
 
-    step = SeasonLayout_GetMarkerHeight(0x7A, lbl_1_data_15F210[0], lbl_1_data_15F210[1]);
+    step = SeasonLayout_GetMarkerHeight(FILE_season_main, lbl_1_data_15F210[0], lbl_1_data_15F210[1]);
     height = OfficeActions_BuildDailyChoices((u8 *)arg0, arg1, arg2);
     items = ((MenuObj *)arg0)->items[arg2];
     for (i = 0, item = items; i < 7; i++, item++) {
@@ -535,8 +536,8 @@ extern "C" void OfficeActions_BuildActionRows(void *arg0, s32 arg1, s32 arg2) {
     table = (const Tri32 *)lbl_1_rodata_41A48;
     for (j = 0, y = 0; j < height; j++) {
         entry = &table[*OfficeActionList_GetStoredAction(list, j)];
-        Picture_Load(PictureHolder_Access(items), 0x7A, entry->y);
-        SeasonLayout_GetPicturePosition(pos, 0x7A, lbl_1_data_15F210[0]);
+        Picture_Load(PictureHolder_Access(items), FILE_season_main, entry->y);
+        SeasonLayout_GetPicturePosition(pos, FILE_season_main, lbl_1_data_15F210[0]);
         ((void (*)(void *, void *))Pane_SetPos)(PictureHolder_Access(items), pos);
         Pane_AddY(PictureHolder_Access(items), y);
         ((VObj693270 *)PictureHolder_Access(items))->vf10(1);
@@ -546,8 +547,8 @@ extern "C" void OfficeActions_BuildActionRows(void *arg0, s32 arg1, s32 arg2) {
     cursor = &((MenuObj *)arg0)->cursors[arg2];
     ListCursor_InitLine(cursor, height, 0, 0);
     ListCursor_SetHorizontalMode(cursor, 0);
-    width = SeasonLayout_GetMarkerWidth(0x7A, lbl_1_data_15F200[0], lbl_1_data_15F200[1]);
-    height = step * (height - 1) + SeasonLayout_GetMarkerHeight(0x7A, lbl_1_data_15F200[0], lbl_1_data_15F200[1]);
+    width = SeasonLayout_GetMarkerWidth(FILE_season_main, lbl_1_data_15F200[0], lbl_1_data_15F200[1]);
+    height = step * (height - 1) + SeasonLayout_GetMarkerHeight(FILE_season_main, lbl_1_data_15F200[0], lbl_1_data_15F200[1]);
     if (arg2 == 1) {
         frame = &((MenuObj *)arg0)->frames[arg2];
         Pane_SetX(WindowBoxHolder_Get(frame), width / 2);
@@ -739,10 +740,10 @@ extern "C" void OfficeActions_BuildActionDisplay(void *arg0, void *arg1) {
     for (i = 0; i < 2; i++, frame++, items++, size++, cells++, mark++, window++) {
         NodeHolder_Set(window, Node_AddChild(NodeHolder_Get((u8 *)arg0 + 0x368)));
         if (i == 0) {
-            SeasonLayout_GetPicturePosition(pos0, 0x7A, data[0]);
+            SeasonLayout_GetPicturePosition(pos0, FILE_season_main, data[0]);
             ((void (*)(void *, void *))Pane_SetPos)(NodeHolder_Access(window), pos0);
         } else {
-            SeasonLayout_GetPicturePosition(pos1, 0x7A, data[2]);
+            SeasonLayout_GetPicturePosition(pos1, FILE_season_main, data[2]);
             ((void (*)(void *, void *))Pane_SetPos)(NodeHolder_Access(window), pos1);
         }
         WindowBoxHolder_Set((VObjDel44E4D4 **)frame, (VObjDel44E4D4 *)WindowBox_New(NodeHolder_Get(window), 0));
@@ -751,14 +752,14 @@ extern "C" void OfficeActions_BuildActionDisplay(void *arg0, void *arg1) {
         cell = *cells;
         for (j = 0; j < 7; j++, cell++, item++) {
             PictureHolder_Set(item, Picture_AddEmpty(NodeHolder_Get(window)));
-            PictureHolder_Set(cell, Picture_AddFromFile(NodeHolder_Get(window), 0x7A, data[6], *size));
-            Pane_AddY(PictureHolder_Access(cell), j * SeasonLayout_GetMarkerHeight(0x7A, data[4], sizes[1]));
+            PictureHolder_Set(cell, Picture_AddFromFile(NodeHolder_Get(window), FILE_season_main, data[6], *size));
+            Pane_AddY(PictureHolder_Access(cell), j * SeasonLayout_GetMarkerHeight(FILE_season_main, data[4], sizes[1]));
             ((VObj693270 *)PictureHolder_Access(cell))->vf10(0);
         }
         CursorFrameHolder_Set(mark, CursorFrame_New(NodeHolder_Get(window), 0));
         Pane_SetRoot(CursorFrameHolder_Access(mark), 0);
         CursorFrame_SetKind(CursorFrameHolder_Access(mark), 0);
-        CursorFrame_FitPictureFromFile(CursorFrameHolder_Access(mark), 0x7A, 0x40029F20, 1);
+        CursorFrame_FitPictureFromFile(CursorFrameHolder_Access(mark), FILE_season_main, 0x40029F20, 1);
     }
     Window_SetStyle(WindowBoxHolder_Get(&((MenuObj *)arg0)->frames[1]), 1);
     OfficeActions_BuildActionRows(arg0, 0, 0);

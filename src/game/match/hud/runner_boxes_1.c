@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "engine/gfx/gfx.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -564,47 +565,47 @@ void RunnerBoxes_HideNames(u8 *); void RunnerBoxes_HideParts(u8 *);  void Math_C
 }
 TexRec_B92C8 stadiumTex_B92C8[42] = {
     { 0, 0, 0 },
-    { 2236, 0x40000020, 0x40008260 },
-    { 2237, 0x40000020, 0x40008260 },
-    { 2267, 0x40000020, 0x40008260 },
-    { 2268, 0x40000020, 0x40008260 },
-    { 2269, 0x40000020, 0x40008260 },
-    { 2238, 0x40000020, 0x40008260 },
-    { 2239, 0x40000020, 0x40008260 },
-    { 2240, 0x40000020, 0x40008260 },
-    { 2241, 0x40000020, 0x40008260 },
-    { 2242, 0x40000020, 0x40008260 },
-    { 2243, 0x40000020, 0x40008260 },
-    { 2244, 0x40000020, 0x40008260 },
-    { 2245, 0x40000020, 0x40008260 },
-    { 2246, 0x40000020, 0x40008260 },
-    { 2247, 0x40000020, 0x40008260 },
-    { 2248, 0x40000020, 0x40008260 },
-    { 2249, 0x40000020, 0x40008260 },
-    { 2250, 0x40000020, 0x40008260 },
-    { 2251, 0x40000020, 0x40008260 },
-    { 2252, 0x40000020, 0x40008260 },
-    { 2253, 0x40000020, 0x40008260 },
-    { 2254, 0x40000020, 0x40008260 },
-    { 2255, 0x40000020, 0x40008260 },
-    { 2256, 0x40000020, 0x40008260 },
-    { 2257, 0x40000020, 0x40008260 },
-    { 2258, 0x40000020, 0x40008260 },
-    { 2259, 0x40000020, 0x40008260 },
-    { 2260, 0x40000020, 0x40008260 },
-    { 2261, 0x40000020, 0x40008260 },
-    { 2262, 0x40000020, 0x40008260 },
-    { 2263, 0x40000020, 0x40008260 },
-    { 2264, 0x40000020, 0x40008260 },
-    { 2954, 0x40000020, 0x40008260 },
-    { 2955, 0x40000020, 0x40008260 },
-    { 3946, 0x40000020, 0x40008260 },
-    { 3945, 0x40000020, 0x40008260 },
-    { 4010, 0x40000020, 0x40008260 },
-    { 3946, 0x40000020, 0x40008260 },
-    { 3945, 0x40000020, 0x40008260 },
-    { 2265, 0x40000020, 0x40008260 },
-    { 2266, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner01, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner02, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner03, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner04, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner05, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner06, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner07, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner08, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner09, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner10, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner11, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner12, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner13, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner14, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner15, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner16, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner17, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner18, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner19, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner20, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner21, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner22, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner23, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner24, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner25, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner26, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner27, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner28, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner29, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner30, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner31, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner32, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner33, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner34, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner35, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner36, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner100, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner35, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner36, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner98, 0x40000020, 0x40008260 },
+    { FILE_env_game_runner99, 0x40000020, 0x40008260 },
 };
 s32 texRect_B92C8[3][4] = {
     { 0, 0, 93, 64 },
@@ -626,19 +627,31 @@ s32 lbl_1_data_F920[4][3][20] = {
         { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
     },
     {
-        { 31, 0x400a9440, 120, 0x400065c4, 31, 0x400a95f0, 120, 0x4000666c, 31, 0x400a95f0, 120, 0x4000666c, 120, 0x4000a734, 0, 0, 31, 0x400a94d0, 120, 0x40006668 },
+        { FILE_env_common, 0x400a9440, FILE_env_game, 0x400065c4, FILE_env_common, 0x400a95f0, FILE_env_game,
+        0x4000666c, FILE_env_common, 0x400a95f0, FILE_env_game, 0x4000666c, FILE_env_game, 0x4000a734, 0, 0,
+        FILE_env_common, 0x400a94d0, FILE_env_game, 0x40006668 },
         { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-        { 31, 0x400a94d0, 120, 0x400065b8, 31, 0x400a9680, 120, 0x40006674, 31, 0x400a9680, 120, 0x40006674, 120, 0x4000a77c, 0, 0, 31, 0x400a94d0, 120, 0x40006670 },
+        { FILE_env_common, 0x400a94d0, FILE_env_game, 0x400065b8, FILE_env_common, 0x400a9680, FILE_env_game,
+        0x40006674, FILE_env_common, 0x400a9680, FILE_env_game, 0x40006674, FILE_env_game, 0x4000a77c, 0, 0,
+        FILE_env_common, 0x400a94d0, FILE_env_game, 0x40006670 },
     },
     {
-        { 31, 0x400a8e84, 120, 0x400065c4, 31, 0x400a9440, 120, 0x4000666c, 31, 0x400a9518, 120, 0x4000666c, 120, 0x4000a734, 0, 0, 31, 0x400a8f14, 120, 0x40006668 },
+        { FILE_env_common, 0x400a8e84, FILE_env_game, 0x400065c4, FILE_env_common, 0x400a9440, FILE_env_game,
+        0x4000666c, FILE_env_common, 0x400a9518, FILE_env_game, 0x4000666c, FILE_env_game, 0x4000a734, 0, 0,
+        FILE_env_common, 0x400a8f14, FILE_env_game, 0x40006668 },
         { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-        { 31, 0x400a8f14, 120, 0x400065b8, 31, 0x400a94d0, 120, 0x40006674, 31, 0x400a95a8, 120, 0x40006674, 120, 0x4000a77c, 0, 0, 31, 0x400a8f14, 120, 0x40006670 },
+        { FILE_env_common, 0x400a8f14, FILE_env_game, 0x400065b8, FILE_env_common, 0x400a94d0, FILE_env_game,
+        0x40006674, FILE_env_common, 0x400a95a8, FILE_env_game, 0x40006674, FILE_env_game, 0x4000a77c, 0, 0,
+        FILE_env_common, 0x400a8f14, FILE_env_game, 0x40006670 },
     },
     {
-        { 31, 0x400a84c0, 120, 0x400065c4, 31, 0x400a8748, 120, 0x4000666c, 31, 0x400a8820, 120, 0x4000666c, 120, 0x4000a734, 0, 0, 31, 0x400a8430, 120, 0x40006668 },
+        { FILE_env_common, 0x400a84c0, FILE_env_game, 0x400065c4, FILE_env_common, 0x400a8748, FILE_env_game,
+        0x4000666c, FILE_env_common, 0x400a8820, FILE_env_game, 0x4000666c, FILE_env_game, 0x4000a734, 0, 0,
+        FILE_env_common, 0x400a8430, FILE_env_game, 0x40006668 },
         { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-        { 31, 0x400a8430, 120, 0x400065b8, 31, 0x400a87d8, 120, 0x40006674, 31, 0x400a88b0, 120, 0x40006674, 120, 0x4000a77c, 0, 0, 31, 0x400a8430, 120, 0x40006670 },
+        { FILE_env_common, 0x400a8430, FILE_env_game, 0x400065b8, FILE_env_common, 0x400a87d8, FILE_env_game,
+        0x40006674, FILE_env_common, 0x400a88b0, FILE_env_game, 0x40006674, FILE_env_game, 0x4000a77c, 0, 0,
+        FILE_env_common, 0x400a8430, FILE_env_game, 0x40006670 },
     },
 };
 s32 lbl_1_data_FCE0[4][3][20] = {
@@ -648,19 +661,37 @@ s32 lbl_1_data_FCE0[4][3][20] = {
         { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
     },
     {
-        { 31, 0x400a9440, 120, 0x40049bb8, 31, 0x400a95f0, 120, 0x40049bec, 31, 0x400a95f0, 120, 0x40049bec, 120, 0x40049cbc, 0, 0, 31, 0x400a94d0, 120, 0x40049be0 },
-        { 31, 0x400a9488, 120, 0x40049bbc, 31, 0x400a9638, 120, 0x40049bf0, 31, 0x400a9638, 120, 0x40049bf0, 120, 0x40049d04, 0, 0, 31, 0x400a94d0, 120, 0x40049be4 },
-        { 31, 0x400a94d0, 120, 0x40049bc0, 31, 0x400a9680, 120, 0x40049bf4, 31, 0x400a9680, 120, 0x40049bf4, 120, 0x40049d4c, 0, 0, 31, 0x400a94d0, 120, 0x40049be8 },
+        { FILE_env_common, 0x400a9440, FILE_env_game, 0x40049bb8, FILE_env_common, 0x400a95f0, FILE_env_game,
+        0x40049bec, FILE_env_common, 0x400a95f0, FILE_env_game, 0x40049bec, FILE_env_game, 0x40049cbc, 0, 0,
+        FILE_env_common, 0x400a94d0, FILE_env_game, 0x40049be0 },
+        { FILE_env_common, 0x400a9488, FILE_env_game, 0x40049bbc, FILE_env_common, 0x400a9638, FILE_env_game,
+        0x40049bf0, FILE_env_common, 0x400a9638, FILE_env_game, 0x40049bf0, FILE_env_game, 0x40049d04, 0, 0,
+        FILE_env_common, 0x400a94d0, FILE_env_game, 0x40049be4 },
+        { FILE_env_common, 0x400a94d0, FILE_env_game, 0x40049bc0, FILE_env_common, 0x400a9680, FILE_env_game,
+        0x40049bf4, FILE_env_common, 0x400a9680, FILE_env_game, 0x40049bf4, FILE_env_game, 0x40049d4c, 0, 0,
+        FILE_env_common, 0x400a94d0, FILE_env_game, 0x40049be8 },
     },
     {
-        { 31, 0x400a8e84, 120, 0x40049bb8, 31, 0x400a9440, 120, 0x40049bec, 31, 0x400a9518, 120, 0x40049bec, 120, 0x40049cbc, 0, 0, 31, 0x400a8f14, 120, 0x40049be0 },
-        { 31, 0x400a8fec, 120, 0x40049bbc, 31, 0x400a9488, 120, 0x40049bf0, 31, 0x400a9560, 120, 0x40049bf0, 120, 0x40049d04, 0, 0, 31, 0x400a8f14, 120, 0x40049be4 },
-        { 31, 0x400a8f14, 120, 0x40049bc0, 31, 0x400a94d0, 120, 0x40049bf4, 31, 0x400a95a8, 120, 0x40049bf4, 120, 0x40049d4c, 0, 0, 31, 0x400a8f14, 120, 0x40049be8 },
+        { FILE_env_common, 0x400a8e84, FILE_env_game, 0x40049bb8, FILE_env_common, 0x400a9440, FILE_env_game,
+        0x40049bec, FILE_env_common, 0x400a9518, FILE_env_game, 0x40049bec, FILE_env_game, 0x40049cbc, 0, 0,
+        FILE_env_common, 0x400a8f14, FILE_env_game, 0x40049be0 },
+        { FILE_env_common, 0x400a8fec, FILE_env_game, 0x40049bbc, FILE_env_common, 0x400a9488, FILE_env_game,
+        0x40049bf0, FILE_env_common, 0x400a9560, FILE_env_game, 0x40049bf0, FILE_env_game, 0x40049d04, 0, 0,
+        FILE_env_common, 0x400a8f14, FILE_env_game, 0x40049be4 },
+        { FILE_env_common, 0x400a8f14, FILE_env_game, 0x40049bc0, FILE_env_common, 0x400a94d0, FILE_env_game,
+        0x40049bf4, FILE_env_common, 0x400a95a8, FILE_env_game, 0x40049bf4, FILE_env_game, 0x40049d4c, 0, 0,
+        FILE_env_common, 0x400a8f14, FILE_env_game, 0x40049be8 },
     },
     {
-        { 31, 0x400a84c0, 120, 0x40049bb8, 31, 0x400a8748, 120, 0x40049bec, 31, 0x400a8820, 120, 0x40049bec, 120, 0x40049cbc, 0, 0, 31, 0x400a8430, 120, 0x40049be0 },
-        { 31, 0x400a8478, 120, 0x40049bbc, 31, 0x400a8790, 120, 0x40049bf0, 31, 0x400a8868, 120, 0x40049bf0, 120, 0x40049d04, 0, 0, 31, 0x400a8430, 120, 0x40049be4 },
-        { 31, 0x400a8430, 120, 0x40049bc0, 31, 0x400a87d8, 120, 0x40049bf4, 31, 0x400a88b0, 120, 0x40049bf4, 120, 0x40049d4c, 0, 0, 31, 0x400a8430, 120, 0x40049be8 },
+        { FILE_env_common, 0x400a84c0, FILE_env_game, 0x40049bb8, FILE_env_common, 0x400a8748, FILE_env_game,
+        0x40049bec, FILE_env_common, 0x400a8820, FILE_env_game, 0x40049bec, FILE_env_game, 0x40049cbc, 0, 0,
+        FILE_env_common, 0x400a8430, FILE_env_game, 0x40049be0 },
+        { FILE_env_common, 0x400a8478, FILE_env_game, 0x40049bbc, FILE_env_common, 0x400a8790, FILE_env_game,
+        0x40049bf0, FILE_env_common, 0x400a8868, FILE_env_game, 0x40049bf0, FILE_env_game, 0x40049d04, 0, 0,
+        FILE_env_common, 0x400a8430, FILE_env_game, 0x40049be4 },
+        { FILE_env_common, 0x400a8430, FILE_env_game, 0x40049bc0, FILE_env_common, 0x400a87d8, FILE_env_game,
+        0x40049bf4, FILE_env_common, 0x400a88b0, FILE_env_game, 0x40049bf4, FILE_env_game, 0x40049d4c, 0, 0,
+        FILE_env_common, 0x400a8430, FILE_env_game, 0x40049be8 },
     },
 };
 f32 lightPower_B92C8 = 0.45f;
@@ -728,9 +759,9 @@ extern "C" void RunnerBoxes_Build(void *self_) {
         Picture_SetAutoPos(&self->sprite[j], 0);
         Picture_SetData(&self->sprite[j], fn_1_B9BC8(self->mat[j]));
         if (gAtBat[0x375D8] == 1) {
-            xy = Layout_GetPlace(0x78, cardPos_B92C8[1][j]);
+            xy = Layout_GetPlace(FILE_env_game, cardPos_B92C8[1][j]);
         } else {
-            xy = Layout_GetPlace(0x78, cardPos_B92C8[0][j]);
+            xy = Layout_GetPlace(FILE_env_game, cardPos_B92C8[0][j]);
         }
         if (xy != 0) Pane_SetPosXY(&self->sprite[j], (f32)xy[0], (f32)xy[1]);
         self->sprite[j].v10(0);
@@ -758,9 +789,9 @@ extern "C" void RunnerBoxes_Build(void *self_) {
         self->mark[j]->v44(GAME_B92C8->rec[j + 4].look);
         PlayerPlate_SetBackVisible(self->mark[j], 0);
         if (gAtBat[0x375D8] == 1) {
-            xy = Layout_GetPlace(0x78, markPos_B92C8[1][j]);
+            xy = Layout_GetPlace(FILE_env_game, markPos_B92C8[1][j]);
         } else {
-            xy = Layout_GetPlace(0x78, markPos_B92C8[0][j]);
+            xy = Layout_GetPlace(FILE_env_game, markPos_B92C8[0][j]);
         }
         if (xy != 0) Pane_SetPosXY(self->mark[j], (f32)xy[0], (f32)xy[1]);
         self->mark[j]->v10(0);
@@ -1123,9 +1154,9 @@ extern "C" void RunnerBoxes_PlaceCameras(u8 *self) {
     for (i = 0; i < 3; i++) {
         obj = &((Scene_B92C8 *)self)->world[i];
         if (gAtBat[0x375D8] == 1) {
-            p = ((s16 *(*)(s32, s32))Layout_GetPlace)(0x78, cardPos_B92C8[1][i]);
+            p = ((s16 *(*)(s32, s32))Layout_GetPlace)(FILE_env_game, cardPos_B92C8[1][i]);
         } else {
-            p = ((s16 *(*)(s32, s32))Layout_GetPlace)(0x78, cardPos_B92C8[0][i]);
+            p = ((s16 *(*)(s32, s32))Layout_GetPlace)(FILE_env_game, cardPos_B92C8[0][i]);
         }
         if (p != 0) {
             V_BA67C q;
@@ -1167,9 +1198,9 @@ extern "C" void RunnerBoxes_PlaceWindows(ObjBA958 *arg0) {
     Math_ClearRect(rect);
     for (i = 0; i < 3; i++) {
         if (gAtBat[0x375D8] == 1) {
-            xy = Layout_GetPlace(0x78, cardPos_B92C8[1][i]);
+            xy = Layout_GetPlace(FILE_env_game, cardPos_B92C8[1][i]);
         } else {
-            xy = Layout_GetPlace(0x78, cardPos_B92C8[0][i]);
+            xy = Layout_GetPlace(FILE_env_game, cardPos_B92C8[0][i]);
         }
         if (xy != 0) {
             rect[0] = 7.0f + xy[0];

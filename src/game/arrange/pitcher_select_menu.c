@@ -1,5 +1,6 @@
 /* Functions from 0x00032908 to 0x000362B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -264,7 +265,7 @@ s32 UniformView_Init(void * self_, void * arg1) {
     ((void (*)(void *, void *))Camera_SetTarget)(self + 0x140, set32A40(&b, 0.0f, 0.0f, 0.0f, 1.0f));
     ((void (*)(void *, void *))Camera_SetUp)(self + 0x140, set32A40(&c, 0.0f, 1.0f, 0.0f, 1.0f));
     ((void (*)(void *, f32))Camera_SetFov)(self + 0x140, 0.38397247f);
-    t = ((u8 *(*)(s32, s32))FileData_GetAddress)(0xbff, 0x40000020);
+    t = ((u8 *(*)(s32, s32))FileData_GetAddress)(FILE_PWM_light_desc, 0x40000020);
     ((s32 (*)())Screen_AttachNode)(self + 0x400, self + 0x40);
     ((void (*)(void *, void *))Node_SetColor)(self + 0x400, set32A40(&d, *(f32 *)(t + 0xc34), *(f32 *)(t + 0xc38), *(f32 *)(t + 0xc3c), 1.0f));
     for (i = 0; i < 2; i++) {
@@ -283,7 +284,7 @@ s32 UniformView_Init(void * self_, void * arg1) {
     ((void (*)(void *, s32))Model_SetFace)(self + 0x1ed0, 0xf6);
     ((void (*)(void *, s32))Model_SetExpression)(self + 0x1ed0, 0);
     q = self + 0x2120;
-    ((void (*)(void *, s32, s32, s32, s32))Anim_SetMotion)(q, 0xbfd, 0x40021da4, 0, 2);
+    ((void (*)(void *, s32, s32, s32, s32))Anim_SetMotion)(q, FILE_PWM_arrange_uniform, 0x40021da4, 0, 2);
     ((void (*)(void *, s32))Anim_UpdateBlend)(q, 0);
     return 1;
 }
@@ -421,7 +422,7 @@ struct Obj33064 {
 /* Creates the options of Pitcher Select, the second one to go to the fielders. */
 extern "C" void PitcherSelectMenu_BuildOptions(u8 *arg0) {
     PlayerPickMenu_BuildOptions(arg0);
-    Picture_Load(((Obj33064 *)(arg0 + 0x2D24))->vf14(1), 0xAB2, 0x400005F4);
+    Picture_Load(((Obj33064 *)(arg0 + 0x2D24))->vf14(1), FILE_env_arrange_player, 0x400005F4);
 }
 extern "C" s32 PitcherSelectMenu_AddMinorsPlace(void *arg0, void *arg1);
 extern "C" s32 PitcherSelectMenu_AddMajorsPlace(void *arg0, u8 *arg1);
@@ -988,9 +989,9 @@ extern "C" void ArrangeSearchMenu_Init(VObj33BC4 *arg0) {
 /* Asks for the files of the player search of Arrange. */
 void ArrangeSearchMenu_LoadFiles(void *arg0) {
     SeasonPlayerSearchMenu_RequestFiles(arg0);
-    Scene_AddFile(Scene_GetManager(), 0x29);
-    Scene_AddFile(Scene_GetManager(), 0x689);
-    Scene_AddFile(Scene_GetManager(), 0xADF);
+    Scene_AddFile(Scene_GetManager(), FILE_season_common);
+    Scene_AddFile(Scene_GetManager(), FILE_env_ability_chr);
+    Scene_AddFile(Scene_GetManager(), FILE_season_pawa_code);
 }
 
 /* Builds the player search of Arrange with its help line. */
@@ -999,7 +1000,7 @@ void ArrangeSearchMenu_Build(void *arg0) {
     Screen_AddHelpItem(arg0, 0);
     Screen_AddHelpItem(arg0, 1);
     Screen_AddHelpItem(arg0, 4);
-    Screen_AddHelpLabel(arg0, 2, 0x29, 0x400007E8);
+    Screen_AddHelpLabel(arg0, 2, FILE_season_common, 0x400007E8);
 }
 
 /* Keeps the players found and goes back to the select screen. */
@@ -1119,11 +1120,11 @@ extern "C" void ArrangeSearchFilterMenu_Init(VObj33BC4 *arg0) {
 /* Asks for the files of that screen. */
 void ArrangeSearchFilterMenu_LoadFiles(void) {
     AbilitySearchMenu_RequestFiles();
-    Scene_AddFile(Scene_GetManager(), 0x29);
-    Scene_AddFile(Scene_GetManager(), 0x689);
-    Scene_AddFile(Scene_GetManager(), 0xADF);
-    Scene_AddFile(Scene_GetManager(), 0xB6C);
-    Scene_AddFile(Scene_GetManager(), 0x7BF);
+    Scene_AddFile(Scene_GetManager(), FILE_season_common);
+    Scene_AddFile(Scene_GetManager(), FILE_env_ability_chr);
+    Scene_AddFile(Scene_GetManager(), FILE_season_pawa_code);
+    Scene_AddFile(Scene_GetManager(), FILE_season_search_ability);
+    Scene_AddFile(Scene_GetManager(), FILE_env_special_ability);
 }
 
 /* Builds that screen. */
@@ -1183,9 +1184,9 @@ extern "C" void ArrangeSearchNameMenu_Init(VObj33BC4 *arg0) {
 /* Asks for the files of that keyboard. */
 void ArrangeSearchNameMenu_LoadFiles(void *arg0) {
     NameKeyboard_LoadFiles(arg0);
-    Scene_AddFile(Scene_GetManager(), 0x29);
-    Scene_AddFile(Scene_GetManager(), 0x689);
-    Scene_AddFile(Scene_GetManager(), 0xADF);
+    Scene_AddFile(Scene_GetManager(), FILE_season_common);
+    Scene_AddFile(Scene_GetManager(), FILE_env_ability_chr);
+    Scene_AddFile(Scene_GetManager(), FILE_season_pawa_code);
 }
 
 /* Prepares the small board that counts the players of each position. */
@@ -1266,11 +1267,11 @@ void PositionBoard_Build(u8 *self) {
     v3C_34CA0(((PositionBoard *)self)->unkDC, 71.0f, 124.0f);
     Screen_AttachNode(self + 0x110, self);
     Pane_SetRoot(self + 0x110, 0);
-    Picture_Load(self + 0x110, 0xADE, 0x400000CC);
+    Picture_Load(self + 0x110, FILE_env_arrange_position_number, 0x400000CC);
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
-    Layout_LoadPoint(&a, 0xADE, 0x40000044);
-    Layout_LoadPoint(&b, 0xADE, 0x40000048);
+    Layout_LoadPoint(&a, FILE_env_arrange_position_number, 0x40000044);
+    Layout_LoadPoint(&b, FILE_env_arrange_position_number, 0x40000048);
     d = b.y - a.y;
     for (i = 0; i < 9; i++) {
         ((void **)(self + 0xE0))[i] = ((void *(*)(void *, s32, s32))NumberText_Create)(self, 1, 0x10);

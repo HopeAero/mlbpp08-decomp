@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/menu/types.h"
@@ -420,17 +421,17 @@ void Keyboard_Build(void *arg) {
     v.x = v.y = v.z = 0.0f;
     v.w = 1.0f;
     if (*(s32 *)(self + 0xF0) == 1) {
-        Layout_LoadPoint(&v, 0x203, 0x40009BB0);
+        Layout_LoadPoint(&v, FILE_env_keyboard, 0x40009BB0);
     } else {
-        Layout_LoadPoint(&v, 0x203, 0x400001B4);
+        Layout_LoadPoint(&v, FILE_env_keyboard, 0x400001B4);
     }
     *(void **)(self + 0x1CC) = SurfBuilder_Create(0x40);
     if (*(s32 *)(self + 0xF0) == 1) {
-        SurfBuilder_AddGroup(*(void **)(self + 0x1CC), 0x203, 0x4000B380);
-        SurfBuilder_AddGroup(*(void **)(self + 0x1CC), 0x203, 0x4000B0B4);
+        SurfBuilder_AddGroup(*(void **)(self + 0x1CC), FILE_env_keyboard, 0x4000B380);
+        SurfBuilder_AddGroup(*(void **)(self + 0x1CC), FILE_env_keyboard, 0x4000B0B4);
     } else {
-        SurfBuilder_AddGroup(*(void **)(self + 0x1CC), 0x203, 0x40002AD8);
-        SurfBuilder_AddGroup(*(void **)(self + 0x1CC), 0x203, 0x4000280C);
+        SurfBuilder_AddGroup(*(void **)(self + 0x1CC), FILE_env_keyboard, 0x40002AD8);
+        SurfBuilder_AddGroup(*(void **)(self + 0x1CC), FILE_env_keyboard, 0x4000280C);
     }
     Screen_AttachNode(self + 0x1E0, (void *)self);
     Pane_SetRoot(self + 0x1E0, 0);
@@ -456,8 +457,8 @@ void Keyboard_Build(void *arg) {
     p.w = 1.0f;
     q.x = q.y = q.z = 0.0f;
     q.w = 1.0f;
-    Layout_LoadPoint(&p, 0x203, 0x400001B8);
-    Layout_LoadPoint(&q, 0x203, 0x400001BC);
+    Layout_LoadPoint(&p, FILE_env_keyboard, 0x400001B8);
+    Layout_LoadPoint(&q, FILE_env_keyboard, 0x400001BC);
     Vec_SubtractSelf(&p, &v);
     Vec_SubtractSelf(&q, &v);
     *(void **)(self + 0x1D0) = ((void *(*)(void *, void *, s32, s32, s32, s32, s32, s32, f32))ScrollBar_Add)(
@@ -1885,7 +1886,7 @@ void *ClubData_Destroy(void *arg0, s32 arg1) {
     s32 i;
     if (arg0 != 0) {
         *(void **)arg0 = lbl_1_data_143F8;
-        FileLoader_Release(Engine_GetFiles(), 0x1085);
+        FileLoader_Release(Engine_GetFiles(), FILE_TeamStats);
         for (i = 0; i < 30; i++) {
             ((void **)arg0)[14 + i] = 0;
         }
@@ -1940,11 +1941,11 @@ s32 ClubData_Load(void *arg0, void *arg1) {
     }
     switch (*(s32 *)((u8 *)arg0 + 0x34)) {
     case 0:
-        FileLoader_Request(Engine_GetFiles(), 0x1085);
+        FileLoader_Request(Engine_GetFiles(), FILE_TeamStats);
         *(s32 *)((u8 *)arg0 + 0x34) = 1;
         break;
     case 1:
-        if (FileLoader_IsLoaded(Engine_GetFiles(), 0x1085) != 0) {
+        if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_TeamStats) != 0) {
             *(s32 *)((u8 *)arg0 + 0x34) = 2;
         }
         break;
@@ -1952,7 +1953,7 @@ s32 ClubData_Load(void *arg0, void *arg1) {
         src = lbl_1_data_14380;
         dst = (void **)arg0;
         for (i = 0; i < 30; i++) {
-            dst[14] = FileData_GetAddress(0x1085, *src);
+            dst[14] = FileData_GetAddress(FILE_TeamStats, *src);
             dst++;
             *(s32 *)((u8 *)arg0 + 0x34) = 3;
             src++;

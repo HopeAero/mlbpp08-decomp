@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/match/field/field_play.h"
 #include "game/match/match_state.h"
@@ -601,10 +602,11 @@ static inline s32 rowCount(s32 side) {
 }
 
 void MatchBattedBallMenu_RequestFiles(void *arg0) {
-    s32 list[9] = { 0x7CB, 0x1F, 0x69B, 0x7CB, 0x906, 0x687, 0xBDD, 0x219, 0 };
+    s32 list[9] = { FILE_env_result_common, FILE_env_common, FILE_env_order_common, FILE_env_result_common,
+        FILE_env_result_dakyu, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag, 0 };
     Scene_SetFiles(Scene_GetManager(), list, 1);
     if (Match_GetGameMode() == 0xB) {
-        Scene_AddFile(Scene_GetManager(), 0x1036);
+        Scene_AddFile(Scene_GetManager(), FILE_env_team_logo_aaa);
     }
     Screen_SetState(arg0, 2);
 }
@@ -817,12 +819,12 @@ void MatchBattedBallMenu_SwitchTeam(MatchBattedBallMenu *self) {
 
 void MatchBattedBallMenu_BuildPictures(void *arg0) {
     MatchBattedBallMenu *self = (MatchBattedBallMenu *)arg0;
-    Screen_AddTitle(self, 0x7CB, 0x400005AC);
-    Screen_AddPicture(self, 0x7CB, 0x400004D4, 0xC);
-    SurfBuilder_AddGroup(self->surfBuilder, 0x906, 0x40000DA0);
-    SurfBuilder_AddFromFile(self->surfBuilder, 0x906, lbl_1_data_14588C);
-    SurfBuilder_AddFromFile(self->surfBuilder, 0x906, 0x4008168C);
-    SurfBuilder_AddFromFile(self->surfBuilder, 0x906, lbl_1_data_145890);
+    Screen_AddTitle(self, FILE_env_result_common, 0x400005AC);
+    Screen_AddPicture(self, FILE_env_result_common, 0x400004D4, 0xC);
+    SurfBuilder_AddGroup(self->surfBuilder, FILE_env_result_dakyu, 0x40000DA0);
+    SurfBuilder_AddFromFile(self->surfBuilder, FILE_env_result_dakyu, lbl_1_data_14588C);
+    SurfBuilder_AddFromFile(self->surfBuilder, FILE_env_result_dakyu, 0x4008168C);
+    SurfBuilder_AddFromFile(self->surfBuilder, FILE_env_result_dakyu, lbl_1_data_145890);
 }
 typedef struct { f32 x, y, z, w; } Point539DF0;
 typedef Point539DF0 Place539DF0 __attribute__((aligned(16)));
@@ -856,7 +858,7 @@ void MatchBattedBallMenu_BuildTabs(void *arg0) {
         Place539DF0 t;
         MatchBattedBallMenu_GetHandPlace(&t, (s32)self, j);
         Math_CopyVec4_F118(&place, &t);
-        SurfBuilder_AddFromFileAt(self->cursor, 0x906, tex.v[j], (s16)place.x, (s16)place.y);
+        SurfBuilder_AddFromFileAt(self->cursor, FILE_env_result_dakyu, tex.v[j], (s16)place.x, (s16)place.y);
     }
 }
 
@@ -998,22 +1000,22 @@ void MatchBattedBallMenu_BuildNumbers(void * self_) {
     for (i = 0; i < 0x12; i++) {
         F53A37C pos;
         Math_ClearVec4(&pos);
-        Layout_LoadPoint(&pos, 0x906, t[i]);
+        Layout_LoadPoint(&pos, FILE_env_result_dakyu, t[i]);
         obj = NumberText_Create(q, 0, 0x10);
         ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(obj), (s32)(0));
         Pane_SetPosXY(obj, pos.x, pos.y);
         F53A37C off;
         Math_ClearVec4(&off);
         if (0 <= i && 5 >= i) {
-            P53A37C *r = (P53A37C *)Picture_ResolveData(0x906, (s32)lbl_1_data_14588C);
+            P53A37C *r = (P53A37C *)Picture_ResolveData(FILE_env_result_dakyu, (s32)lbl_1_data_14588C);
             F53A37C a;
             Math_CopyVec4_F118(&off, ((void *(*)(void *, f32, f32))Math_SetPoint)(&a, r->x, r->y));
         } else if (6 <= i && 14 >= i) {
-            P53A37C *r = (P53A37C *)Picture_ResolveData(0x906, 0x4008168C);
+            P53A37C *r = (P53A37C *)Picture_ResolveData(FILE_env_result_dakyu, 0x4008168C);
             F53A37C b;
             Math_CopyVec4_F118(&off, ((void *(*)(void *, f32, f32))Math_SetPoint)(&b, r->x, r->y));
         } else {
-            P53A37C *r = (P53A37C *)Picture_ResolveData(0x906, (s32)lbl_1_data_145890);
+            P53A37C *r = (P53A37C *)Picture_ResolveData(FILE_env_result_dakyu, (s32)lbl_1_data_145890);
             F53A37C c;
             Math_CopyVec4_F118(&off, ((void *(*)(void *, f32, f32))Math_SetPoint)(&c, r->x, r->y));
         }
@@ -1071,10 +1073,10 @@ void MatchBattedBallMenu_ShowContactCounts(void *p) {
 
 extern "C" void MatchBattedBallMenu_BuildHandPictures(u8 *arg0) {
     u8 *base = arg0 + 0x2B40;
-    void *a = Picture_AddFromFile(base, 0x906, 0x400816F8, 0);
+    void *a = Picture_AddFromFile(base, FILE_env_result_dakyu, 0x400816F8, 0);
     Pane_SetRoot(a, 0);
     *(void **)(arg0 + 0x2D94) = a;
-    a = Picture_AddFromFile(base, 0x906, 0x40081764, 0);
+    a = Picture_AddFromFile(base, FILE_env_result_dakyu, 0x40081764, 0);
     Pane_SetRoot(a, 0);
     *(void **)(arg0 + 0x2D98) = a;
 }
@@ -1195,7 +1197,7 @@ extern "C" void MatchBattedBallMenu_PlaceNumber(void *self, void *obj, f32 *pos)
     NumberText_GetDigitSize(obj, &a, &b);
     NumberText_GetSize(obj, &c, &d);
     Pane_SetPosXY(obj, (s16)(pos[0] + (f32)(c / 2) - (f32)(a / 2)), (s16)pos[1]);
-    R53AB10 *r = (R53AB10 *)Picture_ResolveData(0x906, 0x4008168C);
+    R53AB10 *r = (R53AB10 *)Picture_ResolveData(FILE_env_result_dakyu, 0x4008168C);
     Pane_AddPosXY(obj, r->x, r->y);
 }
 struct V53AC60 { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void p15(); virtual void p16(); virtual void p17(); virtual void p18(); virtual void p19(); virtual void p20(); virtual void p21(); virtual void p22(); virtual void p23(); virtual void p24(); virtual void p25(); virtual void p26(); virtual void p27(); virtual void p28(); virtual void p29(); virtual void p30(); virtual void p31(); virtual void p32(); virtual void p33(); virtual void p34(); virtual void p35(); virtual void p36(); virtual void p37(); virtual void p38(); virtual void p39(); virtual void p40(); virtual void p41(); virtual void p42(); virtual void p43(); virtual void p44(); virtual void p45(); virtual void p46(); virtual void p47(); virtual void p48(); virtual void p49(); virtual void p50(); virtual void p51(); virtual void p52(); virtual s32 vDC(); };

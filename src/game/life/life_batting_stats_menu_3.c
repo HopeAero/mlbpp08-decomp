@@ -1,5 +1,6 @@
 /* Functions from 0x00427708 to 0x00427F04 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/life/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -135,7 +136,7 @@ extern "C" void LifeContactMenu_OnLeave(u8 *arg0) {
 
 #pragma cplusplus reset
 
-const s32 lbl_1_rodata_2A268[4] = { 3998, 4053, 4248, 0 };
+const s32 lbl_1_rodata_2A268[4] = { FILE_mylife_important_base, FILE_mylife_chara, FILE_mylife_friend, 0 };
 /* Asks for the files of the screen of friends and acquaintances. */
 void LifeContactMenu_RequestFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), ((u8 *)lbl_1_rodata_2A268), 1);
@@ -148,9 +149,9 @@ void LifeContactMenu_BuildStep(void *arg0) {
     f32 b[2] __attribute__((aligned(16)));
     SeasonScreen_Build(arg0);
     Math_ClearVec4(a);
-    SeasonLayout_GetPicturePosition(b, 0xF9E, 0x40000080);
+    SeasonLayout_GetPicturePosition(b, FILE_mylife_important_base, 0x40000080);
     Math_CopyVec4_F118(a, b);
-    Screen_AddTitleAt(arg0, a[0], a[1], 0xF9E, 0x40000348);
+    Screen_AddTitleAt(arg0, a[0], a[1], FILE_mylife_important_base, 0x40000348);
     LifeContactMenu_Build(arg0);
     ListCursor_InitLine((u8 *)arg0 + 0x2D98, 3, 1, 2);
     Screen_SetState(arg0, 5);
@@ -242,26 +243,26 @@ extern "C" void LifeContactMenu_Build(void *self_) {
     Pane_SetRoot(self + 0x2ba0, 0);
     *(void **)(self + 0x2c80) = LifeContactPanel_New(self, self + 0x2ba0, 0);
     (*(V427C2C **)(self + 0x2c80))->v1C(0);
-    SeasonLayout_GetPicturePosition(&b, 0xf9e, 0x4000009c);
+    SeasonLayout_GetPicturePosition(&b, FILE_mylife_important_base, 0x4000009c);
     Math_CopyVec4_F118(&a, &b);
     (*(V427C2C **)(self + 0x2c80))->v28(a.x, a.y);
     *(s32 *)(self + 0x2d90) = (s32)SurfBuilder_Create(0x40);
-    SeasonLayout_GetPicturePosition(&c, 0xf9e, 0x4000008c);
+    SeasonLayout_GetPicturePosition(&c, FILE_mylife_important_base, 0x4000008c);
     Math_CopyVec4_F118(&a, &c);
     for (i = 0; i < 4; i++) {
-        if (i < 3) SurfBuilder_AddFromFile((void *)(*(s32 *)(self + 0x2d90)), 0xf9e, lbl_1_data_1357E8[i]);
-        else SurfBuilder_AddFromFileAt(*(void **)(self + 0x2d90), 0xf9e, lbl_1_data_1357E8[i], a.x, a.y);
+        if (i < 3) SurfBuilder_AddFromFile((void *)(*(s32 *)(self + 0x2d90)), FILE_mylife_important_base, lbl_1_data_1357E8[i]);
+        else SurfBuilder_AddFromFileAt(*(void **)(self + 0x2d90), FILE_mylife_important_base, lbl_1_data_1357E8[i], a.x, a.y);
     }
     Screen_AttachNode(self + 0x2c90, (void *)Screen_GetLayer(self, 0xc));
     Pane_SetRoot(self + 0x2c90, 0);
-    Picture_Load(self + 0x2c90, 0xf9e, (s32)SurfBuilder_Build((void *)(*(s32 *)(self + 0x2d90)), 1));
+    Picture_Load(self + 0x2c90, FILE_mylife_important_base, (s32)SurfBuilder_Build((void *)(*(s32 *)(self + 0x2d90)), 1));
     *(void **)(self + 0x2d94) = CursorFrame_New((void *)((self + 0x2ba0)), 0);
     Pane_SetRoot(*(void **)(self + 0x2d94), 0);
-    CursorFrame_FitPictureFromFile(*(void **)(self + 0x2d94), 0xf9e, 0x40000494, 1);
+    CursorFrame_FitPictureFromFile(*(void **)(self + 0x2d94), FILE_mylife_important_base, 0x40000494, 1);
     (*(V427C2C **)(self + 0x2d94))->v10(0);
-    SeasonLayout_GetPicturePosition(&d, 0xf9e, 0x40000084);
+    SeasonLayout_GetPicturePosition(&d, FILE_mylife_important_base, 0x40000084);
     Math_CopyVec4_F118(self + 0x2e10, &d);
-    SeasonLayout_GetPicturePosition(&f, 0xf9e, 0x40000088);
+    SeasonLayout_GetPicturePosition(&f, FILE_mylife_important_base, 0x40000088);
     Vec_Subtract(&e, &f, self + 0x2e10);
     Math_CopyVec4_F118(self + 0x2e20, &e);
     Pane_SetPosXY(*(void **)(self + 0x2d94), *(f32 *)(self + 0x2e10) + 2.0f * *(f32 *)(self + 0x2e20), *(f32 *)(self + 0x2e14));

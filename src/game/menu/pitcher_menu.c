@@ -1,5 +1,6 @@
 /* Functions from 0x000F6750 to 0x000F97C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/menu/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -228,7 +229,9 @@ extern "C" void PitcherMenu_Release(char *arg0) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-const s32 lbl_1_rodata_EC20[12] = { 0x1F, 0x687, 0xBDD, 0x69B, 0x6A6, 0x33, 0x134, 0x689, 0x29F, 0x7BF, 0x219, 0 };
+const s32 lbl_1_rodata_EC20[12] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_order_common,
+    FILE_env_order_parts, FILE_env_order, FILE_env_ability_block, FILE_env_ability_chr, FILE_env_ability_plate,
+    FILE_env_special_ability, FILE_env_arrange_teamflag, 0 };
 /* Requests the graphics files needed by the pitcher lineup screen. */
 void PitcherMenu_LoadFiles(void *arg0) {
     void *p = LineupMenu_AppendTeamLogoFile(arg0, (void *)lbl_1_rodata_EC20);
@@ -247,7 +250,7 @@ extern "C" void PitcherMenu_Build(F77F4Obj *arg0) {
     Screen_AddHelpItem(arg0, 1);
     Screen_AddHelpItem(arg0, 3);
     Screen_AddHelpItem(arg0, 4);
-    Screen_AddTitle(arg0, 0x33, ((s32 *)&lbl_1_data_18D30)[0]);
+    Screen_AddTitle(arg0, FILE_env_order, ((s32 *)&lbl_1_data_18D30)[0]);
     arg0->vfDC();
     arg0->vfE0();
     Screen_SetState(arg0, 5);
@@ -309,17 +312,17 @@ extern "C" u8 lbl_1_bss_82B8[];
 extern "C" void PitcherMenu_BuildParts(F77F4Obj *arg0) {
     f32 pos[4] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x33, 0x400481B8);
+    Layout_LoadPoint(pos, FILE_env_order, 0x400481B8);
     ((PitcherMenu *)arg0)->panel = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 3), 0);
     Pane_SetRoot(((PitcherMenu *)arg0)->panel, 0);
     (*(ObjF7E34 **)((u8 *)arg0 + 0x2E40))->vf3C(268.0f, 328.0f);
     Pane_SetPosXY(((PitcherMenu *)arg0)->panel, pos[0], pos[1]);
     if (*(s8 *)Text_GetLanguage() == 0) {
-        Screen_AddPictureGroup(arg0, 0x33, lbl_1_data_18D38, 0xA);
+        Screen_AddPictureGroup(arg0, FILE_env_order, lbl_1_data_18D38, 0xA);
     } else {
-        Screen_AddPictureGroup(arg0, 0x33, lbl_1_data_18D3C, 0xA);
+        Screen_AddPictureGroup(arg0, FILE_env_order, lbl_1_data_18D3C, 0xA);
     }
-    Screen_AddPictureGroup(arg0, 0x33, lbl_1_data_18D34, 0xA);
+    Screen_AddPictureGroup(arg0, FILE_env_order, lbl_1_data_18D34, 0xA);
     Screen_AttachNode((u8 *)arg0 + 0x2E80, (void *)Screen_GetLayer(arg0, 0xA));
     Pane_SetRoot((u8 *)arg0 + 0x2E80, 0);
     Pane_SetRect((u8 *)arg0 + 0x2E80, lbl_1_bss_82A8);
@@ -344,8 +347,8 @@ extern "C" void PitcherMenu_BuildParts(F77F4Obj *arg0) {
     f32 b[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, 0x33, 0x400481A4);
-    Layout_LoadPoint(b, 0x33, 0x400481A8);
+    Layout_LoadPoint(a, FILE_env_order, 0x400481A4);
+    Layout_LoadPoint(b, FILE_env_order, 0x400481A8);
     void *o = ScrollBar_Add(arg0, Screen_GetLayer(arg0, 0xA), 0x28, 8, 0.125f, 7, (s32)(b[1] - a[1]), 0, 0);
     *(void **)((u8 *)arg0 + 0x2E50) = o;
     ScrollBar_SetPos(o, a[0], a[1]);
@@ -561,18 +564,18 @@ extern "C" void PitcherMenu_BuildRows(void *arg0) {
     s32 i;
 
     Math_ClearVec4(title);
-    Layout_LoadPoint(title, 0x33, 0x4004818C);
+    Layout_LoadPoint(title, FILE_env_order, 0x4004818C);
     ((PitcherMenu *)arg0)->first = PlayerRow_New(h, arg0, 1, 1);
     Pane_SetRoot(((PitcherMenu *)arg0)->first, 0);
     Pane_SetPosXY(((PitcherMenu *)arg0)->first, title[0], title[1]);
-    PlayerRow_SetRolePictureFromFile(((PitcherMenu *)arg0)->first, 0x33, lbl_1_data_18D40);
+    PlayerRow_SetRolePictureFromFile(((PitcherMenu *)arg0)->first, FILE_env_order, lbl_1_data_18D40);
     Math_ClearVec4(row);
-    Layout_LoadPoint(row, 0x33, 0x40048190);
+    Layout_LoadPoint(row, FILE_env_order, 0x40048190);
     for (i = 0; i < 40; i++) {
         void *obj = PlayerRow_New((u8 *)arg0 + 0x2F60, arg0, 1, 1);
         Pane_SetRoot(obj, 0);
         Pane_SetPosXY(obj, row[0], row[1] + (f32)(i * PlayerPlate_GetHeight()));
-        PlayerRow_SetRolePictureFromFile(obj, 0x33, lbl_1_data_18D40);
+        PlayerRow_SetRolePictureFromFile(obj, FILE_env_order, lbl_1_data_18D40);
         ((List *)((u8 *)arg0 + 0x2E58))->vf10(obj);
     }
 }
@@ -586,9 +589,9 @@ extern "C" void PitcherMenu_BuildTopButtons(u8 *arg0) {
     Math_ClearVec4(pos[0]);
     Math_ClearVec4(pos[1]);
     Math_ClearVec4(pos[2]);
-    Layout_LoadPoint(pos[0], 0x33, 0x400481AC);
-    Layout_LoadPoint(pos[1], 0x33, 0x400481B0);
-    Layout_LoadPoint(pos[2], 0x33, 0x400481B4);
+    Layout_LoadPoint(pos[0], FILE_env_order, 0x400481AC);
+    Layout_LoadPoint(pos[1], FILE_env_order, 0x400481B0);
+    Layout_LoadPoint(pos[2], FILE_env_order, 0x400481B4);
     s32 ids[3] = { 0, 1, 4 };
     if (((s32 (*)(u8 *))PitcherMenu_IsMinorsEnabled)(PitcherMenu_GetOptionFlags(arg0)) != 0) {
         count = 3;

@@ -1,15 +1,16 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "engine/file/files.h"
 #pragma cplusplus on
-static s32 s1_135138 = 0xfab;
+static s32 s1_135138 = FILE_mylife_opening_family;
 static s32 s2_13513C = 0x103c;
 static s32 s3_135140 = 0x456;
 struct S135144 {
     u32 f0, f4, f8;
     s32 a, b, c, d;
 };
-static S135144 g135144 = { 0x1f, 0x203, 0x36b, 0, 0, 0, 0 };
+static S135144 g135144 = { FILE_env_common, FILE_env_keyboard, FILE_env_nameentry, 0, 0, 0, 0 };
 extern "C" void LifeFamilyNameMenu_InitStatics(void);
 __declspec(section ".ctors") static void (*const fn_1_425B6C_ctor)(void) = LifeFamilyNameMenu_InitStatics;
 #pragma cplusplus reset

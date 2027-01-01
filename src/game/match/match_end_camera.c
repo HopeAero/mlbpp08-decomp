@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/memory.h"
@@ -1004,31 +1005,31 @@ extern "C" void MatchEndCamera_Setup(Camera31EB *self, s32 type) {
     self->count = 0;
     if (type == 2) {
         Shots6_31EB t = homeRunShots31EB;
-        RecordedCamera_Load(self, 0xb6f, 0x4002d99c);
+        RecordedCamera_Load(self, FILE_gamesetdemo_hr, 0x4002d99c);
         self->count = 6;
         self->list = (s32 *)Memory_NewArray(0x18);
         for (i = 0; i < self->count; i++) self->list[i] = t.v[i];
     } else if (type == 1) {
         Shots5_31EB t = winShots31EB;
-        RecordedCamera_Load(self, 0xb6e, 0x4001c6b4);
+        RecordedCamera_Load(self, FILE_gamesetdemo_df, 0x4001c6b4);
         self->count = 5;
         self->list = (s32 *)Memory_NewArray(0x14);
         for (i = 0; i < self->count; i++) self->list[i] = t.v[i];
     } else if (type == 0) {
         Shots6_31EB t = loseShots31EB;
-        RecordedCamera_Load(self, 0xb6e, 0x4001c6b4);
+        RecordedCamera_Load(self, FILE_gamesetdemo_df, 0x4001c6b4);
         self->count = 6;
         self->list = (s32 *)Memory_NewArray(0x18);
         for (i = 0; i < self->count; i++) self->list[i] = t.v[i];
     } else if (type == 4) {
         Shots4_31EB t = grandShots31EB;
-        RecordedCamera_Load(self, 0xb6f, 0x4002d99c);
+        RecordedCamera_Load(self, FILE_gamesetdemo_hr, 0x4002d99c);
         self->count = 4;
         self->list = (s32 *)Memory_NewArray(0x10);
         for (i = 0; i < self->count; i++) self->list[i] = t.v[i];
     } else if (type == 3) {
         Shots4_31EB t = gameShots31EB;
-        RecordedCamera_Load(self, 0xb8e, 0x4001f64c);
+        RecordedCamera_Load(self, FILE_gamesetdemo_of, 0x4001f64c);
         self->count = 4;
         self->list = (s32 *)Memory_NewArray(0x10);
         for (i = 0; i < self->count; i++) self->list[i] = t.v[i];

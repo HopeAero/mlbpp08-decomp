@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -103,7 +104,7 @@ struct Screen55D {
     void *pageMarks;
 };
 #pragma cplusplus reset
-const s32 files55D[2] = { 0xBDE, 0 };
+const s32 files55D[2] = { FILE_season_player_stats_record, 0 };
 
 extern void Screen_EndSheet(void *);
 extern void Screen_ForgetChild(void *, void *);
@@ -570,62 +571,63 @@ extern "C" void SeasonAwardsMenu_BuildAwardPages(Screen55D *self) {
     V55D step;
     s32 i;
 
-    self->title = (Picture55D *)Picture_AddFromFile((void *)Screen_GetLayer(self, 12), 0xBDE, titleTex55D, 0);
+    self->title = (Picture55D *)Picture_AddFromFile((void *)Screen_GetLayer(self, 12), FILE_season_player_stats_record, titleTex55D, 0);
     Pane_SetRoot(self->title, 0);
-    self->subtitle = (Picture55D *)Picture_AddFromFile((void *)Screen_GetLayer(self, 12), 0xBDE, subtitleTex55D, 0);
+    self->subtitle = (Picture55D *)Picture_AddFromFile((void *)Screen_GetLayer(self, 12),
+        FILE_season_player_stats_record, subtitleTex55D, 0);
     Pane_SetRoot(self->subtitle, 0);
-    self->help = (Picture55D *)Picture_AddFromFile((void *)Screen_GetLayer(self, 12), 0xBDE, helpTex55D, 0);
+    self->help = (Picture55D *)Picture_AddFromFile((void *)Screen_GetLayer(self, 12), FILE_season_player_stats_record, helpTex55D, 0);
     Pane_SetRoot(self->help, 0);
     self->arrows = (Picture55D *)SeasonHelpArrows_New((void *)Screen_GetLayer(self, 12));
     Pane_SetRoot(self->arrows, 0);
-    PageArrows_MoveIconsToLayout(self->arrows, 0xBDE, arrowPos55D);
-    SeasonHelpArrows_SetButtonPositions(self->arrows, 0xBDE, barPos55D);
+    PageArrows_MoveIconsToLayout(self->arrows, FILE_season_player_stats_record, arrowPos55D);
+    SeasonHelpArrows_SetButtonPositions(self->arrows, FILE_season_player_stats_record, barPos55D);
     self->pageMarks = ScrollPageCounter_New((void *)Screen_GetLayer(self, 12));
     Pane_SetRoot(self->pageMarks, 0);
-    ScrollPageCounter_SetPositions(self->pageMarks, 0xBDE, markPos55D);
+    ScrollPageCounter_SetPositions(self->pageMarks, FILE_season_player_stats_record, markPos55D);
     ScrollPageCounter_SetTotal(self->pageMarks, 7);
     self->panel = (Picture55D *)Window_New((void *)Screen_GetLayer(self, 4));
     Pane_SetRoot(self->panel, 0);
     {
         V55D at;
-        SeasonLayout_GetPicturePosition(&at, (void *)0xBDE, panelPos55D);
+        SeasonLayout_GetPicturePosition(&at, (void *)FILE_season_player_stats_record, panelPos55D);
         Pane_SetPos(self->panel, &at);
     }
-    Window_AddText(self->panel, 0xBDE, panelTex55D, 0, 0);
+    Window_AddText(self->panel, FILE_season_player_stats_record, panelTex55D, 0, 0);
     for (i = 0; i < 7; i++) {
         self->heading[i] = (Picture55D *)Window_New(self->panel);
         Pane_SetRoot(self->heading[i], 0);
         if (headingTex55D[i] != 0) {
-            Window_AddText(self->heading[i], 0xBDE, headingTex55D[i], 0, 0);
+            Window_AddText(self->heading[i], FILE_season_player_stats_record, headingTex55D[i], 0, 0);
         }
         if (leagueTex55D[i] != 0) {
-            Window_AddPicture(self->heading[i], 0xBDE, leagueTex55D[i], 0, 0);
+            Window_AddPicture(self->heading[i], FILE_season_player_stats_record, leagueTex55D[i], 0, 0);
         }
     }
     self->starters = (Picture55D *)Window_New(self->panel);
     Pane_SetRoot(self->starters, 0);
-    Window_AddText(self->starters, 0xBDE, startersTex55D[0], 0, 0);
-    Window_AddText(self->starters, 0xBDE, startersTex55D[1], 0, 0);
+    Window_AddText(self->starters, FILE_season_player_stats_record, startersTex55D[0], 0, 0);
+    Window_AddText(self->starters, FILE_season_player_stats_record, startersTex55D[1], 0, 0);
     self->managers = (Picture55D *)Window_New(self->panel);
     Pane_SetRoot(self->managers, 0);
-    Window_AddText(self->managers, 0xBDE, managersTex55D[0], 0, 0);
-    Window_AddText(self->managers, 0xBDE, managersTex55D[1], 0, 0);
-    self->ranks = (Picture55D *)Picture_AddFromFile(self->panel, 0xBDE, ranksTex55D, 0);
+    Window_AddText(self->managers, FILE_season_player_stats_record, managersTex55D[0], 0, 0);
+    Window_AddText(self->managers, FILE_season_player_stats_record, managersTex55D[1], 0, 0);
+    self->ranks = (Picture55D *)Picture_AddFromFile(self->panel, FILE_season_player_stats_record, ranksTex55D, 0);
     Pane_SetRoot(self->ranks, 0);
-    self->firstTeam = (Picture55D *)Picture_AddFromFile(self->panel, 0xBDE, firstTeamTex55D, 0);
+    self->firstTeam = (Picture55D *)Picture_AddFromFile(self->panel, FILE_season_player_stats_record, firstTeamTex55D, 0);
     Pane_SetRoot(self->firstTeam, 0);
-    self->secondTeam = (Picture55D *)Picture_AddFromFile(self->panel, 0xBDE, secondTeamTex55D, 0);
+    self->secondTeam = (Picture55D *)Picture_AddFromFile(self->panel, FILE_season_player_stats_record, secondTeamTex55D, 0);
     Pane_SetRoot(self->secondTeam, 0);
-    self->note = (Picture55D *)Picture_AddFromFile(self->panel, 0xBDE, noteTex55D, 0);
+    self->note = (Picture55D *)Picture_AddFromFile(self->panel, FILE_season_player_stats_record, noteTex55D, 0);
     Pane_SetRoot(self->note, 0);
     Kinds55D nameKinds = nameKinds55D;
     Point55D part[3];
     Point55D nameAt[17];
-    SeasonLayout_GetPicturePosition(&firstAt, (void *)0xBDE, startersPos55D[0]);
-    SeasonLayout_GetPicturePosition(&secondAt, (void *)0xBDE, startersPos55D[1]);
+    SeasonLayout_GetPicturePosition(&firstAt, (void *)FILE_season_player_stats_record, startersPos55D[0]);
+    SeasonLayout_GetPicturePosition(&secondAt, (void *)FILE_season_player_stats_record, startersPos55D[1]);
     {
         V55D at;
-        SeasonLayout_GetPicturePosition(&at, (void *)0xBDE, partPos55D);
+        SeasonLayout_GetPicturePosition(&at, (void *)FILE_season_player_stats_record, partPos55D);
         Vec_Subtract(&partStep, &at, &firstAt);
     }
     Vec_Subtract(&step, &secondAt, &firstAt);
@@ -638,7 +640,7 @@ extern "C" void SeasonAwardsMenu_BuildAwardPages(Screen55D *self) {
             Math_CopyVec4_F118(&nameAt[i], &at);
         } else if (i <= 14) {
             V55D at;
-            SeasonLayout_GetPicturePosition(&at, (void *)0xBDE, reservePos55D[i - 5]);
+            SeasonLayout_GetPicturePosition(&at, (void *)FILE_season_player_stats_record, reservePos55D[i - 5]);
             Math_CopyVec4_F118(&nameAt[i], &at);
         } else if (i == 15) {
             V55D at;

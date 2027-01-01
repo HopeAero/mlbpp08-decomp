@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -567,7 +568,7 @@ void *PositionBadge_New(void *arg0) {
     flag = *(s8 *)Text_GetLanguage() != 0;
     sp = Picture_IsAutoPos(p);
     Picture_SetAutoPos(p, 0);
-    Picture_SetData(p, (void *)Picture_ResolveData(0x1F, lbl_1_data_19EB0[flag * 12]));
+    Picture_SetData(p, (void *)Picture_ResolveData(FILE_env_common, lbl_1_data_19EB0[flag * 12]));
     Picture_SetAutoPos(p, sp);
     return p;
 }
@@ -595,7 +596,8 @@ void PositionBadge_SetPosition(void *arg0, u8 arg1) {
     flag = (u32)(-v | v) >> 31;
     sp = Picture_IsAutoPos(arg0);
     Picture_SetAutoPos(arg0, 0);
-    Picture_SetData(arg0, (void *)((s32)Picture_ResolveData(0x1F, *(s32 *)((u8 *)((s32 (*)[12])lbl_1_data_19EB0)[flag] + ((arg1 - 1) << 2)))));
+    Picture_SetData(arg0, (void *)((s32)Picture_ResolveData(FILE_env_common,
+        *(s32 *)((u8 *)((s32 (*)[12])lbl_1_data_19EB0)[flag] + ((arg1 - 1) << 2)))));
     Picture_SetAutoPos(arg0, sp);
 }
 #pragma opt_propagation reset

@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/success/types.h"
 #include "engine/file/surf_builder.h"
@@ -879,7 +880,7 @@ s32 SuccessCharMake_ReadButtons(void *arg0) {
 extern "C" void SuccessCharMake_TryBattingForm(s8 *arg0, s32 arg1);
 extern "C" void SuccessCharMake_TryPitchingForm(s8 *arg0, s32 arg1);
 #pragma dont_inline on
-s32 lbl_1_data_45658[4] = { 4167, 4176, 0, 0 };
+s32 lbl_1_data_45658[4] = { FILE_ScsGameOver, FILE_ScsGameOverPawa, 0, 0 };
 u32 lbl_1_data_45668[12] = {
     0x400112C8, 0x4001132C, 0x40011390, 0x400113F4, 0x40011458, 0x400114BC, 0x40012948, 0x400129AC,
     0x40012A10, 0x40012A74, 0x40012AD8, 0x40012B3C
@@ -1377,7 +1378,7 @@ s32 SuccessCharMake_GetFormGroup(s32 arg0, s32 arg1) {
     }
 }
 
-const s32 lbl_1_rodata_14E18[2] = { 2695, 0 };
+const s32 lbl_1_rodata_14E18[2] = { FILE_ScsCharMake, 0 };
 const u8 lbl_1_rodata_14E20[12] = { 0, 4, 1, 3, 2, 9, 5, 6, 7, 8, 0, 0 };
 const s16 lbl_1_rodata_14E2C[14] = { 3, 4, 5, 6, 7, 8, 9, 10, 0, 11, 0, 0, 0, 12 };
 s32 gSuccessCharMake[2];

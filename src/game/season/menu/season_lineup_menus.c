@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -1371,7 +1372,9 @@ extern void fn_1_78780(void);
 extern void fn_1_78784(void *);
 extern void fn_1_981D4(void);
 extern void fn_1_E7F68(void *);
-__declspec(section ".rodata") struct Rod28_6752 lbl_1_rodata_40C48 = { 31, 51, 169, 1671, 3037, 537 };
+__declspec(section ".rodata") struct Rod28_6752 lbl_1_rodata_40C48 = {
+    FILE_env_common, FILE_env_order, FILE_env_option, FILE_env_team_logo, FILE_env_team_logo_bg,
+    FILE_env_arrange_teamflag };
 static const s32 sceneList_6638B4[1] = { 0 };
 
 #pragma push
@@ -4074,18 +4077,18 @@ extern "C" void SeasonPitcherMenu_BuildRotationRows(void *arg0) {
     s32 i;
 
     Math_ClearVec4(title);
-    Layout_LoadPoint(title, 0x33, 0x4004818C);
+    Layout_LoadPoint(title, FILE_env_order, 0x4004818C);
     ((SeasonPitcherMenu *)arg0)->playerRow = PlayerRow_New(h, arg0, 2, 1);
     Pane_SetRoot(((SeasonPitcherMenu *)arg0)->playerRow, 0);
     Pane_SetPosXY(((SeasonPitcherMenu *)arg0)->playerRow, title[0], title[1]);
-    PlayerRow_SetRolePictureFromFile(((SeasonPitcherMenu *)arg0)->playerRow, 0x33, 0x40048B58);
+    PlayerRow_SetRolePictureFromFile(((SeasonPitcherMenu *)arg0)->playerRow, FILE_env_order, 0x40048B58);
     Math_ClearVec4(row);
-    Layout_LoadPoint(row, 0x33, 0x40048190);
+    Layout_LoadPoint(row, FILE_env_order, 0x40048190);
     for (i = 0; i < 31; i++) {
         void *obj = PlayerRow_New((u8 *)arg0 + 0x2F60, arg0, 2, 1);
         Pane_SetRoot(obj, 0);
         Pane_SetPosXY(obj, row[0], row[1] + (f32)(i * PlayerPlate_GetHeight()));
-        PlayerRow_SetRolePictureFromFile(obj, 0x33, 0x40048B58);
+        PlayerRow_SetRolePictureFromFile(obj, FILE_env_order, 0x40048B58);
         ((List *)((u8 *)arg0 + 0x2E58))->vf10(obj);
     }
 }
@@ -5952,9 +5955,9 @@ int fn_1_6797A8(int* arg0) { return arg0[1]; }
 
 #pragma cplusplus on
 
-__declspec(section ".rodata") struct Unk16 lbl_1_rodata_40C70 = { 1671, 3037, 537, 0 };
-__declspec(section ".rodata") struct Unk16 lbl_1_rodata_40C80 = { 1671, 3037, 537, 0 };
-__declspec(section ".rodata") struct Unk16 lbl_1_rodata_40C90 = { 1671, 3037, 537, 0 };
+__declspec(section ".rodata") struct Unk16 lbl_1_rodata_40C70 = { FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag, 0 };
+__declspec(section ".rodata") struct Unk16 lbl_1_rodata_40C80 = { FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag, 0 };
+__declspec(section ".rodata") struct Unk16 lbl_1_rodata_40C90 = { FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag, 0 };
 const s32 lbl_1_rodata_40CA0[2] = { 0, 0 };
 __declspec(section ".rodata") struct Unk677 lbl_1_rodata_40CA8 = { { 1, 2 } };
 const f32 lbl_1_rodata_40CB0 = 0.05f;

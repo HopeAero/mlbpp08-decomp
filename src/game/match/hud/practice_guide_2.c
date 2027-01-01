@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "game/screen.h"
@@ -176,20 +177,27 @@ void PracticeHelp_Build(void *arg0) {
     ((void (*)(void *, s32))Pane_SetRoot)(p + 0xE0, 0);
     if (((s32 (*)(void))Practice_IsFielding)()) {
         if (Input_GetControllerType(0) == 3) {
-            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(*(void **)(p + 0xDC), 0x1C8, 0x400298AC);
-            ((void (*)(void *, s32, s32, s32, s32))SurfBuilder_AddFromFileAtPlace)(*(void **)(p + 0xDC), 0x1F, 0x400A8670, 0x1C8, 0x40029444);
+            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(*(void **)(p + 0xDC), FILE_env_camp_fielding, 0x400298AC);
+            ((void (*)(void *, s32, s32, s32, s32))SurfBuilder_AddFromFileAtPlace)(*(void **)(p + 0xDC),
+                FILE_env_common, 0x400A8670, FILE_env_camp_fielding, 0x40029444);
         } else {
-            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(*(void **)(p + 0xDC), 0x1C8, 0x400297D4);
-            ((void (*)(void *, s32, s32, s32, s32))SurfBuilder_AddFromFileAtPlace)(*(void **)(p + 0xDC), 0x1F, ((s32 (*)(s32, s32))Input_GetButtonPicture)(0xD, 0), 0x1C8, 0x4002943C);
+            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(*(void **)(p + 0xDC), FILE_env_camp_fielding, 0x400297D4);
+            ((void (*)(void *, s32, s32, s32, s32))SurfBuilder_AddFromFileAtPlace)(*(void **)(p + 0xDC),
+                FILE_env_common, ((s32 (*)(s32, s32))Input_GetButtonPicture)(0xD, 0), FILE_env_camp_fielding,
+                0x4002943C);
         }
         Picture_SetData(p + 0xE0, SurfBuilder_Build(*(void **)(p + 0xDC), 1));
     } else if (((s32 (*)(void))Practice_IsBaserunning)()) {
         if (Input_GetControllerType(0) == 3) {
-            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(*(void **)(p + 0xDC), 0x1CA, 0x40000510);
-            ((void (*)(void *, s32, s32, s32, s32))SurfBuilder_AddFromFileAtPlace)(*(void **)(p + 0xDC), 0x1F, ((s32 (*)(s32, s32))Input_GetButtonPicture)(0xC, 0), 0x1CA, 0x400000A4);
+            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(*(void **)(p + 0xDC), FILE_env_camp_running, 0x40000510);
+            ((void (*)(void *, s32, s32, s32, s32))SurfBuilder_AddFromFileAtPlace)(*(void **)(p + 0xDC),
+                FILE_env_common, ((s32 (*)(s32, s32))Input_GetButtonPicture)(0xC, 0), FILE_env_camp_running,
+                0x400000A4);
         } else {
-            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(*(void **)(p + 0xDC), 0x1CA, 0x400004A4);
-            ((void (*)(void *, s32, s32, s32, s32))SurfBuilder_AddFromFileAtPlace)(*(void **)(p + 0xDC), 0x1F, ((s32 (*)(s32, s32))Input_GetButtonPicture)(0xC, 0), 0x1CA, 0x400000A0);
+            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(*(void **)(p + 0xDC), FILE_env_camp_running, 0x400004A4);
+            ((void (*)(void *, s32, s32, s32, s32))SurfBuilder_AddFromFileAtPlace)(*(void **)(p + 0xDC),
+                FILE_env_common, ((s32 (*)(s32, s32))Input_GetButtonPicture)(0xC, 0), FILE_env_camp_running,
+                0x400000A0);
         }
         Picture_SetData(p + 0xE0, SurfBuilder_Build(*(void **)(p + 0xDC), 1));
     }

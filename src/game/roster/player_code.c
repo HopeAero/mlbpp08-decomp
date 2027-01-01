@@ -1,5 +1,6 @@
 /* Functions from 0x0007462C to 0x0007D8B0 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/roster/player.h"
 #include "game/match/match_state.h"
 #include "game/roster/types.h"
@@ -2864,7 +2865,7 @@ s32 Math_ClampInt(s32 arg0, s32 arg1, s32 arg2) {
 
 s32 Text_GetEnglishWord(s32 arg0, s32 arg1) {
     u32 *row = lbl_1_data_8E24[arg0];
-    return (s32)FileData_GetAddress(0x1120, row[arg1]);
+    return (s32)FileData_GetAddress(FILE_english_pawa_code, row[arg1]);
 }
 
 extern s32 gMenuButtonMap[18];

@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -533,7 +534,8 @@ extern "C" void SeasonFloatEffect_StartAnimation(void *arg0) {
 
 #pragma pool_data off
 void SeasonFloatEffect_PlaceSelectedArtwork(void *arg0) {
-    SeasonAnimatedPicture_PlacePicture(arg0, 0xD43, (*(s32 *)lbl_1_data_14A8E8), ((s32 *)lbl_1_data_14A8F0)[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
+    SeasonAnimatedPicture_PlacePicture(arg0, FILE_season_parts_character_effect, (*(s32 *)lbl_1_data_14A8E8),
+        ((s32 *)lbl_1_data_14A8F0)[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
 }
 #pragma pool_data reset
 extern void SeasonAnimatedPicture_Draw(void *);

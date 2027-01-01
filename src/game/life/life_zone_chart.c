@@ -1,5 +1,6 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -812,28 +813,28 @@ void LifeZoneChart_Build(Panel400ED8 *self, void *arg1, void *arg2) {
     self->window = (void *)Window_New(self->layer);
     Window_SetImmediateDraw(self->window, 0);
     Pane_SetRoot(self->window, 0);
-    Window_AddText(self->window, 0xFA5, frameTex400ED8, 0, 0);
-    Window_AddText(self->window, 0xFA5, titleTex400ED8, 0, 0);
+    Window_AddText(self->window, FILE_mylife_ability_experience, frameTex400ED8, 0, 0);
+    Window_AddText(self->window, FILE_mylife_ability_experience, titleTex400ED8, 0, 0);
     Window_FlushBatch(self->window);
     for (i = 0; i < 9; i++) {
-        self->digit[i] = Picture_AddFromFile(self->layer, 0xFA5, digitTex400ED8[i], 0);
+        self->digit[i] = Picture_AddFromFile(self->layer, FILE_mylife_ability_experience, digitTex400ED8[i], 0);
         Pane_SetRoot(self->digit[i], 0);
         setPictureMode400ED8(self->digit[i], 1);
     }
     for (i = 0; i < 3; i++) {
-        self->iconTex[i] = (s32)FileData_LoadPalette(0x29F, iconTex400ED8[i]);
+        self->iconTex[i] = (s32)FileData_LoadPalette(FILE_env_ability_plate, iconTex400ED8[i]);
         self->icon[i].n = 1;
         self->icon[i].p = &self->iconTex[i];
     }
     for (i = 0; i < 2; i++) {
-        self->arrow[i] = Picture_AddFromFile(self->layer, 0xFA5, arrowTex400ED8[i], 0);
+        self->arrow[i] = Picture_AddFromFile(self->layer, FILE_mylife_ability_experience, arrowTex400ED8[i], 0);
         Pane_SetRoot(self->arrow[i], 0);
     }
     if (arg2 == NULL) {
         self->message = PaletteWindow_New(self->layer);
         Pane_SetRoot(self->message, 0);
         Window_SetImmediateDraw(self->message, 0);
-        Window_AddText(self->message, 0xFA5, messageTex400ED8, 0, 0);
+        Window_AddText(self->message, FILE_mylife_ability_experience, messageTex400ED8, 0, 0);
         Window_FlushBatch(self->message);
     }
 }

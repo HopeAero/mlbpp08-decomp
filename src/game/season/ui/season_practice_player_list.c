@@ -1,5 +1,6 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -1330,11 +1331,11 @@ extern "C" void SeasonPracticePlayerRow_Build(u8 *self) {
     PlayerPlate_SetBack(PlayerPlateHolder_Access(self + 0xF0), 0x11);
     ((void (*)(void *, void *))SeasonPracticeGaugeHolder_Set)(self + 0xFC, SeasonEnergyBar_New(NodeHolder_Get(self + 0xEC)));
     Pane_SetRoot(SeasonPracticeGaugeHolder_Access(self + 0xFC), 0);
-    SeasonLayout_GetPicturePosition(&v, 0x13A, lbl_1_data_161BA4);
+    SeasonLayout_GetPicturePosition(&v, FILE_season_practice, lbl_1_data_161BA4);
     Pane_SetPos(SeasonPracticeGaugeHolder_Access(self + 0xFC), &v);
     ((Obj6BB9A8 *)SeasonPracticeGaugeHolder_Access(self + 0xFC))->f10(0);
     PictureHolder_Set(self + 0xF4, Picture_AddEmpty(NodeHolder_Get(self + 0xEC)));
-    Picture_Load(PictureHolder_Access(self + 0xF4), 0x13A, lbl_1_data_161BA0);
+    Picture_Load(PictureHolder_Access(self + 0xF4), FILE_season_practice, lbl_1_data_161BA0);
     ((Obj6BB9A8 *)PictureHolder_Access(self + 0xF4))->f10(0);
     CursorFrameHolder_Set(self + 0xF8, CursorFrame_New(self, 1));
     Pane_SetRoot(CursorFrameHolder_Access(self + 0xF8), 0);

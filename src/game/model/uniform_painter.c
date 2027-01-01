@@ -1,5 +1,6 @@
 /* Functions from 0x001568C0 to 0x00158540 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/system/tex_set.h"
@@ -146,7 +147,7 @@ static inline void Render158110(void *tex, void *pal)
 
 /* Gives the file that holds the motions of the field. */
 s32 MotionClips_GetFile(void) {
-    return 0x6AB;
+    return FILE_PWM_mot_long_Main;
 }
 
 /* Gets where a motion of the field is inside its file. */

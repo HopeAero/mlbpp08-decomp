@@ -1,5 +1,6 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -551,7 +552,7 @@ extern "C" void SeasonPracticingPanel_Build(S6AF6B4 *self) {
     c->v10(0);
     O6AF180 *e = self->mE0;
     V6AF180 v;
-    SeasonLayout_GetPicturePosition(&v, 0x13a, titlePlaces[0]);
+    SeasonLayout_GetPicturePosition(&v, FILE_season_practice, titlePlaces[0]);
     Pane_SetPos(e, &v);
     O6AF180 *d = (O6AF180 *)SeasonPracticeIcon_New(self->mDC);
     if (self->mE8 && self->mE8 != d) {
@@ -565,19 +566,19 @@ extern "C" void SeasonPracticingPanel_Build(S6AF6B4 *self) {
     }
     self->mE4 = f;
     f->v10(0);
-    O6AF180 *g = (O6AF180 *)Picture_AddFromFile(self->mDC, 0x13a, firstButtonText, 0);
+    O6AF180 *g = (O6AF180 *)Picture_AddFromFile(self->mDC, FILE_season_practice, firstButtonText, 0);
     if (self->mF0 && self->mF0 != g) {
         delete self->mF0;
     }
     self->mF0 = g;
     g->v10(0);
-    O6AF180 *h = (O6AF180 *)Picture_AddFromFile(self->mDC, 0x13a, secondButtonText, 0);
+    O6AF180 *h = (O6AF180 *)Picture_AddFromFile(self->mDC, FILE_season_practice, secondButtonText, 0);
     if (self->mF4 && self->mF4 != h) {
         delete self->mF4;
     }
     self->mF4 = h;
     h->v10(0);
-    s32 s = SeasonLayout_GetMarkerHeightByPair(0x13a, titlePlaces);
+    s32 s = SeasonLayout_GetMarkerHeightByPair(FILE_season_practice, titlePlaces);
     Pane_SetY(self->mDC, (f32)s);
 }
 #pragma cplusplus reset
@@ -587,7 +588,7 @@ struct V6AF9C8 { s32 a[4]; } __attribute__((aligned(16)));
 struct S6AF9C8 { u8 pad[0xDC]; O6AF9C8 *mDC; O6AF9C8 *mE0; O6AF9C8 *mE4; O6AF9C8 *mE8; O6AF9C8 *mEC; O6AF9C8 *mF0; O6AF9C8 *mF4; };
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern "C" void Pane_SetPos(void *, void *);
-#define SET6AF9C8(obj, v, id) { O6AF9C8 *o = self->obj; SeasonLayout_GetPicturePosition(&v, 0x13a, id); Pane_SetPos(o, &v); }
+#define SET6AF9C8(obj, v, id) { O6AF9C8 *o = self->obj; SeasonLayout_GetPicturePosition(&v, FILE_season_practice, id); Pane_SetPos(o, &v); }
 void SeasonPracticingPanel_ShowPractice(void * self_, s32 a, s32 b) {
     S6AF9C8 * self = (S6AF9C8 *)self_;
     V6AF9C8 v6, v5, v4, v3, v2, v1;
@@ -634,7 +635,7 @@ struct Page6AFC04 {
 extern "C" void SeasonPracticeIcon_ShowKind(u8 *, int);
 
 /* Puts a part of the page at a place of the bank 0x13A. */
-#define PLACE_6AFC04(part, place, id) { Part6AFC04 *p = self->part; SeasonLayout_GetPicturePosition(&place, 0x13A, id); Pane_SetPos(p, &place); }
+#define PLACE_6AFC04(part, place, id) { Part6AFC04 *p = self->part; SeasonLayout_GetPicturePosition(&place, FILE_season_practice, id); Pane_SetPos(p, &place); }
 extern "C" void SeasonPracticingPanel_ShowNewKind(void *arg0, s32 arg1) {
     Page6AFC04 *self = (Page6AFC04 *)arg0;
     Place6AFC04 v6, v5, v4, v3, v2, v1;
@@ -692,7 +693,7 @@ extern "C" void SeasonPracticingPanel_SetTitleVisible(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void SeasonPracticingPanel_ResetHeight(void *arg0) {
-    s32 v = SeasonLayout_GetMarkerHeightByPair(0x13A, titlePlaces);
+    s32 v = SeasonLayout_GetMarkerHeightByPair(FILE_season_practice, titlePlaces);
     Pane_SetY(*(void **)((u8 *)arg0 + 0xDC), (f32)v);
 }
 
@@ -1095,7 +1096,7 @@ extern "C" void *SeasonPracticeIcon_New(void *arg0) {
         Pane_SetRoot(p, 0);
         *(void **)(p + 0xDC) = ((void *(*)(void *))Picture_AddEmpty)(p);
         Picture_SetAutoPos(*(void **)(p + 0xDC), 0);
-        *(void **)(p + 0xE0) = Picture_AddFromFile(p, 0x13A, lbl_1_data_160F58[0], 0);
+        *(void **)(p + 0xE0) = Picture_AddFromFile(p, FILE_season_practice, lbl_1_data_160F58[0], 0);
         Picture_SetAutoPos(*(void **)(p + 0xE0), 0);
         (*(V6A6918 **)(p + 0xE0))->vf10(0);
         Node_SetAlpha(*(void **)(p + 0xE0), 0.5f);
@@ -1125,10 +1126,12 @@ extern "C" void *SeasonPracticeIcon_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-void SeasonPracticeIcon_ShowKind(u8 *arg0, int arg1) { Picture_Load(*(void **)(arg0 + 0xDC), 0x13A, gSeasonPracticeKindPictures[arg1]); }
+void SeasonPracticeIcon_ShowKind(u8 *arg0, int arg1) { Picture_Load(*(void **)(arg0 + 0xDC), FILE_season_practice,
+    gSeasonPracticeKindPictures[arg1]); }
 
 extern s32 gSeasonPracticePictures[];
-void SeasonPracticeIcon_ShowPractice(u8 *arg0, int arg1) { Picture_Load(*(void **)(arg0 + 0xDC), 0x13A, gSeasonPracticePictures[arg1]); }
+void SeasonPracticeIcon_ShowPractice(u8 *arg0, int arg1) { Picture_Load(*(void **)(arg0 + 0xDC), FILE_season_practice,
+    gSeasonPracticePictures[arg1]); }
 
 #pragma cplusplus on
 extern "C" void SeasonPracticeIcon_SetMasked(void *arg0, s32 arg1) {
@@ -1193,7 +1196,7 @@ extern "C" void SeasonPracticeLevelIcon_ShowKind(u8 *arg0, s32 arg1) {
         if (r < 0 || r > 2) {
             (*(V6A6918 **)(arg0 + 0xDC))->vf10(0);
         } else {
-            Picture_Load(*(void **)(arg0 + 0xDC), 0x13A, lbl_1_data_161198[r]);
+            Picture_Load(*(void **)(arg0 + 0xDC), FILE_season_practice, lbl_1_data_161198[r]);
             (*(V6A6918 **)(arg0 + 0xDC))->vf10(1);
         }
     }
@@ -1560,7 +1563,7 @@ T160C30 gSeasonShopRules[45] = {
     { (void *)fn_1_6B05D0, 0, 0, 43 },
     { (void *)fn_1_6B05D0, 0, 0, 44 }
 };
-s32 lbl_1_data_160F00 = 314;
+s32 lbl_1_data_160F00 = FILE_season_practice;
 s32 lbl_1_data_160F04 = 0x400c6678;
 s32 lbl_1_data_160F08[4] = { 0x400c5cec, 0x400c5cf0, 0x400c5cf4, 0x400c5cf8 };
 void *lbl_1_data_160F18[16] = {

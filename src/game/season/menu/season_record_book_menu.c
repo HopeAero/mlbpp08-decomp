@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -230,7 +231,8 @@ extern "C" void SeasonRecordBookMenu_SetStep(void *, s32);
 extern "C" void SeasonRecordBookMenu_FillCategoryChoices(u8 *);
 
 #pragma cplusplus off
-const s32 lbl_1_rodata_37CC8[6] = { 0xBDE, 0xD4A, 0xFA4, 0x1039, 0, 0 };
+const s32 lbl_1_rodata_37CC8[6] = { FILE_season_player_stats_record, FILE_season_name_plate, FILE_stats_pawa_code,
+    FILE_season_team_name, 0, 0 };
 const s32 lbl_1_rodata_37CE0[2] = { 0x10, 0x10 };
 const s32 lbl_1_rodata_37CE8[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
 const s32 lbl_1_rodata_37D28[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
@@ -538,13 +540,13 @@ extern "C" void SeasonRecordBookMenu_FillCategoryChoices(u8 *arg0) {
     };
     Self560EE4 *self = (Self560EE4 *)arg0;
     s32 i;
-    Picture_Load(self->pageLabel, 0xBDE, lbl_1_data_1484E8[self->idx]);
+    Picture_Load(self->pageLabel, FILE_season_player_stats_record, lbl_1_data_1484E8[self->idx]);
     for (i = 0; i < 20; i++) {
         if (i < lbl_1_rodata_37CE0[self->idx]) {
             self->rowPictures[i]->vf10(1);
-            Picture_Load(self->rowPictures[i], 0xBDE, lbl_1_data_1484F0[self->idx]);
+            Picture_Load(self->rowPictures[i], FILE_season_player_stats_record, lbl_1_data_1484F0[self->idx]);
             self->categoryLabels[i]->vf10(1);
-            Picture_Load(self->categoryLabels[i], 0xBDE, lbl_1_data_1484F8[self->idx][i]);
+            Picture_Load(self->categoryLabels[i], FILE_season_player_stats_record, lbl_1_data_1484F8[self->idx][i]);
         } else {
             self->rowPictures[i]->vf10(0);
             self->categoryLabels[i]->vf10(0);
@@ -687,11 +689,14 @@ extern "C" void SeasonRecordBookMenu_FillRecordCategory(void *self_) {
     n = lines_561274(self);
     self->x2c68->v10(1);
     ((void (*)(void *))Window_Clear)(self->x2c68);
-    ((void (*)(void *, s32, void *, s32, s32))Window_AddPanelByPair)(self->x2c68, 0xBDE, lbl_1_data_1486C8, 0, n);
-    ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(self->x2c68, 0xBDE, lbl_1_data_148598[self->mode][0], 0, 0);
-    ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(self->x2c68, 0xBDE, lbl_1_data_148598[self->mode][1], 0, 0);
-    ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(self->x2c68, 0xBDE, lbl_1_data_1485A8[0], 0, 0);
-    ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(self->x2c68, 0xBDE, lbl_1_data_1485B8[self->mode][self->sel], 0xBDE, lbl_1_data_1486D0[0]);
+    ((void (*)(void *, s32, void *, s32, s32))Window_AddPanelByPair)(self->x2c68, FILE_season_player_stats_record, lbl_1_data_1486C8, 0, n);
+    ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(self->x2c68, FILE_season_player_stats_record,
+        lbl_1_data_148598[self->mode][0], 0, 0);
+    ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(self->x2c68, FILE_season_player_stats_record,
+        lbl_1_data_148598[self->mode][1], 0, 0);
+    ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(self->x2c68, FILE_season_player_stats_record, lbl_1_data_1485A8[0], 0, 0);
+    ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(self->x2c68, FILE_season_player_stats_record,
+        lbl_1_data_1485B8[self->mode][self->sel], FILE_season_player_stats_record, lbl_1_data_1486D0[0]);
     self->x2c94->v10(1);
     self->x2c98->v10(1);
     self->x2c9c->v10(1);
@@ -710,7 +715,7 @@ extern "C" void SeasonRecordBookMenu_FillRecordCategory(void *self_) {
     for (i = 0; i < 10; i++) {
         self->x2c6c[i]->v10(1);
         for (j = 0; j < 3; j++) {
-            Picture_Load(self->x2e48[i][j], 0xBDE, lbl_1_data_148658[self->mode][j]);
+            Picture_Load(self->x2e48[i][j], FILE_season_player_stats_record, lbl_1_data_148658[self->mode][j]);
         }
         Pane_SetPos(self->x2cf0[i], self->pos);
         self->x2d18[i]->v10(0);
@@ -767,7 +772,7 @@ extern "C" void SeasonRecordBookMenu_FillRecordCategory(void *self_) {
             NumberText_SetValue(self->x2ca0[i], *(u32 *)((u8 *)p + 0x2C) >> 28, 1, 0);
             ((void (*)(void *, s32))NumberText_SetColor)(self->x2ca0[i], (*(u32 *)((u8 *)p + 0x2C) >> 28) == 1);
             self->x2ee8[i]->v10(1);
-            Picture_Load(self->x2ee8[i], 0xBDE, lbl_1_data_148678[self->mode]);
+            Picture_Load(self->x2ee8[i], FILE_season_player_stats_record, lbl_1_data_148678[self->mode]);
         } else {
             self->x2ca0[i]->v10(0);
             self->x2ee8[i]->v10(0);
@@ -873,42 +878,59 @@ extern "C" void SeasonRecordBookMenu_BuildRecordBook(void *self_) {
     s32 row;
     S561 *self = (S561 *)self_;
     s32 i;
-    ((void (*)(void *, s32))Pane_SetRoot)(self->x2d98 = ((void *(*)(void *, s32, s32, s32))Picture_AddFromFile)(((void *(*)(void *, s32))Screen_GetLayer)(self, 0xC), 0xBDE, g0_561[0], 0), 0);
-    V561 v230 = ((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xBDE, g1A0_561[0]);
-    ((void (*)(void *, s32))Pane_SetRoot)(self->pageLabel = ((void *(*)(void *, s32, s32, f32, f32))Picture_AddFromFileAt)(((void *(*)(void *, s32))Screen_GetLayer)(self, 0xC), 0xBDE, g8_561[self->x2ba8], v230.x, v230.y), 0);
+    ((void (*)(void *, s32))Pane_SetRoot)(self->x2d98 = ((void *(*)(void *, s32, s32,
+        s32))Picture_AddFromFile)(((void *(*)(void *, s32))Screen_GetLayer)(self, 0xC), FILE_season_player_stats_record,
+        g0_561[0], 0), 0);
+    V561 v230 = ((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(FILE_season_player_stats_record, g1A0_561[0]);
+    ((void (*)(void *, s32))Pane_SetRoot)(self->pageLabel = ((void *(*)(void *, s32, s32, f32,
+        f32))Picture_AddFromFileAt)(((void *(*)(void *, s32))Screen_GetLayer)(self, 0xC),
+        FILE_season_player_stats_record, g8_561[self->x2ba8], v230.x, v230.y), 0);
     ((void (*)(void *, s32))Picture_SetAutoPos)(self->pageLabel, 0);
     ((void (*)(void *, s32))Pane_SetRoot)(self->x2c64 = ((void *(*)(void *))SeasonHelpArrows_New)(((void *(*)(void *, s32))Screen_GetLayer)(self, 0xC)), 0);
-    ((void (*)(void *, s32, void *))PageArrows_MoveIconsToLayout)(self->x2c64, 0xBDE, g1C8_561);
-    ((void (*)(void *, s32, void *))SeasonHelpArrows_SetButtonPositions)(self->x2c64, 0xBDE, g1C0_561);
-    ((void (*)(void *, void *))Math_CopyVec4_F118)(self->x2c30, &((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xBDE, g1A4_561[0]));
+    ((void (*)(void *, s32, void *))PageArrows_MoveIconsToLayout)(self->x2c64, FILE_season_player_stats_record, g1C8_561);
+    ((void (*)(void *, s32, void *))SeasonHelpArrows_SetButtonPositions)(self->x2c64, FILE_season_player_stats_record, g1C0_561);
+    ((void (*)(void *, void *))Math_CopyVec4_F118)(self->x2c30, &((V561 (*)(s32,
+        s32))SeasonLayout_GetPicturePosition)(FILE_season_player_stats_record, g1A4_561[0]));
     self->categoryList = (P561 *)((void *(*)(void *, void *, s32))ScrollList_New)(self, ((void *(*)(void *, s32))Screen_GetLayer)(self, 9), 0);
     self->categoryList->vf28(self->x2c30);
     ((void (*)(void *, s32))Pane_SetRoot)(self->x2c60 = ((void *(*)(void *, s32))CursorFrame_New)(((void *(*)(void *))ScrollListBase_GetRootNode)(self->categoryList), 0), 0);
-    ((void (*)(void *, Q561))CursorFrame_SetSizeVector)(self->x2c60, ((Q561 (*)(s32, void *))SeasonLayout_GetPictureSpanByPair)(0xBDE, g1D0_561));
+    ((void (*)(void *, Q561))CursorFrame_SetSizeVector)(self->x2c60, ((Q561 (*)(s32,
+        void *))SeasonLayout_GetPictureSpanByPair)(FILE_season_player_stats_record, g1D0_561));
     ((void (*)(void *, s32))CursorFrame_SetKind)(self->x2c60, 0);
     V561 v220;
     ((void (*)(void *))Math_ClearVec4)(&v220);
     V561 v210;
     ((void (*)(void *))Math_ClearVec4)(&v210);
-    ((void (*)(void *, void *))Math_CopyVec4_F118)(&v210, &((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xBDE, g1D8_561[0]));
-    v220.x = ((s32 (*)(V561 *))Rect_GetWidth)(&((V561 (*)(s32, s32, s32))SeasonLayout_GetIntegerBounds)(0xBDE, g1D8_561[0], g1D8_561[1]));
-    v220.y = ((s32 (*)(V561 *))Rect_GetHeight)(&((V561 (*)(s32, s32, s32))SeasonLayout_GetIntegerBounds)(0xBDE, g1D8_561[0], g1D8_561[2]));
+    ((void (*)(void *, void *))Math_CopyVec4_F118)(&v210, &((V561 (*)(s32,
+        s32))SeasonLayout_GetPicturePosition)(FILE_season_player_stats_record, g1D8_561[0]));
+    v220.x = ((s32 (*)(V561 *))Rect_GetWidth)(&((V561 (*)(s32, s32,
+        s32))SeasonLayout_GetIntegerBounds)(FILE_season_player_stats_record, g1D8_561[0], g1D8_561[1]));
+    v220.y = ((s32 (*)(V561 *))Rect_GetHeight)(&((V561 (*)(s32, s32,
+        s32))SeasonLayout_GetIntegerBounds)(FILE_season_player_stats_record, g1D8_561[0], g1D8_561[2]));
     ((void (*)(void *, void *, V561 *, V561 *, s32, s32, s32))ScrollList_Init)(self->categoryList, self->x2c60, &v220, &v210, 0x10, lbl_1_rodata_37CE0[self->x2ba8], 2);
-    ((void (*)(void *, s32, void *, s32))ScrollListBase_AddScrollBarByIds)(self->categoryList, 0xBDE, lbl_1_data_1486E8, 1);
+    ((void (*)(void *, s32, void *, s32))ScrollListBase_AddScrollBarByIds)(self->categoryList,
+        FILE_season_player_stats_record, lbl_1_data_1486E8, 1);
     V561 v200;
     ((void (*)(void *))Math_ClearVec4)(&v200);
     for (i = 0; i < 20; i++) {
-        ((void (*)(void *, void *))Math_CopyVec4_F118)(&v200, &((V561 (*)(s32, void *, s32, s32))SeasonLayout_GetGridCellPosition)(0xBDE, g1A8_561, i, 2));
-        ((void (*)(void *, s32))Pane_SetRoot)(self->rowPictures[i] = ((void *(*)(void *, s32, s32, f32, f32))Picture_AddFromFileAt)(((void *(*)(void *))ScrollListBase_GetContentNode)(self->categoryList), 0xBDE, g10_561[0], v200.x, v200.y), 0);
+        ((void (*)(void *, void *))Math_CopyVec4_F118)(&v200, &((V561 (*)(s32, void *, s32,
+            s32))SeasonLayout_GetGridCellPosition)(FILE_season_player_stats_record, g1A8_561, i, 2));
+        ((void (*)(void *, s32))Pane_SetRoot)(self->rowPictures[i] = ((void *(*)(void *, s32, s32, f32,
+            f32))Picture_AddFromFileAt)(((void *(*)(void *))ScrollListBase_GetContentNode)(self->categoryList),
+            FILE_season_player_stats_record, g10_561[0], v200.x, v200.y), 0);
         ((void (*)(void *, s32))Picture_SetAutoPos)(self->rowPictures[i], 0);
-        ((void (*)(void *, void *))Math_CopyVec4_F118)(&v200, &((V561 (*)(s32, void *, s32, s32))SeasonLayout_GetGridCellPosition)(0xBDE, g1B4_561, i, 2));
-        ((void (*)(void *, s32))Pane_SetRoot)(self->categoryLabels[i] = ((void *(*)(void *, s32, s32, f32, f32))Picture_AddFromFileAt)(((void *(*)(void *))ScrollListBase_GetContentNode)(self->categoryList), 0xBDE, g18_561[0], v200.x, v200.y), 0);
+        ((void (*)(void *, void *))Math_CopyVec4_F118)(&v200, &((V561 (*)(s32, void *, s32,
+            s32))SeasonLayout_GetGridCellPosition)(FILE_season_player_stats_record, g1B4_561, i, 2));
+        ((void (*)(void *, s32))Pane_SetRoot)(self->categoryLabels[i] = ((void *(*)(void *, s32, s32, f32,
+            f32))Picture_AddFromFileAt)(((void *(*)(void *))ScrollListBase_GetContentNode)(self->categoryList),
+            FILE_season_player_stats_record, g18_561[0], v200.x, v200.y), 0);
         ((void (*)(void *, s32))Picture_SetAutoPos)(self->categoryLabels[i], 0);
         ((void (*)(void *, void *, s32))ScrollListBase_AddRowNode)(self->categoryList, self->rowPictures[i], 0);
     }
     ((void (*)(void *, void *, s32))SeasonScreen_RegisterDisplayPicture)(self, self->categoryList, 0);
     ((void (*)(u8 *))SeasonRecordBookMenu_FillCategoryChoices)((u8 *)self);
-    ((void (*)(void *, void *))Math_CopyVec4_F118)(&v230, &((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xBDE, g1E4_561[0]));
+    ((void (*)(void *, void *))Math_CopyVec4_F118)(&v230, &((V561 (*)(s32,
+        s32))SeasonLayout_GetPicturePosition)(FILE_season_player_stats_record, g1E4_561[0]));
     ((void (*)(void *, s32))Pane_SetRoot)(self->x2c68 = (O561 *)((void *(*)(void *))Window_New)(((void *(*)(void *, s32))Screen_GetLayer)(self, 0xC)), 0);
     ((void (*)(void *, void *))Pane_SetPos)(self->x2c68, &v230);
     self->x2c68->vf10(0);
@@ -918,40 +940,47 @@ extern "C" void SeasonRecordBookMenu_BuildRecordBook(void *self_) {
     s32 c = ((s32 (*)(void *))Season_GetDayOfMonth)(((void *(*)(void))Season_GetCalendar)());
     V561 v1f0;
     ((void (*)(void *))Math_ClearVec4)(&v1f0);
-    ((void (*)(void *, void *))Math_CopyVec4_F118)(&v1f0, &((V561 (*)(V561 *, V561 *))Vec_Add)(&((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xBDE, g1F4_561[0]), &v230));
+    ((void (*)(void *, void *))Math_CopyVec4_F118)(&v1f0, &((V561 (*)(V561 *, V561 *))Vec_Add)(&((V561 (*)(s32,
+        s32))SeasonLayout_GetPicturePosition)(FILE_season_player_stats_record, g1F4_561[0]), &v230));
     ((void (*)(void *, s32))Pane_SetRoot)(self->x2c94 = (O561 *)((void *(*)(void *, s32, s32))NumberText_Create)(((void *(*)(void *, s32))Screen_GetLayer)(self, 0xC), 8, 0x10), 0);
     ((void (*)(void *, s32))NumberText_SetAlign)(self->x2c94, 1);
     ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(self->x2c94, a, 1, 0);
     ((void (*)(void *, void *))Pane_SetPos)(self->x2c94, &v1f0);
     self->x2c94->vf10(0);
     A561 jb = (u32)b > 9 ? 2 : 1;
-    ((void (*)(void *, void *))Math_CopyVec4_F118)(&v1f0, &((V561 (*)(V561 *, V561 *))Vec_Add)(&((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xBDE, g1F4_561[jb]), &v230));
+    ((void (*)(void *, void *))Math_CopyVec4_F118)(&v1f0, &((V561 (*)(V561 *, V561 *))Vec_Add)(&((V561 (*)(s32,
+        s32))SeasonLayout_GetPicturePosition)(FILE_season_player_stats_record, g1F4_561[jb]), &v230));
     ((void (*)(void *, s32))Pane_SetRoot)(self->x2c98 = (O561 *)((void *(*)(void *, s32, s32))NumberText_Create)(((void *(*)(void *, s32))Screen_GetLayer)(self, 0xC), 8, 0x10), 0);
     ((void (*)(void *, s32))NumberText_SetAlign)(self->x2c98, 1);
     ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(self->x2c98, b, 1, 0);
     ((void (*)(void *, void *))Pane_SetPos)(self->x2c98, &v1f0);
     self->x2c98->vf10(0);
     A561 jc = (u32)c > 9 ? 4 : 3;
-    ((void (*)(void *, void *))Math_CopyVec4_F118)(&v1f0, &((V561 (*)(V561 *, V561 *))Vec_Add)(&((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xBDE, g1F4_561[jc]), &v230));
+    ((void (*)(void *, void *))Math_CopyVec4_F118)(&v1f0, &((V561 (*)(V561 *, V561 *))Vec_Add)(&((V561 (*)(s32,
+        s32))SeasonLayout_GetPicturePosition)(FILE_season_player_stats_record, g1F4_561[jc]), &v230));
     ((void (*)(void *, s32))Pane_SetRoot)(self->x2c9c = (O561 *)((void *(*)(void *, s32, s32))NumberText_Create)(((void *(*)(void *, s32))Screen_GetLayer)(self, 0xC), 8, 0x10), 0);
     ((void (*)(void *, s32))NumberText_SetAlign)(self->x2c9c, 1);
     ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(self->x2c9c, c, 1, 0);
     ((void (*)(void *, void *))Pane_SetPos)(self->x2c9c, &v1f0);
     self->x2c9c->vf10(0);
-    V561 v1e0 = ((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xBDE, lbl_1_data_148700[0]);
-    V561 v1d0 = ((V561 (*)(V561 *, V561 *))Vec_Subtract)(&((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xBDE, lbl_1_data_148700[1]), &v1e0);
-    V561 v1c0 = ((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xBDE, lbl_1_data_148708[0]);
-    V561 v1b0 = ((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xBDE, lbl_1_data_148710[0]);
-    V561 v1a0 = ((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xBDE, lbl_1_data_148714[0]);
-    V561 v190 = ((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xBDE, g22C_561[0]);
-    ((void (*)(void *, void *))Math_CopyVec4_F118)(self->x2c40, &((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xBDE, lbl_1_data_148718[0]));
-    ((void (*)(void *, void *))Math_CopyVec4_F118)(self->x2c50, &((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xBDE, lbl_1_data_148718[1]));
+    V561 v1e0 = ((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(FILE_season_player_stats_record, lbl_1_data_148700[0]);
+    V561 v1d0 = ((V561 (*)(V561 *, V561 *))Vec_Subtract)(&((V561 (*)(s32,
+        s32))SeasonLayout_GetPicturePosition)(FILE_season_player_stats_record, lbl_1_data_148700[1]), &v1e0);
+    V561 v1c0 = ((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(FILE_season_player_stats_record, lbl_1_data_148708[0]);
+    V561 v1b0 = ((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(FILE_season_player_stats_record, lbl_1_data_148710[0]);
+    V561 v1a0 = ((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(FILE_season_player_stats_record, lbl_1_data_148714[0]);
+    V561 v190 = ((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(FILE_season_player_stats_record, g22C_561[0]);
+    ((void (*)(void *, void *))Math_CopyVec4_F118)(self->x2c40, &((V561 (*)(s32,
+        s32))SeasonLayout_GetPicturePosition)(FILE_season_player_stats_record, lbl_1_data_148718[0]));
+    ((void (*)(void *, void *))Math_CopyVec4_F118)(self->x2c50, &((V561 (*)(s32,
+        s32))SeasonLayout_GetPicturePosition)(FILE_season_player_stats_record, lbl_1_data_148718[1]));
     self->x2d40 = (R561 *)((void *(*)(void *, void *, s32))PageScrollList_New)(self, ((void *(*)(void *, s32))Screen_GetLayer)(self, 4), 0);
     ((void (*)(void *, s32, s32, V561 *))PageScrollList_Init)(self->x2d40, 6, 0xA, &v1d0);
-    ((void (*)(void *, s32, void *, s32))ScrollListBase_AddScrollBarByIds)(self->x2d40, 0xBDE, lbl_1_data_1486F0, 1);
+    ((void (*)(void *, s32, void *, s32))ScrollListBase_AddScrollBarByIds)(self->x2d40, FILE_season_player_stats_record,
+        lbl_1_data_1486F0, 1);
     {
-        V561 p = ((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xBDE, lbl_1_data_1486F8[0]);
-        V561 q = ((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xBDE, lbl_1_data_1486F8[1]);
+        V561 p = ((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(FILE_season_player_stats_record, lbl_1_data_1486F8[0]);
+        V561 q = ((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(FILE_season_player_stats_record, lbl_1_data_1486F8[1]);
         V561 r = ((V561 (*)(f32, f32, f32, f32))Math_SetRect)(p.x, p.y, q.x, q.y);
         ((void (*)(void *, V561 *))PageScrollList_SetClipRect)(self->x2d40, &r);
     }
@@ -960,10 +989,12 @@ extern "C" void SeasonRecordBookMenu_BuildRecordBook(void *self_) {
         ((void (*)(void *, void *))Pane_SetPos)(self->x2c6c[row], &((V561 (*)(V561 *, V561 *))Vec_Add)(&v1e0, &((V561 (*)(V561 *, f32))Vec_Scale)(&v1d0, row)));
         self->x2c6c[row]->vf10(0);
         for (s32 k = 0; k < 3; k++) {
-            ((void (*)(void *, s32))Pane_SetRoot)(self->x2e48[row][k] = ((void *(*)(void *, s32, s32, s32))Picture_AddFromFile)(self->x2c6c[row], 0xBDE, g178_561[k], 0), 0);
+            ((void (*)(void *, s32))Pane_SetRoot)(self->x2e48[row][k] = ((void *(*)(void *, s32, s32,
+                s32))Picture_AddFromFile)(self->x2c6c[row], FILE_season_player_stats_record, g178_561[k], 0), 0);
             ((void (*)(void *, s32))Picture_SetAutoPos)(self->x2e48[row][k], 0);
         }
-        ((void (*)(void *, s32))Pane_SetRoot)(self->x2ec0[row] = ((void *(*)(void *, s32, s32, s32))Picture_AddFromFile)(self->x2c6c[row], 0xBDE, g190_561[0], 0), 0);
+        ((void (*)(void *, s32))Pane_SetRoot)(self->x2ec0[row] = ((void *(*)(void *, s32, s32,
+            s32))Picture_AddFromFile)(self->x2c6c[row], FILE_season_player_stats_record, g190_561[0], 0), 0);
         ((void (*)(void *, s32))Pane_SetRoot)(self->x2ca0[row] = (O561 *)((void *(*)(void *, s32, s32))NumberText_Create)(self->x2c6c[row], 6, 0x10), 0);
         ((void (*)(void *, s32))NumberText_SetAlign)(self->x2ca0[row], 1);
         ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(self->x2ca0[row], row + 1, 1, 0);
@@ -986,7 +1017,8 @@ extern "C" void SeasonRecordBookMenu_BuildRecordBook(void *self_) {
         ((void (*)(void *, void *))Pane_SetPos)(self->x2d18[row], self->x2c40);
         ((void (*)(void *, s32))NumberText_SetAlign)(self->x2d18[row], 1);
         ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(self->x2d18[row], 0, 1, 0);
-        ((void (*)(void *, s32))Pane_SetRoot)(self->x2ee8[row] = ((void *(*)(void *, s32, s32, s32))Picture_AddFromFile)(self->x2c6c[row], 0xBDE, g198_561[self->x2ba8], 0), 0);
+        ((void (*)(void *, s32))Pane_SetRoot)(self->x2ee8[row] = ((void *(*)(void *, s32, s32,
+            s32))Picture_AddFromFile)(self->x2c6c[row], FILE_season_player_stats_record, g198_561[self->x2ba8], 0), 0);
         ((void (*)(void *, void *, s32))ScrollListBase_AddRowNode)(self->x2d40, self->x2c6c[row], 0);
     }
     ((O561 *)((void *(*)(void *))ScrollListBase_GetContentNode)(self->x2d40))->vf10(0);
@@ -995,7 +1027,8 @@ extern "C" void SeasonRecordBookMenu_BuildRecordBook(void *self_) {
     ((S561v *)self)->vF0();
     ((void (*)(void *, s32))Pane_SetRoot)(self->x2b98, 0);
     self->x2b98->vf10(0);
-    ((void (*)(void *, void *))Pane_SetPos)(self->x2b98, &((V561 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xBDE, lbl_1_data_148720[0]));
+    ((void (*)(void *, void *))Pane_SetPos)(self->x2b98, &((V561 (*)(s32,
+        s32))SeasonLayout_GetPicturePosition)(FILE_season_player_stats_record, lbl_1_data_148720[0]));
 }
 #pragma opt_strength_reduction reset
 #pragma opt_propagation reset

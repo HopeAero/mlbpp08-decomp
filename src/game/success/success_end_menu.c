@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/success/types.h"
 #include "game/screen.h"
@@ -634,7 +635,7 @@ extern "C" u32 SuccessEndMenu_Slide(void *p_, int mode) {
         s32 left;
         s32 right;
         ((void (*)(void *, s32))SuccessModel_SetSlide)(p->x60, p->x56);
-        q = Layout_GetArea(0x1102, 0x40000180);
+        q = Layout_GetArea(FILE_ScsEndMenu, 0x40000180);
         left = q[0] + p->x56;
         right = q[0] + p->x56;
         right += 0x93;
@@ -694,19 +695,19 @@ extern "C" void SuccessEndMenu_Build(void *arg0, s32 arg1) {
     Picture_SetData(p->m[0], SurfBuilder_Build(p->x[0], 1));
 
     p->x[2] = SurfBuilder_Create(0x40);
-    ((void (*)(void *, void *, s32, void *))SuccessWindow_DrawPictureList)(p->m[2], p->x[2], 0x1102, sLabels1D5CF4);
+    ((void (*)(void *, void *, s32, void *))SuccessWindow_DrawPictureList)(p->m[2], p->x[2], FILE_ScsEndMenu, sLabels1D5CF4);
 
     p->x[1] = SurfBuilder_Create(0x40);
     i = 0;
     while (sFrame1D5CF4[i].id != 0) {
         TextPos1D5CF4 *t = &sFrame1D5CF4[i++];
-        SurfBuilder_AddGroupAt(p->x[1], 0x1102, t->id, (s16)t->x, (s16)t->y);
+        SurfBuilder_AddGroupAt(p->x[1], FILE_ScsEndMenu, t->id, (s16)t->x, (s16)t->y);
     }
     SuccessEndMenu_AddPicture((u8 *)p, 1, p->x128 + 0x10, 0xE2, 0x4F);
     Picture_SetData(p->m[1], SurfBuilder_Build(p->x[1], 1));
 
     p->x[7] = SurfBuilder_Create(0x40);
-    ((void (*)(void *, void *, s32, void *))SuccessWindow_DrawPictureList)(p->m[7], p->x[7], 0x1102, sValues1D5CF4);
+    ((void (*)(void *, void *, s32, void *))SuccessWindow_DrawPictureList)(p->m[7], p->x[7], FILE_ScsEndMenu, sValues1D5CF4);
     SuccessEndMenu_ReplacePicture((u8 *)p, 10, 12, 0, 0);
 
     p->x[3] = SurfBuilder_Create(0x40);
@@ -763,7 +764,7 @@ extern u32 lbl_1_data_48E60[];
 /* Adds a picture with its own place to one of the parts. */
 void SuccessEndMenu_AddPlacedPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     u16 *flags = (u16 *)(arg0 + 0xC4);
-    SurfBuilder_AddGroupAt(*(void **)(arg0 + arg1 * 4 + 0x6C), 0x1102, *(s32 *)(((u8 *)lbl_1_data_48E60) + arg2 * 4), arg3, arg4);
+    SurfBuilder_AddGroupAt(*(void **)(arg0 + arg1 * 4 + 0x6C), FILE_ScsEndMenu, *(s32 *)(((u8 *)lbl_1_data_48E60) + arg2 * 4), arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 
@@ -771,7 +772,8 @@ extern u32 lbl_1_data_48E94[];
 /* Adds a picture at a given place to one of the parts. */
 void SuccessEndMenu_AddPicture(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u16 *flags = (u16 *)(arg0 + 0xC4);
-    SurfBuilder_AddFromFileAt(*(void **)(arg0 + arg1 * 4 + 0x6C), 0x1102, *(s32 *)(((u8 *)lbl_1_data_48E94) + arg2 * 4), arg3, arg4);
+    SurfBuilder_AddFromFileAt(*(void **)(arg0 + arg1 * 4 + 0x6C), FILE_ScsEndMenu,
+        *(s32 *)(((u8 *)lbl_1_data_48E94) + arg2 * 4), arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 
@@ -943,7 +945,7 @@ void SuccessEndMenu_DrawDigitBoxes(u8 *arg0, s32 arg1, s32 count, s32 y, s32 arg
 #pragma cplusplus on
 /* Puts a picture of the menu in a drawing at a place. */
 extern "C" void SuccessEndMenu_PlacePicture(void *arg0, void *obj, s32 idx, s32 x, s32 y) {
-    Picture_Load(obj, 0x1102, *(s32 *)(((u8 *)lbl_1_data_48E94) + idx * 4));
+    Picture_Load(obj, FILE_ScsEndMenu, *(s32 *)(((u8 *)lbl_1_data_48E94) + idx * 4));
     Pane_SetPosXY(obj, (f32)x, (f32)y);
     ((V1B2C8C *)obj)->vf10(1);
 }
@@ -1050,7 +1052,7 @@ extern "C" void SuccessEndMenu_DrawCursor(SuccessEndMenu *self) {
             self->surfBuilder = 0;
         }
         self->surfBuilder = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(self->surfBuilder, 0x1102, *(s32 *)(((u8 *)lbl_1_data_48E60) + (s8)self->unk42 * 4));
+        SurfBuilder_AddGroup(self->surfBuilder, FILE_ScsEndMenu, *(s32 *)(((u8 *)lbl_1_data_48E60) + (s8)self->unk42 * 4));
         Picture_SetData(self->unk3C, SurfBuilder_Build(self->surfBuilder, 1));
         Pane_SetPosXY(self->unk3C, (*(const f32 *)lbl_1_rodata_17D90), (f32)((s8)self->unk40 * 0x26 + 0x48));
         flag = 1;

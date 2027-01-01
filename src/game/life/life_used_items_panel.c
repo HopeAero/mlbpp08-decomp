@@ -1,5 +1,6 @@
 /* Functions from 0x00477F8C to 0x0047E348 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
 #include "engine/system/task.h"
@@ -175,18 +176,18 @@ extern "C" void LifeUsedItemsPanel_Build(u8 *self_) {
         Add47BCD8(&list, 0xCC);
     for (s32 i = 0; i < 10; i++) {
         text = (s32)LifeItem_GetPicture(*(u16 *)*LifeItemList_GetSlot(&list, 0));
-        PictureHolder_Set(&self->sprites[i], Picture_AddFromFile(TalkPanel_GetContent(self), 0xF90, text, 0));
+        PictureHolder_Set(&self->sprites[i], Picture_AddFromFile(TalkPanel_GetContent(self), FILE_mylife_item, text, 0));
         PictureHolder_Access(&self->sprites[i])->Show(0);
         width = (s32)Math_GetRectWidth((f32 *)(&PictureHolder_Access(&self->sprites[i])->Bounds()));
         height = (s32)((f32 (*)(const Rect47BCD8 *))Math_GetRectHeight)(&PictureHolder_Access(&self->sprites[i])->Bounds());
     }
     f32 pos[4] __attribute__((aligned(16)));
-    ((void (*)(f32 *, s32, s32))SeasonLayout_GetPicturePosition)(pos, 0x10AD, 0x40000058);
+    ((void (*)(f32 *, s32, s32))SeasonLayout_GetPicturePosition)(pos, FILE_mylife_disp_event, 0x40000058);
     s32 total = fn_1_469FD0(&list);
     count = total > 10 ? 10 : total;
     for (i = 0; i < count; i++) {
         text = (s32)LifeItem_GetPicture(*(u16 *)*LifeItemList_GetSlot(&list, i));
-        Picture_Load(PictureHolder_Access(&self->sprites[i]), 0xF90, text);
+        Picture_Load(PictureHolder_Access(&self->sprites[i]), FILE_mylife_item, text);
         Pane_SetPosXY(PictureHolder_Access(&self->sprites[i]), pos[0] - (f32)(width / 2 * count) + (f32)(width * i), pos[1] - (f32)(height / 2));
         PictureHolder_Access(&self->sprites[i])->Show(1);
     }
@@ -210,7 +211,7 @@ s32 *LifeItemList_GetSlot(void *arg0, u32 arg1) {
     return LifeItemList_FindEntry(arg0, arg1);
 }
 
-__declspec(section ".rodata") static s32 lbl_1_rodata_2C0B0[4] = { 3984, 4269, 0, 0 };
+__declspec(section ".rodata") static s32 lbl_1_rodata_2C0B0[4] = { FILE_mylife_item, FILE_mylife_disp_event, 0, 0 };
 void LifeUsedItemsPanel_RequestFiles(void* arg0) {
     struct Unk12 { s32 a; s32 b; s32 c; };
     void InsertPanel_LoadFiles(void *, void *);

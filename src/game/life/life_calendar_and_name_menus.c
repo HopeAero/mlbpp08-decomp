@@ -1,5 +1,6 @@
 /* Functions from 0x004457B0 to 0x0044E74C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -318,7 +319,9 @@ extern void SeasonScreen_Refresh(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
 extern void fn_1_230DD0(void *);
 extern void CalendarMenu_BuildHelpBar(void *);
-const s32 gLifeCalendarFiles[10] = { 31, 1607, 671, 1983, 1696, 1688, 3037, 1671, 0, 0 };
+const s32 gLifeCalendarFiles[10] = { FILE_env_common, FILE_env_menu_common, FILE_env_ability_plate,
+    FILE_env_special_ability, FILE_season_schedule, FILE_season_match, FILE_env_team_logo_bg, FILE_env_team_logo, 0,
+    0 };
 void *lbl_1_data_138208[68] = {
     0, 0, (void *)LifeCalendarMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)LifeCalendarMenu_Release, (void *)SeasonScreen_Init, (void *)SeasonScreen_AreFilesReady, (void *)LifeCalendarMenu_RequestFiles,

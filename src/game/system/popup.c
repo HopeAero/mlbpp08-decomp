@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -449,7 +450,7 @@ extern "C" void *lbl_1_data_6DB10[];
 /* a line of the window that asks for a number */
 const u16 numberText_27A51C[17] = { 0xF4, 0xE0, 0xEE, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xE9, 0xEA, 0xFFFF };
 /* the picture file of the window edges */
-const s32 edgeFile_27A51C[2] = { 0x1F, 0 };
+const s32 edgeFile_27A51C[2] = { FILE_env_common, 0 };
 extern s32 marginY_27A51C;
 extern f32 cursorX_27A51C;
 extern f32 cursorY_27A51C;
@@ -658,7 +659,7 @@ extern "C" void Popup_Build(S27A2C4 *self)
     self->x76c = *(u16 *)((u8 *)self->x504[0] + 0x178);
     self->x770 = *(u16 *)((u8 *)self->x504[0] + 0x17a);
     {
-        Tx27A2C4 *t = (Tx27A2C4 *)Picture_ResolveData(0x1f, 0x40092b14);
+        Tx27A2C4 *t = (Tx27A2C4 *)Picture_ResolveData(FILE_env_common, 0x40092b14);
         for (i = 0; i < 2; i++) {
             Screen_AttachNode(&self->items[i], self->x410);
             self->items[i].v10(0);

@@ -1,5 +1,6 @@
 /* Functions from 0x00648348 to 0x00649DB4 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -257,7 +258,7 @@ extern "C" void SeasonTextRoll_Init(Obj661704 *arg0) {
 
 void SeasonTextRoll_Release(void *arg0) { fn_1_E4D1C(arg0); }
 
-const s32 files648784[] = { 0xf8b, 0x1039, 0, 0 };
+const s32 files648784[] = { FILE_season_ending, FILE_season_team_name, 0, 0 };
 void SeasonTextRoll_RequestFiles(void *arg0) {
     fn_1_230268(arg0);
     Scene_SetFiles(Scene_GetManager(), (u8 *)files648784, 1);
@@ -345,37 +346,37 @@ extern "C" void SeasonTextRoll_Build(u8 *arg0) {
     }
     ((VT64AAFC *)NodeHolder_Access(arg0 + 0x2D4C))->v10(1);
     year = ((s32 (*)(void *))Season_GetLastSeasonYear)(Season_GetCalendar());
-    step = SeasonLayout_GetMarkerWidth(0xF8B, dPos_157460[0], dPos_157460[1]);
-    SeasonLayout_GetPicturePosition(pos, 0xF8B, dPos_157460[0]);
+    step = SeasonLayout_GetMarkerWidth(FILE_season_ending, dPos_157460[0], dPos_157460[1]);
+    SeasonLayout_GetPicturePosition(pos, FILE_season_ending, dPos_157460[0]);
     y = 150;
     WindowHolder_Set(arg0 + 0x2D68, ((void *(*)(void *))Window_New)(NodeHolder_Get(arg0 + 0x2D4C)));
     Pane_SetRoot(WindowHolder_Access(arg0 + 0x2D68), 0);
     Window_SetImmediateDraw(WindowHolder_Access(arg0 + 0x2D68), 0);
-    Window_AddPictureAtXY(WindowHolder_Access(arg0 + 0x2D68), 0xF8B, lbl_1_data_157430[0], 0, y);
+    Window_AddPictureAtXY(WindowHolder_Access(arg0 + 0x2D68), FILE_season_ending, lbl_1_data_157430[0], 0, y);
     y += 100;
-    Window_AddPictureAtXY(WindowHolder_Access(arg0 + 0x2D68), 0xF8B, lbl_1_data_157430[1], 0, y);
-    Window_AddPictureAtXY(WindowHolder_Access(arg0 + 0x2D68), 0xF8B, dDig_157438[year % 10000 / 1000],
+    Window_AddPictureAtXY(WindowHolder_Access(arg0 + 0x2D68), FILE_season_ending, lbl_1_data_157430[1], 0, y);
+    Window_AddPictureAtXY(WindowHolder_Access(arg0 + 0x2D68), FILE_season_ending, dDig_157438[year % 10000 / 1000],
                 (s16)(s32)pos[0] + -step * 3, pos[1] + y);
-    Window_AddPictureAtXY(WindowHolder_Access(arg0 + 0x2D68), 0xF8B, dDig_157438[year % 1000 / 100],
+    Window_AddPictureAtXY(WindowHolder_Access(arg0 + 0x2D68), FILE_season_ending, dDig_157438[year % 1000 / 100],
                 (s16)(s32)pos[0] + -step * 2, pos[1] + y);
-    Window_AddPictureAtXY(WindowHolder_Access(arg0 + 0x2D68), 0xF8B, dDig_157438[year % 100 / 10],
+    Window_AddPictureAtXY(WindowHolder_Access(arg0 + 0x2D68), FILE_season_ending, dDig_157438[year % 100 / 10],
                 (s16)(s32)pos[0] + -step, pos[1] + y);
-    Window_AddPictureAtXY(WindowHolder_Access(arg0 + 0x2D68), 0xF8B, dDig_157438[year % 10],
+    Window_AddPictureAtXY(WindowHolder_Access(arg0 + 0x2D68), FILE_season_ending, dDig_157438[year % 10],
                 (s16)(s32)pos[0], pos[1] + y);
     Window_FlushBatch(WindowHolder_Access(arg0 + 0x2D68));
     y += 500;
 
-    PictureHolder_Set(arg0 + 0x2D78, Picture_AddFromFile(NodeHolder_Get(arg0 + 0x2D50), 0xF8B, dIds_157468[1], 0));
+    PictureHolder_Set(arg0 + 0x2D78, Picture_AddFromFile(NodeHolder_Get(arg0 + 0x2D50), FILE_season_ending, dIds_157468[1], 0));
     Pane_SetY(PictureHolder_Access(arg0 + 0x2D78), y);
     y += 50;
     for (s32 i = 0; i < 6; i++) {
         PaletteWindowHolder_Set((u8 *)&self->a2D90[i], PaletteWindow_New(NodeHolder_Get(arg0 + 0x2D50)));
         Pane_SetRoot(PaletteWindowHolder_Access((u8 *)&self->a2D90[i]), 0);
         Window_SetImmediateDraw(PaletteWindowHolder_Access((u8 *)&self->a2D90[i]), 0);
-        Window_AddPictureAtXY(PaletteWindowHolder_Access((u8 *)&self->a2D90[i]), 0xF8B, dLab_157488[pairs[i][0]], 0, y);
-        Window_AddPictureAtXY(PaletteWindowHolder_Access((u8 *)&self->a2D90[i]), 0xF8B, dLab2_157490[pairs[i][1]], 0, y);
+        Window_AddPictureAtXY(PaletteWindowHolder_Access((u8 *)&self->a2D90[i]), FILE_season_ending, dLab_157488[pairs[i][0]], 0, y);
+        Window_AddPictureAtXY(PaletteWindowHolder_Access((u8 *)&self->a2D90[i]), FILE_season_ending, dLab2_157490[pairs[i][1]], 0, y);
         Window_FlushBatch(PaletteWindowHolder_Access((u8 *)&self->a2D90[i]));
-        PaletteWindow_SetPalette(PaletteWindowHolder_Access((u8 *)&self->a2D90[i]), 0xF8B, dIcon_1574C8[pairs[i][0]]);
+        PaletteWindow_SetPalette(PaletteWindowHolder_Access((u8 *)&self->a2D90[i]), FILE_season_ending, dIcon_1574C8[pairs[i][0]]);
         y += 50;
         SeasonTextRollDivisionHolder_Replace((VObjDel649A74 **)((u8 *)&self->a2DA8[i]), (VObjDel649A74 *)SeasonDivisionPanel_New(NodeHolder_Get(arg0 + 0x2D50)));
         Pane_SetRoot(SeasonTextRollDivisionHolder_Get((u8 *)&self->a2DA8[i]), 0);
@@ -384,16 +385,16 @@ extern "C" void SeasonTextRoll_Build(u8 *arg0) {
         y = y + SeasonDivisionPanel_GetHeight(SeasonTextRollDivisionHolder_Get((u8 *)&self->a2DA8[i])) + 50;
     }
     y += 400;
-    PictureHolder_Set(arg0 + 0x2D7C, Picture_AddFromFile(NodeHolder_Get(arg0 + 0x2D54), 0xF8B, dIds_157468[2], 0));
+    PictureHolder_Set(arg0 + 0x2D7C, Picture_AddFromFile(NodeHolder_Get(arg0 + 0x2D54), FILE_season_ending, dIds_157468[2], 0));
     Pane_SetY(PictureHolder_Access(arg0 + 0x2D7C), y);
     y += 50;
     for (s32 i = 0; i < 2; i++) {
         PaletteWindowHolder_Set((u8 *)&self->a2DC0[i], PaletteWindow_New(NodeHolder_Get(arg0 + 0x2D54)));
         Pane_SetRoot(PaletteWindowHolder_Access((u8 *)&self->a2DC0[i]), 0);
         Window_SetImmediateDraw(PaletteWindowHolder_Access((u8 *)&self->a2DC0[i]), 0);
-        Window_AddPictureAtXY(PaletteWindowHolder_Access((u8 *)&self->a2DC0[i]), 0xF8B, dRows_1574A0[i], 0, y);
+        Window_AddPictureAtXY(PaletteWindowHolder_Access((u8 *)&self->a2DC0[i]), FILE_season_ending, dRows_1574A0[i], 0, y);
         Window_FlushBatch(PaletteWindowHolder_Access((u8 *)&self->a2DC0[i]));
-        PaletteWindow_SetPalette(PaletteWindowHolder_Access((u8 *)&self->a2DC0[i]), 0xF8B, dIcon_1574C8[i]);
+        PaletteWindow_SetPalette(PaletteWindowHolder_Access((u8 *)&self->a2DC0[i]), FILE_season_ending, dIcon_1574C8[i]);
         y += 50;
         SeasonTextRollLeadersHolder_Replace((VObjDel649A74 **)((u8 *)&self->a2DC8[i]), (VObjDel649A74 *)SeasonTextRollLeadersPanel_New(NodeHolder_Get(arg0 + 0x2D54)));
         Pane_SetRoot(SeasonTextRollLeadersHolder_Get((u8 *)&self->a2DC8[i]), 0);
@@ -403,32 +404,32 @@ extern "C" void SeasonTextRoll_Build(u8 *arg0) {
     }
     y += 400;
 
-    PictureHolder_Set(arg0 + 0x2D80, Picture_AddFromFile(NodeHolder_Get(arg0 + 0x2D58), 0xF8B, dIds_157468[3], 0));
+    PictureHolder_Set(arg0 + 0x2D80, Picture_AddFromFile(NodeHolder_Get(arg0 + 0x2D58), FILE_season_ending, dIds_157468[3], 0));
     Pane_SetY(PictureHolder_Access(arg0 + 0x2D80), y);
     y += 50;
     Flags6487D8 enabled = initial6487D8;
     Math_ClearVec4(points[0]);
     Math_ClearVec4(points[1]);
     Math_ClearVec4(points[2]);
-    SeasonLayout_GetPicturePosition(p1, 0xF8B, dPositions[1]);
+    SeasonLayout_GetPicturePosition(p1, FILE_season_ending, dPositions[1]);
     Math_CopyVec4_F118(points[0], p1);
-    SeasonLayout_GetPicturePosition(p2, 0xF8B, dPositions[2]);
+    SeasonLayout_GetPicturePosition(p2, FILE_season_ending, dPositions[2]);
     Math_CopyVec4_F118(points[1], p2);
     for (s32 i = 0; i < 2; i++) {
         s32 x;
         WindowHolder_Set((u8 *)&self->a2DE0[i], ((void *(*)(void *))Window_New)(NodeHolder_Get(arg0 + 0x2D58)));
         Pane_SetRoot(WindowHolder_Access((u8 *)&self->a2DE0[i]), 0);
         Window_SetImmediateDraw(WindowHolder_Access((u8 *)&self->a2DE0[i]), 0);
-        SeasonLayout_GetPicturePosition(p3, 0xF8B, dPositions[0]);
+        SeasonLayout_GetPicturePosition(p3, FILE_season_ending, dPositions[0]);
         x = p3[0];
-        Window_AddPictureAtXY(WindowHolder_Access((u8 *)&self->a2DE0[i]), 0xF8B, dHead_1574A8[i], x, y);
-        Window_AddTextAtXY(WindowHolder_Access((u8 *)&self->a2DE0[i]), 0xF8B, lbl_1_data_1574B0, 0, y);
+        Window_AddPictureAtXY(WindowHolder_Access((u8 *)&self->a2DE0[i]), FILE_season_ending, dHead_1574A8[i], x, y);
+        Window_AddTextAtXY(WindowHolder_Access((u8 *)&self->a2DE0[i]), FILE_season_ending, lbl_1_data_1574B0, 0, y);
         Window_FlushBatch(WindowHolder_Access((u8 *)&self->a2DE0[i]));
         PlayerRowHolder_Set((u8 *)&self->a2DE8[i], PlayerNameCard_New(NodeHolder_Get(arg0 + 0x2D58)));
         Pane_SetRoot(PlayerRowHolder_Get((u8 *)&self->a2DE8[i]), 0);
         PlayerNameCard_PlacePartsAt(PlayerRowHolder_Get((u8 *)&self->a2DE8[i]), enabled.items, points);
         Pane_AddY(PlayerRowHolder_Get((u8 *)&self->a2DE8[i]), y);
-        SeasonLayout_GetIntegerBounds(size, 0xF8B, dSize_1574C0[0], dSize_1574C0[1]);
+        SeasonLayout_GetIntegerBounds(size, FILE_season_ending, dSize_1574C0[0], dSize_1574C0[1]);
         y += Rect_GetHeight(size);
     }
     PlayerNameCard_ShowRecord(PlayerRowHolder_Get(arg0 + 0x2DE8), (Blk20 *)AllStar_GetMvp());
@@ -438,9 +439,9 @@ extern "C" void SeasonTextRoll_Build(u8 *arg0) {
         PaletteWindowHolder_Set((u8 *)&self->a2DD0[i], PaletteWindow_New(NodeHolder_Get(arg0 + 0x2D58)));
         Pane_SetRoot(PaletteWindowHolder_Access((u8 *)&self->a2DD0[i]), 0);
         Window_SetImmediateDraw(PaletteWindowHolder_Access((u8 *)&self->a2DD0[i]), 0);
-        Window_AddPictureAtXY(PaletteWindowHolder_Access((u8 *)&self->a2DD0[i]), 0xF8B, dRows_1574A0[i], 0, y);
+        Window_AddPictureAtXY(PaletteWindowHolder_Access((u8 *)&self->a2DD0[i]), FILE_season_ending, dRows_1574A0[i], 0, y);
         Window_FlushBatch(PaletteWindowHolder_Access((u8 *)&self->a2DD0[i]));
-        PaletteWindow_SetPalette(PaletteWindowHolder_Access((u8 *)&self->a2DD0[i]), 0xF8B, dIcon_1574C8[i]);
+        PaletteWindow_SetPalette(PaletteWindowHolder_Access((u8 *)&self->a2DD0[i]), FILE_season_ending, dIcon_1574C8[i]);
         y += 50;
         SeasonTextRollAwardsHolder_Replace((VObjDel649A74 **)((u8 *)&self->a2DD8[i]), (VObjDel649A74 *)SeasonTextRollAwardsPanel_New(NodeHolder_Get(arg0 + 0x2D58)));
         Pane_SetRoot(SeasonTextRollAwardsHolder_Get((u8 *)&self->a2DD8[i]), 0);
@@ -452,7 +453,7 @@ extern "C" void SeasonTextRoll_Build(u8 *arg0) {
 
     for (s32 i = 0; i < 3; i++) {
         PictureHolder_Set((u8 *)&self->a2D74[i + 4],
-                    Picture_AddFromFile(NodeHolder_Get(arg0 + 0x2D5C), 0xF8B, dIds_157468[i + 4], 0));
+                    Picture_AddFromFile(NodeHolder_Get(arg0 + 0x2D5C), FILE_season_ending, dIds_157468[i + 4], 0));
         Pane_SetY(PictureHolder_Access((u8 *)&self->a2D74[i + 4]), y);
         y += 50;
         SeasonTextRollPostseasonHolder_Replace((VObjDel649A74 **)((u8 *)&self->a2DF0[i]), (VObjDel649A74 *)SeasonTextRollPostseasonPanel_New(NodeHolder_Get(arg0 + 0x2D5C)));

@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -90,7 +91,7 @@ void *fn_1_715030(void *arg0) {
     return p;
 }
 /* The files the title needs, up to a zero. */
-static const s32 titleFiles[2] = { 0x69C, 0 };
+static const s32 titleFiles[2] = { FILE_env_title_menu, 0 };
 /* The notice about the controllers, in the character codes of the game. */
 extern u16 titleMessage_715DE0[];
 #pragma cplusplus on
@@ -536,24 +537,24 @@ extern "C" void TitleScreen_BuildParts(void *arg0) {
     Vec4_715DE0 noticeSize, noticeCorner0, noticeCorner1, noticeCorner2, noticeCorner3;
     Vec4_715DE0 helpSize, helpCorner0, helpCorner1, helpCorner2, helpCorner3;
     Screen_AttachNode(&self->back, self->camera);
-    Picture_Load(&self->back, 0x69C, 0x40000330);
+    Picture_Load(&self->back, FILE_env_title_menu, 0x40000330);
     Screen_AttachNode(&self->pressStart, self->camera);
-    Picture_Load(&self->pressStart, 0x69C, 0x4000039C);
+    Picture_Load(&self->pressStart, FILE_env_title_menu, 0x4000039C);
     self->pressStart.setVisible(0);
     Screen_AttachNode(&self->logo, self->camera);
-    self->parts[0] = PictureModel_New(&self->logo, 0x69C, 0x40000408, 1.0f, 1.0f, 0);
+    self->parts[0] = PictureModel_New(&self->logo, FILE_env_title_menu, 0x40000408, 1.0f, 1.0f, 0);
     Node3D_SetIgnoreParent(self->parts[0], 0);
     self->parts[0]->setVisible(0);
-    self->parts[1] = PictureModel_New(&self->logo, 0x69C, 0x40000474, 1.0f, 1.0f, 0);
+    self->parts[1] = PictureModel_New(&self->logo, FILE_env_title_menu, 0x40000474, 1.0f, 1.0f, 0);
     Node3D_SetIgnoreParent(self->parts[1], 0);
     Node3D_SetX(self->parts[1], 5.0f);
     Node3D_SetY(self->parts[1], 18.0f);
     self->parts[1]->setVisible(0);
-    self->parts[3] = PictureModel_New(&self->logo, 0x69C, 0x4000054C, 1.0f, 1.0f, 0);
+    self->parts[3] = PictureModel_New(&self->logo, FILE_env_title_menu, 0x4000054C, 1.0f, 1.0f, 0);
     Node3D_SetIgnoreParent(self->parts[3], 0);
     self->parts[3]->setVisible(0);
     PictureModel_UseSecondBlend(self->parts[3]);
-    self->parts[2] = PictureModel_New(&self->logo, 0x69C, 0x400004E0, 1.0f, 1.0f, 0);
+    self->parts[2] = PictureModel_New(&self->logo, FILE_env_title_menu, 0x400004E0, 1.0f, 1.0f, 0);
     Node3D_SetIgnoreParent(self->parts[2], 0);
     Node3D_SetX(self->parts[2], 110.0f);
     Node3D_SetY(self->parts[2], -54.0f);
@@ -568,8 +569,8 @@ extern "C" void TitleScreen_BuildParts(void *arg0) {
     Screen_AttachNode(&self->noticeLayer, self->camera);
     self->noticeLayer.setVisible(0);
     self->noticeText = (Node_7150A0 *)SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->noticeText, 0x69C, 0x40078350);
-    SurfBuilder_AddFromFile(self->noticeText, 0x69C, 0x40078398);
+    SurfBuilder_AddFromFile(self->noticeText, FILE_env_title_menu, 0x40078350);
+    SurfBuilder_AddFromFile(self->noticeText, FILE_env_title_menu, 0x40078398);
     Screen_AttachNode(&self->notice, &self->noticeLayer);
     Pane_SetRoot(&self->notice, 0);
     Picture_SetData(&self->notice, SurfBuilder_Build(self->noticeText, 1));
@@ -583,9 +584,9 @@ extern "C" void TitleScreen_BuildParts(void *arg0) {
     Screen_AttachNode(&self->helpLayer, self->camera);
     self->helpLayer.setVisible(0);
     self->helpText = (Node_7150A0 *)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->helpText, 0x69C, 0x40077C58);
-    SurfBuilder_AddGroup(self->helpText, 0x69C, 0x40077DA8);
-    SurfBuilder_AddGroup(self->helpText, 0x69C, 0x400781C4);
+    SurfBuilder_AddGroup(self->helpText, FILE_env_title_menu, 0x40077C58);
+    SurfBuilder_AddGroup(self->helpText, FILE_env_title_menu, 0x40077DA8);
+    SurfBuilder_AddGroup(self->helpText, FILE_env_title_menu, 0x400781C4);
     Screen_AttachNode(&self->help, &self->helpLayer);
     Pane_SetRoot(&self->help, 0);
     Picture_SetData(&self->help, SurfBuilder_Build(self->helpText, 1));
@@ -595,17 +596,17 @@ extern "C" void TitleScreen_BuildParts(void *arg0) {
         Pane_SetRoot(pad, 0);
         pad->setVisible(0);
     }
-    Picture_Load(&self->pads[0], 0x69C, 0x40078200);
-    Picture_Load(&self->pads[1], 0x69C, 0x40078248);
-    Picture_Load(&self->pads[2], 0x69C, 0x40078290);
-    Picture_Load(&self->pads[3], 0x69C, 0x400782D8);
+    Picture_Load(&self->pads[0], FILE_env_title_menu, 0x40078200);
+    Picture_Load(&self->pads[1], FILE_env_title_menu, 0x40078248);
+    Picture_Load(&self->pads[2], FILE_env_title_menu, 0x40078290);
+    Picture_Load(&self->pads[3], FILE_env_title_menu, 0x400782D8);
     self->padText = (Node_7150A0 *)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->padText, 0x69C, 0x40077EF8);
+    SurfBuilder_AddGroup(self->padText, FILE_env_title_menu, 0x40077EF8);
     Screen_AttachNode(&self->padHelp, &self->helpLayer);
     Pane_SetRoot(&self->padHelp, 0);
     Picture_SetData(&self->padHelp, SurfBuilder_Build(self->padText, 1));
     self->message = Label_Add(&self->helpLayer, 180, 100);
-    place = Layout_GetPlace(0x69C, 0x40077430);
+    place = Layout_GetPlace(FILE_env_title_menu, 0x40077430);
     PLACE_715DE0(self->message, place[0], place[1]);
     Text_SetLineSpacing(self->message, -9);
     self->message->setText(titleMessage_715DE0);

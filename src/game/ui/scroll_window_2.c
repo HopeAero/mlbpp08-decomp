@@ -389,7 +389,7 @@ void WindowPanelList_Push(s32 *arg0, const s32 *arg1) {
 
 #pragma use_lmw_stmw on
 /* Adds several layout pictures to a window in one call. */
-void Window_AddPictureArray(void *arg0, void *arg1, s32 *arg2, s32 arg3, void *arg4, s32 *arg5) {
+void Window_AddPictureArray(void *arg0, void *file, s32 *arg2, s32 arg3, void *placeFile, s32 *arg5) {
     void *obj;
     u32 i;
     s32 *q;
@@ -401,9 +401,9 @@ void Window_AddPictureArray(void *arg0, void *arg1, s32 *arg2, s32 arg3, void *a
     q = arg5;
     for (i = 0; i < arg3; i++) {
         if (arg5 != 0) {
-            SurfBuilder_AddFromFileAtPlace(obj, (s32)arg1, arg2[i], (s32)arg4, *q);
+            SurfBuilder_AddFromFileAtPlace(obj, (s32)file, arg2[i], (s32)placeFile, *q);
         } else if (arg2[i] != 0) {
-            SurfBuilder_AddFromFile(obj, (s32)arg1, arg2[i]);
+            SurfBuilder_AddFromFile(obj, (s32)file, arg2[i]);
         }
         q++;
     }
@@ -412,17 +412,17 @@ void Window_AddPictureArray(void *arg0, void *arg1, s32 *arg2, s32 arg3, void *a
 
 #pragma use_lmw_stmw on
 /* Adds a single layout picture to a window at an optional layout position. */
-void Window_AddPlacedPicture(void *arg0, void *arg1, s32 arg2, s32 arg3, void *arg4, s32 arg5) {
+void Window_AddPlacedPicture(void *arg0, void *file, s32 offset, s32 arg3, void *placeFile, s32 placeOffset) {
     void *obj;
     if (M2C_FIELD(arg0, u8 *, 0x43D) != 0) {
         obj = L542CA4_Back(arg0);
     } else {
         obj = L542CA4_Get(arg0);
     }
-    if (arg5 != 0) {
-        SurfBuilder_AddFromFileAtPlace(obj, (s32)arg1, arg2, (s32)arg4, arg5);
+    if (placeOffset != 0) {
+        SurfBuilder_AddFromFileAtPlace(obj, (s32)file, offset, (s32)placeFile, placeOffset);
     } else {
-        SurfBuilder_AddFromFile(obj, (s32)arg1, arg2);
+        SurfBuilder_AddFromFile(obj, (s32)file, offset);
     }
     Window_CommitDrawList(arg0, obj);
 }
@@ -473,31 +473,31 @@ static inline void *L542CA4_Get_542A8C(void *self) {
     return L542CA4_Back_542A8C(self);
 }
 /* Adds a layout picture to a window at explicit screen coordinates. */
-void Window_AddPictureAtXY(void *arg0, void *arg1, s32 arg2, s16 arg3, s16 arg4) {
+void Window_AddPictureAtXY(void *arg0, void *file, s32 offset, s16 arg3, s16 arg4) {
     void *obj;
     if (M2C_FIELD(arg0, u8 *, 0x43D) != 0) {
         obj = L542CA4_Back_542A8C(arg0);
     } else {
         obj = L542CA4_Get_542A8C(arg0);
     }
-    ((s32 (*)())SurfBuilder_AddFromFileAt)(obj, arg1, arg2, arg3, arg4);
+    ((s32 (*)())SurfBuilder_AddFromFileAt)(obj, file, offset, arg3, arg4);
     Window_CommitDrawList(arg0, obj);
 }
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 /* Adds a picture, with its place, to a window made of several pictures. */
-void Window_AddPicture(void *arg0, void *arg1, u32 arg2, void *arg3, u32 arg4) {
+void Window_AddPicture(void *arg0, void *file, u32 offset, void *placeFile, u32 placeOffset) {
     void *obj;
     if (M2C_FIELD(arg0, u8 *, 0x43D) != 0) {
         obj = L542CA4_Back(arg0);
     } else {
         obj = L542CA4_Get(arg0);
     }
-    if (arg4 != 0) {
-        SurfBuilder_AddFromFileAtPlace(obj, (s32)arg1, arg2, (s32)arg3, arg4);
+    if (placeOffset != 0) {
+        SurfBuilder_AddFromFileAtPlace(obj, (s32)file, offset, (s32)placeFile, placeOffset);
     } else {
-        SurfBuilder_AddFromFile(obj, (s32)arg1, arg2);
+        SurfBuilder_AddFromFile(obj, (s32)file, offset);
     }
     Window_CommitDrawList(arg0, obj);
 }
@@ -516,7 +516,7 @@ void Window_AddImageAtXY(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 }
 
 /* Adds several graphic text labels to a window in one call. */
-void Window_AddTextArray(void *arg0, void *arg1, s32 *arg2, s32 arg3, void *arg4, s32 *arg5) {
+void Window_AddTextArray(void *arg0, void *file, s32 *arg2, s32 arg3, void *placeFile, s32 *arg5) {
     void *obj;
     u32 i;
     s32 *q;
@@ -528,9 +528,9 @@ void Window_AddTextArray(void *arg0, void *arg1, s32 *arg2, s32 arg3, void *arg4
     q = arg5;
     for (i = 0; i < arg3; i++) {
         if (arg5 != 0) {
-            SurfBuilder_AddGroupAtPlace(obj, (s32)arg1, arg2[i], (s32)arg4, *q);
+            SurfBuilder_AddGroupAtPlace(obj, (s32)file, arg2[i], (s32)placeFile, *q);
         } else if (arg2[i] != 0) {
-            SurfBuilder_AddGroup(obj, (s32)arg1, arg2[i]);
+            SurfBuilder_AddGroup(obj, (s32)file, arg2[i]);
         }
         q++;
     }
@@ -538,29 +538,29 @@ void Window_AddTextArray(void *arg0, void *arg1, s32 *arg2, s32 arg3, void *arg4
 }
 
 /* Adds a graphic text label to a window at explicit screen coordinates. */
-void Window_AddTextAtXY(void *arg0, void *arg1, s32 arg2, s16 arg3, s16 arg4) {
+void Window_AddTextAtXY(void *arg0, void *file, s32 offset, s16 arg3, s16 arg4) {
     void *obj;
     if (M2C_FIELD(arg0, u8 *, 0x43D) != 0) {
         obj = L542CA4_Back(arg0);
     } else {
         obj = L542CA4_Get(arg0);
     }
-    SurfBuilder_AddGroupAt(obj, (s32)arg1, arg2, (s32)arg3, (s32)arg4);
+    SurfBuilder_AddGroupAt(obj, (s32)file, offset, (s32)arg3, (s32)arg4);
     Window_CommitDrawList(arg0, obj);
 }
 
 /* Adds a single graphic text label to a window at an optional layout position. */
-void Window_AddText(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) {
+void Window_AddText(void *arg0, void *file, s32 offset, void *placeFile, s32 placeOffset) {
     void *obj;
     if (M2C_FIELD(arg0, u8 *, 0x43D) != 0) {
         obj = L542CA4_Back(arg0);
     } else {
         obj = L542CA4_Get(arg0);
     }
-    if (arg4 != 0) {
-        SurfBuilder_AddGroupAtPlace(obj, (s32)arg1, arg2, (s32)arg3, arg4);
+    if (placeOffset != 0) {
+        SurfBuilder_AddGroupAtPlace(obj, (s32)file, offset, (s32)placeFile, placeOffset);
     } else {
-        SurfBuilder_AddGroup(obj, (s32)arg1, arg2);
+        SurfBuilder_AddGroup(obj, (s32)file, offset);
     }
     Window_CommitDrawList(arg0, obj);
 }
@@ -819,14 +819,14 @@ void ScrollPageCounter_SetAlign(void *arg0, s32 arg1, s32 arg2) {
 }
 
 /* Places the current page, total page, and slash on screen using layout coordinates. */
-void ScrollPageCounter_SetPositions(void *arg0, void *arg1, s32 *arg2) {
+void ScrollPageCounter_SetPositions(void *arg0, void *file, s32 *arg2) {
     extern void Pane_SetPos(void *, void *);
     u8 buf[16] __attribute__((aligned(16)));
     s32 *q = arg2;
     u8 *p = (u8 *)arg0 + 0xDC;
     s32 i;
     for (i = 0; i < 3; i++) {
-        SeasonLayout_GetPicturePosition(buf, arg1, *q);
+        SeasonLayout_GetPicturePosition(buf, file, *q);
         Pane_SetPos(NumberTextHolder_Access(p), buf);
         q++;
         p += 4;
@@ -1035,11 +1035,11 @@ void TabbedScrollList_Build(Obj5447E4 *self) {
 }
 
 /* Sets up the tab bar of a scrolling list using layout coordinates. */
-void TabbedScrollList_InitHeaderByIds(void *arg0, void *arg1, void *arg2, s32 *arg3, s32 arg4, s32 arg5, s32 arg6) {
+void TabbedScrollList_InitHeaderByIds(void *arg0, void *arg1, void *file, s32 *arg3, s32 arg4, s32 arg5, s32 arg6) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
-    SeasonLayout_GetPictureSpanByPair(b, arg2, arg3);
-    SeasonLayout_GetPicturePosition(a, arg2, *arg3);
+    SeasonLayout_GetPictureSpanByPair(b, file, arg3);
+    SeasonLayout_GetPicturePosition(a, file, *arg3);
     TabbedScrollList_InitHeader(arg0, arg1, a, b, arg4, arg5, arg6);
 }
 

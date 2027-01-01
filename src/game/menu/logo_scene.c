@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
@@ -141,7 +142,7 @@ extern void Screen_WaitFiles(void *);
 extern void LogoScene_Build(u8 *arg0);
 extern void LogoScene_Update(u8 *arg0);
 extern void LogoScene_GoToMovie(void);
-const s32 lbl_1_rodata_46488[2] = { 47, 0 };
+const s32 lbl_1_rodata_46488[2] = { FILE_env_title_logo, 0 };
 const s32 lbl_1_rodata_46490[1] = { 257 };
 
 void LogoScene_Build(u8 *arg0) {
@@ -238,7 +239,7 @@ void LogoScene_BuildPicture(u8 *arg0) {
 }
 
 s32 LogoScene_ShowLogo(u8 *arg0, s32 arg1) {
-    Picture_Load(((LogoScene *)arg0)->unk50, 0x2f, (s32)lbl_1_data_1679D0[arg1]);
+    Picture_Load(((LogoScene *)arg0)->unk50, FILE_env_title_logo, (s32)lbl_1_data_1679D0[arg1]);
     Fade_UncoverFrom(0x40, 0, 0, 0);
     return 1;
 }

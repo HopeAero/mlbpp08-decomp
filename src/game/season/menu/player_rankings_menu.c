@@ -1,5 +1,6 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
@@ -393,7 +394,7 @@ void PlayerRankingsMenu_BuildRankingControls(void *);
 /* Sets up the player rankings screen. */
 void PlayerRankingsMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x7F, 0x400002D0);
+    Screen_AddTitle(arg0, FILE_season_stats, 0x400002D0);
     PlayerRankingsMenu_BuildRankingControls(arg0);
 }
 
@@ -819,10 +820,10 @@ typedef struct { f32 x, y, z, w; } Point556 __attribute__((aligned(16)));
 /* Creates the tab picture and controls for one ranking category. */
 extern "C" void PlayerRankingsMenu_BuildRankingTab(Screen556 *self, s32 kind, s32 visible, s32 *columns, s32 place) {
     Pos556 pos;
-    self->tab[kind] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0x7F, tabTex556[kind], tabPos556[place]);
+    self->tab[kind] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), FILE_season_stats, tabTex556[kind], tabPos556[place]);
     ((V557C4CA *)self->tab[kind])->v10(visible);
     self->list[kind] = PlayerRankingList_New(self, (void *)Screen_GetLayer(self, 9), columns);
-    SeasonLayout_GetPicturePosition(&pos, 0x7F, listPos556);
+    SeasonLayout_GetPicturePosition(&pos, FILE_season_stats, listPos556);
     ((V557C4CB *)self->list[kind])->v70(&pos);
     ScrollListBase_SetBlockShoulder(self->list[kind], 1);
 }
@@ -831,7 +832,8 @@ extern "C" void PlayerRankingsMenu_BuildRankingTab(Screen556 *self, s32 kind, s3
 #pragma cplusplus reset
 #pragma cplusplus reset
 
-const s32 lbl_1_rodata_378A0[8] = { 127, 1671, 3037, 537, 4004, 3799, 0, 0 };
+const s32 lbl_1_rodata_378A0[8] = { FILE_season_stats, FILE_env_team_logo, FILE_env_team_logo_bg,
+    FILE_env_arrange_teamflag, FILE_stats_pawa_code, FILE_env_font2, 0, 0 };
 void *const  lbl_1_rodata_378C0[18] = {
     0, (void *)0xffffffff, (void *)PlayerRankingsMenu_HandleRankingInput, 0, (void *)0xffffffff,
     (void *)PlayerRankingsMenu_FinishTeamChange, 0, (void *)0xffffffff,
@@ -920,13 +922,13 @@ extern "C" void PlayerRankingsMenu_BuildRankingControls(void *arg) {
     if (self->teamKind == 0) {
         self->team = SeasonTeamPicker_New(self, (void *)Screen_GetLayer(self, 9), 0xF);
         Point556 pos;
-        SeasonLayout_GetPicturePosition(&pos, 0x7F, teamPos);
+        SeasonLayout_GetPicturePosition(&pos, FILE_season_stats, teamPos);
         TeamPicker_SetPos(self->team, &pos);
         SeasonTeamPicker_AddTeamsAndGroups(self->team);
     } else if (self->teamKind == 1) {
         self->team = LeagueTeamPicker_New(self, (void *)Screen_GetLayer(self, 9), 0xF);
         Point556 pos;
-        SeasonLayout_GetPicturePosition(&pos, 0x7F, teamPos);
+        SeasonLayout_GetPicturePosition(&pos, FILE_season_stats, teamPos);
         TeamPicker_SetPos(self->team, &pos);
         for (s32 i = 0; i < League_GetTeamCount(); i++) {
             LeagueTeamPicker_AddTeam(self->team, (void *)i);
@@ -939,18 +941,18 @@ extern "C" void PlayerRankingsMenu_BuildRankingControls(void *arg) {
         Pane_SetRoot(self->marker[i], 0);
         Math_ClearVec4(&step);
         Point556 gap;
-        SeasonLayout_GetIntegerBounds(&gap, 0x7F, tabPos556[0], tabPos556[1]);
+        SeasonLayout_GetIntegerBounds(&gap, FILE_season_stats, tabPos556[0], tabPos556[1]);
         step.x = Rect_GetWidth(&gap);
         step.y = 0.0f;
-        CursorFrame_FitPictureFromFile(self->marker[i], 0x7F, tabTex556[0], 1);
+        CursorFrame_FitPictureFromFile(self->marker[i], FILE_season_stats, tabTex556[0], 1);
         Point556 pos;
-        SeasonLayout_GetPicturePosition(&pos, 0x7F, tabPos556[3 - n]);
+        SeasonLayout_GetPicturePosition(&pos, FILE_season_stats, tabPos556[3 - n]);
         TabbedScrollList_InitHeader(self->list[i], self->marker[i], &pos, &step, n, 0, 0);
     }
     if (self->helpKind == 0) {
         self->help = SeasonMessagePanel_New(self, (void *)Screen_GetLayer(self, 0xD));
         Point556 pos;
-        SeasonLayout_GetPicturePosition(&pos, 0x7F, helpPos);
+        SeasonLayout_GetPicturePosition(&pos, FILE_season_stats, helpPos);
         Pane_SetPos(self->help, &pos);
         SeasonMessagePanel_SetCharacter(self->help, 3);
         ((Panel556 *)self->help)->p10(0);
@@ -959,7 +961,7 @@ extern "C" void PlayerRankingsMenu_BuildRankingControls(void *arg) {
         Pane_SetRoot(self->message, 0);
         ((Panel556 *)self->message)->p10(0);
         Point556 pos;
-        SeasonLayout_GetPicturePosition(&pos, 0x7F, helpPos);
+        SeasonLayout_GetPicturePosition(&pos, FILE_season_stats, helpPos);
         Pane_SetPos(self->message, &pos);
         HelpBox_SetLines(self->message, 2);
     }
@@ -1005,7 +1007,7 @@ s32 PresetPlayerRankingsMenu_Destroy(s32 arg0, int arg1) {
 /* Builds the preset player rankings display. */
 void PresetPlayerRankingsMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x7F, lbl_1_data_1476B0);
+    Screen_AddTitle(arg0, FILE_season_stats, lbl_1_data_1476B0);
     PlayerRankingsMenu_BuildRankingControls(arg0);
 }
 

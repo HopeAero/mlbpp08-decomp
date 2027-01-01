@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -271,42 +272,42 @@ extern "C" void Life_BuildYearLabel(void *arg0)
     u8 *self = (u8 *)arg0;
 
     Math_ClearVec4(&v0);
-    *(s32 *)(self + 0x5F8) = ((s32 (*)(s32, s32))FileData_LoadPalette)(0xF67, K4C2E40[0]);
+    *(s32 *)(self + 0x5F8) = ((s32 (*)(s32, s32))FileData_LoadPalette)(FILE_mylife_myrecord, K4C2E40[0]);
     *(u8 **)(self + 0x5F4) = self + 0x5F8;
     *(s32 *)(self + 0x5F0) = 1;
     *(void **)(self + 0x2E0) = SurfBuilder_Create(0x40);
     if (Life_IsPitcher() != 0) {
         for (k = 0; k < 3; k++) {
-            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(*(void **)(self + 0x2E0), 0xF67, B4C2E40[(u8)k]);
+            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(*(void **)(self + 0x2E0), FILE_mylife_myrecord, B4C2E40[(u8)k]);
         }
     } else {
         for (k = 0; k < 3; k++) {
-            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(*(void **)(self + 0x2E0), 0xF67, C4C2E40[(u8)k]);
+            ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(*(void **)(self + 0x2E0), FILE_mylife_myrecord, C4C2E40[(u8)k]);
         }
     }
     Screen_AttachNode((void *)(self + 0x1E0), (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x1E0, 0);
-    Picture_Load(self + 0x1E0, 0xF67, ((s32 (*)(void *, s32))SurfBuilder_Build)(*(void **)(self + 0x2E0), 1));
+    Picture_Load(self + 0x1E0, FILE_mylife_myrecord, ((s32 (*)(void *, s32))SurfBuilder_Build)(*(void **)(self + 0x2E0), 1));
     V4C2E40 v1;
     Screen_AttachNode((void *)(self + 0xE0), (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0xE0, 0);
-    Picture_Load(self + 0xE0, 0xF67, lbl_1_data_13E9F0[*(s32 *)(self + 0x5FC)]);
-    SeasonLayout_GetPicturePosition(&v1, 0xF67, H4C2E40[0]);
+    Picture_Load(self + 0xE0, FILE_mylife_myrecord, lbl_1_data_13E9F0[*(s32 *)(self + 0x5FC)]);
+    SeasonLayout_GetPicturePosition(&v1, FILE_mylife_myrecord, H4C2E40[0]);
     Math_CopyVec4_F118(&v0, &v1);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0xE0, v0.x, v0.y);
     if (Life_IsPitcher() == 0) {
-        ((void (*)(void *, s32, void *))Picture_LoadPalettes)(self + 0xE0, 0xF67, self + 0x5F0);
+        ((void (*)(void *, s32, void *))Picture_LoadPalettes)(self + 0xE0, FILE_mylife_myrecord, self + 0x5F0);
     }
     if (*(s32 *)(self + 0x5FC) == 2) {
         V4C2E40 v2;
         Screen_AttachNode((void *)(self + 0x2F0), (void *)self);
         ((void (*)(void *, s32))Pane_SetRoot)(self + 0x2F0, 0);
-        Picture_Load(self + 0x2F0, 0xF67, G4C2E40[0]);
-        SeasonLayout_GetPicturePosition(&v2, 0xF67, J4C2E40[0]);
+        Picture_Load(self + 0x2F0, FILE_mylife_myrecord, G4C2E40[0]);
+        SeasonLayout_GetPicturePosition(&v2, FILE_mylife_myrecord, J4C2E40[0]);
         Math_CopyVec4_F118(&v0, &v2);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x2F0, v0.x, v0.y);
         if (Life_IsPitcher() == 0) {
-            ((void (*)(void *, s32, void *))Picture_LoadPalettes)(self + 0x2F0, 0xF67, self + 0x5F0);
+            ((void (*)(void *, s32, void *))Picture_LoadPalettes)(self + 0x2F0, FILE_mylife_myrecord, self + 0x5F0);
         }
     } else if (1 <= *(s32 *)(self + 0x5FC) && *(s32 *)(self + 0x5FC) <= 6) {
         V4C2E40 v3;
@@ -317,12 +318,12 @@ extern "C" void Life_BuildYearLabel(void *arg0)
         }
         Screen_AttachNode((void *)(self + 0x2F0), (void *)self);
         ((void (*)(void *, s32))Pane_SetRoot)(self + 0x2F0, 0);
-        Picture_Load(self + 0x2F0, 0xF67, D4C2E40[0]);
-        SeasonLayout_GetPicturePosition(&v3, 0xF67, where);
+        Picture_Load(self + 0x2F0, FILE_mylife_myrecord, D4C2E40[0]);
+        SeasonLayout_GetPicturePosition(&v3, FILE_mylife_myrecord, where);
         Math_CopyVec4_F118(&v0, &v3);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x2F0, v0.x, v0.y);
         if (Life_IsPitcher() == 0) {
-            ((void (*)(void *, s32, void *))Picture_LoadPalettes)(self + 0x2F0, 0xF67, self + 0x5F0);
+            ((void (*)(void *, s32, void *))Picture_LoadPalettes)(self + 0x2F0, FILE_mylife_myrecord, self + 0x5F0);
         }
         if ((Life_IsPitcher() ? ((s32 (*)(void))LifePitchingStatsMenu_GetReturnScene)() : ((s32 (*)(void))LifeBattingStatsMenu_GetReturnScene)()) == 0x14F) {
             void *who = (void *)Season_GetCalendar();
@@ -337,14 +338,14 @@ extern "C" void Life_BuildYearLabel(void *arg0)
             Screen_AttachNode((void *)(self + (u8)i * 0x100 + 0x3F0), (void *)self);
             ((void (*)(void *, s32))Pane_SetRoot)(self + (u8)i * 0x100 + 0x3F0, 0);
             u32 digit = (u8)i == 0 ? year % 10 : year / 10;
-            Picture_Load((u8 *)self + 0x3F0 + (u8)i * 0x100, 0xF67, E4C2E40[digit]);
-            SeasonLayout_GetPicturePosition(&a, 0xF67, where);
-            SeasonLayout_GetPicturePosition(&b, 0xF67, F4C2E40[(u8)i]);
+            Picture_Load((u8 *)self + 0x3F0 + (u8)i * 0x100, FILE_mylife_myrecord, E4C2E40[digit]);
+            SeasonLayout_GetPicturePosition(&a, FILE_mylife_myrecord, where);
+            SeasonLayout_GetPicturePosition(&b, FILE_mylife_myrecord, F4C2E40[(u8)i]);
             ((void (*)(V4C2E40 *, V4C2E40 *, V4C2E40 *))Vec_Add)(&c, &b, &a);
             Math_CopyVec4_F118(&v0, &c);
             ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + (u8)i * 0x100 + 0x3F0, v0.x, v0.y);
             if (Life_IsPitcher() == 0) {
-                ((void (*)(void *, s32, void *))Picture_LoadPalettes)(self + (u8)i * 0x100 + 0x3F0, 0xF67, self + 0x5F0);
+                ((void (*)(void *, s32, void *))Picture_LoadPalettes)(self + (u8)i * 0x100 + 0x3F0, FILE_mylife_myrecord, self + 0x5F0);
             }
         }
     }
@@ -853,8 +854,8 @@ void LifeDebutScene_Destroy(LifeDebutScene *self) {
 /* Asks for the files of the scene of the debut. */
 void LifeDebutScene_RequestFiles(u8 *arg0) {
     FieldScene_RequestFiles(arg0);
-    FileList_AddFile(*(void **)(arg0 + 0x1A04), 0xFD6);
-    FileList_AddFile(*(void **)(arg0 + 0x1A04), 0xED0);
+    FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_demo_myliferetire);
+    FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_env_paper_effect);
     FileList_SetLoading(*(void **)(arg0 + 0x1A04), 1);
 }
 
@@ -940,7 +941,7 @@ void LifeDebutScene_Start(u8 *self) {
     Stadium_SetCrowdLevel(Ballpark_GetStadium(), 0);
     Ballpark_SetFieldView(gStadium, 0);
     Stadium_ShowOutside(Ballpark_GetStadium());
-    RecordedCamera_Load(self + 0x1A10, 0xFD6, 0x40011324);
+    RecordedCamera_Load(self + 0x1A10, FILE_demo_myliferetire, 0x40011324);
     ModelSet_Init(self + 0x70, ((LifeDebutScene *)self)->unk48, 0);
     p = Memory_New(0x70);
     if (p != 0) p = SceneMan_Create(p);
@@ -950,7 +951,7 @@ void LifeDebutScene_Start(u8 *self) {
     SceneMan_Dress(((LifeDebutScene *)self)->sceneMan, 5, team, ((LifeDebutScene *)self)->unk1A94);
     Model_SetGloveShape(*(void **)((u8 *)((LifeDebutScene *)self)->sceneMan + 0x18), 0);
     *(u8 *)((u8 *)((LifeDebutScene *)self)->sceneMan + 0x60) = 0;
-    SceneMan_StartClip(((LifeDebutScene *)self)->sceneMan, 0xFD6, 0x40000024, 0);
+    SceneMan_StartClip(((LifeDebutScene *)self)->sceneMan, FILE_demo_myliferetire, 0x40000024, 0);
     ((LifeDebutScene *)self)->unk1BA4 = 0;
     r = Ballpark_GetDugoutSpot(gStadium, 0);
     if (r.v < 0.0f) {
@@ -976,9 +977,9 @@ static inline void setSequenceTex4C4438(u8 *self, u32 n)
     if (n < 7) {
         s32 kind = *(s32 *)((u8 *)gStadium + 0x44);
         if (kind == 9 || kind == 0x11) {
-            SceneMan_StartClip(*(void **)(self + 0x1A90), 0xFD6, texB.id[n], 0);
+            SceneMan_StartClip(*(void **)(self + 0x1A90), FILE_demo_myliferetire, texB.id[n], 0);
         } else {
-            SceneMan_StartClip(*(void **)(self + 0x1A90), 0xFD6, texA.id[n], 0);
+            SceneMan_StartClip(*(void **)(self + 0x1A90), FILE_demo_myliferetire, texA.id[n], 0);
         }
     }
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/life/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -1089,8 +1090,8 @@ extern "C" void Pane_SetPos(void *, void *);
 extern "C" void Vec_Add(void *, void *, void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
 }
-s32 titleIds4DB678[3] = { 0xF6D, 0xF9A, 0x10B7 };
-s32 lbl_1_data_140FA0[6] = { 0x1F, 0x647, 0, 0, 0, 0 };
+s32 titleIds4DB678[3] = { FILE_mylife_top_menu, FILE_mylife_pawa_code, FILE_mylife_common_text_frame };
+s32 lbl_1_data_140FA0[6] = { FILE_env_common, FILE_env_menu_common, 0, 0, 0, 0 };
 s32 lbl_1_data_140FB8 = 0x4000079C;
 s32 lbl_1_data_140FBC = 0x40000808;
 s32 lbl_1_data_140FC0[2] = { 0x40000490, 0x400004D8 };

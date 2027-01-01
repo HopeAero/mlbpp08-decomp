@@ -1,5 +1,6 @@
 /* Functions from 0x003A467C to 0x003A5004 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/league/types.h"
 #include "engine/sound/sound.h"
@@ -668,18 +669,18 @@ extern "C" void LeagueTableRowHead_Build(O3A *arg0) {
     Pane_SetRoot(arg0->f_e0, 0);
     arg0->f_e4 = SeasonTeamCell_New(arg0, 0, 0);
     Pane_SetRoot(arg0->f_e4, 0);
-    SeasonLayout_GetPicturePosition(v, 0xBF9, lbl_1_data_12BAF0[0]);
+    SeasonLayout_GetPicturePosition(v, FILE_league_record, lbl_1_data_12BAF0[0]);
     Pane_SetPos(arg0->f_e4, v);
     arg0->f_e8 = LeagueTeamNamePlate_New(arg0, 0, 1, 0);
     Pane_SetRoot(arg0->f_e8, 0);
-    SeasonLayout_GetPicturePosition(w, 0xBF9, lbl_1_data_12BAF8[0]);
+    SeasonLayout_GetPicturePosition(w, FILE_league_record, lbl_1_data_12BAF8[0]);
     Pane_SetPos(arg0->f_e8, w);
 }
 
 #pragma cplusplus reset
 
 void LeagueTableRowHead_SetBack(void *p, s32 arg1) {
-    Picture_Load(((O3A *)p)->f_dc, 0xBF9, lbl_1_data_12BB18[arg1]);
+    Picture_Load(((O3A *)p)->f_dc, FILE_league_record, lbl_1_data_12BB18[arg1]);
 }
 
 void LeagueTableRowHead_SetTeam(O3A *arg0, s32 arg1) {
@@ -693,8 +694,8 @@ void LeagueTableRowHead_SetPlace(void *arg0, s32 arg1) {
     extern s32 lbl_1_data_12BB00[6];
     extern s32 lbl_1_data_12BAF4;
     f32 v[4] __attribute__((aligned(16)));
-    Picture_Load(*(void **)((u8 *)arg0 + 0xE0), 0xBF9, *(s32 *)((u8 *)lbl_1_data_12BB00 + arg1 * 4 - 4));
-    SeasonLayout_GetPicturePosition(v, 0xBF9, lbl_1_data_12BAF4);
+    Picture_Load(*(void **)((u8 *)arg0 + 0xE0), FILE_league_record, *(s32 *)((u8 *)lbl_1_data_12BB00 + arg1 * 4 - 4));
+    SeasonLayout_GetPicturePosition(v, FILE_league_record, lbl_1_data_12BAF4);
     Pane_SetPos(*(void **)((u8 *)arg0 + 0xE0), v);
 }
 
@@ -817,7 +818,7 @@ void LeagueHeadToHeadMenu_Build(void *arg0) {
 
 void LeagueHeadToHeadMenu_AddTitle(void *arg0) {
     extern f32 lbl_1_data_12BB68[];
-    Screen_AddTitle(arg0, 0xBF9, (*(u32 *)lbl_1_data_12BB68));
+    Screen_AddTitle(arg0, FILE_league_record, (*(u32 *)lbl_1_data_12BB68));
 }
 
 #pragma dont_inline reset

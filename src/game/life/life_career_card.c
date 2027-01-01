@@ -1,5 +1,6 @@
 /* Functions from 0x00408BE8 to 0x0040D870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -318,8 +319,8 @@ public:
     virtual void vf34(); virtual void vf38(); virtual void vf3C(f32, f32);
 };
 /* The player card: texture files, texts of each field and places of its pictures. */
-static u32 cardFile40B = 0xF94;
-static u32 textFile40B = 0xF95;
+static u32 cardFile40B = FILE_mylife_directory_file;
+static u32 textFile40B = FILE_mylife_com_profile;
 static u32 otherFiles40B[2] = { 0x687, 0xBDD };
 static u32 waitTexts40B[3] = { 0x4000277C, 0x400027C4, 0x4000280C };
 static u32 emptyTexts40B[3] = { 0x40002678, 0x400026C0, 0x40002708 };

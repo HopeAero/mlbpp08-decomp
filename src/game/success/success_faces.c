@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/success/types.h"
@@ -802,7 +803,7 @@ extern "C" void SuccessBackground_Draw(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0[0x105] = arg0[0x105] | (arg1 << 1);
     p = *(V1B2C8C **)(arg0 + arg1 * 4 + 0x5C);
     if (arg2 >= 0x31 && arg2 <= 0x34) {
-        Picture_Load(p, 0xEF5, lbl_1_data_48AF0[(u32)(arg2 - 0x31)]);
+        Picture_Load(p, FILE_ScsDispBase1, lbl_1_data_48AF0[(u32)(arg2 - 0x31)]);
     } else {
         Picture_Load(p, SuccessBackground_GetFile(*(void **)(arg0 + 0xFC), arg3), SuccessBackground_GetPicture(*(void **)(arg0 + 0xFC), arg3));
     }
@@ -923,7 +924,7 @@ extern "C" void SuccessStreaks_Draw(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             Picture_SetData(p, 0);
             Picture_SetPaletteOffset(p, 0);
         }
-        Picture_Load(p, 0x1049, arg2);
+        Picture_Load(p, FILE_ScsDispBase2, arg2);
         Pane_SetPosXY(p, 416.0f, 240.0f);
         Picture_SetPaletteOffset(p, (u8)arg3);
         flag = 1;
@@ -1702,7 +1703,7 @@ extern "C" void SuccessMark_Draw(u8 *arg0, s32 arg1, s32 arg2, f32 alpha, f32 sc
     if (arg2 != 0) {
         s32 row = (s8)arg0[0x1D0] >= 5;
         s32 col;
-        Picture_Load(p, 0x1049, arg2);
+        Picture_Load(p, FILE_ScsDispBase2, arg2);
         col = (s8)arg0[0x1D1];
         Pane_SetPosXY(p, markPos1D0CD4[row][col][0], markPos1D0CD4[row][col][1]);
         Node_SetAlpha(p, alpha);

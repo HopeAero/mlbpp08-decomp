@@ -1,5 +1,6 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/profile/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -302,7 +303,8 @@ void ProfileFielderRecordMenu_Release(void *arg0) {
     fn_1_E4D1C(arg0);
 }
 
-const s32 helpTexts_51D068[6] = { 0x1F, 0x647, 0xD30, 0x687, 0xBDD, 0 };
+const s32 helpTexts_51D068[6] = { FILE_env_common, FILE_env_menu_common, FILE_env_profile_record_fielder,
+    FILE_env_team_logo, FILE_env_team_logo_bg, 0 };
 void ProfileFielderRecordMenu_RequestFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)helpTexts_51D068, 1);
     Screen_SetState(arg0, 2);
@@ -448,7 +450,7 @@ extern "C" void ProfileFielderRecordMenu_Build(void *arg0) {
         self->total.v[12] = (u32)(0.5f + 1000.0f * average);
         self->total.v[17] = self->total.v[10] + self->total.v[11];
     }
-    Screen_AddTitle(self, 0xD30, titleText_144BB0);
+    Screen_AddTitle(self, FILE_env_profile_record_fielder, titleText_144BB0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
     ProfileFielderRecordMenu_BuildTable(self);
@@ -617,7 +619,7 @@ void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 void ProfileFielderRecordMenu_ShowNumbers(u8 *);
 void ProfileFielderRecordMenu_ShowStat(void *, void *, u32, s32);
 }
-#define PLACE_51D8E0(code) Layout_GetPlace(0xD30, (s32)((code)))
+#define PLACE_51D8E0(code) Layout_GetPlace(FILE_env_profile_record_fielder, (s32)((code)))
 static inline f32 gap_51D8E0(u32 far, u32 near, s16 **from) {
     f32 gap = PLACE_51D8E0(far)[1];
     *from = PLACE_51D8E0(near);
@@ -696,7 +698,7 @@ extern "C" void ProfileFielderRecordMenu_BuildTable(Page_51D0B0 *self) {
     ProfileFielderRecordMenu_SetBar(self, self->sumBack, 0, self->nameWidth);
     Screen_AttachNode(&self->sumText, self->sumBack);
     Pane_SetRoot(&self->sumText, 0);
-    Picture_Load(&self->sumText, 0xD30, sumText);
+    Picture_Load(&self->sumText, FILE_env_profile_record_fielder, sumText);
     fn_1_71920(&headAt, PLACE_51D8E0(0x400C1184));
     p = PLACE_51D8E0(0x400C1188);
     width = p[0] - headAt.x;
@@ -712,8 +714,10 @@ extern "C" void ProfileFielderRecordMenu_BuildTable(Page_51D0B0 *self) {
     }
     self->headGrid = SurfBuilder_Create(0x40);
     for (j = 0; j < 19; j++) {
-        SurfBuilder_AddGroupAt(self->headGrid, 0xD30, cellFrames_144BA4[0], (s16)((f32)headAt.x + (f32)j * width), headAt.y);
-        SurfBuilder_AddFromFileAt(self->headGrid, 0xD30, headTexts_144BB8[j], (s16)(1.0f + ((f32)headAt.x + (f32)j * width)), headAt.y + 2);
+        SurfBuilder_AddGroupAt(self->headGrid, FILE_env_profile_record_fielder, cellFrames_144BA4[0],
+            (s16)((f32)headAt.x + (f32)j * width), headAt.y);
+        SurfBuilder_AddFromFileAt(self->headGrid, FILE_env_profile_record_fielder, headTexts_144BB8[j],
+            (s16)(1.0f + ((f32)headAt.x + (f32)j * width)), headAt.y + 2);
     }
     Screen_AttachNode(&self->headImage, &self->moved[3]);
     Pane_SetRoot(&self->headImage, 0);
@@ -743,9 +747,11 @@ extern "C" void ProfileFielderRecordMenu_BuildTable(Page_51D0B0 *self) {
         odd = k4 % 2;
         for (s32 k5 = 0; k5 < 19; k5++) {
             if (odd == 0) {
-                SurfBuilder_AddGroupAt(self->lineGrid[k4], 0xD30, cellFrames_144BA4[2], (s16)((f32)cellAt.x + width * (f32)k5), (s16)((f32)cellAt.y + height * (f32)k4));
+                SurfBuilder_AddGroupAt(self->lineGrid[k4], FILE_env_profile_record_fielder, cellFrames_144BA4[2],
+                    (s16)((f32)cellAt.x + width * (f32)k5), (s16)((f32)cellAt.y + height * (f32)k4));
             } else {
-                SurfBuilder_AddGroupAt(self->lineGrid[k4], 0xD30, cellFrames_144BA4[1], (s16)((f32)cellAt.x + width * (f32)k5), (s16)((f32)cellAt.y + height * (f32)k4));
+                SurfBuilder_AddGroupAt(self->lineGrid[k4], FILE_env_profile_record_fielder, cellFrames_144BA4[1],
+                    (s16)((f32)cellAt.x + width * (f32)k5), (s16)((f32)cellAt.y + height * (f32)k4));
             }
         }
         Picture_SetData(&self->lineImage[k4], SurfBuilder_Build(self->lineGrid[k4], 1));
@@ -786,7 +792,8 @@ extern "C" void ProfileFielderRecordMenu_BuildTable(Page_51D0B0 *self) {
     Pane_SetRoot(&self->sumImage, 0);
     self->sumGrid = SurfBuilder_Create(0x40);
     for (j = 0; j < 19; j++) {
-        SurfBuilder_AddGroupAt(self->sumGrid, 0xD30, cellFrames_144BA4[0], (s16)((f32)footAt.x + self->stepX * (f32)j), footAt.y);
+        SurfBuilder_AddGroupAt(self->sumGrid, FILE_env_profile_record_fielder, cellFrames_144BA4[0],
+            (s16)((f32)footAt.x + self->stepX * (f32)j), footAt.y);
     }
     Picture_SetData(&self->sumImage, SurfBuilder_Build(self->sumGrid, 1));
     Pane_ShowIfOnScreen(&self->sumImage, 0.0f);
@@ -836,7 +843,8 @@ extern "C" void ProfileFielderRecordMenu_BuildTable(Page_51D0B0 *self) {
 void ProfileFielderRecordMenu_SetBar(void *arg0, void *arg1, s32 arg2, f32 arg3) {
     if (arg1 != 0) {
         StretchBar_SetAxis(arg1, 0);
-        StretchBar_LoadPictures(arg1, 0xD30, lbl_1_data_144B80[arg2 * 3], lbl_1_data_144B80[arg2 * 3 + 1], lbl_1_data_144B80[arg2 * 3 + 2]);
+        StretchBar_LoadPictures(arg1, FILE_env_profile_record_fielder, lbl_1_data_144B80[arg2 * 3],
+            lbl_1_data_144B80[arg2 * 3 + 1], lbl_1_data_144B80[arg2 * 3 + 2]);
         StretchBar_SetWidth(arg1, arg3);
     }
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x000EBA78 to 0x000EF62C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -869,7 +870,9 @@ extern "C" void FielderMenu_Release(ECA44Obj *arg0) {
 }
 
 extern const s32 lbl_1_rodata_E9E8[12] = {
-    0x1F, 0x687, 0xBDD, 0x69B, 0x6A6, 0x33, 0x134, 0x689, 0x29F, 0x7BF, 0x219, 0,
+    FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_order_common, FILE_env_order_parts,
+    FILE_env_order, FILE_env_ability_block, FILE_env_ability_chr, FILE_env_ability_plate, FILE_env_special_ability,
+    FILE_env_arrange_teamflag, 0,
 };
 /* Requests the graphics files needed by the fielder lineup screen. */
 extern "C" void FielderMenu_LoadFiles(void *arg0) {
@@ -1122,17 +1125,17 @@ extern "C" s32 FielderMenu_GoBack(ECCFCObj *arg0) {
 /* Builds the starting lineup board, bench panel, 40 bench rows, scroll bar, and cursors. */
 extern "C" void FielderMenu_BuildParts(ECCFCObj *arg0) {
     Match_GetSide(arg0->m53());
-    Screen_AddTitle(arg0, 0x33, lbl_1_data_18638);
-    Screen_AddPictureGroup(arg0, 0x33, lbl_1_data_1863C, 9);
+    Screen_AddTitle(arg0, FILE_env_order, lbl_1_data_18638);
+    Screen_AddPictureGroup(arg0, FILE_env_order, lbl_1_data_1863C, 9);
     f32 a[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
-    Layout_LoadPoint(a, 0x33, 0x40045DDC);
+    Layout_LoadPoint(a, FILE_env_order, 0x40045DDC);
     f32 b[4] __attribute__((aligned(16)));
     f32 c[4] __attribute__((aligned(16)));
     Math_ClearVec4(b);
     Math_ClearVec4(c);
-    Layout_LoadPoint(b, 0x33, 0x40045DC4);
-    Layout_LoadPoint(c, 0x33, 0x40045DC8);
+    Layout_LoadPoint(b, FILE_env_order, 0x40045DC4);
+    Layout_LoadPoint(c, FILE_env_order, 0x40045DC8);
     Screen_AttachNode((u8 *)arg0 + 0x2EF0, (void *)Screen_GetLayer(arg0, 2));
     Pane_SetRoot((u8 *)arg0 + 0x2EF0, 0);
     *(ED30CPane **)((u8 *)arg0 + 0x3190) = (ED30CPane *)Screen_CreatePanel((u8 *)arg0 + 0x2EF0, 0);
@@ -1151,13 +1154,13 @@ extern "C" void FielderMenu_BuildParts(ECCFCObj *arg0) {
     Pane_SetRoot((u8 *)arg0 + 0x30B0, 0);
     f32 d[4] __attribute__((aligned(16)));
     Math_ClearVec4(d);
-    Layout_LoadPoint(d, 0x33, 0x40045DB0);
+    Layout_LoadPoint(d, FILE_env_order, 0x40045DB0);
     ((FielderMenu *)arg0)->lineupColumn = LineupColumn_New((void *)Screen_GetLayer(arg0, 10), arg0, Match_IsDhUsed(), 0);
     Pane_SetRoot(((FielderMenu *)arg0)->lineupColumn, 0);
     Pane_SetPosXY(((FielderMenu *)arg0)->lineupColumn, d[0], d[1]);
     f32 e[4] __attribute__((aligned(16)));
     Math_ClearVec4(e);
-    Layout_LoadPoint(e, 0x33, 0x40045DB4);
+    Layout_LoadPoint(e, FILE_env_order, 0x40045DB4);
     for (s32 i = 0; i < 40; i++) {
         void *row = PlayerRow_New((u8 *)arg0 + 0x30B0, arg0, 0, 1);
         Pane_SetRoot(row, 0);
@@ -1282,9 +1285,9 @@ extern "C" void FielderMenu_BuildTopButtons(FielderMenu *self) {
     Math_ClearVec4(pos[0]);
     Math_ClearVec4(pos[1]);
     Math_ClearVec4(pos[2]);
-    Layout_LoadPoint(pos[0], 0x33, 0x40045DD0);
-    Layout_LoadPoint(pos[1], 0x33, 0x40045DD4);
-    Layout_LoadPoint(pos[2], 0x33, 0x40045DD8);
+    Layout_LoadPoint(pos[0], FILE_env_order, 0x40045DD0);
+    Layout_LoadPoint(pos[1], FILE_env_order, 0x40045DD4);
+    Layout_LoadPoint(pos[2], FILE_env_order, 0x40045DD8);
     s32 ids[3] = { 0, 2, 3 };
     if (FielderMenu_IsMinorsEnabled((u8 *)FielderMenu_GetOptionFlags((u8 *)self))) {
         count = 3;

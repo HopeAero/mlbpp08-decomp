@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/success/types.h"
 #include "engine/file/surf_builder.h"
@@ -896,8 +897,8 @@ s32 modes47150[6] = {
 };
 s32 modePos47168[1] = { 0x400000B4 };
 /* the scenes this menu needs in memory */
-const s32 scenes17890[6] = { 0x1088, 0xEF5, 0x12D, 0x10E5, 0xD96, 0 };
-const s32 scenes178A8[3] = { 0xBD1, 0x203, 0 };
+const s32 scenes17890[6] = { FILE_ScsSystem, FILE_ScsDispBase1, FILE_env_controller, FILE_ScsButton, FILE_env_remocon, 0 };
+const s32 scenes178A8[3] = { FILE_env_voice, FILE_env_keyboard, 0 };
 /* Asks for the files of the settings screen. */
 void SuccessSettings_LoadFiles(void *arg0) {
     FileList_Load((void *)scenes17890);
@@ -1044,34 +1045,34 @@ extern "C" void SuccessSettings_Build(Screen1C7904 *p) {
     }
     for (i = 0; i < 3; i++) {
         p->titles[i] = Button_Create(p, p->layer);
-        Button_SetPicture(p->titles[i], 0x1088, (void *)titles47094[i]);
+        Button_SetPicture(p->titles[i], FILE_ScsSystem, (void *)titles47094[i]);
         Pane_SetRoot(p->titles[i], 0);
     }
     for (i = 0; i < 7; i++) {
         p->labels[i] = Picture_AddEmpty(p->layer);
-        Picture_Load(p->labels[i], 0x1088, labels470B0[i]);
-        Layout_LoadPoint(pos.v, 0x1088, labelPos470CC[i]);
+        Picture_Load(p->labels[i], FILE_ScsSystem, labels470B0[i]);
+        Layout_LoadPoint(pos.v, FILE_ScsSystem, labelPos470CC[i]);
         Pane_SetPos(p->labels[i], pos.v);
     }
     p->mode = Button_Create(p, p->layer);
-    Button_SetPicture(p->mode, 0x10E5, (void *)modes47150[SuccessSettings_GetControllerPicture(p)]);
+    Button_SetPicture(p->mode, FILE_ScsButton, (void *)modes47150[SuccessSettings_GetControllerPicture(p)]);
     Pane_SetRoot(p->mode, 0);
-    Layout_LoadPoint(pos.v, 0x1088, modePos47168[0]);
+    Layout_LoadPoint(pos.v, FILE_ScsSystem, modePos47168[0]);
     Pane_SetPos(p->mode, pos.v);
 
     p->cursor = (Part1C7904 *)Button_Create(p, p->layer);
-    Button_SetPicture(p->cursor, 0x1088, (void *)cursor470A0[0]);
+    Button_SetPicture(p->cursor, FILE_ScsSystem, (void *)cursor470A0[0]);
     Pane_SetRoot(p->cursor, 0);
     if (*(s32 *)&lbl_1_bss_E7B0[0xC] != 0) {
         p->cursor->vf10(0);
     }
 
     p->arrows[0] = (Part1C7904 *)Button_Create(p, p->layer);
-    Layout_LoadPoint(pos.v, 0x1088, cursorPos470E8[5]);
-    Layout_LoadPoint(end.v, 0x1088, cursorPos470E8[1]);
+    Layout_LoadPoint(pos.v, FILE_ScsSystem, cursorPos470E8[5]);
+    Layout_LoadPoint(end.v, FILE_ScsSystem, cursorPos470E8[1]);
     Vec_Subtract(d1.v, pos.v, end.v);
     Math_CopyVec4_F118(delta.v, d1.v);
-    Button_SetPicture(p->arrows[0], 0x1088, (void *)cursor470A0[0]);
+    Button_SetPicture(p->arrows[0], FILE_ScsSystem, (void *)cursor470A0[0]);
     Pane_AddY(p->arrows[0], -delta.v[1]);
     Pane_SetRoot(p->arrows[0], 0);
     if (SuccessSettings_IsCursorOptionLocked(p) == 0) {
@@ -1079,11 +1080,11 @@ extern "C" void SuccessSettings_Build(Screen1C7904 *p) {
     }
 
     p->arrows[1] = (Part1C7904 *)Button_Create(p, p->layer);
-    Layout_LoadPoint(pos.v, 0x1088, cursorPos470E8[5]);
-    Layout_LoadPoint(end.v, 0x1088, cursorPos470E8[4]);
+    Layout_LoadPoint(pos.v, FILE_ScsSystem, cursorPos470E8[5]);
+    Layout_LoadPoint(end.v, FILE_ScsSystem, cursorPos470E8[4]);
     Vec_Subtract(d2.v, pos.v, end.v);
     Math_CopyVec4_F118(delta.v, d2.v);
-    Button_SetPicture(p->arrows[1], 0x1088, (void *)cursor470A0[0]);
+    Button_SetPicture(p->arrows[1], FILE_ScsSystem, (void *)cursor470A0[0]);
     Pane_AddY(p->arrows[1], -delta.v[1]);
     Pane_SetRoot(p->arrows[1], 0);
     if (SuccessSettings_IsVibrationLocked(p) == 0) {
@@ -1094,7 +1095,7 @@ extern "C" void SuccessSettings_Build(Screen1C7904 *p) {
     Pane_SetRoot(p->highlight, 0);
     SuccessSettings_InitCursor((u8 *)p);
     p->frame = Button_Create(p, p->layer);
-    Button_SetPicture(p->frame, 0xEF5, (void *)frames470A8[1]);
+    Button_SetPicture(p->frame, FILE_ScsDispBase1, (void *)frames470A8[1]);
     Pane_SetRoot(p->frame, 0);
     p->text = SuccessWindow_CreateText(p->layer, 0x2C, 0x16, 1);
     Pane_SetRoot(p->text, 0);
@@ -1294,12 +1295,12 @@ extern "C" void SuccessSettings_DrawValues(u8 *arg0) {
     s32 on;
 
     Math_ClearVec4(v);
-    Picture_Load(p->x74[0], 0x1088, lbl_1_data_47108[lbl_1_bss_E7B0[4]]);
-    Layout_LoadPoint(v, 0x1088, labelPos470CC[0]);
+    Picture_Load(p->x74[0], FILE_ScsSystem, lbl_1_data_47108[lbl_1_bss_E7B0[4]]);
+    Layout_LoadPoint(v, FILE_ScsSystem, labelPos470CC[0]);
     Pane_SetPos(p->x74[0], v);
-    Button_SetPicture(p->x90, 0x10E5, (void *)modes47150[SuccessSettings_GetControllerPicture(p)]);
-    Picture_Load(p->x74[1], 0x1088, lbl_1_data_47110[lbl_1_bss_E7B0[6]]);
-    Layout_LoadPoint(v, 0x1088, labelPos470CC[1]);
+    Button_SetPicture(p->x90, FILE_ScsButton, (void *)modes47150[SuccessSettings_GetControllerPicture(p)]);
+    Picture_Load(p->x74[1], FILE_ScsSystem, lbl_1_data_47110[lbl_1_bss_E7B0[6]]);
+    Layout_LoadPoint(v, FILE_ScsSystem, labelPos470CC[1]);
     Pane_SetPos(p->x74[1], v);
     if (p->x68 != 0) {
         if (SuccessSettings_IsCursorOptionLocked(p)) {
@@ -1315,21 +1316,21 @@ extern "C" void SuccessSettings_DrawValues(u8 *arg0) {
             lbl_1_bss_E7B0[8] = 0;
         }
     }
-    Picture_Load(p->x74[2], 0x1088, lbl_1_data_47118[lbl_1_bss_E7B0[8]]);
-    Layout_LoadPoint(v, 0x1088, labelPos470CC[2]);
+    Picture_Load(p->x74[2], FILE_ScsSystem, lbl_1_data_47118[lbl_1_bss_E7B0[8]]);
+    Layout_LoadPoint(v, FILE_ScsSystem, labelPos470CC[2]);
     Pane_SetPos(p->x74[2], v);
     on = 0;
     if (p->x1C4 != 0) {
         on = 1;
     }
-    Picture_Load(p->x74[3], 0x1088, lbl_1_data_47120[on]);
-    Layout_LoadPoint(v, 0x1088, labelPos470CC[3]);
+    Picture_Load(p->x74[3], FILE_ScsSystem, lbl_1_data_47120[on]);
+    Layout_LoadPoint(v, FILE_ScsSystem, labelPos470CC[3]);
     Pane_SetPos(p->x74[3], v);
-    Picture_Load(p->x74[4], 0x1088, lbl_1_data_47128[((Flags *)&lbl_1_bss_BA58[0x138])->b0]);
-    Layout_LoadPoint(v, 0x1088, labelPos470CC[4]);
+    Picture_Load(p->x74[4], FILE_ScsSystem, lbl_1_data_47128[((Flags *)&lbl_1_bss_BA58[0x138])->b0]);
+    Layout_LoadPoint(v, FILE_ScsSystem, labelPos470CC[4]);
     Pane_SetPos(p->x74[4], v);
-    Picture_Load(p->x74[5], 0x1088, lbl_1_data_47130[lbl_1_bss_E7B0[7]]);
-    Layout_LoadPoint(v, 0x1088, labelPos470CC[5]);
+    Picture_Load(p->x74[5], FILE_ScsSystem, lbl_1_data_47130[lbl_1_bss_E7B0[7]]);
+    Layout_LoadPoint(v, FILE_ScsSystem, labelPos470CC[5]);
     Pane_SetPos(p->x74[5], v);
     if (p->x6C != 0) {
         if (SuccessSettings_IsVibrationLocked(p)) {
@@ -1338,8 +1339,8 @@ extern "C" void SuccessSettings_DrawValues(u8 *arg0) {
             p->x6C->v10(0);
         }
     }
-    Picture_Load(p->x74[6], 0x1088, lbl_1_data_47138[lbl_1_bss_BA58[0x106]]);
-    Layout_LoadPoint(v, 0x1088, labelPos470CC[6]);
+    Picture_Load(p->x74[6], FILE_ScsSystem, lbl_1_data_47138[lbl_1_bss_BA58[0x106]]);
+    Layout_LoadPoint(v, FILE_ScsSystem, labelPos470CC[6]);
     Pane_SetPos(p->x74[6], v);
 }
 #pragma cplusplus reset
@@ -1371,8 +1372,8 @@ void SuccessSettings_DrawHelp(u8 *arg0) {
         self->unk1AD = 1;
     }
     Math_ClearVec4(v);
-    Layout_LoadPoint(v, 0x1088, helpPos47100[0]);
-    Button_SetPicture(self->button, 0xEF5, (void *)frames470A8[self->unk1AD]);
+    Layout_LoadPoint(v, FILE_ScsSystem, helpPos47100[0]);
+    Button_SetPicture(self->button, FILE_ScsDispBase1, (void *)frames470A8[self->unk1AD]);
     Pane_SetPos(self->button, v);
     v[0] += 24.0f;
     v[1] += 16.0f;
@@ -1454,11 +1455,12 @@ void SuccessSettings_PlaceCursor(void *arg0_) {
     if (n < 3) {
         a = 101.0f;
         b = 44.0f;
-        Math_CopyVec4_F118(v, Pane_GetPos(PictureGroup_FindPicture((void *)Button_GetPictures(*(void **)(arg0 + 0x58)), 0x1088, titlePos47140[n])));
+        Math_CopyVec4_F118(v, Pane_GetPos(PictureGroup_FindPicture((void *)Button_GetPictures(*(void **)(arg0 + 0x58)),
+            FILE_ScsSystem, titlePos47140[n])));
     } else {
         a = 224.0f;
         b = 32.0f;
-        Layout_LoadPoint(v, 0x1088, cursorPos470E8[n - 3]);
+        Layout_LoadPoint(v, FILE_ScsSystem, cursorPos470E8[n - 3]);
     }
     StretchFrame_SetPosVector(*(void **)(arg0 + 0x94), v);
     StretchFrame_SetInnerSize(*(void **)(arg0 + 0x94), a, b);

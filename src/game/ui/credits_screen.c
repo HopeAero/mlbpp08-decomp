@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -457,7 +458,8 @@ extern "C" void *lbl_1_data_72A60[];
 extern void *lbl_1_data_72898[];
 extern void *lbl_1_data_728A4[];
 extern "C" void DirectionalLight_Destroy(void *);
-const s32 lbl_1_rodata_23EC8[6] = { 0x9D5, 0xC1D, 0xBFF, 12, 0xBFD, 0 };
+const s32 lbl_1_rodata_23EC8[6] = { FILE_env_credit, FILE_env_credit_animetion, FILE_PWM_light_desc, FILE_model_game,
+    FILE_PWM_arrange_uniform, 0 };
 extern "C" void *CreditsScreen_Create(void *self_) {
     Self2BB170 *me = (Self2BB170 *)self_;
     s32 i;

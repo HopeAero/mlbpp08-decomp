@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -464,7 +465,9 @@ struct Screen_2A45AC : public Base_2A45AC {
     inline ~Screen_2A45AC() {}
 };
 /* packs the screen needs (0 ends the list) */
-const u32 packs_2A5124[12] = { 0x1F, 0x647, 0x495, 0x69B, 0x689, 0x134, 0x687, 0xBDD, 0x219, 0x29F, 0x7BF, 0 };
+const u32 packs_2A5124[12] = { FILE_env_common, FILE_env_menu_common, FILE_env_camp, FILE_env_order_common,
+    FILE_env_ability_chr, FILE_env_ability_block, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag,
+    FILE_env_ability_plate, FILE_env_special_ability, 0 };
 /* positions and textures inside the screen's pack */
 u32 arrowPos_2A6BC0[2] = { 0x400E5338, 0x400E533C };
 u32 arrowPosB_2A6BC0[2] = { 0x400E5340, 0x400E5344 };
@@ -1107,36 +1110,36 @@ extern "C" void PracticeOrderMenu_Build(void *arg0) {
     List_2A45AC *list;
     mode = *(u16 *)(Match_GetPracticeSettings() + 6);
     if (mode == 3) {
-        Screen_AddTitle(self, 0x495, 0x400E6814);
-        Screen_AddTitle(self, 0x495, 0x400E685C);
+        Screen_AddTitle(self, FILE_env_camp, 0x400E6814);
+        Screen_AddTitle(self, FILE_env_camp, 0x400E685C);
     } else if (mode == 4) {
-        Screen_AddTitle(self, 0x495, 0x400E68CC);
-        Screen_AddTitle(self, 0x495, 0x400E6914);
+        Screen_AddTitle(self, FILE_env_camp, 0x400E68CC);
+        Screen_AddTitle(self, FILE_env_camp, 0x400E6914);
     }
     self->title = (Part_2A45AC *)Screen_CreatePanel((void *)Screen_GetLayer(self, 12), 4);
     Pane_SetRoot(self->title, 0);
     self->title->setSize(78.0f, 65.0f);
-    pos = Layout_GetPlace(0x495, 0x400E5310);
+    pos = Layout_GetPlace(FILE_env_camp, 0x400E5310);
     Pane_SetPosXY(self->title, pos[0], pos[1]);
     self->logo = (Part_2A45AC *)TeamCell_Create((void *)Screen_GetLayer(self, 12), Match_GetTeam(0), 2);
     if (Team_IsArrange(Match_GetTeam(0))) self->logo->setTeam(Arrange_GetTeam(Match_GetTeam(0)));
     {
         f32 x = pos[0];
         f32 y = pos[1];
-        shift = Layout_GetPlace(0x1F, 0x40091500);
+        shift = Layout_GetPlace(FILE_env_common, 0x40091500);
         Pane_SetPosXY(self->logo, x + shift[0], y + shift[1]);
     }
     Pane_SetRoot(self->logo, 0);
     Screen_AttachNode(&self->back, (void *)Screen_GetLayer(self, 12));
     Pane_SetRoot(&self->back, 0);
-    Picture_Load(&self->back, 0x495, 0x400E673C);
+    Picture_Load(&self->back, FILE_env_camp, 0x400E673C);
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 3);
     Screen_AddHelpItem(self, 4);
 
     /* the batting order */
-    pos = Layout_GetPlace(0x495, 0x400E531C);
+    pos = Layout_GetPlace(FILE_env_camp, 0x400E531C);
     self->x[1] = pos[0];
     self->y[1] = pos[1];
     self->stepX[1] = (s16)PlayerPlate_GetWidth();
@@ -1144,9 +1147,9 @@ extern "C" void PracticeOrderMenu_Build(void *arg0) {
     self->header = (Part_2A45AC *)Screen_CreatePanel((void *)Screen_GetLayer(self, 10), 0);
     Pane_SetRoot(self->header, 0);
     self->header->setSize(144.0f, 312.0f);
-    pos = Layout_GetPlace(0x495, 0x400E5314);
+    pos = Layout_GetPlace(FILE_env_camp, 0x400E5314);
     Pane_SetPosXY(self->header, pos[0], pos[1]);
-    pos = Layout_GetPlace(0x495, 0x400E5318);
+    pos = Layout_GetPlace(FILE_env_camp, 0x400E5318);
     for (i = 0; i < 9; i++) {
         self->number[i] = (Part_2A45AC *)NumberText_Create((void *)Screen_GetLayer(self, 10), 6, 16);
         Pane_SetRoot(self->number[i], 0);
@@ -1163,10 +1166,10 @@ extern "C" void PracticeOrderMenu_Build(void *arg0) {
         Pane_SetX(self->starterCard[i], self->x[1]);
         Pane_SetY(self->starterCard[i], self->y[1] + self->stepY[1] * i);
     }
-    pos = Layout_GetPlace(0x495, 0x400E5348);
+    pos = Layout_GetPlace(FILE_env_camp, 0x400E5348);
     self->x[2] = pos[0];
     self->y[2] = pos[1];
-    pos = Layout_GetPlace(0x495, 0x400E534C);
+    pos = Layout_GetPlace(FILE_env_camp, 0x400E534C);
     self->stepX[2] = pos[0] - self->x[2];
     self->stepY[2] = (s16)PlayerPlate_GetHeight();
     self->x[3] = self->x[2];
@@ -1179,7 +1182,7 @@ extern "C" void PracticeOrderMenu_Build(void *arg0) {
     Pane_SetRoot(&self->page0, 0);
     self->texture[0] = (Part_2A45AC *)SurfBuilder_Create(0x40);
     for (i = 0; i < 15; i++) {
-        SurfBuilder_AddFromFile(self->texture[0], 0x495, pageTexture_2A6BC0[0][i]);
+        SurfBuilder_AddFromFile(self->texture[0], FILE_env_camp, pageTexture_2A6BC0[0][i]);
     }
     Screen_AttachNode(&self->pageImage.item[0], &self->page0);
     Pane_SetRoot(&self->pageImage.item[0], 0);
@@ -1206,7 +1209,7 @@ extern "C" void PracticeOrderMenu_Build(void *arg0) {
     }
     self->benchBar = ScrollBar_Add(self, &self->page0, ListCursor_CountRows(&self->list.item[0][2], 0), 5, 0, (s16)PlayerPlate_GetHeight() * 5, 0, 0, 0.6f);
     Pane_SetRoot(fn_1_10D1C(self->benchBar), 0);
-    pos = Layout_GetPlace(0x495, 0x400E5350);
+    pos = Layout_GetPlace(FILE_env_camp, 0x400E5350);
     ScrollBar_SetPos(self->benchBar, pos[0], pos[1]);
 
     /* the pitchers */
@@ -1214,7 +1217,7 @@ extern "C" void PracticeOrderMenu_Build(void *arg0) {
     Pane_SetRoot(&self->page1, 0);
     self->texture[1] = (Part_2A45AC *)SurfBuilder_Create(0x40);
     for (i = 0; i < 15; i++) {
-        SurfBuilder_AddFromFile(self->texture[1], 0x495, pageTexture_2A6BC0[1][i]);
+        SurfBuilder_AddFromFile(self->texture[1], FILE_env_camp, pageTexture_2A6BC0[1][i]);
     }
     Screen_AttachNode(&self->pageImage.item[1], &self->page1);
     Pane_SetRoot(&self->pageImage.item[1], 0);
@@ -1241,7 +1244,7 @@ extern "C" void PracticeOrderMenu_Build(void *arg0) {
     }
     self->pitcherBar = ScrollBar_Add(self, &self->page1, ListCursor_CountRows(&self->list.item[0][3], 0), 5, 0, (s16)PlayerPlate_GetHeight() * 5, 0, 0, 0.6f);
     Pane_SetRoot(fn_1_10D1C(self->pitcherBar), 0);
-    pos = Layout_GetPlace(0x495, 0x400E5350);
+    pos = Layout_GetPlace(FILE_env_camp, 0x400E5350);
     ScrollBar_SetPos(self->pitcherBar, pos[0], pos[1]);
 
     /* the arrows and buttons that change page */
@@ -1249,28 +1252,28 @@ extern "C" void PracticeOrderMenu_Build(void *arg0) {
     self->arrow[1] = (Part_2A45AC *)ButtonPicture_New(&self->page0);
     for (i = 0; i < 2; i++) {
         Pane_SetRoot(self->arrow[i], 0);
-        if (Input_IsWiiRemote(0) == 0) pos = Layout_GetPlace(0x495, arrowPos_2A6BC0[i]);
-        else pos = Layout_GetPlace(0x495, arrowPosB_2A6BC0[i]);
+        if (Input_IsWiiRemote(0) == 0) pos = Layout_GetPlace(FILE_env_camp, arrowPos_2A6BC0[i]);
+        else pos = Layout_GetPlace(FILE_env_camp, arrowPosB_2A6BC0[i]);
         Pane_SetPosXY(self->arrow[i], pos[0], pos[1]);
     }
     ButtonPicture_SetButton(self->arrow[0], 4, 0);
     ButtonPicture_SetButton(self->arrow[1], 5, 0);
     self->button[0] = (Part_2A45AC *)Screen_CreateButtonIcon(&self->page1, 0);
     Pane_SetRoot(self->button[0], 0);
-    if (Input_IsWiiRemote(0) == 0) pos = Layout_GetPlace(0x495, 0x400E5328);
-    else pos = Layout_GetPlace(0x495, 0x400E5330);
+    if (Input_IsWiiRemote(0) == 0) pos = Layout_GetPlace(FILE_env_camp, 0x400E5328);
+    else pos = Layout_GetPlace(FILE_env_camp, 0x400E5330);
     Pane_SetPosXY(self->button[0], pos[0], pos[1]);
     self->button[1] = (Part_2A45AC *)Screen_CreateButtonIcon(&self->page0, 1);
     Pane_SetRoot(self->button[1], 0);
-    if (Input_IsWiiRemote(0) == 0) pos = Layout_GetPlace(0x495, 0x400E532C);
-    else pos = Layout_GetPlace(0x495, 0x400E5334);
+    if (Input_IsWiiRemote(0) == 0) pos = Layout_GetPlace(FILE_env_camp, 0x400E532C);
+    else pos = Layout_GetPlace(FILE_env_camp, 0x400E5334);
     Pane_SetPosXY(self->button[1], pos[0], pos[1]);
 
     /* the two player details and the cursors */
     for (side = 0; side < 2; side++) {
         self->detail[side] = PlayerCard_CreateIn(self, (void *)Screen_GetLayer(self, 13), 0, 0, 0);
         Pane_SetRoot((void *)PlayerCard_GetNode(self->detail[side]), 0);
-        pos = Layout_GetPlace(0x495, detailPos_2A6BC0[side]);
+        pos = Layout_GetPlace(FILE_env_camp, detailPos_2A6BC0[side]);
         PlayerCard_SetPos(self->detail[side], pos[0], pos[1]);
         PlayerCard_SetVisible(self->detail[side], 0);
         self->detailFrame[side] = (Part_2A45AC *)CursorFrame_New((void *)PlayerCard_GetNode(self->detail[side]), 0);

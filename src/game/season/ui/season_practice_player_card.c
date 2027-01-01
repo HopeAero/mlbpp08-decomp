@@ -1,5 +1,6 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -313,8 +314,8 @@ extern "C" void SeasonPracticePlayerCard_Init(u8 *self, void *arg1) {
     NodeHolder_Set(self + 0x50, Node_AddChild(NodeHolder_Get(self + 0x4c)));
     SeasonOptionsTabHolder_Replace(self + 0x58, TabPanel_New(NodeHolder_Get(self + 0x50), 3, 0));
     Pane_SetRoot((void *)SeasonOptionsTabHolder_Get(self + 0x58), 0);
-    SeasonHelpArrows_SetButtonPositions((void *)SeasonOptionsTabHolder_Get(self + 0x58), 0x13a, (s32 *)barPos6B65DC);
-    PageArrows_MoveIconsToLayout((void *)SeasonOptionsTabHolder_Get(self + 0x58), 0x13a, (s32 *)cursorPos6B65DC);
+    SeasonHelpArrows_SetButtonPositions((void *)SeasonOptionsTabHolder_Get(self + 0x58), FILE_season_practice, (s32 *)barPos6B65DC);
+    PageArrows_MoveIconsToLayout((void *)SeasonOptionsTabHolder_Get(self + 0x58), FILE_season_practice, (s32 *)cursorPos6B65DC);
     TabPanel_SetAllTabTexts((void *)SeasonOptionsTabHolder_Get(self + 0x58), 0x13a, digitTex6B65DC, 3);
     SeasonHelpArrows_SetButtonPair((void *)SeasonOptionsTabHolder_Get(self + 0x58), 1);
     ((SeasonPracticePlayerCard *)self)->unk80 = 0.0f;

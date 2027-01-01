@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "engine/file/surf_builder.h"
@@ -216,13 +217,13 @@ void RunnerMarkers_Build(void * p_, void * arg1_) {
     s32 i;
 
     p->x38 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(p->x38, 0x78, 0x40044274);
+    SurfBuilder_AddGroup(p->x38, FILE_env_game, 0x40044274);
     Screen_AttachNode(p->x40, (void *)arg1);
     Picture_SetData(p->x40, SurfBuilder_Build(p->x38, 1));
-    r = Layout_GetPlace(0x78, 0x40041db0);
+    r = Layout_GetPlace(FILE_env_game, 0x40041db0);
     Pane_SetPosXY(p->x40, r[0], r[1]);
     ((C8A494 *)p->x40)->v2(0);
-    for (i = 0; i < 32; i++) p->x140[i] = FileData_LoadPalette(0x78, lbl_1_data_9470[i]);
+    for (i = 0; i < 32; i++) p->x140[i] = FileData_LoadPalette(FILE_env_game, lbl_1_data_9470[i]);
     for (i = 0; i < 4; i++) {
         p->x1c0[i].a.n = 1;
         p->x1c0[i].a.p = p->x140;
@@ -241,11 +242,11 @@ void RunnerMarkers_Build(void * p_, void * arg1_) {
         ((void (*)(void *, void *))Picture_SetPalettes)(&p->x200[i].b, &p->x1c0[i].b);
         ((C8A494 *)&p->x200[i].b)->v2(0);
         if (gField[i * 0xac + 0x2282] != 0) {
-            Picture_Load(&p->x200[i].a, 0x78, 0x40043a8c);
-            Picture_Load(&p->x200[i].b, 0x78, 0x40043b44);
+            Picture_Load(&p->x200[i].a, FILE_env_game, 0x40043a8c);
+            Picture_Load(&p->x200[i].b, FILE_env_game, 0x40043b44);
         } else {
-            Picture_Load(&p->x200[i].a, 0x78, 0x40043a44);
-            Picture_Load(&p->x200[i].b, 0x78, 0x40043afc);
+            Picture_Load(&p->x200[i].a, FILE_env_game, 0x40043a44);
+            Picture_Load(&p->x200[i].b, FILE_env_game, 0x40043afc);
         }
         p->xa00[i] = gField[i * 0xac + 0x2282];
     }
@@ -321,11 +322,11 @@ extern "C" void RunnerMarkers_Update(Markers_8A728 *self) {
             u8 side = MATCH_8A728[2];
             if (self->shape[i] != RUNNER_8A728.shape) {
                 if (RUNNER_8A728.shape != 0) {
-                    Picture_Load(&self->markers[i].cap, 0x78, 0x40043A8C);
-                    Picture_Load(&self->markers[i].body, 0x78, 0x40043B44);
+                    Picture_Load(&self->markers[i].cap, FILE_env_game, 0x40043A8C);
+                    Picture_Load(&self->markers[i].body, FILE_env_game, 0x40043B44);
                 } else {
-                    Picture_Load(&self->markers[i].cap, 0x78, 0x40043A44);
-                    Picture_Load(&self->markers[i].body, 0x78, 0x40043AFC);
+                    Picture_Load(&self->markers[i].cap, FILE_env_game, 0x40043A44);
+                    Picture_Load(&self->markers[i].body, FILE_env_game, 0x40043AFC);
                 }
                 self->shape[i] = RUNNER_8A728.shape;
             }

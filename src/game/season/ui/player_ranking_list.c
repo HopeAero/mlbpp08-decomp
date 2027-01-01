@@ -1,5 +1,6 @@
 /* Functions from 0x0057C428 to 0x00587F4C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -532,35 +533,35 @@ extern "C" void PlayerRankingList_BuildColumns(Page58735C *self, void *arg1) {
     layout.margin = 6;
     {
         Place58735C area;
-        SeasonLayout_GetIntegerBounds(&area, 0x7F, 0x400107F8, 0x40010808);
+        SeasonLayout_GetIntegerBounds(&area, FILE_season_stats, 0x400107F8, 0x40010808);
         layout.headHeight = Rect_GetHeight(&area);
     }
     {
         Place58735C area;
-        SeasonLayout_GetIntegerBounds(&area, 0x7F, 0x40010808, 0x4001080C);
+        SeasonLayout_GetIntegerBounds(&area, FILE_season_stats, 0x40010808, 0x4001080C);
         layout.rowStep = Rect_GetHeight(&area);
     }
     layout.mode = 2;
     {
         Place58735C area;
-        SeasonLayout_GetIntegerBounds(&area, 0x7F, 0x400107F8, 0x400107FC);
+        SeasonLayout_GetIntegerBounds(&area, FILE_season_stats, 0x400107F8, 0x400107FC);
         f32 v = Rect_GetWidth(&area);
         ColumnWidthList_Add(layout.widths, &v);
     }
     {
         Place58735C area;
-        SeasonLayout_GetIntegerBounds(&area, 0x7F, 0x400107FC, 0x40010800);
+        SeasonLayout_GetIntegerBounds(&area, FILE_season_stats, 0x400107FC, 0x40010800);
         f32 v = Rect_GetWidth(&area);
         ColumnWidthList_Add(layout.widths, &v);
     }
     {
         Place58735C area;
-        SeasonLayout_GetIntegerBounds(&area, 0x7F, 0x40010800, 0x40010804);
+        SeasonLayout_GetIntegerBounds(&area, FILE_season_stats, 0x40010800, 0x40010804);
         width = Rect_GetWidth(&area);
     }
     {
         Place58735C area;
-        SeasonLayout_GetIntegerBounds(&area, 0x7F, 0x400107F8, 0x400107FC);
+        SeasonLayout_GetIntegerBounds(&area, FILE_season_stats, 0x400107F8, 0x400107FC);
         height = Rect_GetHeight(&area);
     }
     for (i = 0; i < columns; i++) {
@@ -569,22 +570,22 @@ extern "C" void PlayerRankingList_BuildColumns(Page58735C *self, void *arg1) {
     }
     {
         Place58735C area;
-        SeasonLayout_GetIntegerBounds(&area, 0x7F, 0x40010828, 0x4001082C);
+        SeasonLayout_GetIntegerBounds(&area, FILE_season_stats, 0x40010828, 0x4001082C);
         layout.rowHeight = Rect_GetHeight(&area);
     }
     {
         Place58735C place;
-        SeasonLayout_GetPicturePosition(&place, 0x7F, 0x40010828);
+        SeasonLayout_GetPicturePosition(&place, FILE_season_stats, 0x40010828);
         Math_CopyVec4_F118(&layout.rowPlace, &place);
     }
     {
         Place58735C area;
-        SeasonLayout_GetIntegerBounds(&area, 0x7F, 0x40010830, 0x40010834);
+        SeasonLayout_GetIntegerBounds(&area, FILE_season_stats, 0x40010830, 0x40010834);
         layout.barWidth = Rect_GetWidth(&area);
     }
     {
         Place58735C place;
-        SeasonLayout_GetPicturePosition(&place, 0x7F, 0x40010830);
+        SeasonLayout_GetPicturePosition(&place, FILE_season_stats, 0x40010830);
         Math_CopyVec4_F118(&layout.barPlace, &place);
     }
     StatsRowList_SetDisplay(self, &layout);
@@ -592,13 +593,13 @@ extern "C" void PlayerRankingList_BuildColumns(Page58735C *self, void *arg1) {
     self->heads[0] = Window_New(StatsRowList_GetHeaderStrip(self, 0));
     Pane_SetRoot(self->heads[0], 0);
     Window_SetImmediateDraw(self->heads[0], 0);
-    Window_AddPictureArray(self->heads[0], 0x7F, headPictures_14C5C8, 2, 0, 0);
+    Window_AddPictureArray(self->heads[0], FILE_season_stats, headPictures_14C5C8, 2, 0, 0);
     Window_FlushBatch(self->heads[0]);
     self->heads[1] = Window_New(StatsRowList_GetHeaderStrip(self, 1));
     Pane_SetRoot(self->heads[1], 0);
     Window_SetImmediateDraw(self->heads[1], 0);
     for (j = 0, x = 0; j < columns; j++) {
-        Window_AddPictureAtXY(self->heads[1], 0x7F, *(s32 *)(RankingColumn_Get(self->kind, j) + 0x10), x, height);
+        Window_AddPictureAtXY(self->heads[1], FILE_season_stats, *(s32 *)(RankingColumn_Get(self->kind, j) + 0x10), x, height);
         x += width;
     }
     Window_FlushBatch(self->heads[1]);
@@ -607,12 +608,12 @@ extern "C" void PlayerRankingList_BuildColumns(Page58735C *self, void *arg1) {
         Pane_SetRoot(row, 0);
         self->marks[i] = RankNumber_New(row);
         Pane_SetRoot(self->marks[i], 0);
-        RankNumber_Place(self->marks[i], 0x7F, markPicture_14C5C4[0]);
+        RankNumber_Place(self->marks[i], FILE_season_stats, markPicture_14C5C4[0]);
     }
     for (int i = 0; i < 11; i++) {
         self->cards[i] = PlayerNameCard_New(StatsRowList_GetRowWidget(self, 0, i));
         Pane_SetRoot(self->cards[i], 0);
-        PlayerNameCard_PlaceParts(self->cards[i], 0x7F, cardPictures);
+        PlayerNameCard_PlaceParts(self->cards[i], FILE_season_stats, cardPictures);
     }
     for (int i = 0; i < 11; i++) {
         row = StatsRowList_GetRowWidget(self, 1, i);
@@ -624,7 +625,7 @@ extern "C" void PlayerRankingList_BuildColumns(Page58735C *self, void *arg1) {
             NumberTextList_Add(self->numbers, &number);
         }
     }
-    ScrollListBase_ShowPageCounter(self, 0x7F, scrollPlaces_14C5D0);
+    ScrollListBase_ShowPageCounter(self, FILE_season_stats, scrollPlaces_14C5D0);
     StatsListDisplay_Destroy(&layout, -1);
 }
 #pragma dont_inline reset

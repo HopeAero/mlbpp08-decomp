@@ -1,5 +1,6 @@
 /* Functions from 0x00689648 to 0x006912CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -306,7 +307,7 @@ extern "C" void SeasonHelpRow_Build(Obj69032C *arg0) {
     u32 i;
     for (i = 0; i < 3; i++) {
         slotObj->unkE8[0].unk0 = 1;
-        texObj->unkDC[0] = FileData_LoadPalette(0x844, (s32)*src);
+        texObj->unkDC[0] = FileData_LoadPalette(FILE_season_help, (s32)*src);
         slotObj->unkE8[0].unk4 = tex;
         src++;
         slotObj = (Obj69032C *)((u8 *)slotObj + sizeof(Slot69032C));
@@ -317,16 +318,16 @@ extern "C" void SeasonHelpRow_Build(Obj69032C *arg0) {
     Picture_SetAutoPos(arg0->unk100, 0);
     arg0->unk104 = Label_Add(arg0, 0x80, lbl_1_rodata_14CE8);
     Pane_SetRoot(arg0->unk104, 0);
-    SeasonLayout_GetPicturePosition(from, 0x844, res->unk1C);
-    SeasonLayout_GetPicturePosition(to, 0x844, res->unk18);
+    SeasonLayout_GetPicturePosition(from, FILE_season_help, res->unk1C);
+    SeasonLayout_GetPicturePosition(to, FILE_season_help, res->unk18);
     Vec_Subtract(diff, to, from);
     Pane_SetPos(arg0->unk104, diff);
     arg0->unk108 = Picture_AddEmpty(arg0);
     Picture_SetAutoPos(arg0->unk108, 0);
-    Picture_Load(arg0->unk108, 0x844, (s32)res->unk0[2]);
-    SeasonLayout_GetPicturePosition(pos, 0x844, res->unk20);
+    Picture_Load(arg0->unk108, FILE_season_help, (s32)res->unk0[2]);
+    SeasonLayout_GetPicturePosition(pos, FILE_season_help, res->unk20);
     Pane_SetPos(arg0->unk108, pos);
-    SeasonLayout_GetPicturePixelSize(size, 0x844, (u32)res->unk0[2]);
+    SeasonLayout_GetPicturePixelSize(size, FILE_season_help, (u32)res->unk0[2]);
     Pane_AddPos(arg0->unk108, size);
     ((VObj6905E4 *)arg0->unk108)->vf10(0);
 }
@@ -355,7 +356,7 @@ extern "C" void SeasonHelpRow_ResetMark(S69051C *arg0) {
 }
 #pragma cplusplus reset
 void SeasonHelpRow_SetBackground(void *arg0, int arg1, int arg2) {
-    Picture_Load(M2C_FIELD(arg0, void **, 0x100), 0x844, (s32)lbl_1_data_15EF10[arg1]);
+    Picture_Load(M2C_FIELD(arg0, void **, 0x100), FILE_season_help, (s32)lbl_1_data_15EF10[arg1]);
     Picture_SetPalettes(M2C_FIELD(arg0, void **, 0x100), (char *)arg0 + arg2 * 8 + 0xE8);
 }
 

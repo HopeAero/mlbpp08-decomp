@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/sound/types.h"
@@ -489,7 +490,7 @@ void VoiceLetterMenu_Build(VoiceLetterMenu *self) {
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
     Screen_AddHelpButtonPicture(self, 4, 0);
-    Screen_AddHelpLabel(self, 5, 0xBD1, helpTex2722);
+    Screen_AddHelpLabel(self, 5, FILE_env_voice, helpTex2722);
     VoiceLetterMenu_BuildParts(self);
     VoiceLetterMenu_DrawCurrentName(self);
     Screen_SetState(self, 5);
@@ -731,56 +732,56 @@ void VoiceLetterMenu_BuildParts(void * self__) {
     u8 *self;
     self = self_;
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0xBD1, 0x40005AD0);
+    Layout_LoadPoint(pos, FILE_env_voice, 0x40005AD0);
     *(void **)(self + 0x29BC) = Screen_CreatePanel(Screen_GetLayer(self, 0xC), 0);
     Pane_SetRoot(*(void **)(self + 0x29BC), 0);
     (*(V2730C8 **)(self + 0x29BC))->v3C(484.0f, 82.0f);
     Pane_SetPosXY(*(void **)(self + 0x29BC), pos[0], pos[1]);
     Panel_SetPalette(*(void **)(self + 0x29BC), 3);
     *(void **)(self + 0x29CC) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x29CC), 0xBD1, 0x40006624);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x29CC), 0xBD1, 0x40006868);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x29CC), 0xBD1, sheetTexA);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x29CC), 0xBD1, sheetTexB);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x29CC), 0xBD1, sheetTexC);
+    SurfBuilder_AddGroup(*(void **)(self + 0x29CC), FILE_env_voice, 0x40006624);
+    SurfBuilder_AddFromFile(*(void **)(self + 0x29CC), FILE_env_voice, 0x40006868);
+    SurfBuilder_AddFromFile(*(void **)(self + 0x29CC), FILE_env_voice, sheetTexA);
+    SurfBuilder_AddFromFile(*(void **)(self + 0x29CC), FILE_env_voice, sheetTexB);
+    SurfBuilder_AddFromFile(*(void **)(self + 0x29CC), FILE_env_voice, sheetTexC);
     {
         s32 k = Voice_GetNameList(**(s32 **)(self + 0x2940));
         if (k == 1) {
-            SurfBuilder_AddFromFile(*(void **)(self + 0x29CC), 0xBD1, sheetTexKind1);
+            SurfBuilder_AddFromFile(*(void **)(self + 0x29CC), FILE_env_voice, sheetTexKind1);
         } else if (k == 2) {
-            SurfBuilder_AddFromFile(*(void **)(self + 0x29CC), 0xBD1, sheetTexKind2);
+            SurfBuilder_AddFromFile(*(void **)(self + 0x29CC), FILE_env_voice, sheetTexKind2);
         }
     }
     Screen_AttachNode(self + 0x29D0, Screen_GetLayer(self, 0xC));
     Pane_SetRoot(self + 0x29D0, 0);
     Picture_SetData(self + 0x29D0, SurfBuilder_Build(*(void **)(self + 0x29CC), 1));
-    Layout_LoadPoint(pos, 0xBD1, 0x40005AD8);
+    Layout_LoadPoint(pos, FILE_env_voice, 0x40005AD8);
     *(void **)(self + 0x29C0) = Screen_CreatePanel(Screen_GetLayer(self, 3), 0);
     Pane_SetRoot(*(void **)(self + 0x29C0), 0);
     (*(V2730C8 **)(self + 0x29C0))->v3C(145.0f, 85.0f);
     Pane_SetPosXY(*(void **)(self + 0x29C0), pos[0], pos[1]);
-    Layout_LoadPoint(pos, 0xBD1, 0x40005AD4);
+    Layout_LoadPoint(pos, FILE_env_voice, 0x40005AD4);
     *(void **)(self + 0x29C4) = Screen_CreatePanel(Screen_GetLayer(self, 2), 0);
     Pane_SetRoot(*(void **)(self + 0x29C4), 0);
     (*(V2730C8 **)(self + 0x29C4))->v3C(337.0f, 170.0f);
     Pane_SetPosXY(*(void **)(self + 0x29C4), pos[0], pos[1]);
-    Layout_LoadPoint(pos, 0xBD1, 0x40005AE4);
+    Layout_LoadPoint(pos, FILE_env_voice, 0x40005AE4);
     *(void **)(self + 0x29C8) = Screen_CreatePanel(Screen_GetLayer(self, 2), 1);
     Pane_SetRoot(*(void **)(self + 0x29C8), 0);
     (*(V2730C8 **)(self + 0x29C8))->v3C(325.0f, 158.0f);
     Pane_SetPosXY(*(void **)(self + 0x29C8), pos[0], pos[1]);
-    Screen_AddTitle(self, 0xBD1, 0x40006DF0);
-    Screen_AddPicture(self, 0xBD1, 0x40027BFC, 0xA);
-    Layout_LoadPoint(pos, 0xBD1, 0x400000F8);
+    Screen_AddTitle(self, FILE_env_voice, 0x40006DF0);
+    Screen_AddPicture(self, FILE_env_voice, 0x40027BFC, 0xA);
+    Layout_LoadPoint(pos, FILE_env_voice, 0x400000F8);
     *(void **)(self + 0x2AD0) = HelpBox_New(Screen_GetLayer(self, 4), 0x100, 0x30);
     Pane_SetRoot(*(void **)(self + 0x2AD0), 0);
     Pane_SetPosXY(*(void **)(self + 0x2AD0), pos[0], pos[1]);
     HelpBox_SetLines(*(void **)(self + 0x2AD0), 2);
-    Layout_LoadPoint(pos, 0xBD1, 0x40005B04);
+    Layout_LoadPoint(pos, FILE_env_voice, 0x40005B04);
     *(void **)(self + 0x2AD4) = Label_Add(Screen_GetLayer(self, 0xC), (void *)0x20, (void *)(u16)lbl_1_rodata_14CE8);
     Pane_SetRoot(*(void **)(self + 0x2AD4), 0);
     Pane_SetPosXY(*(void **)(self + 0x2AD4), pos[0], pos[1]);
-    Layout_LoadPoint(pos, 0xBD1, 0x40005B0C);
+    Layout_LoadPoint(pos, FILE_env_voice, 0x40005B0C);
     *(void **)(self + 0x2AD8) = Label_Add(Screen_GetLayer(self, 0xC), (void *)0x20, (void *)(u16)lbl_1_rodata_14CE8);
     Pane_SetRoot(*(void **)(self + 0x2AD8), 0);
     Pane_SetPosXY(*(void **)(self + 0x2AD8), pos[0], pos[1]);
@@ -830,7 +831,7 @@ extern "C" void VoiceLetterMenu_RefreshStep(void *arg0) {
     switch (*(s32 *)(self + 0x2944)) {
     case 0:
         ((V2735C0 *)(self + 0x2AE0))->v10(1);
-        Layout_LoadPoint(pos, 0xBD1, tilePos2722);
+        Layout_LoadPoint(pos, FILE_env_voice, tilePos2722);
         (*(V2735C0 **)(self + 0x2948))->v10(1);
         StretchFrame_SetSize(*(void **)(self + 0x2948), 33.0f, 38.0f);
         Pane_SetPosXY(*(void **)(self + 0x2948), -5.0f + pos[0] + (f32)(*(s32 *)(self + 0x2CD0) * 0x19), -5.0f + pos[1] + (f32)(*(s32 *)(self + 0x2CD4) * 0x1E));
@@ -839,7 +840,7 @@ extern "C" void VoiceLetterMenu_RefreshStep(void *arg0) {
     case 1:
         ((V2735C0 *)(self + 0x2CE0))->v10(1);
         VoiceLetterMenu_DrawList(self);
-        Layout_LoadPoint(pos, 0xBD1, 0x40005AFC);
+        Layout_LoadPoint(pos, FILE_env_voice, 0x40005AFC);
         (*(V2735C0 **)(self + 0x2948))->v10(1);
         StretchFrame_SetSize(*(void **)(self + 0x2948), 300.0f, 36.0f);
         Pane_SetPosXY(*(void **)(self + 0x2948), -3.0f + pos[0], -3.0f + pos[1] + (f32)(*(s32 *)(self + 0x2EC4) * 0x1E));
@@ -884,7 +885,7 @@ extern "C" void VoiceLetterMenu_BuildLetters(u8 *self) {
     Math_ClearVec4(&pos);
     Screen_AttachNode(self + 0x2ae0, (Screen_GetLayer)(self, 9));
     Pane_SetRoot(self + 0x2ae0, 0);
-    Layout_LoadPoint(&pos, 0xbd1, tilePos2722);
+    Layout_LoadPoint(&pos, FILE_env_voice, tilePos2722);
     ((VoiceLetterMenu *)self)->unk2CC0 = ((void *(*)(s32))SurfBuilder_Create)(0x40);
     for (i = 0; i < 3; i++) {
         const u16 *p = keyRows2722[i];
@@ -893,7 +894,8 @@ extern "C" void VoiceLetterMenu_BuildLetters(u8 *self) {
             if (p[j] != 0) {
                 f32 x = pos.x + (j * 25);
                 f32 y = pos.y + (i * 30);
-                ((void (*)(void *, s32, s32, s16, s16))SurfBuilder_AddGroupAt)(((VoiceLetterMenu *)self)->unk2CC0, 0xbd1, 0x40006728, x, y);
+                ((void (*)(void *, s32, s32, s16, s16))SurfBuilder_AddGroupAt)(((VoiceLetterMenu *)self)->unk2CC0,
+                    FILE_env_voice, 0x40006728, x, y);
             }
         }
     }
@@ -957,22 +959,22 @@ extern "C" void VoiceLetterMenu_BuildList(u8 *self) {
     ((VoiceLetterMenu *)self)->unk2EC0 = ((void *(*)(s32))SurfBuilder_Create)(0x40);
     Screen_AttachNode(self + 0x2dc0, self + 0x2ce0);
     Pane_SetRoot(self + 0x2dc0, 0);
-    Layout_LoadPoint(&a, 0xbd1, 0x40005b10);
-    Layout_LoadPoint(&b, 0xbd1, 0x40005afc);
+    Layout_LoadPoint(&a, FILE_env_voice, 0x40005b10);
+    Layout_LoadPoint(&b, FILE_env_voice, 0x40005afc);
     for (s32 i = 0; i < 5; i++) {
         ((S273C38 *)self)->o[i] = (O273C38 *)((void *(*)(void *, s32, u16))Label_Add)(self + 0x2ce0, 0x80, lbl_1_rodata_14CE8);
         Pane_SetRoot(((S273C38 *)self)->o[i], 0);
         Pane_SetPosXY(((S273C38 *)self)->o[i], a.x, a.y + (i * 30));
         T273C38 buf = lbl_1_rodata_22088;
         ((S273C38 *)self)->o[i]->m40(&buf);
-        addPart273C38(((VoiceLetterMenu *)self)->unk2EC0, 0xbd1, 0x4000682c, b.x, b.y + (i * 30));
+        addPart273C38(((VoiceLetterMenu *)self)->unk2EC0, FILE_env_voice, 0x4000682c, b.x, b.y + (i * 30));
     }
     ((void (*)(void *, void *))Picture_SetData)(self + 0x2dc0, ((void *(*)(void *, s32))SurfBuilder_Build)(((VoiceLetterMenu *)self)->unk2EC0, 1));
     V273C38 c, d;
     Math_ClearVec4(&c);
     Math_ClearVec4(&d);
-    Layout_LoadPoint(&c, 0xbd1, 0x40005af0);
-    Layout_LoadPoint(&d, 0xbd1, 0x40005af4);
+    Layout_LoadPoint(&c, FILE_env_voice, 0x40005af0);
+    Layout_LoadPoint(&d, FILE_env_voice, 0x40005af4);
     ((VoiceLetterMenu *)self)->unk294C = ((void *(*)(void *, void *, s32, s32, s32, s32, s32, s32, f32))ScrollBar_Add)(self, self + 0x2ce0, (s32)((u32 (*)(void *))VoiceLetterMenu_CountNames)(self), 5, 4, (s32)(d.y - c.y), 0, 0, 0.125f);
     Pane_SetRoot(((void *(*)(void *))fn_1_10D1C)(((VoiceLetterMenu *)self)->unk294C), 0);
     ((void (*)(void *, f32, f32))ScrollBar_SetPos)(((VoiceLetterMenu *)self)->unk294C, c.x, c.y);
@@ -989,10 +991,10 @@ void VoiceLetterMenu_BuildQuestion(u8 *arg0) {
     Math_ClearVec4(pos);
     Screen_AttachNode((u8 *)self + 0x2F00, Screen_GetLayer((u8 *)self, 9));
     Pane_SetRoot((u8 *)self + 0x2F00, 0);
-    Layout_LoadPoint(pos, 0xBD1, 0x40005AE4);
+    Layout_LoadPoint(pos, FILE_env_voice, 0x40005AE4);
     self->yesNoWindow = YesNoWindow_Add((u8 *)self + 0x2F00, 0, 1, 0, 0);
     fn_1_4C488(self->yesNoWindow, 0);
-    YesNoWindow_SetPictureFromFile(self->yesNoWindow, 0xBD1, iconTex2722, 1, 0x19);
+    YesNoWindow_SetPictureFromFile(self->yesNoWindow, FILE_env_voice, iconTex2722, 1, 0x19);
     YesNoWindow_SetBoxSize(self->yesNoWindow, 0x145, 0x9E);
     Screen_SetNodePos(self->yesNoWindow, 162.5f + pos[0], 79.0f + pos[1]);
     YesNoWindow_SetKeepsOpen(self->yesNoWindow, 1);

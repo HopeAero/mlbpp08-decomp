@@ -1,5 +1,6 @@
 /* Functions from 0x004633E8 to 0x0046474C of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -423,36 +424,36 @@ extern "C" void LifeNewTeammatesPanel_Build(u8 *self) {
     ListCursor_SetScrollByLine(self + 0x1A8, 1);
     PanelHolder_Set(self + 0x4E0, ((void *(*)(void *, s32))Screen_CreatePanel)(TalkPanel_GetContent(self), 0));
     Pane_SetRoot(PanelHolder_Access(self + 0x4E0), 0);
-    p = Layout_GetPlace(0x10F0, 0x40000044);
+    p = Layout_GetPlace(FILE_mylife_event_player_select, 0x40000044);
     x = p[0];
     y = p[1];
-    p = Layout_GetPlace(0x10F0, 0x40000040);
+    p = Layout_GetPlace(FILE_mylife_event_player_select, 0x40000040);
     x -= p[0];
     y -= p[1];
-    q = Layout_GetPlace(0x10AD, 0x40000038);
+    q = Layout_GetPlace(FILE_mylife_disp_event, 0x40000038);
     ((O463880 *)PanelHolder_Access(self + 0x4E0))->vf3C(x, y);
     Pane_SetPosXY(PanelHolder_Access(self + 0x4E0), q[0], q[1]);
     PanelHolder_Set(self + 0x4E4, ((void *(*)(void *, s32))Screen_CreatePanel)((void *)PanelHolder_Get((s32 *)(self + 0x4E0)), 1));
     Pane_SetRoot(PanelHolder_Access(self + 0x4E4), 0);
-    p = Layout_GetPlace(0x10F0, 0x4000004C);
+    p = Layout_GetPlace(FILE_mylife_event_player_select, 0x4000004C);
     x2 = p[0];
     y2 = p[1];
-    q = Layout_GetPlace(0x10F0, 0x40000048);
+    q = Layout_GetPlace(FILE_mylife_event_player_select, 0x40000048);
     x2 -= q[0];
     y2 -= q[1];
     ((O463880 *)PanelHolder_Access(self + 0x4E4))->vf3C(x2, y2);
     Pane_SetPosXY(PanelHolder_Access(self + 0x4E4), q[0], q[1]);
     Screen_AttachNode(self + 0x220, (void *)PanelHolder_Get((s32 *)(self + 0x4E0)));
     Pane_SetRoot(self + 0x220, 0);
-    Picture_Load(self + 0x220, 0x10F0, 0x40000108);
+    Picture_Load(self + 0x220, FILE_mylife_event_player_select, 0x40000108);
     Screen_AttachNode(self + 0x320, (void *)PanelHolder_Get((s32 *)(self + 0x4E0)));
     Pane_SetRoot(self + 0x320, 0);
     {
         B463880 rc;
         Math_ClearRect(&rc);
-        p = Layout_GetPlace(0x10F0, 0x40000058);
+        p = Layout_GetPlace(FILE_mylife_event_player_select, 0x40000058);
         *(s32 *)(self + 0x514) = p[1];
-        corner = Layout_GetPlace(0x10F0, 0x40000054);
+        corner = Layout_GetPlace(FILE_mylife_event_player_select, 0x40000054);
         *(s32 *)(self + 0x514) -= corner[1];
         fn_1_71920(self + 0x510, corner);
         rc.a = corner[0];
@@ -477,7 +478,7 @@ extern "C" void LifeNewTeammatesPanel_Build(u8 *self) {
         *(void **)(self + 0x4EC) = ScrollBar_Add(self, (void *)PanelHolder_Get((s32 *)(self + 0x4E0)), (void *)LifeTeammateList_GetCount(self + 0x518), 0.125f, 5, 0, *(s32 *)(self + 0x514) * 5, 0, 1);
     }
     Pane_SetRoot(fn_1_10D1C(), 0);
-    p = Layout_GetPlace(0x10F0, 0x4000005C);
+    p = Layout_GetPlace(FILE_mylife_event_player_select, 0x4000005C);
     ScrollBar_SetPos(*(void **)(self + 0x4EC), p[0], p[1]);
     if ((u32)LifeTeammateList_GetCount(self + 0x518) > 5) {
         s32 h = ListCursor_GetVisibleRows(self + 0x1A8);
@@ -489,7 +490,7 @@ extern "C" void LifeNewTeammatesPanel_Build(u8 *self) {
     Pane_SetRoot(PlayerCard_GetNode(), 0);
     PlayerCard_SetPlayer(*(void **)(self + 0x4F0), LifeTeammateList_GetAt(self + 0x518, ListCursor_GetIndex(self + 0x1A8)));
     PlayerCard_SetSideByPosition(*(void **)(self + 0x4F0));
-    p = Layout_GetPlace(0x10F0, 0x40000050);
+    p = Layout_GetPlace(FILE_mylife_event_player_select, 0x40000050);
     PlayerCard_SetPos(*(void **)(self + 0x4F0), p[0], p[1]);
     CursorFrameHolder_Set(self + 0x4E8, CursorFrame_New((void *)PanelHolder_Get((s32 *)(self + 0x4E0)), 1));
     Pane_SetRoot(CursorFrameHolder_Access(self + 0x4E8), 0);
@@ -598,7 +599,8 @@ void LifeNewTeammatesPanel_RequestFiles(void *arg0) {
     struct Unk16 s = lbl_1_rodata_2B5A8;
     InsertPanel_LoadFiles(arg0, &s);
 }
-__declspec(section ".rodata") struct Unk16 lbl_1_rodata_2B5A8 = { 4336, 1673, 308, 0 };
+__declspec(section ".rodata") struct Unk16 lbl_1_rodata_2B5A8 = {
+    FILE_mylife_event_player_select, FILE_env_ability_chr, FILE_env_ability_block, 0 };
 
 /* Runs one frame of the panel with the new teammates. */
 void LifeNewTeammatesPanel_Update(void) {

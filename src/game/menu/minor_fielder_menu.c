@@ -1,5 +1,6 @@
 /* Functions from 0x000EF6B0 to 0x000F2FC4 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -70,7 +71,9 @@ struct ObjF25A8 {
 #pragma cplusplus reset
 extern s16 PlayerPlate_GetHeight(void);
 
-const s32 lbl_1_rodata_EA70[12] = { 0x1F, 0x687, 0xBDD, 0x69B, 0x6A6, 0x33, 0x134, 0x689, 0x29F, 0x7BF, 0x219, 0 };
+const s32 lbl_1_rodata_EA70[12] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_order_common,
+    FILE_env_order_parts, FILE_env_order, FILE_env_ability_block, FILE_env_ability_chr, FILE_env_ability_plate,
+    FILE_env_special_ability, FILE_env_arrange_teamflag, 0 };
 void MinorFielderMenu_UpdateScroll(void *);
 void *fn_1_1B450(void *);
 void LineupMenuFlags_SetHeader(void *, s32);
@@ -317,14 +320,14 @@ extern "C" void MinorFielderMenu_Build(VEFC38 *arg0) {
     struct E { s32 a, b, c, d; };
     E *entries = (E *)lbl_1_data_187E0;
     LineupMenu_Build(arg0);
-    Screen_AddTitle(arg0, 0x33, entries->a);
+    Screen_AddTitle(arg0, FILE_env_order, entries->a);
     Screen_AddHelpItem(arg0, 0);
     Screen_AddHelpItem(arg0, 1);
     Screen_AddHelpItem(arg0, 3);
     Screen_AddHelpItem(arg0, 0xF);
-    Screen_AddPicture(arg0, 0x33, entries->c, 3);
-    Screen_AddPicture(arg0, 0x33, entries->d, 3);
-    Screen_AddPictureGroup(arg0, 0x33, entries->b, 9);
+    Screen_AddPicture(arg0, FILE_env_order, entries->c, 3);
+    Screen_AddPicture(arg0, FILE_env_order, entries->d, 3);
+    Screen_AddPictureGroup(arg0, FILE_env_order, entries->b, 9);
     arg0->vfE4();
     arg0->vfE8();
     if (arg0->unk2DD4 > 0) {
@@ -663,18 +666,18 @@ extern "C" void MinorFielderMenu_BuildParts(u8 *self) {
     Match_GetSide(((SF04B0 *)self)->vfDC());
     *(void **)(self + 0x32a8) = SurfBuilder_Create(0x40);
     *(void **)(self + 0x32ac) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x32a8), 0x33, 0x4004716c);
-    SurfBuilder_AddGroup(*(void **)(self + 0x32a8), 0x33, 0x40047270);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x32a8), 0x33, lbl_1_data_187F0);
-    SurfBuilder_AddGroup(*(void **)(self + 0x32ac), 0x33, 0x400475f4);
-    SurfBuilder_AddGroup(*(void **)(self + 0x32ac), 0x33, 0x400476f8);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x32ac), 0x33, lbl_1_data_187F4);
+    SurfBuilder_AddGroup(*(void **)(self + 0x32a8), FILE_env_order, 0x4004716c);
+    SurfBuilder_AddGroup(*(void **)(self + 0x32a8), FILE_env_order, 0x40047270);
+    SurfBuilder_AddFromFile(*(void **)(self + 0x32a8), FILE_env_order, lbl_1_data_187F0);
+    SurfBuilder_AddGroup(*(void **)(self + 0x32ac), FILE_env_order, 0x400475f4);
+    SurfBuilder_AddGroup(*(void **)(self + 0x32ac), FILE_env_order, 0x400476f8);
+    SurfBuilder_AddFromFile(*(void **)(self + 0x32ac), FILE_env_order, lbl_1_data_187F4);
     VF04B0 a;
     Math_ClearVec4(&a);
     VF04B0 b;
     Math_ClearVec4(&b);
-    Layout_LoadPoint(&a, 0x33, 0x40046598);
-    Layout_LoadPoint(&b, 0x33, 0x4004659c);
+    Layout_LoadPoint(&a, FILE_env_order, 0x40046598);
+    Layout_LoadPoint(&b, FILE_env_order, 0x4004659c);
     for (s32 i = 0; i < 2; i++) {
         Screen_AttachNode(me->e[i].a, (void *)Screen_GetLayer(self, 3));
         Pane_SetRoot(me->e[i].a, 0);
@@ -696,7 +699,7 @@ extern "C" void MinorFielderMenu_BuildParts(u8 *self) {
     ((MF04B0 *)fn_1_10D1C(me->e[0].p))->vf10(0);
     VF04B0 c;
     Math_ClearVec4(&c);
-    Layout_LoadPoint(&c, 0x33, 0x400465d0);
+    Layout_LoadPoint(&c, FILE_env_order, 0x400465d0);
     *(void **)(self + 0x30d4) = Screen_CreatePanel((void *)Screen_GetLayer(self, 2), 0);
     Pane_SetRoot(*(void **)(self + 0x30d4), 0);
     (*(PF04B0 **)(self + 0x30d4))->vf3C(159.0f, 328.0f);
@@ -712,8 +715,8 @@ extern "C" void MinorFielderMenu_BuildParts(u8 *self) {
     Math_ClearVec4(&d);
     VF04B0 e;
     Math_ClearVec4(&e);
-    Layout_LoadPoint(&d, 0x33, 0x400465a0);
-    Layout_LoadPoint(&e, 0x33, 0x400465a4);
+    Layout_LoadPoint(&d, FILE_env_order, 0x400465a0);
+    Layout_LoadPoint(&e, FILE_env_order, 0x400465a4);
     *(void **)(self + 0x32a4) = ScrollBar_Add(self, 0.125f, (void *)Screen_GetLayer(self, 9), 0x19, 0xa, 9, (s32)(e.y - d.y), 0, 0);
     Pane_SetRoot(fn_1_10D1C(*(void **)(self + 0x32a4)), 0);
     ScrollBar_SetPos(*(void **)(self + 0x32a4), d.x, d.y);
@@ -721,8 +724,8 @@ extern "C" void MinorFielderMenu_BuildParts(u8 *self) {
     Math_ClearVec4(&f);
     VF04B0 g;
     Math_ClearVec4(&g);
-    Layout_LoadPoint(&f, 0x33, 0x40046584);
-    Layout_LoadPoint(&g, 0x33, 0x40046588);
+    Layout_LoadPoint(&f, FILE_env_order, 0x40046584);
+    Layout_LoadPoint(&g, FILE_env_order, 0x40046588);
     for (s32 i = 0; i < 9; i++) {
         void *p = PlayerRow_New(self + 0x3470, self, 0, 1);
         Pane_SetRoot(p, 0);
@@ -759,15 +762,15 @@ extern "C" void MinorFielderMenu_BuildParts(u8 *self) {
     VF04B0 l;
     Math_ClearVec4(&l);
     if (Input_IsWiiRemote(0) == 1) {
-        Layout_LoadPoint(&h, 0x33, 0x400465c0);
-        Layout_LoadPoint(&j, 0x33, 0x400465c4);
-        Layout_LoadPoint(&k, 0x33, 0x400465b0);
-        Layout_LoadPoint(&l, 0x33, 0x400465b4);
+        Layout_LoadPoint(&h, FILE_env_order, 0x400465c0);
+        Layout_LoadPoint(&j, FILE_env_order, 0x400465c4);
+        Layout_LoadPoint(&k, FILE_env_order, 0x400465b0);
+        Layout_LoadPoint(&l, FILE_env_order, 0x400465b4);
     } else {
-        Layout_LoadPoint(&h, 0x33, 0x400465b8);
-        Layout_LoadPoint(&j, 0x33, 0x400465bc);
-        Layout_LoadPoint(&k, 0x33, 0x400465a8);
-        Layout_LoadPoint(&l, 0x33, 0x400465ac);
+        Layout_LoadPoint(&h, FILE_env_order, 0x400465b8);
+        Layout_LoadPoint(&j, FILE_env_order, 0x400465bc);
+        Layout_LoadPoint(&k, FILE_env_order, 0x400465a8);
+        Layout_LoadPoint(&l, FILE_env_order, 0x400465ac);
     }
     Screen_AttachNode(self + 0x2e80, (void *)Screen_GetLayer(self, 0xa));
     Pane_SetRoot(self + 0x2e80, 0);
@@ -798,8 +801,8 @@ void MinorFielderMenu_BuildTopButtons(u8 *obj) {
     s32 i;
     Math_ClearVec4(&v[0]);
     Math_ClearVec4(&v[1]);
-    Layout_LoadPoint(&v[0], 0x33, 0x400465C8);
-    Layout_LoadPoint(&v[1], 0x33, 0x400465CC);
+    Layout_LoadPoint(&v[0], FILE_env_order, 0x400465C8);
+    Layout_LoadPoint(&v[1], FILE_env_order, 0x400465CC);
     IdsF0CEC ids = { { 0, 2 } };
     for (i = 0; i < 2; i++) {
         Screen_AttachNode(obj + 0x2B40 + i * 0x100, (void *)Screen_GetLayer(obj, 0xC));

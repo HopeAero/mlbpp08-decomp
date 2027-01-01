@@ -1,5 +1,6 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -566,14 +567,14 @@ void Pane_SetRoot(void *, s32);
 extern "C" void WeeklyAwardRow_Build(Self5C19B8 *self) {
     self->menu = Window_New();
     Pane_SetRoot(self->menu, 0);
-    Window_AddTextArray(self->menu, 0x93C, menuTexts_14FCB0, 2, 0, 0);
+    Window_AddTextArray(self->menu, FILE_season_player_stats, menuTexts_14FCB0, 2, 0, 0);
     Vec5C19B8 a;
     Vec5C19B8 b;
     Vec5C19B8 c;
     Vec5C19B8 d;
     Vec5C19B8 e;
     Vec5C19B8 f;
-    SeasonLayout_GetPicturePosition(&c, 0x93C, menuPlace_14FCB8);
+    SeasonLayout_GetPicturePosition(&c, FILE_season_player_stats, menuPlace_14FCB8);
     ((void (*)(void *, void *))Pane_SetPos)(self->menu, &c);
     for (s32 i = 0; i < 2; i++) {
         for (s32 j = 0; j < 2; j++) {
@@ -583,9 +584,9 @@ extern "C" void WeeklyAwardRow_Build(Self5C19B8 *self) {
             WeeklyAwardRow_SetTwoLines(self, 0);
         }
     }
-    SeasonLayout_GetPicturePosition(&a, 0x93C, line10Place);
-    SeasonLayout_GetPicturePosition(&b, 0x93C, line01Place);
-    SeasonLayout_GetPicturePosition(&d, 0x93C, line00Place);
+    SeasonLayout_GetPicturePosition(&a, FILE_season_player_stats, line10Place);
+    SeasonLayout_GetPicturePosition(&b, FILE_season_player_stats, line01Place);
+    SeasonLayout_GetPicturePosition(&d, FILE_season_player_stats, line00Place);
     ((void (*)(void *, void *))Pane_SetPos)(self->lines[0][0], &d);
     ((void (*)(void *, void *))Pane_SetPos)(self->lines[0][1], &b);
     ((void (*)(void *, void *))Pane_SetPos)(self->lines[1][0], &a);
@@ -598,7 +599,7 @@ extern "C" void WeeklyAwardRow_Build(Self5C19B8 *self) {
         NumberText_SetColor(o, 3);
         NumberText_SetValue(o, 0, 1, 0);
         if (numberPlaces_14FCD0[k] != 0) {
-            SeasonLayout_GetPicturePosition(&e, 0x93C, numberPlaces_14FCD0[k]);
+            SeasonLayout_GetPicturePosition(&e, FILE_season_player_stats, numberPlaces_14FCD0[k]);
             ((void (*)(void *, void *))Pane_SetPos)(o, &e);
         }
     }
@@ -607,7 +608,7 @@ extern "C" void WeeklyAwardRow_Build(Self5C19B8 *self) {
         self->faces[m] = o;
         Pane_SetRoot(o, 0);
         o->setVisible(0);
-        SeasonLayout_GetPicturePosition(&f, 0x93C, facePlaces_14FCF8[m]);
+        SeasonLayout_GetPicturePosition(&f, FILE_season_player_stats, facePlaces_14FCF8[m]);
         ((void (*)(void *, void *))Pane_SetPos)(o, &f);
     }
 }
@@ -649,17 +650,17 @@ extern "C" void WeeklyAwardRow_ShowWeek(u8 *self, s32 arg1) {
     (*(C5C1C04 **)(self + 0xe0))->v10(1);
     if (a >= 10) {
         f32 v[4] __attribute__((aligned(16)));
-        SeasonLayout_GetPicturePosition(v, 0x93c, widePlaces[2]);
+        SeasonLayout_GetPicturePosition(v, FILE_season_player_stats, widePlaces[2]);
         ((void (*)(void *, f32 *))Pane_SetPos)(((WeeklyAwardRow *)self)->unk100, v);
     }
     if (b >= 10) {
         f32 v[4] __attribute__((aligned(16)));
-        SeasonLayout_GetPicturePosition(v, 0x93c, widePlaces[4]);
+        SeasonLayout_GetPicturePosition(v, FILE_season_player_stats, widePlaces[4]);
         ((void (*)(void *, f32 *))Pane_SetPos)(((WeeklyAwardRow *)self)->unk108, v);
     }
     if (n >= 10) {
         f32 v[4] __attribute__((aligned(16)));
-        SeasonLayout_GetPicturePosition(v, 0x93c, widePlaces[0]);
+        SeasonLayout_GetPicturePosition(v, FILE_season_player_stats, widePlaces[0]);
         ((void (*)(void *, f32 *))Pane_SetPos)(((WeeklyAwardRow *)self)->unkF8, v);
     }
     p = self;
@@ -685,7 +686,7 @@ void WeekRange_Clear(void *arg0) {
 extern "C" void WeeklyAwardRow_SetTwoLines(void *arg0, int arg1) {
     ((WeeklyAwardRow *)arg0)->unk110 = 0.0f;
     static s32 tbl[2] = { oneLinePlace, twoLinesPlace };
-    ((WeeklyAwardRow *)arg0)->unk114 = SeasonLayout_GetMarkerHeight(0x93C, menuPlace_14FCB8, tbl[arg1]);
+    ((WeeklyAwardRow *)arg0)->unk114 = SeasonLayout_GetMarkerHeight(FILE_season_player_stats, menuPlace_14FCB8, tbl[arg1]);
 }
 #pragma cplusplus reset
 
@@ -745,12 +746,12 @@ extern "C" void WeekdayPicture_Build(u8 *arg0) {
 }
 
 extern "C" void WeekdayPicture_ShowDay(u8 *arg0, s32 arg1) {
-    Picture_Load(*(void **)(arg0 + 0xDC), 0x29, ((s32 **)gWeekdayPictures)[*(s32 *)(arg0 + 0xE0)][arg1]);
+    Picture_Load(*(void **)(arg0 + 0xDC), FILE_season_common, ((s32 **)gWeekdayPictures)[*(s32 *)(arg0 + 0xE0)][arg1]);
     (*(VCls5BC0 **)(arg0 + 0xDC))->vf10(1);
 }
 
 extern "C" s32 WeekdayPicture_GetFile(void) {
-    return 0x29;
+    return FILE_season_common;
 }
 
 #pragma cplusplus reset

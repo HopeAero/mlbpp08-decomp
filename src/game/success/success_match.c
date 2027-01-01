@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/success/types.h"
 #include "engine/sound/sound.h"
@@ -1022,10 +1023,10 @@ extern "C" void SuccessMatch_SetupRivals(void) {
     }
     switch (lbl_1_bss_BA58[0x2C48]) {
     case 1:
-        presets = ((Preset (*)[10])FileData_GetAddress(0xBE6, 0x400001F8))[lbl_1_bss_BA58[0x13F] - 0x49];
+        presets = ((Preset (*)[10])FileData_GetAddress(FILE_ScsEnemyData1, 0x400001F8))[lbl_1_bss_BA58[0x13F] - 0x49];
         break;
     case 2:
-        presets = ((Preset (*)[10])FileData_GetAddress(0xBE9, 0x400001F8))[lbl_1_bss_BA58[0x13F] - 0x44];
+        presets = ((Preset (*)[10])FileData_GetAddress(FILE_ScsEnemyData2, 0x400001F8))[lbl_1_bss_BA58[0x13F] - 0x44];
         if (SuccessEvent_IsFlagSet(0xC)) {
             presets += 10;
         }

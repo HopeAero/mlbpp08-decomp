@@ -1,5 +1,6 @@
 /* Functions from 0x001FFC70 to 0x00201500 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "engine/2d/picture.h"
 #include "engine/2d/pane.h"
 #include "game/success/success_ability_learn.h"
@@ -144,7 +145,7 @@ extern "C" void SuccessAbilityList_DrawOtherPage(void *arg0) {
     s32 i;
     f32 f;
     S *p = (S *)arg0;
-    pos = Layout_GetPlace(0x10BC, 0x400106CC);
+    pos = Layout_GetPlace(FILE_ScsPmPlayer, 0x400106CC);
     ((s32 (*)(s32, s32, s32, s32, s32))SuccessAbilityList_DrawPicture)((s32)((u8 *)p), (s32)(1), (s32)(0), (s32)(pos[0]), (s32)(pos[1]));
     SuccessAbilityList_ShowLayer((u8 *)p, 1);
     if (((G *)lbl_1_bss_BA58)->x2C4C != 0) {

@@ -82,17 +82,17 @@ extern s32 UpdateTask_OnMessage(void *, void *);
 extern void *UpdateTask_Destroy(void*, int);
 
 
-void *PictureGroup_ResolveData(s32 arg0, s32 arg1) {
+void *PictureGroup_ResolveData(s32 file, s32 offset) {
     M2C_UNK FileData_GetAddress();
     void *Picture_ResolveData(s32, u32);
     s32 off;
     u32 i;
-    void *p = (void *)FileData_GetAddress(arg0, arg1);
+    void *p = (void *)FileData_GetAddress(file, offset);
     if (p != NULL) {
-        M2C_FIELD(p, s32 *, 8) = FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 8));
-        M2C_FIELD(p, s32 *, 0x10) = FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 0x10));
+        M2C_FIELD(p, s32 *, 8) = FileData_GetAddress(file, M2C_FIELD(p, s32 *, 8));
+        M2C_FIELD(p, s32 *, 0x10) = FileData_GetAddress(file, M2C_FIELD(p, s32 *, 0x10));
         for (i = 0, off = 0; i < M2C_FIELD(p, u8 *, 0xC); i++, off += 4) {
-            *(s32 *)(M2C_FIELD(p, s32 *, 0x10) + off) = (s32)Picture_ResolveData(arg0, (s32)(*(s32 *)(M2C_FIELD(p, s32 *, 0x10) + off)));
+            *(s32 *)(M2C_FIELD(p, s32 *, 0x10) + off) = (s32)Picture_ResolveData(file, (s32)(*(s32 *)(M2C_FIELD(p, s32 *, 0x10) + off)));
         }
     }
     return p;
@@ -105,10 +105,10 @@ void Layout_GetFileAddress(void) {
 const s32 lbl_8031BC18[1] = { 0 };
 
 
-s32 Layout_LoadPoint(f32 *arg0, s32 arg1, s32 arg2) {
+s32 Layout_LoadPoint(f32 *arg0, s32 file, s32 offset) {
     M2C_UNK FileData_GetAddress();
     s32 ret;
-    s16 *p = (s16 *)FileData_GetAddress(arg1, arg2);
+    s16 *p = (s16 *)FileData_GetAddress(file, offset);
     if (arg0 != NULL && p != NULL) {
         ret = 1;
         arg0[0] = p[0];
@@ -173,9 +173,9 @@ static inline void Clear_80020E5C(Unk80021040 *arg0) {
     }
 }
 #pragma use_lmw_stmw on
-extern "C" s32 PictureGroup_Load(Unk80021040 *arg0, s32 arg1, u32 arg2) {
+extern "C" s32 PictureGroup_Load(Unk80021040 *arg0, s32 file, u32 offset) {
     s32 PictureGroup_Build(Unk80021040 *);
-    u8 *obj = (u8 *)PictureGroup_ResolveData(arg1, arg2);
+    u8 *obj = (u8 *)PictureGroup_ResolveData(file, offset);
     arg0->data = obj;
     if (obj != 0) {
         return PictureGroup_Build(arg0);
@@ -191,12 +191,12 @@ void PictureGroup_SetParent(void *arg0, void *arg1_) {
     M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
 }
 
-s32 PictureGroup_FindPicture(Unk80021040 *arg0, s32 arg1, s32 arg2) {
+s32 PictureGroup_FindPicture(Unk80021040 *arg0, s32 file, s32 offset) {
     void *Picture_ResolveData(s32, u32);
     u32 Picture_GetData(s32);
     u32 i;
     s32 off;
-    u32 id = (s32)Picture_ResolveData(arg1, (s32)arg2);
+    u32 id = (s32)Picture_ResolveData(file, (s32)offset);
     for (i = 0, off = 0; i < arg0->data[0xC]; off += 0xC0, i++) {
         u32 cur = Picture_GetData(*(s32 *)(arg0->elements + off));
         if (cur == id) {
@@ -260,10 +260,10 @@ s32 PictureGroup_SetY(Unk80021040 *arg0, s32 arg1, f32 arg2) {
 }
 
 #pragma dont_inline on
-void PictureGroup_SetPosXYByData(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1) {
+void PictureGroup_SetPosXYByData(s32 arg0, s32 file, s32 offset, f32 farg0, f32 farg1) {
     void *Picture_ResolveData(s32, u32);
     s32 PictureGroup_SetPosXY(Unk80021040 *, s32, f32, f32);
-    PictureGroup_SetPosXY((Unk80021040 *)arg0, (s32)Picture_ResolveData(arg1, (s32)arg2), farg0, farg1);
+    PictureGroup_SetPosXY((Unk80021040 *)arg0, (s32)Picture_ResolveData(file, (s32)offset), farg0, farg1);
 }
 #pragma dont_inline reset
 
@@ -578,19 +578,19 @@ void PaletteAnim_New(void *arg0_) {
 }
 
 #pragma use_lmw_stmw on
-void PaletteAnim_Load(u8 *arg0, s32 arg1, void *arg2) {
+void PaletteAnim_Load(u8 *arg0, s32 file, void *offset) {
     extern M2C_UNK FileData_GetAddress();
     extern void *FileData_LoadPalette(s32, s32);
-    u8 *obj = (u8 *)FileData_GetAddress(arg1, arg2);
+    u8 *obj = (u8 *)FileData_GetAddress(file, offset);
     u32 i;
     s32 off;
     if (obj != NULL) {
-        *(s32 *)(obj + 0xC) = FileData_GetAddress(arg1, *(s32 *)(obj + 0xC));
-        *(s32 *)(obj + 0x10) = FileData_GetAddress(arg1, *(s32 *)(obj + 0x10));
+        *(s32 *)(obj + 0xC) = FileData_GetAddress(file, *(s32 *)(obj + 0xC));
+        *(s32 *)(obj + 0x10) = FileData_GetAddress(file, *(s32 *)(obj + 0x10));
         i = 0;
         off = 0;
         for (; i < obj[0xB]; i++) {
-            *(s32 *)(*(u8 **)(obj + 0x10) + off) = (s32)FileData_LoadPalette(arg1, *(s32 *)(*(u8 **)(obj + 0x10) + off));
+            *(s32 *)(*(u8 **)(obj + 0x10) + off) = (s32)FileData_LoadPalette(file, *(s32 *)(*(u8 **)(obj + 0x10) + off));
             off += 4;
         }
     }

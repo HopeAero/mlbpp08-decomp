@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -1135,7 +1136,7 @@ extern "C" void YearStatsMenu_Build(YearStatsMenu *self) {
     SeasonScreen_Build(self);
     self->userTeam = Season_GetUserTeam();
     self->userLeague = (void *)Season_GetUserLeague();
-    Screen_AddTitle(self, 0x6A7, title565F8C);
+    Screen_AddTitle(self, FILE_season_team_stats, title565F8C);
     ListCursor_SetOrientation((u8 *)self + 0x2D64, 0);
     fn_1_8216C((u8 *)self + 0x2D64, 1);
     ListCursor_SetColumns((u8 *)self + 0x2D64, 5);
@@ -1288,7 +1289,7 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-const s32 lbl_1_rodata_39D08[2] = { 1703, 0 };
+const s32 lbl_1_rodata_39D08[2] = { FILE_season_team_stats, 0 };
 const f32 lbl_1_rodata_39D10[1] = { 0.0f };
 const f32 lbl_1_rodata_39D14[1] = { 1.0f };
 extern "C" void YearStatsMenu_UpdateYearPageSlide(YearStatsMenu *);
@@ -1353,12 +1354,12 @@ void YearStatsMenu_RefreshYearDetails(void * self_) {
         if (*(s32 *)(self + 0x2dd8) == 1) {
             (*(O566E38 **)(self + 0x2e9c))->v10(1);
             (*(O566E38 **)(self + 0x2ea0))->v10(0);
-            Picture_Load(*(void **)(self + 0x3044), 0x6a7, hitTitle565F8C[*(s32 *)(self + 0x2ba4)]);
+            Picture_Load(*(void **)(self + 0x3044), FILE_season_team_stats, hitTitle565F8C[*(s32 *)(self + 0x2ba4)]);
             YearStatsMenu_FillBatting((Screen_565F8C *)self);
         } else {
             (*(O566E38 **)(self + 0x2e9c))->v10(0);
             (*(O566E38 **)(self + 0x2ea0))->v10(1);
-            Picture_Load(*(void **)(self + 0x3048), 0x6a7, pitchTitle565F8C[*(s32 *)(self + 0x2ba4)]);
+            Picture_Load(*(void **)(self + 0x3048), FILE_season_team_stats, pitchTitle565F8C[*(s32 *)(self + 0x2ba4)]);
             YearStatsMenu_FillPitching((Screen_565F8C *)self);
         }
         break;
@@ -1469,10 +1470,10 @@ extern "C" s32 YearStatsMenu_ShowTeams(Screen_565F8C *self) {
         return 0;
     }
     if (hit > 21) hit = 21;
-    Picture_Load(self->hitTeam, 0x6A7, hitTeams565F8C[(u32)(hit - 1)]);
-    Picture_Load(self->pitchTeam, 0x6A7, pitchTeams565F8C[(u32)(hit - 1)]);
-    Picture_Load(self->hitOther, 0x6A7, hitTeams565F8C[(u32)(other - 1)]);
-    Picture_Load(self->pitchOther, 0x6A7, pitchTeams565F8C[(u32)(other - 1)]);
+    Picture_Load(self->hitTeam, FILE_season_team_stats, hitTeams565F8C[(u32)(hit - 1)]);
+    Picture_Load(self->pitchTeam, FILE_season_team_stats, pitchTeams565F8C[(u32)(hit - 1)]);
+    Picture_Load(self->hitOther, FILE_season_team_stats, hitTeams565F8C[(u32)(other - 1)]);
+    Picture_Load(self->pitchOther, FILE_season_team_stats, pitchTeams565F8C[(u32)(other - 1)]);
     self->hitLabel->show(1);
     self->pitchLabel->show(1);
     self->hitTeam->show(1);
@@ -1499,8 +1500,8 @@ extern "C" s32 YearStatsMenu_ShowTeams(Screen_565F8C *self) {
         self->pitchBack->show(1);
         self->hitSeries->show(1);
         self->pitchSeries->show(1);
-        Picture_Load(self->hitSeries, 0x6A7, hitSeries565F8C[kind]);
-        Picture_Load(self->pitchSeries, 0x6A7, hitSeries565F8C[kind]);
+        Picture_Load(self->hitSeries, FILE_season_team_stats, hitSeries565F8C[kind]);
+        Picture_Load(self->pitchSeries, FILE_season_team_stats, hitSeries565F8C[kind]);
     } else {
         self->hitBack->show(0);
         self->pitchBack->show(0);
@@ -1664,52 +1665,54 @@ void *Text_GetSeasonText(s32, s32);
 extern "C" void YearStatsMenu_BuildYearPicker(Screen_565F8C *self) {
     self->frame = (Part_565F8C *)Window_New((void *)Screen_GetLayer(self, 11));
     Pane_SetRoot(self->frame, 0);
-    Window_AddPanelByPair(self->frame, 0x6A7, frames565F8C[0][0], 0, 0);
-    Window_AddPanelByPair(self->frame, 0x6A7, frames565F8C[0][1], 1, 0);
-    Pane_SetPos(self->frame, &SeasonLayout_GetPicturePosition(0x6A7, framePlace565F8C));
+    Window_AddPanelByPair(self->frame, FILE_season_team_stats, frames565F8C[0][0], 0, 0);
+    Window_AddPanelByPair(self->frame, FILE_season_team_stats, frames565F8C[0][1], 1, 0);
+    Pane_SetPos(self->frame, &SeasonLayout_GetPicturePosition(FILE_season_team_stats, framePlace565F8C));
     Place_565F8C place;
     for (s32 i = 0; i < 10; i++) {
-        place = SeasonLayout_GetColumnFirstCellPosition(0x6A7, iconPlaces565F8C, i, 5);
-        self->icons[i] = (Part_565F8C *)Picture_AddFromFileAt(self->frame, 0x6A7, (void *)iconText565F8C, place.x, place.y);
+        place = SeasonLayout_GetColumnFirstCellPosition(FILE_season_team_stats, iconPlaces565F8C, i, 5);
+        self->icons[i] = (Part_565F8C *)Picture_AddFromFileAt(self->frame, FILE_season_team_stats,
+            (void *)iconText565F8C, place.x, place.y);
         Pane_SetRoot(self->icons[i], 0);
-        place = SeasonLayout_GetColumnFirstCellPosition(0x6A7, noPlaces565F8C, i, 5);
-        self->numbers[i] = (Part_565F8C *)Picture_AddFromFileAt(self->frame, 0x6A7, (void *)noText565F8C[i], place.x, place.y);
+        place = SeasonLayout_GetColumnFirstCellPosition(FILE_season_team_stats, noPlaces565F8C, i, 5);
+        self->numbers[i] = (Part_565F8C *)Picture_AddFromFileAt(self->frame, FILE_season_team_stats,
+            (void *)noText565F8C[i], place.x, place.y);
         Pane_SetRoot(self->numbers[i], 0);
-        self->cursorPlaces[i] = SeasonLayout_GetColumnFirstCellPosition(0x6A7, cursorPlaces565F8C, i, 5);
+        self->cursorPlaces[i] = SeasonLayout_GetColumnFirstCellPosition(FILE_season_team_stats, cursorPlaces565F8C, i, 5);
     }
     self->cursor = (Part_565F8C *)CursorFrame_New(self->frame, 0);
     Pane_SetRoot(self->cursor, 0);
-    CursorFrame_SetSizeVector(self->cursor, SeasonLayout_GetPictureSpanByPair(0x6A7, cursorFrame565F8C));
+    CursorFrame_SetSizeVector(self->cursor, SeasonLayout_GetPictureSpanByPair(FILE_season_team_stats, cursorFrame565F8C));
     CursorFrame_SetKind(self->cursor, 0);
     for (s32 i = 0; i < 2; i++) {
-        self->seriesPlaces[i] = SeasonLayout_GetPicturePosition(0x6A7, seriesPlaces565F8C[i]);
-        self->teamPlaces[i][0] = SeasonLayout_GetPicturePosition(0x6A7, hitTeamPlaces565F8C[i]);
-        self->teamPlaces[i][1] = SeasonLayout_GetPicturePosition(0x6A7, pitchTeamPlaces565F8C[i]);
+        self->seriesPlaces[i] = SeasonLayout_GetPicturePosition(FILE_season_team_stats, seriesPlaces565F8C[i]);
+        self->teamPlaces[i][0] = SeasonLayout_GetPicturePosition(FILE_season_team_stats, hitTeamPlaces565F8C[i]);
+        self->teamPlaces[i][1] = SeasonLayout_GetPicturePosition(FILE_season_team_stats, pitchTeamPlaces565F8C[i]);
     }
-    self->pagePlace = SeasonLayout_GetPicturePosition(0x6A7, pagePlace565F8C);
+    self->pagePlace = SeasonLayout_GetPicturePosition(FILE_season_team_stats, pagePlace565F8C);
     self->hitPage = (Part_565F8C *)Window_New((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->hitPage, 0);
-    Window_AddPanelByPair(self->hitPage, 0x6A7, frames565F8C[1][0], 0, 3);
-    Window_AddPanelByPair(self->hitPage, 0x6A7, frames565F8C[1][1], 1, 0);
+    Window_AddPanelByPair(self->hitPage, FILE_season_team_stats, frames565F8C[1][0], 0, 3);
+    Window_AddPanelByPair(self->hitPage, FILE_season_team_stats, frames565F8C[1][1], 1, 0);
     for (s32 i = 0; hitHead565F8C[i] != 0; i++) {
-        Window_AddText(self->hitPage, 0x6A7, hitHead565F8C[i], 0, 0);
+        Window_AddText(self->hitPage, FILE_season_team_stats, hitHead565F8C[i], 0, 0);
     }
     Pane_SetPos(self->hitPage, &self->pagePlace);
     self->hitPage->show(0);
-    self->hitTitle = (Part_565F8C *)Picture_AddFromFile(self->hitPage, 0x6A7, hitTitle565F8C[0], 0x40052F60);
+    self->hitTitle = (Part_565F8C *)Picture_AddFromFile(self->hitPage, FILE_season_team_stats, hitTitle565F8C[0], 0x40052F60);
     Picture_SetAutoPos(self->hitTitle, 0);
-    self->hitLabel = (Part_565F8C *)Picture_AddFromFile(self->hitPage, 0x6A7, hitLabel565F8C, 0);
-    self->hitTeam = (Part_565F8C *)Picture_AddFromFile(self->hitPage, 0x6A7, hitTeams565F8C[0], 0);
-    self->hitOther = (Part_565F8C *)Picture_AddFromFile(self->hitPage, 0x6A7, hitTeams565F8C[0], 0);
-    self->hitBack = (Part_565F8C *)Picture_AddFromFile(self->hitPage, 0x6A7, hitSeries565F8C[0], seriesBack565F8C[0]);
+    self->hitLabel = (Part_565F8C *)Picture_AddFromFile(self->hitPage, FILE_season_team_stats, hitLabel565F8C, 0);
+    self->hitTeam = (Part_565F8C *)Picture_AddFromFile(self->hitPage, FILE_season_team_stats, hitTeams565F8C[0], 0);
+    self->hitOther = (Part_565F8C *)Picture_AddFromFile(self->hitPage, FILE_season_team_stats, hitTeams565F8C[0], 0);
+    self->hitBack = (Part_565F8C *)Picture_AddFromFile(self->hitPage, FILE_season_team_stats, hitSeries565F8C[0], seriesBack565F8C[0]);
     self->hitBack->show(0);
-    self->hitSeries = (Part_565F8C *)Picture_AddFromFile(self->hitPage, 0x6A7, hitSeries565F8C[1], seriesBack565F8C[1]);
+    self->hitSeries = (Part_565F8C *)Picture_AddFromFile(self->hitPage, FILE_season_team_stats, hitSeries565F8C[1], seriesBack565F8C[1]);
     Picture_SetAutoPos(self->hitSeries, 0);
     self->hitSeries->show(0);
     for (s32 i = 0; i < 8; i++) {
-        Place_565F8C last = SeasonLayout_GetPicturePosition(0x6A7, hitCells565F8C[6]);
+        Place_565F8C last = SeasonLayout_GetPicturePosition(FILE_season_team_stats, hitCells565F8C[6]);
         for (s32 j = 0; j < 6; j++) {
-            Place_565F8C cell = SeasonLayout_GetPicturePosition(0x6A7, hitCells565F8C[j]);
+            Place_565F8C cell = SeasonLayout_GetPicturePosition(FILE_season_team_stats, hitCells565F8C[j]);
             cell.y += i * (last.y - cell.y);
             self->hitCells[i][j] = (Part_565F8C *)NumberText_Create(self->hitPage, 2, 0x10);
             Pane_SetRoot(self->hitCells[i][j], 0);
@@ -1720,29 +1723,31 @@ extern "C" void YearStatsMenu_BuildYearPicker(Screen_565F8C *self) {
     }
     self->hitTabs = (Part_565F8C *)SeasonHelpArrows_New(self->hitPage);
     Pane_SetRoot(self->hitTabs, 0);
-    PageArrows_MoveIconsToLayout(self->hitTabs, 0x6A7, hitArrows565F8C);
-    SeasonHelpArrows_SetButtonPositions(self->hitTabs, 0x6A7, hitTexts565F8C);
+    PageArrows_MoveIconsToLayout(self->hitTabs, FILE_season_team_stats, hitArrows565F8C);
+    SeasonHelpArrows_SetButtonPositions(self->hitTabs, FILE_season_team_stats, hitTexts565F8C);
     self->pitchPage = (Part_565F8C *)Window_New((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->pitchPage, 0);
-    Window_AddPanelByPair(self->pitchPage, 0x6A7, frames565F8C[2][0], 0, 2);
-    Window_AddPanelByPair(self->pitchPage, 0x6A7, frames565F8C[2][1], 1, 0);
+    Window_AddPanelByPair(self->pitchPage, FILE_season_team_stats, frames565F8C[2][0], 0, 2);
+    Window_AddPanelByPair(self->pitchPage, FILE_season_team_stats, frames565F8C[2][1], 1, 0);
     for (s32 i = 0; pitchHead565F8C[i] != 0; i++) {
-        Window_AddText(self->pitchPage, 0x6A7, pitchHead565F8C[i], 0, 0);
+        Window_AddText(self->pitchPage, FILE_season_team_stats, pitchHead565F8C[i], 0, 0);
     }
     Pane_SetPos(self->pitchPage, &self->pagePlace);
     self->pitchPage->show(0);
-    self->pitchTitle = (Part_565F8C *)Picture_AddFromFile(self->pitchPage, 0x6A7, pitchTitle565F8C[0], 0x40010AA0);
+    self->pitchTitle = (Part_565F8C *)Picture_AddFromFile(self->pitchPage, FILE_season_team_stats, pitchTitle565F8C[0], 0x40010AA0);
     Picture_SetAutoPos(self->pitchTitle, 0);
-    self->pitchLabel = (Part_565F8C *)Picture_AddFromFile(self->pitchPage, 0x6A7, pitchLabel565F8C, 0);
-    self->pitchTeam = (Part_565F8C *)Picture_AddFromFile(self->pitchPage, 0x6A7, pitchTeams565F8C[0], 0);
-    self->pitchOther = (Part_565F8C *)Picture_AddFromFile(self->pitchPage, 0x6A7, pitchTeams565F8C[0], 0);
-    self->pitchBack = (Part_565F8C *)Picture_AddFromFile(self->pitchPage, 0x6A7, pitchSeries565F8C[0], seriesBack565F8C[0]);
-    self->pitchSeries = (Part_565F8C *)Picture_AddFromFile(self->pitchPage, 0x6A7, pitchSeries565F8C[1], seriesBack565F8C[1]);
+    self->pitchLabel = (Part_565F8C *)Picture_AddFromFile(self->pitchPage, FILE_season_team_stats, pitchLabel565F8C, 0);
+    self->pitchTeam = (Part_565F8C *)Picture_AddFromFile(self->pitchPage, FILE_season_team_stats, pitchTeams565F8C[0], 0);
+    self->pitchOther = (Part_565F8C *)Picture_AddFromFile(self->pitchPage, FILE_season_team_stats, pitchTeams565F8C[0], 0);
+    self->pitchBack = (Part_565F8C *)Picture_AddFromFile(self->pitchPage, FILE_season_team_stats, pitchSeries565F8C[0],
+        seriesBack565F8C[0]);
+    self->pitchSeries = (Part_565F8C *)Picture_AddFromFile(self->pitchPage, FILE_season_team_stats,
+        pitchSeries565F8C[1], seriesBack565F8C[1]);
     Picture_SetAutoPos(self->pitchSeries, 0);
     for (s32 i = 0; i < 8; i++) {
-        Place_565F8C last = SeasonLayout_GetPicturePosition(0x6A7, pitchCells565F8C[4]);
+        Place_565F8C last = SeasonLayout_GetPicturePosition(FILE_season_team_stats, pitchCells565F8C[4]);
         for (s32 j = 0; j < 4; j++) {
-            Place_565F8C cell = SeasonLayout_GetPicturePosition(0x6A7, pitchCells565F8C[j]);
+            Place_565F8C cell = SeasonLayout_GetPicturePosition(FILE_season_team_stats, pitchCells565F8C[j]);
             cell.y += i * (last.y - cell.y);
             self->pitchCells[i][j] = (Part_565F8C *)NumberText_Create(self->pitchPage, 2, 0x10);
             Pane_SetRoot(self->pitchCells[i][j], 0);
@@ -1753,15 +1758,15 @@ extern "C" void YearStatsMenu_BuildYearPicker(Screen_565F8C *self) {
     }
     self->pitchTabs = (Part_565F8C *)SeasonHelpArrows_New(self->pitchPage);
     Pane_SetRoot(self->pitchTabs, 0);
-    PageArrows_MoveIconsToLayout(self->pitchTabs, 0x6A7, pitchArrows565F8C);
-    SeasonHelpArrows_SetButtonPositions(self->pitchTabs, 0x6A7, pitchTexts565F8C);
+    PageArrows_MoveIconsToLayout(self->pitchTabs, FILE_season_team_stats, pitchArrows565F8C);
+    SeasonHelpArrows_SetButtonPositions(self->pitchTabs, FILE_season_team_stats, pitchTexts565F8C);
     self->face = (Part_565F8C *)SeasonTeamCell_New((void *)Screen_GetLayer(self, 12), 2, 1);
     Pane_SetRoot(self->face, 0);
-    SeasonTeamCell_PlaceAt(self->face, &SeasonLayout_GetPicturePosition(0x6A7, facePlace565F8C));
+    SeasonTeamCell_PlaceAt(self->face, &SeasonLayout_GetPicturePosition(FILE_season_team_stats, facePlace565F8C));
     SeasonTeamCell_SetTeam(self->face, (s32)self->player, 2, 0);
     self->help = (Part_565F8C *)SeasonMessagePanel_New(self, (void *)Screen_GetLayer(self, 12));
     Pane_SetRoot(self->help, 0);
-    Pane_SetPos(self->help, &SeasonLayout_GetPicturePosition(0x6A7, helpPlace565F8C));
+    Pane_SetPos(self->help, &SeasonLayout_GetPicturePosition(FILE_season_team_stats, helpPlace565F8C));
     SeasonMessagePanel_SetCharacter(self->help, 3);
     SeasonMessagePanel_SetMessageText(self->help, Text_GetSeasonText(0x22, 0));
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -1428,26 +1429,29 @@ extern "C" void SeasonDivisionPanel_Build(S67BFFC *self) {
     WindowHolder_Set(&self->e0, ((void *(*)(void *))Window_New)(self));
     Window_SetImmediateDraw(WindowHolder_Access(&self->e0), 0);
     Pane_SetRoot(WindowHolder_Access(&self->e0), 0);
-    Window_AddTextAtXY(WindowHolder_Access(&self->e0), 0xF8B, headMsg_67BFFC, 0, self->dc);
+    Window_AddTextAtXY(WindowHolder_Access(&self->e0), FILE_season_ending, headMsg_67BFFC, 0, self->dc);
     Window_FlushBatch(WindowHolder_Access(&self->e0));
     void *x;
     PictureHolder_Init(&x, 0);
-    PictureHolder_Set(&x, Picture_AddFromFile(self, 0xF8B, headIcon_67BFFC, 0));
+    PictureHolder_Set(&x, Picture_AddFromFile(self, FILE_season_ending, headIcon_67BFFC, 0));
     self->dc = (f32)self->dc + Math_GetRectHeight(((VObj655F5C *)PictureHolder_Access(&x))->vf38());
     s32 i;
     for (i = 0; i < 7; i++) {
         ((void (*)(void *, void *))TeamNameHolder_Set)(&self->m100[i], ((void *(*)(void *, s32, s32))TeamName_Create)(self, 1, 1));
         Pane_SetRoot(((void *(*)(void *))TeamNameHolder_Access)(&self->m100[i]), 0);
         ((O67BFFC *)((void *(*)(void *))TeamNameHolder_Access)(&self->m100[i]))->v10(0);
-        Pane_SetPos(((void *(*)(void *))TeamNameHolder_Access)(&self->m100[i]), &((Pos67BFFC)SeasonLayout_GetPicturePosition)(0xF8B, cardPos_67BFFC[0]));
+        Pane_SetPos(((void *(*)(void *))TeamNameHolder_Access)(&self->m100[i]),
+            &((Pos67BFFC)SeasonLayout_GetPicturePosition)(FILE_season_ending, cardPos_67BFFC[0]));
         ((void (*)(void *, void *))SeasonTeamCellHolder_Set)(&self->e4[i], ((void *(*)(void *, s32, s32))SeasonTeamCell_New)(self, 0, 0));
         Pane_SetRoot(((void *(*)(void *))SeasonTeamCellHolder_Access)(&self->e4[i]), 0);
         ((O67BFFC *)((void *(*)(void *))SeasonTeamCellHolder_Access)(&self->e4[i]))->v10(0);
-        Pane_SetPos(((void *(*)(void *))SeasonTeamCellHolder_Access)(&self->e4[i]), &((Pos67BFFC)SeasonLayout_GetPicturePosition)(0xF8B, cardPos_67BFFC[1]));
+        Pane_SetPos(((void *(*)(void *))SeasonTeamCellHolder_Access)(&self->e4[i]),
+            &((Pos67BFFC)SeasonLayout_GetPicturePosition)(FILE_season_ending, cardPos_67BFFC[1]));
         ((void (*)(void *, void *))PlaceNumberHolder_Set)(&self->m11c[i], ((void *(*)(void *))RankNumber_New)(self));
         Pane_SetRoot(((void *(*)(void *))PlaceNumberHolder_Access)(&self->m11c[i]), 0);
         ((O67BFFC *)((void *(*)(void *))PlaceNumberHolder_Access)(&self->m11c[i]))->v10(0);
-        Pane_SetPos(((void *(*)(void *))PlaceNumberHolder_Access)(&self->m11c[i]), &((Pos67BFFC)SeasonLayout_GetPicturePosition)(0xF8B, iconPos_67BFFC[3]));
+        Pane_SetPos(((void *(*)(void *))PlaceNumberHolder_Access)(&self->m11c[i]),
+            &((Pos67BFFC)SeasonLayout_GetPicturePosition)(FILE_season_ending, iconPos_67BFFC[3]));
         s32 j;
         for (j = 0; j < 3; j++) {
             ((void (*)(void *, void *))NumberTextHolder_Set)(&self->m138[i][j], ((void *(*)(void *, s32, s32))NumberText_Create)(self, 0, 0x10));
@@ -1455,7 +1459,8 @@ extern "C" void SeasonDivisionPanel_Build(S67BFFC *self) {
             ((O67BFFC *)NumberTextHolder_Access(&self->m138[i][j]))->v10(0);
             ((void (*)(void *, s32))NumberText_SetAlign)(NumberTextHolder_Access(&self->m138[i][j]), 1);
             ((void (*)(void *, s32))NumberText_SetColor)(NumberTextHolder_Access(&self->m138[i][j]), 3);
-            Pane_SetPos(NumberTextHolder_Access(&self->m138[i][j]), &((Pos67BFFC)SeasonLayout_GetPicturePosition)(0xF8B, iconPos_67BFFC[j]));
+            Pane_SetPos(NumberTextHolder_Access(&self->m138[i][j]),
+                &((Pos67BFFC)SeasonLayout_GetPicturePosition)(FILE_season_ending, iconPos_67BFFC[j]));
         }
         WindowHolder_Set(&self->m18c[i], ((void *(*)(void *))Window_New)(self));
         Pane_SetRoot(WindowHolder_Access(&self->m18c[i]), 0);
@@ -1507,9 +1512,9 @@ void SeasonDivisionPanel_FillDivisionStandings(void * self_, s32 a, s32 b) {
         ((void (*)(void *, u16, s32))NumberText_SetPercentage)(NumberTextHolder_Access(&self->m138[i][2]), x, 0);
         ((O67C390 *)WindowHolder_Access(&self->m18c[i]))->v10(1);
         Window_SetImmediateDraw(WindowHolder_Access(&self->m18c[i]), 0);
-        Window_AddTextAtXY(WindowHolder_Access(&self->m18c[i]), 0xF8B, (*(s32 *)&lbl_1_data_15D820), 0, self->dc);
+        Window_AddTextAtXY(WindowHolder_Access(&self->m18c[i]), FILE_season_ending, (*(s32 *)&lbl_1_data_15D820), 0, self->dc);
         Window_FlushBatch(WindowHolder_Access(&self->m18c[i]));
-        SeasonLayout_GetIntegerBounds(v8, 0xF8B, lbl_1_data_15D828[0], lbl_1_data_15D828[1]);
+        SeasonLayout_GetIntegerBounds(v8, FILE_season_ending, lbl_1_data_15D828[0], lbl_1_data_15D828[1]);
         self->dc += Rect_GetHeight(v8);
     }
 }
@@ -1605,7 +1610,7 @@ void fn_1_67C91C(void) {
 }
 
 __declspec(section ".rodata") static s32 lbl_1_rodata_40D58[6] = {
-    1643, 0x40006dd8, 0x40025628, 0x400265f8, 198, 0x40000020
+    FILE_season_event, 0x40006dd8, 0x40025628, 0x400265f8, 198, 0x40000020
 };
 /* Returns the table used to resolve season notice codes. */
 u8 *SeasonNotice_GetNoticeDefinitionTable(void) {
@@ -1862,7 +1867,7 @@ void DayAdvanceFade_Build(u8 *arg0) {
     ((void (*)(void *))InsertPanel_GetParent)(arg0);
     WindowHolder_Set(arg0 + 0x180, Window_New());
     Pane_SetRoot(WindowHolder_Access(arg0 + 0x180), 0);
-    Window_AddText(WindowHolder_Access(arg0 + 0x180), 0xDAD, ((u32 *)&s)[((DayAdvanceFade *)arg0)->unk184], 0, 0);
+    Window_AddText(WindowHolder_Access(arg0 + 0x180), FILE_season_game_finish, ((u32 *)&s)[((DayAdvanceFade *)arg0)->unk184], 0, 0);
     p = Memory_New(0x58);
     if (p != 0) {
         p = Fader_Create(p);
@@ -1894,7 +1899,7 @@ void DayAdvanceFade_FinishFadeStep(u8 *arg0) {
     }
 }
 #pragma pop
-__declspec(section ".rodata") static Unk2B200 lbl_1_rodata_40D78 = { 3501, 0 };
+__declspec(section ".rodata") static Unk2B200 lbl_1_rodata_40D78 = { FILE_season_game_finish, 0 };
 void DayAdvanceFade_RequestFiles(void *arg0) {
     Unk2B200 s = lbl_1_rodata_40D78;
     InsertPanel_LoadFiles(arg0, &s);

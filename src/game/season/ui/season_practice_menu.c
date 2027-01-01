@@ -1,5 +1,6 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -519,23 +520,23 @@ extern "C" void SeasonPracticeMenu_Build(u8 *self) {
     SeasonPracticeKindGrid_Build(self);
     ((SeasonPracticeMenu *)self)->seasonPracticeIconSlide = SeasonPracticeIconSlide_New();
     {
-        SeasonLayout_GetPicturePosition(&v1, 0x13A, firstBox6BCF14);
+        SeasonLayout_GetPicturePosition(&v1, FILE_season_practice, firstBox6BCF14);
         Math_CopyVec4_F118(self + 0x320, (f32 *)&v1);
     }
     {
-        SeasonLayout_GetPicturePosition(&v2, 0x13A, secondBox6BCF14);
+        SeasonLayout_GetPicturePosition(&v2, FILE_season_practice, secondBox6BCF14);
         Math_CopyVec4_F118(self + 0x330, (f32 *)&v2);
     }
     {
-        SeasonLayout_GetPictureSpan(&v3, 0x13A, firstBox6BCF14, nextColumn6BCF14);
+        SeasonLayout_GetPictureSpan(&v3, FILE_season_practice, firstBox6BCF14, nextColumn6BCF14);
         F6BCF14(0x340) = v3.x;
     }
     {
-        SeasonLayout_GetPictureSpan(&v4, 0x13A, firstBox6BCF14, nextLine6BCF14);
+        SeasonLayout_GetPictureSpan(&v4, FILE_season_practice, firstBox6BCF14, nextLine6BCF14);
         F6BCF14(0x344) = v4.y;
     }
     {
-        SeasonLayout_GetPictureSpan(&v5, 0x13A, firstBox6BCF14, nextRow6BCF14);
+        SeasonLayout_GetPictureSpan(&v5, FILE_season_practice, firstBox6BCF14, nextRow6BCF14);
         F6BCF14(0x350) = v5.x;
         F6BCF14(0x354) = F6BCF14(0x344);
     }
@@ -559,7 +560,7 @@ extern "C" void SeasonPracticeMenu_Build(u8 *self) {
     }
     {
         f32 w;
-        SeasonLayout_GetPictureSpan(&v6, 0x13A, firstBox6BCF14, titleShift6BCF14);
+        SeasonLayout_GetPictureSpan(&v6, FILE_season_practice, firstBox6BCF14, titleShift6BCF14);
         w = v6.x;
         F6BCF14(0x3D4) = w;
         F6BCF14(0x2B0) -= w;

@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/scene/node.h"
@@ -1359,7 +1360,7 @@ extern "C" void CalendarEventRow_Build(u8 *arg0) {
         NumberTextHolder_Set(p, NumberText_Create(arg0, 0, 0x10));
         Pane_SetRoot(NumberTextHolder_Access(p), 0);
         NumberText_SetAlign(NumberTextHolder_Access(p), 1);
-        SeasonLayout_GetPicturePosition(pos, 0x6A0, *picture);
+        SeasonLayout_GetPicturePosition(pos, FILE_season_schedule, *picture);
         Pane_SetPos(NumberTextHolder_Access(p), pos);
         ((VObj625740 *)NumberTextHolder_Access(p))->vf10(0);
     }
@@ -1367,7 +1368,7 @@ extern "C" void CalendarEventRow_Build(u8 *arg0) {
     Pane_SetRoot(MonthIconHolder_Access(arg0 + 0xFC), 0);
     {
         f32 pos[4] __attribute__((aligned(16)));
-        SeasonLayout_GetPicturePosition(pos, 0x6A0, lbl_1_data_155BFC[0]);
+        SeasonLayout_GetPicturePosition(pos, FILE_season_schedule, lbl_1_data_155BFC[0]);
         Pane_SetPos(MonthIconHolder_Access(arg0 + 0xFC), pos);
     }
     ((VObj625740 *)MonthIconHolder_Access(arg0 + 0xFC))->vf10(0);
@@ -1389,8 +1390,10 @@ extern "C" s32 lbl_1_data_155BE8[];
 extern "C" void CalendarEventRow_ShowMonth(u8 *arg0, void *arg1, s32 arg2, void *arg3) {
     CalendarEventRow_ShowNumbers(arg0, 0);
     Window_Clear(WindowHolder_Access(arg0 + 0xEC));
-    Window_AddPicture(WindowHolder_Access(arg0 + 0xEC), 0x6A0, lbl_1_data_155BF4, 0x6A0, lbl_1_data_155BFC[0]);
-    Window_AddPicture(WindowHolder_Access(arg0 + 0xEC), 0x6A0, lbl_1_data_155BE8[arg2], 0x6A0, lbl_1_data_155C00);
+    Window_AddPicture(WindowHolder_Access(arg0 + 0xEC), FILE_season_schedule, lbl_1_data_155BF4, FILE_season_schedule,
+        lbl_1_data_155BFC[0]);
+    Window_AddPicture(WindowHolder_Access(arg0 + 0xEC), FILE_season_schedule, lbl_1_data_155BE8[arg2],
+        FILE_season_schedule, lbl_1_data_155C00);
     MonthIcon_SetMonth(MonthIconHolder_Access(arg0 + 0xFC), (s32)arg1);
     ((VObj625740 *)MonthIconHolder_Access(arg0 + 0xFC))->vf10(1);
     Window_FlushBatch(WindowHolder_Access(arg0 + 0xEC));
@@ -1413,7 +1416,7 @@ extern "C" void CalendarEventRow_ShowDate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3
     NumberText_SetValue(NumberTextHolder_Access(arg0 + 0xF8), arg2, 1, 0);
     a = (s32)WeekdayPicture_GetPictureId(2, arg3);
     b = WeekdayPicture_GetFile();
-    Window_AddPicture(WindowHolder_Access(arg0 + 0xEC), b, a, 0x6A0, lbl_1_data_155BF8);
+    Window_AddPicture(WindowHolder_Access(arg0 + 0xEC), b, a, FILE_season_schedule, lbl_1_data_155BF8);
     Window_FlushBatch(WindowHolder_Access(arg0 + 0xEC));
     if ((s32)Season_GetToday() >= ((CalendarEventRow *)arg0)->unk100) {
         CalendarListRow_ShowNote(arg0);

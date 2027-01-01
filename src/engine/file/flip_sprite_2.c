@@ -74,29 +74,29 @@ s32 FlipSprite_GetWork(s32 arg0) {
 #pragma push
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
-void FlipSprite_Load(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void FlipSprite_Load(void *arg0, s32 arg1, s32 file, s32 arg3, s32 arg4, s32 arg5) {
     s32 *p;
     s32 *q;
     s32 v;
     Node_Attach((u8 *)arg0 + 0x40, (void *)arg1);
-    ModelNode_SetModel((u8 *)arg0 + 0x40, (void *)FileData_LoadModel(arg2, arg3));
+    ModelNode_SetModel((u8 *)arg0 + 0x40, (void *)FileData_LoadModel(file, arg3));
     if (arg4 != 0) {
-        p = (s32 *)FileData_GetAddress(arg2, arg4);
+        p = (s32 *)FileData_GetAddress(file, arg4);
         q = p;
         if (p != 0) {
             while ((v = *q) != 0) {
-                *q = (s32)FileData_LoadTexture(arg2, v);
+                *q = (s32)FileData_LoadTexture(file, v);
                 q += 2;
             }
         }
         M2C_FIELD(arg0, s32 **, 0x150) = p;
     }
     if (arg5 != 0) {
-        p = (s32 *)FileData_GetAddress(arg2, arg5);
+        p = (s32 *)FileData_GetAddress(file, arg5);
         q = p;
         if (p != 0) {
             while ((v = *q) != 0) {
-                *q = (s32)FileData_LoadPalette(arg2, v);
+                *q = (s32)FileData_LoadPalette(file, v);
                 q += 2;
             }
         }

@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -592,9 +593,9 @@ void ScrollBar_Build(void *arg0) {
     p->page = (s32)o;
     Screen_AttachNode(o, (void *)p->font);
     Pane_SetRoot(p->page, 0);
-    p->tex = (s32)((s32 (*)())FileData_LoadTexture)(0x1F, 0x400893E0);
-    p->pal[0] = (s32)FileData_LoadPalette(0x1F, 0x4008B620);
-    p->pal[1] = (s32)FileData_LoadPalette(0x1F, 0x4008BA60);
+    p->tex = (s32)((s32 (*)())FileData_LoadTexture)(FILE_env_common, 0x400893E0);
+    p->pal[0] = (s32)FileData_LoadPalette(FILE_env_common, 0x4008B620);
+    p->pal[1] = (s32)FileData_LoadPalette(FILE_env_common, 0x4008BA60);
     p->bar = (u8 *)Surf_Create(1, &p->tex, 2, p->pal, 3);
     Surf_SetAllUv(p->bar, 0, 0, 1, 1);
     Surf_SetAllTextures(p->bar, 0);
@@ -721,17 +722,17 @@ s32 ScrollBar_Resize(void *arg0, s32 dir) {
     }
 
     if (dir == 0) {
-        xy = Layout_GetPlace(0x1F, 0x4008890C);
+        xy = Layout_GetPlace(FILE_env_common, 0x4008890C);
         ((void (*)(void *, f32))Pane_SetX)(p->arrow[0], (f32)xy[0]);
         ((void (*)(void *, f32))Pane_SetY)(p->arrow[0], (f32)xy[1]);
-        xy = Layout_GetPlace(0x1F, 0x40088910);
+        xy = Layout_GetPlace(FILE_env_common, 0x40088910);
         ((void (*)(void *, f32))Pane_SetX)(p->arrow[1], (f32)xy[0]);
         ((void (*)(void *, f32))Pane_SetY)(p->arrow[1], (f32)(*(s16 *)(*(u8 **)(p->bar + 0x18) + 0x26) + 4));
     } else if (dir == 1) {
-        xy = Layout_GetPlace(0x1F, 0x40088900);
+        xy = Layout_GetPlace(FILE_env_common, 0x40088900);
         ((void (*)(void *, f32))Pane_SetX)(p->arrow[0], (f32)xy[0]);
         ((void (*)(void *, f32))Pane_SetY)(p->arrow[0], (f32)xy[1]);
-        xy = Layout_GetPlace(0x1F, 0x40088904);
+        xy = Layout_GetPlace(FILE_env_common, 0x40088904);
         ((void (*)(void *, f32))Pane_SetX)(p->arrow[1], (f32)(*(s16 *)(*(u8 **)(p->bar + 0x18) + 0x24) + 4));
         ((void (*)(void *, f32))Pane_SetY)(p->arrow[1], (f32)xy[1]);
     }
@@ -972,7 +973,8 @@ extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
 const f32 lbl_1_rodata_14DD0[2] = { 0.0f, 0.0f };
-const s32 lbl_1_rodata_14DD8[8] = { 31, 1607, 671, 1983, 1673, 3024, 0, 0 };
+const s32 lbl_1_rodata_14DD8[8] = { FILE_env_common, FILE_env_menu_common, FILE_env_ability_plate,
+    FILE_env_special_ability, FILE_env_ability_chr, FILE_env_player_edit_accessory, 0, 0 };
 
 /* Sets up the Game Over scene, with the uniform of the team he plays in. */
 

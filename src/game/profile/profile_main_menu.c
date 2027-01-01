@@ -1,5 +1,6 @@
 /* Functions from 0x00515A6C to 0x0051891C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -479,7 +480,7 @@ extern "C" void ProfileMainMenu_Release(u8 *arg0) {
 #pragma cplusplus reset
 
 /* packs the page needs (0 ends the list) */
-const u32 packs516DD4[4] = { 0x1F, 0xC5A, 0xC5C, 0 };
+const u32 packs516DD4[4] = { FILE_env_common, FILE_env_profile_main, FILE_env_profile_plate, 0 };
 void ProfileMainMenu_RequestFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)packs516DD4, 1);
     Screen_SetState(arg0, 2);
@@ -820,15 +821,15 @@ extern "C" void ProfileMainMenu_BuildParts(void *page) {
     V5176BC d;
     V5176BC e;
     V5176BC f;
-    Screen_AddTitle(self, 0xc5a, 0x40084890);
+    Screen_AddTitle(self, FILE_env_profile_main, 0x40084890);
     ProfileMainMenu_BuildHelpBox(self);
     ProfileMainMenu_BuildTabs(self);
     ProfileMainMenu_BuildCards(self);
     ListCursor_InitLine(self + 0x2b14, 4, 1, 0);
     Math_ClearVec4((f32 *)&a);
     Math_ClearVec4((f32 *)&b);
-    Layout_LoadPoint((f32 *)&a, 0xc5a, 0x40000100);
-    Layout_LoadPoint((f32 *)&b, 0xc5a, 0x40000104);
+    Layout_LoadPoint((f32 *)&a, FILE_env_profile_main, 0x40000100);
+    Layout_LoadPoint((f32 *)&b, FILE_env_profile_main, 0x40000104);
     *(void **)(self + 0x2944) = ScrollBar_Add(self, (void *)Screen_GetLayer(self, 0xb), 6, 5, 4, (s32)(b.y - a.y), 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(*(void **)(self + 0x2944)), 0);
     ScrollBar_SetPos(*(void **)(self + 0x2944), a.x, a.y);
@@ -837,18 +838,18 @@ extern "C" void ProfileMainMenu_BuildParts(void *page) {
     Math_ClearVec4((f32 *)&e);
     Math_ClearVec4((f32 *)&f);
     if (Input_IsWiiRemote(0) == 1) {
-        Layout_LoadPoint((f32 *)&c, 0xc5a, 0x400000f8);
-        Layout_LoadPoint((f32 *)&d, 0xc5a, 0x400000fc);
-        Layout_LoadPoint((f32 *)&e, 0xc5a, 0x400000f0);
-        Layout_LoadPoint((f32 *)&f, 0xc5a, 0x400000f4);
+        Layout_LoadPoint((f32 *)&c, FILE_env_profile_main, 0x400000f8);
+        Layout_LoadPoint((f32 *)&d, FILE_env_profile_main, 0x400000fc);
+        Layout_LoadPoint((f32 *)&e, FILE_env_profile_main, 0x400000f0);
+        Layout_LoadPoint((f32 *)&f, FILE_env_profile_main, 0x400000f4);
     } else {
-        Layout_LoadPoint((f32 *)&c, 0xc5a, 0x400000f8);
-        Layout_LoadPoint((f32 *)&d, 0xc5a, 0x400000fc);
-        Layout_LoadPoint((f32 *)&e, 0xc5a, 0x400000f0);
-        Layout_LoadPoint((f32 *)&f, 0xc5a, 0x400000f4);
+        Layout_LoadPoint((f32 *)&c, FILE_env_profile_main, 0x400000f8);
+        Layout_LoadPoint((f32 *)&d, FILE_env_profile_main, 0x400000fc);
+        Layout_LoadPoint((f32 *)&e, FILE_env_profile_main, 0x400000f0);
+        Layout_LoadPoint((f32 *)&f, FILE_env_profile_main, 0x400000f4);
     }
-    Screen_AddPictureAt(self, 0x1f, (s32)Input_GetButtonPicture(4, 0), 0xb, c.x, c.y);
-    Screen_AddPictureAt(self, 0x1f, (s32)Input_GetButtonPicture(5, 0), 0xb, d.x, d.y);
+    Screen_AddPictureAt(self, FILE_env_common, (s32)Input_GetButtonPicture(4, 0), 0xb, c.x, c.y);
+    Screen_AddPictureAt(self, FILE_env_common, (s32)Input_GetButtonPicture(5, 0), 0xb, d.x, d.y);
     *(void **)(self + 0x2948) = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 0xb), 0);
     *(void **)(self + 0x294c) = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 0xb), 1);
     Pane_SetRoot(*(void **)(self + 0x2948), 0);
@@ -940,7 +941,7 @@ extern "C" void ProfileMainMenu_PlaceCursor(void *arg0) {
 extern "C" void ProfileMainMenu_BuildHelpBox(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0xC5A, 0x40000110);
+    Layout_LoadPoint(pos, FILE_env_profile_main, 0x40000110);
     ((ProfileMainMenu *)arg0)->helpBox = HelpBox_New((void *)Screen_GetLayer(arg0, 4), 0x100, 0x30);
     Pane_SetRoot(((ProfileMainMenu *)arg0)->helpBox, 0);
     Pane_SetPosXY(((ProfileMainMenu *)arg0)->helpBox, pos[0], pos[1]);
@@ -982,7 +983,7 @@ void ProfileMainMenu_BuildTabs(u8 *self) {
     for (i = 0; i < 4; i++) {
         p = base + i * 0x310;
         *(void **)(p + 0x304) = SurfBuilder_Create(0x40);
-        SurfBuilder_AddFromFile(*(void **)(p + 0x304), 0xC5A, t.v[i][2]);
+        SurfBuilder_AddFromFile(*(void **)(p + 0x304), FILE_env_profile_main, t.v[i][2]);
         Screen_AttachNode(p + 0x100, (void *)Screen_GetLayer(self, 0xB));
         Pane_SetRoot(p + 0x100, 0);
         Picture_SetData(p + 0x100, SurfBuilder_Build(*(void **)(p + 0x304), 1));
@@ -990,13 +991,13 @@ void ProfileMainMenu_BuildTabs(u8 *self) {
     p = base;
     for (j = 0; j < 4; j++, p += 0x310) {
         *(void **)(p + 0x300) = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(*(void **)(p + 0x300), 0xC5A, t.v[j][1]);
-        SurfBuilder_AddFromFile(*(void **)(p + 0x300), 0xC5A, t.v[j][3]);
+        SurfBuilder_AddGroup(*(void **)(p + 0x300), FILE_env_profile_main, t.v[j][1]);
+        SurfBuilder_AddFromFile(*(void **)(p + 0x300), FILE_env_profile_main, t.v[j][3]);
         Screen_AttachNode(p, (void *)Screen_GetLayer(self, 0xB));
         Pane_SetRoot(p, 0);
         Picture_SetData(p, SurfBuilder_Build(*(void **)(p + 0x300), 1));
         *(void **)(p + 0x308) = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(*(void **)(p + 0x308), 0xC5A, t.v[j][0]);
+        SurfBuilder_AddGroup(*(void **)(p + 0x308), FILE_env_profile_main, t.v[j][0]);
         Screen_AttachNode(p + 0x200, (void *)Screen_GetLayer(self, 0xB));
         Pane_SetRoot(p + 0x200, 0);
         Picture_SetData(p + 0x200, SurfBuilder_Build(*(void **)(p + 0x308), 1));
@@ -1091,8 +1092,8 @@ extern "C" void ProfileMainMenu_BuildCards(u8 *self) {
     Pane_SetRoot(self + 0x2a30, 0);
     Math_ClearVec4((f32 *)&a);
     Math_ClearVec4((f32 *)&b);
-    Layout_LoadPoint((f32 *)&a, 0xc5a, 0x40000108);
-    Layout_LoadPoint((f32 *)&b, 0xc5a, 0x4000010c);
+    Layout_LoadPoint((f32 *)&a, FILE_env_profile_main, 0x40000108);
+    Layout_LoadPoint((f32 *)&b, FILE_env_profile_main, 0x4000010c);
     {
         T518180 tab = { { 0, 1, 2, 3, 4, 0xff } };
         dy = b.y - a.y;

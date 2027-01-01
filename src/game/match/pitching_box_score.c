@@ -1,5 +1,6 @@
 /* Functions from 0x001A679C to 0x001AC444 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/types.h"
 #include "game/screen.h"
@@ -546,7 +547,7 @@ extern "C" void PitchingBoxScore_BuildTable(u8 *self) {
     f32 y = 0.0f;
     BoxScoreTable_BuildFrame(self);
     s32 team = (s32)Match_GetSide(((S1AB3FC *)self)->vDC());
-    Screen_AddPicture(self, 0x7cb, lbl_1_data_40310, 0xc);
+    Screen_AddPicture(self, FILE_env_result_common, lbl_1_data_40310, 0xc);
     L1AB3FC list;
     PlayerRowList_Create(&list);
     Match_ListPitchersUsed((void *)(((S1AB3FC *)self)->vDC()), &list);
@@ -565,8 +566,8 @@ extern "C" void PitchingBoxScore_BuildTable(u8 *self) {
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
     Math_ClearVec4(&c);
-    Layout_LoadPoint(&a, 0x847, 0x40000050);
-    Layout_LoadPoint(&b, 0x847, 0x40000068);
+    Layout_LoadPoint(&a, FILE_env_result_pitcher_batter, 0x40000050);
+    Layout_LoadPoint(&b, FILE_env_result_pitcher_batter, 0x40000068);
     void *p = TableRow_New(BoxScore_GetSlidePane(self, 0));
     Pane_SetRoot(p, 0);
     TableRow_AddCell(p, 0, PlayerPlate_GetWidth(), a.x, a.y);
@@ -583,12 +584,12 @@ extern "C" void PitchingBoxScore_BuildTable(u8 *self) {
         ((E1AB3FC *)(self + 0x37b8))->v10(p);
         Screen_AttachNode(((B1AB3FC *)self)->obj[j], BoxScore_GetSlidePane(self, 3));
         Pane_SetRoot(((B1AB3FC *)self)->obj[j], 0);
-        Picture_Load(((B1AB3FC *)self)->obj[j], 0x847, rec->id);
+        Picture_Load(((B1AB3FC *)self)->obj[j], FILE_env_result_pitcher_batter, rec->id);
         Pane_SetPosXY(((B1AB3FC *)self)->obj[j], x + rec->x, 5.0f + y);
         x += rec->w;
     }
     s32 n = PlayerRowList_GetCount(&list);
-    Layout_LoadPoint(&c, 0x847, 0x40000054);
+    Layout_LoadPoint(&c, FILE_env_result_pitcher_batter, 0x40000054);
     for (s32 i = 0; i < n; i++) {
         u8 id = PlayerRowList_GetAt(&list, i);
         H1AB3FC *h = (H1AB3FC *)Match_GetPitchingStats(((S1AB3FC *)self)->vDC(), id);
@@ -778,7 +779,7 @@ void *PitchingBoxScore_CreateInningFraction(void *self, void *parent, s32 idx, s
         obj = Sprite_Create(obj);
     }
     Screen_AttachNode(obj, parent);
-    Sprite_LoadImage(obj, 0x1F, &((Ent1ABEDC *)lbl_1_data_40340)[idx]);
+    Sprite_LoadImage(obj, FILE_env_common, &((Ent1ABEDC *)lbl_1_data_40340)[idx]);
     Pane_SetRoot(obj, 0);
     if (flag != 0) {
         s32 w = 0x1A;
@@ -807,8 +808,8 @@ extern "C" void *PitchingBoxScore_CreateDecisionMark(void *self, void *parent, u
             res = lbl_1_data_40398[2];
             Math_ClearVec4(&a);
             Math_ClearVec4(&b);
-            Layout_LoadPoint(&a, 0x847, 0x40009138);
-            Layout_LoadPoint(&b, 0x847, 0x40009134);
+            Layout_LoadPoint(&a, FILE_env_result_pitcher_batter, 0x40009138);
+            Layout_LoadPoint(&b, FILE_env_result_pitcher_batter, 0x40009134);
             x += a.x - b.x;
         } else if (((struct B1AC06C *)(rec + 2))->f) {
             res = lbl_1_data_40398[3];
@@ -825,7 +826,7 @@ extern "C" void *PitchingBoxScore_CreateDecisionMark(void *self, void *parent, u
     Screen_AttachNode(obj, parent);
     Pane_SetRoot(obj, 0);
     if (res != 0) {
-        Picture_Load(obj, 0x847, res);
+        Picture_Load(obj, FILE_env_result_pitcher_batter, res);
     } else {
         ((Obj7FC4 *)obj)->vf10(0);
     }

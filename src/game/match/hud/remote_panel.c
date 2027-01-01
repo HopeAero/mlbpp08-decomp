@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -588,7 +589,7 @@ u32 sTurnNameImages_B4A34[2][3] = { { 0x40001808, 0, 0 }, { 0x40001850, 0, 0 } }
 extern "C" void *NumberText_CreateWithStyle(void *, void *, s32);
 /* moves a part to one of the places of the screen layout */
 static inline void place_B4A34(void *part, u32 id) {
-    s16 *at = Layout_GetPlace(0xDAF, id);
+    s16 *at = Layout_GetPlace(FILE_env_game_remopawa, id);
     Pane_SetPosXY(part, at[0], at[1]);
 }
 #pragma push
@@ -622,34 +623,34 @@ extern "C" void RemotePanel_Update(TeamMarks_B4A34 *self) {
         }
         if (self->showCounter != 0) {
             if (*(s32 *)(gAtBat + 0x37720) <= 1) {
-                Picture_Load(&self->counterText, 0xDAF, 0x40001A6C);
+                Picture_Load(&self->counterText, FILE_env_game_remopawa, 0x40001A6C);
             } else {
-                Picture_Load(&self->counterText, 0xDAF, 0x40001A00);
+                Picture_Load(&self->counterText, FILE_env_game_remopawa, 0x40001A00);
             }
             self->counter.show(1);
             if (gAtBat[0x375D8] == 1) {
-                at = Layout_GetPlace(0xDAF, 0x400000E0);
+                at = Layout_GetPlace(FILE_env_game_remopawa, 0x400000E0);
             } else if (solo == 0) {
-                at = Layout_GetPlace(0xDAF, 0x400000C0);
+                at = Layout_GetPlace(FILE_env_game_remopawa, 0x400000C0);
             } else {
-                at = Layout_GetPlace(0xDAF, 0x400000B4);
+                at = Layout_GetPlace(FILE_env_game_remopawa, 0x400000B4);
             }
             Pane_SetPosXY(&self->counter, at[0], at[1]);
             if (gAtBat[0x375D8] == 1) {
-                at = Layout_GetPlace(0xDAF, 0x400000F8);
+                at = Layout_GetPlace(FILE_env_game_remopawa, 0x400000F8);
             } else if (solo == 0) {
-                at = Layout_GetPlace(0xDAF, 0x400000F0);
+                at = Layout_GetPlace(FILE_env_game_remopawa, 0x400000F0);
             } else {
-                at = Layout_GetPlace(0xDAF, 0x400000E8);
+                at = Layout_GetPlace(FILE_env_game_remopawa, 0x400000E8);
             }
             Pane_SetPosXY(&self->counterText, at[0], at[1]);
             NumberText_SetValue(self->number, *(s32 *)(gAtBat + 0x37720), 1, 0);
             if (gAtBat[0x375D8] == 1) {
-                at = Layout_GetPlace(0xDAF, 0x400000FC);
+                at = Layout_GetPlace(FILE_env_game_remopawa, 0x400000FC);
             } else if (solo == 0) {
-                at = Layout_GetPlace(0xDAF, 0x400000F4);
+                at = Layout_GetPlace(FILE_env_game_remopawa, 0x400000F4);
             } else {
-                at = Layout_GetPlace(0xDAF, 0x400000EC);
+                at = Layout_GetPlace(FILE_env_game_remopawa, 0x400000EC);
             }
             Pane_SetPosXY(self->number, at[0], at[1]);
             self->team[i].show(i != other);
@@ -785,15 +786,15 @@ extern "C" void RemotePanel_Build(void *arg0, void *parent) {
     Screen_AttachNode(&self->root, (void *)parent);
     u8 other = gMatch->unk3 ^ gMatch->bottom;
     self->counterTexture = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->counterTexture, 0xDAF, 0x40001144);
-    SurfBuilder_AddFromFile(self->counterTexture, 0xDAF, 0x4000133C);
+    SurfBuilder_AddFromFile(self->counterTexture, FILE_env_game_remopawa, 0x40001144);
+    SurfBuilder_AddFromFile(self->counterTexture, FILE_env_game_remopawa, 0x4000133C);
     Screen_AttachNode(&self->counter, (void *)&self->root);
     Pane_SetRoot(&self->counter, 0);
     Picture_SetData(&self->counter, SurfBuilder_Build(self->counterTexture, 1));
     self->counter.show(0);
     Screen_AttachNode(&self->counterText, (void *)&self->counter);
-    Picture_Load(&self->counterText, 0xDAF, 0x40001A00);
-    self->numberSetup.count = 120;
+    Picture_Load(&self->counterText, FILE_env_game_remopawa, 0x40001A00);
+    self->numberSetup.count = FILE_env_game;
     self->numberSetup.x = 0;
     self->numberSetup.y = 0;
     self->numberSetup.width = 17;
@@ -808,34 +809,34 @@ extern "C" void RemotePanel_Build(void *arg0, void *parent) {
     for (i = 0; i < 3; i++) {
         self->ball[0][i] = SurfBuilder_Create(0x40);
         for (j = 0; sBallImages_B4A34[0][i][j] != 0; j++) {
-            SurfBuilder_AddFromFile(self->ball[0][i], 0xDAF, sBallImages_B4A34[0][i][j]);
+            SurfBuilder_AddFromFile(self->ball[0][i], FILE_env_game_remopawa, sBallImages_B4A34[0][i][j]);
         }
         SurfBuilder_Build(self->ball[0][i], 1);
         self->ball[1][i] = SurfBuilder_Create(0x40);
         for (j = 0; sBallImages_B4A34[1][i][j] != 0; j++) {
-            SurfBuilder_AddFromFile(self->ball[1][i], 0xDAF, sBallImages_B4A34[1][i][j]);
+            SurfBuilder_AddFromFile(self->ball[1][i], FILE_env_game_remopawa, sBallImages_B4A34[1][i][j]);
         }
         SurfBuilder_Build(self->ball[1][i], 1);
         self->name[i] = SurfBuilder_Create(0x40);
         for (j = 0; sNameImages_B4A34[i][j] != 0; j++) {
-            SurfBuilder_AddFromFile(self->name[i], 0xDAF, sNameImages_B4A34[i][j]);
+            SurfBuilder_AddFromFile(self->name[i], FILE_env_game_remopawa, sNameImages_B4A34[i][j]);
         }
         SurfBuilder_Build(self->name[i], 1);
     }
     for (i = 0; i < 2; i++) {
         self->turnBall[0][i] = SurfBuilder_Create(0x40);
         for (j = 0; sTurnBallImages_B4A34[0][i][j] != 0; j++) {
-            SurfBuilder_AddFromFile(self->turnBall[0][i], 0xDAF, sTurnBallImages_B4A34[0][i][j]);
+            SurfBuilder_AddFromFile(self->turnBall[0][i], FILE_env_game_remopawa, sTurnBallImages_B4A34[0][i][j]);
         }
         SurfBuilder_Build(self->turnBall[0][i], 1);
         self->turnBall[1][i] = SurfBuilder_Create(0x40);
         for (j = 0; sTurnBallImages_B4A34[1][i][j] != 0; j++) {
-            SurfBuilder_AddFromFile(self->turnBall[1][i], 0xDAF, sTurnBallImages_B4A34[1][i][j]);
+            SurfBuilder_AddFromFile(self->turnBall[1][i], FILE_env_game_remopawa, sTurnBallImages_B4A34[1][i][j]);
         }
         SurfBuilder_Build(self->turnBall[1][i], 1);
         self->turnName[i] = SurfBuilder_Create(0x40);
         for (j = 0; sTurnNameImages_B4A34[i][j] != 0; j++) {
-            SurfBuilder_AddFromFile(self->turnName[i], 0xDAF, sTurnNameImages_B4A34[i][j]);
+            SurfBuilder_AddFromFile(self->turnName[i], FILE_env_game_remopawa, sTurnNameImages_B4A34[i][j]);
         }
         SurfBuilder_Build(self->turnName[i], 1);
     }
@@ -846,10 +847,10 @@ extern "C" void RemotePanel_Build(void *arg0, void *parent) {
         Pane_SetRoot(&self->mark[i], 0);
         Screen_AttachNode(&self->frameOf[i], (void *)&self->team[i]);
         Pane_SetRoot(&self->frameOf[i], 0);
-        Picture_Load(&self->frameOf[i], 0xDAF, 0x400016E8);
+        Picture_Load(&self->frameOf[i], FILE_env_game_remopawa, 0x400016E8);
         Screen_AttachNode(&self->frameText[i], (void *)&self->frameOf[i]);
         Pane_SetRoot(&self->frameText[i], 0);
-        Picture_Load(&self->frameText[i], 0xDAF, 0x40001730);
+        Picture_Load(&self->frameText[i], FILE_env_game_remopawa, 0x40001730);
         Screen_AttachNode(&self->nameOf[i], (void *)&self->frameOf[i]);
         Pane_SetRoot(&self->nameOf[i], 0);
         if (i == other) {
@@ -859,13 +860,13 @@ extern "C" void RemotePanel_Build(void *arg0, void *parent) {
         }
         Screen_AttachNode(&self->side[i], (void *)&self->frameOf[i]);
         Pane_SetRoot(&self->side[i], 0);
-        Picture_Load(&self->side[i], 0xDAF, sSideText_B4A34[i]);
+        Picture_Load(&self->side[i], FILE_env_game_remopawa, sSideText_B4A34[i]);
     }
     Screen_AttachNode(&self->message, (void *)&self->root);
     Pane_SetRoot(&self->message, 0);
     self->message.show(0);
     self->messageTexture = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->messageTexture, 0xDAF, 0x40000E48);
+    SurfBuilder_AddGroup(self->messageTexture, FILE_env_game_remopawa, 0x40000E48);
     Screen_AttachNode(&self->messageBack, (void *)&self->message);
     Pane_SetRoot(&self->messageBack, 0);
     Picture_SetData(&self->messageBack, SurfBuilder_Build(self->messageTexture, 1));
@@ -884,35 +885,35 @@ extern "C" void RemotePanel_ShowSwingTiming(u8 *self) {
     *(f32 *)(self + 0x3c) = 60.0f;
     d = (s8)((s8)gAtBat[0x376ae] - (s8)Pitch_GetInsideOutside());
     switch (d) {
-    default: Picture_Load(self + 0x1150, 0xdaf, 0x40000f5c); break;
-    case 1: case 2: Picture_Load(self + 0x1150, 0xdaf, 0x40000fec); break;
-    case 3: case 4: case 5: case 6: Picture_Load(self + 0x1150, 0xdaf, 0x40000fa4); break;
-    case 7: case 8: case 9: case 10: Picture_Load(self + 0x1150, 0xdaf, 0x40000ecc); break;
-    case 11: case 12: case 13: Picture_Load(self + 0x1150, 0xdaf, 0x40000f14); break;
-    case 14 ... 0x7f: Picture_Load(self + 0x1150, 0xdaf, 0x40000e84); break;
+    default: Picture_Load(self + 0x1150, FILE_env_game_remopawa, 0x40000f5c); break;
+    case 1: case 2: Picture_Load(self + 0x1150, FILE_env_game_remopawa, 0x40000fec); break;
+    case 3: case 4: case 5: case 6: Picture_Load(self + 0x1150, FILE_env_game_remopawa, 0x40000fa4); break;
+    case 7: case 8: case 9: case 10: Picture_Load(self + 0x1150, FILE_env_game_remopawa, 0x40000ecc); break;
+    case 11: case 12: case 13: Picture_Load(self + 0x1150, FILE_env_game_remopawa, 0x40000f14); break;
+    case 14 ... 0x7f: Picture_Load(self + 0x1150, FILE_env_game_remopawa, 0x40000e84); break;
     }
     if (gGameState[0xe] == 1) {
         if (gMatch->leftBatter == 0) {
-            p = Layout_GetPlace(0xdaf, 0x400000a0);
+            p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000a0);
             Pane_SetPosXY(self + 0x1050, p[0], p[1]);
-            p = Layout_GetPlace(0xdaf, 0x400000a4);
+            p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000a4);
             Pane_SetPosXY(self + 0x1150, p[0], p[1]);
         } else {
-            p = Layout_GetPlace(0xdaf, 0x400000a8);
+            p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000a8);
             Pane_SetPosXY(self + 0x1050, p[0], p[1]);
-            p = Layout_GetPlace(0xdaf, 0x400000ac);
+            p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000ac);
             Pane_SetPosXY(self + 0x1150, p[0], p[1]);
         }
     } else {
         if (gMatch->leftBatter == 0) {
-            p = Layout_GetPlace(0xdaf, 0x400000a0);
+            p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000a0);
             Pane_SetPosXY(self + 0x1050, p[0], p[1]);
-            p = Layout_GetPlace(0xdaf, 0x400000a4);
+            p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000a4);
             Pane_SetPosXY(self + 0x1150, p[0], p[1]);
         } else {
-            p = Layout_GetPlace(0xdaf, 0x400000a8);
+            p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000a8);
             Pane_SetPosXY(self + 0x1050, p[0], p[1]);
-            p = Layout_GetPlace(0xdaf, 0x400000ac);
+            p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000ac);
             Pane_SetPosXY(self + 0x1150, p[0], p[1]);
         }
     }

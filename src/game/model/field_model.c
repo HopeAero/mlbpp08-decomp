@@ -915,8 +915,8 @@ void FieldModel_SetPlayer(void *o, s32 n, s32 a, u8 *p) {
 #pragma dont_inline reset
 
 /* Gives a character of the scenes a motion taken from a file. */
-void DressedFieldModel_SetClip(u8 *arg0, s32 arg1, s32 arg2) {
-    Anim_SetMotion(arg0 + 0x250, arg1, arg2, 0, 2);
+void DressedFieldModel_SetClip(u8 *arg0, s32 file, s32 offset) {
+    Anim_SetMotion(arg0 + 0x250, file, offset, 0, 2);
     *(s32 *)(arg0 + 0x1C20) = 0;
 }
 

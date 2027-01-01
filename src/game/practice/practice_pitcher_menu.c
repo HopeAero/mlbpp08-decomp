@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/roster/player.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -556,7 +557,10 @@ extern void ListCursor_SetVisibleColumns(void *, s32);
 extern void ListCursor_SetVisibleRows(void *, s32);
 extern void *lbl_1_data_6E874[];
 /* Files this screen loads (0 ends the list). */
-const u32 lbl_1_rodata_23758[15] = { 0x1f, 0x647, 0x495, 0x687, 0xbdd, 0x134, 0x689, 0x29f, 0x7bf, 0x687, 0xbdd, 0x219, 0x1084, 0xd96, 0x0 };
+const u32 lbl_1_rodata_23758[15] = { FILE_env_common, FILE_env_menu_common, FILE_env_camp, FILE_env_team_logo,
+    FILE_env_team_logo_bg, FILE_env_ability_block, FILE_env_ability_chr, FILE_env_ability_plate,
+    FILE_env_special_ability, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag,
+    FILE_env_camp_course_select, FILE_env_remocon, 0x0 };
 /* Texts, places and tables of this screen. */
 static s32 lbl_1_data_6E6F0[] = {
     0x400C3470, 0x400C3474, 0x400C3478
@@ -1069,13 +1073,13 @@ extern "C" void PracticePitcherMenu_Build(u8 *self) {
     FQuat2AB260 v, bounds, rect, c0, c1, c2, c3;
     f32 x, y, dx, dy;
     s16 *origin;
-    Screen_AddTitle(self, 0x495, 0x400BAF44);
+    Screen_AddTitle(self, FILE_env_camp, 0x400BAF44);
     Screen_AttachNode(self + 0x2CC0, (void *)Screen_GetLayer(self, 3));
     Pane_SetRoot(self + 0x2CC0, 0);
     ((PracticePitcherMenu *)self)->panel61FC = Screen_CreatePanel(self + 0x2CC0, 0);
     (*(Panel298F54 **)(self + 0x61FC))->vf3C(339.0f, 83.0f);
     Pane_SetRoot(((PracticePitcherMenu *)self)->panel61FC, 0);
-    pos = Layout_GetPlace(0x495, 0x400BAE0C);
+    pos = Layout_GetPlace(FILE_env_camp, 0x400BAE0C);
     Pane_SetPosXY(((PracticePitcherMenu *)self)->panel61FC, pos[0], pos[1]);
     ((PracticePitcherMenu *)self)->teamPicker = TeamPicker_CreateIn(self, self + 0x2CC0, 15);
     for (s32 i = 1; i <= 30; i++) {
@@ -1104,17 +1108,17 @@ extern "C" void PracticePitcherMenu_Build(u8 *self) {
     p = Match_GetPracticeSettings();
     ((PracticePitcherMenu *)self)->unk62EC = *(s16 *)(p + 2);
     TeamPicker_SetTeam(((PracticePitcherMenu *)self)->teamPicker, *(s16 *)(p + 2));
-    pos = Layout_GetPlace(0x495, 0x400BAE08);
+    pos = Layout_GetPlace(FILE_env_camp, 0x400BAE08);
     Math_ClearVec4(&v);
     v.x = pos[0];
     v.y = pos[1];
     TeamPicker_SetPos(((PracticePitcherMenu *)self)->teamPicker, &v);
 
-    pos = Layout_GetPlace(0x495, lbl_1_data_6E6F0[0]);
+    pos = Layout_GetPlace(FILE_env_camp, lbl_1_data_6E6F0[0]);
     x = pos[0];
     y = pos[1];
-    dx = Layout_GetPlace(0x495, lbl_1_data_6E6F0[1])[0] - x;
-    dy = Layout_GetPlace(0x495, lbl_1_data_6E6F0[2])[1] - y;
+    dx = Layout_GetPlace(FILE_env_camp, lbl_1_data_6E6F0[1])[0] - x;
+    dy = Layout_GetPlace(FILE_env_camp, lbl_1_data_6E6F0[2])[1] - y;
     ((PracticePitcherMenu *)self)->unk62A8 = x;
     ((PracticePitcherMenu *)self)->unk62B4 = y;
     ((PracticePitcherMenu *)self)->unk62C0 = dx;
@@ -1124,7 +1128,7 @@ extern "C" void PracticePitcherMenu_Build(u8 *self) {
     Pane_SetRoot(self + 0x2A20, 0);
     ((PracticePitcherMenu *)self)->panel3B98 = Screen_CreatePanel(self + 0x2A20, 0);
     Pane_SetRoot(((PracticePitcherMenu *)self)->panel3B98, 0);
-    pos = Layout_GetPlace(0x495, 0x400BADFC);
+    pos = Layout_GetPlace(FILE_env_camp, 0x400BADFC);
     Pane_SetPosXY(((PracticePitcherMenu *)self)->panel3B98, pos[0], pos[1]);
     (*(Panel298F54 **)(self + 0x3B98))->vf3C(339.0f, 245.0f);
     Screen_AttachNode(self + 0x2940, ((PracticePitcherMenu *)self)->panel3B98);
@@ -1157,7 +1161,7 @@ extern "C" void PracticePitcherMenu_Build(u8 *self) {
     ((PracticePitcherMenu *)self)->scrollBar = ScrollBar_Add(self, ((PracticePitcherMenu *)self)->panel3B98, ListCursor_CountRows(self + 0x60A8, 0), 8,
         0, (s16)PlayerPlate_GetHeight() * 8, 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(((PracticePitcherMenu *)self)->scrollBar), 0);
-    pos = Layout_GetPlace(0x495, lbl_1_data_6E6F0[1]);
+    pos = Layout_GetPlace(FILE_env_camp, lbl_1_data_6E6F0[1]);
     ScrollBar_SetPosX(((PracticePitcherMenu *)self)->scrollBar, 5.0f + (pos[0] + dx + (s16)PlayerPlate_GetWidth()));
     ScrollBar_SetPosY(((PracticePitcherMenu *)self)->scrollBar, pos[1]);
     if (ListCursor_GetCount(self + 0x60A8) > 24) {
@@ -1171,7 +1175,7 @@ extern "C" void PracticePitcherMenu_Build(u8 *self) {
 
     ((PracticePitcherMenu *)self)->playerCard = PlayerCard_CreateIn(self, (void *)Screen_GetLayer(self, 2), 0, 0, 0);
     Pane_SetRoot((void *)PlayerCard_GetNode(((PracticePitcherMenu *)self)->playerCard), 0);
-    pos = Layout_GetPlace(0x495, 0x400BADF0);
+    pos = Layout_GetPlace(FILE_env_camp, 0x400BADF0);
     PlayerCard_SetPos(((PracticePitcherMenu *)self)->playerCard, pos[0], pos[1]);
     PlayerCard_SetSide(((PracticePitcherMenu *)self)->playerCard, 0);
     PracticePitcherMenu_UpdatePlayerCard(self);
@@ -1182,21 +1186,21 @@ extern "C" void PracticePitcherMenu_Build(u8 *self) {
     Pane_SetRoot(self + 0x2BE0, 0);
     ((PracticePitcherMenu *)self)->panel3B9C = Screen_CreatePanel(self + 0x2BE0, 0);
     Pane_SetRoot(((PracticePitcherMenu *)self)->panel3B9C, 0);
-    pos = Layout_GetPlace(0x495, 0x400BAE00);
+    pos = Layout_GetPlace(FILE_env_camp, 0x400BAE00);
     Pane_SetPosXY(((PracticePitcherMenu *)self)->panel3B9C, pos[0], pos[1]);
     (*(Panel298F54 **)(self + 0x3B9C))->vf3C(339.0f, 83.0f);
     ((PracticePitcherMenu *)self)->surfBuilder = SurfBuilder_Create(64);
     for (i = 0; i < 5; i++) {
-        SurfBuilder_AddFromFile(((PracticePitcherMenu *)self)->surfBuilder, 0x495, rowIds298F54_6E6FC[i]);
+        SurfBuilder_AddFromFile(((PracticePitcherMenu *)self)->surfBuilder, FILE_env_camp, rowIds298F54_6E6FC[i]);
     }
     Screen_AttachNode(self + 0x2E80, ((PracticePitcherMenu *)self)->panel3B9C);
     Pane_SetRoot(self + 0x2E80, 0);
     Picture_SetData(self + 0x2E80, SurfBuilder_Build(((PracticePitcherMenu *)self)->surfBuilder, 1));
     f32 rowX, rowY, step, stepY;
-    pos = Layout_GetPlace(0x495, 0x40044D20);
+    pos = Layout_GetPlace(FILE_env_camp, 0x40044D20);
     rowX = pos[0];
     rowY = pos[1];
-    pos = Layout_GetPlace(0x495, 0x40044D24);
+    pos = Layout_GetPlace(FILE_env_camp, 0x40044D24);
     step = pos[0] - rowX;
     stepY = pos[1] - rowY;
     for (i = 0; i < 5; i++) {
@@ -1213,7 +1217,7 @@ extern "C" void PracticePitcherMenu_Build(u8 *self) {
     ((PracticePitcherMenu *)self)->cursorFrame61F0 = CursorFrame_New(((PracticePitcherMenu *)self)->panel3B9C, 0);
     Pane_SetRoot(((PracticePitcherMenu *)self)->cursorFrame61F0, 0);
     CursorFrame_SetSize(((PracticePitcherMenu *)self)->cursorFrame61F0, 55.0f, 67.0f);
-    pos = Layout_GetPlace(0x495, 0x40099D78);
+    pos = Layout_GetPlace(FILE_env_camp, 0x40099D78);
     ((PracticePitcherMenu *)self)->unk62AC = 23.0f;
     ((PracticePitcherMenu *)self)->unk62B8 = 8.0f;
     ((PracticePitcherMenu *)self)->unk62C4 = 60.0f;
@@ -1227,30 +1231,30 @@ extern "C" void PracticePitcherMenu_Build(u8 *self) {
     Pane_SetRoot(((PracticePitcherMenu *)self)->panel3BA0, 0);
     (*(Panel298F54 **)(self + 0x3BA0))->vf3C(339.0f, 328.0f);
     if (((PracticePitcherMenu *)self)->unk62F8)
-        pos = Layout_GetPlace(0x495, panelIds298F54_6E710[0]);
+        pos = Layout_GetPlace(FILE_env_camp, panelIds298F54_6E710[0]);
     else
-        pos = Layout_GetPlace(0x495, panelIds298F54_6E710[1]);
+        pos = Layout_GetPlace(FILE_env_camp, panelIds298F54_6E710[1]);
     Pane_SetPosXY(((PracticePitcherMenu *)self)->panel3BA0, pos[0], pos[1]);
     ((PracticePitcherMenu *)self)->button = Button_Create(self, ((PracticePitcherMenu *)self)->panel3BA0);
     Pane_SetRoot(((PracticePitcherMenu *)self)->button, 0);
-    Button_SetPicture(((PracticePitcherMenu *)self)->button, 0x495, 0x400C4300);
+    Button_SetPicture(((PracticePitcherMenu *)self)->button, FILE_env_camp, 0x400C4300);
     f32 x1, y1, dx1, dy1;
     f32 x2, y2, dx2, dy2;
-    pos = Layout_GetPlace(0x495, 0x400C34F0);
+    pos = Layout_GetPlace(FILE_env_camp, 0x400C34F0);
     x1 = pos[0];
     y1 = pos[1];
-    dx1 = Layout_GetPlace(0x495, 0x400C34F4)[0] - x1;
-    dy1 = Layout_GetPlace(0x495, 0x400C34FC)[1] - y1;
-    pos = Layout_GetPlace(0x495, 0x400C34F8);
+    dx1 = Layout_GetPlace(FILE_env_camp, 0x400C34F4)[0] - x1;
+    dy1 = Layout_GetPlace(FILE_env_camp, 0x400C34FC)[1] - y1;
+    pos = Layout_GetPlace(FILE_env_camp, 0x400C34F8);
     x2 = pos[0];
     y2 = pos[1];
-    dx2 = Layout_GetPlace(0x495, 0x400C3500)[0] - x2;
-    dy2 = Layout_GetPlace(0x495, 0x400C3504)[1] - y2;
+    dx2 = Layout_GetPlace(FILE_env_camp, 0x400C3500)[0] - x2;
+    dy2 = Layout_GetPlace(FILE_env_camp, 0x400C3504)[1] - y2;
     for (i = 0; i < 12; i++) {
         Screen_AttachNode(((Layout298F54A *)self)->items[i], ((PracticePitcherMenu *)self)->panel3BA0);
         Pane_SetRoot(((Layout298F54A *)self)->items[i], 0);
         Picture_SetAutoPos(((Layout298F54A *)self)->items[i], 0);
-        Picture_Load(((Layout298F54A *)self)->items[i], 0x495, lbl_1_data_6E718[29]);
+        Picture_Load(((Layout298F54A *)self)->items[i], FILE_env_camp, lbl_1_data_6E718[29]);
         if (i < 6) {
             Pane_SetX(((Layout298F54A *)self)->items[i], x1 + (dx1 * (order298F54_6E790[0][i] % 3)));
             Pane_SetY(((Layout298F54A *)self)->items[i], y1 + (dy1 * (order298F54_6E790[0][i] / 3)));
@@ -1259,10 +1263,10 @@ extern "C" void PracticePitcherMenu_Build(u8 *self) {
             Pane_SetY(((Layout298F54A *)self)->items[i], y2 + (dy2 * (order298F54_6E790[1][i - 6] / 3)));
         }
     }
-    ((PracticePitcherMenu *)self)->unk3B80 = (u32)FileData_LoadPalette(0x495, 0x400E5200);
+    ((PracticePitcherMenu *)self)->unk3B80 = (u32)FileData_LoadPalette(FILE_env_camp, 0x400E5200);
     ((PracticePitcherMenu *)self)->unk3B84 = 1;
     ((PracticePitcherMenu *)self)->unk3B88 = self + 0x3B80;
-    ((PracticePitcherMenu *)self)->unk3B8C = (u32)FileData_LoadPalette(0x495, 0x400E4FE0);
+    ((PracticePitcherMenu *)self)->unk3B8C = (u32)FileData_LoadPalette(FILE_env_camp, 0x400E4FE0);
     ((PracticePitcherMenu *)self)->unk3B90 = 1;
     ((PracticePitcherMenu *)self)->unk3B94 = self + 0x3B8C;
     ((PracticePitcherMenu *)self)->cursorFrame61F4 = CursorFrame_New(((PracticePitcherMenu *)self)->panel3BA0, 0);
@@ -1316,12 +1320,12 @@ extern "C" void PracticePitcherMenu_Build(u8 *self) {
     ((PracticePitcherMenu *)self)->panel6204 = Screen_CreatePanel((void *)Screen_GetLayer(self, 12), 4);
     Pane_SetRoot(((PracticePitcherMenu *)self)->panel6204, 0);
     (*(Panel298F54 **)(self + 0x6204))->vf3C(78.0f, 65.0f);
-    origin = Layout_GetPlace(0x1084, 0x40000050);
+    origin = Layout_GetPlace(FILE_env_camp_course_select, 0x40000050);
     Pane_SetPosXY(((PracticePitcherMenu *)self)->panel6204, origin[0], origin[1]);
     ((PracticePitcherMenu *)self)->teamCell = TeamCell_Create((void *)Screen_GetLayer(self, 12), Match_GetTeam(0), 2);
     if (Team_IsArrange(Match_GetTeam(0)))
         (*(VObjF **)(self + 0x6200))->vf40(Arrange_GetTeam(Match_GetTeam(0)));
-    pos = Layout_GetPlace(0x687, 0x40068980);
+    pos = Layout_GetPlace(FILE_env_team_logo, 0x40068980);
     Pane_SetPosXY(((PracticePitcherMenu *)self)->teamCell, origin[0] + pos[0], origin[1] + pos[1]);
     Pane_SetRoot(((PracticePitcherMenu *)self)->teamCell, 0);
     PracticePitcherMenu_AddHelpItems(self, (u32)((PracticePitcherMenu *)self)->unk62F4);
@@ -1435,9 +1439,9 @@ extern "C" void PracticePitcherMenu_RefreshPitchIcons(void *screen, s32 player) 
         cell = &self->shown[self->slot[k]];
         if (PitchSlot_GetType(cell) != 0) {
             if (PitchSlot_GetType(cell) == 1 && *(s8 *)Text_GetLanguage() == 1) {
-                Picture_Load(self->items[k], 0x495, lbl_1_data_6E718[29]);
+                Picture_Load(self->items[k], FILE_env_camp, lbl_1_data_6E718[29]);
             } else {
-                Picture_Load(self->items[k], 0x495, lbl_1_data_6E718[PitchSlot_GetType(cell)]);
+                Picture_Load(self->items[k], FILE_env_camp, lbl_1_data_6E718[PitchSlot_GetType(cell)]);
             }
             if (k < 6) {
                 Picture_SetPalettes(self->items[k], self->colorA);

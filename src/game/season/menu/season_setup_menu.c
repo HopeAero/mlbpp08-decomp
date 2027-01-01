@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -1043,7 +1044,7 @@ extern "C" void SeasonSetupMenu_StartLeave(u8 *arg0) {
 
 #pragma cplusplus reset
 
-const s32 lbl_1_rodata_40930[2] = { 1987, 0 };
+const s32 lbl_1_rodata_40930[2] = { FILE_season_opening_startsetting, 0 };
 /* Loads the resources for the Season setup screen. */
 void SeasonSetupMenu_RequestFiles(void *arg0) {
     extern void *Season_GetData(void);
@@ -1095,7 +1096,7 @@ void SeasonSetupMenu_Build(u8 *arg0) {
     extern void SeasonSetupMenu_BuildSetupRows(void *);
     extern void SeasonSetupMenu_RefreshSetupCursor(void *, int);
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x7C3, 0x40000264);
+    Screen_AddTitle(arg0, FILE_season_opening_startsetting, 0x40000264);
     ListCursor_SetVerticalMode(arg0 + 0x2BA8, 0);
     ListCursor_InitLine(arg0 + 0x2BA8, 2, 0, 0);
     SeasonSetupMenu_BuildSetupRows(arg0);
@@ -1208,11 +1209,13 @@ void SeasonSetupMenu_RefreshSetupCursor(void *arg0, int arg1) {
     } else {
         f32 buf[4] __attribute__((aligned(16)));
         s32 idx = ListCursor_GetIndex(self + 0x2BA8);
-        CursorFrame_FitPictureFromFile(*(void **)(self + 0x2C20), 0x7C3, sTitle66A9A4_15B7C8[0], 1);
-        SeasonLayout_GetPicturePosition(buf, 0x7C3, sMsg66A9A4_15B7B8[idx]);
+        CursorFrame_FitPictureFromFile(*(void **)(self + 0x2C20), FILE_season_opening_startsetting, sTitle66A9A4_15B7C8[0], 1);
+        SeasonLayout_GetPicturePosition(buf, FILE_season_opening_startsetting, sMsg66A9A4_15B7B8[idx]);
         Pane_SetPos(*(void **)(self + 0x2C20), buf);
-        CursorFrame_SetWidth(*(void **)(self + 0x2C20), SeasonLayout_GetMarkerWidth(0x7C3, sPos66A9A4[0], sPos66A9A4[1]));
-        CursorFrame_SetHeight(*(void **)(self + 0x2C20), SeasonLayout_GetMarkerHeight(0x7C3, sPos66A9A4[0], sPos66A9A4[1]));
+        CursorFrame_SetWidth(*(void **)(self + 0x2C20), SeasonLayout_GetMarkerWidth(FILE_season_opening_startsetting,
+            sPos66A9A4[0], sPos66A9A4[1]));
+        CursorFrame_SetHeight(*(void **)(self + 0x2C20), SeasonLayout_GetMarkerHeight(FILE_season_opening_startsetting,
+            sPos66A9A4[0], sPos66A9A4[1]));
         HelpBox_SetText(*(void **)(self + 0x2C24), Text_GetSeasonText(0x10, idx + 1));
     }
 }
@@ -1251,7 +1254,7 @@ extern "C" void SeasonSetupMenu_BuildSetupRows(Self66AB04 *self) {
     self->f2C38 = SeasonButton_New((void *)Screen_GetLayer(self, 0xC), 0);
     Pane_SetRoot(self->f2C38, 0);
     f32 p[4] __attribute__((aligned(16)));
-    SeasonLayout_GetPicturePosition(p, 0x7C3, 0x40000074);
+    SeasonLayout_GetPicturePosition(p, FILE_season_opening_startsetting, 0x40000074);
     Pane_SetPos(self->f2C38, p);
     {
         u8 *w;
@@ -1268,10 +1271,12 @@ extern "C" void SeasonSetupMenu_BuildSetupRows(Self66AB04 *self) {
             *(void **)(w + 0x2C28) = Window_New();
             Pane_SetRoot(*(void **)(w + 0x2C28), 0);
             Window_SetImmediateDraw(*(void **)(w + 0x2C28), 0);
-            Window_AddPicture(*(void **)(w + 0x2C28), 0x7C3, sTitle66A9A4_15B7C8[0], 0x7C3, *d);
-            Window_AddPicture(*(void **)(w + 0x2C28), 0x7C3, *pa, 0x7C3, *pb);
+            Window_AddPicture(*(void **)(w + 0x2C28), FILE_season_opening_startsetting, sTitle66A9A4_15B7C8[0],
+                FILE_season_opening_startsetting, *d);
+            Window_AddPicture(*(void **)(w + 0x2C28), FILE_season_opening_startsetting, *pa, FILE_season_opening_startsetting, *pb);
             Window_FlushBatch(*(void **)(w + 0x2C28));
-            *(void **)(w + 0x2C30) = Picture_AddFromFile((void *)Screen_GetLayer(self, 9), 0x7C3, 0x400003F4, *d);
+            *(void **)(w + 0x2C30) = Picture_AddFromFile((void *)Screen_GetLayer(self, 9),
+                FILE_season_opening_startsetting, 0x400003F4, *d);
             (*(Obj66AB04 **)(w + 0x2C30))->v10(0);
              w += 4; d++; pb++; pa++;
         }
@@ -1280,7 +1285,7 @@ extern "C" void SeasonSetupMenu_BuildSetupRows(Self66AB04 *self) {
     Pane_SetRoot(self->f2C24, 0);
     HelpBox_SetLines(self->f2C24, 2);
     f32 q[4] __attribute__((aligned(16)));
-    SeasonLayout_GetPicturePosition(q, 0x7C3, 0x40000070);
+    SeasonLayout_GetPicturePosition(q, FILE_season_opening_startsetting, 0x40000070);
     Pane_SetPos(self->f2C24, q);
     self->f2C20 = CursorFrame_New((void *)Screen_GetLayer(self, 9), 0);
     Pane_SetRoot(self->f2C20, 0);

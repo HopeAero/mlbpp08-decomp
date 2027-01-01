@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/success/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
@@ -36,7 +37,7 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 extern void *Picture_AddFromImage(void *, void *, s16 *);
 
 #include "item_data.h"
-const s32 lbl_1_rodata_1A130[2] = { 0x104C, 0 };
+const s32 lbl_1_rodata_1A130[2] = { FILE_ScsAssessment, 0 };
 u32 lbl_1_data_5A380[5] = {
     0x400009EC, 0x400013AC, 0x40001944, 0x4000188C, 0x40001944,
 };

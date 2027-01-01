@@ -1,5 +1,6 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -208,7 +209,7 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma opt_common_subs off
 class O49AD5C { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V49AD5C;
-s32 lbl_1_data_13CD48[2] = { 0x1054, 0x104A };
+s32 lbl_1_data_13CD48[2] = { FILE_mylife_mydata_profile_cell, 0x104A };
 s32 frame49AD5C[1] = { 0x40001E18 };
 s32 lbl_1_data_13CD54[3] = { 0x400000E0, 0x400000EC, 0x400000E8 };
 extern "C" void LifeYearRow_Build(u8 *self, u32 n, u32 *values)

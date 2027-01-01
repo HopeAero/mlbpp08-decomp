@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -640,7 +641,7 @@ extern "C" void SeasonTurnMenu_StartLeave(void *arg0) {
 
 #pragma cplusplus reset
 
-const s32 lbl_1_rodata_40308[2] = { 3051, 0 };
+const s32 lbl_1_rodata_40308[2] = { FILE_season_turn, 0 };
 /* Loads the resources for the roster moves screen. */
 void SeasonTurnMenu_RequestFiles(void *arg0) {
     fn_1_230268(arg0);
@@ -656,7 +657,7 @@ void SeasonTurnMenu_InitButtons(u8 *arg0);
 /* Sets up the roster moves screen. */
 void SeasonTurnMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0xBEB, panelScene_65D7E8);
+    Screen_AddTitle(arg0, FILE_season_turn, panelScene_65D7E8);
     SeasonTurnMenu_BuildParts(arg0);
     SeasonTurnMenu_InitButtons(arg0);
     SeasonTurnMenu_SetStep(arg0, 0);
@@ -810,18 +811,18 @@ extern "C" void SeasonTurnMenu_BuildParts(void *self_) {
     WindowHolder_Set(&self->m2C1C, ((void *(*)(void *))Window_New)((void *)Screen_GetLayer(self, 9)));
     Window_SetImmediateDraw(WindowHolder_Access(&self->m2C1C), 0);
     Pane_SetRoot(WindowHolder_Access(&self->m2C1C), 0);
-    Window_AddPictureArray(WindowHolder_Access(&self->m2C1C), 0xBEB, &titleScene_65DD04, 1, 0, 0);
+    Window_AddPictureArray(WindowHolder_Access(&self->m2C1C), FILE_season_turn, &titleScene_65DD04, 1, 0, 0);
     Window_FlushBatch(WindowHolder_Access(&self->m2C1C));
     V65DD04 v, w;
     for (i = 0; i < 2; i++) {
         MenuButtonHolder_Set(&self->m2C20[i], SeasonButton_New((void *)Screen_GetLayer(self, 0xC), i));
         Pane_SetRoot(MenuButtonHolder_Access(&self->m2C20[i]), 0);
-        SeasonLayout_GetPicturePosition(&v, 0xBEB, numberPlaces_65DD04[i]);
+        SeasonLayout_GetPicturePosition(&v, FILE_season_turn, numberPlaces_65DD04[i]);
         Pane_SetPos(MenuButtonHolder_Access(&self->m2C20[i]), &v);
     }
     SeasonMessagePanelHolder_Set((VObjDel649A74 **)&self->m2C28, (VObjDel649A74 *)SeasonMessagePanel_New(self, (void *)Screen_GetLayer(self, 9)));
     Pane_SetRoot(SeasonMessagePanelHolder_Get(&self->m2C28), 0);
-    SeasonLayout_GetPicturePosition(&w, 0xBEB, iconPlace_65DD04);
+    SeasonLayout_GetPicturePosition(&w, FILE_season_turn, iconPlace_65DD04);
     Pane_SetPos(SeasonMessagePanelHolder_Get(&self->m2C28), &w);
     SeasonMessagePanel_SetCharacter(SeasonMessagePanelHolder_Get(&self->m2C28), 3);
     CursorFrameHolder_Set(&self->m2C2C, CursorFrame_New((void *)Screen_GetLayer(self, 9), 0));
@@ -1147,8 +1148,8 @@ void SeasonTabbedReportMenu_BuildReportTitle(void *arg0) {
     f32 v[2] __attribute__((aligned(16)));
     int b = 0x40000000;
     int c = b + 0x284;
-    SeasonLayout_GetPicturePosition(v, 0xC5E, b + 0x50);
-    Screen_AddTitleAt(arg0, v[0], v[1], 0xC5E, c);
+    SeasonLayout_GetPicturePosition(v, FILE_season_point_get, b + 0x50);
+    Screen_AddTitleAt(arg0, v[0], v[1], FILE_season_point_get, c);
 }
 
 /* Refreshes the tabbed Season report. */
@@ -1233,8 +1234,8 @@ extern void fn_1_14334(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14344(void);
-const s32 lbl_1_rodata_40328[4] = { 2942, 2945, 2944, 0 };
-const s32 lbl_1_rodata_40338[4] = { 2783, 3166, 1700, 0 };
+const s32 lbl_1_rodata_40328[4] = { FILE_season_picture_common, FILE_season_picture_logo, FILE_season_picture_text, 0 };
+const s32 lbl_1_rodata_40338[4] = { FILE_season_pawa_code, FILE_season_point_get, FILE_season_mask, 0 };
 
 /* Fills the report with match bonus categories, progress and amounts. */
 void SeasonTabbedReportMenu_FillMatchBonusRows(SeasonTabbedReportMenu *self) {

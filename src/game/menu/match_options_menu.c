@@ -1,5 +1,6 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/menu/types.h"
 #include "game/screen.h"
@@ -379,7 +380,7 @@ void *MatchOptionsMenu_GetHelpPicture(s32 arg0) {
 typedef struct { void *a; s32 b; s32 c; } T_E7460;
 extern s32 lbl_1_data_16580;
 extern T_E7460 lbl_1_bss_81F8;
-const u32 screenFilesE74[6] = { 0x1F, 0x687, 0xBDD, 0x219, 0xA9, 0 };
+const u32 screenFilesE74[6] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag, FILE_env_option, 0 };
 /* the pictures of each option: table, how many, first text */
 extern s32 lbl_1_data_166BC[];
 extern s32 lbl_1_data_166C0[];
@@ -646,7 +647,7 @@ void MatchOptionsMenu_LoadFiles(void *arg0) {
     s32 Match_GetGameMode(void);
     Scene_SetFiles(Scene_GetManager(), (void *)screenFilesE74, 1);
     if (Match_GetGameMode() == 11) {
-        Scene_AddFile(Scene_GetManager(), 0x1036);
+        Scene_AddFile(Scene_GetManager(), FILE_env_team_logo_aaa);
     }
     Screen_SetState(arg0, 2);
 }
@@ -1272,9 +1273,9 @@ extern "C" void MatchOptionItem_UpdateLayoutX(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x218) == 0) {
         Math_ClearVec4(v);
         if (((VObjE8814 *)arg0)->vf88()) {
-            Layout_LoadPoint(v, 0xA9, 0x400000AC);
+            Layout_LoadPoint(v, FILE_env_option, 0x400000AC);
         } else {
-            Layout_LoadPoint(v, 0xA9, 0x400000B0);
+            Layout_LoadPoint(v, FILE_env_option, 0x400000B0);
         }
         Pane_SetX(arg0, v[0]);
     }
@@ -1627,14 +1628,14 @@ extern "C" s32 MatchOptionsMenu_ResolveSplitJump(void *arg0, s32 arg1) {
 extern "C" void MatchOptionsMenu_BuildParts(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     Math_ClearVec4(v);
-    Layout_LoadPoint(v, 0xA9, 0x40000080);
+    Layout_LoadPoint(v, FILE_env_option, 0x40000080);
     M2C_FIELD(arg0, void **, 0x2938) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 1), 0);
     Pane_SetRoot(M2C_FIELD(arg0, void **, 0x2938), 0);
     ((fn_1_E94B0_Obj *)M2C_FIELD(arg0, void **, 0x2938))->vf3C(500.0f, 410.0f);
     Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x2938), v[0], v[1]);
-    Screen_AddPictureGroup(arg0, 0xA9, 0x400006CC, 8);
-    Screen_AddPictureGroup(arg0, 0xA9, lbl_1_data_16580, 8);
-    Screen_AddPictureGroup(arg0, 0xA9, 0x400005C8, 0xD);
+    Screen_AddPictureGroup(arg0, FILE_env_option, 0x400006CC, 8);
+    Screen_AddPictureGroup(arg0, FILE_env_option, lbl_1_data_16580, 8);
+    Screen_AddPictureGroup(arg0, FILE_env_option, 0x400005C8, 0xD);
     MatchOptionsMenu_BuildSidePanes(arg0);
     MatchOptionsMenu_BuildItems(arg0);
 }
@@ -1723,35 +1724,35 @@ extern "C" void MatchOptionsMenu_BuildSidePanes(void *self_) {
         } else {
             p = (void *)Screen_GetLayer(self, 9);
         }
-        Layout_LoadPoint(v70.v, 0xA9, row[0]);
+        Layout_LoadPoint(v70.v, FILE_env_option, row[0]);
         s->back = Screen_CreatePanel((void *)Screen_GetLayer(self, 8), 1);
         Pane_SetRoot(s->back, 0);
         ((VE95B0 *)s->back)->v3C(243.0f, 264.0f);
         Pane_SetPosXY(s->back, v70.v[0], v70.v[1]);
-        Layout_LoadPoint(v70.v, 0xA9, row[2]);
+        Layout_LoadPoint(v70.v, FILE_env_option, row[2]);
         Screen_AttachNode(s->title, (void *)p);
         Pane_SetRoot(s->title, 0);
-        Picture_Load(s->title, 0xA9, (s32)MatchOptionsMenu_GetHelpPicture(0));
+        Picture_Load(s->title, FILE_env_option, (s32)MatchOptionsMenu_GetHelpPicture(0));
         Pane_SetPosXY(s->title, v70.v[0], v70.v[1]);
         ((VE95B0 *)s->title)->v10(0);
         Math_ClearVec4(v60.v);
         Math_ClearVec4(v50.v);
-        Layout_LoadPoint(v60.v, 0xA9, row[3]);
-        Layout_LoadPoint(v50.v, 0xA9, row[4]);
+        Layout_LoadPoint(v60.v, FILE_env_option, row[3]);
+        Layout_LoadPoint(v50.v, FILE_env_option, row[4]);
         s->bar = ScrollBar_Add(self, p, 0x11, 7, 6, (s32)(v50.v[1] - v60.v[1]), 0, 0, 0.125f);
         Pane_SetRoot(fn_1_10D1C(s->bar), 0);
         ScrollBar_SetPos(s->bar, v60.v[0], v60.v[1]);
         if (Match_GetGameMode() != 3) {
-            Layout_LoadPoint(v70.v, 0xA9, row[1]);
+            Layout_LoadPoint(v70.v, FILE_env_option, row[1]);
             n = *Match_GetSide(i);
             s->team = TeamCell_CreateForMatch((void *)Screen_GetLayer(self, 13), n, i, 2, v70.v[0], v70.v[1]);
         }
         if (Match_GetGameMode() == 3) {
-            Layout_LoadPoint(v70.v, 0xA9, row[7]);
-            Screen_AddPictureAt(self, 0xA9, 0x40000910, 0xD, v70.v[0], v70.v[1]);
-            Layout_LoadPoint(v70.v, 0xA9, row[6]);
+            Layout_LoadPoint(v70.v, FILE_env_option, row[7]);
+            Screen_AddPictureAt(self, FILE_env_option, 0x40000910, 0xD, v70.v[0], v70.v[1]);
+            Layout_LoadPoint(v70.v, FILE_env_option, row[6]);
         } else {
-            Layout_LoadPoint(v70.v, 0xA9, row[5]);
+            Layout_LoadPoint(v70.v, FILE_env_option, row[5]);
         }
         {
             n = Match_GetControlMode();
@@ -1770,18 +1771,18 @@ extern "C" void MatchOptionsMenu_BuildSidePanes(void *self_) {
         Math_ClearVec4(v40.v);
         Math_ClearVec4(v30.v);
         Math_ClearVec4(v20.v);
-        Layout_LoadPoint(v40.v, 0xA9, row[8]);
-        Layout_LoadPoint(v30.v, 0xA9, row[9]);
-        Layout_LoadPoint(v20.v, 0xA9, row[10]);
+        Layout_LoadPoint(v40.v, FILE_env_option, row[8]);
+        Layout_LoadPoint(v30.v, FILE_env_option, row[9]);
+        Layout_LoadPoint(v20.v, FILE_env_option, row[10]);
         Math_ClearVec4(v10.v);
-        Layout_LoadPoint(v10.v, 0xA9, 0x40021128);
+        Layout_LoadPoint(v10.v, FILE_env_option, 0x40021128);
         for (j = 0; j < 17; j++) {
             if (i == 0) {
-                ((VE95B0 *)s->rows)->v10(Picture_AddFromFileAt(s->list, 0xA9, 0x400240C4, v10.v[0], v10.v[1] + (j * 0x20)));
+                ((VE95B0 *)s->rows)->v10(Picture_AddFromFileAt(s->list, FILE_env_option, 0x400240C4, v10.v[0], v10.v[1] + (j * 0x20)));
             }
-            a = Picture_AddFromFileAt(s->list, 0xA9, lbl_1_data_16584[j], v40.v[0], v40.v[1] + (j * 0x20));
-            b = Picture_AddFromFileAt(s->list, 0xA9, row[11], v30.v[0], v30.v[1] + (j * 0x20));
-            c = Picture_AddFromFileAt(s->list, 0xA9, row[12], v20.v[0], v20.v[1] + (j * 0x20));
+            a = Picture_AddFromFileAt(s->list, FILE_env_option, lbl_1_data_16584[j], v40.v[0], v40.v[1] + (j * 0x20));
+            b = Picture_AddFromFileAt(s->list, FILE_env_option, row[11], v30.v[0], v30.v[1] + (j * 0x20));
+            c = Picture_AddFromFileAt(s->list, FILE_env_option, row[12], v20.v[0], v20.v[1] + (j * 0x20));
             ((VE95B0 *)s->rows)->v10(a);
             ((VE95B0 *)s->rows)->v10(b);
             ((VE95B0 *)s->rows)->v10(c);
@@ -1869,19 +1870,19 @@ extern "C" void MatchOptionsMenu_BuildItems(void *self_) {
     TE9B1C *d;
 
     *(void **)(self + 0x293c) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x293c), 0xa9, 0x400007d0);
+    SurfBuilder_AddGroup(*(void **)(self + 0x293c), FILE_env_option, 0x400007d0);
     *(void **)(self + 0x3154) = SurfBuilder_Build(*(void **)(self + 0x293c), 1);
     *(void **)(self + 0x2940) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x2940), 0xa9, 0x400008d4);
+    SurfBuilder_AddGroup(*(void **)(self + 0x2940), FILE_env_option, 0x400008d4);
     *(void **)(self + 0x3158) = SurfBuilder_Build(*(void **)(self + 0x2940), 1);
     Math_ClearVec4(pos[0].v);
     Math_ClearVec4(pos[1].v);
     Math_ClearVec4(pos2[0].v);
     Math_ClearVec4(pos2[1].v);
-    Layout_LoadPoint(pos[0].v, 0xa9, 0x400000a4);
-    Layout_LoadPoint(pos[1].v, 0xa9, 0x400000a8);
-    Layout_LoadPoint(pos2[0].v, 0xa9, 0x400000b0);
-    Layout_LoadPoint(pos2[1].v, 0xa9, 0x400000b8);
+    Layout_LoadPoint(pos[0].v, FILE_env_option, 0x400000a4);
+    Layout_LoadPoint(pos[1].v, FILE_env_option, 0x400000a8);
+    Layout_LoadPoint(pos2[0].v, FILE_env_option, 0x400000b0);
+    Layout_LoadPoint(pos2[1].v, FILE_env_option, 0x400000b8);
     for (i = 0; i < 0x2e; i++) {
         side = i < 0x17 ? 0 : 1;
         t = &((SelfE9B1C *)self)->side[side];
@@ -2719,7 +2720,7 @@ extern "C" void MatchOptionsPane_Release(void *arg0) {
 extern "C" void MatchOptionsPane_SetHelpPicture(char *arg0, int arg1) {
     ((fn_1_EB824_Sub *)(arg0 + 0x20))->vf10(1);
     Picture_SetAutoPos(arg0 + 0x20, 0);
-    Picture_Load(arg0 + 0x20, 0xA9, (s32)MatchOptionsMenu_GetHelpPicture(arg1));
+    Picture_Load(arg0 + 0x20, FILE_env_option, (s32)MatchOptionsMenu_GetHelpPicture(arg1));
 }
 #pragma dont_inline reset
 #pragma cplusplus reset

@@ -384,8 +384,8 @@ s32 Shadow_CreateRenderStates(void) {
 }
 
 #pragma cplusplus on
-extern "C" void Shadow_LoadModel(VObj_8000F6C0 *arg0, s32 arg1, s32 arg2) {
-    arg0->vf44((s32)FileData_LoadModel(arg1, arg2));
+extern "C" void Shadow_LoadModel(VObj_8000F6C0 *arg0, s32 file, s32 offset) {
+    arg0->vf44((s32)FileData_LoadModel(file, offset));
 }
 #pragma cplusplus reset
 

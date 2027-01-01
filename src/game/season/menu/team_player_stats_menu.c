@@ -1,5 +1,6 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
@@ -197,7 +198,7 @@ extern "C" s32 Input_IsDeletePressed(s32);
 extern void *lbl_1_data_147354[];
 extern void *TeamPlayerStatsMenu_Create(void *);
 
-const u32 resources555[2] = { 0xC1E, 0 };
+const u32 resources555[2] = { FILE_season_list, 0 };
 s32 header555 = 0x400001C8;
 static s32 tabTex555[4] = { 0x400002C4, 0x4000027C, 0x40000234, 0x4000030C };
 static s32 listPos555 = 0x40000060;
@@ -337,7 +338,7 @@ void TeamPlayerStatsMenu_RequestFiles(void *arg0) {
 extern "C" void TeamPlayerStatsMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
     fn_1_10C98(((VObj5559D8 *)arg0)->vD0(), 1);
-    Screen_AddTitle(arg0, 0xC1E, header555);
+    Screen_AddTitle(arg0, FILE_season_list, header555);
     TeamPlayerStatsMenu_BuildPlayerStatsControls((Screen555 *)arg0);
     TeamPlayerStatsMenu_SetStep(arg0, 0);
 }
@@ -639,28 +640,28 @@ public:
 #pragma use_lmw_stmw on
 /* Creates a statistics category panel with its own artwork and list controls. */
 extern "C" void TeamPlayerStatsMenu_BuildCategoryPanel(Screen555 *self, s32 kind) {
-    self->tab[kind] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0xC1E, tabTex555[kind], tabPos555[kind]);
+    self->tab[kind] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), FILE_season_list, tabTex555[kind], tabPos555[kind]);
     if (self->single == 0 && kind == 0) {
         ((List555 *)self->tab[kind])->show(0);
     }
-    self->tabCover[kind] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0xC1E, tabTex555[3], 0);
+    self->tabCover[kind] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), FILE_season_list, tabTex555[3], 0);
     ((List555 *)self->tabCover[kind])->show(0);
     if (kind == 0) {
         self->pitcherList = TeamPlayerInfoList_New(self, (void *)Screen_GetLayer(self, 9));
         Pos555 pos;
-        SeasonLayout_GetPicturePosition(&pos, 0xC1E, listPos555);
+        SeasonLayout_GetPicturePosition(&pos, FILE_season_list, listPos555);
         ((List555 *)self->pitcherList)->setPos(&pos);
         self->list[0] = self->pitcherList;
     } else if (kind == 1) {
         self->fielderList = TeamPitchList_New(self, (void *)Screen_GetLayer(self, 9));
         Pos555 pos;
-        SeasonLayout_GetPicturePosition(&pos, 0xC1E, listPos555);
+        SeasonLayout_GetPicturePosition(&pos, FILE_season_list, listPos555);
         ((List555 *)self->fielderList)->setPos(&pos);
         self->list[1] = self->fielderList;
     } else if (kind == 2) {
         self->abilityList = TeamPlayerStatsList_New(self, (void *)Screen_GetLayer(self, 9));
         Pos555 pos;
-        SeasonLayout_GetPicturePosition(&pos, 0xC1E, listPos555);
+        SeasonLayout_GetPicturePosition(&pos, FILE_season_list, listPos555);
         ((List555 *)self->abilityList)->setPos(&pos);
         self->list[2] = self->abilityList;
     }
@@ -724,25 +725,25 @@ extern "C" void TeamPlayerStatsMenu_BuildPlayerStatsControls(Screen555 *self) {
     TeamPlayerStatsMenu_BuildCategoryPanel(self, 0);
     self->team = SeasonTeamPicker_New(self, (void *)Screen_GetLayer(self, 9), 0xF);
     Point555 teamPos;
-    SeasonLayout_GetPicturePosition(&teamPos, 0xC1E, teamPos555);
+    SeasonLayout_GetPicturePosition(&teamPos, FILE_season_list, teamPos555);
     TeamPicker_SetPos(self->team, &teamPos);
     SeasonTeamPicker_AddAllTeams(self->team);
     for (s32 i = 0; i < 3; i++) {
         Math_ClearVec4(&step);
         Point555 gap;
-        SeasonLayout_GetIntegerBounds(&gap, 0xC1E, tabPos555[0], tabPos555[1]);
+        SeasonLayout_GetIntegerBounds(&gap, FILE_season_list, tabPos555[0], tabPos555[1]);
         step.x = Rect_GetWidth(&gap);
         step.y = 0.0f;
         self->marker[i] = CursorFrame_New((void *)Screen_GetLayer(self, 0xC), 0);
         Pane_SetRoot(self->marker[i], 0);
-        CursorFrame_FitPictureFromFile(self->marker[i], 0xC1E, tabTex555[0], 1);
+        CursorFrame_FitPictureFromFile(self->marker[i], FILE_season_list, tabTex555[0], 1);
         if (self->single == 0) {
             Point555 pos;
-            SeasonLayout_GetPicturePosition(&pos, 0xC1E, tabPos555[1]);
+            SeasonLayout_GetPicturePosition(&pos, FILE_season_list, tabPos555[1]);
             TabbedScrollList_InitHeader(self->list[i], self->marker[i], &pos, &step, 2, 0, 0);
         } else {
             Point555 pos;
-            SeasonLayout_GetPicturePosition(&pos, 0xC1E, tabPos555[0]);
+            SeasonLayout_GetPicturePosition(&pos, FILE_season_list, tabPos555[0]);
             TabbedScrollList_InitHeader(self->list[i], self->marker[i], &pos, &step, 3, 0, 0);
         }
     }

@@ -1,5 +1,6 @@
 /* Functions from 0x005E3664 to 0x005E4200 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
@@ -778,37 +779,37 @@ void AllStarVotesPanel_Build(u8 *self_) {
     s32 kind;
     EventPanel_Build(self);
     TalkPanel_ShowBack(self, 0);
-    p = Layout_GetPlace(0x111E, 0x400000C0);
+    p = Layout_GetPlace(FILE_season_event_allstar_fun, 0x400000C0);
     x = p[0];
     y = p[1];
-    p = Layout_GetPlace(0x111E, 0x400000BC);
+    p = Layout_GetPlace(FILE_season_event_allstar_fun, 0x400000BC);
     x -= p[0];
     y -= p[1];
     PanelHolder_Set(&self->panel, Screen_CreatePanel(TalkPanel_GetContent(self), 0));
     Pane_SetRoot((void *)PanelHolder_Access(&self->panel), 0);
     p5E38B4((void *)PanelHolder_Access(&self->panel), x, y);
-    p = Layout_GetPlace(0x111E, 0x400000C8);
+    p = Layout_GetPlace(FILE_season_event_allstar_fun, 0x400000C8);
     x = p[0];
     y = p[1];
-    p = Layout_GetPlace(0x111E, 0x400000C4);
+    p = Layout_GetPlace(FILE_season_event_allstar_fun, 0x400000C4);
     x -= p[0];
     y -= p[1];
     self->moveX = x;
     self->moveY = y;
-    p = Layout_GetPlace(0x111E, 0x400000AC);
+    p = Layout_GetPlace(FILE_season_event_allstar_fun, 0x400000AC);
     x2 = p[0];
     x = p[1];
-    p = Layout_GetPlace(0x111E, 0x400000A8);
+    p = Layout_GetPlace(FILE_season_event_allstar_fun, 0x400000A8);
     x2 -= p[0];
     x -= p[1];
     self->rowX = x2;
     self->rowY = x;
-    p = Layout_GetPlace(0x111E, 0x400000B0);
+    p = Layout_GetPlace(FILE_season_event_allstar_fun, 0x400000B0);
     self->pos.x = p[0];
     self->pos.y = p[1];
-    p = Layout_GetPlace(0x111E, 0x400000B8);
+    p = Layout_GetPlace(FILE_season_event_allstar_fun, 0x400000B8);
     self->step.x = p[0];
-    p = Layout_GetPlace(0x111E, 0x400000B4);
+    p = Layout_GetPlace(FILE_season_event_allstar_fun, 0x400000B4);
     self->step.y = p[1];
     self->step.x -= self->pos.x;
     self->step.y -= self->pos.y;
@@ -825,19 +826,19 @@ void AllStarVotesPanel_Build(u8 *self_) {
     }
     {
         T5E38B4 t = (*(T5E38B4 *)lbl_1_rodata_3D808);
-        p = Layout_GetPlace(0x111E, 0x40000094);
+        p = Layout_GetPlace(FILE_season_event_allstar_fun, 0x40000094);
         h = p[1];
-        p = Layout_GetPlace(0x111E, 0x40000090);
+        p = Layout_GetPlace(FILE_season_event_allstar_fun, 0x40000090);
         h -= p[1];
         self->x684 = h;
         for (i = 0; i < 14; i++) {
             PlayerRowHolder_Set(&self->pieces[i], PlayerNameCard_New(PanelHolder_Get(&self->rows[0])));
             Pane_SetRoot((void *)PlayerRowHolder_Get(&self->pieces[i]), 0);
-            PlayerNameCard_PlaceParts(PlayerRowHolder_Get(&self->pieces[i]), 0x111E, &t);
+            PlayerNameCard_PlaceParts(PlayerRowHolder_Get(&self->pieces[i]), FILE_season_event_allstar_fun, &t);
         }
     }
-    p = Layout_GetPlace(0x111E, 0x400000A4);
-    fn_1_71920(self->x688, Layout_GetPlace(0x111E, 0x400000A0));
+    p = Layout_GetPlace(FILE_season_event_allstar_fun, 0x400000A4);
+    fn_1_71920(self->x688, Layout_GetPlace(FILE_season_event_allstar_fun, 0x400000A0));
     for (i = 0; i < 14; i++) {
         NumberTextHolder_Set(&self->digits[i], NumberText_Create(PanelHolder_Get(&self->rows[0]), 2, 0x10));
         Pane_SetRoot((void *)NumberTextHolder_Access(&self->digits[i]), 0);
@@ -870,7 +871,7 @@ void AllStarVotesPanel_RequestFiles(void *arg0) {
     struct Unk8 s = lbl_1_rodata_3D820;
     EventPanel_LoadFiles(arg0, &s);
 }
-__declspec(section ".rodata") struct Unk8 lbl_1_rodata_3D820 = { 4382, 0 };
+__declspec(section ".rodata") struct Unk8 lbl_1_rodata_3D820 = { FILE_season_event_allstar_fun, 0 };
 const f32 lbl_1_rodata_3D828[2] = { 0.0f, 0.0f };
 #pragma dont_inline off
 #pragma cplusplus on
@@ -897,18 +898,19 @@ void AllStarVotesPanel_ShowPage(u8 *self)
         if (*(s32 *)(self + 0x68C) > n) {
             if (n == 5) {
                 { void *o = (void *)PanelHolder_Access(self + 0x210 + j * 4); p5E3D94(o, *(s32 *)(self + 0x698), *(s32 *)(self + 0x69C)); }
-                SurfBuilder_AddGroup(ComposedPictureHolder_Get(self + 0x220 + j * 4), 0x111E, 0x400015C4);
-                SurfBuilder_AddGroup(ComposedPictureHolder_Get(self + 0x220 + j * 4), 0x111E, 0x40001760);
+                SurfBuilder_AddGroup(ComposedPictureHolder_Get(self + 0x220 + j * 4), FILE_season_event_allstar_fun, 0x400015C4);
+                SurfBuilder_AddGroup(ComposedPictureHolder_Get(self + 0x220 + j * 4), FILE_season_event_allstar_fun, 0x40001760);
             } else {
                 { void *o = (void *)PanelHolder_Access(self + 0x210 + j * 4); p5E3D94(o, *(s32 *)(self + 0x690), *(s32 *)(self + 0x694)); }
-                SurfBuilder_AddGroup(ComposedPictureHolder_Get(self + 0x220 + j * 4), 0x111E, 0x40000CF4);
-                SurfBuilder_AddGroup(ComposedPictureHolder_Get(self + 0x220 + j * 4), 0x111E, 0x4000102C);
+                SurfBuilder_AddGroup(ComposedPictureHolder_Get(self + 0x220 + j * 4), FILE_season_event_allstar_fun, 0x40000CF4);
+                SurfBuilder_AddGroup(ComposedPictureHolder_Get(self + 0x220 + j * 4), FILE_season_event_allstar_fun, 0x4000102C);
             }
-                SurfBuilder_AddGroup(ComposedPictureHolder_Get(self + 0x220 + j * 4), 0x111E, 0x40001130);
+                SurfBuilder_AddGroup(ComposedPictureHolder_Get(self + 0x220 + j * 4), FILE_season_event_allstar_fun, 0x40001130);
             {
                 s32 m = (TalkPanel_GetPage(self) * 4 + j) * 4;
                 m += *(s8 *)Text_GetLanguage() * 32;
-                SurfBuilder_AddFromFile(ComposedPictureHolder_Get(self + 0x220 + j * 4), 0x111E, *(s32 *)((u8 *)lbl_1_data_152098 + m));
+                SurfBuilder_AddFromFile(ComposedPictureHolder_Get(self + 0x220 + j * 4), FILE_season_event_allstar_fun,
+                    *(s32 *)((u8 *)lbl_1_data_152098 + m));
             }
             k = 3;
             if (n == 5) k = 5;

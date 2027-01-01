@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -2399,7 +2400,7 @@ void *CommentaryTask_Destroy(void *arg0, s32 arg1) {
         s32 i;
         s32 *p = (s32 *)arg0;
         *(void **)arg0 = ((u8 *)lbl_1_data_65990);
-        FileLoader_Release(Engine_GetFiles(), 0xA6E);
+        FileLoader_Release(Engine_GetFiles(), FILE_real_condition);
         for (i = 0; i < 156; i++) {
             p[0x2C + i] = 0;
         }
@@ -2520,12 +2521,12 @@ void CommentaryTask_Reset(void *arg0) {
 }
 
 void CommentaryTask_RequestFile(u8 *arg0) {
-    FileLoader_Request(Engine_GetFiles(), 0xA6E);
+    FileLoader_Request(Engine_GetFiles(), FILE_real_condition);
     ((CommentaryTask *)arg0)->unk34 = 1;
 }
 
 void CommentaryTask_WaitFile(u8 *arg0) {
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0xA6E) != 0) {
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_real_condition) != 0) {
         ((CommentaryTask *)arg0)->unk34 = 2;
     }
 }
@@ -2552,21 +2553,21 @@ s32 CommentaryTask_ResolveScript(void *arg0, s32 arg1) {
     s32 *p;
     s32 v;
     if (arg1 != 0) {
-        res = (s32 *)FileData_GetAddress(0xA6E, arg1);
+        res = (s32 *)FileData_GetAddress(FILE_real_condition, arg1);
         for (p = res; (v = p[0]) != 0; p += 5) {
             if (v != 0) {
-                p[0] = (s32)FileData_GetAddress(0xA6E, v);
+                p[0] = (s32)FileData_GetAddress(FILE_real_condition, v);
             }
             v = p[4];
             if (v != 0) {
-                p[4] = (s32)FileData_GetAddress(0xA6E, v);
+                p[4] = (s32)FileData_GetAddress(FILE_real_condition, v);
             }
             v = p[1];
             if (v != 0) {
                 if (p[2] == 2) {
                     p[1] = CommentaryTask_ResolveScript(arg0, v);
                 } else {
-                    p[1] = (s32)FileData_GetAddress(0xA6E, v);
+                    p[1] = (s32)FileData_GetAddress(FILE_real_condition, v);
                 }
             }
         }

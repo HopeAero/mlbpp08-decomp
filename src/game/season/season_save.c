@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -487,7 +488,7 @@ s32 WeeklyAward_GetLastWeek(void);
 }
 static inline void mark5F1124(void *marks, const s32 &cell, s32 i, s32 j) {
     f32 at[4] __attribute__((aligned(16)));
-    SeasonLayout_GetPicturePosition(at, 0xD57, cell);
+    SeasonLayout_GetPicturePosition(at, FILE_season_event_week_mvp, cell);
     WeeklyAwardRow_SetWinnerPos(marks, at, i, j);
 }
 #pragma inline_depth(8)
@@ -499,9 +500,9 @@ extern "C" void WeeklyAwardPanel_Build(void *arg0) {
     s32 second[2] = { 0x400000A0, 0x400000A4 };
     s32 places[2][2] = { { 0x40000088, 0x4000008C }, { 0x40000090, 0x40000094 } };
     
-    Window_AddPanelByPair(own5F1124(self->text, Window_New(TalkPanel_GetContent(self))), 0xD57, first, 1, 0);
-    Window_AddPanelByPair(self->text, 0xD57, second, 1, 0);
-    Window_AddText(self->text, 0xD57, 0x400006FC, 0, 0);
+    Window_AddPanelByPair(own5F1124(self->text, Window_New(TalkPanel_GetContent(self))), FILE_season_event_week_mvp, first, 1, 0);
+    Window_AddPanelByPair(self->text, FILE_season_event_week_mvp, second, 1, 0);
+    Window_AddText(self->text, FILE_season_event_week_mvp, 0x400006FC, 0, 0);
     Pane_SetRoot(own5F1124(self->marks, WeeklyAwardRow_New(TalkPanel_GetContent(self))), 0);
     WeeklyAwardRow_ResetTitlePos(self->marks);
     WeeklyAwardRow_SetTitlePosXY(self->marks, 16.0f, 23.0f);
@@ -523,7 +524,7 @@ extern "C" void WeeklyAwardPanel_Build(void *arg0) {
 #pragma cplusplus reset
 
 struct Unk12 { s32 a; s32 b; s32 c; };
-__declspec(section ".rodata") static struct Unk12 lbl_1_rodata_3DE98 = { 3415, 2364, 0 };
+__declspec(section ".rodata") static struct Unk12 lbl_1_rodata_3DE98 = { FILE_season_event_week_mvp, FILE_season_player_stats, 0 };
 void WeeklyAwardPanel_RequestFiles(void* arg0) {
     struct Unk12 s = lbl_1_rodata_3DE98;
     EventPanel_LoadFiles(arg0, &s);

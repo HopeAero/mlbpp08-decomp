@@ -1,5 +1,6 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/league/types.h"
@@ -108,10 +109,10 @@ typedef struct LeagueTeamFiguresMenu {
 } LeagueTeamFiguresMenu;
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
-    StretchBar_LoadPictures(o, 0x945, p->a, p->b, p->c);
+    StretchBar_LoadPictures(o, FILE_league_com, p->a, p->b, p->c);
 }
 static inline void fn_398330_inl_b(void *o, u32 x, T398330_B *p) {
-    Window_AddPicture(o, 0x945, x, 0x93E, p->b);
+    Window_AddPicture(o, FILE_league_com, x, FILE_league_main, p->b);
 }
 static inline void fn_3FF27C_append(LList3FF27C *list, LNode3FF27C *n) {
     n->prev = list->tail;
@@ -1176,12 +1177,12 @@ void LeagueTeamFiguresMenu_BuildTabButtons(void *arg0) {
     for (i = 0, ofs = 0; i < 2; i++) {
         *(void **)(o + 0x2C5C) = Screen_CreateButtonIcon(h, *id);
         Pane_SetRoot(*(void **)(o + 0x2C5C), 0);
-        SeasonLayout_GetPicturePosition(a, 0xBF9, read12BE48(pos, ofs + *(s32 *)(self + 0x2C54) * 8));
+        SeasonLayout_GetPicturePosition(a, FILE_league_record, read12BE48(pos, ofs + *(s32 *)(self + 0x2C54) * 8));
         Pane_SetPos(*(void **)(o + 0x2C5C), a);
         *(void **)(o + 0x2C64) = ButtonPicture_New(h);
         Pane_SetRoot(*(void **)(o + 0x2C64), 0);
         ButtonPicture_SetButton(*(void **)(o + 0x2C64), (u32)*flag, 0);
-        SeasonLayout_GetPicturePosition(b, 0xBF9, read12BE48(pos2, ofs + *(s32 *)(self + 0x2C54) * 8));
+        SeasonLayout_GetPicturePosition(b, FILE_league_record, read12BE48(pos2, ofs + *(s32 *)(self + 0x2C54) * 8));
         Pane_SetPos(*(void **)(o + 0x2C64), b);
         id++;
         o += 4;
@@ -1242,7 +1243,7 @@ extern "C" void LeagueTeamFiguresMenu_ShowPage(void *self_, s32 side) {
     s32 j;
 
     list = (E3A611C *)League_GetStandings();
-    ((void (*)(void *, s32, s32))Picture_Load)(*(void **)(self + 0x2C50), 0xBF9, ((s32 *)&lbl_1_data_12BE48)[side]);
+    ((void (*)(void *, s32, s32))Picture_Load)(*(void **)(self + 0x2C50), FILE_league_record, ((s32 *)&lbl_1_data_12BE48)[side]);
     {
         Table3A611C_1 a = lbl_1_rodata_28410;
         Table3A611C_2 b = lbl_1_rodata_28418;
@@ -1707,9 +1708,9 @@ void LeagueDayResultMenu_Build(LeagueDayResultMenu *self) {
     LeagueMainMenu_BuildMatchList((u8 *)self);
     LeagueMainMenu_BuildMatchCards((u8 *)self);
     LeagueMainMenu_BuildRanking((u8 *)self);
-    SeasonLayout_GetPicturePosition(v, 0x93E, lbl_1_data_12C1B8);
+    SeasonLayout_GetPicturePosition(v, FILE_league_main, lbl_1_data_12C1B8);
     Pane_SetPos(self->leagueMatchList, v);
-    SeasonLayout_GetPicturePosition(w, 0x93E, lbl_1_data_12C1BC);
+    SeasonLayout_GetPicturePosition(w, FILE_league_main, lbl_1_data_12C1BC);
     Pane_SetPos(self->unk2BF8, w);
     LeagueMatchList_SetKind(self->leagueMatchList, 1);
     if (League_IsSkipping() != 0) {

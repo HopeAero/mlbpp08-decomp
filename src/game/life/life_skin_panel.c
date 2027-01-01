@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/life/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -487,13 +488,13 @@ extern "C" void LifeSkinPanel_Build(u8 *self)
     Math_ClearVec4(&b);
     s->x134 = (O4CCA9C *)Screen_CreatePanel(((void *(*)(void *))LifeInputPanel_GetGroup)(self), 1);
     ((void (*)(void *, s32))Pane_SetRoot)(s->x134, 0);
-    SeasonLayout_GetPicturePosition(&c, 0xFA3, 0x400411F8);
-    SeasonLayout_GetPicturePosition(&d, 0xFA3, 0x400411FC);
+    SeasonLayout_GetPicturePosition(&c, FILE_mylife_myplayer_info_input, 0x400411F8);
+    SeasonLayout_GetPicturePosition(&d, FILE_mylife_myplayer_info_input, 0x400411FC);
     s->x134->v3C(d.x - c.x, d.y - c.y);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(s->x134, c.x, c.y);
     Screen_AttachNode(self + 0x140, (void *)(((s32 (*)(void *))LifeInputPanel_GetGroup)(self)));
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x140, 0);
-    Picture_Load(self + 0x140, 0xFA3, 0x40041320);
+    Picture_Load(self + 0x140, FILE_mylife_myplayer_info_input, 0x40041320);
     Screen_AttachNode(self + 0x240, (void *)(((s32 (*)(void *))LifeInputPanel_GetGroup)(self)));
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x240, 0);
     V4CCA9C e;
@@ -503,27 +504,27 @@ extern "C" void LifeSkinPanel_Build(u8 *self)
     Screen_AttachNode(self + 0x920, (void *)((self + 0x240)));
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x920, 0);
     V4CCA9C f;
-    SeasonLayout_GetPicturePosition(&f, 0xFA3, 0x40041208);
+    SeasonLayout_GetPicturePosition(&f, FILE_mylife_myplayer_info_input, 0x40041208);
     ((void (*)(void *, void *))Math_CopyVec4_F118)(self + 0xB00, &f);
     V4CCA9C g;
-    SeasonLayout_GetPicturePosition(&g, 0xFA3, 0x4004120C);
+    SeasonLayout_GetPicturePosition(&g, FILE_mylife_myplayer_info_input, 0x4004120C);
     s->xb10 = ((s32 (*)(f32))__cvt_fp2unsigned)(g.x - s->xb00);
     V4CCA9C h;
-    SeasonLayout_GetPicturePosition(&h, 0xFA3, 0x40041210);
+    SeasonLayout_GetPicturePosition(&h, FILE_mylife_myplayer_info_input, 0x40041210);
     s->xb14 = ((s32 (*)(f32))__cvt_fp2unsigned)(h.y - s->xb04);
     for (i = 0; i < 6; i++) {
         Screen_AttachNode(self + (u8)i * 0x100 + 0x320, (void *)((self + 0x920)));
         ((void (*)(void *, s32))Pane_SetRoot)(self + (u8)i * 0x100 + 0x320, 0);
-        Picture_Load(self + (u8)i * 0x100 + 0x320, 0xFA3, 0x4004138C);
+        Picture_Load(self + (u8)i * 0x100 + 0x320, FILE_mylife_myplayer_info_input, 0x4004138C);
         s32 n = (u8)i;
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(&((E4CCA9C *)(self + 0x320))[(u8)i], s->xb00 + (f32)(s->xb10 * (u32)(n % 4)), s->xb04 + (f32)(s->xb14 * (u32)(n / 4)));
     }
     ((void (*)(void *, s32, s32, s32, s32))ListCursor_InitGrid)(self + 0xA8C, 6, 4, 1, 0);
     V4CCA9C i2;
-    SeasonLayout_GetPicturePosition(&i2, 0xFA3, 0x40041200);
+    SeasonLayout_GetPicturePosition(&i2, FILE_mylife_myplayer_info_input, 0x40041200);
     ((void (*)(void *, void *))Math_CopyVec4_F118)(&a, &i2);
     V4CCA9C j2;
-    SeasonLayout_GetPicturePosition(&j2, 0xFA3, 0x40041204);
+    SeasonLayout_GetPicturePosition(&j2, FILE_mylife_myplayer_info_input, 0x40041204);
     ((void (*)(void *, void *))Math_CopyVec4_F118)(&b, &j2);
     for (i = 0; i < 4; i++) {
         V4CCA9C k;
@@ -538,13 +539,13 @@ extern "C" void LifeSkinPanel_Build(u8 *self)
     }
     s->xa88 = ((void *(*)(void *, s32))CursorFrame_New)(((void *(*)(void *))LifeInputPanel_GetGroup)(self), 0);
     ((void (*)(void *, s32))Pane_SetRoot)(s->xa88, 0);
-    ((void (*)(void *, s32, s32, s32))CursorFrame_FitPictureFromFile)(s->xa88, 0xFA3, 0x4004138C, 1);
+    ((void (*)(void *, s32, s32, s32))CursorFrame_FitPictureFromFile)(s->xa88, FILE_mylife_myplayer_info_input, 0x4004138C, 1);
     ((O4CCA9C *)s->xa88)->v10(0);
     V4CCA9C l;
-    SeasonLayout_GetPicturePosition(&l, 0xFA3, 0x40041214);
+    SeasonLayout_GetPicturePosition(&l, FILE_mylife_myplayer_info_input, 0x40041214);
     ((void (*)(void *, void *))Math_CopyVec4_F118)(&a, &l);
     V4CCA9C m;
-    SeasonLayout_GetPicturePosition(&m, 0xFA3, 0x40041218);
+    SeasonLayout_GetPicturePosition(&m, FILE_mylife_myplayer_info_input, 0x40041218);
     ((void (*)(void *, void *))Math_CopyVec4_F118)(&b, &m);
     s->xa84 = ((void *(*)(void *, void *, f32, s32, s32, s32, s32, s32, s32))ScrollBar_Add)(self, ((void *(*)(void *))LifeInputPanel_GetGroup)(self), 0.125f, 2, 1, 0, (s32)(b.y - a.y), 0, 0);
     ((void (*)(void *, f32, f32))ScrollBar_SetPos)(s->xa84, a.x, a.y);
@@ -816,7 +817,7 @@ void LifeSkinPanel_StepCreateModels(void *arg0) {
         Camera_SetFov(&s->c[(u8)i], 0.38397247f);
         Math_CopyPoint(&vA0, (void *)((s32)Pane_GetPos(&s->a[(u8)i])));
         Math_CopyRect(&v90, Pane_GetRect(&s->a[(u8)i]));
-        SeasonLayout_GetPicturePosition(&v80, 0xFA3, 0x4000011C);
+        SeasonLayout_GetPicturePosition(&v80, FILE_mylife_myplayer_info_input, 0x4000011C);
         x = (v90.v[2] - v90.v[0]) / 2.0f + (vA0.v[0] + (v80.v[0] + (f32)-(Layout_GetWidth() / 2)));
         y = (v90.v[3] - v90.v[1]) / 2.0f + (vA0.v[1] + (v80.v[1] + (f32)-(Layout_GetHeight() / 2)));
         w = (f32)Screen_GetPixelWidth(Engine_GetGraphics());
@@ -853,7 +854,7 @@ void LifeSkinPanel_StepCreateModels(void *arg0) {
         call10_4CD708(&s->o[(u8)i], 0);
         MenuBatterModel_SetSide(&s->o[(u8)i], b_4CD708((u8)PackedPlayer_GetBattingSide(info)));
         p = fn_1_B9BD0(&s->o[(u8)i]);
-        Anim_StartMotion(p, 0xBFD, 0x40021DA4, 0, 2);
+        Anim_StartMotion(p, FILE_PWM_arrange_uniform, 0x40021DA4, 0, 2);
         Anim_UpdateBlend(p, 1);
     }
     *(s32 *)((u8 *)arg0 + 0x11360) = 5;

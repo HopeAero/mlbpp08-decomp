@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -1349,13 +1350,13 @@ extern "C" void DraftBoard_ShowPick(u8 *arg0, s32 idx, void *arg2_) {
     } else {
         off = idx * 4;
         p = arg0 + off;
-        Picture_Load(*(void **)(p + 0x16C), 0x369, ((u32 *)lbl_1_data_15D400)[1]);
+        Picture_Load(*(void **)(p + 0x16C), FILE_season_draft, ((u32 *)lbl_1_data_15D400)[1]);
         (*(VObj679AF0 **)(p + 0x16C))->vf10(1);
-        SeasonLayout_GetColumnFirstCellPosition(buf, 0x369, ((u8 *)lbl_1_data_15D40C), idx, 0xB);
+        SeasonLayout_GetColumnFirstCellPosition(buf, FILE_season_draft, ((u8 *)lbl_1_data_15D40C), idx, 0xB);
         Pane_SetPos(*(void **)(p + 0x16C), buf);
         (*(VObj679AF0 **)(p + 0xEC))->vf10(0);
     }
-    Picture_LoadPalettes(At679AF0(arg0, off), 0x369, arg0 + 0x36C);
+    Picture_LoadPalettes(At679AF0(arg0, off), FILE_season_draft, arg0 + 0x36C);
 
 }
 #pragma pool_data reset
@@ -1381,48 +1382,48 @@ extern "C" void DraftBoard_BuildPage(S679C74 *self, s32 n, s32 *ids, s32 sel) {
     V679C74 v80, v70, v60;
     self->e0 = ((void *(*)(void *))Window_New)(self);
     Pane_SetRoot(self->e0, 0);
-    ((void (*)(void *, s32, s32, s32, s32, s32))Window_AddPanelByIds)(self->e0, 0x369, 0x400000D0, 0x400000D4, 0, 0);
-    ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(self->e0, 0x369, lbl_1_data_15D3F8[sel], 0, 0);
+    ((void (*)(void *, s32, s32, s32, s32, s32))Window_AddPanelByIds)(self->e0, FILE_season_draft, 0x400000D0, 0x400000D4, 0, 0);
+    ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(self->e0, FILE_season_draft, lbl_1_data_15D3F8[sel], 0, 0);
     self->e4 = (O679C74 *)((void *(*)(void *, s32))Screen_CreateButtonIcon)(self, 2);
     Pane_SetRoot(self->e4, 0);
-    SeasonLayout_GetPicturePosition(&v70, 0x369, 0x400000C8);
+    SeasonLayout_GetPicturePosition(&v70, FILE_season_draft, 0x400000C8);
     Pane_SetPos(self->e4, &v70);
     self->e8 = (O679C74 *)((void *(*)(void *, s32))Screen_CreateButtonIcon)(self, 3);
     Pane_SetRoot(self->e8, 0);
-    SeasonLayout_GetPicturePosition(&v60, 0x369, 0x400000CC);
+    SeasonLayout_GetPicturePosition(&v60, FILE_season_draft, 0x400000CC);
     Pane_SetPos(self->e8, &v60);
     if (sel == 0) {
         self->e4->v10(0);
     } else {
         self->e8->v10(0);
     }
-    self->m37c = ((void *(*)(s32, s32))FileData_LoadPalette)(0x369, lbl_1_data_15D440[0]);
+    self->m37c = ((void *(*)(s32, s32))FileData_LoadPalette)(FILE_season_draft, lbl_1_data_15D440[0]);
     self->a36c.n = 1;
     self->a36c.p = &self->m37c;
-    self->m380 = ((void *(*)(s32, s32))FileData_LoadPalette)(0x369, lbl_1_data_15D440[1]);
+    self->m380 = ((void *(*)(s32, s32))FileData_LoadPalette)(FILE_season_draft, lbl_1_data_15D440[1]);
     self->a374.n = 1;
     self->a374.p = &self->m380;
     Math_ClearVec4(&v80);
     for (i = 0; i < n; i++) {
         V679C74 v50, v40, v30, v20, v10;
-        SeasonLayout_GetColumnFirstCellPosition(&v50, 0x369, lbl_1_data_15D40C, i, 0xB);
+        SeasonLayout_GetColumnFirstCellPosition(&v50, FILE_season_draft, lbl_1_data_15D40C, i, 0xB);
         Math_CopyVec4_F118(&v80, &v50);
         self->ec[i] = (O679C74 *)((void *(*)(void *, s32))SeasonRosterNameRow_New)(self, 1);
         Pane_SetRoot(self->ec[i], 0);
         self->ec[i]->v10(0);
         Pane_SetPos(self->ec[i], &v80);
-        SeasonLayout_GetColumnFirstCellPosition(&v40, 0x369, lbl_1_data_15D40C, i, 0xB);
+        SeasonLayout_GetColumnFirstCellPosition(&v40, FILE_season_draft, lbl_1_data_15D40C, i, 0xB);
         Math_CopyVec4_F118(&v80, &v40);
-        self->m16c[i] = Picture_AddFromFile(self, 0x369, lbl_1_data_15D400[0], 0);
+        self->m16c[i] = Picture_AddFromFile(self, FILE_season_draft, lbl_1_data_15D400[0], 0);
         Pane_SetRoot(self->m16c[i], 0);
         Pane_SetPos(self->m16c[i], &v80);
-        SeasonLayout_GetColumnFirstCellPosition(&v30, 0x369, lbl_1_data_15D430, i, 0xB);
+        SeasonLayout_GetColumnFirstCellPosition(&v30, FILE_season_draft, lbl_1_data_15D430, i, 0xB);
         Math_CopyVec4_F118(&v80, &v30);
-        self->m1ec[i] = Picture_AddFromFile(self, 0x369, lbl_1_data_15D408, 0);
+        self->m1ec[i] = Picture_AddFromFile(self, FILE_season_draft, lbl_1_data_15D408, 0);
         Pane_SetRoot(self->m1ec[i], 0);
         Pane_SetPos(self->m1ec[i], &v80);
-        Picture_LoadPalettes(self->m1ec[i], 0x369, &self->a374);
-        SeasonLayout_GetColumnFirstCellPosition(&v20, 0x369, lbl_1_data_15D418, i, 0xB);
+        Picture_LoadPalettes(self->m1ec[i], FILE_season_draft, &self->a374);
+        SeasonLayout_GetColumnFirstCellPosition(&v20, FILE_season_draft, lbl_1_data_15D418, i, 0xB);
         Math_CopyVec4_F118(&v80, &v20);
         self->m26c[i] = ((void *(*)(void *, s32, s32))NumberText_Create)(self, 6, 0x10);
         Pane_SetRoot(self->m26c[i], 0);
@@ -1431,7 +1432,7 @@ extern "C" void DraftBoard_BuildPage(S679C74 *self, s32 n, s32 *ids, s32 sel) {
         NumberText_SetValue(self->m26c[i], i + 1, 1, 0);
         if (ids[i] == (s32)Season_GetUserTeam()) ((void (*)(void *, s32))NumberText_SetColor)(self->m26c[i], 1);
         if (i + 1 >= 10) ((void (*)(void *, f32))Pane_SetScaleX)(self->m26c[i], 0.8f);
-        SeasonLayout_GetColumnFirstCellPosition(&v10, 0x369, lbl_1_data_15D424, i, 0xB);
+        SeasonLayout_GetColumnFirstCellPosition(&v10, FILE_season_draft, lbl_1_data_15D424, i, 0xB);
         Math_CopyVec4_F118(&v80, &v10);
         self->m2ec[i] = ((void *(*)(void *, s32, s32))SeasonTeamCell_New)(self, 0, 0);
         Pane_SetRoot(self->m2ec[i], 0);

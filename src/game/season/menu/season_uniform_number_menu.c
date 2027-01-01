@@ -1,5 +1,6 @@
 /* Functions from 0x00540674 to 0x0055065C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
@@ -636,7 +637,7 @@ void SeasonUniformNumberMenu_ShowSelectedPlayerCard(void *arg0) {
     PlayerCard_ShowById(arg0, *(u16 *)((char *)arg0 + 0x2c84 + SeasonUniformNumberMenu_GetSelectedRosterIndex(arg0) * 2));
 }
 
-static const struct { s32 file; s32 kind; } screenFiles54C[1] = { { 0xBAD, 0 } };
+static const struct { s32 file; s32 kind; } screenFiles54C[1] = { { FILE_season_uniform_number, 0 } };
 void SeasonUniformNumberMenu_RequestFiles(void *);
 /* Loads the pictures for changing uniform numbers. */
 void SeasonUniformNumberMenu_RequestFiles(void *arg0) {
@@ -874,7 +875,8 @@ extern "C" void SeasonUniformNumberMenu_HandleRosterInput(u8 *self)
                         ((SeasonUniformNumberMenu *)self)->unk2E48 = 0;
                         ((SeasonUniformNumberMenu *)self)->unk2E4C = 0;
                         ListCursor_SetIndex(self + 0x2BA8, 0);
-                        ((void (*)(void *, s32, void *))SeasonLayout_GetPicturePosition)(&buf, 0xBAD, (void *)promptPos54C[0]);
+                        ((void (*)(void *, s32, void *))SeasonLayout_GetPicturePosition)(&buf,
+                            FILE_season_uniform_number, (void *)promptPos54C[0]);
                         Pane_SetPos(((SeasonUniformNumberMenu *)self)->unk2FD0, &buf);
                         (*(O54CBD4 **)(self + 0x2FD0))->v10(1);
                         ((void (*)(void *, s32))ScrollList_SetCursorStill)(((SeasonUniformNumberMenu *)self)->unk2E6C, 1);
@@ -935,14 +937,16 @@ extern "C" void SeasonUniformNumberMenu_UpdateNumberEditor(u8 *self)
     } else if (Input_IsLeftPressed(0)) {
         if (ListCursor_MoveRight(self + 0x2BA8)) {
             B54CBD4 buf;
-            ((void (*)(void *, s32, u32))SeasonLayout_GetPicturePosition)(&buf, 0xBAD, promptPos54C[ListCursor_GetIndex(self + 0x2BA8)]);
+            ((void (*)(void *, s32, u32))SeasonLayout_GetPicturePosition)(&buf, FILE_season_uniform_number,
+                promptPos54C[ListCursor_GetIndex(self + 0x2BA8)]);
             Pane_SetPos(((SeasonUniformNumberMenu *)self)->unk2FD0, &buf);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0)) {
         if (ListCursor_MoveLeft(self + 0x2BA8)) {
             B54CBD4 buf;
-            ((void (*)(void *, s32, u32))SeasonLayout_GetPicturePosition)(&buf, 0xBAD, promptPos54C[ListCursor_GetIndex(self + 0x2BA8)]);
+            ((void (*)(void *, s32, u32))SeasonLayout_GetPicturePosition)(&buf, FILE_season_uniform_number,
+                promptPos54C[ListCursor_GetIndex(self + 0x2BA8)]);
             Pane_SetPos(((SeasonUniformNumberMenu *)self)->unk2FD0, &buf);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
@@ -1304,24 +1308,24 @@ extern "C" void SeasonUniformNumberMenu_BuildRosterAndNumberPanel(void *arg0) {
     self->texts = (Widget54DC *)Window_New(ScrollListBase_GetLayerNode(self->panel, 1));
     Window_SetImmediateDraw(self->texts, 0);
     Pane_SetRoot(self->texts, 0);
-    Window_AddPanelByPair(self->texts, 0xBAD, titlePos54C, 0, 4);
-    Window_AddPanelByPair(self->texts, 0xBAD, helpPos54C, 0, 4);
-    Window_AddPanelByPair(self->texts, 0xBAD, notePos54C, 0, 5);
-    Window_AddTextArray(self->texts, 0xBAD, textId54C, 4, 0, 0);
+    Window_AddPanelByPair(self->texts, FILE_season_uniform_number, titlePos54C, 0, 4);
+    Window_AddPanelByPair(self->texts, FILE_season_uniform_number, helpPos54C, 0, 4);
+    Window_AddPanelByPair(self->texts, FILE_season_uniform_number, notePos54C, 0, 5);
+    Window_AddTextArray(self->texts, FILE_season_uniform_number, textId54C, 4, 0, 0);
     for (s32 i = 0; i < count; i++) {
-        SeasonLayout_GetGridCellPosition(&markPos, 0xBAD, usedPos54C, i, 4);
+        SeasonLayout_GetGridCellPosition(&markPos, FILE_season_uniform_number, usedPos54C, i, 4);
         s32 x = markPos.x;
         s32 y = markPos.y;
-        Window_AddPictureAtXY(self->texts, 0xBAD, digitTex54C, x, y);
+        Window_AddPictureAtXY(self->texts, FILE_season_uniform_number, digitTex54C, x, y);
     }
     Window_FlushBatch(self->texts);
     for (s32 i = 0; i < count; i++) {
-        SeasonLayout_GetGridCellPosition(&usedPos, 0xBAD, usedPos54C, i, 4);
+        SeasonLayout_GetGridCellPosition(&usedPos, FILE_season_uniform_number, usedPos54C, i, 4);
         self->used[i] = (Widget54DC *)NumberText_Create(ScrollListBase_GetLayerNode(self->panel, 1), 2, 0x10);
         Pane_SetRoot(self->used[i], 0);
         NumberText_SetAlign(self->used[i], 2);
         Pane_SetPos(self->used[i], &usedPos);
-        SeasonLayout_GetPicturePosition(&usedSize, (void *)0xBAD, digitPos54C);
+        SeasonLayout_GetPicturePosition(&usedSize, (void *)FILE_season_uniform_number, digitPos54C);
         Pane_AddPos(self->used[i], &usedSize);
         NumberText_SetUniformNumber(self->used[i], used[i], 0);
     }
@@ -1329,42 +1333,43 @@ extern "C" void SeasonUniformNumberMenu_BuildRosterAndNumberPanel(void *arg0) {
     Pane_SetRoot(self->big, 0);
     NumberText_SetAlign(self->big, 1);
     fn_1_A433C(self->big, 0x14);
-    SeasonLayout_GetPicturePosition(&bigPos, (void *)0xBAD, bigPos54C[0]);
+    SeasonLayout_GetPicturePosition(&bigPos, (void *)FILE_season_uniform_number, bigPos54C[0]);
     Pane_SetPos(self->big, &bigPos);
     self->small = (Widget54DC *)NumberText_Create(ScrollListBase_GetLayerNode(self->panel, 1), 4, 0x10);
     Pane_SetRoot(self->small, 0);
     NumberText_SetAlign(self->small, 1);
-    SeasonLayout_GetPicturePosition(&smallPos, (void *)0xBAD, bigPos54C[1]);
+    SeasonLayout_GetPicturePosition(&smallPos, (void *)FILE_season_uniform_number, bigPos54C[1]);
     Pane_SetPos(self->small, &smallPos);
-    self->prompt = (Widget54DC *)Picture_AddFromFile(ScrollListBase_GetLayerNode(self->panel, 1), 0xBAD, frameTex54C, 0);
+    self->prompt = (Widget54DC *)Picture_AddFromFile(ScrollListBase_GetLayerNode(self->panel, 1),
+        FILE_season_uniform_number, frameTex54C, 0);
     self->prompt->show(0);
     self->tabs = (Widget54DC *)TabPanel_New(ScrollListBase_GetLayerNode(self->panel, 1), 2, 0);
     Pane_SetRoot(self->tabs, 0);
-    TabPanel_SetTabPictures(self->tabs, 0xBAD, labelTex54C, 15);
-    TabPanel_SetTabPictures(self->tabs, 0xBAD, labelTexB54C, 15);
-    PageArrows_MoveIconsToLayout(self->tabs, 0xBAD, tabOn54C);
-    SeasonHelpArrows_SetButtonPositions(self->tabs, 0xBAD, tabOff54C);
+    TabPanel_SetTabPictures(self->tabs, FILE_season_uniform_number, labelTex54C, 15);
+    TabPanel_SetTabPictures(self->tabs, FILE_season_uniform_number, labelTexB54C, 15);
+    PageArrows_MoveIconsToLayout(self->tabs, FILE_season_uniform_number, tabOn54C);
+    SeasonHelpArrows_SetButtonPositions(self->tabs, FILE_season_uniform_number, tabOff54C);
     self->tabs->setMode(2);
     for (s32 i = 0; i < 2; i++) {
         self->arrows[i] = (Widget54DC *)SeasonButton_New(ScrollListBase_GetLayerNode(self->panel, 1), i);
         Pane_SetRoot(self->arrows[i], 0);
-        SeasonLayout_GetPicturePosition(&arrowPos, (void *)0xBAD, arrowPos54C[i]);
+        SeasonLayout_GetPicturePosition(&arrowPos, (void *)FILE_season_uniform_number, arrowPos54C[i]);
         Pane_SetPos(self->arrows[i], &arrowPos);
     }
-    SeasonLayout_GetIntegerBounds(&rowEnd, 0xBAD, rowPos54C[0], rowEnd54C);
+    SeasonLayout_GetIntegerBounds(&rowEnd, FILE_season_uniform_number, rowPos54C[0], rowEnd54C);
     f32 width = Rect_GetWidth(&rowEnd);
     for (s32 i = 0; i < 44; i++) {
-        SeasonLayout_GetGridCellPosition(&rowPos, 0xBAD, rowPos54C, i, 2);
+        SeasonLayout_GetGridCellPosition(&rowPos, FILE_season_uniform_number, rowPos54C, i, 2);
         self->rows[i] = (Widget54DC *)SeasonRosterNameRow_New(ScrollListBase_GetLayerNode(self->panel, 3), 1);
         Pane_SetRoot(self->rows[i], 0);
         self->rows[i]->show(0);
         Pane_SetPos(self->rows[i], &rowPos);
-        self->frames[i] = (Widget54DC *)Picture_AddFromFile(self->rows[i], 0xBAD, digitTex54C, 0);
+        self->frames[i] = (Widget54DC *)Picture_AddFromFile(self->rows[i], FILE_season_uniform_number, digitTex54C, 0);
         Pane_AddX(self->frames[i], width);
         self->digits[i] = (Widget54DC *)NumberText_Create(self->rows[i], 2, 0x10);
         Pane_SetRoot(self->digits[i], 0);
         NumberText_SetAlign(self->digits[i], 2);
-        SeasonLayout_GetPicturePosition(&digitSize, (void *)0xBAD, digitPos54C);
+        SeasonLayout_GetPicturePosition(&digitSize, (void *)FILE_season_uniform_number, digitPos54C);
         Pane_AddPos(self->digits[i], &digitSize);
         Pane_AddX(self->digits[i], width);
     }
@@ -1379,21 +1384,21 @@ extern "C" void SeasonUniformNumberMenu_BuildRosterAndNumberPanel(void *arg0) {
     }
     Math_ClearVec4(&gap);
     Math_ClearVec4(&origin);
-    SeasonLayout_GetPicturePosition(&corner, (void *)0xBAD, rowPos54C[0]);
+    SeasonLayout_GetPicturePosition(&corner, (void *)FILE_season_uniform_number, rowPos54C[0]);
     Math_CopyVec4_F118(&origin, &corner);
-    SeasonLayout_GetIntegerBounds(&cornerX, 0xBAD, rowPos54C[0], rowPos54C[1]);
+    SeasonLayout_GetIntegerBounds(&cornerX, FILE_season_uniform_number, rowPos54C[0], rowPos54C[1]);
     gap.x = Rect_GetWidth(&cornerX);
-    SeasonLayout_GetIntegerBounds(&cornerY, 0xBAD, rowPos54C[0], rowPos54C[2]);
+    SeasonLayout_GetIntegerBounds(&cornerY, FILE_season_uniform_number, rowPos54C[0], rowPos54C[2]);
     gap.y = Rect_GetHeight(&cornerY);
     ScrollList_Init(self->panel, (s32)self->cursors[1], &gap, &origin, 0x10, 44, 2);
     for (s32 i = 0; i < 44; i++) {
         ScrollListBase_AddRowNode(self->panel, self->rows[i], 0);
     }
-    ScrollListBase_AddScrollBarByIds(self->panel, 0xBAD, tabPos54C, 1);
-    TabbedScrollList_InitHeaderByIds(self->panel, self->cursors[0], 0xBAD, arrowPos54C, 2, 0, 0);
+    ScrollListBase_AddScrollBarByIds(self->panel, FILE_season_uniform_number, tabPos54C, 1);
+    TabbedScrollList_InitHeaderByIds(self->panel, self->cursors[0], FILE_season_uniform_number, arrowPos54C, 2, 0, 0);
     self->help = (Widget54DC *)HelpBox_New((void *)Screen_GetLayer(self, 0xB), 0x100, 0x30);
     Pane_SetRoot(self->help, 0);
-    SeasonLayout_GetPicturePosition(&helpPos, (void *)0xBAD, helpText54C);
+    SeasonLayout_GetPicturePosition(&helpPos, (void *)FILE_season_uniform_number, helpText54C);
     Pane_SetPos(self->help, &helpPos);
 }
 #pragma cplusplus reset

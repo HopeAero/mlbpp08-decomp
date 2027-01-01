@@ -1,5 +1,6 @@
 /* Functions from 0x003AE400 to 0x003B31E8 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -813,7 +814,7 @@ void LeagueSetupOption_SetValue(u8 *self, s32 idx) {
     }
     }
     if (v != 0) {
-        Picture_Load(*(void **)(self + 0xe0), 0x957, v);
+        Picture_Load(*(void **)(self + 0xe0), FILE_league_setup, v);
         *(s32 *)(self + 0xe4) = idx;
     }
 }
@@ -1295,8 +1296,8 @@ s32 League_GetTeamLogoFile(s32 arg_) {
     s32 n;
     s32 k;
     u8 *self = arg;
-    s32 a[32] = { 0x000000e0,0x000000e4,0x000000e5,0x000000e6,0x000000e7,0x000000e8,0x000000e9,0x000000ea,0x000000eb,0x000000ec,0x000000ed,0x000000ee,0x000000ef,0x000000f0,0x000000f1,0x000000f2,0x000000f3,0x000000f4,0x000000f5,0x000000f6,0x000000f7,0x000000f8,0x000000f9,0x000000fa,0x000000fb,0x000000fc,0x000000fd,0x000000fe,0x000000ff,0x00000100,0x00000101,0x00000102 };
-    s32 b[38] = { 0x00000158,0x00000159,0x0000015a,0x0000015b,0x0000015c,0x0000015d,0x0000015e,0x0000015f,0x00000160,0x00000161,0x00000162,0x00000163,0x00000164,0x00000165,0x00000166,0x00000167,0x00000168,0x00000169,0x0000016a,0x0000016b,0x0000016c,0x0000016d,0x0000016e,0x0000016f,0x00000f05,0x00000f06,0x00000f07,0x00000f08,0x00000f09,0x00000f0a,0x00000f0b,0x00000f0c,0x00000f0d,0x00000f0e,0x00000f0f,0x00000f10,0x00000f11,0x00000f12 };
+    s32 a[32] = { FILE_env_teamlogo01,FILE_env_teamlogo02,FILE_env_teamlogo03,FILE_env_teamlogo04,FILE_env_teamlogo05,FILE_env_teamlogo06,FILE_env_teamlogo07,FILE_env_teamlogo08,FILE_env_teamlogo09,FILE_env_teamlogo10,FILE_env_teamlogo11,FILE_env_teamlogo12,FILE_env_teamlogo13,FILE_env_teamlogo14,FILE_env_teamlogo15,FILE_env_teamlogo16,FILE_env_teamlogo17,FILE_env_teamlogo18,FILE_env_teamlogo19,FILE_env_teamlogo20,FILE_env_teamlogo21,FILE_env_teamlogo22,FILE_env_teamlogo23,FILE_env_teamlogo24,FILE_env_teamlogo25,FILE_env_teamlogo26,FILE_env_teamlogo27,FILE_env_teamlogo28,FILE_env_teamlogo29,FILE_env_teamlogo30,FILE_env_teamlogo31,FILE_env_teamlogo32 };
+    s32 b[38] = { FILE_env_arrange_logo01,FILE_env_arrange_logo02,FILE_env_arrange_logo03,FILE_env_arrange_logo04,FILE_env_arrange_logo05,FILE_env_arrange_logo06,FILE_env_arrange_logo07,FILE_env_arrange_logo08,FILE_env_arrange_logo09,FILE_env_arrange_logo10,FILE_env_arrange_logo11,FILE_env_arrange_logo12,FILE_env_arrange_logo13,FILE_env_arrange_logo14,FILE_env_arrange_logo15,FILE_env_arrange_logo16,FILE_env_arrange_logo17,FILE_env_arrange_logo18,FILE_env_arrange_logo19,FILE_env_arrange_logo20,FILE_env_arrange_logo21,FILE_env_arrange_logo22,FILE_env_arrange_logo23,FILE_env_arrange_logo24,FILE_env_arrange_logo25,FILE_env_arrange_logo26,FILE_env_arrange_logo27,FILE_env_arrange_logo28,FILE_env_arrange_logo29,FILE_env_arrange_logo30,FILE_env_arrange_logo31,FILE_env_arrange_logo32,FILE_env_arrange_logo33,FILE_env_arrange_logo34,FILE_env_arrange_logo35,FILE_env_arrange_logo36,FILE_env_arrange_logo37,FILE_env_arrange_logo38 };
     n = ((s32 (*)(u8 *))LeagueTeam_GetTeamId)(self);
     if (Team_IsArrange((s32)n) != 0) {
         u8 *p = ((u8 *(*)(u8 *))League_GetTeamSlot)(self);

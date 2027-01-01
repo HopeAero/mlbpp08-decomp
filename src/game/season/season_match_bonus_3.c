@@ -1,5 +1,6 @@
 /* Functions from 0x00699E74 to 0x0069FDB8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -266,16 +267,16 @@ extern "C" void *OptionsRow_Destroy(void *arg0, s32 arg1) {
 extern "C" void OptionsRow_Build(void *p) {
     OptionValues *t = (OptionValues *)lbl_1_data_15F990;
     u8 *arg0 = (u8 *)p;
-    *(void **)(arg0 + 0x10C) = FileData_LoadPalette(0x139, t->colors[0]);
+    *(void **)(arg0 + 0x10C) = FileData_LoadPalette(FILE_season_option, t->colors[0]);
     *(void **)(arg0 + 0x108) = arg0 + 0x10C;
     *(s32 *)(arg0 + 0x104) = 1;
-    *(void **)(arg0 + 0xF4) = Picture_AddFromFile(arg0, 0x139, ((s32 *)t)[0], 0);
+    *(void **)(arg0 + 0xF4) = Picture_AddFromFile(arg0, FILE_season_option, ((s32 *)t)[0], 0);
     Pane_SetRoot(*(void **)(arg0 + 0xF4), 0);
     *(void **)(arg0 + 0xF8) = Picture_AddEmpty(arg0);
     Pane_SetRoot(*(void **)(arg0 + 0xF8), 0);
     *(void **)(arg0 + 0xFC) = Picture_AddEmpty(arg0);
     Pane_SetRoot(*(void **)(arg0 + 0xFC), 0);
-    *(void **)(arg0 + 0x100) = Picture_AddFromFile(arg0, 0x139, ((s32 *)t)[1], 0);
+    *(void **)(arg0 + 0x100) = Picture_AddFromFile(arg0, FILE_season_option, ((s32 *)t)[1], 0);
     Pane_SetRoot(*(void **)(arg0 + 0x100), 0);
     (*(F7D0V **)(arg0 + 0x100))->v2(0);
 }
@@ -289,7 +290,7 @@ extern "C" void OptionRow_SetOption(void *arg0, int arg1, void *arg2, int arg3) 
     v = ((Vec69F8A8 *)((const u8 *)lbl_1_rodata_42240))[arg1 + arg3 * 0x12];
     row->set = v.y;
     row->index = v.x;
-    Picture_Load(row->name, 0x139, v.z);
+    Picture_Load(row->name, FILE_season_option, v.z);
     Pane_SetPos(row->name, lbl_1_bss_22B30);
     OptionRow_SetValue(arg0, arg2);
 }
@@ -438,24 +439,24 @@ extern "C" void OptionsRow_RefreshArtwork(void *arg0) {
         s32 pad = Input_GetControllerType(0);
         if (pad == 2) {
             set = sPad69FBEC;
-            row->color = FileData_LoadPalette(0x139, sColors69FBEC[set[row->value].color]);
-            Picture_Load(row->valueNode, 0x139, set[row->value].picture);
+            row->color = FileData_LoadPalette(FILE_season_option, sColors69FBEC[set[row->value].color]);
+            Picture_Load(row->valueNode, FILE_season_option, set[row->value].picture);
         } else if (pad == 1) {
             set = sSets69FBEC[row->set];
-            row->color = FileData_LoadPalette(0x139, sColors69FBEC[set[row->value].color]);
-            Picture_Load(row->valueNode, 0x139, set[row->value].picture);
+            row->color = FileData_LoadPalette(FILE_season_option, sColors69FBEC[set[row->value].color]);
+            Picture_Load(row->valueNode, FILE_season_option, set[row->value].picture);
         } else {
             set = sOther69FBEC;
-            row->color = FileData_LoadPalette(0x139, sColors69FBEC[set[row->value].color]);
-            Picture_Load(row->valueNode, 0x139, set[row->value].picture);
+            row->color = FileData_LoadPalette(FILE_season_option, sColors69FBEC[set[row->value].color]);
+            Picture_Load(row->valueNode, FILE_season_option, set[row->value].picture);
         }
     } else {
         set = sSets69FBEC[row->set];
-        row->color = FileData_LoadPalette(0x139, sColors69FBEC[set[row->value].color]);
-        Picture_Load(row->valueNode, 0x139, set[row->value].picture);
+        row->color = FileData_LoadPalette(FILE_season_option, sColors69FBEC[set[row->value].color]);
+        Picture_Load(row->valueNode, FILE_season_option, set[row->value].picture);
     }
     row->colorRef = &row->color;
-    Picture_LoadPalettes(row->valueNode, 0x139, &row->colorDesc);
+    Picture_LoadPalettes(row->valueNode, FILE_season_option, &row->colorDesc);
     Pane_SetPos(row->valueNode, lbl_1_bss_22B40);
 }
 

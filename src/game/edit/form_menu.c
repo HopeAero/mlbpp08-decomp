@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -296,14 +297,14 @@ extern "C" void FormMenu_Build(void *arg0) {
     }
     fn_1_10C98(self->vfD0(), 1);
     MenuScreen_Build(self);
-    Screen_AddTitle(self, 0xBCB, s_back_86874[0]);
+    Screen_AddTitle(self, FILE_env_player_edit_form, s_back_86874[0]);
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 3);
     Screen_AddHelpItem(self, 4);
     for (i = 0; i < 2; i++) {
         Pane_SetRoot(&self->tabs[i], 0);
-        Picture_Load(&self->tabs[i], 0xBCB, s_tabs_86874[i]);
+        Picture_Load(&self->tabs[i], FILE_env_player_edit_form, s_tabs_86874[i]);
         Screen_AttachNode(&self->tabs[i], (void *)Screen_GetLayer(self, 7));
     }
     self->cursor = (Part_86874 *)CursorFrame_New((void *)Screen_GetLayer(self, 7), 0);
@@ -312,25 +313,25 @@ extern "C" void FormMenu_Build(void *arg0) {
     Pane_SetPosXY(self->cursor, Pane_GetX(&self->tabs[0]), Pane_GetY(&self->tabs[0]));
 
     /* the list */
-    pos = Layout_GetPlace(0xBCB, s_places_86874[0]);
+    pos = Layout_GetPlace(FILE_env_player_edit_form, s_places_86874[0]);
     self->listFrame = (Part_86874 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 3), 0);
     Pane_SetRoot(self->listFrame, 0);
     self->listFrame->setSize(206.0f, 351.0f);
     Pane_SetPosXY(self->listFrame, pos[0], pos[1]);
-    pos = Layout_GetPlace(0xBCB, s_places_86874[1]);
+    pos = Layout_GetPlace(FILE_env_player_edit_form, s_places_86874[1]);
     self->listPanel = (Part_86874 *)Screen_CreatePanel(self->listFrame, 1);
     Pane_SetRoot(self->listPanel, 0);
     self->listPanel->setSize(188.0f, 333.0f);
     Pane_SetPosXY(self->listPanel, pos[0] - Pane_GetX(self->listFrame), pos[1] - Pane_GetY(self->listFrame));
-    pos = Layout_GetPlace(0xBCB, s_places_86874[4]);
+    pos = Layout_GetPlace(FILE_env_player_edit_form, s_places_86874[4]);
     self->listX = pos[0] - Pane_GetWorldX(self->listPanel);
     self->listY = pos[1] - Pane_GetWorldY(self->listPanel);
-    pos2 = Layout_GetPlace(0xBCB, s_places_86874[5]);
+    pos2 = Layout_GetPlace(FILE_env_player_edit_form, s_places_86874[5]);
     self->stepY = pos2[1] - pos[1];
-    digit = (Image_86874 *)Picture_ResolveData(0xBCB, s_digits_86874[0]);
-    pos = Layout_GetPlace(0xBCB, s_places_86874[6]);
+    digit = (Image_86874 *)Picture_ResolveData(FILE_env_player_edit_form, s_digits_86874[0]);
+    pos = Layout_GetPlace(FILE_env_player_edit_form, s_places_86874[6]);
     self->onesX = pos[0] - Pane_GetWorldX(self->listPanel) - digit->origin[4];
-    pos = Layout_GetPlace(0xBCB, s_places_86874[7]);
+    pos = Layout_GetPlace(FILE_env_player_edit_form, s_places_86874[7]);
     self->tensX = pos[0] - Pane_GetWorldX(self->listPanel) - digit->origin[4];
     for (i = 0; i < 13; i++) {
         Pane_SetRoot(&self->rows[i][0], 0);
@@ -344,8 +345,8 @@ extern "C" void FormMenu_Build(void *arg0) {
     if (count < 13) {
         count = 13;
     }
-    pos = Layout_GetPlace(0xBCB, s_places_86874[8]);
-    pos2 = Layout_GetPlace(0xBCB, s_places_86874[9]);
+    pos = Layout_GetPlace(FILE_env_player_edit_form, s_places_86874[8]);
+    pos2 = Layout_GetPlace(FILE_env_player_edit_form, s_places_86874[9]);
     self->scrollBar = ScrollBar_Add(self, self->listPanel, count, 13, 12, pos2[1] - pos[1], 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(self->scrollBar), 0);
     ScrollBar_SetPos(self->scrollBar, pos[0] - Pane_GetWorldX(self->listPanel), pos[1] - Pane_GetWorldY(self->listPanel));
@@ -354,24 +355,24 @@ extern "C" void FormMenu_Build(void *arg0) {
     CursorFrame_SetSize(self->cursor, 152.0f, 19.0f);
 
     /* the information panel */
-    pos = Layout_GetPlace(0xBCB, s_places_86874[2]);
+    pos = Layout_GetPlace(FILE_env_player_edit_form, s_places_86874[2]);
     self->infoFrame = (Part_86874 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 2), 0);
     Pane_SetRoot(self->infoFrame, 0);
     self->infoFrame->setSize(275.0f, 309.0f);
     Pane_SetPosXY(self->infoFrame, pos[0], pos[1]);
     Panel_SetPalette(self->infoFrame, self->kind);
-    pos = Layout_GetPlace(0xBCB, s_places_86874[3]);
+    pos = Layout_GetPlace(FILE_env_player_edit_form, s_places_86874[3]);
     self->infoPanel = (Part_86874 *)Screen_CreatePanel(self->infoFrame, 1);
     Pane_SetRoot(self->infoPanel, 0);
     self->infoPanel->setSize(257.0f, 291.0f);
     Pane_SetPosXY(self->infoPanel, pos[0] - Pane_GetX(self->infoFrame), pos[1] - Pane_GetY(self->infoFrame));
     Pane_SetRoot(&self->title, 0);
-    Picture_Load(&self->title, 0xBCB, s_title_86874[0]);
+    Picture_Load(&self->title, FILE_env_player_edit_form, s_title_86874[0]);
     Screen_AttachNode(&self->title, (void *)self->infoPanel);
     Pane_AddPosXY(&self->title, -Pane_GetWorldX(self->infoPanel), -Pane_GetWorldY(self->infoPanel));
     for (i = 0; i < 9; i++) {
         Pane_SetRoot(&self->labels[i], 0);
-        Picture_Load(&self->labels[i], 0xBCB, s_labels_86874[i]);
+        Picture_Load(&self->labels[i], FILE_env_player_edit_form, s_labels_86874[i]);
         Screen_AttachNode(&self->labels[i], (void *)self->infoPanel);
         Pane_AddPosXY(&self->labels[i], -Pane_GetWorldX(self->infoPanel), -Pane_GetWorldY(self->infoPanel));
     }
@@ -382,11 +383,11 @@ extern "C" void FormMenu_Build(void *arg0) {
     Pane_SetRoot(&self->chosen[2], 0);
     Screen_AttachNode(&self->chosen[2], (void *)self->infoPanel);
     Pane_SetRoot(&self->kindTitle, 0);
-    Picture_Load(&self->kindTitle, 0xBCB, s_kinds_86874[2]);
+    Picture_Load(&self->kindTitle, FILE_env_player_edit_form, s_kinds_86874[2]);
     Screen_AttachNode(&self->kindTitle, (void *)self->infoPanel);
     Pane_AddPosXY(&self->kindTitle, -Pane_GetWorldX(self->infoPanel), -Pane_GetWorldY(self->infoPanel));
     Pane_SetRoot(&self->kindName, 0);
-    Picture_Load(&self->kindName, 0xBCB, s_kinds_86874[self->kind != 2 ? 1 : 0]);
+    Picture_Load(&self->kindName, FILE_env_player_edit_form, s_kinds_86874[self->kind != 2 ? 1 : 0]);
     Screen_AttachNode(&self->kindName, (void *)self->infoPanel);
     Pane_AddPosXY(&self->kindName, -Pane_GetWorldX(self->infoPanel), -Pane_GetWorldY(self->infoPanel));
 
@@ -564,20 +565,20 @@ extern "C" void FormMenu_Update(Screen_86874 *self) {
     for (i = 0; (u32)line < (u32)fn_1_873A4(self->list) && i < 13; line++, i++) {
         id = *(u16 *)fn_1_87ED4(self->list, line);
         if (id & 0x8000) {
-            Picture_Load(&self->rows[i][0], 0x104E, self->numberedNames[0]);
+            Picture_Load(&self->rows[i][0], FILE_env_shop_parts_form, self->numberedNames[0]);
             number = (id & 0x7FFF) + 1;
             self->rows[i][1].show(1);
-            Picture_Load(&self->rows[i][1], 0xBCB, s_digits_86874[number / 10]);
+            Picture_Load(&self->rows[i][1], FILE_env_player_edit_form, s_digits_86874[number / 10]);
             Pane_SetPosXY(&self->rows[i][1], self->tensX, y);
             self->rows[i][2].show(1);
-            Picture_Load(&self->rows[i][2], 0xBCB, s_digits_86874[number % 10]);
+            Picture_Load(&self->rows[i][2], FILE_env_player_edit_form, s_digits_86874[number % 10]);
             Pane_SetPosXY(&self->rows[i][2], self->onesX, y);
             if (self->hideNumbers != 0) {
                 self->rows[i][1].show(0);
                 self->rows[i][2].show(0);
             }
         } else {
-            Picture_Load(&self->rows[i][0], 0x104E, self->names[id].text);
+            Picture_Load(&self->rows[i][0], FILE_env_shop_parts_form, self->names[id].text);
             self->rows[i][1].show(0);
             self->rows[i][2].show(0);
         }
@@ -589,19 +590,19 @@ extern "C" void FormMenu_Update(Screen_86874 *self) {
     line = self->row + self->top;
     if ((u32)line < (u32)fn_1_873A4(self->list)) {
         id = *(u16 *)fn_1_87ED4(self->list, line);
-        pos = Layout_GetPlace(0xBCB, s_places_86874[10]);
-        Picture_Load(&self->chosen[0], 0x104E, (s32)Picture_GetData(&self->rows[self->row][0]));
+        pos = Layout_GetPlace(FILE_env_player_edit_form, s_places_86874[10]);
+        Picture_Load(&self->chosen[0], FILE_env_shop_parts_form, (s32)Picture_GetData(&self->rows[self->row][0]));
         Pane_SetPosXY(&self->chosen[0], pos[0] - Pane_GetWorldX(self->infoPanel), pos[1] - Pane_GetWorldY(self->infoPanel));
         if (id & 0x8000) {
-            digit = (Image_86874 *)Picture_ResolveData(0xBCB, s_digits_86874[0]);
-            pos = Layout_GetPlace(0xBCB, s_places_86874[12]);
+            digit = (Image_86874 *)Picture_ResolveData(FILE_env_player_edit_form, s_digits_86874[0]);
+            pos = Layout_GetPlace(FILE_env_player_edit_form, s_places_86874[12]);
             self->chosen[1].show(1);
-            Picture_Load(&self->chosen[1], 0x104E, (s32)Picture_GetData(&self->rows[self->row][1]));
+            Picture_Load(&self->chosen[1], FILE_env_shop_parts_form, (s32)Picture_GetData(&self->rows[self->row][1]));
             Pane_SetPosXY(&self->chosen[1], pos[0] - Pane_GetWorldX(self->infoPanel) - digit->origin[4],
                 pos[1] - Pane_GetWorldY(self->infoPanel) - digit->origin[5]);
-            pos = Layout_GetPlace(0xBCB, s_places_86874[11]);
+            pos = Layout_GetPlace(FILE_env_player_edit_form, s_places_86874[11]);
             self->chosen[2].show(1);
-            Picture_Load(&self->chosen[2], 0x104E, (s32)Picture_GetData(&self->rows[self->row][2]));
+            Picture_Load(&self->chosen[2], FILE_env_shop_parts_form, (s32)Picture_GetData(&self->rows[self->row][2]));
             Pane_SetPosXY(&self->chosen[2], pos[0] - Pane_GetWorldX(self->infoPanel) - digit->origin[4],
                 pos[1] - Pane_GetWorldY(self->infoPanel) - digit->origin[5]);
             if (self->hideNumbers != 0) {

@@ -1,5 +1,6 @@
 /* Functions from 0x00419B5C to 0x00421114 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "engine/2d/update_task.h"
@@ -230,7 +231,9 @@ extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
 extern "C" void SeasonScreen_Init(void *);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
-const s32 pageFiles419F5C[8] = { 4386, 3994, 4170, 3943, 4180, 4181, 3989, 0 };
+const s32 pageFiles419F5C[8] = { FILE_mylife_ending, FILE_mylife_pawa_code, FILE_mylife_common_number,
+    FILE_mylife_myrecord, FILE_mylife_mydata_profile_cell, FILE_mylife_mydata_profile_list, FILE_mylife_com_profile,
+    0 };
 
 /* Makes the history go up slowly, faster while down is held, and leaves at the end. */
 extern "C" void LifeCareerRoll_Update(S41A004 *self) {
@@ -365,9 +368,9 @@ extern "C" u16 LifeCareerRoll_BuildLines(void *arg0, s32 first, s32 page) {
             if (self->cell[side][i][j]) { delete self->cell[side][i][j]; self->cell[side][i][j] = 0; }
         }
     }
-    SeasonLayout_GetPicturePosition(v1.v, 0x1122, rowPosition41A3A8[0]);
-    SeasonLayout_GetPicturePosition(v2.v, 0x1122, rowStep41A3A8[0]);
-    SeasonLayout_GetPicturePosition(v3.v, 0x1122, rowStep41A3A8[1]);
+    SeasonLayout_GetPicturePosition(v1.v, FILE_mylife_ending, rowPosition41A3A8[0]);
+    SeasonLayout_GetPicturePosition(v2.v, FILE_mylife_ending, rowStep41A3A8[0]);
+    SeasonLayout_GetPicturePosition(v3.v, FILE_mylife_ending, rowStep41A3A8[1]);
     for (i = 0; i < 16 && i + first < self->count; i++) {
         p = self->list[i + first];
         year = p->year + 0x76c;
@@ -376,7 +379,7 @@ extern "C" u16 LifeCareerRoll_BuildLines(void *arg0, s32 first, s32 page) {
         for (j = 0; j < 5; j++) {
             self->cell[side][i][j] = (V41A3A8 *)NumberText_Create(self->mgr, 0xc, 0x10);
             Pane_SetRoot(self->cell[side][i][j], 0);
-            SeasonLayout_GetPicturePosition(v4.v, 0x1122, cellPosition41A3A8[j]);
+            SeasonLayout_GetPicturePosition(v4.v, FILE_mylife_ending, cellPosition41A3A8[j]);
             Pane_SetPos(self->cell[side][i][j], v4.v);
             Pane_AddY(self->cell[side][i][j], (f32)self->pos);
             NumberText_SetAlign(self->cell[side][i][j], 1);
@@ -415,7 +418,7 @@ extern "C" void LifeCareerRoll_BuildStats(u8 *arg0) {
     (*(C41B **)(arg0 + 0x2C18))->s2(0);
     LifeStatsKind_Clear(buf);
     buf[0] = 0xb;
-    SeasonLayout_GetPicturePosition(pos, 0x1122, (*(u32 *)lbl_1_data_134A70));
+    SeasonLayout_GetPicturePosition(pos, FILE_mylife_ending, (*(u32 *)lbl_1_data_134A70));
     *(void **)(arg0 + 0x3568) = LifeStatsTable_New(arg0, *(void **)(arg0 + 0x2C18), buf);
     (*(C41B **)(arg0 + 0x3568))->s5(0);
     (*(C41B **)(arg0 + 0x3568))->s8(pos[0], pos[1]);
@@ -424,7 +427,7 @@ extern "C" void LifeCareerRoll_BuildStats(u8 *arg0) {
 /* Places the statistics of the career under the last line and shows them. */
 extern "C" void LifeCareerRoll_ShowStats(u8 *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
-    SeasonLayout_GetPicturePosition(pos, 0x1122, rowStep41A3A8[0]);
+    SeasonLayout_GetPicturePosition(pos, FILE_mylife_ending, rowStep41A3A8[0]);
     *(s32 *)(arg0 + 0x2BA0) = (s32)((f32)*(s32 *)(arg0 + 0x2BA0) + pos[1]);
     (*(C41B **)(arg0 + 0x2C18))->s2(1);
     {
@@ -452,7 +455,7 @@ extern "C" void LifeCareerRoll_BuildEndSign(u8 *arg0) {
     *(void **)(arg0 + 0x356C) = LifeProfileSheet_New(*(void **)(arg0 + 0x2C1C), 1);
     Pane_SetRoot(*(void **)(arg0 + 0x356C), 0);
     (*(C41A **)(arg0 + 0x356C))->v2(1);
-    SeasonLayout_GetPicturePosition(pos, 0x1122, (*(u32 *)lbl_1_data_134A70));
+    SeasonLayout_GetPicturePosition(pos, FILE_mylife_ending, (*(u32 *)lbl_1_data_134A70));
     Pane_SetPosXY(*(void **)(arg0 + 0x356C), pos[0], pos[1]);
 }
 

@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
@@ -645,17 +646,17 @@ extern "C" void LifeStatsPanel_Build(S4D7E38 *self, s32 mode) {
     Screen_AttachNode(self->win, (void *)self);
     ATTACH4D7(self->win, 0);
     ComposedPictureHolder_Set(self->text, SurfBuilder_Create(0x40));
-    SurfBuilder_AddFromFile(ComposedPictureHolder_Get(self->text), 0x1094, 0x40000bac);
-    SurfBuilder_AddGroup(ComposedPictureHolder_Get(self->text), 0x1094, frameTex4D7[self->mode]);
-    SurfBuilder_AddGroup(ComposedPictureHolder_Get(self->text), 0x1094, titleTex4D7[self->mode]);
-    SurfBuilder_AddGroup(ComposedPictureHolder_Get(self->text), 0x1094, 0x40000c94);
+    SurfBuilder_AddFromFile(ComposedPictureHolder_Get(self->text), FILE_mylife_subinfo, 0x40000bac);
+    SurfBuilder_AddGroup(ComposedPictureHolder_Get(self->text), FILE_mylife_subinfo, frameTex4D7[self->mode]);
+    SurfBuilder_AddGroup(ComposedPictureHolder_Get(self->text), FILE_mylife_subinfo, titleTex4D7[self->mode]);
+    SurfBuilder_AddGroup(ComposedPictureHolder_Get(self->text), FILE_mylife_subinfo, 0x40000c94);
     Picture_SetData(self->win, SurfBuilder_Build(ComposedPictureHolder_Get(self->text), 1));
     for (i = 0; i < 7; i++) {
         NumberTextHolder_Set(&self->items[i], NumberText_Create(self->win, 2, 0x10));
         ATTACH4D7(NumberTextHolder_Access(&self->items[i]), 0);
         NumberText_SetAlign(NumberTextHolder_Access(&self->items[i]), 1);
         if (self->mode != 1 || i != 4) {
-            p = (s16 *)Layout_GetPlace(0x1094, numberPos4D7[self->mode][i]);
+            p = (s16 *)Layout_GetPlace(FILE_mylife_subinfo, numberPos4D7[self->mode][i]);
             PLACE4D7(NumberTextHolder_Access(&self->items[i]), p[0], p[1]);
             NumberText_SetColor(NumberTextHolder_Access(&self->items[i]), numberDigits4D7[i]);
         }
@@ -663,22 +664,22 @@ extern "C" void LifeStatsPanel_Build(S4D7E38 *self, s32 mode) {
     NumberTextHolder_Set(&self->item, NumberText_Create(self->win, 2, 0x10));
     ATTACH4D7(NumberTextHolder_Access(&self->item), 0);
     NumberText_SetAlign(NumberTextHolder_Access(&self->item), 1);
-    p = (s16 *)Layout_GetPlace(0x1094, 0x400000c8);
+    p = (s16 *)Layout_GetPlace(FILE_mylife_subinfo, 0x400000c8);
     PLACE4D7(NumberTextHolder_Access(&self->item), p[0], p[1]);
     NumberText_SetSymbol(NumberTextHolder_Access(&self->item), 0xc);
     NumberText_SetColor(NumberTextHolder_Access(&self->item), 3);
     LifePortraitFrameHolder_Set(self->sub, LifePortraitFrame_New(self->win, 0, 0));
-    p = (s16 *)Layout_GetPlace(0x1094, 0x400000e0);
+    p = (s16 *)Layout_GetPlace(FILE_mylife_subinfo, 0x400000e0);
     PLACE4D7(((void *(*)(void *))LifePortraitFrameHolder_Get)(self->sub), p[0], p[1]);
     Screen_AttachNode(self->win2, (void *)self->win);
     ATTACH4D7(self->win2, 0);
-    Picture_Load(self->win2, 0x1094, cursorTex4D7);
-    self->x208 = *(s16 *)Layout_GetPlace(0x1094, 0x400000a4);
-    p = (s16 *)Layout_GetPlace(0x1094, 0x400000a0);
+    Picture_Load(self->win2, FILE_mylife_subinfo, cursorTex4D7);
+    self->x208 = *(s16 *)Layout_GetPlace(FILE_mylife_subinfo, 0x400000a4);
+    p = (s16 *)Layout_GetPlace(FILE_mylife_subinfo, 0x400000a0);
     self->x208 -= p[0];
     fn_1_71920(self->pos, p);
     self->pos[0] = self->pos[0] + self->x208 * 0xb;
-    Picture_Load(self->win2, 0x1094, cursorTex4D7);
+    Picture_Load(self->win2, FILE_mylife_subinfo, cursorTex4D7);
     PLACE4D7(self->win2, self->pos[0], self->pos[1]);
 }
 #pragma cplusplus reset

@@ -1,5 +1,6 @@
 /* Functions from 0x0047E98C to 0x0047F3B0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -281,7 +282,7 @@ void LifeFacePicker_Build(void *arg0) {
 extern "C" void LifeFacePicker_BuildFaces(void *arg0) {
     /* The file's data from lbl_1_data_13B2A8 on, defined here so it is addressed from one base. The
        other functions of the file still name the same words as externs. */
-    static s32 id[6] = { 0xFAF, 0, 0x1F, 0x647, 0, 0 };
+    static s32 id[6] = { FILE_mylife_opening_family_wifef, 0, 0x1F, 0x647, 0, 0 };
     static s32 anims[8] = { 0x400002EC, 0x40000334, 0x4000037C, 0x400003C4, 0x4000040C, 0x40000454, 0x40000280, 0 };
     static s32 ends[2] = { 0x40000050, 0x40000054 };
     struct Slot { f32 v[4]; };

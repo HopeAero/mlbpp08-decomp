@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/life/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -220,7 +221,7 @@ void LifeOpeningMovie_LoadFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), &s, 0);
     Screen_SetState(arg0, 2);
 }
-__declspec(section ".rodata") struct Rod12_4BFE lbl_1_rodata_2EB5C = { 31, 1607, 0 };
+__declspec(section ".rodata") struct Rod12_4BFE lbl_1_rodata_2EB5C = { FILE_env_common, FILE_env_menu_common, 0 };
 
 #pragma cplusplus on
 /* Prepares the picture where the opening movie is seen. */
@@ -408,9 +409,9 @@ void *LifeItem_GetWristbandPalette(s32 arg0) {
 
 /* Gives a text of the menus of MLB Life by group and number. */
 void LifeText_Get(s32 arg0, s32 arg1) {
-    s32 *p = FileData_GetAddress(0xf9a, 0x40010000 - 0x6d0c);
-    p = FileData_GetAddress(0xf9a, p[arg0]);
-    FileData_GetAddress(0xf9a, p[arg1]);
+    s32 *p = FileData_GetAddress(FILE_mylife_pawa_code, 0x40010000 - 0x6d0c);
+    p = FileData_GetAddress(FILE_mylife_pawa_code, p[arg0]);
+    FileData_GetAddress(FILE_mylife_pawa_code, p[arg1]);
 }
 
 void fn_1_4C02C0(void) {
@@ -530,8 +531,8 @@ extern "C" void LifeInputPanel_Build(Unk4C0398 *self) {
     ((void (*)(void *, s32))Pane_SetRoot)((u8 *)self + 0x40, 0);
     self->frame = (Unk4C0398 *)Screen_CreatePanel((u8 *)self + 0x40, 0);
     ((void (*)(void *, s32))Pane_SetRoot)(self->frame, 0);
-    SeasonLayout_GetPicturePosition(b, 0xFA3, 0x40051678);
-    SeasonLayout_GetPicturePosition(a, 0xFA3, 0x4005167C);
+    SeasonLayout_GetPicturePosition(b, FILE_mylife_myplayer_info_input, 0x40051678);
+    SeasonLayout_GetPicturePosition(a, FILE_mylife_myplayer_info_input, 0x4005167C);
     self->frame->vf3C(a[0] - b[0], a[1] - b[1]);
 }
 #pragma cplusplus reset
@@ -924,30 +925,30 @@ extern "C" void LifePositionPanel_Build(Obj4C0B5C *self) {
     o = (VA4C0B5C *)((s32 (*)(s32, s32))Screen_CreatePanel)((s32)(((s32 (*)(s32))LifeInputPanel_GetGroup)((s32)(self))), (s32)(1));
     self->p134 = o;
     ((void (*)(void *, s32))Pane_SetRoot)(o, 0);
-    SeasonLayout_GetPicturePosition(v0, 0xFA3, 0x40092FB4);
-    SeasonLayout_GetPicturePosition(v1, 0xFA3, 0x40092FB8);
+    SeasonLayout_GetPicturePosition(v0, FILE_mylife_myplayer_info_input, 0x40092FB4);
+    SeasonLayout_GetPicturePosition(v1, FILE_mylife_myplayer_info_input, 0x40092FB8);
     self->p134->vf3c(v1[0] - v0[0], v1[1] - v0[1]);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self->p134, v0[0], v0[1]);
     Screen_AttachNode(self->sub, (void *)((s32)((s32 (*)(s32))LifeInputPanel_GetGroup)((s32)(self))));
     ((void (*)(void *, s32))Pane_SetRoot)(self->sub, 0);
-    Picture_Load(self->sub, 0xFA3, 0x400934E4);
-    SeasonLayout_GetPicturePosition(v2, 0xFA3, 0x40092FA0);
+    Picture_Load(self->sub, FILE_mylife_myplayer_info_input, 0x400934E4);
+    SeasonLayout_GetPicturePosition(v2, FILE_mylife_myplayer_info_input, 0x40092FA0);
     Math_CopyVec4_F118(self->x, v2);
-    SeasonLayout_GetPicturePosition(v3, 0xFA3, 0x40092FA4);
+    SeasonLayout_GetPicturePosition(v3, FILE_mylife_myplayer_info_input, 0x40092FA4);
     self->w = __cvt_fp2unsigned(v3[0] - self->x[0]);
-    SeasonLayout_GetPicturePosition(v4, 0xFA3, 0x40092FA8);
+    SeasonLayout_GetPicturePosition(v4, FILE_mylife_myplayer_info_input, 0x40092FA8);
     self->h = __cvt_fp2unsigned(v4[1] - self->x[1]);
     for (i = 0; i < 9; i++) {
         Screen_AttachNode(self->s[i], (void *)((s32)((s32 (*)(s32))LifeInputPanel_GetGroup)((s32)(self))));
         ((void (*)(void *, s32))Pane_SetRoot)(self->s[i], 0);
-        Picture_Load(self->s[i], 0xFA3, lbl_1_data_13E788[i]);
+        Picture_Load(self->s[i], FILE_mylife_myplayer_info_input, lbl_1_data_13E788[i]);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(self->s[i], self->x[0] + (f32)(self->w * (i % 3)), self->x[1] + (f32)(self->h * (i / 3)));
     }
     ListCursor_InitGrid(self->sub_b44, 9, 3, 1, 0);
     o2 = ((VB4C0B5C *(*)(s32, s32))CursorFrame_New)((s32)((s32 (*)(s32))LifeInputPanel_GetGroup)((s32)(self)), 0);
     self->pb40 = o2;
     ((void (*)(void *, s32))Pane_SetRoot)(o2, 0);
-    CursorFrame_FitPictureFromFile(self->pb40, 0xFA3, 0x40072430, 1);
+    CursorFrame_FitPictureFromFile(self->pb40, FILE_mylife_myplayer_info_input, 0x40072430, 1);
     self->pb40->vf10(0);
     LifePositionPanel_PlaceCursor((u8 *)self);
 }

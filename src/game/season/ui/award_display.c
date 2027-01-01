@@ -1,5 +1,6 @@
 /* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"
 #include "game/screen.h"
@@ -465,7 +466,7 @@ extern "C" void MonthlyAwardDisplay_Build(O3A *arg0) {
     Pane_SetRoot(arg0->f_e4, 0);
     arg0->f_e8 = PlayerNameCard_New(arg0->f_dc);
     Pane_SetRoot(arg0->f_e8, 0);
-    PlayerNameCard_PlaceParts(arg0->f_e8, 0x93C, (s32 *)&ids[8]);
+    PlayerNameCard_PlaceParts(arg0->f_e8, FILE_season_player_stats, (s32 *)&ids[8]);
     p = (void **)arg0;
     for (i = 0; i < 4; i++) {
         obj = NumberText_Create(arg0->f_dc, 2, 0x10);
@@ -478,9 +479,9 @@ extern "C" void MonthlyAwardDisplay_Build(O3A *arg0) {
     }
     arg0->f_e0 = Window_New(arg0);
     Pane_SetRoot(arg0->f_e0, 0);
-    Window_AddText(arg0->f_e0, 0x93C, ids[4], 0, 0);
+    Window_AddText(arg0->f_e0, FILE_season_player_stats, ids[4], 0, 0);
     ((V57A264 *)arg0->f_e0)->vf10(0);
-    SeasonLayout_GetPictureSpanByPair(pos, 0x93C, &ids[20]);
+    SeasonLayout_GetPictureSpanByPair(pos, FILE_season_player_stats, &ids[20]);
     Pane_SetPos(arg0->f_e0, pos);
 }
 #pragma pool_data reset
@@ -600,7 +601,7 @@ void MonthlyAwardDisplay_DrawPitchingFigures(void *__restrict arg0, void *__rest
     NumberText_SetValue(*(void **)(p + 0xF8), *(u16 *)(q + 0x24), 1, 0);
     t = lbl_1_data_14B320;
     for (i = 0; i < 4; i++) {
-        SeasonLayout_GetPicturePosition(tmp, 0x93C, *t);
+        SeasonLayout_GetPicturePosition(tmp, FILE_season_player_stats, *t);
         Pane_SetPos(*(void **)(p + 0xEC), tmp);
         t++;
         p += 4;
@@ -622,7 +623,7 @@ extern "C" void MonthlyAwardDisplay_DrawBattingFigures(void *__restrict arg0, vo
     (*(V57A1A4 **)(p + 0xF8))->vf10(0);
     t = lbl_1_data_14B320 + 4;
     for (i = 0; (short)i < 3; i++) {
-        SeasonLayout_GetPicturePosition(tmp, 0x93C, *t);
+        SeasonLayout_GetPicturePosition(tmp, FILE_season_player_stats, *t);
         Pane_SetPos(*(void **)(p + 0xEC), tmp);
         p += 4;
         t++;
@@ -642,9 +643,9 @@ s32 textIds_14B308_14B308[6] = {
 };
 /* Changes the heading for the award’s league and category. */
 void MonthlyAwardDisplay_SetAwardHeading(u8 *arg0, s32 arg1, s32 arg2) {
-    Window_AddPicture(((MonthlyAwardDisplay *)arg0)->unkE4, 0x93C, lbl_1_data_14B2F0[arg1], 0, 0);
-    PaletteWindow_SetPalette(((MonthlyAwardDisplay *)arg0)->unkE4, 0x93C, textIds_14B308_14B308[arg2]);
-    Window_AddText(((MonthlyAwardDisplay *)arg0)->unkE4, 0x93C, closeIds_14B2F8_14B2F8[arg1], 0, 0);
+    Window_AddPicture(((MonthlyAwardDisplay *)arg0)->unkE4, FILE_season_player_stats, lbl_1_data_14B2F0[arg1], 0, 0);
+    PaletteWindow_SetPalette(((MonthlyAwardDisplay *)arg0)->unkE4, FILE_season_player_stats, textIds_14B308_14B308[arg2]);
+    Window_AddText(((MonthlyAwardDisplay *)arg0)->unkE4, FILE_season_player_stats, closeIds_14B2F8_14B2F8[arg1], 0, 0);
 }
 
 #pragma dont_inline on
@@ -728,7 +729,8 @@ extern "C" s32 lbl_1_data_14B3D0[];
 extern "C" void RecordPlayerFace_ShowRecordHolder(void *arg0, u8 *arg1) {
     if (fn_1_61B3A8(arg1) != 0) {
         ((V57A948 *)arg0)->vf4C(0, arg1[0x28], arg1[0x29]);
-        Picture_Load(*(void **)((u8 *)arg0 + 0x3E8), 0xD4A, lbl_1_data_14B3D0[((s32)((*(s32 *)(arg1 + 0x28) << 20) & 0xFF800000)) >> 24]);
+        Picture_Load(*(void **)((u8 *)arg0 + 0x3E8), FILE_season_name_plate,
+            lbl_1_data_14B3D0[((s32)((*(s32 *)(arg1 + 0x28) << 20) & 0xFF800000)) >> 24]);
         (*(V57A948B **)((u8 *)arg0 + 0x3E8))->vf10(1);
     } else {
         ((V57A948 *)arg0)->vf4C(arg1 + 4, arg1[0x28], arg1[0x29]);
@@ -866,7 +868,8 @@ void fn_1_57ADBC(void) {
 }
 
 void fn_1_57ADC0(void *arg0) {
-    SeasonAnimatedPicture_PlacePicture(arg0, 0xD43, lbl_1_data_14B4E0[0], lbl_1_data_14B4E8[*(s32 *)((u8 *)arg0 + 0xF4)]);
+    SeasonAnimatedPicture_PlacePicture(arg0, FILE_season_parts_character_effect, lbl_1_data_14B4E0[0],
+        lbl_1_data_14B4E8[*(s32 *)((u8 *)arg0 + 0xF4)]);
 }
 
 #pragma dont_inline on
@@ -906,7 +909,7 @@ extern "C" void *SeasonAnimatedBanner_New(void *arg0) {
 
 /* Creates the banner picture and animation controls. */
 void SeasonAnimatedBanner_Build(void *arg0) {
-    SeasonAnimatedPicture_Build(arg0, 0xD43, 0, 0);
+    SeasonAnimatedPicture_Build(arg0, FILE_season_parts_character_effect, 0, 0);
 }
 
 void fn_1_57AF1C(void *arg0) {
@@ -998,7 +1001,9 @@ extern s32 lbl_1_data_14B558[];
 extern s32 lbl_1_data_14B550[];
 /* Selects banner artwork and placement for the current display type. */
 void SeasonAnimatedBanner_PlaceSelectedArtwork(void *arg0) {
-    SeasonAnimatedPicture_PlacePicture(arg0, 0xD43, lbl_1_data_14B550[SeasonAnimatedPicture_GetPlaceIndex(arg0)], lbl_1_data_14B558[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
+    SeasonAnimatedPicture_PlacePicture(arg0, FILE_season_parts_character_effect,
+        lbl_1_data_14B550[SeasonAnimatedPicture_GetPlaceIndex(arg0)],
+        lbl_1_data_14B558[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
 }
 
 #pragma dont_inline on

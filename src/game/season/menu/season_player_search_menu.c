@@ -1,5 +1,6 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
@@ -293,7 +294,7 @@ extern "C" void Window_AddText(void *, s32, s32, s32, s32);
 #pragma legacy_struct_alignment reset
 #pragma cplusplus reset
 
-const s32 lbl_1_rodata_37988[2] = {0xAFC,0};
+const s32 lbl_1_rodata_37988[2] = {FILE_season_search_search,0};
 const s32 lbl_1_rodata_37990[27] = {0x0, 0x0, 0x1, 0x0, 0x1, 0x1, 0x1, 0x0, 0x1, 0x1, 0x1, 0x0, 0x0, 0x0, 0x0, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x2, 0x2, 0x0, 0x0, 0x0};
 struct Obj55BE7C;
 void SeasonPlayerSearchMenu_HandleSearchHeader(u8 *);
@@ -362,7 +363,7 @@ extern "C" s32 SeasonPlayerSearchMenu_GoBack(u8 *self) {
 /* Sets up the Season player search screen. */
 extern "C" void SeasonPlayerSearchMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0xAFC, (*(u32 *)lbl_1_data_147CD0));
+    Screen_AddTitle(arg0, FILE_season_search_search, (*(u32 *)lbl_1_data_147CD0));
     ArrangeSearchMenu_BuildSearchControls(arg0);
     SeasonPlayerSearchMenu_InitSearchCursor(arg0);
 }
@@ -863,7 +864,7 @@ void ArrangeSearchMenu_RefreshSearchCursor(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
     if (arg1 != 0) {
         s32 sel = ListCursor_GetIndex(self + 0x2BA8);
-        CursorFrame_FitPictureFromFile(*(void **)(self + 0x2E5C), 0xAFC, lbl_1_data_147CE0[0], 1);
+        CursorFrame_FitPictureFromFile(*(void **)(self + 0x2E5C), FILE_season_search_search, lbl_1_data_147CE0[0], 1);
         CursorFrame_SetKind(*(void **)(self + 0x2E5C), 0);
         Pane_SetPos(*(void **)(self + 0x2E5C), Pane_GetPos(*(void **)(self + sel * 4 + 0x2D74)));
         SeasonPlayerSearchMenu_SetStep(self, 0);
@@ -871,8 +872,8 @@ void ArrangeSearchMenu_RefreshSearchCursor(void *arg0, s32 arg1) {
         f32 pos[4] __attribute__((aligned(16)));
         f32 size[4] __attribute__((aligned(16)));
         s32 sel = ListCursor_GetIndex(self + 0x2C14);
-        SeasonLayout_GetPicturePosition(pos, 0xAFC, lbl_1_data_147CD8[0]);
-        SeasonLayout_GetIntegerBounds(size, 0xAFC, lbl_1_data_147CD8[0], lbl_1_data_147CD8[1]);
+        SeasonLayout_GetPicturePosition(pos, FILE_season_search_search, lbl_1_data_147CD8[0]);
+        SeasonLayout_GetIntegerBounds(size, FILE_season_search_search, lbl_1_data_147CD8[0], lbl_1_data_147CD8[1]);
         pos[1] += (f32)(sel * Rect_GetHeight(size));
         CursorFrame_SetSize(*(void **)(self + 0x2E5C), lbl_1_bss_1EA20[0], lbl_1_bss_1EA20[1]);
         CursorFrame_SetKind(*(void **)(self + 0x2E5C), 1);
@@ -946,20 +947,20 @@ void ArrangeSearchMenu_BuildSearchControls(void *arg0) {
     SeasonPlayerSearchMenu_LoadFilterCriteria(SearchSession_Get(), self->pr);
     self->x2d60 = TabPanel_New((void *)Screen_GetLayer(self, 9), 4, 0);
     Pane_SetRoot(self->x2d60, 0);
-    TabPanel_SetTabPictures(self->x2d60, 0xafc, t104.a, 0xf);
-    TabPanel_SetTabPictures(self->x2d60, 0xafc, t8c.a, 0xf);
-    TabPanel_SetTabPictures(self->x2d60, 0xafc, tc8.a, 0xf);
-    TabPanel_SetTabPictures(self->x2d60, 0xafc, t50.a, 0xf);
-    PageArrows_MoveIconsToLayout(self->x2d60, 0xafc, t20.a);
-    SeasonHelpArrows_SetButtonPositions(self->x2d60, 0xafc, t18.a);
+    TabPanel_SetTabPictures(self->x2d60, FILE_season_search_search, t104.a, 0xf);
+    TabPanel_SetTabPictures(self->x2d60, FILE_season_search_search, t8c.a, 0xf);
+    TabPanel_SetTabPictures(self->x2d60, FILE_season_search_search, tc8.a, 0xf);
+    TabPanel_SetTabPictures(self->x2d60, FILE_season_search_search, t50.a, 0xf);
+    PageArrows_MoveIconsToLayout(self->x2d60, FILE_season_search_search, t20.a);
+    SeasonHelpArrows_SetButtonPositions(self->x2d60, FILE_season_search_search, t18.a);
     a3C_55C128(self->x2d60, 4);
     for (i = 0; i < 4; i++) {
         self->x2d64[i] = Window_New(TabPanel_GetPage(self->x2d60, i));
         Pane_SetRoot(self->x2d64[i], 0);
-        Window_AddText(self->x2d64[i], 0xafc, t40.a[i], 0, 0);
+        Window_AddText(self->x2d64[i], FILE_season_search_search, t40.a[i], 0, 0);
     }
     for (i = 0; i < 3; i++) {
-        self->x2d74[i] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xc), 0xafc, lbl_1_data_147CE0[i], 0);
+        self->x2d74[i] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xc), FILE_season_search_search, lbl_1_data_147CE0[i], 0);
     }
     for (i = 0; i < 27; i++) {
         s32 flag = 0;
@@ -980,7 +981,7 @@ void ArrangeSearchMenu_BuildSearchControls(void *arg0) {
             }
             b10_55C128(ScrollListBase_GetLayerNode(self->x2dec[i], 0), 0);
             ScrollList_SetCursorStill(self->x2dec[i], 1);
-            SeasonLayout_GetPicturePosition(&v, 0xafc, t140.a[i]);
+            SeasonLayout_GetPicturePosition(&v, FILE_season_search_search, t140.a[i]);
             b28_55C128(self->x2dec[i], &v);
         }
     }

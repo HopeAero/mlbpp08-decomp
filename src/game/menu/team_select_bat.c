@@ -1,5 +1,6 @@
 /* Functions from 0x0022B4A8 to 0x00236BB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/menu/types.h"
 #include "game/screen.h"
@@ -100,7 +101,7 @@ extern "C" void TeamSelectBat_Build(u8 *arg0, void *arg1, void *arg2, s32 arg3) 
     BatModel_SetShadow(arg0 + 0x20, 0);
 
     Screen_AttachNode(arg0 + 0x680, ModelSet_GetBatLayer(arg1));
-    ModelNode_SetModel(arg0 + 0x680, FileData_LoadModel(0x10F2, 0x40004E90));
+    ModelNode_SetModel(arg0 + 0x680, FileData_LoadModel(FILE_PWM_team_select, 0x40004E90));
     anim = (VObj22FCAC *)RenderState_Create();
     RenderState_SetLighting(anim, 1);
     RenderState_SetCulling(anim, 1);
@@ -113,7 +114,7 @@ extern "C" void TeamSelectBat_Build(u8 *arg0, void *arg1, void *arg2, s32 arg3) 
     ((VObj22FCAC *)(arg0 + 0x680))->vf10(0);
 
     Screen_AttachNode(arg0 + 0x790, ModelSet_GetBatLayer(arg1));
-    ModelNode_SetModel(arg0 + 0x790, FileData_LoadModel(0x10F2, 0x4000384C));
+    ModelNode_SetModel(arg0 + 0x790, FileData_LoadModel(FILE_PWM_team_select, 0x4000384C));
     anim = (VObj22FCAC *)RenderState_Create();
     RenderState_SetLighting(anim, 1);
     RenderState_SetCulling(anim, 1);
@@ -189,7 +190,7 @@ extern "C" void TeamSelectBat_ShowTeam(u8 *arg0, s32 arg1, s32 arg2, u32 arg3) {
         BatModel_SetOpacity(arg0 + 0x20, 0.0f);
         ((VObj22FCAC *)(arg0 + 0x20))->vf10(0);
     }
-    base = (u8 *)FileData_GetAddress(0x10F2, 0x40000020);
+    base = (u8 *)FileData_GetAddress(FILE_PWM_team_select, 0x40000020);
     entry = 0;
     switch (*(s32 *)(arg0 + 0x10)) {
     case 0:
@@ -242,7 +243,7 @@ extern "C" void TeamSelectBat_FadeToTeam(u8 *arg0, s32 arg1, s32 arg2, u32 arg3)
         BatModel_SetOpacity(arg0 + 0x20, 0.0f);
         ((VObj22FCAC *)(arg0 + 0x20))->vf10(0);
     }
-    base = (u8 *)FileData_GetAddress(0x10F2, 0x40000020);
+    base = (u8 *)FileData_GetAddress(FILE_PWM_team_select, 0x40000020);
     entry = 0;
     switch (*(s32 *)(arg0 + 0x10)) {
     case 0:
@@ -285,7 +286,7 @@ extern "C" void TeamSelectBat_ShowMiiTeam(u8 *arg0, s32 arg1, s32 arg2, s32 arg3
         BatModel_SetOpacity(arg0 + 0x20, 0.0f);
         ((VObj22FCAC *)(arg0 + 0x20))->vf10(0);
     }
-    base = (u8 *)FileData_GetAddress(0x10F2, 0x40000020);
+    base = (u8 *)FileData_GetAddress(FILE_PWM_team_select, 0x40000020);
     entry = 0;
     switch (*(s32 *)(arg0 + 0x10)) {
     case 0:
@@ -338,7 +339,7 @@ extern "C" void TeamSelectBat_FadeToMiiTeam(u8 *arg0, s32 arg1, s32 arg2, s32 ar
         BatModel_SetOpacity(arg0 + 0x20, 0.0f);
         ((VObj22FCAC *)(arg0 + 0x20))->vf10(0);
     }
-    base = (u8 *)FileData_GetAddress(0x10F2, 0x40000020);
+    base = (u8 *)FileData_GetAddress(FILE_PWM_team_select, 0x40000020);
     entry = 0;
     switch (*(s32 *)(arg0 + 0x10)) {
     case 0:
@@ -378,7 +379,7 @@ extern "C" void TeamSelectBat_FadeToMiiTeam(u8 *arg0, s32 arg1, s32 arg2, s32 ar
 #pragma opt_propagation reset
 void TeamSelectBat_ApplyLook(u8 *arg0, s32 arg1, s32 arg2, u32 arg3) {
     extern s32 lbl_1_data_60058[];
-    u8 *base = (u8 *)FileData_GetAddress(0x10F2, 0x40000020);
+    u8 *base = (u8 *)FileData_GetAddress(FILE_PWM_team_select, 0x40000020);
     u8 *entry = NULL;
     switch (*(s32 *)(arg0 + 0x10)) {
     case 0:
@@ -404,7 +405,7 @@ void TeamSelectBat_WaitStart(void) {
 
 void TeamSelectBat_PoseFigure(u8 *arg0) {
     extern s32 lbl_1_data_60058[];
-    u8 *base = (u8 *)FileData_GetAddress(0x10F2, 0x40000020);
+    u8 *base = (u8 *)FileData_GetAddress(FILE_PWM_team_select, 0x40000020);
     u8 *entry = NULL;
     switch (*(s32 *)(arg0 + 0x10)) {
     case 0:

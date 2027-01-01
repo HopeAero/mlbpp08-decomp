@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/types.h"
 #include "game/screen.h"
@@ -457,7 +458,7 @@ extern "C" void PlayerChangeScene_ShowNewPitcher(void *arg0) {
 
     Stadium_Get();
     Stadium_ShowMoundAndLines(((void *(*)(void))(u32)Ballpark_GetStadium)());
-    RecordedCamera_Load(self->view, 0xBF3, 0x40012EA4);
+    RecordedCamera_Load(self->view, FILE_demo_changepitcher, 0x40012EA4);
     for (i = 0; i < 5; i++) {
         model = Memory_New(0x70);
         if (model != 0) {
@@ -493,7 +494,7 @@ extern "C" void PlayerChangeScene_ShowNewPitcher(void *arg0) {
     }
     self->ball = object;
     Screen_AttachNode(self->ball, self->unk4C);
-    SceneObject_SetShape(self->ball, 12, 0x40000020);
+    SceneObject_SetShape(self->ball, FILE_model_game, 0x40000020);
     self->ball->setVisible(0);
     material = (Object_2ADBE4 *)RenderState_Create();
     RenderState_SetLighting(material, 0);
@@ -506,7 +507,7 @@ extern "C" void PlayerChangeScene_ShowNewPitcher(void *arg0) {
     }
     self->shadow = object;
     Screen_AttachNode(self->shadow, self->unk44);
-    SceneObject_SetShape(self->shadow, 12, 0x40003400);
+    SceneObject_SetShape(self->shadow, FILE_model_game, 0x40003400);
     self->shadow->unk44 = 0.05f;
     self->shadow->unk64 = 0.0f;
     Node3D_SetChanged(self->shadow, 1);
@@ -523,7 +524,7 @@ extern "C" void PlayerChangeScene_ShowNewPitcher(void *arg0) {
         object = (Object_2ADBE4 *)RecordedModel_Create(object);
     }
     self->unk1B08 = object;
-    RecordedModel_Load(self->unk1B08, 12, 0x400128A0, 0xBF3, 0x400139B4, 1);
+    RecordedModel_Load(self->unk1B08, FILE_model_game, 0x400128A0, FILE_demo_changepitcher, 0x400139B4, 1);
     RecordedModel_AttachTo(self->unk1B08, self->unk48);
     RecordedModel_SetVisible(self->unk1B08, 0);
     copyVec_2ADBE4(&spot, FieldScene_GetSpot(0));
@@ -651,22 +652,22 @@ extern "C" void PlayerChangeScene_UpdateWarmUp(void *arg0) {
             SceneMan_StartClip(self->models[0], PitchingForm_GetFile(pitcher), PitchingForm_GetMotion(pitcher, motion), 0);
             self->step = 1;
         } else if (self->step == 2) {
-            forms = (s32 *)FileData_GetAddress(0xBF3, 0x40013A00);
+            forms = (s32 *)FileData_GetAddress(FILE_demo_changepitcher, 0x40013A00);
             pitcher = MotionFiles_GetPitchingForm(MotionFiles_Get(), 0);
             index = PitchingForm_GetWarmUpFinishClip((s32)PitchingForm_GetNumber(pitcher));
             if (self->runnersOn) {
                 index = PitchingForm_GetWarmUpSetFinishClip((void *)PitchingForm_GetNumber(pitcher));
             }
-            SceneMan_StartClip(self->models[0], 0xBF3, forms[index], 0);
+            SceneMan_StartClip(self->models[0], FILE_demo_changepitcher, forms[index], 0);
             self->step = 3;
         } else if (self->step == 3) {
-            forms = (s32 *)FileData_GetAddress(0xBF3, 0x40013A10);
+            forms = (s32 *)FileData_GetAddress(FILE_demo_changepitcher, 0x40013A10);
             pitcher = MotionFiles_GetPitchingForm(MotionFiles_Get(), 0);
             index = PitchingForm_GetWarmUpReturnClip((s32)PitchingForm_GetNumber(pitcher));
             if (self->runnersOn) {
                 index = PitchingForm_GetWarmUpSetReturnClip((void *)PitchingForm_GetNumber(pitcher));
             }
-            SceneMan_StartClip(self->models[0], 0xBF3, forms[index], 0);
+            SceneMan_StartClip(self->models[0], FILE_demo_changepitcher, forms[index], 0);
             self->step = 4;
         } else if (self->step == 4) {
             pitcher = MotionFiles_GetPitchingForm(MotionFiles_Get(), 0);
@@ -737,19 +738,19 @@ extern "C" void PlayerChangeScene_WalkNewBatter(void *arg0, void *batter) {
     player = (Object_2ADBE4 *)DressedFieldModel_New(self->unk70, 1);
     player->setVisible(1);
     if (Random_GetBelow_8005F600(2) == 0) {
-        RecordedCamera_Load(self->view, 0xBF4, 0x400093D8);
-        DressedFieldModel_SetClip((u8 *)player, 0xBF4, 0x40004444);
+        RecordedCamera_Load(self->view, FILE_demo_changebatter, 0x400093D8);
+        DressedFieldModel_SetClip((u8 *)player, FILE_demo_changebatter, 0x40004444);
         RecordedCamera_SetFrame(self->view, 0, 0);
     } else {
-        RecordedCamera_Load(self->view, 0xBF4, 0x400093D8);
-        DressedFieldModel_SetClip((u8 *)player, 0xBF4, 0x40001244);
+        RecordedCamera_Load(self->view, FILE_demo_changebatter, 0x400093D8);
+        DressedFieldModel_SetClip((u8 *)player, FILE_demo_changebatter, 0x40001244);
         RecordedCamera_SetFrame(self->view, 1, 0);
         object = Memory_New(0x80);
         if (object != 0) {
             object = RecordedModel_Create(object);
         }
         self->unk1AF4 = object;
-        RecordedModel_Load(self->unk1AF4, 0xBF4, 0x4000002C, 0xBF4, 0x40007F54, 1);
+        RecordedModel_Load(self->unk1AF4, FILE_demo_changebatter, 0x4000002C, FILE_demo_changebatter, 0x40007F54, 1);
         RecordedModel_AttachTo(self->unk1AF4, self->unk48);
     }
     copyPoint_2ADBE4(&place, Ballpark_GetBattingOnDeckSpot(Stadium_Get()));

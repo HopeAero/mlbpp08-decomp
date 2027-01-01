@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -454,7 +455,7 @@ extern "C" void SuccessOrderBoard_Build(void *arg0) {
     for (i = 0; i <= 1; i++) {
         p->x120[i] = (V *)Screen_CreatePanel(p->x10C[i], 2);
         Pane_SetRoot(p->x120[i], 0);
-        pos = Layout_GetPlace(0xBE1, lbl_1_data_5A9B8[i]);
+        pos = Layout_GetPlace(FILE_ScsShiaiOrder, lbl_1_data_5A9B8[i]);
         Pane_SetPosXY(p->x120[i], (f32)pos[0], (f32)(pos[1] + 0x1C));
         if (i == 0) {
             p->x120[i]->v3C(190.0f, 316.0f);
@@ -474,14 +475,14 @@ extern "C" void SuccessOrderBoard_Build(void *arg0) {
     for (i = 0; i < 2; i++) {
         m = i + 2;
         p->xF8[m] = (s32)SurfBuilder_Create(0x40);
-        pos = Layout_GetPlace(0xBE1, lbl_1_data_5A9B8[i]);
+        pos = Layout_GetPlace(FILE_ScsShiaiOrder, lbl_1_data_5A9B8[i]);
         x = pos[0];
-        SurfBuilder_AddGroupAt((void *)p->xF8[m], 0xBE1, lbl_1_data_5A9A8[i], x, pos[1] + 0x1C);
+        SurfBuilder_AddGroupAt((void *)p->xF8[m], FILE_ScsShiaiOrder, lbl_1_data_5A9A8[i], x, pos[1] + 0x1C);
         if (i == 1) {
             if (p->x502 < 9) {
                 x += 12;
             }
-            SurfBuilder_AddGroupAt((void *)p->xF8[m], 0xBE1, lbl_1_data_5A9A8[2], x, pos[1] + 0x1C);
+            SurfBuilder_AddGroupAt((void *)p->xF8[m], FILE_ScsShiaiOrder, lbl_1_data_5A9A8[2], x, pos[1] + 0x1C);
         }
         Picture_SetData((void *)p->x10C[m], (void *)((s32)SurfBuilder_Build((void *)p->xF8[m], 1)));
     }
@@ -499,7 +500,7 @@ extern "C" void SuccessOrderBoard_Build(void *arg0) {
     if (g != 0) {
         SuccessWindow_AddTitleBar(g, (void *)p->x108);
     }
-    SurfBuilder_AddGroupAt((void *)p->x108, 0xBE1, lbl_1_data_5A9A8[3], 0, 0);
+    SurfBuilder_AddGroupAt((void *)p->x108, FILE_ScsShiaiOrder, lbl_1_data_5A9A8[3], 0, 0);
     Picture_SetData((void *)p->x11C, (void *)((s32)SurfBuilder_Build((void *)p->x108, 1)));
 }
 #pragma cplusplus reset

@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -364,7 +365,8 @@ extern "C" void Screen_WaitFiles(void *);
 extern "C" void PracticeCourseMenu_Build(u8 *self);
 extern "C" void PracticeCourseMenu_Update(ObjA8F60 *arg0);
 extern "C" void PracticeCourseMenu_StoreCourses(u8 *arg0);
-const s32 lbl_1_rodata_239F0[8] = { 3977, 4228, 308, 1673, 1671, 3037, 537, 0 };
+const s32 lbl_1_rodata_239F0[8] = { FILE_env_course_select_plate, FILE_env_camp_course_select, FILE_env_ability_block,
+    FILE_env_ability_chr, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag, 0 };
 
 extern "C" void PracticeCourseMenu_Build(u8 *self) {
     s16 *p;
@@ -373,17 +375,17 @@ extern "C" void PracticeCourseMenu_Build(u8 *self) {
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
-    Screen_AddTitle(self, 0x1084, 0x40000194);
+    Screen_AddTitle(self, FILE_env_camp_course_select, 0x40000194);
     ((PracticeCourseMenu *)self)->panel = Screen_CreatePanel((void *)Screen_GetLayer(self, 0xc), 4);
     Pane_SetRoot(((PracticeCourseMenu *)self)->panel, 0);
     (*(ObjA2A8BD4 **)(self + 0x2a28))->vf3C(78.0f, 65.0f);
-    p = Layout_GetPlace(0x1084, 0x40000050);
+    p = Layout_GetPlace(FILE_env_camp_course_select, 0x40000050);
     Pane_SetPosXY(((PracticeCourseMenu *)self)->panel, p[0], p[1]);
     ((PracticeCourseMenu *)self)->teamCell = TeamCell_Create((void *)Screen_GetLayer(self, 0xc), Match_GetTeam(0), 2);
     if (Team_IsArrange(Match_GetTeam(0)) != 0) {
         (*(ObjB2A8BD4 **)(self + 0x2a24))->vf40(Arrange_GetTeam(Match_GetTeam(0)));
     }
-        q = Layout_GetPlace(0x687, 0x40068980);
+        q = Layout_GetPlace(FILE_env_team_logo, 0x40068980);
         Pane_SetPosXY(((PracticeCourseMenu *)self)->teamCell, p[0] + q[0], p[1] + q[1]);
     Pane_SetRoot(((PracticeCourseMenu *)self)->teamCell, 0);
     if (Match_GetPracticeSettings()[0xa] == 0) {
@@ -393,12 +395,12 @@ extern "C" void PracticeCourseMenu_Build(u8 *self) {
         PlayerCard_SetSide(((PracticeCourseMenu *)self)->playerCard, 0);
         PlayerCard_SetVisible(((PracticeCourseMenu *)self)->playerCard, 1);
         PlayerCard_SetPlayer(((PracticeCourseMenu *)self)->playerCard, (void *)((self + 0x2938)));
-        s16 *r = Layout_GetPlace(0x1084, 0x40000054);
+        s16 *r = Layout_GetPlace(FILE_env_camp_course_select, 0x40000054);
         PlayerCard_SetPos(((PracticeCourseMenu *)self)->playerCard, r[0], r[1]);
-        r = Layout_GetPlace(0x1084, 0x40000058);
+        r = Layout_GetPlace(FILE_env_camp_course_select, 0x40000058);
         ((PracticeCourseMenu *)self)->zoneGrid = ZoneGrid_New(self, (void *)Screen_GetLayer(self, 0xa), 0, r[0], r[1]);
     } else {
-        s16 *r = Layout_GetPlace(0x1084, 0x4000005c);
+        s16 *r = Layout_GetPlace(FILE_env_camp_course_select, 0x4000005c);
         ((PracticeCourseMenu *)self)->zoneGrid = ZoneGrid_New(self, (void *)Screen_GetLayer(self, 0xa), 0, r[0], r[1]);
     }
     (*(ObjC2A8BD4 **)(self + 0x2a20))->vf20(*(u16 *)(gGameState + 0x13e));

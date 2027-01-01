@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
@@ -1839,7 +1840,7 @@ void PracticeState_LeavePauseToScreen(u8 *arg0) {
     }
 }
 const s32 lbl_1_rodata_25EF0[2] = { 0, 0 };
-const s32 lbl_1_rodata_25EF8[2] = { 1707, 0 };
+const s32 lbl_1_rodata_25EF8[2] = { FILE_PWM_mot_long_Main, 0 };
 const f32 lbl_1_rodata_25F00 = 0.0f;
 
 /* Waits until the game is on screen again (practice). */
@@ -1865,7 +1866,7 @@ void PracticeState_RequestPauseFiles(u8 *arg0)
 /* Waits until the shared files are loaded (practice). */
 void PracticeState_WaitPauseFiles(u8 *arg0) {
     extern void PracticeState_NextStep(void *);
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x460) != 0) {
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_env_game_mlb) != 0) {
         PracticeState_NextStep(arg0 + 0x3AA8);
     }
 }

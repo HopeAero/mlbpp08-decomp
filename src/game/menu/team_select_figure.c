@@ -1,5 +1,6 @@
 /* Functions from 0x0022B4A8 to 0x00236BB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/menu/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -154,14 +155,14 @@ extern "C" void SeasonMessageWindow_Build(void *arg0) {
     for (i = 0; i < 2; i++) {
         p[0xEC / 4] = Window_New(*(void **)(self + 0xE8));
         if (Match_IsLifeMode()) {
-            Window_AddText(p[0xEC / 4], 0xA69, tbl[2], 0, 0);
+            Window_AddText(p[0xEC / 4], FILE_season_window_message, tbl[2], 0, 0);
         } else {
-            Window_AddText(p[0xEC / 4], 0xA69, tbl[1], 0, 0);
+            Window_AddText(p[0xEC / 4], FILE_season_window_message, tbl[1], 0, 0);
         }
         p++;
     }
     ((VObj22E214 *)*(void **)(self + 0xF0))->vf10(0);
-    *(void **)(self + 0xF4) = Picture_AddFromFile(*(void **)(self + 0xE8), 0xA69, tbl[0], 0);
+    *(void **)(self + 0xF4) = Picture_AddFromFile(*(void **)(self + 0xE8), FILE_season_window_message, tbl[0], 0);
 }
 #pragma pool_data reset
 
@@ -324,14 +325,14 @@ void TeamSelectFigure_SetRole(void *arg0, s32 arg1) {
 #pragma dont_inline on
 void TeamSelectFigure_SetMotion(void *arg0, void *arg1) {
     void *p = (u8 *)arg0 + 0x250;
-    Anim_SetMotion(p, 0x10f2, lbl_1_data_5FFE0[M2C_FIELD(arg1, s32 *, 0x30)], 0, 2);
+    Anim_SetMotion(p, FILE_PWM_team_select, lbl_1_data_5FFE0[M2C_FIELD(arg1, s32 *, 0x30)], 0, 2);
     Anim_SetFrame(p, 0, 2, M2C_FIELD(arg1, f32 *, 8));
     Anim_SetMirrored(p, M2C_FIELD(arg1, u8 *, 0xc));
 }
 
 void TeamSelectFigure_FadeToMotion(void *arg0, void *arg1, f32 arg2) {
     void *p = (u8 *)arg0 + 0x250;
-    Anim_FadeToMotion(p, 0x10f2, lbl_1_data_5FFEC[M2C_FIELD(arg1, s32 *, 0x30)], 2);
+    Anim_FadeToMotion(p, FILE_PWM_team_select, lbl_1_data_5FFEC[M2C_FIELD(arg1, s32 *, 0x30)], 2);
     Anim_SetFrame(p, 0, 2, M2C_FIELD(arg1, f32 *, 8));
     Anim_SetMirrored(p, M2C_FIELD(arg1, u8 *, 0xc));
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x006BE1F0 to 0x006BE8C0 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -348,7 +349,7 @@ extern "C" void SeasonPracticeArrow_Build(u8 *arg0) {
     void *obj;
     VObjB *old;
     Pane_SetRoot(arg0, 0);
-    obj = Picture_AddFromFile(arg0, 0x13A, *(u32 *)lbl_1_data_161D48, 0);
+    obj = Picture_AddFromFile(arg0, FILE_season_practice, *(u32 *)lbl_1_data_161D48, 0);
     old = *(VObjB **)(arg0 + 0xE8);
     if (old != 0 && old != obj && old != 0) {
         old->vf08(1);

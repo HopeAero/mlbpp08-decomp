@@ -1,5 +1,6 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/ui/types.h"
 #include "game/screen.h"
@@ -1358,15 +1359,15 @@ extern "C" void *StretchFrame_GetColorStep(void *__restrict arg0, s32 idx_)
                     e->p = &e->snd;
                     if (k == 0) {
                         if (idx == 0) {
-                            e->snd = (s32)FileData_LoadPalette(0x1F, 0x40088860);
+                            e->snd = (s32)FileData_LoadPalette(FILE_env_common, 0x40088860);
                         } else {
-                            e->snd = (s32)FileData_LoadPalette(0x1F, 0x40087B40);
+                            e->snd = (s32)FileData_LoadPalette(FILE_env_common, 0x40087B40);
                         }
                     } else if (k == 1) {
                         if (idx == 0) {
-                            e->snd = (s32)FileData_LoadPalette(0x1F, 0x400888A0);
+                            e->snd = (s32)FileData_LoadPalette(FILE_env_common, 0x400888A0);
                         } else {
-                            e->snd = (s32)FileData_LoadPalette(0x1F, 0x40087B40);
+                            e->snd = (s32)FileData_LoadPalette(FILE_env_common, 0x40087B40);
                         }
                     }
                     return &e->n;

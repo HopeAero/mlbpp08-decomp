@@ -1,5 +1,6 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "engine/file/surf_builder.h"
@@ -51,7 +52,7 @@ typedef struct Unk49CC3C {
 } Unk49CC3C;
 extern void LifeProfileSheet_FindPrizeYears();
 extern void LifeProfileSheet_AddYearRow(void *, s32, void *);
-static s32 lbl_1_data_13CE90[2] = {0x1055, 0};
+static s32 lbl_1_data_13CE90[2] = {FILE_mylife_mydata_profile_list, 0};
 static s32 sIds13CE98[4] = {0x40000548, 0x40000500, 0x40000590, 0x400004B8};
 static s32 sIds13CEA8[4] = {0x400007D4, 0x400006D0, 0x400006D0, 0x400008D8};
 static Pair13CE90 sOriginPair13CE90 = {0x40000070, 0};

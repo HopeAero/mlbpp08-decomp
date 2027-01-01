@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "engine/scene/node.h"
@@ -1038,11 +1039,11 @@ extern "C" void ScorePanel_Draw(SA4138 *self, u32 a, u32 b, s32 idx) {
             if (v[i] < 0xA) {
                 fn_1_A4334(self->xF8[i], 0x1B);
                 ((s32 (*)(s32, s32))fn_1_A433C)((s32)(self->xF8[i]), (s32)(0x1B));
-                pos = Layout_GetPlace(0x78, lbl_1_data_B640[i][0]);
+                pos = Layout_GetPlace(FILE_env_game, lbl_1_data_B640[i][0]);
             } else {
                 fn_1_A4334(self->xF8[i], 0x11);
                 ((s32 (*)(s32, s32))fn_1_A433C)((s32)(self->xF8[i]), (s32)(0xE));
-                pos = Layout_GetPlace(0x78, lbl_1_data_B640[i][1]);
+                pos = Layout_GetPlace(FILE_env_game, lbl_1_data_B640[i][1]);
             }
             Pane_SetPosXY(self->xF8[i], pos[0], pos[1]);
             NumberText_SetValue(self->xF8[i], v[i], 1, 0);
@@ -1109,9 +1110,9 @@ void ScorePanel_Build(void * self_, void * arg_) {
         }
         s16 *r;
         if (i == 0) {
-            r = Layout_GetPlace(0x78, 0x40041D98);
+            r = Layout_GetPlace(FILE_env_game, 0x40041D98);
         } else {
-            r = Layout_GetPlace(0x78, 0x40041D9C);
+            r = Layout_GetPlace(FILE_env_game, 0x40041D9C);
         }
         Pane_SetPosXY(((S_A4358 *)self)->a[i], r[0], r[1]);
         ((S_A4358 *)self)->b[i] = NumberText_Create(self + 0x10, 7, 2);
@@ -1121,7 +1122,7 @@ void ScorePanel_Build(void * self_, void * arg_) {
     }
     Screen_AttachNode(self + 0x100, (void *)((self + 0x10)));
     Pane_SetRoot(self + 0x100, 0);
-    Picture_Load(self + 0x100, 0x78, 0x40043F2C);
+    Picture_Load(self + 0x100, FILE_env_game, 0x40043F2C);
 }
 #pragma cplusplus reset
 

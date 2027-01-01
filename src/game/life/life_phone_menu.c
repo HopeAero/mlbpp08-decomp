@@ -1,5 +1,6 @@
 /* Functions from 0x004542EC to 0x00459888 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -118,9 +119,9 @@ void LifePhoneMenu_BuildStep(void *arg0) {
     f32 b[2] __attribute__((aligned(16)));
     SeasonScreen_Build(arg0);
     Math_ClearVec4(a);
-    SeasonLayout_GetPicturePosition(b, 0xF9E, 0x40000080);
+    SeasonLayout_GetPicturePosition(b, FILE_mylife_important_base, 0x40000080);
     Math_CopyVec4_F118(a, b);
-    Screen_AddTitleAt(arg0, a[0], a[1], 0xF9E, 0x40000348);
+    Screen_AddTitleAt(arg0, a[0], a[1], FILE_mylife_important_base, 0x40000348);
     LifePhoneMenu_Build(arg0);
     Screen_SetState(arg0, 5);
 }
@@ -252,7 +253,7 @@ extern "C" void LifePhoneMenu_Build(void *arg0) {
     obj = LifeContactPanel_New(self, self + 0x2BA0, 1);
     *(VObj454778 **)(self + 0x2E60) = obj;
     obj->vf1C(0);
-    SeasonLayout_GetPicturePosition(b, 0xF9E, 0x4000009C);
+    SeasonLayout_GetPicturePosition(b, FILE_mylife_important_base, 0x4000009C);
     Math_CopyVec4_F118(a, b);
     (*(VObj454778 **)(self + 0x2E60))->vf28(a[0], a[1]);
     Screen_AttachNode(self + 0x2C80, (void *)Screen_GetLayer(self, 0xC));
@@ -260,7 +261,7 @@ extern "C" void LifePhoneMenu_Build(void *arg0) {
     Pane_SetPosXY(self + 0x2C80, a[0], a[1]);
     Screen_AttachNode(self + 0x2D60, self + 0x2C80);
     Pane_SetRoot(self + 0x2D60, 0);
-    Picture_Load(self + 0x2D60, 0x1098, 0x40003A88);
+    Picture_Load(self + 0x2D60, FILE_mylife_friend, 0x40003A88);
 }
 #pragma cplusplus reset
 
@@ -371,7 +372,7 @@ extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-const s32 gLifePhoneFiles[4] = { 3998, 4248, 4053, 0 };
+const s32 gLifePhoneFiles[4] = { FILE_mylife_important_base, FILE_mylife_friend, FILE_mylife_chara, 0 };
 void *lbl_1_data_138A98[60] = {
     0, 0, (void *)LifePhoneMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)LifePhoneMenu_Release, (void *)SeasonScreen_Init, (void *)SeasonScreen_AreFilesReady, (void *)LifePhoneMenu_RequestFiles,

@@ -1,5 +1,6 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -116,7 +117,8 @@ public:
 #pragma cplusplus reset
 typedef struct { u8 a; u8 b; } Pair2A980;
 const u32 lbl_1_rodata_2A960[] = {
-    0xF8D, 0x687, 0xBDD, 0x29F, 0x134, 0x689, 0x7BF, 0
+    FILE_mylife_active_player_select, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_ability_plate,
+    FILE_env_ability_block, FILE_env_ability_chr, FILE_env_special_ability, 0
 };
 
 const Pair2A980 lbl_1_rodata_2A980[40] = {
@@ -411,7 +413,7 @@ extern "C" void LifeCreatedPlayerMenu_Update(u8 *arg0) {
         cell = lbl_1_rodata_2A9D0[((LifeCreatedPlayerMenu *)arg0)->unk2BA8][((LifeCreatedPlayerMenu *)arg0)->unk2BA4];
         ((LifeCreatedPlayerMenu *)arg0)->unk2BA0 = cell;
         (*(VBase658 **)(arg0 + 0x2E2C))->vf10(1);
-        origin = Layout_GetPlace(0xF8D, ((LifeCreatedPlayerMenu *)arg0)->unk2E34);
+        origin = Layout_GetPlace(FILE_mylife_active_player_select, ((LifeCreatedPlayerMenu *)arg0)->unk2E34);
         Pane_SetPosXY(((LifeCreatedPlayerMenu *)arg0)->unk2E2C,
                     (f32)origin[0] + 100.0f * (f32)((LifeCreatedPlayerMenu *)arg0)->unk2BA4 - 5.0f,
                     (f32)origin[1] + 30.0f * (f32)((LifeCreatedPlayerMenu *)arg0)->unk2BA8 - 5.0f);
@@ -699,7 +701,7 @@ extern "C" void LifeCreatedPlayerMenu_ShowTeam(void *self) {
 extern "C" void LifeCreatedPlayerMenu_EndEnter(LifeCreatedPlayerMenu *self) {
     s16 *p;
     (*(VBase658 **)((u8 *)self + 0x2E2C))->vf10(1);
-    p = Layout_GetPlace(0xF8D, self->unk2E34);
+    p = Layout_GetPlace(FILE_mylife_active_player_select, self->unk2E34);
     Pane_SetPosXY(self->unk2E2C,
                 (f32)p[0] + 100.0f * (f32)self->unk2BA4 - 5.0f,
                 (f32)p[1] + 30.0f * (f32)self->unk2BA8 - 5.0f);
@@ -1030,7 +1032,7 @@ extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-const s32 lbl_1_rodata_2AA58[6] = { 31, 1607, 1550, 3994, 0, 0 };
+const s32 lbl_1_rodata_2AA58[6] = { FILE_env_common, FILE_env_menu_common, FILE_env_password, FILE_mylife_pawa_code, 0, 0 };
 void *lbl_1_data_136B78[64] = {
     0, 0, (void *)LifeCreatedPlayerMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)fn_1_E4D1C, (void *)LifeCreatedPlayerMenu_Init,

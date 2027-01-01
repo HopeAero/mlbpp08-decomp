@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -497,9 +498,9 @@ extern "C" void DayGamesBoard_Build(void *arg0, void *arg1, void *arg2) {
     Board5F55A8 *self = (Board5F55A8 *)arg0;
     u32 height;
 
-    Layout_LoadPoint(&a, 0x698, cornerPlace);
-    Layout_LoadPoint(&b, 0x698, rightPlace);
-    Layout_LoadPoint(&c, 0x698, downPlace);
+    Layout_LoadPoint(&a, FILE_season_match, cornerPlace);
+    Layout_LoadPoint(&b, FILE_season_match, rightPlace);
+    Layout_LoadPoint(&c, FILE_season_match, downPlace);
     width = __cvt_fp2unsigned(b.x - a.x);
     height = __cvt_fp2unsigned(c.y - b.y);
     for (row = 0; row < 4; row++) {

@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -164,7 +165,7 @@ void *BigText_Create(void *arg0, s32 arg1) {
     *(void **)arg0 = ((u8 *)lbl_1_data_44F18);
     *(s32 *)((u8 *)arg0 + 0x194) = arg1;
     *(s32 *)((u8 *)arg0 + 0x198) = 0;
-    *(void **)((u8 *)arg0 + 0x19C) = (arg1 == 1) ? (void *)FileData_GetAddress(0xED7, 0x40000020) : (void *)lbl_1_data_41010;
+    *(void **)((u8 *)arg0 + 0x19C) = (arg1 == 1) ? (void *)FileData_GetAddress(FILE_env_font2, 0x40000020) : (void *)lbl_1_data_41010;
     *(void **)((u8 *)arg0 + 0x1A0) = (arg1 == 1) ? 0 : lbl_1_data_44D14;
     *(s32 *)((u8 *)arg0 + 0x1A4) = 3;
     *(u8 *)((u8 *)arg0 + 0x1A8) = 0;
@@ -402,7 +403,7 @@ extern "C" s32 BigText_SetLetters(u8 *arg0, u16 *arg1, u32 arg2) {
     self->f198 = rows;
     if (m < lbl_1_rodata_14CEE || m >= lbl_1_rodata_14CEC) {
         self->f1B4 = self->f19C + 4;
-        self->f1B8 = (self->f194 == 1) ? FileData_GetAddress(0xED7, 0x40003D40) : (void *)lbl_1_data_790E0;
+        self->f1B8 = (self->f194 == 1) ? FileData_GetAddress(FILE_env_font2, 0x40003D40) : (void *)lbl_1_data_790E0;
         self->f1A8 = 0;
     } else {
         self->f1B4 = self->f1A0 + 4;
@@ -758,7 +759,7 @@ extern "C" void Glyph_Shrink(u8 (*image)[32], s32 srcH, s32 srcW, s32 dstH, s32 
 /* Finds the packed drawing of a letter. */
 extern "C" u8 *Glyph_Find(s32 code, s32 mode) {
     u16 index = code & 0x1FFF;
-    u8 *wide = (mode == 1) ? (u8 *)FileData_GetAddress(0xED7, 0x40000020) : lbl_1_data_41010;
+    u8 *wide = (mode == 1) ? (u8 *)FileData_GetAddress(FILE_env_font2, 0x40000020) : lbl_1_data_41010;
     u8 *narrow = (mode == 1) ? (u8 *)0 : lbl_1_data_44D14;
     u8 *offsets;
     u8 *glyphs;
@@ -770,7 +771,7 @@ extern "C" u8 *Glyph_Find(s32 code, s32 mode) {
             index -= lbl_1_rodata_14CEC;
         }
         offsets = wide + 4;
-        glyphs = (mode == 1) ? (u8 *)FileData_GetAddress(0xED7, 0x40003D40) : lbl_1_data_790E0;
+        glyphs = (mode == 1) ? (u8 *)FileData_GetAddress(FILE_env_font2, 0x40003D40) : lbl_1_data_790E0;
         entry = offsets + index * 4;
         offset = entry[0] | (entry[1] << 8) | (entry[2] << 16) | (entry[3] << 24);
     } else {
@@ -948,7 +949,7 @@ extern "C" void BigText_LoadColors(u8 *arg0) {
     for (i = 0; i < 8; i++) {
         u32 v = *src;
         dst[0x158 / 4] = v;
-        dst[0x158 / 4] = (u32)FileData_LoadPalette(0xED7, (u32)v);
+        dst[0x158 / 4] = (u32)FileData_LoadPalette(FILE_env_font2, (u32)v);
         src++;
         dst++;
     }
@@ -1050,16 +1051,16 @@ extern "C" s32 Label_Allocate(void *arg0, s32 n, s16 kind) {
         case 0:
             (void)p;
         default:
-            p->x134[0] = ((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(0x1F), (s32)(0x40000020));
-            p->x134[1] = ((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(0x1F), (s32)(0x40020060));
-            p->x134[2] = ((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(0x1F), (s32)(0x400300A0));
+            p->x134[0] = ((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(FILE_env_common), (s32)(0x40000020));
+            p->x134[1] = ((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(FILE_env_common), (s32)(0x40020060));
+            p->x134[2] = ((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(FILE_env_common), (s32)(0x400300A0));
             break;
         case 1:
-            p->x134[0] = ((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(0x647), (s32)(0x40000020));
+            p->x134[0] = ((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(FILE_env_menu_common), (s32)(0x40000020));
             break;
         case 2:
-            p->x134[0] = ((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(0x647), (s32)(0x40010060));
-            p->x134[1] = ((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(0x647), (s32)(0x400500A0));
+            p->x134[0] = ((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(FILE_env_menu_common), (s32)(0x40010060));
+            p->x134[1] = ((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(FILE_env_menu_common), (s32)(0x400500A0));
             break;
         }
     }

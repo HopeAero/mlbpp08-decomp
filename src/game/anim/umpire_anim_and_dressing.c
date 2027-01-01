@@ -1,5 +1,6 @@
 /* Functions from 0x001449EC to 0x001495FC of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/memory.h"
 #include "engine/file/file_data.h"
@@ -1531,27 +1532,27 @@ void *UniformPainter_Destroy(void *arg0, s32 arg1) {
 s32 UniformPainter_Load(u8 *obj, s32 kind) {
     s32 i;
     *(s32 *)obj = kind;
-    *(void **)(obj + 4) = ((void *(*)(s32, s32))FileData_GetAddress)(0xBFE, 0x40000020);
+    *(void **)(obj + 4) = ((void *(*)(s32, s32))FileData_GetAddress)(FILE_PWM_arrange_color, 0x40000020);
     switch (*(s32 *)obj) {
     case 1:
         for (i = 0; i < 2; i++) {
-            PaletteCopy_Load(obj + 0xB08 + i * 0x28, FileData_LoadPalette(0xBFD, 0x40000220));
-            PaletteCopy_Load(obj + 0x1508 + i * 0x28, FileData_LoadPalette(0xBFD, 0x40011300));
-            PaletteCopy_Load(obj + 0x1F08 + i * 0x28, FileData_LoadPalette(0xBFD, 0x40000440));
+            PaletteCopy_Load(obj + 0xB08 + i * 0x28, FileData_LoadPalette(FILE_PWM_arrange_uniform, 0x40000220));
+            PaletteCopy_Load(obj + 0x1508 + i * 0x28, FileData_LoadPalette(FILE_PWM_arrange_uniform, 0x40011300));
+            PaletteCopy_Load(obj + 0x1F08 + i * 0x28, FileData_LoadPalette(FILE_PWM_arrange_uniform, 0x40000440));
         }
         break;
     case 2:
         for (i = 0; i < 32; i++) {
-            PaletteCopy_Load(obj + 0xB08 + i * 0x28, FileData_LoadPalette(0xBFD, 0x40000220));
-            PaletteCopy_Load(obj + 0x1508 + i * 0x28, FileData_LoadPalette(0xBFD, 0x40011300));
-            PaletteCopy_Load(obj + 0x1F08 + i * 0x28, FileData_LoadPalette(0xBFD, 0x40000440));
+            PaletteCopy_Load(obj + 0xB08 + i * 0x28, FileData_LoadPalette(FILE_PWM_arrange_uniform, 0x40000220));
+            PaletteCopy_Load(obj + 0x1508 + i * 0x28, FileData_LoadPalette(FILE_PWM_arrange_uniform, 0x40011300));
+            PaletteCopy_Load(obj + 0x1F08 + i * 0x28, FileData_LoadPalette(FILE_PWM_arrange_uniform, 0x40000440));
         }
         break;
     case 3:
         for (i = 0; i < 64; i++) {
-            PaletteCopy_Load(obj + 0xB08 + i * 0x28, FileData_LoadPalette(0xBFD, 0x40000220));
-            PaletteCopy_Load(obj + 0x1508 + i * 0x28, FileData_LoadPalette(0xBFD, 0x40011300));
-            PaletteCopy_Load(obj + 0x1F08 + i * 0x28, FileData_LoadPalette(0xBFD, 0x40000440));
+            PaletteCopy_Load(obj + 0xB08 + i * 0x28, FileData_LoadPalette(FILE_PWM_arrange_uniform, 0x40000220));
+            PaletteCopy_Load(obj + 0x1508 + i * 0x28, FileData_LoadPalette(FILE_PWM_arrange_uniform, 0x40011300));
+            PaletteCopy_Load(obj + 0x1F08 + i * 0x28, FileData_LoadPalette(FILE_PWM_arrange_uniform, 0x40000440));
         }
         break;
     }
@@ -1634,18 +1635,18 @@ void *UniformPainter_GetUniform(void *self, s32 i) {
     d->x0 = src->x0;
     d->x4 = src->x4;
     d->x8 = (void *)PaletteCopy_GetPalette(G + i * 0x28 + 0xb08);
-    d->xC = (u32)(GS->mode - 1) <= 2 ? FileData_LoadTexture(0xbfd, lbl_1_data_1D830[GS->team[i]]) : 0;
+    d->xC = (u32)(GS->mode - 1) <= 2 ? FileData_LoadTexture(FILE_PWM_arrange_uniform, lbl_1_data_1D830[GS->team[i]]) : 0;
     d->x10 = (void *)PaletteCopy_GetPalette(G + i * 0x28 + 0x1508);
-    d->x14 = (u32)(GS->mode - 1) <= 2 ? FileData_LoadTexture(0xbfd, lbl_1_data_1D830[GS->team[i]]) : 0;
+    d->x14 = (u32)(GS->mode - 1) <= 2 ? FileData_LoadTexture(FILE_PWM_arrange_uniform, lbl_1_data_1D830[GS->team[i]]) : 0;
     d->x18 = (void *)PaletteCopy_GetPalette(G + i * 0x28 + 0x1508);
-    d->x1C = (u32)(GS->mode - 1) <= 2 ? FileData_LoadTexture(0xbfd, lbl_1_data_1D898[GS->team[i]]) : 0;
+    d->x1C = (u32)(GS->mode - 1) <= 2 ? FileData_LoadTexture(FILE_PWM_arrange_uniform, lbl_1_data_1D898[GS->team[i]]) : 0;
     d->x20 = (void *)PaletteCopy_GetPalette(G + i * 0x28 + 0x1508);
     d->x24 = src->x24;
     d->x28 = (void *)PaletteCopy_GetPalette(G + i * 0x28 + 0x1f08);
     d->x2C = src->x2C;
     d->x30 = (void *)PaletteCopy_GetPalette(G + i * 0x28 + 0x1f08);
     d->x34 = src->x34;
-    d->x38 = FileData_LoadPalette(0xbfd, 0x40000660);
+    d->x38 = FileData_LoadPalette(FILE_PWM_arrange_uniform, 0x40000660);
     d->x3C = src->x3C;
     d->x40 = src->x40;
     return d;

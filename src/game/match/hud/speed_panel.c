@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "engine/file/surf_builder.h"
@@ -131,7 +132,7 @@ void SpeedPanel_Refresh(u8 *arg0) {
     u16 *p;
     if (Node_IsVisible(arg0 + 0x10) != 0) {
         QuickPlay_GetSpeed();
-        Picture_Load(arg0 + 0x310, 0x344, lbl_1_data_10B38[(u8)QuickPlay_GetAskedSpeed()]);
+        Picture_Load(arg0 + 0x310, FILE_env_fast, lbl_1_data_10B38[(u8)QuickPlay_GetAskedSpeed()]);
         p = Picture_GetData(arg0 + 0x210);
         p[0xB] = 6 - ((u8)QuickPlay_GetAskedSpeed() - 1);
     }
@@ -161,26 +162,26 @@ extern "C" void SpeedPanel_Build(void *arg0) {
     u8 *self = (u8 *)arg0;
     Screen_AttachNode(self + 0x10, (void *)(*(s32 *)(self + 4)));
     *(void **)(self + 0xF0) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0xF0), 0x344, 0x4005303C);
-    SurfBuilder_AddGroup(*(void **)(self + 0xF0), 0x344, 0x400530A8);
+    SurfBuilder_AddGroup(*(void **)(self + 0xF0), FILE_env_fast, 0x4005303C);
+    SurfBuilder_AddGroup(*(void **)(self + 0xF0), FILE_env_fast, 0x400530A8);
     if (Input_GetControllerType(0) == 3) {
-        SurfBuilder_AddGroup(*(void **)(self + 0xF0), 0x344, 0x400532D0);
+        SurfBuilder_AddGroup(*(void **)(self + 0xF0), FILE_env_fast, 0x400532D0);
     } else if (Input_GetControllerType(0) == 2) {
-        SurfBuilder_AddGroup(*(void **)(self + 0xF0), 0x344, 0x40053388);
+        SurfBuilder_AddGroup(*(void **)(self + 0xF0), FILE_env_fast, 0x40053388);
     } else {
-        SurfBuilder_AddGroup(*(void **)(self + 0xF0), 0x344, 0x40053218);
+        SurfBuilder_AddGroup(*(void **)(self + 0xF0), FILE_env_fast, 0x40053218);
     }
     Screen_AttachNode(self + 0x100, (void *)((self + 0x10)));
     Picture_SetData(self + 0x100, SurfBuilder_Build(*(void **)(self + 0xF0), 1));
     Pane_SetPosXY(self + 0x100, 370.0f, 16.0f);
     *(void **)(self + 0x200) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x200), 0x344, 0x40053758);
+    SurfBuilder_AddGroup(*(void **)(self + 0x200), FILE_env_fast, 0x40053758);
     Screen_AttachNode(self + 0x210, (void *)((self + 0x100)));
     Pane_SetRoot(self + 0x210, 0);
     Picture_SetData(self + 0x210, SurfBuilder_Build(*(void **)(self + 0x200), 1));
     Screen_AttachNode(self + 0x310, (void *)((self + 0x100)));
     Pane_SetRoot(self + 0x310, 0);
-    Picture_Load(self + 0x310, 0x344, lbl_1_data_10B38[(u8)QuickPlay_GetAskedSpeed()]);
+    Picture_Load(self + 0x310, FILE_env_fast, lbl_1_data_10B38[(u8)QuickPlay_GetAskedSpeed()]);
 }
 
 #pragma cplusplus reset

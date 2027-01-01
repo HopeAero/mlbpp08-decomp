@@ -1,5 +1,6 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -459,15 +460,15 @@ void SeasonTeamDetails_Build(u8 *self) {
     s32 w;
     V6CC8D8 v50;
     V6CC8D8 v40;
-    PictureHolder_Set(self + 0xDC, Picture_AddFromFile(self, 0x7ED, (void *)card6CC8D8[0], 0));
+    PictureHolder_Set(self + 0xDC, Picture_AddFromFile(self, FILE_season_opening_teamselect, (void *)card6CC8D8[0], 0));
     Pane_SetRoot(PictureHolder_Access(self + 0xDC), 0);
     TeamNameHolder_Set(self + 0x120, TeamName_Create(self, 1, 1));
     Pane_SetRoot(TeamNameHolder_Access(self + 0x120), 0);
-    SeasonLayout_GetPicturePosition(&v50, 0x7ED, (void *)partPos6CC8D8[0]);
+    SeasonLayout_GetPicturePosition(&v50, FILE_season_opening_teamselect, (void *)partPos6CC8D8[0]);
     Pane_SetPos(TeamNameHolder_Access(self + 0x120), &v50);
     SeasonTeamCellHolder_Set(self + 0x11C, SeasonTeamCell_New(self, 0, 0));
     Pane_SetRoot(SeasonTeamCellHolder_Access(self + 0x11C), 0);
-    SeasonLayout_GetPicturePosition(&v40, 0x7ED, (void *)partPos6CC8D8[1]);
+    SeasonLayout_GetPicturePosition(&v40, FILE_season_opening_teamselect, (void *)partPos6CC8D8[1]);
     Pane_SetPos(SeasonTeamCellHolder_Access(self + 0x11C), &v40);
     PictureHolder_Set(self + 0xF4, Picture_AddEmpty(self));
     Pane_SetRoot(PictureHolder_Access(self + 0xF4), 0);
@@ -484,14 +485,14 @@ void SeasonTeamDetails_Build(u8 *self) {
         if (i >= 1 && i <= 4) {
             V6CC8D8 v30;
             V6CC8D8 v20;
-            SeasonLayout_GetIntegerBounds(&v30, 0x7ED, numberPos6CC8D8[1], numberPos6CC8D8[2]);
+            SeasonLayout_GetIntegerBounds(&v30, FILE_season_opening_teamselect, numberPos6CC8D8[1], numberPos6CC8D8[2]);
             w = Rect_GetHeight(&v30);
-            SeasonLayout_GetPicturePosition(&v20, 0x7ED, (void *)numberPos6CC8D8[1]);
+            SeasonLayout_GetPicturePosition(&v20, FILE_season_opening_teamselect, (void *)numberPos6CC8D8[1]);
             Pane_SetPos(NumberTextHolder_Access(slot), &v20);
             ((void (*)(void *, f32))Pane_AddY)(NumberTextHolder_Access(slot), w * (i - 1));
         } else {
             V6CC8D8 v10;
-            SeasonLayout_GetPicturePosition(&v10, 0x7ED, (void *)numberPos6CC8D8[i]);
+            SeasonLayout_GetPicturePosition(&v10, FILE_season_opening_teamselect, (void *)numberPos6CC8D8[i]);
             Pane_SetPos(NumberTextHolder_Access(slot), &v10);
         }
     }
@@ -518,8 +519,8 @@ void SeasonTeamDetails_ShowTeam(u8 *self, s32 a, s32 id, s32 b, s32 c, s32 d) {
     }
     SeasonTeamCell_ShowTeamWithNumber(SeasonTeamCellHolder_Access(self + 0x11C), a, b, d, 0);
     TeamName_Show(TeamNameHolder_Access(self + 0x120), (void *)a, b, d);
-    Picture_Load(PictureHolder_Access(self + 0xF4), 0x7ED, frames6CC8D8[b][c]);
-    SeasonLayout_GetPicturePosition(&v40, 0x7ED, (void *)framePos6CC8D8[0]);
+    Picture_Load(PictureHolder_Access(self + 0xF4), FILE_season_opening_teamselect, frames6CC8D8[b][c]);
+    SeasonLayout_GetPicturePosition(&v40, FILE_season_opening_teamselect, (void *)framePos6CC8D8[0]);
     Pane_SetPos(PictureHolder_Access(self + 0xF4), &v40);
     if ((u32)(id - 1) <= 0x1D) {
         P6CCB80 *p;
@@ -550,17 +551,19 @@ void SeasonTeamDetails_ShowTeam(u8 *self, s32 a, s32 id, s32 b, s32 c, s32 d) {
     for (j = 0; j < 4; j++) {
         V6CCB80 v30;
         V6CCB80 v20;
-        SeasonLayout_GetIntegerBounds(&v30, 0x7ED, markPos6CC8D8[0], markPos6CC8D8[1]);
+        SeasonLayout_GetIntegerBounds(&v30, FILE_season_opening_teamselect, markPos6CC8D8[0], markPos6CC8D8[1]);
         w = Rect_GetHeight(&v30);
-        Picture_Load(PictureHolder_Access(self + 0xE0 + j * 4), 0x7ED, marks6CC8D8[SeasonTeamDetails_GetRankMark(self, arr[j])]);
-        SeasonLayout_GetPicturePosition(&v20, 0x7ED, (void *)markPos6CC8D8[0]);
+        Picture_Load(PictureHolder_Access(self + 0xE0 + j * 4), FILE_season_opening_teamselect,
+            marks6CC8D8[SeasonTeamDetails_GetRankMark(self, arr[j])]);
+        SeasonLayout_GetPicturePosition(&v20, FILE_season_opening_teamselect, (void *)markPos6CC8D8[0]);
         Pane_SetPos(PictureHolder_Access(self + 0xE0 + j * 4), &v20);
         ((void (*)(void *, f32))Pane_AddY)(PictureHolder_Access(self + 0xE0 + j * 4), w * j);
     }
     {
         V6CCB80 v10;
-        Picture_Load(PictureHolder_Access(self + 0xF0), 0x7ED, marks6CC8D8[SeasonTeamDetails_GetRankMark(self, i)]);
-        SeasonLayout_GetPicturePosition(&v10, 0x7ED, (void *)markPos6CC8D8[2]);
+        Picture_Load(PictureHolder_Access(self + 0xF0), FILE_season_opening_teamselect,
+            marks6CC8D8[SeasonTeamDetails_GetRankMark(self, i)]);
+        SeasonLayout_GetPicturePosition(&v10, FILE_season_opening_teamselect, (void *)markPos6CC8D8[2]);
         Pane_SetPos(PictureHolder_Access(self + 0xF0), &v10);
     }
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x000D1544 to 0x000D967C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
@@ -234,11 +235,16 @@ void *FileSet_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 /* the files to keep in memory in each part of the game, by number */
-const s32 commonFilesD6B18[4] = {0x1F, 0x647, 0, 0};
-const s32 seasonFilesD6B18[8] = {0x687, 0xBDD, 0x219, 0x21A, 0x84, 0x49E, 0xBFF, 0};
-const s32 successFilesD6B18[10] = {0x29, 0x84C, 0x689, 0x29F, 0x7BF, 0xECF, 0xADF, 0x1120, 0, 0};
-const s32 careerFilesD6B18[10] = {0x29, 0x84C, 0x689, 0x29F, 0x7BF, 0xED7, 0x1039, 0x10B0, 0x1120, 0};
-const s32 arrangeFilesD6B18[8] = {0x945, 0x689, 0x29F, 0x7BF, 0xADF, 0xFA4, 0, 0};
+const s32 commonFilesD6B18[4] = {FILE_env_common, FILE_env_menu_common, 0, 0};
+const s32 seasonFilesD6B18[8] = {FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag,
+    FILE_env_arrange_teamlogo, FILE_env_teamname, FILE_env_teamname43, FILE_PWM_light_desc, 0};
+const s32 successFilesD6B18[10] = {FILE_season_common, FILE_record_rect, FILE_env_ability_chr, FILE_env_ability_plate,
+    FILE_env_special_ability, FILE_season_event_option, FILE_season_pawa_code, FILE_english_pawa_code, 0, 0};
+const s32 careerFilesD6B18[10] = {FILE_season_common, FILE_record_rect, FILE_env_ability_chr, FILE_env_ability_plate,
+    FILE_env_special_ability, FILE_env_font2, FILE_season_team_name, FILE_mylife_common_pawa_code,
+    FILE_english_pawa_code, 0};
+const s32 arrangeFilesD6B18[8] = {FILE_league_com, FILE_env_ability_chr, FILE_env_ability_plate,
+    FILE_env_special_ability, FILE_season_pawa_code, FILE_stats_pawa_code, 0, 0};
 typedef struct { u8 b[0x14]; } L_D6B18;
 void FileMap_Insert(int *arg0, void *arg1, int *arg2, int *arg3);
 #define INS(t, p) FileMap_Insert(&t, &list, (int *)(p), (int *)(p))
@@ -470,17 +476,17 @@ int FileSet_AddList(s32 arg0, int *arg1) {
 }
 
 /* Asks for one file if it is not in the set yet. */
-int FileSet_Add(s32 arg0, int arg1) {
+int FileSet_Add(s32 arg0, int file) {
     s32 it;
     int end;
     int tmp;
-    FileMap_Find(&it, (void *)(arg0 + 4), &arg1);
+    FileMap_Find(&it, (void *)(arg0 + 4), &file);
     fn_1_D77CC(&end, (void *)(arg0 + 4));
     if (FileMap_AreSame(&it, &end)) {
-        if (!FileLoader_Request(Engine_GetFiles(), arg1)) {
+        if (!FileLoader_Request(Engine_GetFiles(), file)) {
             return 0;
         }
-        FileMap_Insert(&tmp, (void *)(arg0 + 4), &arg1, &arg1);
+        FileMap_Insert(&tmp, (void *)(arg0 + 4), &file, &file);
         return 1;
     }
     return 0;
@@ -499,14 +505,14 @@ void FileSet_FreeAll(void *arg0) {
 }
 
 /* Frees one file of the set. */
-int FileSet_Free(s32 arg0, int arg1) {
+int FileSet_Free(s32 arg0, int file) {
     s32 it;
     int end;
-    FileMap_Find(&it, (void *)(arg0 + 4), &arg1);
+    FileMap_Find(&it, (void *)(arg0 + 4), &file);
     fn_1_D77CC(&end, (void *)(arg0 + 4));
     if (FileMap_AreDifferent(&it, &end)) {
-        FileLoader_Release(Engine_GetFiles(), arg1);
-        FileMap_Remove((void *)(arg0 + 4), &arg1);
+        FileLoader_Release(Engine_GetFiles(), file);
+        FileMap_Remove((void *)(arg0 + 4), &file);
         return 1;
     }
     return 0;

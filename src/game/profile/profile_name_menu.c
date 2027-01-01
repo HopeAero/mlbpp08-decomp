@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/profile/types.h"
 #include "game/screen.h"
@@ -450,7 +451,7 @@ void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 extern "C" void ProfileNameMenu_BuildParts(void *arg0) {
     u8 *self = (u8 *)arg0;
     VObj5270E4 *obj;
-    Screen_AddTitle(arg0, 0xC5D, lbl_1_data_145330[0]);
+    Screen_AddTitle(arg0, FILE_env_profile_user_name, lbl_1_data_145330[0]);
     ProfileNameMenu_BuildCard(arg0);
     ProfileNameMenu_BuildKeyboard(arg0);
     ProfileNameMenu_BuildButtons(self);
@@ -491,7 +492,7 @@ extern "C" void Screen_WaitFiles(void *);
 extern "C" void ProfileNameMenu_TypeLetter(u8 *arg0, s32 arg1);
 extern "C" void ProfileNameMenu_LeaveLetters(u8 *arg0);
 extern "C" void ProfileNameMenu_DeleteLetter(void *arg0);
-const s32 gProfileNameFiles[5] = { 31, 3165, 3164, 515, 0 };
+const s32 gProfileNameFiles[5] = { FILE_env_common, FILE_env_profile_user_name, FILE_env_profile_plate, FILE_env_keyboard, 0 };
 const f32 lbl_1_rodata_3661C = 95.0f;
 const f32 lbl_1_rodata_36620 = 27.0f;
 
@@ -500,18 +501,18 @@ extern "C" void ProfileNameMenu_BuildCard(void *arg0) {
     u32 *tbl = lbl_1_data_145330;
     f32 v[4] __attribute__((aligned(16)));
     Math_ClearVec4(v);
-    Layout_LoadPoint(v, 0xC5D, tbl[2]);
+    Layout_LoadPoint(v, FILE_env_profile_user_name, tbl[2]);
     *(void **)(self + 0x2BC0) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 0xC), 0);
     Pane_SetRoot(*(void **)(self + 0x2BC0), 0);
     ((VObj527224 *)*(void **)(self + 0x2BC0))->vf3C(450.0f, 79.0f);
     Pane_SetPosXY(*(void **)(self + 0x2BC0), v[0], v[1]);
-    Layout_LoadPoint(v, 0xC5D, tbl[4]);
+    Layout_LoadPoint(v, FILE_env_profile_user_name, tbl[4]);
     *(void **)(self + 0x2BC4) = ProfileCard_Create(Screen_GetLayer(arg0, 0xC));
     Pane_SetRoot(*(void **)(self + 0x2BC4), 0);
     Pane_SetPosXY(*(void **)(self + 0x2BC4), v[0], v[1]);
     Screen_AttachNode(self + 0x2BD0, (void *)Screen_GetLayer(arg0, 0xC));
     Pane_SetRoot(self + 0x2BD0, 0);
-    Picture_Load(self + 0x2BD0, 0xC5D, tbl[1]);
+    Picture_Load(self + 0x2BD0, FILE_env_profile_user_name, tbl[1]);
 }
 #pragma cplusplus reset
 
@@ -525,8 +526,8 @@ void ProfileNameMenu_BuildKeyboard(void *self) {
     f32 b[2] __attribute__((aligned(16)));
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, 0xC5D, (*(s32 *)lbl_1_data_14533C));
-    Layout_LoadPoint(b, 0x203, 0x40000110);
+    Layout_LoadPoint(a, FILE_env_profile_user_name, (*(s32 *)lbl_1_data_14533C));
+    Layout_LoadPoint(b, FILE_env_keyboard, 0x40000110);
     {
         f32 d = a[1] - b[1];
         Screen_AttachNode(arg0 + 0x2CD0, (void *)Screen_GetLayer(arg0, 0xB));
@@ -543,7 +544,7 @@ extern "C" void ProfileNameMenu_BuildButtons(u8 *arg0) {
     s32 tbl[3] = { 0x400001FC, 0x4000028C, 0x400002D4 };
     s32 i;
     for (i = 0; i < 3; i++) {
-        ((Obj527440C *)(arg0 + 0x2DB0))->vf10(Picture_AddFromFile(Screen_GetLayer(arg0, 0xB), 0xC5D, tbl[i], 0));
+        ((Obj527440C *)(arg0 + 0x2DB0))->vf10(Picture_AddFromFile(Screen_GetLayer(arg0, 0xB), FILE_env_profile_user_name, tbl[i], 0));
     }
     ListCursor_InitLine(arg0 + 0x2B50, 3, 0, 0);
 }

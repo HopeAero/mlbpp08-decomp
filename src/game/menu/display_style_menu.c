@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -418,7 +419,7 @@ void *Roster_GetTeamSlot(u32 arg0, u32 arg1);
 
 int DisplayStyleMenu_Create(void *, u8);
 
-const s32 sceneFiles_2EB5EC[2] = { 0x69D, 0 };
+const s32 sceneFiles_2EB5EC[2] = { FILE_env_dispstyle, 0 };
 const s32 choiceCount_2EB5EC[3] = { 3, 2, 2 };
 s32 layoutId_2EB5EC = 0x40000984;
 s32 panelTex_2EB5EC = 0x400009c0;
@@ -610,7 +611,7 @@ extern "C" void DisplayStyleMenu_Update(u8 *self) {
         void *p = &((S2EBA70 *)self)->slide[cur];
         Pane_AddX(p, 30.0f);
         if (Pane_GetX(p) > 226.0f) {
-            Picture_Load(&((S2EBA70 *)self)->label[cur], 0x69D, choiceTex_2EB5EC[cur][((S2EBA70 *)self)->choice[cur]]);
+            Picture_Load(&((S2EBA70 *)self)->label[cur], FILE_env_dispstyle, choiceTex_2EB5EC[cur][((S2EBA70 *)self)->choice[cur]]);
             Pane_SetX(p, -226.0f);
             ((DisplayStyleMenu *)self)->unk3678 = 2;
         }
@@ -629,7 +630,7 @@ extern "C" void DisplayStyleMenu_Update(u8 *self) {
         void *p = &((S2EBA70 *)self)->slide[cur];
         Pane_AddX(p, -30.0f);
         if (Pane_GetX(p) < -226.0f) {
-            Picture_Load(&((S2EBA70 *)self)->label[cur], 0x69D, choiceTex_2EB5EC[cur][((S2EBA70 *)self)->choice[cur]]);
+            Picture_Load(&((S2EBA70 *)self)->label[cur], FILE_env_dispstyle, choiceTex_2EB5EC[cur][((S2EBA70 *)self)->choice[cur]]);
             Pane_SetX(p, 226.0f);
             ((DisplayStyleMenu *)self)->unk3678 = 4;
         }
@@ -706,7 +707,7 @@ extern "C" void DisplayStyleMenu_Update(u8 *self) {
     }
     if (changed != 0) {
         if (((DisplayStyleMenu *)self)->unk35EC != 0) {
-            CursorFrame_FitPictureFromFile(((DisplayStyleMenu *)self)->unk3390, 0x69D, panelTex_2EB5EC, 1);
+            CursorFrame_FitPictureFromFile(((DisplayStyleMenu *)self)->unk3390, FILE_env_dispstyle, panelTex_2EB5EC, 1);
             HelpBox_SetText(((DisplayStyleMenu *)self)->unk33AC, DisplayStyleMenu_GetHelpText(9));
         } else {
             CursorFrame_SetSize(((DisplayStyleMenu *)self)->unk3390, 226.0f, 33.0f);
@@ -790,27 +791,27 @@ extern "C" void DisplayStyleMenu_BuildParts(void *self_) {
     u8 *self = (u8 *)self_;
     s32 i;
     f32 x0, y0, x1, y1;
-    fn_1_E5030(self, 0x69D, layoutId_2EB5EC);
+    fn_1_E5030(self, FILE_env_dispstyle, layoutId_2EB5EC);
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
     Screen_AttachNode(self + 0x2940, (void *)Screen_GetLayer(self, 7));
     Pane_SetRoot(self + 0x2940, 0);
-    Picture_Load(self + 0x2940, 0x69D, panelTex_2EB5EC);
+    Picture_Load(self + 0x2940, FILE_env_dispstyle, panelTex_2EB5EC);
     P(0x2A40) = SurfBuilder_Create(0x40);
     {
         for (i = 0; anims_2EB5EC[i] != 0; i++) {
-            SurfBuilder_AddFromFile(P(0x2A40), 0x69D, anims_2EB5EC[i]);
+            SurfBuilder_AddFromFile(P(0x2A40), FILE_env_dispstyle, anims_2EB5EC[i]);
         }
     }
     Screen_AttachNode(self + 0x2A50, (void *)Screen_GetLayer(self, 0xA));
     Pane_SetRoot(self + 0x2A50, 0);
     Picture_SetData(self + 0x2A50, SurfBuilder_Build(P(0x2A40), 1));
     {
-        s16 *q = Layout_GetPlace(0x69D, clipPos_2EB5EC[0]);
+        s16 *q = Layout_GetPlace(FILE_env_dispstyle, clipPos_2EB5EC[0]);
         x0 = (f32)q[0];
         y0 = (f32)q[1];
-        q = Layout_GetPlace(0x69D, clipPos_2EB5EC[1]);
+        q = Layout_GetPlace(FILE_env_dispstyle, clipPos_2EB5EC[1]);
         x1 = (f32)q[0];
         y1 = (f32)q[1];
     }
@@ -829,15 +830,15 @@ extern "C" void DisplayStyleMenu_BuildParts(void *self_) {
         Pane_SetRoot(b, 0);
         Screen_AttachNode(c, b);
         Pane_SetRoot(c, 0);
-        Picture_Load(c, 0x69D, choiceTex_2EB5EC[i][((S2EC1D4 *)self)->choice[i]]);
-        q = Layout_GetPlace(0x69D, choicePos_2EB5EC[i]);
+        Picture_Load(c, FILE_env_dispstyle, choiceTex_2EB5EC[i][((S2EC1D4 *)self)->choice[i]]);
+        q = Layout_GetPlace(FILE_env_dispstyle, choicePos_2EB5EC[i]);
         Pane_SetPosXY(c, (f32)q[0], (f32)q[1]);
         Picture_SetAutoPos(c, 0);
     }
     ((V2EC1D4 *)(self + 0x33C0))->v2(0);
     if (self[0x35D0] == 0 && ((u8 *)gGameState)[0xE] != 0) {
         P(0x33B0) = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(P(0x33B0), 0x69D, 0x40000CDC);
+        SurfBuilder_AddGroup(P(0x33B0), FILE_env_dispstyle, 0x40000CDC);
         Screen_AttachNode(self + 0x33C0, (void *)Screen_GetLayer(self, 0xA));
         Pane_SetRoot(self + 0x33C0, 0);
         Picture_SetData(self + 0x33C0, SurfBuilder_Build(P(0x33B0), 1));
@@ -868,7 +869,7 @@ extern "C" void DisplayStyleMenu_BuildParts(void *self_) {
         }
         if (n != 0) {
             P(0x34C0) = SurfBuilder_Create(0x40);
-            SurfBuilder_AddGroup(P(0x34C0), 0x69D, 0x40000CDC);
+            SurfBuilder_AddGroup(P(0x34C0), FILE_env_dispstyle, 0x40000CDC);
             Screen_AttachNode(self + 0x34D0, (void *)Screen_GetLayer(self, 0xA));
             Pane_SetRoot(self + 0x34D0, 0);
             Picture_SetData(self + 0x34D0, SurfBuilder_Build(P(0x34C0), 1));
@@ -877,13 +878,13 @@ extern "C" void DisplayStyleMenu_BuildParts(void *self_) {
         }
     }
     {
-        s16 *q = Layout_GetPlace(0x69D, exitPos_2EB5EC[0]);
+        s16 *q = Layout_GetPlace(FILE_env_dispstyle, exitPos_2EB5EC[0]);
         *(f32 *)(self + 0x35D4) = (f32)q[0];
         *(f32 *)(self + 0x35D8) = (f32)q[1];
-        q = Layout_GetPlace(0x69D, cursorPos_2EB5EC[0]);
+        q = Layout_GetPlace(FILE_env_dispstyle, cursorPos_2EB5EC[0]);
         *(f32 *)(self + 0x35DC) = (f32)q[0];
         *(f32 *)(self + 0x35E0) = (f32)q[1];
-        q = Layout_GetPlace(0x69D, cursorPos_2EB5EC[1]);
+        q = Layout_GetPlace(FILE_env_dispstyle, cursorPos_2EB5EC[1]);
         *(f32 *)(self + 0x35E4) = (f32)q[0] - *(f32 *)(self + 0x35DC);
         *(f32 *)(self + 0x35E8) = (f32)q[1] - *(f32 *)(self + 0x35E0);
     }
@@ -898,7 +899,7 @@ extern "C" void DisplayStyleMenu_BuildParts(void *self_) {
         Pane_SetX(P(0x3390), *(f32 *)(self + 0x35DC) + *(f32 *)(self + 0x35E4) * (f32)fn_1_83598(self + 0x35F0));
         Pane_SetY(P(0x3390), *(f32 *)(self + 0x35E0) + *(f32 *)(self + 0x35E8) * (f32)fn_1_83590(self + 0x35F0));
     }
-    CursorFrame_FitPictureFromFile(P(0x3390), 0x69D, panelTex_2EB5EC, 1);
+    CursorFrame_FitPictureFromFile(P(0x3390), FILE_env_dispstyle, panelTex_2EB5EC, 1);
     (*(V2EC1D4 **)(self + 0x3390))->v2(0);
     {
         s32 v[2] = { 2, 3 };
@@ -907,7 +908,7 @@ extern "C" void DisplayStyleMenu_BuildParts(void *self_) {
             s16 *q;
             ((S2EC1D4 *)self)->arrow[i] = o;
             Pane_SetRoot(o, 0);
-            q = Layout_GetPlace(0x69D, arrowPos_2EB5EC[i]);
+            q = Layout_GetPlace(FILE_env_dispstyle, arrowPos_2EB5EC[i]);
             Pane_SetPosXY(((S2EC1D4 *)self)->arrow[i], (f32)q[0], (f32)q[1]);
         }
     }
@@ -924,7 +925,7 @@ extern "C" void DisplayStyleMenu_BuildParts(void *self_) {
     HelpBox_SetHeight(P(0x33AC), 0xAA);
     HelpBox_SetLineSpacing(P(0x33AC), -3);
     {
-        s16 *q = Layout_GetPlace(0x69D, textPos_2EB5EC[0]);
+        s16 *q = Layout_GetPlace(FILE_env_dispstyle, textPos_2EB5EC[0]);
         Pane_SetPosXY(P(0x33AC), (f32)q[0], (f32)q[1]);
     }
     HelpBox_SetText(P(0x33AC), DisplayStyleMenu_GetHelpText(9));

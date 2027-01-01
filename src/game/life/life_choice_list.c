@@ -1,5 +1,6 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -930,21 +931,21 @@ extern "C" void LifeChoiceList_Build(u8 *self, void *parent)
     ListCursor_SetScrollByLine(self + 0xE8, 1);
     PanelHolder_Set(self + 0x3B0, ((void * (*)(void *, s32))Screen_CreatePanel)(self, 0));
     ((void (*)(void *, s32))Pane_SetRoot)(PanelHolder_Access(self + 0x3B0), 0);
-    p = Layout_GetPlace(0x1114, 0x40000034);
+    p = Layout_GetPlace(FILE_mylife_icon_select, 0x40000034);
     x = p[0];
     y = p[1];
-    p = Layout_GetPlace(0x1114, 0x40000030);
+    p = Layout_GetPlace(FILE_mylife_icon_select, 0x40000030);
     x -= p[0];
     y -= p[1];
     ((O4915C8 *)PanelHolder_Access(self + 0x3B0))->v3C(x, y);
     Math_ClearRect(v);
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0x2D0, self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x2D0, 0);
-    ((LifeChoiceList *)self)->unk1E4 = Layout_GetPlace(0x1114, 0x40000040)[1];
-    p = Layout_GetPlace(0x1114, 0x40000038);
+    ((LifeChoiceList *)self)->unk1E4 = Layout_GetPlace(FILE_mylife_icon_select, 0x40000040)[1];
+    p = Layout_GetPlace(FILE_mylife_icon_select, 0x40000038);
     ((LifeChoiceList *)self)->unk1E4 -= p[1];
     ((void (*)(void *, void *))fn_1_71920)(self + 0x1DA, p);
-    p = Layout_GetPlace(0x1114, 0x4000003C);
+    p = Layout_GetPlace(FILE_mylife_icon_select, 0x4000003C);
     dx = p[0];
     dx -= ((LifeChoiceList *)self)->unk1DA;
     v[0] = ((LifeChoiceList *)self)->unk1DA;
@@ -956,7 +957,7 @@ extern "C" void LifeChoiceList_Build(u8 *self, void *parent)
     Pane_SetClipping(self + 0x2D0, 1);
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0x1F0, self + 0x2D0);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x1F0, 0);
-    ((void (*)(void *, void *))fn_1_71920)(self + 0x1DE, Layout_GetPlace(0x1114, 0x4000004C));
+    ((void (*)(void *, void *))fn_1_71920)(self + 0x1DE, Layout_GetPlace(FILE_mylife_icon_select, 0x4000004C));
     x = lbl_1_rodata_14CE8;
     for (i = 0; i < 5; i++) {
         PanelHolder_Set(self + 0x3B4 + i * 4, ((void * (*)(void *, s32))Screen_CreatePanel)(self + 0x1F0, 1));
@@ -969,15 +970,15 @@ extern "C" void LifeChoiceList_Build(u8 *self, void *parent)
         ((void (*)(void *, s32))Pane_SetRoot)(((void * (*)(void *))LabelHolder_Access)(self + 0x8D0 + i * 4), 0);
         ((O4915C8 *)((void * (*)(void *))LabelHolder_Access)(self + 0x8D0 + i * 4))->v10(0);
     }
-    t = Layout_GetPlace(0x1114, 0x40000048)[1];
-    p = Layout_GetPlace(0x1114, 0x40000044);
+    t = Layout_GetPlace(FILE_mylife_icon_select, 0x40000048)[1];
+    p = Layout_GetPlace(FILE_mylife_icon_select, 0x40000044);
     t -= p[1];
     ((LifeChoiceList *)self)->scrollBar = ScrollBar_Add(parent, self, ListCursor_GetCount(self + 0xE8), 4, 0, 0.125f, t, 0, 1);
     ((void (*)(void *, s32))Pane_SetRoot)(fn_1_10D1C(((LifeChoiceList *)self)->scrollBar), 0);
     ScrollBar_SetPos(((LifeChoiceList *)self)->scrollBar, p[0], p[1]);
     CursorFrameHolder_Set(self + 0x3C8, ((void * (*)(void *, s32))CursorFrame_New)(self, 0));
     ((void (*)(void *, s32))Pane_SetRoot)(((void * (*)(void *))CursorFrameHolder_Access)(self + 0x3C8), 0);
-    t = Layout_GetPlace(0x1114, 0x4000003C)[0];
+    t = Layout_GetPlace(FILE_mylife_icon_select, 0x4000003C)[0];
     t -= ((LifeChoiceList *)self)->unk1DA;
     CursorFrame_SetSize(((void * (*)(void *))CursorFrameHolder_Access)(self + 0x3C8), t, ((LifeChoiceList *)self)->unk1E4);
 }
@@ -1876,7 +1877,11 @@ void *LifeItemIcon_New(void *arg0) {
     return p;
 }
 
-const Tbl492B44 lbl_1_rodata_2CC70 = { { 4373, 4373, 4373, 4053, 3984, 3984, 3984, 3983, 3984, 3984, 3984, 4373 } };
+const Tbl492B44 lbl_1_rodata_2CC70 = { {
+    FILE_mylife_event_icon, FILE_mylife_event_icon, FILE_mylife_event_icon, FILE_mylife_chara, FILE_mylife_item,
+    FILE_mylife_item, FILE_mylife_item, FILE_mylife_car, FILE_mylife_item, FILE_mylife_item, FILE_mylife_item,
+    FILE_mylife_event_icon
+} };
 const u8 gLifeShopStock[3376] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 5, 1,
     0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 10, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 15, 1, 0, 2, 0, 0, 0,

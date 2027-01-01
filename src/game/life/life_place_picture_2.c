@@ -1,5 +1,6 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "engine/sound/sound.h"
@@ -529,7 +530,10 @@ void *lbl_1_data_13C8E8[4] = { 0, 0, (void *)LifeSceneQueue_Destroy, 0 };
 #pragma cplusplus on
 
 const s32 lbl_1_rodata_2DA60[18] = {
-    3069, 3070, 3963, 4055, 3071, 4242, 4243, 4245, 4170, 4246, 4190, 4244, 4250, 1671, 3037, 4150, 0, 0
+    FILE_PWM_arrange_uniform, FILE_PWM_arrange_color, FILE_PWM_mylife, FILE_PWM_mylife_scene, FILE_PWM_light_desc,
+    FILE_mylife_main, FILE_mylife_maininfo, FILE_mylife_common_week, FILE_mylife_common_number,
+    FILE_mylife_common_vit_bar, FILE_mylife_chara_win, FILE_mylife_subinfo, FILE_mylife_main_icon, FILE_env_team_logo,
+    FILE_env_team_logo_bg, FILE_env_team_logo_aaa, 0, 0
 };
 u8 lbl_1_bss_1DA28[8];
 void * lbl_1_bss_1DA30;

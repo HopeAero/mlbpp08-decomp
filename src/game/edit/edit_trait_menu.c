@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/edit/types.h"
 #include "game/screen.h"
@@ -682,7 +683,8 @@ static inline u8 *find502830(s32 side, s32 id) { u8 *e = (u8 *)Roster_GetTeamSlo
 #pragma dont_inline reset
 
 /* the pages of special abilities: archives to load, what each row can choose, and the rows of each page */
-const s32 archives_50498C[7] = { 0x1F, 0x647, 0x29F, 0x7BF, 0x689, 0xBED, 0x0 };
+const s32 archives_50498C[7] = { FILE_env_common, FILE_env_menu_common, FILE_env_ability_plate,
+    FILE_env_special_ability, FILE_env_ability_chr, FILE_env_player_edit_spability, 0x0 };
 typedef struct { s32 text; s32 tone; } Choice50498C;
 typedef struct { s16 kind; s16 column; s16 row; s16 count; const Choice50498C *choices; s32 (*current)(void *, void *); void (*select)(void *, void *, s32); } Row50498C;
 typedef struct { const Row50498C *rows; s32 count; } Page50498C;
@@ -964,10 +966,10 @@ void EditTraitMenu_Build(S504A00 *self) {
     (MenuScreen_Build)(self);
     self->m5340 = (CursorFrame_New)((Screen_GetLayer)(self, 7), 0);
     (Pane_SetRoot)(self->m5340, 0);
-    (fn_1_E5030)(self, 0xbed, lbl_1_data_143500[0]);
+    (fn_1_E5030)(self, FILE_env_player_edit_spability, lbl_1_data_143500[0]);
     for (i = 0; i < 2; i++) {
         (Pane_SetRoot)(self->m2940 + i * 0x100, 0);
-        (Picture_Load)(self->m2940 + i * 0x100, 0xbed, lbl_1_data_143508[i]);
+        (Picture_Load)(self->m2940 + i * 0x100, FILE_env_player_edit_spability, lbl_1_data_143508[i]);
         (Screen_AttachNode)(self->m2940 + i * 0x100, (Screen_GetLayer)(self, 7));
     }
     (Screen_AddHelpItem)(self, 0);
@@ -977,7 +979,7 @@ void EditTraitMenu_Build(S504A00 *self) {
     for (i = 0; i < 5; i++) {
         if (lbl_1_data_14363C[i] != 0) {
             (Pane_SetRoot)(self->m4340 + i * 0x100, 0);
-            (Picture_Load)(self->m4340 + i * 0x100, 0xbed, lbl_1_data_14363C[i]);
+            (Picture_Load)(self->m4340 + i * 0x100, FILE_env_player_edit_spability, lbl_1_data_14363C[i]);
             (Screen_AttachNode)(self->m4340 + i * 0x100, (Screen_GetLayer)(self, 6));
         }
     }
@@ -988,53 +990,53 @@ void EditTraitMenu_Build(S504A00 *self) {
     for (; i < 24; i++) {
         (Pane_SetRoot)(self->m2B40 + i * 0x100, 0);
         (Screen_AttachNode)(self->m2B40 + i * 0x100, (Screen_GetLayer)(self, 6));
-        (Picture_Load)(self->m2B40 + i * 0x100, 0xbed, lbl_1_data_143650[i - 15]);
+        (Picture_Load)(self->m2B40 + i * 0x100, FILE_env_player_edit_spability, lbl_1_data_143650[i - 15]);
     }
     for (i = 0; i < 25; i++) {
         self->m5354[i] = (AbilityPlate_New)((Screen_GetLayer)(self, 6));
         (Pane_SetRoot)(self->m5354[i], 0);
     }
-    s = (Layout_GetPlace)(0xbed, lbl_1_data_143480[4]);
+    s = (Layout_GetPlace)(FILE_env_player_edit_spability, lbl_1_data_143480[4]);
     self->m54E0 = s[0];
     self->m54E2 = s[1];
-    s = (Layout_GetPlace)(0xbed, lbl_1_data_143480[8]);
+    s = (Layout_GetPlace)(FILE_env_player_edit_spability, lbl_1_data_143480[8]);
     self->m54E6 = s[0] - self->m54E0;
-    s = (Layout_GetPlace)(0xbed, lbl_1_data_143480[5]);
+    s = (Layout_GetPlace)(FILE_env_player_edit_spability, lbl_1_data_143480[5]);
     self->m54E4 = s[0] - self->m54E0;
-    s = (Layout_GetPlace)(0xbed, lbl_1_data_143480[6]);
+    s = (Layout_GetPlace)(FILE_env_player_edit_spability, lbl_1_data_143480[6]);
     self->m54E8 = s[1] - self->m54E2;
-    s = (Layout_GetPlace)(0xbed, lbl_1_data_143480[10]);
+    s = (Layout_GetPlace)(FILE_env_player_edit_spability, lbl_1_data_143480[10]);
     self->m54EA = s[0];
     self->m54EE = s[1];
-    s = (Layout_GetPlace)(0xbed, lbl_1_data_143480[11]);
+    s = (Layout_GetPlace)(FILE_env_player_edit_spability, lbl_1_data_143480[11]);
     self->m54EC = s[0];
     for (i = 0; i < 11; i++) {
         (Pane_SetRoot)(self->m4840 + i * 0x100, 0);
-        (Picture_Load)(self->m4840 + i * 0x100, 0xbed, lbl_1_data_143674[0]);
+        (Picture_Load)(self->m4840 + i * 0x100, FILE_env_player_edit_spability, lbl_1_data_143674[0]);
     }
     n = (Input_GetControllerType)(0);
-    s = (Layout_GetPlace)(0xbed, lbl_1_data_1434C0[0][n]);
+    s = (Layout_GetPlace)(FILE_env_player_edit_spability, lbl_1_data_1434C0[0][n]);
     self->m5344 = (ButtonPicture_New)((Screen_GetLayer)(self, 6));
     (Pane_SetRoot)(self->m5344, 0);
     (Pane_SetPosXY)(self->m5344, s[0], s[1]);
     (ButtonPicture_SetButton)(self->m5344, 4, 0);
-    s = (Layout_GetPlace)(0xbed, lbl_1_data_1434C0[1][n]);
+    s = (Layout_GetPlace)(FILE_env_player_edit_spability, lbl_1_data_1434C0[1][n]);
     self->m5348 = (ButtonPicture_New)((Screen_GetLayer)(self, 6));
     (Pane_SetRoot)(self->m5348, 0);
     (Pane_SetPosXY)(self->m5348, s[0], s[1]);
     (ButtonPicture_SetButton)(self->m5348, 5, 0);
-    s = (Layout_GetPlace)(0xbed, lbl_1_data_1434C0[2][n]);
+    s = (Layout_GetPlace)(FILE_env_player_edit_spability, lbl_1_data_1434C0[2][n]);
     self->m534C = (Screen_CreateButtonIcon)((Screen_GetLayer)(self, 6), 0);
     (Pane_SetRoot)(self->m534C, 0);
     (Pane_SetPosXY)(self->m534C, s[0], s[1]);
-    s = (Layout_GetPlace)(0xbed, lbl_1_data_1434C0[3][n]);
+    s = (Layout_GetPlace)(FILE_env_player_edit_spability, lbl_1_data_1434C0[3][n]);
     self->m5350 = (Screen_CreateButtonIcon)((Screen_GetLayer)(self, 6), 1);
     (Pane_SetRoot)(self->m5350, 0);
     (Pane_SetPosXY)(self->m5350, s[0], s[1]);
-    s = (Layout_GetPlace)(0xbed, lbl_1_data_143480[14]);
+    s = (Layout_GetPlace)(FILE_env_player_edit_spability, lbl_1_data_143480[14]);
     self->m54F0 = s[0];
     self->m54F2 = s[1];
-    s = (Layout_GetPlace)(0xbed, lbl_1_data_143480[13]);
+    s = (Layout_GetPlace)(FILE_env_player_edit_spability, lbl_1_data_143480[13]);
     self->m54F0 = s[0] + (self->m54F0 - s[0]) / 2;
     self->m54F2 = s[1] + (self->m54F2 - s[1]) / 2;
     self->m53DC = (Screen_CreatePanel)((s32)(Screen_GetLayer)(self, 9), 0);
@@ -1044,7 +1046,7 @@ void EditTraitMenu_Build(S504A00 *self) {
         self->m53B8[i] = (AbilityPlate_New)(self->m53DC);
         (Pane_SetRoot)(self->m53B8[i], 0);
     }
-    s = (Layout_GetPlace)(0xbed, lbl_1_data_143480[12]);
+    s = (Layout_GetPlace)(FILE_env_player_edit_spability, lbl_1_data_143480[12]);
     self->m53E0 = (HelpBox_New)((Screen_GetLayer)(self, 6), 0x100, 0x30);
     (Pane_SetRoot)(self->m53E0, 0);
     (Pane_SetPosXY)(self->m53E0, s[0], s[1]);
@@ -1141,7 +1143,7 @@ extern "C" void EditTraitMenu_Draw(void *self) {
         s32 last, marks;
         for (i = 0; i < 15; i++) {
             if (names[i] != 0) {
-                Picture_Load(&SELF_50518C->name[i], 0xBED, names[i]);
+                Picture_Load(&SELF_50518C->name[i], FILE_env_player_edit_spability, names[i]);
                 SELF_50518C->name[i].setVisible(1);
             } else {
                 SELF_50518C->name[i].setVisible(0);
@@ -1645,7 +1647,7 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-const s32 lbl_1_rodata_35900[6] = { 31, 1607, 3025, 515, 0, 0 };
+const s32 lbl_1_rodata_35900[6] = { FILE_env_common, FILE_env_menu_common, FILE_env_voice, FILE_env_keyboard, 0, 0 };
 void *lbl_1_data_143678[56] = {
     0, 0, (void *)EditTraitMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)EditTraitMenu_AreFilesReady,

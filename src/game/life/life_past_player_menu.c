@@ -1,5 +1,6 @@
 /* Functions from 0x00417998 to 0x004188EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -146,15 +147,15 @@ extern "C" void LifePastPlayerMenu_OnLeave(void *arg0) {
 
 #pragma cplusplus reset
 
-u32 lbl_1_data_134750[1] = { 0xF97 };
-u32 lbl_1_data_134754 = 0xF98;
-u32 lbl_1_data_134758 = 0xF94;
-u32 lbl_1_data_13475C = 0xF95;
-u32 lbl_1_data_134760 = 0x687;
-u32 lbl_1_data_134764 = 0xBDD;
-u32 lbl_1_data_134768 = 0x10B7;
-u32 lbl_1_data_13476C = 0xF9A;
-u32 lbl_1_data_134770[11] = { 0x1F, 0x647 };
+u32 lbl_1_data_134750[1] = { FILE_mylife_directory_main };
+u32 lbl_1_data_134754 = FILE_mylife_directory_menu;
+u32 lbl_1_data_134758 = FILE_mylife_directory_file;
+u32 lbl_1_data_13475C = FILE_mylife_com_profile;
+u32 lbl_1_data_134760 = FILE_env_team_logo;
+u32 lbl_1_data_134764 = FILE_env_team_logo_bg;
+u32 lbl_1_data_134768 = FILE_mylife_common_text_frame;
+u32 lbl_1_data_13476C = FILE_mylife_pawa_code;
+u32 lbl_1_data_134770[11] = { FILE_env_common, FILE_env_menu_common };
 u32 lbl_1_data_13479C = 0x400000D8;
 u32 lbl_1_data_1347A0 = 0x40000040;
 u32 lbl_1_data_1347A4 = 0x40000044;

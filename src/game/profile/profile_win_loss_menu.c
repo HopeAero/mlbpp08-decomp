@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/profile/types.h"
 #include "game/screen.h"
@@ -442,7 +443,7 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-s32 gProfileWinLossFiles[2] = { 3369, 0 };
+s32 gProfileWinLossFiles[2] = { FILE_env_profile_team_record, 0 };
 void *lbl_1_data_145250[56] = {
     0, 0, (void *)ProfileWinLossMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)ProfileWinLossMenu_RequestFiles,

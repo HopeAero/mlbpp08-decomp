@@ -1,5 +1,6 @@
 /* Functions from 0x0058801C to 0x00594014 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"
 #include "game/screen.h"
@@ -402,7 +403,7 @@ extern "C" void SeasonSpinEffect_Build(void *arg0) {
     Vt593Obj *p = (Vt593Obj *)Picture_AddEmpty(arg0);
     *(Vt593Obj **)((u8 *)arg0 + 0x108) = p;
     p->vf10(0);
-    SeasonAnimatedPicture_Build(arg0, 0xD43, 0, 0);
+    SeasonAnimatedPicture_Build(arg0, FILE_season_parts_character_effect, 0, 0);
 }
 
 extern "C" void fn_1_593B18(void *arg0) {
@@ -502,8 +503,11 @@ extern "C" void SeasonSpinEffect_StartAnimation(void *arg0) {
 
 extern "C" void SeasonSpinEffect_PlaceSelectedArtwork(u8 *arg0) {
     f32 v[4] __attribute__((aligned(16)));
-    SeasonAnimatedPicture_PlacePicture(arg0, 0xd43, lbl_1_data_14CCD0[SeasonAnimatedPicture_GetPlaceIndex(arg0)], lbl_1_data_14CCE0[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
-    Picture_Load(*(void **)(arg0 + 0x108), 0xd43, lbl_1_data_14CCC8[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
+    SeasonAnimatedPicture_PlacePicture(arg0, FILE_season_parts_character_effect,
+        lbl_1_data_14CCD0[SeasonAnimatedPicture_GetPlaceIndex(arg0)],
+        lbl_1_data_14CCE0[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
+    Picture_Load(*(void **)(arg0 + 0x108), FILE_season_parts_character_effect,
+        lbl_1_data_14CCC8[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
     SeasonLayout_GetPicturePosition(v, SeasonAnimatedPicture_GetLayoutId(arg0), lbl_1_data_14CCD8[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
     Pane_SetPos(*(void **)(arg0 + 0x108), v);
 }

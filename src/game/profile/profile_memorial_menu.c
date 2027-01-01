@@ -1,5 +1,6 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/profile/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -29,7 +30,7 @@ void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_1445B0[];
 
 /* packs the page needs (0 ends the list) */
-const u32 packs518C28[2] = { 0xD03, 0 };
+const u32 packs518C28[2] = { FILE_env_profile_memorial, 0 };
 void *ProfileMemorialMenu_Create(void *);
 void *ProfileMemorialMenu_New(void *arg0) {
     void *p = Memory_NewInHeap(0x4380, 1);
@@ -180,11 +181,11 @@ extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32
 extern "C" void ProfileMemorialMenu_BuildRows(void *);
 class O518DB4 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 typedef struct P518DB4 { s32 id; s32 group; } P518DB4;
-const P518DB4 lbl_1_rodata_36000 = {0x400C27F0, 0xD03};
-const P518DB4 lbl_1_rodata_36008 = {0x400C3450, 0xD03};
-const P518DB4 lbl_1_rodata_36010 = {0x40000090, 0xD03};
-const P518DB4 lbl_1_rodata_36018 = {0x40000094, 0xD03};
-const P518DB4 lbl_1_rodata_36020 = {0x40000098, 0xD03};
+const P518DB4 lbl_1_rodata_36000 = {0x400C27F0, FILE_env_profile_memorial};
+const P518DB4 lbl_1_rodata_36008 = {0x400C3450, FILE_env_profile_memorial};
+const P518DB4 lbl_1_rodata_36010 = {0x40000090, FILE_env_profile_memorial};
+const P518DB4 lbl_1_rodata_36018 = {0x40000094, FILE_env_profile_memorial};
+const P518DB4 lbl_1_rodata_36020 = {0x40000098, FILE_env_profile_memorial};
 extern "C" void ProfileMemorialMenu_BuildParts(void *arg0) {
     u8 *self = (u8 *)arg0;
     P518DB4 a = lbl_1_rodata_36000;
@@ -244,15 +245,15 @@ extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void Pane_SetRect(void *, void *);
 const T518 lbl_1_rodata_36040 = {{0x400C282C, 0x400C2874, 0x400C28BC, 0x400C2904, 0x400C294C, 0x400C2994, 0x400C29DC, 0x400C2A24, 0x400C2A6C, 0x400C2AB4, 0x400C2AFC, 0x400C2B44, 0x400C2B8C, 0x400C2BD4, 0x400C2C1C, 0x400C2C64, 0x400C2CF4, 0x400C2D84, 0x400C2DCC, 0x400C2E14, 0x400C2EA4, 0x400C2F34, 0x400C2FC4, 0x400C3054, 0x400C2CAC, 0x400C2D3C, 0x400C2E5C, 0x400C2EEC, 0x400C2F7C, 0x400C300C, 0x400C309C, 0x400C30E4}};
 const U518 lbl_1_rodata_360C0 = {{{0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}}};
-const P518 lbl_1_rodata_36180 = {0x40000964, 0xD03};
-const P518 lbl_1_rodata_36188 = {0x400C1D80, 0xD03};
-const P518 lbl_1_rodata_36190 = {0x400C1D8C, 0xD03};
-const P518 lbl_1_rodata_36198 = {0x400C1D90, 0xD03};
-const P518 lbl_1_rodata_361A0 = {0x400C1D84, 0xD03};
-const P518 lbl_1_rodata_361A8 = {0x400C1D88, 0xD03};
-const Q518 lbl_1_rodata_361B0 = {{{0x4000009C, 0xD03}, {0x400000A0, 0xD03}}};
-const P518 cfga_518 = {0x401447A0, 0xD03};
-const P518 cfgb_518 = {0x40144780, 0xD03};
+const P518 lbl_1_rodata_36180 = {0x40000964, FILE_env_profile_memorial};
+const P518 lbl_1_rodata_36188 = {0x400C1D80, FILE_env_profile_memorial};
+const P518 lbl_1_rodata_36190 = {0x400C1D8C, FILE_env_profile_memorial};
+const P518 lbl_1_rodata_36198 = {0x400C1D90, FILE_env_profile_memorial};
+const P518 lbl_1_rodata_361A0 = {0x400C1D84, FILE_env_profile_memorial};
+const P518 lbl_1_rodata_361A8 = {0x400C1D88, FILE_env_profile_memorial};
+const Q518 lbl_1_rodata_361B0 = {{{0x4000009C, FILE_env_profile_memorial}, {0x400000A0, FILE_env_profile_memorial}}};
+const P518 cfga_518 = {0x401447A0, FILE_env_profile_memorial};
+const P518 cfgb_518 = {0x40144780, FILE_env_profile_memorial};
 extern "C" void ProfileMemorialMenu_BuildRows(void *arg0) {
     V518 v;
     u16 *s;

@@ -51,15 +51,15 @@ struct Owner800156E0 { char pad[0xF8]; Unk800157E0Ref *obj; char padFC[4]; s32 m
 
 extern s32 gModelNodeType;
 int Node3D_QueryType(int, void *, int *);
-void *FileData_LoadModel(s32 arg0, s32 arg1) {
+void *FileData_LoadModel(s32 file, s32 offset) {
     u32 i;
-    ModelData *p = FileData_GetAddress(arg0, arg1);
+    ModelData *p = FileData_GetAddress(file, offset);
     if (p != NULL) {
-        p->name = FileData_GetAddress(arg0, (s32)p->name);
-        p->shape = FileData_LoadShape(arg0, (s32)p->shape);
-        p->unk10 = FileData_GetAddress(arg0, (s32)p->unk10);
+        p->name = FileData_GetAddress(file, (s32)p->name);
+        p->shape = FileData_LoadShape(file, (s32)p->shape);
+        p->unk10 = FileData_GetAddress(file, (s32)p->unk10);
         for (i = 1; i < p->unk14; i++) {
-            p->unk10[i] = FileData_GetAddress(arg0, (s32)p->unk10[i]);
+            p->unk10[i] = FileData_GetAddress(file, (s32)p->unk10[i]);
         }
     }
     return p;

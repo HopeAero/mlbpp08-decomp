@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -681,8 +682,8 @@ void SeasonMatchPointsMenu_BuildReportTitle(void *arg0) {
     f32 v[2] __attribute__((aligned(16)));
     int b = 0x40000000;
     int c = b + 0x23C;
-    SeasonLayout_GetPicturePosition(v, 0xC5E, b + 0x50);
-    Screen_AddTitleAt(arg0, v[0], v[1], 0xC5E, c);
+    SeasonLayout_GetPicturePosition(v, FILE_season_point_get, b + 0x50);
+    Screen_AddTitleAt(arg0, v[0], v[1], FILE_season_point_get, c);
 }
 
 void SeasonMatchPointsMenu_Refresh(SeasonMatchPointsMenu *self) {

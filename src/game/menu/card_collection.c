@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/memory.h"
@@ -434,5 +435,14 @@ void CardCollection_Unpack(void) {
 #pragma optimize_for_size on
 
 const T4E94E0 gCardTeamFiles = {
-    { 3421, 3422, 3423, 3424, 3425, 3426, 3427, 3428, 3429, 3430, 3431, 3432, 3433, 3434, 3435, 3436, 3437, 3438, 3439, 3440, 3441, 3442, 3443, 3444, 3445, 3446, 3447, 3448, 3449, 3450 }
+    { FILE_env_player_card_01BAL_ORIOLES, FILE_env_player_card_02BOS_RED_SOX, FILE_env_player_card_03NYY_YANKEES,
+    FILE_env_player_card_04TB_DEVILRAYS, FILE_env_player_card_05TOR_BLUE_JAYS, FILE_env_player_card_06CWS_WHITE_SOX,
+    FILE_env_player_card_07CLE_INDIANS, FILE_env_player_card_08DET_TIGERS, FILE_env_player_card_09KC_ROYALS,
+    FILE_env_player_card_10MIN_TWINS, FILE_env_player_card_11LAA_ANGELS, FILE_env_player_card_12OAK_ATHLETICS,
+    FILE_env_player_card_13SEA_MARINERS, FILE_env_player_card_14TEX_RANGERS, FILE_env_player_card_15ATL_BRAVES,
+    FILE_env_player_card_16FLA_MARLINS, FILE_env_player_card_17NYM_METS, FILE_env_player_card_18PHI_PHILLIES,
+    FILE_env_player_card_19WSH_NATIONALS, FILE_env_player_card_20CHC_CUBS, FILE_env_player_card_21CIN_REDS,
+    FILE_env_player_card_22HOU_ASTROS, FILE_env_player_card_23MIL_BREWERS, FILE_env_player_card_24PIT_PIRATES,
+    FILE_env_player_card_25STL_CARDINALS, FILE_env_player_card_26ARI_DIAMONDBACKS, FILE_env_player_card_27COL_ROCKIES,
+    FILE_env_player_card_28LAD_DODGERS, FILE_env_player_card_29SD_PADRES, FILE_env_player_card_30SF_GIANTS }
 };

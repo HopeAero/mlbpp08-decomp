@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -233,7 +234,7 @@ void DraftRosterSummaryMenu_RequestFiles(void *arg0) {
 void DraftRosterSummaryMenu_Build(DraftRosterSummaryMenu *self) {
     SeasonScreen_Build(self);
     self->userTeam = Season_GetUserTeam();
-    Screen_AddTitle(self, 0xD4B, background647[0]);
+    Screen_AddTitle(self, FILE_season_dream_draft, background647[0]);
     DraftRosterSummaryMenu_BuildSummaryControls(self);
     DreamDraftResultsMenu_FillPickSummary(self);
     DraftRosterSummaryMenu_SetStep(self, 0);
@@ -378,18 +379,18 @@ void DraftRosterSummaryMenu_BuildSummaryControls(void *self_) {
     self = (S647ED4 *)self_;
     self->summaryWindow = ((void *(*)(void *))Window_New)((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->summaryWindow, 0);
-    Window_AddPanelByPair(self->summaryWindow, 0xd4b, framePos647[0], 0, 0);
-    Window_AddPanelByPair(self->summaryWindow, 0xd4b, framePos647[1], 0, 0);
-    Window_AddPanelByPair(self->summaryWindow, 0xd4b, framePos647[2], 0, 3);
-    Window_AddPanelByPair(self->summaryWindow, 0xd4b, framePos647[3], 1, 0);
+    Window_AddPanelByPair(self->summaryWindow, FILE_season_dream_draft, framePos647[0], 0, 0);
+    Window_AddPanelByPair(self->summaryWindow, FILE_season_dream_draft, framePos647[1], 0, 0);
+    Window_AddPanelByPair(self->summaryWindow, FILE_season_dream_draft, framePos647[2], 0, 3);
+    Window_AddPanelByPair(self->summaryWindow, FILE_season_dream_draft, framePos647[3], 1, 0);
     for (i = 0; labels647[i] != 0; i++) {
-        Window_AddPicture(self->summaryWindow, 0xd4b, labels647[i], 0, 0);
+        Window_AddPicture(self->summaryWindow, FILE_season_dream_draft, labels647[i], 0, 0);
     }
     self->teamLogo = SeasonTeamCell_New((void *)Screen_GetLayer(self, 9), 2, 0);
     Pane_SetRoot(self->teamLogo, 0);
     {
         B647ED4 b;
-        SeasonLayout_GetPicturePosition(&b, 0xd4b, picturePos647[0]);
+        SeasonLayout_GetPicturePosition(&b, FILE_season_dream_draft, picturePos647[0]);
         Pane_SetPos(self->teamLogo, &b);
     }
     SeasonTeamCell_SetTeam(self->teamLogo, self->userTeam, 2, 0);
@@ -397,7 +398,7 @@ void DraftRosterSummaryMenu_BuildSummaryControls(void *self_) {
     Pane_SetRoot(self->teamName, 0);
     {
         B647ED4 b;
-        SeasonLayout_GetPicturePosition(&b, 0xd4b, namePos647[0]);
+        SeasonLayout_GetPicturePosition(&b, FILE_season_dream_draft, namePos647[0]);
         Pane_SetPos(self->teamName, &b);
     }
     TeamName_ShowTeam(self->teamName, self->userTeam);
@@ -405,7 +406,7 @@ void DraftRosterSummaryMenu_BuildSummaryControls(void *self_) {
         B647ED4 b;
         self->positionBadges[i] = PositionBadge_New((void *)Screen_GetLayer(self, 9));
         Pane_SetRoot(self->positionBadges[i], 0);
-        SeasonLayout_GetPicturePosition(&b, 0xd4b, orderPos647[i]);
+        SeasonLayout_GetPicturePosition(&b, FILE_season_dream_draft, orderPos647[i]);
         Pane_SetPos(self->positionBadges[i], &b);
         PositionBadge_SetPosition(self->positionBadges[i], i + 1);
     }
@@ -413,7 +414,7 @@ void DraftRosterSummaryMenu_BuildSummaryControls(void *self_) {
         B647ED4 b;
         self->batterCounts[i] = NumberText_Create((void *)Screen_GetLayer(self, 9), 2, 0x10);
         Pane_SetRoot(self->batterCounts[i], 0);
-        SeasonLayout_GetPicturePosition(&b, 0xd4b, winPos647[i]);
+        SeasonLayout_GetPicturePosition(&b, FILE_season_dream_draft, winPos647[i]);
         Pane_SetPos(self->batterCounts[i], &b);
         NumberText_SetAlign(self->batterCounts[i], 1);
         NumberText_SetColor(self->batterCounts[i], 3);
@@ -423,7 +424,7 @@ void DraftRosterSummaryMenu_BuildSummaryControls(void *self_) {
         B647ED4 b;
         self->pitcherCounts[i] = NumberText_Create((void *)Screen_GetLayer(self, 9), 2, 0x10);
         Pane_SetRoot(self->pitcherCounts[i], 0);
-        SeasonLayout_GetPicturePosition(&b, 0xd4b, streakPos647[i]);
+        SeasonLayout_GetPicturePosition(&b, FILE_season_dream_draft, streakPos647[i]);
         Pane_SetPos(self->pitcherCounts[i], &b);
         NumberText_SetAlign(self->pitcherCounts[i], 1);
         NumberText_SetColor(self->pitcherCounts[i], 5);
@@ -433,7 +434,7 @@ void DraftRosterSummaryMenu_BuildSummaryControls(void *self_) {
         B647ED4 b;
         self->positionCounts[i] = NumberText_Create((void *)Screen_GetLayer(self, 9), 2, 0x10);
         Pane_SetRoot(self->positionCounts[i], 0);
-        SeasonLayout_GetPicturePosition(&b, 0xd4b, teamPos647[i]);
+        SeasonLayout_GetPicturePosition(&b, FILE_season_dream_draft, teamPos647[i]);
         Pane_SetPos(self->positionCounts[i], &b);
         NumberText_SetAlign(self->positionCounts[i], 1);
         NumberText_SetColor(self->positionCounts[i], 2);
@@ -443,7 +444,7 @@ void DraftRosterSummaryMenu_BuildSummaryControls(void *self_) {
         B647ED4 b;
         self->subPositionCounts[j] = NumberText_Create((void *)Screen_GetLayer(self, 9), 2, 0x10);
         Pane_SetRoot(self->subPositionCounts[j], 0);
-        SeasonLayout_GetPicturePosition(&b, 0xd4b, totalPos647[j]);
+        SeasonLayout_GetPicturePosition(&b, FILE_season_dream_draft, totalPos647[j]);
         Pane_SetPos(self->subPositionCounts[j], &b);
         NumberText_SetAlign(self->subPositionCounts[j], 1);
         NumberText_SetColor(self->subPositionCounts[j], 4);
@@ -483,7 +484,7 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-const s32 lbl_1_rodata_3FC80[3] = { 3403, 4153, 0 };
+const s32 lbl_1_rodata_3FC80[3] = { FILE_season_dream_draft, FILE_season_team_name, 0 };
 void *lbl_1_data_1572F8[78] = {
     0, 0, (void *)DraftRosterSummaryMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)DraftRosterSummaryMenu_Release, (void *)SeasonScreen_Init,

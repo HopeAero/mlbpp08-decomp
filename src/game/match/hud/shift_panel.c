@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
@@ -328,15 +329,15 @@ extern "C" void ShiftPanel_RefreshNames(void *arg0) {
         switch (*(u16 *)(gMiniMatch + 0x1D6)) {
         case 10:
             self->name[0].vf10(1);
-            Picture_Load(&self->name[0], 0x78, onInfieldA96530);
+            Picture_Load(&self->name[0], FILE_env_game, onInfieldA96530);
             break;
         case 11:
             self->name[0].vf10(1);
-            Picture_Load(&self->name[0], 0x78, onInfieldB96530);
+            Picture_Load(&self->name[0], FILE_env_game, onInfieldB96530);
             break;
         case 13:
             self->name[0].vf10(1);
-            Picture_Load(&self->name[0], 0x78, onInfieldC96530);
+            Picture_Load(&self->name[0], FILE_env_game, onInfieldC96530);
             break;
         default:
             self->name[0].vf10(0);
@@ -345,11 +346,11 @@ extern "C" void ShiftPanel_RefreshNames(void *arg0) {
         switch (*(u16 *)(gMiniMatch + 0x1DA)) {
         case 6:
             self->name[1].vf10(1);
-            Picture_Load(&self->name[1], 0x78, onOutfieldA96530);
+            Picture_Load(&self->name[1], FILE_env_game, onOutfieldA96530);
             break;
         case 8:
             self->name[1].vf10(1);
-            Picture_Load(&self->name[1], 0x78, onOutfieldB96530);
+            Picture_Load(&self->name[1], FILE_env_game, onOutfieldB96530);
             break;
         default:
             self->name[1].vf10(0);
@@ -359,23 +360,23 @@ extern "C" void ShiftPanel_RefreshNames(void *arg0) {
         switch (gMatch->infieldFormation) {
         case 2:
             self->name[0].vf10(1);
-            Picture_Load(&self->name[0], 0x78, infield296530);
+            Picture_Load(&self->name[0], FILE_env_game, infield296530);
             break;
         case 1:
             self->name[0].vf10(1);
-            Picture_Load(&self->name[0], 0x78, infield196530);
+            Picture_Load(&self->name[0], FILE_env_game, infield196530);
             break;
         case 3:
             self->name[0].vf10(1);
-            Picture_Load(&self->name[0], 0x78, infield396530);
+            Picture_Load(&self->name[0], FILE_env_game, infield396530);
             break;
         case 4:
             self->name[0].vf10(1);
-            Picture_Load(&self->name[0], 0x78, infield496530);
+            Picture_Load(&self->name[0], FILE_env_game, infield496530);
             break;
         case 5:
             self->name[0].vf10(1);
-            Picture_Load(&self->name[0], 0x78, infield596530);
+            Picture_Load(&self->name[0], FILE_env_game, infield596530);
             break;
         default:
             self->name[0].vf10(0);
@@ -384,19 +385,19 @@ extern "C" void ShiftPanel_RefreshNames(void *arg0) {
         switch (gMatch->outfieldFormation) {
         case 1:
             self->name[1].vf10(1);
-            Picture_Load(&self->name[1], 0x78, outfield196530);
+            Picture_Load(&self->name[1], FILE_env_game, outfield196530);
             break;
         case 2:
             self->name[1].vf10(1);
-            Picture_Load(&self->name[1], 0x78, outfield296530);
+            Picture_Load(&self->name[1], FILE_env_game, outfield296530);
             break;
         case 3:
             self->name[1].vf10(1);
-            Picture_Load(&self->name[1], 0x78, outfield396530);
+            Picture_Load(&self->name[1], FILE_env_game, outfield396530);
             break;
         case 4:
             self->name[1].vf10(1);
-            Picture_Load(&self->name[1], 0x78, outfield496530);
+            Picture_Load(&self->name[1], FILE_env_game, outfield496530);
             break;
         default:
             self->name[1].vf10(0);
@@ -506,33 +507,33 @@ extern "C" void ShiftPanel_Build(void *arg0) {
     Screen_AttachNode(&self->title, (void *)&self->group);
     side = gMatch->unk3 ^ gMatch->bottom ^ 1;
     if (Input_GetControllerType(side) == 3) {
-        Picture_Load(&self->title, 0x78, titleTexA96530);
+        Picture_Load(&self->title, FILE_env_game, titleTexA96530);
     } else if (Input_GetControllerType(side) == 2) {
-        Picture_Load(&self->title, 0x78, titleTexB96530);
+        Picture_Load(&self->title, FILE_env_game, titleTexB96530);
     } else {
-        Picture_Load(&self->title, 0x78, titleTexC96530);
+        Picture_Load(&self->title, FILE_env_game, titleTexC96530);
     }
     self->title.vf10(0);
     Screen_AttachNode(&self->field, (void *)&self->group);
     Pane_SetRoot(&self->field, 0);
-    Picture_Load(&self->field, 0x78, fieldTex96530);
+    Picture_Load(&self->field, FILE_env_game, fieldTex96530);
     self->field.vf10(0);
     for (i = 0; i < 2; i++) {
-        pos = Layout_GetPlace(0x78, fieldPos96530[i]);
+        pos = Layout_GetPlace(FILE_env_game, fieldPos96530[i]);
         self->fieldX[i] = (f32)pos[0];
         self->fieldY[i] = (f32)pos[1];
     }
-    pos = Layout_GetPlace(0x78, originPos96530);
+    pos = Layout_GetPlace(FILE_env_game, originPos96530);
     self->originX = (f32)pos[0];
     self->originY = (f32)pos[1];
-    pos = Layout_GetPlace(0x78, stepXPos96530);
+    pos = Layout_GetPlace(FILE_env_game, stepXPos96530);
     self->stepX = (f32)pos[0] - self->originX;
-    pos = Layout_GetPlace(0x78, stepYPos96530);
+    pos = Layout_GetPlace(FILE_env_game, stepYPos96530);
     self->stepY = (f32)pos[1] - self->originY;
     for (i = 0; i < 7; i++) {
         Screen_AttachNode(&self->fielder[i], (void *)&self->field);
         Pane_SetRoot(&self->fielder[i], 0);
-        Picture_Load(&self->fielder[i], 0x78, fielderTex96530);
+        Picture_Load(&self->fielder[i], FILE_env_game, fielderTex96530);
     }
     for (i = 0; i < 2; i++) {
         Screen_AttachNode(&self->name[i], (void *)&self->group);
@@ -540,21 +541,21 @@ extern "C" void ShiftPanel_Build(void *arg0) {
         self->name[i].vf10(0);
         MatchLoad_Get();
         if (MatchLoad_IsInQuickPlay()) {
-            pos = Layout_GetPlace(0x344, namePosOnline96530[i]);
+            pos = Layout_GetPlace(FILE_env_fast, namePosOnline96530[i]);
             Pane_SetX(&self->name[i], (f32)pos[0]);
             Pane_SetY(&self->name[i], (f32)pos[1]);
         } else if (gAtBat[0x375D8] == 1) {
-            pos = Layout_GetPlace(0x78, namePosAlt96530[i]);
+            pos = Layout_GetPlace(FILE_env_game, namePosAlt96530[i]);
             Pane_SetX(&self->name[i], (f32)pos[0]);
             Pane_SetY(&self->name[i], (f32)pos[1]);
         } else if (Practice_IsFielding()) {
             Pane_SetRoot(&self->name[i], 1);
-            pos = Layout_GetPlace(0x1C8, namePosWide96530[i]);
+            pos = Layout_GetPlace(FILE_env_camp_fielding, namePosWide96530[i]);
             Pane_SetX(&self->name[i], (f32)pos[0]);
             Pane_SetY(&self->name[i], (f32)pos[1]);
         } else {
             Pane_SetRoot(&self->name[i], 0);
-            pos = Layout_GetPlace(0x78, namePos96530[i]);
+            pos = Layout_GetPlace(FILE_env_game, namePos96530[i]);
             Pane_SetX(&self->name[i], (f32)pos[0]);
             Pane_SetY(&self->name[i], (f32)pos[1]);
         }

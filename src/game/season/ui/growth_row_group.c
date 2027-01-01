@@ -1,5 +1,6 @@
 /* Functions from 0x00689648 to 0x006912CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -293,8 +294,8 @@ void *GrowthRowGroup_New(void *arg0) {
         Screen_AttachNode(obj, arg0);
         origin[0] = origin[1] = origin[2] = 0.0f;
         origin[3] = 1.0f;
-        Layout_LoadPoint(obj + 0x210, 0xC06, corners_68D748[0]);
-        SeasonLayout_GetPictureSpanByPair(pos, 0xC06, corners_68D748);
+        Layout_LoadPoint(obj + 0x210, FILE_season_grow, corners_68D748[0]);
+        SeasonLayout_GetPictureSpanByPair(pos, FILE_season_grow, corners_68D748);
         ((f32 *)(obj + 0x200))[0] = pos[0];
         ((f32 *)(obj + 0x200))[1] = pos[1];
         ((f32 *)(obj + 0x200))[2] = pos[2];
@@ -517,7 +518,7 @@ extern "C" void GrowthRowGroup_AddPracticeRow(void *arg0, s32 kind, s32 value, s
     part = line->value = SeasonPracticeIcon_New(line->root);
     Pane_SetRoot(part, 0);
     SeasonPracticeIcon_ShowPractice((u8 *)part, value);
-    Layout_LoadPoint(&place, 0xC06, valuePlace_68D748);
+    Layout_LoadPoint(&place, FILE_season_grow, valuePlace_68D748);
     Pane_SetPos(part, &place);
     Pane_AddPosXY(part, -self->centre.x, -self->centre.y);
     Pane_AddPosXY(part, 0.0f, -3.0f);
@@ -525,14 +526,14 @@ extern "C" void GrowthRowGroup_AddPracticeRow(void *arg0, s32 kind, s32 value, s
     Picture_SetAutoPos(part, 0);
     {
         f32 point[4] __attribute__((aligned(16)));
-        SeasonLayout_GetPicturePosition(point, 0xC06, sidePlace_68D748);
+        SeasonLayout_GetPicturePosition(point, FILE_season_grow, sidePlace_68D748);
         Pane_SetPos(part, point);
     }
     Pane_AddPosXY(part, -self->centre.x, -self->centre.y);
     if (side == 1) {
-        Picture_Load(part, 0xC06, (s32)sideOn_68D748);
+        Picture_Load(part, FILE_season_grow, (s32)sideOn_68D748);
     } else {
-        Picture_Load(part, 0xC06, (s32)sideOff_68D748);
+        Picture_Load(part, FILE_season_grow, (s32)sideOff_68D748);
     }
     self->add(line);
 }
@@ -554,7 +555,7 @@ extern "C" s32 GrowthRowGroup_BuildRow(Obj68DECC *self, Obj68DECC_Out *out, s32 
     Pane_SetPos(out->unk0, v1);
 
     out->unk20 = Picture_AddEmpty(out->unk0);
-    Picture_Load(out->unk20, 0xC06, (s32)back_68D748);
+    Picture_Load(out->unk20, FILE_season_grow, (s32)back_68D748);
     Pane_AddPosXY(out->unk20, -self->unk210[0], -self->unk210[1]);
 
     if (self->unkDC == 0) {
@@ -569,9 +570,9 @@ extern "C" s32 GrowthRowGroup_BuildRow(Obj68DECC *self, Obj68DECC_Out *out, s32 
     {
         s32 off = kind * 4;
         u8 *p = (u8 *)titles_68D748;
-        Picture_Load(out->unk4, 0xC06, (s32)(*(void **)(p + off)));
+        Picture_Load(out->unk4, FILE_season_grow, (s32)(*(void **)(p + off)));
     }
-    SeasonLayout_GetPicturePosition(v3, 0xC06, titlePlace_68D748);
+    SeasonLayout_GetPicturePosition(v3, FILE_season_grow, titlePlace_68D748);
     Pane_SetPos(out->unk4, v3);
     Pane_AddPosXY(out->unk4, -self->unk210[0], -self->unk210[1]);
 
@@ -583,15 +584,15 @@ extern "C" s32 GrowthRowGroup_BuildRow(Obj68DECC *self, Obj68DECC_Out *out, s32 
         u32 id;
         out->unk10 = Picture_AddEmpty(out->unk0);
         if (flag != 0) {
-            Picture_Load(out->unk10, 0xC06, (s32)circleOn_68D748);
+            Picture_Load(out->unk10, FILE_season_grow, (s32)circleOn_68D748);
         } else {
-            Picture_Load(out->unk10, 0xC06, (s32)circleOff_68D748);
+            Picture_Load(out->unk10, FILE_season_grow, (s32)circleOff_68D748);
         }
         id = circlePlace_68D748;
         if (kind == 0xB) {
             id = otherCirclePlace_68D748;
         }
-        Layout_LoadPoint(v0, 0xC06, id);
+        Layout_LoadPoint(v0, FILE_season_grow, id);
         Pane_SetPos(out->unk10, v0);
         Pane_AddPosXY(out->unk10, -self->unk210[0], -self->unk210[1]);
         return 1;
@@ -613,14 +614,14 @@ extern "C" void GrowthRowGroup_AddAbilityRow(void *arg0, s32 kind, s32 side, s32
     BUILD_68DC84(line, kind, 1);
     part = line->mark = Picture_AddEmpty(line->root);
     if (side == 1) {
-        Picture_Load(part, 0xC06, (s32)sideOn_68D748);
+        Picture_Load(part, FILE_season_grow, (s32)sideOn_68D748);
     } else {
-        Picture_Load(part, 0xC06, (s32)sideOff_68D748);
+        Picture_Load(part, FILE_season_grow, (s32)sideOff_68D748);
     }
     if (rank == 0) {
-        Layout_LoadPoint(&place, 0xC06, sidePlace_68D748);
+        Layout_LoadPoint(&place, FILE_season_grow, sidePlace_68D748);
     } else {
-        Layout_LoadPoint(&place, 0xC06, rankSidePlace_68D748);
+        Layout_LoadPoint(&place, FILE_season_grow, rankSidePlace_68D748);
     }
     Pane_SetPos(part, &place);
     Pane_AddPosXY(part, -self->centre.x, -self->centre.y);
@@ -631,7 +632,7 @@ extern "C" void GrowthRowGroup_AddAbilityRow(void *arg0, s32 kind, s32 side, s32
     } else {
         AbilityPlate_Show(part, id, (u8)rank, 1, 0);
     }
-    Layout_LoadPoint(&place, 0xC06, rankPlace_68D748);
+    Layout_LoadPoint(&place, FILE_season_grow, rankPlace_68D748);
     Pane_SetPos(part, &place);
     Pane_AddPosXY(part, -self->centre.x, -self->centre.y);
     self->add(line);
@@ -650,8 +651,8 @@ extern "C" void fn_1_68E37C(void *arg0, s32 kind, u8 icon, s32 flag) {
     void *part;
     BUILD_68DC84(line, kind, flag);
     part = line->icon = Picture_AddEmpty(line->root);
-    Picture_Load(part, 0xC06, (s32)icons_68D748[icon]);
-    Layout_LoadPoint(&place, 0xC06, iconPlace_68D748);
+    Picture_Load(part, FILE_season_grow, (s32)icons_68D748[icon]);
+    Layout_LoadPoint(&place, FILE_season_grow, iconPlace_68D748);
     Pane_SetPos(part, &place);
     Pane_AddPosXY(part, -self->centre.x, -self->centre.y);
     self->add(line);
@@ -672,20 +673,20 @@ extern "C" void GrowthRowGroup_AddGradeRow(void *arg0, s32 kind, s32 first, s32 
         return;
     }
     line->mark = Picture_AddEmpty(line->root);
-    Picture_Load(line->mark, 0xC06, (s32)dash_68D748);
-    Layout_LoadPoint(&place, 0xC06, dashPlace_68D748);
+    Picture_Load(line->mark, FILE_season_grow, (s32)dash_68D748);
+    Layout_LoadPoint(&place, FILE_season_grow, dashPlace_68D748);
     Pane_SetPos(line->mark, &place);
     Pane_AddPosXY(line->mark, -self->centre.x, -self->centre.y);
     line->numberA = GradeIcon_CreateIn(line->root);
     Pane_SetRoot(line->numberA, 0);
     GradeIcon_SetPicture(line->numberA, first);
-    Layout_LoadPoint(&place, 0xC06, valuePlace_68D748);
+    Layout_LoadPoint(&place, FILE_season_grow, valuePlace_68D748);
     Pane_SetPos(line->numberA, &place);
     Pane_AddPosXY(line->numberA, -self->centre.x, -self->centre.y);
     line->numberB = GradeIcon_CreateIn(line->root);
     Pane_SetRoot(line->numberB, 0);
     GradeIcon_SetPicture(line->numberB, second);
-    Layout_LoadPoint(&place, 0xC06, secondPlace_68D748);
+    Layout_LoadPoint(&place, FILE_season_grow, secondPlace_68D748);
     Pane_SetPos(line->numberB, &place);
     Pane_AddPosXY(line->numberB, -self->centre.x, -self->centre.y);
     self->add(line);

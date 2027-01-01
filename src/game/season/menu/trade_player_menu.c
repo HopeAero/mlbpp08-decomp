@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -101,7 +102,7 @@ extern void *SeasonTradeState_GetSelectedTeam(void *);
 extern void *Season_GetTeamLogoFile(void *, s32);
 void SeasonPlayerCard_ShowById(void *, u16);
 struct S670D90;
-const s32 screenFiles670AA8[3] = { 0x368, 0x84, 0 };
+const s32 screenFiles670AA8[3] = { FILE_season_trade, FILE_env_teamname, 0 };
 extern void TalkLog_SetEnabled(void *, s32);
 extern void Screen_SetState(void *, int);
 void SeasonScreen_RequestCommonFiles(void *);
@@ -1207,7 +1208,7 @@ extern "C" void TradePlayerMenu_RequestFiles(void *arg0) {
 extern "C" void TradePlayerMenu_BuildControls(struct S670D90 *self);
 extern "C" void TradePlayerMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x368, 0x40083EE4);
+    Screen_AddTitle(arg0, FILE_season_trade, 0x40083EE4);
     TradePlayerMenu_BuildControls((struct S670D90 *)arg0);
 }
 
@@ -1296,29 +1297,29 @@ extern "C" void TradePlayerMenu_BuildControls(S670D90 *self) {
     V670D90 a, b, w, p, q, r, u, t, s, x, y;
     self->m2C04 = ((void *(*)(void *))Window_New)((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->m2C04, 0);
-    ((void (*)(void *, s32, s32 *, s32, s32))Window_AddPanelByPair)(self->m2C04, 0x368, tA, 0, 0);
+    ((void (*)(void *, s32, s32 *, s32, s32))Window_AddPanelByPair)(self->m2C04, FILE_season_trade, tA, 0, 0);
     self->m2C08 = ((void *(*)(void *, void *, s32))ScrollList_New)(self, (void *)Screen_GetLayer(self, 9), 0);
     self->m2C00 = CursorFrame_New(((void *(*)(void *))ScrollListBase_GetRootNode)(self->m2C08), 0);
     Pane_SetRoot(self->m2C00, 0);
     CursorFrame_SetSizeKind(self->m2C00, 1);
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
-    SeasonLayout_GetPicturePosition(&p, 0x368, tC[0]);
+    SeasonLayout_GetPicturePosition(&p, FILE_season_trade, tC[0]);
     Math_CopyVec4_F118(&b, &p);
-    SeasonLayout_GetIntegerBounds(&q, 0x368, tC[0], tC[1]);
+    SeasonLayout_GetIntegerBounds(&q, FILE_season_trade, tC[0], tC[1]);
     a.x = (f32)Rect_GetWidth(&q);
-    SeasonLayout_GetIntegerBounds(&r, 0x368, tC[0], tC[2]);
+    SeasonLayout_GetIntegerBounds(&r, FILE_season_trade, tC[0], tC[2]);
     a.y = (f32)Rect_GetHeight(&r);
     B670D90 c = { 1, 0, 1 };
     Math_ClearVec4(&v1);
     Math_ClearVec4(&v2);
     Math_ClearVec4(&v3);
-    SeasonLayout_GetPicturePosition(&s, 0x368, tC[0]);
-    SeasonLayout_GetPicturePosition(&t, 0x368, k1);
+    SeasonLayout_GetPicturePosition(&s, FILE_season_trade, tC[0]);
+    SeasonLayout_GetPicturePosition(&t, FILE_season_trade, k1);
     ((void (*)(void *, void *, void *))Vec_Subtract)(&u, &t, &s);
     Math_CopyVec4_F118(&v3, &u);
     for (i = 0; i < 0x2C; i++) {
-        SeasonLayout_GetGridCellPosition(&w, 0x368, tC, i, 2);
+        SeasonLayout_GetGridCellPosition(&w, FILE_season_trade, tC, i, 2);
         self->m2CC4[i] = Node_AddChild(((void *(*)(void *))ScrollListBase_GetContentNode)(self->m2C08));
         Pane_SetPos(self->m2CC4[i], &w);
         self->m2C10[i] = PlayerNameCard_New(self->m2CC4[i]);
@@ -1329,17 +1330,17 @@ extern "C" void TradePlayerMenu_BuildControls(S670D90 *self) {
     }
     self->m2CC0 = ((void *(*)(void *, void *, s32, s32, s32))SeasonPlayerCard_New)(self, (void *)Screen_GetLayer(self, 9), 1, 0, 0);
     Pane_SetRoot(((void *(*)(void *))PlayerCard_GetNode)(self->m2CC0), 0);
-    SeasonLayout_GetPicturePosition(&x, 0x368, k2);
+    SeasonLayout_GetPicturePosition(&x, FILE_season_trade, k2);
     Pane_SetPos(((void *(*)(void *))PlayerCard_GetNode)(self->m2CC0), &x);
     self->m2C0C = ((void *(*)(void *, s32))SeasonTeamLogo_New)((void *)Screen_GetLayer(self, 9), 2);
     Pane_SetRoot(self->m2C0C, 0);
-    SeasonLayout_GetPicturePosition(&y, 0x368, k3);
+    SeasonLayout_GetPicturePosition(&y, FILE_season_trade, k3);
     Pane_SetPos(self->m2C0C, &y);
     obj = SeasonTradeState_GetSelectedTeam(SeasonTradeState_Get());
     ((void (*)(void *, void *, s32))SeasonTeamLogo_SetTeam)(self->m2C0C, obj, 0);
     s32 n = Roster_CountPlayers(obj);
     ScrollList_Init(self->m2C08, self->m2C00, &a, &b, 0x16, 0x2C, 2);
-    ScrollListBase_AddScrollBarByIds(self->m2C08, 0x368, tB, 1);
+    ScrollListBase_AddScrollBarByIds(self->m2C08, FILE_season_trade, tB, 1);
     ScrollList_SetCount(self->m2C08, n, 2);
     for (m = 0; m < n; m++) self->m2BA8[m] = fn_1_107A00(obj, m, 0x2C);
     ((void (*)(u16 *, s32, void *))RosterSort_SortIdsByLevel)(self->m2BA8, n, obj);

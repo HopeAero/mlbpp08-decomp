@@ -1,5 +1,6 @@
 /* Functions from 0x0003ABF8 to 0x00041234 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -367,16 +368,16 @@ extern "C" void TeamStrengthMenu_BuildParts(void *self) {
     *(void **)(p + 0x45B4) = Screen_CreatePanel((void *)Screen_GetLayer(self, 5), 0);
     ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(p + 0x45B4), 0);
     (*(V1_3E8E4 **)(p + 0x45B4))->set(504.0f, 105.0f);
-    q = Layout_GetPlace(0xA8B, 0x40026A90);
+    q = Layout_GetPlace(FILE_env_arrange_team_data_ranking, 0x40026A90);
     Pane_SetPosXY(*(void **)(p + 0x45B4), q[0], q[1]);
     *(void **)(p + 0x45B0) = TeamGrid_New(self, (void *)Screen_GetLayer(self, 5), 2, 0xA, 2, 0x92, 0, 1, 0.0f);
     ((void (*)(void *, s32))fn_1_3EAEC)(*(void **)(p + 0x45B0), 0);
-    q = Layout_GetPlace(0xA8B, 0x40026A98);
+    q = Layout_GetPlace(FILE_env_arrange_team_data_ranking, 0x40026A98);
     TeamGrid_SetPos(*(void **)(p + 0x45B0), q[0], q[1]);
     if (Scene_HasCursor(Scene_GetManager(), 0x4E)) TeamGrid_SetTeam(*(void **)(p + 0x45B0), (void *)Scene_LoadCursor(Scene_GetManager(), 0x4E, 0), 0);
     *(void **)(p + 0x2938) = StrengthChart_CreateIn((void *)Screen_GetLayer(self, 4));
     ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(p + 0x2938), 0);
-    q = Layout_GetPlace(0xA8B, 0x40026A94);
+    q = Layout_GetPlace(FILE_env_arrange_team_data_ranking, 0x40026A94);
     Pane_SetPosXY(*(void **)(p + 0x2938), q[0], q[1]);
     ((void (*)(void *))StrengthTable_Fill)(p + 0x293C);
     ((V2_3E8E4 *)self)->sel(TeamGrid_GetTeam(*(void **)(p + 0x45B0), 0));

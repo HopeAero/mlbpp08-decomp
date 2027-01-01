@@ -1,5 +1,6 @@
 /* Functions from 0x001A3E6C to 0x001A674C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -549,7 +550,8 @@ extern "C" void TableRow_AddCell(void *arg0, s32 arg1, f32 a, f32 b, f32 c) {
     extern void SurfBuilder_AddSurfAt(void *dst, s32 src, s16 x, s16 y);
     void *obj = StretchBar_New(arg0);
     StretchBar_SetAxis(obj, 0);
-    StretchBar_LoadPictures(obj, 0x84C, TableRow_GetCellPicture((s32)arg0, arg1, 0), TableRow_GetCellPicture((s32)arg0, arg1, 1), TableRow_GetCellPicture((s32)arg0, arg1, 2));
+    StretchBar_LoadPictures(obj, FILE_record_rect, TableRow_GetCellPicture((s32)arg0, arg1, 0),
+        TableRow_GetCellPicture((s32)arg0, arg1, 1), TableRow_GetCellPicture((s32)arg0, arg1, 2));
     StretchBar_SetWidth(obj, a);
     Pane_SetRoot(obj, 0);
     Pane_SetPosXY(obj, b, c);
@@ -805,7 +807,7 @@ void PitchResult_LoadFiles(void *arg0) {
     s32 Match_GetGameMode(void);
     Scene_SetFiles(Scene_GetManager(), ((u8 *)lbl_1_data_3FB70), 1);
     if (Match_GetGameMode() == 11) {
-        Scene_AddFile(Scene_GetManager(), 0x1036);
+        Scene_AddFile(Scene_GetManager(), FILE_env_team_logo_aaa);
     }
     Screen_SetState(arg0, 2);
 }
@@ -1144,12 +1146,12 @@ extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" void PitchResult_BuildParts(u8 *self) {
     u8 *dat = ((u8 *)lbl_1_data_3FB70);
     s32 i;
-    Screen_AddTitle(self, 0x7CB, D1A5910(0x24));
+    Screen_AddTitle(self, FILE_env_result_common, D1A5910(0x24));
     Screen_AttachNode(self + 0x2B40, (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(self + 0x2B40, 0);
     Vec1A5910 a;
     Math_ClearVec4(&a);
-    Layout_LoadPoint(&a, 0x8DE, 0x40000130);
+    Layout_LoadPoint(&a, FILE_env_result_haikyu, 0x40000130);
     {
         void *h = Screen_CreatePanel(self + 0x2B40, 0);
         P1A5910(0x3020) = h;
@@ -1157,7 +1159,7 @@ extern "C" void PitchResult_BuildParts(u8 *self) {
     }
     ((Obj1A5910 *)P1A5910(0x3020))->v3C(494.0f, 83.0f);
     Pane_SetPosXY(P1A5910(0x3020), a.x, a.y);
-    Layout_LoadPoint(&a, 0x8DE, 0x40000134);
+    Layout_LoadPoint(&a, FILE_env_result_haikyu, 0x40000134);
     {
         void *h = Screen_CreatePanel(self + 0x2B40, 0);
         P1A5910(0x3024) = h;
@@ -1177,11 +1179,11 @@ extern "C" void PitchResult_BuildParts(u8 *self) {
     for (i = 0; i < 7; i++) {
         Vec1A5910 v;
         Math_ClearVec4(&v);
-        Layout_LoadPoint(&v, 0x8DE, ids[i]);
-        SurfBuilder_AddFromFileAt(P1A5910(0x2FE0), 0x8DE, D1A5910(0x28), v.x, v.y);
+        Layout_LoadPoint(&v, FILE_env_result_haikyu, ids[i]);
+        SurfBuilder_AddFromFileAt(P1A5910(0x2FE0), FILE_env_result_haikyu, D1A5910(0x28), v.x, v.y);
         Math_CopyVec4_F118(((Pos1A5910 *)self)->pos[i], &v);
     }
-    SurfBuilder_AddGroup(P1A5910(0x2FE0), 0x8DE, D1A5910(0x30));
+    SurfBuilder_AddGroup(P1A5910(0x2FE0), FILE_env_result_haikyu, D1A5910(0x30));
     Screen_AttachNode(self + 0x2EE0, (void *)((self + 0x2B40)));
     Pane_SetRoot(self + 0x2EE0, 0);
     Picture_SetData(self + 0x2EE0, (void *)((s32)SurfBuilder_Build((void *)P1A5910(0x2FE0), 1)));
@@ -1189,10 +1191,10 @@ extern "C" void PitchResult_BuildParts(u8 *self) {
     Vec1A5910 c;
     Math_ClearVec4(&b);
     Math_ClearVec4(&c);
-    Layout_LoadPoint(&b, 0x8DE, 0x400001F4);
+    Layout_LoadPoint(&b, FILE_env_result_haikyu, 0x400001F4);
     for (i = 0; i < 7; i++) {
         void *h;
-        Layout_LoadPoint(&c, 0x8DE, ids[i]);
+        Layout_LoadPoint(&c, FILE_env_result_haikyu, ids[i]);
         Vec_AddSelf(&c, &b);
         h = NumberText_Create(self + 0x2B40, 0, 0x10);
         NumberText_SetAlign(h, 1);
@@ -1207,8 +1209,8 @@ extern "C" void PitchResult_BuildParts(u8 *self) {
     Vec1A5910 e;
     Math_ClearVec4(&d);
     Math_ClearVec4(&e);
-    Layout_LoadPoint(&d, 0x8DE, 0x40000224);
-    Layout_LoadPoint(&e, 0x8DE, 0x40000228);
+    Layout_LoadPoint(&d, FILE_env_result_haikyu, 0x40000224);
+    Layout_LoadPoint(&e, FILE_env_result_haikyu, 0x40000228);
     P1A5910(0x301C) = ScrollBar_Add(self, self + 0x2B40, *(s32 *)(self + 0x3120), 9, 8, (s32)(e.y - d.y), 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(), 0);
     ScrollBar_SetPos(P1A5910(0x301C), d.x, d.y);
@@ -1243,9 +1245,9 @@ extern "C" void PitchResult_BuildPitcherList(u8 *self) {
     Match_ListPitchersUsed(((Obj1A5DA0 *)self)->fDC(), self + 0x3210);
     Screen_AttachNode(self + 0x2DE0, (void *)((self + 0x2D00)));
     Pane_SetRoot(self + 0x2DE0, 0);
-    Picture_Load(self + 0x2DE0, 0x8DE, lbl_1_data_3FB9C[0]);
+    Picture_Load(self + 0x2DE0, FILE_env_result_haikyu, lbl_1_data_3FB9C[0]);
     Math_ClearVec4(&v);
-    Layout_LoadPoint(&v, 0x8DE, 0x40000138);
+    Layout_LoadPoint(&v, FILE_env_result_haikyu, 0x40000138);
     for (i = 0; i < (u8)PlayerRowList_GetCount(self + 0x3210); i++) {
         src = Match_GetPlayerRecord(team, get1A5DA0(self, i));
         o = PlayerPlate_New(self + 0x2D00, 1);
@@ -1598,7 +1600,9 @@ void *lbl_1_data_3FB40[6] = {
 #pragma explicit_zero_data on
 s32 lbl_1_data_3FB58[6] = { 0 };
 #pragma explicit_zero_data reset
-u32 lbl_1_data_3FB70[11] = { 31, 1691, 1995, 2270, 1671, 3037, 537, 2030, 0, 0x400005ac, 0x40047d80 };
+u32 lbl_1_data_3FB70[11] = { FILE_env_common, FILE_env_order_common, FILE_env_result_common, FILE_env_result_haikyu,
+    FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag, FILE_env_game_batter_result, 0, 0x400005ac,
+    0x40047d80 };
 s32 lbl_1_data_3FB9C[1] = { 0x40070378 };
 s32 lbl_1_data_3FBA0[1] = { 0x40047D44 };
 s32 gPitchTypePictures[29] = {

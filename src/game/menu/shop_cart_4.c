@@ -1,5 +1,6 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -40,7 +41,7 @@ typedef struct SoundMenu {
     u8 pad29A4[0x306C];
 } SoundMenu;
 /* Texts loaded before the page opens, 0 ends the list. */
-const u32 pageTexts_44EA0[2] = { 0x946, 0 };
+const u32 pageTexts_44EA0[2] = { FILE_env_soundsetting, 0 };
 /* Pictures of the two plates, 0 ends each list. */
 
 extern void Screen_EndSheet(void *);
@@ -429,7 +430,7 @@ extern "C" void SoundMenu_Update(Page6E3620 *self) {
         case 1:
             Pane_AddX(&self->slot[self->row], 30.0f);
             if (Pane_GetX(&self->slot[self->row]) > 256.0f) {
-                Picture_Load(&self->text[self->row], 0x946, lbl_1_data_1646C0[self->row][self->value[self->row]]);
+                Picture_Load(&self->text[self->row], FILE_env_soundsetting, lbl_1_data_1646C0[self->row][self->value[self->row]]);
                 Pane_SetX(&self->slot[self->row], -256.0f);
                 self->slide = 2;
             }
@@ -444,7 +445,7 @@ extern "C" void SoundMenu_Update(Page6E3620 *self) {
         case 3:
             Pane_AddX(&self->slot[self->row], -30.0f);
             if (Pane_GetX(&self->slot[self->row]) < -256.0f) {
-                Picture_Load(&self->text[self->row], 0x946, lbl_1_data_1646C0[self->row][self->value[self->row]]);
+                Picture_Load(&self->text[self->row], FILE_env_soundsetting, lbl_1_data_1646C0[self->row][self->value[self->row]]);
                 Pane_SetX(&self->slot[self->row], 256.0f);
                 self->slide = 4;
             }
@@ -529,7 +530,7 @@ extern "C" void SoundMenu_Update(Page6E3620 *self) {
     }
     if (changed) {
         if (self->row == 6) {
-            CursorFrame_FitPictureFromFile(self->cursor, 0x946, 0x40002604, 1);
+            CursorFrame_FitPictureFromFile(self->cursor, FILE_env_soundsetting, 0x40002604, 1);
         } else {
             CursorFrame_SetSize(self->cursor, 226.0f, 33.0f);
             Pane_SetX(self->cursor, self->cursorX);
@@ -540,17 +541,17 @@ extern "C" void SoundMenu_Update(Page6E3620 *self) {
             self->choice[i].mark[0].show(v >= 1);
             self->choice[i].mark[1].show(v >= 2);
             self->choice[i].mark[2].show(v >= 3);
-            Picture_Load(&self->note[i], 0x946, noteTexts[i][v]);
+            Picture_Load(&self->note[i], FILE_env_soundsetting, noteTexts[i][v]);
         }
         if (self->value[0] == 0) {
-            Picture_LoadPalettes(&self->rowPlate, 0x946, 0x40000028);
+            Picture_LoadPalettes(&self->rowPlate, FILE_env_soundsetting, 0x40000028);
             for (i = 0; i < 5; i++) {
-                Picture_LoadPalettes(&self->text[i + 1], 0x946, 0x40000028);
-                Picture_LoadPalettes(&self->choice[i].mark[0], 0x946, 0x40000028);
-                Picture_LoadPalettes(&self->choice[i].mark[1], 0x946, 0x40000028);
-                Picture_LoadPalettes(&self->choice[i].mark[2], 0x946, 0x40000028);
-                Picture_LoadPalettes(&self->note[i], 0x946, 0x40000028);
-                Picture_LoadPalettes(&self->name[i], 0x946, 0x40000028);
+                Picture_LoadPalettes(&self->text[i + 1], FILE_env_soundsetting, 0x40000028);
+                Picture_LoadPalettes(&self->choice[i].mark[0], FILE_env_soundsetting, 0x40000028);
+                Picture_LoadPalettes(&self->choice[i].mark[1], FILE_env_soundsetting, 0x40000028);
+                Picture_LoadPalettes(&self->choice[i].mark[2], FILE_env_soundsetting, 0x40000028);
+                Picture_LoadPalettes(&self->note[i], FILE_env_soundsetting, 0x40000028);
+                Picture_LoadPalettes(&self->name[i], FILE_env_soundsetting, 0x40000028);
             }
         } else {
             Picture_SetPalettes(&self->rowPlate, self->colorList);
@@ -688,31 +689,31 @@ extern "C" void SoundMenu_BuildParts(void *arg0) {
     s32 i;
     s32 j;
     Place6E4194 *t;
-    Screen_AddTitle(self, 0x946, 0x40002598);
+    Screen_AddTitle(self, FILE_env_soundsetting, 0x40002598);
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
     Screen_AttachNode(&self->title, (void *)Screen_GetLayer(self, 7));
     Pane_SetRoot(&self->title, 0);
-    Picture_Load(&self->title, 0x946, 0x40002604);
-    self->color = FileData_LoadPalette(0x946, 0x40042C60);
+    Picture_Load(&self->title, FILE_env_soundsetting, 0x40002604);
+    self->color = FileData_LoadPalette(FILE_env_soundsetting, 0x40042C60);
     self->colorList[0] = 1;
     self->colorList[1] = (s32)&self->color;
-    t = (Place6E4194 *)Layout_GetPlace(0x946, 0x40000168);
+    t = (Place6E4194 *)Layout_GetPlace(FILE_env_soundsetting, 0x40000168);
     self->cursorX = t->x;
     self->cursorY = t->y;
-    t = (Place6E4194 *)Layout_GetPlace(0x946, 0x4000016C);
+    t = (Place6E4194 *)Layout_GetPlace(FILE_env_soundsetting, 0x4000016C);
     self->rowHeight = t->y - self->cursorY;
     Screen_AttachNode(&self->plate, (void *)Screen_GetLayer(self, 4));
     Pane_SetRoot(&self->plate, 0);
     Pane_SetY(&self->plate, -self->rowHeight);
     self->titlePicture = SurfBuilder_Create(0x40);
     for (i = 0; *(const s32 *)&titlePictures_164668[i] != 0; i++) {
-        SurfBuilder_AddGroup(self->titlePicture, 0x946, titlePictures_164668[i]);
+        SurfBuilder_AddGroup(self->titlePicture, FILE_env_soundsetting, titlePictures_164668[i]);
     }
     for (i = 0; *(const s32 *)&rowPlaces[i] != 0; i++) {
         for (j = 0; *(const s32 *)&plateTexts[j] != 0; j++) {
-            SurfBuilder_AddFromFileAtPlace(self->titlePicture, 0x946, plateTexts[j], 0x946, rowPlaces[i]);
+            SurfBuilder_AddFromFileAtPlace(self->titlePicture, FILE_env_soundsetting, plateTexts[j], FILE_env_soundsetting, rowPlaces[i]);
         }
     }
     Screen_AttachNode(&self->titleCopy, &self->plate);
@@ -720,11 +721,11 @@ extern "C" void SoundMenu_BuildParts(void *arg0) {
     Picture_SetData(&self->titleCopy, SurfBuilder_Build(self->titlePicture, 1));
     self->rowPicture = SurfBuilder_Create(0x40);
     for (i = 0; *(const s32 *)&rowPictures[i] != 0; i++) {
-        SurfBuilder_AddGroup(self->rowPicture, 0x946, rowPictures[i]);
+        SurfBuilder_AddGroup(self->rowPicture, FILE_env_soundsetting, rowPictures[i]);
     }
     for (i = 0; *(const s32 *)&rowPlaces[i] != 0; i++) {
         for (j = 0; *(const s32 *)&plateTexts[j] != 0; j++) {
-            SurfBuilder_AddFromFileAtPlace(self->rowPicture, 0x946, plateTexts[j], 0x946, rowPlaces[i]);
+            SurfBuilder_AddFromFileAtPlace(self->rowPicture, FILE_env_soundsetting, plateTexts[j], FILE_env_soundsetting, rowPlaces[i]);
         }
     }
     Screen_AttachNode(&self->rowPlate, &self->plate);
@@ -734,8 +735,8 @@ extern "C" void SoundMenu_BuildParts(void *arg0) {
         for (j = 0; j < 3; j++) {
             Screen_AttachNode(&self->choice[i].mark[j], &self->rowPlate);
             Pane_SetRoot(&self->choice[i].mark[j], 0);
-            Picture_Load(&self->choice[i].mark[j], 0x946, choiceTexts[j]);
-            t = (Place6E4194 *)Layout_GetPlace(0x946, rowPlaces[i]);
+            Picture_Load(&self->choice[i].mark[j], FILE_env_soundsetting, choiceTexts[j]);
+            t = (Place6E4194 *)Layout_GetPlace(FILE_env_soundsetting, rowPlaces[i]);
             Pane_AddPosXY(&self->choice[i].mark[j], t->x, t->y);
             self->choice[i].mark[j].show(self->value[i + 1] > j);
         }
@@ -743,10 +744,10 @@ extern "C" void SoundMenu_BuildParts(void *arg0) {
     for (i = 0; i < 5; i++) {
         Screen_AttachNode(&self->note[i], &self->rowPlate);
         Pane_SetRoot(&self->note[i], 0);
-        Picture_Load(&self->note[i], 0x946, noteTexts[i][self->value[self->row]]);
+        Picture_Load(&self->note[i], FILE_env_soundsetting, noteTexts[i][self->value[self->row]]);
         Screen_AttachNode(&self->name[i], &self->rowPlate);
         Pane_SetRoot(&self->name[i], 0);
-        Picture_Load(&self->name[i], 0x946, rowNames[i]);
+        Picture_Load(&self->name[i], FILE_env_soundsetting, rowNames[i]);
         Blinker_Add(&self->blink[i], &self->name[i], 0x10, 1);
     }
     Screen_AttachNode(&self->window[0], &self->rowPlate);
@@ -755,12 +756,12 @@ extern "C" void SoundMenu_BuildParts(void *arg0) {
     Pane_SetRectTransformed(&self->window[0], 1);
     {
         Area6E4194 area;
-        t = (Place6E4194 *)Layout_GetPlace(0x946, 0x40000158);
+        t = (Place6E4194 *)Layout_GetPlace(FILE_env_soundsetting, 0x40000158);
         f32 y;
         f32 x;
         x = t->x;
         y = t->y;
-        t = (Place6E4194 *)Layout_GetPlace(0x946, 0x4000015C);
+        t = (Place6E4194 *)Layout_GetPlace(FILE_env_soundsetting, 0x4000015C);
         Pane_SetTreeRect(&self->window[0], Math_SetRect(&area, x, y, t->x, t->y));
     }
     Screen_AttachNode(&self->window[1], &self->rowPlate);
@@ -769,12 +770,12 @@ extern "C" void SoundMenu_BuildParts(void *arg0) {
     Pane_SetRectTransformed(&self->window[1], 1);
     {
         Area6E4194 area;
-        t = (Place6E4194 *)Layout_GetPlace(0x946, 0x40000160);
+        t = (Place6E4194 *)Layout_GetPlace(FILE_env_soundsetting, 0x40000160);
         f32 y;
         f32 x;
         x = t->x;
         y = t->y;
-        t = (Place6E4194 *)Layout_GetPlace(0x946, 0x40000164);
+        t = (Place6E4194 *)Layout_GetPlace(FILE_env_soundsetting, 0x40000164);
         Pane_SetTreeRect(&self->window[1], Math_SetRect(&area, x, y, t->x, t->y));
     }
     for (i = 0; i < 6; i++) {
@@ -782,27 +783,27 @@ extern "C" void SoundMenu_BuildParts(void *arg0) {
         Pane_SetRoot(&self->slot[i], 0);
         Screen_AttachNode(&self->place[i], &self->slot[i]);
         Pane_SetRoot(&self->place[i], 0);
-        t = (Place6E4194 *)Layout_GetPlace(0x946, valuePlaces[i]);
+        t = (Place6E4194 *)Layout_GetPlace(FILE_env_soundsetting, valuePlaces[i]);
         Pane_SetPosXY(&self->place[i], t->x, t->y);
         Screen_AttachNode(&self->text[i], &self->place[i]);
         Pane_SetRoot(&self->text[i], 0);
-        Picture_Load(&self->text[i], 0x946, lbl_1_data_1646C0[i][self->value[i]]);
+        Picture_Load(&self->text[i], FILE_env_soundsetting, lbl_1_data_1646C0[i][self->value[i]]);
     }
-    t = (Place6E4194 *)Layout_GetPlace(0x946, 0x40000168);
+    t = (Place6E4194 *)Layout_GetPlace(FILE_env_soundsetting, 0x40000168);
     self->cursorX = t->x;
     self->cursorY = t->y;
-    t = (Place6E4194 *)Layout_GetPlace(0x946, 0x4000016C);
+    t = (Place6E4194 *)Layout_GetPlace(FILE_env_soundsetting, 0x4000016C);
     self->rowHeight = t->y - self->cursorY;
     self->cursor = (Label6E3620 *)CursorFrame_New((void *)Screen_GetLayer(self, 11), 6);
     CursorFrame_SetSizeKind(self->cursor, 6);
-    CursorFrame_FitPictureFromFile(self->cursor, 0x946, 0x40002604, 1);
+    CursorFrame_FitPictureFromFile(self->cursor, FILE_env_soundsetting, 0x40002604, 1);
     self->cursor->show(0);
     {
         s32 side[2] = { 2, 3 };
         for (i = 0; i < 12; i++) {
             self->arrow[i] = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 11), side[i % 2]);
             Pane_SetRoot(self->arrow[i], 0);
-            t = (Place6E4194 *)Layout_GetPlace(0x946, arrowPlaces[i]);
+            t = (Place6E4194 *)Layout_GetPlace(FILE_env_soundsetting, arrowPlaces[i]);
             Pane_SetPosXY(self->arrow[i], t->x, t->y);
         }
     }
@@ -840,7 +841,7 @@ void SoundMenu_RefreshRows(void * self_, s32 arg1) {
         } else {
             s->x5410[i].f10(1);
         }
-        Picture_Load(&s->x4f10[i], 0x946, noteTexts[i][v]);
+        Picture_Load(&s->x4f10[i], FILE_env_soundsetting, noteTexts[i][v]);
     }
     if (*(s32 *)(self + 0x293c) == 1) {
         Picture_SetPalettes(self + 0x2cd0, self + 0x29a8);
@@ -893,7 +894,7 @@ void SoundMenu_SwitchMode(u8 *arg0) {
         s->cur[4] = 3;
     }
     for (i = 1; i <= 5; i++) {
-        Picture_Load(&s->text[i], 0x946, lbl_1_data_1646C0[i][s->x293c[i]]);
+        Picture_Load(&s->text[i], FILE_env_soundsetting, lbl_1_data_1646C0[i][s->x293c[i]]);
     }
 }
 #pragma pool_data reset

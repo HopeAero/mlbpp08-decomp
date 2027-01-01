@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
@@ -470,18 +471,18 @@ extern "C" void PitchHistory_Build(void *self_) {
 
     Screen_AttachNode(self->x40, (void *)self->x38);
     ((V9F604 *)self->x40)->vf10(0);
-    pos = Layout_GetPlace(0x78, 0x400DC800);
+    pos = Layout_GetPlace(FILE_env_game, 0x400DC800);
     x0 = pos[0];
     y0 = pos[1];
-    pos = Layout_GetPlace(0x78, 0x400DC808);
+    pos = Layout_GetPlace(FILE_env_game, 0x400DC808);
     dx = pos[0] - x0;
-    pos = Layout_GetPlace(0x78, 0x400DC804);
+    pos = Layout_GetPlace(FILE_env_game, 0x400DC804);
     dy = pos[1] - y0;
     for (i = 0; i < 9; i++) {
         u8 n;
         Screen_AttachNode(&self->a[i], (void *)self->x40);
         Pane_SetRoot(&self->a[i], 0);
-        Picture_Load(&self->a[i], 0x78, 0x400DD2B8);
+        Picture_Load(&self->a[i], FILE_env_game, 0x400DD2B8);
         Picture_SetAutoPos(&self->a[i], 0);
         n = zoneCells[i];
         Pane_SetX(&self->a[i], x0 + dx * (n % 5));
@@ -489,7 +490,7 @@ extern "C" void PitchHistory_Build(void *self_) {
     }
     self->xA30 = SurfBuilder_Create(0x40);
     for (p = chartImages; *p != 0; p++) {
-        SurfBuilder_AddGroup(self->xA30, 0x78, *p);
+        SurfBuilder_AddGroup(self->xA30, FILE_env_game, *p);
     }
     Screen_AttachNode(self->xA40, (void *)self->x40);
     Pane_SetRoot(self->xA40, 0);
@@ -498,22 +499,22 @@ extern "C" void PitchHistory_Build(void *self_) {
     Pane_SetRoot(self->xB40, 0);
     NumberText_SetAlign(self->xB40, 1);
     NumberText_SetColor(self->xB40, 2);
-    pos = Layout_GetPlace(0x78, 0x400DC7F0);
+    pos = Layout_GetPlace(FILE_env_game, 0x400DC7F0);
     v = pos[0]; self->x72F0 = v;
     v = pos[1]; self->x72F8 = v;
-    pos = Layout_GetPlace(0x78, 0x400DC7F4);
+    pos = Layout_GetPlace(FILE_env_game, 0x400DC7F4);
     v = pos[0]; self->x72F4 = v;
     v = pos[1]; self->x72FC = v;
     Pane_SetPosXY(self->xB40, self->x72F0, self->x72F8);
     if ((u8)(gAtBat[0x375D8] + 0xFF) <= 1) {
-        pos = Layout_GetPlace(0x78, 0x400066A0);
+        pos = Layout_GetPlace(FILE_env_game, 0x400066A0);
         self->xB44[0] = pos[0];
         self->xB4C[0] = pos[1];
         self->xB44[1] = pos[0];
         self->xB4C[1] = pos[1];
     } else {
         for (i = 0; i < 2; i++) {
-            pos = Layout_GetPlace(0x78, chartCells[i]);
+            pos = Layout_GetPlace(FILE_env_game, chartCells[i]);
             self->xB44[i] = pos[0];
             self->xB4C[i] = pos[1];
         }
@@ -527,10 +528,10 @@ extern "C" void PitchHistory_Build(void *self_) {
         NumberText_SetAlign(self->x7060[j], 1);
         NumberText_SetColor(self->x7060[j], 2);
     }
-    pos = Layout_GetPlace(0x78, 0x400DC7F8);
+    pos = Layout_GetPlace(FILE_env_game, 0x400DC7F8);
     self->x72E0 = pos[0];
     self->x72E8 = pos[1];
-    pos = Layout_GetPlace(0x78, 0x400DC7FC);
+    pos = Layout_GetPlace(FILE_env_game, 0x400DC7FC);
     self->x72E4 = pos[0];
     self->x72EC = pos[1];
     Screen_AttachNode(self->x71F0, (void *)self->x40);
@@ -539,14 +540,14 @@ extern "C" void PitchHistory_Build(void *self_) {
     for (k = 0; k < 2; k++) {
         self->x72D0[k] = Screen_CreateButtonIcon(self->x71F0, k != 0);
         Pane_SetRoot(self->x72D0[k], 0);
-        pos = Layout_GetPlace(0x78, labelCells[k]);
+        pos = Layout_GetPlace(FILE_env_game, labelCells[k]);
         Pane_SetX(self->x72D0[k], pos[0]);
         Pane_SetY(self->x72D0[k], pos[1]);
         m = k == 0 ? Kind8 : Kind9;
             self->x72D8[k] = ButtonPicture_New(self->x71F0);
             Pane_SetRoot(self->x72D8[k], 0);
             ButtonPicture_SetButton(self->x72D8[k], m, 1);
-            pos = Layout_GetPlace(0x78, countCells[k]);
+            pos = Layout_GetPlace(FILE_env_game, countCells[k]);
             Pane_SetX(self->x72D8[k], pos[0]);
             Pane_SetY(self->x72D8[k], pos[1]);
     }
@@ -647,7 +648,7 @@ extern "C" void PitchHistory_ShowTurn(u8 *self, s32 idx) {
                 f = 0;
             }
             obj[k].set(1);
-            Picture_Load(&obj[k], 0x78, ballImages_A998[PitchHistory_GetBallPicture((s32)self, gAtBat[0x375D8], f, p[2])]);
+            Picture_Load(&obj[k], FILE_env_game, ballImages_A998[PitchHistory_GetBallPicture((s32)self, gAtBat[0x375D8], f, p[2])]);
             PitchHistory_CalcPlace(self, &x, &y, *(f32 *)(p + 8), *(f32 *)(p + 0xC));
             x -= (*(const f32 *)lbl_1_rodata_9740);
             y -= (*(const f32 *)lbl_1_rodata_9740);
@@ -726,11 +727,11 @@ void PitchHistory_RefreshZones(u8 *arg0) {
     for (i = 0; i < 9; i++) {
         s32 r = Player_GetHotZone(obj, i % 3, i / 3, flag);
         if (r == 0) {
-            Picture_Load(p, 0x78, 0x400DD2B8);
+            Picture_Load(p, FILE_env_game, 0x400DD2B8);
         } else if (r == 1) {
-            Picture_Load(p, 0x78, 0x400DD300);
+            Picture_Load(p, FILE_env_game, 0x400DD300);
         } else if (r == -1) {
-            Picture_Load(p, 0x78, 0x400DD348);
+            Picture_Load(p, FILE_env_game, 0x400DD348);
         }
         p += 0x100;
     }

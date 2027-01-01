@@ -1,5 +1,6 @@
 /* Functions from 0x00050FD8 to 0x000578B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -123,18 +124,18 @@ extern "C" void TeamFlag_Build(TeamFlag *self) {
     self->unk1F4 = (u8 *)self + 0x1F8;
     Screen_AttachNode((u8 *)self + 0xF0, (u8 *)self);
     Pane_SetRoot((u8 *)self + 0xF0, 0);
-    Picture_Load((u8 *)self + 0xF0, 0x219, 0x40020950);
+    Picture_Load((u8 *)self + 0xF0, FILE_env_arrange_teamflag, 0x40020950);
     Picture_SetPalettes((u8 *)self + 0xF0, (u8 *)self + 0x1F0);
     Screen_AttachNode((u8 *)self + 0x200, (u8 *)self);
     Pane_SetRoot((u8 *)self + 0x200, 0);
-    Picture_Load((u8 *)self + 0x200, 0x219, 0x4002087C);
+    Picture_Load((u8 *)self + 0x200, FILE_env_arrange_teamflag, 0x4002087C);
     self->teamInitial = TeamInitial_CreateIn((u8 *)self, 1);
     Pane_SetRoot(self->teamInitial, 0);
-    Layout_LoadPoint(v, 0x219, 0x4001FAD0);
+    Layout_LoadPoint(v, FILE_env_arrange_teamflag, 0x4001FAD0);
     Pane_SetPos(self->teamInitial, v);
     Screen_AttachNode((u8 *)self + 0x310, (u8 *)self);
     Pane_SetRoot((u8 *)self + 0x310, 0);
-    Picture_Load((u8 *)self + 0x310, 0xBDD, 0x40008D74);
+    Picture_Load((u8 *)self + 0x310, FILE_env_team_logo_bg, 0x40008D74);
     if (self->unkE0 != 0) {
         self->teamLogo = TeamLogo_CreateOtherIn((u8 *)self);
     } else {
@@ -142,7 +143,7 @@ extern "C" void TeamFlag_Build(TeamFlag *self) {
     }
     Pane_SetRoot(self->teamLogo, 0);
     TeamLogo_SetKind(self->teamLogo, 0);
-    Layout_LoadPoint(v, 0x219, 0x4001FAD4);
+    Layout_LoadPoint(v, FILE_env_arrange_teamflag, 0x4001FAD4);
     Pane_SetPos(self->teamLogo, v);
 }
 
@@ -153,7 +154,7 @@ void TeamFlag_SetCapColor(void *arg0, u32 arg1) {
         Ids513BC ids = {
     { 0x40027d20, 0x40027d60, 0x40027da0, 0x40027de0, 0x40027e20, 0x40027e60, 0x40027ea0, 0x40027ee0, 0x40027f20, 0x40027f60, 0x40027fa0, 0x40027fe0, 0x40028020, 0x40028060, 0x400280a0, 0x400280e0, 0x40028120, 0x40028160, 0x400281a0, 0x400281e0, 0x40028220, 0x40028260, 0x400282a0, 0x400282e0, 0x40028320, 0x40028360, 0x400283a0, 0x400283e0, 0x40028420, 0x40028460, 0x400284a0, 0x400284e0 }
 };
-        M2C_FIELD(arg0, s32 *, 0x1F8) = (s32)FileData_LoadPalette(0x219, ids.v[arg1]);
+        M2C_FIELD(arg0, s32 *, 0x1F8) = (s32)FileData_LoadPalette(FILE_env_arrange_teamflag, ids.v[arg1]);
         TeamFlag_SetMode(arg0, 0);
     }
 }

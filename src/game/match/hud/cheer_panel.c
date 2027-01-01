@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "engine/file/surf_builder.h"
@@ -492,15 +493,15 @@ void CheerPanel_Build(void * self_) {
     Screen_AttachNode(self + 0x60, (void *)(*(s32 *)(self + 0x5C)));
     Screen_AttachNode(self + 0x140, (void *)((self + 0x60)));
     Pane_SetRoot(self + 0x140, 0);
-    Picture_Load(self + 0x140, 0x96D, 0x40000554);
+    Picture_Load(self + 0x140, FILE_env_chara_cheer, 0x40000554);
     Screen_AttachNode(self + 0x550, (void *)((self + 0x60)));
     Pane_SetRoot(self + 0x550, 0);
     Pane_SetRectTransformed(self + 0x550, 1);
     Pane_SetClipping(self + 0x550, 1);
-    v = Layout_GetPlace(0x96D, 0x40000078);
+    v = Layout_GetPlace(FILE_env_chara_cheer, 0x40000078);
     x = v[0];
     y = v[1];
-    v = Layout_GetPlace(0x96D, 0x40000084);
+    v = Layout_GetPlace(FILE_env_chara_cheer, 0x40000084);
     Pane_SetTreeRect(self + 0x550, Math_SetRect(rc, x, y, v[0], v[1]));
     Screen_AttachNode(self + 0x470, (void *)((self + 0x550)));
     Pane_SetRoot(self + 0x470, 0);
@@ -512,12 +513,12 @@ void CheerPanel_Build(void * self_) {
     Screen_AttachNode(self + 0x830, (void *)((self + 0x470)));
     Pane_SetRoot(self + 0x830, 0);
     *(void **)(self + 0x240) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x240), 0x96D, 0x40000954);
+    SurfBuilder_AddGroup(*(void **)(self + 0x240), FILE_env_chara_cheer, 0x40000954);
     Screen_AttachNode(self + 0x250, (void *)((self + 0x60)));
     Pane_SetRoot(self + 0x250, 0);
     Picture_SetData(self + 0x250, SurfBuilder_Build(*(void **)(self + 0x240), 1));
     *(void **)(self + 0x350) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x350), 0x96D, 0x40000A58);
+    SurfBuilder_AddGroup(*(void **)(self + 0x350), FILE_env_chara_cheer, 0x40000A58);
     Screen_AttachNode(self + 0x360, (void *)((self + 0x60)));
     Pane_SetRoot(self + 0x360, 0);
     Picture_SetData(self + 0x360, SurfBuilder_Build(*(void **)(self + 0x350), 1));
@@ -525,7 +526,7 @@ void CheerPanel_Build(void * self_) {
     *(void **)(self + 0x460) = Label_Add(self + 0x60, 0x49, 0x24);
     Pane_SetRoot(*(void **)(self + 0x460), 0);
     Node_SetAlpha(*(void **)(self + 0x460), 0.0f);
-    v = Layout_GetPlace(0x96D, 0x40000070);
+    v = Layout_GetPlace(FILE_env_chara_cheer, 0x40000070);
     Pane_SetPosXY(*(void **)(self + 0x460), v[0], v[1]);
     Math_SetIntRect(box, 0, 0, 0x200, 0x1C0);
     SlideGroup_AddWithBox(self + 0x930, self + 0x60, box);
@@ -589,7 +590,9 @@ void CheerPanel_Finish(int *p) { p[14] = 3; p[15] = 180; }
 #pragma cplusplus on
 
 T96260Entry lbl_1_data_9C50[1][6] = {
-    { { 2413, 0x400005c0, 0x40000608, 0 }, { 2413, 0x400005c0, 0x40000650, 0 }, { 2413, 0x400005c0, 0x40000728, 0x400007b8 }, { 2413, 0x400005c0, 0x400006e0, 0 }, { 2413, 0x400005c0, 0x40000698, 0 }, { 2413, 0x400005c0, 0x40000770, 0 } }
+    { { FILE_env_chara_cheer, 0x400005c0, 0x40000608, 0 }, { FILE_env_chara_cheer, 0x400005c0, 0x40000650, 0 },
+    { FILE_env_chara_cheer, 0x400005c0, 0x40000728, 0x400007b8 }, { FILE_env_chara_cheer, 0x400005c0, 0x400006e0, 0 },
+    { FILE_env_chara_cheer, 0x400005c0, 0x40000698, 0 }, { FILE_env_chara_cheer, 0x400005c0, 0x40000770, 0 } }
 };
 void *lbl_1_data_9CB0[8] = {
     0, 0, (void *)CheerPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)CheerPanel_Update,

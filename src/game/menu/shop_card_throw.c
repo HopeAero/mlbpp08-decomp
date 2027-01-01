@@ -1,5 +1,6 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -485,7 +486,8 @@ extern "C" void ShopCardThrow_Build(Cards_6D3A14 *self) {
     s32 i;
     self->step = 0;
     for (i = 0; i < 100; i++) {
-        self->cards[i] = TexQuad_NewFromFile(self, 0x680, cardPicture_6D3C54, cardPalette_6D3C54, 0x12, Made_6D3A14(1.0f, 1.0f, 1.0f, 1.0f),
+        self->cards[i] = TexQuad_NewFromFile(self, FILE_env_shop, cardPicture_6D3C54, cardPalette_6D3C54, 0x12,
+            Made_6D3A14(1.0f, 1.0f, 1.0f, 1.0f),
             Made_6D3A14(1.0f, 1.0f, 1.0f, 1.0f), Made_6D3A14(1.0f, 1.0f, 1.0f, 1.0f), Made_6D3A14(1.0f, 1.0f, 1.0f, 1.0f));
         TexQuad_Show(self->cards[i], 0);
         TexQuad_SetSize(self->cards[i], 176.0f, 243.0f);
@@ -493,12 +495,12 @@ extern "C" void ShopCardThrow_Build(Cards_6D3A14 *self) {
     }
     Screen_AttachNode(&self->back, (void *)self);
     Pane_SetRoot(&self->back, 0);
-    Picture_Load(&self->back, 0x680, backPicture_6D3C54);
+    Picture_Load(&self->back, FILE_env_shop, backPicture_6D3C54);
     self->back.setVisible(0);
     self->backY = Pane_GetY(&self->back);
     Screen_AttachNode(&self->title, (void *)self);
     Pane_SetRoot(&self->title, 0);
-    Picture_Load(&self->title, 0x680, titlePicture_6D3C54);
+    Picture_Load(&self->title, FILE_env_shop, titlePicture_6D3C54);
     self->title.setVisible(0);
     Pane_AddX(&self->title, -Layout_GetWidth());
 }

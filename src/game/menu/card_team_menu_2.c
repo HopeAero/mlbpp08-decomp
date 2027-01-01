@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/menu/types.h"
 #include "game/screen.h"
@@ -469,7 +470,15 @@ extern void NumberText_SetFloat(void *, f32, void *, u8, s32);
 
 extern void Screen_AddHelpLabel(void *, s32, s32, s32);
 extern void CardTeamMenu_BuildParts(void *);
-const s32 files4EF20C[39] = { 0x1F, 0x647, 0x392, 0x687, 0xBDD, 0x84, 0x83, 0x85, 0x87, 0x88, 0x89, 0x8A, 0x8B, 0x8C, 0x8D, 0x8E, 0x8F, 0x90, 0x91, 0x92, 0x93, 0x94, 0x95, 0x96, 0x97, 0x98, 0x99, 0x9A, 0x9B, 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2, 0xBF1, 0xBEF, 0 };
+const s32 files4EF20C[39] = { FILE_env_common, FILE_env_menu_common, FILE_env_player_card_team_select,
+    FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_teamname, FILE_env_teamname01, FILE_env_teamname02,
+    FILE_env_teamname03, FILE_env_teamname04, FILE_env_teamname05, FILE_env_teamname06, FILE_env_teamname07,
+    FILE_env_teamname08, FILE_env_teamname09, FILE_env_teamname10, FILE_env_teamname11, FILE_env_teamname12,
+    FILE_env_teamname13, FILE_env_teamname14, FILE_env_teamname15, FILE_env_teamname16, FILE_env_teamname17,
+    FILE_env_teamname18, FILE_env_teamname19, FILE_env_teamname20, FILE_env_teamname21, FILE_env_teamname22,
+    FILE_env_teamname23, FILE_env_teamname24, FILE_env_teamname25, FILE_env_teamname26, FILE_env_teamname27,
+    FILE_env_teamname28, FILE_env_teamname29, FILE_env_teamname30, FILE_env_player_card_team_data,
+    FILE_env_player_card_team_comment_ee, 0 };
 
 void CardTeamMenu_RequestFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)files4EF20C, 1);
@@ -483,7 +492,7 @@ void CardTeamMenu_Build(void *arg0) {
     }
     Screen_AddHelpItem(arg0, 0);
     Screen_AddHelpItem(arg0, 1);
-    Screen_AddHelpLabel(arg0, 2, 0x392, 0x4003B684);
+    Screen_AddHelpLabel(arg0, 2, FILE_env_player_card_team_select, 0x4003B684);
     Screen_AddHelpItem(arg0, 4);
     CardTeamMenu_BuildParts(arg0);
     Screen_SetState(arg0, 5);
@@ -728,11 +737,11 @@ void CardTeamMenu_BuildParts(void *self_) {
     Vec4EF980 w;
     Vec4EF980 u;
     Vec4EF980 tmp;
-    fn_1_E5030(self, 0x392, lbl_1_data_141FC8);
-    Screen_AddPicture(self, 0x392, lbl_1_data_141FCC, 8);
+    fn_1_E5030(self, FILE_env_player_card_team_select, lbl_1_data_141FC8);
+    Screen_AddPicture(self, FILE_env_player_card_team_select, lbl_1_data_141FCC, 8);
     *(void **)(self + 0x2a78) = TeamGrid_New(self, (void *)Screen_GetLayer(self, 4), 0, 0xa, 3, 0x92, 0, 0, 0.0f);
     fn_1_3EAEC(*(void **)(self + 0x2a78), 0);
-    p = Layout_GetPlace(0x392, 0x40000088);
+    p = Layout_GetPlace(FILE_env_player_card_team_select, 0x40000088);
     TeamGrid_SetPos(*(void **)(self + 0x2a78), p[0], p[1]);
     if (Scene_HasCursor(Scene_GetManager(), Scene_GetCurrent(Scene_GetManager()))) {
         TeamGrid_SetTeam(*(void **)(self + 0x2a78), (void *)(Scene_LoadCursor(Scene_GetManager(), Scene_GetCurrent(Scene_GetManager()), 1)), 0);
@@ -741,40 +750,40 @@ void CardTeamMenu_BuildParts(void *self_) {
     }
     *(void **)(self + 0x2a84) = TeamWordmark_CreateIn((void *)Screen_GetLayer(self, 8), 2, 0);
     Pane_SetRoot(*(void **)(self + 0x2a84), 0);
-    p = Layout_GetPlace(0x392, 0x40000084);
+    p = Layout_GetPlace(FILE_env_player_card_team_select, 0x40000084);
     Pane_SetPosXY(*(void **)(self + 0x2a84), p[0], p[1]);
     TeamWordmark_SetTeam(*(void **)(self + 0x2a84), (s32)((void *)TeamGrid_GetTeam(*(void **)(self + 0x2a78), 0)));
     *(void **)(self + 0x2a7c) = Screen_CreatePanel((void *)Screen_GetLayer(self, 8), 4);
     Pane_SetRoot(*(void **)(self + 0x2a7c), 0);
     pos4EF980(*(void **)(self + 0x2a7c), 78.0f, 65.0f);
-    p = Layout_GetPlace(0x392, 0x40000080);
+    p = Layout_GetPlace(FILE_env_player_card_team_select, 0x40000080);
     Pane_SetPosXY(*(void **)(self + 0x2a7c), p[0], p[1]);
     *(void **)(self + 0x2a80) = TeamCell_Create(*(void **)(self + 0x2a7c), (s32)((void *)TeamGrid_GetTeam(*(void **)(self + 0x2a78), 0)), 2);
     Pane_SetRoot(*(void **)(self + 0x2a80), 0);
-    p = Layout_GetPlace(0x1f, 0x40091500);
+    p = Layout_GetPlace(FILE_env_common, 0x40091500);
     Pane_SetPosXY(*(void **)(self + 0x2a80), p[0], p[1]);
     for (k = 0; k < 7; k++) {
         ((S4EF980 *)self)->A[k] = NumberText_Create((void *)Screen_GetLayer(self, 8), 0, 0x10);
         Pane_SetRoot(((S4EF980 *)self)->A[k], 0);
         NumberText_SetColor(((S4EF980 *)self)->A[k], 3);
-        p = Layout_GetPlace(0x392, lbl_1_data_141FD0[k]);
+        p = Layout_GetPlace(FILE_env_player_card_team_select, lbl_1_data_141FD0[k]);
         Pane_SetPosXY(((S4EF980 *)self)->A[k], p[0], p[1]);
         NumberText_SetAlign(((S4EF980 *)self)->A[k], 1);
     }
     *(void **)(self + 0x2aa4) = NumberText_Create((void *)Screen_GetLayer(self, 8), 0, 0x10);
     Pane_SetRoot(*(void **)(self + 0x2aa4), 0);
     NumberText_SetColor(*(void **)(self + 0x2aa4), 3);
-    p = Layout_GetPlace(0x392, lbl_1_data_142000[0]);
+    p = Layout_GetPlace(FILE_env_player_card_team_select, lbl_1_data_142000[0]);
     Pane_SetPosXY(*(void **)(self + 0x2aa4), p[0], p[1]);
     NumberText_SetAlign(*(void **)(self + 0x2aa4), 1);
     Screen_AttachNode(self + 0x2ab0, (void *)Screen_GetLayer(self, 8));
     Pane_SetRoot(self + 0x2ab0, 0);
-    p = Layout_GetPlace(0x392, lbl_1_data_142020[0]);
+    p = Layout_GetPlace(FILE_env_player_card_team_select, lbl_1_data_142020[0]);
     Pane_SetPosXY(self + 0x2ab0, p[0], p[1]);
     Picture_SetAutoPos(self + 0x2ab0, 0);
     show4EF980(self + 0x2ab0, 1);
     Screen_AttachNode(self + 0x2cb0, (void *)Screen_GetLayer(self, 8));
-    Picture_Load(self + 0x2cb0, 0x392, gCardRankPictures[0]);
+    Picture_Load(self + 0x2cb0, FILE_env_player_card_team_select, gCardRankPictures[0]);
     Pane_SetRoot(self + 0x2cb0, 0);
     *(void **)(self + 0x2db0) = SurfBuilder_Create(0x40);
     {
@@ -806,7 +815,7 @@ void CardTeamMenu_BuildParts(void *self_) {
     }
     for (i = 0; i < 30; i++) {
         if (flags[i]) {
-            SurfBuilder_AddFromFileAt(*(void **)(self + 0x2db0), 0x392, 0x400004ec, (s16)v[i].x, (s16)v[i].y);
+            SurfBuilder_AddFromFileAt(*(void **)(self + 0x2db0), FILE_env_player_card_team_select, 0x400004ec, (s16)v[i].x, (s16)v[i].y);
         }
     }
     Screen_AttachNode(self + 0x2bb0, (void *)Screen_GetLayer(self, 0xb));
@@ -824,15 +833,15 @@ void CardTeamMenu_BuildParts(void *self_) {
     *(void **)(self + 0x30a0) = Screen_CreatePanel((void *)((self + 0x2ee0)), 3);
     Pane_SetRoot(*(void **)(self + 0x30a0), 0);
     pos4EF980(*(void **)(self + 0x30a0), 496.0f, 412.0f);
-    p = Layout_GetPlace(0x392, 0x40075fd0);
+    p = Layout_GetPlace(FILE_env_player_card_team_select, 0x40075fd0);
     Pane_SetPosXY(*(void **)(self + 0x30a0), p[0], p[1]);
     Screen_AttachNode(self + 0x2fc0, self + 0x2ee0);
     Pane_SetRoot(self + 0x2fc0, 0);
     Math_ClearRect(&w);
-    p = Layout_GetPlace(0x392, 0x40075ff0);
+    p = Layout_GetPlace(FILE_env_player_card_team_select, 0x40075ff0);
     w.x = p[0];
     w.y = p[1];
-    p = Layout_GetPlace(0x392, 0x40075ff4);
+    p = Layout_GetPlace(FILE_env_player_card_team_select, 0x40075ff4);
     w.z = p[0];
     w.w = p[1];
     Pane_SetTreeRect(self + 0x2fc0, &w);
@@ -840,21 +849,21 @@ void CardTeamMenu_BuildParts(void *self_) {
     Pane_SetRectTransformed(self + 0x2fc0, 1);
     *(void **)(self + 0x30ac) = TeamWordmark_CreateIn(self + 0x2ee0, 2, 0);
     Pane_SetRoot(*(void **)(self + 0x30ac), 0);
-    p = Layout_GetPlace(0x392, 0x40075fd8);
+    p = Layout_GetPlace(FILE_env_player_card_team_select, 0x40075fd8);
     Pane_SetPosXY(*(void **)(self + 0x30ac), p[0], p[1]);
     TeamWordmark_SetTeam(*(void **)(self + 0x30ac), (s32)((void *)TeamGrid_GetTeam(*(void **)(self + 0x2a78), 0)));
     *(void **)(self + 0x30a4) = Screen_CreatePanel((void *)((self + 0x2ee0)), 4);
     Pane_SetRoot(*(void **)(self + 0x30a4), 0);
     pos4EF980(*(void **)(self + 0x30a4), 78.0f, 65.0f);
-    p = Layout_GetPlace(0x392, 0x40075fd4);
+    p = Layout_GetPlace(FILE_env_player_card_team_select, 0x40075fd4);
     Pane_SetPosXY(*(void **)(self + 0x30a4), p[0], p[1]);
     *(void **)(self + 0x30a8) = TeamCell_Create(*(void **)(self + 0x30a4), (s32)((void *)TeamGrid_GetTeam(*(void **)(self + 0x2a78), 0)), 2);
     Pane_SetRoot(*(void **)(self + 0x30a8), 0);
-    p = Layout_GetPlace(0x1f, 0x40091500);
+    p = Layout_GetPlace(FILE_env_common, 0x40091500);
     Pane_SetPosXY(*(void **)(self + 0x30a8), p[0], p[1]);
     Screen_AttachNode(self + 0x32a0, self + 0x2fc0);
     Pane_SetRoot(self + 0x32a0, 0);
-    p = Layout_GetPlace(0x392, 0x40075fdc);
+    p = Layout_GetPlace(FILE_env_player_card_team_select, 0x40075fdc);
     for (i = 0; i < 22; i++) {
         ((S4EF980 *)self)->B[i] = Label_Add(self + 0x32a0, 0x100, 0x46);
         Pane_SetRoot(((S4EF980 *)self)->B[i], 0);
@@ -864,8 +873,8 @@ void CardTeamMenu_BuildParts(void *self_) {
         }
     }
     {
-        f32 x = Layout_GetPlace(0x392, 0x40075fec)[1];
-        p = Layout_GetPlace(0x392, 0x40075fe8);
+        f32 x = Layout_GetPlace(FILE_env_player_card_team_select, 0x40075fec)[1];
+        p = Layout_GetPlace(FILE_env_player_card_team_select, 0x40075fe8);
         *(void **)(self + 0x30b8) = ScrollBar_Add(self, self + 0x2ee0, 0xc, 0xa, 0, (s32)(x -= p[1]), 0, 0, 0.125f);
         Pane_SetRoot(fn_1_10D1C(*(void **)(self + 0x30b8)), 0);
         ScrollBar_SetPos(*(void **)(self + 0x30b8), p[0], p[1]);
@@ -875,15 +884,15 @@ void CardTeamMenu_BuildParts(void *self_) {
     *(void **)(self + 0x3280) = Screen_CreatePanel((void *)((self + 0x30c0)), 3);
     Pane_SetRoot(*(void **)(self + 0x3280), 0);
     pos4EF980(*(void **)(self + 0x3280), 496.0f, 412.0f);
-    p = Layout_GetPlace(0x392, 0x40075fd0);
+    p = Layout_GetPlace(FILE_env_player_card_team_select, 0x40075fd0);
     Pane_SetPosXY(*(void **)(self + 0x3280), p[0], p[1]);
     Screen_AttachNode(self + 0x31a0, self + 0x30c0);
     Pane_SetRoot(self + 0x31a0, 0);
     Math_ClearRect(&u);
-    p = Layout_GetPlace(0x392, 0x40075ff0);
+    p = Layout_GetPlace(FILE_env_player_card_team_select, 0x40075ff0);
     u.x = p[0];
     u.y = p[1];
-    p = Layout_GetPlace(0x392, 0x40075ff4);
+    p = Layout_GetPlace(FILE_env_player_card_team_select, 0x40075ff4);
     u.z = p[0];
     u.w = p[1];
     Pane_SetTreeRect(self + 0x31a0, &u);
@@ -891,21 +900,21 @@ void CardTeamMenu_BuildParts(void *self_) {
     Pane_SetRectTransformed(self + 0x31a0, 1);
     *(void **)(self + 0x328c) = TeamWordmark_CreateIn(self + 0x30c0, 2, 0);
     Pane_SetRoot(*(void **)(self + 0x328c), 0);
-    p = Layout_GetPlace(0x392, 0x40075fd8);
+    p = Layout_GetPlace(FILE_env_player_card_team_select, 0x40075fd8);
     Pane_SetPosXY(*(void **)(self + 0x328c), p[0], p[1]);
     TeamWordmark_SetTeam(*(void **)(self + 0x328c), (s32)((void *)TeamGrid_GetTeam(*(void **)(self + 0x2a78), 0)));
     *(void **)(self + 0x3284) = Screen_CreatePanel((void *)((self + 0x30c0)), 4);
     Pane_SetRoot(*(void **)(self + 0x3284), 0);
     pos4EF980(*(void **)(self + 0x3284), 78.0f, 65.0f);
-    p = Layout_GetPlace(0x392, 0x40075fd4);
+    p = Layout_GetPlace(FILE_env_player_card_team_select, 0x40075fd4);
     Pane_SetPosXY(*(void **)(self + 0x3284), p[0], p[1]);
     *(void **)(self + 0x3288) = TeamCell_Create(*(void **)(self + 0x3284), (s32)((void *)TeamGrid_GetTeam(*(void **)(self + 0x2a78), 0)), 2);
     Pane_SetRoot(*(void **)(self + 0x3288), 0);
-    p = Layout_GetPlace(0x1f, 0x40091500);
+    p = Layout_GetPlace(FILE_env_common, 0x40091500);
     Pane_SetPosXY(*(void **)(self + 0x3288), p[0], p[1]);
     Screen_AttachNode(self + 0x3380, self + 0x31a0);
     Pane_SetRoot(self + 0x3380, 0);
-    p = Layout_GetPlace(0x392, 0x40075fdc);
+    p = Layout_GetPlace(FILE_env_player_card_team_select, 0x40075fdc);
     for (i = 0; i < 22; i++) {
         ((S4EF980 *)self)->C[i] = Label_Add(self + 0x3380, 0x100, 0x46);
         Pane_SetRoot(((S4EF980 *)self)->C[i], 0);
@@ -916,8 +925,8 @@ void CardTeamMenu_BuildParts(void *self_) {
     }
     show4EF980(self + 0x30c0, 0);
     {
-        f32 x = Layout_GetPlace(0x392, 0x40075fec)[1];
-        p = Layout_GetPlace(0x392, 0x40075fe8);
+        f32 x = Layout_GetPlace(FILE_env_player_card_team_select, 0x40075fec)[1];
+        p = Layout_GetPlace(FILE_env_player_card_team_select, 0x40075fe8);
         *(void **)(self + 0x3294) = ScrollBar_Add(self, self + 0x30c0, 0xc, 0xa, 0, (s32)(x -= p[1]), 0, 0, 0.125f);
         Pane_SetRoot(fn_1_10D1C(*(void **)(self + 0x3294)), 0);
         ScrollBar_SetPos(*(void **)(self + 0x3294), p[0], p[1]);
@@ -928,7 +937,7 @@ void CardTeamMenu_BuildParts(void *self_) {
         for (i = 0; i < 2; i++) {
             ((S4EF980 *)self)->D[i] = Screen_CreateButtonIcon(self + 0x2df0, kinds[i]);
             Pane_SetRoot(((S4EF980 *)self)->D[i], 0);
-            p = Layout_GetPlace(0x392, ids[i]);
+            p = Layout_GetPlace(FILE_env_player_card_team_select, ids[i]);
             Pane_SetPosXY(((S4EF980 *)self)->D[i], p[0], p[1]);
         }
     }
@@ -989,7 +998,7 @@ void CardTeamMenu_ReadTeamData(s32 key, u8 *out) {
     u8 *file;
     u8 *p;
     s32 i;
-    file = (u8 *)FileLoader_GetBuffer(Engine_GetFiles(), 0xBF1);
+    file = (u8 *)FileLoader_GetBuffer(Engine_GetFiles(), FILE_env_player_card_team_data);
     p = file + 0xC;
     h.magic[0] = file[0];
     h.magic[1] = file[1];
@@ -1057,11 +1066,11 @@ extern "C" void CardTeamMenu_RefreshTeam(void *self_) {
     NumberText_SetFloat(*(void **)(self + 0x2aa4), o.f, (void *)3, 0, 0);
     u8 n = o.b[2];
     if (n <= 3) {
-        Picture_Load(self + 0x2cb0, 0x392, gCardRankPictures[n - 1]);
+        Picture_Load(self + 0x2cb0, FILE_env_player_card_team_select, gCardRankPictures[n - 1]);
     } else {
-        Picture_Load(self + 0x2cb0, 0x392, gCardRankPictures[3]);
+        Picture_Load(self + 0x2cb0, FILE_env_player_card_team_select, gCardRankPictures[3]);
     }
-    s16 *p = Layout_GetPlace(0x392, 0x4003AFC4);
+    s16 *p = Layout_GetPlace(FILE_env_player_card_team_select, 0x4003AFC4);
     Pane_SetPosXY(self + 0x2cb0, p[0], p[1]);
 }
 #pragma pool_data reset
@@ -1072,17 +1081,17 @@ extern "C" void CardTeamMenu_RefreshTeam(void *self_) {
 void CardTeamMenu_RefreshDivision(u8 *arg0) {
     s32 n = (s32)TeamGrid_GetTeam(((CardTeamMenu *)arg0)->unk2A78, 0);
     if (n >= 1 && n <= 5) {
-        Picture_Load(arg0 + 0x2AB0, 0x392, gCardDivisionPictures[0]);
+        Picture_Load(arg0 + 0x2AB0, FILE_env_player_card_team_select, gCardDivisionPictures[0]);
     } else if (n >= 6 && n <= 10) {
-        Picture_Load(arg0 + 0x2AB0, 0x392, gCardDivisionPictures[1]);
+        Picture_Load(arg0 + 0x2AB0, FILE_env_player_card_team_select, gCardDivisionPictures[1]);
     } else if (n >= 11 && n <= 14) {
-        Picture_Load(arg0 + 0x2AB0, 0x392, gCardDivisionPictures[2]);
+        Picture_Load(arg0 + 0x2AB0, FILE_env_player_card_team_select, gCardDivisionPictures[2]);
     } else if (n >= 15 && n <= 19) {
-        Picture_Load(arg0 + 0x2AB0, 0x392, gCardDivisionPictures[3]);
+        Picture_Load(arg0 + 0x2AB0, FILE_env_player_card_team_select, gCardDivisionPictures[3]);
     } else if (n >= 20 && n <= 25) {
-        Picture_Load(arg0 + 0x2AB0, 0x392, gCardDivisionPictures[4]);
+        Picture_Load(arg0 + 0x2AB0, FILE_env_player_card_team_select, gCardDivisionPictures[4]);
     } else if (n >= 15 && n <= 30) {
-        Picture_Load(arg0 + 0x2AB0, 0x392, gCardDivisionPictures[5]);
+        Picture_Load(arg0 + 0x2AB0, FILE_env_player_card_team_select, gCardDivisionPictures[5]);
     }
 }
 #pragma pool_data reset
@@ -1153,7 +1162,7 @@ void CardTeamMenu_LoadComment(u8 *obj, void *out) {
     u8 *p;
     s32 key;
     s32 i;
-    file = (u8 *)FileLoader_GetBuffer(Engine_GetFiles(), 0xBEF);
+    file = (u8 *)FileLoader_GetBuffer(Engine_GetFiles(), FILE_env_player_card_team_comment_ee);
     p = file + 0xC;
     h.magic[0] = file[0];
     h.magic[1] = file[1];

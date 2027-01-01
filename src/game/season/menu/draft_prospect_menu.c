@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
 #include "game/screen.h"
@@ -1426,7 +1427,7 @@ extern void Pane_SetPos(void *, void *);
 extern void *lbl_1_data_156EB8[];
 extern void *ModelNode_Init(void *);
 
-static const s32 screenFiles644[4] = { 0x369, 0x2A0, 0xFB4, 0 };
+static const s32 screenFiles644[4] = { FILE_season_draft, FILE_season_fa, FILE_season_sub_infomation, 0 };
 /* The ability chart: colours of a wedge and of its border, and the point where the wedges meet. */
 typedef struct Point6457 { f32 x, y, z, w; } __attribute__((aligned(16))) Point6457;
 #pragma cplusplus on
@@ -1583,7 +1584,7 @@ void DraftProspectMenu_RequestFiles(void *arg0) {
 /* Sets up the draft prospect selection screen. */
 void DraftProspectMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x369, textLayout644);
+    Screen_AddTitle(arg0, FILE_season_draft, textLayout644);
     DraftProspectMenu_BuildProspectPicker(arg0);
     DraftMenu_FillList(arg0);
     DraftProspectMenu_SetStep(arg0, 0);
@@ -1846,8 +1847,8 @@ extern "C" void DraftMenu_DrawProspect(u8 *arg0, s32 arg1) {
         } else if (PackedPlayer_GetThrowingHand(rec) == 1 && PackedPlayer_GetBattingSide(rec) == 2) {
             pic = handsTex644[5];
         }
-        Picture_Load(*(void **)(arg0 + 0x37D0), 0x369, pic);
-        SeasonLayout_GetPicturePosition(&buf1, 0x369, handsPos644);
+        Picture_Load(*(void **)(arg0 + 0x37D0), FILE_season_draft, pic);
+        SeasonLayout_GetPicturePosition(&buf1, FILE_season_draft, handsPos644);
         Pane_SetPos(*(void **)(arg0 + 0x37D0), &buf1);
         p = arg0;
         for (s32 i = 0; i < 5; i++) {
@@ -1864,11 +1865,11 @@ extern "C" void DraftMenu_DrawProspect(u8 *arg0, s32 arg1) {
             s32 a = DraftProspectMenu_CalcAbilityChartRadius(arg0, rec, i % 5);
             DraftProspectMenu_DrawAbilityChartSegment(arg0, i, a, DraftProspectMenu_CalcAbilityChartRadius(arg0, rec, (i + 1) % 5));
         }
-        Picture_Load(*(void **)(arg0 + 0x37E8), 0x369, skinTex644[PackedPlayer_GetSkinColor(rec) % 6]);
-        SeasonLayout_GetPicturePosition(&buf2, 0x369, skinPos644);
+        Picture_Load(*(void **)(arg0 + 0x37E8), FILE_season_draft, skinTex644[PackedPlayer_GetSkinColor(rec) % 6]);
+        SeasonLayout_GetPicturePosition(&buf2, FILE_season_draft, skinPos644);
         Pane_SetPos(*(void **)(arg0 + 0x37E8), &buf2);
-        Picture_Load(*(void **)(arg0 + 0x2C20), 0x369, positionTex644[PackedPlayer_GetMainPosition(rec) == 1]);
-        SeasonLayout_GetPicturePosition(&buf3, 0x369, positionPos644);
+        Picture_Load(*(void **)(arg0 + 0x2C20), FILE_season_draft, positionTex644[PackedPlayer_GetMainPosition(rec) == 1]);
+        SeasonLayout_GetPicturePosition(&buf3, FILE_season_draft, positionPos644);
         Pane_SetPos(*(void **)(arg0 + 0x2C20), &buf3);
         HelpBox_SetText(*(void **)(arg0 + 0x2C30), ((u8 (*)[0x70])lbl_1_bss_209F0)[idx]);
     } else {
@@ -2122,40 +2123,40 @@ struct Screen645D {
 /* Builds the June draft screen: the list of prospects, the selected one's data, the ability chart and the windows. */
 extern "C" void DraftProspectMenu_BuildProspectPicker(Screen645D *self) {
     Place645D barPlace, listPlace, windowPlace, windowEnd, windowEnd2, positionPlace, namePlace, agePlace, starPlace;
-    self->listFrame = (Widget645D *)Picture_AddFromFile((void *)Screen_GetLayer(self, 9), 0x369, frameTex644, 0);
+    self->listFrame = (Widget645D *)Picture_AddFromFile((void *)Screen_GetLayer(self, 9), FILE_season_draft, frameTex644, 0);
     self->scrollBar = (Widget645D *)RosterPanel_New((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->scrollBar, 0);
-    SeasonLayout_GetPicturePosition(&barPlace, 0x369, scrollBarPos644);
+    SeasonLayout_GetPicturePosition(&barPlace, FILE_season_draft, scrollBarPos644);
     Pane_SetPos(self->scrollBar, &barPlace);
     RosterPanel_SetMode(self->scrollBar, 0);
     self->list = (Widget645D *)CandidateList_New(self, (void *)Screen_GetLayer(self, 9), (void *)1);
-    SeasonLayout_GetPicturePosition(&listPlace, 0x369, listPos644);
+    SeasonLayout_GetPicturePosition(&listPlace, FILE_season_draft, listPos644);
     self->list->moveTo(&listPlace);
     self->window = (Widget645D *)Screen_CreatePanel((void *)Screen_GetLayer(self, 9), 1);
     Pane_SetRoot(self->window, 0);
-    SeasonLayout_GetPicturePosition(&windowPlace, 0x369, windowPos644[0]);
+    SeasonLayout_GetPicturePosition(&windowPlace, FILE_season_draft, windowPos644[0]);
     Pane_SetPos(self->window, &windowPlace);
-    SeasonLayout_GetIntegerBounds(&windowEnd, 0x369, windowPos644[0], windowPos644[1]);
+    SeasonLayout_GetIntegerBounds(&windowEnd, FILE_season_draft, windowPos644[0], windowPos644[1]);
     self->window->setWidth(Rect_GetWidth(&windowEnd));
-    SeasonLayout_GetIntegerBounds(&windowEnd2, 0x369, windowPos644[0], windowPos644[1]);
+    SeasonLayout_GetIntegerBounds(&windowEnd2, FILE_season_draft, windowPos644[0], windowPos644[1]);
     self->window->setHeight(Rect_GetHeight(&windowEnd2));
     self->texts = (Widget645D *)Window_New((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->texts, 0);
-    Window_AddText(self->texts, 0x369, textIds644, 0, 0);
+    Window_AddText(self->texts, FILE_season_draft, textIds644, 0, 0);
     self->position = (Widget645D *)Picture_AddEmpty((void *)Screen_GetLayer(self, 9));
-    Picture_Load(self->position, 0x369, positionTex644[0]);
-    SeasonLayout_GetPicturePosition(&positionPlace, 0x369, positionPos644);
+    Picture_Load(self->position, FILE_season_draft, positionTex644[0]);
+    SeasonLayout_GetPicturePosition(&positionPlace, FILE_season_draft, positionPos644);
     Pane_SetPos(self->position, &positionPlace);
     self->name = (Widget645D *)DraftHelpBox_New((void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(self->name, 0);
     HelpBox_SetLines(self->name, 2);
-    SeasonLayout_GetPicturePosition(&namePlace, 0x369, namePos644);
+    SeasonLayout_GetPicturePosition(&namePlace, FILE_season_draft, namePos644);
     Pane_SetPos(self->name, &namePlace);
     self->age = (Widget645D *)NumberText_Create((void *)Screen_GetLayer(self, 9), 0, 0x10);
     Pane_SetRoot(self->age, 0);
     NumberText_SetAlign(self->age, 1);
     NumberText_SetColor(self->age, 3);
-    SeasonLayout_GetPicturePosition(&agePlace, 0x369, agePos644);
+    SeasonLayout_GetPicturePosition(&agePlace, FILE_season_draft, agePos644);
     Pane_SetPos(self->age, &agePlace);
     self->hands = (Widget645D *)Picture_AddEmpty((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->hands, 0);
@@ -2208,10 +2209,10 @@ extern "C" void DraftProspectMenu_BuildProspectPicker(Screen645D *self) {
     self->skin = (Widget645D *)Picture_AddEmpty((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->skin, 0);
     for (s32 i = 0; i < 5; i++) {
-        self->stars[i] = (Widget645D *)Picture_AddFromFile((void *)Screen_GetLayer(self, 9), 0x369, starTex644, 0);
+        self->stars[i] = (Widget645D *)Picture_AddFromFile((void *)Screen_GetLayer(self, 9), FILE_season_draft, starTex644, 0);
         Pane_SetRoot(self->stars[i], 0);
         self->stars[i]->show(0);
-        SeasonLayout_GetPicturePosition(&starPlace, 0x369, starPos644);
+        SeasonLayout_GetPicturePosition(&starPlace, FILE_season_draft, starPos644);
         Pane_SetPos(self->stars[i], &starPlace);
         Pane_AddX(self->stars[i], i * 24);
     }

@@ -1,5 +1,6 @@
 /* Functions from 0x006B29A0 to 0x006B51F4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -436,7 +437,7 @@ extern "C" void SeasonPracticeMen_SetFirstMan(u8 *arg0, int arg1) {
 /* Starts one of the 21 motions of the season's practices on a character. */
 void SeasonPracticeMen_StartMotion(void *arg0, void *arg1, int arg2) {
     void *obj = fn_1_B9BD0(arg1);
-    Anim_StartMotion(obj, 0x49C, (s32)SeasonPracticeMotion_GetData(arg2), 0, 2);
+    Anim_StartMotion(obj, FILE_season_practice_motion, (s32)SeasonPracticeMotion_GetData(arg2), 0, 2);
     Anim_UpdateBlend(obj, 0);
 }
 #pragma dont_inline reset

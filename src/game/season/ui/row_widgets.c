@@ -1,5 +1,6 @@
 /* Functions from 0x00594060 to 0x00595D08 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -160,7 +161,7 @@ void RankNumber_Build(u8 *arg0) {
     RankNumber_SetRank(arg0, 1);
 }
 
-void RankNumber_Place(void *arg0, s32 arg1, s32 arg2) {
+void RankNumber_Place(void *arg0, s32 file, s32 offset) {
     u8 buf[0x10] __attribute__((aligned(16)));
     SeasonLayout_GetPicturePosition(buf);
     Pane_SetPos(NumberTextHolder_Access((u8 *)arg0 + 0xDC), buf);
@@ -790,8 +791,10 @@ static inline s32 PictureIndex5956BC(s32 kind) {
 
 void CellBox_SetPictures(u8 *arg0, s32 arg1, s32 arg2) {
     s32 idx = PictureIndex5956BC(arg1);
-    StretchBar_LoadPictures(((CellBox *)arg0)->stretchBarDC, 0x84c, lbl_1_data_14CE68[arg2][idx], lbl_1_data_14CE68[arg2][1], lbl_1_data_14CE68[arg2][2]);
-    StretchBar_LoadPictures(((CellBox *)arg0)->stretchBarE0, 0x84c, lbl_1_data_14CF58[idx], lbl_1_data_14CF58[1], lbl_1_data_14CF58[2]);
+    StretchBar_LoadPictures(((CellBox *)arg0)->stretchBarDC, FILE_record_rect, lbl_1_data_14CE68[arg2][idx],
+        lbl_1_data_14CE68[arg2][1], lbl_1_data_14CE68[arg2][2]);
+    StretchBar_LoadPictures(((CellBox *)arg0)->stretchBarE0, FILE_record_rect, lbl_1_data_14CF58[idx],
+        lbl_1_data_14CF58[1], lbl_1_data_14CF58[2]);
 }
 
 #pragma push
@@ -936,7 +939,10 @@ extern "C" s32 lbl_1_data_14CFC0[];
 extern "C" s32 SeasonAnimatedPicture_GetPlaceIndex(void *);
 extern "C" void SeasonStretchEffect_PlaceSelectedArtwork(u8 *arg0) {
     f32 v[4] __attribute__((aligned(16)));
-    StretchBar_LoadPictures(((SeasonStretchEffect *)arg0)->stretchBar, 0xd43, lbl_1_data_14CFA8[SeasonAnimatedPicture_GetPlaceIndex(arg0)][0], lbl_1_data_14CFA8[SeasonAnimatedPicture_GetPlaceIndex(arg0)][1], lbl_1_data_14CFA8[SeasonAnimatedPicture_GetPlaceIndex(arg0)][2]);
+    StretchBar_LoadPictures(((SeasonStretchEffect *)arg0)->stretchBar, FILE_season_parts_character_effect,
+        lbl_1_data_14CFA8[SeasonAnimatedPicture_GetPlaceIndex(arg0)][0],
+        lbl_1_data_14CFA8[SeasonAnimatedPicture_GetPlaceIndex(arg0)][1],
+        lbl_1_data_14CFA8[SeasonAnimatedPicture_GetPlaceIndex(arg0)][2]);
     SeasonLayout_GetPicturePosition(v, SeasonAnimatedPicture_GetLayoutId(arg0), lbl_1_data_14CFC0[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
     Pane_SetPos(((SeasonStretchEffect *)arg0)->stretchBar, v);
 }

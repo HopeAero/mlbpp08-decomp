@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -453,7 +454,7 @@ struct DeviceScreen : public ScreenBase {
     u8 twoPlayers;
     u8 waiting;
 };
-const s32 s_textures[3] = { 0x12D, 0xD96, 0 };
+const s32 s_textures[3] = { FILE_env_controller, FILE_env_remocon, 0 };
 static s32 s_deviceKind[3] = { 1, 2, 3 };
 s32 s_models[13] = {
     0x40053D6C, 0x40053DB4, 0x40053DFC, 0x40053E44, 0x40053E8C, 0x40053ED4,
@@ -726,12 +727,14 @@ extern "C" void ControlMenu_Update(void *arg0) {
                 playSound(0x1000);
                 ControlPanel_SelectPrevOption((u8 *)self->panel[0][cur]);
                 ControlPanel_SelectPrevOption((u8 *)self->panel[1][cur]);
-                CursorFrame_FitPictureFromFile(self->list[cur], 0x12D, s_helpText[kind][(s32)ControlPanel_GetOption(self->panel[0][cur])], 1);
+                CursorFrame_FitPictureFromFile(self->list[cur], FILE_env_controller,
+                    s_helpText[kind][(s32)ControlPanel_GetOption(self->panel[0][cur])], 1);
             } else if (Input_IsRightPressed(0) != 0) {
                 playSound(0x1000);
                 ControlPanel_SelectNextOption((u8 *)self->panel[0][cur]);
                 ControlPanel_SelectNextOption((u8 *)self->panel[1][cur]);
-                CursorFrame_FitPictureFromFile(self->list[cur], 0x12D, s_helpText[kind][(s32)ControlPanel_GetOption(self->panel[0][cur])], 1);
+                CursorFrame_FitPictureFromFile(self->list[cur], FILE_env_controller,
+                    s_helpText[kind][(s32)ControlPanel_GetOption(self->panel[0][cur])], 1);
             } else if (Input_IsUpPressed(0) != 0) {
                 playSound(0x100E);
                 if (++self->device[0] >= 3) {
@@ -758,7 +761,8 @@ extern "C" void ControlMenu_Update(void *arg0) {
                 for (j = 0; j < 3; j++) {
                     ControlPanel_ResetOption((u8 *)self->panel[0][j]);
                     ControlPanel_ResetOption((u8 *)self->panel[1][j]);
-                    CursorFrame_FitPictureFromFile(self->list[j], 0x12D, s_helpText[kind][(s32)ControlPanel_GetOption(self->panel[0][j])], 1);
+                    CursorFrame_FitPictureFromFile(self->list[j], FILE_env_controller,
+                        s_helpText[kind][(s32)ControlPanel_GetOption(self->panel[0][j])], 1);
                 }
             } else if (Input_IsDownPressed(0) != 0) {
                 playSound(0x100E);
@@ -786,7 +790,8 @@ extern "C" void ControlMenu_Update(void *arg0) {
                 for (j = 0; j < 3; j++) {
                     ControlPanel_ResetOption((u8 *)self->panel[0][j]);
                     ControlPanel_ResetOption((u8 *)self->panel[1][j]);
-                    CursorFrame_FitPictureFromFile(self->list[j], 0x12D, s_helpText[kind][(s32)ControlPanel_GetOption(self->panel[0][j])], 1);
+                    CursorFrame_FitPictureFromFile(self->list[j], FILE_env_controller,
+                        s_helpText[kind][(s32)ControlPanel_GetOption(self->panel[0][j])], 1);
                 }
             } else if (Input_IsAcceptPressed(0) != 0) {
                 if (Node_IsVisible(self->disabled.item[cur]) != 0 ||
@@ -813,7 +818,7 @@ extern "C" void ControlMenu_Update(void *arg0) {
                         self->choice2[1] = self->choice2[0];
                         ControlMenu_ShowOptions(self, 0);
                         ControlMenu_ShowOptions(self, 1);
-                        Picture_Load(self->label2.item[cur], 0x1F, s_choice2Text[cur][self->choice2[0]]);
+                        Picture_Load(self->label2.item[cur], FILE_env_common, s_choice2Text[cur][self->choice2[0]]);
                     } else if ((s32)ControlPanel_GetOption(self->panel[0][cur]) == 3) {
                         if (++self->choice3[0] > 1) {
                             self->choice3[0] = 0;
@@ -835,7 +840,8 @@ extern "C" void ControlMenu_Update(void *arg0) {
                 } else {
                     ControlPanel_ResetOption((u8 *)self->panel[0][cur]);
                     ControlPanel_ResetOption((u8 *)self->panel[1][cur]);
-                    CursorFrame_FitPictureFromFile(self->list[cur], 0x12D, s_helpText[kind][(s32)ControlPanel_GetOption(self->panel[0][cur])], 1);
+                    CursorFrame_FitPictureFromFile(self->list[cur], FILE_env_controller,
+                        s_helpText[kind][(s32)ControlPanel_GetOption(self->panel[0][cur])], 1);
                 }
             }
         }
@@ -1151,40 +1157,40 @@ extern "C" void ControlMenu_BuildPanels(void *arg0) {
         for (i = 0; i < 3; i++) {
             self->model[i] = (Del28276C *)SurfBuilder_Create(0x40);
             for (j = 0; s_models[j] != 0; j++) {
-                SurfBuilder_AddFromFile(self->model[i], 0x12D, s_models[j]);
+                SurfBuilder_AddFromFile(self->model[i], FILE_env_controller, s_models[j]);
             }
-            SurfBuilder_AddFromFile(self->model[i], 0x12D, s_frameModel[s_deviceKind[i]][0]);
+            SurfBuilder_AddFromFile(self->model[i], FILE_env_controller, s_frameModel[s_deviceKind[i]][0]);
             if (i == 1) {
-                SurfBuilder_AddFromFile(self->model[i], 0x12D, 0x400E866C);
-                SurfBuilder_AddFromFile(self->model[i], 0x12D, 0x400E8624);
-                SurfBuilder_AddFromFile(self->model[i], 0x12D, 0x400E86B4);
+                SurfBuilder_AddFromFile(self->model[i], FILE_env_controller, 0x400E866C);
+                SurfBuilder_AddFromFile(self->model[i], FILE_env_controller, 0x400E8624);
+                SurfBuilder_AddFromFile(self->model[i], FILE_env_controller, 0x400E86B4);
             }
             Screen_AttachNode(self->frame.item[i], (void *)Screen_GetLayer(self, 0xB));
             Pane_SetRoot(self->frame.item[i], 0);
             Picture_SetData(self->frame.item[i], SurfBuilder_Build(self->model[i], 1));
-            pos = Layout_GetPlace(0x12D, 0x40052378);
+            pos = Layout_GetPlace(FILE_env_controller, 0x40052378);
             Pane_SetPosXY(self->frame.item[i], pos[0], pos[1]);
             Screen_AttachNode(self->label1.item[i], self->frame.item[i]);
             Pane_SetRoot(self->label1.item[i], 0);
-            Picture_Load(self->label1.item[i], 0x12D, s_frameModel[s_deviceKind[i]][1]);
+            Picture_Load(self->label1.item[i], FILE_env_controller, s_frameModel[s_deviceKind[i]][1]);
             ((VDelObj *)self->label1.item[i])->vf10(self->choice1[0] == 1);
             Screen_AttachNode(self->label2.item[i], self->frame.item[i]);
             Pane_SetRoot(self->label2.item[i], 0);
             Picture_SetAutoPos(self->label2.item[i], 0);
-            pos = Layout_GetPlace(0x12D, s_choice2Pos[s_deviceKind[i]]);
+            pos = Layout_GetPlace(FILE_env_controller, s_choice2Pos[s_deviceKind[i]]);
             Pane_SetPosXY(self->label2.item[i], pos[0], pos[1]);
-            Picture_Load(self->label2.item[i], 0x1F, s_choice2Text[i][self->choice2[0]]);
+            Picture_Load(self->label2.item[i], FILE_env_common, s_choice2Text[i][self->choice2[0]]);
             ((VDelObj *)self->label2.item[i])->vf10(s_deviceKind[i] != 1);
             if (s_deviceKind[i] != 2) {
                 Screen_AttachNode(self->label3.item[i], self->frame.item[i]);
                 Pane_SetRoot(self->label3.item[i], 0);
-                Picture_Load(self->label3.item[i], 0x12D, 0x40054490);
+                Picture_Load(self->label3.item[i], FILE_env_controller, 0x40054490);
                 ((VDelObj *)self->label3.item[i])->vf10(self->choice3[0] == 0);
             }
             Screen_AttachNode(self->label4.item[i], self->frame.item[i]);
             Pane_SetRoot(self->label4.item[i], 0);
             if (s_label4Text[i] != 0) {
-                Picture_Load(self->label4.item[i], 0x12D, s_label4Text[i]);
+                Picture_Load(self->label4.item[i], FILE_env_controller, s_label4Text[i]);
             }
             Node_SetAlpha(self->label4.item[i], 0.5f);
             if (i == 2) {
@@ -1194,13 +1200,13 @@ extern "C" void ControlMenu_BuildPanels(void *arg0) {
             }
             Screen_AttachNode(self->disabled.item[i], self->frame.item[i]);
             Pane_SetRoot(self->disabled.item[i], 0);
-            Picture_Load(self->disabled.item[i], 0x12D, 0x400557B4);
+            Picture_Load(self->disabled.item[i], FILE_env_controller, 0x400557B4);
             Node_SetAlpha(self->disabled.item[i], 0.5f);
             ((VDelObj *)self->disabled.item[i])->vf10(0);
             self->list[i] = (Del28276C *)CursorFrame_New(self->frame.item[i], 0);
             Pane_SetRoot(self->list[i], 0);
             CursorFrame_SetKind(self->list[i], 2);
-            CursorFrame_FitPictureFromFile(self->list[i], 0x12D, s_helpText[s_deviceKind[i]][0], 1);
+            CursorFrame_FitPictureFromFile(self->list[i], FILE_env_controller, s_helpText[s_deviceKind[i]][0], 1);
             if (s_deviceKind[i] != s_deviceKind[self->device[0]]) {
                 ((VDelObj *)self->frame.item[i])->vf10(0);
             }
@@ -1249,7 +1255,7 @@ extern "C" void ControlMenu_ShowOptions(void *self, int side) {
     for (i = 0; i < 3; i++) {
         if (s->unk3F79 == 0) {
             ((VObj2B485C *)s->wA[i])->vf10(s->unk2B20[0] == 1);
-            Picture_Load(s->wB[i], 0x1F, s_choice2Text[i][s->unk2B28[0]]);
+            Picture_Load(s->wB[i], FILE_env_common, s_choice2Text[i][s->unk2B28[0]]);
             ((VObj2B485C *)s->wC[i])->vf10(s->unk2B30[0] == 0);
         }
         ControlPanel_ShowLayout(s->sub[side][i], s->unk2B20[side]);

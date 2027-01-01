@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -288,13 +289,14 @@ extern "C" void SeasonScreen_Build(void *);
 /* Sets up the draft rounds screen. */
 extern "C" void DraftMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x369, (*(u32 *)lbl_1_data_157038));
+    Screen_AddTitle(arg0, FILE_season_draft, (*(u32 *)lbl_1_data_157038));
     DraftMenu_BuildDraftBoard(arg0);
     DraftMenu_FillCurrentRound(arg0);
 }
 
 /* the screen files of the draft board */
-const s32 lbl_1_rodata_3FC10[6] = { 873, 2942, 2945, 2944, 0, 0 };
+const s32 lbl_1_rodata_3FC10[6] = { FILE_season_draft, FILE_season_picture_common, FILE_season_picture_logo,
+    FILE_season_picture_text, 0, 0 };
 /* Loads the resources for the draft rounds screen. */
 extern "C" void DraftMenu_RequestFiles(void *arg0) {
     s32 v;
@@ -429,7 +431,8 @@ extern "C" void DraftMenu_UpdateRoundSlide(u8 *arg0) {
             DraftMenu_SetStep(arg0, 3);
         } else {
             DraftMenu_SetStep(arg0, 0);
-            Window_AddPictureArray(((DraftMenu *)arg0)->unk2C04, 0x369, lbl_1_data_157048, 2, 0x369, lbl_1_data_157050);
+            Window_AddPictureArray(((DraftMenu *)arg0)->unk2C04, FILE_season_draft, lbl_1_data_157048, 2,
+                FILE_season_draft, lbl_1_data_157050);
             PassingPicture_Start(((DraftMenu *)arg0)->passingPicture);
         }
     }
@@ -616,7 +619,8 @@ void DraftMenu_FillCurrentRound(void * self_) {
     PassingPicture_SetPicture(*(void **)(self + 0x2C00), *(void **)(self + 0x2C04), 40.0f);
     if (Draft_HasNotStarted((void *)(Draft_GetBoard((void *)Draft_Get()))) != 0) {
         DraftMenu_SetStep(self, 0);
-        Window_AddPictureArray(*(void **)(self + 0x2C04), 0x369, ((u8 *)lbl_1_data_157040), 2, 0x369, lbl_1_data_157050);
+        Window_AddPictureArray(*(void **)(self + 0x2C04), FILE_season_draft, ((u8 *)lbl_1_data_157040), 2,
+            FILE_season_draft, lbl_1_data_157050);
     } else if (total >= *(s32 *)(self + 0x2BB0)) {
         DraftMenu_SetStep(self, 3);
         DraftMenu_SetBoardPromptsPressed(self, 0);

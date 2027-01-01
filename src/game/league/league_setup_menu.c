@@ -1,5 +1,6 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/league/types.h"
@@ -62,10 +63,10 @@ extern void Window_SetImmediateDraw(void *, s32);
 extern void Window_FlushBatch(void *);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
-    StretchBar_LoadPictures(o, 0x945, p->a, p->b, p->c);
+    StretchBar_LoadPictures(o, FILE_league_com, p->a, p->b, p->c);
 }
 static inline void fn_398330_inl_b(void *o, u32 x, T398330_B *p) {
-    Window_AddPicture(o, 0x945, x, 0x93E, p->b);
+    Window_AddPicture(o, FILE_league_com, x, FILE_league_main, p->b);
 }
 static inline void fn_3FF27C_append(LList3FF27C *list, LNode3FF27C *n) {
     n->prev = list->tail;
@@ -1063,7 +1064,8 @@ typedef struct Screen3AC {
     void *item[12];
 } Screen3AC;
 void LeagueSetupMenu_BuildParts(Screen3AC *);
-const u32 resources3AC[9] = { 0x1F, 0x945, 0x905, 0x957, 0x687, 0xBDD, 0x219, 0x29, 0 };
+const u32 resources3AC[9] = { FILE_env_common, FILE_league_com, FILE_league_start, FILE_league_setup,
+    FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag, FILE_season_common, 0 };
 s32 screenLayout3AC = 0x40000648;
 static s32 frameTex3AC = 0x40022C84;
 static s32 frameExtra3AC = 0x40000690;
@@ -1773,10 +1775,10 @@ extern "C" void LeagueSetupMenu_BuildParts(Screen3AC *self) {
     void *back = (void *)Screen_GetLayer((void *)self, 0xC);
     void *front = (void *)Screen_GetLayer((void *)self, 0xB);
     s32 n;
-    Screen_AddTitle(self, 0x957, screenLayout3AC);
+    Screen_AddTitle(self, FILE_league_setup, screenLayout3AC);
     self->window = Screen_CreatePanel(front, 0);
     Pane_SetRoot(self->window, 0);
-    SeasonLayout_GetPicturePosition(&v, 0x957, windowPos3AC);
+    SeasonLayout_GetPicturePosition(&v, FILE_league_setup, windowPos3AC);
     Pane_SetPos(self->window, &v);
     ((Picture3AD6F8 *)self->window)->setSize(486.0f, 247.0f);
     switch (LeagueSetupMenu_GetMode(self)) {
@@ -1794,24 +1796,24 @@ extern "C" void LeagueSetupMenu_BuildParts(Screen3AC *self) {
     Pane_SetRoot(self->frame, 0);
     switch (LeagueSetupMenu_GetMode(self)) {
     case 0:
-        Window_AddPicture(self->frame, 0x945, frameTex3AC, 0x957, framePos3AC[3]);
+        Window_AddPicture(self->frame, FILE_league_com, frameTex3AC, FILE_league_setup, framePos3AC[3]);
         break;
     case 1:
-        Window_AddPicture(self->frame, 0x945, frameTex3AC, 0x957, framePos3AC[0]);
-        Window_AddPicture(self->frame, 0x957, frameExtra3AC, 0, 0);
+        Window_AddPicture(self->frame, FILE_league_com, frameTex3AC, FILE_league_setup, framePos3AC[0]);
+        Window_AddPicture(self->frame, FILE_league_setup, frameExtra3AC, 0, 0);
         break;
     }
     Window_FlushBatch(self->frame);
     self->title = ((void *(*)(void *))Window_New)(front);
     Window_SetImmediateDraw(self->title, 0);
     Pane_SetRoot(self->title, 0);
-    Window_AddPicture(self->title, 0x957, titleTex3AC, 0, 0);
+    Window_AddPicture(self->title, FILE_league_setup, titleTex3AC, 0, 0);
     Window_FlushBatch(self->title);
     for (s32 i = 0; i < n; i++) {
         self->badge[i] = SeasonTeamCell_New(front, 2, 0);
         Pane_SetRoot(self->badge[i], 0);
         Point3AD6F8_e pos;
-        SeasonLayout_GetPicturePosition(&pos, 0x957, badgePos3AC[i]);
+        SeasonLayout_GetPicturePosition(&pos, FILE_league_setup, badgePos3AC[i]);
         Pane_SetPos(self->badge[i], &pos);
         switch (LeagueSetupMenu_GetMode(self)) {
         case 0:
@@ -1834,7 +1836,7 @@ void LeagueSetupMenu_BuildExtraButtons(LeagueSetupMenu *self) {
         self->window = Window_New();
         Window_SetImmediateDraw(self->window, 0);
         Pane_SetRoot(self->window, 0);
-        Window_AddPictureArray(self->window, 0x957, titleParts3AC, 4, 0, 0);
+        Window_AddPictureArray(self->window, FILE_league_setup, titleParts3AC, 4, 0, 0);
         Window_FlushBatch(self->window);
     }
 }
@@ -1849,13 +1851,13 @@ void LeagueSetupMenu_BuildOptions(Screen3AC *self) {
     front = (void *)Screen_GetLayer((void *)self, 0xB);
     self->cursor = NumberText_Create(front, 0, 0x10);
     Pane_SetRoot(self->cursor, 0);
-    SeasonLayout_GetPicturePosition(&a, 0x957, cursorPos3AC[1]);
+    SeasonLayout_GetPicturePosition(&a, FILE_league_setup, cursorPos3AC[1]);
     Pane_SetPos(self->cursor, &a);
     NumberText_SetAlign(self->cursor, 2);
     for (i = 0; i < 12; i++) {
         self->item[i] = LeagueSetupOption_New(front);
         Pane_SetRoot(self->item[i], 0);
-        SeasonLayout_GetPicturePosition(&b, 0x957, itemPos3AC[i]);
+        SeasonLayout_GetPicturePosition(&b, FILE_league_setup, itemPos3AC[i]);
         Pane_SetPos(self->item[i], &b);
         LeagueSetupOption_SetKind(self->item[i], itemKind3AC[i]);
     }
@@ -1873,7 +1875,7 @@ void LeagueSetupMenu_BuildGamesInput(LeagueSetupMenu *self) {
     f32 v[4] __attribute__((aligned(16)));
     self->leagueNumberInput = LeagueNumberInput_New(self, (s32)Screen_GetLayer((void *)self, 0xB));
     Pane_SetRoot(LeagueNumberInput_GetPane(self->leagueNumberInput), 0);
-    SeasonLayout_GetPicturePosition(v, 0x957, cursorPos3AC[0]);
+    SeasonLayout_GetPicturePosition(v, FILE_league_setup, cursorPos3AC[0]);
     Pane_SetPos(LeagueNumberInput_GetPane(self->leagueNumberInput), v);
     LeagueNumberInput_SetLimits(self->leagueNumberInput, 0x21, 1);
 }
@@ -1949,7 +1951,7 @@ extern s32 lbl_1_data_12CA70[];
 extern s32 lbl_1_data_12CA78[];
 extern s32 LeagueSetupMenu_GetSelected(void *);
 void LeagueSetupMenu_GetItemPosition(void *arg0, s32 arg1, s32 arg2) {
-    SeasonLayout_GetPicturePosition(arg0, 0x957, picturePos3AC[arg2]);
+    SeasonLayout_GetPicturePosition(arg0, FILE_league_setup, picturePos3AC[arg2]);
 }
 
 void *LeagueSetupMenu_GetOption(void *arg0, s32 arg1) {
@@ -1964,7 +1966,7 @@ void LeagueSetupMenu_BuildHelp(LeagueSetupMenu *self) {
     self->helpBox = p;
     Pane_SetRoot(p, 0);
     HelpBox_SetLines(self->helpBox, 2);
-    SeasonLayout_GetPicturePosition(v, 0x957, lbl_1_data_12CA70[0]);
+    SeasonLayout_GetPicturePosition(v, FILE_league_setup, lbl_1_data_12CA70[0]);
     Pane_SetPos(self->helpBox, v);
 }
 

@@ -1,5 +1,6 @@
 /* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/roster/player.h"
 #include "game/roster/types.h"
 #include "game/screen.h"
@@ -353,7 +354,7 @@ void PitchChart_Build(void *arg0, void *arg1) {
     Pane_SetRoot(self + 0x60, 0);
     Screen_AttachNode(self + 0x140, (void *)(self + 0x60));
     Pane_SetRoot(self + 0x140, 0);
-    Picture_Load(self + 0x140, 0x134, 0x400243B0);
+    Picture_Load(self + 0x140, FILE_env_ability_block, 0x400243B0);
     *(void **)(self + 0x240) = SurfBuilder_Create(0x40);
     Screen_AttachNode(self + 0x250, (void *)(self + 0x60));
     Pane_SetRoot(self + 0x250, 0);
@@ -371,7 +372,7 @@ void PitchChart_Build(void *arg0, void *arg1) {
             Screen_AttachNode(self + 0xF90 + i * 0x100, (void *)(self + 0x60));
             Pane_SetRoot(self + 0xF90 + i * 0x100, 0);
             Picture_SetAutoPos(self + 0xF90 + i * 0x100, 0);
-            *(s32 *)(self + 0xF88) = (s32)FileData_LoadPalette(0x134, 0x40019CC0);
+            *(s32 *)(self + 0xF88) = (s32)FileData_LoadPalette(FILE_env_ability_block, 0x40019CC0);
             *(s32 *)(self + 0xF80) = 1;
             *(void **)(self + 0xF84) = self + 0xF88;
         }
@@ -464,14 +465,14 @@ void PitchChart_SetPlayer(void *arg0, D_55D4 *d) {
     for (i = 0; i < 6; i++) {
         if (self->s[i + 6].a == 0) {
             if (i == 1 && self->s[11].a != 0) {
-                SurfBuilder_AddGroupAt(self->x240, 0x134, lbl_1_data_3A0[0][i], 0, -0x11);
+                SurfBuilder_AddGroupAt(self->x240, FILE_env_ability_block, lbl_1_data_3A0[0][i], 0, -0x11);
             } else if (i == 5 && self->s[7].a != 0) {
-                SurfBuilder_AddGroupAt(self->x240, 0x134, lbl_1_data_3A0[0][i], 0, -0x11);
+                SurfBuilder_AddGroupAt(self->x240, FILE_env_ability_block, lbl_1_data_3A0[0][i], 0, -0x11);
             } else {
-                SurfBuilder_AddGroup(self->x240, 0x134, lbl_1_data_3A0[0][i]);
+                SurfBuilder_AddGroup(self->x240, FILE_env_ability_block, lbl_1_data_3A0[0][i]);
             }
         } else {
-            SurfBuilder_AddGroup(self->x240, 0x134, lbl_1_data_3A0[1][i]);
+            SurfBuilder_AddGroup(self->x240, FILE_env_ability_block, lbl_1_data_3A0[1][i]);
         }
     }
     Picture_SetData(self->x250, (void *)((s32)SurfBuilder_Build((void *)self->x240, 1)));
@@ -481,17 +482,17 @@ void PitchChart_SetPlayer(void *arg0, D_55D4 *d) {
             if (i < 6) {
                 if (self->s[i + 6].a == 0) {
                     if (i == 1 && self->s[11].a != 0) {
-                        SurfBuilder_AddGroupAt(self->x350[i], 0x134, lbl_1_data_3D0[i], 0, -0x11);
+                        SurfBuilder_AddGroupAt(self->x350[i], FILE_env_ability_block, lbl_1_data_3D0[i], 0, -0x11);
                     } else if (i == 5 && self->s[7].a != 0) {
-                        SurfBuilder_AddGroupAt(self->x350[i], 0x134, lbl_1_data_3D0[i], 0, -0x11);
+                        SurfBuilder_AddGroupAt(self->x350[i], FILE_env_ability_block, lbl_1_data_3D0[i], 0, -0x11);
                     } else {
-                        SurfBuilder_AddGroup(self->x350[i], 0x134, lbl_1_data_3D0[i]);
+                        SurfBuilder_AddGroup(self->x350[i], FILE_env_ability_block, lbl_1_data_3D0[i]);
                     }
                 } else {
-                    SurfBuilder_AddGroup(self->x350[i], 0x134, lbl_1_data_3E8[i]);
+                    SurfBuilder_AddGroup(self->x350[i], FILE_env_ability_block, lbl_1_data_3E8[i]);
                 }
             } else {
-                SurfBuilder_AddGroup(self->x350[i], 0x134, lbl_1_data_3E8[i]);
+                SurfBuilder_AddGroup(self->x350[i], FILE_env_ability_block, lbl_1_data_3E8[i]);
             }
             Picture_SetData(&self->x380[i], (void *)((s32)SurfBuilder_Build((void *)self->x350[i], 1)));
             r = (u16 *)Picture_GetData(&self->x380[i]);
@@ -507,30 +508,30 @@ void PitchChart_SetPlayer(void *arg0, D_55D4 *d) {
                 if (i < 6) {
                     if (self->s[i + 6].a == 0) {
                         if (i == 1 && self->s[11].a != 0) {
-                            Picture_Load(&self->xf90[i], 0x134, t0_55D4[self->s[i].a]);
+                            Picture_Load(&self->xf90[i], FILE_env_ability_block, t0_55D4[self->s[i].a]);
                             Picture_SetPalettes(&self->xf90[i], self->xf80);
-                            p = Layout_GetPlace(0x134, lbl_1_data_430[i]);
+                            p = Layout_GetPlace(FILE_env_ability_block, lbl_1_data_430[i]);
                             ((void (*)(void *, f32, f32))Pane_SetPosXY)(&self->xf90[i], p[0], p[1]);
                         } else if (i == 5 && self->s[7].a != 0) {
-                            Picture_Load(&self->xf90[i], 0x134, t0_55D4[self->s[i].a]);
+                            Picture_Load(&self->xf90[i], FILE_env_ability_block, t0_55D4[self->s[i].a]);
                             Picture_SetPalettes(&self->xf90[i], self->xf80);
-                            p = Layout_GetPlace(0x134, lbl_1_data_430[i]);
+                            p = Layout_GetPlace(FILE_env_ability_block, lbl_1_data_430[i]);
                             ((void (*)(void *, f32, f32))Pane_SetPosXY)(&self->xf90[i], p[0], p[1]);
                         } else {
-                            Picture_Load(&self->xf90[i], 0x134, t0_55D4[self->s[i].a]);
+                            Picture_Load(&self->xf90[i], FILE_env_ability_block, t0_55D4[self->s[i].a]);
                             Picture_SetPalettes(&self->xf90[i], self->xf80);
-                            p = Layout_GetPlace(0x134, lbl_1_data_418[i]);
+                            p = Layout_GetPlace(FILE_env_ability_block, lbl_1_data_418[i]);
                             ((void (*)(void *, f32, f32))Pane_SetPosXY)(&self->xf90[i], p[0], p[1]);
                         }
                     } else {
-                        Picture_Load(&self->xf90[i], 0x134, t0_55D4[self->s[i].a]);
+                        Picture_Load(&self->xf90[i], FILE_env_ability_block, t0_55D4[self->s[i].a]);
                         Picture_SetPalettes(&self->xf90[i], self->xf80);
-                        p = Layout_GetPlace(0x134, lbl_1_data_430[i]);
+                        p = Layout_GetPlace(FILE_env_ability_block, lbl_1_data_430[i]);
                         ((void (*)(void *, f32, f32))Pane_SetPosXY)(&self->xf90[i], p[0], p[1]);
                     }
                 } else {
-                    Picture_Load(&self->xf90[i], 0x134, t0_55D4[self->s[i].a]);
-                    p = Layout_GetPlace(0x134, lbl_1_data_430[i]);
+                    Picture_Load(&self->xf90[i], FILE_env_ability_block, t0_55D4[self->s[i].a]);
+                    p = Layout_GetPlace(FILE_env_ability_block, lbl_1_data_430[i]);
                     ((void (*)(void *, f32, f32))Pane_SetPosXY)(&self->xf90[i], p[0], p[1]);
                 }
                 show_55D4(&self->xf90[i], 1);
@@ -613,7 +614,7 @@ extern "C" void GradeIcon_SetPicture(void *arg0, s32 arg1) {
             result = 0;
         } else {
             Ids5FAC ids = lbl_1_data_480;
-            result = Picture_ResolveData(0x689, ids.v[*(s8 *)Text_GetLanguage()][arg1]);
+            result = Picture_ResolveData(FILE_env_ability_chr, ids.v[*(s8 *)Text_GetLanguage()][arg1]);
         }
         Picture_SetData(*(void **)((u8 *)arg0 + 0xDC), (void *)result);
         (*(UnkA2FCCls **)((u8 *)arg0 + 0xDC))->vf10(1);
@@ -629,7 +630,7 @@ extern "C" void *GradeIcon_GetPicture(u32 arg0) {
         return 0;
     }
     ids = lbl_1_data_480;
-    return Picture_ResolveData(0x689, ids.v[*(s8 *)Text_GetLanguage()][arg0]);
+    return Picture_ResolveData(FILE_env_ability_chr, ids.v[*(s8 *)Text_GetLanguage()][arg0]);
 }
 #pragma optimize_for_size reset
 
@@ -648,7 +649,7 @@ extern "C" void GradeIcon_ShowPlayerValue(void *arg0, void *arg1, s32 arg2) {
             result = 0;
         } else {
             Ids5FAC ids = lbl_1_data_480;
-            result = Picture_ResolveData(0x689, ids.v[*(s8 *)Text_GetLanguage()][id]);
+            result = Picture_ResolveData(FILE_env_ability_chr, ids.v[*(s8 *)Text_GetLanguage()][id]);
         }
         Picture_SetData(*(void **)((u8 *)arg0 + 0xDC), (void *)result);
         (*(UnkA2FCCls **)((u8 *)arg0 + 0xDC))->vf10(1);
@@ -715,7 +716,7 @@ extern "C" void GradeIcon_ShowPackedValue(void *arg0, Obj612C *obj, s32 kind) {
             result = 0;
         } else {
             Ids5FAC ids = lbl_1_data_480;
-            result = Picture_ResolveData(0x689, ids.v[*(s8 *)Text_GetLanguage()][id]);
+            result = Picture_ResolveData(FILE_env_ability_chr, ids.v[*(s8 *)Text_GetLanguage()][id]);
         }
         Picture_SetData(*(void **)((u8 *)arg0 + 0xDC), (void *)result);
         (*(UnkA2FCCls **)((u8 *)arg0 + 0xDC))->vf10(1);
@@ -746,7 +747,7 @@ extern "C" void GradeIcon_ShowValue(void *arg0, s32 v, s32 kind) {
             result = 0;
         } else {
             Ids5FAC ids = lbl_1_data_480;
-            result = Picture_ResolveData(0x689, ids.v[*(s8 *)Text_GetLanguage()][id]);
+            result = Picture_ResolveData(FILE_env_ability_chr, ids.v[*(s8 *)Text_GetLanguage()][id]);
         }
         Picture_SetData(*(void **)((u8 *)arg0 + 0xDC), (void *)result);
         (*(UnkA2FCCls **)((u8 *)arg0 + 0xDC))->vf10(1);

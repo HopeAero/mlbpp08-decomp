@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
@@ -649,25 +650,25 @@ void PitcherPanel_Update(u8 *self) {
         s16 *p;
         ((V9183CObj *)(self + 0x580))->vf10(1);
         if (*(s32 *)(gAtBat + 0x37720) <= 1) {
-            Picture_Load(self + 0x660, 0x78, 0x4000A858);
+            Picture_Load(self + 0x660, FILE_env_game, 0x4000A858);
         } else {
-            Picture_Load(self + 0x660, 0x78, 0x4000A7EC);
+            Picture_Load(self + 0x660, FILE_env_game, 0x4000A7EC);
         }
         if (gAtBat[0x375D8] == 1) {
-            p = Layout_GetPlace(0x78, 0x40006690);
+            p = Layout_GetPlace(FILE_env_game, 0x40006690);
         } else if (flag == 0) {
-            p = Layout_GetPlace(0x78, 0x40006688);
+            p = Layout_GetPlace(FILE_env_game, 0x40006688);
         } else {
-            p = Layout_GetPlace(0x78, 0x40006680);
+            p = Layout_GetPlace(FILE_env_game, 0x40006680);
         }
         Pane_SetPosXY(self + 0x660, p[0], p[1]);
         NumberText_SetValue(((PitcherPanel *)self)->numberText77C, *(s32 *)(gAtBat + 0x37720), 1, 0);
         if (gAtBat[0x375D8] == 1) {
-            p = Layout_GetPlace(0x78, 0x40006694);
+            p = Layout_GetPlace(FILE_env_game, 0x40006694);
         } else if (flag == 0) {
-            p = Layout_GetPlace(0x78, 0x4000668C);
+            p = Layout_GetPlace(FILE_env_game, 0x4000668C);
         } else {
-            p = Layout_GetPlace(0x78, 0x40006684);
+            p = Layout_GetPlace(FILE_env_game, 0x40006684);
         }
         Pane_SetPosXY(((PitcherPanel *)self)->numberText77C, p[0], p[1]);
     } else {
@@ -960,40 +961,40 @@ extern "C" void PitcherPanel_Build(MatchPanel_A5978 *self) {
     Screen_AttachNode(self->batter, (void *)self->root);
     Pane_SetRoot(self->batter, 0);
     if (Match_IsSuccessMode() != 0 && SuccessMatch_IsBattingPractice() != 0) {
-        pos = Layout_GetPlace(0x1C7, 0x40000120);
+        pos = Layout_GetPlace(FILE_env_camp_batting, 0x40000120);
         self->batterX = pos[0];
         self->batterY = pos[1];
         self->batterX2 = 0.0f;
         self->batterY2 = 0.0f;
     } else if (Practice_IsPitching() != 0) {
-        pos = Layout_GetPlace(0x1C9, 0x40000114);
+        pos = Layout_GetPlace(FILE_env_camp_pitching, 0x40000114);
         self->batterX = pos[0];
         self->batterY = pos[1];
         self->batterX2 = 0.0f;
         self->batterY2 = 0.0f;
     } else if (Practice_IsBatting() != 0) {
-        pos = Layout_GetPlace(0x1C7, 0x40000120);
+        pos = Layout_GetPlace(FILE_env_camp_batting, 0x40000120);
         self->batterX = pos[0];
         self->batterY = pos[1];
         self->batterX2 = 0.0f;
         self->batterY2 = 0.0f;
     } else if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
         if (gAtBat[0x375D8] == 1) {
-            pos = Layout_GetPlace(0x78, 0x40049BC8);
+            pos = Layout_GetPlace(FILE_env_game, 0x40049BC8);
             self->batterX = pos[0];
             self->batterY = pos[1];
             self->batterX2 = 0.0f;
             self->batterY2 = 0.0f;
         } else {
-            pos = Layout_GetPlace(0x78, 0x40006590);
+            pos = Layout_GetPlace(FILE_env_game, 0x40006590);
             self->batterX = pos[0];
             self->batterY = pos[1];
-            pos = Layout_GetPlace(0x78, 0x4004897C);
+            pos = Layout_GetPlace(FILE_env_game, 0x4004897C);
             self->batterX2 = pos[0];
             self->batterY2 = pos[1];
         }
     } else {
-        pos = Layout_GetPlace(0x344, 0x40052798);
+        pos = Layout_GetPlace(FILE_env_fast, 0x40052798);
         self->batterX = pos[0];
         self->batterY = pos[1];
         self->batterX2 = 0.0f;
@@ -1001,8 +1002,8 @@ extern "C" void PitcherPanel_Build(MatchPanel_A5978 *self) {
     }
     Pane_SetPosXY(self->batter, self->batterX, self->batterY);
     self->batterImages = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->batterImages, 0x78, 0x40009064);
-    SurfBuilder_AddGroup(self->batterImages, 0x78, 0x4000911C);
+    SurfBuilder_AddGroup(self->batterImages, FILE_env_game, 0x40009064);
+    SurfBuilder_AddGroup(self->batterImages, FILE_env_game, 0x4000911C);
     Screen_AttachNode(self->batterPicture, (void *)self->batter);
     Pane_SetRoot(self->batterPicture, 0);
     Picture_SetData(self->batterPicture, SurfBuilder_Build(self->batterImages, 1));
@@ -1010,52 +1011,52 @@ extern "C" void PitcherPanel_Build(MatchPanel_A5978 *self) {
     Pane_SetRoot(self->average, 0);
     NumberText_SetAlign(self->average, 1);
     NumberText_SetColor(self->average, 3);
-    pos = Layout_GetPlace(0x78, 0x40006594);
+    pos = Layout_GetPlace(FILE_env_game, 0x40006594);
     Pane_SetPosXY(self->average, pos[0], pos[1]);
     self->homeRuns = NumberText_Create(self->batter, 2, 5);
     Pane_SetRoot(self->homeRuns, 0);
     NumberText_SetAlign(self->homeRuns, 1);
     NumberText_SetColor(self->homeRuns, 3);
-    pos = Layout_GetPlace(0x78, 0x40006598);
+    pos = Layout_GetPlace(FILE_env_game, 0x40006598);
     Pane_SetPosXY(self->homeRuns, pos[0], pos[1]);
 
     Screen_AttachNode(self->pitcher, (void *)self->root);
     Pane_SetRoot(self->pitcher, 0);
     if (Match_IsSuccessMode() != 0 && SuccessMatch_IsBattingPractice() != 0) {
-        pos = Layout_GetPlace(0x1C7, 0x4000011C);
+        pos = Layout_GetPlace(FILE_env_camp_batting, 0x4000011C);
         self->pitcherX = pos[0];
         self->pitcherY = pos[1];
         self->pitcherX2 = 0.0f;
         self->pitcherY2 = 0.0f;
     } else if (Practice_IsPitching() != 0) {
-        pos = Layout_GetPlace(0x1C9, 0x40000110);
+        pos = Layout_GetPlace(FILE_env_camp_pitching, 0x40000110);
         self->pitcherX = pos[0];
         self->pitcherY = pos[1];
         self->pitcherX2 = 0.0f;
         self->pitcherY2 = 0.0f;
     } else if (Practice_IsBatting() != 0) {
-        pos = Layout_GetPlace(0x1C7, 0x4000011C);
+        pos = Layout_GetPlace(FILE_env_camp_batting, 0x4000011C);
         self->pitcherX = pos[0];
         self->pitcherY = pos[1];
         self->pitcherX2 = 0.0f;
         self->pitcherY2 = 0.0f;
     } else if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
         if (gAtBat[0x375D8] == 1) {
-            pos = Layout_GetPlace(0x78, 0x40049BC4);
+            pos = Layout_GetPlace(FILE_env_game, 0x40049BC4);
             self->pitcherX = pos[0];
             self->pitcherY = pos[1];
             self->pitcherX2 = 0.0f;
             self->pitcherY2 = 0.0f;
         } else {
-            pos = Layout_GetPlace(0x78, 0x40006574);
+            pos = Layout_GetPlace(FILE_env_game, 0x40006574);
             self->pitcherX = pos[0];
             self->pitcherY = pos[1];
-            pos = Layout_GetPlace(0x78, 0x40048978);
+            pos = Layout_GetPlace(FILE_env_game, 0x40048978);
             self->pitcherX2 = pos[0];
             self->pitcherY2 = pos[1];
         }
     } else {
-        pos = Layout_GetPlace(0x344, 0x40052790);
+        pos = Layout_GetPlace(FILE_env_fast, 0x40052790);
         self->pitcherX = pos[0];
         self->pitcherY = pos[1];
         self->pitcherX2 = 0.0f;
@@ -1064,16 +1065,16 @@ extern "C" void PitcherPanel_Build(MatchPanel_A5978 *self) {
     Pane_SetPosXY(self->pitcher, self->pitcherX, self->pitcherY);
     self->pitcherImages = SurfBuilder_Create(0x40);
     if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
-        SurfBuilder_AddGroup(self->pitcherImages, 0x78, 0x40008D78);
+        SurfBuilder_AddGroup(self->pitcherImages, FILE_env_game, 0x40008D78);
     } else {
-        SurfBuilder_AddGroup(self->pitcherImages, 0x78, 0x40008E7C);
+        SurfBuilder_AddGroup(self->pitcherImages, FILE_env_game, 0x40008E7C);
     }
     Screen_AttachNode(self->pitcherPicture, (void *)self->pitcher);
     Pane_SetRoot(self->pitcherPicture, 0);
     Picture_SetData(self->pitcherPicture, SurfBuilder_Build(self->pitcherImages, 1));
     self->number = NumberText_Create(self->pitcher, 6, 1);
     Pane_SetRoot(self->number, 0);
-    pos = Layout_GetPlace(0x78, 0x40006580);
+    pos = Layout_GetPlace(FILE_env_game, 0x40006580);
     Pane_SetPosXY(self->number, pos[0], pos[1]);
     NumberText_SetSymbol(self->number, 10);
     {
@@ -1081,13 +1082,13 @@ extern "C" void PitcherPanel_Build(MatchPanel_A5978 *self) {
         self->name = PlayerPlate_New(self->pitcher, 1);
         Pane_SetRoot(self->name, 0);
         ((Screen_A5978 *)self->name)->vf4C(noName.letters, 0, 6);
-        pos = Layout_GetPlace(0x78, 0x40006588);
+        pos = Layout_GetPlace(FILE_env_game, 0x40006588);
         Pane_SetPosXY(self->name, pos[0], pos[1]);
     }
     if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
         self->condition = FormIcon_New(self->pitcher, self->owner);
         Pane_SetRoot(self->condition, 0);
-        pos = Layout_GetPlace(0x78, 0x4000658C);
+        pos = Layout_GetPlace(FILE_env_game, 0x4000658C);
         Pane_SetPosXY(self->condition, pos[0], pos[1]);
         FormIcon_SetPlaying(self->condition, 0);
         if (Match_IsSuccessMode() != 0) {
@@ -1101,8 +1102,8 @@ extern "C" void PitcherPanel_Build(MatchPanel_A5978 *self) {
     Screen_AttachNode(self->streak, (void *)self->parent);
     ((Screen_A5978 *)self->streak)->vf10(0);
     Screen_AttachNode(self->streakText, (void *)self->streak);
-    Picture_Load(self->streakText, 0x78, 0x4000A7EC);
-    self->layout.file = 0x78;
+    Picture_Load(self->streakText, FILE_env_game, 0x4000A7EC);
+    self->layout.file = FILE_env_game;
     self->layout.x = 0;
     self->layout.y = 0;
     self->layout.width = 17;

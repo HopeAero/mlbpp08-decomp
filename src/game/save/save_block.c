@@ -1,5 +1,6 @@
 /* Functions from 0x0005E638 to 0x0005EC88 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -407,13 +408,13 @@ extern "C" void Surf_SetQuadArea(void *, s32, s32, s32, s32, s32, s32, s32, s32)
 extern "C" void WarmUpGauge_Build(u8 *arg0) {
     Screen_AttachNode(arg0 + 0xE0, arg0);
     Pane_SetRoot(arg0 + 0xE0, 0);
-    Picture_Load(arg0 + 0xE0, 0x1F, 0x400E6B40);
-    ((WarmUpGauge *)arg0)->unk1E0 = (s32)FileData_LoadTexture(0x1F, 0x400E6C00);
-    ((WarmUpGauge *)arg0)->unk1E4 = (s32)FileData_LoadPalette(0x1F, 0x400E7860);
-    ((WarmUpGauge *)arg0)->unk1E8 = (s32)FileData_LoadPalette(0x1F, 0x400E7CA0);
-    ((WarmUpGauge *)arg0)->unk1EC = (s32)FileData_LoadPalette(0x1F, 0x400E7A80);
-    ((WarmUpGauge *)arg0)->unk1F0 = (s32)FileData_LoadPalette(0x1F, 0x400E7EC0);
-    ((WarmUpGauge *)arg0)->unk1F4 = (s32)FileData_LoadPalette(0x1F, 0x400E7640);
+    Picture_Load(arg0 + 0xE0, FILE_env_common, 0x400E6B40);
+    ((WarmUpGauge *)arg0)->unk1E0 = (s32)FileData_LoadTexture(FILE_env_common, 0x400E6C00);
+    ((WarmUpGauge *)arg0)->unk1E4 = (s32)FileData_LoadPalette(FILE_env_common, 0x400E7860);
+    ((WarmUpGauge *)arg0)->unk1E8 = (s32)FileData_LoadPalette(FILE_env_common, 0x400E7CA0);
+    ((WarmUpGauge *)arg0)->unk1EC = (s32)FileData_LoadPalette(FILE_env_common, 0x400E7A80);
+    ((WarmUpGauge *)arg0)->unk1F0 = (s32)FileData_LoadPalette(FILE_env_common, 0x400E7EC0);
+    ((WarmUpGauge *)arg0)->unk1F4 = (s32)FileData_LoadPalette(FILE_env_common, 0x400E7640);
     ((WarmUpGauge *)arg0)->surf = Surf_Create(1, arg0 + 0x1E0, 5, arg0 + 0x1E4, 1);
     Surf_SetQuadArea(((WarmUpGauge *)arg0)->surf, 0, 2, 3, 0x18, 0, 0x14, 0x14, 0);
     Screen_AttachNode(arg0 + 0x200, arg0 + 0xE0);
@@ -424,7 +425,7 @@ extern "C" void WarmUpGauge_Build(u8 *arg0) {
 #pragma scheduling on
 /* Gives the picture of one of the ready made helps, such as OK or BACK. */
 extern "C" void *ButtonBar_GetHelpPicture(s32 arg0) {
-    return Picture_ResolveData(0x1F, (u32)lbl_1_data_64E0[arg0]);
+    return Picture_ResolveData(FILE_env_common, (u32)lbl_1_data_64E0[arg0]);
 }
 
 #pragma dont_inline on

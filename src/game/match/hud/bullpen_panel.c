@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
@@ -289,7 +290,7 @@ void BullpenPanel_Build(void *self_) {
     vis915A4((u8 *)self + 0x40);
     self->snd = SurfBuilder_Create(0x40);
     for (p = lbl_1_data_95A0; *p != 0; p++) {
-        SurfBuilder_AddGroup(self->snd, 0x78, *p);
+        SurfBuilder_AddGroup(self->snd, FILE_env_game, *p);
     }
     Screen_AttachNode((u8 *)self + 0x130, (void *)(((u8 *)self + 0x40)));
     Pane_SetRoot((u8 *)self + 0x130, 0);
@@ -298,22 +299,22 @@ void BullpenPanel_Build(void *self_) {
     for (i = 0; i < 2; i++) {
         self->plates[i] = (void *)PlayerPlate_New((u8 *)self + 0x40, 1);
         Pane_SetRoot(self->plates[i], 0);
-        pos = Layout_GetPlace(0x78, lbl_1_data_95B0[i]);
+        pos = Layout_GetPlace(FILE_env_game, lbl_1_data_95B0[i]);
         Pane_SetPosXY(self->plates[i], pos[0], pos[1]);
         PlayerPlate_SetName(self->plates[i], &col);
         PlayerPlate_SetBack(self->plates[i], 0xF);
         PlayerPlate_SetForm(self->plates[i], 6);
         self->gauges[i] = WarmUpGauge_New((u8 *)self + 0x40);
         Pane_SetRoot(self->gauges[i], 0);
-        pos = Layout_GetPlace(0x78, lbl_1_data_95B8[i]);
+        pos = Layout_GetPlace(FILE_env_game, lbl_1_data_95B8[i]);
         Pane_SetPosXY(self->gauges[i], pos[0], pos[1]);
         WarmUpGauge_SetValue(self->gauges[i], 0);
         if ((u8)(gAtBat[0x375D8] + 0xFF) <= 1) {
-            pos = Layout_GetPlace(0x78, lbl_1_data_95C0[0]);
+            pos = Layout_GetPlace(FILE_env_game, lbl_1_data_95C0[0]);
             self->panelX[i] = pos[0];
             self->panelY[i] = pos[1];
         } else {
-            pos = Layout_GetPlace(0x78, lbl_1_data_95C0[i]);
+            pos = Layout_GetPlace(FILE_env_game, lbl_1_data_95C0[i]);
             self->panelX[i] = pos[0];
             self->panelY[i] = pos[1];
         }

@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/state/types.h"
@@ -1343,7 +1344,7 @@ void LeagueMatchState_OpenQuickPlay(u8 *arg0) {
     LeagueMatchState_SetStep(arg0 + 0x3AAC, 2);
 }
 const s32 lbl_1_rodata_25F40[2] = { 0, 0 };
-const s32 lbl_1_rodata_25F48[2] = { 1707, 0 };
+const s32 lbl_1_rodata_25F48[2] = { FILE_PWM_mot_long_Main, 0 };
 
 /* Opens quick play again, after playing in the field (League). */
 void LeagueMatchState_ReopenQuickPlay(u8 *arg0) {

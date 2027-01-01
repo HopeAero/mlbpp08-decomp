@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/types.h"
 #include "game/screen.h"
@@ -276,7 +277,7 @@ extern "C" void CelebrationActor_SetPart(Model755400 *self, s32 mode, s32 loop, 
             self->shade = (Shade755400 *)part;
             Screen_AttachNode(part, self);
             Shade755400 *shade = self->shade;
-            ModelNode_SetModel(shade, FileData_LoadModel(0xBF8, 0x40022374));
+            ModelNode_SetModel(shade, FileData_LoadModel(FILE_PWM_mdl_main_Extra, 0x40022374));
             void *stage = RenderState_Create();
             RenderState_SetLighting(stage, 1);
             RenderState_SetCulling(stage, 1);

@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/sound/sound.h"
@@ -1321,11 +1322,11 @@ extern "C" void RatingDisplayBase_Build(Obj681168 *self, void *arg1) {
         delete self->m0E4;
     }
     self->m0E4 = node;
-    Picture_Load(node, 0xC06, 0x40044A28);
+    Picture_Load(node, FILE_season_grow, 0x40044A28);
     self->m0E4->vf10(0);
 
     obj = self->m0E4;
-    SeasonLayout_GetPicturePosition(pos, 0xC06, 0x40041C4C);
+    SeasonLayout_GetPicturePosition(pos, FILE_season_grow, 0x40041C4C);
     Pane_SetPos(obj, pos);
 
     ref = (V681168Ref *)RenderState_GetAdditiveOverlay();
@@ -1441,7 +1442,7 @@ struct Unk12 { s32 a; s32 b; s32 c; };
 extern struct Unk12 lbl_1_rodata_4119C;
 void RatingDisplayBase_SetBackground(u8 *arg0, s32 arg1) {
     struct Unk12 s = lbl_1_rodata_4119C;
-    Picture_Load(*(void **)(arg0 + 0xE0), 0xC06, ((s32 *)&s)[arg1]);
+    Picture_Load(*(void **)(arg0 + 0xE0), FILE_season_grow, ((s32 *)&s)[arg1]);
 }
 __declspec(section ".rodata") struct Unk12 lbl_1_rodata_4119C = { 0x40042f18, 0x40042ed0, 0x40042f60 };
 

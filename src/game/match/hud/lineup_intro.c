@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "engine/scene/node.h"
@@ -432,44 +433,44 @@ extern "C" void LineupIntro_Build(void *self_) {
     Screen_AttachNode(self + 0x130, (void *)(*(s32 *)(self + 0x38)));
     ((PanelPart *)(self + 0x130))->vf10(0);
     *(void **)(self + 0x210) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x210), 0x78, 0x400D0D1C);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x210), 0x78, 0x400D0D64);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x210), 0x78, 0x400D0CD4);
+    SurfBuilder_AddFromFile(*(void **)(self + 0x210), FILE_env_game, 0x400D0D1C);
+    SurfBuilder_AddFromFile(*(void **)(self + 0x210), FILE_env_game, 0x400D0D64);
+    SurfBuilder_AddFromFile(*(void **)(self + 0x210), FILE_env_game, 0x400D0CD4);
     Screen_AttachNode(self + 0x220, (void *)((self + 0x130)));
     Pane_SetRoot(self + 0x220, 0);
     Picture_SetData(self + 0x220, SurfBuilder_Build(*(void **)(self + 0x210), 1));
     *(void **)(self + 0x320) = (Screen_CreatePanel)(self + 0x130, 4);
     Pane_SetRoot(*(void **)(self + 0x320), 0);
     (*(PanelPart **)(self + 0x320))->vf3C(78.0f, 65.0f);
-    p = Layout_GetPlace(0x78, (s32)0x400CFC3C);
+    p = Layout_GetPlace(FILE_env_game, (s32)0x400CFC3C);
     Pane_SetPosXY(*(void **)(self + 0x320), p[0], p[1]);
     *(void **)(self + 0x324) = TeamCell_CreateOtherIn(*(void **)(self + 0x320), 0, 2);
     Pane_SetRoot(*(void **)(self + 0x324), 0);
-    p = Layout_GetPlace(0x1F, (s32)0x40091500);
+    p = Layout_GetPlace(FILE_env_common, (s32)0x40091500);
     Pane_SetPosXY(*(void **)(self + 0x324), p[0], p[1]);
     *(void **)(self + 0x328) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x328), 0x78, 0x400D0EA0);
+    SurfBuilder_AddGroup(*(void **)(self + 0x328), FILE_env_game, 0x400D0EA0);
     for (i = 0; i < 10; i++) {
         if ((*(u8 **)gGameState)[0x10] == 0 && i == 9) continue;
         Screen_AttachNode(self + 0x330 + i * 0x100, (void *)((self + 0x50)));
         Pane_SetRoot(self + 0x330 + i * 0x100, 0);
         Picture_SetData(self + 0x330 + i * 0x100, SurfBuilder_Build(*(void **)(self + 0x328), 1));
-        p = Layout_GetPlace(0x78, (s32)slotIds[i]);
+        p = Layout_GetPlace(FILE_env_game, (s32)slotIds[i]);
         Pane_SetPosXY(self + 0x330 + i * 0x100, p[0], p[1]);
         ((PanelPart *)(self + 0x330 + i * 0x100))->vf10(0);
         ((SelfC49C4 *)self)->a[i] = NumberText_Create(self + 0x330 + i * 0x100, 6, 1);
         Pane_SetRoot(((SelfC49C4 *)self)->a[i], 0);
         NumberText_SetAlign(((SelfC49C4 *)self)->a[i], 1);
-        p = Layout_GetPlace(0x78, (s32)0x400CFC58);
+        p = Layout_GetPlace(FILE_env_game, (s32)0x400CFC58);
         Pane_SetPosXY(((SelfC49C4 *)self)->a[i], p[0], p[1]);
         NumberText_SetValue((void *)((s32)((SelfC49C4 *)self)->a[i]), i, 1, 0);
         ((SelfC49C4 *)self)->b[i] = PlayerPlate_New(self + 0x330 + i * 0x100, 1);
         Pane_SetRoot(((SelfC49C4 *)self)->b[i], 0);
-        p = Layout_GetPlace(0x78, (s32)0x400CFC5C);
+        p = Layout_GetPlace(FILE_env_game, (s32)0x400CFC5C);
         Pane_SetPosXY(((SelfC49C4 *)self)->b[i], p[0], p[1]);
         ((SelfC49C4 *)self)->c[i] = PositionBadge_New(self + 0x330 + i * 0x100);
         Pane_SetRoot(((SelfC49C4 *)self)->c[i], 0);
-        p = Layout_GetPlace(0x78, (s32)0x400CFC60);
+        p = Layout_GetPlace(FILE_env_game, (s32)0x400CFC60);
         Pane_SetPosXY(((SelfC49C4 *)self)->c[i], p[0], p[1]);
     }
     *(f32 *)(self + 0xda8) = Pane_GetY(self + 0x130);

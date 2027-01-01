@@ -1,5 +1,6 @@
 /* Functions from 0x00419B5C to 0x00421114 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "engine/2d/update_task.h"
@@ -255,7 +256,11 @@ extern "C" void LifeTalkScreen_RequestFiles(Cls41AD74 *self) {
     s32 v = optionSounds41AD[idx];
     self->vf1A8();
 
-    s32 files[22] = { 0xF84, 0xF86, 0xF85, 0xFB1, 0xFB2, 0xFB3, 0x10AD, 0x105E, 0x10B7, 0xD59, 0x6A4, 0xA69, 0x687, 0xBDD, 0x1036, 0x1093, 0x1095, 0x104A, 0x1096, 0x10ED, 0, 0 };
+    s32 files[22] = { FILE_mylife_event1, FILE_mylife_event2, FILE_mylife_event3, FILE_mylife_event4,
+        FILE_mylife_event5, FILE_mylife_event6, FILE_mylife_disp_event, FILE_mylife_chara_win,
+        FILE_mylife_common_text_frame, FILE_common_pawa_code, FILE_season_mask, FILE_season_window_message,
+        FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_team_logo_aaa, FILE_mylife_maininfo,
+        FILE_mylife_common_week, FILE_mylife_common_number, FILE_mylife_common_vit_bar, FILE_mylife_talk_chara, 0, 0 };
     files[20] = LifeStoryPicture_GetFile(v);
     fn_1_230268(self);
     Scene_SetFiles(Scene_GetManager(), files, 1);
@@ -286,11 +291,11 @@ void *LifeTalkScreen_AddMessage(LifeTalkScreen *self) {
     s16 *b;
     void *o = SeasonMessage_Add(self, self->unk2B9C, 3, 1, 1);
     TextWindow_SetCursorEnabled(o, 0);
-    a[0] = Layout_GetPlace(0x10AD, 0x4000008C);
-    a[1] = Layout_GetPlace(0x10AD, 0x40000090);
-    b = Layout_GetPlace(0x10AD, 0x40000034);
+    a[0] = Layout_GetPlace(FILE_mylife_disp_event, 0x4000008C);
+    a[1] = Layout_GetPlace(FILE_mylife_disp_event, 0x40000090);
+    b = Layout_GetPlace(FILE_mylife_disp_event, 0x40000034);
     TextWindow_SetPosXY(o, (f32)(a[0][0] + b[0]), (f32)(a[0][1] + b[1]));
-    TextWindow_SetLineHeight(o, 0x10AD, a);
+    TextWindow_SetLineHeight(o, FILE_mylife_disp_event, a);
     return o;
 }
 
@@ -372,21 +377,21 @@ extern "C" void LifeTalkScreen_BuildStep(void *selfv) {
     Screen_AttachNode(self + 0x2CE0, (void *)(*(s32 *)(self + 0x2B98)));
     Screen_AttachNode(self + 0x2BE0, (void *)((self + 0x2CE0)));
     Pane_SetRoot(self + 0x2BE0, 0);
-    Picture_Load(self + 0x2BE0, 0x10AD, 0x4000011C);
+    Picture_Load(self + 0x2BE0, FILE_mylife_disp_event, 0x4000011C);
     LifePortraitFrameHolder_Set(self + 0x2BC4, LifePortraitFrame_New(self + 0x2CE0, 0, 1));
-    pos = Layout_GetPlace(0x10AD, 0x40000080);
+    pos = Layout_GetPlace(FILE_mylife_disp_event, 0x40000080);
     Pane_SetPosXY(LifePortraitFrameHolder_Get(self + 0x2BC4), pos[0], pos[1]);
     PanelHolder_Set(self + 0x2BB8, Screen_CreatePanel(self + 0x2CE0, 6));
     Pane_SetRoot(PanelHolder_Access(self + 0x2BB8), 0);
-    s16 *p88 = Layout_GetPlace(0x10AD, 0x40000088);
+    s16 *p88 = Layout_GetPlace(FILE_mylife_disp_event, 0x40000088);
     s32 x = p88[0];
     s32 y = p88[1];
-    pos = Layout_GetPlace(0x10AD, 0x40000084);
+    pos = Layout_GetPlace(FILE_mylife_disp_event, 0x40000084);
     x -= pos[0];
     y -= pos[1];
     ((V41AF70 *)PanelHolder_Access(self + 0x2BB8))->v3C(x, y);
     Pane_SetPosXY(PanelHolder_Access(self + 0x2BB8), pos[0], pos[1]);
-    pos = Layout_GetPlace(0x10AD, 0x40000034);
+    pos = Layout_GetPlace(FILE_mylife_disp_event, 0x40000034);
     Pane_SetPosXY(self + 0x2CE0, pos[0], pos[1]);
     BigTextHolder_Set(self + 0x2BBC, BigText_Add((s32)(self + 0x2CE0), 0x80, (u16)lbl_1_rodata_14CE8, 0, 0));
     Pane_SetRoot(BigTextHolder_Get(self + 0x2BBC), 0);

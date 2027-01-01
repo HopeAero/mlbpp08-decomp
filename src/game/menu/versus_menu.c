@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/menu/types.h"
@@ -415,7 +416,7 @@ static s32 s_75AEF4_rowPos[2][2] = {{0x40000248, 0x4000024C}, {0x40000254, 0x400
 s32 lbl_1_data_169250[4] = {3, 2, 1, 0};
 static u16 s_75AEF4_empty[8] = {0x00E9, 0x010A, 0, 0x00E1, 0x0104, 0x0107, 0x0100, 0xFFFF};
 /* Packs this screen loads (0 ends the list). */
-const s32 lbl_1_rodata_4D3E8[3] = { 0xD6, 0xD96, 0 };
+const s32 lbl_1_rodata_4D3E8[3] = { FILE_env_vs, FILE_env_remocon, 0 };
 #pragma cplusplus on
 class Pane758954 {
 public:
@@ -1012,7 +1013,7 @@ extern "C" void VersusMenu_UpdateModeChoice(void *arg0) {
             ((Pane758954 *)self->f3FF0[1])->vf10(0);
             ((Pane758954 *)&self->f4000[1])->vf10(1);
             ListCursor_SetIndex(&self->slot[1], 5);
-            Picture_Load(&self->f4790[1], 0xD6, 0x400020D4);
+            Picture_Load(&self->f4790[1], FILE_env_vs, 0x400020D4);
             ScrollBar_SetPosition((void *)self->f4E10[1], ListCursor_GetFirstRow(&self->slot[1]) + ListCursor_GetVisibleRows(&self->slot[1]) - 1, 1);
             ((Obj757964 *)&self->f4D10[1])->vf10(8, 0.0f, -(56.0f * ListCursor_GetFirstRow(&self->slot[1])) - Pane_GetY(&self->f4E20[1]));
             ((Obj757964 *)&self->f4D10[1])->vf24();
@@ -1032,17 +1033,17 @@ extern "C" void VersusMenu_UpdateModeChoice(void *arg0) {
     if (changed != 0) {
         s16 *pos;
         if (Input_GetControllerType(0) == 0) {
-            pos = Layout_GetPlace(0xD6, s_75AEF4_cursor[self->f2948]);
+            pos = Layout_GetPlace(FILE_env_vs, s_75AEF4_cursor[self->f2948]);
         } else {
-            pos = Layout_GetPlace(0xD6, s_75AEF4_cursorAlt[self->f2948]);
+            pos = Layout_GetPlace(FILE_env_vs, s_75AEF4_cursorAlt[self->f2948]);
         }
         ((void (*)(void *, f32, f32))Pane_SetPosXY)((void *)self->f6734, pos[0], pos[1]);
         ((Pane758954 *)&self->f2E10)->vf10(0);
         if (s_75AEF4_overlay[self->f2948] != 0) {
-            Picture_Load(&self->f2E10, 0xD6, (s32)s_75AEF4_overlay[self->f2948]);
+            Picture_Load(&self->f2E10, FILE_env_vs, (s32)s_75AEF4_overlay[self->f2948]);
             ((Pane758954 *)&self->f2E10)->vf10(1);
         }
-        Picture_Load(&self->f2D10, 0xD6, (s32)s_75AEF4_bg[self->f2948]);
+        Picture_Load(&self->f2D10, FILE_env_vs, (s32)s_75AEF4_bg[self->f2948]);
         HelpBox_SetText((void *)self->f66B0, Text_GetMatchSetupText(s_75AEF4_name0[self->f2948]));
     }
 }
@@ -1224,10 +1225,10 @@ extern "C" void VersusMenu_UpdateSideChoice(void *arg0) {
                 VersusMenu_PlaceCursor(self, i, 1, 1);
                 ((Pane758954 *)&self->f43C0[i])->vf10(1);
                 if (ListCursor_GetIndex(&self->slot[i]) != 5) {
-                    Picture_Load(&self->f4790[i], 0xD6, (s32)((void *)lbl_1_data_1691F0[ListCursor_GetIndex(&self->slot[i])]));
+                    Picture_Load(&self->f4790[i], FILE_env_vs, (s32)((void *)lbl_1_data_1691F0[ListCursor_GetIndex(&self->slot[i])]));
                     ((Pane758954 *)&self->f4790[i])->vf10(1);
                 } else {
-                    Picture_Load(&self->f4790[i], 0xD6, 0x400020D4);
+                    Picture_Load(&self->f4790[i], FILE_env_vs, 0x400020D4);
                 }
             }
             ((Pane758954 *)&self->f3210[i])->vf10(Node_IsVisible(&self->f4990[i]) == 0);
@@ -1307,25 +1308,25 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
     s32 size;
 
     for (s32 i = 0; i < 2; i++) {
-        pos = Layout_GetPlace(214, s_75AEF4_rowPos[i][0]);
+        pos = Layout_GetPlace(FILE_env_vs, s_75AEF4_rowPos[i][0]);
         x[i] = pos[0];
         y[i] = pos[1];
-        height[i] = Layout_GetPlace(214, s_75AEF4_rowPos[i][1])[1] - y[i];
+        height[i] = Layout_GetPlace(FILE_env_vs, s_75AEF4_rowPos[i][1])[1] - y[i];
     }
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpButton(self, 16, 4);
-    Screen_AddTitle(self, 214, 0x40001240);
+    Screen_AddTitle(self, FILE_env_vs, 0x40001240);
     Screen_AttachNode(&self->f2D10, (void *)Screen_GetLayer(self, 1));
     Pane_SetRoot(&self->f2D10, 0);
-    Picture_Load(&self->f2D10, 214, (s32)s_75AEF4_bg[self->f2948]);
+    Picture_Load(&self->f2D10, FILE_env_vs, (s32)s_75AEF4_bg[self->f2948]);
     Screen_AttachNode(&self->f2A70[0], (void *)Screen_GetLayer(self, 12));
     Screen_AttachNode(&self->f2A70[1], (void *)Screen_GetLayer(self, 12));
     Screen_AttachNode(&self->f2A70[2], (void *)Screen_GetLayer(self, 12));
     Screen_AttachNode(&self->f2E10, &self->f2A70[0]);
     Pane_SetRoot(&self->f2E10, 0);
     if (s_75AEF4_overlay[self->f2948] != 0) {
-        Picture_Load(&self->f2E10, 214, (s32)s_75AEF4_overlay[self->f2948]);
+        Picture_Load(&self->f2E10, FILE_env_vs, (s32)s_75AEF4_overlay[self->f2948]);
     }
     ((Pane75AEF4 *)&self->f2E10)->vf10(s_75AEF4_overlay[self->f2948] && (self->f2938 && self->f2948 != 1) != 0);
     self->f66B0 = (s32)HelpBox_New(&self->f2A70[2], 128, 60);
@@ -1338,16 +1339,16 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
     } else {
         HelpBox_SetText((void *)self->f66B0, Text_GetMatchSetupText(s_75AEF4_name10[4]));
     }
-    pos = Layout_GetPlace(214, 0x400001F4);
+    pos = Layout_GetPlace(FILE_env_vs, 0x400001F4);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)((void *)self->f66B0, pos[0], pos[1]);
     for (s32 i = 0; i < self->f2A3C; i++) {
         Screen_AttachNode(&self->f2F10[i], &self->f2A70[1]);
         Pane_SetRoot(&self->f2F10[i], 0);
-        Picture_Load(&self->f2F10[i], 214, (s32)s_75AEF4_tabs[i]);
+        Picture_Load(&self->f2F10[i], FILE_env_vs, (s32)s_75AEF4_tabs[i]);
         if (Input_GetControllerType(0) == 0) {
-            pos = Layout_GetPlace(214, s_75AEF4_tabPos[i]);
+            pos = Layout_GetPlace(FILE_env_vs, s_75AEF4_tabPos[i]);
         } else {
-            pos = Layout_GetPlace(214, s_75AEF4_tabPosAlt[i]);
+            pos = Layout_GetPlace(FILE_env_vs, s_75AEF4_tabPosAlt[i]);
         }
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(&self->f2F10[i], pos[0], pos[1]);
         ((Pane75AEF4 *)&self->f2F10[i])->vf10(0);
@@ -1355,12 +1356,12 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
     for (s32 i = 0; i < 2; i++) {
         self->f3BD0[i] = (s32)SurfBuilder_Create(64);
         for (s32 j = 0; *(void **)&s_75AEF4_header[i][j] != 0; j++) {
-            SurfBuilder_AddFromFile((void *)self->f3BD0[i], 214, s_75AEF4_header[i][j]);
+            SurfBuilder_AddFromFile((void *)self->f3BD0[i], FILE_env_vs, s_75AEF4_header[i][j]);
         }
         if (i == 0) {
-            SurfBuilder_AddFromFileAtPlace((void *)self->f3BD0[i], 0x647, 0x400AF160, 214, 0x400001EC);
+            SurfBuilder_AddFromFileAtPlace((void *)self->f3BD0[i], FILE_env_menu_common, 0x400AF160, FILE_env_vs, 0x400001EC);
         } else {
-            SurfBuilder_AddFromFileAtPlace((void *)self->f3BD0[i], 0x647, 0x400AF1A8, 214, 0x400001F0);
+            SurfBuilder_AddFromFileAtPlace((void *)self->f3BD0[i], FILE_env_menu_common, 0x400AF1A8, FILE_env_vs, 0x400001F0);
         }
         Screen_AttachNode(&self->f3BE0[i], &self->f2A70[i == 0]);
         Pane_SetRoot(&self->f3BE0[i], 0);
@@ -1373,8 +1374,8 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
         for (s32 j = 0; j < 4; j++) {
             Screen_AttachNode(&self->f33D0Side[i][j], &self->f3210[i]);
             Pane_SetRoot(&self->f33D0Side[i][j], 0);
-            Picture_Load(&self->f33D0Side[i][j], 214, (s32)s_75AEF4_cols[j]);
-            pos = Layout_GetPlace(214, s_75AEF4_colPos[i][j]);
+            Picture_Load(&self->f33D0Side[i][j], FILE_env_vs, (s32)s_75AEF4_cols[j]);
+            pos = Layout_GetPlace(FILE_env_vs, s_75AEF4_colPos[i][j]);
             ((void (*)(void *, f32, f32))Pane_SetPosXY)(&self->f33D0Side[i][j], pos[0], pos[1]);
             ((Pane75AEF4 *)&self->f33D0Side[i][j])->vf10(0);
         }
@@ -1382,7 +1383,7 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
     size = lbl_1_rodata_14CE8;
     for (s32 i = 0; i < 2; i++) {
         self->f3DE0[i] = (s32)SurfBuilder_Create(64);
-        SurfBuilder_AddGroupAtPlace((void *)self->f3DE0[i], 214, 0x400023A8, 214, s_75AEF4_frame[i]);
+        SurfBuilder_AddGroupAtPlace((void *)self->f3DE0[i], FILE_env_vs, 0x400023A8, FILE_env_vs, s_75AEF4_frame[i]);
         Screen_AttachNode(&self->f3DF0[i], &self->f2A70[i == 0]);
         Pane_SetRoot(&self->f3DF0[i], 0);
         Picture_SetData(&self->f3DF0[i], SurfBuilder_Build((void *)self->f3DE0[i], 1));
@@ -1395,13 +1396,13 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
         } else {
             ((Pane75AEF4 *)self->f3FF0[i])->vf10(0);
         }
-        pos = Layout_GetPlace(214, 0x40000234);
+        pos = Layout_GetPlace(FILE_env_vs, 0x40000234);
         self->f2A54[i] = pos[0] + x[i];
         self->f2A5C[i] = pos[1] + y[i] + 3.0f * height[i];
         Pane_SetX((void *)self->f3FF0[i], self->f2A54[i] - 0.5f * Label_GetWidth((void *)self->f3FF0[i]));
         Pane_SetY((void *)self->f3FF0[i], self->f2A5C[i] - 0.5f * ((s32 (*)(void *))Label_GetHeight)((void *)self->f3FF0[i]));
         self->f3FF8[i] = (s32)SurfBuilder_Create(64);
-        SurfBuilder_AddGroupAt((void *)self->f3FF8[i], 214, 0x40002460, x[i], (y[i] + 3.0f * height[i]));
+        SurfBuilder_AddGroupAt((void *)self->f3FF8[i], FILE_env_vs, 0x40002460, x[i], (y[i] + 3.0f * height[i]));
         Screen_AttachNode(&self->f4000[i], &self->f3DF0[i]);
         Pane_SetRoot(&self->f4000[i], 0);
         Picture_SetData(&self->f4000[i], SurfBuilder_Build((void *)self->f3FF8[i], 1));
@@ -1409,7 +1410,7 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
             ((Pane75AEF4 *)&self->f4000[i])->vf10(0);
         }
     }
-    rect = Layout_GetArea(214, 0x40000270);
+    rect = Layout_GetArea(FILE_env_vs, 0x40000270);
     for (s32 i = 0; i < 2; i++) {
         Screen_AttachNode(&self->f4990[i], (void *)Screen_GetLayer(self, 13));
         Pane_SetRoot(&self->f4990[i], 0);
@@ -1418,25 +1419,25 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
         Pane_SetTreeRect(&self->f4990[i], Math_SetRect(&bounds, rect[0], rect[1], rect[0] + rect[2], rect[1] + rect[3]));
     }
     for (s32 i = 0; i < 2; i++) {
-        f32 start = Layout_GetPlace(214, s_75AEF4_listPos[i][0])[1];
-        f32 step = Layout_GetPlace(214, s_75AEF4_listPos[i][1])[1] - start;
+        f32 start = Layout_GetPlace(FILE_env_vs, s_75AEF4_listPos[i][0])[1];
+        f32 step = Layout_GetPlace(FILE_env_vs, s_75AEF4_listPos[i][1])[1] - start;
         self->f4E10[i] = (s32)ScrollBar_Add(self, &self->f4990[i], 6, 4, ListCursor_GetIndex(&self->slot[i]), step, 0, 1, 0.125f);
-        pos = Layout_GetPlace(214, s_75AEF4_listPos[i][0]);
+        pos = Layout_GetPlace(FILE_env_vs, s_75AEF4_listPos[i][0]);
         ScrollBar_SetPos((void *)self->f4E10[i], pos[0], pos[1]);
         self->f4E18[i] = (s32)SurfBuilder_Create(64);
         for (s32 j = 0; j <= 5; j++) {
-            SurfBuilder_AddGroupAt((void *)self->f4E18[i], 214, 0x400023A8, x[i], (y[i] + j * height[i]));
+            SurfBuilder_AddGroupAt((void *)self->f4E18[i], FILE_env_vs, 0x400023A8, x[i], (y[i] + j * height[i]));
         }
-        SurfBuilder_AddGroupAt((void *)self->f4E18[i], 214, 0x40002460, x[i], (y[i] + 5.0f * height[i]));
+        SurfBuilder_AddGroupAt((void *)self->f4E18[i], FILE_env_vs, 0x40002460, x[i], (y[i] + 5.0f * height[i]));
         Screen_AttachNode(&self->f4E20[i], &self->f4990[i]);
         Pane_SetRoot(&self->f4E20[i], 0);
         Picture_SetData(&self->f4E20[i], SurfBuilder_Build((void *)self->f4E18[i], 1));
         for (s32 j = 0; j < 5; j++) {
             self->f5A70[i][j] = (s32)SurfBuilder_Create(64);
-            SurfBuilder_AddGroupAt((void *)self->f5A70[i][j], 214, 0x40002564, x[i], (y[i] + j * height[i]));
+            SurfBuilder_AddGroupAt((void *)self->f5A70[i][j], FILE_env_vs, 0x40002564, x[i], (y[i] + j * height[i]));
             Screen_AttachNode(&self->f5AA0Side[i][j], &self->f4E20[i]);
             Pane_SetRoot(&self->f5AA0Side[i][j], 0);
-            Picture_Load(&self->f5AA0Side[i][j], 214, (s32)(SurfBuilder_Build((void *)self->f5A70[i][j], 1)));
+            Picture_Load(&self->f5AA0Side[i][j], FILE_env_vs, (s32)(SurfBuilder_Build((void *)self->f5A70[i][j], 1)));
             if (ProfileRecord_IsUsed(ProfileTable_GetRecord(j)) != 0) {
                 ((Pane75AEF4 *)&self->f5AA0Side[i][j])->vf10(0);
             } else {
@@ -1455,7 +1456,7 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
             } else {
                 ((Pane75AEF4 *)self->f5020[i][j])->vf40(s_75AEF4_empty);
             }
-            pos = Layout_GetPlace(214, 0x40000234);
+            pos = Layout_GetPlace(FILE_env_vs, 0x40000234);
             Pane_SetX((void *)self->f5020[i][j], x[i] + (pos[0] - 0.5f * Label_GetWidth((void *)self->f5020[i][j])));
             Pane_SetY((void *)self->f5020[i][j], j * height[i] + (y[i] + (pos[1] - 0.5f * ((s32 (*)(void *))Label_GetHeight)((void *)self->f5020[i][j]))));
         }
@@ -1469,9 +1470,10 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
     for (s32 i = 0; i < 2; i++) {
         self->f64A0[i] = (s32)SurfBuilder_Create(64);
         for (s32 j = 0; j < 5; j++) {
-            SurfBuilder_AddFromFileAt((void *)self->f64A0[i], 214, 0x4000208C, x[i], (y[i] + j * height[i]));
-            pos = Layout_GetPlace(214, 0x40000238);
-            SurfBuilder_AddFromFileAt((void *)self->f64A0[i], 214, lbl_1_data_1691F0[j], (pos[0] + x[i]), (pos[1] + (y[i] + j * height[i]) - 2.0f));
+            SurfBuilder_AddFromFileAt((void *)self->f64A0[i], FILE_env_vs, 0x4000208C, x[i], (y[i] + j * height[i]));
+            pos = Layout_GetPlace(FILE_env_vs, 0x40000238);
+            SurfBuilder_AddFromFileAt((void *)self->f64A0[i], FILE_env_vs, lbl_1_data_1691F0[j], (pos[0] + x[i]),
+                (pos[1] + (y[i] + j * height[i]) - 2.0f));
         }
         Screen_AttachNode(&self->f64B0[i], &self->f4990[i]);
         Pane_SetRoot(&self->f64B0[i], 0);
@@ -1503,9 +1505,9 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
     CursorFrame_SetSize((void *)self->f6734, 213.0f, 67.0f);
     ((Pane75AEF4 *)self->f6734)->vf10(0);
     if (Input_GetControllerType(0) == 0)
-        pos = Layout_GetPlace(214, s_75AEF4_cursor[self->f2948]);
+        pos = Layout_GetPlace(FILE_env_vs, s_75AEF4_cursor[self->f2948]);
     else
-        pos = Layout_GetPlace(214, s_75AEF4_cursorAlt[self->f2948]);
+        pos = Layout_GetPlace(FILE_env_vs, s_75AEF4_cursorAlt[self->f2948]);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)((void *)self->f6734, pos[0], pos[1]);
     ((VersusMenu *)self)->unk66F4 = 0xd6;
     ((VersusMenu *)self)->unk66F8 = 0x40001dc0;
@@ -1527,7 +1529,7 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
         CursorFrame_SetSize((void *)self->f6738[i], 196.0f, 34.0f);
         CursorFrame_SetOwnPicture((void *)self->f6738[i], self->f66F4);
         ((Pane75AEF4 *)self->f6738[i])->vf10(0);
-        pos = Layout_GetPlace(214, s_75AEF4_sideCursor[i][self->f294C[i]]);
+        pos = Layout_GetPlace(FILE_env_vs, s_75AEF4_sideCursor[i][self->f294C[i]]);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)((void *)self->f6738[i], pos[0], pos[1]);
     }
     for (s32 i = 0; i < 2; i++) {
@@ -1537,7 +1539,7 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
         Screen_AttachNode(&self->f43C0[i], &self->f4200[i]);
         Pane_SetRoot(&self->f43C0[i], 0);
         self->f4580[i] = (s32)SurfBuilder_Create(64);
-        SurfBuilder_AddFromFileAtPlace((void *)self->f4580[i], 214, 0x4000208C, 214, s_75AEF4_frame[i]);
+        SurfBuilder_AddFromFileAtPlace((void *)self->f4580[i], FILE_env_vs, 0x4000208C, FILE_env_vs, s_75AEF4_frame[i]);
         Screen_AttachNode(&self->f4590[i], &self->f43C0[i]);
         Pane_SetRoot(&self->f4590[i], 0);
         Picture_SetData(&self->f4590[i], SurfBuilder_Build((void *)self->f4580[i], 1));
@@ -1548,22 +1550,22 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
         Picture_SetAutoPos(&self->f4790[i], 0);
         Node_SetDrawPass(&self->f4790[i], 8);
         Pane_SetZ(&self->f4790[i], -100.0f);
-        pos = Layout_GetPlace(214, 0x40000238);
+        pos = Layout_GetPlace(FILE_env_vs, 0x40000238);
         Pane_SetX(&self->f4790[i], pos[0] + x[i]);
         Pane_SetY(&self->f4790[i], pos[1] + (y[i] + 3.0f * height[i]));
         if (ListCursor_GetIndex(&self->slot[i]) != 5) {
-            Picture_Load(&self->f4790[i], 214, (s32)((void *)lbl_1_data_1691F0[ListCursor_GetIndex(&self->slot[i])]));
+            Picture_Load(&self->f4790[i], FILE_env_vs, (s32)((void *)lbl_1_data_1691F0[ListCursor_GetIndex(&self->slot[i])]));
         } else {
-            Picture_Load(&self->f4790[i], 214, 0x400020D4);
+            Picture_Load(&self->f4790[i], FILE_env_vs, 0x400020D4);
         }
     }
-    pos = Layout_GetPlace(214, 0x4000023C);
+    pos = Layout_GetPlace(FILE_env_vs, 0x4000023C);
     self->f2A40[0] = pos[0];
     self->f2A48[0] = pos[1];
-    pos = Layout_GetPlace(214, 0x40000244);
+    pos = Layout_GetPlace(FILE_env_vs, 0x40000244);
     self->f2A40[1] = pos[0];
     self->f2A48[1] = pos[1];
-    pos = Layout_GetPlace(214, 0x40000240);
+    pos = Layout_GetPlace(FILE_env_vs, 0x40000240);
     self->f2A50 = pos[1] - self->f2A48[0];
     if (!self->f2938) {
         VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)((u8 *)self + 0x2F10));
@@ -1639,7 +1641,7 @@ extern "C" void VersusMenu_PlaceCursor(void *arg0, s32 side, s32 show, u8 active
             CursorFrame_SetOwnPicture((void *)self->f6738[side], self->f66F4);
             CursorFrame_SetSize((void *)self->f6738[side], 196.0f, 34.0f);
             ((Pane75AEF4 *)self->f6738[side])->vf10(show);
-            pos = Layout_GetPlace(214, lbl_1_data_169220[side][self->f294C[side]]);
+            pos = Layout_GetPlace(FILE_env_vs, lbl_1_data_169220[side][self->f294C[side]]);
             ((void (*)(void *, f32, f32))Pane_SetPosXY)((void *)self->f6738[side], pos[0], pos[1]);
         }
         CursorFrame_SetStill((void *)self->f6738[side], self->f2A30[side]);

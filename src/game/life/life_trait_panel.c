@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x004DD838 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
@@ -380,12 +381,12 @@ extern "C" void LifeTextFrame_Build(void * self_, s32 mode, s32 a, s32 b) {
     self->x158 = Label_Add(self, a, b);
     ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(self->x158), (s32)(0));
     Alpha4DC9B4(self->x158, c4DC9B4[0]);
-    pos = Layout_GetPlace(0x10b7, lbl_1_data_141120[0]);
+    pos = Layout_GetPlace(FILE_mylife_common_text_frame, lbl_1_data_141120[0]);
     Pane_SetPosXY(self->x158, pos[0], pos[1]);
     self->x15c = Label_Add(self, a, b);
     ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(self->x15c), (s32)(0));
     Alpha4DC9B4(self->x15c, c4DC9B4[0]);
-    pos = Layout_GetPlace(0x10b7, lbl_1_data_14112C[0]);
+    pos = Layout_GetPlace(FILE_mylife_common_text_frame, lbl_1_data_14112C[0]);
     Pane_SetPosXY(self->x15c, pos[0] + self->x164, pos[1]);
 }
 #pragma cplusplus reset
@@ -424,7 +425,7 @@ static inline f32 Pos4DCC6C(s32 i, f32 base, f32 step) { return base + step * (f
 
 typedef struct { u8 p0[0x15c]; void *x15c; s32 x160; s16 x164; } S4DCC6C;
 
-#define PLACE4DCC6C(i) { s16 *pos = Layout_GetPlace(0x10b7, lbl_1_data_14112C[i]); s32 y = pos[1]; \
+#define PLACE4DCC6C(i) { s16 *pos = Layout_GetPlace(FILE_mylife_common_text_frame, lbl_1_data_14112C[i]); s32 y = pos[1]; \
     ((void (*)(void *, f32))Pane_SetX)(self->x15c, pos[0] + self->x164); Pane_SetY(self->x15c, y); }
 
 #pragma fp_contract off
@@ -742,11 +743,11 @@ extern "C" void LifeGauge_Build(u8 *arg0, s32 arg1) {
         }
     }
     *(void **)(arg0 + 0x2F0) = p;
-    SurfBuilder_AddGroup(p, 0x1096, lbl_1_data_141218[*(s32 *)(arg0 + 0xDC)]);
+    SurfBuilder_AddGroup(p, FILE_mylife_common_vit_bar, lbl_1_data_141218[*(s32 *)(arg0 + 0xDC)]);
     Picture_SetData(arg0 + 0xF0, SurfBuilder_Build(*(void **)(arg0 + 0x2F0), 1));
     Screen_AttachNode(arg0 + 0x1F0, arg0);
     Pane_SetRoot(arg0 + 0x1F0, 0);
-    Picture_Load(arg0 + 0x1F0, 0x1096, lbl_1_data_141220[*(s32 *)(arg0 + 0xDC)]);
+    Picture_Load(arg0 + 0x1F0, FILE_mylife_common_vit_bar, lbl_1_data_141220[*(s32 *)(arg0 + 0xDC)]);
     *(f32 *)(arg0 + 0xEC) = Pane_GetScaleX(arg0 + 0x1F0);
 }
 #pragma cplusplus reset

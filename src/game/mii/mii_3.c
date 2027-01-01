@@ -1,5 +1,6 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/mii/types.h"
 #include "engine/memory.h"
@@ -337,7 +338,7 @@ s32 MiiSlot_CreateMemory(void *arg0, s32 arg1, s32 arg2) {
     *(s32 *)((char *)arg0 + 0xA0) = arg2;
     *(void **)((char *)arg0 + 0xA4) = Heap_Alloc(gMem2Heap, RFLGetModelBufferSize(arg1, arg2), 0x20);
     *(void **)((char *)arg0 + 0xA8) = Heap_Alloc(gMem2Heap, 0x8000, 0x20);
-    PaletteCopy_Load((char *)arg0 + 0xE8, FileData_LoadPalette(0xD53, 0x400002A0));
+    PaletteCopy_Load((char *)arg0 + 0xE8, FileData_LoadPalette(FILE_PWM_mii, 0x400002A0));
     return 1;
 }
 #pragma scheduling off

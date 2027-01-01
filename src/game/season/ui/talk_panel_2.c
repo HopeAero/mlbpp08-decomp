@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/sound/sound.h"
@@ -443,7 +444,7 @@ void EventPanel_Build(void *arg0) {
     TalkPanel_Build(arg0);
     t = lbl_1_data_153A20[InsertPanel_GetPlace(arg0)];
     if (t != 0) {
-        SeasonLayout_GetPicturePosition(v, 0x10EC, t);
+        SeasonLayout_GetPicturePosition(v, FILE_season_event_common, t);
         Pane_SetPos(TalkPanel_GetOuterNode(arg0), v);
     } else {
         Pane_SetPosXY(TalkPanel_GetOuterNode(arg0), 0.0f, 0.0f);
@@ -451,7 +452,7 @@ void EventPanel_Build(void *arg0) {
     ((void (*)(void *, s32))TalkPanel_ShowBack)(arg0, 1);
 }
 
-__declspec(section ".rodata") static Vec2_5EFA78 lbl_1_rodata_3DDB8 = { 0x10EC, 0 };
+__declspec(section ".rodata") static Vec2_5EFA78 lbl_1_rodata_3DDB8 = { FILE_season_event_common, 0 };
 void EventPanel_LoadFiles(void *arg0, void *arg1) {
     Vec2_5EFA78 tmp = lbl_1_rodata_3DDB8;
     InsertPanel_LoadFiles(arg0, &tmp);

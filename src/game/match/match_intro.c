@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/types.h"
@@ -1081,7 +1082,7 @@ extern "C" void MatchIntro_DestroyParts(void *self) {
 /* Asks for the files of the opening scene. */
 void MatchIntro_RequestFiles(u8 *arg0) {
     FieldScene_RequestFiles(arg0);
-    FileList_AddFile(*(void **)(arg0 + 0x1A04), 0xB82);
+    FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_gamestartdemo);
     FileList_SetLoading(*(void **)(arg0 + 0x1A04), 1);
     MatchTitle_RequestFiles();
 }
@@ -1212,7 +1213,7 @@ extern "C" void MatchIntro_Build(void *arg0) {
     if (p != 0) p = ModelNode_Init(p);
     self->prop = (Model_320978 *)p;
     ((void (*)(void *, void *))Screen_AttachNode)(p, self->res4C);
-    SceneObject_SetShape(self->prop, 0xC, 0x40000020);
+    SceneObject_SetShape(self->prop, FILE_model_game, 0x40000020);
     self->prop->show(0);
     state = (Model_320978 *)RenderState_Create();
     RenderState_SetLighting(state, 0);
@@ -1223,7 +1224,7 @@ extern "C" void MatchIntro_Build(void *arg0) {
     if (p != 0) p = ModelNode_Init(p);
     self->propShadow = (Model_320978 *)p;
     ((void (*)(void *, void *))Screen_AttachNode)(p, self->res44);
-    SceneObject_SetShape(self->propShadow, 0xC, 0x40003400);
+    SceneObject_SetShape(self->propShadow, FILE_model_game, 0x40003400);
     self->propShadow->pos[1] = 0.05f;
     self->propShadow->height = 0.0f;
     Node3D_SetChanged(self->propShadow, 1);
@@ -1235,7 +1236,7 @@ extern "C" void MatchIntro_Build(void *arg0) {
     p = Memory_New(0x80);
     if (p != 0) p = RecordedModel_Create(p);
     self->effect = p;
-    RecordedModel_Load(p, 0xC, 0x400128A0, 0xB82, 0x400338F4, 1);
+    RecordedModel_Load(p, FILE_model_game, 0x400128A0, FILE_gamestartdemo, 0x400338F4, 1);
     RecordedModel_AttachTo(self->effect, self->res48);
     RecordedModel_SetVisible(self->effect, 0);
     MatchIntro_PlaceMen(self);
@@ -1635,10 +1636,10 @@ extern "C" void MatchIntro_ShowFielder(void *arg0) {
         self->prop->show(1);
         self->propShadow->show(1);
     }
-    SceneMan_StartClip(self->players[self->order], 0xB82, self->shot.motion, 0);
+    SceneMan_StartClip(self->players[self->order], FILE_gamestartdemo, self->shot.motion, 0);
     fn_1_319FE8((u8 *)fn_1_2AA894(self->players[self->order]), lefty);
     if (self->shot.camera == 7) {
-        SceneMan_StartClip(self->players[4], 0xB82, 0x400095E4, 0);
+        SceneMan_StartClip(self->players[4], FILE_gamestartdemo, 0x400095E4, 0);
         SceneMan_SetVisible(self->players[4], 1);
         SceneMan_SetVisible(self->players[5], 1);
     }
@@ -1852,14 +1853,14 @@ extern "C" void MatchIntro_UpdateWarmUp(u8 *arg0) {
             SceneMan_StartClip(self->players[self->order], PitchingForm_GetFile(data), PitchingForm_GetMotion(data, 1), 0);
             self->poseStep = 1;
         } else if (self->poseStep == 2) {
-            motions = (s32 *)FileData_GetAddress(0xB82, 0x40033D4C);
+            motions = (s32 *)FileData_GetAddress(FILE_gamestartdemo, 0x40033D4C);
             hold = PitchingForm_GetWarmUpFinishClip(PitchingForm_GetNumber(MotionFiles_GetPitchingForm(MotionFiles_Get(), 0)));
-            SceneMan_StartClip(self->players[self->order], 0xB82, motions[hold], 0);
+            SceneMan_StartClip(self->players[self->order], FILE_gamestartdemo, motions[hold], 0);
             self->poseStep = 3;
         } else if (self->poseStep == 3) {
-            motions = (s32 *)FileData_GetAddress(0xB82, 0x40033D5C);
+            motions = (s32 *)FileData_GetAddress(FILE_gamestartdemo, 0x40033D5C);
             hold = PitchingForm_GetWarmUpReturnClip(PitchingForm_GetNumber(MotionFiles_GetPitchingForm(MotionFiles_Get(), 0)));
-            SceneMan_StartClip(self->players[self->order], 0xB82, motions[hold], 0);
+            SceneMan_StartClip(self->players[self->order], FILE_gamestartdemo, motions[hold], 0);
             self->poseStep = 4;
         } else if (self->poseStep == 4) {
             data = MotionFiles_GetPitchingForm(MotionFiles_Get(), 0);
@@ -1959,8 +1960,8 @@ void MatchIntro_PickShot(u8 *arg0, s32 arg1) {
     S322D3C *table;
 
     if (arg0[0x1B78] != 0) {
-        s32 *order = (s32 *)FileData_GetAddress(0xB82, 0x40033D80);
-        table = (S322D3C *)FileData_GetAddress(0xB82, 0x40033B80);
+        s32 *order = (s32 *)FileData_GetAddress(FILE_gamestartdemo, 0x40033D80);
+        table = (S322D3C *)FileData_GetAddress(FILE_gamestartdemo, 0x40033B80);
         MatchIntro_CopyShot((S322D3C *)(arg0 + 0x1B60), &table[order[arg1 - 1]]);
     } else {
         count = 2;
@@ -2001,7 +2002,7 @@ void MatchIntro_PickShot(u8 *arg0, s32 arg1) {
         if (variant != 0 && (arg1 == 2 || arg1 == 3) && (u32)Random_GetBelow_8005F600(100) < 0x50) {
             variant = 0;
         }
-        table = (S322D3C *)FileData_GetAddress(0xB82, 0x40033B80);
+        table = (S322D3C *)FileData_GetAddress(FILE_gamestartdemo, 0x40033B80);
         if (*(u32 *)(arg0 + 0x1B60) == *(u32 *)&table[base + variant]) {
             variant++;
             if (variant >= count) {

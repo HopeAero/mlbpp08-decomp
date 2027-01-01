@@ -1,5 +1,6 @@
 /* Functions from 0x005C9C80 to 0x005CC69C of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -323,17 +324,17 @@ extern "C" void BracketSegment_PlaceFirst(u8 *arg0, s32 arg1, s32 arg2) {
     f32 c[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     f32 d[4] __attribute__((aligned(16)));
-    SeasonLayout_GetPicturePosition(a, 0x714, lbl_1_data_150560[0]);
+    SeasonLayout_GetPicturePosition(a, FILE_season_playoff, lbl_1_data_150560[0]);
     *(f32 *)(arg0 + 0xF0) = a[0];
     *(f32 *)(arg0 + 0xF4) = a[1];
     *(f32 *)(arg0 + 0xF8) = a[2];
     *(f32 *)(arg0 + 0xFC) = a[3];
-    SeasonLayout_GetPicturePosition(b, 0x714, lbl_1_data_150560[arg1]);
+    SeasonLayout_GetPicturePosition(b, FILE_season_playoff, lbl_1_data_150560[arg1]);
     Vec_Subtract(c, b, arg0 + 0xF0);
     Pane_SetPos(*(void **)(arg0 + 0x100), c);
-    *(f32 *)(arg0 + 0x114) = SeasonLayout_GetMarkerHeight(0x714, lbl_1_data_150528[0], lbl_1_data_150528[1]);
+    *(f32 *)(arg0 + 0x114) = SeasonLayout_GetMarkerHeight(FILE_season_playoff, lbl_1_data_150528[0], lbl_1_data_150528[1]);
     *(f32 *)(arg0 + 0x11C) = *(f32 *)(arg0 + 0x114) / *(f32 *)(arg0 + 0x120);
-    SeasonLayout_GetPicturePosition(d, 0x714, lbl_1_data_150590[arg2]);
+    SeasonLayout_GetPicturePosition(d, FILE_season_playoff, lbl_1_data_150590[arg2]);
     Pane_SetPos(*(void **)(arg0 + 0x108), d);
     if ((u32)(arg1 - 2) <= 1) {
         BracketPiece_SetFlipY(*(void **)(arg0 + 0x108), 1);
@@ -352,7 +353,7 @@ extern "C" void BracketSegment_Place(u8 *arg0, s32 arg1, s32 arg2) {
         ends = lbl_1_data_150540;
         pos = lbl_1_data_150598;
         f32 v[4] __attribute__((aligned(16)));
-        SeasonLayout_GetPicturePosition(v, 0x714, lbl_1_data_150570[0]);
+        SeasonLayout_GetPicturePosition(v, FILE_season_playoff, lbl_1_data_150570[0]);
         *(f32 *)(arg0 + 0xF0) = v[0];
         *(f32 *)(arg0 + 0xF4) = v[1];
         *(f32 *)(arg0 + 0xF8) = v[2];
@@ -361,7 +362,7 @@ extern "C" void BracketSegment_Place(u8 *arg0, s32 arg1, s32 arg2) {
         ends = lbl_1_data_150558;
         pos = lbl_1_data_1505A0;
         f32 v[4] __attribute__((aligned(16)));
-        SeasonLayout_GetPicturePosition(v, 0x714, lbl_1_data_150570[4]);
+        SeasonLayout_GetPicturePosition(v, FILE_season_playoff, lbl_1_data_150570[4]);
         *(f32 *)(arg0 + 0xF0) = v[0];
         *(f32 *)(arg0 + 0xF4) = v[1];
         *(f32 *)(arg0 + 0xF8) = v[2];
@@ -369,28 +370,28 @@ extern "C" void BracketSegment_Place(u8 *arg0, s32 arg1, s32 arg2) {
     }
     f32 c[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
-    SeasonLayout_GetPicturePosition(b, 0x714, lbl_1_data_150570[arg1]);
+    SeasonLayout_GetPicturePosition(b, FILE_season_playoff, lbl_1_data_150570[arg1]);
     Vec_Subtract(c, b, arg0 + 0xF0);
     Pane_SetPos(*(void **)(arg0 + 0x100), c);
-    *(f32 *)(arg0 + 0x110) = SeasonLayout_GetMarkerWidth(0x714, ends[0][0], ends[0][1]);
-    *(f32 *)(arg0 + 0x114) = SeasonLayout_GetMarkerHeight(0x714, ends[1][0], ends[1][1]);
+    *(f32 *)(arg0 + 0x110) = SeasonLayout_GetMarkerWidth(FILE_season_playoff, ends[0][0], ends[0][1]);
+    *(f32 *)(arg0 + 0x114) = SeasonLayout_GetMarkerHeight(FILE_season_playoff, ends[1][0], ends[1][1]);
     *(f32 *)(arg0 + 0x118) = *(f32 *)(arg0 + 0x110) / *(f32 *)(arg0 + 0x120);
     *(f32 *)(arg0 + 0x11C) = *(f32 *)(arg0 + 0x114) / *(f32 *)(arg0 + 0x120);
     p = arg0;
     for (i = 0; i < 2; i++) {
         f32 v[4] __attribute__((aligned(16)));
-        SeasonLayout_GetPicturePosition(v, 0x714, **ends);
+        SeasonLayout_GetPicturePosition(v, FILE_season_playoff, **ends);
         Pane_SetPos(*(void **)(p + 0x104), v);
         ends++;
         p += 4;
     }
     if (arg2 == 1) {
         f32 v[4] __attribute__((aligned(16)));
-        SeasonLayout_GetPicturePosition(v, 0x714, pos[arg2]);
+        SeasonLayout_GetPicturePosition(v, FILE_season_playoff, pos[arg2]);
         Pane_SetPos(*(void **)(arg0 + 0x104), v);
     } else if (arg2 == 0) {
         f32 v[4] __attribute__((aligned(16)));
-        SeasonLayout_GetPicturePosition(v, 0x714, pos[arg2]);
+        SeasonLayout_GetPicturePosition(v, FILE_season_playoff, pos[arg2]);
         Pane_SetPos(*(void **)(arg0 + 0x104), v);
         BracketPiece_SetFlipX(*(void **)(arg0 + 0x104), 1);
     }

@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "game/screen.h"
@@ -1032,63 +1033,63 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
     }
     if (self->lineCount == 1) {
         ((Screen_A73FC *)self->lines[0])->vf40(self->battingText);
-        pos = Layout_GetPlace(0x64A, 0x400079E4);
+        pos = Layout_GetPlace(FILE_herodemo, 0x400079E4);
         Pane_SetPosXY(self->lines[0], pos[0], pos[1]);
         ((Screen_A73FC *)self->lines[0])->vf10(1);
-        pos = Layout_GetPlace(0x64A, 0x400079E0);
+        pos = Layout_GetPlace(FILE_herodemo, 0x400079E0);
         Pane_SetPosXY(self->names[0], pos[0], pos[1]);
         ((Screen_A73FC *)self->names[0])->vf10(1);
         ((Screen_A73FC *)self->lines[1])->vf10(0);
         ((Screen_A73FC *)self->names[1])->vf10(0);
     } else if (self->lineCount == 2) {
         ((Screen_A73FC *)self->lines[0])->vf40(self->battingText);
-        pos = Layout_GetPlace(0x64A, 0x400079F8);
+        pos = Layout_GetPlace(FILE_herodemo, 0x400079F8);
         Pane_SetPosXY(self->lines[0], pos[0], pos[1]);
         ((Screen_A73FC *)self->lines[0])->vf10(1);
-        pos = Layout_GetPlace(0x64A, 0x400079F0);
+        pos = Layout_GetPlace(FILE_herodemo, 0x400079F0);
         Pane_SetPosXY(self->names[0], pos[0], pos[1]);
         ((Screen_A73FC *)self->names[0])->vf10(1);
         ((Screen_A73FC *)self->lines[1])->vf40(self->pitchingText);
-        pos = Layout_GetPlace(0x64A, 0x400079FC);
+        pos = Layout_GetPlace(FILE_herodemo, 0x400079FC);
         Pane_SetPosXY(self->lines[1], pos[0], pos[1]);
         ((Screen_A73FC *)self->lines[1])->vf10(1);
-        pos = Layout_GetPlace(0x64A, 0x400079F4);
+        pos = Layout_GetPlace(FILE_herodemo, 0x400079F4);
         Pane_SetPosXY(self->names[1], pos[0], pos[1]);
         ((Screen_A73FC *)self->names[1])->vf10(1);
     }
 
     if (self->lineCount == 2) {
         ((Screen_A73FC *)self->window)->vf3C(490.0f, 151.0f);
-        pos = Layout_GetPlace(0x64A, 0x40007A00);
+        pos = Layout_GetPlace(FILE_herodemo, 0x40007A00);
         Pane_SetPosXY(self->window, pos[0], pos[1]);
-        SurfBuilder_AddGroup(self->images, 0x64A, 0x400081D8);
-        SurfBuilder_AddGroup(self->images, 0x64A, 0x400084A4);
-        SurfBuilder_AddGroup(self->images, 0x64A, 0x40007EA0);
+        SurfBuilder_AddGroup(self->images, FILE_herodemo, 0x400081D8);
+        SurfBuilder_AddGroup(self->images, FILE_herodemo, 0x400084A4);
+        SurfBuilder_AddGroup(self->images, FILE_herodemo, 0x40007EA0);
         if (Match_IsLifeMode() == 0 && Match_IsSuccessMode() == 0) {
-            SurfBuilder_AddGroup(self->images, 0x64A, 0x40007F0C);
+            SurfBuilder_AddGroup(self->images, FILE_herodemo, 0x40007F0C);
             if (Input_GetControllerType(0) == 2) {
-                SurfBuilder_AddFromFileAtPlace(self->images, 0x1F, 0x400A8E3C, 0x64A, 0x40007A04);
+                SurfBuilder_AddFromFileAtPlace(self->images, FILE_env_common, 0x400A8E3C, FILE_herodemo, 0x40007A04);
             } else if (Input_GetControllerType(0) == 3) {
-                SurfBuilder_AddFromFileAtPlace(self->images, 0x1F, 0x400A8310, 0x64A, 0x40007A04);
+                SurfBuilder_AddFromFileAtPlace(self->images, FILE_env_common, 0x400A8310, FILE_herodemo, 0x40007A04);
             } else {
-                SurfBuilder_AddFromFileAtPlace(self->images, 0x1F, 0x400A89BC, 0x64A, 0x40007A04);
+                SurfBuilder_AddFromFileAtPlace(self->images, FILE_env_common, 0x400A89BC, FILE_herodemo, 0x40007A04);
             }
         }
         Picture_SetData(self->picture, SurfBuilder_Build(self->images, 1));
     } else {
         ((Screen_A73FC *)self->window)->vf3C(490.0f, 115.0f);
-        pos = Layout_GetPlace(0x64A, 0x400079E8);
+        pos = Layout_GetPlace(FILE_herodemo, 0x400079E8);
         Pane_SetPosXY(self->window, pos[0], pos[1]);
-        SurfBuilder_AddGroup(self->images, 0x64A, 0x40007DE8);
-        SurfBuilder_AddGroup(self->images, 0x64A, 0x40007AB0);
+        SurfBuilder_AddGroup(self->images, FILE_herodemo, 0x40007DE8);
+        SurfBuilder_AddGroup(self->images, FILE_herodemo, 0x40007AB0);
         if (Match_IsLifeMode() == 0 && Match_IsSuccessMode() == 0) {
-            SurfBuilder_AddGroup(self->images, 0x64A, 0x40007B1C);
+            SurfBuilder_AddGroup(self->images, FILE_herodemo, 0x40007B1C);
             if (Input_GetControllerType(0) == 2) {
-                SurfBuilder_AddFromFileAtPlace(self->images, 0x1F, 0x400A8E3C, 0x64A, 0x400079EC);
+                SurfBuilder_AddFromFileAtPlace(self->images, FILE_env_common, 0x400A8E3C, FILE_herodemo, 0x400079EC);
             } else if (Input_GetControllerType(0) == 3) {
-                SurfBuilder_AddFromFileAtPlace(self->images, 0x1F, 0x400A8310, 0x64A, 0x400079EC);
+                SurfBuilder_AddFromFileAtPlace(self->images, FILE_env_common, 0x400A8310, FILE_herodemo, 0x400079EC);
             } else {
-                SurfBuilder_AddFromFileAtPlace(self->images, 0x1F, 0x400A89BC, 0x64A, 0x400079EC);
+                SurfBuilder_AddFromFileAtPlace(self->images, FILE_env_common, 0x400A89BC, FILE_herodemo, 0x400079EC);
             }
         }
         Picture_SetData(self->picture, SurfBuilder_Build(self->images, 1));

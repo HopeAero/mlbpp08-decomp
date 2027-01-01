@@ -1,5 +1,6 @@
 /* Functions from 0x004231D8 to 0x00425B6C of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -697,10 +698,10 @@ void LifeFamilyNameMenu_SetListName(u8 *arg0, s32 arg1);
 void *LifeFamilyNameList_Destroy(u8 *arg0, int arg1);
 void *LifeFamilyNameMenu_Create(void *arg0);
 
-s32 lbl_1_data_135138 = 0xFAB;
-static s32 d1 = 0x103C;
+s32 lbl_1_data_135138 = FILE_mylife_opening_family;
+static s32 d1 = FILE_mylife_opening_family_name;
 static s32 d2 = 0x456;
-s32 lbl_1_data_135144[7] = { 0x1F, 0x203, 0x36B, 0, 0, 0, 0 };
+s32 lbl_1_data_135144[7] = { FILE_env_common, FILE_env_keyboard, FILE_env_nameentry, 0, 0, 0, 0 };
 s32 lbl_1_data_135160 = 0x40000448;
 static s32 q1 = 0x40000304;
 static s32 p30[2] = { 0x40000080, 0x40000084 };
@@ -1008,11 +1009,11 @@ void LifeFamilyNameMenu_BuildSideButtons(void * arg0_) {
     f32 y;
     f32 off;
     *(void **)(self + 0x2C34) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x2C34), 0x36B, 0x40000ED0);
+    SurfBuilder_AddGroup(*(void **)(self + 0x2C34), FILE_env_nameentry, 0x40000ED0);
     h = SurfBuilder_Build(*(void **)(self + 0x2C34), 1);
     off = 23.0f;
     for (i = 0; i < 3; i++) {
-        p = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xB), 0x36B, ids.v[i], 0);
+        p = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xB), FILE_env_nameentry, ids.v[i], 0);
         y = Pane_GetY(p) - off;
         Pane_SetPosXY(p, Pane_GetX(p), y);
         ((V4245F0 *)(self + 0x2BD4))->v10(p);
@@ -1083,9 +1084,9 @@ extern "C" void LifeFamilyNameMenu_BuildNameList(void *self) {
     Math_ClearVec4(origin);
     Math_ClearVec4(right);
     Math_ClearVec4(below);
-    Layout_LoadPoint(origin, 0x36B, 0x400000EC);
-    Layout_LoadPoint(right, 0x36B, 0x400000F0);
-    Layout_LoadPoint(below, 0x36B, 0x400000F8);
+    Layout_LoadPoint(origin, FILE_env_nameentry, 0x400000EC);
+    Layout_LoadPoint(right, FILE_env_nameentry, 0x400000F0);
+    Layout_LoadPoint(below, FILE_env_nameentry, 0x400000F8);
     dx = right[0] - origin[0];
     dy = below[1] - origin[1];
 
@@ -1096,7 +1097,7 @@ extern "C" void LifeFamilyNameMenu_BuildNameList(void *self) {
 
     *(void **)(arg0 + 0x2E44) = SurfBuilder_Create(0x40);
     for (s32 i = 0; i < 15; i++) {
-        SurfBuilder_AddGroupAt(*(void **)(arg0 + 0x2E44), 0x36B, 0x4000108C, (s16)(origin[0] + dx * (f32)(i % 3)),
+        SurfBuilder_AddGroupAt(*(void **)(arg0 + 0x2E44), FILE_env_nameentry, 0x4000108C, (s16)(origin[0] + dx * (f32)(i % 3)),
                     (s16)(origin[1] + dy * (f32)(i / 3)));
     }
     Screen_AttachNode(arg0 + 0x2E50, list);
@@ -1132,8 +1133,8 @@ extern "C" void LifeFamilyNameMenu_BuildNameList(void *self) {
 
     Math_ClearVec4(barTop);
     Math_ClearVec4(barEnd);
-    Layout_LoadPoint(barTop, 0x203, 0x400001B8);
-    Layout_LoadPoint(barEnd, 0x203, 0x400001BC);
+    Layout_LoadPoint(barTop, FILE_env_keyboard, 0x400001B8);
+    Layout_LoadPoint(barEnd, FILE_env_keyboard, 0x400001BC);
     void *bar = ScrollBar_Add(arg0, list, *(s16 *)(arg0 + 0x2F5C) * 5, 5, 4, (s32)(barEnd[1] - barTop[1]), 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(bar), 0);
     ScrollBar_SetPos(bar, barTop[0], barTop[1]);

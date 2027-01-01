@@ -1,5 +1,6 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
@@ -201,7 +202,7 @@ static inline void fn_1_6E4C74_Set(u8 *arg0) {
 static inline void fn_1_6E4C74_Show(u8 *arg0) {
     s32 i;
     for (i = 1; i <= 5; i++) {
-        Picture_Load(arg0 + 0x4910 + i * 0x100, 0x946, lbl_1_data_1646C0[i][*(s32 *)(arg0 + 0x293C + i * 4)]);
+        Picture_Load(arg0 + 0x4910 + i * 0x100, FILE_env_soundsetting, lbl_1_data_1646C0[i][*(s32 *)(arg0 + 0x293C + i * 4)]);
     }
 }
 
@@ -818,8 +819,8 @@ extern "C" void Crowd_AddPiece(O6E611C *self, void *a1, s32 type) {
         if (found) {
             s->tag = 0x4D415443;
             s->size = 0x10;
-            s->a = FileData_LoadTexture(0x12, 0x4000C720);
-            s->b = FileData_LoadPalette(0x12, lbl_1_data_164AD8[self->x4c]);
+            s->a = FileData_LoadTexture(FILE_stadium_common, 0x4000C720);
+            s->b = FileData_LoadPalette(FILE_stadium_common, lbl_1_data_164AD8[self->x4c]);
             TextureReplace_SetSource(s, &s->tag);
             s->flag = 1;
             TextureSet_AddHook(obj, s);
@@ -844,8 +845,8 @@ extern "C" void Crowd_AddPiece(O6E611C *self, void *a1, s32 type) {
         if (found2) {
             s->tag = 0x4D415443;
             s->size = 0x10;
-            s->a = FileData_LoadTexture(0x12, 0x4000C720);
-            s->b = FileData_LoadPalette(0x12, 0x40001F80);
+            s->a = FileData_LoadTexture(FILE_stadium_common, 0x4000C720);
+            s->b = FileData_LoadPalette(FILE_stadium_common, 0x40001F80);
             TextureReplace_SetSource(s, &s->tag);
             s->flag = 1;
             TextureSet_AddHook(obj, s);
@@ -888,7 +889,7 @@ void Crowd_Update(void * arg0) {
                         e->frame = 0;
                     }
                     if (e->used != 0) {
-                        e->tex = FileData_LoadTexture(0x12, lbl_1_data_164AB8[item->kind][e->frame % 4]);
+                        e->tex = FileData_LoadTexture(FILE_stadium_common, lbl_1_data_164AB8[item->kind][e->frame % 4]);
                         TextureReplace_SetSource(e, e->spr);
                     }
                 }

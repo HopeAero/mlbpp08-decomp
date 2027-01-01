@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/ui/types.h"
 #include "game/screen.h"
@@ -818,7 +819,7 @@ extern "C" void MessageWindow_Build(S10853C *self)
     MessageWindow_BuildContent((u8 *)self);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self, Layout_GetWidth() / 2, Layout_GetHeight() / 2);
     if (self->b460) {
-        Tx10853C *t = (Tx10853C *)Picture_ResolveData(0x1f, 0x40092b14);
+        Tx10853C *t = (Tx10853C *)Picture_ResolveData(FILE_env_common, 0x40092b14);
         for (i = 0, off = 0; i < 2; i++, off += 0x100) {
             ((void (*)(void *, void *))Screen_AttachNode)((It10853C *)((u8 *)self + off + 0x250), self->xe4);
             ((It10853C *)((u8 *)self + off + 0x250))->v10(0);

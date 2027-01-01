@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "game/screen.h"
@@ -257,19 +258,20 @@ extern "C" void BattingPracticePanel_Build(void *arg0) {
     s32 i;
     self->images = SurfBuilder_Create(0x40);
     if (!SuccessMatch_IsChallenge()) {
-        SurfBuilder_AddGroupAtPlace(self->images, 0x1c7, 0x40001288, 0x1c7, 0x400000fc);
-        if (Match_IsSuccessMode() && SuccessMatch_IsBattingPractice()) SurfBuilder_AddFromFile(self->images, 0x1c7, 0x400013c8);
-        else SurfBuilder_AddFromFile(self->images, 0x1c7, 0x400012c4);
-        SurfBuilder_AddFromFile(self->images, 0x1c7, 0x4000130c);
-        SurfBuilder_AddFromFile(self->images, 0x1c7, 0x40001354);
+        SurfBuilder_AddGroupAtPlace(self->images, FILE_env_camp_batting, 0x40001288, FILE_env_camp_batting, 0x400000fc);
+        if (Match_IsSuccessMode() && SuccessMatch_IsBattingPractice()) SurfBuilder_AddFromFile(self->images,
+            FILE_env_camp_batting, 0x400013c8);
+        else SurfBuilder_AddFromFile(self->images, FILE_env_camp_batting, 0x400012c4);
+        SurfBuilder_AddFromFile(self->images, FILE_env_camp_batting, 0x4000130c);
+        SurfBuilder_AddFromFile(self->images, FILE_env_camp_batting, 0x40001354);
     }
     if (!SuccessMatch_IsChallenge() && !SuccessMatch_IsTraining()) {
-        SurfBuilder_AddGroupAtPlace(self->images, 0x1c7, 0x40000fbc, 0x1c7, 0x40000118);
-        SurfBuilder_AddGroupAtPlace(self->images, 0x1c7, 0x400016c4, 0x1c7, 0x40000108);
-        SurfBuilder_AddFromFile(self->images, 0x1c7, 0x40001700);
-        SurfBuilder_AddFromFile(self->images, 0x1c7, 0x40001aa4);
-        SurfBuilder_AddFromFile(self->images, 0x1c7, 0x40001b10);
-        SurfBuilder_AddFromFile(self->images, 0x1c7, 0x40001b7c);
+        SurfBuilder_AddGroupAtPlace(self->images, FILE_env_camp_batting, 0x40000fbc, FILE_env_camp_batting, 0x40000118);
+        SurfBuilder_AddGroupAtPlace(self->images, FILE_env_camp_batting, 0x400016c4, FILE_env_camp_batting, 0x40000108);
+        SurfBuilder_AddFromFile(self->images, FILE_env_camp_batting, 0x40001700);
+        SurfBuilder_AddFromFile(self->images, FILE_env_camp_batting, 0x40001aa4);
+        SurfBuilder_AddFromFile(self->images, FILE_env_camp_batting, 0x40001b10);
+        SurfBuilder_AddFromFile(self->images, FILE_env_camp_batting, 0x40001b7c);
     }
     Screen_AttachNode(&self->base, (void *)self->parent);
     Picture_SetAutoPos(&self->base, 0);
@@ -278,7 +280,7 @@ extern "C" void BattingPracticePanel_Build(void *arg0) {
     self->speed = (Sprite922DC *)NumberText_Create(self->parent, 2, 3);
     NumberText_SetAlign(self->speed, 1);
     NumberText_SetColor(self->speed, 3);
-    pos = Layout_GetPlace(0x1c7, 0x40000110);
+    pos = Layout_GetPlace(FILE_env_camp_batting, 0x40000110);
     Pane_SetPosXY(self->speed, (f32)pos[0], (f32)pos[1]);
     for (i = 0; i < 3; i++) {
         self->label[i] = (Sprite922DC *)NumberText_Create(self->parent, 7, 2);
@@ -288,13 +290,13 @@ extern "C" void BattingPracticePanel_Build(void *arg0) {
         NumberText_SetAlign(self->label[i], 1);
         if (SuccessMatch_IsChallenge()) self->label[i]->f10(0);
     }
-    pos = Layout_GetPlace(0x1c7, 0x400000f0);
+    pos = Layout_GetPlace(FILE_env_camp_batting, 0x400000f0);
     Pane_SetPosXY(self->label[0], (f32)pos[0], (f32)pos[1]);
-    pos = Layout_GetPlace(0x1c7, 0x400000f4);
+    pos = Layout_GetPlace(FILE_env_camp_batting, 0x400000f4);
     Pane_SetPosXY(self->label[1], (f32)pos[0], (f32)pos[1]);
-    pos = Layout_GetPlace(0x1c7, 0x400000f8);
+    pos = Layout_GetPlace(FILE_env_camp_batting, 0x400000f8);
     Pane_SetPosXY(self->label[2], (f32)pos[0], (f32)pos[1]);
-    self->prm.pack = 0x1c7;
+    self->prm.pack = FILE_env_camp_batting;
     self->prm.a = 0;
     self->prm.b = 0xa6;
     self->prm.digitW = 0xa;
@@ -307,23 +309,23 @@ extern "C" void BattingPracticePanel_Build(void *arg0) {
     self->counter = (Sprite922DC *)NumberText_CreateWithStyle(self->parent, &self->prm, 5);
     NumberText_SetAlign(self->counter, 1);
     fn_1_92918((u8 *)self->counter, 1);
-    pos = Layout_GetPlace(0x1c7, 0x4000010c);
+    pos = Layout_GetPlace(FILE_env_camp_batting, 0x4000010c);
     Pane_SetPosXY(self->counter, (f32)pos[0], (f32)pos[1]);
     if (SuccessMatch_IsChallenge() || SuccessMatch_IsTraining()) self->counter->f10(0);
     Screen_AttachNode(&self->gauge, (void *)self->parent);
     Picture_SetAutoPos(&self->gauge, 0);
-    Picture_Load(&self->gauge, 0x1c7, 0x40001a38);
-    pos = Layout_GetPlace(0x1c7, 0x40000114);
+    Picture_Load(&self->gauge, FILE_env_camp_batting, 0x40001a38);
+    pos = Layout_GetPlace(FILE_env_camp_batting, 0x40000114);
     Pane_SetPosXY(&self->gauge, (f32)pos[0], (f32)pos[1]);
     if (SuccessMatch_IsChallenge() || SuccessMatch_IsTraining()) self->gauge.f10(0);
     Screen_AttachNode(&self->mark, (void *)self->parent);
     Picture_SetAutoPos(&self->mark, 0);
-    pos = Layout_GetPlace(0x1c7, 0x40000100);
+    pos = Layout_GetPlace(FILE_env_camp_batting, 0x40000100);
     Pane_SetPosXY(&self->mark, (f32)pos[0], (f32)pos[1]);
     if (SuccessMatch_IsChallenge() || SuccessMatch_IsTraining()) self->mark.f10(0);
     Screen_AttachNode(&self->frame, (void *)self->parent);
     Picture_SetAutoPos(&self->frame, 0);
-    pos = Layout_GetPlace(0x1c7, 0x40000104);
+    pos = Layout_GetPlace(FILE_env_camp_batting, 0x40000104);
     Pane_SetPosXY(&self->frame, (f32)pos[0], (f32)pos[1]);
     if (SuccessMatch_IsChallenge() || SuccessMatch_IsTraining()) self->frame.f10(0);
 }
@@ -463,15 +465,15 @@ void BattingPracticePanel_RefreshTiming(u8 *arg0) {
             gAtBat[0x37652] == 1) {
             vis92CA4(arg0 + 0x270, 1);
             if (n < 3) {
-                Picture_Load(arg0 + 0x270, 0x1C7, 0x400018D4);
+                Picture_Load(arg0 + 0x270, FILE_env_camp_batting, 0x400018D4);
             } else if (n < 7) {
-                Picture_Load(arg0 + 0x270, 0x1C7, 0x4000191C);
+                Picture_Load(arg0 + 0x270, FILE_env_camp_batting, 0x4000191C);
             } else if (n < 9) {
-                Picture_Load(arg0 + 0x270, 0x1C7, 0x400017FC);
+                Picture_Load(arg0 + 0x270, FILE_env_camp_batting, 0x400017FC);
             } else if (n < 0xB) {
-                Picture_Load(arg0 + 0x270, 0x1C7, 0x4000188C);
+                Picture_Load(arg0 + 0x270, FILE_env_camp_batting, 0x4000188C);
             } else {
-                Picture_Load(arg0 + 0x270, 0x1C7, 0x40001844);
+                Picture_Load(arg0 + 0x270, FILE_env_camp_batting, 0x40001844);
             }
         }
     }
@@ -508,9 +510,9 @@ extern "C" void BattingPracticePanel_RefreshContact(u8 *arg0) {
         flags = p[0x375D3] & 7;
         ((VCallObjA9020 *)(arg0 + 0x370))->vf10(1);
         if (flags & 1) {
-            Picture_Load(arg0 + 0x370, 0x1C7, 0x4000176C);
+            Picture_Load(arg0 + 0x370, FILE_env_camp_batting, 0x4000176C);
         } else if (flags & 2) {
-            Picture_Load(arg0 + 0x370, 0x1C7, 0x400017B4);
+            Picture_Load(arg0 + 0x370, FILE_env_camp_batting, 0x400017B4);
         } else {
             ((VCallObjA9020 *)(arg0 + 0x370))->vf10(0);
         }

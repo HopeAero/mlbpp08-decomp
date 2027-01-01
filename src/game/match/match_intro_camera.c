@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/memory.h"
 #include "game/match/recorded_camera.h"
@@ -713,7 +714,7 @@ void MatchIntroCamera_StartOpening(void *p) {
     *(s32 *)((u8 *)p + 0xC8) = 0;
     *(s32 *)((u8 *)p + 0xCC) = 600;
     *(Tri323960 *)((u8 *)p + 0xD0) = (*(Tri323960 *)lbl_1_data_125A30);
-    RecordedCamera_Load(p, 0xB82, 0x40032DE0);
+    RecordedCamera_Load(p, FILE_gamestartdemo, 0x40032DE0);
 }
 
 #pragma cplusplus on

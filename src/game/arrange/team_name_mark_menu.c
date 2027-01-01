@@ -1,5 +1,6 @@
 /* Functions from 0x00048DB4 to 0x00050F38 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
@@ -203,23 +204,23 @@ extern "C" void TeamNameMarkMenu_Build(void *self_) {
     void *self = self_;
     h = (void *)Screen_GetLayer(self, 0xC);
     TeamNameMarkMenu_BuildPanels(self);
-    Screen_AddPictureGroup(self, 0x929, 0x400014BC, 0xC);
-    Screen_AddPictureGroup(self, 0x929, 0x400016A4, 0xC);
-    Screen_AddPictureGroup(self, 0x929, 0x40001D40, 0xC);
-    Screen_AddPictureGroup(self, 0x929, 0x40001970, 0xC);
-    Screen_AddPictureGroup(self, 0x929, 0x40001C3C, 0xC);
+    Screen_AddPictureGroup(self, FILE_env_arrange_original_team, 0x400014BC, 0xC);
+    Screen_AddPictureGroup(self, FILE_env_arrange_original_team, 0x400016A4, 0xC);
+    Screen_AddPictureGroup(self, FILE_env_arrange_original_team, 0x40001D40, 0xC);
+    Screen_AddPictureGroup(self, FILE_env_arrange_original_team, 0x40001970, 0xC);
+    Screen_AddPictureGroup(self, FILE_env_arrange_original_team, 0x40001C3C, 0xC);
     u8 *g = Arrange_GetEditedSlot();
     f32 a[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
     s32 n = fn_1_26080(0);
-    Layout_LoadPoint(a, 0x929, lbl_1_data_4A20);
-    Screen_AddPictureAt(self, 0x93B, n, 0xC, a[0], a[1]);
+    Layout_LoadPoint(a, FILE_env_arrange_original_team, lbl_1_data_4A20);
+    Screen_AddPictureAt(self, FILE_env_arrange_original_common, n, 0xC, a[0], a[1]);
     if ((s32)g[0x59] <= 0x17) {
         f32 b[4] __attribute__((aligned(16)));
         Math_ClearVec4(b);
         s32 m = fn_1_26080(0);
-        Layout_LoadPoint(b, 0x929, (*(u32 *)lbl_1_data_4A24));
-        Screen_AddPictureAt(self, 0x93B, m, 0xC, b[0], b[1]);
+        Layout_LoadPoint(b, FILE_env_arrange_original_team, (*(u32 *)lbl_1_data_4A24));
+        Screen_AddPictureAt(self, FILE_env_arrange_original_common, m, 0xC, b[0], b[1]);
     }
     TeamNameMarkMenu_BuildRows(self);
     TeamNameMarkMenu_BuildPreview((u8 *)self);
@@ -228,7 +229,7 @@ extern "C" void TeamNameMarkMenu_Build(void *self_) {
     for (s32 i = 0; i < 3; i++) {
         Screen_AttachNode(((It4C1EC *)((u8 *)self + 0x3A40))[i].x, (void *)Screen_GetLayer(self, 0xC));
         Pane_SetRoot(((It4C1EC *)((u8 *)self + 0x3A40))[i].x, 0);
-        Picture_Load(((It4C1EC *)((u8 *)self + 0x3A40))[i].x, 0x929, ids[i]);
+        Picture_Load(((It4C1EC *)((u8 *)self + 0x3A40))[i].x, FILE_env_arrange_original_team, ids[i]);
     }
     *(void **)((u8 *)self + 0x2938) = CursorFrame_New((void *)h, 6);
     Pane_SetRoot(*(void **)((u8 *)self + 0x2938), 0);
@@ -261,17 +262,17 @@ extern "C" void TeamNameMarkMenu_BuildPanels(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     void *p = (void *)Screen_GetLayer(arg0, 5);
     Math_ClearVec4(v);
-    Layout_LoadPoint(v, 0x929, 0x400000C0);
+    Layout_LoadPoint(v, FILE_env_arrange_original_team, 0x400000C0);
     M2C_FIELD(arg0, void **, 0x3D48) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
     Pane_SetRoot(M2C_FIELD(arg0, void **, 0x3D48), 0);
     M2C_FIELD(arg0, V4C48C **, 0x3D48)->v3C(496.0f, 345.0f);
     Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x3D48), v[0], v[1]);
-    Layout_LoadPoint(v, 0x929, 0x400000C4);
+    Layout_LoadPoint(v, FILE_env_arrange_original_team, 0x400000C4);
     M2C_FIELD(arg0, void **, 0x3D4C) = Screen_CreatePanel(p, 1);
     Pane_SetRoot(M2C_FIELD(arg0, void **, 0x3D4C), 0);
     M2C_FIELD(arg0, V4C48C **, 0x3D4C)->v3C(142.0f, 325.0f);
     Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x3D4C), v[0], v[1]);
-    Layout_LoadPoint(v, 0x929, 0x400000C8);
+    Layout_LoadPoint(v, FILE_env_arrange_original_team, 0x400000C8);
     M2C_FIELD(arg0, void **, 0x3D50) = Screen_CreatePanel(p, 1);
     Pane_SetRoot(M2C_FIELD(arg0, void **, 0x3D50), 0);
     M2C_FIELD(arg0, V4C48C **, 0x3D50)->v3C(157.0f, 57.0f);
@@ -301,10 +302,10 @@ extern "C" void TeamNameMarkMenu_BuildRows(void *self) {
     for (i = 0; i < 8; i++) {
         Screen_AttachNode(&s->s1[i], v);
         Pane_SetRoot(&s->s1[i], 0);
-        Picture_Load(&s->s1[i], 0x929, t.v[i]);
+        Picture_Load(&s->s1[i], FILE_env_arrange_original_team, t.v[i]);
     }
     s->res = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(s->res, 0x929, 0x400013B8);
+    SurfBuilder_AddGroup(s->res, FILE_env_arrange_original_team, 0x400013B8);
     void *x = SurfBuilder_Build(s->res, 1);
     for (s32 j = 0; j < 8; j++) {
         Screen_AttachNode(&s->s2[j], v);
@@ -325,7 +326,7 @@ extern "C" void TeamNameMarkMenu_BuildRows(void *self) {
 void TeamNameMarkMenu_BuildHelp(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x929, 0x400000FC);
+    Layout_LoadPoint(pos, FILE_env_arrange_original_team, 0x400000FC);
     *(void **)((u8 *)arg0 + 0x3D44) = HelpBox_New((void *)Screen_GetLayer(arg0, 4), 0x100, 0x30);
     Pane_SetRoot(*(void **)((u8 *)arg0 + 0x3D44), 0);
     Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x3D44), pos[0], pos[1]);
@@ -383,28 +384,28 @@ extern "C" void TeamNameMarkMenu_BuildPreview(u8 *self) {
     s32 id;
     Math_ClearVec4((f32 *)&v);
     h = (void *)(Screen_GetLayer)(self, 0xc);
-    Layout_LoadPoint((f32 *)&v, 0x929, 0x400000e4);
+    Layout_LoadPoint((f32 *)&v, FILE_env_arrange_original_team, 0x400000e4);
     NEW(0x3ddc, ((s32 (*)(void *, s32, s32))TeamPanel_CreateIn)(h, 0, 1));
     PLACE(0x3ddc);
     s = 0.85f;
-    Layout_LoadPoint((f32 *)&v, 0x929, 0x400000d4);
+    Layout_LoadPoint((f32 *)&v, FILE_env_arrange_original_team, 0x400000d4);
     NEW(0x3dd8, ((s32 (*)(void *, s32, s32))TeamWordmark_CreateIn)(h, 3, 1));
     PLACE(0x3dd8);
     ((void (*)(void *, f32, f32))Pane_SetScaleXY)(SPR(0x3dd8), s, s);
     ((void (*)(void *, s32))fn_1_23FD4C)(SPR(0x3dd8), 1);
-    Layout_LoadPoint((f32 *)&v, 0x929, tbl[4]);
+    Layout_LoadPoint((f32 *)&v, FILE_env_arrange_original_team, tbl[4]);
     NEW(0x3dc8, ((s32 (*)(void *))ColorNumberLabel_Create)(h));
     PLACE(0x3dc8);
-    Layout_LoadPoint((f32 *)&v, 0x929, 0x400000cc);
+    Layout_LoadPoint((f32 *)&v, FILE_env_arrange_original_team, 0x400000cc);
     NEW(0x3dd0, ((s32 (*)(void *))TeamFlag_CreateIn)(h));
     PLACE(0x3dd0);
-    Layout_LoadPoint((f32 *)&v, 0x929, 0x400000d0);
+    Layout_LoadPoint((f32 *)&v, FILE_env_arrange_original_team, 0x400000d0);
     NEW(0x3dd4, (TeamMark_CreateIn)(h, 0));
     PLACE(0x3dd4);
     if (g[0x5d] & 2) {
-        Layout_LoadPoint((f32 *)&v, 0x929, 0x40000114);
+        Layout_LoadPoint((f32 *)&v, FILE_env_arrange_original_team, 0x40000114);
     } else {
-        Layout_LoadPoint((f32 *)&v, 0x929, 0x40000110);
+        Layout_LoadPoint((f32 *)&v, FILE_env_arrange_original_team, 0x40000110);
     }
     SPR(0x3dc0) = (void *)(TeamLogo_CreateIn)(h);
     TeamLogo_SetKind(SPR(0x3dc0), 2);
@@ -415,13 +416,13 @@ extern "C" void TeamNameMarkMenu_BuildPreview(u8 *self) {
     } else {
         tbl[0] = id = 0x40042824;
     }
-    Layout_LoadPoint((f32 *)&v, 0x929, id);
+    Layout_LoadPoint((f32 *)&v, FILE_env_arrange_original_team, id);
     NEW(0x3dcc, ((s32 (*)(void *, s32))MarkNameLabel_Create)(h, 0));
     PLACE(0x3dcc);
-    Layout_LoadPoint((f32 *)&v, 0x929, tbl[1]);
+    Layout_LoadPoint((f32 *)&v, FILE_env_arrange_original_team, tbl[1]);
     Screen_AttachNode(self + 0x3940, h);
     Pane_SetRoot(self + 0x3940, 0);
-    Picture_Load(self + 0x3940, 0x93b, (fn_1_26040)(0));
+    Picture_Load(self + 0x3940, FILE_env_arrange_original_common, (fn_1_26040)(0));
     Pane_SetPosXY(self + 0x3940, v.x, v.y);
     NEW(0x3dc4, (NumberText_Create)(h, 0xb, 0x10));
     NumberText_SetAlign(SPR(0x3dc4), 0);
@@ -471,14 +472,14 @@ extern "C" void TeamNameMarkMenu_Refresh(void *self) {
         TeamFlag_ShowSlot(*(void **)(s + 0x3DD0), (u8 *)p);
         TeamMark_ShowTeam(*(u8 **)(s + 0x3DD4), p);
     }
-    if (q[0x1B] & 2) Layout_LoadPoint((f32 *)&v, 0x929, 0x40000114);
-    else Layout_LoadPoint((f32 *)&v, 0x929, 0x40000110);
+    if (q[0x1B] & 2) Layout_LoadPoint((f32 *)&v, FILE_env_arrange_original_team, 0x40000114);
+    else Layout_LoadPoint((f32 *)&v, FILE_env_arrange_original_team, 0x40000110);
     TeamLogo_ShowArrangeTeam(*(void **)(s + 0x3DC0), p);
     Pane_SetPosXY(*(void **)(s + 0x3DC0), v.x, v.y);
     if (q[0x1B] & 2) {
         u8 n = q[0x18];
         Picture_SetAutoPos(s + 0x3940, 0);
-        Picture_Load(s + 0x3940, 0x93B, fn_1_26040(n));
+        Picture_Load(s + 0x3940, FILE_env_arrange_original_common, fn_1_26040(n));
         if ((s32)p[0x59] <= 0x17) ((O4CCEC *)(s + 0x3940))->Show(1);
         else ((O4CCEC *)(s + 0x3940))->Show(0);
         (*(O4CCEC **)(s + 0x3DC4))->Show(0);

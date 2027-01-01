@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
@@ -338,71 +339,71 @@ extern "C" void Hud_BuildFieldingPracticePanel(void *arg0) {
     s16 *pos;
 
     self->images = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->images, 0x1C8, 0x40000DA8);
-    SurfBuilder_AddGroup(self->images, 0x1C8, 0x40001074);
-    SurfBuilder_AddFromFile(self->images, 0x1C8, 0x400010B0);
-    SurfBuilder_AddGroup(self->images, 0x1C8, 0x400018F8);
-    SurfBuilder_AddFromFile(self->images, 0x1C8, 0x4000158C);
-    SurfBuilder_AddFromFile(self->images, 0x1C8, 0x400015D4);
-    SurfBuilder_AddFromFile(self->images, 0x1C8, 0x4000161C);
-    SurfBuilder_AddFromFile(self->images, 0x1C8, 0x40001664);
-    SurfBuilder_AddFromFile(self->images, 0x1C8, 0x400016AC);
-    SurfBuilder_AddFromFile(self->images, 0x1C8, 0x400016F4);
-    SurfBuilder_AddFromFile(self->images, 0x1C8, 0x40001544);
+    SurfBuilder_AddGroup(self->images, FILE_env_camp_fielding, 0x40000DA8);
+    SurfBuilder_AddGroup(self->images, FILE_env_camp_fielding, 0x40001074);
+    SurfBuilder_AddFromFile(self->images, FILE_env_camp_fielding, 0x400010B0);
+    SurfBuilder_AddGroup(self->images, FILE_env_camp_fielding, 0x400018F8);
+    SurfBuilder_AddFromFile(self->images, FILE_env_camp_fielding, 0x4000158C);
+    SurfBuilder_AddFromFile(self->images, FILE_env_camp_fielding, 0x400015D4);
+    SurfBuilder_AddFromFile(self->images, FILE_env_camp_fielding, 0x4000161C);
+    SurfBuilder_AddFromFile(self->images, FILE_env_camp_fielding, 0x40001664);
+    SurfBuilder_AddFromFile(self->images, FILE_env_camp_fielding, 0x400016AC);
+    SurfBuilder_AddFromFile(self->images, FILE_env_camp_fielding, 0x400016F4);
+    SurfBuilder_AddFromFile(self->images, FILE_env_camp_fielding, 0x40001544);
     if (Input_GetControllerType(0) == 3) {
-        SurfBuilder_AddFromFileAtPlace(self->images, 0x1F, 0x400A8478, 0x1C8, 0x400000BC);
+        SurfBuilder_AddFromFileAtPlace(self->images, FILE_env_common, 0x400A8478, FILE_env_camp_fielding, 0x400000BC);
     } else if (Input_GetControllerType(0) == 2) {
-        SurfBuilder_AddFromFileAtPlace(self->images, 0x1F, 0x400A8FEC, 0x1C8, 0x400000BC);
+        SurfBuilder_AddFromFileAtPlace(self->images, FILE_env_common, 0x400A8FEC, FILE_env_camp_fielding, 0x400000BC);
     } else {
-        SurfBuilder_AddFromFileAtPlace(self->images, 0x1F, 0x400A9488, 0x1C8, 0x400000BC);
+        SurfBuilder_AddFromFileAtPlace(self->images, FILE_env_common, 0x400A9488, FILE_env_camp_fielding, 0x400000BC);
     }
     if (Input_GetControllerType(0) == 3) {
-        SurfBuilder_AddFromFileAtPlace(self->images, 0x1F, 0x400A8430, 0x1C8, 0x400000C0);
+        SurfBuilder_AddFromFileAtPlace(self->images, FILE_env_common, 0x400A8430, FILE_env_camp_fielding, 0x400000C0);
     } else if (Input_GetControllerType(0) == 2) {
-        SurfBuilder_AddFromFileAtPlace(self->images, 0x1F, 0x400A8F14, 0x1C8, 0x400000C0);
+        SurfBuilder_AddFromFileAtPlace(self->images, FILE_env_common, 0x400A8F14, FILE_env_camp_fielding, 0x400000C0);
     } else {
-        SurfBuilder_AddFromFileAtPlace(self->images, 0x1F, 0x400A94D0, 0x1C8, 0x400000C0);
+        SurfBuilder_AddFromFileAtPlace(self->images, FILE_env_common, 0x400A94D0, FILE_env_camp_fielding, 0x400000C0);
     }
     if (Input_GetControllerType(0) == 3) {
-        SurfBuilder_AddFromFileAtPlace(self->images, 0x1F, 0x400A8358, 0x1C8, 0x400000C4);
+        SurfBuilder_AddFromFileAtPlace(self->images, FILE_env_common, 0x400A8358, FILE_env_camp_fielding, 0x400000C4);
     } else if (Input_GetControllerType(0) == 2) {
-        SurfBuilder_AddFromFileAtPlace(self->images, 0x1F, 0x400A8F5C, 0x1C8, 0x400000C4);
+        SurfBuilder_AddFromFileAtPlace(self->images, FILE_env_common, 0x400A8F5C, FILE_env_camp_fielding, 0x400000C4);
     } else {
-        SurfBuilder_AddFromFileAtPlace(self->images, 0x1F, 0x400A8A04, 0x1C8, 0x400000C4);
+        SurfBuilder_AddFromFileAtPlace(self->images, FILE_env_common, 0x400A8A04, FILE_env_camp_fielding, 0x400000C4);
     }
     Screen_AttachNode(&self->base, (void *)self->parent);
     Picture_SetData(&self->base, SurfBuilder_Build(self->images, 1));
 
     self->ballImages = SurfBuilder_Create(0x40);
     for (i = 0; i < 14; i++) {
-        SurfBuilder_AddFromFile(self->ballImages, 0x1C8, ballTex934EC[i]);
+        SurfBuilder_AddFromFile(self->ballImages, FILE_env_camp_fielding, ballTex934EC[i]);
     }
     Screen_AttachNode(&self->ball, (void *)self->parent);
     Picture_SetData(&self->ball, SurfBuilder_Build(self->ballImages, 1));
     Screen_AttachNode(&self->needle, (void *)self->parent);
-    Picture_Load(&self->needle, 0x1C8, 0x40001934);
+    Picture_Load(&self->needle, FILE_env_camp_fielding, 0x40001934);
     Screen_AttachNode(&self->needleBg, (void *)self->parent);
-    Picture_Load(&self->needleBg, 0x1C8, 0x400019A0);
+    Picture_Load(&self->needleBg, FILE_env_camp_fielding, 0x400019A0);
     for (i = 0; i < 2; i++) {
         Screen_AttachNode(&self->arrow[i], (void *)self->parent);
         Picture_SetAutoPos(&self->arrow[i], 0);
     }
     if (Input_GetControllerType(0) == 1) {
-        Picture_Load(&self->arrow[0], 0x1C8, 0x40039B74);
-        Picture_Load(&self->arrow[1], 0x1C8, 0x40039B74);
+        Picture_Load(&self->arrow[0], FILE_env_camp_fielding, 0x40039B74);
+        Picture_Load(&self->arrow[1], FILE_env_camp_fielding, 0x40039B74);
     } else if (Input_GetControllerType(0) == 3) {
-        Picture_Load(&self->arrow[0], 0x1C8, 0x40039C2C);
-        Picture_Load(&self->arrow[1], 0x1C8, 0x40039C74);
+        Picture_Load(&self->arrow[0], FILE_env_camp_fielding, 0x40039C2C);
+        Picture_Load(&self->arrow[1], FILE_env_camp_fielding, 0x40039C74);
     } else {
-        Picture_Load(&self->arrow[0], 0x1C8, 0x40039CE4);
-        Picture_Load(&self->arrow[1], 0x1C8, 0x40039D2C);
+        Picture_Load(&self->arrow[0], FILE_env_camp_fielding, 0x40039CE4);
+        Picture_Load(&self->arrow[1], FILE_env_camp_fielding, 0x40039D2C);
     }
-    pos = Layout_GetPlace(0x1C8, 0x400000B8);
+    pos = Layout_GetPlace(FILE_env_camp_fielding, 0x400000B8);
     Pane_SetPosXY(&self->arrow[0], (f32)pos[0], (f32)pos[1]);
     Pane_SetPosXY(&self->arrow[1], (f32)pos[0], (f32)pos[1]);
 
     Screen_AttachNode(&self->speed, (void *)self->textParent);
-    ModelNode_SetModel(&self->speed, FileData_LoadModel(0xC, 0x400067A0));
+    ModelNode_SetModel(&self->speed, FileData_LoadModel(FILE_model_game, 0x400067A0));
     Node3D_SetX(&self->speed, 0.0f);
     Node3D_SetY(&self->speed, 5.139f);
     Node3D_SetZ(&self->speed, -7.7085f);
@@ -410,16 +411,16 @@ extern "C" void Hud_BuildFieldingPracticePanel(void *arg0) {
     Node3D_SetChanged(&self->speed, 1);
 
     self->runnerImages = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->runnerImages, 0x1C8, 0x40028D54);
-    SurfBuilder_AddGroup(self->runnerImages, 0x1C8, 0x40028EF0);
-    SurfBuilder_AddGroup(self->runnerImages, 0x1C8, 0x40029040);
+    SurfBuilder_AddGroup(self->runnerImages, FILE_env_camp_fielding, 0x40028D54);
+    SurfBuilder_AddGroup(self->runnerImages, FILE_env_camp_fielding, 0x40028EF0);
+    SurfBuilder_AddGroup(self->runnerImages, FILE_env_camp_fielding, 0x40029040);
     Screen_AttachNode(&self->runnerBase, (void *)self->parent);
     Picture_SetData(&self->runnerBase, SurfBuilder_Build(self->runnerImages, 1));
-    pos = Layout_GetPlace(0x1C8, 0x400000B0);
+    pos = Layout_GetPlace(FILE_env_camp_fielding, 0x400000B0);
     Pane_SetPosXY(&self->runnerBase, (f32)pos[0], (f32)pos[1]);
     self->runnerBase.vf10(0);
     for (i = 0; i < 32; i++) {
-        self->digitTex[i] = (s32)FileData_LoadPalette(0x1C8, digitTex934EC[i]);
+        self->digitTex[i] = (s32)FileData_LoadPalette(FILE_env_camp_fielding, digitTex934EC[i]);
     }
     for (i = 0; i < 3; i++) {
         self->digits[i][0].count = 1;
@@ -430,26 +431,26 @@ extern "C" void Hud_BuildFieldingPracticePanel(void *arg0) {
     for (i = 0; i < 3; i++) {
         Screen_AttachNode(&self->number[i][0], (void *)&self->runnerBase);
         Pane_SetRoot(&self->number[i][0], 0);
-        Picture_Load(&self->number[i][0], 0x1C8, 0x4002907C);
-        pos = Layout_GetPlace(0x1C8, numberPos934EC[i]);
+        Picture_Load(&self->number[i][0], FILE_env_camp_fielding, 0x4002907C);
+        pos = Layout_GetPlace(FILE_env_camp_fielding, numberPos934EC[i]);
         Pane_SetPosXY(&self->number[i][0], (f32)pos[0], (f32)pos[1]);
         Picture_SetPalettes(&self->number[i][0], &self->digits[i][0]);
         Screen_AttachNode(&self->number[i][1], (void *)&self->number[i][0]);
         Pane_SetRoot(&self->number[i][1], 0);
-        Picture_Load(&self->number[i][1], 0x1C8, 0x400290C4);
+        Picture_Load(&self->number[i][1], FILE_env_camp_fielding, 0x400290C4);
         Picture_SetPalettes(&self->number[i][1], &self->digits[i][1]);
         Screen_AttachNode(&self->plate[i], (void *)&self->runnerBase);
         Pane_SetRoot(&self->plate[i], 0);
         s32 team = Input_GetControllerType(0);
-        Picture_Load(&self->plate[i], 0x1F, plateTex934EC[team][i]);
-        pos = Layout_GetPlace(0x1C8, platePos934EC[i]);
+        Picture_Load(&self->plate[i], FILE_env_common, plateTex934EC[team][i]);
+        pos = Layout_GetPlace(FILE_env_camp_fielding, platePos934EC[i]);
         Pane_SetPosXY(&self->plate[i], (f32)pos[0], (f32)pos[1]);
     }
     self->outs = (Sprite934EC *)CursorFrame_New(&self->runnerBase, 0);
     Pane_SetRoot(self->outs, 0);
     CursorFrame_SetKind(self->outs, 2);
     CursorFrame_SetSize(self->outs, 139.0f, 18.0f);
-    pos = Layout_GetPlace(0x1C8, 0x40028600);
+    pos = Layout_GetPlace(FILE_env_camp_fielding, 0x40028600);
     Pane_SetPosXY(self->outs, (f32)pos[0], (f32)pos[1]);
 }
 #pragma cplusplus reset

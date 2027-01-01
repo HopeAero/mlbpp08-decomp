@@ -1,5 +1,6 @@
 /* Functions from 0x00413ED8 to 0x00415F60 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -124,7 +125,8 @@ void *LifeRealPlayerMenu_New(void *arg0) {
 }
 
 const u32 lbl_1_rodata_29E00[] = {
-    0xF8D, 0x687, 0xBDD, 0x29F, 0x134, 0x689, 0x7BF, 0
+    FILE_mylife_active_player_select, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_ability_plate,
+    FILE_env_ability_block, FILE_env_ability_chr, FILE_env_special_ability, 0
 };
 const Pair29E20 lbl_1_rodata_29E20[] = {
     {1, 0}, {2, 0}, {1, 1}, {2, 1},
@@ -359,7 +361,7 @@ extern "C" void LifeRealPlayerMenu_Update(void *selfv) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
         *(s32 *)(p + 0x2B9C) = lbl_1_rodata_29E70[*(s32 *)(p + 0x2BA4)][*(s32 *)(p + 0x2BA0)];
         (*(Obj2C44 **)(p + 0x2F10))->vf10(1);
-        s16 *pos = Layout_GetPlace(0xF8D, *(s32 *)(p + 0x2F18));
+        s16 *pos = Layout_GetPlace(FILE_mylife_active_player_select, *(s32 *)(p + 0x2F18));
         Pane_SetPosXY(*(void **)(p + 0x2F10), (f32)pos[0] + 100.0f * (f32)*(s32 *)(p + 0x2BA0) - 5.0f,
                     (f32)pos[1] + 30.0f * (f32)*(s32 *)(p + 0x2BA4) - 5.0f);
         self->vfF4();
@@ -706,7 +708,7 @@ extern "C" void LifeRealPlayerMenu_ShowTeam(void *selfv) {
         self->col = 1;
         self->row = 0;
         self->cell = 0;
-        s16 *pos = Layout_GetPlace(0xF8D, self->item);
+        s16 *pos = Layout_GetPlace(FILE_mylife_active_player_select, self->item);
         Pane_SetPosXY(self->cursor, (f32)pos[0] + 100.0f * (f32)self->col - 5.0f,
                     (f32)pos[1] + 30.0f * (f32)self->row - 5.0f);
     }
@@ -725,7 +727,7 @@ extern "C" void LifeRealPlayerMenu_ShowTeam(void *selfv) {
 extern "C" void LifeRealPlayerMenu_EndEnter(u8 *self) {
     s16 *p;
     (*(VObj415024 **)(self + 0x2F10))->vf10(1);
-    p = Layout_GetPlace(0xF8D, *(s32 *)(self + 0x2F18));
+    p = Layout_GetPlace(FILE_mylife_active_player_select, *(s32 *)(self + 0x2F18));
     Pane_SetPosXY(*(void **)(self + 0x2F10),
                 (f32)p[0] + 100.0f * (f32)*(s32 *)(self + 0x2BA0) - 5.0f,
                 (f32)p[1] + 30.0f * (f32)*(s32 *)(self + 0x2BA4) - 5.0f);
@@ -889,7 +891,7 @@ void LifeRealPlayerMenu_DrawMinorsLine(void * self_, s32 cell) {
     }
     self->frame.vf10(1);
     deleteLine415650(self->line);
-    pos = Layout_GetPlace(0xF8D, self->item);
+    pos = Layout_GetPlace(FILE_mylife_active_player_select, self->item);
     self->line = (D6A40_Del *)DividerLine_New(&self->frame);
     Pane_SetRoot(self->line, 0);
     x = pos[0] - 2;
@@ -1172,7 +1174,10 @@ extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
 const s32 lbl_1_rodata_29EF8[16] = {
-    31, 1607, 4280, 1671, 3037, 4243, 4245, 4170, 4246, 4150, 4334, 4005, 1700, 3964, 0, 0
+    FILE_env_common, FILE_env_menu_common, FILE_mylife_camp, FILE_env_team_logo, FILE_env_team_logo_bg,
+    FILE_mylife_maininfo, FILE_mylife_common_week, FILE_mylife_common_number, FILE_mylife_common_vit_bar,
+    FILE_env_team_logo_aaa, FILE_mylife_camp_info, FILE_mylife_ability_experience, FILE_season_mask,
+    FILE_mylife_ability_ability, 0, 0
 };
 
 #pragma dont_inline reset

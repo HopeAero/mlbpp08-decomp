@@ -1,5 +1,6 @@
 /* Functions from 0x005A8C00 to 0x005B1810 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -173,9 +174,9 @@ void SeasonStats_AddGames(void *, int);
 u32 Math_DivRound10(u32);
 #pragma dont_inline on
 void StatText_Get(s32 arg0, s32 arg1) {
-    s32 *p = (s32 *)FileData_GetAddress(0xFA4, 0x400035C8);
-    p = (s32 *)FileData_GetAddress(0xFA4, p[arg0]);
-    FileData_GetAddress(0xFA4, p[arg1]);
+    s32 *p = (s32 *)FileData_GetAddress(FILE_stats_pawa_code, 0x400035C8);
+    p = (s32 *)FileData_GetAddress(FILE_stats_pawa_code, p[arg0]);
+    FileData_GetAddress(FILE_stats_pawa_code, p[arg1]);
 }
 
 s32 Stats_CalcRate(s32 a, s32 b) {

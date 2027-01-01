@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -1120,7 +1121,7 @@ extern void TradeProposalMenu_RefreshRosterSelection(void *);
 struct VObj66EA;
 extern "C" void TradeProposalMenu_FinishWithdrawPrompt(VObj66EA *);
 #pragma cplusplus reset
-const s32 sceneFiles_66D984[2] = { 0x368, 0 };
+const s32 sceneFiles_66D984[2] = { FILE_season_trade, 0 };
 __declspec(section ".rodata") static struct { s32 a, b; void *run; } states_66D984[4] = { { 0, -1, TradeProposalMenu_HandleOfferEditor }, { 0, -1, TradeProposalMenu_HandleTradeRosterInput }, { 0, -1, TradeProposalMenu_RefreshRosterSelection }, { 0, -1, TradeProposalMenu_FinishWithdrawPrompt } };
 s32 iconPicsA_66D984[2] = { 0x40062F58, 0x40062F10 };
 s32 iconPicsB_66D984[2] = { 0x40062E80, 0 };
@@ -1289,7 +1290,7 @@ struct VObj66DF50 {
 /* Sets up the trade proposal screen. */
 extern "C" void TradeProposalMenu_Build(VObj66DF50 *self) {
     SeasonScreen_Build(self);
-    Screen_AddTitle(self, 0x368, 0x40062DCC);
+    Screen_AddTitle(self, FILE_season_trade, 0x40062DCC);
     self->vfF4();
     TradeProposalMenu_BuildTradePanels(self);
     TradeProposalMenu_InitTradeSelectors(self);
@@ -1910,7 +1911,7 @@ extern "C" void TradeProposalMenu_RefreshTradeCursor(void *self, s32 arg1) {
     u8 *arg0 = (u8 *)self;
     if (arg1 != 0) {
         idx = ListCursor_GetIndex(arg0 + 0x2BA8);
-        CursorFrame_FitPictureFromFile(*(void **)(arg0 + 0x3008), 0x368, iconPicsA_66D984[idx], 1);
+        CursorFrame_FitPictureFromFile(*(void **)(arg0 + 0x3008), FILE_season_trade, iconPicsA_66D984[idx], 1);
         CursorFrame_SetKind(*(void **)(arg0 + 0x3008), 0);
         Pane_SetPos(*(void **)(arg0 + 0x3008), ((void *(*)(void *))Pane_GetPos)(((void **)(arg0 + 0x2F94))[idx]));
         ((VObj66EA *)arg0)->vf104(0, idx);
@@ -1924,7 +1925,7 @@ extern "C" void TradeProposalMenu_RefreshTradeCursor(void *self, s32 arg1) {
             CursorFrame_SetKind(*(void **)(arg0 + 0x3008), 2);
             ((VObj66EA *)arg0)->vf104(2, 0);
         }
-        CursorFrame_FitPictureFromFile(*(void **)(arg0 + 0x3008), 0x368, cursorPics_66D984[i], 1);
+        CursorFrame_FitPictureFromFile(*(void **)(arg0 + 0x3008), FILE_season_trade, cursorPics_66D984[i], 1);
     }
 }
 #pragma cplusplus reset
@@ -2155,41 +2156,43 @@ extern "C" void TradeProposalMenu_BuildTradePanels(void *self_) {
     self->window = ((WindowFn_66F580)Window_New)((void *)Screen_GetLayer(self, 9));
     Window_SetImmediateDraw(self->window, 0);
     Pane_SetRoot(self->window, 0);
-    Window_AddPanelByPair(self->window, 0x368, cornerA.id, 0, 2);
-    Window_AddPanelByPair(self->window, 0x368, cornerB.id, 0, 0);
-    Window_AddPanelByPair(self->window, 0x368, cornerC.id, 0, 4);
-    Window_AddPanelByPair(self->window, 0x368, cornerD.id, 1, 0);
-    Window_AddPanelByPair(self->window, 0x368, cornerE.id, 1, 0);
-    ((AnimFn_66F580)Window_AddTextArray)(self->window, 0x368, titleAnims.id, 4, 0, 0);
+    Window_AddPanelByPair(self->window, FILE_season_trade, cornerA.id, 0, 2);
+    Window_AddPanelByPair(self->window, FILE_season_trade, cornerB.id, 0, 0);
+    Window_AddPanelByPair(self->window, FILE_season_trade, cornerC.id, 0, 4);
+    Window_AddPanelByPair(self->window, FILE_season_trade, cornerD.id, 1, 0);
+    Window_AddPanelByPair(self->window, FILE_season_trade, cornerE.id, 1, 0);
+    ((AnimFn_66F580)Window_AddTextArray)(self->window, FILE_season_trade, titleAnims.id, 4, 0, 0);
     if (self->mode == 0) {
-        Window_AddPicture(self->window, 0x368, titlePics[0], 0, 0);
+        Window_AddPicture(self->window, FILE_season_trade, titlePics[0], 0, 0);
     } else {
-        Window_AddPicture(self->window, 0x368, titlePics[1], 0, 0);
-        Window_AddPicture(self->window, 0x368, titlePics[2], 0, 0);
+        Window_AddPicture(self->window, FILE_season_trade, titlePics[1], 0, 0);
+        Window_AddPicture(self->window, FILE_season_trade, titlePics[2], 0, 0);
     }
     Window_FlushBatch(self->window);
     for (s32 i = 0; i < self->iconCount; i++) {
         if (self->mode == 0) {
-            self->icons[i] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0x368, iconPicsA_66D984[i], iconPos.id[i]);
+            self->icons[i] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), FILE_season_trade, iconPicsA_66D984[i], iconPos.id[i]);
         } else if (self->mode == 1) {
-            self->icons[i] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0x368, iconPicsB_66D984[i], iconPos.id[1]);
+            self->icons[i] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), FILE_season_trade, iconPicsB_66D984[i], iconPos.id[1]);
         } else if (self->mode == 2) {
-            self->icons[i] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0x368, iconPicsC_66D984[i], iconPos.id[i]);
+            self->icons[i] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), FILE_season_trade, iconPicsC_66D984[i], iconPos.id[i]);
         }
     }
     if (self->mode == 0) {
-        self->bar = (Item_66F580 *)Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0x368, barPic_66D984[0], iconPos.id[1]);
+        self->bar = (Item_66F580 *)Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), FILE_season_trade,
+            barPic_66D984[0], iconPos.id[1]);
     } else {
-        self->bar = (Item_66F580 *)Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0x368, barPic_66D984[0], iconPos.id[0]);
+        self->bar = (Item_66F580 *)Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), FILE_season_trade,
+            barPic_66D984[0], iconPos.id[0]);
     }
     self->bar->show(0);
     Point_66F580 pos;
     Place_66F580 placeA;
-    SeasonLayout_GetIntegerBounds(&placeA, 0x368, starPos.id[0], starPos.id[1]);
+    SeasonLayout_GetIntegerBounds(&placeA, FILE_season_trade, starPos.id[0], starPos.id[1]);
     f32 step = (f32)Rect_GetWidth(&placeA);
     for (s32 i = 0; i < 5; i++) {
-        SeasonLayout_GetPicturePosition(&pos, 0x368, starPos.id[0]);
-        self->stars[i] = (Item_66F580 *)Picture_AddFromFile((void *)Screen_GetLayer(self, 9), 0x368, starPic, 0);
+        SeasonLayout_GetPicturePosition(&pos, FILE_season_trade, starPos.id[0]);
+        self->stars[i] = (Item_66F580 *)Picture_AddFromFile((void *)Screen_GetLayer(self, 9), FILE_season_trade, starPic, 0);
         pos.x += step * (f32)i;
         self->stars[i]->show(0);
         Pane_SetPos(self->stars[i], &pos);
@@ -2197,7 +2200,7 @@ extern "C" void TradeProposalMenu_BuildTradePanels(void *self_) {
     self->title = NumberText_Create((void *)Screen_GetLayer(self, 9), 0, 0x10);
     Pane_SetRoot(self->title, 0);
     Place_66F580 placeB;
-    SeasonLayout_GetPicturePosition(&placeB, 0x368, namePos[2]);
+    SeasonLayout_GetPicturePosition(&placeB, FILE_season_trade, namePos[2]);
     Pane_SetPos(self->title, &placeB);
     NumberText_SetAlign(self->title, 1);
     NumberText_SetColor(self->title, 3);
@@ -2205,7 +2208,7 @@ extern "C" void TradeProposalMenu_BuildTradePanels(void *self_) {
         self->names[i] = NumberText_Create((void *)Screen_GetLayer(self, 9), 0, 0x10);
         Pane_SetRoot(self->names[i], 0);
         Place_66F580 placeC;
-        SeasonLayout_GetPicturePosition(&placeC, 0x368, namePos[i]);
+        SeasonLayout_GetPicturePosition(&placeC, FILE_season_trade, namePos[i]);
         Pane_SetPos(self->names[i], &placeC);
         NumberText_SetAlign(self->names[i], 1);
         NumberText_SetColor(self->names[i], 4);
@@ -2214,7 +2217,7 @@ extern "C" void TradeProposalMenu_BuildTradePanels(void *self_) {
         self->panels[i] = SeasonTeamCell_New((void *)Screen_GetLayer(self, 9), 2, 1);
         Pane_SetRoot(self->panels[i], 0);
         Place_66F580 placeD;
-        SeasonLayout_GetPicturePosition(&placeD, 0x368, panelPos.id[i]);
+        SeasonLayout_GetPicturePosition(&placeD, FILE_season_trade, panelPos.id[i]);
         SeasonTeamCell_PlaceAt(self->panels[i], &placeD);
     }
     Math_ClearVec4(&area[0]);
@@ -2224,10 +2227,10 @@ extern "C" void TradeProposalMenu_BuildTradePanels(void *self_) {
     for (s32 i = 0; i < 2; i++) {
         for (s32 j = 0; j < 3; j++) {
             Place_66F580 placeE;
-            SeasonLayout_GetColumnFirstCellPosition(&placeE, 0x368, slotPos, j + i * 3, 3);
+            SeasonLayout_GetColumnFirstCellPosition(&placeE, FILE_season_trade, slotPos, j + i * 3, 3);
             Math_CopyVec4_F118(&area[0], &placeE);
             Place_66F580 placeF;
-            SeasonLayout_GetColumnFirstCellPosition(&placeF, 0x368, slotStep, j + i * 3, 3);
+            SeasonLayout_GetColumnFirstCellPosition(&placeF, FILE_season_trade, slotStep, j + i * 3, 3);
             Math_CopyVec4_F118(&area[2], &placeF);
             self->slots[i][j] = PlayerNameCard_New((void *)Screen_GetLayer(self, 9));
             Pane_SetRoot(self->slots[i][j], 0);
@@ -2235,28 +2238,28 @@ extern "C" void TradeProposalMenu_BuildTradePanels(void *self_) {
             self->labels[i][j] = NumberText_Create((void *)Screen_GetLayer(self, 9), 0, 0x10);
             Pane_SetRoot(self->labels[i][j], 0);
             Place_66F580 placeG;
-            SeasonLayout_GetColumnFirstCellPosition(&placeG, 0x368, labelPos, j + i * 3, 3);
+            SeasonLayout_GetColumnFirstCellPosition(&placeG, FILE_season_trade, labelPos, j + i * 3, 3);
             Pane_SetPos(self->labels[i][j], &placeG);
             NumberText_SetAlign(self->labels[i][j], 1);
         }
     }
     self->grid = SeasonHelpArrows_New((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->grid, 0);
-    PageArrows_MoveIconsToLayout(self->grid, 0x368, gridArea.id);
-    SeasonHelpArrows_SetButtonPositions(self->grid, 0x368, gridCells.id);
+    PageArrows_MoveIconsToLayout(self->grid, FILE_season_trade, gridArea.id);
+    SeasonHelpArrows_SetButtonPositions(self->grid, FILE_season_trade, gridCells.id);
     self->cursor = CursorFrame_New((void *)Screen_GetLayer(self, 9), 0);
     Pane_SetRoot(self->cursor, 0);
     self->help = SeasonMessagePanel_New(self, (void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->help, 0);
     Place_66F580 placeH;
-    SeasonLayout_GetPicturePosition(&placeH, 0x368, helpPos);
+    SeasonLayout_GetPicturePosition(&placeH, FILE_season_trade, helpPos);
     Pane_SetPos(self->help, &placeH);
     SeasonMessagePanel_SetCharacter(self->help, 3);
     for (s32 i = 0; i < 2; i++) {
         s32 digits = Math_CountDecimalDigits(9999999);
         self->counters[i] = NumberSpinner_New(self, (void *)Screen_GetLayer(self, 9), digits - 1, 0, 0);
         Place_66F580 placeI;
-        SeasonLayout_GetPicturePosition(&placeI, 0x368, counterPos.id[i]);
+        SeasonLayout_GetPicturePosition(&placeI, FILE_season_trade, counterPos.id[i]);
         Pane_SetPos((void *)NumberSpinner_GetNode(self->counters[i]), &placeI);
     }
     self->sound = YesNoWindow_Add((void *)Screen_GetLayer(self, 0xD), 1, 5, 0, 0);

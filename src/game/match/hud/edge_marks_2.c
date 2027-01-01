@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
@@ -459,14 +460,14 @@ void EdgeMarks_Build(void *self_, void *arg1) {
     S9DE48 *self = (S9DE48 *)self_;
 
     for (i = 0; i < 8; i++) {
-        pos = Layout_GetPlace(0x78, edgeNameCells[self->x8B8][i]);
+        pos = Layout_GetPlace(FILE_env_game, edgeNameCells[self->x8B8][i]);
         self->x58[i] = pos[0];
         self->x78[i] = pos[1];
     }
-    self->x40 = FileData_LoadPalette(0x78, 0x40047C60);
+    self->x40 = FileData_LoadPalette(FILE_env_game, 0x40047C60);
     self->x48 = 1;
     self->x4C = &self->x40;
-    self->x44 = FileData_LoadPalette(0x78, 0x400CF3C0);
+    self->x44 = FileData_LoadPalette(FILE_env_game, 0x400CF3C0);
     self->x50 = 1;
     self->x54 = &self->x44;
     for (j = 0; j < 4; j++) {
@@ -478,19 +479,19 @@ void EdgeMarks_Build(void *self_, void *arg1) {
         vis9DE48(&self->b[k], 0);
     }
     self->x7A4 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->x7A4, 0x78, 0x40042CE4);
+    SurfBuilder_AddGroup(self->x7A4, FILE_env_game, 0x40042CE4);
     Screen_AttachNode(self->x7B0, (void *)arg1);
     Picture_SetData(self->x7B0, SurfBuilder_Build(self->x7A4, 1));
-    pos = Layout_GetPlace(0x78, 0x40041D6C);
+    pos = Layout_GetPlace(FILE_env_game, 0x40041D6C);
     Pane_SetPosXY(self->x7B0, pos[0], pos[1]);
     self->x8B0 = (void *)((s32 (*)(s32, s32))PlayerPlate_New)((s32)(self->x7B0), (s32)(1));
     Pane_SetRoot(self->x8B0, 0);
     set9DE48(self->x8B0, (void *)gMatch->fielder[0].who);
-    pos = Layout_GetPlace(0x78, 0x40041D60);
+    pos = Layout_GetPlace(FILE_env_game, 0x40041D60);
     Pane_SetPosXY(self->x8B0, pos[0], pos[1]);
     self->x8B4 = (void *)PositionBadge_New(self->x7B0);
     Pane_SetRoot(self->x8B4, 0);
-    pos = Layout_GetPlace(0x78, 0x40041D64);
+    pos = Layout_GetPlace(FILE_env_game, 0x40041D64);
     Pane_SetPosXY(self->x8B4, pos[0], pos[1]);
     ((void (*)(void *, s32))PositionBadge_SetPosition)(self->x8B4, (gMatch->fielder[0].who)[0x62]);
 }
@@ -560,12 +561,12 @@ extern "C" void EdgeMarks_DrawLeftFielder(EdgeMarks *marks, s32 i) {
     EdgeMarks_Project(&at, marks, 10.26739f * gField->fielder[6].x, 10.26739f * gField->fielder[6].z);
     if (marks->offScreen != 0) {
         marks->arrow[i].show(1);
-        Picture_Load(&marks->arrow[i], 0x78, edgeArrows[marks->side]);
+        Picture_Load(&marks->arrow[i], FILE_env_game, edgeArrows[marks->side]);
         Pane_AddX(&marks->arrow[i], 8.0f + at.x);
         Pane_AddY(&marks->arrow[i], 8.0f + at.y);
         Picture_SetPalettes(&marks->arrow[i], marks->paletteA);
         marks->name[0].show(1);
-        Picture_Load(&marks->name[0], 0x78, edgeNames[marks->set][0]);
+        Picture_Load(&marks->name[0], FILE_env_game, edgeNames[marks->set][0]);
         Pane_SetX(&marks->name[0], 4.0f + (at.x + marks->nameX[marks->side]));
         Pane_SetY(&marks->name[0], 8.0f + (at.y + marks->nameY[marks->side]));
     } else {
@@ -582,12 +583,12 @@ extern "C" void EdgeMarks_DrawCenterFielder(EdgeMarks *marks, s32 i) {
     EdgeMarks_Project(&at, marks, 10.26739f * gField->fielder[7].x, 10.26739f * gField->fielder[7].z);
     if (marks->offScreen != 0) {
         marks->arrow[i].show(1);
-        Picture_Load(&marks->arrow[i], 0x78, edgeArrows[marks->side]);
+        Picture_Load(&marks->arrow[i], FILE_env_game, edgeArrows[marks->side]);
         Pane_AddX(&marks->arrow[i], 8.0f + at.x);
         Pane_AddY(&marks->arrow[i], 8.0f + at.y);
         Picture_SetPalettes(&marks->arrow[i], marks->paletteA);
         marks->name[1].show(1);
-        Picture_Load(&marks->name[1], 0x78, edgeNames[marks->set][1]);
+        Picture_Load(&marks->name[1], FILE_env_game, edgeNames[marks->set][1]);
         Pane_SetX(&marks->name[1], 4.0f + (at.x + marks->nameX[marks->side]));
         Pane_SetY(&marks->name[1], 8.0f + (at.y + marks->nameY[marks->side]));
     } else {
@@ -604,12 +605,12 @@ extern "C" void EdgeMarks_DrawRightFielder(EdgeMarks *marks, s32 i) {
     EdgeMarks_Project(&at, marks, 10.26739f * gField->fielder[8].x, 10.26739f * gField->fielder[8].z);
     if (marks->offScreen != 0) {
         marks->arrow[i].show(1);
-        Picture_Load(&marks->arrow[i], 0x78, edgeArrows[marks->side]);
+        Picture_Load(&marks->arrow[i], FILE_env_game, edgeArrows[marks->side]);
         Pane_AddX(&marks->arrow[i], 8.0f + at.x);
         Pane_AddY(&marks->arrow[i], 8.0f + at.y);
         Picture_SetPalettes(&marks->arrow[i], marks->paletteA);
         marks->name[2].show(1);
-        Picture_Load(&marks->name[2], 0x78, edgeNames[marks->set][2]);
+        Picture_Load(&marks->name[2], FILE_env_game, edgeNames[marks->set][2]);
         Pane_SetX(&marks->name[2], 4.0f + (at.x + marks->nameX[marks->side]));
         Pane_SetY(&marks->name[2], 8.0f + (at.y + marks->nameY[marks->side]));
     } else {
@@ -628,7 +629,7 @@ extern "C" void EdgeMarks_DrawFielder(EdgeMarks *marks, s32 i, u32 fielder) {
         EdgeMarks_Project(&at, marks, 10.26739f * *(f32 *)(actor + 0x2C8), 10.26739f * *(f32 *)(actor + 0x2CC));
         if (marks->offScreen != 0) {
             marks->arrow[i].show(1);
-            Picture_Load(&marks->arrow[i], 0x78, edgeArrows[marks->side]);
+            Picture_Load(&marks->arrow[i], FILE_env_game, edgeArrows[marks->side]);
             Pane_AddX(&marks->arrow[i], 8.0f + at.x);
             Pane_AddY(&marks->arrow[i], 8.0f + at.y);
             Picture_SetPalettes(&marks->arrow[i], marks->paletteA);

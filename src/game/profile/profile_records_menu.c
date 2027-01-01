@@ -1,5 +1,6 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/profile/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
@@ -100,7 +101,7 @@ void *ProfileRecordsMenu_New(void *arg0) {
 }
 
 /* packs the screen needs (0 ends the list) */
-const u32 packs_51F064[2] = { 0xC5B, 0 };
+const u32 packs_51F064[2] = { FILE_env_profile_record_main, 0 };
 void *ProfileRecordsMenu_Create(void *arg0) {
     u8 *p = arg0;
     MenuScreen_Create(arg0);
@@ -297,19 +298,19 @@ struct Screen51F5F0 {
 extern "C" void ProfileRecordsMenu_BuildParts(void *arg0) {
     s16 *pos;
     Screen51F5F0 *self = (Screen51F5F0 *)arg0;
-    Screen_AddTitle(self, 0xC5B, 0x40000434);
+    Screen_AddTitle(self, FILE_env_profile_record_main, 0x40000434);
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
     self->panel = (Part51F5F0 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 5), 0);
     Pane_SetRoot(self->panel, 0);
     self->panel->setSize(458.0f, 237.0f);
-    pos = Layout_GetPlace(0xC5B, 0x40000070);
+    pos = Layout_GetPlace(FILE_env_profile_record_main, 0x40000070);
     Pane_SetPosXY(self->panel, pos[0], pos[1]);
     self->helpPanel = (Part51F5F0 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 5), 1);
     Pane_SetRoot(self->helpPanel, 0);
     self->helpPanel->setSize(431.0f, 209.0f);
-    pos = Layout_GetPlace(0xC5B, 0x40000074);
+    pos = Layout_GetPlace(FILE_env_profile_record_main, 0x40000074);
     Pane_SetPosXY(self->helpPanel, pos[0], pos[1]);
     {
         u32 texture[3] = { 0x400004A0, 0x400004E8, 0x40000530 };
@@ -318,20 +319,20 @@ extern "C" void ProfileRecordsMenu_BuildParts(void *arg0) {
             image = self->image[i];
             Screen_AttachNode(image, (void *)Screen_GetLayer(self, 5));
             Pane_SetRoot(image, 0);
-            Picture_Load(image, 0xC5B, texture[i]);
+            Picture_Load(image, FILE_env_profile_record_main, texture[i]);
         }
     }
     self->help = (Part51F5F0 *)HelpBox_New((void *)Screen_GetLayer(self, 4), 0x100, 0x30);
     Pane_SetRoot(self->help, 0);
     HelpBox_SetLines(self->help, 2);
-    pos = Layout_GetPlace(0xC5B, 0x40000078);
+    pos = Layout_GetPlace(FILE_env_profile_record_main, 0x40000078);
     Pane_SetPosXY(self->help, pos[0], pos[1]);
     ((void (*)(void *, void *))HelpBox_SetText)(self->help, ((void *(*)(s32))Profile_GetText)(gProfileRecordHelp[((s32 (*)(void *))ListCursor_GetIndex)(self->list)]));
-    pos = Layout_GetPlace(0xC5B, 0x4000007C);
+    pos = Layout_GetPlace(FILE_env_profile_record_main, 0x4000007C);
     self->x = pos[0];
     self->y = pos[1];
-    self->stepX = Layout_GetPlace(0xC5B, 0x40000080)[0] - self->x;
-    self->stepY = Layout_GetPlace(0xC5B, 0x40000084)[1] - self->y;
+    self->stepX = Layout_GetPlace(FILE_env_profile_record_main, 0x40000080)[0] - self->x;
+    self->stepY = Layout_GetPlace(FILE_env_profile_record_main, 0x40000084)[1] - self->y;
     self->cursor = (Part51F5F0 *)CursorFrame_New((void *)Screen_GetLayer(self, 5), 0);
     Pane_SetRoot(self->cursor, 0);
     CursorFrame_SetKind(self->cursor, 0);

@@ -1,5 +1,6 @@
 /* Functions from 0x00689648 to 0x006912CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -1919,16 +1920,16 @@ void GrowthReviewPage_Build(void *arg0) {
     Math_ClearVec4(v2);
     ScrollListBase_GetLayerNode(arg0, 1);
     *(void **)(self + 0x66C) = Window_New();
-    Window_AddPanelByPair(*(void **)(self + 0x66C), 0xC06, &tbl[4], 0, 4);
-    Window_AddPanelByPair(*(void **)(self + 0x66C), 0xC06, &tbl[2], 1, 0);
-    Window_AddPicture(*(void **)(self + 0x66C), 0xC06, tbl[0], 0, 0);
-    SeasonLayout_GetPictureSpanByPair(v1, 0xC06, &tbl[6]);
+    Window_AddPanelByPair(*(void **)(self + 0x66C), FILE_season_grow, &tbl[4], 0, 4);
+    Window_AddPanelByPair(*(void **)(self + 0x66C), FILE_season_grow, &tbl[2], 1, 0);
+    Window_AddPicture(*(void **)(self + 0x66C), FILE_season_grow, tbl[0], 0, 0);
+    SeasonLayout_GetPictureSpanByPair(v1, FILE_season_grow, &tbl[6]);
     Math_CopyVec4_F118(self + 0x790, v1);
-    SeasonLayout_GetPicturePosition(v0, 0xC06, tbl[6]);
+    SeasonLayout_GetPicturePosition(v0, FILE_season_grow, tbl[6]);
     Pane_SetPos(ScrollListBase_GetLayerNode(arg0, 2), v0);
     PageScrollList_SetEdgeFade(arg0, 0);
     PageScrollList_Init(arg0, 4, 4, self + 0x790);
-    ScrollListBase_AddScrollBarByIds(arg0, 0xC06, &tbl[8], 1);
+    ScrollListBase_AddScrollBarByIds(arg0, FILE_season_grow, &tbl[8], 1);
 }
 
 void *GrowthReviewPage_NewGroup(void *arg0) {

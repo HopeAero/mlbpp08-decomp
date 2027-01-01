@@ -1,5 +1,6 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -698,44 +699,51 @@ extern "C" void LifePlayerBox_Build(void *arg0, void *arg1) {
     s32 j;
     ((void (*)(void *, s32))Pane_SetRoot)(self, 0);
     ((void (*)(void *, void *))ComposedPictureHolder_Set)(AT(0xDC), ((void * (*)(u32))SurfBuilder_Create)(0x40));
-    ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((void * (*)(void *))ComposedPictureHolder_Get)(AT(0xDC)), 0x1093, 0x4000074C);
-    ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((void * (*)(void *))ComposedPictureHolder_Get)(AT(0xDC)), 0x1093, 0x400006BC);
-    ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((void * (*)(void *))ComposedPictureHolder_Get)(AT(0xDC)), 0x1093, 0x40000704);
-    ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((void * (*)(void *))ComposedPictureHolder_Get)(AT(0xDC)), 0x1093, 0x40000794);
-    ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((void * (*)(void *))ComposedPictureHolder_Get)(AT(0xDC)), 0x1093, 0x400007DC);
-    ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((void * (*)(void *))ComposedPictureHolder_Get)(AT(0xDC)), 0x1093, 0x40000824);
-    ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)(((void * (*)(void *))ComposedPictureHolder_Get)(AT(0xDC)), 0x1093, 0x40000680);
+    ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((void * (*)(void *))ComposedPictureHolder_Get)(AT(0xDC)),
+        FILE_mylife_maininfo, 0x4000074C);
+    ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((void * (*)(void *))ComposedPictureHolder_Get)(AT(0xDC)),
+        FILE_mylife_maininfo, 0x400006BC);
+    ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((void * (*)(void *))ComposedPictureHolder_Get)(AT(0xDC)),
+        FILE_mylife_maininfo, 0x40000704);
+    ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((void * (*)(void *))ComposedPictureHolder_Get)(AT(0xDC)),
+        FILE_mylife_maininfo, 0x40000794);
+    ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((void * (*)(void *))ComposedPictureHolder_Get)(AT(0xDC)),
+        FILE_mylife_maininfo, 0x400007DC);
+    ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((void * (*)(void *))ComposedPictureHolder_Get)(AT(0xDC)),
+        FILE_mylife_maininfo, 0x40000824);
+    ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)(((void * (*)(void *))ComposedPictureHolder_Get)(AT(0xDC)),
+        FILE_mylife_maininfo, 0x40000680);
     ((void (*)(void *, void *))Screen_AttachNode)(AT(0xE0), self);
     ((void (*)(void *, s32))Pane_SetRoot)(AT(0xE0), 0);
     ((void (*)(void *, void *))Picture_SetData)(AT(0xE0), ((void * (*)(void *, s32))SurfBuilder_Build)(((void * (*)(void *))ComposedPictureHolder_Get)(AT(0xDC)), 1));
     ((void (*)(void *, void *))PlayerPlateHolder_Set)(AT(0x4E0), ((void * (*)(void *, s32))PlayerPlate_New)(AT(0xE0), 1));
     ((void (*)(void *, s32))Pane_SetRoot)(((void * (*)(void *))PlayerPlateHolder_Access)(AT(0x4E0)), 0);
-    p = ((s16 * (*)(s32, s32))Layout_GetPlace)(0x1093, 0x40000080);
+    p = ((s16 * (*)(s32, s32))Layout_GetPlace)(FILE_mylife_maininfo, 0x40000080);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(((void * (*)(void *))PlayerPlateHolder_Access)(AT(0x4E0)), p[0], p[1]);
     ((void (*)(void *, void *))FormIconHolder_Set)(AT(0x504), ((void * (*)(void *, void *))FormIcon_New)(AT(0xE0), arg1));
     ((void (*)(void *, s32))Pane_SetRoot)(((void * (*)(void *))FormIconHolder_Access)(AT(0x504)), 0);
-    p = ((s16 * (*)(s32, s32))Layout_GetPlace)(0x1093, 0x40000084);
+    p = ((s16 * (*)(s32, s32))Layout_GetPlace)(FILE_mylife_maininfo, 0x40000084);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(((void * (*)(void *))FormIconHolder_Access)(AT(0x504)), p[0], p[1]);
     ((void (*)(void *, void *))Screen_AttachNode)(AT(0x2E0), AT(0xE0));
     ((void (*)(void *, s32))Pane_SetRoot)(AT(0x2E0), 0);
-    ((void (*)(void *, s32, s32))Picture_Load)(AT(0x2E0), 0x1093, stateMsgs4958E4[0]);
-    p = ((s16 * (*)(s32, s32))Layout_GetPlace)(0x1093, 0x40000088);
+    ((void (*)(void *, s32, s32))Picture_Load)(AT(0x2E0), FILE_mylife_maininfo, stateMsgs4958E4[0]);
+    p = ((s16 * (*)(s32, s32))Layout_GetPlace)(FILE_mylife_maininfo, 0x40000088);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(AT(0x2E0), p[0], p[1]);
     ((void (*)(void *, s32))Picture_SetAutoPos)(AT(0x2E0), 0);
     ((void (*)(void *, void *))SeasonTeamCellHolder_Set)(AT(0x500), ((void * (*)(void *, s32, s32))SeasonTeamCell_New)(AT(0xE0), 0, 0));
     ((void (*)(void *, s32))Pane_SetRoot)(((void * (*)(void *))SeasonTeamCellHolder_Access)(AT(0x500)), 0);
-    p = ((s16 * (*)(s32, s32))Layout_GetPlace)(0x1093, 0x4000008C);
+    p = ((s16 * (*)(s32, s32))Layout_GetPlace)(FILE_mylife_maininfo, 0x4000008C);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(((void * (*)(void *))SeasonTeamCellHolder_Access)(AT(0x500)), p[0], p[1]);
     ((void (*)(void *, void *))Screen_AttachNode)(AT(0x1E0), AT(0xE0));
     ((void (*)(void *, s32))Pane_SetRoot)(AT(0x1E0), 0);
-    ((void (*)(void *, s32, s32))Picture_Load)(AT(0x1E0), 0x1093, mainMsgs4958E4[0]);
-    p = ((s16 * (*)(s32, s32))Layout_GetPlace)(0x1093, 0x40000090);
+    ((void (*)(void *, s32, s32))Picture_Load)(AT(0x1E0), FILE_mylife_maininfo, mainMsgs4958E4[0]);
+    p = ((s16 * (*)(s32, s32))Layout_GetPlace)(FILE_mylife_maininfo, 0x40000090);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(AT(0x1E0), p[0], p[1]);
     ((void (*)(void *, s32))Picture_SetAutoPos)(AT(0x1E0), 0);
     ((void (*)(void *, void *))Screen_AttachNode)(AT(0x3E0), AT(0xE0));
     ((void (*)(void *, s32))Pane_SetRoot)(AT(0x3E0), 0);
-    ((void (*)(void *, s32, s32))Picture_Load)(AT(0x3E0), 0x1095, positionMsgs4958E4[0]);
-    p = ((s16 * (*)(s32, s32))Layout_GetPlace)(0x1093, 0x4000009C);
+    ((void (*)(void *, s32, s32))Picture_Load)(AT(0x3E0), FILE_mylife_common_week, positionMsgs4958E4[0]);
+    p = ((s16 * (*)(s32, s32))Layout_GetPlace)(FILE_mylife_maininfo, 0x4000009C);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(AT(0x3E0), p[0], p[1]);
     ((void (*)(void *, s32))Picture_SetAutoPos)(AT(0x3E0), 0);
     for (i = 0; i < 7; i++) {
@@ -743,23 +751,23 @@ extern "C" void LifePlayerBox_Build(void *arg0, void *arg1) {
         ((void (*)(void *, s32))Pane_SetRoot)(((void * (*)(void *))NumberTextHolder_Access)(AT(0x4E4) + i * 4), 0);
         ((void (*)(void *, s32))NumberText_SetAlign)(((void * (*)(void *))NumberTextHolder_Access)(AT(0x4E4) + i * 4), 1);
         ((void (*)(void *, s32))NumberText_SetColor)(((void * (*)(void *))NumberTextHolder_Access)(AT(0x4E4) + i * 4), columnFonts495AB8[i]);
-        p = ((s16 * (*)(s32, s32))Layout_GetPlace)(0x1093, columnRects495AB8[i]);
+        p = ((s16 * (*)(s32, s32))Layout_GetPlace)(FILE_mylife_maininfo, columnRects495AB8[i]);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(((void * (*)(void *))NumberTextHolder_Access)(AT(0x4E4) + i * 4), p[0], p[1]);
     }
     for (j = 0; j < 2; j++) {
         ((void (*)(void *, void *))LifeGaugeHolder_Set)(AT(0x508) + j * 4, ((void * (*)(void *, s32))LifeGauge_New)(AT(0xE0), j));
-        p = ((s16 * (*)(s32, s32))Layout_GetPlace)(0x1093, gaugeRects495AB8[j]);
+        p = ((s16 * (*)(s32, s32))Layout_GetPlace)(FILE_mylife_maininfo, gaugeRects495AB8[j]);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(((void * (*)(void *))LifeGaugeHolder_Access)(AT(0x508) + j * 4), p[0], p[1]);
     }
     ((void (*)(void *, void *))Screen_AttachNode)(AT(0x520), AT(0xE0));
     ((void (*)(void *, s32))Pane_SetRoot)(AT(0x520), 0);
-    ((void (*)(void *, s32, s32))Picture_Load)(AT(0x520), 0x1093, frameMsg495AB8[0]);
-    *(s32 *)AT(0x510) = ((s16 * (*)(s32, s32))Layout_GetPlace)(0x1093, 0x400000C0)[0];
-    p = ((s16 * (*)(s32, s32))Layout_GetPlace)(0x1093, 0x400000BC);
+    ((void (*)(void *, s32, s32))Picture_Load)(AT(0x520), FILE_mylife_maininfo, frameMsg495AB8[0]);
+    *(s32 *)AT(0x510) = ((s16 * (*)(s32, s32))Layout_GetPlace)(FILE_mylife_maininfo, 0x400000C0)[0];
+    p = ((s16 * (*)(s32, s32))Layout_GetPlace)(FILE_mylife_maininfo, 0x400000BC);
     *(s32 *)AT(0x510) -= p[0];
     ((void (*)(void *, void *))fn_1_71920)(AT(0x620), p);
     *(s16 *)AT(0x620) = *(s16 *)AT(0x620) + *(s32 *)AT(0x510) * 11;
-    ((void (*)(void *, s32, s32))Picture_Load)(AT(0x520), 0x1093, frameMsg495AB8[0]);
+    ((void (*)(void *, s32, s32))Picture_Load)(AT(0x520), FILE_mylife_maininfo, frameMsg495AB8[0]);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(AT(0x520), *(s16 *)AT(0x620), *(s16 *)AT(0x622));
 }
 #pragma cplusplus reset
@@ -806,13 +814,13 @@ extern "C" void LifePlayerBox_SetValues(void *arg0, E4960BC *e) {
     NumberText_SetValue(((void *(*)(void *))NumberTextHolder_Access)(self + 0x4F4), e->x28, 1, 0);
     ((void (*)(void *, s32))NumberText_SetSymbol)(((void *(*)(void *))NumberTextHolder_Access)(self + 0x4F8), 10);
     ((void (*)(void *, s32))NumberText_SetSymbol)(((void *(*)(void *))NumberTextHolder_Access)(self + 0x4FC), 10);
-    Picture_Load(self + 0x2E0, 0x1093, stateMsgs4958E4[e->x10]);
+    Picture_Load(self + 0x2E0, FILE_mylife_maininfo, stateMsgs4958E4[e->x10]);
     if (e->x11 != 0) {
-        Picture_Load(self + 0x1E0, 0x1093, mainMsgs4958E4[0]);
+        Picture_Load(self + 0x1E0, FILE_mylife_maininfo, mainMsgs4958E4[0]);
     } else {
-        Picture_Load(self + 0x1E0, 0x1093, mainMsgs4958E4[1]);
+        Picture_Load(self + 0x1E0, FILE_mylife_maininfo, mainMsgs4958E4[1]);
     }
-    Picture_Load(self + 0x3E0, 0x1095, positionMsgs4958E4[e->x2c]);
+    Picture_Load(self + 0x3E0, FILE_mylife_common_week, positionMsgs4958E4[e->x2c]);
     ((void (*)(void *, s32))LifeGauge_SetValue)(((void *(*)(void *))LifeGaugeHolder_Access)(self + 0x508), e->x14);
     ((void (*)(void *, s32))LifeGauge_SetValue)(((void *(*)(void *))LifeGaugeHolder_Access)(self + 0x50C), e->x18);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x520, *(s16 *)(self + 0x620) - Width4960BC(e->x1c) * *(s32 *)(self + 0x510), *(s16 *)(self + 0x622));

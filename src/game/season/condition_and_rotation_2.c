@@ -1,5 +1,6 @@
 /* Functions from 0x0057C428 to 0x00587F4C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -1495,39 +1496,39 @@ extern "C" void TeamPitchList_BuildColumns(Page57F618 *self, void *arg1) {
     layout.rows = 0x2C;
     layout.shownRows = 11;
     layout.margin = 8;
-    layout.headHeight = SeasonLayout_GetMarkerHeight(0xC1E, headEdges.at[0], headEdges.at[1]);
-    layout.rowStep = SeasonLayout_GetMarkerHeight(0xC1E, headEdges.at[1], headEdges.at[2]);
+    layout.headHeight = SeasonLayout_GetMarkerHeight(FILE_season_list, headEdges.at[0], headEdges.at[1]);
+    layout.rowStep = SeasonLayout_GetMarkerHeight(FILE_season_list, headEdges.at[1], headEdges.at[2]);
     layout.mode = 2;
     {
-        f32 v = SeasonLayout_GetMarkerWidth(0xC1E, firstEdges.at[0], firstEdges.at[1]);
+        f32 v = SeasonLayout_GetMarkerWidth(FILE_season_list, firstEdges.at[0], firstEdges.at[1]);
         ColumnWidthList_Add(layout.widths, &v);
     }
     {
-        f32 v = SeasonLayout_GetMarkerWidth(0xC1E, firstEdges.at[1], firstEdges.at[2]);
+        f32 v = SeasonLayout_GetMarkerWidth(FILE_season_list, firstEdges.at[1], firstEdges.at[2]);
         ColumnWidthList_Add(layout.widths, &v);
     }
     for (int i = 0; i < 15; i++) {
-        f32 v = SeasonLayout_GetMarkerWidth(0xC1E, columnEdges.at[i], columnEdges.at[i + 1]);
+        f32 v = SeasonLayout_GetMarkerWidth(FILE_season_list, columnEdges.at[i], columnEdges.at[i + 1]);
         ColumnWidthList_Add(layout.widths, &v);
     }
     {
         Place57F618 area;
-        SeasonLayout_GetIntegerBounds(&area, 0xC1E, corners.at[0], corners.at[1]);
+        SeasonLayout_GetIntegerBounds(&area, FILE_season_list, corners.at[0], corners.at[1]);
         layout.rowHeight = Rect_GetHeight(&area);
     }
     {
         Place57F618 place;
-        SeasonLayout_GetPicturePosition(&place, 0xC1E, corners.at[0]);
+        SeasonLayout_GetPicturePosition(&place, FILE_season_list, corners.at[0]);
         Math_CopyVec4_F118(&layout.rowPlace, &place);
     }
     {
         Place57F618 area;
-        SeasonLayout_GetIntegerBounds(&area, 0xC1E, corners.at[2], corners.at[3]);
+        SeasonLayout_GetIntegerBounds(&area, FILE_season_list, corners.at[2], corners.at[3]);
         layout.barWidth = Rect_GetWidth(&area);
     }
     {
         Place57F618 place;
-        SeasonLayout_GetPicturePosition(&place, 0xC1E, corners.at[2]);
+        SeasonLayout_GetPicturePosition(&place, FILE_season_list, corners.at[2]);
         Math_CopyVec4_F118(&layout.barPlace, &place);
     }
     StatsRowList_SetDisplay(self, &layout);
@@ -1535,12 +1536,12 @@ extern "C" void TeamPitchList_BuildColumns(Page57F618 *self, void *arg1) {
     self->heads[0] = Window_New(StatsRowList_GetHeaderStrip(self, 0));
     Pane_SetRoot(self->heads[0], 0);
     Window_SetImmediateDraw(self->heads[0], 0);
-    Window_AddPictureArray(self->heads[0], 0xC1E, headPictures.at, 2, 0, 0);
+    Window_AddPictureArray(self->heads[0], FILE_season_list, headPictures.at, 2, 0, 0);
     Window_FlushBatch(self->heads[0]);
     self->heads[1] = Window_New(StatsRowList_GetHeaderStrip(self, 1));
     Pane_SetRoot(self->heads[1], 0);
     Window_SetImmediateDraw(self->heads[1], 0);
-    Window_AddText(self->heads[1], 0xC1E, titlePicture.at[0], 0, 0);
+    Window_AddText(self->heads[1], FILE_season_list, titlePicture.at[0], 0, 0);
     Window_FlushBatch(self->heads[1]);
     for (int i = 0; i < 11; i++) {
         row = StatsRowList_GetRowWidget(self, 0, i);
@@ -1550,14 +1551,14 @@ extern "C" void TeamPitchList_BuildColumns(Page57F618 *self, void *arg1) {
         Pane_SetRoot(self->names[i], 0);
         {
             Place57F618 place;
-            SeasonLayout_GetPicturePosition(&place, 0xC1E, iconPlaces.at[0]);
+            SeasonLayout_GetPicturePosition(&place, FILE_season_list, iconPlaces.at[0]);
             Pane_SetPos(self->names[i], &place);
         }
         self->pictures[i] = FormIcon_New(row, self);
         Pane_SetRoot(self->pictures[i], 0);
         {
             Place57F618 place;
-            SeasonLayout_GetPicturePosition(&place, 0xC1E, iconPlaces.at[1]);
+            SeasonLayout_GetPicturePosition(&place, FILE_season_list, iconPlaces.at[1]);
             Pane_SetPos(self->pictures[i], &place);
         }
         row = StatsRowList_GetRowWidget(self, 1, i);
@@ -1568,21 +1569,21 @@ extern "C" void TeamPitchList_BuildColumns(Page57F618 *self, void *arg1) {
             Pane_SetRoot(self->numbers[k], 0);
             NumberText_SetAlign(self->numbers[k], 1);
             Place57F618 place;
-            SeasonLayout_GetPicturePosition(&place, 0xC1E, numberPlaces.at[j]);
+            SeasonLayout_GetPicturePosition(&place, FILE_season_list, numberPlaces.at[j]);
             Pane_SetPos(self->numbers[k], &place);
         }
         ((Shape57F618 *)self->numbers[(s32)i * 15])->show(0);
-        self->frames[i] = Picture_AddFromFile(row, 0xC1E, framePictures.at[1], framePlace.at[0]);
+        self->frames[i] = Picture_AddFromFile(row, FILE_season_list, framePictures.at[1], framePlace.at[0]);
         for (int j = 0; j < 4; j++) {
             int k = i * 4 + j;
             self->grades[k] = SeasonGradeIcon_New(row);
             Pane_SetRoot(self->grades[k], 0);
             Place57F618 place;
-            SeasonLayout_GetPicturePosition(&place, 0xC1E, gradePlaces.at[j]);
+            SeasonLayout_GetPicturePosition(&place, FILE_season_list, gradePlaces.at[j]);
             Pane_SetPos(self->grades[k], &place);
         }
     }
-    ScrollListBase_ShowPageCounter(self, 0xC1E, scrollPlaces.at);
+    ScrollListBase_ShowPageCounter(self, FILE_season_list, scrollPlaces.at);
     StatsListDisplay_Destroy(&layout, -1);
 }
 #pragma cplusplus reset
@@ -1607,8 +1608,8 @@ extern "C" void TeamPitchList_DrawVisibleRows(Self57FD00 *self) {
             while (((s32 (*)(void *, void *))ScrollRangeListIter_NotEqual)(&it, (((void (*)(void *, void *))ScrollRangeList_End)(&end, list), &end))) {
                 j = ((s32 *(*)(void *))ScrollRangeListIter_Deref)(&it)[1];
                 d = self->recs[((s32 *(*)(void *))ScrollRangeListIter_Deref)(&it)[0]];
-                Picture_Load(self->x13B0[j].a, 0xC1E, lbl_1_data_14B8F8[d->id]);
-                ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&pos, 0xC1E, (*(s32 *)lbl_1_data_14B8F0));
+                Picture_Load(self->x13B0[j].a, FILE_season_list, lbl_1_data_14B8F8[d->id]);
+                ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&pos, FILE_season_list, (*(s32 *)lbl_1_data_14B8F0));
                 Pane_SetPos(self->x13B0[j].a, &pos);
                 self->x1014[j]->vf48(d->x8);
                 ((void (*)(void *, s32))FormIcon_SetForm)(self->x1040[j], d->x4);

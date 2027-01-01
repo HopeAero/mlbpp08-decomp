@@ -1,5 +1,6 @@
 /* Functions from 0x00166D88 to 0x0016FAE0 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/model/types.h"
 #include "engine/scene/node.h"
@@ -1245,15 +1246,15 @@ extern "C" void Model_DressPlayer(u8 *arg0)
     if ((*(s32 *)(p + 0x60) >= 1 && 5 >= *(s32 *)(p + 0x60)) ||
         (*(s32 *)(p + 0x64) >= 1 && 5 >= *(s32 *)(p + 0x64))) {
         s32 *row = s16AF54Table1;
-        PieceSlot_SetPalette(p + 0x190, (void *)0x6A1, row[*(s32 *)(p + 0x1B88)]);
+        PieceSlot_SetPalette(p + 0x190, (void *)FILE_PWM_mdl_main_Common, row[*(s32 *)(p + 0x1B88)]);
     } else {
         s32 *row = lbl_1_data_25FC8;
-        PieceSlot_SetPalette(p + 0x190, (void *)0x6A1, row[*(s32 *)(p + 0x1B88)]);
+        PieceSlot_SetPalette(p + 0x190, (void *)FILE_PWM_mdl_main_Common, row[*(s32 *)(p + 0x1B88)]);
     }
     {
         s32 *row = s16AF54Table2;
-        PieceSlot_SetPalette(p + 0x170, (void *)0x6A1, row[*(s32 *)(p + 0x1B8C)]);
-        PieceSlot_SetPalette(p + 0x180, (void *)0x6A1, row[*(s32 *)(p + 0x1B90)]);
+        PieceSlot_SetPalette(p + 0x170, (void *)FILE_PWM_mdl_main_Common, row[*(s32 *)(p + 0x1B8C)]);
+        PieceSlot_SetPalette(p + 0x180, (void *)FILE_PWM_mdl_main_Common, row[*(s32 *)(p + 0x1B90)]);
     }
     Model_ShowGlassesAndEarrings(p);
     switch (*(s32 *)(p + 0x1B70)) {
@@ -1662,16 +1663,16 @@ void Model_ShowHairAndBeard(u8 *p) {
             break;
         }
     }
-    PieceSlot_SetPicture(p + 0x1D0, (void *)0x686, hairTextures[*(s32 *)(p + 0x1B94)]);
-    PieceSlot_SetPalette(p + 0x1E0, (void *)0x686, hairPalettes[*(s32 *)(p + 0x1B94)]);
+    PieceSlot_SetPicture(p + 0x1D0, (void *)FILE_PWM_mdl_main_Parts, hairTextures[*(s32 *)(p + 0x1B94)]);
+    PieceSlot_SetPalette(p + 0x1E0, (void *)FILE_PWM_mdl_main_Parts, hairPalettes[*(s32 *)(p + 0x1B94)]);
     Model_ShowBeard(p, *(s32 *)(p + 0x1BAC));
-    PieceSlot_SetPicture(p + 0x1F0, (void *)0x686, beardTextures[*(s32 *)(p + 0x1B98)]);
-    PieceSlot_SetPalette(p + 0x200, (void *)0x686, beardPalettes[*(s32 *)(p + 0x1B98)]);
+    PieceSlot_SetPicture(p + 0x1F0, (void *)FILE_PWM_mdl_main_Parts, beardTextures[*(s32 *)(p + 0x1B98)]);
+    PieceSlot_SetPalette(p + 0x200, (void *)FILE_PWM_mdl_main_Parts, beardPalettes[*(s32 *)(p + 0x1B98)]);
 }
 /* The glasses (or eye paint) and the earrings: a batter only shows the one the helmet does not cover. */
 void Model_ShowGlassesAndEarrings(u8 *p) {
     Model_ShowGlasses(p, *(s32 *)(p + 0x1BB0));
-    PieceSlot_SetPalette(p + 0x210, (void *)0x686, glassesPalettes_26110[*(s32 *)(p + 0x1B9C)]);
+    PieceSlot_SetPalette(p + 0x210, (void *)FILE_PWM_mdl_main_Parts, glassesPalettes_26110[*(s32 *)(p + 0x1B9C)]);
     if (*(s32 *)(p + 0x1B84) == 2) {
         Model_ShowRightEarring(p, -1);
         Model_ShowLeftEarring(p, -1);
@@ -1734,8 +1735,8 @@ void Model_ShowGlassesAndEarrings(u8 *p) {
             break;
         }
     }
-    PieceSlot_SetPalette(p + 0x220, (void *)0x686, earringPalettes_26150[*(s32 *)(p + 0x1BA4)]);
-    PieceSlot_SetPalette(p + 0x230, (void *)0x686, earringPalettes_26150[*(s32 *)(p + 0x1BA4)]);
+    PieceSlot_SetPalette(p + 0x220, (void *)FILE_PWM_mdl_main_Parts, earringPalettes_26150[*(s32 *)(p + 0x1BA4)]);
+    PieceSlot_SetPalette(p + 0x230, (void *)FILE_PWM_mdl_main_Parts, earringPalettes_26150[*(s32 *)(p + 0x1BA4)]);
 }
 
 extern void *Model_GetLifeCharacter(s32);
@@ -1797,42 +1798,42 @@ void Model_LoadFace(u8 *arg0) {
         if (*(u32 *)(arg0 + 0x1BBC) - 0xE1 <= 0x13) {
             PieceSlot_SetPicture(arg0 + 0x1B0, (void *)entry[0], entry[4]);
         } else {
-            PieceSlot_SetPicture(arg0 + 0x1B0, (void *)0x6A1, 0x40007880);
+            PieceSlot_SetPicture(arg0 + 0x1B0, (void *)FILE_PWM_mdl_main_Common, 0x40007880);
         }
         break;
     case 8:
         if (*(u32 *)(arg0 + 0x1BBC) - 0xE1 <= 0x13) {
             PieceSlot_SetPicture(arg0 + 0x1B0, (void *)entry[0], entry[4]);
         } else {
-            PieceSlot_SetPicture(arg0 + 0x1B0, (void *)0x6A1, 0x400082C0);
+            PieceSlot_SetPicture(arg0 + 0x1B0, (void *)FILE_PWM_mdl_main_Common, 0x400082C0);
         }
         break;
     case 9:
         if (*(u32 *)(arg0 + 0x1BBC) - 0xE1 <= 0x13) {
             PieceSlot_SetPicture(arg0 + 0x1B0, (void *)entry[0], entry[5]);
         } else {
-            PieceSlot_SetPicture(arg0 + 0x1B0, (void *)0x6A1, 0x40008D00);
+            PieceSlot_SetPicture(arg0 + 0x1B0, (void *)FILE_PWM_mdl_main_Common, 0x40008D00);
         }
         break;
     case 10:
         if (*(u32 *)(arg0 + 0x1BBC) - 0xE1 <= 0x13) {
             PieceSlot_SetPicture(arg0 + 0x1B0, (void *)entry[0], entry[5]);
         } else {
-            PieceSlot_SetPicture(arg0 + 0x1B0, (void *)0x6A1, 0x40009740);
+            PieceSlot_SetPicture(arg0 + 0x1B0, (void *)FILE_PWM_mdl_main_Common, 0x40009740);
         }
         break;
     case 11:
         if (*(u32 *)(arg0 + 0x1BBC) - 0xE1 <= 0x13) {
             PieceSlot_SetPicture(arg0 + 0x1B0, (void *)entry[0], entry[1]);
         } else {
-            PieceSlot_SetPicture(arg0 + 0x1B0, (void *)0x6A1, 0x4000A180);
+            PieceSlot_SetPicture(arg0 + 0x1B0, (void *)FILE_PWM_mdl_main_Common, 0x4000A180);
         }
         break;
     case 12:
         if (*(u32 *)(arg0 + 0x1BBC) - 0xE1 <= 0x13) {
             PieceSlot_SetPicture(arg0 + 0x1B0, (void *)entry[0], entry[1]);
         } else {
-            PieceSlot_SetPicture(arg0 + 0x1B0, (void *)0x6A1, 0x4000ABC0);
+            PieceSlot_SetPicture(arg0 + 0x1B0, (void *)FILE_PWM_mdl_main_Common, 0x4000ABC0);
         }
         break;
     case 13:
@@ -1845,9 +1846,9 @@ void Model_LoadFace(u8 *arg0) {
         items = *(u8 **)(info + 0x8C);
         if (items != NULL) {
             s32 index = *(s32 *)(arg0 + 0x1BB8) % *(s32 *)(info + 0x90);
-            PieceSlot_SetPalette(arg0 + 0x1C0, (void *)0xC19, *(s32 *)(items + index * 0x10 + 8));
+            PieceSlot_SetPalette(arg0 + 0x1C0, (void *)FILE_PWM_success, *(s32 *)(items + index * 0x10 + 8));
         } else {
-            PieceSlot_SetPalette(arg0 + 0x1C0, (void *)0xC19, *(s32 *)(info + 0x84));
+            PieceSlot_SetPalette(arg0 + 0x1C0, (void *)FILE_PWM_success, *(s32 *)(info + 0x84));
         }
         return;
     }
@@ -1882,7 +1883,7 @@ extern void *Uniform_GetChestLetterPlace(s32);
 void Model_LoadUniform(u8 *p) {
     if (*(s32 **)(p + 0x1BC0) != 0) {
         int style;
-        PieceSlot_SetPicture(p + 0x8C, (void *)0x6A1, (*(s32 **)(p + 0x1BC0))[1]);
+        PieceSlot_SetPicture(p + 0x8C, (void *)FILE_PWM_mdl_main_Common, (*(s32 **)(p + 0x1BC0))[1]);
         PieceSlot_SetPalette(p + 0x9C, (void *)(*(s32 **)(p + 0x1BC0))[0], (*(s32 **)(p + 0x1BC0))[2]);
         PieceSlot_SetPicture(p + 0x11C, (void *)(*(s32 **)(p + 0x1BC0))[0], (*(s32 **)(p + 0x1BC0))[3]);
         PieceSlot_SetPalette(p + 0x14C, (void *)(*(s32 **)(p + 0x1BC0))[0], (*(s32 **)(p + 0x1BC0))[4]);
@@ -1892,9 +1893,9 @@ void Model_LoadUniform(u8 *p) {
         PieceSlot_SetPalette(p + 0x14C, (void *)(*(s32 **)(p + 0x1BC0))[0], (*(s32 **)(p + 0x1BC0))[4]);
         PieceSlot_SetPicture(p + 0x12C, (void *)(*(s32 **)(p + 0x1BC0))[0], (*(s32 **)(p + 0x1BC0))[5]);
         PieceSlot_SetPalette(p + 0x15C, (void *)(*(s32 **)(p + 0x1BC0))[0], (*(s32 **)(p + 0x1BC0))[6]);
-        PieceSlot_SetPicture(p + 0xAC, (void *)0x6A1, (*(s32 **)(p + 0x1BC0))[9]);
+        PieceSlot_SetPicture(p + 0xAC, (void *)FILE_PWM_mdl_main_Common, (*(s32 **)(p + 0x1BC0))[9]);
         PieceSlot_SetPalette(p + 0xCC, (void *)(*(s32 **)(p + 0x1BC0))[0], (*(s32 **)(p + 0x1BC0))[10]);
-        PieceSlot_SetPicture(p + 0xBC, (void *)0x6A1, (*(s32 **)(p + 0x1BC0))[11]);
+        PieceSlot_SetPicture(p + 0xBC, (void *)FILE_PWM_mdl_main_Common, (*(s32 **)(p + 0x1BC0))[11]);
         PieceSlot_SetPalette(p + 0xDC, (void *)(*(s32 **)(p + 0x1BC0))[0], (*(s32 **)(p + 0x1BC0))[12]);
         PieceSlot_SetPalette(p + 0x1A0, (void *)(*(s32 **)(p + 0x1BC0))[0], (*(s32 **)(p + 0x1BC0))[14]);
         style = (s32)Uniform_GetChestLetterPlace((*(s32 **)(p + 0x1BC0))[15]);
@@ -2306,12 +2307,12 @@ void Model_DressSuccessCharacter(u8 *self)
         s32 a = *(s32 *)(self + 0x60);
         if (a == 1 || a == 2 || a == 3 || a == 4 || a == 5 ||
             *(s32 *)(self + 0x64) == 1 || *(s32 *)(self + 0x64) == 2 || *(s32 *)(self + 0x64) == 3 || *(s32 *)(self + 0x64) == 4 || *(s32 *)(self + 0x64) == 5) {
-            PieceSlot_SetPalette(self + 0x190, (void *)0x6A1, s16AF54Table1[*(s32 *)(self + 0x1B88)]);
+            PieceSlot_SetPalette(self + 0x190, (void *)FILE_PWM_mdl_main_Common, s16AF54Table1[*(s32 *)(self + 0x1B88)]);
         } else {
-            PieceSlot_SetPalette(self + 0x190, (void *)0x6A1, lbl_1_data_25FC8[*(s32 *)(self + 0x1B88)]);
+            PieceSlot_SetPalette(self + 0x190, (void *)FILE_PWM_mdl_main_Common, lbl_1_data_25FC8[*(s32 *)(self + 0x1B88)]);
         }
-        PieceSlot_SetPalette(self + 0x170, (void *)0x6A1, s16AF54Table2[*(s32 *)(self + 0x1B8C)]);
-        PieceSlot_SetPalette(self + 0x180, (void *)0x6A1, s16AF54Table2[*(s32 *)(self + 0x1B90)]);
+        PieceSlot_SetPalette(self + 0x170, (void *)FILE_PWM_mdl_main_Common, s16AF54Table2[*(s32 *)(self + 0x1B8C)]);
+        PieceSlot_SetPalette(self + 0x180, (void *)FILE_PWM_mdl_main_Common, s16AF54Table2[*(s32 *)(self + 0x1B90)]);
     }
     Model_ShowGlasses(self, -1);
     Model_ShowRightEarring(self, -1);
@@ -2430,33 +2431,33 @@ void Model_DressLifeCharacter(u8 *p) {
     Model_ShowLeftEarGuard(p, -1);
     Model_ShowChestPiece(p, who[1]);
     if (who[3] != 0) {
-        PieceSlot_SetPalette(p + 0xFC, (void *)0xF7B, who[3]);
+        PieceSlot_SetPalette(p + 0xFC, (void *)FILE_PWM_mylife, who[3]);
     }
     Model_SetSpecialHead(p, -1);
     Model_ShowSpecialMask(p, -1);
     Model_ShowMiiFace(p, -1);
     if (((u8 *)who)[0x14]) {
         Model_ShowHair(p, *(s32 *)(p + 0x1BA8), 0);
-        PieceSlot_SetPicture(p + 0x1D0, (void *)0x686, hairTextures[*(s32 *)(p + 0x1B94)]);
-        PieceSlot_SetPalette(p + 0x1E0, (void *)0x686, hairPalettes[*(s32 *)(p + 0x1B94)]);
+        PieceSlot_SetPicture(p + 0x1D0, (void *)FILE_PWM_mdl_main_Parts, hairTextures[*(s32 *)(p + 0x1B94)]);
+        PieceSlot_SetPalette(p + 0x1E0, (void *)FILE_PWM_mdl_main_Parts, hairPalettes[*(s32 *)(p + 0x1B94)]);
     } else {
         Model_ShowHair(p, -1, 0);
     }
     if (((u8 *)who)[0x15]) {
         Model_ShowBeard(p, *(s32 *)(p + 0x1BAC));
-        PieceSlot_SetPicture(p + 0x1F0, (void *)0x686, beardTextures[*(s32 *)(p + 0x1B98)]);
-        PieceSlot_SetPalette(p + 0x200, (void *)0x686, beardPalettes[*(s32 *)(p + 0x1B98)]);
+        PieceSlot_SetPicture(p + 0x1F0, (void *)FILE_PWM_mdl_main_Parts, beardTextures[*(s32 *)(p + 0x1B98)]);
+        PieceSlot_SetPalette(p + 0x200, (void *)FILE_PWM_mdl_main_Parts, beardPalettes[*(s32 *)(p + 0x1B98)]);
     } else {
         Model_ShowBeard(p, -1);
     }
-    PieceSlot_SetPalette(p + 0x170, (void *)0x6A1, s16AF54Table2[who[2]]);
-    PieceSlot_SetPalette(p + 0x180, (void *)0x6A1, s16AF54Table2[who[2]]);
+    PieceSlot_SetPalette(p + 0x170, (void *)FILE_PWM_mdl_main_Common, s16AF54Table2[who[2]]);
+    PieceSlot_SetPalette(p + 0x180, (void *)FILE_PWM_mdl_main_Common, s16AF54Table2[who[2]]);
     if (((u8 *)who)[0x16]) {
         Model_ShowGlasses(p, *(s32 *)(p + 0x1BB0));
     } else {
         Model_ShowGlasses(p, -1);
     }
-    PieceSlot_SetPalette(p + 0x210, (void *)0x686, glassesPalettes_26110[*(s32 *)(p + 0x1B9C)]);
+    PieceSlot_SetPalette(p + 0x210, (void *)FILE_PWM_mdl_main_Parts, glassesPalettes_26110[*(s32 *)(p + 0x1B9C)]);
     if (((u8 *)who)[0x17]) {
         switch (*(s32 *)(p + 0x1BA0)) {
         case 0:
@@ -2480,8 +2481,8 @@ void Model_DressLifeCharacter(u8 *p) {
         Model_ShowRightEarring(p, -1);
         Model_ShowLeftEarring(p, -1);
     }
-    PieceSlot_SetPalette(p + 0x220, (void *)0x686, earringPalettes_26150[*(s32 *)(p + 0x1BA4)]);
-    PieceSlot_SetPalette(p + 0x230, (void *)0x686, earringPalettes_26150[*(s32 *)(p + 0x1BA4)]);
+    PieceSlot_SetPalette(p + 0x220, (void *)FILE_PWM_mdl_main_Parts, earringPalettes_26150[*(s32 *)(p + 0x1BA4)]);
+    PieceSlot_SetPalette(p + 0x230, (void *)FILE_PWM_mdl_main_Parts, earringPalettes_26150[*(s32 *)(p + 0x1BA4)]);
     Model_SetNumberVisible(p, 1);
     Model_SetChestLetterVisible(p, 1);
     Model_SetCapLetterVisible(p, 1);
@@ -2830,12 +2831,16 @@ extern "C" void Model_DressMii(register u8 *arg0)
 
     if ((1 <= *(s32 *)(((register u8 *)self) + 0x60) && 5 >= *(s32 *)(((register u8 *)self) + 0x60)) ||
         (1 <= *(s32 *)(((register u8 *)self) + 0x64) && 5 >= *(s32 *)(((register u8 *)self) + 0x64))) {
-        PieceSlot_SetPalette(((register u8 *)self) + 0x190, (void *)0x6A1, s16AF54Table1[*(s32 *)(((register u8 *)self) + 0x1B88)]);
+        PieceSlot_SetPalette(((register u8 *)self) + 0x190, (void *)FILE_PWM_mdl_main_Common,
+            s16AF54Table1[*(s32 *)(((register u8 *)self) + 0x1B88)]);
     } else {
-        PieceSlot_SetPalette(((register u8 *)self) + 0x190, (void *)0x6A1, lbl_1_data_25FC8[*(s32 *)(((register u8 *)self) + 0x1B88)]);
+        PieceSlot_SetPalette(((register u8 *)self) + 0x190, (void *)FILE_PWM_mdl_main_Common,
+            lbl_1_data_25FC8[*(s32 *)(((register u8 *)self) + 0x1B88)]);
     }
-    PieceSlot_SetPalette(((register u8 *)self) + 0x170, (void *)0x6A1, s16AF54Table2[*(s32 *)(((register u8 *)self) + 0x1B8C)]);
-    PieceSlot_SetPalette(((register u8 *)self) + 0x180, (void *)0x6A1, s16AF54Table2[*(s32 *)(((register u8 *)self) + 0x1B90)]);
+    PieceSlot_SetPalette(((register u8 *)self) + 0x170, (void *)FILE_PWM_mdl_main_Common,
+        s16AF54Table2[*(s32 *)(((register u8 *)self) + 0x1B8C)]);
+    PieceSlot_SetPalette(((register u8 *)self) + 0x180, (void *)FILE_PWM_mdl_main_Common,
+        s16AF54Table2[*(s32 *)(((register u8 *)self) + 0x1B90)]);
     Model_ShowGlasses(((register u8 *)self), -1);
     Model_ShowRightEarring(((register u8 *)self), -1);
     Model_ShowLeftEarring(((register u8 *)self), -1);
@@ -3137,13 +3142,13 @@ int Piece_Destroy(int arg0, int arg1) {
 }
 
 /* Fills one entry of the shared set of pieces with its model. */
-void PieceSet_SetPiece(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    ((s32 *)arg0)[1] = arg1;
-    ((s32 *)arg0)[2] = arg2;
-    if (arg1 != 0) {
-        ((void **)arg0)[3] = FileData_LoadModel(arg1, arg2);
+void PieceSet_SetPiece(void *arg0, s32 file, s32 offset, s32 arg3) {
+    ((s32 *)arg0)[1] = file;
+    ((s32 *)arg0)[2] = offset;
+    if (file != 0) {
+        ((void **)arg0)[3] = FileData_LoadModel(file, offset);
     } else {
-        ((s32 *)arg0)[3] = arg2;
+        ((s32 *)arg0)[3] = offset;
     }
     ((s32 *)arg0)[4] = arg3;
 }
@@ -3277,7 +3282,7 @@ void *FieldBat_Destroy(void *arg0, s32 arg1) {
 extern "C" int FieldBat_Init(VObj16683C *arg0, s32 arg1) {
     VObj16683C *p;
     ((void (*)(void *))Screen_AttachNode)(arg0);
-    ModelNode_SetModel(arg0, (void *)FileData_LoadModel(0x6A1, 0x4002E7EC));
+    ModelNode_SetModel(arg0, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x4002E7EC));
     p = RenderState_Create();
     RenderState_SetLighting(p, 1);
     RenderState_SetCulling(p, 1);
@@ -3331,16 +3336,16 @@ void FieldBat_SetShape(FieldBat *self, s32 arg1) {
     self->shape = arg1;
     switch (arg1) {
     case 0:
-        ModelNode_SetModel((u8 *)self, (void *)FileData_LoadModel(0x6A1, 0x4002E7EC));
+        ModelNode_SetModel((u8 *)self, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x4002E7EC));
         break;
     case 1:
-        ModelNode_SetModel((u8 *)self, (void *)FileData_LoadModel(0x6A1, 0x40040074));
+        ModelNode_SetModel((u8 *)self, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x40040074));
         break;
     case 2:
-        ModelNode_SetModel((u8 *)self, (void *)FileData_LoadModel(0x6A1, 0x400422D4));
+        ModelNode_SetModel((u8 *)self, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x400422D4));
         break;
     case 3:
-        ModelNode_SetModel((u8 *)self, (void *)FileData_LoadModel(0x6A1, 0x4003AE70));
+        ModelNode_SetModel((u8 *)self, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x4003AE70));
         break;
     }
 }
@@ -3354,7 +3359,7 @@ s32 FieldBat_GetShape(FieldBat *self) {
 void FieldBat_SetType(FieldBat *self, void *arg1_) {
     int arg1 = (int)arg1_;
     self->type = arg1;
-    self->unk130 = FileData_LoadPalette(0x6A1, lbl_1_data_26410[arg1]);
+    self->unk130 = FileData_LoadPalette(FILE_PWM_mdl_main_Common, lbl_1_data_26410[arg1]);
     TextureSwap_SetPalettes((u8 *)self + 0x110, (s32)((u8 *)self + 0x130), 1);
 }
 
@@ -5010,7 +5015,7 @@ int arg1;
     void *p, *q;
     u32 a, b;
     *(int *)(arg0 + 0x28C) = arg1;
-    *(void **)(arg0 + 0x280) = FileData_LoadPalette(0x6A1, lbl_1_data_267F8[arg1]);
+    *(void **)(arg0 + 0x280) = FileData_LoadPalette(FILE_PWM_mdl_main_Common, lbl_1_data_267F8[arg1]);
     TextureSwap_SetPalettes(arg0 + 0x260, (s32)(arg0 + 0x280), 1);
     if (*(void **)(arg0 + 0x644) != 0) {
         if ((u32)(arg1 - 7) <= 3) {
@@ -5020,8 +5025,8 @@ int arg1;
             a = 0x400576A0;
             b = 0x400576C4;
         }
-        p = FileData_LoadTexture(0x6A1, a);
-        q = FileData_LoadPalette(0x6A1, b);
+        p = FileData_LoadTexture(FILE_PWM_mdl_main_Common, a);
+        q = FileData_LoadPalette(FILE_PWM_mdl_main_Common, b);
         AdditiveShader_SetTexture(*(void **)(arg0 + 0x644), p);
         AdditiveShader_SetPalette(*(void **)(arg0 + 0x644), q);
         AdditiveShader_SetTexture(*(void **)(arg0 + 0x648), p);

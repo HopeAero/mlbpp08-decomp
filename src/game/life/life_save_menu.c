@@ -1,5 +1,6 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "engine/sound/sound.h"
@@ -359,7 +360,8 @@ extern "C" __attribute__((never_inline)) inline void *Text_FormatNumber(s32 n) {
 }
 #pragma legacy_struct_alignment reset
 #pragma cplusplus reset
-const s32 screenFiles443[5] = { 0x1046, 0x10B7, 0xC12, 0xF9A, 0 };
+const s32 screenFiles443[5] = { FILE_mylife_memorial, FILE_mylife_common_text_frame, FILE_season_commemoration_room,
+    FILE_mylife_pawa_code, 0 };
 s32 panelTex443 = 0x400001FC;
 static s32 leftTex443 = 0x40000268;
 static s32 rightTex443 = 0x400002D4;
@@ -494,7 +496,7 @@ void LifeTitlesMenu_RequestFiles(void *arg0) {
 /* Builds the album with the titles and prizes the player won when its files are in. */
 void LifeTitlesMenu_BuildStep(void *arg0) {
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x1046, panelTex443);
+    Screen_AddTitle(arg0, FILE_mylife_memorial, panelTex443);
     LifeTitlesMenu_Build(arg0);
     Screen_SetState(arg0, 5);
 }
@@ -602,7 +604,7 @@ extern "C" void LifeTitlesMenu_Update(u8 *self) {
         ((s32 (*)(void *))ListCursor_MoveDown)(self + 0x2BB8);
     }
     v = ((s32 (*)(void *))ListCursor_GetIndex)(self + 0x2BB8);
-    SeasonLayout_GetGridCellPosition(buf, 0x1046, cursorPos443, v, 0xA);
+    SeasonLayout_GetGridCellPosition(buf, FILE_mylife_memorial, cursorPos443, v, 0xA);
     Pane_SetPos(*(void **)(self + 0x2BB4), buf);
     LifeTitlesMenu_ShowText(self, v);
     if (((s32 (*)(s32))Input_IsPreviousTabPressed)(0) && *(s32 *)(self + 0x2CC8) == 0 && *(s32 *)(self + 0x2CD0) > 1) {
@@ -685,17 +687,17 @@ extern "C" void LifeTitlesMenu_Build(void *self_) {
     n = Life_GetTitleCount(self);
     *(s32 *)(self + 0x2ccc) = n;
     *(s32 *)(self + 0x2cd0) = n == 0 ? 1 : (n - 1) / 40 + 1;
-    *(void **)(self + 0x2b98) = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xb), 0x1046, leftTex443, 0);
-    *(void **)(self + 0x2b9c) = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xc), 0x1046, rightTex443, 0);
+    *(void **)(self + 0x2b98) = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xb), FILE_mylife_memorial, leftTex443, 0);
+    *(void **)(self + 0x2b9c) = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xc), FILE_mylife_memorial, rightTex443, 0);
     *(V443D6C **)(self + 0x2ba0) = ((V443D6C *(*)(void *))SeasonHelpArrows_New)((void *)Screen_GetLayer(self, 0xc));
     (*(V443D6C **)(self + 0x2ba0))->v3C(*(s32 *)(self + 0x2cd0));
-    PageArrows_MoveIconsToLayout(*(void **)(self + 0x2ba0), 0x1046, arrowPos443);
-    SeasonHelpArrows_SetButtonPositions(*(void **)(self + 0x2ba0), 0x1046, barPos443);
+    PageArrows_MoveIconsToLayout(*(void **)(self + 0x2ba0), FILE_mylife_memorial, arrowPos443);
+    SeasonHelpArrows_SetButtonPositions(*(void **)(self + 0x2ba0), FILE_mylife_memorial, barPos443);
     SeasonHelpArrows_SetButtonPair(*(void **)(self + 0x2ba0), 0);
     for (i = 0, slot = self, ids = pagePos443; i < 3; i++, slot += 4, ids++) {
         *(void **)(slot + 0x2ba4) = NumberText_Create((void *)Screen_GetLayer(self, 0xc), 0, 0x10);
         Pane_SetRoot(*(void **)(slot + 0x2ba4), 0);
-        SeasonLayout_GetPicturePosition(&v, 0x1046, *ids);
+        SeasonLayout_GetPicturePosition(&v, FILE_mylife_memorial, *ids);
         Pane_SetPos(*(void **)(slot + 0x2ba4), &v);
         NumberText_SetAlign(*(void **)(slot + 0x2ba4), 1);
     }
@@ -708,18 +710,18 @@ extern "C" void LifeTitlesMenu_Build(void *self_) {
     }
     *(void **)(self + 0x2bb0) = LifeTextFrame_New((void *)Screen_GetLayer(self, 4), 0, 0x100, 0x40);
     Pane_SetRoot(*(void **)(self + 0x2bb0), 0);
-    SeasonLayout_GetPicturePosition(&w, 0x1046, namePos443[0]);
+    SeasonLayout_GetPicturePosition(&w, FILE_mylife_memorial, namePos443[0]);
     Pane_SetPos(*(void **)(self + 0x2bb0), &w);
     LifeTextFrame_SetLineCount(*(void **)(self + 0x2bb0), 2);
     LifeTextFrame_SetLineY(*(void **)(self + 0x2bb0), 8, 0);
     LifeTextFrame_SetLineSpacing(*(void **)(self + 0x2bb0), -4, 0);
     *(void **)(self + 0x2bb4) = CursorFrame_New((void *)Screen_GetLayer(self, 0xb), 0);
     Pane_SetRoot(*(void **)(self + 0x2bb4), 0);
-    SeasonLayout_GetPictureSpanByPair(&d, 0x1046, cursorArea443);
+    SeasonLayout_GetPictureSpanByPair(&d, FILE_mylife_memorial, cursorArea443);
     c = d;
     CursorFrame_SetSizeVector(*(void **)(self + 0x2bb4), &c);
     (*(V443D6C **)(self + 0x2bb4))->v10(0);
-    SeasonLayout_GetPicturePosition(&e, 0x1046, cursorPos443[0]);
+    SeasonLayout_GetPicturePosition(&e, FILE_mylife_memorial, cursorPos443[0]);
     Pane_SetPos(*(void **)(self + 0x2bb4), &e);
     ListCursor_InitGrid(self + 0x2bb8, 0x28, 0xa, 1, 0);
     *(void **)(self + 0x2c24) = Window_New((void *)Screen_GetLayer(self, 0xb));
@@ -746,8 +748,8 @@ extern "C" void LifeTitlesMenu_ShowPage(u8 *arg0) {
         Window_SetImmediateDraw(*(void **)(arg0 + 0x2C24), 0);
         for (i = 0; i < *(s32 *)(arg0 + 0x2CD4); i++) {
             if (((u16 **)(arg0 + 0x2C28))[i] != 0) {
-                SeasonLayout_GetGridCellPosition(pos, 0x1046, facePos443, i, 0xA);
-                Window_AddPictureAtXY(*(void **)(arg0 + 0x2C24), 0xC12,
+                SeasonLayout_GetGridCellPosition(pos, FILE_mylife_memorial, facePos443, i, 0xA);
+                Window_AddPictureAtXY(*(void **)(arg0 + 0x2C24), FILE_season_commemoration_room,
                             lbl_1_data_137CC0[((u16 **)(arg0 + 0x2C28))[i][2]],
                             (s16)pos[0], (s16)pos[1]);
             }
@@ -1437,7 +1439,7 @@ extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void SeasonRecordBookMenu_Init(void *);
 const u16 lbl_1_rodata_2AE10[4] = { 0, 65535, 0, 0 };
-const s32 lbl_1_rodata_2AE18[2] = { 4153, 0 };
+const s32 lbl_1_rodata_2AE18[2] = { FILE_season_team_name, 0 };
 const f32 lbl_1_rodata_2AE20[2] = { 0.0f, 1.0f };
 __declspec(section ".rodata") struct TT555A84 lbl_1_rodata_2AE28 = {
     { { 0, -1, (s32)LifeSaveMenu_WaitRead }, { 0, -1, (s32)LifeSaveMenu_UpdateChoice }, { 0, -1, (s32)LifeSaveMenu_WaitSave }, { 0, -1, (s32)LifeSaveMenu_WaitExitAnswer } }

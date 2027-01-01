@@ -1,5 +1,6 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -78,7 +79,8 @@ extern "C" void SeasonFriendshipFace_Build(u8 *arg0) {
     *(VObjB **)(arg0 + 0xDC) = obj;
 }
 #pragma cplusplus reset
-void SeasonFriendshipFace_SetLevel(u8 *arg0, int arg1) { Picture_Load(*(void **)(arg0 + 0xDC), 0x13A, lbl_1_data_161870[arg1]); }
+void SeasonFriendshipFace_SetLevel(u8 *arg0, int arg1) { Picture_Load(*(void **)(arg0 + 0xDC), FILE_season_practice,
+    lbl_1_data_161870[arg1]); }
 
 #pragma dont_inline on
 extern void Pane_Draw(void *);

@@ -1,5 +1,6 @@
 /* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -329,10 +330,10 @@ extern "C" void LifePracticePanel_Build(Card4077 *self, void *parent) {
 
     Pane_SetRoot(self, 0);
     self->player = Life_GetPlayerRecord();
-    s16 *to = Layout_GetPlace(0x10EE, 0x400007B4);
+    s16 *to = Layout_GetPlace(FILE_mylife_camp_info, 0x400007B4);
     s32 width = to[0];
     s32 height = to[1];
-    s16 *from = Layout_GetPlace(0x10EE, 0x400007B0);
+    s16 *from = Layout_GetPlace(FILE_mylife_camp_info, 0x400007B0);
     width -= from[0];
     height -= from[1];
     for (s32 i = 0; i < 3; i++) {
@@ -348,26 +349,32 @@ extern "C" void LifePracticePanel_Build(Card4077 *self, void *parent) {
     }
     {
         V4077 at;
-        SeasonLayout_GetPicturePosition((f32 *)&at, 0x10EE, originPos4077);
+        SeasonLayout_GetPicturePosition((f32 *)&at, FILE_mylife_camp_info, originPos4077);
         Math_CopyVec4_F118((f32 *)&self->origin, (f32 *)&at);
     }
     for (s32 i = 0; i < 3; i++) {
         ComposedPictureHolder_Set(&self->icons[i], SurfBuilder_Create(0x40));
         switch (i) {
         case 0:
-            SurfBuilder_AddGroupAt(ComposedPictureHolder_Get(&self->icons[0]), 0xFA5, frontTex4077, self->origin.x, self->origin.y);
-            SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(&self->icons[0]), 0xFA5, frontNameTex4077, self->origin.x, self->origin.y);
-            SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(&self->icons[0]), 0xFA5, frontLineTex4077, self->origin.x, self->origin.y);
+            SurfBuilder_AddGroupAt(ComposedPictureHolder_Get(&self->icons[0]), FILE_mylife_ability_experience,
+                frontTex4077, self->origin.x, self->origin.y);
+            SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(&self->icons[0]), FILE_mylife_ability_experience,
+                frontNameTex4077, self->origin.x, self->origin.y);
+            SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(&self->icons[0]), FILE_mylife_ability_experience,
+                frontLineTex4077, self->origin.x, self->origin.y);
             self->miles = 1;
             break;
         case 1:
-            SurfBuilder_AddGroupAt(ComposedPictureHolder_Get(&self->icons[1]), 0xFA5, middleTex4077, self->origin.x, self->origin.y);
-            SurfBuilder_AddGroupAt(ComposedPictureHolder_Get(&self->icons[1]), 0xFA5, middleNameTex4077, self->origin.x, self->origin.y);
+            SurfBuilder_AddGroupAt(ComposedPictureHolder_Get(&self->icons[1]), FILE_mylife_ability_experience,
+                middleTex4077, self->origin.x, self->origin.y);
+            SurfBuilder_AddGroupAt(ComposedPictureHolder_Get(&self->icons[1]), FILE_mylife_ability_experience,
+                middleNameTex4077, self->origin.x, self->origin.y);
             break;
         case 2:
             for (s32 k = 0; k < 6; k++) {
-                SeasonLayout_GetGridCellPosition(&squareAt, 0x10EE, squarePos4077, k, 3);
-                SurfBuilder_AddGroupAt(ComposedPictureHolder_Get(&self->icons[2]), 0x10EE, squareTex4077, squareAt.x, squareAt.y);
+                SeasonLayout_GetGridCellPosition(&squareAt, FILE_mylife_camp_info, squarePos4077, k, 3);
+                SurfBuilder_AddGroupAt(ComposedPictureHolder_Get(&self->icons[2]), FILE_mylife_camp_info, squareTex4077,
+                    squareAt.x, squareAt.y);
             }
             break;
         }
@@ -381,7 +388,7 @@ extern "C" void LifePracticePanel_Build(Card4077 *self, void *parent) {
         NumberText_SetAlign(NumberTextHolder_Access(&self->pitching[i].number), 1);
         {
             V4077 at;
-            SeasonLayout_GetPicturePosition((f32 *)&at, 0xFA5, numberPos4077[i]);
+            SeasonLayout_GetPicturePosition((f32 *)&at, FILE_mylife_ability_experience, numberPos4077[i]);
             MOVE4077(NumberTextHolder_Access(&self->pitching[i].number), &at);
         }
         Pane_AddPos(NumberTextHolder_Access(&self->pitching[i].number), &self->origin);
@@ -390,23 +397,23 @@ extern "C" void LifePracticePanel_Build(Card4077 *self, void *parent) {
             Pane_SetRoot(GradeIconHolder_Get(&self->pitching[i].grade), 0);
             {
                 V4077 at;
-                SeasonLayout_GetPicturePosition((f32 *)&at, 0xFA5, gradePos4077[i]);
+                SeasonLayout_GetPicturePosition((f32 *)&at, FILE_mylife_ability_experience, gradePos4077[i]);
                 MOVE4077(GradeIconHolder_Get(&self->pitching[i].grade), &at);
             }
             Pane_AddPos(GradeIconHolder_Get(&self->pitching[i].grade), &self->origin);
         }
         fn_1_2460A0(&self->pitching[i].bar, SeasonChangeGauge_New(OWNER4077(0), 2));
         Pane_SetRoot(fn_1_246094(&self->pitching[i].bar), 0);
-        SeasonGauge_SetWidthByPictures(fn_1_246094(&self->pitching[i].bar), 0xFA5, barTex4077);
+        SeasonGauge_SetWidthByPictures(fn_1_246094(&self->pitching[i].bar), FILE_mylife_ability_experience, barTex4077);
         {
             V4077 at;
-            SeasonLayout_GetPicturePosition((f32 *)&at, 0xFA5, barPos4077[i]);
+            SeasonLayout_GetPicturePosition((f32 *)&at, FILE_mylife_ability_experience, barPos4077[i]);
             MOVE4077(fn_1_246094(&self->pitching[i].bar), &at);
         }
         Pane_AddPos(fn_1_246094(&self->pitching[i].bar), &self->origin);
     }
     LifePracticePanel_ShowPitching(self);
-    SeasonLayout_GetPicturePosition((f32 *)&pitchesAt, 0xFA5, pitchesPos4077);
+    SeasonLayout_GetPicturePosition((f32 *)&pitchesAt, FILE_mylife_ability_experience, pitchesPos4077);
     self->pitches = LifePitchChart_New(parent, OWNER4077(0));
     LifePitchChart_SetPlayer(self->pitches, self->player);
     {
@@ -414,7 +421,7 @@ extern "C" void LifePracticePanel_Build(Card4077 *self, void *parent) {
         Vec_Add(&at, &pitchesAt, &self->origin);
         ((void (*)(void *, void *))LifePitchChart_SetPos)(self->pitches, &at);
     }
-    SeasonLayout_GetPicturePosition((f32 *)&recordAt, 0x10EE, recordPos4077);
+    SeasonLayout_GetPicturePosition((f32 *)&recordAt, FILE_mylife_camp_info, recordPos4077);
     self->pitchRecord = LifeConditionGauge_New(parent, OWNER4077(0));
     LifeConditionGauge_SetPos(self->pitchRecord, recordAt.x + from[0], recordAt.y + from[1]);
     for (s32 i = 0; i < 7; i++) {
@@ -423,7 +430,7 @@ extern "C" void LifePracticePanel_Build(Card4077 *self, void *parent) {
         NumberText_SetAlign(NumberTextHolder_Access(&self->skill[i].number), 1);
         {
             V4077 at;
-            SeasonLayout_GetPicturePosition((f32 *)&at, 0xFA5, skillNumberPos4077[i]);
+            SeasonLayout_GetPicturePosition((f32 *)&at, FILE_mylife_ability_experience, skillNumberPos4077[i]);
             MOVE4077(NumberTextHolder_Access(&self->skill[i].number), &at);
         }
         Pane_AddPos(NumberTextHolder_Access(&self->skill[i].number), &self->origin);
@@ -431,16 +438,16 @@ extern "C" void LifePracticePanel_Build(Card4077 *self, void *parent) {
         Pane_SetRoot(GradeIconHolder_Get(&self->skill[i].grade), 0);
         {
             V4077 at;
-            SeasonLayout_GetPicturePosition((f32 *)&at, 0xFA5, skillGradePos4077[i]);
+            SeasonLayout_GetPicturePosition((f32 *)&at, FILE_mylife_ability_experience, skillGradePos4077[i]);
             MOVE4077(GradeIconHolder_Get(&self->skill[i].grade), &at);
         }
         Pane_AddPos(GradeIconHolder_Get(&self->skill[i].grade), &self->origin);
         fn_1_2460A0(&self->skill[i].bar, SeasonChangeGauge_New(OWNER4077(1), 2));
         Pane_SetRoot(fn_1_246094(&self->skill[i].bar), 0);
-        SeasonGauge_SetWidthByPictures(fn_1_246094(&self->skill[i].bar), 0xFA5, skillBarTex4077);
+        SeasonGauge_SetWidthByPictures(fn_1_246094(&self->skill[i].bar), FILE_mylife_ability_experience, skillBarTex4077);
         {
             V4077 at;
-            SeasonLayout_GetPicturePosition((f32 *)&at, 0xFA5, skillBarPos4077[i]);
+            SeasonLayout_GetPicturePosition((f32 *)&at, FILE_mylife_ability_experience, skillBarPos4077[i]);
             MOVE4077(fn_1_246094(&self->skill[i].bar), &at);
         }
         Pane_AddPos(fn_1_246094(&self->skill[i].bar), &self->origin);
@@ -448,7 +455,7 @@ extern "C" void LifePracticePanel_Build(Card4077 *self, void *parent) {
     LifePracticePanel_ShowBatting((u8 *)self);
     self->record = LifeConditionGauge_New(parent, OWNER4077(1));
     LifeConditionGauge_SetPos(self->record, recordAt.x + from[0], recordAt.y + from[1]);
-    SeasonLayout_GetPicturePosition((f32 *)&fieldAt, 0xFA5, fieldPos4077);
+    SeasonLayout_GetPicturePosition((f32 *)&fieldAt, FILE_mylife_ability_experience, fieldPos4077);
     self->field = LifeZoneChart_New(parent, OWNER4077(1), 0);
     LifeZoneChart_SetPlayer(self->field, self->player);
     {
@@ -605,10 +612,11 @@ void LifePracticePanel_ShowPitches(void *self_) {
         ((s32 (*)(s32, s32))PitchBarHolder_Set)((s32)(h), (s32)(((s32 (*)(s32))LifeAbilityPlate_New)((s32)(((s32 (*)(s32))PanelHolder_Get)((s32)(self + 0x180))))));
         ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(((s32 (*)(s32))PitchBarHolder_Get)((s32)(h))), (s32)(0));
         Set408588(((s32 (*)(s32))PitchBarHolder_Get)((s32)(h)), 1);
-        SeasonLayout_GetGridCellPosition(&v, 0x10ee, pitchBarPos4077, (u8)i % 6, 3);
+        SeasonLayout_GetGridCellPosition(&v, FILE_mylife_camp_info, pitchBarPos4077, (u8)i % 6, 3);
         ((s32 (*)(s32, s32))Pane_SetPos)((s32)(((s32 (*)(s32))PitchBarHolder_Get)((s32)(h))), (s32)(&v));
         if ((u8)i >= 6) {
-            ((s32 (*)(s32, f32))Pane_AddY)((s32)(((s32 (*)(s32))PitchBarHolder_Get)((s32)(h))), (f32)SeasonLayout_GetMarkerHeightByPair(0x10ee, pitchBarStep4077));
+            ((s32 (*)(s32, f32))Pane_AddY)((s32)(((s32 (*)(s32))PitchBarHolder_Get)((s32)(h))),
+                (f32)SeasonLayout_GetMarkerHeightByPair(FILE_mylife_camp_info, pitchBarStep4077));
         }
         c = tbl.t[(u8)i];
         a = ((Bits408588 *)fn_1_40888C(*(s32 *)(self + 0x4c0), (u8)(c - 1)))->a;

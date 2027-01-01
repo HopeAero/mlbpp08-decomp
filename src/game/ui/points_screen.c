@@ -1,5 +1,6 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -51,7 +52,7 @@ static inline void E592C_Free(void **slot) {
     *slot = 0;
 }
 extern void FileLoader_ReleaseList(void *, s32);
-const u32 lbl_1_rodata_E3D0[] = { 31, 1607, 1636, 0 };
+const u32 lbl_1_rodata_E3D0[] = { FILE_env_common, FILE_env_menu_common, FILE_env_mlb_pointget, 0 };
 void *PointsScreen_Create(void *);
 typedef struct E3564_Entry {
     void *unk0;
@@ -707,7 +708,7 @@ extern "C" void PointsScreen_Update(Points_E0D88 *self) {
                 for (i = 0; i < 6; i++, d++) {
                     if (d->state == 3) d->state = 2;
                 }
-                if (self->mode == 0) Picture_Load(self->caption, 0x664, (s32)s_caption_E0D88[1]);
+                if (self->mode == 0) Picture_Load(self->caption, FILE_env_mlb_pointget, (s32)s_caption_E0D88[1]);
             } else {
                 self->wait--;
                 Digit_E0D88 *d = self->digit;
@@ -716,7 +717,7 @@ extern "C" void PointsScreen_Update(Points_E0D88 *self) {
                         d->state = 2;
                         if (i == 0) {
                             self->partyTime = 0x78;
-                            Picture_Load(self->caption, 0x664, (s32)s_caption_E0D88[1]);
+                            Picture_Load(self->caption, FILE_env_mlb_pointget, (s32)s_caption_E0D88[1]);
                         }
                     }
                 }
@@ -751,12 +752,12 @@ extern "C" void PointsScreen_Update(Points_E0D88 *self) {
         if (Input_IsLeftPressed(0)) {
             if (!self->onYes) Sound_PlayEffect(Engine_GetSound(), 0x1000);
             self->onYes = 1;
-            pos = Layout_GetPlace(0x664, s_cursorPlace_E0D88[0]);
+            pos = Layout_GetPlace(FILE_env_mlb_pointget, s_cursorPlace_E0D88[0]);
             Pane_SetPosXY(self->cursor, pos[0], pos[1]);
         } else if (Input_IsRightPressed(0)) {
             if (self->onYes) Sound_PlayEffect(Engine_GetSound(), 0x1000);
             self->onYes = 0;
-            pos = Layout_GetPlace(0x664, s_cursorPlace_E0D88[1]);
+            pos = Layout_GetPlace(FILE_env_mlb_pointget, s_cursorPlace_E0D88[1]);
             Pane_SetPosXY(self->cursor, pos[0], pos[1]);
         } else if (Input_IsAcceptPressed(0)) {
             if (self->onYes) {
@@ -772,7 +773,7 @@ extern "C" void PointsScreen_Update(Points_E0D88 *self) {
             if (self->onYes) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1002);
                 self->onYes = 0;
-                pos = Layout_GetPlace(0x664, s_cursorPlace_E0D88[1]);
+                pos = Layout_GetPlace(FILE_env_mlb_pointget, s_cursorPlace_E0D88[1]);
                 Pane_SetPosXY(self->cursor, pos[0], pos[1]);
             } else {
                 Sound_PlayEffect(Engine_GetSound(), 0x1002);
@@ -891,27 +892,27 @@ extern "C" void PointsScreen_BuildParts(void *arg0) {
     s32 i;
     Points_E0D88 *self = (Points_E0D88 *)arg0;
     s16 *pos;
-    fn_1_E5030(self, 0x664, s_background_E0D88[self->mode]);
+    fn_1_E5030(self, FILE_env_mlb_pointget, s_background_E0D88[self->mode]);
     Screen_AddHelpItem(self, 0);
     Screen_AttachNode(self->page, (void *)Screen_GetLayer(self, 12));
     Pane_SetRoot(self->page, 0);
     self->titleImage = SurfBuilder_Create(0x40);
     if (self->mode == 0) {
-        for (s32 j = 0; j < 3; j++) SurfBuilder_AddFromFile(self->titleImage, 0x664, s_longTitle_E0D88[j]);
+        for (s32 j = 0; j < 3; j++) SurfBuilder_AddFromFile(self->titleImage, FILE_env_mlb_pointget, s_longTitle_E0D88[j]);
         Screen_AttachNode(self->title, (void *)self->page);
-        Picture_Load(self->title, 0x664, (s32)SurfBuilder_Build(self->titleImage, 1));
+        Picture_Load(self->title, FILE_env_mlb_pointget, (s32)SurfBuilder_Build(self->titleImage, 1));
         Pane_SetRoot(self->title, 0);
         Screen_AttachNode(self->caption, (void *)self->page);
-        Picture_Load(self->caption, 0x664, (s32)s_caption_E0D88[0]);
+        Picture_Load(self->caption, FILE_env_mlb_pointget, (s32)s_caption_E0D88[0]);
         Pane_SetRoot(self->caption, 0);
         Screen_AttachNode(self->counter, (void *)self->page);
         Pane_SetRoot(self->counter, 0);
         Pane_SetClipping(self->counter, 1);
         Pane_SetRectTransformed(self->counter, 1);
-        pos = Layout_GetPlace(0x664, 0x400000F0);
+        pos = Layout_GetPlace(FILE_env_mlb_pointget, 0x400000F0);
         f32 left = pos[0];
         f32 top = pos[1];
-        pos = Layout_GetPlace(0x664, 0x400000F4);
+        pos = Layout_GetPlace(FILE_env_mlb_pointget, 0x400000F4);
         {
 
             Pane_SetTreeRect(self->counter, Math_SetRect(&place, left, top, pos[0], pos[1]));
@@ -923,15 +924,15 @@ extern "C" void PointsScreen_BuildParts(void *arg0) {
             Pane_SetRoot(d->image, 0);
             NumberText_SetValue((u8 *)d->image, d->number, 1, 0);
             NumberText_SetAlign(d->image, 0);
-            pos = Layout_GetPlace(0x664, s_digitPlace_E0D88[i]);
+            pos = Layout_GetPlace(FILE_env_mlb_pointget, s_digitPlace_E0D88[i]);
             self->digitY = pos[1];
             Pane_SetPosXY(d->image, pos[0], self->digitY + d->turn);
             d->state = 0;
         }
     } else if (self->mode == 1) {
-        for (s32 j = 0; j < 2; j++) SurfBuilder_AddFromFile(self->titleImage, 0x664, s_shortTitle_E0D88[j]);
+        for (s32 j = 0; j < 2; j++) SurfBuilder_AddFromFile(self->titleImage, FILE_env_mlb_pointget, s_shortTitle_E0D88[j]);
         Screen_AttachNode(self->title, (void *)self->page);
-        Picture_Load(self->title, 0x664, (s32)SurfBuilder_Build(self->titleImage, 1));
+        Picture_Load(self->title, FILE_env_mlb_pointget, (s32)SurfBuilder_Build(self->titleImage, 1));
         Pane_SetRoot(self->title, 0);
     }
     Screen_AttachNode(self->menu, (void *)Screen_GetLayer(self, 9));
@@ -939,21 +940,21 @@ extern "C" void PointsScreen_BuildParts(void *arg0) {
     self->yes = (Widget_E0D88 *)Screen_CreatePanel(self->menu, 0);
     Pane_SetRoot(self->yes, 0);
     self->yes->setSize(416.0f, 124.0f);
-    pos = Layout_GetPlace(0x664, 0x400000E8);
+    pos = Layout_GetPlace(FILE_env_mlb_pointget, 0x400000E8);
     Pane_SetPosXY(self->yes, pos[0], pos[1]);
     self->no = (Widget_E0D88 *)Screen_CreatePanel(self->menu, 1);
     Pane_SetRoot(self->no, 0);
     self->no->setSize(400.0f, 108.0f);
-    pos = Layout_GetPlace(0x664, 0x400000EC);
+    pos = Layout_GetPlace(FILE_env_mlb_pointget, 0x400000EC);
     Pane_SetPosXY(self->no, pos[0], pos[1]);
     self->questionImage = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->questionImage, 0x664, s_question_E0D88[0]);
+    SurfBuilder_AddGroup(self->questionImage, FILE_env_mlb_pointget, s_question_E0D88[0]);
     Screen_AttachNode(self->question, (void *)self->menu);
     Pane_SetRoot(self->question, 0);
     Picture_SetData(self->question, SurfBuilder_Build(self->questionImage, 1));
     self->cursor = Screen_CreateButtonIcon(self->menu, 6);
     Pane_SetRoot(self->cursor, 0);
-    pos = Layout_GetPlace(0x664, 0x400000F8);
+    pos = Layout_GetPlace(FILE_env_mlb_pointget, 0x400000F8);
     Pane_SetPosXY(self->cursor, pos[0], pos[1]);
     ((Panel_E0D88 *)self->menu)->show(0);
     for (i = 0; i < 80; i++) {
@@ -961,7 +962,8 @@ extern "C" void PointsScreen_BuildParts(void *arg0) {
         cornerB = *(Colour_E1C98 *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
         cornerC = *(Colour_E1C98 *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
         cornerD = *(Colour_E1C98 *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
-        self->paper[i] = TexQuad_NewFromFile((void *)Screen_GetLayer(self, 13), 0x664, s_partyImage_E0D88[1], s_partyColours_E0D88[1], 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
+        self->paper[i] = TexQuad_NewFromFile((void *)Screen_GetLayer(self, 13), FILE_env_mlb_pointget,
+            s_partyImage_E0D88[1], s_partyColours_E0D88[1], 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
         TexQuad_Show(self->paper[i], 0);
     }
     for (i = 0; i < 100; i++) {
@@ -970,7 +972,8 @@ extern "C" void PointsScreen_BuildParts(void *arg0) {
         cornerB = *(Colour_E1C98 *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
         cornerC = *(Colour_E1C98 *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
         cornerD = *(Colour_E1C98 *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
-        self->spark[i] = TexQuad_NewFromFile((void *)Screen_GetLayer(self, 13), 0x664, s_partyImage_E0D88[0], s_partyColours_E0D88[0], 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
+        self->spark[i] = TexQuad_NewFromFile((void *)Screen_GetLayer(self, 13), FILE_env_mlb_pointget,
+            s_partyImage_E0D88[0], s_partyColours_E0D88[0], 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
         TexQuad_Show(self->spark[i], 0);
     }
 }
@@ -1389,15 +1392,15 @@ void FilePool_Release(E3564_Pool *arg0, s32 arg1);
 #pragma push
 #pragma function_align 4
 /* Loads the file one user needs, sharing it if it was already in the store. */
-void FilePool_Load(E3564_Pool *arg0, void *arg1, s32 arg2) {
+void FilePool_Load(E3564_Pool *arg0, void *file, s32 arg2) {
     E3564_Entry *q;
     E3564_Entry *e;
     s32 i;
-    if (arg1 != arg0->unk194[arg2]) {
+    if (file != arg0->unk194[arg2]) {
         if (arg0->unk194[arg2] != 0) {
             FilePool_Release(arg0, arg2);
         }
-        arg0->unk194[arg2] = arg1;
+        arg0->unk194[arg2] = file;
         q = arg0->unk14;
         e = q;
         for (i = 0; i < arg0->unk8; i++) {

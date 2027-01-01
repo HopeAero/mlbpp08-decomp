@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
@@ -843,8 +844,8 @@ extern "C" void SuccessVersus_DestroyParts(void *arg0) {
 
 #pragma cplusplus on
 
-const s32 lbl_1_rodata_1A448[4] = { 4249, 2030, 0, 0 };
-const s32 lbl_1_rodata_1A458[4] = { 4347, 0, 4348, 0 };
+const s32 lbl_1_rodata_1A448[4] = { FILE_ScsVs, FILE_env_game_batter_result, 0, 0 };
+const s32 lbl_1_rodata_1A458[4] = { FILE_ScsVsGreenStadium, 0, FILE_ScsVsGoldenStadium, 0 };
 void *lbl_1_data_5AC7C[21] = {
     0, 0, (void *)SuccessVersus_Destroy, (void *)UpdateTask_TryCast, (void *)fn_1_21B754, (void *)SuccessVersus_Update,
     (void *)SuccessVersus_Release, (void *)SuccessBlinkWindow_SetState, (void *)SuccessBlinkWindow_CreateCursor,

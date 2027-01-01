@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -321,7 +322,7 @@ extern void SlideGroup_Update(void *);
 extern int SlideGroup_IsOver(void *);
 extern void *SeasonRosterNewsMenu_Create(void *);
 
-const u32 resources56E[3] = { 0x6AA, 0xFA4, 0 };
+const u32 resources56E[3] = { FILE_season_transaction, FILE_stats_pawa_code, 0 };
 static const s32 tabTex56E[3] = { 0x40000294, 0x40000324, 0x400002DC };
 const s32 tabPos56E[3] = { 0x40000070, 0x40000074, 0x40000078 };
 
@@ -425,7 +426,7 @@ void SeasonRosterNewsMenu_RequestFiles(void *arg0) {
 /* Builds the roster news display. */
 extern "C" void SeasonRosterNewsMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x6AA, header56E);
+    Screen_AddTitle(arg0, FILE_season_transaction, header56E);
     SeasonRosterNewsMenu_BuildNewsLists(arg0);
     ((VtObj_1_56E66C *)arg0)->vfF0();
     SeasonRosterNewsMenu_SetStep(arg0, 0);
@@ -578,13 +579,14 @@ extern "C" void SeasonRosterNewsMenu_BuildNewsLists(void *self_) {
     S56EBA4 *self = (S56EBA4 *)self_;
     s32 i;
     for (i = 0; i < 3; i++) {
-        V56EBA4 *o = (V56EBA4 *)Picture_AddFromFile(((void *(*)(void *, s32))Screen_GetLayer)(self, 0xC), 0x6AA, tabTex56E[i], 0);
+        V56EBA4 *o = (V56EBA4 *)Picture_AddFromFile(((void *(*)(void *, s32))Screen_GetLayer)(self, 0xC),
+            FILE_season_transaction, tabTex56E[i], 0);
         self->bb8[i] = o;
         o->v10(0);
     }
     self->bd0 = SeasonTeamPicker_New(self, ((void *(*)(void *, s32))Screen_GetLayer)(self, 9), 0xF);
     Vec56EBA4 v;
-    SeasonLayout_GetPicturePosition(&v, (void *)0x6AA, teamPos56E);
+    SeasonLayout_GetPicturePosition(&v, (void *)FILE_season_transaction, teamPos56E);
     TeamPicker_SetPos(self->bd0, &v);
     for (i = 0; i < 3; i++) {
         void *p = CursorFrame_New(((void *(*)(void *, s32))Screen_GetLayer)(self, 0xC), 0);
@@ -600,7 +602,7 @@ extern "C" void SeasonRosterNewsMenu_BuildNewsLists(void *self_) {
             self->bc4[i] = (V56EBA4 *)InjuryReportList_New(self, ((void *(*)(void *, s32))Screen_GetLayer)(self, 0xB));
         }
         Vec56EBA4 w;
-        SeasonLayout_GetPicturePosition(&w, (void *)0x6AA, listPos56E);
+        SeasonLayout_GetPicturePosition(&w, (void *)FILE_season_transaction, listPos56E);
         self->bc4[i]->v28(&w);
         ScrollListBase_SetBlockShoulder(self->bc4[i], 1);
     }
@@ -632,17 +634,17 @@ extern "C" void SeasonRosterNewsMenu_InitNewsTabs(u8 *arg0) {
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
     R56ED8C rect;
-    SeasonLayout_GetIntegerBounds(&rect, (void *)0x6AA, tabPos56E[0], tabPos56E[1]);
+    SeasonLayout_GetIntegerBounds(&rect, (void *)FILE_season_transaction, tabPos56E[0], tabPos56E[1]);
     a.x = Rect_GetWidth(&rect);
     a.y = 0.0f;
     V56ED8C c;
-    SeasonLayout_GetPicturePosition(&c, (void *)0x6AA, tabPos56E[0]);
+    SeasonLayout_GetPicturePosition(&c, (void *)FILE_season_transaction, tabPos56E[0]);
     b.x = c.x;
     V56ED8C d;
-    SeasonLayout_GetPicturePosition(&d, (void *)0x6AA, tabPos56E[0]);
+    SeasonLayout_GetPicturePosition(&d, (void *)FILE_season_transaction, tabPos56E[0]);
     b.y = d.y;
     for (s32 i = 0; i < 3; i++) {
-        CursorFrame_FitPictureFromFile(((S56ED8C *)arg0)->bac[i], 0x6AA, tabTex56E[0], 1);
+        CursorFrame_FitPictureFromFile(((S56ED8C *)arg0)->bac[i], FILE_season_transaction, tabTex56E[0], 1);
         TabbedScrollList_InitHeader(((S56ED8C *)arg0)->bc4[i], ((S56ED8C *)arg0)->bac[i], &b, &a, 3, 0, 0);
     }
     SeasonTeamPicker_AddAllTeams(((SeasonRosterNewsMenu *)arg0)->unk2BD0);
@@ -658,7 +660,7 @@ extern "C" void SeasonRosterNewsMenu_InitNewsTabs(u8 *arg0) {
 extern "C" void SeasonRosterNewsMenu_PlaceTabPicture(u8 *arg0, s32 arg1, s32 arg2) {
     f32 v[4] __attribute__((aligned(16)));
     u8 *p = arg0 + arg2 * 4;
-    SeasonLayout_GetPicturePosition(v, (void *)0x6AA, tabPos56E[arg1]);
+    SeasonLayout_GetPicturePosition(v, (void *)FILE_season_transaction, tabPos56E[arg1]);
     Pane_SetPos(*(void **)(p + 0x2BB8), v);
     (*(VObj562D68 **)(p + 0x2BB8))->vf10(1);
 }

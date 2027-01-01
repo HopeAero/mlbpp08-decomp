@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -201,7 +202,7 @@ static inline void loadLabelPalette(s32 index) {
     s32 id = lbl_1_rodata_1FF50[index];
 
     lbl_1_bss_E970[index] = (void *)id;
-    lbl_1_bss_E970[index] = FileData_LoadPalette(0x21A, id);
+    lbl_1_bss_E970[index] = FileData_LoadPalette(FILE_env_arrange_teamlogo, id);
 }
 /* Slot of a palette in the sprite's list of up to 12; adds it when it isn't there yet. */
 static inline u32 findOrAddPalette(LabelSprite *self, u32 key) {
@@ -1866,17 +1867,17 @@ extern "C" void TeamPicker_DrawLogos(struct Obj2412A8 *obj) {
     TeamPicker_InitPlace(&a, (u8 *)obj + 0x658);
     TeamPicker_InitPlace(&b, (u8 *)obj + 0x658);
     if (obj->a[3]) TeamLogo_SetTeam((void *)obj->a[3], C241B34((u8 *)obj + 0x658)->x0);
-    if (obj->b[3]) Picture_Load((void *)obj->b[3], 0xBDD, (&(*(s32 *)lbl_1_data_64018))[C241B34((u8 *)obj + 0x658)->x8]);
+    if (obj->b[3]) Picture_Load((void *)obj->b[3], FILE_env_team_logo_bg, (&(*(s32 *)lbl_1_data_64018))[C241B34((u8 *)obj + 0x658)->x8]);
     if (C241B34((u8 *)obj + 0x658)->b11) TeamLogo_SetTeam((void *)obj->a[3], (s32)((s32 (*)(s32, s32, s32))Season_GetShownTeam)((s32)(C241B34((u8 *)obj + 0x658)->x14), (s32)(1), (s32)(0)));
     for (i = 1; i <= 3; i++) {
         TeamPicker_MovePlace(obj, &a, 0);
         Q241B34 *q = (Q241B34 *)((u8 *)obj + (3 - i) * 4);
         if (q->a) TeamLogo_SetTeam((void *)q->a, C241B34(&a)->x0);
-        if (q->b) Picture_Load((void *)q->b, 0xBDD, (&(*(s32 *)lbl_1_data_64018))[C241B34(&a)->x8]);
+        if (q->b) Picture_Load((void *)q->b, FILE_env_team_logo_bg, (&(*(s32 *)lbl_1_data_64018))[C241B34(&a)->x8]);
         if (C241B34(&a)->b11) TeamLogo_SetTeam((void *)q->a, (s32)((s32 (*)(s32, s32, s32))Season_GetShownTeam)((s32)(C241B34(&a)->x14), (s32)(1), (s32)(0)));
         TeamPicker_MovePlace(obj, &b, 1);
         if (obj->a[3 + i]) TeamLogo_SetTeam((void *)obj->a[3 + i], C241B34(&b)->x0);
-        if (obj->b[3 + i]) Picture_Load((void *)obj->b[3 + i], 0xBDD, (&(*(s32 *)lbl_1_data_64018))[C241B34(&b)->x8]);
+        if (obj->b[3 + i]) Picture_Load((void *)obj->b[3 + i], FILE_env_team_logo_bg, (&(*(s32 *)lbl_1_data_64018))[C241B34(&b)->x8]);
         if (C241B34(&b)->b11) TeamLogo_SetTeam((void *)obj->a[3 + i], (s32)((s32 (*)(s32, s32, s32))Season_GetShownTeam)((s32)(C241B34(&b)->x14), (s32)(1), (s32)(0)));
     }
 }
@@ -1919,9 +1920,9 @@ void TeamPicker_DrawStrips(void * s_) {
     for (i = 0; i < 6; i++) {
         if (s->obj[i * 2 + 1] != 0 && s->obj[i * 2] != 0) {
             if (key[i] == key[i + 1]) {
-                Picture_Load(s->obj[i * 2 + 1], 0x647, lbl_1_data_64034[val[i]]);
+                Picture_Load(s->obj[i * 2 + 1], FILE_env_menu_common, lbl_1_data_64034[val[i]]);
                 s->obj[i * 2 + 1]->vf10(1);
-                Picture_Load(s->obj[i * 2 + 2], 0x647, lbl_1_data_64034[val[i + 1]]);
+                Picture_Load(s->obj[i * 2 + 2], FILE_env_menu_common, lbl_1_data_64034[val[i + 1]]);
                 s->obj[i * 2 + 2]->vf10(1);
             } else {
                 s->obj[i * 2 + 1]->vf10(0);
@@ -2066,9 +2067,9 @@ extern "C" void TeamPicker_FreeLayers(void *arg0) {
 /* Creates the background of a bar of teams. */
 extern "C" void TeamPicker_BuildBackground(u8 *arg0) {
     void *p;
-    SurfBuilder_AddFromFile(((TeamPicker *)arg0)->unk6F0, 0x647, 0x400ACB54);
-    SurfBuilder_AddFromFile(((TeamPicker *)arg0)->unk6F0, 0x647, 0x400ACB9C);
-    SurfBuilder_AddFromFile(((TeamPicker *)arg0)->unk6F0, 0x647, 0x400ACBE4);
+    SurfBuilder_AddFromFile(((TeamPicker *)arg0)->unk6F0, FILE_env_menu_common, 0x400ACB54);
+    SurfBuilder_AddFromFile(((TeamPicker *)arg0)->unk6F0, FILE_env_menu_common, 0x400ACB9C);
+    SurfBuilder_AddFromFile(((TeamPicker *)arg0)->unk6F0, FILE_env_menu_common, 0x400ACBE4);
     p = Memory_NewInHeap(0x100, 1);
     if (p != 0) {
         p = Picture_Create(p);
@@ -2114,7 +2115,7 @@ extern "C" void TeamPicker_BuildStrips(u8 *arg0) {
             *(void **)(q + 0x6AC) = r;
             Screen_AttachNode(r, ((TeamPicker *)arg0)->unk684);
             Pane_SetRoot(*(void **)(q + 0x6AC), 0);
-            Picture_Load(*(void **)(q + 0x6AC), 0x647, lbl_1_data_64034[i % 2]);
+            Picture_Load(*(void **)(q + 0x6AC), FILE_env_menu_common, lbl_1_data_64034[i % 2]);
             Picture_SetAutoPos(*(void **)(q + 0x6AC), 0);
             q += 4;
         }
@@ -2167,7 +2168,7 @@ extern "C" void TeamPicker_BuildLogoBacks(u8 *arg0) {
         *(void **)(p + 0x690) = r;
         Screen_AttachNode(r, ((TeamPicker *)arg0)->unk684);
         Pane_SetRoot(*(void **)(p + 0x690), 0);
-        Picture_Load(*(void **)(p + 0x690), 0xBDD, (*(s32 *)lbl_1_data_64018));
+        Picture_Load(*(void **)(p + 0x690), FILE_env_team_logo_bg, (*(s32 *)lbl_1_data_64018));
         Picture_SetAutoPos(*(void **)(p + 0x690), 0);
         TeamPicker_GetLogoPos(local10, i);
         ((void (*)(void *, void *))Pane_SetPos)(*(void **)(p + 0x690), local10);
@@ -2411,9 +2412,9 @@ extern "C" void TeamPicker_PlaceParts(struct Obj2412A8 *obj, f32 scale) {
 extern "C" void TeamPicker_GetLeftButtonPos(void *arg0) {
     Math_ClearVec4(arg0);
     if (Input_IsWiiRemote(0) == 1) {
-        Layout_LoadPoint(arg0, 0x647, 0x400AC9F0);
+        Layout_LoadPoint(arg0, FILE_env_menu_common, 0x400AC9F0);
     } else {
-        Layout_LoadPoint(arg0, 0x647, 0x400AC9BC);
+        Layout_LoadPoint(arg0, FILE_env_menu_common, 0x400AC9BC);
     }
 }
 
@@ -2421,9 +2422,9 @@ extern "C" void TeamPicker_GetLeftButtonPos(void *arg0) {
 extern "C" void TeamPicker_GetRightButtonPos(void *arg0) {
     Math_ClearVec4(arg0);
     if (Input_IsWiiRemote(0) == 1) {
-        Layout_LoadPoint(arg0, 0x647, 0x400AC9F4);
+        Layout_LoadPoint(arg0, FILE_env_menu_common, 0x400AC9F4);
     } else {
-        Layout_LoadPoint(arg0, 0x647, 0x400AC9C0);
+        Layout_LoadPoint(arg0, FILE_env_menu_common, 0x400AC9C0);
     }
 }
 
@@ -2431,7 +2432,7 @@ extern "C" void TeamPicker_GetRightButtonPos(void *arg0) {
 void TeamPicker_GetLogoPos(void *arg0, int arg1) {
     struct Rod28_242E s = lbl_1_rodata_202E4;
     Math_ClearVec4(arg0);
-    Layout_LoadPoint(arg0, 0x647, s.v[arg1]);
+    Layout_LoadPoint(arg0, FILE_env_menu_common, s.v[arg1]);
 }
 
 /* Tells the distance between two logos of a bar. */
@@ -2449,9 +2450,9 @@ f32 TeamPicker_GetLogoGap(void) {
 void TeamPicker_GetLeftGroupPos(void *arg0) {
     Math_ClearVec4(arg0);
     if (Input_IsWiiRemote(0) == 1) {
-        Layout_LoadPoint(arg0, 0x647, 0x400AC9F8);
+        Layout_LoadPoint(arg0, FILE_env_menu_common, 0x400AC9F8);
     } else {
-        Layout_LoadPoint(arg0, 0x647, 0x400AC9E0);
+        Layout_LoadPoint(arg0, FILE_env_menu_common, 0x400AC9E0);
     }
 }
 
@@ -2459,9 +2460,9 @@ void TeamPicker_GetLeftGroupPos(void *arg0) {
 void TeamPicker_GetRightGroupPos(void *arg0) {
     Math_ClearVec4(arg0);
     if (Input_IsWiiRemote(0) == 1) {
-        Layout_LoadPoint(arg0, 0x647, 0x400AC9FC);
+        Layout_LoadPoint(arg0, FILE_env_menu_common, 0x400AC9FC);
     } else {
-        Layout_LoadPoint(arg0, 0x647, 0x400AC9E4);
+        Layout_LoadPoint(arg0, FILE_env_menu_common, 0x400AC9E4);
     }
 }
 
@@ -2478,7 +2479,7 @@ void TeamPicker_GetRightStripOffset(void *arg0) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
-    Layout_LoadPoint(a, 0x647, 0x400AC9EC);
+    Layout_LoadPoint(a, FILE_env_menu_common, 0x400AC9EC);
     TeamPicker_GetLogoPos(b, 1);
     Vec_Subtract(arg0, a, b);
 }
@@ -2488,7 +2489,7 @@ void TeamPicker_GetLeftStripOffset(void *arg0) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
-    Layout_LoadPoint(a, 0x647, 0x400AC9E8);
+    Layout_LoadPoint(a, FILE_env_menu_common, 0x400AC9E8);
     TeamPicker_GetLogoPos(b, 1);
     Vec_Subtract(arg0, a, b);
 }
@@ -2500,8 +2501,8 @@ void TeamPicker_GetWindow(f32 *arg0) {
     Math_ClearRect(arg0);
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, 0x647, 0x400AC9B0);
-    Layout_LoadPoint(b, 0x647, 0x400AC9B4);
+    Layout_LoadPoint(a, FILE_env_menu_common, 0x400AC9B0);
+    Layout_LoadPoint(b, FILE_env_menu_common, 0x400AC9B4);
     arg0[0] = a[0];
     arg0[1] = a[1];
     arg0[2] = b[0];

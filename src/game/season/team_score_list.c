@@ -1,5 +1,6 @@
 /* Functions from 0x005BB9C8 to 0x005BE6D0 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -194,7 +195,7 @@ void *TeamName_Create(void *arg0, s32 arg1, u8 arg2) {
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma cplusplus on
-s32 lbl_1_data_14F898[2] = { 0x1039, 0x0 };
+s32 lbl_1_data_14F898[2] = { FILE_season_team_name, 0x0 };
 s32 lbl_1_data_14F8A0[32] = { 0x40001304, 0x40000a94, 0x40000adc, 0x40000b24, 0x40000b6c, 0x40000bb4, 0x40000bfc, 0x40000c44, 0x40000c8c, 0x40000cd4, 0x40000d1c, 0x40000d64, 0x40000dac, 0x40000df4, 0x40000e3c, 0x40000e84, 0x40000ecc, 0x40000f14, 0x40000f5c, 0x40000fa4, 0x40000fec, 0x40001034, 0x4000107c, 0x400010c4, 0x4000110c, 0x40001154, 0x4000119c, 0x400011e4, 0x4000122c, 0x40001274, 0x400012bc, 0x40001304 };
 s32 head_5BBC9C_14F920 = 0x400017cc;
 s32 lbl_1_data_14F924[23] = { 0x40000dac, 0x4000134c, 0x400012bc, 0x40001394, 0x400013dc, 0x4000122c, 0x40000e84, 0x40000d64, 0x40001424, 0x4000146c, 0x400014b4, 0x400014fc, 0x40001544, 0x4000158c, 0x400015d4, 0x4000161c, 0x40001664, 0x40000bb4, 0x400016ac, 0x400016f4, 0x4000173c, 0x40001784, 0x40001814 };

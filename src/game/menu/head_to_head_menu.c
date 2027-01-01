@@ -1,5 +1,6 @@
 /* Functions from 0x00540674 to 0x0055065C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
@@ -693,7 +694,7 @@ void HeadToHeadMenu_Build(u8 *self) {
     u8 i;
     u8 j;
     SeasonScreen_Build(self);
-    ((void (*)(void *, s32, s32))Screen_AddTitle)(self, 0x6a7, lbl_1_data_146AB0);
+    ((void (*)(void *, s32, s32))Screen_AddTitle)(self, FILE_season_team_stats, lbl_1_data_146AB0);
     ((HeadToHeadMenu *)self)->unk2BAC = ((s32 (*)(void))Season_GetUserTeam)();
     ((void (*)(s32, void *, void *))Team_GetLeagueAndDivision)(((HeadToHeadMenu *)self)->unk2BAC, self + 0x2bb4, self + 0x2bb8);
     if (((HeadToHeadMenu *)self)->unk2BB4 == 0) {
@@ -1084,7 +1085,7 @@ extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 
-const s32 lbl_1_rodata_37198[3] = { 1703, 132, 0 };
+const s32 lbl_1_rodata_37198[3] = { FILE_season_team_stats, FILE_env_teamname, 0 };
 __declspec(section ".rodata") f32 lbl_1_rodata_371A4 = 0.0f;
 /* parts of colours that no code left in the file reads */
 extern "C" const f32 lbl_1_rodata_371A8[8] = { 1.0f, 238.0f / 255.0f, 130.0f / 255.0f, 135.0f / 255.0f, 206.0f / 255.0f, 250.0f / 255.0f, 211.0f / 255.0f, 0.0f };
@@ -1102,7 +1103,7 @@ extern "C" void HeadToHeadMenu_BuildResultsGrid(void *arg0) {
     Point54E menuPos, markPos, gridStart, columnStep, otherStep, win1, win2, loss1, loss2, rowPlace, rowOffset, cellPlace, cellOffset;
     f32 teamWidth, rowHeight, columnWidth, headHeight, otherWidth;
     self->menu = (Widget54FA *)SeasonTeamPicker_New(self, (void *)Screen_GetLayer(self, 0xC), 0xF);
-    SeasonLayout_GetPicturePosition(&menuPos, (void *)0x6A7, menuPos54E);
+    SeasonLayout_GetPicturePosition(&menuPos, (void *)FILE_season_team_stats, menuPos54E);
     TeamPicker_SetPos(self->menu, &menuPos);
     SeasonTeamPicker_AddToLeague(self->menu, 0, 0x22);
     SeasonTeamPicker_AddToLeague(self->menu, 0, 0x23);
@@ -1111,38 +1112,38 @@ extern "C" void HeadToHeadMenu_BuildResultsGrid(void *arg0) {
     SeasonTeamPicker_AddToLeague(self->menu, 1, 0x27);
     SeasonTeamPicker_AddToLeague(self->menu, 1, 0x28);
     SeasonTeamPicker_SetTeam(self->menu, self->page);
-    SeasonLayout_GetPicturePosition(&start, (void *)0x6A7, gridPos54E);
-    teamWidth = SeasonLayout_GetMarkerWidthByPair(0x6A7, teamWidth54E);
-    rowHeight = SeasonLayout_GetMarkerHeightByPair(0x6A7, rowHeight54E);
-    columnWidth = SeasonLayout_GetMarkerWidthByPair(0x6A7, columnWidth54E);
-    headHeight = SeasonLayout_GetMarkerHeightByPair(0x6A7, headHeight54E);
-    otherWidth = SeasonLayout_GetMarkerWidthByPair(0x6A7, otherWidth54E);
-    SeasonLayout_GetPictureSpan(&headCentre, 0x6A7, columnWidth54E[0], headCentre54E);
-    SeasonLayout_GetPictureSpan(&rowCentre, 0x6A7, headHeight54E[1], rowCentre54E);
-    SeasonLayout_GetPictureSpanByPair(&otherPos, (void *)0x6A7, otherPos54E);
-    SeasonLayout_GetPictureSpanByPair(&smallPos, (void *)0x6A7, smallPos54E);
-    SeasonLayout_GetPictureSpanByPair(&markPos, (void *)0x6A7, markPos54E);
+    SeasonLayout_GetPicturePosition(&start, (void *)FILE_season_team_stats, gridPos54E);
+    teamWidth = SeasonLayout_GetMarkerWidthByPair(FILE_season_team_stats, teamWidth54E);
+    rowHeight = SeasonLayout_GetMarkerHeightByPair(FILE_season_team_stats, rowHeight54E);
+    columnWidth = SeasonLayout_GetMarkerWidthByPair(FILE_season_team_stats, columnWidth54E);
+    headHeight = SeasonLayout_GetMarkerHeightByPair(FILE_season_team_stats, headHeight54E);
+    otherWidth = SeasonLayout_GetMarkerWidthByPair(FILE_season_team_stats, otherWidth54E);
+    SeasonLayout_GetPictureSpan(&headCentre, FILE_season_team_stats, columnWidth54E[0], headCentre54E);
+    SeasonLayout_GetPictureSpan(&rowCentre, FILE_season_team_stats, headHeight54E[1], rowCentre54E);
+    SeasonLayout_GetPictureSpanByPair(&otherPos, (void *)FILE_season_team_stats, otherPos54E);
+    SeasonLayout_GetPictureSpanByPair(&smallPos, (void *)FILE_season_team_stats, smallPos54E);
+    SeasonLayout_GetPictureSpanByPair(&markPos, (void *)FILE_season_team_stats, markPos54E);
     Math_CopyVec4_F118(&self->markPos, &markPos);
     Math_CopyVec4_F118(&self->gridStart, Math_SetPoint(&gridStart, start.x + teamWidth, start.y));
     Math_CopyVec4_F118(&self->columnStep, Math_SetPoint(&columnStep, columnWidth, lbl_1_rodata_371A4));
     Math_CopyVec4_F118(&self->otherStep, Math_SetPoint(&otherStep, otherWidth, lbl_1_rodata_371A4));
     Math_SetPoint(&rowOrigin, lbl_1_rodata_371A4, headHeight);
     Math_SetPoint(&rowStep, lbl_1_rodata_371A4, rowHeight);
-    SeasonLayout_GetPictureSpan(&dashPos, 0x6A7, cell54E, dashPos54E);
-    SeasonLayout_GetPictureSpan(&win1, 0x6A7, cell54E, scorePos54E[0]);
+    SeasonLayout_GetPictureSpan(&dashPos, FILE_season_team_stats, cell54E, dashPos54E);
+    SeasonLayout_GetPictureSpan(&win1, FILE_season_team_stats, cell54E, scorePos54E[0]);
     Math_CopyVec4_F118(&self->winPos[0], &win1);
-    SeasonLayout_GetPictureSpan(&win2, 0x6A7, cell54E, scorePos54E[1]);
+    SeasonLayout_GetPictureSpan(&win2, FILE_season_team_stats, cell54E, scorePos54E[1]);
     Math_CopyVec4_F118(&self->winPos[1], &win2);
-    SeasonLayout_GetPictureSpan(&loss1, 0x6A7, cell54E, scorePos54E[2]);
+    SeasonLayout_GetPictureSpan(&loss1, FILE_season_team_stats, cell54E, scorePos54E[2]);
     Math_CopyVec4_F118(&self->lossPos[0], &loss1);
-    SeasonLayout_GetPictureSpan(&loss2, 0x6A7, cell54E, scorePos54E[3]);
+    SeasonLayout_GetPictureSpan(&loss2, FILE_season_team_stats, cell54E, scorePos54E[3]);
     Math_CopyVec4_F118(&self->lossPos[1], &loss2);
     self->corner = (Widget54FA *)CellBox_New((void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(self->corner, 0);
     CellBox_SetPictures((u8 *)self->corner, 0, 0);
     CellBox_SetWidth(self->corner, teamWidth);
     Pane_SetPos(self->corner, &start);
-    self->pictures[0][0] = (Widget54FA *)Picture_AddFromFile(self->corner, 0x6A7, blockTex54E[0], 0);
+    self->pictures[0][0] = (Widget54FA *)Picture_AddFromFile(self->corner, FILE_season_team_stats, blockTex54E[0], 0);
     Pane_SetRoot(self->pictures[0][0], 0);
     for (row = 0; row < 7; row++) {
         self->rowCells[row] = (Widget54FA *)CellBox_New(self->corner);
@@ -1165,7 +1166,7 @@ extern "C" void HeadToHeadMenu_BuildResultsGrid(void *arg0) {
         self->list[league] = (Widget54FA *)PageScrollList_New(self, (void *)Screen_GetLayer(self, 0xB), 1);
         PageScrollList_Init(self->list[league], 3, self->teamCount[league] + 6, &self->otherStep);
         ScrollListBase_SetExtraRows(self->list[league], 3);
-        ScrollListBase_AddScrollBarByIds(self->list[league], 0x6A7, cursorPos54E, 1);
+        ScrollListBase_AddScrollBarByIds(self->list[league], FILE_season_team_stats, cursorPos54E, 1);
         Math_CopyPoint(&place, &self->gridStart);
         for (i = 0; i < self->teamCount[league]; i++) {
             self->headCells[league][i] = (Widget54FA *)CellBox_New(ScrollListBase_GetContentNode(self->list[league]));
@@ -1190,7 +1191,7 @@ extern "C" void HeadToHeadMenu_BuildResultsGrid(void *arg0) {
             Vec_AddSelf(&place, &self->otherStep);
             ((void (*)(void *, void *, s32))ScrollListBase_AddRowNode)(self->list[league], self->otherCells[league][i], 0);
             self->list[league]->advance(&self->otherStep);
-            Widget54FA *picture = (Widget54FA *)Picture_AddFromFile(self->otherCells[league][i], 0x6A7, blockTex54E[1], 0);
+            Widget54FA *picture = (Widget54FA *)Picture_AddFromFile(self->otherCells[league][i], FILE_season_team_stats, blockTex54E[1], 0);
             /* the first picture of the table is the corner's, so these start at the second */
             {
                 Screen54FA *const &line = (Screen54FA *)((u8 *)self + league * sizeof(self->pictures[0]));
@@ -1256,7 +1257,7 @@ extern "C" void HeadToHeadMenu_BuildResultsGrid(void *arg0) {
             }
         }
         for (i = 0; i < self->teamCount[league]; i++) {
-            self->marks[league][i] = (Widget54FA *)Picture_AddFromFile(self->headCells[league][i], 0x6A7, markTex54E, 0);
+            self->marks[league][i] = (Widget54FA *)Picture_AddFromFile(self->headCells[league][i], FILE_season_team_stats, markTex54E, 0);
             Pane_SetRoot(self->marks[league][i], 0);
         }
     }

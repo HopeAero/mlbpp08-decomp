@@ -1,5 +1,6 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/menu/types.h"
 #include "engine/2d/update_task.h"
@@ -243,19 +244,19 @@ extern "C" void SearchCategoryMenu_Build(SearchCategoryMenu *self) {
     SeasonScreen_Build((u8 *)self);
     self->window2B98 = Window_New((void *)Screen_GetLayer((u8 *)self, 5));
     Pane_SetRoot(self->window2B98, 0);
-    Window_AddTextArray(self->window2B98, 0x93C, lbl_1_data_147088, 1, 0, 0);
+    Window_AddTextArray(self->window2B98, FILE_season_player_stats, lbl_1_data_147088, 1, 0, 0);
     self->window2B9C = Window_New((void *)Screen_GetLayer((u8 *)self, 4));
     Pane_SetRoot(self->window2B9C, 0);
-    Window_AddTextArray(self->window2B9C, 0x93C, lbl_1_data_147090, 4, 0, 0);
+    Window_AddTextArray(self->window2B9C, FILE_season_player_stats, lbl_1_data_147090, 4, 0, 0);
     self->seasonHelpArrows = SeasonHelpArrows_New((void *)Screen_GetLayer((u8 *)self, 5));
     Pane_SetRoot(self->seasonHelpArrows, 0);
-    PageArrows_MoveIconsToLayout(self->seasonHelpArrows, 0x93C, lbl_1_data_1470C0);
-    SeasonHelpArrows_SetButtonPositions(self->seasonHelpArrows, 0x93C, lbl_1_data_1470C8);
+    PageArrows_MoveIconsToLayout(self->seasonHelpArrows, FILE_season_player_stats, lbl_1_data_1470C0);
+    SeasonHelpArrows_SetButtonPositions(self->seasonHelpArrows, FILE_season_player_stats, lbl_1_data_1470C8);
     (*(V555FC0 **)((u8 *)self + 0x2BA0))->vf3C(6);
     self->empty = Picture_AddEmpty((void *)Screen_GetLayer((u8 *)self, 5));
     Pane_SetRoot(self->empty, 0);
     Picture_SetAutoPos(self->empty, 0);
-    SeasonLayout_GetPicturePosition(pos, 0x93C, lbl_1_data_1470B8[0]);
+    SeasonLayout_GetPicturePosition(pos, FILE_season_player_stats, lbl_1_data_1470B8[0]);
     Pane_SetPos(self->empty, pos);
     self->monthlyAwardsTabs = MonthlyAwardsTabs_New((u8 *)self, (void *)Screen_GetLayer((u8 *)self, 4));
     MonthlyAwardsTabs_FillMonths(self->monthlyAwardsTabs);
@@ -297,7 +298,7 @@ extern void *lbl_1_data_147208[];
 void ArrangeSearchFilterMenu_RefreshTabDescription(void *arg0) {
     int idx = (int)PageArrows_GetIndex(*(void **)((u8 *)arg0 + 0x2BA0));
     MonthlyAwardsTabs_ShowMonth(*(void **)((u8 *)arg0 + 0x2BA8), idx);
-    Picture_Load(*(void **)((u8 *)arg0 + 0x2BA4), 0x93C, lbl_1_data_1470A0[idx]);
+    Picture_Load(*(void **)((u8 *)arg0 + 0x2BA4), FILE_season_player_stats, lbl_1_data_1470A0[idx]);
 }
 
 /* Opens the working session for Season player edits. */
@@ -1143,7 +1144,7 @@ extern "C" void AbilitySearchMenu_StartLeave(void *arg0) {
 
 extern u32 lbl_1_data_147220;
 
-const s32 lbl_1_rodata_372A8[2] = { 2364, 0 };
+const s32 lbl_1_rodata_372A8[2] = { FILE_season_player_stats, 0 };
 void *lbl_1_data_1470D0[78] = {
     0, 0, (void *)SearchCategoryMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)SearchCategoryMenu_Release, (void *)SearchCategoryMenu_Init,

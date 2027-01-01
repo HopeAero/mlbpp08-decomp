@@ -955,8 +955,8 @@ void CursorFrame_SetHeight(u8 *arg0, f32 y) {
 }
 
 /* Puts the cursor around a picture of a file. */
-void CursorFrame_FitPictureFromFile(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    CursorFrame_FitPicture(arg0, (D742A0 *)Picture_ResolveData(arg1, arg2), arg3);
+void CursorFrame_FitPictureFromFile(void *arg0, s32 file, s32 offset, s32 arg3) {
+    CursorFrame_FitPicture(arg0, (D742A0 *)Picture_ResolveData(file, offset), arg3);
 }
 #pragma push
 

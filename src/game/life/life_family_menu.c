@@ -1,5 +1,6 @@
 /* Functions from 0x00419B5C to 0x00421114 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "engine/sound/sound.h"
@@ -145,15 +146,15 @@ extern "C" {
 
 #pragma cplusplus reset
 
-s32 mainFile41D = 4011;
-static s32 itemFile41D = 4012;
-static s32 tabFile41D = 4015;
-static s32 digitFile41D = 4013;
+s32 mainFile41D = FILE_mylife_opening_family;
+static s32 itemFile41D = FILE_mylife_opening_family_list;
+static s32 tabFile41D = FILE_mylife_opening_family_wifef;
+static s32 digitFile41D = FILE_mylife_opening_family_birth;
 static s32 helpFile41D = 4053;
-s32 frameFile41D = 836;
+s32 frameFile41D = FILE_env_fast;
 static s32 faceFile41D = 3994;
 static s32 commonFile41D = 1110;
-s32 screenFiles41D[11] = { 31, 1607 };
+s32 screenFiles41D[11] = { FILE_env_common, FILE_env_menu_common };
 u32 backTex41D = 0x40000448;
 u32 frameTex41D = 0x4004A35C;
 static u32 rowPos41D[3] = { 0x400000A4, 0x400000A8, 0x400000AC };

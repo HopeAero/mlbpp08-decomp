@@ -1,5 +1,6 @@
 /* Functions from 0x0003ABF8 to 0x00041234 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
@@ -282,7 +283,7 @@ s32 headText3D8C8 = 0x400166B0;
 s32 bodyText0_3D8C8 = 0x400163A4;
 s32 bodyText1_3D8C8 = 0x400165F8;
 s32 barTexts3D8C8[4] = { 0x400054DC, 0x40005548, 0x400055B4, 0x40005620 };
-#define POS(id) (Pos3D8C8 *)Layout_GetPlace(0xA8B, id)
+#define POS(id) (Pos3D8C8 *)Layout_GetPlace(FILE_env_arrange_team_data_ranking, id)
 #pragma fp_contract off
 /* Creates the panel, the numbers and the twenty bars of the figure. */
 extern "C" void StrengthChart_Build(Panel3D8C8 *self) {
@@ -303,10 +304,10 @@ extern "C" void StrengthChart_Build(Panel3D8C8 *self) {
     Pane_SetPosXY(self->window, p->x, p->y);
     Screen_AttachNode(self->title, (void *)self->back);
     Pane_SetRoot(self->title, 0);
-    Picture_Load(self->title, 0xA8B, titleText3D8C8);
+    Picture_Load(self->title, FILE_env_arrange_team_data_ranking, titleText3D8C8);
     self->headFrame = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->headFrame, 0xA8B, 0x40016800);
-    SurfBuilder_AddGroup(self->headFrame, 0xA8B, headText3D8C8);
+    SurfBuilder_AddGroup(self->headFrame, FILE_env_arrange_team_data_ranking, 0x40016800);
+    SurfBuilder_AddGroup(self->headFrame, FILE_env_arrange_team_data_ranking, headText3D8C8);
     Screen_AttachNode(self->head, (void *)self->back);
     Pane_SetRoot(self->head, 0);
     Picture_SetData(self->head, SurfBuilder_Build(self->headFrame, 1));
@@ -334,15 +335,15 @@ extern "C" void StrengthChart_Build(Panel3D8C8 *self) {
         }
     }
     self->bodyFrame = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->bodyFrame, 0xA8B, 0x40003344);
-    SurfBuilder_AddGroup(self->bodyFrame, 0xA8B, 0x40002DCC);
-    SurfBuilder_AddGroup(self->bodyFrame, 0xA8B, 0x40002C7C);
-    SurfBuilder_AddGroup(self->bodyFrame, 0xA8B, 0x40003954);
-    SurfBuilder_AddGroup(self->bodyFrame, 0xA8B, 0x40003F64);
-    SurfBuilder_AddGroup(self->bodyFrame, 0xA8B, 0x4000486C);
-    SurfBuilder_AddGroup(self->bodyFrame, 0xA8B, bodyText1_3D8C8);
-    SurfBuilder_AddGroup(self->bodyFrame, 0xA8B, bodyText0_3D8C8);
-    SurfBuilder_AddGroup(self->bodyFrame, 0xA8B, 0x400054A0);
+    SurfBuilder_AddGroup(self->bodyFrame, FILE_env_arrange_team_data_ranking, 0x40003344);
+    SurfBuilder_AddGroup(self->bodyFrame, FILE_env_arrange_team_data_ranking, 0x40002DCC);
+    SurfBuilder_AddGroup(self->bodyFrame, FILE_env_arrange_team_data_ranking, 0x40002C7C);
+    SurfBuilder_AddGroup(self->bodyFrame, FILE_env_arrange_team_data_ranking, 0x40003954);
+    SurfBuilder_AddGroup(self->bodyFrame, FILE_env_arrange_team_data_ranking, 0x40003F64);
+    SurfBuilder_AddGroup(self->bodyFrame, FILE_env_arrange_team_data_ranking, 0x4000486C);
+    SurfBuilder_AddGroup(self->bodyFrame, FILE_env_arrange_team_data_ranking, bodyText1_3D8C8);
+    SurfBuilder_AddGroup(self->bodyFrame, FILE_env_arrange_team_data_ranking, bodyText0_3D8C8);
+    SurfBuilder_AddGroup(self->bodyFrame, FILE_env_arrange_team_data_ranking, 0x400054A0);
     Screen_AttachNode(self->body, (void *)self->back);
     Pane_SetRoot(self->body, 0);
     Picture_SetData(self->body, SurfBuilder_Build(self->bodyFrame, 1));
@@ -428,7 +429,7 @@ extern "C" void StrengthChart_Build(Panel3D8C8 *self) {
                 n = 0;
                 first = 2;
             }
-            Picture_Load(&self->bars[i], 0xA8B, barTexts3D8C8[i % 2 + first]);
+            Picture_Load(&self->bars[i], FILE_env_arrange_team_data_ranking, barTexts3D8C8[i % 2 + first]);
             Pane_SetPosXY(&self->bars[i], x4, y4 + stepY4 * (n / 2) + pairY4 * (n % 2));
             n++;
         }

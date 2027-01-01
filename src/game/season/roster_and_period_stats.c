@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -3773,7 +3774,7 @@ void BracketPiece_Build(void *arg0) {
     void **p = (void **)arg0;
     u32 i;
     for (i = 0; i < 2; i++) {
-        p[0xdc / 4] = Picture_AddFromFile(arg0, 0x714, *tbl, 0);
+        p[0xdc / 4] = Picture_AddFromFile(arg0, FILE_season_playoff, *tbl, 0);
         Picture_SetAutoPos(p[0xdc / 4], 0);
         tbl++;
         p++;
@@ -4080,8 +4081,16 @@ const f32 lbl_1_rodata_3EE14[1] = { 0.0f };
 const s32 gTitleStatIds[10] = { 15, 6, 7, 11, 33, 34, 35, 40, 49, 0 };
 const s32 lbl_1_rodata_3EE40[2] = { 0, 2 };
 const s32 gParkPictureLayouts[38] = {
-    0, 1998, 1999, 1815, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014,
-    2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 3377, 3378, 4329, 4330, 4331
+    0, FILE_season_playoff_bg01, FILE_season_playoff_bg02, FILE_season_playoff_bg03, FILE_season_playoff_bg04,
+    FILE_season_playoff_bg05, FILE_season_playoff_bg06, FILE_season_playoff_bg07, FILE_season_playoff_bg08,
+    FILE_season_playoff_bg09, FILE_season_playoff_bg10, FILE_season_playoff_bg11, FILE_season_playoff_bg12,
+    FILE_season_playoff_bg13, FILE_season_playoff_bg14, FILE_season_playoff_bg15, FILE_season_playoff_bg16,
+    FILE_season_playoff_bg17, FILE_season_playoff_bg18, FILE_season_playoff_bg19, FILE_season_playoff_bg20,
+    FILE_season_playoff_bg21, FILE_season_playoff_bg22, FILE_season_playoff_bg23, FILE_season_playoff_bg24,
+    FILE_season_playoff_bg25, FILE_season_playoff_bg26, FILE_season_playoff_bg27, FILE_season_playoff_bg28,
+    FILE_season_playoff_bg29, FILE_season_playoff_bg30, FILE_season_playoff_bg31, FILE_season_playoff_bg32,
+    FILE_season_playoff_bg33, FILE_season_playoff_bg34, FILE_season_playoff_bg35, FILE_season_playoff_bg36,
+    FILE_season_playoff_bg37
 };
 const u32 gRoundSeriesCounts[4] = { 4, 2, 1, 0 };
 const s32 lbl_1_rodata_3EEF0[8] = { 4, 8, 16, 32, 64, 128, 256, 0 };

@@ -1,5 +1,6 @@
 /* Functions from 0x0002E088 to 0x000328C0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/roster/player.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -813,7 +814,7 @@ extern "C" int FielderSelectMenu_SelectOption(Obj2EBB8 *arg0, s32 arg1) {
 /* Creates the options of Fielder Select, the second one to go to the pitchers. */
 extern "C" void FielderSelectMenu_BuildOptions(u8 *arg0) {
     PlayerPickMenu_BuildOptions(arg0);
-    Picture_Load(((Obj2EC2C *)(arg0 + 0x2D24))->vf14(1), 0xAB2, 0x4000051C);
+    Picture_Load(((Obj2EC2C *)(arg0 + 0x2D24))->vf14(1), FILE_env_arrange_player, 0x4000051C);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -1951,7 +1952,7 @@ extern "C" void ArrangeMenu_BuildParts(void *arg0) {
     u8 *p = (u8 *)arg0;
     const f32 *c = lbl_1_rodata_B00;
     Math_ClearVec4(v);
-    Layout_LoadPoint(v, 0xA99, 0x400000E0);
+    Layout_LoadPoint(v, FILE_env_arrange_main, 0x400000E0);
     *(void **)(p + 0x3380) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 0xC), 0);
     Pane_SetRoot(*(void **)(p + 0x3380), 0);
     ((Obj30DE0 *)*(void **)(p + 0x3380))->vf3C(c[0], c[1]);
@@ -2011,12 +2012,12 @@ void ArrangeMenu_BuildOptions(void *arg0) {
     for (s32 i = 0; i < 7; i++) {
         Screen_AttachNode(&self->label[i], (void *)Screen_GetLayer(arg0, 0xC));
         Pane_SetRoot(&self->label[i], 0);
-        Picture_Load(&self->label[i], 0xA99, ids.v[i]);
+        Picture_Load(&self->label[i], FILE_env_arrange_main, ids.v[i]);
     }
     for (s32 i = 0; i < 7; i++) {
         Screen_AttachNode(&self->mark[i], (void *)Screen_GetLayer(arg0, 0xC));
         Pane_SetRoot(&self->mark[i], 0);
-        Picture_Load(&self->mark[i], 0xA99, 0x40000EA4);
+        Picture_Load(&self->mark[i], FILE_env_arrange_main, 0x40000EA4);
         Pane_SetPos(&self->mark[i], (void *)Pane_GetPos(&self->label[i]));
         ((Obj2FDA4 *)(&self->mark[i]))->vf10(0);
     }
@@ -2061,7 +2062,7 @@ void ArrangeMenu_BuildStrength(void *self) {
     Screen_AttachNode(((Scene31170 *)self)->panel, (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(((Scene31170 *)self)->panel, 0);
     Math_ClearVec4(&v);
-    Layout_LoadPoint(&v, 0xA99, 0x4000010C);
+    Layout_LoadPoint(&v, FILE_env_arrange_main, 0x4000010C);
     ((ArrangeMenu *)self)->chart = StrengthChart_CreateIn(((Scene31170 *)self)->panel);
     Pane_SetRoot(((ArrangeMenu *)self)->chart, 0);
     Pane_SetPosXY(((ArrangeMenu *)self)->chart, v.x, v.y);

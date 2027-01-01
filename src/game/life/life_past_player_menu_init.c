@@ -1,18 +1,19 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "engine/file/files.h"
 
 // The texture ids are separate variables (life/life_past_player_menu.c reads them one by one); the static
 // initialiser copies them into the list handed to Scene_SetFiles.
-static u32 idA134750 = 0xF97;
-static u32 idB134754 = 0xF98;
-static u32 idC134758 = 0xF94;
-static u32 idD13475C = 0xF95;
-static u32 idE134760 = 0x687;
-static u32 idF134764 = 0xBDD;
-static u32 idG134768 = 0x10B7;
-static u32 idH13476C = 0xF9A;
-static u32 idList134770[11] = { 0x1F, 0x647 };
+static u32 idA134750 = FILE_mylife_directory_main;
+static u32 idB134754 = FILE_mylife_directory_menu;
+static u32 idC134758 = FILE_mylife_directory_file;
+static u32 idD13475C = FILE_mylife_com_profile;
+static u32 idE134760 = FILE_env_team_logo;
+static u32 idF134764 = FILE_env_team_logo_bg;
+static u32 idG134768 = FILE_mylife_common_text_frame;
+static u32 idH13476C = FILE_mylife_pawa_code;
+static u32 idList134770[11] = { FILE_env_common, FILE_env_menu_common };
 
 #pragma cplusplus on
 #pragma push

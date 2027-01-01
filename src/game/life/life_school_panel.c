@@ -1,5 +1,6 @@
 /* Functions from 0x00408BE8 to 0x0040D870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -281,21 +282,21 @@ extern "C" void LifeSchoolPanel_Build(Obj408EA8 *self) {
     o134 = (VObj408EA8_134 *)Screen_CreatePanel(LifeInputPanel_GetGroup(self), 1);
     self->unk134 = o134;
     Pane_SetRoot(o134, 0);
-    SeasonLayout_GetPicturePosition(v0, 0xFA3, (void *)0x40051680);
-    SeasonLayout_GetPicturePosition(v1, 0xFA3, (void *)0x40051684);
+    SeasonLayout_GetPicturePosition(v0, FILE_mylife_myplayer_info_input, (void *)0x40051680);
+    SeasonLayout_GetPicturePosition(v1, FILE_mylife_myplayer_info_input, (void *)0x40051684);
     self->unk134->v3C(v1[0] - v0[0], v1[1] - v0[1]);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self->unk134, v0[0], v0[1]);
     Screen_AttachNode(self->unk140, (void *)LifeInputPanel_GetGroup(self));
     Pane_SetRoot(self->unk140, 0);
-    Picture_Load(self->unk140, 0xFA3, 0x4005180C);
-    SeasonLayout_GetPicturePosition(a, 0xFA3, (void *)0x40051670);
-    SeasonLayout_GetPicturePosition(b, 0xFA3, (void *)0x40051674);
+    Picture_Load(self->unk140, FILE_mylife_myplayer_info_input, 0x4005180C);
+    SeasonLayout_GetPicturePosition(a, FILE_mylife_myplayer_info_input, (void *)0x40051670);
+    SeasonLayout_GetPicturePosition(b, FILE_mylife_myplayer_info_input, (void *)0x40051674);
     Vec_Subtract(d, b, a);
 
     for (i = 0; i < 3; i++) {
         Screen_AttachNode(self->unk240[i], (void *)LifeInputPanel_GetGroup(self));
         Pane_SetRoot(self->unk240[i], 0);
-        Picture_Load(self->unk240[i], 0xFA3, (s32)lbl_1_data_133238[i]);
+        Picture_Load(self->unk240[i], FILE_mylife_myplayer_info_input, (s32)lbl_1_data_133238[i]);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(
             self->unk240[i],
             a[0] + d[0] * (f32)i,
@@ -307,7 +308,7 @@ extern "C" void LifeSchoolPanel_Build(Obj408EA8 *self) {
     o540 = (VObj408EA8_540 *)CursorFrame_New(LifeInputPanel_GetGroup(self), 0);
     self->unk540 = o540;
     Pane_SetRoot(o540, 0);
-    CursorFrame_FitPictureFromFile(self->unk540, 0xFA3, 0x40051878, 1);
+    CursorFrame_FitPictureFromFile(self->unk540, FILE_mylife_myplayer_info_input, 0x40051878, 1);
     self->unk540->v10(0);
     LifeSchoolPanel_PlaceCursor(self);
 }
@@ -323,8 +324,8 @@ void LifeSchoolPanel_PlaceCursor(void *arg0) {
     f32 b[4] __attribute__((aligned(16)));
     f32 y;
 
-    SeasonLayout_GetPicturePosition(a, 0xFA3, (void *)0x40051670);
-    SeasonLayout_GetPicturePosition(b, 0xFA3, (void *)0x40051674);
+    SeasonLayout_GetPicturePosition(a, FILE_mylife_myplayer_info_input, (void *)0x40051670);
+    SeasonLayout_GetPicturePosition(b, FILE_mylife_myplayer_info_input, (void *)0x40051674);
     Vec_Subtract(d, b, a);
     y = a[1] + d[1] * (f32)ListCursor_GetIndex((u8 *)arg0 + 0x544);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(
@@ -483,13 +484,13 @@ extern "C" void LifePortraitFrame_Build(u8 *arg0, s32 arg1, s32 arg2) {
     Screen_AttachNode(arg0 + 0xE0, (void *)arg0);
     Pane_SetRoot(arg0 + 0xE0, 0);
     SurfBuilder_Clear(*(void **)(arg0 + 0x1E0));
-    SurfBuilder_AddFromFile(*(void **)(arg0 + 0x1E0), 0x105E, lbl_1_data_1332B8[0]);
+    SurfBuilder_AddFromFile(*(void **)(arg0 + 0x1E0), FILE_mylife_chara_win, lbl_1_data_1332B8[0]);
     if (arg2 != 0) {
-        SurfBuilder_AddFromFile(*(void **)(arg0 + 0x1E0), 0x105E, lbl_1_data_1332B8[1]);
+        SurfBuilder_AddFromFile(*(void **)(arg0 + 0x1E0), FILE_mylife_chara_win, lbl_1_data_1332B8[1]);
     }
     Picture_SetData(arg0 + 0xE0, SurfBuilder_Build(*(void **)(arg0 + 0x1E0), 1));
     *(u8 *)(arg0 + 0x1E4) = arg2;
-    *(void **)(arg0 + 0x1E8) = FileData_LoadPalette(0x105E, lbl_1_data_1332C0[arg1]);
+    *(void **)(arg0 + 0x1E8) = FileData_LoadPalette(FILE_mylife_chara_win, lbl_1_data_1332C0[arg1]);
     *(s32 *)(arg0 + 0x1EC) = 1;
     *(void **)(arg0 + 0x1F0) = arg0 + 0x1E8;
     Picture_SetPalettes(arg0 + 0xE0, (s32 *)(arg0 + 0x1EC));
@@ -500,7 +501,7 @@ extern "C" void LifePortraitFrame_Build(u8 *arg0, s32 arg1, s32 arg2) {
 /* Tells where the name goes in the frame of a portrait. */
 s32 LifePortraitFrame_GetNamePlace(void *arg0) {
     u16 pos[2];
-    u16 *p = (u16 *)Layout_GetPlace(0x105E, 0x40000040);
+    u16 *p = (u16 *)Layout_GetPlace(FILE_mylife_chara_win, 0x40000040);
     pos[0] = p[0];
     pos[1] = p[1];
     pos[0] = (s16)pos[0] + Pane_GetWorldX(arg0);
@@ -511,7 +512,7 @@ s32 LifePortraitFrame_GetNamePlace(void *arg0) {
 /* Tells where the face goes in the frame of a portrait. */
 s32 LifePortraitFrame_GetFacePlace(void *arg0) {
     u16 pos[2];
-    u16 *p = (u16 *)Layout_GetPlace(0x105E, 0x4000004C);
+    u16 *p = (u16 *)Layout_GetPlace(FILE_mylife_chara_win, 0x4000004C);
     pos[0] = p[0];
     pos[1] = p[1];
     pos[0] = (s16)pos[0] + Pane_GetWorldX(arg0);
@@ -597,7 +598,7 @@ extern "C" void LifeCutIn_Update(u8 *p) {
         SurfBuilder_Clear(*(void **)(p + 0x1F0));
         q = lbl_1_data_133318;
         for (i = 0; i <= n; q++, i++) {
-            SurfBuilder_AddFromFile(*(void **)(p + 0x1F0), 0x10F4, *q);
+            SurfBuilder_AddFromFile(*(void **)(p + 0x1F0), FILE_mylife_common_circle, *q);
         }
         Picture_SetData(p + 0xF0, SurfBuilder_Build(*(void **)(p + 0x1F0), 1));
     }
@@ -618,9 +619,9 @@ void LifeCutIn_SetSpeed(void *arg0, s32 arg1) {
 
 /* Gives a name of MLB Life by its group and number: persons, cars, articles. */
 void *LifeText_GetName(s32 arg0, s32 arg1) {
-    s32 *p = (s32 *)FileData_GetAddress(0x10B0, 0x40004F64);
-    p = (s32 *)FileData_GetAddress(0x10B0, p[arg0]);
-    return FileData_GetAddress(0x10B0, p[arg1]);
+    s32 *p = (s32 *)FileData_GetAddress(FILE_mylife_common_pawa_code, 0x40004F64);
+    p = (s32 *)FileData_GetAddress(FILE_mylife_common_pawa_code, p[arg0]);
+    return FileData_GetAddress(FILE_mylife_common_pawa_code, p[arg1]);
 }
 
 /* Creates the gauge of the player's form on the practice card. */

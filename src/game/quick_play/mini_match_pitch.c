@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -632,8 +633,8 @@ extern "C" void YesNoWindow_BuildAnswers(void *arg0)
         P282FD8 secondPicture = secondPicture282FD8;
         R282FD8 second;
         R282FD8 first;
-        void *b = Picture_ResolveData(0x1F, secondPicture.at);
-        void *a = Picture_ResolveData(0x1F, firstPicture.at);
+        void *b = Picture_ResolveData(FILE_env_common, secondPicture.at);
+        void *a = Picture_ResolveData(FILE_env_common, firstPicture.at);
         if (*(s32 *)(self + 0xDC) == 0) {
             Picture_SetData(*(void **)(self + 0x554), a);
             Picture_SetData(*(void **)(self + 0x558), b);

@@ -1,5 +1,6 @@
 /* Functions from 0x001EFBD0 to 0x001F170C of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/success/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -361,12 +362,12 @@ extern "C" s32 Text_CountLetters(const u16 *);
 const u8 sBlinkColor[4][3] = { { 0x80, 0, 0 }, { 0, 0x80, 0 }, { 0, 0, 0x80 }, { 0, 0, 0 } };
 
 /* Sets the starting colour and the speed of a group of blinking parts, taking the colour from a picture. */
-extern "C" void SuccessBlinkWindow_SetBlinkGroup(u8 *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4, s32 arg5, u8 arg6) {
+extern "C" void SuccessBlinkWindow_SetBlinkGroup(u8 *arg0, s32 file, s32 arg2, void *arg3, s32 offset, s32 arg5, u8 arg6) {
     if (arg2 < 4) {
         Obj1F01B0 *p = (Obj1F01B0 *)Picture_AddEmpty(arg3);
         L1EFCA8_List *list;
         u8 *dst;
-        Picture_Load(p, arg1, arg4);
+        Picture_Load(p, file, offset);
         Picture_SetPaletteOffset(p, arg5);
         list = (L1EFCA8_List *)Picture_GetData(p);
         dst = arg0 + arg2 * 12;
@@ -627,19 +628,19 @@ void FileList_Release(void *arg0)
     }
 }
 
-void fn_1_1F044C(s32 arg0, s32 arg1, struct { s32 id; f32 x; f32 y; } *arg2)
+void fn_1_1F044C(s32 arg0, s32 file, struct { s32 id; f32 x; f32 y; } *arg2)
 {
     while (*(s32 *)arg2 != 0) {
-        SurfBuilder_AddFromFileAt((void *)arg0, arg1, arg2->id, (s16)arg2->x, (s16)arg2->y);
+        SurfBuilder_AddFromFileAt((void *)arg0, file, arg2->id, (s16)arg2->x, (s16)arg2->y);
         arg2++;
     }
 }
 
 /* Draws a list of pictures, each at its place, on one window. */
-void SuccessWindow_DrawPictureList(void *arg0, s32 arg1, s32 arg2, void *arg3) {
+void SuccessWindow_DrawPictureList(void *arg0, s32 arg1, s32 file, void *arg3) {
     LayoutEntry *entry = arg3;
     while (*(s32 *)entry != 0) {
-        SurfBuilder_AddGroupAt((void *)arg1, arg2, entry->id, (s16)entry->x, (s16)entry->y);
+        SurfBuilder_AddGroupAt((void *)arg1, file, entry->id, (s16)entry->x, (s16)entry->y);
         entry++;
     }
     Picture_SetData(arg0, (void *)((s32)SurfBuilder_Build((void *)arg1, 1)));
@@ -807,7 +808,7 @@ s32 SuccessWindow_GetButtonPicture(s32 arg0) {
 
 /* Draws the picture of a button at a place. */
 void SuccessWindow_DrawButton(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    SurfBuilder_AddFromFileAt((void *)arg1, 0x10E5, SuccessWindow_GetButtonPicture(arg0), (s16)arg2, (s16)arg3);
+    SurfBuilder_AddFromFileAt((void *)arg1, FILE_ScsButton, SuccessWindow_GetButtonPicture(arg0), (s16)arg2, (s16)arg3);
 }
 
 #pragma cplusplus on

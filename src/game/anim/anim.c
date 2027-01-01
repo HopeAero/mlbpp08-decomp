@@ -513,7 +513,7 @@ void Anim_SetMotion(void *arg0, int file, int index, int n, int part) {
 }
 
 /* Starts a motion at once, without a soft change from the one before. */
-void Anim_StartMotion(u8 *arg0, int arg1, int arg2, int arg3, int arg4) {
+void Anim_StartMotion(u8 *arg0, int file, int offset, int arg3, int arg4) {
     struct E { int a; int b; int c; f32 d; u8 f0 : 1; u8 rest : 7; };
     struct E *e = (struct E *)(arg0 + 0x2c);
     e[0].a = 0; e[0].b = 0; e[0].c = 0; e[0].d = 0.0f; e[0].f0 = 0;
@@ -522,7 +522,7 @@ void Anim_StartMotion(u8 *arg0, int arg1, int arg2, int arg3, int arg4) {
     e[3].a = 0; e[3].b = 0; e[3].c = 0; e[3].d = 0.0f; e[3].f0 = 0;
     e[4].a = 0; e[4].b = 0; e[4].c = 0; e[4].d = 0.0f; e[4].f0 = 0;
     e[5].a = 0; e[5].b = 0; e[5].c = 0; e[5].d = 0.0f; e[5].f0 = 0;
-    Anim_SetMotion(arg0, arg1, arg2, arg3, arg4);
+    Anim_SetMotion(arg0, file, offset, arg3, arg4);
 }
 
 /* Starts two motions at once to show something in between, such as a swing at middle height and a low one. */
@@ -541,7 +541,7 @@ void Anim_StartTwoMotions(u8 *arg0, int a1, int a2, int a3, int a4, int a5, int 
 
 extern void Anim_KeepFadingMotion(void *, int);
 /* Starts a motion with a soft change from the one that was playing. */
-void Anim_FadeToMotion(u8 *arg0, int arg1, int arg2, f32 arg3, int arg4) {
+void Anim_FadeToMotion(u8 *arg0, int file, int offset, f32 arg3, int arg4) {
     struct E { int a; int b; int c; f32 d; u8 f0 : 1; u8 rest : 7; };
     struct Flags { u8 a : 1; u8 b : 1; u8 c : 1; u8 d : 5; };
     struct E *e = (struct E *)(arg0 + 0x2c);
@@ -550,7 +550,7 @@ void Anim_FadeToMotion(u8 *arg0, int arg1, int arg2, f32 arg3, int arg4) {
     e[4].a = 0; e[4].b = 0; e[4].c = 0; e[4].d = 0.0f; e[4].f0 = 0;
     e[5].a = 0; e[5].b = 0; e[5].c = 0; e[5].d = 0.0f; e[5].f0 = 0;
     Anim_KeepFadingMotion(arg0, arg4);
-    Anim_SetMotion(arg0, arg1, arg2, 0, arg4);
+    Anim_SetMotion(arg0, file, offset, 0, arg4);
     ((struct Flags *)(arg0 + 0xAC))->c = 1;
     *(f32 *)(arg0 + 0xB4) = arg3;
     *(f32 *)(arg0 + 0xB8) = 0.0f;

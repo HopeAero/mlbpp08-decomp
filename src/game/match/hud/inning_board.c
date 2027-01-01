@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -105,9 +106,9 @@ void InningBoard_Build(void *arg0) {
     Pane_SetX(p->x50, p->x40);
     Pane_SetY(p->x50, p->x44);
     p->x130 = (void *)SurfBuilder_Create(0x40);
-    ((s32 (*)())SurfBuilder_AddGroup)((s32)p->x130, 0xD5, 0x40000A44);
-    ((s32 (*)())SurfBuilder_AddGroup)((s32)p->x130, 0xD5, 0x400012D4);
-    ((s32 (*)())SurfBuilder_AddGroup)((s32)p->x130, 0xD5, 0x4000121C);
+    ((s32 (*)())SurfBuilder_AddGroup)((s32)p->x130, FILE_env_scoreboard, 0x40000A44);
+    ((s32 (*)())SurfBuilder_AddGroup)((s32)p->x130, FILE_env_scoreboard, 0x400012D4);
+    ((s32 (*)())SurfBuilder_AddGroup)((s32)p->x130, FILE_env_scoreboard, 0x4000121C);
     Screen_AttachNode(p->x140, (void *)p->x50);
     Pane_SetRoot(p->x140, 0);
     ((s32 (*)())Picture_SetData)((s32)p->x140, ((s32 (*)())SurfBuilder_Build)((s32)p->x130, 1));
@@ -121,7 +122,7 @@ void InningBoard_Build(void *arg0) {
         }
         Pane_SetRoot(p->x240[i], 0);
         TeamLogo_SetKind(p->x240[i], 3);
-        pos = (s16 *)Layout_GetPlace(0xD5, lbl_1_data_40EF0[i]);
+        pos = (s16 *)Layout_GetPlace(FILE_env_scoreboard, lbl_1_data_40EF0[i]);
         Pane_SetPosXY(p->x240[i], (f32)pos[0], (f32)pos[1]);
         if (Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0 || Match_IsLifeMode() != 0) {
             SeasonTeamLogo_SetMatchTeam(p->x240[i], team[i]);
@@ -133,7 +134,7 @@ void InningBoard_Build(void *arg0) {
             }
         }
     }
-    p->x248.file = 0xD5;
+    p->x248.file = FILE_env_scoreboard;
     p->x248.a = 0;
     p->x248.b = 0x42;
     p->x248.c = 12;
@@ -148,17 +149,17 @@ void InningBoard_Build(void *arg0) {
         Pane_SetRoot(p->x264[j], 0);
         NumberText_SetAlign(p->x264[j], 1);
     }
-    pos = (s16 *)Layout_GetPlace(0xD5, lbl_1_data_40EC8[0]);
+    pos = (s16 *)Layout_GetPlace(FILE_env_scoreboard, lbl_1_data_40EC8[0]);
     p->x310 = (f32)pos[0];
     p->x318 = (f32)pos[1];
-    pos = (s16 *)Layout_GetPlace(0xD5, lbl_1_data_40EC8[1]);
+    pos = (s16 *)Layout_GetPlace(FILE_env_scoreboard, lbl_1_data_40EC8[1]);
     p->x320 = (f32)pos[0] - p->x310;
-    pos = (s16 *)Layout_GetPlace(0xD5, lbl_1_data_40EC8[2]);
+    pos = (s16 *)Layout_GetPlace(FILE_env_scoreboard, lbl_1_data_40EC8[2]);
     p->x314 = (f32)pos[0];
     p->x31C = (f32)pos[1];
-    pos = (s16 *)Layout_GetPlace(0xD5, lbl_1_data_40EC8[3]);
+    pos = (s16 *)Layout_GetPlace(FILE_env_scoreboard, lbl_1_data_40EC8[3]);
     p->x324 = (f32)pos[0] - p->x314;
-    p->x28C.file = 0xD5;
+    p->x28C.file = FILE_env_scoreboard;
     p->x28C.a = 0;
     p->x28C.b = 0x4D;
     p->x28C.c = 20;
@@ -176,19 +177,19 @@ void InningBoard_Build(void *arg0) {
         Pane_SetRoot(p->x2DC[k], 0);
         NumberText_SetAlign(p->x2DC[k], 1);
     }
-    pos = (s16 *)Layout_GetPlace(0xD5, lbl_1_data_40ED8[0]);
+    pos = (s16 *)Layout_GetPlace(FILE_env_scoreboard, lbl_1_data_40ED8[0]);
     p->x328 = (f32)pos[0];
     p->x330 = (f32)pos[1];
-    pos = (s16 *)Layout_GetPlace(0xD5, lbl_1_data_40ED8[1]);
+    pos = (s16 *)Layout_GetPlace(FILE_env_scoreboard, lbl_1_data_40ED8[1]);
     p->x338 = (f32)pos[0] - p->x328;
-    pos = (s16 *)Layout_GetPlace(0xD5, lbl_1_data_40ED8[2]);
+    pos = (s16 *)Layout_GetPlace(FILE_env_scoreboard, lbl_1_data_40ED8[2]);
     p->x340 = (f32)pos[1] - p->x330;
-    pos = (s16 *)Layout_GetPlace(0xD5, lbl_1_data_40ED8[3]);
+    pos = (s16 *)Layout_GetPlace(FILE_env_scoreboard, lbl_1_data_40ED8[3]);
     p->x32C = (f32)pos[0];
     p->x334 = (f32)pos[1];
-    pos = (s16 *)Layout_GetPlace(0xD5, lbl_1_data_40ED8[4]);
+    pos = (s16 *)Layout_GetPlace(FILE_env_scoreboard, lbl_1_data_40ED8[4]);
     p->x33C = (f32)pos[0] - p->x32C;
-    pos = (s16 *)Layout_GetPlace(0xD5, lbl_1_data_40ED8[5]);
+    pos = (s16 *)Layout_GetPlace(FILE_env_scoreboard, lbl_1_data_40ED8[5]);
     p->x344 = (f32)pos[1] - p->x334;
     InningBoard_Refresh(p);
 }

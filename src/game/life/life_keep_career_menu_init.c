@@ -1,6 +1,7 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "engine/file/files.h"
 #include "engine/2d/update_task.h"
 #include "game/arrange/pitcher_select_menu.h"
 #include "game/edit/looks_editor.h"
@@ -14,15 +15,15 @@ extern u8 lbl_1_bss_13708[];
 #pragma cplusplus on
 #pragma pool_data on
 
-u32 lbl_1_data_1348F8 = 0xF97;
-static u32 idB419B04 = 0xF94;
-static u32 idC419B04 = 0xF95;
-static u32 idD419B04 = 0x687;
-static u32 idE419B04 = 0xBDD;
-static u32 idF419B04 = 0xF9A;
-static u32 idG419B04 = 0xF87;
-static u32 idH419B04 = 0x10BF;
-static u32 idList419B04[11] = { 0x1F, 0x647 };   /* the rest is written below; it ends in 0 */
+u32 lbl_1_data_1348F8 = FILE_mylife_directory_main;
+static u32 idB419B04 = FILE_mylife_directory_file;
+static u32 idC419B04 = FILE_mylife_com_profile;
+static u32 idD419B04 = FILE_env_team_logo;
+static u32 idE419B04 = FILE_env_team_logo_bg;
+static u32 idF419B04 = FILE_mylife_pawa_code;
+static u32 idG419B04 = FILE_mylife_system_option;
+static u32 idH419B04 = FILE_mylife_system_save_load;
+static u32 idList419B04[11] = { FILE_env_common, FILE_env_menu_common };   /* the rest is written below; it ends in 0 */
 #pragma cplusplus on
 extern "C" void LifeKeepCareerMenu_InitStatics(void) {
     idList419B04[2] = lbl_1_data_1348F8;

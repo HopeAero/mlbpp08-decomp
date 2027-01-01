@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -1352,6 +1353,6 @@ void *lbl_1_data_15DE50[24] = {
     (void *)fn_1_457928, (void *)InsertPanel_StepNone, (void *)InsertPanel_StepEnter, (void *)InsertPanel_StepShown, (void *)InsertPanel_StepDone,
     (void *)InsertPanel_StepLeave, (void *)InsertPanel_LoadFiles
 };
-__declspec(section ".rodata") Unk2B200 lbl_1_rodata_40F70 = { 0xed0, 0 };
+__declspec(section ".rodata") Unk2B200 lbl_1_rodata_40F70 = { FILE_env_paper_effect, 0 };
 
 #pragma cplusplus reset

@@ -1,5 +1,6 @@
 /* Functions from 0x00415F60 to 0x00417960 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "engine/sound/sound.h"
@@ -232,7 +233,7 @@ extern "C" void LifePracticeMenu_BuildStep(u8 *self) {
     ((VObj415024 *)LifePracticeListHolder_Get(self + 0x2B98))->vf10(1);
     LifePracticePanelHolder_Set(self + 0x2BA0, LifePracticePanel_New((void *)Screen_GetLayer(self, 0xB), self));
     ((VObj415024 *)LifePracticeMenu_GetPlayerPanel(self + 0x2BA0))->vf10(1);
-    pos = Layout_GetPlace(0x10B8, 0x400000CC);
+    pos = Layout_GetPlace(FILE_mylife_camp, 0x400000CC);
     Pane_SetPosXY(LifePracticeMenu_GetPlayerPanel(self + 0x2BA0), pos[0], pos[1]);
     SeasonScreen_Build(self);
     Screen_SetState(self, 5);

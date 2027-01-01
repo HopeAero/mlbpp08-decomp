@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/practice/types.h"
@@ -261,9 +262,15 @@ extern s32 Input_IsDownPressed(s32);
 
 /* packs of the team choice (0 ends the list) */
 const u32 packs_2A90D0[42] = {
-    0x1F, 0x647, 0x495, 0x1F, 0x687, 0xBDD, 0x84, 0x83, 0x85, 0x87, 0x88, 0x89, 0x8A, 0x8B,
-    0x8C, 0x8D, 0x8E, 0x8F, 0x90, 0x91, 0x92, 0x93, 0x94, 0x95, 0x96, 0x97, 0x98, 0x99,
-    0x9A, 0x9B, 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2, 0xA3, 0xA4, 0x219, 0x21A, 0
+    FILE_env_common, FILE_env_menu_common, FILE_env_camp, FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg,
+    FILE_env_teamname, FILE_env_teamname01, FILE_env_teamname02, FILE_env_teamname03, FILE_env_teamname04,
+    FILE_env_teamname05, FILE_env_teamname06, FILE_env_teamname07, FILE_env_teamname08, FILE_env_teamname09,
+    FILE_env_teamname10, FILE_env_teamname11, FILE_env_teamname12, FILE_env_teamname13, FILE_env_teamname14,
+    FILE_env_teamname15, FILE_env_teamname16, FILE_env_teamname17, FILE_env_teamname18, FILE_env_teamname19,
+    FILE_env_teamname20, FILE_env_teamname21, FILE_env_teamname22, FILE_env_teamname23, FILE_env_teamname24,
+    FILE_env_teamname25, FILE_env_teamname26, FILE_env_teamname27, FILE_env_teamname28, FILE_env_teamname29,
+    FILE_env_teamname30, FILE_env_teamname31, FILE_env_teamname32, FILE_env_arrange_teamflag, FILE_env_arrange_teamlogo,
+    0
 };
 /* places and textures: the logo alone and the two logos, then the frame and the name of each side */
 s32 logoPlaces_2A90D0[3] = { 0x40093320, 0x40093324, 0x40093328 };
@@ -579,7 +586,7 @@ extern "C" void PracticeTeamMenu_BuildParts(void *arg0) {
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
-    Screen_AddTitle(self, 0x495, 0x4009359C);
+    Screen_AddTitle(self, FILE_env_camp, 0x4009359C);
     sides = 2;
     u16 mode = *(u16 *)(Match_GetPracticeSettings() + 6);
     if (mode != 4 && mode != 5) sides = 1;
@@ -588,18 +595,18 @@ extern "C" void PracticeTeamMenu_BuildParts(void *arg0) {
         self->logo[i] = TeamWordmark_CreateIn((void *)Screen_GetLayer(self, 1), 0, 0);
     }
     if (sides == 1) {
-        at = Layout_GetPlace(0x495, logoPlaces_2A90D0[0]);
+        at = Layout_GetPlace(FILE_env_camp, logoPlaces_2A90D0[0]);
         Pane_SetPosXY(self->logo[0], at[0], at[1]);
         TeamWordmark_SetTeam(self->logo[0], 2);
     } else {
         for (i = 0; i < sides; i++) {
-            at = Layout_GetPlace(0x495, logoPlaces_2A90D0[i + 1]);
+            at = Layout_GetPlace(FILE_env_camp, logoPlaces_2A90D0[i + 1]);
             Pane_SetPosXY(self->logo[i], at[0], at[1]);
         }
     }
     self->grid = TeamGrid_New(self, (void *)Screen_GetLayer(self, 4), 3, 10, 4, 0x92, 0, 0, 0.0f);
     fn_1_3EAEC(self->grid, 0);
-    at = Layout_GetPlace(0x495, 0x4009332C);
+    at = Layout_GetPlace(FILE_env_camp, 0x4009332C);
     TeamGrid_SetPos(self->grid, at[0], at[1]);
     if (self->sides >= 2) TeamGrid_SetCursorTag(self->grid, 0, 0);
     TeamGrid_RefreshArrangeTeams(self->grid);
@@ -609,9 +616,9 @@ extern "C" void PracticeTeamMenu_BuildParts(void *arg0) {
     if (self->sides >= 2) {
         Layers_2A9B54 layers = { { 10, 9 } };
         for (i = 0; i < 2; i++) {
-            Screen_AddPicture(self, 0x495, frameTextures_2A90D0[i], layers.of[i]);
-            at = Layout_GetPlace(0x495, framePlaces_2A90D0[i]);
-            Screen_AddPictureAt(self, 0x647, nameTextures_2A90D0[i], layers.of[i], at[0], at[1]);
+            Screen_AddPicture(self, FILE_env_camp, frameTextures_2A90D0[i], layers.of[i]);
+            at = Layout_GetPlace(FILE_env_camp, framePlaces_2A90D0[i]);
+            Screen_AddPictureAt(self, FILE_env_menu_common, nameTextures_2A90D0[i], layers.of[i], at[0], at[1]);
         }
     }
 }

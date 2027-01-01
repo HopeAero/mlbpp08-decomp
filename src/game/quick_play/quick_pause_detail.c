@@ -1,5 +1,6 @@
 /* Functions from 0x00515178 to 0x00515A50 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -225,10 +226,10 @@ extern "C" void QuickPauseDetail_ShowPlayer(void *self_, void *arg1, s32 arg2) {
     n = ((u8 (*)(void *, u8))Match_GetRowPosition)(p, arg2);
     Self5153EC *t1 = (Self5153EC *)self_;
     SurfBuilder_Clear(t1->unkE0);
-    SurfBuilder_AddGroup(t1->unkE0, 0x344, lbl_1_data_144320[n != 1]);
-    SurfBuilder_AddGroup(t1->unkE0, 0x344, lbl_1_data_144320[2]);
+    SurfBuilder_AddGroup(t1->unkE0, FILE_env_fast, lbl_1_data_144320[n != 1]);
+    SurfBuilder_AddGroup(t1->unkE0, FILE_env_fast, lbl_1_data_144320[2]);
     if (n != 1) {
-        SurfBuilder_AddGroup(t1->unkE0, 0x344, lbl_1_data_144320[3]);
+        SurfBuilder_AddGroup(t1->unkE0, FILE_env_fast, lbl_1_data_144320[3]);
     }
     Picture_SetData(t1->unkE4, (void *)SurfBuilder_Build(t1->unkE0, 1));
     t1->unkE8->v44(q);
@@ -236,9 +237,9 @@ extern "C" void QuickPauseDetail_ShowPlayer(void *self_, void *arg1, s32 arg2) {
     for (j = 0; j < 6; j++) {
         Math_ClearVec4(&a);
         if (n == 1) {
-            Layout_LoadPoint(&a, 0x344, lbl_1_data_144338[j]);
+            Layout_LoadPoint(&a, FILE_env_fast, lbl_1_data_144338[j]);
         } else {
-            Layout_LoadPoint(&a, 0x344, lbl_1_data_144350[j]);
+            Layout_LoadPoint(&a, FILE_env_fast, lbl_1_data_144350[j]);
         }
         Pane_SetPos(t1->ec[j], &a);
         t1->ec[j]->v10(1);
@@ -316,14 +317,14 @@ extern "C" void QuickPauseDetail_Build(QuickPauseDetail *self) {
     f32 a[4] __attribute__((aligned(16)));
     s32 i;
     Math_ClearVec4(a);
-    Layout_LoadPoint(a, 0x344, lbl_1_data_144330);
+    Layout_LoadPoint(a, FILE_env_fast, lbl_1_data_144330);
     self->panel = Screen_CreatePanel((u8 *)self, 2);
     Pane_SetRoot(self->panel, 0);
     Pane_SetPos(self->panel, a);
     (*(V5158C0 **)((u8 *)self + 0xDC))->vf3C(lbl_1_bss_1E760[0], lbl_1_bss_1E760[1]);
     self->surfBuilder = SurfBuilder_Create(0x40);
     self->empty = Picture_AddEmpty((u8 *)self);
-    Layout_LoadPoint(a, 0x344, lbl_1_data_144334);
+    Layout_LoadPoint(a, FILE_env_fast, lbl_1_data_144334);
     self->playerPlate = PlayerPlate_New((u8 *)self, 1);
     Pane_SetRoot(self->playerPlate, 0);
     Pane_SetPos(self->playerPlate, a);
@@ -332,7 +333,7 @@ extern "C" void QuickPauseDetail_Build(QuickPauseDetail *self) {
         Pane_SetRoot(((void **)((u8 *)self + 0xEC))[i], 0);
         NumberText_SetAlign(((void **)((u8 *)self + 0xEC))[i], 1);
     }
-    Layout_LoadPoint(a, 0x344, lbl_1_data_144350[6]);
+    Layout_LoadPoint(a, FILE_env_fast, lbl_1_data_144350[6]);
     self->label = Label_Add((u8 *)self, 0x80, lbl_1_rodata_14CE8);
     Pane_SetRoot(self->label, 0);
     Pane_SetPos(self->label, a);

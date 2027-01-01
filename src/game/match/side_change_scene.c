@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
@@ -432,7 +433,7 @@ extern "C" void SideChangeScene_Release(void *arg0) {
 /* Asks for the files of the scene of the change of sides. */
 void SideChangeScene_RequestFiles(void *arg0) {
     FieldScene_RequestFiles(arg0);
-    FileList_AddFile(M2C_FIELD(arg0, void **, 0x1A04), 0xBE0);
+    FileList_AddFile(M2C_FIELD(arg0, void **, 0x1A04), FILE_demo_change);
     FileList_SetLoading(M2C_FIELD(arg0, void **, 0x1A04), 1);
 }
 extern void FieldScene_Build(void *);
@@ -701,7 +702,7 @@ extern "C" void FieldScene_PlaceBatterAndRunners(Scene_2AA25C *self) {
         SceneMan_Dress(self->man[i], 4, (void *)gMatch->teams[0], (s32)RUNNER_2AAA2C(j).who);
         if (RUNNER_2AAA2C(j).team != 0xFF) {
             if (self->mode == 4 && i == 9) {
-                SceneMan_StartClip(self->man[9], 0xBE0, 0x40000024, 0);
+                SceneMan_StartClip(self->man[9], FILE_demo_change, 0x40000024, 0);
                 fn_1_2AACAC(self->man[9], 0);
                 gauge = Memory_New(0x660);
                 if (gauge != 0) gauge = BatModel_Create(gauge);

@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/save/types.h"
@@ -656,7 +657,9 @@ void TeamMoveMenu_Release(void) {
     fn_1_E4D1C();
 }
 
-const s32 archives_2E226C[12] = { 0x1F, 0x647, 0x5AF, 0x687, 0xBDD, 0x219, 0x29F, 0x689, 0x7BF, 0x60E, 0x5AE, 0 };
+const s32 archives_2E226C[12] = { FILE_env_common, FILE_env_menu_common, FILE_env_data_etc_teammove, FILE_env_team_logo,
+    FILE_env_team_logo_bg, FILE_env_arrange_teamflag, FILE_env_ability_plate, FILE_env_ability_chr,
+    FILE_env_special_ability, FILE_env_password, FILE_env_data_etc_warning, 0 };
 void TeamMoveMenu_LoadFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)archives_2E226C, 1);
     Screen_SetState(arg0, 2);
@@ -808,13 +811,13 @@ extern "C" void TeamMoveMenu_BuildPanels(u8 *arg0) {
         u32 ids[2][2] = { { 0x40000070, 0x40000078 }, { 0x40000074, 0x4000007C } };
         for (i = 0; i < 2; i++) {
             VObj2E22FC *p;
-            Layout_LoadPoint(a, 0x5AF, ids[0][i * 2]);
+            Layout_LoadPoint(a, FILE_env_data_etc_teammove, ids[0][i * 2]);
             p = (VObj2E22FC *)Screen_CreatePanel(arg0 + i * 0x100 + 0x3510, 0);
             *(VObj2E22FC **)(arg0 + i * 8 + 0x2ED4) = p;
             p->vf3C(484.0f, 156.0f);
             Pane_SetRoot(*(void **)(arg0 + i * 8 + 0x2ED4), 0);
             Pane_SetPosXY(*(void **)(arg0 + i * 8 + 0x2ED4), a[0], a[1]);
-            Layout_LoadPoint(a, 0x5AF, (&ids[0][i * 2])[1]);
+            Layout_LoadPoint(a, FILE_env_data_etc_teammove, (&ids[0][i * 2])[1]);
             p = (VObj2E22FC *)Screen_CreatePanel(arg0 + i * 0x100 + 0x3510, 1);
             *(VObj2E22FC **)(arg0 + (i * 2 + 1) * 4 + 0x2ED4) = p;
             p->vf3C(464.0f, 105.0f);
@@ -858,7 +861,7 @@ extern "C" void TeamMoveMenu_BuildCells(S2E2480 *self) {
         V2E2480 v;
         p = tbl;
         Math_ClearVec4(&v.x);
-        Layout_LoadPoint(&v.x, 0x5AF, p[i]);
+        Layout_LoadPoint(&v.x, FILE_env_data_etc_teammove, p[i]);
         G2E2480 *g = &self->g[i];
         b = (u8 *)self + i * 0x100;
         for (s32 j = 0; j < 20; j++) {
@@ -996,7 +999,7 @@ extern "C" void TeamMoveMenu_BuildTabs(u8 *arg0) {
 
     for (i = 0; i < 5; i++) {
         Screen_AttachNode(arg0 + 0x29D0 + i * 0x100, (void *)Screen_GetLayer(arg0, 0xC));
-        Picture_Load(arg0 + 0x29D0 + i * 0x100, 0x5AF, tbl.v[i]);
+        Picture_Load(arg0 + 0x29D0 + i * 0x100, FILE_env_data_etc_teammove, tbl.v[i]);
         Pane_SetPosXY(arg0 + 0x29D0 + i * 0x100, i * 0x3A + 0xD4, 15.0f);
         Pane_SetRoot(arg0 + 0x29D0 + i * 0x100, 0);
     }
@@ -2165,7 +2168,7 @@ extern "C" void TeamMoveMenu_BuildParts(void *arg0) {
     Node_2E22FC *node;
     s32 row;
     Screen_2E22FC *self = (Screen_2E22FC *)arg0;
-    Screen_AddTitle(self, 0x5AF, 0x40000674);
+    Screen_AddTitle(self, FILE_env_data_etc_teammove, 0x40000674);
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
@@ -2181,15 +2184,15 @@ extern "C" void TeamMoveMenu_BuildParts(void *arg0) {
     TeamMoveMenu_BuildCursors((u8 *)self);
     TeamMoveMenu_BuildDialog(self);
     self->headSheets[0] = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->headSheets[0], 0x5AF, 0x4000056C);
-    SurfBuilder_AddFromFile(self->headSheets[0], 0x5AF, 0x40000524);
+    SurfBuilder_AddFromFile(self->headSheets[0], FILE_env_data_etc_teammove, 0x4000056C);
+    SurfBuilder_AddFromFile(self->headSheets[0], FILE_env_data_etc_teammove, 0x40000524);
     Screen_AttachNode(&self->headNodes[0], &self->panels[0]);
     Pane_SetRoot(&self->headNodes[0], 0);
     Picture_SetData(&self->headNodes[0], SurfBuilder_Build(self->headSheets[0], 1));
     self->headNodes[0].show(1);
     self->headSheets[1] = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->headSheets[1], 0x5AF, 0x400005B4);
-    SurfBuilder_AddFromFile(self->headSheets[1], 0x5AF, 0x400005FC);
+    SurfBuilder_AddFromFile(self->headSheets[1], FILE_env_data_etc_teammove, 0x400005B4);
+    SurfBuilder_AddFromFile(self->headSheets[1], FILE_env_data_etc_teammove, 0x400005FC);
     Screen_AttachNode(&self->headNodes[1], &self->panels[1]);
     Pane_SetRoot(&self->headNodes[1], 0);
     Picture_SetData(&self->headNodes[1], SurfBuilder_Build(self->headSheets[1], 1));
@@ -2203,7 +2206,7 @@ extern "C" void TeamMoveMenu_BuildParts(void *arg0) {
                 self->arrows[0][i] = (Node_2E22FC *)Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 9), 0);
             }
             Pane_SetRoot(self->arrows[0][i], 0);
-            place = Layout_GetPlace(0x5AF, places.v[0]);
+            place = Layout_GetPlace(FILE_env_data_etc_teammove, places.v[0]);
             Pane_SetX(self->arrows[0][i], place[0]);
             Pane_SetY(self->arrows[0][i], place[1] + i * 0xA4);
             self->arrows[0][i]->show(0);
@@ -2213,7 +2216,7 @@ extern "C" void TeamMoveMenu_BuildParts(void *arg0) {
                 self->arrows[1][i] = (Node_2E22FC *)Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 9), 1);
             }
             Pane_SetRoot(self->arrows[1][i], 0);
-            place = Layout_GetPlace(0x5AF, places.v[1]);
+            place = Layout_GetPlace(FILE_env_data_etc_teammove, places.v[1]);
             Pane_SetX(self->arrows[1][i], place[0]);
             Pane_SetY(self->arrows[1][i], place[1] + i * 0xA4);
             self->arrows[1][i]->show(0);
@@ -2223,9 +2226,9 @@ extern "C" void TeamMoveMenu_BuildParts(void *arg0) {
         Images_2E536C images = { { 0x400A2764, 0x400A283C, 0x400A27AC, 0x400A2884 } };
         Pair_2E536C places = { { 0x400000A0, 0x400000A4 } };
         for (row = 0; row < 2; row++) {
-            place = Layout_GetPlace(0x5AF, places.v[0]);
+            place = Layout_GetPlace(FILE_env_data_etc_teammove, places.v[0]);
             self->sheet(row, 0) = SurfBuilder_Create(0x40);
-            SurfBuilder_AddFromFile(self->sheet(row, 0), 0x1F, images.at(row, 0));
+            SurfBuilder_AddFromFile(self->sheet(row, 0), FILE_env_common, images.at(row, 0));
             node = self->node(row, 0);
             Screen_AttachNode(node, (void *)Screen_GetLayer(self, 0xB));
             Pane_SetRoot(node, 0);
@@ -2233,9 +2236,9 @@ extern "C" void TeamMoveMenu_BuildParts(void *arg0) {
             Pane_SetX(node, place[0]);
             Pane_SetY(node, place[1] + row * 0xA4);
             node->show(0);
-            place = Layout_GetPlace(0x5AF, places.v[1]);
+            place = Layout_GetPlace(FILE_env_data_etc_teammove, places.v[1]);
             self->sheet(row, 1) = SurfBuilder_Create(0x40);
-            SurfBuilder_AddFromFile(self->sheet(row, 1), 0x1F, images.at(row, 1));
+            SurfBuilder_AddFromFile(self->sheet(row, 1), FILE_env_common, images.at(row, 1));
             node = self->node(row, 1);
             Screen_AttachNode(node, (void *)Screen_GetLayer(self, 0xB));
             Pane_SetRoot(node, 0);

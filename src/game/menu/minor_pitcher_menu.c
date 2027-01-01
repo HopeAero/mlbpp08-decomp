@@ -1,5 +1,6 @@
 /* Functions from 0x000F9848 to 0x000FC944 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -53,7 +54,9 @@ typedef struct MinorPitcherMenu {
     u8 pad3324[0xC];
 } MinorPitcherMenu;
 
-const s32 lbl_1_rodata_EC98[12] = { 0x1F, 0x687, 0xBDD, 0x69B, 0x6A6, 0x33, 0x134, 0x689, 0x29F, 0x7BF, 0x219, 0 };
+const s32 lbl_1_rodata_EC98[12] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_order_common,
+    FILE_env_order_parts, FILE_env_order, FILE_env_ability_block, FILE_env_ability_chr, FILE_env_ability_plate,
+    FILE_env_special_ability, FILE_env_arrange_teamflag, 0 };
 #pragma cplusplus on
 class VObj {
 public:
@@ -259,7 +262,7 @@ void MinorPitcherMenu_LoadFiles(void *arg0) {
 #pragma pool_data off
 extern "C" void MinorPitcherMenu_Build(VObj *arg0) {
     LineupMenu_Build(arg0);
-    Screen_AddTitle(arg0, 0x33, ((s32 *)&lbl_1_data_18ED0)[0]);
+    Screen_AddTitle(arg0, FILE_env_order, ((s32 *)&lbl_1_data_18ED0)[0]);
     Screen_AddHelpItem(arg0, 0);
     Screen_AddHelpItem(arg0, 1);
     Screen_AddHelpItem(arg0, 3);
@@ -542,7 +545,7 @@ extern "C" void MinorPitcherMenu_BuildParts(u8 *self) {
     Match_GetSide(((SelfFA30C *)self)->vDC());
     VecFA30C v0;
     Math_ClearVec4(&v0);
-    Layout_LoadPoint(&v0, 0x33, 0x400493B4);
+    Layout_LoadPoint(&v0, FILE_env_order, 0x400493B4);
     ((MinorPitcherMenu *)self)->panel2F70 = Screen_CreatePanel((void *)Screen_GetLayer(self, 3), 0);
     Pane_SetRoot(((MinorPitcherMenu *)self)->panel2F70, 0);
     (*(SprFA30C **)(self + 0x2F70))->v3C(184.0f, 328.0f);
@@ -558,15 +561,15 @@ extern "C" void MinorPitcherMenu_BuildParts(u8 *self) {
     Math_ClearVec4(&v1);
     VecFA30C v2;
     Math_ClearVec4(&v2);
-    Layout_LoadPoint(&v1, 0x33, 0x4004939C);
-    Layout_LoadPoint(&v2, 0x33, 0x400493A0);
+    Layout_LoadPoint(&v1, FILE_env_order, 0x4004939C);
+    Layout_LoadPoint(&v2, FILE_env_order, 0x400493A0);
     void *q0 = ScrollBar_Add(self, (void *)Screen_GetLayer(self, 10), 0x19, 8, 7, (s32)(v2.y - v1.y), 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(q0), 0);
     ScrollBar_SetPos(q0, v1.x, v1.y);
     *(void **)(self + 0x2F74) = q0;
     VecFA30C v3;
     Math_ClearVec4(&v3);
-    Layout_LoadPoint(&v3, 0x33, 0x400493B8);
+    Layout_LoadPoint(&v3, FILE_env_order, 0x400493B8);
     ((MinorPitcherMenu *)self)->panel3150 = Screen_CreatePanel((void *)Screen_GetLayer(self, 2), 0);
     Pane_SetRoot(((MinorPitcherMenu *)self)->panel3150, 0);
     (*(SprFA30C **)(self + 0x3150))->v3C(157.0f, 328.0f);
@@ -582,43 +585,43 @@ extern "C" void MinorPitcherMenu_BuildParts(u8 *self) {
     Math_ClearVec4(&v4);
     VecFA30C v5;
     Math_ClearVec4(&v5);
-    Layout_LoadPoint(&v4, 0x33, 0x400493A4);
-    Layout_LoadPoint(&v5, 0x33, 0x400493A8);
+    Layout_LoadPoint(&v4, FILE_env_order, 0x400493A4);
+    Layout_LoadPoint(&v5, FILE_env_order, 0x400493A8);
     void *q1 = ScrollBar_Add(self, (void *)Screen_GetLayer(self, 9), 0x19, 10, 9, (s32)(v5.y - v4.y), 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(q1), 0);
     ScrollBar_SetPos(q1, v4.x, v4.y);
     *(void **)(self + 0x3154) = q1;
     if (*(s8 *)Text_GetLanguage() == 0) {
-        Screen_AddPictureGroup(self, 0x33, d3, 10);
+        Screen_AddPictureGroup(self, FILE_env_order, d3, 10);
     } else {
-        Screen_AddPictureGroup(self, 0x33, d4, 10);
+        Screen_AddPictureGroup(self, FILE_env_order, d4, 10);
     }
-    Screen_AddPictureGroup(self, 0x33, d1, 10);
-    Screen_AddPictureGroup(self, 0x33, d2, 9);
+    Screen_AddPictureGroup(self, FILE_env_order, d1, 10);
+    Screen_AddPictureGroup(self, FILE_env_order, d2, 9);
     VecFA30C v6;
     Math_ClearVec4(&v6);
-    Layout_LoadPoint(&v6, 0x33, 0x40049384);
+    Layout_LoadPoint(&v6, FILE_env_order, 0x40049384);
     ((MinorPitcherMenu *)self)->playerRow = PlayerRow_New((void *)Screen_GetLayer(self, 10), self, 1, 1);
     Pane_SetRoot(((MinorPitcherMenu *)self)->playerRow, 0);
     Pane_SetPosXY(((MinorPitcherMenu *)self)->playerRow, v6.x, v6.y);
     VecFA30C v7;
     Math_ClearVec4(&v7);
-    Layout_LoadPoint(&v7, 0x33, 0x40049388);
+    Layout_LoadPoint(&v7, FILE_env_order, 0x40049388);
     for (s32 i = 0; i < 16; i++) {
         void *p = PlayerRow_New(self + 0x3060, self, 1, 1);
         Pane_SetRoot(p, 0);
         Pane_SetPosXY(p, v7.x, v7.y + (f32)(i * PlayerPlate_GetHeight()));
-        PlayerRow_SetRolePictureFromFile(p, 0x33, 0x40048B58);
+        PlayerRow_SetRolePictureFromFile(p, FILE_env_order, 0x40048B58);
         ((ListFA30C *)(self + 0x2E64))->add(p);
     }
     VecFA30C v8;
     Math_ClearVec4(&v8);
-    Layout_LoadPoint(&v8, 0x33, 0x4004938C);
+    Layout_LoadPoint(&v8, FILE_env_order, 0x4004938C);
     for (s32 j = 0; j < 30; j++) {
         void *p = PlayerRow_New(self + 0x3240, self, 1, 1);
         Pane_SetRoot(p, 0);
         Pane_SetPosXY(p, v8.x, v8.y + (f32)(j * PlayerPlate_GetHeight()));
-        PlayerRow_SetRolePictureFromFile(p, 0x33, 0x40048B58);
+        PlayerRow_SetRolePictureFromFile(p, FILE_env_order, 0x40048B58);
         ((ListFA30C *)(self + 0x2E80))->add(p);
     }
     ((SelfFA30C *)self)->vF0();
@@ -646,8 +649,8 @@ extern "C" void MinorPitcherMenu_BuildTopButtons(u8 *arg0) {
     s32 i;
     Math_ClearVec4(pos[0]);
     Math_ClearVec4(pos[1]);
-    Layout_LoadPoint(pos[0], 0x33, 0x400493AC);
-    Layout_LoadPoint(pos[1], 0x33, 0x400493B0);
+    Layout_LoadPoint(pos[0], FILE_env_order, 0x400493AC);
+    Layout_LoadPoint(pos[1], FILE_env_order, 0x400493B0);
     s32 ids[2] = { 0, 1 };
     for (i = 0; i < 2; i++) {
         Screen_AttachNode(arg0 + 0x2B40 + i * 0x100, (void *)Screen_GetLayer(arg0, 12));

@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -1199,7 +1200,7 @@ extern "C" void SeasonTeamSetupMenu_StartLeave(u8 *arg0) {
 
 struct S66D360;
 extern void SeasonTeamSetupMenu_BuildTeamSelectionPanels(struct S66D360 *self);
-const s32 screenFiles66C938[4] = { 0x7ED, 0x1039, 0xBF1, 0 };
+const s32 screenFiles66C938[4] = { FILE_season_opening_teamselect, FILE_season_team_name, FILE_env_player_card_team_data, 0 };
 /* Loads the resources for the Season team setup screen. */
 void SeasonTeamSetupMenu_RequestFiles(void *arg0) {
     fn_1_230268(arg0);
@@ -1212,7 +1213,7 @@ void SeasonTeamSetupMenu_Build(u8 *arg0) {
     extern void SeasonTeamSetupMenu_PlaceSelectionCursor(void *, int);
     s32 var;
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x7ED, 0x40000320);
+    Screen_AddTitle(arg0, FILE_season_opening_teamselect, 0x40000320);
     SeasonSetup_Get();
     var = SeasonSetup_GetTeamCount();
     ListCursor_InitLine(arg0 + 0x2BA8, 2, 1, 0);
@@ -1304,8 +1305,8 @@ void SeasonTeamSetupMenu_ConfirmUserClub(SeasonTeamSetupMenu *self) {
         flag = n != 0x20;
         mode = (self->unk2D2C + 1) % 4;
         self->unk2D2C = mode;
-        Picture_Load(self->unk2C94, 0x7ED, markPictures66D360[mode + 1]);
-        ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(buf, 0x7ED, markPoints66D360[flag + 2]);
+        Picture_Load(self->unk2C94, FILE_season_opening_teamselect, markPictures66D360[mode + 1]);
+        ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(buf, FILE_season_opening_teamselect, markPoints66D360[flag + 2]);
         ((void (*)(void *, void *))Pane_SetPos)(self->unk2C94, buf);
         SeasonTeamSetupMenu_RefreshTeamOrder((u8 *)self);
         SeasonTeamSetupMenu_PlaceSelectionCursor((u8 *)self, 0);
@@ -1455,7 +1456,7 @@ extern "C" void SeasonTeamSetupMenu_PlaceSelectionCursor(void *self, int arg1) {
     u8 *ent;
     if (arg1 == 1) {
         idx = ListCursor_GetIndex(arg0 + 0x2BA8);
-        CursorFrame_FitPictureFromFile(*(void **)(arg0 + 0x2C80), 0x7ED, listPicture66D360, 1);
+        CursorFrame_FitPictureFromFile(*(void **)(arg0 + 0x2C80), FILE_season_opening_teamselect, listPicture66D360, 1);
         Pane_SetPos(*(void **)(arg0 + 0x2C80), ((void *(*)(void *))Pane_GetPos)(*(void **)(arg0 + 0x2C8C)));
         CursorFrame_SetKind(*(void **)(arg0 + 0x2C80), 0);
         if (idx == 1) {
@@ -1518,63 +1519,65 @@ extern "C" void SeasonTeamSetupMenu_BuildTeamSelectionPanels(S66D360 *self) {
     self->m2C84 = Screen_CreatePanel((void *)Screen_GetLayer(self, 9), 0);
     Pane_SetRoot(self->m2C84, 0);
     V66D360 a;
-    SeasonLayout_GetPicturePosition(&a, 0x7ed, t40[0]);
+    SeasonLayout_GetPicturePosition(&a, FILE_season_opening_teamselect, t40[0]);
     Pane_SetPos(self->m2C84, &a);
     V66D360 b;
-    SeasonLayout_GetIntegerBounds(&b, 0x7ed, t40[0], t40[1]);
+    SeasonLayout_GetIntegerBounds(&b, FILE_season_opening_teamselect, t40[0], t40[1]);
     ((O66D360 *)self->m2C84)->v40((f32)Rect_GetWidth(&b));
     V66D360 c;
-    SeasonLayout_GetIntegerBounds(&c, 0x7ed, t40[0], t40[1]);
+    SeasonLayout_GetIntegerBounds(&c, FILE_season_opening_teamselect, t40[0], t40[1]);
     ((O66D360 *)self->m2C84)->v44((f32)Rect_GetHeight(&c));
 
     self->m2C88 = Screen_CreatePanel((void *)Screen_GetLayer(self, 9), 1);
     Pane_SetRoot(self->m2C88, 0);
     V66D360 d;
-    SeasonLayout_GetPicturePosition(&d, 0x7ed, t54[!flag]);
+    SeasonLayout_GetPicturePosition(&d, FILE_season_opening_teamselect, t54[!flag]);
     Pane_SetPos(self->m2C88, &d);
     V66D360 e;
-    SeasonLayout_GetIntegerBounds(&e, 0x7ed, t54[!flag], t54[2]);
+    SeasonLayout_GetIntegerBounds(&e, FILE_season_opening_teamselect, t54[!flag], t54[2]);
     ((O66D360 *)self->m2C88)->v40((f32)Rect_GetWidth(&e));
     V66D360 f;
-    SeasonLayout_GetIntegerBounds(&f, 0x7ed, t54[!flag], t54[2]);
+    SeasonLayout_GetIntegerBounds(&f, FILE_season_opening_teamselect, t54[!flag], t54[2]);
     ((O66D360 *)self->m2C88)->v44((f32)Rect_GetHeight(&f));
 
-    self->m2C8C = Picture_AddFromFile((void *)Screen_GetLayer(self, 9), 0x7ed, listPicture66D360, listPoint[0]);
+    self->m2C8C = Picture_AddFromFile((void *)Screen_GetLayer(self, 9), FILE_season_opening_teamselect, listPicture66D360, listPoint[0]);
     Screen_GetLayer(self, 9);
     self->m2C98 = Window_New();
-    Window_AddText(self->m2C98, 0x7ed, titlePicture, 0x7ed, listPoint[0]);
+    Window_AddText(self->m2C98, FILE_season_opening_teamselect, titlePicture, FILE_season_opening_teamselect, listPoint[0]);
 
     self->m2C9C = HelpBox_New((void *)Screen_GetLayer(self, 9), 0x100, 0x30);
     Pane_SetRoot(self->m2C9C, 0);
     ((O66D360 *)self->m2C9C)->v10(0);
     HelpBox_SetLines(self->m2C9C, 2);
     V66D360 g;
-    SeasonLayout_GetPicturePosition(&g, 0x7ed, statusPoint[0]);
+    SeasonLayout_GetPicturePosition(&g, FILE_season_opening_teamselect, statusPoint[0]);
     Pane_SetPos(self->m2C9C, &g);
 
-    self->m2C90 = Picture_AddFromFile((void *)Screen_GetLayer(self, 9), 0x7ed, markPictures66D360[0], markPoints66D360[flag]);
-    self->m2C94 = Picture_AddFromFile((void *)Screen_GetLayer(self, 9), 0x7ed, markPictures66D360[1], markPoints66D360[flag + 2]);
+    self->m2C90 = Picture_AddFromFile((void *)Screen_GetLayer(self, 9), FILE_season_opening_teamselect,
+        markPictures66D360[0], markPoints66D360[flag]);
+    self->m2C94 = Picture_AddFromFile((void *)Screen_GetLayer(self, 9), FILE_season_opening_teamselect,
+        markPictures66D360[1], markPoints66D360[flag + 2]);
 
     Screen_GetLayer(self, 9);
     self->m2D20 = SeasonTeamDetails_New();
     Pane_SetRoot(self->m2D20, 0);
     V66D360 h;
-    SeasonLayout_GetPicturePosition(&h, 0x7ed, statusPoint[0]);
+    SeasonLayout_GetPicturePosition(&h, FILE_season_opening_teamselect, statusPoint[0]);
     Pane_SetPos(self->m2D20, &h);
 
     Screen_GetLayer(self, 9);
     self->m2D24 = Window_New();
     Pane_SetRoot(self->m2D24, 0);
     Window_SetImmediateDraw(self->m2D24, 0);
-    Window_AddText(self->m2D24, 0x7ed, statusPicture, 0x7ed, statusPoint[0]);
+    Window_AddText(self->m2D24, FILE_season_opening_teamselect, statusPicture, FILE_season_opening_teamselect, statusPoint[0]);
 
     Math_ClearVec4(&pos);
-    Layout_LoadPoint(&pos, 0x7ed, t48[0]);
+    Layout_LoadPoint(&pos, FILE_season_opening_teamselect, t48[0]);
     V66D360 j;
-    SeasonLayout_GetIntegerBounds(&j, 0x7ed, t48[0], t48[1]);
+    SeasonLayout_GetIntegerBounds(&j, FILE_season_opening_teamselect, t48[0], t48[1]);
     s32 dx = Rect_GetWidth(&j);
     V66D360 k;
-    SeasonLayout_GetIntegerBounds(&k, 0x7ed, t48[1], t48[2]);
+    SeasonLayout_GetIntegerBounds(&k, FILE_season_opening_teamselect, t48[1], t48[2]);
     s32 dy = Rect_GetHeight(&k);
 
     for (s32 i = 0; i < n; i++) {
@@ -1591,7 +1594,7 @@ extern "C" void SeasonTeamSetupMenu_BuildTeamSelectionPanels(S66D360 *self) {
     self->m2C80 = CursorFrame_New((void *)Screen_GetLayer(self, 9), 0);
     Pane_SetRoot(self->m2C80, 0);
     ((O66D360 *)self->m2C98)->v10(0);
-    Window_AddPicture(self->m2D24, 0x7ed, t60[0], 0x7ed, statusPoint[0]);
+    Window_AddPicture(self->m2D24, FILE_season_opening_teamselect, t60[0], FILE_season_opening_teamselect, statusPoint[0]);
     Window_FlushBatch(self->m2D24);
     ((O66D360 *)self->m2D24)->v10(0);
     SeasonTeamSetupMenu_RefreshTeamOrder((u8 *)self);

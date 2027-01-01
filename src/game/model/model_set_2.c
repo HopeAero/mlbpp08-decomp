@@ -1,5 +1,6 @@
 /* Functions from 0x0017585C to 0x0017946C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/system/engine.h"
@@ -295,199 +296,199 @@ void *ModelSet_GetMiiFaceLayer(void *arg0) {
 extern "C" void ModelSet_LoadPieces(ResourceSet176488 *set) {
     u8 *arg0 = (u8 *)set;
 
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x681)) {
-        PieceSet_SetPiece(arg0 + 0x284, 0x681, 0x40059804, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Up)) {
+        PieceSet_SetPiece(arg0 + 0x284, FILE_PWM_mdl_main_Up, 0x40059804, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x685)) {
-        PieceSet_SetPiece(arg0 + 0x298, 0x685, 0x40000064, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Middle)) {
+        PieceSet_SetPiece(arg0 + 0x298, FILE_PWM_mdl_main_Middle, 0x40000064, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x684)) {
-        PieceSet_SetPiece(arg0 + 0x2AC, 0x684, 0x40000064, 0);
-        PieceSet_SetPiece(arg0 + 0x2C0, 0x684, 0x40008F24, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Long)) {
+        PieceSet_SetPiece(arg0 + 0x2AC, FILE_PWM_mdl_main_Long, 0x40000064, 0);
+        PieceSet_SetPiece(arg0 + 0x2C0, FILE_PWM_mdl_main_Long, 0x40008F24, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0xF7B)) {
-        PieceSet_SetPiece(arg0 + 0x2D4, 0xF7B, 0x40000064, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mylife)) {
+        PieceSet_SetPiece(arg0 + 0x2D4, FILE_PWM_mylife, 0x40000064, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x681)) {
-        PieceSet_SetPiece(arg0 + 0x2E8, 0x681, 0x4000005C, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Up)) {
+        PieceSet_SetPiece(arg0 + 0x2E8, FILE_PWM_mdl_main_Up, 0x4000005C, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x681)) {
-        PieceSet_SetPiece(arg0 + 0x2FC, 0x681, 0x400698DC, 0);
-        PieceSet_SetPiece(arg0 + 0x310, 0x681, 0x40072938, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Up)) {
+        PieceSet_SetPiece(arg0 + 0x2FC, FILE_PWM_mdl_main_Up, 0x400698DC, 0);
+        PieceSet_SetPiece(arg0 + 0x310, FILE_PWM_mdl_main_Up, 0x40072938, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0xBF8)) {
-        PieceSet_SetPiece(arg0 + 0x324, 0xBF8, 0x4001B7F4, 0);
-        PieceSet_SetPiece(arg0 + 0x338, 0xBF8, 0x40000034, 0);
-        PieceSet_SetPiece(arg0 + 0x34C, 0xBF8, 0x40011474, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Extra)) {
+        PieceSet_SetPiece(arg0 + 0x324, FILE_PWM_mdl_main_Extra, 0x4001B7F4, 0);
+        PieceSet_SetPiece(arg0 + 0x338, FILE_PWM_mdl_main_Extra, 0x40000034, 0);
+        PieceSet_SetPiece(arg0 + 0x34C, FILE_PWM_mdl_main_Extra, 0x40011474, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x685)) {
-        PieceSet_SetPiece(arg0 + 0x360, 0x685, 0x4000DBB4, 0);
-        PieceSet_SetPiece(arg0 + 0x374, 0x685, 0x40013DD0, 0);
-        PieceSet_SetPiece(arg0 + 0x388, 0x685, 0x40019594, 0);
-        PieceSet_SetPiece(arg0 + 0x39C, 0x685, 0x4001D954, 0);
-        PieceSet_SetPiece(arg0 + 0x3B0, 0x685, 0x40024914, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Middle)) {
+        PieceSet_SetPiece(arg0 + 0x360, FILE_PWM_mdl_main_Middle, 0x4000DBB4, 0);
+        PieceSet_SetPiece(arg0 + 0x374, FILE_PWM_mdl_main_Middle, 0x40013DD0, 0);
+        PieceSet_SetPiece(arg0 + 0x388, FILE_PWM_mdl_main_Middle, 0x40019594, 0);
+        PieceSet_SetPiece(arg0 + 0x39C, FILE_PWM_mdl_main_Middle, 0x4001D954, 0);
+        PieceSet_SetPiece(arg0 + 0x3B0, FILE_PWM_mdl_main_Middle, 0x40024914, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x684)) {
-        PieceSet_SetPiece(arg0 + 0x3C4, 0x684, 0x4000B23C, 0);
-        PieceSet_SetPiece(arg0 + 0x3D8, 0x684, 0x4000E878, 0);
-        PieceSet_SetPiece(arg0 + 0x3EC, 0x684, 0x40011454, 0);
-        PieceSet_SetPiece(arg0 + 0x400, 0x684, 0x40012F94, 0);
-        PieceSet_SetPiece(arg0 + 0x414, 0x684, 0x400175B4, 0);
-        PieceSet_SetPiece(arg0 + 0x428, 0x684, 0x4001B6F4, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Long)) {
+        PieceSet_SetPiece(arg0 + 0x3C4, FILE_PWM_mdl_main_Long, 0x4000B23C, 0);
+        PieceSet_SetPiece(arg0 + 0x3D8, FILE_PWM_mdl_main_Long, 0x4000E878, 0);
+        PieceSet_SetPiece(arg0 + 0x3EC, FILE_PWM_mdl_main_Long, 0x40011454, 0);
+        PieceSet_SetPiece(arg0 + 0x400, FILE_PWM_mdl_main_Long, 0x40012F94, 0);
+        PieceSet_SetPiece(arg0 + 0x414, FILE_PWM_mdl_main_Long, 0x400175B4, 0);
+        PieceSet_SetPiece(arg0 + 0x428, FILE_PWM_mdl_main_Long, 0x4001B6F4, 0);
     }
     Resource176488 *item;
     s32 *value;
     Resource176488 *entry;
     s32 *offset;
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0xC19)) {
-        PieceSet_SetPiece(arg0 + 0x43C, 0xC19, 0x40051778, 0);
-        PieceSet_SetPiece(arg0 + 0x450, 0xC19, 0x40059F14, 0);
-        PieceSet_SetPiece(arg0 + 0x464, 0xC19, 0x4005D5D8, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_success)) {
+        PieceSet_SetPiece(arg0 + 0x43C, FILE_PWM_success, 0x40051778, 0);
+        PieceSet_SetPiece(arg0 + 0x450, FILE_PWM_success, 0x40059F14, 0);
+        PieceSet_SetPiece(arg0 + 0x464, FILE_PWM_success, 0x4005D5D8, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0xF7B)) {
-        PieceSet_SetPiece(arg0 + 0x478, 0xF7B, 0x4000D518, 0);
-        PieceSet_SetPiece(arg0 + 0x48C, 0xF7B, 0x40015538, 0);
-        PieceSet_SetPiece(arg0 + 0x4A0, 0xF7B, 0x4001E298, 0);
-        PieceSet_SetPiece(arg0 + 0x4B4, 0xF7B, 0x40027158, 0);
-        PieceSet_SetPiece(arg0 + 0x4C8, 0xF7B, 0x40033C34, 0);
-        PieceSet_SetPiece(arg0 + 0x4DC, 0xF7B, 0x4003BBB0, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mylife)) {
+        PieceSet_SetPiece(arg0 + 0x478, FILE_PWM_mylife, 0x4000D518, 0);
+        PieceSet_SetPiece(arg0 + 0x48C, FILE_PWM_mylife, 0x40015538, 0);
+        PieceSet_SetPiece(arg0 + 0x4A0, FILE_PWM_mylife, 0x4001E298, 0);
+        PieceSet_SetPiece(arg0 + 0x4B4, FILE_PWM_mylife, 0x40027158, 0);
+        PieceSet_SetPiece(arg0 + 0x4C8, FILE_PWM_mylife, 0x40033C34, 0);
+        PieceSet_SetPiece(arg0 + 0x4DC, FILE_PWM_mylife, 0x4003BBB0, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x681)) {
-        PieceSet_SetPiece(arg0 + 0x4F0, 0x681, 0x40016150, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Up)) {
+        PieceSet_SetPiece(arg0 + 0x4F0, FILE_PWM_mdl_main_Up, 0x40016150, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0xC19)) {
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_success)) {
         entry = set->entriesC19;
         offset = resourcesC19_176488;
         for (s32 k = 0; k < 16; k++, entry++, offset++) {
-            PieceSet_SetPiece(entry, 0xC19, *offset, 0);
+            PieceSet_SetPiece(entry, FILE_PWM_success, *offset, 0);
         }
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0xC19)) {
-        PieceSet_SetPiece(arg0 + 0x644, 0xC19, 0x4005F714, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_success)) {
+        PieceSet_SetPiece(arg0 + 0x644, FILE_PWM_success, 0x4005F714, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x681)) {
-        PieceSet_SetPiece(arg0 + 0x658, 0x681, 0x40079BCC, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Up)) {
+        PieceSet_SetPiece(arg0 + 0x658, FILE_PWM_mdl_main_Up, 0x40079BCC, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x681)) {
-        PieceSet_SetPiece(arg0 + 0x66C, 0x681, 0x40019B90, 0);
-        PieceSet_SetPiece(arg0 + 0x680, 0x681, 0x40028A14, 0);
-        PieceSet_SetPiece(arg0 + 0x694, 0x681, 0x400226F4, 0);
-        PieceSet_SetPiece(arg0 + 0x6A8, 0x681, 0x40041454, 0);
-        PieceSet_SetPiece(arg0 + 0x6BC, 0x681, 0x400491DC, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Up)) {
+        PieceSet_SetPiece(arg0 + 0x66C, FILE_PWM_mdl_main_Up, 0x40019B90, 0);
+        PieceSet_SetPiece(arg0 + 0x680, FILE_PWM_mdl_main_Up, 0x40028A14, 0);
+        PieceSet_SetPiece(arg0 + 0x694, FILE_PWM_mdl_main_Up, 0x400226F4, 0);
+        PieceSet_SetPiece(arg0 + 0x6A8, FILE_PWM_mdl_main_Up, 0x40041454, 0);
+        PieceSet_SetPiece(arg0 + 0x6BC, FILE_PWM_mdl_main_Up, 0x400491DC, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x685)) {
-        PieceSet_SetPiece(arg0 + 0x6D0, 0x685, 0x4002AA8C, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Middle)) {
+        PieceSet_SetPiece(arg0 + 0x6D0, FILE_PWM_mdl_main_Middle, 0x4002AA8C, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x684)) {
-        PieceSet_SetPiece(arg0 + 0x6E4, 0x684, 0x4001C94C, 0);
-        PieceSet_SetPiece(arg0 + 0x6F8, 0x684, 0x4001E470, 0);
-        PieceSet_SetPiece(arg0 + 0x70C, 0x684, 0x4001F9B4, 0);
-        PieceSet_SetPiece(arg0 + 0x720, 0x684, 0x4001EF94, 0);
-        PieceSet_SetPiece(arg0 + 0x734, 0x684, 0x4001DB30, 0);
-        PieceSet_SetPiece(arg0 + 0x748, 0x684, 0x40022130, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Long)) {
+        PieceSet_SetPiece(arg0 + 0x6E4, FILE_PWM_mdl_main_Long, 0x4001C94C, 0);
+        PieceSet_SetPiece(arg0 + 0x6F8, FILE_PWM_mdl_main_Long, 0x4001E470, 0);
+        PieceSet_SetPiece(arg0 + 0x70C, FILE_PWM_mdl_main_Long, 0x4001F9B4, 0);
+        PieceSet_SetPiece(arg0 + 0x720, FILE_PWM_mdl_main_Long, 0x4001EF94, 0);
+        PieceSet_SetPiece(arg0 + 0x734, FILE_PWM_mdl_main_Long, 0x4001DB30, 0);
+        PieceSet_SetPiece(arg0 + 0x748, FILE_PWM_mdl_main_Long, 0x40022130, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0xC19)) {
-        PieceSet_SetPiece(arg0 + 0x75C, 0xC19, 0x40063394, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_success)) {
+        PieceSet_SetPiece(arg0 + 0x75C, FILE_PWM_success, 0x40063394, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x681)) {
-        PieceSet_SetPiece(arg0 + 0x770, 0x681, 0x4007D14C, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Up)) {
+        PieceSet_SetPiece(arg0 + 0x770, FILE_PWM_mdl_main_Up, 0x4007D14C, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x681)) {
-        PieceSet_SetPiece(arg0 + 0x784, 0x681, 0x4002EBD0, 0);
-        PieceSet_SetPiece(arg0 + 0x798, 0x681, 0x4003B114, 0);
-        PieceSet_SetPiece(arg0 + 0x7AC, 0x681, 0x40034C54, 0);
-        PieceSet_SetPiece(arg0 + 0x7C0, 0x681, 0x4004E754, 0);
-        PieceSet_SetPiece(arg0 + 0x7D4, 0x681, 0x4005427C, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Up)) {
+        PieceSet_SetPiece(arg0 + 0x784, FILE_PWM_mdl_main_Up, 0x4002EBD0, 0);
+        PieceSet_SetPiece(arg0 + 0x798, FILE_PWM_mdl_main_Up, 0x4003B114, 0);
+        PieceSet_SetPiece(arg0 + 0x7AC, FILE_PWM_mdl_main_Up, 0x40034C54, 0);
+        PieceSet_SetPiece(arg0 + 0x7C0, FILE_PWM_mdl_main_Up, 0x4004E754, 0);
+        PieceSet_SetPiece(arg0 + 0x7D4, FILE_PWM_mdl_main_Up, 0x4005427C, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x685)) {
-        PieceSet_SetPiece(arg0 + 0x7E8, 0x685, 0x4002C28C, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Middle)) {
+        PieceSet_SetPiece(arg0 + 0x7E8, FILE_PWM_mdl_main_Middle, 0x4002C28C, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x684)) {
-        PieceSet_SetPiece(arg0 + 0x7FC, 0x684, 0x4001D24C, 0);
-        PieceSet_SetPiece(arg0 + 0x810, 0x684, 0x40020370, 0);
-        PieceSet_SetPiece(arg0 + 0x824, 0x684, 0x40021774, 0);
-        PieceSet_SetPiece(arg0 + 0x838, 0x684, 0x40020D34, 0);
-        PieceSet_SetPiece(arg0 + 0x84C, 0x684, 0x4001E010, 0);
-        PieceSet_SetPiece(arg0 + 0x860, 0x684, 0x40022690, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Long)) {
+        PieceSet_SetPiece(arg0 + 0x7FC, FILE_PWM_mdl_main_Long, 0x4001D24C, 0);
+        PieceSet_SetPiece(arg0 + 0x810, FILE_PWM_mdl_main_Long, 0x40020370, 0);
+        PieceSet_SetPiece(arg0 + 0x824, FILE_PWM_mdl_main_Long, 0x40021774, 0);
+        PieceSet_SetPiece(arg0 + 0x838, FILE_PWM_mdl_main_Long, 0x40020D34, 0);
+        PieceSet_SetPiece(arg0 + 0x84C, FILE_PWM_mdl_main_Long, 0x4001E010, 0);
+        PieceSet_SetPiece(arg0 + 0x860, FILE_PWM_mdl_main_Long, 0x40022690, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0xC19)) {
-        PieceSet_SetPiece(arg0 + 0x874, 0xC19, 0x40067354, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_success)) {
+        PieceSet_SetPiece(arg0 + 0x874, FILE_PWM_success, 0x40067354, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x681)) {
-        PieceSet_SetPiece(arg0 + 0x888, 0x681, 0x400806D0, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Up)) {
+        PieceSet_SetPiece(arg0 + 0x888, FILE_PWM_mdl_main_Up, 0x400806D0, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x685)) {
-        PieceSet_SetPiece(arg0 + 0x89C, 0x685, 0x4002F010, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Middle)) {
+        PieceSet_SetPiece(arg0 + 0x89C, FILE_PWM_mdl_main_Middle, 0x4002F010, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x684)) {
-        PieceSet_SetPiece(arg0 + 0x8B0, 0x684, 0x40023850, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Long)) {
+        PieceSet_SetPiece(arg0 + 0x8B0, FILE_PWM_mdl_main_Long, 0x40023850, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x681)) {
-        PieceSet_SetPiece(arg0 + 0x8C4, 0x681, 0x40082150, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Up)) {
+        PieceSet_SetPiece(arg0 + 0x8C4, FILE_PWM_mdl_main_Up, 0x40082150, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x685)) {
-        PieceSet_SetPiece(arg0 + 0x8D8, 0x685, 0x40030490, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Middle)) {
+        PieceSet_SetPiece(arg0 + 0x8D8, FILE_PWM_mdl_main_Middle, 0x40030490, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x684)) {
-        PieceSet_SetPiece(arg0 + 0x8EC, 0x684, 0x40023E50, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Long)) {
+        PieceSet_SetPiece(arg0 + 0x8EC, FILE_PWM_mdl_main_Long, 0x40023E50, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0xBF8)) {
-        PieceSet_SetPiece(arg0 + 0x900, 0xBF8, 0x40020ED0, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Extra)) {
+        PieceSet_SetPiece(arg0 + 0x900, FILE_PWM_mdl_main_Extra, 0x40020ED0, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x685)) {
-        PieceSet_SetPiece(arg0 + 0x914, 0x685, 0x4002DB70, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Middle)) {
+        PieceSet_SetPiece(arg0 + 0x914, FILE_PWM_mdl_main_Middle, 0x4002DB70, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x684)) {
-        PieceSet_SetPiece(arg0 + 0x928, 0x684, 0x40022BD0, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Long)) {
+        PieceSet_SetPiece(arg0 + 0x928, FILE_PWM_mdl_main_Long, 0x40022BD0, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0xF7B)) {
-        PieceSet_SetPiece(arg0 + 0x93C, 0xF7B, 0x400405B8, 0);
-        PieceSet_SetPiece(arg0 + 0x950, 0xF7B, 0x40042CF8, 0);
-        PieceSet_SetPiece(arg0 + 0x964, 0xF7B, 0x400453B8, 0);
-        PieceSet_SetPiece(arg0 + 0x978, 0xF7B, 0x400477F4, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mylife)) {
+        PieceSet_SetPiece(arg0 + 0x93C, FILE_PWM_mylife, 0x400405B8, 0);
+        PieceSet_SetPiece(arg0 + 0x950, FILE_PWM_mylife, 0x40042CF8, 0);
+        PieceSet_SetPiece(arg0 + 0x964, FILE_PWM_mylife, 0x400453B8, 0);
+        PieceSet_SetPiece(arg0 + 0x978, FILE_PWM_mylife, 0x400477F4, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x686)) {
-        PieceSet_SetPiece(arg0 + 0x98C, 0x686, 0x4004658C, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Parts)) {
+        PieceSet_SetPiece(arg0 + 0x98C, FILE_PWM_mdl_main_Parts, 0x4004658C, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x686)) {
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Parts)) {
         entry = set->groups[0];
         offset = resourceGroups176488[0];
         for (s32 j = 0; j < 21; j++, entry += 4, offset += 4) {
             item = entry;
             value = offset;
             for (s32 i = 0; i < 4; i++, item++, value++) {
-                PieceSet_SetPiece(item, 0x686, *value, 2);
+                PieceSet_SetPiece(item, FILE_PWM_mdl_main_Parts, *value, 2);
             }
         }
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x686)) {
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Parts)) {
         entry = set->entries686;
         offset = resources686_176488;
         for (s32 i = 0; i < 28; i++, entry++, offset++) {
-            PieceSet_SetPiece(entry, 0x686, *offset, 2);
+            PieceSet_SetPiece(entry, FILE_PWM_mdl_main_Parts, *offset, 2);
         }
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x686)) {
-        PieceSet_SetPiece(arg0 + 0x1260, 0x686, 0x40001270, 0);
-        PieceSet_SetPiece(arg0 + 0x1274, 0x686, 0x400017D0, 0);
-        PieceSet_SetPiece(arg0 + 0x1288, 0x686, 0x40001CB0, 2);
-        PieceSet_SetPiece(arg0 + 0x129C, 0x686, 0x40002890, 2);
-        PieceSet_SetPiece(arg0 + 0x12B0, 0x686, 0x40003370, 2);
-        PieceSet_SetPiece(arg0 + 0x12C4, 0x686, 0x40003C10, 2);
-        PieceSet_SetPiece(arg0 + 0x12D8, 0x686, 0x40004610, 2);
-        PieceSet_SetPiece(arg0 + 0x12EC, 0x686, 0x400058B0, 2);
-        PieceSet_SetPiece(arg0 + 0x1300, 0x686, 0x40006B50, 2);
-        PieceSet_SetPiece(arg0 + 0x1314, 0x686, 0x400078F0, 2);
-        PieceSet_SetPiece(arg0 + 0x1328, 0x686, 0x40008510, 2);
-        PieceSet_SetPiece(arg0 + 0x133C, 0x686, 0x40009070, 2);
-        PieceSet_SetPiece(arg0 + 0x1350, 0x686, 0x40009990, 2);
-        PieceSet_SetPiece(arg0 + 0x1364, 0x686, 0x4000A3D0, 2);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Parts)) {
+        PieceSet_SetPiece(arg0 + 0x1260, FILE_PWM_mdl_main_Parts, 0x40001270, 0);
+        PieceSet_SetPiece(arg0 + 0x1274, FILE_PWM_mdl_main_Parts, 0x400017D0, 0);
+        PieceSet_SetPiece(arg0 + 0x1288, FILE_PWM_mdl_main_Parts, 0x40001CB0, 2);
+        PieceSet_SetPiece(arg0 + 0x129C, FILE_PWM_mdl_main_Parts, 0x40002890, 2);
+        PieceSet_SetPiece(arg0 + 0x12B0, FILE_PWM_mdl_main_Parts, 0x40003370, 2);
+        PieceSet_SetPiece(arg0 + 0x12C4, FILE_PWM_mdl_main_Parts, 0x40003C10, 2);
+        PieceSet_SetPiece(arg0 + 0x12D8, FILE_PWM_mdl_main_Parts, 0x40004610, 2);
+        PieceSet_SetPiece(arg0 + 0x12EC, FILE_PWM_mdl_main_Parts, 0x400058B0, 2);
+        PieceSet_SetPiece(arg0 + 0x1300, FILE_PWM_mdl_main_Parts, 0x40006B50, 2);
+        PieceSet_SetPiece(arg0 + 0x1314, FILE_PWM_mdl_main_Parts, 0x400078F0, 2);
+        PieceSet_SetPiece(arg0 + 0x1328, FILE_PWM_mdl_main_Parts, 0x40008510, 2);
+        PieceSet_SetPiece(arg0 + 0x133C, FILE_PWM_mdl_main_Parts, 0x40009070, 2);
+        PieceSet_SetPiece(arg0 + 0x1350, FILE_PWM_mdl_main_Parts, 0x40009990, 2);
+        PieceSet_SetPiece(arg0 + 0x1364, FILE_PWM_mdl_main_Parts, 0x4000A3D0, 2);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x686)) {
-        PieceSet_SetPiece(arg0 + 0x1378, 0x686, 0x40000030, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Parts)) {
+        PieceSet_SetPiece(arg0 + 0x1378, FILE_PWM_mdl_main_Parts, 0x40000030, 0);
     }
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x686)) {
-        PieceSet_SetPiece(arg0 + 0x138C, 0x686, 0x40000990, 0);
+    if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_PWM_mdl_main_Parts)) {
+        PieceSet_SetPiece(arg0 + 0x138C, FILE_PWM_mdl_main_Parts, 0x40000990, 0);
     }
 }
 

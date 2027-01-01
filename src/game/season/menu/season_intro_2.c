@@ -1,5 +1,6 @@
 /* Functions from 0x00649DB4 to 0x0064AF68 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
 #include "engine/scene/node.h"
@@ -218,7 +219,8 @@ Unk8003E330 *SeasonIntro_Create(Unk8003E330 *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-const s32 lbl_1_rodata_3FD10[7] = { 3417, 2128, 1643, 122, 2329, 2665, 0 };
+const s32 lbl_1_rodata_3FD10[7] = { FILE_common_pawa_code, FILE_season_month, FILE_season_event, FILE_season_main,
+    FILE_season_main_bg, FILE_season_window_message, 0 };
 /* Releases the owned division display when the draft summary closes. */
 extern "C" void *SeasonTextRollDivisionHolder_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {

@@ -1,5 +1,6 @@
 /* Functions from 0x00408BE8 to 0x0040D870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -173,7 +174,7 @@ extern "C" void *LifePastPlayerOptions_Destroy(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 /* The panel of eight slots: its texture file, the files that the page loads, the texts and the places. */
-u32 slotFile40D = 0xF98;
+u32 slotFile40D = FILE_mylife_directory_menu;
 /* also read by LifePastPlayerOptions_InitStatics */
 u32 lbl_1_data_1336F8[4] = { 0x1F, 0x647, 0, 0 };
 static u32 slotTexts40D[8] = { 0x40000224, 0x4000026C, 0x400002B4, 0x400002FC, 0x40000344, 0x4000038C, 0x400003D4, 0x4000041C };

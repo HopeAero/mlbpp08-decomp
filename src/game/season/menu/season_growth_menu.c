@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -249,7 +250,7 @@ extern "C" void SeasonGrowthMenu_Release(void *self) {
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-__declspec(section ".rodata") static struct Rod12 screenFiles64C = { 0x6A4, 0xC06, 0 };
+__declspec(section ".rodata") static struct Rod12 screenFiles64C = { FILE_season_mask, FILE_season_grow, 0 };
 void SeasonGrowthMenu_RequestFiles(void *arg0) {
     struct Rod12 s = screenFiles64C;
     fn_1_230268(arg0);
@@ -289,15 +290,15 @@ extern "C" void SeasonGrowthMenu_Build(u8 *self) {
     c = lbl_1_rodata_3FE00;
     d = lbl_1_rodata_3FE10;
     e = lbl_1_rodata_3FE18;
-    Screen_AddTitle(self, 0xc06, 0x40042E64);
+    Screen_AddTitle(self, FILE_season_grow, 0x40042E64);
     obj = TeamPlayerScrollList_New(self, (void *)Screen_GetLayer(self, 3), 0);
     ((SeasonGrowthMenu *)self)->unk2B9C = obj;
-    TeamPlayerScrollList_Fill(obj, 0xc06, &a, 0xb, 1);
-    ScrollListBase_AddScrollBarByIds(((SeasonGrowthMenu *)self)->unk2B9C, 0xc06, &b, 1);
-    TeamPlayerScrollList_LayoutRows(((SeasonGrowthMenu *)self)->unk2B9C, 0xc06, &c);
-    TeamPlayerScrollList_SetWindowPanel(((SeasonGrowthMenu *)self)->unk2B9C, 0xc06, &d);
+    TeamPlayerScrollList_Fill(obj, FILE_season_grow, &a, 0xb, 1);
+    ScrollListBase_AddScrollBarByIds(((SeasonGrowthMenu *)self)->unk2B9C, FILE_season_grow, &b, 1);
+    TeamPlayerScrollList_LayoutRows(((SeasonGrowthMenu *)self)->unk2B9C, FILE_season_grow, &c);
+    TeamPlayerScrollList_SetWindowPanel(((SeasonGrowthMenu *)self)->unk2B9C, FILE_season_grow, &d);
     TeamPlayerScrollList_SetCursorSize(((SeasonGrowthMenu *)self)->unk2B9C, 0xc06, &e);
-    SeasonLayout_GetPicturePosition(&buf, 0xc06, 0x40041C20);
+    SeasonLayout_GetPicturePosition(&buf, FILE_season_grow, 0x40041C20);
     ScrollListBase_SetClipOffset(((SeasonGrowthMenu *)self)->unk2B9C, &buf);
     ((O64C214 *)self)->f0();
     ((O64C214 *)self)->f8(1);

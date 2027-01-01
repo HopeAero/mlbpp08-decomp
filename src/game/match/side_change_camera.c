@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/memory.h"
 #include "game/match/recorded_camera.h"
@@ -635,7 +636,7 @@ void SideChangeCamera_StartRecorded(u8 *arg0) {
         h = RecordedCamera_Create(h);
     }
     self->model = h;
-    RecordedCamera_Load(h, 0xBE0, 0x40002604);
+    RecordedCamera_Load(h, FILE_demo_change, 0x40002604);
     self->update = (*(Unk6F388 *)lbl_1_data_6F388);
 }
 

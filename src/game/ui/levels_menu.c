@@ -1,5 +1,6 @@
 /* Functions from 0x00540674 to 0x0055065C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/ui/types.h"
 #include "engine/sound/sound.h"
@@ -768,7 +769,7 @@ extern "C" void LevelsMenu_OnLeave(void *arg0) {
 }
 
 extern "C" void SeasonScreen_RequestRosterFiles(void *);
-const s32 fileIds54846C[2] = { 0xC5F, 0 };
+const s32 fileIds54846C[2] = { FILE_season_mlbaaa, 0 };
 /* Loads the graphics archive needed by the roster level screen. */
 extern "C" void LevelsMenu_LoadFiles(void *arg0) {
     fn_1_230268(arg0);
@@ -779,7 +780,7 @@ extern "C" void LevelsMenu_LoadFiles(void *arg0) {
 /* Builds the screen that moves players between the majors and the minors. */
 extern "C" void LevelsMenu_BuildStep(void *arg0) {
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0xC5F, lbl_1_data_1465B8);
+    Screen_AddTitle(arg0, FILE_season_mlbaaa, lbl_1_data_1465B8);
     LevelsMenu_BuildParts(arg0);
     LevelsMenu_InitRoster(arg0);
 }
@@ -1161,7 +1162,7 @@ extern "C" void LevelsMenu_UpdatePreviewCard(void *self, s32 i, s32 flag) {
         PlayerCard_SetVisible(((Owner5492F4 *)self)->icon[i], 1);
         if (i != 0) {
             Buf5492F4 buf;
-            SeasonLayout_GetPicturePosition(&buf, (void *)0xC5F, lbl_1_data_1465BC[2]);
+            SeasonLayout_GetPicturePosition(&buf, (void *)FILE_season_mlbaaa, lbl_1_data_1465BC[2]);
             Pane_SetPos((void *)PlayerCard_GetNode(((Owner5492F4 *)self)->icon[0]), &buf);
             ((void (*)(void *, s32))CursorFrame_SetStill)((void *)CursorFrameHolder_Access(&((LevelsMenu *)self)->marker), 1);
             ((Cell5492F4 *)PictureHolder_Access(&((LevelsMenu *)self)->nameBox))->v2(0);
@@ -1172,7 +1173,7 @@ extern "C" void LevelsMenu_UpdatePreviewCard(void *self, s32 i, s32 flag) {
             ((Cell5492F4 *)NumberTextHolder_Access(&((LevelsMenu *)self)->countBox))->v2(0);
             (((Cell5492F4 *(*)(void *))WindowHolder_Access)(&((LevelsMenu *)self)->frameBox))->v2(0);
             ((Cell5492F4 *)PictureHolder_Access(&((LevelsMenu *)self)->nameBox))->v2(0);
-            SeasonLayout_GetPicturePosition(&buf, (void *)0xC5F, lbl_1_data_1465BC[1]);
+            SeasonLayout_GetPicturePosition(&buf, (void *)FILE_season_mlbaaa, lbl_1_data_1465BC[1]);
             Pane_SetPos((void *)PlayerCard_GetNode(((Owner5492F4 *)self)->icon[0]), &buf);
             ((void (*)(void *, s32))CursorFrame_SetStill)((void *)CursorFrameHolder_Access(&((LevelsMenu *)self)->marker), 0);
         }
@@ -1661,7 +1662,7 @@ void LevelsMenu_BuildButtons(u8 *arg0) {
     for (i = 0; i < 2; i++) {
         MenuButtonHolder_Set(p, SeasonButton_New((void *)Screen_GetLayer(arg0, 0xC), i));
         Pane_SetRoot((void *)MenuButtonHolder_Access(p), 0);
-        SeasonLayout_GetPicturePosition(local20, (void *)0xC5F, *q);
+        SeasonLayout_GetPicturePosition(local20, (void *)FILE_season_mlbaaa, *q);
         Pane_SetPos((void *)MenuButtonHolder_Access(p), local20);
         p++;
         q++;
@@ -1803,28 +1804,49 @@ void LevelsMenu_BuildParts(void *self_) {
     ((void (*)(void *, u8))Window_SetImmediateDraw)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC), 0);
     ((void (*)(void *, s32))Pane_SetRoot)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC), 0);
     if (*(s32 *)(self + 0x2D48) == 0) {
-        ((void (*)(void *, s32, s32 *, s32, void *))Window_AddPanelByPair)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC), 0xC5F, titleRect, 0, 0);
-        ((void (*)(void *, s32, s32 *, s32, void *))Window_AddPanelByPair)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC), 0xC5F, modeRect, 1, 0);
+        ((void (*)(void *, s32, s32 *, s32,
+            void *))Window_AddPanelByPair)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC), FILE_season_mlbaaa,
+            titleRect, 0, 0);
+        ((void (*)(void *, s32, s32 *, s32,
+            void *))Window_AddPanelByPair)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC), FILE_season_mlbaaa,
+            modeRect, 1, 0);
         if (((s32 (*)(void))Match_IsSeasonMode)()) {
-            ((void (*)(void *, s32, s32 *, s32, void *))Window_AddPanelByPair)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC), 0xC5F, extraRect, 3, 0);
+            ((void (*)(void *, s32, s32 *, s32,
+                void *))Window_AddPanelByPair)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC),
+                FILE_season_mlbaaa, extraRect, 3, 0);
             ((void *(*)(void))Season_GetCalendar)();
             if (((s32 (*)(void))Season_GetMonth)() == 8) {
-                ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC), 0xC5F, modeTitles[0], 0, 0);
+                ((void (*)(void *, s32, s32, s32,
+                    s32))Window_AddPicture)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC), FILE_season_mlbaaa,
+                    modeTitles[0], 0, 0);
             } else {
                 ((void *(*)(void))Season_GetCalendar)();
                 if (((s32 (*)(void))Season_IsRegularSeason)() != 0 && (((void *(*)(void))Season_GetCalendar)(), ((s32 (*)(void))Season_IsSeptember)() == 0)) {
-                    ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC), 0xC5F, modeTitles[1], 0, 0);
+                    ((void (*)(void *, s32, s32, s32,
+                        s32))Window_AddPicture)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC),
+                        FILE_season_mlbaaa, modeTitles[1], 0, 0);
                 } else {
-                    ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC), 0xC5F, modeTitles[2], 0, 0);
+                    ((void (*)(void *, s32, s32, s32,
+                        s32))Window_AddPicture)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC),
+                        FILE_season_mlbaaa, modeTitles[2], 0, 0);
                 }
             }
         }
-        ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC), 0xC5F, titleMsgs[0], 0, 0);
+        ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC),
+            FILE_season_mlbaaa, titleMsgs[0], 0, 0);
     } else if (*(s32 *)(self + 0x2D48) == 1) {
-        ((void (*)(void *, s32, s32 *, s32, void *))Window_AddPanelByPair)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC), 0xC5F, otherTitleRect, 0, 0);
-        ((void (*)(void *, s32, s32 *, s32, void *))Window_AddPanelByPair)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC), 0xC5F, otherModeRect, 1, 0);
-        ((void (*)(void *, s32, s32 *, s32, void *))Window_AddPanelByPair)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC), 0xC5F, extraRect, 3, 0);
-        ((void (*)(void *, s32, s32 *, s32, s32, s32))Window_AddTextArray)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC), 0xC5F, otherFrames, 2, 0, 0);
+        ((void (*)(void *, s32, s32 *, s32,
+            void *))Window_AddPanelByPair)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC), FILE_season_mlbaaa,
+            otherTitleRect, 0, 0);
+        ((void (*)(void *, s32, s32 *, s32,
+            void *))Window_AddPanelByPair)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC), FILE_season_mlbaaa,
+            otherModeRect, 1, 0);
+        ((void (*)(void *, s32, s32 *, s32,
+            void *))Window_AddPanelByPair)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC), FILE_season_mlbaaa,
+            extraRect, 3, 0);
+        ((void (*)(void *, s32, s32 *, s32, s32,
+            s32))Window_AddTextArray)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC), FILE_season_mlbaaa,
+            otherFrames, 2, 0, 0);
     }
     ((void (*)(void *))Window_FlushBatch)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DBC));
     for (i = 0; i < 10; i++) {
@@ -1833,11 +1855,11 @@ void LevelsMenu_BuildParts(void *self_) {
         ((void (*)(void *, s32))Pane_SetRoot)(((void *(*)(void *))NumberTextHolder_Access)(o), 0);
         if (*(s32 *)(self + 0x2D48) == 0) {
             B54A964 b;
-            ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&b, 0xC5F, countRects[i]);
+            ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&b, FILE_season_mlbaaa, countRects[i]);
             ((void (*)(void *, void *))Pane_SetPos)(((void *(*)(void *))NumberTextHolder_Access)(o), &b);
         } else if (*(s32 *)(self + 0x2D48) == 1) {
             B54A964 b;
-            ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&b, 0xC5F, otherCountRects[i]);
+            ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&b, FILE_season_mlbaaa, otherCountRects[i]);
             ((void (*)(void *, void *))Pane_SetPos)(((void *(*)(void *))NumberTextHolder_Access)(o), &b);
         }
         ((void (*)(void *, s32))NumberText_SetAlign)(((void *(*)(void *))NumberTextHolder_Access)(o), 1);
@@ -1853,7 +1875,8 @@ void LevelsMenu_BuildParts(void *self_) {
     for (j = 0; j < 2; j++) {
         u8 *o = self + 0x2DD4 + j * 4;
         ((void (*)(void *, void *))WindowHolder_Set)(o, ((void *(*)(void *))Window_New)(((void *(*)(void *, s32))Screen_GetLayer)(self, 0xD)));
-        ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(((void *(*)(void *))WindowHolder_Access)(o), 0xC5F, pageLabels[0], 0xC5F, pageRects[j]);
+        ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(((void *(*)(void *))WindowHolder_Access)(o),
+            FILE_season_mlbaaa, pageLabels[0], FILE_season_mlbaaa, pageRects[j]);
         ((void (*)(void *, s32))Pane_SetRoot)(((void *(*)(void *))WindowHolder_Access)(o), 0);
         C10_54A964(((void *(*)(void *))WindowHolder_Access)(o), 0);
     }
@@ -1863,7 +1886,7 @@ void LevelsMenu_BuildParts(void *self_) {
         B54A964 b;
         B54A964 b2;
         ((void (*)(void *, s32))Pane_SetRoot)(((void *(*)(void *))PlayerCard_GetNode)(*(void **)(p + 0x2B98)), 0);
-        ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&b, 0xC5F, lbl_1_data_1465BC[k]);
+        ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&b, FILE_season_mlbaaa, lbl_1_data_1465BC[k]);
         ((void (*)(void *, void *))Pane_SetPos)(((void *(*)(void *))PlayerCard_GetNode)(*(void **)(p + 0x2B98)), &b);
         ((void (*)(void *, s32))PlayerCard_SetVisible)(*(void **)(p + 0x2B98), 0);
         if (*(s32 *)(self + 0x2D48) == 0) {
@@ -1871,7 +1894,7 @@ void LevelsMenu_BuildParts(void *self_) {
         } else if (*(s32 *)(self + 0x2D48) == 1) {
             *(void **)(p + 0x2E0C) = ((void *(*)(void *, void *, s32))RosterScrollList_New)(self, ((void *(*)(void *, s32))Screen_GetLayer)(self, 9), k + 2);
         }
-        ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&b2, 0xC5F, pageRects[k]);
+        ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&b2, FILE_season_mlbaaa, pageRects[k]);
         C28_54A964(*(void **)(p + 0x2E0C), &b2);
     }
     ((void (*)(void *, void *))PictureHolder_Set)(self + 0x2DC0, ((void *(*)(void *))Picture_AddEmpty)(((void *(*)(void *, s32))Screen_GetLayer)(self, 9)));
@@ -1881,14 +1904,16 @@ void LevelsMenu_BuildParts(void *self_) {
     ((void (*)(void *, u8))Window_SetImmediateDraw)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DC4), 0);
     ((void (*)(void *, s32))Pane_SetRoot)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DC4), 0);
     C10_54A964(((void *(*)(void *))WindowHolder_Access)(self + 0x2DC4), 0);
-    ((void (*)(void *, s32, s32 *, s32, s32, s32))Window_AddTextArray)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DC4), 0xC5F, boxFrames, 1, 0, 0);
+    ((void (*)(void *, s32, s32 *, s32, s32,
+        s32))Window_AddTextArray)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DC4), FILE_season_mlbaaa,
+        boxFrames, 1, 0, 0);
     ((void (*)(void *))Window_FlushBatch)(((void *(*)(void *))WindowHolder_Access)(self + 0x2DC4));
     ((void (*)(void *, void *))NumberTextHolder_Set)(self + 0x2DC8, ((void *(*)(void *, s32, s32))NumberText_Create)(((void *(*)(void *, s32))Screen_GetLayer)(self, 9), 6, 0x10));
     ((void (*)(void *, s32))Pane_SetRoot)(((void *(*)(void *))NumberTextHolder_Access)(self + 0x2DC8), 0);
     C10_54A964(((void *(*)(void *))NumberTextHolder_Access)(self + 0x2DC8), 0);
     {
         B54A964 b;
-        ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&b, 0xC5F, limitRect[0]);
+        ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&b, FILE_season_mlbaaa, limitRect[0]);
         ((void (*)(void *, void *))Pane_SetPos)(((void *(*)(void *))NumberTextHolder_Access)(self + 0x2DC8), &b);
     }
     ((void (*)(void *, s32))NumberText_SetAlign)(((void *(*)(void *))NumberTextHolder_Access)(self + 0x2DC8), 1);

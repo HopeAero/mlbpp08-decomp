@@ -1,5 +1,6 @@
 /* Functions from 0x0040D888 to 0x00417960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -212,7 +213,7 @@ extern "C" void LifeSkillMenu_Release(u8 *arg0) {
 
 /* Asks for the files of the screen of hobbies. */
 void LifeSkillMenu_RequestFiles(void *arg0) {
-    s32 files[4] = { 0x6A4, 0xF7A, 0xF7D, 0 };
+    s32 files[4] = { FILE_season_mask, FILE_mylife_ability_skill, FILE_mylife_ability_menu, 0 };
     Scene_SetFiles(Scene_GetManager(), files, 1);
     Screen_SetState(arg0, 2);
 }
@@ -251,11 +252,13 @@ void LifeSkillMenu_BuildStep(u8 *arg0) {
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
     Math_ClearVec4(&c);
-    ((LifeSkillMenu *)arg0)->frame2B98 = LifeSkillMenu_AddFrame(arg0, arg0 + 0x2CB0, (void *)0, 0xF7A, 0x40000140, 0x40000144);
-    ((LifeSkillMenu *)arg0)->frame2B9C = LifeSkillMenu_AddFrame(arg0, arg0 + 0x2CB0, (void *)1, 0xF7A, 0x40000194, 0x40000198);
+    ((LifeSkillMenu *)arg0)->frame2B98 = LifeSkillMenu_AddFrame(arg0, arg0 + 0x2CB0, (void *)0,
+        FILE_mylife_ability_skill, 0x40000140, 0x40000144);
+    ((LifeSkillMenu *)arg0)->frame2B9C = LifeSkillMenu_AddFrame(arg0, arg0 + 0x2CB0, (void *)1,
+        FILE_mylife_ability_skill, 0x40000194, 0x40000198);
     p = Life_GetPlayerRecord();
-    ((LifeSkillMenu *)arg0)->name = LifeSkillMenu_AddName(arg0, p, arg0 + 0x2CB0, 0xF7A, 0x40000148);
-    ((LifeSkillMenu *)arg0)->position = LifeSkillMenu_AddPosition(arg0, p, arg0 + 0x2CB0, 0xF7A, 0x4000014C);
+    ((LifeSkillMenu *)arg0)->name = LifeSkillMenu_AddName(arg0, p, arg0 + 0x2CB0, FILE_mylife_ability_skill, 0x40000148);
+    ((LifeSkillMenu *)arg0)->position = LifeSkillMenu_AddPosition(arg0, p, arg0 + 0x2CB0, FILE_mylife_ability_skill, 0x4000014C);
     ((LifeSkillMenu *)arg0)->unk2BA8 = LifeSkillMenu_DrawSheet(arg0, arg0 + 0x2CB0);
     LifeSkillMenu_BuildSkillBars(arg0, arg0 + 0x2CB0);
     if (*(s32 *)(arg0 + 0x3BB4) == 0) {
@@ -301,20 +304,20 @@ void LifeSkillMenu_BuildRoot(u8 *arg0) {
     Screen_AttachNode(arg0 + 0x2CB0, (void *)Screen_GetLayer(arg0, 0xB));
     Pane_SetRoot(arg0 + 0x2CB0, 0);
     Math_ClearVec4(&pos);
-    Layout_LoadPoint(&pos, 0xF7D, 0x40000060);
+    Layout_LoadPoint(&pos, FILE_mylife_ability_menu, 0x40000060);
     Pane_SetPosXY(arg0 + 0x2CB0, pos.x, pos.y);
 }
 
 #pragma cplusplus on
 /* Adds a frame between two marks of the screen of hobbies. */
-extern "C" void *LifeSkillMenu_AddFrame(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) {
+extern "C" void *LifeSkillMenu_AddFrame(void *arg0, void *arg1, void *arg2, s32 file, s32 arg4, s32 arg5) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     VObj4129D4 *obj = (VObj4129D4 *)Screen_CreatePanel(arg1, (s32)arg2);
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, arg3, arg4);
-    Layout_LoadPoint(b, arg3, arg5);
+    Layout_LoadPoint(a, file, arg4);
+    Layout_LoadPoint(b, file, arg5);
     Pane_SetRoot(obj, 0);
     obj->vf3C(b[0] - a[0], b[1] - a[1]);
     Pane_SetPosXY(obj, a[0], a[1]);
@@ -324,11 +327,11 @@ extern "C" void *LifeSkillMenu_AddFrame(void *arg0, void *arg1, void *arg2, s32 
 
 #pragma cplusplus on
 /* Adds the plate with the player's name. */
-extern "C" void *LifeSkillMenu_AddName(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
+extern "C" void *LifeSkillMenu_AddName(void *arg0, void *arg1, void *arg2, s32 file, s32 offset) {
     VObj412AB8 *p = PlayerPlate_New(arg2, 1);
     struct Vec16 v;
     Math_ClearVec4(&v);
-    Layout_LoadPoint(&v, arg3, arg4);
+    Layout_LoadPoint(&v, file, offset);
     Pane_SetRoot(p, 0);
     Pane_SetPosXY(p, v.x, v.y);
     p->vf48(arg1);
@@ -337,12 +340,12 @@ extern "C" void *LifeSkillMenu_AddName(void *arg0, void *arg1, void *arg2, s32 a
 #pragma cplusplus reset
 
 /* Adds the mark of the player's position. */
-void *LifeSkillMenu_AddPosition(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
+void *LifeSkillMenu_AddPosition(void *arg0, void *arg1, void *arg2, s32 file, s32 offset) {
     void *p = PositionBadge_New(arg2);
     struct Vec16 v;
     s32 c;
     Math_ClearVec4(&v);
-    Layout_LoadPoint(&v, arg3, arg4);
+    Layout_LoadPoint(&v, file, offset);
     Pane_SetRoot(p, 0);
     Pane_SetPosXY(p, v.x, v.y);
     c = PackedPlayer_GetMainPosition(arg1);
@@ -364,11 +367,11 @@ void LifeSkillMenu_BuildSkillBars(u8 *self, void *arg1) {
     f32 w;
     u8 i;
     LifeSkillGrid_Init(&pos);
-    Layout_LoadPoint(&pos.a, 0xf7a, 0x40000178);
-    Layout_LoadPoint(&pos.b, 0xf7a, 0x40000180);
-    Layout_LoadPoint(&pos.c, 0xf7a, 0x40000184);
+    Layout_LoadPoint(&pos.a, FILE_mylife_ability_skill, 0x40000178);
+    Layout_LoadPoint(&pos.b, FILE_mylife_ability_skill, 0x40000180);
+    Layout_LoadPoint(&pos.c, FILE_mylife_ability_skill, 0x40000184);
     Math_ClearVec4(&d);
-    Layout_LoadPoint(&d, 0xf7a, 0x4000017C);
+    Layout_LoadPoint(&d, FILE_mylife_ability_skill, 0x4000017C);
     w = d.x - pos.a.x;
     Math_ClearVec4(&e);
     e.x = pos.b.x - pos.a.x;
@@ -422,10 +425,10 @@ void LifeSkillMenu_BuildHobbies(u8 *arg0, void *arg1) {
     u8 col;
     u8 row;
     LifeSkillGrid_Init(&pos);
-    Layout_LoadPoint(&pos.a, 0xf7a, 0x40000154);
-    Layout_LoadPoint(&pos.b, 0xf7a, 0x40000158);
-    Layout_LoadPoint(&pos.c, 0xf7a, 0x4000015C);
-    self->tex = FileData_LoadPalette(0xf7a, 0x400c35c0);
+    Layout_LoadPoint(&pos.a, FILE_mylife_ability_skill, 0x40000154);
+    Layout_LoadPoint(&pos.b, FILE_mylife_ability_skill, 0x40000158);
+    Layout_LoadPoint(&pos.c, FILE_mylife_ability_skill, 0x4000015C);
+    self->tex = FileData_LoadPalette(FILE_mylife_ability_skill, 0x400c35c0);
     self->count = 1;
     self->list = &self->tex;
     col = 0;
@@ -435,7 +438,7 @@ void LifeSkillMenu_BuildHobbies(u8 *arg0, void *arg1) {
         LifeSkillGrid_NextPlace(&pos.a.x, 3, &g.x, &col, &row, pos.b.x - pos.a.x, pos.c.y - pos.a.y);
         Screen_AttachNode(&self->obj[(u8)i], arg1);
         Pane_SetRoot(&self->obj[(u8)i], 0);
-        Picture_Load(&self->obj[(u8)i], 0xf7a, positionIcons412324[(u8)i].text);
+        Picture_Load(&self->obj[(u8)i], FILE_mylife_ability_skill, positionIcons412324[(u8)i].text);
         Pane_SetPos(&self->obj[(u8)i], &g);
         if (!LifeHobby_HasWhatItNeeds(positionIcons412324[(u8)i].id)) {
             Picture_SetPalettes(&self->obj[(u8)i], &self->count);
@@ -452,24 +455,25 @@ void LifeSkillMenu_DrawNickname(void *arg0, void *arg1) {
     struct Vec16 v;
     u32 n;
     Math_ClearVec4(&v);
-    SurfBuilder_AddGroup(arg1, 0xF7A, 0x40001EBC);
-    SurfBuilder_AddGroup(arg1, 0xF7A, 0x40001F28);
+    SurfBuilder_AddGroup(arg1, FILE_mylife_ability_skill, 0x40001EBC);
+    SurfBuilder_AddGroup(arg1, FILE_mylife_ability_skill, 0x40001F28);
     n = Life_GetNickname();
     if (n != 0) {
-        Layout_LoadPoint(&v, 0xF7A, 0x40000150);
-        SurfBuilder_AddFromFileAt(arg1, 0xF7A, (s32)LifeSkillMenu_FindPicture((u8 *)formLabels412324, 33, (u8)n), (s16)v.x, (s16)v.y);
+        Layout_LoadPoint(&v, FILE_mylife_ability_skill, 0x40000150);
+        SurfBuilder_AddFromFileAt(arg1, FILE_mylife_ability_skill,
+            (s32)LifeSkillMenu_FindPicture((u8 *)formLabels412324, 33, (u8)n), (s16)v.x, (s16)v.y);
     }
 }
 
 /* Draws the title of the part of hobbies. */
 void LifeSkillMenu_DrawHobbyTitle(void *arg0, void *arg1) {
-    SurfBuilder_AddGroup(arg1, 0xF7A, 0x4000202C);
-    SurfBuilder_AddGroup(arg1, 0xF7A, 0x40002098);
+    SurfBuilder_AddGroup(arg1, FILE_mylife_ability_skill, 0x4000202C);
+    SurfBuilder_AddGroup(arg1, FILE_mylife_ability_skill, 0x40002098);
 }
 
 /* Draws the names and the letters of the seven skills. */
 void LifeSkillMenu_DrawSkills(void *arg0, void *arg1) {
-    SurfBuilder_AddGroup(arg1, 0xF7A, 0x400027CC);
+    SurfBuilder_AddGroup(arg1, FILE_mylife_ability_skill, 0x400027CC);
     LifeSkillMenu_DrawSkillNames(arg1);
     LifeSkillMenu_DrawSkillLevels(arg1);
 }
@@ -478,12 +482,12 @@ void LifeSkillMenu_DrawSkills(void *arg0, void *arg1) {
 void LifeSkillMenu_DrawRank(void *arg0, void *arg1) {
     u8 idx;
     u8 *e;
-    SurfBuilder_AddGroup(arg1, 0xF7A, 0x40002838);
-    SurfBuilder_AddGroup(arg1, 0xF7A, 0x40002D20);
-    SurfBuilder_AddGroup(arg1, 0xF7A, 0x40002D8C);
+    SurfBuilder_AddGroup(arg1, FILE_mylife_ability_skill, 0x40002838);
+    SurfBuilder_AddGroup(arg1, FILE_mylife_ability_skill, 0x40002D20);
+    SurfBuilder_AddGroup(arg1, FILE_mylife_ability_skill, 0x40002D8C);
     idx = Life_GetRankPoints();
     e = LifeSkillMenu_GetRankRow(idx);
-    SurfBuilder_AddGroup(arg1, 0xF7A, *(s32 *)(e + 8));
+    SurfBuilder_AddGroup(arg1, FILE_mylife_ability_skill, *(s32 *)(e + 8));
     LifeSkillMenu_DrawRankLetter(arg1, (s32 *)e);
     LifeSkillMenu_DrawRankMark(arg1, idx);
 }
@@ -513,7 +517,7 @@ void LifeSkillMenu_BuildButtons(u8 *arg0) {
     extern void LifeSkillMenu_AddButtonPictures(void *);
     extern void LifeSkillMenu_AddPresentMark(u8 *);
     extern void LifeSkillMenu_AddCursor(u8 *);
-    Screen_AddTitle(arg0, 0xF7D, 0x40000264);
+    Screen_AddTitle(arg0, FILE_mylife_ability_menu, 0x40000264);
     if (((LifeSkillMenu *)arg0)->unk3BB4 != 1) {
         LifeSkillMenu_AddButtonPictures(arg0);
         LifeSkillMenu_AddPresentMark(arg0);
@@ -534,11 +538,11 @@ void LifeSkillMenu_AddButtonPictures(void *arg0) {
         struct Vec16 v;
         Math_ClearVec4(&v);
         e = &buttons412324[(u8)i];
-        Layout_LoadPoint(&v, 0xF7D, e->unk4);
+        Layout_LoadPoint(&v, FILE_mylife_ability_menu, e->unk4);
         obj = p + 0x37B0 + (u8)i * 0x100;
         Screen_AttachNode(obj, p + 0x36D0);
         Pane_SetRoot(obj, 0);
-        Picture_Load(obj, 0xF7D, e->unk0);
+        Picture_Load(obj, FILE_mylife_ability_menu, e->unk0);
         Pane_SetPos(obj, &v);
     }
 }
@@ -548,10 +552,10 @@ void LifeSkillMenu_AddButtonPictures(void *arg0) {
 void LifeSkillMenu_AddPresentMark(u8 *arg0) {
     struct Vec16 v;
     Math_ClearVec4(&v);
-    Layout_LoadPoint(&v, 0xF7D, 0x40000054);
+    Layout_LoadPoint(&v, FILE_mylife_ability_menu, 0x40000054);
     Screen_AttachNode(arg0 + 0x3AB0, arg0 + 0x36D0);
     Pane_SetRoot(arg0 + 0x3AB0, 0);
-    Picture_Load(arg0 + 0x3AB0, 0xF7D, 0x400003F8);
+    Picture_Load(arg0 + 0x3AB0, FILE_mylife_ability_menu, 0x400003F8);
     Pane_SetPos(arg0 + 0x3AB0, &v);
 }
 
@@ -561,7 +565,7 @@ void LifeSkillMenu_AddCursor(u8 *arg0) {
     void *p = CursorFrame_New((u8 *)self + 0x36D0, 0);
     self->unk3BB0 = p;
     Pane_SetRoot(p, 0);
-    CursorFrame_FitPictureFromFile(self->unk3BB0, 0xF7D, 0x40000368, 1);
+    CursorFrame_FitPictureFromFile(self->unk3BB0, FILE_mylife_ability_menu, 0x40000368, 1);
     ((struct Obj2C44 *)self->unk3BB0)->vf10(1);
     Pane_SetPos(self->unk3BB0, Pane_GetPos((u8 *)self + 0x3AB0));
     self->unk36C0 = 1;
@@ -585,7 +589,7 @@ void LifeSkillMenu_MoveCursor(u8 *arg0) {
         }
     }
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0xF7D, buttons412324[*idx].unk4);
+    Layout_LoadPoint(pos, FILE_mylife_ability_menu, buttons412324[*idx].unk4);
     Pane_SetPos(((LifeSkillMenu *)arg0)->unk3BB0, Math_SetPoint(v, pos[0], pos[1]));
 }
 
@@ -604,7 +608,7 @@ void LifeSkillMenu_Accept(void *arg0) {
 
 #pragma dont_inline on
 /* Draws a list of pictures in columns. */
-void LifeSkillMenu_DrawGrid(s32 arg0, u32 *arg1, void *arg2, void *arg3, u8 arg4, f32 arg5, f32 arg6) {
+void LifeSkillMenu_DrawGrid(s32 file, u32 *arg1, void *arg2, void *arg3, u8 arg4, f32 arg5, f32 arg6) {
     u8 i = 0;
     u8 a;
     u8 b;
@@ -614,7 +618,7 @@ void LifeSkillMenu_DrawGrid(s32 arg0, u32 *arg1, void *arg2, void *arg3, u8 arg4
     while (arg1[i] != 0) {
         Math_ClearVec4(pos);
         LifeSkillGrid_NextPlace((f32 *)arg3, arg4, pos, &b, &a, arg5, arg6);
-        SurfBuilder_AddFromFileAt(arg2, arg0, arg1[i], pos[0], pos[1]);
+        SurfBuilder_AddFromFileAt(arg2, file, arg1[i], pos[0], pos[1]);
         i++;
     }
 }
@@ -646,10 +650,10 @@ void LifeSkillMenu_DrawSkillNames(void *arg0) {
     }
     t[i] = 0;
     LifeSkillGrid_Init(v);
-    Layout_LoadPoint(&v[0], 0xF7A, 0x40000160);
-    Layout_LoadPoint(&v[1], 0xF7A, 0x40000164);
-    Layout_LoadPoint(&v[2], 0xF7A, 0x40000168);
-    LifeSkillMenu_DrawGrid(0xF7A, t, arg0, &v[0], 2, v[1].x - v[0].x, v[2].y - v[0].y);
+    Layout_LoadPoint(&v[0], FILE_mylife_ability_skill, 0x40000160);
+    Layout_LoadPoint(&v[1], FILE_mylife_ability_skill, 0x40000164);
+    Layout_LoadPoint(&v[2], FILE_mylife_ability_skill, 0x40000168);
+    LifeSkillMenu_DrawGrid(FILE_mylife_ability_skill, t, arg0, &v[0], 2, v[1].x - v[0].x, v[2].y - v[0].y);
 }
 #pragma ppc_iro_level reset
 #pragma opt_lifetimes off
@@ -670,9 +674,9 @@ void LifeSkillMenu_DrawSkillLevels(void *arg0) {
     }
     t[(u8)i] = 0;
     LifeSkillGrid_Init(v);
-    Layout_LoadPoint(&v[0], 0xF7A, 0x4000016C);
-    Layout_LoadPoint(&v[1], 0xF7A, 0x40000170);
-    Layout_LoadPoint(&v[2], 0xF7A, 0x40000174);
+    Layout_LoadPoint(&v[0], FILE_mylife_ability_skill, 0x4000016C);
+    Layout_LoadPoint(&v[1], FILE_mylife_ability_skill, 0x40000170);
+    Layout_LoadPoint(&v[2], FILE_mylife_ability_skill, 0x40000174);
     i = 0;
     b = 0;
     a = 0;
@@ -690,8 +694,8 @@ void LifeSkillMenu_DrawSkillLevels(void *arg0) {
 void LifeSkillMenu_DrawRankLetter(u8 *arg0, s32 *arg1) {
     f32 v[2] __attribute__((aligned(16)));
     Math_ClearVec4(v);
-    Layout_LoadPoint(v, 0xF7A, 0x40000188);
-    SurfBuilder_AddFromFileAt(arg0, 0xF7A, arg1[1], (s16)v[0], (s16)v[1]);
+    Layout_LoadPoint(v, FILE_mylife_ability_skill, 0x40000188);
+    SurfBuilder_AddFromFileAt(arg0, FILE_mylife_ability_skill, arg1[1], (s16)v[0], (s16)v[1]);
 }
 
 /* Draws the mark on the thermometer of the rank. */
@@ -700,7 +704,7 @@ void LifeSkillMenu_DrawRankMark(void *arg0, s32 arg1) {
     struct Vec16 v;
     Math_ClearVec4(&v);
     LifeSkillMenu_CalcRankMark(&v, arg1);
-    SurfBuilder_AddGroupAt(arg0, 0xF7A, 0x40002C1C, (s16)v.x, (s16)v.y);
+    SurfBuilder_AddGroupAt(arg0, FILE_mylife_ability_skill, 0x40002C1C, (s16)v.x, (s16)v.y);
 }
 typedef struct K413C6C { u8 base; u8 pad[0xB]; s32 type; } K413C6C;
 typedef struct O413C6C { u8 d[0x100]; } __attribute__((aligned(16))) O413C6C;
@@ -722,11 +726,11 @@ void LifeSkillMenu_CalcRankMark(void *out, s32 level) {
     Math_ClearVec4(&top);
     Math_ClearVec4(&bottom);
     Math_ClearVec4(&pos);
-    Layout_LoadPoint(&top, 0xF7A, 0x4000018C);
-    Layout_LoadPoint(&bottom, 0xF7A, 0x40000190);
+    Layout_LoadPoint(&top, FILE_mylife_ability_skill, 0x4000018C);
+    Layout_LoadPoint(&bottom, FILE_mylife_ability_skill, 0x40000190);
     pos.x = bottom.x;
     Picture_Create(&obj);
-    Picture_Load(&obj, 0xF7A, 0x40002874);
+    Picture_Load(&obj, FILE_mylife_ability_skill, 0x40002874);
     limit = Pane_GetY(&obj);
     step = (bottom.y - top.y) / 189.0f;
     size = 31.0f;

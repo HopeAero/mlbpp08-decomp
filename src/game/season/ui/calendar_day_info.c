@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -1370,7 +1371,7 @@ extern "C" void CalendarDayInfo_Build(u8 *arg0) {
     Math_ClearVec4(buf);
     ((CalendarDayInfo *)arg0)->window = Window_New(arg0);
     Pane_SetRoot(((CalendarDayInfo *)arg0)->window, 0);
-    Window_AddPanelByIds(((CalendarDayInfo *)arg0)->window, 0x6A0, menuPlace_15591C, menuStepPlace, 0, 0);
+    Window_AddPanelByIds(((CalendarDayInfo *)arg0)->window, FILE_season_schedule, menuPlace_15591C, menuStepPlace, 0, 0);
     q = arg0;
     for (i = 0; i < 2; i++) {
         p = Memory_New(0xE0);
@@ -1394,16 +1395,16 @@ struct S624EDC { u8 pad0[0xE8]; void *faces[2]; O624EDC *sides[2]; void *marks[2
 extern "C" void CalendarDayInfo_BuildGame(S624EDC *self, void *parent) {
     V624EDC v;
     Math_ClearVec4(&v);
-    self->board = Picture_AddFromFile(parent, 0x6A0, boardPicture, 0);
+    self->board = Picture_AddFromFile(parent, FILE_season_schedule, boardPicture, 0);
     Picture_SetAutoPos(self->board, 0);
     for (u32 i = 0; i < 2; i++) {
         void *o = ((void *(*)(void *, s32, s32))SeasonTeamCell_New)(parent, 2, 0);
         self->faces[i] = o;
         Pane_SetRoot(o, 0);
-        Layout_LoadPoint(&v, 0x6A0, facePlaces_155928[i]);
+        Layout_LoadPoint(&v, FILE_season_schedule, facePlaces_155928[i]);
         Pane_SetPos(o, &v);
     }
-    Layout_LoadPoint(&v, 0x6A0, sidePlace_155930);
+    Layout_LoadPoint(&v, FILE_season_schedule, sidePlace_155930);
     for (u32 i = 0; i < 2; i++) {
         void *p = Memory_New(0x100);
         if (p != 0) p = Picture_Create(p);
@@ -1411,7 +1412,7 @@ extern "C" void CalendarDayInfo_BuildGame(S624EDC *self, void *parent) {
         Screen_AttachNode(p, parent);
         Pane_SetRoot(p, 0);
         Picture_SetAutoPos(p, 0);
-        Picture_Load(p, 0x6A0, sidePictures_1558C0[i]);
+        Picture_Load(p, FILE_season_schedule, sidePictures_1558C0[i]);
         Pane_SetPos(p, &v);
         ((O624EDC *)p)->setVisible(0);
     }
@@ -1420,7 +1421,7 @@ extern "C" void CalendarDayInfo_BuildGame(S624EDC *self, void *parent) {
         void *o = ((void *(*)(void *, s32, s32))TeamName_Create)(parent, 1, 1);
         self->marks[i] = o;
         Pane_SetRoot(o, 0);
-        Layout_LoadPoint(&v, 0x6A0, markPlaces_155938[i]);
+        Layout_LoadPoint(&v, FILE_season_schedule, markPlaces_155938[i]);
         Pane_SetPos(o, &v);
     }
     for (u32 k = 0; k < 2; k++) {
@@ -1431,13 +1432,13 @@ extern "C" void CalendarDayInfo_BuildGame(S624EDC *self, void *parent) {
             NumberText_SetValue(o, 0, 1, 0);
             NumberText_SetColor(o, 3);
             NumberText_SetAlign(o, 1);
-            Layout_LoadPoint(&v, 0x6A0, numberPlaces_155940[k][j]);
+            Layout_LoadPoint(&v, FILE_season_schedule, numberPlaces_155940[k][j]);
             Pane_SetPos(o, &v);
         }
     }
     self->menu = Window_New(parent);
     Pane_SetRoot(self->menu, 0);
-    ((void (*)(void *, s32, s32 *, s32, s32, s32))Window_AddPictureArray)(self->menu, 0x6A0, menuPictures, 4, 0, 0);
+    ((void (*)(void *, s32, s32 *, s32, s32, s32))Window_AddPictureArray)(self->menu, FILE_season_schedule, menuPictures, 4, 0, 0);
 }
 #pragma pop
 #pragma cplusplus reset
@@ -1457,8 +1458,8 @@ extern "C" void CalendarDayInfo_BuildEvent(u8 *arg0, void *arg1) {
         *(void **)(q + 0x11C) = p;
         Screen_AttachNode(p, arg1);
         Pane_SetRoot(p, 0);
-        Picture_Load(p, 0x6A0, *tbl);
-        SeasonLayout_GetPicturePosition(buf, 0x6A0, stagePlace);
+        Picture_Load(p, FILE_season_schedule, *tbl);
+        SeasonLayout_GetPicturePosition(buf, FILE_season_schedule, stagePlace);
         Pane_SetPos(p, buf);
         q += 4;
         tbl++;
@@ -1525,7 +1526,7 @@ extern "C" void CalendarDayInfo_ClearSide(u8 *arg0, s32 arg1) {
     ofs = arg1 * 4;
     (*(VObj625740 **)(arg0 + ofs + 0xE8))->vf10(0);
     (*(VObj625740 **)(arg0 + ofs + 0xF8))->vf10(0);
-    SeasonLayout_GetPicturePosition(buf, 0x6A0, *(s32 *)((u8 *)facePlaces_155928 + ofs));
+    SeasonLayout_GetPicturePosition(buf, FILE_season_schedule, *(s32 *)((u8 *)facePlaces_155928 + ofs));
     Pane_SetPos(*(void **)(arg0 + 0x100), buf);
     (*(VObj625740 **)(arg0 + 0x100))->vf10(1);
     p = arg0 + arg1 * 8;
@@ -1560,10 +1561,10 @@ extern "C" void CalendarDayInfo_ShowEvent(u8 *arg0, s32 arg1, s32 arg2) {
         q += 4;
     }
     if (arg2 > 0) {
-        Picture_Load(((CalendarDayInfo *)arg0)->unk118, 0x6A0, countPictures[arg2]);
+        Picture_Load(((CalendarDayInfo *)arg0)->unk118, FILE_season_schedule, countPictures[arg2]);
         (*(VObj625740 **)(arg0 + 0x118))->vf10(1);
         if ((u32)(arg1 - 2) <= 2) {
-            SeasonLayout_GetPicturePosition(buf, 0x6A0, countPlaces[arg1 - 2]);
+            SeasonLayout_GetPicturePosition(buf, FILE_season_schedule, countPlaces[arg1 - 2]);
             Pane_SetPos(((CalendarDayInfo *)arg0)->unk118, buf);
         }
     }

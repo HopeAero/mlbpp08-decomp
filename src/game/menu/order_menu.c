@@ -1,5 +1,6 @@
 /* Functions from 0x000F3028 to 0x000F672C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/menu/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -343,10 +344,10 @@ extern "C" void OrderMenu_Build(UnkF3BF8 *arg0) {
     extern void OrderMenu_SetTab(void *, s32);
     LineupMenu_Build(arg0);
     arg0->vfF4();
-    Screen_AddTitle(arg0, 0x33, backPicture_18AD0);
-    Screen_AddPictureGroup(arg0, 0x33, titlePicture, 9);
+    Screen_AddTitle(arg0, FILE_env_order, backPicture_18AD0);
+    Screen_AddPictureGroup(arg0, FILE_env_order, titlePicture, 9);
     if (OrderMenu_IsMinorsTabVisible((u8 *)OrderMenu_GetFlags(arg0)) != 0) {
-        Screen_AddPictureGroup(arg0, 0x33, secondTitle, 9);
+        Screen_AddPictureGroup(arg0, FILE_env_order, secondTitle, 9);
     }
     arg0->vfE4();
     arg0->vfE8();
@@ -367,7 +368,7 @@ void OrderMenu_BuildHelp(void *arg0) {
     Screen_AddHelpItem(arg0, 4);
     if (Match_IsLifeMode() == 0 && Input_GetControllerType(0) != 0) {
         if (Match_GetControlMode() == 1 || (Match_GetControlMode() == 0 && Match_GetMenuSide() == 0)) {
-            Screen_AddHelpLabel(arg0, 0xC, 0x33, 0x40028D64);
+            Screen_AddHelpLabel(arg0, 0xC, FILE_env_order, 0x40028D64);
         }
     }
 }
@@ -613,7 +614,8 @@ extern u8 lbl_1_bss_8248[];
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
-const s32 lbl_1_rodata_EBB0[8] = { 31, 1671, 3037, 1691, 1702, 51, 537, 0 };
+const s32 lbl_1_rodata_EBB0[8] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_order_common,
+    FILE_env_order_parts, FILE_env_order, FILE_env_arrange_teamflag, 0 };
 const TF52F4 order52F4 = { { 0, 1, 2 } };
 
 /* Builds the starting lineup board, majors and minors reserve panels, buttons, lock icons, and tab prompts. */
@@ -631,8 +633,8 @@ extern "C" void OrderMenu_BuildParts(void *arg0) {
     Math_ClearVec4(&a);
     VF52F4 b;
     Math_ClearVec4(&b);
-    Layout_LoadPoint(&a, 0x33, 0x4000011c);
-    Layout_LoadPoint(&b, 0x33, 0x40000120);
+    Layout_LoadPoint(&a, FILE_env_order, 0x4000011c);
+    Layout_LoadPoint(&b, FILE_env_order, 0x40000120);
     for (s32 i = 0; i < 2; i++) {
         ((void( *)(void *, void *))Screen_AttachNode)(me->team[i].back, (void *)Screen_GetLayer(self, 9));
         Pane_SetRoot(me->team[i].back, 0);
@@ -644,17 +646,17 @@ extern "C" void OrderMenu_BuildParts(void *arg0) {
         me->team[i].bar = p;
         me->layout[i] = SurfBuilder_Create(0x40);
     }
-    SurfBuilder_AddGroup(me->layout[0], 0x33, 0x40000f04);
-    SurfBuilder_AddGroup(me->layout[0], 0x33, 0x40000bec);
-    SurfBuilder_AddFromFile(me->layout[0], 0x33, layoutPart0);
-    SurfBuilder_AddGroup(me->layout[1], 0x33, 0x4000138c);
-    SurfBuilder_AddGroup(me->layout[1], 0x33, 0x40001074);
-    SurfBuilder_AddFromFile(me->layout[1], 0x33, layoutPart1);
+    SurfBuilder_AddGroup(me->layout[0], FILE_env_order, 0x40000f04);
+    SurfBuilder_AddGroup(me->layout[0], FILE_env_order, 0x40000bec);
+    SurfBuilder_AddFromFile(me->layout[0], FILE_env_order, layoutPart0);
+    SurfBuilder_AddGroup(me->layout[1], FILE_env_order, 0x4000138c);
+    SurfBuilder_AddGroup(me->layout[1], FILE_env_order, 0x40001074);
+    SurfBuilder_AddFromFile(me->layout[1], FILE_env_order, layoutPart1);
     for (i = 0; i < 2; i++) {
         me->tabLayout[i] = SurfBuilder_Create(0x40);
     }
-    SurfBuilder_AddGroup(me->tabLayout[0], 0x33, tabPart0);
-    SurfBuilder_AddGroup(me->tabLayout[1], 0x33, tabPart1);
+    SurfBuilder_AddGroup(me->tabLayout[0], FILE_env_order, tabPart0);
+    SurfBuilder_AddGroup(me->tabLayout[1], FILE_env_order, tabPart1);
     for (k = 0; k < 2; h[k] = (s32)SurfBuilder_Build(me->tabLayout[k], 1), k++) {
     }
     for (m = 0; m < 2; m++) {
@@ -675,7 +677,7 @@ extern "C" void OrderMenu_BuildParts(void *arg0) {
     }
     VF52F4 c;
     Math_ClearVec4(&c);
-    Layout_LoadPoint(&c, 0x33, 0x40000124);
+    Layout_LoadPoint(&c, FILE_env_order, 0x40000124);
     me->photo = LineupColumn_New((void *)Screen_GetLayer(self, 0xa), self, (s32)Match_IsDhUsed(), 0);
     Pane_SetRoot(me->photo, 0);
     Pane_SetPosXY(me->photo, c.x, c.y);
@@ -711,9 +713,9 @@ extern "C" void OrderMenu_BuildParts(void *arg0) {
     Math_ClearVec4(&v[0]);
     Math_ClearVec4(&v[1]);
     Math_ClearVec4(&v[2]);
-    Layout_LoadPoint(&v[0], 0x33, 0x400000e0);
-    Layout_LoadPoint(&v[1], 0x33, 0x400000e4);
-    Layout_LoadPoint(&v[2], 0x33, 0x400000e8);
+    Layout_LoadPoint(&v[0], FILE_env_order, 0x400000e0);
+    Layout_LoadPoint(&v[1], FILE_env_order, 0x400000e4);
+    Layout_LoadPoint(&v[2], FILE_env_order, 0x400000e8);
     TF52F4 tbl = order52F4;
     for (m = 0; m < 3; m++) {
         ((void( *)(void *, void *))Screen_AttachNode)(&me->mark[m], (void *)Screen_GetLayer(self, 0xc));
@@ -745,15 +747,15 @@ extern "C" void OrderMenu_BuildParts(void *arg0) {
         VF52F4 l;
         Math_ClearVec4(&l);
         if (Input_IsWiiRemote(0) == 1) {
-            Layout_LoadPoint(&g, 0x33, 0x40000104);
-            Layout_LoadPoint(&q, 0x33, 0x40000108);
-            Layout_LoadPoint(&k, 0x33, 0x400000f4);
-            Layout_LoadPoint(&l, 0x33, 0x400000f8);
+            Layout_LoadPoint(&g, FILE_env_order, 0x40000104);
+            Layout_LoadPoint(&q, FILE_env_order, 0x40000108);
+            Layout_LoadPoint(&k, FILE_env_order, 0x400000f4);
+            Layout_LoadPoint(&l, FILE_env_order, 0x400000f8);
         } else {
-            Layout_LoadPoint(&g, 0x33, 0x400000fc);
-            Layout_LoadPoint(&q, 0x33, 0x40000100);
-            Layout_LoadPoint(&k, 0x33, 0x400000ec);
-            Layout_LoadPoint(&l, 0x33, 0x400000f0);
+            Layout_LoadPoint(&g, FILE_env_order, 0x400000fc);
+            Layout_LoadPoint(&q, FILE_env_order, 0x40000100);
+            Layout_LoadPoint(&k, FILE_env_order, 0x400000ec);
+            Layout_LoadPoint(&l, FILE_env_order, 0x400000f0);
         }
         ((void( *)(void *, void *))Screen_AttachNode)(&me->page[0], (void *)Screen_GetLayer(self, 9));
         Pane_SetRoot(&me->page[0], 0);
@@ -871,9 +873,9 @@ extern "C" void OrderMenu_FillLists(void *arg0) {
     Math_ClearVec4(a.v);
     Math_ClearVec4(b.v);
     Math_ClearVec4(c.v);
-    Layout_LoadPoint(a.v, 0x33, 0x40000110);
-    Layout_LoadPoint(b.v, 0x33, 0x40000114);
-    Layout_LoadPoint(c.v, 0x33, 0x40000118);
+    Layout_LoadPoint(a.v, FILE_env_order, 0x40000110);
+    Layout_LoadPoint(b.v, FILE_env_order, 0x40000114);
+    Layout_LoadPoint(c.v, FILE_env_order, 0x40000118);
     d = c.v[1] - a.v[1];
     s32 n = Match_CountTeamBench((u8 *)team) & 0xFF;
     s32 n2 = Match_CountTeamRelievers((u8 *)team) & 0xFF;

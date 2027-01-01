@@ -4,12 +4,16 @@
     python tools/disc_files.py PROJECT.BIN                     # id, size and name of every file
     python tools/disc_files.py PROJECT.BIN OUT                 # takes all of them out to the folder OUT
     python tools/disc_files.py PROJECT.BIN OUT 0xB82 model     # only these: an id, or a piece of the name
+    python tools/disc_files.py PROJECT.BIN --header            # writes include/engine/file/files.h again
 """
+import re
 import struct
 import sys
+from collections import Counter
 from pathlib import Path
 
 SECTOR = 0x800
+HEADER = Path(__file__).resolve().parent.parent / "include/engine/file/files.h"
 
 
 def read_table(f):
@@ -35,12 +39,43 @@ def read_table(f):
     return files
 
 
+def constants(files):
+    """{id: name for the code}: without the extension, except when two files would have the same name"""
+    def clean(name):
+        return "FILE_" + re.sub(r"\W", "_", name, flags=re.ASCII)
+
+    names = {i: Path(x[0]).name for i, x in files.items()}
+    short = {i: clean(Path(name).stem) for i, name in names.items()}
+    uses = Counter(short.values())
+    result = {i: short[i] if uses[short[i]] == 1 else clean(name) for i, name in names.items()}
+    if len(set(result.values())) != len(result):
+        sys.exit("two files have the same name")
+    return result
+
+
+def write_header(files):
+    lines = [
+        "/* The files of the disc, by the number the code uses to ask for them (FileLoader_Request, FileData_GetAddress).",
+        "   The names are the ones of the table of project.bin. Written by tools/disc_files.py --header. */",
+        "#ifndef ENGINE_FILE_FILES_H",
+        "#define ENGINE_FILE_FILES_H",
+        "",
+    ]
+    lines += [f"#define {name} 0x{i:X}" for i, name in constants(files).items()]
+    lines += ["", "#endif", ""]
+    HEADER.write_bytes("\n".join(lines).encode("ascii"))
+    print(f"{len(files)} files in {HEADER.name}")
+
+
 def main():
     args = sys.argv[1:]
     if not args or args[0].startswith("-"):
         sys.exit(__doc__)
     with open(args[0], "rb") as f:
         files = read_table(f)
+        if args[1:] == ["--header"]:
+            write_header(files)
+            return
         wanted = args[2:]
         if wanted:
             ids = {int(w, 0) for w in wanted if w[0].isdigit()}

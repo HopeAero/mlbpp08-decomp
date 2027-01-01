@@ -1,5 +1,6 @@
 /* Functions from 0x004457B0 to 0x0044E74C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -127,7 +128,8 @@ __declspec(section ".rodata") static Digits_446370 lbl_1_rodata_2AEAC = { { 203,
 __declspec(section ".rodata") static Digits_446370 lbl_1_rodata_2AEC4 = { { 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 0xFFFF } };
 __declspec(section ".rodata") static Sign_446370 lbl_1_rodata_2AEDC = { { 27, 0xFFFF } };
 /* files this menu keeps loaded */
-const s32 menuFiles_446370[8] = { 0xF2B, 0xF90, 0xF8F, 0xF91, 0x104A, 0x10B7, 0xF9A, 0 };
+const s32 menuFiles_446370[8] = { FILE_mylife_shop, FILE_mylife_item, FILE_mylife_car, FILE_mylife_house,
+    FILE_mylife_common_number, FILE_mylife_common_text_frame, FILE_mylife_pawa_code, 0 };
 /* texture numbers of the menu's parts inside its main file */
 u32 menuTexture_446370 = 0x400014E0;
 static u32 tabOffA_446370 = 0x40002778;
@@ -890,7 +892,7 @@ void LifeShop_Build(void *self) {
     Vec4_4474F4 rightKey;
     Vec4_4474F4 leftArrow;
     Vec4_4474F4 rightArrow;
-    Screen_AddTitle(self, 0xF2B, menuTexture_446370);
+    Screen_AddTitle(self, FILE_mylife_shop, menuTexture_446370);
     LifeShop_BuildTextBox(self);
     LifeShop_BuildTabs(self);
     ListCursor_InitLine((u8 *)self + 0x2BD4, 4, 1, 0);
@@ -909,8 +911,8 @@ void LifeShop_Build(void *self) {
     Pane_SetRoot((u8 *)self + 0x2D20, 0);
     Math_ClearVec4(barTop);
     Math_ClearVec4(barEnd);
-    Layout_LoadPoint(barTop, 0xF2B, 0x4000023C);
-    Layout_LoadPoint(barEnd, 0xF2B, 0x40000240);
+    Layout_LoadPoint(barTop, FILE_mylife_shop, 0x4000023C);
+    Layout_LoadPoint(barEnd, FILE_mylife_shop, 0x40000240);
     ((LifeShop *)self)->scrollBar = ScrollBar_Add(self, (void *)Screen_GetLayer(self, 11), (u32)(LifeShopItemList_GetSize((u8 *)self + 0x3AC4) + 1) / 7 + 1, 4, 3, barEnd[1] - barTop[1], 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(((LifeShop *)self)->scrollBar), 0);
     ScrollBar_SetPos(((LifeShop *)self)->scrollBar, barTop[0], barTop[1]);
@@ -919,18 +921,18 @@ void LifeShop_Build(void *self) {
     Math_ClearVec4(leftArrow);
     Math_ClearVec4(rightArrow);
     if (Input_IsWiiRemote(0) == 1) {
-        Layout_LoadPoint(leftKey, 0xF2B, 0x40000234);
-        Layout_LoadPoint(rightKey, 0xF2B, 0x40000238);
-        Layout_LoadPoint(leftArrow, 0xF2B, 0x4000022C);
-        Layout_LoadPoint(rightArrow, 0xF2B, 0x40000230);
+        Layout_LoadPoint(leftKey, FILE_mylife_shop, 0x40000234);
+        Layout_LoadPoint(rightKey, FILE_mylife_shop, 0x40000238);
+        Layout_LoadPoint(leftArrow, FILE_mylife_shop, 0x4000022C);
+        Layout_LoadPoint(rightArrow, FILE_mylife_shop, 0x40000230);
     } else {
-        Layout_LoadPoint(leftKey, 0xF2B, 0x40000224);
-        Layout_LoadPoint(rightKey, 0xF2B, 0x40000228);
-        Layout_LoadPoint(leftArrow, 0xF2B, 0x4000021C);
-        Layout_LoadPoint(rightArrow, 0xF2B, 0x40000220);
+        Layout_LoadPoint(leftKey, FILE_mylife_shop, 0x40000224);
+        Layout_LoadPoint(rightKey, FILE_mylife_shop, 0x40000228);
+        Layout_LoadPoint(leftArrow, FILE_mylife_shop, 0x4000021C);
+        Layout_LoadPoint(rightArrow, FILE_mylife_shop, 0x40000220);
     }
-    Screen_AddPictureAt(self, 0xF2B, Input_GetButtonPicture(4, 0), 11, leftKey[0], leftKey[1]);
-    Screen_AddPictureAt(self, 0xF2B, Input_GetButtonPicture(5, 0), 11, rightKey[0], rightKey[1]);
+    Screen_AddPictureAt(self, FILE_mylife_shop, Input_GetButtonPicture(4, 0), 11, leftKey[0], leftKey[1]);
+    Screen_AddPictureAt(self, FILE_mylife_shop, Input_GetButtonPicture(5, 0), 11, rightKey[0], rightKey[1]);
     ((LifeShop *)self)->buttonIcon2BC0 = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 11), 0);
     ((LifeShop *)self)->buttonIcon2BC4 = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 11), 1);
     Pane_SetRoot(((LifeShop *)self)->buttonIcon2BC0, 0);
@@ -941,7 +943,7 @@ void LifeShop_Build(void *self) {
     Pane_SetRoot(((LifeShop *)self)->cursorFrame, 0);
     show_4474F4(((LifeShop *)self)->cursorFrame, 0);
     LifeMoneyBoxHolder_Set((u8 *)self + 0x3AC0, LifeMoneyBox_New((void *)Screen_GetLayer(self, 12)));
-    LifeMoneyBox_SetPictures(LifeMoneyBoxHolder_Get((u8 *)self + 0x3AC0), 0xF2B, pointTextures_446370, pointPlaces_446370);
+    LifeMoneyBox_SetPictures(LifeMoneyBoxHolder_Get((u8 *)self + 0x3AC0), FILE_mylife_shop, pointTextures_446370, pointPlaces_446370);
     ((LifeShop *)self)->yesNoWindow = YesNoWindow_Add((void *)Screen_GetLayer(self, 13), 1, 5, 0, 0);
     YesNoWindow_SetText(((LifeShop *)self)->yesNoWindow, Profile_GetText(1), 1, 1, 25);
     ((LifeShop *)self)->messageWindow = MessageWindow_New((void *)Screen_GetLayer(self, 13), 1, 5);
@@ -960,7 +962,7 @@ s32 LifeShopItemList_GetSize(void *arg0) { return LifeShopItemList_GetCount(arg0
 void LifeShop_BuildTextBox(u8 *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0xF2B, 0x40000244);
+    Layout_LoadPoint(pos, FILE_mylife_shop, 0x40000244);
     ((LifeShop *)arg0)->lifeTextFrame = LifeTextFrame_New((void *)Screen_GetLayer(arg0, 4), 0, 0x100, 0x40);
     Pane_SetRoot(((LifeShop *)arg0)->lifeTextFrame, 0);
     Pane_SetPosXY(((LifeShop *)arg0)->lifeTextFrame, pos[0], pos[1]);
@@ -1005,7 +1007,7 @@ void LifeShop_BuildTabs(u8 *self) {
     tabs[3].normal = tabOffD_446370;
     for (i = 0; i < 4; i++) {
         sprites[i].selectedTex = SurfBuilder_Create(0x40);
-        SurfBuilder_AddFromFile(sprites[i].selectedTex, 0xF2B, tabs[i].selected);
+        SurfBuilder_AddFromFile(sprites[i].selectedTex, FILE_mylife_shop, tabs[i].selected);
         Screen_AttachNode(sprites[i].selected, (void *)Screen_GetLayer(self, 11));
         Pane_SetRoot(sprites[i].selected, 0);
         Picture_SetData(sprites[i].selected, SurfBuilder_Build(sprites[i].selectedTex, 1));
@@ -1013,13 +1015,13 @@ void LifeShop_BuildTabs(u8 *self) {
     for (i = 0; i < 4; i++) {
         Tab_447A24 *tab = &tabs[i];
         sprites[i].frameTex = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(sprites[i].frameTex, 0xF2B, tab->tex.frame);
-        SurfBuilder_AddFromFile(sprites[i].frameTex, 0xF2B, tab->normal);
+        SurfBuilder_AddGroup(sprites[i].frameTex, FILE_mylife_shop, tab->tex.frame);
+        SurfBuilder_AddFromFile(sprites[i].frameTex, FILE_mylife_shop, tab->normal);
         Screen_AttachNode(sprites[i].frame, (void *)Screen_GetLayer(self, 11));
         Pane_SetRoot(sprites[i].frame, 0);
         Picture_SetData(sprites[i].frame, SurfBuilder_Build(sprites[i].frameTex, 1));
         sprites[i].nameTex = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(sprites[i].nameTex, 0xF2B, tab->tex.name);
+        SurfBuilder_AddGroup(sprites[i].nameTex, FILE_mylife_shop, tab->tex.name);
         Screen_AttachNode(sprites[i].name, (void *)Screen_GetLayer(self, 11));
         Pane_SetRoot(sprites[i].name, 0);
         Picture_SetData(sprites[i].name, SurfBuilder_Build(sprites[i].nameTex, 1));
@@ -1033,7 +1035,7 @@ void LifeShop_Open(void *arg0) {
     s32 v;
     ListCursor_SetIndex((u8 *)arg0 + 0x2BD4, 0);
     v = Life_GetMoney() * 100;
-    LifeMoneyBox_SetValue(LifeMoneyBoxHolder_Get((u8 *)arg0 + 0x3AC0), v, 0xF2B, pointTextures_446370, pointPlaces_446370, 0);
+    LifeMoneyBox_SetValue(LifeMoneyBoxHolder_Get((u8 *)arg0 + 0x3AC0), v, FILE_mylife_shop, pointTextures_446370, pointPlaces_446370, 0);
     LifeShop_RefreshTab(arg0);
 }
 
@@ -1087,7 +1089,8 @@ void LifeShop_RefreshTab(void *arg0) {
 /* Sets the player's money and writes it rolling. */
 void LifeShop_SetMoney(void *arg0, s32 arg1) {
     Life_SetMoney(arg1);
-    LifeMoneyBox_SetValue(LifeMoneyBoxHolder_Get((char *)arg0 + 0x3AC0), arg1 * 100, 0xF2B, pointTextures_446370, pointPlaces_446370, 1);
+    LifeMoneyBox_SetValue(LifeMoneyBoxHolder_Get((char *)arg0 + 0x3AC0), arg1 * 100, FILE_mylife_shop,
+        pointTextures_446370, pointPlaces_446370, 1);
 }
 
 /* Gives or takes money and writes the new amount rolling. */
@@ -1095,7 +1098,7 @@ void LifeShop_AddMoney(void *arg0, s32 arg1) {
     s32 v;
     Life_AddMoney(arg1);
     v = Life_GetMoney() * 100;
-    LifeMoneyBox_SetValue(LifeMoneyBoxHolder_Get((char *)arg0 + 0x3AC0), v, 0xF2B, pointTextures_446370, pointPlaces_446370, 1);
+    LifeMoneyBox_SetValue(LifeMoneyBoxHolder_Get((char *)arg0 + 0x3AC0), v, FILE_mylife_shop, pointTextures_446370, pointPlaces_446370, 1);
 }
 #define IT447EBC (self + 0x3BE4)
 /* Puts one icon per article in the shop of MLB Life, seven per row. */
@@ -1116,22 +1119,22 @@ int LifeShop_BuildItems(u8 *self) {
     s32 i;
     ((LifeShop *)self)->surfBuilder3F40 = SurfBuilder_Create(0x40);
     ((LifeShop *)self)->surfBuilder4050 = SurfBuilder_Create(0x40);
-    a = ((s16 *(*)(s32, s32))Layout_GetPlace)(0xF2B, 0x4000016C);
-    b = ((s16 *(*)(s32, s32))Layout_GetPlace)(0xF2B, 0x40000170);
-    c = ((s16 *(*)(s32, s32))Layout_GetPlace)(0xF2B, 0x40000174);
+    a = ((s16 *(*)(s32, s32))Layout_GetPlace)(FILE_mylife_shop, 0x4000016C);
+    b = ((s16 *(*)(s32, s32))Layout_GetPlace)(FILE_mylife_shop, 0x40000170);
+    c = ((s16 *(*)(s32, s32))Layout_GetPlace)(FILE_mylife_shop, 0x40000174);
     ((LifeShop *)self)->unk41CC = b[0] - a[0];
     ((LifeShop *)self)->unk41CE = c[1] - a[1];
     {
         s16 *d;
         s16 *e;
         s16 *f;
-        d = ((s16 *(*)(s32, s32))Layout_GetPlace)(0xF2B, 0x40000178);
-        e = ((s16 *(*)(s32, s32))Layout_GetPlace)(0xF2B, 0x4000017C);
-        f = ((s16 *(*)(s32, s32))Layout_GetPlace)(0xF2B, 0x40000180);
+        d = ((s16 *(*)(s32, s32))Layout_GetPlace)(FILE_mylife_shop, 0x40000178);
+        e = ((s16 *(*)(s32, s32))Layout_GetPlace)(FILE_mylife_shop, 0x4000017C);
+        f = ((s16 *(*)(s32, s32))Layout_GetPlace)(FILE_mylife_shop, 0x40000180);
         ((LifeShop *)self)->unk41D0 = e[0] - d[0];
         ((LifeShop *)self)->unk41D2 = f[1] - d[1];
     }
-    ((void (*)(s32, s32))Layout_GetPlace)(0xF90, 0x40000084);
+    ((void (*)(s32, s32))Layout_GetPlace)(FILE_mylife_item, 0x40000084);
     ((void (*)(void *, void *))LifeShopItemList_Begin)(first, self + 0x3AC4);
     ((void (*)(void *, void *))LifeShopItemIter_Copy)(IT447EBC, first);
     for (i = 0; ((void (*)(void *, void *))LifeShopItemList_End)(last, self + 0x3AC4), ((s32 (*)(void *, void *))LifeShopItemIter_NotEqual)(IT447EBC, last);
@@ -1488,14 +1491,14 @@ int LifeShop_RefreshItems(u8 *self) {
     ListCursor_SetIndex(self + 0x4160, 0);
     ((void (*)(void *, void *))LifeShopItemList_Begin)(&it, self + 0x3AC4);
     ((void (*)(void *, void *))LifeShopItemIter_Copy)(self + 0x3BE4, &it);
-    p = ((struct P448B6C *(*)(s32, s32))Layout_GetPlace)(0xF2B, 0x4000016C);
+    p = ((struct P448B6C *(*)(s32, s32))Layout_GetPlace)(FILE_mylife_shop, 0x4000016C);
     ((LifeShop *)self)->unk2BA0 = p->x;
     ((LifeShop *)self)->unk2BA4 = p->y;
-    p = ((struct P448B6C *(*)(s32, s32))Layout_GetPlace)(0xF2B, 0x40000170);
+    p = ((struct P448B6C *(*)(s32, s32))Layout_GetPlace)(FILE_mylife_shop, 0x40000170);
     ((LifeShop *)self)->unk2BB0 = (f32)p->x - ((LifeShop *)self)->unk2BA0;
-    p = ((struct P448B6C *(*)(s32, s32))Layout_GetPlace)(0xF2B, 0x40000174);
+    p = ((struct P448B6C *(*)(s32, s32))Layout_GetPlace)(FILE_mylife_shop, 0x40000174);
     ((LifeShop *)self)->unk2BB2 = (f32)p->y - ((LifeShop *)self)->unk2BA4;
-    ((void (*)(void *, s32, s32, s32))CursorFrame_FitPictureFromFile)(((LifeShop *)self)->cursorFrame, 0xF90,
+    ((void (*)(void *, s32, s32, s32))CursorFrame_FitPictureFromFile)(((LifeShop *)self)->cursorFrame, FILE_mylife_item,
         ((s32 (*)(s32))LifeItem_GetPicture)(*(s32 *)LifeShopItemIter_Get(self + 0x3BE4)), 1);
     v10_448B6C(((LifeShop *)self)->cursorFrame, 1);
     LifeShop_PlaceItemCursor(self);
@@ -1631,9 +1634,9 @@ void LifeShop_BuildCars(u8 *self) {
     I4492D0 it;
     I4492D0 end;
     ((LifeShop *)self)->surfBuilder4420 = SurfBuilder_Create(0x40);
-    P4492D0 *a = ((P4492D0 *(*)(s32, s32))Layout_GetPlace)(0xF2B, 0x40000184);
-    P4492D0 *b = ((P4492D0 *(*)(s32, s32))Layout_GetPlace)(0xF2B, 0x40000188);
-    P4492D0 *c = ((P4492D0 *(*)(s32, s32))Layout_GetPlace)(0xF2B, 0x4000018C);
+    P4492D0 *a = ((P4492D0 *(*)(s32, s32))Layout_GetPlace)(FILE_mylife_shop, 0x40000184);
+    P4492D0 *b = ((P4492D0 *(*)(s32, s32))Layout_GetPlace)(FILE_mylife_shop, 0x40000188);
+    P4492D0 *c = ((P4492D0 *(*)(s32, s32))Layout_GetPlace)(FILE_mylife_shop, 0x4000018C);
     ((LifeShop *)self)->unk4490 = b->x - a->x;
     ((LifeShop *)self)->unk4492 = c->y - a->y;
     ((void (*)(void *, void *))LifeShopCarList_Begin)(&it, self + 0x41E8);
@@ -1643,7 +1646,7 @@ void LifeShop_BuildCars(u8 *self) {
         s16 y = a->y + ((LifeShop *)self)->unk4492 * ((u8)i / 5);
         for (u32 j = 0; j < 4; j++) {
             s32 *p = (s32 *)LifeShopCarIter_Get(self + 0x4308);
-            SurfBuilder_AddFromFileAt(((LifeShop *)self)->surfBuilder4420, 0xF8F,
+            SurfBuilder_AddFromFileAt(((LifeShop *)self)->surfBuilder4420, FILE_mylife_car,
                 LifeCar_GetPicture(*p, (u8)j), x, (s16)(y + ((LifeShop *)self)->unk4492 * (u8)j));
         }
         LifeShopCarIter_Next((s32 *)(self + 0x4308));
@@ -1853,14 +1856,15 @@ int LifeShop_RefreshCars(u8 *self) {
     ((LifeShop *)self)->unk4310 = 0;
     ((void (*)(void *, f32))Pane_SetY)(self + 0x2D20, 0.0f);
     ListCursor_SetIndex(self + 0x4424, 0);
-    p = ((struct P449A50 *(*)(s32, s32))Layout_GetPlace)(0xF2B, 0x40000184);
+    p = ((struct P449A50 *(*)(s32, s32))Layout_GetPlace)(FILE_mylife_shop, 0x40000184);
     ((LifeShop *)self)->unk2BA0 = p->x;
     ((LifeShop *)self)->unk2BA4 = p->y;
-    p = ((struct P449A50 *(*)(s32, s32))Layout_GetPlace)(0xF2B, 0x40000188);
+    p = ((struct P449A50 *(*)(s32, s32))Layout_GetPlace)(FILE_mylife_shop, 0x40000188);
     ((LifeShop *)self)->unk2BB0 = (f32)p->x - ((LifeShop *)self)->unk2BA0;
-    p = ((struct P449A50 *(*)(s32, s32))Layout_GetPlace)(0xF2B, 0x4000018C);
+    p = ((struct P449A50 *(*)(s32, s32))Layout_GetPlace)(FILE_mylife_shop, 0x4000018C);
     ((LifeShop *)self)->unk2BB2 = (f32)p->y - ((LifeShop *)self)->unk2BA4;
-    ((void (*)(void *, s32, s32, s32))CursorFrame_FitPictureFromFile)(((LifeShop *)self)->cursorFrame, 0xF8F, LifeCar_GetPicture(1, 0), 1);
+    ((void (*)(void *, s32, s32, s32))CursorFrame_FitPictureFromFile)(((LifeShop *)self)->cursorFrame, FILE_mylife_car,
+        LifeCar_GetPicture(1, 0), 1);
     v10_449A50(((LifeShop *)self)->cursorFrame, 1);
     LifeShop_PlaceCarCursor(self);
 }
@@ -2295,7 +2299,7 @@ typedef struct {
     u8 upper;                       /* 0x463A */
     s16 cellX, cellY;               /* 0x463C */
 } Menu_44ACD4;
-#define PLACE_44ACD4(n) ((Place_44ACD4 *(*)(s32, s32))Layout_GetPlace)(0xF2B, n)
+#define PLACE_44ACD4(n) ((Place_44ACD4 *(*)(s32, s32))Layout_GetPlace)(FILE_mylife_shop, n)
 extern void *LifeHouse_GetPicture(s32);
 extern u32 LifeHouse_GetPrice(s32);
 extern u32 LifeHouse_GetResale(s32);
@@ -2340,7 +2344,7 @@ void LifeShop_DrawHousePage(void *arg0) {
         for (i = 0; i < 6; i++) {
             x = corner->x + self->cellX * ((u8)i / 2);
             y = corner->y + self->cellY * ((u8)i % 2);
-            SurfBuilder_AddFromFileAt(self->board, 0xF91, (s32)LifeHouse_GetPicture((u8)i), x, y);
+            SurfBuilder_AddFromFileAt(self->board, FILE_mylife_house, (s32)LifeHouse_GetPicture((u8)i), x, y);
             Life_GetHouse();
         }
         ((void (*)(void *, void *))Screen_AttachNode)(self->picture, self->sprite);
@@ -2357,7 +2361,7 @@ void LifeShop_DrawHousePage(void *arg0) {
         self->stepX = (f32)p->x - self->originX;
         p = PLACE_44ACD4(0x40000198);
         self->stepY = (f32)p->y - self->originY;
-        ((void (*)(void *, s32, s32, s32))CursorFrame_FitPictureFromFile)(self->mark, 0xF91, (s32)LifeHouse_GetPicture(0), 1);
+        ((void (*)(void *, s32, s32, s32))CursorFrame_FitPictureFromFile)(self->mark, FILE_mylife_house, (s32)LifeHouse_GetPicture(0), 1);
         show_44ACD4(self->mark, 1);
         show_44ACD4(self->arrows[0], 0);
         show_44ACD4(self->arrows[1], 0);
@@ -2373,26 +2377,26 @@ void LifeShop_DrawHousePage(void *arg0) {
         p = PLACE_44ACD4(0x400001C4);
         x = p->x;
         y = p->y;
-        SurfBuilder_AddFromFileAt(self->board, 0xF91, (s32)LifeHouse_GetPicture(self->kind), x, y);
+        SurfBuilder_AddFromFileAt(self->board, FILE_mylife_house, (s32)LifeHouse_GetPicture(self->kind), x, y);
         p = PLACE_44ACD4(0x4000019C);
         x = p->x;
         y = p->y;
-        SurfBuilder_AddFromFileAt(self->board, 0xF2B, typeTextures_446370[2], x, y);
+        SurfBuilder_AddFromFileAt(self->board, FILE_mylife_shop, typeTextures_446370[2], x, y);
         if (litFirst != 0) {
-            SurfBuilder_AddFromFileAt(self->board, 0xF2B, typeTextures_446370[0], x, y);
+            SurfBuilder_AddFromFileAt(self->board, FILE_mylife_shop, typeTextures_446370[0], x, y);
         }
         p = PLACE_44ACD4(0x400001A0);
         x = p->x;
         y = p->y;
-        SurfBuilder_AddFromFileAt(self->board, 0xF2B, typeTextures_446370[1], x, y);
+        SurfBuilder_AddFromFileAt(self->board, FILE_mylife_shop, typeTextures_446370[1], x, y);
         if (litSecond != 0) {
-            SurfBuilder_AddFromFileAt(self->board, 0xF2B, typeTextures_446370[0], x, y);
+            SurfBuilder_AddFromFileAt(self->board, FILE_mylife_shop, typeTextures_446370[0], x, y);
         }
         p = PLACE_44ACD4(0x400001A4);
         x = p->x;
         y = p->y;
-        SurfBuilder_AddFromFileAt(self->board, 0xF2B, itemTextures_446370[2], x, y);
-        SurfBuilder_AddFromFile(self->board, 0xF2B, 0x400028C8);
+        SurfBuilder_AddFromFileAt(self->board, FILE_mylife_shop, itemTextures_446370[2], x, y);
+        SurfBuilder_AddFromFile(self->board, FILE_mylife_shop, 0x400028C8);
         p = PLACE_44ACD4(0x400001B4);
         x = p->x;
         y = p->y;
@@ -2415,8 +2419,8 @@ void LifeShop_DrawHousePage(void *arg0) {
             p = PLACE_44ACD4(0x400001A8);
             x = p->x;
             y = p->y;
-            SurfBuilder_AddFromFileAt(self->board, 0xF2B, itemTextures_446370[0], x, y);
-            SurfBuilder_AddFromFile(self->board, 0xF2B, 0x40002910);
+            SurfBuilder_AddFromFileAt(self->board, FILE_mylife_shop, itemTextures_446370[0], x, y);
+            SurfBuilder_AddFromFile(self->board, FILE_mylife_shop, 0x40002910);
             p = PLACE_44ACD4(0x400001B8);
             x = p->x;
             y = p->y;
@@ -2432,8 +2436,8 @@ void LifeShop_DrawHousePage(void *arg0) {
             p = PLACE_44ACD4(0x400001AC);
             x = p->x;
             y = p->y;
-            SurfBuilder_AddFromFileAt(self->board, 0xF2B, itemTextures_446370[3], x, y);
-            SurfBuilder_AddFromFile(self->board, 0xF2B, 0x40002958);
+            SurfBuilder_AddFromFileAt(self->board, FILE_mylife_shop, itemTextures_446370[3], x, y);
+            SurfBuilder_AddFromFile(self->board, FILE_mylife_shop, 0x40002958);
             p = PLACE_44ACD4(0x400001BC);
             x = p->x;
             y = p->y;
@@ -2445,7 +2449,7 @@ void LifeShop_DrawHousePage(void *arg0) {
             Pane_AddX(self->texts[2], -Label_GetWidth(self->texts[2]));
             show_44ACD4(self->texts[2], 1);
         }
-        SurfBuilder_AddFromFile(self->board, 0xF2B, itemTextures_446370[1]);
+        SurfBuilder_AddFromFile(self->board, FILE_mylife_shop, itemTextures_446370[1]);
         ((void (*)(void *, void *))Screen_AttachNode)(self->picture, (void *)Screen_GetLayer(self, 11));
         Pane_SetRoot(self->picture, 0);
         Picture_SetData(self->picture, SurfBuilder_Build(self->board, 1));
@@ -2463,7 +2467,7 @@ void LifeShop_DrawHousePage(void *arg0) {
         self->stepX = (f32)p->x - self->originX;
         p = PLACE_44ACD4(0x400001A0);
         self->stepY = (f32)p->y - self->originY;
-        ((void (*)(void *, s32, s32, s32))CursorFrame_FitPictureFromFile)(self->mark, 0xF2B, 0x400029CC, 1);
+        ((void (*)(void *, s32, s32, s32))CursorFrame_FitPictureFromFile)(self->mark, FILE_mylife_shop, 0x400029CC, 1);
         show_44ACD4(self->mark, 1);
         corner = PLACE_44ACD4(0x400001C8);
         right = PLACE_44ACD4(0x400001CC);
@@ -2480,23 +2484,23 @@ void LifeShop_DrawHousePage(void *arg0) {
     case 2:
         litFirst = Life_CanAffordHouse(self->kind, 1);
         SurfBuilder_Clear(self->board);
-        SurfBuilder_AddFromFile(self->board, 0xF2B, 0x400028C8);
-        SurfBuilder_AddFromFile(self->board, 0xF2B, 0x40002910);
+        SurfBuilder_AddFromFile(self->board, FILE_mylife_shop, 0x400028C8);
+        SurfBuilder_AddFromFile(self->board, FILE_mylife_shop, 0x40002910);
         p = PLACE_44ACD4(0x400001C4);
         x = p->x;
         y = p->y;
-        SurfBuilder_AddFromFileAt(self->board, 0xF91, (s32)LifeHouse_GetPicture(self->kind), x, y);
+        SurfBuilder_AddFromFileAt(self->board, FILE_mylife_house, (s32)LifeHouse_GetPicture(self->kind), x, y);
         p = PLACE_44ACD4(0x4000019C);
         x = p->x;
         y = p->y;
-        SurfBuilder_AddFromFileAt(self->board, 0xF2B, typeTextures_446370[3], x, y);
+        SurfBuilder_AddFromFileAt(self->board, FILE_mylife_shop, typeTextures_446370[3], x, y);
         if (litFirst != 0) {
-            SurfBuilder_AddFromFileAt(self->board, 0xF2B, typeTextures_446370[0], x, y);
+            SurfBuilder_AddFromFileAt(self->board, FILE_mylife_shop, typeTextures_446370[0], x, y);
         }
         p = PLACE_44ACD4(0x400001A4);
         x = p->x;
         y = p->y;
-        SurfBuilder_AddFromFileAt(self->board, 0xF2B, itemTextures_446370[6], x, y);
+        SurfBuilder_AddFromFileAt(self->board, FILE_mylife_shop, itemTextures_446370[6], x, y);
         p = PLACE_44ACD4(0x400001B4);
         x = p->x;
         y = p->y;
@@ -2518,7 +2522,7 @@ void LifeShop_DrawHousePage(void *arg0) {
         p = PLACE_44ACD4(0x400001A8);
         x = p->x;
         y = p->y;
-        SurfBuilder_AddFromFileAt(self->board, 0xF2B, itemTextures_446370[5], x, y);
+        SurfBuilder_AddFromFileAt(self->board, FILE_mylife_shop, itemTextures_446370[5], x, y);
         p = PLACE_44ACD4(0x400001B8);
         x = p->x;
         y = p->y;
@@ -2528,7 +2532,7 @@ void LifeShop_DrawHousePage(void *arg0) {
         write_44ACD4(self->texts[1], LifeShop_FormatDollars(self, price2));
         Pane_AddX(self->texts[1], -Label_GetWidth(self->texts[1]));
         show_44ACD4(self->texts[1], 1);
-        SurfBuilder_AddFromFile(self->board, 0xF2B, itemTextures_446370[1]);
+        SurfBuilder_AddFromFile(self->board, FILE_mylife_shop, itemTextures_446370[1]);
         ((void (*)(void *, void *))Screen_AttachNode)(self->picture, (void *)Screen_GetLayer(self, 11));
         Pane_SetRoot(self->picture, 0);
         Picture_SetData(self->picture, SurfBuilder_Build(self->board, 1));
@@ -2540,7 +2544,7 @@ void LifeShop_DrawHousePage(void *arg0) {
         self->originY = p->y;
         self->stepX = 0;
         self->stepY = 0;
-        ((void (*)(void *, s32, s32, s32))CursorFrame_FitPictureFromFile)(self->mark, 0xF2B, 0x40002A5C, 1);
+        ((void (*)(void *, s32, s32, s32))CursorFrame_FitPictureFromFile)(self->mark, FILE_mylife_shop, 0x40002A5C, 1);
         show_44ACD4(self->mark, 1);
         show_44ACD4(self->arrows[0], 1);
         show_44ACD4(self->arrows[1], 1);
@@ -2557,23 +2561,23 @@ void LifeShop_DrawHousePage(void *arg0) {
     case 3:
         litFirst = Life_CanPayOffHouse();
         SurfBuilder_Clear(self->board);
-        SurfBuilder_AddFromFile(self->board, 0xF2B, 0x400028C8);
-        SurfBuilder_AddFromFile(self->board, 0xF2B, 0x40002910);
+        SurfBuilder_AddFromFile(self->board, FILE_mylife_shop, 0x400028C8);
+        SurfBuilder_AddFromFile(self->board, FILE_mylife_shop, 0x40002910);
         p = PLACE_44ACD4(0x400001C4);
         x = p->x;
         y = p->y;
-        SurfBuilder_AddFromFileAt(self->board, 0xF91, (s32)LifeHouse_GetPicture(self->kind), x, y);
+        SurfBuilder_AddFromFileAt(self->board, FILE_mylife_house, (s32)LifeHouse_GetPicture(self->kind), x, y);
         p = PLACE_44ACD4(0x4000019C);
         x = p->x;
         y = p->y;
-        SurfBuilder_AddFromFileAt(self->board, 0xF2B, typeTextures_446370[4], x, y);
+        SurfBuilder_AddFromFileAt(self->board, FILE_mylife_shop, typeTextures_446370[4], x, y);
         if (litFirst == 0) {
-            SurfBuilder_AddFromFileAt(self->board, 0xF2B, typeTextures_446370[0], x, y);
+            SurfBuilder_AddFromFileAt(self->board, FILE_mylife_shop, typeTextures_446370[0], x, y);
         }
         p = PLACE_44ACD4(0x400001A4);
         x = p->x;
         y = p->y;
-        SurfBuilder_AddFromFileAt(self->board, 0xF2B, itemTextures_446370[7], x, y);
+        SurfBuilder_AddFromFileAt(self->board, FILE_mylife_shop, itemTextures_446370[7], x, y);
         p = PLACE_44ACD4(0x400001B4);
         x = p->x;
         y = p->y;
@@ -2591,7 +2595,7 @@ void LifeShop_DrawHousePage(void *arg0) {
         p = PLACE_44ACD4(0x400001A8);
         x = p->x;
         y = p->y;
-        SurfBuilder_AddFromFileAt(self->board, 0xF2B, itemTextures_446370[3], x, y);
+        SurfBuilder_AddFromFileAt(self->board, FILE_mylife_shop, itemTextures_446370[3], x, y);
         p = PLACE_44ACD4(0x400001B8);
         x = p->x;
         y = p->y;
@@ -2602,7 +2606,7 @@ void LifeShop_DrawHousePage(void *arg0) {
         write_44ACD4(self->texts[1], LifeShop_FormatMonthlyPayment(self, price3));
         Pane_AddX(self->texts[1], -Label_GetWidth(self->texts[1]));
         show_44ACD4(self->texts[1], 1);
-        SurfBuilder_AddFromFile(self->board, 0xF2B, itemTextures_446370[4]);
+        SurfBuilder_AddFromFile(self->board, FILE_mylife_shop, itemTextures_446370[4]);
         ((void (*)(void *, void *))Screen_AttachNode)(self->picture, (void *)Screen_GetLayer(self, 11));
         Pane_SetRoot(self->picture, 0);
         Picture_SetData(self->picture, SurfBuilder_Build(self->board, 1));
@@ -2614,7 +2618,7 @@ void LifeShop_DrawHousePage(void *arg0) {
         self->originY = p->y;
         self->stepX = 0;
         self->stepY = 0;
-        ((void (*)(void *, s32, s32, s32))CursorFrame_FitPictureFromFile)(self->mark, 0xF2B, 0x40002A5C, 1);
+        ((void (*)(void *, s32, s32, s32))CursorFrame_FitPictureFromFile)(self->mark, FILE_mylife_shop, 0x40002A5C, 1);
         show_44ACD4(self->mark, 1);
         show_44ACD4(self->arrows[0], 1);
         show_44ACD4(self->arrows[1], 1);
@@ -2855,7 +2859,7 @@ void LifeShop_BuildDonations(void *arg0) {
     Vec4_44CD60 area1;
     Vec4_44CD60 area2;
     self->textures = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->textures, 0xF2B, 0x400030E4);
+    SurfBuilder_AddGroup(self->textures, FILE_mylife_shop, 0x400030E4);
     Screen_AttachNode(self->frame, (void *)Screen_GetLayer(self, 11));
     Pane_SetRoot(self->frame, 0);
     Picture_SetData(self->frame, SurfBuilder_Build(self->textures, 1));
@@ -2863,10 +2867,10 @@ void LifeShop_BuildDonations(void *arg0) {
     Math_ClearVec4(right);
     Math_ClearVec4(left);
     Math_ClearVec4(next);
-    Layout_LoadPoint(amountPos, 0xF2B, 0x400001DC);
-    Layout_LoadPoint(right, 0xF2B, 0x400001E8);
-    Layout_LoadPoint(left, 0xF2B, 0x400001EC);
-    Layout_LoadPoint(next, 0xF2B, 0x400001F0);
+    Layout_LoadPoint(amountPos, FILE_mylife_shop, 0x400001DC);
+    Layout_LoadPoint(right, FILE_mylife_shop, 0x400001E8);
+    Layout_LoadPoint(left, FILE_mylife_shop, 0x400001EC);
+    Layout_LoadPoint(next, FILE_mylife_shop, 0x400001F0);
     Math_SetRect(area0, right[0] - 3.0f * (right[0] - left[0]), 112.0f, right[0], 304.0f);
     Math_SetRect(area1, right[0] - 3.0f * (right[0] - left[0]) - (right[0] - next[0]), 112.0f, right[0] - (right[0] - next[0]), 304.0f);
     Math_SetRect(area2, right[0] - 3.0f * (right[0] - left[0]) - 2.0f * (right[0] - next[0]), 112.0f, right[0] - 2.0f * (right[0] - next[0]), 304.0f);
@@ -3070,15 +3074,15 @@ int LifeShop_RefreshDonations(u8 *self) {
     s32 m;
     n = 0;
     ((LifeShop *)self)->unk4640 = 0;
-    a = ((s16 *(*)(s32, s32))Layout_GetPlace)(0xF2B, 0x4000020C);
-    b = ((s16 *(*)(s32, s32))Layout_GetPlace)(0xF2B, 0x40000210);
+    a = ((s16 *(*)(s32, s32))Layout_GetPlace)(FILE_mylife_shop, 0x4000020C);
+    b = ((s16 *(*)(s32, s32))Layout_GetPlace)(FILE_mylife_shop, 0x40000210);
     v3c44D568(((LifeShop *)self)->panel2BC8, a, b);
     Pane_SetPosXY(((LifeShop *)self)->panel2BC8, a[0], a[1]);
-    a = ((s16 *(*)(s32, s32))Layout_GetPlace)(0xF2B, 0x40000214);
-    b = ((s16 *(*)(s32, s32))Layout_GetPlace)(0xF2B, 0x40000218);
+    a = ((s16 *(*)(s32, s32))Layout_GetPlace)(FILE_mylife_shop, 0x40000214);
+    b = ((s16 *(*)(s32, s32))Layout_GetPlace)(FILE_mylife_shop, 0x40000218);
     v3c44D568(((LifeShop *)self)->panel2BCC, a, b);
     Pane_SetPosXY(((LifeShop *)self)->panel2BCC, a[0], a[1]);
-    ((void (*)(s32, s32, s32, s32))CursorFrame_FitPictureFromFile)(*(s32 *)(self + 0x2B9C), 0xF2B, 0x40002E08, 1);
+    ((void (*)(s32, s32, s32, s32))CursorFrame_FitPictureFromFile)(*(s32 *)(self + 0x2B9C), FILE_mylife_shop, 0x40002E08, 1);
     m = (Life_GetMoney() > 0) ? Life_GetMoney() : n;
     LifeAmountInput_SetLimits(((LifeShop *)self)->unk4754, m * 100, 0);
     LifeAmountInput_SetValue(((LifeShop *)self)->unk4754, 0);

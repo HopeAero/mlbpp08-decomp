@@ -1,5 +1,6 @@
 /* Functions from 0x003A5004 to 0x003A5868 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/league/types.h"
 #include "engine/sound/sound.h"
@@ -686,7 +687,7 @@ void LeagueModeStandingsMenu_Build(void *arg0) {
 
 void LeagueModeStandingsMenu_AddTitle(void *arg0) {
     extern f32 lbl_1_data_12BC60[];
-    Screen_AddTitle(arg0, 0xBF9, (*(u32 *)lbl_1_data_12BC60));
+    Screen_AddTitle(arg0, FILE_league_record, (*(u32 *)lbl_1_data_12BC60));
 }
 
 #pragma dont_inline reset

@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/save/types.h"
@@ -511,7 +512,7 @@ extern "C" void TransferPanel_Build(Panel_2E5D08 *self, void *parent, s32 mode) 
         self->face->scale(339.0f, 189.0f);
     }
     Pane_SetRoot(self->face, 0);
-    Layout_LoadPoint(pos, 0x5AE, 0x40009F74);
+    Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x40009F74);
     self->title = PlayerPlate_New(self, 1);
     Pane_SetRoot(self->title, 0);
     if (mode == 1) {
@@ -521,11 +522,11 @@ extern "C" void TransferPanel_Build(Panel_2E5D08 *self, void *parent, s32 mode) 
     } else {
         Pane_SetPosXY(self->title, pos[0] - 60.0f, pos[1]);
     }
-    Layout_LoadPoint(right, 0x5AE, 0x4003310C);
-    Layout_LoadPoint(below, 0x5AE, 0x40033110);
+    Layout_LoadPoint(right, FILE_env_data_etc_warning, 0x4003310C);
+    Layout_LoadPoint(below, FILE_env_data_etc_warning, 0x40033110);
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 5; j++) {
-            Layout_LoadPoint(pos, 0x5AE, 0x40033108);
+            Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x40033108);
             self->cells[i * 5 + j] = PlayerPlate_New(self, 1);
             Pane_SetRoot(self->cells[i * 5 + j], 0);
             Pane_SetPosXY(self->cells[i * 5 + j], pos[0] + i * (right[0] - pos[0]), pos[1] + j * (below[1] - pos[1]));
@@ -535,24 +536,24 @@ extern "C" void TransferPanel_Build(Panel_2E5D08 *self, void *parent, s32 mode) 
     Pane_SetRoot(&self->group, 0);
     Screen_AttachNode(&self->board, &self->group);
     Pane_SetRoot(&self->board, 0);
-    Picture_Load(&self->board, 0x5AE, 0x40033ABC);
+    Picture_Load(&self->board, FILE_env_data_etc_warning, 0x40033ABC);
     Pane_SetPosXY(&self->board, 4.0f, 34.0f);
     self->image12C = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->image12C, 0x5AE, 0x4003378C);
+    SurfBuilder_AddFromFile(self->image12C, FILE_env_data_etc_warning, 0x4003378C);
     Screen_AttachNode(&self->on, &self->group);
     Pane_SetRoot(&self->on, 0);
-    Picture_Load(&self->on, 0x5AE, (s32)SurfBuilder_Build(self->image12C, 1));
+    Picture_Load(&self->on, FILE_env_data_etc_warning, (s32)SurfBuilder_Build(self->image12C, 1));
     Pane_SetPosXY(&self->on, 0.0f, 0.0f);
     self->image130 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->image130, 0x5AE, 0x40033744);
+    SurfBuilder_AddFromFile(self->image130, FILE_env_data_etc_warning, 0x40033744);
     Screen_AttachNode(&self->off, &self->group);
     Pane_SetRoot(&self->off, 0);
-    Picture_Load(&self->off, 0x5AE, (s32)SurfBuilder_Build(self->image130, 1));
+    Picture_Load(&self->off, FILE_env_data_etc_warning, (s32)SurfBuilder_Build(self->image130, 1));
     Pane_SetPosXY(&self->off, 0.0f, 0.0f);
     (&self->off)->show(0);
     Screen_AttachNode(&self->mark, &self->group);
     Pane_SetRoot(&self->mark, 0);
-    Picture_Load(&self->mark, 0x5AE, 0x400337FC);
+    Picture_Load(&self->mark, FILE_env_data_etc_warning, 0x400337FC);
     Pane_SetPosXY(&self->mark, 98.0f, 49.0f);
     self->icon = Label_Add(&self->board, 0x80, 0x80);
     Pane_SetRoot(self->icon, 0);
@@ -562,14 +563,14 @@ extern "C" void TransferPanel_Build(Panel_2E5D08 *self, void *parent, s32 mode) 
         TransferPanel_SetProfileName((u8 *)self, (s32)&ids);
     }
     self->image124 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->image124, 0x5AE, 0x40033B28);
+    SurfBuilder_AddFromFile(self->image124, FILE_env_data_etc_warning, 0x40033B28);
     Screen_AttachNode(&self->frame, self->face);
     Pane_SetRoot(&self->frame, 0);
     Picture_SetData(&self->frame, SurfBuilder_Build(self->image124, 1));
     Pane_SetPosXY(&self->frame, 0.0f, 0.0f);
     (&self->frame)->show(0);
     self->image128 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->image128, 0x5AE, 0x40033B94);
+    SurfBuilder_AddFromFile(self->image128, FILE_env_data_etc_warning, 0x40033B94);
     Screen_AttachNode(&self->frame2, self->face);
     Pane_SetRoot(&self->frame2, 0);
     Picture_SetData(&self->frame2, SurfBuilder_Build(self->image128, 1));
@@ -578,7 +579,7 @@ extern "C" void TransferPanel_Build(Panel_2E5D08 *self, void *parent, s32 mode) 
     {
         s32 id = 0x4000A070;
         Screen_AttachNode(&self->back, self);
-        Picture_Load(&self->back, 0x5AE, id);
+        Picture_Load(&self->back, FILE_env_data_etc_warning, id);
     }
     Pane_SetRoot(&self->back, 0);
 }
@@ -602,7 +603,7 @@ void TransferPanel_SetTeamTitle(void *arg0, s32 arg1) {
     Pair2E6280 s = lbl_1_rodata_25760;
     u8 *p = (u8 *)arg0;
     Picture_SetAutoPos(p + 0x830, 0);
-    Picture_SetData(p + 0x830, Picture_ResolveData(0x5AE, s.v[arg1]));
+    Picture_SetData(p + 0x830, Picture_ResolveData(FILE_env_data_etc_warning, s.v[arg1]));
 }
 
 extern void *TransferPanel_Create(void *);
@@ -612,21 +613,21 @@ __declspec(section ".rodata") static Triple2E62F4 lbl_1_rodata_25768 = { { 0x400
 void TransferPanel_SetPlayerTitle(void *arg0, s32 arg1) {
     Triple2E62F4 s = lbl_1_rodata_25768;
     Picture_SetAutoPos((u8 *)arg0 + 0x830, 0);
-    Picture_SetData((u8 *)arg0 + 0x830, Picture_ResolveData(0x5AE, s.v[arg1]));
+    Picture_SetData((u8 *)arg0 + 0x830, Picture_ResolveData(FILE_env_data_etc_warning, s.v[arg1]));
 }
 
 __declspec(section ".rodata") static Triple2E62F4 lbl_1_rodata_25774 = { { 0x40033A50, 0x400339E0, 0x400339E0 } };
 void TransferPanel_SetRemoteTitle(void *arg0, s32 arg1) {
     Triple2E62F4 s = lbl_1_rodata_25774;
     Picture_SetAutoPos((u8 *)arg0 + 0x830, 0);
-    Picture_SetData((u8 *)arg0 + 0x830, Picture_ResolveData(0x5AE, s.v[arg1]));
+    Picture_SetData((u8 *)arg0 + 0x830, Picture_ResolveData(FILE_env_data_etc_warning, s.v[arg1]));
 }
 
 __declspec(section ".rodata") static Triple2E62F4 lbl_1_rodata_25780 = { { 0x40033998, 0x400339E0, 0x400339E0 } };
 void TransferPanel_SetProfileTitle(void *arg0, s32 arg1) {
     Triple2E62F4 s = lbl_1_rodata_25780;
     Picture_SetAutoPos((u8 *)arg0 + 0x830, 0);
-    Picture_SetData((u8 *)arg0 + 0x830, Picture_ResolveData(0x5AE, s.v[arg1]));
+    Picture_SetData((u8 *)arg0 + 0x830, Picture_ResolveData(FILE_env_data_etc_warning, s.v[arg1]));
 }
 
 #pragma opt_common_subs reset
@@ -924,7 +925,7 @@ extern "C" void TransferWindow_Build(Menu_2E6D68 *self) {
                 self->panels[i] = (Panel_2E5D08 *)TransferPanel_New(&self->pages[0], (void *)3);
             }
             Pane_SetRoot(self->panels[i], 0);
-            Layout_LoadPoint(pos, 0x5AE, places[i]);
+            Layout_LoadPoint(pos, FILE_env_data_etc_warning, places[i]);
             if (self->mode == 1) {
                 Pane_SetPosXY(self->panels[i], pos[0], pos[1]);
             } else {
@@ -936,25 +937,25 @@ extern "C" void TransferWindow_Build(Menu_2E6D68 *self) {
     {
         Pair2E6280 ids = { { 0x40099034, 0x4009907C } };
         Screen_AttachNode(&self->sides[0], &self->pages[0]);
-        Picture_Load(&self->sides[0], 0x1F, ids.v[0]);
+        Picture_Load(&self->sides[0], FILE_env_common, ids.v[0]);
         (&self->sides[0])->show(1);
         if (self->mode == 1) {
-            Layout_LoadPoint(pos, 0x5AE, 0x400000A4);
+            Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x400000A4);
             Pane_SetPosXY(&self->sides[0], 257.0f, pos[1]);
             Pane_SetPosXY(&self->sides[0], pos[0], pos[1]);
         } else {
-            Layout_LoadPoint(pos, 0x5AE, 0x4001245C);
+            Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x4001245C);
             Pane_SetPosXY(&self->sides[0], pos[0], pos[1]);
         }
         Screen_AttachNode(&self->sides[1], &self->pages[0]);
-        Picture_Load(&self->sides[1], 0x1F, ids.v[1]);
+        Picture_Load(&self->sides[1], FILE_env_common, ids.v[1]);
         (&self->sides[1])->show(1);
         if (self->mode == 1) {
-            Layout_LoadPoint(pos2, 0x5AE, 0x400000A8);
+            Layout_LoadPoint(pos2, FILE_env_data_etc_warning, 0x400000A8);
             Pane_SetPosXY(&self->sides[1], 361.0f, pos2[1]);
             Pane_SetPosXY(&self->sides[1], pos2[0], pos2[1]);
         } else {
-            Layout_LoadPoint(pos2, 0x5AE, 0x40012460);
+            Layout_LoadPoint(pos2, FILE_env_data_etc_warning, 0x40012460);
             Pane_SetPosXY(&self->sides[1], pos2[0], pos2[1]);
         }
     }
@@ -962,7 +963,7 @@ extern "C" void TransferWindow_Build(Menu_2E6D68 *self) {
         s32 ids[4] = { 0x40000414, 0x40000414, 0x40000414, 0x40000358 };
         for (s32 i = 0; i < 4; i++) {
             Screen_AttachNode(&self->titles[i], &self->pages[0]);
-            Picture_Load(&self->titles[i], 0x5AE, ids[i]);
+            Picture_Load(&self->titles[i], FILE_env_data_etc_warning, ids[i]);
             (&self->titles[i])->show(0);
         }
     }
@@ -972,23 +973,23 @@ extern "C" void TransferWindow_Build(Menu_2E6D68 *self) {
         for (s32 i = 0; i < 6; i++) {
             Screen_AttachNode(&self->tabs[i], &self->pages[0]);
             if (self->mode == 1) {
-                Picture_Load(&self->tabs[i], 0x5AE, idsSmall[i]);
+                Picture_Load(&self->tabs[i], FILE_env_data_etc_warning, idsSmall[i]);
             } else {
-                Picture_Load(&self->tabs[i], 0x5AE, ids[i]);
+                Picture_Load(&self->tabs[i], FILE_env_data_etc_warning, ids[i]);
             }
             (&self->tabs[i])->show(0);
         }
     }
     Screen_AttachNode(&self->tabsOff, &self->pages[0]);
-    Picture_Load(&self->tabsOff, 0x5AE, 0x40012CD4);
+    Picture_Load(&self->tabsOff, FILE_env_data_etc_warning, 0x40012CD4);
     (&self->tabsOff)->show(0);
     {
         s32 ids[3] = { 0x40000310, 0x40000358, 0x400003A0 };
-        Layout_LoadPoint(pos, 0x5AE, 0x400000A0);
+        Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x400000A0);
         Pane_SetPosXY(&self->titles[3], pos[0], pos[1]);
         for (s32 i = 0; i < 3; i++) {
             Screen_AttachNode(&self->arrows[i], &self->pages[0]);
-            Picture_Load(&self->arrows[i], 0x5AE, ids[i]);
+            Picture_Load(&self->arrows[i], FILE_env_data_etc_warning, ids[i]);
             (&self->arrows[i])->show(0);
             Pane_SetPosXY(&self->arrows[i], pos[0], pos[1]);
         }
@@ -996,26 +997,26 @@ extern "C" void TransferWindow_Build(Menu_2E6D68 *self) {
     self->rows = 1;
     self->columns = 1;
     self->image = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->image, 0x5AE, 0x40012B24);
+    SurfBuilder_AddFromFile(self->image, FILE_env_data_etc_warning, 0x40012B24);
     Screen_AttachNode(&self->picture, &self->pages[1]);
     Picture_SetData(&self->picture, SurfBuilder_Build(self->image, 1));
     (&self->picture)->show(1);
     Pane_SetPosXY(&self->picture, 0.0f, 0.0f);
     Screen_AttachNode(&self->buttons[0], &self->pages[1]);
-    Picture_Load(&self->buttons[0], 0x5AE, 0x4001291C);
+    Picture_Load(&self->buttons[0], FILE_env_data_etc_warning, 0x4001291C);
     (&self->buttons[0])->show(1);
     Pane_SetPosXY(&self->buttons[0], 198.0f, 233.0f);
     Screen_AttachNode(&self->buttons[1], &self->pages[1]);
-    Picture_Load(&self->buttons[1], 0x5AE, 0x40012964);
+    Picture_Load(&self->buttons[1], FILE_env_data_etc_warning, 0x40012964);
     (&self->buttons[1])->show(1);
     Pane_SetPosXY(&self->buttons[1], 292.0f, 233.0f);
     Screen_AttachNode(&self->lights[0], &self->buttons[0]);
-    Picture_Load(&self->lights[0], 0x5AE, 0x400129F4);
+    Picture_Load(&self->lights[0], FILE_env_data_etc_warning, 0x400129F4);
     (&self->lights[0])->show(0);
     Pane_SetRoot(&self->lights[0], 0);
     Pane_SetPosXY(&self->lights[0], 0.0f, 0.0f);
     Screen_AttachNode(&self->lights[1], &self->buttons[1]);
-    Picture_Load(&self->lights[1], 0x5AE, 0x400129F4);
+    Picture_Load(&self->lights[1], FILE_env_data_etc_warning, 0x400129F4);
     (&self->lights[1])->show(0);
     Pane_SetRoot(&self->lights[1], 0);
     Pane_SetPosXY(&self->lights[1], 0.0f, 0.0f);
@@ -1090,7 +1091,7 @@ extern "C" void TransferWindow_SetKind(Menu_2E6D68 *self, s32 kind) {
         f32 pos[4] __attribute__((aligned(16)));
         Math_ClearVec4(pos);
         s32 places[2] = { 0x40000094, 0x4000009C };
-        Layout_LoadPoint(pos, 0x5AE, places[place]);
+        Layout_LoadPoint(pos, FILE_env_data_etc_warning, places[place]);
         if (self->mode == 1) {
             if (place == 0) {
                 Pane_SetPosXY(self->panels[0], pos[0], pos[1]);
@@ -1099,17 +1100,17 @@ extern "C" void TransferWindow_SetKind(Menu_2E6D68 *self, s32 kind) {
             }
         } else if (self->mode == 2) {
             if (kind == 2) {
-                Layout_LoadPoint(pos, 0x5AE, 0x4001246C);
+                Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x4001246C);
                 Pane_SetPosXY(self->panels[0], pos[0], pos[1]);
             } else if (place == 0) {
-                Layout_LoadPoint(pos, 0x5AE, 0x40012464);
+                Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x40012464);
                 Pane_SetPosXY(self->panels[0], pos[0], pos[1]);
             } else {
-                Layout_LoadPoint(pos, 0x5AE, 0x40012468);
+                Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x40012468);
                 Pane_SetPosXY(self->panels[0], pos[0], pos[1]);
             }
         } else if (kind == 2) {
-            Layout_LoadPoint(pos, 0x5AE, 0x4001247C);
+            Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x4001247C);
             Pane_SetPosXY(self->panels[0], pos[0], pos[1]);
         } else if (place == 0) {
             Pane_SetPosXY(self->panels[0], pos[0] - 60.0f, pos[1] - 112.0f);
@@ -1128,13 +1129,13 @@ extern "C" void TransferWindow_SetPanelKind(Menu_2E6D68 *self, s32 side, s32 kin
     f32 pos[4] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     Pair2E6280 first = { { 0x40000094, 0x4000009C } };
-    Layout_LoadPoint(pos, 0x5AE, first.v[0]);
+    Layout_LoadPoint(pos, FILE_env_data_etc_warning, first.v[0]);
     if (side == 0) {
         if (kind == 0) {
             Pane_SetPosXY(self->panels[0], pos[0] - 60.0f, pos[1] - 112.0f);
         } else if (kind != 1) {
             if (kind == 2) {
-                Layout_LoadPoint(pos, 0x5AE, 0x40012464);
+                Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x40012464);
                 Pane_SetPosXY(self->panels[0], pos[0], pos[1]);
             } else {
                 Pane_SetPosXY(self->panels[0], pos[0] - 60.0f, pos[1] - 15.0f);
@@ -1142,11 +1143,11 @@ extern "C" void TransferWindow_SetPanelKind(Menu_2E6D68 *self, s32 side, s32 kin
         }
     } else if (kind != 1) {
         if (kind == 2) {
-            Layout_LoadPoint(pos, 0x5AE, 0x40012468);
+            Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x40012468);
             Pane_SetPosXY(self->panels[1], pos[0], pos[1]);
         } else {
             s32 places[2] = { 0x40000094, 0x40000098 };
-            Layout_LoadPoint(pos, 0x5AE, places[side]);
+            Layout_LoadPoint(pos, FILE_env_data_etc_warning, places[side]);
             Pane_SetPosXY(self->panels[side], pos[0] - 60.0f, pos[1]);
         }
     }
@@ -1162,48 +1163,48 @@ extern "C" void TransferWindow_PlacePanels(Menu_2E6D68 *self, s32 side, s32 kind
     f32 pos[4] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     if (kind == 0 && (otherKind == 1 || otherKind == 2 || otherKind == 3 || otherKind == 4)) {
-        Layout_LoadPoint(pos, 0x5AE, 0x40012478);
+        Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x40012478);
         Pane_SetPosXY(self->panels[side], pos[0], pos[1]);
-        Layout_LoadPoint(pos, 0x5AE, 0x4001246C);
+        Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x4001246C);
         Pane_SetPosXY(self->panels[otherSide], pos[0], pos[1]);
-        Layout_LoadPoint(pos, 0x5AE, 0x40012494);
+        Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x40012494);
         for (s32 i = 0; i < 3; i++) {
             Pane_SetPosXY(&self->arrows[i], pos[0], pos[1]);
         }
     } else if ((kind == 1 || kind == 2 || kind == 3 || kind == 4) && otherKind == 0) {
-        Layout_LoadPoint(pos, 0x5AE, 0x40012470);
+        Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x40012470);
         Pane_SetPosXY(self->panels[side], pos[0], pos[1]);
-        Layout_LoadPoint(pos, 0x5AE, 0x40012484);
+        Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x40012484);
         Pane_SetPosXY(self->panels[otherSide], pos[0], pos[1]);
-        Layout_LoadPoint(pos, 0x5AE, 0x4001249C);
+        Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x4001249C);
         for (s32 i = 0; i < 3; i++) {
             Pane_SetPosXY(&self->arrows[i], pos[0], pos[1]);
         }
     } else if (kind == 0 && otherKind == 0) {
-        Layout_LoadPoint(pos, 0x5AE, 0x40012474);
+        Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x40012474);
         Pane_SetPosXY(self->panels[side], pos[0], pos[1]);
-        Layout_LoadPoint(pos, 0x5AE, 0x4001247C);
+        Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x4001247C);
         Pane_SetPosXY(self->panels[otherSide], pos[0], pos[1]);
-        Layout_LoadPoint(pos, 0x5AE, 0x40012490);
+        Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x40012490);
         for (s32 i = 0; i < 3; i++) {
             Pane_SetPosXY(&self->arrows[i], pos[0], pos[1]);
         }
     } else if ((kind == 1 || kind == 2 || kind == 3 || kind == 4)
                && (otherKind == 1 || otherKind == 2 || otherKind == 3 || otherKind == 4)) {
-        Layout_LoadPoint(pos, 0x5AE, 0x40012464);
+        Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x40012464);
         Pane_SetPosXY(self->panels[side], pos[0], pos[1]);
-        Layout_LoadPoint(pos, 0x5AE, 0x40012468);
+        Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x40012468);
         Pane_SetPosXY(self->panels[otherSide], pos[0], pos[1]);
-        Layout_LoadPoint(pos, 0x5AE, 0x40012490);
+        Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x40012490);
         for (s32 i = 0; i < 3; i++) {
             Pane_SetPosXY(&self->arrows[i], pos[0], pos[1]);
         }
     } else {
-        Layout_LoadPoint(pos, 0x5AE, 0x40012478);
+        Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x40012478);
         self->panels[side]->show(0);
-        Layout_LoadPoint(pos, 0x5AE, 0x40012478);
+        Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x40012478);
         self->panels[otherSide]->show(0);
-        Layout_LoadPoint(pos, 0x5AE, 0x40012494);
+        Layout_LoadPoint(pos, FILE_env_data_etc_warning, 0x40012494);
         for (s32 i = 0; i < 3; i++) {
             Pane_SetPosXY(&self->arrows[i], pos[0], pos[1]);
         }
@@ -1215,9 +1216,9 @@ extern "C" void TransferWindow_PlacePanels(Menu_2E6D68 *self, s32 side, s32 kind
 void TransferWindow_PlaceForDelete(u8 *arg0) {
     f32 a[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
-    Layout_LoadPoint(a, 0x5AE, 0x40012480);
+    Layout_LoadPoint(a, FILE_env_data_etc_warning, 0x40012480);
     Pane_SetPosXY(*(void **)(arg0 + 0x1C3C), a[0], a[1]);
-    Layout_LoadPoint(a, 0x5AE, 0x40012480);
+    Layout_LoadPoint(a, FILE_env_data_etc_warning, 0x40012480);
     Pane_SetPosXY(*(void **)(arg0 + 0x1C40), a[0], a[1]);
 }
 
@@ -1284,11 +1285,11 @@ void TransferWindow_PlaceYesNoCursor(u8 *arg0) {
         Ids2E7F7C ids1 = { { 0x4000008C, 0x40000090 } };
         if (self->unk1C20 == 1) {
             Ids2E7F7C ids = { { 0x4000008C, 0x40000090 } };
-            Layout_LoadPoint(a, 0x5AE, ids.v[self->unk1C18 % 2]);
+            Layout_LoadPoint(a, FILE_env_data_etc_warning, ids.v[self->unk1C18 % 2]);
             Pane_SetPosXY(self->unk1C10, a[0] - 4.0f, a[1]);
         } else {
             Ids2E7F7C ids = { { 0x4001244C, 0x40012450 } };
-            Layout_LoadPoint(a, 0x5AE, ids.v[self->unk1C18]);
+            Layout_LoadPoint(a, FILE_env_data_etc_warning, ids.v[self->unk1C18]);
             Pane_SetPosXY(self->unk1C10, a[0], a[1]);
         }
     }
@@ -1300,7 +1301,7 @@ void TransferWindow_PlaceRemoteCursor(u8 *arg0) {
     Math_ClearVec4(a);
     {
         u32 ids[2] = { 0x40012454, 0x40012458 };
-        Layout_LoadPoint(a, 0x5AE, ids[self->unk1C18]);
+        Layout_LoadPoint(a, FILE_env_data_etc_warning, ids[self->unk1C18]);
     }
     Pane_SetPosXY(self->unk1C10, a[0], a[1]);
 }
@@ -1478,7 +1479,7 @@ extern "C" void TransferWindow_ShowProfile(u8 *arg0, s32 arg1, u32 arg2, s32 arg
 }
 
 extern "C" void TransferPanel_SetProfileNumber(u8 *arg0, s32 arg1) {
-    Picture_Load(arg0 + 0x520, 0x5AE, arg1);
+    Picture_Load(arg0 + 0x520, FILE_env_data_etc_warning, arg1);
 }
 
 extern "C" void TransferPanel_SetNumberVisible(u8 *arg0, int arg1) {

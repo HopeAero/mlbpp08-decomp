@@ -1,5 +1,6 @@
 /* Functions from 0x0003ABF8 to 0x00041234 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -579,37 +580,39 @@ extern "C" void CityMenu_BuildParts(void *arg0) {
     V3FE58 f;
     u8 *q;
     ((void (*)(void *))Math_ClearVec4)(&v);
-    ((void (*)(void *, s32, s32))Layout_LoadPoint)(&v, 0x93F, 0x400001A0);
+    ((void (*)(void *, s32, s32))Layout_LoadPoint)(&v, FILE_env_arrange_original_hometown, 0x400001A0);
     P(0x2940) = (void *)Screen_CreatePanel(((void *(*)(void *, s32))Screen_GetLayer)(arg0, 5), 0);
     ((void (*)(void *, s32))Pane_SetRoot)(P(0x2940), 0);
     ((O3FE58 *)P(0x2940))->v3C(466.0f, 48.0f);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(P(0x2940), v.x, v.y);
-    ((void (*)(void *, s32, s32))Layout_LoadPoint)(&v, 0x93F, 0x400001A4);
+    ((void (*)(void *, s32, s32))Layout_LoadPoint)(&v, FILE_env_arrange_original_hometown, 0x400001A4);
     P(0x2944) = (void *)Screen_CreatePanel(((void *(*)(void *, s32))Screen_GetLayer)(arg0, 5), 0);
     ((void (*)(void *, s32))Pane_SetRoot)(P(0x2944), 0);
     ((O3FE58 *)P(0x2944))->v3C(348.0f, 125.0f);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(P(0x2944), v.x, v.y);
     ((void (*)(void *, s32))Panel_SetPalette)(P(0x2944), 3);
-    ((void (*)(void *, s32, s32, s32))Screen_AddPictureGroup)(arg0, 0x93F, 0x40002FF0, 0xC);
+    ((void (*)(void *, s32, s32, s32))Screen_AddPictureGroup)(arg0, FILE_env_arrange_original_hometown, 0x40002FF0, 0xC);
     ((void (*)(void *))Math_ClearVec4)(&a);
     ((void (*)(void *))Math_ClearVec4)(&b);
     if (((s32 (*)(s32))Input_IsWiiRemote)(0) == 1) {
-        ((void (*)(void *, s32, s32))Layout_LoadPoint)(&a, 0x93F, 0x400001C8);
-        ((void (*)(void *, s32, s32))Layout_LoadPoint)(&b, 0x93F, 0x400001CC);
+        ((void (*)(void *, s32, s32))Layout_LoadPoint)(&a, FILE_env_arrange_original_hometown, 0x400001C8);
+        ((void (*)(void *, s32, s32))Layout_LoadPoint)(&b, FILE_env_arrange_original_hometown, 0x400001CC);
     } else {
-        ((void (*)(void *, s32, s32))Layout_LoadPoint)(&a, 0x93F, 0x400001B8);
-        ((void (*)(void *, s32, s32))Layout_LoadPoint)(&b, 0x93F, 0x400001BC);
+        ((void (*)(void *, s32, s32))Layout_LoadPoint)(&a, FILE_env_arrange_original_hometown, 0x400001B8);
+        ((void (*)(void *, s32, s32))Layout_LoadPoint)(&b, FILE_env_arrange_original_hometown, 0x400001BC);
     }
-    ((void (*)(void *, s32, void *, s32, f32, f32))Screen_AddPictureAt)(arg0, 0x1F, ((void * (*)(s32, s32))Input_GetButtonPicture)(4, 0), 0xB, a.x, a.y);
-    ((void (*)(void *, s32, void *, s32, f32, f32))Screen_AddPictureAt)(arg0, 0x1F, ((void * (*)(s32, s32))Input_GetButtonPicture)(5, 0), 0xB, b.x, b.y);
+    ((void (*)(void *, s32, void *, s32, f32, f32))Screen_AddPictureAt)(arg0, FILE_env_common, ((void * (*)(s32,
+        s32))Input_GetButtonPicture)(4, 0), 0xB, a.x, a.y);
+    ((void (*)(void *, s32, void *, s32, f32, f32))Screen_AddPictureAt)(arg0, FILE_env_common, ((void * (*)(s32,
+        s32))Input_GetButtonPicture)(5, 0), 0xB, b.x, b.y);
     ((void (*)(void *))Math_ClearVec4)(&c);
     ((void (*)(void *))Math_ClearVec4)(&d);
     if (((s32 (*)(s32))Input_IsWiiRemote)(0) == 1) {
-        ((void (*)(void *, s32, s32))Layout_LoadPoint)(&c, 0x93F, 0x400001C0);
-        ((void (*)(void *, s32, s32))Layout_LoadPoint)(&d, 0x93F, 0x400001C4);
+        ((void (*)(void *, s32, s32))Layout_LoadPoint)(&c, FILE_env_arrange_original_hometown, 0x400001C0);
+        ((void (*)(void *, s32, s32))Layout_LoadPoint)(&d, FILE_env_arrange_original_hometown, 0x400001C4);
     } else {
-        ((void (*)(void *, s32, s32))Layout_LoadPoint)(&c, 0x93F, 0x400001B0);
-        ((void (*)(void *, s32, s32))Layout_LoadPoint)(&d, 0x93F, 0x400001B4);
+        ((void (*)(void *, s32, s32))Layout_LoadPoint)(&c, FILE_env_arrange_original_hometown, 0x400001B0);
+        ((void (*)(void *, s32, s32))Layout_LoadPoint)(&d, FILE_env_arrange_original_hometown, 0x400001B4);
     }
     P(0x294C) = (void *)((void *(*)(void *, s32))Screen_CreateButtonIcon)(((void *(*)(void *, s32))Screen_GetLayer)(arg0, 0xB), 0);
     P(0x2950) = (void *)((void *(*)(void *, s32))Screen_CreateButtonIcon)(((void *(*)(void *, s32))Screen_GetLayer)(arg0, 0xB), 1);
@@ -617,7 +620,7 @@ extern "C" void CityMenu_BuildParts(void *arg0) {
     ((void (*)(void *, s32))Pane_SetRoot)(P(0x2950), 0);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(P(0x294C), c.x, c.y);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(P(0x2950), d.x, d.y);
-    ((void (*)(void *, s32, s32))Layout_LoadPoint)(&v, 0x93F, 0x400001AC);
+    ((void (*)(void *, s32, s32))Layout_LoadPoint)(&v, FILE_env_arrange_original_hometown, 0x400001AC);
     P(0x293C) = (void *)((void *(*)(void *, s32, s32))TeamPanel_CreateIn)(((void *(*)(void *, s32))Screen_GetLayer)(arg0, 0xC), 0, 0);
     ((void (*)(void *, s32))Pane_SetRoot)(P(0x293C), 0);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(P(0x293C), v.x, v.y);
@@ -629,8 +632,8 @@ extern "C" void CityMenu_BuildParts(void *arg0) {
     ((void (*)(void *))CityMenu_BuildLists)(arg0);
     ((void (*)(void *))Math_ClearVec4)(&e);
     ((void (*)(void *))Math_ClearVec4)(&f);
-    ((void (*)(void *, s32, s32))Layout_LoadPoint)(&e, 0x93F, 0x400001DC);
-    ((void (*)(void *, s32, s32))Layout_LoadPoint)(&f, 0x93F, 0x400001E0);
+    ((void (*)(void *, s32, s32))Layout_LoadPoint)(&e, FILE_env_arrange_original_hometown, 0x400001DC);
+    ((void (*)(void *, s32, s32))Layout_LoadPoint)(&f, FILE_env_arrange_original_hometown, 0x400001E0);
     P(0x2948) = (void *)((void *(*)(void *, void *, s32, s32, s32, s32, s32, s32, f32))ScrollBar_Add)(arg0, (void *)Screen_GetLayer(arg0, 0xB), 0x18, 5, 4, f.y - e.y, 0, 0, 0.125f);
     ((void (*)(void *, s32))Pane_SetRoot)((void *)fn_1_10D1C(P(0x2948)), 0);
     ((void (*)(void *, f32, f32))ScrollBar_SetPos)(P(0x2948), e.x, e.y);
@@ -686,31 +689,31 @@ extern "C" void CityMenu_BuildLists(void *self) {
     Math_ClearVec4(&v2);
     Math_ClearVec4(&v3);
     Math_ClearVec4(&v4);
-    ((void (*)(void *, s32, s32))Layout_LoadPoint)(&v0, 0x93F, 0x400001D0);
-    ((void (*)(void *, s32, s32))Layout_LoadPoint)(&v1, 0x93F, 0x400001D4);
-    ((void (*)(void *, s32, s32))Layout_LoadPoint)(&v2, 0x93F, 0x400001D8);
-    ((void (*)(void *, s32, s32))Layout_LoadPoint)(&v3, 0x93F, 0x400001E8);
-    ((void (*)(void *, s32, s32))Layout_LoadPoint)(&v4, 0x93F, 0x400001A8);
+    ((void (*)(void *, s32, s32))Layout_LoadPoint)(&v0, FILE_env_arrange_original_hometown, 0x400001D0);
+    ((void (*)(void *, s32, s32))Layout_LoadPoint)(&v1, FILE_env_arrange_original_hometown, 0x400001D4);
+    ((void (*)(void *, s32, s32))Layout_LoadPoint)(&v2, FILE_env_arrange_original_hometown, 0x400001D8);
+    ((void (*)(void *, s32, s32))Layout_LoadPoint)(&v3, FILE_env_arrange_original_hometown, 0x400001E8);
+    ((void (*)(void *, s32, s32))Layout_LoadPoint)(&v4, FILE_env_arrange_original_hometown, 0x400001A8);
     dx = v1.x - v0.x;
     dy = v2.y - v0.y;
     for (i = 0; i < 3; i++) {
         r = &t[i];
         p = (u8 *)self + 0x2A50 + i * 0x520;
         (*(void **)(p + 0x4C4)) = ((void * (*)(s32))SurfBuilder_Create)(0x40);
-        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)((*(void **)(p + 0x4C4)), 0x93F, r->a1);
-        ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)((*(void **)(p + 0x4C4)), 0x93F, r->a5);
+        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)((*(void **)(p + 0x4C4)), FILE_env_arrange_original_hometown, r->a1);
+        ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)((*(void **)(p + 0x4C4)), FILE_env_arrange_original_hometown, r->a5);
         ((void (*)(void *, void *))Screen_AttachNode)(p + 0x1C0, ((void * (*)(void *, s32))Screen_GetLayer)(self, 0xB));
         ((void (*)(void *, s32))Pane_SetRoot)(p + 0x1C0, 0);
         ((void (*)(void *, void *))Picture_SetData)(p + 0x1C0, ((void * (*)(void *, s32))SurfBuilder_Build)((*(void **)(p + 0x4C4)), 1));
         (*(void **)(p + 0x4C8)) = ((void * (*)(s32))SurfBuilder_Create)(0x40);
-        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)((*(void **)(p + 0x4C8)), 0x93F, r->a2);
-        ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)((*(void **)(p + 0x4C8)), 0x93F, r->a5);
-        ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)((*(void **)(p + 0x4C8)), 0x93F, r->a4);
+        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)((*(void **)(p + 0x4C8)), FILE_env_arrange_original_hometown, r->a2);
+        ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)((*(void **)(p + 0x4C8)), FILE_env_arrange_original_hometown, r->a5);
+        ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)((*(void **)(p + 0x4C8)), FILE_env_arrange_original_hometown, r->a4);
         ((void (*)(void *, void *))Screen_AttachNode)(p + 0x2C0, ((void * (*)(void *, s32))Screen_GetLayer)(self, 0xB));
         ((void (*)(void *, s32))Pane_SetRoot)(p + 0x2C0, 0);
         ((void (*)(void *, void *))Picture_SetData)(p + 0x2C0, ((void * (*)(void *, s32))SurfBuilder_Build)((*(void **)(p + 0x4C8)), 1));
         (*(void **)(p + 0x4C0)) = ((void * (*)(s32))SurfBuilder_Create)(0x40);
-        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)((*(void **)(p + 0x4C0)), 0x93F, r->a0);
+        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)((*(void **)(p + 0x4C0)), FILE_env_arrange_original_hometown, r->a0);
         ((void (*)(void *, void *))Screen_AttachNode)(p + 0x3C0, ((void * (*)(void *, s32))Screen_GetLayer)(self, 0xB));
         ((void (*)(void *, s32))Pane_SetRoot)(p + 0x3C0, 0);
         ((void (*)(void *, void *))Picture_SetData)(p + 0x3C0, ((void * (*)(void *, s32))SurfBuilder_Build)((*(void **)(p + 0x4C0)), 1));
@@ -732,13 +735,15 @@ extern "C" void CityMenu_BuildLists(void *self) {
         (*(s32 *)(p + 0x4D8)) = (u32)(r->a6 + 9) / 10;
         (*(s32 *)(p + 0x4E0)) = r->a7;
         (*(void **)(p + 0x4CC)) = ((void * (*)(s32))SurfBuilder_Create)(0x40);
-        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)((*(void **)(p + 0x4CC)), 0x93F, r->a3);
+        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)((*(void **)(p + 0x4CC)), FILE_env_arrange_original_hometown, r->a3);
         q = ((void * (*)(void *, s32))SurfBuilder_Build)((*(void **)(p + 0x4CC)), 1);
         for (j = 0; j < (*(s32 *)(p + 0x4D4)); j++) {
             f32 x = v0.x + (f32)(j % 2) * dx;
             f32 y = v0.y + (f32)(j / 2) * dy;
             ((O40298 *)(p + 0x4E4))->v10(((void * (*)(void *, void *, f32, f32))Picture_AddFromImageAt)(p + 0xE0, q, x, y));
-            ((O40298 *)(p + 0x500))->v10(((void * (*)(void *, s32, void *, f32, f32))Picture_AddFromFileAt)(p + 0xE0, 0x93B, ((void * (*)(s32))CityLabel_GetPicture)((*(s32 *)(p + 0x4E0)) + j), x + v3.x, y + v3.y));
+            ((O40298 *)(p + 0x500))->v10(((void * (*)(void *, s32, void *, f32, f32))Picture_AddFromFileAt)(p + 0xE0,
+                FILE_env_arrange_original_common, ((void * (*)(s32))CityLabel_GetPicture)((*(s32 *)(p + 0x4E0)) + j),
+                x + v3.x, y + v3.y));
         }
     }
 }

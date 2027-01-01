@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -1371,26 +1372,26 @@ extern "C" void PlayerRatingDisplay_Build(u8 *self, void *arg1) {
     s32 b[2] = { 0x4004460C, 0x40044654 };
     NodeHolder_Set(self + 0xF4, Node_AddChild(self));
     ((void (*)(void *, void *))(fn_1_2460A0))(self + 0x100, SeasonChangeGauge_New(NodeHolder_Get(self + 0xF4), 1));
-    SeasonLayout_GetPicturePosition(&v1, 0xC06, a[0]);
+    SeasonLayout_GetPicturePosition(&v1, FILE_season_grow, a[0]);
     Pane_SetPos(fn_1_246094(self + 0x100), &v1);
-    ((void (*)(void *, s32, s32 *))(SeasonGauge_SetWidthByPictures))(fn_1_246094(self + 0x100), 0xC06, a);
+    ((void (*)(void *, s32, s32 *))(SeasonGauge_SetWidthByPictures))(fn_1_246094(self + 0x100), FILE_season_grow, a);
     ((void (*)(void *, f32))(SeasonGauge_SetValue))(fn_1_246094(self + 0x100), 0.5f);
     PictureHolder_Set(self + 0x104, Picture_AddEmpty(NodeHolder_Get(self + 0xF4)));
     Picture_SetAutoPos(PictureHolder_Access(self + 0x104), 0);
-    SeasonLayout_GetPicturePosition(&v2, 0xC06, 0x40041C00);
+    SeasonLayout_GetPicturePosition(&v2, FILE_season_grow, 0x40041C00);
     Pane_SetPos(PictureHolder_Access(self + 0x104), &v2);
     PictureHolder_Set(self + 0x110, Picture_AddEmpty(NodeHolder_Get(self + 0xF4)));
-    Picture_Load(PictureHolder_Access(self + 0x110), 0xC06, b[((s32 (*)(void))(fn_1_605760))()]);
-    SeasonLayout_GetPicturePosition(&v3, 0xC06, 0x40041BEC);
+    Picture_Load(PictureHolder_Access(self + 0x110), FILE_season_grow, b[((s32 (*)(void))(fn_1_605760))()]);
+    SeasonLayout_GetPicturePosition(&v3, FILE_season_grow, 0x40041BEC);
     Pane_SetPos(PictureHolder_Access(self + 0x110), &v3);
     VF0(PictureHolder_Access(self + 0x110));
     PictureHolder_Set(self + 0x114, Picture_AddEmpty(NodeHolder_Get(self + 0xF4)));
-    SeasonLayout_GetPicturePosition(&v4, 0xC06, 0x40041BF4);
+    SeasonLayout_GetPicturePosition(&v4, FILE_season_grow, 0x40041BF4);
     Pane_SetPos(PictureHolder_Access(self + 0x114), &v4);
     Picture_SetAutoPos(PictureHolder_Access(self + 0x114), 0);
     ((void (*)(void *, void *))(GradeIconHolder_Set))(self + 0x108, W(SeasonGradeIcon_New)(NodeHolder_Get(self + 0xF4)));
     Pane_SetRoot(GradeIconHolder_Get(self + 0x108), 0);
-    SeasonLayout_GetPicturePosition(&v5, 0xC06, 0x40041BE8);
+    SeasonLayout_GetPicturePosition(&v5, FILE_season_grow, 0x40041BE8);
     Pane_SetPos(GradeIconHolder_Get(self + 0x108), &v5);
     VF0(GradeIconHolder_Get(self + 0x108));
     NumberTextHolder_Set(self + 0x10C, NumberText_Create(NodeHolder_Get(self + 0xF4), 2, 0x10));
@@ -1399,11 +1400,11 @@ extern "C" void PlayerRatingDisplay_Build(u8 *self, void *arg1) {
     VF0(NumberTextHolder_Access(self + 0x10C));
     PictureHolder_Set(self + 0xF8, Picture_AddEmpty(NodeHolder_Get(self + 0xF4)));
     Picture_SetAutoPos(PictureHolder_Access(self + 0xF8), 0);
-    SeasonLayout_GetPicturePosition(&v6, 0xC06, 0x40041C50);
+    SeasonLayout_GetPicturePosition(&v6, FILE_season_grow, 0x40041C50);
     Pane_SetPos(PictureHolder_Access(self + 0xF8), &v6);
     VF0(PictureHolder_Access(self + 0xF8));
     PictureHolder_Set(self + 0xFC, Picture_AddEmpty(NodeHolder_Get(self + 0xF4)));
-    Picture_Load(PictureHolder_Access(self + 0xFC), 0xC06, 0x40042FD4);
+    Picture_Load(PictureHolder_Access(self + 0xFC), FILE_season_grow, 0x40042FD4);
     VF0(PictureHolder_Access(self + 0xFC));
     for (i = 0; i < 3; i++) {
         void **p = (void **)(self + 0x118) + i;
@@ -1510,10 +1511,10 @@ extern "C" void PlayerRatingDisplay_SetRatingMode(u8 *self, s32 mode, void *p5, 
         RatingDisplayBase_SetBackground(self, 2);
     }
     if (titleText.v[kind] != 0) {
-        Picture_Load(PictureHolder_Access(self + 0x104), 0xC06, titleText.v[kind]);
+        Picture_Load(PictureHolder_Access(self + 0x104), FILE_season_grow, titleText.v[kind]);
     }
     if (kind == 0x16) {
-        Picture_Load(PictureHolder_Access(self + 0x104), 0xC06, numberText.v[n7]);
+        Picture_Load(PictureHolder_Access(self + 0x104), FILE_season_grow, numberText.v[n7]);
     }
     VF(GradeIconHolder_Get(self + 0x108), parts.v[kind].v[0]);
     x = parts.v[kind].v[1];
@@ -1538,23 +1539,25 @@ extern "C" void PlayerRatingDisplay_SetRatingMode(u8 *self, s32 mode, void *p5, 
         NumberText_SetValue(NumberTextHolder_Access(self + 0x10C), S(0x12C), 1, 0);
     }
     if (z != 0) {
-        s32 pos = ((s32 (*)(void *, void *))(PitchSlot_MirrorForHand))(p6, p5); Picture_Load(PictureHolder_Access(self + 0x114), 0xC06, rankText.v[(u8)pos]);
+        s32 pos = ((s32 (*)(void *, void *))(PitchSlot_MirrorForHand))(p6,
+            p5); Picture_Load(PictureHolder_Access(self + 0x114), FILE_season_grow, rankText.v[(u8)pos]);
         S(0x12C) = (u8)((s32 (*)(void *, void *))(Player_GetPitchLevel))(p5, p6);
         NumberText_SetValue(NumberTextHolder_Access(self + 0x10C), S(0x12C), 1, 0);
-        Picture_Load(PictureHolder_Access(self + 0x104), 0xC06, groupText.v[(u8)((s32 (*)(void *, void *))(Player_GetPitchType))(p5, p6)]);
+        Picture_Load(PictureHolder_Access(self + 0x104), FILE_season_grow, groupText.v[(u8)((s32 (*)(void *,
+            void *))(Player_GetPitchType))(p5, p6)]);
     }
     if (x != 0) {
         if (y != 0) {
             Vec682EF0 v1;
-            SeasonLayout_GetPicturePosition(&v1, 0xC06, place.b);
+            SeasonLayout_GetPicturePosition(&v1, FILE_season_grow, place.b);
             Pane_SetPos(NumberTextHolder_Access(self + 0x10C), &v1);
         } else if (z != 0) {
             Vec682EF0 v2;
-            SeasonLayout_GetPicturePosition(&v2, 0xC06, place.c);
+            SeasonLayout_GetPicturePosition(&v2, FILE_season_grow, place.c);
             Pane_SetPos(NumberTextHolder_Access(self + 0x10C), &v2);
         } else {
             Vec682EF0 v3;
-            SeasonLayout_GetPicturePosition(&v3, 0xC06, place.a);
+            SeasonLayout_GetPicturePosition(&v3, FILE_season_grow, place.a);
             Pane_SetPos(NumberTextHolder_Access(self + 0x10C), &v3);
         }
     }
@@ -1567,7 +1570,7 @@ __declspec(section ".rodata") static MarkerPictures lbl_1_rodata_41450 = { 0x400
 /* Selects the artwork for the direction of the rating comparison. */
 void PlayerRatingDisplay_SetComparisonMarkerArtwork(u8 *arg0, s32 arg1) {
     MarkerPictures s = lbl_1_rodata_41450;
-    Picture_Load(PictureHolder_Access(arg0 + 0xF8), 0xC06, ((s32 *)&s)[arg1]);
+    Picture_Load(PictureHolder_Access(arg0 + 0xF8), FILE_season_grow, ((s32 *)&s)[arg1]);
 }
 
 /* Shows one normalized player rating and updates its displayed component numbers. */

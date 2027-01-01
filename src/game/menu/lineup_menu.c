@@ -1,5 +1,6 @@
 /* Functions from 0x000F6750 to 0x000F97C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/menu/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -262,8 +263,8 @@ extern "C" void LineupMenu_BuildTeamBanner(ObjF6EF4 *arg0, void *arg1) {
     f32 b[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, 0x69B, 0x40019664);
-    Layout_LoadPoint(b, 0x69B, 0x40019668);
+    Layout_LoadPoint(a, FILE_env_order_common, 0x40019664);
+    Layout_LoadPoint(b, FILE_env_order_common, 0x40019668);
     Vec_AddSelf(b, a);
     LineupMenu_CreateTeamBanner(arg0, arg1, b[0], b[1]);
 }
@@ -278,8 +279,8 @@ extern "C" void LineupMenu_CreateTeamBanner(ObjF6EF4 *arg0, void *arg1, f32 x, f
 extern "C" void LineupMenu_BuildHeader(void *arg0) {
     f32 a[2] __attribute__((aligned(16)));
     Math_ClearVec4(a);
-    Layout_LoadPoint(a, 0x69B, 0x40019668);
-    Screen_AddPictureGroupAt(arg0, 0x69B, 0x4001981C, 7, a[0], a[1]);
+    Layout_LoadPoint(a, FILE_env_order_common, 0x40019668);
+    Screen_AddPictureGroupAt(arg0, FILE_env_order_common, 0x4001981C, 7, a[0], a[1]);
 }
 
 /* Creates the background team logo widget for the active lineup side. */
@@ -346,8 +347,8 @@ extern "C" void LineupMenu_BuildControlTag(ObjF6EF4 *arg0) {
     f32 b[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, 0x69B, 0x40019660);
-    Layout_LoadPoint(b, 0x69B, 0x40019668);
+    Layout_LoadPoint(a, FILE_env_order_common, 0x40019660);
+    Layout_LoadPoint(b, FILE_env_order_common, 0x40019668);
     Vec_AddSelf(b, a);
     Screen_AddLoadedPictureAt(arg0, ControlTag_GetPicture((s32)((void *)ControlTag_PickOwner((s32)Match_GetGameMode(), (s32)Match_GetControlMode(), arg0->vfDC())), 0), 7, b[0], b[1]);
 }

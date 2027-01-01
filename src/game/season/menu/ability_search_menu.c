@@ -1,5 +1,6 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
@@ -139,7 +140,13 @@ extern void Menu_SetButtonDisabled(void *, s32);
 #pragma cplusplus reset
 
 typedef struct { s32 code; s32 state; u8 flag; } Key554B14;
-const s32 lbl_1_rodata_372B0[128] = { 0xB6C, 0x0, 0xA, 0xB, 0xC, 0xD, 0x84, 0xE, 0xF, 0x10, 0x11, 0x84, 0x34, 0x35, 0x38, 0x39, 0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F, 0x40, 0x41, 0x43, 0x45, 0x46, 0x0, 0x0, 0x4, 0x9, 0x84, 0x47, 0x48, 0x49, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x2, 0x0, 0x0, 0x84, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x1A, 0x1C, 0x1D, 0x1E, 0x1F, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x0, 0x3, 0x7, 0x4, 0x8, 0x84, 0x5, 0x6, 0x0, 0x0, 0x84, 0x27, 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F, 0x30, 0x31, 0x32, 0x0, 0x0, 0x0, 0x74, 0x7C, 0x7D, 0x7E, 0x7F, 0x4A, 0x4B, 0x4D, 0x4F, 0x51, 0x52, 0x53, 0x55, 0x56, 0x57, 0x59, 0x5B, 0x5D, 0x5F, 0x61, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
+const s32 lbl_1_rodata_372B0[128] = { FILE_season_search_ability, 0x0, 0xA, 0xB, 0xC, 0xD, 0x84, 0xE, 0xF, 0x10, 0x11,
+    0x84, 0x34, 0x35, 0x38, 0x39, 0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F, 0x40, 0x41, 0x43, 0x45, 0x46, 0x0, 0x0, 0x4, 0x9,
+    0x84, 0x47, 0x48, 0x49, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1,
+    0x2, 0x0, 0x0, 0x84, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x1A, 0x1C, 0x1D, 0x1E, 0x1F, 0x20, 0x21, 0x22, 0x23,
+    0x24, 0x25, 0x26, 0x0, 0x3, 0x7, 0x4, 0x8, 0x84, 0x5, 0x6, 0x0, 0x0, 0x84, 0x27, 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D,
+    0x2E, 0x2F, 0x30, 0x31, 0x32, 0x0, 0x0, 0x0, 0x74, 0x7C, 0x7D, 0x7E, 0x7F, 0x4A, 0x4B, 0x4D, 0x4F, 0x51, 0x52, 0x53,
+    0x55, 0x56, 0x57, 0x59, 0x5B, 0x5D, 0x5F, 0x61, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
 const s32 pairs554B14[38] = { 0x35, 0x36, 0x38, 0x37, 0x41, 0x42, 0x45, 0x44, 0x18, 0x19, 0x1a, 0x1b, 0x32, 0x33, 0x4b, 0x4c,
         0x4d, 0x4e, 0x4f, 0x50, 0x53, 0x54, 0x57, 0x58, 0x59, 0x5a, 0x5b, 0x5c, 0x5d, 0x5e, 0x5f, 0x60, 0x62, 0x63, 0x64, 0x65, 0x66, 0x67 };
 const s32 triples554B14[6] = { 0x20, 0x80, 0x82, 0x21, 0x81, 0x83 };
@@ -164,7 +171,7 @@ void AbilitySearchMenu_RequestFiles(void *arg0) {
 /* Sets up the ability search filters screen. */
 void AbilitySearchMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0xB6C, lbl_1_data_147220);
+    Screen_AddTitle(arg0, FILE_season_search_ability, lbl_1_data_147220);
     AbilitySearchMenu_BuildFilterControls(arg0);
     AbilitySearchMenu_InitFilterCursors(arg0);
     AbilitySearchMenu_SetFilterStep(arg0, 0);
@@ -772,18 +779,18 @@ void AbilitySearchMenu_BuildFilterControls(void *arg0) {
     PlayerSearch_GetAbilityFilters(SearchSession_Get(), self->key);
     self->x3270 = TabPanel_New(Screen_GetLayer(self, 9), 5, 0);
     Pane_SetRoot(self->x3270, 0);
-    TabPanel_SetTabPictures(self->x3270, 0xb6c, A.a, 0x18);
-    TabPanel_SetTabPictures(self->x3270, 0xb6c, B.a, 0x18);
-    TabPanel_SetTabPictures(self->x3270, 0xb6c, C.a, 0x18);
-    TabPanel_SetTabPictures(self->x3270, 0xb6c, D.a, 0x18);
-    TabPanel_SetTabPictures(self->x3270, 0xb6c, E.a, 0x18);
-    PageArrows_MoveIconsToLayout(self->x3270, 0xb6c, I.a);
-    SeasonHelpArrows_SetButtonPositions(self->x3270, 0xb6c, H.a);
+    TabPanel_SetTabPictures(self->x3270, FILE_season_search_ability, A.a, 0x18);
+    TabPanel_SetTabPictures(self->x3270, FILE_season_search_ability, B.a, 0x18);
+    TabPanel_SetTabPictures(self->x3270, FILE_season_search_ability, C.a, 0x18);
+    TabPanel_SetTabPictures(self->x3270, FILE_season_search_ability, D.a, 0x18);
+    TabPanel_SetTabPictures(self->x3270, FILE_season_search_ability, E.a, 0x18);
+    PageArrows_MoveIconsToLayout(self->x3270, FILE_season_search_ability, I.a);
+    SeasonHelpArrows_SetButtonPositions(self->x3270, FILE_season_search_ability, H.a);
     a3C_555050(self->x3270, 5);
     for (i = 0; i < 2; i++) {
         self->x3268[i] = SeasonButton_New(Screen_GetLayer(self, 0xc), i);
         Pane_SetRoot(self->x3268[i], 0);
-        SeasonLayout_GetPicturePosition(&v70, 0xb6c, J.a[i]);
+        SeasonLayout_GetPicturePosition(&v70, FILE_season_search_ability, J.a[i]);
         Pane_SetPos(self->x3268[i], &v70);
     }
     AbilitySearchMenu_RefreshFilterButtons(self);
@@ -795,11 +802,11 @@ void AbilitySearchMenu_BuildFilterControls(void *arg0) {
                 self->x346c[i][j] = AbilityPlate_New(c_0);
                 Pane_SetRoot(self->x346c[i][j], 0);
                 if (AbilitySearchMenu_IsGradedAbility((s32)self, i, j)) {
-                    SeasonLayout_GetGridCellPosition(&v60, 0xb6c, F.a, j - j / 5, 4);
+                    SeasonLayout_GetGridCellPosition(&v60, FILE_season_search_ability, F.a, j - j / 5, 4);
                     Math_CopyVec4_F118(&v90, &v60);
                     flag = 1;
                 } else {
-                    SeasonLayout_GetGridCellPosition(&v50, 0xb6c, G.a, j, 5);
+                    SeasonLayout_GetGridCellPosition(&v50, FILE_season_search_ability, G.a, j, 5);
                     Math_CopyVec4_F118(&v90, &v50);
                     flag = 0;
                 }
@@ -808,9 +815,9 @@ void AbilitySearchMenu_BuildFilterControls(void *arg0) {
                 if (key.a == 0x84) {
                     b10_555050(self->x346c[i][j], 0);
                 }
-                SeasonLayout_GetPicturePosition(&v40, 0xb6c, K.a[1]);
+                SeasonLayout_GetPicturePosition(&v40, FILE_season_search_ability, K.a[1]);
                 Math_CopyVec4_F118(&v90, &v40);
-                self->x3278[i][j] = Picture_AddFromFile(self->x346c[i][j], 0xb6c, n, 0);
+                self->x3278[i][j] = Picture_AddFromFile(self->x346c[i][j], FILE_season_search_ability, n, 0);
                 Pane_SetRoot(self->x3278[i][j], 0);
                 Pane_AddPos(self->x3278[i][j], &v90);
                 b10_555050(self->x3278[i][j], ((s32(*)(void *, void *))AbilitySearchMenu_TryCyclePairedAbility)(self, &key));
@@ -822,7 +829,7 @@ void AbilitySearchMenu_BuildFilterControls(void *arg0) {
     }
     self->x3274 = HelpBox_New(Screen_GetLayer(self, 9), 0x100, 0x30);
     Pane_SetRoot(self->x3274, 0);
-    SeasonLayout_GetPicturePosition(&v30, 0xb6c, m);
+    SeasonLayout_GetPicturePosition(&v30, FILE_season_search_ability, m);
     Pane_SetPos(self->x3274, &v30);
     HelpBox_SetLines(self->x3274, 2);
     self->x3660 = CursorFrame_New(Screen_GetLayer(self, 9), 0);

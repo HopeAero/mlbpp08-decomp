@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/types.h"
 #include "game/screen.h"
@@ -339,7 +340,7 @@ extern "C" void Pennant_SetTitle(void *self_, s32 n, s32 x, s32 num) {
     layout = ((u8 *)self_) + 0x230;
     picture = ((u8 *)self_) + 0x1A0;
     for (i = 0; i < 6; i++, cell += 0x10, layout += 0x10, picture += 0x18) {
-        *(s32 *)(cell + 0x23C) = (s32)FileData_LoadPalette(0x458, id);
+        *(s32 *)(cell + 0x23C) = (s32)FileData_LoadPalette(FILE_victorydemo, id);
         TextureReplace_SetSource(picture, layout);
     }
     ((void (*)(void *, f32, f32))TextureScroll_SetSpeed)(((u8 *)self_) + 0x160, 0.0f, (f32)(x << 4));
@@ -373,13 +374,13 @@ void Pennant_Build(void * self_, void * arg1) {
         self->m[i] = p;
         Screen_AttachNode(p, arg1);
         void *q = self->m[i];
-        ModelNode_SetModel(q, FileData_LoadModel(0x458, ids.a[i]));
+        ModelNode_SetModel(q, FileData_LoadModel(FILE_victorydemo, ids.a[i]));
         ModelNode_SetRenderState(self->m[i], r);
     }
     if (r) r->v08();
     {
-        void *a = FileData_LoadTexture(0x458, 0x4000BF80);
-        void *b = FileData_LoadPalette(0x458, 0x4000BFA4);
+        void *a = FileData_LoadTexture(FILE_victorydemo, 0x4000BF80);
+        void *b = FileData_LoadPalette(FILE_victorydemo, 0x4000BFA4);
 
         for (s32 j = 1; j <= 4; j++) {
             set7541D4(&self->desc[j], a, b);
@@ -389,15 +390,15 @@ void Pennant_Build(void * self_, void * arg1) {
         }
     }
     {
-        c = FileData_LoadTexture(0x458, 0x40007A80);
-        set7541D4(&self->desc[5], c, FileData_LoadPalette(0x458, 0x40007AA4));
+        c = FileData_LoadTexture(FILE_victorydemo, 0x40007A80);
+        set7541D4(&self->desc[5], c, FileData_LoadPalette(FILE_victorydemo, 0x40007AA4));
         TextureReplace_SetTarget(&self->anm[5], c);
         TextureReplace_SetSource(&self->anm[5], &self->desc[5]);
         TextureScroll_SetTexture(&self->obj[5], (s32)c);
     }
     {
-        c = FileData_LoadTexture(0x458, 0x40010E00);
-        set7541D4(&self->desc[0], c, FileData_LoadPalette(0x458, 0x40010E24));
+        c = FileData_LoadTexture(FILE_victorydemo, 0x40010E00);
+        set7541D4(&self->desc[0], c, FileData_LoadPalette(FILE_victorydemo, 0x40010E24));
         TextureReplace_SetTarget(&self->anm[0], c);
         TextureReplace_SetSource(&self->anm[0], &self->desc[0]);
     }
@@ -658,7 +659,7 @@ extern "C" void CelebrationCast_AssignParts(void *arg0, void *arg1, s32 count, s
                 ((Group754B68 *)arg0)->model[i]->alive = alive;
                 CelebrationActor_SetPart((Model755400 *)((Group754B68 *)arg0)->model[i], kind, ((Group754B68 *)arg0)->loop, active);
                 ((Group754B68 *)arg0)->model[i]->show(1);
-                DressedFieldModel_SetClip((u8 *)(((Group754B68 *)arg0)->model[i]), 0x458, step[i].clip);
+                DressedFieldModel_SetClip((u8 *)(((Group754B68 *)arg0)->model[i]), FILE_victorydemo, step[i].clip);
                 ((Group754B68 *)arg0)->model[i]->start(1);
             } else {
                 ((Group754B68 *)arg0)->model[i]->show(0);
@@ -683,12 +684,12 @@ extern "C" void CelebrationCast_AssignParts(void *arg0, void *arg1, s32 count, s
 extern "C" void CelebrationCast_StartUnusedFirstShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)(arg0 + 0x48) = FileData_GetAddress(0x458, 0x400E1B64);
+    *(void **)(arg0 + 0x48) = FileData_GetAddress(FILE_victorydemo, 0x400E1B64);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
         if (*(s32 *)(*(u8 **)(arg0 + 0x48) + off) != 0) {
-            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(0x458, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
+            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
         }
     }
     *(s32 *)(arg0 + 0x4C) = 0;
@@ -699,12 +700,12 @@ extern "C" void CelebrationCast_StartUnusedFirstShot(u8 *arg0) {
 extern "C" void CelebrationCast_StartUnusedSecondShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)(arg0 + 0x48) = FileData_GetAddress(0x458, 0x400E1FB0);
+    *(void **)(arg0 + 0x48) = FileData_GetAddress(FILE_victorydemo, 0x400E1FB0);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
         if (*(s32 *)(*(u8 **)(arg0 + 0x48) + off) != 0) {
-            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(0x458, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
+            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
         }
     }
     *(s32 *)(arg0 + 0x4C) = 0;
@@ -715,12 +716,12 @@ extern "C" void CelebrationCast_StartUnusedSecondShot(u8 *arg0) {
 extern "C" void CelebrationCast_StartUnusedThirdShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)(arg0 + 0x48) = FileData_GetAddress(0x458, 0x400E2150);
+    *(void **)(arg0 + 0x48) = FileData_GetAddress(FILE_victorydemo, 0x400E2150);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
         if (*(s32 *)(*(u8 **)(arg0 + 0x48) + off) != 0) {
-            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(0x458, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
+            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
         }
     }
     *(s32 *)(arg0 + 0x4C) = 0;
@@ -733,12 +734,12 @@ extern u8 lbl_1_data_168780[56];
 extern "C" void CelebrationCast_StartFirstShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)(arg0 + 0x48) = FileData_GetAddress(0x458, 0x400E2478);
+    *(void **)(arg0 + 0x48) = FileData_GetAddress(FILE_victorydemo, 0x400E2478);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
         if (*(s32 *)(*(u8 **)(arg0 + 0x48) + off) != 0) {
-            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(0x458, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
+            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
         }
     }
     *(s32 *)(arg0 + 0x4C) = 0;
@@ -749,12 +750,12 @@ extern "C" void CelebrationCast_StartFirstShot(u8 *arg0) {
 extern "C" void CelebrationCast_StartSecondShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)(arg0 + 0x48) = FileData_GetAddress(0x458, 0x400E28D0);
+    *(void **)(arg0 + 0x48) = FileData_GetAddress(FILE_victorydemo, 0x400E28D0);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
         if (*(s32 *)(*(u8 **)(arg0 + 0x48) + off) != 0) {
-            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(0x458, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
+            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
         }
     }
     *(s32 *)(arg0 + 0x4C) = 0;
@@ -765,12 +766,12 @@ extern "C" void CelebrationCast_StartSecondShot(u8 *arg0) {
 extern "C" void CelebrationCast_StartThirdShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)(arg0 + 0x48) = FileData_GetAddress(0x458, 0x400E2AF4);
+    *(void **)(arg0 + 0x48) = FileData_GetAddress(FILE_victorydemo, 0x400E2AF4);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
         if (*(s32 *)(*(u8 **)(arg0 + 0x48) + off) != 0) {
-            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(0x458, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
+            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
         }
     }
     *(s32 *)(arg0 + 0x4C) = 0;
@@ -783,12 +784,12 @@ extern "C" void CelebrationCast_StartThirdShot(u8 *arg0) {
 void CelebrationCast_StartGroupShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)(arg0 + 0x48) = FileData_GetAddress(0x458, 0x400E36B0);
+    *(void **)(arg0 + 0x48) = FileData_GetAddress(FILE_victorydemo, 0x400E36B0);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
         if (*(s32 *)(*(u8 **)(arg0 + 0x48) + off) != 0) {
-            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(0x458, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
+            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
         }
     }
     *(s32 *)(arg0 + 0x4C) = 0;
@@ -799,12 +800,12 @@ void CelebrationCast_StartGroupShot(u8 *arg0) {
 void CelebrationCast_StartPennantShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)(arg0 + 0x48) = FileData_GetAddress(0x458, 0x400E3734);
+    *(void **)(arg0 + 0x48) = FileData_GetAddress(FILE_victorydemo, 0x400E3734);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
         if (*(s32 *)(*(u8 **)(arg0 + 0x48) + off) != 0) {
-            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(0x458, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
+            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
         }
     }
     *(s32 *)(arg0 + 0x4C) = 0;

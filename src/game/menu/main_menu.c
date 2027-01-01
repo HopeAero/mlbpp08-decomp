@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/menu/types.h"
 #include "game/screen.h"
@@ -554,36 +555,36 @@ struct MainMenu {
 
 /* Tables of the main menu, in the order the original file has them in .data. */
 static TeamArt sTeamArt[30] = {
-    { 183, 0x40000020, 0x40008260 },
-    { 184, 0x40000020, 0x40008260 },
-    { 185, 0x40000020, 0x40008260 },
-    { 186, 0x40000020, 0x40008260 },
-    { 187, 0x40000020, 0x40008260 },
-    { 188, 0x40000020, 0x40008260 },
-    { 189, 0x40000020, 0x40008260 },
-    { 190, 0x40000020, 0x40008260 },
-    { 191, 0x40000020, 0x40008260 },
-    { 192, 0x40000020, 0x40008260 },
-    { 193, 0x40000020, 0x40008260 },
-    { 194, 0x40000020, 0x40008260 },
-    { 195, 0x40000020, 0x40008260 },
-    { 196, 0x40000020, 0x40008260 },
-    { 197, 0x40000020, 0x40008260 },
-    { 198, 0x40000020, 0x40008260 },
-    { 199, 0x40000020, 0x40008260 },
-    { 200, 0x40000020, 0x40008260 },
-    { 201, 0x40000020, 0x40008260 },
-    { 202, 0x40000020, 0x40008260 },
-    { 203, 0x40000020, 0x40008260 },
-    { 204, 0x40000020, 0x40008260 },
-    { 205, 0x40000020, 0x40008260 },
-    { 206, 0x40000020, 0x40008260 },
-    { 207, 0x40000020, 0x40008260 },
-    { 208, 0x40000020, 0x40008260 },
-    { 209, 0x40000020, 0x40008260 },
-    { 210, 0x40000020, 0x40008260 },
-    { 211, 0x40000020, 0x40008260 },
-    { 212, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu01, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu02, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu03, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu04, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu05, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu06, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu07, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu08, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu09, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu10, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu11, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu12, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu13, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu14, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu15, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu16, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu17, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu18, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu19, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu20, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu21, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu22, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu23, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu24, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu25, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu26, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu27, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu28, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu29, 0x40000020, 0x40008260 },
+    { FILE_env_mainmenu30, 0x40000020, 0x40008260 },
 };
 /* The three texture packs of the labels and their palettes. */
 static s32 sLabelTex[3] = { 0x4002A920, 0x400BB940, 0x400C3BA0 };
@@ -634,7 +635,7 @@ static s32 sPulseWait = 120;
 typedef struct Vec { f32 v[3]; } __attribute__((aligned(16))) Vec;
 typedef struct FRect { f32 x, y, w, h; } __attribute__((aligned(16))) FRect;
 typedef struct Color { f32 r, g, b, a; } __attribute__((aligned(16))) Color;
-static const s32 sTeamRequest[3] = { 0xB3, 0xD96, 0 };
+static const s32 sTeamRequest[3] = { FILE_env_mainmenu, FILE_env_remocon, 0 };
 
 /* Creates the main menu for the scene manager. */
 void* MainMenu_New(void* arg0) {
@@ -1025,7 +1026,7 @@ extern "C" void MainMenu_Update(MainMenu *self) {
 
     if (moved) {
         Screen_AttachNode(self->flash, (void *)&self->buttonPart[1][ListCursor_GetIndex(self->cursor)]);
-        pos = Layout_GetPlace(0xB3, sFlashLocator[ListCursor_GetIndex(self->cursor)]);
+        pos = Layout_GetPlace(FILE_env_mainmenu, sFlashLocator[ListCursor_GetIndex(self->cursor)]);
         Pane_SetPosXY(self->flash, pos[0], pos[1]);
         self->helpText->SetText((u16 *)MainMenu_GetHelpText(sModeHelp[MainMenu_GetChosenMode(self)]));
         MainMenu_SortButtons(self);
@@ -1306,12 +1307,12 @@ extern "C" void MainMenu_Build(MainMenu *self) {
     Screen_AddHelpItem(self, 4);
 
     self->helpArt = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->helpArt, 0xB3, 0x40000C64);
-    SurfBuilder_AddFromFile(self->helpArt, 0xB3, 0x40000D3C);
-    SurfBuilder_AddFromFile(self->helpArt, 0xB3, 0x40000CAC);
-    SurfBuilder_AddFromFile(self->helpArt, 0xB3, 0x40000D84);
-    SurfBuilder_AddFromFile(self->helpArt, 0xB3, 0x40000CF4);
-    SurfBuilder_AddFromFile(self->helpArt, 0xB3, 0x40000DCC);
+    SurfBuilder_AddFromFile(self->helpArt, FILE_env_mainmenu, 0x40000C64);
+    SurfBuilder_AddFromFile(self->helpArt, FILE_env_mainmenu, 0x40000D3C);
+    SurfBuilder_AddFromFile(self->helpArt, FILE_env_mainmenu, 0x40000CAC);
+    SurfBuilder_AddFromFile(self->helpArt, FILE_env_mainmenu, 0x40000D84);
+    SurfBuilder_AddFromFile(self->helpArt, FILE_env_mainmenu, 0x40000CF4);
+    SurfBuilder_AddFromFile(self->helpArt, FILE_env_mainmenu, 0x40000DCC);
     Screen_AttachNode(&self->helpFrame, (void *)Screen_GetLayer(self, 1));
     Pane_SetRoot(&self->helpFrame, 0);
     Picture_SetData(&self->helpFrame, SurfBuilder_Build(self->helpArt, 1));
@@ -1326,7 +1327,7 @@ extern "C" void MainMenu_Build(MainMenu *self) {
             Node3D_SetIgnoreParent(&self->ringNode[ri][rj], 0);
             Node3D_SetRotationZ(&self->ringNode[ri][rj],
                         Math_WrapAngle(self, 6.2831855f * (rj / 8.0f)));
-            self->ringSprite[ri][rj] = PictureModel_NewFromGroup(&self->ringNode[ri][rj], 0xB3, ringArt.id[ri], 1.0f,
+            self->ringSprite[ri][rj] = PictureModel_NewFromGroup(&self->ringNode[ri][rj], FILE_env_mainmenu, ringArt.id[ri], 1.0f,
                                                  1.0f, 1);
             Node3D_SetIgnoreParent(self->ringSprite[ri][rj], 0);
             Node3D_SetY(self->ringSprite[ri][rj], -1250.0f);
@@ -1339,7 +1340,7 @@ extern "C" void MainMenu_Build(MainMenu *self) {
     self->unk30B0 = (MenuWidget *)Screen_CreatePanel((void *)Screen_GetLayer(self, 4), 6);
     Pane_SetRoot(self->unk30B0, 0);
     self->unk30B0->vf3C(486.0f, 92.0f);
-    pos = Layout_GetPlace(0xB3, 0x40000090);
+    pos = Layout_GetPlace(FILE_env_mainmenu, 0x40000090);
     Pane_SetPosXY(self->unk30B0, pos[0], pos[1]);
 
     self->teamTex = FileData_LoadTexture(sTeamArt[self->teamPick].pack, sTeamArt[self->teamPick].tex);
@@ -1352,16 +1353,16 @@ extern "C" void MainMenu_Build(MainMenu *self) {
 
     self->helpText = Label_Add((void *)Screen_GetLayer(self, 4), 0x90, 0x30);
     Pane_SetRoot(self->helpText, 0);
-    pos = Layout_GetPlace(0xB3, 0x400000C8);
+    pos = Layout_GetPlace(FILE_env_mainmenu, 0x400000C8);
     Pane_SetPosXY(self->helpText, pos[0], pos[1]);
     self->helpText->SetText((u16 *)MainMenu_GetHelpText(sModeHelp[MainMenu_GetChosenMode(self)]));
 
-    self->ovalArt[0][0] = FileData_LoadTexture(0xB3, 0x4006AB80);
-    self->ovalArt[0][1] = FileData_LoadPalette(0xB3, 0x4007ADC0);
-    self->ovalArt[1][0] = FileData_LoadTexture(0xB3, 0x4008B040);
-    self->ovalArt[1][1] = FileData_LoadPalette(0xB3, 0x4009B280);
-    self->ovalArt[2][0] = FileData_LoadTexture(0xB3, 0x4007ADE0);
-    self->ovalArt[2][1] = FileData_LoadPalette(0xB3, 0x4008B020);
+    self->ovalArt[0][0] = FileData_LoadTexture(FILE_env_mainmenu, 0x4006AB80);
+    self->ovalArt[0][1] = FileData_LoadPalette(FILE_env_mainmenu, 0x4007ADC0);
+    self->ovalArt[1][0] = FileData_LoadTexture(FILE_env_mainmenu, 0x4008B040);
+    self->ovalArt[1][1] = FileData_LoadPalette(FILE_env_mainmenu, 0x4009B280);
+    self->ovalArt[2][0] = FileData_LoadTexture(FILE_env_mainmenu, 0x4007ADE0);
+    self->ovalArt[2][1] = FileData_LoadPalette(FILE_env_mainmenu, 0x4008B020);
 
     for (bi = 0; bi < 12; bi++) {
 
@@ -1445,7 +1446,7 @@ extern "C" void MainMenu_Build(MainMenu *self) {
     }
     MainMenu_SortButtons(self);
 
-    self->flashImages.pack = 0xB3;
+    self->flashImages.pack = FILE_env_mainmenu;
     self->flashImages.images[0] = 0x40000FBC;
     self->flashImages.images[1] = 0x40001094;
     self->flashImages.images[2] = 0x4000116C;
@@ -1462,15 +1463,15 @@ extern "C" void MainMenu_Build(MainMenu *self) {
     self->flash = (MenuWidget *)CursorFrame_New(&self->buttonPart[1][ListCursor_GetIndex(self->cursor)], 0);
     CursorFrame_SetSize(self->flash, 96.0f, 112.0f);
     CursorFrame_SetOwnPicture(self->flash, &self->flashImages);
-    pos = Layout_GetPlace(0xB3, sFlashLocator[ListCursor_GetIndex(self->cursor)]);
+    pos = Layout_GetPlace(FILE_env_mainmenu, sFlashLocator[ListCursor_GetIndex(self->cursor)]);
     Pane_SetPosXY(self->flash, pos[0], pos[1]);
     self->flash->SetVisible(0);
 
     for (fi = 0; fi < 12; fi++) {
         for (fj = 0; fj < 4; fj++) {
             mode = &sModes[sButtonMode[fi % 12]];
-            void *tex = FileData_LoadTexture(0xB3, mode->tex);
-            void *pal = FileData_LoadPalette(0xB3, mode->pal);
+            void *tex = FileData_LoadTexture(FILE_env_mainmenu, mode->tex);
+            void *pal = FileData_LoadPalette(FILE_env_mainmenu, mode->pal);
             {
             Color d, c, b, a;
             cornerA = *(Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -1508,7 +1509,7 @@ extern "C" void MainMenu_Build(MainMenu *self) {
 
     for (mi = 0; mi < 2; mi++) {
         self->remoteArt[mi] = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(self->remoteArt[mi], 0xB3, sRemoteArt[mi]);
+        SurfBuilder_AddGroup(self->remoteArt[mi], FILE_env_mainmenu, sRemoteArt[mi]);
         Screen_AttachNode(&self->remoteNode[mi], (void *)Screen_GetLayer(self, 6));
         Pane_SetRoot(&self->remoteNode[mi], 0);
         Picture_SetData(&self->remoteNode[mi], SurfBuilder_Build(self->remoteArt[mi], 1));

@@ -1,5 +1,6 @@
 /* Functions from 0x001B6D20 to 0x001B952C of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/2d/picture.h"
 #include "engine/file/file_data.h"
@@ -278,16 +279,16 @@ void * Label_SetFont(void * arg0_, s32 k) {
     if (p->font != 0) {
         switch (p->kind) {
         default:
-            p->font[0] = (s32)((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(0x1F), (s32)(0x40000020));
-            p->font[1] = (s32)((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(0x1F), (s32)(0x40020060));
-            p->font[2] = (s32)((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(0x1F), (s32)(0x400300A0));
+            p->font[0] = (s32)((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(FILE_env_common), (s32)(0x40000020));
+            p->font[1] = (s32)((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(FILE_env_common), (s32)(0x40020060));
+            p->font[2] = (s32)((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(FILE_env_common), (s32)(0x400300A0));
             break;
         case 1:
-            p->font[0] = (s32)((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(0x647), (s32)(0x40000020));
+            p->font[0] = (s32)((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(FILE_env_menu_common), (s32)(0x40000020));
             break;
         case 2:
-            p->font[0] = (s32)((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(0x647), (s32)(0x40010060));
-            p->font[1] = (s32)((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(0x647), (s32)(0x400500A0));
+            p->font[0] = (s32)((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(FILE_env_menu_common), (s32)(0x40010060));
+            p->font[1] = (s32)((s32 (*)(s32, s32))FileData_LoadTexture)((s32)(FILE_env_menu_common), (s32)(0x400500A0));
             break;
         }
     }

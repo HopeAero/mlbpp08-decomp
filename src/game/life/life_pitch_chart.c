@@ -1,5 +1,6 @@
 /* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
@@ -309,7 +310,7 @@ void LifePitchChart_Build(void *arg0, void *arg1) {
     Pane_SetRoot(self + 0x1BC0, 0);
     Screen_AttachNode(self + 0x1CA0, self + 0x1BC0);
     Pane_SetRoot(self + 0x1CA0, 0);
-    Picture_Load(self + 0x1CA0, 0x29F, titleTex4055);
+    Picture_Load(self + 0x1CA0, FILE_env_ability_plate, titleTex4055);
     *(void **)(self + 0x1DA0) = SurfBuilder_Create(0x40);
     Screen_AttachNode(self + 0x1DB0, self + 0x1BC0);
     Pane_SetRoot(self + 0x1DB0, 0);
@@ -327,7 +328,7 @@ void LifePitchChart_Build(void *arg0, void *arg1) {
             Screen_AttachNode(self + 0x2AF0 + i * 0x100, self + 0x1BC0);
             Pane_SetRoot(self + 0x2AF0 + i * 0x100, 0);
             Picture_SetAutoPos(self + 0x2AF0 + i * 0x100, 0);
-            *(s32 *)(self + 0x2AE8) = (s32)FileData_LoadPalette(0x29F, 0x40096EC0);
+            *(s32 *)(self + 0x2AE8) = (s32)FileData_LoadPalette(FILE_env_ability_plate, 0x40096EC0);
             *(s32 *)(self + 0x2AE0) = 1;
             *(void **)(self + 0x2AE4) = self + 0x2AE8;
         }
@@ -380,7 +381,7 @@ static inline u32 least4055(u32 value, u32 limit) {
     return r;
 }
 static inline void place4055(Label4055 *label, s32 id) {
-    s16 *at = Layout_GetPlace(0x29F, id);
+    s16 *at = Layout_GetPlace(FILE_env_ability_plate, id);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(label, at[0], at[1]);
 }
 /* shows the pitches of a pitcher; the left-handed ones are mirrored */
@@ -446,7 +447,7 @@ extern "C" void LifePitchChart_SetPlayer(Panel4055 *self, Player4055 *player) {
                 if (backs4055[i] == 0) {
                     break;
                 }
-                SurfBuilder_AddFromFile(self->backs, 0x29F, backs4055[i][k]);
+                SurfBuilder_AddFromFile(self->backs, FILE_env_ability_plate, backs4055[i][k]);
                 k++;
                 if (backs4055[i][k] == 0) {
                     break;
@@ -457,7 +458,7 @@ extern "C" void LifePitchChart_SetPlayer(Panel4055 *self, Player4055 *player) {
                 if (backs4055[i + 6] == 0) {
                     break;
                 }
-                SurfBuilder_AddFromFile(self->backs, 0x29F, backs4055[i + 6][k]);
+                SurfBuilder_AddFromFile(self->backs, FILE_env_ability_plate, backs4055[i + 6][k]);
                 k++;
             } while (backs4055[i + 6][k]);
         }
@@ -469,18 +470,18 @@ extern "C" void LifePitchChart_SetPlayer(Panel4055 *self, Player4055 *player) {
             if (i < 6) {
                 if (self->pitch[i + 6].type == 0) {
                     do {
-                        SurfBuilder_AddFromFile(self->icons[i], 0x29F, soloArrows4055[i][k]);
+                        SurfBuilder_AddFromFile(self->icons[i], FILE_env_ability_plate, soloArrows4055[i][k]);
                         k++;
                     } while (soloArrows4055[i][k]);
                 } else {
                     do {
-                        SurfBuilder_AddFromFile(self->icons[i], 0x29F, arrows4055[i][k]);
+                        SurfBuilder_AddFromFile(self->icons[i], FILE_env_ability_plate, arrows4055[i][k]);
                         k++;
                     } while (arrows4055[i][k]);
                 }
             } else {
                 do {
-                    SurfBuilder_AddFromFile(self->icons[i], 0x29F, arrows4055[i][k]);
+                    SurfBuilder_AddFromFile(self->icons[i], FILE_env_ability_plate, arrows4055[i][k]);
                     k++;
                 } while (arrows4055[i][k]);
             }
@@ -495,7 +496,7 @@ extern "C" void LifePitchChart_SetPlayer(Panel4055 *self, Player4055 *player) {
             Screen_AttachNode(&self->name[i], self->caption);
             Picture_SetAutoPos(&self->name[i], 0);
             Pane_SetRoot(&self->name[i], 0);
-            self->color = (s32)FileData_LoadPalette(0x29F, 0x40096EC0);
+            self->color = (s32)FileData_LoadPalette(FILE_env_ability_plate, 0x40096EC0);
             self->colors.count = 1;
             self->colors.list = &self->color;
             self->name[i].show(0);
@@ -503,25 +504,25 @@ extern "C" void LifePitchChart_SetPlayer(Panel4055 *self, Player4055 *player) {
                 if (i < 6) {
                     if (self->pitch[i + 6].type == 0) {
                         if (i == 1 && self->pitch[10].type) {
-                            Picture_Load(&self->name[i], 0x29F, nameTex4055[self->pitch[i].type]);
+                            Picture_Load(&self->name[i], FILE_env_ability_plate, nameTex4055[self->pitch[i].type]);
                             Picture_SetPalettes(&self->name[i], &self->colors);
                             place4055(&self->name[i], namePos4055[i]);
                         } else if (i == 5 && self->pitch[7].type) {
-                            Picture_Load(&self->name[i], 0x29F, nameTex4055[self->pitch[i].type]);
+                            Picture_Load(&self->name[i], FILE_env_ability_plate, nameTex4055[self->pitch[i].type]);
                             Picture_SetPalettes(&self->name[i], &self->colors);
                             place4055(&self->name[i], namePos4055[i]);
                         } else {
-                            Picture_Load(&self->name[i], 0x29F, nameTex4055[self->pitch[i].type]);
+                            Picture_Load(&self->name[i], FILE_env_ability_plate, nameTex4055[self->pitch[i].type]);
                             Picture_SetPalettes(&self->name[i], &self->colors);
                             place4055(&self->name[i], soloNamePos4055[i]);
                         }
                     } else {
-                        Picture_Load(&self->name[i], 0x29F, nameTex4055[self->pitch[i].type]);
+                        Picture_Load(&self->name[i], FILE_env_ability_plate, nameTex4055[self->pitch[i].type]);
                         Picture_SetPalettes(&self->name[i], &self->colors);
                         place4055(&self->name[i], namePos4055[i]);
                     }
                 } else {
-                    Picture_Load(&self->name[i], 0x29F, nameTex4055[self->pitch[i].type]);
+                    Picture_Load(&self->name[i], FILE_env_ability_plate, nameTex4055[self->pitch[i].type]);
                     place4055(&self->name[i], namePos4055[i]);
                 }
                 self->name[i].show(1);

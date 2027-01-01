@@ -1,5 +1,6 @@
 /* Functions from 0x000D1544 to 0x000D967C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -1149,8 +1150,8 @@ extern "C" void TravelMap_Build(DayMap *sp) {
     Screen_AttachNode(p + 0x400, p + 0x40);
 
     {
-        tex = FileData_LoadTexture(0x7C6, 0x4014A9A0);
-        pal = FileData_LoadPalette(0x7C6, 0x4014A9C4);
+        tex = FileData_LoadTexture(FILE_env_map_disp, 0x4014A9A0);
+        pal = FileData_LoadPalette(FILE_env_map_disp, 0x4014A9C4);
         for (i = 0; i < 63; i++) {
             cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -1168,8 +1169,8 @@ extern "C" void TravelMap_Build(DayMap *sp) {
     }
 
     {
-        tex2 = FileData_LoadTexture(0x7C6, 0x4014EBE0);
-        pal2 = FileData_LoadPalette(0x7C6, 0x4018EE20);
+        tex2 = FileData_LoadTexture(FILE_env_map_disp, 0x4014EBE0);
+        pal2 = FileData_LoadPalette(FILE_env_map_disp, 0x4018EE20);
         {
             D3B24_Color d, c, b, a;
             cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -1185,8 +1186,8 @@ extern "C" void TravelMap_Build(DayMap *sp) {
     }
 
     {
-        tex2 = FileData_LoadTexture(0x7C6, 0x4018EE40);
-        pal2 = FileData_LoadPalette(0x7C6, 0x40193080);
+        tex2 = FileData_LoadTexture(FILE_env_map_disp, 0x4018EE40);
+        pal2 = FileData_LoadPalette(FILE_env_map_disp, 0x40193080);
         {
             D3B24_Color d, c, b, a;
             cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -1204,8 +1205,8 @@ extern "C" void TravelMap_Build(DayMap *sp) {
     }
 
     {
-        tex2 = FileData_LoadTexture(0x7C6, 0x40148A20);
-        pal2 = FileData_LoadPalette(0x7C6, 0x40149060);
+        tex2 = FileData_LoadTexture(FILE_env_map_disp, 0x40148A20);
+        pal2 = FileData_LoadPalette(FILE_env_map_disp, 0x40149060);
         for (i = 0; i < 39; i++) {
             D3B24_Color d, c, b, a;
             cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -1246,8 +1247,8 @@ extern "C" void TravelMap_Build(DayMap *sp) {
     }
 
     {
-        tex2 = FileData_LoadTexture(0x7C6, 0x401494C0);
-        pal2 = FileData_LoadPalette(0x7C6, 0x40149720);
+        tex2 = FileData_LoadTexture(FILE_env_map_disp, 0x401494C0);
+        pal2 = FileData_LoadPalette(FILE_env_map_disp, 0x40149720);
         for (i = 0; i < 50; i++) {
             D3B24_Color d, c, b, a;
             cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -1263,8 +1264,8 @@ extern "C" void TravelMap_Build(DayMap *sp) {
     }
 
     {
-        tex2 = FileData_LoadTexture(0x7C6, 0x40148A20);
-        pal2 = FileData_LoadPalette(0x7C6, 0x40149280);
+        tex2 = FileData_LoadTexture(FILE_env_map_disp, 0x40148A20);
+        pal2 = FileData_LoadPalette(FILE_env_map_disp, 0x40149280);
         {
             D3B24_Color d, c, b, a;
             cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -1280,8 +1281,8 @@ extern "C" void TravelMap_Build(DayMap *sp) {
     }
 
     {
-        tex2 = FileData_LoadTexture(0x7C6, 0x40148A20);
-        pal2 = FileData_LoadPalette(0x7C6, 0x401494A0);
+        tex2 = FileData_LoadTexture(FILE_env_map_disp, 0x40148A20);
+        pal2 = FileData_LoadPalette(FILE_env_map_disp, 0x401494A0);
         {
             D3B24_Color d, c, b, a;
             cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -1297,8 +1298,8 @@ extern "C" void TravelMap_Build(DayMap *sp) {
     }
 
     {
-        tex2 = FileData_LoadTexture(0x7C6, 0x40149740);
-        pal2 = FileData_LoadPalette(0x7C6, 0x4014A980);
+        tex2 = FileData_LoadTexture(FILE_env_map_disp, 0x40149740);
+        pal2 = FileData_LoadPalette(FILE_env_map_disp, 0x4014A980);
         for (i = 0; i < 5; i++) {
             D3B24_Color d, c, b, a;
             cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -1314,8 +1315,8 @@ extern "C" void TravelMap_Build(DayMap *sp) {
     }
 
     {
-        tex2 = FileData_LoadTexture(0x7C6, 0x401930A0);
-        pal2 = FileData_LoadPalette(0x7C6, 0x401972E0);
+        tex2 = FileData_LoadTexture(FILE_env_map_disp, 0x401930A0);
+        pal2 = FileData_LoadPalette(FILE_env_map_disp, 0x401972E0);
         {
             D3B24_Color d, c, b, a;
             cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -1337,8 +1338,8 @@ extern "C" void TravelMap_Build(DayMap *sp) {
     {
         for (i = 0; i < 39; i++) {
             D3B24_Color d, c, b, a;
-            tex2 = FileData_LoadTexture(0x7C6, ((const u32 *)lbl_1_data_14AA0)[i]);
-            pal2 = FileData_LoadPalette(0x7C6, 0x401BB7E0);
+            tex2 = FileData_LoadTexture(FILE_env_map_disp, ((const u32 *)lbl_1_data_14AA0)[i]);
+            pal2 = FileData_LoadPalette(FILE_env_map_disp, 0x401BB7E0);
             cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -1363,8 +1364,8 @@ extern "C" void TravelMap_Build(DayMap *sp) {
     }
 
     {
-        tex2 = FileData_LoadTexture(0x7C6, 0x40197300);
-        pal2 = FileData_LoadPalette(0x7C6, 0x4019B540);
+        tex2 = FileData_LoadTexture(FILE_env_map_disp, 0x40197300);
+        pal2 = FileData_LoadPalette(FILE_env_map_disp, 0x4019B540);
         {
             D3B24_Color d, c, b, a;
             cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -1383,8 +1384,8 @@ extern "C" void TravelMap_Build(DayMap *sp) {
     }
 
     {
-        tex2 = FileData_LoadTexture(0x7C6, 0x401BB800);
-        pal2 = FileData_LoadPalette(0x7C6, 0x401BFA40);
+        tex2 = FileData_LoadTexture(FILE_env_map_disp, 0x401BB800);
+        pal2 = FileData_LoadPalette(FILE_env_map_disp, 0x401BFA40);
         for (i = 0; i < 18; i++) {
             D3B24_Color d, c, b, a;
             cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -1405,8 +1406,8 @@ extern "C" void TravelMap_Build(DayMap *sp) {
     }
 
     {
-        tex2 = FileData_LoadTexture(0x7C6, 0x401BFA60);
-        pal2 = FileData_LoadPalette(0x7C6, 0x401C3CA0);
+        tex2 = FileData_LoadTexture(FILE_env_map_disp, 0x401BFA60);
+        pal2 = FileData_LoadPalette(FILE_env_map_disp, 0x401C3CA0);
         {
             D3B24_Color d, c, b, a;
             cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -1507,9 +1508,9 @@ extern "C" void TravelMap_Build(DayMap *sp) {
         }
         Screen_AttachNode(p + 0xE60, p + 0xD80);
         Pane_SetRoot(p + 0xE60, 0);
-        self->textures[0] = FileData_LoadTexture(0x7C6, 0x4019B560);
-        self->textures[1] = FileData_LoadTexture(0x7C6, 0x401389E0);
-        self->palette = FileData_LoadPalette(0x7C6, 0x401BB5C0);
+        self->textures[0] = FileData_LoadTexture(FILE_env_map_disp, 0x4019B560);
+        self->textures[1] = FileData_LoadTexture(FILE_env_map_disp, 0x401389E0);
+        self->palette = FileData_LoadPalette(FILE_env_map_disp, 0x401BB5C0);
         self->image = Surf_Create(2, p + 0xC8C, 1, p + 0xC94, 6);
 
         row = 0;

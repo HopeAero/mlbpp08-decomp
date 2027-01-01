@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -1225,7 +1226,7 @@ typedef struct {
 
 void ResultScene_RequestFiles(u8 *arg0) {
     FieldScene_RequestFiles(arg0);
-    FileList_AddFile(*(void **)(arg0 + 0x1A04), 0x64A);
+    FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_herodemo);
     FileList_SetLoading(*(void **)(arg0 + 0x1A04), 1);
     *(int *)(arg0 + 0x38) = 2;
 }
@@ -1407,13 +1408,13 @@ extern "C" void ResultScene_PlaceSingleHero(u8 *arg0) {
     u32 i;
 
     (*(V32D594 **)(arg0 + 0x1A0C))->vf58(5, *(s32 *)(arg0 + 0x1B18), ((ResultScene *)arg0)->unk1B1C);
-    DressedFieldModel_SetClip(((ResultScene *)arg0)->unk1A0C, 0x64A, ids.v[0]);
+    DressedFieldModel_SetClip(((ResultScene *)arg0)->unk1A0C, FILE_herodemo, ids.v[0]);
     HeroModel_Update((void *)((ResultScene *)arg0)->unk1A0C);
     HeroModel_SetKind(((ResultScene *)arg0)->unk1A10, 1);
     for (i = 1; i < 6; i++) {
         s32 value = ResultScene_PickTeammate(arg0, *(s32 *)(arg0 + 0x1B18), work);
         (*(V32D594 **)(arg0 + i * 4 + 0x1A0C))->vf58(5, *(s32 *)(arg0 + 0x1B18), value);
-        DressedFieldModel_SetClip(*(u8 **)(arg0 + i * 4 + 0x1A0C), 0x64A, ids.v[i]);
+        DressedFieldModel_SetClip(*(u8 **)(arg0 + i * 4 + 0x1A0C), FILE_herodemo, ids.v[i]);
         HeroModel_Update(*(void **)(arg0 + i * 4 + 0x1A0C));
     }
 }
@@ -1437,18 +1438,18 @@ extern "C" void ResultScene_PlaceTwoHeroes(u8 *self)
     u32 i;
 
     (*(V32D594 **)(self + 0x1A0C))->vf58(5, *(s32 *)(gMatch + 0x1A070), ((ResultScene *)self)->unk1B1C);
-    DressedFieldModel_SetClip(((ResultScene *)self)->unk1A0C, 0x64A, poses.v[0]);
+    DressedFieldModel_SetClip(((ResultScene *)self)->unk1A0C, FILE_herodemo, poses.v[0]);
     HeroModel_SetKind(((ResultScene *)self)->unk1A0C, 2);
     HeroModel_Update((void *)((ResultScene *)self)->unk1A0C);
     (*(V32D594 **)(self + 0x1A10))->vf58(5, *(s32 *)(gMatch + 0x1A080), *(s32 *)(self + 0x1B20));
-    DressedFieldModel_SetClip(((ResultScene *)self)->unk1A10, 0x64A, poses.v[1]);
+    DressedFieldModel_SetClip(((ResultScene *)self)->unk1A10, FILE_herodemo, poses.v[1]);
     HeroModel_Update((void *)((ResultScene *)self)->unk1A10);
     ((u8 *)used)[((MatchState *)gMatch)->unk1A085] = 1;
     team = *(s32 *)(gMatch + 0x1A070);
     for (i = 2; i < 4; i++) {
         s32 player = ResultScene_PickTeammate(self, team, used);
         (*(V32D594 **)(self + i * 4 + 0x1A0C))->vf58(0, team, player);
-        DressedFieldModel_SetClip(*(u8 **)(self + i * 4 + 0x1A0C), 0x64A, poses.v[i]);
+        DressedFieldModel_SetClip(*(u8 **)(self + i * 4 + 0x1A0C), FILE_herodemo, poses.v[i]);
         HeroModel_Update(*(void **)(self + i * 4 + 0x1A0C));
     }
 }

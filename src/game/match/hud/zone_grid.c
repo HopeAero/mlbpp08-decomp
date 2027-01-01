@@ -1,5 +1,6 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -984,17 +985,17 @@ extern "C" void ZoneGrid_Build(C71654 *self) {
     ((O71654 *)self->mac)->v10(1);
     Panel_SetPalette(self->mac, 0);
     self->mb4 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->mb4, 0xF89, 0x40020E80);
-    SurfBuilder_AddGroup(self->mb4, 0xF89, 0x40021068);
-    SurfBuilder_AddGroup(self->mb4, 0xF89, 0x4002116C);
-    SurfBuilder_AddGroup(self->mb4, 0xF89, 0x400211D8);
+    SurfBuilder_AddGroup(self->mb4, FILE_env_course_select_plate, 0x40020E80);
+    SurfBuilder_AddGroup(self->mb4, FILE_env_course_select_plate, 0x40021068);
+    SurfBuilder_AddGroup(self->mb4, FILE_env_course_select_plate, 0x4002116C);
+    SurfBuilder_AddGroup(self->mb4, FILE_env_course_select_plate, 0x400211D8);
     Screen_AttachNode(self->mc0, self->m38);
     Pane_SetRoot(self->mc0, 0);
     ((O71654 *)self->mc0)->v10(1);
     Picture_SetData(self->mc0, SurfBuilder_Build(self->mb4, 1));
     Pane_SetPosXY(self->mc0, 0.0f, 0.0f);
-    Picture_CopyDrawInfo(self->m1f0, (void *)Picture_ResolveData(0xF89, 0x40021214));
-    Picture_CopyDrawInfo(self->m1c4, (void *)Picture_ResolveData(0xF89, 0x4002125C));
+    Picture_CopyDrawInfo(self->m1f0, (void *)Picture_ResolveData(FILE_env_course_select_plate, 0x40021214));
+    Picture_CopyDrawInfo(self->m1c4, (void *)Picture_ResolveData(FILE_env_course_select_plate, 0x4002125C));
     u8 *item;
     u32 i;
     for (i = 0; i < 9; i++) {
@@ -1058,16 +1059,16 @@ s32 ZoneGrid_GetSquarePos(s32 unused, u32 n)
     P71A2C pos;
 
     if (n < 9) {
-        s16 *a = Layout_GetPlace(0xF89, 0x40020700);
-        s16 *b = Layout_GetPlace(0xF89, 0x40020708);
+        s16 *a = Layout_GetPlace(FILE_env_course_select_plate, 0x40020700);
+        s16 *b = Layout_GetPlace(FILE_env_course_select_plate, 0x40020708);
         s16 dx = b[0] - a[0];
-        s16 *c = Layout_GetPlace(0xF89, 0x40020704);
+        s16 *c = Layout_GetPlace(FILE_env_course_select_plate, 0x40020704);
 
         pos.v[0] = a[0] + dx * ((s32)n % 3);
         pos.v[1] = a[1] + (s32)n / 3 * (s16)(c[1] - a[1]);
         return pos.w;
     } else {
-        s16 *r = (s16 *)((s32 (*)())Picture_ResolveData)(0xF89, 0x40021024);
+        s16 *r = (s16 *)((s32 (*)())Picture_ResolveData)(FILE_env_course_select_plate, 0x40021024);
         pos.v[0] = r[6];
         pos.v[1] = r[7];
     }

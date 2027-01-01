@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -1104,16 +1105,20 @@ extern "C" void QuickPlayScreen_Build(Obj507160 *arg0) {
         self->stadium = p;
         Screen_AttachNode(self->stadium, self->layers[0]);
         Stadium_SetMapPicture(self->stadium, self->stadiumParts, ((s8 *)gGameState)[0x1F], gGameState[0x12]);
-        self->spriteCount += fn_1_233064(&self->sprites[self->spriteCount], 3, Layout_ResolveRows(0x2A4, 0x4011F060), self->layers[2]);
-        self->spriteCount += fn_1_233064(&self->sprites[self->spriteCount], 2, Layout_ResolveRows(0x2A4, 0x4011F0A0), self->layers[1]);
-        self->spriteCount += fn_1_233064(&self->sprites[self->spriteCount], 20, Layout_ResolveRows(0x2A4, 0x4011F0D0), self->layers[1]);
-        INIT_PLATE_507160(3, 0x2A4, 0x4003839C, 1);
-        self->spriteCount += fn_1_233064(&self->sprites[self->spriteCount], 11, Layout_ResolveRows(0xD41, 0x4001F020), self->layers[2]);
-        fn_1_233064(&self->sprites[39], 1, Layout_ResolveRows(0xD41, 0x4001F120), self->layers[2]);
-        INIT_PLATE_507160(0, 0x2A4, 0x40000810, 0);
-        INIT_PLATE_507160(1, 0x2A4, 0x40000E54, 0);
-        INIT_PLATE_507160(8, 0x2A4, 0x40000810, 0);
-        INIT_PLATE_507160(9, 0x2A4, 0x40000ADC, 0);
+        self->spriteCount += fn_1_233064(&self->sprites[self->spriteCount], 3,
+            Layout_ResolveRows(FILE_season_speed_game_common, 0x4011F060), self->layers[2]);
+        self->spriteCount += fn_1_233064(&self->sprites[self->spriteCount], 2,
+            Layout_ResolveRows(FILE_season_speed_game_common, 0x4011F0A0), self->layers[1]);
+        self->spriteCount += fn_1_233064(&self->sprites[self->spriteCount], 20,
+            Layout_ResolveRows(FILE_season_speed_game_common, 0x4011F0D0), self->layers[1]);
+        INIT_PLATE_507160(3, FILE_season_speed_game_common, 0x4003839C, 1);
+        self->spriteCount += fn_1_233064(&self->sprites[self->spriteCount], 11,
+            Layout_ResolveRows(FILE_season_speed_game_wii, 0x4001F020), self->layers[2]);
+        fn_1_233064(&self->sprites[39], 1, Layout_ResolveRows(FILE_season_speed_game_wii, 0x4001F120), self->layers[2]);
+        INIT_PLATE_507160(0, FILE_season_speed_game_common, 0x40000810, 0);
+        INIT_PLATE_507160(1, FILE_season_speed_game_common, 0x40000E54, 0);
+        INIT_PLATE_507160(8, FILE_season_speed_game_common, 0x40000810, 0);
+        INIT_PLATE_507160(9, FILE_season_speed_game_common, 0x40000ADC, 0);
         self->plates[10] = PictureGroup_New(self);
         self->plates[12] = PictureGroup_New(self);
         self->plates[11] = PictureGroup_New(self);
@@ -1121,24 +1126,25 @@ extern "C" void QuickPlayScreen_Build(Obj507160 *arg0) {
         self->plates[16] = PictureGroup_New(self);
         self->plates[17] = PictureGroup_New(self);
         self->plates[13] = PictureGroup_New(self);
-        INIT_PLATE_507160(14, 0xD41, 0x40004300, 0);
-        INIT_PLATE_507160(18, 0x2A4, 0x4002A718, 0);
-        INIT_PLATE_507160(19, 0x2A4, 0x4002A9B8, 0);
-        INIT_PLATE_507160(20, 0x2A4, 0x4002A868, 0);
-        INIT_PLATE_507160(21, 0x2A4, 0x4002AC58, 0);
-        INIT_PLATE_507160(22, 0x2A4, 0x4002AB08, 0);
-        INIT_PLATE_507160(23, 0x2A4, 0x4002A290, 0);
-        INIT_PLATE_507160(24, 0x2A4, 0x4002A530, 0);
-        INIT_PLATE_507160(25, 0x2A4, 0x4002A3E0, 0);
-        INIT_PLATE_507160(26, 0x2A4, 0x4002AB08, 0);
-        INIT_PLATE_507160(27, 0x2A4, 0x4002AC58, 0);
-        INIT_PLATE_507160(28, 0x2A4, 0x4003939C, 0);
-        INIT_PLATE_507160(29, 0x2A4, 0x400394EC, 0);
-        INIT_PLATE_507160(4, 0x2A4, 0x40038FAC, 0);
-        INIT_PLATE_507160(5, 0x2A4, 0x40038E5C, 0);
-        INIT_PLATE_507160(6, 0x2A4, 0x4003924C, 0);
-        INIT_PLATE_507160(7, 0x2A4, 0x400390FC, 0);
-        self->spriteCount += fn_1_233064(&self->sprites[self->spriteCount], 3, Layout_ResolveRows(0xD41, 0x4001F0E0), self->layers[2]);
+        INIT_PLATE_507160(14, FILE_season_speed_game_wii, 0x40004300, 0);
+        INIT_PLATE_507160(18, FILE_season_speed_game_common, 0x4002A718, 0);
+        INIT_PLATE_507160(19, FILE_season_speed_game_common, 0x4002A9B8, 0);
+        INIT_PLATE_507160(20, FILE_season_speed_game_common, 0x4002A868, 0);
+        INIT_PLATE_507160(21, FILE_season_speed_game_common, 0x4002AC58, 0);
+        INIT_PLATE_507160(22, FILE_season_speed_game_common, 0x4002AB08, 0);
+        INIT_PLATE_507160(23, FILE_season_speed_game_common, 0x4002A290, 0);
+        INIT_PLATE_507160(24, FILE_season_speed_game_common, 0x4002A530, 0);
+        INIT_PLATE_507160(25, FILE_season_speed_game_common, 0x4002A3E0, 0);
+        INIT_PLATE_507160(26, FILE_season_speed_game_common, 0x4002AB08, 0);
+        INIT_PLATE_507160(27, FILE_season_speed_game_common, 0x4002AC58, 0);
+        INIT_PLATE_507160(28, FILE_season_speed_game_common, 0x4003939C, 0);
+        INIT_PLATE_507160(29, FILE_season_speed_game_common, 0x400394EC, 0);
+        INIT_PLATE_507160(4, FILE_season_speed_game_common, 0x40038FAC, 0);
+        INIT_PLATE_507160(5, FILE_season_speed_game_common, 0x40038E5C, 0);
+        INIT_PLATE_507160(6, FILE_season_speed_game_common, 0x4003924C, 0);
+        INIT_PLATE_507160(7, FILE_season_speed_game_common, 0x400390FC, 0);
+        self->spriteCount += fn_1_233064(&self->sprites[self->spriteCount], 3,
+            Layout_ResolveRows(FILE_season_speed_game_wii, 0x4001F0E0), self->layers[2]);
         self->spriteCount++;
         p = Memory_New(0x100);
         if (p != 0) {
@@ -1153,7 +1159,8 @@ extern "C" void QuickPlayScreen_Build(Obj507160 *arg0) {
             self->touchList = PictureAnim_New(self);
         }
         PictureAnim_SetPicture(self->touchList, self->sprites[41]);
-        self->spriteCount += fn_1_233064(&self->sprites[self->spriteCount], 1, Layout_ResolveRows(0xD41, 0x4001F140), self->layers[2]);
+        self->spriteCount += fn_1_233064(&self->sprites[self->spriteCount], 1,
+            Layout_ResolveRows(FILE_season_speed_game_wii, 0x4001F140), self->layers[2]);
         for (i = 0; i < 4; i++) {
             p = Memory_New(0x1F0);
             if (p != 0) {
@@ -1216,7 +1223,7 @@ extern "C" void QuickPlayScreen_Build(Obj507160 *arg0) {
     }
     if (Match_IsLifeMode()) {
         Point_5065C8 pos = ((Point_5065C8 (*)(void))Math_ClearVec4)();
-        Layout_LoadPoint(&pos, 0x103F, 0x40000080);
+        Layout_LoadPoint(&pos, FILE_mylife_high_speed_game, 0x40000080);
         if (self->layers[3] != 0) {
             Pane_SetPos(self->layers[3], &pos);
         }
@@ -2348,7 +2355,7 @@ extern "C" void QuickPlayScreen_OpenLifeTurn(u8 *arg0) {
     self->dROP = QuickLifeTurn_New(self->layers[11]);
     QuickLifeTurn_Refresh();
     Point_5065C8 pos = ((Point_5065C8 (*)(void))Math_ClearVec4)();
-    Layout_LoadPoint(&pos, 0x103F, 0x40000114);
+    Layout_LoadPoint(&pos, FILE_mylife_high_speed_game, 0x40000114);
     Pane_SetPosXY(self->dROP, pos.x, pos.y);
     if (self->layers[11]) {
         ((V4FDA24 *)self->layers[11])->vf10(1);
@@ -2425,9 +2432,9 @@ void QuickPlayScreen_DrawBall(void *arg0) {
     MiniMatch_FieldToScreen(&x, &y, &z, G50->x208, G50->x20C, G50->x210);
     Pane_SetPosXY(o->b, x, y);
     if (G50->x210 > 5.0f) {
-        Picture_Load(o->b, 0x2A4, 0x40104748);
+        Picture_Load(o->b, FILE_season_speed_game_common, 0x40104748);
     } else {
-        Picture_Load(o->b, 0x2A4, 0x40104790);
+        Picture_Load(o->b, FILE_season_speed_game_common, 0x40104790);
     }
 }
 #pragma dont_inline reset
@@ -2821,12 +2828,12 @@ extern "C" s32 QuickPlayScreen_DrawCall(void *arg0) {
         if (tens != 0) {
             Pane_SetX(self->sprites[1], 248.0f);
             Pane_SetX(self->sprites[2], 264.0f);
-            Picture_Load(self->sprites[1], 0x2A4, bigDigits[tens]);
-            Picture_Load(self->sprites[2], 0x2A4, bigDigits[ones]);
+            Picture_Load(self->sprites[1], FILE_season_speed_game_common, bigDigits[tens]);
+            Picture_Load(self->sprites[2], FILE_season_speed_game_common, bigDigits[ones]);
         } else {
             SHOW_5065C8(self->sprites[1], 0);
             Pane_SetX(self->sprites[2], 256.0f);
-            Picture_Load(self->sprites[2], 0x2A4, smallDigits[ones]);
+            Picture_Load(self->sprites[2], FILE_season_speed_game_common, smallDigits[ones]);
         }
         Pane_SetY(self->sprites[2], 200.0f);
         Pane_SetY(self->sprites[1], 200.0f);
@@ -3500,7 +3507,7 @@ extern "C" void QuickPlayScreen_ResetButtons(u8 *);
 extern "C" u8 lbl_1_bss_1E74C;
 /* the plates over the field: each one is a part of the match file that can be shown with another picture */
 #define PLATE_5065C8(i, on) PictureGroup_Show(self->plates[i], on, 0)
-#define PLATE_PIC_5065C8(i, on, pic) PictureGroup_Show(self->plates[i], on, Picture_ResolveData(0x2A4, (u32)((void *)(pic))))
+#define PLATE_PIC_5065C8(i, on, pic) PictureGroup_Show(self->plates[i], on, Picture_ResolveData(FILE_season_speed_game_common, (u32)((void *)(pic))))
 /* the picture of the button that calls a function of the play */
 #define BUTTON_5065C8(kind) ((s32 (*)(void *, s32))Picture_ResolveData)(QuickPlay_GetButtonFile(), QuickPlay_GetButtonPicture(kind))
 /* lights one mark: a sprite of its own with three buttons, a picture of a plate with one or two */
@@ -3550,7 +3557,7 @@ extern "C" void QuickPlayScreen_RefreshOrders(Hud_5065C8 *self, s32 first) {
         Picture_SetData(self->sprites[38], (void *)BUTTON_5065C8(2));
         if (((u8 *)gMiniMatch)[0x52] == 1) {
             ((u8 *)gMiniMatch)[0x52] = 2;
-            PictureAnim_SetData(self->touchList, PictureAnim_ResolveData(0xD41, 0x4001F1D0));
+            PictureAnim_SetData(self->touchList, PictureAnim_ResolveData(FILE_season_speed_game_wii, 0x4001F1D0));
             PictureAnim_SetPlaying(self->touchList, 1);
             PictureAnim_SetLoop(self->touchList, 1);
             if (self->sprites[41] != 0) {
@@ -3738,28 +3745,28 @@ void QuickPlayScreen_SetStopButton(u8 *arg0, s32 arg1) {
         PictureGroup_Show(*(void **)(arg0 + 0x15C), arg1, 0);
         break;
     case 1:
-        PictureGroup_Show(*(void **)(arg0 + 0x164), arg1, Picture_ResolveData(0x2A4, 0x400385AC));
+        PictureGroup_Show(*(void **)(arg0 + 0x164), arg1, Picture_ResolveData(FILE_season_speed_game_common, 0x400385AC));
         break;
     case 2:
-        PictureGroup_Show(*(void **)(arg0 + 0x160), arg1, Picture_ResolveData(0x2A4, 0x40038A28));
+        PictureGroup_Show(*(void **)(arg0 + 0x160), arg1, Picture_ResolveData(FILE_season_speed_game_common, 0x40038A28));
         break;
     }
 }
 
 /* The same for the small button seen when the help is closed. */
 void QuickPlayScreen_SetSmallStopButton(u8 *arg0, s32 arg1) {
-    PictureGroup_Show(*(void **)(arg0 + 0x14C), 0, Picture_ResolveData(0x2A4, 0x40000D18));
-    PictureGroup_Show(*(void **)(arg0 + 0x14C), 0, Picture_ResolveData(0x2A4, 0x40000C88));
-    PictureGroup_Show(*(void **)(arg0 + 0x14C), 0, Picture_ResolveData(0x2A4, 0x40000CD0));
+    PictureGroup_Show(*(void **)(arg0 + 0x14C), 0, Picture_ResolveData(FILE_season_speed_game_common, 0x40000D18));
+    PictureGroup_Show(*(void **)(arg0 + 0x14C), 0, Picture_ResolveData(FILE_season_speed_game_common, 0x40000C88));
+    PictureGroup_Show(*(void **)(arg0 + 0x14C), 0, Picture_ResolveData(FILE_season_speed_game_common, 0x40000CD0));
     switch (((u8 (*)(void *))QuickPlayScreen_GetController)(arg0)) {
     case 3:
-        PictureGroup_Show(*(void **)(arg0 + 0x14C), arg1, Picture_ResolveData(0x2A4, 0x40000D18));
+        PictureGroup_Show(*(void **)(arg0 + 0x14C), arg1, Picture_ResolveData(FILE_season_speed_game_common, 0x40000D18));
         break;
     case 1:
-        PictureGroup_Show(*(void **)(arg0 + 0x14C), arg1, Picture_ResolveData(0x2A4, 0x40000C88));
+        PictureGroup_Show(*(void **)(arg0 + 0x14C), arg1, Picture_ResolveData(FILE_season_speed_game_common, 0x40000C88));
         break;
     case 2:
-        PictureGroup_Show(*(void **)(arg0 + 0x14C), arg1, Picture_ResolveData(0x2A4, 0x40000CD0));
+        PictureGroup_Show(*(void **)(arg0 + 0x14C), arg1, Picture_ResolveData(FILE_season_speed_game_common, 0x40000CD0));
         break;
     }
 }
@@ -3823,25 +3830,25 @@ extern "C" void QuickPlayScreen_ShowOrderHelp(u8 *o) {
 /* Puts back the pictures of the seven drawings of buttons. */
 void QuickPlayScreen_ResetButtons(u8 *self) {
     PictureGroup_SetParent(*(void **)(self + 0x154), *(void **)(self + 0x4C));
-    PictureGroup_Load(*(void **)(self + 0x154), 0x2A4, 0x40038408);
+    PictureGroup_Load(*(void **)(self + 0x154), FILE_season_speed_game_common, 0x40038408);
     PictureGroup_SetRoot(*(void **)(self + 0x154), 0);
     PictureGroup_SetParent(*(void **)(self + 0x148), *(void **)(self + 0x4C));
-    PictureGroup_Load(*(void **)(self + 0x148), 0x2A4, 0x40000BE0);
+    PictureGroup_Load(*(void **)(self + 0x148), FILE_season_speed_game_common, 0x40000BE0);
     PictureGroup_SetRoot(*(void **)(self + 0x148), 0);
     PictureGroup_SetParent(*(void **)(self + 0x150), *(void **)(self + 0x4C));
-    PictureGroup_Load(*(void **)(self + 0x150), 0x2A4, 0x400395F0);
+    PictureGroup_Load(*(void **)(self + 0x150), FILE_season_speed_game_common, 0x400395F0);
     PictureGroup_SetRoot(*(void **)(self + 0x150), 0);
     PictureGroup_SetParent(*(void **)(self + 0x15C), *(void **)(self + 0x4C));
-    PictureGroup_Load(*(void **)(self + 0x15C), 0x2A4, 0x400384E0);
+    PictureGroup_Load(*(void **)(self + 0x15C), FILE_season_speed_game_common, 0x400384E0);
     PictureGroup_SetRoot(*(void **)(self + 0x15C), 0);
     PictureGroup_SetParent(*(void **)(self + 0x160), *(void **)(self + 0x4C));
-    PictureGroup_Load(*(void **)(self + 0x160), 0x2A4, 0x40038A6C);
+    PictureGroup_Load(*(void **)(self + 0x160), FILE_season_speed_game_common, 0x40038A6C);
     PictureGroup_SetRoot(*(void **)(self + 0x160), 0);
     PictureGroup_SetParent(*(void **)(self + 0x164), *(void **)(self + 0x4C));
-    PictureGroup_Load(*(void **)(self + 0x164), 0x2A4, 0x400385E4);
+    PictureGroup_Load(*(void **)(self + 0x164), FILE_season_speed_game_common, 0x400385E4);
     PictureGroup_SetRoot(*(void **)(self + 0x164), 0);
     PictureGroup_SetParent(*(void **)(self + 0x14C), *(void **)(self + 0x4C));
-    PictureGroup_Load(*(void **)(self + 0x14C), 0x2A4, 0x40000D50);
+    PictureGroup_Load(*(void **)(self + 0x14C), FILE_season_speed_game_common, 0x40000D50);
     PictureGroup_SetRoot(*(void **)(self + 0x14C), 0);
 }
 #pragma cplusplus on

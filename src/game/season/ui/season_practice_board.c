@@ -1,5 +1,6 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -393,43 +394,44 @@ extern "C" void MatchBonusRow_Build(void *arg0) {
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
     s->e8 = Window_New(s);
-    ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(s->e8, 0xC5E, backPicture_160290, 0, 0);
+    ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(s->e8, FILE_season_point_get, backPicture_160290, 0, 0);
     s->ec = Label_Add(s, 0x80, (u16)lbl_1_rodata_14CE8);
     Pane_SetRoot(s->ec, 0);
-    Layout_LoadPoint(&a, 0xC5E, iconPlace);
+    Layout_LoadPoint(&a, FILE_season_point_get, iconPlace);
     Pane_SetPos(s->ec, &a);
     if (s->state != 5 && s->state != 2) {
-        ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(s->e8, 0xC5E, titlePicture, 0xC5E, titlePlace);
+        ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(s->e8, FILE_season_point_get, titlePicture,
+            FILE_season_point_get, titlePlace);
     }
     if (s->state != 5) {
         for (s32 i = 0; i < 2; i++) {
             s->f4[i] = (Cell6A49F4 *)Picture_AddEmpty(s);
-            Layout_LoadPoint(&a, 0xC5E, cardPlace);
-            Picture_Load(s->f4[i], 0xC5E, cardPicture[i]);
+            Layout_LoadPoint(&a, FILE_season_point_get, cardPlace);
+            Picture_Load(s->f4[i], FILE_season_point_get, cardPicture[i]);
             {
                 Buf6A49F4 tmp;
-                SeasonLayout_GetPicturePixelSize(&tmp, 0xC5E, cardPicture[i]);
+                SeasonLayout_GetPicturePixelSize(&tmp, FILE_season_point_get, cardPicture[i]);
                 Math_CopyVec4_F118(&b, &tmp);
             }
-            Layout_LoadPoint(&a, 0xC5E, cardPlace);
+            Layout_LoadPoint(&a, FILE_season_point_get, cardPlace);
             Pane_SetPos(s->f4[i], &a);
             Pane_AddPos(s->f4[i], &b);
             if (i == 0) {
                 if ((u32)(s->state - 2) <= 1) {
-                    Picture_Load(s->f4[i], 0xC5E, cardPicture[3]);
+                    Picture_Load(s->f4[i], FILE_season_point_get, cardPicture[3]);
                     Buf6A49F4 tmp;
-                    SeasonLayout_GetPicturePixelSize(&tmp, 0xC5E, cardPicture[3]);
+                    SeasonLayout_GetPicturePixelSize(&tmp, FILE_season_point_get, cardPicture[3]);
                     Math_CopyVec4_F118(&b, &tmp);
                     Buf6A49F4 tmp2;
-                    SeasonLayout_GetPicturePosition(&tmp2, 0xC5E, openPlace);
+                    SeasonLayout_GetPicturePosition(&tmp2, FILE_season_point_get, openPlace);
                     Pane_SetPos(s->f4[i], &tmp2);
                     Pane_AddPos(s->f4[i], &b);
                 } else if (s->state == 4) {
-                    Picture_Load(s->f4[i], 0xC5E, cardPicture[2]);
+                    Picture_Load(s->f4[i], FILE_season_point_get, cardPicture[2]);
                     Buf6A49F4 tmp;
-                    SeasonLayout_GetPicturePixelSize(&tmp, 0xC5E, cardPicture[2]);
+                    SeasonLayout_GetPicturePixelSize(&tmp, FILE_season_point_get, cardPicture[2]);
                     Math_CopyVec4_F118(&b, &tmp);
-                    Layout_LoadPoint(&a, 0xC5E, lastPlace);
+                    Layout_LoadPoint(&a, FILE_season_point_get, lastPlace);
                     Pane_SetPos(s->f4[0], &a);
                     Pane_AddPos(s->f4[0], &b);
                 }
@@ -442,7 +444,7 @@ extern "C" void MatchBonusRow_Build(void *arg0) {
     }
     s->f0 = (Cell6A49F4 *)NumberText_Create(s, 0, 0x10);
     Pane_SetRoot(s->f0, 0);
-    Layout_LoadPoint(&a, 0xC5E, frontPlace);
+    Layout_LoadPoint(&a, FILE_season_point_get, frontPlace);
     Pane_SetPos(s->f0, &a);
     NumberText_SetAlign(s->f0, 1);
     NumberText_SetColor(s->f0, 4);
@@ -457,16 +459,16 @@ extern "C" void MatchBonusRow_Build(void *arg0) {
             c->show(0);
             NumberText_SetAlign(c, 2);
             NumberText_SetColor(c, 1);
-            Layout_LoadPoint(&a, 0xC5E, numberPlace);
+            Layout_LoadPoint(&a, FILE_season_point_get, numberPlace);
             Pane_SetPos(c, &a);
         }
         if (s->state != 3) {
             if (s->state == 0 || s->state == 1) {
                 s->fc = (Cell6A49F4 *)SeasonChangeGauge_New(s, 0);
                 Pane_SetRoot(s->fc, 0);
-                Layout_LoadPoint(&a, 0xC5E, markPlace[s->state]);
+                Layout_LoadPoint(&a, FILE_season_point_get, markPlace[s->state]);
                 Pane_SetPos(s->fc, &a);
-                SeasonGauge_SetWidth(s->fc, (f32)SeasonLayout_GetMarkerWidthByPair(0xC5E, markSize));
+                SeasonGauge_SetWidth(s->fc, (f32)SeasonLayout_GetMarkerWidthByPair(FILE_season_point_get, markSize));
                 s->fc->show(0);
             }
         }
@@ -612,16 +614,16 @@ s32 MatchBonusRow_ShowLevelChange(s32 s_) {
             Buf6A5294 b;
             Math_ClearVec4(&a);
             Math_ClearVec4(&b);
-            Picture_Load(s->f4, 0xC5E, cardPicture[2]);
+            Picture_Load(s->f4, FILE_season_point_get, cardPicture[2]);
             Buf6A5294 tmp;
-            SeasonLayout_GetPicturePixelSize(&tmp, 0xC5E, cardPicture[2]);
+            SeasonLayout_GetPicturePixelSize(&tmp, FILE_season_point_get, cardPicture[2]);
             Math_CopyVec4_F118(&b, &tmp);
-            Layout_LoadPoint(&a, 0xC5E, cardPlace);
+            Layout_LoadPoint(&a, FILE_season_point_get, cardPlace);
             Pane_SetPos(s->f4, &a);
             Pane_AddPos(s->f4, &b);
             MatchBonusRow_ShowLevelMark((u8 *)s, 0);
             NumberText_SetValue(s->x104, s->e0 + 1, 1, 0);
-            Layout_LoadPoint(&a, 0xC5E, numberPlace);
+            Layout_LoadPoint(&a, FILE_season_point_get, numberPlace);
             Pane_SetPos(s->x104, &a);
             return 1;
         }
@@ -722,10 +724,10 @@ void MatchBonusTotal_Build(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     Pane_SetRoot(arg0, 0);
     *(void **)((u8 *)arg0 + 0xDC) = Window_New(arg0);
-    Window_AddText(*(void **)((u8 *)arg0 + 0xDC), 0xC5E, lbl_1_data_160360, 0, 0);
+    Window_AddText(*(void **)((u8 *)arg0 + 0xDC), FILE_season_point_get, lbl_1_data_160360, 0, 0);
     *(void **)((u8 *)arg0 + 0xE0) = NumberText_Create(arg0, 0, 0x10);
     Pane_SetRoot(*(void **)((u8 *)arg0 + 0xE0), 0);
-    SeasonLayout_GetPicturePosition(v, 0xC5E, lbl_1_data_160364);
+    SeasonLayout_GetPicturePosition(v, FILE_season_point_get, lbl_1_data_160364);
     Pane_SetPos(*(void **)((u8 *)arg0 + 0xE0), v);
     NumberText_SetAlign(*(void **)((u8 *)arg0 + 0xE0), 1);
     NumberText_SetColor(*(void **)((u8 *)arg0 + 0xE0), 4);
@@ -990,10 +992,10 @@ extern "C" void SeasonPracticeBoard_Init(u8 *self, void *arg1, s32 arg2) {
     Node_SetChildrenDrawPass(CursorFrameHolder_Access(self + 0x1918), 8);
     Vec6A5D78 col;
     Vec6A5D78 pos;
-    SeasonLayout_GetPicturePosition(&pos, 0x13a, lbl_1_data_160430[0]);
+    SeasonLayout_GetPicturePosition(&pos, FILE_season_practice, lbl_1_data_160430[0]);
     Pane_SetPos((void *)ScrollListBase_GetContentNode(self), &pos);
-    ScrollList_InitByIds(self, CursorFrameHolder_Get_38AA84(self + 0x1918), 0x13a, lbl_1_data_160430, 0xa, 0x30, -1);
-    ScrollListBase_AddScrollBarByIds(self, 0x13a, lbl_1_data_160428, 1);
+    ScrollList_InitByIds(self, CursorFrameHolder_Get_38AA84(self + 0x1918), FILE_season_practice, lbl_1_data_160430, 0xa, 0x30, -1);
+    ScrollListBase_AddScrollBarByIds(self, FILE_season_practice, lbl_1_data_160428, 1);
     ScrollListBase_SetExtraRows(self, 3);
     for (i = 0; i < 48; i++) {
         ((void (*)(void *, s32, s32))ScrollListBase_AddRowNode)(self, ((int (*)(void *))SeasonPracticePlayerRowHolder_Get)(slots + i), 1);
@@ -2092,10 +2094,10 @@ extern "C" void SeasonPracticePitchRow_Build(u8 *arg0) {
     NumberTextHolder_Set(arg0 + 0xE0, NumberText_Create(arg0, 2, 0x10));
     Pane_SetRoot(NumberTextHolder_Access(arg0 + 0xE0), 0);
     NumberText_SetAlign(NumberTextHolder_Access(arg0 + 0xE0), 1);
-    SeasonLayout_GetPicturePosition(buf, 0x13A, lbl_1_data_1605AC);
+    SeasonLayout_GetPicturePosition(buf, FILE_season_practice, lbl_1_data_1605AC);
     Pane_SetPos(NumberTextHolder_Access(arg0 + 0xE0), buf);
     SeasonPracticeArrowHolder_Set((VObjDel44E4D4 **)(arg0 + 0xE4), (VObjDel44E4D4 *)SeasonPracticeArrow_New(arg0));
-    SeasonLayout_GetPicturePosition(buf2, 0x13A, lbl_1_data_1605B0);
+    SeasonLayout_GetPicturePosition(buf2, FILE_season_practice, lbl_1_data_1605B0);
     Pane_SetPos(SeasonPracticeArrowHolder_Access(arg0 + 0xE4), buf2);
     SeasonPracticeArrowHolder_Access(arg0 + 0xE4)->vf10(0);
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
 #include "engine/scene/node.h"
@@ -431,10 +432,10 @@ extern "C" void SeasonRegisterPage_Build(void *arg0) {
     s32 j;
     S6C0A40 *self = (S6C0A40 *)arg0;
 
-    Layout_LoadPoint((u8 *)self + 0x580, 0xD2E, iconSprite6C0A40);
-    SeasonLayout_GetPictureSpan(&b, 0xD2E, iconSprite6C0A40, rowSprite6C0A40);
+    Layout_LoadPoint((u8 *)self + 0x580, FILE_season_register, iconSprite6C0A40);
+    SeasonLayout_GetPictureSpan(&b, FILE_season_register, iconSprite6C0A40, rowSprite6C0A40);
     self->dy = b.y;
-    SeasonLayout_GetPictureSpan(&a, 0xD2E, iconSprite6C0A40, columnSprite6C0A40);
+    SeasonLayout_GetPictureSpan(&a, FILE_season_register, iconSprite6C0A40, columnSprite6C0A40);
     self->dx = a.x;
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 6; j++) {

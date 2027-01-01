@@ -642,9 +642,9 @@ extern "C" void *TexQuad_New(s32 arg0, s32 arg1, s32 arg2, s32 arg3, const Vec4A
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void *TexQuad_NewFromFile(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, const Vec4A8002 *arg5, const Vec4A8002 *arg6, const Vec4A8002 *arg7, const Vec4A8002 *arg8) {
-    s32 a = (s32)FileData_LoadTexture(arg1, arg2);
-    s32 b = (s32)FileData_LoadPalette((s32)arg1, arg3);
+extern "C" void *TexQuad_NewFromFile(s32 arg0, s32 file, s32 arg2, s32 arg3, s32 arg4, const Vec4A8002 *arg5, const Vec4A8002 *arg6, const Vec4A8002 *arg7, const Vec4A8002 *arg8) {
+    s32 a = (s32)FileData_LoadTexture(file, arg2);
+    s32 b = (s32)FileData_LoadPalette((s32)file, arg3);
     Vec4A8002 d;
     Vec4A8002 c;
     Vec4A8002 b2;
@@ -896,12 +896,12 @@ void TexQuad_SetImage(void *arg0, void *arg1) {
     ((TexQuad *)arg0)->unk14 = width;
 }
 
-void TexQuad_LoadImage(void *arg0, s32 arg1, s32 arg2) {
+void TexQuad_LoadImage(void *arg0, s32 file, s32 offset) {
     void *temp_r3;
     f32 height;
     f32 width;
 
-    temp_r3 = FileData_LoadTexture(arg1, arg2);
+    temp_r3 = FileData_LoadTexture(file, offset);
     M2C_FIELD(arg0, void **, 8) = temp_r3;
     ((TexQuad *)arg0)->unk120 = temp_r3;
     height = (u32) M2C_FIELD(temp_r3, u16 *, 2);
@@ -915,9 +915,9 @@ void TexQuad_SetPalette(void *arg0, s32 arg1) {
     ((TexQuad *)arg0)->unk130 = arg1;
 }
 
-void TexQuad_LoadPalette(void *arg0, s32 arg1_, s32 arg2) {
+void TexQuad_LoadPalette(void *arg0, s32 arg1_, s32 offset) {
     void *arg1 = (void *)arg1_;
-    TexQuad_SetPalette(arg0, (s32)FileData_LoadPalette((s32)arg1, arg2));
+    TexQuad_SetPalette(arg0, (s32)FileData_LoadPalette((s32)arg1, offset));
 }
 
 #pragma cplusplus on

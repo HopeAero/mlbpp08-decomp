@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
@@ -388,7 +389,7 @@ extern "C" void TextWindow_Build(void *self_) {
     u32 j;
     struct { f32 a[4] __attribute__((aligned(16))); } v;
     void *p;
-    U32(0x1A828) = U32(0x1A824) = SeasonLayout_GetMarkerHeight((void *)0xA69, firstLine27F380, secondLine27F380);
+    U32(0x1A828) = U32(0x1A824) = SeasonLayout_GetMarkerHeight((void *)FILE_season_window_message, firstLine27F380, secondLine27F380);
     if (self[0x1A83C] >= 0x14) {
         self[0x1A83C] = 0x14;
     }
@@ -444,9 +445,9 @@ extern "C" void TextWindow_Build(void *self_) {
             }
         }
     }
-    PTR(0xC8) = Picture_AddFromFile(PTR(0xB8), 0xA69, cursorPicture27F380, 0);
+    PTR(0xC8) = Picture_AddFromFile(PTR(0xB8), FILE_season_window_message, cursorPicture27F380, 0);
     ((V27F6FC *)PTR(0xC8))->v10(0);
-    SeasonLayout_GetPicturePosition(&v, 0xA69, firstLine27F380);
+    SeasonLayout_GetPicturePosition(&v, FILE_season_window_message, firstLine27F380);
     TextWindow_SetPos(self, (f32 *)&v);
     *(s16 *)(self + 0x1A818) = 0;
     *(s16 *)(self + 0x1A81A) = 0;
@@ -920,12 +921,12 @@ void TextWindow_SetLetterSpacing(u8 *arg0, s32 arg1) {
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
-void TextWindow_SetLineHeight(u8 *arg0, void *arg1, s32 *arg2) {
+void TextWindow_SetLineHeight(u8 *arg0, void *file, s32 *arg2) {
     u8 *p;
     u8 *q;
     u32 i;
     u32 j;
-    ((TextWindow *)arg0)->unk1A824 = SeasonLayout_GetMarkerHeight(arg1, arg2[0], arg2[1]);
+    ((TextWindow *)arg0)->unk1A824 = SeasonLayout_GetMarkerHeight(file, arg2[0], arg2[1]);
     p = arg0;
     for (i = 0; i < ((TextWindow *)arg0)->unk1A820; i++) {
         q = p;

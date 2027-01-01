@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/stadium/types.h"
 #include "game/screen.h"
@@ -392,10 +393,10 @@ extern "C" void *LampGlare_Destroy(u8 *arg0, s32 arg1) {
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 /* Creates the glare of the floodlights. */
-s32 LampGlare_Open(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+s32 LampGlare_Open(s32 arg0, s32 file, s32 arg2, s32 offset, s32 arg4, s32 arg5) {
     s32 p = (s32)Memory_New(0x530);
     if (p != 0) {
-        p = (s32)LampGlare_Create((struct Glare_700A5C *)p, arg1, arg2, arg3, arg4);
+        p = (s32)LampGlare_Create((struct Glare_700A5C *)p, file, arg2, offset, arg4);
     }
     if (p != 0) {
         Task_Start((void *)p, (void *)arg0, arg5);
@@ -455,8 +456,8 @@ extern "C" s32 LampGlare_Build(Glare_700A5C *self) {
     *(Vec_700A5C *)&self->places[3] = Vec_700A5C(size, size, 0.0f);
     memset(self->images, 0, sizeof(self->images));
     memset(self->palettes, 0, sizeof(self->palettes));
-    self->images[0] = (s32)FileData_LoadTexture(0x12, 0x4000B4E0);
-    self->palettes[0] = (s32)FileData_LoadPalette(0x12, 0x4000B504);
+    self->images[0] = (s32)FileData_LoadTexture(FILE_stadium_common, 0x4000B4E0);
+    self->palettes[0] = (s32)FileData_LoadPalette(FILE_stadium_common, 0x4000B504);
     self->material = (Shared_700A5C *)TextureTable_Create(1);
     TextureTable_SetTextures(self->material, self->images);
     TextureTable_SetPalettes(self->material, self->palettes);

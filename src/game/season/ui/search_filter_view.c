@@ -1,5 +1,6 @@
 /* Functions from 0x00595D28 to 0x0059F960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/2d/picture.h"
@@ -660,8 +661,8 @@ extern int SearchFilterGradeList_Add(void *, const s32 *);
 extern s32 Rect_GetHeight(void *);
 extern void Window_AddText(void *, s32, u32, s32, s32);
 }
-#define placeOf_59C3B4(id) ((Place59C3B4 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xAFC, id)
-#define rectOf_59C3B4(a, b) ((Rect59C3B4 (*)(s32, s32, s32))SeasonLayout_GetIntegerBounds)(0xAFC, a, b)
+#define placeOf_59C3B4(id) ((Place59C3B4 (*)(s32, s32))SeasonLayout_GetPicturePosition)(FILE_season_search_search, id)
+#define rectOf_59C3B4(a, b) ((Rect59C3B4 (*)(s32, s32, s32))SeasonLayout_GetIntegerBounds)(FILE_season_search_search, a, b)
 #define heightOf_59C3B4(r) ((s32 (*)(const Rect59C3B4 &))Rect_GetHeight)(r)
 #define moveTo_59C3B4(p, v) ((void (*)(void *, const Place59C3B4 &))Pane_SetPos)(p, v)
 /* height of a line: from the place of one text to the next one */
@@ -707,7 +708,7 @@ extern "C" void SearchFilterView_Build(void *arg0, void *arg1) {
         switch (self->page) {
         case 2:
             for (s32 i = 0; i < 5; i++) {
-                void *text = Picture_AddFromFile(self, 0xAFC, textsC[i], placesC[i]);
+                void *text = Picture_AddFromFile(self, FILE_season_search_search, textsC[i], placesC[i]);
                 SearchFilterPictureList_Add(self->texts, (s32 *)&text);
             }
             for (s32 i = 0; i < 2; i++) {
@@ -720,7 +721,7 @@ extern "C" void SearchFilterView_Build(void *arg0, void *arg1) {
             break;
         case 4:
             for (s32 i = 0; i < 3; i++) {
-                void *text = Picture_AddFromFile(self, 0xAFC, textsE[i], placesE[i]);
+                void *text = Picture_AddFromFile(self, FILE_season_search_search, textsE[i], placesE[i]);
                 SearchFilterPictureList_Add(self->texts, (s32 *)&text);
             }
             for (s32 i = 0; i < 2; i++) {
@@ -733,7 +734,7 @@ extern "C" void SearchFilterView_Build(void *arg0, void *arg1) {
             break;
         case 5:
             for (s32 i = 0; i < 5; i++) {
-                void *text = Picture_AddFromFile(self, 0xAFC, textsF[i], placesF[i]);
+                void *text = Picture_AddFromFile(self, FILE_season_search_search, textsF[i], placesF[i]);
                 SearchFilterPictureList_Add(self->texts, (s32 *)&text);
             }
             for (s32 i = 0; i < 2; i++) {
@@ -746,7 +747,7 @@ extern "C" void SearchFilterView_Build(void *arg0, void *arg1) {
             break;
         case 6:
             for (s32 i = 0; i < 5; i++) {
-                void *text = Picture_AddFromFile(self, 0xAFC, textsG[i], placesG[i]);
+                void *text = Picture_AddFromFile(self, FILE_season_search_search, textsG[i], placesG[i]);
                 SearchFilterPictureList_Add(self->texts, (s32 *)&text);
             }
             for (s32 i = 0; i < 2; i++) {
@@ -759,7 +760,7 @@ extern "C" void SearchFilterView_Build(void *arg0, void *arg1) {
             break;
         case 15:
             for (s32 i = 0; i < 3; i++) {
-                void *text = Picture_AddFromFile(self, 0xAFC, textsP[i], placesP[i]);
+                void *text = Picture_AddFromFile(self, FILE_season_search_search, textsP[i], placesP[i]);
                 SearchFilterPictureList_Add(self->texts, (s32 *)&text);
             }
             for (s32 i = 0; i < 2; i++) {
@@ -784,9 +785,9 @@ extern "C" void SearchFilterView_Build(void *arg0, void *arg1) {
         case 21:
             row = self->page - 16;
             for (s32 i = 0; i < 3; i++) {
-                void *text = Picture_AddFromFile(self, 0xAFC, textsQ[i], 0);
+                void *text = Picture_AddFromFile(self, FILE_season_search_search, textsQ[i], 0);
                 Place59C3B4 place;
-                SeasonLayout_GetPicturePosition(&place, (void *)0xAFC, placesJ[i]);
+                SeasonLayout_GetPicturePosition(&place, (void *)FILE_season_search_search, placesJ[i]);
                 place.y += (f32)(row * heightOf_59C3B4(rectOf_59C3B4(placesJ[i], placesJ[i + 5])));
                 moveTo_59C3B4(text, place);
                 SearchFilterPictureList_Add(self->texts, (s32 *)&text);
@@ -795,7 +796,7 @@ extern "C" void SearchFilterView_Build(void *arg0, void *arg1) {
                 void *number = GradeIcon_CreateIn(self);
                 Pane_SetRoot(number, 0);
                 Place59C3B4 place;
-                SeasonLayout_GetPicturePosition(&place, (void *)0xAFC, placesJ[i + 3]);
+                SeasonLayout_GetPicturePosition(&place, (void *)FILE_season_search_search, placesJ[i + 3]);
                 place.y += (f32)(row * heightOf_59C3B4(rectOf_59C3B4(placesJ[i + 3], placesJ[i + 8])));
                 moveTo_59C3B4(number, place);
                 SearchFilterGradeList_Add(self->numbers, (s32 *)&number);
@@ -803,7 +804,7 @@ extern "C" void SearchFilterView_Build(void *arg0, void *arg1) {
             break;
         case 8:
             for (s32 i = 0; i < 5; i++) {
-                void *text = Picture_AddFromFile(self, 0xAFC, textsI[i], placesI[i]);
+                void *text = Picture_AddFromFile(self, FILE_season_search_search, textsI[i], placesI[i]);
                 SearchFilterPictureList_Add(self->texts, (s32 *)&text);
             }
             for (s32 i = 0; i < 2; i++) {
@@ -818,9 +819,9 @@ extern "C" void SearchFilterView_Build(void *arg0, void *arg1) {
         case 10:
             row = self->page - 9;
             for (s32 i = 0; i < 3; i++) {
-                void *text = Picture_AddFromFile(self, 0xAFC, textsQ[i], 0);
+                void *text = Picture_AddFromFile(self, FILE_season_search_search, textsQ[i], 0);
                 Place59C3B4 place;
-                SeasonLayout_GetPicturePosition(&place, (void *)0xAFC, placesJ[i]);
+                SeasonLayout_GetPicturePosition(&place, (void *)FILE_season_search_search, placesJ[i]);
                 place.y += (f32)(row * heightOf_59C3B4(rectOf_59C3B4(placesJ[i], placesJ[i + 5])));
                 moveTo_59C3B4(text, place);
                 SearchFilterPictureList_Add(self->texts, (s32 *)&text);
@@ -829,7 +830,7 @@ extern "C" void SearchFilterView_Build(void *arg0, void *arg1) {
                 void *number = GradeIcon_CreateIn(self);
                 Pane_SetRoot(number, 0);
                 Place59C3B4 place;
-                SeasonLayout_GetPicturePosition(&place, (void *)0xAFC, placesJ[i + 3]);
+                SeasonLayout_GetPicturePosition(&place, (void *)FILE_season_search_search, placesJ[i + 3]);
                 place.y += (f32)(row * heightOf_59C3B4(rectOf_59C3B4(placesJ[i + 3], placesJ[i + 8])));
                 moveTo_59C3B4(number, place);
                 SearchFilterGradeList_Add(self->numbers, (s32 *)&number);
@@ -839,11 +840,11 @@ extern "C" void SearchFilterView_Build(void *arg0, void *arg1) {
     }
     row = self->page - PlayerSearch_GetGroupStart(PlayerSearch_GetFilterGroup(self->page));
     Place59C3B4 place;
-    SeasonLayout_GetPicturePosition(&place, (void *)0xAFC, title.id[0]);
+    SeasonLayout_GetPicturePosition(&place, (void *)FILE_season_search_search, title.id[0]);
     place.y += (f32)(row * lineHeight_59C3B4(title));
     self->title = (Part59C3B4 *)Window_New(self);
     Pane_SetRoot(self->title, 0);
-    Window_AddText(self->title, 0xAFC, titleText[0], 0, 0);
+    Window_AddText(self->title, FILE_season_search_search, titleText[0], 0, 0);
     moveTo_59C3B4(self->title, place);
     self->title->v10(0);
 }
@@ -899,8 +900,8 @@ extern void *SearchFilterPictureList_Get(void *, void *);
 extern void *SearchFilterNumberList_Get(void *, void *);
 extern void *SearchFilterGradeList_Get(void *, void *);
 }
-#define placeOf_59CFE0(id) ((Place59CFE0 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xAFC, id)
-#define rectOf_59CFE0(a, b) ((Rect59CFE0 (*)(s32, s32, s32))SeasonLayout_GetIntegerBounds)(0xAFC, a, b)
+#define placeOf_59CFE0(id) ((Place59CFE0 (*)(s32, s32))SeasonLayout_GetPicturePosition)(FILE_season_search_search, id)
+#define rectOf_59CFE0(a, b) ((Rect59CFE0 (*)(s32, s32, s32))SeasonLayout_GetIntegerBounds)(FILE_season_search_search, a, b)
 #define heightOf_59CFE0(r) ((s32 (*)(const Rect59CFE0 &))Rect_GetHeight)(r)
 #define moveTo_59CFE0(p, v) ((void (*)(void *, const Place59CFE0 &))Pane_SetPos)(p, v)
 #define text_59CFE0(i) (*(void **)SearchFilterPictureList_Get(self->texts, (void *)(i)))
@@ -916,15 +917,15 @@ extern "C" void SearchFilterView_ShowChoice(void *arg0, const s32 *choice) {
     if (choice[0] == -1) {
         s32 row = self->page - PlayerSearch_GetGroupStart(PlayerSearch_GetFilterGroup(self->page));
         Place59CFE0 place;
-        SeasonLayout_GetPicturePosition(&place, (void *)0xAFC, sTitlePlaces[0]);
+        SeasonLayout_GetPicturePosition(&place, (void *)FILE_season_search_search, sTitlePlaces[0]);
         place.y += (f32)(row * heightOf_59CFE0(rectOf_59CFE0(sTitlePlaces[0], sTitlePlaces[1])));
-        Picture_Load(text_59CFE0(0), 0xAFC, sEmptyText[0]);
+        Picture_Load(text_59CFE0(0), FILE_season_search_search, sEmptyText[0]);
         moveTo_59CFE0(text_59CFE0(0), place);
         shown = 0;
     } else {
         s32 kind = sPageKind[self->page];
         if (kind == 0) {
-            Picture_Load(text_59CFE0(1), 0xAFC, sPageTexts[self->page][choice[0]]);
+            Picture_Load(text_59CFE0(1), FILE_season_search_search, sPageTexts[self->page][choice[0]]);
             moveTo_59CFE0(text_59CFE0(1), placeOf_59CFE0(sTextPlaces[self->page]));
         } else if (kind == 1) {
             NumberText_SetValue(button_59CFE0(0), choice[0], 1, 0);

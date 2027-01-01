@@ -1,5 +1,6 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -155,9 +156,9 @@ void SeasonPracticePitcherPage_Build(u8 *self) {
     SeasonPracticePage_Build(self);
     ((void (*)(void *, void *))WindowHolder_Set)(self + 0xDC, ((void *(*)(void *))Window_New)(self));
     ((void (*)(void *, s32))Window_SetImmediateDraw)(((void *(*)(void *))WindowHolder_Access)(self + 0xDC), 0);
-    Window_AddText(((void *(*)(void *))WindowHolder_Access)(self + 0xDC), 0x13A, frameTex6B5724, 0, 0);
-    Window_AddPictureArray(((void *(*)(void *))WindowHolder_Access)(self + 0xDC), 0x13A, frameSteps6B5724, 3, 0, 0);
-    Window_AddPicture(((void *(*)(void *))WindowHolder_Access)(self + 0xDC), 0x13A, titleTex6B5724[fn_1_605760()], 0, 0);
+    Window_AddText(((void *(*)(void *))WindowHolder_Access)(self + 0xDC), FILE_season_practice, frameTex6B5724, 0, 0);
+    Window_AddPictureArray(((void *(*)(void *))WindowHolder_Access)(self + 0xDC), FILE_season_practice, frameSteps6B5724, 3, 0, 0);
+    Window_AddPicture(((void *(*)(void *))WindowHolder_Access)(self + 0xDC), FILE_season_practice, titleTex6B5724[fn_1_605760()], 0, 0);
     Window_FlushBatch(((void *(*)(void *))WindowHolder_Access)(self + 0xDC));
     SeasonPracticePitcherPage_BuildPlate(self);
     for (i = 0; i < 3; i++) {
@@ -167,20 +168,20 @@ void SeasonPracticePitcherPage_Build(u8 *self) {
         Pane_SetRoot(NumberTextHolder_Access(self + 0xE8 + i * 4), 0);
         NumberText_SetAlign(NumberTextHolder_Access(self + 0xE8 + i * 4), 1);
         NumberText_SetSpacing(NumberTextHolder_Access(self + 0xE8 + i * 4), -2);
-        ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&v, 0x13A, numberPlaces6B5724[i]);
+        ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&v, FILE_season_practice, numberPlaces6B5724[i]);
         Pane_SetPos(NumberTextHolder_Access(self + 0xE8 + i * 4), &v);
     }
     for (i = 0; i < 2; i++) {
         Vec6B5724 v;
         SeasonPracticeGradeHolder_Set(self + 0xF4 + i * 4, GradeIcon_CreateIn(self));
-        ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&v, 0x13A, markPlaces6B5724[i]);
+        ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&v, FILE_season_practice, markPlaces6B5724[i]);
         Pane_SetPos(SeasonPracticeGradeHolder_Access(self + 0xF4 + i * 4), &v);
         Pane_SetRoot(SeasonPracticeGradeHolder_Access(self + 0xF4 + i * 4), 0);
     }
     for (i = 0; i < 3; i++) {
         Vec6B5724 v;
         SeasonPracticeArrowHolder_Set(self + 0x114 + i * 4, SeasonPracticeArrow_New(self));
-        ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&v, 0x13A, gaugePlaces6B5724[i]);
+        ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&v, FILE_season_practice, gaugePlaces6B5724[i]);
         Pane_SetPos(((void *(*)(void *))SeasonPracticeArrowHolder_Access)(self + 0x114 + i * 4), &v);
         Show6B5724(((void *(*)(void *))SeasonPracticeArrowHolder_Access)(self + 0x114 + i * 4), 0);
     }
@@ -193,7 +194,7 @@ void SeasonPracticePitcherPage_BuildPlate(u8 *arg0) {
     u8 buf[16] __attribute__((aligned(16)));
     PlayerPlateHolder_Set(arg0 + 0xE4, PlayerPlate_New(arg0, 1));
     Pane_SetRoot(PlayerPlateHolder_Access(arg0 + 0xE4), 0);
-    SeasonLayout_GetPicturePosition(buf, 0x13A, namePlace6B5984);
+    SeasonLayout_GetPicturePosition(buf, FILE_season_practice, namePlace6B5984);
     Pane_SetPos(PlayerPlateHolder_Access(arg0 + 0xE4), buf);
     WindowHolder_Set(arg0 + 0xE0, Window_New(arg0));
     Window_SetImmediateDraw(WindowHolder_Access(arg0 + 0xE0), 0);
@@ -246,9 +247,10 @@ extern "C" void SeasonPracticePitcherPage_ShowPlayerInfo(void *arg0, void *arg1)
     ((V6B5B60 *)PlayerPlateHolder_Access(p + 0xE4))->v44(arg1);
     WindowHolder_Access(p + 0xE0);
     Window_ClearDrawLists();
-    Window_AddPicture(WindowHolder_Access(p + 0xE0), 0x13A, handTex6B5B60[Player_GetThrowingHand(arg1)], 0x13A, handPlace6B5B60);
+    Window_AddPicture(WindowHolder_Access(p + 0xE0), FILE_season_practice, handTex6B5B60[Player_GetThrowingHand(arg1)],
+        FILE_season_practice, handPlace6B5B60);
     i = PitchingForm_GetKind(Player_GetPitchingForm(arg1));
-    Window_AddPicture(WindowHolder_Access(p + 0xE0), 0x13A, roleTex6B5B60[i], 0x13A, rolePlace6B5B60);
+    Window_AddPicture(WindowHolder_Access(p + 0xE0), FILE_season_practice, roleTex6B5B60[i], FILE_season_practice, rolePlace6B5B60);
     ((void (*)(void *))Window_FlushBatch)(WindowHolder_Access(p + 0xE0));
 }
 #pragma cplusplus reset
