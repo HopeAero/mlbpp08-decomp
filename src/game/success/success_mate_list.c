@@ -178,7 +178,7 @@ void SuccessMateList_Update(void *arg0) {
         }
         break;
     case 7:
-        fn_800224D4(arg0, 1);
+        UpdateTask_SetFinished(arg0, 1);
         break;
     }
 }

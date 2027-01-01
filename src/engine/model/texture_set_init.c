@@ -3,10 +3,10 @@
 #include "common.h"
 
 extern s32 gTextureSetType;
-void fn_8001775C(void) {
+void TextureSet_InitTypeId(void) {
     gTextureSetType = 0x23D;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const fn_8001775C_ctor)(void) = fn_8001775C;
+__declspec(section ".ctors") static void (*const TextureSet_InitTypeId_ctor)(void) = TextureSet_InitTypeId;
 #pragma force_active reset

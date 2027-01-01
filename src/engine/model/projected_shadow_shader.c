@@ -1,9 +1,9 @@
 /* Functions from 0x8000DCA0 to 0x8000E18C. */
 #include "common.h"
+#include "engine/gfx/types.h"
 #include "engine/file/file_format.h"
 #include "engine/memory.h"
-#include "unk8003E330.h"
-#include "VObj80060B68.h"
+#include "engine/model/types.h"
 #include "engine/model/model_render.h"
 #include "engine/system/tex_set.h"
 #include "engine/file/disc_queue.h"
@@ -12,18 +12,18 @@
 
 extern void *DefaultRender_Destroy(void *, s32);
 void *DefaultRender_Init(void *);
-extern void *lbl_80146058[];
+extern void *gProjectedShadowShaderVtable[];
 extern u8 gProjectedShadowShaderTypeTag[8];
 int DefaultRender_QueryType(int, void*, int*);
 void *ProjectedShadowShader_Create(void) {
     void *p = Memory_New(0x10);
     if (p != NULL) {
         DefaultRender_Init(p);
-        M2C_FIELD(p, void **, 0) = ((u8 *)lbl_80146058);
+        ((RefObject *)p)->vtbl = (void *)gProjectedShadowShaderVtable;
     }
     if (p != NULL) {
-        M2C_FIELD(p, s8 *, 4) = 1;
-        M2C_FIELD(p, s32 *, 8) += 1;
+        ((RefObject *)p)->counted = 1;
+        ((RefObject *)p)->refCount += 1;
     }
     return p;
 }
@@ -49,9 +49,9 @@ extern "C" M2C_UNK gShadowDepthTexObj[8] __attribute__((aligned(32)));
 extern "C" M2C_UNK GXSetTevOrder(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 extern "C" M2C_UNK gShadowDepthPixels[8];
 extern "C" void **gCurrentModelRender;
-extern "C" void *gModelRenderPassArgs;
+extern "C" void *gModelRenderShape;
 /* Draws the model in the colour of tevColor and with a depth that comes from a 4 x 4 texture, not from the model. */
-extern "C" void ProjectedShadowShader_DrawPass(VObj80060B68 *arg0, void *arg1) {
+extern "C" void ProjectedShadowShader_DrawPass(ModelShader *arg0, void *arg1) {
     s32 texMap;
     s32 zTextureOp;
     s32 zTextureFormat;
@@ -67,7 +67,7 @@ extern "C" void ProjectedShadowShader_DrawPass(VObj80060B68 *arg0, void *arg1) {
     s32 stage;
 
     gCurrentModelRender = (void **)arg0;
-    gModelRenderPassArgs = arg1;
+    gModelRenderShape = arg1;
     Gfx_ClearTevMode(gGraphics);
     Gfx_ResetTexMaps(gGraphics);
     Gfx_ResetTexCoords(gGraphics);
@@ -99,7 +99,7 @@ extern "C" void ProjectedShadowShader_DrawPass(VObj80060B68 *arg0, void *arg1) {
     GXSetTevColorIn(stage, 0xF, 0xF, 0xF, 2);
     GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
     GXSetTevAlphaIn(stage, 7, 7, 7, 1);
-    arg0->vf24(M2C_FIELD(arg1, s32 *, 4));
+    arg0->drawModel((s32)((ShapeData *)arg1)->geometry);
     Gfx_SetZTexture(gGraphics, zTextureOp, zTextureFormat, zTextureBias);
     Gfx_SetZMode(gGraphics, zEnable, zFunc, zUpdate);
     Gfx_SetAlphaCompare(gGraphics, comp0, ref0, alphaOp, comp1, ref1);
@@ -108,7 +108,7 @@ extern "C" void ProjectedShadowShader_DrawPass(VObj80060B68 *arg0, void *arg1) {
 
 extern "C" GeometryData *gModelRenderModel;
 #pragma use_lmw_stmw on
-extern "C" void ProjectedShadowShader_DrawModel(VObj80060B68 *arg0, const GeometryData *model) {
+extern "C" void ProjectedShadowShader_DrawModel(ModelShader *arg0, const GeometryData *model) {
     u32 format = model->vertexFormat;
     MeshGroup *group;
     s32 groups;
@@ -116,8 +116,8 @@ extern "C" void ProjectedShadowShader_DrawModel(VObj80060B68 *arg0, const Geomet
     TextureUse *lastTexture;
 
     gModelRenderModel = (GeometryData *)model;
-    arg0->vf28((void *)format);
-    arg0->vf2C((void *)format);
+    arg0->beginModel((void *)format);
+    arg0->setVertexFormat((void *)format);
     lastMaterial = 0;
     lastTexture = 0;
     group = model->groups;
@@ -127,15 +127,15 @@ extern "C" void ProjectedShadowShader_DrawModel(VObj80060B68 *arg0, const Geomet
         for (meshes = group->count; meshes > 0; meshes--, mesh++) {
             MaterialData *material = &model->materials[mesh->material];
             if (lastMaterial != material) {
-                arg0->vf30(material);
+                arg0->setSurface(material);
                 if (format != material->vertexFormat) {
-                    arg0->vf2C((void *)format);
+                    arg0->setVertexFormat((void *)format);
                     format = material->vertexFormat;
                 }
                 if (material->textureUse >= 0) {
                     TextureUse *texture = &model->textureUses[material->textureUse];
                     if (lastTexture != texture) {
-                        arg0->vf34(texture);
+                        arg0->setTexture(texture);
                         lastTexture = texture;
                     }
                 }
@@ -144,7 +144,7 @@ extern "C" void ProjectedShadowShader_DrawModel(VObj80060B68 *arg0, const Geomet
             ModelRender_DrawMesh(arg0, mesh);
         }
     }
-    arg0->vf38();
+    arg0->endModel();
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -159,7 +159,7 @@ void* ProjectedShadowShader_Destroy(void* arg0, int arg1) {
 int ModelRender_GetPassCount(void) { return 1; }
 
 
-void *lbl_80146058[18] = {
+void *gProjectedShadowShaderVtable[18] = {
     0, 0, (void *)RefObject_Release, (void *)ProjectedShadowShader_QueryType, (void *)ProjectedShadowShader_Destroy, (void *)ModelRender_GetPassCount, (void *)ModelRender_BeginPass,
     (void *)ModelRender_EndPass, (void *)ProjectedShadowShader_DrawPass, (void *)ProjectedShadowShader_DrawModel, (void *)ModelRender_BeginModel, (void *)ModelRender_SetVertexFormat,
     (void *)ProjectedShadowShader_SetSurface, (void *)ProjectedShadowShader_SetTexture, (void *)ModelRender_EndModel, (void *)ModelRender_LoadMatrixList, 0, 0

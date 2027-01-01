@@ -277,7 +277,7 @@ void SuccessSaveTask_Update(u8 *p) {
                 *(s32 *)(p + 0x38) = 2;
             } else {
                 *(u8 *)&lbl_1_bss_B9B4 = 1;
-                fn_800224D4(p, 1);
+                UpdateTask_SetFinished(p, 1);
             }
         }
         break;
@@ -285,10 +285,10 @@ void SuccessSaveTask_Update(u8 *p) {
         if (((s32 (*)())SavePort_IsBusy)(*(void **)(gMatch->unk1A0AC + 0x9F8)) == 0) {
             if (((s32 (*)())SavePort_GetResult)(*(void **)(gMatch->unk1A0AC + 0x9F8)) == 1) {
                 *(u8 *)&lbl_1_bss_B9B4 = 0;
-                fn_800224D4(p, 1);
+                UpdateTask_SetFinished(p, 1);
             } else {
                 *(u8 *)&lbl_1_bss_B9B4 = 1;
-                fn_800224D4(p, 1);
+                UpdateTask_SetFinished(p, 1);
             }
         }
         break;
@@ -353,10 +353,10 @@ void SuccessQuitTask_Update(void *arg0) {
         if (((s32 (*)(u8 *))fn_1_B8908)(((void *(*)(void))Popup_Get)()) == 0) {
             if (((s32 (*)(u8 *))Popup_IsAccepted)(((void *(*)(void))Popup_Get)()) != 0) {
                 lbl_1_bss_B9BC = 0;
-                fn_800224D4(arg0, 1);
+                UpdateTask_SetFinished(arg0, 1);
             } else {
                 lbl_1_bss_B9BC = 1;
-                fn_800224D4(arg0, 1);
+                UpdateTask_SetFinished(arg0, 1);
             }
         }
         break;
@@ -507,7 +507,7 @@ extern "C" s32 SuccessPlaceMenu_UpdateExit(void *arg0) {
 
 /* Ends the task of the menu of places. */
 int SuccessPlaceMenu_Finish(void *arg0) {
-    fn_800224D4(arg0, 1);
+    UpdateTask_SetFinished(arg0, 1);
     return 1;
 }
 

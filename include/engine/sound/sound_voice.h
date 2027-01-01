@@ -35,7 +35,7 @@ void SoundChannel_SetAuxB(s32, s32);
 void SoundChannel_SetAuxC(s32, s32);
 void Sound_StopAll(void);
 s32 Sound_GetStopFlags(void);
-void fn_8002EE34(s32, u32 *);
+void SoundChannel_AdjustPriority(s32, u32 *);
 void SoundChannel_SetVolume(s32, s32);
 void SoundChannel_SetPan(s32, s32);
 void SoundChannel_SetSurroundPan(s32, s32);

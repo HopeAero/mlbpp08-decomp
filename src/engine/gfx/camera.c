@@ -1,6 +1,7 @@
 /* Functions from 0x80054350 to 0x80055614. */
 #include "common.h"
 #include "engine/gfx/types.h"
+#include "engine/scene/types.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -17,31 +18,26 @@ void DCInvalidateRange(void *, u32);
 void GXBeginDisplayList(void *, u32);
 u32 GXEndDisplayList(void);
 void GXCallDisplayList(void *, u32);
-typedef struct Flags80054B20 {
-    u8 b0 : 1;
-    u8 b1 : 1;
-    u8 b2 : 6;
-} Flags80054B20;
-
 #pragma cplusplus on
-struct VObj800546E4 {
+/* the methods of a PolygonList, up to the one that is called here (ModelRender_BeginModel) */
+struct PolygonListMethods {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(s32);
+    virtual void beginModel(s32);
 };
 #pragma cplusplus reset
 
 
-extern u8 lbl_801567A8[64];
+extern u8 gPolygonListVtable[64];
 void *PolygonList_Create(void *arg0) {
     PolygonRender_Init(arg0);
-    ((PolygonList *)arg0)->vtbl = lbl_801567A8;
+    ((PolygonList *)arg0)->vtbl = gPolygonListVtable;
     ((PolygonList *)arg0)->count = 0;
     ((PolygonList *)arg0)->capacity = 0;
     ((PolygonList *)arg0)->polygons = 0;
-    ((PolygonList *)arg0)->unk20 = 0;
+    ((PolygonList *)arg0)->changed = 0;
     ((PolygonList *)arg0)->enabled = 0;
-    ((PolygonList *)arg0)->unk20_2 = 0;
+    ((PolygonList *)arg0)->locked = 0;
     return arg0;
 }
 
@@ -58,50 +54,41 @@ void PolygonList_Draw(void *arg0) {
 #pragma cplusplus on
 extern "C" u32 Color_GetBytes(void *);
 extern "C" void GXBegin(s32, s32, s32);
-typedef struct Color_800543E0 { u8 r, g, b, a; } Color_800543E0;
-typedef struct Vec4_800543E0 { f32 x, y, z, w; } Vec4_800543E0;
-/* one particle to draw: a triangle (3 corners) or a quad (4 corners) */
-typedef struct Particle_800543E0 {
-    s32 corners;
-    u8 pad4[0xC];
-    Vec4_800543E0 position[4];
-    Vec4_800543E0 normal[4];
-    Vec4_800543E0 color[4];
-    u8 padD0[0x10];
-} Particle_800543E0;
-typedef union Fifo_800543E0 {
+typedef struct PolygonColor { u8 r, g, b, a; } PolygonColor;
+typedef union GxFifo {
     f32 f;
     u8 b;
-} Fifo_800543E0;
-static inline void Position_800543E0(Vec4_800543E0 &v) {
+} GxFifo;
+#define GX_FIFO ((volatile GxFifo *)0xCC008000) /* what is written here goes to the GPU */
+static inline void PolygonList_PutVector(Vec4f &v) {
     f32 x, y, z;
     z = v.z;
     y = v.y;
     x = v.x;
-    ((volatile Fifo_800543E0 *)0xCC008000)->f = x;
-    ((volatile Fifo_800543E0 *)0xCC008000)->f = y;
-    ((volatile Fifo_800543E0 *)0xCC008000)->f = z;
+    GX_FIFO->f = x;
+    GX_FIFO->f = y;
+    GX_FIFO->f = z;
 }
-static inline void Color4_800543E0(Color_800543E0 &c) {
+static inline void PolygonList_PutColor(PolygonColor &c) {
     u8 r, g, b, a;
     a = c.a;
     b = c.b;
     g = c.g;
     r = c.r;
-    ((volatile Fifo_800543E0 *)0xCC008000)->b = r;
-    ((volatile Fifo_800543E0 *)0xCC008000)->b = g;
-    ((volatile Fifo_800543E0 *)0xCC008000)->b = b;
-    ((volatile Fifo_800543E0 *)0xCC008000)->b = a;
+    GX_FIFO->b = r;
+    GX_FIFO->b = g;
+    GX_FIFO->b = b;
+    GX_FIFO->b = a;
 }
-static inline void Corner_800543E0(Particle_800543E0 *p, Color_800543E0 *colors, s32 i) {
-    Position_800543E0(p->position[i]);
-    Position_800543E0(p->normal[i]);
-    Color4_800543E0(colors[i]);
+static inline void PolygonList_PutCorner(Polygon *p, PolygonColor *colors, s32 i) {
+    PolygonList_PutVector(p->position[i]);
+    PolygonList_PutVector(p->normal[i]);
+    PolygonList_PutColor(colors[i]);
 }
-static inline void SetColor_800543E0(Color_800543E0 *out, u32 packed) {
-    Color_800543E0 c;
+static inline void PolygonList_UnpackColor(PolygonColor *out, u32 packed) {
+    PolygonColor c;
     u32 channel;
-    Color_800543E0 *s = &c;
+    PolygonColor *s = &c;
     channel = (packed >> 24) & 0xFF;
     c.r = channel;
     channel = (packed >> 16) & 0xFF;
@@ -118,24 +105,24 @@ static inline void SetColor_800543E0(Color_800543E0 *out, u32 packed) {
 #pragma ppc_iro_level 0
 #pragma use_lmw_stmw on
 extern "C" void PolygonList_DrawPolygon(void *self, void *arg1) {
-    Particle_800543E0 *p = (Particle_800543E0 *)arg1;
-    Color_800543E0 colors[4];
+    Polygon *p = (Polygon *)arg1;
+    PolygonColor colors[4];
     u32 i;
 
     for (i = 0; i < p->corners; i++) {
-        SetColor_800543E0(&colors[i], Color_GetBytes(&p->color[i]));
+        PolygonList_UnpackColor(&colors[i], Color_GetBytes(&p->color[i]));
     }
     if (p->corners == 4) {
         GXBegin(0x80, 0, 4);
-        Corner_800543E0(p, colors, 3);
-        Corner_800543E0(p, colors, 2);
-        Corner_800543E0(p, colors, 1);
-        Corner_800543E0(p, colors, 0);
+        PolygonList_PutCorner(p, colors, 3);
+        PolygonList_PutCorner(p, colors, 2);
+        PolygonList_PutCorner(p, colors, 1);
+        PolygonList_PutCorner(p, colors, 0);
     } else {
         GXBegin(0x90, 0, 3);
-        Corner_800543E0(p, colors, 2);
-        Corner_800543E0(p, colors, 1);
-        Corner_800543E0(p, colors, 0);
+        PolygonList_PutCorner(p, colors, 2);
+        PolygonList_PutCorner(p, colors, 1);
+        PolygonList_PutCorner(p, colors, 0);
     }
 }
 #pragma pop
@@ -146,14 +133,14 @@ extern "C" void PolygonList_DrawPolygon(void *self, void *arg1) {
 extern "C" void PolygonList_DrawPolygons(PolygonList *arg0) {
     u32 size;
     u32 count;
-    u8 *entry;
+    Polygon *entry;
     void *buffer;
     u32 i;
     Gfx_SetTextured(Engine_GetGraphics(), 0);
-    ((VObj800546E4 *)arg0)->vf28(0x13);
+    ((PolygonListMethods *)arg0)->beginModel(0x13);
     fn_80053C98(arg0);
     Gfx_SetVertexFormat(arg0, 0x13);
-    entry = (u8 *)arg0->polygons;
+    entry = arg0->polygons;
     size = (arg0->count * 0x78 + 0x5e) & ~31U;
     buffer = (void *)FrameHeap_Alloc((u32)size);
     if (buffer) {
@@ -162,7 +149,7 @@ extern "C" void PolygonList_DrawPolygons(PolygonList *arg0) {
         count = arg0->count;
         for (i = 0; i < count; i++) {
             void *p = entry;
-            entry += 0xe0;
+            entry++;
             PolygonList_DrawPolygon(arg0, p);
         }
         GXCallDisplayList(buffer, GXEndDisplayList());
@@ -182,44 +169,44 @@ s32 Camera_Destroy(s32 arg0, int arg1) {
 /* the camera of the renderer (object at least 0x2BC long) */
 
 /* pointer to member function as the compiler lays it out */
-extern MethodData lbl_801567F8;
+extern MethodData gCameraFlatUpdate;
 extern MethodData __ptmf_null; /* no method */
 extern Vec4f gColorBlack; /* 0, 0, 0, 1 */
-extern Vec4f lbl_802B59B0; /* 0, 1, 0, 0 */
-void fn_80054B1C(void);
+extern Vec4f gColorGreen; /* 0, 1, 0, 0 */
+void Camera_EmptyCallback(void);
 void Node_SetDrawPass(void *, s32);
 void Mtx44_SetIdentity(f32 (*)[4]);
 f64 tan(f64);
 
 #pragma push
 #pragma fp_contract off
-static inline void Vec4Set_80054810(Vec4f *v, f32 x, f32 y, f32 z, f32 w) {
+static inline void Camera_SetVec(Vec4f *v, f32 x, f32 y, f32 z, f32 w) {
     v->x = x;
     v->y = y;
     v->z = z;
     v->w = w;
 }
-static inline void Vec4Copy_80054810(Vec4f *v, Vec4f *s) {
+static inline void Camera_CopyVec(Vec4f *v, Vec4f *s) {
     v->x = s->x;
     v->y = s->y;
     v->z = s->z;
     v->w = s->w;
 }
-static inline void SetSize_80054810(Camera *camera) {
+static inline void Camera_UsePixelAspect(Camera *camera) {
     f32 height = Engine_GetGraphics()->pixelAspect[1];
     camera->width = Engine_GetGraphics()->pixelAspect[0];
     camera->height = height;
     camera->changed = 1;
 }
 
-static inline void SetScreenSize_80054810(Camera *camera) {
+static inline void Camera_UseOrthoScale(Camera *camera) {
     f32 height = Engine_GetGraphics()->orthoScale[1];
     camera->width = Engine_GetGraphics()->orthoScale[0];
     camera->height = height;
     camera->changed = 1;
 }
 
-static inline void SetFov_80054810(Camera *camera, f32 fov) {
+static inline void Camera_CalcFov(Camera *camera, f32 fov) {
     f32 t = tan(0.5f * fov);
     if (0.0f != t) {
         camera->fov = fov;
@@ -231,15 +218,15 @@ static inline void SetFov_80054810(Camera *camera, f32 fov) {
 void Camera_Init(Camera *camera) {
     camera->classId = 0x20020000;
     Node_SetDrawPass(camera, 3);
-    { Vec4f v __attribute__((aligned(16))); Vec4Set_80054810(&v, 0.0f, 0.0f, 100.0f, 1.0f); Vec4Copy_80054810(&camera->eye, &v); }
-    Vec4Copy_80054810(&camera->target, &gColorBlack);
-    Vec4Copy_80054810(&camera->up, &lbl_802B59B0);
+    { Vec4f v __attribute__((aligned(16))); Camera_SetVec(&v, 0.0f, 0.0f, 100.0f, 1.0f); Camera_CopyVec(&camera->eye, &v); }
+    Camera_CopyVec(&camera->target, &gColorBlack);
+    Camera_CopyVec(&camera->up, &gColorGreen);
     camera->mode = 7;
     camera->clearsDepth = 1;
     camera->clearsColor = 0;
     camera->changed = 1;
     camera->update = __ptmf_null;
-    camera->callback = fn_80054B1C;
+    camera->callback = Camera_EmptyCallback;
     Mtx_SetIdentity(camera->view);
     Mtx44_SetIdentity(camera->projection);
     Mtx44_SetIdentity(camera->unkD4);
@@ -250,27 +237,27 @@ void Camera_Init(Camera *camera) {
     camera->nearPlane = 25.0f;
     camera->farPlane = 100000.0f;
     camera->changed = 1;
-    SetFov_80054810(camera, 0.25307277f);
+    Camera_CalcFov(camera, 0.25307277f);
     camera->sortNear = 25.0f;
     camera->sortFar = 100000.0f;
-    { Vec4f v __attribute__((aligned(16))); Vec4Set_80054810(&v, 0.0f, 0.0f, 0.0f, 1.0f); Vec4Copy_80054810(&camera->clearColor, &v); }
+    { Vec4f v __attribute__((aligned(16))); Camera_SetVec(&v, 0.0f, 0.0f, 0.0f, 1.0f); Camera_CopyVec(&camera->clearColor, &v); }
     camera->clearsColor = 0;
     camera->clearsDepth = 1;
     camera->unk200 = 0.0f;
     Mtx_SetIdentity(camera->matrix204);
     camera->unk234 = 0.0f;
-    Vec4Copy_80054810(&camera->unk240, &gColorBlack);
-    SetSize_80054810(camera);
+    Camera_CopyVec(&camera->unk240, &gColorBlack);
+    Camera_UsePixelAspect(camera);
     { f32 y = gColorBlack.y; f32 x = gColorBlack.x; camera->offsetX = x; camera->offsetY = y; }
     camera->mode = 2;
-    camera->update = lbl_801567F8;
+    camera->update = gCameraFlatUpdate;
     camera->eye.z = camera->farPlane;
-    SetScreenSize_80054810(camera);
+    Camera_UseOrthoScale(camera);
     camera->mode = 2;
 }
 #pragma pop
 
-void fn_80054B1C(void) {
+void Camera_EmptyCallback(void) {
 
 }
 
@@ -282,26 +269,26 @@ extern void DrawList_AddByDistance(void);
 extern void *MtxStack_Push(void *, void *);
 #pragma cplusplus on
 #pragma cplusplus on
-static inline int IsActive_80054B20(const Flags80054B20 &f) { return f.b1; }
-static inline void SetMoved_80054B20(u8 *obj, bool v) { ((Flags80054B20 *)(obj + 0x24))->b0 = v; }
+static inline int Camera_IsVisible(const Node &n) { return n.visible; }
+static inline void Camera_SetSelfDrawn(u8 *obj, bool v) { ((Node *)obj)->selfDrawn = v; }
 #pragma push
 
 extern "C" void Camera_AddToDrawList(u8 *arg0) {
     s32 type;
 
-    if (IsActive_80054B20(*(Flags80054B20 *)(arg0 + 0x24))) {
-        SetMoved_80054B20(arg0, 0);
-        ((VObj800546E4 *)arg0)->vf18();
-        type = *(s32 *)(arg0 + 0x80) >> 28;
+    if (Camera_IsVisible(*(Node *)arg0)) {
+        Camera_SetSelfDrawn(arg0, 0);
+        ((NodeMethods *)arg0)->update();
+        type = ((Camera *)arg0)->mode;
         if (type == 2 || type == 4) {
             DrawList_SetAddFunc(DrawList_AddByDepth);
         } else {
             DrawList_SetAddFunc(DrawList_AddByDistance);
-            DrawList_SetDepthRange(*(f32 *)(arg0 + 0x1DC), *(f32 *)(arg0 + 0x1E0));
+            DrawList_SetDepthRange(((Camera *)arg0)->sortNear, ((Camera *)arg0)->sortFar);
         }
         DrawList_Add(arg0, 4);
-        MtxStack_Push((void *)Gfx_GetMtxStack(gGraphics), arg0 + 0x154);
-        ((VObj800546E4 *)arg0)->vf24();
+        MtxStack_Push((void *)Gfx_GetMtxStack(gGraphics), ((Camera *)arg0)->view);
+        ((NodeMethods *)arg0)->drawChildren();
         MtxStack_Pop((void *)Gfx_GetMtxStack(gGraphics));
     }
 }
@@ -330,33 +317,33 @@ void Camera_SetOffsetPoint(void *arg0, f32 *arg1) {
 
 s32 Camera_GetOffset(void *arg0_) {
     s32 arg0 = (s32)arg0_;
-    return arg0 + 0x260;
+    return (s32)&((Camera *)arg0)->offsetX;
 }
 
-void Camera_SetScissor(f32 *__restrict arg0, f32 *__restrict arg1) {
-    arg0[0x1B4 / 4] = arg1[0];
-    arg0[0x1B8 / 4] = arg1[1];
-    arg0[0x1BC / 4] = arg1[2];
-    arg0[0x1C0 / 4] = arg1[3];
+void Camera_SetScissor(Camera *__restrict arg0, f32 *__restrict arg1) {
+    arg0->scissor.x = arg1[0];
+    arg0->scissor.y = arg1[1];
+    arg0->scissor.z = arg1[2];
+    arg0->scissor.w = arg1[3];
 }
 
 s32 Camera_GetScissor(s32 arg0) {
-    return arg0 + 0x1B4;
+    return (s32)&((Camera *)arg0)->scissor;
 }
 
 #pragma scheduling on
 
 extern const f32 lbl_8031BF48, lbl_8031BF4C, lbl_8031BF50, lbl_8031BF54;
-void Camera_SetCenteredScissor(f32 *arg0, f32 *__restrict arg1) {
+void Camera_SetCenteredScissor(Camera *arg0, f32 *__restrict arg1) {
     f32 x = lbl_8031BF48;
     f32 y = lbl_8031BF4C;
     f32 sx = (f32)Layout_GetWidth() / lbl_8031BF50;
     f32 sy = (f32)Layout_GetHeight() / lbl_8031BF54;
 
-    arg0[0x1B4 / 4] = sx * (arg1[0] + x);
-    arg0[0x1B8 / 4] = sy * (arg1[1] + y);
-    arg0[0x1BC / 4] = sx * (arg1[2] + x);
-    arg0[0x1C0 / 4] = sy * (arg1[3] + y);
+    arg0->scissor.x = sx * (arg1[0] + x);
+    arg0->scissor.y = sy * (arg1[1] + y);
+    arg0->scissor.z = sx * (arg1[2] + x);
+    arg0->scissor.w = sy * (arg1[3] + y);
 }
 #pragma scheduling reset
 f32 Camera_GetOrthoWidth(void) { return lbl_8031BF50; }
@@ -366,7 +353,7 @@ f32 Camera_GetOrthoHeight(void) { return lbl_8031BF54; }
 
 /* the update methods in the order the original file uses them (0x801567F8) */
 #pragma force_active on
-MethodData lbl_801567F8 = {0, -1, Camera_UpdateFlat};
+MethodData gCameraFlatUpdate = {0, -1, Camera_UpdateFlat};
 static MethodData updateMethod1 = {0, -1, Camera_UpdateByRotation};
 static MethodData updateMethod2 = {0, -1, Camera_UpdateByTarget};
 static MethodData updateMethod3 = {0, -1, Camera_UpdateFlat};
@@ -379,45 +366,45 @@ static MethodData updateMethod9 = {0, -1, Camera_UpdateFlat};
 static MethodData updateMethod10 = {0, -1, Camera_UpdateByTarget};
 #pragma force_active reset
 extern Vec4f gColorBlack; /* 0, 0, 0, 1 */
-extern Vec4f lbl_802B59B0; /* 0, 1, 0, 0 */
+extern Vec4f gColorGreen; /* 0, 1, 0, 0 */
 
 #pragma push
 #pragma ppc_iro_level 0
 #pragma opt_propagation on
 
-static inline void SetSize_80054DEC(Camera *camera) {
+static inline void CameraMode_UsePixelAspect(Camera *camera) {
     f32 height = Engine_GetGraphics()->pixelAspect[1];
     camera->width = Engine_GetGraphics()->pixelAspect[0];
     camera->height = height;
     camera->changed = 1;
 }
 
-static inline void SetScreenSize_80054DEC(Camera *camera) {
+static inline void CameraMode_UseOrthoScale(Camera *camera) {
     f32 height = Engine_GetGraphics()->orthoScale[1];
     camera->width = Engine_GetGraphics()->orthoScale[0];
     camera->height = height;
     camera->changed = 1;
 }
 
-static inline void Vec4Copy_80054DEC(Vec4f *v, const Vec4f *s) {
+static inline void CameraMode_CopyVec(Vec4f *v, const Vec4f *s) {
     v->x = s->x;
     v->y = s->y;
     v->z = s->z;
     v->w = s->w;
 }
 
-static inline void SetTarget_80054DEC(Camera *camera, const Vec4f *target, const Vec4f *up) {
-    Vec4Copy_80054DEC(&camera->target, target);
-    Vec4Copy_80054DEC(&camera->up, up);
+static inline void CameraMode_SetTarget(Camera *camera, const Vec4f *target, const Vec4f *up) {
+    CameraMode_CopyVec(&camera->target, target);
+    CameraMode_CopyVec(&camera->up, up);
 }
 
-static inline void SetPlace_80054DEC(Camera *camera, const Vec4f *eye, const Vec4f *rotation) {
-    Vec4Copy_80054DEC(&camera->eye, eye);
-    Vec4Copy_80054DEC(&camera->rotation, rotation);
+static inline void CameraMode_SetPlace(Camera *camera, const Vec4f *eye, const Vec4f *rotation) {
+    CameraMode_CopyVec(&camera->eye, eye);
+    CameraMode_CopyVec(&camera->rotation, rotation);
 }
 
-static inline s32 ViewWidth_80054DEC(GfxState *gfx) { return gfx->width; }
-static inline s32 ViewHeight_80054DEC(GfxState *gfx) { return gfx->height; }
+static inline s32 CameraMode_ViewWidth(GfxState *gfx) { return gfx->width; }
+static inline s32 CameraMode_ViewHeight(GfxState *gfx) { return gfx->height; }
 /*
  * Changes how the camera is computed: 0 and default look along its own axis, 1 and 6 by rotation, 2 and 3 flat screen.
  * The default case keeps the camera where it is (SetPlace with its own eye and rotation): those stores vanish, but the
@@ -430,21 +417,21 @@ void Camera_SetMode(Camera *camera, s32 mode) {
     default:
         camera->mode = 1;
         camera->update = updateMethod6;
-        SetTarget_80054DEC(camera, &camera->eye, &lbl_802B59B0);
-        SetPlace_80054DEC(camera, &camera->eye, &camera->rotation);
-        SetSize_80054DEC(camera);
+        CameraMode_SetTarget(camera, &camera->eye, &gColorGreen);
+        CameraMode_SetPlace(camera, &camera->eye, &camera->rotation);
+        CameraMode_UsePixelAspect(camera);
         break;
     case 1:
         camera->mode = 1;
         camera->update = updateMethod7;
-        Vec4Copy_80054DEC(&camera->rotation, &gColorBlack);
-        SetSize_80054DEC(camera);
+        CameraMode_CopyVec(&camera->rotation, &gColorBlack);
+        CameraMode_UsePixelAspect(camera);
         break;
     case 2:
         camera->mode = 2;
         camera->update = updateMethod8;
         camera->eye.z = camera->farPlane;
-        SetScreenSize_80054DEC(camera);
+        CameraMode_UseOrthoScale(camera);
         break;
     case 3: {
         f32 width;
@@ -453,8 +440,8 @@ void Camera_SetMode(Camera *camera, s32 mode) {
         camera->mode = 3;
         camera->update = updateMethod9;
         camera->eye.z = camera->farPlane;
-        width = (f32)ViewWidth_80054DEC(gGraphics) / 512.0f;
-        height = (f32)ViewHeight_80054DEC(gGraphics) / 448.0f;
+        width = (f32)CameraMode_ViewWidth(gGraphics) / 512.0f;
+        height = (f32)CameraMode_ViewHeight(gGraphics) / 448.0f;
         camera->width = width;
         camera->height = height;
         camera->changed = 1;
@@ -463,8 +450,8 @@ void Camera_SetMode(Camera *camera, s32 mode) {
     case 6:
         camera->mode = 6;
         camera->update = updateMethod10;
-        Vec4Copy_80054DEC(&camera->rotation, &gColorBlack);
-        SetScreenSize_80054DEC(camera);
+        CameraMode_CopyVec(&camera->rotation, &gColorBlack);
+        CameraMode_UseOrthoScale(camera);
         break;
     }
     camera->mode = mode;
@@ -478,14 +465,14 @@ const f32 lbl_8031BF54 = 480.0f;
 
 #pragma pop
 
-extern MethodData lbl_8015687C;
+extern MethodData gCameraLookAtUpdate;
 extern Vec4f gColorBlack;
 
 /* look-at camera: position, target and up vector given by the caller */
 void Camera_SetLookAt(void *camera, const Vec4f *eye, const Vec4f *target, const Vec4f *up) {
     f32 height;
     ((Camera *)camera)->mode = 1;
-    ((Camera *)camera)->update = lbl_8015687C;
+    ((Camera *)camera)->update = gCameraLookAtUpdate;
     ((Camera *)camera)->rotation.x = gColorBlack.x;
     ((Camera *)camera)->rotation.y = gColorBlack.y;
     ((Camera *)camera)->rotation.z = gColorBlack.z;
@@ -526,7 +513,7 @@ void Camera_SetEye(Camera *__restrict arg0, Vec4f *__restrict arg1) {
 }
 
 s32 Camera_GetEye(s32 arg0) {
-    return arg0 + 0x40;
+    return (s32)&((Camera *)arg0)->eye;
 }
 
 void Camera_SetTarget(Camera *__restrict arg0, Vec4f *__restrict arg1) {
@@ -538,7 +525,7 @@ void Camera_SetTarget(Camera *__restrict arg0, Vec4f *__restrict arg1) {
 }
 
 s32 Camera_GetTarget(s32 arg0) {
-    return arg0 + 0x60;
+    return (s32)&((Camera *)arg0)->target;
 }
 
 void Camera_SetUp(Camera *__restrict arg0, Vec4f *__restrict arg1) {
@@ -612,11 +599,11 @@ void Camera_SetClearsColor(void *arg0, s32 arg1) {
     ((Camera *)arg0)->clearsColor = arg1;
 }
 
-void Camera_SetClearColor(f32 *__restrict arg0, f32 *__restrict arg1) {
-    arg0[0x1F0 / 4] = arg1[0];
-    arg0[0x1F4 / 4] = arg1[1];
-    arg0[0x1F8 / 4] = arg1[2];
-    arg0[0x1FC / 4] = arg1[3];
+void Camera_SetClearColor(Camera *__restrict arg0, f32 *__restrict arg1) {
+    arg0->clearColor.x = arg1[0];
+    arg0->clearColor.y = arg1[1];
+    arg0->clearColor.z = arg1[2];
+    arg0->clearColor.w = arg1[3];
 }
 
 void Camera_SetClearsDepth(void *arg0, s32 arg1) {
@@ -627,11 +614,11 @@ void fn_80055610(void) {
 
 }
 
-MethodData lbl_8015687C = { 0, -1, Camera_UpdateByTarget };
+MethodData gCameraLookAtUpdate = { 0, -1, Camera_UpdateByTarget };
 /* three more that no function of the game uses */
 MethodData lbl_80156888 = { 0, -1, Camera_UpdateByRotation };
 MethodData lbl_80156894 = { 0, -1, Camera_UpdateByTarget };
-MethodData lbl_801568A0 = { 0, -1, fn_80055DEC };
+MethodData lbl_801568A0 = { 0, -1, Camera_UpdateNone };
 extern void Node_SetVisible(void);
 extern void Camera_UpdateMatrices(void);
 extern void Node_DrawEntry(void);
@@ -641,7 +628,7 @@ extern void Node_UpdateMatrix(void);
 extern void Node_ClearChanged(void);
 extern void Camera_Apply(void);
 extern void Node_EndDraw(void);
-void *lbl_801568AC[15] = {
+void *gCameraVtable[15] = {
     0, 0, (void *)Camera_Destroy, (void *)Camera_TryCast, (void *)Node_SetVisible, (void *)Camera_AddToDrawList, (void *)Camera_UpdateMatrices,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged,
     (void *)Camera_Apply, (void *)Node_EndDraw, (void *)fn_80055610

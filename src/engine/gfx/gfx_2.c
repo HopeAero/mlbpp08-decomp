@@ -16,27 +16,9 @@
 const f32 lbl_8031BDE8 = -10.0f;
 #include "unk8003E330.h"
 
-#pragma cplusplus on
-struct Vec4_42730 {
-    f32 x, y, z, w;
-    Vec4_42730(f32 x_, f32 y_, f32 z_, f32 w_) : x(x_), y(y_), z(z_), w(w_) {}
-} __attribute__((aligned(16)));
-#pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*gHomeMenuStates[])();
-extern "C" void (PtmfHolder::*gHomeMenuDrawStates[])();
-extern "C" void (PtmfHolder::*lbl_80155FFC)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FF0)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FD8)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FE4)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FCC)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FC0)(s32);
 
-extern "C" void (PtmfHolder::*lbl_80155FB4)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FA8)(s32);
-extern "C" void (PtmfHolder::*lbl_80155F90)(s32);
-extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 
 #pragma cplusplus reset
 
@@ -49,8 +31,8 @@ void *memset(void *, int, unsigned long);
 extern GXRenderModeObj GXNtsc480IntDf;
 extern GXRenderModeObj GXPal528IntDf;
 extern GXRenderModeObj GXMpal480IntDf;
-extern char lbl_80155DF0[];
-extern char lbl_80155E00[];
+extern char gGfxFileName[];
+extern char gInvalidTvFormatText[];
 u32 VIGetTvFormat(void);
 void OSPanic(const char *, int, const char *, ...);
 
@@ -157,14 +139,14 @@ s32 Gfx_LayoutToScreenY(s32 y) {
 #pragma push
 #pragma dont_inline off
 #pragma function_align 4
-static inline void White_800440F4(GfxVec4 *v) { v->x = v->y = v->z = v->w = 1.0f; }
-static inline void Origin_800440F4(GfxVec4 *v) { v->x = v->y = v->z = 0.0f; v->w = 1.0f; }
+static inline void GfxVec4_SetWhite(GfxVec4 *v) { v->x = v->y = v->z = v->w = 1.0f; }
+static inline void GfxVec4_SetOrigin(GfxVec4 *v) { v->x = v->y = v->z = 0.0f; v->w = 1.0f; }
 
 const f32 lbl_8031BE00[1] = { 640.0f };
 
 /* Constructor of the renderer: every field at its starting value; the hardware is set up later by Gfx_Init. */
 void *Gfx_Create(GfxState *p) {
-    extern void *lbl_80155E20[];
+    extern void *gGfxVtable[];
     extern GfxState *gGfx;
     void *TexSet_Create(void *);
     int *MtxStack_Create(int *);
@@ -172,21 +154,21 @@ void *Gfx_Create(GfxState *p) {
     GfxVec4 *color;
     f32 white[4] __attribute__((aligned(16)));
 
-    p->vtbl = ((u8 *)lbl_80155E20);
+    p->vtbl = ((u8 *)gGfxVtable);
     TexSet_Create(p->textures);
     MtxStack_Create((int *)p->mtxStack);
-    White_800440F4((GfxVec4 *)p->tevColor);
-    White_800440F4(&p->ambient);
-    Origin_800440F4(&p->keyDir);
-    White_800440F4(&p->keyColor);
+    GfxVec4_SetWhite((GfxVec4 *)p->tevColor);
+    GfxVec4_SetWhite(&p->ambient);
+    GfxVec4_SetOrigin(&p->keyDir);
+    GfxVec4_SetWhite(&p->keyColor);
     dir = p->lightDir;
     color = p->lightColor;
     do {
-        Origin_800440F4(dir);
+        GfxVec4_SetOrigin(dir);
         dir++;
     } while (dir < color);
     do {
-        White_800440F4(color);
+        GfxVec4_SetWhite(color);
         color++;
     } while (color < p->lightColor + 2);
     p->scissor.x0 = 0;
@@ -284,12 +266,12 @@ void *Gfx_Destroy(GfxState *gfx, s32 arg1) {
 }
 #pragma push
 #pragma ppc_iro_level 1
-typedef struct { f32 x, y; } __attribute__((aligned(16))) Vec2_800443E0;
-typedef struct { s32 id[2]; } LightIds_800443E0;
-extern GfxVec4 lbl_802B59B0;
-LightIds_800443E0 lbl_8031A1E8 = { { 1, 2 } };
+typedef struct { f32 x, y; } __attribute__((aligned(16))) GfxVec2;
+typedef struct { s32 id[2]; } GfxLightIds;
+extern GfxVec4 gColorGreen;
+GfxLightIds gLightIds = { { 1, 2 } };
 
-static inline void GfxPackColor_800443E0(GfxColor8 *out, f32 *color) {
+static inline void GfxPackColor(GfxColor8 *out, f32 *color) {
     u32 Color_GetBytes(void *);
     u32 packed = Color_GetBytes(color);
     u32 channel;
@@ -302,11 +284,11 @@ static inline void GfxPackColor_800443E0(GfxColor8 *out, f32 *color) {
     out->a = packed;
 }
 
-static inline void GfxSendAmbient_800443E0(f32 *color) {
+static inline void GfxSendAmbient(f32 *color) {
     void GXSetChanAmbColor();
     GfxColor8 c;
     GfxColor8 d;
-    GfxPackColor_800443E0(&d, color);
+    GfxPackColor(&d, color);
     c = d;
     GXSetChanAmbColor(4, &c);
 }
@@ -319,16 +301,16 @@ static inline void GfxSetAmbient_800443E0(GfxState *p, GfxVec4 *color) {
         p->ambient.y = color->y;
         p->ambient.z = color->z;
         p->ambient.w = color->w;
-        GfxSendAmbient_800443E0(&p->ambient.x);
+        GfxSendAmbient(&p->ambient.x);
     }
 }
 
-static inline void GfxSetLight_800443E0(GfxState *p, s32 i, GfxVec4 *dir, GfxVec4 *color) {
+static inline void GfxSetLight(GfxState *p, s32 i, GfxVec4 *dir, GfxVec4 *color) {
     s32 Math_AreVec4Equal();
     void GXInitLightColor(void *, GfxColor8 *);
     void GXInitLightPos(void *, f32, f32, f32);
     void GXLoadLightObjImm(void *, s32);
-    LightIds_800443E0 ids = lbl_8031A1E8;
+    GfxLightIds ids = gLightIds;
     if (p->cacheValid == 0 || Vec4_IsEqual(&p->lightDir[i], dir) == 0 || Math_AreVec4Equal(&p->lightColor[i], color) == 0) {
         GfxColor8 c;
         s32 light[16];
@@ -340,7 +322,7 @@ static inline void GfxSetLight_800443E0(GfxState *p, s32 i, GfxVec4 *dir, GfxVec
         p->lightColor[i].y = color->y;
         p->lightColor[i].z = color->z;
         p->lightColor[i].w = color->w;
-        GfxPackColor_800443E0(&c, &color->x);
+        GfxPackColor(&c, &color->x);
         GXInitLightColor(light, &c);
         GXInitLightPos(light, dir->x, dir->y, dir->z);
         GXLoadLightObjImm(light, ids.id[i]);
@@ -348,7 +330,7 @@ static inline void GfxSetLight_800443E0(GfxState *p, s32 i, GfxVec4 *dir, GfxVec
 }
 
 /* Black ambient light, both lights off, and the key light of the materials in white. */
-static inline void GfxResetLights_800443E0(GfxState *p) {
+static inline void GfxResetLights(GfxState *p) {
     GfxVec4 *Vec_NegateSelf(GfxVec4 *);
     GfxVec4 dir;
     GfxVec4 ambient;
@@ -362,10 +344,10 @@ static inline void GfxResetLights_800443E0(GfxState *p) {
     ambient.z = 0.0f;
     ambient.w = 1.0f;
     GfxSetAmbient_800443E0(p, &ambient);
-    v.x = lbl_802B59B0.x;
-    v.y = lbl_802B59B0.y;
-    v.z = lbl_802B59B0.z;
-    v.w = lbl_802B59B0.w;
+    v.x = gColorGreen.x;
+    v.y = gColorGreen.y;
+    v.z = gColorGreen.z;
+    v.w = gColorGreen.w;
     count = 2;
     r = Vec_NegateSelf(&v);
     dir.x = r->x;
@@ -378,7 +360,7 @@ static inline void GfxResetLights_800443E0(GfxState *p) {
         off.y = 0.0f;
         off.z = 0.0f;
         off.w = 1.0f;
-        GfxSetLight_800443E0(p, i, &dir, &off);
+        GfxSetLight(p, i, &dir, &off);
     }
     {
         GfxVec4 v2;
@@ -387,10 +369,10 @@ static inline void GfxResetLights_800443E0(GfxState *p) {
         white.y = 1.0f;
         white.z = 1.0f;
         white.w = 1.0f;
-        v2.x = lbl_802B59B0.x;
-        v2.y = lbl_802B59B0.y;
-        v2.z = lbl_802B59B0.z;
-        v2.w = lbl_802B59B0.w;
+        v2.x = gColorGreen.x;
+        v2.y = gColorGreen.y;
+        v2.z = gColorGreen.z;
+        v2.w = gColorGreen.w;
         r = Vec_NegateSelf(&v2);
         p->keyDir.x = r->x;
         p->keyDir.y = r->y;
@@ -403,15 +385,15 @@ static inline void GfxResetLights_800443E0(GfxState *p) {
     }
 }
 
-static inline void GfxResetState_800443E0(GfxState *p) {
+static inline void GfxResetState(GfxState *p) {
     s32 Gfx_CreateClearQuads(GfxState *);
     Gfx_ResetState(p);
     p->cacheValid = 0;
-    GfxResetLights_800443E0(p);
+    GfxResetLights(p);
     Gfx_CreateClearQuads(p);
 }
 
-static inline void GfxClear_800443E0(GfxState *p) {
+static inline void GfxClear(GfxState *p) {
     GfxVec4 color;
     color.x = 0.0f;
     color.y = 0.0f;
@@ -420,17 +402,17 @@ static inline void GfxClear_800443E0(GfxState *p) {
     Gfx_ClearBuffers(p, 1, 1, &color.x, 1, 1.0f);
 }
 
-static inline void GfxSetPixelScale_800443E0(GfxState *__restrict p, Vec2_800443E0 *__restrict scale) {
+static inline void GfxSetPixelScale(GfxState *__restrict p, GfxVec2 *__restrict scale) {
     p->pixelAspect[0] = scale->x;
     p->pixelAspect[1] = scale->y;
 }
 
-static inline void GfxSetViewScale_800443E0(GfxState *__restrict p, Vec2_800443E0 *__restrict scale) {
+static inline void GfxSetViewScale(GfxState *__restrict p, GfxVec2 *__restrict scale) {
     p->orthoScale[0] = scale->x;
     p->orthoScale[1] = scale->y;
 }
 
-static inline void GfxAllocFrameBuffers_800443E0(GfxState *p) {
+static inline void GfxAllocFrameBuffers(GfxState *p) {
     void DCFlushRange(void *, u32);
     extern u8 gMem1Heap[];
     s32 i;
@@ -444,20 +426,20 @@ static inline void GfxAllocFrameBuffers_800443E0(GfxState *p) {
     }
 }
 
-static inline s32 GfxWidth_800443E0(GfxState *p) { return p->width; }
-static inline s32 GfxHeight_800443E0(GfxState *p) { return p->height; }
-static inline void GfxInitScale_800443E0(GfxState *p) {
-    Vec2_800443E0 scale;
-    Vec2_800443E0 viewScale;
+static inline s32 GfxWidth(GfxState *p) { return p->width; }
+static inline s32 GfxHeight(GfxState *p) { return p->height; }
+static inline void GfxInitScale(GfxState *p) {
+    GfxVec2 scale;
+    GfxVec2 viewScale;
     scale.x = 0.9333f;
     scale.y = 0.932f;
-    viewScale.x = (f32)GfxWidth_800443E0(p) / Camera_GetOrthoWidth();
-    viewScale.y = (f32)GfxHeight_800443E0(p) / Camera_GetOrthoHeight();
-    GfxSetPixelScale_800443E0(p, &scale);
-    GfxSetViewScale_800443E0(p, &viewScale);
+    viewScale.x = (f32)GfxWidth(p) / Camera_GetOrthoWidth();
+    viewScale.y = (f32)GfxHeight(p) / Camera_GetOrthoHeight();
+    GfxSetPixelScale(p, &scale);
+    GfxSetViewScale(p, &viewScale);
 }
 
-static inline void GfxSetMaterial_800443E0(s32 channel, f32 r, f32 g, f32 b, f32 a) {
+static inline void GfxSetMaterial(s32 channel, f32 r, f32 g, f32 b, f32 a) {
     void GXSetChanMatColor(s32, GfxColor8 *);
     GfxVec4 color;
     GfxColor8 c;
@@ -465,7 +447,7 @@ static inline void GfxSetMaterial_800443E0(s32 channel, f32 r, f32 g, f32 b, f32
     color.y = g;
     color.z = b;
     color.w = a;
-    GfxPackColor_800443E0(&c, &color.x);
+    GfxPackColor(&c, &color.x);
     GXSetChanMatColor(channel, &c);
 }
 
@@ -500,7 +482,7 @@ s32 Gfx_Init(GfxState *gfx, s32 arg1) {
     VIFlush();
     VIWaitForRetrace();
     Gfx_PickRenderMode(p);
-    GfxAllocFrameBuffers_800443E0(p);
+    GfxAllocFrameBuffers(p);
     VIConfigure(&p->renderMode);
     p->firstFifoSize = 0x10000;
     p->firstFifo = (void *)Heap_Alloc(gMem1Heap, p->firstFifoSize, 0x20);
@@ -525,15 +507,15 @@ s32 Gfx_Init(GfxState *gfx, s32 arg1) {
         return 0;
     }
     MtxStack_Alloc(p->mtxStack, 0x100);
-    GfxInitScale_800443E0(p);
+    GfxInitScale(p);
     TexSet_Init(p->textures, (s32)p);
     GXSetCurrentMtx(0);
-    GfxSetMaterial_800443E0(4, 1.0f, 1.0f, 1.0f, 1.0f);
-    GfxSetMaterial_800443E0(5, 1.0f, 1.0f, 1.0f, 1.0f);
+    GfxSetMaterial(4, 1.0f, 1.0f, 1.0f, 1.0f);
+    GfxSetMaterial(5, 1.0f, 1.0f, 1.0f, 1.0f);
     GXSetChanCtrl(1, 0, 0, 0, 0, 2, 2);
     GXSetChanCtrl(3, 0, 0, 0, 0, 2, 2);
-    GfxResetState_800443E0(p);
-    GfxClear_800443E0(p);
+    GfxResetState(p);
+    GfxClear(p);
     VISetBlack(0);
     VIFlush();
     ((void (*)(void *))Gfx_SetProgressiveVideo)(p);
@@ -675,14 +657,13 @@ s32 Gfx_AddTexCoord(GfxState *gfx) {
     return var_r3;
 }
 
-typedef struct { s16 r, g, b, a; } GXColorS10_80044BCC;
-typedef struct { u8 r, g, b, a; } GXColor_80044BCC;
+typedef struct { s16 r, g, b, a; } GXColorS10;
 /* conversion of the picture (Y, U, V) to RGB: one colour with sign and the four constant ones */
-const GXColorS10_80044BCC lbl_8031BE28 = { -111, 0, -138, 68 };
-const GXColor_80044BCC lbl_8031BE30 = { 102, 0, 255, 50 };
-const GXColor_80044BCC lbl_8031BE34 = { 148, 0, 148, 148 };
-const GXColor_80044BCC lbl_8031BE38 = { 203, 0, 5, 207 };
-const GXColor_80044BCC lbl_8031BE3C = { 0, 255, 0, 0 };
+const GXColorS10 lbl_8031BE28 = { -111, 0, -138, 68 };
+const GfxColor8 lbl_8031BE30 = { 102, 0, 255, 50 };
+const GfxColor8 lbl_8031BE34 = { 148, 0, 148, 148 };
+const GfxColor8 lbl_8031BE38 = { 203, 0, 5, 207 };
+const GfxColor8 lbl_8031BE3C = { 0, 255, 0, 0 };
 
 #pragma push
 #pragma legacy_struct_alignment on
@@ -691,8 +672,8 @@ const GXColor_80044BCC lbl_8031BE3C = { 0, 255, 0, 0 };
 void Gfx_SetMovieTev(GfxState *gfx) {
     M2C_UNK GXSetTexCoordGen2(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTexCoordScaleManually(s32, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTevColorS10(s32, GXColorS10_80044BCC *);
-    M2C_UNK GXSetTevKColor(s32, GXColor_80044BCC *);
+    M2C_UNK GXSetTevColorS10(s32, GXColorS10 *);
+    M2C_UNK GXSetTevKColor(s32, GfxColor8 *);
     M2C_UNK GXSetTevKColorSel(s32, M2C_UNK);
     M2C_UNK GXSetTevKAlphaSel(s32, M2C_UNK);
     M2C_UNK GXSetTevSwapMode(s32, M2C_UNK, M2C_UNK);
@@ -808,23 +789,23 @@ void Gfx_SetMovieTev(GfxState *gfx) {
     GXSetTevSwapMode(var_r30, 0, 0);
     GXSetTevKColorSel(var_r30, 0xF);
     {
-        GXColorS10_80044BCC color = lbl_8031BE28;
+        GXColorS10 color = lbl_8031BE28;
         GXSetTevColorS10(1, &color);
     }
     {
-        GXColor_80044BCC color = lbl_8031BE30;
+        GfxColor8 color = lbl_8031BE30;
         GXSetTevKColor(0, &color);
     }
     {
-        GXColor_80044BCC color = lbl_8031BE34;
+        GfxColor8 color = lbl_8031BE34;
         GXSetTevKColor(1, &color);
     }
     {
-        GXColor_80044BCC color = lbl_8031BE38;
+        GfxColor8 color = lbl_8031BE38;
         GXSetTevKColor(2, &color);
     }
     {
-        GXColor_80044BCC color = lbl_8031BE3C;
+        GfxColor8 color = lbl_8031BE3C;
         GXSetTevKColor(3, &color);
     }
     GXSetTevSwapModeTable(0, 0, 1, 2, 3);
@@ -1016,12 +997,6 @@ u8 Gfx_IsVertexColorOn(GfxState *gfx) {
     return gfx->vertexColor;
 }
 
-typedef struct Unk800459DCColor {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} Unk800459DCColor;
 #pragma push
 #pragma ppc_iro_level 1
 static inline void GfxSetAmbient_800456F0(GfxState *p, GfxVec4 *color) {
@@ -1033,7 +1008,7 @@ GfxColor8 d;
         p->ambient.y = color->y;
         p->ambient.z = color->z;
         p->ambient.w = color->w;
-GfxPackColor_800443E0(&d, &p->ambient.x);
+GfxPackColor(&d, &p->ambient.x);
 ((void (*)(s32, GfxColor8))GXSetChanAmbColor)(4, d);
     }
 }
@@ -1052,10 +1027,10 @@ void Gfx_ResetLights(GfxState *p) {
     ambient.z = 0.0f;
     ambient.w = 1.0f;
     GfxSetAmbient_800456F0(p, &ambient);
-    v.x = lbl_802B59B0.x;
-    v.y = lbl_802B59B0.y;
-    v.z = lbl_802B59B0.z;
-    v.w = lbl_802B59B0.w;
+    v.x = gColorGreen.x;
+    v.y = gColorGreen.y;
+    v.z = gColorGreen.z;
+    v.w = gColorGreen.w;
     count = 2;
     r = Vec_NegateSelf(&v);
     dir.x = r->x;
@@ -1068,7 +1043,7 @@ void Gfx_ResetLights(GfxState *p) {
         off.y = 0.0f;
         off.z = 0.0f;
         off.w = 1.0f;
-        GfxSetLight_800443E0(p, i, &dir, &off);
+        GfxSetLight(p, i, &dir, &off);
     }
     {
         GfxVec4 v2;
@@ -1077,10 +1052,10 @@ void Gfx_ResetLights(GfxState *p) {
         white.y = 1.0f;
         white.z = 1.0f;
         white.w = 1.0f;
-        v2.x = lbl_802B59B0.x;
-        v2.y = lbl_802B59B0.y;
-        v2.z = lbl_802B59B0.z;
-        v2.w = lbl_802B59B0.w;
+        v2.x = gColorGreen.x;
+        v2.y = gColorGreen.y;
+        v2.z = gColorGreen.z;
+        v2.w = gColorGreen.w;
         r = Vec_NegateSelf(&v2);
         p->keyDir.x = r->x;
         p->keyDir.y = r->y;
@@ -1100,8 +1075,8 @@ void Gfx_ResetLights(GfxState *p) {
 void Gfx_SetAmbientColor(GfxState *gfx, f32 *color) {
     s32 Math_AreVec4Equal(void *);
     u32 Color_GetBytes(void *);
-    void GXSetChanAmbColor(s32, Unk800459DCColor);
-    Unk800459DCColor rgba;
+    void GXSetChanAmbColor(s32, GfxColor8);
+    GfxColor8 rgba;
     u32 packed;
     if (gfx->cacheValid == 0 || Math_AreVec4Equal(&gfx->ambient.x) == 0) {
         gfx->ambient.x = color[0];
@@ -1127,7 +1102,7 @@ GfxVec4 *Gfx_GetAmbientColor(GfxState *gfx) {
 #pragma ppc_iro_level 1
 /* Moves one of the two diffuse lights and changes its colour. */
 void Gfx_SetLight(GfxState *gfx, s32 i, f32 *dir, f32 *color) {
-    GfxSetLight_800443E0(gfx, i, (GfxVec4 *)dir, (GfxVec4 *)color);
+    GfxSetLight(gfx, i, (GfxVec4 *)dir, (GfxVec4 *)color);
 }
 #pragma pop
 #pragma push
@@ -1138,7 +1113,7 @@ void Gfx_SetLightColor(GfxState *gfx, u32 i, f32 *color) {
     void GXInitLightColor(void *, GfxColor8 *);
     void GXInitLightPos(void *, f32, f32, f32);
     void GXLoadLightObjImm(void *, s32);
-    LightIds_800443E0 ids = { { 1, 2 } }; /* GX_LIGHT0, GX_LIGHT1 */
+    GfxLightIds ids = { { 1, 2 } }; /* GX_LIGHT0, GX_LIGHT1 */
     if (gfx->cacheValid == 0 || Math_AreVec4Equal(&gfx->lightColor[i], color) == 0) {
         GfxColor8 c;
         s32 light[16];
@@ -1147,7 +1122,7 @@ void Gfx_SetLightColor(GfxState *gfx, u32 i, f32 *color) {
         ((GfxState *)slot)->lightColor[0].y = color[1];
         ((GfxState *)slot)->lightColor[0].z = color[2];
         ((GfxState *)slot)->lightColor[0].w = color[3];
-        GfxPackColor_800443E0(&c, color);
+        GfxPackColor(&c, color);
         GXInitLightColor(light, &c);
         GXInitLightPos(light, ((GfxState *)slot)->lightDir[0].x, ((GfxState *)slot)->lightDir[0].y, ((GfxState *)slot)->lightDir[0].z);
         GXLoadLightObjImm(light, ids.id[i]);
@@ -1254,7 +1229,7 @@ void Gfx_SetModelMatrix(GfxState *__restrict gfx, GfxMtx34 *__restrict mtx) {
 }
 
 /* Puts the view matrix in every matrix slot from 1 to n - 1. */
-static inline void GfxFillSlots_80046198(GfxState *p, s32 n) {
+static inline void GfxFillSlots(GfxState *p, s32 n) {
     s32 i;
     s32 slot;
     GfxMtx34 *view = &p->modelView;
@@ -1287,7 +1262,7 @@ void Gfx_SetMatrixArray(GfxState *p, GfxMtx34 *mtx, s32 n) {
     s32 i;
 
     if (mtx == NULL) {
-        GfxFillSlots_80046198(p, n);
+        GfxFillSlots(p, n);
         p->matrixList = 0;
         p->boneMatrices = NULL;
         p->boneCount = 0;
@@ -1416,7 +1391,6 @@ static inline void ScissorRaw_800466D8(GfxState *p, s32 x, s32 y, s32 w, s32 h) 
 }
 #define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
-#define ABS_466D8(a) ((a) >= 0 ? (a) : -(a))
 void Gfx_SetScissor(GfxState *p, const GfxRect *rect) {
     s32 *s = (s32 *)(&p->scissor);
     u32 w;
@@ -1486,7 +1460,7 @@ void Gfx_PickRenderMode(GfxState *gfx) {
         CopyRenderModeObj(p, &GXMpal480IntDf);
         break;
     default:
-        OSPanic(lbl_80155DF0, 0x7B0, lbl_80155E00);
+        OSPanic(gGfxFileName, 0x7B0, gInvalidTvFormatText);
         break;
     }
 
@@ -1604,22 +1578,22 @@ void Gfx_FinishDrawing(GfxState *gfx) {
     }
     gfx->retraceCount = VIGetRetraceCount();
 }
-typedef struct Fifo_80047328 { u8 data[128]; } Fifo_80047328;
-static inline void SetColorUpdate_80047328(GfxState *p, u8 enable) {
+typedef struct GXFifoObj { u8 data[128]; } GXFifoObj;
+static inline void SetColorUpdate(GfxState *p, u8 enable) {
     void GXSetColorUpdate(u8);
     if (p->cacheValid == 0 || p->colorUpdate != enable) {
         p->colorUpdate = enable;
         GXSetColorUpdate(enable);
     }
 }
-static inline void SetAlphaUpdate_80047328(GfxState *p, u8 enable) {
+static inline void SetAlphaUpdate(GfxState *p, u8 enable) {
     void GXSetAlphaUpdate(u8);
     if (p->cacheValid == 0 || p->alphaUpdate != enable) {
         p->alphaUpdate = enable;
         GXSetAlphaUpdate(enable);
     }
 }
-static inline void SetZMode_80047328(GfxState *p, u8 enable, s32 func, u8 update) {
+static inline void SetZMode(GfxState *p, u8 enable, s32 func, u8 update) {
     void GXSetZMode(u8, s32, u8);
     if (p->cacheValid == 0 || p->zEnable != enable || p->zFunc != func || p->zUpdate != update) {
         p->zEnable = enable;
@@ -1634,11 +1608,11 @@ void Gfx_CopyDisplay(GfxState *p) {
     M2C_UNK GXSetDrawSync(u16);
     u32 OSDisableInterrupts(void);
     void OSEnableInterrupts(void);
-    void GXGetCPUFifo(Fifo_80047328 *);
-    void GXGetFifoPtrs(Fifo_80047328 *, void **, void **);
+    void GXGetCPUFifo(GXFifoObj *);
+    void GXGetFifoPtrs(GXFifoObj *, void **, void **);
     void GXEnableBreakPt(void *);
     void GXCopyDisp(void *, u8);
-    Fifo_80047328 fifo;
+    GXFifoObj fifo;
     void *readPtr;
     void *writePtr;
     u8 zUpdate;
@@ -1658,11 +1632,11 @@ void Gfx_CopyDisplay(GfxState *p) {
     zEnable = p->zEnable;
     zFunc = p->zFunc;
     zUpdate = p->zUpdate;
-    SetColorUpdate_80047328(p, 1);
-    SetAlphaUpdate_80047328(p, 1);
-    SetZMode_80047328(p, 1, 7, 1);
+    SetColorUpdate(p, 1);
+    SetAlphaUpdate(p, 1);
+    SetZMode(p, 1, 7, 1);
     GXCopyDisp(p->frameBuffer[p->copyBuffer], 1);
-    SetZMode_80047328(p, zEnable, zFunc, zUpdate);
+    SetZMode(p, zEnable, zFunc, zUpdate);
     GXSetDrawSync(0x7079);
     GXSetDrawSync(0xB00B);
     GXFlush();
@@ -1969,7 +1943,7 @@ static inline void GfxSetScreenSpaceNR(GfxState *p) {
 
 #pragma push
 #pragma ppc_iro_level 1
-static inline s32 GfxGetCullMode_80047874(const GfxState *__restrict p) {
+static inline s32 GfxGetCullMode(const GfxState *__restrict p) {
     s32 fmt;
     GXGetCullMode(&fmt);
     return p->cullMode;
@@ -1995,7 +1969,7 @@ static inline void GfxSetTevColor_80047874(GfxState *p, f32 *color) {
     }
 }
 
-static inline void GfxSetLighting_80047874(GfxState *p, s32 before) {
+static inline void GfxSetLighting(GfxState *p, s32 before) {
     M2C_UNK GXSetNumChans(M2C_UNK);
     M2C_UNK GXSetChanCtrl(s32, s32, s32, s32, s32, s32, s32);
     u32 tex;
@@ -2016,7 +1990,7 @@ static inline void GfxSetLighting_80047874(GfxState *p, s32 before) {
     }
 }
 
-static inline void GfxSetScreenSpace_80047874(GfxState *p) {
+static inline void GfxSetScreenSpace(GfxState *p) {
     f32 w;
     f32 h;
     GfxMtx44 m;
@@ -2064,7 +2038,7 @@ static inline void GfxSetScreenSpace_80047874(GfxState *p) {
     GfxSetViewportRaw(p, 0.0f, 0.0f, w, h, 0.0f, 1.0f);
 }
 
-static inline s32 GfxNextTevStage_80047874(GfxState *p) {
+static inline s32 GfxNextTevStage(GfxState *p) {
     s32 stage;
     s32 count;
     s32 next = p->tevStages + 1;
@@ -2139,7 +2113,7 @@ void Gfx_ClearBuffers(GfxState *p, s32 colorUpdate, s32 alphaUpdate, f32 *color,
     }
     if (changed) {
         s32 oldClip2;
-        oldCullMode = GfxGetCullMode_80047874(p);
+        oldCullMode = GfxGetCullMode(p);
         oldZCompLoc = p->zCompLoc ? 1 : 0;
         oldRef0 = p->alphaRef0;
         oldRef1 = p->alphaRef1;
@@ -2158,7 +2132,7 @@ void Gfx_ClearBuffers(GfxState *p, s32 colorUpdate, s32 alphaUpdate, f32 *color,
         oldClip2 = p->clipMode;
         GfxSetClipMode(p, 1);
         GfxSetZCompLoc(p, 0);
-        GfxSetLighting_80047874(p, 0);
+        GfxSetLighting(p, 0);
         {
             s32 stage;
             p->tevMode = 0;
@@ -2166,13 +2140,13 @@ void Gfx_ClearBuffers(GfxState *p, s32 colorUpdate, s32 alphaUpdate, f32 *color,
             GXSetNumTevStages(1);
             p->texCoords = 0;
             GXSetNumTexGens(0);
-            stage = GfxNextTevStage_80047874(p);
+            stage = GfxNextTevStage(p);
             GXSetTevOrder(stage, 0xFF, 0xFF, 4);
             GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
             GXSetTevColorIn(stage, 0xF, 0xA, 0xC, 0xF);
             GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             GXSetTevAlphaIn(stage, 7, 5, 6, 7);
-            stage = GfxNextTevStage_80047874(p);
+            stage = GfxNextTevStage(p);
             GXSetTevOrder(stage, 0xFF, 0xFF, 0xFF);
             GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
             GXSetTevColorIn(stage, 0xF, 0, 2, 0xF);
@@ -2180,7 +2154,7 @@ void Gfx_ClearBuffers(GfxState *p, s32 colorUpdate, s32 alphaUpdate, f32 *color,
             GXSetTevAlphaIn(stage, 7, 0, 1, 7);
         }
         if (1.0f == depth) {
-            GfxSetScreenSpace_80047874(p);
+            GfxSetScreenSpace(p);
             GXClearVtxDesc();
             GXSetVtxDesc(9, 3);
             GXSetVtxAttrFmt(0, 9, 1, 4, 0);
@@ -2217,7 +2191,7 @@ void Gfx_ClearBuffers(GfxState *p, s32 colorUpdate, s32 alphaUpdate, f32 *color,
         GfxSetAlphaCompare(p, oldComp0, oldRef0, oldOp, oldComp1, oldRef1);
         GfxSetBlendMode(p, oldBlendType, oldBlendSrc, oldBlendDst, oldBlendOp);
         GfxSetClipMode(p, oldClip2);
-        GfxSetLighting_80047874(p, oldLighting);
+        GfxSetLighting(p, oldLighting);
     }
     GfxSetZMode(p, oldZEnable, oldZFunc, oldZUpdate);
     Gfx_SetViewport(p, &vp);
@@ -2322,14 +2296,14 @@ f32 *Gfx_GetTevColor(GfxState *gfx) {
 #pragma push
 #pragma ppc_iro_level 1
 #pragma fp_contract off
-static inline s32 GfxToScreenY_80049640(s32 y) {
+static inline s32 GfxToScreenY(s32 y) {
     f32 base = 16.0f;
     f32 scale = 1.0f;
     f32 scaled = (f32)y * scale;
     return (s32)(base + scaled);
 }
 
-static inline void GfxSetScissorRaw_80049640(GfxState *p, s32 x, s32 y, s32 w, s32 h) {
+static inline void GfxSetScissorRaw(GfxState *p, s32 x, s32 y, s32 w, s32 h) {
     void GXSetScissor(s32, s32, s32, s32);
     p->scissorArea.x = x;
     p->scissorArea.y = y;
@@ -2338,7 +2312,7 @@ static inline void GfxSetScissorRaw_80049640(GfxState *p, s32 x, s32 y, s32 w, s
     GXSetScissor(x, y, w, h);
 }
 
-static inline void GfxSetScissor_80049640(GfxState *p, s32 *rect) {
+static inline void GfxSetScissor(GfxState *p, s32 *rect) {
     s32 *s = (s32 *)(&p->scissor);
     u32 w;
     u32 h;
@@ -2349,11 +2323,11 @@ static inline void GfxSetScissor_80049640(GfxState *p, s32 *rect) {
     s[1] = GFX_MIN((u32)GFX_MAX(s[1], 0), h);
     s[2] = GFX_MIN((u32)GFX_MAX(s[2], 0), w);
     s[3] = GFX_MIN((u32)GFX_MAX(s[3], 0), h);
-    GfxSetScissorRaw_80049640(p, s[0], s[1], GFX_ABS(s[2] - s[0]), GFX_ABS(s[1] - s[3]));
+    GfxSetScissorRaw(p, s[0], s[1], GFX_ABS(s[2] - s[0]), GFX_ABS(s[1] - s[3]));
 }
 
 static inline void GfxSetTevColor_80049640(GfxState *p, f32 *color) {
-    Unk800459DCColor rgba;
+    GfxColor8 rgba;
     u32 packed;
     u32 channel;
     if (p->cacheValid == 0 || ((s32 (*)(f32 *, f32 *))Math_AreVec4Equal)(p->tevColor, color) == 0) {
@@ -2373,7 +2347,7 @@ static inline void GfxSetTevColor_80049640(GfxState *p, f32 *color) {
     }
 }
 
-static inline void GfxSetTevMode_80049640(GfxState *p, u8 mode) {
+static inline void GfxSetTevMode(GfxState *p, u8 mode) {
     M2C_UNK GXSetTevOp(s32, M2C_UNK);
     s32 count;
     s32 next;
@@ -2462,7 +2436,7 @@ static inline void GfxSetTevMode_80049640(GfxState *p, u8 mode) {
     }
 }
 
-static inline void GfxSetFogEnable_80049640(GfxState *p, u8 enable) {
+static inline void GfxSetFogEnable(GfxState *p, u8 enable) {
     void GXSetFog(s32, u8 *, f32, f32, f32, f32);
     u8 colorOff[4];
     u8 colorOn[4];
@@ -2543,7 +2517,7 @@ static inline void GfxSetAlphaUpdate_80049640(GfxState *p, u8 enable) {
     }
 }
 
-static inline void GfxResetTexCoords_80049640(GfxState *p) {
+static inline void GfxResetTexCoords(GfxState *p) {
     p->texMaps = 0;
     p->texCoords = 0;
     GXSetNumTexGens(0);
@@ -2569,21 +2543,21 @@ void Gfx_ResetState(GfxState *p) {
     x = 0;
     rect.x0 = Gfx_LayoutToScreenX(x);
     y = 0;
-    rect.y0 = GfxToScreenY_80049640(y);
+    rect.y0 = GfxToScreenY(y);
     rect.x1 = Gfx_LayoutToScreenX(Layout_GetWidth());
-    rect.y1 = GfxToScreenY_80049640(Layout_GetHeight());
-    GfxSetScissor_80049640(p, &rect.x0);
+    rect.y1 = GfxToScreenY(Layout_GetHeight());
+    GfxSetScissor(p, &rect.x0);
     ((f32 *)&color)[0] = 1.0f;
     ((f32 *)&color)[1] = 1.0f;
     ((f32 *)&color)[2] = 1.0f;
     ((f32 *)&color)[3] = 1.0f;
     GfxSetTevColor_80049640(p, (f32 *)&color);
-    GfxSetTevMode_80049640(p, 0);
+    GfxSetTevMode(p, 0);
     p->linearFilter = 0;
     p->wrapS = 1;
     p->wrapT = 1;
     GfxSetBlendMode_80049640(p, 0, 4, 5, 0);
-    GfxSetFogEnable_80049640(p, 0);
+    GfxSetFogEnable(p, 0);
     GfxSetAlphaCompare_80049640(p, 7, 0, 1, 7, 0);
     GfxSetColorUpdate_80049640(p, 1);
     GfxSetAlphaUpdate_80049640(p, 1);
@@ -2647,7 +2621,7 @@ void Gfx_ResetState(GfxState *p) {
         }
         GXSetNumTevStages(n);
     }
-    GfxResetTexCoords_80049640(p);
+    GfxResetTexCoords(p);
 }
 #pragma pop
 void Gfx_SetLinearFilter(GfxState *gfx, s32 enable) {
@@ -2708,17 +2682,16 @@ static inline void GfxSetTevColor(GfxState *p, f32 *color) {
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
-#define GX_FIFO_F32_8004A0B0 (*(volatile f32 *)0xCC008000)
 
 static inline void GfxPos3_8004A0B0(f32 x, f32 y, f32 z) {
-    GX_FIFO_F32_8004A0B0 = x;
-    GX_FIFO_F32_8004A0B0 = y;
-    GX_FIFO_F32_8004A0B0 = z;
+    GX_FIFO_F32 = x;
+    GX_FIFO_F32 = y;
+    GX_FIFO_F32 = z;
 }
 
 static inline void GfxTex2_8004A0B0(f32 u, f32 v) {
-    GX_FIFO_F32_8004A0B0 = u;
-    GX_FIFO_F32_8004A0B0 = v;
+    GX_FIFO_F32 = u;
+    GX_FIFO_F32 = v;
 }
 
 /* Nearest multiple of step. */
@@ -2748,14 +2721,13 @@ static inline void GfxSetTevColor_8004A0B0(GfxState *p, f32 *color) {
         GXSetTevColor(1, rgba);
     }
 }
-typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4_8004A0B0;
 
 /* Textured rectangle in one colour. rect and uv are {x0, y0, x1, y1}; snap rounds the corners to whole pixels. */
 void Gfx_DrawTexturedRect(GfxState *p, f32 *__restrict rect, f32 *__restrict uv, f32 *color, s32 snap, f32 z) {
-    extern f32 lbl_8031ADEC;
-    extern s8 lbl_8031ADF0;
-    extern s8 lbl_8031ADF1;
-    Vec4_8004A0B0 saved;
+    extern f32 gTexturedRectSnapStepX;
+    extern s8 gTexturedRectSnapStepXReady;
+    extern s8 gTexturedRectSnapStepYReady;
+    GfxVec4 saved;
     f32 *clear = p->tevColor;
 
     saved.x = clear[0];
@@ -2776,16 +2748,16 @@ void Gfx_DrawTexturedRect(GfxState *p, f32 *__restrict rect, f32 *__restrict uv,
         GfxPos3_8004A0B0(rect[2], rect[3], z); GfxTex2_8004A0B0(uv[2], uv[3]);
     } else {
         f32 x0, x1, y0, y1;
-        if (lbl_8031ADF0 == 0) {
+        if (gTexturedRectSnapStepXReady == 0) {
             s32 width = p->width;
-            lbl_8031ADEC = (f32)Layout_GetWidth() / (f32)width;
-            lbl_8031ADF0 = 1;
+            gTexturedRectSnapStepX = (f32)Layout_GetWidth() / (f32)width;
+            gTexturedRectSnapStepXReady = 1;
         }
-        if (lbl_8031ADF1 == 0) {
-            lbl_8031ADF1 = 1;
+        if (gTexturedRectSnapStepYReady == 0) {
+            gTexturedRectSnapStepYReady = 1;
         }
-        x0 = GfxSnap_8004A0B0(rect[0], lbl_8031ADEC);
-        x1 = GfxSnap_8004A0B0(rect[2], lbl_8031ADEC);
+        x0 = GfxSnap_8004A0B0(rect[0], gTexturedRectSnapStepX);
+        x1 = GfxSnap_8004A0B0(rect[2], gTexturedRectSnapStepX);
         y0 = GfxSnap_8004A0B0(rect[1], 1.0f);
         y1 = GfxSnap_8004A0B0(rect[3], 1.0f);
         GfxPos3_8004A0B0(x0, y1, z); GfxTex2_8004A0B0(uv[0], uv[3]);
@@ -2800,9 +2772,9 @@ void Gfx_DrawTexturedRect(GfxState *p, f32 *__restrict rect, f32 *__restrict uv,
 static inline void GfxSnapTo(f32 *v, f32 step) {*v = *v / step + 0.5f * (f32)(*v < 0.0f ? -1 : 1); *v = (f32)(s32)*v; *v = *v * step;}
 /* Textured quadrilateral in one colour, as a strip of 4 free corners; uv is {u0, v0, u1, v1}. snap rounds the corners to whole pixels. */
 void Gfx_DrawTexturedQuad(GfxState *p, f32 *__restrict p0, f32 *__restrict p1, f32 *__restrict p2, f32 *__restrict p3, f32 *__restrict uv, f32 *color, s32 snap, f32 z) {
-    extern f32 lbl_8031ADF4;
-    extern s8 lbl_8031ADF8;
-    extern s8 lbl_8031ADF9;
+    extern f32 gTexturedQuadSnapStepX;
+    extern s8 gTexturedQuadSnapStepXReady;
+    extern s8 gTexturedQuadSnapStepYReady;
     f32 saved[4] __attribute__((aligned(16)));
     f32 *clear = p->tevColor;
 
@@ -2824,18 +2796,18 @@ void Gfx_DrawTexturedQuad(GfxState *p, f32 *__restrict p0, f32 *__restrict p1, f
         GfxPos3(p3[0], p3[1], z); GfxTex2(uv[2], uv[1]);
     } else {
         f32 x0, x1, x2, x3, y0, y1, y2, y3;
-        if (lbl_8031ADF8 == 0) {
+        if (gTexturedQuadSnapStepXReady == 0) {
             s32 width = p->width;
-            lbl_8031ADF4 = (f32)Layout_GetWidth() / (f32)width;
-            lbl_8031ADF8 = 1;
+            gTexturedQuadSnapStepX = (f32)Layout_GetWidth() / (f32)width;
+            gTexturedQuadSnapStepXReady = 1;
         }
-        if (lbl_8031ADF9 == 0) {
-            lbl_8031ADF9 = 1;
+        if (gTexturedQuadSnapStepYReady == 0) {
+            gTexturedQuadSnapStepYReady = 1;
         }
-        x0 = p0[0]; GfxSnapTo(&x0, lbl_8031ADF4);
-        x1 = p1[0]; GfxSnapTo(&x1, lbl_8031ADF4);
-        x2 = p2[0]; GfxSnapTo(&x2, lbl_8031ADF4);
-        x3 = p3[0]; GfxSnapTo(&x3, lbl_8031ADF4);
+        x0 = p0[0]; GfxSnapTo(&x0, gTexturedQuadSnapStepX);
+        x1 = p1[0]; GfxSnapTo(&x1, gTexturedQuadSnapStepX);
+        x2 = p2[0]; GfxSnapTo(&x2, gTexturedQuadSnapStepX);
+        x3 = p3[0]; GfxSnapTo(&x3, gTexturedQuadSnapStepX);
         y0 = p0[1]; GfxSnapTo(&y0, 1.0f);
         y1 = p1[1]; GfxSnapTo(&y1, 1.0f);
         y2 = p2[1]; GfxSnapTo(&y2, 1.0f);
@@ -2851,18 +2823,16 @@ void Gfx_DrawTexturedQuad(GfxState *p, f32 *__restrict p0, f32 *__restrict p1, f
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
-typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4_8004ABA4;
-#define GX_FIFO_F32_8004ABA4 (*(volatile f32 *)0xCC008000)
 
 static inline void GfxPos3_8004ABA4(f32 x, f32 y, f32 z) {
-    GX_FIFO_F32_8004ABA4 = x;
-    GX_FIFO_F32_8004ABA4 = y;
-    GX_FIFO_F32_8004ABA4 = z;
+    GX_FIFO_F32 = x;
+    GX_FIFO_F32 = y;
+    GX_FIFO_F32 = z;
 }
 
 static inline void GfxTex2_8004ABA4(f32 u, f32 v) {
-    GX_FIFO_F32_8004ABA4 = u;
-    GX_FIFO_F32_8004ABA4 = v;
+    GX_FIFO_F32 = u;
+    GX_FIFO_F32 = v;
 }
 
 /* Nearest multiple of step. */
@@ -2895,13 +2865,13 @@ static inline void GfxSetTevColor_8004ABA4(GfxState *p, f32 *color) {
 
 /* Rectangle of the loaded texture in one colour; uv is given in texels and divided by the size of the texture. */
 void Gfx_DrawTexelRect(GfxState *p, f32 *__restrict rect, f32 *__restrict uv, f32 *color, s32 snap, f32 z) {
-    extern f32 lbl_8031ADFC;
-    extern s8 lbl_8031AE00;
-    extern s8 lbl_8031AE01;
+    extern f32 gTexelRectSnapStepX;
+    extern s8 gTexelRectSnapStepXReady;
+    extern s8 gTexelRectSnapStepYReady;
     s32 TexSet_GetCurrent(void *);
     u16 TexSet_GetWidth(void *, s32);
     u16 TexSet_GetHeight(void *, s32);
-    Vec4_8004ABA4 saved;
+    GfxVec4 saved;
     f32 *clear = p->tevColor;
     s32 tex;
     f32 w, h;
@@ -2940,16 +2910,16 @@ void Gfx_DrawTexelRect(GfxState *p, f32 *__restrict rect, f32 *__restrict uv, f3
         GfxPos3_8004ABA4(rect[2], rect[3], z); GfxTex2_8004ABA4(u1, v1);
     } else {
         f32 x0, x1, y0, y1;
-        if (lbl_8031AE00 == 0) {
+        if (gTexelRectSnapStepXReady == 0) {
             s32 width = p->width;
-            lbl_8031ADFC = (f32)Layout_GetWidth() / (f32)width;
-            lbl_8031AE00 = 1;
+            gTexelRectSnapStepX = (f32)Layout_GetWidth() / (f32)width;
+            gTexelRectSnapStepXReady = 1;
         }
-        if (lbl_8031AE01 == 0) {
-            lbl_8031AE01 = 1;
+        if (gTexelRectSnapStepYReady == 0) {
+            gTexelRectSnapStepYReady = 1;
         }
-        x0 = GfxSnap_8004ABA4(rect[0], lbl_8031ADFC);
-        x1 = GfxSnap_8004ABA4(rect[2], lbl_8031ADFC);
+        x0 = GfxSnap_8004ABA4(rect[0], gTexelRectSnapStepX);
+        x1 = GfxSnap_8004ABA4(rect[2], gTexelRectSnapStepX);
         y0 = GfxSnap_8004ABA4(rect[1], 1.0f);
         y1 = GfxSnap_8004ABA4(rect[3], 1.0f);
         GfxPos3_8004ABA4(x0, y1, z); GfxTex2_8004ABA4(u0, v1);
@@ -3104,7 +3074,7 @@ u8 Gfx_IsFogEnabled(GfxState *gfx) {
 #pragma push
 #pragma dont_inline off
 #pragma function_align 4
-static inline void SetCorner_8004B3E8(GfxState *p, u32 n, u32 x, u32 y) {
+static inline void SetCorner(GfxState *p, u32 n, u32 x, u32 y) {
     p->clearVertices[n].x = x;
     p->clearVertices[n].y = y;
 }
@@ -3152,16 +3122,16 @@ s32 Gfx_CreateClearQuads(GfxState *p) {
                 f32 depth;
                 switch (j) {
                 case 0:
-                    SetCorner_8004B3E8(p, n, i * 64, (row + 1) * 480);
+                    SetCorner(p, n, i * 64, (row + 1) * 480);
                     break;
                 case 1:
-                    SetCorner_8004B3E8(p, n, i * 64, row * 480);
+                    SetCorner(p, n, i * 64, row * 480);
                     break;
                 case 2:
-                    SetCorner_8004B3E8(p, n, (i + 1) * 64, row * 480);
+                    SetCorner(p, n, (i + 1) * 64, row * 480);
                     break;
                 case 3:
-                    SetCorner_8004B3E8(p, n, (i + 1) * 64, (row + 1) * 480);
+                    SetCorner(p, n, (i + 1) * 64, (row + 1) * 480);
                     break;
                 }
                 depth = -16777206.0f;
@@ -3527,8 +3497,7 @@ static inline void ScissorRaw_8004C3E0(GfxState *p, s32 x, s32 y, s32 w, s32 h) 
 }
 #define MAX_4C3E0(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_4C3E0(a, b) ((a) > (b) ? (b) : (a))
-#define ABS_4C3E0(a) ((a) >= 0 ? (a) : -(a))
-static inline void SetScissor_4C3E0(GfxState *p, const GfxRect *rect) {
+static inline void SetScissor(GfxState *p, const GfxRect *rect) {
     s32 *s = (s32 *)(&p->scissor);
     u32 w;
     u32 h;
@@ -3544,7 +3513,7 @@ static inline void SetScissor_4C3E0(GfxState *p, const GfxRect *rect) {
 
 /* Sends the scissor again. */
 void Gfx_ApplyScissor(GfxState *gfx) {
-    SetScissor_4C3E0(gfx, &gfx->scissor);
+    SetScissor(gfx, &gfx->scissor);
 }
 
 #pragma use_lmw_stmw on
@@ -3556,7 +3525,6 @@ void Gfx_ApplyScissor(GfxState *gfx) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*gHomeMenuStates[])();
 
 #pragma opt_propagation off
 
@@ -3583,9 +3551,6 @@ extern "C" {  extern u8 gMem1Heap[]; }
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
 #pragma cplusplus reset
-
-#define GX_FIFO_S16_8004DD84 (*(volatile s16 *)0xCC008000)
-/* Draws the "HOME button not available" icon with the given opacity and puts the renderer state back. */
 
 #pragma opt_propagation off
 #pragma opt_propagation reset
@@ -3625,48 +3590,37 @@ int MtxStack_Alloc(void *arg0,int arg1);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-/* End request setup. */
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156008)(s32);
 extern "C" void DCFlushRange(void *, u32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156014)(s32);
-char lbl_80155DF0[16] = "Wii_Graphic.cpp";
-char lbl_80155E00[32] = "DEMOInit: invalid TV format\n";
-void *lbl_80155E20[4] = { 0, 0, (void *)Gfx_Destroy, 0 };
+char gGfxFileName[16] = "Wii_Graphic.cpp";
+char gInvalidTvFormatText[32] = "DEMOInit: invalid TV format\n";
+void *gGfxVtable[4] = { 0, 0, (void *)Gfx_Destroy, 0 };
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156050)(s32);
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_8015605C)(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156068)(s32);
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156074)(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156080)(s32);
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_8015608C)(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156098)(s32);
-extern "C" void (PtmfHolder::*lbl_801560A4)(s32);
 #pragma cplusplus reset
 
 #pragma scheduling on
@@ -3691,20 +3645,19 @@ extern "C" void (PtmfHolder::*lbl_801560A4)(s32);
 #pragma cplusplus on
 extern "C" {
 
-#define WIDE_8004D994(screen) (*(s32 *)((u8 *)(screen) + 0xAC))
 u32 VIGetTvFormat(void);
 
 }
 #pragma cplusplus reset
 #pragma pop
 
-s8 lbl_8031AE01;
-s8 lbl_8031AE00;
-f32 lbl_8031ADFC;
-s8 lbl_8031ADF9;
-s8 lbl_8031ADF8;
-f32 lbl_8031ADF4;
-s8 lbl_8031ADF1;
-s8 lbl_8031ADF0;
-f32 lbl_8031ADEC;
+s8 gTexelRectSnapStepYReady;
+s8 gTexelRectSnapStepXReady;
+f32 gTexelRectSnapStepX;
+s8 gTexturedQuadSnapStepYReady;
+s8 gTexturedQuadSnapStepXReady;
+f32 gTexturedQuadSnapStepX;
+s8 gTexturedRectSnapStepYReady;
+s8 gTexturedRectSnapStepXReady;
+f32 gTexturedRectSnapStepX;
 GfxState *gGfx;

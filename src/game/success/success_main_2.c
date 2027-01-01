@@ -654,7 +654,7 @@ extern void SuccessStatusPanel_Show(void);
 extern u8 lbl_1_bss_BA58[232];
 /* Closes the main screen. */
 int SuccessMain_Close(void *arg0) {
-    fn_800224D4(arg0, 1);
+    UpdateTask_SetFinished(arg0, 1);
     return 1;
 }
 

@@ -237,22 +237,22 @@ typedef struct { f32 v[4]; } Box71091C __attribute__((aligned(16)));
 #pragma dont_inline on
 
 /* a picture that text is drawn on (I8 or I4), and the blocks it owns */
-extern DeferredFree711110 *lbl_8031AAE0;
-extern s32 lbl_8031AAE4;
-extern s32 lbl_8031AAE8;
+extern DeferredFree711110 *gDeferredFrees;
+extern s32 gDeferredFreeMax;
+extern s32 gDeferredFreeCount;
 extern void *lbl_1_data_167598[];
 static inline void freeLater711110(void *block) {
     if (block != 0) {
-        DeferredFree711110 *pool = lbl_8031AAE0;
-        if (pool != 0 && lbl_8031AAE8 < lbl_8031AAE4) {
-            DeferredFree711110 *item = &pool[lbl_8031AAE8];
+        DeferredFree711110 *pool = gDeferredFrees;
+        if (pool != 0 && gDeferredFreeCount < gDeferredFreeMax) {
+            DeferredFree711110 *item = &pool[gDeferredFreeCount];
             if (item != 0) {
                 item->block = block;
                 item->isArray = 1;
                 item->isNew = 1;
                 item->vt = ((u8 *)lbl_1_data_167598);
             }
-            lbl_8031AAE8++;
+            gDeferredFreeCount++;
         }
     }
 }

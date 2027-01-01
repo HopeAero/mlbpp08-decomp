@@ -656,7 +656,7 @@ s32 SuccessPrologue_Finish(void *arg0) {
         return 0;
     }
     Sound_Post(0x407);
-    fn_800224D4(arg0, 1);
+    UpdateTask_SetFinished(arg0, 1);
     return 1;
 }
 
@@ -1082,7 +1082,7 @@ int SuccessAssessmentPage_WaitExit(void* arg0) {
 
 /* Ends the task of the assessment page. */
 int SuccessAssessmentPage_Finish(void *arg0) {
-    fn_800224D4(arg0, 1);
+    UpdateTask_SetFinished(arg0, 1);
     return 1;
 }
 

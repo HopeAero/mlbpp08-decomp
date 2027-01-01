@@ -2347,7 +2347,7 @@ void AtBatScene_Close(void *arg0) {
     if (Stadium_Get() != 0) {
         Ballpark_SetVideoBoardParent(Stadium_Get(), 0);
     }
-    fn_800224D4(arg0, 1);
+    UpdateTask_SetFinished(arg0, 1);
 }
 
 extern void Node3D_SetChanged(void *, s32);

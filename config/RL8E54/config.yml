@@ -112,14 +112,14 @@ extract:
 - symbol: lbl_80201F20
   header: assets/lbl_80201F20.inc
   header_type: raw
-- symbol: lbl_8012DDC0
-  header: assets/lbl_8012DDC0.inc
+- symbol: gDiscFatalPixels
+  header: assets/gDiscFatalPixels.inc
   header_type: raw
-- symbol: lbl_80135E20
-  header: assets/lbl_80135E20.inc
+- symbol: gInsertDiscPixels
+  header: assets/gInsertDiscPixels.inc
   header_type: raw
-- symbol: lbl_8013DE80
-  header: assets/lbl_8013DE80.inc
+- symbol: gDiscRetryPixels
+  header: assets/gDiscRetryPixels.inc
   header_type: raw
 - symbol: gBuiltinFontImage
   header: assets/gBuiltinFontImage.inc
@@ -133,8 +133,8 @@ extract:
 - symbol: lbl_80161F60
   header: assets/lbl_80161F60.inc
   header_type: raw
-- symbol: lbl_80166F20
-  header: assets/lbl_80166F20.inc
+- symbol: gHomeMenuBlockedIcon
+  header: assets/gHomeMenuBlockedIcon.inc
   header_type: raw
 - symbol: lbl_80168CE0
   header: assets/lbl_80168CE0.inc

@@ -10,12 +10,6 @@
 #include "engine/system/task.h"
 #include "unk8003E330.h"
 
-#pragma cplusplus on
-struct Vec4_42730 {
-    f32 x, y, z, w;
-    Vec4_42730(f32 x_, f32 y_, f32 z_, f32 w_) : x(x_), y(y_), z(z_), w(w_) {}
-} __attribute__((aligned(16)));
-#pragma cplusplus reset
 
 #pragma cplusplus on
 typedef void (PtmfHolder::*StepMethod)();
@@ -27,16 +21,24 @@ void Memory_Free(void *);
 
 void *memset(void *, int, unsigned long);
 
-typedef struct Unk8004E5D8Languages {
-    Unk8004E52C entries[10];
-} Unk8004E5D8Languages;
+typedef struct HomeMenuLanguageFiles {
+    HomeMenuFileRef entries[10];
+} HomeMenuLanguageFiles;
 
-typedef struct Unk8004E5D8Files {
-    Unk8004E52C entries[5];
-} Unk8004E5D8Files;
-extern Unk8004E5D8Languages lbl_80155EB0;
-extern Unk8004E52C lbl_80155F28;
-extern Unk8004E5D8Files lbl_80155F34;
+typedef struct HomeMenuFileSet {
+    HomeMenuFileRef entries[5];
+} HomeMenuFileSet;
+extern HomeMenuLanguageFiles gHomeMenuLanguageFiles;
+extern HomeMenuFileRef gHomeMenuMessageFile;
+extern HomeMenuFileSet gHomeMenuCommonFiles;
+
+/* The stack of matrices of the renderer: MTXStack of the SDK and its size. */
+typedef struct MtxStack {
+    /* 0 */ s32 size;
+    /* 4 */ u32 numMtx;
+    /* 8 */ void *base;
+    /* C */ void *top;
+} MtxStack;
 
 extern struct { u8 unk0[32]; } gMem2Heap;
 
@@ -51,7 +53,7 @@ extern void Memory_Delete(void*);
 extern "C" void *HomeMenuFiles_Destroy(void *arg0, s32 arg1);
 extern "C" void HomeMenuFiles_Update(PtmfHolder *arg0);
 extern "C" void HomeMenuFiles_Release(void *arg0);
-extern "C" void HomeMenuFiles_UpdateRequest(Unk8004E52CObject *arg0);
+extern "C" void HomeMenuFiles_UpdateRequest(HomeMenuFiles *arg0);
 extern "C" void HomeMenuFiles_UpdateWait(void *arg0);
 extern "C" void HomeMenuFiles_UpdateDone(void);
 
@@ -75,17 +77,11 @@ void FileLoader_ReleaseList(s32 arg0, s32 *arg1);
 #pragma schedule twice
 #pragma scheduling reset
 
-#define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
-#define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
-#define ABS_466D8(a) ((a) >= 0 ? (a) : -(a))
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-#define GFX_MAX(a, b) ((a) > (b) ? (a) : (b))
-#define GFX_MIN(a, b) ((a) > (b) ? (b) : (a))
-#define GFX_ABS(a) ((a) >= 0 ? (a) : -(a))
 
 #pragma scheduling 603
 #pragma scheduling 750
@@ -95,12 +91,10 @@ void FileLoader_ReleaseList(s32 arg0, s32 *arg1);
 
 #pragma push
 #pragma fp_contract off
-#define GX_FIFO_F32 (*(volatile f32 *)0xCC008000)
 
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
-#define GX_FIFO_F32_8004A0B0 (*(volatile f32 *)0xCC008000)
 
 #pragma pop
 
@@ -108,13 +102,9 @@ void FileLoader_ReleaseList(s32 arg0, s32 *arg1);
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
-#define GX_FIFO_F32_8004ABA4 (*(volatile f32 *)0xCC008000)
 
 #pragma pop
 
-#define MAX_4C3E0(a, b) ((a) > (b) ? (a) : (b))
-#define MIN_4C3E0(a, b) ((a) > (b) ? (b) : (a))
-#define ABS_4C3E0(a) ((a) >= 0 ? (a) : -(a))
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -140,7 +130,7 @@ extern "C" s32 HomeMenuFiles_IsLoaded(void *);
 #pragma opt_propagation off
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" { Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *, s32);
+extern "C" { HomeMenuFileData HomeMenuFiles_GetFile(HomeMenuFiles *, s32);
 extern u8 gMem1Heap[]; }
 #pragma cplusplus reset
 #pragma pop
@@ -153,43 +143,42 @@ extern u8 gMem1Heap[]; }
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" { u8 SCGetLanguage(void); Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *, s32); s32 HomeMenuFiles_GetFileSize(Unk8004E52CObject *, s32); }
+extern "C" { u8 SCGetLanguage(void); HomeMenuFileData HomeMenuFiles_GetFile(HomeMenuFiles *, s32); s32 HomeMenuFiles_GetFileSize(HomeMenuFiles *, s32); }
 
 #pragma cplusplus reset
 
-#define GX_FIFO_S16_8004DD84 (*(volatile s16 *)0xCC008000)
-/* Draws the "HOME button not available" icon with the given opacity and puts the renderer state back. */
-
 #pragma opt_propagation off
 s32 HomeMenuFiles_Create(s32 arg0) {
-    extern void *lbl_80155F70[];
-    extern Rec12_E2C8 __ptmf_null;
-    extern void *gHomeMenuFilesStates[];
+    extern void *gHomeMenuFilesVtable[];
+    extern MethodData __ptmf_null;
+    extern MethodData gHomeMenuFilesStates[];
     extern s32 gHomeMenuFiles;
-    s32 *p = (s32 *)arg0;
-    s32 a;
-    Rec12_E2C8 *q;
+    HomeMenuFiles *self = (HomeMenuFiles *)arg0;
+    s32 first;
+    MethodData *step;
     s32 i;
-    Rec12_E2C8 *z;
-    UpdateTask_Create(p);
-    p[0] = (s32)((s32 *)lbl_80155F70);
-    z = &__ptmf_null;
-    a = z->a;
-    p[0x10] = z->b;
-    p[0xF] = a;
-    p[0x11] = z->c;
+    MethodData *none;
+    UpdateTask_Create(self);
+    self->vtbl = gHomeMenuFilesVtable;
+    none = &__ptmf_null;
+    first = none->offset;
+    self->update.index = none->index;
+    self->update.offset = first;
+    self->update.function = none->function;
     gHomeMenuFiles = arg0;
     i = 0;
-    p[0x12] = i; p[0x13] = i; p[0x14] = i; p[0x15] = i; p[0x16] = i;
-    p[0x17] = i; p[0x18] = i; p[0x19] = i; p[0x1A] = i; p[0x1B] = i;
-    p[0x1C] = i; p[0x1D] = i; p[0x1E] = i; p[0x1F] = i; p[0x20] = i;
-    p[0x21] = i; p[0x22] = i; p[0x23] = i; p[0x24] = i;
-    p[0xE] = i;
-    q = (Rec12_E2C8 *)((u8 *)((u32 *)gHomeMenuFilesStates) + i * 0xC);
-    a = q->a;
-    p[0x10] = q->b;
-    p[0xF] = a;
-    p[0x11] = q->c;
+    self->ids[0] = i; self->ids[1] = i; self->ids[2] = i; self->ids[3] = i;
+    self->files[0].file = i; self->files[0].data = i; self->files[0].size = i;
+    self->files[1].file = i; self->files[1].data = i; self->files[1].size = i;
+    self->files[2].file = i; self->files[2].data = i; self->files[2].size = i;
+    self->files[3].file = i; self->files[3].data = i; self->files[3].size = i;
+    self->files[4].file = i; self->files[4].data = i; self->files[4].size = i;
+    self->state = i;
+    step = &gHomeMenuFilesStates[i];
+    first = step->offset;
+    self->update.index = step->index;
+    self->update.offset = first;
+    self->update.function = step->function;
     return arg0;
 }
 #pragma opt_propagation reset
@@ -213,7 +202,7 @@ s32 HomeMenuFiles_Start(s32 arg0) {
     s32 temp_r3;
     s32 var_r31;
 
-    temp_r3 = (s32)Memory_New(0x94);
+    temp_r3 = (s32)Memory_New(sizeof(HomeMenuFiles));
     var_r31 = temp_r3;
     if (temp_r3 != 0) {
         var_r31 = HomeMenuFiles_Create();
@@ -230,30 +219,30 @@ s32 HomeMenuFiles_Get(void) {
 }
 
 s32 HomeMenuFiles_IsLoaded(void *arg0) {
-    return (M2C_FIELD(arg0, s32 *, 0x38) - 2) == 0;
+    return (((HomeMenuFiles *)arg0)->state - 2) == 0;
 }
 
-Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *arg0, s32 arg1) {
-    Unk8004E52C result;
-    Unk8004E52C record;
-    Unk8004E52C record2;
+HomeMenuFileData HomeMenuFiles_GetFile(HomeMenuFiles *arg0, s32 arg1) {
+    HomeMenuFileData result;
+    HomeMenuFileRef record;
+    HomeMenuFileRef record2;
     s32 size;
-    record = arg0->entries[arg1];
-    result.unk0 = (s32)FileData_GetAddress(record.unk0, record.unk4);
-    record2 = arg0->entries[arg1];
-    size = *(s32 *)FileData_GetAddress(record2.unk0, record2.unk8);
-    result.unk4 = size;
+    record = arg0->files[arg1];
+    result.address = (s32)FileData_GetAddress(record.file, record.data);
+    record2 = arg0->files[arg1];
+    size = *(s32 *)FileData_GetAddress(record2.file, record2.size);
+    result.size = size;
     if (size & 31) {
         size += 32 - (size & 31);
     }
-    result.unk8 = size;
+    result.paddedSize = size;
     return result;
 }
 
-s32 HomeMenuFiles_GetFileSize(Unk8004E52CObject *arg0, s32 arg1) {
-    Unk8004E52C record;
-    record = arg0->entries[arg1];
-    return *(s32 *)FileData_GetAddress(record.unk0, record.unk8);
+s32 HomeMenuFiles_GetFileSize(HomeMenuFiles *arg0, s32 arg1) {
+    HomeMenuFileRef record;
+    record = arg0->files[arg1];
+    return *(s32 *)FileData_GetAddress(record.file, record.size);
 }
 
 #pragma cplusplus on
@@ -261,39 +250,39 @@ extern "C" void HomeMenuFiles_Update(PtmfHolder *arg0) { (arg0->*(arg0->pmf3C))(
 #pragma cplusplus reset
 void HomeMenuFiles_Release(void *arg0) {
     extern void FileLoader_ReleaseList(s32, s32 *);
-    if (*(int *)((char *)arg0 + 0x38) == 2) {
-        FileLoader_ReleaseList((s32)Engine_GetFiles(), (s32 *)((char *)arg0 + 0x48));
+    if (((HomeMenuFiles *)arg0)->state == 2) {
+        FileLoader_ReleaseList((s32)Engine_GetFiles(), ((HomeMenuFiles *)arg0)->ids);
     }
 }
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
 #pragma opt_common_subs off
-void HomeMenuFiles_UpdateRequest(Unk8004E52CObject *arg0) {
+void HomeMenuFiles_UpdateRequest(HomeMenuFiles *arg0) {
     extern u8 SCGetLanguage(void);
-    extern void *gHomeMenuFilesStates[];
+    extern MethodData gHomeMenuFilesStates[];
     u8 language = SCGetLanguage();
-    Unk8004E5D8Languages languages = lbl_80155EB0;
-    Unk8004E52C common;
-    Unk8004E5D8Files files;
+    HomeMenuLanguageFiles languages = gHomeMenuLanguageFiles;
+    HomeMenuFileRef common;
+    HomeMenuFileSet files;
     s32 i;
 
-    arg0->ids[0] = languages.entries[language].unk0;
-    arg0->entries[0].unk0 = languages.entries[language].unk0;
-    arg0->entries[0].unk4 = languages.entries[language].unk4;
-    arg0->entries[0].unk8 = languages.entries[language].unk8;
-    common = lbl_80155F28;
-    arg0->ids[1] = common.unk0;
-    arg0->entries[1] = common;
-    files = lbl_80155F34;
+    arg0->ids[0] = languages.entries[language].file;
+    arg0->files[0].file = languages.entries[language].file;
+    arg0->files[0].data = languages.entries[language].data;
+    arg0->files[0].size = languages.entries[language].size;
+    common = gHomeMenuMessageFile;
+    arg0->ids[1] = common.file;
+    arg0->files[1] = common;
+    files = gHomeMenuCommonFiles;
     arg0->ids[2] = FILE_homebtn_common_data;
-    arg0->entries[2] = files.entries[2];
-    arg0->entries[3] = files.entries[3];
-    arg0->entries[4] = files.entries[4];
+    arg0->files[2] = files.entries[2];
+    arg0->files[3] = files.entries[3];
+    arg0->files[4] = files.entries[4];
     FileLoader_RequestList((s32)Engine_GetFiles(), arg0->ids);
     i = 1;
     arg0->state = i;
-    arg0->handler = ((Unk8004E52C *)((u32 *)gHomeMenuFilesStates))[i];
+    arg0->update = gHomeMenuFilesStates[i];
 }
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
@@ -301,15 +290,13 @@ void HomeMenuFiles_UpdateRequest(Unk8004E52CObject *arg0) {
 #pragma push
 #pragma opt_propagation off
 #pragma dont_inline on
-typedef struct Rec_8004E774 { u32 a, b, c; } Rec_8004E774;
-typedef struct Obj_8004E774 { u8 pad0[0x38]; s32 state; Rec_8004E774 rec; u8 handler[4]; } Obj_8004E774;
 void HomeMenuFiles_UpdateWait(void *arg0) {
-    extern void *gHomeMenuFilesStates[];
-    Obj_8004E774 *p = arg0;
-    if ((u32)FileLoader_AreLoaded(Engine_GetFiles(), (s32 *)p->handler) == 1) {
+    extern MethodData gHomeMenuFilesStates[];
+    HomeMenuFiles *p = arg0;
+    if ((u32)FileLoader_AreLoaded(Engine_GetFiles(), p->ids) == 1) {
         s32 i = 2;
         p->state = i;
-        p->rec = ((Rec_8004E774 *)((u32 *)gHomeMenuFilesStates))[i];
+        p->update = gHomeMenuFilesStates[i];
     }
 }
 #pragma pop
@@ -320,30 +307,47 @@ void HomeMenuFiles_UpdateDone(void) {
 
 void Memory_Free(void *);
 
-int *MtxStack_Create(int *arg0){*arg0=0;memset((char*)arg0+4,0,12);return arg0;}
+int *MtxStack_Create(int *arg0) {
+    ((MtxStack *)arg0)->size = 0;
+    memset(&((MtxStack *)arg0)->numMtx, 0, 12);
+    return arg0;
+}
 
 void *MtxStack_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        int a = *(int *)((char *)arg0 + 8);
-        if (a != 0) {
-            Memory_Free((void *)a);
-            *(int *)((char *)arg0 + 8) = 0;
+        void *base = ((MtxStack *)arg0)->base;
+        if (base != 0) {
+            Memory_Free(base);
+            ((MtxStack *)arg0)->base = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
 }
 
-int MtxStack_Alloc(void *arg0,int arg1){extern unsigned char gMem1Heap[];int value;value=*(int*)((char*)arg0+8);if(value){Memory_Free((void *)value);*(int*)((char*)arg0+8)=0;}value=Heap_Alloc(gMem1Heap,arg1*0x30,0x20);*(int*)((char*)arg0+8)=value;if(!value)return 0;MTXInitStack((char*)arg0+4,arg1);*(int*)arg0=arg1;return 1;}
+int MtxStack_Alloc(void *arg0, int arg1) {
+    extern unsigned char gMem1Heap[];
+    void *base = ((MtxStack *)arg0)->base;
+    if (base) {
+        Memory_Free(base);
+        ((MtxStack *)arg0)->base = 0;
+    }
+    base = (void *)Heap_Alloc(gMem1Heap, arg1 * sizeof(GfxMtx34), 0x20);
+    ((MtxStack *)arg0)->base = base;
+    if (!base) return 0;
+    MTXInitStack(&((MtxStack *)arg0)->numMtx, arg1);
+    ((MtxStack *)arg0)->size = arg1;
+    return 1;
+}
 
 void *MTXPush(void *);
-void *MtxStack_Push(void *arg0, void *arg1) { extern void *MTXPush(void *); return MTXPush((char *)arg0 + 4); }
+void *MtxStack_Push(void *arg0, void *arg1) { extern void *MTXPush(void *); return MTXPush(&((MtxStack *)arg0)->numMtx); }
 
 void *MTXPop(void *);
-void *MtxStack_Pop(void *arg0) { extern void *MTXPop(void *); return MTXPop((char *)arg0 + 4); }
+void *MtxStack_Pop(void *arg0) { extern void *MTXPop(void *); return MTXPop(&((MtxStack *)arg0)->numMtx); }
 
 void *MTXGetStackPtr(void *);
-void *MtxStack_GetTop(void *arg0) { extern void *MTXGetStackPtr(void *); return MTXGetStackPtr((char *)arg0 + 4); }
+void *MtxStack_GetTop(void *arg0) { extern void *MTXGetStackPtr(void *); return MTXGetStackPtr(&((MtxStack *)arg0)->numMtx); }
 
 #pragma cplusplus on
 
@@ -366,26 +370,27 @@ void *MtxStack_GetTop(void *arg0) { extern void *MTXGetStackPtr(void *); return 
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-/* End request setup. */
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-void *gHomeMenuFilesStates[10] = {
-    0, (void *)0xffffffff, (void *)HomeMenuFiles_UpdateRequest, 0, (void *)0xffffffff, (void *)HomeMenuFiles_UpdateWait, 0, (void *)0xffffffff,
-    (void *)HomeMenuFiles_UpdateDone, 0
+/* the steps, in the order of state */
+MethodData gHomeMenuFilesStates[3] = {
+    { 0, -1, (void *)HomeMenuFiles_UpdateRequest },
+    { 0, -1, (void *)HomeMenuFiles_UpdateWait },
+    { 0, -1, (void *)HomeMenuFiles_UpdateDone },
 };
-Unk8004E5D8Languages lbl_80155EB0 = {
+HomeMenuLanguageFiles gHomeMenuLanguageFiles = {
     { { FILE_homebtn_menu_JP, 0x40000024, 0x40000020 }, { FILE_homebtn_menu_ENG, 0x40000024, 0x40000020 },
     { FILE_homebtn_menu_GER, 0x40000024, 0x40000020 }, { FILE_homebtn_menu_FRA, 0x40000024, 0x40000020 },
     { FILE_homebtn_menu_SPA, 0x40000024, 0x40000020 }, { FILE_homebtn_menu_ITA, 0x40000024, 0x40000020 },
     { FILE_homebtn_menu_NED, 0x40000024, 0x40000020 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } }
 };
-Unk8004E52C lbl_80155F28 = { FILE_home_csv, 0x40000024, 0x40000020 };
-Unk8004E5D8Files lbl_80155F34 = {
+HomeMenuFileRef gHomeMenuMessageFile = { FILE_home_csv, 0x40000024, 0x40000020 };
+HomeMenuFileSet gHomeMenuCommonFiles = {
     { { 0, 0, 0 }, { 0, 0, 0 }, { FILE_homebtn_common_data, 0x4005b504, 0x4005b500 }, { FILE_homebtn_common_data,
     0x40000024, 0x40000020 }, { FILE_homebtn_common_data, 0x40001944, 0x40001940 } }
 };
-void *lbl_80155F70[8] = {
+void *gHomeMenuFilesVtable[8] = {
     0, 0, (void *)HomeMenuFiles_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)HomeMenuFiles_Update, (void *)HomeMenuFiles_Release, 0
 };
 
@@ -411,11 +416,6 @@ void *lbl_80155F70[8] = {
 #pragma push
 #pragma dont_inline off
 #pragma cplusplus on
-extern "C" {
-
-#define WIDE_8004D994(screen) (*(s32 *)((u8 *)(screen) + 0xAC))
-
-}
 #pragma cplusplus reset
 #pragma pop
 

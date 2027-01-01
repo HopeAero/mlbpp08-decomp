@@ -8,12 +8,12 @@
 extern "C" {
 #endif
 
-f32 fn_8000AC60(void);
-s32 fn_8000AC68(void);
-s32 fn_8000AC70(void);
+f32 NullPad_GetAxisWithDeadZone(void);
+s32 NullPad_IsHeld(void);
+s32 NullPad_IsPressed(void);
 void UpdateTask_End(void);
-void *fn_8000AC7C(void **);
-void *fn_8000ACC4(void *, s32);
+void *FlipSpriteBase_Create(void **);
+void *FlipSpriteBase_Destroy(void *, s32);
 void UpdateTask_Update(void);
 void *FlipSprite_Create(void *);
 s32 FlipSprite_GetFrame(void *);

@@ -11,15 +11,21 @@ typedef struct ViewRect {
 
 extern ViewRect gPaneOrigin;
 
-extern void *lbl_80146A10[];
+/* Moves the start of the root panes that are below it. */
+typedef struct OriginNode {
+    /* 00 */ Node node;
+    /* 40 */ NodeVec origin;
+} OriginNode;
+
+extern void *gOriginNodeVtable[];
 void *OriginNode_Create(void *arg0) {
-    u8 *p = arg0;
+    OriginNode *p = arg0;
     Node_Init(p);
-    *(void **)p = ((u8 *)lbl_80146A10);
-    *(f32 *)(p + 0x48) = 0.0f;
-    *(f32 *)(p + 0x44) = 0.0f;
-    *(f32 *)(p + 0x40) = 0.0f;
-    *(f32 *)(p + 0x4C) = 1.0f;
+    p->node.vtbl = gOriginNodeVtable;
+    p->origin.z = 0.0f;
+    p->origin.y = 0.0f;
+    p->origin.x = 0.0f;
+    p->origin.w = 1.0f;
     Node_SetDrawPass(p, 5);
     return p;
 }
@@ -34,11 +40,11 @@ s32 OriginNode_Destroy(s32 arg0, int arg1) {
 
 #pragma cplusplus on
 /* Draws the children with gPaneOrigin moved to this node position (+0x40), so their root panes follow it. */
-extern "C" void OriginNode_Draw(VObj8001CF04 *arg0) {
+extern "C" void OriginNode_Draw(OriginNode *arg0) {
     ViewRect saved;
     ViewRect *src;
-    if (((Flags8 *)((u8 *)arg0 + 0x24))->b6) {
-        src = (ViewRect *)((u8 *)arg0 + 0x40);
+    if (arg0->node.visible) {
+        src = (ViewRect *)&arg0->origin;
         saved.x = gPaneOrigin.x;
         saved.y = gPaneOrigin.y;
         saved.w = gPaneOrigin.w;
@@ -47,7 +53,7 @@ extern "C" void OriginNode_Draw(VObj8001CF04 *arg0) {
         gPaneOrigin.y = src->y;
         gPaneOrigin.w = src->w;
         gPaneOrigin.h = src->h;
-        arg0->vf24();
+        ((NodeMethods *)arg0)->drawChildren();
         gPaneOrigin.x = saved.x;
         gPaneOrigin.y = saved.y;
         gPaneOrigin.w = saved.w;
@@ -57,7 +63,7 @@ extern "C" void OriginNode_Draw(VObj8001CF04 *arg0) {
 #pragma cplusplus reset
 
 extern void Node_Update(void *);
-void *lbl_80146A10[14] = {
+void *gOriginNodeVtable[14] = {
     0, 0, (void *)OriginNode_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)OriginNode_Draw, (void *)Node_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged,
     (void *)Node_DrawSelf, (void *)Node_EndDraw

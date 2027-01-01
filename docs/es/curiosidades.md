@@ -84,6 +84,13 @@ Detalle en [Estadios](estadios.md#viento).
 | Los equipos de la CPU no recortan nunca a los jugadores poco útiles tras las renovaciones: la función exige más de 12 bateadores o 4 lanzadores a punto de irse, y pueden ser tres como mucho | [`ContractRenewal_ReleaseTeam`](https://github.com/HopeAero/mlbpp08-decomp/blob/d6b6a9fc6ed3/src/game/season/contract_offers.c#L1024) |
 | En los partidos simulados, solo el último de los once lanzamientos de un lanzador cuenta para el valor de su repertorio: cada vuelta del bucle sobrescribe la anterior | [`SimMatch_CalcPitcherRating`](https://github.com/HopeAero/mlbpp08-decomp/blob/d6b6a9fc6ed3/src/game/quick_play/sim_match.c#L1875) |
 | En los partidos simulados, un control de 81 a 100 vale lo mismo que uno de 61 a 80 al repartir los lanzamientos (0,4): el límite es 800 y no 80 | [`SimMatch_CountPitches`](https://github.com/HopeAero/mlbpp08-decomp/blob/d6b6a9fc6ed3/src/game/quick_play/sim_match.c#L5191) |
+| En MLB Life, un lanzador que hace 124 lanzamientos o más gana energía: el coste son los lanzamientos más 5, en un `s8` | [`LifeMatchExp_AddPitching`](https://github.com/HopeAero/mlbpp08-decomp/blob/92bfbb637d15/src/game/life/life_match_exp.c#L738) |
+| El impuesto anual tiene dos tipos y no una rampa: entre 3.000 y 10.000 debería ir del 30 % al 40 %, pero la división es entre enteros y da 0 | [`Life_CalcYearTax`](https://github.com/HopeAero/mlbpp08-decomp/blob/92bfbb637d15/src/game/life/life_player.c#L713) |
+| El mal ambiente del equipo no baja nunca la forma: `v / 50` con `v` menor que 50 siempre es 0. El bueno solo la sube al llegar a 100, por lo mismo | [`LifeMood_GetFormFall`](https://github.com/HopeAero/mlbpp08-decomp/blob/92bfbb637d15/src/game/life/life_trait_panel.c#L518) |
+| Las parejas recuerdan un lugar de las últimas citas y no dos: los dos huecos reciben el mismo | [`LifeGirl_RateDate`](https://github.com/HopeAero/mlbpp08-decomp/blob/92bfbb637d15/src/game/life/life_people.c#L1756) |
+| El nivel más alto de un ejercicio lee las mejoras de otro: el nivel llega a 5 y cada tabla tiene las filas 0 a 4 | [`LifePractice_RunDrill`](https://github.com/HopeAero/mlbpp08-decomp/blob/92bfbb637d15/src/game/life/life_practice_list.c#L176) |
+| Los meses que quedan de un préstamo siguen ahí al mudarse a una casa de alquiler o pagada de una vez: solo los escribe un préstamo nuevo | [`Life_MoveHouse`](https://github.com/HopeAero/mlbpp08-decomp/blob/92bfbb637d15/src/game/life/life_player.c#L550) |
+| Los artículos de práctica apenas mejoran los lanzamientos: su mejora se salta la escala que reciben las demás habilidades | [`LifePractice_UseItem`](https://github.com/HopeAero/mlbpp08-decomp/blob/92bfbb637d15/src/game/life/life_practice.c#L435) |
 
 ## Restos de depuración
 

@@ -1,5 +1,7 @@
 /* Functions from 0x800628BC to 0x800631F8. */
 #include "common.h"
+#include "engine/2d/types.h"
+#include "engine/gfx/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
@@ -15,8 +17,34 @@ extern void Scene_Init(void *, void *);
 extern void *Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-struct Screen_80062D24; extern void OpeningScreen_InitSprites(struct Screen_80062D24 *);
-extern void *lbl_8020FDB8[];
+
+/* a picture and the room up to the next one */
+typedef struct PictureSlot { Picture picture; u8 pad[0x100 - sizeof(Picture)]; } PictureSlot;
+
+/* The logos that are seen when the game starts. */
+typedef struct OpeningScreen {
+    /* 000 */ UpdateTask task;
+    /* 038 */ u8 pad38[8];
+    /* 040 */ Node scene;
+    /* 080 */ u8 pad80[0xC0];       /* rest of the Scene */
+    /* 140 */ Camera camera;
+    /* 3FC */ u8 pad3FC[4];
+    /* 400 */ s32 state;            /* 0 fades in, 1 waits, 2 fades out, 3 done */
+    /* 404 */ u8 pad404[0xC];
+    /* 410 */ Pane root;
+    /* 4EC */ u8 pad4EC[4];
+    /* 4F0 */ PictureSlot logos[3];
+    /* 7F0 */ Pane groupB;          /* seen in turns with groupC */
+    /* 8CC */ u8 pad8CC[4];
+    /* 8D0 */ PictureSlot picturesB[2];
+    /* AD0 */ Pane groupC;
+    /* BAC */ u8 padBAC[4];
+    /* BB0 */ PictureSlot picturesC[2];
+    /* DB0 */ u8 fade[0x100];       /* Quad: black */
+} OpeningScreen;
+
+extern void OpeningScreen_InitSprites(OpeningScreen *);
+extern void *gOpeningScreenVtable[];
 extern s32 gOpeningScreenTimer;
 /* Number of 8-byte entries before the one that starts with 0. */
 s32 PairList_Count(s32 *arg0) {
@@ -48,67 +76,66 @@ s32 PairList_Count2(s32 *arg0) {
 
 #pragma use_lmw_stmw on
 void *OpeningScreen_Create(s32 arg0) {
-    u8 *p = Memory_New(0xEB0);
+    OpeningScreen *p = Memory_New(sizeof(OpeningScreen));
     if (p != 0) {
         UpdateTask_Create(p);
-        *(void **)p = (u8 *)lbl_8020FDB8;
-        Scene_Init(p + 0x40, (u8 *)lbl_8020FDB8);
-        Camera_Create(p + 0x140);
-        *(s32 *)(p + 0x400) = 0;
-        Pane_Create(p + 0x410);
-        __construct_array(p + 0x4F0, Picture_Create, Picture_Destroy, 0x100, 3);
-        Pane_Create(p + 0x7F0);
-        __construct_array(p + 0x8D0, Picture_Create, Picture_Destroy, 0x100, 2);
-        Pane_Create(p + 0xAD0);
-        __construct_array(p + 0xBB0, Picture_Create, Picture_Destroy, 0x100, 2);
-        Quad_Create(p + 0xDB0);
+        p->task.vtbl = gOpeningScreenVtable;
+        Scene_Init(&p->scene, (u8 *)gOpeningScreenVtable);
+        Camera_Create(&p->camera);
+        p->state = 0;
+        Pane_Create(&p->root);
+        __construct_array(p->logos, Picture_Create, Picture_Destroy, 0x100, 3);
+        Pane_Create(&p->groupB);
+        __construct_array(p->picturesB, Picture_Create, Picture_Destroy, 0x100, 2);
+        Pane_Create(&p->groupC);
+        __construct_array(p->picturesC, Picture_Create, Picture_Destroy, 0x100, 2);
+        Quad_Create(p->fade);
         gOpeningScreenTimer = 0;
     }
     if (p == 0) {
         return 0;
     }
     Task_Start(p, (void *)arg0, -1);
-    OpeningScreen_InitSprites((struct Screen_80062D24 *)p);
+    OpeningScreen_InitSprites(p);
     return p;
 }
 #pragma use_lmw_stmw reset
 #pragma push
 #pragma cplusplus on
-struct Sprite62A28 { virtual void vf08(); virtual void vf0C(); virtual void vf10(bool); u8 pad4[0x20]; u8 b0 : 1; u8 shown : 1; u8 rest : 6; };
-struct Pad62A28 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14(s32); };
-extern "C" Pad62A28 *PadManager_GetMergedPad(s32, s32);
+struct PadMethods { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 isHeld(s32 button); };
+extern "C" PadMethods *PadManager_GetMergedPad(s32, s32);
 /* Fades in, waits for a button (after 1 s) or 20 s while two sprite groups switch on/off every 5 s (three times), fades out; state 3 = done. */
 extern "C" void OpeningScreen_Update(void *arg0) {
-    u8 *self = (u8 *)arg0;
-    switch (*(s32 *)(self + 0x400)) {
+    OpeningScreen *self = (OpeningScreen *)arg0;
+    switch (self->state) {
     case 0: {
         f32 t = 1.0f - (f32)++gOpeningScreenTimer / 30.0f;
         if (t < 0.0f) {
             t = 0.0f;
         }
-        Node_SetAlpha(self + 0xDB0, t);
+        Node_SetAlpha(self->fade, t);
         if (t <= 0.0f) {
             gOpeningScreenTimer = 0;
-            *(s32 *)(self + 0x400) = 1;
+            self->state = 1;
         }
         break;
     }
     case 1:
         gOpeningScreenTimer++;
-        Node_SetAlpha(self + 0xDB0, 0.0f);
+        Node_SetAlpha(self->fade, 0.0f);
         if (gOpeningScreenTimer % 300 == 0 && gOpeningScreenTimer / 300 <= 3) {
-            ((Sprite62A28 *)(self + 0x7F0))->vf10(((Sprite62A28 *)(self + 0x7F0))->shown ^ 1);
-            ((Sprite62A28 *)(self + 0xAD0))->vf10(((Sprite62A28 *)(self + 0xAD0))->shown ^ 1);
+            ((PaneMethods *)&self->groupB)->setVisible((bool)(self->groupB.node.visible ^ 1));
+            ((PaneMethods *)&self->groupC)->setVisible((bool)(self->groupC.node.visible ^ 1));
         }
         if (gOpeningScreenTimer > 60) {
-            if (PadManager_GetMergedPad((s32)Engine_GetPad(), 0)->vf14(4) || PadManager_GetMergedPad((s32)Engine_GetPad(), 0)->vf14(5) || PadManager_GetMergedPad((s32)Engine_GetPad(), 0)->vf14(6) || PadManager_GetMergedPad((s32)Engine_GetPad(), 0)->vf14(7)) {
+            if (PadManager_GetMergedPad((s32)Engine_GetPad(), 0)->isHeld(4) || PadManager_GetMergedPad((s32)Engine_GetPad(), 0)->isHeld(5) || PadManager_GetMergedPad((s32)Engine_GetPad(), 0)->isHeld(6) || PadManager_GetMergedPad((s32)Engine_GetPad(), 0)->isHeld(7)) {
                 gOpeningScreenTimer = 0;
-                *(s32 *)(self + 0x400) = 2;
+                self->state = 2;
             }
         }
         if (gOpeningScreenTimer >= 1200) {
             gOpeningScreenTimer = 0;
-            *(s32 *)(self + 0x400) = 2;
+            self->state = 2;
         }
         break;
     case 2: {
@@ -116,10 +143,10 @@ extern "C" void OpeningScreen_Update(void *arg0) {
         if (t > 1.0f) {
             t = 1.0f;
         }
-        Node_SetAlpha(self + 0xDB0, t);
+        Node_SetAlpha(self->fade, t);
         if (t >= 1.0f) {
             gOpeningScreenTimer = 0;
-            *(s32 *)(self + 0x400) = 3;
+            self->state = 3;
         }
         break;
     }
@@ -132,30 +159,12 @@ void OpeningScreen_End(u8 *arg0) {
     Node_Detach(arg0);
     Node_Detach(arg0 - 0x100);
 }
-typedef struct { u8 body[0x100]; } Sprite_80062D24;
-typedef struct Screen_80062D24 {
-    u8 pad0[0x40];
-    u8 base[0x100];
-    u8 camera[0x2D0];
-    u8 root[0xE0];
-    Sprite_80062D24 logos[3];
-    u8 rootB[0xE0];
-    Sprite_80062D24 spritesB[2];
-    u8 rootC[0xE0];
-    Sprite_80062D24 spritesC[2];
-    u8 fade[0x100];
-} Screen_80062D24;
 #pragma push
 #pragma cplusplus on
 #pragma opt_unroll_loops off
 #pragma ppc_iro_level 1
 #pragma use_lmw_stmw off
-typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4_80062D24;
-struct Group_80062D24 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
+typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) AlignedVec4;
 extern "C" u8 SCGetLanguage(void);
 extern "C" u8 SCGetAspectRatio(void); /* SCGetAspectRatio */
 extern "C" void Picture_SetData(void *, void *);
@@ -164,28 +173,28 @@ extern "C" void Quad_SetRect(void *, void *);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
 extern "C" u8 lbl_8020A13C[], lbl_8020A25C[], lbl_8020A214[], lbl_8020A2A4[], lbl_8020A2EC[];
 extern "C" u8 lbl_8020A4E4[], lbl_8020A604[], lbl_8020A5BC[], lbl_8020A64C[], lbl_8020A694[];
-extern "C" void *lbl_8031A4C0[2], *lbl_8031A4C8[2], *lbl_8031A4D0[2], *lbl_8031A4D8[2], *lbl_8031A4E0[2], *lbl_8031A4E8[2];
-extern "C" void *lbl_8031A4F0[2], *lbl_8031A4F8[2], *lbl_8031A500[2], *lbl_8031A508[2], *lbl_8031A510[2], *lbl_8031A518[2];
+extern "C" void *gOpeningGroupB4x3[2], *gOpeningGroupB4x3French[2], *gOpeningGroupB4x3Spanish[2], *gOpeningGroupC4x3[2], *gOpeningGroupC4x3French[2], *gOpeningGroupC4x3Spanish[2];
+extern "C" void *gOpeningGroupB16x9[2], *gOpeningGroupB16x9French[2], *gOpeningGroupB16x9Spanish[2], *gOpeningGroupC16x9[2], *gOpeningGroupC16x9French[2], *gOpeningGroupC16x9Spanish[2];
 /* Images of the opening screens: 4:3 set, then 16:9 set; one list per language (French and Spanish have their own). */
-static void *lbl_8020FC80[3] = { lbl_8020A13C, lbl_8020A25C, lbl_8020A214 };
-static void *lbl_8020FC8C[3] = { lbl_8020A13C, lbl_8020A2A4, lbl_8020A214 };
-static void *lbl_8020FC98[3] = { lbl_8020A13C, lbl_8020A2EC, lbl_8020A214 };
-static void *lbl_8020FCA4[3] = { lbl_8020A4E4, lbl_8020A604, lbl_8020A5BC };
-static void *lbl_8020FCB0[3] = { lbl_8020A4E4, lbl_8020A64C, lbl_8020A5BC };
-static void *lbl_8020FCBC[3] = { lbl_8020A4E4, lbl_8020A694, lbl_8020A5BC };
-static void **lbl_8020FCC8[2][10] = {
-    { lbl_8020FC80, lbl_8020FC80, lbl_8020FC80, lbl_8020FC8C, lbl_8020FC98, lbl_8020FC80, lbl_8020FC80, lbl_8020FC80, lbl_8020FC80, lbl_8020FC80 },
-    { lbl_8020FCA4, lbl_8020FCA4, lbl_8020FCA4, lbl_8020FCB0, lbl_8020FCBC, lbl_8020FCA4, lbl_8020FCA4, lbl_8020FCA4, lbl_8020FCA4, lbl_8020FCA4 },
+static void *gOpeningLogos4x3[3] = { lbl_8020A13C, lbl_8020A25C, lbl_8020A214 };
+static void *gOpeningLogos4x3French[3] = { lbl_8020A13C, lbl_8020A2A4, lbl_8020A214 };
+static void *gOpeningLogos4x3Spanish[3] = { lbl_8020A13C, lbl_8020A2EC, lbl_8020A214 };
+static void *gOpeningLogos16x9[3] = { lbl_8020A4E4, lbl_8020A604, lbl_8020A5BC };
+static void *gOpeningLogos16x9French[3] = { lbl_8020A4E4, lbl_8020A64C, lbl_8020A5BC };
+static void *gOpeningLogos16x9Spanish[3] = { lbl_8020A4E4, lbl_8020A694, lbl_8020A5BC };
+static void **gOpeningLogos[2][10] = {
+    { gOpeningLogos4x3, gOpeningLogos4x3, gOpeningLogos4x3, gOpeningLogos4x3French, gOpeningLogos4x3Spanish, gOpeningLogos4x3, gOpeningLogos4x3, gOpeningLogos4x3, gOpeningLogos4x3, gOpeningLogos4x3 },
+    { gOpeningLogos16x9, gOpeningLogos16x9, gOpeningLogos16x9, gOpeningLogos16x9French, gOpeningLogos16x9Spanish, gOpeningLogos16x9, gOpeningLogos16x9, gOpeningLogos16x9, gOpeningLogos16x9, gOpeningLogos16x9 },
 };
-static void **lbl_8020FD18[2][10] = {
-    { lbl_8031A4C0, lbl_8031A4C0, lbl_8031A4C0, lbl_8031A4C8, lbl_8031A4D0, lbl_8031A4C0, lbl_8031A4C0, lbl_8031A4C0, lbl_8031A4C0, lbl_8031A4C0 },
-    { lbl_8031A4F0, lbl_8031A4F0, lbl_8031A4F0, lbl_8031A4F8, lbl_8031A500, lbl_8031A4F0, lbl_8031A4F0, lbl_8031A4F0, lbl_8031A4F0, lbl_8031A4F0 },
+static void **gOpeningGroupB[2][10] = {
+    { gOpeningGroupB4x3, gOpeningGroupB4x3, gOpeningGroupB4x3, gOpeningGroupB4x3French, gOpeningGroupB4x3Spanish, gOpeningGroupB4x3, gOpeningGroupB4x3, gOpeningGroupB4x3, gOpeningGroupB4x3, gOpeningGroupB4x3 },
+    { gOpeningGroupB16x9, gOpeningGroupB16x9, gOpeningGroupB16x9, gOpeningGroupB16x9French, gOpeningGroupB16x9Spanish, gOpeningGroupB16x9, gOpeningGroupB16x9, gOpeningGroupB16x9, gOpeningGroupB16x9, gOpeningGroupB16x9 },
 };
-static void **lbl_8020FD68[2][10] = {
-    { lbl_8031A4D8, lbl_8031A4D8, lbl_8031A4D8, lbl_8031A4E0, lbl_8031A4E8, lbl_8031A4D8, lbl_8031A4D8, lbl_8031A4D8, lbl_8031A4D8, lbl_8031A4D8 },
-    { lbl_8031A508, lbl_8031A508, lbl_8031A508, lbl_8031A510, lbl_8031A518, lbl_8031A508, lbl_8031A508, lbl_8031A508, lbl_8031A508, lbl_8031A508 },
+static void **gOpeningGroupC[2][10] = {
+    { gOpeningGroupC4x3, gOpeningGroupC4x3, gOpeningGroupC4x3, gOpeningGroupC4x3French, gOpeningGroupC4x3Spanish, gOpeningGroupC4x3, gOpeningGroupC4x3, gOpeningGroupC4x3, gOpeningGroupC4x3, gOpeningGroupC4x3 },
+    { gOpeningGroupC16x9, gOpeningGroupC16x9, gOpeningGroupC16x9, gOpeningGroupC16x9French, gOpeningGroupC16x9Spanish, gOpeningGroupC16x9, gOpeningGroupC16x9, gOpeningGroupC16x9, gOpeningGroupC16x9, gOpeningGroupC16x9 },
 };
-static inline void SetVec_80062D24(Vec4_80062D24 *v, f32 x, f32 y, f32 z, f32 w) {
+static inline void SetVec4(AlignedVec4 *v, f32 x, f32 y, f32 z, f32 w) {
     f32 *q = &v->x;
     q[0] = x;
     q[1] = y;
@@ -193,68 +202,68 @@ static inline void SetVec_80062D24(Vec4_80062D24 *v, f32 x, f32 y, f32 z, f32 w)
     q[3] = w;
 }
 /* Builds the sprites of the opening screens, with the images of the console's language and aspect ratio. */
-extern "C" void OpeningScreen_InitSprites(struct Screen_80062D24 *self) {
+extern "C" void OpeningScreen_InitSprites(OpeningScreen *self) {
     u8 language = SCGetLanguage();
     u8 wide = SCGetAspectRatio();
     s32 i;
-    Vec4_80062D24 color;
+    AlignedVec4 color;
 
-    Node_Attach(self->base, Engine_GetRootNode());
-    Node_Attach(self->camera, self->base);
-    Camera_SetClearsColor(self->camera, 1);
+    Node_Attach(&self->scene, Engine_GetRootNode());
+    Node_Attach(&self->camera, &self->scene);
+    Camera_SetClearsColor(&self->camera, 1);
     color.x = color.y = color.z = color.w = 1.0f;
     Color_SetFromInts((f32 *)&color, 255, 255, 255, 128);
-    Camera_SetClearColor(self->camera, (f32 *)&color);
-    Node_Attach(self->root, self->camera);
+    Camera_SetClearColor(&self->camera, (f32 *)&color);
+    Node_Attach(&self->root, &self->camera);
     for (i = 0; i < 3; i++) {
-        Node_Attach(self->logos[i].body, self->root);
-        Pane_SetRoot(self->logos[i].body, 0);
-        Picture_SetData(self->logos[i].body, lbl_8020FCC8[wide][language][i]);
-        Picture_SetLinearFilter(self->logos[i].body, 1);
+        Node_Attach(&self->logos[i].picture, &self->root);
+        Pane_SetRoot(&self->logos[i].picture, 0);
+        Picture_SetData(&self->logos[i].picture, gOpeningLogos[wide][language][i]);
+        Picture_SetLinearFilter(&self->logos[i].picture, 1);
     }
-    Node_Attach(self->rootB, self->root);
-    Pane_SetRoot(self->rootB, 0);
+    Node_Attach(&self->groupB, &self->root);
+    Pane_SetRoot(&self->groupB, 0);
     for (i = 0; i < 2; i++) {
-        Node_Attach(self->spritesB[i].body, self->rootB);
-        Pane_SetRoot(self->spritesB[i].body, 0);
-        Picture_SetData(self->spritesB[i].body, lbl_8020FD18[wide][language][i]);
-        Picture_SetLinearFilter(self->spritesB[i].body, 1);
+        Node_Attach(&self->picturesB[i].picture, &self->groupB);
+        Pane_SetRoot(&self->picturesB[i].picture, 0);
+        Picture_SetData(&self->picturesB[i].picture, gOpeningGroupB[wide][language][i]);
+        Picture_SetLinearFilter(&self->picturesB[i].picture, 1);
     }
-    Node_Attach(self->rootC, self->root);
-    Pane_SetRoot(self->rootC, 0);
-    ((Group_80062D24 *)self->rootC)->vf10(0);
+    Node_Attach(&self->groupC, &self->root);
+    Pane_SetRoot(&self->groupC, 0);
+    ((PaneMethods *)&self->groupC)->setVisible(0);
     for (i = 0; i < 2; i++) {
-        Node_Attach(self->spritesC[i].body, self->rootC);
-        Pane_SetRoot(self->spritesC[i].body, 0);
-        Picture_SetData(self->spritesC[i].body, lbl_8020FD68[wide][language][i]);
-        Picture_SetLinearFilter(self->spritesC[i].body, 1);
+        Node_Attach(&self->picturesC[i].picture, &self->groupC);
+        Pane_SetRoot(&self->picturesC[i].picture, 0);
+        Picture_SetData(&self->picturesC[i].picture, gOpeningGroupC[wide][language][i]);
+        Picture_SetLinearFilter(&self->picturesC[i].picture, 1);
     }
-    Node_Attach(self->fade, self->root);
+    Node_Attach(self->fade, &self->root);
     {
         f32 height = (f32)Layout_GetHeight();
-        Vec4_80062D24 rect;
+        AlignedVec4 rect;
         f32 width = (f32)Layout_GetWidth();
-        SetVec_80062D24(&rect, 0.0f, 0.0f, width, height);
+        SetVec4(&rect, 0.0f, 0.0f, width, height);
         Quad_SetRect(self->fade, &rect);
     }
     {
-        Vec4_80062D24 black;
-        SetVec_80062D24(&black, 0.0f, 0.0f, 0.0f, 1.0f);
+        AlignedVec4 black;
+        SetVec4(&black, 0.0f, 0.0f, 0.0f, 1.0f);
         Quad_SetCornerColor(self->fade, 0, &black);
     }
     {
-        Vec4_80062D24 black;
-        SetVec_80062D24(&black, 0.0f, 0.0f, 0.0f, 1.0f);
+        AlignedVec4 black;
+        SetVec4(&black, 0.0f, 0.0f, 0.0f, 1.0f);
         Quad_SetCornerColor(self->fade, 1, &black);
     }
     {
-        Vec4_80062D24 black;
-        SetVec_80062D24(&black, 0.0f, 0.0f, 0.0f, 1.0f);
+        AlignedVec4 black;
+        SetVec4(&black, 0.0f, 0.0f, 0.0f, 1.0f);
         Quad_SetCornerColor(self->fade, 2, &black);
     }
     {
-        Vec4_80062D24 black;
-        SetVec_80062D24(&black, 0.0f, 0.0f, 0.0f, 1.0f);
+        AlignedVec4 black;
+        SetVec4(&black, 0.0f, 0.0f, 0.0f, 1.0f);
         Quad_SetCornerColor(self->fade, 3, &black);
     }
     Node_SetAlpha(self->fade, 1.0f);
@@ -264,7 +273,7 @@ extern "C" void OpeningScreen_InitSprites(struct Screen_80062D24 *self) {
 /* 0 covers the screen with its black fade. */
 void OpeningScreen_SetVisible(void *arg0, s32 arg1) {
     if (arg1 == 0) {
-        Node_SetAlpha((u8 *)arg0 + 0xDB0, 1.0f);
+        Node_SetAlpha(((OpeningScreen *)arg0)->fade, 1.0f);
     }
 }
 
@@ -275,16 +284,16 @@ extern void __destroy_arr(void *, void (*)(void *, s32), s32, s32);
 void *OpeningScreen_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         void (*destroy)(void *, s32);
-        Quad_Destroy((u8 *)arg0 + 0xDB0, -1);
+        Quad_Destroy(((OpeningScreen *)arg0)->fade, -1);
         destroy = Picture_Destroy;
-        __destroy_arr((u8 *)arg0 + 0xBB0, destroy, 0x100, 2);
-        Pane_Destroy((u8 *)arg0 + 0xAD0, -1);
-        __destroy_arr((u8 *)arg0 + 0x8D0, destroy, 0x100, 2);
-        Pane_Destroy((u8 *)arg0 + 0x7F0, -1);
-        __destroy_arr((u8 *)arg0 + 0x4F0, destroy, 0x100, 3);
-        Pane_Destroy((u8 *)arg0 + 0x410, -1);
-        Camera_Destroy((u8 *)arg0 + 0x140, -1);
-        Scene_Destroy((u8 *)arg0 + 0x40, -1);
+        __destroy_arr(((OpeningScreen *)arg0)->picturesC, destroy, 0x100, 2);
+        Pane_Destroy(&((OpeningScreen *)arg0)->groupC, -1);
+        __destroy_arr(((OpeningScreen *)arg0)->picturesB, destroy, 0x100, 2);
+        Pane_Destroy(&((OpeningScreen *)arg0)->groupB, -1);
+        __destroy_arr(((OpeningScreen *)arg0)->logos, destroy, 0x100, 3);
+        Pane_Destroy(&((OpeningScreen *)arg0)->root, -1);
+        Camera_Destroy(&((OpeningScreen *)arg0)->camera, -1);
+        Scene_Destroy(&((OpeningScreen *)arg0)->scene, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -301,10 +310,10 @@ void Vec4_SetFromVec3(f32 *__restrict arg0, f32 *__restrict arg1, f32 arg2) {
 }
 
 void Vec4_Set(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
-    M2C_FIELD(arg0, f32 *, 0) = farg0;
-    M2C_FIELD(arg0, f32 *, 4) = farg1;
-    M2C_FIELD(arg0, f32 *, 8) = farg2;
-    M2C_FIELD(arg0, f32 *, 0xC) = farg3;
+    ((f32 *)arg0)[0] = farg0;
+    ((f32 *)arg0)[1] = farg1;
+    ((f32 *)arg0)[2] = farg2;
+    ((f32 *)arg0)[3] = farg3;
 }
 
 #pragma fp_contract off
@@ -323,6 +332,6 @@ void Vec4_Set(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
 
 s32 gOpeningScreenTimer;
 
-void *lbl_8020FDB8[8] = {
+void *gOpeningScreenVtable[8] = {
     0, 0, (void *)OpeningScreen_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)OpeningScreen_Update, (void *)OpeningScreen_End, 0
 };

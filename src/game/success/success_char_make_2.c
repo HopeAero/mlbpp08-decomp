@@ -832,7 +832,7 @@ s32 SuccessCharMake_Close(void *arg0) {
     if (self->unk24A > 0 && Fade_IsRunning() != 0) {
         return 0;
     }
-    fn_800224D4(self, 1);
+    UpdateTask_SetFinished(self, 1);
     v = 9;
     if (self->unk24A > 0) {
         v = 0xC;

@@ -10,7 +10,7 @@ extern "C" {
 
 void RemoteSpeaker_Resume(void);
 void RemoteSpeaker_Pause(void);
-void fn_8002F15C(void);
+void RemoteSpeaker_Init(void);
 void RemoteSpeaker_SetActive(s32, s32);
 void Sound_SetHomeMenuFade(s32);
 void Sound_UpdateTick(void);

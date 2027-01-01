@@ -1,49 +1,41 @@
 /* Functions from 0x8006161C to 0x80061D8C. */
 #include "common.h"
+#include "engine/scene/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/file/depth_clear.h"
 #include "engine/gfx/gfx.h"
 #include "engine/sound/sound_director.h"
 #include "engine/system/main.h"
+#include "engine/system/scene.h"
+#include "engine/system/types.h"
 
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void LightSlots_Destroy(void *, s32);
-extern void *lbl_8020FBF8[];
+extern void *gSceneVtable[];
 extern s32 gSceneCount;
 
-typedef struct Obj80061914 {
-    /* 0x00 */ u8 pad0[0x40];
-    /* 0x40 */ s32 cameras[4];
-    /* 0x50 */ u8 lightSlots[0xA0];
-    /* 0xF0 */ u8 unkF0_80 : 1;
-    /* 0xF0 */ u8 unkF0_7F : 7;
-    /* 0xF1 */ u8 padF1[3];
-    /* 0xF4 */ struct Obj80061914 *prevScene;
-    /* 0xF8 */ s32 prevCamera;
-    /* 0xFC */ s32 cameraIndex;
-} Obj80061914;
-extern Obj80061914 *gCurrentScene;
+extern Scene *gCurrentScene;
 
-static inline void *fn_80061CF8_nth(void *p, s32 n) {
+static inline void *Scene_GetNthSibling(void *p, s32 n) {
     for (; n > 0 && p != NULL; n--) {
-        p = M2C_FIELD(p, void **, 0x18);
+        p = ((Node *)p)->next;
     }
     return p;
 }
 
 
-static inline void *fn_80061CF8_find(void *head, s32 index, s32 *count, s32 *i) {
+static inline void *Scene_FindCamera(void *head, s32 index, s32 *count, s32 *i) {
     void *p;
     u32 kind;
 
     kind = 0x20020000U;
     *i = 0;
     *count = 0;
-    for (; (p = fn_80061CF8_nth(head, *i)) != NULL; (*i)++) {
-        if (kind == (M2C_FIELD(p, u32 *, 0xC) & 0xFFFF0000)) {
+    for (; (p = Scene_GetNthSibling(head, *i)) != NULL; (*i)++) {
+        if (kind == ((u32)((Node *)p)->unkC & 0xFFFF0000)) {
             if (*count == index) {
                 return p;
             }
@@ -52,7 +44,7 @@ static inline void *fn_80061CF8_find(void *head, s32 index, s32 *count, s32 *i) 
     }
     return p;
 }
-extern s32 gCurrentCamera;
+extern Node *gCurrentCamera;
 
 
 #pragma cplusplus on
@@ -79,20 +71,20 @@ extern s32 gCurrentCamera;
 
 void *Scene_Init(void *arg0) {
     Node_Init(arg0);
-    *(void **)arg0 = ((u8 *)lbl_8020FBF8);
-    __construct_array((u8 *)arg0 + 0x50, LightSlots_Init, LightSlots_Destroy, 0x50, 2);
+    ((Scene *)arg0)->node.vtbl = gSceneVtable;
+    __construct_array(((Scene *)arg0)->lightSlots, LightSlots_Init, LightSlots_Destroy, sizeof(LightSlots), 2);
     gSceneCount++;
-    *(s32 *)((u8 *)arg0 + 0xC) = 0x20010000;
-    *(s32 *)((u8 *)arg0 + 0xF4) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF8) = 0;
-    *(s32 *)((u8 *)arg0 + 0xFC) = 0;
+    ((Scene *)arg0)->node.unkC = 0x20010000;
+    ((Scene *)arg0)->prevScene = 0;
+    ((Scene *)arg0)->prevCamera = 0;
+    ((Scene *)arg0)->cameraIndex = 0;
     return arg0;
 }
 
 void *Scene_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         gSceneCount--;
-        __destroy_arr((u8 *)arg0 + 0x50, LightSlots_Destroy, 0x50, 2);
+        __destroy_arr(((Scene *)arg0)->lightSlots, LightSlots_Destroy, sizeof(LightSlots), 2);
         Node_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -104,138 +96,106 @@ void *Scene_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma function_align 4
-struct Node61A14 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    u8 pad4[8];
-    u32 type;
-    u8 pad10[8];
-    Node61A14 *next;
-    u8 pad1C[4];
-    Node61A14 *child;
-    u8 b0 : 1;
-    u8 b1 : 1;
-    u8 rest : 6;
-};
-struct View61A14 { u8 pad0[0x50]; };
-struct Scene61A14 {
-    u8 pad0[0x20];
-    Node61A14 *child;
-    u8 b0 : 1;
-    u8 b1 : 1;
-    u8 rest : 6;
-    u8 pad25[0x1B];
-    Node61A14 *cameras[4];
-    View61A14 lightSlots[2];
-    u8 b240 : 1;
-    u8 rest240 : 7;
-    u8 padF1[3];
-    s32 prevScene;
-    u8 padF8[4];
-    s32 cameraIndex;
-};
 extern "C" u8 lbl_8031AFFC;
-static inline s32 Visible61A14(const Scene61A14 *s) { return s->b1; }
-extern "C" void Scene_AddToDrawList(Scene61A14 *self) {
-    Node61A14 *a[6];
-    Node61A14 *b[2];
-    Node61A14 *c[2];
-    s32 na;
-    s32 nb;
-    Node61A14 **pa;
-    Node61A14 **pb;
-    Node61A14 **pc;
-    s32 nc;
-    Node61A14 *n;
+static inline s32 Scene_IsVisible(const Scene *s) { return s->node.visible; }
+extern "C" void Scene_AddToDrawList(Scene *self) {
+    Node *scenes[6];  /* scenes inside this one */
+    Node *cameras[2];
+    Node *effects[2]; /* drawn after everything else */
+    s32 sceneCount;
+    s32 cameraCount;
+    Node **nextScene;
+    Node **nextCamera;
+    Node **nextEffect;
+    s32 effectCount;
+    Node *n;
     s32 i;
     s32 q;
 
-    if (Visible61A14(self)) {
-        self->b0 = 0;
-        self->prevScene = (s32)gCurrentScene;
-        gCurrentScene = (Obj80061914 *)self;
+    if (Scene_IsVisible(self)) {
+        self->node.selfDrawn = 0;
+        self->prevScene = gCurrentScene;
+        gCurrentScene = self;
         lbl_8031AFFC = 0;
-        nc = 0;
-        nb = 0;
-        na = 0;
-        pa = a;
-        pb = b;
-        pc = c;
-        for (n = self->child; n != 0; n = n->next) {
-            switch (n->type & 0xFFFF0000) {
+        effectCount = 0;
+        cameraCount = 0;
+        sceneCount = 0;
+        nextScene = scenes;
+        nextCamera = cameras;
+        nextEffect = effects;
+        for (n = self->node.child; n != 0; n = n->next) {
+            switch (n->unkC & 0xFFFF0000) {
             case 0x20010000:
-                if (na < 6) {
-                    *pa++ = n;
-                    na++;
+                if (sceneCount < 6) {
+                    *nextScene++ = n;
+                    sceneCount++;
                 }
                 break;
             case 0x20020000:
-                if (nb < 2) {
-                    *pb++ = n;
-                    nb++;
+                if (cameraCount < 2) {
+                    *nextCamera++ = n;
+                    cameraCount++;
                 }
                 break;
             case 0x20050000:
-                if (nc < 2) {
-                    *pc++ = n;
-                    nc++;
+                if (effectCount < 2) {
+                    *nextEffect++ = n;
+                    effectCount++;
                 }
                 break;
             }
         }
         self->cameraIndex = 0;
-        for (i = 0; i < nb; i++) {
-            Node61A14 *old = (Node61A14 *)gCurrentCamera;
-            gCurrentCamera = (s32)b[i];
-            if (((Node61A14 *)gCurrentCamera)->b1) {
-                Node61A14 *m;
+        for (i = 0; i < cameraCount; i++) {
+            Node *old = gCurrentCamera;
+            gCurrentCamera = cameras[i];
+            if (gCurrentCamera->visible) {
+                Node *m;
                 s32 j;
-                self->cameras[self->cameraIndex] = (Node61A14 *)gCurrentCamera;
+                self->cameras[self->cameraIndex] = gCurrentCamera;
                 LightSlots_Reset(&self->lightSlots[self->cameraIndex]);
                 DrawList_Add(self, 4);
-                ((Node61A14 *)gCurrentCamera)->vf14();
-                for (m = self->child; m != 0; m = m->next) {
-                    if (m->type & 0x08000000) {
-                        m->vf14();
+                ((NodeMethods *)gCurrentCamera)->draw();
+                for (m = self->node.child; m != 0; m = m->next) {
+                    if (m->unkC & 0x08000000) {
+                        ((NodeMethods *)m)->draw();
                     }
                 }
                 DrawList_Add(&self->lightSlots[self->cameraIndex], 4);
                 DrawList_Merge(0);
-                for (j = 0; j < nc; j++) {
-                    c[j]->vf14();
+                for (j = 0; j < effectCount; j++) {
+                    ((NodeMethods *)effects[j])->draw();
                 }
                 DrawList_Add(self, 0);
                 self->cameraIndex++;
                 lbl_8031AFFC = 1;
-                gCurrentCamera = (s32)old;
+                gCurrentCamera = old;
             }
         }
         lbl_8031AFFC = 0;
-        gCurrentScene = (Obj80061914 *)self->prevScene;
-        self->b240 = 1;
+        gCurrentScene = self->prevScene;
+        self->drawsStart = 1;
         self->cameraIndex = 0;
-        for (s32 k = 0; k < na; k++) {
-            a[k]->vf14();
+        for (s32 k = 0; k < sceneCount; k++) {
+            ((NodeMethods *)scenes[k])->draw();
         }
     }
 }
 #pragma pop
 
 
-void Scene_Draw(Obj80061914 *arg0) {
-    if (arg0->unkF0_80) {
+void Scene_Draw(Scene *arg0) {
+    if (arg0->drawsStart) {
         arg0->prevScene = gCurrentScene;
         arg0->prevCamera = gCurrentCamera;
         gCurrentScene = arg0;
         gCurrentCamera = arg0->cameras[arg0->cameraIndex];
-        arg0->unkF0_80 = 0;
+        arg0->drawsStart = 0;
         Gfx_ResetLights(gGraphics);
     } else {
         gCurrentCamera = arg0->prevCamera;
         gCurrentScene = arg0->prevScene;
-        arg0->unkF0_80 = 1;
+        arg0->drawsStart = 1;
         arg0->cameraIndex++;
     }
 }
@@ -248,8 +208,8 @@ void Scene_Draw(Obj80061914 *arg0) {
 void *Scene_GetCamera(void *arg0, s32 arg1) {
     s32 count;
     s32 i;
-    void *head = M2C_FIELD(arg0, void **, 0x20);
-    return fn_80061CF8_find(head, arg1, &count, &i);
+    void *head = ((Node *)arg0)->child;
+    return Scene_FindCamera(head, arg1, &count, &i);
 }
 #pragma always_inline reset
 #pragma inline_depth(smart)
@@ -283,7 +243,7 @@ u32 KeyTable_Find(u32 *table, u32 key) {
 #pragma function_align reset
 
 
-u8 lbl_8020B980[2568] = {
+u8 gCommentaryPhraseIds[2568] = {
     67, 85, 67, 86, 67, 82, 67, 83, 67, 84, 67, 87, 67, 88, 67, 89, 67, 90, 67, 84, 67, 106, 67, 107, 67, 108, 67,
     115, 67, 91, 67, 92, 67, 93, 67, 94, 67, 61, 67, 64, 67, 109, 67, 110, 67, 111, 67, 116, 67, 95, 67, 96, 67, 97,
     67, 98, 67, 62, 67, 65, 67, 112, 67, 113, 67, 114, 67, 117, 67, 99, 67, 100, 67, 101, 67, 102, 67, 63, 67, 66,
@@ -375,7 +335,7 @@ u8 lbl_8020B980[2568] = {
     0, 238, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0
 };
-u8 lbl_8020C388[14448] = {
+u8 gCommentarySpeeches[14448] = {
     0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 2, 0, 3, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 5, 0, 4, 0,
     1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 9, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 10, 0, 10, 0, 1, 0, 0, 0, 0,
     0, 0, 0, 0, 1, 1, 0, 20, 0, 10, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 30, 0, 10, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -782,13 +742,13 @@ u8 lbl_8020C388[14448] = {
 extern s32 gSceneCount;
 
 extern void Node_Update(void *);
-void *lbl_8020FBF8[14] = {
+void *gSceneVtable[14] = {
     0, 0, (void *)Scene_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)Scene_AddToDrawList, (void *)Node_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged,
     (void *)Scene_Draw, (void *)Node_EndDraw
 };
 
 u8 lbl_8031AFFC;
-Obj80061914 * gCurrentScene;
-s32 gCurrentCamera;
+Scene * gCurrentScene;
+Node *gCurrentCamera;
 s32 gSceneCount;

@@ -3,10 +3,10 @@
 #include "common.h"
 
 extern s32 gTextureTableType;
-void fn_80017C48(void) {
+void TextureTable_InitTypeId(void) {
     gTextureTableType = 0x23D;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const fn_80017C48_ctor)(void) = fn_80017C48;
+__declspec(section ".ctors") static void (*const TextureTable_InitTypeId_ctor)(void) = TextureTable_InitTypeId;
 #pragma force_active reset

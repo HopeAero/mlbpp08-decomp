@@ -12,7 +12,7 @@ void *Camera_Create(void *);
 void Camera_UpdateByRotation(u8 *);
 void Camera_UpdateByTarget(void *);
 void Camera_UpdateFlat(u8 *);
-void fn_80055DEC(void);
+void Camera_UpdateNone(void);
 void Camera_SetWideAspect(void *);
 s32 Math_AreVec4Equal(void *, void *);
 void Buttons_CreateBase(void **);

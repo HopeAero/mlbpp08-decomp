@@ -2165,7 +2165,7 @@ int SuccessDataMenu_Close(void* arg0) {
     if (FileList_IsLoaded(((u8 *)lbl_1_rodata_172B0)) == 0) {
         return 0;
     }
-    fn_800224D4(arg0, 1);
+    UpdateTask_SetFinished(arg0, 1);
     return 1;
 }
 

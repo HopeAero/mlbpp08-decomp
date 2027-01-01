@@ -669,7 +669,7 @@ void SuccessMatchTask_RunSteps(u8 *arg0) {
     }
     SuccessMatchTask_RunLevel(arg0 + 0x40, lbl_1_data_16AAC0, 7);
     if (SuccessMatchTask_IsInnerOver(arg0 + 0x40, 7) != 0) {
-        fn_800224D4(arg0, 1);
+        UpdateTask_SetFinished(arg0, 1);
     }
 }
 #pragma use_lmw_stmw reset

@@ -1281,7 +1281,7 @@ struct VObj2B2E14 {
 };
 extern "C" {
 VObj2B2E14 *PadManager_GetGcPad(s32, s32);
-void fn_80010CB8(void *, s32);
+void Pad_SetRumblePaused(void *, s32);
 }
 #pragma cplusplus on
 #define MATCH_FLAGS (gHomeRunMode[0xFEC])
@@ -1363,10 +1363,10 @@ extern "C" void ControlMenu_TestRumble(void *arg0, f32 arg1, f32 arg2, s32 arg3,
     v = 255.0f * arg1 / 255.0f;
     lbl_1_bss_EB08.f = v > 1.0f ? 1.0f : v;
     if (arg3 == 2) {
-        fn_80010CB8(PadManager_GetGcPad((s32)Engine_GetPad(), arg4), 1);
+        Pad_SetRumblePaused(PadManager_GetGcPad((s32)Engine_GetPad(), arg4), 1);
         PadManager_GetGcPad((s32)Engine_GetPad(), arg4)->vf60(&s_rumbleOrder);
     } else {
-        fn_80010CB8(PadManager_GetRemote((s32)Engine_GetPad(), arg4), 1);
+        Pad_SetRumblePaused(PadManager_GetRemote((s32)Engine_GetPad(), arg4), 1);
         PadManager_GetRemote((s32)Engine_GetPad(), arg4)->vf60(&s_rumbleOrder);
     }
 }

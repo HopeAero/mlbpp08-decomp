@@ -1,5 +1,6 @@
 /* Functions from 0x8000B4E0 to 0x8000BBFC. */
 #include "common.h"
+#include "engine/scene/types.h"
 #include "engine/file/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -11,7 +12,6 @@
 
 #pragma dont_inline reset
 
-/* sprite: a queue of offsets, a queue of images and two tables of ids */
 #pragma push
 #pragma cplusplus on
 #pragma always_inline on
@@ -21,27 +21,27 @@
 #pragma pop
 
 void *DepthClear_Init(void *arg0) {
-    extern void *lbl_80145F28[];
+    extern void *gDepthClearVtable[];
     Node_Init(arg0);
-    M2C_FIELD(arg0, void **, 0) = lbl_80145F28;
+    ((DepthClear *)arg0)->node.vtbl = gDepthClearVtable;
     Node_SetDrawPass(arg0, 5);
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
-    M2C_FIELD(arg0, f32 *, 0x44) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x48) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x4C) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x50) = 1.0f;
+    ((DepthClear *)arg0)->renderState = 0;
+    ((DepthClear *)arg0)->left = 0.0f;
+    ((DepthClear *)arg0)->top = 0.0f;
+    ((DepthClear *)arg0)->right = 1.0f;
+    ((DepthClear *)arg0)->bottom = 1.0f;
     return arg0;
 }
 
 #pragma cplusplus on
 extern "C" void *DepthClear_Destroy(void *arg0, s32 arg1) {
-    extern void *lbl_80145F28[];
+    extern void *gDepthClearVtable[];
     if (arg0 != 0) {
-        VObj8000B0FC *child = *(VObj8000B0FC **)((u8 *)arg0 + 0x40);
-        *(void **)arg0 = lbl_80145F28;
+        Releasable *child = (Releasable *)((DepthClear *)arg0)->renderState;
+        ((DepthClear *)arg0)->node.vtbl = gDepthClearVtable;
         if (child != 0) {
-            child->vf08();
-            *(VObj8000B0FC **)((u8 *)arg0 + 0x40) = 0;
+            child->Release();
+            ((DepthClear *)arg0)->renderState = 0;
         }
         Node_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -49,15 +49,6 @@ extern "C" void *DepthClear_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 #pragma cplusplus reset
-/* task that clears the depth of a rectangle of the screen (0..1 coordinates) */
-typedef struct DepthClear_8000B5D8 {
-    u8 pad0[0x40];
-    void *renderState;
-    f32 left;
-    f32 top;
-    f32 right;
-    f32 bottom;
-} DepthClear_8000B5D8;
 #pragma push
 #pragma ppc_iro_level 0
 #pragma optimize_for_size off
@@ -76,17 +67,17 @@ void GXSetTevColorIn(s32, s32, s32, s32, s32);
 void GXSetTevAlphaIn(s32, s32, s32, s32, s32);
 void GXSetTevColorOp(s32, s32, s32, s32, s32, s32);
 void GXSetTevAlphaOp(s32, s32, s32, s32, s32, s32);
-void GXSetTevColor(s32, const Color_8000B5D8 &);
+void GXSetTevColor(s32, const GXColor &);
 void GXSetTevOrder(s32, s32, s32, s32);
 void GXSetNumTevStages(s32);
 void *memcpy(void *, const void *, u32);
 extern GfxMtx34 gMtxIdentity;
 }
-static inline void SetTevColor_8000B5D8(s32 reg, Color_8000B5D8 color) {
+static inline void DepthClear_SetTevColor(s32 reg, GXColor color) {
     GXSetTevColor(reg, color);
 }
-static inline void SetTevPacked_8000B5D8(s32 reg, u32 packed) {
-    Color_8000B5D8 color;
+static inline void DepthClear_SetTevPacked(s32 reg, u32 packed) {
+    GXColor color;
     u32 channel;
     channel = (packed >> 24) & 0xFF;
     color.r = channel;
@@ -97,13 +88,13 @@ static inline void SetTevPacked_8000B5D8(s32 reg, u32 packed) {
     color.a = packed;
     GXSetTevColor(reg, color);
 }
-static inline void Vertex_8000B5D8(f32 x, f32 y, f32 z) {
+static inline void DepthClear_PutVertex(f32 x, f32 y, f32 z) {
     *(volatile f32 *)0xCC008000 = x;
     *(volatile f32 *)0xCC008000 = y;
     *(volatile f32 *)0xCC008000 = z;
 }
 extern "C" void DepthClear_Draw(void *arg0) {
-    DepthClear_8000B5D8 *self = (DepthClear_8000B5D8 *)arg0;
+    DepthClear *self = (DepthClear *)arg0;
     f32 left = -1.0f + 2.0f * self->left;
     f32 top = -1.0f + 2.0f * self->top;
     f32 right = -1.0f + 2.0f * self->right;
@@ -113,7 +104,7 @@ extern "C" void DepthClear_Draw(void *arg0) {
     GfxMtx34 savedModelView;
     GfxMtx34 savedView;
     GfxMtx44 ortho;
-    Color_8000B5D8 black;
+    GXColor black;
 
     RenderState_Use((void * *)self->renderState);
     memcpy(&savedProjection, &gGraphics->projection, sizeof(savedProjection));
@@ -153,7 +144,7 @@ extern "C" void DepthClear_Draw(void *arg0) {
     black.g = 0;
     black.b = 0;
     black.a = 255;
-    SetTevColor_8000B5D8(1, black);
+    DepthClear_SetTevColor(1, black);
     Gfx_ClearTevMode(gGraphics);
     Gfx_SetColorChannels(gGraphics, 1);
     GXSetNumTexGens(0);
@@ -167,10 +158,10 @@ extern "C" void DepthClear_Draw(void *arg0) {
     GXSetVtxDesc(9, 1);
     GXSetVtxAttrFmt(0, 9, 1, 4, 0);
     GXBegin(0x80, 0, 4);
-    Vertex_8000B5D8(right, top, depth);
-    Vertex_8000B5D8(right, bottom, depth);
-    Vertex_8000B5D8(left, bottom, depth);
-    Vertex_8000B5D8(left, top, depth);
+    DepthClear_PutVertex(right, top, depth);
+    DepthClear_PutVertex(right, bottom, depth);
+    DepthClear_PutVertex(left, bottom, depth);
+    DepthClear_PutVertex(left, top, depth);
 
     Gfx_SetProjection(gGraphics, &savedProjection);
     Gfx_SetViewMatrix(gGraphics, &savedModelView);
@@ -183,24 +174,24 @@ extern "C" void DepthClear_Draw(void *arg0) {
     Gfx_SetAlphaCompare(gGraphics, alphaComp0, alphaRef0, alphaOp, alphaComp1, alphaRef1);
     Gfx_SetBlendMode(gGraphics, blendMode, blendSrc, blendDst, blendLogic);
     u32 packed = Color_GetBytes((f32 *)Gfx_GetTevColor(gGraphics));
-    SetTevPacked_8000B5D8(1, packed);
+    DepthClear_SetTevPacked(1, packed);
 }
 #pragma cplusplus reset
 #pragma pop
 
 s32 DepthClear_CreateRenderState(void *arg0) {
     s32 value;
-    if (M2C_FIELD(arg0, s32 *, 0x40) == 0) {
+    if (((DepthClear *)arg0)->renderState == 0) {
         value = (s32)RenderState_Create();
-        M2C_FIELD(arg0, s32 *, 0x40) = value;
+        ((DepthClear *)arg0)->renderState = (void *)value;
         if (value == 0) return 0;
         RenderState_SetDepthTest((void *)value, 1);
-        RenderState_SetDepthCompare((void *)M2C_FIELD(arg0, s32 *, 0x40), 3);
-        RenderState_SetDepthWrite((void *)M2C_FIELD(arg0, s32 *, 0x40), 1);
-        RenderState_SetBlend((void *)M2C_FIELD(arg0, s32 *, 0x40), 0);
-        RenderState_SetAlphaTest((void *)M2C_FIELD(arg0, s32 *, 0x40), 0);
-        RenderState_SetLighting((void *)M2C_FIELD(arg0, s32 *, 0x40), 0);
-        RenderState_SetFog((void *)M2C_FIELD(arg0, s32 *, 0x40), 0);
+        RenderState_SetDepthCompare((void *)((DepthClear *)arg0)->renderState, 3);
+        RenderState_SetDepthWrite((void *)((DepthClear *)arg0)->renderState, 1);
+        RenderState_SetBlend((void *)((DepthClear *)arg0)->renderState, 0);
+        RenderState_SetAlphaTest((void *)((DepthClear *)arg0)->renderState, 0);
+        RenderState_SetLighting((void *)((DepthClear *)arg0)->renderState, 0);
+        RenderState_SetFog((void *)((DepthClear *)arg0)->renderState, 0);
     }
     return 1;
 }
@@ -224,18 +215,10 @@ void *Node_Insert(void *arg0, void *arg1, s32 arg2) {
 
 /* {key, value} lookup tables for KeyTable_Find, ended by a key of -1 */
 extern void Node_Update(void *);
-void *lbl_80145F28[14] = { 0, 0, (void *)DepthClear_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)Node_Draw, (void *)Node_Update, (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged, (void *)DepthClear_Draw, (void *)Node_EndDraw };
-/* fixes the file offsets and coded constants of a material block just after loading it */
-
+void *gDepthClearVtable[14] = { 0, 0, (void *)DepthClear_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)Node_Draw, (void *)Node_Update, (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged, (void *)DepthClear_Draw, (void *)Node_EndDraw };
 #pragma cplusplus on
-extern "C" {
-}
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" {
-}
 #pragma cplusplus reset
-
-/* reads the display list of a mesh and notes, for every vertex number, which bone matrix it uses */
 

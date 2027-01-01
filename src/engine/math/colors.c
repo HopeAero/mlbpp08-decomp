@@ -17,9 +17,9 @@ static f32 *Vec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w) {
 /* The five basic colours of the engine and the static initialiser that fills them (in the original: five global C++ objects). */
 #pragma push
 #pragma cplusplus on
-struct Color_80063ADC {
+struct BasicColor {
     f32 r, g, b, a;
-    Color_80063ADC *init(f32 r_, f32 g_, f32 b_, f32 a_) {
+    BasicColor *init(f32 r_, f32 g_, f32 b_, f32 a_) {
         r = r_;
         g = g_;
         b = b_;
@@ -30,18 +30,18 @@ struct Color_80063ADC {
 extern "C" {
 extern const f32 kVecZero;
 extern const f32 kVecOne;
-Color_80063ADC gColorBlack; /* black */
-Color_80063ADC gColorWhite; /* white */
-Color_80063ADC lbl_802B59A0; /* red */
-Color_80063ADC lbl_802B59B0; /* green */
-Color_80063ADC lbl_802B59C0; /* blue */
+BasicColor gColorBlack; /* black */
+BasicColor gColorWhite; /* white */
+BasicColor gColorRed; /* red */
+BasicColor gColorGreen; /* green */
+BasicColor gColorBlue; /* blue */
 }
 extern "C" void Color_InitConstants(void) {
     gColorBlack.init(kVecZero, kVecZero, kVecZero, kVecOne);
     gColorWhite.init(kVecOne, kVecOne, kVecOne, kVecOne);
-    lbl_802B59A0.init(kVecOne, kVecZero, kVecZero, kVecOne);
-    lbl_802B59B0.init(kVecZero, kVecOne, kVecZero, kVecOne);
-    lbl_802B59C0.init(kVecZero, kVecZero, kVecOne, kVecOne);
+    gColorRed.init(kVecOne, kVecZero, kVecZero, kVecOne);
+    gColorGreen.init(kVecZero, kVecOne, kVecZero, kVecOne);
+    gColorBlue.init(kVecZero, kVecZero, kVecOne, kVecOne);
 }
 #pragma pop
 

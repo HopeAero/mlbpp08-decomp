@@ -863,7 +863,7 @@ extern "C" void SuccessPage_Update(Obj1F1580 *arg0) {
         arg0->m40 = 5;
         break;
     case 5:
-        fn_800224D4(arg0, 1);
+        UpdateTask_SetFinished(arg0, 1);
         arg0->m40 = 6;
         break;
     }

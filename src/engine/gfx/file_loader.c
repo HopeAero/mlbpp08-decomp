@@ -2,65 +2,36 @@
 #include "common.h"
 #include "engine/file/file_format.h"
 #include "engine/types.h"
+#include "engine/file/types.h"
+#include "engine/gfx/disc_error_screen.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "engine/file/disc_queue.h"
 #include "engine/gfx/gfx.h"
+#include "engine/gfx/types.h"
 #include "engine/model/shape.h"
 #include "engine/2d/sprite.h"
 #include "engine/memory.h"
 #include "engine/system/engine.h"
 
-/* Disc Error Screen: 0x180 bytes. */
-typedef struct DiscErrorScreen {
-    u8 pad0[0x40];
-    /* 040 */ s32 unk40;
-    /* 044 */ s32 unk44;
-    /* 048 */ void *unk48;
-    /* 04C */ void *unk4C;
-    /* 050 */ s16 unk50;
-    /* 052 */ s16 unk52;
-    /* 054 */ s16 unk54;
-    /* 056 */ s16 unk56;
-    /* 058 */ s16 unk58;
-    /* 05A */ s16 unk5A;
-    u8 pad5C[0x114];
-    /* 170 */ s32 unk170;
-    u8 pad174[0xC];
-} DiscErrorScreen;
+/* places of image and sprite: the code matches only when they are added to the address */
+#define DISC_ERROR_IMAGE 0x40
+#define DISC_ERROR_SPRITE 0x60
+
+/* the pictures, in disc_queue.c */
+extern TextureImage gInsertDiscTexture, gDiscRetryTexture, gDiscFatalTexture;
+extern PaletteData gInsertDiscPalette, gDiscRetryPalette, gDiscFatalPalette;
 
 #pragma cplusplus on
-struct Vec4_42730 {
+struct PanePos {
     f32 x, y, z, w;
-    Vec4_42730(f32 x_, f32 y_, f32 z_, f32 w_) : x(x_), y(y_), z(z_), w(w_) {}
+    PanePos(f32 x_, f32 y_, f32 z_, f32 w_) : x(x_), y(y_), z(z_), w(w_) {}
 } __attribute__((aligned(16)));
-extern "C" void Pane_SetPos(void *, const Vec4_42730 &);
-struct VObj80042730 {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10(s32);
-    inline void SetPos(const Vec4_42730 &v) {
-        Pane_SetPos(this, v);
-    }
-};
+extern "C" void Pane_SetPos(void *, const PanePos &);
 #pragma cplusplus reset
-extern u8 lbl_80135DC0[40];
-extern u8 lbl_80135DE8[24];
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*gHomeMenuStates[])();
-extern "C" void (PtmfHolder::*gHomeMenuDrawStates[])();
-extern "C" void (PtmfHolder::*lbl_80155FFC)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FF0)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FD8)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FE4)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FCC)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FC0)(s32);
 
-extern "C" void (PtmfHolder::*lbl_80155FB4)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FA8)(s32);
-extern "C" void (PtmfHolder::*lbl_80155F90)(s32);
-extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 
 #pragma cplusplus reset
 
@@ -69,7 +40,7 @@ void *memset(void *, int, unsigned long);
 
 
 extern struct { u8 unk0[32]; } gMem2Heap;
-extern void *lbl_80155DE0[];
+extern void *gFileLoaderVtable[];
 extern void *gFileLoader;
 
 extern void* memset(void*, int, u32);
@@ -90,21 +61,21 @@ extern "C" { void WPADControlMotor(s32, s32); }
 extern "C" void *FileLoader_Destroy(void *arg0, s32 arg1);
 
 extern "C" s32 DiscErrorScreen_Init(u8 *arg0) {
-    ((DiscErrorScreen *)arg0)->unk40 = 0x53505244;
-    ((DiscErrorScreen *)arg0)->unk44 = 0x1C;
-    ((DiscErrorScreen *)arg0)->unk48 = lbl_80135DC0;
-    ((DiscErrorScreen *)arg0)->unk4C = lbl_80135DE8;
-    ((DiscErrorScreen *)arg0)->unk50 = 0xA0;
-    ((DiscErrorScreen *)arg0)->unk52 = 0x32;
-    ((DiscErrorScreen *)arg0)->unk54 = 0;
-    ((DiscErrorScreen *)arg0)->unk56 = 0;
-    ((DiscErrorScreen *)arg0)->unk58 = 0x140;
-    ((DiscErrorScreen *)arg0)->unk5A = 0x64;
-    Node_Attach(arg0 + 0x60, arg0);
-    Pane_SetRoot(arg0 + 0x60, 1);
-    Sprite_SetImage(arg0 + 0x60, arg0 + 0x40);
-    { Vec4_42730 v((f32)(Layout_GetWidth() / 2), (f32)(Layout_GetHeight() / 2), 0.0f, 1.0f); const Vec4_42730 *pv = &v; void *self = arg0 + 0x60; Pane_SetPos(self, *pv); }
-    ((VObj80042730 *)(arg0 + 0x60))->v10(0);
+    ((DiscErrorScreen *)arg0)->image.magic = 'SPRD';
+    ((DiscErrorScreen *)arg0)->image.size = sizeof(SpriteData);
+    ((DiscErrorScreen *)arg0)->image.texture = (TextureData *)&gInsertDiscTexture;
+    ((DiscErrorScreen *)arg0)->image.palette = &gInsertDiscPalette;
+    ((DiscErrorScreen *)arg0)->image.pivotX = 0xA0;
+    ((DiscErrorScreen *)arg0)->image.pivotY = 0x32;
+    ((DiscErrorScreen *)arg0)->image.u = 0;
+    ((DiscErrorScreen *)arg0)->image.v = 0;
+    ((DiscErrorScreen *)arg0)->image.width = 0x140;
+    ((DiscErrorScreen *)arg0)->image.height = 0x64;
+    Node_Attach(arg0 + DISC_ERROR_SPRITE, arg0);
+    Pane_SetRoot(arg0 + DISC_ERROR_SPRITE, 1);
+    Sprite_SetImage(arg0 + DISC_ERROR_SPRITE, arg0 + DISC_ERROR_IMAGE);
+    { PanePos v((f32)(Layout_GetWidth() / 2), (f32)(Layout_GetHeight() / 2), 0.0f, 1.0f); const PanePos *pv = &v; void *self = arg0 + DISC_ERROR_SPRITE; Pane_SetPos(self, *pv); }
+    ((NodeMethods *)(arg0 + DISC_ERROR_SPRITE))->setVisible(0);
     return 1;
 }
 #pragma cplusplus reset
@@ -114,42 +85,36 @@ extern "C" s32 DiscErrorScreen_Init(u8 *arg0) {
 extern "C" {     void PADControlMotor(s32, s32); }
 /* Modes 0 to 4 show a message picture, any other value hides it; a new message stops every rumble motor. */
 extern "C" void DiscErrorScreen_SetMessage(u8 *arg0, s32 arg1) {
-    extern u8 lbl_80135DC0[];
-    extern u8 lbl_80135DE8[];
-    extern u8 lbl_8013DE20[];
-    extern u8 lbl_8013DE48[];
-    extern u8 lbl_8012DD60[];
-    extern u8 lbl_8012DD88[];
     switch (arg1) {
     case 0:
     case 1:
     case 2:
         Node_Attach(arg0, (void *)Engine_GetRootNode());
-        ((DiscErrorScreen *)arg0)->unk48 = lbl_80135DC0;
-        ((DiscErrorScreen *)arg0)->unk4C = lbl_80135DE8;
-        Sprite_SetImage(arg0 + 0x60, arg0 + 0x40);
-        ((VObj80042730 *)(arg0 + 0x60))->v10(1);
+        ((DiscErrorScreen *)arg0)->image.texture = (TextureData *)&gInsertDiscTexture;
+        ((DiscErrorScreen *)arg0)->image.palette = &gInsertDiscPalette;
+        Sprite_SetImage(arg0 + DISC_ERROR_SPRITE, arg0 + DISC_ERROR_IMAGE);
+        ((NodeMethods *)(arg0 + DISC_ERROR_SPRITE))->setVisible(1);
         break;
     case 3:
         Node_Attach(arg0, (void *)Engine_GetRootNode());
-        ((DiscErrorScreen *)arg0)->unk48 = lbl_8013DE20;
-        ((DiscErrorScreen *)arg0)->unk4C = lbl_8013DE48;
-        Sprite_SetImage(arg0 + 0x60, arg0 + 0x40);
-        ((VObj80042730 *)(arg0 + 0x60))->v10(1);
+        ((DiscErrorScreen *)arg0)->image.texture = (TextureData *)&gDiscRetryTexture;
+        ((DiscErrorScreen *)arg0)->image.palette = &gDiscRetryPalette;
+        Sprite_SetImage(arg0 + DISC_ERROR_SPRITE, arg0 + DISC_ERROR_IMAGE);
+        ((NodeMethods *)(arg0 + DISC_ERROR_SPRITE))->setVisible(1);
         break;
     case 4:
         Node_Attach(arg0, (void *)Engine_GetRootNode());
-        ((DiscErrorScreen *)arg0)->unk48 = lbl_8012DD60;
-        ((DiscErrorScreen *)arg0)->unk4C = lbl_8012DD88;
-        Sprite_SetImage(arg0 + 0x60, arg0 + 0x40);
-        ((VObj80042730 *)(arg0 + 0x60))->v10(1);
+        ((DiscErrorScreen *)arg0)->image.texture = (TextureData *)&gDiscFatalTexture;
+        ((DiscErrorScreen *)arg0)->image.palette = &gDiscFatalPalette;
+        Sprite_SetImage(arg0 + DISC_ERROR_SPRITE, arg0 + DISC_ERROR_IMAGE);
+        ((NodeMethods *)(arg0 + DISC_ERROR_SPRITE))->setVisible(1);
         break;
     default:
         Node_Detach(arg0);
-        ((VObj80042730 *)(arg0 + 0x60))->v10(0);
+        ((NodeMethods *)(arg0 + DISC_ERROR_SPRITE))->setVisible(0);
         break;
     }
-    if (arg1 != ((DiscErrorScreen *)arg0)->unk170 && (u32)arg1 <= 4) {
+    if (arg1 != ((DiscErrorScreen *)arg0)->message && (u32)arg1 <= 4) {
         PADControlMotor(0, 0);
         PADControlMotor(1, 0);
         PADControlMotor(2, 0);
@@ -159,52 +124,157 @@ extern "C" void DiscErrorScreen_SetMessage(u8 *arg0, s32 arg1) {
         WPADControlMotor(2, 0);
         WPADControlMotor(3, 0);
     }
-    ((DiscErrorScreen *)arg0)->unk170 = arg1;
+    ((DiscErrorScreen *)arg0)->message = arg1;
 }
 #pragma cplusplus reset
 
-typedef struct FileClient { u8 pad0[0x14]; void *buffer; } FileClient;
+/* One file to read into a buffer. They are shared by id. */
 typedef struct FileRequest {
-    struct FileRequest *prev;
-    struct FileRequest *next;
-    struct FileClient *client;
-    u8 file[0x38 - 0xC];
-    void *userData;
-    u8 pad3C[0x48 - 0x3C];
-    s16 state;
-    u8 pad4A[0x54 - 0x4A];
-    char *path;
-    void *buffer;
-    u8 pad5C[0x68 - 0x5C];
-    u32 bytesDone;
-    s32 offset;
-    s32 length;
+    /* 00 */ struct FileRequest *prev;
+    /* 04 */ struct FileRequest *next;
+    /* 08 */ ProjectEntry *entry;
+    /* 0C */ DVDFileInfo file;
+    /* 48 */ s16 state;          /* step of FileLoader_Update, or of FileLoader_FreeCancelled */
+    /* 4A */ u8 ownsBuffer : 1;
+    u8 unk4A_1 : 7;
+    /* 4C */ s32 heap;
+    /* 50 */ u32 id;
+    /* 54 */ char *path;
+    /* 58 */ void *buffer;
+    /* 5C */ u32 bufferSize;
+    /* 60 */ s32 refs;
+    /* 64 */ s32 align;
+    /* 68 */ u32 bytesDone;
+    /* 6C */ s32 offset;
+    /* 70 */ s32 length;
 } FileRequest;
+
+/* Each request of the pool is in one of the four lists. */
 typedef struct FileLoader {
-    void *vtbl;
-    FileRequest *pool;
-    FileRequest *done;
-    FileRequest *current;
-    FileRequest *free;
-    FileRequest *active;
-    u8 unk18;
-    u8 running;
-    u8 reading;
-    u8 failed;
-    s32 status;
-    s32 bytesDone;
-    s32 offset;
+    /* 00 */ void *vtbl;
+    /* 04 */ FileRequest *pool;  /* 0x100 */
+    /* 08 */ FileRequest *done;
+    /* 0C */ FileRequest *queued; /* the first one is being read */
+    /* 10 */ FileRequest *free;
+    /* 14 */ FileRequest *cancelled; /* they were being read when nobody needed them any more */
+    /* 18 */ u8 unk18;
+    /* 19 */ u8 running;
+    /* 1A */ u8 reading;
+    /* 1B */ u8 failed;
+    /* 1C */ s32 status;         /* 0 nothing to do, 1 reading, 2 fatal error, 3 no disc, 4 cover open, 5 wrong disc, 6 retry */
+    /* 20 */ s32 bytesDone;
+    /* 24 */ s32 offset;
 } FileLoader;
 
+static inline void FileLoader_Unlink(FileLoader *p, FileRequest *n) {
+    if (p->done == n) p->done = n->next;
+    if (p->queued == n) p->queued = n->next;
+    if (p->free == n) p->free = n->next;
+    if (p->cancelled == n) p->cancelled = n->next;
+    if (n->next != 0) n->next->prev = n->prev;
+    if (n->prev != 0) n->prev->next = n->next;
+    n->next = 0;
+    n->prev = 0;
+}
+static inline FileRequest *FileLoader_Find(FileLoader *p, u32 id) {
+    FileRequest *n;
+    for (n = p->done; n != 0; n = n->next) {
+        if (n->id == id) return n;
+    }
+    for (n = p->queued; n != 0; n = n->next) {
+        if (n->id == id) return n;
+    }
+    return 0;
+}
+/* puts the request first in the free list */
+static inline void FileLoader_PushFree(FileLoader *p, FileRequest *n) {
+    FileLoader_Unlink(p, n);
+    if (p->free != 0) {
+        n->next = p->free;
+        p->free->prev = n;
+        p->free = n;
+    } else {
+        p->free = n;
+    }
+}
+/* takes an empty request from the free list */
+static inline FileRequest *FileLoader_TakeFree(FileLoader *p) {
+    FileRequest *n = p->free;
+    if (n != 0) {
+        FileLoader_Unlink(p, n);
+        memset(n, 0, sizeof(FileRequest));
+        FileLoader_Unlink(p, n);
+        return n;
+    }
+    return 0;
+}
+static inline void FileRequest_FreeBuffer(FileRequest *n) {
+    if (n->ownsBuffer) {
+        if (n->buffer != 0) {
+            Memory_Free((void *)n->buffer);
+            n->buffer = 0;
+        }
+        n->ownsBuffer = 0;
+    }
+    n->buffer = 0;
+}
+static inline void FileLoader_AppendDone(FileLoader *p, FileRequest *n) {
+    FileRequest *last;
+    FileLoader_Unlink(p, n);
+    last = p->done;
+    if (last != 0) {
+        while (last->next != 0) {
+            last = last->next;
+        }
+        last->next = n;
+        n->prev = last;
+    } else {
+        p->done = n;
+    }
+}
+static inline void FileLoader_AppendQueued(FileLoader *p, FileRequest *n) {
+    FileRequest *last;
+    FileLoader_Unlink(p, n);
+    last = p->queued;
+    if (last != 0) {
+        while (last->next != 0) {
+            last = last->next;
+        }
+        last->next = n;
+        n->prev = last;
+    } else {
+        p->queued = n;
+    }
+}
+static inline void FileLoader_AppendCancelled(FileLoader *p, FileRequest *n) {
+    FileRequest *last;
+    FileLoader_Unlink(p, n);
+    last = p->cancelled;
+    if (last != 0) {
+        while (last->next != 0) {
+            last = last->next;
+        }
+        last->next = n;
+        n->prev = last;
+    } else {
+        p->cancelled = n;
+    }
+}
+static inline void FileLoader_AddProgress(FileLoader *p, FileRequest *n) {
+    s32 step = n->length - n->bytesDone;
+    n->bytesDone += step;
+    p->bytesDone += step;
+}
+
 void FileLoader_Create(FileLoader *arg0) {
-    arg0->vtbl = lbl_80155DE0;
+    arg0->vtbl = gFileLoaderVtable;
     gFileLoader = arg0;
     arg0->reading = 0;
     arg0->pool = 0;
     arg0->done = 0;
-    arg0->current = 0;
+    arg0->queued = 0;
     arg0->free = 0;
-    arg0->active = 0;
+    arg0->cancelled = 0;
     arg0->unk18 = 0;
     arg0->running = 0;
     arg0->failed = 0;
@@ -220,48 +290,23 @@ void *FileLoader_Destroy(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-typedef struct Node_80042AF8 { struct Node_80042AF8 *prev; struct Node_80042AF8 *next; u8 pad8[0x74 - 8]; } Node_80042AF8;
-typedef struct Pool_80042AF8 { u8 pad0[4]; Node_80042AF8 *nodes; Node_80042AF8 *list0; Node_80042AF8 *list1; Node_80042AF8 *list2; Node_80042AF8 *list3; } Pool_80042AF8;
-static inline void Unlink_80042AF8(Pool_80042AF8 *p, Node_80042AF8 *n) {
-    if (p->list0 == n) p->list0 = n->next;
-    if (p->list1 == n) p->list1 = n->next;
-    if (p->list2 == n) p->list2 = n->next;
-    if (p->list3 == n) p->list3 = n->next;
-    if (n->next != 0) n->next->prev = n->prev;
-    if (n->prev != 0) n->prev->next = n->next;
-    n->next = 0;
-    n->prev = 0;
-}
-static inline void Push_80042AF8(Pool_80042AF8 *p, Node_80042AF8 *n) {
-    if (p->list2 != 0) {
-        n->next = p->list2;
-        p->list2->prev = n;
-        p->list2 = n;
-    } else {
-        p->list2 = n;
-    }
-}
-static inline void Move_80042AF8(Pool_80042AF8 *p, Node_80042AF8 *n) {
-    Unlink_80042AF8(p, n);
-    Push_80042AF8(p, n);
-}
 s32 FileLoader_Init(void *arg0, s32 arg1) {
     void DVDInit(void);
     void DVDSetAutoInvalidation(s32);
     void DVDSetAutoFatalMessaging(s32);
-    Pool_80042AF8 *p = arg0;
+    FileLoader *p = arg0;
     s32 i;
 
     DVDInit();
     DVDSetAutoInvalidation(1);
     DVDSetAutoFatalMessaging(1);
-    p->nodes = Memory_NewArray(0x7400);
-    if (p->nodes == 0) {
+    p->pool = Memory_NewArray(0x100 * sizeof(FileRequest));
+    if (p->pool == 0) {
         return 0;
     }
-    memset(p->nodes, 0, 0x7400);
+    memset(p->pool, 0, 0x100 * sizeof(FileRequest));
     for (i = 0; i < 0x100; i++) {
-        Move_80042AF8(p, &p->nodes[i]);
+        FileLoader_PushFree(p, &p->pool[i]);
     }
     DVDGetCurrentDiskID();
     return 1;
@@ -269,75 +314,10 @@ s32 FileLoader_Init(void *arg0, s32 arg1) {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma dont_inline off
-typedef struct Flags_80042FC8 { u8 b7 : 1; u8 rest : 7; } Flags_80042FC8;
-typedef struct Node_80042FC8 { struct Node_80042FC8 *prev; struct Node_80042FC8 *next; u8 pad8[4]; u8 file[0x48 - 0xC]; s16 state; Flags_80042FC8 flags; u8 pad4B[0x58 - 0x4B]; void *buffer; } Node_80042FC8;
-typedef struct Pool_80042FC8 { u8 pad0[4]; Node_80042FC8 *nodes; Node_80042FC8 *list0; Node_80042FC8 *list1; Node_80042FC8 *free; Node_80042FC8 *active; u8 pad18; u8 running; } Pool_80042FC8;
-static inline void Unlink_80042FC8(Pool_80042FC8 *p, Node_80042FC8 *n) {
-    if (p->list0 == n) p->list0 = n->next;
-    if (p->list1 == n) p->list1 = n->next;
-    if (p->free == n) p->free = n->next;
-    if (p->active == n) p->active = n->next;
-    if (n->next != 0) n->next->prev = n->prev;
-    if (n->prev != 0) n->prev->next = n->next;
-    n->next = 0;
-    n->prev = 0;
-}
-static inline void Push_80042FC8(Pool_80042FC8 *p, Node_80042FC8 *n) {
-    Unlink_80042FC8(p, n);
-    if (p->free != 0) {
-        n->next = p->free;
-        p->free->prev = n;
-        p->free = n;
-    } else {
-        p->free = n;
-    }
-}
-static inline void Free_80042FC8(Node_80042FC8 *n) {
-    if (n->flags.b7) {
-        if (n->buffer != 0) {
-            Memory_Free((void *)n->buffer);
-            n->buffer = 0;
-        }
-        n->flags.b7 = 0;
-    }
-    n->buffer = 0;
-}
 #pragma push
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma function_align 4
-/* One queued disc request (first part shared with Node_80042FC8). */
-static inline void Unlink_80042C28(FileLoader *p, FileRequest *n) {
-    if (p->done == n) p->done = n->next;
-    if (p->current == n) p->current = n->next;
-    if (p->free == n) p->free = n->next;
-    if (p->active == n) p->active = n->next;
-    if (n->next != 0) n->next->prev = n->prev;
-    if (n->prev != 0) n->prev->next = n->next;
-    n->next = 0;
-    n->prev = 0;
-}
-/* Adds the request at the end of the finished list. */
-static inline void Finish_80042C28(FileLoader *p, FileRequest *n) {
-    FileRequest *last;
-    Unlink_80042C28(p, n);
-    last = p->done;
-    if (last != 0) {
-        while (last->next != 0) {
-            last = last->next;
-        }
-        last->next = n;
-        n->prev = last;
-    } else {
-        p->done = n;
-    }
-}
-static inline void Progress_80042C28(FileLoader *p, FileRequest *n) {
-    s32 step = n->length - n->bytesDone;
-    n->bytesDone += step;
-    p->bytesDone += step;
-}
-
 /* Runs the disc request at the head of the queue: open, seek, wait, read, wait, close, finish. */
 void FileLoader_Update(void *arg0) {
     s32 fn_80061908(void);
@@ -374,35 +354,35 @@ void FileLoader_Update(void *arg0) {
     case 0: case 7: case 8:
         break;
     }
-    n = p->current;
+    n = p->queued;
     p->status = 0;
     if (n != 0) {
         do {
             again = 0;
             switch (n->state) {
             case 0:
-                if (DVDOpen(n->path, n->file) != 0) {
+                if (DVDOpen(n->path, &n->file) != 0) {
                     n->state = 1;
                     again = 1;
                 }
                 break;
             case 1:
-                if (DVDSeekAsyncPrio(n->file, n->offset, 0, 2) != 0) {
+                if (DVDSeekAsyncPrio(&n->file, n->offset, 0, 2) != 0) {
                     n->state = 2;
                     again = 1;
                 }
                 break;
             case 2:
-                if (DVDGetCommandBlockStatus(n->file) == 0) {
+                if (DVDGetCommandBlockStatus(&n->file) == 0) {
                     n->state = 3;
                     again = 1;
                 }
                 break;
             case 3:
-                n->userData = n;
+                n->file.userData = n;
                 p->reading = 1;
                 p->failed = 0;
-                if (DVDReadAsyncPrio(n->file, n->buffer, n->length, n->offset, FileLoader_OnReadDone, 2) != 0) {
+                if (DVDReadAsyncPrio(&n->file, n->buffer, n->length, n->offset, FileLoader_OnReadDone, 2) != 0) {
                     p->offset = n->offset;
                     n->state = 4;
                     again = 1;
@@ -411,7 +391,7 @@ void FileLoader_Update(void *arg0) {
                 }
                 break;
             case 4:
-                switch (DVDGetCommandBlockStatus(n->file)) {
+                switch (DVDGetCommandBlockStatus(&n->file)) {
                 case 0:
                     n->state = 5;
                     again = 1;
@@ -424,24 +404,24 @@ void FileLoader_Update(void *arg0) {
                 }
                 break;
             case 5:
-                DVDClose(n->file);
+                DVDClose(&n->file);
                 n->state = 6;
                 again = 1;
                 break;
             case 6:
-                Progress_80042C28(p, n);
+                FileLoader_AddProgress(p, n);
                 if (n->bytesDone == n->length) {
                     n->bytesDone = n->length;
-                    n->client->buffer = n->buffer;
-                    p->current = n->next;
-                    Unlink_80042C28(p, n);
-                    Finish_80042C28(p, n);
+                    n->entry->unk14 = (s32)n->buffer;
+                    p->queued = n->next;
+                    FileLoader_Unlink(p, n);
+                    FileLoader_AppendDone(p, n);
                 }
                 break;
             }
         } while (again);
     }
-    if (p->current != 0) {
+    if (p->queued != 0) {
         p->status = 1;
     }
 }
@@ -452,31 +432,31 @@ void FileLoader_FreeCancelled(void *arg0) {
     s32 DVDGetCommandBlockStatus(void *);
     s32 DVDClose(void *);
     M2C_UNK Thread_Yield();
-    Pool_80042FC8 *p = arg0;
-    Node_80042FC8 *n;
+    FileLoader *p = arg0;
+    FileRequest *n;
     u32 count;
 
     if (p->running == 0) return;
     count = 0;
-    while ((n = p->active) != 0) {
+    while ((n = p->cancelled) != 0) {
         switch (n->state) {
         case 0:
-            if (DVDCancelAsync(n->file, 0) != 0) {
+            if (DVDCancelAsync(&n->file, 0) != 0) {
                 n->state = 1;
             }
             break;
         case 1:
-            if (DVDGetCommandBlockStatus(n->file) == 1) {
+            if (DVDGetCommandBlockStatus(&n->file) == 1) {
                 Thread_Yield();
             } else {
-                DVDClose(n->file);
+                DVDClose(&n->file);
                 n->state = 2;
             }
             break;
         case 2:
-            Free_80042FC8(n);
-            Unlink_80042FC8(p, n);
-            Push_80042FC8(p, n);
+            FileRequest_FreeBuffer(n);
+            FileLoader_Unlink(p, n);
+            FileLoader_PushFree(p, n);
             break;
         }
         if (++count > 1000000) break;
@@ -489,27 +469,27 @@ void FileLoader_FreeCancelled(void *arg0) {
 s32 FileLoader_Start(void *arg0) {
     extern void FileLoader_Release(s32, s32);
     extern s32 Project_Load(s32, char *);
-    extern u8 lbl_80155DD0[];
-    u8 *p = arg0;
-    if (p[0x19] != 0) {
-        while (*(u8 **)(p + 0xC) != 0) {
-            FileLoader_Release((s32)p, *(s32 *)(*(u8 **)(p + 0xC) + 0x50));
+    extern char gProjectFileName[];
+    FileLoader *p = arg0;
+    if (p->running != 0) {
+        while (p->queued != 0) {
+            FileLoader_Release((s32)p, p->queued->id);
         }
-        while (*(u8 **)(p + 0x8) != 0) {
-            FileLoader_Release((s32)p, *(s32 *)(*(u8 **)(p + 0x8) + 0x50));
+        while (p->done != 0) {
+            FileLoader_Release((s32)p, p->done->id);
         }
-        p[0x19] = 0;
+        p->running = 0;
     }
-    if (Project_Load(1, (char *)lbl_80155DD0) == 0) {
+    if (Project_Load(1, gProjectFileName) == 0) {
         return 0;
     }
-    p[0x19] = 1;
+    p->running = 1;
     return 1;
 }
 #pragma dont_inline reset
 
 s32 FileLoader_IsBusy(FileLoader *arg0) {
-    return arg0->current != 0;
+    return arg0->queued != 0;
 }
 
 s32 FileLoader_Request(void *arg0_, s32 file) {
@@ -521,92 +501,6 @@ s32 FileLoader_Request(void *arg0_, s32 file) {
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma function_align 4
-/* One file request: read from the disc archive into a buffer, shared by id. */
-typedef struct Flags_800432A4 { u8 ownsBuffer : 1; u8 rest : 7; } Flags_800432A4;
-typedef struct Request_800432A4 {
-    struct Request_800432A4 *prev;
-    struct Request_800432A4 *next;
-    ProjectEntry *entry;
-    u8 file[0x48 - 0xC];
-    s16 state;
-    Flags_800432A4 flags;
-    u8 pad4B;
-    s32 heap;
-    u32 id;
-    char *path;
-    void *buffer;
-    u32 bufferSize;
-    s32 refs;
-    s32 align;
-    u32 bytesDone;
-    s32 offset;
-    s32 length;
-} Request_800432A4;
-typedef struct Loader_800432A4 {
-    void *vtbl;
-    Request_800432A4 *pool;
-    Request_800432A4 *done;
-    Request_800432A4 *queued;
-    Request_800432A4 *free;
-    Request_800432A4 *cancelled;
-    u8 pad18;
-    u8 running;
-} Loader_800432A4;
-static inline void Unlink_800432A4(Loader_800432A4 *p, Request_800432A4 *n) {
-    if (p->done == n) p->done = n->next;
-    if (p->queued == n) p->queued = n->next;
-    if (p->free == n) p->free = n->next;
-    if (p->cancelled == n) p->cancelled = n->next;
-    if (n->next != 0) n->next->prev = n->prev;
-    if (n->prev != 0) n->prev->next = n->next;
-    n->next = 0;
-    n->prev = 0;
-}
-static inline Request_800432A4 *Find_800432A4(Loader_800432A4 *p, u32 id) {
-    Request_800432A4 *n;
-    for (n = p->done; n != 0; n = n->next) {
-        if (n->id == id) return n;
-    }
-    for (n = p->queued; n != 0; n = n->next) {
-        if (n->id == id) return n;
-    }
-    return 0;
-}
-/* Takes an empty request from the free list. */
-static inline Request_800432A4 *Take_800432A4(Loader_800432A4 *p) {
-    Request_800432A4 *n = p->free;
-    if (n != 0) {
-        Unlink_800432A4(p, n);
-        memset(n, 0, sizeof(Request_800432A4));
-        Unlink_800432A4(p, n);
-        return n;
-    }
-    return 0;
-}
-static inline void Queue_800432A4(Loader_800432A4 *p, Request_800432A4 *n) {
-    Request_800432A4 *last;
-    Unlink_800432A4(p, n);
-    last = p->queued;
-    if (last != 0) {
-        while (last->next != 0) {
-            last = last->next;
-        }
-        last->next = n;
-        n->prev = last;
-    } else {
-        p->queued = n;
-    }
-}
-static inline void Release_800432A4(Loader_800432A4 *p, Request_800432A4 *n) {
-    Unlink_800432A4(p, n);
-    if (p->free != 0) {
-        n->next = p->free;
-        p->free->prev = n;
-        p->free = n;
-    } else {
-        p->free = n;
-    }
-}
 /* Asks for a file by id; the buffer comes from one of the two heaps and is freed with the request. */
 s32 FileLoader_RequestOnHeap(s32 arg0, s32 id, s32 heap) {
     extern u8 gMem1Heap[];
@@ -615,13 +509,13 @@ s32 FileLoader_RequestOnHeap(s32 arg0, s32 id, s32 heap) {
     char *Project_GetPath(void);
     s32 Project_FindSector(u32, s32);
     void DCFlushRange(void *, u32);
-    Loader_800432A4 *p = (Loader_800432A4 *)arg0;
-    Request_800432A4 *n;
+    FileLoader *p = (FileLoader *)arg0;
+    FileRequest *n;
     ProjectEntry *entry;
     u32 size;
 
     if (p->running == 0) return 0;
-    n = Find_800432A4(p, id);
+    n = FileLoader_Find(p, id);
     if (n != 0) {
         n->refs++;
         return 1;
@@ -629,7 +523,7 @@ s32 FileLoader_RequestOnHeap(s32 arg0, s32 id, s32 heap) {
     entry = Project_GetEntry(id);
     if (entry == 0) return 0;
     Project_IsPacked();
-    n = Take_800432A4(p);
+    n = FileLoader_TakeFree(p);
     if (n == 0) return 0;
     n->refs = 1;
     n->entry = entry;
@@ -648,10 +542,10 @@ s32 FileLoader_RequestOnHeap(s32 arg0, s32 id, s32 heap) {
         n->heap = heap;
     }
     if (n->buffer == 0) {
-        Release_800432A4(p, n);
+        FileLoader_PushFree(p, n);
         return 0;
     }
-    n->flags.ownsBuffer = 1;
+    n->ownsBuffer = 1;
     memset(n->buffer, 0, size);
     DCFlushRange(n->buffer, size);
     n->bufferSize = size;
@@ -662,7 +556,7 @@ s32 FileLoader_RequestOnHeap(s32 arg0, s32 id, s32 heap) {
     } else {
         n->offset = 0;
     }
-    Queue_800432A4(p, n);
+    FileLoader_AppendQueued(p, n);
     return 1;
 }
 #pragma pop
@@ -670,82 +564,6 @@ s32 FileLoader_RequestOnHeap(s32 arg0, s32 id, s32 heap) {
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma function_align 4
-/* One file request: read from the disc archive into a buffer, shared by id. */
-typedef struct Flags_80043718 { u8 ownsBuffer : 1; u8 rest : 7; } Flags_80043718;
-typedef struct Request_80043718 {
-    struct Request_80043718 *prev;
-    struct Request_80043718 *next;
-    ProjectEntry *entry;
-    u8 file[0x48 - 0xC];
-    s16 state;
-    Flags_80043718 flags;
-    u8 pad4B;
-    s32 heap;
-    u32 id;
-    char *path;
-    void *buffer;
-    u32 bufferSize;
-    s32 refs;
-    s32 align;
-    u32 bytesDone;
-    s32 offset;
-    s32 length;
-} Request_80043718;
-typedef struct Loader_80043718 {
-    void *vtbl;
-    Request_80043718 *pool;
-    Request_80043718 *done;
-    Request_80043718 *queued;
-    Request_80043718 *free;
-    Request_80043718 *cancelled;
-    u8 pad18;
-    u8 running;
-} Loader_80043718;
-static inline void Unlink_80043718(Loader_80043718 *p, Request_80043718 *n) {
-    if (p->done == n) p->done = n->next;
-    if (p->queued == n) p->queued = n->next;
-    if (p->free == n) p->free = n->next;
-    if (p->cancelled == n) p->cancelled = n->next;
-    if (n->next != 0) n->next->prev = n->prev;
-    if (n->prev != 0) n->prev->next = n->next;
-    n->next = 0;
-    n->prev = 0;
-}
-static inline Request_80043718 *Find_80043718(Loader_80043718 *p, u32 id) {
-    Request_80043718 *n;
-    for (n = p->done; n != 0; n = n->next) {
-        if (n->id == id) return n;
-    }
-    for (n = p->queued; n != 0; n = n->next) {
-        if (n->id == id) return n;
-    }
-    return 0;
-}
-/* Takes an empty request from the free list. */
-static inline Request_80043718 *Take_80043718(Loader_80043718 *p) {
-    Request_80043718 *n = p->free;
-    if (n != 0) {
-        Unlink_80043718(p, n);
-        memset(n, 0, sizeof(Request_80043718));
-        Unlink_80043718(p, n);
-        return n;
-    }
-    return 0;
-}
-static inline void Queue_80043718(Loader_80043718 *p, Request_80043718 *n) {
-    Request_80043718 *last;
-    Unlink_80043718(p, n);
-    last = p->queued;
-    if (last != 0) {
-        while (last->next != 0) {
-            last = last->next;
-        }
-        last->next = n;
-        n->prev = last;
-    } else {
-        p->queued = n;
-    }
-}
 /* Asks for a file by id, to be read into the caller's buffer. */
 s32 FileLoader_RequestInto(void *arg0, s32 id, void *buffer, void *size_) {
     u32 size = (u32)size_;
@@ -754,13 +572,13 @@ s32 FileLoader_RequestInto(void *arg0, s32 id, void *buffer, void *size_) {
     char *Project_GetPath(void);
     s32 Project_FindSector(u32, s32);
     void DCFlushRange(void *, u32);
-    Loader_80043718 *p = (Loader_80043718 *)arg0;
-    Request_80043718 *n;
+    FileLoader *p = (FileLoader *)arg0;
+    FileRequest *n;
     ProjectEntry *entry;
 
     if (p->running == 0) return 0;
     if (buffer == 0 || size == 0) return 0;
-    n = Find_80043718(p, id);
+    n = FileLoader_Find(p, id);
     if (n != 0) {
         if (n->buffer != buffer) return 0;
         n->refs++;
@@ -770,7 +588,7 @@ s32 FileLoader_RequestInto(void *arg0, s32 id, void *buffer, void *size_) {
     if (entry == 0) return 0;
     Project_IsPacked();
     if (size < entry->size) return 0;
-    n = Take_80043718(p);
+    n = FileLoader_TakeFree(p);
     n->refs = 1;
     n->entry = entry;
     n->id = id;
@@ -790,7 +608,7 @@ s32 FileLoader_RequestInto(void *arg0, s32 id, void *buffer, void *size_) {
     } else {
         n->offset = 0;
     }
-    Queue_80043718(p, n);
+    FileLoader_AppendQueued(p, n);
     return 1;
 }
 #pragma pop
@@ -798,103 +616,17 @@ s32 FileLoader_RequestInto(void *arg0, s32 id, void *buffer, void *size_) {
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma function_align 4
-/* One file request: read from the disc archive into a buffer, shared by id. */
-typedef struct Flags_80043AA4 { u8 ownsBuffer : 1; u8 rest : 7; } Flags_80043AA4;
-
-typedef struct Request_80043AA4 {
-    struct Request_80043AA4 *prev;
-    struct Request_80043AA4 *next;
-    ProjectEntry *entry;
-    u8 file[0x48 - 0xC];
-    s16 state;
-    Flags_80043AA4 flags;
-    u8 pad4B;
-    s32 heap;
-    u32 id;
-    char *path;
-    void *buffer;
-    u32 bufferSize;
-    s32 refs;
-    s32 align;
-    u32 bytesDone;
-    s32 offset;
-    s32 length;
-} Request_80043AA4;
-typedef struct Loader_80043AA4 {
-    void *vtbl;
-    Request_80043AA4 *pool;
-    Request_80043AA4 *done;
-    Request_80043AA4 *queued;
-    Request_80043AA4 *free;
-    Request_80043AA4 *cancelled;
-    u8 pad18;
-    u8 running;
-} Loader_80043AA4;
-static inline void Unlink_80043AA4(Loader_80043AA4 *p, Request_80043AA4 *n) {
-    if (p->done == n) p->done = n->next;
-    if (p->queued == n) p->queued = n->next;
-    if (p->free == n) p->free = n->next;
-    if (p->cancelled == n) p->cancelled = n->next;
-    if (n->next != 0) n->next->prev = n->prev;
-    if (n->prev != 0) n->prev->next = n->next;
-    n->next = 0;
-    n->prev = 0;
-}
-static inline Request_80043AA4 *Find_80043AA4(Loader_80043AA4 *p, u32 id) {
-    Request_80043AA4 *n;
-    for (n = p->done; n != 0; n = n->next) {
-        if (n->id == id) return n;
-    }
-    for (n = p->queued; n != 0; n = n->next) {
-        if (n->id == id) return n;
-    }
-    return 0;
-}
-static inline void Cancel_80043AA4(Loader_80043AA4 *p, Request_80043AA4 *n) {
-    Request_80043AA4 *last;
-    Unlink_80043AA4(p, n);
-    last = p->cancelled;
-    if (last != 0) {
-        while (last->next != 0) {
-            last = last->next;
-        }
-        last->next = n;
-        n->prev = last;
-    } else {
-        p->cancelled = n;
-    }
-}
-static inline void Release_80043AA4(Loader_80043AA4 *p, Request_80043AA4 *n) {
-    Unlink_80043AA4(p, n);
-    if (p->free != 0) {
-        n->next = p->free;
-        p->free->prev = n;
-        p->free = n;
-    } else {
-        p->free = n;
-    }
-}
-static inline void FreeBuffer_80043AA4(Request_80043AA4 *n) {
-    if (n->flags.ownsBuffer) {
-        if (n->buffer != 0) {
-            Memory_Free((void *)n->buffer);
-            n->buffer = 0;
-        }
-        n->flags.ownsBuffer = 0;
-    }
-    n->buffer = 0;
-}
 /* Drops one use of a file; with no uses left it frees the request, or cancels it if it is still being read. */
 void FileLoader_Release(s32 arg0, s32 file) {
     s32 DVDClose(void *);
     void FileLoader_FreeCancelled(void *);
     void TexSet_InvalidateBuffer(void *, void *, u32);
-    Loader_80043AA4 *p = (Loader_80043AA4 *)arg0;
+    FileLoader *p = (FileLoader *)arg0;
     u32 id = file;
-    Request_80043AA4 *n;
+    FileRequest *n;
 
     Gfx_WaitRetraceIfBusy();
-    n = Find_80043AA4(p, id);
+    n = FileLoader_Find(p, id);
     if (n != 0) {
         if (n->refs > 1) {
             n->refs--;
@@ -902,14 +634,14 @@ void FileLoader_Release(s32 arg0, s32 file) {
             n->refs = 0;
             TexSet_InvalidateBuffer(Gfx_GetTextures(Engine_GetGraphics()), n->buffer, n->bufferSize);
             if (p->queued == n) {
-                Unlink_80043AA4(p, n);
-                Cancel_80043AA4(p, n);
+                FileLoader_Unlink(p, n);
+                FileLoader_AppendCancelled(p, n);
                 n->state = 0;
             } else {
-                DVDClose(n->file);
-                FreeBuffer_80043AA4(n);
-                Unlink_80043AA4(p, n);
-                Release_80043AA4(p, n);
+                DVDClose(&n->file);
+                FileRequest_FreeBuffer(n);
+                FileLoader_Unlink(p, n);
+                FileLoader_PushFree(p, n);
             }
         }
     }
@@ -918,12 +650,12 @@ void FileLoader_Release(s32 arg0, s32 file) {
 #pragma pop
 
 s32 FileLoader_IsLoaded(void *arg0, s32 file) {
-    u8 *node = *(u8 **)((u8 *)arg0 + 8);
+    FileRequest *node = ((FileLoader *)arg0)->done;
     while (node != 0) {
-        if (*(u32 *)(node + 0x50) == file) {
+        if (node->id == file) {
             return 1;
         }
-        node = *(u8 **)(node + 4);
+        node = node->next;
     }
     return 0;
 }
@@ -954,18 +686,18 @@ s32 FileLoader_RequestList(s32 arg0, s32 *arg1) {
 }
 
 s32 FileLoader_AreLoaded(void *arg0, s32 *arg1) {
-    s32 node;
+    FileRequest *node;
     s32 id;
     s32 result = 1;
     s32 found;
     while ((id = *arg1) != 0) {
-        node = *(s32 *)((u8 *)arg0 + 8);
+        node = ((FileLoader *)arg0)->done;
         while (node != 0) {
-            if (*(u32 *)(node + 0x50) == (u32)id) {
+            if (node->id == (u32)id) {
                 found = 1;
                 goto checked;
             }
-            node = *(s32 *)(node + 4);
+            node = node->next;
         }
         found = 0;
 checked:
@@ -987,12 +719,12 @@ void FileLoader_ReleaseList(s32 arg0, s32 *arg1) {
 #pragma dont_inline reset
 
 s32 FileLoader_GetBuffer(void *arg0, u32 file) {
-    u8 *node = *(u8 **)((u8 *)arg0 + 8);
+    FileRequest *node = ((FileLoader *)arg0)->done;
     while (node != 0) {
-        if (*(u32 *)(node + 0x50) == file) {
-            return *(s32 *)(node + 0x58);
+        if (node->id == file) {
+            return (s32)node->buffer;
         }
-        node = *(u8 **)(node + 4);
+        node = node->next;
     }
     return 0;
 }
@@ -1017,7 +749,6 @@ void Gfx_OnBreakPoint(void) {
 }
 
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -1026,18 +757,10 @@ void Gfx_OnBreakPoint(void) {
 #pragma scheduling reset
 
 
-#define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
-#define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
-#define ABS_466D8(a) ((a) >= 0 ? (a) : -(a))
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
-#define GFX_MAX(a, b) ((a) > (b) ? (a) : (b))
-#define GFX_MIN(a, b) ((a) > (b) ? (b) : (a))
-#define GFX_ABS(a) ((a) >= 0 ? (a) : -(a))
 
 #pragma scheduling 603
 #pragma scheduling 750
@@ -1047,12 +770,10 @@ void Gfx_OnBreakPoint(void) {
 
 #pragma push
 #pragma fp_contract off
-#define GX_FIFO_F32 (*(volatile f32 *)0xCC008000)
 
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
-#define GX_FIFO_F32_8004A0B0 (*(volatile f32 *)0xCC008000)
 
 #pragma pop
 
@@ -1060,13 +781,9 @@ void Gfx_OnBreakPoint(void) {
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
-#define GX_FIFO_F32_8004ABA4 (*(volatile f32 *)0xCC008000)
 
 #pragma pop
 
-#define MAX_4C3E0(a, b) ((a) > (b) ? (a) : (b))
-#define MIN_4C3E0(a, b) ((a) > (b) ? (b) : (a))
-#define ABS_4C3E0(a) ((a) >= 0 ? (a) : -(a))
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -1077,7 +794,6 @@ void Gfx_OnBreakPoint(void) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*gHomeMenuStates[])();
 
 #pragma opt_propagation off
 
@@ -1103,9 +819,6 @@ extern "C" {  extern u8 gMem1Heap[]; }
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
 #pragma cplusplus reset
-
-#define GX_FIFO_S16_8004DD84 (*(volatile s16 *)0xCC008000)
-/* Draws the "HOME button not available" icon with the given opacity and puts the renderer state back. */
 
 #pragma opt_propagation off
 #pragma opt_propagation reset
@@ -1138,47 +851,36 @@ extern "C" {  extern u8 gMem1Heap[]; }
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-/* End request setup. */
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156008)(s32);
 extern "C" void DCFlushRange(void *, u32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156014)(s32);
-u8 lbl_80155DD0[16] = { 47, 80, 82, 79, 74, 69, 67, 84, 46, 66, 73, 78, 0, 0, 0, 0 };
-void *lbl_80155DE0[4] = { 0, 0, (void *)FileLoader_Destroy, 0 };
+char gProjectFileName[16] = "/PROJECT.BIN";
+void *gFileLoaderVtable[4] = { 0, 0, (void *)FileLoader_Destroy, 0 };
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156050)(s32);
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_8015605C)(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156068)(s32);
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156074)(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156080)(s32);
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_8015608C)(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156098)(s32);
-extern "C" void (PtmfHolder::*lbl_801560A4)(s32);
 #pragma cplusplus reset
 
 #pragma scheduling on
@@ -1201,11 +903,6 @@ extern "C" void (PtmfHolder::*lbl_801560A4)(s32);
 #pragma push
 #pragma dont_inline off
 #pragma cplusplus on
-extern "C" {
-
-#define WIDE_8004D994(screen) (*(s32 *)((u8 *)(screen) + 0xAC))
-
-}
 #pragma cplusplus reset
 #pragma pop
 

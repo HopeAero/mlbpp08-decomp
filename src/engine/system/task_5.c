@@ -3,52 +3,41 @@
 #include "engine/memory.h"
 #include "engine/gfx/texture_scroll.h"
 #include "engine/model/loading_sign.h"
+#include "engine/system/task.h"
+#include "engine/system/types.h"
 extern s32 gTaskCount;
-extern u8 lbl_8020FC74[12];
-#pragma cplusplus on
-class TaskDeletable {
-public:
-    virtual ~TaskDeletable();
-};
-#pragma cplusplus reset
-extern s8 lbl_8031B008;
+extern void *gTaskNodeVtable[3];
+extern s8 gTaskMessageHandled;
 void Task_Kill(void *);
-#pragma cplusplus on
-class Obj80062470 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual s32 vf10();
-};
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class Obj8006270C {
-public:
-    virtual void vf08();
-    virtual void vf0C(void *, void *);
-};
-#pragma cplusplus reset
-
-
-/* object tagged 'Task' (0x5461736B) at 0x24 */
+/* Something that runs in every frame. They form a tree, and each message goes from a task to its children. */
+#define TASK_TAG 0x5461736B /* 'Task' */
 typedef struct Task {
-    /* 0x00 */ void *vtbl;
+    /* 0x00 */ void **vtbl;
     /* 0x04 */ u8 autoDelete : 1;
     /* 0x04 */ u8 unk4_7F : 7;
     /* 0x05 */ u8 pad5[7];
     /* 0x0C */ s32 unkC;
     /* 0x10 */ u8 pad10[4];
-    /* 0x14 */ s32 parent;
-    /* 0x18 */ s32 next;
-    /* 0x1C */ s32 prevSibling;
-    /* 0x20 */ s32 child;
-    /* 0x24 */ s32 tag;
+    /* 0x14 */ struct Task *parent;
+    /* 0x18 */ struct Task *next;
+    /* 0x1C */ struct Task *prevSibling;
+    /* 0x20 */ struct Task *child;
+    /* 0x24 */ s32 tag;          /* TASK_TAG; 0 once it is deleted */
     /* 0x28 */ u8 pad28[2];
-    /* 0x2A */ s16 unk2A;
+    /* 0x2A */ u16 flags;        /* 1: it has this message already */
     /* 0x2C */ s32 pauseCount;
-    /* 0x30 */ s32 unk30;
+    /* 0x30 */ struct Task *listener; /* told when this one is killed, in the place of parent */
 } Task;
+
+#pragma cplusplus on
+/* its methods */
+class TaskObject {
+public:
+    virtual ~TaskObject();
+    virtual void queryType(void *, void *);
+    virtual s32 onMessage(void *);  /* 1 go on, 2 kill the task, 3 do not tell its children */
+};
+#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -99,7 +88,7 @@ s32 Task_QueryType(s32 arg0, void *arg1, s32 *arg2) {
 }
 
 void Task_Init(Task *arg0) {
-    extern u8 lbl_8020FC60[20];
+    extern void *gTaskVtable[5];
     extern s32 gTaskCount;
 
     arg0->parent = 0;
@@ -107,14 +96,14 @@ void Task_Init(Task *arg0) {
     arg0->prevSibling = 0;
     arg0->child = 0;
     arg0->autoDelete = 0;
-    arg0->vtbl = lbl_8020FC60;
+    arg0->vtbl = gTaskVtable;
     gTaskCount++;
     arg0->autoDelete = 1;
     arg0->unkC = 0x10000000;
-    arg0->tag = 0x5461736B;
+    arg0->tag = TASK_TAG;
     arg0->pauseCount = 0;
-    arg0->unk2A = 0;
-    arg0->unk30 = 0;
+    arg0->flags = 0;
+    arg0->listener = 0;
 }
 
 #pragma cplusplus on
@@ -122,16 +111,16 @@ extern "C" void *Task_Destroy(void *arg0, s32 arg1) {
     Task *next;
     Task *node;
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0x24) = 0;
+        ((Task *)arg0)->tag = 0;
         gTaskCount--;
         if (arg0 != NULL) {
-            node = (Task *)M2C_FIELD(arg0, void **, 0x20);
-            M2C_FIELD(arg0, void **, 0) = lbl_8020FC74;
+            node = ((Task *)arg0)->child;
+            ((Task *)arg0)->vtbl = gTaskNodeVtable;
             while (node != NULL) {
-                next = (Task *)node->next;
+                next = node->next;
                 if (node->autoDelete) {
                     if (node != NULL) {
-                        delete (TaskDeletable *)node;
+                        delete (TaskObject *)node;
                     }
                 }
                 node = next;
@@ -144,66 +133,49 @@ extern "C" void *Task_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern u8 gTaskStartMessage[12];
+extern TaskNotice gTaskStartMessage;
 #pragma cplusplus on
-class Obj80062254 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual s32 vf10(void *);
-};
 extern "C" void *Task_Start(void *arg0, void *arg1, s32 arg2) {
     s32 valid;
     if (arg1 != 0) Node_InsertAt_80018A04(arg0, arg1, arg2);
-    if (((Obj80062254 *)arg0)->vf10(gTaskStartMessage) == 2) {
+    if (((TaskObject *)arg0)->onMessage(&gTaskStartMessage) == 2) {
         Task_Kill((void *)arg0);
         return NULL;
     }
     if (arg0 == 0) valid = 0;
-    else valid = 0x5461736B == M2C_FIELD(arg0, s32 *, 0x24);
+    else valid = TASK_TAG == ((Task *)arg0)->tag;
     if (valid != 0) return arg0;
     return NULL;
 }
 #pragma cplusplus reset
 #pragma function_align 4
 #pragma use_lmw_stmw on
-typedef struct Task800622F8 {
-    /* 0x00 */ u8 pad0[0x18];
-    /* 0x18 */ struct Task800622F8 *next;
-    /* 0x1C */ u8 pad1C[4];
-    /* 0x20 */ struct Task800622F8 *child;
-    /* 0x24 */ s32 tag;
-    /* 0x28 */ u8 pad28[2];
-    /* 0x2A */ u16 flags;
-    /* 0x2C */ s32 pauseCount;
-} Task800622F8;
-typedef struct { s32 unk0; s32 type; } Msg800622F8;
-static inline s32 isTask800622F8(Task800622F8 *t) {
+static inline s32 Task_IsValid(Task *t) {
     if (t == NULL) {
         return 0;
     }
-    return t->tag == 0x5461736B;
+    return t->tag == TASK_TAG;
 }
 /* Hands a message to a task and then to its children; message type 2 skips paused tasks. */
 u8 Task_SendMessage(void *arg0, void *arg1) {
     extern s32 gTaskCaller;
     extern s32 gCurrentTask;
-    s32 Task_HandleMessage(struct Obj80062470 *, void *);
-    Task800622F8 *task = (Task800622F8 *)arg0;
-    Task800622F8 *c;
-    Task800622F8 *next;
+    s32 Task_HandleMessage(void *, void *);
+    Task *task = (Task *)arg0;
+    Task *c;
+    Task *next;
     s32 prev0;
     s32 prev1;
 
-    if (!isTask800622F8(task)) {
+    if (!Task_IsValid(task)) {
         return 0;
     }
     prev0 = gCurrentTask;
     prev1 = gTaskCaller;
     gCurrentTask = (s32)arg0;
     gTaskCaller = prev0;
-    lbl_8031B008 = 0;
-    if ((task->pauseCount == 0 || ((Msg800622F8 *)arg1)->type != 2) && Task_HandleMessage((struct Obj80062470 *)arg0, arg1) != 0) {
+    gTaskMessageHandled = 0;
+    if ((task->pauseCount == 0 || ((TaskNotice *)arg1)->type != 2) && Task_HandleMessage(arg0, arg1) != 0) {
         for (c = task->child; c != NULL; c = c->next) {
             c->flags &= ~1;
         }
@@ -211,8 +183,8 @@ u8 Task_SendMessage(void *arg0, void *arg1) {
         c = task->child;
         if (c != NULL) {
             do {
-                if (!isTask800622F8(c)) {
-                    if (isTask800622F8(task)) {
+                if (!Task_IsValid(c)) {
+                    if (Task_IsValid(task)) {
                         goto restart;
                     }
                     break;
@@ -228,90 +200,71 @@ u8 Task_SendMessage(void *arg0, void *arg1) {
     }
     gCurrentTask = prev0;
     gTaskCaller = prev1;
-    return lbl_8031B008;
+    return gTaskMessageHandled;
 }
 #pragma use_lmw_stmw reset
 #pragma function_align reset
 
 u8 Task_SendMessage(void *, void *);
-extern u8 gTaskUpdateMessage[12];
+extern TaskNotice gTaskUpdateMessage;
 void Task_Update(void *arg0) {
-    Task_SendMessage(arg0, gTaskUpdateMessage);
+    Task_SendMessage(arg0, &gTaskUpdateMessage);
 }
 
 #pragma cplusplus on
 /* Runs the task (virtual 0x10); state 2 kills it, 3 stops the message from reaching its children. */
-extern "C" s32 Task_HandleMessage(Obj80062470 *arg0, void *arg1) {
+extern "C" s32 Task_HandleMessage(void *arg0, void *arg1) {
     s32 result = 1;
-    s32 state = arg0->vf10();
+    s32 state = ((TaskObject *)arg0)->onMessage(arg1);
     switch (state) {
     case 0: break;
     case 1:
-        lbl_8031B008 = 1;
+        gTaskMessageHandled = 1;
         break;
     case 3:
-        lbl_8031B008 = 1;
+        gTaskMessageHandled = 1;
         result = 0;
         break;
     case 2:
         Task_Kill(arg0);
-        lbl_8031B008 = 1;
+        gTaskMessageHandled = 1;
         result = 0;
         break;
     default:
-        lbl_8031B008 = 1;
+        gTaskMessageHandled = 1;
         break;
     }
-    if (!(*(s32 *)((u8 *)arg1 + 8) & 1)) result = 0;
+    if (!(((TaskNotice *)arg1)->toChildren & 1)) result = 0;
     return result;
 }
 #pragma cplusplus reset
 #pragma function_align 4
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-class Obj80062534 {
-public:
-    virtual ~Obj80062534();
-    virtual void vf0C();
-    virtual void vf10(void *);
-};
-struct Task80062534 {
-    Obj80062534 base;
-    u8 autoDelete : 1;
-    u8 unk4_7F : 7;
-    u8 pad5[0xF];
-    Task80062534 *parent;
-    Task80062534 *next;
-    Task80062534 *prevSibling;
-    Task80062534 *child;
-    s32 tag;
-    u8 pad28[8];
-    Task80062534 *unk30;
-};
-static inline s32 first80062534(Task80062534 *t) {
-    return t != 0 ? t->tag == 0x5461736B : 0;
+static inline s32 Task_IsThere(Task *t) {
+    return t != 0 ? t->tag == TASK_TAG : 0;
 }
-static inline s32 isTask80062534(Task80062534 *t) {
-    return t == 0 ? 0 : t->tag == 0x5461736B;
+static inline s32 Task_IsAlive(Task *t) {
+    return t == 0 ? 0 : t->tag == TASK_TAG;
 }
 /* Kills the children first (last one first), sends a message to the task linked at 0x14 or 0x30, then deletes the task if it owns itself. */
 extern "C" void Task_Kill(void *arg0) {
     extern s32 gTaskCaller;
     extern s32 gCurrentTask;
-    extern u8 gTaskKillMessage[];
-    extern u8 gTaskKilledMessage[];
+    extern TaskNotice gTaskKillMessage;
+    extern TaskNotice gTaskKilledMessage;
     s32 prev0;
     s32 prev1;
-    Task80062534 *t = (Task80062534 *)arg0;
-    Task80062534 *c;
-    Task80062534 *prev;
-    Task80062534 *p;
+    Task *t = (Task *)arg0;
+    Task *c;
+    Task *prev;
+    Task *p;
 
     if (t == NULL) {
         return;
     }
 restart:
-    if (!first80062534(t)) {
+    if (!Task_IsThere(t)) {
         return;
     }
     prev0 = gCurrentTask;
@@ -319,12 +272,12 @@ restart:
     gCurrentTask = (s32)t;
     gTaskCaller = prev0;
     c = t->child;
-    if (isTask80062534(c)) {
+    if (Task_IsAlive(c)) {
         while (c->next != NULL) {
             c = c->next;
         }
         do {
-            if (!isTask80062534(c)) {
+            if (!Task_IsAlive(c)) {
                 goto restart;
             }
             prev = c->prevSibling;
@@ -332,22 +285,22 @@ restart:
             c = prev;
         } while (c != NULL);
     }
-    t->base.vf10(gTaskKillMessage);
+    ((TaskObject *)t)->onMessage(&gTaskKillMessage);
     p = 0;
     if (t->parent != NULL) {
         p = t->parent;
     }
-    if (t->unk30 != NULL) {
-        p = t->unk30;
+    if (t->listener != NULL) {
+        p = t->listener;
     }
     if (p != NULL) {
-        if (isTask80062534(p)) {
-            Task_SendMessage(p, gTaskKilledMessage);
+        if (Task_IsAlive(p)) {
+            Task_SendMessage(p, &gTaskKilledMessage);
         }
     }
     Node_Detach_80010AEC(t);
     if (t->autoDelete) {
-        delete &t->base;
+        delete (TaskObject *)t;
     }
     gCurrentTask = prev0;
     gTaskCaller = prev1;
@@ -358,26 +311,26 @@ restart:
 
 /* Paused tasks do not run on Task_Update; calls nest with Task_Resume. */
 void Task_Pause(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x2C) = (s32) (M2C_FIELD(arg0, s32 *, 0x2C) + 1);
+    ((Task *)arg0)->pauseCount = (s32) (((Task *)arg0)->pauseCount + 1);
 }
 
 void Task_Resume(void *arg0) {
     s32 temp_r4;
 
-    temp_r4 = M2C_FIELD(arg0, s32 *, 0x2C);
+    temp_r4 = ((Task *)arg0)->pauseCount;
     if (temp_r4 > 0) {
-        M2C_FIELD(arg0, s32 *, 0x2C) = (s32) (temp_r4 - 1);
+        ((Task *)arg0)->pauseCount = (s32) (temp_r4 - 1);
     }
 }
 
 extern s32 gTaskTypeTag;
 #pragma cplusplus on
-extern "C" s32 Task_OnMessage(Obj8006270C *arg0, void *arg1) {
+extern "C" s32 Task_OnMessage(void *arg0, void *arg1) {
     s32 sp8;
-    if (M2C_FIELD(arg1, s32 *, 4) != 7) {
+    if (((TaskNotice *)arg1)->type != 7) {
         return 0;
     }
-    arg0->vf0C(&gTaskTypeTag, &sp8);
+    ((TaskObject *)arg0)->queryType(&gTaskTypeTag, &sp8);
     return 1;
 }
 #pragma cplusplus reset
@@ -387,13 +340,13 @@ extern "C" void *TaskNode_Destroy(void *arg0, s32 arg1) {
     Task *next;
     Task *node;
     if (arg0 != NULL) {
-        node = (Task *)M2C_FIELD(arg0, void **, 0x20);
-        M2C_FIELD(arg0, void **, 0) = lbl_8020FC74;
+        node = ((Task *)arg0)->child;
+        ((Task *)arg0)->vtbl = gTaskNodeVtable;
         while (node != NULL) {
-            next = (Task *)node->next;
+            next = node->next;
             if (node->autoDelete) {
                 if (node != NULL) {
-                    delete (TaskDeletable *)node;
+                    delete (TaskObject *)node;
                 }
             }
             node = next;
@@ -411,4 +364,4 @@ s32 gTaskCount;
 s32 gTaskTypeTag;
 s32 gCurrentTask;
 s32 gTaskCaller;
-s8 lbl_8031B008;
+s8 gTaskMessageHandled;

@@ -13,21 +13,22 @@ extern "C" {
 /* How the vertices of the mesh that is being drawn are described. */
 s32 gModelRenderTexCoordCount;
 s32 gModelRenderVertexFlags;
-s32 lbl_8031AFE0;
-u8 lbl_8031AFE4;
+s32 gModelRenderNormalAttr;
+u8 gModelRenderNormalStride;
 }
 #pragma cplusplus reset
 extern void GXSetArray(s32, void *, u8);
 extern void GXCallDisplayList(void *, u32);
 
 #pragma cplusplus on
-class Obj80061150 {
+/* what draws a model: its methods */
+class ModelRenderMethods {
 public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(u32); virtual void vf2C(u32);
-    virtual void vf30(MaterialData *); virtual void vf34(TextureUse *);
-    virtual void vf38(); virtual void vf3C(void *);
+    virtual void Release(); virtual void QueryType(); virtual void Destroy(); virtual void GetPassCount();
+    virtual void BeginPass(); virtual void EndPass(); virtual void DrawPass(); virtual void DrawModel();
+    virtual void BeginModel(u32); virtual void SetVertexFormat(u32);
+    virtual void SetSurface(MaterialData *); virtual void SetTexture(TextureUse *);
+    virtual void EndModel(); virtual void LoadMatrixList(void *);
 };
 #pragma cplusplus reset
 
@@ -69,16 +70,16 @@ void ModelRender_SetVertexFormat(void *self, u32 flags) {
     if (flags & 0x2000) {
         GXSetVtxDesc(0x19, 3);
         GXSetVtxAttrFmt(0, 0x19, 1, 4, 0);
-        lbl_8031AFE0 = 0x19;
-        lbl_8031AFE4 = 0x24;
+        gModelRenderNormalAttr = 0x19;
+        gModelRenderNormalStride = 0x24;
     } else if (flags & 2) {
         GXSetVtxDesc(0xA, 3);
         GXSetVtxAttrFmt(0, 0xA, 0, 4, 0);
-        lbl_8031AFE0 = 0xA;
-        lbl_8031AFE4 = 0xC;
+        gModelRenderNormalAttr = 0xA;
+        gModelRenderNormalStride = 0xC;
     } else {
-        lbl_8031AFE0 = 0;
-        lbl_8031AFE4 = 0;
+        gModelRenderNormalAttr = 0;
+        gModelRenderNormalStride = 0;
     }
     if (flags & 0x10) {
         GXSetVtxDesc(0xB, 3);
@@ -95,15 +96,15 @@ void ModelRender_SetVertexFormat(void *self, u32 flags) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void ModelRender_DrawMesh(Obj80061150 *arg0, MeshData *mesh) {
+extern "C" void ModelRender_DrawMesh(ModelRenderMethods *arg0, MeshData *mesh) {
     MeshPart *part = mesh->parts;
     s32 n = mesh->partCount;
     s32 texCount = gModelRenderTexCoordCount;
     s32 i;
     for (; n > 0; n--, part++) {
-        arg0->vf3C(gModelRenderModel->matrixLists[part->matrixList]);
+        arg0->LoadMatrixList(gModelRenderModel->matrixLists[part->matrixList]);
         GXSetArray(9, part->positions, 0xC);
-        GXSetArray(lbl_8031AFE0, part->normals, lbl_8031AFE4);
+        GXSetArray(gModelRenderNormalAttr, part->normals, gModelRenderNormalStride);
         GXSetArray(0xB, part->colors, 4);
         for (i = 0; i < texCount; i++) {
             GXSetArray(i + 0xD, part->texCoords, 8);
@@ -117,25 +118,25 @@ extern "C" void ModelRender_DrawMesh(Obj80061150 *arg0, MeshData *mesh) {
 #pragma optimize_for_size on
 #pragma opt_propagation off
 #include "common.h"
-typedef struct { f32 r, g, b, a; } __attribute__((aligned(16))) C80061220;
+typedef struct { f32 r, g, b, a; } __attribute__((aligned(16))) SurfaceColor;
 extern u8 gModelRenderSurfaceLighting;
-extern C80061220 lbl_802B5910;
-extern C80061220 lbl_802B5920[2];
+extern SurfaceColor lbl_802B5910;
+extern SurfaceColor lbl_802B5920[2];
 
-static inline void set80061220(C80061220 *c, f32 r, f32 g, f32 b, f32 a) { c->r = r; c->g = g; c->b = b; c->a = a; }
+static inline void SurfaceColor_Set(SurfaceColor *c, f32 r, f32 g, f32 b, f32 a) { c->r = r; c->g = g; c->b = b; c->a = a; }
 void ModelRender_SetSurface(void *arg0, MaterialData *material) {
     s32 count;
     s32 i;
 
     if (gModelRenderSurfaceLighting != 0) {
-        C80061220 col;
-        set80061220(&col, (1.0f/255.0f) * material->ambient.r, (1.0f/255.0f) * material->ambient.g, (1.0f/255.0f) * material->ambient.b, 1.0f);
+        SurfaceColor col;
+        SurfaceColor_Set(&col, (1.0f/255.0f) * material->ambient.r, (1.0f/255.0f) * material->ambient.g, (1.0f/255.0f) * material->ambient.b, 1.0f);
         Math_MultiplyVec4InPlace((f32 *)&col, &lbl_802B5910);
         Gfx_SetAmbientColor(Engine_GetGraphics(), (f32 *)&col);
         count = 2;
         for (i = 0; i < count; i++) {
-            C80061220 light;
-            set80061220(&light, (1.0f/255.0f) * material->light[0].r, (1.0f/255.0f) * material->light[0].g, (1.0f/255.0f) * material->light[0].b, (1.0f/255.0f) * material->light[0].a);
+            SurfaceColor light;
+            SurfaceColor_Set(&light, (1.0f/255.0f) * material->light[0].r, (1.0f/255.0f) * material->light[0].g, (1.0f/255.0f) * material->light[0].b, (1.0f/255.0f) * material->light[0].a);
             Math_MultiplyVec4InPlace((f32 *)&light, &lbl_802B5920[i]);
             Gfx_SetLightColor(Engine_GetGraphics(), i, (f32 *)&light);
         }
@@ -172,7 +173,7 @@ void ModelRender_EndModel(void) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void ModelRender_DrawModel(Obj80061150 *arg0, const GeometryData *model) {
+extern "C" void ModelRender_DrawModel(ModelRenderMethods *arg0, const GeometryData *model) {
     u32 format = model->vertexFormat;
     MeshGroup *group;
     s32 groups;
@@ -180,8 +181,8 @@ extern "C" void ModelRender_DrawModel(Obj80061150 *arg0, const GeometryData *mod
     TextureUse *lastTexture;
 
     gModelRenderModel = (GeometryData *)model;
-    arg0->vf28(format);
-    arg0->vf2C(format);
+    arg0->BeginModel(format);
+    arg0->SetVertexFormat(format);
     lastMaterial = 0;
     lastTexture = 0;
     group = model->groups;
@@ -191,15 +192,15 @@ extern "C" void ModelRender_DrawModel(Obj80061150 *arg0, const GeometryData *mod
         for (meshes = group->count; meshes > 0; meshes--, mesh++) {
             MaterialData *material = &model->materials[mesh->material];
             if (lastMaterial != material) {
-                arg0->vf30(material);
+                arg0->SetSurface(material);
                 if (format != material->vertexFormat) {
-                    arg0->vf2C(format);
+                    arg0->SetVertexFormat(format);
                     format = material->vertexFormat;
                 }
                 if (material->textureUse >= 0) {
                     TextureUse *texture = &model->textureUses[material->textureUse];
                     if (lastTexture != texture) {
-                        arg0->vf34(texture);
+                        arg0->SetTexture(texture);
                         Gfx_SetTextured(Engine_GetGraphics(), 1);
                         lastTexture = texture;
                     }
@@ -211,7 +212,7 @@ extern "C" void ModelRender_DrawModel(Obj80061150 *arg0, const GeometryData *mod
             ModelRender_DrawMesh(arg0, mesh);
         }
     }
-    arg0->vf38();
+    arg0->EndModel();
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset

@@ -7,11 +7,41 @@
 #include "engine/memory.h"
 #include "game/match/match_task.h"
 
+/* The start of a heap: where its memory is. */
+typedef struct HeapRange { u32 start; s32 size; } HeapRange;
+
+
 extern u32 OSGetArenaHi(void);
 extern u32 OSGetArenaLo(void);
 extern void OSSetArenaLo(u32); /* OSSetArenaLo */
 extern u32 OSAllocFromMEM2ArenaLo(u32, u32); /* allocate from the MEM2 arena: size, align */
-struct Heap8005AE60; extern s32 Heap_Init(struct Heap8005AE60 *, u8 *, u32); /* heap, start, size */
+
+/* The start of a block of a heap. The memory comes after it, at 0x20. The blocks are in the order of the memory. */
+typedef struct HeapBlock {
+    /* 00 */ u32 isFree : 1;
+    u32 isUsed : 1;
+    u32 fromTail : 1;
+    u32 unk0_3 : 1;
+    u32 isEdge : 1;             /* the first and the last one, which are never given */
+    u32 unk0_5 : 1;
+    u32 unk0_6 : 26;
+    /* 04 */ u32 align;
+    /* 08 */ u32 size;          /* without this header */
+    /* 0C */ struct HeapBlock *prevFree;
+    /* 10 */ struct HeapBlock *nextFree;
+    /* 14 */ struct HeapBlock *prev;
+    /* 18 */ struct HeapBlock *next;
+    /* 1C */ u32 unk1C;
+} HeapBlock;
+
+typedef struct Heap {
+    /* 0 */ u32 start;
+    /* 4 */ u32 size;
+    /* 8 */ HeapBlock *head;
+    /* C */ HeapBlock *tail;
+} Heap;
+
+extern s32 Heap_Init(Heap *, u8 *, u32); /* heap, start, size */
 extern u8 __ArenaLo[];
 extern s32 gOSHeap;
 
@@ -31,77 +61,6 @@ static inline s32 GameHeap_Contains(GameHeap *heap, u32 ptr) {
     }
     return 0;
 }
-
-#pragma push
-#pragma cplusplus on
-#pragma opt_optimizecontrolflow off
-
-/* the camera of the renderer (object at least 0x2BC long) */
-
-struct Camera_80055928;
-typedef void (Camera_80055928::*Method_80055928)();
-
-
-struct Camera_80055928 {
-    void *vtable;
-    u8 unk4[8];
-    u32 classId;
-    u8 unk10[0x30];
-    Vec4_80055928 eye;
-    Vec4_80055928 rotation;
-    Vec4_80055928 target;
-    Vec4_80055928 up;
-    s32 mode : 4;
-    u8 autoAspect : 1;
-    u8 unk80_5 : 1;
-    u8 changed : 1;
-    u8 unk80_7 : 1;
-    Method_80055928 update;
-    void (*callback)(void);
-    f32 view[4][4];
-    f32 viewInverse[4][4];
-    f32 matrix114[4][4];
-    Mtx34_80055928 matrix154;
-    f32 matrix184[3][4];
-    Vec4_80055928 viewport;
-    f32 distance;
-    f32 unk1C8;
-    f32 unk1CC;
-    f32 unk1D0;
-    f32 unk1D4;
-    f32 fov;
-    f32 nearPlane;
-    f32 farPlane;
-    u8 unk1E4[0xC];
-    Vec4_80055928 unk1F0;
-    f32 unk200;
-    f32 matrix204[3][4];
-    f32 unk234;
-    u8 unk238[8];
-    Vec4_80055928 unk240;
-    f32 width;
-    f32 height;
-    f32 unk258;
-    f32 unk25C;
-    f32 unk260;
-    f32 unk264;
-    f32 unk268;
-    f32 unk26C;
-    Mtx34_80055928 matrixInverse;
-    u8 unk2A0[0x18];
-    u8 unk2B8;
-};
-
-extern "C" {
-}
-
-static inline s32 Full_80055928(const u8 *r) { s32 full = 1; if (*(s32 *)(r + 0x1E40) != 1 && *(s32 *)(r + 0x1E2C) != 2) full = 0; return full; }
-#define IsFullHeight_80055928() Full_80055928(gGraphics)
-
-/* recomputes the matrices of a camera that changed: view, its inverse and projection */
-
-#pragma cplusplus off
-#pragma pop
 
 #pragma fp_contract off
 
@@ -208,38 +167,14 @@ void Memory_Free(void *arg0) {
         }
     }
 }
-typedef struct Block8005A804 {
-    u32 isFree : 1;
-    u32 isUsed : 1;
-    u32 fromTail : 1;
-    u32 flag3 : 1;
-    u32 flag4 : 1;
-    u32 flag5 : 1;
-    u32 rest : 26;
-    u32 align;
-    u32 size;
-    struct Block8005A804 *prevFree;
-    struct Block8005A804 *nextFree;
-    struct Block8005A804 *prev;
-    struct Block8005A804 *next;
-    u32 unk1C;
-} Block8005A804;
-
-typedef struct Heap8005A804 {
-    u32 start;
-    u32 size;
-    Block8005A804 *head;
-    Block8005A804 *tail;
-} Heap8005A804;
-
-static inline Block8005A804 *init8005A804(Block8005A804 *b, Block8005A804 *prev, Block8005A804 *next, u32 size) {
+static inline HeapBlock *HeapBlock_Init(HeapBlock *b, HeapBlock *prev, HeapBlock *next, u32 size) {
     if (b != NULL) {
         b->isFree = 0;
         b->isUsed = 0;
         b->fromTail = 0;
-        b->flag3 = 0;
-        b->flag4 = 0;
-        b->flag5 = 0;
+        b->unk0_3 = 0;
+        b->isEdge = 0;
+        b->unk0_5 = 0;
         b->prev = prev;
         b->next = next;
         b->align = 0;
@@ -250,26 +185,26 @@ static inline Block8005A804 *init8005A804(Block8005A804 *b, Block8005A804 *prev,
     return b;
 }
 
-static inline void unlink8005A804(Block8005A804 *b) {
+static inline void HeapBlock_Unlink(HeapBlock *b) {
     b->prevFree->nextFree = b->nextFree;
     b->nextFree->prevFree = b->prevFree;
     b->nextFree = NULL;
     b->prevFree = NULL;
 }
 
-static inline void split8005A804(Block8005A804 *b, u32 need) {
+static inline void HeapBlock_Split(HeapBlock *b, u32 need) {
 //D[
     u32 rsize;
-    Block8005A804 *rest;
-    Block8005A804 *next;
-    Block8005A804 *prevFree;
+    HeapBlock *rest;
+    HeapBlock *next;
+    HeapBlock *prevFree;
 //D]
 
     b->size = need;
-    rest = (Block8005A804 *)((u8 *)b + need + 32);
+    rest = (HeapBlock *)((u8 *)b + need + 32);
     next = b->next;
     rsize = (u8 *)next - (u8 *)rest - 32;
-    init8005A804(rest, b, next, rsize);
+    HeapBlock_Init(rest, b, next, rsize);
     rest->isFree = 1;
     b->next->prev = rest;
     b->next = rest;
@@ -284,15 +219,15 @@ static inline void split8005A804(Block8005A804 *b, u32 need) {
 void *Heap_Alloc(void *heapArg, s32 size, s32 align) {
     u32 need;
     u32 aligned;
-    Block8005A804 *next;
+    HeapBlock *next;
     u32 data;
     u32 gap;
     u32 rsize;
-    Block8005A804 *b;
-    Block8005A804 *nb;
-    Block8005A804 *prev;
-    Block8005A804 *prevFree;
-    Block8005A804 *nextFree;
+    HeapBlock *b;
+    HeapBlock *nb;
+    HeapBlock *prev;
+    HeapBlock *prevFree;
+    HeapBlock *nextFree;
 
     if (align == 0) {
         align = 32;
@@ -300,14 +235,14 @@ void *Heap_Alloc(void *heapArg, s32 size, s32 align) {
     align = (align + 31) & ~31;
     size = (size + 31) & ~31;
     need = ((u32)align + size - 1) & ~((u32)align - 1);
-    for (b = ((Heap8005A804 *)heapArg)->head->nextFree; b->isFree; b = b->nextFree) {
+    for (b = ((Heap *)heapArg)->head->nextFree; b->isFree; b = b->nextFree) {
         data = (u32)b + 32;
         aligned = (u32)align * ((data + align - 1) / (u32)align);
         gap = aligned - data;
         if (b->size >= need + gap) {
             if (gap != 0) {
                 prev = b->prev;
-                nb = (Block8005A804 *)(aligned - 32);
+                nb = (HeapBlock *)(aligned - 32);
                 next = b->next;
                 prevFree = b->prevFree;
                 nextFree = b->nextFree;
@@ -317,91 +252,42 @@ void *Heap_Alloc(void *heapArg, s32 size, s32 align) {
                 next->prev = nb;
                 prevFree->nextFree = nb;
                 nextFree->prevFree = nb;
-                init8005A804(nb, prev, next, rsize);
+                HeapBlock_Init(nb, prev, next, rsize);
                 nb->isFree = 1;
                 nb->prevFree = prevFree;
                 nb->nextFree = nextFree;
                 b = nb;
             }
             if (b->size > need + 32) {
-                split8005A804(b, need);
+                HeapBlock_Split(b, need);
             } else {
-                unlink8005A804(b);
+                HeapBlock_Unlink(b);
             }
             b->align = align;
             b->isFree = 0;
             b->isUsed = 1;
-            b->flag5 = 0;
+            b->unk0_5 = 0;
             return (u8 *)b + 32;
         }
     }
     return NULL;
 }
-typedef struct Block8005A9DC {
-    u32 isFree : 1;
-    u32 isUsed : 1;
-    u32 fromTail : 1;
-    u32 flag3 : 1;
-    u32 flag4 : 1;
-    u32 flag5 : 1;
-    u32 rest : 26;
-    u32 align;
-    u32 size;
-    struct Block8005A9DC *prevFree;
-    struct Block8005A9DC *nextFree;
-    struct Block8005A9DC *prev;
-    struct Block8005A9DC *next;
-    u32 unk1C;
-} Block8005A9DC;
-
-typedef struct Heap8005A9DC {
-    u32 start;
-    u32 size;
-    Block8005A9DC *head;
-    Block8005A9DC *tail;
-} Heap8005A9DC;
-
-static inline Block8005A9DC *init8005A9DC(Block8005A9DC *b, Block8005A9DC *prev, Block8005A9DC *next, u32 size) {
-    if (b != NULL) {
-        b->isFree = 0;
-        b->isUsed = 0;
-        b->fromTail = 0;
-        b->flag3 = 0;
-        b->flag4 = 0;
-        b->flag5 = 0;
-        b->prev = prev;
-        b->next = next;
-        b->align = 0;
-        b->size = size;
-        b->prevFree = NULL;
-        b->nextFree = NULL;
-    }
-    return b;
-}
-
-static inline void unlink8005A9DC(Block8005A9DC *b) {
-    b->prevFree->nextFree = b->nextFree;
-    b->nextFree->prevFree = b->prevFree;
-    b->nextFree = NULL;
-    b->prevFree = NULL;
-}
-
 void *Heap_AllocFromTail(void *heapArg, u32 size, s32 align) {
 //D[
-    Block8005A9DC *b;
+    HeapBlock *b;
     u32 need;
-    Block8005A9DC *next;
+    HeapBlock *next;
     u32 aligned;
     u32 data;
     u32 gap;
-    Block8005A9DC *prev;
-    Block8005A9DC *prevFree;
-    Block8005A9DC *nextFree;
-    Block8005A9DC *nb;
+    HeapBlock *prev;
+    HeapBlock *prevFree;
+    HeapBlock *nextFree;
+    HeapBlock *nb;
     u32 addr;
-    Block8005A9DC *next2;
+    HeapBlock *next2;
     u32 rsize2;
-    Block8005A9DC *nb2;
+    HeapBlock *nb2;
     u32 rsize;
 //D]
 
@@ -410,20 +296,20 @@ void *Heap_AllocFromTail(void *heapArg, u32 size, s32 align) {
     }
     align = (align + 31) & ~31;
     need = ~((u32)align - 1) & ((u32)align + ((size + 31) & ~31) - 1);
-    for (b = ((Heap8005A9DC *)heapArg)->tail->prevFree; b->isFree; b = b->prevFree) {
+    for (b = ((Heap *)heapArg)->tail->prevFree; b->isFree; b = b->prevFree) {
         data = (u32)b + 32;
         aligned = (u32)align * ((data + align - 1) / (u32)align);
         gap = aligned - data;
         if (b->size >= gap + need) {
             if (gap != 0) {
                 prev = b->prev;
-                nb = (Block8005A9DC *)(aligned - 32);
+                nb = (HeapBlock *)(aligned - 32);
                 next = b->next;
                 prevFree = b->prevFree;
                 nextFree = b->nextFree;
                 prev->size += gap;
                 rsize = b->size - gap;
-                init8005A9DC(nb, prev, next, rsize);
+                HeapBlock_Init(nb, prev, next, rsize);
                 nb->isFree = 1;
                 prev->next = nb;
                 next->prev = nb;
@@ -435,17 +321,17 @@ void *Heap_AllocFromTail(void *heapArg, u32 size, s32 align) {
             }
             next2 = b->next;
             addr = ~((u32)align - 1) & ((u32)next2 - need);
-            nb2 = (Block8005A9DC *)(addr - 32);
+            nb2 = (HeapBlock *)(addr - 32);
             if ((u8 *)b + 32 < (u8 *)nb2) {
                 rsize2 = (u32)next2 - addr;
-                init8005A9DC(nb2, b, next2, rsize2);
+                HeapBlock_Init(nb2, b, next2, rsize2);
                 b->next->prev = nb2;
                 b->next = nb2;
                 b->size = b->size - rsize2 - 32;
                 b = nb2;
             } else {
                 b->isFree = 0;
-                unlink8005A9DC(b);
+                HeapBlock_Unlink(b);
             }
             b->align = align;
             b->isFree = 0;
@@ -456,31 +342,7 @@ void *Heap_AllocFromTail(void *heapArg, u32 size, s32 align) {
     }
     return NULL;
 }
-typedef struct Block8005ABAC {
-    u32 isFree : 1;
-    u32 isUsed : 1;
-    u32 fromTail : 1;
-    u32 flag3 : 1;
-    u32 flag4 : 1;
-    u32 flag5 : 1;
-    u32 rest : 26;
-    u32 align;
-    u32 size;
-    struct Block8005ABAC *prevFree;
-    struct Block8005ABAC *nextFree;
-    struct Block8005ABAC *prev;
-    struct Block8005ABAC *next;
-    u32 unk1C;
-} Block8005ABAC;
-
-typedef struct Heap8005ABAC {
-    u32 start;
-    u32 size;
-    Block8005ABAC *head;
-    Block8005ABAC *tail;
-} Heap8005ABAC;
-
-static inline s32 valid8005ABAC(Block8005ABAC *b) {
+static inline s32 HeapBlock_IsValid(HeapBlock *b) {
     if (b->align > 0x100000) {
         return 0;
     }
@@ -496,9 +358,9 @@ static inline s32 valid8005ABAC(Block8005ABAC *b) {
     return 1;
 }
 
-static inline Block8005ABAC *find8005ABAC(Heap8005ABAC *heap, Block8005ABAC *b) {
-    Block8005ABAC *n = b;
-    Block8005ABAC *at = heap->head->nextFree;
+static inline HeapBlock *Heap_FindNextFree(Heap *heap, HeapBlock *b) {
+    HeapBlock *n = b;
+    HeapBlock *at = heap->head->nextFree;
 
     if (b < at) {
         return at;
@@ -515,20 +377,20 @@ static inline Block8005ABAC *find8005ABAC(Heap8005ABAC *heap, Block8005ABAC *b) 
 
 void Heap_Free(void *heapArg, void *ptr) {
 //D[
-    Block8005ABAC *b;
-    Block8005ABAC *next;
-    Block8005ABAC *prev;
-    Block8005ABAC *at;
+    HeapBlock *b;
+    HeapBlock *next;
+    HeapBlock *prev;
+    HeapBlock *at;
 //D]
 
     if (ptr == NULL) {
         return;
     }
-    b = (Block8005ABAC *)(((u32)ptr - 32) & ~31);
+    b = (HeapBlock *)(((u32)ptr - 32) & ~31);
     if (b->isFree) {
         return;
     }
-    if (!valid8005ABAC(b)) {
+    if (!HeapBlock_IsValid(b)) {
         return;
     }
     next = b->next;
@@ -551,7 +413,7 @@ void Heap_Free(void *heapArg, void *ptr) {
         prev->nextFree->prevFree = prev;
         prev->next->prev = prev;
     } else {
-        at = find8005ABAC(heapArg, b);
+        at = Heap_FindNextFree(heapArg, b);
         b->prevFree = at->prevFree;
         b->nextFree = at;
         at->prevFree->nextFree = b;
@@ -561,7 +423,7 @@ void Heap_Free(void *heapArg, void *ptr) {
     b->size = (u8 *)b->next - (u8 *)b - 32;
 }
 
-s32 *fn_8005AD68(s32 *arg0, s32 arg1) {
+s32 *GameHeap_Destroy(s32 *arg0, s32 arg1) {
     M2C_UNK OSFreeToHeap(s32, s32);
     extern s32 __OSCurrHeap;
     s32 var_r0;
@@ -571,7 +433,7 @@ s32 *fn_8005AD68(s32 *arg0, s32 arg1) {
         OSFreeToHeap(__OSCurrHeap, *arg0);
         *arg0 = 0;
         if ((arg1 > 0) && (arg0 != NULL)) {
-            if (((u32) M2C_FIELD(&gMem1Heap, u32 *, 0) <= (u32) arg0) && ((u32) arg0 < (u32) (M2C_FIELD(&gMem1Heap, u32 *, 0) + M2C_FIELD(&gMem1Heap, s32 *, 4)))) {
+            if (((u32) ((HeapRange *)&gMem1Heap)->start <= (u32) arg0) && ((u32) arg0 < (u32) (((HeapRange *)&gMem1Heap)->start + ((HeapRange *)&gMem1Heap)->size))) {
                 var_r0 = 1;
             } else {
                 var_r0 = 0;
@@ -579,7 +441,7 @@ s32 *fn_8005AD68(s32 *arg0, s32 arg1) {
             if (var_r0 != 0) {
                 Heap_Free(&gMem1Heap, arg0);
             } else {
-                if (((u32) M2C_FIELD(&gMem2Heap, u32 *, 0) <= (u32) arg0) && ((u32) arg0 < (u32) (M2C_FIELD(&gMem2Heap, u32 *, 0) + M2C_FIELD(&gMem2Heap, s32 *, 4)))) {
+                if (((u32) ((HeapRange *)&gMem2Heap)->start <= (u32) arg0) && ((u32) arg0 < (u32) (((HeapRange *)&gMem2Heap)->start + ((HeapRange *)&gMem2Heap)->size))) {
                     var_r0_2 = 1;
                 } else {
                     var_r0_2 = 0;
@@ -593,53 +455,19 @@ s32 *fn_8005AD68(s32 *arg0, s32 arg1) {
     return arg0;
 }
 extern s32 gHeapReady;
-/* Header of a heap block; same layout as in Heap_Free. */
-typedef struct Block8005AE60 {
-    u32 isFree : 1;
-    u32 unkBits : 3;
-    u32 isEdge : 1; /* the head and tail blocks, never handed out */
-    u32 unkBit5 : 1;
-    u32 low : 26;
-    u32 unk4;
-    u32 size;
-    struct Block8005AE60 *prevFree;
-    struct Block8005AE60 *nextFree;
-    struct Block8005AE60 *prev;
-    struct Block8005AE60 *next;
-} Block8005AE60;
-typedef struct Heap8005AE60 {
-    u8 *start;
-    u32 length;
-    Block8005AE60 *head;
-    Block8005AE60 *tail;
-} Heap8005AE60;
-static inline void InitBlock_8005AE60(Block8005AE60 *b, Block8005AE60 *prev, Block8005AE60 *next, u32 size) {
-    if (b != NULL) {
-        b->isFree = 0;
-        b->unkBits = 0;
-        b->isEdge = 0;
-        b->unkBit5 = 0;
-        b->prev = prev;
-        b->next = next;
-        b->unk4 = 0;
-        b->size = size;
-        b->prevFree = NULL;
-        b->nextFree = NULL;
-    }
-}
 /* Prepares a heap: a head block, one free block with all the memory and a tail block. */
-s32 Heap_Init(Heap8005AE60 *heap, u8 *start, u32 length) {
-    Block8005AE60 *first = (Block8005AE60 *)(start + 32);
-    Block8005AE60 *tail = (Block8005AE60 *)(((u32)start + length - 32) & ~31);
+s32 Heap_Init(Heap *heap, u8 *start, u32 length) {
+    HeapBlock *first = (HeapBlock *)(start + 32);
+    HeapBlock *tail = (HeapBlock *)(((u32)start + length - 32) & ~31);
     u32 size = (u8 *)tail - (u8 *)first - 32;
 
-    heap->start = start;
-    heap->length = length;
-    heap->head = (Block8005AE60 *)start;
+    heap->start = (u32)start;
+    heap->size = length;
+    heap->head = (HeapBlock *)start;
     heap->tail = tail;
-    InitBlock_8005AE60(first, (Block8005AE60 *)start, tail, size);
-    InitBlock_8005AE60(heap->head, NULL, first, 0);
-    InitBlock_8005AE60(heap->tail, first, NULL, 0);
+    HeapBlock_Init(first, (HeapBlock *)start, tail, size);
+    HeapBlock_Init(heap->head, NULL, first, 0);
+    HeapBlock_Init(heap->tail, first, NULL, 0);
     first->isFree = 1;
     heap->head->isEdge = 1;
     heap->tail->isEdge = 1;
@@ -671,12 +499,12 @@ s32 Memory_InitHeaps(void) {
     }
     (void)(f32)size;
     start = OSGetArenaLo();
-    Heap_Init((struct Heap8005AE60 *)gMem1Heap, (u8 *)start, size);
+    Heap_Init((Heap *)gMem1Heap, (u8 *)start, size);
     OSSetArenaLo(start + size);
     size = 0x33E0000 - 0x800;
     start = OSAllocFromMEM2ArenaLo(size, 0x20);
     (void)(f32)size;
-    Heap_Init((struct Heap8005AE60 *)gMem2Heap, (u8 *)start, size);
+    Heap_Init((Heap *)gMem2Heap, (u8 *)start, size);
     return 1;
 }
 
@@ -741,9 +569,9 @@ u8 lbl_8031AF04[4] = { 0 };
 #pragma pool_data on
 void Memory_InitStatics(void) {
     ((GameHeap *)gMem1Heap)->start = 0;
-    __register_global_object(gMem1Heap, fn_8005AD68, lbl_802B5798);
+    __register_global_object(gMem1Heap, GameHeap_Destroy, lbl_802B5798);
     ((GameHeap *)gMem2Heap)->start = 0;
-    __register_global_object(gMem2Heap, fn_8005AD68, lbl_802B57B8);
+    __register_global_object(gMem2Heap, GameHeap_Destroy, lbl_802B57B8);
     Memory_InitHeaps();
     __register_global_object(lbl_8031AF04, fn_8005A698, lbl_802B57D8);
 }

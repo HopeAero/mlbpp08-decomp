@@ -1,5 +1,6 @@
 /* Functions from 0x80013324 to 0x80013940. */
 #include "common.h"
+#include "engine/2d/types.h"
 #include "engine/scene/node.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -9,39 +10,43 @@
 #include "engine/gfx/gfx.h"
 #include "engine/file/disc_queue.h"
 
-/* Fade Screen: 0x190 bytes. */
+/* A node that applies a screen effect when its turn to be drawn comes. */
+typedef struct EffectNode {
+    /* 00 */ Node node;
+    /* 40 */ s32 effect;
+} EffectNode;
+
+
+/* Covers the screen with a colour, little by little. */
 typedef struct FadeScreen {
-    /* 000 */ void *vtable;
-    u8 pad4[0x34];
-    /* 038 */ s32 unk38;
-    /* 03C */ s32 unk3C;
-    u8 pad40[0x110];
-    /* 150 */ s32 unk150;
-    u8 pad154[0xC];
-    /* 160 */ f32 unk160;
-    /* 164 */ f32 unk164;
-    /* 168 */ f32 unk168;
-    /* 16C */ f32 unk16C;
-    /* 170 */ f32 unk170;
-    /* 174 */ f32 unk174;
-    /* 178 */ f32 unk178;
-    /* 17C */ f32 unk17C;
-    /* 180 */ u8 unk180;
-    u8 pad181[0xF];
+    /* 000 */ UpdateTask task;
+    /* 038 */ s32 order;            /* place among the children of parent; -1: the last one */
+    /* 03C */ s32 parent;
+    /* 040 */ Sprite sprite;
+    /* 14C */ u8 pad14C[4];
+    /* 150 */ s32 state;            /* 0: the sprite has to be made; 1: working */
+    /* 154 */ u8 pad154[0xC];
+    /* 160 */ NodeColor color;      /* a: how much is covered now */
+    /* 170 */ f32 targetOpacity;
+    /* 174 */ f32 startOpacity;
+    /* 178 */ f32 duration;         /* seconds */
+    /* 17C */ f32 time;
+    /* 180 */ u8 running;
+    /* 181 */ u8 pad181[0xF];
 } FadeScreen;
 
 
 void EffectNode_SetEffect(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    M2C_FIELD(arg0, s32 *, 0x40) = arg1;
+    ((EffectNode *)arg0)->effect = arg1;
 }
 
-extern void *lbl_801466E0[];
+extern void *gEffectNodeVtable[];
 void *EffectNode_Init(void *arg0) {
     Node_Init(arg0);
-    M2C_FIELD(arg0, void **, 0x0) = ((u8 *)lbl_801466E0);
+    ((EffectNode *)arg0)->node.vtbl = (void *)gEffectNodeVtable;
     Node_SetDrawPass(arg0, 5);
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    ((EffectNode *)arg0)->effect = 0;
     return arg0;
 }
 
@@ -53,25 +58,10 @@ s32 EffectNode_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-typedef struct SprdHeader {
-    u32 magic; /* 'SPRD' */
-    u32 size;
-    u8 unk_0x8[0x10];
-    s16 width;
-    s16 height;
-} SprdHeader;
-
-SprdHeader gFadeScreenSprd;
+SpriteData gFadeScreenSprd;
 extern void *memset(void *, int, unsigned long);
 void *FadeScreen_Init(void *);
 void Node_SetColor(void *, void *);
-#pragma cplusplus on
-struct Sprite80013418 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
 
 void TexSet_Reset(void);
 void ScreenEffect_Apply(void *);
@@ -79,12 +69,14 @@ void EffectNode_DrawSelf(void *arg0) {
     s32 value;
     Gfx_GetTextures(gGraphics);
     TexSet_Reset();
-    value = M2C_FIELD(arg0, s32 *, 0x40);
+    value = ((EffectNode *)arg0)->effect;
     if (value != 0) {
         ScreenEffect_Apply((void *)value);
     }
 }
 
+/* In this function and in FadeScreen_Update, + 0x40 is the sprite: with the name of the field the compiler keeps its address in a
+   register and the code changes. */
 #pragma cplusplus on
 extern "C" void *FadeScreen_Create(void *arg0) {
     u8 *p = (u8 *)Memory_New(0x190);
@@ -93,18 +85,18 @@ extern "C" void *FadeScreen_Create(void *arg0) {
     }
     if (p != 0) {
         s32 mode;
-        memset(&gFadeScreenSprd, 0, sizeof(SprdHeader));
-        gFadeScreenSprd.magic = 0x53505244;
-        gFadeScreenSprd.size = sizeof(SprdHeader);
+        memset(&gFadeScreenSprd, 0, sizeof(SpriteData));
+        gFadeScreenSprd.magic = 'SPRD';
+        gFadeScreenSprd.size = sizeof(SpriteData);
         gFadeScreenSprd.width = Layout_GetWidth();
         gFadeScreenSprd.height = Layout_GetHeight();
         Sprite_SetImage(p + 0x40, &gFadeScreenSprd);
-        ((Sprite80013418 *)(p + 0x40))->vf10(0);
-        Node_SetColor(p + 0x40, p + 0x160);
-        mode = M2C_FIELD(p, s32 *, 0x3C);
-        M2C_FIELD(p, s32 *, 0x38) = -1;
+        ((PaneMethods *)(p + 0x40))->setVisible(0);
+        Node_SetColor(p + 0x40, &((FadeScreen *)p)->color);
+        mode = ((FadeScreen *)p)->parent;
+        ((FadeScreen *)p)->order = -1;
         if (mode != 0) {
-            Node_InsertAt(p + 0x40, (void *)mode, M2C_FIELD(p, s32 *, 0x38));
+            Node_InsertAt(p + 0x40, (void *)mode, ((FadeScreen *)p)->order);
         } else {
             Node_Detach(p + 0x40);
         }
@@ -115,72 +107,72 @@ extern "C" void *FadeScreen_Create(void *arg0) {
 #pragma cplusplus reset
 
 void FadeScreen_SetParent(void *arg0, s32 arg1, s32 arg2) {
-    ((FadeScreen *)arg0)->unk38 = arg2;
-    ((FadeScreen *)arg0)->unk3C = arg1;
+    ((FadeScreen *)arg0)->order = arg2;
+    ((FadeScreen *)arg0)->parent = arg1;
     if (arg1) {
-        Node_InsertAt((u8 *)arg0 + 0x40, (void *)arg1, arg2);
+        Node_InsertAt(&((FadeScreen *)arg0)->sprite, (void *)arg1, arg2);
     } else {
-        Node_Detach((u8 *)arg0 + 0x40);
+        Node_Detach(&((FadeScreen *)arg0)->sprite);
     }
 }
 
 s32 FadeScreen_GetParent(void *arg0) {
-    return ((FadeScreen *)arg0)->unk3C;
+    return ((FadeScreen *)arg0)->parent;
 }
 
-void FadeScreen_SetColor(f32 *__restrict arg0, f32 *__restrict arg1) {
-    arg0[88] = arg1[0];
-    arg0[89] = arg1[1];
-    arg0[90] = arg1[2];
-    arg0[91] = arg1[3];
+void FadeScreen_SetColor(FadeScreen *__restrict arg0, f32 *__restrict arg1) {
+    arg0->color.r = arg1[0];
+    arg0->color.g = arg1[1];
+    arg0->color.b = arg1[2];
+    arg0->color.a = arg1[3];
 }
 
 void FadeScreen_SetOpacity(void *arg0, f32 farg0) {
-    ((FadeScreen *)arg0)->unk16C = farg0;
+    ((FadeScreen *)arg0)->color.a = farg0;
 }
 
 f32 FadeScreen_GetOpacity(void *arg0) {
-    return ((FadeScreen *)arg0)->unk16C;
+    return ((FadeScreen *)arg0)->color.a;
 }
 
 void FadeScreen_SetFrames(void *arg0, void *arg1_) {
     u32 arg1 = (u32)arg1_;
     f32 v = (f32)arg1;
-    ((FadeScreen *)arg0)->unk178 = 0.016666668f * v;
+    ((FadeScreen *)arg0)->duration = 0.016666668f * v;
 }
 
 void FadeScreen_SetSeconds(void *arg0, f32 farg0) {
-    ((FadeScreen *)arg0)->unk178 = farg0;
+    ((FadeScreen *)arg0)->duration = farg0;
 }
 
 void FadeScreen_StartTo(void *arg0, f32 farg0) {
-    ((FadeScreen *)arg0)->unk170 = farg0;
-    ((FadeScreen *)arg0)->unk180 = 1;
-    ((FadeScreen *)arg0)->unk17C = 0.0f;
-    ((FadeScreen *)arg0)->unk174 = ((FadeScreen *)arg0)->unk16C;
+    ((FadeScreen *)arg0)->targetOpacity = farg0;
+    ((FadeScreen *)arg0)->running = 1;
+    ((FadeScreen *)arg0)->time = 0.0f;
+    ((FadeScreen *)arg0)->startOpacity = ((FadeScreen *)arg0)->color.a;
 }
 
 void FadeScreen_StartUncover(void *arg0) {
-    ((FadeScreen *)arg0)->unk170 = 0.0f;
-    ((FadeScreen *)arg0)->unk180 = 1;
-    ((FadeScreen *)arg0)->unk17C = 0.0f;
-    ((FadeScreen *)arg0)->unk174 = ((FadeScreen *)arg0)->unk16C;
+    ((FadeScreen *)arg0)->targetOpacity = 0.0f;
+    ((FadeScreen *)arg0)->running = 1;
+    ((FadeScreen *)arg0)->time = 0.0f;
+    ((FadeScreen *)arg0)->startOpacity = ((FadeScreen *)arg0)->color.a;
 }
 
-extern void *lbl_80146718[];
+extern void *gFadeScreenVtable[];
 void *UpdateTask_Create(void *);
 void *UpdateTask_Destroy(void *, s32);
 void UpdateTask_OnMessage(void *);
 
 void FadeScreen_StartCover(void *arg0) {
-    ((FadeScreen *)arg0)->unk170 = 1.0f;
-    ((FadeScreen *)arg0)->unk180 = 1;
-    ((FadeScreen *)arg0)->unk17C = 0.0f;
-    ((FadeScreen *)arg0)->unk174 = ((FadeScreen *)arg0)->unk16C;
+    ((FadeScreen *)arg0)->targetOpacity = 1.0f;
+    ((FadeScreen *)arg0)->running = 1;
+    ((FadeScreen *)arg0)->time = 0.0f;
+    ((FadeScreen *)arg0)->startOpacity = ((FadeScreen *)arg0)->color.a;
 }
 
 u8 FadeScreen_IsRunning(void *arg0) {
-    return ((FadeScreen *)arg0)->unk180;
+    return ((FadeScreen *)arg0)->running;
 }
 
 void *FadeScreen_Init(void *arg0) {
@@ -189,23 +181,23 @@ void *FadeScreen_Init(void *arg0) {
     f32 one;
     f32 v[4] __attribute__((aligned(16)));
     UpdateTask_Create(arg0);
-    ((FadeScreen *)arg0)->vtable = ((u8 *)lbl_80146718);
-    Sprite_Create((u8 *)arg0 + 0x40);
+    ((FadeScreen *)arg0)->task.vtbl = gFadeScreenVtable;
+    Sprite_Create(&((FadeScreen *)arg0)->sprite);
     val = 0.13333334f;
     zero = 0.0f;
     one = 1.0f;
-    ((FadeScreen *)arg0)->unk38 = -1;
-    ((FadeScreen *)arg0)->unk3C = 0;
-    ((FadeScreen *)arg0)->unk150 = 0;
-    ((FadeScreen *)arg0)->unk160 = zero;
-    ((FadeScreen *)arg0)->unk164 = zero;
-    ((FadeScreen *)arg0)->unk168 = zero;
-    ((FadeScreen *)arg0)->unk16C = zero;
-    ((FadeScreen *)arg0)->unk170 = zero;
-    ((FadeScreen *)arg0)->unk174 = zero;
-    ((FadeScreen *)arg0)->unk178 = val;
-    ((FadeScreen *)arg0)->unk17C = zero;
-    ((FadeScreen *)arg0)->unk180 = 0;
+    ((FadeScreen *)arg0)->order = -1;
+    ((FadeScreen *)arg0)->parent = 0;
+    ((FadeScreen *)arg0)->state = 0;
+    ((FadeScreen *)arg0)->color.r = zero;
+    ((FadeScreen *)arg0)->color.g = zero;
+    ((FadeScreen *)arg0)->color.b = zero;
+    ((FadeScreen *)arg0)->color.a = zero;
+    ((FadeScreen *)arg0)->targetOpacity = zero;
+    ((FadeScreen *)arg0)->startOpacity = zero;
+    ((FadeScreen *)arg0)->duration = val;
+    ((FadeScreen *)arg0)->time = zero;
+    ((FadeScreen *)arg0)->running = 0;
     v[0] = zero;
     v[1] = zero;
     v[2] = zero;
@@ -215,7 +207,7 @@ void *FadeScreen_Init(void *arg0) {
 
 void *FadeScreen_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Sprite_Destroy((u8 *)arg0 + 0x40, -1);
+        Sprite_Destroy(&((FadeScreen *)arg0)->sprite, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -234,57 +226,56 @@ void FadeScreen_End(void) {
 #pragma push
 #pragma fp_contract off
 #pragma cplusplus on
-struct V13744 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); u8 pad4[0x20]; u8 b0 : 1; u8 shown : 1; u8 rest : 6; };
 extern "C" s32 HomeMenu_IsOpen(void *);
 static inline f32 Dt13744() { return gGraphics->frameTime; }
 extern "C" void FadeScreen_Update(u8 *self) {
-    switch (((FadeScreen *)self)->unk150) {
+    switch (((FadeScreen *)self)->state) {
     case 0: {
-        memset(&gFadeScreenSprd, 0, 28);
-        gFadeScreenSprd.magic = 0x53505244;
-        gFadeScreenSprd.size = 28;
+        memset(&gFadeScreenSprd, 0, sizeof(SpriteData));
+        gFadeScreenSprd.magic = 'SPRD';
+        gFadeScreenSprd.size = sizeof(SpriteData);
         gFadeScreenSprd.width = Layout_GetWidth();
         gFadeScreenSprd.height = Layout_GetHeight();
         Sprite_SetImage(self + 0x40, &gFadeScreenSprd);
-        ((V13744 *)(self + 0x40))->vf10(0);
-        Node_SetColor(self + 0x40, self + 0x160);
-        ((FadeScreen *)self)->unk38 = -1;
-        if (((FadeScreen *)self)->unk3C != 0) {
-            Node_InsertAt(self + 0x40, (void *)(((FadeScreen *)self)->unk3C), -1);
+        ((PaneMethods *)(self + 0x40))->setVisible(0);
+        Node_SetColor(self + 0x40, &((FadeScreen *)self)->color);
+        ((FadeScreen *)self)->order = -1;
+        if (((FadeScreen *)self)->parent != 0) {
+            Node_InsertAt(self + 0x40, (void *)(((FadeScreen *)self)->parent), -1);
         } else {
             Node_Detach(self + 0x40);
         }
-        ((FadeScreen *)self)->unk150 = 1;
+        ((FadeScreen *)self)->state = 1;
         break;
     }
     case 1:
-        if (((FadeScreen *)self)->unk180 != 0 && HomeMenu_IsOpen(self) == 0) {
-            f32 duration = ((FadeScreen *)self)->unk178;
+        if (((FadeScreen *)self)->running != 0 && HomeMenu_IsOpen(self) == 0) {
+            f32 duration = ((FadeScreen *)self)->duration;
             f32 t = 1.0f;
-            if (0.0f != ((FadeScreen *)self)->unk178) {
-                t = ((FadeScreen *)self)->unk17C / ((FadeScreen *)self)->unk178;
+            if (0.0f != ((FadeScreen *)self)->duration) {
+                t = ((FadeScreen *)self)->time / ((FadeScreen *)self)->duration;
                 if (t > 1.0f) {
                     t = 1.0f;
                 }
             }
             if (1.0f == t) {
-                ((FadeScreen *)self)->unk180 = 0;
+                ((FadeScreen *)self)->running = 0;
             } else {
-                ((FadeScreen *)self)->unk17C += Dt13744();
-                if (((FadeScreen *)self)->unk17C > ((FadeScreen *)self)->unk178) {
-                    ((FadeScreen *)self)->unk17C = ((FadeScreen *)self)->unk178;
+                ((FadeScreen *)self)->time += Dt13744();
+                if (((FadeScreen *)self)->time > ((FadeScreen *)self)->duration) {
+                    ((FadeScreen *)self)->time = ((FadeScreen *)self)->duration;
                 }
             }
-            ((FadeScreen *)self)->unk16C = ((FadeScreen *)self)->unk174 * (1.0f - t) + ((FadeScreen *)self)->unk170 * t;
+            ((FadeScreen *)self)->color.a = ((FadeScreen *)self)->startOpacity * (1.0f - t) + ((FadeScreen *)self)->targetOpacity * t;
         }
-        Node_SetColor(self + 0x40, self + 0x160);
-        if (0.0f == ((FadeScreen *)self)->unk16C) {
-            if (((V13744 *)(self + 0x40))->shown) {
-                ((V13744 *)(self + 0x40))->vf10(0);
+        Node_SetColor(self + 0x40, &((FadeScreen *)self)->color);
+        if (0.0f == ((FadeScreen *)self)->color.a) {
+            if (((FadeScreen *)self)->sprite.pane.node.visible) {
+                ((PaneMethods *)(self + 0x40))->setVisible(0);
             }
         } else {
-            if (!((V13744 *)(self + 0x40))->shown) {
-                ((V13744 *)(self + 0x40))->vf10(1);
+            if (!((FadeScreen *)self)->sprite.pane.node.visible) {
+                ((PaneMethods *)(self + 0x40))->setVisible(1);
             }
         }
         break;
@@ -296,11 +287,11 @@ extern "C" void FadeScreen_Update(u8 *self) {
 
 extern void Node_Update(void *);
 extern s32 UpdateTask_TryCast(s32, void *, s32 *);
-void *lbl_801466E0[14] = {
+void *gEffectNodeVtable[14] = {
     0, 0, (void *)EffectNode_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)Node_Draw, (void *)Node_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged,
     (void *)EffectNode_DrawSelf, (void *)Node_EndDraw
 };
-void *lbl_80146718[8] = {
+void *gFadeScreenVtable[8] = {
     0, 0, (void *)FadeScreen_Destroy, (void *)UpdateTask_TryCast, (void *)FadeScreen_OnMessage, (void *)FadeScreen_Update, (void *)FadeScreen_End, 0
 };

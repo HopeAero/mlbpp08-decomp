@@ -5,6 +5,7 @@
 #include "engine/memory.h"
 #include "unk8003E330.h"
 #include "engine/gfx/gfx.h"
+#include "engine/file/file_format.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -19,45 +20,26 @@ void Texture_SetCacheRegion(s32, void *);
 }
 #endif
 
-#pragma cplusplus on
-struct Vec4_42730 {
-    f32 x, y, z, w;
-    Vec4_42730(f32 x_, f32 y_, f32 z_, f32 w_) : x(x_), y(y_), z(z_), w(w_) {}
-} __attribute__((aligned(16)));
-#pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*gHomeMenuStates[])();
-extern "C" void (PtmfHolder::*gHomeMenuDrawStates[])();
-extern "C" void (PtmfHolder::*lbl_80155FFC)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FF0)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FD8)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FE4)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FCC)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FC0)(s32);
 
-extern "C" void (PtmfHolder::*lbl_80155FB4)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FA8)(s32);
-extern "C" void (PtmfHolder::*lbl_80155F90)(s32);
-extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 
 #pragma cplusplus reset
 
 void *memset(void *, int, unsigned long);
 
-typedef struct TexImage { u16 height; u16 width; u32 format; void *data; } TexImage;
-
 /* One of the texture units: what is loaded in it. */
 typedef struct TexSlot {
-    /* 00 */ s32 map;
-    /* 04 */ u32 palette;
+    /* 00 */ s32 map;            /* 0xFF: nothing yet */
+    /* 04 */ u32 tlut;           /* place of the palette in the GPU */
     /* 08 */ u8 hasMatrix;
-    /* 0C */ u32 obj[11];        /* GXTexObj */
-    /* 38 */ u32 mips;
-    /* 3C */ const TexImage *image;
-    /* 40 */ u32 paletteData;
-    /* 44 */ f32 matrix[3][4];
-    /* 74 */ s32 preset;
+    /* 0C */ s32 texObj[8];      /* GXTexObj */
+    /* 2C */ s32 tlutObj[3];     /* GXTlutObj */
+    /* 38 */ u32 mips;           /* smaller copies of the image: they are in the next slots */
+    /* 3C */ const TextureData *image;
+    /* 40 */ const PaletteData *palette;
+    /* 44 */ s32 matrix[3][4];   /* floats */
+    /* 74 */ s32 preload;        /* number in gPreloadTexObjs; -1: none */
 } TexSlot;
 
 /* The textures loaded in the GPU. */
@@ -68,22 +50,6 @@ typedef struct TexSet {
     /* 1E08 */ s32 current;
     /* 1E0C */ void *regionCallback; /* the one GX had before TexSet_SetupRegions */
 } TexSet;
-
-typedef struct Unk80053698Desc {
-    u16 count;
-    s32 format;
-    s32 data;
-} Unk80053698Desc;
-
-typedef struct Unk80053698Entry {
-    u8 unk0[0xC];
-    s32 palette;
-    u8 unk10[0x24];
-    u8 tlutObj[0x14];
-    Unk80053698Desc *paletteData;
-    u8 unk4C[0x2C];
-} Unk80053698Entry;
-
 
 extern struct { u8 unk0[32]; } gMem2Heap;
 
@@ -101,8 +67,6 @@ extern void* memset(void*, int, u32);
 #pragma push
 #pragma ppc_iro_level 1
 
-/* Starts the renderer: video mode, frame buffer, command buffer, copy buffer, default lights and a first clear. */
-
 #pragma pop
 
 #pragma dont_inline on
@@ -113,23 +77,10 @@ extern void* memset(void*, int, u32);
 #pragma scheduling reset
 
 
-/* Loads the bone matrices of a model (or only the view when there are none) and their rotation part. */
-
-#define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
-#define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
-#define ABS_466D8(a) ((a) >= 0 ? (a) : -(a))
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-#define GFX_MAX(a, b) ((a) > (b) ? (a) : (b))
-#define GFX_MIN(a, b) ((a) > (b) ? (b) : (a))
-#define GFX_ABS(a) ((a) >= 0 ? (a) : -(a))
-
-/* 2D camera for a picture of Layout_GetWidth x Layout_GetHeight units, centred vertically on the screen. */
-
-/* 2D camera that covers the whole screen, one unit per pixel. */
 
 #pragma scheduling 603
 #pragma scheduling 750
@@ -140,32 +91,20 @@ extern void* memset(void*, int, u32);
 
 #pragma push
 #pragma fp_contract off
-#define GX_FIFO_F32 (*(volatile f32 *)0xCC008000)
 
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
-#define GX_FIFO_F32_8004A0B0 (*(volatile f32 *)0xCC008000)
-
-/* Textured rectangle in one colour. rect and uv are {x0, y0, x1, y1}; snap rounds the corners to whole pixels. */
 
 #pragma pop
-
-/* Textured quadrilateral in one colour, as a strip of 4 free corners; uv is {u0, v0, u1, v1}. snap rounds the corners to whole pixels. */
 
 #pragma pop
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
-#define GX_FIFO_F32_8004ABA4 (*(volatile f32 *)0xCC008000)
-
-/* Rectangle of the loaded texture in one colour; uv is given in texels and divided by the size of the texture. */
 
 #pragma pop
 
-#define MAX_4C3E0(a, b) ((a) > (b) ? (a) : (b))
-#define MIN_4C3E0(a, b) ((a) > (b) ? (b) : (a))
-#define ABS_4C3E0(a) ((a) >= 0 ? (a) : -(a))
 
 #pragma use_lmw_stmw on
 
@@ -178,7 +117,6 @@ extern void* memset(void*, int, u32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*gHomeMenuStates[])();
 
 #pragma opt_propagation off
 
@@ -192,12 +130,8 @@ extern "C" void (PtmfHolder::*gHomeMenuStates[])();
 #pragma opt_propagation off
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" {  }
-
 #pragma cplusplus reset
 #pragma pop
-
-/* Runs the HOME button menu for one frame: opens it, waits for the choice, fades the sound. */
 
 #pragma pop
 
@@ -211,12 +145,7 @@ extern "C" {  }
 #pragma dont_inline on
 #pragma opt_optimizecontrolflow off
 
-/* Draws the HOME button menu, or the fading "HOME is not available" icon. */
-
 #pragma pop
-
-#define GX_FIFO_S16_8004DD84 (*(volatile s16 *)0xCC008000)
-/* Draws the "HOME button not available" icon with the given opacity and puts the renderer state back. */
 
 #pragma opt_propagation off
 
@@ -248,38 +177,29 @@ extern "C" {  }
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-/* Callback-driven request setup. */
-
 #pragma use_lmw_stmw off
 
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-/* End request setup. */
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156050)(s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_8015605C)(s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156068)(s32);
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156074)(s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156080)(s32);
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_8015608C)(s32);
 
 #pragma cplusplus reset
 
@@ -287,8 +207,6 @@ extern "C" void (PtmfHolder::*lbl_8015608C)(s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156098)(s32);
-extern "C" void (PtmfHolder::*lbl_801560A4)(s32);
 #pragma cplusplus reset
 
 #pragma scheduling on
@@ -333,7 +251,7 @@ extern "C" void (PtmfHolder::*lbl_801560A4)(s32);
 #pragma dont_inline reset
 
 s32 Texture_IsImageFormat(void *arg0) {
-    switch (*(u32 *)((u8 *)arg0 + 4)) {
+    switch (((TextureData *)arg0)->format) {
     case 0: case 1: case 2: case 3: case 4: case 5: case 6:
     case 8: case 9: case 10:
     case 14: case 17: case 19: case 22:
@@ -346,17 +264,17 @@ s32 Texture_IsImageFormat(void *arg0) {
 }
 
 s32 Texture_IsPaletteFormat(void *arg0) {
-    return *(u32 *)((u8 *)arg0 + 4) <= 2;
+    return ((PaletteData *)arg0)->format <= 2;
 }
 
 s32 Texture_IsBadPalette(void *arg0) {
     if ((s32)arg0 == 0) {
         return 1;
     }
-    if (((Unk80053698Desc *)arg0)->format > 2U) {
+    if (((PaletteData *)arg0)->format > 2U) {
         return 1;
     }
-    return ((Unk80053698Desc *)arg0)->data == 0;
+    return ((PaletteData *)arg0)->colors == 0;
 }
 
 /* Gives the texture object one of the two cache regions (12 or 13), chosen by the parity of the texture map. */
@@ -390,14 +308,14 @@ extern void GXInvalidateTexAll(void);
 s32 TexSet_Init(void *arg0, s32 arg1) {
     s32 i;
     void *r;
-    *(s32 *)arg0 = arg1;
-    memset((u8 *)arg0 + 8, 0, 0x1E00);
+    ((TexSet *)arg0)->renderer = (void *)arg1;
+    memset(((TexSet *)arg0)->slots, 0, sizeof(((TexSet *)arg0)->slots));
     for (i = 0; i < 64; i++) {
-        *(s32 *)((u8 *)arg0 + i * 0x78 + 8) = 0xFF;
-        *(s32 *)((u8 *)arg0 + i * 0x78 + 0x7C) = -1;
+        ((TexSet *)arg0)->slots[i].map = 0xFF;
+        ((TexSet *)arg0)->slots[i].preload = -1;
     }
-    *(s32 *)((u8 *)arg0 + 4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x1E08) = -1;
+    ((TexSet *)arg0)->used = 0;
+    ((TexSet *)arg0)->current = -1;
     r = Engine_GetGraphics();
     Gfx_ResetTexCoords(r);
     Gfx_ResetTexMaps(r);
@@ -439,7 +357,7 @@ void TexSet_SetupRegions(TexSet *arg0, s32 arg1) {
             }
         }
         for (j = 0; j < 64; j++) {
-            GXInitTexObjUserData(arg0->slots[j].obj, gTexRegions + 0xC0);
+            GXInitTexObjUserData(arg0->slots[j].texObj, gTexRegions + 0xC0);
         }
         break;
     case 0:
@@ -455,13 +373,13 @@ void TexSet_SetupRegions(TexSet *arg0, s32 arg1) {
 void TexSet_Reset(void *arg0) {
     s32 i;
     void *r;
-    memset((u8 *)arg0 + 8, 0, 0x1E00);
+    memset(((TexSet *)arg0)->slots, 0, sizeof(((TexSet *)arg0)->slots));
     for (i = 0; i < 64; i++) {
-        *(s32 *)((u8 *)arg0 + i * 0x78 + 8) = 0xFF;
-        *(s32 *)((u8 *)arg0 + i * 0x78 + 0x7C) = -1;
+        ((TexSet *)arg0)->slots[i].map = 0xFF;
+        ((TexSet *)arg0)->slots[i].preload = -1;
     }
-    *(s32 *)((u8 *)arg0 + 4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x1E08) = -1;
+    ((TexSet *)arg0)->used = 0;
+    ((TexSet *)arg0)->current = -1;
     r = Engine_GetGraphics();
     Gfx_ResetTexCoords(r);
     Gfx_ResetTexMaps(r);
@@ -469,7 +387,7 @@ void TexSet_Reset(void *arg0) {
 #pragma dont_inline reset
 #pragma push
 #pragma dont_inline off
-static inline s32 IsIndexed_80053464(u32 format) {
+static inline s32 TexSet_IsIndexedFormat(u32 format) {
     switch (format) {
     case 8:
     case 9:
@@ -486,17 +404,13 @@ static inline s32 IsIndexed_80053464(u32 format) {
 #pragma dont_inline off
 #pragma push
 #pragma dont_inline off
-typedef struct Tlut_8005326C { s32 unk0; u32 format; s32 data; } Tlut_8005326C;
-typedef struct Image_8005326C { u32 magic; u32 format; } Image_8005326C;
-/* the lists hold handles (a pointer in a struct of its own), which are copied by value */
-typedef struct ImageRef_8005326C { Image_8005326C *image; } ImageRef_8005326C;
-typedef struct TlutRef_8005326C { Tlut_8005326C *tlut; } TlutRef_8005326C;
-typedef struct Item_8005326C { ImageRef_8005326C ref; s32 mips; } Item_8005326C;
-typedef struct Palette_8005326C { TlutRef_8005326C ref; s32 unk4; } Palette_8005326C;
-typedef struct Slot_8005326C { u8 pad0[0x38]; s32 mips; Image_8005326C *image; Tlut_8005326C *tlut; u8 pad44[0x78 - 0x44]; } Slot_8005326C;
-typedef struct Set_8005326C { void *renderer; s32 used; Slot_8005326C slots[64]; } Set_8005326C;
+/* the entries of TextureRef and PaletteRef, with the pointer in a struct of its own: it is copied by value */
+typedef struct TexImageRef { TextureData *image; } TexImageRef;
+typedef struct TexPaletteRef { PaletteData *palette; } TexPaletteRef;
+typedef struct TexImageItem { TexImageRef ref; s32 mips; } TexImageItem;
+typedef struct TexPaletteItem { TexPaletteRef ref; s32 unk4; } TexPaletteItem;
 
-static inline s32 IsSupported_8005326C(u32 format) {
+static inline s32 TexSet_IsImageFormat(u32 format) {
     switch (format) {
     case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 8: case 9: case 10: case 14: case 17: case 19: case 22: case 32: case 34: case 35:
     case 38: case 39: case 40: case 41: case 42: case 43: case 44: case 48: case 57: case 58: case 60:
@@ -506,22 +420,22 @@ static inline s32 IsSupported_8005326C(u32 format) {
     }
 }
 
-static inline s32 IsBadTlut_8005326C(const Tlut_8005326C *tlut) {
-    if (tlut == 0) return 1;
-    if (tlut->format > 2) return 1;
-    return tlut->data == 0;
+static inline s32 TexSet_IsBadPalette(const PaletteData *palette) {
+    if (palette == 0) return 1;
+    if (palette->format > 2) return 1;
+    return palette->colors == 0;
 }
 
-static inline Slot_8005326C *NextSlot_8005326C(Set_8005326C *set) {
-    s32 offset = set->used * sizeof(Slot_8005326C);
+static inline TexSlot *TexSet_TakeSlot(TexSet *set) {
+    s32 offset = set->used * sizeof(TexSlot);
     set->used++;
-    return (Slot_8005326C *)((u8 *)set->slots + offset);
+    return (TexSlot *)((u8 *)set->slots + offset);
 }
 
 /* fills the texture slots from a list of images and palettes; an image with mip levels keeps the following entries as its levels */
-s32 TexSet_AddImages(Set_8005326C *set, Item_8005326C *items, Palette_8005326C *palettes) {
-    Slot_8005326C *mipSlot;
-    Slot_8005326C *slot;
+s32 TexSet_AddImages(TexSet *set, TexImageItem *items, TexPaletteItem *palettes) {
+    TexSlot *mipSlot;
+    TexSlot *slot;
     s32 inMips = 0;
 
     for (; items->ref.image != 0; items++, palettes++) {
@@ -531,34 +445,34 @@ s32 TexSet_AddImages(Set_8005326C *set, Item_8005326C *items, Palette_8005326C *
                 inMips = 0;
             }
         } else if (items->mips != 0) {
-            ImageRef_8005326C image;
-            TlutRef_8005326C palette;
+            TexImageRef image;
+            TexPaletteRef palette;
 
-            mipSlot = NextSlot_8005326C(set);
+            mipSlot = TexSet_TakeSlot(set);
             if (mipSlot == 0) return 0;
             image = items->ref;
-            if (image.image->magic == 'COMP') return 0;
-            if (!IsSupported_8005326C(image.image->format)) return 0;
+            if (*(u32 *)image.image == 'COMP') return 0;
+            if (!TexSet_IsImageFormat(image.image->format)) return 0;
             mipSlot->image = image.image;
             palette = palettes->ref;
-            if (palette.tlut != 0) {
-                if (!IsBadTlut_8005326C(palette.tlut)) mipSlot->tlut = palette.tlut;
+            if (palette.palette != 0) {
+                if (!TexSet_IsBadPalette(palette.palette)) mipSlot->palette = palette.palette;
             }
             mipSlot->mips = items->mips;
             inMips = 1;
         } else {
-            ImageRef_8005326C image;
-            TlutRef_8005326C palette;
+            TexImageRef image;
+            TexPaletteRef palette;
 
-            slot = NextSlot_8005326C(set);
+            slot = TexSet_TakeSlot(set);
             if (slot == 0) return 0;
             image = items->ref;
-            if (image.image->magic == 'COMP') return 0;
-            if (!IsSupported_8005326C(image.image->format)) return 0;
+            if (*(u32 *)image.image == 'COMP') return 0;
+            if (!TexSet_IsImageFormat(image.image->format)) return 0;
             slot->image = image.image;
             palette = palettes->ref;
-            if (palette.tlut != 0) {
-                if (!IsBadTlut_8005326C(palette.tlut)) slot->tlut = palette.tlut;
+            if (palette.palette != 0) {
+                if (!TexSet_IsBadPalette(palette.palette)) slot->palette = palette.palette;
             }
         }
     }
@@ -566,7 +480,7 @@ s32 TexSet_AddImages(Set_8005326C *set, Item_8005326C *items, Palette_8005326C *
 }
 #pragma pop
 
-void TexSet_LoadImage(TexSet *arg0, const TexImage *arg1, s32 arg2) {
+void TexSet_LoadImage(TexSet *arg0, const TextureData *arg1, s32 arg2) {
     void GXInitTexObjCI(void *, void *, u16, u16, s32, s32, s32, u8, u32);
     void GXInitTexObj(void *, void *, u16, u16, s32, s32, s32, u8);
     void GXInitTexObjLOD(void *, s32, s32, f32, f32, f32, u8, u8, s32);
@@ -575,10 +489,10 @@ void TexSet_LoadImage(TexSet *arg0, const TexImage *arg1, s32 arg2) {
     void GXLoadTexMtxImm(void *, s32, s32);
     M2C_UNK GXSetTexCoordGen2(s32, s32, s32, s32, s32, s32);
     extern u8 gTexRegions[];
-    extern f32 lbl_8031A208;
-    extern u8 lbl_8031AE68;
-    extern u8 lbl_8031AE69;
-    extern s32 lbl_8031AE6C;
+    extern f32 gTexLodBias;
+    extern u8 gTexLodBiasClamp;
+    extern u8 gTexEdgeLod;
+    extern s32 gTexMaxAniso;
     TexSlot *entry = &arg0->slots[arg2];
     s32 wrapS;
     s32 wrapT;
@@ -607,18 +521,18 @@ void TexSet_LoadImage(TexSet *arg0, const TexImage *arg1, s32 arg2) {
         minFilter = 1;
         magFilter = 1;
     }
-    if (IsIndexed_80053464(entry->image->format)) {
-        GXInitTexObjCI(entry->obj, arg1->data, arg1->width, arg1->height, arg1->format, wrapS, wrapT, mip, entry->palette);
+    if (TexSet_IsIndexedFormat(entry->image->format)) {
+        GXInitTexObjCI(entry->texObj, arg1->pixels, arg1->width, arg1->height, arg1->format, wrapS, wrapT, mip, entry->tlut);
     } else {
-        GXInitTexObj(entry->obj, arg1->data, arg1->width, arg1->height, arg1->format, wrapS, wrapT, mip);
+        GXInitTexObj(entry->texObj, arg1->pixels, arg1->width, arg1->height, arg1->format, wrapS, wrapT, mip);
     }
     if (mip != 0) {
-        GXInitTexObjLOD(entry->obj, minFilter, magFilter, 0.0f, entry->mips, lbl_8031A208, lbl_8031AE68, lbl_8031AE69, lbl_8031AE6C);
+        GXInitTexObjLOD(entry->texObj, minFilter, magFilter, 0.0f, entry->mips, gTexLodBias, gTexLodBiasClamp, gTexEdgeLod, gTexMaxAniso);
     } else {
-        GXInitTexObjLOD(entry->obj, minFilter, magFilter, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+        GXInitTexObjLOD(entry->texObj, minFilter, magFilter, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     }
-    GXInitTexObjUserData(entry->obj, gTexRegions + 0xC0);
-    GXLoadTexObj(entry->obj, entry->map);
+    GXInitTexObjUserData(entry->texObj, gTexRegions + 0xC0);
+    GXLoadTexObj(entry->texObj, entry->map);
     coord = ((s32 (*)(void *))Gfx_AddTexCoord)(Engine_GetGraphics());
     if (entry->hasMatrix != 0) {
         GXLoadTexMtxImm(entry->matrix, 30, 0);
@@ -633,60 +547,60 @@ void TexSet_LoadImage(TexSet *arg0, const TexImage *arg1, s32 arg2) {
 extern u8 gTexRegions[224];
 extern u32 gPreloadTexObjs[];
 void GXLoadTexObjPreLoaded(void *, void *, s32);
-struct TexSet; struct TexImage; void TexSet_LoadImage(struct TexSet *, const struct TexImage *, s32);
-void TexSet_LoadPalette(Unk80053698Entry *arg0, const Unk80053698Desc *arg1, s32 arg2) {
-    Unk80053698Entry *entry = &arg0[arg2];
-    entry->paletteData = (Unk80053698Desc *)arg1;
-    entry->palette = 0;
-    GXInitTlutObj(entry->tlutObj, arg1->data, arg1->format, arg1->count);
-    GXLoadTlut(entry->tlutObj, entry->palette);
+struct TexSet; struct TextureData; void TexSet_LoadImage(struct TexSet *, const struct TextureData *, s32);
+void TexSet_LoadPalette(TexSet *arg0, const PaletteData *arg1, s32 arg2) {
+    TexSlot *entry = &arg0->slots[arg2];
+    entry->palette = arg1;
+    entry->tlut = 0;
+    GXInitTlutObj(entry->tlutObj, (s32)arg1->colors, arg1->format, arg1->count);
+    GXLoadTlut(entry->tlutObj, entry->tlut);
 }
 
 void TexSet_SetTexObj(void *arg0, s32 arg1, s32 *__restrict arg2, s32 arg3) {
     TexSlot *entry = &((TexSet *)arg0)->slots[arg1];
     entry->map = arg3;
-    entry->obj[0] = arg2[0];
-    entry->obj[1] = arg2[1];
-    entry->obj[2] = arg2[2];
-    entry->obj[3] = arg2[3];
-    entry->obj[4] = arg2[4];
-    entry->obj[5] = arg2[5];
-    entry->obj[6] = arg2[6];
-    entry->obj[7] = arg2[7];
+    entry->texObj[0] = arg2[0];
+    entry->texObj[1] = arg2[1];
+    entry->texObj[2] = arg2[2];
+    entry->texObj[3] = arg2[3];
+    entry->texObj[4] = arg2[4];
+    entry->texObj[5] = arg2[5];
+    entry->texObj[6] = arg2[6];
+    entry->texObj[7] = arg2[7];
 }
 
 void TexSet_SetMatrix(void *arg0, s32 arg1, s32 *__restrict arg2) {
     TexSlot *entry = &((TexSet *)arg0)->slots[arg1];
     entry->hasMatrix = 1;
-    ((s32 *)entry->matrix)[0] = arg2[0];
-    ((s32 *)entry->matrix)[1] = arg2[1];
-    ((s32 *)entry->matrix)[2] = arg2[2];
-    ((s32 *)entry->matrix)[3] = arg2[3];
-    ((s32 *)entry->matrix)[4] = arg2[4];
-    ((s32 *)entry->matrix)[5] = arg2[5];
-    ((s32 *)entry->matrix)[6] = arg2[6];
-    ((s32 *)entry->matrix)[7] = arg2[7];
-    ((s32 *)entry->matrix)[8] = arg2[8];
-    ((s32 *)entry->matrix)[9] = arg2[9];
-    ((s32 *)entry->matrix)[10] = arg2[10];
-    ((s32 *)entry->matrix)[11] = arg2[11];
+    entry->matrix[0][0] = arg2[0];
+    entry->matrix[0][1] = arg2[1];
+    entry->matrix[0][2] = arg2[2];
+    entry->matrix[0][3] = arg2[3];
+    entry->matrix[1][0] = arg2[4];
+    entry->matrix[1][1] = arg2[5];
+    entry->matrix[1][2] = arg2[6];
+    entry->matrix[1][3] = arg2[7];
+    entry->matrix[2][0] = arg2[8];
+    entry->matrix[2][1] = arg2[9];
+    entry->matrix[2][2] = arg2[10];
+    entry->matrix[2][3] = arg2[11];
 }
 
 void TexSet_Reload(void *arg0, s32 arg1) {
-    Unk80053698Entry *entry = &((Unk80053698Entry *)arg0)[arg1];
+    TexSlot *entry = &((TexSet *)arg0)->slots[arg1];
     s32 slot;
-    Unk80053698Desc *d = entry->paletteData;
+    const PaletteData *d = entry->palette;
     if (d != 0) {
-        entry->paletteData = d;
-        entry->palette = 0;
-        GXInitTlutObj(entry->tlutObj, d->data, d->format, d->count);
-        GXLoadTlut(entry->tlutObj, entry->palette);
+        entry->palette = d;
+        entry->tlut = 0;
+        GXInitTlutObj(entry->tlutObj, (s32)d->colors, d->format, d->count);
+        GXLoadTlut(entry->tlutObj, entry->tlut);
     }
-    slot = *(s32 *)((u8 *)entry + 0x7C);
+    slot = entry->preload;
     if (slot >= 0) {
         GXLoadTexObjPreLoaded(((u8 *)gPreloadTexObjs) + slot * 0x20, gTexRegions + slot * 0x10, 0);
     } else {
-        TexSet_LoadImage((struct TexSet *)arg0, *(struct TexImage **)((u8 *)entry + 0x44), arg1);
+        TexSet_LoadImage((struct TexSet *)arg0, entry->image, arg1);
     }
 }
 
@@ -701,22 +615,22 @@ s32 TexSet_GetCurrent(TexSet *arg0) {
 u16 TexSet_GetWidth(void *arg0, s32 arg1) {
     s32 GXGetTexObjWidth(void *);
     TexSlot *entry = &((TexSet *)arg0)->slots[arg1];
-    const TexImage *desc = entry->image;
+    const TextureData *desc = entry->image;
     if (desc != 0) {
         return desc->width;
     }
-    return GXGetTexObjWidth(entry->obj);
+    return GXGetTexObjWidth(entry->texObj);
 }
 
 u16 TexSet_GetHeight(void *arg0, s32 arg1) {
     s32 GXGetTexObjHeight(void *);
     TexSlot *entry = &((TexSet *)arg0)->slots[arg1];
-    const TexImage *desc = entry->image;
+    const TextureData *desc = entry->image;
     u16 result;
     if (desc != 0) {
         result = desc->height;
     } else {
-        result = GXGetTexObjHeight(entry->obj);
+        result = GXGetTexObjHeight(entry->texObj);
     }
     return result;
 }
@@ -746,10 +660,10 @@ s32 TexSet_GetTexRegion(void *object) {
     return GXGetTexObjUserData(object);
 }
 
-f32 lbl_8031A208 = -3.5f;
+f32 gTexLodBias = -3.5f;
 u32 gPreloadTexObjs[96];
 u8 gTexRegions[224];
 
-s32 lbl_8031AE6C;
-u8 lbl_8031AE69;
-u8 lbl_8031AE68;
+s32 gTexMaxAniso;
+u8 gTexEdgeLod;
+u8 gTexLodBiasClamp;

@@ -137,6 +137,7 @@ carga sola. Se elige un archivo en la lista de la izquierda para ver sus diferen
 - [El partido: lanzar, batear, pelota, defensa y CPU, con sus fórmulas](docs/es/partido.md)
 - [Cámaras](docs/es/camaras.md) y [estadios](docs/es/estadios.md)
 - [Modo Temporada](docs/es/temporada.md)
+- [Modo MLB Life](docs/es/mlb-life.md)
 - [Las partidas guardadas](docs/es/partidas.md)
 - [Curiosidades y fallos del original](docs/es/curiosidades.md)
 - [De dónde viene cada biblioteca](docs/es/bibliotecas.md)

@@ -12,6 +12,79 @@
 #include "engine/memory.h"
 #include "engine/model/shape.h"
 #include "engine/system/engine.h"
+
+/* A controller, as the library of the HOME menu wants it (HBMKPadData). */
+typedef struct HomeMenuController {
+    /* 0 */ KpadStatus *status;
+    /* 4 */ f32 x, y;
+    /* C */ s32 deviceType;
+} HomeMenuController;
+
+/* What the library needs to start (HBMDataInfo). */
+typedef struct HomeMenuData {
+    /* 00 */ void *layout;
+    /* 04 */ void *speakerSounds;
+    /* 08 */ void *messages;
+    /* 0C */ void *config;
+    /* 10 */ void *memory;
+    /* 14 */ s32 (*soundCallback)(void);
+    /* 18 */ s32 backFlag;
+    /* 1C */ u32 language;
+    /* 20 */ s32 cursor;
+    /* 24 */ s32 messageFlag;
+    /* 28 */ s32 configSize;
+    /* 2C */ s32 memorySize;
+    /* 30 */ f32 frameDelta;
+    /* 34 */ f32 adjustX, adjustY;
+    /* 3C */ void *allocator;
+} HomeMenuData;
+
+/* The HOME menu: its files, its data for the SDK, and the icon that says it is not available. */
+typedef struct HomeMenu {
+    /* 0000 */ void *vtbl;
+    /* 0004 */ s32 state;
+    /* 0008 */ MethodData update;     /* gHomeMenuStates */
+    /* 0014 */ MethodData draw;       /* gHomeMenuDrawStates */
+    /* 0020 */ GXRenderModeObj *renderMode;
+    /* 0024 */ void *iconPalette;
+    /* 0028 */ s32 tvFormat;          /* 1: PAL */
+    /* 002C */ HomeMenuData data;
+    /* 006C */ HomeMenuController controllers[4];
+    /* 00AC */ s32 wideScreen;
+    /* 00B0 */ s32 iconState;         /* 0 appears, 1 stays, 2 goes, 3 ends */
+    /* 00B4 */ u8 filesReady;
+    /* 00B8 */ u32 startTick;
+    /* 00BC */ u8 iconAlpha;
+    /* 00C0 */ s32 probe[4];          /* WPADProbe */
+    /* 00D0 */ s32 deviceType[4];
+    /* 00E0 */ s32 cursorMoved;       /* with the buttons or the stick: the pointer is not used */
+    /* 00E4 */ s32 soundFade;
+    /* 00E8 */ s32 soundFadeMax;
+    /* 00EC */ KpadStatus now[4][16];
+    /* 21EC */ KpadStatus last[4][16];
+    /* 42EC */ s32 fadeState;         /* 0, 1 the sound comes back; 2, 3 it goes away; 4, 5 nothing */
+    /* 42F0 */ u8 homePressed;
+    /* 42F4 */ GfxMtx34 view;
+    /* 4324 */ s32 blocked;
+    /* 4328 */ s32 soundWork;
+    /* 432C */ void *soundFile;
+    /* 4330 */ u8 savedLighting;
+    /* 4334 */ s32 files;             /* HomeMenuFiles */
+} HomeMenu;
+
+/* The sound of a remote while the menu is open. */
+typedef struct HomeMenuSpeaker {
+    /* 0000 */ u8 pad0[0x60];
+    /* 0060 */ u8 active;
+    /* 0061 */ u8 encodeState[0x20];
+    /* 0084 */ s32 firstPacket;
+    /* 0088 */ u8 pad88[4];
+    /* 008C */ s32 sendResult;
+    /* 0090 */ s16 samples[40];
+    /* 00E0 */ u8 encoded[20];
+    /* 00F4 */ u8 padF4[0x3E58 - 0xF4];
+} HomeMenuSpeaker;
+
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -19,18 +92,12 @@ extern "C" {
 void *HomeMenu_Destroy(void *, s32);
 s32 HomeMenu_Get(void);
 s32 HomeMenu_IsOpen(void);
-void fn_8004D91C(void *);
+void HomeMenu_DrawThunk(void *);
 #ifdef __cplusplus
 }
 #endif
 extern s8 gHomeMenuBlocked;
 
-#pragma cplusplus on
-struct Vec4_42730 {
-    f32 x, y, z, w;
-    Vec4_42730(f32 x_, f32 y_, f32 z_, f32 w_) : x(x_), y(y_), z(z_), w(w_) {}
-} __attribute__((aligned(16)));
-#pragma cplusplus reset
 
 #pragma cplusplus on
 /* a pointer to a method as the compiler writes it: the offset of the object, no virtual index, the function */
@@ -44,7 +111,7 @@ extern "C" MethodData gHomeMenuDrawStates[];
 void *memcpy(void *, const void *, unsigned long);
 void *memset(void *, int, unsigned long);
 
-extern u8 lbl_8031AE10;
+extern u8 gHomeMenuForcePress;
 extern s32 gHomeMenuIconShown;
 extern u32 OSGetTick(void);
 
@@ -128,9 +195,6 @@ void GXSetViewport(f32, f32, f32, f32, f32, f32);
 
 void GXLoadPosMtxImm(GfxMtx34 *, s32);
 
-#define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
-#define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
-#define ABS_466D8(a) ((a) >= 0 ? (a) : -(a))
 
 #pragma use_lmw_stmw on
 
@@ -147,9 +211,6 @@ void GXBegin(s32, s32, s32);
 /* Clears the colour, alpha and depth asked for by drawing a quad over the whole screen, and puts the state back. */
 #pragma pop
 
-#define GFX_MAX(a, b) ((a) > (b) ? (a) : (b))
-#define GFX_MIN(a, b) ((a) > (b) ? (b) : (a))
-#define GFX_ABS(a) ((a) >= 0 ? (a) : -(a))
 
 #pragma scheduling 603
 #pragma scheduling 750
@@ -159,12 +220,10 @@ void GXBegin(s32, s32, s32);
 
 #pragma push
 #pragma fp_contract off
-#define GX_FIFO_F32 (*(volatile f32 *)0xCC008000)
 
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
-#define GX_FIFO_F32_8004A0B0 (*(volatile f32 *)0xCC008000)
 
 #pragma pop
 
@@ -172,7 +231,6 @@ void GXBegin(s32, s32, s32);
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
-#define GX_FIFO_F32_8004ABA4 (*(volatile f32 *)0xCC008000)
 
 #pragma pop
 
@@ -180,13 +238,10 @@ void GXSetZMode(u8, s32, u8);
 
 void GXSetCullMode(s32);
 
-#define MAX_4C3E0(a, b) ((a) > (b) ? (a) : (b))
-#define MIN_4C3E0(a, b) ((a) > (b) ? (b) : (a))
-#define ABS_4C3E0(a) ((a) >= 0 ? (a) : -(a))
 
 #pragma use_lmw_stmw on
 void HomeMenu_StreamSpeakers(void) {
-    extern u8 lbl_802A5B70[];
+    extern HomeMenuSpeaker gHomeMenuSpeakers[4];
     extern u32 OSDisableInterrupts(void);
     extern void OSRestoreInterrupts(u32);
     extern s32 AXRmtGetSamples(s32, void *, s32);
@@ -194,37 +249,37 @@ void HomeMenu_StreamSpeakers(void) {
     extern void WENCGetEncodeData(void *, s32, void *, s32, void *);
     extern s32 WPADCanSendStreamData(s32);
     extern s32 WPADSendStreamData(s32, void *, s32);
-    u8 *var_r30;
-    s32 var_r29;
-    s32 var_r28;
-    u32 var_r27;
+    HomeMenuSpeaker *speaker;
+    s32 channel;
+    s32 taken;
+    u32 interrupts;
     s32 temp_r0;
     s32 reset;
 
-    var_r28 = 0;
-    var_r29 = 0;
-    var_r30 = lbl_802A5B70;
+    taken = 0;
+    channel = 0;
+    speaker = gHomeMenuSpeakers;
     do {
-        if (AXRmtGetSamples(var_r29, var_r30 + 0x90, 0x28) == 0x28) {
-            var_r28 = 1;
-            if (var_r30[0x60] != 0) {
-                var_r27 = OSDisableInterrupts();
-                if (WPADCanSendStreamData(var_r29) != 0) {
-                    temp_r0 = *(s32 *)(var_r30 + 0x84);
+        if (AXRmtGetSamples(channel, speaker->samples, 0x28) == 0x28) {
+            taken = 1;
+            if (speaker->active != 0) {
+                interrupts = OSDisableInterrupts();
+                if (WPADCanSendStreamData(channel) != 0) {
+                    temp_r0 = speaker->firstPacket;
                     reset = temp_r0 == 0;
                     if (temp_r0 != 0) {
-                        *(s32 *)(var_r30 + 0x84) = 0;
+                        speaker->firstPacket = 0;
                     }
-                    WENCGetEncodeData(var_r30 + 0x61, reset, var_r30 + 0x90, 0x28, var_r30 + 0xE0);
-                    *(s32 *)(var_r30 + 0x8C) = WPADSendStreamData(var_r29, var_r30 + 0xE0, 0x14);
+                    WENCGetEncodeData(speaker->encodeState, reset, speaker->samples, 0x28, speaker->encoded);
+                    speaker->sendResult = WPADSendStreamData(channel, speaker->encoded, 0x14);
                 }
-                OSRestoreInterrupts(var_r27);
+                OSRestoreInterrupts(interrupts);
             }
         }
-        var_r29 += 1;
-        var_r30 += 0x3E58;
-    } while (var_r29 < 4);
-    if (var_r28 != 0) {
+        channel += 1;
+        speaker++;
+    } while (channel < 4);
+    if (taken != 0) {
         AXRmtAdvancePtr(0x28);
     }
 }
@@ -240,41 +295,41 @@ void HomeMenu_OnSpeakerOn(u32 arg0, s32 arg1) {
 }
 
 void HomeMenu_OnSpeakerOff(u32 arg0, s32 arg1) {
- extern u8 lbl_802A5B70[];
+ extern HomeMenuSpeaker gHomeMenuSpeakers[4];
  if (arg0 >= 4) return;
  if (arg1 != 0) return;
- lbl_802A5B70[arg0*0x3E58+0x60]=0;
+ gHomeMenuSpeakers[arg0].active = 0;
 }
 
 #pragma cplusplus on
 #pragma opt_propagation off
 extern "C" void HomeMenu_InitDisplayInfo(void *);
-extern "C" void *lbl_80155E78[];
+extern "C" void *gHomeMenuVtable[];
 extern "C" volatile s32 gHomeMenuDrawState;
 extern "C" s32 gHomeMenu;
 extern "C" PtmfHolder *HomeMenu_Create(PtmfHolder *arg0) {
     u8 *p = (u8 *)arg0;
     s32 zero = 0;
-    *(void **)p = ((u8 *)lbl_80155E78);
-    *(s32 *)(p + 0x20) = zero;
-    *(s32 *)(p + 0x28) = zero;
-    *(s32 *)(p + 0xAC) = zero;
-    *(s32 *)(p + 0xB0) = zero;
-    *(s32 *)(p + 0xB8) = zero;
-    *(u8 *)(p + 0xBC) = zero;
-    *(s32 *)(p + 0xE4) = zero;
-    *(s32 *)(p + 0xE8) = 0x3C0;
-    *(s32 *)(p + 0x42EC) = 5;
-    *(u8 *)(p + 0x42F0) = zero;
-    *(s32 *)(p + 0x4324) = 1;
-    *(s32 *)(p + 0x4328) = zero;
-    *(s32 *)(p + 0x432C) = zero;
-    *(s32 *)(p + 0x4334) = zero;
+    ((HomeMenu *)p)->vtbl = gHomeMenuVtable;
+    ((HomeMenu *)p)->renderMode = (GXRenderModeObj *)zero;
+    ((HomeMenu *)p)->tvFormat = zero;
+    ((HomeMenu *)p)->wideScreen = zero;
+    ((HomeMenu *)p)->iconState = zero;
+    ((HomeMenu *)p)->startTick = zero;
+    ((HomeMenu *)p)->iconAlpha = zero;
+    ((HomeMenu *)p)->soundFade = zero;
+    ((HomeMenu *)p)->soundFadeMax = 0x3C0;
+    ((HomeMenu *)p)->fadeState = 5;
+    ((HomeMenu *)p)->homePressed = zero;
+    ((HomeMenu *)p)->blocked = 1;
+    ((HomeMenu *)p)->soundWork = zero;
+    ((HomeMenu *)p)->soundFile = (void *)zero;
+    ((HomeMenu *)p)->files = zero;
     gHomeMenu = (s32)arg0;
-    *(s32 *)(p + 4) = zero;
+    ((HomeMenu *)p)->state = zero;
     arg0->pmf8 = ((StepMethod *)gHomeMenuStates)[zero];
     gHomeMenuDrawState = gHomeMenuDrawState;
-    *(void (PtmfHolder::**)())(p + 0x14) = ((StepMethod *)gHomeMenuDrawStates)[gHomeMenuDrawState];
+    *(StepMethod *)&((HomeMenu *)p)->draw = ((StepMethod *)gHomeMenuDrawStates)[gHomeMenuDrawState];
     HomeMenu_InitDisplayInfo(arg0);
     return arg0;
 }
@@ -282,24 +337,24 @@ extern "C" PtmfHolder *HomeMenu_Create(PtmfHolder *arg0) {
 #pragma cplusplus reset
 
 void *HomeMenu_Destroy(void *arg0, s32 arg1) {
-    extern void *lbl_80155E78[];
+    extern void *gHomeMenuVtable[];
     extern volatile s32 gHomeMenuDrawState;
     extern s32 gHomeMenuOpen;
     extern s32 gHomeMenu;
     void HBMDelete(void);
     void HBMDeleteSound(void);
     if (arg0 != 0) {
-        *(void **)arg0 = ((u8 *)lbl_80155E78);
-        if (*(s32 *)((char *)arg0 + 4) == 3) {
+        ((HomeMenu *)arg0)->vtbl = gHomeMenuVtable;
+        if (((HomeMenu *)arg0)->state == 3) {
             HBMDelete();
             HBMDeleteSound();
-            Memory_Free((void *)(*(s32 *)((char *)arg0 + 0x4328)));
-            Memory_Free((void *)(*(s32 *)((char *)arg0 + 0x432C)));
-            *(s32 *)((char *)arg0 + 0x4328) = 0;
-            *(s32 *)((char *)arg0 + 0x432C) = 0;
+            Memory_Free((void *)(((HomeMenu *)arg0)->soundWork));
+            Memory_Free((void *)((s32)((HomeMenu *)arg0)->soundFile));
+            ((HomeMenu *)arg0)->soundWork = 0;
+            ((HomeMenu *)arg0)->soundFile = (void *)0;
         }
         gHomeMenuDrawState = 0;
-        lbl_8031AE10 = 0;
+        gHomeMenuForcePress = 0;
         gHomeMenuBlocked = 0;
         gHomeMenuOpen = 0;
         gHomeMenu = 0;
@@ -317,18 +372,18 @@ extern "C" void HomeMenu_CheckBlockedPress(void *);
 #pragma opt_propagation off
 extern "C" void HomeMenu_UpdateFindFiles(PtmfHolder *arg0) {
     HomeMenu_CheckBlockedPress(arg0);
-    if ((*(s32 *)((char *)arg0 + 0x4334) = HomeMenuFiles_Get()) != 0) {
+    if ((((HomeMenu *)arg0)->files = HomeMenuFiles_Get()) != 0) {
         s32 i = 1;
-        *(s32 *)((char *)arg0 + 0x4) = i;
+        ((HomeMenu *)arg0)->state = i;
         arg0->pmf8 = ((StepMethod *)gHomeMenuStates)[i];
     }
 }
 
 extern "C" void HomeMenu_UpdateWaitFiles(PtmfHolder *arg0) {
     HomeMenu_CheckBlockedPress(arg0);
-    if ((u32)HomeMenuFiles_IsLoaded(*(void **)((char *)arg0 + 0x4334)) == 1) {
+    if ((u32)HomeMenuFiles_IsLoaded((void *)((HomeMenu *)arg0)->files) == 1) {
         s32 state = 2;
-        *(s32 *)((char *)arg0 + 0x4) = state;
+        ((HomeMenu *)arg0)->state = state;
         arg0->pmf8 = ((StepMethod *)gHomeMenuStates)[state];
     }
 }
@@ -341,7 +396,7 @@ extern "C" {
 extern u32 gHomeMenuSpeakerAlarm[];
 extern s8 gHomeMenuSpeakerOn[4];
 extern s32 gHomeMenuOpen;
-extern u8 lbl_802A5B70[];
+extern HomeMenuSpeaker gHomeMenuSpeakers[4];
 extern s32 lbl_8031AE20;
 void OSCreateAlarm(void *);
 s64 OSGetTime(void);
@@ -363,38 +418,13 @@ void HomeMenu_OnSpeakerOn(u32, s32);
 void HomeMenu_OnSpeakerOff(u32, s32);
 M2C_UNK VIWaitForRetrace();
 }
-/* One controller as the HOME menu library wants it. */
-struct HomeController_8004CA0C {
-    void *status;
-    f32 x;
-    f32 y;
-    s32 deviceType;
-};
-struct HomeMenu_8004CA0C {
-    u8 pad0[0x20];
-    s32 renderMode;
-    u8 pad24[0x6C - 0x24];
-    HomeController_8004CA0C controllers[4];
-    s32 wideScreen;
-    s32 frame;
-    u8 padB4[4];
-    u32 startTick;
-    u8 finished;
-    u8 padBD[0xE4 - 0xBD];
-    s32 soundFade;
-    s32 soundFadeMax;
-    u8 padEC[0x42EC - 0xEC];
-    s32 fadeState;
-    u8 homePressed;
-    u8 pad42F1[0x4324 - 0x42F1];
-    s32 kind;
-};
-struct Pad_8004CA0C {
+/* The pad of the game: the methods up to the one that says if a button is pressed. */
+struct HomeMenuPad {
     virtual void v08() = 0;
     virtual void v0C() = 0;
     virtual void v10() = 0;
     virtual void v14() = 0;
-    virtual s32 v18(s32) = 0;
+    virtual s32 IsPressed(s32) = 0;
 };
 #pragma push
 #pragma use_lmw_stmw on
@@ -402,41 +432,42 @@ struct Pad_8004CA0C {
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" { void HomeMenu_CheckBlockedPress(void *); void HomeMenu_SetupData(void *, void *); void HBMCreate(void *);   void HBMCreateSound(s32, s32, s32);
-Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *, s32);
+HomeMenuFileData HomeMenuFiles_GetFile(HomeMenuFiles *, s32);
 extern u8 gMem1Heap[]; extern volatile s32 gHomeMenuDrawState; }
 extern "C" void HomeMenu_UpdateCreate(void *arg0) {
     PtmfHolder *h = (PtmfHolder *)arg0;
     u8 *p = (u8 *)arg0;
     HomeMenu_CheckBlockedPress(p);
-    if (p[0xB4] == 1) {
-        Unk8004E52C file;
+    if (((HomeMenu *)p)->filesReady == 1) {
+        HomeMenuFileData file;
         void *copy;
         void *data;
         s32 size;
         s32 state;
+        /* data, added to the address: with &data the compiler keeps it in a register */
         HomeMenu_SetupData(p, p + 0x2C);
         HBMCreate(p + 0x2C);
-        *(s32 *)(p + 0x20) = (s32)&Engine_GetGraphics()->renderMode;
-        *(s32 *)(p + 0x42EC) = 5;
-        *(s32 *)(p + 0xE8) = 0x3C0;
+        ((HomeMenu *)p)->renderMode = &Engine_GetGraphics()->renderMode;
+        ((HomeMenu *)p)->fadeState = 5;
+        ((HomeMenu *)p)->soundFadeMax = 0x3C0;
         gHomeMenuSpeakerOn[0] = 0;
         gHomeMenuSpeakerOn[1] = 0;
         gHomeMenuSpeakerOn[2] = 0;
         gHomeMenuSpeakerOn[3] = 0;
-        *(s32 *)(p + 0x4328) = (s32)Heap_AllocFromTail(gMem1Heap, 0x18700, 0x40);
-        file = HomeMenuFiles_GetFile((Unk8004E52CObject *)*(s32 *)(p + 0x4334), 4);
-        size = file.unk8;
-        data = (void *)file.unk0;
+        ((HomeMenu *)p)->soundWork = (s32)Heap_AllocFromTail(gMem1Heap, 0x18700, 0x40);
+        file = HomeMenuFiles_GetFile((HomeMenuFiles *)((HomeMenu *)p)->files, 4);
+        size = file.paddedSize;
+        data = (void *)file.address;
         copy = (void *)Heap_AllocFromTail(&gMem2Heap, size, 0x20);
         memcpy(copy, data, size);
-        *(void **)(p + 0x432C) = copy;
-        HBMCreateSound((s32)copy, *(s32 *)(p + 0x4328), 0x18700);
+        ((HomeMenu *)p)->soundFile = copy;
+        HBMCreateSound((s32)copy, ((HomeMenu *)p)->soundWork, 0x18700);
         SoundChannel_ResetAllVoices();
         state = 3;
-        *(s32 *)(p + 4) = state;
+        ((HomeMenu *)p)->state = state;
         h->pmf8 = ((StepMethod *)gHomeMenuStates)[state];
         gHomeMenuDrawState = 1;
-        *(void (PtmfHolder::**)())(p + 0x14) = ((StepMethod *)gHomeMenuDrawStates)[gHomeMenuDrawState];
+        *(StepMethod *)&((HomeMenu *)p)->draw = ((StepMethod *)gHomeMenuDrawStates)[gHomeMenuDrawState];
     }
 }
 #pragma cplusplus reset
@@ -444,7 +475,7 @@ extern "C" void HomeMenu_UpdateCreate(void *arg0) {
 
 /* Runs the HOME button menu for one frame: opens it, waits for the choice, fades the sound. */
 extern "C" void HomeMenu_UpdateRun(void *arg0) {
-    HomeMenu_8004CA0C *self = (HomeMenu_8004CA0C *)arg0;
+    HomeMenu *self = (HomeMenu *)arg0;
     f32 matrix[4][4];
     s32 i;
 
@@ -458,10 +489,10 @@ extern "C" void HomeMenu_UpdateRun(void *arg0) {
     }
     if (gHomeMenuOpen == 0 && gHomeMenuIconShown == 0) {
         self->homePressed = 0;
-        if (((Pad_8004CA0C *)Engine_GetPad())->v18(14) != 0) {
+        if (((HomeMenuPad *)Engine_GetPad())->IsPressed(14) != 0) {
             self->homePressed = 1;
         }
-        if (lbl_8031AE10 == 1) {
+        if (gHomeMenuForcePress == 1) {
             self->homePressed = 1;
         }
         if (self->homePressed == 1) {
@@ -485,12 +516,12 @@ extern "C" void HomeMenu_UpdateRun(void *arg0) {
             GXSetProjection(matrix, 1);
             HBMSetAdjustFlag(1);
             HBMInit();
-            self->renderMode = (s32)&Engine_GetGraphics()->renderMode;
-            if (self->kind == 1) {
-                self->frame = 0;
+            self->renderMode = &Engine_GetGraphics()->renderMode;
+            if (self->blocked == 1) {
+                self->iconState = 0;
                 gHomeMenuIconShown = 1;
                 self->startTick = OSGetTick();
-                self->finished = 0;
+                self->iconAlpha = 0;
             } else {
                 gHomeMenuOpen = 1;
                 WPADControlMotor(0, 0);
@@ -544,14 +575,14 @@ extern "C" void HomeMenu_UpdateRun(void *arg0) {
                     VIWaitForRetrace();
                 }
             }
-            while (lbl_802A5B70[0x60] != 0 && lbl_802A5B70[0x3EB8] != 0 && lbl_802A5B70[0x7D10] != 0 && lbl_802A5B70[0xBB68] != 0) {
+            while (gHomeMenuSpeakers[0].active != 0 && gHomeMenuSpeakers[1].active != 0 && gHomeMenuSpeakers[2].active != 0 && gHomeMenuSpeakers[3].active != 0) {
             }
             OSCancelAlarm(((u8 *)gHomeMenuSpeakerAlarm));
             RemoteSpeaker_Resume();
             gHomeMenuOpen = 0;
         }
     }
-    lbl_8031AE10 = 0;
+    gHomeMenuForcePress = 0;
     switch (self->fadeState) {
     case 0:
         self->soundFade = 0;
@@ -586,41 +617,34 @@ extern "C" void HomeMenu_UpdateRun(void *arg0) {
 #pragma opt_optimizecontrolflow off
 /* While HOME is blocked, a press of HOME only shows the "not available" icon. */
 extern "C" void HomeMenu_CheckBlockedPress(void *arg0) {
-    struct Pad {
-        virtual void v08() = 0;
-        virtual void v0C() = 0;
-        virtual void v10() = 0;
-        virtual void v14() = 0;
-        virtual s32 v18(s32) = 0;
-    };
     f32 matrix[4][4];
     u8 *self = (u8 *)arg0;
     if (gHomeMenuIconShown == 0) {
-        switch (*(s32 *)(self + 0x4324)) {
+        switch (((HomeMenu *)self)->blocked) {
         case 1:
-            *(u8 *)(self + 0x42F0) = 0;
-            if (((Pad *)Engine_GetPad())->v18(0xE) != 0) {
-                *(u8 *)(self + 0x42F0) = 1;
+            ((HomeMenu *)self)->homePressed = 0;
+            if (((HomeMenuPad *)Engine_GetPad())->IsPressed(0xE) != 0) {
+                ((HomeMenu *)self)->homePressed = 1;
             }
-            if (lbl_8031AE10 == 1) {
-                *(u8 *)(self + 0x42F0) = 1;
+            if (gHomeMenuForcePress == 1) {
+                ((HomeMenu *)self)->homePressed = 1;
             }
-            if ((s32)*(u8 *)(self + 0x42F0) != 0) {
+            if ((s32)((HomeMenu *)self)->homePressed != 0) {
                 s32 zero;
-                if (*(s32 *)(self + 0xAC) == 0) {
+                if (((HomeMenu *)self)->wideScreen == 0) {
                     C_MTXOrtho(matrix, 228.0f, (-228.0f), (-304.0f), 304.0f, 0.0f, 500.0f);
                 } else {
                     C_MTXOrtho(matrix, 228.0f, (-228.0f), (-416.0f), 416.0f, 0.0f, 500.0f);
                 }
                 GXSetProjection(matrix, 1);
-                *(s32 *)(self + 0x20) = (s32)&Engine_GetGraphics()->renderMode;
+                ((HomeMenu *)self)->renderMode = &Engine_GetGraphics()->renderMode;
                 zero = 0;
-                *(s32 *)(self + 0xB0) = zero;
+                ((HomeMenu *)self)->iconState = zero;
                 gHomeMenuIconShown = 1;
-                *(u32 *)(self + 0xB8) = OSGetTick();
-                *(u8 *)(self + 0xBC) = zero;
+                ((HomeMenu *)self)->startTick = OSGetTick();
+                ((HomeMenu *)self)->iconAlpha = zero;
             }
-            lbl_8031AE10 = 0;
+            gHomeMenuForcePress = 0;
             break;
         }
     }
@@ -633,51 +657,9 @@ void HomeMenu_DrawNone(void) {
 #pragma push
 #pragma dont_inline on
 #pragma opt_optimizecontrolflow off
-typedef struct HomeMenu_8004D48C {
-    u8 pad0[0xAC];
-    s32 wideScreen;
-    s32 iconState;
-    u8 padB4[4];
-    u32 startTick;
-    u8 iconAlpha;
-    u8 padBD[0x42F4 - 0xBD];
-    GfxMtx34 view;
-    u8 pad4324[0x4330 - 0x4324];
-    u8 savedZCompLoc;
-} HomeMenu_8004D48C;
 #pragma push
 #pragma dont_inline off
-typedef struct { f32 x, y; } Vec2_8004CFE0;
-typedef struct { f32 x, y, z; } Vec3_8004CFE0;
-/* State of one Wii Remote as the pad library returns it. */
-typedef struct {
-    u32 hold, trig, release;
-    Vec3_8004CFE0 acc;
-    f32 accValue, accSpeed;
-    Vec2_8004CFE0 pos, vec;
-    f32 speed;
-    Vec2_8004CFE0 horizon, horiVec;
-    f32 horiSpeed, dist, distVec, distSpeed;
-    Vec2_8004CFE0 accVertical;
-    u8 deviceType;
-    s8 error;
-    s8 pointerValid;
-    u8 dataFormat;
-    struct { u32 hold, trig, release; Vec2_8004CFE0 lstick, rstick; f32 ltrigger, rtrigger; } ext;
-} PadStatus_8004CFE0;
-typedef struct { PadStatus_8004CFE0 *status; f32 x, y; s32 deviceType; } Controller_8004CFE0;
-typedef struct {
-    u8 pad0[0x6C];
-    Controller_8004CFE0 controllers[4];
-    u8 padAC[0xC0 - 0xAC];
-    s32 probe[4];
-    s32 deviceType[4];
-    s32 moved;
-    u8 padE4[0xEC - 0xE4];
-    PadStatus_8004CFE0 now[4][16];
-    PadStatus_8004CFE0 last[4][16];
-} HomeMenu_8004CFE0;
-static inline void Copy_8004CFE0(PadStatus_8004CFE0 *d, PadStatus_8004CFE0 *s) {
+static inline void HomeMenu_CopyStatus(KpadStatus *d, KpadStatus *s) {
     d->hold = s->hold;
     d->trig = s->trig;
     d->release = s->release;
@@ -700,7 +682,7 @@ static inline void Copy_8004CFE0(PadStatus_8004CFE0 *d, PadStatus_8004CFE0 *s) {
     d->dataFormat = s->dataFormat;
     d->ext = s->ext;
 }
-static inline f32 Clamp_8004CFE0(f32 v) {
+static inline f32 HomeMenu_ClampCursor(f32 v) {
     if (v > 1.0f) {
         v = 1.0f;
     } else if (v < -1.0f) {
@@ -708,14 +690,14 @@ static inline f32 Clamp_8004CFE0(f32 v) {
     }
     return v;
 }
-static inline s32 MoveByStick_8004CFE0(Controller_8004CFE0 *c, f32 x, f32 y) {
+static inline s32 HomeMenu_MoveCursorByStick(HomeMenuController *c, f32 x, f32 y) {
     f32 dx = x / 28.444445f;
     f32 dy = y / 28.444445f;
-    dx = Clamp_8004CFE0(dx);
-    dy = Clamp_8004CFE0(dy);
+    dx = HomeMenu_ClampCursor(dx);
+    dy = HomeMenu_ClampCursor(dy);
     if (0.0f == dx && 0.0f == dy) return 0;
-    c->x = Clamp_8004CFE0(c->x + dx);
-    c->y = Clamp_8004CFE0(c->y - dy);
+    c->x = HomeMenu_ClampCursor(c->x + dx);
+    c->y = HomeMenu_ClampCursor(c->y - dy);
     return 1;
 }
 /* Reads the four controllers for the HOME menu: buttons, pointer, and the pointer moved by the extension's stick. */
@@ -725,7 +707,7 @@ void HomeMenu_ReadControllers(void *arg0) {
     void WPADDisconnect(s32);
     s32 HomeMenu_MoveCursorByDpad(void *, u32, f32 *);
     s32 i;
-    HomeMenu_8004CFE0 *self = arg0;
+    HomeMenu *self = arg0;
 
     for (i = 0; i < 4; i++) {
         if ((u32)i < 2) {
@@ -733,17 +715,17 @@ void HomeMenu_ReadControllers(void *arg0) {
             self->controllers[i].deviceType = self->deviceType[i];
             if (KPADRead(i, self->now[i], 16) == 0) {
                 if (self->probe[i] == -1) {
-                    memset(self->now[i], 0, sizeof(PadStatus_8004CFE0));
+                    memset(self->now[i], 0, sizeof(KpadStatus));
                 } else {
-                    Copy_8004CFE0(&self->now[i][0], &self->last[i][0]);
+                    HomeMenu_CopyStatus(&self->now[i][0], &self->last[i][0]);
                 }
             }
             if ((u32)(self->probe[i] + 4) <= 2 || self->probe[i] == -7 || self->probe[i] == 0) {
                 self->controllers[i].status = self->now[i];
-                Copy_8004CFE0(&self->last[i][0], &self->now[i][0]);
-                self->moved = HomeMenu_MoveCursorByDpad(self, self->controllers[i].status->ext.hold, &self->controllers[i].x);
-                self->moved |= MoveByStick_8004CFE0(&self->controllers[i], self->controllers[i].status->ext.lstick.x, self->controllers[i].status->ext.lstick.y);
-                if (self->moved == 0 && self->controllers[i].status->pointerValid > 0) {
+                HomeMenu_CopyStatus(&self->last[i][0], &self->now[i][0]);
+                self->cursorMoved = HomeMenu_MoveCursorByDpad(self, self->controllers[i].status->ext.classic.hold, &self->controllers[i].x);
+                self->cursorMoved |= HomeMenu_MoveCursorByStick(&self->controllers[i], self->controllers[i].status->ext.classic.lstick.x, self->controllers[i].status->ext.classic.lstick.y);
+                if (self->cursorMoved == 0 && self->controllers[i].status->pointerValid > 0) {
                     self->controllers[i].x = self->controllers[i].status->pos.x;
                     self->controllers[i].y = self->controllers[i].status->pos.y;
                 }
@@ -765,7 +747,7 @@ void HomeMenu_Draw(void *arg0) {
     void PSMTXIdentity(GfxMtx34 *);
     void GXSetScissor(s32, s32, s32, s32);
     void HomeMenu_PrepareDraw(void *);
-    HomeMenu_8004D48C *self = arg0;
+    HomeMenu *self = arg0;
     GfxState *gfx;
     GfxMtx44 *proj;
     s32 h;
@@ -848,7 +830,7 @@ void HomeMenu_Draw(void *arg0) {
         Gfx_ResetTevStages(Engine_GetGraphics());
         Gfx_ResetTexMaps(Engine_GetGraphics());
         Gfx_ResetTexCoords(Engine_GetGraphics());
-        Gfx_SetLighting(Engine_GetGraphics(), self->savedZCompLoc);
+        Gfx_SetLighting(Engine_GetGraphics(), self->savedLighting);
     }
 }
 #pragma pop
@@ -866,7 +848,7 @@ s32 HomeMenu_Get(void) {
 s32 HomeMenu_SoundCallback(void) { return 0; }
 
 void HomeMenu_SetFilesReady(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0xB4) = 1;
+    ((HomeMenu *)arg0)->filesReady = 1;
 }
 
 #pragma cplusplus on
@@ -875,16 +857,16 @@ extern "C" void HomeMenu_Update(PtmfHolder *arg0) { (arg0->*(arg0->pmf8))(); }
 #pragma cplusplus reset
 
 void HomeMenu_Draw(void *);
-void fn_8004D91C(void *arg0) { HomeMenu_Draw(arg0); }
+void HomeMenu_DrawThunk(void *arg0) { HomeMenu_Draw(arg0); }
 
 /* HOME is blocked while a movie plays or when the game asked for it. */
 void HomeMenu_UpdateBlocked(void *arg0) {
     if ((u32)Movie_IsAnyPlaying() == 1) {
-        M2C_FIELD(arg0, s32 *, 0x4324) = 1;
+        ((HomeMenu *)arg0)->blocked = 1;
     } else if ((u8)gHomeMenuBlocked == 1) {
-        M2C_FIELD(arg0, s32 *, 0x4324) = 1;
-    } else if (M2C_FIELD(arg0, s32 *, 4) == 3) {
-        M2C_FIELD(arg0, s32 *, 0x4324) = 0;
+        ((HomeMenu *)arg0)->blocked = 1;
+    } else if (((HomeMenu *)arg0)->state == 3) {
+        ((HomeMenu *)arg0)->blocked = 0;
     }
 }
 
@@ -915,139 +897,110 @@ static inline void OSInitFastCast(void) {
     }
 }
 
-typedef struct ScreenLayer_8004D994 {
-    f32 x;
-    f32 y;
-    s32 mode;
-    s32 unkC;
-} ScreenLayer_8004D994;
-typedef struct Screen_8004D994 {
-    u8 pad0[0x24];
-    void *palette;
-    s32 tvFormat;
-    u8 pad2C[0x44];
-    ScreenLayer_8004D994 layers[4];
-} Screen_8004D994;
-#define WIDE_8004D994(screen) (*(s32 *)((u8 *)(screen) + 0xAC))
-extern u8 lbl_80166F20[];
+extern u8 gHomeMenuBlockedIcon[];
 u32 VIGetTvFormat(void);
 u8 SCGetAspectRatio(void);
 void TPLBind(void *palette);
 
-/* prepares the screen: television format, conversion registers, the four layers and the picture shape */
+/* prepares the screen: television format, conversion registers, the four controllers, the picture shape and the icon */
 void HomeMenu_InitDisplayInfo(void *arg0) {
-    Screen_8004D994 *screen = (Screen_8004D994 *)arg0;
+    HomeMenu *self = (HomeMenu *)arg0;
 
     switch (VIGetTvFormat()) {
     case 0:
-        screen->tvFormat = 0;
+        self->tvFormat = 0;
         break;
     case 1:
-        screen->tvFormat = 1;
+        self->tvFormat = 1;
         break;
     default:
-        screen->tvFormat = 0;
+        self->tvFormat = 0;
         break;
     }
     OSInitFastCast();
-    screen->layers[0].x = 0.0f;
-    screen->layers[0].y = 0.0f;
-    screen->layers[0].mode = 0;
-    screen->layers[1].x = 0.0f;
-    screen->layers[1].y = 0.0f;
-    screen->layers[1].mode = 0;
-    screen->layers[2].x = 0.0f;
-    screen->layers[2].y = 0.0f;
-    screen->layers[2].mode = 0;
-    screen->layers[3].x = 0.0f;
-    screen->layers[3].y = 0.0f;
-    screen->layers[3].mode = 0;
+    self->controllers[0].x = 0.0f;
+    self->controllers[0].y = 0.0f;
+    self->controllers[0].deviceType = 0;
+    self->controllers[1].x = 0.0f;
+    self->controllers[1].y = 0.0f;
+    self->controllers[1].deviceType = 0;
+    self->controllers[2].x = 0.0f;
+    self->controllers[2].y = 0.0f;
+    self->controllers[2].deviceType = 0;
+    self->controllers[3].x = 0.0f;
+    self->controllers[3].y = 0.0f;
+    self->controllers[3].deviceType = 0;
     if (SCGetAspectRatio() == 0) {
-        WIDE_8004D994(screen) = 0;
+        self->wideScreen = 0;
     } else {
-        WIDE_8004D994(screen) = 1;
+        self->wideScreen = 1;
     }
-    screen->palette = lbl_80166F20;
-    TPLBind(screen->palette);
+    self->iconPalette = gHomeMenuBlockedIcon;
+    TPLBind(self->iconPalette);
 }
 }
 #pragma cplusplus reset
 #pragma pop
 #pragma cplusplus on
-extern "C" { u8 SCGetLanguage(void); s32 HomeMenu_SoundCallback(void); Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *, s32);  }
-typedef struct Res_8004DA90 {
-    void *file[4];
-    void *buffer;
-    s32 (*soundCallback)(void);
-    s32 backFlag;
-    u32 language;
-    s32 cursor;
-    s32 messageFlag;
-    s32 configBufSize;
-    s32 size;
-    f32 scale;
-    f32 width;
-    f32 height;
-    s32 allocator;
-} Res_8004DA90;
-static inline void *Load_8004DA90(u8 *self, s32 index) {
-    Unk8004E52C f;
+extern "C" { u8 SCGetLanguage(void); s32 HomeMenu_SoundCallback(void); HomeMenuFileData HomeMenuFiles_GetFile(HomeMenuFiles *, s32);  }
+static inline void *HomeMenu_CopyFile(u8 *self, s32 index) {
+    HomeMenuFileData f;
     void *copy;
     s32 size;
     void *data;
-    f = HomeMenuFiles_GetFile(*(Unk8004E52CObject **)(self + 0x4334), index);
-    size = f.unk8;
-    data = (void *)f.unk0;
+    f = HomeMenuFiles_GetFile((HomeMenuFiles *)((HomeMenu *)self)->files, index);
+    size = f.paddedSize;
+    data = (void *)f.address;
     copy = (void *)Heap_AllocFromTail(&gMem2Heap, size, 32);
     memcpy(copy, data, size);
     return copy;
 }
-static inline void *Load0_8004DA90(u8 *self, s32 index) {
-    Unk8004E52C f;
+static inline void *HomeMenu_CopyLayout(u8 *self, s32 index) {
+    HomeMenuFileData f;
     s32 size;
     void *data;
     void *copy;
-    f = HomeMenuFiles_GetFile(*(Unk8004E52CObject **)(self + 0x4334), index);
-    size = f.unk8;
-    data = (void *)f.unk0;
+    f = HomeMenuFiles_GetFile((HomeMenuFiles *)((HomeMenu *)self)->files, index);
+    size = f.paddedSize;
+    data = (void *)f.address;
     copy = (void *)Heap_AllocFromTail(&gMem2Heap, size, 32);
     memcpy(copy, data, size);
     return copy;
 }
 extern "C" void HomeMenu_SetupData(void *arg0, void *arg1) {
     u8 *self = (u8 *)arg0;
-    Res_8004DA90 *res = (Res_8004DA90 *)arg1;
+    HomeMenuData *res = (HomeMenuData *)arg1;
     res->language = SCGetLanguage();
     if (res->language > 6) {
         res->language = 0;
     }
-    res->file[0] = Load0_8004DA90(self, 0);
-    res->file[1] = Load_8004DA90(self, 2);
-    res->file[2] = Load_8004DA90(self, 1);
-    res->file[3] = Load_8004DA90(self, 3);
-    res->configBufSize = HomeMenuFiles_GetFileSize(*(Unk8004E52CObject **)(self + 0x4334), 3);
+    res->layout = HomeMenu_CopyLayout(self, 0);
+    res->speakerSounds = HomeMenu_CopyFile(self, 2);
+    res->messages = HomeMenu_CopyFile(self, 1);
+    res->config = HomeMenu_CopyFile(self, 3);
+    res->configSize = HomeMenuFiles_GetFileSize((HomeMenuFiles *)((HomeMenu *)self)->files, 3);
     res->soundCallback = HomeMenu_SoundCallback;
     res->backFlag = 0;
     res->cursor = 0;
-    res->width = 1.3684211f;
-    res->height = 1.0f;
-    res->scale = 1.0f;
-    res->buffer = (void *)Heap_AllocFromTail(&gMem2Heap, 0x80000, 32);
-    res->size = 0x80000;
+    res->adjustX = 1.3684211f;
+    res->adjustY = 1.0f;
+    res->frameDelta = 1.0f;
+    res->memory = (void *)Heap_AllocFromTail(&gMem2Heap, 0x80000, 32);
+    res->memorySize = 0x80000;
     res->allocator = 0;
     res->messageFlag = 0;
     res->backFlag = 1;
-    if (*(s32 *)(self + 0xAC) == 0) {
-        res->width = 1.0f;
-        res->height = 1.0f;
+    if (((HomeMenu *)self)->wideScreen == 0) {
+        res->adjustX = 1.0f;
+        res->adjustY = 1.0f;
     } else {
-        res->width = 1.3684211f;
-        res->height = 1.0f;
+        res->adjustX = 1.3684211f;
+        res->adjustY = 1.0f;
     }
-    if (*(s32 *)(self + 0x28) == 0) {
-        res->scale = 1.0f;
+    if (((HomeMenu *)self)->tvFormat == 0) {
+        res->frameDelta = 1.0f;
     } else {
-        res->scale = 1.2f;
+        res->frameDelta = 1.2f;
     }
 }
 #pragma cplusplus reset
@@ -1059,7 +1012,7 @@ void HomeMenu_PrepareDraw(void *arg0) {
     GXSetVtxDesc(9, 1);
     GXSetVtxDesc(0xB, 1);
     if (gHomeMenuIconShown != 0) {
-        M2C_FIELD(arg0, u8 *, 0x4330) = Gfx_IsLightingOn(Engine_GetGraphics());
+        ((HomeMenu *)arg0)->savedLighting = Gfx_IsLightingOn(Engine_GetGraphics());
         Gfx_SetLighting(Engine_GetGraphics(), 0);
     }
     GXSetNumChans(1);
@@ -1071,9 +1024,9 @@ void HomeMenu_PrepareDraw(void *arg0) {
     GXSetZMode(1, 3, 1);
     GXSetCurrentMtx(3);
 }
-typedef struct GXColor_8004DD84 { u8 r, g, b, a; } GXColor_8004DD84;
+typedef struct IconColor { u8 r, g, b, a; } IconColor;
 
-#define GX_FIFO_S16_8004DD84 (*(volatile s16 *)0xCC008000)
+#define GX_FIFO_S16 (*(volatile s16 *)0xCC008000)
 /* Draws the "HOME button not available" icon with the given opacity and puts the renderer state back. */
 #pragma push
 #pragma dont_inline on
@@ -1090,8 +1043,8 @@ void HomeMenu_DrawBlockedIcon(void *self, u8 alpha) {
 #define GFX (Engine_GetGraphics())
     GfxMtx34 view;
     u8 texObj[32];
-    GXColor_8004DD84 tevColor;
-    GXColor_8004DD84 color;
+    IconColor tevColor;
+    IconColor color;
     f32 *material = (f32 *)Gfx_GetAmbientColor(GFX);
     s32 cullMode = Gfx_GetCullMode(GFX);
     u8 colorUpdate = Gfx_GetColorUpdate(GFX);
@@ -1136,25 +1089,25 @@ void HomeMenu_DrawBlockedIcon(void *self, u8 alpha) {
     GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
     GXSetBlendMode(1, 4, 5, 0);
     GXSetZMode(0, 3, 0);
-    TPLGetGXTexObjFromPalette(M2C_FIELD(self, void **, 0x24), texObj, 0);
+    TPLGetGXTexObjFromPalette(((HomeMenu *)self)->iconPalette, texObj, 0);
     GXLoadTexObj(texObj, 0);
     GXBegin(0x80, 5, 4);
-    GX_FIFO_S16_8004DD84 = -256;
-    GX_FIFO_S16_8004DD84 = 132;
-    GX_FIFO_S16_8004DD84 = 0;
-    GX_FIFO_S16_8004DD84 = 1;
-    GX_FIFO_S16_8004DD84 = -256;
-    GX_FIFO_S16_8004DD84 = 188;
-    GX_FIFO_S16_8004DD84 = 0;
-    GX_FIFO_S16_8004DD84 = 0;
-    GX_FIFO_S16_8004DD84 = -200;
-    GX_FIFO_S16_8004DD84 = 188;
-    GX_FIFO_S16_8004DD84 = 1;
-    GX_FIFO_S16_8004DD84 = 0;
-    GX_FIFO_S16_8004DD84 = -200;
-    GX_FIFO_S16_8004DD84 = 132;
-    GX_FIFO_S16_8004DD84 = 1;
-    GX_FIFO_S16_8004DD84 = 1;
+    GX_FIFO_S16 = -256;
+    GX_FIFO_S16 = 132;
+    GX_FIFO_S16 = 0;
+    GX_FIFO_S16 = 1;
+    GX_FIFO_S16 = -256;
+    GX_FIFO_S16 = 188;
+    GX_FIFO_S16 = 0;
+    GX_FIFO_S16 = 0;
+    GX_FIFO_S16 = -200;
+    GX_FIFO_S16 = 188;
+    GX_FIFO_S16 = 1;
+    GX_FIFO_S16 = 0;
+    GX_FIFO_S16 = -200;
+    GX_FIFO_S16 = 132;
+    GX_FIFO_S16 = 1;
+    GX_FIFO_S16 = 1;
     Gfx_SetAmbientColor(GFX, material);
     Gfx_SetCullMode(GFX, cullMode);
     Gfx_SetColorUpdate(GFX, colorUpdate);
@@ -1166,7 +1119,7 @@ void HomeMenu_DrawBlockedIcon(void *self, u8 alpha) {
 #undef GFX
 }
 #pragma pop
-static inline f32 Clamp_8004E124(f32 v) {
+static inline f32 HomeMenu_ClampPosition(f32 v) {
     return v > 1.0f ? 1.0f : (v < -1.0f ? -1.0f : v);
 }
 const u8 lbl_8031BEC0 = 255;
@@ -1206,15 +1159,15 @@ s32 HomeMenu_MoveCursorByDpad(void *arg0, u32 buttons, f32 *stick) {
     default:
         return 0;
     }
-    stick[0] = Clamp_8004E124(stick[0]);
-    stick[1] = Clamp_8004E124(stick[1]);
+    stick[0] = HomeMenu_ClampPosition(stick[0]);
+    stick[1] = HomeMenu_ClampPosition(stick[1]);
     return 1;
 }
 
 #pragma opt_propagation off
 #pragma opt_propagation reset
 
-Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *arg0, s32 arg1);
+HomeMenuFileData HomeMenuFiles_GetFile(HomeMenuFiles *arg0, s32 arg1);
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
@@ -1244,7 +1197,6 @@ Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *arg0, s32 arg1);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-/* End request setup. */
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
@@ -1258,7 +1210,7 @@ MethodData gHomeMenuDrawStates[2] = {
     { 0, -1, (void *)HomeMenu_DrawNone },
     { 0, -1, (void *)HomeMenu_Draw },
 };
-void *lbl_80155E78[4] = { 0, 0, (void *)HomeMenu_Destroy, 0 };
+void *gHomeMenuVtable[4] = { 0, 0, (void *)HomeMenu_Destroy, 0 };
 extern "C" void HomeMenu_UpdateFindFiles(PtmfHolder *arg0);
 extern "C" void HomeMenu_UpdateWaitFiles(PtmfHolder *arg0);
 extern "C" void HomeMenu_UpdateCreate(void *arg0);
@@ -1291,9 +1243,9 @@ s8 gHomeMenuSpeakerOn[4];
 s32 gHomeMenuIconShown;
 s32 gHomeMenuOpen;
 s8 gHomeMenuBlocked;
-u8 lbl_8031AE10;
+u8 gHomeMenuForcePress;
 volatile s32 gHomeMenuDrawState;
 s32 gHomeMenu;
-u8 lbl_802A5B70[0xF960];
+HomeMenuSpeaker gHomeMenuSpeakers[4];
 
 u32 gHomeMenuSpeakerAlarm[12];

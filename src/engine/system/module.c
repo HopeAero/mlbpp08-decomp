@@ -1,6 +1,8 @@
 /* Functions from 0x80051474 to 0x80053924. */
 #include "common.h"
 #include "engine/types.h"
+#include "engine/gfx/types.h"
+#include "engine/file/types.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/model/shape.h"
@@ -18,48 +20,59 @@ void *RemoteData_Destroy(void *, s32);
 #endif
 #include "unk8003E330.h"
 
-#pragma cplusplus on
-struct Vec4_42730 {
-    f32 x, y, z, w;
-    Vec4_42730(f32 x_, f32 y_, f32 z_, f32 w_) : x(x_), y(y_), z(z_), w(w_) {}
-} __attribute__((aligned(16)));
-#pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*gHomeMenuStates[])();
-extern "C" void (PtmfHolder::*gHomeMenuDrawStates[])();
-extern "C" void (PtmfHolder::*lbl_80155FFC)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FF0)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FD8)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FE4)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FCC)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FC0)(s32);
 
-extern "C" void (PtmfHolder::*lbl_80155FB4)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FA8)(s32);
-extern "C" void (PtmfHolder::*lbl_80155F90)(s32);
-extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 
 #pragma cplusplus reset
 
 
-typedef struct Unk8020B920 {
-    u8 unk0[0x14];
-    s32 module;
-    u8 unk18[0x10];
-} Unk8020B920;
+/* OSModuleHeader of the SDK: the start of a .rel file. */
+typedef struct ModuleHeader {
+    /* 00 */ u32 id;
+    /* 04 */ u32 next, prev;
+    /* 0C */ u32 sectionCount;
+    /* 10 */ u32 sectionInfoOffset;
+    /* 14 */ u32 nameOffset;
+    /* 18 */ u32 nameSize;
+    /* 1C */ u32 version;
+    /* 20 */ u32 bssSize;
+    /* 24 */ u32 relOffset;
+    /* 28 */ u32 impOffset;
+    /* 2C */ u32 impSize;
+    /* 30 */ u8 sections[4];
+    /* 34 */ void (*prolog)(void);
+    /* 38 */ void (*epilog)(void);
+    /* 3C */ u32 unresolved;
+    /* 40 */ u32 align;
+    /* 44 */ u32 bssAlign;
+    /* 48 */ u32 fixSize;
+} ModuleHeader;
 
-typedef struct Unk80051828 {
-    void *vtbl;
-    u8 running;
-    u8 unk5[3];
-    u8 thread[0x2318];
-    u8 stack[0x2000];
-} Unk80051828;
+/* A module of the game and whether it is in memory. */
+typedef struct ModuleEntry {
+    /* 00 */ u8 unk0[0xC];
+    /* 0C */ char *path;
+    /* 10 */ s32 useCount;
+    /* 14 */ ModuleHeader *module;
+    /* 18 */ u32 size;
+    /* 1C */ void *bss;
+    /* 20 */ u32 bssSize;
+    /* 24 */ u8 unk24[4];
+} ModuleEntry;
 
-extern Unk8020B920 gModuleTable[];
-extern void *lbl_80156310[];
-extern Unk80051828 *gModuleThread;
+/* A thread of its own for one thing of the start: loading the module, or the table of files. */
+typedef struct LoadThread {
+    /* 0000 */ void *vtbl;
+    /* 0004 */ u8 running;
+    /* 0005 */ u8 pad5[3];
+    /* 0008 */ u8 thread[0x318]; /* OSThread */
+    /* 0320 */ u8 stack[0x2000]; /* it grows down: the thread gets its end */
+} LoadThread;
+
+extern ModuleEntry gModuleTable[];
+extern void *gModuleThreadVtable[];
+extern LoadThread *gModuleThread;
 void ModuleThread_Run(void *);
 s32 OSCreateThread(void *, void *, void *, void *, u32, s32, s32);
 void OSDetachThread(void *);
@@ -67,10 +80,14 @@ void OSResumeThread(void *);
 void OSCancelThread(void *);
 
 
-typedef struct Unk80052628Table {
-    Unk8004E52C entries[6];
-} Unk80052628Table;
-extern void *gRemoteDataSteps[];
+/* a MethodData copied as three numbers: two functions need it to match */
+typedef struct MethodWords { s32 offset, index, function; } MethodWords;
+
+/* the step of each kind of request */
+typedef struct RemoteDataSteps {
+    MethodData entries[6];
+} RemoteDataSteps;
+extern RemoteDataSteps gRemoteDataSteps;
 s32 WPADGetGameTitleUtf16(s32, s32 *);
 void ENCConvertStringUtf16ToUtf8(void *, s32 *, s32, s32 *);
 void *memcpy(void *, const void *, unsigned long);
@@ -93,8 +110,6 @@ extern void* memset(void*, int, u32);
 #pragma push
 #pragma ppc_iro_level 1
 
-/* Starts the renderer: video mode, frame buffer, command buffer, copy buffer, default lights and a first clear. */
-
 #pragma pop
 
 #pragma dont_inline on
@@ -105,23 +120,10 @@ extern void* memset(void*, int, u32);
 #pragma scheduling reset
 
 
-/* Loads the bone matrices of a model (or only the view when there are none) and their rotation part. */
-
-#define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
-#define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
-#define ABS_466D8(a) ((a) >= 0 ? (a) : -(a))
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-#define GFX_MAX(a, b) ((a) > (b) ? (a) : (b))
-#define GFX_MIN(a, b) ((a) > (b) ? (b) : (a))
-#define GFX_ABS(a) ((a) >= 0 ? (a) : -(a))
-
-/* 2D camera for a picture of Layout_GetWidth x Layout_GetHeight units, centred vertically on the screen. */
-
-/* 2D camera that covers the whole screen, one unit per pixel. */
 
 #pragma scheduling 603
 #pragma scheduling 750
@@ -132,32 +134,20 @@ extern void* memset(void*, int, u32);
 
 #pragma push
 #pragma fp_contract off
-#define GX_FIFO_F32 (*(volatile f32 *)0xCC008000)
 
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
-#define GX_FIFO_F32_8004A0B0 (*(volatile f32 *)0xCC008000)
-
-/* Textured rectangle in one colour. rect and uv are {x0, y0, x1, y1}; snap rounds the corners to whole pixels. */
 
 #pragma pop
-
-/* Textured quadrilateral in one colour, as a strip of 4 free corners; uv is {u0, v0, u1, v1}. snap rounds the corners to whole pixels. */
 
 #pragma pop
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
-#define GX_FIFO_F32_8004ABA4 (*(volatile f32 *)0xCC008000)
-
-/* Rectangle of the loaded texture in one colour; uv is given in texels and divided by the size of the texture. */
 
 #pragma pop
 
-#define MAX_4C3E0(a, b) ((a) > (b) ? (a) : (b))
-#define MIN_4C3E0(a, b) ((a) > (b) ? (b) : (a))
-#define ABS_4C3E0(a) ((a) >= 0 ? (a) : -(a))
 
 #pragma use_lmw_stmw on
 
@@ -170,7 +160,6 @@ extern void* memset(void*, int, u32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*gHomeMenuStates[])();
 
 #pragma opt_propagation off
 
@@ -192,8 +181,6 @@ extern "C" { extern u8 gMem1Heap[]; }
 #pragma cplusplus reset
 #pragma pop
 
-/* Runs the HOME button menu for one frame: opens it, waits for the choice, fades the sound. */
-
 #pragma pop
 
 #pragma cplusplus on
@@ -206,12 +193,7 @@ extern "C" { extern u8 gMem1Heap[]; }
 #pragma dont_inline on
 #pragma opt_optimizecontrolflow off
 
-/* Draws the HOME button menu, or the fading "HOME is not available" icon. */
-
 #pragma pop
-
-#define GX_FIFO_S16_8004DD84 (*(volatile s16 *)0xCC008000)
-/* Draws the "HOME button not available" icon with the given opacity and puts the renderer state back. */
 
 #pragma opt_propagation off
 
@@ -244,38 +226,29 @@ extern "C" { extern u8 gMem1Heap[]; }
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-/* Callback-driven request setup. */
-
 #pragma use_lmw_stmw off
 
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-/* End request setup. */
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156050)(s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_8015605C)(s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156068)(s32);
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156074)(s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156080)(s32);
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_8015608C)(s32);
 
 #pragma cplusplus reset
 
@@ -283,8 +256,6 @@ extern "C" void (PtmfHolder::*lbl_8015608C)(s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156098)(s32);
-extern "C" void (PtmfHolder::*lbl_801560A4)(s32);
 #pragma cplusplus reset
 
 #pragma scheduling on
@@ -302,34 +273,31 @@ extern "C" void (PtmfHolder::*lbl_801560A4)(s32);
 #pragma peephole reset
 #pragma push
 #pragma use_lmw_stmw on
-typedef struct Header_80051474 { u32 info[13]; void (*prolog)(void); u32 more[5]; } Header_80051474;
-typedef struct Entry_80051474 { u8 pad0[0xC]; char *path; s32 count; Header_80051474 *module; u32 size; void *bss; u32 bssSize; u8 pad24[4]; } Entry_80051474;
-typedef struct File_80051474 { u8 pad0[0x34]; u32 length; u8 pad38[8]; } File_80051474;
 #pragma dont_reuse_strings on
 /* Loads entry `index` of gModuleTable from the disc, links it (OSLink) and runs its prolog; if it is already loaded it only counts one more use. */
 s32 Module_Load(void *arg0, s32 index) {
-    s32 DVDOpen(char *, File_80051474 *);
-    s32 DVDReadPrio(File_80051474 *, void *, u32, s32, s32);
-    void DVDClose(File_80051474 *);
+    s32 DVDOpen(char *, DVDFileInfo *);
+    s32 DVDReadPrio(DVDFileInfo *, void *, u32, s32, s32);
+    void DVDClose(DVDFileInfo *);
     void OSLink(void *, void *);
     void DCFlushRange(void *, u32);
     void OSReport(const char *, ...);
     extern u8 gMem1Heap[];
-    Entry_80051474 *e = &((Entry_80051474 *)gModuleTable)[index];
-    File_80051474 file;
+    ModuleEntry *e = &gModuleTable[index];
+    DVDFileInfo file;
     u32 size;
-    Header_80051474 *module;
+    ModuleHeader *module;
     void *bss;
 
     if (e->module != 0) {
-        e->count++;
+        e->useCount++;
         return 1;
     }
     if (DVDOpen(e->path, &file) == 0) {
         return 0;
     }
     size = (file.length + 31) & ~31;
-    module = (Header_80051474 *)Heap_Alloc(gMem1Heap, size, 32);
+    module = (ModuleHeader *)Heap_Alloc(gMem1Heap, size, 32);
     if (module == 0) {
         return 0;
     }
@@ -343,41 +311,41 @@ s32 Module_Load(void *arg0, s32 index) {
         return 0;
     }
     DVDClose(&file);
-    bss = (void *)Heap_Alloc(gMem1Heap, module->info[8], 32);
+    bss = (void *)Heap_Alloc(gMem1Heap, module->bssSize, 32);
     if (bss == 0) {
         if (module != 0) {
             Memory_Free((void *)module);
         }
         return 0;
     }
-    memset(bss, 0, module->info[8]);
-    DCFlushRange(bss, module->info[8]);
+    memset(bss, 0, module->bssSize);
+    DCFlushRange(bss, module->bssSize);
     OSLink(module, bss);
-    e->count = 1;
+    e->useCount = 1;
     e->bss = bss;
-    e->bssSize = module->info[8];
+    e->bssSize = module->bssSize;
     e->module = module;
     e->size = size;
-    OSReport("id                %d\n", module->info[0]);
-    OSReport("numSections       %d\n", module->info[3]);
-    OSReport("sectionInfoOffset %08xh\n", module->info[4]);
-    OSReport("nameOffset        %08xh [%s]\n", module->info[5], module->info[5]);
-    OSReport("nameSize          %d\n", module->info[6]);
-    OSReport("version           %d\n", module->info[7]);
+    OSReport("id                %d\n", module->id);
+    OSReport("numSections       %d\n", module->sectionCount);
+    OSReport("sectionInfoOffset %08xh\n", module->sectionInfoOffset);
+    OSReport("nameOffset        %08xh [%s]\n", module->nameOffset, module->nameOffset);
+    OSReport("nameSize          %d\n", module->nameSize);
+    OSReport("version           %d\n", module->version);
     OSReport("\n");
-    OSReport("bssSize           %d\n", module->info[8]);
-    OSReport("relOffset         %08xh\n", module->info[9]);
-    OSReport("impOffset         %08xh\n", module->info[10]);
-    OSReport("impSize           %08xh\n", module->info[11]);
+    OSReport("bssSize           %d\n", module->bssSize);
+    OSReport("relOffset         %08xh\n", module->relOffset);
+    OSReport("impOffset         %08xh\n", module->impOffset);
+    OSReport("impSize           %08xh\n", module->impSize);
     OSReport("prolog            %08xh\n", (u32)module->prolog);
-    OSReport("epilog            %08xh\n", module->more[0]);
-    OSReport("unresolved        %08xh\n", module->more[1]);
-    if (module->info[7] >= 2) {
-        OSReport("align             %08xh\n", module->more[2]);
-        OSReport("bssAlign          %08xh\n", module->more[3]);
+    OSReport("epilog            %08xh\n", module->epilog);
+    OSReport("unresolved        %08xh\n", module->unresolved);
+    if (module->version >= 2) {
+        OSReport("align             %08xh\n", module->align);
+        OSReport("bssAlign          %08xh\n", module->bssAlign);
     }
-    if (module->info[7] >= 3) {
-        OSReport("fixSize           %08xh\n", module->more[4]);
+    if (module->version >= 3) {
+        OSReport("fixSize           %08xh\n", module->fixSize);
     }
     OSReport("\n");
     module->prolog();
@@ -398,23 +366,23 @@ s32 Module_LoadThunk(void *arg0, s32 arg1) {
 /* Counts one use less; at zero runs the epilog, unlinks the module and frees it and its bss. */
 void Module_Unload(s32 arg0, s32 arg1) {
     void OSUnlink(void *);
-    Unk8020B920 *entry;
-    void *object;
+    ModuleEntry *entry;
+    ModuleHeader *object;
     s32 count;
 
     entry = &gModuleTable[arg1];
     if (entry != NULL) {
-        count = *(s32 *)((u8 *)entry + 0x10);
+        count = entry->useCount;
         if (count > 1) {
-            *(s32 *)((u8 *)entry + 0x10) = count - 1;
+            entry->useCount = count - 1;
         } else {
-            *(s32 *)((u8 *)entry + 0x10) = 0;
-            object = (void *)entry->module;
-            (*(void (**)(void))((u8 *)object + 0x38))();
+            entry->useCount = 0;
+            object = entry->module;
+            object->epilog();
             OSUnlink(object);
-            if (*(s32 *)((u8 *)entry + 0x1C) != 0) {
-                Memory_Free((void *)(*(s32 *)((u8 *)entry + 0x1C)));
-                *(s32 *)((u8 *)entry + 0x1C) = 0;
+            if (entry->bss != 0) {
+                Memory_Free(entry->bss);
+                entry->bss = 0;
             }
             if (entry->module != 0) {
                 Memory_Free((void *)entry->module);
@@ -428,16 +396,16 @@ s32 Module_IsLoaded(void *arg0, s32 arg1) {
     return gModuleTable[arg1].module != 0;
 }
 
-Unk80051828 *ModuleThread_Create(Unk80051828 *arg0) {
-    arg0->vtbl = ((u8 *)lbl_80156310);
+LoadThread *ModuleThread_Create(LoadThread *arg0) {
+    arg0->vtbl = gModuleThreadVtable;
     arg0->running = 0;
     gModuleThread = arg0;
     return arg0;
 }
 
-Unk80051828 *ModuleThread_Destroy(Unk80051828 *arg0, s32 arg1) {
+LoadThread *ModuleThread_Destroy(LoadThread *arg0, s32 arg1) {
     if (arg0 != 0) {
-        arg0->vtbl = ((u8 *)lbl_80156310);
+        arg0->vtbl = gModuleThreadVtable;
         if (arg0->running != 0) {
             OSDetachThread(arg0->thread);
             OSCancelThread(arg0->thread);
@@ -451,8 +419,8 @@ Unk80051828 *ModuleThread_Destroy(Unk80051828 *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 ModuleThread_Start(Unk80051828 *arg0) {
-    if (OSCreateThread(arg0->thread, ModuleThread_Run, 0, arg0->stack, 0x2000, 0x18, 0) == 0) {
+s32 ModuleThread_Start(LoadThread *arg0) {
+    if (OSCreateThread(arg0->thread, ModuleThread_Run, 0, arg0->stack + sizeof(arg0->stack), sizeof(arg0->stack), 0x18, 0) == 0) {
         return 0;
     }
     OSResumeThread(arg0->thread);
@@ -482,18 +450,18 @@ void ModuleThread_Run(void *arg0) {
     }
 }
 
-extern void *lbl_80156320[];
-extern Unk80051828 *gArchiveThread;
-Unk80051828 *ArchiveThread_Create(Unk80051828 *arg0) {
-    arg0->vtbl = ((u8 *)lbl_80156320);
+extern void *gArchiveThreadVtable[];
+extern LoadThread *gArchiveThread;
+LoadThread *ArchiveThread_Create(LoadThread *arg0) {
+    arg0->vtbl = gArchiveThreadVtable;
     arg0->running = 0;
     gArchiveThread = arg0;
     return arg0;
 }
 
-Unk80051828 *ArchiveThread_Destroy(Unk80051828 *arg0, s32 arg1) {
+LoadThread *ArchiveThread_Destroy(LoadThread *arg0, s32 arg1) {
     if (arg0 != 0) {
-        arg0->vtbl = ((u8 *)lbl_80156320);
+        arg0->vtbl = gArchiveThreadVtable;
         if (arg0->running != 0) {
             OSDetachThread(arg0->thread);
             OSCancelThread(arg0->thread);
@@ -508,8 +476,8 @@ Unk80051828 *ArchiveThread_Destroy(Unk80051828 *arg0, s32 arg1) {
 }
 
 void ArchiveThread_Run(void *);
-s32 ArchiveThread_Start(Unk80051828 *arg0) {
-    if (OSCreateThread(arg0->thread, ArchiveThread_Run, 0, arg0->stack, 0x2000, 0x18, 0) == 0) {
+s32 ArchiveThread_Start(LoadThread *arg0) {
+    if (OSCreateThread(arg0->thread, ArchiveThread_Run, 0, arg0->stack + sizeof(arg0->stack), sizeof(arg0->stack), 0x18, 0) == 0) {
         return 0;
     }
     OSResumeThread(arg0->thread);
@@ -555,14 +523,14 @@ typedef struct RemoteData {
     /* 38 */ void *titleOut;     /* 16 bytes of UTF-8 */
     /* 3C */ s32 titleIn;
     /* 40 */ u8 title[0x20];     /* the title in UTF-16 */
-    /* 60 */ Unk8004E52C method; /* the step of the request (gRemoteDataSteps) */
+    /* 60 */ MethodData method;  /* the step of the request (gRemoteDataSteps) */
 } RemoteData;
 
 #pragma optimize_for_size on
 void *RemoteData_Create(void *arg0_) {
     RemoteData *arg0 = arg0_;
-    extern Rec12_E2C8 __ptmf_null;
-    Unk80052628Table table;
+    extern MethodData __ptmf_null;
+    RemoteDataSteps table;
 
     arg0->result = 1;
     arg0->ioResult = 0;
@@ -581,8 +549,8 @@ void *RemoteData_Create(void *arg0_) {
     arg0->ioDone = 0;
     arg0->titleOut = 0;
     arg0->titleIn = 0;
-    *(Rec12_E2C8 *)&arg0->method = __ptmf_null;
-    table = (*(Unk80052628Table *)gRemoteDataSteps);
+    arg0->method = __ptmf_null;
+    table = gRemoteDataSteps;
     arg0->method = table.entries[arg0->request];
     if (arg0->request != 0) {
         arg0->busy = 1;
@@ -620,7 +588,7 @@ s32 RemoteData_SetChannel(RemoteData *arg0, s32 arg1) {
 #pragma optimize_for_size on
 /* Starts reading arg2 bytes at offset arg3 into the buffer arg1; offset and end must stay below 0xF30. */
 s32 RemoteData_StartRead(RemoteData *arg0, s32 arg1, u16 arg2, s16 arg3) {
-    Unk80052628Table table;
+    RemoteDataSteps table;
     s32 var_r0;
     u32 sum;
     if (arg0->busy == 1) {
@@ -637,7 +605,7 @@ s32 RemoteData_StartRead(RemoteData *arg0, s32 arg1, u16 arg2, s16 arg3) {
         arg0->data = (void *)arg1;
         arg0->size = arg2;
         arg0->offset = arg3;
-        table = (*(Unk80052628Table *)gRemoteDataSteps);
+        table = gRemoteDataSteps;
         arg0->request = 1;
         arg0->method = table.entries[arg0->request];
         switch (arg0->request) {
@@ -662,7 +630,7 @@ s32 RemoteData_StartRead(RemoteData *arg0, s32 arg1, u16 arg2, s16 arg3) {
 
 /* Starts writing arg2 bytes of arg1 at offset arg3; a second buffer of the same size is taken to read them back. */
 s32 RemoteData_StartWrite(RemoteData *arg0, s32 arg1, u32 arg2, s16 arg3) {
-    Unk80052628Table table;
+    RemoteDataSteps table;
     s32 var_r0;
     u32 sum;
     if (arg0->busy == 1) {
@@ -684,7 +652,7 @@ s32 RemoteData_StartWrite(RemoteData *arg0, s32 arg1, u32 arg2, s16 arg3) {
         if (arg0->readBack == 0) {
             return 0;
         }
-        table = (*(Unk80052628Table *)gRemoteDataSteps);
+        table = gRemoteDataSteps;
         arg0->request = 2;
         arg0->method = table.entries[arg0->request];
         switch (arg0->request) {
@@ -708,7 +676,7 @@ s32 RemoteData_StartWrite(RemoteData *arg0, s32 arg1, u32 arg2, s16 arg3) {
 }
 
 s32 RemoteData_StartGetTitle(RemoteData *arg0, s32 arg1, u32 arg2) {
-    Unk80052628Table table;
+    RemoteDataSteps table;
     if (arg0->busy == 1) {
         return 0;
     }
@@ -716,7 +684,7 @@ s32 RemoteData_StartGetTitle(RemoteData *arg0, s32 arg1, u32 arg2) {
         return 0;
     }
     arg0->titleOut = (void *)arg1;
-    table = (*(Unk80052628Table *)gRemoteDataSteps);
+    table = gRemoteDataSteps;
     arg0->request = 3;
     arg0->method = table.entries[arg0->request];
     switch (arg0->request) {
@@ -738,7 +706,7 @@ s32 RemoteData_StartGetTitle(RemoteData *arg0, s32 arg1, u32 arg2) {
 }
 
 s32 RemoteData_StartSetTitle(RemoteData *arg0, s32 arg1, u32 arg2) {
-    Unk80052628Table table;
+    RemoteDataSteps table;
     if (arg0->busy == 1) {
         return 0;
     }
@@ -747,7 +715,7 @@ s32 RemoteData_StartSetTitle(RemoteData *arg0, s32 arg1, u32 arg2) {
     }
     arg0->size = arg2;
     arg0->titleIn = arg1;
-    table = (*(Unk80052628Table *)gRemoteDataSteps);
+    table = gRemoteDataSteps;
     arg0->request = 4;
     arg0->method = table.entries[arg0->request];
     switch (arg0->request) {
@@ -786,10 +754,10 @@ void RemoteData_UpdateIdle(void) {
 extern "C" void RemoteData_OnDone(void *, s32);
 extern "C" void RemoteData_SetResult(RemoteData *, s32);
 extern "C" s32 WPADReadGameData(s32, void *, u16, u16, void (*)(void *, s32));
-static inline bool Late_80052024(RemoteData *p) {
+static inline bool RemoteData_IsLate(RemoteData *p) {
     return ++p->waitTime >= 1000;
 }
-static inline void Retry_80052024(RemoteData *p, s32 error) {
+static inline void RemoteData_Retry(RemoteData *p, s32 error) {
     if (++p->retries > 3) {
         p->step = 2;
         RemoteData_SetResult(p, error);
@@ -811,7 +779,7 @@ extern "C" void RemoteData_UpdateRead(RemoteData *arg0) {
         if (result == 0) {
             p->step = 1;
         } else {
-            Retry_80052024(p, result);
+            RemoteData_Retry(p, result);
         }
         break;
     case 1:
@@ -821,17 +789,17 @@ extern "C" void RemoteData_UpdateRead(RemoteData *arg0) {
                 p->step = 2;
                 RemoteData_SetResult(p, result);
             } else {
-                Retry_80052024(p, result);
+                RemoteData_Retry(p, result);
             }
-        } else if (Late_80052024(p)) {
-            Retry_80052024(p, -3);
+        } else if (RemoteData_IsLate(p)) {
+            RemoteData_Retry(p, -3);
         }
         break;
     case 2: {
-        Unk80052628Table table;
-        table = (*(Unk80052628Table *)gRemoteDataSteps);
+        RemoteDataSteps table;
+        table = gRemoteDataSteps;
         p->request = 0;
-        p->method = table.entries[p->request];
+        *(MethodWords *)&p->method = ((MethodWords *)table.entries)[p->request];
         switch (p->request) {
         case -1:
             p->busy = -1;
@@ -859,7 +827,7 @@ extern "C" void RemoteData_UpdateRead(RemoteData *arg0) {
 #pragma cplusplus on
 /* Write step: writes the buffer, reads it back into a second buffer and compares both; up to 3 retries. */
 extern "C" s32 memcmp(void *, s32, s32);
-static inline bool Same_80052234(void *a, void *b, u32 n) { return memcmp(a, (s32)b, n) == 0; }
+static inline bool RemoteData_IsSame(void *a, void *b, u32 n) { return memcmp(a, (s32)b, n) == 0; }
 extern "C" void RemoteData_UpdateWrite(RemoteData *arg0) {
     s32 WPADWriteGameData(s32, void *, u16, u16, void (*)(void *, s32));
     s32 WPADReadGameData(s32, void *, u16, u16, void (*)(void *, s32));
@@ -874,7 +842,7 @@ extern "C" void RemoteData_UpdateWrite(RemoteData *arg0) {
         if (result == 0) {
             p->step = 1;
         } else {
-            Retry_80052024(p, result);
+            RemoteData_Retry(p, result);
         }
         break;
     case 1:
@@ -884,10 +852,10 @@ extern "C" void RemoteData_UpdateWrite(RemoteData *arg0) {
                 memset(p->readBack, 0, p->size);
                 p->step = 3;
             } else {
-                Retry_80052024(p, result);
+                RemoteData_Retry(p, result);
             }
-        } else if (Late_80052024(p)) {
-            Retry_80052024(p, -3);
+        } else if (RemoteData_IsLate(p)) {
+            RemoteData_Retry(p, -3);
         }
         break;
     case 3:
@@ -897,35 +865,35 @@ extern "C" void RemoteData_UpdateWrite(RemoteData *arg0) {
         if (result == 0) {
             p->step = 4;
         } else {
-            Retry_80052024(p, result);
+            RemoteData_Retry(p, result);
         }
         break;
     case 4:
         if (p->ioDone != 0) {
             result = p->ioResult;
             if (result == 0) {
-                if (Same_80052234(p->data, p->readBack, p->size)) {
+                if (RemoteData_IsSame(p->data, p->readBack, p->size)) {
                     p->step = 2;
                     RemoteData_SetResult(p, result);
                 } else {
-                    Retry_80052024(p, -6);
+                    RemoteData_Retry(p, -6);
                 }
             } else {
-                Retry_80052024(p, result);
+                RemoteData_Retry(p, result);
             }
-        } else if (Late_80052024(p)) {
-            Retry_80052024(p, -3);
+        } else if (RemoteData_IsLate(p)) {
+            RemoteData_Retry(p, -3);
         }
         break;
     case 2: {
-        Unk80052628Table table;
+        RemoteDataSteps table;
         if (p->readBack != 0) {
             Memory_Free(p->readBack);
             p->readBack = 0;
         }
-        table = (*(Unk80052628Table *)gRemoteDataSteps);
+        table = gRemoteDataSteps;
         p->request = 0;
-        p->method = table.entries[p->request];
+        *(MethodWords *)&p->method = ((MethodWords *)table.entries)[p->request];
         switch (p->request) {
         case -1:
             p->busy = -1;
@@ -949,7 +917,7 @@ extern "C" void RemoteData_UpdateWrite(RemoteData *arg0) {
 #pragma pop
 
 void RemoteData_UpdateGetTitle(RemoteData *arg0) {
-    Unk80052628Table table;
+    RemoteDataSteps table;
     u8 buffer[16];
     s32 value;
     s32 size;
@@ -962,7 +930,7 @@ void RemoteData_UpdateGetTitle(RemoteData *arg0) {
         memcpy(arg0->titleOut, buffer, 16);
     }
     RemoteData_SetResult(arg0, result);
-    table = (*(Unk80052628Table *)gRemoteDataSteps);
+    table = gRemoteDataSteps;
     arg0->request = 0;
     arg0->method = table.entries[arg0->request];
     switch (arg0->request) {
@@ -983,14 +951,14 @@ void RemoteData_UpdateGetTitle(RemoteData *arg0) {
 }
 
 void RemoteData_UpdateSetTitle(RemoteData *arg0) {
-    Unk80052628Table table;
+    RemoteDataSteps table;
     s32 size;
     memset(arg0->title, 0, 0x20);
     size = arg0->size;
     ENCConvertStringUtf8ToUtf16(arg0->title, &size, arg0->titleIn, &size);
     WPADSetGameTitleUtf16(arg0->title);
     arg0->nextResult = 0;
-    table = (*(Unk80052628Table *)gRemoteDataSteps);
+    table = gRemoteDataSteps;
     arg0->request = 0;
     arg0->method = table.entries[arg0->request];
     switch (arg0->request) {
@@ -1012,9 +980,9 @@ void RemoteData_UpdateSetTitle(RemoteData *arg0) {
 
 #pragma optimize_for_size on
 void RemoteData_UpdateGetTimeStamp(RemoteData *arg0) {
-    Unk80052628Table table;
+    RemoteDataSteps table;
     RemoteData_SetResult(arg0, WPADGetGameDataTimeStamp(arg0->channel, arg0->timeStamp));
-    table = (*(Unk80052628Table *)gRemoteDataSteps);
+    table = gRemoteDataSteps;
     arg0->request = 0;
     arg0->method = table.entries[arg0->request];
     switch (arg0->request) {
@@ -1081,13 +1049,16 @@ void RemoteData_OnDone(void *arg0, s32 arg1) {
 
 #pragma dont_inline reset
 
-void *lbl_80156310[4] = { 0, 0, (void *)ModuleThread_Destroy, 0 };
-void *lbl_80156320[4] = { 0, 0, (void *)ArchiveThread_Destroy, 0 };
-void *gRemoteDataSteps[18] = {
-    0, (void *)0xffffffff, (void *)RemoteData_UpdateIdle, 0, (void *)0xffffffff, (void *)RemoteData_UpdateRead, 0, (void *)0xffffffff,
-    (void *)RemoteData_UpdateWrite, 0, (void *)0xffffffff, (void *)RemoteData_UpdateGetTitle, 0, (void *)0xffffffff, (void *)RemoteData_UpdateSetTitle, 0,
-    (void *)0xffffffff, (void *)RemoteData_UpdateGetTimeStamp
-};
+void *gModuleThreadVtable[4] = { 0, 0, (void *)ModuleThread_Destroy, 0 };
+void *gArchiveThreadVtable[4] = { 0, 0, (void *)ArchiveThread_Destroy, 0 };
+RemoteDataSteps gRemoteDataSteps = { {
+    { 0, -1, (void *)RemoteData_UpdateIdle },
+    { 0, -1, (void *)RemoteData_UpdateRead },
+    { 0, -1, (void *)RemoteData_UpdateWrite },
+    { 0, -1, (void *)RemoteData_UpdateGetTitle },
+    { 0, -1, (void *)RemoteData_UpdateSetTitle },
+    { 0, -1, (void *)RemoteData_UpdateGetTimeStamp },
+} };
 
 #pragma dont_inline on
 
@@ -1097,6 +1068,6 @@ void OSYieldThread(void);
 
 void * gRemoteData;
 u8 gArchiveThreadDone;
-Unk80051828 * gArchiveThread;
+LoadThread * gArchiveThread;
 u8 gModuleThreadDone;
-Unk80051828 * gModuleThread;
+LoadThread * gModuleThread;

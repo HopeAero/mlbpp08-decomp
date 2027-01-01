@@ -258,7 +258,7 @@ static inline void Set1364C_B0(f32 x, f32 y) {
 
 extern void Math_GetStickForDir(u16, void *, void *);
 
-extern u8 lbl_802B59B0[];
+extern u8 gColorGreen[];
 const u8 fieldLimits372358[1][8] = {
     {32, 19, 9, 5, 1, 1, 0, 0}
 };
@@ -1229,7 +1229,7 @@ extern "C" void CpuField_GoForBall(void) {
                 FieldVec372358 dir = Vec_Subtract(pos, origin);
                 FieldVec372358 side;
                 Vec_NormalizeSelf(&dir);
-                Vec_Cross(&side, &dir, lbl_802B59B0);
+                Vec_Cross(&side, &dir, gColorGreen);
                 Vec_NormalizeSelf(&side);
                 f32 width = 35.0f;
                 FieldVec372358 ends[2] = { FieldVec372358(), FieldVec372358() };
@@ -1596,7 +1596,7 @@ extern "C" void CpuField_GoForBall(void) {
                 FieldVec372358 dir = Vec_Subtract(pos, origin);
                 FieldVec372358 side;
                 Vec_NormalizeSelf(&dir);
-                Vec_Cross(&side, &dir, lbl_802B59B0);
+                Vec_Cross(&side, &dir, gColorGreen);
                 Vec_NormalizeSelf(&side);
                 f32 width = 35.0f;
                 FieldVec372358 ends[2] = { FieldVec372358(), FieldVec372358() };

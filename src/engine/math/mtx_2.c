@@ -217,9 +217,9 @@ void Mtx_SetTranslation(Mtx34 *__restrict arg0, f32 *__restrict arg1) {
 }
 
 void Mtx_SetTranslationXYZ(void *arg0, f32 farg0, f32 farg1, f32 farg2) {
-    M2C_FIELD(arg0, f32 *, 0xC) = farg0;
-    M2C_FIELD(arg0, f32 *, 0x1C) = farg1;
-    M2C_FIELD(arg0, f32 *, 0x2C) = farg2;
+    ((f32 (*)[4])arg0)[0][3] = farg0;
+    ((f32 (*)[4])arg0)[1][3] = farg1;
+    ((f32 (*)[4])arg0)[2][3] = farg2;
 }
 
 void Mtx_GetTranslation(f32 *__restrict arg0, Mtx34 *__restrict arg1) {
@@ -235,9 +235,9 @@ void Mtx_GetTranslation(f32 *__restrict arg0, Mtx34 *__restrict arg1) {
     arg0[3] = kMtxOne;
 }
 
-typedef struct Pos_8005FFD0 { f32 x, y, z; } Pos_8005FFD0;
+typedef struct Translation { f32 x, y, z; } Translation;
 #pragma scheduling off
-void Mtx_GetTranslation3(f32 (*mtx)[4], Pos_8005FFD0 *pos) {
+void Mtx_GetTranslation3(f32 (*mtx)[4], Translation *pos) {
     f32 z, y, x;
 
     x = mtx[0][3];

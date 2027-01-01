@@ -451,7 +451,7 @@ typedef struct { u32 pad : 11; u32 colour : 2; u32 rest : 19; } Team_6E72D8;
 #define TEAM_6E72D8 (gGameState[0x12])
 extern "C" void *FileList_New(void);
 extern "C" Tri32F Stadium_GetFiles(s32);
-extern "C" void fn_800139E4(void *, s32);
+extern "C" void FileList_SetIgnoreBusy(void *, s32);
 extern "C" void FileList_AddFile(void *, s32);
 /* asks for the files of the model */
 extern "C" void Stadium_RequestFiles(void *self, s32 park) {
@@ -460,7 +460,7 @@ extern "C" void Stadium_RequestFiles(void *self, s32 park) {
     Tri32F found = Stadium_GetFiles(park);
     *(Tri32F *)(arg0 + 0x7E0) = found;
     ((void (*)(void *))PitchChart_Detach)(*(void **)(arg0 + 0x5C8));
-    fn_800139E4(*(void **)(arg0 + 0x5C8), 1);
+    FileList_SetIgnoreBusy(*(void **)(arg0 + 0x5C8), 1);
     if (arg0[0x5D0] != 0) {
         FileList_AddFile(*(void **)(arg0 + 0x5C8), *(s32 *)(arg0 + 0x7E4));
         return;

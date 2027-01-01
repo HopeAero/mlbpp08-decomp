@@ -7,22 +7,7 @@
 #include "engine/system/frame_heap.h"
 #include "engine/system/tex_set.h"
 #include "engine/gfx/render_state.h"
-
-#pragma push
-#pragma cplusplus on
-#pragma opt_optimizecontrolflow off
-
-
-extern "C" {
-}
-
-static inline s32 Full_80055928(const u8 *r) { s32 full = 1; if (*(s32 *)(r + 0x1E40) != 1 && *(s32 *)(r + 0x1E2C) != 2) full = 0; return full; }
-#define IsFullHeight_80055928() Full_80055928(gGraphics)
-
-/* recomputes the matrices of a camera that changed: view, its inverse and projection */
-
-#pragma cplusplus off
-#pragma pop
+#include "engine/model/types.h"
 
 #pragma fp_contract off
 
@@ -102,25 +87,16 @@ extern "C" {
 
 #pragma use_lmw_stmw reset
 
-#pragma cplusplus on
-struct Sub8005A588 {
-    virtual void s0(); virtual void s1(); virtual void s2();
-    virtual void v14();
-};
-#pragma cplusplus reset
-typedef struct VT8005A588 { void *pad[5]; void (*f14)(void *); } VT8005A588;
-typedef struct Sub8005A588b { VT8005A588 *vt; } Sub8005A588;
 
 extern s32 HomeMenu_Get(void);
-extern void fn_8004D91C(void);
+extern void HomeMenu_DrawThunk(void);
 extern int lbl_8031AEF8;
-u8 lbl_8031A218 = 1;
+u8 gDrawListEnabled = 1;
 s32 Display_DrawFrame(char *arg0) {
     int r31;
     DrawList_Clear();
-    if ((((u8 *)arg0)[0x34] >> 6) & 1) {
-        struct Sub8005A588 *s = (struct Sub8005A588 *)(arg0 + 0x10);
-        s->v14();
+    if (((Display *)arg0)->node.visible) {
+        ((struct NodeMethods *)&((Display *)arg0)->node)->draw();
     }
     r31 = ((int (*)(GfxState *))Gfx_IsFrameLate)(Engine_GetGraphics());
     if (Gfx_GetFrameMode(Engine_GetGraphics()) == 1) {
@@ -141,11 +117,11 @@ s32 Display_DrawFrame(char *arg0) {
         return 0;
     }
     Gfx_ResetState(Engine_GetGraphics());
-    if (lbl_8031A218 != 0) {
+    if (gDrawListEnabled != 0) {
         DrawList_Draw();
     }
     HomeMenu_Get();
-    fn_8004D91C();
+    HomeMenu_DrawThunk();
     RenderState_Use(0);
     FrameHeap_Swap();
     Gfx_CheckFrameLate(Engine_GetGraphics());
@@ -154,7 +130,7 @@ s32 Display_DrawFrame(char *arg0) {
     return 1;
 }
 
-u8 lbl_80166F20[6336] = {
-#include "assets/lbl_80166F20.inc"
+u8 gHomeMenuBlockedIcon[6336] = {
+#include "assets/gHomeMenuBlockedIcon.inc"
 };
 int lbl_8031AEF8;

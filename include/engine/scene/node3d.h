@@ -9,7 +9,7 @@ extern "C" {
 #endif
 
 void *FileList_New(s32);
-void fn_800139E4(void *, s32);
+void FileList_SetIgnoreBusy(void *, s32);
 void FileList_SetLoading(void *, s32);
 s32 FileList_IsLoading(void *);
 void FileList_FreeAll(void *);

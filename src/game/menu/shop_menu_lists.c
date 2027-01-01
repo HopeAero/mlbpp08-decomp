@@ -501,7 +501,7 @@ extern void *memset(void *, int, unsigned long);
 extern void *memcpy(void *, const void *, unsigned long);
 void ExtrasSave_Stop(void) {
     if (ExtrasSave_Get() != 0) {
-        fn_800224D4(ExtrasSave_Get(), 1);
+        UpdateTask_SetFinished(ExtrasSave_Get(), 1);
     }
 }
 

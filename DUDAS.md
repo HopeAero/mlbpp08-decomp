@@ -1024,3 +1024,55 @@ Lo que quedó sin nombre o con un nombre poco seguro. Los nombres de funciones s
 - `Life...Debut...` -> `...Retirement...`: `LifeTalk_ReviewSpringDay` fija ese día cuando la temporada es la 20 o el jugador tiene 60 años, y `LifeMatchState_RunRetirement` abre al acabar la escena de `FILE_demo_myliferetire`. No era el debut: es el último partido.
 - `SeasonTextRoll` -> `SeasonEnding` (solo usa `FILE_season_ending`), `SeasonOfficeReportMenu` -> `SeasonHelpMenu` (monta `SeasonHelpPanel`), `LifeTourPanel` -> `LifeTutorialPanel` (`FILE_mylife_event_tutorial`, enseña las partes de la pantalla), `SeasonItemCountsMenu` -> `SeasonCommemorationRoomMenu` (todo sale de `FILE_season_commemoration_room`).
 - Archivos de código: 18 llevan ya el nombre de lo que contienen (`season_ending.c`, `sound_menu.c`, `life_contact_menu.c`, `free_agent_market.c`...). Los que mezclan varias cosas se quedan como estaban (`player_pack.c`, `script.c`, `message_queue.c`, `season_save.c`, `arrange_export_task.c`, `team_growth_sources.c`, `contract_offers.c`, `demo_match.c`, `arrange_teams_menu_2.c`). A cinco les sobra ya el `_2`: `season_intro_2.c`, `season_awards_menu_2.c`, `talk_panel_2.c`, `success_place_steps_2.c` y `life_club_offer_row_2.c`.
+
+# Motor: funciones con nombre después de estas notas
+
+Las secciones del motor las citan con el nombre antiguo.
+
+- `fn_80041738` -> `NullPad_InitGlobal`
+- `fn_80010CB8` -> `Pad_SetRumblePaused`
+- `fn_800222A0` -> `TextSceneTask_Create`
+- `fn_800222E8` -> `TextSceneTask_Destroy`
+- `fn_800188CC` -> `TextScene_Create`
+- `fn_80018960` -> `TextScene_Destroy`
+- `fn_800224D4` -> `UpdateTask_SetFinished`
+- `fn_8000AC7C` -> `FlipSpriteBase_Create`
+- `fn_8000ACC4` -> `FlipSpriteBase_Destroy`
+- `fn_80054B1C` -> `Camera_EmptyCallback`
+- `fn_80055DEC` -> `Camera_UpdateNone`
+- `fn_800570A0` -> `AnimTrack2C_Destroy`
+- `fn_800570E0` -> `AnimTrack14_Destroy`
+- `fn_80057120` -> `AnimTrack30_Destroy`
+- `fn_80057160` -> `AnimTrack18_Destroy`
+- `fn_80015DBC` -> `ModelNode_InitTypeId`
+- `fn_8000E18C` -> `ProjectedShadowShader_InitTypeId`
+- `fn_80011CDC` -> `SkinModel_InitTypeId`
+- `fn_8001775C` -> `TextureSet_InitTypeId`
+- `fn_80017C48` -> `TextureTable_InitTypeId`
+- `fn_800155DC` -> `Node3D_InitTypeId`
+- `fn_80013318` -> `Node_InitTypeId`
+- `fn_8000EA7C` -> `ToonShader_InitTypeId`
+- `fn_80053CA4` -> `PolygonRender_InitTypeId`
+- `fn_8001111C` -> `OwnedMemory_Init`
+- `fn_80011140` -> `OwnedMemory_Destroy`
+- `fn_800111A8` -> `OwnedMemory_Free`
+- `fn_80011374` -> `OwnedMemory_Destroy_80011374`
+- `fn_800112F8` -> `OwnedMemory_Free_800112F8`
+- `fn_8005AD68` -> `GameHeap_Destroy`
+- `fn_80013C1C` -> `FileList_OnUpdate`
+- `fn_80013264` -> `NodeBase_Destroy`
+- `fn_80034E78` -> `PhraseStream_SetAllVolumeGroups`
+- `fn_80035488` -> `PhraseStream_SetVolumeGroupAt`
+- `fn_80026A20` -> `SoundDirector_AdjustPhrasePitch`
+- `fn_800267C0` -> `SoundDirector_CanStartPhrase`
+- `fn_800267C8` -> `SoundDirector_CanFadeOutPhrase`
+- `fn_8002EE34` -> `SoundChannel_AdjustPriority`
+- `fn_80027F60` -> `SoundEngine_RunQueuedSounds`
+- `fn_8005E934` -> `MainState_StartLoadingSign`
+- `fn_800224E4` -> `UpdateTask_SetChildrenStopped`
+- `fn_800224F4` -> `UpdateTask_AreChildrenStopped`
+
+Notas:
+- `NullPad_*`: la tabla de métodos del mando que no está conectado. Cada ranura coincide con la de `Remote` y `Pad`; las tres que devuelven `f32` son las de los ejes y la presión.
+- `AnimTrack2C/14/30/18_*`: los cuatro tipos de pista, por el tamaño de cada clave (`AnimTrack..._GetKey`).
+- `UpdateTask_SetFinished` y `UpdateTask_SetChildrenStopped`: los resultados 2 y 3 de `UpdateTask_OnMessage`, que `Task_HandleMessage` usa para matar la tarea o no pasar el mensaje a sus hijas.

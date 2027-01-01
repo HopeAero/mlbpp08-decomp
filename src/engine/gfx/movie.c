@@ -12,30 +12,11 @@
 #include "engine/memory.h"
 #include "engine/system/engine.h"
 
-#pragma cplusplus on
-struct Vec4_42730 {
-    f32 x, y, z, w;
-    Vec4_42730(f32 x_, f32 y_, f32 z_, f32 w_) : x(x_), y(y_), z(z_), w(w_) {}
-} __attribute__((aligned(16)));
-#pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*gHomeMenuStates[])();
-extern "C" void (PtmfHolder::*gHomeMenuDrawStates[])();
-extern "C" void (PtmfHolder::*lbl_80155FFC)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FF0)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FD8)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FE4)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FCC)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FC0)(s32);
 
-extern "C" void (PtmfHolder::*lbl_80155FB4)(s32);
-extern "C" void (PtmfHolder::*lbl_80155FA8)(s32);
-extern "C" void (PtmfHolder::*lbl_80155F90)(s32);
-extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 
 #pragma cplusplus reset
-
 
 
 extern u32 OSGetTick(void);
@@ -44,16 +25,16 @@ extern u32 OSGetTick(void);
 extern struct { u8 unk0[32]; } gMem2Heap;
 
 
-
 /* The film that is playing. There is one (gMovie). */
 typedef struct Movie {
     /* 00 */ char *name;
     /* 04 */ void *buffer;       /* work memory of the THP player */
-    /* 08 */ s32 width;
+    /* 08 */ s32 width;         /* THPPlayer_GetVideoInfo */
     /* 0C */ s32 height;
-    /* 10 */ u8 pad10[0x10];
-    /* 20 */ u32 count;
-    /* 24 */ s32 frame;
+    /* 10 */ u8 pad10[4];
+    /* 14 */ u32 audioInfo[3];   /* THPPlayer_GetAudioInfo */
+    /* 20 */ u32 audioTrackCount;
+    /* 24 */ s32 left;           /* place on the screen */
     /* 28 */ u32 top;
     /* 2C */ u32 state;          /* step of Movie_UpdateLoad */
 } Movie;
@@ -93,10 +74,6 @@ extern "C" void MovieView_Draw(MovieView *arg0);
 #pragma scheduling reset
 
 
-#define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
-#define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
-#define ABS_466D8(a) ((a) >= 0 ? (a) : -(a))
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -104,9 +81,6 @@ extern "C" void MovieView_Draw(MovieView *arg0);
 
 u32 Color_GetBytes(void *);
 
-#define GFX_MAX(a, b) ((a) > (b) ? (a) : (b))
-#define GFX_MIN(a, b) ((a) > (b) ? (b) : (a))
-#define GFX_ABS(a) ((a) >= 0 ? (a) : -(a))
 
 #pragma scheduling 603
 #pragma scheduling 750
@@ -122,12 +96,10 @@ u32 Color_GetBytes(void *);
 
 #pragma push
 #pragma fp_contract off
-#define GX_FIFO_F32 (*(volatile f32 *)0xCC008000)
 
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
-#define GX_FIFO_F32_8004A0B0 (*(volatile f32 *)0xCC008000)
 
 #pragma pop
 
@@ -135,13 +107,9 @@ u32 Color_GetBytes(void *);
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
-#define GX_FIFO_F32_8004ABA4 (*(volatile f32 *)0xCC008000)
 
 #pragma pop
 
-#define MAX_4C3E0(a, b) ((a) > (b) ? (a) : (b))
-#define MIN_4C3E0(a, b) ((a) > (b) ? (b) : (a))
-#define ABS_4C3E0(a) ((a) >= 0 ? (a) : -(a))
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -152,7 +120,6 @@ u32 Color_GetBytes(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*gHomeMenuStates[])();
 
 #pragma opt_propagation off
 
@@ -166,7 +133,6 @@ extern "C" void (PtmfHolder::*gHomeMenuStates[])();
 #pragma opt_propagation off
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" {  }
 #pragma cplusplus reset
 #pragma pop
 
@@ -177,9 +143,6 @@ extern "C" {  }
 #pragma opt_optimizecontrolflow reset
 #pragma cplusplus reset
 
-
-#define GX_FIFO_S16_8004DD84 (*(volatile s16 *)0xCC008000)
-/* Draws the "HOME button not available" icon with the given opacity and puts the renderer state back. */
 
 #pragma opt_propagation off
 #pragma opt_propagation reset
@@ -212,44 +175,33 @@ extern "C" {  }
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-/* End request setup. */
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156008)(s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156014)(s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156050)(s32);
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_8015605C)(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156068)(s32);
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156074)(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156080)(s32);
 
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_8015608C)(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void (PtmfHolder::*lbl_80156098)(s32);
-extern "C" void (PtmfHolder::*lbl_801560A4)(s32);
 #pragma cplusplus reset
 
 void Movie_Create(void *arg0_) {
@@ -258,7 +210,7 @@ void Movie_Create(void *arg0_) {
     gMovie = arg0;
     arg0->name = "";
     arg0->buffer = 0;
-    arg0->frame = 0;
+    arg0->left = 0;
     arg0->top = 0;
 }
 
@@ -448,11 +400,11 @@ void Movie_StopOnError(void *arg0) {
     }
 }
 
-extern void *lbl_80156128[];
+extern void *gMovieViewVtable[];
 void *MovieView_Create(void *arg0_) {
     MovieView *arg0 = arg0_;
     Node_Init(arg0);
-    arg0->node.vtbl = lbl_80156128;
+    arg0->node.vtbl = gMovieViewVtable;
     Node_SetDrawPass(arg0, 5);
     arg0->movie = 0;
     return arg0;
@@ -481,7 +433,7 @@ void MovieView_Draw(MovieView *arg0) {
         RenderState_Use(0);
         gfx = Engine_GetGraphics();
         saved = Gfx_IsLightingOn(gGraphics);
-        THPPlayer_DrawCurrentFrame(&gfx->renderMode, obj->frame, obj->top,
+        THPPlayer_DrawCurrentFrame(&gfx->renderMode, obj->left, obj->top,
                     obj->width, obj->height);
         Gfx_SetLighting(gGraphics, 0);
         THPPlayer_EndDraw();
@@ -562,16 +514,16 @@ s32 Movie_UpdateLoad(void *arg0, void *arg1) {
     case 8: {
         u32 offset;
         GfxState *gfx = Engine_GetGraphics();
-        THPPlayer_GetVideoInfo((u8 *)p + 8);
-        THPPlayer_GetAudioInfo((u8 *)p + 0x14);
-        p->frame = 0;
-        p->top = (u32)(gfx->renderMode.efbHeight - *(s32 *)((u8 *)p + 0xC)) >> 1;
+        THPPlayer_GetVideoInfo(&p->width);
+        THPPlayer_GetAudioInfo(p->audioInfo);
+        p->left = 0;
+        p->top = (u32)(gfx->renderMode.efbHeight - p->height) >> 1;
         p->buffer = (void *)Heap_Alloc(&gMem2Heap, THPPlayer_CalcNeedMemory(), 32);
         if (p->buffer == 0) {
             return 1;
         }
         THPPlayer_SetBuffer(p->buffer);
-        offset = p->count != 1 ? OSGetTick() % p->count : 0;
+        offset = p->audioTrackCount != 1 ? OSGetTick() % p->audioTrackCount : 0;
         if (THPPlayer_Prepare(0, 0, offset) == 0) {
             return 1;
         }
@@ -586,11 +538,11 @@ s32 Movie_UpdateLoad(void *arg0, void *arg1) {
     return 2;
 }
 
-void fn_8005145C(s32 *arg0) {
+void Modules_Create(s32 *arg0) {
     *arg0 = 0;
 }
 
-s32 fn_80051468(s32 *arg0, s32 arg1) {
+s32 Modules_Init(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
     return 1;
 }
@@ -600,15 +552,10 @@ s32 fn_80051468(s32 *arg0, s32 arg1) {
 #pragma push
 #pragma dont_inline off
 #pragma cplusplus on
-extern "C" {
-
-#define WIDE_8004D994(screen) (*(s32 *)((u8 *)(screen) + 0xAC))
-
-}
 #pragma cplusplus reset
 #pragma pop
 
-void *lbl_80156128[14] = {
+void *gMovieViewVtable[14] = {
     0, 0, (void *)MovieView_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)Node_Draw, (void *)Node_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged,
     (void *)MovieView_Draw, (void *)Node_EndDraw

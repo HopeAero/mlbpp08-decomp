@@ -44,17 +44,17 @@ struct NandFile {
 };
 typedef struct NandFile NandFile;
 typedef void (NandFile::*StateMethod)(s32);
-extern "C" MethodData lbl_80155FFC;
-extern "C" MethodData lbl_80155FF0;
-extern "C" MethodData lbl_80155FD8;
-extern "C" MethodData lbl_80155FE4;
-extern "C" MethodData lbl_80155FCC;
-extern "C" MethodData lbl_80155FC0;
+extern "C" MethodData gNandStartWriteStep;
+extern "C" MethodData gNandStartReadStep;
+extern "C" MethodData gNandResetStep;
+extern "C" MethodData gNandStartCheckStep;
+extern "C" MethodData gNandStartDeleteStep;
+extern "C" MethodData gNandStartCreateDirStep;
 
-extern "C" MethodData lbl_80155FB4;
-extern "C" MethodData lbl_80155FA8;
-extern "C" MethodData lbl_80155F90;
-extern "C" MethodData lbl_80155F9C;
+extern "C" MethodData gNandStartCreateStep;
+extern "C" MethodData gNandStartOpenCheckStep;
+extern "C" MethodData gNandCreateState;
+extern "C" MethodData gNandCreateStep;
 
 #pragma cplusplus reset
 
@@ -146,10 +146,10 @@ extern "C" void *NandFile_Destroy(NandFile *arg0, int arg1);
 
 #pragma cplusplus on
 extern "C" NandFile *NandFile_Create(NandFile *arg0) {
-    extern void *lbl_801560F0[];
+    extern void *gNandFileVtable[];
     extern NandFile *gNandFile;
     void (NandFile::*callback)(s32);
-    arg0->vtbl = lbl_801560F0;
+    arg0->vtbl = gNandFileVtable;
     arg0->requestKind = 0;
     arg0->path = 0;
     arg0->fileOpen = 0;
@@ -166,8 +166,8 @@ extern "C" NandFile *NandFile_Create(NandFile *arg0) {
     arg0->workArea = 0;
     arg0->waitFrames = 0xA;
     arg0->waiting = 0;
-    arg0->state = *(StateMethod *)&lbl_80155F90;
-    callback = *(StateMethod *)&lbl_80155F9C;
+    arg0->state = *(StateMethod *)&gNandCreateState;
+    callback = *(StateMethod *)&gNandCreateStep;
     (arg0->*arg0->state)(2);
     arg0->state = callback;
     arg0->substate = 0;
@@ -179,10 +179,10 @@ extern "C" NandFile *NandFile_Create(NandFile *arg0) {
 #pragma cplusplus reset
 
 void *NandFile_Destroy(NandFile *arg0, int arg1) {
-    extern void *lbl_801560F0[];
+    extern void *gNandFileVtable[];
     extern NandFile *gNandFile;
     if (arg0 != 0) {
-        arg0->vtbl = lbl_801560F0;
+        arg0->vtbl = gNandFileVtable;
         if (arg0->workArea != 0) {
             Memory_Free(arg0->workArea);
             arg0->workArea = 0;
@@ -311,7 +311,7 @@ extern "C" s32 NandFile_StartOpenCheck(NandFile *arg0, s32 arg1) {
     arg0->waiting = 0;
     arg0->requestKind = 2;
     arg0->result = 1;
-    callback = *(StateMethod *)&lbl_80155FA8;
+    callback = *(StateMethod *)&gNandStartOpenCheckStep;
     (arg0->*arg0->state)(2);
     arg0->state = callback;
     arg0->substate = 0;
@@ -347,7 +347,7 @@ extern "C" s32 NandFile_StartCreate(NandFile *arg0, s32 arg1, void *arg2, u32 ar
     arg0->data = (u8 *)arg2;
     arg0->size = arg3;
     arg0->start = 0;
-    callback = *(StateMethod *)&lbl_80155FB4;
+    callback = *(StateMethod *)&gNandStartCreateStep;
     (arg0->*arg0->state)(2);
     arg0->state = callback;
     arg0->substate = 0;
@@ -378,7 +378,7 @@ extern "C" s32 NandFile_StartCreateDir(NandFile *arg0, s32 arg1, s8 arg2) {
     arg0->requestKind = 7;
     arg0->result = 1;
     arg0->permission = arg2;
-    callback = *(StateMethod *)&lbl_80155FC0;
+    callback = *(StateMethod *)&gNandStartCreateDirStep;
     (arg0->*arg0->state)(2);
     arg0->state = callback;
     arg0->substate = 0;
@@ -410,7 +410,7 @@ extern "C" s32 NandFile_StartDelete(NandFile *arg0, s32 arg1) {
     arg0->waiting = 0;
     arg0->requestKind = 6;
     arg0->result = 1;
-    callback = *(StateMethod *)&lbl_80155FCC;
+    callback = *(StateMethod *)&gNandStartDeleteStep;
     (arg0->*arg0->state)(2);
     arg0->state = callback;
     arg0->substate = 0;
@@ -440,7 +440,7 @@ extern "C" s32 NandFile_Reset(NandFile *arg0) {
     arg0->waiting = 0;
     arg0->requestKind = 0;
     arg0->result = 0;
-    callback = *(StateMethod *)&lbl_80155FD8;
+    callback = *(StateMethod *)&gNandResetStep;
     (arg0->*arg0->state)(2);
     arg0->state = callback;
     arg0->substate = 0;
@@ -474,7 +474,7 @@ extern "C" s32 NandFile_StartCheck(NandFile *arg0, s32 arg1, s32 arg2) {
     arg0->requestKind = 1;
     arg0->checkFiles = arg2;
     arg0->result = 1;
-    callback = *(StateMethod *)&lbl_80155FE4;
+    callback = *(StateMethod *)&gNandStartCheckStep;
     (arg0->*arg0->state)(2);
     arg0->state = callback;
     arg0->substate = 0;
@@ -507,7 +507,7 @@ extern "C" s32 NandFile_StartRead(NandFile *arg0, s32 arg1, void *arg2, s32 arg3
     arg0->data = (u8 *)arg2;
     arg0->size = arg3;
     arg0->start = arg4;
-    callback = *(StateMethod *)&lbl_80155FF0;
+    callback = *(StateMethod *)&gNandStartReadStep;
     (arg0->*arg0->state)(2);
     arg0->state = callback;
     arg0->substate = 0;
@@ -539,7 +539,7 @@ extern "C" s32 NandFile_StartWrite(NandFile *arg0, s32 arg1, void *arg2, s32 arg
     arg0->data = (u8 *)arg2;
     arg0->size = arg3;
     arg0->start = arg4;
-    callback = *(StateMethod *)&lbl_80155FFC;
+    callback = *(StateMethod *)&gNandStartWriteStep;
     (arg0->*arg0->state)(2);
     arg0->state = callback;
     arg0->substate = 0;
@@ -551,14 +551,13 @@ extern "C" s32 NandFile_StartWrite(NandFile *arg0, s32 arg1, void *arg2, s32 arg
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-/* End request setup. */
 #pragma use_lmw_stmw reset
 
 void NandFile_UpdateIdle(void) {
 
 }
 #pragma cplusplus on
-extern "C" MethodData lbl_80156008;
+extern "C" MethodData gNandAfterReadStep;
 extern "C" void NandFile_OnIoDone(s32);
 extern "C" void DCFlushRange(void *, u32);
 extern "C" s32 NandFile_CheckResult(NandFile *, s32);
@@ -661,7 +660,7 @@ extern "C" void NandFile_UpdateRead(NandFile *arg0, s32 arg1) {
                 if (arg0->bytesLeft > 0) {
                     arg0->step = 2;
                 } else {
-                    callback = *(StateMethod *)&lbl_80156008;
+                    callback = *(StateMethod *)&gNandAfterReadStep;
                     (arg0->*arg0->state)(2);
                     arg0->state = callback;
                     arg0->substate = 0;
@@ -675,7 +674,7 @@ extern "C" void NandFile_UpdateRead(NandFile *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" MethodData lbl_80156014;
+extern "C" MethodData gNandAfterWriteStep;
 extern "C" void NandFile_OnIoDone(s32);
 extern "C" s32 NandFile_CheckResult(NandFile *, s32);
 extern "C" s32 NANDWriteAsync(void *, void *, s32, void (*)(s32), void *);
@@ -688,18 +687,18 @@ extern "C" void NandFile_UpdateDelete(NandFile *arg0, s32 arg1);
 extern "C" void NandFile_UpdateCheck(NandFile *arg0, s32 arg1);
 extern "C" void NandFile_UpdateWrite(NandFile *arg0, s32 arg1);
 extern "C" void NandFile_UpdateClose(NandFile *arg0, s32 arg1);
-MethodData lbl_80155F90 = { 0, -1, (void *)NandFile_UpdateIdle };
-MethodData lbl_80155F9C = { 0, -1, (void *)NandFile_UpdateIdle };
-MethodData lbl_80155FA8 = { 0, -1, (void *)NandFile_UpdateOpenCheck };
-MethodData lbl_80155FB4 = { 0, -1, (void *)NandFile_UpdateCreate };
-MethodData lbl_80155FC0 = { 0, -1, (void *)NandFile_UpdateCreateDir };
-MethodData lbl_80155FCC = { 0, -1, (void *)NandFile_UpdateDelete };
-MethodData lbl_80155FD8 = { 0, -1, (void *)NandFile_UpdateIdle };
-MethodData lbl_80155FE4 = { 0, -1, (void *)NandFile_UpdateCheck };
-MethodData lbl_80155FF0 = { 0, -1, (void *)NandFile_UpdateRead };
-MethodData lbl_80155FFC = { 0, -1, (void *)NandFile_UpdateWrite };
-MethodData lbl_80156008 = { 0, -1, (void *)NandFile_UpdateClose };
-MethodData lbl_80156014 = { 0, -1, (void *)NandFile_UpdateClose };
+MethodData gNandCreateState = { 0, -1, (void *)NandFile_UpdateIdle };
+MethodData gNandCreateStep = { 0, -1, (void *)NandFile_UpdateIdle };
+MethodData gNandStartOpenCheckStep = { 0, -1, (void *)NandFile_UpdateOpenCheck };
+MethodData gNandStartCreateStep = { 0, -1, (void *)NandFile_UpdateCreate };
+MethodData gNandStartCreateDirStep = { 0, -1, (void *)NandFile_UpdateCreateDir };
+MethodData gNandStartDeleteStep = { 0, -1, (void *)NandFile_UpdateDelete };
+MethodData gNandResetStep = { 0, -1, (void *)NandFile_UpdateIdle };
+MethodData gNandStartCheckStep = { 0, -1, (void *)NandFile_UpdateCheck };
+MethodData gNandStartReadStep = { 0, -1, (void *)NandFile_UpdateRead };
+MethodData gNandStartWriteStep = { 0, -1, (void *)NandFile_UpdateWrite };
+MethodData gNandAfterReadStep = { 0, -1, (void *)NandFile_UpdateClose };
+MethodData gNandAfterWriteStep = { 0, -1, (void *)NandFile_UpdateClose };
 
 /* NAND file: writes the asked range of the file; the first and last blocks are read first and patched. */
 extern "C" void NandFile_UpdateWrite(NandFile *arg0, s32 arg1) {
@@ -865,7 +864,7 @@ extern "C" void NandFile_UpdateWrite(NandFile *arg0, s32 arg1) {
             } else if (arg0->bytesLeft > 0) {
                 arg0->step = 4;
             } else {
-                callback = *(StateMethod *)&lbl_80156014;
+                callback = *(StateMethod *)&gNandAfterWriteStep;
                 (arg0->*arg0->state)(2);
                 arg0->state = callback;
                 arg0->substate = 0;
@@ -879,7 +878,7 @@ extern "C" void NandFile_UpdateWrite(NandFile *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" MethodData lbl_80156050;
+extern "C" MethodData gNandAfterOpenCheckStep;
 extern "C" void NandFile_OnIoDone(s32);
 extern "C" s32 NandFile_CheckResult(NandFile *, s32);
 extern "C" void NandFile_UpdateOpenCheck(NandFile *arg0, s32 arg1) {
@@ -938,7 +937,7 @@ extern "C" void NandFile_UpdateOpenCheck(NandFile *arg0, s32 arg1) {
                 }
             } else {
                 arg0->fileOpen = 1;
-                callback = *(StateMethod *)&lbl_80156050;
+                callback = *(StateMethod *)&gNandAfterOpenCheckStep;
                 (arg0->*arg0->state)(2);
                 arg0->state = callback;
                 arg0->substate = 0;
@@ -951,7 +950,7 @@ extern "C" void NandFile_UpdateOpenCheck(NandFile *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" MethodData lbl_8015605C;
+extern "C" MethodData gNandAfterCreateStep;
 extern "C" void NandFile_OnIoDone(s32);
 extern "C" s32 NandFile_CheckResult(NandFile *, s32);
 extern "C" void NandFile_OnCreateDone(s32);
@@ -1009,7 +1008,7 @@ extern "C" void NandFile_UpdateCreate(NandFile *arg0, s32 arg1) {
                     arg0->step = 2;
                 }
             } else {
-                callback = *(StateMethod *)&lbl_8015605C;
+                callback = *(StateMethod *)&gNandAfterCreateStep;
                 (arg0->*arg0->state)(2);
                 arg0->state = callback;
                 arg0->substate = 0;
@@ -1022,7 +1021,7 @@ extern "C" void NandFile_UpdateCreate(NandFile *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" MethodData lbl_80156068;
+extern "C" MethodData gNandAfterCloseStep;
 extern "C" void NandFile_OnIoDone(s32);
 extern "C" s32 NandFile_CheckResult(NandFile *, s32);
 extern "C" s32 fn_800CFBD4(void *, void (*)(s32), void *);
@@ -1060,7 +1059,7 @@ extern "C" void NandFile_UpdateClose(NandFile *arg0, s32 arg1) {
             } else {
                 arg0->fileOpen = 0;
                 arg0->result = 0;
-                callback = *(StateMethod *)&lbl_80156068;
+                callback = *(StateMethod *)&gNandAfterCloseStep;
                 (arg0->*arg0->state)(2);
                 arg0->state = callback;
                 arg0->substate = 0;
@@ -1072,7 +1071,7 @@ extern "C" void NandFile_UpdateClose(NandFile *arg0, s32 arg1) {
     }
 }
 #pragma cplusplus on
-extern "C" MethodData lbl_80156074;
+extern "C" MethodData gNandAfterCreateDirStep;
 extern "C" s32 NANDCreateDirAsync(s32, u8, s32, void (*)(s32), void *);
 extern "C" void NandFile_UpdateCreateDir(NandFile *arg0, s32 arg1) {
     void (NandFile::*callback)(s32);
@@ -1130,7 +1129,7 @@ extern "C" void NandFile_UpdateCreateDir(NandFile *arg0, s32 arg1) {
                 }
             } else {
                 arg0->result = 0;
-                callback = *(StateMethod *)&lbl_80156074;
+                callback = *(StateMethod *)&gNandAfterCreateDirStep;
                 (arg0->*arg0->state)(2);
                 arg0->state = callback;
                 arg0->substate = 0;
@@ -1144,7 +1143,7 @@ extern "C" void NandFile_UpdateCreateDir(NandFile *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" MethodData lbl_80156080;
+extern "C" MethodData gNandAfterDeleteStep;
 extern "C" s32 NANDDeleteAsync(s32, void (*)(s32), void *);
 extern "C" void NandFile_UpdateDelete(NandFile *arg0, s32 arg1) {
     void (NandFile::*callback)(s32);
@@ -1180,7 +1179,7 @@ extern "C" void NandFile_UpdateDelete(NandFile *arg0, s32 arg1) {
             } else {
                 arg0->fileOpen = 0;
                 arg0->result = 0;
-                callback = *(StateMethod *)&lbl_80156080;
+                callback = *(StateMethod *)&gNandAfterDeleteStep;
                 (arg0->*arg0->state)(2);
                 arg0->state = callback;
                 arg0->substate = 0;
@@ -1193,7 +1192,7 @@ extern "C" void NandFile_UpdateDelete(NandFile *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" MethodData lbl_8015608C;
+extern "C" MethodData gNandAfterCheckStep;
 extern "C" s32 NANDCheckAsync(s32, s32, void *, void (*)(s32), void *);
 extern "C" void NandFile_UpdateCheck(NandFile *arg0, s32 arg1) {
     void (NandFile::*callback)(s32);
@@ -1229,7 +1228,7 @@ extern "C" void NandFile_UpdateCheck(NandFile *arg0, s32 arg1) {
             } else {
                 arg0->fileOpen = 0;
                 arg0->result = 0;
-                callback = *(StateMethod *)&lbl_8015608C;
+                callback = *(StateMethod *)&gNandAfterCheckStep;
                 (arg0->*arg0->state)(2);
                 arg0->state = callback;
                 arg0->substate = 0;
@@ -1245,12 +1244,12 @@ extern "C" void NandFile_UpdateCheck(NandFile *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 extern "C" {
-MethodData lbl_80156050 = { 0, -1, (void *)NandFile_UpdateClose };
-MethodData lbl_8015605C = { 0, -1, (void *)NandFile_UpdateWrite };
-MethodData lbl_80156068 = { 0, -1, (void *)NandFile_UpdateIdle };
-MethodData lbl_80156074 = { 0, -1, (void *)NandFile_UpdateIdle };
-MethodData lbl_80156080 = { 0, -1, (void *)NandFile_UpdateIdle };
-MethodData lbl_8015608C = { 0, -1, (void *)NandFile_UpdateIdle };
+MethodData gNandAfterOpenCheckStep = { 0, -1, (void *)NandFile_UpdateClose };
+MethodData gNandAfterCreateStep = { 0, -1, (void *)NandFile_UpdateWrite };
+MethodData gNandAfterCloseStep = { 0, -1, (void *)NandFile_UpdateIdle };
+MethodData gNandAfterCreateDirStep = { 0, -1, (void *)NandFile_UpdateIdle };
+MethodData gNandAfterDeleteStep = { 0, -1, (void *)NandFile_UpdateIdle };
+MethodData gNandAfterCheckStep = { 0, -1, (void *)NandFile_UpdateIdle };
 MethodData lbl_80156098 = { 0, -1, (void *)NandFile_UpdateClose };
 MethodData lbl_801560A4 = { 0, -1, (void *)NandFile_UpdateIdle };
 }
@@ -1259,7 +1258,7 @@ MethodData lbl_801560A4 = { 0, -1, (void *)NandFile_UpdateIdle };
 extern "C" MethodData lbl_80156098;
 extern "C" MethodData lbl_801560A4;
 extern "C" NandFile *gNandFile;
-static inline void Change_80050A54(NandFile *arg0, void (NandFile::*callback)(s32)) {
+static inline void Change(NandFile *arg0, void (NandFile::*callback)(s32)) {
     (arg0->*arg0->state)(2);
     arg0->state = callback;
     arg0->substate = 0;
@@ -1315,9 +1314,9 @@ extern "C" s32 NandFile_CheckResult(NandFile *arg0, s32 result) {
         break;
     }
     if (arg0->fileOpen != 0) {
-        Change_80050A54(arg0, *(StateMethod *)&lbl_80156098);
+        Change(arg0, *(StateMethod *)&lbl_80156098);
     } else {
-        Change_80050A54(arg0, *(StateMethod *)&lbl_801560A4);
+        Change(arg0, *(StateMethod *)&lbl_801560A4);
     }
     return 0;
 }
@@ -1374,16 +1373,13 @@ void NandFile_OnIoDone(s32 arg0) {
 #pragma peephole reset
 
 #pragma dont_inline on
-void *lbl_801560F0[4] = { 0, 0, (void *)NandFile_Destroy, 0 };
+void *gNandFileVtable[4] = { 0, 0, (void *)NandFile_Destroy, 0 };
 
 #pragma dont_inline on
 
 #pragma push
 #pragma dont_inline off
 #pragma cplusplus on
-extern "C" {
-
-}
 #pragma cplusplus reset
 #pragma pop
 

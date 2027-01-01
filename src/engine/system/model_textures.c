@@ -1,5 +1,7 @@
 /* Functions from 0x8005E4C4 to 0x8005F370. */
 #include "common.h"
+#include "engine/file/file_format.h"
+#include "engine/gfx/types.h"
 #include "engine/memory.h"
 #include "engine/model/shadow.h"
 #include "engine/file/disc_queue.h"
@@ -10,9 +12,8 @@ int TextureSource_QueryType(int, void*, int*);
 
 
 void TextureSource_Init(void *);
-extern void *lbl_80168998[];
+extern void *gModelTexturesVtable[];
 extern s32 gModelTexturesCount;
-
 
 
 #pragma optimization_level 3
@@ -42,23 +43,23 @@ void *NullTextures_Get(void) {
     void TextureSource_Init(void *);
     extern u32 gNullTextures;
     extern s32 gModelTexturesCount;
-    extern void *lbl_80168928[];
+    extern void *gNullTexturesVtable[];
     void *p;
 
     if (gNullTextures != 0) {
-        M2C_FIELD(gNullTextures, s32 *, 8) += 1;
+        ((RefObject *)gNullTextures)->refCount += 1;
         return (void *)gNullTextures;
     }
     p = Memory_New(0x1C);
     if (p != 0) {
         TextureSource_Init(p);
-        M2C_FIELD(p, void **, 0) = ((u8 *)lbl_80168998);
+        ((RefObject *)p)->vtbl = (void *)gModelTexturesVtable;
         gModelTexturesCount += 1;
-        M2C_FIELD(p, void **, 0) = ((u8 *)lbl_80168928);
+        ((RefObject *)p)->vtbl = (void *)gNullTexturesVtable;
     }
     if (p != 0) {
-        M2C_FIELD(p, s8 *, 4) = 1;
-        M2C_FIELD(p, s32 *, 8) += 1;
+        ((RefObject *)p)->counted = 1;
+        ((RefObject *)p)->refCount += 1;
     }
     gNullTextures = (u32)p;
     return p;
@@ -68,27 +69,27 @@ void *DefaultTextures_Get(void) {
     void TextureSource_Init(void *);
     extern u32 gDefaultTextures;
     extern s32 gModelTexturesCount;
-    extern void *lbl_80168960[];
+    extern void *gDefaultTexturesVtable[];
     void *p;
 
     if (gDefaultTextures != 0) {
-        M2C_FIELD(gDefaultTextures, s32 *, 8) += 1;
+        ((RefObject *)gDefaultTextures)->refCount += 1;
         return (void *)gDefaultTextures;
     }
     p = Memory_New(0x1C);
     if (p != 0) {
         TextureSource_Init(p);
-        M2C_FIELD(p, void **, 0) = ((u8 *)lbl_80168998);
+        ((RefObject *)p)->vtbl = ((u8 *)gModelTexturesVtable);
         gModelTexturesCount += 1;
-        M2C_FIELD(p, void **, 0) = ((u8 *)lbl_80168960);
+        ((RefObject *)p)->vtbl = ((u8 *)gDefaultTexturesVtable);
     }
     if (p != 0) {
-        M2C_FIELD(p, s8 *, 4) = 1;
-        M2C_FIELD(p, s32 *, 8) += 1;
+        ((RefObject *)p)->counted = 1;
+        ((RefObject *)p)->refCount += 1;
     }
     gDefaultTextures = (u32)p;
     if (p != 0) {
-        M2C_FIELD(p, u8 *, 0x10) |= 0x80;
+        ((TextureSource *)p)->linearFilter = 1;
     }
     return (void *)gDefaultTextures;
 }
@@ -108,7 +109,7 @@ void ModelTextures_Apply(s32 arg0, void *arg1) {
     TextureSource_Apply();
     Gfx_GetTextures(gGraphics);
     TexSet_Reset();
-    TextureSource_AddImages((void *)arg0, M2C_FIELD(arg1, s32 *, 8), M2C_FIELD(arg1, s32 *, 0xC));
+    TextureSource_AddImages((void *)arg0, (s32)((ShapeData *)arg1)->textures, (s32)((ShapeData *)arg1)->palettes);
 }
 
 void TextureSource_AfterDraw(void *);
@@ -118,7 +119,7 @@ void ModelTextures_AfterDraw(void *arg0) {
 
 void* ModelTextures_Init(void** arg0) {
     TextureSource_Init(arg0);
-    *arg0 = ((u8 *)lbl_80168998);
+    *arg0 = ((u8 *)gModelTexturesVtable);
     gModelTexturesCount = 1 + gModelTexturesCount;
     return arg0;
 }
@@ -202,20 +203,20 @@ extern s32 TextureSource_GetPalette(void *, s32);
 extern void TextureSource_SetLinearFilter(void *, s32);
 extern void fn_8005F444(void *, s32);
 extern void fn_8005F454(void *, f32);
-void *lbl_80168928[14] = {
+void *gNullTexturesVtable[14] = {
     0, 0, (void *)RefObject_Release, (void *)ModelTextures_QueryType, (void *)NullTextures_Destroy, (void *)NullTextures_Apply, (void *)NullTextures_AfterDraw,
     (void *)TextureSource_GetCount, (void *)TextureSource_GetTexture, (void *)TextureSource_GetPalette, (void *)TextureSource_SetLinearFilter, (void *)fn_8005F444,
-    (void *)fn_8005F454, (void *)fn_8000F570
+    (void *)fn_8005F454, (void *)TextureSource_SetMatrix
 };
-void *lbl_80168960[14] = {
+void *gDefaultTexturesVtable[14] = {
     0, 0, (void *)RefObject_Release, (void *)ModelTextures_QueryType, (void *)DefaultTextures_Destroy, (void *)ModelTextures_Apply, (void *)ModelTextures_AfterDraw,
     (void *)TextureSource_GetCount, (void *)TextureSource_GetTexture, (void *)TextureSource_GetPalette, (void *)DefaultTextures_SetLinearFilter, (void *)fn_8005F368,
-    (void *)fn_8005F364, (void *)fn_8000F570
+    (void *)fn_8005F364, (void *)TextureSource_SetMatrix
 };
-void *lbl_80168998[14] = {
+void *gModelTexturesVtable[14] = {
     0, 0, (void *)RefObject_Release, (void *)ModelTextures_QueryType, (void *)ModelTextures_Destroy, (void *)ModelTextures_Apply, (void *)ModelTextures_AfterDraw,
     (void *)TextureSource_GetCount, (void *)TextureSource_GetTexture, (void *)TextureSource_GetPalette, (void *)TextureSource_SetLinearFilter, (void *)fn_8005F444,
-    (void *)fn_8005F454, (void *)fn_8000F570
+    (void *)fn_8005F454, (void *)TextureSource_SetMatrix
 };
 
 s32 gModelTexturesCount;

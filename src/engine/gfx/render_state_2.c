@@ -7,7 +7,7 @@
 
 /* An empty name, shared by the kinds of render state, of texture and of model render. */
 #pragma explicit_zero_data on
-char lbl_8031A080[1] = "";
+char gEmptyName[1] = "";
 #pragma explicit_zero_data reset
 
 #pragma cplusplus on
@@ -59,13 +59,14 @@ typedef struct RenderState {
 
 extern RenderState *gBlendedDepthWriteRenderState;
 #pragma cplusplus on
-class Unk800196A0 {
+/* its methods (gRenderStateVtable) */
+class RenderStateMethods {
 public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
+    virtual void Release();
+    virtual void QueryType();
+    virtual void Destroy();
+    virtual void Begin();
+    virtual void End();
 };
 #pragma cplusplus reset
 extern void **gCurrentRenderState;
@@ -73,7 +74,7 @@ extern s32 gRenderStateReuseCount;
 extern s32 gRenderStateUseCount;
 
 
-extern void *lbl_80146934[];
+extern void *gRenderStateVtable[];
 extern s32 gRenderStateCount;
 extern RenderState *gLitRenderState;
 extern RenderState *lbl_8031AB60;
@@ -103,11 +104,9 @@ extern "C" void RenderState_Begin(RenderState *self);
 extern "C" void RenderState_End(RenderState *self);
 extern "C" void fn_8001A720(void);
 extern "C" void fn_8001A724(void);
-extern "C" s32 fn_8001A728(void);
+extern "C" s32 RenderState_QueryType(void);
 
 #pragma pop
-
-
 
 
 int fn_80019660(int arg0, int arg1) {
@@ -127,11 +126,11 @@ extern "C" void RenderState_Use(void **arg0) {
         return;
     }
     if ((s32)gCurrentRenderState != 0) {
-        ((Unk800196A0 *)gCurrentRenderState)->vf18();
+        ((RenderStateMethods *)gCurrentRenderState)->End();
     }
     gCurrentRenderState = arg0;
     if ((s32)arg0 != 0) {
-        ((Unk800196A0 *)arg0)->vf14();
+        ((RenderStateMethods *)arg0)->Begin();
     }
 }
 #pragma cplusplus reset
@@ -140,7 +139,7 @@ RenderState *RenderState_GetLit(void) {
     RenderState *state;
 
     if (gLitRenderState == NULL) {
-        state = Memory_New(0x58);
+        state = Memory_New(sizeof(RenderState));
         if (state != NULL) {
             state = RenderState_Init(state);
         }
@@ -167,7 +166,7 @@ RenderState *RenderState_GetUnlit(void) {
     RenderState *state;
 
     if (gUnlitRenderState == NULL) {
-        state = Memory_New(0x58);
+        state = Memory_New(sizeof(RenderState));
         if (state != NULL) {
             state = RenderState_Init(state);
         }
@@ -194,7 +193,7 @@ RenderState *RenderState_GetBlended(void) {
     RenderState *state;
 
     if (gBlendedRenderState == NULL) {
-        state = Memory_New(0x58);
+        state = Memory_New(sizeof(RenderState));
         if (state != NULL) {
             state = RenderState_Init(state);
         }
@@ -227,7 +226,7 @@ RenderState *RenderState_GetBlendedDepthWrite(void) {
     RenderState *state;
 
     if (gBlendedDepthWriteRenderState == NULL) {
-        state = Memory_New(0x58);
+        state = Memory_New(sizeof(RenderState));
         if (state != NULL) {
             state = RenderState_Init(state);
         }
@@ -263,7 +262,7 @@ RenderState *RenderState_GetAlphaTested(void) {
     RenderState *state;
 
     if (gAlphaTestedRenderState == NULL) {
-        state = Memory_New(0x58);
+        state = Memory_New(sizeof(RenderState));
         if (state != NULL) {
             state = RenderState_Init(state);
         }
@@ -296,7 +295,7 @@ RenderState *RenderState_GetAdditive(void) {
     RenderState *state;
 
     if (gAdditiveRenderState == NULL) {
-        state = Memory_New(0x58);
+        state = Memory_New(sizeof(RenderState));
         if (state != NULL) {
             state = RenderState_Init(state);
         }
@@ -329,7 +328,7 @@ RenderState *RenderState_GetOverlay(void) {
     RenderState *state;
 
     if (gOverlayRenderState == NULL) {
-        state = Memory_New(0x58);
+        state = Memory_New(sizeof(RenderState));
         if (state != NULL) {
             state = RenderState_Init(state);
         }
@@ -374,7 +373,7 @@ RenderState *RenderState_GetAdditiveOverlay(void) {
     RenderState *state;
 
     if (gAdditiveOverlayRenderState == NULL) {
-        state = Memory_New(0x58);
+        state = Memory_New(sizeof(RenderState));
         if (state != NULL) {
             state = RenderState_Init(state);
         }
@@ -417,7 +416,7 @@ RenderState *RenderState_GetAdditiveOverlay(void) {
 RenderState *RenderState_Create(void) {
     RenderState *state;
 
-    state = Memory_New(0x58);
+    state = Memory_New(sizeof(RenderState));
     if (state != NULL) {
         state = RenderState_Init(state);
     }
@@ -519,8 +518,8 @@ void fn_8001A004(RenderState *arg0, s32 arg1) {
 RenderState *RenderState_Init(RenderState *arg0) {
     arg0->counted = 0;
     arg0->refCount = 0;
-    arg0->name = lbl_8031A080;
-    arg0->vtbl = lbl_80146934;
+    arg0->name = gEmptyName;
+    arg0->vtbl = gRenderStateVtable;
     gRenderStateCount++;
     arg0->locked = 0;
     arg0->writesColor = 1;
@@ -543,7 +542,7 @@ RenderState *RenderState_Init(RenderState *arg0) {
 #pragma cplusplus on
 extern "C" void *RenderState_Destroy(RenderState *arg0, s32 arg1) {
     if ((s32)arg0 != 0) {
-        arg0->vtbl = lbl_80146934;
+        arg0->vtbl = gRenderStateVtable;
         if (gLitRenderState == arg0) {
             gLitRenderState = 0;
         } else if (lbl_8031AB60 == arg0) {
@@ -570,7 +569,7 @@ extern "C" void *RenderState_Destroy(RenderState *arg0, s32 arg1) {
             gAdditiveOverlayRenderState = 0;
         }
         if ((void *)gCurrentRenderState == arg0) {
-            ((Unk800196A0 *)gCurrentRenderState)->vf18();
+            ((RenderStateMethods *)gCurrentRenderState)->End();
             gCurrentRenderState = 0;
         }
         gRenderStateCount -= 1;
@@ -696,11 +695,11 @@ void fn_8001A724(void) {
 
 }
 
-s32 fn_8001A728(void) { return 0; }
+s32 RenderState_QueryType(void) { return 0; }
 
 void *lbl_80146920[5] = { 0, 0, (void *)fn_80019660, (void *)fn_8001A724, (void *)fn_8001A720 };
-void *lbl_80146934[7] = {
-    0, 0, (void *)RefObject_Release, (void *)fn_8001A728, (void *)RenderState_Destroy, (void *)RenderState_Begin, (void *)RenderState_End
+void *gRenderStateVtable[7] = {
+    0, 0, (void *)RefObject_Release, (void *)RenderState_QueryType, (void *)RenderState_Destroy, (void *)RenderState_Begin, (void *)RenderState_End
 };
 RenderState *gAdditiveOverlayRenderState;
 RenderState *gOverlayRenderState;

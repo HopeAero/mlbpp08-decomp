@@ -11,21 +11,21 @@ u8 *Picture_GetPalettes(s32);
 void Picture_SetPalettes(void *, void *);
 M2C_UNK PaletteAnim_CopyPalettes();
 
-struct Unk80022380 *UpdateTask_Create(struct Unk80022380 *);
-extern s32 lbl_8031ABC8[2];
-extern void *lbl_8014EB90[];
+UpdateTask *UpdateTask_Create(UpdateTask *);
+extern s32 gTextSceneTask[2];
+extern void *gTextSceneTaskVtable[];
 
 
-extern void (*lbl_8014EB70[])(void *);
+extern void (*gPaletteAnimVtable[])(void *);
 
 
 #pragma fp_contract off
 extern void *PaletteAnim_Destroy(void *arg0, s32 arg1);
-extern void PaletteAnim_End(Unk80021FCC *arg0);
-extern void PaletteAnim_Update(Unk80021FCC *arg0);
-extern void *fn_800222E8(void *arg0, s32 arg1);
-extern s32 fn_80022358(void *arg0, void *arg1);
-extern void fn_8002235C(void);
+extern void PaletteAnim_End(PaletteAnim *arg0);
+extern void PaletteAnim_Update(PaletteAnim *arg0);
+extern void *TextSceneTask_Destroy(void *arg0, s32 arg1);
+extern s32 TextSceneTask_OnMessage(void *arg0, void *arg1);
+extern void TextSceneTask_Update(void);
 extern int UpdateTask_TryCast(int arg0, void *arg1, int *arg2);
 extern void *UpdateTask_Destroy(void*, int);
 extern s32 UpdateTask_OnMessage(void *, void *);
@@ -54,55 +54,21 @@ extern void *UpdateTask_Destroy(void*, int);
 #pragma use_lmw_stmw reset
 
 
-#pragma push
-#pragma cplusplus on
-struct Vec_8002183C {
-    f32 x, y, z, w;
-    Vec_8002183C() { x = y = z = 0.0f; w = 1.0f; }
-    void SetFlat(const f32 *from) { x = from[0]; y = from[1]; z = 0.0f; w = 1.0f; }
-} __attribute__((aligned(16)));
-struct Color_8002183C {
-    f32 r, g, b, a;
-    Color_8002183C() { r = g = b = a = 1.0f; }
-    Color_8002183C &operator=(const Color_8002183C &o) { r = o.r; g = o.g; b = o.b; a = o.a; return *this; }
-} __attribute__((aligned(16)));
-#pragma ppc_iro_level 1
-#pragma fp_contract off
-#pragma cplusplus reset
-#pragma pop
 
 
-Unk80021FCC *PaletteAnim_Create(Unk80021FCC *);
+PaletteAnim *PaletteAnim_Create(PaletteAnim *);
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
 
-typedef struct Parts_80021D74 { u32 count; u32 *ids; } Parts_80021D74;
-typedef struct Anim_80021D74 {
-    u8 pad0[0x38];
-    PaletteAnimData *track;
-    void *target;
-    Parts_80021D74 *parts;
-    u32 id;
-    u8 pad48[4];
-    u32 *shown;
-    u8 pad50[4];
-    u8 restart : 1;
-    u8 playing : 1;
-    u8 loop : 1;
-    u8 low : 5;
-    u8 pad55[3];
-    f32 speed;
-    f32 time;
-} Anim_80021D74;
-static inline u32 Length_80021D74(const PaletteAnimData *track) {
+static inline u32 GetLength(const PaletteAnimData *track) {
     u32 length = 0;
     const PaletteAnimKey *keys = track->keys;
     if (keys != 0) length = keys[track->keyCount - 1].end;
     return length;
 }
-static inline void Wrap_80021D74(f32 *time, f32 first, u32 last) {
+static inline void WrapTime(f32 *time, f32 first, u32 last) {
     f32 length = last - first;
     if (*time < first) {
         while (*time < first) {
@@ -115,7 +81,7 @@ static inline void Wrap_80021D74(f32 *time, f32 first, u32 last) {
         }
     }
 }
-static inline s32 Clamp_80021D74(f32 *time, f32 first, u32 last) {
+static inline s32 ClampTime(f32 *time, f32 first, u32 last) {
     if (*time < first) {
         *time = first;
         return 1;
@@ -126,11 +92,11 @@ static inline s32 Clamp_80021D74(f32 *time, f32 first, u32 last) {
     }
     return 0;
 }
-static inline u32 Value_80021D74(const Anim_80021D74 *a) {
+static inline void * GetPaletteAt(const PaletteAnim *a) {
     s32 i;
-    for (i = 0; i < a->track->keyCount; i++) {
-        if (a->track->keys[i].end >= a->time) {
-            return (u32)a->track->palettes[a->track->keys[i].palette];
+    for (i = 0; i < a->data->keyCount; i++) {
+        if (a->data->keys[i].end >= a->time) {
+            return a->data->palettes[a->data->keys[i].palette];
         }
     }
     return 0;
@@ -139,13 +105,13 @@ static inline u32 Value_80021D74(const Anim_80021D74 *a) {
 
 #pragma function_align 4
 s32 PaletteAnim_Step(void *arg0) {
-    Anim_80021D74 *self = (Anim_80021D74 *)arg0;
+    PaletteAnim *self = (PaletteAnim *)arg0;
     s32 restart;
     u32 last;
-    const Parts_80021D74 *parts;
-    u32 id;
+    const PictureList *list;
+    void *id;
     u32 i;
-    if (self->track == 0) return;
+    if (self->data == 0) return;
     restart = self->restart;
     if (!restart && !self->playing) return;
     if (restart) {
@@ -153,31 +119,31 @@ s32 PaletteAnim_Step(void *arg0) {
     } else {
         self->time += self->speed;
     }
-    last = Length_80021D74(self->track);
+    last = GetLength(self->data);
     if (self->loop) {
-        Wrap_80021D74(&self->time, 0.0f, last);
+        WrapTime(&self->time, 0.0f, last);
     } else {
-        if (Clamp_80021D74(&self->time, 0.0f, last - 1)) {
+        if (ClampTime(&self->time, 0.0f, last - 1)) {
             self->playing = 0;
         }
     }
-    if (self->target == 0) return;
-    if (self->parts == 0) return;
-    for (i = 0; i < (parts = self->parts)->count; i++) {
-        id = parts->ids[i];
-        if (id == self->id) {
-            self->shown[i] = Value_80021D74(self);
+    if (self->picture == 0) return;
+    if (self->savedPalettes == 0) return;
+    for (i = 0; i < (list = self->savedPalettes)->count; i++) {
+        id = list->items[i];
+        if (id == self->target) {
+            self->palettes.items[i] = GetPaletteAt(self);
         }
     }
 }
 #pragma pop
 
 
-Unk80021FCC *PaletteAnim_Create(Unk80021FCC *self) {
+PaletteAnim *PaletteAnim_Create(PaletteAnim *self) {
     
-    UpdateTask_Create((struct Unk80022380 *)self);
-    self->vtbl = lbl_8014EB70;
-    self->track = 0; self->picture = 0; self->savedPalettes = 0; self->part = 0; self->copyBuffer = 0;
+    UpdateTask_Create(&self->task);
+    self->task.vtbl = (void **)gPaletteAnimVtable;
+    self->data = 0; self->picture = 0; self->savedPalettes = 0; self->target = 0; self->copyBuffer = 0;
     self->restart = 0; self->playing = 0; self->loop = 0; self->active = 1; self->unk54_4 = 0;
     
     self->speed = 1.0f;
@@ -187,19 +153,10 @@ Unk80021FCC *PaletteAnim_Create(Unk80021FCC *self) {
 
 extern void *UpdateTask_Destroy(void *, int);
 #pragma cplusplus on
-class Obj80022044 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-};
-
 extern "C" void *PaletteAnim_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        *(void **)arg0 = lbl_8014EB70;
-        ((Obj80022044 *)arg0)->vf18();
+        *(void **)arg0 = gPaletteAnimVtable;
+        ((TaskMethods *)arg0)->end();
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -209,22 +166,22 @@ extern "C" void *PaletteAnim_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-void PaletteAnim_End(Unk80021FCC *arg0) {
+void PaletteAnim_End(PaletteAnim *arg0) {
     u8 *Picture_GetPalettes(s32);
     void Picture_SetPalettes(void *, void *);
     M2C_UNK PaletteAnim_CopyPalettes();
-    if (arg0->picture != 0 && Picture_GetPalettes(arg0->picture) == arg0->palettes) {
-        Picture_SetPalettes((void *)arg0->picture, (void *)arg0->savedPalettes);
+    if (arg0->picture != 0 && Picture_GetPalettes((s32)arg0->picture) == (u8 *)&arg0->palettes) {
+        Picture_SetPalettes(arg0->picture, arg0->savedPalettes);
     }
     if (arg0->copyBuffer != 0) {
-        Memory_DeleteArray((void *)arg0->copyBuffer);
+        Memory_DeleteArray(arg0->copyBuffer);
         arg0->copyBuffer = 0;
     }
-    if (arg0->picture != 0 && Picture_GetPalettes(arg0->picture) == arg0->palettes) {
-        Picture_SetPalettes((void *)arg0->picture, (void *)arg0->savedPalettes);
+    if (arg0->picture != 0 && Picture_GetPalettes((s32)arg0->picture) == (u8 *)&arg0->palettes) {
+        Picture_SetPalettes(arg0->picture, arg0->savedPalettes);
     }
     if (arg0->copyBuffer != 0) {
-        Memory_DeleteArray((void *)arg0->copyBuffer);
+        Memory_DeleteArray(arg0->copyBuffer);
         arg0->copyBuffer = 0;
     }
     arg0->picture = 0;
@@ -233,7 +190,7 @@ void PaletteAnim_End(Unk80021FCC *arg0) {
     }
 }
 
-void PaletteAnim_Update(Unk80021FCC *arg0) {
+void PaletteAnim_Update(PaletteAnim *arg0) {
     M2C_UNK PaletteAnim_Step();
     if (arg0->active) {
         PaletteAnim_Step(arg0);
@@ -242,57 +199,57 @@ void PaletteAnim_Update(Unk80021FCC *arg0) {
 
 #pragma function_align 4
 /* Gives the picture its own copy of its palette list, so the animation can change entries. */
-s32 PaletteAnim_CopyPalettes(Unk80021FCC *arg0) {
+s32 PaletteAnim_CopyPalettes(PaletteAnim *arg0) {
     u8 *src;
     u32 i;
-    if (arg0->picture != 0 && Picture_GetPalettes(arg0->picture) == arg0->palettes) {
-        Picture_SetPalettes((void *)arg0->picture, (void *)arg0->savedPalettes);
+    if (arg0->picture != 0 && Picture_GetPalettes((s32)arg0->picture) == (u8 *)&arg0->palettes) {
+        Picture_SetPalettes(arg0->picture, arg0->savedPalettes);
     }
     if (arg0->copyBuffer != 0) {
-        Memory_DeleteArray((void *)arg0->copyBuffer);
+        Memory_DeleteArray(arg0->copyBuffer);
         arg0->copyBuffer = 0;
     }
     if (arg0->picture == 0) {
         return 0;
     }
-    if (Picture_GetPalettes(arg0->picture) == 0) {
+    if (Picture_GetPalettes((s32)arg0->picture) == 0) {
         return 0;
     }
-    arg0->savedPalettes = (s32)Picture_GetPalettes(arg0->picture);
-    src = Picture_GetPalettes(arg0->picture);
-    M2C_FIELD(arg0, s32 *, 0x48) = M2C_FIELD(src, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 0x4C) = M2C_FIELD(src, s32 *, 4);
-    if (M2C_FIELD(arg0, s32 *, 0x48) != 0) {
-        arg0->copyBuffer = (s32)Memory_NewArray((s32)(M2C_FIELD(arg0, s32 *, 0x48) * 4));
+    arg0->savedPalettes = (PictureList *)Picture_GetPalettes((s32)arg0->picture);
+    src = Picture_GetPalettes((s32)arg0->picture);
+    arg0->palettes.count = ((PictureList *)src)->count;
+    arg0->palettes.items = ((PictureList *)src)->items;
+    if (arg0->palettes.count != 0) {
+        arg0->copyBuffer = Memory_NewArray((s32)(arg0->palettes.count * 4));
     }
-    M2C_FIELD(arg0, s32 *, 0x4C) = arg0->copyBuffer;
-    for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x48); i++) {
-        M2C_FIELD(arg0, s32 **, 0x4C)[i] = M2C_FIELD(arg0->savedPalettes, s32 **, 4)[i];
+    arg0->palettes.items = (void **)arg0->copyBuffer;
+    for (i = 0; i < arg0->palettes.count; i++) {
+        arg0->palettes.items[i] = arg0->savedPalettes->items[i];
     }
-    Picture_SetPalettes((void *)arg0->picture, (void *)arg0->palettes);
+    Picture_SetPalettes(arg0->picture, &arg0->palettes);
     return 1;
 }
 #pragma function_align reset
-void *fn_800222A0(void *arg0) {
-    M2C_UNK fn_800188CC(void *);
+void *TextSceneTask_Create(void *arg0) {
+    M2C_UNK TextScene_Create(void *);
     UpdateTask_Create(arg0);
-    M2C_FIELD(arg0, void ***, 0) = lbl_8014EB90;
-    fn_800188CC((u8 *)arg0 + 0x40);
-    lbl_8031ABC8[0] = (s32)arg0;
+    *(void ***)arg0 = gTextSceneTaskVtable;
+    TextScene_Create((u8 *)arg0 + 0x40);
+    gTextSceneTask[0] = (s32)arg0;
     return arg0;
 }
 
 
-extern s32 lbl_8031ABC8[2];
+extern s32 gTextSceneTask[2];
 extern s32 gUpdateTaskCount;
-extern void *lbl_8014EBB0[];
+extern void *gUpdateTaskVtable[];
 void Task_Init(void *);
 void *Task_Destroy(void *, s32);
 
-void *fn_800222E8(void *arg0, s32 arg1) {
+void *TextSceneTask_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        lbl_8031ABC8[0] = 0;
-        fn_80018960((u8 *)arg0 + 0x40, -1);
+        gTextSceneTask[0] = 0;
+        TextScene_Destroy((u8 *)arg0 + 0x40, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -302,11 +259,11 @@ void *fn_800222E8(void *arg0, s32 arg1) {
 }
 
 s32 UpdateTask_OnMessage(void *, void *);
-s32 fn_80022358(void *arg0, void *arg1) {
+s32 TextSceneTask_OnMessage(void *arg0, void *arg1) {
     return UpdateTask_OnMessage(arg0, arg1);
 }
 
-void fn_8002235C(void) {
+void TextSceneTask_Update(void) {
 
 }
 
@@ -320,12 +277,12 @@ int UpdateTask_TryCast(int arg0, void *arg1, int *arg2) {
     return Task_QueryType(arg0, arg1, arg2);
 }
 
-Unk80022380 *UpdateTask_Create(Unk80022380 *arg0) {
+UpdateTask *UpdateTask_Create(UpdateTask *arg0) {
     Task_Init(arg0);
-    arg0->vtbl = lbl_8014EBB0;
+    arg0->vtbl = gUpdateTaskVtable;
     gUpdateTaskCount++;
-    arg0->unk34_7 = 0;
-    arg0->unk34_6 = 0;
+    arg0->finished = 0;
+    arg0->childrenStopped = 0;
     return arg0;
 }
 
@@ -342,52 +299,45 @@ void *UpdateTask_Destroy(void *arg0, int arg1) {
 
 #pragma scheduling on
 #pragma cplusplus on
-struct Obj80022438 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-};
-struct Msg80022438 { s32 unk0; s32 unk4; };
+struct TaskMessage { s32 unk0; s32 kind; }; /* 2: work; 3: the task ends */
 extern "C" s32 Task_OnMessage(void *, void *);
 extern "C" s32 UpdateTask_OnMessage(void *arg0, void *arg1) {
-    Obj80022438 *obj = (Obj80022438 *)arg0;
-    switch (((Msg80022438 *)arg1)->unk4) {
+    TaskMethods *obj = (TaskMethods *)arg0;
+    switch (((TaskMessage *)arg1)->kind) {
     case 2:
-        obj->vf14();
-        if ((M2C_FIELD(arg0, u8 *, 0x34) >> 7) & 1) return 2;
-        if ((M2C_FIELD(arg0, u8 *, 0x34) >> 6) & 1) return 3;
+        obj->update();
+        if (((UpdateTask *)arg0)->finished) return 2;
+        if (((UpdateTask *)arg0)->childrenStopped) return 3;
         break;
     case 3:
-        obj->vf18();
+        obj->end();
         break;
     }
     return Task_OnMessage(arg0, arg1);
 }
 #pragma cplusplus reset
 #pragma scheduling reset
-void fn_800224D4(Unk80022380 *arg0, s32 arg1) {
-    arg0->unk34_7 = arg1;
+void UpdateTask_SetFinished(UpdateTask *arg0, s32 arg1) {
+    arg0->finished = arg1;
 }
 
-void fn_800224E4(Unk80022380 *arg0, s32 arg1) {
-    arg0->unk34_6 = arg1;
+void UpdateTask_SetChildrenStopped(UpdateTask *arg0, s32 arg1) {
+    arg0->childrenStopped = arg1;
 }
 
-s32 fn_800224F4(void *arg0) {
-    return ((u8) M2C_FIELD(arg0, u8 *, 0x34) >> 6U) & 1;
+s32 UpdateTask_AreChildrenStopped(void *arg0) {
+    return ((UpdateTask *)arg0)->childrenStopped;
 }
-void (*lbl_8014EB70[8])(void *) = {
+void (*gPaletteAnimVtable[8])(void *) = {
     0, 0, (void (*)(void *))PaletteAnim_Destroy, (void (*)(void *))UpdateTask_TryCast, (void (*)(void *))UpdateTask_OnMessage,
     (void (*)(void *))PaletteAnim_Update, (void (*)(void *))PaletteAnim_End, 0
 };
-void * lbl_8014EB90[8] = {
-    0, 0, (void *)fn_800222E8, (void *)UpdateTask_TryCast, (void *)fn_80022358, (void *)fn_8002235C, (void *)UpdateTask_End, 0
+void * gTextSceneTaskVtable[8] = {
+    0, 0, (void *)TextSceneTask_Destroy, (void *)UpdateTask_TryCast, (void *)TextSceneTask_OnMessage, (void *)TextSceneTask_Update, (void *)UpdateTask_End, 0
 };
-void * lbl_8014EBB0[8] = {
+void * gUpdateTaskVtable[8] = {
     0, 0, (void *)UpdateTask_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)UpdateTask_Update, (void *)UpdateTask_End, 0
 };
 s32 gUpdateTaskCount;
 s32 gUpdateTaskTypeId;
-s32 lbl_8031ABC8[2];
+s32 gTextSceneTask[2];

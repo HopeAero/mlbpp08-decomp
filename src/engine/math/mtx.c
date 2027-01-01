@@ -172,10 +172,10 @@ f32 Random_GetFloatRange_8005F874(f32 arg0, f32 arg1) {
     return arg0 + range;
 }
 
-static inline f32 rnd8005F8EC(f32 r) { u32 seed = gRandomSeed_8031A238; if (seed < 0x100U) seed = 0x0260BCD5; return 0.0001f * (r * (f32)((u16)((gRandomSeed_8031A238 = seed * 0x0260BCD5) >> 4) % 10000U)); }
+static inline f32 GetRandomFloat(f32 r) { u32 seed = gRandomSeed_8031A238; if (seed < 0x100U) seed = 0x0260BCD5; return 0.0001f * (r * (f32)((u16)((gRandomSeed_8031A238 = seed * 0x0260BCD5) >> 4) % 10000U)); }
 #pragma fp_contract off
 f32 Random_GetFloatAroundZero(f32 arg0) {
-    return -1.0f * arg0 + rnd8005F8EC(2.0f * arg0);
+    return -1.0f * arg0 + GetRandomFloat(2.0f * arg0);
 }
 #pragma fp_contract reset
 
@@ -281,15 +281,15 @@ void *lbl_8031A4A0[2] = { (void *)&lbl_80201EE0, 0 };
 void *lbl_8031A4A8[2] = { (void *)0x1, (void *)&lbl_8031A4A0 };
 void *lbl_8031A4B0[2] = { (void *)&lbl_80201F08, 0 };
 void *lbl_8031A4B8[2] = { (void *)0x1, (void *)&lbl_8031A4B0 };
-void *lbl_8031A4C0[2] = { (void *)&lbl_8020A334, (void *)&lbl_8020A1CC };
-void *lbl_8031A4C8[2] = { (void *)&lbl_8020A37C, (void *)&lbl_8020A1CC };
-void *lbl_8031A4D0[2] = { (void *)&lbl_8020A3C4, (void *)&lbl_8020A1CC };
-void *lbl_8031A4D8[2] = { (void *)&lbl_8020A40C, (void *)&lbl_8020A184 };
-void *lbl_8031A4E0[2] = { (void *)&lbl_8020A454, (void *)&lbl_8020A184 };
-void *lbl_8031A4E8[2] = { (void *)&lbl_8020A49C, (void *)&lbl_8020A184 };
-void *lbl_8031A4F0[2] = { (void *)&lbl_8020A6DC, (void *)&lbl_8020A574 };
-void *lbl_8031A4F8[2] = { (void *)&lbl_8020A724, (void *)&lbl_8020A574 };
-void *lbl_8031A500[2] = { (void *)&lbl_8020A76C, (void *)&lbl_8020A574 };
-void *lbl_8031A508[2] = { (void *)&lbl_8020A7B4, (void *)&lbl_8020A52C };
-void *lbl_8031A510[2] = { (void *)&lbl_8020A7FC, (void *)&lbl_8020A52C };
-void *lbl_8031A518[2] = { (void *)&lbl_8020A844, (void *)&lbl_8020A52C };
+void *gOpeningGroupB4x3[2] = { (void *)&lbl_8020A334, (void *)&lbl_8020A1CC };
+void *gOpeningGroupB4x3French[2] = { (void *)&lbl_8020A37C, (void *)&lbl_8020A1CC };
+void *gOpeningGroupB4x3Spanish[2] = { (void *)&lbl_8020A3C4, (void *)&lbl_8020A1CC };
+void *gOpeningGroupC4x3[2] = { (void *)&lbl_8020A40C, (void *)&lbl_8020A184 };
+void *gOpeningGroupC4x3French[2] = { (void *)&lbl_8020A454, (void *)&lbl_8020A184 };
+void *gOpeningGroupC4x3Spanish[2] = { (void *)&lbl_8020A49C, (void *)&lbl_8020A184 };
+void *gOpeningGroupB16x9[2] = { (void *)&lbl_8020A6DC, (void *)&lbl_8020A574 };
+void *gOpeningGroupB16x9French[2] = { (void *)&lbl_8020A724, (void *)&lbl_8020A574 };
+void *gOpeningGroupB16x9Spanish[2] = { (void *)&lbl_8020A76C, (void *)&lbl_8020A574 };
+void *gOpeningGroupC16x9[2] = { (void *)&lbl_8020A7B4, (void *)&lbl_8020A52C };
+void *gOpeningGroupC16x9French[2] = { (void *)&lbl_8020A7FC, (void *)&lbl_8020A52C };
+void *gOpeningGroupC16x9Spanish[2] = { (void *)&lbl_8020A844, (void *)&lbl_8020A52C };

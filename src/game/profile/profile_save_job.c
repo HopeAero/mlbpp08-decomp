@@ -600,7 +600,7 @@ void *ProfileSaveJob_Destroy(void *arg0, s32 arg1) {
 void ProfileSaveJob_Stop(void) {
     extern void* lbl_1_bss_8318[];
     if (lbl_1_bss_8318[0] != 0) {
-        fn_800224D4(lbl_1_bss_8318[0], 1);
+        UpdateTask_SetFinished(lbl_1_bss_8318[0], 1);
     }
 }
 

@@ -335,4 +335,5 @@ Una secuencia es una lista de notas y órdenes, como en un reproductor de músic
 - [Cámaras](camaras.md): las vistas del partido y los recorridos de las escenas.
 - [Estadios](estadios.md): qué tiene y qué hace cada uno.
 - [Modo Temporada](temporada.md): calendario, traspasos, contratos, progresión y partidos simulados.
+- [Modo MLB Life](mlb-life.md): días, práctica, progresión, confianza, contratos, familia y retirada.
 - [Partidas guardadas](partidas.md).

@@ -18,7 +18,7 @@ void *PieceMesh_Init(void *);
 void *PieceMesh_Destroy(void *, s32);
 s32 PieceMesh_SetPieceCount(void *, s32);
 s32 PieceMesh_GetPiece(void *, s32);
-void *fn_80018960(void *, s32);
+void *TextScene_Destroy(void *, s32);
 void Node_InsertAt_80018A04(void *, void *, s32);
 void PackFile_Init(void *);
 void *PackFile_Destroy(void *, s32);

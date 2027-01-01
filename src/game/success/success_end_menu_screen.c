@@ -261,7 +261,7 @@ int SuccessEndMenu_WaitExit(void* arg0) {
 /* Closes the last menu and goes on to the next phase. */
 s32 SuccessEndMenu_Close(void *arg0) {
     extern s32 gSuccessPhase;
-    fn_800224D4(arg0, 1);
+    UpdateTask_SetFinished(arg0, 1);
     gSuccessPhase = 0xD;
     return 1;
 }

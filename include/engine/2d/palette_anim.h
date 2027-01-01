@@ -9,12 +9,12 @@ extern "C" {
 #endif
 
 s32 PaletteAnim_Step(void *);
-void *fn_800222A0(void *);
-s32 fn_800224F4(void *);
+void *TextSceneTask_Create(void *);
+s32 UpdateTask_AreChildrenStopped(void *);
 void *PaletteAnim_Create(void *);
 s32 PaletteAnim_CopyPalettes(void *);
-void fn_800224D4(void *, s32);
-void fn_800224E4(void *, s32);
+void UpdateTask_SetFinished(void *, s32);
+void UpdateTask_SetChildrenStopped(void *, s32);
 
 #ifdef __cplusplus
 }

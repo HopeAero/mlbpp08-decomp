@@ -12,91 +12,90 @@
 #include "engine/sound/sound_work.h"
 extern void *memset(void *, int, u32);
 
-/* Voice bank pieces: start pointer and byte size. */
 extern u8 gRemoteSpeakerAlarm[];
 
-/* code is where the channel reads its sequence; it moves while the sound plays. */
-extern u8 lbl_80154600[44];
+extern u8 gSoundPanVolumes[44];
 
 extern s32 gSoundPaused, gSoundTempoBoost, gSoundTempoStep;
-extern s32 lbl_8031ACB8, gSoundPhraseLevel, gSoundPhraseLevelStep;
-extern u16 lbl_80154FD4[258];
+extern s32 gSoundFadeAllStep, gSoundPhraseLevel, gSoundPhraseLevelStep;
+extern u16 gSoundFadeCurve[258];
 
 /* Music stream (four of them, table 0x802A1A68). It starts with the block read before the data. */
 typedef struct PhraseStream {
-    s32 f0;         /* bytes of data */
-    s32 rate;       /* samples per second */
-    u32 volumeIndex;
-    s32 fc;
-    s32 looped;
-    s32 loopStart;
-    s32 f18;
-    u8 pad1c[0x800 - 0x1C];
-    s32 index; u32 magic; s32 state; s32 f80c;
-    s32 phrase;
-    s32 volume;
-    u8 pad818[4];
-    s32 playRate;       /* pitch while it plays */
-    s32 ratio;       /* pitch in use */
-    s32 clock;
-    s32 startTick;
-    s32 f82c;
-    s32 f830;       /* flags: 1 = no more blocks to play, 2 */
-    s32 f834;       /* looped */
-    s32 f838;       /* loop start */
-    s32 f83c;
-    s32 voiceL;
-    s32 voiceR;
-    s32 endReason;
-    void *coefL;
-    void *coefR;
-    s32 timeLeft;
-    u8 pad858[4];
-    s32 kind;           /* 8, 0x10 or 0x18 (PhraseStream_StartFadeOut takes them as a mask) */
-    s32 f860;
-    s32 defaultKind;
-    s32 f868;
-    s32 f86c;
-    u32 volumeGroup;
-    s32 mono;           /* both voices in the centre, and lower */
-    s32 pending;        /* phrase that starts when this one ends */
-    s32 pendingVolume;
-    s32 pendingPan;
-    s32 pendingFade;
-    s32 pendingFadeStep;
-    u8 pad88c[4];
-    s32 mix[4];
-    s16 mixOn; s16 mixIndex;
-    s32 fade; s32 fadeStep;
-    s32 f8ac;
-    s32 f8b0;
-    s32 f8b4;
-    s32 f8b8;
-    s32 f8bc;
-    u8 pad8c0[4];
-    s32 hRight;
-    s32 hLeft;
-    s32 f8cc;
-    s32 f8d0;
-    s32 f8d4;
-    s32 f8d8;
-    s32 f8dc;
-    s32 f8e0;
-    s32 f8e4;
-    s32 f8e8;
-    s32 f8ec;
-    s32 f8f0;
-    s32 f8f4;
-    s32 f8f8;
-    s32 f8fc;
-    s8 *bufL[2];
-    s8 *bufR[2];
-    s8 *dst[4];
-    u32 magic2;
+    /* 000 */ s32 size;              /* bytes of data */
+    /* 004 */ s32 rate;              /* samples per second */
+    /* 008 */ u32 volumeIndex;
+    /* 00C */ s32 unkC;
+    /* 010 */ s32 looped;
+    /* 014 */ s32 loopStart;
+    /* 018 */ s32 duration;          /* in milliseconds */
+    /* 01C */ u8 pad1C[0x800 - 0x1C];
+    /* 800 */ s32 index;
+    /* 804 */ u32 magic;             /* 0x5A5A5A5A */
+    /* 808 */ s32 state;
+    /* 80C */ s32 playing;
+    /* 810 */ s32 phrase;
+    /* 814 */ s32 volume;
+    /* 818 */ u8 unk818[4];
+    /* 81C */ s32 playRate;          /* sample rate of the phrase */
+    /* 820 */ s32 ratio;             /* pitch in use */
+    /* 824 */ s32 clock;             /* milliseconds played */
+    /* 828 */ s32 startTick;
+    /* 82C */ s32 unk82C;
+    /* 830 */ s32 holdFlags;         /* not 0: the voices are stopped; 1 waits for data, 2 */
+    /* 834 */ s32 isLooped;          /* the loop of the header, kept for what is playing */
+    /* 838 */ s32 loopOffset;
+    /* 83C */ s32 unk83C;
+    /* 840 */ s32 voiceL;
+    /* 844 */ s32 voiceR;
+    /* 848 */ s32 endReason;
+    /* 84C */ void *coefL;
+    /* 850 */ void *coefR;
+    /* 854 */ s32 timeLeft;
+    /* 858 */ u8 unk858[4];
+    /* 85C */ s32 kind;              /* 8, 0x10 or 0x18 (PhraseStream_StartFadeOut takes them as a mask) */
+    /* 860 */ s32 defaultFadeMode;   /* how the music that plays leaves for a request that does not say it: 1 at once, 2 to 4 ever slower */
+    /* 864 */ s32 defaultKind;
+    /* 868 */ s32 unk868;            /* options that nothing reads */
+    /* 86C */ s32 unk86C;
+    /* 870 */ u32 volumeGroup;
+    /* 874 */ s32 mono;              /* both voices in the centre, and lower */
+    /* 878 */ s32 pending;           /* phrase that starts when this one ends */
+    /* 87C */ s32 pendingVolume;
+    /* 880 */ s32 pendingPan;
+    /* 884 */ s32 pendingFade;
+    /* 888 */ s32 pendingFadeStep;
+    /* 88C */ u8 unk88C[4];
+    /* 890 */ s32 mix[4];
+    /* 8A0 */ s16 mixOn;
+    /* 8A2 */ s16 mixIndex;
+    /* 8A4 */ s32 fade;
+    /* 8A8 */ s32 fadeStep;
+    /* 8AC */ PhraseBuffers buffers;
+    /* 8C0 */ u8 unk8C0[4];
+    /* 8C4 */ s32 dataRead;          /* requests to the disc: the data, and the header or the part after a loop */
+    /* 8C8 */ s32 extraRead;
+    /* 8CC */ s32 dataSize;
+    /* 8D0 */ s32 dataLeft;
+    /* 8D4 */ s32 readState;         /* 1 a block is due, 2 it is being read */
+    /* 8D8 */ s32 readBlock;
+    /* 8DC */ s32 piecesLeft;        /* pieces of 0x1000 bytes that are loaded and not played */
+    /* 8E0 */ s32 readOffset;        /* places in the file */
+    /* 8E4 */ s32 dataOffset;
+    /* 8E8 */ s32 unk8E8;
+    /* 8EC */ s32 unk8EC;
+    /* 8F0 */ s32 copyFrame;         /* next 0x200 bytes of the ring to go to the voices */
+    /* 8F4 */ s32 halfCount;         /* halves of the voice buffers that were filled */
+    /* 8F8 */ s32 unk8F8;
+    /* 8FC */ s32 sector;
+    /* 900 */ s8 *bufL[2];
+    /* 908 */ s8 *bufR[2];
+    /* 910 */ s8 *blockData[4];
+    /* 920 */ u32 magic2;            /* 0x8A8A8A8A */
 } PhraseStream;
 extern PhraseStream *gPhraseStreams[4];
 
-static inline s32 fn_800352B4_value(u32 index) {
+static inline s32 getPhraseAt(u32 index) {
     PhraseStream *object;
     PhraseStream **slots = gPhraseStreams;
     s32 value;
@@ -108,61 +107,19 @@ static inline s32 fn_800352B4_value(u32 index) {
     if (object->state == 0) return 0;
     return object->phrase;
 }
-static inline void fn_80034DFC_set(u32 index, s32 value) {
+static inline void setUnk86C(u32 index, s32 value) {
     PhraseStream *object;
     if (index > 3) return;
     object = gPhraseStreams[index];
     if (object == NULL) return;
-    object->f86c = value;
+    object->unk86C = value;
 }
-/* Sound parameters given with a phrase and handed on to the channel callbacks. */
-/* Index entry of a phrase: low 16 bits of its sector, sample rate, bytes of data (24 bits) and volume (8 bits). */
-typedef struct KssIndexEntry { u16 sector; u16 freq; u32 sizeRate; } KssIndexEntry;
-/* One queued phrase. */
-typedef struct KssCue {
-    s32 delay; s32 id; s32 f08; s32 volume;
-    s16 pitchAdjust; s16 volumeAdjust;
-    KssTone tone;
-    KssIndexEntry hint;
-    s32 bankPage;
-} KssCue;
-/* Ring of 32 queued phrases: a = write index, b = read index. The game thread writes one and the sound thread the other. */
-typedef struct KssStreamBlk { KssCue cues[0x20]; volatile s32 a; volatile s32 b; } KssStreamBlk;
-/* One index sector kept in memory: which one (bank << 16 | sector, 0xFFFF = none) and how recently it was used. */
-/* Sizes a stream is created with: bytes of a block, blocks of the ring, blocks read at a time, whether the
-   next phrase is read ahead, and how many index sectors are kept. */
-/* First bytes of the block read before the sound data. */
-typedef struct KssStream {
-    KssHeader head;
-    u8 pad14[0x820 - 0x14];
-    u32 index; u32 magic; u32 state; s32 f82c; s32 paused; s32 voice; s32 f838; s32 endReason;
-    u32 flags; s32 useSecondRing; s32 phrase; s32 nextPhrase; s32 volume; s32 sampleRate; s32 elapsed; s32 f85c;
-    s32 startDelay; s32 nextDelay; s32 coef; s32 f86c; s32 f870; s32 duration; s8 *f878; s32 f87c; s32 f880; s32 f884;
-    s32 pendingFadeStep; s32 f88c; s32 f890;
-    s32 dataRead; s32 nextRead; s32 headerRead; s32 indexRead;
-    s32 dataSize; s32 f8a8; s32 f8ac; s32 f8b0;
-    s32 f8b4; s32 f8b8; s32 f8bc; s32 timeout;
-    s32 f8c4; s32 f8c8; s32 f8cc; s32 f8d0; s32 f8d4; s32 f8d8; s32 f8dc; s32 f8e0;
-    s32 f8e4; u8 *f8e8;
-    u16 f8ec; u16 f8ee; s32 f8f0; s32 f8f4;
-    s16 f8f8; s16 f8fa;
-    s32 f8fc; s32 blocks; s32 step; s32 readAhead; s32 indexSlots;
-    KssTone tone;
-    KssStreamBlk A;
-    KssStreamBlk B;
-    s32 f1940;
-    s32 mix[4];
-    s16 mixOn; s16 mixIndex;
-    s32 fade; s32 fadeStep;
-    u32 magic2;
-} KssStream;
 
-/* Request to play a phrase, as the callers fill it. */
 
 extern void *memcpy(void *, const void *, u32);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
 
-static inline s32 fn_800352B4_busy(s32 id) {
+static inline s32 isFadingOut(s32 id) {
     u32 i;
     PhraseStream *object;
     PhraseStream **slots = gPhraseStreams;
@@ -214,9 +171,8 @@ M2C_UNK SoundChannel_SetPitch(s32 arg0, u32 arg1);
 
 #pragma dont_inline reset
 
-/* Empty hook: SoundChannel_HandleVoice calls it with (channel, &priority) before clamping the AX voice priority. */
 
-/* defined here so fn_8002F15C reaches the three from one base */
+/* defined here so RemoteSpeaker_Init reaches the three from one base */
 extern u8 gRemoteSpeakerAlarm[0x30] ;
 
 #pragma dont_inline on
@@ -275,7 +231,7 @@ extern u8 gRemoteSpeakerAlarm[0x30] ;
 
 #pragma dont_inline reset
 
-extern s32 lbl_8029BFA0[4][0x20];
+extern s32 gStreamSectorLimits[4][0x20];
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -287,12 +243,11 @@ extern s32 lbl_8029BFA0[4][0x20];
 
 #pragma auto_inline reset
 
-/* Voice bank descriptor: docs ingenieria-inversa.md, stride 0x14. */
 
 extern struct VoiceSlot {
     void *ptr;
     s32 count;
-} lbl_8029BF80[4];
+} gStreamIndexes[4];
 
 #pragma auto_inline off
 
@@ -307,7 +262,6 @@ extern struct VoiceSlot {
 
 #pragma auto_inline reset
 
-/* Voice work area at gSoundDir: two base directories, then bank slots and tables. */
 
 #pragma auto_inline off
 
@@ -338,7 +292,7 @@ void PhraseStream_StartFadeOutAll(s32 arg0, s32 arg1) {
 void PhraseStream_StartFadeOutPhrase(s32 arg0, s32 arg1) {
     u32 i;
     for (i = 0; (s32)i < 4; i++) {
-        if (arg0 == fn_800352B4_value(i)) {
+        if (arg0 == getPhraseAt(i)) {
             PhraseStream_StartFadeOut(i, arg1, 7);
         }
     }
@@ -347,7 +301,7 @@ void PhraseStream_StartFadeOutPhrase(s32 arg0, s32 arg1) {
 void fn_80034DFC(s32 arg0) {
     s32 i;
     for (i = 0; i < 4; i++) {
-        fn_80034DFC_set(i, arg0);
+        setUnk86C(i, arg0);
     }
 }
 static inline void PhraseStream_SetVolumeGroup(u32 index, u32 group) {
@@ -361,7 +315,7 @@ static inline void PhraseStream_SetVolumeGroup(u32 index, u32 group) {
 
 #pragma push
 #pragma function_align 4
-void fn_80034E78(u32 group) {
+void PhraseStream_SetAllVolumeGroups(u32 group) {
     u32 i;
     for (i = 0; (s32)i < 4; i++) {
         PhraseStream_SetVolumeGroup(i, group);
@@ -376,13 +330,13 @@ static inline s32 PhraseStream_IsValid(const PhraseStream *object) {
     return object->magic2 == 0x8A8A8A8AU;
 }
 
-static inline void PhraseStream_SetMono(u32 index, s32 value) {
+static inline void setUnk868(u32 index, s32 value) {
     PhraseStream *object;
     if (index <= 3) {
         object = gPhraseStreams[index];
         if (PhraseStream_IsValid(gPhraseStreams[index])) {
             if (value != 0 && value != 1) return;
-            if (object->f868 != value) object->f868 = value;
+            if (object->unk868 != value) object->unk868 = value;
         }
     }
 }
@@ -390,7 +344,7 @@ static inline void PhraseStream_SetMono(u32 index, s32 value) {
 void fn_80034F14(s32 value) {
     u32 i;
     for (i = 0; (s32)i < 4; i++) {
-        PhraseStream_SetMono(i, value);
+        setUnk868(i, value);
     }
 }
 #pragma pop
@@ -418,7 +372,7 @@ s32 PhraseStream_IsAnyPlaying(void) {
 }
 #pragma pop
 
-s32 fn_8003511C(u32 arg0) {
+s32 PhraseStream_GetDefaultFadeMode(u32 arg0) {
     PhraseStream *object;
 
     if (arg0 > 3U) {
@@ -426,7 +380,7 @@ s32 fn_8003511C(u32 arg0) {
     }
     object = gPhraseStreams[arg0];
     if (object != NULL) {
-        return object->f860;
+        return object->defaultFadeMode;
     }
     return 3;
 }
@@ -476,8 +430,8 @@ s32 PhraseStream_GetPhraseAt(s32 arg0) {
 s32 PhraseStream_GetPhraseState(s32 id) {
     u32 i;
     for (i = 0; i != 4; i++) {
-        if (id == fn_800352B4_value(i)) {
-            if (fn_800352B4_busy(id) == 0) return 1;
+        if (id == getPhraseAt(i)) {
+            if (isFadingOut(id) == 0) return 1;
             return -1;
         }
     }
@@ -490,12 +444,12 @@ void fn_80035460(u32 arg0, s32 arg1) {
     if (arg0 <= 3U) {
         object = gPhraseStreams[arg0];
         if (object != NULL) {
-            object->f86c = arg1;
+            object->unk86C = arg1;
         }
     }
 }
 
-void fn_80035488(u32 arg0, u32 arg1) {
+void PhraseStream_SetVolumeGroupAt(u32 arg0, u32 arg1) {
     PhraseStream *object;
     if (arg0 <= 3U) {
         object = gPhraseStreams[arg0];
@@ -517,13 +471,13 @@ void fn_800354B8(u32 arg0, s32 arg1) {
             if (arg1 != 0) {
                 if (arg1 != 1) return;
             }
-            if (object->f868 != arg1) object->f868 = arg1;
+            if (object->unk868 != arg1) object->unk868 = arg1;
         }
     }
 }
 
 s32 PhraseStream_IsPhraseFadingOut(s32 arg0) {
-    return fn_800352B4_busy(arg0);
+    return isFadingOut(arg0);
 }
 
 void PhraseStream_SetAllStereo(void) {
@@ -553,7 +507,7 @@ s32 PhraseStream_RequestPhrase(u32 arg0, void *arg1) {
     if (stream == NULL) return 1;
     if ((((SndRequest *)arg1)->flags & 0x38) == 0x20) {
         if (stream->state != 0) return 1;
-        stream->f83c = ((SndRequest *)arg1)->id;
+        stream->unk83C = ((SndRequest *)arg1)->id;
         return 4;
     }
     PhraseStream_StartFadeOut(arg0, 0x140, 7);
@@ -569,13 +523,13 @@ s32 PhraseStream_RequestPhrase(u32 arg0, void *arg1) {
 }
 
 void PhraseStream_StartFadeOut(u32 arg0, s32 arg1, s32 arg2) {
-    s32 fn_800267C8(s32, s32);
+    s32 SoundDirector_CanFadeOutPhrase(s32, s32);
     PhraseStream *stream;
     u32 var_r30;
     var_r30 = arg1;
     if (arg0 <= 3U) {
         stream = gPhraseStreams[arg0];
-        if ((stream != NULL) && (stream->state != 0) && ((1 << (((stream->kind >> 3U) & 3) - 1)) & arg2) && (fn_800267C8(stream->index, stream->phrase) != 0)) {
+        if ((stream != NULL) && (stream->state != 0) && ((1 << (((stream->kind >> 3U) & 3) - 1)) & arg2) && (SoundDirector_CanFadeOutPhrase(stream->index, stream->phrase) != 0)) {
             if (var_r30 < 5U) {
                 var_r30 = 5;
             }
@@ -611,17 +565,17 @@ void *PhraseStream_Create(u32 index, s32 voice, s32 arg2, void *work) {
     stream->index = index;
     stream->voiceL = voice;
     stream->voiceR = voice + 1;
-    stream->f860 = 3;
+    stream->defaultFadeMode = 3;
     stream->defaultKind = 0x10;
-    stream->f82c = 0;
+    stream->unk82C = 0;
     stream->magic = 0x5A5A5A5A;
     stream->magic2 = 0x8A8A8A8A;
 
-    stream->dst[0] = (void *)SoundWork_Alloc(0x40000);
-    if (stream->dst[0] == NULL) return NULL;
-    stream->dst[1] = stream->dst[0] + 0x10000;
-    stream->dst[2] = stream->dst[1] + 0x10000;
-    stream->dst[3] = stream->dst[2] + 0x10000;
+    stream->blockData[0] = (void *)SoundWork_Alloc(0x40000);
+    if (stream->blockData[0] == NULL) return NULL;
+    stream->blockData[1] = stream->blockData[0] + 0x10000;
+    stream->blockData[2] = stream->blockData[1] + 0x10000;
+    stream->blockData[3] = stream->blockData[2] + 0x10000;
 
     stream->bufL[0] = (void *)SoundWork_Alloc(0x2000);
     if (stream->bufL[0] == NULL) return NULL;
@@ -631,7 +585,7 @@ void *PhraseStream_Create(u32 index, s32 voice, s32 arg2, void *work) {
 
     Sound_SetChannelOwner(voice, 1);
     Sound_SetChannelOwner(voice + 1, 1);
-    return stream->dst[0];
+    return stream->blockData[0];
 }
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
@@ -654,7 +608,7 @@ static inline s32 PhraseLocal(s32 id) {
 }
 
 extern s32 gSoundPaused;
-M2C_UNK fn_80026A20(s32, s32 *);
+M2C_UNK SoundDirector_AdjustPhrasePitch(s32, s32 *);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
 void PhraseStream_LoadTableHeader(void *);
 extern void PhraseStream_Update(PhraseStream *);
@@ -686,13 +640,13 @@ static inline s32 PhraseStream_ReadBlock(PhraseStream *s, s32 size, s32 chunk) {
     s32 entry;
     s32 base;
     s32 cat;
-    if (s->dst[0] == NULL) return 0;
-    slot = s->f8d8 & 3;
+    if (s->blockData[0] == NULL) return 0;
+    slot = s->readBlock & 3;
     entry = SoundFile_GetStreamEntry(PhraseCategory(s->phrase));
     Phrase_GetCategory(s->phrase, &cat);
     base = SoundFile_GetDir();
     SoundFile_MakePath(path, SoundFile_GetStreamName(cat), base);
-    return DiscQueue_StartRead(DiscQueue_Get(), s->hRight, s->f8e0, size, s->dst[slot], path, chunk, entry, 0, 0) != 0;
+    return DiscQueue_StartRead(DiscQueue_Get(), s->dataRead, s->readOffset, size, s->blockData[slot], path, chunk, entry, 0, 0) != 0;
 }
 
 /* The same for what is left of the buffer after `offset`, once a looped phrase has started again. */
@@ -702,22 +656,22 @@ static inline s32 PhraseStream_ReadRest(PhraseStream *s, s32 offset, s32 size) {
     s32 entry;
     s32 base;
     s32 cat;
-    if (s->dst[0] == NULL) return 0;
-    slot = s->f8d8 & 3;
+    if (s->blockData[0] == NULL) return 0;
+    slot = s->readBlock & 3;
     entry = SoundFile_GetStreamEntry(PhraseCategory(s->phrase));
     Phrase_GetCategory(s->phrase, &cat);
     base = SoundFile_GetDir();
     SoundFile_MakePath(path, SoundFile_GetStreamName(cat), base);
-    return DiscQueue_StartRead(DiscQueue_Get(), s->hLeft, s->f8e0, size, (void *)(offset + (s32)s->dst[slot]), path, size, entry, 0, 0) != 0;
+    return DiscQueue_StartRead(DiscQueue_Get(), s->extraRead, s->readOffset, size, (void *)(offset + (s32)s->blockData[slot]), path, size, entry, 0, 0) != 0;
 }
 
 /* Ratio of the voices for a pitch, once the phrase and the pause have had their say. */
 static inline void PhraseStream_GetPitchRatio(PhraseStream *s, s32 freq, u32 *ratio) {
     s32 pitch = freq;
     if (gSoundPaused != 0) pitch = 0;
-    fn_80026A20(s->phrase, &pitch);
+    SoundDirector_AdjustPhrasePitch(s->phrase, &pitch);
     *ratio = (pitch << 12) / 2000;
-    if (s->f830 != 0) *ratio = 0;
+    if (s->holdFlags != 0) *ratio = 0;
 }
 
 /* Sets the pitch of both voices (0 = stopped). */
@@ -725,9 +679,9 @@ static inline void PhraseStream_SetPitch(PhraseStream *s, s32 freq) {
     s32 pitch = freq;
     u32 ratio;
     if (gSoundPaused != 0) pitch = 0;
-    fn_80026A20(s->phrase, &pitch);
+    SoundDirector_AdjustPhrasePitch(s->phrase, &pitch);
     ratio = (pitch << 12) / 2000;
-    if (s->f830 != 0) ratio = 0;
+    if (s->holdFlags != 0) ratio = 0;
     s->ratio = ratio;
     SoundChannel_SetPitch(s->voiceL, ratio);
     SoundChannel_SetPitch(s->voiceR, ratio);
@@ -759,20 +713,20 @@ static inline s32 PhraseStream_FadedVolume(PhraseStream *s) {
     if (s->fade <= 0) return 0;
     step = s->fade >> 8;
     next = step + 1;
-    return (s->volume * Sound_CalcLerp(lbl_80154FD4[step], lbl_80154FD4[next], s->fade)) >> 16;
+    return (s->volume * Sound_CalcLerp(gSoundFadeCurve[step], gSoundFadeCurve[next], s->fade)) >> 16;
 }
 
 /* Bytes of the phrase still to be heard, `ahead` = place of the voice in its buffer. */
 static inline s32 PhraseStream_BytesLeft(PhraseStream *s, s32 ahead) {
-    s32 played = (s->f8f4 - 1) * 0x800;
+    s32 played = (s->halfCount - 1) * 0x800;
     played += ahead;
-    return s->f8cc - played * 2;
+    return s->dataSize - played * 2;
 }
 
 /* Blocks to keep loaded. */
 static inline s32 PhraseStream_BlockCount(PhraseStream *s) {
-    s32 count = s->f8b0;
-    if (s->f8b8 > 0x10000) count--;
+    s32 count = s->buffers.blocks;
+    if (s->buffers.readSize > 0x10000) count--;
     return count;
 }
 
@@ -796,26 +750,26 @@ void PhraseStream_UpdateAll(void) {
 }
 /* State 2: waits for permission and starts both voices. */
 static inline s32 PhraseStream_Start(PhraseStream *s) {
-    s32 fn_800267C0(s32);
-    if (fn_800267C0(s->phrase) == 0) {
-        s->f8ec = 400;
+    s32 SoundDirector_CanStartPhrase(s32);
+    if (SoundDirector_CanStartPhrase(s->phrase) == 0) {
+        s->unk8EC = 400;
         return 2;
     }
-    s->f8f4 = 1;
-    s->f80c = 1;
-    s->f830 = 0;
+    s->halfCount = 1;
+    s->playing = 1;
+    s->holdFlags = 0;
     s->clock = 0;
     s->endReason = 0;
     s->startTick = gPhraseStreamTick;
-    s->f8d4 = 0;
-    s->f8f8 = 0;
-    s->f8dc = (s->f8ac << 16) / 0x1000 - 2;
+    s->readState = 0;
+    s->unk8F8 = 0;
+    s->piecesLeft = (s->buffers.firstBlocks << 16) / 0x1000 - 2;
     PhraseStream_StartVoices(s);
     return 3;
 }
 
 void PhraseStream_Update(PhraseStream *s) {
-    s32 fn_800267FC(s32);
+    s32 SoundDirector_UsesPhraseMix(s32);
     void SoundDirector_EndPhrase(s32, s32);
     s32 volume;
     s32 silent;
@@ -847,7 +801,7 @@ void PhraseStream_Update(PhraseStream *s) {
         volume = 0;
         silent = PhraseStream_StepFade(s);
         if (silent == 0) volume = PhraseStream_FadedVolume(s);
-        scale = fn_800267FC(s->phrase);
+        scale = SoundDirector_UsesPhraseMix(s->phrase);
         if (s->mixOn != 0 && scale != 0) volume = (volume * s->mix[s->mixIndex]) >> 8;
         if (s->state != 0) PhraseStream_SetVolume(s, volume, 1);
         if (silent == 3) {
@@ -864,19 +818,19 @@ void PhraseStream_Update(PhraseStream *s) {
         s->ratio = ratio;
         SoundChannel_SetPitch(s->voiceL, ratio);
         SoundChannel_SetPitch(s->voiceR, ratio);
-        handle = s->hRight;
+        handle = s->dataRead;
         if (handle != 0) {
             if (DiscQueue_GetRequestState(DiscQueue_Get(), handle) != 0) return;
-            DiscQueue_CancelHandle(DiscQueue_Get(), &s->hRight);
+            DiscQueue_CancelHandle(DiscQueue_Get(), &s->dataRead);
         }
-        handle = s->hLeft;
+        handle = s->extraRead;
         if (handle != 0) {
             if (DiscQueue_GetRequestState(DiscQueue_Get(), handle) != 0) return;
-            DiscQueue_CancelHandle(DiscQueue_Get(), &s->hLeft);
+            DiscQueue_CancelHandle(DiscQueue_Get(), &s->extraRead);
         }
         SoundDirector_EndPhrase(s->phrase, s->endReason);
         s->state = 0;
-        s->f80c = 0;
+        s->playing = 0;
         s->phrase = 0;
         s->volume = 0;
         s->playRate = 0;
@@ -902,11 +856,11 @@ static inline s32 Phrase_GetBlock(s32 id) {
     s32 local;
     cat = PhraseCategory(id);
     Phrase_GetLocal(id, &local);
-    if (lbl_8029BF80[cat].ptr == NULL) return 0;
+    if (gStreamIndexes[cat].ptr == NULL) return 0;
     for (i = 0; i < 0x20; i++) {
-        if ((lbl_8029BFA0[cat][i + 1] & 0xFFFFFF) > local) break;
+        if ((gStreamSectorLimits[cat][i + 1] & 0xFFFFFF) > local) break;
     }
-    block = ((u16 *)lbl_8029BF80[cat].ptr)[local];
+    block = ((u16 *)gStreamIndexes[cat].ptr)[local];
     return block + (i << 16);
 }
 
@@ -929,7 +883,7 @@ s32 PhraseStream_StartLoad(PhraseStream *s) {
     s32 local;
     s32 cat2;
     s32 entry2;
-    if (s->dst[0] == 0) return 0;
+    if (s->blockData[0] == 0) return 0;
     SoundChannel_HandleVoice(s->voiceL, 2);
     if (SoundChannel_HandleVoice(s->voiceL, 1) == 0 && SoundChannel_HandleVoice(s->voiceL, 1) == 0) return 5;
     SoundChannel_HandleVoice(s->voiceR, 2);
@@ -942,23 +896,23 @@ s32 PhraseStream_StartLoad(PhraseStream *s) {
     gSoundPaused = 0;
     if (s->phrase > 0x3c00) {
         local = PhraseLocal(s->phrase);
-        if (local >= lbl_8029BF80[bank].count) {
+        if (local >= gStreamIndexes[bank].count) {
             s->phrase = 0;
             return 5;
         }
     }
     if (SoundFile_GetStreamFlags(bank) & 1) {
         PhraseStream_LoadTableHeader(s);
-        if (s->f0 == 0) return 5;
-        pos = s->f8fc;
+        if (s->size == 0) return 5;
+        pos = s->sector;
     } else {
         pos = Phrase_GetBlock(s->phrase);
     }
     s->volume = 0;
-    s->f8d8 = 0;
-    s->f8f8 = 0;
-    s->f8f4 = 0;
-    s->f8f0 = 0;
+    s->readBlock = 0;
+    s->unk8F8 = 0;
+    s->halfCount = 0;
+    s->copyFrame = 0;
     s->playRate = 0;
     PhraseStream_GetPitchRatio(s, 0, &ratio);
     s->ratio = ratio;
@@ -966,43 +920,43 @@ s32 PhraseStream_StartLoad(PhraseStream *s) {
     SoundChannel_SetPitch(s->voiceR, ratio);
     pos += SoundFile_GetStreamOffset(bank);
     pos <<= 11;
-    s->f8e4 = pos + 0x800;
-    s->f8e0 = pos + 0x800;
-    s->hLeft = DiscQueue_CreateRequest(DiscQueue_Get());
-    if (s->hLeft == 0) return 5;
-    s->hRight = DiscQueue_CreateRequest(DiscQueue_Get());
-    if (s->hRight == 0) return 5;
+    s->dataOffset = pos + 0x800;
+    s->readOffset = pos + 0x800;
+    s->extraRead = DiscQueue_CreateRequest(DiscQueue_Get());
+    if (s->extraRead == 0) return 5;
+    s->dataRead = DiscQueue_CreateRequest(DiscQueue_Get());
+    if (s->dataRead == 0) return 5;
     if (!(SoundFile_GetStreamFlags(bank) & 1)) {
         cat = PhraseCategory(s->phrase);
         SoundFile_MakePath(path, SoundFile_GetStreamName(cat), SoundFile_GetDir());
         entry = SoundFile_GetStreamEntry(PhraseCategory(s->phrase));
-        if (DiscQueue_StartRead(DiscQueue_Get(), s->hLeft, pos, 0x800, s, path, 0x20000, entry, 0, 0) == 0) return 5;
+        if (DiscQueue_StartRead(DiscQueue_Get(), s->extraRead, pos, 0x800, s, path, 0x20000, entry, 0, 0) == 0) return 5;
     }
-    s->f8ac = 1;
-    s->f8b0 = 4;
-    s->f8b4 = 0x20000;
-    s->f8b8 = 0x10000;
-    s->f8bc = 0x10000;
-    fn_80026780(s->phrase, &s->f8ac);
-    if (s->f8b8 > 0x10000) s->f8b8 = 0x10000;
-    if (s->f8bc > s->f8b8) s->f8bc = s->f8b8;
-    if (s->f8b4 > 0x10000) s->f8b4 = 0x20000;
-    if (s->f8b8 > 0x10000) s->f8b8 = 0x10000;
-    size = s->f8ac << 16; chunk = s->f8b4;
-    if (s->dst[0] == NULL) {
+    s->buffers.firstBlocks = 1;
+    s->buffers.blocks = 4;
+    s->buffers.firstChunk = 0x20000;
+    s->buffers.readSize = 0x10000;
+    s->buffers.unk10 = 0x10000;
+    SoundDirector_AdjustPhraseBuffers(s->phrase, &s->buffers);
+    if (s->buffers.readSize > 0x10000) s->buffers.readSize = 0x10000;
+    if (s->buffers.unk10 > s->buffers.readSize) s->buffers.unk10 = s->buffers.readSize;
+    if (s->buffers.firstChunk > 0x10000) s->buffers.firstChunk = 0x20000;
+    if (s->buffers.readSize > 0x10000) s->buffers.readSize = 0x10000;
+    size = s->buffers.firstBlocks << 16; chunk = s->buffers.firstChunk;
+    if (s->blockData[0] == NULL) {
         ok = 0;
     } else {
-        slot = s->f8d8 & 3;
+        slot = s->readBlock & 3;
         entry2 = SoundFile_GetStreamEntry(PhraseCategory(s->phrase));
         Phrase_GetCategory(s->phrase, &cat2);
         SoundFile_MakePath(pathB, SoundFile_GetStreamName(cat2), SoundFile_GetDir());
-        ok = DiscQueue_StartRead(DiscQueue_Get(), s->hRight, s->f8e0, size, s->dst[slot], pathB, chunk, entry2, 0, 0) != 0;
+        ok = DiscQueue_StartRead(DiscQueue_Get(), s->dataRead, s->readOffset, size, s->blockData[slot], pathB, chunk, entry2, 0, 0) != 0;
     }
     return ok ? 1 : 5;
 }
 #pragma pop
 s32 PhraseStream_UpdateLoad(PhraseStream *s) {
-    extern u16 lbl_8015462C[];
+    extern u16 gSoundVolumeCurve[];
     s32 cat = PhraseCategory(s->phrase);
     s32 handle;
 
@@ -1013,35 +967,35 @@ s32 PhraseStream_UpdateLoad(PhraseStream *s) {
         return 4;
     }
     if (!(SoundFile_GetStreamFlags(cat) & 1)) {
-        if (DiscQueue_GetRequestState(DiscQueue_Get(), s->hLeft) != 0) return 1;
+        if (DiscQueue_GetRequestState(DiscQueue_Get(), s->extraRead) != 0) return 1;
     }
-    handle = s->hRight;
+    handle = s->dataRead;
     if (handle != 0 && DiscQueue_GetRequestState(DiscQueue_Get(), handle) != 0) return 1;
-    s->f8e0 += s->f8ac << 16;
+    s->readOffset += s->buffers.firstBlocks << 16;
     if (s->volumeIndex > 365) return 5;
     if ((u32)(s->rate - 1) > 47999) return 5;
-    if (s->f0 <= 0) return 5;
+    if (s->size <= 0) return 5;
     s->volume = s->pendingVolume;
     if (s->pendingVolume == 0) s->volume = s->volumeIndex;
     if (s->volume > 255) s->volume = 255;
     s->playRate = s->rate;
-    s->f8cc = s->f0;
-    s->f8d0 = s->f0;
-    s->f834 = s->looped;
-    s->volume = lbl_8015462C[s->volume];
-    s->clock = s->f18;
-    s->f838 = s->loopStart;
+    s->dataSize = s->size;
+    s->dataLeft = s->size;
+    s->isLooped = s->looped;
+    s->volume = gSoundVolumeCurve[s->volume];
+    s->clock = s->duration;
+    s->loopOffset = s->loopStart;
     s->coefL = (u8 *)s + 0x80;
     s->coefR = (u8 *)s + 0xC0;
-    s->f8d0 = s->f0 - (s->f8ac << 16);
+    s->dataLeft = s->size - (s->buffers.firstBlocks << 16);
     s->rate = 0;
-    s->f0 = 0;
-    s->f8d8 = s->f8ac;
-    if (s->f834 == 0) DiscQueue_CancelHandle(DiscQueue_Get(), &s->hLeft);
+    s->size = 0;
+    s->readBlock = s->buffers.firstBlocks;
+    if (s->isLooped == 0) DiscQueue_CancelHandle(DiscQueue_Get(), &s->extraRead);
     s->timeLeft = s->clock & 0xFFFFFF;
     s->clock = 0;
     if (PhraseStream_FillVoiceBuffers(s, 0x10) == 0) return 5;
-    s->f8ec = 400;
+    s->unk8EC = 400;
     return 2;
 }
 #pragma push
@@ -1058,55 +1012,55 @@ s32 PhraseStream_UpdatePlay(PhraseStream *s) {
 
     pos = SoundChannel_GetPosition(s->voiceL);
     ahead = pos - (s32)s->bufR[0];
-    start = (s32)s->bufL[s->f8f4 & 1] & 0x1FFFFFFF;
+    start = (s32)s->bufL[s->halfCount & 1] & 0x1FFFFFFF;
     end = start + 0x800;
     blocks = PhraseStream_BlockCount(s);
-    if ((s->f830 & 1) && s->f8dc >= (blocks - 1) * 16 && s->f8d4 == 0) s->f830 &= ~1;
-    if (!(s->f830 & 1) && pos >= start && pos <= end) {
-        s->f8f4++;
+    if ((s->holdFlags & 1) && s->piecesLeft >= (blocks - 1) * 16 && s->readState == 0) s->holdFlags &= ~1;
+    if (!(s->holdFlags & 1) && pos >= start && pos <= end) {
+        s->halfCount++;
         if (PhraseStream_FillVoiceBuffers(s, 8) == 0) return 5;
-        s->f8dc--;
-        if (s->f8dc <= 4) s->f830 |= 1;
-        if (s->f8dc < 0) s->f8dc = 0;
+        s->piecesLeft--;
+        if (s->piecesLeft <= 4) s->holdFlags |= 1;
+        if (s->piecesLeft < 0) s->piecesLeft = 0;
     }
     blocks = PhraseStream_BlockCount(s);
-    if (s->f8dc < (blocks - 1) * 16 && s->f8d4 == 0) s->f8d4 = 1;
-    switch (s->f8d4) {
+    if (s->piecesLeft < (blocks - 1) * 16 && s->readState == 0) s->readState = 1;
+    switch (s->readState) {
     default:
-        s->f8d4 = 0;
+        s->readState = 0;
     case 0:
-        s->f830 &= ~2;
+        s->holdFlags &= ~2;
         break;
     case 1:
-        size = s->f8b8;
-        if (s->f8d0 < size) size = s->f8d0;
+        size = s->buffers.readSize;
+        if (s->dataLeft < size) size = s->dataLeft;
         if (size <= 0) {
-            s->f8d4 = 0;
-            s->f830 = 0;
+            s->readState = 0;
+            s->holdFlags = 0;
             break;
         }
         if (PhraseStream_ReadBlock(s, size, size) == 0) return 5;
-        s->f8e0 += size;
-        s->f8d0 -= size;
-        if (s->f834 != 0 && s->f8d0 == 0) {
-            rest = s->f8b8 - size;
-            s->f8d0 = s->f8cc - s->f838;
-            s->f8e0 = s->f8e4 + s->f838;
+        s->readOffset += size;
+        s->dataLeft -= size;
+        if (s->isLooped != 0 && s->dataLeft == 0) {
+            rest = s->buffers.readSize - size;
+            s->dataLeft = s->dataSize - s->loopOffset;
+            s->readOffset = s->dataOffset + s->loopOffset;
             if (rest != 0) {
                 if (PhraseStream_ReadRest(s, size, rest) == 0) return 5;
-                s->f8e0 += rest;
-                s->f8d0 -= rest;
+                s->readOffset += rest;
+                s->dataLeft -= rest;
             }
         }
-        s->f8d8 += s->f8b8 / 0x10000;
-        s->f8d4 = 2;
+        s->readBlock += s->buffers.readSize / 0x10000;
+        s->readState = 2;
         break;
     case 2:
-        if (DiscQueue_GetRequestState(DiscQueue_Get(), s->hRight) != 0) break;
-        handle = s->hLeft;
+        if (DiscQueue_GetRequestState(DiscQueue_Get(), s->dataRead) != 0) break;
+        handle = s->extraRead;
         if (handle == 0 || DiscQueue_GetRequestState(DiscQueue_Get(), handle) == 0) {
-            s->f8dc += s->f8b8 / 0x10000 * 16;
-            s->f8d4 = 0;
+            s->piecesLeft += s->buffers.readSize / 0x10000 * 16;
+            s->readState = 0;
         }
         break;
     }
@@ -1114,7 +1068,7 @@ s32 PhraseStream_UpdatePlay(PhraseStream *s) {
         s->clock += 5;
         s->timeLeft -= 5;
     }
-    if (s->f834 == 0 && PhraseStream_BytesLeft(s, ahead) <= 0x2800) {
+    if (s->isLooped == 0 && PhraseStream_BytesLeft(s, ahead) <= 0x2800) {
         s->endReason = 0;
         s->volume = 0;
         s->playRate = 0;
@@ -1128,7 +1082,7 @@ void DCFlushRange(void *, u32);
 #pragma push
 #pragma use_lmw_stmw on
 s32 PhraseStream_FillVoiceBuffers(PhraseStream *s, s32 arg1) {
-    s8 *src = s->dst[0];
+    s8 *src = s->blockData[0];
     s8 *right;
     s32 size;
     s8 *left;
@@ -1138,23 +1092,23 @@ s32 PhraseStream_FillVoiceBuffers(PhraseStream *s, s32 arg1) {
     if (src == NULL) {
         return 0;
     }
-    src += s->f8f0 * 0x200;
+    src += s->copyFrame * 0x200;
     for (i = 0, offset = 0; i < arg1; i++) {
-        memcpy(s->bufL[s->f8f4 & 1] + offset, src, 0x100);
-        memcpy(s->bufR[s->f8f4 & 1] + offset, src + 0x100, 0x100);
+        memcpy(s->bufL[s->halfCount & 1] + offset, src, 0x100);
+        memcpy(s->bufR[s->halfCount & 1] + offset, src + 0x100, 0x100);
         src += 0x200;
         offset += 0x100;
     }
-    left = s->bufL[s->f8f4 & 1];
-    right = s->bufR[s->f8f4 & 1];
+    left = s->bufL[s->halfCount & 1];
+    right = s->bufR[s->halfCount & 1];
     size = arg1 << 8;
     DCFlushRange(left, size);
     DCFlushRange(right, size);
     SoundChannel_SetAdpcmLoop(s->voiceL, *left);
     SoundChannel_SetAdpcmLoop(s->voiceR, *right);
-    s->f8f0 += arg1;
-    if (s->f8f0 >= 0x200) {
-        s->f8f0 = 0;
+    s->copyFrame += arg1;
+    if (s->copyFrame >= 0x200) {
+        s->copyFrame = 0;
     }
     return 1;
 }
@@ -1171,7 +1125,7 @@ void PhraseStream_SetVolume(PhraseStream *arg0, s32 arg1, s32 arg2) {
     index = 0x28;
     sp8 = arg1;
     if (arg0->mono == 1) index = 0x14;
-    scale = Sound_CalcLerp(lbl_80154600[index], lbl_80154600[index + 1], 0x1400);
+    scale = Sound_CalcLerp(gSoundPanVolumes[index], gSoundPanVolumes[index + 1], 0x1400);
     spC = (spC * scale) >> 6;
     sp8 = (sp8 * scale) >> 6;
     if (arg2 != 0) SoundDirector_AdjustPhraseVolume(arg0->phrase, &spC, &sp8);
@@ -1188,7 +1142,7 @@ void PhraseStream_SetVolume(PhraseStream *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-M2C_UNK fn_80026A20(s32, s32 *);
+M2C_UNK SoundDirector_AdjustPhrasePitch(s32, s32 *);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
 void PhraseStream_StartVoices(PhraseStream *arg0) {
     s32 sp8;
@@ -1203,9 +1157,9 @@ void PhraseStream_StartVoices(PhraseStream *arg0) {
     if (gSoundPaused != 0) {
         sp8 = 0;
     }
-    fn_80026A20(arg0->phrase, &sp8);
+    SoundDirector_AdjustPhrasePitch(arg0->phrase, &sp8);
     var_r31 = (sp8 << 12) / 2000;
-    if (arg0->f830 != 0) {
+    if (arg0->holdFlags != 0) {
         var_r31 = 0;
     }
     arg0->ratio = var_r31;
@@ -1222,9 +1176,8 @@ void PhraseStream_StartVoices(PhraseStream *arg0) {
 }
 void PhraseStream_LoadTableHeader(void *arg0) {
     /* one phrase of a bank table that is already in memory */
-    typedef struct Entry { s32 sector; s16 f4; u16 f6; s32 size; s32 f0c; } Entry;
+    typedef struct Entry { s32 sector; s16 rate; u16 volumeIndex; s32 size; s32 loopStart; } Entry;
     PhraseStream *s = arg0;
-    s32 *head = arg0;
     s32 cat;
     u32 local;
     Entry *table;
@@ -1232,22 +1185,22 @@ void PhraseStream_LoadTableHeader(void *arg0) {
 
     cat = PhraseCategory(s->phrase);
     local = PhraseLocal(s->phrase);
-    table = (Entry *)lbl_8029BF80[cat].ptr;
+    table = (Entry *)gStreamIndexes[cat].ptr;
     if (table == NULL) {
         memset(s, 0, 0x800);
         return;
     }
-    head[0] = table[local].size;
-    head[1] = (u16)table[local].f4;
-    head[2] = table[local].f6;
-    head[3] = 0;
-    head[5] = table[local].f0c;
-    head[4] = head[5] != 0;
-    s->f8fc = table[local].sector;
+    s->size = table[local].size;
+    s->rate = (u16)table[local].rate;
+    s->volumeIndex = table[local].volumeIndex;
+    s->unkC = 0;
+    s->loopStart = table[local].loopStart;
+    s->looped = s->loopStart != 0;
+    s->sector = table[local].sector;
     for (i = 0; i < 0x20; i++) {
-        if ((lbl_8029BFA0[cat][i + 1] & 0xFFFFFF00) > local) break;
+        if ((gStreamSectorLimits[cat][i + 1] & 0xFFFFFF00) > local) break;
     }
-    s->f8fc += i << 16;
+    s->sector += i << 16;
 }
 
 #pragma dont_inline on
@@ -1260,11 +1213,7 @@ void PhraseStream_LoadTableHeader(void *arg0) {
 #pragma function_align 4
 
 #pragma pop
-/* Statics of the original audio-thread file (thread, its stack, two queues and their messages),
-   still merged into this one. */
 
-/* Pending index-sector read of a stream (0x8CC): 1 while the DVD request is still busy; once done, frees it,
-   stores the sector into the bank's index table and hands the data on. Inlined into KssStream_StartPhrase. */
 
 #pragma auto_inline off
 
@@ -1290,7 +1239,6 @@ void PhraseStream_LoadTableHeader(void *arg0) {
 
 #pragma dont_inline reset
 
-/* Per voice bank (voiceN.bin): its phrase sector table once loaded (u16 per phrase) and how many phrases. */
 
 #pragma push
 #pragma use_lmw_stmw on

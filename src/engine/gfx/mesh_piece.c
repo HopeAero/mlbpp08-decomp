@@ -1,31 +1,10 @@
 /* Functions from 0x80018C28 to 0x8001926C. */
 #include "common.h"
 #include "engine/gfx/gfx.h"
+#include "engine/gfx/types.h"
 #include "engine/memory.h"
 
 typedef struct Color8 { u8 r, g, b, a; } Color8;
-typedef struct Vec4 { f32 x, y, z, w; } Vec4;
-
-typedef struct MeshVertex {
-    /* 00 */ Vec4 position;
-    /* 10 */ Vec4 normal;
-    /* 20 */ Vec4 color;
-    /* 30 */ f32 u;
-    /* 34 */ f32 v;
-    /* 38 */ u8 pad38[8];
-} MeshVertex;
-
-/* One piece of a mesh, still as separate vertices, and the display list it is written to. */
-typedef struct MeshPiece {
-    /* 00 */ void **vtbl;
-    /* 04 */ s32 kind;           /* 0 quads, 1 triangles */
-    /* 08 */ s32 vertexCount;
-    /* 0C */ s32 vertexMax;
-    /* 10 */ MeshVertex *vertices;
-    /* 14 */ s32 texture;        /* number in the current texture source; -1 none */
-    /* 18 */ u8 list[0x18];      /* DisplayListBuffer */
-} MeshPiece;
-
 s32 MeshPiece_CalcListSize(const MeshPiece *arg0, s32 arg1);
 
 typedef struct VertexWords { s32 unk[16]; } VertexWords; /* a MeshVertex copied as whole words */
@@ -43,34 +22,33 @@ typedef struct VertexWords { s32 unk[16]; } VertexWords; /* a MeshVertex copied 
 #pragma pop
 
 
+extern void *gMeshPieceVtable[];
 
-extern void *lbl_801468F0[];
 
-
-void MeshVertex_Init(f32 *arg0) {
-    arg0[0] = arg0[1] = arg0[2] = 0.0f;
-    arg0[4] = 0.0f;
-    arg0[5] = 1.0f;
-    arg0[6] = 0.0f;
-    arg0[8] = 1.0f;
-    arg0[9] = 1.0f;
-    arg0[10] = 1.0f;
-    arg0[11] = 1.0f;
-    arg0[12] = 0.0f;
-    arg0[13] = 0.0f;
+void MeshVertex_Init(MeshVertex *arg0) {
+    arg0->position.x = arg0->position.y = arg0->position.z = 0.0f;
+    arg0->normal.x = 0.0f;
+    arg0->normal.y = 1.0f;
+    arg0->normal.z = 0.0f;
+    arg0->color.x = 1.0f;
+    arg0->color.y = 1.0f;
+    arg0->color.z = 1.0f;
+    arg0->color.w = 1.0f;
+    arg0->u = 0.0f;
+    arg0->v = 0.0f;
 }
 
-void MeshVertex_SetPosition(f32 *__restrict arg0, f32 *__restrict arg1) {
-    arg0[0] = arg1[0];
-    arg0[1] = arg1[1];
-    arg0[2] = arg1[2];
+void MeshVertex_SetPosition(MeshVertex *__restrict arg0, f32 *__restrict arg1) {
+    arg0->position.x = arg1[0];
+    arg0->position.y = arg1[1];
+    arg0->position.z = arg1[2];
 }
 
-void MeshVertex_SetColor(f32 *__restrict arg0, f32 *__restrict arg1) {
-    arg0[8] = arg1[0];
-    arg0[9] = arg1[1];
-    arg0[10] = arg1[2];
-    arg0[11] = arg1[3];
+void MeshVertex_SetColor(MeshVertex *__restrict arg0, f32 *__restrict arg1) {
+    arg0->color.x = arg1[0];
+    arg0->color.y = arg1[1];
+    arg0->color.z = arg1[2];
+    arg0->color.w = arg1[3];
 }
 
 void MeshVertex_SetUV(MeshVertex *arg0, f32 farg0, f32 farg1) {
@@ -80,8 +58,8 @@ void MeshVertex_SetUV(MeshVertex *arg0, f32 farg0, f32 farg1) {
 
 void *MeshPiece_Init(MeshPiece *arg0) {
     MeshPiece *self = arg0;
-    self->vtbl = lbl_801468F0;
-    DisplayListBuffer_Create(arg0->list);
+    self->vtbl = gMeshPieceVtable;
+    DisplayListBuffer_Create(&arg0->list);
     self->kind = 0;
     self->vertexCount = 0;
     self->vertexMax = 0;
@@ -92,15 +70,15 @@ void *MeshPiece_Init(MeshPiece *arg0) {
 
 void *MeshPiece_Destroy(MeshPiece *arg0, s32 arg1) {
     if (arg0 != 0) {
-        arg0->vtbl = lbl_801468F0;
+        arg0->vtbl = gMeshPieceVtable;
         if (arg0->vertices != 0) {
             Memory_DeleteArray(arg0->vertices);
             arg0->vertices = 0;
         }
         arg0->vertexMax = 0;
         arg0->vertexCount = 0;
-        DisplayListBuffer_Release(arg0->list);
-        DisplayListBuffer_Destroy(arg0->list, -1);
+        DisplayListBuffer_Release(&arg0->list);
+        DisplayListBuffer_Destroy(&arg0->list, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -120,7 +98,7 @@ s32 MeshPiece_AllocVertices(MeshPiece *arg0, s32 arg1, s32 arg2) {
     if (p == 0) {
         return 0;
     }
-    if (DisplayListBuffer_Init(arg0->list, 2, MeshPiece_CalcListSize(arg0, arg2)) == 0) {
+    if (DisplayListBuffer_Init(&arg0->list, 2, MeshPiece_CalcListSize(arg0, arg2)) == 0) {
         return 0;
     }
     arg0->kind = arg1;
@@ -131,33 +109,34 @@ s32 MeshPiece_AllocVertices(MeshPiece *arg0, s32 arg1, s32 arg2) {
 void MeshPiece_Reset(MeshPiece *arg0) {
     void DisplayListBuffer_Reset(void *);
     arg0->vertexCount = 0;
-    DisplayListBuffer_Reset(arg0->list);
+    DisplayListBuffer_Reset(&arg0->list);
 }
 #pragma cplusplus on
-union Fifo_80018E58 {
+union GxFifo {
     f32 f;
     u8 b;
 };
+#define GX_FIFO ((volatile GxFifo *)0xCC008000) /* what is written here goes to the GPU */
 extern "C" {
 void *DisplayListBuffer_GetWriteCursor(void *);
-u32 Color_GetBytes(Vec4 *);
+u32 Color_GetBytes(Vec4f *);
 void GXBegin(s32, s32, s32);
 void GXBeginDisplayList(void *, u32);
 u32 GXEndDisplayList(void);
 void DCInvalidateRange(void *, u32);
-extern const s32 lbl_80129F68[4];
-extern const s32 lbl_80129F78[];
+extern const s32 gQuadCornerOrder[4];
+extern const s32 gTriangleCornerOrder[];
 }
-static inline void Position_80018E58(f32 x, f32 y, f32 z) {
-    ((volatile Fifo_80018E58 *)0xCC008000)->f = x;
-    ((volatile Fifo_80018E58 *)0xCC008000)->f = y;
-    ((volatile Fifo_80018E58 *)0xCC008000)->f = z;
+static inline void MeshPiece_PutVector(f32 x, f32 y, f32 z) {
+    GX_FIFO->f = x;
+    GX_FIFO->f = y;
+    GX_FIFO->f = z;
 }
-static inline void TexCoord_80018E58(f32 u, f32 v) {
-    ((volatile Fifo_80018E58 *)0xCC008000)->f = u;
-    ((volatile Fifo_80018E58 *)0xCC008000)->f = v;
+static inline void MeshPiece_PutUv(f32 u, f32 v) {
+    GX_FIFO->f = u;
+    GX_FIFO->f = v;
 }
-static inline void Color4_80018E58(u32 packed) {
+static inline void MeshPiece_PutColor(u32 packed) {
     Color8 c;
     Color8 *s = &c;
     u8 g;
@@ -176,13 +155,13 @@ static inline void Color4_80018E58(u32 packed) {
     b = s->b;
     g = s->g;
     r = s->r;
-    ((volatile Fifo_80018E58 *)0xCC008000)->b = r;
-    ((volatile Fifo_80018E58 *)0xCC008000)->b = g;
-    ((volatile Fifo_80018E58 *)0xCC008000)->b = b;
-    ((volatile Fifo_80018E58 *)0xCC008000)->b = a;
+    GX_FIFO->b = r;
+    GX_FIFO->b = g;
+    GX_FIFO->b = b;
+    GX_FIFO->b = a;
 }
-static inline void WriteVertex_80018E58(MeshVertex *vertex, s32 textured) {
-    Vec4 color __attribute__((aligned(16)));
+static inline void MeshPiece_PutVertex(MeshVertex *vertex, s32 textured) {
+    Vec4f color __attribute__((aligned(16)));
     u32 packed;
     f32 x, y, z, w;
     w = vertex->color.w;
@@ -194,11 +173,11 @@ static inline void WriteVertex_80018E58(MeshVertex *vertex, s32 textured) {
     color.z = z;
     color.w = w;
     packed = Color_GetBytes(&color);
-    Position_80018E58(vertex->position.x, vertex->position.y, vertex->position.z);
-    Position_80018E58(vertex->normal.x, vertex->normal.y, vertex->normal.z);
-    Color4_80018E58(packed);
+    MeshPiece_PutVector(vertex->position.x, vertex->position.y, vertex->position.z);
+    MeshPiece_PutVector(vertex->normal.x, vertex->normal.y, vertex->normal.z);
+    MeshPiece_PutColor(packed);
     if (textured) {
-        TexCoord_80018E58(vertex->u, vertex->v);
+        MeshPiece_PutUv(vertex->u, vertex->v);
     }
 }
 #pragma push
@@ -210,34 +189,34 @@ extern "C" void MeshPiece_Build(MeshPiece *self) {
     if (self->texture >= 0) {
         textured = 1;
     }
-    list = DisplayListBuffer_GetWriteCursor(self->list);
-    size = DisplayListBuffer_GetSize(self->list);
+    list = DisplayListBuffer_GetWriteCursor(&self->list);
+    size = DisplayListBuffer_GetSize(&self->list);
     DCInvalidateRange(list, size);
     GXBeginDisplayList(list, size);
     switch (self->kind) {
     case 0:
         for (s32 i = 0; i < self->vertexCount; i++) {
-            s32 index = i / 4 * 4 + lbl_80129F68[i % 4];
+            s32 index = i / 4 * 4 + gQuadCornerOrder[i % 4];
             if (i % 4 == 0) {
                 GXBegin(0x80, 0, 4);
             }
             MeshVertex *vertex = &self->vertices[index];
-            WriteVertex_80018E58(vertex, textured);
+            MeshPiece_PutVertex(vertex, textured);
         }
         break;
     case 1:
         for (s32 i = 0; i < self->vertexCount; i++) {
-            s32 index = i / 3 * 3 + lbl_80129F78[i % 3];
+            s32 index = i / 3 * 3 + gTriangleCornerOrder[i % 3];
             if (i % 3 == 0) {
                 GXBegin(0x90, 0, 3);
             }
             MeshVertex *vertex = &self->vertices[index];
-            WriteVertex_80018E58(vertex, textured);
+            MeshPiece_PutVertex(vertex, textured);
         }
         break;
     }
-    DisplayListBuffer_EndWrite(self->list, (u8 *)list + GXEndDisplayList());
-    DisplayListBuffer_Flush(self->list);
+    DisplayListBuffer_EndWrite(&self->list, (u8 *)list + GXEndDisplayList());
+    DisplayListBuffer_Flush(&self->list);
 }
 #pragma pop
 #pragma cplusplus reset
@@ -265,7 +244,7 @@ s32 MeshPiece_GetTexture(MeshPiece *arg0) {
 }
 
 s32 MeshPiece_GetDisplayList(s32 arg0) {
-    return arg0 + 0x18;
+    return (s32)&((MeshPiece *)arg0)->list;
 }
 
 s32 MeshPiece_CalcListSize(const MeshPiece *p, s32 n) {
@@ -276,7 +255,7 @@ s32 MeshPiece_CalcListSize(const MeshPiece *p, s32 n) {
 }
 
 
-const s32 lbl_80129F68[4] = { 0, 3, 2, 1 };
-const s32 lbl_80129F78[4] = { 1, 0, 2, 0 };
+const s32 gQuadCornerOrder[4] = { 0, 3, 2, 1 };
+const s32 gTriangleCornerOrder[4] = { 1, 0, 2, 0 };
 
-void *lbl_801468F0[4] = { 0, 0, (void *)MeshPiece_Destroy, 0 };
+void *gMeshPieceVtable[4] = { 0, 0, (void *)MeshPiece_Destroy, 0 };

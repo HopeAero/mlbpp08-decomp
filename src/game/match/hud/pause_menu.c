@@ -776,7 +776,7 @@ extern "C" void PauseMenu_Finish(void *arg0) {
         gMatch->unk22 = 0;
         gMatch->unk25 = 0;
     }
-    fn_800224D4(arg0, 1);
+    UpdateTask_SetFinished(arg0, 1);
 }
 #pragma cplusplus on
 // Drawable object of this screen: slot 0x10 shows or hides it, slot 0x3C sets its size.

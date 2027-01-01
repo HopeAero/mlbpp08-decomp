@@ -202,7 +202,7 @@ int SuccessResume_WaitExit(void* arg0) {
 
 /* Ends the task of the screen of the story in progress. */
 int SuccessResume_Finish(void *arg0) {
-    fn_800224D4(arg0, 1);
+    UpdateTask_SetFinished(arg0, 1);
     return 1;
 }
 

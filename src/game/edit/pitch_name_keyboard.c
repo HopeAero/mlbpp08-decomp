@@ -684,7 +684,7 @@ extern "C" void PitchNameKeyboard_Update(SelfFEB80 *s) {
         }
         break;
     case 7:
-        fn_800224D4(s, 1);
+        UpdateTask_SetFinished(s, 1);
         break;
     }
 }
@@ -1028,7 +1028,7 @@ void PitchNameTask_Update(void *arg0) {
         }
         break;
     case 9:
-        fn_800224D4(arg0, 1);
+        UpdateTask_SetFinished(arg0, 1);
         break;
     }
 }
@@ -1064,7 +1064,7 @@ extern void *lbl_1_data_197B8[];
 extern void *PageCounter_Create(void *);
 extern void PaletteAnim_Load(void *, s32, void *);
 extern void PaletteAnim_SetPicture(void *, void *);
-extern void PaletteAnim_SetPart(void *, void *);
+extern void PaletteAnim_SetTarget(void *, void *);
 typedef struct Obj1FFF20 { void *vt; u8 pad4[0x31]; u8 paletteCount; u8 pad36[2]; void *picture; u8 enabled; u8 pad3D[3]; s32 bindCount; void *currentPalette; void *palettes; } Obj1FFF20;
 extern void Pane_SetPosXY(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -1213,7 +1213,7 @@ void AnimatedSprite_SetData(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     PaletteAnim_SetPicture(*(void **)(arg0 + 0xE0), *(void **)(arg0 + 0xDC));
     {
         u8 *p = (u8 *)Picture_ResolveData(arg1, arg2);
-        PaletteAnim_SetPart(*(void **)(arg0 + 0xE0), **(void ***)(*(u8 **)(p + 0x20) + 4));
+        PaletteAnim_SetTarget(*(void **)(arg0 + 0xE0), **(void ***)(*(u8 **)(p + 0x20) + 4));
     }
 }
 #pragma use_lmw_stmw reset

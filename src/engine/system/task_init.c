@@ -2,25 +2,21 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 #include "engine/system/task.h"
+#include "engine/system/types.h"
 #include "engine/system/frame_heap.h"
 
 /* Static objects of this file, built by Task_InitMessages (its static initializer). */
-typedef struct Obj8006280C {
-    void **vtable;
-    s32 unk4;
-    s32 unk8;
-} Obj8006280C;
 
-extern void *lbl_8020FC30[3];
-extern void *lbl_8020FC3C[3];
-extern void *lbl_8020FC48[3];
-extern void *lbl_8020FC54[3];
+extern void *gTaskKilledMessageVtable[3];
+extern void *gTaskKillMessageVtable[3];
+extern void *gTaskUpdateMessageVtable[3];
+extern void *gTaskStartMessageVtable[3];
 extern s32 gTaskTypeTag;
 
-Obj8006280C gTaskStartMessage;
-Obj8006280C gTaskUpdateMessage;
-Obj8006280C gTaskKillMessage;
-Obj8006280C gTaskKilledMessage;
+TaskNotice gTaskStartMessage;
+TaskNotice gTaskUpdateMessage;
+TaskNotice gTaskKillMessage;
+TaskNotice gTaskKilledMessage;
 
 void Task_InitMessages(void);
 #pragma force_active on
@@ -28,28 +24,28 @@ __declspec(section ".ctors") static void (*const fn_8006280C_ctor)(void) = Task_
 #pragma force_active reset
 
 void Task_InitMessages(void) {
-    gTaskStartMessage.unk8 = 0;
-    gTaskStartMessage.vtable = lbl_8020FC54;
-    gTaskStartMessage.unk4 = 1;
-    gTaskStartMessage.unk8 = 0;
-    gTaskUpdateMessage.unk8 = 0;
-    gTaskUpdateMessage.vtable = lbl_8020FC48;
-    gTaskUpdateMessage.unk4 = 2;
-    gTaskUpdateMessage.unk8 = 1;
-    gTaskKillMessage.unk8 = 0;
-    gTaskKillMessage.vtable = lbl_8020FC3C;
-    gTaskKillMessage.unk4 = 3;
-    gTaskKillMessage.unk8 = 0;
-    gTaskKilledMessage.unk8 = 0;
-    gTaskKilledMessage.vtable = lbl_8020FC30;
-    gTaskKilledMessage.unk4 = 4;
-    gTaskKilledMessage.unk8 = 0;
+    gTaskStartMessage.toChildren = 0;
+    gTaskStartMessage.vtbl = gTaskStartMessageVtable;
+    gTaskStartMessage.type = 1;
+    gTaskStartMessage.toChildren = 0;
+    gTaskUpdateMessage.toChildren = 0;
+    gTaskUpdateMessage.vtbl = gTaskUpdateMessageVtable;
+    gTaskUpdateMessage.type = 2;
+    gTaskUpdateMessage.toChildren = 1;
+    gTaskKillMessage.toChildren = 0;
+    gTaskKillMessage.vtbl = gTaskKillMessageVtable;
+    gTaskKillMessage.type = 3;
+    gTaskKillMessage.toChildren = 0;
+    gTaskKilledMessage.toChildren = 0;
+    gTaskKilledMessage.vtbl = gTaskKilledMessageVtable;
+    gTaskKilledMessage.type = 4;
+    gTaskKilledMessage.toChildren = 0;
     gTaskTypeTag = 0x23D;
 }
 
-void * lbl_8020FC30[3] = { 0, 0, (void *)TaskKilledMessage_Destroy };
-void * lbl_8020FC3C[3] = { 0, 0, (void *)TaskKillMessage_Destroy };
-void * lbl_8020FC48[3] = { 0, 0, (void *)TaskUpdateMessage_Destroy };
-void * lbl_8020FC54[3] = { 0, 0, (void *)TaskStartMessage_Destroy };
-void *lbl_8020FC60[5] = { 0, 0, (void *)Task_Destroy, (void *)Task_QueryType, (void *)Task_OnMessage };
-void *lbl_8020FC74[3] = { 0, 0, (void *)TaskNode_Destroy };
+void * gTaskKilledMessageVtable[3] = { 0, 0, (void *)TaskKilledMessage_Destroy };
+void * gTaskKillMessageVtable[3] = { 0, 0, (void *)TaskKillMessage_Destroy };
+void * gTaskUpdateMessageVtable[3] = { 0, 0, (void *)TaskUpdateMessage_Destroy };
+void * gTaskStartMessageVtable[3] = { 0, 0, (void *)TaskStartMessage_Destroy };
+void *gTaskVtable[5] = { 0, 0, (void *)Task_Destroy, (void *)Task_QueryType, (void *)Task_OnMessage };
+void *gTaskNodeVtable[3] = { 0, 0, (void *)TaskNode_Destroy };

@@ -229,11 +229,11 @@ void SuccessNameEntry_Update(void *arg0) {
         break;
     case 13:
         gSuccessPhase = 2;
-        ((s32 (*)())fn_800224D4)(p, 1);
+        ((s32 (*)())UpdateTask_SetFinished)(p, 1);
         break;
     case 12:
         gSuccessPhase = 10;
-        ((s32 (*)())fn_800224D4)(p, 1);
+        ((s32 (*)())UpdateTask_SetFinished)(p, 1);
         break;
     }
 }

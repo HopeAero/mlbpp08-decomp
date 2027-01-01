@@ -547,7 +547,7 @@ void fn_1_52B06C(void) {
     void *heap = gRootTask;
     void *p = Memory_New(0x1840);
     if (p != 0) {
-        p = fn_800222A0(p);
+        p = TextSceneTask_Create(p);
     }
     if (p != 0) {
         Task_Start(p, heap, -1);
@@ -567,7 +567,7 @@ void _prolog(void) {
     heap = gRootTask;
     p = Memory_New(0x1840);
     if (p != 0) {
-        p = fn_800222A0(p);
+        p = TextSceneTask_Create(p);
     }
     if (p != 0) {
         Task_Start(p, heap, -1);

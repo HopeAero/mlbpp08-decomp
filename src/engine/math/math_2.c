@@ -15,20 +15,6 @@ s32 Math_AreVec4Equal(void *, void *);
 }
 #endif
 
-#pragma push
-#pragma cplusplus on
-#pragma opt_optimizecontrolflow off
-
-
-extern "C" {
-}
-
-static inline s32 Full_80055928(const u8 *r) { s32 full = 1; if (*(s32 *)(r + 0x1E40) != 1 && *(s32 *)(r + 0x1E2C) != 2) full = 0; return full; }
-#define IsFullHeight_80055928() Full_80055928(gGraphics)
-
-#pragma cplusplus off
-#pragma pop
-
 #pragma fp_contract off
 #pragma fp_contract reset
 
@@ -122,33 +108,33 @@ s32 Math_AreVec4Equal(void *arg0, void *arg1) {
     s32 xy;
 
     xy = xyz = xyzw = 0;
-    if ((M2C_FIELD(arg0, f32 *, 0) == M2C_FIELD(arg1, f32 *, 0)) && (M2C_FIELD(arg0, f32 *, 4) == M2C_FIELD(arg1, f32 *, 4))) {
+    if ((((f32 *)arg0)[0] == ((f32 *)arg1)[0]) && (((f32 *)arg0)[1] == ((f32 *)arg1)[1])) {
         xy = 1;
     }
-    if ((xy != 0) && (M2C_FIELD(arg0, f32 *, 8) == M2C_FIELD(arg1, f32 *, 8))) {
+    if ((xy != 0) && (((f32 *)arg0)[2] == ((f32 *)arg1)[2])) {
         xyz = 1;
     }
-    if ((xyz != 0) && (M2C_FIELD(arg0, f32 *, 0xC) == M2C_FIELD(arg1, f32 *, 0xC))) {
+    if ((xyz != 0) && (((f32 *)arg0)[3] == ((f32 *)arg1)[3])) {
         xyzw = 1;
     }
     return xyzw;
 }
 
-typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) VecA_80056398;
+typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) AlignedVec4;
 
 #pragma push
 #pragma fp_contract off
 void Math_LerpVec4(Vec4f *dst, const Vec4f *a, const Vec4f *b, f32 t) {
-    VecA_80056398 ta; VecA_80056398 tb;
+    AlignedVec4 ta; AlignedVec4 tb;
     f32 s = 1.0f - t; tb.x = b->x * t; tb.y = b->y * t; tb.z = b->z * t; tb.w = b->w * t; ta.x = a->x * s; ta.y = a->y * s; ta.z = a->z * s; ta.w = a->w * s; dst->x = ta.x + tb.x; dst->y = ta.y + tb.y; dst->z = ta.z + tb.z; dst->w = ta.w + tb.w;
 }
 #pragma pop
 
 #pragma fp_contract off
-typedef struct { u8 r,g,b,a; } Col8005643C;
+typedef struct { u8 r,g,b,a; } Color8;
 
-Col8005643C Color_GetBytes(const Vec4f *c) {
-    Col8005643C out;
+Color8 Color_GetBytes(const Vec4f *c) {
+    Color8 out;
     out.r = (u8)(0.5f + 255.0f * c->x);
     out.g = (u8)(0.5f + 255.0f * c->y);
     out.b = (u8)(0.5f + 255.0f * c->z);
@@ -159,19 +145,19 @@ Col8005643C Color_GetBytes(const Vec4f *c) {
 
 #pragma dont_inline on
 void Buttons_CreateBase(void **arg0) {
-    extern void *lbl_801568E8[];
-    extern u32 lbl_8031AE90;
-    *arg0 = ((u8 *)lbl_801568E8);
-    lbl_8031AE90 = (u32)arg0;
+    extern void *gButtonsBaseVtable[];
+    extern u32 gButtonsCurrent;
+    *arg0 = ((u8 *)gButtonsBaseVtable);
+    gButtonsCurrent = (u32)arg0;
 }
 #pragma dont_inline reset
 
 s32 Buttons_DestroyBase(s32 arg0, s32 arg1) {
-    extern u32 lbl_8031AE90;
+    extern u32 gButtonsCurrent;
 
     if (arg0 != 0) {
-        if (lbl_8031AE90 == (u32)arg0) {
-            lbl_8031AE90 = 0;
+        if (gButtonsCurrent == (u32)arg0) {
+            gButtonsCurrent = 0;
         }
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);
@@ -179,7 +165,7 @@ s32 Buttons_DestroyBase(s32 arg0, s32 arg1) {
     }
     return arg0;
 }
-void *lbl_801568E8[4] = { 0, 0, (void *)Buttons_DestroyBase, 0 };
+void *gButtonsBaseVtable[4] = { 0, 0, (void *)Buttons_DestroyBase, 0 };
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -188,4 +174,4 @@ void *lbl_801568E8[4] = { 0, 0, (void *)Buttons_DestroyBase, 0 };
 #pragma inline_depth(1)
 #pragma use_lmw_stmw on
 
-u32 lbl_8031AE90;
+u32 gButtonsCurrent;

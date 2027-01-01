@@ -7,36 +7,44 @@
 #include "engine/file/file_format.h"
 #include "engine/system/task.h"
 
-typedef struct Unk80020820 {
-    u8 unk0[0x3C];
-    s32 picture;
-    u8 restart : 1;
+/* Shows one picture after another in a node (PictureAnim_SetData). */
+typedef struct PictureAnim {
+    /* 00 */ UpdateTask task;
+    /* 38 */ PictureAnimData *data;
+    /* 3C */ s32 picture;
+    /* 40 */ u8 restart : 1;
     u8 playing : 1;
     u8 loop : 1;
     u8 active : 1;
-    u8 savedUseOffset : 1;
+    u8 savedUseOffset : 1;      /* what the picture had (Picture_SetUseOffset) */
     u8 unk40_5 : 3;
-} Unk80020820;
+    /* 44 */ f32 speed;         /* frames of the data for each frame */
+    /* 48 */ f32 time;
+} PictureAnim;
 
 
 #pragma fp_contract off
 extern void* PictureAnim_Destroy(void* arg0, int arg1);
-extern void PictureAnim_End(Unk80020820 *arg0);
-extern void PictureAnim_Update(Unk80020820 *arg0);
+extern void PictureAnim_End(PictureAnim *arg0);
+extern void PictureAnim_Update(PictureAnim *arg0);
 
 #pragma fp_contract reset
 
 s32 PictureAnim_New(s32 arg0) {
-    extern void *lbl_8014EB30[];
+    extern void *gPictureAnimVtable[];
     s32 p = (s32)Memory_New(0x4C);
     if (p != 0) {
-        UpdateTask_Create((struct Unk80022380 *)p);
-        M2C_FIELD(p, void ***, 0) = lbl_8014EB30;
-        M2C_FIELD(p, s32 *, 0x38) = 0;
-        M2C_FIELD(p, s32 *, 0x3C) = 0;
-        M2C_FIELD(p, u8 *, 0x40) = (u8)(((M2C_FIELD(p, u8 *, 0x40) & ~0xE0) | 0x10) & ~0x08);
-        M2C_FIELD(p, f32 *, 0x44) = 1.0f;
-        M2C_FIELD(p, f32 *, 0x48) = 0.0f;
+        UpdateTask_Create((void *)p);
+        ((PictureAnim *)p)->task.vtbl = gPictureAnimVtable;
+        ((PictureAnim *)p)->data = 0;
+        ((PictureAnim *)p)->picture = 0;
+        ((PictureAnim *)p)->restart = 0;
+        ((PictureAnim *)p)->playing = 0;
+        ((PictureAnim *)p)->loop = 0;
+        ((PictureAnim *)p)->active = 1;
+        ((PictureAnim *)p)->savedUseOffset = 0;
+        ((PictureAnim *)p)->speed = 1.0f;
+        ((PictureAnim *)p)->time = 0.0f;
     }
     if (p != 0) {
         p = (s32)Task_Start((void *)p, (void *)arg0, -1);
@@ -45,45 +53,45 @@ s32 PictureAnim_New(s32 arg0) {
 }
 
 #pragma use_lmw_stmw on
-void PictureAnim_Load(u8 *arg0, s32 file, void *offset) {
+void PictureAnim_Load(PictureAnim *arg0, s32 file, void *offset) {
     extern M2C_UNK FileData_GetAddress();
     extern void *Picture_ResolveData(s32, u32);
     extern M2C_UNK PictureAnim_Step();
-    u8 *obj = (u8 *)FileData_GetAddress(file, offset);
+    PictureAnimData *data = (PictureAnimData *)FileData_GetAddress(file, offset);
     u32 i;
     s32 off;
-    if (obj != NULL) {
-        *(s32 *)(obj + 8) = FileData_GetAddress(file, *(s32 *)(obj + 8));
-        *(s32 *)(obj + 0x10) = FileData_GetAddress(file, *(s32 *)(obj + 0x10));
+    if (data != NULL) {
+        data->name = (char *)FileData_GetAddress(file, (s32)data->name);
+        data->pictures = (PictureData **)FileData_GetAddress(file, (s32)data->pictures);
         i = 0;
-        off = 0;
-        for (; i < obj[0xE]; i++) {
-            *(s32 *)(*(u8 **)(obj + 0x10) + off) = (s32)Picture_ResolveData(file, (s32)(*(s32 *)(*(u8 **)(obj + 0x10) + off)));
+        off = 0; /* i * 4 */
+        for (; i < data->pictureCount; i++) {
+            *(s32 *)((u8 *)data->pictures + off) = (s32)Picture_ResolveData(file, *(s32 *)((u8 *)data->pictures + off));
             off += 4;
         }
-        *(s32 *)(obj + 0x14) = FileData_GetAddress(file, *(s32 *)(obj + 0x14));
+        data->keys = (PictureAnimKey *)FileData_GetAddress(file, (s32)data->keys);
     }
-    *(u8 **)(arg0 + 0x38) = obj;
-    if (obj != NULL) {
-        arg0[0x40] |= 0x80;
+    arg0->data = data;
+    if (data != NULL) {
+        arg0->restart = 1;
         PictureAnim_Step(arg0);
-        arg0[0x40] |= 0x80;
+        arg0->restart = 1;
     }
 }
 #pragma use_lmw_stmw reset
 void PictureAnim_SetData(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
     M2C_UNK PictureAnim_Step();
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+    ((PictureAnim *)arg0)->data = (PictureAnimData *)arg1;
     if (arg1 != 0) {
-        M2C_FIELD(arg0, u8 *, 0x40) = (u8) (M2C_FIELD(arg0, u8 *, 0x40) | 0x80);
+        ((PictureAnim *)arg0)->restart = 1;
         PictureAnim_Step();
-        M2C_FIELD(arg0, u8 *, 0x40) = (u8) (M2C_FIELD(arg0, u8 *, 0x40) | 0x80);
+        ((PictureAnim *)arg0)->restart = 1;
     }
 }
 
 /* The animated picture is drawn with useOffset on; the old one gets back its own setting. */
-void PictureAnim_SetPicture(Unk80020820 *arg0, void *arg1_) {
+void PictureAnim_SetPicture(PictureAnim *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
     M2C_UNK Picture_SetUseOffset(s32, s32);
     s32 Picture_IsUseOffset(s32);
@@ -98,44 +106,32 @@ void PictureAnim_SetPicture(Unk80020820 *arg0, void *arg1_) {
     }
 }
 
-void PictureAnim_SetPlaying(Unk80020820 *arg0, s32 arg1) {
+void PictureAnim_SetPlaying(PictureAnim *arg0, s32 arg1) {
     arg0->playing = arg1;
 }
 
-void PictureAnim_SetLoop(Unk80020820 *arg0, s32 arg1) {
+void PictureAnim_SetLoop(PictureAnim *arg0, s32 arg1) {
     arg0->loop = arg1;
 }
 
 void PictureAnim_SetSpeed(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x44) = farg0;
+    ((PictureAnim *)arg0)->speed = farg0;
 }
 
 void PictureAnim_SetTime(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x48) = farg0;
+    ((PictureAnim *)arg0)->time = farg0;
 }
 
 f32 PictureAnim_GetTime(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x48);
+    return ((PictureAnim *)arg0)->time;
 }
-typedef struct Anim_800208D4 {
-    u8 pad0[0x38];
-    PictureAnimData *track;
-    void *sprite;
-    u8 restart : 1;
-    u8 playing : 1;
-    u8 loop : 1;
-    u8 low : 5;
-    u8 pad41[3];
-    f32 speed;
-    f32 time;
-} Anim_800208D4;
-static inline u32 Length_800208D4(const PictureAnimData *track) {
+static inline u32 GetLength(const PictureAnimData *track) {
     u32 length = 0;
     const PictureAnimKey *keys = track->keys;
     if (keys != 0) length = keys[track->keyCount - 1].end;
     return length;
 }
-static inline void Wrap_800208D4(f32 *time, f32 first, u32 last) {
+static inline void WrapTime(f32 *time, f32 first, u32 last) {
     f32 length = last - first;
     if (*time < first) {
         while (*time < first) {
@@ -148,7 +144,7 @@ static inline void Wrap_800208D4(f32 *time, f32 first, u32 last) {
         }
     }
 }
-static inline s32 Clamp_800208D4(f32 *time, f32 first, u32 last) {
+static inline s32 ClampTime(f32 *time, f32 first, u32 last) {
     if (*time < first) {
         *time = first;
         return 1;
@@ -159,7 +155,7 @@ static inline s32 Clamp_800208D4(f32 *time, f32 first, u32 last) {
     }
     return 0;
 }
-static inline void *Picture_800208D4(const PictureAnimData *track, const Anim_800208D4 *a) {
+static inline void *GetPictureAt(const PictureAnimData *track, const PictureAnim *a) {
     s32 i;
     for (i = 0; i < track->keyCount; i++) {
         if (track->keys[i].end >= a->time) {
@@ -174,11 +170,11 @@ const s32 lbl_8031BC0C[1] = { 0 };
 /* Advances the time (wrapping or stopping at the end) and shows the picture of the current key. */
 s32 PictureAnim_Step(void *arg0) {
     u32 Picture_GetData(s32);
-    Anim_800208D4 *self = (Anim_800208D4 *)arg0;
+    PictureAnim *self = (PictureAnim *)arg0;
     s32 restart;
     u32 last;
     void *picture; const PictureAnimData *track;
-    if (self->track == 0) return;
+    if (self->data == 0) return;
     restart = self->restart;
     if (!restart && !self->playing) return;
     if (restart) {
@@ -186,19 +182,19 @@ s32 PictureAnim_Step(void *arg0) {
     } else {
         self->time += self->speed;
     }
-    last = Length_800208D4(self->track);
+    last = GetLength(self->data);
     if (self->loop) {
-        Wrap_800208D4(&self->time, 0.0f, last);
+        WrapTime(&self->time, 0.0f, last);
     } else {
-        if (Clamp_800208D4(&self->time, 0.0f, last - 1)) {
+        if (ClampTime(&self->time, 0.0f, last - 1)) {
             self->playing = 0;
         }
     }
-    if (self->sprite == 0) return;
-    track = self->track;
-    picture = Picture_800208D4(track, self);
-    if ((void *)Picture_GetData((s32)self->sprite) != picture) {
-        Picture_SetData(self->sprite, picture);
+    if (self->picture == 0) return;
+    track = self->data;
+    picture = GetPictureAt(track, self);
+    if ((void *)Picture_GetData((s32)self->picture) != picture) {
+        Picture_SetData((void *)self->picture, picture);
     }
 }
 #pragma pop
@@ -207,7 +203,7 @@ void* PictureAnim_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { UpdateTask_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
-void PictureAnim_End(Unk80020820 *arg0) {
+void PictureAnim_End(PictureAnim *arg0) {
     M2C_UNK Picture_SetUseOffset(s32, s32);
     s32 Picture_IsUseOffset(s32);
     if (arg0->picture != 0) {
@@ -220,7 +216,7 @@ void PictureAnim_End(Unk80020820 *arg0) {
     }
 }
 
-void PictureAnim_Update(Unk80020820 *arg0) {
+void PictureAnim_Update(PictureAnim *arg0) {
     M2C_UNK PictureAnim_Step();
     if (arg0->active) {
         PictureAnim_Step(arg0);
@@ -240,22 +236,6 @@ void PictureAnim_Update(Unk80020820 *arg0) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-#pragma push
-#pragma cplusplus on
-struct Vec_8002183C {
-    f32 x, y, z, w;
-    Vec_8002183C() { x = y = z = 0.0f; w = 1.0f; }
-    void SetFlat(const f32 *from) { x = from[0]; y = from[1]; z = 0.0f; w = 1.0f; }
-} __attribute__((aligned(16)));
-struct Color_8002183C {
-    f32 r, g, b, a;
-    Color_8002183C() { r = g = b = a = 1.0f; }
-    Color_8002183C &operator=(const Color_8002183C &o) { r = o.r; g = o.g; b = o.b; a = o.a; return *this; }
-} __attribute__((aligned(16)));
-#pragma ppc_iro_level 1
-#pragma fp_contract off
-#pragma cplusplus reset
-#pragma pop
 
 
 #pragma use_lmw_stmw on
@@ -269,6 +249,6 @@ struct Color_8002183C {
 #pragma scheduling on
 #pragma scheduling reset
 
-void * lbl_8014EB30[8] = {
+void * gPictureAnimVtable[8] = {
     0, 0, (void *)PictureAnim_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)PictureAnim_Update, (void *)PictureAnim_End, 0
 };

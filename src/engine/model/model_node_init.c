@@ -3,10 +3,10 @@
 #include "common.h"
 
 extern s32 gModelNodeType;
-void fn_80015DBC(void) {
+void ModelNode_InitTypeId(void) {
     gModelNodeType = 0x23D;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const fn_80015DBC_ctor)(void) = fn_80015DBC;
+__declspec(section ".ctors") static void (*const ModelNode_InitTypeId_ctor)(void) = ModelNode_InitTypeId;
 #pragma force_active reset

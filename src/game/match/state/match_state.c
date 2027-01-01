@@ -511,7 +511,7 @@ void MatchState_Release(void *arg0) {
 void MatchState_ReleaseReplay(void) {
     extern void *gReplay;
     if (gReplay != 0) {
-        fn_800224D4(gReplay, 1);
+        UpdateTask_SetFinished(gReplay, 1);
     }
 }
 
