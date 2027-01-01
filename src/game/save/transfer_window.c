@@ -487,7 +487,7 @@ struct Panel_2E5D08 : Node_2E5D08 {
 extern "C" void *Label_Add(void *, s32, s32);
 extern "C" void TransferPanel_SetProfileName(u8 *arg0, s32 arg1);
 typedef struct Ids_2E5D08 { u16 v[8]; } Ids_2E5D08;
-__declspec(section ".rodata") static Ids_2E5D08 lbl_1_rodata_25708 = { { 0xE9, 0xEA, 0, 0xDF, 0xDC, 0xEF, 0xDC, 0xFFFF } };
+__declspec(section ".rodata") static Ids_2E5D08 lbl_1_rodata_25708 = { { /* NO DATA */ 0xE9, 0xEA, 0, 0xDF, 0xDC, 0xEF, 0xDC, 0xFFFF } };
 #pragma use_lmw_stmw off
 #pragma fp_contract off
 #pragma legacy_struct_alignment on
@@ -1602,7 +1602,7 @@ extern void MessageWindow_Update(u8 *);
 extern void Pane_Update(void *);
 extern void Pane_Draw(void *);
 extern void Pane_UpdateMatrix(void *);
-const u8 lbl_1_rodata_25850[12] = { 0, 223, 1, 16, 1, 8, 1, 8, 1, 20, 255, 255 };
+const u8 lbl_1_rodata_25850[12] = { 0, 223, 1, 16, 1, 8, 1, 8, 1, 20, 255, 255 }; /* Dummy */
 const u32 lbl_1_rodata_2585C[5] = { 0x400337fc, 0x40033844, 0x4003388c, 0x400338d4, 0x4003391c };
 void *lbl_1_data_73FA0[16] = {
     0, 0, (void *)TransferPanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,

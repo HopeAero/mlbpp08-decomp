@@ -220,7 +220,7 @@ python tools/game_text.py src/game/menu
 python tools/game_text.py "Home Run"
 ```
 
-The first one finds about a thousand texts in the whole of `src`. It only knows the latin letters, and the Success mode has other ways to keep some of its own.
+The first one finds about a thousand texts in the whole of `src`, and knows only the latin letters. In the code, each text has what it says next to its numbers.
 
 The `.dat` files are **little-endian**, not as the others. All start with `DatHeader`: three letters, a version and how many there are. A text there is an `s32` with its number of letters and then the letters, with one more if the number is odd.
 

@@ -486,9 +486,9 @@ s32 LifePropertyFocus_GetZone(void *arg0) {
 typedef struct { u16 code[8]; } NameMark42890C;
 typedef struct { u16 code[6]; } PlaceMark42890C;
 
-__declspec(section ".rodata") static PlaceMark42890C placeMark42890C = { { 34, 222, 220, 237, 34, 0xFFFF } };
+__declspec(section ".rodata") static PlaceMark42890C placeMark42890C = { { /* |CAR| */ 34, 222, 220, 237, 34, 0xFFFF } };
 
-__declspec(section ".rodata") static NameMark42890C nameMark42890C = { { 34, 235, 237, 228, 222, 224, 34, 0xFFFF } };
+__declspec(section ".rodata") static NameMark42890C nameMark42890C = { { /* |PRICE| */ 34, 235, 237, 228, 222, 224, 34, 0xFFFF } };
 #pragma legacy_struct_alignment on
 typedef struct { u16 code[64]; } __attribute__((aligned(8))) Name42890C;
 typedef struct { u16 code[128]; } __attribute__((aligned(8))) Text42890C;
@@ -897,13 +897,13 @@ typedef struct { u16 v[6]; } T6_429850;
 typedef struct { u16 v[7]; } T7_429850;
 typedef struct { u16 v[8]; } T8_429850;
 
-__declspec(section ".rodata") static T6_429850 tA429850 = { { 0x22, 0xde, 0xdc, 0xed, 0x22, 0xffff } };
+__declspec(section ".rodata") static T6_429850 tA429850 = { { /* |CAR| */ 0x22, 0xde, 0xdc, 0xed, 0x22, 0xffff } };
 
-__declspec(section ".rodata") static T7_429850 tB429850 = { { 0x22, 0xf4, 0xe0, 0xdc, 0xed, 0x22, 0xffff } };
+__declspec(section ".rodata") static T7_429850 tB429850 = { { /* |YEAR| */ 0x22, 0xf4, 0xe0, 0xdc, 0xed, 0x22, 0xffff } };
 
-__declspec(section ".rodata") static T8_429850 tC429850 = { { 0x22, 0xe8, 0xea, 0xe9, 0xef, 0xe3, 0x22, 0xffff } };
+__declspec(section ".rodata") static T8_429850 tC429850 = { { /* |MONTH| */ 0x22, 0xe8, 0xea, 0xe9, 0xef, 0xe3, 0x22, 0xffff } };
 
-__declspec(section ".rodata") static T6_429850 tD429850 = { { 0x22, 0xdf, 0xdc, 0xf4, 0x22, 0xffff } };
+__declspec(section ".rodata") static T6_429850 tD429850 = { { /* |DAY| */ 0x22, 0xdf, 0xdc, 0xf4, 0x22, 0xffff } };
 #pragma legacy_struct_alignment on
 typedef struct { T6_429850 t; } __attribute__((aligned(4))) C6_429850;
 typedef struct { T8_429850 t; } __attribute__((aligned(8))) C8_429850;
@@ -1095,11 +1095,11 @@ extern "C" void LifeFamilyView_Build(u8 *self, u8 *parent) {
 typedef struct { u16 v[7]; } T7_429F30;
 typedef struct { u16 v[8]; } T8_429F30;
 
-__declspec(section ".rodata") static T7_429F30 tA429F30 = { { 0x22, 0xe6, 0xe4, 0xe9, 0xdf, 0x22, 0xffff } };
+__declspec(section ".rodata") static T7_429F30 tA429F30 = { { /* |KIND| */ 0x22, 0xe6, 0xe4, 0xe9, 0xdf, 0x22, 0xffff } };
 
-__declspec(section ".rodata") static T7_429F30 tB429F30 = { { 0x22, 0xe9, 0xdc, 0xe8, 0xe0, 0x22, 0xffff } };
+__declspec(section ".rodata") static T7_429F30 tB429F30 = { { /* |NAME| */ 0x22, 0xe9, 0xdc, 0xe8, 0xe0, 0x22, 0xffff } };
 
-__declspec(section ".rodata") static T8_429F30 tC429F30 = { { 0x22, 0xf4, 0xe0, 0xdc, 0xed, 0xee, 0x22, 0xffff } };
+__declspec(section ".rodata") static T8_429F30 tC429F30 = { { /* |YEARS| */ 0x22, 0xf4, 0xe0, 0xdc, 0xed, 0xee, 0x22, 0xffff } };
 #pragma legacy_struct_alignment on
 typedef struct { T8_429F30 t; } __attribute__((aligned(8))) C8_429F30;
 typedef struct { T7_429F30 t; } __attribute__((aligned(4))) C7_429F30;

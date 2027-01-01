@@ -215,7 +215,7 @@ extern "C" void *OriginalTeamMenu_Create(void *arg0) {
     Arrange_MarkIfChanged();
     p = Arrange_GetEditedRecord();
     if (!(p[0x1B] & 1)) {
-        u16 s[] = { 235, 266, 274, 256, 269, 257, 272, 263, 270, 0xFFFF };
+        u16 s[] = { 235, 266, 274, 256, 269, 257, 272, 263, 270, 0xFFFF }; /* Powerfuls */
         Text_Copy(p, s);
         p[0x1B] |= 1;
     }

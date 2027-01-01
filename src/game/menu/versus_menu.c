@@ -414,7 +414,7 @@ static s32 s_75AEF4_cursor[4] = {0x4000022C, 0x40000230, 0, 0};
 static s32 s_75AEF4_sideCursor[2][4] = {{0x40000204, 0x40000208, 0x4000020C, 0x40000210}, {0x40000214, 0x40000218, 0x4000021C, 0x40000220}};
 static s32 s_75AEF4_rowPos[2][2] = {{0x40000248, 0x4000024C}, {0x40000254, 0x40000258}};
 s32 lbl_1_data_169250[4] = {3, 2, 1, 0};
-static u16 s_75AEF4_empty[8] = {0x00E9, 0x010A, 0, 0x00E1, 0x0104, 0x0107, 0x0100, 0xFFFF};
+static u16 s_75AEF4_empty[8] = {0x00E9, 0x010A, 0, 0x00E1, 0x0104, 0x0107, 0x0100, 0xFFFF}; /* No File */
 /* Packs this screen loads (0 ends the list). */
 const s32 lbl_1_rodata_4D3E8[3] = { FILE_env_vs, FILE_env_remocon, 0 };
 #pragma cplusplus on

@@ -989,7 +989,7 @@ extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
 u32 lbl_1_data_48F70[3] = { 0x40020A58, 0x40020AA0, 0x40020AE8 };
-u16 lbl_1_data_48F7C[74] = {
+u16 lbl_1_data_48F7C[74] = { /* Unsaved Created Player data will be lost. Are you sure you want to exit? */
     240, 265, 270, 252, 273, 256, 255, 0, 222, 269, 256, 252, 271, 256, 255, 0, 235, 263, 252, 276, 256, 269, 0,
     255, 252, 271, 252, 0, 274, 260, 263, 263, 0, 253, 256, 0, 263, 266, 270, 271, 4, 0, 220, 269, 256, 0, 276, 266,
     272, 0, 270, 272, 269, 256, 0, 276, 266, 272, 0, 274, 252, 265, 271, 0, 271, 266, 0, 256, 275, 260, 271, 8,

@@ -895,7 +895,7 @@ static inline void V2_2C3530(void *p, s32 a) { ((V2C3530 *)p)->v2(a); }
 #pragma cplusplus reset
 #pragma legacy_struct_alignment on
 typedef struct { u16 a[6]; } T2C3530;
-__declspec(section ".rodata") static T2C3530 tbl2C3530 = { { 0xdf, 0x110, 0x108, 0x108, 0x114, 0xffff } };
+__declspec(section ".rodata") static T2C3530 tbl2C3530 = { { /* Dummy */ 0xdf, 0x110, 0x108, 0x108, 0x114, 0xffff } };
 typedef struct { u8 b[0x10]; } B2C3530;
 typedef struct {
     u8 pad0[0xdc];

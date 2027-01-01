@@ -862,7 +862,7 @@ void* SuccessItemMenu_Get(void) { return gSuccessItemMenu[0]; }
 extern "C" void *SuccessItemMenu_Create(void *, void *, s32);
 #pragma cplusplus reset
 
-u8 lbl_1_data_50478[128] = {
+u8 lbl_1_data_50478[128] = { /* Discard this item?  Yes  No */
     0, 223, 1, 4, 1, 14, 0, 254, 0, 252, 1, 13, 0, 255, 0, 0, 1, 15, 1, 3, 1, 4, 1, 14, 0, 0, 1, 4, 1, 15, 1, 0, 1,
     8, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 244, 1, 0, 1, 14, 0, 0, 0, 0,

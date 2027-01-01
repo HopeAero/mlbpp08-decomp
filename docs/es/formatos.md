@@ -220,7 +220,7 @@ python tools/game_text.py src/game/menu
 python tools/game_text.py "Home Run"
 ```
 
-La primera orden encuentra unos mil textos en todo `src`. Solo conoce las letras latinas, y el modo Success guarda algunos de los suyos de otra manera.
+La primera orden encuentra unos mil textos en todo `src`, y solo conoce las letras latinas. En el código, cada texto lleva al lado de sus números lo que dice.
 
 Los archivos `.dat` son **little-endian**, al revés que los demás. Todos empiezan por `DatHeader`: tres letras, una versión y cuántos hay. Un texto es ahí un `s32` con su número de letras y después las letras, con una de más si el número es impar.
 

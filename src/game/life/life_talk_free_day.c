@@ -410,9 +410,9 @@ typedef struct { u16 code[10]; } ReliefText_478E34;
 typedef struct { ReliefText_478E34 of; } __attribute__((aligned(4))) ReliefCopy_478E34;
 typedef struct { u16 code[6]; } BatText_478E34;
 typedef struct { BatText_478E34 of; } __attribute__((aligned(4))) BatCopy_478E34;
-__declspec(section ".rodata") static PitchText_478E34 pitchText_478E34 = { { 0x108, 0x104, 0x10F, 0x10F, 0xFFFF } };
-__declspec(section ".rodata") static ReliefText_478E34 reliefText_478E34 = { { 0xCC, 0xDD, 0x26, 0x10E, 0, 0x108, 0x104, 0x10F, 0x10F, 0xFFFF } };
-__declspec(section ".rodata") static BatText_478E34 batText_478E34 = { { 0x102, 0x107, 0x10A, 0x111, 0x100, 0xFFFF } };
+__declspec(section ".rodata") static PitchText_478E34 pitchText_478E34 = { { /* mitt */ 0x108, 0x104, 0x10F, 0x10F, 0xFFFF } };
+__declspec(section ".rodata") static ReliefText_478E34 reliefText_478E34 = { { /* 1B's mitt */ 0xCC, 0xDD, 0x26, 0x10E, 0, 0x108, 0x104, 0x10F, 0x10F, 0xFFFF } };
+__declspec(section ".rodata") static BatText_478E34 batText_478E34 = { { /* glove */ 0x102, 0x107, 0x10A, 0x111, 0x100, 0xFFFF } };
 #pragma use_lmw_stmw on
 #pragma legacy_struct_alignment on
 /* a call on a free day: every character says his own things, depending on how far the story has gone */

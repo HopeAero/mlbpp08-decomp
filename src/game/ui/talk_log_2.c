@@ -312,7 +312,7 @@ static inline s32 getKind278DC8(void *arg0) {
 
 #pragma function_align 4
 #pragma dont_inline off
-__declspec(section ".rodata") static Word27903C word27903C = { { 238, 231, 234, 239, 0xFFFF } };
+__declspec(section ".rodata") static Word27903C word27903C = { { /* SLOT */ 238, 231, 234, 239, 0xFFFF } };
 __declspec(section ".rodata") static Forms27903C forms27903C = { { 220, 221 } };
 /* compares n codes of two 16-bit texts */
 static inline s32 textCompare27903C(const u16 *a, const u16 *b, s32 n) {
@@ -397,8 +397,8 @@ extern "C" {
 
 #pragma cplusplus reset
 #pragma opt_propagation reset
-__declspec(section ".rodata") static Tab27BD58 from_27BD58 = { { 0xDC, 0, 0xDD, 0x110, 0x10F, 0x10F, 0x10A, 0x109, 0xFFFF } };
-__declspec(section ".rodata") static Tab27BD58 to_27BD58 = { { 0xFC, 0, 0xDD, 0x110, 0x10F, 0x10F, 0x10A, 0x109, 0xFFFF } };
+__declspec(section ".rodata") static Tab27BD58 from_27BD58 = { { /* A Button */ 0xDC, 0, 0xDD, 0x110, 0x10F, 0x10F, 0x10A, 0x109, 0xFFFF } };
+__declspec(section ".rodata") static Tab27BD58 to_27BD58 = { { /* a Button */ 0xFC, 0, 0xDD, 0x110, 0x10F, 0x10F, 0x10A, 0x109, 0xFFFF } };
 #pragma legacy_struct_alignment on
 #pragma dont_inline off
 static inline s32 ncmp27BD58(u16 *a, u16 *b, s32 n) {
@@ -435,8 +435,8 @@ static inline s32 len27BF88(const u16 *s) {
     }
     return n;
 }
-__declspec(section ".rodata") static Table27BF88_1 table27BF88_1 = { { 0x00f2,0x0104,0x0104,0x0000,0x00ed,0x0100,0x0108,0x010a,0x010f,0x0100,0x0000,0x00cc,0x00eb,0xffff } };
-__declspec(section ".rodata") static Table27BF88_2 table27BF88_2 = { { 0x00f2,0x0104,0x0104,0x0000,0x00ed,0x0100,0x0108,0x010a,0x010f,0x0100,0x0000,0x00cd,0x00eb,0xffff } };
+__declspec(section ".rodata") static Table27BF88_1 table27BF88_1 = { { /* Wii Remote 1P */ 0x00f2,0x0104,0x0104,0x0000,0x00ed,0x0100,0x0108,0x010a,0x010f,0x0100,0x0000,0x00cc,0x00eb,0xffff } };
+__declspec(section ".rodata") static Table27BF88_2 table27BF88_2 = { { /* Wii Remote 2P */ 0x00f2,0x0104,0x0104,0x0000,0x00ed,0x0100,0x0108,0x010a,0x010f,0x0100,0x0000,0x00cd,0x00eb,0xffff } };
 #pragma legacy_struct_alignment on
 
 #pragma legacy_struct_alignment reset

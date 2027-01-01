@@ -200,7 +200,7 @@ extern void* lbl_1_data_4FE8[30];
 /* files loaded for this screen, zero at the end */
 const s32 s_fileIds[4] = { FILE_env_common, FILE_env_arrange_original_common, FILE_env_arrange_team_uniform, 0 };
 /* text of the question asked before leaving, 0xFFFF at the end */
-static const u16 s_confirmText[16] = { 0xDE, 0xFC, 0x109, 0xFE, 0x100, 0x107, 0, 0xFE, 0x103, 0xFC, 0x109, 0x102, 0x100, 0x10E, 8, 0xFFFF };
+static const u16 s_confirmText[16] = { 0xDE, 0xFC, 0x109, 0xFE, 0x100, 0x107, 0, 0xFE, 0x103, 0xFC, 0x109, 0x102, 0x100, 0x10E, 8, 0xFFFF }; /* Cancel changes? */
 void *ColorCell_Create(void *);
 void __destroy_arr(void *, void *, s32, s32);
 void Model_LoadFiles(void *, s32);

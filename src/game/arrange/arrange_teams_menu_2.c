@@ -195,7 +195,7 @@ __declspec(section ".data") MenuCallback lbl_1_data_5B48[16] = {
     (MenuCallback)Pane_ClearChanged, (MenuCallback)Pane_StartClip, (MenuCallback)Pane_EndClip,
     (MenuCallback)Pane_GetLocalRect, 0,
 };
-__declspec(section ".data") u8 lbl_1_data_5B88[1976] = {
+__declspec(section ".data") u8 lbl_1_data_5B88[1976] = { /* single */
     1, 14, 1, 4, 1, 9, 1, 2, 1, 7, 1, 0, 255, 255, 1, 14, 1, 4, 1, 9, 1, 2, 1, 7, 1, 0, 255, 255, 1, 14, 1, 4, 1, 9,
     1, 2, 1, 7, 1, 0, 255, 255, 1, 14, 1, 4, 1, 9, 1, 2, 1, 7, 1, 0, 255, 255, 1, 14, 1, 4, 1, 9, 1, 2, 1, 7, 1, 0,
     255, 255, 1, 14, 1, 4, 1, 9, 1, 2, 1, 7, 1, 0, 255, 255, 1, 14, 1, 4, 1, 9, 1, 2, 1, 7, 1, 0, 255, 255, 1, 14,
