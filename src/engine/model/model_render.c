@@ -6,7 +6,6 @@
 #include "engine/gfx/gfx.h"
 typedef struct { f32 r, g, b, a; } Color80060C60;
 static Color80060C60 lbl_802B5910 = {0}; static Color80060C60 lbl_802B5920[2] = {0}; static Color80060C60 lbl_802B5940 = {0};
-extern s32 gGraphics;
 extern u8 gModelRenderSurfaceLighting;
 static inline void copy80060C60(Color80060C60 *d, const Color80060C60 *s) {
     d->r = s->r;
@@ -18,18 +17,18 @@ void ModelRender_SetSurfaceLighting(s32 arg0) {
     u32 i;
 
     if (gModelRenderSurfaceLighting != 0 && arg0 == 0) {
-        Gfx_SetAmbientColor((void *)gGraphics, (f32 *)&lbl_802B5910);
+        Gfx_SetAmbientColor(gGraphics, (f32 *)&lbl_802B5910);
         for (i = 0; i < 2; i++) {
-            Gfx_SetLightColor((void *)gGraphics, i, &lbl_802B5920[i]);
+            Gfx_SetLightColor(gGraphics, i, (f32 *)&lbl_802B5920[i]);
         }
-        fn_80045CE4((void *)gGraphics, &lbl_802B5940);
+        Gfx_SetKeyLightColor(gGraphics, (f32 *)&lbl_802B5940);
     }
     if (gModelRenderSurfaceLighting == 0 && arg0 != 0) {
         copy80060C60(&lbl_802B5910, (Color80060C60 *)Gfx_GetAmbientColor(gGraphics));
         for (i = 0; i < 2; i++) {
-            copy80060C60(&lbl_802B5920[i], (Color80060C60 *)Gfx_GetLightColor((u8 *)gGraphics, i));
+            copy80060C60(&lbl_802B5920[i], (Color80060C60 *)Gfx_GetLightColor(gGraphics, i));
         }
-        copy80060C60(&lbl_802B5940, (Color80060C60 *)fn_80045D08(gGraphics));
+        copy80060C60(&lbl_802B5940, (Color80060C60 *)Gfx_GetKeyLightColor(gGraphics));
     }
     gModelRenderSurfaceLighting = arg0;
 }
@@ -180,7 +179,7 @@ extern u8 lbl_8020A900[4096];
 extern char lbl_8020B900[12];
 extern char lbl_8020B90C[20];
 void *lbl_80168A48[22] = {
-    0, 0, (void *)RefObject_Release, (void *)ModelRender_QueryType, (void *)ModelRender_Destroy, (void *)fn_8000E184, (void *)ModelRender_BeginPass,
+    0, 0, (void *)RefObject_Release, (void *)ModelRender_QueryType, (void *)ModelRender_Destroy, (void *)ModelRender_GetPassCount, (void *)ModelRender_BeginPass,
     (void *)ModelRender_EndPass, 0, (void *)ModelRender_DrawModel, (void *)ModelRender_BeginModel, (void *)ModelRender_SetVertexFormat, (void *)ModelRender_SetSurface,
     (void *)ModelRender_SetTexture, (void *)ModelRender_EndModel, (void *)ModelRender_LoadMatrixList, 0, 0, 0, 0, 0, 0
 };

@@ -415,9 +415,6 @@ void* SuccessPlaceMenu_Destroy(void* arg0, int arg1) {
     }
     return arg0;
 }
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 /* Notes that a task of the menu of places is gone. */
 void SuccessPlaceMenu_ForgetChild(SuccessPlaceMenu *self, void *arg1) {

@@ -898,7 +898,7 @@ public:
 /* Prepares the small field seen behind the Season screens once its files are loaded: only the pieces, without
    scoreboard, crowd or collision. */
 extern "C" void SeasonStadium_Build(VObj54 *self) {
-    fn_80044A08(Engine_GetGraphics(), 0);
+    Gfx_SetFrameMode(Engine_GetGraphics(), 0);
     Stadium_LoadLightSets(self);
     Stadium_LoadTurfDetail(self);
     Stadium_BuildPieces(self);

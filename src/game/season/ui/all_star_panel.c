@@ -727,9 +727,6 @@ int AllStarRowList_IsEmpty(void) {
 extern "C" void fn_1_5C5928(void *arg0);
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void Pane_Draw(void *);
-#pragma cplusplus reset
-#pragma cplusplus on
 extern "C" void fn_1_5C5928(void *arg0) {
     Pane_Draw(arg0);
 }

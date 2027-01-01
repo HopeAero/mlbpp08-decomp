@@ -557,8 +557,6 @@ public:
     u8 clips : 1;
     u8 flags : 5;
 };
-struct Renderer8001B300 { u8 pad0[0x1ECC]; s32 width; s32 height; };
-extern "C" s32 gGraphics;
 static inline Rect8001AFC8 TotalBounds_8001B300(Node8001AFC8 *obj) {
     Rect8001AFC8 rect = ((Rect8001AFC8 (*)(Node8001AFC8 *))Pane_CalcScreenRect)(obj);
     Rect8001AFC8 child;
@@ -581,7 +579,7 @@ static inline Rect8001AFC8 TotalBounds_8001B300(Node8001AFC8 *obj) {
 }
 /* is the node, with everything below it, outside the nearest clipping rectangle? */
 static inline s32 Outside_8001B300(Node8001B300 *self, f32 margin) {
-    const Renderer8001B300 *renderer = (const Renderer8001B300 *)gGraphics;
+    const GfxState *renderer = gGraphics;
     Rect8001AFC8 clip;
     clip.x0 = 0.0f;
     clip.y0 = 0.0f;
@@ -990,27 +988,22 @@ void Pane_StartClip(void *arg0) {
     Pane_SetScissor(arg0);
 }
 
-extern s32 gGraphics;
 extern s32 Node_GetDrawPass(void);
 void Pane_EndClip(void *arg0) {
     if (((u8) M2C_FIELD(arg0, u8 *, 0xA8) >> 5U) & 1) {
-        Gfx_SetScissor((void *)gGraphics, (u8 *)arg0 + 0x90);
+        Gfx_SetScissor(gGraphics, (GfxRect *)((u8 *)arg0 + 0x90));
         return;
     }
     if (M2C_FIELD(arg0, s32 *, 0xA0) != 0 && Node_GetDrawPass() != 5) {
-        Gfx_SetScissor((void *)gGraphics, (u8 *)arg0 + 0x90);
+        Gfx_SetScissor(gGraphics, (GfxRect *)((u8 *)arg0 + 0x90));
     }
 }
 #pragma push
 #pragma cplusplus on
-struct Scissor_8001C004 {
-    s32 x0, y0, x1, y1;
-    Scissor_8001C004() {}
-};
 struct Node_8001C004 {
     u8 pad0[0x80];
     f32 left, top, right, bottom;
-    Scissor_8001C004 saved;
+    GfxRect saved;
     Node_8001C004 *clipParent;
     u8 padA4[4];
     u8 isRoot : 1;
@@ -1019,11 +1012,16 @@ struct Node_8001C004 {
     u8 flags : 5;
 };
 extern "C" void Pane_SetScissor(void *arg0) {
-    extern s32 gGraphics;
     Node_8001C004 *self = (Node_8001C004 *)arg0;
     if (self->clips) {
-        self->saved = *(Scissor_8001C004 *)Gfx_GetScissor(gGraphics);
-        Scissor_8001C004 area;
+        {
+            GfxRect *now = Gfx_GetScissor(gGraphics);
+            self->saved.x0 = now->x0;
+            self->saved.y0 = now->y0;
+            self->saved.x1 = now->x1;
+            self->saved.y1 = now->y1;
+        }
+        GfxRect area;
         area.x0 = 0;
         area.y0 = 0;
         area.x1 = 0;
@@ -1032,10 +1030,16 @@ extern "C" void Pane_SetScissor(void *arg0) {
         area.y0 = Gfx_LayoutToScreenY((s32)self->top);
         area.x1 = Gfx_LayoutToScreenX((s32)self->right);
         area.y1 = Gfx_LayoutToScreenY((s32)self->bottom);
-        Gfx_SetScissor((void *)gGraphics, &area);
+        Gfx_SetScissor(gGraphics, &area);
     } else if (self->clipParent != 0 && Node_GetDrawPass() != 5) {
-        self->saved = *(Scissor_8001C004 *)Gfx_GetScissor(gGraphics);
-        Scissor_8001C004 area;
+        {
+            GfxRect *now = Gfx_GetScissor(gGraphics);
+            self->saved.x0 = now->x0;
+            self->saved.y0 = now->y0;
+            self->saved.x1 = now->x1;
+            self->saved.y1 = now->y1;
+        }
+        GfxRect area;
         area.x0 = 0;
         area.y0 = 0;
         area.x1 = 0;
@@ -1044,7 +1048,7 @@ extern "C" void Pane_SetScissor(void *arg0) {
         area.y0 = Gfx_LayoutToScreenY((s32)self->clipParent->top);
         area.x1 = Gfx_LayoutToScreenX((s32)self->clipParent->right);
         area.y1 = Gfx_LayoutToScreenY((s32)self->clipParent->bottom);
-        Gfx_SetScissor((void *)gGraphics, &area);
+        Gfx_SetScissor(gGraphics, &area);
     }
 }
 #pragma pop

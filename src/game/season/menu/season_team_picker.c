@@ -651,9 +651,6 @@ void *SeasonTeamPicker_New(void *arg0, void *arg1, s32 arg2) {
 extern void *lbl_1_data_14F830[];
 extern void *TeamPicker_Create(void *);
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
 void** SeasonTeamPicker_Create(void** arg0) {
     TeamPicker_Create(arg0);
     *arg0 = ((u8 *)lbl_1_data_14F830);

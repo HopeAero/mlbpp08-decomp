@@ -356,7 +356,6 @@ void* Mii_GetSlot(char* arg0, int arg1) {
     return arg0 + arg1 * 0x114 + 0x58;
 }
 
-extern s32 gGraphics;
 extern void GXFlush(void);
 extern void GXDisableBreakPt(void);
 typedef struct ClearColorDC19C { u8 r, g, b, a; } ClearColorDC19C;
@@ -400,26 +399,26 @@ void Mii_MakeAsked(char* arg0) {
 void Mii_RestoreDrawing(void *arg0) {
     f32 color[4] __attribute__((aligned(16)));
     ClearColorDC19C clear;
-    u8 *gfx;
+    GfxState *gfx;
     GXFlush();
     clear.r = 0;
     clear.g = 0;
     clear.b = 0;
     clear.a = 0;
     GXSetCopyClear(clear, 0xFFFFFF);
-    gfx = (u8 *)gGraphics;
-    if (Gfx_GetCopyVertFilter((void *)gfx)) {
+    gfx = gGraphics;
+    if (Gfx_GetCopyVertFilter(gfx)) {
         GXSetCopyClamp(3);
     } else {
         GXSetCopyClamp(0);
     }
-    GXSetCopyFilter(gfx[0x1E45], gfx + 0x1E46, Gfx_GetCopyVertFilter((void *)gGraphics), gfx + 0x1E5E);
-    GXSetPixelFmt(*(void **)((u8 *)gGraphics + 0x1ED4), 0);
+    GXSetCopyFilter(gfx->renderMode.aa, gfx->renderMode.sample_pattern, Gfx_GetCopyVertFilter(gGraphics), gfx->renderMode.vfilter);
+    GXSetPixelFmt((void *)gGraphics->pixelFormat, 0);
     color[0] = lbl_1_rodata_E370;
     color[1] = lbl_1_rodata_E370;
     color[2] = lbl_1_rodata_E370;
     color[3] = lbl_1_rodata_E374;
-    Gfx_ClearBuffers((void *)gGraphics, 1, 1, color, 1, lbl_1_rodata_E374);
+    Gfx_ClearBuffers(gGraphics, 1, 1, color, 1, lbl_1_rodata_E374);
     GXSetDrawSync(0x6954);
     GXFlush();
     while (GXReadDrawSync() == 0x6954) {

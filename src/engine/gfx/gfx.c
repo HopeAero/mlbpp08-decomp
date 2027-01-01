@@ -6,13 +6,17 @@
 #include "engine/file/depth_clear.h"
 #include "engine/memory.h"
 #include "engine/system/engine.h"
+/* not from gfx.h: this file defines functions of it with other types */
+#ifdef __cplusplus
+extern "C"
+#endif
+void Gfx_WaitDrawDone(GfxState *);
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
 #endif
 void *DiscErrorScreen_Create(void *);
 s32 DisplayListBuffer_GetSize(void *);
-void Gfx_WaitDrawDone(s32);
 #ifdef __cplusplus
 }
 #endif
@@ -444,7 +448,7 @@ Unk800423CC *DisplayListBuffer_Destroy(Unk800423CC *arg0, s32 arg1) {
     s32 offset;
     if (arg0 != NULL) {
         arg0->vtbl = ((u8 *)lbl_80155D58);
-        Gfx_WaitDrawDone((s32)Engine_GetGraphics());
+        Gfx_WaitDrawDone(Engine_GetGraphics());
         if (arg0->entries != 0) {
             for (i = 0, offset = 0; i < (u32)arg0->count; offset += 12, i++) {
                 Memory_Free((void *)(M2C_FIELD((u8 *)arg0->entries + offset, s32 *, 4)));
@@ -468,7 +472,7 @@ typedef struct Buf_80042204 { u8 b0; u8 b1; void *data; s32 unk8; } Buf_80042204
 typedef struct Ring_80042204 { u8 pad0[4]; u32 count; u32 index; u32 size; Buf_80042204 *bufs; void *current; } Ring_80042204;
 static inline void Release_80042204(Ring_80042204 *p) {
     u32 i;
-    Gfx_WaitDrawDone((s32)Engine_GetGraphics());
+    Gfx_WaitDrawDone(Engine_GetGraphics());
     if (p->bufs != 0) {
         for (i = 0; i < p->count; i++) {
             Memory_Free((void *)p->bufs[i].data);
@@ -511,7 +515,7 @@ s32 DisplayListBuffer_Init(void *arg0, u32 count, u32 size) {
 
 void DisplayListBuffer_Release(Unk800423CC *arg0) {
     u32 i;
-    Gfx_WaitDrawDone((s32)Engine_GetGraphics());
+    Gfx_WaitDrawDone(Engine_GetGraphics());
     if (arg0->entries != 0) {
         for (i = 0; i < arg0->count; i++) {
             Memory_Free((void *)arg0->entries[i].data);
@@ -676,25 +680,6 @@ void *lbl_80155D68[14] = {
 #pragma schedule twice
 #pragma scheduling reset
 
-GfxMtx34 Mtx_Concat3(GfxCamera *, GfxCamera *);
-void GXLoadPosMtxImm(GfxMtx34 *, s32);
-void GXLoadNrmMtxImm3x3(f32 (*)[3], s32);
-
-static inline void GfxUpdateView(GfxState *__restrict p) {
-    f32 nrm[3][3];
-    p->view = Mtx_Concat3(&p->camA, &p->camB);
-    nrm[0][0] = p->view.m[0][0];
-    nrm[0][1] = p->view.m[0][1];
-    nrm[0][2] = p->view.m[0][2];
-    nrm[1][0] = p->view.m[1][0];
-    nrm[1][1] = p->view.m[1][1];
-    nrm[1][2] = p->view.m[1][2];
-    nrm[2][0] = p->view.m[2][0];
-    nrm[2][1] = p->view.m[2][1];
-    nrm[2][2] = p->view.m[2][2];
-    GXLoadPosMtxImm(&p->view, 0);
-    GXLoadNrmMtxImm3x3(nrm, 0);
-}
 
 #define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
@@ -847,13 +832,6 @@ extern "C" void (PtmfHolder::*lbl_8015608C)(s32);
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156098)(s32);
 extern "C" void (PtmfHolder::*lbl_801560A4)(s32);
-static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback)(s32)) {
-    (arg0->*arg0->pmf1A0)(2);
-    arg0->pmf1A0 = callback;
-    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    (arg0->*arg0->pmf1A0)(1);
-}
 #pragma cplusplus reset
 
 #pragma scheduling on

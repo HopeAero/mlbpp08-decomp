@@ -1,5 +1,6 @@
 /* Functions from 0x80010DEC to 0x80011CDC, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/engine.h"
 #include "engine/file/depth_clear.h"
 #include "engine/gfx/gfx.h"
 #include "engine/gfx/random.h"
@@ -53,7 +54,6 @@ s32 PadManager_Create(void);
 s32 FileLoader_Create(void);
 s32 fn_8005145C(void);
 s32 Sound_Create(void);
-extern s32 gGraphics;
 extern s32 gPad;
 s32 fn_80051468(s32 *, s32);
 s32 Sound_LoadOutputMode(void *);
@@ -84,7 +84,7 @@ s32 Engine_CreateManagers(void) {
     if (r != 0) {
         r = Gfx_Create();
     }
-    gGraphics = r;
+    gGraphics = (GfxState *)r;
     if (r == 0) {
         return 0;
     }
@@ -151,9 +151,8 @@ void Engine_SetFrameCount(s32 arg0) {
     gFrameCount = arg0;
 }
 
-void *Engine_GetGraphics(void) {
-    extern s32 gGraphics;
-    return (void *)gGraphics;
+GfxState *Engine_GetGraphics(void) {
+    return gGraphics;
 }
 
 void *Engine_GetPad(void) {
@@ -210,7 +209,6 @@ s32 Clock_GetDate(u16 *arg0) {
 extern "C" Unk80011Entry *__construct_new_array(void *, void *, void *, s32, s32);
 extern "C" void __destroy_new_array(void *, void *);
 extern "C" void fn_8001111C(Unk80011Entry *);
-extern "C" s32 gGraphics;
 extern "C" s32 DeferredFree_Init(s32 arg0) {
     s32 i;
     s32 off;
@@ -573,39 +571,36 @@ void SkinModel_LoadBones(void *arg0) {
     extern s32 lbl_8031AAF0[2];
     SkinModel_LoadBoneMatrices(arg0, M2C_FIELD(M2C_FIELD(arg0, void **, 0xF0), s32 *, 0xC), lbl_8031AAF0, 0);
 }
-typedef struct { f32 m[3][4]; } Mtx11AE0;
 typedef struct { u8 pad0[0x2C]; s32 num; } Model11AE0;
 typedef struct { s32 index; void ***tables; } Sel11AE0;
-static inline void Copy11AE0(Mtx11AE0 *d, const Mtx11AE0 *s) { *d = *s; }
+static inline void Copy11AE0(GfxMtx34 *d, const GfxMtx34 *s) { *d = *s; }
 #pragma push
 #pragma use_lmw_stmw on
 s32 SkinModel_LoadBoneMatrices(void *arg0, s32 arg1, s32 *__restrict arg2, s32 arg3) {
-    void Gfx_SetMatrixArray(s32, void *, s32);
     void Skin_SetSkeleton(void *, void *);
     void Skin_CalcBoneMatrices(void *, void *);
     void Skin_CalcBoneMatricesShared(void *, void *, void *);
-    void Mtx_Concat3(Mtx11AE0 *, void *, void *);
+    void Mtx_Concat3(GfxMtx34 *, void *, void *);
     void Skin_BlendMatrices(void *);
-    extern s32 gGraphics;
     extern u8 *lbl_8031AAF8;
     s32 count;
     void ***tables;
-    Mtx11AE0 *buf;
-    Mtx11AE0 tmp;
+    GfxMtx34 *buf;
+    GfxMtx34 tmp;
     Sel11AE0 *sel = (Sel11AE0 *)arg2;
     u8 *self = (u8 *)arg0;
     s32 i;
     Model11AE0 *model = (Model11AE0 *)arg1;
 
     count = *(u16 *)(self + 0x108);
-    buf = (Mtx11AE0 *)FrameHeap_Alloc((count + 1) * 48);
+    buf = (GfxMtx34 *)FrameHeap_Alloc((count + 1) * 48);
     if (buf == 0) {
         Gfx_SetMatrixArray(gGraphics, 0, count);
         return;
     }
     tables = sel->tables;
-    Copy11AE0(buf++, (Mtx11AE0 *)(gGraphics + 0x1FFC));
-    *(Mtx11AE0 **)(lbl_8031AAF8 + 0x48) = buf;
+    Copy11AE0(buf++, &gGraphics->modelView);
+    *(GfxMtx34 **)(lbl_8031AAF8 + 0x48) = buf;
     Skin_SetSkeleton(lbl_8031AAF8, tables == 0 ? (void *)model : (*tables)[sel->index]);
     *(s32 *)(lbl_8031AAF8 + 0x2F8) = *(s32 *)(self + 0x114);
     if (*(s32 *)(lbl_8031AAF8 + 0x4C) != 0) {
@@ -615,7 +610,7 @@ s32 SkinModel_LoadBoneMatrices(void *arg0, s32 arg1, s32 *__restrict arg2, s32 a
         }
     } else {
         for (i = 0; i < model->num; i++) {
-            Mtx_Concat3(&tmp, (void *)(gGraphics + 0x1FFC), *(Mtx11AE0 **)(self + 0x10C) + i);
+            Mtx_Concat3(&tmp, &gGraphics->modelView, *(GfxMtx34 **)(self + 0x10C) + i);
             buf[i] = tmp;
         }
     }
@@ -653,6 +648,6 @@ s32 gSound;
 s32 gModules;
 s32 gFiles;
 s32 gPad;
-s32 gGraphics;
+GfxState *gGraphics;
 s32 gFrameCount;
 const s32 lbl_8031BA78 = 512;

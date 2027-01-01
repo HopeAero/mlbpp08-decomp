@@ -419,7 +419,7 @@ extern "C" s32 BigText_SetLetters(u8 *arg0, u16 *arg1, u32 arg2);
 extern const u8 lbl_1_rodata_14C80[8];
 extern const s32 lbl_1_rodata_14CF8;
 extern const s32 lbl_1_rodata_14CFC;
-extern void TexSet_InvalidateAll_80053914(void *, void *);
+extern void TexSet_InvalidateImage(void *, void *);
 extern void *memcpy(void *, const void *, unsigned long);
 #pragma cplusplus on
 extern "C" void Image_ConvertToTiles(void *self, u8 *src, u8 *dst, u32 mode);
@@ -564,7 +564,7 @@ extern "C" void BigText_PaintLetters(u8 *arg0, u16 *text, s32 length) {
     row = 0;
     column = 0;
     for (page = 0; page < self->pages; page++) {
-        TexSet_InvalidateAll_80053914((void *)Gfx_GetTextures((s32)Engine_GetGraphics()), (self->buffers[self->current].image + page * 0x2000));
+        TexSet_InvalidateImage(Gfx_GetTextures(Engine_GetGraphics()), (self->buffers[self->current].image + page * 0x2000));
         self->pageList[page] = &self->pageData[page];
         self->pageData[page].image = (self->buffers[self->current].image + page * 0x2000);
         for (i = 0; i < 16; i++) {

@@ -2607,9 +2607,6 @@ void *IdList_Get_5A60C0(void *arg0, int arg1) {
     return IdList_Get_5A60C4(arg0, arg1);
 }
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
 #pragma opt_lifetimes reset
 void *IdList_Get_5A60C4(void *arg0, int arg1) {
     u32 n = (u32)arg1 >> 6;

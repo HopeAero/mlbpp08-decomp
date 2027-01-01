@@ -2367,7 +2367,6 @@ void *lbl_1_data_124C58[10] = {
     (void *)SuccessMatchState_Update, (void *)SuccessMatchState_Release, (void *)SuccessMatchState_Init,
     (void *)SuccessMatchState_GetHudFiles, (void *)MatchState_ChooseAfterMatch
 };
-extern s8 lbl_1_bss_11FB8;
 extern s8 lbl_1_bss_11FB9;
 extern s8 lbl_1_bss_11FBA;
 extern s8 lbl_1_bss_11FBB;
@@ -2375,20 +2374,9 @@ extern s8 lbl_1_bss_11FBC;
 extern s8 lbl_1_bss_11FBD;
 extern s8 lbl_1_bss_11FBE;
 extern s8 lbl_1_bss_11FBF;
-extern s8 lbl_1_bss_11FC0;
 extern s8 lbl_1_bss_11FC1;
 extern s8 lbl_1_bss_11FC2;
 u8 lbl_1_bss_11FC3[5];
 
 /* The compiler places these in the opposite order. */
-
-
-
-
-
-
-
-
-
-
 

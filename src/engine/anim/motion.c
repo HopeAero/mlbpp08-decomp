@@ -247,14 +247,6 @@ inline void Motion_MakeBoneMatrix(Mtx44_8005BAA0 *out, const Vec4_8005BAA0 *q, c
 #define TRANSLATIONS ((Vec4_8005BAA0 *)gBoneTreeTranslations)
 #define SCALES ((Vec4_8005BAA0 *)gBoneTreeScales)
 
-static inline s32 BoneIndex_8005BAA0(s32 bone) {
-    bone += gBoneTreeFirstBone;
-    return gBoneTreeRemap != 0 ? ((u16 *)gBoneTreeRemap)[bone] & 0xFFF : bone;
-}
-
-static inline s32 BoneIsFixed_8005BAA0(s32 bone) {
-    return gBoneTreeRemap != 0 && ((u16 *)gBoneTreeRemap)[bone + gBoneTreeFirstBone] & 0x1000;
-}
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
@@ -486,12 +478,6 @@ static inline u16 KeyAt_8005BFEC(const u16 *times, u16 count, f32 t) {
     }
     low--;
     return low;
-}
-
-static inline KeyCache_8005BFEC *NewCache_8005BFEC(void) {
-    KeyCache_8005BFEC *cache = (KeyCache_8005BFEC *)MotionCache_Pick();
-    cache->locked = 1;
-    return cache;
 }
 
 /* pose of a group of bones at time t: decodes the keys before and after it (or takes them from the cache) and blends them */

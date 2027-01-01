@@ -1441,9 +1441,7 @@ extern "C" void MatchRoster_SetupTeam(u8 *self, u8 *a, s32 b, s32 c) {
 #pragma use_lmw_stmw on
 int MatchRoster_UsesTodaysStarter(void) { return 1; }
 #pragma use_lmw_stmw reset
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma use_lmw_stmw reset
 extern u16 Roster_GetSlotPlayerId();
 extern s32 Season_IsRuleDay();
@@ -1622,7 +1620,6 @@ void *ByteMap_Create(void *);
 void *ByteMap_Destroy(void *, int);
 void *MatchEntryList_Create(void *);
 void *MatchEntryList_Destroy(register void *, register int);
-s32 Team_GetLeague();
 u8 PackedPlayer_GetMainPosition(void *);
 void *PlayerTable_GetById(u16);
 void PackedPlayer_SetId(void *, u16);
@@ -2785,8 +2782,6 @@ typedef struct { u8 pad[0x2118]; } Obj5F9858;
 extern s32 Season_GetUserLeague(void);
 extern s32 AllStar_GetHostLeague();
 extern s32 Season_GetYearIndex(void);
-extern u8 *lbl_1_bss_12060;
-extern u8 *lbl_1_bss_12064;
 extern void Season_SetTodaysGameSlot(s8 arg0);
 extern void Season_SetMatchRules(void *arg0, s32 teamA, s32 teamB, s32 home);
 #pragma cplusplus on
@@ -4211,9 +4206,7 @@ void Season_SetupClubs(void *arg0) {
     ClubSetup_Free();
 }
 #pragma inline_depth reset
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma inline_depth (smart)
 
 #pragma opt_propagation off
@@ -5316,7 +5309,6 @@ void Postseason_AddWinToSeries(void *arg0, void *arg1) {
 
 extern u32 SeasonOptions_ReadRainField(u32 *);
 extern void* Season_GetCalendar(void);
-extern s32 Season_IsSpringTraining(void *);
 extern s32 SpringCamp_GetLeague(s32);
 extern s32 Season_GetTodaysGameSlot(void);
 extern s32 *Schedule_FindTeamGame(void);

@@ -1255,9 +1255,6 @@ extern "C" void LevelListIter_PostIncrement(s32 *arg0, void **arg1, int arg2) {
 #pragma cplusplus reset
 /* Copies a roster list iterator. */
 s32 *LevelListIter_Copy(s32 *arg0, s32 *arg1) { *arg0 = *arg1; return arg0; }
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 /* Inserts a player row into a roster level list before a given position. */

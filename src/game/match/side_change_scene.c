@@ -1144,7 +1144,7 @@ extern void *FieldScene_Destroy(void *, s32);
 extern "C" void SideChangeScene_WaitFadeOut(VObjG *arg0) {
     arg0->vf34();
     if (Fade_IsRunning() == 0) {
-        fn_80044A08(Engine_GetGraphics(), 0);
+        Gfx_SetFrameMode(Engine_GetGraphics(), 0);
         arg0->f38 = 7;
     }
 }

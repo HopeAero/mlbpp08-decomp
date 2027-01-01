@@ -6212,15 +6212,10 @@ int SaveWindow_Destroy(void *arg0_, int arg1) {
     }
     return arg0;
 }
-#pragma cplusplus on
 
-#pragma cplusplus reset
 void SaveWindow_SetDevice(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
 }
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void SaveWindow_Update(S6F7C8 *self) { (self->*self->m10)(); }
@@ -6599,14 +6594,7 @@ static inline void copyRow70374(Row70374 *to, const Row70374 *from) {
     to->u = from->u; to->v = from->v; to->w = from->w; to->x = from->x; to->y = from->y;
 }
 
-
-
-
-
-
-
 Save70374 lbl_1_bss_73B8;
-
 
 u8 *PracticeOptions_Pack(void) {
     extern u8 *Match_GetPracticeSettings();

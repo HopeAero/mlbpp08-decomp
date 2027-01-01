@@ -28,7 +28,6 @@ int ModelTextures_QueryType(int, void*, int*);
 void *ModelTextures_Init(void *);
 void DCFlushRange(void *, u32);
 void *memset(void *, int, u32);
-extern s32 gGraphics;
 
 typedef struct Unk80015FD4Desc {
     u16 count;
@@ -186,7 +185,7 @@ s32 PaletteCopy_Load(Unk80015FD4Obj *obj, const Unk80015FD4Desc *desc)
   obj->unk4 = &obj->unk8;
   obj->unk8 = &obj->desc;
   DCFlushRange(obj->buf, obj->size);
-  TexSet_InvalidateAll_80053918((void *)Gfx_GetTextures(gGraphics), &obj->desc);
+  TexSet_InvalidatePalette(Gfx_GetTextures(gGraphics), &obj->desc);
   return 1;
 }
 
@@ -276,7 +275,7 @@ Color_80016264 PaletteCopy_GetColor(const Palette_80016264 *self, s32 index) {
 
 void PaletteCopy_Upload(void *arg0) {
     DCFlushRange(M2C_FIELD(arg0, void **, 0x20), M2C_FIELD(arg0, u32 *, 0x24));
-    TexSet_InvalidateAll_80053918((void *)Gfx_GetTextures(gGraphics), (u8 *)arg0 + 0x10);
+    TexSet_InvalidatePalette(Gfx_GetTextures(gGraphics), (u8 *)arg0 + 0x10);
 }
 
 s32 PaletteCopy_GetPalette(s32 arg0) {
@@ -487,7 +486,6 @@ void TextureSet_RemoveHook(void *arg0, void *arg1) {
 extern "C" {
 s32 TextureSet_SetTextures(void *, s32);
 s32 TextureSet_SetPalettes(void *, s32);
-void Gfx_SetLinearFilter(void *, s32);
 void TextureSource_Apply(void *);
 void TextureSource_AddImages(void *, s32, s32);
 void ModelTextures_AfterDraw(void *);
@@ -501,12 +499,12 @@ extern "C" void TextureSet_Apply(void *arg0, void *arg1) {
         s32 first = M2C_FIELD(arg0, s32 *, 0x2C);
         s32 second = M2C_FIELD(arg0, s32 *, 0x30);
         if (valid) {
-            TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
+            TexSet_Reset(Gfx_GetTextures(gGraphics));
             for (Node80016780 *node = M2C_FIELD(arg0, Node80016780 **, 0x1C); node != 0; node = (Node80016780 *)node->next) {
                 node->vf0C(first, second);
             }
-            Gfx_SetLinearFilter((void *)gGraphics, (M2C_FIELD(arg0, u8 *, 0x10) >> 7) & 1);
-            TexSet_AddImages((void *)Gfx_GetTextures(gGraphics), (void *)first, (void *)second);
+            Gfx_SetLinearFilter(gGraphics, (M2C_FIELD(arg0, u8 *, 0x10) >> 7) & 1);
+            TexSet_AddImages(Gfx_GetTextures(gGraphics), (void *)first, (void *)second);
             for (Node80016780 *node = M2C_FIELD(arg0, Node80016780 **, 0x1C); node != 0; node = (Node80016780 *)node->next) {
                 node->vf10(first, second);
             }
@@ -564,9 +562,7 @@ s32 TextureSet_SetTextures(void *arg0, s32 arg1) {
     }
     return 1;
 }
-#pragma cplusplus on
 
-#pragma cplusplus reset
 s32 TextureSet_SetPalettes(void *arg0, s32 arg1) {
     u32 PairList_Count2(void *);
     Material_8001698C *self = arg0;

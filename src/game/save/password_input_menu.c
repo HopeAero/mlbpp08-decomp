@@ -550,9 +550,6 @@ void PasswordInputMenu_Update(u8 *arg0) {
     }
 }
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
 typedef struct { u8 p0[0x3fb8]; u16 src[235]; u8 p1[0x4a90 - 0x3fb8 - 470]; u16 dst[235]; } S2CA484;
 #pragma function_align 4
 /* Waits for confirmation to decode the entered password and decodes it into a player. */

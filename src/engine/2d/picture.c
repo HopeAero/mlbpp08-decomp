@@ -40,8 +40,6 @@ typedef struct EAE0_Owner {
 typedef struct EAE0_List { u32 count; void **items; } EAE0_List;
 typedef struct EAE0_Tex { u16 h; u16 w; } EAE0_Tex;
 typedef struct EAE0_Tlut { u16 fmt; u8 b2; u8 b3; u32 unk4; u32 data; u16 unkC; u16 padE; } EAE0_Tlut;
-typedef struct EAE0_Mtx { f32 m[3][4]; } EAE0_Mtx;
-typedef struct EAE0_View { f32 v[6]; } EAE0_View;
 typedef struct EAE0_Bits { int a : 14; int mode : 2; int rest : 16; } EAE0_Bits;
 
 static inline s32 EAE0_IsBusy(void *p)
@@ -88,14 +86,6 @@ static inline void EAE0_CalcUV3(void *self, EAE0_Entry *e, f32 *uv, u16 tw, u16 
         uv[1] = ((f32)e->t + ofs) / h - hy;
         uv[3] = hy + ((f32)e->b - ofs) / h;
     }
-}
-
-static inline void DE2C_SetRect(s32 *rect, s32 x, s32 y, s32 w, s32 h)
-{
-    rect[0] = x;
-    rect[1] = y;
-    rect[2] = w;
-    rect[3] = h;
 }
 
 static inline int DFB8_IsComp(void *data)
@@ -360,18 +350,6 @@ s32 Picture_IsUseOffset(void *arg0) {
 }
 
 #pragma cplusplus on
-static inline bool DFB8_IsCompB(void *data)
-{
-    return *(u32 *)data == 0x434F4D50;
-}
-
-static inline void DFB8_Decomp(s32 heap, void *&data)
-{
-    if (!DFB8_IsCompB(data)) {
-        data = FileData_LoadTexture(heap, (s32)data);
-    }
-}
-
 #pragma push
 #pragma use_lmw_stmw on
 #pragma ppc_iro_level 1
@@ -599,10 +577,6 @@ struct Sprite_8001E6BC {
     bool FlipX() const { return flags.flipX; }
     bool FlipY() const { return flags.flipY; }
 };
-static inline Image_8001E6BC *GetImage(const Sprite_8001E6BC *s) { return s->image; }
-static inline void Flip(f32 &p, f32 &q) { f32 t = p * -1.0f; p = q * -1.0f; q = t; }
-static inline void Flip2(f32 *p, f32 *q) { f32 t = *p * -1.0f; *p = *q * -1.0f; *q = t; }
-static inline f32 Neg(f32 v) { return v * -1.0f; }
 extern "C" Rect_8001E6BC Picture_GetLocalRect(const Sprite_8001E6BC *self) {
     Image_8001E6BC *image = self->image;
     Rect_8001E6BC out(0.0f, 0.0f, 0.0f, 0.0f);
@@ -721,12 +695,10 @@ extern "C" void *Picture_Destroy(Unk8001CA24Owner *arg0, int arg1) {
 }
 #pragma cplusplus reset
 
-extern void *gGraphics;
 extern EAE0_Tlut lbl_802366C0;
 extern u8 gMtxIdentity[0x30];
 void *memcpy(void *, const void *, u32);
 f32 Layout_GetDepthOffset(void *);
-void Gfx_SetLinearFilter(void *, s32);
 void Pane_SetScissor(void *);
 void Mtx_GetRotationOnly(void *, void *);
 s32 memcmp(void *, void *, u32);
@@ -736,11 +708,11 @@ void Mtx_MultVec(f32 *, void *, f32 *);
 /* Draws every part of the picture with its own texture, palette, UVs and colour. */
 void Picture_Draw(void *self)
 {
-    f32 proj[4][4];
-    EAE0_Mtx mtx138;
-    EAE0_Mtx mtx108;
+    GfxMtx44 savedProjection;
+    GfxMtx34 savedView;
+    GfxMtx34 savedModel;
     f32 model[3][4];
-    EAE0_View view;
+    GfxViewport viewport;
     f32 pos[4] __attribute__((aligned(16)));
     f32 uv[4] __attribute__((aligned(16)));
     f32 color[4] __attribute__((aligned(16)));
@@ -788,10 +760,10 @@ void Picture_Draw(void *self)
         }
         Gfx_SetLinearFilter(gGraphics, mode);
         Gfx_SetTextured(gGraphics, 1);
-        memcpy(proj, (u8 *)gGraphics + 0x1F8C, 0x40);
-        mtx138 = *(EAE0_Mtx *)((u8 *)gGraphics + 0x1F5C);
-        mtx108 = *(EAE0_Mtx *)((u8 *)gGraphics + 0x1FCC);
-        view = *(EAE0_View *)Gfx_GetViewport((s32)gGraphics);
+        memcpy(&savedProjection, &gGraphics->projection, 0x40);
+        savedView = gGraphics->viewMatrix;
+        savedModel = gGraphics->modelMatrix;
+        viewport = *Gfx_GetViewport(gGraphics);
         Gfx_SetVirtualScreenCamera(gGraphics);
         Pane_SetScissor(self);
         notIdentity = 0;
@@ -813,7 +785,7 @@ void Picture_Draw(void *self)
             if (M2C_FIELD(self, EAE0_Owner **, 0xDC)->flags & 1) {
                 item = (EAE0_Tlut *)M2C_FIELD(self, EAE0_List **, 0xE4)->items[0];
                 if (item) {
-                    Gfx_GetTextures((s32)gGraphics);
+                    Gfx_GetTextures(gGraphics);
                     if (EAE0_IsBusy(item) == 0) {
                         lbl_802366C0.fmt = item->fmt;
                         lbl_802366C0.b2 = item->b2;
@@ -836,10 +808,10 @@ void Picture_Draw(void *self)
                                 goto tlut_done;
                             }
                         }
-                        TexSet_Reset((void *)Gfx_GetTextures((s32)gGraphics));
+                        TexSet_Reset(Gfx_GetTextures(gGraphics));
                         changed = 1;
-                        TexSet_InvalidateAll_80053918((void *)Gfx_GetTextures((s32)gGraphics), &lbl_802366C0);
-                        TexSet_LoadPalette((void *)Gfx_GetTextures((s32)gGraphics), &lbl_802366C0, 0);
+                        TexSet_InvalidatePalette(Gfx_GetTextures(gGraphics), &lbl_802366C0);
+                        TexSet_LoadPalette(Gfx_GetTextures(gGraphics), &lbl_802366C0, 0);
                         lastHi = hi;
                         lastLo = lo;
                         lastPal = 0;
@@ -850,11 +822,11 @@ void Picture_Draw(void *self)
                 if (changed || (lastLo | lastHi | (lastPal - e->pal)) != 0) {
                     pal = (EAE0_Tlut *)M2C_FIELD(self, EAE0_List **, 0xE4)->items[e->pal];
                     if (pal) {
-                        Gfx_GetTextures((s32)gGraphics);
+                        Gfx_GetTextures(gGraphics);
                         if (EAE0_IsBusy(pal) == 0) {
-                            TexSet_Reset((void *)Gfx_GetTextures((s32)gGraphics));
+                            TexSet_Reset(Gfx_GetTextures(gGraphics));
                             changed = 1;
-                            TexSet_LoadPalette((void *)Gfx_GetTextures((s32)gGraphics), pal, 0);
+                            TexSet_LoadPalette(Gfx_GetTextures(gGraphics), pal, 0);
                             lastPal = e->pal;
                             lastHi = 0;
                             lastLo = 0;
@@ -864,7 +836,7 @@ void Picture_Draw(void *self)
             }
             tex = (EAE0_Tex *)M2C_FIELD(self, EAE0_List **, 0xE0)->items[e->tex];
             if (changed) {
-                TexSet_LoadImage((void *)Gfx_GetTextures((s32)gGraphics), tex, 0);
+                TexSet_LoadImage(Gfx_GetTextures(gGraphics), tex, 0);
                 lastTex = e->tex;
             }
             w = tex->w;
@@ -945,10 +917,10 @@ void Picture_Draw(void *self)
             }
         }
         Gfx_SetLinearFilter(gGraphics, savedMode);
-        Gfx_SetProjection(gGraphics, proj);
-        fn_80045DF8(gGraphics, &mtx138);
-        fn_80046030(gGraphics, &mtx108);
-        Gfx_SetViewport(gGraphics, &view);
+        Gfx_SetProjection(gGraphics, &savedProjection);
+        Gfx_SetViewMatrix(gGraphics, &savedView);
+        Gfx_SetModelMatrix(gGraphics, &savedModel);
+        Gfx_SetViewport(gGraphics, &viewport);
     }
 }
 

@@ -1383,10 +1383,6 @@ void SaveStep_OnTimeout(void *arg0) {
     p[0xC] = 0;
 }
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 extern void *lbl_1_data_6968[];
 void *HeaderStep_Create(void *arg0) {
     register void *result = arg0;
@@ -1491,9 +1487,6 @@ void *ReadStep_Create(void *arg0) {
     *(void **)((u8 *)result + 0xC) = ((u8 *)lbl_1_data_6A08);
     return result;
 }
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma scheduling on
 #pragma cplusplus on

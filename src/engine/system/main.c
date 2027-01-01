@@ -155,7 +155,7 @@ void DirectionalLight_Draw(u8 *arg0) {
         f32 v3[4] __attribute__((aligned(16)));
         f32 v2[4] __attribute__((aligned(16)));
         f32 v1[4] __attribute__((aligned(16)));
-        u8 *mgr;
+        GfxState *gfx;
         s32 mode = 0;
         u8 *cam;
         f32 scale;
@@ -171,11 +171,11 @@ void DirectionalLight_Draw(u8 *arg0) {
     done:;
         scale = 100000.0f;
         cam = (u8 *)gCurrentCamera;
-        mgr = (u8 *)Engine_GetGraphics();
+        gfx = Engine_GetGraphics();
         Vec_Scale(v3, arg0 + 0x40, scale);
         Vec_Subtract(v2, cam + 0x60, v3);
-        Mtx_MultVec4(v1, mgr + 0x1F5C, v2);
-        Gfx_SetLight(Engine_GetGraphics(), mode, v1, arg0 + 0x30);
+        Mtx_MultVec4(v1, &gfx->viewMatrix, v2);
+        Gfx_SetLight(Engine_GetGraphics(), mode, v1, (f32 *)(arg0 + 0x30));
     }
 }
 

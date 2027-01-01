@@ -1,6 +1,7 @@
 #pragma ipa file
 /* Functions from 0x80056D6C to 0x800580E8. */
 #include "common.h"
+#include "engine/gfx/gfx.h"
 #include "engine/types.h"
 #include "engine/math/mtx.h"
 #include "engine/math/skin.h"
@@ -69,7 +70,6 @@ struct Camera_80055928 {
 };
 
 extern "C" {
-extern u8 *gGraphics;
 }
 
 static inline s32 Full_80055928(const u8 *r) { s32 full = 1; if (*(s32 *)(r + 0x1E40) != 1 && *(s32 *)(r + 0x1E2C) != 2) full = 0; return full; }
@@ -546,14 +546,13 @@ typedef struct Skin_800579D0 {
 /* matrices of a bone and its children: world matrix times the rest matrix (bones marked as fixed keep the parent's) */
 void Skin_CalcBoneTree(Skin_800579D0 *skin, Matrix_800579D0 *src, s32 bone, Matrix_800579D0 *rest) {
     void PSMTXConcat(void *, void *, void *);
-    extern u8 *gGraphics;
     Matrix_800579D0 *m;
 
     if (skin->boneFlags == NULL || !(skin->boneFlags[bone] & 0x1000)) {
         rest = &skin->rest[bone];
     }
     m = &skin->out[bone];
-    PSMTXConcat(gGraphics + 0x1FFC, &src[bone], m);
+    PSMTXConcat(&gGraphics->modelView, &src[bone], m);
     Mtx_ConcatSelf2(m, rest);
     if (skin->links[bone].right != 0) {
         Skin_CalcBoneTree(skin, src, bone + skin->links[bone].right, rest);
@@ -566,10 +565,9 @@ void Skin_CalcBoneTree(Skin_800579D0 *skin, Matrix_800579D0 *src, s32 bone, Matr
 /* the same with one common matrix (gSkinSharedMatrix) for every bone */
 void Skin_CalcBoneTreeShared(Skin_800579D0 *skin, Matrix_800579D0 *src, s32 bone) {
     void PSMTXConcat(void *, void *, void *);
-    extern u8 *gGraphics;
     Matrix_800579D0 *m = &skin->out[bone];
 
-    PSMTXConcat(gGraphics + 0x1FFC, &src[bone], m);
+    PSMTXConcat(&gGraphics->modelView, &src[bone], m);
     Mtx_ConcatSelf2(m, gSkinSharedMatrix);
     if (skin->links[bone].right != 0) {
         Skin_CalcBoneTreeShared(skin, src, bone + skin->links[bone].right);

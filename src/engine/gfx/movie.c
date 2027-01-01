@@ -1,5 +1,6 @@
 /* Functions from 0x80050D28 to 0x80051474. */
 #include "common.h"
+#include "engine/gfx/gfx.h"
 #include "engine/types.h"
 #include "engine/scene/node.h"
 #include "unk8003E330.h"
@@ -34,7 +35,6 @@ extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 
 #pragma cplusplus reset
 
-void Gfx_WaitDrawDone(s32);
 
 
 extern u32 OSGetTick(void);
@@ -42,7 +42,6 @@ extern u32 OSGetTick(void);
 
 extern struct { u8 unk0[32]; } gMem2Heap;
 
-extern s32 gGraphics;
 
 
 #pragma cplusplus on
@@ -66,45 +65,22 @@ extern "C" void MovieView_Draw(void *arg0);
 #pragma dont_inline on
 #pragma push
 #pragma opt_propagation off
-void Gfx_SetLighting(void *arg0, s32 arg1);
 #pragma pop
 
-s32 Gfx_IsLightingOn(void *arg0);
 #pragma dont_inline reset
 
 #pragma schedule twice
 #pragma scheduling reset
 
-GfxMtx34 Mtx_Concat3(GfxCamera *, GfxCamera *);
-void GXLoadPosMtxImm(GfxMtx34 *, s32);
-void GXLoadNrmMtxImm3x3(f32 (*)[3], s32);
-
-static inline void GfxUpdateView(GfxState *__restrict p) {
-    f32 nrm[3][3];
-    p->view = Mtx_Concat3(&p->camA, &p->camB);
-    nrm[0][0] = p->view.m[0][0];
-    nrm[0][1] = p->view.m[0][1];
-    nrm[0][2] = p->view.m[0][2];
-    nrm[1][0] = p->view.m[1][0];
-    nrm[1][1] = p->view.m[1][1];
-    nrm[1][2] = p->view.m[1][2];
-    nrm[2][0] = p->view.m[2][0];
-    nrm[2][1] = p->view.m[2][1];
-    nrm[2][2] = p->view.m[2][2];
-    GXLoadPosMtxImm(&p->view, 0);
-    GXLoadNrmMtxImm3x3(nrm, 0);
-}
 
 #define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
 #define ABS_466D8(a) ((a) >= 0 ? (a) : -(a))
 
 #pragma use_lmw_stmw on
-void Gfx_InitDisplayCopy(void *arg0);
 
 #pragma use_lmw_stmw reset
 
-void Gfx_WaitDrawDone(s32 arg0);
 
 u32 Color_GetBytes(void *);
 
@@ -122,7 +98,6 @@ u32 Color_GetBytes(void *);
 #pragma ppc_iro_level 1
 #pragma fp_contract off
 
-void Gfx_ResetState(void *);
 #pragma pop
 
 #pragma push
@@ -255,13 +230,6 @@ extern "C" void (PtmfHolder::*lbl_8015608C)(s32);
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156098)(s32);
 extern "C" void (PtmfHolder::*lbl_801560A4)(s32);
-static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback)(s32)) {
-    (arg0->*arg0->pmf1A0)(2);
-    arg0->pmf1A0 = callback;
-    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    (arg0->*arg0->pmf1A0)(1);
-}
 #pragma cplusplus reset
 
 void Movie_Create(void *arg0) {
@@ -280,7 +248,6 @@ void Movie_Create(void *arg0) {
 void *Movie_Destroy(void *arg0, s32 arg1) {
     void THPPlayer_Close();
     void THPPlayer_Quit();
-    void Gfx_InitDisplayCopy();
     M2C_UNK GXFlush();
     M2C_UNK GXSetTevKColor(s32, u8 *);
     u32 Color_GetBytes(void *);
@@ -337,7 +304,7 @@ void *Movie_Destroy(void *arg0, s32 arg1) {
         col2[3] = packed;
         GXSetTevKColor(2, col2);
         GXFlush();
-        Gfx_ResetState((GfxState *)gGraphics);
+        Gfx_ResetState(gGraphics);
         }
         gMovie = 0;
         if (arg1 > 0) {
@@ -369,7 +336,6 @@ BOOL Movie_InitPlayer(void *arg0) {
 void Movie_Release(void *arg0) {
     void THPPlayer_Close();
     void THPPlayer_Quit();
-    void Gfx_InitDisplayCopy();
     M2C_UNK GXFlush();
     M2C_UNK GXSetTevKColor(s32, u8 *);
     u32 Color_GetBytes(void *);
@@ -423,7 +389,7 @@ void Movie_Release(void *arg0) {
         col2[3] = packed;
         GXSetTevKColor(2, col2);
         GXFlush();
-        Gfx_ResetState((GfxState *)gGraphics);
+        Gfx_ResetState(gGraphics);
     }
 }
 #pragma dont_inline reset
@@ -485,18 +451,18 @@ void MovieView_SetMovie(void *arg0, void *arg1_) {
 #pragma dont_inline on
 void MovieView_Draw(void *arg0) {
     s32 saved;
-    s32 base;
+    GfxState *gfx;
     void *obj = M2C_FIELD(arg0, void **, 0x40);
 
     if (obj != NULL && THPPlayer_GetState() == 2) {
         RenderState_Use(0);
-        base = (s32)Engine_GetGraphics();
-        saved = Gfx_IsLightingOn((void *)gGraphics);
-        THPPlayer_DrawCurrentFrame((void *)(base + 0x1E2C), M2C_FIELD(obj, s32 *, 0x24), M2C_FIELD(obj, s32 *, 0x28),
+        gfx = Engine_GetGraphics();
+        saved = Gfx_IsLightingOn(gGraphics);
+        THPPlayer_DrawCurrentFrame(&gfx->renderMode, M2C_FIELD(obj, s32 *, 0x24), M2C_FIELD(obj, s32 *, 0x28),
                     M2C_FIELD(obj, s32 *, 0x8), M2C_FIELD(obj, s32 *, 0xC));
-        Gfx_SetLighting((void *)gGraphics, 0);
+        Gfx_SetLighting(gGraphics, 0);
         THPPlayer_EndDraw();
-        Gfx_SetLighting((void *)gGraphics, saved);
+        Gfx_SetLighting(gGraphics, saved);
     }
 }
 typedef struct Movie_80051240 { s32 unk0; void *buffer; u8 pad8[0x20 - 8]; u32 count; s32 frame; u32 top; u32 state; } Movie_80051240;
@@ -573,11 +539,11 @@ s32 Movie_UpdateLoad(void *arg0, void *arg1) {
         break;
     case 8: {
         u32 offset;
-        u8 *video = (u8 *)Engine_GetGraphics();
+        GfxState *gfx = Engine_GetGraphics();
         THPPlayer_GetVideoInfo((u8 *)p + 8);
         THPPlayer_GetAudioInfo((u8 *)p + 0x14);
         p->frame = 0;
-        p->top = (u32)(*(u16 *)((u8 *)video + 0x1E32) - *(s32 *)((u8 *)p + 0xC)) >> 1;
+        p->top = (u32)(gfx->renderMode.efbHeight - *(s32 *)((u8 *)p + 0xC)) >> 1;
         p->buffer = (void *)Heap_Alloc(&gMem2Heap, THPPlayer_CalcNeedMemory(), 32);
         if (p->buffer == 0) {
             return 1;

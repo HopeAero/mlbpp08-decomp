@@ -490,10 +490,6 @@ void SeasonHelpRowIter_Copy(void *arg0, void *arg1) {
 }
 #pragma scheduling reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 void *SeasonHelpTopicList_Free(void *, int);
 extern void *lbl_1_data_15EEF4[];
 int SeasonHelpTopicList_Clear(void *);

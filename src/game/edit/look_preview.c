@@ -886,9 +886,9 @@ void Camera_SetTarget(void *, f32 *);
 /* Turns the camera round the player, brings it to the part being chosen and moves his form on. */
 extern "C" void LookPreview_UpdateView(u8 *self) {
     s32 w;
-    w = *(s32 *)((u8 *)Engine_GetGraphics() + 0x1ECC);
+    w = Engine_GetGraphics()->width;
     f32 sx = (f32)Layout_GetWidth() / (f32)w;
-    w = *(s32 *)((u8 *)Engine_GetGraphics() + 0x1ED0);
+    w = Engine_GetGraphics()->height;
     f32 sy = (f32)Layout_GetHeight() / (f32)w;
     f32 x = (f32)*(s16 *)(self + 0x6BB8) + Pane_GetWorldX(*(void **)(self + 0x6BB4));
     f32 y = (f32)*(s16 *)(self + 0x6BBA) + Pane_GetWorldY(*(void **)(self + 0x6BB4));

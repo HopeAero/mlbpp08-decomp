@@ -63,6 +63,7 @@ engine/model/texture_source.c
 engine/model/texture_source_init.c
 engine/model/texture_table.c
 engine/model/texture_table_init.c
+engine/model/toon_shader.c
 engine/movie/thp_player.c
 engine/scene/node.c
 engine/scene/node3d_2.c
@@ -94,7 +95,6 @@ engine/system/task.c
 engine/system/task_5.c
 engine/system/task_init.c
 engine/system/tex_set.c
-engine/unsorted/text_8000E198.c
 engine/unsorted/text_8000EA7C.c
 engine/unsorted/text_80010C5C.c
 engine/unsorted/text_8001A730.c

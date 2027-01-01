@@ -887,19 +887,19 @@ static inline void FreeBuffer_80043AA4(Request_80043AA4 *n) {
 void FileLoader_Release(s32 arg0, s32 arg1) {
     s32 DVDClose(void *);
     void FileLoader_FreeCancelled(void *);
-    void TexSet_InvalidateBuffer(s32, void *, u32);
+    void TexSet_InvalidateBuffer(void *, void *, u32);
     Loader_80043AA4 *p = (Loader_80043AA4 *)arg0;
     u32 id = arg1;
     Request_80043AA4 *n;
 
-    fn_800477A8();
+    Gfx_WaitRetraceIfBusy();
     n = Find_80043AA4(p, id);
     if (n != 0) {
         if (n->refs > 1) {
             n->refs--;
         } else {
             n->refs = 0;
-            TexSet_InvalidateBuffer(Gfx_GetTextures((s32)Engine_GetGraphics()), n->buffer, n->bufferSize);
+            TexSet_InvalidateBuffer(Gfx_GetTextures(Engine_GetGraphics()), n->buffer, n->bufferSize);
             if (p->queued == n) {
                 Unlink_80043AA4(p, n);
                 Cancel_80043AA4(p, n);
@@ -1024,25 +1024,6 @@ void Gfx_OnBreakPoint(void) {
 #pragma schedule twice
 #pragma scheduling reset
 
-GfxMtx34 Mtx_Concat3(GfxCamera *, GfxCamera *);
-void GXLoadPosMtxImm(GfxMtx34 *, s32);
-void GXLoadNrmMtxImm3x3(f32 (*)[3], s32);
-
-static inline void GfxUpdateView(GfxState *__restrict p) {
-    f32 nrm[3][3];
-    p->view = Mtx_Concat3(&p->camA, &p->camB);
-    nrm[0][0] = p->view.m[0][0];
-    nrm[0][1] = p->view.m[0][1];
-    nrm[0][2] = p->view.m[0][2];
-    nrm[1][0] = p->view.m[1][0];
-    nrm[1][1] = p->view.m[1][1];
-    nrm[1][2] = p->view.m[1][2];
-    nrm[2][0] = p->view.m[2][0];
-    nrm[2][1] = p->view.m[2][1];
-    nrm[2][2] = p->view.m[2][2];
-    GXLoadPosMtxImm(&p->view, 0);
-    GXLoadNrmMtxImm3x3(nrm, 0);
-}
 
 #define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
@@ -1197,13 +1178,6 @@ extern "C" void (PtmfHolder::*lbl_8015608C)(s32);
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156098)(s32);
 extern "C" void (PtmfHolder::*lbl_801560A4)(s32);
-static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback)(s32)) {
-    (arg0->*arg0->pmf1A0)(2);
-    arg0->pmf1A0 = callback;
-    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    (arg0->*arg0->pmf1A0)(1);
-}
 #pragma cplusplus reset
 
 #pragma scheduling on

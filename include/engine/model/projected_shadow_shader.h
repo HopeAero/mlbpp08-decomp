@@ -9,7 +9,7 @@ extern "C" {
 #endif
 
 void *ProjectedShadowShader_Create(void);
-s32 fn_8000E184(void);
+s32 ModelRender_GetPassCount(void);
 
 #ifdef __cplusplus
 }

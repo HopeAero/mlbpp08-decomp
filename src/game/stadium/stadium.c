@@ -1995,7 +1995,7 @@ extern "C" void Stadium_Build(void *self) {
         PARK(s32, 0x6A8) = data[park].second;
         PARK(f32, 0x2A8) = data[park].behindHomeLimit;
     }
-    fn_80044A08(Engine_GetGraphics(), 0);
+    Gfx_SetFrameMode(Engine_GetGraphics(), 0);
     PlayCamera_LoadPaths(arg0 + 0x40, 0x12);
     loadShades_6E9640(arg0);
     loadDepths_6E9640(arg0);

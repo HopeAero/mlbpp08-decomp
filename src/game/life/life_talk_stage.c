@@ -2539,10 +2539,6 @@ s32 LifeOffer_KeepSigned(s32 arg0) {
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 #pragma cplusplus reset
 
 #pragma cplusplus on

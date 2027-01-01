@@ -23,9 +23,6 @@ void KssStream_UpdateAll(void);
 #ifdef __cplusplus
 }
 #endif
-struct VoiceBankDesc;
-extern char gSoundDir[];
-extern char *strcpy(char *, const char *);
 extern void *memset(void *, int, u32);
 
 /* Voice bank pieces: start pointer and byte size. */
@@ -37,30 +34,6 @@ extern s32 gSoundPaused, gSoundTempoBoost, gSoundTempoStep;
 extern s32 lbl_8031ACB8, gSoundPhraseLevel, gSoundPhraseLevelStep;
 extern u16 lbl_80154FD4[258];
 
-static inline s32 Abs8002FFF8(s32 value) {
-    return value < 0 ? -value : value;
-}
-
-extern void* gPhraseStreams[4];
-static inline s32 fn_800352B4_value(u32 index) {
-    void* object;
-    void** slots = gPhraseStreams;
-    s32 value;
-    if (index > 3) return 0;
-    object = slots[index];
-    if (object == NULL) return 0;
-    value = M2C_FIELD(object, s32*, 0x878);
-    if (value != 0) return value;
-    if (M2C_FIELD(object, s32*, 0x808) == 0) return 0;
-    return M2C_FIELD(object, s32*, 0x810);
-}
-static inline void fn_80034DFC_set(u32 index, s32 value) {
-    void* object;
-    if (index > 3) return;
-    object = gPhraseStreams[index];
-    if (object == NULL) return;
-    M2C_FIELD(object, s32*, 0x86C) = value;
-}
 /* Sound parameters given with a phrase and handed on to the channel callbacks. */
 /* Index entry of a phrase: low 16 bits of its sector, sample rate, bytes of data (24 bits) and volume (8 bits). */
 typedef struct KssIndexEntry { u16 sector; u16 freq; u32 sizeRate; } KssIndexEntry;
@@ -219,17 +192,6 @@ static inline void KssStream_DropQueued(KssStream *s) {
     }
 }
 
-static inline s32 fn_800352B4_busy(s32 id) {
-    u32 i;
-    void* object;
-    void** slots = gPhraseStreams;
-    for (i = 0; i < 4; i++, slots++) {
-        object = *slots;
-        if (object != NULL && M2C_FIELD(object, s32*, 0x808) != 0 && id == M2C_FIELD(object, s32*, 0x810) && M2C_FIELD(object, s32*, 0x8A4) != 0 && M2C_FIELD(object, s32*, 0x8A8) < 0) return 1;
-    }
-    return 0;
-}
-
 extern u8 lbl_80236930[];
 
 #pragma dont_inline on
@@ -239,14 +201,6 @@ extern u8 lbl_80236930[];
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern u8 gSoundEnvelopes[];
-static inline s32 fn_8002C7CC_get(s32 i) {
-    if (i < 0x37) {
-        return gSoundEnvelopes[i << 5];
-    }
-    return -1;
-}
 
 #pragma dont_inline on
 
@@ -263,37 +217,9 @@ static inline s32 fn_8002C7CC_get(s32 i) {
 #pragma optimization_level 2
 
 #pragma optimization_level reset
-static inline u32 getVoiceAddr(s32 idx) {
-    u8 *rec;
-    u16 v;
-    u32 val;
-
-    if (idx >= 0x37) {
-        return 0;
-    }
-    rec = lbl_80236930 + idx * 0x254;
-    v = *(u16 *)(rec + 0x10);
-    val = v;
-    if ((s32)v >= 0x80) {
-        val = v - 0x80;
-    }
-    if (v >= 0x80U) {
-        val += *(u16 *)(rec + 0x20) << 16;
-    }
-    return val;
-}
-
 #pragma dont_inline on
 
-
-
-
-
-
-
 M2C_UNK SoundChannel_SetPitch(s32 arg0, u32 arg1);
-
-
 
 #pragma dont_inline on
 
@@ -330,7 +256,6 @@ extern s32 lbl_8031ACA8;
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 #pragma peephole on
 
@@ -341,7 +266,6 @@ extern s32 lbl_8031ACA8;
 #pragma use_lmw_stmw reset
 
 #pragma inline_depth(smart)
-
 
 #pragma dont_inline on
 
@@ -374,9 +298,6 @@ extern s32 lbl_8031ACA8;
 
 #pragma dont_inline reset
 
-extern char gSoundDir[0xC0];
-extern char gSoundDirAlt[0xC0];
-extern s32 lbl_8029BFA0[4][0x20];
 extern u8 lbl_8029C2D8[0x200];
 
 #pragma dont_inline on
@@ -385,39 +306,16 @@ extern u8 lbl_8029C2D8[0x200];
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-extern char gSoundDir[];
-extern char gSoundDirAlt[];
-extern char *strcpy(char *, const char *);
-extern u32 strlen(const char *);
-
-extern char gSoundDir[];
-extern char gSoundDirAlt[];
 #pragma auto_inline off
 
 #pragma auto_inline reset
 
 /* Voice bank descriptor: docs ingenieria-inversa.md, stride 0x14. */
 
-extern char gSoundDir[0xC0];
-extern char gSoundDirAlt[0xC0];
 extern struct VoiceSlot {
     void *ptr;
     s32 count;
 } lbl_8029BF80[4];
-
-static inline void VoicePath(char *buf, char *name, s32 alt) {
-    s32 len;
-    if (name == NULL) {
-        return;
-    }
-    if (alt == 0) {
-        strcpy(buf, gSoundDir);
-    } else {
-        strcpy(buf, gSoundDirAlt);
-    }
-    len = strlen(buf);
-    strcpy(buf + len, name);
-}
 
 #pragma auto_inline off
 
@@ -428,34 +326,15 @@ static inline void VoicePath(char *buf, char *name, s32 alt) {
 
 #pragma pop
 
-
 #pragma auto_inline off
 
 #pragma auto_inline reset
-
-
-static inline s32 VoiceBankOffset(VoiceBankDesc *table, s32 i) {
-    return table != NULL ? table[i].offset : 0;
-}
 
 /* Voice work area at gSoundDir: two base directories, then bank slots and tables. */
 
-static inline void VoiceWorkPath(VoiceWork *w, char *buf, char *name, s32 alt) {
-    if (name == NULL) {
-        return;
-    }
-    if (alt == 0) {
-        strcpy(buf, w->dir0);
-    } else {
-        strcpy(buf, w->dir1);
-    }
-    strcpy(buf + strlen(buf), name);
-}
-
 #pragma auto_inline off
 
 #pragma auto_inline reset
-
 
 #pragma auto_inline off
 
@@ -542,168 +421,9 @@ typedef struct PhraseStream {
     u32 magic2;
 } PhraseStream;
 
-static inline s32 PhraseCategory(s32 id) {
-    if (id == 0) return 0;
-    if ((u32)(id - 0x3c00) <= 0x1d5U) return 0;
-    if ((u32)(id - 0x3c00) <= 0x3ffU) return 1;
-    if ((u32)(id - 0x3c00) <= 0x3ffU) return 2;
-    return 0;
-}
-
-static inline s32 PhraseLocal(s32 id) {
-    s32 base = id;
-    if ((u32)(id - 0x3c00) <= 0x1d5U) base = 0x3c00;
-    if ((u32)(id - 0x3c00) <= 0x3ffU) base = 0x3c00;
-    if ((u32)(id - 0x3c00) <= 0x3ffU) base = 0x3c00;
-    return id - base;
-}
-
-static inline s32 PhrasePos(s32 id) {
-    u16 *ptr;
-    s32 loc;
-    s32 c2;
-    s32 *tbl;
-    s32 i;
-    c2 = PhraseCategory(id);
-    loc = PhraseLocal(id);
-    ptr = lbl_8029BF80[c2].ptr;
-    if (ptr == NULL) {
-        return 0;
-    } else {
-        tbl = lbl_8029BFA0[c2];
-        for (i = 0; i < 0x20; i++) {
-            if ((tbl[i + 1] & 0xFFFFFF) > loc) {
-                break;
-            }
-        }
-        return ptr[loc] + (i << 16);
-    }
-}
-
-static inline void PhraseSplit(s32 id, s32 *cat, s32 *local) {
-    *cat = PhraseCategory(id);
-    *local = PhraseLocal(id);
-}
-
-static inline void PhraseSplitR(s32 id, s32 *local, s32 *cat) {
-    *local = PhraseLocal(id);
-    *cat = PhraseCategory(id);
-}
-
 extern s32 gSoundPaused;
-M2C_UNK fn_80026A20(s32, s32 *);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
 
-/* Which bank a phrase belongs to. */
-static inline void Phrase_GetCategory(s32 id, s32 *cat) {
-    if (id == 0) {
-        *cat = 0;
-    } else if ((u32)(id - 0x3c00) <= 0x1d5U) {
-        *cat = 0;
-    } else if ((u32)(id - 0x3c00) <= 0x3ffU) {
-        *cat = 1;
-    } else {
-        *cat = (u32)(id - 0x3c00) <= 0x3ffU ? 2 : 0;
-    }
-}
-
-/* Asks for `size` bytes of the phrase into the next buffer; 0 if there is no buffer or the request was refused. */
-static inline s32 PhraseStream_ReadBlock(PhraseStream *s, s32 size, s32 chunk) {
-    char path[0xC0];
-    s32 slot;
-    s32 entry;
-    s32 base;
-    s32 cat;
-    if (s->dst[0] == NULL) return 0;
-    slot = s->f8d8 & 3;
-    entry = SoundFile_GetStreamEntry(PhraseCategory(s->phrase));
-    Phrase_GetCategory(s->phrase, &cat);
-    base = SoundFile_GetDir();
-    SoundFile_MakePath(path, SoundFile_GetStreamName(cat), base);
-    return DiscQueue_StartRead(DiscQueue_Get(), s->hRight, s->f8e0, size, s->dst[slot], path, chunk, entry, 0, 0) != 0;
-}
-
-/* The same for what is left of the buffer after `offset`, once a looped phrase has started again. */
-static inline s32 PhraseStream_ReadRest(PhraseStream *s, s32 offset, s32 size) {
-    char path[0xC0];
-    s32 slot;
-    s32 entry;
-    s32 base;
-    s32 cat;
-    if (s->dst[0] == NULL) return 0;
-    slot = s->f8d8 & 3;
-    entry = SoundFile_GetStreamEntry(PhraseCategory(s->phrase));
-    Phrase_GetCategory(s->phrase, &cat);
-    base = SoundFile_GetDir();
-    SoundFile_MakePath(path, SoundFile_GetStreamName(cat), base);
-    return DiscQueue_StartRead(DiscQueue_Get(), s->hLeft, s->f8e0, size, (void *)(offset + (s32)s->dst[slot]), path, size, entry, 0, 0) != 0;
-}
-
-/* Ratio of the voices for a pitch, once the phrase and the pause have had their say. */
-static inline void PhraseStream_GetPitchRatio(PhraseStream *s, s32 freq, u32 *ratio) {
-    s32 pitch = freq;
-    if (gSoundPaused != 0) pitch = 0;
-    fn_80026A20(s->phrase, &pitch);
-    *ratio = (pitch << 12) / 2000;
-    if (s->f830 != 0) *ratio = 0;
-}
-
-/* Sets the pitch of both voices (0 = stopped). */
-static inline void PhraseStream_SetPitch(PhraseStream *s, s32 freq) {
-    s32 pitch = freq;
-    u32 ratio;
-    if (gSoundPaused != 0) pitch = 0;
-    fn_80026A20(s->phrase, &pitch);
-    ratio = (pitch << 12) / 2000;
-    if (s->f830 != 0) ratio = 0;
-    s->ratio = ratio;
-    SoundChannel_SetPitch(s->voiceL, ratio);
-    SoundChannel_SetPitch(s->voiceR, ratio);
-}
-
-/* One step of the fade; 3 when the stream has gone silent. */
-static inline s32 PhraseStream_StepFade(PhraseStream *s) {
-    s32 fade;
-    if (s->fade == 0) return 0;
-    s->fade = fade = s->fade + s->fadeStep;
-    if (fade >= 0x10000) {
-        s->fade = 0;
-        s->fadeStep = 0;
-        return 0;
-    }
-    if (fade <= 0) {
-        s->fade = 0;
-        s->fadeStep = 0;
-        return 3;
-    }
-    return 0;
-}
-
-static inline s32 PhraseStream_FadedVolume(PhraseStream *s) {
-    s32 step;
-    s32 next;
-    if (s->fade == 0) return s->volume;
-    if (s->fade >= 0x10000) return s->volume;
-    if (s->fade <= 0) return 0;
-    step = s->fade >> 8;
-    next = step + 1;
-    return (s->volume * Sound_CalcLerp(lbl_80154FD4[step], lbl_80154FD4[next], s->fade)) >> 16;
-}
-
-/* Bytes of the phrase still to be heard, `ahead` = place of the voice in its buffer. */
-static inline s32 PhraseStream_BytesLeft(PhraseStream *s, s32 ahead) {
-    s32 played = (s->f8f4 - 1) * 0x800;
-    played += ahead;
-    return s->f8cc - played * 2;
-}
-
-/* Blocks to keep loaded. */
-static inline s32 PhraseStream_BlockCount(PhraseStream *s) {
-    s32 count = s->f8b0;
-    if (s->f8b8 > 0x10000) count--;
-    return count;
-}
-
 #pragma push
 #pragma use_lmw_stmw on
 
@@ -714,7 +434,6 @@ static inline s32 PhraseStream_BlockCount(PhraseStream *s) {
 
 #pragma pop
 
-M2C_UNK fn_80026A20(s32, s32 *);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
 
 #pragma push

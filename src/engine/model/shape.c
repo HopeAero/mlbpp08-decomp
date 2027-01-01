@@ -1,5 +1,6 @@
 /* Functions from 0x80055620 to 0x8005B210, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/gfx/gfx.h"
 #include "engine/types.h"
 #include "engine/system/engine.h"
 #include "engine/math/buttons.h"
@@ -128,7 +129,6 @@ struct Camera_80055928 {
 };
 
 extern "C" {
-extern u8 *gGraphics;
 }
 
 static inline s32 Full_80055928(const u8 *r) { s32 full = 1; if (*(s32 *)(r + 0x1E40) != 1 && *(s32 *)(r + 0x1E2C) != 2) full = 0; return full; }
@@ -947,7 +947,6 @@ static inline s32 setup80059558(Image_80059558 **table) {
 
 s32 DiscCheck_CreateThread(s32 handle) {
     void *thread = (void *)handle;
-    s32 Gfx_GetFrameBuffer(void *);
     void DiscCheck_RunThread(void);
     s32 OSCreateThread(void *, void (*)(void), void *, void *, u32, s32, s32);
     void OSResumeThread(void *);
@@ -958,7 +957,7 @@ s32 DiscCheck_CreateThread(s32 handle) {
     extern u8 lbl_8031AED0;
 
     lbl_8031AEC8 = 1;
-    lbl_802B5770.gfx = Gfx_GetFrameBuffer(Engine_GetGraphics());
+    lbl_802B5770.gfx = (s32)Gfx_GetFrameBuffer(Engine_GetGraphics());
     lbl_802B5770.unk4 = 0;
     lbl_802B5770.unk8 = 0;
     lbl_802B5770.unkC = 0;
@@ -1017,7 +1016,7 @@ loop:
         ++lbl_8031AEDC;
         VIWaitForRetrace();
         ++lbl_8031AECC;
-        value = lbl_8031AED4 - step / M2C_FIELD(Engine_GetGraphics(), f32 *, 0x2050);
+        value = lbl_8031AED4 - step / Engine_GetGraphics()->frameRate;
         lbl_8031AED4 = value;
         if (!(lbl_8031AED4 < minimum)) goto loop;
         lbl_8031AED4 = minimum;

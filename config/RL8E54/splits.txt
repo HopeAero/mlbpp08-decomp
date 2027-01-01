@@ -63,7 +63,7 @@ engine/model/projected_shadow_shader_init.c:
 	.text       start:0x8000E18C end:0x8000E198
 	.ctors      start:0x80129E08 end:0x80129E0C
 
-engine/unsorted/text_8000E198.c:
+engine/model/toon_shader.c:
 	.text       start:0x8000E198 end:0x8000EA7C
 	.data       start:0x801462A0 end:0x80146308
 	.sdata      start:0x8031A060 end:0x8031A078
