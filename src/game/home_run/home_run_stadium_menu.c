@@ -1,4 +1,4 @@
-/* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
+/* Functions from 0x00339530 to 0x003397A4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/field/field_play.h"
@@ -7,7 +7,6 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
-#include "game/match/injury_scene.h"
 #include "engine/file/file_data.h"
 #include "game/arrange/home_stadium_menu.h"
 #include "game/edit/looks_editor.h"
@@ -18,8 +17,6 @@
 #include "game/menu/display_style_menu.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
-extern void *gInjuryScene[];
-extern s32 lbl_1_bss_13428[];
 extern void *memset(void *, int, u32);
 
 extern FieldPlay *gField;
@@ -109,7 +106,7 @@ void *HomeRunStadiumMenu_GetChosen(void *arg0) {
     return (u8 *)arg0 + 0x5250 + ListCursor_GetIndex((u8 *)arg0 + 0x5538) * 4;
 }
 
-extern void* gHomeRunMode[];
+void *gHomeRunMode[2];
 extern u8 gMem1Heap[];
 extern void *memset(void *, int, u32);
 s32 HomeRunMode_AllocateMemory(void) {
@@ -127,65 +124,6 @@ void HomeRunMode_FreeMemory(void) {
     if (gHomeRunMode[0] != 0) {
         Memory_Free(gHomeRunMode[0]);
         gHomeRunMode[0] = 0;
-    }
-}
-
-extern s32 gGameData;
-extern void PlayerTable_SetMainTable(void *, s32, s32);
-extern void Roster_SetTeamTable(void *, s32, s32, s32);
-extern void Roster_SetFreeAgentTable(void *, s32);
-#pragma cplusplus on
-extern "C" void GameData_ConnectTables(void) {
-    s32 (&slots)[8] = (s32 (&)[8])lbl_1_bss_13428;
-    slots[0] = gGameData + FileData_GetOffset(FILE_game_data, 0x40000020);
-    slots[2] = gGameData + FileData_GetOffset(FILE_game_data, 0x40037DE0);
-    slots[3] = gGameData + FileData_GetOffset(FILE_game_data, 0x400416A0);
-    slots[5] = gGameData + FileData_GetOffset(FILE_game_data, 0x40041060);
-    slots[6] = gGameData + FileData_GetOffset(FILE_game_data, 0x40040760);
-    PlayerTable_SetMainTable((void *)slots[0], 0xB0, 0);
-    PlayerTable_SetRecordsFrom5001((u32)((void *)slots[1]));
-    PlayerTable_SetRecordsFrom5321((u32)((void *)slots[2]));
-    Roster_SetTeamTable((void *)slots[3], 8, 0x28, 0);
-    Roster_SetArrangeTable((void *)slots[4]);
-    Roster_SetFreeAgentTable((void *)slots[5], 0xC8);
-    Lineup_SetTeamTable((void *)slots[6], 0x48, 0);
-    Lineup_SetArrangeTable((void *)slots[7]);
-}
-#pragma cplusplus reset
-#pragma dont_inline on
-void GameData_DisconnectTables(void) {
-    s32 *p = lbl_1_bss_13428;
-    s32 z = 0;
-    PlayerTable_ClearTables();
-    Roster_ClearTables();
-    Lineup_ClearTables();
-    *p++ = z; *p++ = z; *p++ = z; *p++ = z;
-    *p++ = z; *p++ = z; *p++ = z; *p++ = z;
-}
-#pragma dont_inline reset
-void *InjuryScene_Open(void *arg0, void *arg1) {
-    void *p;
-    if (gInjuryScene[0] != 0) {
-        return gInjuryScene[0];
-    }
-    p = Memory_New(0x1BB0);
-    if (p != 0) {
-        p = InjuryScene_Create(p, arg1);
-    }
-    if (p != 0) {
-        p = Task_Start(p, arg0, -1);
-    }
-    gInjuryScene[0] = p;
-    return p;
-}
-
-void InjuryScene_Close(void) {
-    extern void* gInjuryScene[];
-    if (gInjuryScene[0] != 0) {
-        if (gInjuryScene[0] != 0) {
-            Task_Kill(gInjuryScene[0]);
-            gInjuryScene[0] = 0;
-        }
     }
 }
 

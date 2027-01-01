@@ -1,4 +1,4 @@
-/* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
+/* Functions from 0x003D6688 to 0x003DC5C8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
@@ -50,73 +50,9 @@ static f32 s_safePace[5] = { 8.9f, 8.8f, 8.55f, 8.42f, 8.3f };
 static f32 s_closePace[5] = { 8.1f, 8.0f, 7.6f, 7.4f, 7.2f };
 static f32 s_reboundPace[5] = { 10.1f, 10.1f, 9.12f, 9.86f, 9.6f };
 static f32 s_infieldPace[5] = { 9.5f, 8.8f, 8.2f, 7.85f, 7.5f };
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
-extern void Window_AddPicture(void *, s32, u32, s32, u32);
-static inline void fn_398330_inl_a(void *o, T398330_A *p) {
-    StretchBar_LoadPictures(o, FILE_league_com, p->a, p->b, p->c);
-}
-static inline void fn_398330_inl_b(void *o, u32 x, T398330_B *p) {
-    Window_AddPicture(o, FILE_league_com, x, FILE_league_main, p->b);
-}
-static inline void fn_3FF27C_append(LList3FF27C *list, LNode3FF27C *n) {
-    n->prev = list->tail;
-    n->next = (LNode3FF27C *)&list->first;
-    list->tail->next = n;
-    list->tail = n;
-}
-struct Ent3FF138;
-static inline struct Ent3FF138 *Find3FF138(struct Obj3FF138 *self, int id) {
-    struct Node3FF138 *n = self->head.next;
-    if (&self->head == n) n = 0;
-    while (1) {
-        struct Ent3FF138 *e;
-        if (n != 0) e = n->data; else e = 0;
-        if (id == e->id) return e;
-        if (n != 0) {
-            n = n->next;
-            if (n == &self->head) n = 0;
-        }
-        if (n == 0) return 0;
-    }
-}
+
 /* The block at +4 of S3AEEF4, copied member by member. */
-#pragma cplusplus on
-static inline char *Find3FEF30(Sel3FEF30 *self, int id) {
-    Node3FEF30 *end = (Node3FEF30 *)((char *)self + 4);
-    Node3FEF30 *n = self->head;
-    if (end == n) {
-        n = 0;
-    }
-    while (n != 0) {
-        char *o = n ? n->obj : 0;
-        if (id == *(int *)(o + 0xE8)) return o;
-        if (n != 0) {
-            n = n->next;
-            if (n == end) n = 0;
-        }
-    }
-    return 0;
-}
-static inline LNode3FF2A8 *PopFront3FF2A8(u8 *list) {
-    LNode3FF2A8 *node = *(LNode3FF2A8 **)(list + 4);
-    if ((u8 *)node == list + 4) {
-        node = 0;
-    }
-    if (node != 0) {
-        node->prev->next = node->next;
-        node->next->prev = node->prev;
-        node->prev = 0;
-        node->next = 0;
-    }
-    return node;
-}
-#pragma cplusplus reset
-static inline BOOL InRange1B1C(s32 v) {
-    if (v >= 0x1B && v <= 0x1C) {
-        return 1;
-    }
-    return 0;
-}
+
 extern u8 *gAtBat;
 extern u8 *gField;
 extern float lbl_1_rodata_28958;
@@ -133,17 +69,10 @@ extern void (*lbl_1_data_131A20[2])(void);
 extern int lbl_1_bss_1E138;
 extern void *gInjuryScene;
 
-extern f32 lbl_1_rodata_28DD8[];
-extern const f32 lbl_1_rodata_28DDC[];
-static inline u8 conv_28DD8(u32 x) {
-    return ((s32)((lbl_1_rodata_28DD8[0] + (f32)x) / lbl_1_rodata_28DDC[0])) & 7;
-}
 extern u8 *gField;
 extern u8 *gCurrentFielder;
 extern u8 *gMatch;
 extern u8 *gCurrentRunner;
-extern s32 PlayScene_IsRunnerMotionDone(void *, s32);
-u8 Anim_MirrorDir(u8);
 extern f32 gBasePositions[][2];
 extern void Bases_ScoreRunner(u8);
 extern void Ball_StartPlay(s32);
@@ -152,130 +81,23 @@ extern void fn_1_23483C();
 /* Index of the first of the four records whose counter has run out, or -1. */
 #pragma push
 #pragma dont_inline off
-static inline s32 FindSpentRecord_3EB9E4(void) {
-    s32 i;
-    if (*(s32 *)(gField + 0x11C) != 0) {
-        return -1;
-    }
-    for (i = 0; i < 3; i++) {
-        if (*(s8 *)(gField + 0x225E + i * 0xAC) <= 0) {
-            return i;
-        }
-    }
-    return ((FieldPlay *)gField)->runner[3].from <= 0 ? 3 : -1;
-}
+
 #pragma pop
 
-#pragma cplusplus on
-static inline void fn_38BB_v10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)p)->vf10(a, b, c); }
-static inline void fn_38BB_v18(void *p, void *a) { ((Obj38BB *)p)->vf18(a); }
-static inline void fn_38BB_v1C(void *p) { ((Obj38BB *)p)->vf1C(); }
-static inline s32 fn_38BB_v2C(void *p) { return ((Obj38BB *)p)->vf2C(); }
-static inline void fn_38BB_s10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)((char *)p + 0x3340))->vf10(a, b, c); }
-static inline void fn_38BB_s18(void *p, void *a) { ((Obj38BB *)((char *)p + 0x3340))->vf18(a); }
-static inline void fn_38BB_s1C(void *p) { ((Obj38BB *)((char *)p + 0x3340))->vf1C(); }
-static inline s32 fn_38BB_s2C(void *p) { return ((Obj38BB *)((char *)p + 0x3340))->vf2C(); }
-static inline void fn_38BA_v10(void *p, s32 a) { ((Obj38BA *)p)->vf10(a); }
-#pragma cplusplus reset
-#pragma cplusplus on
-static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
-#pragma cplusplus reset
-extern u8 gMem1Heap[];
-extern void Play_ClearMemory(void);
 extern s32 Play_TrySkipHomeRun(void);
 extern void Hud_StartRunsCard(void);
 extern void Announcer_CallRunsCard(void *);
 extern void *Ballpark_GetStadium(void);
 extern void Play_UpdateCallText(void);
-#pragma cplusplus on
-typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
-#pragma cplusplus reset
-extern Unk3B50Tbl lbl_1_data_12D5D0;
 
-static inline u32 read12BE48(u8 *table, s32 offset) {
-    return *(u32 *)(table + offset);
-}
-extern void *memset(void *, int, u32);
 extern u8 *gGameState;
-extern __declspec(section ".data") u32 gSavedTeams;
-extern __declspec(section ".data") u32 gSavedTeamSize[2];
 
-extern __declspec(section ".data") u32 gSavedConditions;
-extern __declspec(section ".data") u32 gSavedConditionSize[2];
-
-extern __declspec(section ".data") u32 gTeamNews;
-extern __declspec(section ".data") u32 gTeamNewsSize[2];
-
-extern __declspec(section ".data") u32 gLeagueTeams;
-extern __declspec(section ".data") u32 gLeagueTeamSize[2];
-
-extern __declspec(section ".data") u32 gTeamRecords;
-extern __declspec(section ".data") u32 gTeamRecordSize[2];
-
-/* member-function state constants {0, -1, func} of PlayTask_Create */
-extern Unk3DD330 lbl_1_data_131CD4;
 extern float gArmThrowPace[];
-extern __declspec(section ".data") u32 gSeasonFeats;
-
-extern __declspec(section ".data") u32 gModeFormations;
-
-extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
 #pragma push
 #pragma optimize_for_size on
 
 #pragma pop
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
 
 #pragma dont_inline reset
 
@@ -283,92 +105,7 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 /* Record slots of an Obj389930 (at 0x41D0). */
 #pragma cplusplus reset
 
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma cplusplus on
-#pragma dont_inline on
-
-#pragma dont_inline reset
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma cplusplus on
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 #pragma use_lmw_stmw on
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma cplusplus on
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-#pragma cplusplus on
-#pragma dont_inline on
-
-#pragma dont_inline reset
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
@@ -381,96 +118,6 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma cplusplus on
-#pragma dont_inline on
-
-#pragma dont_inline reset
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma optimize_for_size on
-
-#pragma optimize_for_size reset
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-#pragma opt_strength_reduction off
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-#pragma opt_strength_reduction reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma opt_loop_invariants off
-
-#pragma opt_loop_invariants reset
-
-#pragma cplusplus reset
-
-#pragma optimize_for_size on
-#pragma peephole off
-
-#pragma peephole reset
-#pragma optimize_for_size reset
-
-#pragma dont_inline on
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -478,34 +125,6 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 #pragma dont_inline on
 
 #pragma dont_inline on
-#pragma cplusplus on
-
-#pragma dont_inline on
-#pragma cplusplus on
-
-#pragma cplusplus reset
-#pragma dont_inline reset
-
-#pragma cplusplus reset
-#pragma dont_inline reset
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma dont_inline reset
-
-#pragma dont_inline reset
-
-
-#pragma cplusplus on
-#define DEL3957E8(p) if (p) { delete p; p = 0; }
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" { }
@@ -514,32 +133,12 @@ extern "C" { }
 
 /* NONMATCHING: the two-word rodata copy differs by one addi. */
 
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
 
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
 
 #pragma cplusplus on
 #pragma push
@@ -549,164 +148,33 @@ extern "C" { }
 #pragma pop
 #pragma cplusplus reset
 
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
-extern void Window_AddPicture(void *, s32, u32, s32, u32);
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-extern void* memset(void*, int, unsigned long);
-
-#pragma cplusplus on
-#pragma opt_strength_reduction off
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-#pragma opt_strength_reduction reset
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 #pragma push
 #pragma dont_inline on
 
-#pragma fp_contract off
-
-#pragma fp_contract reset
-
 #pragma cplusplus on
-extern "C" { void *memset(void *, int, unsigned long); }
+extern "C" { }
 
 #pragma cplusplus reset
 
-#pragma opt_optimizecontrolflow off
-
-#pragma opt_optimizecontrolflow reset
 #pragma opt_strength_reduction off
 
 #undef self
 #pragma opt_strength_reduction reset
 
-#pragma optimize_for_size on
-
-#pragma optimize_for_size reset
-
-#pragma dont_inline on
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma dont_inline reset
-
 #pragma cplusplus reset
 
 #pragma dont_inline on
-
-#pragma dont_inline reset
-
-extern __declspec(section ".data") u32 gPlayerSeasonStats;
-extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
-extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
-
-extern __declspec(section ".data") u32 gLeaguePlayoffRound;
-
-#pragma dont_inline on
-
-#pragma peephole off
-
-#pragma peephole reset
-
-static inline s32 fn_1_39E4DC_Row(s32 i, s32 base) {
-    s32 j;
-    for (j = 0; j < 2; j++) {
-        if (LeaguePlayoff_HasMatch(*(s32 *)((u8 *)League_GetSaveData() + 0x3d50), i, j) != 0) {
-            s32 idx;
-            s32 ok;
-            if ((u32)i > 2) {
-                idx = -1;
-            } else {
-                idx = -1;
-                if ((u32)j <= 1) idx = j + base;
-            }
-            if (idx < 0) {
-                ok = 0;
-            } else {
-                ok = ((1 << idx) & *(u8 *)((u8 *)League_GetSaveData() + 0x3d55)) != 0;
-            }
-            if (!ok) return 0;
-        }
-    }
-    return 1;
-}
 
 #pragma optimize_for_size reset
 
 #pragma dont_inline reset
-
-#pragma opt_unroll_loops off
-
-#pragma opt_unroll_loops reset
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
 
 #pragma opt_strength_reduction_strict on
 typedef struct B39FB78 { u8 s[16]; } __attribute__((aligned(16))) B39FB78;
 
 #pragma cplusplus on
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
 #pragma use_lmw_stmw on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-#pragma dont_inline off
-
-#pragma dont_inline reset
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma cplusplus on
-
-#pragma cplusplus on
 
 #pragma cplusplus reset
 
@@ -716,55 +184,9 @@ typedef struct B39FB78 { u8 s[16]; } __attribute__((aligned(16))) B39FB78;
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
 
-#pragma use_lmw_stmw reset
-#pragma opt_common_subs reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-#pragma opt_common_subs off
-#pragma use_lmw_stmw on
-
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-#pragma cplusplus on
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma cplusplus on
-#pragma optimize_for_size on
-#pragma scheduling once
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-#pragma scheduling reset
-#pragma optimize_for_size reset
-#pragma cplusplus reset
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-#pragma scheduling once
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-#pragma scheduling reset
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -782,27 +204,7 @@ typedef struct B39FB78 { u8 s[16]; } __attribute__((aligned(16))) B39FB78;
 
 #pragma dont_inline on
 
-#pragma dont_inline reset
-
 #pragma dont_inline on
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma cplusplus on
-
-#pragma cplusplus off
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -813,28 +215,8 @@ typedef struct B39FB78 { u8 s[16]; } __attribute__((aligned(16))) B39FB78;
 
 #pragma opt_strength_reduction reset
 #pragma opt_common_subs reset
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-#pragma opt_strength_reduction off
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-#pragma opt_strength_reduction reset
-#pragma cplusplus reset
-
-#pragma cplusplus reset
 
 #pragma use_lmw_stmw on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -844,76 +226,7 @@ typedef struct B39FB78 { u8 s[16]; } __attribute__((aligned(16))) B39FB78;
 
 /* The score screen: a moving list of four rows. */
 
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
 #pragma dont_inline reset
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma optimize_for_size on
-
-#pragma function_align 4
-
-#pragma function_align reset
-
-#pragma optimize_for_size reset
-
-#pragma scheduling off
-
-#pragma scheduling reset
-
-#pragma scheduling off
-#pragma opt_propagation off
-
-#pragma opt_propagation reset
-#pragma scheduling reset
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw on
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw on
-#pragma use_lmw_stmw reset
 
 typedef struct { s32 a, b, c, d; } V3B0594 __attribute__((aligned(16)));
 
@@ -922,72 +235,6 @@ typedef struct { s32 a, b, c, d; } V3B0594 __attribute__((aligned(16)));
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
-
-#pragma cplusplus on
-#pragma opt_strength_reduction off
-
-#pragma opt_strength_reduction reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-void *memset(void *, int, unsigned long);
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma optimize_for_size on
-
-#pragma optimize_for_size reset
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-#pragma cplusplus on
-static inline f32 *setQuad(f32 *quad, f32 x, f32 y, f32 w, f32 h) {
-    quad[0] = x;
-    quad[1] = y;
-    quad[2] = w;
-    quad[3] = h;
-    return quad;
-}
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-static inline s32 isAllDone3B4A6C(u8 *self) {
-    Panel3B4A6C *panel = (Panel3B4A6C *)self;
-    s32 done = 1;
-    s32 i;
-    s32 off;
-    for (off = 0, i = 0; i < panel->count; i++, off += 4) {
-        if (((Panel3B4A6C *)(self + off))->state[0] <= 1) {
-            done = 0;
-        }
-    }
-    return done != 0;
-}
-
-static inline void setState3B4A6C(u8 *self, s32 state) {
-    Unk3B50Tbl tbl;
-    *(s32 *)(self + 0x48) = state;
-    tbl = lbl_1_data_12D5D0;
-    *(Unk38Vec *)(self + 0x38) = tbl.e[*(s32 *)(self + 0x48)];
-}
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma function_align 4
@@ -1011,77 +258,15 @@ static inline void setState3B4A6C(u8 *self, s32 state) {
 
 #pragma optimize_for_size reset
 
-extern __declspec(section ".data") u32 gPlayerSeasonStats;
-extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
-extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
-
 extern u8 *gField;
 extern void *gStadium;
 extern void *Ballpark_GetFieldingDugout(void *);
-extern const f32 lbl_1_rodata_28834;
 
 extern u8 Math_GetEighth(u16);
 
-extern f32 umpireGoalB[4][2];
-extern f32 umpireGoalA[4][2];
-static inline void SetPos3B76D0(u8 i) {
-    gField[i * 0x150 + 0xEC1] = 2;
-    if (((MatchState *)gMatch)->leftBatter != 0) {
-        *(f32 *)(gField + i * 0x150 + 0xECC) = umpireGoalA[i][0];
-        *(f32 *)(gField + i * 0x150 + 0xED0) = umpireGoalA[i][1];
-    } else {
-        *(f32 *)(gField + i * 0x150 + 0xECC) = umpireGoalB[i][0];
-        *(f32 *)(gField + i * 0x150 + 0xED0) = umpireGoalB[i][1];
-    }
-}
-#pragma dont_inline off
-#pragma function_align 4
-
-#pragma function_align reset
-#pragma dont_inline reset
-#pragma dont_inline reset
-
-#pragma dont_inline off
-
-static inline u8 Near3B8F40(f32 x, f32 y) {
-    u32 j;
-    u8 best;
-    f32 d;
-    ((FieldPlay *)gField)->nearGap = 99999.0f;
-    for (j = 0; j < 9; j++) {
-        d = Math_GetDistance(*(f32 *)(gField + (u8)j * 0x150 + 0x2C8), *(f32 *)(gField + (u8)j * 0x150 + 0x2CC), x, y);
-        if (d < ((FieldPlay *)gField)->nearGap) {
-            ((FieldPlay *)gField)->nearGap = d;
-            best = j + 1;
-        }
-    }
-    return best;
-}
 typedef struct V3B820C { f32 x, y, z, w; } __attribute__((aligned(16))) V3B820C;
-void Vec_Subtract(void *, void *, void *); f32 Vec_GetLength(void *); 
-extern const f32 lbl_1_rodata_28850;
-static inline void Set3B820C(V3B820C *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
-static inline f32 Dist3B820C(V3B820C *to, V3B820C *zero, f32 *p, V3B820C *a, V3B820C *d) {
-    V3B820C out, t;
-    Set3B820C(&t, p[0], lbl_1_rodata_28834, p[1], lbl_1_rodata_28850);
-    to->x = t.x; to->y = t.y; to->z = t.z; to->w = t.w;
-    Line_FindNearestPoint(zero, to, a, d);
-    Vec_Subtract(&out, to, zero);
-    return Vec_GetLength(&out);
-}
 
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
 extern u8 *gField;
-
-#pragma dont_inline off
-
-#pragma dont_inline reset
 
 extern unsigned char *gField;
 extern float lbl_1_rodata_28974;
@@ -1090,186 +275,12 @@ extern float gArmThrowPace[];
 extern float lbl_1_rodata_28958, lbl_1_rodata_28974, lbl_1_rodata_2897C, gArmThrowPace[16];
 extern float gArmThrowPace[16];
 
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-
-static inline void *fn_1_3D248C_Player(int i) {
-    return ((void **)((unsigned char *)Play_GetScene() + 0xf0))[i];
-}
-
-static inline void fn_1_3D248C_Seek(unsigned char *w, int i) {
-    Anim_SetShare((unsigned char *)fn_1_3D248C_Player(i) + 0x250, *(float *)(w + i * 0x150 + 0x3d0));
-}
-
-static inline void fn_1_3D248C_Add2(float add) {
-    float lim = gArmThrowPace[16];
-    *(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x3d0) += add;
-    if (*(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x3d0) >= lim) {
-        *(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x3d0) = lim;
-    }
-}
-
-#pragma dont_inline off
-
-#pragma dont_inline reset
-
-
-#pragma opt_optimizecontrolflow off
-static inline u32 Id3D567C(u32 i) {
-    u32 r;
-    if (i >= 9) {
-        r = 0;
-    } else {
-        r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i], 0, 2);
-        }
-    }
-    return r;
-}
-
-#pragma opt_optimizecontrolflow reset
-
-#pragma opt_optimizecontrolflow off
-static inline u32 Id3D5718(u32 i) {
-    u32 r;
-    if (i >= 9) {
-        r = 0;
-    } else {
-        r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i], 0, 2);
-        }
-    }
-    return r;
-}
-
-#pragma opt_optimizecontrolflow reset
-
-#pragma dont_inline off
-inline u32 fn_1_3D5A34_GetSlotId(u8 slot) {
-    u32 r;
-    if (slot >= 9) {
-        r = 0;
-    } else {
-        r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[slot] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[slot], 0, 2);
-        }
-    }
-    return r;
-}
-
-#pragma dont_inline off
-inline u32 fn_1_3D5B74_GetSlotId(u8 slot) {
-    u32 r;
-    if (slot >= 9) {
-        r = 0;
-    } else {
-        r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[slot] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[slot], 0, 2);
-        }
-    }
-    return r;
-}
-#pragma dont_inline on
-
-#pragma dont_inline off
-
-#pragma dont_inline on
-
-#pragma dont_inline off
-
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline void *Get3D6198(u8 i) {
-    void *r;
-    if (i >= 9) return 0;
-    r = 0;
-    {
-        if (Play_GetScene() != 0) {
-            if (((void **)((u8 *)Play_GetScene() + 0xF0))[i] != 0) {
-                r = (void *)FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[i], 0, 2);
-            }
-        }
-    }
-    return r;
-}
 
 #pragma inline_depth()
-#pragma dont_inline reset
-
 #pragma dont_inline off
-#pragma opt_optimizecontrolflow off
-static inline u32 Id3D6228(u32 i) {
-    u32 r;
-    if (i >= 9) {
-        r = 0;
-    } else {
-        r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i], 0, 2);
-        }
-    }
-    return r;
-}
 
-#pragma opt_optimizecontrolflow reset
-#pragma dont_inline on
-
-#pragma dont_inline off
-#pragma opt_optimizecontrolflow off
-static inline u32 Id3D635C(u32 i) {
-    u32 r;
-    if (i >= 9) {
-        r = 0;
-    } else {
-        r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i], 0, 2);
-        }
-    }
-    return r;
-}
-
-#pragma opt_optimizecontrolflow reset
-#pragma dont_inline off
-#pragma opt_optimizecontrolflow off
-static inline u32 Id3D63F4(u32 i) {
-    u32 r;
-    if (i >= 9) {
-        r = 0;
-    } else {
-        r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[(u8)i], 0, 2);
-        }
-    }
-    return r;
-}
-
-#pragma opt_optimizecontrolflow reset
-#pragma dont_inline on
-
-#pragma dont_inline off
-inline u32 fn_1_3D652C_GetSlotId(u8 slot) {
-    u32 r;
-    if (slot >= 9) {
-        r = 0;
-    } else {
-        r = 0;
-        if (Play_GetScene() != 0 && ((void **)((u8 *)Play_GetScene() + 0xF0))[slot] != 0) {
-            r = FieldModel_GetMotion(((void **)((u8 *)Play_GetScene() + 0xF0))[slot], 0, 2);
-        }
-    }
-    return r;
-}
 #pragma opt_unroll_loops off
 typedef struct { u8 pad[0x37782]; u8 a[4]; } S3D6688;
 typedef struct { u8 pad[0xF8]; u16 xF8; u8 pad2[0x150 - 0xFA]; } __attribute__((aligned(16))) E3D6688;
@@ -1401,8 +412,6 @@ s32 Match_IsDecided(void) {
     return 0;
 }
 
-#pragma dont_inline reset
-#pragma dont_inline off
 #pragma auto_inline off
 static inline void End_3D703C(void) {
     if ((s8)(u8)((FieldPlay *)gField)->overFence == 0 && ((FieldPlay *)gField)->groundRuleDouble == 0) {
@@ -1677,9 +686,7 @@ static inline u8 stateOf3D75A4(const ListMan3D75A4 *entry) {
 static inline s32 bats3D75A4(u8 side) {
     return side ^ ((MatchState *)gMatch)->bottom;
 }
-static inline s32 sameMan3D75A4(Man3D75A4 *man, u32 id) {
-    return man->id == id;
-}
+
 /* Shows the next injured player and, after the last one, decides who can go on playing. */
 void Injury_ShowNextInjured(void) {
     u8 k;
@@ -2913,11 +1920,7 @@ s16 Bases_GetFurthestStep(void) {
     return r;
 }
 #pragma opt_optimizecontrolflow off
-static inline s32 adj3DADBC(u8 c) {
-    if (c < 0x1F) return 1;
-    if (c < 0x40) return 0;
-    return c < 0x6F ? -1 : 0;
-}
+
 #pragma dont_inline off
 #pragma auto_inline on
 #pragma inline_depth(8)
@@ -3796,342 +2799,22 @@ void fn_1_3DC4E4(void) {
     }
 }
 
-/* Makes room in memory for everything about a play. */
-s32 Play_Create(void) {
-    if (gField != 0) {
-        Memory_Free(gField);
-        gField = 0;
-    }
-    gField = Heap_Alloc(gMem1Heap, 0x325c, 0x20);
-    if (gField == 0) {
-        return 0;
-    }
-    Play_ClearMemory();
-    return 1;
-}
+#pragma push
+#pragma opt_optimizecontrolflow off
 
-/* Frees the memory of the play. */
-void Play_Destroy(void) {
-    if (gField != 0) {
-        Memory_Free(gField);
-        gField = 0;
-    }
-}
-#pragma cplusplus on
-u8 *gField;
-u8 *gCurrentFielder;
-u8 *gCurrentRunner;
-/* Sets all the data of the play to zero when it is created. */
-void Play_ClearMemory(void)
-{
-    memset(gField, 0, 0x2B0);
-    memset(gField + 0x2230, 0, 0xD70);
-    memset(gField + 0x2B0, 0, 0x1F80);
-    memset(gField + 0x2FA0, 0, 0x44);
-    memset(gField + 0x2FE4, 0, 0x18);
-    memset(gField + 0x3014, 0, 0x1C);
-    memset(gField + 0x3030, 0, 0x2C);
-    memset(gField + 0x305C, 0, 0x1A0);
-
-    gCurrentFielder = 0;
-    gCurrentRunner = 0;
-    ((FieldPlay *)gField)->now = 0;
-    ((FieldPlay *)gField)->nowRunner = 0;
-    ((FieldPlay *)gField)->bounces = 0;
-    ((FieldPlay *)gField)->hitFence = 0;
-    ((FieldPlay *)gField)->outOfField = 0;
-    ((FieldPlay *)gField)->held = 0;
-    ((FieldPlay *)gField)->thrown = 0;
-    ((FieldPlay *)gField)->chosen = 0;
-    gField[0x3205] = 0;
-    ((FieldPlay *)gField)->unk3206 = 0;
-    gField[0x3207] = 0;
-    ((FieldPlay *)gField)->holder = 0;
-    ((FieldPlay *)gField)->lastHolder = 0;
-    ((FieldPlay *)gField)->mode = 0;
-    ((FieldPlay *)gField)->step = 0;
-    ((FieldPlay *)gField)->ballX = 0.0f;
-    ((FieldPlay *)gField)->ballZ = 0.0f;
-    ((FieldPlay *)gField)->ballY = 0.0f;
-    ((FieldPlay *)gField)->ballVx = 0.0f;
-    ((FieldPlay *)gField)->ballVz = 0.0f;
-    ((FieldPlay *)gField)->ballVy = 0.0f;
-    ((FieldPlay *)gField)->keptX = 0.0f;
-    ((FieldPlay *)gField)->keptZ = 0.0f;
-    ((FieldPlay *)gField)->keptY = 0.0f;
-    ((FieldPlay *)gField)->keptVx = 0.0f;
-    ((FieldPlay *)gField)->keptVz = 0.0f;
-    ((FieldPlay *)gField)->keptVy = 0.0f;
-    ((FieldPlay *)gField)->lastX = 0.0f;
-    ((FieldPlay *)gField)->lastZ = 0.0f;
-    ((FieldPlay *)gField)->lastY = 0.0f;
-    ((FieldPlay *)gField)->motion = 0;
-    ((FieldPlay *)gField)->motionFrame = 0.0f;
-    ((FieldPlay *)gField)->motionEnded = 0;
-    *(s32 *)(gField + 0x3254) = 0;
-    ((FieldPlay *)gField)->unk3259 = 0;
-}
-
-#pragma cplusplus reset
-
-extern u8 gMirroredDirs[];
-void PlayScene_SetCursorShape(void *, s32, s32);
-void PlayScene_HideCursor(void *, s32);
-void PlayScene_SetCursorTurn(void *, s32, s32);
-void PlayScene_SpinCursor(void *, s32, s32);
-void PlayScene_ShowCursor(void *, s32);
-void PlayScene_PlaceCursor(void *, void *, s32);
-
-/* Gives the mirrored version of a direction or catch motion, for those who throw with the other hand. */
-u8 Anim_MirrorDir(u8 arg0) {
-    return gMirroredDirs[arg0];
-}
-
-/* Shows and turns the mark over the fielder the player controls. */
-void Defense_ShowCursor(void *arg0) {
-    s32 id;
-
-    if (Play_GetScene() != 0) {
-        PlayScene_ShowCursor(Play_GetScene(), 0);
-        if (((FieldPlay *)gField)->command != 0 && ((FieldPlay *)gField)->time < 30 && (((FieldPlay *)gField)->time & 1)) {
-            PlayScene_HideCursor(Play_GetScene(), 0);
-        }
-        if (((FieldPlay *)gField)->unk113 != 0) {
-            PlayScene_SetCursorTurn(Play_GetScene(), 0, 0);
-        } else {
-            if (((FieldPlay *)gField)->held != 0) {
-                if (((MatchState *)gMatch)->unk60 != 0) {
-                    id = 0x24;
-                } else {
-                    id = 0x12;
-                }
-            } else {
-                id = 9;
-            }
-            PlayScene_SpinCursor(Play_GetScene(), id, 0);
-        }
-        PlayScene_PlaceCursor(Play_GetScene(), arg0, 0);
-    }
-}
+#pragma pop
 
 #pragma push
 #pragma opt_optimizecontrolflow off
-/* Gives the mark over the fielder its normal look. */
-void Defense_SetCursorFree(void) {
-    if (Play_GetScene() != 0 && ((FieldPlay *)gField)->inningOver == 0) {
-        switch ((s8)(u8)((FieldPlay *)gField)->overFence) {
-        case 0:
-            PlayScene_SetCursorShape(Play_GetScene(), 0, 0);
-            break;
-        }
-    }
-}
-#pragma pop
 
+#pragma pop
 
 #pragma push
 #pragma opt_optimizecontrolflow off
-/* Gives the mark over the fielder the look of one standing on a base. */
-void Defense_SetCursorOnBase(void) {
-    if (Play_GetScene() != 0 && ((FieldPlay *)gField)->inningOver == 0) {
-        switch ((s8)(u8)((FieldPlay *)gField)->overFence) {
-        case 0:
-            PlayScene_SetCursorShape(Play_GetScene(), 1, 0);
-            break;
-        }
-    }
-}
+
 #pragma pop
-
-
-#pragma push
-#pragma opt_optimizecontrolflow off
-/* Gives the mark over the fielder the look of one ready under a fly. */
-void Defense_SetCursorUnderFly(void) {
-    if (Play_GetScene() != 0 && ((FieldPlay *)gField)->inningOver == 0) {
-        switch ((s8)(u8)((FieldPlay *)gField)->overFence) {
-        case 0:
-            PlayScene_SetCursorShape(Play_GetScene(), 2, 0);
-            break;
-        }
-    }
-}
-#pragma pop
-void PlayScene_HideCursor(void *, s32);
-/* Hides the mark over the fielder the player controls. */
-void Defense_HideCursor(void) {
-    if (Play_GetScene() != 0) {
-        PlayScene_HideCursor(Play_GetScene(), 0);
-    }
-}
-
-/* Hides the second mark at the start of a play. */
-void Defense_ResetHelperCursor(void) {
-    if (Play_GetScene() != 0) {
-        PlayScene_HideCursor(Play_GetScene(), 1);
-    }
-}
-
-extern void PlayScene_SpinCursor(void *, s32, s32);
-extern void PlayScene_ShowCursor(void *, s32);
-extern void PlayScene_PlaceCursor(void *, void *, s32);
-/* Shows the second mark over the fielder who helps. */
-void Defense_ShowHelperCursor(void *arg0) {
-    if (Play_GetScene() != 0) {
-        PlayScene_SpinCursor(Play_GetScene(), 9, 1);
-        PlayScene_ShowCursor(Play_GetScene(), 1);
-        PlayScene_PlaceCursor(Play_GetScene(), arg0, 1);
-        PlayScene_SetCursorShape(Play_GetScene(), 3, 1);
-    }
-}
 
 int QuickPlay_IsActive(void);
-void PlayScene_ShowBallShadow(void *);
-void PlayScene_HideBallShadow(void *);
-void PlayScene_HideBall(void *);
-void PlayScene_ShowBall(void *);
-
-/* Hides the second mark while nobody helps. */
-void Defense_HideHelperCursor(void) {
-    if (Play_GetScene() != 0) {
-        PlayScene_HideCursor(Play_GetScene(), 1);
-    }
-}
-
-/* Shows or hides the ball according to whether it can be seen. */
-void Ball_UpdateVisibility(void) {
-    if (Play_GetScene() != 0) {
-        if (((FieldPlay *)gField)->visible != 0) {
-            PlayScene_ShowBallShadow(Play_GetScene());
-        } else {
-            PlayScene_HideBallShadow(Play_GetScene());
-        }
-    }
-}
-
-/* Hides the ball and its shadow. */
-void Ball_Hide(void) {
-    ((FieldPlay *)gField)->visible = 0;
-    if (QuickPlay_IsActive() != 0) {
-        MiniMatch_ShowBall(0);
-    }
-    if (Play_GetScene() != 0) {
-        PlayScene_HideBallShadow(Play_GetScene());
-        PlayScene_HideBall(Play_GetScene());
-    }
-}
-
-/* Shows the ball and its shadow again. */
-void Ball_Show(void) {
-    ((FieldPlay *)gField)->visible = 1;
-    if (QuickPlay_IsActive() != 0) {
-        MiniMatch_ShowBall(1);
-    }
-    if (Play_GetScene() != 0) {
-        PlayScene_ShowBallShadow(Play_GetScene());
-        PlayScene_ShowBall(Play_GetScene());
-    }
-}
-
-void fn_1_3DCCA0(int arg0) {
-    (gField + arg0 * 0xAC)[0x228C] = 1;
-}
-
-extern void PlayScene_ShowRunner(void *, u8);
-extern void PlayScene_HideRunner(void *, u8);
-void fn_1_3DCCBC(void) {
-    gField[0x228C] = 1;
-}
-
-/* Shows or hides the four runners according to whether they are on the field. */
-void Runner_UpdateVisibility(void) {
-    u32 i;
-    if (Play_GetScene() == 0) return;
-    for (i = 0; i < 4; i++) {
-        u8 *p = gField + i * 0xac;
-        if ((s8)p[0x225e] != 0) {
-            u8 t = p[0x2230];
-            if (t == 6 && p[0x2231] == 1) {
-                PlayScene_HideRunner(Play_GetScene(), i);
-            } else if (t == 0xb && p[0x2231] != 3) {
-                PlayScene_HideRunner(Play_GetScene(), i);
-            } else {
-                PlayScene_ShowRunner(Play_GetScene(), i);
-            }
-        }
-    }
-}
-
-/* Shows or hides the batter who waits for his turn. */
-void Runner_UpdateOnDeckVisibility(void) {
-    if (Play_GetScene() != 0) {
-        if ((s8)((FieldPlay *)gField)->unk250E != 0) {
-            PlayScene_ShowRunner(Play_GetScene(), 4);
-        } else {
-            PlayScene_HideRunner(Play_GetScene(), 4);
-        }
-    }
-}
-
-extern s32 PlayScene_IsRunnerMotionDone(void *, s32);
-extern void PlayScene_ShowFielder(void *, u8);
-extern void PlayScene_HideFielder(void *, u8);
-
-/* Shows or hides the two base coaches. */
-void Coach_UpdateVisibility(void) {
-    u32 i;
-    if (Play_GetScene() == 0) return;
-    for (i = 5; i < 7; i++) {
-        if ((s8)gField[i * 0xac + 0x225e] != 0) {
-            PlayScene_ShowRunner(Play_GetScene(), i);
-        } else {
-            PlayScene_HideRunner(Play_GetScene(), i);
-        }
-    }
-}
-
-/* Tells whether a runner's motion has ended. */
-s32 Runner_IsMotionDone(s32 arg0) {
-    if (Play_GetScene() != 0) {
-        return PlayScene_IsRunnerMotionDone(Play_GetScene(), arg0);
-    }
-    return 1;
-}
-
-/* Shows or hides the nine fielders according to whether they are on the field. */
-void Fielder_UpdateVisibility(void) {
-    u32 i;
-    if (Play_GetScene() == 0) return;
-    for (i = 0; i < 9; i++) {
-        if (gField[i * 0x150 + 0x2be] != 0) {
-            PlayScene_ShowFielder(Play_GetScene(), i);
-        } else {
-            PlayScene_HideFielder(Play_GetScene(), i);
-        }
-    }
-}
-
-/* Shows or hides the four umpires. */
-void Umpire_UpdateVisibility(void) {
-    u32 i;
-    if (Play_GetScene() == 0) return;
-    for (i = 9; i < 13; i++) {
-        if (gField[i * 0x150 + 0x2be] != 0) {
-            PlayScene_ShowFielder(Play_GetScene(), i);
-        } else {
-            PlayScene_HideFielder(Play_GetScene(), i);
-        }
-    }
-}
-
-extern s32 PlayScene_IsFielderMotionDone(void *, s32);
-/* Tells whether the motion of a fielder or an umpire has ended. */
-s32 Fielder_IsMotionDone(s32 arg0) {
-    if (Play_GetScene() != 0) {
-        return PlayScene_IsFielderMotionDone(Play_GetScene(), arg0);
-    }
-    return 1;
-}
 
 #pragma dont_inline off
 
@@ -4140,67 +2823,13 @@ const u8 lbl_1_rodata_28A74[76] = {
     65, 11, 51, 51, 65, 6, 102, 102, 0, 30, 0, 0, 65, 24, 0, 0, 65, 12, 204, 205, 65, 40, 0, 0, 65, 19, 51, 51, 65,
     44, 204, 205, 65, 20, 204, 205, 65, 40, 0, 0, 65, 44, 204, 205, 0, 15, 0, 0
 };
-const s32 lbl_1_rodata_28AC0[2] = { 0, 0 };
+
 void (*gOverFenceSteps[4])(void) = {
     (void (*)(void))Play_ShowOverFence, (void (*)(void))Play_WaitOverFence, (void (*)(void))Play_UpdateHomeRunTrot,
     (void (*)(void))Play_FinishHomeRunTrot
 };
 void (*lbl_1_data_131A20[2])(void) = { (void (*)(void))Play_UpdateLeaveField, 0 };
-u8 gMirroredDirs[136] = {
-    0, 7, 6, 5, 4, 3, 2, 1, 8, 9, 16, 15, 14, 13, 12, 11, 10, 17, 20, 19, 18, 23, 22, 21, 24, 24, 24, 27, 27, 27,
-    30, 37, 36, 35, 34, 33, 32, 31, 38, 39, 46, 45, 44, 43, 42, 41, 40, 47, 50, 49, 48, 51, 52, 59, 58, 57, 56, 55,
-    54, 53, 60, 61, 68, 67, 66, 65, 64, 63, 62, 69, 70, 71, 74, 73, 72, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85,
-    86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 99, 98, 97, 102, 101, 100, 106, 105, 104, 103, 110, 109, 108, 107,
-    116, 115, 114, 113, 112, 111, 122, 121, 120, 119, 118, 117, 123, 126, 125, 124, 128, 127, 129, 130, 131, 132,
-    134, 133, 0
-};
-u8 lbl_1_data_131AB0[36] = {
-    2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 5, 4, 4, 5, 5, 5, 8, 5, 5, 8, 5, 5, 8, 5, 5, 8, 5, 5, 8, 5, 5, 8
-};
-u8 lbl_1_data_131AD4[36] = {
-    3, 1, 1, 1, 40, 3, 2, 1, 1, 40, 3, 2, 2, 2, 40, 4, 3, 3, 2, 40, 4, 4, 3, 2, 40, 4, 4, 4, 4, 40, 5, 4, 4, 4, 40,
-    0
-};
-u8 lbl_1_data_131AF8[36] = {
-    3, 2, 2, 3, 30, 3, 3, 3, 3, 30, 4, 3, 3, 4, 30, 4, 4, 4, 4, 30, 5, 4, 4, 5, 30, 5, 5, 5, 6, 30, 6, 6, 5, 6, 30,
-    0
-};
-u8 lbl_1_data_131B1C[36] = {
-    2, 2, 3, 2, 30, 3, 2, 2, 3, 30, 4, 3, 3, 3, 30, 4, 3, 3, 4, 30, 4, 4, 4, 4, 30, 5, 4, 4, 4, 30, 5, 5, 5, 5, 30,
-    0
-};
-u8 lbl_1_data_131B40[36] = {
-    3, 2, 2, 3, 30, 3, 3, 2, 3, 30, 3, 3, 3, 4, 30, 3, 4, 4, 4, 30, 4, 4, 4, 4, 30, 5, 4, 4, 5, 30, 5, 5, 5, 5, 30,
-    0
-};
-u8 lbl_1_data_131B64[36] = {
-    2, 2, 3, 2, 30, 3, 2, 2, 3, 30, 3, 2, 3, 3, 30, 3, 3, 3, 3, 30, 3, 3, 4, 4, 30, 4, 3, 4, 4, 30, 4, 5, 4, 5, 30,
-    0
-};
-u8 lbl_1_data_131B88[52] = {
-    2, 2, 1, 1, 2, 2, 40, 2, 2, 2, 2, 2, 2, 40, 3, 2, 2, 2, 2, 3, 40, 3, 3, 3, 3, 3, 3, 40, 4, 4, 3, 3, 3, 4, 40, 4,
-    4, 4, 4, 4, 4, 40, 5, 5, 4, 4, 4, 5, 40, 0, 0, 0
-};
-u8 lbl_1_data_131BBC[52] = {
-    2, 1, 1, 1, 1, 1, 40, 2, 1, 1, 1, 1, 2, 40, 2, 2, 1, 1, 1, 2, 40, 2, 2, 2, 2, 2, 2, 40, 3, 2, 2, 2, 2, 3, 40, 3,
-    3, 3, 3, 3, 3, 40, 4, 3, 3, 3, 3, 4, 40, 0, 0, 0
-};
-u8 lbl_1_data_131BF0[52] = {
-    3, 2, 2, 2, 2, 2, 40, 3, 3, 2, 2, 3, 3, 40, 4, 3, 3, 3, 3, 4, 40, 5, 4, 4, 4, 4, 4, 40, 5, 5, 5, 4, 5, 5, 40, 6,
-    6, 5, 5, 5, 6, 40, 6, 6, 6, 5, 6, 6, 40, 0, 0, 0
-};
-u8 lbl_1_data_131C24[52] = {
-    2, 1, 1, 1, 1, 2, 40, 2, 2, 1, 1, 1, 2, 40, 2, 2, 1, 1, 2, 2, 40, 3, 2, 2, 2, 2, 2, 40, 3, 3, 2, 2, 3, 3, 40, 4,
-    3, 3, 3, 3, 3, 40, 4, 4, 3, 3, 3, 4, 40, 0, 0, 0
-};
-u8 lbl_1_data_131C58[56] = {
-    3, 3, 3, 2, 3, 3, 3, 40, 4, 3, 3, 3, 3, 3, 4, 40, 4, 4, 4, 3, 3, 4, 4, 40, 5, 5, 4, 4, 4, 4, 5, 40, 5, 5, 5, 4,
-    5, 5, 5, 40, 6, 6, 6, 5, 5, 6, 6, 40, 6, 6, 6, 6, 6, 6, 6, 40
-};
-u8 lbl_1_data_131C90[56] = {
-    3, 2, 2, 2, 2, 2, 2, 40, 3, 3, 2, 2, 2, 3, 3, 40, 3, 3, 3, 3, 3, 3, 3, 40, 4, 4, 4, 3, 3, 4, 4, 40, 5, 4, 4, 4,
-    4, 4, 4, 40, 5, 5, 5, 5, 5, 5, 5, 40, 6, 5, 5, 5, 5, 5, 6, 40
-};
+
 f32 lbl_1_bss_13644;
 u8 lbl_1_bss_13642;
 u8 lbl_1_bss_13641;

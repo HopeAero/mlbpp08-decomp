@@ -125,6 +125,7 @@ game/arrange/arrange_teams_menu_2.c
 game/arrange/batting_order_menu.c
 game/arrange/city_menu.c
 game/arrange/color_number_label.c
+game/arrange/edit_team.c
 game/arrange/fielder_role_menu.c
 game/arrange/fielder_select_menu.c
 game/arrange/home_stadium_menu.c
@@ -138,6 +139,7 @@ game/arrange/pitcher_role_menu.c
 game/arrange/pitcher_select_menu.c
 game/arrange/player_pick_menu.c
 game/arrange/save_team_menu.c
+game/arrange/searched_players.c
 game/arrange/strategy_menu.c
 game/arrange/strength_chart.c
 game/arrange/team_mark.c
@@ -400,8 +402,11 @@ game/match/field/fielder_ready.c
 game/match/field/fielder_speed_and_look.c
 game/match/field/fielder_throw.c
 game/match/field/fielder_with_ball.c
+game/match/field/play.c
 game/match/field/play_calls.c
 game/match/field/play_result.c
+game/match/field/play_scene.c
+game/match/field/play_visibility.c
 game/match/field/runner.c
 game/match/field/runner_before_pitch.c
 game/match/field/umpire.c
@@ -474,6 +479,7 @@ game/match/match_load.c
 game/match/match_plate_appearance.c
 game/match/match_queries.c
 game/match/match_result.c
+game/match/match_setup.c
 game/match/match_task.c
 game/match/menu/batter_stats_panel.c
 game/match/menu/batter_stats_panel_2.c
@@ -501,6 +507,7 @@ game/match/recorded_camera.c
 game/match/recorded_model.c
 game/match/remote_shake.c
 game/match/result_scene.c
+game/match/rumble.c
 game/match/scene_man.c
 game/match/scene_party.c
 game/match/side_change_camera.c
@@ -571,6 +578,7 @@ game/mii/mii.c
 game/mii/mii_2.c
 game/mii/mii_3.c
 game/mii/mii_team.c
+game/mii/mii_teams.c
 game/model/character_view.c
 game/model/field_model.c
 game/model/match_looks.c
@@ -578,6 +586,7 @@ game/model/mini_man.c
 game/model/model.c
 game/model/model_2.c
 game/model/model_3.c
+game/model/model_bones.c
 game/model/model_detail.c
 game/model/model_files.c
 game/model/model_set.c
@@ -630,6 +639,7 @@ game/replay/replay.c
 game/replay/replay_camera.c
 game/replay/replay_mix.c
 game/roster/batting_record_panel.c
+game/roster/game_data_tables.c
 game/roster/packed_player.c
 game/roster/pitch_chart.c
 game/roster/pitch_list.c
@@ -1022,6 +1032,7 @@ game/success/success_log.c
 game/success/success_love_page.c
 game/success/success_love_page_2.c
 game/success/success_main.c
+game/success/success_match.c
 game/success/success_match_review.c
 game/success/success_match_review_2.c
 game/success/success_match_task.c
@@ -1029,6 +1040,7 @@ game/success/success_mate_list.c
 game/success/success_mate_row.c
 game/success/success_mates.c
 game/success/success_model.c
+game/success/success_name_entry.c
 game/success/success_place_menu.c
 game/success/success_place_menu_2.c
 game/success/success_place_steps_2.c
@@ -1128,7 +1140,6 @@ game/unsorted/text_002C474C.c
 game/unsorted/text_002DA6E8.c
 game/unsorted/text_002DE9EC.c
 game/unsorted/text_00330F84.c
-game/unsorted/text_003880DC.c
 game/unsorted/text_006895DC.c
 game/unsorted/text_006912CC.c
 game/unsorted/text_00699E58.c

@@ -1,4 +1,4 @@
-/* Functions from 0x000362DC to 0x0003ABC8 of ovl_main, found by decomp-toolkit. */
+/* Functions from 0x000362DC to 0x0003A868 of ovl_main. */
 #include "common.h"
 #include "engine/memory.h"
 #include "game/roster/player_card.h"
@@ -6,9 +6,6 @@
 #include "game/roster/player_pack.h"
 #include "game/match/match_task.h"
 
-#pragma cplusplus on
-inline void operator delete(void *p) { Memory_Delete(p); }
-#pragma cplusplus reset
 extern void *lbl_1_data_3970[];
 extern u8 lbl_1_data_2078[16];
 extern u8 lbl_1_data_21D0[12];
@@ -51,30 +48,10 @@ struct O363DC {
 
 extern void *EditTeam_Destroy(void *arg0, s32 arg1);
 s32 lbl_1_bss_6F68[4];
-u8 lbl_1_bss_6F78[0x10] = {0};
+
 extern void *memset(void *, int, u32);
-extern u8 *PlayerTable_GetById(u16);
-extern u16 *Roster_GetTeamSlot(u32, s16);
 
-typedef struct Bss6F88 {
-    u32 unk_0;
-    s32 count;
-    u16 ids[100];
-} Bss6F88;
-Bss6F88 gSearchedPlayers = {0};
-u32 lbl_1_bss_7058 = 0;
-s8 lbl_1_bss_705C = 0;
-u32 lbl_1_bss_7060[3] = {0};
-u8 lbl_1_bss_706C[0xE4] = {0};
 extern s32 lbl_1_bss_6F68[4];
-
-static inline u16 Bss6F88_Get(Bss6F88 *p, s32 i) {
-    return p->ids[i];
-}
-
-static inline BOOL Bss6F88_IsFull(const Bss6F88 *p) {
-    return p->count >= 99;
-}
 
 static inline u8 *ChunkList_E4_Get(u8 *list, u32 i) {
     u32 chunk = i >> 6;
@@ -85,12 +62,6 @@ static inline u8 *ChunkList_E4_Get(u8 *list, u32 i) {
         node = *(u8 **)(node + 4);
     }
     return node + idx * 0xE4;
-}
-
-static inline void Bss6F88_Push(Bss6F88 *p, u16 v) {
-    if (p->count < 99) {
-        p->ids[p->count++] = v;
-    }
 }
 
 #pragma cplusplus on
@@ -347,7 +318,6 @@ extern "C" void EditTeam_RemovePlayer(Team364F8 *self, s32 who) {
 #pragma legacy_struct_alignment reset
 #pragma cplusplus reset
 
-
 /* Finds the place of a player in the team by his number. */
 int EditTeam_FindPlayer(u8 *arg0, u16 arg1) {
     int found = -1;
@@ -405,8 +375,6 @@ extern "C" void EditTeam_SwapPlayers(Team364F8 *self, s32 a, s32 b) {
 #pragma legacy_struct_alignment reset
 #pragma cplusplus reset
 
-
-
 /* Gives a player of the team. */
 u8 *EditTeam_GetPlayer(u8 *arg0, u32 arg1) {
     return ChunkList_E4_Get(arg0, arg1) + 0xC;
@@ -447,7 +415,6 @@ extern "C" void EditTeam_MoveToEnd(Team364F8 *self, s32 who) {
 #pragma function_align reset
 #pragma legacy_struct_alignment reset
 #pragma cplusplus reset
-
 
 extern int Player_IsSame(u8 *, u8 *, void *);
 /* Tells whether the same player is already in the team. */
@@ -529,27 +496,31 @@ struct NumberList395D4 {
         lastCount = 0;
         ring.init();
     }
-    ~NumberList395D4() {
+    /* Frees the blocks added after the first one. */
+    static void destroy(NumberList395D4 *list) {
         NumberBlock395D4 *head;
-        vtable = lbl_1_data_2A00;
-        ring.prev->next = 0;
-        ring.prev = 0;
-        if (ring.next != 0) {
-            ((Node362DC *)ring.next)->destroy(1);
+        if (list == 0) {
+            return;
         }
-        head = &ring;
-        count = 0;
-        blocks = 1;
-        lastCount = 0;
+        list->vtable = lbl_1_data_2A00;
+        list->ring.prev->next = 0;
+        list->ring.prev = 0;
+        if (list->ring.next != 0) {
+            ((Node362DC *)list->ring.next)->destroy(1);
+        }
+        head = &list->ring;
+        list->count = 0;
+        list->blocks = 1;
+        list->lastCount = 0;
         head->next = 0;
-        ring.prev = 0;
+        list->ring.prev = 0;
         if (head != 0) {
-            ring.vtable = lbl_1_data_2A0C;
+            list->ring.vtable = lbl_1_data_2A0C;
             if (head->next != 0) {
                 if (head->next != 0) {
                     ((Node362DC *)head->next)->destroy(1);
                 }
-                ring.next = 0;
+                list->ring.next = 0;
             }
         }
     }
@@ -585,12 +556,10 @@ struct NumberList395D4 {
         return node->number[index];
     }
 };
-/* The list of free players. */
-struct FreeList395D4 : public NumberList395D4 {};
 /* Who can take the place of `who` in batting order `which`: a free player of the same position, or else the first free one. */
 extern "C" s32 EditTeam_FindSubstitute(u8 *team, s32 who, s32 which) {
     Team364F8 *self = (Team364F8 *)team;
-    FreeList395D4 free;
+    NumberList395D4 free; /* the free players */
     s32 i;
     u8 position;
     s32 number;
@@ -628,16 +597,20 @@ extern "C" s32 EditTeam_FindSubstitute(u8 *team, s32 who, s32 which) {
         for (s32 n = 0; n < count; n++) {
             number = free.at(n);
             if (position == self->at(number).mainPosition) {
+                NumberList395D4 *list = &free;
+                NumberList395D4::destroy(list);
                 return number;
             }
         }
     }
-    return free.ring.number[0];
+    number = free.ring.number[0];
+    NumberList395D4 *list = &free;
+    NumberList395D4::destroy(list);
+    return number;
 }
 #pragma use_lmw_stmw reset
 #pragma function_align reset
 #pragma cplusplus reset
-
 
 /* Reads the two batting orders and the rotation from the saved team. */
 void EditTeam_ReadOrders(u8 *arg0, u8 *arg1) {
@@ -695,7 +668,6 @@ void EditTeam_CopyOrders(void *arg0, const u8 *src) {
     *(Extra39CAC *)(dst + 0x395A) = *(const Extra39CAC *)(src + 0x36);
 }
 #pragma pop
-
 
 #pragma function_align 4
 /* Takes a pitcher out of the rotation. */
@@ -892,69 +864,6 @@ int Player_IsSame(u8 *self, u8 *a, void *b_)
 #pragma dont_inline reset
 #pragma function_align reset
 
-/* Forgets the players found with the search. */
-void SearchedPlayers_Clear(void) {
-    int i;
-    gSearchedPlayers.count = 0;
-    for (i = 0; i < 100; i++) {
-        gSearchedPlayers.ids[i] = 0;
-    }
-}
-
-/* Forgets the players found with the search when the screen is left. */
-void SearchedPlayers_ClearOnLeave(void) {
-    int i;
-    gSearchedPlayers.count = 0;
-    for (i = 0; i < 100; i++) {
-        gSearchedPlayers.ids[i] = 0;
-    }
-}
-
-/* Sets whether the search is for pitchers or for fielders. */
-void SearchedPlayers_SetPosition(u32 arg0) {
-    lbl_1_bss_7058 = arg0;
-}
-
-/* Tells how many players were found with the search and kept. */
-s32 SearchedPlayers_GetCount(void) {
-    return gSearchedPlayers.count;
-}
-
 #pragma use_lmw_stmw on
-/* Unpacks one of the players kept from the search. */
-void *SearchedPlayers_GetPlayer(s32 arg0) {
-    u8 *obj;
-    s32 count;
-    u8 *record;
-    u32 group;
-    s32 i;
-    if (lbl_1_bss_705C == 0) {
-        obj = lbl_1_bss_706C;
-        Player_ClearAbilities(obj + 0x7C);
-        __register_global_object(obj, Player_Destroy, lbl_1_bss_7060);
-        lbl_1_bss_705C = 1;
-    }
-    memset(lbl_1_bss_706C, 0, 0xE4);
-    record = PlayerTable_GetById(gSearchedPlayers.ids[arg0]);
-    group = (*(u32 *)(record + 0x50) >> 19) & 0xFF;
-    count = Roster_CountTeamPlayers(group);
-    for (i = 0; i < count; i++) {
-        u16 *p = Roster_GetTeamSlot(group, (s16)i);
-        if (*p == *(u16 *)record) {
-            Player_UnpackWithRosterEntry(lbl_1_bss_706C, p, record);
-            return lbl_1_bss_706C;
-        }
-    }
-    return 0;
-}
-#pragma opt_common_subs off
-/* Keeps a player found with the search, up to 99. */
-void SearchedPlayers_Add(u16 arg0) {
-    if (!Bss6F88_IsFull(&gSearchedPlayers)) {
-        Bss6F88_Push(&gSearchedPlayers, arg0);
-    }
-}
-#pragma opt_common_subs reset
 
 void *lbl_1_data_3970[4] = { 0, 0, (void *)EditTeam_Destroy, 0 };
-u32 lbl_1_bss_7150[4];
