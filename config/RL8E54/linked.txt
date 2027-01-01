@@ -883,6 +883,7 @@ libs/RVL_SDK/bte/wbt_ext.c
 libs/RVL_SDK/db/db.c
 libs/RVL_SDK/dsp/dsp_debug.c
 libs/RVL_SDK/dvd/dvdDeviceError.c
+libs/RVL_SDK/dvd/dvd_broadway.c
 libs/RVL_SDK/dvd/dvderror.c
 libs/RVL_SDK/dvd/dvdidutils.c
 libs/RVL_SDK/dvd/dvdqueue.c
@@ -892,6 +893,7 @@ libs/RVL_SDK/esp/esp.c
 libs/RVL_SDK/euart/euart.c
 libs/RVL_SDK/exi/EXIBios.c
 libs/RVL_SDK/exi/EXIUart.c
+libs/RVL_SDK/fs/fs.c
 libs/RVL_SDK/gx/GXAttr.c
 libs/RVL_SDK/gx/GXBump.c
 libs/RVL_SDK/gx/GXFifo.c
@@ -904,6 +906,7 @@ libs/RVL_SDK/gx/GXTev.c
 libs/RVL_SDK/hbm/nw4hbm/ut/ut_TagProcessorBase.cpp
 libs/RVL_SDK/ipc/ipcMain.c
 libs/RVL_SDK/ipc/ipcProfile.c
+libs/RVL_SDK/ipc/ipcclt.c
 libs/RVL_SDK/ipc/memory.c
 libs/RVL_SDK/mem/mem_allocator.c
 libs/RVL_SDK/mem/mem_expHeap.c
@@ -944,6 +947,7 @@ libs/RVL_SDK/vi/vi3in1.c
 libs/RVL_SDK/wenc/wenc.c
 libs/RVL_SDK/wpad/WPADEncrypt.c
 libs/RVL_SDK/wpad/WPADHIDParser.c
+libs/RVL_SDK/wud/WUD.c
 libs/RVL_SDK/wud/WUDHidHost.c
 libs/Runtime/GCN_mem_alloc.c
 libs/Runtime/Src/Gecko_ExceptionPPC.cp
@@ -956,6 +960,7 @@ libs/THP/THPVideoDecode_3.c
 libs/THP/THPVideoDecode_4.c
 libs/from/cf/PowerPC_EABI_Support/src/Runtime/runtime.c
 libs/from/cf/RVL_SDK/ax/AXAlloc.c
+libs/from/cf/RVL_SDK/dsp/dsp_task.c
 libs/from/cf/RVL_SDK/dvd/dvdFatal.c
 libs/from/cf/RVL_SDK/gx/GXTransform.c
 libs/from/cf/RVL_SDK/hbm/homebutton/HBMAxSound.cpp
@@ -992,6 +997,7 @@ libs/from/cf/RVL_SDK/os/__ppc_eabi_init.cpp
 libs/from/cf/Runtime/src/__mem.c
 libs/from/cf/lib/nw4r/ut/ut_list.cpp
 libs/from/ipl/RVL_SDK/os/OS.c
+libs/from/ipl/RVL_SDK/vi/vi.c
 libs/from/mp8/dolphin/gx/GXTexture.c
 libs/from/rumble/RVL_SDK/wpad/WPADMem.c
 libs/from/rumble/RVL_SDK/wpad/WPADMem2.c
