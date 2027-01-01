@@ -71,6 +71,10 @@ Detalle en [Estadios](estadios.md#viento).
 | En los partidos simulados no se registran los jonrones que dan la vuelta al marcador: las dos condiciones de salida son complementarias | [`SimMatch_NoteComebackHomeRun`](https://github.com/HopeAero/mlbpp08-decomp/blob/0307d7af3558/src/game/quick_play/sim_match.c#L4804) |
 | En un día despejado, la iluminación de la 5.ª entrada es la de un día nublado: los límites de las luces y del cielo difieren en una entrada | [`StadiumView_SetTimeOfDay`](https://github.com/HopeAero/mlbpp08-decomp/blob/0307d7af3558/src/game/stadium/stadium_view.c#L580) |
 | Las zonas calientes y frías se dibujan cuadradas: se pasa el ancho también como alto | [`strike_zone.c`](https://github.com/HopeAero/mlbpp08-decomp/blob/0307d7af3558/src/game/match/at_bat/strike_zone.c#L709) |
+| La ayuda según el marcador no usa nunca el modo 1, el más suave hacia los defensores (0,8), pensado para una ventaja de 3 o 4 carreras: `lead < 0` se comprueba después de volver positivo `lead` | [`Bat_RollCatchUpHelp`](https://github.com/HopeAero/mlbpp08-decomp/blob/d6b6a9fc6ed3/src/game/match/at_bat/bat.c#L1630) |
+| Un swing tardío no produce nunca el foul tip de esta rama: pide `dx < 0.4 * radius` y `dx > 0.6 * radius` a la vez | [`Bat_ResolveSwing`](https://github.com/HopeAero/mlbpp08-decomp/blob/d6b6a9fc6ed3/src/game/match/at_bat/bat.c#L2378) |
+| Contra un bateador que jala, los jardineros de la CPU se mueven al lado contrario: con un bateador diestro, la formación 3, que pone al jardinero central en x = +19,4, el lado de primera base | [`CpuField_ChooseFormation`](https://github.com/HopeAero/mlbpp08-decomp/blob/d6b6a9fc6ed3/src/game/match/at_bat/cpu_bat.c#L2512) |
+| El error de un lanzamiento crece con la distancia al centro de la zona, pero solo la parte vertical se divide entre 251,86, de modo que la horizontal cuenta mucho más. Posible paréntesis mal puesto | [`Pitch_ScatterTarget`](https://github.com/HopeAero/mlbpp08-decomp/blob/d6b6a9fc6ed3/src/game/match/at_bat/pitch_delivery.c#L184) |
 
 ## Restos de depuración
 

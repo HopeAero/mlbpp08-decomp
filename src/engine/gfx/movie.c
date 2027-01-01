@@ -1,5 +1,6 @@
 /* Functions from 0x80050D28 to 0x80051474. */
 #include "common.h"
+#include "engine/scene/types.h"
 #include "engine/gfx/gfx.h"
 #include "engine/types.h"
 #include "engine/scene/node.h"
@@ -44,13 +45,32 @@ extern struct { u8 unk0[32]; } gMem2Heap;
 
 
 
+/* The film that is playing. There is one (gMovie). */
+typedef struct Movie {
+    /* 00 */ char *name;
+    /* 04 */ void *buffer;       /* work memory of the THP player */
+    /* 08 */ s32 width;
+    /* 0C */ s32 height;
+    /* 10 */ u8 pad10[0x10];
+    /* 20 */ u32 count;
+    /* 24 */ s32 frame;
+    /* 28 */ u32 top;
+    /* 2C */ u32 state;          /* step of Movie_UpdateLoad */
+} Movie;
+
+/* The node that draws it. */
+typedef struct MovieView {
+    /* 00 */ Node node;
+    /* 40 */ Movie *movie;
+} MovieView;
+
 #pragma cplusplus on
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus on
 extern "C" void Node_Update(void *);
 extern "C" s32 MovieView_Destroy(s32 arg0, int arg1);
-extern "C" void MovieView_Draw(void *arg0);
+extern "C" void MovieView_Draw(MovieView *arg0);
 
 #pragma cplusplus reset
 #pragma pop
@@ -232,13 +252,14 @@ extern "C" void (PtmfHolder::*lbl_80156098)(s32);
 extern "C" void (PtmfHolder::*lbl_801560A4)(s32);
 #pragma cplusplus reset
 
-void Movie_Create(void *arg0) {
+void Movie_Create(void *arg0_) {
+    Movie *arg0 = arg0_;
     extern void *gMovie;
     gMovie = arg0;
-    M2C_FIELD(arg0, char **, 0) = "";
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    arg0->name = "";
+    arg0->buffer = 0;
+    arg0->frame = 0;
+    arg0->top = 0;
 }
 
 #pragma push
@@ -258,16 +279,16 @@ void *Movie_Destroy(void *arg0, s32 arg1) {
     u8 col1[4];
     u8 col0[4];
     u32 packed;
-    s32 obj;
+    void *obj;
     extern void *gMovie;
 
     if (arg0 != 0) {
-        obj = M2C_FIELD(arg0, s32 *, 4);
+        obj = ((Movie *)arg0)->buffer;
         THPPlayer_Stop();
         THPPlayer_Close();
-        if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-            Memory_Free((void *)M2C_FIELD(arg0, s32 *, 4));
-            M2C_FIELD(arg0, s32 *, 4) = 0;
+        if (((Movie *)arg0)->buffer != 0) {
+            Memory_Free(((Movie *)arg0)->buffer);
+            ((Movie *)arg0)->buffer = 0;
         }
         THPPlayer_Quit();
         if (obj != 0) {
@@ -318,12 +339,13 @@ void *Movie_Destroy(void *arg0, s32 arg1) {
 #pragma scheduling on
 #pragma scheduling reset
 
-BOOL Movie_InitPlayer(void *arg0) {
+BOOL Movie_InitPlayer(void *arg0_) {
+    Movie *arg0 = arg0_;
     s32 THPPlayer_Init(s32);
     s32 AIInit(s32);
     AIInit(0);
     THPPlayer_Init(0);
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    arg0->state = 0;
     return TRUE;
 }
 
@@ -333,7 +355,8 @@ BOOL Movie_InitPlayer(void *arg0) {
 #pragma scheduling once
 #pragma scheduling 750
 #pragma dont_inline on
-void Movie_Release(void *arg0) {
+void Movie_Release(void *arg0_) {
+    Movie *arg0 = arg0_;
     void THPPlayer_Close();
     void THPPlayer_Quit();
     M2C_UNK GXFlush();
@@ -346,13 +369,13 @@ void Movie_Release(void *arg0) {
     u8 col1[4];
     u8 col2[4];
     u32 packed;
-    s32 obj = M2C_FIELD(arg0, s32 *, 4);
+    void *obj = arg0->buffer;
 
     THPPlayer_Stop();
     THPPlayer_Close();
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        Memory_Free((void *)M2C_FIELD(arg0, s32 *, 4));
-        M2C_FIELD(arg0, s32 *, 4) = 0;
+    if (arg0->buffer != 0) {
+        Memory_Free(arg0->buffer);
+        arg0->buffer = 0;
     }
     THPPlayer_Quit();
     if (obj != 0) {
@@ -426,11 +449,12 @@ void Movie_StopOnError(void *arg0) {
 }
 
 extern void *lbl_80156128[];
-void *MovieView_Create(void *arg0) {
+void *MovieView_Create(void *arg0_) {
+    MovieView *arg0 = arg0_;
     Node_Init(arg0);
-    M2C_FIELD(arg0, void **, 0x0) = ((u8 *)lbl_80156128);
+    arg0->node.vtbl = lbl_80156128;
     Node_SetDrawPass(arg0, 5);
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    arg0->movie = 0;
     return arg0;
 }
 
@@ -443,29 +467,27 @@ s32 MovieView_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 #pragma peephole reset
-void MovieView_SetMovie(void *arg0, void *arg1_) {
-    s32 arg1 = (s32)arg1_;
-    M2C_FIELD(arg0, s32 *, 0x40) = arg1;
+void MovieView_SetMovie(void *arg0, void *arg1) {
+    ((MovieView *)arg0)->movie = arg1;
 }
 
 #pragma dont_inline on
-void MovieView_Draw(void *arg0) {
+void MovieView_Draw(MovieView *arg0) {
     s32 saved;
     GfxState *gfx;
-    void *obj = M2C_FIELD(arg0, void **, 0x40);
+    Movie *obj = arg0->movie;
 
     if (obj != NULL && THPPlayer_GetState() == 2) {
         RenderState_Use(0);
         gfx = Engine_GetGraphics();
         saved = Gfx_IsLightingOn(gGraphics);
-        THPPlayer_DrawCurrentFrame(&gfx->renderMode, M2C_FIELD(obj, s32 *, 0x24), M2C_FIELD(obj, s32 *, 0x28),
-                    M2C_FIELD(obj, s32 *, 0x8), M2C_FIELD(obj, s32 *, 0xC));
+        THPPlayer_DrawCurrentFrame(&gfx->renderMode, obj->frame, obj->top,
+                    obj->width, obj->height);
         Gfx_SetLighting(gGraphics, 0);
         THPPlayer_EndDraw();
         Gfx_SetLighting(gGraphics, saved);
     }
 }
-typedef struct Movie_80051240 { s32 unk0; void *buffer; u8 pad8[0x20 - 8]; u32 count; s32 frame; u32 top; u32 state; } Movie_80051240;
 /* Loads the boot movie one step per call: open, read the header, prepare, allocate the work buffer, start with a random audio track. */
 s32 Movie_UpdateLoad(void *arg0, void *arg1) {
     void THPPlayer_Close();
@@ -482,7 +504,7 @@ s32 Movie_UpdateLoad(void *arg0, void *arg1) {
     s32 THPPlayer_UpdateReadComponents(void);
     s32 THPPlayer_EndOpen(s32);
     u32 OSGetTick(void);
-    Movie_80051240 *p = arg0;
+    Movie *p = arg0;
 
     switch (p->state) {
     case 0:

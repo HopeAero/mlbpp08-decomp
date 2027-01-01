@@ -8,16 +8,42 @@
 #include "engine/model/shape.h"
 
 #pragma cplusplus on
-struct Vec4_42730 {
-    f32 x, y, z, w;
-    Vec4_42730(f32 x_, f32 y_, f32 z_, f32 w_) : x(x_), y(y_), z(z_), w(w_) {}
-} __attribute__((aligned(16)));
 #pragma cplusplus reset
 
 #pragma cplusplus on
-/* a pointer to a method as the compiler writes it: the offset of the object, no virtual index, the function */
-typedef void (PtmfHolder::*StepMethod)();
-typedef void (PtmfHolder::*FadeMethod)(s32);
+/* A file of the console's NAND memory, moved in the background in blocks of 16 KB through an aligned buffer. state is called
+   with 2 when it is left, 1 when it is entered and 0 on each frame (NandFile_Update). */
+struct NandFile {
+    /* 000 */ void **vtbl;
+    /* 004 */ u8 fileInfo[0x8C];     /* NANDFileInfo */
+    /* 090 */ u8 commandBlock[0xBC]; /* NANDCommandBlock */
+    /* 14C */ s32 requestKind;       /* 0 none, 1 check, 2 open check, 3 create, 4 read, 5 write, 6 delete, 7 create directory */
+    /* 150 */ s32 path;
+    /* 154 */ u8 permission;
+    /* 158 */ s32 result;            /* 0 done, 1 working, negative: error */
+    /* 15C */ u8 fileOpen;
+    /* 15D */ u8 ioDone;             /* the callback of the last call came */
+    /* 160 */ s32 ioResult;
+    /* 164 */ s32 checkAnswer;       /* what NANDCheckAsync says is missing, in bits */
+    /* 168 */ u8 *buffer;            /* the block being moved */
+    /* 16C */ s32 filePos;
+    /* 170 */ s32 bytesLeft;
+    /* 174 */ s32 size;
+    /* 178 */ s32 start;             /* first byte asked for; the blocks start at a multiple of 16 KB */
+    /* 17C */ u8 *data;
+    /* 180 */ s32 dataPos;
+    /* 184 */ u8 *workArea;          /* for NANDSimpleSafeOpenAsync */
+    /* 188 */ u8 pad188[8];
+    /* 190 */ s32 waitFrames;        /* frames before trying again when the NAND is busy */
+    /* 194 */ u8 waiting;
+    /* 198 */ s32 checkBlocks;
+    /* 19C */ s32 checkFiles;
+    /* 1A0 */ void (NandFile::*state)(s32);
+    /* 1AC */ s32 substate;
+    /* 1B0 */ s32 step;
+};
+typedef struct NandFile NandFile;
+typedef void (NandFile::*StateMethod)(s32);
 extern "C" MethodData lbl_80155FFC;
 extern "C" MethodData lbl_80155FF0;
 extern "C" MethodData lbl_80155FD8;
@@ -43,7 +69,7 @@ extern void* memset(void*, int, u32);
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus on
-extern "C" void *NandFile_Destroy(void *arg0, int arg1);
+extern "C" void *NandFile_Destroy(NandFile *arg0, int arg1);
 
 #pragma cplusplus reset
 #pragma pop
@@ -62,17 +88,9 @@ extern "C" void *NandFile_Destroy(void *arg0, int arg1);
 #pragma schedule twice
 #pragma scheduling reset
 
-#define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
-#define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
-#define ABS_466D8(a) ((a) >= 0 ? (a) : -(a))
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
-#define GFX_MAX(a, b) ((a) > (b) ? (a) : (b))
-#define GFX_MIN(a, b) ((a) > (b) ? (b) : (a))
-#define GFX_ABS(a) ((a) >= 0 ? (a) : -(a))
 
 #pragma scheduling 603
 #pragma scheduling 750
@@ -82,12 +100,10 @@ extern "C" void *NandFile_Destroy(void *arg0, int arg1);
 
 #pragma push
 #pragma fp_contract off
-#define GX_FIFO_F32 (*(volatile f32 *)0xCC008000)
 
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
-#define GX_FIFO_F32_8004A0B0 (*(volatile f32 *)0xCC008000)
 
 #pragma pop
 
@@ -95,13 +111,8 @@ extern "C" void *NandFile_Destroy(void *arg0, int arg1);
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
-#define GX_FIFO_F32_8004ABA4 (*(volatile f32 *)0xCC008000)
 
 #pragma pop
-
-#define MAX_4C3E0(a, b) ((a) > (b) ? (a) : (b))
-#define MIN_4C3E0(a, b) ((a) > (b) ? (b) : (a))
-#define ABS_4C3E0(a) ((a) >= 0 ? (a) : -(a))
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -123,9 +134,6 @@ extern "C" void *NandFile_Destroy(void *arg0, int arg1);
 #pragma opt_optimizecontrolflow reset
 #pragma cplusplus reset
 
-#define GX_FIFO_S16_8004DD84 (*(volatile s16 *)0xCC008000)
-/* Draws the "HOME button not available" icon with the given opacity and puts the renderer state back. */
-
 #pragma opt_propagation off
 #pragma opt_propagation reset
 
@@ -137,17 +145,17 @@ extern "C" void *NandFile_Destroy(void *arg0, int arg1);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" PtmfHolder *NandFile_Create(PtmfHolder *arg0) {
+extern "C" NandFile *NandFile_Create(NandFile *arg0) {
     extern void *lbl_801560F0[];
-    extern void *gNandFile;
-    void (PtmfHolder::*callback)(s32);
-    *(void **)arg0 = ((unsigned int *)lbl_801560F0);
+    extern NandFile *gNandFile;
+    void (NandFile::*callback)(s32);
+    arg0->vtbl = lbl_801560F0;
     arg0->requestKind = 0;
     arg0->path = 0;
     arg0->fileOpen = 0;
     arg0->result = 0;
     arg0->ioResult = 0;
-    arg0->cardFlags = 0;
+    arg0->checkAnswer = 0;
     arg0->buffer = 0;
     arg0->filePos = 0;
     arg0->bytesLeft = 0;
@@ -155,33 +163,33 @@ extern "C" PtmfHolder *NandFile_Create(PtmfHolder *arg0) {
     arg0->start = 0;
     arg0->data = 0;
     arg0->dataPos = 0;
-    M2C_FIELD(arg0, s32 *, 0x184) = 0;
+    arg0->workArea = 0;
     arg0->waitFrames = 0xA;
     arg0->waiting = 0;
-    arg0->pmf1A0 = *(FadeMethod *)&lbl_80155F90;
-    callback = *(FadeMethod *)&lbl_80155F9C;
-    (arg0->*arg0->pmf1A0)(2);
-    arg0->pmf1A0 = callback;
-    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    (arg0->*arg0->pmf1A0)(1);
+    arg0->state = *(StateMethod *)&lbl_80155F90;
+    callback = *(StateMethod *)&lbl_80155F9C;
+    (arg0->*arg0->state)(2);
+    arg0->state = callback;
+    arg0->substate = 0;
+    arg0->step = 0;
+    (arg0->*arg0->state)(1);
     gNandFile = arg0;
     return arg0;
 }
 #pragma cplusplus reset
 
-void *NandFile_Destroy(void *arg0, int arg1) {
+void *NandFile_Destroy(NandFile *arg0, int arg1) {
     extern void *lbl_801560F0[];
-    extern void *gNandFile;
+    extern NandFile *gNandFile;
     if (arg0 != 0) {
-        *(void **)arg0 = ((unsigned int *)lbl_801560F0);
-        if (*(int *)((char *)arg0 + 0x184) != 0) {
-            Memory_Free((void *)(*(int *)((char *)arg0 + 0x184)));
-            *(int *)((char *)arg0 + 0x184) = 0;
+        arg0->vtbl = lbl_801560F0;
+        if (arg0->workArea != 0) {
+            Memory_Free(arg0->workArea);
+            arg0->workArea = 0;
         }
-        if (*(int *)((char *)arg0 + 0x168) != 0) {
-            Memory_Free((void *)(*(int *)((char *)arg0 + 0x168)));
-            *(int *)((char *)arg0 + 0x168) = 0;
+        if (arg0->buffer != 0) {
+            Memory_Free(arg0->buffer);
+            arg0->buffer = 0;
         }
         Exit_SetBlocked(0);
         gNandFile = 0;
@@ -190,56 +198,56 @@ void *NandFile_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-s32 NandFile_AllocBuffers(void *arg0) {
+s32 NandFile_AllocBuffers(NandFile *arg0) {
     void DCFlushRange(void *, u32);
-    s32 temp_r0;
-    s32 temp_r3;
-    s32 temp_r3_2;
+    u8 *old;
+    u8 *buffer;
+    u8 *workArea;
 
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x184);
-    if (temp_r0 != 0) {
-        Memory_Free((void *)temp_r0);
-        M2C_FIELD(arg0, s32 *, 0x184) = 0;
+    old = arg0->workArea;
+    if (old != 0) {
+        Memory_Free(old);
+        arg0->workArea = 0;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x168) != 0) {
-        Memory_Free((void *)M2C_FIELD(arg0, s32 *, 0x168));
-        M2C_FIELD(arg0, s32 *, 0x168) = 0;
+    if (arg0->buffer != 0) {
+        Memory_Free(arg0->buffer);
+        arg0->buffer = 0;
     }
-    temp_r3 = (s32)Heap_AllocFromTail(&gMem2Heap, 0x4000, 0x40);
-    M2C_FIELD(arg0, s32 *, 0x168) = temp_r3;
-    if (temp_r3 == 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x184) != 0) {
-            Memory_Free((void *)M2C_FIELD(arg0, s32 *, 0x184));
-            M2C_FIELD(arg0, s32 *, 0x184) = 0;
+    buffer = Heap_AllocFromTail(&gMem2Heap, 0x4000, 0x40);
+    arg0->buffer = buffer;
+    if (buffer == 0) {
+        if (arg0->workArea != 0) {
+            Memory_Free(arg0->workArea);
+            arg0->workArea = 0;
         }
-        if (M2C_FIELD(arg0, s32 *, 0x168) != 0) {
-            Memory_Free((void *)M2C_FIELD(arg0, s32 *, 0x168));
-            M2C_FIELD(arg0, s32 *, 0x168) = 0;
-        }
-        return 0;
-    }
-    memset((void *)temp_r3, 0, 0x4000);
-    DCFlushRange((void *)M2C_FIELD(arg0, s32 *, 0x168), 0x4000);
-    temp_r3_2 = (s32)Heap_AllocFromTail(&gMem2Heap, 0x4000, 0x40);
-    M2C_FIELD(arg0, s32 *, 0x184) = temp_r3_2;
-    if (temp_r3_2 == 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x184) != 0) {
-            Memory_Free((void *)M2C_FIELD(arg0, s32 *, 0x184));
-            M2C_FIELD(arg0, s32 *, 0x184) = 0;
-        }
-        if (M2C_FIELD(arg0, s32 *, 0x168) != 0) {
-            Memory_Free((void *)M2C_FIELD(arg0, s32 *, 0x168));
-            M2C_FIELD(arg0, s32 *, 0x168) = 0;
+        if (arg0->buffer != 0) {
+            Memory_Free(arg0->buffer);
+            arg0->buffer = 0;
         }
         return 0;
     }
-    memset((void *)temp_r3_2, 0, 0x4000);
-    DCFlushRange((void *)M2C_FIELD(arg0, s32 *, 0x184), 0x4000);
+    memset(buffer, 0, 0x4000);
+    DCFlushRange(arg0->buffer, 0x4000);
+    workArea = Heap_AllocFromTail(&gMem2Heap, 0x4000, 0x40);
+    arg0->workArea = workArea;
+    if (workArea == 0) {
+        if (arg0->workArea != 0) {
+            Memory_Free(arg0->workArea);
+            arg0->workArea = 0;
+        }
+        if (arg0->buffer != 0) {
+            Memory_Free(arg0->buffer);
+            arg0->buffer = 0;
+        }
+        return 0;
+    }
+    memset(workArea, 0, 0x4000);
+    DCFlushRange(arg0->workArea, 0x4000);
     return 1;
 }
 
 #pragma cplusplus on
-extern "C" void NandFile_Update(PtmfHolder *arg0) { (arg0->*(arg0->pmf1A0))(0); }
+extern "C" void NandFile_Update(NandFile *arg0) { (arg0->*(arg0->state))(0); }
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -255,19 +263,19 @@ extern "C" void NandFile_Update(PtmfHolder *arg0) { (arg0->*(arg0->pmf1A0))(0); 
 
 #pragma cplusplus reset
 
-s32 NandFile_IsBusy(void *arg0) {
-    if ((s32) M2C_FIELD(arg0, u8 *, 0x15C) != 0) {
+s32 NandFile_IsBusy(NandFile *arg0) {
+    if (arg0->fileOpen != 0) {
         return 1;
     }
-    return (M2C_FIELD(arg0, s32 *, 0x158) - 1) == 0;
+    return (arg0->result - 1) == 0;
 }
 
-s32 NandFile_GetResult(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x158);
+s32 NandFile_GetResult(NandFile *arg0) {
+    return arg0->result;
 }
 
-s32 NandFile_GetCheckAnswer(void *arg0) {
-    s32 v = *(s32 *)((char *)arg0 + 0x164);
+s32 NandFile_GetCheckAnswer(NandFile *arg0) {
+    s32 v = arg0->checkAnswer;
     if (v & 1) {
         v = 1;
     } else if (v & 2) {
@@ -282,107 +290,8 @@ s32 NandFile_GetCheckAnswer(void *arg0) {
 
 #pragma cplusplus on
 /* Opens the file for reading and closes it again, to see that it can be read. */
-extern "C" s32 NandFile_StartOpenCheck(PtmfHolder *arg0, s32 arg1) {
-    void (PtmfHolder::*callback)(s32);
-    s32 busy;
-    if (M2C_FIELD(arg0, u8 *, 0x15C) != 0) busy = 1;
-    else busy = M2C_FIELD(arg0, s32 *, 0x158) == 1;
-    if (busy != 0) return 0;
-    M2C_FIELD(arg0, s32 *, 0x150) = arg1;
-    M2C_FIELD(arg0, s8 *, 0x154) = 0;
-    M2C_FIELD(arg0, s32 *, 0x158) = 1;
-    M2C_FIELD(arg0, s32 *, 0x164) = 0;
-    M2C_FIELD(arg0, s32 *, 0x160) = 0;
-    M2C_FIELD(arg0, s32 *, 0x174) = 0;
-    M2C_FIELD(arg0, s32 *, 0x178) = 0;
-    M2C_FIELD(arg0, s32 *, 0x17C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x180) = 0;
-    M2C_FIELD(arg0, s32 *, 0x16C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x170) = 0;
-    M2C_FIELD(arg0, s32 *, 0x190) = 10;
-    M2C_FIELD(arg0, s8 *, 0x194) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14C) = 2;
-    M2C_FIELD(arg0, s32 *, 0x158) = 1;
-    callback = *(FadeMethod *)&lbl_80155FA8;
-    (arg0->*arg0->pmf1A0)(2);
-    arg0->pmf1A0 = callback;
-    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    (arg0->*arg0->pmf1A0)(1);
-    return 1;
-}
-#pragma cplusplus reset
-
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-/* Creates the file, then writes size bytes of data into it. */
-extern "C" s32 NandFile_StartCreate(PtmfHolder *arg0, s32 arg1, void *arg2, u32 arg3, s8 arg4) {
-    void DCFlushRange(void *, u32);
-    void (PtmfHolder::*callback)(s32);
-    s32 busy;
-    if (M2C_FIELD(arg0, u8 *, 0x15C) != 0) busy = 1;
-    else busy = M2C_FIELD(arg0, s32 *, 0x158) == 1;
-    if (busy != 0) return 0;
-    DCFlushRange(arg2, arg3);
-    M2C_FIELD(arg0, s32 *, 0x158) = 1;
-    M2C_FIELD(arg0, s32 *, 0x164) = 0;
-    M2C_FIELD(arg0, s32 *, 0x160) = 0;
-    M2C_FIELD(arg0, s32 *, 0x180) = 0;
-    M2C_FIELD(arg0, s32 *, 0x16C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x170) = 0;
-    M2C_FIELD(arg0, s32 *, 0x190) = 10;
-    M2C_FIELD(arg0, s8 *, 0x194) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14C) = 3;
-    M2C_FIELD(arg0, s32 *, 0x150) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x158) = 1;
-    M2C_FIELD(arg0, s8 *, 0x154) = arg4;
-    M2C_FIELD(arg0, s32 *, 0x17C) = (s32)arg2;
-    M2C_FIELD(arg0, s32 *, 0x174) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x178) = 0;
-    callback = *(FadeMethod *)&lbl_80155FB4;
-    (arg0->*arg0->pmf1A0)(2);
-    arg0->pmf1A0 = callback;
-    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    (arg0->*arg0->pmf1A0)(1);
-    return 1;
-}
-
-#pragma use_lmw_stmw off
-extern "C" s32 NandFile_StartCreateDir(PtmfHolder *arg0, s32 arg1, s8 arg2) {
-    void (PtmfHolder::*callback)(s32);
-    s32 busy;
-    if (M2C_FIELD(arg0, u8 *, 0x15C) != 0) busy = 1;
-    else busy = M2C_FIELD(arg0, s32 *, 0x158) == 1;
-    if (busy != 0) return 0;
-    M2C_FIELD(arg0, s32 *, 0x150) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x158) = 1;
-    M2C_FIELD(arg0, s32 *, 0x164) = 0;
-    M2C_FIELD(arg0, s32 *, 0x160) = 0;
-    M2C_FIELD(arg0, s32 *, 0x174) = 0;
-    M2C_FIELD(arg0, s32 *, 0x178) = 0;
-    M2C_FIELD(arg0, s32 *, 0x17C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x180) = 0;
-    M2C_FIELD(arg0, s32 *, 0x16C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x170) = 0;
-    M2C_FIELD(arg0, s32 *, 0x190) = 10;
-    M2C_FIELD(arg0, s8 *, 0x194) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14C) = 7;
-    M2C_FIELD(arg0, s32 *, 0x158) = 1;
-    M2C_FIELD(arg0, s8 *, 0x154) = arg2;
-    callback = *(FadeMethod *)&lbl_80155FC0;
-    (arg0->*arg0->pmf1A0)(2);
-    arg0->pmf1A0 = callback;
-    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    (arg0->*arg0->pmf1A0)(1);
-    return 1;
-}
-#pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-extern "C" s32 NandFile_StartDelete(PtmfHolder *arg0, s32 arg1) {
-    void (PtmfHolder::*callback)(s32);
+extern "C" s32 NandFile_StartOpenCheck(NandFile *arg0, s32 arg1) {
+    void (NandFile::*callback)(s32);
     s32 busy;
     if (arg0->fileOpen != 0) busy = 1;
     else busy = arg0->result == 1;
@@ -390,7 +299,106 @@ extern "C" s32 NandFile_StartDelete(PtmfHolder *arg0, s32 arg1) {
     arg0->path = arg1;
     arg0->permission = 0;
     arg0->result = 1;
-    arg0->cardFlags = 0;
+    arg0->checkAnswer = 0;
+    arg0->ioResult = 0;
+    arg0->size = 0;
+    arg0->start = 0;
+    arg0->data = 0;
+    arg0->dataPos = 0;
+    arg0->filePos = 0;
+    arg0->bytesLeft = 0;
+    arg0->waitFrames = 10;
+    arg0->waiting = 0;
+    arg0->requestKind = 2;
+    arg0->result = 1;
+    callback = *(StateMethod *)&lbl_80155FA8;
+    (arg0->*arg0->state)(2);
+    arg0->state = callback;
+    arg0->substate = 0;
+    arg0->step = 0;
+    (arg0->*arg0->state)(1);
+    return 1;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+/* Creates the file, then writes size bytes of data into it. */
+extern "C" s32 NandFile_StartCreate(NandFile *arg0, s32 arg1, void *arg2, u32 arg3, s8 arg4) {
+    void DCFlushRange(void *, u32);
+    void (NandFile::*callback)(s32);
+    s32 busy;
+    if (arg0->fileOpen != 0) busy = 1;
+    else busy = arg0->result == 1;
+    if (busy != 0) return 0;
+    DCFlushRange(arg2, arg3);
+    arg0->result = 1;
+    arg0->checkAnswer = 0;
+    arg0->ioResult = 0;
+    arg0->dataPos = 0;
+    arg0->filePos = 0;
+    arg0->bytesLeft = 0;
+    arg0->waitFrames = 10;
+    arg0->waiting = 0;
+    arg0->requestKind = 3;
+    arg0->path = arg1;
+    arg0->result = 1;
+    arg0->permission = arg4;
+    arg0->data = (u8 *)arg2;
+    arg0->size = arg3;
+    arg0->start = 0;
+    callback = *(StateMethod *)&lbl_80155FB4;
+    (arg0->*arg0->state)(2);
+    arg0->state = callback;
+    arg0->substate = 0;
+    arg0->step = 0;
+    (arg0->*arg0->state)(1);
+    return 1;
+}
+
+#pragma use_lmw_stmw off
+extern "C" s32 NandFile_StartCreateDir(NandFile *arg0, s32 arg1, s8 arg2) {
+    void (NandFile::*callback)(s32);
+    s32 busy;
+    if (arg0->fileOpen != 0) busy = 1;
+    else busy = arg0->result == 1;
+    if (busy != 0) return 0;
+    arg0->path = arg1;
+    arg0->result = 1;
+    arg0->checkAnswer = 0;
+    arg0->ioResult = 0;
+    arg0->size = 0;
+    arg0->start = 0;
+    arg0->data = 0;
+    arg0->dataPos = 0;
+    arg0->filePos = 0;
+    arg0->bytesLeft = 0;
+    arg0->waitFrames = 10;
+    arg0->waiting = 0;
+    arg0->requestKind = 7;
+    arg0->result = 1;
+    arg0->permission = arg2;
+    callback = *(StateMethod *)&lbl_80155FC0;
+    (arg0->*arg0->state)(2);
+    arg0->state = callback;
+    arg0->substate = 0;
+    arg0->step = 0;
+    (arg0->*arg0->state)(1);
+    return 1;
+}
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus on
+extern "C" s32 NandFile_StartDelete(NandFile *arg0, s32 arg1) {
+    void (NandFile::*callback)(s32);
+    s32 busy;
+    if (arg0->fileOpen != 0) busy = 1;
+    else busy = arg0->result == 1;
+    if (busy != 0) return 0;
+    arg0->path = arg1;
+    arg0->permission = 0;
+    arg0->result = 1;
+    arg0->checkAnswer = 0;
     arg0->ioResult = 0;
     arg0->size = 0;
     arg0->start = 0;
@@ -402,83 +410,83 @@ extern "C" s32 NandFile_StartDelete(PtmfHolder *arg0, s32 arg1) {
     arg0->waiting = 0;
     arg0->requestKind = 6;
     arg0->result = 1;
-    callback = *(FadeMethod *)&lbl_80155FCC;
-    (arg0->*arg0->pmf1A0)(2);
-    arg0->pmf1A0 = callback;
-    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    (arg0->*arg0->pmf1A0)(1);
+    callback = *(StateMethod *)&lbl_80155FCC;
+    (arg0->*arg0->state)(2);
+    arg0->state = callback;
+    arg0->substate = 0;
+    arg0->step = 0;
+    (arg0->*arg0->state)(1);
     return 1;
 }
 
 #pragma use_lmw_stmw reset
-extern "C" s32 NandFile_Reset(PtmfHolder *arg0) {
-    void (PtmfHolder::*callback)(s32);
+extern "C" s32 NandFile_Reset(NandFile *arg0) {
+    void (NandFile::*callback)(s32);
     s32 busy;
-    if (M2C_FIELD(arg0, u8 *, 0x15C) != 0) busy = 1;
-    else busy = M2C_FIELD(arg0, s32 *, 0x158) == 1;
+    if (arg0->fileOpen != 0) busy = 1;
+    else busy = arg0->result == 1;
     if (busy != 0) return 0;
-    M2C_FIELD(arg0, s32 *, 0x150) = 0;
-    M2C_FIELD(arg0, s8 *, 0x154) = 0;
-    M2C_FIELD(arg0, s32 *, 0x164) = 0;
-    M2C_FIELD(arg0, s32 *, 0x160) = 0;
-    M2C_FIELD(arg0, s32 *, 0x174) = 0;
-    M2C_FIELD(arg0, s32 *, 0x178) = 0;
-    M2C_FIELD(arg0, s32 *, 0x17C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x180) = 0;
-    M2C_FIELD(arg0, s32 *, 0x16C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x170) = 0;
-    M2C_FIELD(arg0, s32 *, 0x190) = 0xA;
-    M2C_FIELD(arg0, s8 *, 0x194) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x158) = 0;
-    callback = *(FadeMethod *)&lbl_80155FD8;
-    (arg0->*arg0->pmf1A0)(2);
-    arg0->pmf1A0 = callback;
-    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    (arg0->*arg0->pmf1A0)(1);
+    arg0->path = 0;
+    arg0->permission = 0;
+    arg0->checkAnswer = 0;
+    arg0->ioResult = 0;
+    arg0->size = 0;
+    arg0->start = 0;
+    arg0->data = 0;
+    arg0->dataPos = 0;
+    arg0->filePos = 0;
+    arg0->bytesLeft = 0;
+    arg0->waitFrames = 0xA;
+    arg0->waiting = 0;
+    arg0->requestKind = 0;
+    arg0->result = 0;
+    callback = *(StateMethod *)&lbl_80155FD8;
+    (arg0->*arg0->state)(2);
+    arg0->state = callback;
+    arg0->substate = 0;
+    arg0->step = 0;
+    (arg0->*arg0->state)(1);
     return 1;
 }
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-extern "C" s32 NandFile_StartCheck(PtmfHolder *arg0, s32 arg1, s32 arg2) {
-    void (PtmfHolder::*callback)(s32);
+extern "C" s32 NandFile_StartCheck(NandFile *arg0, s32 arg1, s32 arg2) {
+    void (NandFile::*callback)(s32);
     s32 busy;
-    if (M2C_FIELD(arg0, u8 *, 0x15C) != 0) busy = 1;
-    else busy = M2C_FIELD(arg0, s32 *, 0x158) == 1;
+    if (arg0->fileOpen != 0) busy = 1;
+    else busy = arg0->result == 1;
     if (busy != 0) return 0;
-    M2C_FIELD(arg0, s32 *, 0x198) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x150) = 0;
-    M2C_FIELD(arg0, s8 *, 0x154) = 0;
-    M2C_FIELD(arg0, s32 *, 0x158) = 1;
-    M2C_FIELD(arg0, s32 *, 0x164) = 0;
-    M2C_FIELD(arg0, s32 *, 0x160) = 0;
-    M2C_FIELD(arg0, s32 *, 0x174) = 0;
-    M2C_FIELD(arg0, s32 *, 0x178) = 0;
-    M2C_FIELD(arg0, s32 *, 0x17C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x180) = 0;
-    M2C_FIELD(arg0, s32 *, 0x16C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x170) = 0;
-    M2C_FIELD(arg0, s32 *, 0x190) = 0xA;
-    M2C_FIELD(arg0, s8 *, 0x194) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14C) = 1;
-    M2C_FIELD(arg0, s32 *, 0x19C) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x158) = 1;
-    callback = *(FadeMethod *)&lbl_80155FE4;
-    (arg0->*arg0->pmf1A0)(2);
-    arg0->pmf1A0 = callback;
-    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    (arg0->*arg0->pmf1A0)(1);
+    arg0->checkBlocks = arg1;
+    arg0->path = 0;
+    arg0->permission = 0;
+    arg0->result = 1;
+    arg0->checkAnswer = 0;
+    arg0->ioResult = 0;
+    arg0->size = 0;
+    arg0->start = 0;
+    arg0->data = 0;
+    arg0->dataPos = 0;
+    arg0->filePos = 0;
+    arg0->bytesLeft = 0;
+    arg0->waitFrames = 0xA;
+    arg0->waiting = 0;
+    arg0->requestKind = 1;
+    arg0->checkFiles = arg2;
+    arg0->result = 1;
+    callback = *(StateMethod *)&lbl_80155FE4;
+    (arg0->*arg0->state)(2);
+    arg0->state = callback;
+    arg0->substate = 0;
+    arg0->step = 0;
+    (arg0->*arg0->state)(1);
     return 1;
 }
 #pragma use_lmw_stmw on
 
-extern "C" s32 NandFile_StartRead(PtmfHolder *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
+extern "C" s32 NandFile_StartRead(NandFile *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
     void DCFlushRange(void *, u32);
-    void (PtmfHolder::*callback)(s32);
+    void (NandFile::*callback)(s32);
     s32 busy;
     if (arg0->fileOpen != 0) busy = 1;
     else busy = arg0->result == 1;
@@ -486,7 +494,7 @@ extern "C" s32 NandFile_StartRead(PtmfHolder *arg0, s32 arg1, void *arg2, s32 ar
     DCFlushRange(arg2, arg3);
     arg0->permission = 0;
     arg0->result = 1;
-    arg0->cardFlags = 0;
+    arg0->checkAnswer = 0;
     arg0->ioResult = 0;
     arg0->dataPos = 0;
     arg0->filePos = 0;
@@ -496,21 +504,21 @@ extern "C" s32 NandFile_StartRead(PtmfHolder *arg0, s32 arg1, void *arg2, s32 ar
     arg0->requestKind = 4;
     arg0->path = arg1;
     arg0->result = 1;
-    arg0->data = (s32)arg2;
+    arg0->data = (u8 *)arg2;
     arg0->size = arg3;
     arg0->start = arg4;
-    callback = *(FadeMethod *)&lbl_80155FF0;
-    (arg0->*arg0->pmf1A0)(2);
-    arg0->pmf1A0 = callback;
-    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    (arg0->*arg0->pmf1A0)(1);
+    callback = *(StateMethod *)&lbl_80155FF0;
+    (arg0->*arg0->state)(2);
+    arg0->state = callback;
+    arg0->substate = 0;
+    arg0->step = 0;
+    (arg0->*arg0->state)(1);
     return 1;
 }
 
-extern "C" s32 NandFile_StartWrite(PtmfHolder *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
+extern "C" s32 NandFile_StartWrite(NandFile *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
     void DCFlushRange(void *, u32);
-    void (PtmfHolder::*callback)(s32);
+    void (NandFile::*callback)(s32);
     s32 busy;
     if (arg0->fileOpen != 0) busy = 1;
     else busy = arg0->result == 1;
@@ -518,7 +526,7 @@ extern "C" s32 NandFile_StartWrite(PtmfHolder *arg0, s32 arg1, void *arg2, s32 a
     DCFlushRange(arg2, arg3);
     arg0->permission = 0;
     arg0->result = 1;
-    arg0->cardFlags = 0;
+    arg0->checkAnswer = 0;
     arg0->ioResult = 0;
     arg0->dataPos = 0;
     arg0->filePos = 0;
@@ -528,15 +536,15 @@ extern "C" s32 NandFile_StartWrite(PtmfHolder *arg0, s32 arg1, void *arg2, s32 a
     arg0->requestKind = 5;
     arg0->path = arg1;
     arg0->result = 1;
-    arg0->data = (s32)arg2;
+    arg0->data = (u8 *)arg2;
     arg0->size = arg3;
     arg0->start = arg4;
-    callback = *(FadeMethod *)&lbl_80155FFC;
-    (arg0->*arg0->pmf1A0)(2);
-    arg0->pmf1A0 = callback;
-    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    (arg0->*arg0->pmf1A0)(1);
+    callback = *(StateMethod *)&lbl_80155FFC;
+    (arg0->*arg0->state)(2);
+    arg0->state = callback;
+    arg0->substate = 0;
+    arg0->step = 0;
+    (arg0->*arg0->state)(1);
     return 1;
 }
 
@@ -550,142 +558,115 @@ void NandFile_UpdateIdle(void) {
 
 }
 #pragma cplusplus on
-/* Transfer part of the NAND file: the file is moved in blocks of 16 KB through an aligned buffer. */
-struct SaveIo_8004F594 {
-    char pad0[0x150];
-    s32 path;
-    char pad154[0x15C - 0x154];
-    u8 fileOpen;
-    u8 ioDone;
-    char pad15E[2];
-    s32 ioResult;
-    s32 cardFlags;
-    void *buffer;
-    s32 filePos;
-    s32 bytesLeft;
-    s32 size;
-    s32 start;
-    u8 *data;
-    s32 dataPos;
-    s32 workArea;
-    char pad188[0x190 - 0x188];
-    s32 waitFrames;
-    u8 waiting;
-    char pad195[0x1A0 - 0x195];
-    void (PtmfHolder::*state)(s32);
-    s32 substate;
-    s32 step;
-};
 extern "C" MethodData lbl_80156008;
 extern "C" void NandFile_OnIoDone(s32);
 extern "C" void DCFlushRange(void *, u32);
-extern "C" s32 NandFile_CheckResult(PtmfHolder *, s32);
-extern "C" s32 NANDSimpleSafeOpenAsync(s32, void *, s32, s32, s32, void (*)(s32), void *);
+extern "C" s32 NandFile_CheckResult(NandFile *, s32);
+extern "C" s32 NANDSimpleSafeOpenAsync(s32, void *, s32, void *, s32, void (*)(s32), void *);
 extern "C" s32 NANDSeekAsync(void *, s32, s32, void (*)(s32), void *);
 extern "C" s32 NANDReadAsync(void *, void *, s32, void (*)(s32), void *);
 
 /* NAND file: reads the asked range of the file into memory. */
-extern "C" void NandFile_UpdateRead(PtmfHolder *arg0, s32 arg1) {
-    void (PtmfHolder::*callback)(s32);
-    SaveIo_8004F594 *p = (SaveIo_8004F594 *)arg0;
+extern "C" void NandFile_UpdateRead(NandFile *arg0, s32 arg1) {
+    void (NandFile::*callback)(s32);
     s32 busy;
     s32 result;
 
     if (arg1 != 0) return;
-    if (p->waiting == 0) {
+    if (arg0->waiting == 0) {
         busy = 0;
-    } else if (p->waitFrames-- == 0) {
-        p->waiting = 0;
+    } else if (arg0->waitFrames-- == 0) {
+        arg0->waiting = 0;
         busy = 0;
     } else {
         busy = 1;
     }
     if (busy != 0) return;
-    switch (p->step) {
+    switch (arg0->step) {
     case 0: {
-        p->ioDone = 0;
-        result = NANDSimpleSafeOpenAsync(p->path, (char *)arg0 + 4, 1, p->workArea, 0x4000, NandFile_OnIoDone, (char *)arg0 + 0x90);
+        arg0->ioDone = 0;
+        result = NANDSimpleSafeOpenAsync(arg0->path, arg0->fileInfo, 1, arg0->workArea, 0x4000, NandFile_OnIoDone, arg0->commandBlock);
         if (NandFile_CheckResult(arg0, result) == 0) {
-            p->ioResult = result;
+            arg0->ioResult = result;
         } else {
-            p->dataPos = 0;
-            p->filePos = p->start & ~0x3FFF;
-            p->bytesLeft = ((p->start + p->size + 0x3FFF) & ~0x3FFF) - p->filePos;
-            p->step = 1;
+            arg0->dataPos = 0;
+            arg0->filePos = arg0->start & ~0x3FFF;
+            arg0->bytesLeft = ((arg0->start + arg0->size + 0x3FFF) & ~0x3FFF) - arg0->filePos;
+            arg0->step = 1;
         }
         break;
     }
     case 1:
-        if (p->ioDone != 0) {
-            if (NandFile_CheckResult(arg0, p->ioResult) == 0) {
-                if (p->waiting != 0) {
-                    p->step = 0;
+        if (arg0->ioDone != 0) {
+            if (NandFile_CheckResult(arg0, arg0->ioResult) == 0) {
+                if (arg0->waiting != 0) {
+                    arg0->step = 0;
                 }
             } else {
-                p->fileOpen = 1;
-                p->step = 2;
+                arg0->fileOpen = 1;
+                arg0->step = 2;
             }
         }
         break;
     case 2: {
-        p->ioDone = 0;
-        result = NANDSeekAsync((char *)arg0 + 4, p->filePos, 0, NandFile_OnIoDone, (char *)arg0 + 0x90);
+        arg0->ioDone = 0;
+        result = NANDSeekAsync(arg0->fileInfo, arg0->filePos, 0, NandFile_OnIoDone, arg0->commandBlock);
         if (NandFile_CheckResult(arg0, result) == 0) {
-            p->ioResult = result;
+            arg0->ioResult = result;
         } else {
-            p->step = 3;
+            arg0->step = 3;
         }
         break;
     }
     case 3:
-        if (p->ioDone != 0) {
-            if (NandFile_CheckResult(arg0, p->ioResult) == 0) {
-                if (p->waiting != 0) {
-                    p->step = 2;
+        if (arg0->ioDone != 0) {
+            if (NandFile_CheckResult(arg0, arg0->ioResult) == 0) {
+                if (arg0->waiting != 0) {
+                    arg0->step = 2;
                 }
             } else {
-                p->step = 4;
+                arg0->step = 4;
             }
         }
         break;
     case 4: {
-        u32 count = p->bytesLeft > 0x4000u ? 0x4000u : p->bytesLeft;
-        memset(p->buffer, 0, 0x4000);
-        DCFlushRange(p->buffer, 0x4000);
-        result = NANDReadAsync((char *)arg0 + 4, p->buffer, count, NandFile_OnIoDone, (char *)arg0 + 0x90);
+        u32 count = arg0->bytesLeft > 0x4000u ? 0x4000u : arg0->bytesLeft;
+        memset(arg0->buffer, 0, 0x4000);
+        DCFlushRange(arg0->buffer, 0x4000);
+        result = NANDReadAsync(arg0->fileInfo, arg0->buffer, count, NandFile_OnIoDone, arg0->commandBlock);
         if (NandFile_CheckResult(arg0, result) == 0) {
-            p->ioResult = result;
+            arg0->ioResult = result;
         } else {
-            p->step = 5;
+            arg0->step = 5;
         }
         break;
     }
     case 5:
-        if (p->ioDone != 0) {
-            if (NandFile_CheckResult(arg0, p->ioResult) == 0) {
-                if (p->waiting != 0) {
-                    p->step = 4;
+        if (arg0->ioDone != 0) {
+            if (NandFile_CheckResult(arg0, arg0->ioResult) == 0) {
+                if (arg0->waiting != 0) {
+                    arg0->step = 4;
                 }
             } else {
-                u32 count = p->bytesLeft > 0x4000u ? 0x4000u : p->bytesLeft;
-                s32 from = p->filePos > p->start ? p->filePos : p->start;
-                s32 to = p->filePos + (s32)count;
+                u32 count = arg0->bytesLeft > 0x4000u ? 0x4000u : arg0->bytesLeft;
+                s32 from = arg0->filePos > arg0->start ? arg0->filePos : arg0->start;
+                s32 to = arg0->filePos + (s32)count;
                 s32 length;
-                if (to > p->start + p->size) to = p->start + p->size;
+                if (to > arg0->start + arg0->size) to = arg0->start + arg0->size;
                 length = to - from;
-                memcpy(p->data + p->dataPos, (u8 *)p->buffer + (from - p->filePos), length);
-                p->dataPos += length;
-                p->bytesLeft -= count;
-                p->filePos += count;
-                if (p->bytesLeft > 0) {
-                    p->step = 2;
+                memcpy(arg0->data + arg0->dataPos, (u8 *)arg0->buffer + (from - arg0->filePos), length);
+                arg0->dataPos += length;
+                arg0->bytesLeft -= count;
+                arg0->filePos += count;
+                if (arg0->bytesLeft > 0) {
+                    arg0->step = 2;
                 } else {
-                    callback = *(FadeMethod *)&lbl_80156008;
-                    (arg0->*p->state)(2);
-                    p->state = callback;
-                    p->substate = 0;
-                    p->step = 0;
-                    (arg0->*p->state)(1);
+                    callback = *(StateMethod *)&lbl_80156008;
+                    (arg0->*arg0->state)(2);
+                    arg0->state = callback;
+                    arg0->substate = 0;
+                    arg0->step = 0;
+                    (arg0->*arg0->state)(1);
                 }
             }
         }
@@ -694,45 +675,19 @@ extern "C" void NandFile_UpdateRead(PtmfHolder *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-/* Transfer part of the NAND file: the file is moved in blocks of 16 KB through an aligned buffer. */
-struct SaveIo_8004F964 {
-    char pad0[0x150];
-    s32 path;
-    char pad154[0x15C - 0x154];
-    u8 fileOpen;
-    u8 ioDone;
-    char pad15E[2];
-    s32 ioResult;
-    s32 cardFlags;
-    void *buffer;
-    s32 filePos;
-    s32 bytesLeft;
-    s32 size;
-    s32 start;
-    u8 *data;
-    s32 dataPos;
-    s32 workArea;
-    char pad188[0x190 - 0x188];
-    s32 waitFrames;
-    u8 waiting;
-    char pad195[0x1A0 - 0x195];
-    void (PtmfHolder::*state)(s32);
-    s32 substate;
-    s32 step;
-};
 extern "C" MethodData lbl_80156014;
 extern "C" void NandFile_OnIoDone(s32);
-extern "C" s32 NandFile_CheckResult(PtmfHolder *, s32);
+extern "C" s32 NandFile_CheckResult(NandFile *, s32);
 extern "C" s32 NANDWriteAsync(void *, void *, s32, void (*)(s32), void *);
 extern "C" s32 NANDGetHomeDir(void *);
 extern "C" s32 NANDChangeDirAsync(void *, void (*)(s32), void *);
-extern "C" void NandFile_UpdateOpenCheck(PtmfHolder *arg0, s32 arg1);
-extern "C" void NandFile_UpdateCreate(PtmfHolder *arg0, s32 arg1);
-extern "C" void NandFile_UpdateCreateDir(PtmfHolder *arg0, s32 arg1);
-extern "C" void NandFile_UpdateDelete(PtmfHolder *arg0, s32 arg1);
-extern "C" void NandFile_UpdateCheck(PtmfHolder *arg0, s32 arg1);
-extern "C" void NandFile_UpdateWrite(PtmfHolder *arg0, s32 arg1);
-extern "C" void NandFile_UpdateClose(PtmfHolder *arg0, s32 arg1);
+extern "C" void NandFile_UpdateOpenCheck(NandFile *arg0, s32 arg1);
+extern "C" void NandFile_UpdateCreate(NandFile *arg0, s32 arg1);
+extern "C" void NandFile_UpdateCreateDir(NandFile *arg0, s32 arg1);
+extern "C" void NandFile_UpdateDelete(NandFile *arg0, s32 arg1);
+extern "C" void NandFile_UpdateCheck(NandFile *arg0, s32 arg1);
+extern "C" void NandFile_UpdateWrite(NandFile *arg0, s32 arg1);
+extern "C" void NandFile_UpdateClose(NandFile *arg0, s32 arg1);
 MethodData lbl_80155F90 = { 0, -1, (void *)NandFile_UpdateIdle };
 MethodData lbl_80155F9C = { 0, -1, (void *)NandFile_UpdateIdle };
 MethodData lbl_80155FA8 = { 0, -1, (void *)NandFile_UpdateOpenCheck };
@@ -747,176 +702,175 @@ MethodData lbl_80156008 = { 0, -1, (void *)NandFile_UpdateClose };
 MethodData lbl_80156014 = { 0, -1, (void *)NandFile_UpdateClose };
 
 /* NAND file: writes the asked range of the file; the first and last blocks are read first and patched. */
-extern "C" void NandFile_UpdateWrite(PtmfHolder *arg0, s32 arg1) {
-    void (PtmfHolder::*callback)(s32);
-    SaveIo_8004F964 *p = (SaveIo_8004F964 *)arg0;
+extern "C" void NandFile_UpdateWrite(NandFile *arg0, s32 arg1) {
+    void (NandFile::*callback)(s32);
     s32 busy;
     s32 result;
 
     if (arg1 != 0) return;
-    if (p->waiting == 0) {
+    if (arg0->waiting == 0) {
         busy = 0;
-    } else if (p->waitFrames-- == 0) {
-        p->waiting = 0;
+    } else if (arg0->waitFrames-- == 0) {
+        arg0->waiting = 0;
         busy = 0;
     } else {
         busy = 1;
     }
     if (busy != 0) return;
-    switch (p->step) {
+    switch (arg0->step) {
     case 0: {
         u8 path[64];
         result = NANDGetHomeDir(path);
         if (NandFile_CheckResult(arg0, result) != 0) {
-            p->ioDone = 0;
-            result = NANDChangeDirAsync(path, NandFile_OnIoDone, (char *)arg0 + 0x90);
+            arg0->ioDone = 0;
+            result = NANDChangeDirAsync(path, NandFile_OnIoDone, arg0->commandBlock);
             if (NandFile_CheckResult(arg0, result) != 0) {
-                p->step = 1;
+                arg0->step = 1;
             }
         }
         break;
     }
     case 1:
-        if (p->ioDone != 0) {
-            if (NandFile_CheckResult(arg0, p->ioResult) == 0) {
-                if (p->waiting != 0) {
-                    p->step = 0;
+        if (arg0->ioDone != 0) {
+            if (NandFile_CheckResult(arg0, arg0->ioResult) == 0) {
+                if (arg0->waiting != 0) {
+                    arg0->step = 0;
                 }
             } else {
-                p->step = 2;
+                arg0->step = 2;
             }
         }
         break;
     case 2: {
-        p->ioDone = 0;
-        result = NANDSimpleSafeOpenAsync(p->path, (char *)arg0 + 4, 3, p->workArea, 0x4000, NandFile_OnIoDone, (char *)arg0 + 0x90);
+        arg0->ioDone = 0;
+        result = NANDSimpleSafeOpenAsync(arg0->path, arg0->fileInfo, 3, arg0->workArea, 0x4000, NandFile_OnIoDone, arg0->commandBlock);
         if (NandFile_CheckResult(arg0, result) == 0) {
-            p->ioResult = result;
+            arg0->ioResult = result;
         } else {
-            p->dataPos = 0;
-            p->filePos = p->start & ~0x3FFF;
-            p->bytesLeft = ((p->start + p->size + 0x3FFF) & ~0x3FFF) - p->filePos;
-            p->step = 3;
+            arg0->dataPos = 0;
+            arg0->filePos = arg0->start & ~0x3FFF;
+            arg0->bytesLeft = ((arg0->start + arg0->size + 0x3FFF) & ~0x3FFF) - arg0->filePos;
+            arg0->step = 3;
         }
         break;
     }
     case 3:
-        if (p->ioDone != 0) {
-            if (NandFile_CheckResult(arg0, p->ioResult) == 0) {
-                if (p->waiting != 0) {
-                    p->step = 2;
+        if (arg0->ioDone != 0) {
+            if (NandFile_CheckResult(arg0, arg0->ioResult) == 0) {
+                if (arg0->waiting != 0) {
+                    arg0->step = 2;
                 }
             } else {
-                p->fileOpen = 1;
-                p->step = 4;
+                arg0->fileOpen = 1;
+                arg0->step = 4;
             }
         }
         break;
     case 4: {
-        p->ioDone = 0;
-        result = NANDSeekAsync((char *)arg0 + 4, p->filePos, 0, NandFile_OnIoDone, (char *)arg0 + 0x90);
+        arg0->ioDone = 0;
+        result = NANDSeekAsync(arg0->fileInfo, arg0->filePos, 0, NandFile_OnIoDone, arg0->commandBlock);
         if (NandFile_CheckResult(arg0, result) == 0) {
-            p->ioResult = result;
+            arg0->ioResult = result;
         } else {
-            p->step = 5;
+            arg0->step = 5;
         }
         break;
     }
     case 5:
-        if (p->ioDone != 0) {
-            if (NandFile_CheckResult(arg0, p->ioResult) == 0) {
-                if (p->waiting != 0) {
-                    p->step = 4;
+        if (arg0->ioDone != 0) {
+            if (NandFile_CheckResult(arg0, arg0->ioResult) == 0) {
+                if (arg0->waiting != 0) {
+                    arg0->step = 4;
                 }
             } else {
-                p->step = 6;
+                arg0->step = 6;
             }
         }
         break;
     case 6: {
-        if (p->filePos >= p->start && p->bytesLeft > 0x4000u) {
-            p->step = 10;
+        if (arg0->filePos >= arg0->start && arg0->bytesLeft > 0x4000u) {
+            arg0->step = 10;
             break;
         }
         s32 count;
-        count = p->bytesLeft > 0x4000u ? 0x4000u : p->bytesLeft;
-        memset(p->buffer, 0, 0x4000);
-        DCFlushRange(p->buffer, 0x4000);
-        p->ioDone = 0;
-        result = NANDReadAsync((char *)arg0 + 4, p->buffer, count, NandFile_OnIoDone, (char *)arg0 + 0x90);
+        count = arg0->bytesLeft > 0x4000u ? 0x4000u : arg0->bytesLeft;
+        memset(arg0->buffer, 0, 0x4000);
+        DCFlushRange(arg0->buffer, 0x4000);
+        arg0->ioDone = 0;
+        result = NANDReadAsync(arg0->fileInfo, arg0->buffer, count, NandFile_OnIoDone, arg0->commandBlock);
         if (NandFile_CheckResult(arg0, result) == 0) {
-            p->ioResult = result;
+            arg0->ioResult = result;
         } else {
-            p->step = 7;
+            arg0->step = 7;
         }
         break;
     }
     case 7:
-        if (p->ioDone != 0) {
-            if (NandFile_CheckResult(arg0, p->ioResult) == 0) {
-                if (p->waiting != 0) {
-                    p->step = 6;
+        if (arg0->ioDone != 0) {
+            if (NandFile_CheckResult(arg0, arg0->ioResult) == 0) {
+                if (arg0->waiting != 0) {
+                    arg0->step = 6;
                 }
             } else {
-                p->step = 8;
+                arg0->step = 8;
             }
         }
         break;
     case 8: {
-        p->ioDone = 0;
-        result = NANDSeekAsync((char *)arg0 + 4, p->filePos, 0, NandFile_OnIoDone, (char *)arg0 + 0x90);
+        arg0->ioDone = 0;
+        result = NANDSeekAsync(arg0->fileInfo, arg0->filePos, 0, NandFile_OnIoDone, arg0->commandBlock);
         if (NandFile_CheckResult(arg0, result) == 0) {
-            p->ioResult = result;
+            arg0->ioResult = result;
         } else {
-            p->step = 9;
+            arg0->step = 9;
         }
         break;
     }
     case 9:
-        if (p->ioDone == 0) {
-            if (p->waiting != 0) {
-                p->step = 8;
+        if (arg0->ioDone == 0) {
+            if (arg0->waiting != 0) {
+                arg0->step = 8;
             }
-        } else if (NandFile_CheckResult(arg0, p->ioResult) != 0) {
-            p->step = 10;
+        } else if (NandFile_CheckResult(arg0, arg0->ioResult) != 0) {
+            arg0->step = 10;
         }
         break;
     case 10: {
-        s32 count = p->bytesLeft > 0x4000u ? 0x4000u : p->bytesLeft;
-        s32 from = p->filePos > p->start ? p->filePos : p->start;
-        s32 to = p->filePos + (s32)count;
+        s32 count = arg0->bytesLeft > 0x4000u ? 0x4000u : arg0->bytesLeft;
+        s32 from = arg0->filePos > arg0->start ? arg0->filePos : arg0->start;
+        s32 to = arg0->filePos + (s32)count;
         s32 length;
-        if (to > p->start + p->size) to = p->start + p->size;
+        if (to > arg0->start + arg0->size) to = arg0->start + arg0->size;
         length = to - from;
-        memcpy((u8 *)p->buffer + (from - p->filePos), p->data + p->dataPos, length);
-        DCFlushRange(p->buffer, count);
-        p->ioDone = 0;
-        result = NANDWriteAsync((char *)arg0 + 4, p->buffer, count, NandFile_OnIoDone, (char *)arg0 + 0x90);
+        memcpy((u8 *)arg0->buffer + (from - arg0->filePos), arg0->data + arg0->dataPos, length);
+        DCFlushRange(arg0->buffer, count);
+        arg0->ioDone = 0;
+        result = NANDWriteAsync(arg0->fileInfo, arg0->buffer, count, NandFile_OnIoDone, arg0->commandBlock);
         if (NandFile_CheckResult(arg0, result) == 0) {
-            p->ioResult = result;
+            arg0->ioResult = result;
         } else {
-            p->dataPos += length;
-            p->bytesLeft -= count;
-            p->filePos += count;
-            p->step = 11;
+            arg0->dataPos += length;
+            arg0->bytesLeft -= count;
+            arg0->filePos += count;
+            arg0->step = 11;
         }
         break;
     }
     case 11:
-        if (p->ioDone != 0) {
+        if (arg0->ioDone != 0) {
             if (NandFile_CheckResult(arg0, 0) == 0) {
-                if (p->waiting != 0) {
-                    p->step = 10;
+                if (arg0->waiting != 0) {
+                    arg0->step = 10;
                 }
-            } else if (p->bytesLeft > 0) {
-                p->step = 4;
+            } else if (arg0->bytesLeft > 0) {
+                arg0->step = 4;
             } else {
-                callback = *(FadeMethod *)&lbl_80156014;
-                (arg0->*p->state)(2);
-                p->state = callback;
-                p->substate = 0;
-                p->step = 0;
-                (arg0->*p->state)(1);
+                callback = *(StateMethod *)&lbl_80156014;
+                (arg0->*arg0->state)(2);
+                arg0->state = callback;
+                arg0->substate = 0;
+                arg0->step = 0;
+                (arg0->*arg0->state)(1);
             }
         }
         break;
@@ -927,13 +881,13 @@ extern "C" void NandFile_UpdateWrite(PtmfHolder *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" MethodData lbl_80156050;
 extern "C" void NandFile_OnIoDone(s32);
-extern "C" s32 NandFile_CheckResult(PtmfHolder *, s32);
-extern "C" void NandFile_UpdateOpenCheck(PtmfHolder *arg0, s32 arg1) {
-    void (PtmfHolder::*callback)(s32);
+extern "C" s32 NandFile_CheckResult(NandFile *, s32);
+extern "C" void NandFile_UpdateOpenCheck(NandFile *arg0, s32 arg1) {
+    void (NandFile::*callback)(s32);
     s32 busy;
 
     if (arg1 != 0) return;
-    if (M2C_FIELD(arg0, u8 *, 0x194) == 0) {
+    if (arg0->waiting == 0) {
         busy = 0;
     } else if (arg0->waitFrames-- == 0) {
         arg0->waiting = 0;
@@ -942,54 +896,54 @@ extern "C" void NandFile_UpdateOpenCheck(PtmfHolder *arg0, s32 arg1) {
         busy = 1;
     }
     if (busy != 0) return;
-    switch (M2C_FIELD(arg0, s32 *, 0x1B0)) {
+    switch (arg0->step) {
     case 0: {
         u8 path[64];
         s32 result = NANDGetHomeDir(path);
         if (NandFile_CheckResult(arg0, result) != 0) {
-            M2C_FIELD(arg0, u8 *, 0x15D) = 0;
-            result = NANDChangeDirAsync(path, NandFile_OnIoDone, (char *)arg0 + 0x90);
+            arg0->ioDone = 0;
+            result = NANDChangeDirAsync(path, NandFile_OnIoDone, arg0->commandBlock);
             if (NandFile_CheckResult(arg0, result) != 0) {
-                M2C_FIELD(arg0, s32 *, 0x1B0) = 1;
+                arg0->step = 1;
             }
         }
         break;
     }
     case 1:
-        if (M2C_FIELD(arg0, u8 *, 0x15D) != 0) {
+        if (arg0->ioDone != 0) {
             if (NandFile_CheckResult(arg0, arg0->ioResult) == 0) {
-                if (M2C_FIELD(arg0, u8 *, 0x194) != 0) {
-                    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
+                if (arg0->waiting != 0) {
+                    arg0->step = 0;
                 }
             } else {
-                M2C_FIELD(arg0, s32 *, 0x1B0) = 2;
+                arg0->step = 2;
             }
         }
         break;
     case 2: {
-        M2C_FIELD(arg0, u8 *, 0x15D) = 0;
-        s32 result = NANDSimpleSafeOpenAsync(M2C_FIELD(arg0, s32 *, 0x150), (char *)arg0 + 4, 1, M2C_FIELD(arg0, s32 *, 0x184), 0x4000, NandFile_OnIoDone, (char *)arg0 + 0x90);
+        arg0->ioDone = 0;
+        s32 result = NANDSimpleSafeOpenAsync(arg0->path, arg0->fileInfo, 1, arg0->workArea, 0x4000, NandFile_OnIoDone, arg0->commandBlock);
         if (NandFile_CheckResult(arg0, result) == 0) {
             arg0->ioResult = result;
         } else {
-            M2C_FIELD(arg0, s32 *, 0x1B0) = 3;
+            arg0->step = 3;
         }
         break;
     }
     case 3:
-        if (M2C_FIELD(arg0, u8 *, 0x15D) != 0) {
+        if (arg0->ioDone != 0) {
             if (NandFile_CheckResult(arg0, arg0->ioResult) == 0) {
-                if (M2C_FIELD(arg0, u8 *, 0x194) != 0) {
-                    M2C_FIELD(arg0, s32 *, 0x1B0) = 2;
+                if (arg0->waiting != 0) {
+                    arg0->step = 2;
                 }
             } else {
-                M2C_FIELD(arg0, u8 *, 0x15C) = 1;
-                callback = *(FadeMethod *)&lbl_80156050;
-                (arg0->*arg0->pmf1A0)(2);
-                arg0->pmf1A0 = callback;
-                M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-                M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-                (arg0->*arg0->pmf1A0)(1);
+                arg0->fileOpen = 1;
+                callback = *(StateMethod *)&lbl_80156050;
+                (arg0->*arg0->state)(2);
+                arg0->state = callback;
+                arg0->substate = 0;
+                arg0->step = 0;
+                (arg0->*arg0->state)(1);
             }
         }
         break;
@@ -999,15 +953,15 @@ extern "C" void NandFile_UpdateOpenCheck(PtmfHolder *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" MethodData lbl_8015605C;
 extern "C" void NandFile_OnIoDone(s32);
-extern "C" s32 NandFile_CheckResult(PtmfHolder *, s32);
+extern "C" s32 NandFile_CheckResult(NandFile *, s32);
 extern "C" void NandFile_OnCreateDone(s32);
 extern "C" s32 NANDCreateAsync(s32, u8, s32, void (*)(s32), void *);
-extern "C" void NandFile_UpdateCreate(PtmfHolder *arg0, s32 arg1) {
-    void (PtmfHolder::*callback)(s32);
+extern "C" void NandFile_UpdateCreate(NandFile *arg0, s32 arg1) {
+    void (NandFile::*callback)(s32);
     s32 busy;
 
     if (arg1 != 0) return;
-    if (M2C_FIELD(arg0, u8 *, 0x194) == 0) {
+    if (arg0->waiting == 0) {
         busy = 0;
     } else if (arg0->waitFrames-- == 0) {
         arg0->waiting = 0;
@@ -1016,51 +970,51 @@ extern "C" void NandFile_UpdateCreate(PtmfHolder *arg0, s32 arg1) {
         busy = 1;
     }
     if (busy != 0) return;
-    switch (M2C_FIELD(arg0, s32 *, 0x1B0)) {
+    switch (arg0->step) {
     case 0: {
         u8 path[64];
         s32 result = NANDGetHomeDir(path);
         if (NandFile_CheckResult(arg0, result) != 0) {
-            M2C_FIELD(arg0, u8 *, 0x15D) = 0;
-            result = NANDChangeDirAsync(path, NandFile_OnIoDone, (char *)arg0 + 0x90);
+            arg0->ioDone = 0;
+            result = NANDChangeDirAsync(path, NandFile_OnIoDone, arg0->commandBlock);
             if (NandFile_CheckResult(arg0, result) != 0) {
-                M2C_FIELD(arg0, s32 *, 0x1B0) = 1;
+                arg0->step = 1;
             }
         }
         break;
     }
     case 1:
-        if (M2C_FIELD(arg0, u8 *, 0x15D) != 0) {
+        if (arg0->ioDone != 0) {
             if (NandFile_CheckResult(arg0, arg0->ioResult) == 0) {
-                if (M2C_FIELD(arg0, u8 *, 0x194) != 0) {
-                    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
+                if (arg0->waiting != 0) {
+                    arg0->step = 0;
                 }
             } else {
-                M2C_FIELD(arg0, s32 *, 0x1B0) = 2;
+                arg0->step = 2;
             }
         }
         break;
     case 2: {
-        s32 result = NANDCreateAsync(M2C_FIELD(arg0, s32 *, 0x150), M2C_FIELD(arg0, u8 *, 0x154), 0, NandFile_OnCreateDone, (char *)arg0 + 0x90);
+        s32 result = NANDCreateAsync(arg0->path, arg0->permission, 0, NandFile_OnCreateDone, arg0->commandBlock);
         if (NandFile_CheckResult(arg0, result) == 0) {
             arg0->ioResult = result;
         } else {
-            M2C_FIELD(arg0, s32 *, 0x1B0) = 3;
+            arg0->step = 3;
         }
         break;
     }
     case 3:
         if (NandFile_CheckResult(arg0, arg0->ioResult) == 0) {
-                if (M2C_FIELD(arg0, u8 *, 0x194) != 0) {
-                    M2C_FIELD(arg0, s32 *, 0x1B0) = 2;
+                if (arg0->waiting != 0) {
+                    arg0->step = 2;
                 }
             } else {
-                callback = *(FadeMethod *)&lbl_8015605C;
-                (arg0->*arg0->pmf1A0)(2);
-                arg0->pmf1A0 = callback;
-                M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-                M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-                (arg0->*arg0->pmf1A0)(1);
+                callback = *(StateMethod *)&lbl_8015605C;
+                (arg0->*arg0->state)(2);
+                arg0->state = callback;
+                arg0->substate = 0;
+                arg0->step = 0;
+                (arg0->*arg0->state)(1);
             }
         break;
     }
@@ -1070,14 +1024,14 @@ extern "C" void NandFile_UpdateCreate(PtmfHolder *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" MethodData lbl_80156068;
 extern "C" void NandFile_OnIoDone(s32);
-extern "C" s32 NandFile_CheckResult(PtmfHolder *, s32);
+extern "C" s32 NandFile_CheckResult(NandFile *, s32);
 extern "C" s32 fn_800CFBD4(void *, void (*)(s32), void *);
-extern "C" void NandFile_UpdateClose(PtmfHolder *arg0, s32 arg1) {
-    void (PtmfHolder::*callback)(s32);
+extern "C" void NandFile_UpdateClose(NandFile *arg0, s32 arg1) {
+    void (NandFile::*callback)(s32);
     s32 busy;
 
     if (arg1 != 0) return;
-    if (M2C_FIELD(arg0, u8 *, 0x194) == 0) {
+    if (arg0->waiting == 0) {
         busy = 0;
     } else if (arg0->waitFrames-- == 0) {
         arg0->waiting = 0;
@@ -1086,32 +1040,32 @@ extern "C" void NandFile_UpdateClose(PtmfHolder *arg0, s32 arg1) {
         busy = 1;
     }
     if (busy != 0) return;
-    switch (M2C_FIELD(arg0, s32 *, 0x1B0)) {
+    switch (arg0->step) {
     case 0: {
-        M2C_FIELD(arg0, u8 *, 0x15D) = 0;
-        s32 result = fn_800CFBD4((char *)arg0 + 4, NandFile_OnIoDone, (char *)arg0 + 0x90);
+        arg0->ioDone = 0;
+        s32 result = fn_800CFBD4(arg0->fileInfo, NandFile_OnIoDone, arg0->commandBlock);
         if (NandFile_CheckResult(arg0, result) == 0) {
             arg0->ioResult = result;
         } else {
-            M2C_FIELD(arg0, s32 *, 0x1B0) = 1;
+            arg0->step = 1;
         }
         break;
     }
     case 1:
-        if (M2C_FIELD(arg0, u8 *, 0x15D) != 0) {
+        if (arg0->ioDone != 0) {
             if (NandFile_CheckResult(arg0, arg0->ioResult) == 0) {
-                if (M2C_FIELD(arg0, u8 *, 0x194) != 0) {
-                    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
+                if (arg0->waiting != 0) {
+                    arg0->step = 0;
                 }
             } else {
                 arg0->fileOpen = 0;
                 arg0->result = 0;
-                callback = *(FadeMethod *)&lbl_80156068;
-                (arg0->*arg0->pmf1A0)(2);
-                arg0->pmf1A0 = callback;
-                M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-                M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-                (arg0->*arg0->pmf1A0)(1);
+                callback = *(StateMethod *)&lbl_80156068;
+                (arg0->*arg0->state)(2);
+                arg0->state = callback;
+                arg0->substate = 0;
+                arg0->step = 0;
+                (arg0->*arg0->state)(1);
             }
         }
         break;
@@ -1120,12 +1074,12 @@ extern "C" void NandFile_UpdateClose(PtmfHolder *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" MethodData lbl_80156074;
 extern "C" s32 NANDCreateDirAsync(s32, u8, s32, void (*)(s32), void *);
-extern "C" void NandFile_UpdateCreateDir(PtmfHolder *arg0, s32 arg1) {
-    void (PtmfHolder::*callback)(s32);
+extern "C" void NandFile_UpdateCreateDir(NandFile *arg0, s32 arg1) {
+    void (NandFile::*callback)(s32);
     s32 busy;
 
     if (arg1 != 0) return;
-    if (M2C_FIELD(arg0, u8 *, 0x194) == 0) {
+    if (arg0->waiting == 0) {
         busy = 0;
     } else if (arg0->waitFrames-- == 0) {
         arg0->waiting = 0;
@@ -1134,54 +1088,54 @@ extern "C" void NandFile_UpdateCreateDir(PtmfHolder *arg0, s32 arg1) {
         busy = 1;
     }
     if (busy != 0) return;
-    switch (M2C_FIELD(arg0, s32 *, 0x1B0)) {
+    switch (arg0->step) {
     case 0: {
         u8 path[64];
         s32 result = NANDGetHomeDir(path);
         if (NandFile_CheckResult(arg0, result) != 0) {
-            M2C_FIELD(arg0, u8 *, 0x15D) = 0;
-            result = NANDChangeDirAsync(path, NandFile_OnIoDone, (char *)arg0 + 0x90);
+            arg0->ioDone = 0;
+            result = NANDChangeDirAsync(path, NandFile_OnIoDone, arg0->commandBlock);
             if (NandFile_CheckResult(arg0, result) != 0) {
-                M2C_FIELD(arg0, s32 *, 0x1B0) = 1;
+                arg0->step = 1;
             }
         }
         break;
     }
     case 1:
-        if (M2C_FIELD(arg0, u8 *, 0x15D) != 0) {
+        if (arg0->ioDone != 0) {
             if (NandFile_CheckResult(arg0, arg0->ioResult) == 0) {
-                if (M2C_FIELD(arg0, u8 *, 0x194) != 0) {
-                    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
+                if (arg0->waiting != 0) {
+                    arg0->step = 0;
                 }
             } else {
-                M2C_FIELD(arg0, s32 *, 0x1B0) = 2;
+                arg0->step = 2;
             }
         }
         break;
     case 2: {
-        M2C_FIELD(arg0, u8 *, 0x15D) = 0;
-        s32 result = NANDCreateDirAsync(M2C_FIELD(arg0, s32 *, 0x150), M2C_FIELD(arg0, u8 *, 0x154), 0, NandFile_OnIoDone, (char *)arg0 + 0x90);
+        arg0->ioDone = 0;
+        s32 result = NANDCreateDirAsync(arg0->path, arg0->permission, 0, NandFile_OnIoDone, arg0->commandBlock);
         if (NandFile_CheckResult(arg0, result) == 0) {
             arg0->ioResult = result;
         } else {
-            M2C_FIELD(arg0, s32 *, 0x1B0) = 3;
+            arg0->step = 3;
         }
         break;
     }
     case 3:
-        if (M2C_FIELD(arg0, u8 *, 0x15D) != 0) {
+        if (arg0->ioDone != 0) {
             if (NandFile_CheckResult(arg0, arg0->ioResult) == 0) {
-                if (M2C_FIELD(arg0, u8 *, 0x194) != 0) {
-                    M2C_FIELD(arg0, s32 *, 0x1B0) = 2;
+                if (arg0->waiting != 0) {
+                    arg0->step = 2;
                 }
             } else {
                 arg0->result = 0;
-                callback = *(FadeMethod *)&lbl_80156074;
-                (arg0->*arg0->pmf1A0)(2);
-                arg0->pmf1A0 = callback;
-                M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-                M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-                (arg0->*arg0->pmf1A0)(1);
+                callback = *(StateMethod *)&lbl_80156074;
+                (arg0->*arg0->state)(2);
+                arg0->state = callback;
+                arg0->substate = 0;
+                arg0->step = 0;
+                (arg0->*arg0->state)(1);
             }
         }
         break;
@@ -1192,12 +1146,12 @@ extern "C" void NandFile_UpdateCreateDir(PtmfHolder *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" MethodData lbl_80156080;
 extern "C" s32 NANDDeleteAsync(s32, void (*)(s32), void *);
-extern "C" void NandFile_UpdateDelete(PtmfHolder *arg0, s32 arg1) {
-    void (PtmfHolder::*callback)(s32);
+extern "C" void NandFile_UpdateDelete(NandFile *arg0, s32 arg1) {
+    void (NandFile::*callback)(s32);
     s32 busy;
 
     if (arg1 != 0) return;
-    if (M2C_FIELD(arg0, u8 *, 0x194) == 0) {
+    if (arg0->waiting == 0) {
         busy = 0;
     } else if (arg0->waitFrames-- == 0) {
         arg0->waiting = 0;
@@ -1206,32 +1160,32 @@ extern "C" void NandFile_UpdateDelete(PtmfHolder *arg0, s32 arg1) {
         busy = 1;
     }
     if (busy != 0) return;
-    switch (M2C_FIELD(arg0, s32 *, 0x1B0)) {
+    switch (arg0->step) {
     case 0: {
-        M2C_FIELD(arg0, u8 *, 0x15D) = 0;
-        s32 result = NANDDeleteAsync(M2C_FIELD(arg0, s32 *, 0x150), NandFile_OnIoDone, (char *)arg0 + 0x90);
+        arg0->ioDone = 0;
+        s32 result = NANDDeleteAsync(arg0->path, NandFile_OnIoDone, arg0->commandBlock);
         if (NandFile_CheckResult(arg0, result) == 0) {
             arg0->ioResult = result;
         } else {
-            M2C_FIELD(arg0, s32 *, 0x1B0) = 1;
+            arg0->step = 1;
         }
         break;
     }
     case 1:
-        if (M2C_FIELD(arg0, u8 *, 0x15D) != 0) {
+        if (arg0->ioDone != 0) {
             if (NandFile_CheckResult(arg0, arg0->ioResult) == 0) {
-                if (M2C_FIELD(arg0, u8 *, 0x194) != 0) {
-                    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
+                if (arg0->waiting != 0) {
+                    arg0->step = 0;
                 }
             } else {
                 arg0->fileOpen = 0;
                 arg0->result = 0;
-                callback = *(FadeMethod *)&lbl_80156080;
-                (arg0->*arg0->pmf1A0)(2);
-                arg0->pmf1A0 = callback;
-                M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-                M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-                (arg0->*arg0->pmf1A0)(1);
+                callback = *(StateMethod *)&lbl_80156080;
+                (arg0->*arg0->state)(2);
+                arg0->state = callback;
+                arg0->substate = 0;
+                arg0->step = 0;
+                (arg0->*arg0->state)(1);
             }
         }
         break;
@@ -1241,12 +1195,12 @@ extern "C" void NandFile_UpdateDelete(PtmfHolder *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" MethodData lbl_8015608C;
 extern "C" s32 NANDCheckAsync(s32, s32, void *, void (*)(s32), void *);
-extern "C" void NandFile_UpdateCheck(PtmfHolder *arg0, s32 arg1) {
-    void (PtmfHolder::*callback)(s32);
+extern "C" void NandFile_UpdateCheck(NandFile *arg0, s32 arg1) {
+    void (NandFile::*callback)(s32);
     s32 busy;
 
     if (arg1 != 0) return;
-    if (M2C_FIELD(arg0, u8 *, 0x194) == 0) {
+    if (arg0->waiting == 0) {
         busy = 0;
     } else if (arg0->waitFrames-- == 0) {
         arg0->waiting = 0;
@@ -1255,32 +1209,32 @@ extern "C" void NandFile_UpdateCheck(PtmfHolder *arg0, s32 arg1) {
         busy = 1;
     }
     if (busy != 0) return;
-    switch (M2C_FIELD(arg0, s32 *, 0x1B0)) {
+    switch (arg0->step) {
     case 0: {
-        M2C_FIELD(arg0, u8 *, 0x15D) = 0;
-        s32 result = NANDCheckAsync(M2C_FIELD(arg0, s32 *, 0x198), M2C_FIELD(arg0, s32 *, 0x19C), (char *)arg0 + 0x164, NandFile_OnIoDone, (char *)arg0 + 0x90);
+        arg0->ioDone = 0;
+        s32 result = NANDCheckAsync(arg0->checkBlocks, arg0->checkFiles, &arg0->checkAnswer, NandFile_OnIoDone, arg0->commandBlock);
         if (NandFile_CheckResult(arg0, result) == 0) {
             arg0->ioResult = result;
         } else {
-            M2C_FIELD(arg0, s32 *, 0x1B0) = 1;
+            arg0->step = 1;
         }
         break;
     }
     case 1:
-        if (M2C_FIELD(arg0, u8 *, 0x15D) != 0) {
+        if (arg0->ioDone != 0) {
             if (NandFile_CheckResult(arg0, arg0->ioResult) == 0) {
-                if (M2C_FIELD(arg0, u8 *, 0x194) != 0) {
-                    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
+                if (arg0->waiting != 0) {
+                    arg0->step = 0;
                 }
             } else {
                 arg0->fileOpen = 0;
                 arg0->result = 0;
-                callback = *(FadeMethod *)&lbl_8015608C;
-                (arg0->*arg0->pmf1A0)(2);
-                arg0->pmf1A0 = callback;
-                M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-                M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-                (arg0->*arg0->pmf1A0)(1);
+                callback = *(StateMethod *)&lbl_8015608C;
+                (arg0->*arg0->state)(2);
+                arg0->state = callback;
+                arg0->substate = 0;
+                arg0->step = 0;
+                (arg0->*arg0->state)(1);
             }
         }
         break;
@@ -1304,17 +1258,17 @@ MethodData lbl_801560A4 = { 0, -1, (void *)NandFile_UpdateIdle };
 #pragma cplusplus on
 extern "C" MethodData lbl_80156098;
 extern "C" MethodData lbl_801560A4;
-extern "C" void *gNandFile;
-static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback)(s32)) {
-    (arg0->*arg0->pmf1A0)(2);
-    arg0->pmf1A0 = callback;
-    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    (arg0->*arg0->pmf1A0)(1);
+extern "C" NandFile *gNandFile;
+static inline void Change_80050A54(NandFile *arg0, void (NandFile::*callback)(s32)) {
+    (arg0->*arg0->state)(2);
+    arg0->state = callback;
+    arg0->substate = 0;
+    arg0->step = 0;
+    (arg0->*arg0->state)(1);
 }
-extern "C" s32 NandFile_CheckResult(PtmfHolder *arg0, s32 result) {
+extern "C" s32 NandFile_CheckResult(NandFile *arg0, s32 result) {
     u32 flags;
-    PtmfHolder *global;
+    NandFile *global;
 
     if (result > 0) return 1;
     switch (result) {
@@ -1324,8 +1278,8 @@ extern "C" s32 NandFile_CheckResult(PtmfHolder *arg0, s32 result) {
         arg0->waitFrames = 10;
         return 0;
     case 0:
-        global = (PtmfHolder *)gNandFile;
-        flags = M2C_FIELD(global, u32 *, 0x164);
+        global = (NandFile *)(void *)gNandFile; /* the cast through void * is needed to match */
+        flags = global->checkAnswer;
         if (flags & 1) {
             global->result = -64;
         } else if (flags & 2) {
@@ -1361,48 +1315,48 @@ extern "C" s32 NandFile_CheckResult(PtmfHolder *arg0, s32 result) {
         break;
     }
     if (arg0->fileOpen != 0) {
-        Change_80050A54(arg0, *(FadeMethod *)&lbl_80156098);
+        Change_80050A54(arg0, *(StateMethod *)&lbl_80156098);
     } else {
-        Change_80050A54(arg0, *(FadeMethod *)&lbl_801560A4);
+        Change_80050A54(arg0, *(StateMethod *)&lbl_801560A4);
     }
     return 0;
 }
 #pragma cplusplus reset
 
 void NandFile_OnCreateDone(s32 arg0) {
-    extern void *gNandFile;
+    extern NandFile *gNandFile;
 
     if ((s32)gNandFile != 0) {
-        M2C_FIELD(gNandFile, s32 *, 0x160) = arg0;
+        gNandFile->ioResult = arg0;
         if (arg0 == 0) {
-            if (M2C_FIELD(gNandFile, s32 *, 0x164) & 1) {
-                M2C_FIELD(gNandFile, s32 *, 0x158) = -0x40;
+            if (gNandFile->checkAnswer & 1) {
+                gNandFile->result = -0x40;
                 return;
             }
-            if (M2C_FIELD(gNandFile, s32 *, 0x164) & 2) {
-                M2C_FIELD(gNandFile, s32 *, 0x158) = -0x40;
+            if (gNandFile->checkAnswer & 2) {
+                gNandFile->result = -0x40;
                 return;
             }
-            if (M2C_FIELD(gNandFile, s32 *, 0x164) & 4) {
-                M2C_FIELD(gNandFile, s32 *, 0x158) = -0x40;
+            if (gNandFile->checkAnswer & 4) {
+                gNandFile->result = -0x40;
                 return;
             }
-            if (M2C_FIELD(gNandFile, s32 *, 0x164) & 8) {
-                M2C_FIELD(gNandFile, s32 *, 0x158) = -0x40;
+            if (gNandFile->checkAnswer & 8) {
+                gNandFile->result = -0x40;
                 return;
             }
-            M2C_FIELD(gNandFile, s32 *, 0x158) = 0;
+            gNandFile->result = 0;
             return;
         }
-        M2C_FIELD(gNandFile, s32 *, 0x158) = -1;
+        gNandFile->result = -1;
     }
 }
 
 void NandFile_OnIoDone(s32 arg0) {
-    extern void *gNandFile;
+    extern NandFile *gNandFile;
     if ((s32)gNandFile != 0) {
-        M2C_FIELD(gNandFile, s8 *, 0x15D) = 1;
-        M2C_FIELD(gNandFile, s32 *, 0x160) = arg0;
+        gNandFile->ioDone = 1;
+        gNandFile->ioResult = arg0;
     }
 }
 
@@ -1429,10 +1383,8 @@ void *lbl_801560F0[4] = { 0, 0, (void *)NandFile_Destroy, 0 };
 #pragma cplusplus on
 extern "C" {
 
-#define WIDE_8004D994(screen) (*(s32 *)((u8 *)(screen) + 0xAC))
-
 }
 #pragma cplusplus reset
 #pragma pop
 
-void * gNandFile;
+NandFile *gNandFile;

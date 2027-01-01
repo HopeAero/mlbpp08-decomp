@@ -667,14 +667,14 @@ void RemoteSaveFile_ReadResult(s32* arg0) {
     }
 }
 
-extern void fn_80051F34(void*);
+extern void RemoteData_StartSetTitle(void*);
 void RemoteSaveFile_StartSetTitle(void* arg0) {
-    fn_80051F34((char*)arg0 + 8);
+    RemoteData_StartSetTitle((char*)arg0 + 8);
 }
 
-extern void fn_80051E74(void*);
+extern void RemoteData_StartGetTitle(void*);
 void RemoteSaveFile_StartGetTitle(void* arg0) {
-    fn_80051E74((char*)arg0 + 8);
+    RemoteData_StartGetTitle((char*)arg0 + 8);
 }
 
 extern void RemoteData_StartWrite(void*);

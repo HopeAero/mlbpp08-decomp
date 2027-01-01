@@ -43,54 +43,6 @@ typedef struct Unk8029BBE0Slot {
     s32 unk84;
 } Unk8029BBE0Slot;
 extern Unk8029BBE0Slot gRemoteSpeakers[4];
-typedef struct Unk800309B4 {
-    u8 pad0[4];
-    u16 index;
-    u8 pad6[2];
-    s32 id;
-    u8 padc[8];
-    u16 changed;
-    u8 pad16[6];
-    u16 release;
-    u8 pad1e[38];
-    s16 wait;
-    u8 pad46[2];
-    s16 gatePart;
-    s16 gate;
-    u8 pad4c[116];
-    s32 transposeWave;
-    s32 tuneWave;
-    u8 padc8[16];
-    s16 vibratoWait;
-    u8 padda[2];
-    s16 vibratoIn;
-    u8 padde[2];
-    s32 vibrato;
-    s32 vibratoDepth;
-    u32 vibratoPhase;
-    s32 vibratoSpeed;
-    s32 vibratoStep;
-    s16 bendWait;
-    u8 padf6[4];
-    s16 bendTime;
-    s32 pitchNow;
-    u8 pad100[4];
-    s32 bendAt;
-    s32 bendStep;
-    s32 bendStart;
-    s32 bendEnd;
-    s32 glide;
-    s32 noiseAt;
-    s32 noiseIndex;
-    s32 noiseSpeed;
-    s32 noiseMask;
-    u8 pad128[8];
-    s32 unk130;
-    u8 pad134[76];
-    s32 unk180;
-    u8 pad184[140];
-    s32 pitchShift;
-} Unk800309B4;
 
 extern u16 lbl_80154830[74];
 extern s16 lbl_80154948[256];
@@ -310,13 +262,13 @@ void RemoteSpeaker_SendSamples(void) {
     do {
         if (AXRmtGetSamples(var_r27, var_r30, 0x28) == 0x28) {
             var_r26 = 1;
-            if (M2C_FIELD(var_r29, s32 *, 0x5C) != 0) {
+            if (((Unk8029BBE0Slot *)var_r29)->active != 0) {
                 temp_r25 = OSDisableInterrupts();
                 if (WPADCanSendStreamData(var_r27) != 0) {
-                    temp_r0 = M2C_FIELD(var_r29, s32 *, 0x80);
+                    temp_r0 = ((Unk8029BBE0Slot *)var_r29)->firstPacket;
                     reset = temp_r0 == 0;
                     if (temp_r0 != 0) {
-                        M2C_FIELD(var_r29, s32 *, 0x80) = 0;
+                        ((Unk8029BBE0Slot *)var_r29)->firstPacket = 0;
                     }
                     WENCGetEncodeData(var_r29 + 0x60, reset, var_r28, 0x28, output);
                     WPADSendStreamData(var_r27, output, 0x14);
@@ -423,30 +375,30 @@ void Sound_UpdateTick(void) {
     SoundSeq_UpdateChannels();
     record = (u8 *)lbl_80242748;
     for (count = 0; count < 8; count++) {
-        if (M2C_FIELD(record, s32 *, 0) != 0) {
-            if (M2C_FIELD(record, s16 *, 8) == 0) {
-                value = M2C_FIELD(record, s32 *, 0x18) + M2C_FIELD(record, s32 *, 0x20);
-                M2C_FIELD(record, s32 *, 0x18) = value;
-                if (value > 0x10000) M2C_FIELD(record, s32 *, 0x18) = 0x10000;
+        if (((SndDuck *)record)->first != 0) {
+            if (((SndDuck *)record)->on == 0) {
+                value = ((SndDuck *)record)->volume + ((SndDuck *)record)->upStep;
+                ((SndDuck *)record)->volume = value;
+                if (value > 0x10000) ((SndDuck *)record)->volume = 0x10000;
             } else {
-                phase = M2C_FIELD(record, s32 *, 0x18);
+                phase = ((SndDuck *)record)->volume;
                 fraction = (u8)phase;
                 index = phase >> 8;
                 entry = &lbl_80154FD4[index];
                 sample = entry[0];
                 difference = entry[1] - sample;
                 interpolated = sample + ((difference * fraction) >> 8);
-                if ((interpolated * M2C_FIELD(record, s32 *, 0x14) >> 16) < M2C_FIELD(record, s32 *, 0x10)) {
-                    value = phase + M2C_FIELD(record, s32 *, 0x20);
-                    M2C_FIELD(record, s32 *, 0x18) = value;
-                    if (value > 0x10000) M2C_FIELD(record, s32 *, 0x18) = 0x10000;
+                if ((interpolated * ((SndDuck *)record)->loudest >> 16) < ((SndDuck *)record)->limit) {
+                    value = phase + ((SndDuck *)record)->upStep;
+                    ((SndDuck *)record)->volume = value;
+                    if (value > 0x10000) ((SndDuck *)record)->volume = 0x10000;
                 } else {
-                    value = phase - M2C_FIELD(record, s32 *, 0x1C);
-                    M2C_FIELD(record, s32 *, 0x18) = value;
-                    if (value < 0) M2C_FIELD(record, s32 *, 0x18) = 0;
+                    value = phase - ((SndDuck *)record)->downStep;
+                    ((SndDuck *)record)->volume = value;
+                    if (value < 0) ((SndDuck *)record)->volume = 0;
                 }
             }
-            M2C_FIELD(record, s32 *, 0x14) = 0;
+            ((SndDuck *)record)->loudest = 0;
         }
         record += 0x24;
     }
@@ -459,51 +411,31 @@ extern s32 lbl_8031ACA8;
 
 #pragma dont_inline reset
 /* What a sequence needs of its channel on every turn. */
-typedef struct SndChannel8002F810 {
-    s32 magic;
-    u16 index;
-    u8 unk6[2];
-    s32 id;
-    u8 unkC[0xA];
-    u16 stop;
-    u16 wait;
-    u8 unk1A[0xA];
-    s32 code;
-    u8 unk28[4];
-    u32 flags;
-    s32 volume;
-    u8 unk34[0x1FC];
-    s32 owner;
-    s32 locked;
-    u8 unk238[0x18];
-    u32 magicEnd;
-} SndChannel8002F810;
-struct SndChannel8002F928;
-void SoundSeq_UpdateChannel(struct SndChannel8002F928 *);
+void SoundSeq_UpdateChannel(SndChannel *);
 /* Lets every channel with a sequence go on one step. */
 void SoundSeq_UpdateChannels(void) {
     s32 i;
 
     for (i = 0; i < 55; i++) {
-        SndChannel8002F810 *p = &((SndChannel8002F810 *)lbl_80236930)[i];
+        SndChannel *p = &((SndChannel *)lbl_80236930)[i];
         if (p->code != 0 && p->magic == 0x5A5A5A5A && p->magicEnd == 0x8A8A8A8A) {
             if (p->locked != 0) {
                 p->locked--;
             }
             if (p->owner == 0) {
-                if (p->stop != 0 && --p->stop == 0) {
+                if (p->releaseWait != 0 && --p->releaseWait == 0) {
                     SoundChannel_Release(p->index);
                 }
                 if (p->id != 0) {
-                    if (p->wait != 0) {
-                        p->wait--;
+                    if (p->startWait != 0) {
+                        p->startWait--;
                     } else if (p->flags & 4) {
                         if (gSoundPaused == 0) {
-                            p->volume += gSoundTempoBoost;
-                            SoundSeq_UpdateChannel((struct SndChannel8002F928 *)p);
+                            p->clock += gSoundTempoBoost;
+                            SoundSeq_UpdateChannel((SndChannel *)p);
                         }
                     } else {
-                        SoundSeq_UpdateChannel((struct SndChannel8002F928 *)p);
+                        SoundSeq_UpdateChannel((SndChannel *)p);
                     }
                 }
             }
@@ -511,79 +443,10 @@ void SoundSeq_UpdateChannels(void) {
     }
 }
 /* A value that goes to its target by equal steps. */
-typedef struct SndFade8002F928 {
-    s32 value;
-    s32 target;
-    s32 step;
-} SndFade8002F928;
-/* A value that a sequence moves in a given time. */
-typedef struct SndSlide8002F928 {
-    s32 value;
-    s32 time;
-    s32 step;
-    s32 end;
-} SndSlide8002F928;
-typedef struct SndChannel8002F928 {
-    u8 unk0[4];
-    u16 index;
-    u8 unk6[2];
-    s32 id;
-    u8 unkC[6];
-    s16 priority;
-    u8 unk14[2];
-    s16 state;
-    u8 unk18[0x14];
-    u32 flags;
-    s32 clock;
-    s32 tempo;
-    u8 unk38[0x18];
-    s32 level;
-    u8 unk54[0xC];
-    s32 strength;
-    u8 unk64[0x20];
-    s32 loopVolume;
-    u8 unk88[0xC];
-    s32 loopVolume2;
-    u8 unk98[0x28];
-    s32 transposeWave;
-    s32 tuneWave;
-    u8 unkC8[0x10];
-    s16 vibratoWait;
-    u8 unkDA[6];
-    s32 vibrato;
-    s32 vibratoDepth;
-    u32 vibratoPhase;
-    s32 vibratoSpeed;
-    u8 unkF0[4];
-    s16 bendWait;
-    u8 unkF6[4];
-    s16 bendTime;
-    s32 pitchNow;
-    u8 unk100[4];
-    s32 bendAt;
-    s32 bendStep;
-    s32 bendStart;
-    s32 bendEnd;
-    s32 glide;
-    s32 noiseAt;
-    s32 noiseIndex;
-    s32 noiseSpeed;
-    s32 noiseMask;
-    s32 fade;
-    s32 fadeStep;
-    SndSlide8002F928 slides[5];
-    SndFade8002F928 fades[5];
-    s32 parent;
-    u8 unk1C0[0x28];
-    s32 distance;
-    u8 unk1EC[0x24];
-    s32 pitchShift;
-    s32 volumeShift;
-} SndChannel8002F928;
 extern u16 lbl_8015462C[];
 extern u16 lbl_80154FD4[258];
 void SoundSeq_UpdateSequence(void *);
-void SoundSeq_SetVoiceMix(void *, s32 *, s32 *, s32, s32, s32);
+void SoundSeq_SetVoiceMix(SndChannel *, s32 *, s32 *, s32, s32, s32);
 /* Value of a table between two of its entries. */
 static inline s32 between8002F928(const u16 *table, s32 at) {
     s32 part = at & 0xFF;
@@ -601,13 +464,13 @@ static inline s32 wave8002F928(u32 at) {
     s32 rest = b - a;
     return a + ((rest * part) >> 8);
 }
-static inline s32 bend8002F928(SndChannel8002F928 *p, const u16 *table) {
+static inline s32 bend8002F928(SndChannel *p, const u16 *table) {
     if (p->bendAt >= 0x10000) {
         return p->bendStart;
     }
     return p->bendEnd + (((p->bendStart - p->bendEnd) * between8002F928(table, p->bendAt)) >> 16);
 }
-static inline s32 noise8002F928(SndChannel8002F928 *p) {
+static inline s32 noise8002F928(SndChannel *p) {
     s32 index;
     s32 sample;
     s32 next;
@@ -638,14 +501,14 @@ static inline s32 rate8002F928(s32 pitch) {
     }
     return between8002F928(lbl_80154830, pitch);
 }
-static inline void setPitch8002F928(SndChannel8002F928 *p, s32 pitch) {
+static inline void setPitch8002F928(SndChannel *p, s32 pitch) {
     s32 total = pitch + p->tuneWave * 4;
 
     total += p->transposeWave << 8;
     SoundChannel_SetPitch(p->index, rate8002F928(total) << 4);
 }
 /* Sounds that make others quieter: notes the loudest of each one, and lowers the volume of this channel when one of them asks for it. */
-static inline void duckAll8002F928(SndChannel8002F928 *p, s32 *volume) {
+static inline void duckAll8002F928(SndChannel *p, s32 *volume) {
     s32 first;
     s32 kind;
     s32 i;
@@ -691,7 +554,7 @@ static inline void duckAll8002F928(SndChannel8002F928 *p, s32 *volume) {
 #pragma push
 #pragma function_align 4
 /* One turn of a channel: its sequence when it is time, and then the pitch and the volume that result from everything. */
-void SoundSeq_UpdateChannel(SndChannel8002F928 *p) {
+void SoundSeq_UpdateChannel(SndChannel *p) {
     s32 product;
     s32 part;
     s32 left;
@@ -763,7 +626,7 @@ void SoundSeq_UpdateChannel(SndChannel8002F928 *p) {
         pitch = p->pitchNow;
         pitch += p->slides[0].value;
         pitch += p->fades[0].value;
-        pitch += p->pitchShift;
+        pitch += p->pitchOffset;
         pitch += vibrato;
         pitch += noise8002F928(p);
         setPitch8002F928(p, pitch);
@@ -798,8 +661,8 @@ void SoundSeq_UpdateChannel(SndChannel8002F928 *p) {
             volume = 0x1FFF;
         }
     }
-    if (p->volumeShift != 0) {
-        volume = (volume * (p->volumeShift + 0x100)) >> 8;
+    if (p->volumeOffset != 0) {
+        volume = (volume * (p->volumeOffset + 0x100)) >> 8;
         if (volume > 0x1FFF) {
             volume = 0x1FFF;
         }
@@ -820,7 +683,7 @@ void SoundSeq_UpdateChannel(SndChannel8002F928 *p) {
             p->id = 0;
             volume = 0;
             p->priority = 0;
-            p->state = 1;
+            p->releaseWait = 1;
             p->fade = 0;
             p->fadeStep = 0;
         } else {
@@ -832,7 +695,7 @@ void SoundSeq_UpdateChannel(SndChannel8002F928 *p) {
 #pragma pop
 
 #pragma peephole on
-void SoundSeq_SetVoiceMix(void *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4, s32 arg5) {
+void SoundSeq_SetVoiceMix(SndChannel *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4, s32 arg5) {
     f32 fraction;
     s32 phase;
     s32 pan;
@@ -850,11 +713,11 @@ void SoundSeq_SetVoiceMix(void *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4, 
     s32 level;
     s32 step;
 
-    step = M2C_FIELD(arg0, s32 *, 0x1F0);
+    step = arg0->angleStep;
     offset = 0;
     if (step != 0) {
-        current = M2C_FIELD(arg0, u32 *, 0x1E4);
-        target = M2C_FIELD(arg0, u32 *, 0x1EC);
+        current = arg0->angle;
+        target = arg0->angleTarget;
         if (target != current) {
             forward = target - current;
             backward = current - target;
@@ -863,24 +726,24 @@ void SoundSeq_SetVoiceMix(void *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4, 
             magnitude = Abs8002FFF8(distance);
             if (magnitude < (u32)step) step = magnitude;
             if (forward < backward) {
-                M2C_FIELD(arg0, u32 *, 0x1E4) += step;
+                arg0->angle += step;
             } else {
-                M2C_FIELD(arg0, u32 *, 0x1E4) -= step;
+                arg0->angle -= step;
             }
-            M2C_FIELD(arg0, u32 *, 0x1E4) = (u16)M2C_FIELD(arg0, u32 *, 0x1E4);
+            arg0->angle = (u16)arg0->angle;
         }
     }
     if (lbl_8031ACA8 != 0) {
         pitch = 0x1400;
     } else {
-        pitch = M2C_FIELD(arg0, s32 *, 0x68);
-        pitch += M2C_FIELD(arg0, s32 *, 0x150);
-        pitch += M2C_FIELD(arg0, s32 *, 0x198) >> 1;
-        pitch += M2C_FIELD(arg0, s32 *, 0x218) >> 1;
-        pitch += M2C_FIELD(arg0, s32 *, 0x7C);
+        pitch = arg0->pan;
+        pitch += arg0->slides[2].value;
+        pitch += arg0->fades[2].value >> 1;
+        pitch += arg0->panOffset >> 1;
+        pitch += arg0->panShift;
     }
     if (lbl_8031ACA8 == 0) {
-        current = M2C_FIELD(arg0, u32 *, 0x1E4);
+        current = arg0->angle;
         fraction = (f32)(s32)(current & 0x3FFF) / 16384.0f;
         offset = current & 0xFFFF;
         phase = offset / 16384;
@@ -893,7 +756,7 @@ void SoundSeq_SetVoiceMix(void *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4, 
     }
     pitch += offset;
     if (Sound_IsSurroundMode() != 0) {
-        folded = (u16)M2C_FIELD(arg0, u32 *, 0x1E4);
+        folded = (u16)arg0->angle;
         if (folded >= 0x8000) folded = 0x10000 - folded;
         level = (u8)((u32)(0x8000 - folded) >> 8);
         if (level > 0x7F) level = 0x7F;
@@ -909,51 +772,29 @@ void SoundSeq_SetVoiceMix(void *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4, 
         *arg1 = *arg2;
         pitch = 0x2800 - pitch;
     }
-    SoundChannel_SetVolume(M2C_FIELD(arg0, u16 *, 4), *arg1);
-    SoundChannel_SetPan(M2C_FIELD(arg0, u16 *, 4), pitch);
+    SoundChannel_SetVolume(arg0->index, *arg1);
+    SoundChannel_SetPan(arg0->index, pitch);
     if (Sound_IsSurroundMode() != 0) {
-        if ((M2C_FIELD(arg0, s32 *, 0x1CC) >> 8) != 0x14) level = 0;
-        level += M2C_FIELD(arg0, s32 *, 0x1A4);
-        SoundChannel_SetSurroundPan(M2C_FIELD(arg0, u16 *, 4), level + M2C_FIELD(arg0, s32 *, 0x21C));
+        if ((arg0->surround >> 8) != 0x14) level = 0;
+        level += arg0->fades[3].value;
+        SoundChannel_SetSurroundPan(arg0->index, level + arg0->surroundOffset);
     } else {
-        SoundChannel_SetSurroundPan(M2C_FIELD(arg0, u16 *, 4), 0x7F);
+        SoundChannel_SetSurroundPan(arg0->index, 0x7F);
     }
-    volume = M2C_FIELD(arg0, s32 *, 0x23C);
-    volume += M2C_FIELD(arg0, s32 *, 0x170);
-    volume += M2C_FIELD(arg0, s32 *, 0x1B0);
-    volume += M2C_FIELD(arg0, s32 *, 0x220);
+    volume = arg0->lowPass;
+    volume += arg0->slides[4].value;
+    volume += arg0->fades[4].value;
+    volume += arg0->lowPassOffset;
     if (volume > 0x7F) volume = 0x7F;
     else if (volume < 0) volume = 0;
-    SoundChannel_SetLowPass(M2C_FIELD(arg0, u16 *, 4), M2C_FIELD(arg0, s16 *, 0x238) & 1, volume);
+    SoundChannel_SetLowPass(arg0->index, arg0->lowPassOn & 1, volume);
 }
 /* The values of a channel that a sequence moves little by little. */
-typedef struct SndChannel800302FC {
-    u8 unk0[8];
-    s32 id;
-    u8 unkC[0x28];
-    s32 tempo;
-    s32 tempoStep;
-    s32 tempoTime;
-    s32 tempoTarget;
-    s16 wait;
-    u8 unk46[0xA];
-    s32 level;
-    s32 levelTime;
-    s32 levelStep;
-    u8 unk5C[0xC];
-    s32 pan;
-    s32 panTime;
-    s32 panStep;
-    u8 unk74[0x158];
-    s32 surround;
-    s32 surroundTime;
-    s32 surroundStep;
-} SndChannel800302FC;
 void SoundSeq_PlayNextNote(void *);
-void SoundSeq_UpdatePitch(Unk800309B4 *);
+void SoundSeq_UpdatePitch(SndChannel *);
 /* One turn of a sequence: its commands, and one step of the tempo, the level, the pan and the surround. */
 void SoundSeq_UpdateSequence(void *arg0) {
-    SndChannel800302FC *p = arg0;
+    SndChannel *p = arg0;
 
     if (SoundSeq_IsCodeValid(p) == 0) {
         p->id = 0;
@@ -962,7 +803,7 @@ void SoundSeq_UpdateSequence(void *arg0) {
     if (--p->wait == 0) {
         SoundSeq_PlayNextNote(p);
     } else {
-        SoundSeq_UpdatePitch((Unk800309B4 *)p);
+        SoundSeq_UpdatePitch((SndChannel *)p);
     }
     if (SoundSeq_IsCodeValid(p) == 0) {
         p->id = 0;
@@ -1028,65 +869,11 @@ s32 SoundSeq_IsCodeValid(void *arg0) {
         return 1;
     }
 }
-s32 SoundSeq_RunCommand(u32, u8 *, void *);
+s32 SoundSeq_RunCommand(u32, SndChannel *, void *);
 void SoundSeq_SetWave(void *, u8, s32);
 /* What a note needs of its channel. */
-typedef struct SndChannel80030570 {
-    u8 unk0[4];
-    u16 index;
-    u8 unk6[2];
-    s32 id;
-    u8 unkC[8];
-    u16 changed;
-    u16 state;
-    u8 unk18[4];
-    u16 release;
-    u8 unk1E[6];
-    u8 *volatile code;
-    u8 unk28[0xC];
-    s32 tempo;
-    u8 unk38[0xC];
-    s16 wait;
-    s16 length;
-    s16 gatePart;
-    s16 gate;
-    s16 velocity;
-    s16 note;
-    u8 unk50[0x10];
-    s32 strength;
-    u8 unk64[0x24];
-    s32 loopPitch;
-    u8 unk8C[0xC];
-    s32 loopPitch2;
-    u8 unk9C[0x20];
-    s32 pitch;
-    s32 transposeWave;
-    s32 tuneWave;
-    s32 transpose;
-    s32 tune;
-    u8 unkD0[8];
-    s16 vibratoWait;
-    s16 vibratoWaitNew;
-    s16 vibratoIn;
-    s16 vibratoInNew;
-    u8 unkE0[4];
-    s32 vibratoDepth;
-    s32 vibratoPhase;
-    u8 unkEC[8];
-    s16 bendWait;
-    s16 bendWaitNew;
-    s16 bendTimeNew;
-    s16 bendTime;
-    s32 pitchNow;
-    s32 bendFrom;
-    s32 bendAt;
-    s32 bendStep;
-    s32 bendStart;
-    s32 bendEnd;
-    s32 glide;
-} SndChannel80030570;
 extern u16 lbl_80154830[74];
-static inline u8 peekCommand80030570(const SndChannel80030570 *p) {
+static inline u8 peekCommand80030570(const SndChannel *p) {
     return *p->code;
 }
 /* Reads the sequence of a channel up to its next note and starts it. */
@@ -1102,7 +889,7 @@ void SoundSeq_PlayNextNote(void *arg0) {
     s32 pitch;
     u32 key;
     s32 next;
-    SndChannel80030570 *p = arg0;
+    SndChannel *p = arg0;
 
     if (SoundSeq_IsCodeValid(p) == 0) {
         p->id = 0;
@@ -1119,8 +906,8 @@ void SoundSeq_PlayNextNote(void *arg0) {
         fresh = 0;
     } else {
         fresh = 1;
-        if (p->state != 0) {
-            p->state = 0;
+        if (p->releaseWait != 0) {
+            p->releaseWait = 0;
             SoundChannel_Release(p->index);
         }
     }
@@ -1128,7 +915,7 @@ void SoundSeq_PlayNextNote(void *arg0) {
         p->id = 0;
     }
     while ((byte = *code++) >= 0xB0) {
-        if (SoundSeq_RunCommand(byte, (u8 *)p, &code) != 0) {
+        if (SoundSeq_RunCommand(byte, p, &code) != 0) {
             p->code = code;
             if (SoundSeq_IsCodeValid(p) == 0) {
                 p->id = 0;
@@ -1252,7 +1039,7 @@ void SoundSeq_PlayNextNote(void *arg0) {
 }
 
 #pragma inline_depth(0)
-void SoundSeq_UpdatePitch(Unk800309B4 *arg0) {
+void SoundSeq_UpdatePitch(SndChannel *arg0) {
     M2C_UNK SoundChannel_SetPitch(s32, u32);
     s32 sample, nextSample, delta;
     s32 fraction, nextIndex;
@@ -1352,9 +1139,9 @@ void SoundSeq_UpdatePitch(Unk800309B4 *arg0) {
         }
     }
     sum = arg0->pitchNow;
-    sum += arg0->unk130;
-    sum += arg0->unk180;
-    sum += arg0->pitchShift;
+    sum += arg0->slides[0].value;
+    sum += arg0->fades[0].value;
+    sum += arg0->pitchOffset;
     sum += vibrato;
     step = arg0->noiseSpeed;
     if (step == 0) {
@@ -1412,7 +1199,7 @@ void SoundSeq_StopAllExcept(s32 arg0) {
 #pragma inline_depth(smart)
 /* Who drives the channel: 0 the sequencer, 1 a stereo stream, 2 a KSS stream. */
 s32 Sound_GetChannelOwner(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x230);
+    return ((SndChannel *)arg0)->owner;
 }
 
 void Sound_SetChannelOwner(s32 arg0, s32 arg1) {
@@ -1431,27 +1218,6 @@ s32 Sound_CalcLerp(s32 arg0, s32 arg1, s32 arg2) {
     return arg0 + ((arg1 * (u8)arg2) >> 8);
 }
 #pragma dont_inline reset
-typedef struct SndChannel80030E3C {
-    u8 unk0[4];
-    u16 index;
-    u8 unk6[6];
-    s16 volume;
-    u8 unkE[2];
-    u16 wave;
-    u8 unk12[0xA];
-    s16 release;
-    u8 unk1E[2];
-    u16 bank;
-    u8 unk22[6];
-    s32 address;
-    u8 unk2C[0x3C];
-    s32 pan;
-    u8 unk6C[0xC];
-    s32 fixedPan;
-    u8 unk7C[0x44];
-    s32 transpose;
-    s32 tune;
-} SndChannel80030E3C;
 /* One key of the drum set: its wave, pitch, envelope and place. */
 typedef struct DrumKey80030E3C {
     u8 wave;
@@ -1465,16 +1231,14 @@ typedef struct DrumKey80030E3C {
     u8 pan;
     u8 unk9[3];
 } DrumKey80030E3C;
-struct SndChannel80030F68;
-struct SndChannel80031104;
-void SoundSeq_SetInstrumentWave(struct SndChannel80030F68 *, s32, s32, s32);
-void SoundSeq_SetPlainWave(struct SndChannel80031104 *, s32, s32);
+void SoundSeq_SetInstrumentWave(SndChannel *, s32, s32, s32);
+void SoundSeq_SetPlainWave(SndChannel *, s32, s32);
 static inline s32 key80030E3C(s32 note) {
     return note - 72;
 }
 /* Chooses the wave of a channel: directly or through a key of the drum set. */
 void SoundSeq_SetWave(void *arg0, u8 wave, s32 note) {
-    SndChannel80030E3C *p = arg0;
+    SndChannel *p = arg0;
     s32 number;
     DrumKey80030E3C *keys = NULL;
     s32 bank;
@@ -1501,11 +1265,11 @@ void SoundSeq_SetWave(void *arg0, u8 wave, s32 note) {
         return;
     }
     if (lbl_8023EC20[bank].kind == 1) {
-        SoundSeq_SetInstrumentWave((struct SndChannel80030F68 *)p, bank, number, note);
+        SoundSeq_SetInstrumentWave((SndChannel *)p, bank, number, note);
     } else {
-        SoundSeq_SetPlainWave((struct SndChannel80031104 *)p, bank, number);
+        SoundSeq_SetPlainWave((SndChannel *)p, bank, number);
     }
-    if (p->volume == 0 && p->fixedPan == 0) {
+    if (p->requestPan == 0 && p->fixedPan == 0) {
         if (keys != NULL) {
             p->pan = keys[ key80030E3C(note) ].pan << 8;
         } else {
@@ -1513,27 +1277,6 @@ void SoundSeq_SetWave(void *arg0, u8 wave, s32 note) {
         }
     }
 }
-typedef struct SndChannel80030F68 {
-    u8 unk0[4];
-    u16 index;
-    u8 unk6[6];
-    s16 volume;
-    u8 unkE[2];
-    u16 wave;
-    u8 unk12[0xA];
-    s16 release;
-    u8 unk1E[2];
-    u16 bank;
-    u8 unk22[6];
-    s32 address;
-    u8 unk2C[0x3C];
-    s32 pan;
-    u8 unk6C[0xC];
-    s32 fixedPan;
-    u8 unk7C[0x44];
-    s32 transpose;
-    s32 tune;
-} SndChannel80030F68;
 /* The envelope and the pitch of a wave, as the engine wants them. */
 typedef struct WaveSetup80030F68 {
     s32 unk0;
@@ -1572,7 +1315,7 @@ typedef struct DrumKey80030F68 {
     u8 unk9[3];
 } DrumKey80030F68;
 /* Gives a channel a wave of a bank with envelopes; a drum key brings its own. */
-void SoundSeq_SetInstrumentWave(SndChannel80030F68 *p, s32 bank, s32 wave, s32 note) {
+void SoundSeq_SetInstrumentWave(SndChannel *p, s32 bank, s32 wave, s32 note) {
     WaveSetup80030F68 setup;
     s32 mode;
 
@@ -1606,35 +1349,14 @@ void SoundSeq_SetInstrumentWave(SndChannel80030F68 *p, s32 bank, s32 wave, s32 n
         mode = 1;
     }
     ((void (*)(void *, s32, WaveSetup80030F68 *))fn_8002716C)(p, mode, &setup);
-    p->transpose = setup.transpose;
-    p->tune = setup.tune;
+    p->transposeWave = setup.transpose;
+    p->tuneWave = setup.tune;
     p->release = setup.release;
     p->address = setup.address;
     SoundChannel_SetWave(p->index, bank, wave);
     SoundEnvelope_SetAttackDecaySustain(p->index, setup.attack, setup.decay, setup.sustain);
     SoundEnvelope_SetHoldRelease(p->index, setup.hold, setup.release);
 }
-typedef struct SndChannel80031104 {
-    u8 unk0[4];
-    u16 index;
-    u8 unk6[6];
-    s16 volume;
-    u8 unkE[2];
-    u16 wave;
-    u8 unk12[0xA];
-    s16 release;
-    u8 unk1E[2];
-    u16 bank;
-    u8 unk22[6];
-    s32 address;
-    u8 unk2C[0x3C];
-    s32 pan;
-    u8 unk6C[0xC];
-    s32 fixedPan;
-    u8 unk7C[0x44];
-    s32 transpose;
-    s32 tune;
-} SndChannel80031104;
 /* The envelope and the pitch of a wave, as the engine wants them. */
 typedef struct WaveSetup80031104 {
     s32 unk0;
@@ -1648,7 +1370,7 @@ typedef struct WaveSetup80031104 {
     s32 release;
 } WaveSetup80031104;
 /* Gives a channel a wave of a plain bank, with the usual envelope. */
-void SoundSeq_SetPlainWave(SndChannel80031104 *p, s32 bank, s32 wave) {
+void SoundSeq_SetPlainWave(SndChannel *p, s32 bank, s32 wave) {
     WaveSetup80031104 setup;
 
     if (lbl_8023EC20[bank].count <= wave) {
@@ -1667,8 +1389,8 @@ void SoundSeq_SetPlainWave(SndChannel80031104 *p, s32 bank, s32 wave) {
     setup.hold = 0;
     setup.release = 31;
     ((void (*)(void *, s32, WaveSetup80031104 *))fn_8002716C)(p, 2, &setup);
-    p->transpose = setup.transpose;
-    p->tune = setup.tune;
+    p->transposeWave = setup.transpose;
+    p->tuneWave = setup.tune;
     p->release = setup.release;
     p->address = setup.address;
     SoundChannel_SetWave(p->index, bank, wave);
@@ -1676,38 +1398,38 @@ void SoundSeq_SetPlainWave(SndChannel80031104 *p, s32 bank, s32 wave) {
     SoundEnvelope_SetHoldRelease(p->index, setup.hold, setup.release);
 }
 
-typedef s32 (*SeqCommand)(void *channel, u8 *volatile *code);
+typedef s32 (*SeqCommand)(SndChannel *channel, u8 *volatile *code);
 extern const SeqCommand gSoundSeqCommands[];
 s32 SoundSeq_CmdInvalid(void *arg0, void *code);
 /* Runs one command of a sequence: the ones from 0xB0 on have a function each; a wrong one ends the channel. */
-s32 SoundSeq_RunCommand(u32 command, u8 *channel, void *code) {
+s32 SoundSeq_RunCommand(u32 command, SndChannel *channel, void *code) {
     u8 index = command - 0xB0;
 
     if (index >= 0x50) {
-        *(s16 *)(channel + 0x16) = 0x10;
-        *(s16 *)(channel + 0x12) = 0;
-        *(s32 *)(channel + 8) = 0;
+        channel->releaseWait = 0x10;
+        channel->priority = 0;
+        channel->id = 0;
         return 1;
     }
     return gSoundSeqCommands[index](channel, code);
 }
 /* A command that does not exist: ends the channel. */
 s32 SoundSeq_CmdInvalid(void *arg0, void *code) {
-    u8 *channel = (u8 *)arg0;
+    SndChannel *channel = (SndChannel *)arg0;
 
-    *(s16 *)(channel + 0x16) = 0x10;
-    *(s16 *)(channel + 0x12) = 0;
-    *(s32 *)(channel + 8) = 0;
+    channel->releaseWait = 0x10;
+    channel->priority = 0;
+    channel->id = 0;
     return 1;
 }
 
-s32 SoundSeq_CmdRest(void *arg0, u8 *volatile *arg1) {
-    SoundChannel_SetVolume(M2C_FIELD(arg0, u16 *, 4), 0);
-    M2C_FIELD(arg0, s16 *, 0x16) = 1;
-    M2C_FIELD(arg0, s16 *, 0x44) = *(*arg1)++;
-    M2C_FIELD(arg0, s16 *, 0x4A) = 1;
-    if (M2C_FIELD(arg0, s16 *, 0x44) > 1) {
-        M2C_FIELD(arg0, s16 *, 0x16) = 1;
+s32 SoundSeq_CmdRest(SndChannel *arg0, u8 *volatile *arg1) {
+    SoundChannel_SetVolume(arg0->index, 0);
+    arg0->releaseWait = 1;
+    arg0->wait = *(*arg1)++;
+    arg0->gate = 1;
+    if (arg0->wait > 1) {
+        arg0->releaseWait = 1;
     }
     return 1;
 }
@@ -1727,121 +1449,121 @@ s32 SoundSeq_CmdSetLengthAndGate(u8* arg0, u8 *volatile *arg1) {
 }
 
 /* A command with three values that this player does not use: steps over them. */
-s32 SoundSeq_CmdSkipThree(void *arg0, u8 *volatile *code) {
+s32 SoundSeq_CmdSkipThree(SndChannel *arg0, u8 *volatile *code) {
     (*code)++;
     (*code)++;
     (*code)++;
     return 0;
 }
 extern void SoundSeq_SetWave(void *, u8, s32);
-s32 SoundSeq_CmdSetTempo(void *arg0, u8 *volatile *arg1) {
+s32 SoundSeq_CmdSetTempo(SndChannel *arg0, u8 *volatile *arg1) {
     s32 sp8;
     sp8 = *(*arg1)++;
     fn_80027198(arg0, &sp8);
-    M2C_FIELD(arg0, s32 *, 0x34) = sp8 << 8;
+    arg0->tempo = sp8 << 8;
     return 0;
 }
 
-s32 SoundSeq_CmdSlideTempo(void *arg0, u8 *volatile *arg1) {
+s32 SoundSeq_CmdSlideTempo(SndChannel *arg0, u8 *volatile *arg1) {
     s32 delta;
-    M2C_FIELD(arg0, s32 *, 0x3C) = *(*arg1)++;
-    M2C_FIELD(arg0, s32 *, 0x40) = *(*arg1)++ << 8;
-    delta = M2C_FIELD(arg0, s32 *, 0x40) - M2C_FIELD(arg0, s32 *, 0x34);
+    arg0->tempoTime = *(*arg1)++;
+    arg0->tempoTarget = *(*arg1)++ << 8;
+    delta = arg0->tempoTarget - arg0->tempo;
     if (delta > 0x7F00) {
         delta = 0x7F00;
     }
     if (delta < -0x7F00) {
         delta = -0x7F00;
     }
-    delta /= M2C_FIELD(arg0, s32 *, 0x3C);
+    delta /= arg0->tempoTime;
     if (delta > 0x7F0) {
         delta = 0x7F0;
     }
     if (delta < -0x7F0) {
         delta = -0x7F0;
     }
-    M2C_FIELD(arg0, s32 *, 0x38) = delta;
+    arg0->tempoStep = delta;
     return 0;
 }
 
-s32 SoundSeq_CmdSetWave(void *arg0, u8 *volatile *arg1) {
+s32 SoundSeq_CmdSetWave(SndChannel *arg0, u8 *volatile *arg1) {
     extern void SoundSeq_SetWave(void *, u8, s32);
-    if (M2C_FIELD(arg0, s16 *, 0xC) != 0) {
-        s32 val = M2C_FIELD(arg0, s16 *, 0xC) * 0x50;
+    if (arg0->requestPan != 0) {
+        s32 val = arg0->requestPan * 0x50;
         if (val < 0) {
             val = 0;
         }
         if (val > 0x2800) {
             val = 0x2800;
         }
-        M2C_FIELD(arg0, s32 *, 0x68) = val;
-        M2C_FIELD(arg0, s32 *, 0x6C) = 0;
+        arg0->pan = val;
+        arg0->panTime = 0;
     }
-    if (M2C_FIELD(arg0, u16 *, 0x10) != **arg1 && M2C_FIELD(arg0, s16 *, 0x4A) != 0) {
-        SoundChannel_Release(M2C_FIELD(arg0, u16 *, 0x4));
+    if (arg0->wave != **arg1 && arg0->gate != 0) {
+        SoundChannel_Release(arg0->index);
     }
     SoundSeq_SetWave(arg0, *(*arg1)++, 0);
     return 0;
 }
-s32 SoundSeq_CmdSetVolume(void *arg0, u8 *volatile *arg1) {
+s32 SoundSeq_CmdSetVolume(SndChannel *arg0, u8 *volatile *arg1) {
     s32 sp8;
     sp8 = *(*arg1)++;
     fn_8002719C(arg0, &sp8);
-    if (M2C_FIELD(arg0, s16 *, 0xE) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x50) = sp8 * M2C_FIELD(arg0, s16 *, 0xE);
+    if (arg0->requestVolume != 0) {
+        arg0->level = sp8 * arg0->requestVolume;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x50) = sp8 << 8;
+        arg0->level = sp8 << 8;
     }
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    arg0->levelTime = 0;
     return 0;
 }
 
-s32 SoundSeq_CmdSetPan(void *arg0, u8 *volatile *arg1) {
+s32 SoundSeq_CmdSetPan(SndChannel *arg0, u8 *volatile *arg1) {
     s32 sp8;
-    M2C_FIELD(arg0, s32 *, 0x78) = (**arg1 >> 7) & 1;
+    arg0->fixedPan = (**arg1 >> 7) & 1;
     sp8 = (*(*arg1)++ & 0x7F) << 8;
     fn_800271A0(arg0, &sp8);
-    M2C_FIELD(arg0, s32 *, 0x68) = sp8;
-    M2C_FIELD(arg0, s32 *, 0x6C) = 0;
+    arg0->pan = sp8;
+    arg0->panTime = 0;
     return 0;
 }
 /* Volume and wave: the two commands one after the other. */
-s32 SoundSeq_CmdSetVolumeWave(void *arg0, u8 *volatile *arg1) {
+s32 SoundSeq_CmdSetVolumeWave(SndChannel *arg0, u8 *volatile *arg1) {
     SoundSeq_CmdSetVolume(arg0, arg1);
     SoundSeq_CmdSetWave(arg0, arg1);
     return 0;
 }
 /* Volume, wave and pan: the three commands one after the other. */
-s32 SoundSeq_CmdSetVolumeWavePan(void *arg0, u8 *volatile *arg1) {
+s32 SoundSeq_CmdSetVolumeWavePan(SndChannel *arg0, u8 *volatile *arg1) {
     SoundSeq_CmdSetVolume(arg0, arg1);
     SoundSeq_CmdSetWave(arg0, arg1);
     SoundSeq_CmdSetPan(arg0, arg1);
     return 0;
 }
 
-s32 SoundSeq_CmdSlidePan(void *arg0, u8 *volatile *arg1) {
+s32 SoundSeq_CmdSlidePan(SndChannel *arg0, u8 *volatile *arg1) {
     s32 delta;
-    M2C_FIELD(arg0, s32 *, 0x6C) = *(*arg1)++;
-    M2C_FIELD(arg0, s32 *, 0x74) = (*(*arg1)++ & 0x7F) << 8;
-    delta = M2C_FIELD(arg0, s32 *, 0x74) - M2C_FIELD(arg0, s32 *, 0x68);
-    delta /= M2C_FIELD(arg0, s32 *, 0x6C);
+    arg0->panTime = *(*arg1)++;
+    arg0->panTarget = (*(*arg1)++ & 0x7F) << 8;
+    delta = arg0->panTarget - arg0->pan;
+    delta /= arg0->panTime;
     if (delta > 0x7F0) {
         delta = 0x7F0;
     }
     if (delta < -0x7F0) {
         delta = -0x7F0;
     }
-    M2C_FIELD(arg0, s32 *, 0x70) = delta;
+    arg0->panStep = delta;
     return 0;
 }
 
-s32 SoundSeq_CmdSlideVolume(void *arg0, u8 *volatile *arg1) {
+s32 SoundSeq_CmdSlideVolume(SndChannel *arg0, u8 *volatile *arg1) {
     s32 div;
     s32 delta;
-    M2C_FIELD(arg0, s32 *, 0x54) = *(*arg1)++;
-    M2C_FIELD(arg0, s32 *, 0x5C) = *(*arg1)++ << 8;
-    delta = M2C_FIELD(arg0, s32 *, 0x5C) - M2C_FIELD(arg0, s32 *, 0x50);
-    div = M2C_FIELD(arg0, s32 *, 0x54) != 0 ? M2C_FIELD(arg0, s32 *, 0x54) : 1;
+    arg0->levelTime = *(*arg1)++;
+    arg0->levelTarget = *(*arg1)++ << 8;
+    delta = arg0->levelTarget - arg0->level;
+    div = arg0->levelTime != 0 ? arg0->levelTime : 1;
     delta /= div;
     if (delta > 0x7F0) {
         delta = 0x7F0;
@@ -1849,36 +1571,36 @@ s32 SoundSeq_CmdSlideVolume(void *arg0, u8 *volatile *arg1) {
     if (delta < -0x7F0) {
         delta = -0x7F0;
     }
-    M2C_FIELD(arg0, s32 *, 0x58) = delta;
+    arg0->levelStep = delta;
     return 0;
 }
 
-s32 SoundSeq_CmdSetEnvelope(void *arg0, u8 *volatile *arg1) {
+s32 SoundSeq_CmdSetEnvelope(SndChannel *arg0, u8 *volatile *arg1) {
     s16 a = *(*arg1)++;
     u8 b = *(*arg1)++;
-    SoundEnvelope_SetAttackDecaySustain(M2C_FIELD(arg0, u16 *, 4), a & 0xFF, (b >> 4) & 0xF, b & 0xF);
+    SoundEnvelope_SetAttackDecaySustain(arg0->index, a & 0xFF, (b >> 4) & 0xF, b & 0xF);
     return 0;
 }
-s32 SoundSeq_CmdSetHold(void *arg0, u8 *volatile *arg1) {
+s32 SoundSeq_CmdSetHold(SndChannel *arg0, u8 *volatile *arg1) {
     u8 val = *(*arg1)++;
-    SoundEnvelope_SetHold(M2C_FIELD(arg0, u16 *, 4), val);
+    SoundEnvelope_SetHold(arg0->index, val);
     return 0;
 }
 
-s32 SoundSeq_CmdSetRelease(void *arg0, u8 *volatile *arg1) {
+s32 SoundSeq_CmdSetRelease(SndChannel *arg0, u8 *volatile *arg1) {
     s32 val = *(*arg1)++ & 0x1F;
-    M2C_FIELD(arg0, s16 *, 0x1C) = val;
-    SoundEnvelope_SetRelease(M2C_FIELD(arg0, u16 *, 4), val);
+    arg0->release = val;
+    SoundEnvelope_SetRelease(arg0->index, val);
     return 0;
 }
 
-s32 SoundSeq_CmdSlideSurround(void *arg0, u8 *volatile *arg1) {
+s32 SoundSeq_CmdSlideSurround(SndChannel *arg0, u8 *volatile *arg1) {
     s32 delta;
     s32 div;
-    M2C_FIELD(arg0, s32 *, 0x1D0) = *(*arg1)++;
-    M2C_FIELD(arg0, s32 *, 0x1D8) = (*(*arg1)++ & 0x7F) << 8;
-    delta = M2C_FIELD(arg0, s32 *, 0x1D8) - M2C_FIELD(arg0, s32 *, 0x1CC);
-    div = M2C_FIELD(arg0, s32 *, 0x1D0) != 0 ? M2C_FIELD(arg0, s32 *, 0x1D0) : 1;
+    arg0->surroundTime = *(*arg1)++;
+    arg0->surroundTarget = (*(*arg1)++ & 0x7F) << 8;
+    delta = arg0->surroundTarget - arg0->surround;
+    div = arg0->surroundTime != 0 ? arg0->surroundTime : 1;
     delta /= div;
     if (delta > 0x7F0) {
         delta = 0x7F0;
@@ -1886,21 +1608,21 @@ s32 SoundSeq_CmdSlideSurround(void *arg0, u8 *volatile *arg1) {
     if (delta < -0x7F0) {
         delta = -0x7F0;
     }
-    M2C_FIELD(arg0, s32 *, 0x1D4) = delta;
-    if (M2C_FIELD(arg0, s32 *, 0x1D0) == 0) {
-        M2C_FIELD(arg0, s32 *, 0x1CC) = M2C_FIELD(arg0, s32 *, 0x1D8);
+    arg0->surroundStep = delta;
+    if (arg0->surroundTime == 0) {
+        arg0->surround = arg0->surroundTarget;
     }
     return 0;
 }
 
 /* Keeps the first value of the command and steps over the other two. */
-s32 fn_80031A40(void *arg0, u8 *volatile *code) {
-    M2C_FIELD(arg0, s32 *, 0x228) = *(*code)++;
+s32 fn_80031A40(SndChannel *arg0, u8 *volatile *code) {
+    arg0->unk228 = *(*code)++;
     (*code)++;
     (*code)++;
     return 0;
 }
-s32 fn_80031A68(void *arg0, u8 *volatile *arg1) {
+s32 fn_80031A68(SndChannel *arg0, u8 *volatile *arg1) {
     u8 a, b, c;
     a = *(*arg1)++;
     b = *(*arg1)++;
@@ -1908,7 +1630,7 @@ s32 fn_80031A68(void *arg0, u8 *volatile *arg1) {
     fn_80027180(arg0, a, b, c, a);
     return 0;
 }
-s32 fn_80031AB8(void *arg0, u8 *volatile *arg1) {
+s32 fn_80031AB8(SndChannel *arg0, u8 *volatile *arg1) {
     u8 a, b, c;
     a = *(*arg1)++;
     b = *(*arg1)++;
@@ -1917,96 +1639,81 @@ s32 fn_80031AB8(void *arg0, u8 *volatile *arg1) {
     return 0;
 }
 
-s32 SoundSeq_CmdSetTranspose(void* arg0, u8 *volatile *arg1) {
-    M2C_FIELD(arg0, s32*, 0xC8) = (s8)*(*arg1)++;
+s32 SoundSeq_CmdSetTranspose(SndChannel *arg0, u8 *volatile *arg1) {
+    arg0->transpose = (s8)*(*arg1)++;
     return 0;
 }
 
-s32 SoundSeq_CmdSetTune(void* arg0, u8 *volatile *arg1) {
-    M2C_FIELD(arg0, s32*, 0xCC) = (s8)*(*arg1)++ * 4;
+s32 SoundSeq_CmdSetTune(SndChannel *arg0, u8 *volatile *arg1) {
+    arg0->tune = (s8)*(*arg1)++ * 4;
     return 0;
 }
 
-s32 SoundSeq_CmdSetVibrato(void *arg0, u8 *volatile *arg1) {
+s32 SoundSeq_CmdSetVibrato(SndChannel *arg0, u8 *volatile *arg1) {
     u8 *p = *arg1;
     s32 v;
-    M2C_FIELD(arg0, s16 *, 0xDA) = p[0];
+    arg0->vibratoWaitNew = p[0];
     *arg1 = p + 2;
     v = p[1];
     if (v == 0xFF) {
-        M2C_FIELD(arg0, s32 *, 0xEC) = 0x2000;
+        arg0->vibratoSpeed = 0x2000;
     } else {
-        M2C_FIELD(arg0, s32 *, 0xEC) = v << 5;
+        arg0->vibratoSpeed = v << 5;
     }
-    M2C_FIELD(arg0, s32 *, 0xE0) = *(*arg1)++ << 8;
-    if (M2C_FIELD(arg0, s16 *, 0xDA) > 0x200) {
-        M2C_FIELD(arg0, s16 *, 0xDE) = M2C_FIELD(arg0, s16 *, 0xDA) - 0x200;
-        M2C_FIELD(arg0, s32 *, 0xF0) = M2C_FIELD(arg0, s32 *, 0xE0) / M2C_FIELD(arg0, s16 *, 0xDE);
-        M2C_FIELD(arg0, s16 *, 0xDA) = 0;
-    }
-    return 0;
-}
-
-s32 SoundSeq_CmdSetVibratoRamp(void *arg0, u8 *volatile *arg1) {
-    M2C_FIELD(arg0, s16 *, 0xDE) = *(*arg1)++;
-    if (M2C_FIELD(arg0, s16 *, 0xDE) != 0) {
-        M2C_FIELD(arg0, s32 *, 0xF0) = M2C_FIELD(arg0, s32 *, 0xE0) / M2C_FIELD(arg0, s16 *, 0xDE);
+    arg0->vibrato = *(*arg1)++ << 8;
+    if (arg0->vibratoWaitNew > 0x200) {
+        arg0->vibratoInNew = arg0->vibratoWaitNew - 0x200;
+        arg0->vibratoStep = arg0->vibrato / arg0->vibratoInNew;
+        arg0->vibratoWaitNew = 0;
     }
     return 0;
 }
 
-s32 SoundSeq_CmdSetNoise(void *arg0, u8 *volatile *arg1) {
-    M2C_FIELD(arg0, s32 *, 0x120) = *(*arg1)++;
-    M2C_FIELD(arg0, s32 *, 0x124) = *(*arg1)++ << 8;
-    M2C_FIELD(arg0, s32 *, 0x124) += *(*arg1)++;
-    M2C_FIELD(arg0, s32 *, 0x118) = 0;
-    M2C_FIELD(arg0, s32 *, 0x11C) = 0;
+s32 SoundSeq_CmdSetVibratoRamp(SndChannel *arg0, u8 *volatile *arg1) {
+    arg0->vibratoInNew = *(*arg1)++;
+    if (arg0->vibratoInNew != 0) {
+        arg0->vibratoStep = arg0->vibrato / arg0->vibratoInNew;
+    }
     return 0;
 }
 
-s32 SoundSeq_CmdSetBend(void *arg0, u8 *volatile *arg1) {
-    M2C_FIELD(arg0, s32 *, 0x114) = 0;
-    M2C_FIELD(arg0, s16 *, 0xF6) = *(*arg1)++;
-    M2C_FIELD(arg0, s16 *, 0xF8) = *(*arg1)++;
-    M2C_FIELD(arg0, s32 *, 0x100) = (s8)*(*arg1)++ << 8;
+s32 SoundSeq_CmdSetNoise(SndChannel *arg0, u8 *volatile *arg1) {
+    arg0->noiseSpeed = *(*arg1)++;
+    arg0->noiseMask = *(*arg1)++ << 8;
+    arg0->noiseMask += *(*arg1)++;
+    arg0->noiseAt = 0;
+    arg0->noiseIndex = 0;
     return 0;
 }
 
-s32 SoundSeq_CmdSetGlide(void *arg0, u8 *volatile *arg1) {
-    M2C_FIELD(arg0, s16 *, 0xF6) = 0;
-    M2C_FIELD(arg0, s16 *, 0xF8) = *(*arg1)++;
-    if (M2C_FIELD(arg0, s16 *, 0xF8) == 0) {
-        M2C_FIELD(arg0, s32 *, 0x114) = 0;
+s32 SoundSeq_CmdSetBend(SndChannel *arg0, u8 *volatile *arg1) {
+    arg0->glide = 0;
+    arg0->bendWaitNew = *(*arg1)++;
+    arg0->bendTimeNew = *(*arg1)++;
+    arg0->bendFrom = (s8)*(*arg1)++ << 8;
+    return 0;
+}
+
+s32 SoundSeq_CmdSetGlide(SndChannel *arg0, u8 *volatile *arg1) {
+    arg0->bendWaitNew = 0;
+    arg0->bendTimeNew = *(*arg1)++;
+    if (arg0->bendTimeNew == 0) {
+        arg0->glide = 0;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x114) = 1;
+        arg0->glide = 1;
     }
     return 0;
 }
 
-s32 SoundSeq_CmdStartLoop(void *arg0, u8 *volatile *arg1) {
-    M2C_FIELD(arg0, u8 **, 0x8C) = *arg1;
-    M2C_FIELD(arg0, s16 *, 0x80) = 0;
-    M2C_FIELD(arg0, s32 *, 0x84) = 0;
-    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+s32 SoundSeq_CmdStartLoop(SndChannel *arg0, u8 *volatile *arg1) {
+    arg0->loopStart = *arg1;
+    arg0->loopCount = 0;
+    arg0->loopVolume = 0;
+    arg0->loopPitch = 0;
     return 0;
 }
-/* What the loops of a sequence need of a channel. */
-typedef struct SndChannel80031D00 {
-    u8 unk0[8];
-    s32 id;
-    u8 unkC[6];
-    s16 priority;
-    u8 unk14[2];
-    s16 state;
-    u8 unk18[0x68];
-    s16 loopCount;
-    u8 unk82[2];
-    s32 loopVolume;
-    s32 loopPitch;
-    u8 *loopStart;
-} SndChannel80031D00;
 /* End of a loop: goes back to its start, a little louder and higher each time, or leaves it. */
-s32 SoundSeq_CmdEndLoop(SndChannel80031D00 *p, u8 *volatile *code) {
+s32 SoundSeq_CmdEndLoop(SndChannel *p, u8 *volatile *code) {
     s32 times;
     u8 *start;
 
@@ -2017,7 +1724,7 @@ s32 SoundSeq_CmdEndLoop(SndChannel80031D00 *p, u8 *volatile *code) {
         p->loopPitch += (s8)*(*code)++ * 8;
         start = p->loopStart;
         if (start == NULL) {
-            p->state = 16;
+            p->releaseWait = 16;
             p->priority = 0;
             p->id = 0;
             return 1;
@@ -2032,111 +1739,96 @@ s32 SoundSeq_CmdEndLoop(SndChannel80031D00 *p, u8 *volatile *code) {
     return 0;
 }
 
-s32 SoundSeq_CmdStartLoop2(void *arg0, u8 *volatile *arg1) {
-    M2C_FIELD(arg0, s32 *, 0x9C) = (s32)*arg1;
-    M2C_FIELD(arg0, s16 *, 0x90) = 0;
-    M2C_FIELD(arg0, s32 *, 0x94) = 0;
-    M2C_FIELD(arg0, s32 *, 0x98) = 0;
+s32 SoundSeq_CmdStartLoop2(SndChannel *arg0, u8 *volatile *arg1) {
+    arg0->loopStart2 = *arg1;
+    arg0->loopCount2 = 0;
+    arg0->loopVolume2 = 0;
+    arg0->loopPitch2 = 0;
     return 0;
 }
-/* What the loops of a sequence need of a channel. */
-typedef struct SndChannel80031DF0 {
-    u8 unk0[8];
-    s32 id;
-    u8 unkC[6];
-    s16 priority;
-    u8 unk14[2];
-    s16 state;
-    u8 unk18[0x78];
-    s16 loopCount;
-    u8 unk92[2];
-    s32 loopVolume;
-    s32 loopPitch;
-    u8 *loopStart;
-} SndChannel80031DF0;
 /* End of the second loop: goes back to its start, a little louder and higher each time, or leaves it. */
-s32 SoundSeq_CmdEndLoop2(SndChannel80031DF0 *p, u8 *volatile *code) {
+s32 SoundSeq_CmdEndLoop2(SndChannel *p, u8 *volatile *code) {
     s32 times;
     u8 *start;
 
-    p->loopCount++;
+    p->loopCount2++;
     times = *(*code)++;
-    if (p->loopCount != times || times == 0) {
-        p->loopVolume += (s8)*(*code)++;
-        p->loopPitch += (s8)*(*code)++ * 8;
-        start = p->loopStart;
+    if (p->loopCount2 != times || times == 0) {
+        p->loopVolume2 += (s8)*(*code)++;
+        p->loopPitch2 += (s8)*(*code)++ * 8;
+        start = p->loopStart2;
         if (start == NULL) {
-            p->state = 16;
+            p->releaseWait = 16;
             p->priority = 0;
             p->id = 0;
             return 1;
         }
         *code = start;
     } else {
-        p->loopPitch = 0;
-        p->loopVolume = 0;
+        p->loopPitch2 = 0;
+        p->loopVolume2 = 0;
         (*code)++;
         (*code)++;
     }
     return 0;
 }
 
-s32 SoundSeq_CmdSetRepeatPoint(void *arg0, u8 *volatile *arg1) {
-    M2C_FIELD(arg0, s32 *, 0xAC) = (s32)*arg1;
+s32 SoundSeq_CmdSetRepeatPoint(SndChannel *arg0, u8 *volatile *arg1) {
+    arg0->repeatPoint = *arg1;
     return 0;
 }
 
-s32 SoundSeq_CmdRepeat(void *arg0, u8 *volatile *arg1) {
-    s32 v = M2C_FIELD(arg0, s32 *, 0xAC);
+s32 SoundSeq_CmdRepeat(SndChannel *arg0, u8 *volatile *arg1) {
+    u8 *v = arg0->repeatPoint;
     if (v == 0) {
-        M2C_FIELD(arg0, s16 *, 0x16) = 0x10;
-        M2C_FIELD(arg0, s16 *, 0x12) = 0;
-        M2C_FIELD(arg0, s32 *, 0x8) = 0;
+        arg0->releaseWait = 0x10;
+        arg0->priority = 0;
+        arg0->id = 0;
         return 1;
     }
-    *arg1 = (u8 *)v;
+    *arg1 = v;
     return 0;
 }
 
-s32 SoundSeq_CmdSetReplayPoint(void *arg0, u8 *volatile *arg1) {
-    M2C_FIELD(arg0, s32 *, 0xB4) = (s32)*arg1;
-    M2C_FIELD(arg0, s16 *, 0xB0) = 0;
+s32 SoundSeq_CmdSetReplayPoint(SndChannel *arg0, u8 *volatile *arg1) {
+    arg0->replayStart = *arg1;
+    arg0->replayCount = 0;
     return 0;
 }
 
-s32 SoundSeq_CmdReplay(void *arg0, u8 *volatile *arg1) {
-    switch (M2C_FIELD(arg0, s16 *, 0xB0)) {
+s32 SoundSeq_CmdReplay(SndChannel *arg0, u8 *volatile *arg1) {
+    switch (arg0->replayCount) {
     case 0:
-        M2C_FIELD(arg0, s16 *, 0xB0) += 1;
+        arg0->replayCount += 1;
         break;
     case 1:
-        M2C_FIELD(arg0, s16 *, 0xB0) += 1;
-        M2C_FIELD(arg0, s32 *, 0xB8) = (s32)*arg1;
-        *arg1 = (u8 *)M2C_FIELD(arg0, s32 *, 0xB4);
+        arg0->replayCount += 1;
+        arg0->replayEnd = *arg1;
+        *arg1 = arg0->replayStart;
         break;
     case 2:
-        M2C_FIELD(arg0, s16 *, 0xB0) -= 1;
-        *arg1 = (u8 *)M2C_FIELD(arg0, s32 *, 0xB8);
+        arg0->replayCount -= 1;
+        *arg1 = arg0->replayEnd;
         break;
     }
     return 0;
 }
 
-s32 fn_80031F7C(void *arg0, u8 *volatile *arg1) {
-    M2C_FIELD(arg0, s16 *, 0x1E) = *(*arg1)++;
+s32 fn_80031F7C(SndChannel *arg0, u8 *volatile *arg1) {
+    arg0->unk1E = *(*arg1)++;
     return 0;
 }
 
-s32 SoundSeq_CmdRequestFxChange(void *arg0, u8 *volatile *arg1) {
+s32 SoundSeq_CmdRequestFxChange(SndChannel *arg0, u8 *volatile *arg1) {
     u8 a, b, c;
     a = *(*arg1)++;
     b = *(*arg1)++;
     c = *(*arg1)++;
-    SoundFx_RequestChange(M2C_FIELD(arg0, u16 *, 4), a, b, c, a);
+    SoundFx_RequestChange(arg0->index, a, b, c, a);
     return 0;
 }
 
-s32 SoundSeq_CmdRequestAuxEffect(void *arg0, u8 *volatile *arg1) {
+s32 SoundSeq_CmdRequestAuxEffect(SndChannel *arg0, u8 *volatile *arg1) {
     u8 a = *(*arg1)++;
     u8 *q = (*arg1)++;
     SoundFx_RequestAuxEffect(a, *q, q);
@@ -2144,14 +1836,14 @@ s32 SoundSeq_CmdRequestAuxEffect(void *arg0, u8 *volatile *arg1) {
 }
 
 #pragma dont_inline on
-s32 SoundSeq_CmdSetAux(void *arg0, u8 *volatile *arg1) {
+s32 SoundSeq_CmdSetAux(SndChannel *arg0, u8 *volatile *arg1) {
     switch (*(*arg1)++) {
     case 0:
-        SoundChannel_SetAuxA(M2C_FIELD(arg0, u16 *, 4), *(*arg1)++);
+        SoundChannel_SetAuxA(arg0->index, *(*arg1)++);
         (*arg1)++;
         break;
     case 1:
-        SoundChannel_SetAuxB(M2C_FIELD(arg0, u16 *, 4), *(*arg1)++);
+        SoundChannel_SetAuxB(arg0->index, *(*arg1)++);
         (*arg1)++;
         break;
     }
@@ -2160,29 +1852,23 @@ s32 SoundSeq_CmdSetAux(void *arg0, u8 *volatile *arg1) {
 #pragma dont_inline reset
 s32 SoundSeq_CmdIgnore(void) { return 0; }
 
-s32 SoundSeq_CmdPlayRandom(void *arg0, u8 *volatile *arg1) {
+s32 SoundSeq_CmdPlayRandom(SndChannel *arg0, u8 *volatile *arg1) {
     s32 sp8;
     u8 c;
     u8 b = *(*arg1)++;
     sp8 = b;
-    sp8 = b + (*(u16 *)((u8 *)arg0 + 0x22) << 8);
+    sp8 = b + (((SndChannel *)arg0)->soundBank << 8);
     fn_80027184(arg0, &sp8);
     c = *(*arg1)++;
     SoundSeq_PlayFromGroup(arg0, sp8, 0xFF - c);
     return 0;
 }
-typedef struct SndChannel8003214C {
-    u8 unk0[8];
-    s32 id;
-    u8 unkC[0x16];
-    u16 bank;
-} SndChannel8003214C;
 extern u16 lbl_80154018[];
 extern u16 lbl_8031A1B0;
 extern s32 lbl_8031AC94;
 #pragma push
 /* Command 250: starts another sound. */
-s32 SoundSeq_CmdPlaySound(SndChannel8003214C *p, u8 *volatile *code) {
+s32 SoundSeq_CmdPlaySound(SndChannel *p, u8 *volatile *code) {
     s32 sound;
     s32 count;
     u16 *table;
@@ -2190,7 +1876,7 @@ s32 SoundSeq_CmdPlaySound(SndChannel8003214C *p, u8 *volatile *code) {
     s32 bank;
 
     sound = *(*code)++;
-    sound += p->bank << 8;
+    sound += p->soundBank << 8;
     count = lbl_8031A1B0;
     table = lbl_80154018;
     owned = fn_80027190(p, &table, &count, &sound, 250);
@@ -2214,18 +1900,12 @@ s32 SoundSeq_CmdPlaySound(SndChannel8003214C *p, u8 *volatile *code) {
     return 0;
 }
 #pragma pop
-typedef struct SndChannel80032248 {
-    u8 unk0[8];
-    s32 id;
-    u8 unkC[0x16];
-    u16 bank;
-} SndChannel80032248;
 extern u16 lbl_80154018[];
 extern u16 lbl_8031A1B0;
 extern s32 lbl_8031AC94;
 #pragma push
 /* Command 251: stops another sound, fading it out. */
-s32 SoundSeq_CmdStopSound(SndChannel80032248 *p, u8 *volatile *code) {
+s32 SoundSeq_CmdStopSound(SndChannel *p, u8 *volatile *code) {
     s32 sound;
     s32 count;
     u16 *table;
@@ -2234,7 +1914,7 @@ s32 SoundSeq_CmdStopSound(SndChannel80032248 *p, u8 *volatile *code) {
     s32 bank;
 
     sound = *(*code)++;
-    sound += p->bank << 8;
+    sound += p->soundBank << 8;
     time = *(*code)++;
     count = lbl_8031A1B0;
     table = lbl_80154018;
@@ -2263,18 +1943,12 @@ s32 SoundSeq_CmdStopSound(SndChannel80032248 *p, u8 *volatile *code) {
     return 0;
 }
 #pragma pop
-typedef struct SndChannel80032380 {
-    u8 unk0[8];
-    s32 id;
-    u8 unkC[0x16];
-    u16 bank;
-} SndChannel80032380;
 extern u16 lbl_80154018[];
 extern u16 lbl_8031A1B0;
 extern s32 lbl_8031AC94;
 #pragma push
 /* Command 252: slides the pitch of another sound. */
-s32 SoundSeq_CmdSlideSoundPitch(SndChannel80032380 *p, u8 *volatile *code) {
+s32 SoundSeq_CmdSlideSoundPitch(SndChannel *p, u8 *volatile *code) {
     s32 sound;
     s32 count;
     u16 *table;
@@ -2282,7 +1956,7 @@ s32 SoundSeq_CmdSlideSoundPitch(SndChannel80032380 *p, u8 *volatile *code) {
     s32 bank;
 
     sound = *(*code)++;
-    sound += p->bank << 8;
+    sound += p->soundBank << 8;
     count = lbl_8031A1B0;
     table = lbl_80154018;
     owned = fn_80027190(p, &table, &count, &sound, 252);
@@ -2306,18 +1980,12 @@ s32 SoundSeq_CmdSlideSoundPitch(SndChannel80032380 *p, u8 *volatile *code) {
     return 0;
 }
 #pragma pop
-typedef struct SndChannel800324B0 {
-    u8 unk0[8];
-    s32 id;
-    u8 unkC[0x16];
-    u16 bank;
-} SndChannel800324B0;
 extern u16 lbl_80154018[];
 extern u16 lbl_8031A1B0;
 extern s32 lbl_8031AC94;
 #pragma push
 /* Command 253: slides the volume of another sound. */
-s32 SoundSeq_CmdSlideSoundVolume(SndChannel800324B0 *p, u8 *volatile *code) {
+s32 SoundSeq_CmdSlideSoundVolume(SndChannel *p, u8 *volatile *code) {
     s32 sound;
     s32 count;
     u16 *table;
@@ -2325,7 +1993,7 @@ s32 SoundSeq_CmdSlideSoundVolume(SndChannel800324B0 *p, u8 *volatile *code) {
     s32 bank;
 
     sound = *(*code)++;
-    sound += p->bank << 8;
+    sound += p->soundBank << 8;
     count = lbl_8031A1B0;
     table = lbl_80154018;
     owned = fn_80027190(p, &table, &count, &sound, 253);
@@ -2349,18 +2017,12 @@ s32 SoundSeq_CmdSlideSoundVolume(SndChannel800324B0 *p, u8 *volatile *code) {
     return 0;
 }
 #pragma pop
-typedef struct SndChannel800325E0 {
-    u8 unk0[8];
-    s32 id;
-    u8 unkC[0x16];
-    u16 bank;
-} SndChannel800325E0;
 extern u16 lbl_80154018[];
 extern u16 lbl_8031A1B0;
 extern s32 lbl_8031AC94;
 #pragma push
 /* Command 254: slides the pan of another sound. */
-s32 SoundSeq_CmdSlideSoundPan(SndChannel800325E0 *p, u8 *volatile *code) {
+s32 SoundSeq_CmdSlideSoundPan(SndChannel *p, u8 *volatile *code) {
     s32 sound;
     s32 count;
     u16 *table;
@@ -2368,7 +2030,7 @@ s32 SoundSeq_CmdSlideSoundPan(SndChannel800325E0 *p, u8 *volatile *code) {
     s32 bank;
 
     sound = *(*code)++;
-    sound += p->bank << 8;
+    sound += p->soundBank << 8;
     count = lbl_8031A1B0;
     table = lbl_80154018;
     owned = fn_80027190(p, &table, &count, &sound, 254);
@@ -2395,14 +2057,6 @@ s32 SoundSeq_CmdSlideSoundPan(SndChannel800325E0 *p, u8 *volatile *code) {
 extern u8 lbl_801548C4[];
 extern s32 lbl_8031AC90;
 extern s32 lbl_8031ACA0;
-typedef struct SndChannel80032710 {
-    u8 unk0[0x64];
-    s32 volumeShift;
-    u8 unk68[0x14];
-    s32 panShift;
-    u8 unk80[0x50];
-    s32 pitchShift;
-} SndChannel80032710;
 static inline s32 frame80032710(void) { return lbl_8031ACA0; }
 static inline s32 around80032710(s32 value, s32 range) {
     while (value > range) {
@@ -2414,7 +2068,7 @@ static inline s32 around80032710(s32 value, s32 range) {
 #pragma push
 #pragma opt_lifetimes off
 /* Moves the volume, the pitch or the pan of a channel at random, so that a repeated sound is never the same. */
-s32 SoundSeq_CmdRandomize(SndChannel80032710 *p, u8 *volatile *code) {
+s32 SoundSeq_CmdRandomize(SndChannel *p, u8 *volatile *code) {
     s32 seed;
     s32 range;
     s32 kind;
@@ -2450,7 +2104,7 @@ s32 SoundSeq_CmdRandomize(SndChannel80032710 *p, u8 *volatile *code) {
 
 #pragma pop
 
-s32 SoundSeq_CmdAddPriority(void *arg0, u8 *volatile *arg1) {
+s32 SoundSeq_CmdAddPriority(SndChannel *arg0, u8 *volatile *arg1) {
     s32 v = *(*arg1)++;
     if (v > 0x80) {
         v -= 0x100;
@@ -2466,18 +2120,18 @@ s32 SoundSeq_CmdAddPriority(void *arg0, u8 *volatile *arg1) {
     return 0;
 }
 
-s32 SoundSeq_CmdRequestFxChange_8003285C(void *arg0, u8 *volatile *arg1) {
+s32 SoundSeq_CmdRequestFxChange_8003285C(SndChannel *arg0, u8 *volatile *arg1) {
     u8 a, b, c;
     a = *(*arg1)++;
     b = *(*arg1)++;
     c = *(*arg1)++;
-    SoundFx_RequestChange(M2C_FIELD(arg0, u16 *, 4), a, b, c, a);
+    SoundFx_RequestChange(arg0->index, a, b, c, a);
     return 0;
 }
 
-s32 fn_800328B0(void *arg0, u8 *volatile *arg1) {
+s32 fn_800328B0(SndChannel *arg0, u8 *volatile *arg1) {
     u8 *p = *arg1;
-    M2C_FIELD(arg0, s32 *, 0x20C) = *p;
+    arg0->unk20C = *p;
     *arg1 = p + 2;
     return 0;
 }

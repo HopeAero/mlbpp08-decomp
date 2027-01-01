@@ -466,7 +466,7 @@ typedef struct FieldPlay {
     /* 2FB7 */ u8 unk2FB7;
     /* 2FB8 */ u16 unk2FB8;
     /* 2FBA */ u16 unk2FBA;
-    /* 2FBC */ u16 throwTime;
+    /* 2FBC */ u16 groundTouches; /* bounces; a hit of less than 10 degrees starts at 1 */
     /* 2FBE */ u8 visible;
     u8 pad2FBF[0x19];
     /* 2FD8 */ f32 spinStep;

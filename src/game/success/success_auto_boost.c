@@ -3256,7 +3256,7 @@ s32 SuccessAutoBoost_FindPitchingGap(u8 *arg0, s16 *arg1) {
 }
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern u8 lbl_1_data_553BC[];
+extern u8 gPitchKindToBoost[];
 extern u8 lbl_1_data_553DC[];
 extern u8 SuccessAutoBoost_GetPitch(void *arg0, int arg1);
 extern s32 SuccessAutoBoost_PickNewPitch(void *arg0);
@@ -3348,7 +3348,7 @@ s32 SuccessAutoBoost_PickBreakingBall(u8 *self_) {
     } else {
         int c;
         if (flag) {
-        id = lbl_1_data_553BC[r];
+        id = gPitchKindToBoost[r];
         n = SuccessBoost_GetPitchSlot(id) + 1;
         if (Player_GetPitchLevel(lbl_1_bss_BA58, (u8)n)) {
             if (Player_GetPitchLevel(lbl_1_bss_BA58, (u8)(n + 6))) {
@@ -3368,7 +3368,7 @@ s32 SuccessAutoBoost_PickBreakingBall(u8 *self_) {
             return 0;
         }
             c = i >= 7;
-            id = lbl_1_data_553BC[r];
+            id = gPitchKindToBoost[r];
         }
         if (c) {
             id++;
@@ -3935,7 +3935,7 @@ u8 lbl_1_data_552E8[212] = {
     50, 5, 5, 5, 10, 0, 140, 50, 50, 50, 50, 5, 5, 5, 5, 0, 141, 50, 50, 50, 50, 5, 5, 5, 10, 0, 142, 50, 50, 50,
     50, 5, 5, 5, 5, 0, 143, 50, 50, 50, 50, 5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
-u8 lbl_1_data_553BC[30] = {
+u8 gPitchKindToBoost[30] = {
     0, 50, 52, 53, 55, 57, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 89, 91, 93, 95, 97, 99, 101, 0, 0,
     104, 0
 };

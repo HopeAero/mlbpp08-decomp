@@ -129,17 +129,142 @@ typedef struct SndVoice {
     u16 state;
 } SndVoice;
 
+/* A value that goes to another one and stays there. */
+typedef struct SndFade {
+    s32 value;
+    s32 target;
+    s32 step;
+} SndFade;
+
+/* A value that moves for a given time. */
+typedef struct SndSlide {
+    s32 value;
+    s32 time;
+    s32 step;
+    s32 end;
+} SndSlide;
+
+/* One of the 55 channels of sound. Whoever asked for the sound fills the first fields; the sequencer (SoundSeq_...) runs the
+   commands at code and keeps the rest. Volumes are in 1/256, pans from 0 to 0x2800, pitches in 1/256 of a semitone. */
 typedef struct SndChannel {
-    s32 magic;
-    u16 index;
-    u8 unk6[2];
-    s32 id;
-    u8 unkC[0x220];
-    u32 options;
-    u8 unk230[0x18];
-    SndVoice *voice;
-    s32 volume;
-    u32 magicEnd;
+    /* 000 */ s32 magic;             /* 0x5A5A5A5A */
+    /* 004 */ u16 index;
+    /* 008 */ s32 id;                /* of the sound; 0: free */
+    /* 00C */ s16 requestPan;        /* what the request asked for; 0: the sequence decides */
+    /* 00E */ s16 requestVolume;
+    /* 010 */ u16 wave;
+    /* 012 */ s16 priority;
+    /* 014 */ u16 changed;
+    /* 016 */ u16 releaseWait;       /* frames until the channel is let go; 0: it goes on */
+    /* 018 */ u16 startWait;
+    /* 01A */ u8 unk1A[2];
+    /* 01C */ u16 release;
+    /* 01E */ s16 unk1E;
+    /* 020 */ u16 bank;              /* of the wave */
+    /* 022 */ u16 soundBank;         /* of the sounds that the commands play */
+    /* 024 */ u8 *volatile code;     /* next command of the sequence */
+    /* 028 */ s32 address;
+    /* 02C */ u32 flags;
+    /* 030 */ s32 clock;
+    /* 034 */ s32 tempo;
+    /* 038 */ s32 tempoStep;
+    /* 03C */ s32 tempoTime;
+    /* 040 */ s32 tempoTarget;
+    /* 044 */ s16 wait;
+    /* 046 */ s16 length;
+    /* 048 */ s16 gatePart;
+    /* 04A */ s16 gate;
+    /* 04C */ s16 velocity;
+    /* 04E */ s16 note;
+    /* 050 */ s32 level;
+    /* 054 */ s32 levelTime;
+    /* 058 */ s32 levelStep;
+    /* 05C */ s32 levelTarget;
+    /* 060 */ s32 strength;
+    /* 064 */ s32 volumeShift;       /* at random (SoundSeq_CmdRandomize) */
+    /* 068 */ s32 pan;
+    /* 06C */ s32 panTime;
+    /* 070 */ s32 panStep;
+    /* 074 */ s32 panTarget;
+    /* 078 */ s32 fixedPan;
+    /* 07C */ s32 panShift;          /* at random */
+    /* 080 */ s16 loopCount;
+    /* 084 */ s32 loopVolume;        /* what each turn of the loop adds */
+    /* 088 */ s32 loopPitch;
+    /* 08C */ u8 *loopStart;
+    /* 090 */ s16 loopCount2;        /* the same for a loop inside the other */
+    /* 094 */ s32 loopVolume2;
+    /* 098 */ s32 loopPitch2;
+    /* 09C */ u8 *loopStart2;
+    /* 0A0 */ u8 unkA0[0xC];
+    /* 0AC */ u8 *repeatPoint;
+    /* 0B0 */ s16 replayCount;
+    /* 0B4 */ u8 *replayStart;
+    /* 0B8 */ u8 *replayEnd;
+    /* 0BC */ s32 pitch;
+    /* 0C0 */ s32 transposeWave;     /* of the wave */
+    /* 0C4 */ s32 tuneWave;
+    /* 0C8 */ s32 transpose;         /* of the sequence */
+    /* 0CC */ s32 tune;
+    /* 0D0 */ s32 pitchShift;        /* at random */
+    /* 0D4 */ u8 unkD4[4];
+    /* 0D8 */ s16 vibratoWait;
+    /* 0DA */ s16 vibratoWaitNew;
+    /* 0DC */ s16 vibratoIn;
+    /* 0DE */ s16 vibratoInNew;
+    /* 0E0 */ s32 vibrato;
+    /* 0E4 */ s32 vibratoDepth;
+    /* 0E8 */ u32 vibratoPhase;
+    /* 0EC */ s32 vibratoSpeed;
+    /* 0F0 */ s32 vibratoStep;
+    /* 0F4 */ s16 bendWait;
+    /* 0F6 */ s16 bendWaitNew;
+    /* 0F8 */ s16 bendTimeNew;
+    /* 0FA */ s16 bendTime;
+    /* 0FC */ s32 pitchNow;
+    /* 100 */ s32 bendFrom;
+    /* 104 */ s32 bendAt;
+    /* 108 */ s32 bendStep;
+    /* 10C */ s32 bendStart;
+    /* 110 */ s32 bendEnd;
+    /* 114 */ s32 glide;
+    /* 118 */ s32 noiseAt;
+    /* 11C */ s32 noiseIndex;
+    /* 120 */ s32 noiseSpeed;
+    /* 124 */ s32 noiseMask;
+    /* 128 */ s32 fade;
+    /* 12C */ s32 fadeStep;
+    /* 130 */ SndSlide slides[5];    /* 2 pan, 4 low pass */
+    /* 180 */ SndFade fades[5];      /* 2 pan, 3 surround, 4 low pass */
+    /* 1BC */ s32 parent;
+    /* 1C0 */ u8 unk1C0[0xC];
+    /* 1CC */ s32 surround;
+    /* 1D0 */ s32 surroundTime;
+    /* 1D4 */ s32 surroundStep;
+    /* 1D8 */ s32 surroundTarget;
+    /* 1DC */ u8 unk1DC[8];
+    /* 1E4 */ u32 angle;             /* where a sound with a place comes from: 0x10000 is a whole turn */
+    /* 1E8 */ s32 distance;
+    /* 1EC */ u32 angleTarget;
+    /* 1F0 */ s32 angleStep;
+    /* 1F4 */ u8 unk1F4[0x18];
+    /* 20C */ s32 unk20C;
+    /* 210 */ s32 pitchOffset;
+    /* 214 */ s32 volumeOffset;
+    /* 218 */ s32 panOffset;
+    /* 21C */ s32 surroundOffset;
+    /* 220 */ s32 lowPassOffset;
+    /* 224 */ u8 unk224[4];
+    /* 228 */ s32 unk228;
+    /* 22C */ u32 options;
+    /* 230 */ s32 owner;             /* 0 the sequencer, 1 a stereo stream, 2 a KSS stream */
+    /* 234 */ s32 locked;
+    /* 238 */ s16 lowPassOn;         /* bit 0 */
+    /* 23C */ s32 lowPass;
+    /* 240 */ u8 unk240[8];
+    /* 248 */ SndVoice *voice;
+    /* 24C */ s32 volume;
+    /* 250 */ u32 magicEnd;          /* 0x8A8A8A8A */
 } SndChannel;
 
 #pragma cplusplus on
@@ -171,14 +296,17 @@ typedef struct SndChannel8002C860 {
     u8 unk22[0x232];
 } SndChannel8002C860;
 
+/* A group of sounds that goes down when it is too loud. */
 typedef struct SndDuck {
     s32 first;
-    u8 unk4[8];
+    u8 unk4[4];
+    s16 on;
     s32 last;
-    u8 unk10[4];
-    s32 loudest;
-    s32 volume;
-    u8 unk1C[8];
+    s32 limit;
+    s32 loudest;       /* of this frame */
+    s32 volume;        /* 0 to 0x10000 */
+    s32 downStep;
+    s32 upStep;
 } SndDuck;
 
 typedef struct SndEnvelope {

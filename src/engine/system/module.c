@@ -75,7 +75,6 @@ s32 WPADGetGameTitleUtf16(s32, s32 *);
 void ENCConvertStringUtf16ToUtf8(void *, s32 *, s32, s32 *);
 void *memcpy(void *, const void *, unsigned long);
 void *memset(void *, int, unsigned long);
-void RemoteData_SetResult(void *, s32);
 
 extern struct { u8 unk0[32]; } gMem2Heap;
 extern void *gRemoteData;
@@ -535,44 +534,69 @@ void ArchiveThread_Run(void *arg0) {
     }
 }
 
+/* The data that the game keeps in the memory of a remote (up to 0xF30 bytes). One request at a time; RemoteData_Update runs
+   the step of the request on each frame. */
+typedef struct RemoteData {
+    /* 00 */ s32 result;         /* of the last request: 1 none yet, 0 good, negative: error of WPAD */
+    /* 04 */ s32 ioResult;       /* what the callback of WPAD got */
+    /* 08 */ s32 nextResult;     /* becomes result when the request ends */
+    /* 0C */ s32 busy;
+    /* 10 */ s32 request;        /* 0 none, 1 read, 2 write, 3 read the title, 4 set the title, 5 read the date */
+    /* 14 */ s32 channel;
+    /* 18 */ u32 retries;        /* gives up after the third */
+    /* 1C */ void *data;
+    /* 20 */ void *readBack;     /* what was written is read here and compared */
+    /* 24 */ s32 timeStamp;
+    /* 28 */ u16 size;
+    /* 2A */ u16 offset;
+    /* 2C */ u32 step;
+    /* 30 */ u32 waitTime;       /* frames waiting for the callback; 1000 is an error */
+    /* 34 */ u8 ioDone;
+    /* 38 */ void *titleOut;     /* 16 bytes of UTF-8 */
+    /* 3C */ s32 titleIn;
+    /* 40 */ u8 title[0x20];     /* the title in UTF-16 */
+    /* 60 */ Unk8004E52C method; /* the step of the request (gRemoteDataSteps) */
+} RemoteData;
+
 #pragma optimize_for_size on
-void *RemoteData_Create(void *arg0) {
+void *RemoteData_Create(void *arg0_) {
+    RemoteData *arg0 = arg0_;
     extern Rec12_E2C8 __ptmf_null;
     Unk80052628Table table;
 
-    M2C_FIELD(arg0, s32 *, 0) = 1;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 1;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, u16 *, 0x28) = 0;
-    M2C_FIELD(arg0, s16 *, 0x2A) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, u8 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, Rec12_E2C8 *, 0x60) = __ptmf_null;
+    arg0->result = 1;
+    arg0->ioResult = 0;
+    arg0->nextResult = 1;
+    arg0->busy = 0;
+    arg0->request = 0;
+    arg0->channel = 0;
+    arg0->retries = 0;
+    arg0->data = 0;
+    arg0->readBack = 0;
+    arg0->timeStamp = 0;
+    arg0->size = 0;
+    arg0->offset = 0;
+    arg0->step = 0;
+    arg0->waitTime = 0;
+    arg0->ioDone = 0;
+    arg0->titleOut = 0;
+    arg0->titleIn = 0;
+    *(Rec12_E2C8 *)&arg0->method = __ptmf_null;
     table = (*(Unk80052628Table *)gRemoteDataSteps);
-    M2C_FIELD(arg0, Unk8004E52C *, 0x60) = table.entries[M2C_FIELD(arg0, s32 *, 0x10)];
-    if (M2C_FIELD(arg0, s32 *, 0x10) != 0) {
-        M2C_FIELD(arg0, s32 *, 0xC) = 1;
-        M2C_FIELD(arg0, s32 *, 0) = 1;
-        M2C_FIELD(arg0, s32 *, 8) = 1;
-        M2C_FIELD(arg0, s32 *, 4) = 0;
-        M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
-        M2C_FIELD(arg0, u8 *, 0x34) = 0;
+    arg0->method = table.entries[arg0->request];
+    if (arg0->request != 0) {
+        arg0->busy = 1;
+        arg0->result = 1;
+        arg0->nextResult = 1;
+        arg0->ioResult = 0;
+        arg0->step = 0;
+        arg0->waitTime = 0;
+        arg0->ioDone = 0;
     } else {
-        M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg0, s32 *, 8);
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        arg0->result = arg0->nextResult;
+        arg0->busy = 0;
     }
-    memset((u8 *)arg0 + 0x40, 0, 0x20);
+    memset(arg0->title, 0, 0x20);
     gRemoteData = arg0;
     return arg0;
 }
@@ -585,9 +609,9 @@ void *RemoteData_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 RemoteData_SetChannel(void *arg0, s32 arg1) {
-    if ((s32) M2C_FIELD(arg0, s32 *, 0xC) != 1) {
-        M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+s32 RemoteData_SetChannel(RemoteData *arg0, s32 arg1) {
+    if (arg0->busy != 1) {
+        arg0->channel = arg1;
         return 1;
     }
     return 0;
@@ -595,11 +619,11 @@ s32 RemoteData_SetChannel(void *arg0, s32 arg1) {
 
 #pragma optimize_for_size on
 /* Starts reading arg2 bytes at offset arg3 into the buffer arg1; offset and end must stay below 0xF30. */
-s32 RemoteData_StartRead(void *arg0, s32 arg1, u16 arg2, s16 arg3) {
+s32 RemoteData_StartRead(RemoteData *arg0, s32 arg1, u16 arg2, s16 arg3) {
     Unk80052628Table table;
     s32 var_r0;
     u32 sum;
-    if (M2C_FIELD(arg0, s32 *, 0xC) == 1) {
+    if (arg0->busy == 1) {
         return 0;
     }
     sum = arg2 + arg3;
@@ -609,26 +633,26 @@ s32 RemoteData_StartRead(void *arg0, s32 arg1, u16 arg2, s16 arg3) {
         var_r0 = 0;
     }
     if (var_r0 != 0) {
-        M2C_FIELD(arg0, s32 *, 0x18) = 0;
-        M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
-        M2C_FIELD(arg0, u16 *, 0x28) = arg2;
-        M2C_FIELD(arg0, s16 *, 0x2A) = arg3;
+        arg0->retries = 0;
+        arg0->data = (void *)arg1;
+        arg0->size = arg2;
+        arg0->offset = arg3;
         table = (*(Unk80052628Table *)gRemoteDataSteps);
-        M2C_FIELD(arg0, s32 *, 0x10) = 1;
-        M2C_FIELD(arg0, Unk8004E52C *, 0x60) = table.entries[M2C_FIELD(arg0, s32 *, 0x10)];
-        switch (M2C_FIELD(arg0, s32 *, 0x10)) {
+        arg0->request = 1;
+        arg0->method = table.entries[arg0->request];
+        switch (arg0->request) {
         case 1:
-            M2C_FIELD(arg0, s32 *, 0xC) = 1;
-            M2C_FIELD(arg0, s32 *, 0) = 1;
-            M2C_FIELD(arg0, s32 *, 8) = 1;
-            M2C_FIELD(arg0, s32 *, 4) = 0;
-            M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-            M2C_FIELD(arg0, s32 *, 0x30) = 0;
-            M2C_FIELD(arg0, u8 *, 0x34) = 0;
+            arg0->busy = 1;
+            arg0->result = 1;
+            arg0->nextResult = 1;
+            arg0->ioResult = 0;
+            arg0->step = 0;
+            arg0->waitTime = 0;
+            arg0->ioDone = 0;
             break;
         default:
-            M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg0, s32 *, 8);
-            M2C_FIELD(arg0, s32 *, 0xC) = 0;
+            arg0->result = arg0->nextResult;
+            arg0->busy = 0;
             break;
         }
         return 1;
@@ -637,11 +661,11 @@ s32 RemoteData_StartRead(void *arg0, s32 arg1, u16 arg2, s16 arg3) {
 }
 
 /* Starts writing arg2 bytes of arg1 at offset arg3; a second buffer of the same size is taken to read them back. */
-s32 RemoteData_StartWrite(void *arg0, s32 arg1, u32 arg2, s16 arg3) {
+s32 RemoteData_StartWrite(RemoteData *arg0, s32 arg1, u32 arg2, s16 arg3) {
     Unk80052628Table table;
     s32 var_r0;
     u32 sum;
-    if (M2C_FIELD(arg0, s32 *, 0xC) == 1) {
+    if (arg0->busy == 1) {
         return 0;
     }
     sum = arg2 + arg3;
@@ -651,31 +675,31 @@ s32 RemoteData_StartWrite(void *arg0, s32 arg1, u32 arg2, s16 arg3) {
         var_r0 = 0;
     }
     if (var_r0 != 0) {
-        M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
-        M2C_FIELD(arg0, u16 *, 0x28) = arg2;
-        M2C_FIELD(arg0, s32 *, 0x18) = 0;
-        M2C_FIELD(arg0, s16 *, 0x2A) = arg3;
-        M2C_FIELD(arg0, s32 *, 0x20) = (s32)Heap_AllocFromTail(&gMem2Heap, (u16)arg2, 0);
-        memset(M2C_FIELD(arg0, void **, 0x20), 0, M2C_FIELD(arg0, u16 *, 0x28));
-        if (M2C_FIELD(arg0, s32 *, 0x20) == 0) {
+        arg0->data = (void *)arg1;
+        arg0->size = arg2;
+        arg0->retries = 0;
+        arg0->offset = arg3;
+        arg0->readBack = Heap_AllocFromTail(&gMem2Heap, (u16)arg2, 0);
+        memset(arg0->readBack, 0, arg0->size);
+        if (arg0->readBack == 0) {
             return 0;
         }
         table = (*(Unk80052628Table *)gRemoteDataSteps);
-        M2C_FIELD(arg0, s32 *, 0x10) = 2;
-        M2C_FIELD(arg0, Unk8004E52C *, 0x60) = table.entries[M2C_FIELD(arg0, s32 *, 0x10)];
-        switch (M2C_FIELD(arg0, s32 *, 0x10)) {
+        arg0->request = 2;
+        arg0->method = table.entries[arg0->request];
+        switch (arg0->request) {
         case 2:
-            M2C_FIELD(arg0, s32 *, 0xC) = 1;
-            M2C_FIELD(arg0, s32 *, 0) = 1;
-            M2C_FIELD(arg0, s32 *, 8) = 1;
-            M2C_FIELD(arg0, s32 *, 4) = 0;
-            M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-            M2C_FIELD(arg0, s32 *, 0x30) = 0;
-            M2C_FIELD(arg0, u8 *, 0x34) = 0;
+            arg0->busy = 1;
+            arg0->result = 1;
+            arg0->nextResult = 1;
+            arg0->ioResult = 0;
+            arg0->step = 0;
+            arg0->waitTime = 0;
+            arg0->ioDone = 0;
             break;
         default:
-            M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg0, s32 *, 8);
-            M2C_FIELD(arg0, s32 *, 0xC) = 0;
+            arg0->result = arg0->nextResult;
+            arg0->busy = 0;
             break;
         }
         return 1;
@@ -683,62 +707,62 @@ s32 RemoteData_StartWrite(void *arg0, s32 arg1, u32 arg2, s16 arg3) {
     return 0;
 }
 
-s32 fn_80051E74(void *arg0, s32 arg1, u32 arg2) {
+s32 RemoteData_StartGetTitle(RemoteData *arg0, s32 arg1, u32 arg2) {
     Unk80052628Table table;
-    if (M2C_FIELD(arg0, s32 *, 0xC) == 1) {
+    if (arg0->busy == 1) {
         return 0;
     }
     if (arg2 != 0x10) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+    arg0->titleOut = (void *)arg1;
     table = (*(Unk80052628Table *)gRemoteDataSteps);
-    M2C_FIELD(arg0, s32 *, 0x10) = 3;
-    M2C_FIELD(arg0, Unk8004E52C *, 0x60) = table.entries[M2C_FIELD(arg0, s32 *, 0x10)];
-    switch (M2C_FIELD(arg0, s32 *, 0x10)) {
+    arg0->request = 3;
+    arg0->method = table.entries[arg0->request];
+    switch (arg0->request) {
     case 3:
-        M2C_FIELD(arg0, s32 *, 0xC) = 1;
-        M2C_FIELD(arg0, s32 *, 0) = 1;
-        M2C_FIELD(arg0, s32 *, 8) = 1;
-        M2C_FIELD(arg0, s32 *, 4) = 0;
-        M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
-        M2C_FIELD(arg0, u8 *, 0x34) = 0;
+        arg0->busy = 1;
+        arg0->result = 1;
+        arg0->nextResult = 1;
+        arg0->ioResult = 0;
+        arg0->step = 0;
+        arg0->waitTime = 0;
+        arg0->ioDone = 0;
         break;
     default:
-        M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg0, s32 *, 8);
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        arg0->result = arg0->nextResult;
+        arg0->busy = 0;
         break;
     }
     return 1;
 }
 
-s32 fn_80051F34(void *arg0, s32 arg1, u32 arg2) {
+s32 RemoteData_StartSetTitle(RemoteData *arg0, s32 arg1, u32 arg2) {
     Unk80052628Table table;
-    if (M2C_FIELD(arg0, s32 *, 0xC) == 1) {
+    if (arg0->busy == 1) {
         return 0;
     }
     if (arg2 > 0x10) {
         return 0;
     }
-    M2C_FIELD(arg0, u16 *, 0x28) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
+    arg0->size = arg2;
+    arg0->titleIn = arg1;
     table = (*(Unk80052628Table *)gRemoteDataSteps);
-    M2C_FIELD(arg0, s32 *, 0x10) = 4;
-    M2C_FIELD(arg0, Unk8004E52C *, 0x60) = table.entries[M2C_FIELD(arg0, s32 *, 0x10)];
-    switch (M2C_FIELD(arg0, s32 *, 0x10)) {
+    arg0->request = 4;
+    arg0->method = table.entries[arg0->request];
+    switch (arg0->request) {
     case 4:
-        M2C_FIELD(arg0, s32 *, 0xC) = 1;
-        M2C_FIELD(arg0, s32 *, 0) = 1;
-        M2C_FIELD(arg0, s32 *, 8) = 1;
-        M2C_FIELD(arg0, s32 *, 4) = 0;
-        M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
-        M2C_FIELD(arg0, u8 *, 0x34) = 0;
+        arg0->busy = 1;
+        arg0->result = 1;
+        arg0->nextResult = 1;
+        arg0->ioResult = 0;
+        arg0->step = 0;
+        arg0->waitTime = 0;
+        arg0->ioDone = 0;
         break;
     default:
-        M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg0, s32 *, 8);
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        arg0->result = arg0->nextResult;
+        arg0->busy = 0;
         break;
     }
     return 1;
@@ -760,41 +784,41 @@ void RemoteData_UpdateIdle(void) {
 #pragma function_align 4
 #pragma cplusplus on
 extern "C" void RemoteData_OnDone(void *, s32);
-extern "C" void RemoteData_SetResult(void *, s32);
+extern "C" void RemoteData_SetResult(RemoteData *, s32);
 extern "C" s32 WPADReadGameData(s32, void *, u16, u16, void (*)(void *, s32));
-static inline bool Late_80052024(u8 *p) {
-    return ++M2C_FIELD(p, u32 *, 0x30) >= 1000;
+static inline bool Late_80052024(RemoteData *p) {
+    return ++p->waitTime >= 1000;
 }
-static inline void Retry_80052024(u8 *p, s32 error) {
-    if (++M2C_FIELD(p, u32 *, 0x18) > 3) {
-        M2C_FIELD(p, u32 *, 0x2C) = 2;
+static inline void Retry_80052024(RemoteData *p, s32 error) {
+    if (++p->retries > 3) {
+        p->step = 2;
         RemoteData_SetResult(p, error);
     }
-    if (M2C_FIELD(p, u32 *, 0x2C) != 2) {
-        M2C_FIELD(p, u32 *, 0x2C) = 0;
+    if (p->step != 2) {
+        p->step = 0;
     }
 }
-extern "C" void RemoteData_UpdateRead(void *arg0) {
+extern "C" void RemoteData_UpdateRead(RemoteData *arg0) {
     s32 WPADReadGameData(s32, void *, u16, u16, void (*)(void *, s32));
-    u8 *p = (u8 *)arg0;
+    RemoteData *p = arg0;
     s32 result;
 
-    switch (M2C_FIELD(p, u32 *, 0x2C)) {
+    switch (p->step) {
     case 0:
-        M2C_FIELD(p, s32 *, 0x30) = 0;
-        M2C_FIELD(p, u8 *, 0x34) = 0;
-        result = WPADReadGameData(M2C_FIELD(p, s32 *, 0x14), M2C_FIELD(p, void **, 0x1C), M2C_FIELD(p, u16 *, 0x28), M2C_FIELD(p, u16 *, 0x2A), RemoteData_OnDone);
+        p->waitTime = 0;
+        p->ioDone = 0;
+        result = WPADReadGameData(p->channel, p->data, p->size, p->offset, RemoteData_OnDone);
         if (result == 0) {
-            M2C_FIELD(p, u32 *, 0x2C) = 1;
+            p->step = 1;
         } else {
             Retry_80052024(p, result);
         }
         break;
     case 1:
-        if (M2C_FIELD(p, u8 *, 0x34) != 0) {
-            result = M2C_FIELD(p, s32 *, 4);
+        if (p->ioDone != 0) {
+            result = p->ioResult;
             if (result == 0) {
-                M2C_FIELD(p, u32 *, 0x2C) = 2;
+                p->step = 2;
                 RemoteData_SetResult(p, result);
             } else {
                 Retry_80052024(p, result);
@@ -806,21 +830,21 @@ extern "C" void RemoteData_UpdateRead(void *arg0) {
     case 2: {
         Unk80052628Table table;
         table = (*(Unk80052628Table *)gRemoteDataSteps);
-        M2C_FIELD(p, s32 *, 0x10) = 0;
-        M2C_FIELD(p, Unk8004E52C *, 0x60) = table.entries[M2C_FIELD(p, s32 *, 0x10)];
-        switch (M2C_FIELD(p, s32 *, 0x10)) {
+        p->request = 0;
+        p->method = table.entries[p->request];
+        switch (p->request) {
         case -1:
-            M2C_FIELD(p, s32 *, 0xC) = -1;
-            M2C_FIELD(p, s32 *, 0) = -1;
-            M2C_FIELD(p, s32 *, 8) = -1;
-            M2C_FIELD(p, s32 *, 4) = 0;
-            M2C_FIELD(p, s32 *, 0x2C) = 0;
-            M2C_FIELD(p, s32 *, 0x30) = 0;
-            M2C_FIELD(p, u8 *, 0x34) = 0;
+            p->busy = -1;
+            p->result = -1;
+            p->nextResult = -1;
+            p->ioResult = 0;
+            p->step = 0;
+            p->waitTime = 0;
+            p->ioDone = 0;
             break;
         default:
-            M2C_FIELD(p, s32 *, 0) = M2C_FIELD(p, s32 *, 8);
-            M2C_FIELD(p, s32 *, 0xC) = 0;
+            p->result = p->nextResult;
+            p->busy = 0;
             break;
         }
         break;
@@ -836,29 +860,29 @@ extern "C" void RemoteData_UpdateRead(void *arg0) {
 /* Write step: writes the buffer, reads it back into a second buffer and compares both; up to 3 retries. */
 extern "C" s32 memcmp(void *, s32, s32);
 static inline bool Same_80052234(void *a, void *b, u32 n) { return memcmp(a, (s32)b, n) == 0; }
-extern "C" void RemoteData_UpdateWrite(void *arg0) {
+extern "C" void RemoteData_UpdateWrite(RemoteData *arg0) {
     s32 WPADWriteGameData(s32, void *, u16, u16, void (*)(void *, s32));
     s32 WPADReadGameData(s32, void *, u16, u16, void (*)(void *, s32));
-    u8 *p = (u8 *)arg0;
+    RemoteData *p = arg0;
     s32 result;
 
-    switch (M2C_FIELD(p, u32 *, 0x2C)) {
+    switch (p->step) {
     case 0:
-        M2C_FIELD(p, s32 *, 0x30) = 0;
-        M2C_FIELD(p, u8 *, 0x34) = 0;
-        result = WPADWriteGameData(M2C_FIELD(p, s32 *, 0x14), M2C_FIELD(p, void **, 0x1C), M2C_FIELD(p, u16 *, 0x28), M2C_FIELD(p, u16 *, 0x2A), RemoteData_OnDone);
+        p->waitTime = 0;
+        p->ioDone = 0;
+        result = WPADWriteGameData(p->channel, p->data, p->size, p->offset, RemoteData_OnDone);
         if (result == 0) {
-            M2C_FIELD(p, u32 *, 0x2C) = 1;
+            p->step = 1;
         } else {
             Retry_80052024(p, result);
         }
         break;
     case 1:
-        if (M2C_FIELD(p, u8 *, 0x34) != 0) {
-            result = M2C_FIELD(p, s32 *, 4);
+        if (p->ioDone != 0) {
+            result = p->ioResult;
             if (result == 0) {
-                memset(M2C_FIELD(p, void **, 0x20), 0, M2C_FIELD(p, u16 *, 0x28));
-                M2C_FIELD(p, u32 *, 0x2C) = 3;
+                memset(p->readBack, 0, p->size);
+                p->step = 3;
             } else {
                 Retry_80052024(p, result);
             }
@@ -867,21 +891,21 @@ extern "C" void RemoteData_UpdateWrite(void *arg0) {
         }
         break;
     case 3:
-        M2C_FIELD(p, s32 *, 0x30) = 0;
-        M2C_FIELD(p, u8 *, 0x34) = 0;
-        result = WPADReadGameData(M2C_FIELD(p, s32 *, 0x14), M2C_FIELD(p, void **, 0x20), M2C_FIELD(p, u16 *, 0x28), M2C_FIELD(p, u16 *, 0x2A), RemoteData_OnDone);
+        p->waitTime = 0;
+        p->ioDone = 0;
+        result = WPADReadGameData(p->channel, p->readBack, p->size, p->offset, RemoteData_OnDone);
         if (result == 0) {
-            M2C_FIELD(p, u32 *, 0x2C) = 4;
+            p->step = 4;
         } else {
             Retry_80052024(p, result);
         }
         break;
     case 4:
-        if (M2C_FIELD(p, u8 *, 0x34) != 0) {
-            result = M2C_FIELD(p, s32 *, 4);
+        if (p->ioDone != 0) {
+            result = p->ioResult;
             if (result == 0) {
-                if (Same_80052234(M2C_FIELD(p, void **, 0x1C), M2C_FIELD(p, void **, 0x20), M2C_FIELD(p, u16 *, 0x28))) {
-                    M2C_FIELD(p, u32 *, 0x2C) = 2;
+                if (Same_80052234(p->data, p->readBack, p->size)) {
+                    p->step = 2;
                     RemoteData_SetResult(p, result);
                 } else {
                     Retry_80052024(p, -6);
@@ -895,26 +919,26 @@ extern "C" void RemoteData_UpdateWrite(void *arg0) {
         break;
     case 2: {
         Unk80052628Table table;
-        if (M2C_FIELD(p, s32 *, 0x20) != 0) {
-            Memory_Free((void *)M2C_FIELD(p, s32 *, 0x20));
-            M2C_FIELD(p, s32 *, 0x20) = 0;
+        if (p->readBack != 0) {
+            Memory_Free(p->readBack);
+            p->readBack = 0;
         }
         table = (*(Unk80052628Table *)gRemoteDataSteps);
-        M2C_FIELD(p, s32 *, 0x10) = 0;
-        M2C_FIELD(p, Unk8004E52C *, 0x60) = table.entries[M2C_FIELD(p, s32 *, 0x10)];
-        switch (M2C_FIELD(p, s32 *, 0x10)) {
+        p->request = 0;
+        p->method = table.entries[p->request];
+        switch (p->request) {
         case -1:
-            M2C_FIELD(p, s32 *, 0xC) = -1;
-            M2C_FIELD(p, s32 *, 0) = -1;
-            M2C_FIELD(p, s32 *, 8) = -1;
-            M2C_FIELD(p, s32 *, 4) = 0;
-            M2C_FIELD(p, s32 *, 0x2C) = 0;
-            M2C_FIELD(p, s32 *, 0x30) = 0;
-            M2C_FIELD(p, u8 *, 0x34) = 0;
+            p->busy = -1;
+            p->result = -1;
+            p->nextResult = -1;
+            p->ioResult = 0;
+            p->step = 0;
+            p->waitTime = 0;
+            p->ioDone = 0;
             break;
         default:
-            M2C_FIELD(p, s32 *, 0) = M2C_FIELD(p, s32 *, 8);
-            M2C_FIELD(p, s32 *, 0xC) = 0;
+            p->result = p->nextResult;
+            p->busy = 0;
             break;
         }
         break;
@@ -924,125 +948,125 @@ extern "C" void RemoteData_UpdateWrite(void *arg0) {
 #pragma cplusplus reset
 #pragma pop
 
-void fn_80052628(void *arg0) {
+void RemoteData_UpdateGetTitle(RemoteData *arg0) {
     Unk80052628Table table;
     u8 buffer[16];
     s32 value;
     s32 size;
     s32 result;
     memset(buffer, 0, 16);
-    result = WPADGetGameTitleUtf16(M2C_FIELD(arg0, s32 *, 0x14), &value);
+    result = WPADGetGameTitleUtf16(arg0->channel, &value);
     if (result == 0) {
         size = 16;
         ENCConvertStringUtf16ToUtf8(buffer, &size, value, &size);
-        memcpy(M2C_FIELD(arg0, void **, 0x38), buffer, 16);
+        memcpy(arg0->titleOut, buffer, 16);
     }
     RemoteData_SetResult(arg0, result);
     table = (*(Unk80052628Table *)gRemoteDataSteps);
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, Unk8004E52C *, 0x60) = table.entries[M2C_FIELD(arg0, s32 *, 0x10)];
-    switch (M2C_FIELD(arg0, s32 *, 0x10)) {
+    arg0->request = 0;
+    arg0->method = table.entries[arg0->request];
+    switch (arg0->request) {
     case -1:
-        M2C_FIELD(arg0, s32 *, 0xC) = -1;
-        M2C_FIELD(arg0, s32 *, 0) = -1;
-        M2C_FIELD(arg0, s32 *, 8) = -1;
-        M2C_FIELD(arg0, s32 *, 4) = 0;
-        M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
-        M2C_FIELD(arg0, u8 *, 0x34) = 0;
+        arg0->busy = -1;
+        arg0->result = -1;
+        arg0->nextResult = -1;
+        arg0->ioResult = 0;
+        arg0->step = 0;
+        arg0->waitTime = 0;
+        arg0->ioDone = 0;
         break;
     default:
-        M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg0, s32 *, 8);
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        arg0->result = arg0->nextResult;
+        arg0->busy = 0;
         break;
     }
 }
 
-void fn_80052740(u8 *arg0) {
+void RemoteData_UpdateSetTitle(RemoteData *arg0) {
     Unk80052628Table table;
     s32 size;
-    memset(arg0 + 0x40, 0, 0x20);
-    size = M2C_FIELD(arg0, u16 *, 0x28);
-    ENCConvertStringUtf8ToUtf16(arg0 + 0x40, &size, M2C_FIELD(arg0, s32 *, 0x3C), &size);
-    WPADSetGameTitleUtf16(arg0 + 0x40);
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    memset(arg0->title, 0, 0x20);
+    size = arg0->size;
+    ENCConvertStringUtf8ToUtf16(arg0->title, &size, arg0->titleIn, &size);
+    WPADSetGameTitleUtf16(arg0->title);
+    arg0->nextResult = 0;
     table = (*(Unk80052628Table *)gRemoteDataSteps);
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, Unk8004E52C *, 0x60) = table.entries[M2C_FIELD(arg0, s32 *, 0x10)];
-    switch (M2C_FIELD(arg0, s32 *, 0x10)) {
+    arg0->request = 0;
+    arg0->method = table.entries[arg0->request];
+    switch (arg0->request) {
     case -1:
-        M2C_FIELD(arg0, s32 *, 0xC) = -1;
-        M2C_FIELD(arg0, s32 *, 0) = -1;
-        M2C_FIELD(arg0, s32 *, 8) = -1;
-        M2C_FIELD(arg0, s32 *, 4) = 0;
-        M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
-        M2C_FIELD(arg0, u8 *, 0x34) = 0;
+        arg0->busy = -1;
+        arg0->result = -1;
+        arg0->nextResult = -1;
+        arg0->ioResult = 0;
+        arg0->step = 0;
+        arg0->waitTime = 0;
+        arg0->ioDone = 0;
         break;
     default:
-        M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg0, s32 *, 8);
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        arg0->result = arg0->nextResult;
+        arg0->busy = 0;
         break;
     }
 }
 
 #pragma optimize_for_size on
-void fn_8005282C(u8 *arg0) {
+void RemoteData_UpdateGetTimeStamp(RemoteData *arg0) {
     Unk80052628Table table;
-    RemoteData_SetResult(arg0, WPADGetGameDataTimeStamp(M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x24)));
+    RemoteData_SetResult(arg0, WPADGetGameDataTimeStamp(arg0->channel, arg0->timeStamp));
     table = (*(Unk80052628Table *)gRemoteDataSteps);
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, Unk8004E52C *, 0x60) = table.entries[M2C_FIELD(arg0, s32 *, 0x10)];
-    switch (M2C_FIELD(arg0, s32 *, 0x10)) {
+    arg0->request = 0;
+    arg0->method = table.entries[arg0->request];
+    switch (arg0->request) {
     case -1:
-        M2C_FIELD(arg0, s32 *, 0xC) = -1;
-        M2C_FIELD(arg0, s32 *, 0) = -1;
-        M2C_FIELD(arg0, s32 *, 8) = -1;
-        M2C_FIELD(arg0, s32 *, 4) = 0;
-        M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
-        M2C_FIELD(arg0, u8 *, 0x34) = 0;
+        arg0->busy = -1;
+        arg0->result = -1;
+        arg0->nextResult = -1;
+        arg0->ioResult = 0;
+        arg0->step = 0;
+        arg0->waitTime = 0;
+        arg0->ioDone = 0;
         break;
     default:
-        M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg0, s32 *, 8);
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        arg0->result = arg0->nextResult;
+        arg0->busy = 0;
         break;
     }
 }
 #pragma optimize_for_size reset
-void RemoteData_SetResult(void *arg0, s32 arg1) {
+void RemoteData_SetResult(RemoteData *arg0, s32 arg1) {
     switch (arg1) {
     case 0:
-        *(s32 *)((u8 *)arg0 + 8) = 0;
+        arg0->nextResult = 0;
         break;
     case -2:
-        *(s32 *)((u8 *)arg0 + 8) = -2;
+        arg0->nextResult = -2;
         break;
     case -3:
-        *(s32 *)((u8 *)arg0 + 8) = -3;
+        arg0->nextResult = -3;
         break;
     case -1:
-        *(s32 *)((u8 *)arg0 + 8) = -1;
+        arg0->nextResult = -1;
         break;
     case -5:
-        *(s32 *)((u8 *)arg0 + 8) = -5;
+        arg0->nextResult = -5;
         break;
     case -6:
-        *(s32 *)((u8 *)arg0 + 8) = -6;
+        arg0->nextResult = -6;
         break;
     case -4:
-        *(s32 *)((u8 *)arg0 + 8) = -4;
+        arg0->nextResult = -4;
         break;
     default:
-        *(s32 *)((u8 *)arg0 + 8) = -3;
+        arg0->nextResult = -3;
         break;
     }
 }
 
 void RemoteData_OnDone(void *arg0, s32 arg1) {
     if ((s32)gRemoteData != 0) {
-        M2C_FIELD(gRemoteData, s32 *, 4) = arg1;
-        M2C_FIELD(gRemoteData, s8 *, 0x34) = 1;
+        ((RemoteData *)gRemoteData)->ioResult = arg1;
+        ((RemoteData *)gRemoteData)->ioDone = 1;
     }
 }
 
@@ -1061,8 +1085,8 @@ void *lbl_80156310[4] = { 0, 0, (void *)ModuleThread_Destroy, 0 };
 void *lbl_80156320[4] = { 0, 0, (void *)ArchiveThread_Destroy, 0 };
 void *gRemoteDataSteps[18] = {
     0, (void *)0xffffffff, (void *)RemoteData_UpdateIdle, 0, (void *)0xffffffff, (void *)RemoteData_UpdateRead, 0, (void *)0xffffffff,
-    (void *)RemoteData_UpdateWrite, 0, (void *)0xffffffff, (void *)fn_80052628, 0, (void *)0xffffffff, (void *)fn_80052740, 0,
-    (void *)0xffffffff, (void *)fn_8005282C
+    (void *)RemoteData_UpdateWrite, 0, (void *)0xffffffff, (void *)RemoteData_UpdateGetTitle, 0, (void *)0xffffffff, (void *)RemoteData_UpdateSetTitle, 0,
+    (void *)0xffffffff, (void *)RemoteData_UpdateGetTimeStamp
 };
 
 #pragma dont_inline on

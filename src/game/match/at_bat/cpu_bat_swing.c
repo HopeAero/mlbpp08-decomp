@@ -542,15 +542,15 @@ s32 CpuBat_ChooseSwingOrTake(void) {
     f32 middle;
     f32 y;
     f32 aimY;
-    s32 strikes;
     s32 balls;
+    s32 strikes;
     s32 lead;
     f32 near;
     f32 limit;
     level = gMatch->unk6D0;
     batter = *(Batter265B64 **)(((u8 *)gMatch) + 0x19F10);
-    strikes = gMatch->balls;
-    balls = gMatch->strikes;
+    balls = gMatch->balls;
+    strikes = gMatch->strikes;
     lead = Match_GetFieldingLead();
     pitch = PITCH_265B64;
     aimX = 0.050051667f * pitch->aimX;
@@ -559,8 +559,8 @@ s32 CpuBat_ChooseSwingOrTake(void) {
     y = 0.050051667f * (PITCH_265B64->ballY + Pitch_GetSlotBreakY(pitch->guess));
     miss = Math_GetPointDistance(aimX, aimY, x, y);
     limit = 0.0f;
-    limit += sLevelLimit[level][balls];
-    limit += sCountLimit[strikes][balls];
+    limit += sLevelLimit[level][strikes];
+    limit += sCountLimit[balls][strikes];
     limit += 0.0039999997f * ((lead > -5 ? (lead < 5 ? lead : 5) : -5) + 5);
     limit += 0.0026666666f * batter->patience;
     limit += 0.04f * ((s8)Traits_GetPatience(batter->record) + 1);
@@ -571,12 +571,12 @@ s32 CpuBat_ChooseSwingOrTake(void) {
     }
     middle = Math_GetPointDistance(0.0f, 1.0f, x, y);
     near = 0.0f;
-    near += sCountLimit[strikes][balls];
+    near += sCountLimit[balls][strikes];
     near += 0.05f * Traits_HasGoodEye(batter->record);
-    if (balls >= 2) {
+    if (strikes >= 2) {
         return 0;
     }
-    if (balls >= 1 && middle < near) {
+    if (strikes >= 1 && middle < near) {
         return 0;
     }
     if (miss < limit) {

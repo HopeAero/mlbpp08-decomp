@@ -20,31 +20,9 @@ struct Node80012C80 {
     virtual s32 query(void *, void **);
 };
 #pragma cplusplus reset
-void Node_SetChildrenColor(void *, void *);
+void Node_SetChildrenColor(Node *, void *);
 
 extern u8 gNodeType[4];
-
-typedef struct Obj80012FAC {
-    u8 *vtbl;          /* 0x00 */
-    u8 heapOwned : 1;   /* 0x04 */
-    u8 pad5[7];
-    s32 unkC;          /* 0x0C */
-    s32 unk10;
-    s32 parent;
-    s32 next;
-    s32 prev;
-    s32 child;
-    u8 flag24_80 : 1;  /* 0x24 */
-    u8 visible : 1;
-    u8 flag24_20 : 1;
-    s32 drawPass;         /* 0x28 */
-    s32 unk2C;
-    f32 red;         /* 0x30 */
-    f32 green;
-    f32 blue;
-    f32 alpha;
-} Obj80012FAC;
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -84,13 +62,7 @@ s32 Node_QueryType(s32 arg0, void *arg1, s32 *arg2) {
     return 0;
 }
 
-typedef struct Flags800127F0 {
-    u8 pad[0x24];
-    u8 flag80 : 1;
-    u8 visible : 1;
-} Flags800127F0;
-
-void Node_SetVisible(Flags800127F0 *arg0, s32 arg1) {
+void Node_SetVisible(Node *arg0, s32 arg1) {
     arg0->visible = arg1;
 }
 
@@ -108,74 +80,74 @@ s32 Node_GetColor(void *arg0_) {
     return arg0 + 0x30;
 }
 
-void Node_SetAlpha(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x3C) = farg0;
+void Node_SetAlpha(Node *arg0, f32 farg0) {
+    arg0->color.a = farg0;
 }
 
 #pragma scheduling off
-void Node_AddAlpha(void *arg0, f32 farg0) {
+void Node_AddAlpha(Node *arg0, f32 farg0) {
     f32 minimum;
     f32 value;
-    value = M2C_FIELD(arg0, f32 *, 0x3C);
+    value = arg0->color.a;
     minimum = 0.0f;
     farg0 = value + farg0;
-    M2C_FIELD(arg0, f32 *, 0x3C) = farg0;
+    arg0->color.a = farg0;
     if (farg0 < minimum) {
-        M2C_FIELD(arg0, f32 *, 0x3C) = minimum;
+        arg0->color.a = minimum;
     } else if (farg0 > 1.0f) {
-        M2C_FIELD(arg0, f32 *, 0x3C) = 1.0f;
+        arg0->color.a = 1.0f;
     }
 }
 #pragma scheduling reset
-f32 Node_GetAlpha(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x3C);
+f32 Node_GetAlpha(Node *arg0) {
+    return arg0->color.a;
 }
 
 #pragma dont_inline on
-void Node_SetDrawPass(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x28) = arg1;
+void Node_SetDrawPass(Node *arg0, s32 arg1) {
+    arg0->drawPass = arg1;
 }
 #pragma dont_inline reset
 
-s32 Node_GetDrawPass(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x28);
+s32 Node_GetDrawPass(Node *arg0) {
+    return arg0->drawPass;
 }
 
 #pragma cplusplus on
-extern "C" void Node_SetColorTree(void *, void *);
-extern "C" void Node_SetChildrenColor(void *arg0, void *arg1) {
+extern "C" void Node_SetColorTree(Node *, void *);
+extern "C" void Node_SetChildrenColor(Node *arg0, void *arg1) {
     void *sp14;
     void *sp10;
     void *spC;
     void *sp8;
-    void *c;
-    void *b;
-    void *d;
-    void *a;
-    for (a = M2C_FIELD(arg0, void **, 0x20); a; a = M2C_FIELD(a, void **, 0x18)) {
+    Node *c;
+    Node *b;
+    Node *d;
+    Node *a;
+    for (a = arg0->child; a; a = a->next) {
         if (((Node80012C80 *)a)->query(gNodeType, &sp14)) {
-            void *root = sp14;
-            M2C_FIELD(root, f32 *, 0x30) = M2C_FIELD(arg1, f32 *, 0);
-            M2C_FIELD(root, f32 *, 0x34) = M2C_FIELD(arg1, f32 *, 4);
-            M2C_FIELD(root, f32 *, 0x38) = M2C_FIELD(arg1, f32 *, 8);
-            M2C_FIELD(root, f32 *, 0x3C) = M2C_FIELD(arg1, f32 *, 0xC);
-            for (b = M2C_FIELD(root, void **, 0x20); b; b = M2C_FIELD(b, void **, 0x18)) {
+            Node *root = (Node *)sp14;
+            root->color.r = ((NodeColor *)arg1)->r;
+            root->color.g = ((NodeColor *)arg1)->g;
+            root->color.b = ((NodeColor *)arg1)->b;
+            root->color.a = ((NodeColor *)arg1)->a;
+            for (b = root->child; b; b = b->next) {
                 if (((Node80012C80 *)b)->query(gNodeType, &spC)) {
-                    void *root = spC;
-                    M2C_FIELD(root, f32 *, 0x30) = M2C_FIELD(arg1, f32 *, 0);
-                    M2C_FIELD(root, f32 *, 0x34) = M2C_FIELD(arg1, f32 *, 4);
-                    M2C_FIELD(root, f32 *, 0x38) = M2C_FIELD(arg1, f32 *, 8);
-                    M2C_FIELD(root, f32 *, 0x3C) = M2C_FIELD(arg1, f32 *, 0xC);
-                    for (c = M2C_FIELD(root, void **, 0x20); c; c = M2C_FIELD(c, void **, 0x18)) {
+                    Node *root = (Node *)spC;
+                    root->color.r = ((NodeColor *)arg1)->r;
+                    root->color.g = ((NodeColor *)arg1)->g;
+                    root->color.b = ((NodeColor *)arg1)->b;
+                    root->color.a = ((NodeColor *)arg1)->a;
+                    for (c = root->child; c; c = c->next) {
                         if (((Node80012C80 *)c)->query(gNodeType, &sp10)) {
-                            void *root = sp10;
-                            M2C_FIELD(root, f32 *, 0x30) = M2C_FIELD(arg1, f32 *, 0);
-                            M2C_FIELD(root, f32 *, 0x34) = M2C_FIELD(arg1, f32 *, 4);
-                            M2C_FIELD(root, f32 *, 0x38) = M2C_FIELD(arg1, f32 *, 8);
-                            M2C_FIELD(root, f32 *, 0x3C) = M2C_FIELD(arg1, f32 *, 0xC);
-                            for (d = M2C_FIELD(root, void **, 0x20); d; d = M2C_FIELD(d, void **, 0x18)) {
+                            Node *root = (Node *)sp10;
+                            root->color.r = ((NodeColor *)arg1)->r;
+                            root->color.g = ((NodeColor *)arg1)->g;
+                            root->color.b = ((NodeColor *)arg1)->b;
+                            root->color.a = ((NodeColor *)arg1)->a;
+                            for (d = root->child; d; d = d->next) {
                                 if (((Node80012C80 *)d)->query(gNodeType, &sp8)) {
-                                    Node_SetColorTree(sp8, arg1);
+                                    Node_SetColorTree((Node *)sp8, arg1);
                                 }
                             }
                         }
@@ -187,32 +159,32 @@ extern "C" void Node_SetChildrenColor(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-void Node_SetAlphaTree(void *, f32);
+void Node_SetAlphaTree(Node *, f32);
 #pragma cplusplus on
-extern "C" void Node_SetChildrenAlpha(void *arg0, f32 value) {
+extern "C" void Node_SetChildrenAlpha(Node *arg0, f32 value) {
     void *sp14;
     void *sp10;
     void *spC;
     void *sp8;
-    void *c;
-    void *b;
-    void *d;
-    void *a;
-    for (a = M2C_FIELD(arg0, void **, 0x20); a; a = M2C_FIELD(a, void **, 0x18)) {
+    Node *c;
+    Node *b;
+    Node *d;
+    Node *a;
+    for (a = arg0->child; a; a = a->next) {
         if (((Node80012C80 *)a)->query(gNodeType, &sp14)) {
-            void *root = sp14;
-            M2C_FIELD(root, f32 *, 0x3C) = value;
-            for (b = M2C_FIELD(root, void **, 0x20); b; b = M2C_FIELD(b, void **, 0x18)) {
+            Node *root = (Node *)sp14;
+            root->color.a = value;
+            for (b = root->child; b; b = b->next) {
                 if (((Node80012C80 *)b)->query(gNodeType, &spC)) {
-                    void *root = spC;
-                    M2C_FIELD(root, f32 *, 0x3C) = value;
-                    for (c = M2C_FIELD(root, void **, 0x20); c; c = M2C_FIELD(c, void **, 0x18)) {
+                    Node *root = (Node *)spC;
+                    root->color.a = value;
+                    for (c = root->child; c; c = c->next) {
                         if (((Node80012C80 *)c)->query(gNodeType, &sp10)) {
-                            void *root = sp10;
-                            M2C_FIELD(root, f32 *, 0x3C) = value;
-                            for (d = M2C_FIELD(root, void **, 0x20); d; d = M2C_FIELD(d, void **, 0x18)) {
+                            Node *root = (Node *)sp10;
+                            root->color.a = value;
+                            for (d = root->child; d; d = d->next) {
                                 if (((Node80012C80 *)d)->query(gNodeType, &sp8)) {
-                                    Node_SetAlphaTree(sp8, value);
+                                    Node_SetAlphaTree((Node *)sp8, value);
                                 }
                             }
                         }
@@ -224,32 +196,32 @@ extern "C" void Node_SetChildrenAlpha(void *arg0, f32 value) {
 }
 
 #pragma cplusplus on
-extern "C" void Node_SetDrawPassTree(void *, s32);
+extern "C" void Node_SetDrawPassTree(Node *, s32);
 #pragma use_lmw_stmw on
-extern "C" void Node_SetChildrenDrawPass(void *arg0, s32 value) {
+extern "C" void Node_SetChildrenDrawPass(Node *arg0, s32 value) {
     void *sp14;
     void *sp10;
     void *spC;
     void *sp8;
-    void *c;
-    void *b;
-    void *d;
-    void *a;
-    for (a = M2C_FIELD(arg0, void **, 0x20); a; a = M2C_FIELD(a, void **, 0x18)) {
+    Node *c;
+    Node *b;
+    Node *d;
+    Node *a;
+    for (a = arg0->child; a; a = a->next) {
         if (((Node80012C80 *)a)->query(gNodeType, &sp14)) {
-            void *root = sp14;
-            M2C_FIELD(root, s32 *, 0x28) = value;
-            for (b = M2C_FIELD(root, void **, 0x20); b; b = M2C_FIELD(b, void **, 0x18)) {
+            Node *root = (Node *)sp14;
+            root->drawPass = value;
+            for (b = root->child; b; b = b->next) {
                 if (((Node80012C80 *)b)->query(gNodeType, &spC)) {
-                    void *root = spC;
-                    M2C_FIELD(root, s32 *, 0x28) = value;
-                    for (c = M2C_FIELD(root, void **, 0x20); c; c = M2C_FIELD(c, void **, 0x18)) {
+                    Node *root = (Node *)spC;
+                    root->drawPass = value;
+                    for (c = root->child; c; c = c->next) {
                         if (((Node80012C80 *)c)->query(gNodeType, &sp10)) {
-                            void *root = sp10;
-                            M2C_FIELD(root, s32 *, 0x28) = value;
-                            for (d = M2C_FIELD(root, void **, 0x20); d; d = M2C_FIELD(d, void **, 0x18)) {
+                            Node *root = (Node *)sp10;
+                            root->drawPass = value;
+                            for (d = root->child; d; d = d->next) {
                                 if (((Node80012C80 *)d)->query(gNodeType, &sp8)) {
-                                    Node_SetDrawPassTree(sp8, value);
+                                    Node_SetDrawPassTree((Node *)sp8, value);
                                 }
                             }
                         }
@@ -265,103 +237,103 @@ extern "C" void Node_SetChildrenDrawPass(void *arg0, s32 value) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-static inline void fn_80012C80_leaf(void *self, void *arg1) {
+static inline void fn_80012C80_leaf(Node *self, void *arg1) {
     Node_SetColor((f32 *)self, (f32 *)arg1);
     Node_SetChildrenColor(self, arg1);
 }
 
-static inline void fn_80012C80_inner(void *root, void *arg1) {
+static inline void fn_80012C80_inner(Node *root, void *arg1) {
     void *sp8;
-    void *b;
+    Node *b;
     Node_SetColor((f32 *)root, (f32 *)arg1);
-    for (b = M2C_FIELD(root, void **, 0x20); b; b = M2C_FIELD(b, void **, 0x18)) {
+    for (b = root->child; b; b = b->next) {
         if (((Node80012C80 *)b)->query(gNodeType, &sp8)) {
-            fn_80012C80_leaf(sp8, arg1);
+            fn_80012C80_leaf((Node *)sp8, arg1);
         }
     }
 }
 
-static inline void fn_80012C80_outer(void *arg0, void *arg1) {
+static inline void fn_80012C80_outer(Node *arg0, void *arg1) {
     void *spC;
-    void *a;
-    for (a = M2C_FIELD(arg0, void **, 0x20); a; a = M2C_FIELD(a, void **, 0x18)) {
+    Node *a;
+    for (a = arg0->child; a; a = a->next) {
         if (((Node80012C80 *)a)->query(gNodeType, &spC)) {
-            fn_80012C80_inner(spC, arg1);
+            fn_80012C80_inner((Node *)spC, arg1);
         }
     }
 }
 
-extern "C" void Node_SetColorTree(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, f32 *, 0x30) = M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 0x34) = M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x38) = M2C_FIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg1, f32 *, 0xC);
+extern "C" void Node_SetColorTree(Node *arg0, void *arg1) {
+    arg0->color.r = ((NodeColor *)arg1)->r;
+    arg0->color.g = ((NodeColor *)arg1)->g;
+    arg0->color.b = ((NodeColor *)arg1)->b;
+    arg0->color.a = ((NodeColor *)arg1)->a;
     fn_80012C80_outer(arg0, arg1);
 }
 
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma cplusplus on
-static inline void leaf80012D7C(void *leaf, f32 value) {
+static inline void leaf80012D7C(Node *leaf, f32 value) {
     ((void (*)(void *, f32))Node_SetAlpha)(leaf, value);
     ((void (*)(void *, f32))Node_SetChildrenAlpha)(leaf, value);
 }
-static inline void inner80012D7C(void *root, f32 value) {
+static inline void inner80012D7C(Node *root, f32 value) {
     void *sp8;
-    void *b;
-    M2C_FIELD(root, f32 *, 0x3C) = value;
-    for (b = M2C_FIELD(root, void **, 0x20); b; b = M2C_FIELD(b, void **, 0x18)) {
+    Node *b;
+    root->color.a = value;
+    for (b = root->child; b; b = b->next) {
         if (((Node80012C80 *)b)->query(gNodeType, &sp8)) {
-            leaf80012D7C(sp8, value);
+            leaf80012D7C((Node *)sp8, value);
         }
     }
 }
 #pragma dont_inline off
-static inline void outer80012D7C(void *arg0, f32 value) {
+static inline void outer80012D7C(Node *arg0, f32 value) {
     void *spC;
-    void *a;
-    for (a = M2C_FIELD(arg0, void **, 0x20); a; a = M2C_FIELD(a, void **, 0x18)) {
+    Node *a;
+    for (a = arg0->child; a; a = a->next) {
         if (((Node80012C80 *)a)->query(gNodeType, &spC)) {
-            inner80012D7C(spC, value);
+            inner80012D7C((Node *)spC, value);
         }
     }
 }
-extern "C" void Node_SetAlphaTree(void *arg0, f32 value) {
-    M2C_FIELD(arg0, f32 *, 0x3C) = value;
+extern "C" void Node_SetAlphaTree(Node *arg0, f32 value) {
+    arg0->color.a = value;
     outer80012D7C(arg0, value);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-static inline void fn_80012E54_leaf(void *self, s32 arg1) {
+static inline void fn_80012E54_leaf(Node *self, s32 arg1) {
     Node_SetDrawPass(self, arg1);
     Node_SetChildrenDrawPass(self, arg1);
 }
 
-static inline void fn_80012E54_inner(void *root, s32 arg1) {
+static inline void fn_80012E54_inner(Node *root, s32 arg1) {
     void *sp8;
-    void *b;
-    M2C_FIELD(root, s32 *, 0x28) = arg1;
-    for (b = M2C_FIELD(root, void **, 0x20); b; b = M2C_FIELD(b, void **, 0x18)) {
+    Node *b;
+    root->drawPass = arg1;
+    for (b = root->child; b; b = b->next) {
         if (((Node80012C80 *)b)->query(gNodeType, &sp8)) {
-            fn_80012E54_leaf(sp8, arg1);
+            fn_80012E54_leaf((Node *)sp8, arg1);
         }
     }
 }
 
-static inline void fn_80012E54_outer(void *arg0, s32 arg1) {
+static inline void fn_80012E54_outer(Node *arg0, s32 arg1) {
     void *spC;
-    void *a;
-    for (a = M2C_FIELD(arg0, void **, 0x20); a; a = M2C_FIELD(a, void **, 0x18)) {
+    Node *a;
+    for (a = arg0->child; a; a = a->next) {
         if (((Node80012C80 *)a)->query(gNodeType, &spC)) {
-            fn_80012E54_inner(spC, arg1);
+            fn_80012E54_inner((Node *)spC, arg1);
         }
     }
 }
 
-extern "C" void Node_SetDrawPassTree(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x28) = arg1;
+extern "C" void Node_SetDrawPassTree(Node *arg0, s32 arg1) {
+    arg0->drawPass = arg1;
     fn_80012E54_outer(arg0, arg1);
 }
 
@@ -373,7 +345,7 @@ extern "C" void Node_Update(VObj80012F2C *self) {
     self->vf28();
 }
 extern "C" void Node_DrawEntry(void *arg0) {
-    Obj80012FAC *o = (Obj80012FAC *)arg0;
+    Node *o = (Node *)arg0;
     if (o->flag24_80) {
         ((VObj80012F2C *)arg0)->vf34();
     } else {
@@ -390,7 +362,7 @@ void Node_DrawSelf(void) {
 }
 
 #pragma cplusplus on
-extern "C" void *Node_Init(Obj80012FAC *arg0) {
+extern "C" void *Node_Init(Node *arg0) {
     extern void *lbl_80146698[];
     extern s32 gNodeCount;
     struct V {
@@ -403,18 +375,18 @@ extern "C" void *Node_Init(Obj80012FAC *arg0) {
     arg0->prev = 0;
     arg0->child = 0;
     arg0->heapOwned = 0;
-    arg0->vtbl = (u8 *)lbl_80146698;
-    arg0->red = arg0->green = arg0->blue = arg0->alpha = 1.0f;
+    arg0->vtbl = lbl_80146698;
+    arg0->color.r = arg0->color.g = arg0->color.b = arg0->color.a = 1.0f;
     V v(1.0f, 1.0f, 1.0f, 1.0f);
     gNodeCount++;
     arg0->unkC = 0x2A000000;
     arg0->flag24_80 = 0;
     arg0->visible = 1;
     arg0->flag24_20 = 0;
-    arg0->red = v.x;
-    arg0->green = v.y;
-    arg0->blue = v.z;
-    arg0->alpha = v.w;
+    arg0->color.r = v.x;
+    arg0->color.g = v.y;
+    arg0->color.b = v.z;
+    arg0->color.a = v.w;
     arg0->unk2C = 0;
     arg0->drawPass = 1;
     return arg0;
@@ -423,15 +395,15 @@ extern "C" void *Node_Init(Obj80012FAC *arg0) {
 
 #pragma cplusplus on
 extern "C" void *Node_Destroy(void *arg0, s32 arg1) {
-    Obj80012FAC *next;
-    Obj80012FAC *node;
+    Node *next;
+    Node *node;
     if (arg0 != NULL) {
         gNodeCount--;
         if (arg0 != NULL) {
-            node = (Obj80012FAC *)M2C_FIELD(arg0, void **, 0x20);
-            M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_801466D0);
+            node = ((Node *)arg0)->child;
+            ((Node *)arg0)->vtbl = lbl_801466D0;
             while (node != NULL) {
-                next = (Obj80012FAC *)node->next;
+                next = node->next;
                 if (node->heapOwned) {
                     if (node != NULL) {
                         delete (Node8001305CDeletable *)node;
@@ -477,8 +449,8 @@ extern "C" void Node_DrawChildren(void *arg0) {
     dst = &lbl_80236750[lbl_8031ABEC];
     dst->a = src->a;
     dst->b = src->b;
-    for (child = M2C_FIELD(arg0, VObj80012F2C **, 0x20); child != NULL;
-         child = M2C_FIELD(child, VObj80012F2C **, 0x18)) {
+    for (child = (VObj80012F2C *)((Node *)arg0)->child; child != NULL;
+         child = (VObj80012F2C *)((Node *)child)->next) {
         child->vf14();
     }
     lbl_8031ABEC--;
@@ -489,13 +461,13 @@ extern "C" void Node_DrawChildren(void *arg0) {
 }
 
 extern "C" void *fn_80013264(void *arg0, s32 arg1) {
-    Obj80012FAC *next;
-    Obj80012FAC *node;
+    Node *next;
+    Node *node;
     if (arg0 != NULL) {
-        node = (Obj80012FAC *)M2C_FIELD(arg0, void **, 0x20);
-        M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_801466D0);
+        node = ((Node *)arg0)->child;
+        ((Node *)arg0)->vtbl = lbl_801466D0;
         while (node != NULL) {
-            next = (Obj80012FAC *)node->next;
+            next = node->next;
             if (node->heapOwned) {
                 if (node != NULL) {
                     delete (Node8001305CDeletable *)node;

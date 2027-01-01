@@ -1,5 +1,6 @@
 /* Functions from 0x80007360 to 0x8000A594. */
 #include "common.h"
+#include "engine/scene/types.h"
 #include "engine/file/types.h"
 #include "engine/2d/picture.h"
 #include "engine/2d/picture_group.h"
@@ -726,114 +727,117 @@ extern "C" void RefObject_Release(RefCounted80008134 *obj) {
 #pragma pop
 
 void Node_Attach(void *arg0, void *arg1) {
-    void *var_r3;
+    Node *last;
 
     if (arg1 != NULL && arg1 != arg0) {
-        if (M2C_FIELD(arg0, void **, 0x14) != NULL) {
+        if (((Node *)arg0)->parent != NULL) {
             Node_Detach(arg0);
         }
-        M2C_FIELD(arg0, void **, 0x14) = arg1;
-        var_r3 = M2C_FIELD(arg1, void **, 0x20);
-        if (var_r3 == NULL) {
-            M2C_FIELD(arg1, void **, 0x20) = arg0;
+        ((Node *)arg0)->parent = arg1;
+        last = ((Node *)arg1)->child;
+        if (last == NULL) {
+            ((Node *)arg1)->child = arg0;
         } else {
-            while (M2C_FIELD(var_r3, void **, 0x18) != NULL) {
-                var_r3 = M2C_FIELD(var_r3, void **, 0x18);
+            while (last->next != NULL) {
+                last = last->next;
             }
-            M2C_FIELD(var_r3, void **, 0x18) = arg0;
-            M2C_FIELD(arg0, void **, 0x1C) = var_r3;
+            last->next = arg0;
+            ((Node *)arg0)->prev = last;
         }
     }
 }
 
-void Node_Detach(void *arg0) {
-    void *temp_r4;
-    void *temp_r5;
-    void *temp_r6;
+void Node_Detach(void *arg0_) {
+    Node *arg0 = arg0_;
+    Node *next;
+    Node *prev;
+    Node *parent;
 
-    temp_r5 = M2C_FIELD(arg0, void **, 0x1C);
-    temp_r4 = M2C_FIELD(arg0, void **, 0x18);
-    temp_r6 = M2C_FIELD(arg0, void **, 0x14);
-    if (temp_r5 != NULL) {
-        M2C_FIELD(temp_r5, void **, 0x18) = temp_r4;
-        if (temp_r4 != NULL) {
-            M2C_FIELD(temp_r4, void **, 0x1C) = temp_r5;
+    prev = arg0->prev;
+    next = arg0->next;
+    parent = arg0->parent;
+    if (prev != NULL) {
+        prev->next = next;
+        if (next != NULL) {
+            next->prev = prev;
         }
-    } else if (temp_r6 != NULL) {
-        M2C_FIELD(temp_r6, void **, 0x20) = temp_r4;
-        if (temp_r4 != NULL) {
-            M2C_FIELD(temp_r4, void **, 0x1C) = temp_r5;
+    } else if (parent != NULL) {
+        parent->child = next;
+        if (next != NULL) {
+            next->prev = prev;
         }
     }
-    M2C_FIELD(arg0, void **, 0x14) = NULL;
-    M2C_FIELD(arg0, void **, 0x1C) = NULL;
-    M2C_FIELD(arg0, void **, 0x18) = NULL;
+    arg0->parent = NULL;
+    arg0->prev = NULL;
+    arg0->next = NULL;
 }
 
 /* Order 0 puts the node first and -1 last; with bit 0x1000 it is a priority kept sorted; else the place among the children. */
-void Node_InsertAt(void *arg0, void *arg1, s32 arg2) {
+void Node_InsertAt(void *arg0_, void *arg1_, s32 arg2) {
+    Node *arg0 = arg0_;
+    Node *arg1 = arg1_;
     s32 flag = arg2 & 0x1000;
-    void *node;
-    void *next;
+    Node *node;
+    Node *next;
 
     if (flag) {
-        M2C_FIELD(arg0, s32 *, 0x10) = arg2;
+        arg0->order = arg2;
     }
-    if (M2C_FIELD(arg0, void **, 0x14) != NULL || arg1 == arg0) {
+    if (arg0->parent != NULL || arg1 == arg0) {
         return;
     }
-    M2C_FIELD(arg0, void **, 0x14) = arg1;
-    node = M2C_FIELD(arg1, void **, 0x20);
+    arg0->parent = arg1;
+    node = arg1->child;
     if (node == NULL) {
-        M2C_FIELD(arg1, void **, 0x20) = arg0;
-        M2C_FIELD(arg0, void **, 0x1C) = NULL;
+        arg1->child = arg0;
+        arg0->prev = NULL;
         return;
     }
     switch (arg2) {
     case 0:
-        M2C_FIELD(arg1, void **, 0x20) = arg0;
-        M2C_FIELD(node, void **, 0x1C) = arg0;
-        M2C_FIELD(arg0, void **, 0x18) = node;
-        M2C_FIELD(arg0, s32 *, 0x10) = 0x1000;
+        arg1->child = arg0;
+        node->prev = arg0;
+        arg0->next = node;
+        arg0->order = 0x1000;
         return;
     case -1:
-        while (M2C_FIELD(node, void **, 0x18) != NULL) {
-            node = M2C_FIELD(node, void **, 0x18);
+        while (node->next != NULL) {
+            node = node->next;
         }
-        M2C_FIELD(node, void **, 0x18) = arg0;
-        M2C_FIELD(arg0, void **, 0x1C) = node;
-        M2C_FIELD(arg0, s32 *, 0x10) = 0x10FF;
+        node->next = arg0;
+        arg0->prev = node;
+        arg0->order = 0x10FF;
         return;
     default:
         if (flag) {
-            if (M2C_FIELD(node, s32 *, 0x10) > arg2) {
-                M2C_FIELD(arg1, void **, 0x20) = arg0;
-                M2C_FIELD(node, void **, 0x1C) = arg0;
-                M2C_FIELD(arg0, void **, 0x18) = node;
+            if (node->order > arg2) {
+                arg1->child = arg0;
+                node->prev = arg0;
+                arg0->next = node;
                 return;
             }
-            while ((next = M2C_FIELD(node, void **, 0x18)) != NULL) {
-                if (M2C_FIELD(next, s32 *, 0x10) > arg2) {
+            while ((next = node->next) != NULL) {
+                if (next->order > arg2) {
                     break;
                 }
                 node = next;
             }
-            M2C_FIELD(arg0, void **, 0x18) = next;
-            M2C_FIELD(arg0, void **, 0x1C) = node;
-            M2C_FIELD(node, void **, 0x18) = arg0;
-            if (M2C_FIELD(arg0, void **, 0x18) != NULL) {
-                M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0x1C) = arg0;
+            arg0->next = next;
+            arg0->prev = node;
+            node->next = arg0;
+            if (arg0->next != NULL) {
+                arg0->next->prev = arg0;
             }
         } else {
-            while (arg2 > 1 && M2C_FIELD(node, void **, 0x18) != NULL) {
-                node = M2C_FIELD(node, void **, 0x18);
+            while (arg2 > 1 && node->next != NULL) {
+                node = node->next;
                 arg2--;
             }
-            M2C_FIELD(arg0, void **, 0x18) = M2C_FIELD(node, void **, 0x18);
-            M2C_FIELD(arg0, void **, 0x1C) = node;
-            M2C_FIELD(node, void **, 0x18) = arg0;
-            if (M2C_FIELD(arg0, void **, 0x18) != NULL) {
-                M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0x1C) = arg0;
+            arg0->next = node->next;
+            arg0->prev = node;
+            node->next = arg0;
+            if (arg0->next != NULL) {
+                arg0->next->prev = arg0;
             }
         }
         break;

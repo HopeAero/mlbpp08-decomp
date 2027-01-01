@@ -10,20 +10,54 @@
 char lbl_8031A080[1] = "";
 #pragma explicit_zero_data reset
 
-/* Render State: 0x58 bytes. */
+#pragma cplusplus on
+/* How a surface is drawn, and the renderer state it replaced (RenderState_Begin and RenderState_End). */
 typedef struct RenderState {
-    /* 00 */ u8 *vtable;
-    /* 04 */ u8 unk4;
-    u8 pad5[0x3];
-    /* 08 */ s32 unk8;
-    u8 padC[0x4];
-    /* 10 */ u8 unk10;
-    u8 pad11[0x7];
-    /* 18 */ f32 unk18;
-    u8 pad1C[0x3C];
+    /* 00 */ void **vtbl;
+    /* 04 */ u8 counted;                 /* RefObject_Release deletes it when nobody uses it */
+    /* 08 */ s32 refCount;
+    /* 0C */ char *name;
+    /* 10 */ u8 locked : 1;              /* the setters do nothing: it is one of the shared states */
+    u8 writesColor : 1;
+    u8 testsDepth : 1;
+    u8 writesDepth : 1;
+    u8 blends : 1;
+    u8 testsAlpha : 1;
+    u8 lighting : 1;
+    u8 oneSided : 1;
+    /* 11 */ u8 fog : 1;
+    u8 unkBit9 : 1;
+    u8 unkBit10 : 1;
+    s32 blendKind : 6;                   /* 0 normal, 1 additive */
+    s32 depthKind : 8;                   /* 0 never, 1 less, 2 less or equal, 3 always */
+    s32 unkBits25 : 7;
+    /* 14 */ s32 alphaKind : 8;          /* the compare functions of GX, 0 to 7 */
+    s32 unk15 : 24;
+    /* 18 */ f32 alphaLimit;
+    /* 1C */ bool savedZBeforeTexture;
+    /* 20 */ s32 savedBlendMode;
+    /* 24 */ s32 savedSourceFactor;
+    /* 28 */ s32 savedDestinationFactor;
+    /* 2C */ s32 savedLogicOperation;
+    /* 30 */ bool savedColorWrite;
+    /* 31 */ bool savedAlphaWrite;
+    /* 32 */ u8 savedDepthTest;
+    /* 34 */ s32 savedDepthCompare;
+    /* 38 */ u8 savedDepthWrite;
+    /* 3C */ s32 savedCullMode;
+    /* 40 */ s32 savedAlphaCompare0;
+    /* 44 */ u8 savedAlphaReference0;
+    /* 48 */ s32 savedAlphaOperation;
+    /* 4C */ s32 savedAlphaCompare1;
+    /* 50 */ u8 savedAlphaReference1;
+    /* 51 */ u8 savedTextured;
+    /* 52 */ u8 savedVertexColor;
+    /* 53 */ u8 savedLighting;
+    /* 54 */ u8 savedFog;
 } RenderState;
+#pragma cplusplus reset
 
-extern void *lbl_8031AB78;
+extern RenderState *gBlendedDepthWriteRenderState;
 #pragma cplusplus on
 class Unk800196A0 {
 public:
@@ -35,47 +69,24 @@ public:
 };
 #pragma cplusplus reset
 extern void **gCurrentRenderState;
-extern s32 lbl_8031AB54;
-extern s32 lbl_8031AB58;
+extern s32 gRenderStateReuseCount;
+extern s32 gRenderStateUseCount;
 
-
-typedef struct Unk80019EDCFlags {
-    u32 unk0 : 17;
-    u32 unk17 : 8;
-    u32 unk25 : 7;
-} Unk80019EDCFlags;
-
-typedef struct Unk80019F6CFlags {
-    u32 unk0 : 8;
-    u32 unk8 : 24;
-} Unk80019F6CFlags;
-
-typedef struct Unk8001A004Flags {
-    u8 unk0 : 2;
-    u8 unk2 : 1;
-    u8 unk3 : 5;
-} Unk8001A004Flags;
-
-typedef struct Unk80019D20Flags {
-    u32 unk0 : 11;
-    u32 unk11 : 6;
-    u32 unk17 : 15;
-} Unk80019D20Flags;
 
 extern void *lbl_80146934[];
 extern s32 gRenderStateCount;
-extern void *lbl_8031AB5C;
-extern void *lbl_8031AB60;
-extern void *lbl_8031AB64;
-extern void *lbl_8031AB68;
-extern void *lbl_8031AB6C;
-extern void *lbl_8031AB70;
-extern void *lbl_8031AB74;
-extern void *lbl_8031AB7C;
-extern void *lbl_8031AB80;
-extern void *lbl_8031AB84;
-extern void *lbl_8031AB88;
-void *RenderState_Init(void *);
+extern RenderState *gLitRenderState;
+extern RenderState *lbl_8031AB60;
+extern RenderState *lbl_8031AB64;
+extern RenderState *lbl_8031AB68;
+extern RenderState *lbl_8031AB6C;
+extern RenderState *gUnlitRenderState;
+extern RenderState *gBlendedRenderState;
+extern RenderState *gAlphaTestedRenderState;
+extern RenderState *gAdditiveRenderState;
+extern RenderState *gOverlayRenderState;
+extern RenderState *gAdditiveOverlayRenderState;
+RenderState *RenderState_Init(RenderState *);
 
 
 #pragma opt_common_subs off
@@ -87,9 +98,9 @@ void *RenderState_Init(void *);
 #pragma opt_propagation off
 #pragma function_align 4
 extern "C" int fn_80019660(int arg0, int arg1);
-extern "C" void *RenderState_Destroy(void *arg0, s32 arg1);
-extern "C" void RenderState_Begin(void *arg0);
-extern "C" void RenderState_End(void *arg0);
+extern "C" void *RenderState_Destroy(RenderState *arg0, s32 arg1);
+extern "C" void RenderState_Begin(RenderState *self);
+extern "C" void RenderState_End(RenderState *self);
 extern "C" void fn_8001A720(void);
 extern "C" void fn_8001A724(void);
 extern "C" s32 fn_8001A728(void);
@@ -110,9 +121,9 @@ int fn_80019660(int arg0, int arg1) {
 
 #pragma cplusplus on
 extern "C" void RenderState_Use(void **arg0) {
-    lbl_8031AB58 += 1;
+    gRenderStateUseCount += 1;
     if (gCurrentRenderState == arg0) {
-        lbl_8031AB54 += 1;
+        gRenderStateReuseCount += 1;
         return;
     }
     if ((s32)gCurrentRenderState != 0) {
@@ -124,432 +135,417 @@ extern "C" void RenderState_Use(void **arg0) {
     }
 }
 #pragma cplusplus reset
-void *RenderState_GetLit(void) {
-    extern void *lbl_8031AB5C;
-    u8 temp_r4;
-    void *var_r3;
+RenderState *RenderState_GetLit(void) {
+    extern RenderState *gLitRenderState;
+    RenderState *state;
 
-    if ((s32)lbl_8031AB5C == 0) {
-        var_r3 = Memory_New(0x58);
-        if ((s32)var_r3 != 0) {
-            var_r3 = RenderState_Init(var_r3);
+    if (gLitRenderState == NULL) {
+        state = Memory_New(0x58);
+        if (state != NULL) {
+            state = RenderState_Init(state);
         }
-        if ((s32)var_r3 != 0) {
-            M2C_FIELD(var_r3, s8 *, 4) = 1;
-            M2C_FIELD(var_r3, s32 *, 8) += 1;
+        if (state != NULL) {
+            state->counted = 1;
+            state->refCount += 1;
         }
-        lbl_8031AB5C = var_r3;
-        if ((s32)var_r3 == 0) {
+        gLitRenderState = state;
+        if (state == NULL) {
             return NULL;
         }
-        temp_r4 = M2C_FIELD(var_r3, u8 *, 0x10);
-        if (!((temp_r4 >> 7U) & 1)) {
-            M2C_FIELD(var_r3, u8 *, 0x10) = temp_r4 | 2;
+        if (!state->locked) {
+            state->lighting = 1;
         }
-        M2C_FIELD(lbl_8031AB5C, u8 *, 0x10) |= 0x80;
+        gLitRenderState->locked = 1;
     } else {
-        M2C_FIELD(lbl_8031AB5C, s32 *, 8) += 1;
+        gLitRenderState->refCount += 1;
     }
-    return lbl_8031AB5C;
+    return gLitRenderState;
 }
 
-void *RenderState_GetUnlit(void) {
-    extern void *lbl_8031AB70;
-    u8 temp_r4;
-    void *var_r3;
+RenderState *RenderState_GetUnlit(void) {
+    extern RenderState *gUnlitRenderState;
+    RenderState *state;
 
-    if ((s32)lbl_8031AB70 == 0) {
-        var_r3 = Memory_New(0x58);
-        if ((s32)var_r3 != 0) {
-            var_r3 = RenderState_Init(var_r3);
+    if (gUnlitRenderState == NULL) {
+        state = Memory_New(0x58);
+        if (state != NULL) {
+            state = RenderState_Init(state);
         }
-        if ((s32)var_r3 != 0) {
-            M2C_FIELD(var_r3, s8 *, 4) = 1;
-            M2C_FIELD(var_r3, s32 *, 8) += 1;
+        if (state != NULL) {
+            state->counted = 1;
+            state->refCount += 1;
         }
-        lbl_8031AB70 = var_r3;
-        if ((s32)var_r3 == 0) {
+        gUnlitRenderState = state;
+        if (state == NULL) {
             return NULL;
         }
-        temp_r4 = M2C_FIELD(var_r3, u8 *, 0x10);
-        if (!((temp_r4 >> 7U) & 1)) {
-            M2C_FIELD(var_r3, u8 *, 0x10) = temp_r4 & ~2;
+        if (!state->locked) {
+            state->lighting = 0;
         }
-        M2C_FIELD(lbl_8031AB70, u8 *, 0x10) |= 0x80;
+        gUnlitRenderState->locked = 1;
     } else {
-        M2C_FIELD(lbl_8031AB70, s32 *, 8) += 1;
+        gUnlitRenderState->refCount += 1;
     }
-    return lbl_8031AB70;
+    return gUnlitRenderState;
 }
 
-void *RenderState_GetBlended(void) {
-    extern void *lbl_8031AB74;
-    u8 temp_r4;
-    void *var_r3;
+RenderState *RenderState_GetBlended(void) {
+    extern RenderState *gBlendedRenderState;
+    RenderState *state;
 
-    if ((s32)lbl_8031AB74 == 0) {
-        var_r3 = Memory_New(0x58);
-        if ((s32)var_r3 != 0) {
-            var_r3 = RenderState_Init(var_r3);
+    if (gBlendedRenderState == NULL) {
+        state = Memory_New(0x58);
+        if (state != NULL) {
+            state = RenderState_Init(state);
         }
-        if ((s32)var_r3 != 0) {
-            M2C_FIELD(var_r3, s8 *, 4) = 1;
-            M2C_FIELD(var_r3, s32 *, 8) += 1;
+        if (state != NULL) {
+            state->counted = 1;
+            state->refCount += 1;
         }
-        lbl_8031AB74 = var_r3;
-        if ((s32)var_r3 == 0) {
+        gBlendedRenderState = state;
+        if (state == NULL) {
             return NULL;
         }
-        temp_r4 = M2C_FIELD(var_r3, u8 *, 0x10);
-        if (!((temp_r4 >> 7U) & 1)) {
-            M2C_FIELD(var_r3, u8 *, 0x10) = temp_r4 & ~2;
+        if (!state->locked) {
+            state->lighting = 0;
         }
-        if (!M2C_FIELD(lbl_8031AB74, Unk80019E60Flags *, 0x10).unk0) {
-            M2C_FIELD(lbl_8031AB74, u8 *, 0x10) &= ~0x10;
+        if (!gBlendedRenderState->locked) {
+            gBlendedRenderState->writesDepth = 0;
         }
-        if (!M2C_FIELD(lbl_8031AB74, Unk80019E60Flags *, 0x10).unk0) {
-            M2C_FIELD(lbl_8031AB74, u8 *, 0x10) |= 8;
+        if (!gBlendedRenderState->locked) {
+            gBlendedRenderState->blends = 1;
         }
-        M2C_FIELD(lbl_8031AB74, u8 *, 0x10) |= 0x80;
+        gBlendedRenderState->locked = 1;
     } else {
-        M2C_FIELD(lbl_8031AB74, s32 *, 8) += 1;
+        gBlendedRenderState->refCount += 1;
     }
-    return lbl_8031AB74;
+    return gBlendedRenderState;
 }
 
-void *RenderState_GetBlendedDepthWrite(void) {
-    extern void *lbl_8031AB78;
-    u8 temp_r4;
-    void *var_r3;
+RenderState *RenderState_GetBlendedDepthWrite(void) {
+    extern RenderState *gBlendedDepthWriteRenderState;
+    RenderState *state;
 
-    if ((s32)lbl_8031AB78 == 0) {
-        var_r3 = Memory_New(0x58);
-        if ((s32)var_r3 != 0) {
-            var_r3 = RenderState_Init(var_r3);
+    if (gBlendedDepthWriteRenderState == NULL) {
+        state = Memory_New(0x58);
+        if (state != NULL) {
+            state = RenderState_Init(state);
         }
-        if ((s32)var_r3 != 0) {
-            M2C_FIELD(var_r3, s8 *, 4) = 1;
-            M2C_FIELD(var_r3, s32 *, 8) += 1;
+        if (state != NULL) {
+            state->counted = 1;
+            state->refCount += 1;
         }
-        lbl_8031AB78 = var_r3;
-        if ((s32)var_r3 == 0) {
+        gBlendedDepthWriteRenderState = state;
+        if (state == NULL) {
             return NULL;
         }
-        temp_r4 = M2C_FIELD(var_r3, u8 *, 0x10);
-        if (!((temp_r4 >> 7U) & 1)) {
-            M2C_FIELD(var_r3, u8 *, 0x10) = temp_r4 & ~2;
+        if (!state->locked) {
+            state->lighting = 0;
         }
-        if (!M2C_FIELD(lbl_8031AB78, Unk80019E60Flags *, 0x10).unk0) {
-            M2C_FIELD(lbl_8031AB78, u8 *, 0x10) |= 8;
+        if (!gBlendedDepthWriteRenderState->locked) {
+            gBlendedDepthWriteRenderState->blends = 1;
         }
-        if (!M2C_FIELD(lbl_8031AB78, Unk80019E60Flags *, 0x10).unk0) {
-            M2C_FIELD(lbl_8031AB78, u8 *, 0x10) |= 0x10;
+        if (!gBlendedDepthWriteRenderState->locked) {
+            gBlendedDepthWriteRenderState->writesDepth = 1;
         }
-        if (!M2C_FIELD(lbl_8031AB78, Unk80019E60Flags *, 0x10).unk0) {
-            M2C_FIELD(lbl_8031AB78, u8 *, 0x10) |= 0x20;
+        if (!gBlendedDepthWriteRenderState->locked) {
+            gBlendedDepthWriteRenderState->testsDepth = 1;
         }
-        M2C_FIELD(lbl_8031AB78, u8 *, 0x10) |= 0x80;
+        gBlendedDepthWriteRenderState->locked = 1;
     } else {
-        M2C_FIELD(lbl_8031AB78, s32 *, 8) += 1;
+        gBlendedDepthWriteRenderState->refCount += 1;
     }
-    return lbl_8031AB78;
+    return gBlendedDepthWriteRenderState;
 }
 
-void *RenderState_GetAlphaTested(void) {
-    extern void *lbl_8031AB7C;
-    u8 temp_r4;
-    void *var_r3;
+RenderState *RenderState_GetAlphaTested(void) {
+    extern RenderState *gAlphaTestedRenderState;
+    RenderState *state;
 
-    if ((s32)lbl_8031AB7C == 0) {
-        var_r3 = Memory_New(0x58);
-        if ((s32)var_r3 != 0) {
-            var_r3 = RenderState_Init(var_r3);
+    if (gAlphaTestedRenderState == NULL) {
+        state = Memory_New(0x58);
+        if (state != NULL) {
+            state = RenderState_Init(state);
         }
-        if ((s32)var_r3 != 0) {
-            M2C_FIELD(var_r3, s8 *, 4) = 1;
-            M2C_FIELD(var_r3, s32 *, 8) += 1;
+        if (state != NULL) {
+            state->counted = 1;
+            state->refCount += 1;
         }
-        lbl_8031AB7C = var_r3;
-        if ((s32)var_r3 == 0) {
+        gAlphaTestedRenderState = state;
+        if (state == NULL) {
             return NULL;
         }
-        temp_r4 = M2C_FIELD(var_r3, u8 *, 0x10);
-        if (!((temp_r4 >> 7U) & 1)) {
-            M2C_FIELD(var_r3, u8 *, 0x10) = temp_r4 & ~2;
+        if (!state->locked) {
+            state->lighting = 0;
         }
-        if (!M2C_FIELD(lbl_8031AB7C, Unk80019E60Flags *, 0x10).unk0) {
-            M2C_FIELD(lbl_8031AB7C, u8 *, 0x10) |= 4;
+        if (!gAlphaTestedRenderState->locked) {
+            gAlphaTestedRenderState->testsAlpha = 1;
         }
-        if (!((M2C_FIELD(lbl_8031AB7C, u8 *, 0x10) >> 7U) & 1)) {
-            M2C_FIELD(lbl_8031AB7C, f32 *, 0x18) = 0.5f;
+        if (!gAlphaTestedRenderState->locked) {
+            gAlphaTestedRenderState->alphaLimit = 0.5f;
         }
-        M2C_FIELD(lbl_8031AB7C, u8 *, 0x10) |= 0x80;
+        gAlphaTestedRenderState->locked = 1;
     } else {
-        M2C_FIELD(lbl_8031AB7C, s32 *, 8) += 1;
+        gAlphaTestedRenderState->refCount += 1;
     }
-    return lbl_8031AB7C;
+    return gAlphaTestedRenderState;
 }
 
-void *RenderState_GetAdditive(void) {
-    extern void *lbl_8031AB80;
-    u8 temp_r4;
-    void *var_r3;
+RenderState *RenderState_GetAdditive(void) {
+    extern RenderState *gAdditiveRenderState;
+    RenderState *state;
 
-    if ((s32)lbl_8031AB80 == 0) {
-        var_r3 = Memory_New(0x58);
-        if ((s32)var_r3 != 0) {
-            var_r3 = RenderState_Init(var_r3);
+    if (gAdditiveRenderState == NULL) {
+        state = Memory_New(0x58);
+        if (state != NULL) {
+            state = RenderState_Init(state);
         }
-        if ((s32)var_r3 != 0) {
-            M2C_FIELD(var_r3, s8 *, 4) = 1;
-            M2C_FIELD(var_r3, s32 *, 8) += 1;
+        if (state != NULL) {
+            state->counted = 1;
+            state->refCount += 1;
         }
-        lbl_8031AB80 = var_r3;
-        if ((s32)var_r3 == 0) {
+        gAdditiveRenderState = state;
+        if (state == NULL) {
             return NULL;
         }
-        temp_r4 = M2C_FIELD(var_r3, u8 *, 0x10);
-        if (!((temp_r4 >> 7U) & 1)) {
-            M2C_FIELD(var_r3, u8 *, 0x10) = temp_r4 & ~2;
+        if (!state->locked) {
+            state->lighting = 0;
         }
-        if (!M2C_FIELD(lbl_8031AB80, Unk80019E60Flags *, 0x10).unk0) {
-            M2C_FIELD(lbl_8031AB80, u8 *, 0x10) |= 8;
+        if (!gAdditiveRenderState->locked) {
+            gAdditiveRenderState->blends = 1;
         }
-        if (!M2C_FIELD(lbl_8031AB80, Unk80019E60Flags *, 0x10).unk0) {
-            M2C_FIELD(lbl_8031AB80, Unk80019D20Flags *, 0x10).unk11 = 1;
+        if (!gAdditiveRenderState->locked) {
+            gAdditiveRenderState->blendKind = 1;
         }
-        M2C_FIELD(lbl_8031AB80, u8 *, 0x10) |= 0x80;
+        gAdditiveRenderState->locked = 1;
     } else {
-        M2C_FIELD(lbl_8031AB80, s32 *, 8) += 1;
+        gAdditiveRenderState->refCount += 1;
     }
-    return lbl_8031AB80;
+    return gAdditiveRenderState;
 }
 
-void *RenderState_GetOverlay(void) {
-    extern void *lbl_8031AB84;
-    u8 temp_r4;
-    void *var_r3;
+RenderState *RenderState_GetOverlay(void) {
+    extern RenderState *gOverlayRenderState;
+    RenderState *state;
 
-    if ((s32)lbl_8031AB84 == 0) {
-        var_r3 = Memory_New(0x58);
-        if ((s32)var_r3 != 0) {
-            var_r3 = RenderState_Init(var_r3);
+    if (gOverlayRenderState == NULL) {
+        state = Memory_New(0x58);
+        if (state != NULL) {
+            state = RenderState_Init(state);
         }
-        if ((s32)var_r3 != 0) {
-            M2C_FIELD(var_r3, s8 *, 4) = 1;
-            M2C_FIELD(var_r3, s32 *, 8) += 1;
+        if (state != NULL) {
+            state->counted = 1;
+            state->refCount += 1;
         }
-        lbl_8031AB84 = var_r3;
-        if ((s32)var_r3 == 0) {
+        gOverlayRenderState = state;
+        if (state == NULL) {
             return NULL;
         }
-        temp_r4 = M2C_FIELD(var_r3, u8 *, 0x10);
-        if (!((temp_r4 >> 7U) & 1)) {
-            M2C_FIELD(var_r3, u8 *, 0x10) = temp_r4 & ~2;
+        if (!state->locked) {
+            state->lighting = 0;
         }
-        if (!M2C_FIELD(lbl_8031AB84, Unk80019E60Flags *, 0x10).unk0) {
-            M2C_FIELD(lbl_8031AB84, u8 *, 0x10) &= ~0x20;
+        if (!gOverlayRenderState->locked) {
+            gOverlayRenderState->testsDepth = 0;
         }
-        if (!M2C_FIELD(lbl_8031AB84, Unk80019E60Flags *, 0x10).unk0) {
-            M2C_FIELD(lbl_8031AB84, u8 *, 0x10) &= ~0x10;
+        if (!gOverlayRenderState->locked) {
+            gOverlayRenderState->writesDepth = 0;
         }
-        if (!M2C_FIELD(lbl_8031AB84, Unk80019E60Flags *, 0x10).unk0) {
-            M2C_FIELD(lbl_8031AB84, u8 *, 0x10) &= ~4;
+        if (!gOverlayRenderState->locked) {
+            gOverlayRenderState->testsAlpha = 0;
         }
-        if (!M2C_FIELD(lbl_8031AB84, Unk80019E60Flags *, 0x10).unk0) {
-            M2C_FIELD(lbl_8031AB84, s8 *, 0x11) &= ~0x80;
+        if (!gOverlayRenderState->locked) {
+            gOverlayRenderState->fog = 0;
         }
-        if (!M2C_FIELD(lbl_8031AB84, Unk80019E60Flags *, 0x10).unk0) {
-            M2C_FIELD(lbl_8031AB84, u8 *, 0x10) |= 8;
+        if (!gOverlayRenderState->locked) {
+            gOverlayRenderState->blends = 1;
         }
-        if (!M2C_FIELD(lbl_8031AB84, Unk80019E60Flags *, 0x10).unk0) {
-            M2C_FIELD(lbl_8031AB84, u32 *, 0x10) &= 0xFFE07FFF;
+        if (!gOverlayRenderState->locked) {
+            gOverlayRenderState->blendKind = 0;
         }
-        M2C_FIELD(lbl_8031AB84, u8 *, 0x10) |= 0x80;
+        gOverlayRenderState->locked = 1;
     } else {
-        M2C_FIELD(lbl_8031AB84, s32 *, 8) += 1;
+        gOverlayRenderState->refCount += 1;
     }
-    return lbl_8031AB84;
+    return gOverlayRenderState;
 }
 
-void *RenderState_GetAdditiveOverlay(void) {
-    extern void *lbl_8031AB88;
-    u8 temp_r4;
-    void *var_r3;
+RenderState *RenderState_GetAdditiveOverlay(void) {
+    extern RenderState *gAdditiveOverlayRenderState;
+    RenderState *state;
 
-    if ((s32)lbl_8031AB88 == 0) {
-        var_r3 = Memory_New(0x58);
-        if ((s32)var_r3 != 0) {
-            var_r3 = RenderState_Init(var_r3);
+    if (gAdditiveOverlayRenderState == NULL) {
+        state = Memory_New(0x58);
+        if (state != NULL) {
+            state = RenderState_Init(state);
         }
-        if ((s32)var_r3 != 0) {
-            M2C_FIELD(var_r3, s8 *, 4) = 1;
-            M2C_FIELD(var_r3, s32 *, 8) += 1;
+        if (state != NULL) {
+            state->counted = 1;
+            state->refCount += 1;
         }
-        lbl_8031AB88 = var_r3;
-        if ((s32)var_r3 == 0) {
+        gAdditiveOverlayRenderState = state;
+        if (state == NULL) {
             return NULL;
         }
-        temp_r4 = M2C_FIELD(var_r3, u8 *, 0x10);
-        if (!((temp_r4 >> 7U) & 1)) {
-            M2C_FIELD(var_r3, u8 *, 0x10) = temp_r4 & ~2;
+        if (!state->locked) {
+            state->lighting = 0;
         }
-        if (!M2C_FIELD(lbl_8031AB88, Unk80019E60Flags *, 0x10).unk0) {
-            M2C_FIELD(lbl_8031AB88, u8 *, 0x10) &= ~0x20;
+        if (!gAdditiveOverlayRenderState->locked) {
+            gAdditiveOverlayRenderState->testsDepth = 0;
         }
-        if (!M2C_FIELD(lbl_8031AB88, Unk80019E60Flags *, 0x10).unk0) {
-            M2C_FIELD(lbl_8031AB88, u8 *, 0x10) &= ~0x10;
+        if (!gAdditiveOverlayRenderState->locked) {
+            gAdditiveOverlayRenderState->writesDepth = 0;
         }
-        if (!M2C_FIELD(lbl_8031AB88, Unk80019E60Flags *, 0x10).unk0) {
-            M2C_FIELD(lbl_8031AB88, u8 *, 0x10) &= ~4;
+        if (!gAdditiveOverlayRenderState->locked) {
+            gAdditiveOverlayRenderState->testsAlpha = 0;
         }
-        if (!M2C_FIELD(lbl_8031AB88, Unk80019E60Flags *, 0x10).unk0) {
-            M2C_FIELD(lbl_8031AB88, s8 *, 0x11) &= ~0x80;
+        if (!gAdditiveOverlayRenderState->locked) {
+            gAdditiveOverlayRenderState->fog = 0;
         }
-        if (!M2C_FIELD(lbl_8031AB88, Unk80019E60Flags *, 0x10).unk0) {
-            M2C_FIELD(lbl_8031AB88, u8 *, 0x10) |= 8;
+        if (!gAdditiveOverlayRenderState->locked) {
+            gAdditiveOverlayRenderState->blends = 1;
         }
-        if (!M2C_FIELD(lbl_8031AB88, Unk80019E60Flags *, 0x10).unk0) {
-            M2C_FIELD(lbl_8031AB88, Unk80019D20Flags *, 0x10).unk11 = 1;
+        if (!gAdditiveOverlayRenderState->locked) {
+            gAdditiveOverlayRenderState->blendKind = 1;
         }
-        M2C_FIELD(lbl_8031AB88, u8 *, 0x10) |= 0x80;
+        gAdditiveOverlayRenderState->locked = 1;
     } else {
-        M2C_FIELD(lbl_8031AB88, s32 *, 8) += 1;
+        gAdditiveOverlayRenderState->refCount += 1;
     }
-    return lbl_8031AB88;
+    return gAdditiveOverlayRenderState;
 }
 
-void *RenderState_Create(void) {
-    void *var_r3;
+RenderState *RenderState_Create(void) {
+    RenderState *state;
 
-    var_r3 = Memory_New(0x58);
-    if ((s32)var_r3 != 0) {
-        var_r3 = RenderState_Init(var_r3);
+    state = Memory_New(0x58);
+    if (state != NULL) {
+        state = RenderState_Init(state);
     }
-    if ((s32)var_r3 != 0) {
-        M2C_FIELD(var_r3, s8 *, 4) = 1;
-        M2C_FIELD(var_r3, s32 *, 8) += 1;
+    if (state != NULL) {
+        state->counted = 1;
+        state->refCount += 1;
     }
-    return var_r3;
+    return state;
 }
 
-void RenderState_SetColorWrite(void *arg0, s32 arg1) {
-    if (!M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk0) {
-        M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk1 = arg1;
-    }
-}
-
-void RenderState_SetDepthTest(void *arg0, s32 arg1) {
-    if (!M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk0) {
-        M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk2 = arg1;
+void RenderState_SetColorWrite(RenderState *arg0, s32 arg1) {
+    if (!arg0->locked) {
+        arg0->writesColor = arg1;
     }
 }
 
-void RenderState_SetDepthCompare(void *arg0, s32 arg1) {
-    if (!M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk0) {
-        M2C_FIELD(arg0, Unk80019EDCFlags *, 0x10).unk17 = arg1;
+void RenderState_SetDepthTest(RenderState *arg0, s32 arg1) {
+    if (!arg0->locked) {
+        arg0->testsDepth = arg1;
     }
 }
 
-s32 RenderState_GetDepthCompare(void *arg0) {
-    return (s32) ((M2C_FIELD(arg0, s32 *, 0x10) << 0x11) & 0xFF800000) >> 0x18;
-}
-
-void RenderState_SetDepthWrite(void *arg0, s32 arg1) {
-    if (!M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk0) {
-        M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk3 = arg1;
+void RenderState_SetDepthCompare(RenderState *arg0, s32 arg1) {
+    if (!arg0->locked) {
+        arg0->depthKind = arg1;
     }
 }
 
-void RenderState_SetBlend(void *arg0, s32 arg1) {
-    if (!M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk0) {
-        M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk4 = arg1;
+s32 RenderState_GetDepthCompare(RenderState *arg0) {
+    return arg0->depthKind;
+}
+
+void RenderState_SetDepthWrite(RenderState *arg0, s32 arg1) {
+    if (!arg0->locked) {
+        arg0->writesDepth = arg1;
     }
 }
 
-void RenderState_SetBlendMode(void *arg0, s32 arg1) {
-    if (!M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk0) {
-        M2C_FIELD(arg0, Unk80019D20Flags *, 0x10).unk11 = arg1;
+void RenderState_SetBlend(RenderState *arg0, s32 arg1) {
+    if (!arg0->locked) {
+        arg0->blends = arg1;
     }
 }
 
-void RenderState_SetAlphaTest(void *arg0, s32 arg1) {
-    if (!M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk0) {
-        M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk5 = arg1;
+void RenderState_SetBlendMode(RenderState *arg0, s32 arg1) {
+    if (!arg0->locked) {
+        arg0->blendKind = arg1;
     }
 }
 
-void RenderState_SetAlphaCompare(void *arg0, s32 arg1) {
-    if (!M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk0) {
-        M2C_FIELD(arg0, Unk80019F6CFlags *, 0x14).unk0 = arg1;
+void RenderState_SetAlphaTest(RenderState *arg0, s32 arg1) {
+    if (!arg0->locked) {
+        arg0->testsAlpha = arg1;
     }
 }
 
-void RenderState_SetAlphaReference(void *arg0, f32 farg0) {
-    if (!(((u8) ((RenderState *)arg0)->unk10 >> 7U) & 1)) {
-        ((RenderState *)arg0)->unk18 = farg0;
+void RenderState_SetAlphaCompare(RenderState *arg0, s32 arg1) {
+    if (!arg0->locked) {
+        arg0->alphaKind = arg1;
     }
 }
 
-void RenderState_SetLighting(void *arg0, s32 arg1) {
-    if (!M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk0) {
-        M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk6 = arg1;
+void RenderState_SetAlphaReference(RenderState *arg0, f32 farg0) {
+    if (!arg0->locked) {
+        arg0->alphaLimit = farg0;
     }
 }
 
-void RenderState_SetFog(void *arg0, s32 arg1) {
-    if (!M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk0) {
-        M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk8 = arg1;
+void RenderState_SetLighting(RenderState *arg0, s32 arg1) {
+    if (!arg0->locked) {
+        arg0->lighting = arg1;
     }
 }
 
-void RenderState_SetCulling(void *arg0, s32 arg1) {
-    if (!M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk0) {
-        M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk7 = arg1;
+void RenderState_SetFog(RenderState *arg0, s32 arg1) {
+    if (!arg0->locked) {
+        arg0->fog = arg1;
     }
 }
 
-void fn_80019FE8(void *arg0, s32 arg1) {
-    if (!M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk0) {
-        M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk9 = arg1;
+void RenderState_SetCulling(RenderState *arg0, s32 arg1) {
+    if (!arg0->locked) {
+        arg0->oneSided = arg1;
     }
 }
 
-void fn_8001A004(void *arg0, s32 arg1) {
-    if (!M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk0) {
-        M2C_FIELD(arg0, Unk8001A004Flags *, 0x11).unk2 = arg1;
+void fn_80019FE8(RenderState *arg0, s32 arg1) {
+    if (!arg0->locked) {
+        arg0->unkBit9 = arg1;
     }
 }
 
-void *RenderState_Init(void *arg0) {
-    ((RenderState *)arg0)->unk4 = 0;
-    ((RenderState *)arg0)->unk8 = 0;
-    M2C_FIELD(arg0, char **, 0xC) = lbl_8031A080;
-    ((RenderState *)arg0)->vtable = ((u8 *)lbl_80146934);
+void fn_8001A004(RenderState *arg0, s32 arg1) {
+    if (!arg0->locked) {
+        arg0->unkBit10 = arg1;
+    }
+}
+
+RenderState *RenderState_Init(RenderState *arg0) {
+    arg0->counted = 0;
+    arg0->refCount = 0;
+    arg0->name = lbl_8031A080;
+    arg0->vtbl = lbl_80146934;
     gRenderStateCount++;
-    M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk0 = 0;
-    M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk1 = 1;
-    M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk2 = 1;
-    M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk3 = 1;
-    M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk4 = 0;
-    M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk5 = 0;
-    M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk6 = 0;
-    M2C_FIELD(arg0, Unk80019E60Flags *, 0x10).unk7 = 0;
-    M2C_FIELD(arg0, Unk8001A004Flags *, 0x11).unk0 = 0;
-    M2C_FIELD(arg0, Unk8001A004Flags *, 0x11).unk2 = 1;
-    M2C_FIELD(arg0, Unk80019EDCFlags *, 0x10).unk17 = 2;
-    M2C_FIELD(arg0, Unk80019F6CFlags *, 0x14).unk0 = 4;
-    ((RenderState *)arg0)->unk18 = 0.0f;
-    M2C_FIELD(arg0, Unk80019D20Flags *, 0x10).unk11 = 0;
+    arg0->locked = 0;
+    arg0->writesColor = 1;
+    arg0->testsDepth = 1;
+    arg0->writesDepth = 1;
+    arg0->blends = 0;
+    arg0->testsAlpha = 0;
+    arg0->lighting = 0;
+    arg0->oneSided = 0;
+    arg0->fog = 0;
+    arg0->unkBit9 = 0;
+    arg0->unkBit10 = 1;
+    arg0->depthKind = 2;
+    arg0->alphaKind = 4;
+    arg0->alphaLimit = 0.0f;
+    arg0->blendKind = 0;
     return arg0;
 }
 
 #pragma cplusplus on
-extern "C" void *RenderState_Destroy(void *arg0, s32 arg1) {
+extern "C" void *RenderState_Destroy(RenderState *arg0, s32 arg1) {
     if ((s32)arg0 != 0) {
-        ((RenderState *)arg0)->vtable = ((u8 *)lbl_80146934);
-        if (lbl_8031AB5C == arg0) {
-            lbl_8031AB5C = 0;
+        arg0->vtbl = lbl_80146934;
+        if (gLitRenderState == arg0) {
+            gLitRenderState = 0;
         } else if (lbl_8031AB60 == arg0) {
             lbl_8031AB60 = 0;
         } else if (lbl_8031AB64 == arg0) {
@@ -558,20 +554,20 @@ extern "C" void *RenderState_Destroy(void *arg0, s32 arg1) {
             lbl_8031AB68 = 0;
         } else if (lbl_8031AB6C == arg0) {
             lbl_8031AB6C = 0;
-        } else if (lbl_8031AB70 == arg0) {
-            lbl_8031AB70 = 0;
-        } else if (lbl_8031AB74 == arg0) {
-            lbl_8031AB74 = 0;
-        } else if (lbl_8031AB78 == arg0) {
-            lbl_8031AB78 = 0;
-        } else if (lbl_8031AB7C == arg0) {
-            lbl_8031AB7C = 0;
-        } else if (lbl_8031AB80 == arg0) {
-            lbl_8031AB80 = 0;
-        } else if (lbl_8031AB84 == arg0) {
-            lbl_8031AB84 = 0;
-        } else if (lbl_8031AB88 == arg0) {
-            lbl_8031AB88 = 0;
+        } else if (gUnlitRenderState == arg0) {
+            gUnlitRenderState = 0;
+        } else if (gBlendedRenderState == arg0) {
+            gBlendedRenderState = 0;
+        } else if (gBlendedDepthWriteRenderState == arg0) {
+            gBlendedDepthWriteRenderState = 0;
+        } else if (gAlphaTestedRenderState == arg0) {
+            gAlphaTestedRenderState = 0;
+        } else if (gAdditiveRenderState == arg0) {
+            gAdditiveRenderState = 0;
+        } else if (gOverlayRenderState == arg0) {
+            gOverlayRenderState = 0;
+        } else if (gAdditiveOverlayRenderState == arg0) {
+            gAdditiveOverlayRenderState = 0;
         }
         if ((void *)gCurrentRenderState == arg0) {
             ((Unk800196A0 *)gCurrentRenderState)->vf18();
@@ -589,40 +585,7 @@ extern "C" void *RenderState_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" {
 }
-/* how a surface is drawn, and the renderer state it replaced */
-struct Material_8001A24C {
-    u8 pad0[0x10];
-    u8 unkBit7 : 1;
-    u8 writesColor : 1;
-    u8 testsDepth : 1;
-    u8 writesDepth : 1;
-    u8 blends : 1;
-    u8 testsAlpha : 1;
-    u8 lighting : 1;
-    u8 oneSided : 1;
-    u8 fog : 1;
-    u8 unkBits9 : 2;
-    s32 blendKind : 6;
-    s32 depthKind : 8;
-    s32 unkBits25 : 7;
-    s32 alphaKind : 8;
-    s32 unk14 : 24;
-    f32 alphaLimit;
-    bool savedZBeforeTexture;
-    s32 savedBlendMode, savedSourceFactor, savedDestinationFactor, savedLogicOperation;
-    bool savedColorWrite, savedAlphaWrite;
-    u8 savedDepthTest;
-    s32 savedDepthCompare;
-    u8 savedDepthWrite;
-    s32 savedCullMode;
-    s32 savedAlphaCompare0;
-    u8 savedAlphaReference0;
-    s32 savedAlphaOperation, savedAlphaCompare1;
-    u8 savedAlphaReference1, savedTextured, savedVertexColor, savedLighting, savedFog;
-};
-
-extern "C" void RenderState_Begin(void *arg0) {
-    Material_8001A24C *self = (Material_8001A24C *)arg0;
+extern "C" void RenderState_Begin(RenderState *self) {
     s32 writesDepth = self->writesDepth;
     self->savedZBeforeTexture = Gfx_GetZCompLoc(gGraphics);
     self->savedBlendMode = Gfx_GetBlendType(gGraphics);
@@ -711,18 +674,18 @@ extern "C" void RenderState_Begin(void *arg0) {
 #pragma cplusplus reset
 #pragma pop
 
-void RenderState_End(void *arg0) {
-    Gfx_SetZCompLoc(gGraphics, M2C_FIELD(arg0, u8 *, 0x1C));
-    Gfx_SetBlendMode(gGraphics, M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(arg0, s32 *, 0x28), M2C_FIELD(arg0, s32 *, 0x2C));
-    Gfx_SetColorUpdate(gGraphics, M2C_FIELD(arg0, u8 *, 0x30));
-    Gfx_SetAlphaUpdate(gGraphics, M2C_FIELD(arg0, u8 *, 0x31));
-    Gfx_SetZMode(gGraphics, M2C_FIELD(arg0, u8 *, 0x32), M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, u8 *, 0x38));
-    Gfx_SetCullMode(gGraphics, M2C_FIELD(arg0, s32 *, 0x3C));
-    Gfx_SetAlphaCompare(gGraphics, M2C_FIELD(arg0, s32 *, 0x40), M2C_FIELD(arg0, u8 *, 0x44), M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(arg0, u8 *, 0x50));
-    Gfx_SetTextured(gGraphics, (u8)M2C_FIELD(arg0, u8 *, 0x51));
-    Gfx_SetVertexColor(gGraphics, (u8)M2C_FIELD(arg0, u8 *, 0x52));
-    Gfx_SetLighting(gGraphics, (u8)M2C_FIELD(arg0, u8 *, 0x53));
-    Gfx_SetFogEnable(gGraphics, (u8)M2C_FIELD(arg0, u8 *, 0x54));
+void RenderState_End(RenderState *self) {
+    Gfx_SetZCompLoc(gGraphics, self->savedZBeforeTexture);
+    Gfx_SetBlendMode(gGraphics, self->savedBlendMode, self->savedSourceFactor, self->savedDestinationFactor, self->savedLogicOperation);
+    Gfx_SetColorUpdate(gGraphics, self->savedColorWrite);
+    Gfx_SetAlphaUpdate(gGraphics, self->savedAlphaWrite);
+    Gfx_SetZMode(gGraphics, self->savedDepthTest, self->savedDepthCompare, self->savedDepthWrite);
+    Gfx_SetCullMode(gGraphics, self->savedCullMode);
+    Gfx_SetAlphaCompare(gGraphics, self->savedAlphaCompare0, self->savedAlphaReference0, self->savedAlphaOperation, self->savedAlphaCompare1, self->savedAlphaReference1);
+    Gfx_SetTextured(gGraphics, self->savedTextured);
+    Gfx_SetVertexColor(gGraphics, self->savedVertexColor);
+    Gfx_SetLighting(gGraphics, self->savedLighting);
+    Gfx_SetFogEnable(gGraphics, self->savedFog);
 }
 
 void fn_8001A720(void) {
@@ -739,20 +702,20 @@ void *lbl_80146920[5] = { 0, 0, (void *)fn_80019660, (void *)fn_8001A724, (void 
 void *lbl_80146934[7] = {
     0, 0, (void *)RefObject_Release, (void *)fn_8001A728, (void *)RenderState_Destroy, (void *)RenderState_Begin, (void *)RenderState_End
 };
-void * lbl_8031AB88;
-void * lbl_8031AB84;
-void * lbl_8031AB80;
-void * lbl_8031AB7C;
-void * lbl_8031AB78;
-void * lbl_8031AB74;
-void * lbl_8031AB70;
-void * lbl_8031AB6C;
-void * lbl_8031AB68;
-void * lbl_8031AB64;
-void * lbl_8031AB60;
-void * lbl_8031AB5C;
-s32 lbl_8031AB58;
-s32 lbl_8031AB54;
+RenderState *gAdditiveOverlayRenderState;
+RenderState *gOverlayRenderState;
+RenderState *gAdditiveRenderState;
+RenderState *gAlphaTestedRenderState;
+RenderState *gBlendedDepthWriteRenderState;
+RenderState *gBlendedRenderState;
+RenderState *gUnlitRenderState;
+RenderState *lbl_8031AB6C;
+RenderState *lbl_8031AB68;
+RenderState *lbl_8031AB64;
+RenderState *lbl_8031AB60;
+RenderState *gLitRenderState;
+s32 gRenderStateUseCount;
+s32 gRenderStateReuseCount;
 void ** gCurrentRenderState;
 s32 gRenderStateCount;
 u32 lbl_8031AB48;

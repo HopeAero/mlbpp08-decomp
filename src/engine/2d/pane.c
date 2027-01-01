@@ -1,6 +1,7 @@
 #pragma ipa file
 /* Functions from 0x8001A740 to 0x8001C1B4, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/types.h"
 #include "engine/memory.h"
 #include "engine/file/depth_clear.h"
 #include "engine/math/mtx.h"
@@ -50,30 +51,6 @@ public:
 };
 #pragma cplusplus reset
 
-typedef struct Unk8001A740 {
-    u8 unk0[0x50];
-    f32 rotX;
-    u8 unk54[0x54];
-    u8 flags;
-} Unk8001A740;
-
-typedef struct { f32 x, y, z, w; } Vec4_8001A778;
-
-typedef struct Unk8001AC50 {
-    u8 pad[0xA8];
-    u8 isRoot : 1;
-    u8 changed : 1;
-    u8 unkA8_2 : 2;
-    u8 rectTransformed : 1;
-    u8 unkA8_5 : 3;
-} Unk8001AC50;
-
-typedef struct Flags8001B1E0 {
-    u8 b7 : 1;
-    u8 b6 : 1;
-    u8 b5 : 1;
-    u8 rest : 5;
-} Flags8001B1E0;
 /* Width of the 2D layout in its own units (512), not in pixels. */
 s32 Layout_GetWidth(void) {
     return 0x200;
@@ -94,82 +71,82 @@ int Pane_TryCast(int arg0, void *arg1, int *arg2) {
     return Node_QueryType(arg0, arg1, arg2);
 }
 
-void Pane_SetPos(u8 *__restrict arg0, f32 *__restrict arg1) {
-    ((f32 *)(arg0 + 0x40))[0] = arg1[0];
-    ((f32 *)(arg0 + 0x40))[1] = arg1[1];
-    ((f32 *)(arg0 + 0x40))[2] = arg1[2];
-    ((f32 *)(arg0 + 0x40))[3] = arg1[3];
-    arg0[0xA8] |= 0x40;
+void Pane_SetPos(Pane *__restrict arg0, f32 *__restrict arg1) {
+    arg0->position.x = arg1[0];
+    arg0->position.y = arg1[1];
+    arg0->position.z = arg1[2];
+    arg0->position.w = arg1[3];
+    arg0->changed = 1;
 }
 
-void *Pane_GetPos(void *arg0) {
-    return (u8 *)arg0 + 0x40;
+void *Pane_GetPos(Pane *arg0) {
+    return &arg0->position;
 }
 
-void Pane_SetPosXY(void *arg0, f32 farg0, f32 farg1) {
-    M2C_FIELD(arg0, f32 *, 0x40) = farg0;
-    M2C_FIELD(arg0, f32 *, 0x44) = farg1;
-    M2C_FIELD(arg0, u8 *, 0xA8) |= 0x40;
+void Pane_SetPosXY(Pane *arg0, f32 farg0, f32 farg1) {
+    arg0->position.x = farg0;
+    arg0->position.y = farg1;
+    arg0->changed = 1;
 }
 
-void Pane_SetX(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x40) = farg0;
-    M2C_FIELD(arg0, u8 *, 0xA8) |= 0x40;
+void Pane_SetX(Pane *arg0, f32 farg0) {
+    arg0->position.x = farg0;
+    arg0->changed = 1;
 }
 
 extern void *Vec_AddSelf(void *, void *);
-void Pane_SetY(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x44) = farg0;
-    M2C_FIELD(arg0, u8 *, 0xA8) |= 0x40;
+void Pane_SetY(Pane *arg0, f32 farg0) {
+    arg0->position.y = farg0;
+    arg0->changed = 1;
 }
 
-void Pane_SetZ(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x48) = farg0;
-    M2C_FIELD(arg0, u8 *, 0xA8) |= 0x40;
+void Pane_SetZ(Pane *arg0, f32 farg0) {
+    arg0->position.z = farg0;
+    arg0->changed = 1;
 }
 
-f32 Pane_GetX(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x40);
+f32 Pane_GetX(Pane *arg0) {
+    return arg0->position.x;
 }
 
-f32 Pane_GetY(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x44);
+f32 Pane_GetY(Pane *arg0) {
+    return arg0->position.y;
 }
 
-f32 Pane_GetZ(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x48);
+f32 Pane_GetZ(Pane *arg0) {
+    return arg0->position.z;
 }
 
-void Pane_AddPos(void *arg0, void *arg1) {
-    Vec_AddSelf((u8 *)arg0 + 0x40, arg1);
-    M2C_FIELD(arg0, u8 *, 0xA8) |= 0x40;
+void Pane_AddPos(Pane *arg0, void *arg1) {
+    Vec_AddSelf(&arg0->position, arg1);
+    arg0->changed = 1;
 }
 
-void Pane_AddPosXY(void *arg0, f32 farg0, f32 farg1) {
-    M2C_FIELD(arg0, f32 *, 0x40) += farg0;
-    M2C_FIELD(arg0, f32 *, 0x44) += farg1;
-    M2C_FIELD(arg0, u8 *, 0xA8) |= 0x40;
+void Pane_AddPosXY(Pane *arg0, f32 farg0, f32 farg1) {
+    arg0->position.x += farg0;
+    arg0->position.y += farg1;
+    arg0->changed = 1;
 }
 
 extern void Mtx_GetTranslation3(void *, f32 *);
-void Pane_AddX(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, u8 *, 0xA8) |= 0x40;
-    M2C_FIELD(arg0, f32 *, 0x40) += farg0;
+void Pane_AddX(Pane *arg0, f32 farg0) {
+    arg0->changed = 1;
+    arg0->position.x += farg0;
 }
 
-void Pane_AddY(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, u8 *, 0xA8) |= 0x40;
-    M2C_FIELD(arg0, f32 *, 0x44) += farg0;
+void Pane_AddY(Pane *arg0, f32 farg0) {
+    arg0->changed = 1;
+    arg0->position.y += farg0;
 }
 
 #pragma cplusplus on
-extern "C" void Pane_GetWorldPos(f32 *out, void *arg0) {
+extern "C" void Pane_GetWorldPos(f32 *out, Pane *arg0) {
     f32 v[4] __attribute__((aligned(16)));
-    if (!((M2C_FIELD(arg0, u8 *, 0xA8) >> 4) & 1)) {
+    if (!arg0->updating) {
         ((Obj8001A8B8 *)arg0)->vf18();
     }
-    Mtx_GetTranslation3((u8 *)arg0 + 0xAC, v);
-    v[2] = M2C_FIELD(arg0, f32 *, 0xA4);
+    Mtx_GetTranslation3(arg0->matrix, v);
+    v[2] = arg0->depth;
     out[0] = v[0];
     out[1] = v[1];
     out[2] = v[2];
@@ -178,13 +155,13 @@ extern "C" void Pane_GetWorldPos(f32 *out, void *arg0) {
 
 #pragma cplusplus on
 struct V4_8001A950 { f32 x,y,z,w; };
-extern "C" f32 Pane_GetWorldX(void *arg0) {
+extern "C" f32 Pane_GetWorldX(Pane *arg0) {
     V4_8001A950 out __attribute__((aligned(16))); V4_8001A950 v __attribute__((aligned(16)));
-    if (!((M2C_FIELD(arg0, u8 *, 0xA8) >> 4) & 1)) {
+    if (!arg0->updating) {
         ((Obj8001A8B8 *)arg0)->vf18();
     }
-    Mtx_GetTranslation3((u8 *)arg0 + 0xAC, (f32 *)&v);
-    v.z = M2C_FIELD(arg0, f32 *, 0xA4);
+    Mtx_GetTranslation3(arg0->matrix, (f32 *)&v);
+    v.z = arg0->depth;
     out.x = v.x; out.y = v.y; out.z = v.z; out.w = v.w; return out.x;
 }
 #pragma cplusplus reset
@@ -192,13 +169,13 @@ extern "C" f32 Pane_GetWorldX(void *arg0) {
 #pragma cplusplus on
 #pragma cplusplus on
 struct V4_8001A9D4 { f32 x,y,z,w; };
-extern "C" f32 Pane_GetWorldY(void *arg0) {
+extern "C" f32 Pane_GetWorldY(Pane *arg0) {
     V4_8001A9D4 out __attribute__((aligned(16))); V4_8001A9D4 v __attribute__((aligned(16)));
-    if (!((M2C_FIELD(arg0, u8 *, 0xA8) >> 4) & 1)) {
+    if (!arg0->updating) {
         ((Obj8001A8B8 *)arg0)->vf18();
     }
-    Mtx_GetTranslation3((u8 *)arg0 + 0xAC, (f32 *)&v);
-    v.z = M2C_FIELD(arg0, f32 *, 0xA4);
+    Mtx_GetTranslation3(arg0->matrix, (f32 *)&v);
+    v.z = arg0->depth;
     out.x = v.x; out.y = v.y; out.z = v.z; out.w = v.w; return out.y;
 }
 #pragma cplusplus reset
@@ -206,109 +183,90 @@ extern "C" f32 Pane_GetWorldY(void *arg0) {
 
 #pragma cplusplus reset
 
-void Pane_SetRotX(Unk8001A740 *arg0, f32 farg0) {
-    f32 result;
-    u8 flags;
-    arg0->rotX = farg0;
-    result = Angle_Wrap(arg0->rotX);
-    flags = arg0->flags;
-    arg0->rotX = result;
-    arg0->flags = flags | 0x40;
+void Pane_SetRotX(Pane *arg0, f32 farg0) {
+    arg0->rotation.x = farg0;
+    arg0->rotation.x = Angle_Wrap(arg0->rotation.x);
+    arg0->changed = 1;
 }
 
-void Pane_SetRotZ(void *arg0, f32 farg0) {
-    f32 result;
-    u8 flags;
-    M2C_FIELD(arg0, f32 *, 0x58) = farg0;
-    result = Angle_Wrap(M2C_FIELD(arg0, f32 *, 0x58));
-    flags = M2C_FIELD(arg0, u8 *, 0xA8);
-    M2C_FIELD(arg0, f32 *, 0x58) = result;
-    M2C_FIELD(arg0, u8 *, 0xA8) = flags | 0x40;
+void Pane_SetRotZ(Pane *arg0, f32 farg0) {
+    arg0->rotation.z = farg0;
+    arg0->rotation.z = Angle_Wrap(arg0->rotation.z);
+    arg0->changed = 1;
 }
 
-void Pane_AddRotX(Unk8001A740 *arg0, f32 farg0) {
-    f32 result;
-    u8 flags;
-    result = arg0->rotX + farg0;
-    arg0->rotX = result;
-    result = Angle_Wrap(result);
-    flags = arg0->flags;
-    arg0->rotX = result;
-    arg0->flags = flags | 0x40;
+void Pane_AddRotX(Pane *arg0, f32 farg0) {
+    arg0->rotation.x = arg0->rotation.x + farg0;
+    arg0->rotation.x = Angle_Wrap(arg0->rotation.x);
+    arg0->changed = 1;
 }
 
-void Pane_AddRotZ(void *arg0, f32 farg0) {
-    u8 flags;
-    farg0 = M2C_FIELD(arg0, f32 *, 0x58) + farg0;
-    M2C_FIELD(arg0, f32 *, 0x58) = farg0;
-    farg0 = Angle_Wrap(farg0);
-    flags = M2C_FIELD(arg0, u8 *, 0xA8);
-    M2C_FIELD(arg0, f32 *, 0x58) = farg0;
-    M2C_FIELD(arg0, u8 *, 0xA8) = flags | 0x40;
+void Pane_AddRotZ(Pane *arg0, f32 farg0) {
+    arg0->rotation.z = arg0->rotation.z + farg0;
+    arg0->rotation.z = Angle_Wrap(arg0->rotation.z);
+    arg0->changed = 1;
 }
 
-void Pane_SetScale(void *__restrict arg0, void *__restrict arg1) {
-    M2C_FIELD(arg0, f32 *, 0x60) = M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 0x64) = M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x68) = M2C_FIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0x6C) = M2C_FIELD(arg1, f32 *, 0xC);
-    M2C_FIELD(arg0, u8 *, 0xA8) |= 0x40;
+void Pane_SetScale(Pane *__restrict arg0, void *__restrict arg1) {
+    arg0->scale.x = ((PaneVec *)arg1)->x;
+    arg0->scale.y = ((PaneVec *)arg1)->y;
+    arg0->scale.z = ((PaneVec *)arg1)->z;
+    arg0->scale.w = ((PaneVec *)arg1)->w;
+    arg0->changed = 1;
 }
 
-void Pane_SetScaleXY(void *arg0, f32 farg0, f32 farg1) {
-    M2C_FIELD(arg0, f32 *, 0x60) = farg0;
-    M2C_FIELD(arg0, f32 *, 0x64) = farg1;
-    M2C_FIELD(arg0, u8 *, 0xA8) |= 0x40;
+void Pane_SetScaleXY(Pane *arg0, f32 farg0, f32 farg1) {
+    arg0->scale.x = farg0;
+    arg0->scale.y = farg1;
+    arg0->changed = 1;
 }
 
-void Pane_SetScaleX(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x60) = farg0;
-    M2C_FIELD(arg0, u8 *, 0xA8) |= 0x40;
+void Pane_SetScaleX(Pane *arg0, f32 farg0) {
+    arg0->scale.x = farg0;
+    arg0->changed = 1;
 }
 
-void Pane_SetScaleY(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x64) = farg0;
-    M2C_FIELD(arg0, u8 *, 0xA8) |= 0x40;
+void Pane_SetScaleY(Pane *arg0, f32 farg0) {
+    arg0->scale.y = farg0;
+    arg0->changed = 1;
 }
 
-f32 Pane_GetScaleX(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x60);
+f32 Pane_GetScaleX(Pane *arg0) {
+    return arg0->scale.x;
 }
 
-f32 Pane_GetScaleY(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x64);
+f32 Pane_GetScaleY(Pane *arg0) {
+    return arg0->scale.y;
 }
 
-void Pane_AddScaleXY(void *arg0, f32 farg0, f32 farg1) {
-    M2C_FIELD(arg0, f32 *, 0x60) += farg0;
-    M2C_FIELD(arg0, f32 *, 0x64) += farg1;
-    M2C_FIELD(arg0, u8 *, 0xA8) |= 0x40;
+void Pane_AddScaleXY(Pane *arg0, f32 farg0, f32 farg1) {
+    arg0->scale.x += farg0;
+    arg0->scale.y += farg1;
+    arg0->changed = 1;
 }
 
-void Pane_AddScaleX(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, u8 *, 0xA8) |= 0x40;
-    M2C_FIELD(arg0, f32 *, 0x60) += farg0;
+void Pane_AddScaleX(Pane *arg0, f32 farg0) {
+    arg0->changed = 1;
+    arg0->scale.x += farg0;
 }
 
-void Pane_AddScaleY(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, u8 *, 0xA8) |= 0x40;
-    M2C_FIELD(arg0, f32 *, 0x64) += farg0;
+void Pane_AddScaleY(Pane *arg0, f32 farg0) {
+    arg0->changed = 1;
+    arg0->scale.y += farg0;
 }
 
-void Pane_SetChanged(void *arg0, s32 arg1) {
-    Unk8001AC50 *p = arg0;
-    p->changed = arg1;
+void Pane_SetChanged(Pane *arg0, s32 arg1) {
+    arg0->changed = arg1;
 }
 
 /* A root pane builds its matrix from gPaneOrigin instead of from the nearest parent pane. */
-void Pane_SetRoot(void *arg0, s32 arg1) {
-    Unk8001AC50 *p = arg0;
-    p->isRoot = arg1;
-    M2C_FIELD(arg0, u8 *, 0xA8) |= 0x40;
+void Pane_SetRoot(Pane *arg0, s32 arg1) {
+    arg0->isRoot = arg1;
+    arg0->changed = 1;
 }
 
-s32 Pane_IsRoot(void *arg0) {
-    return ((u8) M2C_FIELD(arg0, u8 *, 0xA8) >> 7U) & 1;
+s32 Pane_IsRoot(Pane *arg0) {
+    return arg0->isRoot;
 }
 
 /* Virtual: the rectangle of what the pane draws; the plain pane draws nothing. */
@@ -491,62 +449,61 @@ extern "C" Rect8001AFC8 Pane_CalcTreeScreenRect(Node8001AFC8 *obj) {
 
 
 
-void Pane_SetClipping(void *arg0, s32 arg1) {
-    ((Flags8001B1E0 *)((u8 *)arg0 + 0xA8))->b5 = arg1;
-    ((Flags8001B1E0 *)((u8 *)arg0 + 0x24))->b5 = arg1;
+void Pane_SetClipping(Pane *arg0, s32 arg1) {
+    arg0->clips = arg1;
+    arg0->node.flag24_20 = arg1;
 }
 
-s32 Pane_IsClipping(void *arg0) {
-    return ((u8) M2C_FIELD(arg0, u8 *, 0xA8) >> 5U) & 1;
+s32 Pane_IsClipping(Pane *arg0) {
+    return arg0->clips;
 }
 
 /* When set, a clipping pane passes its rectangle through its matrix to get its screen rectangle. */
-void Pane_SetRectTransformed(void *arg0, s32 arg1) {
-    Unk8001AC50 *p = arg0;
-    p->rectTransformed = arg1;
+void Pane_SetRectTransformed(Pane *arg0, s32 arg1) {
+    arg0->rectTransformed = arg1;
 }
 
-s32 Pane_IsRectTransformed(void *arg0) {
-    return ((u8) M2C_FIELD(arg0, u8 *, 0xA8) >> 3U) & 1;
+s32 Pane_IsRectTransformed(Pane *arg0) {
+    return arg0->rectTransformed;
 }
 
-void Pane_ResetRect(void *arg0) {
-    Vec4_8001A778 v;
+void Pane_ResetRect(Pane *arg0) {
+    PaneVec v;
     v.x = 0.0f;
     v.y = 0.0f;
     v.z = 512.0f;
     v.w = 448.0f;
-    M2C_FIELD(arg0, f32 *, 0x70) = v.x;
-    M2C_FIELD(arg0, f32 *, 0x74) = v.y;
-    M2C_FIELD(arg0, f32 *, 0x78) = v.z;
-    M2C_FIELD(arg0, f32 *, 0x7C) = v.w;
+    arg0->rect.left = v.x;
+    arg0->rect.top = v.y;
+    arg0->rect.right = v.z;
+    arg0->rect.bottom = v.w;
 }
 
 #pragma dont_inline on
-void Pane_SetRect(void *__restrict arg0, void *__restrict arg1) {
-    M2C_FIELD(arg0, f32 *, 0x70) = M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 0x74) = M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x78) = M2C_FIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0x7C) = M2C_FIELD(arg1, f32 *, 0xC);
+void Pane_SetRect(Pane *__restrict arg0, void *__restrict arg1) {
+    arg0->rect.left = ((PaneRect *)arg1)->left;
+    arg0->rect.top = ((PaneRect *)arg1)->top;
+    arg0->rect.right = ((PaneRect *)arg1)->right;
+    arg0->rect.bottom = ((PaneRect *)arg1)->bottom;
 }
 #pragma dont_inline reset
 
-void Pane_MoveRect(void *arg0, f32 farg0, f32 farg1) {
-    M2C_FIELD(arg0, f32 *, 0x70) += farg0;
-    M2C_FIELD(arg0, f32 *, 0x74) += farg1;
-    M2C_FIELD(arg0, f32 *, 0x78) += farg0;
-    M2C_FIELD(arg0, f32 *, 0x7C) += farg1;
+void Pane_MoveRect(Pane *arg0, f32 farg0, f32 farg1) {
+    arg0->rect.left += farg0;
+    arg0->rect.top += farg1;
+    arg0->rect.right += farg0;
+    arg0->rect.bottom += farg1;
 }
 
-void Pane_AddRect(void *__restrict arg0, void *__restrict arg1) {
-    M2C_FIELD(arg0, f32 *, 0x70) += M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 0x74) += M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x78) += M2C_FIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0x7C) += M2C_FIELD(arg1, f32 *, 0xC);
+void Pane_AddRect(Pane *__restrict arg0, void *__restrict arg1) {
+    arg0->rect.left += ((PaneRect *)arg1)->left;
+    arg0->rect.top += ((PaneRect *)arg1)->top;
+    arg0->rect.right += ((PaneRect *)arg1)->right;
+    arg0->rect.bottom += ((PaneRect *)arg1)->bottom;
 }
 
-void *Pane_GetRect(void *arg0) {
-    return (u8 *)arg0 + 0x70;
+void *Pane_GetRect(Pane *arg0) {
+    return &arg0->rect;
 }
 #pragma push
 #pragma cplusplus on
@@ -620,40 +577,40 @@ extern "C" void Pane_ShowIfOnScreen(void *arg0, f32 margin) {
 
 
 #pragma cplusplus on
-extern "C" void Pane_SetTreeRect(void *, void *);
-extern "C" void Pane_SetChildrenRect(void *arg0, void *arg1) {
+extern "C" void Pane_SetTreeRect(Pane *, void *);
+extern "C" void Pane_SetChildrenRect(Pane *arg0, void *arg1) {
     void *sp14;
     void *sp10;
     void *spC;
     void *sp8;
-    void *c;
-    void *b;
-    void *d;
-    void *a;
-    for (a = M2C_FIELD(arg0, void **, 0x20); a; a = M2C_FIELD(a, void **, 0x18)) {
+    Node *c;
+    Node *b;
+    Node *d;
+    Node *a;
+    for (a = arg0->node.child; a; a = a->next) {
         if (((Node8001B81C *)a)->query(((u8 *)&gPaneTypeId), &sp14)) {
-            void *root = sp14;
-            M2C_FIELD(root, f32 *, 0x70) = M2C_FIELD(arg1, f32 *, 0);
-            M2C_FIELD(root, f32 *, 0x74) = M2C_FIELD(arg1, f32 *, 4);
-            M2C_FIELD(root, f32 *, 0x78) = M2C_FIELD(arg1, f32 *, 8);
-            M2C_FIELD(root, f32 *, 0x7C) = M2C_FIELD(arg1, f32 *, 0xC);
-            for (b = M2C_FIELD(root, void **, 0x20); b; b = M2C_FIELD(b, void **, 0x18)) {
+            Pane *root = (Pane *)sp14;
+            root->rect.left = ((PaneRect *)arg1)->left;
+            root->rect.top = ((PaneRect *)arg1)->top;
+            root->rect.right = ((PaneRect *)arg1)->right;
+            root->rect.bottom = ((PaneRect *)arg1)->bottom;
+            for (b = root->node.child; b; b = b->next) {
                 if (((Node8001B81C *)b)->query(((u8 *)&gPaneTypeId), &spC)) {
-                    void *root = spC;
-                    M2C_FIELD(root, f32 *, 0x70) = M2C_FIELD(arg1, f32 *, 0);
-                    M2C_FIELD(root, f32 *, 0x74) = M2C_FIELD(arg1, f32 *, 4);
-                    M2C_FIELD(root, f32 *, 0x78) = M2C_FIELD(arg1, f32 *, 8);
-                    M2C_FIELD(root, f32 *, 0x7C) = M2C_FIELD(arg1, f32 *, 0xC);
-                    for (c = M2C_FIELD(root, void **, 0x20); c; c = M2C_FIELD(c, void **, 0x18)) {
+                    Pane *root = (Pane *)spC;
+                    root->rect.left = ((PaneRect *)arg1)->left;
+                    root->rect.top = ((PaneRect *)arg1)->top;
+                    root->rect.right = ((PaneRect *)arg1)->right;
+                    root->rect.bottom = ((PaneRect *)arg1)->bottom;
+                    for (c = root->node.child; c; c = c->next) {
                         if (((Node8001B81C *)c)->query(((u8 *)&gPaneTypeId), &sp10)) {
-                            void *root = sp10;
-                            M2C_FIELD(root, f32 *, 0x70) = M2C_FIELD(arg1, f32 *, 0);
-                            M2C_FIELD(root, f32 *, 0x74) = M2C_FIELD(arg1, f32 *, 4);
-                            M2C_FIELD(root, f32 *, 0x78) = M2C_FIELD(arg1, f32 *, 8);
-                            M2C_FIELD(root, f32 *, 0x7C) = M2C_FIELD(arg1, f32 *, 0xC);
-                            for (d = M2C_FIELD(root, void **, 0x20); d; d = M2C_FIELD(d, void **, 0x18)) {
+                            Pane *root = (Pane *)sp10;
+                            root->rect.left = ((PaneRect *)arg1)->left;
+                            root->rect.top = ((PaneRect *)arg1)->top;
+                            root->rect.right = ((PaneRect *)arg1)->right;
+                            root->rect.bottom = ((PaneRect *)arg1)->bottom;
+                            for (d = root->node.child; d; d = d->next) {
                                 if (((Node8001B81C *)d)->query(((u8 *)&gPaneTypeId), &sp8)) {
-                                    Pane_SetTreeRect(sp8, arg1);
+                                    Pane_SetTreeRect((Pane *)sp8, arg1);
                                 }
                             }
                         }
@@ -665,27 +622,27 @@ extern "C" void Pane_SetChildrenRect(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-void Pane_SetRect(void *, void *);
-void Pane_SetChildrenRect(void *, void *);
+void Pane_SetRect(Pane *, void *);
+void Pane_SetChildrenRect(Pane *, void *);
 #pragma cplusplus on
 #pragma push
 #pragma auto_inline off
 #pragma ppc_iro_level 1
-extern "C" void Pane_SetTreeRect(void *arg0, void *arg1) {
-    void *node; void *below; void *leaf; void *found; void *found2;
-    M2C_FIELD(arg0, f32 *, 0x70) = M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 0x74) = M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x78) = M2C_FIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0x7C) = M2C_FIELD(arg1, f32 *, 0xC);
-    for (node = M2C_FIELD(arg0, void **, 0x20); node; node = M2C_FIELD(node, void **, 0x18)) {
+extern "C" void Pane_SetTreeRect(Pane *arg0, void *arg1) {
+    Node *node; void *below; void *leaf; void *found; void *found2;
+    arg0->rect.left = ((PaneRect *)arg1)->left;
+    arg0->rect.top = ((PaneRect *)arg1)->top;
+    arg0->rect.right = ((PaneRect *)arg1)->right;
+    arg0->rect.bottom = ((PaneRect *)arg1)->bottom;
+    for (node = arg0->node.child; node; node = node->next) {
         if (((Node8001B81C *)node)->query(((u8 *)&gPaneTypeId), &found)) {
             below = found;
-            Pane_SetRect(below, arg1);
-            for (below = M2C_FIELD(below, void **, 0x20); below; below = M2C_FIELD(below, void **, 0x18)) {
+            Pane_SetRect((Pane *)below, arg1);
+            for (below = ((Pane *)below)->node.child; below; below = ((Node *)below)->next) {
                 if (((Node8001B81C *)below)->query(((u8 *)&gPaneTypeId), &found2)) {
                     leaf = found2;
-                    Pane_SetRect(leaf, arg1);
-                    Pane_SetChildrenRect(leaf, arg1);
+                    Pane_SetRect((Pane *)leaf, arg1);
+                    Pane_SetChildrenRect((Pane *)leaf, arg1);
                 }
             }
         }
@@ -987,8 +944,8 @@ extern "C" void Pane_UpdateMatrix(Node8001BD08 *self) {
 
 
 
-void Pane_ClearChanged(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0xA8) = (u8) (M2C_FIELD(arg0, u8 *, 0xA8) & 0xFFFFFFBF);
+void Pane_ClearChanged(Pane *arg0) {
+    arg0->changed = 0;
 }
 
 extern void Pane_SetScissor(void *);
@@ -997,13 +954,13 @@ void Pane_StartClip(void *arg0) {
 }
 
 extern s32 Node_GetDrawPass(void);
-void Pane_EndClip(void *arg0) {
-    if (((u8) M2C_FIELD(arg0, u8 *, 0xA8) >> 5U) & 1) {
-        Gfx_SetScissor(gGraphics, (GfxRect *)((u8 *)arg0 + 0x90));
+void Pane_EndClip(Pane *arg0) {
+    if (arg0->clips) {
+        Gfx_SetScissor(gGraphics, (GfxRect *)arg0->savedScissor);
         return;
     }
-    if (M2C_FIELD(arg0, s32 *, 0xA0) != 0 && Node_GetDrawPass() != 5) {
-        Gfx_SetScissor(gGraphics, (GfxRect *)((u8 *)arg0 + 0x90));
+    if (arg0->clipParent != 0 && Node_GetDrawPass() != 5) {
+        Gfx_SetScissor(gGraphics, (GfxRect *)arg0->savedScissor);
     }
 }
 #pragma push

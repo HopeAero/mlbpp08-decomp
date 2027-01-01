@@ -163,21 +163,54 @@ extern "C" void DiscErrorScreen_SetMessage(u8 *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-void FileLoader_Create(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_80155DE0);
+typedef struct FileClient { u8 pad0[0x14]; void *buffer; } FileClient;
+typedef struct FileRequest {
+    struct FileRequest *prev;
+    struct FileRequest *next;
+    struct FileClient *client;
+    u8 file[0x38 - 0xC];
+    void *userData;
+    u8 pad3C[0x48 - 0x3C];
+    s16 state;
+    u8 pad4A[0x54 - 0x4A];
+    char *path;
+    void *buffer;
+    u8 pad5C[0x68 - 0x5C];
+    u32 bytesDone;
+    s32 offset;
+    s32 length;
+} FileRequest;
+typedef struct FileLoader {
+    void *vtbl;
+    FileRequest *pool;
+    FileRequest *done;
+    FileRequest *current;
+    FileRequest *free;
+    FileRequest *active;
+    u8 unk18;
+    u8 running;
+    u8 reading;
+    u8 failed;
+    s32 status;
+    s32 bytesDone;
+    s32 offset;
+} FileLoader;
+
+void FileLoader_Create(FileLoader *arg0) {
+    arg0->vtbl = lbl_80155DE0;
     gFileLoader = arg0;
-    M2C_FIELD(arg0, s8 *, 0x1A) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s8 *, 0x18) = 0;
-    M2C_FIELD(arg0, s8 *, 0x19) = 0;
-    M2C_FIELD(arg0, s8 *, 0x1B) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    arg0->reading = 0;
+    arg0->pool = 0;
+    arg0->done = 0;
+    arg0->current = 0;
+    arg0->free = 0;
+    arg0->active = 0;
+    arg0->unk18 = 0;
+    arg0->running = 0;
+    arg0->failed = 0;
+    arg0->status = 0;
+    arg0->bytesDone = 0;
+    arg0->offset = 0;
 }
 
 void *FileLoader_Destroy(void *arg0, s32 arg1) {
@@ -274,38 +307,7 @@ static inline void Free_80042FC8(Node_80042FC8 *n) {
 #pragma dont_inline off
 #pragma function_align 4
 /* One queued disc request (first part shared with Node_80042FC8). */
-typedef struct Request_80042C28 {
-    struct Request_80042C28 *prev;
-    struct Request_80042C28 *next;
-    struct Client_80042C28 *client;
-    u8 file[0x38 - 0xC];
-    void *userData;
-    u8 pad3C[0x48 - 0x3C];
-    s16 state;
-    u8 pad4A[0x54 - 0x4A];
-    char *path;
-    void *buffer;
-    u8 pad5C[0x68 - 0x5C];
-    u32 bytesDone;
-    s32 offset;
-    s32 length;
-} Request_80042C28;
-typedef struct Client_80042C28 { u8 pad0[0x14]; void *buffer; } Client_80042C28;
-typedef struct Loader_80042C28 {
-    void *vtbl;
-    Request_80042C28 *pool;
-    Request_80042C28 *done;
-    Request_80042C28 *current;
-    Request_80042C28 *free;
-    Request_80042C28 *active;
-    u8 pad18[2];
-    u8 reading;
-    u8 failed;
-    s32 status;
-    s32 bytesDone;
-    s32 offset;
-} Loader_80042C28;
-static inline void Unlink_80042C28(Loader_80042C28 *p, Request_80042C28 *n) {
+static inline void Unlink_80042C28(FileLoader *p, FileRequest *n) {
     if (p->done == n) p->done = n->next;
     if (p->current == n) p->current = n->next;
     if (p->free == n) p->free = n->next;
@@ -316,8 +318,8 @@ static inline void Unlink_80042C28(Loader_80042C28 *p, Request_80042C28 *n) {
     n->prev = 0;
 }
 /* Adds the request at the end of the finished list. */
-static inline void Finish_80042C28(Loader_80042C28 *p, Request_80042C28 *n) {
-    Request_80042C28 *last;
+static inline void Finish_80042C28(FileLoader *p, FileRequest *n) {
+    FileRequest *last;
     Unlink_80042C28(p, n);
     last = p->done;
     if (last != 0) {
@@ -330,7 +332,7 @@ static inline void Finish_80042C28(Loader_80042C28 *p, Request_80042C28 *n) {
         p->done = n;
     }
 }
-static inline void Progress_80042C28(Loader_80042C28 *p, Request_80042C28 *n) {
+static inline void Progress_80042C28(FileLoader *p, FileRequest *n) {
     s32 step = n->length - n->bytesDone;
     n->bytesDone += step;
     p->bytesDone += step;
@@ -346,8 +348,8 @@ void FileLoader_Update(void *arg0) {
     s32 DVDReadAsyncPrio(void *, void *, s32, s32, void (*)(s32), s32);
     s32 DVDClose(void *);
     void FileLoader_OnReadDone(s32);
-    Loader_80042C28 *p = arg0;
-    Request_80042C28 *n;
+    FileLoader *p = arg0;
+    FileRequest *n;
     s32 again;
 
     if (fn_80061908() != 0) return;
@@ -506,8 +508,8 @@ s32 FileLoader_Start(void *arg0) {
 }
 #pragma dont_inline reset
 
-s32 FileLoader_IsBusy(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC) != 0;
+s32 FileLoader_IsBusy(FileLoader *arg0) {
+    return arg0->current != 0;
 }
 
 s32 FileLoader_Request(void *arg0_, s32 file) {
@@ -1003,9 +1005,9 @@ s32 FileLoader_GetFileSize(void *arg0, s32 file) {
 
 void FileLoader_OnReadDone(s32 arg0) {
     if ((void *) gFileLoader != NULL) {
-        M2C_FIELD(gFileLoader, s8 *, 0x1A) = 0;
+        ((FileLoader *)gFileLoader)->reading = 0;
         if (arg0 == 0) {
-            M2C_FIELD(gFileLoader, s8 *, 0x1B) = 1;
+            ((FileLoader *)gFileLoader)->failed = 1;
         }
     }
 }

@@ -3,9 +3,32 @@
 #include "engine/gfx/gfx.h"
 #include "engine/memory.h"
 
-typedef struct { s32 unk0; s32 kind; s32 unk8[3]; s32 texture; } Piece_80019214; s32 MeshPiece_CalcListSize(const Piece_80019214 *arg0, s32 arg1);
+typedef struct Color8 { u8 r, g, b, a; } Color8;
+typedef struct Vec4 { f32 x, y, z, w; } Vec4;
 
-typedef struct Unk80019144Entry { s32 unk[16]; } Unk80019144Entry;
+typedef struct MeshVertex {
+    /* 00 */ Vec4 position;
+    /* 10 */ Vec4 normal;
+    /* 20 */ Vec4 color;
+    /* 30 */ f32 u;
+    /* 34 */ f32 v;
+    /* 38 */ u8 pad38[8];
+} MeshVertex;
+
+/* One piece of a mesh, still as separate vertices, and the display list it is written to. */
+typedef struct MeshPiece {
+    /* 00 */ void **vtbl;
+    /* 04 */ s32 kind;           /* 0 quads, 1 triangles */
+    /* 08 */ s32 vertexCount;
+    /* 0C */ s32 vertexMax;
+    /* 10 */ MeshVertex *vertices;
+    /* 14 */ s32 texture;        /* number in the current texture source; -1 none */
+    /* 18 */ u8 list[0x18];      /* DisplayListBuffer */
+} MeshPiece;
+
+s32 MeshPiece_CalcListSize(const MeshPiece *arg0, s32 arg1);
+
+typedef struct VertexWords { s32 unk[16]; } VertexWords; /* a MeshVertex copied as whole words */
 
 
 #pragma opt_common_subs off
@@ -50,34 +73,34 @@ void MeshVertex_SetColor(f32 *__restrict arg0, f32 *__restrict arg1) {
     arg0[11] = arg1[3];
 }
 
-void MeshVertex_SetUV(void *arg0, f32 farg0, f32 farg1) {
-    M2C_FIELD(arg0, f32 *, 0x30) = farg0;
-    M2C_FIELD(arg0, f32 *, 0x34) = farg1;
+void MeshVertex_SetUV(MeshVertex *arg0, f32 farg0, f32 farg1) {
+    arg0->u = farg0;
+    arg0->v = farg1;
 }
 
-void *MeshPiece_Init(void *arg0) {
-    void *self = arg0;
-    M2C_FIELD(self, void **, 0) = (u8 *)lbl_801468F0;
-    DisplayListBuffer_Create((u8 *)arg0 + 0x18);
-    M2C_FIELD(self, s32 *, 4) = 0;
-    M2C_FIELD(self, s32 *, 8) = 0;
-    M2C_FIELD(self, s32 *, 0xC) = 0;
-    M2C_FIELD(self, s32 *, 0x10) = 0;
-    M2C_FIELD(self, s32 *, 0x14) = -1;
+void *MeshPiece_Init(MeshPiece *arg0) {
+    MeshPiece *self = arg0;
+    self->vtbl = lbl_801468F0;
+    DisplayListBuffer_Create(arg0->list);
+    self->kind = 0;
+    self->vertexCount = 0;
+    self->vertexMax = 0;
+    self->vertices = 0;
+    self->texture = -1;
     return self;
 }
 
-void *MeshPiece_Destroy(void *arg0, s32 arg1) {
+void *MeshPiece_Destroy(MeshPiece *arg0, s32 arg1) {
     if (arg0 != 0) {
-        M2C_FIELD(arg0, void **, 0) = (u8 *)lbl_801468F0;
-        if (M2C_FIELD(arg0, s32 *, 0x10) != 0) {
-            Memory_DeleteArray(M2C_FIELD(arg0, void **, 0x10));
-            M2C_FIELD(arg0, s32 *, 0x10) = 0;
+        arg0->vtbl = lbl_801468F0;
+        if (arg0->vertices != 0) {
+            Memory_DeleteArray(arg0->vertices);
+            arg0->vertices = 0;
         }
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
-        M2C_FIELD(arg0, s32 *, 8) = 0;
-        DisplayListBuffer_Release((u8 *)arg0 + 0x18);
-        DisplayListBuffer_Destroy((void *)((s32)arg0 + 0x18), -1);
+        arg0->vertexMax = 0;
+        arg0->vertexCount = 0;
+        DisplayListBuffer_Release(arg0->list);
+        DisplayListBuffer_Destroy(arg0->list, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -85,58 +108,39 @@ void *MeshPiece_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 MeshPiece_AllocVertices(void *arg0, s32 arg1, s32 arg2) {
+s32 MeshPiece_AllocVertices(MeshPiece *arg0, s32 arg1, s32 arg2) {
     s32 DisplayListBuffer_Init(void *, s32, s32);
-    s32 p;
+    MeshVertex *p;
 
     if (arg2 <= 0) {
         return 0;
     }
-    p = (s32)Memory_NewArray((s32)(arg2 << 6));
-    M2C_FIELD(arg0, s32 *, 0x10) = p;
+    p = Memory_NewArray(arg2 * sizeof(MeshVertex));
+    arg0->vertices = p;
     if (p == 0) {
         return 0;
     }
-    if (DisplayListBuffer_Init((u8 *)arg0 + 0x18, 2, MeshPiece_CalcListSize((const Piece_80019214 *)arg0, arg2)) == 0) {
+    if (DisplayListBuffer_Init(arg0->list, 2, MeshPiece_CalcListSize(arg0, arg2)) == 0) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x4) = arg1;
-    M2C_FIELD(arg0, s32 *, 0xC) = arg2;
+    arg0->kind = arg1;
+    arg0->vertexMax = arg2;
     return 1;
 }
 
-void MeshPiece_Reset(void *arg0) {
+void MeshPiece_Reset(MeshPiece *arg0) {
     void DisplayListBuffer_Reset(void *);
-    M2C_FIELD(arg0, s32 *, 0x8) = 0;
-    DisplayListBuffer_Reset((u8 *)arg0 + 0x18);
+    arg0->vertexCount = 0;
+    DisplayListBuffer_Reset(arg0->list);
 }
 #pragma cplusplus on
-struct Color_80018E58 { u8 r, g, b, a; };
-struct Vec4_80018E58 { f32 x, y, z, w; };
-struct Vertex_80018E58 {
-    Vec4_80018E58 position;
-    Vec4_80018E58 normal;
-    Vec4_80018E58 color;
-    f32 u, v;
-    u8 pad38[8];
-};
-/* one piece of a mesh, still as separate vertices, and the display list it is written to */
-struct Piece_80018E58 {
-    s32 unk0;
-    s32 kind;          /* 0 quads, 1 triangles */
-    s32 vertexCount;
-    s32 vertexMax;
-    Vertex_80018E58 *vertices;
-    s32 texture;
-    u8 list[0x18];
-};
 union Fifo_80018E58 {
     f32 f;
     u8 b;
 };
 extern "C" {
 void *DisplayListBuffer_GetWriteCursor(void *);
-u32 Color_GetBytes(Vec4_80018E58 *);
+u32 Color_GetBytes(Vec4 *);
 void GXBegin(s32, s32, s32);
 void GXBeginDisplayList(void *, u32);
 u32 GXEndDisplayList(void);
@@ -154,8 +158,8 @@ static inline void TexCoord_80018E58(f32 u, f32 v) {
     ((volatile Fifo_80018E58 *)0xCC008000)->f = v;
 }
 static inline void Color4_80018E58(u32 packed) {
-    Color_80018E58 c;
-    Color_80018E58 *s = &c;
+    Color8 c;
+    Color8 *s = &c;
     u8 g;
     u8 b;
     u8 a;
@@ -177,8 +181,8 @@ static inline void Color4_80018E58(u32 packed) {
     ((volatile Fifo_80018E58 *)0xCC008000)->b = b;
     ((volatile Fifo_80018E58 *)0xCC008000)->b = a;
 }
-static inline void WriteVertex_80018E58(Vertex_80018E58 *vertex, s32 textured) {
-    Vec4_80018E58 color __attribute__((aligned(16)));
+static inline void WriteVertex_80018E58(MeshVertex *vertex, s32 textured) {
+    Vec4 color __attribute__((aligned(16)));
     u32 packed;
     f32 x, y, z, w;
     w = vertex->color.w;
@@ -198,8 +202,7 @@ static inline void WriteVertex_80018E58(Vertex_80018E58 *vertex, s32 textured) {
     }
 }
 #pragma push
-extern "C" void MeshPiece_Build(void *arg0) {
-    Piece_80018E58 *self = (Piece_80018E58 *)arg0;
+extern "C" void MeshPiece_Build(MeshPiece *self) {
     s32 textured = 0;
     void *list;
     u32 size;
@@ -218,7 +221,7 @@ extern "C" void MeshPiece_Build(void *arg0) {
             if (i % 4 == 0) {
                 GXBegin(0x80, 0, 4);
             }
-            Vertex_80018E58 *vertex = &self->vertices[index];
+            MeshVertex *vertex = &self->vertices[index];
             WriteVertex_80018E58(vertex, textured);
         }
         break;
@@ -228,7 +231,7 @@ extern "C" void MeshPiece_Build(void *arg0) {
             if (i % 3 == 0) {
                 GXBegin(0x90, 0, 3);
             }
-            Vertex_80018E58 *vertex = &self->vertices[index];
+            MeshVertex *vertex = &self->vertices[index];
             WriteVertex_80018E58(vertex, textured);
         }
         break;
@@ -240,32 +243,32 @@ extern "C" void MeshPiece_Build(void *arg0) {
 #pragma cplusplus reset
 
 
-s32 MeshPiece_AddVertex(void *arg0, Unk80019144Entry *__restrict entry) {
-    s32 n = M2C_FIELD(arg0, s32 *, 8);
-    Unk80019144Entry *__restrict dst;
+s32 MeshPiece_AddVertex(MeshPiece *arg0, VertexWords *__restrict entry) {
+    s32 n = arg0->vertexCount;
+    VertexWords *__restrict dst;
 
-    if (n >= M2C_FIELD(arg0, s32 *, 0xC)) {
+    if (n >= arg0->vertexMax) {
         return 0;
     }
-    dst = M2C_FIELD(arg0, Unk80019144Entry **, 0x10) + n;
+    dst = (VertexWords *)arg0->vertices + n;
     *dst = *entry;
-    M2C_FIELD(arg0, s32 *, 8) += 1;
+    arg0->vertexCount += 1;
     return 1;
 }
 
-void MeshPiece_SetTexture(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+void MeshPiece_SetTexture(MeshPiece *arg0, s32 arg1) {
+    arg0->texture = arg1;
 }
 
-s32 MeshPiece_GetTexture(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+s32 MeshPiece_GetTexture(MeshPiece *arg0) {
+    return arg0->texture;
 }
 
 s32 MeshPiece_GetDisplayList(s32 arg0) {
     return arg0 + 0x18;
 }
 
-s32 MeshPiece_CalcListSize(const Piece_80019214 *p, s32 n) {
+s32 MeshPiece_CalcListSize(const MeshPiece *p, s32 n) {
     BOOL flag; s32 per; s32 stride; s32 size;
     flag = 0; if (p->texture >= 0) flag = 1;
     per = p->kind == 1 ? 3 : 4; stride = 0x1C; if (flag) stride = 0x24;

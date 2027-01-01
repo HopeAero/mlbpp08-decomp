@@ -71,6 +71,10 @@ Details in [Stadiums](stadiums.md#wind).
 | Simulated matches do not register the home runs that turn the score round: the two exit conditions are complementary | [`SimMatch_NoteComebackHomeRun`](https://github.com/HopeAero/mlbpp08-decomp/blob/0307d7af3558/src/game/quick_play/sim_match.c#L4804) |
 | On a clear day, the lighting of the 5th inning is the one of a cloudy day: the limits of the lights and of the sky differ by one inning | [`StadiumView_SetTimeOfDay`](https://github.com/HopeAero/mlbpp08-decomp/blob/0307d7af3558/src/game/stadium/stadium_view.c#L580) |
 | The hot and cold zones are drawn as squares: the width is also passed as the height | [`strike_zone.c`](https://github.com/HopeAero/mlbpp08-decomp/blob/0307d7af3558/src/game/match/at_bat/strike_zone.c#L709) |
+| The help by the score never uses mode 1, the mildest one towards the fielders (0.8), meant for a lead of 3 or 4 runs: `lead < 0` is checked after `lead` has been made positive | [`Bat_RollCatchUpHelp`](https://github.com/HopeAero/mlbpp08-decomp/blob/d6b6a9fc6ed3/src/game/match/at_bat/bat.c#L1630) |
+| A late swing never gives the foul tip of this branch: it asks for `dx < 0.4 * radius` and `dx > 0.6 * radius` at the same time | [`Bat_ResolveSwing`](https://github.com/HopeAero/mlbpp08-decomp/blob/d6b6a9fc6ed3/src/game/match/at_bat/bat.c#L2378) |
+| Against a pull hitter, the outfield of the CPU moves to the side opposite to the pull: with a right-handed batter, formation 3, which puts the centre fielder at x = +19.4, the side of first base | [`CpuField_ChooseFormation`](https://github.com/HopeAero/mlbpp08-decomp/blob/d6b6a9fc6ed3/src/game/match/at_bat/cpu_bat.c#L2512) |
+| The error of a pitch grows with the distance to the centre of the zone, but only the vertical part is divided by 251.86, so the horizontal one counts much more. Possibly a misplaced bracket | [`Pitch_ScatterTarget`](https://github.com/HopeAero/mlbpp08-decomp/blob/d6b6a9fc6ed3/src/game/match/at_bat/pitch_delivery.c#L184) |
 
 ## Debug leftovers
 
