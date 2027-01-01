@@ -2098,7 +2098,7 @@ static inline void addWeight_731DB8(u8 zone, s8 d) {
     w += (*(PlayView731DB8 **)gAtBat)->w[zone];
     (*(PlayView731DB8 **)gAtBat)->w[zone] = (w > 0) ? w : 1;
 }
-/* Should make the pitches thrown lately less likely, but its test is the wrong way round and it does nothing. */
+/* Should make the zones of the last pitches less likely, but its test is the wrong way round and it does nothing. */
 void CpuPitch_AvoidRecentPitches(void) {
     s32 count;
     PitchRecord *rec;
@@ -2108,7 +2108,7 @@ void CpuPitch_AvoidRecentPitches(void) {
     }
     count = (*(PlayView731DB8 **)gAtBat)->log[fn_1_18A72C()].count;
     rec = (*(PlayView731DB8 **)gAtBat)->log[fn_1_18A72C()].rec;
-    /* the test is the wrong way round in the original: it only runs with an empty log */
+    /* BUG (original): the test is the wrong way round, and with i = 0 no count is below 0, so this never runs */
     for (i = 0; i < 10 && count - i < 0; i++) {
         s32 penalty = recentPenalty_47830[i];
         s32 zone = rec[count - i].x2;

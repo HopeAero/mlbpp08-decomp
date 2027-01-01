@@ -4806,6 +4806,7 @@ void SimMatch_NoteComebackHomeRun(u8 *arg0) {
     s32 b = *(s32 *)(arg0 + 0x10000 - 0x514c);
     s32 x = *(s32 *)(arg0 + 0x10000 + a * 4 - 0x6314);
     s32 y = *(s32 *)(arg0 + 0x10000 + b * 4 - 0x6314);
+    /* BUG (original): one of the two is always true */
     if (y <= x) return;
     if (y >= x) return;
     *(u8 *)(arg0 + 0x10000 - 0x6304) |= 2;

@@ -136,6 +136,7 @@ carga sola. Se elige un archivo en la lista de la izquierda para ver sus diferen
 - [Archivos del disco: modelos, texturas, pantallas, animaciones, textos y sonido](docs/es/formatos.md)
 - [Cámaras](docs/es/camaras.md) y [estadios](docs/es/estadios.md)
 - [Las partidas guardadas](docs/es/partidas.md)
+- [Curiosidades y fallos del original](docs/es/curiosidades.md)
 - [De dónde viene cada biblioteca](docs/es/bibliotecas.md)
 - [Funciones marcadas con FAKEMATCH](docs/es/fakematch.md)
 - [`symbols.txt`](docs/symbols.md)
