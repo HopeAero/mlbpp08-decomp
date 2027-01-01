@@ -1615,7 +1615,6 @@ config.libs = [
             Object(Matching, "game/season/growth_defaults_init.c", mw_version="Wii/1.3"),
             Object(NonMatching, "game/unsorted/text_006895DC.c", mw_version="Wii/1.3"),
             Object(NonMatching, "game/unsorted/text_006912CC.c", mw_version="Wii/1.3"),
-            Object(NonMatching, "game/season/ui/finance_graph_3.c", mw_version="Wii/1.3"),
             Object(NonMatching, "game/unsorted/text_00699E58.c", mw_version="Wii/1.3"),
             Object(NonMatching, "game/season/season_match_bonus_init.c", mw_version="Wii/1.3"),
             Object(NonMatching, "game/unsorted/text_006C2B78.c", mw_version="Wii/1.3"),

@@ -824,4 +824,3 @@ void *lbl_1_data_15F548[16] = {
     (void *)Pane_ClearChanged, (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)FinanceDisplay_Build
 };
 void * lbl_1_bss_22AB8[2];
-u32 lbl_1_bss_22AC0[8];
