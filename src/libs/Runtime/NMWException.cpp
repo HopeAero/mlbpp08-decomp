@@ -2,6 +2,10 @@
 
 #include "NMWException.h"
 
+// The game replaces the global operators delete and delete[]; they have these names in the rest of the source.
+extern "C" void Memory_Delete(void* block);
+extern "C" void Memory_DeleteArray(void* block);
+
 class __partial_array_destructor {
 public:
     /* 0x00 */ void* mArrayStart;
@@ -17,6 +21,8 @@ public:
         mDtorPtr = ptr;
         mCurElement = mArraySize;
     }
+
+    static void operator delete(void* block) { Memory_Delete(block); }
 
     ~__partial_array_destructor() {
         if (mCurElement < mArraySize && mDtorPtr) {
@@ -85,7 +91,7 @@ void __destroy_new_array(void* pArraySource, ctor_dtor_ptr dtor) {
             }
         }
 
-        ::operator delete[]((char*)pArraySource - 2 * 8);
+        Memory_DeleteArray((char*)pArraySource - 2 * 8);
     }
 }
 }

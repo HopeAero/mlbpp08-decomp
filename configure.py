@@ -1785,7 +1785,6 @@ config.libs = [
             Ext("libs/RVLFaceLib/RFL_DataUtility.c", "x8", "GC/3.0a5.2"),
             Ext("libs/RVLFaceLib/RFL_Format.c", "x8", "GC/3.0a5.2"),
             Ext("libs/from/wiiplay/RVL_SDK/mtx/mtx44.c", "x11", "GC/3.0a5.2"),
-            Ext("libs/from/pbr/RVL_SDK/dvd/dvdfs.c", "x12", "GC/3.0a5.2"),
             Ext("libs/RVL_SDK/pad/rvlPad.c", "x13", "GC/3.0a5.2"),
             Ext("libs/RVL_SDK/ax/AX.c", "x14", "GC/3.0a5.2"),
             Ext("libs/from/wiiplay/RVL_SDK/ax/AXAux.c", "x14", "GC/3.0a5.2"),

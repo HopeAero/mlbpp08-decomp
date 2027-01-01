@@ -1371,8 +1371,10 @@ libs/RVL_SDK/wpad/WPADMem.c
 libs/RVL_SDK/wud/WUD.c
 libs/RVL_SDK/wud/WUDHidHost.c
 libs/Runtime/GCN_mem_alloc.c
+libs/Runtime/NMWException.cpp
 libs/Runtime/Src/Gecko_ExceptionPPC.cp
 libs/Runtime/Src/__va_arg.c
+libs/Runtime/global_destructor_chain_rel.c
 libs/Runtime/ptmf.c
 libs/THP/THPAudioDecode.c
 libs/THP/THPRead.c
