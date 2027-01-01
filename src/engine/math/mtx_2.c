@@ -566,7 +566,6 @@ void Mtx44_SetIdentity(f32 (*arg0)[4]) {
 
 #pragma pop
 
-u32 lbl_802B5910[4];
 f32 lbl_802B5900[4];
 f32 lbl_802B58F0[4];
 s8 lbl_8031AFA9;

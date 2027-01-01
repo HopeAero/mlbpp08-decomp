@@ -1,4 +1,4 @@
-/* Functions from 0x8000BBFC to 0x8000DC78. */
+/* Functions from 0x8000BBFC to 0x8000DCA0. */
 #include "common.h"
 #include "engine/file/file_format.h"
 #include "engine/gfx/gfx.h"
@@ -12,6 +12,19 @@
 #include "engine/system/tex_set.h"
 #include "engine/file/disc_queue.h"
 #include "engine/math/math.h"
+
+#pragma cplusplus on
+static inline s32 AdditiveShader_MakeTypeTag(void) { return 0x23D; }
+/* The colour of the reflections; it starts as opaque white. */
+struct ReflectionColor {
+    f32 c[4];
+    ReflectionColor() { c[0] = c[1] = c[2] = c[3] = 1.0f; }
+} __attribute__((aligned(16)));
+extern "C" {
+s32 lbl_8031AA78 = AdditiveShader_MakeTypeTag();
+ReflectionColor gReflectionColor;
+}
+#pragma cplusplus reset
 
 extern void *lbl_80146008[];
 extern void *lbl_80145FF0[];
@@ -627,7 +640,6 @@ extern "C" s32 AdditiveShader_SetModel(void *arg0, void *arg1) {
 
 extern void *DefaultRender_Destroy(void *, s32);
 extern u8 gModelRenderSurfaceLighting;
-extern f32 gReflectionColor[4];
 extern f32 lbl_802B5940[4];
 extern void ModelRender_SetSurface(void *, void *);
 #pragma cplusplus on
@@ -680,7 +692,7 @@ extern "C" void AdditiveShader_SetSurface(void *arg0, u8 *arg1) {
             color[1] = g;
             color[0] = r;
             Math_MultiplyVec4InPlace(color, lbl_802B5940);
-            Math_MultiplyVec4(result, gReflectionColor, color);
+            Math_MultiplyVec4(result, gReflectionColor.c, color);
             Gfx_SetTevColor(gGraphics, result);
         }
     }
@@ -712,7 +724,6 @@ void AdditiveShader_UpdateReflection(ReflectModel_8000D770 *);
 void AdditiveShader_SetupTev(void *);
 extern s32 gReflectionTexCoord;
 extern GeometryData *gModelRenderModel;
-extern f32 gReflectionColor[4];
 void ModelRender_DrawMesh(void *, void *);
 void GXSetTexCoordScaleManually(s32, s32, s32, s32);
 void GXSetTexCoordBias(s32, s32, s32);
@@ -743,10 +754,10 @@ extern "C" void AdditiveShader_DrawReflection(void *arg0, void *arg1) {
     Gfx_SetLighting(gGraphics, 0);
     {
         Color_8000CD0C *color = (Color_8000CD0C *)Gfx_GetTevColor(gGraphics);
-        gReflectionColor[0] = color->r;
-        gReflectionColor[1] = color->g;
-        gReflectionColor[2] = color->b;
-        gReflectionColor[3] = color->a;
+        gReflectionColor.c[0] = color->r;
+        gReflectionColor.c[1] = color->g;
+        gReflectionColor.c[2] = color->b;
+        gReflectionColor.c[3] = color->a;
     }
     zUpdate = Gfx_GetZUpdate(gGraphics);
     Gfx_SetZUpdate(gGraphics, 0);
@@ -802,7 +813,7 @@ extern "C" void AdditiveShader_DrawReflection(void *arg0, void *arg1) {
     }
     self->vf38();
 
-    Gfx_SetTevColor(gGraphics, gReflectionColor);
+    Gfx_SetTevColor(gGraphics, gReflectionColor.c);
     Gfx_SetLighting(gGraphics, lighting);
     Gfx_SetZUpdate(gGraphics, zUpdate);
     Gfx_SetAlphaCompare(gGraphics, alphaComp0, alphaRef0, alphaOp, alphaComp1, alphaRef1);
@@ -1171,10 +1182,12 @@ void *lbl_80146018[16] = {
     (void *)AdditiveShader_SetSurface, (void *)AdditiveShader_SetModelTexture, (void *)ModelRender_EndModel, (void *)AdditiveShader_LoadMatrixList
 };
 const u8 lbl_80129EE0[112] = { 0x84, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x82, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x01, 0x82, 0x00, 0x30, 0x00, 0x00, 0x00, 0x00, 0x02, 0x81, 0x00, 0x40, 0x00, 0x00, 0x00, 0x00, 0x03, 0x84, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x82, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x01, 0x84, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x08, 0x82, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x09, 0x81, 0x00, 0x50, 0x00, 0x00, 0x00, 0x00, 0x0A, 0x81, 0x00, 0x30, 0x00, 0x00, 0x00, 0x00, 0x04, 0x81, 0x00, 0x60, 0x00, 0x00, 0x00, 0x00, 0x05, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x06, 0x83, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x0E, 0xFF, 0xFF, 0xFF, 0xFF, 0x80, 0x00, 0x00, 0x00 };
-f32 gReflectionColor[4];
 u32 gToonShaderTypeTag[2];
 u32 gProjectedShadowShaderTypeTag[2];
 
 s32 gReflectionTexCoord;
 s32 gReflectionTevStage;
-u32 lbl_8031AA78;
+
+/* The initializer of the two variables at the start is made here, with their functions inside. */
+#pragma dont_inline off
+#pragma optimize_for_size off

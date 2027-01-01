@@ -12,7 +12,6 @@ void *Task_Start(void *, void *, s32);
 void Task_Kill(void *);
 void *Task_Destroy(void *, s32);
 s32 Task_QueryType(s32, void *, s32 *);
-void Color_SetWhite(f32 *);
 void ModelRender_BeginModel(void);
 void ModelRender_SetVertexFormat(void *, u32);
 void ModelRender_DrawMesh(void *, void *);

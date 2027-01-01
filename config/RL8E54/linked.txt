@@ -1,11 +1,13 @@
 # Files that are linked from our source, and not only compared. tools/check.py proves that the game is still identical.
 engine/2d/builtin_text.c
 engine/2d/builtin_text_init.c
+engine/2d/draw_list.c
+engine/2d/fade_screen.c
 engine/2d/mesh_pane.c
 engine/2d/mesh_pane_init.c
 engine/2d/origin_node.c
 engine/2d/palette_anim.c
-engine/2d/pane_init.c
+engine/2d/pane.c
 engine/2d/picture.c
 engine/2d/picture_anim.c
 engine/2d/picture_anim_2.c
@@ -15,11 +17,13 @@ engine/2d/quad.c
 engine/2d/quad_init.c
 engine/2d/sprite.c
 engine/2d/sprite_init.c
+engine/2d/tex_quad.c
 engine/2d/update_task_init.c
 engine/anim/motion.c
 engine/anim/motion_init.c
 engine/file/depth_clear.c
-engine/file/disc_queue_init.c
+engine/file/disc_queue.c
+engine/file/file_data.c
 engine/file/flip_sprite.c
 engine/file/flip_sprite_2.c
 engine/file/surf.c
@@ -37,9 +41,11 @@ engine/gfx/polygon_list.c
 engine/gfx/polygon_list_init.c
 engine/gfx/random.c
 engine/gfx/render_state.c
+engine/gfx/render_state_2.c
 engine/gfx/texture_scroll.c
 engine/math/buttons.c
 engine/math/colors.c
+engine/math/math.c
 engine/math/math_2.c
 engine/math/mtx.c
 engine/math/mtx_2.c
@@ -53,6 +59,7 @@ engine/model/display.c
 engine/model/loading_sign.c
 engine/model/model_node.c
 engine/model/model_node_init.c
+engine/model/model_render.c
 engine/model/model_textures_init.c
 engine/model/projected_shadow_shader.c
 engine/model/projected_shadow_shader_init.c
@@ -81,7 +88,9 @@ engine/scene/node_6.c
 engine/scene/node_init.c
 engine/sound/kss_stream.c
 engine/sound/phrase_stream.c
+engine/sound/sound_director.c
 engine/sound/sound_engine.c
+engine/sound/sound_heap.c
 engine/sound/sound_heap_init.c
 engine/sound/sound_load.c
 engine/sound/sound_sequence.c

@@ -42,16 +42,13 @@ engine/file/depth_clear.c:
 	.sdata2     start:0x8031B980 end:0x8031B998
 
 engine/file/file_data.c:
-	.text       start:0x8000BBFC end:0x8000DC78
+	.text       start:0x8000BBFC end:0x8000DCA0
+	.ctors      start:0x80129E04 end:0x80129E08
 	.rodata     start:0x80129EE0 end:0x80129F50
 	.data       start:0x80145F60 end:0x80146058
 	.bss        start:0x80236600 end:0x80236620
 	.sbss       start:0x8031AA78 end:0x8031AA98
 	.sdata2     start:0x8031B998 end:0x8031B9C0
-
-engine/file/disc_queue_init.c:
-	.text       start:0x8000DC78 end:0x8000DCA0
-	.ctors      start:0x80129E04 end:0x80129E08
 
 engine/model/projected_shadow_shader.c:
 	.text       start:0x8000DCA0 end:0x8000E18C
@@ -218,19 +215,17 @@ engine/unsorted/text_8001A730.c:
 	.ctors      start:0x80129E30 end:0x80129E34
 
 engine/2d/pane.c:
-	.text       start:0x8001A740 end:0x8001C1B4
+	.text       start:0x8001A740 end:0x8001C1E0
+	.ctors      start:0x80129E34 end:0x80129E38
 	.data       start:0x80146950 end:0x80146990
 	.bss        start:0x802366B0 end:0x802366C0
-	.sbss       start:0x8031AB90 end:0x8031ABA8
+	.sbss       start:0x8031AB90 end:0x8031ABA0
 	.sdata2     start:0x8031BB30 end:0x8031BB50
-
-engine/2d/pane_init.c:
-	.text       start:0x8001C1B4 end:0x8001C1E0
-	.ctors      start:0x80129E34 end:0x80129E38
 
 engine/2d/quad.c:
 	.text       start:0x8001C1E0 end:0x8001C918
 	.data       start:0x80146990 end:0x801469D0
+	.sbss       start:0x8031ABA0 end:0x8031ABA8
 	.sdata2     start:0x8031BB50 end:0x8031BB60
 
 engine/2d/quad_init.c:
@@ -307,19 +302,32 @@ engine/2d/update_task_init.c:
 	.text       start:0x80022500 end:0x8002250C
 	.ctors      start:0x80129E4C end:0x80129E50
 
+engine/2d/draw_list.c:
+	.text       start:0x8002250C end:0x80023264
+	.data       start:0x8014EBD0 end:0x8014EC70
+	.bss        start:0x802366D0 end:0x80236850
+	.sdata      start:0x8031A088 end:0x8031A0A0
+	.sbss       start:0x8031ABD8 end:0x8031ABF8
+	.sdata2     start:0x8031BC50 end:0x8031BC70
+
+engine/2d/tex_quad.c:
+	.text       start:0x80023264 end:0x80023FC8
+	.data       start:0x8014EC70 end:0x8014EC80
+	.sdata2     start:0x8031BC70 end:0x8031BC90
+
 engine/sound/sound_director.c:
-	.text       start:0x8002250C end:0x8002755C
+	.text       start:0x80023FC8 end:0x8002755C
 	.rodata     start:0x80129F88 end:0x80129FC8
-	.data       start:0x8014EBD0 end:0x80153F38
-	.bss        start:0x802366D0 end:0x80236930
-	.sdata      start:0x8031A088 end:0x8031A1A8
-	.sbss       start:0x8031ABD8 end:0x8031AC98
-	.sdata2     start:0x8031BC50 end:0x8031BCB8
+	.data       start:0x8014EC80 end:0x80153F38
+	.bss        start:0x80236850 end:0x80236930
+	.sdata      start:0x8031A0A0 end:0x8031A1A8
+	.sbss       start:0x8031ABF8 end:0x8031AC98
+	.sdata2     start:0x8031BC90 end:0x8031BCB8
 
 engine/sound/sound_engine.c:
 	.text       start:0x8002755C end:0x8002B184
 	.data       start:0x80153F38 end:0x80154188
-	.bss        start:0x80236930 end:0x80244EC4
+	.bss        start:0x80236930 end:0x80244EB8
 	.sdata      start:0x8031A1A8 end:0x8031A1C0
 	.sbss       start:0x8031AC98 end:0x8031ACF8
 
@@ -329,7 +337,7 @@ engine/sound/sound_work.c:
 
 engine/sound/sound_heap.c:
 	.text       start:0x8002B2B4 end:0x8002BA38
-	.bss        start:0x80244EC4 end:0x80294F18
+	.bss        start:0x80244EB8 end:0x80294F18
 	.sbss       start:0x8031AD18 end:0x8031AD20
 
 engine/sound/sound_heap_init.c:
@@ -503,7 +511,7 @@ engine/gfx/polygon_list_init.c:
 
 engine/gfx/camera.c:
 	.text       start:0x80054350 end:0x80055614
-	.data       start:0x801567F8 end:0x801568AC
+	.data       start:0x801567F8 end:0x801568E8
 	.sdata2     start:0x8031BF08 end:0x8031BF58
 
 engine/gfx/camera_init.c:
@@ -512,7 +520,6 @@ engine/gfx/camera_init.c:
 
 engine/math/math.c:
 	.text       start:0x80055620 end:0x80056074
-	.data       start:0x801568AC end:0x801568E8
 	.sdata2     start:0x8031BF58 end:0x8031BF98
 
 engine/math/math_2.c:
@@ -608,7 +615,7 @@ engine/math/mtx.c:
 
 engine/math/mtx_2.c:
 	.text       start:0x8005F984 end:0x80060A40
-	.bss        start:0x802B58F0 end:0x802B5920
+	.bss        start:0x802B58F0 end:0x802B5910
 	.sbss       start:0x8031AFA8 end:0x8031AFB0
 	.sdata2     start:0x8031C078 end:0x8031C088
 
@@ -619,25 +626,23 @@ engine/math/mtx_init.c:
 engine/model/default_render.c:
 	.text       start:0x80060ABC end:0x80060C54
 	.data       start:0x80168A08 end:0x80168A48
-	.sbss       start:0x8031AFB0 end:0x8031AFC8
+	.sbss       start:0x8031AFB0 end:0x8031AFB8
 
 engine/model/default_render_init.c:
 	.text       start:0x80060C54 end:0x80060C60
 	.ctors      start:0x80129E78 end:0x80129E7C
 
 engine/model/model_render.c:
-	.text       start:0x80060C60 end:0x80060E78
-	.data       start:0x80168A48 end:0x8020B970
-	.sbss       start:0x8031AFC8 end:0x8031AFE8
-
-engine/model/model_render_init.c:
-	.text       start:0x80060E78 end:0x80060EF8
+	.text       start:0x80060C60 end:0x80060F10
 	.ctors      start:0x80129E7C end:0x80129E80
-	.bss        start:0x802B5920 end:0x802B5950
+	.data       start:0x80168A48 end:0x8020B970
+	.bss        start:0x802B5910 end:0x802B5950
+	.sbss       start:0x8031AFB8 end:0x8031AFD8
 	.sdata2     start:0x8031C088 end:0x8031C090
 
 engine/system/task.c:
-	.text       start:0x80060EF8 end:0x8006161C
+	.text       start:0x80060F10 end:0x8006161C
+	.sbss       start:0x8031AFD8 end:0x8031AFE8
 	.sdata2     start:0x8031C090 end:0x8031C0A0
 
 engine/system/sound.c:

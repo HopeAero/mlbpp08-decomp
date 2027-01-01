@@ -1,4 +1,4 @@
-/* Functions from 0x80060EF8 to 0x8006161C. */
+/* Functions from 0x80060F10 to 0x8006161C. */
 #include "common.h"
 #include "engine/file/file_format.h"
 #include "engine/system/engine.h"
@@ -6,12 +6,17 @@
 #include "engine/gfx/gfx.h"
 #include "engine/math/math.h"
 
-extern f32 lbl_8031C088;
 
 extern GeometryData *gModelRenderModel;
-extern s32 gModelRenderTexCoordCount;
-extern s32 lbl_8031AFE0;
-extern u8 lbl_8031AFE4;
+#pragma cplusplus on
+extern "C" {
+/* How the vertices of the mesh that is being drawn are described. */
+s32 gModelRenderTexCoordCount;
+s32 gModelRenderVertexFlags;
+s32 lbl_8031AFE0;
+u8 lbl_8031AFE4;
+}
+#pragma cplusplus reset
 extern void GXSetArray(s32, void *, u8);
 extern void GXCallDisplayList(void *, u32);
 
@@ -25,14 +30,6 @@ public:
     virtual void vf38(); virtual void vf3C(void *);
 };
 #pragma cplusplus reset
-
-void Color_SetWhite(f32 *arg0) {
-    f32 v = lbl_8031C088;
-    arg0[3] = v;
-    arg0[2] = v;
-    arg0[1] = v;
-    arg0[0] = v;
-}
 
 void ModelRender_BeginModel(void) {
 
