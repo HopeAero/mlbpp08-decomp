@@ -645,7 +645,10 @@ s32 ProfileNameMenu_StartNewProfile(void *arg0) {
 
 u32 lbl_1_data_145330[3] = { 0x4000034c, 0x400003b8, 0x40000060 };
 u32 lbl_1_data_14533C = 0x40000064;
+/* Nothing reads this one. */
+#pragma force_active on
 u32 lbl_1_data_145340 = 0x4000006C;
+#pragma force_active reset
 void *lbl_1_data_145344[83] = {
     0, 0, (void *)ProfileNameMenu_Destroy, (void *)UpdateTask_TryCast, (void *)KeyboardScreen_ReceiveKey, (void *)Screen_RunState,
     (void *)ProfileNameMenu_Release, (void *)ProfileNameMenu_Init, (void *)Screen_AreFilesReady, (void *)ProfileNameMenu_RequestFiles,

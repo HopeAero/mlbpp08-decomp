@@ -878,7 +878,10 @@ void *lbl_1_data_156338[8] = {
     (void *)CpuTrade_CanGivePlayer, 0
 };
 s32 lbl_1_data_156358[3] = { 0x80a0b, 0xc0e0000, 13 };
-static s32 n61771C = 7;
+/* Nothing reads this one. */
+#pragma force_active on
+s32 n61771C = 7;
+#pragma force_active reset
 
 #pragma function_align reset
 
@@ -2851,7 +2854,7 @@ static inline s32 TryTrade633D28(Pk9 *self, void *obj) {
     return 1;
 }
 /* A team that has received a trade offer thinks about it today: it may accept, refuse or wait. */
-void CpuTrade_AnswerOffer(Pk9 *self, void *obj) {
+__declspec(noinline) void CpuTrade_AnswerOffer(Pk9 *self, void *obj) {
     TryTrade633D28(self, obj);
 }
 #pragma ppc_iro_level reset
@@ -3037,6 +3040,7 @@ s32 CpuTrade_IsNeededToday(void) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
+#pragma dont_inline off
 /* A team's trades of the day: closes old offers, answers one and may make a new one. */
 extern "C" Pk9Cpp CpuTrade_RunTeam(void *arg1) {
     Pk9Cpp ret;
@@ -3060,6 +3064,7 @@ extern "C" Pk9Cpp CpuTrade_RunTeam(void *arg1) {
     }
     return ret;
 }
+#pragma dont_inline reset
 #pragma cplusplus reset
 
 extern u32 SeasonOptions_ReadCpuTradesField(UnkFlags40A9 *);
@@ -3125,7 +3130,7 @@ struct It6347EC { void *p; };
 struct F6347EC { virtual void *vf08(s32, s32); };
 struct W6347EC { u8 pad[0x10]; void *m10; };
 /* A team of the machine may prepare a trade offer and send it. */
-extern "C" void CpuTrade_TryOffer(void *arg0) {
+extern "C" __declspec(noinline) void CpuTrade_TryOffer(void *arg0) {
     void *ctx;
     u8 *self = (u8 *)arg0;
     RosterPlan_GetShared();
@@ -5763,7 +5768,10 @@ int NumberMap_AreSame_63A030(void *arg0, void *arg1) {
 }
 typedef struct { u32 id:8; u8 b; u16 r; s32 x; f32 y; f32 z; s32 pad[2]; } R63A05C;
 void TeamList_GetLastPosition(s32 *, void *);
+/* Nothing reads these two. */
+#pragma force_active on
 const s32 lbl_1_rodata_3F2D0[2] = { 200, 0 };
+#pragma force_active reset
 const u32 gCpuTradeOdds[28] = {
     0, 0, 0, 10, 800, 700, 4, 700, 700, 2, 500, 50, 1, 170, 50, 1, 500, 120, 1, 900, 250, 3, 950, 650, 16, 950, 700,
     0
@@ -6152,7 +6160,9 @@ void* fn_1_63AB9C(void) {
     return lbl_1_bss_20990[0];
 }
 
+#pragma force_active on
 s32 lbl_1_data_156368[3] = { 30, 1, 10 };
+#pragma force_active reset
 s32 gTradeOtherPlayerDivisor = 30;
 s32 lbl_1_data_156378 = 50;
 s32 lbl_1_data_15637C[3] = { 10, 9, 4 };

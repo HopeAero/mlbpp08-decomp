@@ -1195,10 +1195,21 @@ game/success/success_faces.c:
 	.data       start:0x00048168 end:0x00048B40
 
 game/success/success_model.c:
-	.text       start:0x001D17A8 end:0x001D5A64
-	.rodata     start:0x00017AC0 end:0x00017D20
-	.data       start:0x00048B40 end:0x00048D58
-	.bss        start:0x000093D0 end:0x000093E0
+	.text       start:0x001D17A8 end:0x001D33B0
+	.rodata     start:0x00017AC0 end:0x00017B50
+	.data       start:0x00048B40 end:0x00048CC8
+	.bss        start:0x000093D0 end:0x000093D8
+
+game/success/success_blink_picture.c:
+	.text       start:0x001D33B0 end:0x001D3B74
+	.rodata     start:0x00017B50 end:0x00017B58
+	.data       start:0x00048CC8 end:0x00048CE8
+
+game/success/success_end_menu_screen.c:
+	.text       start:0x001D3B74 end:0x001D5A64
+	.rodata     start:0x00017B58 end:0x00017D20
+	.data       start:0x00048CE8 end:0x00048D58
+	.bss        start:0x000093D8 end:0x000093E0
 
 game/success/success_end_menu.c:
 	.text       start:0x001D5A64 end:0x001D6F5C
@@ -2887,10 +2898,15 @@ game/life/life_save_names_init.c:
 	.data       start:0x0013C6D0 end:0x0013C740
 
 game/life/life_place_picture_2.c:
-	.text       start:0x0049856C end:0x00498FA8
+	.text       start:0x0049856C end:0x00498B98
+	.data       start:0x0013C740 end:0x0013C8E8
+	.bss        start:0x0001DA28 end:0x0001DA30
+
+game/life/life_scene_queue.c:
+	.text       start:0x00498B98 end:0x00498FA8
 	.rodata     start:0x0002DA60 end:0x0002DAA8
-	.data       start:0x0013C740 end:0x0013C8F8
-	.bss        start:0x0001DA28 end:0x0001DA38
+	.data       start:0x0013C8E8 end:0x0013C8F8
+	.bss        start:0x0001DA30 end:0x0001DA38
 
 game/life/life_place_picture.c:
 	.text       start:0x00498FA8 end:0x004992B4
@@ -3744,10 +3760,19 @@ game/season/ui/search_choice_list_constants.c:
 	.rodata     start:0x0003C488 end:0x0003C490
 
 game/season/search_session_and_feats.c:
-	.text       start:0x005A06E0 end:0x005A6148
+	.text       start:0x005A06E0 end:0x005A3DEC
 	.rodata     start:0x0003C490 end:0x0003C578
-	.data       start:0x0014DB30 end:0x0014DE18
-	.bss        start:0x0001EC20 end:0x0001EC40
+	.data       start:0x0014DB30 end:0x0014DD88
+	.bss        start:0x0001EC20 end:0x0001EC28
+
+game/season/game_mode_parts.c:
+	.text       start:0x005A3DEC end:0x005A3FF4
+	.bss        start:0x0001EC28 end:0x0001EC38
+
+game/season/season_feats.c:
+	.text       start:0x005A3FF4 end:0x005A6148
+	.data       start:0x0014DD88 end:0x0014DE18
+	.bss        start:0x0001EC38 end:0x0001EC40
 
 game/season/player_pool_shared.c:
 	.text       start:0x005A6148 end:0x005A6190

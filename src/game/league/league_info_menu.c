@@ -728,11 +728,12 @@ extern "C" void TeamPitchList_AppendPlayerRow(void *, void *);
 typedef struct Table394EE0_1 { s32 v[15]; } Table394EE0_1;
 extern Table394EE0_1 lbl_1_rodata_27FA8;
 
+extern "C" const s32 lbl_1_rodata_27F80[10] = { 31, 3384, 2366, 1671, 3037, 537, 1706, 3102, 2124, 0 };
+
 extern "C" void LeagueInfoMenu_FillPitches(void * self_, s32 unused1) {
     Self394EE0 * self = (Self394EE0 *)self_;
     Obj394EE0 *o = self->o46ac;
 
-const s32 lbl_1_rodata_27F80[10] = { 31, 3384, 2366, 1671, 3037, 537, 1706, 3102, 2124, 0 };
     Table394EE0_1 t = lbl_1_rodata_27FA8;
     s32 i;
     void *obj = o->vf64();

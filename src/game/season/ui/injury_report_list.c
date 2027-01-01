@@ -16,7 +16,7 @@ extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void *lbl_1_data_14A9C0[];
 extern s32 lbl_1_data_14A9B0[];
 
-extern void* lbl_1_bss_1EC2C[];
+extern void *gGameModeCleanup;
 #pragma cplusplus on
 class Obj573F3C {
 public:
@@ -121,7 +121,7 @@ int ModeTools_DestroyBase(void *arg0_, int arg1) {
     return arg0;
 }
 
-void* fn_1_573FA8(void) { return lbl_1_bss_1EC2C[0]; }
+void *fn_1_573FA8(void) { return gGameModeCleanup; }
 
 #pragma cplusplus on
 /* Adds a scrolling injury report to the screen. */

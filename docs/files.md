@@ -29,10 +29,10 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`quick_play`](#quick_play) | Quick play, small-field match and simulated match | 11 |
 | [`practice`](#practice) | Practice mode | 13 |
 | [`home_run`](#home_run) | Home run mode | 6 |
-| [`success`](#success) | Success mode | 56 |
-| [`life`](#life) | MLB Life mode | 151 |
+| [`success`](#success) | Success mode | 58 |
+| [`life`](#life) | MLB Life mode | 152 |
 | [`league`](#league) | League mode: setup, schedule, tables, records and playoffs | 27 |
-| [`season`](#season) | Season mode: calendar, trades, contracts, growth | 72 |
+| [`season`](#season) | Season mode: calendar, trades, contracts, growth | 74 |
 | [`season/menu`](#seasonmenu) | Season mode: screens | 73 |
 | [`season/ui`](#seasonui) | Season mode: panels and lists | 128 |
 
@@ -660,7 +660,9 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`success_stage.c`](../src/game/success/success_stage.c) | `0x1CBD34` | `SuccessStage`, `SuccessDate`, `SuccessWipe`, `SuccessMap`, `SuccessTabButtons` |
 | [`success_log.c`](../src/game/success/success_log.c) | `0x1CE27C` | `SuccessLog`, `SuccessStage`, `SuccessBackground`, `SuccessWindow`, `SuccessFace` |
 | [`success_faces.c`](../src/game/success/success_faces.c) | `0x1CF488` | `SuccessFaces`, `SuccessStreaks`, `SuccessMark`, `SuccessStage`, `SuccessBackground` |
-| [`success_model.c`](../src/game/success/success_model.c) | `0x1D17A8` | `SuccessEndMenu`, `SuccessModel`, `BlinkPicture` |
+| [`success_model.c`](../src/game/success/success_model.c) | `0x1D17A8` | `SuccessModel` |
+| [`success_blink_picture.c`](../src/game/success/success_blink_picture.c) | `0x1D33B0` | `BlinkPicture` |
+| [`success_end_menu_screen.c`](../src/game/success/success_end_menu_screen.c) | `0x1D3B74` | `SuccessEndMenu` |
 | [`success_end_menu.c`](../src/game/success/success_end_menu.c) | `0x1D5A64` | `SuccessEndMenu`, `SuccessSaveMenu` |
 | [`success_save_menu.c`](../src/game/success/success_save_menu.c) | `0x1D6F5C` | `SuccessSaveMenu`, `PlayerSaveList` |
 | [`success_event.c`](../src/game/success/success_event.c) | `0x1D7BAC` | `SuccessTalk`, `SuccessEvent`, `SuccessScript`, `SuccessGift`, `Success` |
@@ -811,7 +813,8 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`life_player_box.c`](../src/game/life/life_player_box.c) | `0x4958E4` | `LifeGaugeHolder`, `FormIconHolder`, `PlayerPlateHolder`, `LifePlayerBox`, `LifeMode` |
 | [`life_player_data.c`](../src/game/life/life_player_data.c) | `0x4966E8` | `LifePastFile`, `LifePlayerData`, `LifeMode`, `LifeStats`, `LifeGameTime` |
 | [`life_save_names_init.c`](../src/game/life/life_save_names_init.c) | `0x498544` | - |
-| [`life_place_picture_2.c`](../src/game/life/life_place_picture_2.c) | `0x49856C` | `LifeSceneQueue`, `LifePastCheck`, `LifeCareerCheck`, `Life`, `SceneList` |
+| [`life_place_picture_2.c`](../src/game/life/life_place_picture_2.c) | `0x49856C` | `LifePastCheck`, `LifeCareerCheck`, `Life`, `SeasonSaveLoader`, `FileList` |
+| [`life_scene_queue.c`](../src/game/life/life_scene_queue.c) | `0x498B98` | `LifeSceneQueue`, `Life`, `SceneList`, `SceneInfo` |
 | [`life_place_picture.c`](../src/game/life/life_place_picture.c) | `0x498FA8` | `LifePlacePicture` |
 | [`life_day_plan.c`](../src/game/life/life_day_plan.c) | `0x4992B4` | `LifeSeason`, `LifeMoneyBox`, `NumberRollHolder`, `LifeDayPlan` |
 | [`life_prize_row.c`](../src/game/life/life_prize_row.c) | `0x49A564` | `LifePrizeRow` |
@@ -904,7 +907,9 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`player_search.c`](../src/game/season/player_search.c) | `0x58801C` | `PlayerSearch`, `SeasonFeats`, `SearchConditionList`, `Math`, `SearchConditionListIter` |
 | [`performance_score.c`](../src/game/season/performance_score.c) | `0x58F4FC` | `PlayerTable`, `Roster`, `PerformanceScore`, `LeagueBests`, `Player` |
 | [`majors_picker.c`](../src/game/season/majors_picker.c) | `0x595D28` | `MajorsPicker`, `Roster`, `PlayerSearchResultList` |
-| [`search_session_and_feats.c`](../src/game/season/search_session_and_feats.c) | `0x5A06E0` | `Player`, `SearchSession`, `SearchRowPictureList`, `SearchRowNumberList`, `SearchRowGradeList` |
+| [`search_session_and_feats.c`](../src/game/season/search_session_and_feats.c) | `0x5A06E0` | `SearchSession`, `SearchRowPictureList`, `SearchRowNumberList`, `SearchRowGradeList`, `SearchResultRow` |
+| [`game_mode_parts.c`](../src/game/season/game_mode_parts.c) | `0x5A3DEC` | `GameModeParts`, `Random`, `Roster` |
+| [`season_feats.c`](../src/game/season/season_feats.c) | `0x5A3FF4` | `Player`, `SeasonStats`, `SeasonFeats`, `SeasonPitching`, `EarnedPoints` |
 | [`player_pool_shared.c`](../src/game/season/player_pool_shared.c) | `0x5A6148` | `PlayerPool` |
 | [`team_news.c`](../src/game/season/team_news.c) | `0x5A6190` | `CleanupList`, `TeamNews`, `SpeechBalloon`, `ModeFormations` |
 | [`player_stat_records.c`](../src/game/season/player_stat_records.c) | `0x5A8C00` | `Player`, `SeasonStats`, `SeasonPitching`, `RowWidgetList`, `SeasonFielding` |

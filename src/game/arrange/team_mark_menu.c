@@ -224,7 +224,7 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec46A68;
 extern "C" {
 }
 
-const s32 lbl_1_rodata_2EC0[6] = { 0x1F, 0x687, 0xBDD, 0x929, 0x93B, 0x219 };
+extern "C" const s32 lbl_1_rodata_2EC0[6] = { 0x1F, 0x687, 0xBDD, 0x929, 0x93B, 0x219 };
 #define VEC46 ((f32 *(*)(Vec46A68 *, f32, f32, f32))(Math_SetVec4))
 
 #pragma cplusplus reset
