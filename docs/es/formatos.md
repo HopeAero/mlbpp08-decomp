@@ -16,7 +16,7 @@ Comprobado con el disco entero (RL8E54): los 2.423 archivos, 3.249 modelos y 20.
 
 ## `project.bin`
 
-`Project_*` en [`shape.c`](../../src/engine/model/shape.c). Los primeros 0x3D800 bytes dicen qué hay (`Project`, `ProjectEntry`, `ProjectPlaces`), y detrás van los archivos. El juego pide un archivo por su número (`FileLoader_Request(files, 0xB82)`), y la tabla tiene además su nombre: 0xB82 es `gamestartdemo.pack`.
+`Project_*` en [`shape.c`](../../src/engine/model/shape.c). Los primeros 0x3D800 bytes dicen qué hay (`Project`, `ProjectEntry`, `ProjectPlaces`), y detrás van los archivos. El juego pide un archivo por su número (`FileLoader_Request(files, FILE_gamestartdemo)`), y la tabla tiene además su nombre: 0xB82 es `gamestartdemo.pack`. [`files.h`](../../include/engine/file/files.h) tiene todos los nombres; `python tools/disc_files.py project.bin --header` lo vuelve a escribir.
 
 Para ver la lista o sacarlos de tu propia copia:
 
