@@ -676,7 +676,7 @@ void Ball_HandleOverthrow(void) {
                 } else {
                     if (field->runner[0].flags < 0) {
                         Play_SettleHitBases();
-                        field->unk56 = field->runner[0].from >> 1;
+                        field->hitBases = field->runner[0].from >> 1;
                     }
                     field->chargedError = -1;
                     field->chargedNumber = field->lastHolder;
@@ -1582,7 +1582,7 @@ static inline void limitTo(Probe *p, f32 most) {
 
 /* The sound of the ball against the fence or the seats. */
 static inline void hitSound(u32 hit) {
-    if (field->inningOver == 0 && (field->state != 4 || field->unk1 <= 1)) {
+    if (field->inningOver == 0 && (field->state != 4 || field->stateStep <= 1)) {
         if (hit & 0x24000) {
             if (field->overFence == 0 || field->bounces == 0) {
                 play(0x201B);
@@ -1756,7 +1756,7 @@ void Ball_PredictHit(u8 bend) {
     match->wallZ = field->ballZ;
     if (match->hitSide) {
         if (Match_IsHomeRunMode() || Match_IsPracticeMode() || QuickPlay_IsActive() || (Match_IsExhibitionMode() && gGameState[0xE] == 2) || gAtBat[0x37689]) {
-            if (!match->unk3D2 || gAtBat[0x375D8] == 2) {
+            if (!match->isDemo || gAtBat[0x375D8] == 2) {
                 if (match->hitSide != 5) {
                     match->hitSide = 0;
                 }

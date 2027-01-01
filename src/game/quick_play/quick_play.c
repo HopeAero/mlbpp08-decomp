@@ -862,7 +862,7 @@ void QuickPlay_AddOut(void) {
     ((MatchState *)gMatch)->outs++;
     SuccessMatch_ChangeOwnOutCount(1, 0xFF);
     SuccessMatch_CountOwnOut();
-    ((MatchState *)gMatch)->unk5C++;
+    ((MatchState *)gMatch)->outsSoFar++;
     Pitcher_CountOut();
     if (Announcer_Get() != 0) {
         Announcer_CallOuts(Announcer_Get());
@@ -904,7 +904,7 @@ void QuickPlay_NextBatter(void) {
 s32 Lineup_FindSlot(u32 arg0, u8 *arg1) {
     s32 ret = -1;
     s32 i;
-    u32 n = 9 + (((MatchState *)gMatch)->unk29 != 0);
+    u32 n = 9 + (((MatchState *)gMatch)->hasDesignatedHitter != 0);
     for (i = 0; i < n; arg1 += 6, i++) {
         if (arg0 == arg1[8]) {
             ret = i;
@@ -916,7 +916,7 @@ s32 Lineup_FindSlot(u32 arg0, u8 *arg1) {
 
 /* Quick play: carries out the change the machine has decided. */
 void QuickPlay_ApplySubstitution(void) {
-    gQuickPlaySubstitutions[((MatchState *)gMatch)->unk4E]();
+    gQuickPlaySubstitutions[((MatchState *)gMatch)->cpuSubKind]();
 }
 
 void fn_1_71FA00(void) {
@@ -925,7 +925,7 @@ void fn_1_71FA00(void) {
 /* Quick play: brings a new pitcher in. */
 void QuickPlay_ChangePitcher(void) {
     Lineup_BringInFielder(((MatchState *)gMatch)->unk4F, ((MatchState *)gMatch)->unk50);
-    ((MatchState *)gMatch)->unk4E = 0;
+    ((MatchState *)gMatch)->cpuSubKind = 0;
     ((MatchState *)gMatch)->unk51 = 0;
 }
 
@@ -933,7 +933,7 @@ void QuickPlay_ChangePitcher(void) {
 void QuickPlay_SendPinchHitter(void) {
     Lineup_BringInPinchHitter(((MatchState *)gMatch)->unk4F, ((MatchState *)gMatch)->unk50);
     ((u8 *)gAtBat[0])[0x375C5] = ((MatchState *)gMatch)->batter.player;
-    ((MatchState *)gMatch)->unk4E = 0;
+    ((MatchState *)gMatch)->cpuSubKind = 0;
     ((MatchState *)gMatch)->unk51 = 0;
 }
 
@@ -947,14 +947,14 @@ void QuickPlay_SendPinchRunner(void) {
     s32 r = Lineup_FindSlot(gMatch[0x19F38 + idx], ((MatchState *)gMatch)->teams[0]);
     gMatch[0x19F38 + idx] = *(((MatchState *)gMatch)->teams[0] + a * 6 + 8);
     Lineup_BringInPinchRunner(a, r);
-    ((MatchState *)gMatch)->unk4E = 0;
+    ((MatchState *)gMatch)->cpuSubKind = 0;
     ((MatchState *)gMatch)->unk51 = 0;
 }
 
 /* Quick play: brings a new fielder in. */
 void QuickPlay_ChangeFielder(void) {
     Lineup_BringInFielder(((MatchState *)gMatch)->unk4F, ((MatchState *)gMatch)->unk50);
-    ((MatchState *)gMatch)->unk4E = 0;
+    ((MatchState *)gMatch)->cpuSubKind = 0;
     ((MatchState *)gMatch)->unk51 = 0;
 }
 
@@ -962,7 +962,7 @@ extern void Lineup_SwapPositions(u8, u8);
 /* Quick play: two fielders change places. */
 void QuickPlay_SwapFielders(void) {
     Lineup_SwapPositions(((MatchState *)gMatch)->unk4F, ((MatchState *)gMatch)->unk50);
-    ((MatchState *)gMatch)->unk4E = 0;
+    ((MatchState *)gMatch)->cpuSubKind = 0;
     ((MatchState *)gMatch)->unk51 = 0;
 }
 
@@ -1827,11 +1827,11 @@ void QuickPlay_ApplyHitResult(void) {
         QuickPlay_ResolveFlyOut();
         break;
     case 0x6F ... 0x74:
-        ((MatchState *)gMatch)->unk5C++;
+        ((MatchState *)gMatch)->outsSoFar++;
         QuickPlay_ResolveSingle(0);
         break;
     case 0x75 ... 0x77:
-        ((MatchState *)gMatch)->unk5C++;
+        ((MatchState *)gMatch)->outsSoFar++;
         QuickPlay_ScoreFlyOnError();
         QuickPlay_ResolveSingle(0);
         break;
@@ -2047,7 +2047,7 @@ void QuickPlay_ResolveSingle(s32 arg0) {
     extern void Bases_ScoreRunner(s32);
 
     if (*((u8 *)gAtBat[0] + 0x37772) != 0) {
-        if (((MatchState *)gMatch)->inning < ((MatchState *)gMatch)->unk1 && (u8)QuickPlay_RollScoreFromSecond()) {
+        if (((MatchState *)gMatch)->inning < ((MatchState *)gMatch)->innings && (u8)QuickPlay_RollScoreFromSecond()) {
             Match_LogResult((void *)(u32)*(u16 *)((u8 *)gAtBat[0] + 0x375BA), (void *)(u32)(u8)(arg0 + 2));
             Bases_ScoreRunner(3);
             Bases_ScoreRunner(2);
@@ -2772,7 +2772,7 @@ u8 QuickPlay_TryBunt(void) {
 void QuickPlay_StartMatch(void) {
     ((MatchState *)gMatch)->unk88 = 1;
     if (Match_IsSuccessMode() == 0) {
-        ((MatchState *)gMatch)->unk6CF = 4;
+        ((MatchState *)gMatch)->cpuPitchLevel = 4;
         ((MatchState *)gMatch)->unk6D0 = 4;
         ((MatchState *)gMatch)->level = 4;
         ((MatchState *)gMatch)->runLevel = 4;
@@ -2828,7 +2828,7 @@ void QuickPlay_CountHomeRunKind(void) {
         Stats_AddOne(((MatchState *)gMatch)->batter.unk10 + 0x2F);
         (((MatchState *)gMatch)->batter.unk10)[0x35] |= 2;
     }
-    if (((MatchState *)gMatch)->bottom != 0 && ((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->unk1) {
+    if (((MatchState *)gMatch)->bottom != 0 && ((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->innings) {
         if (Match_GetBattingDeficit() < Bases_CountOccupied() + 1) {
             ((F723C0C *)(((MatchState *)gMatch)->batter.unk10 + 0x33))->b++;
             (((MatchState *)gMatch)->batter.unk10)[0x35] |= 1;

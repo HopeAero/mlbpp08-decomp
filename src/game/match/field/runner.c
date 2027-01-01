@@ -1049,9 +1049,9 @@ static inline void fn_1_3D248C_Seek(unsigned char *w, int i) {
 
 static inline void fn_1_3D248C_Add2(float add) {
     float lim = gArmThrowPace[16];
-    *(float *)(gField + (s32)((FieldPlay *)gField)->unk3254 * 0x150 + 0x3d0) += add;
-    if (*(float *)(gField + (s32)((FieldPlay *)gField)->unk3254 * 0x150 + 0x3d0) >= lim) {
-        *(float *)(gField + (s32)((FieldPlay *)gField)->unk3254 * 0x150 + 0x3d0) = lim;
+    *(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x3d0) += add;
+    if (*(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x3d0) >= lim) {
+        *(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x3d0) = lim;
     }
 }
 
@@ -2642,7 +2642,7 @@ void Runner_TurnToNextBase(void) {
     s32 hurry = 0;
     u8 turn;
     if (field_3DFF54->nowRunner == 0) {
-        if (gMatch->play == 0 && (runner_3DFF54->from == 2 || runner_3DFF54->from == 4 || runner_3DFF54->from == 6) && field_3DFF54->unk19 != 0 && Traits_HasOwnManner(field_3DFF54->runner[field_3DFF54->nowRunner].action) == 0 && field_3DFF54->unkE7 != 3 && field_3DFF54->unk10 == 0) {
+        if (gMatch->play == 0 && (runner_3DFF54->from == 2 || runner_3DFF54->from == 4 || runner_3DFF54->from == 6) && field_3DFF54->runs != 0 && Traits_HasOwnManner(field_3DFF54->runner[field_3DFF54->nowRunner].action) == 0 && field_3DFF54->unkE7 != 3 && field_3DFF54->unk10 == 0) {
             hurry = 1;
         }
         field_3DFF54->unk276 |= 1;
@@ -3341,7 +3341,7 @@ void Runner_UpdateWalkToDugout(void) {
         {
             Point_3E64E4 to = *(Point_3E64E4 *)Ballpark_GetBattingDugout(gStadium);
             straight = 0;
-            if (gMatch->unk3C8 == 5 || runner_3DFF54->z < -29.099998f) {
+            if (gMatch->phase == 5 || runner_3DFF54->z < -29.099998f) {
                 straight = 1;
             } else if (to.x * runner_3DFF54->x < 0.0f) {
                 if (runner_3DFF54->z < -19.4f) {
@@ -3478,7 +3478,7 @@ typedef struct Team_3E69C4 {
 static inline void mark_3E69C4(void) {
         u32 j;
     s32 i = field_3DFF54->nowRunner;
-    u32 n = gMatch->unk29 != 0 ? 10 : 9;
+    u32 n = gMatch->hasDesignatedHitter != 0 ? 10 : 9;
         for (j = 0; j < n; j++) {
         if ((*(Team_3E69C4 **)(((u8 *)gMatch) + 0x20000 - 0x6110))->member[j].number == field_3DFF54->runner[i].matchSlot[0]) {
             (*(Team_3E69C4 **)(((u8 *)gMatch) + 0x20000 - 0x6110))->member[j].flags |= 8;
@@ -3632,7 +3632,7 @@ void Runner_RecordBaseReached(s32 arg0) {
         if (arg0 != 0) {
             field_3DFF54->unkF++;
             if (field_3DFF54->foul == 0 && field_3DFF54->inningOver == 0 && field_3DFF54->runner[0].flags >= 0 && field_3DFF54->unkF == 1 && field_3DFF54->unkB == 1) {
-                if (field_3DFF54->unk19 != 0 || field_3DFF54->unk18 != 0) {
+                if (field_3DFF54->runs != 0 || field_3DFF54->unk18 != 0) {
                     if (CommentaryTask_Get() != 0) {
                         CommentaryTask_CallSqueezeSuccess(CommentaryTask_Get());
                     }
@@ -3799,7 +3799,7 @@ void Runner_TryScore(void) {
     Umpire_CallSafeAtHome();
     Runner_MarkUnearnedRun(field_3DFF54->nowRunner);
     Bases_ScoreRunner(field_3DFF54->nowRunner);
-    field_3DFF54->unk19++;
+    field_3DFF54->runs++;
     if (CommentaryTask_Get() != 0) {
         CommentaryTask_CallRunScored(CommentaryTask_Get());
     }
@@ -3996,10 +3996,10 @@ void Runner_AwardNextBase(s32 arg0) {
 /* At the end of a play writes how many bases the batter's hit was worth. */
 void Play_RecordBatterBases(void) {
     if (((FieldPlay *)gField)->unk22 == 0 && (s8)(u8)((FieldPlay *)gField)->runner[0].from >= 2) {
-        s8 v = ((FieldPlay *)gField)->unk56;
+        s8 v = ((FieldPlay *)gField)->hitBases;
         if (v == -0x80 || v == -1) return;
         Play_SettleHitBases();
-        ((FieldPlay *)gField)->unk56 = (s8)(u8)((FieldPlay *)gField)->runner[0].from >> 1;
+        ((FieldPlay *)gField)->hitBases = (s8)(u8)((FieldPlay *)gField)->runner[0].from >> 1;
     }
 }
 
@@ -5107,7 +5107,7 @@ static inline void award_3EBA8C(s32 kind) {
 static inline void credit_3EBA8C(void) {
     if (runner_3DFF54->flags & 0x800) {
         runner_3DFF54->flags &= ~0x800;
-        gMatch->unk5C++;
+        gMatch->outsSoFar++;
         hit_3EBA8C[field_3DFF54->nowRunner].done = 1;
     }
 }
@@ -5120,7 +5120,7 @@ static inline void lost_3EBA8C(void) {
 static inline void first_3EBA8C(void) {
     if (hit_3EBA8C[0].done == 0) {
         hit_3EBA8C[field_3DFF54->nowRunner].done = 1;
-        gMatch->unk5C++;
+        gMatch->outsSoFar++;
     }
 }
 /* the runner in turn has got as far as he had to: decides what the play is worth */
@@ -5166,7 +5166,7 @@ void Runner_ResolveAdvance(void) {
             }
         }
         if (field_3DFF54->inningOver == 0 && (field_3DFF54->runner[3].forceDir | field_3DFF54->runner[2].forceDir | (field_3DFF54->runner[0].forceDir | field_3DFF54->runner[1].forceDir)) == 0 && field_3DFF54->groundRuleDouble == 0 && field_3DFF54->unk18 != 0) {
-            field_3DFF54->unk19 = field_3DFF54->unk18;
+            field_3DFF54->runs = field_3DFF54->unk18;
             Play_RecordWaitingRuns();
             Sound_PlayRunScored();
             if (CommentaryTask_Get() != 0) {
@@ -5199,7 +5199,7 @@ s32 Play_AnnounceBuntOut(u32 arg0) {
     if (arg0 != 0 || field_3DFF54->foul != 0 || field_3DFF54->unk22 != 0 || field_3DFF54->unk10 >= 2) {
         if (field_3DFF54->unkF == 0 && last_3EBF04()) {
             if (match_3E8204->base[3].number != 0xFF) {
-                if (field_3DFF54->unk19 != 0 || field_3DFF54->unk18 != 0) {
+                if (field_3DFF54->runs != 0 || field_3DFF54->unk18 != 0) {
                     return 1;
                 }
                 if (arg0 == 3) {
@@ -5217,7 +5217,7 @@ s32 Play_AnnounceBuntOut(u32 arg0) {
         }
     } else if (field_3DFF54->unkF != 0) {
         if (match_3E8204->base[3].number != 0xFF) {
-            if (field_3DFF54->unk19 == 0 && field_3DFF54->unk18 == 0) {
+            if (field_3DFF54->runs == 0 && field_3DFF54->unk18 == 0) {
                 return 1;
             }
             if (CommentaryTask_Get() != 0) {
@@ -5295,7 +5295,7 @@ static inline s32 forced_3EC2B4(void) {
 }
 static inline void close_3EC2B4(void) {
     if (field_3DFF54->inningOver == 0 && forced_3EC2B4() == 0 && field_3DFF54->groundRuleDouble == 0 && field_3DFF54->unk18 != 0) {
-        field_3DFF54->unk19 = field_3DFF54->unk18;
+        field_3DFF54->runs = field_3DFF54->unk18;
         Play_RecordWaitingRuns();
         Sound_PlayRunScored();
         if (CommentaryTask_Get() != 0) {
@@ -5327,13 +5327,13 @@ void Runner_SetOut(u32 arg0) {
     if (field_3DFF54->runner[arg0].from < (field_3DFF54->runner[arg0].startBase + 1) * 2 && (field_3DFF54->runner[arg0].flags & 0x20)) {
         field_3DFF54->unk11++;
     }
-    field_3DFF54->unk1C7 = gMatch->unk5C;
+    field_3DFF54->unk1C7 = gMatch->outsSoFar;
     if (hit_3EBA8C[(u8)arg0].done != 0) {
         if (arg0 != 0 && field_3DFF54->firstTouch != 0 && field_3DFF54->firstTouch < 7 && (field_3DFF54->runner[arg0].startBase + 1) * 2 > field_3DFF54->runner[arg0].from && (gMatch->play == 0 || gMatch->play == 4)) {
-            gMatch->unk5C++;
+            gMatch->outsSoFar++;
         }
     } else {
-        gMatch->unk5C++;
+        gMatch->outsSoFar++;
     }
     if (gMatch->outs < 3) {
         gMatch->outs++;
@@ -5595,20 +5595,20 @@ void Play_ScoreFieldersChoice(void) {
     if (match_3E8204->unk3B == 0 || match_3E8204->unk3B == 4) {
         
         if (hit_3EBA8C[0].done != 0) {
-            gMatch->unk5C++;
+            gMatch->outsSoFar++;
             past_3ED064();
             hold_3ED064();
         } else if (match_3E8204->base[1].number != 0xFF && hit_3EBA8C[1].done != 0) {
             hit_3EBA8C[0].done = 1;
-            gMatch->unk5C++;
+            gMatch->outsSoFar++;
             hold_3ED064();
         } else if (match_3E8204->base[2].number != 0xFF && gAtBat[0x37ce1] != 0) {
             hit_3EBA8C[0].done = 1;
-            gMatch->unk5C++;
+            gMatch->outsSoFar++;
             hold_3ED064();
         } else if (match_3E8204->base[3].number != 0xFF && gAtBat[0x37ce9] != 0) {
             hit_3EBA8C[0].done = 1;
-            gMatch->unk5C++;
+            gMatch->outsSoFar++;
             hold_3ED064();
         } else {
             hold_3ED064();
@@ -5620,7 +5620,7 @@ void Play_ScoreFieldersChoice(void) {
 static inline void mark_3ED368(s32 i) {
     if (i >= 0 && hit_3EBA8C[i].done == 0) {
         hit_3EBA8C[i].done = 1;
-        gMatch->unk5C++;
+        gMatch->outsSoFar++;
     }
 }
 static inline void hit_3ED368(void) {

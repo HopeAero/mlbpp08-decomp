@@ -254,7 +254,7 @@ void CpuSub_PickPinchRunners(void) {
     u32 row;
 
     if (hasFieldersLeft()) {
-        level = (u32)gMatch->unk1 / 3;
+        level = (u32)gMatch->innings / 3;
         {
             u32 bases[3] = { 3, 3, 3 };
 
@@ -636,7 +636,7 @@ void CpuSub_UpdateWarmUps(s32 arg0) {
             p[0x802] = *(outer - 0x79B0);
             break;
         }
-        ret = gMatch->unk4E != 0;
+        ret = gMatch->cpuSubKind != 0;
     }
     if (ret == 0) {
         gAtBat->unk3864C = 0;
@@ -680,11 +680,11 @@ s32 CpuSub_OrderPinchHitter(void) {
         }
         game[0x4F] = swap;
         gMatch->unk50 = index;
-        gMatch->unk4E = 2;
+        gMatch->cpuSubKind = 2;
         gMatch->unk51 = 1;
         break;
     }
-    return gMatch->unk4E != 0;
+    return gMatch->cpuSubKind != 0;
 }
 
 #pragma ppc_iro_level 1
@@ -735,12 +735,12 @@ s32 CpuSub_OrderPinchRunner(void) {
             }
             game[0x4F] = swap;
             gMatch->unk50 = n;
-            gMatch->unk4E = 3;
+            gMatch->cpuSubKind = 3;
             gMatch->unk51 = 1;
             break;
         }
     }
-    return gMatch->unk4E != 0;
+    return gMatch->cpuSubKind != 0;
 }
 
 /* Orders the changes of position and of pitcher that the plan of the machine has. */
@@ -778,7 +778,7 @@ s32 CpuSub_OrderPitcher(void) {
             }
             game[0x4F] = swap;
             gMatch->unk50 = index;
-            gMatch->unk4E = 5;
+            gMatch->cpuSubKind = 5;
             gMatch->unk51 = 1;
             break;
         }
@@ -816,12 +816,12 @@ s32 CpuSub_OrderPitcher(void) {
             (*(u8 **)(match + 0x19EF4))[0x887] = side->unk4;
             gMatch->unk4F = to;
             gMatch->unk50 = from;
-            gMatch->unk4E = 1;
+            gMatch->cpuSubKind = 1;
             gMatch->unk51 = 1;
             break;
         }
     }
-    return gMatch->unk4E != 0;
+    return gMatch->cpuSubKind != 0;
 }
 
 /* Orders the changes of position and of fielders that the plan of the machine has. */
@@ -867,7 +867,7 @@ s32 CpuSub_OrderFielders(void) {
             }
             game[0x4F] = swap;
             gMatch->unk50 = index;
-            gMatch->unk4E = 5;
+            gMatch->cpuSubKind = 5;
             gMatch->unk51 = 1;
             break;
         }
@@ -895,12 +895,12 @@ s32 CpuSub_OrderFielders(void) {
             }
             match[0x4F] = to;
             gMatch->unk50 = from;
-            gMatch->unk4E = 4;
+            gMatch->cpuSubKind = 4;
             gMatch->unk51 = 1;
             break;
         }
     }
-    return gMatch->unk4E != 0;
+    return gMatch->cpuSubKind != 0;
 }
 
 #pragma ppc_iro_level reset

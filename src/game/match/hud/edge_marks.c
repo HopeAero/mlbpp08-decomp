@@ -280,7 +280,7 @@ void Match_RequestHudFiles(void) {
     if (Input_GetControllerType(0) == 0) {
         ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0xDAF);
     }
-    if (gMatch->unk3D2 == 1) {
+    if (gMatch->isDemo == 1) {
         ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x665);
     }
     if (Match_IsHomeRunMode() == 0) {

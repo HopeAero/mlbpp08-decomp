@@ -564,8 +564,8 @@ s32 CpuBat_ChooseSwingOrTake(void) {
     limit += 0.0039999997f * ((lead > -5 ? (lead < 5 ? lead : 5) : -5) + 5);
     limit += 0.0026666666f * batter->patience;
     limit += 0.04f * ((s8)Traits_GetPatience(batter->record) + 1);
-    if (gMatch->inning <= gMatch->unk1) {
-        limit += 0.04f * gMatch->inning / gMatch->unk1;
+    if (gMatch->inning <= gMatch->innings) {
+        limit += 0.04f * gMatch->inning / gMatch->innings;
     } else {
         limit += 0.04f;
     }

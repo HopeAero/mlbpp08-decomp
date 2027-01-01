@@ -1065,7 +1065,7 @@ void PracticeState_StartPractice(u8 *arg0) {
             Sound_PlayMusic(Engine_GetSound(), 0x3C3B, 0);
         }
     }
-    ((MatchState *)gMatch)->unk2C = 0;
+    ((MatchState *)gMatch)->isStepDone = 0;
     ((MatchState *)gMatch)->unk2B = 1;
     ((MatchState *)gMatch)->unk3C = 0;
     Match_RefreshPlace();
@@ -1101,7 +1101,7 @@ void PracticeState_StartBattingCount(u8 *arg0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x40A);
             }
         } else {
-            ((MatchState *)gMatch)->unk6CF = 3;
+            ((MatchState *)gMatch)->cpuPitchLevel = 3;
         }
     }
     PracticeState_NextStep(arg0 + 0x3AA8);
@@ -1133,12 +1133,12 @@ void PracticeState_ChooseKind(u8 *arg0) {
 void PracticeState_StartBaserunning(u8 *arg0) {
     extern void *gField;
     extern void PracticeState_NextStep(void *);
-    ((MatchState *)gMatch)->unk2C = 0;
+    ((MatchState *)gMatch)->isStepDone = 0;
     ((MatchState *)gMatch)->unk2B = 2;
     ((MatchState *)gMatch)->unk3C = 0;
     ((FieldPlay *)gField)->state = 0;
     Match_RefreshPlace();
-    ((MatchState *)gMatch)->unk8 = 2;
+    ((MatchState *)gMatch)->atBatView = 2;
     PracticeState_NextStep(arg0 + 0x3AA8);
 }
 
@@ -1152,7 +1152,7 @@ void PracticeState_StartBaserunningPlay(u8 *arg0)
 /* One frame of baserunning practice; after a second the pause is allowed. */
 void PracticeState_UpdateBaserunning(u8 *arg0) {
     extern u8 *gAtBat;
-    if (((MatchState *)gMatch)->unk3CA < 2) {
+    if (((MatchState *)gMatch)->step < 2) {
         if (gAtBat[0x3756D] > 0x3C) {
             ((MatchState *)gMatch)->unk21 = 0;
             Match_ReadPauseButton();
@@ -1210,8 +1210,8 @@ void PracticeState_UpdateFielding(u8 *arg0) {
     extern void FieldingPractice_Update(void);
     if (((MatchState *)gMatch)->unk22 == 0) {
         FieldingPractice_Update();
-        if (((MatchState *)gMatch)->unk2C != 0) {
-            ((MatchState *)gMatch)->unk2C = 0;
+        if (((MatchState *)gMatch)->isStepDone != 0) {
+            ((MatchState *)gMatch)->isStepDone = 0;
             ((MatchState *)gMatch)->unk2B = 2;
             Match_RefreshPlace();
             lbl_1_bss_1E138[0] = 2;
@@ -1254,8 +1254,8 @@ void PracticeState_StartFieldingPlay(u8 *arg0)
 {
     void PlayTask_LaunchPlay(void);
     void PracticeState_NextStep(void *);
-    ((MatchState *)gMatch)->unk3C8 = 4;
-    ((MatchState *)gMatch)->unk3CA = 0;
+    ((MatchState *)gMatch)->phase = 4;
+    ((MatchState *)gMatch)->step = 0;
     PlayTask_LaunchPlay();
     PracticeState_NextStep(arg0 + 0x3AA8);
 }
@@ -1324,7 +1324,7 @@ void PracticeState_PrepareNextFielding(u8 *arg0)
         if (((MatchState *)gMatch)->unk61 == 0) {
             ((MatchState *)gMatch)->unk61 = 2;
         }
-        ((MatchState *)gMatch)->unk2C = 0;
+        ((MatchState *)gMatch)->isStepDone = 0;
         PracticeState_SetStep((s32 *)(arg0 + 0x3aa8), 9);
     }
 }
@@ -1333,15 +1333,15 @@ void PracticeState_PrepareNextFielding(u8 *arg0)
 void PracticeState_UpdateFullAtBat(u8 *arg0) {
     if (((MatchState *)gMatch)->unk22 == 0) {
         AtBat_Update();
-        if (((MatchState *)gMatch)->unk2C != 0) {
-            ((MatchState *)gMatch)->unk2C = 0;
+        if (((MatchState *)gMatch)->isStepDone != 0) {
+            ((MatchState *)gMatch)->isStepDone = 0;
             ((MatchState *)gMatch)->unk2B = 2;
             Match_RefreshPlace();
             lbl_1_bss_1E138[0] = 2;
             Fade_CoverWith(1, 0, 0, 0);
             PracticeState_SetStep((s32 *)(arg0 + 0x3AA8), 0x15);
         } else if (((MatchState *)gMatch)->unk3A != 0) {
-            if (((MatchState *)gMatch)->unk3D4 != 0) {
+            if (((MatchState *)gMatch)->isReplay != 0) {
                 ((MatchState *)gMatch)->unk3A = 0;
             } else {
                 PracticeState_SetStep((s32 *)(arg0 + 0x3AA8), 0x14);
@@ -1357,7 +1357,7 @@ void PracticeState_UpdateFullAtBat(u8 *arg0) {
     } else {
         ((MatchState *)gMatch)->outs = 0;
         ((MatchState *)gMatch)->bottom = 0;
-        ((MatchState *)gMatch)->unk5C = 0;
+        ((MatchState *)gMatch)->outsSoFar = 0;
     }
 }
 
@@ -1366,7 +1366,7 @@ void PracticeState_EndFullAtBat(u8 *arg0) {
     extern u8 *gMatch;
     void PracticeState_SetStep(s32 *, s32);
     Match_FinishPlay();
-    ((MatchState *)gMatch)->unk3CA = 0;
+    ((MatchState *)gMatch)->step = 0;
     PracticeState_SetStep((s32 *)(arg0 + 0x3AA8), 0x13);
 }
 
@@ -1396,8 +1396,8 @@ void PracticeState_StartFullPlay(u8 *arg0)
 {
     void PlayTask_LaunchPlay(void);
     void PracticeState_NextStep(void *);
-    ((MatchState *)gMatch)->unk3C8 = 4;
-    ((MatchState *)gMatch)->unk3CA = 0;
+    ((MatchState *)gMatch)->phase = 4;
+    ((MatchState *)gMatch)->step = 0;
     PlayTask_LaunchPlay();
     PracticeState_NextStep(arg0 + 0x3AA8);
 }
@@ -1415,8 +1415,8 @@ void PracticeState_FadeInFullPlay(u8 *arg0)
 void PracticeState_UpdateFullPlay(u8 *arg0)
 {
     void PracticeState_NextStep(void *);
-    if (((MatchState *)gMatch)->unk2C != 0) {
-        ((MatchState *)gMatch)->unk2C = 0;
+    if (((MatchState *)gMatch)->isStepDone != 0) {
+        ((MatchState *)gMatch)->isStepDone = 0;
         PracticeState_NextStep(arg0 + 0x3aa8);
     }
     ((MatchState *)gMatch)->outs = 0;
@@ -1536,7 +1536,7 @@ void PracticeState_WaitEndFade(u8 *arg0)
 {
     void PracticeState_NextStep(void *);
     if (Fade_IsRunning() == 0) {
-        ((MatchState *)gMatch)->unk3CA = 0;
+        ((MatchState *)gMatch)->step = 0;
         lbl_1_bss_1E138[0] = 1;
         *(s32 *)(arg0 + 0x44) = 1;
         PracticeState_NextStep(arg0 + 0x3aa8);
@@ -1697,7 +1697,7 @@ extern "C" void PracticeState_SwitchBatterSide(u8 *arg0) {
         Match_ResumeFromPause();
         *(s32 *)(arg0 + 0x44) = 10;
         PracticeState_SetStep((s32 *)(arg0 + 0x3AA8), 2);
-    } else if (((MatchState *)gMatch)->unk24 != 0) {
+    } else if (((MatchState *)gMatch)->pauseChoice != 0) {
         PracticeState_SetStep((s32 *)(arg0 + 0x3AA8), 3);
     }
     if (Player_GetBattingSide(*(void **)(gMatch + 0x20000 - 0x60F0)) != 2) {
@@ -1779,8 +1779,8 @@ void PracticeState_FadeOutPause(u8 *arg0)
 /* Waits until the picture is covered (practice). */
 void PracticeState_WaitPauseFade(u8 *arg0) {
     if (Fade_IsRunning() == 0) {
-        ((MatchState *)gMatch)->unk3C8 = 9;
-        ((MatchState *)gMatch)->unk3CA = 0;
+        ((MatchState *)gMatch)->phase = 9;
+        ((MatchState *)gMatch)->step = 0;
         lbl_1_bss_1E138[0] = 1;
         *(s32 *)(arg0 + 0x44) = 1;
         PracticeState_NextStep(arg0 + 0x3AA8);
@@ -1803,7 +1803,7 @@ void PracticeState_ClosePauseViews(u8 *arg0) {
 
 /* Leaves if the player quit; otherwise goes to the chosen screen (practice). */
 void PracticeState_ChoosePauseExit(u8 *arg0) {
-    if (((MatchState *)gMatch)->unk24 == 2) {
+    if (((MatchState *)gMatch)->pauseChoice == 2) {
         PauseMenu_Close(*(void **)(arg0 + 0x54));
         PracticeState_SetStep((s32 *)(arg0 + 0x3AA8), 0x12);
     } else {

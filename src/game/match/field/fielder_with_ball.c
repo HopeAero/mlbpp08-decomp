@@ -1222,7 +1222,7 @@ void Fielder_WaitAfterWall(void) {
                 }
                 gField->askedBase = r;
                 gField->throwDistance = pow;
-                gField->unkAE = *(s16 *)&ang;
+                gField->throwWay = *(s16 *)&ang;
                 Fielder_SetStep(7);
             }
             return;
@@ -1725,7 +1725,7 @@ void Fielder_ThrowToOrderedBase(void) {
             gField->askedBase = r;
             ((u8 *)gField)[0x3205] = r;
             gField->throwDistance = pow;
-            gField->unkAE = *(s16 *)&ang;
+            gField->throwWay = *(s16 *)&ang;
             Fielder_StartThrow();
             ((u8 *)gField)[0x24] = r;
         }

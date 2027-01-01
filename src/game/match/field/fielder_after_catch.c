@@ -449,7 +449,7 @@ void Fielder_WaitAfterCatch(void) {
         Fielder_SetStep(2);
         return;
     }
-    if (Fielder_IsInStretchCatch(PLAY_35A750->now) == 0 && PLAY_35A750->unkAE >= 0) {
+    if (Fielder_IsInStretchCatch(PLAY_35A750->now) == 0 && PLAY_35A750->throwWay >= 0) {
         Fielder_FaceThrowTarget();
         return;
     }
@@ -613,7 +613,7 @@ void Fielder_RunToBase(void) {
         } else {
             Fielder_PlayIdleMotion(PLAY_35A750->now);
             Fielder_SetStep(6);
-            if (PLAY_35A750->unk1 != 0) {
+            if (PLAY_35A750->stateStep != 0) {
                 MAN_35A750->number = 0;
             }
         }

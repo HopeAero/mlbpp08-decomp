@@ -777,7 +777,7 @@ void MilestonePanel_CheckMilestone(void *arg0, s32 type, s32 kind, s32 *outId, u
             }
             added = (((MatchState *)gMatch)->fielder[0].record)[0x10];
         }
-        if (((s32 (*)(void))Match_GetBattingDeficit)() > 0 && ((MatchState *)gMatch)->unk1 == 9 && ((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->unk1) {
+        if (((s32 (*)(void))Match_GetBattingDeficit)() > 0 && ((MatchState *)gMatch)->innings == 9 && ((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->innings) {
             if (((s32 (*)(void))Match_IsPerfectGame)() != 0) {
                 check21 = 1;
             } else if (((s32 (*)(void))Match_IsNoHitter)() != 0) {

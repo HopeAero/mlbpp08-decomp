@@ -980,7 +980,7 @@ static inline s32 counts112DA4(s32 kind, u8 ours, u8 theirs, s32 diff) {
     s32 ok = 0;
     switch (kind) {
     case 0:
-        if (gMatch->unk1A122 <= 1 && Match_GetSide(gMatch->unk1A122) == (u8 *)gMatch->unk78) ok = 1;
+        if (gMatch->unk1A122 <= 1 && Match_GetSide(gMatch->unk1A122) == (u8 *)gMatch->winner) ok = 1;
         break;
     case 1:
         if (gMatch->unk1A123 <= 1) ok = 1;
@@ -995,7 +995,7 @@ static inline s32 counts112DA4(s32 kind, u8 ours, u8 theirs, s32 diff) {
         if (abs(diff) == 1) ok = 1;
         break;
     case 5:
-        if (gMatch->unk1 < gMatch->inning) ok = 1;
+        if (gMatch->innings < gMatch->inning) ok = 1;
         break;
     }
     return ok;
@@ -1082,7 +1082,7 @@ static inline void players112DA4(Stat112DA4 *w, s32 team) {
    and best marks. */
 void ProfileMatch_AddFeats(s32 self, Stat112DA4 *w, s32 team) {
     s32 i;
-    if (gMatch->unk1 >= 9 && !Flag112DA4()) {
+    if (gMatch->innings >= 9 && !Flag112DA4()) {
         records112DA4(w, team);
         players112DA4(w, team);
         for (i = 0; i < 10; i++) {

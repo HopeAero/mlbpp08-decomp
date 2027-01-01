@@ -1186,7 +1186,7 @@ extern "C" void PlayScene_UpdateVisibility(u8 *arg0) {
     if ((u8)(n + 0xFF) <= 8 && self->objF0[n - 1] && !self->objF0[n - 1]->vf38()) {
         SHOW_378BD8(self->obj98[4], 0);
     }
-    if (((FieldPlay *)gField)->unk5C5C == 4 &&
+    if (((FieldPlay *)gField)->cameraKind == 4 &&
         ((MatchTeam *)((MatchState *)gMatch)->home)->runs == ((MatchTeam *)((MatchState *)gMatch)->away)->runs) {
         if (self->obj114[0]) {
             FieldBat_SetVisible(self->obj114[0], 0);
@@ -1291,7 +1291,7 @@ extern "C" void PlayScene_UpdateVisibility(u8 *arg0) {
     if (gAtBat[0x37C3E] == 1) {
         PlayScene_ShowBrokenBat(arg0);
     }
-    if (isPaused378BD8() || ((FieldPlay *)gField)->unk5C5C == 10 || ((FieldPlay *)gField)->unk5C5C == 5) {
+    if (isPaused378BD8() || ((FieldPlay *)gField)->cameraKind == 10 || ((FieldPlay *)gField)->cameraKind == 5) {
         if (self->obj114[0]) {
             FieldBat_IsVisible(self->obj114[0]);
             FieldBat_SetVisible(self->obj114[0], 0);
@@ -1328,7 +1328,7 @@ extern "C" void PlayScene_UpdateVisibility(u8 *arg0) {
             }
         }
     }
-    if (((FieldPlay *)gField)->unk5C5C == 4) {
+    if (((FieldPlay *)gField)->cameraKind == 4) {
         for (s32 i = 1; i < 4; i++) {
             SHOW_378BD8(self->objD0[i], 0);
         }
@@ -2574,22 +2574,22 @@ void PlayScene_PlaceCamera(u8 *arg0) {
 
     Camera_SetChanged(cam, 1);
     Camera_SetFov(cam, 3.1415927f * (2.0f * ((PlayScene *)arg0)->unk8C / 180.0f));
-    switch (((FieldPlay *)gField)->unk5C5C) {
+    switch (((FieldPlay *)gField)->cameraKind) {
     case 6:
         M2C_FIELD(cam, f32 *, 0x40) = 10.26739f * ((FieldPlay *)gField)->aimX;
         M2C_FIELD(cam, f32 *, 0x48) = 10.26739f * ((FieldPlay *)gField)->aimZ;
         M2C_FIELD(cam, f32 *, 0x44) = 10.26739f * ((FieldPlay *)gField)->unk7C;
-        M2C_FIELD(cam, f32 *, 0x60) = 10.26739f * ((FieldPlay *)gField)->unk80;
-        M2C_FIELD(cam, f32 *, 0x68) = 10.26739f * ((FieldPlay *)gField)->unk84;
+        M2C_FIELD(cam, f32 *, 0x60) = 10.26739f * ((FieldPlay *)gField)->cameraX;
+        M2C_FIELD(cam, f32 *, 0x68) = 10.26739f * ((FieldPlay *)gField)->cameraZ;
         M2C_FIELD(cam, f32 *, 0x64) = 0.0f;
         break;
     default:
         M2C_FIELD(cam, f32 *, 0x40) = 10.26739f * ((FieldPlay *)gField)->aimX;
         M2C_FIELD(cam, f32 *, 0x48) = 10.26739f * ((FieldPlay *)gField)->aimZ;
         M2C_FIELD(cam, f32 *, 0x44) = 10.26739f * ((FieldPlay *)gField)->unk7C;
-        M2C_FIELD(cam, f32 *, 0x60) = 10.26739f * ((FieldPlay *)gField)->unk80;
-        M2C_FIELD(cam, f32 *, 0x68) = 10.26739f * ((FieldPlay *)gField)->unk84;
-        M2C_FIELD(cam, f32 *, 0x64) = 10.26739f * ((FieldPlay *)gField)->unk88;
+        M2C_FIELD(cam, f32 *, 0x60) = 10.26739f * ((FieldPlay *)gField)->cameraX;
+        M2C_FIELD(cam, f32 *, 0x68) = 10.26739f * ((FieldPlay *)gField)->cameraZ;
+        M2C_FIELD(cam, f32 *, 0x64) = 10.26739f * ((FieldPlay *)gField)->cameraY;
         break;
     }
 }
@@ -2672,10 +2672,10 @@ void PlayScene_UpdateFielderMotion(void *arg0, u8 arg1) {
         motion = FieldModel_GetMotion(((Obj3797F0 *)arg0)->objF0[arg1], 0, 2);
         next = FieldModel_GetMotion(((Obj3797F0 *)arg0)->objF0[arg1], 0, 1);
         frame = Anim_GetFrame(fn_1_B9BD0(((Obj3797F0 *)arg0)->objF0[arg1]), 0, 2);
-        ((FieldPlay *)gField)->unk324C = motion;
-        ((FieldPlay *)gField)->unk3250 = frame;
-        ((FieldPlay *)gField)->unk3258 = Anim_IsAtEnd(fn_1_B9BD0(((Obj3797F0 *)arg0)->objF0[arg1]), 0, 2);
-        ((FieldPlay *)gField)->unk3254 = arg1;
+        ((FieldPlay *)gField)->motion = motion;
+        ((FieldPlay *)gField)->motionFrame = frame;
+        ((FieldPlay *)gField)->motionEnded = Anim_IsAtEnd(fn_1_B9BD0(((Obj3797F0 *)arg0)->objF0[arg1]), 0, 2);
+        ((FieldPlay *)gField)->motionFielder = arg1;
         ((Motion37C868 *)gMotionTable)[motion].fn();
         if (next >= 0x179 && next <= 0x17E) {
             PlayScene_AdvanceFielderLegs((u8 *)arg0, arg1, (void *)next);
@@ -4022,7 +4022,7 @@ void PlayScene_StartOutfieldThrow(void *arg0, u8 arg1) {
         }
         total += 1.0f;
     }
-    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
+    ((FieldPlay *)gField)->throwMotionSpeed = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4155,7 +4155,7 @@ void PlayScene_StartRunningThrow(void *arg0, u8 arg1) {
         }
         total += 1.0f;
     }
-    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
+    ((FieldPlay *)gField)->throwMotionSpeed = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4210,7 +4210,7 @@ void PlayScene_StartTurningThrow(void *arg0, s32 arg1) {
         }
         total += 1.0f;
     }
-    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
+    ((FieldPlay *)gField)->throwMotionSpeed = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4232,7 +4232,7 @@ void PlayScene_StartBarehandThrow(void *arg0, s32 arg1) {
         }
         total += 1.0f;
     }
-    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
+    ((FieldPlay *)gField)->throwMotionSpeed = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4254,7 +4254,7 @@ void PlayScene_StartChargingThrow(void *arg0, s32 arg1) {
         }
         total += 1.0f;
     }
-    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
+    ((FieldPlay *)gField)->throwMotionSpeed = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4276,7 +4276,7 @@ void PlayScene_StartJumpThrowArmSide(void *arg0, s32 arg1) {
         }
         total += 1.0f;
     }
-    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
+    ((FieldPlay *)gField)->throwMotionSpeed = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4298,7 +4298,7 @@ void PlayScene_StartJumpThrowGloveSide(void *arg0, s32 arg1) {
         }
         total += 1.0f;
     }
-    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
+    ((FieldPlay *)gField)->throwMotionSpeed = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4320,7 +4320,7 @@ void PlayScene_StartThrowOverRunner(void *arg0, s32 arg1) {
         }
         total += 1.0f;
     }
-    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
+    ((FieldPlay *)gField)->throwMotionSpeed = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4359,7 +4359,7 @@ void PlayScene_StartSpinThrow(void *arg0, s32 arg1) {
         }
         total += 1.0f;
     }
-    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
+    ((FieldPlay *)gField)->throwMotionSpeed = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4382,7 +4382,7 @@ void PlayScene_StartLongQuickThrow(void *arg0, s32 arg1) {
         }
         total += 1.0f;
     }
-    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
+    ((FieldPlay *)gField)->throwMotionSpeed = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4404,7 +4404,7 @@ void PlayScene_StartQuickThrow(void *arg0, s32 arg1) {
         }
         total += 1.0f;
     }
-    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
+    ((FieldPlay *)gField)->throwMotionSpeed = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4426,7 +4426,7 @@ void PlayScene_StartSignatureThrow(void *arg0, s32 arg1) {
         }
         total += 1.0f;
     }
-    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
+    ((FieldPlay *)gField)->throwMotionSpeed = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4447,7 +4447,7 @@ void fn_1_3813A8(void *arg0, s32 arg1) {
         }
         total += 1.0f;
     }
-    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
+    ((FieldPlay *)gField)->throwMotionSpeed = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4627,7 +4627,7 @@ void PlayScene_StartShortThrow(void *arg0, s32 arg1) {
         }
         total += 1.0f;
     }
-    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
+    ((FieldPlay *)gField)->throwMotionSpeed = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4669,7 +4669,7 @@ void PlayScene_StartMediumThrow(void *arg0, s32 arg1) {
         }
         total += 1.0f;
     }
-    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
+    ((FieldPlay *)gField)->throwMotionSpeed = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -4710,7 +4710,7 @@ void PlayScene_StartDeepThrow(void *arg0, s32 arg1) {
         }
         total += 1.0f;
     }
-    ((FieldPlay *)gField)->unk28 = frames / (1.0f + total);
+    ((FieldPlay *)gField)->throwMotionSpeed = frames / (1.0f + total);
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
 }
 #pragma function_align reset
@@ -6755,10 +6755,10 @@ void PlayScene_StartDust(Unk385C68 *arg0, f32 f1, f32 f2)
 
 /* Raises dust where the ball bounces or somebody slides or falls. */
 void Play_RaiseDust(f32 arg0, f32 arg1) {
-    if (((MatchState *)gMatch)->unk3C8 == 5U) {
+    if (((MatchState *)gMatch)->phase == 5U) {
         return;
     }
-    if (((FieldPlay *)gField)->unk5C5C == 11) {
+    if (((FieldPlay *)gField)->cameraKind == 11) {
         return;
     }
     if (Play_GetScene() != 0) {
@@ -6891,10 +6891,10 @@ void PlayScene_RaiseJumpDust(void *arg0, f32 f1, f32 f2) {
 
 /* Raises the dust of a fielder who jumps or dives, if there is a scene. */
 void Play_RaiseJumpDust(f32 arg0, f32 arg1) {
-    if (((MatchState *)gMatch)->unk3C8 == 5U) {
+    if (((MatchState *)gMatch)->phase == 5U) {
         return;
     }
-    if (((FieldPlay *)gField)->unk5C5C == 11) {
+    if (((FieldPlay *)gField)->cameraKind == 11) {
         return;
     }
     if (Play_GetScene() != 0) {
@@ -6910,11 +6910,11 @@ void Play_RaiseJumpDust(f32 arg0, f32 arg1) {
 void Fielder_RaiseFootDust(s32 arg0, s32 arg1) {
     extern void *gMatch;
     extern void PlayScene_RaiseFielderFootDust(void *, s32, s32);
-    u8 st = ((MatchState *)gMatch)->unk3C8;
+    u8 st = ((MatchState *)gMatch)->phase;
     if (st == 0 || st == 5U) {
         return;
     }
-    if (((FieldPlay *)gField)->unk5C5C == 11) {
+    if (((FieldPlay *)gField)->cameraKind == 11) {
         return;
     }
     if (Play_GetScene() != 0) {
@@ -6930,11 +6930,11 @@ void Fielder_RaiseFootDust(s32 arg0, s32 arg1) {
 void Runner_RaiseFootDust(s32 arg0, s32 arg1) {
     extern void *gMatch;
     extern void PlayScene_RaiseRunnerFootDust(void *, s32, s32);
-    u8 st = ((MatchState *)gMatch)->unk3C8;
+    u8 st = ((MatchState *)gMatch)->phase;
     if (st == 0 || st == 5U) {
         return;
     }
-    if (((FieldPlay *)gField)->unk5C5C == 11) {
+    if (((FieldPlay *)gField)->cameraKind == 11) {
         return;
     }
     if (Play_GetScene() != 0) {
@@ -6959,10 +6959,10 @@ void PlayScene_RaiseStopDust(void *arg0, f32 f1, f32 f2) {
 
 /* Raises the dust of a runner who stops at a base or turns round, if there is a scene. */
 void Runner_RaiseStopDust(f32 arg0, f32 arg1) {
-    if (((MatchState *)gMatch)->unk3C8 == 5U) {
+    if (((MatchState *)gMatch)->phase == 5U) {
         return;
     }
-    if (((FieldPlay *)gField)->unk5C5C == 11) {
+    if (((FieldPlay *)gField)->cameraKind == 11) {
         return;
     }
     if (Play_GetScene() != 0) {
@@ -6977,10 +6977,10 @@ void Runner_RaiseStopDust(f32 arg0, f32 arg1) {
 void Runner_RaiseSlideDust(s32 arg0) {
     extern void *gMatch;
     extern void PlayScene_RaiseSlideDust(void *, s32);
-    if (((MatchState *)gMatch)->unk3C8 == 5U) {
+    if (((MatchState *)gMatch)->phase == 5U) {
         return;
     }
-    if (((FieldPlay *)gField)->unk5C5C == 11) {
+    if (((FieldPlay *)gField)->cameraKind == 11) {
         return;
     }
     if (Play_GetScene() != 0) {
@@ -7007,10 +7007,10 @@ void PlayScene_RaiseSlideDust(void *arg0, s32 arg1) {
 void Runner_RaiseHeadSlideDust(s32 arg0) {
     extern void *gMatch;
     extern void PlayScene_RaiseHeadSlideDust(void *, s32);
-    if (((MatchState *)gMatch)->unk3C8 == 5U) {
+    if (((MatchState *)gMatch)->phase == 5U) {
         return;
     }
-    if (((FieldPlay *)gField)->unk5C5C == 11) {
+    if (((FieldPlay *)gField)->cameraKind == 11) {
         return;
     }
     if (Play_GetScene() != 0) {
@@ -7046,10 +7046,10 @@ void PlayScene_RaiseRunDust(void *arg0, f32 arg1, f32 arg2) {
 
 /* Raises the light dust of a runner every few steps. */
 void Runner_RaiseRunDust(f32 arg0, f32 arg1) {
-    if (((MatchState *)gMatch)->unk3C8 == 5U) {
+    if (((MatchState *)gMatch)->phase == 5U) {
         return;
     }
-    if (((FieldPlay *)gField)->unk5C5C == 11) {
+    if (((FieldPlay *)gField)->cameraKind == 11) {
         return;
     }
     if (Play_GetScene() != 0) {
@@ -7067,10 +7067,10 @@ void Runner_RaiseBrakeDust(s32 arg0, f32 arg1, f32 arg2) {
     if (arg0 != (((FieldPlay *)gField)->time & 4)) {
         return;
     }
-    if (((MatchState *)gMatch)->unk3C8 == 5U) {
+    if (((MatchState *)gMatch)->phase == 5U) {
         return;
     }
-    if (((FieldPlay *)gField)->unk5C5C == 11) {
+    if (((FieldPlay *)gField)->cameraKind == 11) {
         return;
     }
     if (Play_GetScene() != 0) {
@@ -7453,7 +7453,7 @@ extern "C" void PlayScene_CullCharacters(u8 *arg0) {
         f32 z = 10.26739f * ((FieldPlay *)gField)->fielder[i].z;
         if (((u8 *)gField + i * 0x150)[0x2BE] == 0) {
             visible = 0;
-        } else if (((FieldPlay *)gField)->unk5C5C != 8) {
+        } else if (((FieldPlay *)gField)->cameraKind != 8) {
             visible = (u8)Camera_CanSeeCharacter(x, z);
         } else if (i < 9) {
             if (7 == ((u8 *)gField + i * 0x150)[0x2BC] || 8 == ((u8 *)gField + i * 0x150)[0x2BC]) {
@@ -7488,7 +7488,7 @@ extern "C" void PlayScene_CullCharacters(u8 *arg0) {
                 } else {
                     visible = 0;
                 }
-            } else if (((FieldPlay *)gField)->unk5C5C != 8) {
+            } else if (((FieldPlay *)gField)->cameraKind != 8) {
                 visible = (u8)Camera_CanSeeCharacter(x, z);
             } else {
                 visible = (u8)Camera_IsSpotNearView(x, z);

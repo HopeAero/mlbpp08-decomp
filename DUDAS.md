@@ -1010,3 +1010,11 @@ Lo que quedó sin nombre o con un nombre poco seguro. Los nombres de funciones s
 - FieldPlay +24: `thrownTo` (ball.c) o `leadPlace` (fielder_plan.c).
 - fielder_plan.c llamaba distinto a la tenencia de la pelota: +3201 `thrown`, +3202 `caught`, +3208 `thrower`, +3209 `holder`; quedó como en los demás archivos: `held`, `thrown`, `holder`, `lastHolder`.
 - fielder_chase.c leía `pathX[0]` en +30D8 y `pathZ[0]` en +3158: es el último punto de la trayectoria (`pathX[31]`, `pathZ[31]`).
+
+## Del partido, sin nombre todavía
+
+- MatchState +3: se combina con `bottom` (XOR) para saber qué lado lanza o batea; no está probado qué es por sí solo.
+- MatchState +60: lo pone `Pitch_ReadPickoffOrder` (1) o el rasgo de pickoff; con él, el tiro usa una tabla más rápida. Puede ser "tiro rápido a la base".
+- MatchState +22: sale de la pausa (`pauseChoice` - 2) y dice de qué lado es algo del menú (1, 2; 3 en shift_panel).
+- MatchState +2B: 1 en el cambio de lado y 2 al acabar por lesión; falta el resto.
+- FieldFielder +112: ángulo que se resta a `throwWay` para girar el cuerpo al tirar.

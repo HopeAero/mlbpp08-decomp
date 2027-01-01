@@ -3137,9 +3137,9 @@ void fn_1_2B8734(void) {
     gGameState[0x2AB] = 1;
     gGameState[0x2AE] = 0;
     ((MatchState *)gMatch)->unk23 = 0;
-    ((MatchState *)gMatch)->unk24 = 0;
+    ((MatchState *)gMatch)->pauseChoice = 0;
     *(s16 *)(gGameState + 0x2AC) = 0x78;
-    t = ((MatchState *)gMatch)->unk4E;
+    t = ((MatchState *)gMatch)->cpuSubKind;
     if ((u8)(t + 0xFE) <= 1) {
         MatchSub_SetChangingTeam(0);
     } else {
@@ -3156,7 +3156,7 @@ void fn_1_2B8734(void) {
 #pragma ppc_iro_level 0
 static inline void h2B87F4(u16 g, s32 a) { if (g == 0 && a) { } else switch (g) { case 0: break; } }
 s32 fn_1_2B87F4(void) {
-    u8 m = ((MatchState *)gMatch)->unk89;
+    u8 m = ((MatchState *)gMatch)->subKind;
     s32 a = !!(s8)gGameState[0x2d];
     s32 b = !!(s8)gGameState[0x46];
 
@@ -3208,7 +3208,7 @@ s32 fn_1_2B87F4(void) {
         }
         h2B87F4(G6, a);
     } else {
-        if ((u8)(((MatchState *)gMatch)->unk4E + 0xfe) <= 1) {
+        if ((u8)(((MatchState *)gMatch)->cpuSubKind + 0xfe) <= 1) {
             MatchSub_SetChangingTeam(0);
         } else {
             MatchSub_SetChangingTeam(1);
@@ -3216,20 +3216,20 @@ s32 fn_1_2B87F4(void) {
         if (G6 == 0) {
             if (a) {
                 ((s32 (*)())CpuSub_UpdatePitcher)();
-                if (((MatchState *)gMatch)->unk4E == 1) {
+                if (((MatchState *)gMatch)->cpuSubKind == 1) {
                     ((MatchState *)gMatch)->unk50 = gGameState[0x28b];
                 }
             }
         } else {
             if (b) {
                 ((s32 (*)())CpuSub_UpdatePitcher)();
-                if (((MatchState *)gMatch)->unk4E == 1) {
+                if (((MatchState *)gMatch)->cpuSubKind == 1) {
                     ((MatchState *)gMatch)->unk50 = gGameState[0x28b];
                 }
             }
         }
     }
-    if (((MatchState *)gMatch)->unk4E != 0) {
+    if (((MatchState *)gMatch)->cpuSubKind != 0) {
         if (CommentaryTask_Get() != 0) {
             CommentaryTask_NoteMenBeforeChange(CommentaryTask_Get());
         }
@@ -3238,7 +3238,7 @@ s32 fn_1_2B87F4(void) {
         return 1;
     }
     ((s32 (*)())CpuSub_SetStep)(0);
-    ((MatchState *)gMatch)->unk4E = 0;
+    ((MatchState *)gMatch)->cpuSubKind = 0;
     return 0;
 }
 
@@ -3260,7 +3260,7 @@ void CpuSub_ApplyChanges(void) {
     s32 i;
     MatchSub_SaveTeamEntries(*(u16 *)(gGameState + 6) != 0 ? lbl_1_bss_12064 : lbl_1_bss_12060);
     for (i = 0; i < 40; i++) {
-        switch (((MatchState *)gMatch)->unk4E) {
+        switch (((MatchState *)gMatch)->cpuSubKind) {
         case 1:
             MatchSub_ApplyPitchingChange(((MatchState *)gMatch)->unk50, ((MatchState *)gMatch)->unk4F);
             result = CpuSub_ReviewDefence();
@@ -3289,35 +3289,35 @@ void CpuSub_ApplyChanges(void) {
         }
     }
     CpuSub_SetStep(0);
-    ((MatchState *)gMatch)->unk4E = 0;
+    ((MatchState *)gMatch)->cpuSubKind = 0;
     MatchLoad_Get();
     MatchLoad_GetCrew();
     MatchCrew_RefillBench();
 }
 
 s32 CpuSub_ReviewDefence(void) {
-    ((MatchState *)gMatch)->unk4E = 0;
-    ((MatchState *)gMatch)->unk89 = 0;
+    ((MatchState *)gMatch)->cpuSubKind = 0;
+    ((MatchState *)gMatch)->subKind = 0;
     if (MatchSub_CheckPitcherEligible() == 0) {
-        ((MatchState *)gMatch)->unk89 = 4;
+        ((MatchState *)gMatch)->subKind = 4;
     } else if (MatchSub_CheckFieldersEligible() == 0) {
-        ((MatchState *)gMatch)->unk89 = 3;
+        ((MatchState *)gMatch)->subKind = 3;
     }
-    if (((MatchState *)gMatch)->unk89 == 4) {
+    if (((MatchState *)gMatch)->subKind == 4) {
         CpuSub_UpdatePitcher();
-        ((MatchState *)gMatch)->unk89 = 0;
-    } else if (((MatchState *)gMatch)->unk89 == 3) {
+        ((MatchState *)gMatch)->subKind = 0;
+    } else if (((MatchState *)gMatch)->subKind == 3) {
         CpuSub_UpdateFielders();
-        ((MatchState *)gMatch)->unk89 = 0;
+        ((MatchState *)gMatch)->subKind = 0;
     } else {
-        if (((MatchState *)gMatch)->unk4E == 0) {
+        if (((MatchState *)gMatch)->cpuSubKind == 0) {
             CpuSub_UpdatePitcher();
         }
-        if (((MatchState *)gMatch)->unk4E == 0) {
+        if (((MatchState *)gMatch)->cpuSubKind == 0) {
             CpuSub_UpdateFielders();
         }
     }
-    if (((MatchState *)gMatch)->unk4E == 0) {
+    if (((MatchState *)gMatch)->cpuSubKind == 0) {
         return 1;
     }
     return 0;
@@ -3325,39 +3325,39 @@ s32 CpuSub_ReviewDefence(void) {
 
 extern s32 MatchSub_CheckRunnersEligible(void);
 s32 CpuSub_ReviewRunners(void) {
-    ((MatchState *)gMatch)->unk4E = 0;
-    ((MatchState *)gMatch)->unk89 = 0;
+    ((MatchState *)gMatch)->cpuSubKind = 0;
+    ((MatchState *)gMatch)->subKind = 0;
     if (MatchSub_CheckRunnersEligible() == 0) {
-        ((MatchState *)gMatch)->unk89 = 2;
+        ((MatchState *)gMatch)->subKind = 2;
     }
-    if (((MatchState *)gMatch)->unk89 == 2) {
+    if (((MatchState *)gMatch)->subKind == 2) {
         CpuSub_UpdatePinchRunner();
-        ((MatchState *)gMatch)->unk89 = 0;
+        ((MatchState *)gMatch)->subKind = 0;
     }
-    if (((MatchState *)gMatch)->unk4E == 0) {
+    if (((MatchState *)gMatch)->cpuSubKind == 0) {
         return 1;
     }
     return 0;
 }
 
 s32 CpuSub_ReviewOffence(void) {
-    ((MatchState *)gMatch)->unk4E = 0;
-    ((MatchState *)gMatch)->unk89 = 0;
+    ((MatchState *)gMatch)->cpuSubKind = 0;
+    ((MatchState *)gMatch)->subKind = 0;
     if (MatchSub_CheckRunnersEligible() == 0) {
-        ((MatchState *)gMatch)->unk89 = 2;
+        ((MatchState *)gMatch)->subKind = 2;
     } else if (MatchSub_CheckBatterEligible() == 0) {
-        ((MatchState *)gMatch)->unk89 = 1;
+        ((MatchState *)gMatch)->subKind = 1;
     }
-    if (((MatchState *)gMatch)->unk89 == 2) {
+    if (((MatchState *)gMatch)->subKind == 2) {
         CpuSub_UpdatePinchRunner();
-        ((MatchState *)gMatch)->unk89 = 0;
-    } else if (((MatchState *)gMatch)->unk89 == 1) {
+        ((MatchState *)gMatch)->subKind = 0;
+    } else if (((MatchState *)gMatch)->subKind == 1) {
         CpuSub_UpdatePinchHitter();
-        ((MatchState *)gMatch)->unk89 = 0;
+        ((MatchState *)gMatch)->subKind = 0;
     } else {
         CpuSub_UpdatePinchRunner();
     }
-    if (((MatchState *)gMatch)->unk4E == 0) {
+    if (((MatchState *)gMatch)->cpuSubKind == 0) {
         return 1;
     }
     return 0;
@@ -3389,7 +3389,7 @@ s32 fn_1_2B8E28(void) {
 }
 
 u16 fn_1_2B8F00(void) {
-    return (((MatchState *)gMatch)->unk29 != 0) + 9;
+    return (((MatchState *)gMatch)->hasDesignatedHitter != 0) + 9;
 }
 
 u8 fn_1_2B8F24(int arg0) {

@@ -404,9 +404,9 @@ void RangersBallpark_StartHomeRunCamera(void *arg0, s32 arg1) {
         v[2] = -1900.0f;
         v[3] = 1.0f;
         M2C_FIELD(arg0, s32 *, 0x2C4) = 0xFA;
-        ((FieldPlay *)gField)->unk60 = v[0] / 10.26739f;
-        ((FieldPlay *)gField)->unk64 = v[2] / 10.26739f;
-        ((FieldPlay *)gField)->unk68 = v[1] / 10.26739f;
+        ((FieldPlay *)gField)->cameraToX = v[0] / 10.26739f;
+        ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
+        ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
         k = 15.5f;
         ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance((u8 *)arg0 + 0x40);
         *(Vec3u_6F61B0 *)((u8 *)arg0 + 0xFC) = *(Vec3u_6F61B0 *)lbl_1_data_167374;
@@ -429,9 +429,9 @@ void RangersBallpark_UpdateHomeRunCamera(void *arg0, s32 arg1) {
             v[1] = 500.0f;
             v[2] = -1900.0f;
             v[3] = 1.0f;
-            ((FieldPlay *)gField)->unk60 = v[0] / 10.26739f;
-            ((FieldPlay *)gField)->unk64 = v[2] / 10.26739f;
-            ((FieldPlay *)gField)->unk68 = v[1] / 10.26739f;
+            ((FieldPlay *)gField)->cameraToX = v[0] / 10.26739f;
+            ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
+            ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
             k = 15.5f;
             ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance((u8 *)arg0 + 0x40);
         } else if (M2C_FIELD(arg0, s32 *, 0x2C4) == 0) {

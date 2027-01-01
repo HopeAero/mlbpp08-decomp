@@ -1297,7 +1297,7 @@ void Fielder_TryThrowFromGround(s32 flag) {
             gField->askedBase = r;
             ((u8 *)gField)[0x3205] = r;
             gField->throwDistance = pow;
-            gField->unkAE = *(s16 *)&ang;
+            gField->throwWay = *(s16 *)&ang;
             Fielder_StartThrow();
             ((u8 *)gField)[0x24] = r;
         } else if (pow < 20.0f) {
@@ -1306,7 +1306,7 @@ void Fielder_TryThrowFromGround(s32 flag) {
                 gField->askedBase = r;
                 ((u8 *)gField)[0x3205] = r;
                 gField->throwDistance = pow;
-                gField->unkAE = *(s16 *)&ang;
+                gField->throwWay = *(s16 *)&ang;
                 Fielder_StartThrow();
                 ((u8 *)gField)[0x24] = r;
             }
@@ -1496,7 +1496,7 @@ void Fielder_StartReceiveThrow(void) {
     gCurrentFielder->unk12C = 0;
     gCurrentFielder->look = 0xB4;
     Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
-    a = Math_WrapWholeDegrees(gField->unkAE + 0xB4);
+    a = Math_WrapWholeDegrees(gField->throwWay + 0xB4);
     Fielder_SetDir(gField->now, a);
     if ((s32)(u8)gCurrentFielder->base == 2 && (s32)(u8)gField->runner[1].from == 3 &&
         (s32)(u8)gField->runner[0].from == 1 && gCurrentFielder->way <= 0xB4) {

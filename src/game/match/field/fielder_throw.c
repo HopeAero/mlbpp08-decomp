@@ -700,7 +700,7 @@ void Fielder_PrepareThrow(void) {
             gField->fielder[gField->now].way;
         break;
     default:
-        M2C_FIELD(control, u16 *, 0x30) = (u16)gField->unkAE;
+        M2C_FIELD(control, u16 *, 0x30) = (u16)gField->throwWay;
         break;
     case 9:
     case 16:
@@ -925,8 +925,8 @@ void Fielder_TurnAndStartThrow(void) {
 void Fielder_StartCarryBall(void) {
     gCurrentFielder->lookAheadTime = 0;
     gCurrentFielder->look = 0xB4;
-    gCurrentFielder->goal = (u16)gField->unkAE;
-    Fielder_SetDir(gField->now, (u16)gField->unkAE);
+    gCurrentFielder->goal = (u16)gField->throwWay;
+    Fielder_SetDir(gField->now, (u16)gField->throwWay);
     gCurrentFielder->push = 0x7F;
     Fielder_SetSpeedAhead(gField->now);
     Fielder_StartRunMotion(gField->now);
@@ -971,8 +971,8 @@ void Fielder_StartMediumThrow(void) {
 void Fielder_StartLongThrow(void) {
     gCurrentFielder->lookAheadTime = 10;
     gCurrentFielder->look = 0xB4;
-    gCurrentFielder->goal = (u16)gField->unkAE;
-    Fielder_SetDir(gField->now, (u16)gField->unkAE);
+    gCurrentFielder->goal = (u16)gField->throwWay;
+    Fielder_SetDir(gField->now, (u16)gField->throwWay);
     gCurrentFielder->push = 0x7F;
     Fielder_PlayLongThrowMotion(gField->now);
     Fielder_StopToThrow();
@@ -982,8 +982,8 @@ void Fielder_StartLongThrow(void) {
 void Fielder_StartDeepThrow(void) {
     gCurrentFielder->lookAheadTime = 10;
     gCurrentFielder->look = 0xB4;
-    gCurrentFielder->goal = (u16)gField->unkAE;
-    Fielder_SetDir(gField->now, (u16)gField->unkAE);
+    gCurrentFielder->goal = (u16)gField->throwWay;
+    Fielder_SetDir(gField->now, (u16)gField->throwWay);
     gCurrentFielder->push = 0x7F;
     Fielder_PlayDeepThrowMotion(gField->now);
     Fielder_StopToThrow();
@@ -1145,8 +1145,8 @@ void fn_1_36BFE4(void) {
 
     gCurrentFielder->lookAheadTime = 10;
     gCurrentFielder->look = 0xB4;
-    gCurrentFielder->goal = (u16)gField->unkAE;
-    Fielder_SetDir(gField->now, (u16)gField->unkAE);
+    gCurrentFielder->goal = (u16)gField->throwWay;
+    Fielder_SetDir(gField->now, (u16)gField->throwWay);
     if (gField->runner[0].speed < 8) {
         p = ((void *(*)(u8))fn_1_348228)(gField->now);
     } else {
@@ -1227,8 +1227,8 @@ void Fielder_StartBaseSlide(void) {
     gCurrentFielder->lookAheadTime = 0;
     gCurrentFielder->wait = 0;
     gCurrentFielder->look = 0xB4;
-    gCurrentFielder->goal = (u16)gField->unkAE;
-    Fielder_SetDir(gField->now, (u16)gField->unkAE);
+    gCurrentFielder->goal = (u16)gField->throwWay;
+    Fielder_SetDir(gField->now, (u16)gField->throwWay);
     gCurrentFielder->push = 0x7F;
     Fielder_SetSpeedAhead(gField->now);
     Fielder_PlayBaseSlideMotion(gField->now);
@@ -1255,7 +1255,7 @@ void Fielder_UpdateThrowMotion(void) {
     } else {
         Fielder_StandWithBall();
     }
-    gCurrentFielder->unkE6 = gField->unkAE;
+    gCurrentFielder->unkE6 = gField->throwWay;
     idx = gCurrentFielder->unk136;
     if (idx > 0x24) {
         idx = 0;
@@ -1454,9 +1454,9 @@ void Fielder_UpdateGroundThrow(void) {
             M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x168 - gCurrentFielder->unk112;
             Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
             if (gCurrentFielder->unk112 == 0x5A || gCurrentFielder->unk112 == 0x10E) {
-                M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + (gField->unkAE - gCurrentFielder->unk112));
+                M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + (gField->throwWay - gCurrentFielder->unk112));
             } else {
-                M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->unkAE - gCurrentFielder->unk112);
+                M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->throwWay - gCurrentFielder->unk112);
             }
             Fielder_TurnToGoal(10);
         }
@@ -1524,7 +1524,7 @@ void Fielder_UpdateJumpThrowArmSide(void) {
         s16 mirror = (gCurrentFielder->flags & 0x20) ? 0xB4 : 0;
         M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x5A;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + gField->unkAE - 0x10E);
+        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + gField->throwWay - 0x10E);
         Fielder_TurnToGoal(10);
     }
     if (gCurrentFielder->motionFrame >= 44.0f) {
@@ -1548,7 +1548,7 @@ void Fielder_UpdateJumpThrowGloveSide(void) {
         s16 mirror = (gCurrentFielder->flags & 0x20) ? 0xB4 : 0;
         M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x10E;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + gField->unkAE - 0x5A);
+        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + gField->throwWay - 0x5A);
         Fielder_TurnToGoal(10);
     }
     if (gCurrentFielder->motionFrame >= 36.0f) {
@@ -1568,7 +1568,7 @@ void Fielder_UpdateThrowOverRunner(void) {
         s16 mirror = (gCurrentFielder->flags & 0x20) ? 0xB4 : 0;
         M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x10E;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + gField->unkAE - 0x5A);
+        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + gField->throwWay - 0x5A);
         Fielder_TurnToGoal(10);
     }
     if (gCurrentFielder->motionFrame >= 28.0f) {
@@ -1602,9 +1602,9 @@ void Fielder_UpdateSpinThrow(void) {
         M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x168 - gCurrentFielder->unk112;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
         if (gCurrentFielder->unk112 == 0x5A) {
-            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + gField->unkAE - 0x5A);
+            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + gField->throwWay - 0x5A);
         } else {
-            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->unkAE - 0xB4);
+            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->throwWay - 0xB4);
         }
         Fielder_TurnToGoal(lbl_1_data_127490);
     }
@@ -1682,7 +1682,7 @@ void Fielder_UpdateBarehandThrow(void) {
         s16 add = (gCurrentFielder->flags & 0x20) ? 0xB4 : 0;
         M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0xB4;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(add + gField->unkAE - 0x5A);
+        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(add + gField->throwWay - 0x5A);
         Fielder_TurnToGoal(10);
     }
     if (gCurrentFielder->motionFrame >= 32.0f) {
@@ -1722,9 +1722,9 @@ void Fielder_UpdateTurningThrow(void) {
         M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x168 - gCurrentFielder->unk112;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
         if (gCurrentFielder->unk112 == 0x5A || gCurrentFielder->unk112 == 0x10E || gCurrentFielder->unk112 == -0x5A) {
-            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + (gField->unkAE - gCurrentFielder->unk112));
+            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + (gField->throwWay - gCurrentFielder->unk112));
         } else {
-            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->unkAE - gCurrentFielder->unk112);
+            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->throwWay - gCurrentFielder->unk112);
         }
         Fielder_TurnToGoal(10);
     }
@@ -1831,11 +1831,11 @@ void Fielder_UpdateOutfieldThrow(void) {
         M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x168 - gCurrentFielder->unk112;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
         if (gCurrentFielder->unk112 == 0x5A || gCurrentFielder->unk112 == 0x10E) {
-            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + (gField->unkAE - gCurrentFielder->unk112));
+            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + (gField->throwWay - gCurrentFielder->unk112));
         } else if ((gCurrentFielder->unk112 == -0x43 || gCurrentFielder->unk112 == -0x5A) && (gCurrentFielder->flags & 0x20)) {
-            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->unkAE + gCurrentFielder->unk112);
+            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->throwWay + gCurrentFielder->unk112);
         } else {
-            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->unkAE - gCurrentFielder->unk112);
+            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->throwWay - gCurrentFielder->unk112);
         }
         Fielder_TurnToGoal(9);
     }
@@ -1890,7 +1890,7 @@ void Fielder_UpdateCatcherBackThrow(void) {
     if (gCurrentFielder->motionFrame >= 0.0f && gCurrentFielder->motionFrame <= 2.0f) {
         M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0xB4;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->unkAE - 0xB4);
+        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->throwWay - 0xB4);
         Fielder_TurnToGoal(10);
     }
     if (gCurrentFielder->motionFrame >= 39.0f) {
@@ -1912,7 +1912,7 @@ void Fielder_UpdateFeedToSecond(void) {
         s16 mirror = (gCurrentFielder->flags & 0x20) ? 0xB4 : 0;
         M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x168 - gCurrentFielder->unk112;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + (gField->unkAE - gCurrentFielder->unk112));
+        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + (gField->throwWay - gCurrentFielder->unk112));
         Fielder_TurnToGoal(16);
     }
     if (gCurrentFielder->unk112 == 0x5A) {
@@ -1972,7 +1972,7 @@ void Fielder_UpdateTakeoutThrow(void) {
     if (gCurrentFielder->motionFrame > 0.0f) {
         M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x168;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->unkAE);
+        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->throwWay);
         Fielder_TurnToGoal(10);
     }
     if (gCurrentFielder->motionFrame >= 26.0f) {
@@ -2066,7 +2066,7 @@ void Fielder_UpdateSidewaysThrow(void) {
         s16 mirror = (gCurrentFielder->flags & 0x20) ? 0xB4 : 0;
         M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x168 - turn;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
-        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + (gField->unkAE - turn));
+        M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + (gField->throwWay - turn));
         Fielder_TurnToGoal(5);
     }
     if (gCurrentFielder->motionFrame >= length - 1.0f) {
@@ -2085,11 +2085,11 @@ void Fielder_UpdateRunningThrow(void) {
         M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x36) = 0x168 - gCurrentFielder->unk112;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
         if (gCurrentFielder->unk112 == 0x5A || gCurrentFielder->unk112 == 0x10E) {
-            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + (gField->unkAE - gCurrentFielder->unk112));
+            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + (gField->throwWay - gCurrentFielder->unk112));
         } else if ((gCurrentFielder->unk112 == -0x43 || gCurrentFielder->unk112 == -0x5A) && (gCurrentFielder->flags & 0x20)) {
-            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + gField->unkAE - 0x10E);
+            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(mirror + gField->throwWay - 0x10E);
         } else {
-            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->unkAE - gCurrentFielder->unk112);
+            M2C_FIELD(((void *)gCurrentFielder), s16 *, 0x30) = Math_WrapWholeDegrees(gField->throwWay - gCurrentFielder->unk112);
         }
         Fielder_TurnToGoal(9);
     }
@@ -2262,7 +2262,7 @@ void Fielder_EndRunningFlip(void) {
         Fielder_PlayRunLegsMotion(gField->now);
     }
     if (Play_IsFielderMotionDone(gField->now)) {
-        gCurrentFielder->goal = (u16)gField->unkAE;
+        gCurrentFielder->goal = (u16)gField->throwWay;
         Fielder_SetDir(gField->now, gCurrentFielder->goal);
         gCurrentFielder->look = 0xB4;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
@@ -2283,7 +2283,7 @@ void Fielder_EndChargingThrow(void) {
 /* The fielder ends a jump throw to the side of his throwing hand, or behind him and stands. */
 void Fielder_EndJumpThrowArmSide(void) {
     if (Play_IsFielderMotionDone(gField->now)) {
-        gCurrentFielder->goal = (u16)gField->unkAE;
+        gCurrentFielder->goal = (u16)gField->throwWay;
         Fielder_SetDir(gField->now, gCurrentFielder->goal);
         gCurrentFielder->look = 0xB4;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
@@ -2296,7 +2296,7 @@ void Fielder_EndJumpThrowArmSide(void) {
 /* The fielder ends a jump throw to the side of his glove and stands. */
 void Fielder_EndJumpThrowGloveSide(void) {
     if (Play_IsFielderMotionDone(gField->now)) {
-        gCurrentFielder->goal = (u16)gField->unkAE;
+        gCurrentFielder->goal = (u16)gField->throwWay;
         Fielder_SetDir(gField->now, gCurrentFielder->goal);
         gCurrentFielder->look = 0xB4;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
@@ -2318,7 +2318,7 @@ void Fielder_EndThrowOverRunner(void) {
 /* The fielder ends a throw to first after turning round on the run and stands. */
 void Fielder_EndSpinThrow(void) {
     if (Play_IsFielderMotionDone(gField->now)) {
-        gCurrentFielder->goal = (u16)gField->unkAE;
+        gCurrentFielder->goal = (u16)gField->throwWay;
         Fielder_SetDir(gField->now, gCurrentFielder->goal);
         gCurrentFielder->look = 0xB4;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
@@ -2362,7 +2362,7 @@ void Fielder_EndGroundTossGloveSide(void) {
 /* The fielder ends the throw to first of a ball picked up with the bare hand and stands. */
 void Fielder_EndBarehandThrow(void) {
     if (Play_IsFielderMotionDone(gField->now)) {
-        gCurrentFielder->goal = (u16)gField->unkAE;
+        gCurrentFielder->goal = (u16)gField->throwWay;
         Fielder_SetDir(gField->now, gCurrentFielder->goal);
         gCurrentFielder->look = 0xB4;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
@@ -2393,7 +2393,7 @@ void Fielder_EndCasualThrow(void) {
 /* The fielder ends a throw made turning the body without moving the feet and stands. */
 void Fielder_EndTurningThrow(void) {
     if (Play_IsFielderMotionDone(gField->now)) {
-        gCurrentFielder->goal = (u16)gField->unkAE;
+        gCurrentFielder->goal = (u16)gField->throwWay;
         Fielder_SetDir(gField->now, gCurrentFielder->goal);
         gCurrentFielder->look = 0xB4;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);
@@ -2458,7 +2458,7 @@ void Fielder_EndRunningThrowAfterFake(void) {
 /* The fielder ends the catcher's throw to a base behind his back and stands. */
 void Fielder_EndCatcherBackThrow(void) {
     if (Play_IsFielderMotionDone(gField->now)) {
-        gCurrentFielder->goal = (u16)gField->unkAE;
+        gCurrentFielder->goal = (u16)gField->throwWay;
         Fielder_SetDir(gField->now, gCurrentFielder->goal);
         gCurrentFielder->look = 0xB4;
         Fielder_SetHeadDir(gField->now, gCurrentFielder->look);

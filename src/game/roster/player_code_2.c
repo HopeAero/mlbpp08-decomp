@@ -698,7 +698,7 @@ s32 Match_EstimateLength(void) {
         players = 0xA;
     }
     teams = 0;
-    row = base->unk29 + 9;
+    row = base->hasDesignatedHitter + 9;
     g = gAtBat;
     for (j = 0; j < 2; g += 0x118, j++) {
         for (rec = (Rec7D8B0 *)(g + row * 7); rec->v[5] != 0xFF; rec = (Rec7D8B0 *)((u8 *)rec + 7)) {
@@ -917,12 +917,12 @@ s32 Match_IsLoadedPlayerUsed(s32 arg0) {
 #pragma opt_common_subs reset
 /* Gives the data of the team that won the match. */
 void *Match_GetWinner(void) {
-    return ((MatchState *)gMatch)->unk78;
+    return ((MatchState *)gMatch)->winner;
 }
 
 /* Gives the data of the team that lost the match. */
 void *Match_GetLoser(void) {
-    return ((MatchState *)gMatch)->unk7C;
+    return ((MatchState *)gMatch)->loser;
 }
 
 /* Tells which pitcher won, lost or saved the match. */

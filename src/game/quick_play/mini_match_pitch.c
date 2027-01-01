@@ -2922,7 +2922,7 @@ void MiniMatch_Start(u8 mode) {
     gMiniMatch[0x1BB] = 0;
     gMiniMatch[0x29] = 0;
     gMiniMatch[0] = 4;
-    gMatch->unk3C8 = 4;
+    gMatch->phase = 4;
 }
 
 void fn_1_2869E4(void) {
@@ -3104,7 +3104,7 @@ void QuickPlay_UpdatePitchArrival(void) {
             PitchLog_SetResult(0x89);
         }
     } else {
-        if (gMatch->unk3D4 == 0) {
+        if (gMatch->isReplay == 0) {
             gMatch->unk3DA = 1;
         }
         PitchLog_SetResult(0x8a);
@@ -3376,7 +3376,7 @@ void MiniMatch_StartPlay(void) {
     int i;
     MiniMatch_UpdateFielders();
     MiniMatch_UpdateRunners();
-    gMatch->unk2C = 0;
+    gMatch->isStepDone = 0;
     gMatch->unk2B = 2;
     MiniMatch_CopyFielderPlaces();
     Play_Reset();

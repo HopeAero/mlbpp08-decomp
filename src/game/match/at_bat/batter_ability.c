@@ -411,11 +411,11 @@ void Batter_CalcPowerAndContact(void) {
         ADD_CONTACT_265E0C(Trait_CalcBattingMorale() * 5);
     }
 
-    if (gMatch->inning >= gMatch->unk1 && Player_GetWalkOffTrait(batter) >= 2 && condition < 4 &&
+    if (gMatch->inning >= gMatch->innings && Player_GetWalkOffTrait(batter) >= 2 && condition < 4 &&
         Match_GetBattingDeficit() < Bases_CountOccupied() + 1 && gMatch->bottom) {
         ADD_POWER_265E0C(20);
     }
-    if ((Player_GetWalkOffTrait(batter) == 1 || Player_GetWalkOffTrait(batter) == 3) && gMatch->inning >= gMatch->unk1 &&
+    if ((Player_GetWalkOffTrait(batter) == 1 || Player_GetWalkOffTrait(batter) == 3) && gMatch->inning >= gMatch->innings &&
         gMatch->bottom && condition < 4) {
         if (((AT_BAT_265E0C->runner[1] || AT_BAT_265E0C->runner[2]) && Match_GetBattingDeficit() == 0) ||
             (AT_BAT_265E0C->runner[1] && AT_BAT_265E0C->runner[2] && Match_GetBattingDeficit() == 1)) {

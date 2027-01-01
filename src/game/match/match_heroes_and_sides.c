@@ -915,7 +915,7 @@ extern u8 (*lbl_1_data_125A78[])(void);
 /* One frame of the change of sides; tells when it is done. */
 u8 SideChange_Update(void) {
     lbl_1_bss_12010 = 0;
-    lbl_1_data_125A78[((MatchState *)gMatch)->unk3CA]();
+    lbl_1_data_125A78[((MatchState *)gMatch)->step]();
     return lbl_1_bss_12010;
 }
 
@@ -929,7 +929,7 @@ void SideChange_SwapTeams(void) {
 /* Waits until the picture has faded. */
 void SideChange_WaitFade(void) {
     if (Screen_IsFadeOver()) {
-        ((MatchState *)gMatch)->unk3CA = 4;
+        ((MatchState *)gMatch)->step = 4;
     }
 }
 
@@ -937,15 +937,15 @@ void SideChange_WaitFade(void) {
 void SideChange_ClearChange(void) {
     ((MatchState *)gMatch)->unk3CB = 0;
     gAtBat[0x375D0] = 1;
-    ((MatchState *)gMatch)->unk89 = 0;
+    ((MatchState *)gMatch)->subKind = 0;
 }
 
 extern void Match_NextPhaseStep(void);
 /* Waits for the answer about a change of players. */
 void SideChange_WaitChange(void) {
     if (((MatchState *)gMatch)->unk3CB != 0) {
-        if (((MatchState *)gMatch)->unk89 != 0) {
-            ((MatchState *)gMatch)->unk3CA = 6;
+        if (((MatchState *)gMatch)->subKind != 0) {
+            ((MatchState *)gMatch)->step = 6;
             ((MatchState *)gMatch)->unk34 = 0x1E;
         } else {
             Match_NextPhaseStep();
@@ -958,7 +958,7 @@ void SideChange_WaitChange(void) {
 /* Without a designated hitter, looks whether the pitcher was replaced at bat and a new one has to come in. */
 void SideChange_CheckPitcher(void) {
     s32 Player_GetMainPosition();
-    if (((MatchState *)gMatch)->unk29 == 0) {
+    if (((MatchState *)gMatch)->hasDesignatedHitter == 0) {
         s32 j;
         u32 m;
         s32 found = 0;
@@ -993,14 +993,14 @@ void SideChange_CheckPitcher(void) {
             }
         }
         if (found) {
-            ((MatchState *)gMatch)->unk3CA = 6;
+            ((MatchState *)gMatch)->step = 6;
             ((MatchState *)gMatch)->unk34 = 30;
         } else {
-            ((MatchState *)gMatch)->unk3CA = 5;
+            ((MatchState *)gMatch)->step = 5;
             ((MatchState *)gMatch)->unk34 = 30;
         }
     } else {
-        ((MatchState *)gMatch)->unk3CA = 5;
+        ((MatchState *)gMatch)->step = 5;
         ((MatchState *)gMatch)->unk34 = 30;
     }
 }
@@ -1049,7 +1049,7 @@ void SideChange_AskPitcher(void) {
         gAtBat[0x37568] = 0;
         gAtBat[0x375D0] = 1;
         ((MatchState *)gMatch)->unk34 = 1;
-        ((MatchState *)gMatch)->unk3C8 = 0x10;
+        ((MatchState *)gMatch)->phase = 0x10;
         lbl_1_bss_12010 = 1;
     }
 }
@@ -1099,7 +1099,7 @@ void Match_ChangeSides(void) {
     ((MatchState *)gMatch)->unk8C = 0;
     Match_EndBatterTurn();
     ((MatchState *)gMatch)->bottom ^= 1;
-    ((MatchState *)gMatch)->unk89 = 0;
+    ((MatchState *)gMatch)->subKind = 0;
     if (((MatchState *)gMatch)->unk5B == 0) {
         *(((MatchState *)gMatch)->inning + *lbl_1_bss_12068 + 0x845) = 1;
     }
@@ -1113,7 +1113,7 @@ void Match_ChangeSides(void) {
     Bases_Clear();
     ((s32 (*)())Match_ApplyPlaySettings)();
     AtBat_SetView();
-    if (((*(u32 *)(gGameState + 0x14C) >> 13) & 7) == 4 && ((MatchState *)gMatch)->inning > ((MatchState *)gMatch)->unk1) {
+    if (((*(u32 *)(gGameState + 0x14C) >> 13) & 7) == 4 && ((MatchState *)gMatch)->inning > ((MatchState *)gMatch)->innings) {
         Match_StartTiebreak();
     }
     gAtBat[0x37650] = 0;
@@ -1135,14 +1135,14 @@ void fn_1_3242FC(void) {}
 /* Notes which team won and which lost. */
 void Match_NoteWinner(void) {
     if (((MatchState *)gMatch)->teamData[0].runs == ((MatchState *)gMatch)->teamData[1].runs) {
-        ((MatchState *)gMatch)->unk7C = 0;
-        ((MatchState *)gMatch)->unk78 = 0;
+        ((MatchState *)gMatch)->loser = 0;
+        ((MatchState *)gMatch)->winner = 0;
     } else if (((MatchState *)gMatch)->teamData[0].runs > ((MatchState *)gMatch)->teamData[1].runs) {
-        ((MatchState *)gMatch)->unk78 = gMatch + 0x6D8;
-        ((MatchState *)gMatch)->unk7C = gMatch + 0xF74;
+        ((MatchState *)gMatch)->winner = gMatch + 0x6D8;
+        ((MatchState *)gMatch)->loser = gMatch + 0xF74;
     } else {
-        ((MatchState *)gMatch)->unk78 = gMatch + 0xF74;
-        ((MatchState *)gMatch)->unk7C = gMatch + 0x6D8;
+        ((MatchState *)gMatch)->winner = gMatch + 0xF74;
+        ((MatchState *)gMatch)->loser = gMatch + 0x6D8;
     }
 }
 #pragma push
@@ -1229,7 +1229,7 @@ s32 Match_CheckInningEnd(void) {
         Match_FinishAs(0);
         return 2;
     }
-    if (((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->unk1) {
+    if (((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->innings) {
         if (((MatchState *)gMatch)->bottom == 0) {
             s32 x;
             if (((MatchState *)gMatch)->unk3 == 0) {
@@ -1646,12 +1646,12 @@ void Match_PickHeroes(void) {
             }
         }
         if (((MatchState *)gMatch)->unk1A074 != 0xFF && ((MatchState *)gMatch)->unk1A075 != 0xFF) {
-            u8 *q = *(u8 **)((u8 *)((MatchState *)gMatch)->unk78 + ((MatchState *)gMatch)->unk1A075 * 0x2C + 0x10C);
+            u8 *q = *(u8 **)((u8 *)((MatchState *)gMatch)->winner + ((MatchState *)gMatch)->unk1A075 * 0x2C + 0x10C);
             s32 v = q[0x38] + 3;
             q[0x38] = v < 0 ? 0 : v > 0xFF ? 0xFF : v;
         }
         if (((MatchState *)gMatch)->unk1A084 != 0xFF && ((MatchState *)gMatch)->unk1A085 != 0xFF) {
-            u8 *q = *(u8 **)((u8 *)((MatchState *)gMatch)->unk78 + ((MatchState *)gMatch)->unk1A085 * 0x2C + 0x10C);
+            u8 *q = *(u8 **)((u8 *)((MatchState *)gMatch)->winner + ((MatchState *)gMatch)->unk1A085 * 0x2C + 0x10C);
             s32 v = q[0x38] + 3;
             q[0x38] = v < 0 ? 0 : v > 0xFF ? 0xFF : v;
         }
@@ -1669,21 +1669,21 @@ void Match_PickHeroes(void) {
 
 /* Goes to a given step of the phase the match is in. */
 void Match_SetPhaseStep(s32 arg0) {
-    ((MatchState *)gMatch)->unk3CA = arg0;
+    ((MatchState *)gMatch)->step = arg0;
     ((MatchState *)gMatch)->unk3CB = 0;
 }
 
 /* Goes to the next step of the phase the match is in. */
 void Match_NextPhaseStep(void) {
-    ((MatchState *)gMatch)->unk3CA++;
+    ((MatchState *)gMatch)->step++;
     ((MatchState *)gMatch)->unk3CB = 0;
 }
 
 /* Changes the phase of the match and starts it from its first step. */
 void Match_SetPhase(s32 arg0) {
-    ((MatchState *)gMatch)->unk3C8 = arg0;
+    ((MatchState *)gMatch)->phase = arg0;
     ((MatchState *)gMatch)->unk3C9 = 0;
-    ((MatchState *)gMatch)->unk3CA = 0;
+    ((MatchState *)gMatch)->step = 0;
     ((MatchState *)gMatch)->unk3CB = 0;
 }
 #define G gMatch

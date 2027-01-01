@@ -1197,7 +1197,7 @@ void Replay_StartPlayback(u8 *self, s32 a, u8 b) {
     void ReplaySteps_Set(s32 *arg0, s32 arg1, s32 arg2);
     void Replay_SelectRecording(u8 *arg0);
     extern void Replay_RestoreBallpark(void *);
-    ((MatchState *)gMatch)->unk3D4 = 1;
+    ((MatchState *)gMatch)->isReplay = 1;
     ((Replay *)self)->unk138 = 2;
     ((Replay *)self)->unk13C = a;
     ((Replay *)self)->unk140 = 0;
@@ -1288,7 +1288,7 @@ void Replay_UpdatePlayback(void * self_) {
         }
         default: {
             s32 n = 0;
-            switch (((MatchState *)gMatch)->unk24) {
+            switch (((MatchState *)gMatch)->pauseChoice) {
             case 3:
                 n = 0;
                 break;
@@ -1670,7 +1670,7 @@ extern "C" void Replay_ChangeToHitPart(Replay_52C8A4 *self) {
 
 /* Ends a replay and goes on to the next of the best plays, or closes. */
 void Replay_EndPlayback(u8 *arg0) {
-    ((MatchState *)gMatch)->unk3D4 = 0;
+    ((MatchState *)gMatch)->isReplay = 0;
     ((Replay *)arg0)->unk138 = 0;
     Replay_DestroyScene(arg0);
     if (((Replay *)arg0)->unk13C == 2 && ((Replay *)arg0)->unk14F != 0) {
@@ -2910,7 +2910,7 @@ void Replay_StartLookFiles(Obj5324 *arg0) {
 /* Asks for the face of each player of the visiting team of the recording. */
 void Replay_RequestAwayFaces(Obj5324 *arg0) {
     s32 i = arg0->idx;
-    if (i < gMatch->unk29 + 9) {
+    if (i < gMatch->hasDesignatedHitter + 9) {
         ModelFiles_LoadPlayerFace(ModelFiles_Get(arg0), *(void **)(arg0->p48 + 0x36098 + i * 4), 0, i);
     } else {
         arg0->idx = 0;
@@ -2930,7 +2930,7 @@ void Replay_WaitAwayFaces(Obj5324 *arg0) {
 /* Asks for the face of each player of the home team of the recording. */
 void Replay_RequestHomeFaces(Obj5324 *arg0) {
     s32 i = arg0->idx;
-    if (i < gMatch->unk29 + 9) {
+    if (i < gMatch->hasDesignatedHitter + 9) {
         ModelFiles_LoadPlayerFace(ModelFiles_Get(arg0), *(void **)(arg0->p48 + 0x360C0 + i * 4), 1, i);
     } else {
         arg0->idx = 0;
@@ -2970,7 +2970,7 @@ void Replay_WaitCrewFaces(Obj5324 *arg0) {
 /* Asks for the uniform of each player of the visiting team of the recording. */
 void Replay_RequestAwayUniforms(Obj5324 *arg0) {
     s32 i = arg0->idx;
-    if (i < gMatch->unk29 + 9) {
+    if (i < gMatch->hasDesignatedHitter + 9) {
         ModelFiles_LoadPlayerUniform(ModelFiles_Get(arg0), *(void **)(arg0->p48 + 0x360E8 + i * 4), 0, i);
     } else {
         arg0->idx = 0;
@@ -2990,7 +2990,7 @@ void Replay_WaitAwayUniforms(Obj5324 *arg0) {
 /* Asks for the uniform of each player of the home team of the recording. */
 void Replay_RequestHomeUniforms(Obj5324 *arg0) {
     s32 i = arg0->idx;
-    if (i < gMatch->unk29 + 9) {
+    if (i < gMatch->hasDesignatedHitter + 9) {
         ModelFiles_LoadPlayerUniform(ModelFiles_Get(arg0), *(void **)(arg0->p48 + 0x36110 + i * 4), 1, i);
     } else {
         arg0->idx = 0;

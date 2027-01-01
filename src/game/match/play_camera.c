@@ -413,9 +413,9 @@ extern "C" s32 PlayCamera_Start(C6EDA7C *self, u8 arg1) {
     if (QuickPlay_IsActive() != 0) {
         return 0;
     }
-    gField->unk8C = 0.0f;
-    gField->unk90 = 0.0f;
-    gField->unk94 = 0.0f;
+    gField->cameraVx = 0.0f;
+    gField->cameraVz = 0.0f;
+    gField->cameraVy = 0.0f;
     self->cur = 0;
     self->index = arg1;
     if (self->table[arg1]) {
@@ -464,7 +464,7 @@ s32 PlayCamera_GetHomeRunModeView(u8 *arg0) {
 /* Tells whether the play is seen with one of the two high cameras. */
 s32 PlayCamera_IsHighView(u8 *arg0) {
     s32 v;
-    if (gMatch->unk3D4 != 0) {
+    if (gMatch->isReplay != 0) {
         if (gMatch->unk3B3 != 0) {
             return 0;
         }
@@ -631,54 +631,54 @@ void PlayCamera_FollowSoftly(void *arg0) {
     f32 y;
     f32 z;
     if (gField->foul != 0) {
-        gField->unk8C *= 0.9f;
-        gField->unk90 *= 0.9f;
-        gField->unk94 *= 0.9f;
+        gField->cameraVx *= 0.9f;
+        gField->cameraVz *= 0.9f;
+        gField->cameraVy *= 0.9f;
         return;
     }
     if (gField->held != 0) {
         range = gField->unk6C / 3.0f;
-        d = gField->unk60 - gField->unk80;
+        d = gField->cameraToX - gField->cameraX;
         if (d < range / 2.0f && d > -range / 2.0f) {
-            gField->unk8C *= 0.9f;
+            gField->cameraVx *= 0.9f;
         } else if (d < range && d > -range) {
             speed = 0.05f * d;
-            gField->unk8C += 0.05f * (speed - gField->unk8C);
+            gField->cameraVx += 0.05f * (speed - gField->cameraVx);
         } else {
             speed = 0.1f * d;
-            gField->unk8C += 0.05f * (speed - gField->unk8C);
+            gField->cameraVx += 0.05f * (speed - gField->cameraVx);
         }
-        d = gField->unk64 - gField->unk84;
+        d = gField->cameraToZ - gField->cameraZ;
         if (d < range / 2.0f && d > -range / 2.0f) {
-            gField->unk90 *= 0.9f;
+            gField->cameraVz *= 0.9f;
         } else if (d < range && d > -range) {
             speed = 0.05f * d;
-            gField->unk90 += 0.05f * (speed - gField->unk90);
+            gField->cameraVz += 0.05f * (speed - gField->cameraVz);
         } else {
             speed = 0.1f * d;
-            gField->unk90 += 0.05f * (speed - gField->unk90);
+            gField->cameraVz += 0.05f * (speed - gField->cameraVz);
         }
-        d = gField->unk68 - gField->unk88;
+        d = gField->cameraToY - gField->cameraY;
         if (d < range / 4.0f && d > -range / 4.0f) {
-            gField->unk94 *= 0.9f;
+            gField->cameraVy *= 0.9f;
         } else if (d < range / 2.0f && d > -range / 2.0f) {
             speed = 0.05f * d;
-            gField->unk94 += 0.05f * (speed - gField->unk94);
+            gField->cameraVy += 0.05f * (speed - gField->cameraVy);
         } else {
             speed = 0.1f * d;
-            gField->unk94 += 0.05f * (speed - gField->unk94);
+            gField->cameraVy += 0.05f * (speed - gField->cameraVy);
         }
     } else {
-        x = 0.1f * (gField->unk60 - gField->unk80);
-        y = 0.1f * (gField->unk64 - gField->unk84);
-        z = 0.1f * (gField->unk68 - gField->unk88);
-        gField->unk8C += 0.05f * (x - gField->unk8C);
-        gField->unk90 += 0.05f * (y - gField->unk90);
-        gField->unk94 += 0.05f * (z - gField->unk94);
+        x = 0.1f * (gField->cameraToX - gField->cameraX);
+        y = 0.1f * (gField->cameraToZ - gField->cameraZ);
+        z = 0.1f * (gField->cameraToY - gField->cameraY);
+        gField->cameraVx += 0.05f * (x - gField->cameraVx);
+        gField->cameraVz += 0.05f * (y - gField->cameraVz);
+        gField->cameraVy += 0.05f * (z - gField->cameraVy);
     }
-    gField->unk80 += gField->unk8C;
-    gField->unk84 += gField->unk90;
-    gField->unk88 += gField->unk94;
+    gField->cameraX += gField->cameraVx;
+    gField->cameraZ += gField->cameraVz;
+    gField->cameraY += gField->cameraVy;
 }
 #pragma fp_contract reset
 /* Moves what the camera looks at towards the action, without gathering speed. */
@@ -686,58 +686,58 @@ void PlayCamera_Follow(void *arg0) {
     f32 range;
     f32 d;
     if (gField->foul != 0) {
-        gField->unk8C *= 0.9f;
-        gField->unk90 *= 0.9f;
-        gField->unk94 *= 0.9f;
+        gField->cameraVx *= 0.9f;
+        gField->cameraVz *= 0.9f;
+        gField->cameraVy *= 0.9f;
         return;
     }
     if (gField->held != 0) {
         range = gField->unk6C / 3.0f;
-        d = gField->unk60 - gField->unk80;
+        d = gField->cameraToX - gField->cameraX;
         if (d < range / 2.0f && d > -range / 2.0f) {
-            gField->unk8C *= 0.9f;
+            gField->cameraVx *= 0.9f;
         } else if (d < range && d > -range) {
-            gField->unk8C = 0.05f * d;
+            gField->cameraVx = 0.05f * d;
         } else {
-            gField->unk8C = 0.1f * d;
+            gField->cameraVx = 0.1f * d;
         }
-        d = gField->unk64 - gField->unk84;
+        d = gField->cameraToZ - gField->cameraZ;
         if (d < range / 2.0f && d > -range / 2.0f) {
-            gField->unk90 *= 0.9f;
+            gField->cameraVz *= 0.9f;
         } else if (d < range && d > -range) {
-            gField->unk90 = 0.05f * d;
+            gField->cameraVz = 0.05f * d;
         } else {
-            gField->unk90 = 0.1f * d;
+            gField->cameraVz = 0.1f * d;
         }
-        d = gField->unk68 - gField->unk88;
+        d = gField->cameraToY - gField->cameraY;
         if (d < range / 4.0f && d > -range / 4.0f) {
-            gField->unk94 *= 0.9f;
+            gField->cameraVy *= 0.9f;
         } else if (d < range / 2.0f && d > -range / 2.0f) {
-            gField->unk94 = 0.05f * d;
+            gField->cameraVy = 0.05f * d;
         } else {
-            gField->unk94 = 0.1f * d;
+            gField->cameraVy = 0.1f * d;
         }
     } else {
-        gField->unk8C =
-            0.1f * (gField->unk60 - gField->unk80);
-        gField->unk90 =
-            0.1f * (gField->unk64 - gField->unk84);
-        gField->unk94 =
-            0.1f * (gField->unk68 - gField->unk88);
+        gField->cameraVx =
+            0.1f * (gField->cameraToX - gField->cameraX);
+        gField->cameraVz =
+            0.1f * (gField->cameraToZ - gField->cameraZ);
+        gField->cameraVy =
+            0.1f * (gField->cameraToY - gField->cameraY);
     }
-    gField->unk80 += gField->unk8C;
-    gField->unk84 += gField->unk90;
-    gField->unk88 += gField->unk94;
+    gField->cameraX += gField->cameraVx;
+    gField->cameraZ += gField->cameraVz;
+    gField->cameraY += gField->cameraVy;
 }
 
 /* Moves what the camera looks at a given part of the way to its goal. */
 void PlayCamera_Approach(f32 arg0) {
-    gField->unk8C = arg0 * (gField->unk60 - gField->unk80);
-    gField->unk90 = arg0 * (gField->unk64 - gField->unk84);
-    gField->unk94 = arg0 * (gField->unk68 - gField->unk88);
-    gField->unk80 += gField->unk8C;
-    gField->unk84 += gField->unk90;
-    gField->unk88 += gField->unk94;
+    gField->cameraVx = arg0 * (gField->cameraToX - gField->cameraX);
+    gField->cameraVz = arg0 * (gField->cameraToZ - gField->cameraZ);
+    gField->cameraVy = arg0 * (gField->cameraToY - gField->cameraY);
+    gField->cameraX += gField->cameraVx;
+    gField->cameraZ += gField->cameraVz;
+    gField->cameraY += gField->cameraVy;
 }
 
 /* how fast the camera goes down to the ball's height, by the frames since the throw */
@@ -757,9 +757,9 @@ void PlayCamera_StartInjuryView(u8 *arg0) {
     gField->aimZ = *(f32 *)(arg0 + 0x174);
     gField->unk7C = *(f32 *)(arg0 + 0x178);
     *(s32 *)(arg0 + 0x264) = 9;
-    gField->unk80 = 0.0f;
-    gField->unk84 = 9.0f;
-    gField->unk88 = 2.0f;
+    gField->cameraX = 0.0f;
+    gField->cameraZ = 9.0f;
+    gField->cameraY = 2.0f;
     gField->unk6C = 20.0f;
     Stadium_SetHighView(Ballpark_GetStadium(), 0);
     Stadium_SetCrowdLevel(Ballpark_GetStadium(), 0);
@@ -780,9 +780,9 @@ void PlayCamera_StartBaserunningView(u8 *arg0) {
     gField->aimX = zero;
     gField->aimZ = height;
     gField->unk7C = depth;
-    gField->unk80 = zero;
-    gField->unk84 = zero;
-    gField->unk88 = zero;
+    gField->cameraX = zero;
+    gField->cameraZ = zero;
+    gField->cameraY = zero;
     dist = getCameraDistance(1.0f);
     dist /= 0.5139f;
     dist /= 1.525f;
@@ -1330,8 +1330,8 @@ void PlayCamera_LimitBehindHome(u8 *arg0) {
     if (*(s32 *)(arg0 + 0xD4) == 0xE) {
         f = -7.0f;
     }
-    if (gField->unk84 > *(f32 *)(arg0 + 0x268) + f) {
-        gField->unk84 = *(f32 *)(arg0 + 0x268) + f;
+    if (gField->cameraZ > *(f32 *)(arg0 + 0x268) + f) {
+        gField->cameraZ = *(f32 *)(arg0 + 0x268) + f;
     }
 }
 State_6ED57C lbl_1_data_165178 = { 0, -1, (s32)PlayCamera_UpdateHighView };
@@ -1897,35 +1897,35 @@ static void showBall_6F182C(u8 *arg0, s32 frames, State_6ED57C *state) {
 void PlayCamera_AimTelevisionView(u8 *arg0) {
     if (gField->holder != 0) {
         u8 *ball = *(u8 **)(((u8 *)gField) + 0xC0);
-        gField->unk60 = *(f32 *)(ball + 0x18) + 20.0f * *(f32 *)(ball + 0x24);
-        gField->unk64 = *(f32 *)(ball + 0x1C) + 20.0f * *(f32 *)(ball + 0x28);
-        gField->unk68 = 0.1f * gField->ballY;
+        gField->cameraToX = *(f32 *)(ball + 0x18) + 20.0f * *(f32 *)(ball + 0x24);
+        gField->cameraToZ = *(f32 *)(ball + 0x1C) + 20.0f * *(f32 *)(ball + 0x28);
+        gField->cameraToY = 0.1f * gField->ballY;
     } else if (gField->overFence != 0) {
-        gField->unk60 = gField->ballX;
-        gField->unk64 = gField->ballZ;
+        gField->cameraToX = gField->ballX;
+        gField->cameraToZ = gField->ballZ;
         if (gField->unk272 != 0) {
-            gField->unk68 = gField->ballY;
+            gField->cameraToY = gField->ballY;
         } else if (gField->ballY > 10.0f) {
-            gField->unk68 = gField->ballY;
+            gField->cameraToY = gField->ballY;
         }
-        if (gField->unk68 < 3.0f) {
-            gField->unk68 = 3.0f;
+        if (gField->cameraToY < 3.0f) {
+            gField->cameraToY = 3.0f;
         }
     } else {
-        gField->unk60 = gField->ballX;
-        gField->unk64 = gField->ballZ;
+        gField->cameraToX = gField->ballX;
+        gField->cameraToZ = gField->ballZ;
         if ((s32)gMatch->firstHit != 0) {
             if (gMatch->hitY > 7.0f) {
-                gField->unk68 = gField->ballY - 3.0f;
+                gField->cameraToY = gField->ballY - 3.0f;
             } else {
-                gField->unk68 = 0.5f * gField->ballY;
+                gField->cameraToY = 0.5f * gField->ballY;
             }
         } else {
-            gField->unk68 = 0.1f * gField->ballY;
+            gField->cameraToY = 0.1f * gField->ballY;
         }
     }
-    if (gField->unk64 > 0.0f) {
-        gField->unk64 = 0.0f;
+    if (gField->cameraToZ > 0.0f) {
+        gField->cameraToZ = 0.0f;
         PlayCamera_UsePlace(arg0, 15);
         return;
     }
@@ -2137,10 +2137,10 @@ extern "C" void PlayCamera_Follow(void *);
 static inline void setCenter6F3EE0(s32 i, f32 z) {
     f32 v;
     v = gField->runner[i].x;
-    gField->unk60 = v;
+    gField->cameraToX = v;
     v = gField->runner[i].z;
-    gField->unk64 = v;
-    gField->unk68 = z;
+    gField->cameraToZ = v;
+    gField->cameraToY = z;
 }
 static inline f32 getDistance6F3EE0(f32 w) {
     f32 a[4] __attribute__((aligned(16)));
@@ -2652,15 +2652,15 @@ void PlayCamera_StartPoleView(u8 *arg0) {
     gField->holder = 0;
     PlayCamera_AimTelevisionView(arg0);
     zero = 0.0f;
-    gField->unk80 = gField->unk60;
+    gField->cameraX = gField->cameraToX;
     one = 1.0f;
-    v = gField->unk64;
-    gField->unk84 = v;
-    v = gField->unk68;
-    gField->unk88 = v;
-    gField->unk8C = zero;
-    gField->unk90 = zero;
-    gField->unk94 = zero;
+    v = gField->cameraToZ;
+    gField->cameraZ = v;
+    v = gField->cameraToY;
+    gField->cameraY = v;
+    gField->cameraVx = zero;
+    gField->cameraVz = zero;
+    gField->cameraVy = zero;
     cam = (f32 *)((u8 *)gField);
     z = cam[0x78 / 4];
     y = cam[0x7C / 4];
@@ -2693,11 +2693,11 @@ void PlayCamera_StartPoleView(u8 *arg0) {
 extern void PlayCamera_FollowSoftly();
 /* Follows a long ball that goes near a foul pole. */
 void PlayCamera_UpdatePoleView(u8 *arg0) {
-    gField->unk60 = gField->ballX;
-    gField->unk64 = gField->ballZ;
-    gField->unk68 = 0.35f * gField->ballY;
-    if (gField->unk68 > 30.0f) {
-        gField->unk68 = 30.0f;
+    gField->cameraToX = gField->ballX;
+    gField->cameraToZ = gField->ballZ;
+    gField->cameraToY = 0.35f * gField->ballY;
+    if (gField->cameraToY > 30.0f) {
+        gField->cameraToY = 30.0f;
     }
     if (gField->unk7C > 0.3f) {
         gField->unk7C -= 0.001f;

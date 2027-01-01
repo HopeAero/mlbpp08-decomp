@@ -713,7 +713,7 @@ void Match_OpenChangeScreen(void) {
     u32 m;
     Match_SetMenuTeam(1);
     if (CommentaryTask_Get() != 0) CommentaryTask_NoteMenBeforeChange(CommentaryTask_Get());
-    n = gMatch->unk89;
+    n = gMatch->subKind;
     if (n != 0) {
         if ((u8)(n + 0xFF) <= 1) Match_SetMenuTeam(0);
         else Match_SetMenuTeam(1);
@@ -721,9 +721,9 @@ void Match_OpenChangeScreen(void) {
     MatchSub_SaveBackup();
     a = *(s8 *)(gGameState + 0x2D) != 0;
     b = *(s8 *)(gGameState + 0x46) != 0;
-    m = gMatch->unk89;
+    m = gMatch->subKind;
     if (m != 0) {
-        if (gMatch->unk4E == 0) {
+        if (gMatch->cpuSubKind == 0) {
             
             if (m == 1) Scene_RequestChange(Scene_GetManager(), 0x19);
             else if (m == 2) Scene_RequestChange(Scene_GetManager(), 0x1A);
@@ -732,35 +732,35 @@ void Match_OpenChangeScreen(void) {
                 gGameState[0x2AE] = 1;
                 Scene_RequestChange(Scene_GetManager(), 0x16);
             }
-            gMatch->unk89 = 0;
+            gMatch->subKind = 0;
         }
     } else {
         Match_SetMenuTeam(1);
         if (*(u16 *)(gGameState + 6) == 0) {
             if (a) {
                 CpuSub_UpdatePitcher();
-                if (gMatch->unk4E == 1) gMatch->unk50 = gGameState[0x28B];
+                if (gMatch->cpuSubKind == 1) gMatch->unk50 = gGameState[0x28B];
             }
         } else {
             if (b) {
                 CpuSub_UpdatePitcher();
-                if (gMatch->unk4E == 1) gMatch->unk50 = gGameState[0x28B];
+                if (gMatch->cpuSubKind == 1) gMatch->unk50 = gGameState[0x28B];
             }
         }
-        if (gMatch->unk4E == 5) {
+        if (gMatch->cpuSubKind == 5) {
             Scene_RequestChange(Scene_GetManager(), 0x15);
-        } else if (gMatch->unk4E == 1) {
+        } else if (gMatch->cpuSubKind == 1) {
             gGameState[0x2AE] = 1;
             Scene_RequestChange(Scene_GetManager(), 0x16);
         } else {
             CpuSub_UpdatePitcher();
-            if (gMatch->unk4E == 5) {
+            if (gMatch->cpuSubKind == 5) {
                 Scene_RequestChange(Scene_GetManager(), 0x15);
             } else {
                 gGameState[0x2AE] = 1;
                 Scene_RequestChange(Scene_GetManager(), 0x16);
             }
-            gMatch->unk4E = 0;
+            gMatch->cpuSubKind = 0;
         }
     }
 }
@@ -901,8 +901,8 @@ extern "C" void PitchHistory_Update(u8 *self) {
 c0:
     ((V9F36C *)(self + 0x40))->v10(0);
     {
-        if ((gMatch->unk22 == 1 && gGameState[0xE] != 2 && gMatch->unk4E == 0) ||
-            (gMatch->unk22 == 2 && gGameState[0xE] == 1 && gMatch->unk4E == 0)) {
+        if ((gMatch->unk22 == 1 && gGameState[0xE] != 2 && gMatch->cpuSubKind == 0) ||
+            (gMatch->unk22 == 2 && gGameState[0xE] == 1 && gMatch->cpuSubKind == 0)) {
             ((PitchHistory *)self)->unk120 = 1;
         }
     }
@@ -930,8 +930,8 @@ c2:
         Pane_SetX(self + 0x40, *(f32 *)(self + gMatch->leftBatter * 4 + 0xB44));
         Pane_SetY(self + 0x40, *(f32 *)(self + gMatch->leftBatter * 4 + 0xB4C));
         PitchHistory_RefreshZones(self);
-        if ((gMatch->unk22 == 1 && (gGameState[0xE] == 2 || gMatch->unk4E != 0)) ||
-            (gMatch->unk22 == 2 && (gGameState[0xE] != 1 || gMatch->unk4E != 0)) || gMatch->unk22 == 0) {
+        if ((gMatch->unk22 == 1 && (gGameState[0xE] == 2 || gMatch->cpuSubKind != 0)) ||
+            (gMatch->unk22 == 2 && (gGameState[0xE] != 1 || gMatch->cpuSubKind != 0)) || gMatch->unk22 == 0) {
             ((PitchHistory *)self)->unk120 = 0;
         }
     }

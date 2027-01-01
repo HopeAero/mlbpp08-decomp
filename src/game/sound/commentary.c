@@ -1616,7 +1616,7 @@ s32 fn_1_18A4B8(void) {
 }
 
 u32 fn_1_18A534(void) {
-    return ((MatchState *)gMatch)->unk1;
+    return ((MatchState *)gMatch)->innings;
 }
 
 s32 fn_1_18A544(void) {
@@ -5079,7 +5079,7 @@ s32 fn_1_191854(void) {
 }
 
 s32 fn_1_19186C(void) {
-    return ((MatchState *)gMatch)->unk3C8 == 4;
+    return ((MatchState *)gMatch)->phase == 4;
 }
 
 s32 fn_1_191888(void) {
@@ -5304,11 +5304,11 @@ s32 fn_1_1920B4(void) {
 
 s32 fn_1_192104(void) { return gAtBat[0x37568] == 11; }
 
-s32 fn_1_192124(void) { return ((MatchState *)gMatch)->unk55 == 1; }
+s32 fn_1_192124(void) { return ((MatchState *)gMatch)->infieldFormation == 1; }
 
-s32 fn_1_192140(void) { return ((MatchState *)gMatch)->unk55 == 3; }
+s32 fn_1_192140(void) { return ((MatchState *)gMatch)->infieldFormation == 3; }
 
-s32 fn_1_19215C(void) { return ((MatchState *)gMatch)->unk55 == 2; }
+s32 fn_1_19215C(void) { return ((MatchState *)gMatch)->infieldFormation == 2; }
 
 s32 fn_1_192178(void) { return ((MatchState *)gMatch)->hitSide == 0; }
 
@@ -6205,7 +6205,7 @@ u8 fn_1_194950(void) {
 }
 
 s16 fn_1_194960(void) {
-    return (s16)((FieldPlay *)gField)->unk58;
+    return (s16)((FieldPlay *)gField)->resultCode;
 }
 
 u8 fn_1_194970(u32 arg0, u32 arg1) {

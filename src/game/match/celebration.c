@@ -340,7 +340,7 @@ void Celebration_WaitFiles(Self752DE4 *self) {
     if (!FileList_IsLoading(self->job)) {
         if (MatchLooks_IsAllDone(MatchLooks_Get()) && MatchLooks_IsCelebrationDone(MatchLooks_Get())) {
             if (!self->sent) {
-                Team752DE4 *team = gMatch->unk78;
+                Team752DE4 *team = gMatch->winner;
                 MatchState *game;
                 s32 mine;
                 s32 theirs;
@@ -356,11 +356,11 @@ void Celebration_WaitFiles(Self752DE4 *self) {
                 mine = 0;
                 theirs = 0;
                 game = (MatchState *)((u8 *)gMatch);
-                if (game->unk29 == 0) {
-                    if (game->away == game->unk78) {
+                if (game->hasDesignatedHitter == 0) {
+                    if (game->away == game->winner) {
                         mine = team->player[team->current.player].id;
                     }
-                    if (game->away != game->unk78) {
+                    if (game->away != game->winner) {
                         theirs = team->player[team->current.player].id;
                     }
                 }

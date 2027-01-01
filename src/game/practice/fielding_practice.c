@@ -707,7 +707,7 @@ void FieldingPractice_UpdateHit(void) {
         }
     }
     if ((*(u8 *)(((s32 *)gAtBat)[0] + 0x3756A))++ > 0x18 || playState->x375F0 > 40.0f) {
-        gMatch->unk2C = 1;
+        gMatch->isStepDone = 1;
         *(u8 *)(((s32 *)gAtBat)[0] + 0x375DA) = 0;
         AtBat_SetState(1);
     }
@@ -725,8 +725,8 @@ void FieldingPractice_InitHit(void) {
     *(s16 *)(((s32 *)gAtBat)[0] + 0x3767E) = 0;
     *(u8 *)(((s32 *)gAtBat)[0] + 0x379AF) = 6;
     gMatch->cpuBats = 0;
-    gMatch->unk55 = 0;
-    gMatch->unk56 = 0;
+    gMatch->infieldFormation = 0;
+    gMatch->outfieldFormation = 0;
 }
 #pragma dont_inline on
 #pragma opt_loop_invariants off

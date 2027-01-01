@@ -240,7 +240,7 @@ s32 CommentaryFacts_IsLifeMode(void *arg0) {
 }
 
 s32 fn_1_2678A0(void *arg0) {
-    return ((MatchState *)gMatch)->unk3D2 != 0;
+    return ((MatchState *)gMatch)->isDemo != 0;
 }
 
 s32 Season_IsSpringGame(void);
