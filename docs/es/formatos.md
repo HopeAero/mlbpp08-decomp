@@ -220,4 +220,4 @@ Una secuencia es una lista de notas y órdenes, como en un reproductor de músic
 
 ## Lo que todavía no está
 
-Los estadios (`stadium_*`: dónde va cada parte), los guiones de los eventos y del modo Success, y las partidas guardadas.
+Los estadios (`stadium_*`: dónde va cada parte) y los guiones de los eventos y del modo Success. Las [partidas guardadas](partidas.md) tienen su propia página.

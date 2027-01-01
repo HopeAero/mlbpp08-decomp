@@ -220,4 +220,4 @@ A sequence is a list of notes and commands, as in an old music player: `SoundSeq
 
 ## What is not here yet
 
-The stadiums (`stadium_*`: where each part goes), the scripts of the events and of the Success mode, and the save files.
+The stadiums (`stadium_*`: where each part goes) and the scripts of the events and of the Success mode. The [saved games](saves.md) have their own page.
