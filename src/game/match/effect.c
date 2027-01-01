@@ -2353,10 +2353,6 @@ f32 lbl_1_data_125698[5] = { 0.0f, 0.2f, 0.3f, 0.5f, 0.7f };
 void * lbl_1_data_1256AC[7] = {
     0, 0, (void *)Effect_DestroySet, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)fn_1_32EB0, (void *)UpdateTask_End_4B1C
 };
-extern u8 lbl_1_bss_11FE8;
-extern u8 lbl_1_bss_11FE9;
-extern u8 lbl_1_bss_11FEA;
-extern u8 lbl_1_bss_11FEB;
 extern u16 lbl_1_bss_11FEC[2];
 extern void * gMatchEndScene[2];
 extern void * lbl_1_bss_12008[2];
