@@ -381,11 +381,13 @@ void Fielder_UpdateAfterCatch(void) {
     }
 }
 /* Tables at the start of this file that no function here reads. */
+#pragma force_active on
 const f32 lbl_1_rodata_27238[2] = { 1.21f, 1.44f };
 const s32 lbl_1_rodata_27240[3] = { 25, 43, 25 };
 const f32 lbl_1_rodata_2724C[3] = { 1.1f, 1.3f, 1.3f };
 const f32 lbl_1_rodata_27258[3] = { 1.1f, 1.2f, 1.2f };
 const s16 lbl_1_rodata_27264[2] = { 16, 16 };
+#pragma force_active reset
 /* A fielder, the play and the match, as this file sees them. */
 #define PLAY_35A750 ((FieldPlay *)gField)
 #define MAN_35A750 ((FieldFielder *)gCurrentFielder)

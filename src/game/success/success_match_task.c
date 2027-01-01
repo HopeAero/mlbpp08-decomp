@@ -780,8 +780,6 @@ void SuccessMatchTask_OpenPractice(u8 *arg0);
 void SuccessMatchTask_WaitPractice(u8 *arg0);
 void fn_1_774280(void);
 
-s32 lbl_1_data_16AC2C[1] = { 0 };
-s32 lbl_1_data_16AC30[1] = { 0 };
 Step16 lbl_1_data_16AC38[3] = { { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" } };
 Pmf12 lbl_1_data_16AC68 = { 0, -1, (void (*)())SuccessMatchTask_OpenPractice };
 Pmf12 lbl_1_data_16AC74 = { 0, -1, (void (*)())SuccessMatchTask_WaitPractice };
@@ -833,8 +831,6 @@ extern "C" void fn_1_774368(void* arg0);
 extern "C" void fn_1_774370(void* arg0);
 extern "C" void fn_1_774378(void);
 
-s32 lbl_1_data_16AC8C[1] = { 0 };
-s32 lbl_1_data_16AC90[1] = { 0 };
 Step16 lbl_1_data_16AC98[3] = { { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" } };
 Pmf12 lbl_1_data_16ACC8 = { 0, -1, (void (*)())fn_1_774368 };
 Pmf12 lbl_1_data_16ACD4 = { 0, -1, (void (*)())fn_1_774370 };
@@ -1019,7 +1015,6 @@ extern void * gSuccessMatchTask[1];
 extern s8 lbl_1_bss_25A3D;
 extern s8 lbl_1_bss_25A3E;
 extern s8 lbl_1_bss_25A40;
-u8 lbl_1_bss_25A41[7];
 
 /* The compiler places these in the opposite order. */
 

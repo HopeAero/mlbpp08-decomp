@@ -604,7 +604,7 @@ extern "C" void VoiceTeamMenu_Release(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern u8 lbl_1_rodata_220A8[68];
+extern s32 lbl_1_rodata_220A8[6];
 void VoiceTeamMenu_LoadFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), lbl_1_rodata_220A8, 1);
     Screen_SetState(arg0, 2);
@@ -1006,7 +1006,7 @@ void VoiceTeamMenu_PlayVoice(u8 *arg0) {
 extern const s32 lbl_1_rodata_14CE8;
 struct Vec275804 { f32 x, y; } __attribute__((aligned(16)));
 struct Tbl275804 { u16 a[5]; };
-__declspec(section ".rodata") static s32 head_275804[6] = { 0x1F, 0xBD1, 0x134, 0x689, 0x203, 0 };
+__declspec(section ".rodata") s32 lbl_1_rodata_220A8[6] = { 0x1F, 0xBD1, 0x134, 0x689, 0x203, 0 };
 __declspec(section ".rodata") static struct Tbl275804 tbl_275804 = { { /* TEST */ 0xEF, 0xE0, 0xEE, 0xEF, 0xFFFF } };
 #pragma legacy_struct_alignment on
 #pragma fp_contract off

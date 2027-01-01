@@ -428,11 +428,6 @@ extern "C" void *AllStarHeading_New(void *arg0) {
 #pragma cplusplus reset
 
 extern s32 menuTitleIds_1501E8[10][2];
-extern s32 menuHeaderIds[2];
-extern s32 menuBodyIds[2];
-extern s32 menuBodyId8;
-extern s32 menuBodyId9;
-extern s32 menuChoiceIds[3];
 extern "C" void Window_AddPictureArray(void *, s32, s32 *, s32, s32, s32);
 extern "C" void Window_AddTextArray(void *, s32, s32 *, s32, s32, s32);
 extern "C" void Window_AddText(void *, s32, s32, s32, s32);
@@ -457,11 +452,11 @@ s32 menuTitleIds_1501E8[10][2] = {
     { 0x40081B50, 0x40081A30 }, { 0x40081BE0, 0x400819E8 },
     { 0x40082700, 0x40082700 }, { 0x40082748, 0x40082748 },
 };
-s32 menuHeaderIds[2] = { 0x400817FC, 0x40081DE0 };
-s32 menuBodyIds[2] = { 0x40081E88, 0x40081FA8 };
-s32 menuBodyId8 = 0x40082A3C;
-s32 menuBodyId9 = 0x40082B8C;
-s32 menuChoiceIds[3] = { 0x40081ED0, 0x40081F18, 0x40081F60 };
+static s32 menuHeaderIds[2] = { 0x400817FC, 0x40081DE0 };
+static s32 menuBodyIds[2] = { 0x40081E88, 0x40081FA8 };
+static s32 menuBodyId8 = 0x40082A3C;
+static s32 menuBodyId9 = 0x40082B8C;
+static s32 menuChoiceIds[3] = { 0x40081ED0, 0x40081F18, 0x40081F60 };
 
 extern "C" void AllStarHeading_SetPosition(void *arg0, s32 arg1) {
     u8 *menu = (u8 *)arg0;

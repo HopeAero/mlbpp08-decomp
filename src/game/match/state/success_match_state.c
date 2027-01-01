@@ -994,8 +994,6 @@ void SuccessMatchState_RunPlay(u8 *arg0);
 #pragma dont_reuse_strings on
 typedef struct Step_309B20 { V12D v; char *label; } Step_309B20;
 
-s32 lbl_1_data_1243D4[1] = { 0 };
-s32 lbl_1_data_1243D8[2] = { 0, 0 };
 Step_309B20 lbl_1_data_1243E0[6] = {
     { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" },
@@ -1059,15 +1057,6 @@ void fn_1_30A040(void);
 #pragma dont_reuse_strings on
 typedef struct Step_309C84 { V12D v; char *label; } Step_309C84;
 
-s32 lbl_1_data_124488[1] = { 0 };
-s32 lbl_1_data_12448C[1] = { 0 };
-s32 lbl_1_data_124490[1] = { 0 };
-s32 lbl_1_data_124494[1] = { 0 };
-s32 lbl_1_data_124498[1] = { 0 };
-s32 lbl_1_data_12449C[1] = { 0 };
-s32 lbl_1_data_1244A0[1] = { 0 };
-s32 lbl_1_data_1244A4[1] = { 0 };
-s32 lbl_1_data_1244A8[2] = { 0, 0 };
 Step_309C84 lbl_1_data_1244B0[9] = {
     { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" },
@@ -1207,8 +1196,6 @@ void fn_1_30A258(void);
 #pragma dont_reuse_strings on
 typedef struct Step_30A084 { V12D v; char *label; } Step_30A084;
 
-s32 lbl_1_data_1245AC[1] = { 0 };
-s32 lbl_1_data_1245B0[1] = { 0 };
 Step_30A084 lbl_1_data_1245B8[3] = {
     { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" },
@@ -1280,8 +1267,6 @@ void fn_1_30A3B0(void);
 #pragma dont_reuse_strings on
 typedef struct Step_30A25C { V12D v; char *label; } Step_30A25C;
 
-s32 lbl_1_data_12460C[1] = { 0 };
-s32 lbl_1_data_124610[1] = { 0 };
 Step_30A25C lbl_1_data_124618[3] = {
     { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" },
@@ -1352,24 +1337,6 @@ void SuccessMatchState_GoToQuickPlay(u8 *arg0);
 #pragma dont_reuse_strings on
 typedef struct Step_30A3B4 { V12D v; char *label; } Step_30A3B4;
 
-s32 lbl_1_data_12466C[1] = { 0 };
-s32 lbl_1_data_124670[1] = { 0 };
-s32 lbl_1_data_124674[1] = { 0 };
-s32 lbl_1_data_124678[1] = { 0 };
-s32 lbl_1_data_12467C[1] = { 0 };
-s32 lbl_1_data_124680[1] = { 0 };
-s32 lbl_1_data_124684[1] = { 0 };
-s32 lbl_1_data_124688[1] = { 0 };
-s32 lbl_1_data_12468C[1] = { 0 };
-s32 lbl_1_data_124690[1] = { 0 };
-s32 lbl_1_data_124694[1] = { 0 };
-s32 lbl_1_data_124698[1] = { 0 };
-s32 lbl_1_data_12469C[1] = { 0 };
-s32 lbl_1_data_1246A0[1] = { 0 };
-s32 lbl_1_data_1246A4[1] = { 0 };
-s32 lbl_1_data_1246A8[1] = { 0 };
-s32 lbl_1_data_1246AC[1] = { 0 };
-s32 lbl_1_data_1246B0[2] = { 0, 0 };
 Step_30A3B4 lbl_1_data_1246B8[18] = {
     { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" },
@@ -1692,17 +1659,6 @@ void fn_1_30B9C4(void);
 #pragma dont_reuse_strings on
 typedef struct Step_30AD10 { V12D v; char *label; } Step_30AD10;
 
-s32 lbl_1_data_1248B0[1] = { 0 };
-s32 lbl_1_data_1248B4[1] = { 0 };
-s32 lbl_1_data_1248B8[1] = { 0 };
-s32 lbl_1_data_1248BC[1] = { 0 };
-s32 lbl_1_data_1248C0[1] = { 0 };
-s32 lbl_1_data_1248C4[1] = { 0 };
-s32 lbl_1_data_1248C8[1] = { 0 };
-s32 lbl_1_data_1248CC[1] = { 0 };
-s32 lbl_1_data_1248D0[1] = { 0 };
-s32 lbl_1_data_1248D4[1] = { 0 };
-s32 lbl_1_data_1248D8[1] = { 0 };
 Step_30AD10 lbl_1_data_1248E0[12] = {
     { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" },
@@ -1782,9 +1738,6 @@ void fn_1_30B15C(void);
 #pragma dont_reuse_strings on
 typedef struct Step_30AFE0 { V12D v; char *label; } Step_30AFE0;
 
-s32 lbl_1_data_124A30[1] = { 0 };
-s32 lbl_1_data_124A34[1] = { 0 };
-s32 lbl_1_data_124A38[2] = { 0, 0 };
 Step_30AFE0 lbl_1_data_124A40[3] = {
     { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" },
@@ -1847,10 +1800,6 @@ void fn_1_30B364(void);
 #pragma dont_reuse_strings on
 typedef struct Step_30B160 { V12D v; char *label; } Step_30B160;
 
-s32 lbl_1_data_124A94[1] = { 0 };
-s32 lbl_1_data_124A98[1] = { 0 };
-s32 lbl_1_data_124A9C[1] = { 0 };
-s32 lbl_1_data_124AA0[1] = { 0 };
 Step_30B160 lbl_1_data_124AA8[5] = {
     { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" },
@@ -1940,14 +1889,6 @@ void SuccessMatchState_CloseSituation(u8 *arg0);
 #pragma dont_reuse_strings on
 typedef struct Step_30B368 { V12D v; char *label; } Step_30B368;
 
-s32 lbl_1_data_124B34[1] = { 0 };
-s32 lbl_1_data_124B38[1] = { 0 };
-s32 lbl_1_data_124B3C[1] = { 0 };
-s32 lbl_1_data_124B40[1] = { 0 };
-s32 lbl_1_data_124B44[1] = { 0 };
-s32 lbl_1_data_124B48[1] = { 0 };
-s32 lbl_1_data_124B4C[1] = { 0 };
-s32 lbl_1_data_124B50[1] = { 0 };
 Step_30B368 lbl_1_data_124B58[9] = {
     { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" },
@@ -2289,7 +2230,6 @@ extern s8 lbl_1_bss_11FBE;
 extern s8 lbl_1_bss_11FBF;
 extern s8 lbl_1_bss_11FC1;
 extern s8 lbl_1_bss_11FC2;
-u8 lbl_1_bss_11FC3[5];
 
 /* The compiler places these in the opposite order. */
 

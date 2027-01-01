@@ -867,12 +867,6 @@ void LifeMatchState_RunPlay(void *self);
 void LifeMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 
 extern void LifeMatchState_ChooseAfterMatch(u8 *arg0);
-s32 lbl_1_data_12305C[1] = { 0 };
-s32 lbl_1_data_123060[1] = { 0 };
-s32 lbl_1_data_123064[1] = { 0 };
-s32 lbl_1_data_123068[1] = { 0 };
-s32 lbl_1_data_12306C[1] = { 0 };
-s32 lbl_1_data_123070[2] = { 0, 0 };
 Step16 lbl_1_data_123078[6] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" }
@@ -931,15 +925,6 @@ void LifeMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 s32 LifeMatchState_IsInnerOver(void *arg0, s32 arg1);
 void LifeMatchState_NextStep(void *arg0);
 
-s32 lbl_1_data_123120[1] = { 0 };
-s32 lbl_1_data_123124[1] = { 0 };
-s32 lbl_1_data_123128[1] = { 0 };
-s32 lbl_1_data_12312C[1] = { 0 };
-s32 lbl_1_data_123130[1] = { 0 };
-s32 lbl_1_data_123134[1] = { 0 };
-s32 lbl_1_data_123138[1] = { 0 };
-s32 lbl_1_data_12313C[1] = { 0 };
-s32 lbl_1_data_123140[2] = { 0, 0 };
 Step16 lbl_1_data_123148[9] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }
@@ -1073,8 +1058,6 @@ void LifeMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 s32 LifeMatchState_IsInnerOver(void *arg0, s32 arg1);
 void LifeMatchState_NextStep(void *arg0);
 
-s32 lbl_1_data_123244[1] = { 0 };
-s32 lbl_1_data_123248[1] = { 0 };
 Step16 lbl_1_data_123250[3] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }
 };
@@ -1128,8 +1111,6 @@ void LifeMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 s32 LifeMatchState_IsInnerOver(void *arg0, s32 arg1);
 void LifeMatchState_NextStep(void *arg0);
 
-s32 lbl_1_data_1232A4[1] = { 0 };
-s32 lbl_1_data_1232A8[1] = { 0 };
 Step16 lbl_1_data_1232B0[3] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }
 };
@@ -1197,26 +1178,6 @@ void LifeMatchState_StartReplay(u8 *arg0);
 void LifeMatchState_WaitReplay(u8 *arg0);
 void LifeMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 
-s32 lbl_1_data_123304[1] = { 0 };
-s32 lbl_1_data_123308[1] = { 0 };
-s32 lbl_1_data_12330C[1] = { 0 };
-s32 lbl_1_data_123310[1] = { 0 };
-s32 lbl_1_data_123314[1] = { 0 };
-s32 lbl_1_data_123318[1] = { 0 };
-s32 lbl_1_data_12331C[1] = { 0 };
-s32 lbl_1_data_123320[1] = { 0 };
-s32 lbl_1_data_123324[1] = { 0 };
-s32 lbl_1_data_123328[1] = { 0 };
-s32 lbl_1_data_12332C[1] = { 0 };
-s32 lbl_1_data_123330[1] = { 0 };
-s32 lbl_1_data_123334[1] = { 0 };
-s32 lbl_1_data_123338[1] = { 0 };
-s32 lbl_1_data_12333C[1] = { 0 };
-s32 lbl_1_data_123340[1] = { 0 };
-s32 lbl_1_data_123344[1] = { 0 };
-s32 lbl_1_data_123348[1] = { 0 };
-s32 lbl_1_data_12334C[1] = { 0 };
-s32 lbl_1_data_123350[2] = { 0, 0 };
 Step16 lbl_1_data_123358[20] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
@@ -1556,17 +1517,6 @@ void LifeMatchState_WaitScreen(u8 *arg0);
 void fn_1_305D08(void);
 void LifeMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 
-s32 lbl_1_data_123588[1] = { 0 };
-s32 lbl_1_data_12358C[1] = { 0 };
-s32 lbl_1_data_123590[1] = { 0 };
-s32 lbl_1_data_123594[1] = { 0 };
-s32 lbl_1_data_123598[1] = { 0 };
-s32 lbl_1_data_12359C[1] = { 0 };
-s32 lbl_1_data_1235A0[1] = { 0 };
-s32 lbl_1_data_1235A4[1] = { 0 };
-s32 lbl_1_data_1235A8[1] = { 0 };
-s32 lbl_1_data_1235AC[1] = { 0 };
-s32 lbl_1_data_1235B0[2] = { 0, 0 };
 Step16 lbl_1_data_1235B8[11] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
@@ -1629,8 +1579,6 @@ void LifeMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 s32 LifeMatchState_IsInnerOver(void *arg0, s32 arg1);
 void LifeMatchState_NextStep(void *arg0);
 
-s32 lbl_1_data_1236EC[1] = { 0 };
-s32 lbl_1_data_1236F0[1] = { 0 };
 Step16 lbl_1_data_1236F8[3] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }
 };
@@ -1788,14 +1736,6 @@ extern "C" void LifeMatchState_WaitCelebration(u8 *arg0);
 extern "C" void LifeMatchState_CloseCelebration(u8 *arg0);
 extern "C" void LifeMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 
-s32 lbl_1_data_12374C[1] = { 0 };
-s32 lbl_1_data_123750[1] = { 0 };
-s32 lbl_1_data_123754[1] = { 0 };
-s32 lbl_1_data_123758[1] = { 0 };
-s32 lbl_1_data_12375C[1] = { 0 };
-s32 lbl_1_data_123760[1] = { 0 };
-s32 lbl_1_data_123764[1] = { 0 };
-s32 lbl_1_data_123768[2] = { 0, 0 };
 Step16 lbl_1_data_123770[8] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }
@@ -2016,11 +1956,6 @@ void LifeMatchState_WaitRetirementScene(u8 *arg0);
 void LifeMatchState_CloseRetirementScene(u8 *arg0);
 void LifeMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 
-s32 lbl_1_data_123850[1] = { 0 };
-s32 lbl_1_data_123854[1] = { 0 };
-s32 lbl_1_data_123858[1] = { 0 };
-s32 lbl_1_data_12385C[1] = { 0 };
-s32 lbl_1_data_123860[1] = { 0 };
 Step16 lbl_1_data_123868[6] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" }
@@ -2218,4 +2153,3 @@ s8 lbl_1_bss_11F9F;
 s8 lbl_1_bss_11FA0;
 s8 lbl_1_bss_11FA1;
 s8 lbl_1_bss_11FA2;
-u8 lbl_1_bss_11FA3[5];

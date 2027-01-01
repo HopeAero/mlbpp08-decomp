@@ -442,8 +442,7 @@ void SeasonPulseEffect_StepIdle(void) {
 
 #pragma cplusplus on
 extern "C" const f32 lbl_1_rodata_36DE8[4] = { 1.0f, 1.3f, 5.0f, 0.0f };
-extern "C" const s32 lbl_1_rodata_36DF8[1] = { 0 };
-extern "C" const s32 lbl_1_rodata_36DFC[1] = { 1 };
+extern "C" const s32 lbl_1_rodata_36DF8[2] = { 0, 1 };
 extern "C" void SeasonPulseEffect_StepGrow(void *arg0) {
     ((Cls53CBF4 *)SeasonAnimatedPicture_GetTimer(arg0))->vf10();
     SeasonPulseEffect_ApplyAnimatedScale(arg0);
@@ -2022,7 +2021,10 @@ extern "C" const u32 lbl_1_rodata_36E18[3] = { 0x40060FA4, 0x400E2A9C, 0x40060F2
 extern "C" const u32 lbl_1_rodata_36E24[3] = { 0x40071304, 0x400E2A9C, 0x40071280 };
 extern "C" const u32 lbl_1_rodata_36E30[3] = { 0x40081664, 0x400F2DFC, 0x400815E0 };
 extern "C" const u32 lbl_1_rodata_36E3C[3] = { 0x400A1D2C, 0x4010315C, 0x400A1CA0 };
+/* No code reads these three. */
+#pragma force_active on
 extern "C" const u32 lbl_1_rodata_36E48[3] = { 0x400919C4, 0x4010315C, 0x40091940 };
+#pragma force_active reset
 extern "C" const u32 lbl_1_rodata_36E54[9] = {
     0x400B2084, 0x401134BC, 0x400B2000, 0x400C23E4, 0, 0x400C2360, 0x400D2744, 0,
     0x400D26C0
@@ -2033,8 +2035,7 @@ extern "C" const u32 lbl_1_rodata_36EA0[3] = { 0x400195A8, 0, 0x40019520 };
 extern "C" const u32 lbl_1_rodata_36EAC[3] = { 0x40029908, 0, 0x40029880 };
 extern "C" const u32 lbl_1_rodata_36EB8[3] = { 0x40039C68, 0, 0x40039BE0 };
 extern "C" const u32 lbl_1_rodata_36EC4[3] = { 0x400195A8, 0x40049FC8, 0x40019520 };
-extern "C" const u32 lbl_1_rodata_36ED0[3] = { 0x400195AC, 0, 0x40019520 };
-extern "C" const u32 lbl_1_rodata_36EDC[1] = { 0 };
+extern "C" const u32 lbl_1_rodata_36ED0[4] = { 0x400195AC, 0, 0x40019520, 0 };
 void * const gSeasonCharacterFiles[8] = {
     (void *)FILE_season_parts_character_gm, (void *)FILE_season_parts_character_gm,
     (void *)FILE_season_parts_character_gm, (void *)FILE_season_parts_character_secretary,

@@ -29,7 +29,6 @@ public:
     virtual void vf18();
 };
 #pragma cplusplus reset
-extern const u32 lbl_1_rodata_688[2];
 #pragma cplusplus on
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
@@ -97,17 +96,6 @@ extern "C" void NumberText_SetAlign(void *, s32);
 
 #pragma optimize_for_size reset
 
-const u32 lbl_1_rodata_610[3] = { FILE_env_common, FILE_env_arrange_appoint_teamplan, 0 };
-const u32 lbl_1_rodata_620[4] = { 0x28, 0x29, 0x2A, 0x2B };
-const u32 lbl_1_rodata_630[3] = { 0x2C, 0x2D, 0x2E };
-const u32 lbl_1_rodata_63C[3] = { 0x2F, 0x30, 0x31 };
-const u32 lbl_1_rodata_648[3] = { 0x32, 0x33, 0x34 };
-const u32 lbl_1_rodata_654[3] = { 0x35, 0x36, 0x37 };
-const u32 lbl_1_rodata_660[3] = { 0x38, 0x39, 0x3A };
-const u32 lbl_1_rodata_66C[3] = { 0x3B, 0x3C, 0x3D };
-const u32 lbl_1_rodata_678[3] = { 0x3E, 0x3F, 0x40 };
-const u32 lbl_1_rodata_688[2] = { 0x41, 0x42 };
-
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus on
@@ -129,7 +117,6 @@ static inline void w2_241A4(void *o, s32 a) { ((W241A4 *)o)->m2(a); }
 
 /* 0.0f and 1.0f of this file's own copy of the vector constructor (Math_ClearVec4): the original
    keeps its constants here, though the linker merged the code. */
-const f32 lbl_1_rodata_6A0[2] = { 0.0f, 1.0f };
 
 extern void ColorNumberLabel_Build(void *);
 extern u8 lbl_1_data_2DB0[64];
