@@ -227,6 +227,45 @@ typedef struct ModelData {
     s32 unk24;
 } ModelData;
 
+/* Stadiums: stadium_XXXtbl.pack. gStadiumFiles says where this is. Everything else is at a reference from here. */
+typedef struct StadiumData {
+    s32 partCount;
+    struct StadiumPart *parts;
+    void *viewNodes; /* tree of boxes, to know what the camera sees (StadiumTree_Load) */
+    void *viewOrder;
+    void *meshNodes; /* tree of planes, to find the triangles near a line (StadiumMesh_Load) */
+    u16 *meshOrder;
+    f32 (*points)[3];
+    struct StadiumFaces *faces;
+    void *lamps;    /* LampGlare_Open */
+    void *benches;  /* where the players sit */
+    void *pictures; /* texture and palette of the board, the crowd and others; references to the other file */
+    s32 *pictureSlots;
+} StadiumData;
+
+typedef struct StadiumPart {
+    u32 model; /* reference to a ModelData of stadium_XXX.pack */
+    f32 place[3];
+    f32 rotation[3];
+    f32 scale[3];
+    f32 boxMin[3];
+    f32 boxMax[3];
+    f32 center[3];
+    f32 radius;
+    u16 flags; /* docs/formats.md, Stadiums */
+    u8 kind;
+    u8 slot;
+} StadiumPart;
+
+typedef struct StadiumFace { u16 points[3]; u16 surface; } StadiumFace;
+
+typedef struct StadiumFaces {
+    u16 count;
+    u16 pointCount;
+    u32 unk4;
+    StadiumFace faces[1];
+} StadiumFaces;
+
 /* Sound: strbgm.bin and voice*.bin. The places are in sectors of 0x800 bytes. */
 typedef struct SoundBankHeader {
     u32 magic;  /* 0x5A8AAB */
