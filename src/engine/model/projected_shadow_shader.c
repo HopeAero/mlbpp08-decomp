@@ -1,5 +1,6 @@
 /* Functions from 0x8000DCA0 to 0x8000E18C, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/file_format.h"
 #include "engine/memory.h"
 #include "unk8003E330.h"
 #include "VObj80060B68.h"
@@ -105,63 +106,34 @@ extern "C" void ProjectedShadowShader_DrawPass(VObj80060B68 *arg0, void *arg1) {
     gCurrentModelRender = 0;
 }
 
-struct Mesh8000DFCC {
-    s16 material;
-    s16 count;
-    void *packets;
-};
-struct Group8000DFCC {
-    s16 count;
-    Mesh8000DFCC *meshes;
-    s32 unk8;
-};
-struct Texture8000DFCC {
-    u8 pad0[0x4C];
-};
-struct Material8000DFCC {
-    s16 unk0;
-    s16 texture;
-    u8 pad4[0x14];
-    void *state;
-    u8 pad1C[0x18];
-};
-struct Model8000DFCC {
-    s32 count;
-    Group8000DFCC *groups;
-    u8 pad8[0xC];
-    Texture8000DFCC *textures;
-    s32 unk18;
-    Material8000DFCC *materials;
-    void *state;
-};
-extern "C" Model8000DFCC *gModelRenderModel;
+extern "C" GeometryData *gModelRenderModel;
 #pragma use_lmw_stmw on
-extern "C" void ProjectedShadowShader_DrawModel(VObj80060B68 *arg0, const Model8000DFCC *model) {
-    void *state = model->state;
-    Group8000DFCC *group;
+extern "C" void ProjectedShadowShader_DrawModel(VObj80060B68 *arg0, const GeometryData *model) {
+    u32 format = model->vertexFormat;
+    MeshGroup *group;
     s32 groups;
-    Material8000DFCC *lastMaterial;
-    Texture8000DFCC *lastTexture;
+    MaterialData *lastMaterial;
+    TextureUse *lastTexture;
 
-    gModelRenderModel = (Model8000DFCC *)model;
-    arg0->vf28(state);
-    arg0->vf2C(state);
+    gModelRenderModel = (GeometryData *)model;
+    arg0->vf28((void *)format);
+    arg0->vf2C((void *)format);
     lastMaterial = 0;
     lastTexture = 0;
     group = model->groups;
-    for (groups = model->count; groups > 0; groups--, group++) {
-        Mesh8000DFCC *mesh = group->meshes;
+    for (groups = model->groupCount; groups > 0; groups--, group++) {
+        MeshData *mesh = group->meshes;
         s32 meshes;
         for (meshes = group->count; meshes > 0; meshes--, mesh++) {
-            Material8000DFCC *material = &model->materials[mesh->material];
+            MaterialData *material = &model->materials[mesh->material];
             if (lastMaterial != material) {
                 arg0->vf30(material);
-                if (state != material->state) {
-                    arg0->vf2C(state);
-                    state = material->state;
+                if (format != material->vertexFormat) {
+                    arg0->vf2C((void *)format);
+                    format = material->vertexFormat;
                 }
-                if (material->texture >= 0) {
-                    Texture8000DFCC *texture = &model->textures[material->texture];
+                if (material->textureUse >= 0) {
+                    TextureUse *texture = &model->textureUses[material->textureUse];
                     if (lastTexture != texture) {
                         arg0->vf34(texture);
                         lastTexture = texture;

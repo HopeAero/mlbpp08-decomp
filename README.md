@@ -132,6 +132,8 @@ loads automatically. Select a file from the left sidebar to see its differences;
 
 - [Contributing](docs/contributing.md)
 - [Files of the game, by topic](docs/files.md)
+- [The renderer, and what a native one replaces](docs/engine.md#the-renderer)
+- [Files of the disc: models, textures and animations](docs/formats.md)
 - [Where each library comes from](docs/libraries.md)
 - [Functions marked FAKEMATCH](docs/fakematch.md)
 - [`symbols.txt`](docs/symbols.md)

@@ -1,5 +1,6 @@
 /* Functions from 0x800155E8 to 0x80015DBC, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/file_format.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/file/depth_clear.h"
@@ -51,15 +52,14 @@ struct Owner800156E0 { char pad[0xF8]; Unk800157E0Ref *obj; char padFC[4]; s32 m
 extern s32 gModelNodeType;
 int Node3D_QueryType(int, void *, int *);
 void *FileData_LoadModel(s32 arg0, s32 arg1) {
-    s32 off;
     u32 i;
-    void *p = FileData_GetAddress(arg0, arg1);
+    ModelData *p = FileData_GetAddress(arg0, arg1);
     if (p != NULL) {
-        M2C_FIELD(p, s32 *, 8) = (s32)FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 8));
-        M2C_FIELD(p, s32 *, 0xC) = (s32)FileData_LoadMaterials(arg0, M2C_FIELD(p, s32 *, 0xC));
-        M2C_FIELD(p, s32 *, 0x10) = (s32)FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 0x10));
-        for (i = 1, off = 4; i < M2C_FIELD(p, u32 *, 0x14); i++, off += 4) {
-            *(s32 *)(M2C_FIELD(p, s32 *, 0x10) + off) = (s32)FileData_GetAddress(arg0, *(s32 *)(M2C_FIELD(p, s32 *, 0x10) + off));
+        p->name = FileData_GetAddress(arg0, (s32)p->name);
+        p->shape = FileData_LoadShape(arg0, (s32)p->shape);
+        p->unk10 = FileData_GetAddress(arg0, (s32)p->unk10);
+        for (i = 1; i < p->unk14; i++) {
+            p->unk10[i] = FileData_GetAddress(arg0, (s32)p->unk10[i]);
         }
     }
     return p;

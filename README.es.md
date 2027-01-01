@@ -132,6 +132,8 @@ carga sola. Se elige un archivo en la lista de la izquierda para ver sus diferen
 
 - [Colaborar](docs/es/contribuir.md)
 - [Archivos del juego, por tema](docs/es/archivos.md)
+- [El renderizador, y qué reemplaza uno nativo](docs/es/motor.md#el-renderizador)
+- [Archivos del disco: modelos, texturas y animaciones](docs/es/formatos.md)
 - [De dónde viene cada biblioteca](docs/es/bibliotecas.md)
 - [Funciones marcadas con FAKEMATCH](docs/es/fakematch.md)
 - [`symbols.txt`](docs/symbols.md)

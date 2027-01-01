@@ -1,5 +1,6 @@
 /* Functions from 0x80055620 to 0x8005B210, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/file_format.h"
 #include "engine/gfx/gfx.h"
 #include "engine/types.h"
 #include "engine/system/engine.h"
@@ -895,18 +896,18 @@ s32 DiscCheck_Start(void) {
     return temp_r3;
 }
 
-extern void *gProject;
+extern Project *gProject;
 extern void *memset(void *, int, u32);
-s32 Project_LoadWithRetry(void *);
+s32 Project_LoadWithRetry(Project *);
 
-static inline void *GetArchiveManager(void) {
+static inline Project *GetArchiveManager(void) {
     if (gProject == NULL) {
-        void *mgr = Memory_New(0x44);
+        Project *mgr = Memory_New(0x44);
         if (mgr != NULL) {
-            M2C_FIELD(mgr, s32 *, 0x38) = 0;
+            mgr->firstSector = 0;
             memset(mgr, 0, 0x38);
-            M2C_FIELD(mgr, s32 *, 0x3C) = 0;
-            M2C_FIELD(mgr, s32 *, 0x40) = 1;
+            mgr->path = 0;
+            mgr->mode = 1;
         }
         gProject = mgr;
     }
@@ -1072,65 +1073,52 @@ void DiscCheck_ReportStatus(void) {
 }
 #pragma function_align reset
 
-s32 Project_GetEntry(u32 index) {
-    void *mgr = GetArchiveManager();
-    if (M2C_FIELD(mgr, s32 **, 4) == NULL) {
+ProjectEntry *Project_GetEntry(u32 index) {
+    Project *mgr = GetArchiveManager();
+    if (mgr->entries == NULL) {
         return 0;
     }
-    if (M2C_FIELD(mgr, u32 *, 0xC) <= index) {
+    if (mgr->entryCount <= index) {
         return 0;
     }
-    return M2C_FIELD(mgr, s32 **, 4)[index];
+    return mgr->entries[index];
 }
 #pragma use_lmw_stmw on
 #pragma function_align 4
-typedef struct { u32 id; u32 pos; } E800599E4;
-typedef struct { s32 count; s32 unk4; E800599E4 e[1]; } L800599E4;
-typedef struct {
-    u8 pad0[0x18];
-    L800599E4 **lists;
-    u8 pad1C[4];
-    s32 count;
-    u8 pad24[0x10];
-    u32 size;
-    u32 base;
-    s32 unk3C;
-    s32 unk40;
-} O800599E4;
 
 /* Sector of the copy of file id that is closest to sector t (a file can be on the disc more than once). */
 u32 Project_FindSector(u32 id, u32 t) {
-    extern void *gProject;
+    extern Project *gProject;
     s32 abs(s32);
     s32 i, j;
-    O800599E4 *o;
+    Project *o;
     u32 base;
     u32 hi = 0x7FFFFFFF;
     u32 lo = 0;
 
     if (gProject == 0) {
-        o = (O800599E4 *)Memory_New(0x44);
+        o = (Project *)Memory_New(0x44);
         if (o != 0) {
-            o->base = 0;
+            o->firstSector = 0;
             memset(o, 0, 0x38);
-            o->unk3C = 0;
-            o->unk40 = 1;
+            o->path = 0;
+            o->mode = 1;
         }
         gProject = o;
     }
-    o = (O800599E4 *)gProject;
-    for (i = 0; i < o->count; i++) {
-        L800599E4 *list = o->lists[i];
+    o = (Project *)gProject;
+    for (i = 0; i < (s32)o->placeListCount; i++) {
+        ProjectPlaces *list = o->places[i];
         for (j = 0; j < list->count; j++) {
-            if (id == list->e[j].id) {
-                u32 pos = list->e[j].pos;
+            if (id == list->places[j].id) {
+                u32 pos = list->places[j].sector;
                 if (lo < t && t > pos) lo = pos;
                 if (hi > t && t < pos) hi = pos;
             }
         }
     }
-    base = o->base;
-    base += o->size >> 11;
+    base = o->firstSector;
+    base += o->headerSize >> 11;
     if (hi == 0x7FFFFFFF && lo == 0) return base;
     if (hi == 0x7FFFFFFF) return base + lo;
     if (lo == 0) return base + hi;
@@ -1140,21 +1128,21 @@ u32 Project_FindSector(u32 id, u32 t) {
 #pragma use_lmw_stmw reset
 
 s32 Project_IsValidId(s32 index);
-s32 fn_80059B50(u32 index) {
-    void *mgr;
-    s32 *ret;
+s32 Project_GetSectorCount(u32 index) {
+    Project *mgr;
+    ProjectEntry *ret;
     if (Project_IsValidId(index) == 0) {
         return 0;
     }
     mgr = GetArchiveManager();
-    if (M2C_FIELD(mgr, void **, 4) == NULL) {
+    if (mgr->entries == NULL) {
         ret = NULL;
-    } else if (M2C_FIELD(mgr, u32 *, 0xC) <= index) {
+    } else if (mgr->entryCount <= index) {
         ret = NULL;
     } else {
-        ret = M2C_FIELD(mgr, s32 ***, 4)[index];
+        ret = mgr->entries[index];
     }
-    return ret[2];
+    return ret->sectors;
 }
 
 s32 Project_IsValidId(s32 index) {
@@ -1167,15 +1155,15 @@ s32 Project_IsValidId(s32 index) {
         return 0;
     }
     if (index > 0) {
-        if (M2C_FIELD(gProject, u32 *, 0xC) > last) {
+        if (gProject->entryCount > last) {
             if (Project_GetEntry(index) != 0) {
                 return 1;
             }
         }
         return 0;
     }
-    if (M2C_FIELD(gProject, u32 *, 0x20) > last) {
-        if (M2C_FIELD(GetArchiveManager(), s32 **, 0x18)[-index] != 0) {
+    if (gProject->placeListCount > last) {
+        if (GetArchiveManager()->places[-index] != 0) {
             return 1;
         }
     }
@@ -1184,51 +1172,51 @@ s32 Project_IsValidId(s32 index) {
 
 /* True when files are read from inside the project file (Project_GetPath) at Project_FindSector instead of by their own path. */
 s32 Project_IsPacked(void) {
-    extern void *gProject;
+    extern Project *gProject;
     extern s32 gProjectLoadMode;
     if ((s32) gProjectLoadMode == 0) {
         return 0;
     }
-    return M2C_FIELD(gProject, s32 *, 0x34) != 0;
+    return gProject->headerSize != 0;
 }
 
-s32 Project_GetPath(void) {
+char *Project_GetPath(void) {
     extern s32 gProjectLoadMode;
     if (gProjectLoadMode == 0) {
         return 0;
     }
     GetArchiveManager();
-    return M2C_FIELD(GetArchiveManager(), s32 *, 0x3C);
+    return GetArchiveManager()->path;
 }
 
 /* Loads the file table (/PROJECT.BIN); retries until it is read. */
-s32 Project_Load(s32 arg0, s32 arg1) {
-    void *mgr = GetArchiveManager();
+s32 Project_Load(s32 mode, char *path) {
+    Project *mgr = GetArchiveManager();
     if (mgr == NULL) {
         return 0;
     }
-    M2C_FIELD(mgr, s32 *, 0x40) = arg0;
-    M2C_FIELD(mgr, s32 *, 0x3C) = arg1;
+    mgr->mode = mode;
+    mgr->path = path;
     return Project_LoadWithRetry(mgr);
 }
 
-s32 Project_LoadWithRetry(void *arg0) {
+s32 Project_LoadWithRetry(Project *project) {
     extern s32 gProjectLoadMode;
     void Thread_Yield(void);
-    s32 Project_ReadFile(void *, s32);
+    s32 Project_ReadFile(Project *, char *);
     s32 loading = 1;
     while (loading) {
-        switch (M2C_FIELD(arg0, s32 *, 0x40)) {
+        switch (project->mode) {
         default:
             return 0;
         case 1:
-            if (Project_ReadFile(arg0, M2C_FIELD(arg0, s32 *, 0x3C)) != 0) {
+            if (Project_ReadFile(project, project->path) != 0) {
                 gProjectLoadMode = 1;
                 loading = 0;
             }
             break;
         case 2:
-            if (Project_ReadFile(arg0, M2C_FIELD(arg0, s32 *, 0x3C)) != 0) {
+            if (Project_ReadFile(project, project->path) != 0) {
                 gProjectLoadMode = 2;
                 loading = 0;
             }
@@ -1244,14 +1232,14 @@ extern u32 gProjectDataSize;
 extern u8 gMem1Heap[32];
 extern void DCFlushRange(void *, u32);
 extern void Thread_Yield(void);
-extern s32 Project_Relocate(void *, void *);
+extern s32 Project_Relocate(Project *, void *);
 extern s32 DVDOpen(s32, void *);
 extern void DVDClose(void *);
 extern s32 DVDReadAsyncPrio(void *, void *, u32, s32, void *, s32);
 extern s32 DVDGetCommandBlockStatus(void *);
 extern void VIWaitForRetrace(void);
 /* Reads the 0x800 byte header, then the tables after it into a buffer at the end of the MEM1 heap. */
-s32 Project_ReadFile(void *arg0, s32 arg1) {
+s32 Project_ReadFile(Project *project, char *path) {
     u8 sp8[0x3C];
     s32 status;
     s32 running;
@@ -1261,7 +1249,7 @@ s32 Project_ReadFile(void *arg0, s32 arg1) {
     void *allocationResult;
     s32 result;
     u32 size;
-    if (DVDOpen(arg1, sp8) == 0) {
+    if (DVDOpen((s32)path, sp8) == 0) {
         return 0;
     }
     buffer = Memory_NewArray(0x800);
@@ -1296,28 +1284,28 @@ s32 Project_ReadFile(void *arg0, s32 arg1) {
             break;
         }
     }
-    M2C_FIELD(arg0, u32 *, 0x0) = M2C_FIELD(buffer, u32 *, 0x0);
-    M2C_FIELD(arg0, u32 *, 0x4) = M2C_FIELD(buffer, u32 *, 0x4);
-    M2C_FIELD(arg0, u32 *, 0x8) = M2C_FIELD(buffer, u32 *, 0x8);
-    M2C_FIELD(arg0, u32 *, 0xc) = M2C_FIELD(buffer, u32 *, 0xc);
-    M2C_FIELD(arg0, u32 *, 0x10) = M2C_FIELD(buffer, u32 *, 0x10);
-    M2C_FIELD(arg0, u32 *, 0x14) = M2C_FIELD(buffer, u32 *, 0x14);
-    M2C_FIELD(arg0, u32 *, 0x18) = M2C_FIELD(buffer, u32 *, 0x18);
-    M2C_FIELD(arg0, u32 *, 0x1c) = M2C_FIELD(buffer, u32 *, 0x1c);
-    M2C_FIELD(arg0, u32 *, 0x20) = M2C_FIELD(buffer, u32 *, 0x20);
-    M2C_FIELD(arg0, u32 *, 0x24) = M2C_FIELD(buffer, u32 *, 0x24);
-    M2C_FIELD(arg0, u32 *, 0x28) = M2C_FIELD(buffer, u32 *, 0x28);
-    M2C_FIELD(arg0, u32 *, 0x2c) = M2C_FIELD(buffer, u32 *, 0x2c);
-    M2C_FIELD(arg0, u32 *, 0x30) = M2C_FIELD(buffer, u32 *, 0x30);
-    M2C_FIELD(arg0, u32 *, 0x34) = M2C_FIELD(buffer, u32 *, 0x34);
+    project->version = ((Project *)buffer)->version;
+    project->entries = ((Project *)buffer)->entries;
+    project->entryTableSectors = ((Project *)buffer)->entryTableSectors;
+    project->entryCount = ((Project *)buffer)->entryCount;
+    project->entrySectors = ((Project *)buffer)->entrySectors;
+    project->entryData = ((Project *)buffer)->entryData;
+    project->places = ((Project *)buffer)->places;
+    project->placeTableSectors = ((Project *)buffer)->placeTableSectors;
+    project->placeListCount = ((Project *)buffer)->placeListCount;
+    project->placeSectors = ((Project *)buffer)->placeSectors;
+    project->placeData = ((Project *)buffer)->placeData;
+    project->names = ((Project *)buffer)->names;
+    project->nameSectors = ((Project *)buffer)->nameSectors;
+    project->headerSize = ((Project *)buffer)->headerSize;
     if ((s32)buffer != 0) {
         Memory_DeleteArray(buffer);
     }
-    size = M2C_FIELD(arg0, s32 *, 8);
-    size += M2C_FIELD(arg0, s32 *, 0x10);
-    size += M2C_FIELD(arg0, s32 *, 0x1C);
-    size += M2C_FIELD(arg0, s32 *, 0x24);
-    size += M2C_FIELD(arg0, s32 *, 0x30);
+    size = project->entryTableSectors;
+    size += project->entrySectors;
+    size += project->placeTableSectors;
+    size += project->placeSectors;
+    size += project->nameSectors;
     size = ((size << 11) + 31) & ~31;
     if (gProjectDataSize < size) {
         if ((s32)gProjectData != 0) {
@@ -1371,15 +1359,15 @@ allocation_ready:
         }
     }
     DVDClose(sp8);
-    switch (M2C_FIELD(arg0, u32 *, 0)) {
+    switch (project->version) {
     case 1:
-        result = Project_Relocate(arg0, gProjectData);
+        result = Project_Relocate(project, gProjectData);
         break;
     case 2:
-        result = Project_Relocate(arg0, gProjectData);
+        result = Project_Relocate(project, gProjectData);
         break;
     default:
-        result = Project_Relocate(arg0, gProjectData);
+        result = Project_Relocate(project, gProjectData);
         break;
     }
     if (result == 0) {
@@ -1392,51 +1380,35 @@ allocation_ready:
     }
     return 1;
 }
-typedef struct { u8 *unk0; u8 *unk4; } Item8005A334;
-typedef struct {
-    s32 unk0;
-    u32 *table1;
-    u32 unk8;
-    u32 count1;
-    u32 unk10;
-    u8 *data1;
-    u32 *table2;
-    u32 unk1C;
-    u32 count2;
-    u32 unk24;
-    u8 *data2;
-    u8 *data3;
-} Pack8005A334;
 /* Turns the offsets of the loaded tables into pointers. */
-s32 Project_Relocate(void *arg0, void *arg1) {
-    Pack8005A334 *p = (Pack8005A334 *)arg0;
-    s32 d = (s32)arg1;
+s32 Project_Relocate(Project *p, void *data) {
+    s32 d = (s32)data;
     u32 i;
     u32 *out;
 
-    if (!p->table1) return 0;
-    if (!p->table2) return 0;
-    if (!p->table2) return 0;
-    if (!p->count1) return 0;
-    if (!p->unk10) return 0;
-    if (!p->data1) return 0;
-    p->table1 = (u32 *)((u8 *)p->table1 + d - 0x800);
-    p->data1 = (u8 *)(d + (u32)p->data1 - 0x800);
-    p->table2 = (u32 *)(d + (u32)p->table2 - 0x800);
-    p->data2 = (u8 *)(d + (u32)p->data2 - 0x800);
-    if (p->data3) {
-        p->data3 = p->data3 + d - 0x800;
+    if (!p->entries) return 0;
+    if (!p->places) return 0;
+    if (!p->places) return 0;
+    if (!p->entryCount) return 0;
+    if (!p->entrySectors) return 0;
+    if (!p->entryData) return 0;
+    p->entries = (ProjectEntry **)((u8 *)p->entries + d - 0x800);
+    p->entryData = (u8 *)(d + (u32)p->entryData - 0x800);
+    p->places = (ProjectPlaces **)(d + (u32)p->places - 0x800);
+    p->placeData = (u8 *)(d + (u32)p->placeData - 0x800);
+    if (p->names) {
+        p->names = p->names + d - 0x800;
     }
-    out = p->table1;
-    for (i = 1; i <= p->count1; i++) {
-        *out++ = (u32)p->data1 + p->table1[i];
+    out = (u32 *)p->entries;
+    for (i = 1; i <= p->entryCount; i++) {
+        *out++ = (u32)p->entryData + (u32)p->entries[i];
     }
-    out = p->table2;
-    for (i = 1; i <= p->count2; i++) {
-        *out++ = (u32)p->data2 + p->table2[i];
+    out = (u32 *)p->places;
+    for (i = 1; i <= p->placeListCount; i++) {
+        *out++ = (u32)p->placeData + (u32)p->places[i];
     }
-    for (i = 1; i < p->count1; i++) {
-        ((Item8005A334 *)p->table1[i])->unk4 = (u8 *)((u32)p->data3 + (u32)((Item8005A334 *)p->table1[i])->unk4);
+    for (i = 1; i < p->entryCount; i++) {
+        p->entries[i]->path = (char *)((u32)p->names + (u32)p->entries[i]->path);
     }
     return 1;
 }
@@ -1531,7 +1503,7 @@ s32 gDisplay;
 s32 gProjectLoadMode;
 u32 gProjectDataSize;
 void * gProjectData;
-void * gProject;
+Project *gProject;
 s32 lbl_8031AEDC;
 u8 gDiscErrorActive;
 f32 lbl_8031AED4;
