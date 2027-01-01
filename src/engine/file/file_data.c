@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/file/file_format.h"
 #include "engine/gfx/gfx.h"
+#include "engine/gfx/types.h"
 #include "engine/file/types.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
@@ -91,10 +92,10 @@ void GXSetTevOrder(s32, s32, s32, s32);
 static inline void SetTevColor_8000B5D8(s32 reg, Color_8000B5D8 color) {
     GXSetTevColor(reg, color);
 }
-extern "C" void *TextureSetHook_Destroy(void *arg0, s32 arg1);
+extern "C" void *TextureSetHook_Destroy(TextureSetHook *arg0, s32 arg1);
 extern "C" void TextureSwap_ApplyLists(u8 *arg0, u32 *arg1, u32 *arg2);
 extern "C" void TextureSetHook_EditLists(void);
-extern "C" void *TextureHook_Remove(void *arg0, s32 arg1);
+extern "C" void *TextureHook_Remove(TextureSetHook *arg0, s32 arg1);
 extern "C" void AdditiveShader_QueryType(void);
 extern "C" void AdditiveShader_DrawPass(void *arg0, void *arg1);
 extern "C" void *AdditiveShader_Destroy(void *arg0, s32 arg1);
@@ -407,40 +408,61 @@ s32 Model_GetMaxMatrixCount(void *arg0, void *arg1) {
 }
 #pragma pop
 
+/* Puts another image in the place of one, and another palette in the place of one. */
+typedef struct TextureSwap {
+    /* 00 */ TextureSetHook hook;
+    /* 10 */ s32 image;
+    /* 14 */ s32 newImage;
+    /* 18 */ s32 palette;
+    /* 1C */ s32 newPalette;
+} TextureSwap;
+
+/* Draws a model twice: as usual, and then a reflection added to it. */
+typedef struct AdditiveShader {
+    /* 00 */ void *vtbl;
+    /* 04 */ u8 counted;
+    /* 08 */ s32 refCount;
+    /* 0C */ u8 unkC[4];
+    /* 10 */ s32 texture;        /* of the reflection */
+    /* 14 */ s32 palette;
+    /* 18 */ s32 unk18;          /* 0: there is no second pass */
+    /* 1C */ s32 unk1C[3];
+} AdditiveShader;
+
 void TextureSwap_Init(void *arg0) {
     extern void *lbl_80145FD8[];
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, u8 **, 8) = ((u8 *)lbl_80145FD8);
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    ((TextureSwap *)arg0)->hook.next = 0;
+    ((TextureSwap *)arg0)->hook.prevLink = 0;
+    ((TextureSwap *)arg0)->hook.set = 0;
+    ((TextureSwap *)arg0)->hook.vtbl = (void **)lbl_80145FD8;
+    ((TextureSwap *)arg0)->image = 0;
+    ((TextureSwap *)arg0)->newImage = 0;
+    ((TextureSwap *)arg0)->palette = 0;
+    ((TextureSwap *)arg0)->newPalette = 0;
 }
 
-void *TextureSetHook_Destroy(void *arg0, s32 arg1) {
-    void TextureSet_RemoveHook(s32, void *);
-    s32 value;
-    void **prev;
-    void *next;
-    if ((s32)arg0 != 0) {
-        value = M2C_FIELD(arg0, s32 *, 0xC);
-        M2C_FIELD(arg0, u8 **, 8) = ((u8 *)lbl_80145FF0);
+void *TextureSetHook_Destroy(TextureSetHook *arg0, s32 arg1) {
+    void TextureSet_RemoveHook(void *, void *);
+    void *value;
+    TextureSetHook **prev;
+    TextureSetHook *next;
+    if (arg0 != NULL) {
+        value = arg0->set;
+        arg0->vtbl = (void **)lbl_80145FF0;
         if (value != 0) {
             TextureSet_RemoveHook(value, arg0);
         }
-        if ((s32)arg0 != 0) {
-            prev = M2C_FIELD(arg0, void ***, 4);
-            next = M2C_FIELD(arg0, void **, 0);
-            M2C_FIELD(arg0, u8 **, 8) = ((u8 *)lbl_80146008);
-            M2C_FIELD(arg0, void ***, 4) = NULL;
-            M2C_FIELD(arg0, void **, 0) = NULL;
-            if ((s32)prev != 0) {
+        if (arg0 != NULL) {
+            prev = arg0->prevLink;
+            next = arg0->next;
+            arg0->vtbl = (void **)lbl_80146008;
+            arg0->prevLink = NULL;
+            arg0->next = NULL;
+            if (prev != NULL) {
                 *prev = next;
             }
-            if ((s32)next != 0) {
-                M2C_FIELD(next, void ***, 4) = prev;
+            if (next != NULL) {
+                next->prevLink = prev;
             }
         }
         if (arg1 > 0) {
@@ -451,23 +473,23 @@ void *TextureSetHook_Destroy(void *arg0, s32 arg1) {
 }
 
 void *TextureSwap_Destroy_8000C71C(void *arg0, s32 arg1) {
-    void TextureSet_RemoveHook(s32, void *);
-    s32 value;
-    void *next;
-    void **prev;
+    void TextureSet_RemoveHook(void *, void *);
+    void *value;
+    TextureSetHook *next;
+    TextureSetHook **prev;
     if (arg0 != NULL) {
-        if ((s32)arg0 != 0) {
-            value = M2C_FIELD(arg0, s32 *, 0xC);
-            M2C_FIELD(arg0, u8 **, 8) = ((u8 *)lbl_80145FF0);
+        if (arg0 != NULL) {
+            value = ((TextureSwap *)arg0)->hook.set;
+            ((TextureSwap *)arg0)->hook.vtbl = (void **)lbl_80145FF0;
             if (value != 0) { TextureSet_RemoveHook(value, arg0); }
-            if ((s32)arg0 != 0) {
-                prev = M2C_FIELD(arg0, void ***, 4);
-                next = M2C_FIELD(arg0, void **, 0);
-                M2C_FIELD(arg0, u8 **, 8) = ((u8 *)lbl_80146008);
-                M2C_FIELD(arg0, void ***, 4) = NULL;
-                M2C_FIELD(arg0, void **, 0) = NULL;
-                if ((s32)prev != 0) { *prev = next; }
-                if ((s32)next != 0) { M2C_FIELD(next, void ***, 4) = prev; }
+            if (arg0 != NULL) {
+                prev = ((TextureSwap *)arg0)->hook.prevLink;
+                next = ((TextureSwap *)arg0)->hook.next;
+                ((TextureSwap *)arg0)->hook.vtbl = (void **)lbl_80146008;
+                ((TextureSwap *)arg0)->hook.prevLink = NULL;
+                ((TextureSwap *)arg0)->hook.next = NULL;
+                if (prev != NULL) { *prev = next; }
+                if (next != NULL) { next->prevLink = prev; }
             }
         }
         if (arg1 > 0) { Memory_Delete(arg0); }
@@ -476,13 +498,13 @@ void *TextureSwap_Destroy_8000C71C(void *arg0, s32 arg1) {
 }
 
 void TextureSwap_SetPicturePair(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg2;
+    ((TextureSwap *)arg0)->image = arg1;
+    ((TextureSwap *)arg0)->newImage = arg2;
 }
 
 void TextureSwap_SetPalettePair(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
+    ((TextureSwap *)arg0)->palette = arg1;
+    ((TextureSwap *)arg0)->newPalette = arg2;
 }
 
 void TextureSwap_ApplyLists(u8 *arg0, u32 *arg1, u32 *arg2) {
@@ -516,20 +538,20 @@ void TextureSetHook_EditLists(void) {
 
 }
 
-void *TextureHook_Remove(void *arg0, s32 arg1) {
-    void *next;
-    void **prev;
-    if ((s32)arg0 != 0) {
-        prev = M2C_FIELD(arg0, void ***, 4);
-        next = M2C_FIELD(arg0, void **, 0);
-        M2C_FIELD(arg0, u8 **, 8) = ((u8 *)lbl_80146008);
-        M2C_FIELD(arg0, void ***, 4) = NULL;
-        M2C_FIELD(arg0, void **, 0) = NULL;
-        if ((s32)prev != 0) {
+void *TextureHook_Remove(TextureSetHook *arg0, s32 arg1) {
+    TextureSetHook *next;
+    TextureSetHook **prev;
+    if (arg0 != NULL) {
+        prev = arg0->prevLink;
+        next = arg0->next;
+        arg0->vtbl = (void **)lbl_80146008;
+        arg0->prevLink = NULL;
+        arg0->next = NULL;
+        if (prev != NULL) {
             *prev = next;
         }
-        if ((s32)next != 0) {
-            M2C_FIELD(next, void ***, 4) = prev;
+        if (next != NULL) {
+            next->prevLink = prev;
         }
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -541,20 +563,20 @@ void *TextureHook_Remove(void *arg0, s32 arg1) {
 void *DefaultRender_Init(void *);
 extern void *lbl_80146018[];
 void* AdditiveShader_Create(void) {
-    void* result = Memory_New(0x28);
-    if ((s32)result != 0) {
+    AdditiveShader *result = Memory_New(sizeof(AdditiveShader));
+    if (result != NULL) {
         DefaultRender_Init(result);
-        M2C_FIELD(result, void**, 0) = ((u8 *)lbl_80146018);
-        M2C_FIELD(result, s32*, 0x10) = 0;
-        M2C_FIELD(result, s32*, 0x14) = 0;
-        M2C_FIELD(result, s32*, 0x18) = 0;
-        M2C_FIELD(result, s32*, 0x1C) = 0;
-        M2C_FIELD(result, s32*, 0x20) = 0;
-        M2C_FIELD(result, s32*, 0x24) = 0;
+        result->vtbl = lbl_80146018;
+        result->texture = 0;
+        result->palette = 0;
+        result->unk18 = 0;
+        result->unk1C[0] = 0;
+        result->unk1C[1] = 0;
+        result->unk1C[2] = 0;
     }
-    if ((s32)result != 0) {
-        M2C_FIELD(result, s8*, 4) = 1;
-        M2C_FIELD(result, s32*, 8) += 1;
+    if (result != NULL) {
+        result->counted = 1;
+        result->refCount += 1;
     }
     return result;
 }
@@ -567,19 +589,19 @@ void AdditiveShader_QueryType(void) {
 void AdditiveShader_DrawPass(void *arg0, void *arg1) {
     if (gModelRenderPass == 0) {
         DefaultRender_DrawPass(arg0, arg1);
-    } else if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
+    } else if (((AdditiveShader *)arg0)->unk18 != 0) {
         AdditiveShader_DrawReflection(arg0, arg1);
     }
 }
 
 void AdditiveShader_SetTexture(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+    ((AdditiveShader *)arg0)->texture = arg1;
 }
 
 void AdditiveShader_SetPalette(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+    ((AdditiveShader *)arg0)->palette = arg1;
 }
 
 #pragma cplusplus on
