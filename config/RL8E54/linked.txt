@@ -546,11 +546,13 @@ game/save/transfer_window.c
 game/season/all_star_data.c
 game/season/arrange_export_task.c
 game/season/condition_and_rotation.c
+game/season/condition_and_rotation_2.c
 game/season/condition_pool.c
 game/season/contract_2.c
 game/season/contract_offers.c
 game/season/day_simulator.c
 game/season/day_work.c
+game/season/decline.c
 game/season/draft_prospects.c
 game/season/draft_prospects_2.c
 game/season/draft_prospects_3.c
@@ -613,6 +615,7 @@ game/season/message_queue.c
 game/season/performance_score.c
 game/season/player_pool_shared.c
 game/season/player_search.c
+game/season/postseason_and_records.c
 game/season/roster_and_period_stats.c
 game/season/roster_work.c
 game/season/roster_work_2.c
@@ -637,6 +640,8 @@ game/season/season_practice_model.c
 game/season/season_practice_views.c
 game/season/season_scenes.c
 game/season/season_work_data.c
+game/season/team_growth.c
+game/season/team_growth_sources.c
 game/season/team_news.c
 game/season/team_score_list.c
 game/season/team_score_list_2.c

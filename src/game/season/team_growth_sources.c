@@ -1657,4 +1657,4 @@ void *lbl_1_data_15E428[3] = { 0, 0, (void *)GrowthIndexList_Free };
 void *lbl_1_data_15E434[3] = { 0, 0, (void *)GrowthIndexList_DestroyBlock };
 void *lbl_1_data_15E440[4] = { 0, 0, (void *)OldPlayerMap_Destroy, 0 };
 void *lbl_1_data_15E450[6] = { 0, 0, (void *)SeasonGrowthPolicy_Destroy, (void *)fn_1_689208, (void *)SeasonGrowthPolicy_GetMonthBalance, 0 };
-S6894E8Ent gGrowthCosts[4];
+__declspec(weak) S6894E8Ent gGrowthCosts[4];
