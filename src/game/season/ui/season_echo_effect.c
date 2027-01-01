@@ -37,7 +37,7 @@ extern s32 SeasonAnimatedPicture_GetPlaceIndex(void *);
 extern void MatchStat_Get(void *, s32);
 extern s32 PitchingRecord_GetOuts(void *);
 extern s32 lbl_1_data_14A7F8[2];
-extern s32 lbl_1_data_14A800[3];
+
 extern void (*gDerivedMatchStats[4])(void *, s32);
 extern void *SeasonAnimatedPicture_GetPicture(void *);
 static inline void cp573174(void *dst, void *src) {
@@ -363,29 +363,31 @@ void SeasonEchoEffect_StepGrowEcho(void *);
 void SeasonEchoEffect_StepStartEcho(void *);
 void SeasonEchoEffect_StepFadeOut(u8 *);
 static s32 s_572DA8_ids[2] = { 0x4000055C, 0x40000514 };
-static s32 s_572DA8_sideIds[2] = { 0x40000044, 0x40000054 };
+s32 lbl_1_data_14A800[2] = { 0x40000044, 0x40000054 };
 s32 lbl_1_data_14A808 = 15;
 static s32 s_572DA8_wait = 25;
 s32 lbl_1_data_14A810 = 1;
 f32 lbl_1_data_14A814 = 6.0f;
 f32 lbl_1_data_14A818 = 1.0f;
 f32 lbl_1_data_14A81C = 1.3f;
-static Pmf12 s_572DA8_init = { 0, -1, SeasonEchoEffect_StepIdle };
+Pmf12 lbl_1_data_14A820 = { 0, -1, SeasonEchoEffect_StepIdle };
 Pmf12 lbl_1_data_14A82C = { 0, -1, (void (*)())SeasonEchoEffect_StepFadeOut };
 Pmf12 lbl_1_data_14A838 = { 0, -1, (void (*)())SeasonEchoEffect_StepStartEcho };
 Pmf12 lbl_1_data_14A844 = { 0, -1, (void (*)())SeasonEchoEffect_StepGrowEcho };
 
+#pragma pool_data off
 void *SeasonEchoEffect_Create(u8 *arg0) {
     typedef struct { s32 a, b, c; } Words3;
     extern void *lbl_1_data_14A868[];
-    extern Words3 lbl_1_data_14A820;
+    
     SeasonAnimatedPicture_Init(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_14A868);
-    *(Words3 *)(arg0 + 0xFC) = lbl_1_data_14A820;
+    *(Words3 *)(arg0 + 0xFC) = (*(Words3 *)&lbl_1_data_14A820);
     *(s32 *)(arg0 + 0x108) = 0;
     *(s32 *)(arg0 + 0x10C) = 0;
     return arg0;
 }
+#pragma pool_data reset
 
 #pragma cplusplus on
 extern "C" void *SeasonEchoEffect_Destroy(void *arg0, int arg1) {
@@ -501,13 +503,15 @@ extern "C" void SeasonEchoEffect_StartAnimation(void *arg0) {
 
 #pragma cplusplus on
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec573404;
+#pragma pool_data off
 extern "C" void SeasonEchoEffect_PlaceSelectedArtwork(void *arg0) {
-    SeasonAnimatedPicture_PlacePicture(arg0, 0xD43, lbl_1_data_14A7F8[0], lbl_1_data_14A800[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
+    SeasonAnimatedPicture_PlacePicture(arg0, 0xD43, lbl_1_data_14A7F8[0], ((s32 *)lbl_1_data_14A800)[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
     Picture_Load(((SeasonEchoEffect *)arg0)->unk108, 0xD43, lbl_1_data_14A7F8[1]);
     Vec573404 buf;
-    SeasonLayout_GetPicturePosition(&buf, SeasonAnimatedPicture_GetLayoutId(arg0), lbl_1_data_14A800[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
+    SeasonLayout_GetPicturePosition(&buf, SeasonAnimatedPicture_GetLayoutId(arg0), ((s32 *)lbl_1_data_14A800)[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
     Pane_SetPos(((SeasonEchoEffect *)arg0)->unk108, &buf);
 }
+#pragma pool_data reset
 #pragma cplusplus reset
 
 #pragma cplusplus reset

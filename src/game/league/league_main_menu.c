@@ -67,9 +67,9 @@ extern s32 lbl_1_data_129FA4;
 extern void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 extern void *Text_GetSeasonText(s32, s32);
 extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-extern u8 lbl_1_data_129F70[20];
+
 extern void Vec_Add(void *, void *, void *);
-extern u8 lbl_1_data_129F84[32];
+
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 
@@ -460,11 +460,11 @@ struct O395A84 { virtual void d0(); virtual void d1(); virtual void d2(); virtua
 extern "C" {        void LeagueMainMenu_SetStep(void *, s32);    void Scene_SaveCursor(void *, s32, s32); }
 
 /* message ids and positions of the panel (offsets in the text bank) */
-static s32 titleId_396D2C[5] = { 1073743064, 1073743136, 1073743208, 1073743280, 1073743352 };
-static s32 titlePos_396D2C[5] = { 1073746088, 1073746092, 1073746096, 1073746100, 1073746104 };
+s32 lbl_1_data_129F70[5] = { 1073743064, 1073743136, 1073743208, 1073743280, 1073743352 };
+s32 lbl_1_data_129F84[5] = { 1073746088, 1073746092, 1073746096, 1073746100, 1073746104 };
 s32 lbl_1_data_129F98[3] = { 1073884220, 1073746064, 1073746072 };
 static s32 rightPos_396D2C = 1073746076;
-static s32 textPos_396D2C = 1073746080;
+s32 lbl_1_data_129FA8 = 1073746080;
 s32 rowPos_396D2C[3] = { 1073746168, 1073746172, 1073746176 };
 s32 shadePos_396D2C = 1073746388;
 extern "C" s32 LeagueMainMenu_SelectOption(O395A84 *self, u32 n) {
@@ -974,11 +974,12 @@ s32 LeagueMainMenu_GetCursorSlot(u8 *arg0, s32 arg1) {
 }
 
 #pragma use_lmw_stmw on
+#pragma pool_data off
 void LeagueMainMenu_BuildButtons(void *arg0) {
     u8 buf[0x10] __attribute__((aligned(16)));
-    s32 *a = (s32 *)lbl_1_data_129F70;
+    s32 *a = (s32 *)((u8 *)lbl_1_data_129F70);
     u8 *p = arg0;
-    s32 *b = (s32 *)lbl_1_data_129F84;
+    s32 *b = (s32 *)((u8 *)lbl_1_data_129F84);
     s32 i;
     for (i = 0; i < 5; i++) {
         void *h = Picture_AddFromFile((void *)Screen_GetLayer((void *)arg0, 0xc), 0x945, *a, 0);
@@ -991,18 +992,22 @@ void LeagueMainMenu_BuildButtons(void *arg0) {
         b++;
     }
 }
+#pragma pool_data reset
 
+#pragma pool_data off
 void LeagueMainMenu_GetButtonPosition(void *arg0, u32 arg1, void *arg2) {
     u8 buf[0x10] __attribute__((aligned(16)));
     if (arg1 <= 4) {
-        s32 *t = (s32 *)lbl_1_data_129F84;
+        s32 *t = (s32 *)((u8 *)lbl_1_data_129F84);
         SeasonLayout_GetPicturePosition(buf, 0x93e, t[arg1]);
         Math_CopyVec4_F118(arg2, buf);
     }
 }
+#pragma pool_data reset
 
+#pragma pool_data off
 void LeagueMainMenu_BuildDayNumber(u8 *arg0) {
-    s32 *t = (s32 *)lbl_1_data_129F70;
+    s32 *t = (s32 *)((u8 *)lbl_1_data_129F70);
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     void *h = (void *)Screen_GetLayer((void *)arg0, 0xC);
@@ -1018,6 +1023,7 @@ void LeagueMainMenu_BuildDayNumber(u8 *arg0) {
     NumberText_SetAlign(((LeagueMainMenu *)arg0)->numberText, 2);
     NumberText_SetSpacing(((LeagueMainMenu *)arg0)->numberText, -2);
 }
+#pragma pool_data reset
 
 void LeagueMainMenu_SetDayNumber(u8 *arg0, s32 arg1) {
     NumberText_SetValue((void *)(*(s32 *)(arg0 + 0x2BE4)), arg1, 1, 0);
@@ -1085,7 +1091,8 @@ extern "C" void LeagueRankRow_ShowGamesBehind(void *, f32);
 extern u8 lbl_1_rodata_28058[];
 extern "C" void LeagueRankRow_ShowMagicNumber(void *, s32);
 extern "C" void LeagueRankRow_ShowClinched(void *);
-extern u8 lbl_1_data_129FA8[];
+
+#pragma pool_data off
 extern "C" void LeagueMainMenu_BuildRanking(void *arg0x) {
 
     f32 pos[4] __attribute__((aligned(16)));
@@ -1099,7 +1106,7 @@ extern "C" void LeagueMainMenu_BuildRanking(void *arg0x) {
     Math_ClearVec4(pos);
     ((LeagueMainMenu *)arg0x)->leagueRankBoard = LeagueRankBoard_New((s32)a);
     Pane_SetRoot(((LeagueMainMenu *)arg0x)->leagueRankBoard, 0);
-    SeasonLayout_GetPicturePosition(v, 0x93E, *(s32 *)lbl_1_data_129FA8);
+    SeasonLayout_GetPicturePosition(v, 0x93E, *(s32 *)((u8 *)&lbl_1_data_129FA8));
     Pane_SetPos(((LeagueMainMenu *)arg0x)->leagueRankBoard, v);
     list = (u8 *)League_GetStandings();
     p = (u8 *)arg0x;
@@ -1127,6 +1134,7 @@ extern "C" void LeagueMainMenu_BuildRanking(void *arg0x) {
         LeagueRankBoard_AddRow(((LeagueMainMenu *)arg0x)->leagueRankBoard, *(void **)(p + 0x2BFC));
     }
 }
+#pragma pool_data reset
 
 extern "C" void LeagueMainMenu_UpdateSkipAnswer(u8 *arg0) {
     if (YesNoWindow_IsWaiting(((LeagueMainMenu *)arg0)->yesNoWindow) == 0) {

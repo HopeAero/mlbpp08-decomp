@@ -32,7 +32,7 @@
 const f32 lbl_1_rodata_231A8_t[29] = {
     0.0f, 0.0f, -0.2f, 0.5f, 0.5f, 0.3f, 0.5f, 0.7f, 0.5f, 0.6f, 0.5f, 0.4f, 0.0f, 0.0f, 0.0f, -0.3f, 0.0f, 0.0f, 0.0f, 0.0f, -0.5f, -0.5f, -0.5f, -0.5f, -0.5f, -0.4f, 0.0f, 0.0f, 0.0f
 };
-static const s8 lbl_1_rodata_2321C_t[29] = { 0, 1, 1, 6, 5, 5, 5, 5, 5, 5, 6, 5, 7, 5, 5, 5, 6, 5, 7, 6, 5, 5, 5, 7, 6, 5, 1, 1, 0 };
+const s8 lbl_1_rodata_2321C[29] = { 0, 1, 1, 6, 5, 5, 5, 5, 5, 5, 6, 5, 7, 5, 5, 5, 6, 5, 7, 6, 5, 5, 5, 7, 6, 5, 1, 1, 0 };
 
 extern MSortState I296;
 #define MS_I (I296.i)
@@ -2300,11 +2300,12 @@ void MiniMatch_InitPitchFlight(void) {
 #pragma opt_dead_assignments reset
 
 /* Small field: works out when the pitch starts to break. */
+#pragma pool_data off
 void MiniMatch_CalcBreakFrame(void) {
     extern u8 *gAtBat;
     extern u8 *gMatch;
     extern u8 *gMiniMatch;
-    extern u8 lbl_1_rodata_2321C[];
+    
     s8 val;
     if (gAtBat[0x37711] >= 0x1c) {
         val = Player_GetOwnPitchLateness((u8 *)(*(s32 *)(gMatch + 0x19FA0))) + 3;
@@ -2312,10 +2313,11 @@ void MiniMatch_CalcBreakFrame(void) {
             val = 7;
         }
     } else {
-        val = *(s8 *)(gMiniMatch + 0x2c2) * lbl_1_rodata_2321C[gAtBat[0x37711]] / 10;
+        val = *(s8 *)(gMiniMatch + 0x2c2) * ((u8 *)lbl_1_rodata_2321C)[gAtBat[0x37711]] / 10;
     }
     gMiniMatch[0x2c4] = val;
 }
+#pragma pool_data reset
 
 static inline f32 mirrorForSide(u8 side, f32 value) {
     if (side != 1) {

@@ -23,12 +23,12 @@ extern "C" void SeasonAnimatedPicture_StartAnimation(void *);
 extern "C" void SeasonAnimatedPicture_Finish(void *);
 #pragma cplusplus reset
 extern s32 SeasonAnimatedPicture_GetPlaceIndex(void *);
-extern Words3_5739 lbl_1_data_14A930;
-extern Words3_5739 lbl_1_data_14A924;
-extern f32 lbl_1_data_14A908[];
+
+
+
 extern f32 lbl_1_bss_1EA30;
 extern f32 lbl_1_rodata_3A4DC;
-extern s32 lbl_1_data_14A8E8;
+
 extern void Pane_SetPosXY(void *, f32, f32);
 extern f32 TimedValue_GetElapsed(void *);
 extern void *SeasonAnimatedPicture_GetPicture(void *);
@@ -42,7 +42,7 @@ extern s32 SeasonAnimatedPicture_GetTimer(void *);
 #pragma cplusplus on
 extern "C" Unk53CD88 *SeasonAnimatedPicture_GetFader(void *);
 #pragma cplusplus reset
-extern Words3_573264 lbl_1_data_14A93C;
+
 #pragma cplusplus on
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 extern s32 lbl_1_data_148930[][2]; /* [1]: title, [2]: icon, [3]...: name[2][30] */
@@ -431,22 +431,22 @@ extern void Pane_AddY(void *, f32);
 }
 /* Data of the class built by SeasonFloatEffect_Create, from 0x14A8E8, in the original's order. SeasonFloatEffect_StartAnimation and SeasonFloatEffect_Update
    read it from one base register, so it belongs to their own file (and comes first in its .data there). */
-static s32 s_57377C_id[2] = { 0x4000070C, 0 };
-static s32 s_57377C_sideIds[2] = { 0x40000044, 0x40000054 };
+s32 lbl_1_data_14A8E8[2] = { 0x4000070C, 0 };
+s32 lbl_1_data_14A8F0[2] = { 0x40000044, 0x40000054 };
 f32 lbl_1_data_14A8F8 = 50.0f;
 f32 lbl_1_data_14A8FC = 20.0f;
 f32 lbl_1_data_14A900 = 40.0f;
 f32 lbl_1_data_14A904 = 8.0f;
-static f32 s_57377C_unk20 = 32.0f;
+f32 lbl_1_data_14A908 = 32.0f;
 f32 lbl_1_data_14A90C = 0.25f;
 f32 lbl_1_data_14A910[2] = { 1.0f, -1.0f };
 extern "C" void SeasonFloatEffect_StepIdle(void);
 static Pmf12 s_57377C_init = { 0, -1, (void (*)())SeasonFloatEffect_StepIdle };
 extern "C" void SeasonFloatEffect_StepRise(void *arg0);
-static Pmf12 s_57377C_unk3C = { 0, -1, (void (*)())SeasonFloatEffect_StepRise };
+Pmf12 lbl_1_data_14A924 = { 0, -1, (void (*)())SeasonFloatEffect_StepRise };
 extern "C" void SeasonFloatEffect_StepFadeOut(u8 *arg0);
-static Pmf12 s_57377C_unk48 = { 0, -1, (void (*)())SeasonFloatEffect_StepFadeOut };
-static Pmf12 s_57377C_unk54 = { 0, -1, (void (*)())SeasonFloatEffect_StepIdle };
+Pmf12 lbl_1_data_14A930 = { 0, -1, (void (*)())SeasonFloatEffect_StepFadeOut };
+Pmf12 lbl_1_data_14A93C = { 0, -1, (void (*)())SeasonFloatEffect_StepIdle };
 extern "C" void SeasonFloatEffect_StepGrow(void *arg0);
 Pmf12 lbl_1_data_14A948 = { 0, -1, (void (*)())SeasonFloatEffect_StepGrow };
 extern "C" void SeasonFloatEffect_Update(void *arg0) {
@@ -469,6 +469,7 @@ void SeasonFloatEffect_StepIdle(void) {
 }
 
 #pragma cplusplus on
+#pragma pool_data off
 extern "C" void SeasonFloatEffect_StepGrow(void *arg0) {
     Unk573A64 *o = *(Unk573A64 **)((u8 *)arg0 + 0x108);
     f32 f;
@@ -477,19 +478,22 @@ extern "C" void SeasonFloatEffect_StepGrow(void *arg0) {
     SeasonAnimatedPicture_GetPicture(arg0);
     Pane_SetScaleXY(f, f);
     if ((*(Unk573A64 **)((u8 *)arg0 + 0x108))->vf14() == 0) {
-        *(Words3_5739 *)((u8 *)arg0 + 0xFC) = lbl_1_data_14A924;
+        *(Words3_5739 *)((u8 *)arg0 + 0xFC) = (*(Words3_5739 *)&lbl_1_data_14A924);
     }
 }
+#pragma pool_data reset
 
 #pragma cplusplus on
+#pragma pool_data off
 extern "C" void SeasonFloatEffect_StepRise(void *arg0) {
     f32 f = TimedValue_GetElapsed((void *)SeasonAnimatedPicture_GetTimer(arg0));
-    if (lbl_1_data_14A908[0] <= f) {
+    if (((f32 *)&lbl_1_data_14A908)[0] <= f) {
         s32 r = __cvt_fp2unsigned(lbl_1_bss_1EA30);
         ((Unk573B00 *)SeasonAnimatedPicture_GetFader(arg0))->vf0C(r, 0.0f);
-        *(Words3_5739 *)((u8 *)arg0 + 0xFC) = lbl_1_data_14A930;
+        *(Words3_5739 *)((u8 *)arg0 + 0xFC) = (*(Words3_5739 *)&lbl_1_data_14A930);
     }
 }
+#pragma pool_data reset
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -499,13 +503,15 @@ f32 TimedValue_GetElapsed(void *arg0) {
 }
 
 #pragma cplusplus on
+#pragma pool_data off
 extern "C" void SeasonFloatEffect_StepFadeOut(u8 *arg0) {
     SeasonAnimatedPicture_GetFader(arg0)->vf1C();
     if (SeasonAnimatedPicture_GetFader(arg0)->vf28() == 0) {
         SeasonAnimatedPicture_Finish(arg0);
-        *(Words3_573264 *)(arg0 + 0xFC) = lbl_1_data_14A93C;
+        *(Words3_573264 *)(arg0 + 0xFC) = (*(Words3_573264 *)&lbl_1_data_14A93C);
     }
 }
+#pragma pool_data reset
 
 #pragma cplusplus on
 extern "C" void SeasonFloatEffect_StartAnimation(void *arg0) {
@@ -523,10 +529,12 @@ extern "C" void SeasonFloatEffect_StartAnimation(void *arg0) {
 
 #pragma cplusplus reset
 
-extern s32 lbl_1_data_14A8F0[2];
+
+#pragma pool_data off
 void SeasonFloatEffect_PlaceSelectedArtwork(void *arg0) {
-    SeasonAnimatedPicture_PlacePicture(arg0, 0xD43, lbl_1_data_14A8E8, lbl_1_data_14A8F0[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
+    SeasonAnimatedPicture_PlacePicture(arg0, 0xD43, (*(s32 *)lbl_1_data_14A8E8), ((s32 *)lbl_1_data_14A8F0)[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
 }
+#pragma pool_data reset
 extern void SeasonAnimatedPicture_Draw(void *);
 extern s32 Pane_TryCast(s32, void *, s32 *);
 extern void Pane_GetLocalRect(f32 *);

@@ -197,7 +197,7 @@ s32 title454E68 = 0x4003B430;
 s32 numberSpots454E68[7] = { 0x4003AFB0, 0x4003AFB4, 0x4003AFB8, 0x4003AFA0, 0x4003AFA4, 0x4003AFA8, 0x4003AFAC };
 s32 rankPictures454E68[4] = { 0x4003B6F0, 0x4003B738, 0x4003B780, 0x4003B7C8 };
 s32 priceSpot454E68 = 0x4003AFBC;
-static s32 lines454E68[6] = { 0x4003B574, 0x4003B5BC, 0x4003B604, 0x4003B49C, 0x4003B4E4, 0x4003B52C };
+s32 gLifeTeamSelectDivisionPictures[6] = { 0x4003B574, 0x4003B5BC, 0x4003B604, 0x4003B49C, 0x4003B4E4, 0x4003B52C };
 s32 cursorSpot454E68 = 0x400000B8;
 typedef struct { u8 pad[0x2BAC]; void *numbers[8]; } Self454E68;
 void LifeTeamSelectMenu_Build(void *self_) {
@@ -289,24 +289,26 @@ void LifeTeamSelectMenu_ShowTeam(u8 *self) {
 }
 #pragma pop
 
-extern s32 gLifeTeamSelectDivisionPictures[];
+
+#pragma pool_data off
 void LifeTeamSelectMenu_ShowDivision(u8 *arg0) {
     s32 kind = TeamGrid_GetTeam(*(void **)(arg0 + 0x2B9C), 0);
 
     if (kind >= 1 && kind <= 5) {
-        Picture_Load(arg0 + 0x2BD0, 0x392, gLifeTeamSelectDivisionPictures[0]);
+        Picture_Load(arg0 + 0x2BD0, 0x392, ((s32 *)gLifeTeamSelectDivisionPictures)[0]);
     } else if (kind >= 6 && kind <= 10) {
-        Picture_Load(arg0 + 0x2BD0, 0x392, gLifeTeamSelectDivisionPictures[1]);
+        Picture_Load(arg0 + 0x2BD0, 0x392, ((s32 *)gLifeTeamSelectDivisionPictures)[1]);
     } else if (kind >= 11 && kind <= 14) {
-        Picture_Load(arg0 + 0x2BD0, 0x392, gLifeTeamSelectDivisionPictures[2]);
+        Picture_Load(arg0 + 0x2BD0, 0x392, ((s32 *)gLifeTeamSelectDivisionPictures)[2]);
     } else if (kind >= 15 && kind <= 19) {
-        Picture_Load(arg0 + 0x2BD0, 0x392, gLifeTeamSelectDivisionPictures[3]);
+        Picture_Load(arg0 + 0x2BD0, 0x392, ((s32 *)gLifeTeamSelectDivisionPictures)[3]);
     } else if (kind >= 20 && kind <= 25) {
-        Picture_Load(arg0 + 0x2BD0, 0x392, gLifeTeamSelectDivisionPictures[4]);
+        Picture_Load(arg0 + 0x2BD0, 0x392, ((s32 *)gLifeTeamSelectDivisionPictures)[4]);
     } else if (kind >= 15 && kind <= 30) {
-        Picture_Load(arg0 + 0x2BD0, 0x392, gLifeTeamSelectDivisionPictures[5]);
+        Picture_Load(arg0 + 0x2BD0, 0x392, ((s32 *)gLifeTeamSelectDivisionPictures)[5]);
     }
 }
+#pragma pool_data reset
 
 #pragma cplusplus reset
 

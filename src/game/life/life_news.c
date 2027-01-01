@@ -212,7 +212,7 @@ typedef struct NewsNode2 { void *vtbl; void *next; void *prev; s32 value[2]; } N
 typedef struct NewsList6 { void *vtbl; s32 count; s32 nodes; s32 used; NewsNode6 first; } __attribute__((aligned(8))) NewsList6;
 typedef struct NewsList2 { void *vtbl; s32 count; s32 nodes; s32 used; NewsNode2 first; } __attribute__((aligned(8))) NewsList2;
 #pragma cplusplus on
-static u8 lbl_1_bss_1D780;
+u8 lbl_1_bss_1D780;
 u8 gap_05_0001D781_bss;
 static u8 lbl_1_bss_1D782;
 static u8 lbl_1_bss_1D783;

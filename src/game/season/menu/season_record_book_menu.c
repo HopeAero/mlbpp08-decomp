@@ -177,7 +177,7 @@ struct S560334 {
 #pragma use_lmw_stmw reset
 
 void SeasonScreen_RequestExtraFile(void *, s32);
-extern u8 lbl_1_rodata_37CC8[16];
+
 
 extern void SeasonRecordBookMenu_BuildRecordBook(void *);
 extern void SeasonRecordBookMenu_SetStep(void *, s32);
@@ -230,7 +230,7 @@ extern "C" void SeasonRecordBookMenu_SetStep(void *, s32);
 extern "C" void SeasonRecordBookMenu_FillCategoryChoices(u8 *);
 
 #pragma cplusplus off
-static const s32 r0_561274[6] = { 0xBDE, 0xD4A, 0xFA4, 0x1039, 0, 0 };
+const s32 lbl_1_rodata_37CC8[6] = { 0xBDE, 0xD4A, 0xFA4, 0x1039, 0, 0 };
 static const s32 rc_561274[2] = { 0x10, 0x10 };
 const s32 lbl_1_rodata_37CE8[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
 const s32 lbl_1_rodata_37D28[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
@@ -360,12 +360,14 @@ extern "C" void SeasonRecordBookMenu_StartLeave(void *arg0) {
 #pragma cplusplus reset
 
 /* Loads the resources for the single-season record book screen. */
+#pragma pool_data off
 void SeasonRecordBookMenu_RequestFiles(void *arg0) {
     fn_1_230268(arg0);
-    Scene_SetFiles(Scene_GetManager(), lbl_1_rodata_37CC8, 1);
+    Scene_SetFiles(Scene_GetManager(), ((u8 *)lbl_1_rodata_37CC8), 1);
     SeasonScreen_RequestCommonFiles(arg0);
     SeasonScreen_RequestExtraFile(arg0, 3);
 }
+#pragma pool_data reset
 
 extern void SeasonRecordBookMenu_BuildRecordBook(void *);
 extern void SeasonRecordBookMenu_SetStep(void *, s32);

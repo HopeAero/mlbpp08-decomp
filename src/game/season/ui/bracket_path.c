@@ -657,7 +657,7 @@ static inline void b617C10(void *o, s32 x) { ((V617C10 *)o)->v10(x); }
 void Postseason_MarkDivisionSeriesSetUp(s32 arg0, s32 arg1);
 
 #pragma dont_inline on
-void (Postseason_SetupDivisionSeries)(s32 side)
+__declspec(weak) void (Postseason_SetupDivisionSeries)(s32 side)
 {
     Cand619260 cand[4];
     Cand619260 out[4];

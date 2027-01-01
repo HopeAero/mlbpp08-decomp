@@ -898,7 +898,7 @@ typedef struct {
 } S23F0EC;
 #define OBJ(x) ((V23F0EC *)(x))
 #pragma explicit_zero_data on
-static E23F0EC t0_23F0EC[0x51] = {
+E23F0EC lbl_1_data_63898[0x51] = {
 {0,0x0,0x0,0x0},
 {131,0x40000020,0x40002060,0x4000a2a0},
 {133,0x40000020,0x40002060,0x4000a2a0},
@@ -1014,7 +1014,7 @@ E23F0EC lbl_1_data_63DA8[30] = {
 extern "C" void Surf_SetQuadArea(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 P23F0EC lbl_1_data_63F88[4][5] = {{{48,5},{48,5},{0,5},{0,0},{0,0}},{{86,74},{0,0},{86,0},{0,0},{0,0}},{{115,74},{0,0},{115,0},{0,0},{0,0}},{{0,95},{0,76},{0,21},{0,0},{0,0}}};
 #pragma explicit_zero_data reset
-#define TBL t0_23F0EC
+#define TBL lbl_1_data_63898
 #define TBL2 lbl_1_data_63DA8
 #define POS0 lbl_1_data_63F88[0]
 #define POS1 lbl_1_data_63F88[1]
@@ -1200,11 +1200,13 @@ void fn_1_23FD4C(void *arg0, s32 arg1) {
     }
 }
 
-extern Data60AB0 lbl_1_data_63898[40];
+
 /* Tells which file has the written logo of a club. */
+#pragma pool_data off
 u32 TeamWordmark_GetFile(int arg0) {
-    return lbl_1_data_63898[arg0].unk0;
+    return ((Data60AB0 *)lbl_1_data_63898)[arg0].unk0;
 }
+#pragma pool_data reset
 
 #pragma cplusplus on
 

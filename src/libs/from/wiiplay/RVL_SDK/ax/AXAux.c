@@ -284,7 +284,7 @@ void AXRegisterAuxACallback(AXAuxCallback callback, void* context) {
     OSRestoreInterrupts(enabled);
 }
 
-void AXRegisterAuxBCallback(AXAuxCallback callback, void* context) {
+__declspec(weak) void AXRegisterAuxBCallback(AXAuxCallback callback, void* context) {
     BOOL enabled = OSDisableInterrupts();
 
     __AXCallbackAuxB = callback;
@@ -310,7 +310,7 @@ void AXRegisterAuxCCallback(AXAuxCallback callback, void* context) {
     OSRestoreInterrupts(enabled);
 }
 
-void AXGetAuxACallback(AXAuxCallback* callback, void** context) {
+__declspec(weak) void AXGetAuxACallback(AXAuxCallback* callback, void** context) {
     *callback = __AXCallbackAuxA;
     *context = __AXContextAuxA;
 }

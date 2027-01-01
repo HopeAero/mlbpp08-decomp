@@ -21,7 +21,7 @@ BOOL AXFXChorusSettings(AXFX_CHORUS* fx) {
     return AXFXChorusExpSettings(&fx->exp);
 }
 
-void AXFXChorusCallback(void* chans, void* context) {
+__declspec(weak) void AXFXChorusCallback(void* chans, void* context) {
     AXFXChorusExpCallback((AXFX_BUFFERUPDATE*)chans, (AXFX_CHORUS_EXP*)context);
 }
 

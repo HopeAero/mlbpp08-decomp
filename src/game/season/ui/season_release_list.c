@@ -35,8 +35,8 @@ static inline void T163130_copy(T163130Dst *d, T163130Src *s) { d->a = s->a; d->
 unsigned int Node_IsVisible(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern void Pane_SetPos(void *, void *);
-extern s32 lbl_1_data_162240[2];
-extern void *lbl_1_data_162248[4];
+
+
 /* list screen refreshed by ReleaseList_DrawVisibleRows: ten visible rows over up to 44 records */
 extern void TabbedRowList_DrawVisibleRows(void *);
 extern void *ScrollList_BuildVisibleRange(void *);
@@ -222,8 +222,8 @@ s32 lbl_1_data_162210[6] = { 0x40020948, 0x40020870, 0x400209D8, 0x40020900, 0x4
 s32 lbl_1_data_162228 = 0x400203B4;
 s32 lbl_1_data_16222C = 0x4002065C;
 s32 lbl_1_data_162230[4] = { 0x400203B8, 0x400203BC, 0x400203C0, 0x400203C4 };
-static s32 t30_6C3A14[2] = { 0x40020528, 0x40020570 };
-static s32 k38_6C3A14 = 0x400203B0;
+s32 lbl_1_data_162240[2] = { 0x40020528, 0x40020570 };
+s32 lbl_1_data_162248 = 0x400203B0;
 s32 lbl_1_data_16224C[3] = { 0x400206C8, 0x400206C4, 0x400206CC };
 extern "C" void ReleaseList_Build(S6C3A14 *self, void *arg) {
     static const s32 r_6C3A14[7] = { 0x400206A0, 0x400206A4, 0x400206A8, 0x400206AC, 0x400206B0, 0x400206B4, 0x400206B8 };
@@ -327,6 +327,7 @@ extern "C" s32 ReleaseList_GetRow(u8 *arg0, s32 arg1) {
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
+#pragma pool_data off
 extern "C" void ReleaseList_DrawVisibleRows(Obj6C3E30 *arg0) {
     typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Pos;
     s32 i;
@@ -344,8 +345,8 @@ extern "C" void ReleaseList_DrawVisibleRows(Obj6C3E30 *arg0) {
                 s32 row = ScrollRangeListIter_Deref(it)[1];
                 Rec6C3E30 *rec = arg0->recs[ScrollRangeListIter_Deref(it)[0]];
                 arg0->rows[row]->vf10(1);
-                Picture_Load(arg0->icons[row], 0xC1F, lbl_1_data_162240[rec->kind]);
-                SeasonLayout_GetPicturePosition(&pos, 0xC1F, lbl_1_data_162248[0]);
+                Picture_Load(arg0->icons[row], 0xC1F, ((s32 *)lbl_1_data_162240)[rec->kind]);
+                SeasonLayout_GetPicturePosition(&pos, 0xC1F, ((void * *)&lbl_1_data_162248)[0]);
                 Pane_SetPos(arg0->icons[row], &pos);
                 arg0->names[row]->vf48(PlayerTable_GetById(rec->id));
                 NumberText_SetValue(arg0->numbers[row][0], rec->values[0], 1, 0);
@@ -359,6 +360,7 @@ extern "C" void ReleaseList_DrawVisibleRows(Obj6C3E30 *arg0) {
         }
     }
 }
+#pragma pool_data reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 

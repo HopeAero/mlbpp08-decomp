@@ -40,8 +40,8 @@ typedef struct { f32 x, y, z; } Vec22B888;
 extern void *DressedModel_Create(void *);
 
 extern void *lbl_1_data_5FF5C[];
-extern Data60090 lbl_1_data_5FF2C[4];
-extern f32 lbl_1_data_5FF1C[4];
+
+
 typedef struct {
     u8 unk0[0xc];
     f32 unkC;
@@ -50,8 +50,8 @@ typedef struct {
     u8 unk18[0x50 - 0x18];
     Vec22B888 unk50;
 } Data5FF00;
-extern Data5FF00 lbl_1_data_5FF00;
-static u32 s_5FF00[3] = { 0x4000030c, 0x40000440, 0x40000544 };
+
+u32 lbl_1_data_5FF00[3] = { 0x4000030c, 0x40000440, 0x40000544 };
 f32 lbl_1_data_5FF0C = -0.25f;
 f32 lbl_1_data_5FF10 = -0.015f;
 f32 lbl_1_data_5FF14 = 0.063f;
@@ -59,9 +59,9 @@ f32 lbl_1_data_5FF18 = -0.95f;
 void SeasonMessageWindow_StartSlide(u8 *);
 void SeasonMessageWindow_UpdateSlide(u8 *);
 #define STEP(fn) { 0, -1, (s32)fn }
-static f32 s_5FF1C = 0.5f;
+f32 lbl_1_data_5FF1C = 0.5f;
 Data60090 lbl_1_data_5FF20 = STEP(SeasonMessageWindow_StartSlide);
-static Data60090 s_5FF2C = STEP(SeasonMessageWindow_StartSlide);
+Data60090 lbl_1_data_5FF2C = STEP(SeasonMessageWindow_StartSlide);
 Data60090 lbl_1_data_5FF38 = STEP(SeasonMessageWindow_StartSlide);
 Data60090 lbl_1_data_5FF44 = STEP(SeasonMessageWindow_UpdateSlide);
 Data60090 lbl_1_data_5FF50 = STEP(SeasonMessageWindow_StartSlide);
@@ -113,18 +113,19 @@ extern "C" void *SeasonMessageWindow_Destroy(Obj22B4A8 *self, s32 flags) {
 #pragma use_lmw_stmw reset
 #pragma opt_strength_reduction reset
 
+#pragma pool_data off
 extern "C" void *SeasonMessageWindow_New(void *arg0) {
     u8 *obj = (u8 *)Memory_NewInHeap(0x110, 1);
 
     if (obj != 0) {
         Pane_Create(obj);
         *(void **)obj = ((u8 *)lbl_1_data_5FF5C);
-        *(Data60090 *)(obj + 0xDC) = lbl_1_data_5FF2C[0];
+        *(Data60090 *)(obj + 0xDC) = ((Data60090 *)&lbl_1_data_5FF2C)[0];
         *(void **)(obj + 0xE8) = 0;
         *(void **)(obj + 0xF4) = 0;
         *(s32 *)(obj + 0xF8) = 1;
         *(f32 *)(obj + 0xFC) = 0.0f;
-        *(f32 *)(obj + 0x100) = lbl_1_data_5FF1C[0];
+        *(f32 *)(obj + 0x100) = ((f32 *)&lbl_1_data_5FF1C)[0];
         *(void **)(obj + 0xEC) = 0;
         *(void **)(obj + 0xF0) = 0;
     }
@@ -135,14 +136,16 @@ extern "C" void *SeasonMessageWindow_New(void *arg0) {
     }
     return obj;
 }
+#pragma pool_data reset
 
 extern "C" void *Node_AddChild(void);
 extern "C" void Window_AddText(void *, s32, u32, s32, s32);
 extern "C" s32 Match_IsLifeMode(void);
 extern "C" void *Picture_AddFromFile(void *, s32, u32, s32);
+#pragma pool_data off
 extern "C" void SeasonMessageWindow_Build(void *arg0) {
     u8 *self = (u8 *)arg0;
-    u32 *tbl = (u32 *)&lbl_1_data_5FF00;
+    u32 *tbl = (u32 *)&(*(Data5FF00 *)lbl_1_data_5FF00);
     void **p;
     s32 i;
     *(void **)(self + 0xE8) = Node_AddChild();
@@ -160,6 +163,7 @@ extern "C" void SeasonMessageWindow_Build(void *arg0) {
     ((VObj22E214 *)*(void **)(self + 0xF0))->vf10(0);
     *(void **)(self + 0xF4) = Picture_AddFromFile(*(void **)(self + 0xE8), 0xA69, tbl[0], 0);
 }
+#pragma pool_data reset
 
 extern "C" void SeasonMessageWindow_Draw(Ptmf22B770 *arg0) {
     Pane_Draw(arg0);

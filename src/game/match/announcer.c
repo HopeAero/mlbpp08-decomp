@@ -402,7 +402,7 @@ static const s32 firstTeam233AFC[148] = {
     0x15096, 0x15097, 0x15098, 0x15099, 0x1509A, 0x1509B, 0x15030, 0x15031,
     0x15032, 0x15033, 0x0, 0x150A1,
 };
-static const s32 teamLineC233AFC[148] = {
+const s32 lbl_1_rodata_1E9D8[148] = {
     0x0, 0x15141, 0x15142, 0x15143, 0x15144, 0x15145, 0x15146, 0x15147,
     0x15148, 0x15149, 0x1514A, 0x1514B, 0x1514C, 0x1514D, 0x1514E, 0x1514F,
     0x15150, 0x15151, 0x15152, 0x15153, 0x15154, 0x15155, 0x15156, 0x15157,
@@ -448,11 +448,11 @@ static const s32 digitLine233AFC[10] = {
     0x0, 0x1527C, 0x1527D, 0x1527E, 0x15321, 0x15322, 0x15323, 0x15324,
     0x15325, 0x15326,
 };
-static const s32 hundredsA233AFC[10] = {
+const s32 lbl_1_rodata_1EEA0[10] = {
     0x15312, 0x152FF, 0x15300, 0x15301, 0x15302, 0x15303, 0x15304, 0x15305,
     0x15306, 0x15307,
 };
-static const s32 hundredsB233AFC[10] = {
+const s32 lbl_1_rodata_1EEC8[10] = {
     0x1529B, 0x15292, 0x15293, 0x15294, 0x15295, 0x15296, 0x15297, 0x15298,
     0x15299, 0x1529A,
 };
@@ -513,7 +513,7 @@ void Announcer_CallNewBatter(u32 *arg0) {
 
 extern u8 **lbl_1_bss_12068;
 extern s32 Match_IsLifeMode(void);
-extern s32 lbl_1_rodata_1E9D8[];
+
 extern s32 Announcer_GetNameVoice(s32, void *);
 extern s32 Announcer_GetPositionVoice(s32, s32);
 extern void Announcer_GetNumberVoices(void *, void *, s32 *, s32 *);
@@ -550,11 +550,12 @@ void Announcer_IntroduceBatterBriefly(s32 *arg0, void *arg1) {
     Announcer_Play((s32)arg0, ret);
 }
 
+#pragma pool_data off
 void Announcer_IntroducePitcher(s32 arg0, void *arg1, void *arg2) {
     if (Match_IsLifeMode() == 0 || Life_IsPlayerInMinors() == 0) {
         s32 b = 0;
         s32 a = 0;
-        s32 v = lbl_1_rodata_1E9D8[Team_GetVoiceNumber(arg1)];
+        s32 v = ((s32 *)lbl_1_rodata_1E9D8)[Team_GetVoiceNumber(arg1)];
         s32 ret = Announcer_GetNameVoice(arg0, arg2);
         Announcer_GetNumberVoices((void *)arg0, arg2, &a, &b);
         Announcer_Play(arg0, 0x15140);
@@ -566,6 +567,7 @@ void Announcer_IntroducePitcher(s32 arg0, void *arg1, void *arg2) {
         Announcer_Play(arg0, 0x814);
     }
 }
+#pragma pool_data reset
 
 void Announcer_CallHalfInning(void *arg0_) {
     s32 arg0 = (s32)arg0_;
@@ -712,8 +714,9 @@ s32 Announcer_GetNameVoice(s32 arg0, void *arg1) {
 }
 
 extern u16 Player_GetUniformNumber(void *);
-extern const s32 lbl_1_rodata_1EEA0[10];
-extern const s32 lbl_1_rodata_1EEC8[13];
+
+
+#pragma pool_data off
 void Announcer_GetNumberVoices(void *arg0, void *arg1, s32 *first, s32 *second) {
     u32 number = Player_GetUniformNumber(arg1) & 0x3FF;
     u32 digits = (Player_GetUniformNumber(arg1) >> 10) & 0x3F;
@@ -737,10 +740,10 @@ void Announcer_GetNumberVoices(void *arg0, void *arg1, s32 *first, s32 *second) 
             case 9: *second = 0x1531B; break;
             }
         } else if (hundreds != 0 && rest == 0) {
-            *first = lbl_1_rodata_1EEA0[hundreds % 10];
+            *first = ((s32 *)lbl_1_rodata_1EEA0)[hundreds % 10];
             *second = 0;
         } else {
-            *first = lbl_1_rodata_1EEC8[hundreds % 10];
+            *first = ((s32 *)lbl_1_rodata_1EEC8)[hundreds % 10];
             *second = rest + 0x1529B;
         }
     } else if (digits == 2 && number < 10) {
@@ -761,6 +764,7 @@ void Announcer_GetNumberVoices(void *arg0, void *arg1, s32 *first, s32 *second) 
         *second = number + 0x1529B;
     }
 }
+#pragma pool_data reset
 
 s32 Announcer_GetPositionVoice(s32 arg0, s32 arg1) {
     switch (arg1) {

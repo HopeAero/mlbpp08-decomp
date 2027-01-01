@@ -63,14 +63,14 @@ extern void *Picture_AddFromImage(void *, void *, s16 *);
 extern u8 lbl_1_bss_E850[];
 extern s32 SuccessItem_IsOwned(void *, s32);
 #include "item_data.h"
-static u32 s5ACD0[8] = {
+u32 lbl_1_data_5ACD0[8] = {
     0x10FB, 0x10FC, 0x400000A4, 0x400000A8, 0x40002794, 0x400026BC,
     0x400025E4, 0x40002650,
 };
 u32 lbl_1_data_5ACF0[6] = {
     0x40000B0C, 0x40000BC4, 0x40000C7C, 0x40000D80, 0x40000E84, 0x0,
 };
-static u32 s5AD08[6] = {
+u32 lbl_1_data_5AD08[6] = {
     0x4000182C, 0x400018E4, 0x40001A54, 0x40001AC0, 0x40001BC4, 0x40001C30,
 };
 static u32 s5AD20[2] = {
@@ -483,6 +483,7 @@ s32 Input_IsHeld(void *, s32);
 #pragma cplusplus on
 
 /* Builds all the parts of the versus screen. */
+#pragma pool_data off
 extern "C" void SuccessVersus_Build(void *a0) {
     extern void SuccessVersus_BuildTitle(void *);
     extern void SuccessVersus_BuildLogos(void *);
@@ -490,7 +491,7 @@ extern "C" void SuccessVersus_Build(void *a0) {
     extern void SuccessVersus_BuildTeams(void *);
     extern void SuccessVersus_BuildSituation(void *);
     extern void SuccessVersus_BuildScore(void *);
-    extern u32 lbl_1_data_5ACD0[];
+    
     extern u32 lbl_1_data_5ACD8[];
     u8 *arg0 = (u8 *)a0;
     s32 i;
@@ -509,7 +510,7 @@ extern "C" void SuccessVersus_Build(void *a0) {
     }
     void *child = Picture_AddEmpty(*(void **)(arg0 + 0xF4));
     *(void **)(arg0 + 0x168) = child;
-    Picture_Load(child, lbl_1_data_5ACD0[arg0[0x1C5]], lbl_1_data_5ACD8[arg0[0x1C5]]);
+    Picture_Load(child, ((u32 *)lbl_1_data_5ACD0)[arg0[0x1C5]], lbl_1_data_5ACD8[arg0[0x1C5]]);
     SuccessVersus_BuildTitle(arg0);
     SuccessVersus_BuildLogos(arg0);
     SuccessVersus_BuildVsSign(arg0);
@@ -521,10 +522,12 @@ extern "C" void SuccessVersus_Build(void *a0) {
     }
     Pane_SetPosXY(*(void **)(arg0 + 0xFC), 0.0f, 48.0f);
 }
+#pragma pool_data reset
 
-extern "C" u32 lbl_1_data_5AD08[];
+
 extern "C" u32 lbl_1_data_5AD20[];
 /* Builds the panel with inning, outs and bases. */
+#pragma pool_data off
 extern "C" void SuccessVersus_BuildSituation(u8 *arg0) {
     typedef struct { u8 a[0xFC]; s32 xFC; u8 b[0x1C]; s32 x11C; V21DA9C *x120; u8 c[4]; void *x128; void *x12C[2]; void *x134[3]; u8 d[0x62]; u16 x1A2; } S;
     s32 i;
@@ -533,11 +536,11 @@ extern "C" void SuccessVersus_BuildSituation(u8 *arg0) {
     p->x11C = (s32)SurfBuilder_Create(0x40);
     for (i = 0; i < 6; i++) {
         if (i == 2 || i == 3) {
-            SurfBuilder_AddGroupAtPlace((void *)p->x11C, 0x1099, lbl_1_data_5AD08[i], 0x1099, lbl_1_data_5AD20[0]);
+            SurfBuilder_AddGroupAtPlace((void *)p->x11C, 0x1099, ((u32 *)lbl_1_data_5AD08)[i], 0x1099, lbl_1_data_5AD20[0]);
         } else if (i == 4 || i == 5) {
-            SurfBuilder_AddGroupAtPlace((void *)p->x11C, 0x1099, lbl_1_data_5AD08[i], 0x1099, lbl_1_data_5AD20[1]);
+            SurfBuilder_AddGroupAtPlace((void *)p->x11C, 0x1099, ((u32 *)lbl_1_data_5AD08)[i], 0x1099, lbl_1_data_5AD20[1]);
         } else {
-            SurfBuilder_AddGroup((void *)p->x11C, 0x1099, lbl_1_data_5AD08[i]);
+            SurfBuilder_AddGroup((void *)p->x11C, 0x1099, ((u32 *)lbl_1_data_5AD08)[i]);
         }
     }
     p->x120 = (V21DA9C *)Picture_AddFromImage((void *)p->xFC, (void *)((s32)SurfBuilder_Build((void *)p->x11C, 1)), 0);
@@ -554,6 +557,7 @@ extern "C" void SuccessVersus_BuildSituation(u8 *arg0) {
     }
     p->x1A2 = 0;
 }
+#pragma pool_data reset
 
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -1101,12 +1105,13 @@ void SuccessVersus_MoveLogo(u8 *arg0, s32 arg1, s32 arg2) {
     Pane_SetPosXY(((void **)(arg0 + 0x18C))[arg1], (f32)*p, 96.0f);
 }
 
-extern u32 lbl_1_data_5ACD0[];
+
 extern s32 Picture_AddFromFile(s32, s32, u32, u32);
 /* Builds the VS sign. */
+#pragma pool_data off
 void SuccessVersus_BuildVsSign(u8 *arg0) {
     f32 v[4] __attribute__((aligned(16)));
-    u32 *d = lbl_1_data_5ACD0;
+    u32 *d = ((u32 *)lbl_1_data_5ACD0);
     u32 *p1;
     u32 *p2;
     s32 i;
@@ -1125,6 +1130,7 @@ void SuccessVersus_BuildVsSign(u8 *arg0) {
     ((SuccessVersus *)arg0)->unk1A0 = 0;
     ((SuccessVersus *)arg0)->unk1B2 = 0;
 }
+#pragma pool_data reset
 #pragma cplusplus on
 /* Makes the VS sign fall in from large to normal size. */
 extern "C" void SuccessVersus_UpdateVsSign(void *arg0) {

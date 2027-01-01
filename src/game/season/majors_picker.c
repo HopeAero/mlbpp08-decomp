@@ -25,7 +25,7 @@
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 const s32 sNeed3BFB8[6] = { 1, 1, 1, 2, 5, 10 };
 static const s32 sBonus3BFD0[6] = { 3, 1, 0, -1, -3, 0 };
-static const s32 sBonus3BFE8[6] = { 0, 1, 0, -1, -2, -4 };
+const s32 gCallUpNeed[6] = { 0, 1, 0, -1, -2, -4 };
 const s32 sMax3C000[6] = { 0, 0, -1, -3, -4, -7 };
 const s32 sMin3C018[6] = { 9, 1, 1, 2, 3, 9 };
 
@@ -825,8 +825,9 @@ extern s32 Player_GetCondition(s32);
 extern s32 Player_IsFitToPlay(s32);
 extern s32 Player_GetEnergyBonus(s32);
 extern s32 gCallUpConditionBonus[6];
-extern s32 gCallUpNeed[18];
 
+
+#pragma pool_data off
 s32 MajorsPicker_DeservesCallUp(void *arg0, s32 arg1) {
     s32 a;
     s32 b;
@@ -839,10 +840,11 @@ s32 MajorsPicker_DeservesCallUp(void *arg0, s32 arg1) {
         return 1;
     }
     if (Player_IsFitToPlay(arg1) != 0) {
-        return gCallUpConditionBonus[b] + Player_GetEnergyBonus(arg1) >= gCallUpNeed[a];
+        return gCallUpConditionBonus[b] + Player_GetEnergyBonus(arg1) >= ((s32 *)gCallUpNeed)[a];
     }
     return 0;
 }
+#pragma pool_data reset
 
 #pragma use_lmw_stmw on
 extern s32 RosterPlan_IsOnlyChoice(void *, s32);

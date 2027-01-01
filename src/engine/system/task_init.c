@@ -17,10 +17,10 @@ extern void *lbl_8020FC48[3];
 extern void *lbl_8020FC54[3];
 extern s32 gTaskTypeTag;
 
-static Obj8006280C gTaskStartMessage;
-static Obj8006280C gTaskUpdateMessage;
-static Obj8006280C gTaskKillMessage;
-static Obj8006280C gTaskKilledMessage;
+Obj8006280C gTaskStartMessage;
+Obj8006280C gTaskUpdateMessage;
+Obj8006280C gTaskKillMessage;
+Obj8006280C gTaskKilledMessage;
 
 void Task_InitMessages(void);
 __declspec(section ".ctors") static void (*const fn_8006280C_ctor)(void) = Task_InitMessages;

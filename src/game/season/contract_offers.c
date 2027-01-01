@@ -81,7 +81,7 @@ static inline void copyData5CB9E0(Obj5CB9E0Data *dst, const Obj5CB9E0Data *src) 
 typedef struct { s32 a, b, c; } Unk1507F4;
 extern void *lbl_1_data_1507F4[];
 void PostseasonResultBanner_SetStepFunc(void *, Unk1507F4 *);
-static s32 tabFrameTex5D1 = 0x400A36F4;
+s32 lbl_1_data_1507C0 = 0x400A36F4;
 static s32 lockTexA5D1 = 0x400A34CC;
 static s32 lockTexB5D1 = 0x400A3514;
 static s32 tabTexD5D1 = 0x400A3584;
@@ -702,11 +702,12 @@ void PostseasonResultBanner_Build(void *self_, void *a, s32 b) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-extern s32 lbl_1_data_1507C0[];
+
 int SurfBuilder_AddFromFile(), SurfBuilder_Build(), SurfBuilder_Clear(), Picture_SetData(), NumberText_SetValue();
+#pragma pool_data off
 void PostseasonResultBanner_BuildPicture(void *self_, s32 mode, s32 arg2) {
     u8 *self = (u8 *)self_;
-    s32 *t = lbl_1_data_1507C0;
+    s32 *t = ((s32 *)&lbl_1_data_1507C0);
     if (*(void **)(self + 0x16c) != 0) {
         A5D1D64(*(void **)(self + 0x16c), 1);
     }
@@ -746,6 +747,7 @@ c3:
 done:
     Picture_SetData(*(void **)(self + 0x160), SurfBuilder_Build(*(void **)(self + 0x164), 1));
 }
+#pragma pool_data reset
 #pragma dont_inline reset
 
 void PostseasonResultBanner_SetNumberShown(u8 *arg0, u8 arg1) {

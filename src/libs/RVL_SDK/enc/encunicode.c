@@ -34,10 +34,10 @@ void ENCConvertStringUtf8ToUtf32(){
 }
 
 //unused
-void ENCConvertStringUtf16ToUtf8(){
+__declspec(weak) void ENCConvertStringUtf16ToUtf8(){
 }
 
-ENCResult ENCConvertStringUtf8ToUtf16(u16* dest, u32* destLength, const u8* src, u32* srcLength){
+__declspec(weak) ENCResult ENCConvertStringUtf8ToUtf16(u16* dest, u32* destLength, const u8* src, u32* srcLength){
     return ENCiConvertStringUtf8ToUtf16(dest, destLength, src, srcLength, ENC_BR_KEEP);
 }
 
@@ -94,7 +94,7 @@ void ENCiConvertStringUtf8ToUtf32(){
 }
 
 //unused
-void ENCiConvertStringUtf16ToUtf8(){
+__declspec(weak) void ENCiConvertStringUtf16ToUtf8(){
 }
 
 
